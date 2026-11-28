@@ -291,8 +291,8 @@ export default {
   },
   'pm.land/standard': {
     2: {
-      nl: 'Op Werkkennis leg je standaardwerk vast. Je beschrijft de stappen en rekent wat een wachttijd voor een volgende stap betekent. Straks kun je beantwoorden wat de basis onder elke verbetering is en hoe je een standaard uit tijden opbouwt.',
-      en: 'At Working knowledge you set down standardised work. You describe the steps and work out what a waiting time for a next step means. By the end you can answer what the base under every improvement is and how to build a standard from times.',
+      nl: 'Op Werkkennis leg je standaardwerk vast. Je beschrijft de stappen en rekent wat een wachttijd voor een volgende stap betekent. Straks kun je beantwoorden wat de basis onder elke verbetering is. In DMAIC is dit het hart van Control, want pas als de nieuwe werkwijze de standaard is, kun je hem borgen.',
+      en: 'At Working knowledge you set down standardised work. You describe the steps and work out what a waiting time for a next step means. By the end you can answer what the base under every improvement is. In DMAIC this is the heart of Control, because only once the new way is the standard can you lock it in.',
     },
     3: {
       nl: 'Met Gevorderd bouw je een vaardighedenmatrix. Je beslist wie wat kan en hoeveel mensen op welk niveau je per station wilt. Aan het eind kun je uitleggen wat een letter in de matrix betekent en hoeveel mensen je nodig hebt voor een regel van drie.',
@@ -313,8 +313,8 @@ export default {
       en: 'Once you open Advanced, you communicate a change. You decide who hears first and what to do with rumours. When you are done, you can explain how to equip middle managers and what to say when the news is already out.',
     },
     4: {
-      nl: 'Zodra je Expert bereikt, draagt een senior het over aan de lijn. Het gaat om wie eigenaar wordt, waar de kengetallen komen en in welke volgorde je loslaat. Na afloop kun je een overdracht ontwerpen die ook na het project houdt.',
-      en: 'When you reach Expert, a senior hands over to the line. It is about who becomes the owner, where the KPIs live and in which order to let go. After this you can design a handover that also holds after the project.',
+      nl: 'Zodra je Expert bereikt, draagt een senior het over aan de lijn. Het gaat om wie eigenaar wordt, waar de kengetallen komen en in welke volgorde je loslaat. In DMAIC begint adoptie in Improve en sluit de overdracht aan de lijn Control af. Na afloop kun je een overdracht ontwerpen die houdt.',
+      en: 'When you reach Expert, a senior hands over to the line. It is about who becomes the owner, where the KPIs live and in which order to let go. In DMAIC adoption starts in Improve and the handover to the line closes Control. After this you can design a handover that holds.',
     },
   },
   'pm.land/sustain': {
@@ -327,14 +327,14 @@ export default {
       en: 'As you step into Advanced, you lead a tiered meeting. You choose the order and discuss only what is red. Then you can explain in which order a morning meeting runs and why only red boxes are discussed.',
     },
     4: {
-      nl: 'Op Expert ontwerpt een senior audits die iets vinden. Het gaat om goede vragen en om hoeveel auditwerk een organisatie draagt. Straks kun je een auditsysteem beoordelen op wat het werkelijk oplevert.',
-      en: 'At Expert a senior designs audits that find something. It is about good questions and how much audit work an organisation can carry. By the end you can assess an audit system on what it really returns.',
+      nl: 'Op Expert ontwerpt een senior audits die iets vinden. Het gaat om goede vragen en om hoeveel auditwerk een organisatie draagt. In DMAIC is borgen wat de C betekent, met een controleplan, routines en audits. Straks kun je een auditsysteem beoordelen op wat het werkelijk oplevert.',
+      en: 'At Expert a senior designs audits that find something. It is about good questions and how much audit work an organisation can carry. In DMAIC securing is what the C means, with a control plan, routines and audits. By the end you can assess an audit system on what it really returns.',
     },
   },
   'pm.land/benefits': {
     2: {
-      nl: 'Vanaf Werkkennis tel je baten eerlijk. Je onderscheidt harde en zachte besparingen en let op wat echt in de cijfers komt. Als je klaar bent, kun je beantwoorden wat voor soort besparing een vermeden aankoop is en wat met overwerk gebeurt.',
-      en: 'Once you open Working knowledge, you count benefits honestly. You tell hard from soft savings and watch what really shows in the figures. When you are done, you can answer what kind of saving an avoided purchase is and what happens to overtime.',
+      nl: 'Vanaf Werkkennis tel je baten eerlijk. Je onderscheidt harde en zachte besparingen en let op wat echt in de cijfers komt. In DMAIC meet je de baten in Control tegen de nulmeting uit Measure, met dezelfde definitie. Dan kun je beantwoorden wat voor soort besparing een vermeden aankoop is.',
+      en: 'Once you open Working knowledge, you count benefits honestly. You tell hard from soft savings and watch what really shows in the figures. In DMAIC you measure the benefits in Control against the baseline from Measure, with the same definition. Then you can answer what kind of saving an avoided purchase is.',
     },
     3: {
       nl: 'Zodra je Gevorderd bereikt, reflecteer je. Je gebruikt de after-action review met vaste vragen en kiest het leerpunt dat bruikbaar is. Na afloop kun je uitleggen wat de derde vraag van een after-action review is en wanneer een leerpunt echt bruikbaar is.',
