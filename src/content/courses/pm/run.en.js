@@ -1048,9 +1048,9 @@ export default {
       recall: [
         {
           q: 'What is the difference between a risk and an issue?',
-          options: ['A risk is a big problem, an issue is a small problem', 'A risk may still happen, an issue is happening now and needs action', 'A risk is in the issue log, an issue in the risk list', 'A risk is about money and schedule, an issue about people and behaviour'],
+          options: ['A risk is a big problem, an issue is a small problem', 'A risk may still happen, an issue is happening now and needs action', 'A risk is in the issue log, an issue in the risk register', 'A risk is about money and schedule, an issue about people and behaviour'],
           answer: 'A risk may still happen, an issue is happening now and needs action',
-          why: 'The difference is in time: maybe later against now. A risk that comes true moves from the risk list to the issue log, so the third option swaps the lists.',
+          why: 'The difference is in time: maybe later against now. A risk that comes true moves from the risk register to the issue log, so the third option swaps the two lists.',
         },
         {
           q: 'An issue about wrong readings from a filling machine needs an owner. Who becomes the owner?',
@@ -1068,7 +1068,7 @@ export default {
         },
         {
           q: 'An issue about access to the new system has been open for three weeks with no new action. Where do you take it now?',
-          options: ['To the sponsor, because a decision that nobody takes is missing', 'To the shift leader, who should follow the issue up better', 'To the team, with a new action for next week', 'To the risk list, because it evidently isn’t really happening yet'],
+          options: ['To the sponsor, because a decision that nobody takes is missing', 'To the shift leader, who should follow the issue up better', 'To the team, with a new action for next week', 'To the risk register, because it evidently isn’t really happening yet'],
           answer: 'To the sponsor, because a decision that nobody takes is missing',
           why: 'An issue open for three weeks without action is a decision nobody takes; then it belongs with the sponsor. A new action for the team repeats what has not worked for three weeks.',
         },
