@@ -87,6 +87,7 @@ export default {
     {
       id: 'pm.land.standardwork',
       gist: 'Standaardwerk legt de huidige beste manier vast, met takttijd, werkvolgorde en standaard onderhanden werk, zodat je een verbetering kunt herkennen.',
+      pictures: [{ id: 'pm.land.standardwork.elements', after: 0, alt: 'Boomoverzicht van standaardwerk met de drie elementen: takttijd, werkvolgorde en standaard onderhanden werk.' }],
       title: 'Standaardwerk: de basis onder elke verbetering',
       pre: [
         {
@@ -170,6 +171,7 @@ export default {
     {
       id: 'pm.land.skills',
       gist: 'Een vaardigheidsmatrix op de werkvloer laat dagelijks zien wie waar kan werken en wie wat moet leren; mik op minstens drie mensen per station.',
+      pictures: [{ id: 'pm.land.skills.iluo', after: 1, alt: 'De vier ILUO-niveaus in volgorde: in opleiding, zelfstandig, ook de standaardtijd en problemen, en anderen kunnen leren.' }],
       title: 'De vaardigheidsmatrix en multi-inzetbaarheid',
       pre: [
         {
@@ -339,6 +341,7 @@ export default {
     {
       id: 'pm.land.change',
       gist: 'Mensen gaan de nieuwe manier gebruiken als die makkelijker is dan de oude, hun directe baas ernaar vraagt en de oude manier weg is.',
+      pictures: [{ id: 'pm.land.change.adkar', after: 1, alt: 'De vijf ADKAR-stappen van één persoon, elk met wat die persoon zegt: Awareness, Desire, Knowledge, Ability, Reinforcement.' }],
       film: 'pm.land.adoption',
       title: 'Wat adoptie echt drijft',
       pre: [
@@ -423,6 +426,7 @@ export default {
     {
       id: 'pm.land.resistance',
       gist: 'Weerstand is open, passief of verborgen; open kritiek vertelt je wat er mis is, en een echt verlies benoem je.',
+      pictures: [{ id: 'pm.land.resistance.forms', after: 0, alt: 'Boomoverzicht van weerstand in drie vormen, open, passief en verborgen, elk met een voorbeeld uit de praktijk.' }],
       film: 'pm.land.adoption',
       title: 'Werken met weerstand',
       pre: [
@@ -592,6 +596,7 @@ export default {
     {
       id: 'pm.land.handover',
       gist: 'Draag over aan één proceseigenaar in de lijn die elke week kan sturen, stapsgewijs en met middelen; eigenaarschap bewijs je met doen.',
+      pictures: [{ id: 'pm.land.handover.steps', after: 2, alt: 'De overdracht in drie stappen: de eigenaar kijkt, de eigenaar doet het met jou ernaast, de eigenaar doet het alleen.' }],
       film: 'pm.land.handover',
       title: 'Overdragen aan de lijn',
       pre: [
@@ -763,6 +768,7 @@ export default {
     {
       id: 'pm.land.lsw',
       gist: 'Leiderstandaardwerk is een vaste lijst van wat een leidinggevende dagelijks en wekelijks checkt, gembawalk inbegrepen; zonder discipline valt de rest om.',
+      pictures: [{ id: 'pm.land.lsw.mann', after: 1, alt: 'Boomoverzicht van de vier elementen van een Lean-managementsysteem volgens Mann.' }],
       title: 'Leiderstandaardwerk en de gembawalk',
       pre: [
         {
@@ -846,6 +852,7 @@ export default {
     {
       id: 'pm.land.tiered',
       gist: 'Getrapt overleg laat wat het team niet zelf kan oplossen snel een laag omhoog gaan, met een antwoord terug, kort en op afwijkingen.',
+      pictures: [{ id: 'pm.land.tiered.tiers', after: 0, alt: 'De drie tiers van het getrapt overleg van onder naar boven, met wie erbij zit.' }],
       title: 'Getrapt overleg en escaleren',
       pre: [
         {
@@ -1016,6 +1023,7 @@ export default {
     {
       id: 'pm.land.benefits',
       gist: 'Een project levert output; de baat is de meetbare verbetering daarna, dus meet die vanaf een vertrekpunt en laat iemand erop sturen.',
+      pictures: [{ id: 'pm.land.benefits.chain', after: 1, alt: 'Keten van output via uitkomst naar baat, met een voorbeeld bij elke stap.' }],
       title: 'Baten: van opleveren naar opbrengen',
       pre: [
         {
@@ -1183,6 +1191,7 @@ export default {
     {
       id: 'pm.land.hansei',
       gist: 'Hansei is eerlijk kijken naar wat je zelf beter kon, ook na succes; een leerpunt telt pas als het iets blijvends verandert.',
+      pictures: [{ id: 'pm.land.hansei.review', after: 1, alt: 'De vier vragen van een after-action review in volgorde.' }],
       title: 'Reflecteren: hansei en de after-action review',
       pre: [
         {

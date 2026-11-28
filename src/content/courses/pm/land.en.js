@@ -87,6 +87,7 @@ export default {
     {
       id: 'pm.land.standardwork',
       gist: 'Standardized work records the current best way, with takt time, work sequence and standard work in process, so you can recognise an improvement.',
+      pictures: [{ id: 'pm.land.standardwork.elements', after: 0, alt: 'Outline of standardised work with its three elements: takt time, work sequence and standard work-in-process.' }],
       title: 'Standardised work: the base under every improvement',
       pre: [
         {
@@ -170,6 +171,7 @@ export default {
     {
       id: 'pm.land.skills',
       gist: 'A skills matrix on the shop floor shows daily who can work where and who must learn what; aim for three or more per station.',
+      pictures: [{ id: 'pm.land.skills.iluo', after: 1, alt: 'The four ILUO levels in order: in training, works alone, meets the standard time and solves problems, can teach others.' }],
       title: 'The skills matrix and cross-training',
       pre: [
         {
@@ -339,6 +341,7 @@ export default {
     {
       id: 'pm.land.change',
       gist: 'People adopt the new way when it is easier than the old one, their direct boss asks about it and the old way is gone.',
+      pictures: [{ id: 'pm.land.change.adkar', after: 1, alt: 'The five ADKAR steps of one person, each with what that person says: Awareness, Desire, Knowledge, Ability, Reinforcement.' }],
       film: 'pm.land.adoption',
       title: 'What really drives adoption',
       pre: [
@@ -423,6 +426,7 @@ export default {
     {
       id: 'pm.land.resistance',
       gist: 'Resistance is open, passive or hidden; open criticism tells you what is wrong, and a real loss you name.',
+      pictures: [{ id: 'pm.land.resistance.forms', after: 0, alt: 'Outline of resistance in three forms, open, passive and hidden, each with an example from practice.' }],
       film: 'pm.land.adoption',
       title: 'Working with resistance',
       pre: [
@@ -592,6 +596,7 @@ export default {
     {
       id: 'pm.land.handover',
       gist: 'Hand over to one process owner in the line who can steer weekly, step by step and with resources; ownership is proven by doing.',
+      pictures: [{ id: 'pm.land.handover.steps', after: 2, alt: 'The handover in three steps: the owner watches, runs it with you beside them, then runs it alone.' }],
       film: 'pm.land.handover',
       title: 'Handing over to the line',
       pre: [
@@ -763,6 +768,7 @@ export default {
     {
       id: 'pm.land.lsw',
       gist: 'Leader standard work is a fixed list of what a leader checks daily and weekly, gemba walk included; without discipline the rest falls over.',
+      pictures: [{ id: 'pm.land.lsw.mann', after: 1, alt: 'Outline of the four elements of a lean management system according to Mann.' }],
       title: 'Leader standard work and the gemba walk',
       pre: [
         {
@@ -846,6 +852,7 @@ export default {
     {
       id: 'pm.land.tiered',
       gist: 'Tiered meetings send what the team cannot solve quickly one level up, with an answer back, kept short and focused on deviations.',
+      pictures: [{ id: 'pm.land.tiered.tiers', after: 0, alt: 'The three tiers of tiered meetings from bottom to top, with who attends each.' }],
       title: 'Tiered meetings and escalation',
       pre: [
         {
@@ -1016,6 +1023,7 @@ export default {
     {
       id: 'pm.land.benefits',
       gist: 'A project delivers output; the benefit is the measurable improvement afterwards, so measure it from a starting point and have someone steer it.',
+      pictures: [{ id: 'pm.land.benefits.chain', after: 1, alt: 'Chain from output via outcome to benefit, with an example at each step.' }],
       title: 'Benefits: from delivered to delivering',
       pre: [
         {
@@ -1183,6 +1191,7 @@ export default {
     {
       id: 'pm.land.hansei',
       gist: 'Hansei is honest reflection on what you could have done better, even after success; a learning point counts only when it changes something lasting.',
+      pictures: [{ id: 'pm.land.hansei.review', after: 1, alt: 'The four questions of an after-action review, in order.' }],
       title: 'Reflecting: hansei and the after-action review',
       pre: [
         {
