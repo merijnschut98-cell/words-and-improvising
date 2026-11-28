@@ -315,13 +315,13 @@
     "length": 1
   },
   "pm.scaled": {
-    "absolute": 68,
-    "offtopic": 40,
-    "shortstem": 28,
-    "nobody": 6,
-    "echo": 5,
-    "length": 3,
-    "definition": 18
+    "absolute": 35,
+    "offtopic": 19,
+    "nobody": 2,
+    "length": 1,
+    "echo": 2,
+    "definition": 12,
+    "shortstem": 16
   },
   "pm.devops": {
     "absolute": 72,
