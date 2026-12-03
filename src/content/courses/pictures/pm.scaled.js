@@ -35,8 +35,8 @@ export default {
     rows: [L('Substation Data', 'Stationsdata'), L('Interfaces', 'Koppelvlakken'), L('Connection Portal', 'Aansluitportaal')],
     cells: [
       [L('Load data intake', 'Belastingdata inlezen'), L('Load data validation', 'Belastingdata valideren'), L('Load data validation', 'Belastingdata valideren'), L('Report for the regulator', 'Rapportage toezichthouder')],
-      [L('Grid-model link', 'Koppeling netmodel'), L('Capacity API', 'Capaciteit-API'), L('Capacity API', 'Capaciteit-API'), L('Work-management link', 'Koppeling werkbeheer')],
-      [L('Capacity-check screen', 'Scherm capaciteitscheck'), L('Follow application status', 'Aanvraagstatus volgen'), L('Follow application status', 'Aanvraagstatus volgen'), L('Capacity check for an address', 'Capaciteitscheck op adres')],
+      [L('Grid-model link', 'Koppeling netmodel'), L('Capacity API', 'Capaciteit-API'), L('Capacity API', 'Capaciteit-API'), L('GIS link', 'Koppeling GIS')],
+      [L('Capacity-check screen', 'Scherm capaciteitscheck'), L('Work-management link', 'Koppeling werkbeheer'), L('Follow application status', 'Aanvraagstatus volgen'), L('Capacity check for an address', 'Capaciteitscheck op adres')],
     ],
     tone: [[0, 0, 0, 0], [0, 2, 2, 0], [0, 0, 0, 3]],
   },
@@ -92,8 +92,8 @@ export default {
     kind: 'table',
     head: [L('Feature', 'Feature'), L('Cost of delay', 'Kosten van uitstel'), L('Size', 'Grootte'), L('WSJF', 'WSJF')],
     rows: [
-      [L('Follow application status', 'Aanvraagstatus volgen'), L('11', '11'), L('1', '1'), L('11', '11')],
-      [L('Report for the regulator', 'Rapportage toezichthouder'), L('21', '21'), L('3', '3'), L('7', '7')],
+      [L('Report for the regulator', 'Rapportage toezichthouder'), L('21', '21'), L('1', '1'), L('21', '21')],
+      [L('Follow application status', 'Aanvraagstatus volgen'), L('11', '11'), L('2', '2'), L('5.5', '5,5')],
       [L('Capacity check for an address', 'Capaciteitscheck op adres'), L('18', '18'), L('8', '8'), L('2.3', '2,3')],
       [L('Substation data in the platform', 'Stationsdata in het platform'), L('15', '15'), L('13', '13'), L('1.2', '1,2')],
     ],
@@ -102,7 +102,7 @@ export default {
   'pm.scaled.epics.kanban': {
     kind: 'flow',
     steps: [
-      L('Funnel', 'Funnel'), L('Reviewing', 'Reviewing'), L('Analyzing', 'Analyzing'), L('Portfolio Backlog', 'Portfolio Backlog'),
+      L('Funnel', 'Funnel'), L('Reviewing', 'Reviewing'), L('Analyzing', 'Analyzing'), L('Ready', 'Ready'),
       { label: L('Implementing', 'Implementing'), note: L('MVP and Persevere', 'MVP en Persevere') },
       L('Done', 'Done'),
     ],
@@ -110,9 +110,9 @@ export default {
   // pm.scaled.budgets: the four guardrails with an example at Digitaal Net
   'pm.scaled.budgets.guardrails': {
     kind: 'table',
-    head: [L('Guardrail', 'Guardrail'), L('Example', 'Voorbeeld')],
+    head: [L('Guardrail', 'Guardrail'), L('At Digitaal Net', 'Bij Digitaal Net')],
     rows: [
-      [L('Investment horizons', 'Investeringshorizons'), L('improving, renewing and exploring', 'verbeteren, vernieuwen en verkennen')],
+      [L('Investment horizons', 'Investeringshorizons'), L('From exploring to retiring', 'Van verkennen tot uitfaseren')],
       [L('Capacity allocation', 'Capaciteitsverdeling'), L('55% features, 25% enablers and 20% maintenance and faults', '55% features, 25% enablers en 20% onderhoud en storingen')],
       [L('Threshold for large initiatives', 'Drempel voor grote initiatieven'), L('Above 500,000 euros or more than two PIs', 'Boven 500.000 euro of meer dan twee PI’s')],
       [L('Business Owner engagement', 'Betrokkenheid Business Owners'), L('Marloes, Kees and Anouk are at PI Planning and the demos every PI', 'Marloes, Kees en Anouk zijn elke PI bij PI Planning en de demo’s')],
