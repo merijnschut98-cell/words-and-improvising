@@ -235,16 +235,16 @@ export default {
   },
   'pm.run/steer': {
     2: {
-      nl: 'Met Werkkennis bereid je een stuurgroep voor. Je zorgt dat besluiten bovenaan de agenda staan en dat niemand verrast wordt. Aan het eind kun je beantwoorden wat nemawashi in een project is en hoe je een rode mijlpaal aankondigt.',
-      en: 'From Working knowledge on, you prepare a steering group. You make sure decisions sit at the top of the agenda and nobody is surprised. Once you finish, you can answer what nemawashi is in a project and how to announce a red milestone.',
+      nl: 'Met Werkkennis bereid je een stuurgroep voor. Je zorgt dat besluiten bovenaan de agenda staan en dat niemand verrast wordt. Aan het eind kun je beantwoorden wat nemawashi in een project is en hoe je een rode mijlpaal aankondigt. In DMAIC is de stuurgroep ook de fasepoort aan het eind van elke fase.',
+      en: 'From Working knowledge on, you prepare a steering group. You make sure decisions sit at the top of the agenda and nobody is surprised. Once you finish, you can answer what nemawashi is in a project and how to announce a red milestone. In DMAIC the steering group is also the tollgate at the end of each phase.',
     },
     3: {
       nl: 'Nu je Gevorderd opent, laat je voortgang in cijfers zien. Je zet geplande en behaalde waarde naast elkaar en leest wat dat zegt over tempo. Dan kun je uitrekenen of een project voor of achter ligt en wat dat voor de kosten betekent.',
       en: 'As you step into Advanced, you show progress in numbers. You set planned and earned value side by side and read what that says about pace. Then you can work out whether a project is ahead or behind and what that means for cost.',
     },
     4: {
-      nl: 'Op Expert stuur je op uitzonderingen. Het gaat om een grens waarbinnen de projectleider vrij is en om wat in een afwijkingsrapport hoort. Straks kun je een prognose van de eindkosten geven en een rapport schrijven dat om een besluit vraagt.',
-      en: 'At Expert you manage by exception. It is about a limit within which the project manager is free and what belongs in an exception report. By the end you can give a forecast of the final cost and write a report that asks for a decision.',
+      nl: 'Op Expert stuur je op uitzonderingen. Het gaat om een grens waarbinnen de projectleider vrij is en om wat in een afwijkingsrapport hoort. Straks kun je een prognose van de eindkosten geven en een rapport schrijven dat om een besluit vraagt. In DMAIC is zo’n fasegrens ook het moment van de fasepoort.',
+      en: 'At Expert you manage by exception. It is about a limit within which the project manager is free and what belongs in an exception report. By the end you can give a forecast of the final cost and write a report that asks for a decision. In DMAIC such a stage boundary is also the moment of the tollgate.',
     },
   },
   'pm.run/scope': {
@@ -257,14 +257,14 @@ export default {
       en: 'Advanced is about replanning and reserves. You choose between crashing and fast-tracking and decide who manages which reserve. Afterwards you can explain how the two differ and when a new baseline is justified.',
     },
     4: {
-      nl: 'Bij Expert weegt een senior doorgaan tegen stoppen. Het gaat om wat nog moet, wat het oplevert en om verloren kosten die niet meetellen. Daarna kun je een besluit tot stoppen voorbereiden en afspraken over stopcriteria vooraf verdedigen.',
-      en: 'With Expert a senior weighs going on against stopping. It is about what is still to come, what it returns and sunk costs that do not count. Afterwards you can prepare a decision to stop and defend agreeing kill criteria in advance.',
+      nl: 'Bij Expert weegt een senior doorgaan tegen stoppen. Het gaat om wat nog moet, wat het oplevert en om verloren kosten die niet meetellen. Daarna kun je een besluit tot stoppen voorbereiden en afspraken over stopcriteria vooraf verdedigen. In DMAIC verandert de scope na Analyse aan de fasepoort en niet ongemerkt.',
+      en: 'With Expert a senior weighs going on against stopping. It is about what is still to come, what it returns and sunk costs that do not count. Afterwards you can prepare a decision to stop and defend agreeing kill criteria in advance. In DMAIC the scope changes after Analyse at the tollgate, not unnoticed.',
     },
   },
   'pm.run/team': {
     2: {
-      nl: 'Nu je Werkkennis opent, leid je zonder gezag. Je stelt de vraag die iemand aanspreekt zonder aan te vallen en maakt een afspraak die blijft staan. Dan kun je beantwoorden wat de beste vraag is bij een gemiste toezegging en wat een afspraak sterker maakt.',
-      en: 'As you step into Working knowledge, you lead without authority. You ask the question that addresses someone without attacking and make an agreement that holds. Then you can answer what the best question is after a missed promise and what makes a commitment stronger.',
+      nl: 'Nu je Werkkennis opent, leid je zonder gezag. Je stelt een vraag die niet aanvalt en maakt een afspraak die blijft staan. Dan kun je beantwoorden wat de beste vraag is bij een gemiste toezegging en wat een afspraak sterker maakt. Het overlegritme loopt door alle fasen, in Improve het drukst.',
+      en: 'As you step into Working knowledge, you lead without authority. You ask a question that does not attack and make an agreement that holds. Then you can answer what the best question is after a missed promise and what makes a commitment stronger. The meeting rhythm runs through all phases, busiest in Improve.',
     },
     3: {
       nl: 'Op Gevorderd pak je conflicten aan. Je onderscheidt belangen van standpunten en begint een lastig gesprek op een manier die open blijft. Straks kun je uitleggen wat een belang is en hoe je opent als twee teamleden botsen.',
@@ -277,8 +277,8 @@ export default {
   },
   'pm.run/issues': {
     2: {
-      nl: 'Zodra je Werkkennis bereikt, krijg je besluiten genomen. Je schrijft een besluitnotitie die iemand kan beslissen en houdt een logboek bij. Na afloop kun je beantwoorden wat er in een goede notitie hoort en wat het besluit escaleren in plaats van de persoon inhoudt.',
-      en: 'When you reach Working knowledge, you get decisions made. You write a decision note someone can act on and keep a log. After this you can answer what belongs in a good note and what escalating the decision instead of the person means.',
+      nl: 'Zodra je Werkkennis bereikt, krijg je besluiten genomen. Je schrijft een besluitnotitie die iemand kan beslissen en houdt een logboek bij. Na afloop kun je beantwoorden wat er in een goede notitie hoort en wat het besluit escaleren in plaats van de persoon inhoudt. Issues spelen in elke fase, het meest in Improve.',
+      en: 'When you reach Working knowledge, you get decisions made. You write a decision note someone can act on and keep a log. After this you can answer what belongs in a good note and what escalating the decision instead of the person means. Issues arise in every phase, most in Improve.',
     },
     3: {
       nl: 'Bij Gevorderd escaleer je in lagen. Je volgt vaste tijden per niveau en laat dagelijkse overleggen de zaak oppakken. Daarna kun je uitleggen hoe lang iets maximaal blijft liggen en wat een goed overleg aan de vloer kenmerkt.',
