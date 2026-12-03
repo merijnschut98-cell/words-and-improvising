@@ -51,7 +51,7 @@ export default {
           why: '10 / 2 = 5 iteraties in totaal. De laatste is de IP-iteratie, dus 5 − 1 = 4 om te bouwen.',
         },
         {
-          q: 'Sanne helpt de teams van Digitaal Net bij de gezamenlijke events, haalt obstakels weg en deelt geen taken uit. Welke rol heeft zij in de trein?',
+          q: 'Sanne begeleidt de bijeenkomsten van alle teams van Digitaal Net, haalt obstakels weg en deelt geen taken uit. Welke rol heeft zij in de trein?',
           options: ['Product Management', 'Business Owner', 'System Architect', 'Release Train Engineer'],
           answer: 'Release Train Engineer',
           why: 'De Release Train Engineer is de coach van de trein. Product Management kiest de features, de Business Owners zijn zakelijk verantwoordelijk en de System Architect bewaakt de technische samenhang.',
@@ -112,7 +112,7 @@ export default {
         },
         {
           term: 'Release Train Engineer',
-          def: 'RTE: de coach van de trein; begeleidt de events en haalt obstakels weg.',
+          def: 'RTE: de coach van de trein; begeleidt de gezamenlijke bijeenkomsten en haalt obstakels weg.',
         },
         {
           term: 'Planning Interval',

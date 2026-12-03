@@ -51,7 +51,7 @@ export default {
           why: '10 / 2 = 5 iterations in total. The last one is the IP iteration, so 5 − 1 = 4 to build in.',
         },
         {
-          q: 'Sanne helps the Digitaal Net teams with the shared events, removes obstacles and does not hand out tasks. Which role does she have in the train?',
+          q: 'Sanne guides the meetings of all Digitaal Net teams, removes obstacles and does not hand out tasks. Which role does she have in the train?',
           options: ['Product Management', 'Business Owner', 'System Architect', 'Release Train Engineer'],
           answer: 'Release Train Engineer',
           why: 'The Release Train Engineer is the coach of the train. Product Management chooses the features, the Business Owners are responsible for the business side and the System Architect looks after technical coherence.',
@@ -112,7 +112,7 @@ export default {
         },
         {
           term: 'Release Train Engineer',
-          def: 'RTE: the coach of the train; guides the events and removes obstacles.',
+          def: 'RTE: the coach of the train; guides the joint meetings and removes obstacles.',
         },
         {
           term: 'Planning Interval',
