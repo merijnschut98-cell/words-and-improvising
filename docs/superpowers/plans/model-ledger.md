@@ -263,3 +263,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-11-28 | Review of module pass pm.intake | sonnet | 48 | 9 min | 297k | approved with fixes (b6f5e3b); ~45 edits: key-longest 41 % to 17 %, 6 weak options, 6 stem/key mismatches, b28 level |
 | 2026-11-28 | Review of module pass pm.approach | sonnet | 63 | 11 min | 293k | approved with fixes (3205164); 17 lesson slots and 16 bank items fixed (two answers open, nobody-options, give-aways, length), 3 blueprint traps; D2b notes in the DMAIC proposal section 7 |
 | 2026-11-28 | pm.scaled S1a: topics safe and portfolio rewritten (Maasveld Netbeheer example), 11 pictures, lpm retired | sonnet | 90 | 25 min | 376k | done (4b65c67); film removed from why/roles, old film data patched as stopgap; opus review dispatched |
+| 2026-11-28 | v18 P-n: module pass pm.run (first agent) | sonnet | - | - | - | stopped on the 5-hour limit after questions, bank, openers (c54f206) |
+| 2026-12-03 | Finish module pass pm.run (pictures wired, DMAIC sentences) | sonnet | 41 | 4 min | 167k | done (2b6417f) |
+| 2026-12-03 | Review of module pass pm.run | sonnet | 42 | 9 min | 282k | approved with fixes (8c4009a); distractors, 3 two-answer items incl. b36, key-longest 24 % to 12 %, DMAIC tautology fixed |
