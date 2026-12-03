@@ -266,3 +266,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-11-28 | v18 P-n: module pass pm.run (first agent) | sonnet | - | - | - | stopped on the 5-hour limit after questions, bank, openers (c54f206) |
 | 2026-12-03 | Finish module pass pm.run (pictures wired, DMAIC sentences) | sonnet | 41 | 4 min | 167k | done (2b6417f) |
 | 2026-12-03 | Review of module pass pm.run | sonnet | 42 | 9 min | 282k | approved with fixes (8c4009a); distractors, 3 two-answer items incl. b36, key-longest 24 % to 12 %, DMAIC tautology fixed |
+| 2026-11-28 | v18 P-n: module pass pm.land (first agent) | sonnet | - | - | - | stopped on the 5-hour limit after questions, DMAIC, 9 pictures (3ab85eb) |
+| 2026-12-03 | Finish module pass pm.land (bank, blueprint, key lengths) | sonnet | 74 | 16 min | 309k | done (eaa7267); 40-item bank, key-longest 24 % to 12 %; review dispatched |
