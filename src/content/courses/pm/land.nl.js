@@ -126,7 +126,7 @@ export default {
         },
         {
           q: 'De teamleider vraagt of het blad met kernpunten dat je voor nieuwe medewerkers schreef hetzelfde is als standaardwerk. Wat antwoord je?',
-          options: ['Ja, beide leggen de stappen van de taak vast, het verschil zit in de opmaak', 'Nee, de instructie bepaalt de takt per station en standaardwerk de kwaliteit van de taak', 'Nee, standaardwerk is voor nieuwe medewerkers en de instructie voor ervaren', 'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland'],
+          options: ['Ja, beide leggen de stappen van de taak vast, het verschil zit in de opmaak', 'Nee, standaardwerk gaat over de hele lijn en de instructie over één station', 'Nee, standaardwerk is voor nieuwe medewerkers en de instructie voor ervaren', 'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland'],
           answer: 'Nee, de instructie leert de taak en standaardwerk laat zien of het loopt zoals gepland',
           why: 'De werkinstructie leert een nieuwe medewerker de taak, met kernpunten. Standaardwerk is de norm waartegen de leidinggevende het lopende werk in één oogopslag vergelijkt.',
         },
@@ -347,15 +347,15 @@ export default {
       pre: [
         {
           q: 'Wat voorspelt het best of operators een nieuwe werkwijze na het project blijven gebruiken?',
-          options: ['Hoe helder en verzorgd de slides van de trainingssessie waren', 'Hoeveel mails en posters de verandering vooraf aankondigden', 'Of de directeur de verandering zelf op de vloer heeft aangekondigd', 'Of hun directe leidinggevende ernaar vraagt en het zelf doet'],
-          answer: 'Of hun directe leidinggevende ernaar vraagt en het zelf doet',
+          options: ['Hoe helder en verzorgd de slides van de trainingssessie waren', 'Hoeveel mails en posters de verandering vooraf aankondigden', 'Of de directeur de verandering zelf op de vloer heeft aangekondigd', 'Of hun directe leidinggevende er steeds naar blijft vragen'],
+          answer: 'Of hun directe leidinggevende er steeds naar blijft vragen',
           why: 'Mensen doen waar hun directe baas dag in dag uit aandacht aan besteedt. Slides, mails en een mooie kick-off helpen het begin, maar houden het gebruik niet vast.',
         },
       ],
       teach: [
         'Verandermanagement is het werk om mensen echt op de nieuwe manier te laten werken. Twee modellen die je gaat horen.\n\nDe acht stappen van Kotter (John Kotter, Leading Change, 1996) zijn voor de organisatie: urgentie creëren, een groep vormen die het trekt, het beeld helder maken, het communiceren, obstakels weghalen, snelle zichtbare successen boeken (quick wins), doorzetten, en het verankeren in hoe dingen werken.',
         'ADKAR, van het bureau Prosci (Jeff Hiatt), is voor één persoon: Awareness (ik weet dat het verandert), Desire (ik wil het), Knowledge (ik weet hoe), Ability (ik kan het in de praktijk), Reinforcement (het blijft beloond worden).\n\nGebruik het als diagnose, niet als slide. Niet bewust: ze moeten het van hun baas horen. Geen zin: zoek uit wat ze kwijtraken. Geen kennis: uitleggen. Kunnen het niet: oefenen op de werkplek. Geen bekrachtiging: iemand moet er elke week naar vragen.',
-        'Adoptie betekent dat mensen de nieuwe manier echt gebruiken, ook als niemand kijkt. Wat het in de praktijk drijft: de nieuwe manier is makkelijker dan de oude voor wie het werk doet; hun directe baas vraagt ernaar; ze hebben het mee vormgegeven; en de oude manier is weg, dus er is geen terugvaloptie (fallback).\n\nKost het nieuwe proces de operator meer tijd dan het oude, dan redt geen enkele campagne het.',
+        'Adoptie betekent dat mensen de nieuwe manier echt gebruiken, ook als niemand kijkt. Wat het in de praktijk drijft: de nieuwe manier is makkelijker dan de oude voor wie het werk doet; hun directe baas vraagt ernaar; ze hebben het mee vormgegeven; en de oude manier is weg, dus er is geen terugvaloptie (fallback).\n\nKost het nieuwe proces de operator meer tijd dan het oude, dan redt geen enkele campagne het. In DMAIC begint adoptie in Improve en sluit de overdracht aan de lijn Control af.',
         'De mensenkant: zeg de reden in hun termen. Niet “om de OEE te verbeteren”, het cijfer voor hoeveel van zijn geplande tijd een lijn goed product maakt, maar “zodat je niet op zaterdag wordt opgeroepen omdat de lijn achterloopt”.\n\nWeet je niet waarom mensen niet meegaan, vraag het vijf van hen: “Wat maakt dit lastig om te gebruiken?” Meestal hoor je één praktisch ding dat je deze week kunt oplossen.',
         'Let op de weken na de livegang, de dag dat de nieuwe manier officieel start. Dan lokt de oude manier en komen de problemen boven.\n\nExperts twisten over de bekende claim dat 70% van de veranderprogramma’s mislukt: een overzichtsstudie van Mark Hughes uit 2011 vond er geen stevig bewijs voor. Het model van Kotter krijgt ook kritiek als te veel van bovenaf. Stel de scherpe vraag: “Wat verliest de operator als hij op de nieuwe manier werkt?”',
       ],
@@ -373,15 +373,15 @@ export default {
         },
         {
           q: 'Je wilt dat operators een nieuwe terminal naast de lijn echt gaan gebruiken. Wat drijft adoptie het meest?',
-          options: ['Een campagne met posters over de voordelen op de prikborden van de fabriek', 'Dat de nieuwe manier voor wie het werk doet makkelijker is dan de oude', 'Een sterke projectnaam en een logo dat de operators herkennen', 'Een helder bericht van het hoofdkantoor over de redenen van de verandering'],
+          options: ['Een campagne met posters over de voordelen op de prikborden van de fabriek', 'Dat de nieuwe manier voor wie het werk doet makkelijker is dan de oude', 'Extra training voor de operators over hoe de terminal werkt', 'Een helder bericht van het hoofdkantoor over de redenen van de verandering'],
           answer: 'Dat de nieuwe manier voor wie het werk doet makkelijker is dan de oude',
           why: 'Kost de nieuwe manier de operator meer moeite, dan redt geen campagne het. Een goed bericht over het waarom helpt, maar telt minder dan het gemak in het werk zelf.',
         },
         {
-          q: 'Bij de livegang van een nieuw planbord blijft de oude Excel-lijst bereikbaar. Waarom pleit je ervoor hem weg te halen?',
-          options: ['Om duidelijk te maken dat wie niet meewerkt hierop wordt aangesproken', 'Omdat de acht stappen van Kotter dit op dat moment voorschrijven', 'Om het onderhoud van twee lijsten naast elkaar te besparen', 'Zodat mensen onder druk niet op de oude manier terug kunnen vallen'],
+          q: 'Bij de livegang van een nieuw planbord blijft de oude Excel-lijst bereikbaar. Waarom pleit je er, vanuit adoptie gezien, voor hem weg te halen?',
+          options: ['Om duidelijk te maken dat wie niet meewerkt hierop wordt aangesproken', 'Omdat de acht stappen van Kotter dit op dat moment voorschrijven', 'Omdat het bijhouden van twee lijsten de planners dubbel werk kost', 'Zodat mensen onder druk niet op de oude manier terug kunnen vallen'],
           answer: 'Zodat mensen onder druk niet op de oude manier terug kunnen vallen',
-          why: 'Onder druk grijpen mensen terug naar wat ze kennen, als het er nog is. Besparing op onderhoud is een bijvangst, geen reden voor adoptie.',
+          why: 'Onder druk grijpen mensen terug naar wat ze kennen, als het er nog is. Werk besparen voor de planners is een bijvangst, geen reden voor adoptie.',
         },
         {
           kind: 'best',
@@ -458,9 +458,9 @@ export default {
         },
         {
           q: 'Henk, de meest ervaren insteller, noemt het planbord hardop onzin. Je team stelt voor hem buiten het ontwerp te houden. Waarom haal je hem er juist bij?',
-          options: ['Om hem bezig te houden, zodat hij minder tijd heeft om te klagen', 'Zijn bezwaren verbeteren het ontwerp en hij overtuigt anderen beter', 'Om het management te laten zien wie er dwarsligt en wie niet', 'Omdat de ondernemingsraad eist dat critici aan het ontwerp meedoen'],
+          options: ['Zodat hij zich gehoord voelt en geen reden meer heeft om in overleggen te protesteren', 'Zijn bezwaren verbeteren het ontwerp en hij overtuigt anderen beter', 'Om het team te laten zien dat het management ervaren instellers serieus neemt', 'Omdat zijn ervaring betekent dat het ontwerp zijn goedkeuring nodig heeft'],
           answer: 'Zijn bezwaren verbeteren het ontwerp en hij overtuigt anderen beter',
-          why: 'Critici zien vaak echte fouten, en een overtuigde criticus heeft geloofwaardigheid die jij mist. Een label “dwarsligger” blijft plakken en sluit de deur.',
+          why: 'Critici zien vaak echte fouten, en een overtuigde criticus heeft geloofwaardigheid die jij mist. Dat hij zich gehoord voelt is een bijeffect, niet het doel; een label “dwarsligger” blijft plakken en sluit de deur.',
         },
         {
           q: 'Henk raakt door het planbord echt zijn zaterdagse overwerkgeld kwijt. Hij vraagt in het overleg of dat klopt. Wat zeg je?',
@@ -514,7 +514,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder verandert hoe klussen worden vrijgegeven. Van wie willen planners het liefst horen wat dat voor hun eigen werk betekent?',
-          options: ['Van de directeur, in een town hall voor het hele bedrijf', 'Van de consultant die de verandering heeft ontworpen', 'Van hun directe teamleider, in het eigen teamoverleg', 'Van HR, in een artikel over de verandering'],
+          options: ['Van de directeur, in een town hall voor het hele bedrijf', 'Van de consultant die de verandering heeft ontworpen', 'Van hun directe teamleider, in het eigen teamoverleg', 'Van het hoofd planning, in een mail aan de planners'],
           answer: 'Van hun directe teamleider, in het eigen teamoverleg',
           why: 'Het topmanagement legt het waarom uit; de directe baas wordt vertrouwd op “wat betekent het voor mij”. Een town hall is goed voor het waarom, niet voor het wat-voor-mij.',
         },
@@ -537,7 +537,7 @@ export default {
         {
           kind: 'best',
           q: 'De directeur wil het besluit over het nieuwe vrijgaveproces meteen aan het hele bedrijf melden. Het hoofd planning wil eerst de teamleiders inlichten. Wat is de beste volgorde?',
-          options: ['Iedereen tegelijk, zodat niemand het uit de tweede hand hoort', 'Eerst de leidinggevenden, zodat ze de vragen van hun team kunnen beantwoorden', 'Eerst de mensen die het meest geraakt worden, want het gaat om hun werk', 'Eerst de ondernemingsraad, de leidinggevenden volgen bij de uitvoering'],
+          options: ['Iedereen tegelijk, zodat niemand het uit de tweede hand hoort', 'Eerst de leidinggevenden, zodat ze de vragen van hun team kunnen beantwoorden', 'Eerst de mensen die het meest geraakt worden, want het gaat om hun werk', 'Eerst een paar vertrouwde planners, zodat zij het nieuws informeel verspreiden'],
           answer: 'Eerst de leidinggevenden, zodat ze de vragen van hun team kunnen beantwoorden',
           close: 'Iedereen tegelijk, zodat niemand het uit de tweede hand hoort',
           why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden in plaats van verrast te worden. Iedereen tegelijk wint als het nieuws binnen uren toch uitlekt; dan stuur je de leidinggevenden een uur eerder dezelfde ochtend.',
@@ -624,7 +624,7 @@ export default {
       recall: [
         {
           q: 'Bij een kabelfabrikant draag je het wekelijkse planningsoverleg over. Vier kandidaten komen in aanmerking om eigenaar van het nieuwe proces en de KPI te worden. Wie kies je?',
-          options: ['De consultant, tot het volgende project begint en er iemand vrij is', 'De planningsmanager, die dagelijks contact heeft met het werk', 'Een stafanalist, die over het proces en de KPI rapporteert', 'Het projectteam gezamenlijk, zodat de eigenaar niet één persoon is'],
+          options: ['De plantmanager, die eigenaar is van de fabriek en haar KPI’s', 'De planningsmanager, die dagelijks contact heeft met het werk', 'Een stafanalist, die over het proces en de KPI rapporteert', 'Het projectteam gezamenlijk, zodat de eigenaar niet één persoon is'],
           answer: 'De planningsmanager, die dagelijks contact heeft met het werk',
           why: 'De eigenaar moet dicht genoeg bij het werk zitten om er elke week op te sturen. Een stafanalist rapporteert erover, maar stuurt niet; een groep heeft geen eigenaar.',
         },
@@ -689,14 +689,14 @@ export default {
       pre: [
         {
           q: 'Een project bracht de leverbetrouwbaarheid van 72% naar 90%. Wanneer zakt het resultaat volgens de praktijkregel het vaakst weg?',
-          options: ['In de eerste week na de livegang van het project, als het nog nieuw is', 'Na ongeveer een jaar, bij de jaarlijkse audit van het systeem', 'Wanneer de eigenaar van het proces van baan wisselt', 'Een paar maanden na het einde van het project, als de aandacht weg is'],
+          options: ['In de eerste week na de livegang van het project, als het nog nieuw is', 'Na ongeveer een jaar, bij de jaarlijkse audit van het systeem', 'Wanneer de eigenaar van het proces van baan wisselt en een opvolger overneemt', 'Een paar maanden na het einde van het project, als de aandacht weg is'],
           answer: 'Een paar maanden na het einde van het project, als de aandacht weg is',
-          why: 'Een vuistregel uit de praktijk: een paar maanden na het einde van het project zakken resultaten vaak weg, als de aandacht naar iets anders gaat. Ook een vertrekkende eigenaar is een risico, maar de dip komt eerder.',
+          why: 'Een vuistregel uit de praktijk: een paar maanden na het einde van het project zakken resultaten vaak weg, als de aandacht naar iets anders gaat. Een vertrekkende eigenaar is een apart risico, niet de vuistregel.',
         },
       ],
       teach: [
         'Reken op de dip na drie maanden: resultaten zakken vaak een paar maanden na het einde van het project weg. Dat is een vuistregel uit de praktijk, geen wet.\n\nTijdens het project let iedereen op. Als jij weg bent, gaat de aandacht naar iets anders, wisselen mensen van baan, komt er een druk seizoen, worden uitzonderingen gewoontes. Houd er in je planning rekening mee, in plaats van verrast te zijn als de KPI wegzakt.',
-        'Korte, regelmatige checks houden het levend. De leidinggevende checkt elke week een paar dingen op de vloer: is het bord bijgewerkt, wordt de checklist gebruikt, zijn de acties gedaan.\n\nAutofabrikanten maakten er een vaste methode van, de gelaagde procesaudit: korte checks door meerdere lagen management, teamleiders dagelijks, managers wekelijks, de plantmanager maandelijks. Vaak een kleine check werkt beter dan één grote audit per jaar.',
+        'Korte, regelmatige checks houden het levend. De leidinggevende checkt elke week een paar dingen op de vloer: is het bord bijgewerkt, wordt de checklist gebruikt, zijn de acties gedaan.\n\nAutofabrikanten maakten er een vaste methode van, de gelaagde procesaudit: korte checks door meerdere lagen management, teamleiders dagelijks, managers wekelijks, de plantmanager maandelijks. Vaak een kleine check werkt beter dan één grote audit per jaar. In DMAIC is dit waar de C voor staat: een controleplan, routines en audits die het resultaat vasthouden.',
         'De eigenaar houdt elke maand een KPI-review met het team: het verloop, de redenen achter de missers, de acties. Kijk naar de trend, niet naar één week; één slechte week is ruis.\n\nSpreek vooraf af wanneer jij terugkomt: een follow-up, een gepland vervolgbezoek, na één, drie en zes maanden; en een trigger, zoals “als de leverbetrouwbaarheid, het aandeel orders dat op tijd komt, drie weken achter elkaar onder de 85% zit, belt de eigenaar ons”.',
         'Die trigger maakt van terugkomen een plan, geen teken van falen.\n\nZakken de resultaten weg, los het dan niet zelf op; dat ondermijnt de eigenaar. Vraag de eigenaar wat er veranderd is: nieuwe mensen, meer volume, een stap die wordt overgeslagen. Help hem de oorzaak te vinden en te handelen. En trek het je niet persoonlijk aan: wat wegzakken is normaal. Het gaat erom dat de eigenaar het ziet en iets doet.',
         'Een veelgemaakte fout: de nieuwe manier hing aan één enthousiaste persoon, en als zij van baan wisselt, valt het om. Check vroeg of een tweede persoon het kan draaien.\n\nExperts verschillen over hoe lang je betrokken blijft. Sommige consultants plannen een jaar lang follow-ups; anderen zeggen dat de klant daar afhankelijk van wordt. Een goede test is de scherpe vraag bij elke follow-up: “Wat heb je sinds mijn vertrek zelf aan het proces veranderd?”',
@@ -717,13 +717,13 @@ export default {
         },
         {
           q: 'De klant wil bij de overdracht afspreken: “bel ons maar als het misgaat”. Waarom spreek je liever vooraf een trigger af om terug te komen?',
-          options: ['Zodat de eigenaar de schuld krijgt als de resultaten wegzakken', 'Omdat kwaliteitsaudits een vaste follow-up na zes maanden eisen', 'Zodat terugkomen een plan is en geen teken van falen', 'Om de klant later meer adviesdagen te kunnen verkopen'],
+          options: ['Zodat de eigenaar de KPI niet zelf in de gaten hoeft te houden', 'Omdat een trigger garandeert dat het resultaat boven het afgesproken niveau blijft', 'Zodat terugkomen een plan is en geen teken van falen', 'Zodat jij kunt terugkomen voordat de eigenaar de dip heeft gemerkt'],
           answer: 'Zodat terugkomen een plan is en geen teken van falen',
-          why: 'Een afgesproken trigger, zoals drie weken onder 85%, maakt terugkomen normaal en op tijd. “Bel maar” laat de eigenaar twijfelen wanneer hij mag bellen.',
+          why: 'Een afgesproken trigger, zoals drie weken onder 85%, maakt terugkomen normaal en op tijd. “Bel maar” laat de eigenaar twijfelen wanneer hij mag bellen. Een trigger vervangt de eigen KPI-review van de eigenaar niet en garandeert geen resultaat.',
         },
         {
           q: 'Bij de follow-up na drie maanden is de leverbetrouwbaarheid gezakt van 90% naar 81%. Wat doe je?',
-          options: ['Het zelf snel oplossen, voordat de sponsor merkt dat het terugzakt', 'De eigenaar helpen uitzoeken wat er veranderd is en hem laten handelen', 'De eigenaar bij de sponsor melden, zodat het zwart op wit vastligt', 'Het project opnieuw starten met een nieuw team en een nieuw plan'],
+          options: ['De KPI-review zelf overnemen tot het resultaat weer op 90% zit', 'De eigenaar helpen uitzoeken wat er veranderd is en hem laten handelen', 'De sponsor melden dat de resultaten niet zijn blijven staan en een tweede fase aanbieden', 'Met je eigen team een korte verbeterronde doen op de stappen die wegzakken'],
           answer: 'De eigenaar helpen uitzoeken wat er veranderd is en hem laten handelen',
           why: 'Zelf oplossen neemt het eigenaarschap weg bij degene die het moet volhouden. Wat wegzakt is normaal; het gaat erom dat de eigenaar het ziet en iets doet.',
         },
@@ -773,7 +773,7 @@ export default {
       pre: [
         {
           q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Waar is die ronde in Lean voor bedoeld?',
-          options: ['Nagaan welke operators hun werk niet goed doen en dat noteren', 'Zichtbaar zijn op de vloer, zodat de mensen weten dat de baas oplet', 'De cijfers van gisteren ophalen en het proces op kantoor bespreken', 'Zien of het werk volgens de standaard loopt en helpen waar het knelt'],
+          options: ['Nagaan welke operators hun werk niet goed doen en dat noteren', 'Zichtbaar zijn op de vloer, zodat de mensen weten dat de baas oplet', 'De cijfers van gisteren bij het bord ophalen voor zijn eigen rapport', 'Zien of het werk volgens de standaard loopt en helpen waar het knelt'],
           answer: 'Zien of het werk volgens de standaard loopt en helpen waar het knelt',
           why: 'De ronde gaat over het proces, niet over het betrappen van mensen. Wat afwijkt, is een signaal om te helpen; zichtbaarheid of cijfers ophalen is hooguit een bijvangst.',
         },
@@ -813,7 +813,7 @@ export default {
         },
         {
           q: 'Teamleider Kees vult zijn leiderstandaardwerk van vijftien punten elke vrijdag in één keer in. Wat doe je?',
-          options: ['Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet', 'Het melden bij zijn manager, want afspraak is afspraak', 'Een digitale app invoeren die de tijdstippen van de checks vastlegt', 'Het accepteren, zolang de kaart aan het eind van de week compleet en getekend is'],
+          options: ['Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet', 'Hem vragen de kaart maandag in te vullen voor de hele week vooruit', 'Een digitale app invoeren die de tijdstippen van de checks vastlegt', 'Het accepteren, zolang de kaart aan het eind van de week compleet en getekend is'],
           answer: 'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
           why: 'Een lijst die niet bij zijn werkdag past wordt papierwerk; drie punten die echt gebeuren zijn beter dan vijftien op papier. Een app legt het gedrag vast zonder het te veranderen.',
         },
@@ -890,7 +890,7 @@ export default {
           why: 'Groen loopt volgens plan; aandacht hoort bij wat afwijkt. Zo blijft de dagstart kort, een stuurmoment en geen rapportageronde.',
         },
         {
-          q: 'Het team meldt een materiaalprobleem, maar de afdelingsleider kent geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
+          q: 'Het team meldt een materiaalprobleem, maar er is geen afspraak over wanneer iets omhoog moet. Wat maakt een escalatieregel compleet?',
           options: ['Een lijst met de managers per tier en hun plaatsvervangers bij afwezigheid', 'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord', 'Een maximum aan het aantal problemen dat het team per week mag melden', 'Een schriftelijke goedkeuring van de afdelingsleider voor een melding omhoog'],
           answer: 'Wanneer het omhoog gaat, en dat het antwoord terugkomt op het teambord',
           why: 'Zonder weg terug leert het team dat melden geen zin heeft. Een nummerlijst of een goedkeuringsstap regelt de route, maar niet het antwoord.',
@@ -898,7 +898,7 @@ export default {
         {
           kind: 'best',
           q: 'De dagstart duurt inmiddels 45 minuten omdat iedereen zijn cijfers voorleest. Wat is je beste voorstel?',
-          options: ['Het overleg naar één keer per week verplaatsen, maar dan wat langer', 'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft', 'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum', 'Het overleg voortaan zelf leiden en sneller laten verlopen'],
+          options: ['Het opsplitsen in aparte overleggen per KPI, geleid door de KPI-eigenaren', 'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft', 'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum', 'Het overleg voortaan zelf leiden en sneller laten verlopen'],
           answer: 'Terug naar 15 minuten, de rode punten, met per punt een actie, eigenaar en datum',
           close: 'Een digitaal dashboard invoeren, zodat het voorlezen van cijfers niet meer hoeft',
           why: 'Een dagstart is een stuurmoment, geen rapportage: kort, op afwijkingen en met acties. Een dashboard (tweede keus) helpt het rood zien en wint als het bord op afstand of voor meerdere vestigingen nodig is, maar zonder de regel van rode punten met acties blijft het een voorleesronde.',
@@ -1028,7 +1028,7 @@ export default {
       pre: [
         {
           q: 'Je project heeft een nieuw omstelproces opgeleverd: standaardwerk, een omstelkar en getrainde operators. Is daarmee de baat gerealiseerd?',
-          options: ['Nee, de baat is de meetbare winst, zoals kortere omsteltijden', 'Ja, want de hele scope is opgeleverd en getekend', 'Ja, zodra de operators het nieuwe proces één keer goed doen', 'Nee, pas als de controller de besparing in de boeken heeft gezien'],
+          options: ['Nee, de baat is de meetbare winst, zoals kortere omsteltijden', 'Ja, want de hele scope is opgeleverd en door de sponsor getekend', 'Ja, zodra de operators het nieuwe proces één keer goed doen', 'Nee, pas als de controller de besparing in de boeken heeft gezien'],
           answer: 'Nee, de baat is de meetbare winst, zoals kortere omsteltijden',
           why: 'Wat je oplevert is een middel. De baat is de meetbare verbetering die de organisatie er daarna mee haalt; de controller komt pas bij het geld, en dat is een volgende vraag.',
         },
@@ -1037,7 +1037,7 @@ export default {
         'Batenrealisatie (benefits realisation) is het werk om ervoor te zorgen dat de verbetering die een project belooft er na de oplevering ook echt komt. Het begrip komt uit het programmamanagement, onder meer van Gerald Bradley, die er in 2006 een boek over schreef.\n\nEen simpele keten helpt: output, uitkomst, baat. Output is wat het project oplevert: een standaard, een bord, een training. Op zichzelf levert dat nog niks op.',
         'De uitkomst (outcome) is de verandering: mensen werken anders, de omstellingen volgen de standaard, het team houdt elke ochtend een dagstart. De baat (benefit) is de meetbare verbetering die de organisatie daarvan heeft: 30% kortere omsteltijd, 2 procentpunt minder afkeur, € 40.000 per jaar.\n\nElke baat heeft een nulmeting (baseline) nodig, de stand van voor het project, en een afgesproken manier en moment van meten. Hoe je een echt effect van ruis onderscheidt, staat in Afsluiten: resultaat aantonen; hier gaat het om wie blijft meten als jij weg bent.',
         'Baten komen meestal na de livegang en groeien langzaam. Een nieuwe omstelmethode is in week één nog onwennig; pas na een paar maanden zie je de volle winst. Daarom is batenrealisatie vaak werk voor na het project.\n\nDe baateigenaar (benefit owner) is degene in de lijn die verantwoordelijk is dat de baat binnenkomt. Meestal de sponsor of de manager van het proces, nooit de consultant. Jij bent straks weg; de baat moet blijven.',
-        'Leg per baat vast: wat het is, hoe je het meet, de nulmeting, het doel, wanneer je het verwacht, en wie de eigenaar is. Eén regel per baat in een tabel is genoeg.\n\nDit sluit aan bij Lean: in een A3, het probleemoplosblad op één A3-vel, staan het doel en de check ook vooraf. Je weet dan vooraf wat succes is, en niet pas als je achteraf het mooiste cijfer zoekt.',
+        'Leg per baat vast: wat het is, hoe je het meet, de nulmeting, het doel, wanneer je het verwacht, en wie de eigenaar is. Eén regel per baat in een tabel is genoeg. In DMAIC meet je ze in Control tegen de nulmeting uit Measure, met dezelfde definitie.\n\nDit sluit aan bij Lean: in een A3, het probleemoplosblad op één A3-vel, staan het doel en de check ook vooraf. Je weet dan vooraf wat succes is, en niet pas als je achteraf het mooiste cijfer zoekt.',
         'Wat vaak misgaat: alle aandacht gaat naar de oplevering, en niemand meet een halfjaar later of de baat er is. Of het project claimt een besparing die eigenlijk door hogere volumes komt.\n\nExperts twisten of je baten in euro’s moet uitdrukken. Financiële mensen willen dat; anderen zeggen dat veiligheid of kwaliteit ook baten zijn, ook als het bedrag lastig is. Scherpe vraag aan de sponsor: “Aan welk getal zie jij over zes maanden dat dit project het waard was?”',
       ],
       example: {
@@ -1062,7 +1062,7 @@ export default {
         },
         {
           q: 'Het project levert in maart op, maar de baat komt pas in de maanden daarna binnen. Wie hoort baateigenaar te zijn?',
-          options: ['De consultant die het project heeft geleid', 'De sponsor of manager in de lijn die het proces stuurt', 'De controller, omdat die de cijfers bijhoudt', 'De stuurgroep als geheel, zodat de baat breed gedragen wordt'],
+          options: ['De consultant die het project heeft geleid en de cijfers het best kent', 'De sponsor of manager in de lijn die het proces stuurt', 'De controller, omdat die de cijfers bijhoudt en erover rapporteert', 'De stuurgroep als geheel, zodat de baat breed gedragen wordt'],
           answer: 'De sponsor of manager in de lijn die het proces stuurt',
           why: 'Baten komen vaak pas na het project; iemand die blijft moet erop sturen. De controller bewaakt het getal, maar stuurt het proces niet.',
         },
@@ -1107,6 +1107,7 @@ export default {
     {
       id: 'pm.land.savings',
       gist: 'Een harde besparing staat in de winst-en-verliesrekening; vrijgespeelde uren blijven zacht tot je er meer mee verkoopt of kosten schrapt.',
+      pictures: [{ id: 'pm.land.savings.kinds', after: 1, alt: 'Boomoverzicht van besparingen: een harde besparing, zichtbaar in de winst-en-verliesrekening, en een zachte besparing, met vermeden kosten en vrijgespeelde capaciteit.' }],
       title: 'Harde en zachte besparingen',
       pre: [
         {
@@ -1145,13 +1146,13 @@ export default {
         },
         {
           q: 'Het project wil € 150.000 besparing rapporteren aan de stuurgroep. Waarom laat je dat eerst narekenen door de controller?',
-          options: ['Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt', 'Omdat de controller bepaalt welke projecten volgend jaar budget krijgen', 'Omdat de wet voorschrijft dat besparingen worden goedgekeurd', 'Zodat de controller de besparing in zijn eigen budget kan opnemen'],
+          options: ['Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt', 'Omdat de controller bepaalt welke projecten volgend jaar budget krijgen', 'Zodat het volle jaarbedrag al vanaf de eerste maand gerapporteerd kan worden', 'Zodat de controller de besparing in zijn eigen budget kan opnemen'],
           answer: 'Zodat het getal geloofwaardig is als iemand in de stuurgroep doorvraagt',
           why: 'Een getal dat de financiële kant heeft goedgekeurd overleeft kritische vragen; een getal uit je eigen spreadsheet wordt een discussie over aannames.',
         },
         {
           q: 'Een kaizen maakt twee operators vrij en de controller wil de besparing hard maken. Wat past bij Lean?',
-          options: ['Ze ontslaan, want dan is de besparing meteen hard', 'Ze inzetten op groei, open vacatures of een verbeterteam', 'Ze op hun plek laten, zodat de lijn een reserve aan operators heeft', 'Ze tijdelijk als operators bij een uitzendbureau onderbrengen tot er weer werk is'],
+          options: ['Ze ontslaan, want dan is de besparing meteen hard', 'Ze inzetten op groei, open vacatures of een verbeterteam', 'Ze op hun plek laten, zodat de lijn een reserve aan operators heeft', 'Ze als operators bij een uitzendbureau onderbrengen tot er weer werk is'],
           answer: 'Ze inzetten op groei, open vacatures of een verbeterteam',
           why: 'Wie door verbeteren zijn baan verliest, stopt met verbeteren. Het geld komt dan via groei of natuurlijk verloop, niet via ontslag.',
         },
@@ -1196,7 +1197,7 @@ export default {
       pre: [
         {
           q: 'Het project haalde bijna zijn doel en de klant is tevreden. De sponsor wil de afsluiting zonder terugblik doen. Wat hoort er volgens hansei toch bij?',
-          options: ['Niets meer, want reflecteren is voor projecten die mislukt zijn', 'Eerlijk kijken wat beter had gekund, ook al ging het goed', 'Een feestje met het team om het resultaat te vieren', 'Een tevredenheidsonderzoek bij de klant om het succes te bewijzen'],
+          options: ['Niets meer, want reflecteren is voor projecten die mislukt zijn', 'Eerlijk kijken wat beter had gekund, ook al ging het goed', 'Een feestje met het team om het resultaat te vieren en iedereen te bedanken', 'Een tevredenheidsonderzoek bij de klant om het succes te bewijzen'],
           answer: 'Eerlijk kijken wat beter had gekund, ook al ging het goed',
           why: 'Hansei is reflectie op je eigen tekortkomingen, juist ook na een succes. Een feest of tevredenheidsonderzoek viert of bewijst, maar leert niets.',
         },

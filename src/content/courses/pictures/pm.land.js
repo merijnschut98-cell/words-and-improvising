@@ -1,7 +1,7 @@
 // Pictures of the Land module (v18 G2, in the pm.land pass). Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson
-// that shows it (tests/picture.test.js). Nine static structures: three outlines, six
-// short flows. Wording and conversation lessons (communication, savings) stay text;
+// that shows it (tests/picture.test.js). Ten static structures: four outlines, six
+// short flows. Wording and conversation lessons (communication) stay text;
 // nothing here replaces a film.
 const L = (en, nl) => ({ en, nl });
 
@@ -81,6 +81,17 @@ export default {
       { label: L('Tier 2', 'Tier 2'), note: L('the team leaders with their supervisor', 'de teamleiders met hun afdelingsleider') },
       { label: L('Tier 3', 'Tier 3'), note: L('the supervisors with the plant manager', 'de afdelingsleiders met de plantmanager') },
     ],
+  },
+  // pm.land.savings: hard savings against the two soft kinds
+  'pm.land.savings.kinds': {
+    kind: 'tree',
+    root: {
+      label: L('Savings', 'Besparingen'),
+      children: [
+        { label: L('Hard savings', 'Harde besparing'), children: [{ label: L('in the profit and loss account', 'in de winst-en-verliesrekening') }] },
+        { label: L('Soft savings', 'Zachte besparing'), children: [{ label: L('Cost avoidance', 'Vermeden kosten') }, { label: L('Freed capacity', 'Vrijgespeelde capaciteit') }] },
+      ],
+    },
   },
   // pm.land.benefits: output, outcome, benefit, each with its example
   'pm.land.benefits.chain': {

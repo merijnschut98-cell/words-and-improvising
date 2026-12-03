@@ -126,7 +126,7 @@ export default {
         },
         {
           q: 'The team leader asks whether the sheet with key points you wrote for new employees is the same as standardised work. What do you answer?',
-          options: ['Yes, both record the steps of the task, the difference is the layout', 'No, the instruction sets the takt per station and standardised work the quality of the task itself', 'No, standardised work is for new employees and the instruction for experienced ones', 'No, the instruction teaches the task and standardised work shows whether it runs as planned'],
+          options: ['Yes, both record the steps of the task, the difference is the layout', 'No, standardised work covers the whole line and the instruction a single station', 'No, standardised work is for new employees and the instruction for experienced ones', 'No, the instruction teaches the task and standardised work shows whether it runs as planned'],
           answer: 'No, the instruction teaches the task and standardised work shows whether it runs as planned',
           why: 'The work instruction teaches a new employee the task, with key points. Standardised work is the norm against which the leader compares the running work at a glance.',
         },
@@ -347,15 +347,15 @@ export default {
       pre: [
         {
           q: 'What best predicts whether operators keep using a new way of working after the project?',
-          options: ['How clear and polished the slides of the training session were', 'How many emails and posters announced the change beforehand', 'Whether the director announced the change himself on the floor', 'Whether their direct supervisor asks about it and does it himself'],
-          answer: 'Whether their direct supervisor asks about it and does it himself',
+          options: ['How clear and polished the slides of the training session were', 'How many emails and posters announced the change beforehand', 'Whether the director announced the change himself on the floor', 'Whether their direct supervisor keeps asking about it'],
+          answer: 'Whether their direct supervisor keeps asking about it',
           why: 'People do what their direct boss pays attention to day after day. Slides, emails and a good kick-off help the start, but do not sustain the use.',
         },
       ],
       teach: [
         'Change management is the work of getting people to actually work the new way. Two models you’ll hear.\n\nKotter’s eight steps (John Kotter, Leading Change, 1996) are for the organisation: create urgency, form a group that drives it, make the picture clear, communicate it, remove obstacles, get quick wins, early visible successes, keep going, and anchor it in how things work.',
         'ADKAR, from the firm Prosci (Jeff Hiatt), is for one person: Awareness (I know it changes), Desire (I want to), Knowledge (I know how), Ability (I can do it in practice), Reinforcement (it keeps being rewarded).\n\nUse it as a diagnosis, not a slide. Not aware: they need to hear it from their boss. No desire: find out what they lose. No knowledge: explain. No ability: practice on the job. No reinforcement: someone has to ask about it every week.',
-        'Adoption means people actually using the new way, also when nobody is watching. What drives it in practice: the new way is easier than the old one for the person doing it; their direct boss asks about it; they helped shape it; and the old way is gone, so there’s no fallback.\n\nIf the new process takes the operator longer than the old one, no campaign will save it.',
+        'Adoption means people actually using the new way, also when nobody is watching. What drives it in practice: the new way is easier than the old one for the person doing it; their direct boss asks about it; they helped shape it; and the old way is gone, so there’s no fallback.\n\nIf the new process takes the operator longer than the old one, no campaign will save it. In DMAIC adoption starts in Improve, and the handover to the line closes Control.',
         'The people side: say the reason in their terms. Not “to improve OEE”, the score for how much of its planned time a line makes good product, but “so you’re not called in on Saturday because the line is behind”.\n\nWhen you don’t know why people aren’t adopting, ask five of them: “What makes this hard to use?” You’ll usually hear one practical thing you can fix this week.',
         'Watch the weeks after go-live, the day the new way officially starts. That’s when the old way tempts and problems show up.\n\nExperts argue about the famous claim that 70% of change programmes fail: a 2011 review by Mark Hughes found no solid evidence behind the number. Kotter’s model is also criticised as too top-down. Ask the sharp question: “What does the operator lose if he works the new way?”',
       ],
@@ -373,15 +373,15 @@ export default {
         },
         {
           q: 'You want operators to really use a new terminal beside the line. What drives adoption most?',
-          options: ['A campaign with posters about the benefits on the notice boards of the plant', 'That the new way is easier than the old one for the people doing the work', 'A strong project name and a logo that the operators recognise', 'A clear message from head office about the reasons for the change'],
+          options: ['A campaign with posters about the benefits on the notice boards of the plant', 'That the new way is easier than the old one for the people doing the work', 'Extra training for the operators on how the terminal works', 'A clear message from head office about the reasons for the change'],
           answer: 'That the new way is easier than the old one for the people doing the work',
           why: 'If the new way costs the operator more effort, no campaign saves it. A good message about the why helps, but counts for less than the ease of the work itself.',
         },
         {
-          q: 'At go-live of a new planning board the old Excel list stays reachable. Why do you argue for removing it?',
-          options: ['To make clear that those who do not cooperate will be called to account', 'Because Kotter’s eight steps prescribe this at that moment', 'To save the upkeep of two lists side by side', 'So that people under pressure cannot fall back on the old way'],
+          q: 'At go-live of a new planning board the old Excel list stays reachable. From the point of view of adoption, why do you argue for removing it?',
+          options: ['To make clear that those who do not cooperate will be called to account', 'Because Kotter’s eight steps prescribe this at that moment', 'Because keeping two lists up to date costs the planners double the work', 'So that people under pressure cannot fall back on the old way'],
           answer: 'So that people under pressure cannot fall back on the old way',
-          why: 'Under pressure people reach for what they know, if it is still there. Saving upkeep is a by-product, not a reason for adoption.',
+          why: 'Under pressure people reach for what they know, if it is still there. Saving the planners work is a by-product, not a reason for adoption.',
         },
         {
           kind: 'best',
@@ -458,9 +458,9 @@ export default {
         },
         {
           q: 'Henk, the most experienced setter, says out loud that the planning board is nonsense. Your team proposes keeping him out of the design. Why do you bring him in instead?',
-          options: ['To keep him busy, so he has less time to complain', 'His objections improve the design and he persuades others better', 'To show management who is obstructing and who is not', 'Because the works council demands that critics take part in the design'],
+          options: ['So that he feels heard and has no reason to object in meetings', 'His objections improve the design and he persuades others better', 'To show the team that management takes experienced setters seriously', 'Because his seniority means the design needs his approval'],
           answer: 'His objections improve the design and he persuades others better',
-          why: 'Critics often see real flaws, and a convinced critic has credibility you lack. A label like “troublemaker” sticks and closes the door.',
+          why: 'Critics often see real flaws, and a convinced critic has credibility you lack. Making him feel heard is a side effect, not the aim; a label like “troublemaker” sticks and closes the door.',
         },
         {
           q: 'Henk really loses his Saturday overtime pay because of the planning board. He asks in the meeting whether that is true. What do you say?',
@@ -514,7 +514,7 @@ export default {
       pre: [
         {
           q: 'A grid operator changes how jobs are released. Whom do planners most want to hear from about what that means for their own work?',
-          options: ['From the director, in a town hall for the whole company', 'From the project consultant who made the new design', 'From their direct team leader, in their own team meeting', 'From HR, in an article about the change'],
+          options: ['From the director, in a town hall for the whole company', 'From the project consultant who made the new design', 'From their direct team leader, in their own team meeting', 'From the head of planning, in an e-mail to the planners'],
           answer: 'From their direct team leader, in their own team meeting',
           why: 'Senior management explains the why; the direct boss is trusted on “what does it mean for me”. A town hall is good for the why, not for the what-for-me.',
         },
@@ -537,7 +537,7 @@ export default {
         {
           kind: 'best',
           q: 'The director wants to announce the decision on the new release process to the whole company at once. The head of planning wants to inform the team leaders first. What is the best order?',
-          options: ['Everyone at once, so nobody hears it second-hand', 'First the managers, so they can answer their team’s questions', 'First the people most affected, because it is their work', 'First the works council, the managers follow at implementation'],
+          options: ['Everyone at once, so nobody hears it second-hand', 'First the managers, so they can answer their team’s questions', 'First the people most affected, because it is their work', 'First a few trusted planners, so they spread the news informally'],
           answer: 'First the managers, so they can answer their team’s questions',
           close: 'Everyone at once, so nobody hears it second-hand',
           why: 'Managers hear it before their teams, so they can answer questions instead of being surprised. Everyone at once wins if the news leaks within hours anyway; then you brief the managers an hour earlier the same morning.',
@@ -624,7 +624,7 @@ export default {
       recall: [
         {
           q: 'At a cable maker you hand over the weekly planning meeting. Four candidates could own the new process and its KPI. Whom do you choose?',
-          options: ['The consultant, until the next project starts and someone is free', 'The planning manager, who has daily contact with the work', 'A staff analyst, who reports on the process and the KPI', 'The project team jointly, so the owner is not one person'],
+          options: ['The plant manager, who is the owner of the plant and its KPIs', 'The planning manager, who has daily contact with the work', 'A staff analyst, who reports on the process and the KPI', 'The project team jointly, so the owner is not one person'],
           answer: 'The planning manager, who has daily contact with the work',
           why: 'The owner must be close enough to the work to steer it every week. A staff analyst reports on it but does not steer; a group has no owner.',
         },
@@ -689,14 +689,14 @@ export default {
       pre: [
         {
           q: 'A project raised on-time delivery from 72% to 90%. According to the rule of thumb, when does the result most often slip?',
-          options: ['In the first week after the project goes live, when it is still new', 'After about a year, at the yearly audit of the system', 'When the owner of the process changes jobs', 'A few months after the project ends, when the attention is gone'],
+          options: ['In the first week after the project goes live, when it is still new', 'After about a year, at the yearly audit of the system', 'When the owner of the process changes jobs and a successor takes over', 'A few months after the project ends, when the attention is gone'],
           answer: 'A few months after the project ends, when the attention is gone',
-          why: 'A rule of thumb from practice: a few months after the project ends results often slip, when attention goes elsewhere. A departing owner is also a risk, but the dip comes earlier.',
+          why: 'A rule of thumb from practice: a few months after the project ends results often slip, when attention goes elsewhere. A departing owner is a separate risk, not the rule of thumb.',
         },
       ],
       teach: [
         'Expect the three-month dip: results often slide a few months after the project ends. It is a practitioner rule of thumb, not a law.\n\nDuring the project everyone pays attention. After you leave, attention goes elsewhere, people change jobs, a busy season comes, exceptions become habits. Expect it and plan for it, instead of being surprised when the KPI slides.',
-        'Short, regular checks keep it alive. The line manager checks a few things every week on the floor: is the board up to date, is the checklist used, are the actions done.\n\nCar makers formalised this as the layered process audit: short checks by several layers of management, team leaders daily, managers weekly, the plant manager monthly. Small checks often beat a big audit once a year.',
+        'Short, regular checks keep it alive. The line manager checks a few things every week on the floor: is the board up to date, is the checklist used, are the actions done.\n\nCar makers formalised this as the layered process audit: short checks by several layers of management, team leaders daily, managers weekly, the plant manager monthly. Small checks often beat a big audit once a year. In DMAIC this is what the C stands for: a control plan, routines and audits that hold the result.',
         'The owner holds a KPI review with the team every month: the trend, the reasons behind the misses, the actions. Look at the trend, not one week; a single bad week is noise.\n\nAgree in advance when you step back in: a follow-up, a planned return visit, at one, three and six months; and a trigger, like “if on-time delivery, the share of orders on time, is below 85% for three weeks in a row, the owner calls us”.',
         'That trigger turns your return into a plan, not a sign of failure.\n\nWhen results slip, don’t fix it yourself; that undermines the owner. Ask the owner what changed: new people, more volume, a step that got skipped. Help him find the cause and act. And don’t take it personally: some slipping is normal. What matters is that the owner notices it and acts.',
         'A common failure: the new way depended on one enthusiastic person, and when she moves jobs it collapses. Check early whether a second person can run it.\n\nExperts disagree on how long to stay involved. Some consultants plan follow-ups for a year; others say that makes the client dependent. A good test is the sharp question at each follow-up: “What have you changed in the process since I left, without me?”',
@@ -717,13 +717,13 @@ export default {
         },
         {
           q: 'At the handover the client proposes: “just call us if it goes wrong”. Why do you prefer to agree a trigger up front for coming back?',
-          options: ['So that the owner gets the blame if the results slip', 'Because quality audits require a fixed follow-up after six months', 'So that coming back is a plan and not a sign of failure', 'To be able to sell the client more consulting days later'],
+          options: ['So that the owner does not have to watch the KPI himself', 'Because a trigger guarantees that the result stays above the agreed level', 'So that coming back is a plan and not a sign of failure', 'So that you can step back in before the owner has noticed the dip'],
           answer: 'So that coming back is a plan and not a sign of failure',
-          why: 'An agreed trigger, such as three weeks under 85%, makes coming back normal and on time. “Just call” leaves the owner unsure when he may call.',
+          why: 'An agreed trigger, such as three weeks under 85%, makes coming back normal and on time. “Just call” leaves the owner unsure when he may call. A trigger replaces neither the owner’s own KPI review nor guarantees a result.',
         },
         {
           q: 'At the follow-up after three months on-time delivery has slid from 90% to 81%. What do you do?',
-          options: ['Fix it yourself quickly, before the sponsor notices it is slipping', 'Help the owner find out what has changed and let him act', 'Report the owner to the sponsor, so it is on record', 'Restart the project with a new team and a new plan'],
+          options: ['Take over the KPI review yourself until the result is back at 90%', 'Help the owner find out what has changed and let him act', 'Tell the sponsor the results did not hold and offer a second phase', 'Run a short improvement round on the slipping steps with your own team'],
           answer: 'Help the owner find out what has changed and let him act',
           why: 'Fixing it yourself takes ownership away from the person who must sustain it. Some slippage is normal; what matters is that the owner sees it and acts.',
         },
@@ -813,7 +813,7 @@ export default {
         },
         {
           q: 'Team leader Kees fills in his leader standard work of fifteen items in one go every Friday. What do you do?',
-          options: ['Cut it back together to three or four items that he really does daily', 'Report it to his manager, because a deal is a deal', 'Introduce a digital app that records the times of the checks', 'Accept it, as long as the card is complete at the end of the week and signed'],
+          options: ['Cut it back together to three or four items that he really does daily', 'Ask him to fill in the card on Monday for the whole week ahead', 'Introduce a digital app that records the times of the checks', 'Accept it, as long as the card is complete at the end of the week and signed'],
           answer: 'Cut it back together to three or four items that he really does daily',
           why: 'A list that does not fit his working day becomes paperwork; three items that really happen beat fifteen on paper. An app records the behaviour without changing it.',
         },
@@ -890,7 +890,7 @@ export default {
           why: 'Green is on plan; attention belongs to what deviates. That keeps the start-of-shift short, a steering moment and not a reporting round.',
         },
         {
-          q: 'The team reports a material problem, but the department leader knows no agreement on when something must go up. What makes an escalation rule complete?',
+          q: 'The team reports a material problem, but there is no agreement on when something must go up. What makes an escalation rule complete?',
           options: ['A list of the managers per tier and their deputies in case of absence', 'When it goes up, and that the answer is on the team board the next day', 'A maximum on the number of problems the team may report to tier 2 per week', 'Written approval from the department leader for a report going up'],
           answer: 'When it goes up, and that the answer is on the team board the next day',
           why: 'Without a way back the team learns that reporting is pointless. A number list or an approval step arranges the route, but not the answer.',
@@ -898,7 +898,7 @@ export default {
         {
           kind: 'best',
           q: 'The start-of-shift now takes 45 minutes because everyone reads out their figures. What is your best proposal?',
-          options: ['Move the meeting to once a week, but then a bit longer', 'Introduce a digital dashboard, so reading out figures is no longer needed', 'Back to 15 minutes, the red items, with an action, owner and date per item', 'Lead the meeting yourself from now on and speed it up'],
+          options: ['Split it into separate meetings per KPI, led by the KPI owners', 'Introduce a digital dashboard, so reading out figures is no longer needed', 'Back to 15 minutes, the red items, with an action, owner and date per item', 'Lead the meeting yourself from now on and speed it up'],
           answer: 'Back to 15 minutes, the red items, with an action, owner and date per item',
           close: 'Introduce a digital dashboard, so reading out figures is no longer needed',
           why: 'A start-of-shift is a steering moment, not reporting: short, on deviations and with actions. A dashboard (runner-up) helps to see the red and wins when the board is needed at a distance or for several sites, but without the rule of red items with actions it remains a reading round.',
@@ -1037,7 +1037,7 @@ export default {
         'Benefits realisation is the work of making sure the improvement a project promises actually arrives after delivery. The idea comes from programme management, among others from Gerald Bradley, who wrote a book on it in 2006.\n\nA simple chain helps: output, outcome, benefit. Output is what the project delivers: a standard, a board, a training. On its own it yields nothing yet.',
         'The outcome is the change: people work differently, changeovers follow the standard, the team holds a start-of-shift meeting every morning. The benefit is the measurable improvement the organisation gets from that: 30% shorter changeovers, 2 percentage points less scrap, €40,000 a year.\n\nEvery benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. How to tell a real effect from noise is in Close: proving results; here the point is who keeps measuring once you are gone.',
         'Benefits usually come after go-live and grow slowly. A new changeover method is still awkward in week one; only after a few months do you see the full gain. That is why benefits realisation is often work for after the project.\n\nThe benefit owner is the person in the line responsible for the benefit coming in. Usually the sponsor or the manager of the process, never the consultant. You will be gone; the benefit must stay.',
-        'Record per benefit: what it is, how you measure it, the baseline, the target, when you expect it, and who owns it. One line per benefit in a table is enough.\n\nThis fits Lean: in an A3, the problem-solving sheet on one A3 page, the target and the check are also set up front. You know beforehand what success is, rather than hunting for the nicest number afterwards.',
+        'Record per benefit: what it is, how you measure it, the baseline, the target, when you expect it, and who owns it. One line per benefit in a table is enough. In DMAIC you measure them in Control against the baseline from Measure, with the same definition.\n\nThis fits Lean: in an A3, the problem-solving sheet on one A3 page, the target and the check are also set up front. You know beforehand what success is, rather than hunting for the nicest number afterwards.',
         'What often goes wrong: all attention goes to delivery, and nobody measures six months later whether the benefit is there. Or the project claims a saving that really comes from higher volumes.\n\nExperts argue whether to express benefits in euros. Finance people want that; others say safety or quality are benefits too, even when the amount is hard to pin down. Sharp question for the sponsor: “Which number will show you in six months that this project was worth it?”',
       ],
       example: {
@@ -1062,7 +1062,7 @@ export default {
         },
         {
           q: 'The project delivers in March, but the benefit only comes in over the months after. Who should be the benefit owner?',
-          options: ['The consultant who led the project', 'The sponsor or manager in the line who steers the process', 'The controller, because he keeps the figures', 'The steering group as a whole, so the benefit is widely supported'],
+          options: ['The consultant who led the project and knows the figures best', 'The sponsor or manager in the line who steers the process', 'The controller, because he keeps the figures and reports on them', 'The steering group as a whole, so the benefit is widely supported'],
           answer: 'The sponsor or manager in the line who steers the process',
           why: 'Benefits often only come after the project; someone who stays must steer them. The controller guards the figure, but does not steer the process.',
         },
@@ -1107,6 +1107,7 @@ export default {
     {
       id: 'pm.land.savings',
       gist: 'A hard saving shows in the profit and loss account; freed-up hours stay soft until you sell more with them or cut costs.',
+      pictures: [{ id: 'pm.land.savings.kinds', after: 1, alt: 'Outline of savings: hard savings, visible in the profit and loss account, and soft savings, split into cost avoidance and freed capacity.' }],
       title: 'Hard and soft savings',
       pre: [
         {
@@ -1131,7 +1132,7 @@ export default {
       recall: [
         {
           q: 'An improvement in the warehouse means a second forklift does not have to be bought. What kind of saving is that?',
-          options: ['A hard saving in this year’s profit and loss account', 'Freed capacity of the staff in the warehouse', 'Cost avoidance: real money, but no drop in existing costs', 'No saving, because the forklift had not been bought yet and so cost nothing'],
+          options: ['A hard saving in this year’s profit and loss account', 'Freed capacity of the forklift drivers in the warehouse', 'Cost avoidance: real money, but no drop in existing costs', 'No saving, because the forklift had not been bought yet and so cost nothing'],
           answer: 'Cost avoidance: real money, but no drop in existing costs',
           why: 'You do not spend money you otherwise would have spent; current costs do not fall. That is why it is not a hard saving, but it is real money.',
         },
@@ -1145,7 +1146,7 @@ export default {
         },
         {
           q: 'The project wants to report a € 150,000 saving to the steering group. Why do you have the controller check it first?',
-          options: ['So that the figure is credible when someone in the steering group probes', 'Because the controller decides which projects get budget next year, based on the figures he checks', 'Because the law prescribes that savings are approved', 'So that the controller can include the saving in his own budget'],
+          options: ['So that the figure is credible when someone in the steering group probes', 'Because the controller decides which projects get budget next year', 'So that the full-year amount can already be reported from the first month on', 'So that the controller can include the saving in his own budget'],
           answer: 'So that the figure is credible when someone in the steering group probes',
           why: 'A figure that the finance side has approved survives critical questions; a figure from your own spreadsheet becomes a discussion about assumptions.',
         },
@@ -1196,8 +1197,8 @@ export default {
       pre: [
         {
           q: 'The project nearly reached its goal and the client is satisfied. The sponsor wants to close without a review. What still belongs to it according to hansei?',
-          options: ['Nothing more, because reflecting is for projects that failed', 'Honestly looking at what could have been better, even though it went well', 'A party with the team to celebrate the result', 'A satisfaction survey with the client to prove the success'],
-          answer: 'Honestly looking at what could have been better, even though it went well',
+          options: ['Nothing more, because reflecting is for projects that failed', 'Honestly looking at what could have been better, even if it went well', 'A party with the team to celebrate the result and thank everyone', 'A satisfaction survey with the client to prove the success'],
+          answer: 'Honestly looking at what could have been better, even if it went well',
           why: 'Hansei is reflection on your own shortcomings, especially after a success. A party or satisfaction survey celebrates or proves, but teaches nothing.',
         },
       ],
