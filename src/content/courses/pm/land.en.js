@@ -92,7 +92,7 @@ export default {
       pre: [
         {
           q: 'An operator says standardised work only exists to check that he works fast enough. What is it for in Lean, first of all?',
-          options: ['A fixed base against which you recognise deviations and improvements', 'Proof for the customer that the process is under control', 'A norm for the pace at which operators must keep working', 'A reference for new employees on how a task should be done'],
+          options: ['A fixed base against which you recognise deviations and improvements', 'Proof to the customer and the auditor that the process is under control', 'A norm for the pace at which operators must keep working during the shift', 'A reference for new employees on how a task should be done correctly'],
           answer: 'A fixed base against which you recognise deviations and improvements',
           why: 'Without a recorded current best way you cannot see what deviates or whether a change is really better. The reference for newcomers is the work instruction, a different sheet.',
         },
@@ -550,7 +550,7 @@ export default {
         },
         {
           q: 'Six team leaders must tell their planners about the new release rule on Monday. How do you best equip them?',
-          options: ['Send the full project plan with a request to read it carefully before Monday', 'Invite them to the steering group so they hear the background themselves', 'Answer their own questions and give three key messages and expected questions', 'Let them decide what to say; they know their planners better'],
+          options: ['Send the full project plan with a request to read it carefully before Monday', 'Invite them to the next steering group meeting so they hear the background themselves', 'Answer their own questions and give three key messages and expected questions', 'Let them decide for themselves what to say; they know their planners better'],
           answer: 'Answer their own questions and give three key messages and expected questions',
           why: 'They can only explain what they understand and support themselves. A thick plan or a steering group visit gives background, but no words for Monday.',
         },
@@ -636,7 +636,7 @@ export default {
         },
         {
           q: 'You hand the weekly planning meeting over to Sanne, the planning manager, over nine weeks. Which approach fits a step-by-step handover?',
-          options: ['First she watches you, then she does it with you beside her, then on her own', 'She runs the meeting herself from week 1, with your phone number at hand', 'You run it until the last week and then give her a clear manual', 'You alternate weekly, as long as it takes to make her confident'],
+          options: ['First she watches you, then she does it with you beside her, then on her own', 'She runs the meeting herself from week 1, with your phone number at hand in case she needs help', 'You run it until the last week and then give her a clear manual', 'You alternate weekly, as long as it takes to make her confident'],
           answer: 'First she watches you, then she does it with you beside her, then on her own',
           why: 'Handing over step by step builds skill and confidence: watching, doing with you beside her, alone. An open end without a date never finishes the handover.',
         },
@@ -813,7 +813,7 @@ export default {
         },
         {
           q: 'Team leader Kees fills in his leader standard work of fifteen items in one go every Friday. What do you do?',
-          options: ['Cut it back together to three or four items that he really does daily', 'Report it to his manager, because a deal is a deal', 'Introduce a digital app that records the times of the checks', 'Accept it, as long as the card is complete at the end of the week'],
+          options: ['Cut it back together to three or four items that he really does daily', 'Report it to his manager, because a deal is a deal', 'Introduce a digital app that records the times of the checks', 'Accept it, as long as the card is complete at the end of the week and signed'],
           answer: 'Cut it back together to three or four items that he really does daily',
           why: 'A list that does not fit his working day becomes paperwork; three items that really happen beat fifteen on paper. An app records the behaviour without changing it.',
         },
@@ -879,7 +879,7 @@ export default {
       recall: [
         {
           q: 'A cable plant arranges the morning with three tiers. In which order do the meetings run and why?',
-          options: ['From the bottom up: team, team leaders, management, so problems go up the same morning', 'From the top down: management, team leaders, team, so the day’s targets cascade', 'In one joint meeting of the whole plant, so nobody misses anything', 'First the team leaders, then management and last the team on the floor'],
+          options: ['From the bottom up: team, team leaders, management, so problems go up the same morning', 'From the top down: management, team leaders, team, so the day’s targets cascade down to the floor', 'In one joint meeting of the whole plant, so nobody misses anything', 'First the team leaders, then management and last the team on the floor'],
           answer: 'From the bottom up: team, team leaders, management, so problems go up the same morning',
           why: 'Problems arise on the floor; from the bottom up they reach whoever has the means the same morning. Top-down passes targets down, but leaves problems lying.',
         },
@@ -891,7 +891,7 @@ export default {
         },
         {
           q: 'The team reports a material problem, but the department leader knows no agreement on when something must go up. What makes an escalation rule complete?',
-          options: ['A list of the managers per tier and their deputies in case of absence', 'When it goes up, and that the answer is on the team board the next day', 'A maximum on the number of problems the team may report per week', 'Written approval from the department leader for a report going up'],
+          options: ['A list of the managers per tier and their deputies in case of absence', 'When it goes up, and that the answer is on the team board the next day', 'A maximum on the number of problems the team may report to tier 2 per week', 'Written approval from the department leader for a report going up'],
           answer: 'When it goes up, and that the answer is on the team board the next day',
           why: 'Without a way back the team learns that reporting is pointless. A number list or an approval step arranges the route, but not the answer.',
         },
@@ -1056,7 +1056,7 @@ export default {
         },
         {
           q: 'A changeover project delivers a cart, a training and a new standard and achieves a saving of € 30,000 a year. Which of these is the outcome, and not an output or benefit?',
-          options: ['The new changeover cart the project built for line 2', 'A saving of € 30,000 a year on scrapped material', 'The training the operators took last month', 'That the operators do every changeover to the new standard'],
+          options: ['The new changeover cart the project built for line 2 and handed over', 'A saving of € 30,000 a year on scrapped material, as the controller sees it', 'The training that the operators took last month in the classroom', 'That the operators do every changeover to the new standard'],
           answer: 'That the operators do every changeover to the new standard',
           why: 'An outcome is changed behaviour. The cart and the training are output; the saving is the benefit.',
         },
@@ -1145,7 +1145,7 @@ export default {
         },
         {
           q: 'The project wants to report a € 150,000 saving to the steering group. Why do you have the controller check it first?',
-          options: ['So that the figure is credible when someone in the steering group probes', 'Because the controller decides which projects get budget next year', 'Because the law prescribes that savings are approved', 'So that the controller can include the saving in his own budget'],
+          options: ['So that the figure is credible when someone in the steering group probes', 'Because the controller decides which projects get budget next year, based on the figures he checks', 'Because the law prescribes that savings are approved', 'So that the controller can include the saving in his own budget'],
           answer: 'So that the figure is credible when someone in the steering group probes',
           why: 'A figure that the finance side has approved survives critical questions; a figure from your own spreadsheet becomes a discussion about assumptions.',
         },
@@ -1224,7 +1224,7 @@ export default {
         },
         {
           q: 'After a project the review produces four proposals. Which learning point is the most usable?',
-          options: ['“Replacements go into the training timetable; owner: the team leader”', '“Communication with the shop floor must really be better next time”', '“We must involve the people in the change a lot earlier on”', '“Everyone must feel a stronger ownership of the result itself”'],
+          options: ['“Replacements go into the training timetable; owner: the team leader”', '“Communication with the shop floor must really be a lot better next time”', '“We must involve the people in the change a lot earlier on”', '“Everyone must feel a stronger ownership of the result itself”'],
           answer: '“Replacements go into the training timetable; owner: the team leader”',
           why: 'Concrete, doable and with an owner. The other three are true, but too vague to change anything in the standard, the checklist or the timetable.',
         },

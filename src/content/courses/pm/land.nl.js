@@ -92,7 +92,7 @@ export default {
       pre: [
         {
           q: 'Een operator zegt dat standaardwerk alleen dient om te controleren of hij snel genoeg werkt. Waar dient het in Lean in de eerste plaats voor?',
-          options: ['Een vaste basis waartegen je afwijkingen en verbeteringen herkent', 'Een bewijs voor de klant dat het proces beheerst wordt', 'Een norm voor het tempo waarop operators moeten blijven werken', 'Een naslagwerk voor nieuwe medewerkers over hoe een taak hoort'],
+          options: ['Een vaste basis waartegen je afwijkingen en verbeteringen herkent', 'Een bewijs voor de klant en de auditor dat het proces beheerst wordt', 'Een norm voor het tempo waarop operators tijdens de dienst moeten blijven werken', 'Een naslagwerk voor nieuwe medewerkers over hoe een taak hoort'],
           answer: 'Een vaste basis waartegen je afwijkingen en verbeteringen herkent',
           why: 'Zonder een vastgelegde huidige beste manier zie je niet wat afwijkt en of een verandering echt beter is. Het naslagwerk voor nieuwkomers is de werkinstructie, een ander blad.',
         },
@@ -301,7 +301,7 @@ export default {
         },
         {
           q: 'Op een lijn met dertig operators komen al een halfjaar geen verbetervoorstellen meer binnen, terwijl de standaard drie jaar oud is. Wat is de meest waarschijnlijke verklaring?',
-          options: ['Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen', 'De standaard is inmiddels zo goed dat er niets meer te verbeteren valt', 'De operators zijn tevreden met hun werk en hebben geen klachten', 'De voorstellen zijn zo klein dat niemand ze nog opschrijft'],
+          options: ['Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen', 'De standaard is na drie jaar gebruik inmiddels zo goed dat er niets meer te verbeteren valt', 'De operators zijn tevreden met hun werk en hebben geen klachten', 'De voorstellen zijn zo klein dat niemand ze nog opschrijft'],
           answer: 'Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen',
           why: 'Elk proces kan beter; stilte wijst meestal op een systeem dat voorstellen ontmoedigt. “Zo goed dat er niets te verbeteren valt” is de comfortabele verklaring, niet de waarschijnlijke.',
         },
@@ -464,7 +464,7 @@ export default {
         },
         {
           q: 'Henk raakt door het planbord echt zijn zaterdagse overwerkgeld kwijt. Hij vraagt in het overleg of dat klopt. Wat zeg je?',
-          options: ['Dat dit nog niet vaststaat en dat je het eerst met de planner wilt bekijken', 'Dat het een besluit van de planner is en hij het daar moet aankaarten', 'Dat hij door meer orders op de lange termijn toch evenveel verdient', 'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is'],
+          options: ['Dat dit nog niet vaststaat en dat je het eerst rustig met de planner wilt bekijken', 'Dat het een besluit van de planner is en hij het daar moet aankaarten', 'Dat hij door meer orders op de lange termijn toch evenveel verdient', 'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is'],
           answer: 'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is',
           why: 'Een echt verlies ontkennen of doorschuiven sloopt vertrouwen; het benoemen en uitleggen waarom je het toch goed vindt houdt het heel. Een belofte over later verdienen is een stelling die je niet kunt waarmaken.',
         },
@@ -550,7 +550,7 @@ export default {
         },
         {
           q: 'Zes teamleiders moeten maandag hun planners vertellen over de nieuwe vrijgaveregel. Hoe rust je hen het best toe?',
-          options: ['Het volledige projectplan sturen met het verzoek het voor maandag goed te lezen', 'Ze uitnodigen voor de stuurgroep, zodat ze de achtergrond zelf horen', 'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven', 'Ze zelf laten bepalen wat ze vertellen; zij kennen hun planners beter'],
+          options: ['Het volledige projectplan sturen met het verzoek het voor maandag goed te lezen', 'Ze uitnodigen voor de eerstvolgende stuurgroepvergadering, zodat ze de achtergrond zelf horen', 'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven', 'Ze zelf laten bepalen wat ze vertellen; zij kennen hun planners beter'],
           answer: 'Hun eigen vragen beantwoorden en drie kernboodschappen plus verwachte vragen geven',
           why: 'Ze kunnen alleen uitleggen wat ze zelf begrijpen en steunen. Een dik plan of een stuurgroepbezoek geeft achtergrond, maar geen woorden voor maandag.',
         },
@@ -602,7 +602,7 @@ export default {
       pre: [
         {
           q: 'Wanneer is een overdracht aan de lijnorganisatie echt klaar?',
-          options: ['Als de eindpresentatie aan de stuurgroep en de plantmanager is gegeven', 'Als de documentatie en het KPI-blad naar de eigenaar zijn gestuurd', 'Als de sponsor het eindrapport heeft getekend en de laatste factuur is betaald', 'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste'],
+          options: ['Als de eindpresentatie aan de stuurgroep en de plantmanager is gegeven', 'Als de documentatie en het KPI-blad naar de eigenaar zijn gestuurd', 'Als de sponsor het eindrapport heeft getekend en de laatste factuur van het project is betaald', 'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste'],
           answer: 'Als de eigenaar het enkele cycli zelfstandig draaide en zelf een probleem oploste',
           why: 'Eigenaarschap bewijs je met doen, niet met documenten, presentaties of handtekeningen.',
         },
@@ -813,7 +813,7 @@ export default {
         },
         {
           q: 'Teamleider Kees vult zijn leiderstandaardwerk van vijftien punten elke vrijdag in één keer in. Wat doe je?',
-          options: ['Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet', 'Het melden bij zijn manager, want afspraak is afspraak', 'Een digitale app invoeren die de tijdstippen van de checks vastlegt', 'Het accepteren, zolang de kaart aan het eind van de week compleet is'],
+          options: ['Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet', 'Het melden bij zijn manager, want afspraak is afspraak', 'Een digitale app invoeren die de tijdstippen van de checks vastlegt', 'Het accepteren, zolang de kaart aan het eind van de week compleet en getekend is'],
           answer: 'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
           why: 'Een lijst die niet bij zijn werkdag past wordt papierwerk; drie punten die echt gebeuren zijn beter dan vijftien op papier. Een app legt het gedrag vast zonder het te veranderen.',
         },
@@ -879,7 +879,7 @@ export default {
       recall: [
         {
           q: 'Een kabelfabriek richt de ochtend in met drie tiers. In welke volgorde lopen de overleggen en waarom?',
-          options: ['Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan', 'Van boven naar beneden: management, teamleiders, team, zodat de dagdoelen die ochtend doorlopen', 'In één gezamenlijk overleg van de hele fabriek, zodat niemand iets mist', 'Eerst de teamleiders, dan het management en als laatste het team op de vloer'],
+          options: ['Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan', 'Van boven naar beneden: management, teamleiders, team, zodat de dagdoelen die ochtend doorlopen naar de vloer', 'In één gezamenlijk overleg van de hele fabriek, zodat niemand iets mist', 'Eerst de teamleiders, dan het management en als laatste het team op de vloer'],
           answer: 'Van onder naar boven: team, teamleiders, management, zodat problemen dezelfde ochtend omhoog gaan',
           why: 'Problemen ontstaan op de vloer; van onder naar boven komen ze dezelfde ochtend bij wie er middelen voor heeft. Van boven naar beneden geeft doelen door, maar laat problemen liggen.',
         },
@@ -1056,7 +1056,7 @@ export default {
         },
         {
           q: 'Een omstelproject levert een kar, een training en een nieuwe standaard op en haalt daarmee een besparing van € 30.000 per jaar. Welke van deze is de uitkomst, en geen output of baat?',
-          options: ['De nieuwe omstelkar die het project voor lijn 2 heeft gebouwd', 'Een besparing van € 30.000 per jaar op afgekeurd materiaal', 'De training die de operators vorige maand hebben gevolgd', 'Dat de operators elke omstelling volgens de nieuwe standaard doen'],
+          options: ['De nieuwe omstelkar die het project voor lijn 2 heeft gebouwd en opgeleverd', 'Een besparing van € 30.000 per jaar op afgekeurd materiaal volgens de controller', 'De training die de operators vorige maand in het klaslokaal hebben gevolgd', 'Dat de operators elke omstelling volgens de nieuwe standaard doen'],
           answer: 'Dat de operators elke omstelling volgens de nieuwe standaard doen',
           why: 'Een uitkomst is ander gedrag. De kar en de training zijn output; de besparing is de baat.',
         },
