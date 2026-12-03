@@ -206,14 +206,6 @@
     "echo": 7,
     "nobody": 2
   },
-  "pm.land": {
-    "offtopic": 42,
-    "absolute": 45,
-    "nobody": 3,
-    "definition": 11,
-    "shortstem": 31,
-    "echo": 2
-  },
   "pm.close": {
     "length": 25,
     "absolute": 49,
