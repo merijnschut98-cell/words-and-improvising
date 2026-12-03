@@ -851,30 +851,30 @@ export default {
   },
   'pm.scaled/safe': {
     2: {
-      nl: 'Nu je Werkkennis opent, plan je twee dagen samen. Je doet mee aan de planning van een hele trein en leest de confidence vote. Dan kun je beantwoorden wat de stemming met vingers zegt en wie de zakelijke context geeft.',
-      en: 'As you step into Working knowledge, you plan together for two days. You take part in the planning of a whole train and read the confidence vote. Then you can answer what the vote with fingers says and who provides the business context.',
+      nl: 'Op Werkkennis plan je twee dagen samen met de hele trein. Je rekent uit wat een team kan beloven, welke doelen uncommitted worden en wat de stemming met vingers zegt. Daarna kun je een PI Planning volgen en voorbereiden.',
+      en: 'At Working knowledge you plan for two days together with the whole train. You work out what a team can promise, which goals become uncommitted and what the vote with fingers says. With that you can follow and prepare a PI Planning.',
     },
     3: {
-      nl: 'Gevorderd gaat over wie waarover beslist. Je onderscheidt rollen op team- en treinniveau, tot en met de Release Train Engineer. Daarna kun je uitleggen wie de features voor de hele trein ordent en waar de System Architect op let.',
-      en: 'Advanced is about who decides what. You tell roles at team level from roles at train level, up to the Release Train Engineer. Afterwards you can explain who orders the features for the whole train and what the System Architect watches.',
+      nl: 'Gevorderd gaat over wie tijdens de PI beslist en hoe je ziet of het werkt. Je kiest tussen Product Management, de Product Owner en de RTE, en leest wat een demo en een meting zeggen. Daarna kun je uitleggen wat je doet als de trein een plan niet haalt.',
+      en: 'Advanced is about who decides during the PI and how you see whether it works. You choose between Product Management, the Product Owner and the RTE, and read what a demo and a measurement say. Afterwards you can explain what you do when the train misses a plan.',
     },
     4: {
-      nl: 'Met Expert weegt een senior hoeveel SAFe nodig is. Het gaat om de vier configuraties en om een bedrijfswaarde die je eerlijk scoort. Aan het eind kun je een configuratie kiezen die bij de organisatie past en niet bij het boek.',
-      en: 'From Expert on, a senior weighs how much SAFe is needed. It is about the four configurations and a business value you score honestly. Once you finish, you can choose a configuration that fits the organisation and not the book.',
+      nl: 'Met Expert weegt een senior hoeveel SAFe een organisatie nodig heeft. Je koppelt elke laag aan het probleem dat die oplost en spoort lagen op die er alleen staan om te staan. Dan kun je een voorstel voor meer lagen beoordelen.',
+      en: 'With Expert a senior weighs how much SAFe an organisation needs. You link each layer to the problem it solves and spot layers that are there just to be there. Then you can assess a proposal for more layers.',
     },
   },
   'pm.scaled/portfolio': {
     2: {
-      nl: 'Zodra je Werkkennis bereikt, knip je een groot initiatief in stappen. Je vergelijkt een volledige uitrol met een kleinste versie om te testen. Na afloop kun je beantwoorden wat een MVP kost ten opzichte van de uitrol en wat het verschil met een epic is.',
-      en: 'When you reach Working knowledge, you cut a large initiative into steps. You compare a full rollout with a smallest version to test. After this you can answer what an MVP costs relative to the rollout and what the difference with an epic is.',
+      nl: 'Zodra je Werkkennis bereikt, bepaal je wat eerst komt. Je rekent de kosten van uitstel uit en deelt ze door de grootte van het werk. Na afloop kun je een rangorde van features verdedigen.',
+      en: 'When you reach Working knowledge, you decide what comes first. You work out the cost of delay and divide it by the size of the work. After this you can defend a ranking of features.',
     },
     3: {
-      nl: 'Bij Gevorderd stel je prioriteit met WSJF. Je weegt waarde, tijdsdruk en risico tegen de grootte van het werk. Daarna kun je uitleggen wat Cost of Delay meet en hoe je twee features op score rangschikt.',
-      en: 'With Advanced you prioritise with WSJF. You weigh value, time pressure and risk against the size of the work. Afterwards you can explain what Cost of Delay measures and how to rank two features on score.',
+      nl: 'Bij Gevorderd toets je een groot idee klein. Je ziet wanneer je doorgaat, bijstuurt of stopt op een meting, en waarom een score uit een sessie geen exact getal is. Daarna kun je een epic een eerlijke kans geven.',
+      en: 'With Advanced you test a big idea small. You see when you continue, adjust or stop on a measurement, and why a score from a session is not an exact number. Afterwards you can give an epic a fair chance.',
     },
     4: {
-      nl: 'Vanaf Expert stuurt een senior met budgetten en guardrails. Het gaat om verdeling van capaciteit over soorten werk en om budgetteren met inspraak. Als je klaar bent, kun je een budgetopzet voor een trein beoordelen.',
-      en: 'Once you open Expert, a senior steers with budgets and guardrails. It is about spreading capacity over types of work and budgeting with participation. When you are done, you can assess a budget set-up for a train.',
+      nl: 'Vanaf Expert stuurt een senior met een Lean budget en spelregels. Je weegt wat een controller en een financieel directeur nodig hebben en ziet wanneer een drempel te laag is. Als je klaar bent, kun je zo’n budgetopzet beoordelen.',
+      en: 'From Expert on, a senior steers with a Lean budget and rules. You weigh what a controller and a financial director need and see when a threshold is too low. When you are done, you can assess such a budget set-up.',
     },
   },
   'pm.scaled/alternatives': {

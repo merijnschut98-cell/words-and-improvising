@@ -6,6 +6,26 @@ Read for this: `src/content/courses/pm/scaled.{nl,en}.js` (16 lessons), its inde
 
 ---
 
+## 0. Het doorlopende voorbeeld (Merijn's answer Q3: a grid operator; replaces Hoogveld in section 2.2)
+
+Written down 28 Nov by S1a; every lesson of the topics `safe` and `portfolio` uses it, and S1b continues it in `hybrid` and `alternatives`. Everything below is invented. No real company is named, and no figure claims to describe a real operator.
+
+**Maasveld Netbeheer**, a regional grid operator for electricity and gas (about 2,500 people). Its programme **Digitaal Net** builds two things: a data platform that brings the measurements of the substations (OT data) together, and a portal where customers apply for a connection, see the capacity at their address and follow their application (context: grid congestion, so connections are scarce and queues exist).
+
+- **The train "Digitaal Net" (one ART):** 8 teams of 8 people (each with a Product Owner and a Scrum Master) = 64, plus 4 people with a train role (RTE, 2 in Product Management, System Architect) = **68 people**, inside the 50 to 125 of one train. The Business Owners are not counted.
+- **Teams (nl / en):** Stationsdata / Substation Data, Netbeeld / Grid View (control-room screens), Storingen / Faults, Aansluitportaal / Connection Portal, Aansluitproces / Connection Process, Koppelvlakken / Interfaces (GIS, network model, work management), Platform / Platform, Systeemteam / System Team (test environment with a control-room simulator).
+- **Rhythm:** PI of **10 weeks** = 4 build iterations of 2 weeks + the IP iteration of 2 weeks; about 5 PIs a year. The System Demo closes every iteration; Inspect and Adapt and PI Planning fill the IP iteration.
+- **People and roles:** Sanne Willemsen (RTE, formerly IT programme manager), Joost de Haan and Fatima El Idrissi (Product Management), Pieter Kooistra (System Architect), Ahmed Yilmaz (Product Owner of the Aansluitportaal team), Wouter Smit (Epic Owner), Ruud Janssen (financial director). Business Owners: Marloes van Dijk (director Netbeheer, the control room), Kees Hoekstra (director Klant en Markt, connections), Anouk Verbeek (head of information security).
+- **Epics:** "Aansluiten in weken, niet in maanden" (business epic: the connection portal) with the MVP "capaciteitscheck voor netgebied Zuid" (hypothesis 60% of small-consumer applications without manual check, measured 45%); "Eén datalaag voor het net" (enabler epic: the OT data platform).
+- **Features:** Capaciteitscheck op adres, Aanvraagstatus volgen, Koppeling met werkbeheer, Rapportage voor de toezichthouder (fixed date, the time-critical one in WSJF), Stationsdata in het platform. Stories: "Aanvrager ziet capaciteit bij zijn adres", "Aanvrager krijgt een melding bij congestie".
+- **Money:** about 110,000 euros per person per year, so about 7.5 million a year or 3.7 million a half year for the train; guardrails 55% features, 25% enablers, 20% maintenance and faults; threshold for large initiatives 500,000 euros or more than two PIs. Investments in cables and stations run via asset management and sit outside this budget.
+- **Bigger system (Expert, `configs`):** a renewal of the grid control system (netbesturingssysteem), software plus substation hardware, by three trains and two suppliers on one date: the case for a Solution Train. Digitaal Net itself stays one train.
+- **For S1b (`hybrid`):** the hardware track is the supplier-built **smart MV substation (slimme middenspanningsruimte)** with type testing and a roll-out plan per area; the software train's firmware and control interface runs inside that stage-gate. Seeds: type test at the supplier, factory acceptance test, site acceptance test, roll-out in waves per grid area, long-lead items (transformers, switchgear). `alternatives`: the Aansluitportaal and Aansluitproces teams (plus Koppelvlakken) as the three-team case for Nexus or LeSS.
+
+Two contrasts stay allowed at Expert, one sentence each: another operator running Full SAFe with four layers (`configs`), and a parent group that renames its departments "tribes" (S1b, `descale`).
+
+---
+
 ## 1. Diagnosis
 
 ### 1.1 The three causes behind everything
