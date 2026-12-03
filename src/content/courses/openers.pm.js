@@ -243,8 +243,8 @@ export default {
       en: 'As you step into Advanced, you show progress in numbers. You set planned and earned value side by side and read what that says about pace. Then you can work out whether a project is ahead or behind and what that means for cost.',
     },
     4: {
-      nl: 'Op Expert stuur je op uitzonderingen. Het gaat om een grens waarbinnen de projectleider vrij is en om wat in een afwijkingsrapport hoort. Straks kun je een prognose van de eindkosten geven en een rapport schrijven dat om een besluit vraagt. In DMAIC valt een fasegrens samen met het einde van een fase.',
-      en: 'At Expert you manage by exception. It is about a limit within which the project manager is free and what belongs in an exception report. By the end you can give a forecast of the final cost and write a report that asks for a decision. In DMAIC a stage boundary is the end of a phase.',
+      nl: 'Op Expert stuur je op uitzonderingen. Het gaat om een grens waarbinnen de projectleider vrij is en om wat in een afwijkingsrapport hoort. Straks kun je een prognose van de eindkosten geven en een rapport schrijven dat om een besluit vraagt. In DMAIC is zo’n fasegrens ook het moment van de fasepoort.',
+      en: 'At Expert you manage by exception. It is about a limit within which the project manager is free and what belongs in an exception report. By the end you can give a forecast of the final cost and write a report that asks for a decision. In DMAIC such a stage boundary is also the moment of the tollgate.',
     },
   },
   'pm.run/scope': {

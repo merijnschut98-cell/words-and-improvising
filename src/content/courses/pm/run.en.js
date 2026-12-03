@@ -113,8 +113,8 @@ export default {
       recall: [
         {
           q: 'The controller in the steering group will ask what an extra mechanic costs. What do you do in the week before the meeting?',
-          options: ['Speak to him briefly on his own, hear his question and put the amount in the proposal', 'Name the amount in the meeting, if he asks for it', 'Email him the full budget and expect no more questions in the room', 'Let the sponsor defend the proposal, so you do not have to explain anything'],
-          answer: 'Speak to him briefly on his own, hear his question and put the amount in the proposal',
+          options: ['Talk to him on his own first, hear his question and put the amount in the proposal', 'Name the amount in the meeting, if he asks for it', 'Email him the full budget and expect no more questions in the room', 'Let the sponsor defend the proposal, so you do not have to explain anything'],
+          answer: 'Talk to him on his own first, hear his question and put the amount in the proposal',
           why: 'Nemawashi: speak to a member briefly in advance and take his concern, here the cost, into the proposal. Answering only in the room turns the meeting into a surprise.',
         },
         {
@@ -222,7 +222,7 @@ export default {
         },
         {
           q: 'The team says a work package is “80% done”, but it has not been delivered. How do you count it in the earned value if you use the 0/100 rule?',
-          options: ['For 80% of its budget, because the team knows the work best', 'For nothing: it only counts once it is finished and accepted', 'For half, as with the 50/50 rule, until the package is delivered', 'For 80% of its budget, with a note that the package has not been accepted yet'],
+          options: ['For 80% of its budget, because the team knows the work best', 'For nothing: it only counts once it is finished and accepted', 'For half, as with the 50/50 rule, until the package is delivered', 'For 80% of its budget, with a note that it is not accepted yet'],
           answer: 'For nothing: it only counts once it is finished and accepted',
           why: 'The 0/100 rule counts a package only when it is finished and accepted. Half belongs to the 50/50 rule; the team’s percentages are exactly the feeling the rule replaces.',
         },
@@ -273,7 +273,7 @@ export default {
       ],
       teach: [
         'Management by exception is a principle from PRINCE2, the British project method. You met it in Intake (Phasing and change control) and Plan (Baseline, tolerances and rolling wave planning): limits are agreed and the project manager steers within them. This lesson is about running it.\n\nAs long as the project stays within the limits, the steering group gets a short progress report (in PRINCE2: a highlight report) and doesn’t need to act. That saves senior people’s time and gives the project manager room.',
-        'Those limits are called tolerances: the allowed deviation from the plan. PRINCE2 7 (2023) names seven aspects: time, cost, quality, scope, risk, benefits and sustainability. Example: “cost plus or minus 10%, time plus two weeks, scope: no must-have part may be dropped”.\n\nTolerances cascade: management above the project sets the project tolerance, the steering group gives the project manager a tolerance per stage, and he gives each team a smaller one per work package. In DMAIC a stage boundary falls at the end of a phase.',
+        'Those limits are called tolerances: the allowed deviation from the plan. PRINCE2 7 (2023) names seven aspects: time, cost, quality, scope, risk, benefits and sustainability. Example: “cost plus or minus 10%, time plus two weeks, scope: no must-have part may be dropped”.\n\nTolerances cascade: management above the project sets the project tolerance, the steering group gives the project manager a tolerance per stage, and he gives each team a smaller one per work package. In DMAIC such a stage boundary is the tollgate at the end of a phase.',
         'If a tolerance threatens to be exceeded, you write an exception report: what is happening, why, the consequences, the options and your recommendation. Key point: you report it when the forecast falls outside the limit, not only once it has happened.\n\nThe cost forecast is called the EAC (estimate at completion). A common formula is BAC divided by CPI, with BAC (budget at completion) as the total budget.',
         'That formula assumes the current cost efficiency continues. If the overrun was a one-off, use AC plus the remaining work at budget instead. Choose, and say which assumption you use.\n\nExample: BAC 200,000 euros, CPI 0.8. EAC = 200,000 / 0.8 = 250,000 euros. With a 10% tolerance the limit is 220,000: time for an exception report.',
         'What goes wrong: tolerances that were never agreed, so every deviation goes to the steering group, or none does. Or a project manager who “adjusts” a forecast until it falls just inside the limit.\n\nExperts differ on how wide tolerances should be: narrow gives control but many escalations, wide gives room but more surprises. A sharp question in the first steering group: “At what deviation do you want me to call you?”',
@@ -395,9 +395,9 @@ export default {
         },
         {
           q: 'Your project is green, but you are working on in the evenings. Which sign points most strongly to scope creep?',
-          options: ['The sponsor asks critical questions about progress in the steering group', 'The team discusses the risks weekly in the team meeting', 'The team finishes earlier than planned', 'New people join your meetings and the goal sentence shifts'],
+          options: ['The sponsor asks critical questions about progress', 'The team discusses the risks weekly in the team meeting', 'A supplier delivers a week later than agreed', 'New people join your meetings and the goal sentence shifts'],
           answer: 'New people join your meetings and the goal sentence shifts',
-          why: 'New stakeholders bring new wishes, and a shifting goal shows the project is changing. Critical questions or weekly risks belong to a healthy project.',
+          why: 'New stakeholders bring new wishes, and a shifting goal shows the project is changing. Critical questions or weekly risks belong to a healthy project, and a late delivery is an issue, not growth of the scope.',
         },
       ],
       situation: {
@@ -439,7 +439,7 @@ export default {
       pre: [
         {
           q: 'The project manager may approve changes up to two days alone; above five days in total the sponsor decides. In a month he approves four changes of two days each. What do you watch?',
-          options: ['Nothing, because his authority of two days was not exceeded', 'The sponsor, whether he is happy with the extra work', 'The change log, whether the four changes were written down with number and date', 'The total: eight days is above the sponsor’s limit'],
+          options: ['Nothing, because his authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded', 'The total: eight days is above the sponsor’s limit'],
           answer: 'The total: eight days is above the sponsor’s limit',
           why: 'Small changes add up. What falls within the authority separately may together need a decision from the sponsor.',
         },
@@ -640,19 +640,19 @@ export default {
         },
         {
           q: 'The sponsor of a warehouse project says: “We have already spent 150 thousand, so we are finishing this.” Where does that reasoning go wrong?',
-          options: ['The 150 thousand does count, because it is the investment that has to be earned back', 'The 150 thousand does not come back whatever you decide, so it does not belong in the weighing', 'Stopping with such a large amount is failing, so carrying on is wiser', 'The project is too far along to build a good business case any more'],
-          answer: 'The 150 thousand does not come back whatever you decide, so it does not belong in the weighing',
+          options: ['The 150 thousand does count, because it is the investment that has to be earned back', 'The 150 thousand is gone whatever you decide, so it does not belong in the weighing', 'Stopping with such a large amount is failing, so carrying on is wiser', 'The project is too far along to build a good business case any more'],
+          answer: 'The 150 thousand is gone whatever you decide, so it does not belong in the weighing',
           why: 'Sunk costs do not change with your decision. Only what is still to come counts; stopping is not failing if you do it well and learn from it.',
         },
         {
           q: 'You are helping a sponsor at the start of a twelve-month improvement project. He thinks kill criteria are unnecessary: “we’ll decide when the time comes.” Which argument is strongest?',
-          options: ['Kill criteria replace the business case, so it does not need updating', 'PRINCE2 requires kill criteria for projects with a fixed budget', 'With kill criteria the steering group is sure the project stays within budget', 'Escalation of commitment plays a part in the middle of the project; in advance it does not'],
-          answer: 'Escalation of commitment plays a part in the middle of the project; in advance it does not',
+          options: ['Kill criteria replace the business case, so it does not need updating', 'PRINCE2 requires kill criteria for projects with a fixed budget', 'With kill criteria the steering group is sure the project stays within budget', 'Escalation of commitment plays a part mid-project; in advance it does not'],
+          answer: 'Escalation of commitment plays a part mid-project; in advance it does not',
           why: 'Agreeing in advance is easier than in the middle of the project, where you invest more and more because you chose the course yourself. Kill criteria do not replace the business case and do not guarantee a budget.',
         },
         {
           q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much have we already spent, and how does that compare with the budget?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much have we already spent, compared with the budget?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
           why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
         },
@@ -696,9 +696,9 @@ export default {
       pre: [
         {
           q: 'Which steering group agenda item, the meeting where the sponsor takes the big decisions, is most likely to produce a decision?',
-          options: ['Explanation of the progress and schedule of the pilot in region North', 'Update from the project team on the results of the pilot so far', '“Pilot: extend to region North from week 12, yes or no?”', 'Look ahead to the next phase of the project and the role of the pilot'],
+          options: ['“Pilot in region North: how are progress and schedule going?”', '“Pilot: what results do we have so far and what do we make of them?”', '“Pilot: extend to region North from week 12, yes or no?”', '“What does the pilot mean for the next phase of the project?”'],
           answer: '“Pilot: extend to region North from week 12, yes or no?”',
-          why: 'An item written as a decision question produces a decision; a topic title produces a discussion.',
+          why: 'Only an item that asks for a yes or no produces a decision; an open question about progress, results or the next phase produces a conversation.',
         },
       ],
       teach: [
@@ -723,7 +723,7 @@ export default {
         },
         {
           q: 'For the steering group you have three information items and one decision. Where do the information items belong?',
-          options: ['As a warm-up at the start of the steering group, so everyone is up to date', 'In a written update, so the meeting time goes to the decision', 'In any other business at the end, if there is time left', 'In the team’s stand-up, where they will be heard fastest'],
+          options: ['As a warm-up to open the steering group, so everyone is up to date', 'In a written update, so the meeting time goes to the decision', 'In any other business at the end, if there is time left', 'In the team’s stand-up, where they will be heard fastest'],
           answer: 'In a written update, so the meeting time goes to the decision',
           why: 'Meeting time is for discussing and deciding; everyone can read on their own. Any other business or a stand-up gives the items no place where they achieve anything.',
         },
@@ -735,8 +735,8 @@ export default {
         },
         {
           q: 'You are starting a project and want a stand-up at the board. What is such a meeting for?',
-          options: ['Checking within a quarter of an hour what is done, what is next and what is blocked', 'Discussing the plan for the coming months at length with the whole team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
-          answer: 'Checking within a quarter of an hour what is done, what is next and what is blocked',
+          options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months at length with the whole team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
+          answer: 'Checking in fifteen minutes what is done, what is next and what is blocked',
           why: 'Short and often, so blockers surface within days instead of weeks. Planning and decisions belong in the weekly meeting and the steering group.',
         },
       ],
@@ -804,8 +804,8 @@ export default {
         },
         {
           q: 'You want a team member to keep a commitment. Which approach works best?',
-          options: ['A small, specific task that he names in his own words, out loud in the meeting', 'An email with the agreement, with his line manager in cc', 'A large task with a generous deadline, so he has plenty of time', 'A phone agreement that you later include in the minutes'],
-          answer: 'A small, specific task that he names in his own words, out loud in the meeting',
+          options: ['A small, specific task that he names himself, out loud in the meeting', 'An email with the agreement, with his line manager in cc', 'A large task with a generous deadline, so he has plenty of time to deliver it', 'A phone agreement that you later include in the minutes'],
+          answer: 'A small, specific task that he names himself, out loud in the meeting',
           why: 'People keep specific promises they made themselves in public. An email from you or a big task with a distant deadline does not make the promise his.',
         },
         {
@@ -815,7 +815,7 @@ export default {
           why: 'Going around someone destroys trust; telling him first keeps it whole. The email with cc or the steering group come afterwards.',
         },
         {
-          q: 'A planner has delivered the fault list and you want to give him something in return. How do you do that?',
+          q: 'A planner has delivered the fault list. How do you make his contribution visible to the senior people?',
           options: ['In private, so nobody feels left out', 'Out loud, including in the steering group', 'In the final report, where it is recorded for good', 'With a personal thank-you once the project is over'],
           answer: 'Out loud, including in the steering group',
           why: 'Visible recognition from senior people is one of the few rewards you can give. In private or at the end of the project it loses that effect.',
@@ -882,7 +882,7 @@ export default {
       recall: [
         {
           q: 'Production and maintenance clash over a maintenance stop on line 1. You are looking for production’s interest. Which statement is an interest rather than a position?',
-          options: ['“No stops on weekdays.”', '“We need a second line for the maintenance.”', '“Four hours per line per week, I’m not negotiating that.”', '“The Thursday delivery to our biggest customer must not be missed.”'],
+          options: ['“No maintenance stops on weekdays on line 1.”', '“We need a second line to take over the maintenance.”', '“Four hours per line per week, and I’m not negotiating that.”', '“The Thursday delivery to our biggest customer must not be missed.”'],
           answer: '“The Thursday delivery to our biggest customer must not be missed.”',
           why: 'It says why someone wants something, and that opens other solutions, such as a stop on Monday morning. The other three say what someone wants, not why.',
         },
@@ -990,8 +990,8 @@ export default {
         {
           kind: 'best',
           q: 'All three workstreams report green, but the data delivery to the planners has already slipped twice. The leads do not yet know whether they can fix it themselves. Which status is best for the programme for now?',
-          options: ['Green, because the three workstreams are on track themselves', 'Red, because slipping twice points to a structural problem', 'Green or amber, depending on what the workstream leads say', 'At least amber: the handover between the workstreams is not working'],
-          answer: 'At least amber: the handover between the workstreams is not working',
+          options: ['Green, because the three workstreams are on track themselves', 'Red, because slipping twice points to a structural problem', 'Green or amber, depending on what the workstream leads say', 'Amber: the handover between the workstreams is not working'],
+          answer: 'Amber: the handover between the workstreams is not working',
           close: 'Red, because slipping twice points to a structural problem',
           why: 'The whole can be red while every part is green; the handover deserves its own status. Red wins as soon as it turns out the leads cannot fix it themselves and the steering group must act.',
         },
@@ -1060,8 +1060,8 @@ export default {
         },
         {
           q: 'An issue about wrong readings from a filling machine needs an owner. Who becomes the owner?',
-          options: ['The project team, because the whole team is affected', 'The IT department, because it manages the systems', 'The consultant, because he is the one who keeps the log', 'One named person, such as the head of the technical department'],
-          answer: 'One named person, such as the head of the technical department',
+          options: ['The project team, because the whole team is affected', 'The IT department, because it manages the systems', 'The consultant, because he is the one who keeps the log', 'One named person, such as the technical manager'],
+          answer: 'One named person, such as the technical manager',
           why: 'An issue has one owner with a name; if the whole team owns it, nobody does. Whoever keeps the log is not automatically the owner.',
         },
         {
@@ -1236,14 +1236,14 @@ export default {
         },
         {
           q: 'A planner raised a problem at tier 1 and tier 3 rejected it. Why must he still get that “no” back?',
-          options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise he raises the problem at tier 1 again', 'Because otherwise people stop escalating', 'Because otherwise tier 3 gets the feeling that tier 1 is not doing its job'],
-          answer: 'Because otherwise people stop escalating',
+          options: ['Because the rejection has to be in the issue log for the next audit', 'Because otherwise he raises the problem at tier 1 again', 'Because otherwise people stop escalating and problems stay put', 'Because otherwise tier 3 gets the feeling that tier 1 is not doing its job'],
+          answer: 'Because otherwise people stop escalating and problems stay put',
           why: 'Without feedback escalating feels like throwing something into a black hole and people stop. A higher tier always sends an answer back, even if it is no.',
         },
         {
           q: 'A grid operator has the boards of three workstreams spread over three rooms and escalations take weeks. Which space solves that best?',
-          options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group per workstream, with its own sponsor', 'An obeya: one room where all the boards of the programme hang together'],
-          answer: 'An obeya: one room where all the boards of the programme hang together',
+          options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group per workstream, with its own sponsor', 'An obeya: one room where all the programme’s boards hang together'],
+          answer: 'An obeya: one room where all the programme’s boards hang together',
           why: 'An obeya, “big room”, shows everything in one place, so problems surface quickly. Extra meetings or archives do not make problems visible.',
         },
       ],
@@ -1316,20 +1316,20 @@ export default {
         },
         {
           q: 'The production manager wants to call the supplier’s director at every delay. You explain what the escalation matrix is for. Which explanation is best?',
-          options: ['The top managers of both companies talk directly, so decisions come faster', 'It records which party is blamed in case of a penalty, per level', 'Both sides escalate at the same time to their equals, after an agreed time per level', 'It determines how the penalty is calculated and when it starts'],
-          answer: 'Both sides escalate at the same time to their equals, after an agreed time per level',
+          options: ['The top managers of both companies talk directly, so decisions come faster', 'It records which party is blamed in case of a penalty, per level', 'Both sides escalate together to their equals, after an agreed time per level', 'It determines how the penalty is calculated and when it starts'],
+          answer: 'Both sides escalate together to their equals, after an agreed time per level',
           why: 'The matrix records who talks to whom at which level and when it goes up, so both sides escalate together and to their equals. A director calling a project manager throws the relationship off balance.',
         },
         {
           q: 'The cell arrives six weeks late; the joint issue log shows that two weeks come from drawings the plant delivered late. The production manager wants the full penalty. What do you advise?',
-          options: ['Check with purchasing or a lawyer which weeks the supplier is to blame for; the plant’s two weeks carry no penalty', 'Demand the full penalty and, if there is an objection, use the joint issue log as evidence', 'Demand the penalty for four weeks and send the notice of default yourself by email', 'Waive the penalty, to avoid damaging the relationship with the supplier on the next project'],
-          answer: 'Check with purchasing or a lawyer which weeks the supplier is to blame for; the plant’s two weeks carry no penalty',
+          options: ['Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty', 'Demand the full penalty and, if there is an objection, use the joint issue log as evidence', 'Demand the penalty for four weeks and send the notice of default yourself by email', 'Waive the penalty, to avoid damaging the relationship with the supplier on the next project'],
+          answer: 'Let purchasing or a lawyer split the blame by week; the plant’s two weeks carry no penalty',
           why: 'For delay the supplier cannot be blamed for, no penalty is due; and a notice of default is legal work for which you bring in purchasing or lawyers. The log helps to separate the weeks, not to demand the full penalty.',
         },
         {
           q: 'Plant and supplier each keep their own issue log and in the project meeting the dates for the same delivery differ. What does a joint log change?',
-          options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts, so the conversation is about solutions'],
-          answer: 'Both parties start from the same facts, so the conversation is about solutions',
+          options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts and talk about solutions'],
+          answer: 'Both parties start from the same facts and talk about solutions',
           why: 'Two logs give two truths; one log makes the conversation about solutions. A joint log changes nothing about who solves an issue or about the contract.',
         },
       ],

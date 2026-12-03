@@ -222,7 +222,7 @@ export default {
         },
         {
           q: 'Een werkpakket is volgens het team “80% af”, maar niet opgeleverd. Hoe tel je het mee in de verdiende waarde, als je de 0/100-regel gebruikt?',
-          options: ['Voor 80% van zijn budget, want het team kent het werk het best', 'Voor niets: het telt pas mee als het klaar en geaccepteerd is', 'Voor de helft, zoals bij de 50/50-regel, tot het pakket is opgeleverd', 'Voor 80% van zijn budget, met een notitie dat het pakket nog niet is geaccepteerd'],
+          options: ['Voor 80% van zijn budget, want het team kent het werk het best', 'Voor niets: het telt pas mee als het klaar en geaccepteerd is', 'Voor de helft, zoals bij de 50/50-regel, tot het pakket is opgeleverd', 'Voor 80% van zijn budget, met een notitie dat het nog niet is geaccepteerd'],
           answer: 'Voor niets: het telt pas mee als het klaar en geaccepteerd is',
           why: 'De 0/100-regel telt een pakket pas bij klaar en geaccepteerd. De helft hoort bij de 50/50-regel; procenten van het team zijn juist het gevoel dat de regel vervangt.',
         },
@@ -273,7 +273,7 @@ export default {
       ],
       teach: [
         'Sturen op uitzondering (management by exception) is een principe uit PRINCE2, de Britse projectmethode. Je kwam het tegen in Intake (Fasering en wijzigingen) en Plannen (Basislijn, toleranties en rollende planning): er worden grenzen afgesproken en de projectleider stuurt daarbinnen zelf. Deze les gaat over het uitvoeren ervan.\n\nZolang het project binnen de grenzen blijft, krijgt de stuurgroep een korte voortgangsrapportage (in PRINCE2: highlight report) en hoeft ze niks te doen. Dat spaart tijd van senior mensen en geeft de projectleider ruimte.',
-        'Die grenzen heten toleranties: de toegestane afwijking van het plan. PRINCE2 7 (2023) noemt zeven aspecten: tijd, kosten, kwaliteit, scope, risico, baten en duurzaamheid. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt een fasegrens aan het eind van een fase.',
+        'Die grenzen heten toleranties: de toegestane afwijking van het plan. PRINCE2 7 (2023) noemt zeven aspecten: tijd, kosten, kwaliteit, scope, risico, baten en duurzaamheid. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt zo’n fasegrens samen met de fasepoort aan het eind van een fase.',
         'Dreigt een tolerantie overschreden te worden, dan schrijf je een uitzonderingsrapport (exception report): wat er gebeurt, waarom, de gevolgen, de opties en je advies. Belangrijk: je meldt het als de prognose buiten de grens valt, niet pas als het al gebeurd is.\n\nDe prognose van de kosten heet de EAC (estimate at completion). Een veelgebruikte formule is BAC gedeeld door CPI, met BAC (budget at completion) als het totale budget.',
         'Die formule veronderstelt dat de huidige kostenefficiëntie zo doorloopt. Was de overschrijding eenmalig, dan gebruik je liever AC plus het resterende werk tegen budget. Kies en zeg welke aanname je gebruikt.\n\nVoorbeeld: BAC 200.000 euro, CPI 0,8. EAC = 200.000 / 0,8 = 250.000 euro. Met een tolerantie van 10% ligt de grens op 220.000: tijd voor een uitzonderingsrapport.',
         'Wat misgaat: toleranties die nooit zijn afgesproken, zodat elke afwijking naar de stuurgroep gaat of geen enkele. Of een projectleider die een prognose “bijstelt” tot hij net binnen de grens valt.\n\nExperts verschillen over hoe breed de toleranties moeten zijn: smal geeft controle maar veel escalaties, breed geeft ruimte maar meer verrassingen. Een scherpe vraag in de eerste stuurgroep: “Bij welke afwijking willen jullie dat ik bel?”',
@@ -355,8 +355,8 @@ export default {
       pre: [
         {
           q: 'Een klant zegt in week 5: “Als je toch bezig bent, kun je ook even naar lijn 4 kijken?” Wat is dit, volgens de les?',
-          options: ['Scope creep: een klein verzoek dat de scope ongemerkt laat groeien', 'Een wijzigingsverzoek, want het is door de klant gevraagd', 'Gold plating, want het project levert iets extra’s op', 'Een terechte scopewijziging, want de klant betaalt het project'],
-          answer: 'Scope creep: een klein verzoek dat de scope ongemerkt laat groeien',
+          options: ['Scope creep: een klein verzoek dat ongemerkt scope toevoegt', 'Een wijzigingsverzoek, want het is door de klant gevraagd', 'Gold plating, want het project levert iets extra’s op', 'Een terechte scopewijziging, want de klant betaalt het project'],
+          answer: 'Scope creep: een klein verzoek dat ongemerkt scope toevoegt',
           why: 'Een klein verzoek dat niemand formeel afspreekt is scope creep. Een wijzigingsverzoek is schriftelijk met impact en de sponsor beslist; gold plating is wat het team zelf toevoegt.',
         },
       ],
@@ -395,9 +395,9 @@ export default {
         },
         {
           q: 'Je project staat op groen, maar je werkt ’s avonds door. Welk teken wijst het sterkst op scope creep?',
-          options: ['De sponsor stelt in de stuurgroep kritische vragen over de voortgang', 'Het team bespreekt de risico’s wekelijks in het teamoverleg', 'Het team is eerder klaar dan gepland', 'Nieuwe mensen schuiven aan bij je overleggen en de doelzin verschuift'],
-          answer: 'Nieuwe mensen schuiven aan bij je overleggen en de doelzin verschuift',
-          why: 'Nieuwe stakeholders brengen nieuwe wensen en een verschuivend doel laat zien dat het project verandert. Kritische vragen of wekelijkse risico’s horen bij een gezond project.',
+          options: ['De sponsor stelt in de stuurgroep kritische vragen over de voortgang', 'Het team bespreekt de risico’s wekelijks in het teamoverleg', 'Een leverancier levert een week later dan afgesproken', 'Nieuwe mensen aan tafel en een doelzin die verschuift'],
+          answer: 'Nieuwe mensen aan tafel en een doelzin die verschuift',
+          why: 'Nieuwe stakeholders brengen nieuwe wensen en een verschuivend doel laat zien dat het project verandert. Kritische vragen of wekelijkse risico’s horen bij een gezond project, en een late levering is een issue, geen groei van de scope.',
         },
       ],
       situation: {
@@ -439,7 +439,7 @@ export default {
       pre: [
         {
           q: 'De projectleider mag wijzigingen tot twee dagen zelf goedkeuren; boven vijf dagen in totaal beslist de sponsor. In een maand keurt hij vier wijzigingen van twee dagen goed. Waar let je op?',
-          options: ['Op niets, want zijn mandaat van twee dagen is niet overschreden', 'Op de klant, of hij blij is met wat hij erbij kreeg', 'Op de wijzigingslog, of de vier wijzigingen met nummer en datum zijn opgeschreven', 'Op het totaal: acht dagen ligt boven de grens van de sponsor'],
+          options: ['Op niets, want zijn mandaat van twee dagen is niet overschreden', 'Op de einddatum: pas als die verschuift is een besluit van de sponsor nodig', 'Op de wijzigingslog, of de vier wijzigingen met nummer en datum zijn opgeschreven', 'Op het totaal: acht dagen ligt boven de grens van de sponsor'],
           answer: 'Op het totaal: acht dagen ligt boven de grens van de sponsor',
           why: 'Kleine wijzigingen tellen op. Wat afzonderlijk binnen het mandaat valt, kan samen een besluit van de sponsor vragen.',
         },
@@ -566,7 +566,7 @@ export default {
         },
         {
           q: 'Na een uitzonderingsrapport loopt het project structureel twee weken achter en de stuurgroep kiest een nieuwe koers. Wat doe je met het basisplan?',
-          options: ['Het plan maandelijks bijstellen, zodat de kleuren groen blijven', 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren', 'Het oude plan laten staan en de prognose aanpassen', 'Het oude plan vervangen en weggooien, want het nieuwe is nu de enige waarheid'],
+          options: ['Het plan maandelijks bijstellen, zodat de kleuren groen blijven', 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren', 'Het oude plan laten staan en de prognose aanpassen', 'Het oude plan vervangen en weggooien: het nieuwe is de enige waarheid'],
           answer: 'Een nieuw basisplan laten goedkeuren en het oude plan bewaren',
           why: 'Bij een structurele koerswijziging hoort een goedgekeurd nieuw basisplan, met het oude bewaard om te laten zien hoe het project veranderde. Maandelijks bijstellen om groen te blijven betekent dat je niets meer meet.',
         },
@@ -652,7 +652,7 @@ export default {
         },
         {
           q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor onder vier ogen?',
-          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven, en hoe verhoudt dat zich tot de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
+          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
           why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. De uitgaven of het team uitbreiden houden de focus op het verleden of op doorgaan.',
         },
@@ -696,9 +696,9 @@ export default {
       pre: [
         {
           q: 'Welk agendapunt voor de stuurgroep, het overleg waarin de sponsor de grote besluiten neemt, levert het meest waarschijnlijk een besluit op?',
-          options: ['Toelichting op de voortgang en de planning van de pilot in regio Noord', 'Update vanuit het projectteam over de resultaten van de pilot tot nu toe', '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”', 'Vooruitblik op de volgende fase van het project en de rol van de pilot'],
+          options: ['“Pilot regio Noord: hoe staat het met de voortgang en de planning?”', '“Pilot: welke resultaten hebben we tot nu toe en wat vinden we daarvan?”', '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”', '“Wat betekent de pilot voor de volgende fase van het project?”'],
           answer: '“Pilot: vanaf week 12 uitbreiden naar regio Noord, ja of nee?”',
-          why: 'Een punt dat als besluitvraag is geschreven levert een besluit op; een onderwerptitel levert een discussie op.',
+          why: 'Alleen een punt dat om ja of nee vraagt levert een besluit op; een open vraag over voortgang, resultaten of de volgende fase levert een gesprek op.',
         },
       ],
       teach: [
@@ -804,8 +804,8 @@ export default {
         },
         {
           q: 'Je wilt dat een teamlid zich aan een toezegging houdt. Welke aanpak werkt het best?',
-          options: ['Een kleine, concrete taak die hij in eigen woorden hardop in het overleg noemt', 'Een mail met de afspraak, met zijn leidinggevende in de cc', 'Een grote taak met een ruime deadline, zodat hij tijd genoeg heeft', 'Een toezegging per telefoon, die je later in het verslag opneemt'],
-          answer: 'Een kleine, concrete taak die hij in eigen woorden hardop in het overleg noemt',
+          options: ['Een kleine, concrete taak die hij zelf hardop in het overleg noemt', 'Een mail met de afspraak, met zijn leidinggevende in de cc', 'Een grote taak met een ruime deadline, zodat hij tijd genoeg heeft', 'Een toezegging per telefoon, die je later in het verslag opneemt'],
+          answer: 'Een kleine, concrete taak die hij zelf hardop in het overleg noemt',
           why: 'Mensen houden zich aan concrete beloftes die ze zelf in het openbaar deden. Een mail van jou of een grote taak met een verre deadline maakt de belofte niet van hem.',
         },
         {
@@ -815,7 +815,7 @@ export default {
           why: 'Om iemand heen gaan sloopt vertrouwen; het hem eerst vertellen houdt het heel. De mail met cc of de stuurgroep komen daarna.',
         },
         {
-          q: 'Een planner heeft de storingslijst opgeleverd en jij wilt hem iets teruggeven. Hoe doe je dat?',
+          q: 'Een planner heeft de storingslijst opgeleverd. Hoe zorg je dat zijn bijdrage zichtbaar wordt voor de senior mensen?',
           options: ['Onder vier ogen, zodat niemand zich buitengesloten voelt', 'Hardop, ook in de stuurgroep, met zijn naam erbij', 'In het eindrapport van het project, bij de dankwoorden', 'Met een persoonlijk bedankje zodra het project voorbij is'],
           answer: 'Hardop, ook in de stuurgroep, met zijn naam erbij',
           why: 'Zichtbare erkenning van senior mensen is een van de weinige beloningen die jij kunt geven. Onder vier ogen of aan het eind van het project mist dat effect.',
@@ -882,7 +882,7 @@ export default {
       recall: [
         {
           q: 'Bij een onderhoudsstop op lijn 1 botsen productie en onderhoud. Je zoekt het belang van productie. Welke uitspraak is een belang en geen standpunt?',
-          options: ['“Geen stops door de week.”', '“We hebben een tweede lijn nodig voor het onderhoud.”', '“Vier uur per lijn per week, daar onderhandel ik niet over.”', '“De donderdaglevering aan onze grootste klant mag niet missen.”'],
+          options: ['“Geen onderhoudsstops meer door de week op lijn 1.”', '“We hebben een tweede lijn nodig om het onderhoud op te vangen.”', '“Vier uur per lijn per week, daar onderhandel ik echt niet over.”', '“De donderdaglevering aan onze grootste klant mag niet missen.”'],
           answer: '“De donderdaglevering aan onze grootste klant mag niet missen.”',
           why: 'Het zegt waarom iemand iets wil, en dat opent andere oplossingen, zoals een stop op maandagochtend. De andere drie zeggen wat iemand wil, niet waarom.',
         },
@@ -990,8 +990,8 @@ export default {
         {
           kind: 'best',
           q: 'Alle drie de werkstromen melden groen, maar de data-oplevering aan de planners is al twee keer geschoven. De leiders weten nog niet of ze het zelf kunnen oplossen. Welke status geef je het programma voor nu het beste?',
-          options: ['Groen, want de drie werkstromen zijn zelf op koers', 'Rood, want twee keer schuiven wijst op een structureel probleem', 'Groen of oranje, afhankelijk van wat de werkstroomleiders zeggen', 'Minstens oranje: de overdracht tussen de werkstromen loopt niet'],
-          answer: 'Minstens oranje: de overdracht tussen de werkstromen loopt niet',
+          options: ['Groen, want de drie werkstromen zijn zelf op koers', 'Rood, want twee keer schuiven wijst op een structureel probleem', 'Groen of oranje, afhankelijk van wat de werkstroomleiders zeggen', 'Oranje: de overdracht tussen de werkstromen loopt niet'],
+          answer: 'Oranje: de overdracht tussen de werkstromen loopt niet',
           close: 'Rood, want twee keer schuiven wijst op een structureel probleem',
           why: 'Het geheel kan rood zijn terwijl elk deel groen is; de overdracht verdient een eigen status. Rood wint zodra blijkt dat de leiders het niet zelf kunnen oplossen en de stuurgroep moet ingrijpen.',
         },
@@ -1060,8 +1060,8 @@ export default {
         },
         {
           q: 'Een issue over verkeerde cijfers van een vulmachine moet een eigenaar krijgen. Wie wordt dat?',
-          options: ['Het projectteam, want het hele team heeft er last van', 'De afdeling IT, want zij beheert de systemen', 'De consultant, want hij houdt de log bij', 'Eén persoon met naam, bijvoorbeeld de chef technische dienst'],
-          answer: 'Eén persoon met naam, bijvoorbeeld de chef technische dienst',
+          options: ['Het projectteam, want iedereen in het team heeft er last van', 'De afdeling IT, want zij beheert de systemen', 'De consultant, want hij houdt de log bij', 'Eén persoon met naam, zoals de chef technische dienst'],
+          answer: 'Eén persoon met naam, zoals de chef technische dienst',
           why: 'Een issue heeft één eigenaar met een naam; als het hele team eigenaar is, is niemand het. Wie de log bijhoudt is niet automatisch eigenaar.',
         },
         {
@@ -1118,8 +1118,8 @@ export default {
       pre: [
         {
           q: 'Een manager schuift een besluit steeds door “tot we meer data hebben”. Welke vraag helpt het meest?',
-          options: ['“Wanneer ga je beslissen, en kan dat deze week nog?”', '“Zal ik de data verzamelen die je nog mist voor dit besluit?”', '“Wat zou je moeten zien om de ene of de andere kant op te beslissen?”', '“Is er iemand anders die dit besluit kan nemen?”'],
-          answer: '“Wat zou je moeten zien om de ene of de andere kant op te beslissen?”',
+          options: ['“Wanneer ga je beslissen, en kan dat deze week nog?”', '“Zal ik de data verzamelen die je nog mist voor dit besluit?”', '“Wat zou je moeten zien om ja of nee te zeggen?”', '“Is er iemand anders die dit besluit kan nemen?”'],
+          answer: '“Wat zou je moeten zien om ja of nee te zeggen?”',
           why: 'Het maakt van vage twijfel een concrete voorwaarde, of laat zien dat geen enkele data het besluit verandert.',
         },
       ],
@@ -1236,8 +1236,8 @@ export default {
         },
         {
           q: 'Een planner meldde een probleem op tier 1 en tier 3 wees het af. Waarom moet hij dat “nee” toch terugkrijgen?',
-          options: ['Omdat de afwijzing in de issuelog moet staan voor de volgende audit', 'Omdat hij het probleem anders opnieuw op tier 1 meldt', 'Omdat mensen anders ophouden met escaleren', 'Omdat tier 3 anders het gevoel krijgt dat tier 1 zijn werk niet doet'],
-          answer: 'Omdat mensen anders ophouden met escaleren',
+          options: ['Omdat de afwijzing in de issuelog moet staan voor de volgende audit', 'Omdat hij het probleem anders opnieuw op tier 1 meldt', 'Omdat mensen anders niet meer escaleren en problemen blijven liggen', 'Omdat tier 3 anders het gevoel krijgt dat tier 1 zijn werk niet doet'],
+          answer: 'Omdat mensen anders niet meer escaleren en problemen blijven liggen',
           why: 'Zonder terugkoppeling voelt escaleren als in een zwart gat gooien en stoppen mensen ermee. Een hogere laag stuurt altijd antwoord terug, ook als het nee is.',
         },
         {
@@ -1316,20 +1316,20 @@ export default {
         },
         {
           q: 'De productiemanager wil bij elke vertraging de directeur van de leverancier bellen. Je legt uit waarvoor de escalatiematrix dient. Welke uitleg is het best?',
-          options: ['De hoogste managers van beide bedrijven praten direct, zodat sneller besloten wordt', 'Het legt vast welke partij bij een boete de schuld krijgt, per niveau', 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn per niveau', 'Het bepaalt hoe de boete wordt berekend en wanneer die ingaat'],
-          answer: 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn per niveau',
+          options: ['De hoogste managers van beide bedrijven praten direct, zodat sneller besloten wordt', 'Het legt vast welke partij bij een boete de schuld krijgt, per niveau', 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn', 'Het bepaalt hoe de boete wordt berekend en wanneer die ingaat'],
+          answer: 'Beide kanten escaleren tegelijk naar elkaars gelijke, na een afgesproken termijn',
           why: 'De matrix legt vast wie op welk niveau met wie praat en wanneer het omhoog gaat, zodat beide kanten tegelijk en naar elkaars gelijke escaleren. Een directeur die een projectleider belt zet de verhoudingen scheef.',
         },
         {
           q: 'De cel komt zes weken te laat; uit de gezamenlijke issuelog blijkt dat twee weken komen door tekeningen die de fabriek te laat aanleverde. De productiemanager wil de volle boete. Wat adviseer je?',
-          options: ['Met inkoop of een jurist bekijken welke weken te verwijten zijn: voor de twee weken van de fabriek geldt geen boete', 'De volle boete eisen en bij bezwaar de gezamenlijke issuelog inzetten als bewijs voor de vertraging', 'De boete over vier weken eisen en de ingebrekestelling zelf per mail sturen, zodat de termijn gaat lopen', 'De boete laten vallen, om de relatie met de leverancier voor volgende projecten niet te beschadigen'],
-          answer: 'Met inkoop of een jurist bekijken welke weken te verwijten zijn: voor de twee weken van de fabriek geldt geen boete',
+          options: ['Inkoop of een jurist de schuld per week laten bepalen: voor de twee weken van de fabriek geldt geen boete', 'De volle boete eisen en bij bezwaar de gezamenlijke issuelog inzetten als bewijs voor de vertraging', 'De boete over vier weken eisen en de ingebrekestelling zelf per mail sturen, zodat de termijn gaat lopen', 'De boete laten vallen, om de relatie met de leverancier voor volgende projecten niet te beschadigen'],
+          answer: 'Inkoop of een jurist de schuld per week laten bepalen: voor de twee weken van de fabriek geldt geen boete',
           why: 'Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd; en een ingebrekestelling is juridisch werk waarvoor je inkoop of juristen inschakelt. De log helpt om de weken te scheiden, niet om de volle boete te eisen.',
         },
         {
           q: 'Fabriek en leverancier houden elk een eigen issuelog en in het projectoverleg verschillen de data van dezelfde levering. Wat verandert een gezamenlijke log?',
-          options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten, zodat het gesprek over oplossingen gaat'],
-          answer: 'Beide partijen gaan uit van dezelfde feiten, zodat het gesprek over oplossingen gaat',
+          options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen'],
+          answer: 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen',
           why: 'Twee logs geven twee waarheden; één log maakt het gesprek over oplossingen. Een gezamenlijke log verandert niets aan wie een issue oplost of aan het contract.',
         },
       ],
