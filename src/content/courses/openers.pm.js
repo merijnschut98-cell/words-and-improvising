@@ -347,8 +347,8 @@ export default {
   },
   'pm.close/proof': {
     2: {
-      nl: 'Nu je Werkkennis opent, lees je een run chart. Je bepaalt wat de mediaan is en wanneer een reeks een verschuiving laat zien. Dan kun je beantwoorden wanneer je van een verschuiving spreekt en hoe je een nulmeting leest.',
-      en: 'As you step into Working knowledge, you read a run chart. You determine what the median is and when a series shows a shift. Then you can answer when to call something a shift and how to read a baseline.',
+      nl: 'Nu je Werkkennis opent, lees je een run chart. Je bepaalt wat de mediaan is en wanneer een reeks een verschuiving laat zien. Dan kun je beantwoorden wanneer je van een verschuiving spreekt en hoe je een nulmeting leest. In DMAIC bewijs je het resultaat in Control tegen de nulmeting uit Measure.',
+      en: 'As you step into Working knowledge, you read a run chart. You determine what the median is and when a series shows a shift. Then you can answer when to call something a shift and how to read a baseline. In DMAIC you prove the result in Control against the baseline from Measure.',
     },
     3: {
       nl: 'Op Gevorderd scheid je je eigen effect van de rest. Je vergelijkt met een groep die niets veranderde en let op wat anders meeging. Straks kun je uitleggen welke aanname bij zo’n vergelijking hoort en waarom een daling niet altijd jouw werk is.',
@@ -361,8 +361,8 @@ export default {
   },
   'pm.close/closure': {
     2: {
-      nl: 'Zodra je Werkkennis bereikt, sluit je het administratief af. Je sluit de urencode, bewaart het archief en let op persoonsgegevens. Na afloop kun je beantwoorden waarom je de urencode direct sluit en waar het archief hoort.',
-      en: 'When you reach Working knowledge, you close the administration. You close time codes, keep the archive and watch personal data. After this you can answer why to close the time code right away and where the archive belongs.',
+      nl: 'Zodra je Werkkennis bereikt, sluit je het administratief af. Je sluit de urencode, bewaart het archief en let op persoonsgegevens. Na afloop kun je beantwoorden waarom je de urencode direct sluit en waar het archief hoort. In DMAIC is het sluitingsbesluit de laatste fasepoort van Control.',
+      en: 'When you reach Working knowledge, you close the administration. You close time codes, keep the archive and watch personal data. After this you can answer why to close the time code right away and where the archive belongs. In DMAIC the closure decision is the last tollgate of Control.',
     },
     3: {
       nl: 'Bij Gevorderd stop je vroeg zonder rommel. Je kiest een veilig stopmoment en beslist wat je met half werk doet. Daarna kun je uitleggen wat een veilig stoppunt is en wat je doet als de klant wil doorgaan.',
@@ -375,8 +375,8 @@ export default {
   },
   'pm.close/learn': {
     2: {
-      nl: 'Op Werkkennis kijk je naar jezelf. Je gaat om met feedback die steekt en schrijft een korte casus op. Straks kun je beantwoorden wat je doet met feedback die pijn doet en wat in een casus op één blad staat.',
-      en: 'At Working knowledge you look at yourself. You deal with feedback that stings and write a short case history. By the end you can answer what to do with feedback that hurts and what goes in a one-page case history.',
+      nl: 'Op Werkkennis kijk je naar jezelf. Je gaat om met feedback die steekt en schrijft een korte casus op. Straks kun je beantwoorden wat je doet met feedback die pijn doet en wat in een casus op één blad staat. In DMAIC hoort de terugblik bij het eind van Control.',
+      en: 'At Working knowledge you look at yourself. You deal with feedback that stings and write a short case history. By the end you can answer what to do with feedback that hurts and what goes in a one-page case history. In DMAIC the retrospective belongs at the end of Control.',
     },
     3: {
       nl: 'Met Gevorderd ontwerp je een terugblik. Je kiest de fasen en meet met een score hoe nuttig het was. Aan het eind kun je uitleggen in welke volgorde de vijf fasen lopen en hoe je een score leest.',
@@ -389,8 +389,8 @@ export default {
   },
   'pm.close/client': {
     2: {
-      nl: 'Bij Werkkennis volg je op en kijk je naar het volgende project. Je weet het verschil tussen helpen en verkopen en hoe je contact houdt. Daarna kun je beantwoorden wat een natuurlijke manier is om in contact te blijven.',
-      en: 'With Working knowledge you follow up and look towards the next project. You know the difference between helping and selling and how to stay in touch. Afterwards you can answer what a natural way to stay in contact is.',
+      nl: 'Bij Werkkennis volg je op en kijk je naar het volgende project. Je weet het verschil tussen helpen en verkopen en hoe je contact houdt. Daarna kun je beantwoorden wat een natuurlijke manier is om in contact te blijven. In DMAIC vertelt het eindrapport het verhaal van Define tot Control.',
+      en: 'With Working knowledge you follow up and look towards the next project. You know the difference between helping and selling and how to stay in touch. Afterwards you can answer what a natural way to stay in contact is. In DMAIC the closing report tells the story from Define to Control.',
     },
     3: {
       nl: 'Vanaf Gevorderd evalueer je met de klant. Je telt reacties op de aanbevelingsvraag en leest wat een score werkelijk zegt. Als je klaar bent, kun je uitleggen hoe je uit een reeks antwoorden een eindcijfer haalt en wat een achtje betekent.',
