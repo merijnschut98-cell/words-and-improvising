@@ -11,16 +11,16 @@
 export default {
   'pm.approach/route': {
     2: {
-      nl: 'Op Werkkennis neem je een lopend project over. Je spreekt de sponsor en het team, leest de stukken in vaste volgorde en zoekt wat de route nog mist. Straks kun je uitleggen wat je de eerste twee dagen doet en waarom je niet meteen verandert.',
-      en: 'At Working knowledge you take over a running project. You talk to the sponsor and the team, read the documents in a fixed order and look for what the route still lacks. Afterwards you can explain what you do in the first two days and why you do not change things at once.',
+      nl: 'Op Werkkennis neem je een lopend project over. Je spreekt de sponsor en het team, leest de stukken in vaste volgorde en zoekt welk faseproduct de DMAIC-route nog mist. Straks kun je uitleggen wat je de eerste twee dagen doet en waarom je niet meteen verandert.',
+      en: 'At Working knowledge you take over a running project. You talk to the sponsor and the team, read the documents in a fixed order and look for which phase product the DMAIC route still lacks. Afterwards you can explain what you do in the first two days and why you do not change things at once.',
     },
     3: {
-      nl: 'Met Gevorderd bepaal je hoeveel route een project nodig heeft. Je voegt fasen samen waar het kan en laat vier dingen nooit vallen. Daarna kun je een klein en een groot project een eigen route geven en dat onderbouwen.',
-      en: 'With Advanced you decide how much route a project needs. You merge stages where you can and never drop four things. Afterwards you can give a small and a large project a route of its own and justify it.',
+      nl: 'Met Gevorderd bepaal je hoeveel route een project nodig heeft, vooral hoeveel Measure en Analyse. Je voegt ze samen bij een snelle fix, houdt ze licht bij een opleverproject en laat vier dingen nooit vallen. Daarna kun je een klein en een groot project een eigen route geven en dat onderbouwen.',
+      en: 'With Advanced you decide how much route a project needs, above all how much Measure and Analyse. You merge them for a quick fix, keep them light for a delivery project and never drop four things. Afterwards you can give a small and a large project a route of its own and justify it.',
     },
     4: {
-      nl: 'Bij Expert werk je binnen de route van de klant. Je stelt het PMO de goede vragen voordat je zelf iets voorstelt en je durft ook niet beginnen als antwoord te geven. Dan kun je onderhandelen over gates, sjablonen en toleranties.',
-      en: 'With Expert you work within the client’s route. You ask the PMO the right questions before you propose anything and you dare to give not starting as an answer. Then you can negotiate about gates, templates and tolerances.',
+      nl: 'Bij Expert werk je binnen de route van de klant, waarvan de gates als governance-laag over jouw fasen liggen. Je stelt het PMO de goede vragen voordat je zelf iets voorstelt en je durft ook niet beginnen als antwoord te geven. Dan kun je onderhandelen over gates, sjablonen en toleranties.',
+      en: 'With Expert you work within the client’s route, whose gates lie as a governance layer over your phases. You ask the PMO the right questions before you propose anything and you dare to give not starting as an answer. Then you can negotiate about gates, templates and tolerances.',
     },
   },
   'pm.approach/method': {

@@ -1,7 +1,7 @@
 // Blueprint pm.approach: per topic and level what the level tests (aims) and the real misconceptions
 // a distractor can use (traps), in nl and en. The brief for the bank writer and the anchor for the AI test generator.
-// DMAIC: the module sits in an unlettered Start band before Define; the route topic is rewritten for the DMAIC road in task D2b,
-// so its aims and traps stay at the level of stage, stage product, mandate and proportionality.
+// DMAIC: the module sits in an unlettered Start band before Define; the route topic teaches the DMAIC road (task D2b):
+// the five phases, the phase product, the governance layer over the phase ends, light Measure and Analyse for a delivery project.
 const L = (aimsNl, aimsEn, trapsNl, trapsEn) => ({ aims: { nl: aimsNl, en: aimsEn }, traps: { nl: trapsNl, en: trapsEn } });
 
 export default {
@@ -9,28 +9,28 @@ export default {
   topics: {
     route: {
       1: L(
-        ['Een fase, een faseproduct en een mandaat herkennen en toepassen op een eenvoudige situatie.'],
-        ['Recognise a stage, a stage product and a mandate and apply them to a plain situation.'],
-        ['Een planning mag al voordat het probleem is afgesproken', 'Een mandaat is hetzelfde als een planning of een kick-off', 'De sponsor is een teamlid dat het werk uitvoert', 'Een fase is een vakje om af te vinken in plaats van een vraag'],
-        ['A schedule may be drawn up before the problem is agreed', 'A mandate is the same as a schedule or a kick-off', 'The sponsor is a team member who does the work', 'A stage is a box to tick instead of a question'],
+        ['De vijf DMAIC-fasen, hun faseproduct en het mandaat herkennen en toepassen op een eenvoudige situatie.', 'Weten dat een besluitmoment aan het eind van elke fase de governance-laag vormt.'],
+        ['Recognise the five DMAIC phases, their phase product and the mandate and apply them to a plain situation.', 'Know that a decision point at the end of each phase forms the governance layer.'],
+        ['Een planning mag al voordat het probleem is afgesproken', 'Een nulmeting kun je maken voordat het probleem is afgesproken', 'De sponsor is een teamlid dat het werk uitvoert', 'Een fase is een vakje om af te vinken in plaats van een vraag'],
+        ['A schedule may be drawn up before the problem is agreed', 'A baseline measurement can be made before the problem is agreed', 'The sponsor is a team member who does the work', 'A phase is a box to tick instead of a question'],
       ),
       2: L(
-        ['De vijf vragen, de documentvolgorde en de statuscheck toepassen op een overname met getallen.', 'Het vastgestelde plan van het nieuwste bestand onderscheiden.'],
-        ['Apply the five questions, the document order and the status check to a take-over with numbers.', 'Tell the plan of record from the newest file.'],
+        ['De vijf vragen, de documentvolgorde en de statuscheck toepassen op een overname met getallen.', 'Het ontbrekende faseproduct van de DMAIC-route vinden en het plan van record van het nieuwste bestand onderscheiden.'],
+        ['Apply the five questions, the document order and the status check to a take-over with numbers.', 'Find the missing phase product of the DMAIC route and tell the plan of record from the newest file.'],
         ['Meteen alles omgooien is de snelste manier om een project over te nemen', 'Het nieuwste bestand is het vastgestelde plan', 'Staat er “groen” in elk rapport, dan loopt het project goed', 'Oude open acties zijn onbelangrijk voor de overname'],
         ['Overturning everything at once is the quickest way to take over a project', 'The newest file is the plan of record', 'If every report says “green”, the project is going well', 'Old open actions do not matter for the take-over'],
       ),
       3: L(
-        ['Kiezen hoeveel route een project krijgt en afwegen wat samenvoegen wel en niet toestaat.'],
-        ['Choose how much route a project gets and weigh what merging does and does not allow.'],
-        ['Klein werk heeft geen beslisser of doel nodig', 'Samenvoegen van fasen laat een faseproduct vervallen', 'Een enthousiaste teamleider kan de sponsor vervangen', 'Een klein project heeft dezelfde governance nodig als een programma, voor de zekerheid'],
-        ['Small work needs no decider or goal', 'Merging stages makes a stage product lapse', 'A keen team leader can replace the sponsor', 'A small project needs the same governance as a programme, to be safe'],
+        ['Kiezen hoeveel route een project krijgt, vooral hoeveel Measure en Analyse, en afwegen wat samenvoegen of licht houden wel en niet toestaat.'],
+        ['Choose how much route a project gets, above all how much Measure and Analyse, and weigh what merging or keeping them light does and does not allow.'],
+        ['Klein werk heeft geen beslisser of doel nodig', 'Een opleverproject heeft geen Measure en Analyse nodig, want er is niets te verbeteren', 'Samenvoegen van fasen laat een faseproduct vervallen', 'Een enthousiaste teamleider kan de sponsor vervangen'],
+        ['Small work needs no decider or goal', 'A delivery project needs no Measure and Analyse, because there is nothing to improve', 'Merging phases makes a phase product lapse', 'A keen team leader can replace the sponsor'],
       ),
       4: L(
-        ['Een route voorstellen die in het PMO en het gatemodel van de klant past, en zien wanneer niet starten het eerlijke antwoord is.', 'Wegen wat verplicht is, wat wordt gelezen en wat je mag verkorten.'],
-        ['Propose a route that fits the client’s PMO and gate model, and see when not starting is the honest answer.', 'Weigh what is mandatory, what is read and what you may shorten.'],
+        ['Een route voorstellen waarvan de fasen binnen de gates van de klant als governance-laag passen, en zien wanneer niet starten het eerlijke antwoord is.', 'Wegen wat verplicht is, wat wordt gelezen en wat je mag verkorten.'],
+        ['Propose a route whose phases fit inside the client’s gates as the governance layer, and see when not starting is the honest answer.', 'Weigh what is mandatory, what is read and what you may shorten.'],
         ['De route van het PMO overslaan omdat jouw route slanker is', 'Een ruime marge in de vaste prijs dekt het onbekende werk', 'Doorzetten na een eerste fase omdat die al is betaald', 'Sjablonen op eigen gezag verkorten en het PMO achteraf informeren'],
-        ['Skip the PMO’s route because yours is leaner', 'A generous margin in the fixed price covers the unknown work', 'Carry on after a first stage because it has been paid for', 'Shorten templates on your own authority and inform the PMO afterwards'],
+        ['Skip the PMO’s route because yours is leaner', 'A generous margin in the fixed price covers the unknown work', 'Carry on after a first phase because it has been paid for', 'Shorten templates on your own authority and inform the PMO afterwards'],
       ),
     },
     method: {

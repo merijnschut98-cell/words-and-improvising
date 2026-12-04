@@ -201,3 +201,14 @@ test('v18 F4: the families lesson keeps its four recall slots (kind and answer p
   for (const l of [en, nl]) assert.deepEqual(l.recall.map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
   assert.equal(nl.pre[0].options.indexOf(nl.pre[0].answer), 2);
 });
+
+// ---- D2b: the route lesson teaches the DMAIC road and the governance layer over it
+test('pm.approach.route names the five DMAIC phases and the governance layer, in both languages', async () => {
+  for (const lang of ['en', 'nl']) {
+    const route = (await load(lang)).lessons.find((l) => l.id === 'pm.approach.route');
+    const text = [...route.teach, route.example.text].join('\n');
+    for (const phase of ['Define', 'Measure', 'Analyse', 'Improve', 'Control']) assert.match(text, new RegExp(`\\b${phase}\\b`), `${lang} names ${phase}`);
+    assert.match(text, /governance[- ](?:layer|laag)/i, `${lang} names the governance layer`);
+    assert.match(route.gist, /DMAIC/, `${lang} gist names DMAIC`);
+  }
+});
