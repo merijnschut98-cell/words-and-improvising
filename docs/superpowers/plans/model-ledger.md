@@ -273,3 +273,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-03 | pm.scaled S1b, pm.close pass, pm.formats pass (first agents) | sonnet | - | - | - | all three stopped on the 5-hour limit; WIP saved as commits (aa01b9c, d7b6b0b, d455cd2) |
 | 2026-12-04 | Finish pm.scaled S1b (hybrid, alternatives; nexus/spotify retired) | sonnet | 97 | 16 min | 290k | done (386b6a9); hybrid film taken off stagegate/longlead (orphaned); opus review dispatched |
 | 2026-12-04 | Finish module pass pm.close | sonnet | 125 | 19 min | 106k | done (3a5dc01); bank 40/lang, 8 pictures, DMAIC sentences, lint 0; review dispatched |
+| 2026-12-04 | Review of module pass pm.close | sonnet | 48 | 6 min | 273k | approved with fixes (9616fbe); v13 fixture verified against pre-pass files, nobody-options and an unclear key fixed, b10/b17 meaning restored, key tells lengthened, two openers aligned |
