@@ -3,34 +3,34 @@ export default {
   lessons: [
     {
       id: 'pm.approach.route',
-      gist: 'Een project loopt over vijf fasen, en elke fase laat een faseproduct achter dat de volgende nodig heeft; de volgorde doet ertoe.',
+      gist: 'Een project loopt over de DMAIC-route: Define, Measure, Analyse, Improve en Control; elke fase laat een faseproduct achter en een besluitmoment bewaakt de overgang.',
       title: 'De hele route in één beeld',
       pre: [
         {
           q: 'Een directeur van een netbeheerder zegt tegen je: “Zorg dat de werkvoorbereiding sneller wordt.” Wat doe je als eerste?',
-          options: ['Een basisplanning maken met de taken en data voor het komende jaar', 'Een wekelijks ritme van status en besluiten opzetten met het team', 'Het probleem laten afspreken en vragen wie het mandaat geeft', 'De overdracht voorbereiden aan de beheerder van de werkvoorbereiding'],
+          options: ['Een plan voor de oplossing maken met de taken en data voor het komende jaar', 'Een nulmeting maken van hoe lang de werkvoorbereiding nu duurt', 'Het probleem laten afspreken en vragen wie het mandaat geeft', 'De overdracht voorbereiden aan de beheerder van de werkvoorbereiding'],
           answer: 'Het probleem laten afspreken en vragen wie het mandaat geeft',
-          why: 'Intake komt eerst: een afgesproken probleem en een mandaat. Een basisplanning, een werkend ritme en een overdracht zijn de faseproducten van latere fasen; zonder afgesproken probleem staan ze op los zand.',
+          why: 'Define komt eerst: een afgesproken probleem en een mandaat. Een nulmeting weet nog niet wat ze moet meten, en een plan voor de oplossing en een overdracht zijn de faseproducten van latere fasen; zonder afgesproken probleem staan ze op los zand.',
         },
       ],
       teach: [
-        'Een project loopt over een route: vijf fasen (stages) die op elkaar volgen. Intake: wat is het probleem en is het de moeite waard? Plannen: wat doen we, wanneer, met wie? Uitvoeren: het werk doen en sturen. Landen: de verandering laten werken bij de mensen die ermee leven. Afsluiten: het resultaat aantonen en overdragen.\n\nDe fasen zijn geen vakjes om af te vinken, maar vragen die je in volgorde beantwoordt.',
-        'Elke fase laat één ding achter dat de volgende nodig heeft: een faseproduct (stage product). Intake levert een afgesproken probleem en een projectopdracht. Plannen levert een plan met een basisplanning (baseline) waartegen je later meet. Uitvoeren levert een werkend ritme van status en besluiten. Landen levert een overdracht. Afsluiten levert een sluitingsbesluit met bewezen resultaat.\n\nOntbreekt een faseproduct, dan staat de volgende fase op los zand.',
-        'De volgorde doet ertoe. Een plan vóór een afgesproken probleem plant het verkeerde. Bij een netbeheerder wilde de afdeling “snellere werkvoorbereiding”. Er werd een planning gemaakt voor nieuwe software, terwijl het probleem bleek te zitten in vergunningen die te laat binnenkwamen.\n\nZes maanden werk voor het verkeerde ding. Vijf minuten vragen aan het begin had dat voorkomen.',
-        'Een project begint met een mandaat (mandate): de opdracht en de bevoegdheid om te mogen starten. Die komt van de sponsor: de manager die het budget heeft en de grote besluiten neemt.\n\nZonder mandaat en sponsor heb je geen route maar een hobby. Controleer bij elk project twee dingen: wie gaf dit mandaat, en zegt diegene dat vandaag nog steeds?',
-        'Elke fase heeft in deze app een eigen module: Intake, Plannen, Uitvoeren, Landen en Afsluiten. Deze les is het overzicht; de modules geven de diepte. Over de eerste weken van een project gaat de les De eerste weken in Intake, daar herhalen we niets van.\n\nOnthoud de vraag per fase, het faseproduct en wie er bij het besluit zit.',
+        'Een project loopt over een route: een start en dan vijf fasen die op elkaar volgen, de DMAIC-route. Define (definiëren): wat is het probleem en is het de moeite waard? Measure (meten): hoe loopt het nu, in getallen? Analyse (analyseren): waar zit het verlies en waarom? Improve (verbeteren): welke oplossing, en hoe voer je die in? Control (borgen): hoe blijft het zo, en heeft het gewerkt?\n\nDe fasen zijn vragen die je in volgorde beantwoordt, geen vakjes.',
+        'Elke fase laat één ding achter dat de volgende nodig heeft: een faseproduct (phase product). Define levert een projectopdracht met een afgesproken probleem. Measure levert een nulmeting (baseline) waar iedereen mee akkoord is. Analyse levert geverifieerde oorzaken. Improve levert een geteste oplossing, ingevoerd volgens een plan. Control levert een borgplan, een overdracht en het bewezen resultaat.\n\nOntbreekt een faseproduct, dan staat de volgende fase op los zand.',
+        'De volgorde doet ertoe. Een planning vóór een afgesproken probleem plant het verkeerde: bij een netbeheerder kwam er software voor een probleem dat in te late vergunningen zat. Plan daarom twee keer: kort in Define, voor wat je in Measure oplevert, en volledig in Improve, als je de oplossing kent.\n\nEen project begint met een mandaat (mandate): de opdracht en de bevoegdheid om te starten. Die komt van de sponsor: de manager die het budget heeft en de grote besluiten neemt.',
+        'Over de fasen ligt een governance-laag (governance layer): wie besluit wanneer om door te gaan. Aan het eind van elke fase hoort een besluitmoment: in Lean Six Sigma een fasepoort (tollgate review), bij stage-gate een gate en bij PRINCE2 een fasegrens (stage boundary). In deze app is dat de stuurgroep.\n\nBij PRINCE2 volgen de beheersfasen de DMAIC-fasen of groeperen ze, vaak Measure en Analyse samen.',
+        'Een opleverproject, zoals een lijnverhuizing of een ERP-uitrol, loopt over dezelfde fasen met lichte Measure en Analyse. Measure legt vast wat je niet mag verliezen. Analyse zoekt risico’s en afhankelijkheden in plaats van oorzaken.\n\nDMAIC past minder als er geen lopend proces is om te meten of als je iets nieuws ontwerpt; dan past DMADV of stage-gate beter. Elke fase heeft in deze app een eigen module; deze les is het overzicht.',
       ],
       example: {
         kind: 'worked',
-        text: 'Een netbeheerder wil “snellere werkvoorbereiding voor laagspanningsaansluitingen”. Je loopt de route langs.\n\nIntake: de werkvoorbereiding duurt nu gemiddeld 15 werkdagen en moet naar 10. Faseproduct: een projectopdracht, getekend door het hoofd planning (de sponsor).\nPlannen: opdeling in werk, een pilot in week 8, klaar in week 20. Faseproduct: een plan met basisplanning.\nUitvoeren: wekelijks teamoverleg en een stuurgroep elke twee weken.\nLanden: de nieuwe checklist staat in het vaste werk van vier planners; de teamleider neemt het over.\nAfsluiten: na acht weken meten is het gemiddeld 11 werkdagen. De stuurgroep neemt het sluitingsbesluit.',
+        text: 'Een netbeheerder wil “snellere werkvoorbereiding voor laagspanningsaansluitingen”. Je loopt de route langs.\n\nDefine: de werkvoorbereiding duurt nu gemiddeld 15 werkdagen en moet naar 10. Faseproduct: een projectopdracht, getekend door het hoofd planning (de sponsor).\nMeasure: veertig aansluitingen over vier weken geven 15 werkdagen als nulmeting.\nAnalyse: de wachttijd zit vooral bij vergunningen die te laat binnenkomen.\nImprove: een pilot in week 8, klaar in week 20, op een plan met basisplanning.\nControl: de nieuwe checklist staat in het vaste werk van vier planners; de teamleider neemt het over. Na acht weken meten is het gemiddeld 11 werkdagen. De stuurgroep neemt het sluitingsbesluit.',
       },
       said: 'Wat je hoort in projecten: “We zijn al drie weken bezig, maar wie wil dit eigenlijk precies?”',
       recall: [
         {
-          q: 'Welk faseproduct hoort bij Intake?',
-          options: ['Een basisplanning waartegen je later meet', 'Een sluitingsbesluit met bewezen resultaat', 'Een afgesproken probleem en een opdracht', 'Een werkend ritme van status en besluiten'],
-          answer: 'Een afgesproken probleem en een opdracht',
-          why: 'Intake levert op wat het project is: een afgesproken probleem en een opdracht. De andere drie zijn de producten van Plannen, Afsluiten en Uitvoeren; elk bouwt op Intake voort.',
+          q: 'Welk faseproduct hoort bij Define?',
+          options: ['Een nulmeting waar iedereen mee akkoord is', 'Een borgplan met het bewezen resultaat', 'Een afgesproken probleem met een projectopdracht', 'Een geteste oplossing, ingevoerd volgens een plan'],
+          answer: 'Een afgesproken probleem met een projectopdracht',
+          why: 'Define levert op wat het project is: een afgesproken probleem en een projectopdracht. De andere drie zijn de producten van Measure, Control en Improve; elk bouwt op Define voort.',
         },
         {
           q: 'Waarom maak je geen planning vóór het probleem is afgesproken?',
@@ -64,13 +64,14 @@ export default {
           rubric: ['Neemt de irritatie serieus', 'Maakt de inspanning van de ander klein', 'Biedt een concrete, snelle volgende stap'],
         },
       },
-      sayIt: 'Leg in 60 seconden uit welke vijf fasen een project doorloopt en wat elke fase moet opleveren.',
+      sayIt: 'Leg in 60 seconden uit welke fasen de DMAIC-route heeft, wat elke fase moet opleveren en wie bij de overgang besluit.',
       terms: [
-        { term: 'Route', def: 'De volgorde van fasen die een project doorloopt, van intake tot afsluiting.' },
+        { term: 'Route', def: 'De volgorde van fasen die een project doorloopt, van Define tot Control.' },
         { term: 'Fase', def: 'Een deel van de route met een eigen vraag en een eigen resultaat.' },
         { term: 'Faseproduct', def: 'Het ene resultaat dat een fase moet achterlaten voordat de volgende begint.' },
         { term: 'Mandaat', def: 'De opdracht en de bevoegdheid om het project te starten, gegeven door de sponsor.' },
         { term: 'Sponsor', def: 'De senior manager die eigenaar is van doel en budget van het project en de grote besluiten neemt.' },
+        { term: 'Governance-laag', def: 'De besluitmomenten aan het eind van elke fase: wie beslist of het project doorgaat.' },
       ],
     },
     {
@@ -90,11 +91,11 @@ export default {
         'Stel vijf vragen. Wie beslist, en heeft diegene dat ook gezegd? Wat is aan wie beloofd? Wat is het vastgesteld plan (plan of record): het plan waarmee sponsor en klant akkoord zijn gegaan? Wat is laat, en waarom? Wat denkt het team dat er echt mis is?\n\nDe laatste vraag stel je onder vier ogen. Mensen zeggen in een groep zelden wat ze denken.',
         'Lees de documenten in vaste volgorde: projectopdracht, plan, de laatste drie statusrapporten, de besluitenlijst en de risicolijst. De opdracht laat zien wat bedoeld was, de rapporten wat er gebeurde.\n\nHet verschil tussen die twee is je werk. Staat in elk rapport “groen” terwijl de acties zich opstapelen, dan meet het rapport iets anders dan de werkelijkheid.',
         'Doe daarna een statuscheck (status check): een eerste meting van waar het project echt staat, in getallen. Hoeveel acties zijn open, hoeveel zijn ouder dan vier weken, hoeveel taken hebben geen eigenaar?\n\nOude open acties zijn vaak een teken dat niemand ze oppakt. De statuscheck is geen oordeel over je voorganger maar een startpunt dat je later kunt vergelijken.',
-        'Loop dan de route langs en zoek het ontbrekend faseproduct (missing stage product): is er een afgesproken probleem, een opdracht, een plan met basisplanning, een werkend ritme? Vul wat ontbreekt aan in de volgorde van de route, niet alles tegelijk en niet door opnieuw te beginnen.\n\nOntbreekt de opdracht, begin daar: zonder die staat de rest los.',
+        'Loop dan de DMAIC-route langs en zoek het ontbrekend faseproduct (missing phase product): is er een projectopdracht met een afgesproken probleem, een nulmeting waar iedereen mee akkoord is, een plan met basisplanning, een werkend ritme? Vul wat ontbreekt aan in de volgorde van de route, niet alles tegelijk en niet door opnieuw te beginnen.\n\nOntbreekt de opdracht, begin daar: zonder die staat de rest los.',
       ],
       example: {
         kind: 'worked',
-        text: 'Bij een maakbedrijf neem je een project over dat de verhuizing van een productielijn voorbereidt.\n\nDag 1: gesprek met de sponsor. Hij beslist en bevestigt het budget. Dag 2: je leest opdracht, plan en drie statusrapporten; alle drie zeggen “groen”. Dag 3: vier gesprekken van 20 minuten met teamleden. Twee zeggen onafhankelijk dat de leverancier van de machine nog geen datum heeft bevestigd. Dag 4: statuscheck: 14 open acties, 9 ouder dan vier weken (64%). Het plan heeft geen basisplanning: dat faseproduct ontbreekt. Dag 5: je geeft de sponsor drie bevindingen en één voorstel terug: eerst de leveranciersdatum, dan een basisplanning.',
+        text: 'Bij een maakbedrijf neem je een project over dat de verhuizing van een productielijn voorbereidt.\n\nDag 1: gesprek met de sponsor. Hij beslist en bevestigt het budget. Dag 2: je leest opdracht, plan en drie statusrapporten; alle drie zeggen “groen”. Dag 3: vier gesprekken van 20 minuten met teamleden. Twee zeggen onafhankelijk dat de leverancier van de machine nog geen datum heeft bevestigd. Dag 4: statuscheck: 14 open acties, 9 ouder dan vier weken (64%). Het plan heeft geen basisplanning en de huidige doorvoer van de lijn is nergens vastgelegd: twee faseproducten ontbreken. Dag 5: je geeft de sponsor drie bevindingen en één voorstel terug: eerst de leveranciersdatum, dan een nulmeting van de lijn en een basisplanning.',
       },
       said: 'Wat je hoort in projecten: “De vorige projectleider had het allemaal onder controle. Hij zei dat alles op schema lag.”',
       recall: [
@@ -148,28 +149,28 @@ export default {
     },
     {
       id: 'pm.approach.tailor',
-      gist: 'Maak de route op maat naar duur, geld, partijen en gevolgen; voeg fasen samen als het klein is, maar laat de minimale governance nooit vallen.',
+      gist: 'Geef een project route naar duur, geld, partijen en gevolgen: Measure en Analyse samengevoegd of licht, nooit weggelaten, en de minimale governance altijd.',
       title: 'Hoeveel route: op maat maken',
       pre: [
         {
           q: 'Een fabriek wil de etiketprinter van lijn 2 in twee weken anders inrichten: drie mensen, geen externe partijen, laag risico. Wat past bij de route?',
-          options: ['De vijf fasen met losse documenten, een stuurgroep en een goedkeuring per fase', 'Intake en plan samen op één pagina, met een benoemde beslisser en een doel', 'Een takenlijst volstaat; beslisser en doel zijn bij zo klein werk niet nodig', 'Het plan op één pagina, met landen en afsluiten overgeslagen'],
-          answer: 'Intake en plan samen op één pagina, met een benoemde beslisser en een doel',
-          why: 'Klein werk krijgt een korte route, maar de minimale governance blijft: een beslisser, een opgeschreven doel, een ritme en een afsluiting. De volle route is te veel, een takenlijst of een plan zonder afsluiting te weinig.',
+          options: ['De vijf fasen met losse documenten, een stuurgroep en een goedkeuring per fase', 'Define, Measure en Analyse samen op één pagina, met een beslisser en een doel', 'Een takenlijst volstaat; beslisser en doel zijn bij zo klein werk niet nodig', 'Het plan op één pagina, met Measure, Analyse en Control overgeslagen'],
+          answer: 'Define, Measure en Analyse samen op één pagina, met een beslisser en een doel',
+          why: 'Klein werk krijgt een korte route: Define, Measure en Analyse op één pagina, maar de minimale governance blijft: een beslisser, een opgeschreven doel, een ritme en een afsluiting. De volle route is te veel, een takenlijst of een plan zonder meten en afsluiten te weinig.',
         },
       ],
       teach: [
         'Op maat maken (tailoring) is bepalen hoeveel van de route een project nodig heeft. Zowel de PMBOK Guide als PRINCE2 vragen er zelf om; PeopleCert noemt aanpassen aan de situatie een speerpunt van de nieuwste PRINCE2.\n\nTe veel route kost uren papier en maakt mensen cynisch. Te weinig route laat besluiten onzichtbaar worden en afspraken vervagen.',
         'Het principe is proportionaliteit (proportionality): de route groeit mee met omvang en risico. Kijk naar vier dingen: duur, geld, aantal betrokken partijen en wat er gebeurt als het misgaat.\n\nEen tweeweekse oplossing krijgt één pagina. Een zesmaands programma met leveranciers, een werkgroep en een bestuur krijgt elk faseproduct en een besluitmoment tussen de fasen.',
-        'Bij klein werk kun je fasen samenvoegen (merging stages): intake en plan op één pagina, landen en afsluiten in één sessie. Wat je samenvoegt, laat je niet weg. Het faseproduct blijft bestaan; alleen het document wordt korter.\n\nEen goede toets: kun je in drie zinnen zeggen wat het probleem was, wie besloot en wat het opleverde?',
+        'Hoeveel Measure en Analyse een project krijgt, is de grootste keuze. Een tweeweekse oplossing doet Define, Measure en Analyse op één pagina (fasen samenvoegen, merging phases): het probleem, de huidige duur in een paar getallen en de eerste oorzaak. Een opleverproject houdt ze licht maar apart. Laat je ze weg, dan kies je een oplossing voor een probleem dat je niet gemeten hebt.\n\nEen goede toets: kun je in drie zinnen zeggen wat het probleem was, wie besloot en wat het opleverde?',
         'Sommige dingen laat je nooit vallen. Dat is de minimale governance (minimum governance): een benoemde beslisser, een opgeschreven doel, een vast ritme van overleg en een afsluiting.\n\nDat zijn vier dingen, en ze kosten samen een paar uur. Alles daarboven is een keuze die je per project onderbouwt, niet een vinkje.',
         'Uitzonderingen. Geen sponsor: zoek er eerst een, of stop; zonder beslisser kun je alleen raden. Onduidelijk mandaat: schrijf op wat je denkt en laat het bevestigen, zoals de les Afspraken met de sponsor in Intake laat zien. Een project dat “vorige maand begon” zonder opdracht: leg de opdracht achteraf vast.\n\nWie PRINCE2 volgt, vindt het aanpassen terug in de les Productgericht plannen (PRINCE2).',
       ],
       example: {
         kind: 'faded',
         text: 'Drie projecten bij één klant, een maakbedrijf.\n\nA. Twee weken: de etiketprinter van lijn 2 anders inrichten. Drie mensen, geen externe partijen, laag risico.\nB. Zes maanden: een productielijn verhuizen. Twintig mensen, drie leveranciers, staal met een levertijd van 14 weken, een stilstand van maximaal een weekend.\nC. Tien weken: de planning van onderhoud verbeteren. Er is een enthousiaste teamleider, maar niemand heeft opgeschreven wie het project eigenlijk wil.',
-        ask: 'Welke fasen voeg je samen, welke faseproducten houd je, en wat laat je nooit vallen?',
-        reveal: 'A: intake en plan op één pagina, landen en afsluiten in één gesprek; minimale governance is genoeg. B: de volle route met elk faseproduct en een besluitmoment vóór de bestelling van het staal en vóór de stilstand, want die twee zijn niet terug te draaien. C: eerst een sponsor en een opgeschreven doel, voordat je iets plant; het is een middelgroot project dat zonder beslisser vastloopt. In alle drie blijft de minimale governance staan: beslisser, doel, ritme, afsluiting.',
+        ask: 'Hoeveel Measure en Analyse krijgt elk project, welke faseproducten houd je, en wat laat je nooit vallen?',
+        reveal: 'A: Define, Measure en Analyse op één pagina (probleem, huidige duur, eerste oorzaak), Control in één gesprek; minimale governance is genoeg. B: de volle route met elk faseproduct, Measure en Analyse licht maar apart omdat de huidige doorvoer niet verloren mag gaan, en een besluitmoment vóór de bestelling van het staal en vóór de stilstand, want die twee zijn niet terug te draaien. C: eerst een sponsor en een opgeschreven doel, voordat je iets plant; het is een middelgroot project dat zonder beslisser vastloopt. In alle drie blijft de minimale governance staan: beslisser, doel, ritme, afsluiting.',
       },
       said: 'Wat je hoort in projecten: “Dit is maar een klein dingetje, daar hoeven we geen opdracht voor.”',
       recall: [
@@ -180,14 +181,14 @@ export default {
           why: 'De minimale governance is vier dingen die samen een paar uur kosten. De andere sets zijn zwaarder (stuurgroep, risicoregister, PMO-akkoord) of lijken erop maar missen het ritme of het doel; alles daarboven onderbouw je per project.',
         },
         {
-          q: 'Bij een project van drie weken voeg je intake en plan samen op één pagina. De sponsor vraagt wat daarmee verdwijnt. Wat is het juiste antwoord?',
-          options: ['De vraag naar het probleem, want het plan bepaalt wat nodig is', 'De goedkeuring van de sponsor, want één pagina is genoeg', 'De basisplanning, want het project is te kort om iets te meten', 'Beide faseproducten blijven; alleen het document wordt korter'],
-          answer: 'Beide faseproducten blijven; alleen het document wordt korter',
-          why: 'Samenvoegen verkort het papier, niet de vragen die je beantwoordt: het afgesproken probleem en het plan met basisplanning blijven beide bestaan. Ook de goedkeuring van de sponsor blijft.',
+          q: 'Bij een project van drie weken voeg je Define, Measure en Analyse samen op één pagina. De sponsor vraagt wat daarmee verdwijnt. Wat is het juiste antwoord?',
+          options: ['De nulmeting, want in drie weken is er te weinig tijd om iets te meten', 'De goedkeuring van de sponsor, want één pagina is genoeg', 'De analyse, want bij een klein probleem is de oorzaak meestal duidelijk', 'De drie faseproducten blijven bestaan; alleen het document wordt korter'],
+          answer: 'De drie faseproducten blijven bestaan; alleen het document wordt korter',
+          why: 'Samenvoegen verkort het papier, niet de vragen die je beantwoordt: het afgesproken probleem, de huidige duur in getallen en de eerste oorzaak blijven bestaan. Ook de goedkeuring van de sponsor blijft.',
         },
         {
           q: 'Je bent gevraagd een verbeterproject van tien weken te leiden. De teamleider is enthousiast, maar niemand kan zeggen wie de opdracht gaf en het budget beheert. Wat doe je als eerste?',
-          options: ['De teamleider tot sponsor benoemen omdat hij het project het meest wil', 'Beginnen met intake en de sponsor zoeken zodra er iets te laten zien is', 'Het plan alvast schrijven en de sponsor laten tekenen als het klaar is', 'Een sponsor zoeken die het mandaat geeft; lukt dat niet, dan ga je niet verder'],
+          options: ['De teamleider tot sponsor benoemen omdat hij het project het meest wil', 'Beginnen met Define en de sponsor zoeken zodra er iets te laten zien is', 'Het plan alvast schrijven en de sponsor laten tekenen als het klaar is', 'Een sponsor zoeken die het mandaat geeft; lukt dat niet, dan ga je niet verder'],
           answer: 'Een sponsor zoeken die het mandaat geeft; lukt dat niet, dan ga je niet verder',
           why: 'Zonder beslisser kun je alleen raden wat mag; een enthousiaste teamleider heeft geen budget en geen mandaat. Eerst een sponsor, anders stop je. Pas daarna plan je.',
         },
@@ -213,7 +214,7 @@ export default {
       terms: [
         { term: 'Op maat maken', def: 'De route aanpassen aan omvang en risico van dit project, zonder de kern te verliezen.' },
         { term: 'Proportionaliteit', def: 'Het principe dat de hoeveelheid route meegroeit met omvang en risico.' },
-        { term: 'Fasen samenvoegen', def: 'Twee fasen in één document of sessie doen, met behoud van beide faseproducten.' },
+        { term: 'Fasen samenvoegen', def: 'Bij klein werk Define, Measure en Analyse in één document doen, met behoud van elk faseproduct.' },
         { term: 'Minimale governance', def: 'De vier dingen die je nooit laat vallen: beslisser, doel, ritme en afsluiting.' },
       ],
     },
@@ -230,7 +231,7 @@ export default {
         },
       ],
       teach: [
-        'Veel klanten hebben al een route: een PMO (project management office), een gatemodel van de klant (client gate model) met vaste besluitmomenten, verplichte sjablonen en regels. Jouw route moet daarin passen, anders word je niet gelezen en niet betaald.\n\nDe vraag is niet “welke route is de beste”, maar “wat verlangt deze organisatie, en wat kan ik daarbinnen goed doen?”',
+        'Veel klanten hebben al een route: een PMO (project management office), een gatemodel van de klant (client gate model) met vaste besluitmomenten, verplichte sjablonen en regels. Die gates zijn de governance-laag over de einden van jouw DMAIC-fasen. Jouw route moet daarin passen, anders word je niet gelezen en niet betaald.\n\nDe vraag is niet “welke route is de beste”, maar “wat verlangt deze organisatie, en wat kan ik daarbinnen goed doen?”',
         'Het PMO bewaakt vaak ook de toleranties (tolerances): hoeveel een project mag afwijken in tijd of geld voordat het terug moet naar de besluitnemer. Soms zijn die strakker dan wat jij zou kiezen, zoals de les Basislijn, toleranties en rollende planning uitlegt.\n\nVraag niet alleen wat de toleranties zijn, maar wie ze bepaalt en wat er gebeurt als je erover gaat.',
         'Vijf vragen aan het PMO voordat je je eigen route voorstelt. Welke gates zijn er en wie beslist bij elke? Welke sjablonen zijn verplicht en welke worden echt gelezen? Wat zijn de toleranties? Waar wordt mijn project in gerapporteerd? En: wat gebeurt er als ik een sjabloon verkort?\n\nHet antwoord op de laatste vraag zegt veel over hoe streng de regels in de praktijk zijn.',
         'Soms moet je een route of prijs vastleggen vóórdat de scope duidelijk is: een contract vóór het plan. Het risico is dat je een plan vastlegt op een probleem dat je nog niet kent. Een verstandige uitweg is de eerste fase als aparte, korte opdracht met een herbesluit erna.\n\nDaarbij hoort het niet-starten-besluit (no-go decision): het eerlijke antwoord van fase één kan zijn dat het project niet moet beginnen. Maak dat voor de sponsor makkelijk, zoals Stage gates voor capex en projecten beschrijft.',
@@ -240,7 +241,7 @@ export default {
         kind: 'faded',
         text: 'Een PMO bij een maakbedrijf eist voor elk project vijf gates en twaalf sjablonen. Jouw project is een verbetering van tien weken met drie mensen van 40 uur per week. Het invullen van een sjabloon kost gemiddeld 3 uur. De sponsor wil vooral snel resultaat op lijn 2.',
         ask: 'Wat vraag je het PMO, en wat stel je voor?',
-        reveal: 'De sjablonen kosten 12 × 3 = 36 uur van 1.200 uur capaciteit: 3%. Dat is te dragen, dus het probleem zit niet in de uren maar in de gates die het project in tien weken vijf keer stilzetten. Vraag welke gates een lichte vorm hebben voor projecten onder een bepaalde omvang, wie per gate beslist en wat echt gelezen wordt. Stel voor: twee gates (start en afsluiting) volledig, de rest als korte check van een pagina, met de vier vaste dingen intact. Laat het PMO bevestigen dat dit binnen de regels past.',
+        reveal: 'De sjablonen kosten 12 × 3 = 36 uur van 1.200 uur capaciteit: 3%. Dat is te dragen, dus het probleem zit niet in de uren maar in de gates die het project in tien weken vijf keer stilzetten. Vraag welke gates een lichte vorm hebben voor projecten onder een bepaalde omvang, wie per gate beslist en wat echt gelezen wordt. Stel voor: twee gates (start en afsluiting) volledig, de rest als korte check van een pagina, met de vier vaste dingen intact. Hang de gates aan de fase-einden: de start bij Define, de afsluiting bij Control. Laat het PMO bevestigen dat dit binnen de regels past.',
       },
       said: 'Wat je hoort in projecten: “Het sjabloon is ingevuld, dus het project is onder controle.”',
       recall: [
