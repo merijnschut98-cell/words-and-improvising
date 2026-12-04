@@ -18,11 +18,11 @@ const asMap = { subject: pmMap.subject, ...phone };
 // Card content width at a phone viewport, as e2e/mapfit.mjs measures it: 390 -> 324, 320 -> 254.
 const CARD = { 390: 324, 360: 294, 320: 254, 430: 364 };
 
-test('the default mapSvg output is byte-identical to before the phone layout (the films depend on it)', () => {
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '28145ee93370646c');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en' })), '6728c49352de35a3');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true })), 'b4a8ffa55bcaa70c');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '02f9f813af9455b5');
+test('the default mapSvg output is pinned (the films depend on it; re-pinned for the DMAIC road, D2)', () => {
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '04e08d1d182834fa');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en' })), 'fe94335730a582bd');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true })), '445f8037bc5f5279');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '46dd620165cfd854');
 });
 
 test('the phone layout is data: same modules, same fields, valid by the rules of checkMap', () => {

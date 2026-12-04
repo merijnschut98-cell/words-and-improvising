@@ -19,23 +19,32 @@ const rrect = (x, y, w, h, r = 12) => `M${x + r} ${y} H${x + w - r} Q${x + w} ${
 // `cols` replaces column sets for one map: Engineering uses three places of 90
 // units (15 characters a line instead of 14), so its long Dutch words fit rows
 // of three; Projects keeps COLS as it is.
+// D2: an item may be { slot: moduleId } instead of [module, draw]: the spot is kept free for a
+// module still to come and reported in `slots` (only when there are any).
 export function phoneLayout(sections, { cols = {} } = {}) {
   const set = { ...COLS, ...cols };
   const zones = [];
   const places = [];
+  const slots = {};
   let y = 3;
   for (const s of sections) {
     let ry = y + HEAD;
     for (const row of s.rows) {
       const c = set[row.cols];
-      row.items.forEach(([module, draw], i) => places.push({ module, x: c.xs[i], y: ry, w: c.w, h: row.h, draw }));
+      row.items.forEach((item, i) => {
+        if (item && item.slot) { slots[item.slot] = { x: c.xs[i], y: ry, w: c.w, h: row.h }; return; }
+        const [module, draw] = item;
+        places.push({ module, x: c.xs[i], y: ry, w: c.w, h: row.h, draw });
+      });
       ry += row.h + GAP;
     }
     const h = ry - GAP + 4 - y;
     zones.push({ field: s.field, label: s.label, path: rrect(4, y, PW - 8, h) });
     y += h + 3;
   }
-  return { view: { w: PW, h: y }, font: 10.6, lineHeight: 12, labelTop: 36, scale: 0.55, floor: 21, zoneLabel: [10, 12], arrow: 24, zones, places };
+  const out = { view: { w: PW, h: y }, font: 10.6, lineHeight: 12, labelTop: 36, scale: 0.55, floor: 21, zoneLabel: [10, 12], arrow: 24, zones, places };
+  if (Object.keys(slots).length) out.slots = slots;
+  return out;
 }
 
 // The wide layout of a map whose zones are stacked bands, one band per field,
