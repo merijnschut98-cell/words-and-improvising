@@ -76,6 +76,11 @@ test('phase rule: a toolbox module is a placed module, off the road and in no ph
   assert.ok(checkMap(n, mods, fields).some((e) => /pm\.nope/.test(e)));
   const o = good(); delete o.toolbox.label;
   assert.ok(checkMap(o, mods, fields).some((e) => /toolbox/.test(e) && /label/.test(e)));
+  // the drawer and phaseOf read toolbox.modules as a list: a string or an empty list is refused
+  for (const bad of ['pm.t', [], undefined]) {
+    const q = good(); q.toolbox.modules = bad;
+    assert.ok(checkMap(q, mods, fields).some((e) => /toolbox/.test(e) && /at least one module/.test(e)), String(bad));
+  }
 });
 
 // ---- the Projects map

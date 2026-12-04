@@ -273,6 +273,7 @@ function checkPhases(map, mine, places) {
   const box = map.toolbox;
   if (box !== undefined) {
     if (!(box && box.label && str(box.label.en) && str(box.label.nl))) errs.push(`${at}: the toolbox needs a label in en and nl`);
+    if (!(box && Array.isArray(box.modules) && box.modules.length)) errs.push(`${at}: the toolbox needs a list of at least one module`);
     for (const m of box && Array.isArray(box.modules) ? box.modules : []) {
       if (!mine.some((x) => x.id === m)) errs.push(`${at}: toolbox: ${m} is not a module of ${map.subject}`);
       else if (!places.some((p) => p.module === m)) errs.push(`${at}: toolbox: ${m} has no place`);
