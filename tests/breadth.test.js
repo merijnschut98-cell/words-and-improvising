@@ -18,10 +18,10 @@ const stateWith = (subject, ids) => ({
   courses: { [subject]: { lessons: Object.fromEntries(ids.map((id) => [id, { passed: true, ts: 1 }])), tests: TESTED } },
 });
 
-test('roadOrder: Projects follows the road (Approach, Intake, Plan, Formats, Run, Land, Close), then the other places by module level (Instap, Verdieping, Specialist), map order within a level', () => {
+test('roadOrder: Projects follows the road (Approach, Intake, Plan, Run, Land, Close), then the other places by module level (Instap, Verdieping, Specialist), map order within a level; Formats is the toolbox, off the road', () => {
   const ids = roadOrder('pm').map((m) => m.id);
-  assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close',
-    'pm.agile', 'pm.devops',
+  assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close',
+    'pm.formats', 'pm.agile', 'pm.devops',
     'pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.perform', 'pm.scaled', 'pm.itproject',
     'pm.portfolio', 'pm.consult']);
   assert.equal(ids.length, MODULES.filter((m) => m.subject === 'pm').length);

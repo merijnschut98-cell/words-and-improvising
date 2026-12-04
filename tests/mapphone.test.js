@@ -42,10 +42,10 @@ test('the phone layout keeps the reading order: zones top to bottom, places left
   assert.deepEqual(order(phone), order(pmMap));
 });
 
-test('the road still runs Approach, Intake, Plan, Formats, Run, Land, Close, each leg left to right, and the same chain', () => {
+test('the road runs Approach, Intake, Plan, Run, Land, Close (Formats is the toolbox), each leg left to right on one row', () => {
   const flat = new Map();
   for (const [a, b] of phone.routes) flat.set(a, b);
-  const road = ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close'];
+  const road = ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'];
   const at = (id) => phone.places.find((p) => p.module === id);
   for (const [a, b] of phone.routes) {
     assert.ok(road.indexOf(b) === road.indexOf(a) + 1, `${a} -> ${b} follows the road`);
@@ -61,7 +61,7 @@ test('labels are big: at least 11 px at 390 and 9 px at 320 (the wide map had 7.
   assert.ok(px(CARD[360]) >= 10, `${px(CARD[360])} px at 360`);
 });
 
-test('rows of three: lifecycle 3+2+2, people 3+2, IT 2+2 or 3+1, portfolio 2, never more than three', () => {
+test('rows of three: lifecycle 2+2+3 (3+3+3 once D3 fills the Meten and Analyseren slots), people 3+2, IT 2+2 or 3+1, portfolio 2, never more than three', () => {
   const rows = (field) => {
     const z = phone.zones.find((q) => q.field === field);
     const b = pathBox(z.path);
@@ -69,7 +69,7 @@ test('rows of three: lifecycle 3+2+2, people 3+2, IT 2+2 or 3+1, portfolio 2, ne
     for (const p of phone.places) if (p.x >= b[0] && p.x + p.w <= b[2] && p.y >= b[1] && p.y + p.h <= b[3]) ys.set(p.y, (ys.get(p.y) || 0) + 1);
     return [...ys.keys()].sort((a, c) => a - c).map((y) => ys.get(y));
   };
-  assert.deepEqual(rows('pm.field.lifecycle'), [3, 2, 2]);
+  assert.deepEqual(rows('pm.field.lifecycle'), [2, 2, 3]);
   assert.deepEqual(rows('pm.field.people'), [3, 2]);
   assert.deepEqual(rows('pm.field.portfolio'), [2]);
   assert.ok(['2,2', '3,1'].includes(rows('pm.field.it').join()), rows('pm.field.it').join());
