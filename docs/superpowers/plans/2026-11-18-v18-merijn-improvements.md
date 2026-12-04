@@ -41,3 +41,8 @@ Live: v374 (kernzin for eng.flow and all Projects modules except batch 3, which 
 - **Lower:** the DMAIC film re-renders (Q5 B in the DMAIC proposal): plan them only where they are already relevant.
 - **State:** kernzin is on every lesson (batches 7 and 8 merged 25 Nov). T3 (AI extra tests) was rebuilt and merged after its opus review (v389). DMAIC proposal approved 25 Nov. Nothing new is built until Merijn says start.
 - **Known e2e failures, also on the baseline:** three Today-card steps ("topics: where you are (fixture)", "module return… Today card", "breadth-first…") and the flair step (waits for `.check-btn`, probably the module-check button T2 replaced).
+
+## Working mode (Merijn, 4 Dec)
+
+- One agent at a time, because the usage limit ran out too fast with three. Order of the queue: finish pm.formats, review it, then SAFe S2 (bank), D2 (map mechanism) with D2b, then D3a/D3b, then S3, S4, S5 films, then the remaining module passes.
+- graphify (integrator check, 4 Dec): not used. The repo has about 1,500 files, of which roughly 700 are docs, subtitles, film pages and images; a graph would send each of them through the model once, which costs more than it saves. The agents' cost is in reading and writing lesson text, which a graph does not shorten. Cheaper levers used instead: one agent, resume a stopped agent instead of a fresh one, short briefs that name the exact files.

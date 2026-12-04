@@ -19,7 +19,7 @@ Every `Agent` call carries an explicit `model` (`haiku`, `sonnet`, `opus` or `fa
 - Pick by what happens when the agent is wrong, then by size and risk. Haiku never writes without a check that must pass.
 - Fable is not used for subagents unless Merijn asks.
 - Resuming with SendMessage has no model parameter; if the model matters, start a fresh agent with `model`.
-- Up to three agents in parallel, each in its own worktree, only for independent tasks; two tasks that change the same kit files run one after the other.
+- One agent at a time (Merijn, 4 Dec: the usage limit ran out too fast with three). Each agent works in its own worktree. When an agent stops on the limit, resume it with SendMessage instead of starting a fresh one, so it does not re-read everything.
 - Safety net: `.claude/settings.json` sets `CLAUDE_CODE_SUBAGENT_MODEL=sonnet`, so a forgotten model falls back to Sonnet. It does not replace passing `model`.
 - When an agent finishes, add one line to `docs/superpowers/plans/model-ledger.md` (date, task, model, tool uses, duration, tokens, outcome).
 
