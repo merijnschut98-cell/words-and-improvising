@@ -375,8 +375,8 @@ export default {
   },
   'pm.close/learn': {
     2: {
-      nl: 'Op Werkkennis kijk je naar jezelf. Je gaat om met feedback die steekt en schrijft een korte casus op. Straks kun je beantwoorden wat je doet met feedback die pijn doet en wat in een casus op één blad staat. In DMAIC hoort de terugblik bij het eind van Control.',
-      en: 'At Working knowledge you look at yourself. You deal with feedback that stings and write a short case history. By the end you can answer what to do with feedback that hurts and what goes in a one-page case history. In DMAIC the retrospective belongs at the end of Control.',
+      nl: 'Op Werkkennis kijk je naar jezelf. Je gaat om met feedback die steekt en schrijft een korte casus op. Straks kun je beantwoorden wat je doet met feedback die pijn doet en wat in een casus op één blad staat. Je eigen reflectie volgt op de teamterugblik, die in DMAIC bij het eind van Control hoort.',
+      en: 'At Working knowledge you look at yourself. You deal with feedback that stings and write a short case history. By the end you can answer what to do with feedback that hurts and what goes in a one-page case history. Your own reflection follows the team retrospective, which in DMAIC belongs at the end of Control.',
     },
     3: {
       nl: 'Met Gevorderd ontwerp je een terugblik. Je kiest de fasen en meet met een score hoe nuttig het was. Aan het eind kun je uitleggen in welke volgorde de vijf fasen lopen en hoe je een score leest.',
@@ -389,8 +389,8 @@ export default {
   },
   'pm.close/client': {
     2: {
-      nl: 'Bij Werkkennis volg je op en kijk je naar het volgende project. Je weet het verschil tussen helpen en verkopen en hoe je contact houdt. Daarna kun je beantwoorden wat een natuurlijke manier is om in contact te blijven. In DMAIC vertelt het eindrapport het verhaal van Define tot Control.',
-      en: 'With Working knowledge you follow up and look towards the next project. You know the difference between helping and selling and how to stay in touch. Afterwards you can answer what a natural way to stay in contact is. In DMAIC the closing report tells the story from Define to Control.',
+      nl: 'Bij Werkkennis volg je op en kijk je naar het volgende project. Je weet het verschil tussen helpen en verkopen en hoe je contact houdt. Daarna kun je beantwoorden wat een natuurlijke manier is om in contact te blijven. Het vervolg groeit uit het eindrapport, dat in DMAIC het verhaal van Define tot Control vertelt.',
+      en: 'With Working knowledge you follow up and look towards the next project. You know the difference between helping and selling and how to stay in touch. Afterwards you can answer what a natural way to stay in contact is. The follow-up grows out of the closing report, which in DMAIC tells the story from Define to Control.',
     },
     3: {
       nl: 'Vanaf Gevorderd evalueer je met de klant. Je telt reacties op de aanbevelingsvraag en leest wat een score werkelijk zegt. Als je klaar bent, kun je uitleggen hoe je uit een reeks antwoorden een eindcijfer haalt en wat een achtje betekent.',

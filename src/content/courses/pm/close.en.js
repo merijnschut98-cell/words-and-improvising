@@ -93,7 +93,7 @@ export default {
       pre: [
         {
           q: 'You plot the weekly scrap figures, the share of production that is thrown away, over time and draw a centre line through them. Why do many improvers choose the median rather than the average?',
-          options: ['The median is often higher than the average, so the baseline looks worse than it is', 'One extreme week barely moves the median, and half the points lie above it', 'You can work out the average once the after-period is as long as the baseline', 'The median leaves out the raw weekly values, which makes the chart look calmer'],
+          options: ['The median is the value that occurs most often, so it shows what an ordinary week looks like', 'One extreme week barely moves the median, and half the points lie above it', 'An average of percentages is not valid, whereas a median of percentages is valid', 'The median belongs to a control chart and the average to a run chart, as agreed by convention'],
           answer: 'One extreme week barely moves the median, and half the points lie above it',
           why: 'The median is the middle number: half lies above, half below. That is why the counting rules of a run chart work with it, and one outlier hardly moves it.',
         },
@@ -459,7 +459,7 @@ export default {
       recall: [
         {
           q: 'The project is signed off and the client has agreed. Why do you close the project’s time code this week?',
-          options: ['So team members can no longer correct their project hours from earlier months', 'Because the final invoice cannot go out before the time code is closed', 'So nobody books hours on it for work the project no longer ordered', 'Because the final report is ready when the team’s hours are fixed'],
+          options: ['Because the client will not pay for hours that are booked after his sign-off', 'Because the final invoice cannot go out before the time code is closed', 'So nobody books hours on it for work the project no longer ordered', 'Because the final report is ready when the team’s hours are fixed'],
           answer: 'So nobody books hours on it for work the project no longer ordered',
           why: 'An open time code attracts hours for work that is no longer a project, and then the final settlement no longer matches.',
         },
@@ -885,7 +885,7 @@ export default {
           hint: 'Add up all the scores and divide by the number of people.',
         },
         {
-          q: 'You open a retro and the group gathers data on a timeline. Which phase of Derby and Larsen comes next?',
+          q: 'Your 90-minute retro has gathered the data: the highs and lows are up on the timeline. A team member says: “We know enough, let’s pick actions.” Which phase of Derby and Larsen comes next?',
           options: ['Deciding what to do, because the facts are now on the table', 'Closing with ROTI, because the data has been collected', 'Generating insights: why did it happen and which themes are in it', 'Setting the stage with a check-in, so the group is present'],
           answer: 'Generating insights: why did it happen and which themes are in it',
           why: 'First everyone present, then facts, then understanding, and only then choosing. Whoever decides earlier decides on the first story.',
@@ -969,8 +969,8 @@ export default {
         },
         {
           q: 'A colleague says the lessons report of the previous project is already available. When does PRINCE2 ask you to fetch those lessons for your new project?',
-          options: ['When something goes wrong in the running project, then you look for an earlier lesson', 'At the end of the project, when you write the lessons report yourself', 'During the retro, so the lessons go straight into the final report', 'At the start of the new project, as a separate step'],
-          answer: 'At the start of the new project, as a separate step',
+          options: ['When something goes wrong in the running project, then you look for an earlier lesson', 'At the end of the project, when you write the lessons report yourself', 'During the retro, so the lessons go straight into the final report', 'At the start of the new project, as a separate step of starting up'],
+          answer: 'At the start of the new project, as a separate step of starting up',
           why: 'The lessons report at the end produces them; the start of the next project is the moment to use them. That is the link that is usually missing.',
         },
         {

@@ -93,7 +93,7 @@ export default {
       pre: [
         {
           q: 'Je zet de weekcijfers van de afkeur, het deel van de productie dat wordt weggegooid, uit in de tijd en trekt er een middenlijn door. Waarom kiezen veel verbeteraars daarvoor de mediaan en niet het gemiddelde?',
-          options: ['De mediaan ligt vaak hoger dan het gemiddelde, dus de nulmeting lijkt slechter dan hij is', 'Eén extreme week trekt de mediaan nauwelijks mee en de helft van de punten ligt erboven', 'Het gemiddelde kun je uitrekenen zodra de nameting even lang is als de nulmeting', 'De mediaan laat de ruwe weekwaarden weg, waardoor de grafiek rustiger oogt'],
+          options: ['De mediaan is de waarde die het vaakst voorkomt, dus hij laat zien wat een gewone week is', 'Eén extreme week trekt de mediaan nauwelijks mee en de helft van de punten ligt erboven', 'Een gemiddelde van percentages klopt niet, terwijl een mediaan van percentages wel klopt', 'De mediaan hoort bij een regelkaart en het gemiddelde bij een run chart, zo is het afgesproken'],
           answer: 'Eén extreme week trekt de mediaan nauwelijks mee en de helft van de punten ligt erboven',
           why: 'De mediaan is het middelste getal: de helft ligt erboven, de helft eronder. Daarom werken de telregels van een run chart ermee, en verschuift één uitschieter hem bijna niet.',
         },
@@ -459,7 +459,7 @@ export default {
       recall: [
         {
           q: 'Het project is getekend en de klant heeft akkoord gegeven. Waarom sluit je de urencode van het project nog deze week?',
-          options: ['Zodat teamleden hun uren van vorige maanden niet meer kunnen corrigeren', 'Omdat de eindfactuur pas verstuurd kan worden als de urencode gesloten is', 'Zodat niemand er nog uren op boekt voor werk dat het project niet meer bestelde', 'Omdat het eindrapport pas klaar is als de uren van het team definitief vaststaan'],
+          options: ['Omdat de klant na zijn akkoord geen uren meer wil vergoeden die erna nog worden geboekt', 'Omdat de eindfactuur pas verstuurd kan worden als de urencode gesloten is', 'Zodat niemand er nog uren op boekt voor werk dat het project niet meer bestelde', 'Omdat het eindrapport pas klaar is als de uren van het team definitief vaststaan'],
           answer: 'Zodat niemand er nog uren op boekt voor werk dat het project niet meer bestelde',
           why: 'Een open urencode trekt uren aan van werk dat geen project meer is, en dan klopt de eindafrekening niet.',
         },
@@ -885,7 +885,7 @@ export default {
           hint: 'Tel alle scores op en deel door het aantal mensen.',
         },
         {
-          q: 'Je opent een terugblik en de groep verzamelt gegevens op een tijdlijn. Welke fase van Derby en Larsen komt daarna?',
+          q: 'Je terugblik van 90 minuten heeft de gegevens verzameld: de hoogte- en dieptepunten hangen op de tijdlijn. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Welke fase van Derby en Larsen komt daarna?',
           options: ['Besluiten wat je gaat doen, want de feiten liggen nu op tafel', 'Afsluiten met ROTI, want de gegevens zijn verzameld', 'Inzichten zoeken: waarom gebeurde het en welke thema’s zitten erin', 'De toon zetten met een check-in, zodat de groep erbij is'],
           answer: 'Inzichten zoeken: waarom gebeurde het en welke thema’s zitten erin',
           why: 'Eerst iedereen erbij, dan feiten, dan begrijpen, dan pas kiezen. Wie eerder besluit, besluit op het eerste verhaal.',
@@ -969,8 +969,8 @@ export default {
         },
         {
           q: 'Een collega zegt dat het lessenrapport van het vorige project al klaarligt. Wanneer vraagt PRINCE2 om die lessen op te halen voor jouw nieuwe project?',
-          options: ['Als er in het lopende project iets misgaat, dan zoek je een eerdere les erbij', 'Aan het eind van het project, als je zelf het lessenrapport schrijft', 'Tijdens de terugblik, zodat de lessen direct in het eindrapport staan', 'Bij de start van het nieuwe project, als aparte stap'],
-          answer: 'Bij de start van het nieuwe project, als aparte stap',
+          options: ['Als er in het lopende project iets misgaat, dan zoek je een eerdere les erbij', 'Aan het eind van het project, als je zelf het lessenrapport schrijft', 'Tijdens de terugblik, zodat de lessen direct in het eindrapport staan', 'Bij de start van het nieuwe project, als aparte stap in het opstarten'],
+          answer: 'Bij de start van het nieuwe project, als aparte stap in het opstarten',
           why: 'Het lessenrapport aan het eind levert ze; de start van het volgende project is het moment om ze te gebruiken. Dat is de verbinding die meestal ontbreekt.',
         },
         {
