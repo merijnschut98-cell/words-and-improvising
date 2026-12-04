@@ -4,6 +4,7 @@ export default {
     {
       id: 'pm.formats.catalogue',
       gist: 'Every meeting has a purpose, participants, a duration and an output; if you cannot name the output, drop the meeting.',
+      pictures: [{ id: 'pm.formats.catalogue.meetings', after: 1, alt: 'Table of five meetings with their duration and what they produce: kick-off, stand-up, weekly, steering group and sponsor check-in.' }],
       title: 'A project’s meetings',
       pre: [
         {
@@ -90,6 +91,7 @@ export default {
     {
       id: 'pm.formats.kickoff',
       gist: 'A kick-off of about 60 minutes in five blocks, with a pre-read beforehand, fixes the goal, roles, rhythm, working agreements and first actions.',
+      pictures: [{ id: 'pm.formats.kickoff.agenda', after: 1, alt: 'Table of the 60-minute kick-off in five blocks, with the minutes per block: why, goal and scope, roles, how we work together and first steps.' }],
       title: 'Preparing and running a kick-off',
       pre: [
         {
@@ -172,6 +174,7 @@ export default {
     {
       id: 'pm.formats.system',
       gist: 'Build a meeting system that decides, aligns and learns, with a cadence that follows the pace of the work.',
+      pictures: [{ id: 'pm.formats.system.tasks', after: 0, alt: 'Tree of the meeting system with three jobs: decide (steering group, sponsor check-in), coordinate (stand-up, weekly) and learn (demo, retrospective).' }],
       title: 'The meeting system of one project',
       pre: [
         {
@@ -348,6 +351,7 @@ export default {
     {
       id: 'pm.formats.workshop',
       gist: 'A workshop has one goal, delivers a visible outcome and brings in the right people; you design it with goal, outcome, participants and agenda.',
+      pictures: [{ id: 'pm.formats.workshop.arc', after: 2, alt: 'The arc of every session in four steps: open, diverge, converge and close, each with what happens then.' }],
       title: 'What a workshop is',
       pre: [
         {
@@ -779,6 +783,7 @@ export default {
     {
       id: 'pm.formats.session',
       gist: 'An ideas session on a digital board runs from silent writing in private mode to voting; the top three enter the plan within a day.',
+      pictures: [{ id: 'pm.formats.session.steps', after: 1, alt: 'Table of a 30-minute idea session in seven steps, from welcome and rules to closing, with the minutes per step.' }],
       title: 'An idea session on a whiteboard',
       pre: [
         {
@@ -789,7 +794,7 @@ export default {
         },
       ],
       teach: [
-        'An online whiteboard is a shared board on which everyone sticks notes at the same time. Many tools, such as Miro and Mural (no recommendation), have a timer, a private mode and a voting function; the names differ per tool.\n\nPreparation: one question in the form “how can we...?”, a frame with an area per step and short instructions, and testing the day before that everyone can edit and not only view. This is how you collect causes in Analyse and solutions in Improve.',
+        'An online whiteboard is a shared board on which everyone sticks notes at the same time. Many tools, such as Miro and Mural (no recommendation), have a timer, a private mode and a voting function; the names differ per tool. You collect causes in Analyse and solutions in Improve this way.\n\nPreparation: one question in the form “how can we...?”, a frame with an area per step and short instructions, and testing the day before that everyone can edit and not only view.',
         'A session of 30 minutes, step by step. Welcome and rules, 3 minutes. Silent writing, 5 minutes, with private mode on: nobody sees each other’s notes until the timer runs out, so a first idea does not steer the rest. Reading, 5. Clustering, 7. A voting round with three dots per person, 3. The top three get an owner and a date, 5. Closing, 2.',
         'Afterwards you put the output in the plan within a day: the top three as actions with owner and date, the rest as a list for later. Keep an image of the board. An idea without an owner or date is forgotten after a week.\n\nIf you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 15 minutes.',
       ],
@@ -864,6 +869,7 @@ export default {
     {
       id: 'pm.formats.decide',
       gist: 'Choose the decision format by who owns the decision, and by weight and pace; do not ask for ideas when the choice is already made.',
+      pictures: [{ id: 'pm.formats.decide.forms', after: 0, alt: 'Table of four decision rules: advice process, consent, majority and consensus, with how the decision falls in each.' }],
       title: 'Who decides, and how',
       pre: [
         {
@@ -954,6 +960,7 @@ export default {
     {
       id: 'pm.formats.legitimacy',
       gist: 'Avoid consultation theatre with a mandate in the invitation and feedback afterwards; always ask who decides, and whether that person said so in this room.',
+      pictures: [{ id: 'pm.formats.legitimacy.mandate', after: 1, alt: 'Table of three session mandates: information, advice to X and decision by the group, with what the group may then do.' }],
       title: 'Legitimacy and consultation theatre',
       pre: [
         {
@@ -1036,6 +1043,7 @@ export default {
     {
       id: 'pm.formats.floor',
       gist: 'Outside the meeting room you see what happens: gemba walk and interviews at the start, a demo during execution, a kaizen event for an area.',
+      pictures: [{ id: 'pm.formats.floor.four', after: 2, alt: 'Table of the four formats outside the meeting room, gemba walk, interview round, demo and kaizen event, with what each produces.' }],
       title: 'Four formats outside the meeting room',
       pre: [
         {

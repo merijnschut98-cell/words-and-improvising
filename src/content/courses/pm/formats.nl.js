@@ -4,6 +4,7 @@ export default {
     {
       id: 'pm.formats.catalogue',
       gist: 'Elk overleg heeft een doel, deelnemers, een duur en een opbrengst; kun je de opbrengst niet noemen, schrap het overleg.',
+      pictures: [{ id: 'pm.formats.catalogue.meetings', after: 1, alt: 'Tabel van vijf overleggen met hun duur en wat ze opleveren: kick-off, stand-up, weekoverleg, stuurgroep en sponsorgesprek.' }],
       title: 'De overleggen van een project',
       pre: [
         {
@@ -90,6 +91,7 @@ export default {
     {
       id: 'pm.formats.kickoff',
       gist: 'Een kick-off van zo’n 60 minuten in vijf blokken, met een voorleesstuk vooraf, legt doel, rollen, ritme, werkafspraken en eerste acties vast.',
+      pictures: [{ id: 'pm.formats.kickoff.agenda', after: 1, alt: 'Tabel van de kick-off van 60 minuten in vijf blokken, met de minuten per blok: waarom, doel en scope, rollen, hoe werken we samen en eerste stappen.' }],
       title: 'Een kick-off voorbereiden en leiden',
       pre: [
         {
@@ -172,6 +174,7 @@ export default {
     {
       id: 'pm.formats.system',
       gist: 'Bouw een overlegsysteem dat besluit, afstemt en leert, met een cadans die de snelheid van het werk volgt.',
+      pictures: [{ id: 'pm.formats.system.tasks', after: 0, alt: 'Boomoverzicht van het overlegsysteem met drie taken: besluiten (stuurgroep, sponsorgesprek), afstemmen (stand-up, weekoverleg) en leren (demo, terugblik).' }],
       title: 'Het overlegsysteem van één project',
       pre: [
         {
@@ -348,6 +351,7 @@ export default {
     {
       id: 'pm.formats.workshop',
       gist: 'Een werksessie heeft één doel, levert een zichtbare uitkomst op en haalt de juiste mensen erbij; je ontwerpt haar met doel, uitkomst, deelnemers en agenda.',
+      pictures: [{ id: 'pm.formats.workshop.arc', after: 2, alt: 'De boog van elke sessie in vier stappen: openen, divergeren, convergeren en afsluiten, elk met wat er dan gebeurt.' }],
       title: 'Wat een werksessie is',
       pre: [
         {
@@ -779,6 +783,7 @@ export default {
     {
       id: 'pm.formats.session',
       gist: 'Een ideeënsessie op een digitaal bord loopt van stil schrijven in verborgen modus naar stemmen; de top drie komt binnen een dag in het plan.',
+      pictures: [{ id: 'pm.formats.session.steps', after: 1, alt: 'Tabel van een ideeënsessie van 30 minuten in zeven stappen, van welkom en regels tot afsluiten, met de minuten per stap.' }],
       title: 'Een ideeënsessie op een digitaal bord',
       pre: [
         {
@@ -789,7 +794,7 @@ export default {
         },
       ],
       teach: [
-        'Een digitaal whiteboard (online whiteboard) is een gedeeld bord waarop iedereen tegelijk geeltjes plakt. Veel tools, zoals Miro en Mural (geen aanbeveling), hebben een timer, een verborgen modus en een stemfunctie; de namen verschillen per tool.\n\nVoorbereiding: één vraag in de vorm “hoe kunnen we...?”, een kader met een vak per stap en korte instructies, en de dag van tevoren testen of iedereen kan bewerken en niet alleen kijken. Zo verzamel je in Analyse oorzaken en in Improve oplossingen.',
+        'Een digitaal whiteboard (online whiteboard) is een gedeeld bord waarop iedereen tegelijk geeltjes plakt. Veel tools, zoals Miro en Mural (geen aanbeveling), hebben een timer, een verborgen modus en een stemfunctie; de namen verschillen per tool. Zo verzamel je in Analyse oorzaken en in Improve oplossingen.\n\nVoorbereiding: één vraag in de vorm “hoe kunnen we...?”, een kader met een vak per stap en korte instructies, en de dag van tevoren testen of iedereen kan bewerken en niet alleen kijken.',
         'Een sessie van 30 minuten, stap voor stap. Welkom en regels, 3 minuten. Stil schrijven, 5 minuten, met de verborgen modus (private mode) aan: niemand ziet elkaars geeltjes tot de timer afloopt, zodat een eerste idee de rest niet stuurt. Lezen, 5. Clusteren, 7. Stemronde (voting round) met drie stippen per persoon, 3. De top drie krijgen een eigenaar en een datum, 5. Afsluiten, 2.',
         'Na afloop zet je de uitkomst binnen een dag in het plan: de top drie als acties met eigenaar en datum, de rest als lijst voor later. Bewaar een afbeelding van het bord. Een idee zonder eigenaar of datum is na een week vergeten.\n\nAls je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 15 minuten.',
       ],
@@ -864,6 +869,7 @@ export default {
     {
       id: 'pm.formats.decide',
       gist: 'Kies het besluitformat naar wie het besluit bezit, en naar gewicht en tempo; vraag niet om ideeën als de keuze al vaststaat.',
+      pictures: [{ id: 'pm.formats.decide.forms', after: 0, alt: 'Tabel van vier besluitvormen: adviesbesluit, consent, meerderheid en consensus, met hoe het besluit in elke vorm valt.' }],
       title: 'Wie beslist, en hoe',
       pre: [
         {
@@ -954,6 +960,7 @@ export default {
     {
       id: 'pm.formats.legitimacy',
       gist: 'Vermijd schijninspraak met een mandaat in de uitnodiging en terugkoppeling aan de groep; vraag steeds: wie beslist, en heeft die dat in deze zaal gezegd?',
+      pictures: [{ id: 'pm.formats.legitimacy.mandate', after: 1, alt: 'Tabel van drie mandaten voor een sessie: informatie, advies aan X en besluit door de groep, met wat de groep dan mag.' }],
       title: 'Legitimiteit en schijninspraak',
       pre: [
         {
@@ -1036,6 +1043,7 @@ export default {
     {
       id: 'pm.formats.floor',
       gist: 'Buiten de vergaderzaal zie je wat er gebeurt: gembawalk en interviewronde aan het begin, demo tijdens Uitvoeren, en het kaizen-event om een gebied te verbeteren.',
+      pictures: [{ id: 'pm.formats.floor.four', after: 2, alt: 'Tabel van de vier werkvormen buiten de vergaderzaal, gembawalk, interviewronde, demo en kaizen-event, met wat elk oplevert.' }],
       title: 'Vier werkvormen buiten de vergaderzaal',
       pre: [
         {
