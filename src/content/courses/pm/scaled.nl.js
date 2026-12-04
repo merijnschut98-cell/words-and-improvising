@@ -1514,13 +1514,13 @@ export default {
         {
           q: 'Wat hoort bij LeSS voor drie teams die samen één product bouwen?',
           options: [
-            'Een eigen backlog per team, met een integratieteam eroverheen',
+            'Een integratieteam dat elke sprint één werkend geheel bewaakt',
             'Een trein met een RTE die de teams coacht',
             'Drie Product Owners met een eigen sprint per team',
             'Één Product Owner, één backlog en één sprint voor de drie',
           ],
           answer: 'Één Product Owner, één backlog en één sprint voor de drie',
-          why: 'LeSS schaalt op door weg te laten: één van alles. Een eigen backlog per team met een integratieteam is eerder Nexus-achtig, en een RTE met een trein hoort bij SAFe.',
+          why: 'LeSS schaalt op door weg te laten: één van alles. Een integratieteam is het kenmerk van Nexus, en een RTE met een trein hoort bij SAFe.',
         },
         {
           q: 'Een directeur noemt het “Spotify-model” een raamwerk dat Maasveld kan invoeren. Wat klopt er niet aan?',
@@ -1702,7 +1702,7 @@ export default {
         'Opschalen kent twee manieren om afhankelijkheden aan te pakken: beter coördineren, met borden, overleg en een RTE zoals in SAFe, of er minder hebben. Dat laatste heet descaling, het idee achter LeSS. Minder te coördineren is beter dan beter coördineren.\n\nDe stappen: afhankelijkheden vinden, ze verminderen, wat overblijft coördineren en bijsturen. Verminderen gaat met feature teams en een eenvoudiger architectuur.',
         'De wet van Conway, van Melvin Conway uit 1968, zegt waarom: organisaties ontwerpen systemen die de communicatiestructuur van de organisatie kopiëren. Een systeem met drie afdelingen krijgt drie naden. Teamindeling is dus ook ontwerp. Wil je een systeem met minder naden, zet dan de mensen die samen iets werkends opleveren in één team.',
         'Bij Maasveld bouwt Koppelvlakken de koppelingen met GIS, netmodel en werkbeheer voor alle teams. Dat is efficiënt voor de specialisten maar elke wens loopt er langs. Descalen kan: laat elk team zijn eigen koppeling bouwen, met een korte gemeenschap van specialisten die standaarden bewaakt. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer.',
-        'Het Spotify-verhaal is vooral een waarschuwing. Het artikel van Henrik Kniberg en Anders Ivarsson (2012) beschreef een momentopname. Chapters zijn vakgroepen binnen een tribe, guilds vrijwillige gemeenschappen; wie in een squad werkt, heeft zijn baas in de chapter, dus een matrixorganisatie. In 2020 beschreef oud-medewerker Jeremiah Lee dat die matrix onduidelijk maakte wie over levering ging.',
+        'Het Spotify-verhaal is vooral een waarschuwing. Het artikel van Henrik Kniberg en Anders Ivarsson (2012) beschreef zelf een momentopname, geen model om te kopiëren. Chapters zijn vakgroepen binnen een tribe, guilds vrijwillige gemeenschappen; wie in een squad werkt, heeft zijn lijnmanager in de chapter, dus een matrixorganisatie. Oud-medewerker Jeremiah Lee betoogde in 2020 dat het model ook bij Spotify zelf meer ideaal dan dagelijkse praktijk was, en dat een matrix snel onduidelijk maakt wie waarover beslist.',
         'Dat is ook de valkuil van kopiëren: de namen veranderen, het beslissen niet. Een holding die haar vier ICT-afdelingen “tribes” noemt, met dezelfde managers en dezelfde manier van taken uitdelen, heeft niets gedescaled.\n\nBruikbaar blijft: kleine teams met een duidelijke missie en kennisgemeenschappen over teams heen. Een scherpe vraag: welk probleem wil je oplossen?',
       ],
       pictures: [
@@ -1716,7 +1716,7 @@ export default {
         kind: 'faded',
         text: 'De holding waar Maasveld onder valt voert “het Spotify-model” in voor haar ICT. Na een halfjaar zie je dit.\n\nDe vier oude afdelingen heten nu tribes, met dezelfde managers. Teams heten squads maar krijgen hun taken nog steeds van de afdelingsmanager.\n\nChapter leads zijn benoemd, maar niemand weet of zij of de tribe lead beslist over prioriteiten. De guilds kwamen twee keer bij elkaar en zijn daarna gestopt.',
         ask: 'Wat is er misgegaan, en wat pak je als eerste aan?',
-        reveal: 'Alleen de namen zijn veranderd: dezelfde managers en dezelfde manier van taken uitdelen, dus er is niets gedescaled. De matrix is onduidelijk, precies de valkuil die Lee beschreef. Eerst: per squad een duidelijke missie en één persoon die over prioriteiten beslist, en vastleggen wat de chapter lead wel en niet doet. Daarna kijken welke afhankelijkheden blijven en die coördineren. Guilds zijn vrijwillig; dat ze stoppen is niet erg zolang er een plek is om vakkennis te delen.',
+        reveal: 'Alleen de namen zijn veranderd: dezelfde managers en dezelfde manier van taken uitdelen, dus er is niets gedescaled. De matrix is onduidelijk, de bekende valkuil van een matrix zonder heldere zeggenschap. Eerst: per squad een duidelijke missie en één persoon die over prioriteiten beslist, en vastleggen wat de chapter lead wel en niet doet. Daarna kijken welke afhankelijkheden blijven en die coördineren. Guilds zijn vrijwillig; dat ze stoppen is niet erg zolang er een plek is om vakkennis te delen.',
       },
       said: 'Wat je hoort bij de koffieautomaat van de holding: “Ik zit nu in squad Delta van tribe Noord. Maar mijn baas is nog steeds Henk.”',
       recall: [
@@ -1745,15 +1745,15 @@ export default {
           why: 'Conway koppelt het systeem aan de communicatiestructuur. Verandert alleen de naam en blijft wie met wie praat en beslist gelijk, dan blijven de naden. De wet gaat over organisaties, niet alleen over code.',
         },
         {
-          q: 'Een klant wil squads en chapters invoeren en wijst op het Spotify-artikel. Welke les uit de kritiek van Jeremiah Lee (2020) neem je als adviseur mee?',
+          q: 'Een klant wil squads en chapters invoeren en wijst op het Spotify-artikel. Welke les uit het Spotify-artikel en de kritiek van Jeremiah Lee (2020) neem je als adviseur mee?',
           options: [
             'Squads zijn te klein om iets op te leveren',
             'Chapters werken beter zonder lijnmanager',
-            'Leg eerst vast wie over levering beslist, anders vervaagt de matrix',
+            'Het was een momentopname: leg eerst vast wie waarover beslist',
             'Guilds moeten verplicht zijn om te slagen',
           ],
-          answer: 'Leg eerst vast wie over levering beslist, anders vervaagt de matrix',
-          why: 'Lee beschreef dat de matrix onduidelijk maakte wie over levering ging. Wie het model kopieert, moet eerst vastleggen wie over wat beslist. Over de grootte van squads of verplichte guilds zegt zijn kritiek niets.',
+          answer: 'Het was een momentopname: leg eerst vast wie waarover beslist',
+          why: 'Het artikel noemde zichzelf een momentopname, en Lee wees op het gevaar van een matrix waarin niet duidelijk is wie waarover beslist. Wie het model kopieert, legt dat eerst vast. Over de grootte van squads of verplichte guilds zeggen ze niets.',
         },
         {
           q: 'Een collega zegt dat de trein elke afhankelijkheid zichtbaar maakt en dat descaling dus overbodig is. Wat is het sterkste tegenargument?',
@@ -1770,7 +1770,7 @@ export default {
       situation: {
         scene: 'De ICT-directeur van de holding wil alle afdelingen tribes noemen en vraagt je het plan uit te rollen. Hij zegt: “Spotify is enorm gegroeid, dus het werkt.”',
         ask: 'Wat zeg je, zonder zijn enthousiasme te smoren?',
-        model: '“Goed dat je iets wilt veranderen. Voordat we namen kiezen: welk probleem los je op? Wachten teams op elkaar, dan helpt het verminderen van afhankelijkheden. Zelfs Spotify noemde het deels ambitie, en een oud-medewerker beschreef hoe de matrix onduidelijk maakte wie over levering besliste. Laten we de ideeën gebruiken, niet het etiket.”',
+        model: '“Goed dat je iets wilt veranderen. Voordat we namen kiezen: welk probleem los je op? Wachten teams op elkaar, dan helpt het verminderen van afhankelijkheden. Het artikel zelf beschreef een momentopname, en een oud-medewerker betoogde later dat het model ook bij Spotify meer ideaal dan praktijk was. Laten we de ideeën gebruiken, niet het etiket.”',
         rubric: [
           'Begint bij het probleem in plaats van de oplossing',
           'Koppelt bruikbare ideeën aan concrete problemen',
@@ -1781,7 +1781,7 @@ export default {
             '“Maar het werkt bij Spotify toch? Ze zijn enorm gegroeid.”',
             '“Mijn mensen vinden die namen leuk. Dat geeft energie.”',
           ],
-          model: '“Spotify groeide, maar volgens het eigen artikel was het een momentopname en gaf Spotify later zelf aan dat het niet zo werkte als de video doet denken. Namen mogen, als ze energie geven. Mijn zorg is alleen dat de namen veranderen en het beslissen niet. Laten we per team vastleggen wie over prioriteiten beslist.”',
+          model: '“Spotify groeide, maar het artikel noemde zichzelf een momentopname, en groei bewijst niet dat juist dit model de oorzaak was. Namen mogen, als ze energie geven. Mijn zorg is alleen dat de namen veranderen en het beslissen niet. Laten we per team vastleggen wie over prioriteiten beslist.”',
           rubric: [
             'Nuanceert het succesverhaal met wat bekend is',
             'Laat de namen toe, maar richt zich op de inhoud',
