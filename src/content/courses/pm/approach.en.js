@@ -176,7 +176,7 @@ export default {
       recall: [
         {
           q: 'A sponsor wants to cut the governance of a three-week project to save time. Which set do you keep despite the rush?',
-          options: ['A steering group with a fixed agenda, a risk register and a final report', 'A decider, a schedule per stage, a status report and a final report', 'A decider, a written goal, a fixed rhythm and a closure', 'A sponsor, a detailed baseline schedule, a PMO sign-off and an evaluation'],
+          options: ['A steering group with a fixed agenda, a risk register and a final report', 'A decider, a schedule per phase, a status report and a final report', 'A decider, a written goal, a fixed rhythm and a closure', 'A sponsor, a detailed baseline schedule, a PMO sign-off and an evaluation'],
           answer: 'A decider, a written goal, a fixed rhythm and a closure',
           why: 'The minimum governance is four things that together cost a few hours. The other sets are heavier (steering group, risk register, PMO sign-off) or look similar but lack the rhythm or the goal; anything above that you justify per project.',
         },
@@ -265,11 +265,11 @@ export default {
           q: 'A grid operator wants a fixed price and a full plan for an improvement project, while nobody yet knows where the loss sits. What is a sensible way out?',
           options: ['A fixed price with a generous margin for unknown work and a plan in outline', 'A fixed price per phase, with the phase prices agreed in advance', 'Write the plan in outline and let the team fill in the scope during execution', 'The first phase as a short, separate assignment with a re-decision afterwards'],
           answer: 'The first phase as a short, separate assignment with a re-decision afterwards',
-          why: 'This way you buy insight first and only then fix the rest, with a re-decision as a real decision point. A generous margin or stage prices fixed in advance pass the unknown on instead of investigating it.',
+          why: 'This way you buy insight first and only then fix the rest, with a re-decision as a real decision point. A generous margin or phase prices fixed in advance pass the unknown on instead of investigating it.',
         },
         {
           q: 'After the first phase of four weeks it turns out that a client’s problem is smaller than thought and that the solution costs more than it returns. What do you put to the sponsor?',
-          options: ['A no-go decision, with the figures that show why', 'Carry on with a smaller scope so that the first phase was not in vain', 'Postpone the project to next financial year so that the budget is kept', 'Start the second stage and prove the saving later'],
+          options: ['A no-go decision, with the figures that show why', 'Carry on with a smaller scope so that the first phase was not in vain', 'Postpone the project to next financial year so that the budget is kept', 'Start the second phase and prove the saving later'],
           answer: 'A no-go decision, with the figures that show why',
           why: 'The honest answer from phase one can be that the project should not start; make that easy for the sponsor with figures. Carrying on because the first phase is already paid for is the well-known sunk-cost trap: the money is spent either way.',
         },
@@ -474,8 +474,8 @@ export default {
         },
         {
           q: 'A manufacturer builds hardware with fixed deliveries from suppliers, but the software around it is not yet worked out. A sponsor calls mixing half-hearted. What is your answer?',
-          options: ['A mixed form is cheaper for the client than one approach on its own', 'Each part gets the approach that fits it and you make clear where the boundary runs', 'You take the average of both approaches, so that the risk is spread', 'You fix only the milestones and leave the rest to the team'],
-          answer: 'Each part gets the approach that fits it and you make clear where the boundary runs',
+          options: ['A mixed form is cheaper for the client than one approach on its own', 'Each part gets the approach that fits it, with a clear boundary', 'You take the average of both approaches, so that the risk is spread', 'You fix only the milestones and leave the rest to the team'],
+          answer: 'Each part gets the approach that fits it, with a clear boundary',
           why: 'Hybrid is about fitting each part, not about finding the middle: fixed deliveries predictive, the uncertain software in short rounds. An average or only milestones leaves the team without an approach for the uncertain part.',
         },
         {

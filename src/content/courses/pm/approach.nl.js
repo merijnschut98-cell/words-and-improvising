@@ -162,7 +162,7 @@ export default {
       teach: [
         'Op maat maken (tailoring) is bepalen hoeveel van de route een project nodig heeft. Zowel de PMBOK Guide als PRINCE2 vragen er zelf om; PeopleCert noemt aanpassen aan de situatie een speerpunt van de nieuwste PRINCE2.\n\nTe veel route kost uren papier en maakt mensen cynisch. Te weinig route laat besluiten onzichtbaar worden en afspraken vervagen.',
         'Het principe is proportionaliteit (proportionality): de route groeit mee met omvang en risico. Kijk naar vier dingen: duur, geld, aantal betrokken partijen en wat er gebeurt als het misgaat.\n\nEen tweeweekse oplossing krijgt één pagina. Een zesmaands programma met leveranciers, een werkgroep en een bestuur krijgt elk faseproduct en een besluitmoment tussen de fasen.',
-        'Hoeveel Measure en Analyse een project krijgt, is de grootste keuze. Een tweeweekse oplossing doet Define, Measure en Analyse op één pagina (fasen samenvoegen, merging phases): het probleem, de huidige duur in een paar getallen en de eerste oorzaak. Een opleverproject houdt ze licht maar apart. Laat je ze weg, dan kies je een oplossing voor een probleem dat je niet gemeten hebt.\n\nEen goede toets: kun je in drie zinnen zeggen wat het probleem was, wie besloot en wat het opleverde?',
+        'Hoeveel Measure en Analyse een project krijgt, is de grootste keuze. Een klus van twee weken doet Define, Measure en Analyse op één pagina (fasen samenvoegen, merging phases): het probleem, de huidige duur in een paar getallen en de eerste oorzaak. Een opleverproject houdt ze licht maar apart. Laat je ze weg, dan kies je een oplossing voor een probleem dat je niet gemeten hebt.\n\nEen goede toets: kun je in drie zinnen zeggen wat het probleem was, wie besloot en wat het opleverde?',
         'Sommige dingen laat je nooit vallen. Dat is de minimale governance (minimum governance): een benoemde beslisser, een opgeschreven doel, een vast ritme van overleg en een afsluiting.\n\nDat zijn vier dingen, en ze kosten samen een paar uur. Alles daarboven is een keuze die je per project onderbouwt, niet een vinkje.',
         'Uitzonderingen. Geen sponsor: zoek er eerst een, of stop; zonder beslisser kun je alleen raden. Onduidelijk mandaat: schrijf op wat je denkt en laat het bevestigen, zoals de les Afspraken met de sponsor in Intake laat zien. Een project dat “vorige maand begon” zonder opdracht: leg de opdracht achteraf vast.\n\nWie PRINCE2 volgt, vindt het aanpassen terug in de les Productgericht plannen (PRINCE2).',
       ],
@@ -976,8 +976,8 @@ export default {
       recall: [
         {
           q: 'Op een backlogbord staat het item “Snellere werkvoorbereiding” met 31 onderliggende items. Wat voor soort werkitem is dat?',
-          options: ['Een epic: een groot stuk werk dat uit features en stories bestaat', 'Een story: een kleine behoefte van een gebruiker', 'Een bug: een fout die hersteld moet worden', 'Een feature: een deel van een epic met een eigen datum'],
-          answer: 'Een epic: een groot stuk werk dat uit features en stories bestaat',
+          options: ['Een epic: een groot stuk werk met features en stories eronder', 'Een story: een kleine behoefte van een gebruiker', 'Een bug: een fout die hersteld moet worden', 'Een feature: een deel van een epic met een eigen datum'],
+          answer: 'Een epic: een groot stuk werk met features en stories eronder',
           why: 'Een epic bundelt veel kleinere items tot één groot resultaat. Een story is klein, een bug is een fout en een feature is een deel van een epic.',
         },
         {
