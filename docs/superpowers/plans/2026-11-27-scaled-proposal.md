@@ -250,3 +250,13 @@ One module pass in the v18 sense (P-n scope: questions to the standard, `best` s
 - **S4 (intro film):** new topic order (hybrid before alternatives), Maasveld; drop "strategische thema's".
 - **S1b:** keep the facts above; hybrid and alternatives still hold 87 lint findings; regenerate the baseline.
 - **S2 (bank):** the same facts.
+
+## 8. Take-along from the S1b review (4 Dec)
+
+- **One timeline for the hybrid track (weeks invented):** design freeze week 6, switchgear ordered week 7, delivered week 23, type test week 14, pilot station and gate 3 (series order) week 22, series ready week 35, FAT week 37, wave 1 week 40. PIs run weeks 1–10, 11–20, 21–30, 31–40.
+- **Gates:** design approved, type test passed, pilot approved, wave released. Cooper's four decisions: go on, stop, hold, redo; the conditional go stays hedged ("beschrijft Cooper voor snelle processen ook een voorwaardelijke go").
+- **Cast:** Leon Bakker (asset management) is new, in `stagegate`, `longlead`, `integration`, `hybridgov`. Dutch says "controlekamer" everywhere.
+- **Facts:** no 45-minute timebox for the LeSS Overall Retrospective; attendees are Product Owner, Scrum Masters, team representatives and managers. Nexus Integration Team at Maasveld: Product Owner, Scrum Master, two developers. Spotify paper called itself a "snapshot"; Lee 2020: aspirational, matrix problems. System Demo every iteration; Inspect and Adapt in the IP iteration.
+- **S2 (bank):** use the facts above; never use "Spotify no longer uses it" or publication bias as wrong options.
+- **S4 (intro film):** topic order hybrid before alternatives, titles "Hardware en software samen" and "Andere wegen, en kritiek"; Maasveld and the smart MV station; drop the patched "Another topic / The next topic" lines. Settle the `index.js` topic titles for `safe` and `portfolio` (still "SAFe-basis", "Portfolio en Lean budgets") before the film names topics. Integrator choice (4 Dec): S4 uses the proposal's new titles and updates `index.js` in the same task.
+- **S5 (new):** the orphaned `pm.scaled.hybrid` film (pump housing and e-bike story) is off every lesson. Integrator choice (4 Dec): rebuild it with Maasveld after S3 and S4, not retire it, because Q4 A wanted films on the hybrid topic.
