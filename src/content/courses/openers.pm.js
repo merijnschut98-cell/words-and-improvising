@@ -179,8 +179,8 @@ export default {
   },
   'pm.formats/meetings': {
     2: {
-      nl: 'Op Werkkennis ontwerp je een kick-off en leid je hem. Je kiest wie er komt en wie spreekt, stuurt een voorleesstuk vooraf en legt aan het eind vast wat is afgesproken. Daarna kun je een kick-off korter maken zonder dat er iets verloren gaat.',
-      en: 'At Working knowledge you design a kick-off and lead it. You choose who comes and who speaks, send a pre-read beforehand and record at the end what was agreed. Afterwards you can make a kick-off shorter without losing anything.',
+      nl: 'Op Werkkennis ontwerp je een kick-off en leid je hem. Je kiest wie er komt en wie spreekt, stuurt een voorleesstuk vooraf en legt aan het eind vast wat is afgesproken. Daarna kun je een kick-off korter maken zonder dat er iets verloren gaat. In DMAIC opent de kick-off Define.',
+      en: 'At Working knowledge you design a kick-off and lead it. You choose who comes and who speaks, send a pre-read beforehand and record at the end what was agreed. Afterwards you can make a kick-off shorter without losing anything. In DMAIC the kick-off opens Define.',
     },
     3: {
       nl: 'Met Gevorderd ontwerp je het hele overlegsysteem van één project. Je bekijkt welke overleggen besluiten, afstemming en leren dekken en welke je samenvoegt of door een bericht vervangt. Daarna kun je een project met te veel overleg snoeien en uitzonderingen als een steeds afzeggende sponsor opvangen.',
@@ -193,8 +193,8 @@ export default {
   },
   'pm.formats/workshop': {
     2: {
-      nl: 'Op Werkkennis houd je een brown-papersessie van begin tot eind. Je nodigt een persoon per rol uit, tekent het proces van links naar rechts en markeert overdrachten en wachttijden. Daarna kun je een proces met een groep in kaart brengen en de kaart laten valideren.',
-      en: 'At Working knowledge you run a brown paper session from start to finish. You invite one person per role, draw the process from left to right and mark hand-offs and waiting times. Afterwards you can map a process with a group and have the map validated.',
+      nl: 'Op Werkkennis houd je een brown-papersessie van begin tot eind. Je nodigt een persoon per rol uit, tekent het proces van links naar rechts en markeert overdrachten en wachttijden. Daarna kun je een proces met een groep in kaart brengen en de kaart laten valideren. In DMAIC teken je zo in Measure de huidige situatie.',
+      en: 'At Working knowledge you run a brown paper session from start to finish. You invite one person per role, draw the process from left to right and mark hand-offs and waiting times. Afterwards you can map a process with a group and have the map validated. In DMAIC you draw the current situation this way in Measure.',
     },
     3: {
       nl: 'Met Gevorderd kies je de opzet van een sessie voor een concrete situatie. Je weegt groepsgrootte, duur, online of in de zaal en de rol van de sponsor. Daarna kun je zeggen wanneer brown paper de verkeerde keuze is en wat je dan gebruikt.',
@@ -207,8 +207,8 @@ export default {
   },
   'pm.formats/ideas': {
     2: {
-      nl: 'Op Werkkennis leid je een ideeënsessie op een digitaal bord. Je bereidt een kader voor, laat stil schrijven met verborgen geeltjes en rondt af met een stemronde en eigenaren. Daarna kun je een korte sessie leiden die in het plan eindigt.',
-      en: 'At Working knowledge you lead an idea session on an online board. You prepare a frame, have people write silently with hidden notes and finish with a voting round and owners. Afterwards you can lead a short session that ends in the plan.',
+      nl: 'Op Werkkennis leid je een ideeënsessie op een digitaal bord. Je bereidt een kader voor, laat stil schrijven met verborgen geeltjes en rondt af met een stemronde en eigenaren. Daarna kun je een korte sessie leiden die in het plan eindigt. In DMAIC horen de oorzaken bij Analyse en de oplossingen bij Improve.',
+      en: 'At Working knowledge you lead an idea session on an online board. You prepare a frame, have people write silently with hidden notes and finish with a voting round and owners. Afterwards you can lead a short session that ends in the plan. In DMAIC the causes belong to Analyse and the solutions to Improve.',
     },
     3: {
       nl: 'Met Gevorderd kies je het besluitformat naar wie het besluit bezit. Je vergelijkt adviesbesluit, consent, meerderheid en consensus en bepaalt wie in de zaal hoort. Daarna kun je besluiten van verschillend gewicht een eigen besluitvorm geven.',
@@ -221,8 +221,8 @@ export default {
   },
   'pm.formats/floor': {
     2: {
-      nl: 'Op Werkkennis houd je een interviewronde aan het begin van een project. Je kiest mensen over lagen heen, gebruikt een leidraad met open vragen en geeft de thema’s terug aan de groep. Daarna kun je een reeks gesprekken plannen en omzetten in enkele heldere thema’s.',
-      en: 'At Working knowledge you run an interview round at the start of a project. You choose people across levels, use a guide with open questions and play the themes back to the group. Afterwards you can plan a series of conversations and turn them into a few clear themes.',
+      nl: 'Op Werkkennis houd je een interviewronde aan het begin van een project. Je kiest mensen over lagen heen, gebruikt een leidraad met open vragen en geeft de thema’s terug aan de groep. Daarna kun je een reeks gesprekken plannen en omzetten in enkele heldere thema’s. Zo past een interviewronde in Define en Measure.',
+      en: 'At Working knowledge you run an interview round at the start of a project. You choose people across levels, use a guide with open questions and play the themes back to the group. Afterwards you can plan a series of conversations and turn them into a few clear themes. So an interview round fits in Define and Measure.',
     },
     3: {
       nl: 'Met Gevorderd ontwerp je een demo op de vloer en kies je tussen de werkvormen op de vloer. Je vraagt om feedback in plaats van goedkeuring en houdt rekening met ploegendienst en veiligheidsregels. Daarna kun je per moment in een project de passende werkvorm kiezen.',
