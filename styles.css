@@ -782,6 +782,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .module-en-line { margin: 0; font-size: 0.95rem; }
 .term-en.module-en-line { color: var(--muted); }
 .module-field { margin: 4px 0 0; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.module-phase { align-self: flex-start; margin: 0 0 4px; padding: 2px 8px; border-radius: 4px; background: var(--tint); color: var(--accent-dark); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.4; }
 .module-intro-title { margin: 0 0 6px; }
 .module-intro-text, .module-blurb-text { margin: 0; line-height: 1.55; }
 .module-screen .topics { margin: 0; }
@@ -1231,6 +1232,11 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .subject-map .m-left { fill: var(--zone, var(--accent)); }
 .subject-map .m-right { fill: color-mix(in srgb, var(--zone, var(--accent)) 75%, var(--heading)); }
 .subject-map .map-road-arrow { fill: color-mix(in srgb, var(--heading) 30%, var(--card)); }
+.subject-map .map-phase-band { fill: color-mix(in srgb, var(--accent) 48%, var(--card)); stroke: none; }
+.subject-map .map-phase-label { fill: var(--heading); font: 700 11px/1 var(--font-body, system-ui, sans-serif); letter-spacing: 0.03em; }
+.subject-map .map-toolbox .map-phase-band { fill: var(--card); stroke: color-mix(in srgb, var(--accent) 70%, var(--card)); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.subject-map .map-phase-mark circle { fill: var(--heading); }
+.subject-map .map-phase-mark text { fill: var(--card); font: 700 8px/1 var(--font-body, system-ui, sans-serif); }
 /* The Engineering zones (Task 13). They start with .subject-map-wrap, not .subject-map, so the film kit does not
    carry them into the Projects films; an Engineering film asks for them with mapStyles(css, 'eng'), which
    rewrites exactly these five rules to start with .subject-map (films/_kit/mapscene.mjs). */

@@ -24,6 +24,9 @@ test('mapScene: the shared map, one place per module, both languages in the same
   assert.match(svg, /class="l-en"[^]*>Plan</);
   assert.match(svg, /Een project van begin tot eind/);
   assert.match(svg, /A project from start to finish/);
+  // D2: the phase bands' labels switch with the page language too (the toolbox band differs: Alle fasen / All phases)
+  assert.match(svg, /class="l-nl"><text class="map-phase-label"[^>]*>Alle fasen</);
+  assert.match(svg, /class="l-en"><text class="map-phase-label"[^>]*>All phases</);
   // one drawing: the shapes are those of the app's mapSvg
   const app = mapSvg(pmMap, { lang: 'nl' });
   for (const piece of app.match(/<path class="map-zone-area"[^>]*>/g)) assert.ok(svg.includes(piece), piece.slice(0, 40));

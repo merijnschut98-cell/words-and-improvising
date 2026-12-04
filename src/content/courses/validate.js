@@ -229,6 +229,57 @@ export function checkMap(map, modules, fields) {
       if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) errs.push(`map ${map.subject}: ${p.module} overlaps ${q.module}`);
     }
   }
+  if (map.phases !== undefined || map.toolbox !== undefined) errs.push(...checkPhases(map, mine, places));
+  return errs;
+}
+
+// D2 (DMAIC road): the phase rule. Phases are optional; when a map has them, every phase has a
+// slug id used once, a label in en and nl, a letter (may be empty) and at least one module; every
+// phase module is a module of the subject and on the road (the legs of `routes`, in order); no
+// module is in two phases; the phases follow road order; only the start of the road may go
+// without a phase. A `toolbox` holds placed modules that serve every phase: off the road, in no phase.
+function checkPhases(map, mine, places) {
+  const errs = [];
+  const at = `map ${map.subject}`;
+  const road = [...new Set((map.routes || []).flat())];
+  const phases = map.phases === undefined ? [] : map.phases;
+  if (!Array.isArray(phases)) return [`${at}: phases must be a list`];
+  const ids = new Set();
+  const inPhase = new Set();
+  let last = -1;
+  for (const ph of phases) {
+    const id = ph && ph.id;
+    if (typeof id !== 'string' || !TOPIC_ID.test(id)) errs.push(`${at}: phase id ${id} must match [a-z0-9]+`);
+    else if (ids.has(id)) errs.push(`${at}: phase ${id} is listed twice (duplicate id)`);
+    ids.add(id);
+    if (!(ph && ph.label && str(ph.label.en) && str(ph.label.nl))) errs.push(`${at}: phase ${id} needs a label in en and nl`);
+    if (!(ph && typeof ph.letter === 'string')) errs.push(`${at}: phase ${id} needs a letter (may be empty)`);
+    const list = ph && Array.isArray(ph.modules) ? ph.modules : [];
+    if (!list.length) errs.push(`${at}: phase ${id} has no module`);
+    for (const m of list) {
+      if (!mine.some((x) => x.id === m)) { errs.push(`${at}: phase ${id}: ${m} is not a module of ${map.subject}`); continue; }
+      if (inPhase.has(m)) { errs.push(`${at}: phase ${id}: ${m} is in more than one phase (or twice)`); continue; }
+      inPhase.add(m);
+      const i = road.indexOf(m);
+      if (i < 0) { errs.push(`${at}: phase ${id}: ${m} is not on the road`); continue; }
+      if (i < last) errs.push(`${at}: phase ${id}: ${m} is out of road order`);
+      last = Math.max(last, i);
+    }
+  }
+  if (phases.length) {
+    const first = road.findIndex((m) => inPhase.has(m));
+    for (const m of road.slice(Math.max(first, 0))) if (!inPhase.has(m)) errs.push(`${at}: road module ${m} has no phase (only the start of the road may go without)`);
+  }
+  const box = map.toolbox;
+  if (box !== undefined) {
+    if (!(box && box.label && str(box.label.en) && str(box.label.nl))) errs.push(`${at}: the toolbox needs a label in en and nl`);
+    if (!(box && Array.isArray(box.modules) && box.modules.length)) errs.push(`${at}: the toolbox needs a list of at least one module`);
+    for (const m of box && Array.isArray(box.modules) ? box.modules : []) {
+      if (!mine.some((x) => x.id === m)) errs.push(`${at}: toolbox: ${m} is not a module of ${map.subject}`);
+      else if (!places.some((p) => p.module === m)) errs.push(`${at}: toolbox: ${m} has no place`);
+      else if (road.includes(m) || inPhase.has(m)) errs.push(`${at}: toolbox: ${m} is on the road or in a phase`);
+    }
+  }
   return errs;
 }
 

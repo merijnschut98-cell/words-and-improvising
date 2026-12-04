@@ -691,3 +691,13 @@ test('applyDue returns goalReached when its XP crosses the daily goal', () => {
   assert.equal(r.goalReached, true);
   assert.equal(applyDue(r.state, { subject: 'eng', results: { 'eng.flow.takt#r0': true }, lang: 'nl' }, TODAY, NOW + 1).goalReached, false);
 });
+
+// D2 (DMAIC road): Formats leaves the road as the toolbox for all phases (Q2 A), so the road is
+// Approach, Intake, Plan, Run, Land, Close (D3 adds Meten and Analyseren after Intake), and Formats
+// comes with the other Verdieping modules, first of them by its place on the map.
+test('roadOrder on the DMAIC road: Start, Define, Improve, Control, then Formats with the level-2 modules', async () => {
+  const { roadOrder } = await import('../src/core/course.js');
+  const ids = roadOrder('pm').map((m) => m.id);
+  assert.deepEqual(ids.slice(0, 6), ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close']);
+  assert.deepEqual(ids.slice(6, 9), ['pm.formats', 'pm.agile', 'pm.devops']);
+});

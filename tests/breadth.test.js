@@ -18,10 +18,10 @@ const stateWith = (subject, ids) => ({
   courses: { [subject]: { lessons: Object.fromEntries(ids.map((id) => [id, { passed: true, ts: 1 }])), tests: TESTED } },
 });
 
-test('roadOrder: Projects follows the road (Approach, Intake, Plan, Formats, Run, Land, Close), then the other places by module level (Instap, Verdieping, Specialist), map order within a level', () => {
+test('roadOrder: Projects follows the road (Approach, Intake, Plan, Run, Land, Close), then the other places by module level (Instap, Verdieping, Specialist), map order within a level; Formats is the toolbox, off the road', () => {
   const ids = roadOrder('pm').map((m) => m.id);
-  assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close',
-    'pm.agile', 'pm.devops',
+  assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close',
+    'pm.formats', 'pm.agile', 'pm.devops',
     'pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.perform', 'pm.scaled', 'pm.itproject',
     'pm.portfolio', 'pm.consult']);
   assert.equal(ids.length, MODULES.filter((m) => m.subject === 'pm').length);
@@ -77,7 +77,7 @@ test('everything passed: no module recommended', () => {
   assert.equal(recommendedModule(st, 'pm'), null);
 });
 
-test('real states: a fresh learner starts at Approach Basis 1; an opened unfinished lesson resumes; Formats and Run (level-2 modules on the road) get their Basis third and fourth', () => {
+test('real states: a fresh learner starts at Approach Basis 1; an opened unfinished lesson resumes; after Plan comes Run on the road; Formats, the toolbox, comes after the road with the other level-2 modules', () => {
   const fresh = courseTodayPick(stateWith('pm', []), 'pm', 'nl', TODAY);
   assert.deepEqual([fresh.moduleId, fresh.lessonId, fresh.level], ['pm.approach', levelOf(meta('pm.approach'), 0)[0], 1]);
   // opened a Werkkennis lesson of Land and left it: that comes back first
@@ -86,14 +86,14 @@ test('real states: a fresh learner starts at Approach Basis 1; an opened unfinis
   opened.courses.pm.lessons[land2] = { opened: 5 };
   const back = courseTodayPick(opened, 'pm', 'nl', TODAY);
   assert.deepEqual([back.why, back.lessonId], ['resume', land2]);
-  // Approach, Intake and Plan Basis done: Formats' Basis, then Run's (both are Verdieping modules; nothing locks them)
+  // Approach, Intake and Plan Basis done: Run's Basis (the next on the road; nothing locks a Verdieping module)
   const two = stateWith('pm', [...levelOf(meta('pm.approach'), 0), ...levelOf(meta('pm.intake'), 0), ...levelOf(meta('pm.plan'), 0)]);
-  assert.equal(courseTodayPick(two, 'pm', 'nl', TODAY).lessonId, levelOf(meta('pm.formats'), 0)[0]);
-  const three = stateWith('pm', [...levelOf(meta('pm.approach'), 0), ...levelOf(meta('pm.intake'), 0), ...levelOf(meta('pm.plan'), 0), ...levelOf(meta('pm.formats'), 0)]);
-  assert.equal(courseTodayPick(three, 'pm', 'nl', TODAY).lessonId, levelOf(meta('pm.run'), 0)[0]);
-  // the road's Basis done: Agile's Basis (Verdieping) before Stuck (Specialist) and Portfolio
-  const road = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close'].flatMap((id) => levelOf(meta(id), 0)));
-  assert.equal(courseTodayPick(road, 'pm', 'nl', TODAY).moduleId, 'pm.agile');
+  assert.equal(courseTodayPick(two, 'pm', 'nl', TODAY).lessonId, levelOf(meta('pm.run'), 0)[0]);
+  // the road's Basis done: Formats' Basis (the toolbox, first Verdieping place on the map), then Agile's, before Stuck (Specialist) and Portfolio
+  const road = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'].flatMap((id) => levelOf(meta(id), 0)));
+  assert.equal(courseTodayPick(road, 'pm', 'nl', TODAY).lessonId, levelOf(meta('pm.formats'), 0)[0]);
+  const tools = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats'].flatMap((id) => levelOf(meta(id), 0)));
+  assert.equal(courseTodayPick(tools, 'pm', 'nl', TODAY).moduleId, 'pm.agile');
 });
 
 test('a module without topics joins the Basis round with all its lessons in index order', () => {

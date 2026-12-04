@@ -4,6 +4,8 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { metaOf, fieldOf, SUBJECTS } from '../content/courses/index.js';
+import { phaseOf } from '../content/courses/maps/index.js';
+import { STRINGS } from '../i18n.js';
 import { introSeen, markIntroSeen, openerText } from '../core/course.js';
 import { loadOpeners } from '../content/courses/index.js';
 import { openerInline } from './opener.js';
@@ -21,7 +23,12 @@ export function moduleModel(state, meta, lang) {
   const l = lang === 'en' ? 'en' : 'nl';
   const path = pathModel(state, meta, l);
   const en = meta.title.en;
+  // D2: the DMAIC phase of a road module, as a pill over the title ("Define · Intake").
+  const ph = phaseOf(meta.id);
+  const title = meta.title[l] || meta.title.en;
+  const phaseName = ph && (ph.id === 'all' ? STRINGS[l].phaseAll : (ph.label[l] || ph.label.en));
   return {
+    phase: ph ? STRINGS[l].phasePill(phaseName, title) : null,
     title: meta.title[l] || meta.title.en,
     // In Dutch, the English name too: he needs both words at work.
     titleEn: l === 'nl' && en && en !== meta.title.nl ? en : null,
@@ -82,6 +89,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     h('button', { class: 'btn btn-ghost small lesson-back', onclick: () => app.setSubject(meta.subject) },
       ico('chevron-left'), ' ', t('backToCourse')),
     h('header', { class: 'module-head' },
+      model.phase ? h('p', { class: 'module-phase' }, model.phase) : null,
       h('h1', { class: 'module-screen-title' }, model.title),
       model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null,
       model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null),

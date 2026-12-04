@@ -37,21 +37,18 @@ test('pm.formats: both languages validate, lessons follow the plan, no film or f
   for (const l of [...en.lessons, ...nl.lessons]) assert.ok(!('film' in l) && !('figure' in l), l.id);
 });
 
-test('pm.formats: a station on the road between Plan and Run, on the wide and the phone map, with openers for every topic', () => {
+test('pm.formats: the toolbox for all phases (DMAIC road, Q2 A), off the road, on the wide and the phone map, with openers for every topic', () => {
   const field = FIELDS.find((f) => f.id === 'pm.field.lifecycle');
-  const at = field.modules.indexOf('pm.formats');
-  assert.equal(field.modules[at - 1], 'pm.plan');
-  assert.equal(field.modules[at + 1], 'pm.run');
+  assert.ok(field.modules.includes('pm.formats'), 'still in the lifecycle field (its field film keeps its station until D4)');
   const place = pmMap.places.find((p) => p.module === 'pm.formats');
   assert.equal(place.draw, 'whiteboard');
   assert.ok(pmMap.phone.places.some((p) => p.module === 'pm.formats'));
   assert.deepEqual(checkMap(pmMap, MODULES, FIELDS), []);
   assert.deepEqual(checkMap({ subject: 'pm', ...pmMap.phone }, MODULES, FIELDS), []);
-  const road = (routes) => routes.filter(([a, b]) => [a, b].includes('pm.formats')).map((r) => r.join('>'));
-  assert.deepEqual(road(pmMap.routes), ['pm.plan>pm.formats', 'pm.formats>pm.run']);
-  assert.deepEqual(road(pmMap.phone.routes), ['pm.formats>pm.run']);
-  const lifecycle = pmMap.places.filter((p) => field.modules.includes(p.module));
-  assert.deepEqual(lifecycle.map((p) => p.module), field.modules, 'left to right in field order');
+  assert.ok(!pmMap.routes.flat().includes('pm.formats'));
+  assert.ok(!pmMap.phone.routes.flat().includes('pm.formats'));
+  assert.deepEqual(pmMap.toolbox.modules, ['pm.formats']);
+  assert.ok(!pmMap.phases.some((p) => p.modules.includes('pm.formats')));
   const mine = Object.fromEntries(Object.entries(openers).filter(([k]) => k.startsWith('pm.formats/')));
   assert.deepEqual(checkOpeners([meta], mine), []);
   for (const t of TOPICS) assert.ok(openers[`pm.formats/${t}`], t);
