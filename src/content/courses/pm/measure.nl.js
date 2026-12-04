@@ -206,12 +206,10 @@ export default {
           why: 'Tien getimede items laten zien of de boekingen het echte werk volgen. Een grote steekproef van een twijfelachtige stempel blijft twijfelachtig, en een afgesproken getal beslecht meningen, geen feiten.',
         },
         {
-          q: 'Een proces heeft drie stappen die 90%, 80% en 85% van hun items compleet en juist doorgeven. Wat is het gerolde %C&A, in procent?',
-          number: 61.2,
-          tolerance: 0.2,
-          unit: '%',
-          why: 'Het gerolde %C&A is het product: 0,90 × 0,80 × 0,85 = 0,612, dus 61,2%. Zo’n 6 van de 10 items komen zonder herstel of retour door.',
-          hint: 'Vermenigvuldig de drie aandelen als breuken.',
+          q: 'Deur tot deur geven de drie stappen van jouw eenheid 90%, 95% en 95% compleet en juist door. End to end komen er twee stappen buiten jouw eenheid bij, met 80% en 85%. De sponsor wil de kaart die laat zien waarom klanten onvolledig werk krijgen. Welke breedte kies je, en waarom?',
+          options: ['Deur tot deur: die 81% is van jouw eenheid, dus dat getal kun je veranderen', 'End to end: het gerolde %C&A zakt van zo’n 81% naar 55%, en die daling ligt buiten jouw eenheid', 'Deur tot deur: de stappen erbuiten halen gemiddeld 82,5%, dicht bij die van jou, dus ze voegen weinig toe', 'Allebei: een gerold %C&A is een product, dus volgorde en breedte van de stappen doen er niet toe'],
+          answer: 'End to end: het gerolde %C&A zakt van zo’n 81% naar 55%, en die daling ligt buiten jouw eenheid',
+          why: 'Deur tot deur is 0,90 × 0,95 × 0,95 = 0,81; end to end vermenigvuldigt daar 0,80 × 0,85 mee en geeft 0,55. De vraag is wat klanten krijgen, dus de kaart moet tonen waar het verlies ontstaat. Wat van jouw eenheid is komt pas nadat je het gezien hebt, een gemiddelde verbergt de vermenigvuldiging, en de volgorde van de stappen doet er niet toe, hun aantal wel.',
         },
         {
           q: 'De vergunningstap van de gemeente kost 10 van de 20 dagen van familie C. De gemeente heeft niet toegestemd om in kaart te komen. Hoe toon je de stap op een end-to-end-kaart?',
