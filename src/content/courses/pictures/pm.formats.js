@@ -37,11 +37,11 @@ export default {
   'pm.formats.system.tasks': {
     kind: 'tree',
     root: {
-      label: L('meeting system', 'overlegsysteem'),
+      label: L('Meeting system', 'Overlegsysteem'),
       children: [
         { label: L('Decide', 'Besluiten'), children: [{ label: L('steering group', 'stuurgroep') }, { label: L('sponsor check-in', 'sponsorgesprek') }] },
-        { label: L('coordinate', 'afstemmen'), children: [{ label: L('stand-up', 'stand-up') }, { label: L('weekly', 'weekoverleg') }] },
-        { label: L('learn', 'leren'), children: [{ label: L('demo', 'demo') }, { label: L('retrospective', 'terugblik') }] },
+        { label: L('Coordinate', 'Afstemmen'), children: [{ label: L('stand-up', 'stand-up') }, { label: L('weekly', 'weekoverleg') }] },
+        { label: L('Learn', 'Leren'), children: [{ label: L('demo', 'demo') }, { label: L('retrospective', 'terugblik') }] },
       ],
     },
   },
@@ -66,7 +66,7 @@ export default {
       [L('Silent writing', 'Stil schrijven'), L('5', '5')],
       [L('Reading', 'Lezen'), L('5', '5')],
       [L('Clustering', 'Clusteren'), L('7', '7')],
-      [L('A voting round with three dots per person', 'Stemronde'), L('3', '3')],
+      [L('Voting round', 'Stemronde'), L('3', '3')],
       [L('The top three get an owner and a date', 'De top drie krijgen een eigenaar en een datum'), L('5', '5')],
       [L('Closing', 'Afsluiten'), L('2', '2')],
     ],

@@ -96,8 +96,8 @@ export default {
       pre: [
         {
           q: 'You are organising a kick-off for ten people. The agenda is 90 minutes because that is usual. What is the better design question?',
-          options: ['How do we fit the presentations into ninety minutes without cutting', 'What must everyone know and have agreed at the end', 'Which room is free for ninety minutes and big enough for ten people', 'How do we keep the participants awake during a ninety-minute agenda'],
-          answer: 'What must everyone know and have agreed at the end',
+          options: ['How do we fit the presentations into ninety minutes without cutting', 'What must everyone know and have agreed with each other at the end', 'Which room is free for ninety minutes and big enough for ten people', 'How do we keep the participants awake during a ninety-minute agenda'],
+          answer: 'What must everyone know and have agreed with each other at the end',
           why: 'The length follows from what must be agreed at the end, not the other way round. Presentations, room and energy are execution of an agenda that has not been designed yet.',
         },
       ],
@@ -135,9 +135,9 @@ export default {
         },
         {
           q: 'You have held a stakeholder kick-off for the sponsor and the main stakeholders. When do you also hold a team kick-off afterwards?',
-          options: ['When the scope was not yet approved by the stakeholders at the first kick-off', 'When the project lasts longer than six months and has more than ten people', 'When the sponsor could not say at the first kick-off why the project exists', 'When the people who do the work still have to agree roles and working agreements'],
+          options: ['When the scope was not yet approved by the stakeholders at the first kick-off', 'When the stakeholders had not received a pre-read before the first kick-off', 'When the sponsor could not say at the first kick-off why the project exists', 'When the people who do the work still have to agree roles and working agreements'],
           answer: 'When the people who do the work still have to agree roles and working agreements',
-          why: 'The stakeholders settle the why and give support; the team still has to agree how it works. The length or size of the project does not decide that.',
+          why: 'The stakeholders settle the why and give support; the team still has to agree how it works. A missing pre-read or a scope that still needs approval is settled with the stakeholders, not by a team kick-off.',
         },
       ],
       situation: {
@@ -271,7 +271,7 @@ export default {
           options: ['In the steering group itself, so the discussion starts fresh and open', 'Through the sponsor, who explains the proposal to both members on your behalf', 'A few days earlier, one-to-one, and say openly that you are doing this', 'In the steering group paper that goes to the members two days beforehand'],
           answer: 'A few days earlier, one-to-one, and say openly that you are doing this',
           close: 'In the steering group paper that goes to the members two days beforehand',
-          why: 'You would rather hear objections beforehand and calmly. The paper to all members is good but gives no conversation; the sponsor as go-between takes you out of the talk with people who have a stake.',
+          why: 'You would rather hear objections beforehand and calmly. The paper to all members is good and enough when nobody has a big stake, but it gives no conversation; the sponsor as go-between takes you out of the talk with people who have a stake.',
         },
       ],
       teach: [
@@ -314,7 +314,7 @@ export default {
           options: ['You let the owner chair and coach him afterwards, so the rhythm stays with the client', 'You stop the meeting and plan a separate talk; this week’s rhythm lapses', 'You take the chair back yourself for this item, because the owner is a party', 'You let the sponsor chair, because a conflict needs authority from above'],
           answer: 'You take the chair back yourself for this item, because the owner is a party',
           close: 'You let the owner chair and coach him afterwards, so the rhythm stays with the client',
-          why: 'A party cannot chair neutrally, so in a conflict where the owner is a party you hold it for a moment. The owner can chair again later; bringing in the sponsor makes the conflict bigger.',
+          why: 'A party cannot chair neutrally, so in a conflict where the owner is a party you hold it for a moment. Letting the owner chair and coaching him afterwards would win once he is not a party, but here he is in the middle of the conflict; bringing in the sponsor makes the conflict bigger.',
         },
       ],
       situation: {
@@ -657,10 +657,10 @@ export default {
           why: 'If you are part of the problem and the tension is high, an outsider is safer for everyone. Facilitating yourself with roles named aloud can work at lower tension, but not here.',
         },
         {
-          q: 'You want to test your own work as a facilitator, even when nobody is there to assess you. What do you use for that, according to this lesson?',
-          options: ['The contract with the sponsor, which sets down what the session must produce', 'Edmondson’s research on psychological safety in teams', 'An external facilitator who observes and assesses your session', 'The six competency areas of the IAF, as a checklist'],
-          answer: 'The six competency areas of the IAF, as a checklist',
-          why: 'The IAF is the professional association of facilitators and its six competency areas are meant as a checklist for your own practice. The other three are about project methods, not facilitation.',
+          q: 'You want to hold your own practice as a facilitator against a professional framework, even when nobody observes your session. What do you use for that, according to this lesson?',
+          options: ['The contract with the sponsor, which sets down what the session must produce', 'Edmondson’s research on psychological safety in teams', 'The roles of a workshop: facilitator, outcome owner and scribe', 'The six competency areas of the IAF, as a checklist for your own practice'],
+          answer: 'The six competency areas of the IAF, as a checklist for your own practice',
+          why: 'The IAF is the professional association of facilitators and its six competency areas are meant as a checklist for your own practice. The contract governs the session itself, Edmondson is about teams and the roles about who does what in one session; none of the three tests your own craft.',
         },
       ],
       situation: {
@@ -919,7 +919,7 @@ export default {
           options: ['An advice process: you ask the four departments for advice and decide yourself', 'A majority among the four departments, so it is settled quickly', 'Your own decision after a quick question in the chat, as for the weekly', 'Consent: the decision goes ahead as long as no department has a reasoned objection'],
           answer: 'An advice process: you ask the four departments for advice and decide yourself',
           close: 'Consent: the decision goes ahead as long as no department has a reasoned objection',
-          why: 'Hard to reverse and with many people involved, it needs real input: an advice process in which the owner listens and then decides. Consent also fits and is the good runner-up; a majority or a quick question is too light.',
+          why: 'Hard to reverse and with many people involved, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consent also fits and wins when every department can block the introduction, so that support is truly needed; a majority or a quick question is too light.',
         },
       ],
       situation: {
@@ -992,9 +992,9 @@ export default {
         },
         {
           q: 'You invite 20 employees to a session on a new roster, of which management will use the outcome as advice. What do you put about the mandate in the invitation?',
-          options: ['That the outcome is advice to management, who then decide on it', 'That the group takes the decision together, so people feel heard', 'That the invitation goes to the whole department and the session has an agenda', 'Which tool the session uses and when the voting round is'],
+          options: ['That the outcome is advice to management, who then decide on it', 'That the group takes the decision together, so people feel heard', 'That the invitation goes to the whole department and the session has an agenda', 'That the outcome is information, so management promises nothing'],
           answer: 'That the outcome is advice to management, who then decide on it',
-          why: 'The mandate says beforehand what the group may decide, advise on or only hear, here: advice to X. Calling it a group decision while management decides is exactly what makes consultation theatre.',
+          why: 'The mandate says beforehand what the group may decide, advise on or only hear, here: advice to X. Calling it a group decision while management decides is exactly what makes consultation theatre; information only says too little, because management will use the outcome as advice.',
         },
         {
           q: 'Two weeks after the session the director has adopted 12 of the 30 ideas. What does he best do, according to this lesson, to keep the trust?',
@@ -1042,21 +1042,21 @@ export default {
     },
     {
       id: 'pm.formats.floor',
-      gist: 'Outside the meeting room you see what happens: gemba walk and interviews at the start, a demo during execution, a kaizen event for an area.',
+      gist: 'Outside the meeting room you see what happens: gemba walk and interviews in Define and Measure, demo in Improve, kaizen event for one area.',
       pictures: [{ id: 'pm.formats.floor.four', after: 2, alt: 'Table of the four formats outside the meeting room, gemba walk, interview round, demo and kaizen event, with what each produces.' }],
       title: 'Four formats outside the meeting room',
       pre: [
         {
           q: 'You start an improvement project on a production department you do not know. What helps most to see what really happens?',
-          options: ['Look on the floor and ask questions', 'Go through last year’s reports with the department manager', 'Hold a meeting with the employees and let them tell what goes wrong', 'Let the department manager present his bottlenecks in the meeting room'],
-          answer: 'Look on the floor and ask questions',
-          why: 'Reports and meetings show what people say; the floor shows what happens. A questionnaire counts opinions, not work.',
+          options: ['Walk the floor, watch the work closely and ask questions there', 'Go through last year’s reports with the department manager', 'Hold a meeting with the employees and let them tell what goes wrong', 'Let the department manager present his bottlenecks in the meeting room'],
+          answer: 'Walk the floor, watch the work closely and ask questions there',
+          why: 'Reports and meetings show what people say; the floor shows what happens. A meeting with the employees gives insight, but second-hand.',
         },
       ],
       teach: [
         'Reports and meetings show what people say; the shop floor shows what happens. A project lead has four formats outside the meeting room: the gemba walk, the interview round, the demo and the kaizen event. Each has a purpose, participants, a duration and an output, and each fits a different moment in the route.',
-        'The gemba walk is a leader’s fixed round of the floor. As project lead you join one: looking and asking where the work happens, before you do anything. The Lean Enterprise Institute describes it as direct observation and inquiry to understand the current situation before you act. Duration: 30 to 60 minutes. Output: notes and a list of questions.\n\nHow to look is in Go and see: the gemba in the module Engineering problem solving in Engineering; the fixed round in Leader standard work and the gemba walk in Land.',
-        'The interview round: one-to-one conversations with people at different levels. Eight to ten conversations of 45 minutes; output: themes and quotes. The demo: showing the working result to the people who will work with it, at the place where they use it; 30 to 60 minutes; output: a list of reactions.\n\nThe kaizen event: a team improves one area for a few days, often three to five; output: a changed area and a follow-up list. See Kaizen: every day and in events in the module Engineering problem solving in Engineering.',
+        'The gemba walk is a leader’s fixed round of the floor. As project lead you join one: looking and asking where the work happens. The Lean Enterprise Institute describes it as direct observation and inquiry to understand the current situation before you act. Duration: 30 to 60 minutes. Output: notes and a list of questions.\n\nHow to look is in Go and see: the gemba in the module Engineering problem solving in Engineering; the fixed round in Leader standard work and the gemba walk in Land.',
+        'The interview round: conversations with people at different levels. Eight to ten conversations of 45 minutes; output: themes and quotes. The demo: showing the working result to its users, where they use it; 30 to 60 minutes; output: a list of reactions.\n\nThe kaizen event: a team improves one area for a few days, often three to five; output: a changed area and a follow-up list. See Kaizen: every day and in events in the module Engineering problem solving in Engineering.',
         'When does which format fit? Gemba walk and interview round at the start, in Define and Measure: learning what exists. The demo in Improve: showing what has been built. The kaizen event when an area is understood and a team can change it.\n\nThey complement each other: first look, then ask, then build and show, then improve with a team.',
       ],
       example: {
@@ -1231,8 +1231,8 @@ export default {
       recall: [
         {
           q: 'You close the demo at the planning board with “Is this good?” The operators nod, but a week later nobody uses the board. Which question would have produced more?',
-          options: ['How satisfied are you with the board, on a scale of one to ten?', 'Can we introduce this board for good for both shifts?', 'What would stop you from using this?', 'Which of you has used the board most often?'],
-          answer: 'What would stop you from using this?',
+          options: ['How satisfied are you with the board, on a scale of one to ten?', 'Can we introduce this board for good for both shifts?', 'What would still keep you from really using this board?', 'Which of you has used the board most often?'],
+          answer: 'What would still keep you from really using this board?',
           why: 'Feedback asks what can be better; “Is this good?” and “can we introduce it?” ask for approval, and that decision falls elsewhere. A score does not say what holds people back.',
         },
         {
@@ -1241,7 +1241,7 @@ export default {
           options: ['A gemba walk at line 3, on both shifts', 'An interview round among the operators and shift leaders', 'A four-day kaizen event on line 3', 'A demo of a possible solution at the line'],
           answer: 'A gemba walk at line 3, on both shifts',
           close: 'An interview round among the operators and shift leaders',
-          why: 'The question is what happens, not what people think: look on the floor first, on both shifts. Conversations supplement that and can follow; an event or demo is too early while the area is not understood.',
+          why: 'The question is what happens, not what people think: look on the floor first, on both shifts. An interview round wins when the question is what people think or miss; here it can follow. An event or demo is too early while the area is not understood.',
         },
         {
           q: 'The new board is used by a day, evening and night shift. You have planned one 30-minute demo in the morning. What do you do?',

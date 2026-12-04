@@ -135,9 +135,9 @@ export default {
         },
         {
           q: 'Je hebt een stakeholderkick-off gehouden voor de sponsor en de belangrijkste belanghebbenden. Wanneer houd je daarna ook een teamkick-off?',
-          options: ['Als de scope bij de eerste kick-off nog niet is goedgekeurd door de belanghebbenden', 'Als het project langer dan zes maanden duurt en meer dan tien mensen heeft', 'Als de sponsor bij de eerste kick-off niet kon vertellen waarom het project er is', 'Als de mensen die het werk uitvoeren nog rollen en werkafspraken moeten maken'],
+          options: ['Als de scope bij de eerste kick-off nog niet is goedgekeurd door de belanghebbenden', 'Als de stakeholders voor de eerste kick-off geen voorleesstuk hadden gekregen', 'Als de sponsor bij de eerste kick-off niet kon vertellen waarom het project er is', 'Als de mensen die het werk uitvoeren nog rollen en werkafspraken moeten maken'],
           answer: 'Als de mensen die het werk uitvoeren nog rollen en werkafspraken moeten maken',
-          why: 'De stakeholders besluiten over het waarom en geven steun; het team moet nog afspreken hoe het werkt. Duur of grootte van het project bepaalt dat niet.',
+          why: 'De stakeholders besluiten over het waarom en geven steun; het team moet nog afspreken hoe het werkt. Een ontbrekend voorleesstuk of een scope die nog moet worden goedgekeurd los je bij de stakeholders op, niet met een teamkick-off.',
         },
       ],
       situation: {
@@ -271,7 +271,7 @@ export default {
           options: ['In de stuurgroep zelf, zodat de bespreking vers en open begint', 'Via de sponsor, die het voorstel namens jou bij beide leden toelicht', 'Een paar dagen eerder, één-op-één, en open zeggen dat je dit doet', 'In het stuurgroepstuk dat twee dagen vooraf naar de leden gaat'],
           answer: 'Een paar dagen eerder, één-op-één, en open zeggen dat je dit doet',
           close: 'In het stuurgroepstuk dat twee dagen vooraf naar de leden gaat',
-          why: 'Bezwaren hoor je liever vooraf en rustig. Het stuk aan alle leden is goed maar geeft geen gesprek; de sponsor als tussenpersoon haalt je zelf uit het gesprek met mensen die er belang bij hebben.',
+          why: 'Bezwaren hoor je liever vooraf en rustig. Het stuk aan alle leden is goed en genoeg als niemand groot belang heeft, maar het geeft geen gesprek; de sponsor als tussenpersoon haalt je zelf uit het gesprek met mensen die er belang bij hebben.',
         },
       ],
       teach: [
@@ -314,7 +314,7 @@ export default {
           options: ['Je laat de eigenaar voorzitten en coacht hem achteraf, zodat het ritme bij de klant blijft', 'Je stopt het overleg en plant een apart gesprek, het ritme van de week vervalt', 'Je neemt het voorzitterschap voor dit punt zelf terug, want de eigenaar is partij', 'Je laat de sponsor voorzitten, want een conflict vraagt gezag van boven'],
           answer: 'Je neemt het voorzitterschap voor dit punt zelf terug, want de eigenaar is partij',
           close: 'Je laat de eigenaar voorzitten en coacht hem achteraf, zodat het ritme bij de klant blijft',
-          why: 'Een partij kan geen neutraal voorzitter zijn, dus bij een conflict waar de eigenaar partij is houd jij het even. De eigenaar laten voorzitten kan later weer; de sponsor erbij halen maakt het conflict groter.',
+          why: 'Een partij kan geen neutraal voorzitter zijn, dus bij een conflict waar de eigenaar partij is houd jij het even. De eigenaar laten voorzitten en achteraf coachen wint zodra hij zelf geen partij is, maar nu zit hij midden in het conflict; de sponsor erbij halen maakt het conflict groter.',
         },
       ],
       situation: {
@@ -657,10 +657,10 @@ export default {
           why: 'Ben je zelf deel van het probleem en is de spanning hoog, dan is een buitenstaander veiliger voor iedereen. Zelf faciliteren met hardop benoemde rollen kan bij lagere spanning, maar niet hier.',
         },
         {
-          q: 'Je wilt je eigen werk als facilitator toetsen, ook als niemand erbij is om je te beoordelen. Wat gebruik je daarvoor volgens deze les?',
-          options: ['Het contract met de sponsor, dat vastlegt wat de sessie moet opleveren', 'Het onderzoek van Edmondson naar psychologische veiligheid in teams', 'Een externe facilitator die jouw sessie observeert en beoordeelt', 'De zes competentiegebieden van de IAF, als checklist voor je praktijk'],
+          q: 'Je wilt je eigen praktijk als facilitator naast een professioneel kader leggen, ook als niemand je sessie observeert. Wat gebruik je daarvoor volgens deze les?',
+          options: ['Het contract met de sponsor, dat vastlegt wat de sessie moet opleveren', 'Het onderzoek van Edmondson naar psychologische veiligheid in teams', 'De rollen uit de werksessie: facilitator, eigenaar en scribent', 'De zes competentiegebieden van de IAF, als checklist voor je praktijk'],
           answer: 'De zes competentiegebieden van de IAF, als checklist voor je praktijk',
-          why: 'De IAF is de beroepsvereniging van facilitators en haar zes competentiegebieden zijn bedoeld als checklist voor je eigen praktijk. De andere drie gaan over projectmethoden, niet over faciliteren.',
+          why: 'De IAF is de beroepsvereniging van facilitators en haar zes competentiegebieden zijn bedoeld als checklist voor je eigen praktijk. Het contract regelt de sessie zelf, Edmondson gaat over teams en de rollen over wie wat doet in één sessie; geen van de drie toetst je eigen vak.',
         },
       ],
       situation: {
@@ -919,7 +919,7 @@ export default {
           options: ['Een adviesbesluit: je vraagt de vier afdelingen om advies en besluit zelf', 'Een meerderheid onder de vier afdelingen, zodat het snel is afgehandeld', 'Een eigen besluit na een snelle vraag in de chat, zoals bij het weekoverleg', 'Consent: het besluit gaat door zolang geen afdeling een beargumenteerd bezwaar heeft'],
           answer: 'Een adviesbesluit: je vraagt de vier afdelingen om advies en besluit zelf',
           close: 'Consent: het besluit gaat door zolang geen afdeling een beargumenteerd bezwaar heeft',
-          why: 'Moeilijk terug te draaien en met veel betrokkenen vraagt echte inbreng: een adviesbesluit waarbij de eigenaar luistert en dan beslist. Consent past ook en is de goede tweede keuze; een meerderheid of een snelle vraag is te licht.',
+          why: 'Moeilijk terug te draaien en met veel betrokkenen vraagt echte inbreng, en jij bent de eigenaar: een adviesbesluit waarbij je luistert en dan zelf beslist. Consent past ook en wint als elke afdeling de invoering kan blokkeren, zodat steun echt nodig is; een meerderheid of een snelle vraag is te licht.',
         },
       ],
       situation: {
@@ -992,9 +992,9 @@ export default {
         },
         {
           q: 'Je nodigt 20 medewerkers uit voor een sessie over een nieuw rooster, waarvan de directie de uitkomst als advies gebruikt. Wat zet je over het mandaat in de uitnodiging?',
-          options: ['Dat de uitkomst advies is aan de directie, die er daarna over beslist', 'Dat de groep samen het besluit neemt, zodat mensen zich gehoord voelen', 'Dat de uitnodiging naar de hele afdeling gaat en de sessie een agenda heeft', 'Welke tool de sessie gebruikt en wanneer de stemronde is'],
+          options: ['Dat de uitkomst advies is aan de directie, die er daarna over beslist', 'Dat de groep samen het besluit neemt, zodat mensen zich gehoord voelen', 'Dat de uitnodiging naar de hele afdeling gaat en de sessie een agenda heeft', 'Dat de uitkomst informatie is, zodat de directie niets hoeft toe te zeggen'],
           answer: 'Dat de uitkomst advies is aan de directie, die er daarna over beslist',
-          why: 'Het mandaat zegt vooraf wat de groep mag besluiten, adviseren of alleen horen, hier: advies aan X. Het besluit aan de groep noemen terwijl de directie beslist, is precies wat schijninspraak maakt.',
+          why: 'Het mandaat zegt vooraf wat de groep mag besluiten, adviseren of alleen horen, hier: advies aan X. Het besluit aan de groep noemen terwijl de directie beslist, is precies wat schijninspraak maakt; alleen informatie zegt te weinig, want de directie gebruikt de uitkomst als advies.',
         },
         {
           q: 'Twee weken na de sessie heeft de directeur 12 van de 30 ideeën overgenomen. Wat doet hij volgens deze les het best om het vertrouwen te houden?',
@@ -1042,15 +1042,15 @@ export default {
     },
     {
       id: 'pm.formats.floor',
-      gist: 'Buiten de vergaderzaal zie je wat er gebeurt: gembawalk en interviewronde aan het begin, demo tijdens Uitvoeren, en het kaizen-event om een gebied te verbeteren.',
+      gist: 'Buiten de vergaderzaal zie je wat er gebeurt: gembawalk en interviews in Define en Measure, demo in Improve, kaizen-event voor één gebied.',
       pictures: [{ id: 'pm.formats.floor.four', after: 2, alt: 'Tabel van de vier werkvormen buiten de vergaderzaal, gembawalk, interviewronde, demo en kaizen-event, met wat elk oplevert.' }],
       title: 'Vier werkvormen buiten de vergaderzaal',
       pre: [
         {
           q: 'Je start een verbeterproject op een productieafdeling die je niet kent. Wat helpt het meest om te zien wat er echt gebeurt?',
-          options: ['Op de vloer kijken en vragen stellen', 'De rapporten van het afgelopen jaar doornemen met de afdelingsmanager', 'Een overleg met de medewerkers beleggen en laten vertellen wat er misgaat', 'De afdelingsmanager in de vergaderzaal zijn knelpunten laten presenteren'],
-          answer: 'Op de vloer kijken en vragen stellen',
-          why: 'Rapporten en overleg laten zien wat mensen zeggen; de vloer laat zien wat er gebeurt. Een vragenlijst telt meningen, geen werk.',
+          options: ['Meelopen op de vloer, goed kijken naar het werk en daar vragen stellen', 'De rapporten van het afgelopen jaar doornemen met de afdelingsmanager', 'Een overleg met de medewerkers beleggen en laten vertellen wat er misgaat', 'De afdelingsmanager in de vergaderzaal zijn knelpunten laten presenteren'],
+          answer: 'Meelopen op de vloer, goed kijken naar het werk en daar vragen stellen',
+          why: 'Rapporten en overleg laten zien wat mensen zeggen; de vloer laat zien wat er gebeurt. Een overleg met medewerkers geeft wel inzicht, maar uit de tweede hand.',
         },
       ],
       teach: [
@@ -1241,7 +1241,7 @@ export default {
           options: ['Een gembawalk bij lijn 3, op beide ploegen', 'Een interviewronde onder de operators en ploegleiders', 'Een kaizen-event van vier dagen op lijn 3', 'Een demo van een mogelijke oplossing bij de lijn'],
           answer: 'Een gembawalk bij lijn 3, op beide ploegen',
           close: 'Een interviewronde onder de operators en ploegleiders',
-          why: 'De vraag is wat er gebeurt, niet wat mensen vinden: kijk eerst op de vloer, op beide ploegen. Gesprekken vullen dat aan en kunnen daarna; een event of demo is te vroeg zolang het gebied niet begrepen is.',
+          why: 'De vraag is wat er gebeurt, niet wat mensen vinden: kijk eerst op de vloer, op beide ploegen. Een interviewronde wint als de vraag is wat mensen vinden of missen; hier kan ze daarna komen. Een event of demo is te vroeg zolang het gebied niet begrepen is.',
         },
         {
           q: 'Het nieuwe bord wordt gebruikt door een dag-, avond- en nachtploeg. Je hebt één demo van 30 minuten gepland in de ochtend. Wat doe je?',
