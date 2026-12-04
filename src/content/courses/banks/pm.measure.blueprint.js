@@ -66,7 +66,7 @@ export default {
         ['Work in progress is what is finished per period', 'A faster worker shortens the lead time a lot', 'Lead time does not count the waiting', 'Takt time is the time the worker spends on an item'],
       ),
       2: L(
-        ['De wet van Little, procesefficiëntie en gerold doorlooprendement uitrekenen.', 'Uitleggen wat elk getal de sponsor zegt.'],
+        ['De wet van Little, procesefficiëntie en ketenrendement uitrekenen.', 'Uitleggen wat elk getal de sponsor zegt.'],
         ['Calculate Little’s law, process cycle efficiency and rolled throughput yield.', 'Explain what each number tells the sponsor.'],
         ['Het rendement van stappen middel je', 'Een grotere stapel verkort de doorlooptijd', 'Procesefficiëntie is het aandeel items dat goed doorkomt', 'De wet van Little geldt voor één aanvraag'],
         ['You average the yields of steps', 'A bigger pile shortens the lead time', 'Process cycle efficiency is the share of items that pass right', 'Little’s law holds for one request'],

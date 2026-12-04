@@ -1027,7 +1027,7 @@ export default {
       en: 'With Advanced you choose which map to draw and how wide. You pick one request family, decide between door to door and end to end and weigh system data against timed items. Soon you can explain why one family beats everything.',
     },
     4: {
-      nl: 'Bij Expert merk je dat een kaart over afdelingen heen politiek is. Je bepaalt wie de kaart eerder ziet dan de sponsor en gebruikt hem als afspraak bij de tollgate. Dan kun je beoordelen wanneer kaarten tekenen een manier is om niet te beslissen.',
+      nl: 'Bij Expert merk je dat een kaart over afdelingen heen politiek is. Je bepaalt wie de kaart eerder ziet dan de sponsor en gebruikt hem als afspraak bij de fasepoort. Dan kun je beoordelen wanneer kaarten tekenen een manier is om niet te beslissen.',
       en: 'With Expert you notice that a map across departments is political. You decide who sees the map before the sponsor does and use it as the agreement at the tollgate. Then you can judge when drawing maps is a way to avoid deciding.',
     },
   },
@@ -1037,7 +1037,7 @@ export default {
       en: 'At Working knowledge you make the data collection plan. You record the definition, the source, the collector and the number for each measure, and you note now the splits that Analyse will want later. Afterwards you can write and test a plan on one page.',
     },
     3: {
-      nl: 'Met Gevorderd beslis je of data genoeg en goed genoeg zijn. Je kiest tussen systeemdata en nieuw verzamelen, bepaalt hoe lang en hoeveel, en beoordeelt of de nulmeting stabiel is. Straks kun je zeggen wanneer een nulmeting door de tollgate komt.',
+      nl: 'Met Gevorderd beslis je of data genoeg en goed genoeg zijn. Je kiest tussen systeemdata en nieuw verzamelen, bepaalt hoe lang en hoeveel, en beoordeelt of de nulmeting stabiel is. Straks kun je zeggen wanneer een nulmeting door de fasepoort komt.',
       en: 'With Advanced you decide whether the data are enough and good enough. You choose between system data and fresh collection, set how long and how many, and judge whether the baseline is stable. Soon you can say when a baseline passes the tollgate.',
     },
     4: {
@@ -1047,7 +1047,7 @@ export default {
   },
   'pm.measure/flow': {
     2: {
-      nl: 'Op Werkkennis ga je rekenen met flow. Je gebruikt de wet van Little, procesefficiëntie en gerold rendement om een kaart in drie zinnen te vertellen. Daarna kun je uitleggen wat elk getal de sponsor zegt.',
+      nl: 'Op Werkkennis ga je rekenen met flow. Je gebruikt de wet van Little, procesefficiëntie en ketenrendement om een kaart in drie zinnen te vertellen. Daarna kun je uitleggen wat elk getal de sponsor zegt.',
       en: 'At Working knowledge you start calculating with flow. You use Little’s law, process cycle efficiency and rolled yield to tell a map in three sentences. Afterwards you can explain what each number tells the sponsor.',
     },
     3: {

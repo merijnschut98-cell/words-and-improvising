@@ -568,7 +568,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.metrics",
-        "quote": "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17)."
+        "quote": "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method)."
       },
       "q": "A baseline has 80 lead times, sorted from low to high. By the nearest-rank method, the 85th percentile is the value at which position?",
       "number": 68,
@@ -728,10 +728,10 @@ export default {
         "The codes say more about who chose them than about the process",
         "The planners need more time per request to choose a code carefully",
         "Twenty requests are too few to say anything about delays here",
-        "The system has stored the requests in the wrong order of arrival"
+        "The codes are fine overall; the 8 differing requests just need a second look"
       ],
       "answer": "The codes say more about who chose them than about the process",
-      "why": "If two people code the same item differently, the data describe the people rather than the process. A pareto on those codes would send you after the wrong cause."
+      "why": "If two people code the same item differently, the data describe the people rather than the process. A pareto on those codes would send you after the wrong cause. Rechecking the 8 leaves the unclear codes in place for every next request."
     },
     {
       "id": "b37",

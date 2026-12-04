@@ -3,7 +3,7 @@ export default {
   lessons: [
     {
       id: 'pm.measure.walk',
-      gist: 'Measure maakt van het afgesproken probleem een beeld en een getal; je begint met één item door het proces te lopen.',
+      gist: 'Measure maakt van het afgesproken probleem een beeld en een getal; je begint met één item door het proces te volgen en verspilling te zien.',
       title: 'Het proces lopen',
       pre: [
         {
@@ -14,7 +14,7 @@ export default {
         },
       ],
       teach: [
-        'Measure is de tweede fase van DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC legt Define het probleem, het doel en de scope vast. Measure laat dan zien hoe het proces nu echt loopt, in een beeld en in getallen. Dat is de huidige situatie. Zonder die situatie kun je later niet laten zien dat er iets verbeterd is.',
+        'Measure is de tweede fase van DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC legt Define het probleem, het doel en de scope vast, met een korte planning voor wat Measure oplevert: de proceskaart, het dataverzamelplan en de nulmeting. Measure laat dan zien hoe het proces nu echt loopt, in een beeld en in getallen. Dat is de huidige situatie. Zonder die situatie kun je later niet laten zien dat er iets verbeterd is.',
         'Begin te voet. Kies één item, zoals een aansluitaanvraag, een werkorder of een onderdeel, en volg het van de eerste tot de laatste stap van de SIPOC uit Define. Ga naar de plek waar het werk gebeurt, praat met de mensen die het doen en schrijf op wat je ziet, niet wat de procedure zegt. Een procedure laat zien hoe het proces hoort te lopen; de wandeling laat zien hoe het loopt.',
         'Kijk door de bril van verspilling (muda), in Lean: werk dat tijd of geld kost en niets toevoegt waarvoor de klant betaalt. Er zijn acht verspillingen: transport, voorraad, beweging, wachten, overproductie, overbewerking, fouten en onbenut talent. De eerste zeven zijn de lijst van Ohno bij Toyota. De achtste, de ideeën en vaardigheden van mensen waar niemand naar vraagt, kwam later in het Westen erbij.',
         'Op kantoor zien ze er zo uit: een dossier dat langs vijf mensen gaat, een stapel openstaande aanvragen, zoeken naar een document, een aanvraag die in een inbox ligt, een rapport dat niemand leest, dezelfde gegevens in twee systemen typen, een formulier dat terugkomt om een ontbrekend veld, een idee van een planner waar niemand om vraagt. Je mist ze makkelijk, want er staat niets zichtbaar stil: werk op kantoor is onzichtbaar.',
@@ -28,7 +28,7 @@ export default {
       said: 'Wat je hoort in projecten: “We kennen dit proces uit ons hoofd. Waarom zouden we het lopen?”',
       recall: [
         {
-          q: 'Bij een bottelarij wordt een afgeladen pallet naar het magazijn gereden, dan terug naar de inpakhal en dan naar de laaddock. De klant krijgt niets van deze ritjes. Welke verspilling is dit?',
+          q: 'Bij een bottelarij wordt een pallet met eindproduct naar het magazijn gereden, dan terug naar de inpakhal en dan naar de laaddock. De klant krijgt niets van deze ritjes. Welke verspilling is dit?',
           options: ['Beweging: mensen lopen meer dan het werk nodig heeft', 'Transport: de pallet wordt verplaatst zonder dat het iets oplevert', 'Voorraad: eindproduct hoopt zich op voordat het door de klant gevraagd wordt', 'Wachten: de pallet staat stil voor de volgende stap'],
           answer: 'Transport: de pallet wordt verplaatst zonder dat het iets oplevert',
           why: 'Dingen van plek naar plek brengen is transport. Beweging gaat over mensen die lopen of reiken, dus dat past bij een monteur die een sleutel gaat halen, niet bij een pallet op een truck.',
@@ -41,7 +41,7 @@ export default {
         },
         {
           q: 'Je bent nieuw in een project en wilt Measure goed beginnen. Wat doe je als eerste tijdens de wandeling?',
-          options: ['De procesowner interviewen en de procedure tekenen zoals die in het handboek is opgeschreven', 'De gemiddelde doorlooptijd uit het systeem halen en op de SIPOC zetten', 'Eén echt item volgen van de eerste tot de laatste SIPOC-stap en opschrijven wat je ziet', 'Het team het nieuwe ontwerp laten zien en hun reacties ophalen'],
+          options: ['De proceseigenaar interviewen en de procedure tekenen zoals die in het handboek is opgeschreven', 'De gemiddelde doorlooptijd uit het systeem halen en op de SIPOC zetten', 'Eén echt item volgen van de eerste tot de laatste SIPOC-stap en opschrijven wat je ziet', 'Het team het nieuwe ontwerp laten zien en hun reacties ophalen'],
           answer: 'Eén echt item volgen van de eerste tot de laatste SIPOC-stap en opschrijven wat je ziet',
           why: 'De wandeling laat zien hoe het proces loopt, niet hoe het hoort te lopen. De procedure en het gemiddelde uit het systeem verbergen de wachttijd en het herwerk, en een nieuw ontwerp hoort bij Improve.',
         },
@@ -102,7 +102,7 @@ export default {
       pictures: [{ id: 'pm.measure.map.times', after: 'example', alt: 'Stroom van de zeven stappen van een aansluitaanvraag, elk met zijn bewerkingstijd, van ontvangen en registreren tot de datum bevestigen.' }],
       example: {
         kind: 'worked',
-        text: 'Je brengt één aansluitaanvraag bij een netbeheerder in kaart. Zeven stappen, met bewerkingstijd in uren: ontvangen en registreren (0,25 uur), volledigheid controleren (0,5 uur), aansluiting ontwerpen (1,5 uur), offerte schrijven (0,5 uur), klant accepteert (0,25 uur), monteurs inplannen (0,25 uur), datum bevestigen (0,25 uur). Samen 3,5 uur.\n\nDe aanvraag heeft 9 werkdagen nodig van formulier tot bevestiging. De langste wachttijden zitten voor de controle (2 dagen) en voor de offerte (2 dagen). Bij de controle komen maar 7 van de 10 aanvragen compleet aan: de andere 3 gaan terug naar de klant. Dat herwerk zit in geen van de 3,5 uur.',
+        text: 'Je brengt één aansluitaanvraag bij een netbeheerder in kaart. Zeven stappen, met bewerkingstijd in uren: ontvangen en registreren (0,25 uur), volledigheid controleren (0,5 uur), aansluiting ontwerpen (1,5 uur), offerte schrijven (0,5 uur), klant accepteert (0,25 uur), monteurs inplannen (0,25 uur), datum bevestigen (0,25 uur). Samen 3,5 uur.\n\nDe aanvraag heeft 9 werkdagen nodig van formulier tot bevestiging. De langste wachttijd, 3,6 dagen, zit in de overdracht naar ontwerp; nog eens 2 dagen gaan voorbij voor de controle. Bij de controle komen maar 7 van de 10 aanvragen compleet aan: de andere 3 gaan terug naar de klant. Dat herwerk zit in geen van de 3,5 uur.',
       },
       said: 'Wat je hoort in projecten: “Elke stap is snel. Het geheel duurt alleen eindeloos.”',
       recall: [
@@ -132,7 +132,7 @@ export default {
           q: 'Op je kaart heeft stap 2 een bewerkingstijd van 0,5 uur en een %C&A van 70%. Wat vertelt die 70% je dat de 0,5 uur niet vertelt?',
           options: ['Dat stap 2 op 70% van zijn capaciteit draait, dus er is nog ruimte voor extra aanvragen', 'Dat 70% van de bewerkingstijd in stap 2 echt werk is', 'Dat de stap bij 30% van de items een tweede persoon nodig heeft', 'Dat 3 van de 10 items stap 2 incompleet verlaten en extra werk of een retour kosten'],
           answer: 'Dat 3 van de 10 items stap 2 incompleet verlaten en extra werk of een retour kosten',
-          why: '%C&A is het aandeel dat bruikbaar bij de volgende stap aankomt. De ontbrekende 30% is herwerk of een retour dat de bewerkingstijd van 0,5 uur niet laat zien.',
+          why: '%C&A is het aandeel dat bruikbaar bij de volgende stap aankomt. De ontbrekende 30% is herwerk of een retour die de bewerkingstijd van 0,5 uur niet laat zien.',
         },
       ],
       situation: {
@@ -149,7 +149,7 @@ export default {
             '“Wachten is niet onze schuld. De andere afdeling is traag.”',
             '“Moeten we echt het %C&A meten? Niemand telt dat.”',
           ],
-          model: '“De kaart laat zien waar het wacht, niet wie schuldig is; de andere afdeling hoort bij dezelfde aanvraag. En daarom telt %C&A: niemand telt het, maar 3 van de 10 aanvragen die terugkomen verklaart veel van de dagen. We kunnen het deze week op een steekproef tellen.”',
+          model: '“De kaart laat zien waar het wacht, niet wie schuldig is; de andere afdeling hoort bij dezelfde aanvraag. En daarom telt %C&A: niemand telt het, maar dat 3 van de 10 aanvragen terugkomen, verklaart veel van de dagen. We kunnen het deze week op een steekproef tellen.”',
           rubric: [
             'Houdt de kaart neutraal over schuld',
             'Legt uit waarom %C&A het tellen waard is',
@@ -171,23 +171,23 @@ export default {
       pre: [
         {
           q: 'Je projectopdracht dekt alle aansluitaanvragen, maar één aanvraagfamilie heeft de meeste klantklachten en de rest niet. Wat beslis je eerst, voordat je iets tekent?',
-          options: ['Welke aanvraagfamilie je in kaart brengt, zodat de kaart één proces blijft', 'Welke afdeling de meeste stappen heeft, zodat je het grootste deel eerst in kaart brengt', 'Welke stap je als eerste verbetert, zodat de wandeling daarmee kan beginnen', 'Welke kaartsymbolen de klant prefereert, zodat de kaart herkend wordt'],
+          options: ['Welke aanvraagfamilie je in kaart brengt, zodat de kaart één proces blijft', 'Welke afdeling de meeste stappen heeft, zodat je het grootste deel eerst in kaart brengt', 'Welke stap je als eerste verbetert, zodat de wandeling daarmee kan beginnen', 'Welke klachten je eerst beantwoordt, zodat klanten een snelle reactie zien'],
           answer: 'Welke aanvraagfamilie je in kaart brengt, zodat de kaart één proces blijft',
-          why: 'Eén kaart laat één stroom zien, dus kies je een familie die dezelfde stappen volgt. Een stap verbeteren komt na Analyse, en symbolen of afdelingsgrootte bepalen niet wat je in kaart brengt.',
+          why: 'Eén kaart laat één stroom zien, dus kies je een familie die dezelfde stappen volgt. Een stap verbeteren komt na Analyse, afdelingsgrootte bepaalt niet wat je in kaart brengt, en klachten beantwoorden is geen kaart tekenen.',
         },
       ],
       teach: [
         'Drie kaarten, drie vragen. Een SIPOC, uit Define, zet het proces op één pagina. Een swimlane-kaart laat zien wie wat doet en waar werk over een grens gaat. Een waardestroomkaart (VSM) voegt de stroom van informatie toe en, in fabrieken, van materiaal, met een tijdlijn eronder. Kies de lichtste kaart die de vraag van de projectopdracht beantwoordt: een VSM kost dagen, een swimlane-kaart uren.',
         'Kies één aanvraagfamilie, niet het proces in het algemeen. Een familie is een groep items die dezelfde stappen volgt, zoals zakelijke aansluitingen of warmtepompaansluitingen. Neem de familie met het meeste volume of de meeste pijn. Een kaart van alles wordt een tekening van uitzonderingen. Volume maal doorlooptijd laat zien waar klanten het meest wachten.',
         'Kies de breedte. Deur tot deur volgt het werk binnen je eigen eenheid. End to end volgt het van de aanvraag van de klant tot de klant het resultaat heeft, over afdelingen en soms bedrijven heen. End to end laat zien waar de tijd blijft, maar je bezit er minder van. Te breed en niemand is eigenaar van de kaart; te smal en de grootste wachttijd ligt misschien erbuiten.',
-        'Kies de data. Tijd opnemen op echte items is langzaam en nauwkeurig. Systeemdata uit een ERP of een ticketsysteem is snel en dekt duizenden items, maar het legt vast wanneer iemand boekte, niet wanneer het werk gedaan werd. Gebruik systeemdata voor de doorlooptijd en een paar getimede items om die te controleren. De kantoormaten van Martin en Osterling zijn doorlooptijd, bewerkingstijd en het gerolde %C&A, het product van het %C&A van alle stappen.',
-        'Uitzonderingen. Laag volume met veel variatie, zoals 90 woonwijkprojecten per jaar die allemaal verschillen, geeft geen stroom: breng de gemeenschappelijke kern in kaart en lijst de varianten op. Werk dat bedrijven overschrijdt, zoals een vergunning van een gemeente, vraagt hun toestemming om in kaart te komen. Breng jouw kant in kaart, teken hun stap als één vak met de wachttijd die je ziet en zeg dat het niet van jou is.',
+        'Kies de data. Tijd opnemen op echte items is langzaam en nauwkeurig. Systeemdata uit een ERP of een ticketsysteem zijn snel en dekken duizenden items, maar ze leggen vast wanneer iemand boekte, niet wanneer het werk gedaan werd. Gebruik systeemdata voor de doorlooptijd en een paar getimede items om die te controleren. De kantoormaten van Martin en Osterling zijn doorlooptijd, bewerkingstijd en het gerolde %C&A, het product van het %C&A van alle stappen.',
+        'Uitzonderingen. Laag volume met veel variatie, zoals 90 woonwijkprojecten per jaar die allemaal verschillen, geeft geen stroom: breng de gemeenschappelijke kern in kaart en lijst de varianten op. Werk dat bedrijven overschrijdt, zoals een vergunning van een gemeente, vraagt hun medewerking om van binnen in kaart te komen. Breng jouw kant in kaart, teken hun stap als één vak met de wachttijd die je ziet en zeg dat het niet van jou is.',
       ],
       example: {
         kind: 'faded',
-        text: 'Een netbeheerder heeft drie aanvraagfamilies. A: zakelijk klein, 1.200 aanvragen per jaar, doorlooptijd 9 werkdagen. B: nieuwe woonwijken, 90 per jaar, doorlooptijd 120 dagen, elk project anders. C: warmtepompen en teruglevering van zonne-energie, 700 per jaar, doorlooptijd 25 dagen en 40% van alle klachten. Je sponsor wil het hele proces in twee weken in kaart.',
+        text: 'Een netbeheerder heeft drie aanvraagfamilies. A: zakelijk klein, 1.200 aanvragen per jaar, doorlooptijd 9 werkdagen. B: nieuwe woonwijken, 90 per jaar, doorlooptijd 120 dagen, elk project anders. C: warmtepompen en teruglevering van zonne-energie, 1.500 per jaar, doorlooptijd 20 dagen en 40% van alle klachten. Je sponsor wil het hele proces in twee weken in kaart.',
         ask: 'Welke familie breng je in kaart, hoe breed, en met welke data?',
-        reveal: 'Wachttijd van klanten is volume maal doorlooptijd: A is 1.200 × 9 = 10.800 aanvraagdagen, B is 90 × 120 = 10.800, C is 700 × 25 = 17.500. C heeft de meeste wachttijd en de meeste klachten, dus je neemt C. B is even groot in aanvraagdagen, maar 90 verschillende projecten zijn geen enkele stroom, dus je zet B als latere vraag op de lijst.\n\nGa end to end voor C, van het formulier van de klant tot de aansluitdatum, want de vergunning van de gemeente hoort bij het wachten. Haal de doorlooptijd van de laatste 700 aanvragen uit het systeem en time tien items met de hand om die te controleren.',
+        reveal: 'Wachttijd van klanten is volume maal doorlooptijd: A is 1.200 × 9 = 10.800 aanvraagdagen, B is 90 × 120 = 10.800, C is 1.500 × 20 = 30.000. C heeft de meeste wachttijd en de meeste klachten, dus je neemt C. B is even groot in aanvraagdagen, maar 90 verschillende projecten zijn geen enkele stroom, dus je zet B als latere vraag op de lijst.\n\nGa end to end voor C, van het formulier van de klant tot de aansluitdatum, want de vergunning van de gemeente hoort bij het wachten. Haal de doorlooptijd van de laatste 1.500 aanvragen uit het systeem en neem van tien items met de hand de tijd op om die te controleren.',
       },
       said: 'Wat je hoort in projecten: “Breng gewoon alles in kaart, dan zien we wel wat telt.”',
       recall: [
@@ -200,7 +200,7 @@ export default {
           why: 'Twee analisten en drie weken geven één kaart met tijden waar je achter kunt staan. De SIPOC voor alle vier ligt dichtbij, want hij is snel; hij wint als de sponsor eerst wil zien hoe de families verschillen, maar hij heeft geen tijden, dus het is geen nulmeting.',
         },
         {
-          q: 'Systeemstempels geven een doorlooptijd van 9 dagen voor familie C, maar op de afdeling zeggen ze “het duurt weken”. Systemen leggen vast wanneer mensen boeken. Wat beslecht het best?',
+          q: 'Systeemstempels geven een doorlooptijd van 9 dagen voor familie A, maar op de afdeling zeggen ze “het duurt weken”. Systemen leggen vast wanneer mensen boeken. Wat beslecht het best?',
           options: ['De systeemdata gebruiken, want duizenden items wegen zwaarder dan een paar', 'De schatting van de afdeling gebruiken, want mensen kennen het werk', 'Beide kanten in de volgende vergadering één getal laten afspreken', 'Tien recente items met de hand timen en vergelijken met hun stempels'],
           answer: 'Tien recente items met de hand timen en vergelijken met hun stempels',
           why: 'Tien getimede items laten zien of de boekingen het echte werk volgen. Een grote steekproef van een twijfelachtige stempel blijft twijfelachtig, en een afgesproken getal beslecht meningen, geen feiten.',
@@ -210,14 +210,14 @@ export default {
           number: 61.2,
           tolerance: 0.2,
           unit: '%',
-          why: 'Het gerolde %C&A is het product: 0,90 × 0,80 × 0,85 = 0,612, dus 61,2%. Dus zo’n 6 van de 10 items komt zonder herstel of retour door.',
+          why: 'Het gerolde %C&A is het product: 0,90 × 0,80 × 0,85 = 0,612, dus 61,2%. Zo’n 6 van de 10 items komen zonder herstel of retour door.',
           hint: 'Vermenigvuldig de drie aandelen als breuken.',
         },
         {
-          q: 'De vergunningstap van de gemeente kost 10 van de 25 dagen van familie C. De gemeente heeft niet toegestemd om in kaart te komen. Hoe toon je de stap op een end-to-end-kaart?',
+          q: 'De vergunningstap van de gemeente kost 10 van de 20 dagen van familie C. De gemeente heeft niet toegestemd om in kaart te komen. Hoe toon je de stap op een end-to-end-kaart?',
           options: ['Weglaten, want je kunt niet veranderen wat je niet bezit', 'Hun stappen tekenen op basis van wat medewerkers vertellen, om de kaart compleet te maken', 'Tekenen als één vak met zijn wachttijd, gemarkeerd als buiten het bedrijf', 'Je eigen stappen tekenen en de vergunningswachttijd in een voetnoot zetten'],
           answer: 'Tekenen als één vak met zijn wachttijd, gemarkeerd als buiten het bedrijf',
-          why: 'De sponsor moet zien dat 10 van de 25 dagen hier zitten, dus het hoort als vak op de kaart. Hun stappen tekenen zonder toestemming verzint detail, en een voetnoot verbergt de grootste wachttijd.',
+          why: 'De sponsor moet zien dat 10 van de 20 dagen hier zitten, dus het hoort als vak op de kaart. Hun stappen tekenen zonder toestemming verzint detail, en een voetnoot verbergt de grootste wachttijd.',
         },
       ],
       situation: {
@@ -256,7 +256,7 @@ export default {
       title: 'Wat de kaart blootlegt',
       pre: [
         {
-          q: 'Je end-to-end-kaart toont 40% van de wachttijd in de overdracht naar de ontwerpafdeling, wiens manager in de stuurgroep zit. Wanneer ziet die manager de kaart voor het eerst?',
+          q: 'Je end-to-end-kaart toont 40% van de wachttijd in de overdracht naar de ontwerpafdeling, waarvan de manager in de stuurgroep zit. Wanneer ziet die manager de kaart voor het eerst?',
           options: ['In de stuurgroep, zodat iedereen hem op hetzelfde moment ziet', 'Na de stuurgroep, zodra de sponsor heeft besloten wat er gebeurt', 'Niet voordat de fase Analyse de oorzaak van het wachten heeft gevonden', 'Vóór de stuurgroep, onder vier ogen, met de getallen en de bron'],
           answer: 'Vóór de stuurgroep, onder vier ogen, met de getallen en de bron',
           why: 'Een manager die voor zijn collega’s verrast wordt, verdedigt zich in plaats van te luisteren. Onder vier ogen eerst laat hem de getallen controleren. Na het besluit van de sponsor of nooit nemen zijn inbreng weg.',
@@ -264,16 +264,16 @@ export default {
       ],
       teach: [
         'Een kaart over afdelingen heen laat zien wie op wie wacht, dus hij is niet neutraal. De wachttijd in de ene baan is vaak het werk van een andere baan. Een getal als “40% van het wachten zit in de overdracht naar ontwerp” kan als beschuldiging klinken, ook als niemand dat bedoelt. De kaart bevat gegevens over het systeem, maar mensen lezen ze als een oordeel over hun team.',
-        'Bepaal wie de kaarteigenaar is. Een kaart van de projectleider is het beeld van de adviseur; een kaart die de baaneigenaren hebben gecontroleerd is ook van hen. Vraag elke eigenaar: “Wie werkt deze stap en heeft deze kaart gezien?” en “Van wie is dit getal voor de wachttijd?” Correcties die je aanneemt maken de kaart sterker.',
+        'Bepaal wie de kaarteigenaar is. Een kaart van de projectleider is het beeld van de adviseur; een kaart die de baaneigenaren hebben gecontroleerd is ook van hen. Vraag elke eigenaar: “Wie doet deze stap en heeft deze kaart gezien?” en “Van wie is dit getal voor de wachttijd?” Correcties die je aanneemt maken de kaart sterker.',
         'Bepaal de volgorde van tonen. De mensen in de kaart zien hem eerder dan de sponsor, onder vier ogen, met de getallen en waar ze vandaan komen. In de stuurgroep mag niets een verrassing zijn. Een kaart die eerst aan de sponsor wordt getoond leert de lijn dat je over hen rapporteert, en het vertrouwen in latere metingen daalt.',
         'Let op kaarten maken als manier om niet te beslissen. Een derde kaart van hetzelfde proces, of de wens naar meer detail, kan een keuze uitstellen die al duidelijk is. Vraag: “welke beslissing zou een fijnere kaart veranderen?” Is het antwoord geen, stop dan.',
-        'Gebruik de kaart als tollgate-akkoord van Measure: sponsor en baaneigenaren tekenen dat dit is hoe het proces nu loopt. Een getekende kaart kan aan het eind van het project niet meer betwist worden als “niet hoe het was”. Schrijf op dezelfde pagina wat de kaart buiten beeld laat.',
+        'Gebruik de kaart als fasepoortakkoord van Measure: sponsor en baaneigenaren tekenen dat dit is hoe het proces nu loopt. Een getekende kaart kan aan het eind van het project niet meer betwist worden als “niet hoe het was”. Schrijf op dezelfde pagina wat de kaart buiten beeld laat.',
       ],
       example: {
         kind: 'faded',
         text: 'Je kaart van aansluitaanvragen toont 9 dagen doorlooptijd, waarvan 3,6 dagen (40%) wachten in de overdracht naar de ontwerpafdeling. De ontwerpmanager zit in de stuurgroep, die donderdag vergadert. Vorig kwartaal zei hij tegen de sponsor dat zijn team “de enige afdeling is die altijd op tijd is”. Maandag heb je een concept.',
         ask: 'Wie ziet de kaart in welke volgorde, en wat neem je mee?',
-        reveal: 'Eerst de ontwerpmanager, dinsdag, onder vier ogen, met de 3,6 van de 9 dagen en de tien getimede items erachter. Vraag “van wie is dit getal voor de wachttijd?” en laat hem corrigeren wat hij kan aantonen. Daarna de andere baaneigenaren, zodat geen baan verrast wordt. Dan de sponsor, vóór donderdag, met de gecorrigeerde kaart en dezelfde vraag.\n\nIn de stuurgroep is de kaart geen verrassing meer, en je vraagt de handtekening voor de tollgate van Measure. Laat de ontwerpmanager zien dat een deel van het wachten aanvragen is die incompleet binnenkomen, dan teken je dat: het wachten wordt gedeeld, en dat is nauwkeuriger en eerlijker.',
+        reveal: 'Eerst de ontwerpmanager, dinsdag, onder vier ogen, met de 3,6 van de 9 dagen en de tien getimede items erachter. Vraag “van wie is dit getal voor de wachttijd?” en laat hem corrigeren wat hij kan aantonen. Daarna de andere baaneigenaren, zodat geen baan verrast wordt. Dan de sponsor, vóór donderdag, met de gecorrigeerde kaart en dezelfde vraag.\n\nIn de stuurgroep is de kaart geen verrassing meer, en je vraagt de handtekening voor de fasepoort van Measure. Laat de ontwerpmanager zien dat een deel van het wachten aanvragen is die incompleet binnenkomen, dan teken je dat: het wachten wordt gedeeld, en dat is nauwkeuriger en eerlijker.',
       },
       said: 'Wat je hoort in projecten: “Waarom zie ik deze kaart voor het eerst in de stuurgroep?”',
       recall: [
@@ -298,7 +298,7 @@ export default {
           why: 'Onder vier ogen laat elke eigenaar de getallen controleren zonder gezichtsverlies, zodat niemand donderdag verrast wordt. Een gezamenlijke sessie op woensdag ligt dichtbij en wint als de eigenaren al goed samenwerken en er geen geschiedenis van schuld is.',
         },
         {
-          q: 'Je zit bij de tollgate van Measure. De sponsor vraagt wat de handtekening op de kaart van de huidige situatie voor het project betekent. Welk antwoord klopt?',
+          q: 'Je zit bij de fasepoort van Measure. De sponsor vraagt wat de handtekening op de kaart van de huidige situatie voor het project betekent. Welk antwoord klopt?',
           options: ['Dat de kaart perfect is en het proces niet meer ter discussie staat', 'Dat de verbeteringen op de kaart zijn goedgekeurd en in de volgende fase worden doorgevoerd door de sponsor', 'Dat de kaart eigendom van de sponsor is en naar de directie gaat', 'Dat de baaneigenaren hem accepteren als hoe het proces nu loopt, met genoteerd wat hij weglaat'],
           answer: 'Dat de baaneigenaren hem accepteren als hoe het proces nu loopt, met genoteerd wat hij weglaat',
           why: 'De handtekening is akkoord over het uitgangspunt, niet over een oplossing en niet over perfectie. Daarom noteer je wat de kaart buiten beeld laat. Verbeteringen goedkeuren hoort bij Analyse en Improve.',
@@ -307,7 +307,7 @@ export default {
       situation: {
         scene: 'De stuurgroep van donderdag is over twee dagen. De sponsor zegt: “Stuur me de kaart vandaag, dan presenteer ik hem zelf. Dat is netter.” De ontwerpmanager heeft hem nog niet gezien.',
         ask: 'Wat zeg je?',
-        model: '“Ik zou graag willen dat de ontwerpmanager hem eerst ziet, morgen onder vier ogen, met de getallen erachter. Dan kan hij corrigeren wat hij kan aantonen en wordt niemand in de zaal verrast. Daarna stuur ik je vanavond de definitieve versie, met een pagina over wat de kaart buiten beeld laat. Is dat goed?”',
+        model: '“Ik zou graag willen dat de ontwerpmanager hem eerst ziet, morgen onder vier ogen, met de getallen erachter. Dan kan hij corrigeren wat hij kan aantonen en wordt niemand in de zaal verrast. Daarna stuur ik je morgenavond de definitieve versie, met een pagina over wat de kaart buiten beeld laat. Is dat goed?”',
         rubric: [
           'Neemt de wens van de sponsor serieus',
           'Stelt voor dat de eigenaar hem eerst ziet, met de getallen',
@@ -318,7 +318,7 @@ export default {
             '“Als ik op zijn opmerkingen wacht, wordt de kaart uitgekleed.”',
             '“Hij gaat alleen over de getallen vechten. Laat hem dat in de vergadering doen.”',
           ],
-          model: '“Correcties worden alleen aangenomen als hij de data kan tonen, en ik beslis welke geldig zijn. Een gevecht in de zaal kost meer dan een op de gang, en een getal dat hij gecontroleerd heeft is later moeilijker te betwisten. Ik laat je vanavond weten wat er veranderd is en waarom.”',
+          model: '“Correcties worden alleen aangenomen als hij de data kan tonen, en ik beslis welke geldig zijn. Een gevecht in de zaal kost meer dan een op de gang, en een getal dat hij gecontroleerd heeft is later moeilijker te betwisten. Ik laat je morgenavond weten wat er veranderd is en waarom.”',
           rubric: [
             'Stelt een regel voor het aannemen van correcties',
             'Vergelijkt een gevecht in de zaal met een gesprek vooraf',
@@ -328,8 +328,8 @@ export default {
       },
       sayIt: 'Leg een collega in 60 seconden uit waarom een kaart van de huidige situatie over afdelingen heen politiek is en hoe je ermee omgaat.',
       terms: [
-        { term: 'Kaarteigenaar', def: 'De persoon die een baan van de kaart heeft gecontroleerd en kan zeggen wie de stap werkt en van wie een wachttijd is.' },
-        { term: 'Tollgate-akkoord', def: 'De handtekening van sponsor en baaneigenaren dat de kaart laat zien hoe het proces nu loopt, met genoteerd wat hij buiten beeld laat.' },
+        { term: 'Kaarteigenaar', def: 'De persoon die een baan van de kaart heeft gecontroleerd en kan zeggen wie de stap doet en van wie een wachttijd is.' },
+        { term: 'Fasepoortakkoord', def: 'De handtekening van sponsor en baaneigenaren dat de kaart laat zien hoe het proces nu loopt, met genoteerd wat hij buiten beeld laat.' },
       ],
     },
     {
@@ -339,14 +339,14 @@ export default {
       pre: [
         {
           q: 'Je projectopdracht zegt dat de tijd tot een aansluitofferte moet dalen naar een streefwaarde. Een collega wil in week 1 met de veranderingen beginnen en aan het eind “meten hoeveel beter het is geworden”. Wat is het probleem?',
-          options: ['Zonder eerst gemeten nulmeting is er niets om het eindresultaat mee te vergelijken', 'De maat moet na de veranderingen gekozen worden, als je weet wat er het meest verbetert', 'Een nulmeting is nodig als de sponsor erom vraagt', 'De veranderingen moeten wachten tot Analyse de oorzaken heeft gevonden'],
-          answer: 'Zonder eerst gemeten nulmeting is er niets om het eindresultaat mee te vergelijken',
+          options: ['Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken', 'De maat moet na de veranderingen gekozen worden, als je weet wat er het meest verbetert', 'Een nulmeting is nodig als de sponsor erom vraagt', 'De veranderingen moeten wachten tot Analyse de oorzaken heeft gevonden'],
+          answer: 'Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken',
           why: 'Het resultaat is het verschil tussen voor en na, dus het voor moet eerst gemeten zijn, op dezelfde manier. De maat achteraf kiezen nodigt uit tot kiezen wat er het beste uitziet, en de oorzaken horen bij Analyse, niet bij het begin van de nulmeting.',
         },
       ],
       teach: [
         'In DMAIC gaf Define je een doel: van de waarde van vandaag naar een streefwaarde voor één maat, de projectmaat. In Six Sigma heet die maat vaak Y. Measure zoekt uit wat de waarde van vandaag echt is: de nulmeting, de huidige waarde van de projectmaat, gemeten voordat je iets verandert. Zonder nulmeting heeft de verbetering geen startlijn.',
-        'Een nulmeting meet je zoals je later weer meet, over een periode die lang genoeg is om de normale schommeling te laten zien, niet één goede of slechte week. Het zijn een paar getallen met hun omstandigheden: “mediaan 8 werkdagen, bereik 3 tot 21, over vier weken en 40 offertes”. Die periode is de meetperiode.',
+        'Een nulmeting meet je zoals je later weer meet, over een periode die lang genoeg is om de normale schommeling te laten zien, niet één goede of slechte week. Het zijn een paar getallen met hun omstandigheden, zoals “mediaan 8 werkdagen, bereik 3 tot 21, over vier weken en 40 offertes”; de mediaan is de middelste waarde als je ze sorteert. Die periode is de meetperiode.',
         'Maak het exact met een operationele definitie: wat telt mee, hoe wordt het gemeten, wanneer en uit welke bron. “Doorlooptijd van een offerte” kan beginnen bij de eerste mail van de klant of bij het moment dat de aanvraag compleet is, en eindigen als de offerte is verstuurd of als de klant hem heeft. Schrijf één zin waarmee twee mensen hetzelfde getal krijgen.',
         'Meet voordat je iets verandert en blijf op dezelfde manier meten. Een nulmeting na de eerste veranderingen beschrijft een ander proces. Verandert een definitie tijdens het project, bijvoorbeeld met een nieuw systeem, meet dan een paar weken oud en nieuw naast elkaar, zodat je de twee lijnen kunt koppelen. In Control bewijs je het resultaat tegen dit getal.',
       ],
@@ -358,8 +358,8 @@ export default {
       recall: [
         {
           q: 'Welke van deze is een operationele definitie van de projectmaat “tijd tot offerte”?',
-          options: ['Hoe snel klanten vinden dat ze hun offerte krijgen nadat ze erom vragen', 'De uren die een planner nodig heeft om een offerte in het offertesysteem te schrijven, van de eerste toetsaanslag tot de laatste klik', 'De werkdagen van een complete aanvraag tot de verstuurde offerte, uit de stempels van het planningssysteem', 'De maandelijkse schatting van de teamleiders voor de tijd tot offerte'],
-          answer: 'De werkdagen van een complete aanvraag tot de verstuurde offerte, uit de stempels van het planningssysteem',
+          options: ['Hoe snel klanten vinden dat ze hun offerte krijgen nadat ze erom vragen', 'De uren die een planner nodig heeft om een offerte in het offertesysteem te schrijven, van de eerste toetsaanslag tot de laatste klik', 'De werkdagen van een complete aanvraag tot de verstuurde offerte, uit de tijdstempels van het planningssysteem', 'De maandelijkse schatting van de teamleiders voor de tijd tot offerte'],
+          answer: 'De werkdagen van een complete aanvraag tot de verstuurde offerte, uit de tijdstempels van het planningssysteem',
           why: 'Een operationele definitie zegt wat meetelt, hoe, wanneer en uit welke bron. Een gevoel en een schatting zijn niet te herhalen, en de uren om een offerte te schrijven zijn bewerkingstijd, niet de tijd tot de offerte.',
         },
         {
@@ -397,7 +397,7 @@ export default {
             '“Vier weken wachten kost me vier weken resultaat.”',
             '“Het systeem geeft al een doorlooptijd. Waarom hebben we een eigen definitie nodig?”',
           ],
-          model: '“De voorbereiding gaat niet verloren: de veranderingen staan klaar op dag één. En de doorlooptijd uit het systeem kan tellen vanaf de eerste mail, en daar wachten klanten niet op. Geef me deze week tien items om met het systeem te vergelijken, en als het klopt gebruiken we de data en kortten we de vier weken in.”',
+          model: '“De voorbereiding gaat niet verloren: de veranderingen staan klaar op dag één. En de doorlooptijd uit het systeem kan tellen vanaf de eerste mail, en daar wachten klanten niet op. Geef me deze week tien items om met het systeem te vergelijken, en als het klopt, gebruiken we die data en korten we de vier weken in.”',
           rubric: [
             'Laat zien dat de tijd niet verloren is',
             'Bevraagt de systeemdefinitie met een concrete controle',
@@ -426,15 +426,15 @@ export default {
         },
       ],
       teach: [
-        'Een dataverzamelplan is een tabel die je invult voordat je iets verzamelt. Eén rij per maat. De kolommen beantwoorden: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een telformulier met de hand of als uittreksel uit een systeem. Houd het op één pagina die de sponsor en de verzamelaars kunnen lezen.',
+        'Een dataverzamelplan is een tabel die je invult voordat je iets verzamelt. Eén rij per maat. De kolommen beantwoorden: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export uit een systeem. Houd het op één pagina die de sponsor en de verzamelaars kunnen lezen.',
         'Leg de uitsplitsingen nu vast. Naast de projectmaat verzamel je de factoren waarop Analyse de data wil snijden: aanvraagtype, regio, ploeg, product, team. Leg je ze niet vast, dan krijg je ze achteraf niet terug en moet de nulmeting opnieuw. Kies de factoren uit je wandeling, uit de theorieën van de mensen die het werk doen en uit wat je al in de data ziet.',
         'Hoeveel? Tel wat je aankunt. Met 20 werkdagen en zo’n 10 aanvragen per dag krijg je 200 records. Dat is ruim genoeg om de normale schommeling te zien en uit te splitsen naar twee of drie factoren, niet naar tien. Schrijf in het plan wat je doet als de aantallen klein blijven: langer verzamelen, niet de eis verlagen.',
-        'Test het plan. Draai het een dag of twee met de persoon die gaat verzamelen. Werkt de definitie op echte items? Past het telformulier op één pagina? Heeft de bron de tijdstempels waarop je rekende? Test eerst en begin dan aan de vier weken. Een onleesbaar plan geeft onbruikbare data, en vier weken kun je niet overdoen.',
+        'Test het plan. Draai het een dag of twee met de persoon die gaat verzamelen. Werkt de definitie op echte items? Past de turflijst op één pagina? Heeft de bron de tijdstempels waarop je rekende? Test eerst en begin dan aan de vier weken. Een onleesbaar plan geeft onbruikbare data, en vier weken kun je niet overdoen.',
       ],
       pictures: [{ id: 'pm.measure.plan.table', after: 'example', alt: 'Tabel van een dataverzamelplan met drie rijen: doorlooptijd, aanvraagtype en regio, elk met zijn bron en wie het vastlegt.' }],
       example: {
         kind: 'worked',
-        text: 'Het plan voor de doorlooptijd van offertes bij de netbeheerder. De doorlooptijd in werkdagen komt uit de stempels van het planningssysteem, op tien items met de hand gecontroleerd, en wordt vastgelegd door de dienstdoende planner. Het aanvraagtype komt van het aanvraagformulier en wordt vastgelegd door de dienstdoende planner. De regio komt van de postcode in het systeem en heeft niemand nodig.\n\nHoe lang: 20 werkdagen. Hoeveel: zo’n 10 aanvragen per dag, dus ongeveer 200 records, geteld per team en niet per persoon. Hoe vastgelegd: één regel per aanvraag op een telformulier en elke vrijdag een uittreksel.',
+        text: 'Het plan voor de doorlooptijd van offertes bij de netbeheerder. De doorlooptijd in werkdagen komt uit de tijdstempels van het planningssysteem, op tien items met de hand gecontroleerd, en wordt vastgelegd door de dienstdoende planner. Het aanvraagtype komt van het aanvraagformulier en wordt vastgelegd door de dienstdoende planner. De regio komt van de postcode in het systeem en heeft niemand nodig.\n\nHoe lang: 20 werkdagen. Hoeveel: zo’n 10 aanvragen per dag, dus ongeveer 200 records, geteld per team en niet per persoon. Hoe vastgelegd: één regel per aanvraag op een turflijst en elke vrijdag een export.',
       },
       said: 'Wat je hoort in projecten: “We hebben het systeem. Haal gewoon alles eruit en zoek het achteraf uit.”',
       recall: [
@@ -453,10 +453,10 @@ export default {
           why: 'Zonder definitie kiest elke verzamelaar een stempel. Een controleur, een langere periode of een tweede bron nemen die keuze niet weg.',
         },
         {
-          q: 'Je plant vier weken verzamelen met één telformulier per planner. Wat doe je voordat je begint?',
-          options: ['Beginnen met het hele team en het formulier na de eerste week aanpassen', 'Het plan voor ondertekening naar de sponsor sturen voordat iemand het probeert', 'De planners om eigen suggesties vragen en het plan daarmee vervangen', 'Het plan een dag of twee met één planner draaien en repareren wat niet werkt'],
+          q: 'Je plant vier weken verzamelen met één turflijst per planner. Wat doe je voordat je begint?',
+          options: ['Beginnen met het hele team en de turflijst na de eerste week aanpassen', 'Het plan voor ondertekening naar de sponsor sturen voordat iemand het probeert', 'De planners om eigen suggesties vragen en het plan daarmee vervangen', 'Het plan een dag of twee met één planner draaien en repareren wat niet werkt'],
           answer: 'Het plan een dag of twee met één planner draaien en repareren wat niet werkt',
-          why: 'Een korte proef vindt onduidelijke definities en formulieren die niet passen voordat vier weken data ervan afhangen. Na een week aanpassen mengt twee manieren van vastleggen, en een handtekening test niets.',
+          why: 'Een korte proef vindt onduidelijke definities en turflijsten die niet passen voordat vier weken data ervan afhangen. Na een week aanpassen mengt twee manieren van vastleggen, en een handtekening test niets.',
         },
         {
           q: 'Na twee weken heb je maar 60 records in plaats van 100, omdat het team het druk had met een andere deadline. Wat doe je?',
@@ -466,13 +466,13 @@ export default {
         },
       ],
       situation: {
-        scene: 'De teamleider van de planners zegt: “We hebben geen tijd voor telformulieren. IT kan je een uittreksel van alles geven, en jij zoekt het uit.” In het uittreksel staat geen aanvraagtype.',
+        scene: 'De teamleider van de planners zegt: “We hebben geen tijd voor turflijsten. IT kan je een export van alles geven, en jij zoekt het uit.” In de export staat geen aanvraagtype.',
         ask: 'Wat zeg je?',
-        model: '“Een uittreksel is prima voor de doorlooptijd, en ik controleer tien items met de hand. Maar aanvraagtype zit er niet in en we willen later daarop uitsplitsen, dus ik heb het nu nodig. Het is één extra kolom op een formulier van één pagina. Kost het formulier meer dan een minuut per aanvraag, dan passen we het formulier aan, niet het plan.”',
+        model: '“Een export is prima voor de doorlooptijd, en ik controleer tien items met de hand. Maar aanvraagtype zit er niet in en we willen later daarop uitsplitsen, dus ik heb het nu nodig. Het is één extra kolom op een turflijst van één pagina. Kost de lijst meer dan een minuut per aanvraag, dan passen we de lijst aan, niet het plan.”',
         rubric: [
-          'Accepteert het uittreksel voor wat het bevat',
+          'Accepteert de export voor wat die bevat',
           'Legt uit waarom de ontbrekende factor nu vastgelegd moet worden',
-          'Beperkt de inspanning en biedt aan het formulier aan te passen',
+          'Beperkt de inspanning en biedt aan de lijst aan te passen',
         ],
         pushback: {
           lines: [
@@ -490,7 +490,7 @@ export default {
       sayIt: 'Leg een teamleider in 60 seconden uit wat er in een dataverzamelplan staat en waarom je de uitsplitsingen nu vastlegt.',
       terms: [
         { term: 'Dataverzamelplan', def: 'Een tabel van één pagina met per maat de definitie, bron, wie verzamelt, hoe lang, hoeveel en hoe vastgelegd.' },
-        { term: 'Telformulier', def: 'Een eenvoudig formulier waarop een verzamelaar tijdens het werk per item een regel afvinkt of schrijft (check sheet).' },
+        { term: 'Turflijst', def: 'Een eenvoudige lijst waarop een verzamelaar tijdens het werk per item een regel afvinkt of schrijft (check sheet).' },
         { term: 'Uitsplitsing', def: 'Een factor die naast de maat wordt vastgelegd, zoals aanvraagtype of regio, zodat Analyse de data erop kan snijden.' },
       ],
     },
@@ -511,7 +511,7 @@ export default {
         'Hoe lang en hoeveel? Voor een run chart is ongeveer 20 tot 30 punten in tijdvolgorde een werkbaar minimum. Zeldzame gebeurtenissen vragen veel meer. Komt een fout één keer per 200 items voor, dan moet je duizenden items inspecteren voordat je hem vaak genoeg ziet om iets te zeggen. Veel praktijkmensen willen minstens 20 gebeurtenissen in de nulmeting; het is een vuistregel, geen wet.',
         'Is de nulmeting stabiel? Een stabiele nulmeting is er een waartegen je kunt vergelijken, dus zet de punten eerst in tijdvolgorde uit. Een drift, een sprong of een eenmalige week, zoals een storing, een vakantie of een storm, maakt er twee nulmetingen van in plaats van één. Markeer eenmalige weken met hun reden en beslis: weglaten met een notitie, of langer meten. Seizoenen tellen ook: zomerweken zeggen weinig over de winterpiek.',
         'Opleverprojecten. Bouw je iets nieuws, zoals een lijnverhuizing of een ERP-uitrol, dan is er geen proces om te verbeteren, maar wel een huidige situatie die je niet mag verliezen: doorvoer en kwaliteit vóór de verhuizing, servicegraad en rapporten vóór een overgang, capaciteit vóór een omschakeling. Meet dat, want het project wordt beoordeeld op “minstens zo goed als eerst”.',
-        'Wanneer is het goed genoeg voor de tollgate? Als de definitie is opgeschreven, de data uit een bron komen die je controleerde, de periode de normale schommeling toont, de eenmalige weken verklaard zijn en sponsor en procesowner het eens zijn dat dit de startlijn is. Het hoeft niet perfect te zijn. Het moet afgesproken en herhaalbaar zijn.',
+        'Wanneer is het goed genoeg voor de fasepoort (tollgate)? Als de definitie is opgeschreven, de data uit een bron komen die je controleerde, de periode de normale schommeling toont, de eenmalige weken verklaard zijn en sponsor en proceseigenaar het eens zijn dat dit de startlijn is. Het hoeft niet perfect te zijn. Het moet afgesproken en herhaalbaar zijn.',
       ],
       example: {
         kind: 'faded',
@@ -524,10 +524,10 @@ export default {
         {
           q: 'De ERP bevat 18 maanden offertedata, maar “offerte verstuurd” wordt geboekt als de offerte wordt gearchiveerd, vaak twee dagen te laat. Met de hand verzamelen kost drie weken van een planner. Wat is de beste aanpak?',
           kind: 'best',
-          options: ['Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou', 'De ERP-data gebruiken zoals ze zijn en de vertraging in het nulmetingsrapport noemen, met een opmerking voor de sponsor over de afwijking', 'Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken', 'Slechts de eerste zes maanden gebruiken, want de boekgewoonte was toen nieuwer'],
+          options: ['Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou', 'De ERP-data gebruiken zoals ze zijn en de vertraging in het nulmetingsrapport noemen, met een opmerking voor de sponsor over de afwijking', 'Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken', 'De ERP-data gebruiken en twee dagen van de systeemdatums aftrekken'],
           answer: 'Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken',
           close: 'Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou',
-          why: 'Tien gecontroleerde items kosten weinig en laten zien of de vertraging stabiel is, waardoor 18 maanden data bruikbaar blijven. Nieuw verzamelen ligt dichtbij en wint als de tien items een vertraging laten zien die tussen nul en een week schommelt.',
+          why: 'Tien gecontroleerde items kosten weinig en laten zien of de vertraging stabiel is, waardoor 18 maanden data bruikbaar blijven. Nieuw verzamelen ligt dichtbij en wint als de tien items een vertraging laten zien die tussen nul en een week schommelt. Twee dagen aftrekken neemt een vertraging aan die niemand heeft gecontroleerd.',
         },
         {
           q: 'Een lijn heeft een foutpercentage van ongeveer 2%, 1 item op 50. Je wilt minstens 20 fouten in de nulmeting. Hoeveel items moet je inspecteren?',
@@ -538,7 +538,7 @@ export default {
           hint: 'Deel het aantal fouten dat je wilt door het foutpercentage.',
         },
         {
-          q: 'Je run chart van 12 weekpunten toont een gelijkmatig niveau, behalve week 7: een storm legde al het buitenwerk vier dagen stil en de doorlooptijd was drie keer zo hoog. Hoe behandel je week 7?',
+          q: 'Je run chart van 20 weekpunten toont een gelijkmatig niveau, behalve week 7: een storm legde al het buitenwerk vier dagen stil en de doorlooptijd was drie keer zo hoog. Hoe behandel je week 7?',
           options: ['Markeren als eenmalig met de reden, en de nulmeting met en zonder tonen', 'Stilletjes weghalen, want hij is niet representatief', 'Laten zoals hij is, want data zijn data', 'Vervangen door het gemiddelde van week 6 en 8 om de lijn glad te houden'],
           answer: 'Markeren als eenmalig met de reden, en de nulmeting met en zonder tonen',
           why: 'Met beide versies kan de sponsor zien wat de storm deed en zelf over de nulmeting oordelen. Stilletjes weghalen of gladstrijken verbergt een feit, en ongemarkeerd laten staan misleidt over normale weken.',
@@ -547,7 +547,7 @@ export default {
           q: 'Je leidt een ERP-overgang bij een fabriek die 4.000 orders per maand afhandelt. Er is geen proces om te verbeteren. Wat meet je in Measure?',
           options: ['De grondoorzaken van de huidige orderachterstanden, zodat het nieuwe systeem ze kan oplossen', 'De opleidingsbehoefte van de gebruikers, want de overgang is een verandering voor mensen', 'De reactietijd van het nieuwe systeem in de testomgeving, om te bewijzen dat het snel genoeg is voor de gebruikers op de werkvloer', 'De orderdoorlooptijd, het aandeel orders op tijd en de rapporten waarop de fabriek leunt, zoals ze nu zijn'],
           answer: 'De orderdoorlooptijd, het aandeel orders op tijd en de rapporten waarop de fabriek leunt, zoals ze nu zijn',
-          why: 'Bij een opleverproject legt Measure de huidige situatie vast die je niet mag verliezen, zodat “net zo goed als eerst” te bewijzen is. Grondoorzaken horen bij Analyse, en opleiding en testresultaten zijn andere opleveringen.',
+          why: 'Bij een opleverproject legt Measure de huidige situatie vast die je niet mag verliezen, zodat “minstens zo goed als eerst” te bewijzen is. Grondoorzaken horen bij Analyse, en opleiding en testresultaten zijn andere opleveringen.',
         },
       ],
       situation: {
@@ -564,7 +564,7 @@ export default {
             '“De vakantieweek hoort bij het leven. Laat hem erin.”',
             '“Drie dagen zijn drie dagen. Wat als de controle niets laat zien?”',
           ],
-          model: '“Als de vakantieweek voor jullie normaal is, tonen we de nulmeting met en zonder en laten we jou beslissen. Laat de controle niets zien, dan heb je voor drie dagen werk een sterkere nulmeting, en dat zeg ik in de tollgate-notitie.”',
+          model: '“Als de vakantieweek voor jullie normaal is, tonen we de nulmeting met en zonder en laten we jou beslissen. Laat de controle niets zien, dan heb je voor drie dagen werk een sterkere nulmeting, en dat zeg ik in de notitie voor de fasepoort.”',
           rubric: [
             'Biedt beide versies van de nulmeting',
             'Laat de beslissing over normale weken bij de sponsor',
@@ -572,7 +572,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Leg een sponsor in 60 seconden uit hoe je beslist dat een nulmeting goed genoeg is voor de tollgate van Measure.',
+      sayIt: 'Leg een sponsor in 60 seconden uit hoe je beslist dat een nulmeting goed genoeg is voor de fasepoort van Measure.',
       terms: [
         { term: 'Stabiele nulmeting', def: 'Een nulmeting waarvan de punten in tijdvolgorde hetzelfde niveau en dezelfde schommeling tonen, zodat je ertegen kunt vergelijken.' },
         { term: 'Eenmalige week', def: 'Een periode met een bekende bijzondere oorzaak, zoals een storing of een storm, in de data gemarkeerd en verklaard.' },
@@ -592,24 +592,24 @@ export default {
         },
       ],
       teach: [
-        'Raakt een meting het werk van mensen, dan verandert de vraag van “wat meten we” in “wat mogen we meten, en wat doet het met de mensen”. In Nederland vraagt artikel 27 lid 1 onder l van de Wet op de ondernemingsraden (WOR) instemming van de ondernemingsraad voor systemen die aanwezigheid, gedrag of prestaties van medewerkers kunnen waarnemen of controleren. Vraag het vroeg aan sponsor en HR; raden hebben tijd nodig. Dit is geen juridisch advies: check het bij de jurist van het bedrijf.',
+        'Raakt een meting het werk van mensen, dan verandert de vraag van “wat meten we” in “wat mogen we meten, en wat doet het met de mensen”. In Nederland vraagt artikel 27 lid 1 onder l van de Wet op de ondernemingsraden (WOR) instemming van de ondernemingsraad voor systemen die aanwezigheid, gedrag of prestaties van medewerkers kunnen waarnemen of controleren. Vraag het vroeg aan sponsor en HR; een ondernemingsraad heeft tijd nodig. Dit is geen juridisch advies: check het bij de jurist van het bedrijf.',
         'De AVG vraagt om dataminimalisatie: verzamel alleen de persoonsgegevens die je voor het doel nodig hebt. Voor een procesnulmeting heb je zelden een naam nodig. Team, ploeg of aanvraagtype is genoeg. Tel per team in plaats van per persoon, bewaar de ruwe data in een beschermde projectmap en verwijder of anonimiseer ze bij afsluiting. Dat maakt instemming van de ondernemingsraad ook makkelijker te krijgen.',
         'Mensen veranderen wat ze doen als ze weten dat ze bekeken worden: het waarnemingseffect, bekend van de Hawthorne-studies. Een nulmeting in een zichtbare meetweek is vaak beter dan normaal, waardoor de latere winst kleiner lijkt of wordt betwist. Tegenmaatregelen: meet lang genoeg tot de aandacht wegvalt, vergelijk met systeemdata van vroeger en zeg hoe groot het effect kan zijn.',
-        'Mensen kunnen ook aan de getallen sleutelen: een taak eerder als af boeken, een aanvraag in tweeën splitsen. Wordt een nulmeting gebruikt om mensen te beoordelen, dan sturen ze het getal in plaats van het werk. De module Performance heeft een les over gamen. Vertel mensen waar de data voor zijn en waar niet voor: het proces verbeteren, niet individuen beoordelen.',
-        'Leg de nulmeting schriftelijk vast bij de tollgate. Een nulmeting die niet is afgetekend wordt aan het eind betwist: “dat was een ongewone periode”, “zo telden we niet”. Een notitie van één pagina met definitie, periode, bron, bekende problemen en de handtekeningen van sponsor en procesowner beschermt het project en de mensen. Vraag: “Wie mag data per persoon zien?” en “Wat verwijderen we bij afsluiting?”',
+        'Mensen kunnen ook aan de getallen sleutelen: een taak eerder als af boeken, een aanvraag in tweeën splitsen. Wordt een nulmeting gebruikt om mensen te beoordelen, dan sturen ze op het getal in plaats van op het werk. De module Performance heeft een les over gamen. Vertel mensen waar de data voor zijn en waar niet voor: het proces verbeteren, niet individuen beoordelen.',
+        'Leg de nulmeting schriftelijk vast bij de fasepoort. Een nulmeting die niet is afgetekend wordt aan het eind betwist: “dat was een ongewone periode”, “zo telden we niet”. Een notitie van één pagina met definitie, periode, bron, bekende problemen en de handtekeningen van sponsor en proceseigenaar beschermt het project en de mensen. Vraag: “Wie mag data per persoon zien?” en “Wat verwijderen we bij afsluiting?”',
       ],
       example: {
         kind: 'faded',
         text: 'Een planningsteam van 8 sluit ongeveer 40 aanvragen per week af, het systeemgemiddelde van de laatste 12 weken. Je plant twee weken observatie met een stopwatch naast elke planner. In die twee weken sluit het team 46 en 48 aanvragen af. De sponsor wil deze twee weken als nulmeting gebruiken, “omdat de data zo goed zijn”. De ondernemingsraad is niet op de hoogte van de stopwatch.',
         ask: 'Wat is er mis met dit plan, en wat doe je?',
-        reveal: 'De geobserveerde weken liggen 17,5% boven het systeemgemiddelde: (47 − 40) ÷ 40 = 0,175. Mensen werkten anders omdat ze bekeken werden, dus deze nulmeting is te hoog, en de echte winst aan het eind zou 17,5% kleiner lijken of worden betwist. Gebruik de 12 weken systeemdata als nulmeting en de observatie alleen om het werk te begrijpen.\n\nVraag vóór alles met een stopwatch of data per persoon aan sponsor en HR of de ondernemingsraad moet instemmen. Observeer per team, vertel het team waar de data voor zijn en verwijder de notities bij afsluiting. Zet de nulmeting op één pagina en laat sponsor en procesowner tekenen.',
+        reveal: 'De geobserveerde weken liggen 17,5% boven het systeemgemiddelde: (47 − 40) ÷ 40 = 0,175. Mensen werkten anders omdat ze bekeken werden, dus deze nulmeting is te hoog, en de echte winst aan het eind zou 7 aanvragen per week kleiner lijken, of worden betwist. Gebruik de 12 weken systeemdata als nulmeting en de observatie alleen om het werk te begrijpen.\n\nVraag vóór alles met een stopwatch of data per persoon aan sponsor en HR of de ondernemingsraad moet instemmen. Observeer per team, vertel het team waar de data voor zijn en verwijder de notities bij afsluiting. Zet de nulmeting op één pagina en laat sponsor en proceseigenaar tekenen.',
       },
       said: 'Wat je hoort in projecten: “Zet gewoon de namen naast de getallen, dan zien we wie traag is.”',
       recall: [
         {
           q: 'De ondernemingsraad vraagt waarom de nulmeting data per planner nodig heeft. Wat is het sterkste antwoord?',
-          options: ['Omdat individuele data het nauwkeurigst zijn, en we beloven ze eerlijk te gebruiken voor het project', 'Omdat de sponsor het al goedkeurde in de projectopdracht', 'Dat hoeft niet: teamtellingen beantwoorden de projectvraag en de ruwe notities worden verwijderd', 'Omdat anonieme data door de sponsor niet vertrouwd worden'],
-          answer: 'Dat hoeft niet: teamtellingen beantwoorden de projectvraag en de ruwe notities worden verwijderd',
+          options: ['Omdat individuele data het nauwkeurigst zijn, en we beloven ze eerlijk te gebruiken voor het project', 'Omdat de sponsor het al goedkeurde in de projectopdracht', 'Dat hoeft niet: teamtellingen beantwoorden de projectvraag en de ruwe notities worden bij afsluiting verwijderd', 'Omdat anonieme data door de sponsor niet vertrouwd worden'],
+          answer: 'Dat hoeft niet: teamtellingen beantwoorden de projectvraag en de ruwe notities worden bij afsluiting verwijderd',
           why: 'Dataminimalisatie zegt dat je alleen verzamelt wat het doel nodig heeft, en een teamtelling is genoeg voor een procesnulmeting. Eerlijk gebruik van persoonsgegevens beloven of naar de sponsor wijzen beantwoordt de vraag van de raad niet.',
         },
         {
@@ -621,11 +621,11 @@ export default {
           hint: 'Neem eerst het gemiddelde van 46 en 48 en vergelijk dat met 40.',
         },
         {
-          q: 'De sponsor wil de nulmeting bij de tollgate laten tekenen. De procesowner weigert omdat de periode een ongewone maand bevatte. Wat is de beste stap?',
+          q: 'De sponsor wil de nulmeting bij de fasepoort laten tekenen. De proceseigenaar weigert omdat de periode een ongewone maand bevatte. Wat is de beste stap?',
           kind: 'best',
-          options: ['Vier weken langer meten, tot de procesowner de periode accepteert', 'Afspreken wat de maand ongewoon maakt, hem markeren en de nulmeting met en zonder die maand tekenen', 'Zonder de procesowner tekenen en zijn bezwaar in het rapport noteren voor de stuurgroep en de sponsor', 'De handtekening laten vallen, want data zijn wat ze zijn'],
+          options: ['Vier weken langer meten, tot de proceseigenaar de periode accepteert', 'Afspreken wat de maand ongewoon maakt, hem markeren en de nulmeting met en zonder die maand tekenen', 'Zonder de proceseigenaar tekenen en zijn bezwaar in het rapport noteren voor de stuurgroep en de sponsor', 'De handtekening laten vallen, want data zijn wat ze zijn'],
           answer: 'Afspreken wat de maand ongewoon maakt, hem markeren en de nulmeting met en zonder die maand tekenen',
-          close: 'Vier weken langer meten, tot de procesowner de periode accepteert',
+          close: 'Vier weken langer meten, tot de proceseigenaar de periode accepteert',
           why: 'De maand markeren bespaart tijd en houdt beide getallen zichtbaar, zodat het bezwaar met een feit wordt opgelost. Langer meten ligt dichtbij en wint als de ongewone maand niet in de data aan te tonen is en vier weken weinig kosten.',
         },
         {
@@ -666,11 +666,11 @@ export default {
     },
     {
       id: 'pm.measure.flowbasics',
-      gist: 'Doorlooptijd, bewerkingstijd, onderhanden werk, doorvoer en first pass yield zijn de paar flowmaten die een project gebruikt.',
+      gist: 'Doorlooptijd, bewerkingstijd, onderhanden werk, throughput en first pass yield zijn de paar flowmaten die een project gebruikt.',
       title: 'Doorlooptijd, bewerkingstijd en onderhanden werk',
       pre: [
         {
-          q: 'Een aanvraagtype heeft een doorlooptijd van 20 werkdagen, en het echte werk van een planner aan één aanvraag telt op tot 8 uur. Wat zegt dat je?',
+          q: 'Een aanvraagtype heeft een doorlooptijd van 20 werkdagen, en het echte werk van een planner aan één aanvraag telt op tot 8 uur. Wat vertelt dat je?',
           options: ['De planners werken te langzaam en het team heeft meer mensen nodig om de doorlooptijd omlaag te brengen', 'Bijna de hele doorlooptijd is wachten, dus het werk zelf is niet de plek om eerst te kijken', 'De 8 uur moeten een kwart korter om het doel te halen', 'De doorlooptijd klopt niet, want werk kan geen 20 dagen duren'],
           answer: 'Bijna de hele doorlooptijd is wachten, dus het werk zelf is niet de plek om eerst te kijken',
           why: '20 werkdagen zijn 160 uur, dus 8 uur werk is maar 5% van de tijd. De rest is wachten. Mensen toevoegen of de 8 uur inkorten verandert de doorlooptijd nauwelijks.',
@@ -715,7 +715,7 @@ export default {
           q: 'Een aanvraag wordt 8 uur bewerkt maar heeft 20 werkdagen nodig van begin tot eind. Een manager zegt: “Neem twee snellere planners aan.” Waarom verkort dat de doorlooptijd nauwelijks?',
           options: ['Het grootste deel van de 20 dagen is wachten, en sneller werken verkleint alleen de 8 uur', 'Snellere planners maken meer fouten, dus de first pass yield daalt', 'De doorlooptijd wordt bepaald door de wensen van de klant, niet door het team zelf of door zijn werkwijze', 'Het onderhanden werk stijgt als de planners sneller werken'],
           answer: 'Het grootste deel van de 20 dagen is wachten, en sneller werken verkleint alleen de 8 uur',
-          why: 'Van 160 uur zijn er maar 8 werk, dus een planner die 25% sneller is bespaart 2 uur. De wachttijd tussen de stappen is waar de dagen zitten.',
+          why: 'Van 160 uur zijn er maar 8 werk, dus een planner die 25% minder tijd nodig heeft, bespaart 2 uur. De wachttijd tussen de stappen is waar de dagen zitten.',
         },
       ],
       situation: {
@@ -732,7 +732,7 @@ export default {
             '“Vijf getallen is veel om aan de directie uit te leggen.”',
             '“Planners zeggen dat ze druk zijn, dus jouw wachten klopt niet.”',
           ],
-          model: '“Dan laten we er twee op de voorpagina zien: doorlooptijd en het deel van de tijd dat het werk is. De rest gaat in de bijlage. Planners kunnen druk zijn en aanvragen kunnen toch wachten: drukke mensen werken aan andere aanvragen, en het wachtende item ligt in een stapel. Laten we samen één aanvraag bekijken.”',
+          model: '“Dan laten we er twee op de voorpagina zien: doorlooptijd en het deel van de tijd waarin er gewerkt wordt. De rest gaat in de bijlage. Planners kunnen druk zijn en aanvragen kunnen toch wachten: drukke mensen werken aan andere aanvragen, en het wachtende item ligt in een stapel. Laten we samen één aanvraag bekijken.”',
           rubric: [
             'Biedt een korte versie voor de directie',
             'Scheidt drukke mensen van wachtende items',
@@ -752,7 +752,7 @@ export default {
     },
     {
       id: 'pm.measure.little',
-      gist: 'De wet van Little koppelt doorlooptijd, onderhanden werk en throughput; met procesefficiëntie en gerold rendement maak je van een kaart drie zinnen.',
+      gist: 'De wet van Little koppelt doorlooptijd, onderhanden werk en throughput; met procesefficiëntie en ketenrendement maak je van een kaart drie zinnen.',
       title: 'Rekenen met flow',
       pre: [
         {
@@ -766,12 +766,12 @@ export default {
         'De wet van Little, naar John Little (1961): gemiddeld is doorlooptijd = onderhanden werk ÷ throughput. Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken. Het geldt voor elk stabiel proces: een werkplaats, een wachtrij, een kantoor, een Kanbanbord. Het zegt dat je, om de doorlooptijd bij dezelfde throughput te verkorten, het onderhanden werk moet verlagen.',
         'De voorwaarden: het proces is stabiel, je gebruikt gemiddelden over dezelfde periode, en WIP en throughput tellen dezelfde items. Het is een verband tussen gemiddelden, geen belofte voor één aanvraag: de ene kan 2 weken duren en de andere 8. Ken je twee van de drie getallen, dan kun je het derde berekenen en als controle op je data gebruiken.',
         'Procesefficiëntie (PCE) is bewerkingstijd ÷ doorlooptijd. Een aanvraag met 8 uur werk in 160 uur doorlooptijd heeft een PCE van 5%. Lean-literatuur noemt 25% of meer vaak goed voor een proces, en kantoren zitten meestal veel lager; zie het als gevoel, niet als doel. Voor een sponsor: “in maar 5% van de tijd gebeurt er werk”.',
-        'Gerold doorlooprendement (RTY) is het aandeel items dat alle stappen de eerste keer goed doorkomt: vermenigvuldig de first pass yields. Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig. Het is hetzelfde idee als het gerolde %C&A van de kaart.',
-        'Wat elk de sponsor vertelt. Little: de doorlooptijd volgt uit de stapel, dus verklein de stapel. PCE: hoeveel van de tijd werk is. RTY: hoeveel werk dubbel wordt gedaan. Kies er een of twee voor de nulmeting, niet alle drie, en meet ze achteraf met dezelfde definitie.',
+        'Het ketenrendement (rolled throughput yield, RTY) is het aandeel items dat alle stappen de eerste keer goed doorkomt: vermenigvuldig de first pass yields. Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig. Het is hetzelfde idee als het %C&A van de stappen op de kaart vermenigvuldigen.',
+        'Wat elk de sponsor vertelt. Little: de doorlooptijd volgt uit de stapel, dus verklein de stapel, geteld vanaf het moment dat de klant gaat wachten, anders verschuif je het wachten alleen naar de deur. PCE: hoeveel van de tijd werk is. RTY: hoeveel werk dubbel wordt gedaan. Kies er een of twee voor de nulmeting, niet alle drie, en meet ze achteraf met dezelfde definitie.',
       ],
       example: {
         kind: 'worked',
-        text: 'Eén aanvraagtype bij de netbeheerder: 60 openstaande aanvragen en 20 afgerond per week. Volgens Little is de doorlooptijd 60 ÷ 20 = 3 weken, oftewel 15 werkdagen van 8 uur, 120 uur. Het werk aan één aanvraag telt op tot 6 uur, dus de PCE is 6 ÷ 120 = 5%.\n\nDrie stappen laten 95%, 90% en 98% van hun items de eerste keer door. Het RTY is 0,95 × 0,90 × 0,98 = 83,8%. Van elke 100 aanvragen gaan er zo’n 84 de eerste keer goed door en komen er 16 terug. Drie zinnen voor de sponsor: 3 weken, 5% werk, 16% herwerk.',
+        text: 'Eén aanvraagtype bij de netbeheerder: 60 openstaande aanvragen en 20 afgerond per week. Volgens Little is de doorlooptijd 60 ÷ 20 = 3 weken, oftewel 15 werkdagen van 8 uur, 120 uur. Het werk aan één aanvraag telt op tot 6 uur, dus de PCE is 6 ÷ 120 = 5%.\n\nDrie stappen laten 95%, 90% en 98% van hun items de eerste keer door. Het RTY is 0,95 × 0,90 × 0,98 = 83,8%. Van elke 100 aanvragen gaan er zo’n 84 de eerste keer goed door en hebben er 16 ergens herwerk nodig. Drie zinnen voor de sponsor: 3 weken, 5% werk, 16% herwerk.',
       },
       said: 'Wat je hoort in projecten: “We zijn de hele dag druk, hoe kan de stapel dan het probleem zijn?”',
       recall: [
@@ -798,7 +798,7 @@ export default {
           hint: 'Reken de doorlooptijd eerst om naar uren en deel dan.',
         },
         {
-          q: 'Vier stappen hebben een first pass yield van 98%, 95%, 90% en 99%. Welke uitspraak over het gerolde doorlooprendement klopt?',
+          q: 'Vier stappen hebben een first pass yield van 98%, 95%, 90% en 99%. Welke uitspraak over het ketenrendement klopt?',
           options: ['Ongeveer 95% van de items komt door, het gemiddelde van de vier stappen', 'Ongeveer 90% van de items komt door, het rendement van de zwakste stap', 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door', 'Ongeveer 99% van de items komt door, want de laatste stap controleert alles'],
           answer: 'Ongeveer 83% van de items komt alle vier de stappen de eerste keer goed door',
           why: 'Je vermenigvuldigt: 0,98 × 0,95 × 0,90 × 0,99 = 0,83. Een gemiddelde of de zwakste stap verbergt dat elke stap zijn deel verliest, en een laatste controle maakt eerder herwerk niet ongedaan.',
@@ -807,20 +807,20 @@ export default {
       situation: {
         scene: 'De sponsor wil de doorlooptijd van de warmtepompfamilie dit kwartaal van 4 naar 2 weken en vraagt om twee extra planners. Het team heeft 120 openstaande aanvragen en rondt er 30 per week af.',
         ask: 'Wat zeg je?',
-        model: '“Volgens Little is 120 ÷ 30 gelijk aan 4 weken. Voor 2 weken bij 30 per week moet de stapel 60 aanvragen zijn. Extra planners verhogen de throughput, dat helpt, maar de snelste hefboom is geen nieuwe aanvragen starten tot de stapel op 60 is. Laat me dat een maand op één aanvraagtype testen, en dan kijken we wat het doet.”',
+        model: '“Volgens Little is 120 ÷ 30 gelijk aan 4 weken. Voor 2 weken bij 30 per week moet de stapel naar 60 aanvragen. De stapel krimpt alleen zolang we meer afronden dan er binnenkomt, dus de extra planners kunnen tijdelijk zijn: de stapel één keer naar 60 brengen en daarna begrenzen wat we starten, zodat hij daar blijft. Laat me eerst de instroom en uitstroom van vorig kwartaal bekijken, dan besluiten we met die cijfers over personeel.”',
         rubric: [
           'Gebruikt de wet van Little met de gegeven getallen',
-          'Noemt de stapel als snelste hefboom',
-          'Stelt een kleine test voor vóór een besluit over personeel',
+          'Legt uit dat alleen meer afronden dan er binnenkomt de stapel verkleint',
+          'Bekijkt de instroom vóór een besluit over personeel',
         ],
         pushback: {
           lines: [
-            '“Als we geen aanvragen meer starten, gaan de klanten die buiten wachten klagen.”',
+            '“Als we begrenzen wat we starten, gaan de klanten die buiten wachten klagen.”',
             '“Een wet uit 1961? Wij zijn een kantoor, geen fabriek.”',
           ],
-          model: '“Aanvragen wachten nu ook, alleen in onze stapel in plaats van bij de deur, en we kunnen eerlijk zeggen wanneer die van hen begint. De wet van Little is rekenwerk over elke wachtrij, kantoren inbegrepen: doorlooptijd is de stapel gedeeld door wat we afronden. We kunnen het nu op de cijfers van vorig kwartaal controleren.”',
+          model: '“Alleen begrenzen zou hun wachten naar de deur verschuiven, daarom brengen we de stapel eerst omlaag; daarna voorkomt de grens dat hij weer groeit. De wet van Little is rekenwerk over elke wachtrij, kantoren inbegrepen: doorlooptijd is de stapel gedeeld door wat we afronden. We kunnen het nu op de cijfers van vorig kwartaal controleren.”',
           rubric: [
-            'Beargumenteert dat het wachten al plaatsvindt',
+            'Erkent dat alleen begrenzen het wachten verschuift',
             'Legt uit dat de wet voor elke stabiele wachtrij geldt',
             'Biedt aan het op echte cijfers te controleren',
           ],
@@ -830,7 +830,7 @@ export default {
       terms: [
         { term: 'Wet van Little', def: 'Gemiddeld is de doorlooptijd gelijk aan onderhanden werk gedeeld door throughput, voor een stabiel proces.' },
         { term: 'Procesefficiëntie', def: 'Bewerkingstijd gedeeld door doorlooptijd: het aandeel van de tijd waarin echt gewerkt wordt (PCE).' },
-        { term: 'Gerold doorlooprendement', def: 'Het product van de first pass yields van alle stappen: het aandeel items dat de eerste keer goed doorkomt (RTY).' },
+        { term: 'Ketenrendement', def: 'Het product van de first pass yields van alle stappen: het aandeel items dat de eerste keer goed doorkomt (RTY).' },
       ],
     },
     {
@@ -839,7 +839,7 @@ export default {
       title: 'De hoofdmaat en de tegenmaten',
       pre: [
         {
-          q: 'Het projectdoel is een kortere doorlooptijd van offertes. Het team voegt een snelle controle toe die bij een spoedaanvraag wordt overgeslagen, en de doorlooptijd verbetert. Wat wil je naast de hoofdmaat hebben?',
+          q: 'Het projectdoel is een kortere doorlooptijd van offertes. Het team vervangt de volledige controle door een snelle, en de doorlooptijd verbetert. Wat wil je naast de hoofdmaat hebben?',
           options: ['Een tweede hoofdmaat, zoals het aantal ontvangen aanvragen', 'Een tegenmaat, zoals het aandeel offertes dat na verzending is herzien', 'Een grotere steekproef, omdat de doorlooptijd te gemakkelijk verbeterde', 'Een doel per stap, zodat de stappen verbeteren'],
           answer: 'Een tegenmaat, zoals het aandeel offertes dat na verzending is herzien',
           why: 'Een tegenmaat bewaakt wat slechter kan worden door de verandering. Een tweede hoofdmaat verwatert het doel, een grotere steekproef laat geen kwaliteit zien, en doelen per stap laten elke stap voor zichzelf optimaliseren.',
@@ -848,15 +848,15 @@ export default {
       teach: [
         'Eén hoofdmaat. Die komt uit wat de klant vraagt, de eis die kritisch voor kwaliteit (CTQ) is, uit Define, en het is het ene getal waarop het project wordt beoordeeld: bijvoorbeeld het aandeel offertes dat binnen 10 werkdagen is verstuurd. Weersta vijf hoofdmaten; een project dat alles verbetert bewijst niets.',
         'Voeg tegenmaten toe. Langley en collega’s en Provost en Murray onderscheiden drie soorten: de uitkomstmaat is wat de klant voelt, zoals het aandeel offertes dat binnen 10 werkdagen is verstuurd. Een procesmaat laat zien of de stappen lopen zoals gepland, bijvoorbeeld % compleet en juist bij de controle. Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien. Kies er een of twee en geef ze een nulmeting in hetzelfde plan.',
-        'Gemiddelde of percentiel? Een klant voelt de langzame staart: een klant die 23 dagen wacht heeft niets aan een gemiddelde van 9. Rapporteer het 85e percentiel naast het gemiddelde, de waarde waar 85% van de items onder blijft. Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17).',
-        'Uitzonderingen. Rapporteert de klant al een maat op een andere manier, zoals een gemiddelde per maand, vervang die dan niet stilletjes. Toon beide voor de nulmetingsperiode en spreek vóór de tollgate af op welke het project wordt beoordeeld. De maat aan het eind veranderen is de snelste manier om een resultaat kwijt te raken.',
+        'Gemiddelde of percentiel? Een klant voelt de langzame staart: een klant die 23 dagen wacht heeft niets aan een gemiddelde van 9. Rapporteer het 85e percentiel naast het gemiddelde, de waarde die 85% van de items niet overschrijdt. Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17, de nearest-rank-methode).',
+        'Uitzonderingen. Rapporteert de klant al een maat op een andere manier, zoals een gemiddelde per maand, vervang die dan niet stilletjes. Toon beide voor de nulmetingsperiode en spreek vóór de fasepoort af op welke het project wordt beoordeeld. De maat aan het eind veranderen is de snelste manier om een resultaat kwijt te raken.',
       ],
       pictures: [{ id: 'pm.measure.metrics.set', after: 1, alt: 'Tabel met drie soorten maat en een voorbeeld van elk: uitkomst, proces en tegenmaat, voor het offerteproject.' }],
       example: {
         kind: 'faded',
         text: 'De doorlooptijden van 20 offertes in de nulmeting, in werkdagen en gesorteerd: 3, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 14, 17, 19, 23. Het gemiddelde is 9,05 en de mediaan 7,5. De belofte in de offertebrief is 10 werkdagen. De sponsor wil rapporteren: “Gemiddeld 9 dagen, dus we zitten binnen de belofte.”',
         ask: 'Wat rapporteer je als nulmeting, en welke tegenmaat voeg je toe?',
-        reveal: 'Het gemiddelde verbergt de staart. Binnen de belofte: 15 van de 20 offertes zitten op 10 dagen of minder, dus 75%. Het 85e percentiel is de 17e waarde, 14 dagen. Rapporteer het aandeel binnen 10 dagen als hoofdmaat (75%), met het gemiddelde van 9 en het 85e percentiel van 14 ernaast.\n\nVoeg een tegenmaat toe: het aandeel offertes dat na verzending is herzien, en de overuren van de planners. Spreek beide af met de sponsor vóór de tollgate, zodat een snellere offerte niet met meer herzieningen kan worden gekocht.',
+        reveal: 'Het gemiddelde verbergt de staart. Binnen de belofte: 15 van de 20 offertes zitten op 10 dagen of minder, dus 75%. Het 85e percentiel is de 17e waarde, 14 dagen. Rapporteer het aandeel binnen 10 dagen als hoofdmaat (75%), met het gemiddelde van 9 en het 85e percentiel van 14 ernaast.\n\nVoeg een tegenmaat toe: het aandeel offertes dat na verzending is herzien, en de overuren van de planners. Spreek beide af met de sponsor vóór de fasepoort, zodat een snellere offerte niet met meer herzieningen kan worden gekocht.',
       },
       said: 'Wat je hoort in projecten: “Het gemiddelde is negen dagen. Dat is binnen de belofte, dus wat is het probleem?”',
       recall: [
@@ -878,19 +878,19 @@ export default {
           q: 'Welke van deze is een tegenmaat voor een project dat de doorlooptijd van offertes verkort?',
           options: ['Het aandeel offertes dat binnen 10 werkdagen is verstuurd', 'Het aandeel offertes dat na verzending is herzien', 'Het % compleet en juist bij de volledigheidscontrole', 'Het aantal offertes dat per week wordt verstuurd'],
           answer: 'Het aandeel offertes dat na verzending is herzien',
-          why: 'Een tegenmaat bewaakt wat slechter kan worden door de verandering: kwaliteit die met snelheid wordt gekocht. Het aandeel binnen 10 dagen is de primaire uitkomstmaat, het %C&A is een procesmaat en de binnengekomen aanvragen zijn volume.',
+          why: 'Een tegenmaat bewaakt wat slechter kan worden door de verandering: kwaliteit die met snelheid wordt gekocht. Het aandeel binnen 10 dagen is de primaire uitkomstmaat, het %C&A is een procesmaat en het aantal verstuurde offertes per week is volume.',
         },
         {
           q: 'De klant rapporteert al “gemiddelde offertetijd per maand” aan zijn toezichthouder. Jouw hoofdmaat is het aandeel binnen 10 dagen. Wat is de beste manier om daarmee om te gaan?',
           kind: 'best',
-          options: ['Het gemiddelde van de toezichthouder als hoofdmaat gebruiken, zodat het resultaat past bij wat de klant rapporteert', 'Slechts je eigen maat rapporteren, want het gemiddelde verbergt de late offertes', 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de tollgate', 'Het aandeel binnen 10 dagen laten vallen, want twee maten verwarren de directie'],
-          answer: 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de tollgate',
+          options: ['Het gemiddelde van de toezichthouder als hoofdmaat gebruiken, zodat het resultaat past bij wat de klant rapporteert', 'Slechts je eigen maat rapporteren, want het gemiddelde verbergt de late offertes', 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort', 'Het aandeel binnen 10 dagen laten vallen, want twee maten verwarren de directie'],
+          answer: 'Beide tonen voor de nulmetingsperiode en met de sponsor afspreken op welke het project wordt beoordeeld vóór de fasepoort',
           close: 'Het gemiddelde van de toezichthouder als hoofdmaat gebruiken, zodat het resultaat past bij wat de klant rapporteert',
           why: 'Beide tonen met een afgesproken keuze voorkomt een geschil aan het eind. Het gemiddelde van de toezichthouder ligt dichtbij en wint als de sponsor bevestigt dat het de contractuele maat is die niet te veranderen is.',
         },
       ],
       situation: {
-        scene: 'Bij de tollgate wil de sponsor rapporteren “gemiddeld 9 dagen, binnen de belofte van 10”. Je weet dat 5 van de 20 offertes in de nulmeting langer dan 10 dagen duurden.',
+        scene: 'Bij de fasepoort wil de sponsor rapporteren “gemiddeld 9 dagen, binnen de belofte van 10”. Je weet dat 5 van de 20 offertes in de nulmeting langer dan 10 dagen duurden.',
         ask: 'Wat zeg je?',
         model: '“Het gemiddelde is 9, dat klopt. Maar een kwart van de offertes, 5 van de 20, duurde langer dan de 10 die we beloven, en 4 van de 20 duurden 14 dagen of meer. Rapporteren we het aandeel binnen 10 dagen, 75%, samen met het gemiddelde, dan kan niemand later verrast worden. Ik zou ook herzieningen volgen, zodat sneller niet slordiger wordt.”',
         rubric: [
@@ -903,7 +903,7 @@ export default {
             '“Een 75% ziet er slechter uit dan een gemiddelde van negen dagen. De directie houdt van het gemiddelde.”',
             '“Elke extra maat is meer werk voor de planners.”',
           ],
-          model: '“Het ziet er vandaag slechter uit en aan het eind beter, want 75% kan stijgen naar 95%, en de directie ziet echte vooruitgang. Voor de directie blijft het gemiddelde op de pagina. Voor de planners: beide nieuwe maten komen uit data die we al verzamelen, dus er is geen extra werk voor hen.”',
+          model: '“Het ziet er vandaag slechter uit en aan het eind beter, want 75% kan stijgen naar 95%, en de directie ziet echte vooruitgang. Voor de directie blijft het gemiddelde op de pagina. Voor de planners: het aandeel binnen 10 dagen komt uit de doorlooptijden die we al verzamelen, en herzieningen staan al in het offertesysteem, dus er is geen extra werk voor hen.”',
           rubric: [
             'Presenteert het lagere getal als de betere startlijn',
             'Houdt het gemiddelde voor de directie',
@@ -916,7 +916,7 @@ export default {
         { term: 'Hoofdmaat', def: 'De ene maat waarop het project wordt beoordeeld, gekoppeld aan de klanteis.' },
         { term: 'Kritisch voor kwaliteit (CTQ)', def: 'Een meetbare eis van de klant, waaruit de hoofdmaat volgt.' },
         { term: 'Tegenmaat', def: 'Een maat voor wat slechter kan worden door de verandering, bewaakt naast de hoofdmaat.' },
-        { term: 'Percentiel', def: 'De waarde waar een bepaald aandeel van de items onder blijft, zoals het 85e percentiel van de doorlooptijd.' },
+        { term: 'Percentiel', def: 'De waarde die een bepaald aandeel van de items niet overschrijdt, zoals het 85e percentiel van de doorlooptijd.' },
       ],
     },
     {
@@ -934,9 +934,9 @@ export default {
       teach: [
         'Een flowwinst is niet vanzelf geld. Een senior spreekt aan het begin met de controller af hoe het geld wordt en welke getallen tellen. Anders is de eindclaim een discussie over definities. De gebruikelijke routes: werkkapitaal dat uit voorraad vrijkomt, capaciteit voor extra output, minder overuren of tijdelijk personeel, en een klantbelofte die je kunt waarmaken.',
         'Onderhanden werk legt geld vast. Bij constante throughput zegt de wet van Little dat een kortere doorlooptijd het onderhanden werk met hetzelfde aandeel verkleint, en de voorraad die je niet meer houdt is eenmalig vrijgekomen geld. Het is een eenmalige vrijval plus de jaarlijkse kapitaalkosten daarover; het is geen jaarlijkse besparing. Tel de twee apart, zoals de module Afsluiten doet voor claims.',
-        'Capaciteit en overuren: een kortere doorlooptijd bij dezelfde vraag betekent minder aanrakingen, minder herwerk en minder achter dingen aan zitten. Die uren zijn alleen geld als overwerk of inhuur verandert, of als extra output verkocht kan worden. Spreek vooraf af welke van deze effecten de klant als besparing accepteert, en wie de waarde van een uur tekent.',
+        'Capaciteit en overuren: een kortere doorlooptijd bij dezelfde vraag betekent vaak minder achter dingen aan zitten, minder statusvragen en minder herwerk. Die uren zijn alleen geld als overwerk of inhuur verandert, of als extra output verkocht kan worden. Spreek vooraf af welke van deze effecten de klant als besparing accepteert, en wie de waarde van een uur tekent.',
         'De klantbelofte: een doorlooptijd die je kunt waarmaken, getoond door het 85e percentiel, is meer waard dan een sneller gemiddelde. Spreek af wat de belofte is, bijvoorbeeld 95% binnen 10 dagen, en wat een misser kost. Check ook dat jouw maat niet botst met de eigen KPI van een afdeling: een planningsteam dat op bezetting wordt beoordeeld, verzet zich tegen een plan dat de stapel verlaagt door mensen stil te laten staan. De module Als je vastzit heeft een les over territoriumstrijd.',
-        'Vragen aan finance en sponsor: “Welke van deze effecten accepteer je als besparing?”, “Tegen welk tarief waardeer je vastgelegd kapitaal?”, “Wie tekent de waarde van de voorraad?” en “Welke KPI van welke afdeling kan dit getal schaden?” Schrijf de antwoorden op de tollgate-pagina naast de nulmeting, getekend door de controller.',
+        'Vragen aan finance en sponsor: “Welke van deze effecten accepteer je als besparing?”, “Tegen welk tarief waardeer je vastgelegd kapitaal?”, “Wie tekent de waarde van de voorraad?” en “Welke KPI van welke afdeling kan dit getal schaden?” Schrijf de antwoorden op de pagina voor de fasepoort naast de nulmeting, getekend door de controller.',
       ],
       example: {
         kind: 'faded',
@@ -969,10 +969,10 @@ export default {
           why: 'Een KPI die de verandering straft wordt door het team verdedigd, dus regel je het vooraf met de eigenaar en finance. Terzijde schuiven wekt verzet, negeren stelt de botsing alleen uit, en een bezettingsdoel werkt de lagere stapel tegen.',
         },
         {
-          q: 'De klantbelofte is “95% binnen 10 dagen”. Je nulmeting laat een gemiddelde van 9 dagen zien en een 85e percentiel van 14 dagen. Wat zegt dat je?',
+          q: 'De klantbelofte is “95% binnen 10 dagen”. Je nulmeting laat een gemiddelde van 9 dagen zien en een 85e percentiel van 14 dagen. Wat vertelt dat je?',
           options: ['De belofte wordt gemist: 85% heeft tot 14 dagen nodig, dus hooguit 85% zit binnen 10', 'De belofte wordt gehaald, want het gemiddelde van 9 dagen ligt onder de grens van 10', 'Er blijft een klein gat, want 85% ligt dicht bij de beloofde 95%', 'Er valt niets te zeggen zonder het 95e percentiel van de doorlooptijden'],
           answer: 'De belofte wordt gemist: 85% heeft tot 14 dagen nodig, dus hooguit 85% zit binnen 10',
-          why: 'Als 85% van de items binnen 14 dagen klaar is, is minder dan 85% binnen 10 dagen klaar. Het gemiddelde verbergt dit, en die 85% is een percentage items binnen 14 dagen, niet binnen de belofte.',
+          why: 'Als 85% van de items binnen 14 dagen klaar is, is hooguit 85% binnen 10 dagen klaar. Het gemiddelde verbergt dit, en die 85% is een percentage items binnen 14 dagen, niet binnen de belofte.',
         },
       ],
       situation: {
@@ -1020,7 +1020,7 @@ export default {
         'In DMAIC bouwt Measure op data, dus je controleert eerst of de data de waarheid vertellen. Data worden gemaakt door mensen en systemen, en ze kunnen liegen zonder dat iemand liegt. Het systeem legt vast wat er geboekt is, wanneer het geboekt is, met de definities van die dag.',
         'Typische manieren waarop data misgaan: handmatige boekingen die later of in bulk gebeuren; een status die aan het eind van de dag of week wordt gezet in plaats van als het werk klaar was; een definitie die veranderde met een nieuw systeem of een nieuwe manager; ontbrekende records, zoals werk buiten het systeem; een redencode die gekozen wordt omdat hij bovenaan de lijst staat.',
         'De basiscontrole is de terugvolgcontrole: tien records terugvolgen naar wat echt gebeurde. Neem tien items uit de data, ga naar de mensen of de documenten en kijk wanneer het werk gedaan werd en waarom. Tel hoeveel records fout zijn, in welke richting en met hoeveel. Tien items kosten een middag en vertellen je meer dan een week data opschonen.',
-        'Wat je met de uitkomst doet. Zijn de fouten klein en willekeurig, noteer ze en ga door. Wijzen ze allemaal één kant op, zoals een sluitdatum die te laat is gezet, corrigeer dan of neem een ander veld. Zijn de data niet bruikbaar, verzamel dan nieuw met de hand, zoals in het dataverzamelplan. Bouw de nulmeting nooit op data die je niet gecontroleerd hebt.',
+        'Wat je met de uitkomst doet. Zijn de fouten klein en willekeurig, noteer ze en ga door. Wijzen ze allemaal één kant op, zoals een sluitdatum die te laat is gezet, corrigeer dan of neem een ander veld. Zijn de data niet bruikbaar, verzamel dan nieuwe data met de hand, zoals in het dataverzamelplan. Bouw de nulmeting nooit op data die je niet gecontroleerd hebt.',
       ],
       example: {
         kind: 'worked',
@@ -1032,7 +1032,7 @@ export default {
           q: 'Je gaat de nulmeting bouwen op 18 maanden systeemdata. Wat is de eerste controle?',
           options: ['Tien records terugvolgen naar wat echt gebeurde', 'De hoogste en laagste 5% van de records weghalen', 'IT vragen hoeveel records het systeem bevat', 'Het gemiddelde vergelijken met het rapport van vorig jaar'],
           answer: 'Tien records terugvolgen naar wat echt gebeurde',
-          why: 'Alleen een route terug naar het echte werk laat zien of de data de waarheid vertellen. De uitersten weghalen haalt echte gevallen weg, een aantal records zegt niets over juistheid en het rapport van vorig jaar kan dezelfde fout hebben.',
+          why: 'Alleen terugvolgen naar het echte werk laat zien of de data de waarheid vertellen. De uitersten weghalen haalt echte gevallen weg, een aantal records zegt niets over juistheid en het rapport van vorig jaar kan dezelfde fout hebben.',
         },
         {
           q: 'Tien records tellen in het systeem op tot 90 dagen. Bij drie ervan zijn de echte waarden 3, 4 en 2 dagen langer. Wat is de echte gemiddelde doorlooptijd, in dagen?',
@@ -1043,14 +1043,14 @@ export default {
           hint: 'Tel de drie verschillen bij het totaal op en deel dan door tien.',
         },
         {
-          q: 'Een redenkeuzelijst voor vertraging zet “Wachten op klant” bovenaan. Van 100 vertraagde aanvragen hebben er 70 die code, maar van tien die je met de hand controleerde, veroorzaakte de klant de vertraging in drie. Wat suggereert dit?',
-          options: ['De klanten zijn traag, en je tien items zijn pech', 'De 70% klopt, want tien items zijn te weinig om eraan te twijfelen bij een cijfer uit het hele systeem', 'De code wordt gekozen omdat hij bovenaan staat, dus de 70% is niet te vertrouwen', 'De keuzelijst moet in een andere taal vertaald worden'],
+          q: 'Een keuzelijst met vertragingsredenen zet “Wachten op klant” bovenaan. Van 100 vertraagde aanvragen hebben er 70 die code, maar van tien die je met de hand controleerde, veroorzaakte de klant de vertraging in drie. Wat suggereert dit?',
+          options: ['De klanten zijn traag, en je tien items zijn pech', 'De 70% klopt, want tien items zijn te weinig om eraan te twijfelen bij een cijfer uit het hele systeem', 'De code wordt gekozen omdat hij bovenaan staat, dus de 70% is niet te vertrouwen', 'Het aandeel klopt ongeveer, maar de code moet in subredenen worden gesplitst'],
           answer: 'De code wordt gekozen omdat hij bovenaan staat, dus de 70% is niet te vertrouwen',
-          why: 'Drie van de tien is ver van 70%, en een code die bovenaan staat is een bekende gewoonte. Tien items bewijzen een percentage niet precies, maar zijn genoeg om eraan te twijfelen.',
+          why: 'Drie van de tien is ver van 70%, en een code die bovenaan staat is een bekende gewoonte. Tien items bewijzen een percentage niet precies, maar zijn genoeg om eraan te twijfelen. De code splitsen verandert niets aan de gewoonte om de bovenste te kiezen.',
         },
         {
           q: 'Welk patroon in de data is de sterkste aanwijzing dat een status in bulk wordt geboekt?',
-          options: ['De gemiddelde doorlooptijd steeg deze maand een beetje', 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag', 'De meeste aanvragen worden op een werkdag verstuurd', 'De doorlooptijden lopen uiteen van twee tot twintig dagen, wat op een onstabiel proces wijst'],
+          options: ['De gemiddelde doorlooptijd steeg deze maand een beetje, wat vele oorzaken in het proces kan hebben', 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag', 'De meeste aanvragen worden op een werkdag verstuurd', 'De doorlooptijden lopen uiteen van twee tot twintig dagen'],
           answer: 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag',
           why: 'Veel records met dezelfde datum en tijd wijzen op een bulkboeking, niet op werk dat allemaal tegelijk klaar was. De andere patronen zijn normaal voor elk proces.',
         },
@@ -1058,10 +1058,10 @@ export default {
       situation: {
         scene: 'Je sponsor geeft je een dashboard: “Offertes op tijd: 96%.” Je vermoedt dat de status op vrijdag in bulk wordt gezet. De analist die het maakte zegt dat het is geaudit.',
         ask: 'Wat zeg je?',
-        model: '“Ik weet zeker dat het geaudit is, en ik wil graag begrijpen wat het dekt. Mag ik vanmiddag tien offertes van het dashboard terugvolgen naar de mailbox? Komen de datums overeen, dan gebruiken we het dashboard met meer vertrouwen. Zo niet, dan kennen we de grootte van het gat voordat we de nulmeting bouwen.”',
+        model: '“Dat geloof ik graag, en ik wil begrijpen wat de audit dekte. Mag ik vanmiddag tien offertes van het dashboard terugvolgen naar de mailbox? Komen de datums overeen, dan gebruiken we het dashboard met meer vertrouwen. Zo niet, dan kennen we de grootte van het gat voordat we de nulmeting bouwen.”',
         rubric: [
           'Respecteert de audit',
-          'Vraagt om een kleine terugtrace van tien items',
+          'Vraagt om tien items terug te volgen',
           'Legt uit wat elke uitkomst oplevert',
         ],
         pushback: {
@@ -1069,7 +1069,7 @@ export default {
             '“Tien offertes is niets. Het dashboard dekt er 4.000.”',
             '“Als je het dashboard betwijfelt, gaat de directie aan al het andere twijfelen.”',
           ],
-          model: '“Tien is niet bedoeld om een percentage te geven, het laat zien of de datums het echte werk volgen. Doen ze dat, dan kunnen we op de 4.000 vertrouwen. En ik vind liever nu met jou een gat dan dat de directie het aan het eind van het project vindt.”',
+          model: '“Tien is niet bedoeld om een percentage te geven, het laat zien of de datums het echte werk volgen. Doen ze dat, dan kunnen we op de 4.000 vertrouwen. En ik vind een gat liever nu, samen met jou, dan dat de directie het aan het eind van het project vindt.”',
           rubric: [
             'Legt uit wat tien items wel en niet kunnen laten zien',
             'Koppelt de controle aan het vertrouwen in de 4.000',
@@ -1090,16 +1090,16 @@ export default {
       pre: [
         {
           q: 'Drie planners geven dezelfde 20 aanvragen een vertragingsreden. Ze zijn het eens over 12. Wat doe je?',
-          options: ['De meerderheidscode per vertragingsreden gebruiken en doorgaan met de analyse op die codes', 'De planners die afwijken vervangen door anderen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
+          options: ['De meerderheidscode per aanvraag gebruiken en doorgaan met de analyse op die codes', 'De planners die afwijken vervangen door anderen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
           answer: 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen',
           why: 'Overeenstemming over 12 van de 20 is 60%, dus de codes betekenen voor verschillende mensen iets anders. Een meerderheidsstem verbergt dat, planners vervangen geeft mensen de schuld, en meer codes voegen meer overlap toe.',
         },
       ],
       teach: [
         'Een categorie zoals een vertragingsreden, een foutsoort of een stilstandscode is een meting door een mens. Geven twee mensen verschillende codes aan hetzelfde item, dan zeggen de data meer over de mensen dan over het proces. Controleer dit voordat je op reden analyseert.',
-        'De controle: neem 20 items. Laat twee of drie mensen ze apart indelen, en een paar dagen later nog eens. Tel de overeenstemming: 17 van de 20 gelijk is 85%. Tussen mensen heet het reproduceerbaarheid, bij zichzelf herhaalbaarheid. Veel teams willen 90% of meer voordat ze categorieën vertrouwen, en onder ongeveer 80% scherpen ze eerst de definities aan; dat zijn vuistregels. Bij weinig categorieën komt een deel van de overeenstemming door toeval, en kappa corrigeert daarvoor: dat staat in Engineering.',
+        'De overeenstemmingscontrole: neem 20 items. Laat twee of drie mensen ze apart indelen, en een paar dagen later nog eens. Tel de overeenstemming: 17 van de 20 gelijk is 85%. Tussen mensen heet het reproduceerbaarheid, bij zichzelf herhaalbaarheid. Veel teams willen 90% of meer voordat ze categorieën vertrouwen, en onder ongeveer 80% scherpen ze eerst de definities aan; dat zijn vuistregels. Bij weinig categorieën komt een deel van de overeenstemming door toeval, en kappa corrigeert daarvoor: dat staat in Engineering.',
         'Waar ze verschillen, kijk je naar de items, niet naar de mensen. Meestal overlappen twee codes, zoals “wachten op klant” en “wachten op informatie”, of betekent één woord twee dingen. Scherp de definitie aan met een voorbeeld per code en een regel voor grensgevallen, laat codes weg die niemand gebruikt en voeg “overig” toe met een notitie. Test dan opnieuw met nieuwe items.',
-        'Voor gemeten waarden, zoals een lengte, een tijd of een gewicht, is de controle een gauge R&R-studie: die scheidt de variatie van het meten van de variatie van het proces. Je vraagt ernaar en beoordeelt haar hier; de berekening staat in de module Engineering over SPC. Wat je altijd zelf kunt doen is de eenvoudige overeenstemmingscontrole op categorieën.',
+        'Voor gemeten waarden, zoals een lengte, een tijd of een gewicht, is de controle een gauge R&R-studie: die scheidt de variatie van het meten van de variatie van het proces. Jij vraagt erom en beoordeelt de uitkomst; de berekening staat in de module Engineering over SPC. De gangbare AIAG-regel: een %GRR onder 10% is goed, 10 tot 30% kan afhankelijk van het gebruik, boven 30% is niet acceptabel.',
       ],
       example: {
         kind: 'worked',
@@ -1125,7 +1125,7 @@ export default {
         },
         {
           q: 'De overeenstemming tussen twee mensen is 60%. Wat is de beste volgende stap?',
-          options: ['Kijken naar de items waar ze verschilden en de definities van de codes aanscherpen', 'De code nemen die de meer ervaren persoon koos', 'De analyse toch uitvoeren, want de pareto laat de belangrijkste redenen wel zien', 'De steekproef naar 100 items verhogen, zodat de overeenstemming stijgt'],
+          options: ['Kijken naar de items waar ze verschilden en de definities van de codes aanscherpen', 'De code nemen die de meer ervaren persoon koos', 'De analyse toch uitvoeren, want de pareto laat de belangrijkste redenen wel zien', 'De steekproef naar 100 items verhogen, zodat het percentage preciezer wordt'],
           answer: 'Kijken naar de items waar ze verschilden en de definities van de codes aanscherpen',
           why: 'De verschillen laten zien welke codes overlappen, en scherpere definities nemen de oorzaak weg. De code van de expert nemen of een grotere steekproef verandert niet wat de codes betekenen, en een pareto op onbetrouwbare codes misleidt.',
         },
@@ -1139,7 +1139,7 @@ export default {
       situation: {
         scene: 'Een teamleider zegt: “Onze vertragingscodes zijn prima, iedereen weet wat ze betekenen.” Je ziet dat “overig” 35% van alle vertragingen in de data is.',
         ask: 'Wat zeg je?',
-        model: '“Het kan zijn dat je gelijk hebt. Een derde van de vertragingen in ‘overig’ doet me het willen testen: geef me 20 vertraagde aanvragen en laat drie planners ze apart indelen. Het kost een uur, en of we zien dat ze het eens zijn, of we ontdekken welke codes overlappen voordat we er een pareto op bouwen.”',
+        model: '“Misschien heb je gelijk. Maar met een derde van de vertragingen in ‘overig’ wil ik het testen: geef me 20 vertraagde aanvragen en laat drie planners ze apart indelen. Het kost een uur, en dan zien we dat ze het eens zijn, of we ontdekken welke codes overlappen voordat we er een pareto op bouwen.”',
         rubric: [
           'Wuift de teamleider niet weg',
           'Noemt waar de data op wijzen',
@@ -1150,7 +1150,7 @@ export default {
             '“Mijn planners voelen zich getest.”',
             '“We gebruiken deze codes al jaren. Waarom nu?”',
           ],
-          model: '“Het test de codes, niet de planners: als we verschillen zijn de definities onduidelijk, en dat is meestal zo. En we gebruiken ze nu om te beslissen waar we verbeteren. Zijn de codes fout, dan verbeteren we het verkeerde. Laat me de eerste ronde zelf doen, en we gebruiken hun steekproef.”',
+          model: '“Het test de codes, niet de planners: als ze verschillen, zijn de definities onduidelijk, en dat is meestal zo. En we gebruiken ze nu om te beslissen waar we verbeteren. Zijn de codes fout, dan verbeteren we het verkeerde. Laat me de eerste ronde zelf doen, en zij kiezen de steekproef.”',
           rubric: [
             'Scheidt het testen van codes van het testen van mensen',
             'Koppelt de test aan de beslissing die hij beschermt',
@@ -1179,8 +1179,8 @@ export default {
       teach: [
         'Een nulmeting kan zeggen hoe vaak het proces aan de klanteis voldoet. Neem een eis, zoals een offerte binnen 10 werkdagen, en tel: het percentage binnen de eis en het omgekeerde, defecten per miljoen kansen (DPMO). Zijn 30 van de 40 offertes binnen, dan is dat 75%, dus 25% defecten: 250.000 per miljoen.',
         'Het sigmaniveau leest hetzelfde getal af op een schaal. Met de gebruikelijke afspraak van een verschuiving van 1,5 sigma is 66.807 DPMO 3 sigma en 6.210 4 sigma; 250.000 is ongeveer 2,2 sigma. Als zin voor de sponsor: “drie van de vier offertes zijn op tijd, wat ongeveer 2,2 sigma is”.',
-        'Cpk leest een stabiel gemeten proces af tegen zijn grenzen: een Cpk van 1,0 betekent dat de dichtstbijzijnde grens drie standaardafwijkingen van het gemiddelde ligt, 1,33 betekent vier. Gebruik het voor gemeten waarden zoals lengtes en tijden, en gebruik het percentage binnen en DPMO voor getelde. De formules staan in de modules Engineering over kwaliteit en SPC.',
-        'Eerst stabiel, dan geschikt. Geschiktheid gaat ervan uit dat het proces stabiel is. Als de run chart drift of springt, dan beschrijft het cijfer niets. De projectleider beslist welke vorm de sponsor begrijpt, en het percentage binnen is bijna altijd de beste, en of de meting goed genoeg is om ertegen te vergelijken.',
+        'Cpk leest een stabiel gemeten proces af tegen zijn grenzen: een Cpk van 1,0 betekent dat de dichtstbijzijnde grens drie standaardafwijkingen van het gemiddelde ligt, 1,33 betekent vier. Gebruik het voor gemeten waarden met een ongeveer klokvormige spreiding, zoals lengtes en gewichten, en gebruik het percentage binnen en DPMO voor getelde. De formules staan in de modules Engineering over kwaliteit en SPC.',
+        'Eerst stabiel, dan geschikt. Geschiktheid gaat ervan uit dat het proces stabiel is. Als de run chart drift of springt, dan beschrijft het cijfer niets. De projectleider beslist twee dingen: welke vorm de sponsor begrijpt, meestal het percentage binnen, en of de meting goed genoeg is om er überhaupt tegen te vergelijken.',
         'Kleine steekproeven maken het cijfer wankel. Met 40 offertes en 75% binnen kan het echte aandeel overal tussen ongeveer 62% en 88% liggen. Zeg dat in het rapport. Een doel als 95% binnen is duidelijk; een sigmaniveau met twee decimalen suggereert een precisie die de data niet hebben.',
       ],
       example: {
@@ -1200,13 +1200,13 @@ export default {
           hint: 'Bereken het aandeel late offertes en reken dat om naar een miljoen.',
         },
         {
-          q: 'Welke vorm van de nulmeting begrijpt de sponsor het makkelijkst en kan hij het best op handelen?',
+          q: 'Welke vorm van de nulmeting begrijpt de sponsor het makkelijkst, en waar kan hij het best op handelen?',
           options: ['Een Cpk van 0,4', 'Een DPMO van 250.000', 'Een sigmaniveau van 2,2 op de schaal met 1,5 verschuiving', 'Drie van de vier offertes zijn binnen 10 dagen, 75%'],
           answer: 'Drie van de vier offertes zijn binnen 10 dagen, 75%',
           why: 'Een aandeel binnen de eis is een zin waar iedereen op kan handelen. DPMO, sigma en Cpk zijn vertalingen van hetzelfde getal die eerst uitleg nodig hebben.',
         },
         {
-          q: 'De run chart van de nulmeting toont de laatste zes weken allemaal onder de mediaan van de eerste zes. Wat doe je voordat je een geschiktheid noemt?',
+          q: 'De run chart van de nulmeting heeft 12 weekpunten, en de laatste zes liggen allemaal onder de mediaan. Wat doe je voordat je een geschiktheid noemt?',
           options: ['Uitzoeken wat er na week 6 veranderde: het proces verschoof waarschijnlijk, dus er zijn twee nulmetingen', 'De 12 weken middelen tot één geschiktheidscijfer', 'De eerste zes weken gebruiken, want die kwamen eerst', 'De geschiktheid van de laatste zes weken noemen, want die zijn het beste en het meest recent, dus het eerlijkst voor de sponsor'],
           answer: 'Uitzoeken wat er na week 6 veranderde: het proces verschoof waarschijnlijk, dus er zijn twee nulmetingen',
           why: 'Zes punten op rij aan één kant van de mediaan is een verschuiving, wat twee niveaus betekent. Middelen beschrijft geen van beide, en de beste of eerste helft kiezen verbergt de knik.',
@@ -1223,7 +1223,7 @@ export default {
       situation: {
         scene: 'Een manager van de fabriek zegt dat je 75% binnen de belofte “geen geschiktheid is, geef me een Cpk”. De doorlooptijdgegevens zijn scheef, met een lange staart en alleen een bovengrens van 10 dagen.',
         ask: 'Wat zeg je?',
-        model: '“Een Cpk gaat uit van een ongeveer klokvormige spreiding, en offertetijden hebben een lange staart en één grens, dus hij zou misleiden. Wat ik je kan geven is 75% binnen 10 dagen, ongeveer 2,2 sigma op jullie schaal. Heb je een Cpk nodig voor het rapport van de fabriek, dan bespreken we welke data hij moet beschrijven.”',
+        model: '“Een Cpk gaat uit van een ongeveer klokvormige spreiding, en offertetijden hebben een lange staart, dus hij zou misleiden. Wat ik je kan geven is 75% binnen 10 dagen, ongeveer 2,2 sigma op jullie schaal. Heb je een Cpk nodig voor het rapport van de fabriek, dan bespreken we welke data hij moet beschrijven.”',
         rubric: [
           'Legt uit waarom Cpk hier slecht past',
           'Biedt de vergelijkbare cijfers die wel passen',
@@ -1256,7 +1256,7 @@ export default {
       title: 'Cijfers van anderen toetsen',
       pre: [
         {
-          q: 'Een leveranciersdashboard toont 98% leverbetrouwbaarheid. Je trace van 20 leveringen toont 15 op tijd ten opzichte van jouw gevraagde datum. Wat doe je eerst?',
+          q: 'Een leveranciersdashboard toont 98% leverbetrouwbaarheid. Je terugvolgcontrole van 20 leveringen toont 15 op tijd ten opzichte van jouw gevraagde datum. Wat doe je eerst?',
           options: ['De sponsor vertellen dat het cijfer van de leverancier onwaar is', 'Jouw 75% gebruiken, want het zijn je eigen data', 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen', 'De leverancier om een grotere steekproef leveringen vragen om het verschil tussen de twee cijfers te beslechten'],
           answer: 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen',
           why: 'Zo’n verschil komt meestal van een andere definitie, zoals de gevraagde datum tegen een herbevestigde datum. Het cijfer onwaar noemen of alleen je eigen data vertrouwen beëindigt het gesprek, en een grotere steekproef repareert geen definitie.',
@@ -1265,15 +1265,15 @@ export default {
       teach: [
         'De meeste getallen in een project komen van iemand anders: een leverancier, een systeem, een dashboard. Ze zien er officieel uit en zijn vaak voor een ander doel gemaakt. Een senior accepteert ze niet en wijst ze niet af: hij toetst ze. Typische verschillen zijn een andere definitie (op tijd tegen de bevestigde of de gevraagde datum), een andere populatie (alleen afgeronde orders) of een andere periode.',
         'Toets in drie stappen. Vraag de definitie en de bron schriftelijk. Volg een steekproef terug, zoals in de basisles over data: 20 items zijn vaak genoeg om een gat te zien. Vergelijk de definities op dezelfde items. Doe het in de geest van “help me begrijpen”, niet “je hebt ongelijk”: de eigenaar van het getal is vaak de bondgenoot die je nodig hebt.',
-        'Wanneer is een volledige meetsysteemanalyse (MSA) het waard? Weeg wat een verkeerde beslissing kost tegen de kosten van de studie. Een meetmiddelstudie kan dagen lijntijd kosten. Rust de beslissing op een klein verschil of triggert hij een grote investering, dan loont de studie; is het effect groot en makkelijk terug te draaien, dan niet. Schrijf de redenering op.',
-        'Soms is het meetsysteem de bevinding. Verschillen twee systemen 20 punten, of kan niemand definiëren wat op tijd is, dan wordt het project een datakwaliteitsproject. Dat is een tollgate-besluit voor de sponsor: Measure voortzetten met slechtere data en bredere foutmarges, of eerst de meting repareren en de tollgate verschuiven. Presenteer de opties met hun kosten; beslis niet alleen.',
+        'Wanneer is een volledige meetsysteemanalyse (MSA) het waard? Weeg wat een verkeerde beslissing kost tegen de kosten van de studie. Een meetmiddelstudie kan dagen lijntijd kosten. Rust de beslissing op een klein verschil of leidt hij tot een grote investering, dan loont de studie; is het effect groot en makkelijk terug te draaien, dan niet. Schrijf de redenering op.',
+        'Soms is het meetsysteem de bevinding. Verschillen twee systemen 20 punten, of kan niemand definiëren wat op tijd is, dan wordt het project een datakwaliteitsproject. Dat is een fasepoortbesluit voor de sponsor: Measure voortzetten met slechtere data en bredere foutmarges, of eerst de meting repareren en de fasepoort verschuiven. Presenteer de opties met hun kosten; beslis niet alleen.',
         'Houd een audit trail bij zodat de eindclaim overeind blijft: waar elk getal vandaan kwam, wie het controleerde, welke versie en wat er gecorrigeerd is. In Control zal een sceptische controller erom vragen. Een getal zonder trail is een mening.',
       ],
       example: {
         kind: 'faded',
         text: 'Een leveranciersdashboard meldt 98% leverbetrouwbaarheid van kabelhaspels. Je volgt 20 leveringen van de laatste twee maanden terug met de ontvangstbonnen: 15 kwamen op of voor de datum die jij vroeg. Je sponsor staat op het punt “98% op tijd, geen probleem” in de businesscase te schrijven. Een verkeerde beslissing hier, zoals niet van leverancier wisselen, kost ongeveer 60.000 euro per jaar aan spoedkosten. Een gezamenlijke controle van 50 leveringen kost twee dagen van een inkoper, zo’n 800 euro.',
         ask: 'Wat doe je, en is de gezamenlijke controle het waard?',
-        reveal: '15 van de 20 is 75%. Het dashboard telt waarschijnlijk tegen de datum die de leverancier na de order bevestigde, niet tegen jouw gevraagde datum: vraag om de definitie en vergelijk op dezelfde 20. Een gezamenlijke steekproef van 50 leveringen kost 800 euro tegen een beslissing van zo’n 60.000 euro per jaar, dus het loont.\n\nVertel de sponsor beide getallen, 98% en 75%, met de twee definities, en wat dat voor de businesscase betekent. Bewaar de trail: de 20 ontvangstbonnen, de export van het dashboard en de definities in de tollgate-map. Verschillen de definities blijvend, spreek dan één maat af met de leverancier, want dit is een databevinding, geen ruzie.',
+        reveal: '15 van de 20 is 75%. Het dashboard telt waarschijnlijk tegen de datum die de leverancier na de order bevestigde, niet tegen jouw gevraagde datum: vraag om de definitie en vergelijk op dezelfde 20. Een gezamenlijke steekproef van 50 leveringen kost 800 euro tegen een beslissing van zo’n 60.000 euro per jaar, dus het loont.\n\nVertel de sponsor beide getallen, 98% en 75%, met de twee definities, en wat dat voor de businesscase betekent. Bewaar de trail: de 20 ontvangstbonnen, de export van het dashboard en de definities in de map voor de fasepoort. Verschillen de definities blijvend, spreek dan één maat af met de leverancier, want dit is een databevinding, geen ruzie.',
       },
       said: 'Wat je hoort in projecten: “Het eigen dashboard van de leverancier zegt 98%. Waarom zouden we dat niet gebruiken?”',
       recall: [
@@ -1284,7 +1284,7 @@ export default {
           why: '4.000 euro tegenover een mogelijk verlies van 200.000 euro pleit voor de studie. Kalibratie zegt dat het meetmiddel goed is afgesteld, niet dat het dit onderdeel goed meet, en een studie voor de hele fabriek gaat ver voorbij de beslissing die voorligt.',
         },
         {
-          q: 'Een dashboard meldt 98% op tijd. Je trace toont 15 van de 20 leveringen op tijd tegen de gevraagde datum. Hoeveel procentpunt liggen de twee cijfers uit elkaar?',
+          q: 'Een dashboard meldt 98% op tijd. Je terugvolgcontrole toont 15 van de 20 leveringen op tijd tegen de gevraagde datum. Hoeveel procentpunt liggen de twee cijfers uit elkaar?',
           number: 23,
           tolerance: 0.1,
           unit: 'procentpunt',
@@ -1292,18 +1292,18 @@ export default {
           hint: 'Reken je eigen trace eerst om naar een percentage.',
         },
         {
-          q: 'Twee systemen verschillen 20 punten over dezelfde maat, en niemand kan hem definiëren. De tollgate van Measure is over twee weken. Wat is het beste voorstel aan de sponsor?',
+          q: 'Twee systemen verschillen 20 punten over dezelfde maat, en niemand kan hem definiëren. De fasepoort van Measure is over twee weken. Wat is het beste voorstel aan de sponsor?',
           kind: 'best',
-          options: ['Eerst de meting repareren en de tollgate verschuiven, want een nulmeting op twijfelachtige data wordt later betwist en dan valt de claim', 'Doorgaan met het systeem dat het betere resultaat geeft, zodat het project zijn data houdt', 'De systeemeigenaren een getal laten afspreken en dat voor de nulmeting gebruiken', 'Twee opties met kosten en data tonen: doorgaan met brede foutmarges, of eerst de meting repareren en de tollgate verschuiven'],
-          answer: 'Twee opties met kosten en data tonen: doorgaan met brede foutmarges, of eerst de meting repareren en de tollgate verschuiven',
-          close: 'Eerst de meting repareren en de tollgate verschuiven, want een nulmeting op twijfelachtige data wordt later betwist en dan valt de claim',
-          why: 'Een tollgate verschuiven is het besluit van de sponsor, dus je brengt de opties en hun prijs. Eerst repareren ligt dichtbij en wint als het resultaat in geld geclaimd wordt, want een betwiste nulmeting kost dan de hele claim.',
+          options: ['Eerst de meting repareren en de fasepoort verschuiven, want een nulmeting op twijfelachtige data wordt later betwist en dan valt de claim', 'Doorgaan met het systeem dat het betere resultaat geeft, zodat het project zijn planning houdt', 'De systeemeigenaren een getal laten afspreken en dat voor de nulmeting gebruiken', 'Twee opties met kosten en datums tonen: doorgaan met brede foutmarges, of eerst de meting repareren en de fasepoort verschuiven'],
+          answer: 'Twee opties met kosten en datums tonen: doorgaan met brede foutmarges, of eerst de meting repareren en de fasepoort verschuiven',
+          close: 'Eerst de meting repareren en de fasepoort verschuiven, want een nulmeting op twijfelachtige data wordt later betwist en dan valt de claim',
+          why: 'Een fasepoort verschuiven is het besluit van de sponsor, dus je brengt de opties en hun prijs. Eerst repareren ligt dichtbij en wint als het resultaat in geld geclaimd wordt, want een betwiste nulmeting kost dan de hele claim.',
         },
         {
           q: 'Je schreef op waar elk nulmetingsgetal vandaan kwam, wie het controleerde en wat je corrigeerde. Maanden later trekt de controller het resultaat in twijfel. Wat geeft de trail je?',
           options: ['Bewijs dat de claim klopt, waarmee de discussie met de controller is gesloten en niemand er meer aan kan twijfelen', 'Een manier om te laten zien hoe de getallen zijn gemaakt en gecorrigeerd, zodat de claim gecontroleerd kan worden', 'Een reden om correcties op de getallen te weigeren, ook eerlijke', 'De instemming van de controller vooraf, zodat niets betwist kan worden'],
           answer: 'Een manier om te laten zien hoe de getallen zijn gemaakt en gecorrigeerd, zodat de claim gecontroleerd kan worden',
-          why: 'Een trail maakt het werk herhaalbaar, zodat een sceptisch iemand het kan volgen. Het bewijst niet dat de nulmeting juist is, het sluit de nulmeting niet af voor eerlijke correcties en het is geen instemming.',
+          why: 'Een trail maakt het werk herhaalbaar, zodat een scepticus het kan volgen. Het bewijst niet dat de nulmeting juist is, het sluit de nulmeting niet af voor eerlijke correcties en het is geen instemming.',
         },
       ],
       situation: {

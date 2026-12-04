@@ -14,7 +14,7 @@ export default {
         },
       ],
       teach: [
-        'Measure is the second phase of DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC, Define fixes the problem, the goal and the scope. Measure then shows how the process really runs today, in a picture and in numbers. That is the current state. Without it you cannot show later that anything improved.',
+        'Measure is the second phase of DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC, Define fixes the problem, the goal and the scope, with a short plan for what Measure delivers: the process map, the data collection plan and the baseline. Measure then shows how the process really runs today, in a picture and in numbers. That is the current state. Without it you cannot show later that anything improved.',
         'Start on foot. Pick one item, such as a connection request, a work order or a part, and follow it from the first to the last step of the SIPOC from Define. Go where the work happens, talk to the people who do it and write down what you see, not what the procedure says. Procedures show the process as it should run; the walk shows how it runs.',
         'Look through the lens of waste (muda), in Lean: work that takes time or money and adds nothing the customer pays for. There are eight wastes: transport, inventory, motion, waiting, overproduction, overprocessing, defects and unused talent. The first seven are the list from Ohno at Toyota. The eighth, the ideas and skills of people that nobody asks for, was added later in the West.',
         'In an office these look like this: a file passed between five people, a pile of open requests, searching for a document, a request lying in an inbox, a report nobody reads, the same data typed into two systems, a form sent back for a missing field, a planner’s idea nobody asks for. They are easy to miss because nothing is visibly stuck: work in an office is invisible.',
@@ -102,7 +102,7 @@ export default {
       pictures: [{ id: 'pm.measure.map.times', after: 'example', alt: 'Flow of the seven steps of a connection request, each with its process time, from receive and log to confirm the date.' }],
       example: {
         kind: 'worked',
-        text: 'You map one connection request at a grid operator. Seven steps, with process time in hours: receive and log (0.25 hours), check completeness (0.5 hours), design the connection (1.5 hours), write the quote (0.5 hours), customer accepts (0.25 hours), schedule the crew (0.25 hours), confirm the date (0.25 hours). Together 3.5 hours.\n\nThe request needs 9 working days from form to confirmation. The longest waits sit before the check (2 days) and before the quote (2 days). At the check, only 7 in 10 requests arrive complete: the other 3 go back to the customer. That rework is in none of the 3.5 hours.',
+        text: 'You map one connection request at a grid operator. Seven steps, with process time in hours: receive and log (0.25 hours), check completeness (0.5 hours), design the connection (1.5 hours), write the quote (0.5 hours), customer accepts (0.25 hours), schedule the crew (0.25 hours), confirm the date (0.25 hours). Together 3.5 hours.\n\nThe request needs 9 working days from form to confirmation. The longest wait, 3.6 days, sits in the hand-off to design; another 2 days pass before the check. At the check, only 7 in 10 requests arrive complete: the other 3 go back to the customer. That rework is in none of the 3.5 hours.',
       },
       said: 'What you hear on projects: “Every step is quick. It is just that the whole thing takes forever.”',
       recall: [
@@ -171,9 +171,9 @@ export default {
       pre: [
         {
           q: 'Your charter covers all connection requests, but one request family has most of the customer complaints and the rest do not. Before you draw anything, what do you decide first?',
-          options: ['Which request family you map, so that the map stays one process', 'Which department has the most steps, so you map the biggest part first', 'Which step to improve first, so the walk can start with it', 'Which complaints to answer first, so that customers see a quick reaction'],
+          options: ['Which request family you map, so that the map stays one process', 'Which department has the most steps, so you map the biggest part first', 'Which step to improve first, so the walk can start with it', 'Which complaints to answer first, so that customers see a quick response'],
           answer: 'Which request family you map, so that the map stays one process',
-          why: 'One map shows one flow, so you choose a family that follows the same steps. Improving a step comes after Analyse, and symbols or department size do not decide what you map.',
+          why: 'One map shows one flow, so you choose a family that follows the same steps. Improving a step comes after Analyse, department size does not decide what you map, and answering complaints is not mapping.',
         },
       ],
       teach: [
@@ -181,13 +181,13 @@ export default {
         'Choose one request family, not the process in general. A family is a group of items that follow the same steps, such as small-business connections or heat-pump connections. Take the family with the most volume or the most pain. A map of everything becomes a drawing of exceptions. Volume times lead time shows where customers wait most.',
         'Choose the width. Door to door follows the work inside your own unit. End to end follows it from the customer’s request until the customer has the result, across departments and sometimes companies. End to end shows where the time goes, but you own less of it. Too wide and nobody owns the map; too narrow and the biggest wait may lie outside it.',
         'Choose the data. Time on real items is slow and accurate. System data from an ERP or a ticket tool is fast and covers thousands of items, but it records when someone booked, not when the work was done. Use system data for lead time and a few timed items to check it. Martin and Osterling’s office metrics are lead time, process time and rolled %C&A, the product of the %C&A of all steps.',
-        'Exceptions. Low volume with high mix, such as 90 housing-estate projects a year that all differ, does not make one flow: map the common core and list the variants. Work that crosses companies, such as a permit from a municipality, needs their consent to be mapped. Map your side, draw their step as one box with the wait you can see, and say it is not yours.',
+        'Exceptions. Low volume with high mix, such as 90 housing-estate projects a year that all differ, does not make one flow: map the common core and list the variants. Work that crosses companies, such as a permit from a municipality, needs their cooperation to be mapped inside. Map your side, draw their step as one box with the wait you can see, and say it is not yours.',
       ],
       example: {
         kind: 'faded',
-        text: 'A grid operator has three request families. A: small business, 1,200 requests a year, lead time 9 working days. B: new housing estates, 90 a year, lead time 120 days, every project different. C: heat pumps and solar feed-in, 700 a year, lead time 25 days and 40% of all complaints. Your sponsor wants the whole process mapped in two weeks.',
+        text: 'A grid operator has three request families. A: small business, 1,200 requests a year, lead time 9 working days. B: new housing estates, 90 a year, lead time 120 days, every project different. C: heat pumps and solar feed-in, 1,500 a year, lead time 20 days and 40% of all complaints. Your sponsor wants the whole process mapped in two weeks.',
         ask: 'Which family do you map, how wide, and with which data?',
-        reveal: 'Customer waiting is volume times lead time: A is 1,200 × 9 = 10,800 request-days, B is 90 × 120 = 10,800, C is 700 × 25 = 17,500. C has the most waiting and the most complaints, so you map C. B is as large in request-days, but 90 different projects are no single flow, so you list B as a later question.\n\nGo end to end for C, from the customer’s form to the connection date, because the permit of the municipality is part of the wait. Take the lead time of the last 700 requests from the system and time ten items by hand to check it.',
+        reveal: 'Customer waiting is volume times lead time: A is 1,200 × 9 = 10,800 request-days, B is 90 × 120 = 10,800, C is 1,500 × 20 = 30,000. C has the most waiting and the most complaints, so you map C. B is as large in request-days, but 90 different projects are no single flow, so you list B as a later question.\n\nGo end to end for C, from the customer’s form to the connection date, because the permit of the municipality is part of the wait. Take the lead time of the last 1,500 requests from the system and time ten items by hand to check it.',
       },
       said: 'What you hear on projects: “Just map everything, then we can see what matters.”',
       recall: [
@@ -200,7 +200,7 @@ export default {
           why: 'Two analysts and three weeks give one map with times that you can stand behind. The SIPOC for all four is close, because it is quick; it wins when the sponsor first needs to see how the families differ, but it has no times, so it is no baseline.',
         },
         {
-          q: 'System stamps show a lead time of 9 days for family C, but the desk says “it takes weeks”. Systems record when people book. What settles it best?',
+          q: 'System stamps show a lead time of 9 days for family A, but the desk says “it takes weeks”. Systems record when people book. What settles it best?',
           options: ['Use the system data, because thousands of items beat a few', 'Use the desk’s estimate, because people know the work', 'Let both sides agree on one lead time in the next meeting', 'Time ten recent items by hand and compare them with their stamps'],
           answer: 'Time ten recent items by hand and compare them with their stamps',
           why: 'Ten timed items show whether the bookings follow the real work. A big sample of a doubtful stamp is still doubtful, and an agreed number settles opinions, not facts.',
@@ -214,10 +214,10 @@ export default {
           hint: 'Multiply the three shares as fractions.',
         },
         {
-          q: 'The permit step of the municipality takes 10 of the 25 days of family C. The municipality has not agreed to be mapped. How do you show the step on an end-to-end map?',
+          q: 'The permit step of the municipality takes 10 of the 20 days of family C. The municipality has not agreed to be mapped. How do you show the step on an end-to-end map?',
           options: ['Leave the permit off the map, because you cannot change what you do not own', 'Map their steps from what the staff tell you, to make the map complete', 'Draw it as one box with its wait, marked as outside the company', 'Draw your own steps and put the permit wait in a footnote'],
           answer: 'Draw it as one box with its wait, marked as outside the company',
-          why: 'The sponsor must see that 10 of 25 days sit there, so it belongs on the map as a box. Mapping their steps without consent invents detail, and a footnote hides the largest wait.',
+          why: 'The sponsor must see that 10 of 20 days sit there, so it belongs on the map as a box. Mapping their steps without consent invents detail, and a footnote hides the largest wait.',
         },
       ],
       situation: {
@@ -307,7 +307,7 @@ export default {
       situation: {
         scene: 'Thursday’s steering group is two days away. The sponsor says: “Send me the map today, and I will present it myself. It is cleaner that way.” The design manager has not seen it yet.',
         ask: 'What do you say?',
-        model: '“I would rather the design manager sees it first, one-to-one tomorrow, with the numbers behind it. Then he can correct what he can show, and nobody is surprised in the room. After that I will send you the final version tonight, with a one-page sheet saying what the map leaves out. Is that fine?”',
+        model: '“I would rather the design manager sees it first, one-to-one tomorrow, with the numbers behind it. Then he can correct what he can show, and nobody is surprised in the room. After that I will send you the final version tomorrow evening, with a one-page sheet saying what the map leaves out. Is that fine?”',
         rubric: [
           'Takes the sponsor’s wish seriously',
           'Proposes the owner sees it first, with the numbers',
@@ -318,7 +318,7 @@ export default {
             '“If I wait for his comments, the map gets watered down.”',
             '“He will only fight about the numbers. Let him do that in the meeting.”',
           ],
-          model: '“Corrections are only accepted if he can show the data, and I decide which ones are valid. A fight in the room costs more than one in the corridor, and a number he has checked is harder to dispute later. I will tell you tonight what has changed and why.”',
+          model: '“Corrections are only accepted if he can show the data, and I decide which ones are valid. A fight in the room costs more than one in the corridor, and a number he has checked is harder to dispute later. I will tell you tomorrow evening what has changed and why.”',
           rubric: [
             'Sets a rule for accepting corrections',
             'Compares a fight in the room with a conversation before',
@@ -346,7 +346,7 @@ export default {
       ],
       teach: [
         'In DMAIC, Define gave you a goal: from today’s value to a target value for one measure, the project metric. In Six Sigma that measure is often called Y. Measure finds out what today’s value really is: the baseline, the current value of the project metric, measured before you change anything. Without it the improvement has no starting line.',
-        'A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week. It is a few numbers with their conditions: “median 8 working days, range 3 to 21, over four weeks and 40 quotes”. That period is the measuring period.',
+        'A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week. It is a few numbers with their conditions, such as “median 8 working days, range 3 to 21, over four weeks and 40 quotes”; the median is the middle value when you sort them. That period is the measuring period.',
         'Make it exact with an operational definition: what counts, how it is measured, when and from which source. “Lead time of a quote” can start at the customer’s first mail or at the moment the request is complete, and end when the quote is sent or when the customer has it. Write one sentence that two people can follow and get the same number.',
         'Measure before you change anything and keep measuring the same way. A baseline taken after the first changes describes a different process. If a definition changes during the project, for example with a new system, measure old and new side by side for a few weeks, so that you can link the two lines. In Control you prove the result against this number.',
       ],
@@ -428,7 +428,7 @@ export default {
       teach: [
         'A data collection plan is a table you fill in before you collect anything. One row per measure. The columns answer: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract from a system. Keep it to one page that the sponsor and the collectors can read.',
         'Record the splits now. Besides the project metric, collect the factors Analyse will want to cut it by: request type, region, shift, product, team. If you do not record them, you cannot get them back afterwards, and the baseline must be redone. Choose the factors from your walk, from the theories of the people who do the work and from what you already see in the data.',
-        'How many? Count what you can handle. With 20 working days and about 10 requests a day you get 200 records. That is plenty to see the normal swing and to split by two or three factors, but not by ten. Write in the plan what you do if the numbers stay small: collect longer, not lower the demand.',
+        'How many? Count what you can handle. With 20 working days and about 10 requests a day you get 200 records. That is plenty to see the normal swing and to split by two or three factors, but not by ten. Write in the plan what you do if the numbers stay small: collect for longer rather than settle for fewer records.',
         'Test the plan. Run it for a day or two with the person who will collect. Does the definition work on real items? Does the check sheet fit on one page? Does the source hold the time stamps you counted on? Pilot first and then start the four weeks. An unreadable plan gives unusable data, and four weeks cannot be redone.',
       ],
       pictures: [{ id: 'pm.measure.plan.table', after: 'example', alt: 'Table of a data collection plan with three rows: lead time, request type and region, each with its source and who records it.' }],
@@ -460,7 +460,7 @@ export default {
         },
         {
           q: 'After two weeks you have only 60 records instead of 100, because the team has been busy with another deadline. What do you do?',
-          options: ['Lower the demand to 60 records and start the analysis', 'Collect longer until you reach the planned number of records', 'Fill the missing records with the averages of the other weeks', 'Ask the planners to make the missing records from memory'],
+          options: ['Lower the target to 60 records and start the analysis', 'Collect longer until you reach the planned number of records', 'Fill the missing records with the averages of the other weeks', 'Ask the planners to make the missing records from memory'],
           answer: 'Collect longer until you reach the planned number of records',
           why: 'The number of records follows from what you need to see, so you extend the period. Averages and memory invent data, and 60 records may be too few to split by factor.',
         },
@@ -524,10 +524,10 @@ export default {
         {
           q: 'The ERP holds 18 months of quote data, but “quote sent” is booked when the quote is archived, often two days late. Collecting by hand costs three weeks of a planner’s time. What is the best approach?',
           kind: 'best',
-          options: ['Collect fresh data by hand for four weeks, because then the definition is yours', 'Use the ERP data as it is, and mention the booking delay in the baseline report for the sponsor', 'Check ten items by hand, find the typical booking delay and use the system data with it noted', 'Use just the first six months, because the booking habit was newer then'],
+          options: ['Collect fresh data by hand for four weeks, because then the definition is yours', 'Use the ERP data as it is, and mention the booking delay in the baseline report for the sponsor', 'Check ten items by hand, find the typical booking delay and use the system data with it noted', 'Use the ERP data and subtract two days from the system dates'],
           answer: 'Check ten items by hand, find the typical booking delay and use the system data with it noted',
           close: 'Collect fresh data by hand for four weeks, because then the definition is yours',
-          why: 'Ten checked items cost little and show whether the delay is stable, which keeps 18 months of data usable. Fresh collection is close and wins when the ten items show a delay that varies from zero to a week.',
+          why: 'Ten checked items cost little and show whether the delay is stable, which keeps 18 months of data usable. Fresh collection is close and wins when the ten items show a delay that varies from zero to a week. Subtracting two days assumes a delay nobody has checked.',
         },
         {
           q: 'A line has a defect rate of about 2%, 1 item in 50. You want at least 20 defects in the baseline. How many items must you inspect?',
@@ -538,7 +538,7 @@ export default {
           hint: 'Divide the number of defects you want by the defect rate.',
         },
         {
-          q: 'Your run chart of 12 weekly points shows an even level, except week 7: a storm stopped all field work for four days and lead time was three times higher. How do you treat week 7?',
+          q: 'Your run chart of 20 weekly points shows an even level, except week 7: a storm stopped all field work for four days and lead time was three times higher. How do you treat week 7?',
           options: ['Mark it as a one-off with its reason, and show the baseline with and without it', 'Remove it quietly, because it is not representative', 'Keep it as it is, because the data are the data', 'Replace it with the average of weeks 6 and 8 to keep the line smooth and the chart readable'],
           answer: 'Mark it as a one-off with its reason, and show the baseline with and without it',
           why: 'Both versions together let the sponsor see what the storm did and judge the baseline for themselves. Removing it quietly or smoothing it hides a fact, and keeping it unmarked misleads about normal weeks.',
@@ -602,7 +602,7 @@ export default {
         kind: 'faded',
         text: 'A planning team of 8 closes about 40 requests a week, the system average of the last 12 weeks. You plan two weeks of observation with a stopwatch beside each planner. In those two weeks the team closes 46 and 48 requests. The sponsor wants to use these two weeks as the baseline, “because the data are so good”. The works council has not been told about the stopwatch.',
         ask: 'What is wrong with this plan, and what do you do?',
-        reveal: 'The observed weeks are 17.5% above the system average: (47 − 40) ÷ 40 = 0.175. People worked differently because they were watched, so this baseline is too high, and the real gain at the end would look 17.5% smaller or be disputed. Use the 12 weeks of system data as the baseline and the observation only to understand the work.\n\nBefore anything with a stopwatch or data per person, ask the sponsor and HR whether the works council must consent. Observe per team, tell the team what the data are for and delete the notes at closure. Put the baseline on one page and have sponsor and process owner sign it.',
+        reveal: 'The observed weeks are 17.5% above the system average: (47 − 40) ÷ 40 = 0.175. People worked differently because they were watched, so this baseline is too high, and the real gain at the end would look 7 requests a week smaller, or be disputed. Use the 12 weeks of system data as the baseline and the observation only to understand the work.\n\nBefore anything with a stopwatch or data per person, ask the sponsor and HR whether the works council must consent. Observe per team, tell the team what the data are for and delete the notes at closure. Put the baseline on one page and have sponsor and process owner sign it.',
       },
       said: 'What you hear on projects: “Just put the names next to the numbers, then we can see who is slow.”',
       recall: [
@@ -626,7 +626,7 @@ export default {
           options: ['Measure four more weeks, until the process owner accepts the period', 'Agree what makes the month unusual, mark it, and sign the baseline with and without it', 'Sign it without the process owner and note his objection in the report to the steering group', 'Drop the signature, because the data are what they are'],
           answer: 'Agree what makes the month unusual, mark it, and sign the baseline with and without it',
           close: 'Measure four more weeks, until the process owner accepts the period',
-          why: 'Marking the month keeps time and keeps both numbers visible, so the objection is settled with a fact. Measuring longer is close and wins when the unusual month cannot be shown in the data and four weeks cost little.',
+          why: 'Marking the month saves time and keeps both numbers visible, so the objection is settled with a fact. Measuring longer is close and wins when the unusual month cannot be shown in the data and four weeks cost little.',
         },
         {
           q: 'How do you best limit the observer effect in your baseline?',
@@ -638,7 +638,7 @@ export default {
       situation: {
         scene: 'The team lead of the planners wants you to log each planner’s time per request, “so we finally know who is slow”. The works council is not involved, and the baseline starts on Monday.',
         ask: 'What do you say?',
-        model: '“I understand you want to see where it goes wrong. For the baseline, team counts give us the answer without names, and per-person logging can need the works council’s consent. Let me ask HR today. If we start per team on Monday, we lose nothing, and we avoid a conflict that would stop the whole project.”',
+        model: '“I understand you want to see where it goes wrong. For the baseline, team counts give us the answer without names, and per-person logging may need the works council’s consent. Let me ask HR today. If we start per team on Monday, we lose nothing, and we avoid a conflict that would stop the whole project.”',
         rubric: [
           'Acknowledges the wish to find the cause',
           'Names the works council and the team-level alternative',
@@ -715,7 +715,7 @@ export default {
           q: 'A request is worked on for 8 hours but needs 20 working days from start to end. A manager says: “Hire two faster planners.” Why will that barely shorten the lead time?',
           options: ['Most of the 20 days is waiting, and faster work only shrinks the 8 hours', 'Faster planners make more mistakes, so the first pass yield falls and rework grows', 'The lead time is set by the customer’s wishes, not by the team', 'Work in progress will rise when the planners work faster'],
           answer: 'Most of the 20 days is waiting, and faster work only shrinks the 8 hours',
-          why: 'Of 160 hours only 8 are work, so a 25% faster planner saves 2 hours. The wait between the steps is where the days sit.',
+          why: 'Of 160 hours only 8 are work, so a planner who needs 25% less time saves 2 hours. The wait between the steps is where the days sit.',
         },
       ],
       situation: {
@@ -766,12 +766,12 @@ export default {
         'Little’s law, after John Little (1961): on average, lead time = work in progress ÷ throughput. With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks. It holds for any stable process: a shop, a queue, an office, a Kanban board. It says that to shorten the lead time at the same throughput you must reduce the work in progress.',
         'The conditions: the process is stable, you use averages over the same period, and WIP and throughput count the same items. It is a relation between averages, not a promise for one request: one may take 2 weeks and another 8. If you know two of the three numbers, you can compute the third and use it as a check on your data.',
         'Process cycle efficiency (PCE) is process time ÷ lead time. A request with 8 hours of work in 160 hours of lead time has a PCE of 5%. Texts on Lean often call 25% or more good for a process, and offices are usually far below that; treat it as a feeling, not a target. For a sponsor: “work happens in only 5% of the time”.',
-        'Rolled throughput yield (RTY) is the share of items that goes through all steps right the first time: multiply the first pass yields. Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere. It is the same idea as the rolled %C&A of the map.',
-        'What each tells the sponsor. Little’s law: lead time follows from the pile, so cut the pile. PCE: how much of the time is work. RTY: how much work is done twice. Choose one or two for the baseline, not all three, and measure them with the same definition afterwards.',
+        'Rolled throughput yield (RTY) is the share of items that goes through all steps right the first time: multiply the first pass yields. Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere. It is the same idea as multiplying the %C&A of the steps on the map.',
+        'What each tells the sponsor. Little’s law: lead time follows from the pile, so cut the pile, counted from where the customer starts waiting, or you only move the wait to the door. PCE: how much of the time is work. RTY: how much work is done twice. Choose one or two for the baseline, not all three, and measure them with the same definition afterwards.',
       ],
       example: {
         kind: 'worked',
-        text: 'One request type at the grid operator: 60 open requests and 20 finished a week. By Little’s law the lead time is 60 ÷ 20 = 3 weeks, or 15 working days of 8 hours, 120 hours. The work on one request adds up to 6 hours, so the PCE is 6 ÷ 120 = 5%.\n\nThree steps pass 95%, 90% and 98% of their items first time. The RTY is 0.95 × 0.90 × 0.98 = 83.8%. Of every 100 requests, about 84 go through right the first time and 16 come back. Three sentences for the sponsor: 3 weeks, 5% work, 16% rework.',
+        text: 'One request type at the grid operator: 60 open requests and 20 finished a week. By Little’s law the lead time is 60 ÷ 20 = 3 weeks, or 15 working days of 8 hours, 120 hours. The work on one request adds up to 6 hours, so the PCE is 6 ÷ 120 = 5%.\n\nThree steps pass 95%, 90% and 98% of their items first time. The RTY is 0.95 × 0.90 × 0.98 = 83.8%. Of every 100 requests, about 84 go through right the first time and 16 need rework somewhere. Three sentences for the sponsor: 3 weeks, 5% work, 16% rework.',
       },
       said: 'What you hear on projects: “We are busy all day, so how can the pile be the problem?”',
       recall: [
@@ -807,20 +807,20 @@ export default {
       situation: {
         scene: 'The sponsor wants the lead time of the heat-pump family cut from 4 to 2 weeks this quarter and asks for two extra planners. The team has 120 open requests and finishes 30 a week.',
         ask: 'What do you say?',
-        model: '“By Little’s law 120 ÷ 30 is 4 weeks. For 2 weeks at 30 a week the pile must be 60 requests. Extra planners raise throughput, which helps, but the quickest lever is to stop starting new requests until the pile is down to 60. Let me test that on one request type for a month, and we look at what it does.”',
+        model: '“By Little’s law 120 ÷ 30 is 4 weeks. For 2 weeks at 30 a week the pile must fall to 60 requests. The pile only shrinks while we finish more than comes in, so the extra planners could be temporary: burn the pile down to 60 once, then cap what we start so it stays there. Let me first check last quarter’s inflow and outflow, and we decide on staff with those numbers.”',
         rubric: [
           'Uses Little’s law with the numbers given',
-          'Names the pile as the quickest lever',
-          'Proposes a small test before a decision on staff',
+          'Explains that only finishing more than comes in shrinks the pile',
+          'Checks the inflow before a decision on staff',
         ],
         pushback: {
           lines: [
-            '“If we stop starting requests, the customers who wait outside will complain.”',
+            '“If we cap what we start, the customers who wait outside will complain.”',
             '“A law from 1961? We are an office, not a factory.”',
           ],
-          model: '“Requests wait now anyway, just in our pile instead of at the door, and we can tell them honestly when theirs starts. Little’s law is arithmetic about any queue, offices included: lead time is the pile divided by what we finish. We can check it on last quarter’s numbers right now.”',
+          model: '“A cap alone would only move their wait to the door, which is why we first burn the pile down; after that the cap keeps it from growing back. Little’s law is arithmetic about any queue, offices included: lead time is the pile divided by what we finish. We can check it on last quarter’s numbers right now.”',
           rubric: [
-            'Argues that waiting already happens',
+            'Admits that a cap alone moves the wait',
             'Explains that the law holds for any stable queue',
             'Offers to check on real numbers',
           ],
@@ -839,7 +839,7 @@ export default {
       title: 'The main measure and its balancing measures',
       pre: [
         {
-          q: 'The project goal is a shorter quote lead time. The team adds a quick check that is skipped when a request is urgent, and the lead time improves. What do you want next to the primary metric?',
+          q: 'The project goal is a shorter quote lead time. The team replaces the full completeness check with a quick one, and the lead time improves. What do you want next to the primary metric?',
           options: ['A second primary metric, such as the number of requests received', 'A balancing measure, such as the share of quotes revised after sending', 'A bigger sample, because the lead time improved too easily', 'A target per step, so that the steps improve'],
           answer: 'A balancing measure, such as the share of quotes revised after sending',
           why: 'A balancing measure watches what could get worse because of the change. A second primary metric dilutes the goal, a bigger sample does not show quality, and targets on every step push each step to optimise on its own.',
@@ -848,7 +848,7 @@ export default {
       teach: [
         'One primary metric. It comes from what the customer asks, the critical to quality (CTQ) requirement from Define, and it is the one number the project is judged on: for example the share of quotes sent within 10 working days. Resist five main metrics; a project that improves everything proves nothing.',
         'Add balancing measures. Langley and colleagues and Provost and Murray separate three kinds: the outcome measure is what the customer feels, such as the share of quotes sent within 10 working days. A process measure shows whether the steps run as planned, for example % complete and accurate at the check. A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending. Choose one or two and give them a baseline in the same plan.',
-        'Average or percentile? A customer feels the slow tail: a customer who waits 23 days is not helped by an average of 9. Report the 85th percentile next to the average, the value that 85% of the items stay below. With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17).',
+        'Average or percentile? A customer feels the slow tail: a customer who waits 23 days is not helped by an average of 9. Report the 85th percentile next to the average, the value that 85% of the items do not exceed. With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method).',
         'Exceptions. If the client already reports a metric in another way, such as an average per month, do not replace it silently. Show both for the baseline period and agree before the tollgate which one the project is judged on. Changing the metric at the end is the fastest way to lose a result.',
       ],
       pictures: [{ id: 'pm.measure.metrics.set', after: 1, alt: 'Table of three kinds of measure with an example each: outcome, process and balancing, for the quote project.' }],
@@ -878,7 +878,7 @@ export default {
           q: 'Which of these is a balancing measure for a project that shortens the quote lead time?',
           options: ['The share of quotes sent within 10 working days', 'The share of quotes revised after they were sent', 'The % complete and accurate at the completeness check', 'The number of quotes sent per week'],
           answer: 'The share of quotes revised after they were sent',
-          why: 'A balancing measure watches what could get worse because of the change: quality bought with speed. The share within 10 days is the primary outcome measure, the %C&A is a process measure and the requests received are volume.',
+          why: 'A balancing measure watches what could get worse because of the change: quality bought with speed. The share within 10 days is the primary outcome measure, the %C&A is a process measure and quotes sent per week is volume.',
         },
         {
           q: 'The client already reports “average quote time per month” to its regulator. Your primary metric is the share within 10 days. What is the best way to handle that?',
@@ -903,7 +903,7 @@ export default {
             '“A 75% will look worse than a nine-day average. The board likes the average.”',
             '“Every extra measure is more work for the planners.”',
           ],
-          model: '“It looks worse today and it will look better at the end, because 75% can rise to 95%, and the board sees real progress. For the board the average stays on the page. For the planners: both new measures come from data we already collect, so there is no extra work for them.”',
+          model: '“It looks worse today and it will look better at the end, because 75% can rise to 95%, and the board sees real progress. For the board the average stays on the page. For the planners: the share within 10 days comes from the lead times we already collect, and revisions are already logged in the quote tool, so there is no extra work for them.”',
           rubric: [
             'Presents the lower number as the better starting line',
             'Keeps the average for the board',
@@ -916,7 +916,7 @@ export default {
         { term: 'Primary metric', def: 'The one measure the project is judged on, tied to the customer requirement.' },
         { term: 'Critical to quality (CTQ)', def: 'A requirement of the customer that can be measured, from which the primary metric follows.' },
         { term: 'Balancing measure', def: 'A measure of what could get worse because of the change, watched next to the primary metric.' },
-        { term: 'Percentile', def: 'The value that a given share of the items stays below, such as the 85th percentile of lead time.' },
+        { term: 'Percentile', def: 'The value that a given share of the items does not exceed, such as the 85th percentile of lead time.' },
       ],
     },
     {
@@ -934,7 +934,7 @@ export default {
       teach: [
         'A flow gain is not money by itself. A senior agrees at the start, with the controller, how it will become money and which numbers count. Otherwise the final claim is a discussion about definitions. The usual routes: working capital freed from stock, capacity for extra output, less overtime or temporary staff, and a customer promise you can keep.',
         'Work in progress ties up cash. At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once. It is a one-off release plus the yearly cost of capital on it; it is not a yearly saving. Count the two separately, as the Close module does for claims.',
-        'Capacity and overtime: a shorter lead time at the same demand means fewer touches, less rework and less chasing. Those hours are money only if overtime or hiring changes, or if extra output can be sold. Agree up front which of these effects the client will accept as a saving, and who signs the value of an hour.',
+        'Capacity and overtime: a shorter lead time at the same demand often means less chasing, fewer status questions and less rework. Those hours are money only if overtime or hiring changes, or if extra output can be sold. Agree up front which of these effects the client will accept as a saving, and who signs the value of an hour.',
         'The customer promise: a lead time you can keep, shown by the 85th percentile, is worth more than a faster average. Agree what the promise is, for example 95% within 10 days, and what a miss costs. Check also that your measure does not clash with a department’s own KPI: a planning team judged on utilisation will resist a plan that lowers the pile by leaving people idle. The Stuck module has a lesson on turf.',
         'Questions for finance and sponsor: “Which of these effects will you accept as a saving?”, “At what rate do you value tied-up capital?”, “Who signs the value of the stock?” and “Which department’s KPI could this number hurt?” Write the answers on the tollgate page next to the baseline, signed by the controller.',
       ],
@@ -972,7 +972,7 @@ export default {
           q: 'The customer promise is “95% within 10 days”. Your baseline shows an average of 9 days and an 85th percentile of 14 days. What does that tell you?',
           options: ['The promise is missed: 85% need up to 14 days, so no more than 85% is within 10', 'The promise is met, because the average of 9 days is below the limit of 10', 'A small gap remains, because 85% is close to the promised 95%', 'Nothing can be said without the 95th percentile of the lead times'],
           answer: 'The promise is missed: 85% need up to 14 days, so no more than 85% is within 10',
-          why: 'If 85% of the items are done within 14 days, fewer than 85% are done within 10. The average hides this, and the 85% is a percentage of items within 14 days, not within the promise.',
+          why: 'If 85% of the items are done within 14 days, at most 85% are done within 10. The average hides this, and the 85% is a percentage of items within 14 days, not within the promise.',
         },
       ],
       situation: {
@@ -1044,9 +1044,9 @@ export default {
         },
         {
           q: 'A delay-reason dropdown lists “Waiting for customer” first. Of 100 delayed requests, 70 carry that code, but of ten you checked by hand the customer caused the delay in three. What does this suggest?',
-          options: ['The customers are slow, and your ten items are unlucky', 'The 70% is right, because ten items are too few to doubt a figure from a whole system', 'The code is picked because it is first in the list, so the 70% cannot be trusted', 'The dropdown must be translated into another language'],
+          options: ['The customers are slow, and your ten items are unlucky', 'The 70% is right, because ten items are too few to doubt a figure from a whole system', 'The code is picked because it is first in the list, so the 70% cannot be trusted', 'The share is about right, but the code needs splitting into sub-reasons'],
           answer: 'The code is picked because it is first in the list, so the 70% cannot be trusted',
-          why: 'Three of ten is far from 70%, and a first-in-list code is a known habit. Ten items cannot prove a percentage exactly, but they are enough to doubt it.',
+          why: 'Three of ten is far from 70%, and a first-in-list code is a known habit. Ten items cannot prove a percentage exactly, but they are enough to doubt it. Splitting the code does not touch the habit of picking the top entry.',
         },
         {
           q: 'Which pattern in the data is the strongest hint that a status is booked in a batch?',
@@ -1097,9 +1097,9 @@ export default {
       ],
       teach: [
         'A category such as a delay reason, a defect type or a downtime code is a measurement made by a person. If two people give different codes to the same item, the data say more about the people than about the process. Check this before you analyse by reason.',
-        'The check: take 20 items. Let two or three people classify them without talking, and again a few days later. Count the agreement: 17 of 20 the same is 85%. Between people it is reproducibility, with themselves it is repeatability. Many teams want 90% or more before they trust categories, and below about 80% they fix the definitions first; those are rules of thumb. With few categories some agreement happens by chance, and kappa corrects for that: it is taught in Engineering.',
+        'The agreement check: take 20 items. Let two or three people classify them without talking, and again a few days later. Count the agreement: 17 of 20 the same is 85%. Between people it is reproducibility, with themselves it is repeatability. Many teams want 90% or more before they trust categories, and below about 80% they fix the definitions first; those are rules of thumb. With few categories some agreement happens by chance, and kappa corrects for that: it is taught in Engineering.',
         'Where they differ, look at the items, not the people. Usually two codes overlap, such as “waiting for customer” and “waiting for information”, or one word means two things. Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note. Then test again with new items.',
-        'For measured values, such as a length, a time or a weight, the check is a gauge R&R study: it separates the variation of the measuring from the variation of the process. You ask for it and judge it here; the calculation is in the Engineering module on SPC. What you can always do yourself is the simple agreement check on categories.',
+        'For measured values, such as a length, a time or a weight, the check is a gauge R&R study: it separates the variation of the measuring from the variation of the process. You ask for it and judge the result; the calculation is in the Engineering module on SPC. The usual AIAG rule: a %GRR under 10% is good, 10 to 30% may do depending on the use, over 30% is not acceptable.',
       ],
       example: {
         kind: 'worked',
@@ -1125,7 +1125,7 @@ export default {
         },
         {
           q: 'The agreement between two people is 60%. What is the best next step?',
-          options: ['Look at the items where they differed and sharpen the definitions of the codes', 'Take the code that the more experienced person chose', 'Run the analysis anyway, since the codes will show the main reasons for the delays', 'Raise the sample to 100 items, so that the agreement rises'],
+          options: ['Look at the items where they differed and sharpen the definitions of the codes', 'Take the code that the more experienced person chose', 'Run the analysis anyway, since the codes will show the main reasons for the delays', 'Raise the sample to 100 items, so that the percentage is more precise'],
           answer: 'Look at the items where they differed and sharpen the definitions of the codes',
           why: 'The differences show which codes overlap, and sharper definitions remove the cause. Taking the expert’s code or a bigger sample does not change what the codes mean, and a pareto on unreliable codes misleads.',
         },
@@ -1139,7 +1139,7 @@ export default {
       situation: {
         scene: 'A team lead says: “Our delay codes are fine, everyone knows what they mean.” You see that “other” is 35% of all delays in the data.',
         ask: 'What do you say?',
-        model: '“It could be that you are right. A third of the delays in ‘other’ makes me want to test it: give me 20 delayed requests and let three planners code them separately. It takes an hour, and either we see that they agree, or we find out which codes overlap before we build a pareto on them.”',
+        model: '“You may well be right. A third of the delays in ‘other’ makes me want to test it: give me 20 delayed requests and let three planners code them separately. It takes an hour, and either we see that they agree, or we find out which codes overlap before we build a pareto on them.”',
         rubric: [
           'Does not dismiss the team lead',
           'Names what the data hint at',
@@ -1150,7 +1150,7 @@ export default {
             '“My planners will feel tested.”',
             '“We have used these codes for years. Why now?”',
           ],
-          model: '“It tests the codes, not the planners: if we disagree, the definitions are unclear, which is usually the case. And we use them now to decide where to improve. If the codes are wrong, we would improve the wrong thing. Let me do the first round myself, and we use their sample.”',
+          model: '“It tests the codes, not the planners: if they disagree, the definitions are unclear, which is usually the case. And we use them now to decide where to improve. If the codes are wrong, we would improve the wrong thing. Let me do the first round myself, and they pick the sample.”',
           rubric: [
             'Separates testing codes from testing people',
             'Links the test to the decision it protects',
@@ -1179,8 +1179,8 @@ export default {
       teach: [
         'A baseline can say how often the process meets the customer requirement. Take a requirement, such as a quote within 10 working days, and count: the percentage within it and the opposite, defects per million opportunities (DPMO). If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million.',
         'The sigma level reads the same figure on a scale. With the usual convention of a 1.5 sigma shift, 66,807 DPMO is 3 sigma and 6,210 is 4 sigma; 250,000 is about 2.2 sigma. As a sentence for the sponsor: “three of four quotes are on time, which is about 2.2 sigma”.',
-        'Cpk reads a stable measured process against its limits: a Cpk of 1.0 means the nearer limit sits three standard deviations from the mean, 1.33 means four. Use it for measured values such as lengths and times, and use the percentage within and DPMO for counted ones. The formulas are in the Engineering modules on quality and SPC.',
-        'Stable before capable. Every capability number assumes the process is stable. If the run chart drifts or jumps, the figure describes nothing. The project lead decides which form the sponsor understands, and the percentage within is almost always the best, and whether the measurement is good enough to compare against at all.',
+        'Cpk reads a stable measured process against its limits: a Cpk of 1.0 means the nearer limit sits three standard deviations from the mean, 1.33 means four. Use it for measured values with a roughly bell-shaped spread, such as lengths and weights, and use the percentage within and DPMO for counted ones. The formulas are in the Engineering modules on quality and SPC.',
+        'Stable before capable. Every capability number assumes the process is stable. If the run chart drifts or jumps, the figure describes nothing. The project lead decides two things: which form the sponsor understands, usually the percentage within, and whether the measurement is good enough to compare against at all.',
         'Small samples make the figure shaky. With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%. Say so in the report. A target such as 95% within is clear; a sigma level with two decimals suggests a precision that the data do not have.',
       ],
       example: {
@@ -1206,7 +1206,7 @@ export default {
           why: 'A share within the requirement is a sentence anyone can act on. DPMO, sigma and Cpk are translations of the same figure that need explaining first.',
         },
         {
-          q: 'The run chart of the baseline shows the last six weeks all below the median of the first six. What do you do before you state a capability?',
+          q: 'The run chart of the baseline has 12 weekly points, and the last six all lie below the median. What do you do before you state a capability?',
           options: ['Find out what changed after week 6: the process probably shifted, so there are two baselines', 'Average the 12 weeks into one capability figure', 'Use the first six weeks, because they came first', 'State the capability of the last six weeks, because they are the best and the most recent ones'],
           answer: 'Find out what changed after week 6: the process probably shifted, so there are two baselines',
           why: 'Six points in a row on one side of the median is a shift, which means two levels. Averaging them describes neither, and picking the best or first half hides the break.',
@@ -1223,7 +1223,7 @@ export default {
       situation: {
         scene: 'A manager from the plant says your 75% within the promise “is not a capability, give me a Cpk”. The lead time data are skewed, with a long tail and only an upper limit of 10 days.',
         ask: 'What do you say?',
-        model: '“A Cpk assumes a roughly bell-shaped spread, and quote times have a long tail and one limit, so it would mislead. What I can give you is 75% within 10 days, about 2.2 sigma on your scale. If you need a Cpk for the plant’s report, we can discuss which data it should describe.”',
+        model: '“A Cpk assumes a roughly bell-shaped spread, and quote times have a long tail, so it would mislead. What I can give you is 75% within 10 days, about 2.2 sigma on your scale. If you need a Cpk for the plant’s report, we can discuss which data it should describe.”',
         rubric: [
           'Explains why Cpk fits poorly here',
           'Offers the comparable figures that do fit',
@@ -1263,7 +1263,7 @@ export default {
         },
       ],
       teach: [
-        'Most numbers in a project come from somebody else: a supplier, a system, a dashboard. They look official, and they are often made for another purpose. A senior neither accepts them nor rejects them: tests them. Typical differences are another definition (on time to the confirmed date or to the requested date), another population (completed orders only) or another period.',
+        'Most numbers in a project come from somebody else: a supplier, a system, a dashboard. They look official, and they are often made for another purpose. A senior neither accepts nor rejects them, but tests them. Typical differences are another definition (on time to the confirmed date or to the requested date), another population (completed orders only) or another period.',
         'Test in three steps. Ask for the definition and the source in writing. Trace a sample back, as in the basic lesson on data: 20 items are often enough to see a gap. Compare the definitions on the same items. Do it in the spirit of “help me understand”, not “you are wrong”: the owner of the number is often the ally you need.',
         'When is a full measurement system analysis (MSA) worth it? Weigh what a wrong decision costs against the cost of the study. A gauge study can take days of line time. If the decision rests on a small difference or triggers a large investment, the study pays; if the effect is large and easy to reverse, it does not. Write the reasoning down.',
         'Sometimes the measurement system is the finding. If two systems disagree by 20 points, or nobody can define on time, the project becomes a data quality project. That is a tollgate decision for the sponsor: continue Measure with poorer data and wider error bars, or fix the measurement first and move the dates. Present the options with their cost; do not decide alone.',

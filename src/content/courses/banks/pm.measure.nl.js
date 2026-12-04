@@ -173,7 +173,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.measure.exposes",
-        "quote": "Vraag elke eigenaar: “Wie werkt deze stap en heeft deze kaart gezien?” en “Van wie is dit getal voor de wachttijd?” Correcties die je aanneemt maken de kaart sterker."
+        "quote": "Vraag elke eigenaar: “Wie doet deze stap en heeft deze kaart gezien?” en “Van wie is dit getal voor de wachttijd?” Correcties die je aanneemt maken de kaart sterker."
       },
       "q": "De manager van Ontwerp zegt dat je kaart oneerlijk is en dat zijn baan niet traag is, maar hij laat geen data zien. Welke reactie houdt de kaart het sterkst?",
       "options": [
@@ -191,10 +191,10 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.measure.exposes",
-        "quote": "Gebruik de kaart als tollgate-akkoord van Measure: sponsor en baaneigenaren tekenen dat dit is hoe het proces nu loopt."
+        "quote": "Gebruik de kaart als fasepoortakkoord van Measure: sponsor en baaneigenaren tekenen dat dit is hoe het proces nu loopt."
       },
       "kind": "all",
-      "q": "Wat staat er op de pagina die sponsor en baaneigenaren bij de tollgate van Measure tekenen? Kies alle juiste antwoorden.",
+      "q": "Wat staat er op de pagina die sponsor en baaneigenaren bij de fasepoort van Measure tekenen? Kies alle juiste antwoorden.",
       "options": [
         "De kaart van het huidige proces",
         "Wat de kaart weglaat",
@@ -287,7 +287,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.plan",
-        "quote": "De kolommen beantwoorden: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een telformulier met de hand of als uittreksel uit een systeem."
+        "quote": "De kolommen beantwoorden: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export uit een systeem."
       },
       "kind": "match",
       "q": "Koppel elke kolom van het dataverzamelplan aan wat erin staat.",
@@ -306,7 +306,7 @@ export default {
         ],
         [
           "Hoe vastgelegd",
-          "Een telformulier met de hand of een extract uit een systeem"
+          "Een turflijst met de hand of een export uit een systeem"
         ]
       ],
       "why": "Eén rij per maat, met de definitie, de bron, de verzamelaar en de manier van vastleggen. Als er een kolom ontbreekt, moeten verzamelaars gokken."
@@ -342,7 +342,7 @@ export default {
         "Herstel de definitie of het formulier waar het niet werkt",
         "Start de vier weken verzamelen"
       ],
-      "why": "Je schrijft het plan, test het op echte items, herstelt wat misgaat en begint dan pas. Vier weken data zijn niet over te doen als het formulier onduidelijk was."
+      "why": "Je schrijft het plan, test het op echte items, herstelt wat misgaat en begint dan pas. Vier weken data zijn niet over te doen als de turflijst onduidelijk was."
     },
     {
       "id": "b17",
@@ -353,7 +353,7 @@ export default {
         "quote": "Een drift, een sprong of een eenmalige week, zoals een storing, een vakantie of een storm, maakt er twee nulmetingen van in plaats van één."
       },
       "kind": "best",
-      "q": "Je runchart van 24 wekelijkse doorlooptijden toont een mediaan van 8 dagen in week 1 tot 12 en 5 dagen in week 13 tot 24. In week 13 begon een nieuw offertesjabloon. Wat is de beste manier om de nulmeting vast te stellen?",
+      "q": "Je run chart van 24 wekelijkse doorlooptijden toont een mediaan van 8 dagen in week 1 tot 12 en 5 dagen in week 13 tot 24. In week 13 begon een nieuw offertesjabloon. Wat is de beste manier om de nulmeting vast te stellen?",
       "options": [
         "Het als twee nulmetingen behandelen en de weken sinds de verandering als huidige situatie nemen",
         "De 24 weken middelen tot één nulmeting van 6,5 dagen, zodat beide periodes erin zitten",
@@ -385,7 +385,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.measure.people",
-        "quote": "Een notitie van één pagina met definitie, periode, bron, bekende problemen en de handtekeningen van sponsor en procesowner beschermt het project en de mensen."
+        "quote": "Een notitie van één pagina met definitie, periode, bron, bekende problemen en de handtekeningen van sponsor en proceseigenaar beschermt het project en de mensen."
       },
       "kind": "all",
       "q": "Wat hoort op de nulmetingsnotitie van één pagina die sponsor en proceseigenaar tekenen? Kies alle juiste antwoorden.",
@@ -416,7 +416,7 @@ export default {
         "De waarnemer kende het werk niet goed genoeg om de stappen juist te timen",
         "Mensen werkten anders doordat ze bekeken werden, dus de weken overschatten normaal",
         "Twee weken is korter dan een meetperiode moet zijn om de normale schommeling te tonen",
-        "De geobserveerde weken moeten eerst met het systeemgemiddelde worden vergeleken"
+        "De stopwatchtijden van de nulmeting moeten eerst met het systeem worden vergeleken"
       ],
       "answer": "Mensen werkten anders doordat ze bekeken werden, dus de weken overschatten normaal",
       "why": "Een bekeken week is vaak beter dan normaal, dus de latere winst zou kleiner lijken of worden betwist. De andere punten zijn zwakker: waarnemer en stopwatch zijn te herstellen en de lengte is niet de reden dat deze weken te goed zijn."
@@ -513,7 +513,7 @@ export default {
         "lesson": "pm.measure.little",
         "quote": "Stappen van 95%, 90% en 98% geven 0,95 × 0,90 × 0,98 = 0,838, dus 83,8%: zo’n 16 van de 100 items heeft ergens herwerk nodig."
       },
-      "q": "Drie stappen laten 96%, 92% en 90% van hun items de eerste keer goed door. Wat is het gerolde doorlooprendement, in procent?",
+      "q": "Drie stappen laten 96%, 92% en 90% van hun items de eerste keer goed door. Wat is het ketenrendement, in procent?",
       "number": 79.5,
       "tolerance": 0.2,
       "unit": "%",
@@ -536,7 +536,7 @@ export default {
         "Dat 5% van de tijd van de planners aan herwerk verloren gaat"
       ],
       "answer": "Dat er in 5% van de tijd gewerkt wordt en de rest wachten is",
-      "why": "PCE is bewerkingstijd gedeeld door doorlooptijd, dus 5% betekent dat er maar in 5% van de tijd gewerkt wordt. De eerste optie beschrijft het gerolde rendement en de andere meet PCE niet."
+      "why": "PCE is bewerkingstijd gedeeld door doorlooptijd, dus 5% betekent dat er maar in 5% van de tijd gewerkt wordt. De eerste optie beschrijft het ketenrendement en de andere meet PCE niet."
     },
     {
       "id": "b27",
@@ -569,7 +569,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.metrics",
-        "quote": "Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17)."
+        "quote": "Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17, de nearest-rank-methode)."
       },
       "q": "Een nulmeting heeft 80 doorlooptijden, gesorteerd van laag naar hoog. Volgens de nearest-rank-methode staat het 85e percentiel op welke positie?",
       "number": 68,
@@ -599,7 +599,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.measure.money",
-        "quote": "Vragen aan finance en sponsor: “Welke van deze effecten accepteer je als besparing?”, “Tegen welk tarief waardeer je vastgelegd kapitaal?”, “Wie tekent de waarde van de voorraad?” en “Welke KPI van welke afdeling kan dit getal schaden?” Schrijf de antwoorden op de tollgate-pagina naast de nulmeting, getekend door de controller."
+        "quote": "Vragen aan finance en sponsor: “Welke van deze effecten accepteer je als besparing?”, “Tegen welk tarief waardeer je vastgelegd kapitaal?”, “Wie tekent de waarde van de voorraad?” en “Welke KPI van welke afdeling kan dit getal schaden?” Schrijf de antwoorden op de pagina voor de fasepoort naast de nulmeting, getekend door de controller."
       },
       "q": "De sponsor wil de voorraadvermindering als besparing in de businesscase opnemen. Welke vraag aan de controller komt eerst, voordat de nulmeting wordt bevroren?",
       "options": [
@@ -729,10 +729,10 @@ export default {
         "De codes zeggen meer over wie ze koos dan over het proces",
         "De planners hebben meer tijd per aanvraag nodig om zorgvuldig een code te kiezen",
         "Twintig aanvragen zijn te weinig om hier iets over vertragingen te zeggen",
-        "Het systeem heeft de aanvragen in de verkeerde volgorde van binnenkomst opgeslagen"
+        "De codes zijn in grote lijnen goed; de 8 afwijkende aanvragen moeten nog eens bekeken worden"
       ],
       "answer": "De codes zeggen meer over wie ze koos dan over het proces",
-      "why": "Als twee mensen hetzelfde item verschillend coderen, beschrijft de data de mensen en niet het proces. Een pareto op die codes stuurt je naar de verkeerde oorzaak."
+      "why": "Als twee mensen hetzelfde item verschillend coderen, beschrijft de data de mensen en niet het proces. Een pareto op die codes stuurt je naar de verkeerde oorzaak. Alleen de 8 opnieuw bekijken laat de onduidelijke codes staan voor elke volgende aanvraag."
     },
     {
       "id": "b37",
