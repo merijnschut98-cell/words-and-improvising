@@ -198,14 +198,6 @@
     "definition": 5,
     "length": 1
   },
-  "pm.formats": {
-    "absolute": 54,
-    "offtopic": 41,
-    "shortstem": 43,
-    "definition": 23,
-    "echo": 7,
-    "nobody": 2
-  },
   "pm.close": {
     "length": 25,
     "absolute": 49,
