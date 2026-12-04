@@ -371,3 +371,9 @@ Five questions; the recommended option is first. Points I decided myself, which 
 ## 7. Notes for D2b from the pm.approach pass review (28 Nov)
 
 When the route topic moves to the DMAIC road: the `route` lesson (gist, blocks 0, 1 and 4, the example, terms "Stage" and "Stage product", sayIt); `route#r0` and `#p0` distractors become the Measure, Improve and Control phase products (answer positions stay); `tailor` p0 and r1 and its text and the route level-3 opener ("merge stages") become "how much Measure and Analyse"; `takeover` r3 and block 4 "stage product" becomes "phase product"; `clientroute` gates become the governance layer over the phase ends; bank b1, b2, b3's why, b6 and the blueprint route aims and traps. The v13 fixture keeps kinds, positions and numbers. No route picture yet.
+
+## 8. Notes from the D2 build (4 Dec)
+
+- D2 is on branch `dmaic-d2` (fce52ef), held back until D3 per section 6.
+- Deviation, accepted by the integrator: the lifecycle field order in `index.js` still has pm.formats between pm.plan and pm.run, because moving it broke the shipped field film's station-order check. **D4** moves pm.formats to the end of the field list and updates `tests/fields.test.js`.
+- What D3 must do (also in the comment at the top of `maps/pm.js`): place the module in `SLOTS['pm.measure']` / `SLOTS['pm.analyse']` (`draw: 'dashboard'` / `'board'`), insert the phase between define and improve (`measure`/M, `analyse`/A, English labels in both languages), add the wide routes intake→measure→analyse and the phone routes, replace `{ slot: ... }` in the phone rows, add the module after pm.intake in the lifecycle field, and update `mapphone`, `phases.test.js` and the pinned Projects hashes in `engmap.test.js` and `mapphone.test.js`.
