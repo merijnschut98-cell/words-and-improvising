@@ -1089,7 +1089,7 @@ export default {
         {
           q: 'Het team Stationsdata wil na twee weken in de ontwerpfase iets laten zien. Wat past daarbij?',
           options: [
-            'Een leverbaar station dat meteen een wijk in kan',
+            'Een volledig leverbaar station dat meteen een wijk in kan',
             'Software op een proefopstelling die de regelaar nabootst',
             'Het ontwerpdossier voor de volgende poort',
             'Een goedgekeurde typetest van het eindontwerp',
@@ -1394,12 +1394,12 @@ export default {
           q: 'Bij de SAT blijft één fout in de firmware open; de andere tests slagen. Golf 1 moet over zes weken starten en herstel duurt twee weken. Wat is de beste beslissing bij poort 3?',
           options: [
             'Een voorwaardelijke go: golf 1 vrijgeven, met de fix vóór de start aangetoond',
-            'De poort aanhouden tot de fout is hersteld en de SAT opnieuw is gedaan',
+            'De poort aanhouden tot de firmwarefout is hersteld en de SAT opnieuw is gedaan',
             'Golf 1 schrappen en de uitrol opnieuw ontwerpen',
             'Doorgaan en de fout later in een PI oplossen',
           ],
           answer: 'Een voorwaardelijke go: golf 1 vrijgeven, met de fix vóór de start aangetoond',
-          close: 'De poort aanhouden tot de fout is hersteld en de SAT opnieuw is gedaan',
+          close: 'De poort aanhouden tot de firmwarefout is hersteld en de SAT opnieuw is gedaan',
           why: 'Herstel past ruim vóór de start, dus de voorwaardelijke go houdt het tempo en vraagt bewijs. Zou de fout de veiligheid raken of is er geen ruimte om het aan te tonen, dan wint aanhouden.',
         },
         {
@@ -1428,13 +1428,13 @@ export default {
           kind: 'best',
           q: 'De Business Owners willen golf 3, dertig weken verder, nu al in detail plannen om zekerheid te hebben. De trein plant tien weken per keer. Wat is de beste reactie?',
           options: [
-            'Golf 3 nu in detail plannen en per PI bijwerken',
-            'Golf 3 als mijlpaal met poortcriteria vastleggen, detail volgt per PI',
-            'Pas plannen als golf 2 klaar is, anders blijft het gokken',
+            'Golf 3 nu al tot op de dag in detail plannen en per PI bijwerken',
+            'Golf 3 als mijlpaal met criteria vastleggen, detail volgt per PI',
+            'Pas plannen als golf 2 klaar is, anders blijft het vooral gokken',
             'Golf 3 aan de leverancier uitbesteden met een vaste datum',
           ],
-          answer: 'Golf 3 als mijlpaal met poortcriteria vastleggen, detail volgt per PI',
-          close: 'Golf 3 nu in detail plannen en per PI bijwerken',
+          answer: 'Golf 3 als mijlpaal met criteria vastleggen, detail volgt per PI',
+          close: 'Golf 3 nu al tot op de dag in detail plannen en per PI bijwerken',
           why: 'Rolling wave planning geeft zekerheid over wat vast staat, de mijlpaal en de criteria, en laat het detail volgen. Nu al in detail plannen kan als de uitrol voorspelbaar is, maar dertig weken vooruit blijft dat een schijnzekerheid.',
         },
       ],
@@ -1476,7 +1476,7 @@ export default {
         {
           q: 'Drie Scrum-teams van Maasveld bouwen samen het aanvraagportaal: Aansluitportaal, Aansluitproces en Koppelvlakken. Samenvoegen gaat telkens mis. Wat is de lichtste aanpassing die daar iets aan doet?',
           options: [
-            'Een trein met een RTE, Business Owners en een portfoliolaag',
+            'Een trein met een RTE, Business Owners en een portfoliolaag erboven',
             'De drie teams opheffen en één groot team vormen',
             'Elk team een eigen sprintlengte laten kiezen',
             'Een klein team dat elke sprint zorgt voor één werkend geheel',
@@ -1514,7 +1514,7 @@ export default {
         {
           q: 'Wat hoort bij LeSS voor drie teams die samen één product bouwen?',
           options: [
-            'Een integratieteam dat elke sprint één werkend geheel bewaakt',
+            'Een integratieteam dat per sprint één werkend geheel bewaakt',
             'Een trein met een RTE die de teams coacht',
             'Drie Product Owners met een eigen sprint per team',
             'Één Product Owner, één backlog en één sprint voor de drie',
@@ -1526,7 +1526,7 @@ export default {
           q: 'Een directeur noemt het “Spotify-model” een raamwerk dat Maasveld kan invoeren. Wat klopt er niet aan?',
           options: [
             'Het is een beschrijving van Spotify uit 2012, geen raamwerk',
-            'Het bestaat niet meer, Spotify werkt er niet mee',
+            'Het bestaat niet meer, want Spotify werkt er zelf niet meer mee',
             'Het is een Nexus-variant met andere namen',
             'Het mag niet gebruikt worden zonder licentie van Spotify',
           ],
@@ -1631,7 +1631,7 @@ export default {
           options: [
             'Het Nexus Integration Team, met het Integrated Increment als doel',
             'De Product Owner, die de volgorde van de backlog bepaalt',
-            'De teams afzonderlijk, met een eigen Scrum Master',
+            'De teams afzonderlijk, ieder met een eigen Scrum Master en backlog',
             'De Area Product Owner van het deel dat niet werkt',
           ],
           answer: 'Het Nexus Integration Team, met het Integrated Increment als doel',
@@ -1736,7 +1736,7 @@ export default {
         {
           q: 'Een holding hernoemt haar afdelingen tot tribes en haar teams tot squads, met dezelfde managers en dezelfde taakverdeling. Wat voorspelt de wet van Conway voor de systemen die ze bouwt?',
           options: [
-            'Minder naden, want de nieuwe namen maken de teams zelfsturend',
+            'Minder naden, want de nieuwe namen maken de teams echt zelfsturend',
             'Meer naden, want de squads bouwen eigen onderdelen',
             'Dezelfde naden als nu, want wie met wie praat is gelijk gebleven',
             'Geen verandering te voorspellen, want de wet gaat over code',
@@ -1747,10 +1747,10 @@ export default {
         {
           q: 'Een klant wil squads en chapters invoeren en wijst op het Spotify-artikel. Welke les uit het Spotify-artikel en de kritiek van Jeremiah Lee (2020) neem je als adviseur mee?',
           options: [
-            'Squads zijn te klein om iets op te leveren',
-            'Chapters werken beter zonder lijnmanager',
+            'Squads van acht mensen zijn te klein om iets op te leveren',
+            'Chapters werken beter zonder lijnmanager en zonder chapter lead',
             'Het was een momentopname: leg eerst vast wie waarover beslist',
-            'Guilds moeten verplicht zijn om te slagen',
+            'Guilds moeten verplicht zijn en een vaste agenda hebben om te slagen',
           ],
           answer: 'Het was een momentopname: leg eerst vast wie waarover beslist',
           why: 'Het artikel noemde zichzelf een momentopname, en Lee wees op het gevaar van een matrix waarin niet duidelijk is wie waarover beslist. Wie het model kopieert, legt dat eerst vast. Over de grootte van squads of verplichte guilds zeggen ze niets.',
@@ -1758,12 +1758,12 @@ export default {
         {
           q: 'Een collega zegt dat de trein elke afhankelijkheid zichtbaar maakt en dat descaling dus overbodig is. Wat is het sterkste tegenargument?',
           options: [
-            'Zichtbaar maken haalt de wacht niet weg, alleen minder afhankelijkheden doet dat',
-            'SAFe staat descaling niet toe, dus het kan nooit',
-            'Descaling is goedkoper, dus altijd beter dan coördineren',
+            'Zichtbaar maken haalt de wacht niet weg, verminderen wel',
+            'SAFe staat descaling niet toe, dus het past er niet in',
+            'Descaling is goedkoper, dus beter dan coördineren',
             'Zichtbaar maken kost te veel tijd in PI Planning',
           ],
-          answer: 'Zichtbaar maken haalt de wacht niet weg, alleen minder afhankelijkheden doet dat',
+          answer: 'Zichtbaar maken haalt de wacht niet weg, verminderen wel',
           why: 'Coördineren maakt afhankelijkheden beheersbaar, maar het team wacht nog steeds. Descaling is niet altijd beter: het kost specialisme, en SAFe sluit het niet uit.',
         },
       ],
@@ -1833,7 +1833,7 @@ export default {
         {
           q: 'Bij Maasveld geven de teams bij de confidence vote steeds een 4 of 5, en wie een 2 steekt, wordt achteraf aangesproken. Welk kritiekpunt op SAFe klopt hier het meest?',
           options: [
-            'Het is een zwaar raamwerk met veel rollen boven de teams',
+            'Het is een zwaar raamwerk met veel extra rollen boven de teams',
             'PI Planning wordt een formaliteit als het plan van boven komt',
             'De certificering belemmert dat teams hun werkwijze kiezen',
             'Er is te weinig bewijs dat het werkt, dus er mag niets mee',
@@ -1856,13 +1856,13 @@ export default {
           kind: 'best',
           q: 'Na een jaar ziet de stuurgroep van Maasveld weinig verbetering. De agile coach wil stoppen met SAFe, de RTE wil doorgaan. Wat is de beste volgende stap voor een adviseur?',
           options: [
-            'Nagaan welk deel van SAFe een echt probleem oplost en welk deel alleen vorm is',
-            'Vragen om een besluit nu, anders blijft de organisatie hangen',
-            'De coach laten bewijzen dat SAFe niet werkt',
-            'De RTE laten uitleggen waarom het wel werkt',
+            'Nagaan welk deel een echt probleem oplost en welk deel alleen vorm is',
+            'Nu om een besluit vragen, anders blijft de organisatie maanden hangen',
+            'De coach laten bewijzen dat SAFe in zijn praktijk niet werkt',
+            'De RTE laten uitleggen waarom het in zijn ogen wel werkt',
           ],
-          answer: 'Nagaan welk deel van SAFe een echt probleem oplost en welk deel alleen vorm is',
-          close: 'Vragen om een besluit nu, anders blijft de organisatie hangen',
+          answer: 'Nagaan welk deel een echt probleem oplost en welk deel alleen vorm is',
+          close: 'Nu om een besluit vragen, anders blijft de organisatie maanden hangen',
           why: 'Beide kanten hebben een punt, en de waarneming laat zien waar. Een besluit nu kan nodig zijn als de kosten oplopen, maar zonder die waarneming kies je op meningen.',
         },
         {
