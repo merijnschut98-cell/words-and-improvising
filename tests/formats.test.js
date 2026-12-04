@@ -58,10 +58,11 @@ test('pm.formats: a station on the road between Plan and Run, on the wide and th
 });
 
 // ---- the content guard (Merijn, 15 Nov: MC7 and MC8)
-const textOf = ({ id, ...lesson }) => {
+const textOf = ({ id, pictures = [], ...lesson }) => {
   const out = [];
   const walk = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
   walk(lesson);
+  walk(pictures.map(({ id: _pid, ...p }) => p)); // a picture id is a key, not shown text
   return out;
 };
 
