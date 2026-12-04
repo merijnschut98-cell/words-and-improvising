@@ -897,8 +897,8 @@ export default {
       en: 'With Working knowledge you plan backwards from the start of the roll-out. You look for the parts with the longest lead time and decide until when the design may still change. Afterwards you can explain and defend a design freeze and an order moment.',
     },
     3: {
-      nl: 'Vanaf Gevorderd laat je hardware en software samenkomen. Je kiest hoe vaak je integreert, met een simulator tussen de fysieke rondes, en wat alleen een echt station laat zien. Daarna kun je een integratieplan voor een jaar opstellen.',
-      en: 'From Advanced on you bring hardware and software together. You choose how often to integrate, with a simulator between the physical rounds, and what only a real station shows. Afterwards you can draw up an integration plan for a year.',
+      nl: 'Vanaf Gevorderd laat je hardware en software samenkomen. Je kiest hoe vaak je integreert, met een simulator tussen de fysieke rondes, en wat alleen een echt station laat zien. Daarna kun je een integratieplan tot aan de uitrol opstellen.',
+      en: 'From Advanced on you bring hardware and software together. You choose how often to integrate, with a simulator between the physical rounds, and what only a real station shows. Afterwards you can draw up an integration plan up to the roll-out.',
     },
     4: {
       nl: 'Bij Expert richt een senior de poorten in. Je vraagt bij elke poort om bewijs in plaats van documenten en weet wanneer een hybride juist niet nodig is. Dan kun je een poortcriterium verdedigen tegenover een stuurgroep die liever een dossier ziet.',

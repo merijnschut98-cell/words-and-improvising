@@ -142,14 +142,14 @@ export default {
       { at: L('Week 40', 'Week 40'), label: L('Start of wave 1', 'Start uitrol golf 1') },
     ],
   },
-  // pm.scaled.integration: the integration points of one year
+  // pm.scaled.integration: the integration points up to the start of wave 1 (same weeks as longlead)
   'pm.scaled.integration.points': {
     kind: 'timeline',
     events: [
-      { at: L('Month 1', 'Maand 1'), label: L('Simulator', 'Simulator') },
-      { at: L('Month 4', 'Maand 4'), label: L('Type test', 'Typetest') },
-      { at: L('Month 8', 'Maand 8'), label: L('Pilot station', 'Pilotstation') },
-      { at: L('Month 11', 'Maand 11'), label: L('First series', 'Eerste serie') },
+      { at: L('Week 4', 'Week 4'), label: L('Simulator', 'Simulator') },
+      { at: L('Week 14', 'Week 14'), label: L('Type test', 'Typetest') },
+      { at: L('Week 22', 'Week 22'), label: L('Pilot station', 'Pilotstation') },
+      { at: L('Week 37', 'Week 37'), label: L('FAT of the first series', 'FAT van de eerste serie') },
     ],
   },
   // pm.scaled.hybridgov: a gate on documents against a gate on evidence

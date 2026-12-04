@@ -52,9 +52,9 @@ export default {
         },
         {
           q: 'Sanne guides the meetings of all Digitaal Net teams, removes obstacles and does not hand out tasks. Which role does she have in the train?',
-          options: ['Product Management', 'Business Owner', 'System Architect', 'Release Train Engineer'],
+          options: ['Product Management', 'Business Owner', 'Scrum Master of one team', 'Release Train Engineer'],
           answer: 'Release Train Engineer',
-          why: 'The Release Train Engineer is the coach of the train. Product Management chooses the features, the Business Owners are responsible for the business side and the System Architect looks after technical coherence.',
+          why: 'The Release Train Engineer is the coach of the whole train. A Scrum Master does such work for one team, not for the meetings of all the teams. Product Management chooses the features and the Business Owners are responsible for the business side.',
         },
         {
           q: 'What is the IP iteration at the end of a PI meant for in the first place?',
@@ -398,7 +398,7 @@ export default {
         },
       ],
       teach: [
-        'First the question which teams belong in one train. The best question: which teams must deliver together to give a user something working? At Digitaal Net those are the portal team, Interfaces and Substation Data, even though they sit in three departments.\n\nConway’s law says why: organisations build systems that copy their own communication structure. A train along department lines therefore gets the same bottlenecks as the org chart.',
+        'First the question which teams belong in one train. The best question: which teams must deliver together to give a user something working? At Digitaal Net those are the portal team, Interfaces and Substation Data, even though they sit in three departments.\n\nConway’s law, from the lesson on descaling, says why: organisations build systems that copy their own communication structure. A train along department lines therefore gets the same bottlenecks as the org chart.',
         'SAFe has four configurations, each with a problem of its own. Essential SAFe solves: teams on one product do not move in step. It is the train with its roles, PI Planning and fixed events.\n\nLarge Solution SAFe solves: one system is too big for one train. Then comes the Solution Train: several trains and suppliers building one system together, with its own Solution Train Engineer, the RTE of the trains.',
         'Portfolio SAFe solves: money and strategy run per project and per year. It adds the portfolio layer, with funding per value stream. Full SAFe is all the layers together, for an organisation with a big system and a big portfolio.\n\nBigger is not better. A layer adds roles, meetings and costs. Whoever puts six trains in Full SAFe for one product mainly builds organisation.',
         'When is a Solution Train needed? Suppose Maasveld renews its grid control system: software and substation hardware, built by three trains and two suppliers, with one date on which everything has to work together. No single train can do that alone. That is cyber-physical work, and SAFe has a part for it, Enterprise Solution Delivery.\n\nDigitaal Net itself stays one train.',
@@ -1030,17 +1030,17 @@ export default {
           options: [
             'Because the regulator has to approve every change',
             'Because suppliers do not want to work agile',
-            'Changing gets more expensive the further the design is',
+            'A change costs more the further the design has got',
             'Because a station has no users to give feedback',
           ],
-          answer: 'Changing gets more expensive the further the design is',
+          answer: 'A change costs more the further the design has got',
           why: 'Changing a drawing costs a few hours; changing a design that has been tested or installed costs much more. That is why hardware decides at fixed moments. The regulator plays a part in standards, but is not the reason changing gets more expensive.',
         },
       ],
       teach: [
-        'Maasveld Netbeheer has a supplier build a new type of smart medium-voltage substation, MV station for short: a station with switchgear, a transformer and a controller that passes measurements to the Digitaal Net platform. That is hardware. The supplier makes it, and afterwards it stands in dozens of neighbourhoods.\n\nA mistake in software is fixed in the next iteration. A mistake in such a station gets more expensive the further you are.',
+        'Maasveld Netbeheer has a supplier build a new type of smart medium-voltage substation, MV station for short: a station with switchgear, a transformer and a controller that passes measurements to the Digitaal Net platform. That is hardware. The supplier makes it, and afterwards it stands in dozens of neighbourhoods.\n\nA mistake in software is fixed in the next iteration. A mistake in such a station costs more the further the work has got.',
         'This is called the cost of change: it rises with every step. Changing a drawing costs a few hours. If the design has been tested, part of the test has to be done again. If stations are already standing in the neighbourhood, a fitter has to visit every location.\n\nThat is why hardware decides at fixed moments, and more is planned up front than you are used to with software.',
-        'That pattern is called stage-gate, known from the agile module: stages, with a gate between two stages where management chooses between going on, stopping, holding or redoing the stage. Maasveld has four stages: design, type test, pilot and roll-out in waves, one wave per grid area.\n\nThe gates are called design approved, type test passed and pilot approved. Each wave then gets a decision: wave released. In the type test the supplier shows on one specimen of the design that it meets the standard.',
+        'That pattern is called stage-gate, known from the agile module and worked out by Robert Cooper: stages, with a gate between two stages. There management chooses from four decisions: go on, stop, hold or redo the stage. Maasveld has four stages: design, type test, pilot and roll-out in waves, one wave per grid area.\n\nThe gates are called design approved, type test passed and pilot approved. Each wave gets a decision: wave released. In the type test one specimen of the design has to prove it meets the standard.',
         'The software train runs inside those stages. Digitaal Net builds the link with the platform, the software for the type test and the software on the pilot station, and then delivers new versions per PI.\n\nThe supplier tests the controller with that software in the factory before a station leaves: the FAT, factory acceptance test. After installation Maasveld tests again on site: the SAT, site acceptance test. So train and gates meet at the type test, the FAT and the SAT.',
         'What is “done” after an iteration in a hardware stage? Usually not a product, but something to test or show: a drawing you walk through with the control-room operator, software on a test rig, a result of the type test. The question stays: what did we learn these two weeks?\n\nPitfall: a gate that turns into a paper check. At the gate ask: what has been proven, and which iteration delivered that proof?',
       ],
@@ -1165,7 +1165,7 @@ export default {
         kind: 'worked',
         text: 'Maasveld starts wave 1 in week 40. Counting back, with assumed durations:\n\nStart of wave 1 of the roll-out: week 40.\nTransport and installation: 3 weeks, so FAT passed in week 37.\nFAT of the first series: 2 weeks, so series ready in week 35.\nBuilding the series by the supplier: 12 weeks, so switchgear delivered in week 23.\nLead time of the switchgear: 16 weeks, so switchgear ordered in week 7.\nOrdering and approving: 1 week, so design freeze in week 6.\n\nCheck: 40 − 3 − 2 − 12 − 16 − 1 = 6. Until week 6 the design of the switchgear can still change. The controller’s software stays flexible longer.',
       },
-      said: 'What you hear from a buyer: “They want to order the switchgear next month. But the supplier has a fixed slot in his planning only well after the summer.”',
+      said: 'What you hear from a buyer: “They want to order the switchgear next month. But the supplier has no free slot in his schedule until well after the summer.”',
       recall: [
         {
           q: 'The first wave starts in week 46. Transport and installation take 3 weeks, the FAT 2 weeks, building the series 12 weeks, the lead time of the transformer 18 weeks and ordering 1 week. In which week must the design freeze be at the latest?',
@@ -1211,7 +1211,7 @@ export default {
       situation: {
         scene: 'At PI Planning the Substation Data team says it wants to “keep open” the link with the controller for three more iterations “to learn”. The switchgear is a long-lead item and Leon Bakker of asset management has not yet spoken to purchasing.',
         ask: 'What do you say during the planning?',
-        model: '“Learning is good, but may I ask something? The switchgear has a 16-week lead time and wave 1 starts in week 40. By my calculation the design freeze has to be in week 6 at the latest. Can we count back with purchasing and put that on the board as a milestone? What can still change after that is the software, as long as the interfaces hold.”',
+        model: '“Learning is good, but may I ask something? The switchgear has a 16-week lead time and wave 1 starts in week 40. By my calculation the design freeze has to be in week 6 at the latest. Can we count back with purchasing and put that on the board as a milestone? The controller’s message format is an interface, so it has to be fixed then too. What can still change after that is the software behind it.”',
         rubric: [
           'Brings it as a question, not a reproach',
           'Counts back with the lead time and the start date',
@@ -1240,11 +1240,11 @@ export default {
     },
     {
       id: 'pm.scaled.integration',
-      gist: 'Integrate as often as the money allows: between the physical rounds with a simulator, and let the PI rhythm follow those rounds.',
+      gist: 'Integrate as often as the money allows: between the physical rounds with a simulator, and let a PI end just after a physical round.',
       title: 'Bringing hardware and software together',
       pre: [
         {
-          q: 'The controller’s software is renewed every two weeks, but the first pilot station will stand only in four months. How do you test the software as a system in the meantime?',
+          q: 'The controller’s software is renewed every two weeks, but the first pilot station will stand only in week 22. How do you test the software as a system until then?',
           options: [
             'Wait until the pilot station stands, then test',
             'Run the real controller against a simulated station',
@@ -1257,32 +1257,36 @@ export default {
       ],
       teach: [
         'An integration point is a moment when hardware, electronics and software come together and are tested as one system. Software you preferably integrate daily. A physical station is expensive and is available only a few times, so you plan those moments deliberately.\n\nSAFe says roughly: integrate as often as is economically sensible. More often means finding out sooner that something does not fit, but every physical round costs money and time.',
-        'Maasveld has three physical rounds in twelve months: the type test in month 4, the pilot station in month 8 and the first series in month 11. Each round is an integration point and usually also input for a gate.\n\nWhat becomes visible only there: heat in the cabinet, moisture and behaviour on the real grid. A simulation never imitates that completely.',
+        'Maasveld has three physical rounds before wave 1 starts in week 40: the type test in week 14, the pilot station in week 22 and the FAT of the first series, passed in week 37. Each round is an integration point and usually also input for a gate.\n\nWhat becomes visible only there: heat in the cabinet, moisture and behaviour on the real grid. A simulation never imitates that completely.',
         'Between the rounds you use virtual integration: testing with models instead of real parts, such as a simulation or a digital twin, a model that behaves like the real station. With hardware-in-the-loop the real controller runs against a simulated station on a computer.\n\nThe System Team of Digitaal Net already has a test environment with a control-room simulator. Add a station simulator, and the controller can integrate every iteration without a station standing.',
-        'You see the whole in the System Demo of every iteration, known from the lesson on the roles: in hardware partly simulated, physical at fixed moments. You can tune the PI rhythm to the rounds. PIs last 8 to 12 weeks, so you can add or remove a few weeks. Let the second PI end with the pilot station, and the System Demo shows the real station.',
+        'You see the whole in the System Demo of every iteration, known from the lesson on the roles: in hardware partly simulated, physical at fixed moments. You can also tune the PI rhythm to the rounds. PIs last 8 to 12 weeks, so you can add or remove a few weeks. Let a PI end just after the pilot station: then Inspect and Adapt sees the real station, and the train plans the next PI with what the pilot taught.',
         'This costs something: a station simulator takes weeks of work from the System Team, and an extra physical round costs an extra station. Weigh that against what a late mistake costs.\n\nThe biggest pitfall is integration at the end: every team builds separately and everything comes together only in the last months. The bigger the batch, the later you see mistakes. Ask: when did the controller last run together with the platform, and what did you learn from it?',
       ],
       pictures: [
         {
           id: 'pm.scaled.integration.points',
           after: 1,
-          alt: 'Timeline of twelve months: the simulator from month 1, type test in month 4, pilot station in month 8 and first series in month 11.',
+          alt: 'Timeline up to wave 1: simulator from week 4, type test in week 14, pilot station in week 22, FAT of the first series in week 37.',
         },
       ],
       example: {
         kind: 'faded',
-        text: 'So far Maasveld tests the controller’s software only in the three physical rounds: type test, pilot station and first series. That is 3 integration points in 12 months, one every four months.\n\nAt the type test it turns out that the controller passes on the protection messages in a different order than the platform expects. The control-room screens therefore show a wrong alarm. Repair costs 5 weeks and the gate moves.',
+        text: 'So far Maasveld tests the controller’s software only in the three physical rounds: type test, pilot station and first series. That is 3 integration points in 40 weeks, roughly one every three months.\n\nAt the type test in week 14 it turns out that the controller passes on the protection messages in a different order than the platform expects. The control-room screens therefore show a wrong alarm. Repair costs 5 weeks and the gate moves.',
         ask: 'How do you increase the number of integration points without extra stations, and what can only be seen physically?',
-        reveal: 'With virtual integration between the rounds. A station simulator lets the real controller run against a simulated station every iteration: 12 months is about 26 iterations, so about 26 integration points next to the 3 physical rounds. An order mistake like this then shows up in week 2 or 4, not in month 4. The physical rounds stay necessary for what a simulation does not show, such as heat, moisture and the real grid. The simulator costs the System Team some work; you weigh that against five weeks of repair plus a moved gate.',
+        reveal: 'With virtual integration between the rounds. A station simulator lets the real controller run against a simulated station every iteration. If it is ready in week 4, that leaves 18 iterations until week 40, so 18 integration points next to the 3 physical rounds. An order mistake like this then shows up in week 6 or 8, not in week 14. The physical rounds stay necessary for what a simulation does not show, such as heat, moisture and the real grid. The simulator costs the System Team some work; you weigh that against five weeks of repair plus a moved gate.',
       },
-      said: 'What you hear from a control engineer: “Everything works on my laptop. But I will see the real station only in month 8.”',
+      said: 'What you hear from a control engineer: “Everything works on my laptop. But I will see the real station only in week 22.”',
       recall: [
         {
-          q: 'A project lasts 48 weeks with iterations of 2 weeks and three physical rounds. Every iteration the controller runs against the simulator. How many integration points is that in total, physical rounds included?',
-          number: 27,
-          tolerance: 0.5,
-          unit: 'integration points',
-          why: '48 / 2 = 24 iterations with the simulator, plus 3 physical rounds = 27 integration points.',
+          q: 'You are the RTE. Interfaces and Substation Data want to merge their parts only in iteration 4, because every interim merge on the simulator costs a day. What do you advise?',
+          options: [
+            'Merge every iteration on the simulator, with the System Demo',
+            'Merge in iteration 4, so you test the whole only once',
+            'Each team shows its own part; merging follows at the pilot',
+            'An extra physical round in iteration 4, so it is really tested',
+          ],
+          answer: 'Merge every iteration on the simulator, with the System Demo',
+          why: 'A day per iteration is little next to a mistake that turns up only in iteration 4, when there is no time left to repair it: the bigger the batch, the later you see mistakes. Testing once looks cheaper, but pushes the risk to the end of the PI, and a physical round costs a station.',
         },
         {
           kind: 'best',
@@ -1298,15 +1302,15 @@ export default {
           why: 'An order of messages is software against software: the simulator finds that every iteration. If the biggest worry were heat or behaviour on the grid, the test station would win, because only a physical station shows that.',
         },
         {
-          q: 'The pilot station is planned for week 12, two weeks after the end of PI 2. Then the System Demo of that PI shows no real station. What is a sensible adjustment?',
+          q: 'You are the RTE. The pilot station is planned for week 22, two weeks after PI 2 ends in week 20. So the train plans PI 3 without the outcome of the pilot. What is a sensible adjustment?',
           options: [
             'Move the pilot forward, even if the station is not ready then',
-            'Skip the System Demo of PI 2 until the pilot is there',
+            'Skip Inspect and Adapt of PI 2 until the pilot is there',
             'Extend PI 2 by two weeks, so that it ends with the pilot station',
             'Insert an extra PI of two weeks for the pilot',
           ],
           answer: 'Extend PI 2 by two weeks, so that it ends with the pilot station',
-          why: 'A PI lasts 8 to 12 weeks, so extending from 10 to 12 is possible and brings the System Demo to the real station. A shorter PI or an extra PI does not fit in that range, and skipping the demo removes the integration.',
+          why: 'A PI lasts 8 to 12 weeks, so extending PI 2 from 10 to 12 weeks is possible: then Inspect and Adapt sees the real station and the train plans PI 3 with what the pilot taught. A PI of two weeks does not fit in that range, and skipping Inspect and Adapt removes the learning.',
         },
         {
           q: 'A colleague wants to scrap the simulator because the physical rounds show everything anyway. Which mistake does only a physical round find, and no simulator?',
@@ -1323,7 +1327,7 @@ export default {
       situation: {
         scene: 'Sanne Willemsen, the RTE, proposes that the System Team needs three weeks to build a station simulator. Leon Bakker of asset management says: “A simulator is never the real station. Wait for the pilot station, that is more honest.”',
         ask: 'How do you weigh that, and what do you advise?',
-        model: '“Both have a point. A simulator shows no heat or real grid, so the pilot stays necessary. But order and format mistakes the simulator finds every iteration, instead of in month 8. One mistake costs five weeks and a moved gate, so three weeks of building pays itself back quickly. My advice: build, start small, and keep the pilot for what can only be seen physically.”',
+        model: '“Both have a point. A simulator shows no heat or real grid, so the pilot stays necessary. But order and format mistakes the simulator finds every iteration, instead of only at the pilot in week 22. One mistake costs five weeks and a moved gate, so three weeks of building pays itself back quickly. My advice: build, start small, and keep the pilot for what can only be seen physically.”',
         rubric: [
           'Acknowledges what only a physical station shows',
           'Weighs the building cost against the cost of a late mistake',
@@ -1331,10 +1335,10 @@ export default {
         ],
         pushback: {
           lines: [
-            '“Who pays for that? The System Team already has a full planning.”',
+            '“Who pays for that? The System Team already has a full schedule.”',
             '“A simulator is never like the real station. Then we test the wrong thing.”',
           ],
-          model: '“Then I start small: only the messages of the protection, not the whole station. Put the three weeks next to the five weeks of repair of an order mistake, and let the Business Owners choose. And the simulator does not have to be perfect: it has to find the mistakes we now see only in month 4.”',
+          model: '“Then I start small: only the messages of the protection, not the whole station. Put the three weeks next to the five weeks of repair of an order mistake, and let the Business Owners choose. And the simulator does not have to be perfect: it has to find the mistakes we now see only at the type test in week 14.”',
           rubric: [
             'Proposes a small first version',
             'Compares with the cost of late mistakes',
@@ -1369,10 +1373,10 @@ export default {
       ],
       teach: [
         'In a good hybrid the gates stay for big, irreversible decisions, such as the order for 200 stations. Inside the stages the train works in PIs. What changes are the gate criteria: a gate on evidence instead of a gate on documents.\n\nWhat is on the table? With documents, 36 documents, measured by the share of documents finished. With evidence, the results of the type test and the SAT, measured by the risks that are gone. The source is not a file made for the gate, but the demos.',
-        'Cooper also knows milder outcomes than yes or no, such as a conditional go: go on, on condition that something is still shown before an agreed moment. Maasveld can release wave 1 on condition that the new firmware passes the SAT before wave 2. That limits the risk and keeps the pace.',
+        'Besides go on, stop, hold and redo, Cooper describes for fast processes a conditional go: go on, on condition that something is still shown before an agreed moment. Maasveld can release wave 1 on condition that the new firmware passes the SAT before wave 2. That limits the risk and keeps the pace.',
         'The biggest pitfall is called Water-Scrum-Fall, a term from Dave West (Forrester, 2011): agile in the middle, but requirements and budget fixed up front and a long test and hand-over stage afterwards. The teams feel agile, but what they learn has no influence on the decisions.\n\nRolling wave planning helps: close by in detail, further away coarsely. PI Planning plans ten weeks in detail; wave 3 stands as a milestone with criteria on the board.',
         'Make the authority clear. The Product Owners and Product Management decide the order of the work in the train. The gate belongs to the Business Owners and asset management together. Measure what counts: risks that are gone, tests passed, reactions of the control room, not the percentage of documents finished. At every gate ask: which risks are still open, and which iteration tackles them?',
-        'Not every piece of work needs a hybrid. The Connection Portal is pure software without decisions that cannot be undone: that fits in the train without gates. A known station in a new size fits in an ordinary plan. A hybrid fits where uncertainty and expensive irreversible decisions come together.\n\nOnly when several trains and suppliers have to deliver one system on one date, as with the grid control system, does the Solution Train come in.',
+        'Not every piece of work needs a hybrid. The Connection Portal is pure software without decisions that cannot be undone: that fits in the train without gates. A known station in a new size fits in an ordinary plan. A hybrid fits where uncertainty and expensive irreversible decisions come together.\n\nOnly when several trains and suppliers have to deliver one system on one date, as with the grid control system, does the Solution Train come in, the layer above several trains from the lesson on the configurations.',
       ],
       pictures: [
         {
@@ -1430,7 +1434,7 @@ export default {
           options: [
             'Plan wave 3 in detail to the day now and update per PI',
             'Fix wave 3 as a milestone with criteria, detail follows per PI',
-            'Plan it when wave 2 is finished, otherwise it stays mostly guessing',
+            'Plan it when wave 2 is finished, otherwise it is mostly guesswork',
             'Outsource wave 3 to the supplier with a fixed date',
           ],
           answer: 'Fix wave 3 as a milestone with criteria, detail follows per PI',
@@ -1452,7 +1456,7 @@ export default {
             '“Those documents are there for a reason. The regulator wants to see them.”',
             '“Three questions sounds too simple for 200 stations.”',
           ],
-          model: '“What the law or the regulator requires stays. The rest is now mostly made for the gate and then not read again. And the three questions are simple, the answers are not: the real work of the teams is behind them, with test data. I prefer three good answers to 36 documents nobody reads.”',
+          model: '“What the law or the regulator requires stays. The rest is now mostly made for the gate and then not read again. And the three questions are simple, the answers are not: the real work of the teams is behind them, with test data. Better three good answers than 36 documents nobody reads.”',
           rubric: [
             'Keeps what is legally needed',
             'Shows that simple questions demand solid evidence',
@@ -1488,9 +1492,9 @@ export default {
       teach: [
         'Several Scrum teams on one product get stuck on dependencies and on merging their work. There are three well-known answers, and besides them a story that is often mistaken for a fourth. You already know one: SAFe, with the train.\n\nFor each approach you look at what it adds to Scrum and where it fits.',
         'Nexus is the lightest step from Scrum, from Ken Schwaber and Scrum.org. It is meant for roughly three to nine Scrum teams with one Product Owner and one backlog. New is an integration team, the Nexus Integration Team: the Product Owner, a Scrum Master and a few experienced people. They make sure the teams deliver one working whole every sprint.',
-        'LeSS, Large-Scale Scrum, comes from Craig Larman and Bas Vodde. It goes the other way: not adding, but leaving out. For up to about eight teams there is one Product Owner, one backlog, one sprint for all the teams. It does ask for a turn in the organisation: teams that build a customer wish from start to finish instead of one component.',
+        'LeSS, Large-Scale Scrum, comes from Craig Larman and Bas Vodde. It goes the other way: not adding, but leaving out. For up to about eight teams there is one Product Owner, one backlog, one sprint for all the teams. It does ask for a shift in the organisation: teams that build a customer wish from start to finish instead of one component.',
         'SAFe has the most structure: the train and the layers above it, with a fixed rhythm, PI Planning and roles above the teams. The “Spotify model” is not part of this: a description, not a framework. It describes how Spotify worked in 2012, with squads (teams) and tribes (groups of squads). See it as inspiration, not a recipe; later in the module you see why copying is risky.',
-        'Which fits where? For the three teams of the application portal, one product, Nexus or LeSS fit: three teams, one Product Owner, no separate layers. For the whole train of eight teams SAFe fits: many teams, hardware and regulation, with Business Owners and a regulator involved, as Maasveld chose. There is no winner. It depends on the number of teams and on how much change of the organisation you want.',
+        'Which fits where? For the three teams of the application portal, one product, Nexus or LeSS fit: three teams, one Product Owner, no separate layers. For the whole train of eight teams SAFe fits: many teams, hardware and regulation, with Business Owners and a regulator involved, as Maasveld chose. There is no winner. It depends on the number of teams and on how much organisational change you want.',
       ],
       pictures: [
         {
@@ -1526,15 +1530,15 @@ export default {
           q: 'A director calls the “Spotify model” a framework Maasveld can introduce. What is wrong with that?',
           options: [
             'It is a description of Spotify from 2012, not a framework',
-            'It no longer exists, because Spotify itself no longer works with it',
+            'It is meant for companies that build apps, not for grid operators',
             'It is a Nexus variant with other names',
             'It may not be used without a licence from Spotify',
           ],
           answer: 'It is a description of Spotify from 2012, not a framework',
-          why: 'The article described how Spotify worked at that moment and was not meant as a copyable framework. There is no Nexus variant or licence.',
+          why: 'The article described how Spotify worked at that moment and was not meant as a framework to copy. So the problem is not the industry, and there is no Nexus variant or licence.',
         },
         {
-          q: 'Maasveld has a train of eight teams with Business Owners and a regulator. Which approach fits there best according to the lesson?',
+          q: 'For eight teams Maasveld wants fixed roles above the teams, a joint planning with the Business Owners every ten weeks, and software that keeps pace with the gates of the hardware. Which approach supplies that structure?',
           options: [
             'SAFe, with the train and the layers above it',
             'Nexus, because that is the lightest approach',
@@ -1542,7 +1546,7 @@ export default {
             'The Spotify model, because it suits many teams',
           ],
           answer: 'SAFe, with the train and the layers above it',
-          why: 'SAFe supplies the structure that eight teams with Business Owners and regulation ask for. Nexus is meant for three to nine teams but without those layers, and the Spotify model is not a framework.',
+          why: 'SAFe supplies the train, the roles above the teams and the fixed rhythm with the Business Owners. Nexus fits the number of teams, but adds only an integration team; one Nexus per three teams leaves the dependencies between the groups in place, and the Spotify model is not a framework.',
         },
       ],
       situation: {
@@ -1552,7 +1556,7 @@ export default {
         rubric: [
           'Names Nexus and LeSS with their core in plain words',
           'Applies them to three teams on one product',
-          'Links the choice to the problem that bothers most',
+          'Links the choice to the problem that bothers them most',
         ],
         pushback: {
           lines: [
@@ -1590,10 +1594,10 @@ export default {
       ],
       teach: [
         'One sprint for three teams works like this in LeSS. First Sprint Planning One: representatives of the three teams choose together with the Product Owner which backlog items each team takes, and look for shared work. Then each team, usually at the same time, holds Sprint Planning Two on how they will do it.\n\nAt the end there is one shared Definition of Done and one working whole.',
-        'New compared with ordinary Scrum is the Overall Retrospective: the improvement session for the whole system. LeSS gives it at most 45 minutes per week of sprint. With sprints of 2 weeks that is 2 × 45 = 90 minutes.\n\nAbove eight teams there is LeSS Huge: the product is divided into requirement areas, areas of the customer, each with an Area Product Owner.',
+        'New compared with ordinary Scrum is the Overall Retrospective: the improvement session for the whole system. After the team retrospectives the Product Owner, the Scrum Masters, team representatives and any managers meet about the problems between the teams.\n\nAbove eight teams there is LeSS Huge: the product is divided into requirement areas, areas of the customer, each with an Area Product Owner.',
         'Nexus keeps the teams more separate and adds events. In Cross-Team Refinement the teams refine the work together and look for dependencies before they turn up in the sprint. Nexus Sprint Planning aligns the work. In the Nexus Daily Scrum representatives look at the integrated result.\n\nOne Nexus Sprint Review shows the whole instead of three separate pieces.',
         'The Nexus Integration Team makes sure every sprint produces one Integrated Increment: the working whole of what all the teams made. It does not necessarily do the integration work itself, but makes sure it happens, with tooling, agreements and coaching.\n\nAt Maasveld it consists of the Product Owner, a Scrum Master and two experienced developers.',
-        'LeSS asks for feature teams: teams that build a customer wish from start to finish, through all layers. The opposite is a component team, which builds one component, such as only the links. At Maasveld Interfaces is such a team, and the message about congestion runs past Interfaces, Connection Process and Connection Portal.\n\nFeature teams reduce handovers but ask for a turn: specialists spread out and managers lose their role as planner. Nexus asks less of that.',
+        'LeSS asks for feature teams: teams that build a customer wish from start to finish, through all layers. The opposite is a component team, which builds one component, such as only the links. At Maasveld Interfaces is such a team, and the message about congestion runs past Interfaces, Connection Process and Connection Portal.\n\nFeature teams reduce handovers but ask for a shift: specialists spread out and managers lose their role as planner. Nexus asks less of that.',
       ],
       pictures: [
         {
@@ -1604,16 +1608,20 @@ export default {
       ],
       example: {
         kind: 'worked',
-        text: 'The application portal has 3 teams of 8 people, so 3 × 8 = 24 people: ordinary LeSS, not LeSS Huge.\n\nThe wish “Applicant gets a message about congestion” has three pieces: the link with the grid model, the application flow and the screen. With component teams 3 teams each build a piece, with 2 handovers and 3 backlogs. A feature team does it with one team: the same team builds the link, the application flow and the screen, so 0 handovers.\n\nThe Overall Retrospective with sprints of 2 weeks: at most 2 × 45 = 90 minutes for all 24 people together.',
+        text: 'The application portal has 3 teams of 8 people, so 3 × 8 = 24 people: ordinary LeSS, not LeSS Huge.\n\nThe wish “Applicant gets a message about congestion” has three pieces: the link with the grid model, the application flow and the screen. With component teams 3 teams each build a piece, with 2 handovers and 3 backlogs. A feature team does it with one team: the same team builds the link, the application flow and the screen, so 0 handovers.\n\nThe Overall Retrospective is not for all 24 people: the Product Owner, the 3 Scrum Masters and 1 representative per team make 1 + 3 + 3 = 7.',
       },
       said: 'What you hear from a developer of Interfaces: “I am a specialist in the link with the grid model. Do I now have to build screens too?”',
       recall: [
         {
-          q: 'Maasveld lets the application portal run in sprints of 2 weeks according to LeSS. The Overall Retrospective lasts at most 45 minutes per week of sprint. How many minutes is that in total?',
-          number: 90,
-          tolerance: 0.5,
-          unit: 'minutes',
-          why: '2 weeks × 45 minutes = 90 minutes. For three teams together that is short, so that it is about the system and not about one team.',
+          q: 'After a sprint it turns out that the message about congestion got stuck between Interfaces and Connection Process. Each team has already held its own retrospective. Where do you discuss this in LeSS?',
+          options: [
+            'In the Overall Retrospective, after the team retrospectives',
+            'In the retrospective of the Interfaces team, where it started',
+            'In Sprint Planning Two of the two teams together',
+            'In the Sprint Review, with the stakeholders present',
+          ],
+          answer: 'In the Overall Retrospective, after the team retrospectives',
+          why: 'The Overall Retrospective follows the team retrospectives and is meant for problems between the teams. A team retrospective sees only one side of the handover, and Sprint Planning Two is about how one team does its work.',
         },
         {
           q: 'In LeSS the three teams begin the sprint. What happens in Sprint Planning One?',
@@ -1635,7 +1643,7 @@ export default {
             'The Area Product Owner of the part that does not work',
           ],
           answer: 'The Nexus Integration Team, with the Integrated Increment as its goal',
-          why: 'The Nexus Integration Team is responsible for one working whole per sprint. An RTE belongs to SAFe, and an Area Product Owner to LeSS Huge.',
+          why: 'The Nexus Integration Team is responsible for one working whole per sprint. The Product Owner orders the work but does not guard the integration alone, teams that each finish their own part are the very problem, and an Area Product Owner belongs to LeSS Huge.',
         },
         {
           q: 'The message about congestion runs past Interfaces, Connection Process and Connection Portal and gets stuck in the handover. What solves that most directly?',
@@ -1650,7 +1658,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'You walk along with the application portal at Maasveld. The team leader of Interfaces hears that you are discussing LeSS and says: “Feature teams? Then my specialism gets scattered over three teams.”',
+        scene: 'You are shadowing the application portal at Maasveld. The team leader of Interfaces hears that you are discussing LeSS and says: “Feature teams? Then my specialism gets scattered over three teams.”',
         ask: 'How do you respond to his worry?',
         model: '“Fair point: specialism must not disappear. In feature teams your knowledge is spread out, but you can keep a community where the link specialists discuss standards and difficult problems together. What changes is that a wish no longer waits for two handovers. Shall we look at how much of your work now waits for the other two teams?”',
         rubric: [
@@ -1663,7 +1671,7 @@ export default {
             '“A screen builder who does links? That is loss of quality.”',
             '“My people want to sit together. That is why they work here.”',
           ],
-          model: '“Not everyone has to be able to do everything. Each team has one or two link specialists, who teach the rest enough to help. And sitting together is valuable, I will not pass over that. Let us try it with one team and look together at what it does to quality and lead time.”',
+          model: '“Not everyone has to be able to do everything. Each team has one or two link specialists, who teach the rest enough to help. And sitting together is valuable, I will not brush that aside. Let us try it with one team and look together at what it does to quality and lead time.”',
           rubric: [
             'Corrects the misunderstanding that everyone must do everything',
             'Acknowledges the social side of his worry',
@@ -1674,7 +1682,7 @@ export default {
       sayIt: 'Explain in 60 seconds how a sprint with three teams goes in LeSS and in Nexus.',
       terms: [
         { term: 'Sprint Planning One', def: 'First part of the sprint planning in LeSS: representatives of all teams divide the backlog items with the Product Owner.' },
-        { term: 'Overall Retrospective', def: 'Improvement session for the whole system in LeSS, at most 45 minutes per week of sprint.' },
+        { term: 'Overall Retrospective', def: 'Improvement session in LeSS after the team retrospectives, for the problems between the teams and in the whole system.' },
         { term: 'Cross-Team Refinement', def: 'Event in Nexus in which teams refine the work together and look for dependencies before they turn up in the sprint.' },
         { term: 'Integrated Increment', def: 'The working whole of what all the teams of a Nexus made in the sprint.' },
         { term: 'Feature team', def: 'A team that builds a customer wish from start to finish, through all technical layers.' },
@@ -1701,8 +1709,8 @@ export default {
       teach: [
         'Scaling has two ways to deal with dependencies: coordinate better, with boards, consultation and an RTE as in SAFe, or have fewer of them. The latter is called descaling, the idea behind LeSS. Less to coordinate is better than better coordination.\n\nThe steps: find the dependencies, reduce them, coordinate what is left and adjust. Reducing works with feature teams and a simpler architecture.',
         'Conway’s law, from Melvin Conway in 1968, says why: organisations design systems that copy the communication structure of the organisation. A system built by three departments gets three seams. So team layout is design too. If you want a system with fewer seams, put the people who deliver something working together in one team.',
-        'At Maasveld Interfaces builds the links with GIS, the grid model and work management for all teams. That is efficient for the specialists but every wish runs past it. Descaling is possible: let every team build its own link, with a short community of specialists that guards the standards. That costs something, because specialism scatters and double work lurks.',
-        'The Spotify story is mostly a warning. The article by Henrik Kniberg and Anders Ivarsson (2012) itself described a snapshot, not a model to copy. Chapters are groups of people with the same craft within a tribe, guilds voluntary communities; whoever works in a squad has the line manager in the chapter, so a matrix organisation. Former employee Jeremiah Lee argued in 2020 that the model was more ideal than daily practice at Spotify itself, and that a matrix quickly blurs who decides what.',
+        'At Maasveld Interfaces builds the links with GIS, the grid model and work management for all teams. That is efficient for the specialists but every wish runs past it. Descaling is possible: let every team build its own link, with a small community of specialists that guards the standards. That costs something, because specialism scatters and double work lurks.',
+        'The Spotify story is mostly a warning. The article by Henrik Kniberg and Anders Ivarsson (2012) itself described a snapshot, not a model to copy. Chapters are groups of people with the same craft within a tribe, guilds are voluntary communities; someone who works in a squad has a line manager in the chapter, so it is a matrix organisation. Former employee Jeremiah Lee argued in 2020 that the model was more ideal than daily practice at Spotify itself, and that a matrix quickly blurs who decides what.',
         'That is also the pitfall of copying: the names change, the deciding does not. A holding company that calls its four IT departments “tribes”, with the same managers and the same way of handing out tasks, has not descaled anything.\n\nWhat stays usable: small teams with a clear mission and communities of knowledge across teams. A sharp question: which problem do you want to solve?',
       ],
       pictures: [
@@ -1768,7 +1776,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'The IT director of the holding company wants to call all departments tribes and asks you to roll out the plan. He says: “Spotify has grown enormously, so it works.”',
+        scene: 'The IT director of the holding company wants to call all departments tribes and asks you to roll out the plan. He says: “Everyone knows the Spotify model, so people will get it at once.”',
         ask: 'What do you say, without dampening his enthusiasm?',
         model: '“Good that you want to change something. Before we choose names: which problem are you solving? If teams wait for each other, reducing dependencies helps. The article itself described a snapshot, and a former employee argued later that the model was more ideal than practice at Spotify too. Let us use the ideas, not the label.”',
         rubric: [
@@ -1817,16 +1825,16 @@ export default {
       ],
       teach: [
         'Criticism of SAFe is as old as SAFe. In 2013 Ken Schwaber, co-creator of Scrum, wrote a sharp blog titled “unSAFe at any speed”. In 2018 Martin Fowler, one of the authors of the Agile Manifesto, spoke about the Agile Industrial Complex: an industry that imposes methods on people instead of letting teams choose themselves.',
-        'The most heard points: SAFe is big and adds many roles above the teams. It is often introduced from above, which clashes with the agile idea of self-management. PI Planning can become a mini waterfall if the plan for ten weeks is treated as a promise. And a large certification company stands behind it, which critics see as a conflict of interest: whoever sells the framework also judges whether it works.',
-        'The fair other side: in large organisations with many dependencies, often with hardware, regulation and suppliers, a fixed rhythm and joint planning help. SAFe gives managers a clear role, which makes introduction easier than approaches that mostly think managers away.\n\nThe evidence is thin, though. A literature review from 2018 by Putta, Paasivaara and Lassenius found mostly positive experiences, but part of the sources came from SAFe parties themselves.',
-        'At Maasveld this comes together. The dependencies are real: eight teams, a supplier, a regulator. That speaks for SAFe. But whoever mostly coordinates without reducing dependencies builds on the organisation. So the question is not SAFe or not, but which part of the framework solves a problem you have, and which part is only form.',
-        'The biggest pitfall is a cargo cult: copying the forms, such as boards, events and titles, without the working behind them. That can happen with any framework.\n\nJudge by what you see. Do teams come to their plan themselves? Is something working integrated and shown every PI? Does the plan change when something is learned? A sharp question: what did you learn in the last PI that changed the plan?',
+        'The most common points: SAFe is big and adds many roles above the teams. It is often introduced from above, which clashes with the agile idea of self-management. PI Planning can become a mini waterfall if the plan for ten weeks is treated as a promise. And a large certification company stands behind it, which critics see as a conflict of interest: whoever sells the framework also judges whether it works.',
+        'The fair other side: in large organisations with many dependencies, often with hardware, regulation and suppliers, a fixed rhythm and joint planning help. SAFe gives managers a clear role, which makes it easier to introduce than approaches that mostly leave managers out of the picture.\n\nThe evidence is thin, though. A literature review from 2018 by Putta, Paasivaara and Lassenius found mostly positive experiences, but most sources were experience reports outside science, and part of them came from SAFe parties themselves.',
+        'At Maasveld this comes together. The dependencies are real: eight teams, a supplier, a regulator. That speaks for SAFe. But whoever mostly coordinates without reducing dependencies is building organisation for its own sake. So the question is not SAFe or not, but which part of the framework solves a problem you have, and which part is only form.',
+        'The biggest pitfall is a cargo cult: copying the forms, such as boards, events and titles, without the mechanism behind them. That can happen with any framework.\n\nJudge by what you see. Do teams come to their plan themselves? Is something working integrated and shown every iteration? Does the plan change when something is learned? A sharp question: what did you learn in the last PI that changed the plan?',
       ],
       example: {
         kind: 'faded',
-        text: 'After a year you assess the SAFe introduction at Maasveld. You see three things.\n\nPI Planning is held, but the features and dates are fixed beforehand in an annual plan of the board.\n\nThe confidence vote is always 4 or higher; whoever shows a 2 is spoken to by his manager afterwards.\n\nEvery PI a working, integrated system is shown in the System Demo, and twice that led to a different order of features.',
+        text: 'After a year you assess the SAFe introduction at Maasveld. You see three things.\n\nPI Planning is held, but the features and dates are fixed beforehand in an annual plan of the board.\n\nThe confidence vote is always 4 or higher; whoever shows a 2 is spoken to by his manager afterwards.\n\nEvery iteration a working, integrated system is shown in the System Demo, and twice that led to a different order of features.',
         ask: 'Which points of criticism of SAFe apply here, and what does work?',
-        reveal: 'The board’s annual plan turns PI Planning into a formality: the mini waterfall critics mention. The confidence vote is no real vote any more if a low vote has consequences; the plan is then imposed from above. What does work: showing an integrated system every PI and adjusting the plan twice on what was learned. Advice: keep that integration and demo, and give the teams real room in the plan, with safety to voice doubt.',
+        reveal: 'The board’s annual plan turns PI Planning into a formality: the mini waterfall critics mention. The confidence vote is no real vote any more if a low vote has consequences; the plan is then imposed from above. What does work: showing an integrated system every iteration and adjusting the plan twice on what was learned. Advice: keep that integration and demo, and give the teams real room in the plan, with safety to voice doubt.',
       },
       said: 'What you hear from a senior developer: “We have SAFe, so we are agile. It says so in the annual report.”',
       recall: [
@@ -1844,7 +1852,7 @@ export default {
         {
           q: 'The agile coach says the evidence for SAFe convinces, because most published experiences are positive. What is missing in that argument?',
           options: [
-            'That negative experiences are rarely published by independent researchers',
+            'That most published experiences are about software, not about hardware',
             'That a literature review cannot support anything',
             'That part of the positive sources comes from SAFe parties themselves',
             'That the experiences are too old to still apply',
@@ -1868,19 +1876,19 @@ export default {
         {
           q: 'At Maasveld the boards, events and titles are there, but the plan never changes through what teams learn. What do you call that, and what do you ask first?',
           options: [
-            'Cargo cult; what the last PI made the plan change',
+            'Cargo cult; what in the last PI changed the plan',
             'Water-Scrum-Fall; what the gate criteria are',
             'Descaling; how many dependencies are left',
             'Agile Industrial Complex; who sold the training',
           ],
-          answer: 'Cargo cult; what the last PI made the plan change',
-          why: 'The forms were copied without the working: a cargo cult. The question whether the plan changes on what was learned tests the working. The other terms are about gates, dependencies and authority.',
+          answer: 'Cargo cult; what in the last PI changed the plan',
+          why: 'The forms were copied without the mechanism: a cargo cult. Asking whether the plan changes on what was learned tests the mechanism. The other terms are about gates, dependencies and authority.',
         },
       ],
       situation: {
         scene: 'In the steering group of Maasveld an external agile coach says: “SAFe is waterfall in an agile coat, we must stop.” Sanne Willemsen, the RTE, looks at you and says: “You have been here for half a year. What do you think?”',
         ask: 'How do you give an honest, substantiated answer?',
-        model: '“Both have a point. I see that the features are fixed beforehand in the annual plan, and then PI Planning is mostly filling in: that is the mini waterfall the coach is talking about. But I also see that we have a working system every ten weeks, and we did not have that before. My proposal: do not stop, but loosen the annual plan so that teams can really plan. In two PIs we look at whether the plan then changes more often on what we learn.”',
+        model: '“Both have a point. I see that the features are fixed beforehand in the annual plan, and then PI Planning is mostly filling in: that is the mini waterfall the coach is talking about. But I also see that we get a working system every two weeks, and we did not have that before. My proposal: do not stop, but loosen the annual plan so that teams can really plan. In two PIs we look at whether the plan then changes more often on what we learn.”',
         rubric: [
           'Gives both sides an honest point, with observations',
           'Makes a concrete proposal instead of a verdict',
@@ -1902,7 +1910,7 @@ export default {
       sayIt: 'Give in 60 seconds the two strongest points of criticism of SAFe and the two strongest arguments for it, with an example from Maasveld.',
       terms: [
         { term: 'Agile Industrial Complex', def: 'Term from Martin Fowler (2018) for an industry that imposes agile methods on people instead of letting teams choose themselves.' },
-        { term: 'Cargo cult', def: 'Copying the forms of a way of working, such as boards and titles, without the working behind them.' },
+        { term: 'Cargo cult', def: 'Copying the forms of a way of working, such as boards and titles, without the mechanism behind them.' },
         { term: 'Mini waterfall', def: 'A plan for ten weeks that is treated as a promise, so that learning no longer changes the plan.' },
       ],
     },

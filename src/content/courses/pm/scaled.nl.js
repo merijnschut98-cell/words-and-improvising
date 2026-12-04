@@ -52,9 +52,9 @@ export default {
         },
         {
           q: 'Sanne begeleidt de bijeenkomsten van alle teams van Digitaal Net, haalt obstakels weg en deelt geen taken uit. Welke rol heeft zij in de trein?',
-          options: ['Product Management', 'Business Owner', 'System Architect', 'Release Train Engineer'],
+          options: ['Product Management', 'Business Owner', 'Scrum Master van een team', 'Release Train Engineer'],
           answer: 'Release Train Engineer',
-          why: 'De Release Train Engineer is de coach van de trein. Product Management kiest de features, de Business Owners zijn zakelijk verantwoordelijk en de System Architect bewaakt de technische samenhang.',
+          why: 'De Release Train Engineer is de coach van de hele trein. Een Scrum Master doet zulk werk voor één team, niet voor de bijeenkomsten van alle teams. Product Management kiest de features en de Business Owners zijn zakelijk verantwoordelijk.',
         },
         {
           q: 'Waar is de IP-iteratie aan het eind van een PI in de eerste plaats voor bedoeld?',
@@ -263,7 +263,7 @@ export default {
       teach: [
         'Wie beslist wat? Tijdens de PI beslist iedereen over iets anders. Volgorde van features: Product Management, voor de hele trein. Volgorde van stories: de Product Owner, voor zijn eigen team. Hoe er gebouwd wordt: het team. Waarde van een objective: de Business Owners. Obstakels wegnemen: de Release Train Engineer. Zij beslist niet over de inhoud, maar zorgt dat niets de anderen blokkeert.',
         'Wat als ze het oneens zijn? Fatima (Product Management) wil “Aanvraagstatus volgen” eerst, maar Ahmed, de Product Owner van het portaalteam, ziet dat de Capaciteitscheck eerst moet. Maak dan eerst het gevolg zichtbaar: wat wacht waarop, en wat valt af als je de volgorde omdraait?\n\nDaarna beslist Product Management over de volgorde van features, met de Business Owners als het om waarde gaat. Ahmed beslist hoe zijn team de stories daarbinnen ordent.',
-        'Sanne, de RTE, maakt geen takenlijst per team. Ze houdt een lijst obstakels bij: de testomgeving van de netbewakers is niet beschikbaar, een team wacht op een besluit van een manager. Ze zoekt de eigenaar, haalt het obstakel weg of legt het bij de juiste manager neer.\n\nIn het wekelijkse overleg van de Scrum Masters, de Coach Sync, ziet ze waar afhankelijkheden schuiven. Zo stuurt ze op doorstroming van het werk, niet op taken.',
+        'Sanne, de RTE, maakt geen takenlijst per team. Ze houdt een lijst obstakels bij: de testomgeving van de controlekamer is niet beschikbaar, een team wacht op een besluit van een manager. Ze zoekt de eigenaar, haalt het obstakel weg of legt het bij de juiste manager neer.\n\nIn het wekelijkse overleg van de Scrum Masters, de Coach Sync, ziet ze waar afhankelijkheden schuiven. Zo stuurt ze op doorstroming van het werk, niet op taken.',
         'Of het werkt, zie je elke iteratie in de System Demo: alle teams laten samen één geïntegreerd geheel zien aan de belanghebbenden, ook aan de Business Owners. Geen losse teamdemo’s en geen dia’s: wat niet samenwerkt, zie je hier.\n\nHet is de hartslag van de trein. Aan Marloes hoef je niet uit te leggen dat een koppeling “bijna af” is: ze ziet in iteratie 3 of de Capaciteit-API echt data levert.',
         'Zo loopt het ritme rond: PI Planning, iteraties met System Demo, Inspect and Adapt en weer PI Planning. Inspect and Adapt valt in de IP-iteratie: een demo van de hele PI, een meting en een workshop.\n\nDe meting is de ART predictability measure: behaalde zakelijke waarde gedeeld door geplande waarde. Gepland telt alleen de beloofde objectives; een gehaald uncommitted objective telt wel mee bij behaald, dus de score kan boven 100% komen. SAFe noemt 80 tot 100% gezond. In de workshop pakt de trein één of twee grote problemen aan.',
       ],
@@ -312,7 +312,7 @@ export default {
           why: 'Gehaalde uncommitted objectives zouden de score boven 100% tillen; precies 100% zonder ooit iets extra’s wijst erop dat de teams krap beloven. Lage waarden verklaren het niet: de meting is een verhouding, dus de schaal valt weg.',
         },
         {
-          q: 'Team Koppelvlakken meldt dat het wacht op toegang tot de testomgeving van de netbewakers, die bij een andere afdeling hoort. Wat doet Sanne als RTE?',
+          q: 'Team Koppelvlakken meldt dat het wacht op toegang tot de testomgeving van de controlekamer, die bij een andere afdeling hoort. Wat doet Sanne als RTE?',
           options: [
             'Het werk van het team herverdelen over de andere teams',
             'Het team vragen om zelf een eigen testomgeving te bouwen',
@@ -398,7 +398,7 @@ export default {
         },
       ],
       teach: [
-        'Eerst de vraag welke teams in één trein horen. De beste vraag: welke teams moeten samen opleveren om een gebruiker iets werkends te geven? Bij Digitaal Net zijn dat het portaalteam, Koppelvlakken en Stationsdata, ook al zitten ze in drie afdelingen.\n\nDe wet van Conway zegt waarom: organisaties bouwen systemen die hun eigen communicatiestructuur nabootsen. Een trein langs de afdelingsgrenzen krijgt dus dezelfde knelpunten als het organigram.',
+        'Eerst de vraag welke teams in één trein horen. De beste vraag: welke teams moeten samen opleveren om een gebruiker iets werkends te geven? Bij Digitaal Net zijn dat het portaalteam, Koppelvlakken en Stationsdata, ook al zitten ze in drie afdelingen.\n\nDe wet van Conway, uit de les over descaling, zegt waarom: organisaties bouwen systemen die hun eigen communicatiestructuur nabootsen. Een trein langs de afdelingsgrenzen krijgt dus dezelfde knelpunten als het organigram.',
         'SAFe kent vier configuraties, elk met een eigen probleem. Essential SAFe lost op: teams op één product lopen niet in de pas. Het is de trein met zijn rollen, PI Planning en vaste events.\n\nLarge Solution SAFe lost op: één systeem is te groot voor één trein. Dan komt er een Solution Train: meerdere treinen en leveranciers die samen één systeem bouwen, met een eigen Solution Train Engineer, de RTE van de treinen.',
         'Portfolio SAFe lost op: geld en strategie lopen per project en per jaar. Het voegt de portfoliolaag toe, met financiering per waardestroom. Full SAFe is alle lagen samen, voor een organisatie met een groot systeem én een groot portfolio.\n\nGroter is niet beter. Een laag voegt rollen, overleg en kosten toe. Wie zes treinen in Full SAFe zet voor één product, bouwt vooral organisatie.',
         'Wanneer is een Solution Train nodig? Stel dat Maasveld het netbesturingssysteem vernieuwt: software én stationshardware, gebouwd door drie treinen en twee leveranciers, met één datum waarop alles samen moet werken. Geen enkele trein kan dat alleen. Dat is cyber-fysiek werk, en SAFe heeft er een eigen deel voor, Enterprise Solution Delivery.\n\nDigitaal Net zelf blijft één trein.',
@@ -1040,9 +1040,9 @@ export default {
       teach: [
         'Maasveld Netbeheer laat een leverancier een nieuw type slimme middenspanningsruimte bouwen, kortweg MS-ruimte: een station met schakelinstallatie, transformator en een regelaar die meetwaarden doorgeeft aan het platform van Digitaal Net. Dat is hardware. De leverancier maakt het, en daarna komt het in tientallen wijken te staan.\n\nEen fout in software herstel je in de volgende iteratie. Een fout in zo’n station wordt duurder naarmate je verder bent.',
         'Dat heet de kosten van verandering: ze stijgen bij elke stap. Een tekening aanpassen kost een paar uur. Is het ontwerp al getest, dan moet een deel van de test opnieuw. Staan er stations in de wijk, dan moet een monteur naar elke locatie.\n\nDaarom beslist hardware bij vaste momenten, en wordt er meer vooraf gepland dan je bij software gewend bent.',
-        'Dat patroon heet stage-gate, uit de agile-module bekend: fases, met tussen twee fases een poort (gate) waar het management kiest tussen doorgaan, stoppen, aanhouden of de fase overdoen. Maasveld kent vier fases: ontwerp, typetest, pilot en uitrol in golven, een golf per netgebied.\n\nDe poorten heten ontwerp akkoord, typetest geslaagd en pilot akkoord. Per golf volgt een besluit: golf vrijgegeven. Bij de typetest toont de leverancier aan één exemplaar van het ontwerp aan dat het aan de norm voldoet.',
+        'Dat patroon heet stage-gate, uit de agile-module bekend en uitgewerkt door Robert Cooper: fases, met tussen twee fases een poort (gate). Daar kiest het management uit vier besluiten: doorgaan, stoppen, aanhouden of de fase overdoen. Maasveld kent vier fases: ontwerp, typetest, pilot en uitrol in golven, een golf per netgebied.\n\nDe poorten heten ontwerp akkoord, typetest geslaagd en pilot akkoord. Per golf volgt een besluit: golf vrijgegeven. Bij de typetest bewijst de leverancier met één exemplaar van het ontwerp dat het aan de norm voldoet.',
         'De softwaretrein loopt binnen die fases. Digitaal Net bouwt de koppeling met het platform, de software voor de typetest en de software op het pilotstation, en levert daarna nieuwe versies per PI.\n\nDe leverancier test de regelaar met die software in de fabriek voordat een station vertrekt: de FAT, factory acceptance test. Na plaatsing test Maasveld op locatie nog eens: de SAT, site acceptance test. Trein en poorten raken elkaar dus bij de typetest, de FAT en de SAT.',
-        'Wat is “af” na een iteratie in een hardwarefase? Meestal geen product, maar iets om te testen of te laten zien: een tekening die je met de netwacht doorloopt, software op een proefopstelling, een resultaat van de typetest. De vraag blijft: wat hebben we deze twee weken geleerd?\n\nValkuil: een poort die een papierencontrole wordt. Vraag bij de poort: wat is er bewezen, en welke iteratie leverde dat bewijs?',
+        'Wat is “af” na een iteratie in een hardwarefase? Meestal geen product, maar iets om te testen of te laten zien: een tekening die je met de controlekamer doorloopt, software op een proefopstelling, een resultaat van de typetest. De vraag blijft: wat hebben we deze twee weken geleerd?\n\nValkuil: een poort die een papierencontrole wordt. Vraag bij de poort: wat is er bewezen, en welke iteratie leverde dat bewijs?',
       ],
       pictures: [
         {
@@ -1112,7 +1112,7 @@ export default {
             '“Mijn mensen hebben geen tijd voor elke dag een overleg.”',
             '“Wat laat je na twee weken zien? Een half station?”',
           ],
-          model: '“Een kwartier per dag, staand, om te zien wie vastloopt. Dat scheelt vaak meer tijd dan het kost. En na twee weken laat je geen half station zien, maar bijvoorbeeld software die op een proefopstelling draait, of een tekening die de netwacht doorloopt. Ook een tegenvaller is dan winst: je weet het nu.”',
+          model: '“Een kwartier per dag, staand, om te zien wie vastloopt. Dat scheelt vaak meer tijd dan het kost. En na twee weken laat je geen half station zien, maar bijvoorbeeld software die op een proefopstelling draait, of een tekening die de controlekamer doorloopt. Ook een tegenvaller is dan winst: je weet het nu.”',
           rubric: [
             'Maakt het dagelijkse overleg klein en concreet',
             'Geeft voorbeelden van wat een iteratie in hardware oplevert',
@@ -1211,7 +1211,7 @@ export default {
       situation: {
         scene: 'Bij PI Planning zegt het team Stationsdata dat het de koppeling met de regelaar nog drie iteraties wil “openhouden om te leren”. De schakelinstallatie is een long-lead item en Leon Bakker van asset management heeft inkoop nog niet gesproken.',
         ask: 'Wat zeg je tijdens de planning?',
-        model: '“Leren is goed, maar mag ik iets vragen? De schakelinstallatie heeft 16 weken levertijd en golf 1 start in week 40. Volgens mijn berekening moet de design freeze uiterlijk in week 6. Kunnen we met inkoop terugrekenen en dat als mijlpaal op het bord zetten? Wat daarna nog kan veranderen is de software, zolang de koppelvlakken kloppen.”',
+        model: '“Leren is goed, maar mag ik iets vragen? De schakelinstallatie heeft 16 weken levertijd en golf 1 start in week 40. Volgens mijn berekening moet de design freeze uiterlijk in week 6. Kunnen we met inkoop terugrekenen en dat als mijlpaal op het bord zetten? Het berichtformaat van de regelaar is een koppelvlak, dat moet dan ook vast. Wat daarna nog kan veranderen, is de software erachter.”',
         rubric: [
           'Brengt het als vraag, niet als verwijt',
           'Rekent terug met levertijd en startdatum',
@@ -1240,11 +1240,11 @@ export default {
     },
     {
       id: 'pm.scaled.integration',
-      gist: 'Integreer zo vaak als het geld toelaat: tussen de fysieke rondes met een simulator, en laat het PI-ritme meebewegen met die rondes.',
+      gist: 'Integreer zo vaak als het geld toelaat: tussen de fysieke rondes met een simulator, en laat een PI eindigen vlak na een fysieke ronde.',
       title: 'Hardware en software laten samenkomen',
       pre: [
         {
-          q: 'De software van de regelaar wordt elke twee weken nieuw, maar het eerste pilotstation staat er pas over vier maanden. Hoe test je de software intussen als systeem?',
+          q: 'De software van de regelaar wordt elke twee weken nieuw, maar het eerste pilotstation staat er pas in week 22. Hoe test je de software tot dan als systeem?',
           options: [
             'Wachten tot het pilotstation er staat, dan pas testen',
             'De echte regelaar tegen een gesimuleerd station laten draaien',
@@ -1257,32 +1257,36 @@ export default {
       ],
       teach: [
         'Een integratiepunt is een moment waarop hardware, elektronica en software samenkomen en als één systeem worden getest. Software integreer je liefst dagelijks. Een fysiek station is duur en komt maar een paar keer beschikbaar, dus die momenten plan je bewust.\n\nSAFe zegt ongeveer: integreer zo vaak als economisch zinvol is. Vaker betekent eerder ontdekken dat iets niet past, maar elke fysieke ronde kost geld en tijd.',
-        'Maasveld heeft drie fysieke rondes in twaalf maanden: de typetest in maand 4, het pilotstation in maand 8 en de eerste serie in maand 11. Elke ronde is een integratiepunt en meestal ook input voor een poort.\n\nWat alleen daar zichtbaar wordt: warmte in de kast, vocht en het gedrag aan het echte net. Een simulatie bootst dat nooit helemaal na.',
-        'Tussen de rondes ga je virtueel integreren: testen met modellen in plaats van echte onderdelen, zoals een simulatie of een digitale tweeling, een model dat zich gedraagt als het echte station. Bij hardware-in-the-loop draait de echte regelaar tegen een gesimuleerd station op een computer.\n\nHet Systeemteam van Digitaal Net heeft al een testomgeving met een simulator van de netwacht. Voeg een stationssimulator toe, en de regelaar kan elke iteratie integreren zonder dat er een station staat.',
-        'Het geheel zie je in de System Demo van elke iteratie, bekend van de les over de rollen: in hardware deels gesimuleerd, op vaste momenten fysiek. Je kunt het PI-ritme op de rondes afstemmen. PI’s duren 8 tot 12 weken, dus je kunt er een paar weken bij of af doen. Laat de tweede PI eindigen met het pilotstation, dan toont de System Demo het echte station.',
+        'Maasveld heeft drie fysieke rondes voor de start van golf 1 in week 40: de typetest in week 14, het pilotstation in week 22 en de FAT van de eerste serie, geslaagd in week 37. Elke ronde is een integratiepunt en meestal ook input voor een poort.\n\nWat alleen daar zichtbaar wordt: warmte in de kast, vocht en het gedrag aan het echte net. Een simulatie bootst dat nooit helemaal na.',
+        'Tussen de rondes ga je virtueel integreren: testen met modellen in plaats van echte onderdelen, zoals een simulatie of een digitale tweeling, een model dat zich gedraagt als het echte station. Bij hardware-in-the-loop draait de echte regelaar tegen een gesimuleerd station op een computer.\n\nHet Systeemteam van Digitaal Net heeft al een testomgeving met een simulator van de controlekamer. Voeg een stationssimulator toe, en de regelaar kan elke iteratie integreren zonder dat er een station staat.',
+        'Het geheel zie je in de System Demo van elke iteratie, bekend van de les over de rollen: in hardware deels gesimuleerd, op vaste momenten fysiek. Je kunt ook het PI-ritme op de rondes afstemmen. PI’s duren 8 tot 12 weken, dus je kunt er een paar weken bij of af doen. Laat een PI eindigen vlak na het pilotstation: dan ziet Inspect and Adapt het echte station, en plant de trein de volgende PI met wat de pilot leerde.',
         'Dit kost iets: een stationssimulator vraagt weken werk van het Systeemteam, en een extra fysieke ronde kost een extra station. Weeg dat tegen wat een late fout kost.\n\nDe grootste valkuil is integratie aan het eind: elk team bouwt apart en alles komt pas in de laatste maanden samen. Hoe groter de batch, hoe later je fouten ziet. Vraag: wanneer draaide de regelaar voor het laatst met het platform samen, en wat leerde je daarvan?',
       ],
       pictures: [
         {
           id: 'pm.scaled.integration.points',
           after: 1,
-          alt: 'Tijdlijn van twaalf maanden: de simulator vanaf maand 1, typetest in maand 4, pilotstation in maand 8 en eerste serie in maand 11.',
+          alt: 'Tijdlijn tot de start van golf 1: de simulator vanaf week 4, typetest in week 14, pilotstation in week 22 en FAT van de eerste serie in week 37.',
         },
       ],
       example: {
         kind: 'faded',
-        text: 'Maasveld test de software van de regelaar tot nu toe alleen op de drie fysieke rondes: typetest, pilotstation en eerste serie. Dat zijn 3 integratiepunten in 12 maanden, één per vier maanden.\n\nBij de typetest blijkt dat de regelaar de meldingen van de beveiliging in een andere volgorde doorgeeft dan het platform verwacht. De schermen van de netwacht tonen daardoor een verkeerd alarm. Herstel kost 5 weken en de poort schuift op.',
+        text: 'Maasveld test de software van de regelaar tot nu toe alleen op de drie fysieke rondes: typetest, pilotstation en eerste serie. Dat zijn 3 integratiepunten in 40 weken, ruwweg één per drie maanden.\n\nBij de typetest in week 14 blijkt dat de regelaar de meldingen van de beveiliging in een andere volgorde doorgeeft dan het platform verwacht. De schermen van de controlekamer tonen daardoor een verkeerd alarm. Herstel kost 5 weken en de poort schuift op.',
         ask: 'Hoe vergroot je het aantal integratiepunten zonder extra stations, en wat blijft alleen fysiek te zien?',
-        reveal: 'Met virtuele integratie tussen de rondes. Een stationssimulator laat de echte regelaar elke iteratie tegen een gesimuleerd station draaien: 12 maanden is zo’n 26 iteraties, dus zo’n 26 integratiepunten naast de 3 fysieke rondes. Een volgordefout als deze komt dan in week 2 of 4 boven, niet in maand 4. De fysieke rondes blijven nodig voor wat een simulatie niet laat zien, zoals warmte, vocht en het echte net. De simulator kost wat werk van het Systeemteam; dat weeg je tegen vijf weken herstel plus een verschoven poort.',
+        reveal: 'Met virtuele integratie tussen de rondes. Een stationssimulator laat de echte regelaar elke iteratie tegen een gesimuleerd station draaien. Is hij klaar in week 4, dan geeft dat tot week 40 nog 18 iteraties, dus 18 integratiepunten naast de 3 fysieke rondes. Een volgordefout als deze komt dan in week 6 of 8 boven, niet in week 14. De fysieke rondes blijven nodig voor wat een simulatie niet laat zien, zoals warmte, vocht en het echte net. De simulator kost wat werk van het Systeemteam; dat weeg je tegen vijf weken herstel plus een verschoven poort.',
       },
-      said: 'Wat je hoort van een besturingstechnicus: “Op mijn laptop werkt alles. Maar het echte station zie ik pas in maand 8.”',
+      said: 'Wat je hoort van een besturingstechnicus: “Op mijn laptop werkt alles. Maar het echte station zie ik pas in week 22.”',
       recall: [
         {
-          q: 'Een project duurt 48 weken met iteraties van 2 weken en drie fysieke rondes. Elke iteratie draait de regelaar tegen de simulator. Hoeveel integratiepunten zijn dat in totaal, de fysieke rondes meegeteld?',
-          number: 27,
-          tolerance: 0.5,
-          unit: 'integratiepunten',
-          why: '48 / 2 = 24 iteraties met de simulator, plus 3 fysieke rondes = 27 integratiepunten.',
+          q: 'Je bent RTE. Koppelvlakken en Stationsdata willen hun delen pas in iteratie 4 samenvoegen, omdat elke tussentijdse koppeling op de simulator een dag kost. Wat adviseer je?',
+          options: [
+            'Elke iteratie samenvoegen op de simulator, met de System Demo',
+            'In iteratie 4 samenvoegen, dan test je het geheel maar één keer',
+            'Elk team toont zijn eigen deel; samenvoegen volgt bij de pilot',
+            'Een extra fysieke ronde in iteratie 4, zodat het echt getest is',
+          ],
+          answer: 'Elke iteratie samenvoegen op de simulator, met de System Demo',
+          why: 'Een dag per iteratie is weinig tegenover een fout die pas in iteratie 4 opduikt, als er geen tijd meer is om te herstellen: hoe groter de batch, hoe later je fouten ziet. Eén keer testen lijkt goedkoper, maar schuift het risico naar het eind van de PI, en een fysieke ronde kost een station.',
         },
         {
           kind: 'best',
@@ -1298,15 +1302,15 @@ export default {
           why: 'Een volgorde van meldingen is software tegen software: de simulator vindt dat elke iteratie. Was de grootste zorg warmte of het gedrag aan het net, dan won het proefstation, want dat laat alleen een fysiek station zien.',
         },
         {
-          q: 'Het pilotstation staat gepland in week 12, twee weken na het einde van PI 2. Dan toont de System Demo van die PI geen echt station. Wat is een verstandige aanpassing?',
+          q: 'Je bent RTE. Het pilotstation staat in week 22, twee weken na het einde van PI 2 in week 20. Zo plant de trein PI 3 zonder de uitkomst van de pilot. Wat is een verstandige aanpassing?',
           options: [
             'De pilot naar voren schuiven, ook al is het station dan niet klaar',
-            'De System Demo van PI 2 overslaan tot de pilot er is',
+            'Inspect and Adapt van PI 2 overslaan tot de pilot er is',
             'PI 2 twee weken verlengen, zodat hij eindigt met het pilotstation',
             'Een extra PI van twee weken tussenvoegen voor de pilot',
           ],
           answer: 'PI 2 twee weken verlengen, zodat hij eindigt met het pilotstation',
-          why: 'Een PI duurt 8 tot 12 weken, dus verlengen van 10 naar 12 kan en brengt de System Demo bij het echte station. Een kortere PI of een extra PI past niet in dat bereik, en de demo overslaan haalt de integratie juist weg.',
+          why: 'Een PI duurt 8 tot 12 weken, dus PI 2 van 10 naar 12 weken verlengen kan: dan ziet Inspect and Adapt het echte station en plant de trein PI 3 met wat de pilot leerde. Een PI van twee weken past niet in dat bereik, en Inspect and Adapt overslaan haalt juist het leren weg.',
         },
         {
           q: 'Een collega wil de simulator schrappen omdat de fysieke rondes toch alles laten zien. Welke fout vindt alleen een fysieke ronde en geen simulator?',
@@ -1314,7 +1318,7 @@ export default {
             'Een afwijkend berichtformaat tussen regelaar en platform',
             'Een verkeerde volgorde van de meldingen aan het platform',
             'Te veel warmte in de kast bij volle belasting',
-            'Een fout in de schermen van de netwacht',
+            'Een fout in de schermen van de controlekamer',
           ],
           answer: 'Te veel warmte in de kast bij volle belasting',
           why: 'Warmte, vocht en het gedrag aan het echte net vragen een fysiek station. Berichtformaten, volgorde van meldingen en schermen zijn software tegen software, en die vindt een simulator elke iteratie.',
@@ -1323,7 +1327,7 @@ export default {
       situation: {
         scene: 'Sanne Willemsen, de RTE, legt voor dat Systeemteam drie weken nodig heeft om een stationssimulator te bouwen. Leon Bakker van asset management zegt: “Een simulator is nooit het echte station. Wacht op het pilotstation, dat is eerlijker.”',
         ask: 'Hoe weeg je dat, en wat adviseer je?',
-        model: '“Allebei hebben een punt. Een simulator toont geen warmte of het echte net, dus de pilot blijft nodig. Maar volgorde- en formaatfouten vindt de simulator elke iteratie, in plaats van in maand 8. Één fout kost vijf weken en een verschoven poort, drie weken bouwen verdient zich dan snel terug. Mijn advies: bouwen, klein beginnen, en de pilot houden voor wat alleen fysiek te zien is.”',
+        model: '“Allebei hebben een punt. Een simulator toont geen warmte of het echte net, dus de pilot blijft nodig. Maar volgorde- en formaatfouten vindt de simulator elke iteratie, in plaats van pas bij de pilot in week 22. Eén fout kost vijf weken en een verschoven poort, drie weken bouwen verdient zich dan snel terug. Mijn advies: bouwen, klein beginnen, en de pilot houden voor wat alleen fysiek te zien is.”',
         rubric: [
           'Erkent wat alleen een fysiek station laat zien',
           'Weegt de bouwkosten tegen de kosten van een late fout',
@@ -1334,7 +1338,7 @@ export default {
             '“Wie betaalt dat? Het Systeemteam heeft al een volle planning.”',
             '“Een simulator is nooit zoals het echte station. Dan testen we het verkeerde.”',
           ],
-          model: '“Dan begin ik klein: alleen de meldingen van de beveiliging, niet het hele station. Zet de drie weken naast de vijf weken herstel van een volgordefout, en laat de Business Owners kiezen. En de simulator hoeft niet perfect te zijn: hij moet de fouten vinden die we nu pas in maand 4 zien.”',
+          model: '“Dan begin ik klein: alleen de meldingen van de beveiliging, niet het hele station. Zet de drie weken naast de vijf weken herstel van een volgordefout, en laat de Business Owners kiezen. En de simulator hoeft niet perfect te zijn: hij moet de fouten vinden die we nu pas bij de typetest in week 14 zien.”',
           rubric: [
             'Stelt een kleine eerste versie voor',
             'Vergelijkt met de kosten van late fouten',
@@ -1369,10 +1373,10 @@ export default {
       ],
       teach: [
         'In een goede hybride blijven poorten voor grote, onomkeerbare beslissingen, zoals de bestelling van 200 stations. Binnen de fases werkt de trein in PI’s. Wat verandert, zijn de poortcriteria: niet de poort op documenten, maar de poort op bewijs.\n\nWat ligt er? Bij documenten 36 documenten, met als maat het percentage documenten klaar. Bij bewijs de resultaten van de typetest en de SAT, met als maat de weggenomen risico’s. De bron is dan niet een dossier voor de poort, maar de demo’s van de iteraties.',
-        'Cooper kent ook soepeler uitkomsten dan ja of nee, zoals een voorwaardelijke go: doorgaan, op voorwaarde dat iets vóór een afgesproken moment alsnog is aangetoond. Maasveld kan golf 1 vrijgeven op voorwaarde dat de nieuwe firmware vóór golf 2 de SAT haalt. Dat beperkt het risico en houdt het tempo.',
+        'Naast doorgaan, stoppen, aanhouden en overdoen beschrijft Cooper voor snelle processen ook een voorwaardelijke go: doorgaan, op voorwaarde dat iets vóór een afgesproken moment alsnog is aangetoond. Maasveld kan golf 1 vrijgeven op voorwaarde dat de nieuwe firmware vóór golf 2 de SAT haalt. Dat beperkt het risico en houdt het tempo.',
         'De grootste valkuil heet Water-Scrum-Fall, een term van Dave West (Forrester, 2011): agile in het midden, maar eisen en budget vooraf vast en een lange test- en opleverfase erna. De teams voelen zich agile, maar wat ze leren heeft geen invloed op de beslissingen.\n\nRolling wave planning helpt: dichtbij in detail, verder weg grof. PI Planning plant tien weken in detail; golf 3 staat als mijlpaal met criteria op het bord.',
-        'Maak de zeggenschap helder. De Product Owners en Product Management bepalen de volgorde van het werk in de trein. De poort is van de Business Owners en asset management samen. Meet wat telt: weggenomen risico’s, geslaagde tests, reacties van de netwacht, niet het percentage afgeronde documenten. Vraag bij elke poort: welke risico’s staan nog open, en welke iteratie pakt ze aan?',
-        'Niet elk werk heeft een hybride nodig. Het Aansluitportaal is pure software zonder onomkeerbare beslissingen: dat past in de trein zonder poorten. Een bekend station in een nieuwe maat past in een gewoon plan. Een hybride past waar onzekerheid én dure onomkeerbare beslissingen samenkomen.\n\nPas als meerdere treinen en leveranciers één systeem op één datum moeten opleveren, zoals bij het netbesturingssysteem, komt de Solution Train erbij.',
+        'Maak de zeggenschap helder. De Product Owners en Product Management bepalen de volgorde van het werk in de trein. De poort is van de Business Owners en asset management samen. Meet wat telt: weggenomen risico’s, geslaagde tests, reacties van de controlekamer, niet het percentage afgeronde documenten. Vraag bij elke poort: welke risico’s staan nog open, en welke iteratie pakt ze aan?',
+        'Niet elk werk heeft een hybride nodig. Het Aansluitportaal is pure software zonder onomkeerbare beslissingen: dat past in de trein zonder poorten. Een bekend station in een nieuwe maat past in een gewoon plan. Een hybride past waar onzekerheid én dure onomkeerbare beslissingen samenkomen.\n\nPas als meerdere treinen en leveranciers één systeem op één datum moeten opleveren, zoals bij het netbesturingssysteem, komt de Solution Train erbij, de laag boven meerdere treinen uit de les over de configuraties.',
       ],
       pictures: [
         {
@@ -1385,7 +1389,7 @@ export default {
         kind: 'faded',
         text: 'Poort 3 van Maasveld, pilot akkoord, heeft een checklist van 36 documenten, 3 weken werk om ze rond te krijgen. De demo’s van de iteraties worden bij de poort niet gebruikt.\n\nTijdens de SAT bleek dat de regelaar bij lage temperatuur opnieuw opstart. Een monteur had dat in de demo van iteratie 3 al gemeld, maar het stond nergens in de poortdocumenten.',
         ask: 'Wat verander je aan poort 3 en aan de koppeling tussen demo’s en poort, en wat laat je staan?',
-        reveal: 'De poort meet compleetheid van documenten in plaats van bewijs. Voorstel: criteria op resultaten van de typetest en de SAT, weggenomen risico’s en reacties van de netwacht, en de documenten beperken tot wat de wet of de beslissing nodig heeft. De demo’s worden de bron van bewijs: een melding zoals die van de monteur komt op een risicolijst die bij de poort verplicht besproken wordt. De beslissing blijft bij de Business Owners en asset management. Zo wordt Water-Scrum-Fall een echte hybride.',
+        reveal: 'De poort meet compleetheid van documenten in plaats van bewijs. Voorstel: criteria op resultaten van de typetest en de SAT, weggenomen risico’s en reacties van de controlekamer, en de documenten beperken tot wat de wet of de beslissing nodig heeft. De demo’s worden de bron van bewijs: een melding zoals die van de monteur komt op een risicolijst die bij de poort verplicht besproken wordt. De beslissing blijft bij de Business Owners en asset management. Zo wordt Water-Scrum-Fall een echte hybride.',
       },
       said: 'Wat je hoort van een projectleider: “We doen iteraties, en na elke iteratie vul ik het poortdossier verder in. Niemand leest de demo’s.”',
       recall: [
@@ -1441,7 +1445,7 @@ export default {
       situation: {
         scene: 'Je presenteert je analyse aan Marloes van Dijk en Leon Bakker. Marloes, Business Owner, zegt: “Je zegt dat onze poort papierwerk is geworden. Maar ik moet toch kunnen beslissen voordat Maasveld 200 stations bestelt?”',
         ask: 'Hoe beantwoord je haar?',
-        model: '“Zeker, die beslissing blijft bij jou en asset management. Mijn voorstel is dat je bij die poort niet 36 documenten krijgt, maar antwoord op drie vragen: wat is bewezen met tests en de netwacht, welke risico’s staan nog open, en wat kost wachten? Het bewijs komt uit de demo’s, die er al zijn. Dan beslis je op betere informatie, en sneller.”',
+        model: '“Zeker, die beslissing blijft bij jou en asset management. Mijn voorstel is dat je bij die poort niet 36 documenten krijgt, maar antwoord op drie vragen: wat is bewezen met tests en de controlekamer, welke risico’s staan nog open, en wat kost wachten? Het bewijs komt uit de demo’s, die er al zijn. Dan beslis je op betere informatie, en sneller.”',
         rubric: [
           'Bevestigt dat de beslissing bij haar blijft',
           'Stelt bewijsgerichte poortcriteria voor',
@@ -1526,15 +1530,15 @@ export default {
           q: 'Een directeur noemt het “Spotify-model” een raamwerk dat Maasveld kan invoeren. Wat klopt er niet aan?',
           options: [
             'Het is een beschrijving van Spotify uit 2012, geen raamwerk',
-            'Het bestaat niet meer, want Spotify werkt er zelf niet meer mee',
+            'Het is bedoeld voor bedrijven die apps bouwen, niet voor netbeheer',
             'Het is een Nexus-variant met andere namen',
             'Het mag niet gebruikt worden zonder licentie van Spotify',
           ],
           answer: 'Het is een beschrijving van Spotify uit 2012, geen raamwerk',
-          why: 'Het artikel beschreef hoe Spotify op dat moment werkte en was niet bedoeld als kopieerbaar raamwerk. Een Nexus-variant of een licentie bestaat er niet.',
+          why: 'Het artikel beschreef hoe Spotify op dat moment werkte en was niet bedoeld als kopieerbaar raamwerk. Het probleem is dus niet de branche, en een Nexus-variant of een licentie bestaat er niet.',
         },
         {
-          q: 'Maasveld heeft een trein van acht teams met Business Owners en een toezichthouder. Welke aanpak past daar volgens de les het best?',
+          q: 'Maasveld wil voor acht teams vaste rollen boven de teams, elke tien weken een gezamenlijke planning met de Business Owners, en software die meeloopt met de poorten van de hardware. Welke aanpak levert die structuur?',
           options: [
             'SAFe, met de trein en de lagen erboven',
             'Nexus, omdat dat de lichtste aanpak is',
@@ -1542,7 +1546,7 @@ export default {
             'Het Spotify-model, omdat het bij veel teams past',
           ],
           answer: 'SAFe, met de trein en de lagen erboven',
-          why: 'SAFe levert de structuur die acht teams met Business Owners en regelgeving vragen. Nexus is bedoeld voor drie tot negen teams maar zonder die lagen, en het Spotify-model is geen raamwerk.',
+          why: 'SAFe levert de trein, de rollen boven de teams en het vaste ritme met de Business Owners. Nexus past bij het aantal teams, maar voegt alleen een integratieteam toe; een Nexus per drie teams laat de afhankelijkheden tussen de groepjes liggen, en het Spotify-model is geen raamwerk.',
         },
       ],
       situation: {
@@ -1590,7 +1594,7 @@ export default {
       ],
       teach: [
         'Één sprint voor drie teams werkt in LeSS zo. Eerst Sprint Planning One: vertegenwoordigers van de drie teams kiezen samen met de Product Owner welke backlogitems elk team oppakt, en zoeken gedeeld werk. Daarna houdt elk team, meestal tegelijk, Sprint Planning Two over hoe ze het doen.\n\nAan het eind is er één gezamenlijke Definition of Done en één werkend geheel.',
-        'Nieuw ten opzichte van gewone Scrum is de Overall Retrospective: de verbetersessie voor het hele systeem. LeSS geeft er hooguit 45 minuten per week sprint voor. Bij sprints van 2 weken is dat dus 2 × 45 = 90 minuten.\n\nBoven acht teams is er LeSS Huge: het product wordt opgedeeld in requirement areas, klantgebieden, elk met een Area Product Owner.',
+        'Nieuw ten opzichte van gewone Scrum is de Overall Retrospective: de verbetersessie voor het hele systeem. Na de retrospectives van de teams komen de Product Owner, de Scrum Masters, vertegenwoordigers van de teams en eventuele managers samen voor de problemen tussen de teams.\n\nBoven acht teams is er LeSS Huge: het product wordt opgedeeld in requirement areas, klantgebieden, elk met een Area Product Owner.',
         'Nexus houdt de teams meer los van elkaar en voegt events toe. In Cross-Team Refinement verfijnen de teams samen het werk en zoeken ze afhankelijkheden vóórdat die in de sprint opduiken. Nexus Sprint Planning stemt het werk af. In de Nexus Daily Scrum kijken vertegenwoordigers naar het geïntegreerde resultaat.\n\nÉén Nexus Sprint Review laat het geheel zien in plaats van drie losse stukken.',
         'Het Nexus Integration Team zorgt dat elke sprint één Integrated Increment oplevert: het werkende geheel van wat alle teams maakten. Het doet niet per se zelf het integratiewerk, maar zorgt dat het gebeurt, met gereedschap, afspraken en coaching.\n\nBij Maasveld bestaat het uit de Product Owner, een Scrum Master en twee ervaren ontwikkelaars.',
         'LeSS vraagt feature teams: teams die een klantwens van begin tot eind bouwen, door alle lagen. Het tegendeel is een component team, dat één onderdeel bouwt, zoals alleen de koppelingen. Bij Maasveld is Koppelvlakken zo’n team, en de melding bij congestie loopt langs Koppelvlakken, Aansluitproces en Aansluitportaal.\n\nFeature teams verminderen overdrachten maar vragen een omslag: specialisten verspreiden zich en managers verliezen hun rol als planner. Nexus vraagt dat minder.',
@@ -1604,16 +1608,20 @@ export default {
       ],
       example: {
         kind: 'worked',
-        text: 'Het aanvraagportaal telt 3 teams van 8 mensen, dus 3 × 8 = 24 mensen: gewone LeSS, geen LeSS Huge.\n\nDe wens “Aanvrager krijgt een melding bij congestie” heeft drie bouwstukken: de koppeling met het netmodel, de aanvraagflow en het scherm. Met componentteams bouwen er 3 teams elk een stuk, met 2 overdrachten en 3 backlogs. Een feature team doet het met één team: hetzelfde team bouwt de koppeling, de aanvraagflow en het scherm, dus 0 overdrachten.\n\nDe Overall Retrospective bij sprints van 2 weken: hooguit 2 × 45 = 90 minuten voor alle 24 mensen samen.',
+        text: 'Het aanvraagportaal telt 3 teams van 8 mensen, dus 3 × 8 = 24 mensen: gewone LeSS, geen LeSS Huge.\n\nDe wens “Aanvrager krijgt een melding bij congestie” heeft drie bouwstukken: de koppeling met het netmodel, de aanvraagflow en het scherm. Met componentteams bouwen er 3 teams elk een stuk, met 2 overdrachten en 3 backlogs. Een feature team doet het met één team: hetzelfde team bouwt de koppeling, de aanvraagflow en het scherm, dus 0 overdrachten.\n\nDe Overall Retrospective is niet voor alle 24 mensen: de Product Owner, de 3 Scrum Masters en 1 vertegenwoordiger per team zijn er samen 1 + 3 + 3 = 7.',
       },
       said: 'Wat je hoort van een ontwikkelaar van Koppelvlakken: “Ik ben specialist in de koppeling met het netmodel. Moet ik nu ook schermen gaan bouwen?”',
       recall: [
         {
-          q: 'Maasveld gaat het aanvraagportaal in sprints van 2 weken laten draaien volgens LeSS. De Overall Retrospective duurt hooguit 45 minuten per week sprint. Hoeveel minuten is dat in totaal?',
-          number: 90,
-          tolerance: 0.5,
-          unit: 'minuten',
-          why: '2 weken × 45 minuten = 90 minuten. Voor drie teams samen is dat kort, zodat het over het systeem gaat en niet over één team.',
+          q: 'Na een sprint blijkt dat de melding bij congestie bleef hangen tussen Koppelvlakken en Aansluitproces. Elk team heeft zijn eigen retrospective al gehouden. Waar bespreek je dit in LeSS?',
+          options: [
+            'In de Overall Retrospective, na de teamretrospectives',
+            'In de retrospective van Koppelvlakken, waar het misging',
+            'In Sprint Planning Two van de twee teams samen',
+            'In de Sprint Review, met de belanghebbenden erbij',
+          ],
+          answer: 'In de Overall Retrospective, na de teamretrospectives',
+          why: 'De Overall Retrospective volgt op de teamretrospectives en is er voor problemen tussen de teams. Een teamretrospective ziet maar één kant van de overdracht, en Sprint Planning Two gaat over hoe één team zijn werk doet.',
         },
         {
           q: 'In LeSS beginnen de drie teams aan de sprint. Wat gebeurt er in Sprint Planning One?',
@@ -1635,7 +1643,7 @@ export default {
             'De Area Product Owner van het deel dat niet werkt',
           ],
           answer: 'Het Nexus Integration Team, met het Integrated Increment als doel',
-          why: 'Het Nexus Integration Team is verantwoordelijk voor één werkend geheel per sprint. Een RTE hoort bij SAFe, en een Area Product Owner bij LeSS Huge.',
+          why: 'Het Nexus Integration Team is verantwoordelijk voor één werkend geheel per sprint. De Product Owner ordent het werk maar bewaakt de integratie niet alleen, teams die elk hun eigen deel afmaken zijn juist het probleem, en een Area Product Owner hoort bij LeSS Huge.',
         },
         {
           q: 'De melding bij congestie loopt langs Koppelvlakken, Aansluitproces en Aansluitportaal en blijft in de overdracht hangen. Wat lost dat het meest rechtstreeks op?',
@@ -1674,7 +1682,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit hoe een sprint met drie teams verloopt in LeSS en in Nexus.',
       terms: [
         { term: 'Sprint Planning One', def: 'Eerste deel van de sprintplanning in LeSS: vertegenwoordigers van alle teams verdelen met de Product Owner de backlogitems.' },
-        { term: 'Overall Retrospective', def: 'Verbetersessie voor het hele systeem in LeSS, hooguit 45 minuten per week sprint.' },
+        { term: 'Overall Retrospective', def: 'Verbetersessie in LeSS na de teamretrospectives, voor de problemen tussen de teams en in het hele systeem.' },
         { term: 'Cross-Team Refinement', def: 'Event in Nexus waarin teams samen het werk verfijnen en afhankelijkheden zoeken voordat die in de sprint opduiken.' },
         { term: 'Integrated Increment', def: 'Het werkende geheel van wat alle teams van een Nexus in de sprint maakten.' },
         { term: 'Feature team', def: 'Team dat een klantwens van begin tot eind bouwt, door alle technische lagen heen.' },
@@ -1701,7 +1709,7 @@ export default {
       teach: [
         'Opschalen kent twee manieren om afhankelijkheden aan te pakken: beter coördineren, met borden, overleg en een RTE zoals in SAFe, of er minder hebben. Dat laatste heet descaling, het idee achter LeSS. Minder te coördineren is beter dan beter coördineren.\n\nDe stappen: afhankelijkheden vinden, ze verminderen, wat overblijft coördineren en bijsturen. Verminderen gaat met feature teams en een eenvoudiger architectuur.',
         'De wet van Conway, van Melvin Conway uit 1968, zegt waarom: organisaties ontwerpen systemen die de communicatiestructuur van de organisatie kopiëren. Een systeem met drie afdelingen krijgt drie naden. Teamindeling is dus ook ontwerp. Wil je een systeem met minder naden, zet dan de mensen die samen iets werkends opleveren in één team.',
-        'Bij Maasveld bouwt Koppelvlakken de koppelingen met GIS, netmodel en werkbeheer voor alle teams. Dat is efficiënt voor de specialisten maar elke wens loopt er langs. Descalen kan: laat elk team zijn eigen koppeling bouwen, met een korte gemeenschap van specialisten die standaarden bewaakt. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer.',
+        'Bij Maasveld bouwt Koppelvlakken de koppelingen met GIS, netmodel en werkbeheer voor alle teams. Dat is efficiënt voor de specialisten maar elke wens loopt er langs. Descalen kan: laat elk team zijn eigen koppeling bouwen, met een kleine gemeenschap van specialisten die de standaarden bewaakt. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer.',
         'Het Spotify-verhaal is vooral een waarschuwing. Het artikel van Henrik Kniberg en Anders Ivarsson (2012) beschreef zelf een momentopname, geen model om te kopiëren. Chapters zijn vakgroepen binnen een tribe, guilds vrijwillige gemeenschappen; wie in een squad werkt, heeft zijn lijnmanager in de chapter, dus een matrixorganisatie. Oud-medewerker Jeremiah Lee betoogde in 2020 dat het model ook bij Spotify zelf meer ideaal dan dagelijkse praktijk was, en dat een matrix snel onduidelijk maakt wie waarover beslist.',
         'Dat is ook de valkuil van kopiëren: de namen veranderen, het beslissen niet. Een holding die haar vier ICT-afdelingen “tribes” noemt, met dezelfde managers en dezelfde manier van taken uitdelen, heeft niets gedescaled.\n\nBruikbaar blijft: kleine teams met een duidelijke missie en kennisgemeenschappen over teams heen. Een scherpe vraag: welk probleem wil je oplossen?',
       ],
@@ -1768,7 +1776,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'De ICT-directeur van de holding wil alle afdelingen tribes noemen en vraagt je het plan uit te rollen. Hij zegt: “Spotify is enorm gegroeid, dus het werkt.”',
+        scene: 'De ICT-directeur van de holding wil alle afdelingen tribes noemen en vraagt je het plan uit te rollen. Hij zegt: “Iedereen kent het Spotify-model, dus de mensen snappen het meteen.”',
         ask: 'Wat zeg je, zonder zijn enthousiasme te smoren?',
         model: '“Goed dat je iets wilt veranderen. Voordat we namen kiezen: welk probleem los je op? Wachten teams op elkaar, dan helpt het verminderen van afhankelijkheden. Het artikel zelf beschreef een momentopname, en een oud-medewerker betoogde later dat het model ook bij Spotify meer ideaal dan praktijk was. Laten we de ideeën gebruiken, niet het etiket.”',
         rubric: [
@@ -1818,15 +1826,15 @@ export default {
       teach: [
         'Kritiek op SAFe is zo oud als SAFe. In 2013 schreef Ken Schwaber, mede-bedenker van Scrum, een scherp blog met de titel “unSAFe at any speed”. In 2018 sprak Martin Fowler, een van de opstellers van het Agile Manifesto, over het Agile Industrial Complex: een industrie die methodes aan mensen oplegt in plaats van teams zelf te laten kiezen.',
         'De meest gehoorde punten: SAFe is groot en voegt veel rollen toe boven de teams. Het wordt vaak van bovenaf ingevoerd, wat botst met het agile idee van zelfsturing. PI Planning kan een mini-waterval worden als het plan voor tien weken als belofte wordt behandeld. En er zit een groot certificeringsbedrijf achter, wat critici een belangenconflict vinden: wie het raamwerk verkoopt, beoordeelt ook of het werkt.',
-        'De eerlijke tegenkant: in grote organisaties met veel afhankelijkheden, vaak met hardware, regelgeving en leveranciers, helpt een vast ritme en een gezamenlijke planning. SAFe geeft managers een duidelijke rol, wat invoering makkelijker maakt dan aanpakken die managers vooral wegdenken.\n\nHet bewijs is wel mager. Een literatuuroverzicht uit 2018 van Putta, Paasivaara en Lassenius vond vooral positieve ervaringen, maar een deel van de bronnen kwam van SAFe-partijen zelf.',
+        'De eerlijke tegenkant: in grote organisaties met veel afhankelijkheden, vaak met hardware, regelgeving en leveranciers, helpt een vast ritme en een gezamenlijke planning. SAFe geeft managers een duidelijke rol, wat invoering makkelijker maakt dan aanpakken die managers vooral wegdenken.\n\nHet bewijs is wel mager. Een literatuuroverzicht uit 2018 van Putta, Paasivaara en Lassenius vond vooral positieve ervaringen, maar de meeste bronnen waren ervaringsverslagen buiten de wetenschap, en een deel kwam van SAFe-partijen zelf.',
         'Bij Maasveld komt dat samen. De afhankelijkheden zijn echt: acht teams, een leverancier, een toezichthouder. Dat pleit voor SAFe. Maar wie vooral coördineert zonder afhankelijkheden te verminderen, bouwt aan de organisatie. De vraag is dus niet SAFe of niet, maar welk deel van het raamwerk een probleem oplost dat je hebt, en welk deel alleen vorm is.',
-        'De grootste valkuil is een cargo cult: de vormen kopiëren, zoals borden, events en titels, zonder de werking erachter. Dat kan met elk raamwerk.\n\nOordeel op wat je ziet. Komen teams zelf tot hun plan? Wordt er elke PI iets werkends geïntegreerd en getoond? Verandert het plan als er iets geleerd wordt? Een scherpe vraag: wat hebben jullie de laatste PI geleerd dat het plan veranderde?',
+        'De grootste valkuil is een cargo cult: de vormen kopiëren, zoals borden, events en titels, zonder de werking erachter. Dat kan met elk raamwerk.\n\nOordeel op wat je ziet. Komen teams zelf tot hun plan? Wordt er elke iteratie iets werkends geïntegreerd en getoond? Verandert het plan als er iets geleerd wordt? Een scherpe vraag: wat hebben jullie de laatste PI geleerd dat het plan veranderde?',
       ],
       example: {
         kind: 'faded',
-        text: 'Je beoordeelt na een jaar de SAFe-invoering bij Maasveld. Je ziet drie dingen.\n\nPI Planning wordt gehouden, maar de features en datums staan vooraf vast in een jaarplan van de directie.\n\nDe confidence vote is altijd 4 of hoger; wie een 2 steekt, wordt na afloop door zijn manager aangesproken.\n\nElke PI wordt wel een werkend, geïntegreerd systeem getoond in de System Demo, en twee keer leidde dat tot een andere volgorde van features.',
+        text: 'Je beoordeelt na een jaar de SAFe-invoering bij Maasveld. Je ziet drie dingen.\n\nPI Planning wordt gehouden, maar de features en datums staan vooraf vast in een jaarplan van de directie.\n\nDe confidence vote is altijd 4 of hoger; wie een 2 steekt, wordt na afloop door zijn manager aangesproken.\n\nElke iteratie wordt wel een werkend, geïntegreerd systeem getoond in de System Demo, en twee keer leidde dat tot een andere volgorde van features.',
         ask: 'Welke kritiekpunten op SAFe gaan hier op, en wat werkt wel?',
-        reveal: 'Het jaarplan van de directie maakt PI Planning tot een formaliteit: de mini-waterval die critici noemen. De confidence vote is geen echte stemming meer als een lage stem gevolgen heeft; het plan is dan van bovenaf opgelegd. Wat wel werkt: elke PI een geïntegreerd systeem tonen en het plan twee keer aanpassen op wat er geleerd werd. Advies: houd die integratie en demo, en geef de teams echte ruimte in het plan, met veiligheid om twijfel te uiten.',
+        reveal: 'Het jaarplan van de directie maakt PI Planning tot een formaliteit: de mini-waterval die critici noemen. De confidence vote is geen echte stemming meer als een lage stem gevolgen heeft; het plan is dan van bovenaf opgelegd. Wat wel werkt: elke iteratie een geïntegreerd systeem tonen en het plan twee keer aanpassen op wat er geleerd werd. Advies: houd die integratie en demo, en geef de teams echte ruimte in het plan, met veiligheid om twijfel te uiten.',
       },
       said: 'Wat je hoort van een senior ontwikkelaar: “We hebben SAFe, dus we zijn agile. Staat in het jaarverslag.”',
       recall: [
@@ -1844,7 +1852,7 @@ export default {
         {
           q: 'De agile coach zegt dat het bewijs voor SAFe overtuigt, want de meeste gepubliceerde ervaringen zijn positief. Wat mist er in dat argument?',
           options: [
-            'Dat negatieve ervaringen niet door onderzoekers worden gepubliceerd',
+            'Dat de meeste gepubliceerde ervaringen over software gaan, niet over hardware',
             'Dat een literatuuroverzicht niets kan onderbouwen',
             'Dat een deel van de positieve bronnen van SAFe-partijen zelf komt',
             'Dat de ervaringen te oud zijn om nog te gelden',
@@ -1880,7 +1888,7 @@ export default {
       situation: {
         scene: 'In de stuurgroep van Maasveld zegt een externe agile coach: “SAFe is waterval in een agile jasje, we moeten ermee stoppen.” Sanne Willemsen, de RTE, kijkt jou aan en zegt: “Jij hebt het een halfjaar meegemaakt. Wat vind jij?”',
         ask: 'Hoe geef je een eerlijk, onderbouwd antwoord?',
-        model: '“Allebei hebben een punt. Ik zie dat de features vooraf in het jaarplan staan, en dan is PI Planning vooral invullen: dat is de mini-waterval waar de coach het over heeft. Maar ik zie ook dat we elke tien weken een werkend systeem hebben, en dat hadden we eerst niet. Mijn voorstel: niet stoppen, wel het jaarplan losser maken, zodat teams echt kunnen plannen. Over twee PI’s kijken we of het plan dan vaker verandert op wat we leren.”',
+        model: '“Allebei hebben een punt. Ik zie dat de features vooraf in het jaarplan staan, en dan is PI Planning vooral invullen: dat is de mini-waterval waar de coach het over heeft. Maar ik zie ook dat we elke twee weken een werkend systeem zien, en dat hadden we eerst niet. Mijn voorstel: niet stoppen, wel het jaarplan losser maken, zodat teams echt kunnen plannen. Over twee PI’s kijken we of het plan dan vaker verandert op wat we leren.”',
         rubric: [
           'Geeft beide kanten een eerlijk punt, met waarnemingen',
           'Doet een concreet voorstel in plaats van een oordeel',
