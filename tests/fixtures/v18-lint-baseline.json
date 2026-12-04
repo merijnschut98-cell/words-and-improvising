@@ -271,15 +271,6 @@
     "echo": 7,
     "length": 1
   },
-  "pm.scaled": {
-    "absolute": 35,
-    "offtopic": 19,
-    "nobody": 2,
-    "length": 1,
-    "echo": 2,
-    "definition": 12,
-    "shortstem": 16
-  },
   "pm.devops": {
     "absolute": 72,
     "offtopic": 24,

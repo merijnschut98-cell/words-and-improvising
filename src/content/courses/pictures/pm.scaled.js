@@ -1,4 +1,4 @@
-// Pictures of the Scaling module (v18 G1), topics safe and portfolio. Plain data, drawn by
+// Pictures of the Scaling module (v18 G1), topics safe, portfolio, hybrid and alternatives. Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson that shows it
 // (tests/picture.test.js). The running example is Maasveld Netbeheer, programme Digitaal Net.
 const L = (en, nl) => ({ en, nl });
@@ -117,5 +117,75 @@ export default {
       [L('Threshold for large initiatives', 'Drempel voor grote initiatieven'), L('Above 500,000 euros or more than two PIs', 'Boven 500.000 euro of meer dan twee PI’s')],
       [L('Business Owner engagement', 'Betrokkenheid Business Owners'), L('Marloes, Kees and Anouk are at PI Planning and the demos every PI', 'Marloes, Kees en Anouk zijn elke PI bij PI Planning en de demo’s')],
     ],
+  },
+
+  // pm.scaled.stagegate: the smart MV station as a hardware track with gates and a software train
+  'pm.scaled.stagegate.tracks': {
+    kind: 'table',
+    head: [L('Stage', 'Fase'), L('Gate', 'Poort'), L('Software train', 'Softwaretrein')],
+    rows: [
+      [L('Design', 'Ontwerp'), L('Design approved', 'Ontwerp akkoord'), L('Link with the platform', 'Koppeling met het platform')],
+      [L('Type test', 'Typetest'), L('Type test passed', 'Typetest geslaagd'), L('Software for the type test', 'Software voor de typetest')],
+      [L('Pilot', 'Pilot'), L('Pilot approved', 'Pilot akkoord'), L('Software on the pilot station', 'Software op het pilotstation')],
+      [L('Roll-out in waves', 'Uitrol in golven'), L('Wave released', 'Golf vrijgegeven'), L('New versions per PI', 'Nieuwe versies per PI')],
+    ],
+  },
+  // pm.scaled.longlead: backward planning from the start of wave 1 to the design freeze
+  'pm.scaled.longlead.backward': {
+    kind: 'timeline',
+    events: [
+      { at: L('Week 6', 'Week 6'), label: L('Design freeze', 'Design freeze') },
+      { at: L('Week 7', 'Week 7'), label: L('Switchgear ordered', 'Bestelling schakelinstallatie') },
+      { at: L('Week 23', 'Week 23'), label: L('Switchgear delivered', 'Schakelinstallatie geleverd') },
+      { at: L('Week 35', 'Week 35'), label: L('Series ready', 'Serie klaar') },
+      { at: L('Week 37', 'Week 37'), label: L('FAT passed', 'FAT geslaagd') },
+      { at: L('Week 40', 'Week 40'), label: L('Start of wave 1', 'Start uitrol golf 1') },
+    ],
+  },
+  // pm.scaled.integration: the integration points up to the start of wave 1 (same weeks as longlead)
+  'pm.scaled.integration.points': {
+    kind: 'timeline',
+    events: [
+      { at: L('Week 4', 'Week 4'), label: L('Simulator', 'Simulator') },
+      { at: L('Week 14', 'Week 14'), label: L('Type test', 'Typetest') },
+      { at: L('Week 22', 'Week 22'), label: L('Pilot station', 'Pilotstation') },
+      { at: L('Week 37', 'Week 37'), label: L('FAT of the first series', 'FAT van de eerste serie') },
+    ],
+  },
+  // pm.scaled.hybridgov: a gate on documents against a gate on evidence
+  'pm.scaled.hybridgov.evidence': {
+    kind: 'table',
+    head: [L('What', 'Wat'), L('Gate on documents', 'Poort op documenten'), L('Gate on evidence', 'Poort op bewijs')],
+    rows: [
+      [L('What is on the table', 'Wat ligt er'), L('36 documents', '36 documenten'), L('Results of the type test and the SAT', 'Resultaten van de typetest en de SAT')],
+      [L('What counts', 'Wat telt'), L('Share of documents finished', 'Percentage documenten klaar'), L('Risks that are gone', 'Weggenomen risico’s')],
+      [L('Source', 'Bron'), L('A file made for the gate', 'Een dossier voor de poort'), L('The demos of the iterations', 'De demo’s van de iteraties')],
+    ],
+  },
+  // pm.scaled.options: the map of the ways to scale
+  'pm.scaled.options.map': {
+    kind: 'table',
+    head: [L('Approach', 'Aanpak'), L('What it adds', 'Wat het toevoegt'), L('Where it fits', 'Waar het bij past')],
+    rows: [
+      [L('Nexus', 'Nexus'), L('An integration team', 'Een integratieteam'), L('3 to 9 teams', '3 tot 9 teams')],
+      [L('LeSS', 'LeSS'), L('One Product Owner, one backlog, one sprint', 'Één Product Owner, één backlog, één sprint'), L('Up to about 8 teams', 'Tot ongeveer acht teams')],
+      [L('SAFe', 'SAFe'), L('The train and the layers above it', 'De trein en de lagen daarboven'), L('Many teams, hardware and regulation', 'Veel teams, hardware en regelgeving')],
+      [L('Spotify model', 'Spotify-model'), L('A description, not a framework', 'Een beschrijving, geen raamwerk'), L('Inspiration, not a recipe', 'Inspiratie, geen recept')],
+    ],
+  },
+  // pm.scaled.less: who builds which part of one customer wish
+  'pm.scaled.less.teams': {
+    kind: 'grid',
+    cols: [L('Link with the grid model', 'Koppeling met het netmodel'), L('Application flow', 'Aanvraagflow'), L('Screen', 'Scherm')],
+    rows: [L('Component teams', 'Componentteams'), L('Feature team', 'Feature team')],
+    cells: [
+      [L('Interfaces', 'Koppelvlakken'), L('Connection Process', 'Aansluitproces'), L('Connection Portal', 'Aansluitportaal')],
+      [L('One team', 'Één team'), L('The same team', 'Hetzelfde team'), L('The same team', 'Hetzelfde team')],
+    ],
+  },
+  // pm.scaled.descale: first fewer dependencies, then coordinate
+  'pm.scaled.descale.order': {
+    kind: 'flow',
+    steps: [L('Find the dependencies', 'Afhankelijkheden vinden'), L('Reduce them', 'Ze verminderen'), L('Coordinate what is left', 'Wat overblijft coördineren'), L('Adjust', 'Bijsturen')],
   },
 };
