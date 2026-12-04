@@ -879,30 +879,30 @@ export default {
   },
   'pm.scaled/alternatives': {
     2: {
-      nl: 'Op Werkkennis kijk je naar Nexus. Je ziet hoe een integratieteam werk samenbrengt en hoe vaak je integreert. Straks kun je beantwoorden hoeveel sprints je aan werk laat liggen bij een lange integratiecyclus en hoeveel teams een Nexus telt.',
-      en: 'At Working knowledge you look at Nexus. You see how an integration team brings work together and how often you integrate. By the end you can answer how many sprints of work you let pile up with a long integration cycle and how many teams a Nexus has.',
+      nl: 'Op Werkkennis loop je één sprint met meerdere teams door, zoals LeSS en Nexus dat doen. Je ziet wie wat plant, wie het geheel bewaakt en wat een feature team verandert. Daarna kun je uitleggen waarom een klantwens bij een feature team minder overdrachten kent.',
+      en: 'At Working knowledge you walk through one sprint with several teams, the way LeSS and Nexus do it. You see who plans what, who guards the whole and what a feature team changes. Afterwards you can explain why a customer wish has fewer handovers with a feature team.',
     },
     3: {
-      nl: 'Met Gevorderd ontleed je het Spotify-model. Je telt mensen in tribes en squads en ziet de valkuilen. Aan het eind kun je uitleggen wat een chapter is en waarom het model geen recept is.',
-      en: 'From Advanced on, you take the Spotify model apart. You count people in tribes and squads and see the pitfalls. Once you finish, you can explain what a chapter is and why the model is not a recipe.',
+      nl: 'Gevorderd gaat over kiezen, eerst afhankelijkheden verminderen en dan pas coördineren. Je legt uit wat de wet van Conway zegt en waarom alleen namen kopiëren, zoals tribes en squads, niets verandert. Daarna kun je een plan beoordelen dat een model overneemt zonder het probleem te noemen.',
+      en: 'Advanced is about choosing, first reducing dependencies and only then coordinating. You explain what Conway’s law says and why copying names alone, such as tribes and squads, changes nothing. Afterwards you can assess a plan that takes over a model without naming the problem.',
     },
     4: {
-      nl: 'Nu je Expert opent, weegt een senior kritiek op SAFe eerlijk. Het gaat om wat de critici aanvoeren en wat een stemming echt zegt. Dan kun je een oordeel over SAFe geven dat zowel de voor- als de nadelen laat zien.',
-      en: 'As you step into Expert, a senior weighs criticism of SAFe fairly. It is about what the critics argue and what a vote really says. Then you can give a verdict on SAFe that shows both the pros and the cons.',
+      nl: 'Met Expert weeg je de kritiek op SAFe eerlijk. Je scheidt wat critici met bewijs aanvoeren van wat alleen een mening is, en toetst een invoering aan wat je ziet. Dan kun je een oordeel geven dat de voor- en nadelen laat zien.',
+      en: 'With Expert you weigh the criticism of SAFe fairly. You separate what critics argue with evidence from what is only an opinion, and test an adoption against what you see. Then you can give a verdict that shows the pros and the cons.',
     },
   },
   'pm.scaled/hybrid': {
     2: {
-      nl: 'Bij Werkkennis plan je terug vanaf de start van de serie. Je telt weken terug vanaf SOP en herkent onderdelen met een lange levertijd. Daarna kun je beantwoorden wanneer iets moet starten en wat een long-lead item is.',
-      en: 'With Working knowledge you plan backwards from the start of series. You count weeks back from SOP and recognise items with a long lead time. Afterwards you can answer when something must start and what a long-lead item is.',
+      nl: 'Bij Werkkennis reken je terug vanaf de start van de uitrol. Je zoekt de onderdelen met de langste levertijd en bepaalt tot wanneer het ontwerp nog mag veranderen. Daarna kun je een design freeze en een bestelmoment uitleggen en verdedigen.',
+      en: 'With Working knowledge you plan backwards from the start of the roll-out. You look for the parts with the longest lead time and decide until when the design may still change. Afterwards you can explain and defend a design freeze and an order moment.',
     },
     3: {
-      nl: 'Vanaf Gevorderd laat je hardware en software samenkomen. Je plant integratiepunten en kiest hoe vaak je ze herhaalt. Als je klaar bent, kun je uitleggen hoeveel integratiemomenten een project heeft en wat hardware in de loop met zich meebrengt.',
-      en: 'Once you open Advanced, you bring hardware and software together. You plan integration points and choose how often to repeat them. When you are done, you can explain how many integration moments a project has and what hardware in the loop brings.',
+      nl: 'Vanaf Gevorderd laat je hardware en software samenkomen. Je kiest hoe vaak je integreert, met een simulator tussen de fysieke rondes, en wat alleen een echt station laat zien. Daarna kun je een integratieplan voor een jaar opstellen.',
+      en: 'From Advanced on you bring hardware and software together. You choose how often to integrate, with a simulator between the physical rounds, and what only a real station shows. Afterwards you can draw up an integration plan for a year.',
     },
     4: {
-      nl: 'Zodra je Expert bereikt, zet een senior een hybride aanpak op. Het gaat om poortchecklists die je snoeit en om wat je laat staan omdat de wet het eist. Na afloop kun je een hybride werkwijze verdedigen tegenover een ploeg die alles wil of niets.',
-      en: 'When you reach Expert, a senior sets up a hybrid approach. It is about gate checklists you trim and what you keep because the law demands it. After this you can defend a hybrid way of working against a crowd that wants all or nothing.',
+      nl: 'Bij Expert richt een senior de poorten in. Je vraagt bij elke poort om bewijs in plaats van documenten en weet wanneer een hybride juist niet nodig is. Dan kun je een poortcriterium verdedigen tegenover een stuurgroep die liever een dossier ziet.',
+      en: 'With Expert a senior sets up the gates. You ask for evidence instead of documents at every gate and know when a hybrid is not needed at all. Then you can defend a gate criterion against a steering group that would rather see a file.',
     },
   },
   'pm.devops/pipeline': {

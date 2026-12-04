@@ -1,4 +1,4 @@
-// pm.scaled (Nederlands): Opschalen: SAFe en verder: SAFe-basis, portfolio en Lean budgets, alternatieven en kritiek, en hybride stage-gate plus agile in de maakindustrie.
+// pm.scaled (Nederlands): Opschalen: SAFe en verder: SAFe-basis, portfolio en Lean budgets, hardware en software samen (stage-gate plus agile), en andere wegen om op te schalen met de kritiek.
 export default {
   lessons: [
     {
