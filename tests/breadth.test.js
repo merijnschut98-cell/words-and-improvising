@@ -18,9 +18,9 @@ const stateWith = (subject, ids) => ({
   courses: { [subject]: { lessons: Object.fromEntries(ids.map((id) => [id, { passed: true, ts: 1 }])), tests: TESTED } },
 });
 
-test('roadOrder: Projects follows the road (Approach, Intake, Plan, Run, Land, Close), then the other places by module level (Instap, Verdieping, Specialist), map order within a level; Formats is the toolbox, off the road', () => {
+test('roadOrder: Projects follows the road (Approach, Intake, Measure, Plan, Run, Land, Close), then the other places by module level (Instap, Verdieping, Specialist), map order within a level; Formats is the toolbox, off the road', () => {
   const ids = roadOrder('pm').map((m) => m.id);
-  assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close',
+  assert.deepEqual(ids, ['pm.approach', 'pm.intake', 'pm.measure', 'pm.plan', 'pm.run', 'pm.land', 'pm.close',
     'pm.formats', 'pm.agile', 'pm.devops',
     'pm.stuck', 'pm.lead', 'pm.negotiate', 'pm.outside', 'pm.perform', 'pm.scaled', 'pm.itproject',
     'pm.portfolio', 'pm.consult']);
@@ -44,8 +44,8 @@ test('breadthOrder: all Basis first, then all Werkkennis, in module order', () =
   assert.equal(order.length, MODULES.filter((m) => m.subject === 'pm').reduce((n, m) => n + m.lessons.length, 0));
 });
 
-test('all Basis lessons of Approach and Intake done: next is Plan\'s first Basis lesson, not Intake Werkkennis', () => {
-  const st = stateWith('pm', [...levelOf(meta('pm.approach'), 0), ...levelOf(meta('pm.intake'), 0)]);
+test('all Basis lessons of Approach, Intake and Measure done: next is Plan\'s first Basis lesson, not Intake Werkkennis', () => {
+  const st = stateWith('pm', [...levelOf(meta('pm.approach'), 0), ...levelOf(meta('pm.intake'), 0), ...levelOf(meta('pm.measure'), 0)]);
   assert.equal(recommendedModule(st, 'pm'), 'pm.plan');
   assert.equal(nextLesson(st, meta('pm.plan')), levelOf(meta('pm.plan'), 0)[0]);
   const pick = courseTodayPick(st, 'pm', 'nl', TODAY);
@@ -86,13 +86,13 @@ test('real states: a fresh learner starts at Approach Basis 1; an opened unfinis
   opened.courses.pm.lessons[land2] = { opened: 5 };
   const back = courseTodayPick(opened, 'pm', 'nl', TODAY);
   assert.deepEqual([back.why, back.lessonId], ['resume', land2]);
-  // Approach, Intake and Plan Basis done: Run's Basis (the next on the road; nothing locks a Verdieping module)
-  const two = stateWith('pm', [...levelOf(meta('pm.approach'), 0), ...levelOf(meta('pm.intake'), 0), ...levelOf(meta('pm.plan'), 0)]);
+  // Approach, Intake, Measure and Plan Basis done: Run's Basis (the next on the road; nothing locks a Verdieping module)
+  const two = stateWith('pm', [...levelOf(meta('pm.approach'), 0), ...levelOf(meta('pm.intake'), 0), ...levelOf(meta('pm.measure'), 0), ...levelOf(meta('pm.plan'), 0)]);
   assert.equal(courseTodayPick(two, 'pm', 'nl', TODAY).lessonId, levelOf(meta('pm.run'), 0)[0]);
   // the road's Basis done: Formats' Basis (the toolbox, first Verdieping place on the map), then Agile's, before Stuck (Specialist) and Portfolio
-  const road = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'].flatMap((id) => levelOf(meta(id), 0)));
+  const road = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.measure', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'].flatMap((id) => levelOf(meta(id), 0)));
   assert.equal(courseTodayPick(road, 'pm', 'nl', TODAY).lessonId, levelOf(meta('pm.formats'), 0)[0]);
-  const tools = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats'].flatMap((id) => levelOf(meta(id), 0)));
+  const tools = stateWith('pm', ['pm.approach', 'pm.intake', 'pm.measure', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats'].flatMap((id) => levelOf(meta(id), 0)));
   assert.equal(courseTodayPick(tools, 'pm', 'nl', TODAY).moduleId, 'pm.agile');
 });
 

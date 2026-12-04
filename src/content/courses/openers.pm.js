@@ -1017,4 +1017,60 @@ export default {
       en: 'With Expert a senior checks whether the system is really used. It is about confirmed orders and shadow systems that appear next to it. Afterwards you can measure adoption and steer where people fall back.',
     },
   },
+  'pm.measure/current': {
+    2: {
+      nl: 'Op Werkkennis zet je de wandeling om in een proceskaart met tijden. Je legt per stap bewerkingstijd, wachttijd en het aandeel dat compleet aankomt vast. Daarna kun je uitleggen waarom bijna alle doorlooptijd uit wachten bestaat.',
+      en: 'At Working knowledge you turn the walk into a process map with times. You record the process time, the waiting time and the share that arrives complete for each step. Afterwards you can explain why nearly all of the lead time is waiting.',
+    },
+    3: {
+      nl: 'Met Gevorderd kies je welke kaart je tekent en hoe breed. Je kiest één aanvraagfamilie, beslist tussen deur tot deur en end to end en weegt systeemdata tegen getimede items. Straks kun je uitleggen waarom één familie beter is dan alles.',
+      en: 'With Advanced you choose which map to draw and how wide. You pick one request family, decide between door to door and end to end and weigh system data against timed items. Soon you can explain why one family beats everything.',
+    },
+    4: {
+      nl: 'Bij Expert merk je dat een kaart over afdelingen heen politiek is. Je bepaalt wie de kaart eerder ziet dan de sponsor en gebruikt hem als afspraak bij de tollgate. Dan kun je beoordelen wanneer kaarten tekenen een manier is om niet te beslissen.',
+      en: 'With Expert you notice that a map across departments is political. You decide who sees the map before the sponsor does and use it as the agreement at the tollgate. Then you can judge when drawing maps is a way to avoid deciding.',
+    },
+  },
+  'pm.measure/baseline': {
+    2: {
+      nl: 'Op Werkkennis maak je het dataverzamelplan. Je legt per maat definitie, bron, verzamelaar en aantal vast, en je noteert nu de uitsplitsingen die Analyse later wil. Daarna kun je een plan op één pagina opstellen en testen.',
+      en: 'At Working knowledge you make the data collection plan. You record the definition, the source, the collector and the number for each measure, and you note now the splits that Analyse will want later. Afterwards you can write and test a plan on one page.',
+    },
+    3: {
+      nl: 'Met Gevorderd beslis je of data genoeg en goed genoeg zijn. Je kiest tussen systeemdata en nieuw verzamelen, bepaalt hoe lang en hoeveel, en beoordeelt of de nulmeting stabiel is. Straks kun je zeggen wanneer een nulmeting door de tollgate komt.',
+      en: 'With Advanced you decide whether the data are enough and good enough. You choose between system data and fresh collection, set how long and how many, and judge whether the baseline is stable. Soon you can say when a baseline passes the tollgate.',
+    },
+    4: {
+      nl: 'Bij Expert raakt het meten aan het werk van mensen. Je weegt de ondernemingsraad, dataminimalisatie en het waarnemingseffect, en legt de nulmeting schriftelijk vast. Dan kun je de vragen stellen die voorkomen dat de nulmeting aan het eind wordt betwist.',
+      en: 'With Expert the measuring touches the work of people. You weigh the works council, data minimisation and the observer effect, and you put the baseline in writing. Then you can ask the questions that stop the baseline from being disputed at the end.',
+    },
+  },
+  'pm.measure/flow': {
+    2: {
+      nl: 'Op Werkkennis ga je rekenen met flow. Je gebruikt de wet van Little, procesefficiëntie en gerold rendement om een kaart in drie zinnen te vertellen. Daarna kun je uitleggen wat elk getal de sponsor zegt.',
+      en: 'At Working knowledge you start calculating with flow. You use Little’s law, process cycle efficiency and rolled yield to tell a map in three sentences. Afterwards you can explain what each number tells the sponsor.',
+    },
+    3: {
+      nl: 'Met Gevorderd kies je de hoofdmaat en de tegenmaten. Je koppelt de hoofdmaat aan de klanteis, bewaakt wat slechter kan worden en rapporteert een percentiel naast het gemiddelde. Straks kun je uitleggen waarom een gemiddelde de late items verbergt.',
+      en: 'With Advanced you choose the main measure and the balancing measures. You tie the main measure to the customer requirement, watch what could get worse and report a percentile next to the average. Soon you can explain why an average hides the late items.',
+    },
+    4: {
+      nl: 'Bij Expert zet een senior flow om in geld en belofte. Je spreekt vooraf met de controller af wat als besparing telt en let op KPI’s die botsen. Dan kun je de vragen stellen aan finance en sponsor voordat de nulmeting wordt bevroren.',
+      en: 'With Expert a senior turns flow into money and a promise. You agree with the controller up front what counts as a saving and watch for KPIs that clash. Then you can ask finance and the sponsor the right questions before the baseline is frozen.',
+    },
+  },
+  'pm.measure/trust': {
+    2: {
+      nl: 'Op Werkkennis controleer je of twee mensen hetzelfde zeggen. Je laat ze dezelfde items indelen, telt de overeenstemming en scherpt de definities aan waar ze verschillen. Daarna kun je zeggen wanneer categorieën te vertrouwen zijn.',
+      en: 'At Working knowledge you check whether two people say the same. You let them classify the same items, count the agreement and sharpen the definitions where they differ. Afterwards you can say when categories can be trusted.',
+    },
+    3: {
+      nl: 'Met Gevorderd druk je de nulmeting uit als geschiktheid. Je kiest de vorm die de sponsor begrijpt en let erop dat het proces eerst stabiel is. Straks kun je uitleggen waarom een sigmaniveau zonder stabiel proces niets zegt.',
+      en: 'With Advanced you express the baseline as capability. You pick the form the sponsor understands and make sure the process is stable first. Soon you can explain why a sigma level means nothing without a stable process.',
+    },
+    4: {
+      nl: 'Bij Expert toets je de cijfers van anderen. Je weegt wanneer een meetsysteemanalyse haar kosten waard is en behandelt slechte metingen soms als bevinding. Dan kun je een claim met een audit trail laten standhouden.',
+      en: 'With Expert you test the numbers of others. You weigh when a measurement system study is worth its cost and sometimes treat bad measurement as a finding. Then you can make a claim hold with an audit trail.',
+    },
+  },
 };
