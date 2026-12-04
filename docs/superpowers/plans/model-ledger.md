@@ -281,3 +281,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-04 | pm.scaled S2 bank and blueprint | sonnet | - | - | - | built, checks green, not committed (git commit refused by the permission check); waits for Merijn |
 | 2026-12-04 | Review of pm.scaled S2 bank | sonnet | 29 | 4 min | 161k | sound with fixes (a56d52d); b19 best to mc, b27 parallel options, b33 gap wording, NL b32 key shortened |
 | 2026-12-04 | D2 DMAIC map mechanism (resumed after limit) | opus | ~75 | - | - | done (fce52ef on dmaic-d2), 16 tests added, held until D3; opus review next |
+| 2026-12-04 | Opus review of D2 map mechanism | opus | - | - | - | passed after two fixes (4655f80); other maps byte-identical, D3 simulated; held until D-int |
