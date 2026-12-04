@@ -1256,9 +1256,9 @@ export default {
         },
       ],
       teach: [
-        'An integration point is a moment when hardware, electronics and software come together and are tested as one system. Software you preferably integrate daily. A physical station is expensive and is available only a few times, so you plan those moments deliberately.\n\nSAFe says roughly: integrate as often as is economically sensible. More often means finding out sooner that something does not fit, but every physical round costs money and time.',
-        'Maasveld has three physical rounds before wave 1 starts in week 40: the type test in week 14, the pilot station in week 22 and the FAT of the first series, passed in week 37. Each round is an integration point and usually also input for a gate.\n\nWhat becomes visible only there: heat in the cabinet, moisture and behaviour on the real grid. A simulation never imitates that completely.',
-        'Between the rounds you use virtual integration: testing with models instead of real parts, such as a simulation or a digital twin, a model that behaves like the real station. With hardware-in-the-loop the real controller runs against a simulated station on a computer.\n\nThe System Team of Digitaal Net already has a test environment with a control-room simulator. Add a station simulator, and the controller can integrate every iteration without a station standing.',
+        'An integration point is a moment when hardware, electronics and software come together and are tested as one system. Software is best integrated daily. A physical station is expensive and is available only a few times, so you plan those moments deliberately.\n\nSAFe says roughly: integrate as often as is economically sensible. More often means finding out sooner that something does not fit, but every physical round costs money and time.',
+        'In invented weeks, Maasveld has three physical rounds before wave 1 starts in week 40: the type test in week 14, the pilot station in week 22 and the FAT of the first series, passed in week 37. Each round is an integration point and usually also input for a gate.\n\nWhat becomes visible only there: heat in the cabinet, moisture and behaviour on the real grid. A simulation never imitates that completely.',
+        'Between the rounds you use virtual integration: testing with models instead of real parts, such as a simulation or a digital twin, a model that behaves like the real station. With hardware-in-the-loop the real controller runs against a simulated station on a computer.\n\nThe System Team of Digitaal Net already has a test environment with a control-room simulator. Add a station simulator, and the controller can integrate every iteration before any station is in place.',
         'You see the whole in the System Demo of every iteration, known from the lesson on the roles: in hardware partly simulated, physical at fixed moments. You can also tune the PI rhythm to the rounds. PIs last 8 to 12 weeks, so you can add or remove a few weeks. Let a PI end just after the pilot station: then Inspect and Adapt sees the real station, and the train plans the next PI with what the pilot taught.',
         'This costs something: a station simulator takes weeks of work from the System Team, and an extra physical round costs an extra station. Weigh that against what a late mistake costs.\n\nThe biggest pitfall is integration at the end: every team builds separately and everything comes together only in the last months. The bigger the batch, the later you see mistakes. Ask: when did the controller last run together with the platform, and what did you learn from it?',
       ],
@@ -1325,7 +1325,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Sanne Willemsen, the RTE, proposes that the System Team needs three weeks to build a station simulator. Leon Bakker of asset management says: “A simulator is never the real station. Wait for the pilot station, that is more honest.”',
+        scene: 'Sanne Willemsen, the RTE, reports that the System Team needs three weeks to build a station simulator. Leon Bakker of asset management says: “A simulator is never the real station. Wait for the pilot station, that is more honest.”',
         ask: 'How do you weigh that, and what do you advise?',
         model: '“Both have a point. A simulator shows no heat or real grid, so the pilot stays necessary. But order and format mistakes the simulator finds every iteration, instead of only at the pilot in week 22. One mistake costs five weeks and a moved gate, so three weeks of building pays itself back quickly. My advice: build, start small, and keep the pilot for what can only be seen physically.”',
         rubric: [
@@ -1395,16 +1395,16 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'At the SAT one mistake in the firmware stays open; the other tests pass. Wave 1 must start in six weeks and the repair takes two weeks. What is the best decision at gate 3?',
+          q: 'At the SAT of the pilot station in week 22 one mistake in the firmware stays open; the other tests pass. The repair takes two weeks, but the order for the series must go out now to make wave 1 in week 40. What is the best decision at gate 3?',
           options: [
-            'A conditional go: release wave 1, with the fix shown before the start',
+            'A conditional go: order the series, with the fix shown before wave 1',
             'Hold the gate until the firmware mistake is repaired and the SAT is redone',
             'Scrap wave 1 and redesign the roll-out',
             'Go on and solve the mistake later in a PI',
           ],
-          answer: 'A conditional go: release wave 1, with the fix shown before the start',
+          answer: 'A conditional go: order the series, with the fix shown before wave 1',
           close: 'Hold the gate until the firmware mistake is repaired and the SAT is redone',
-          why: 'The repair fits well before the start, so the conditional go keeps the pace and asks for evidence. If the mistake touched safety or there were no room to show it, holding would win.',
+          why: 'Firmware can still be loaded after the order, so the conditional go keeps the series on schedule and still asks for evidence before wave 1. If the mistake were in the hardware or touched safety, holding would win: that cannot be repaired after the order.',
         },
         {
           q: 'A steering group asks at every gate only whether the design file is complete, while the teams have been working in PIs for a year. What does that say about the approach?',

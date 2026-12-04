@@ -1257,7 +1257,7 @@ export default {
       ],
       teach: [
         'Een integratiepunt is een moment waarop hardware, elektronica en software samenkomen en als één systeem worden getest. Software integreer je liefst dagelijks. Een fysiek station is duur en komt maar een paar keer beschikbaar, dus die momenten plan je bewust.\n\nSAFe zegt ongeveer: integreer zo vaak als economisch zinvol is. Vaker betekent eerder ontdekken dat iets niet past, maar elke fysieke ronde kost geld en tijd.',
-        'Maasveld heeft drie fysieke rondes voor de start van golf 1 in week 40: de typetest in week 14, het pilotstation in week 22 en de FAT van de eerste serie, geslaagd in week 37. Elke ronde is een integratiepunt en meestal ook input voor een poort.\n\nWat alleen daar zichtbaar wordt: warmte in de kast, vocht en het gedrag aan het echte net. Een simulatie bootst dat nooit helemaal na.',
+        'Maasveld heeft, in bedachte weken, drie fysieke rondes voor de start van golf 1 in week 40: de typetest in week 14, het pilotstation in week 22 en de FAT van de eerste serie, geslaagd in week 37. Elke ronde is een integratiepunt en meestal ook input voor een poort.\n\nWat alleen daar zichtbaar wordt: warmte in de kast, vocht en het gedrag aan het echte net. Een simulatie bootst dat nooit helemaal na.',
         'Tussen de rondes ga je virtueel integreren: testen met modellen in plaats van echte onderdelen, zoals een simulatie of een digitale tweeling, een model dat zich gedraagt als het echte station. Bij hardware-in-the-loop draait de echte regelaar tegen een gesimuleerd station op een computer.\n\nHet Systeemteam van Digitaal Net heeft al een testomgeving met een simulator van de controlekamer. Voeg een stationssimulator toe, en de regelaar kan elke iteratie integreren zonder dat er een station staat.',
         'Het geheel zie je in de System Demo van elke iteratie, bekend van de les over de rollen: in hardware deels gesimuleerd, op vaste momenten fysiek. Je kunt ook het PI-ritme op de rondes afstemmen. PI’s duren 8 tot 12 weken, dus je kunt er een paar weken bij of af doen. Laat een PI eindigen vlak na het pilotstation: dan ziet Inspect and Adapt het echte station, en plant de trein de volgende PI met wat de pilot leerde.',
         'Dit kost iets: een stationssimulator vraagt weken werk van het Systeemteam, en een extra fysieke ronde kost een extra station. Weeg dat tegen wat een late fout kost.\n\nDe grootste valkuil is integratie aan het eind: elk team bouwt apart en alles komt pas in de laatste maanden samen. Hoe groter de batch, hoe later je fouten ziet. Vraag: wanneer draaide de regelaar voor het laatst met het platform samen, en wat leerde je daarvan?',
@@ -1325,7 +1325,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Sanne Willemsen, de RTE, legt voor dat Systeemteam drie weken nodig heeft om een stationssimulator te bouwen. Leon Bakker van asset management zegt: “Een simulator is nooit het echte station. Wacht op het pilotstation, dat is eerlijker.”',
+        scene: 'Sanne Willemsen, de RTE, meldt dat het Systeemteam drie weken nodig heeft om een stationssimulator te bouwen. Leon Bakker van asset management zegt: “Een simulator is nooit het echte station. Wacht op het pilotstation, dat is eerlijker.”',
         ask: 'Hoe weeg je dat, en wat adviseer je?',
         model: '“Allebei hebben een punt. Een simulator toont geen warmte of het echte net, dus de pilot blijft nodig. Maar volgorde- en formaatfouten vindt de simulator elke iteratie, in plaats van pas bij de pilot in week 22. Eén fout kost vijf weken en een verschoven poort, drie weken bouwen verdient zich dan snel terug. Mijn advies: bouwen, klein beginnen, en de pilot houden voor wat alleen fysiek te zien is.”',
         rubric: [
@@ -1395,16 +1395,16 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Bij de SAT blijft één fout in de firmware open; de andere tests slagen. Golf 1 moet over zes weken starten en herstel duurt twee weken. Wat is de beste beslissing bij poort 3?',
+          q: 'Bij de SAT van het pilotstation in week 22 blijft één fout in de firmware open; de andere tests slagen. Herstel duurt twee weken, maar de bestelling van de serie moet nu de deur uit om golf 1 in week 40 te halen. Wat is de beste beslissing bij poort 3?',
           options: [
-            'Een voorwaardelijke go: golf 1 vrijgeven, met de fix vóór de start aangetoond',
+            'Een voorwaardelijke go: de serie bestellen, met de fix vóór golf 1 aangetoond',
             'De poort aanhouden tot de firmwarefout is hersteld en de SAT opnieuw is gedaan',
             'Golf 1 schrappen en de uitrol opnieuw ontwerpen',
             'Doorgaan en de fout later in een PI oplossen',
           ],
-          answer: 'Een voorwaardelijke go: golf 1 vrijgeven, met de fix vóór de start aangetoond',
+          answer: 'Een voorwaardelijke go: de serie bestellen, met de fix vóór golf 1 aangetoond',
           close: 'De poort aanhouden tot de firmwarefout is hersteld en de SAT opnieuw is gedaan',
-          why: 'Herstel past ruim vóór de start, dus de voorwaardelijke go houdt het tempo en vraagt bewijs. Zou de fout de veiligheid raken of is er geen ruimte om het aan te tonen, dan wint aanhouden.',
+          why: 'Firmware laad je ook na de bestelling nog, dus de voorwaardelijke go houdt de serie op schema en vraagt toch bewijs vóór golf 1. Raakt de fout de hardware of de veiligheid, dan wint aanhouden: dat herstel je na de bestelling niet meer.',
         },
         {
           q: 'Een stuurgroep vraagt bij elke poort alleen of het ontwerpdossier compleet is, terwijl de teams al een jaar in PI’s werken. Wat zegt dat over de aanpak?',
