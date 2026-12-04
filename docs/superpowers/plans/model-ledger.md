@@ -279,3 +279,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-04 | Finish module pass pm.formats (resumed after limit) | sonnet | - | - | - | done (eb7c7a9); bank 40/lang, 8 pictures, DMAIC toolbox sentences, lint 170 to 0; review dispatched |
 | 2026-12-04 | Review of module pass pm.formats | sonnet | 53 | 9 min | 259k | approved with fixes (b17f37d, committed by the integrator with Merijn's OK); fixture verified, contradicting key, nobody-options, best items without runner-up fixed |
 | 2026-12-04 | pm.scaled S2 bank and blueprint | sonnet | - | - | - | built, checks green, not committed (git commit refused by the permission check); waits for Merijn |
+| 2026-12-04 | Review of pm.scaled S2 bank | sonnet | 29 | 4 min | 161k | sound with fixes (a56d52d); b19 best to mc, b27 parallel options, b33 gap wording, NL b32 key shortened |
