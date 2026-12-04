@@ -1081,10 +1081,10 @@ export default {
             'SAT, de site acceptance test',
             'De typetest op één exemplaar van het ontwerp',
             'FAT, de factory acceptance test',
-            'De System Demo van de trein',
+            'De keuring van het station door de toezichthouder',
           ],
           answer: 'FAT, de factory acceptance test',
-          why: 'De FAT test het geleverde station in de fabriek, de SAT test het op locatie. De typetest gaat over het ontwerp, met één exemplaar, en de System Demo laat het geheel van de trein zien.',
+          why: 'De FAT test het geleverde station in de fabriek, de SAT test het op locatie. De typetest gaat over het ontwerp, met één exemplaar, en een keuring door de toezichthouder is een ander traject.',
         },
         {
           q: 'Het team Stationsdata wil na twee weken in de ontwerpfase iets laten zien. Wat past daarbij?',

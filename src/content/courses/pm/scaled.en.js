@@ -1081,10 +1081,10 @@ export default {
             'SAT, the site acceptance test',
             'The type test on one specimen of the design',
             'FAT, the factory acceptance test',
-            'The System Demo of the train',
+            'The inspection of the station by the regulator',
           ],
           answer: 'FAT, the factory acceptance test',
-          why: 'The FAT tests the delivered station in the factory, the SAT tests it on site. The type test is about the design, with one specimen, and the System Demo shows the whole of the train.',
+          why: 'The FAT tests the delivered station in the factory, the SAT tests it on site. The type test is about the design, with one specimen, and an inspection by the regulator is a different track.',
         },
         {
           q: 'After two weeks in the design stage the Substation Data team wants to show something. What fits?',
