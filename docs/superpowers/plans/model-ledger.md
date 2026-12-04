@@ -277,3 +277,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-04 | Review of pm.scaled S1b (hybrid, alternatives) | opus | 85 | 14 min | 298k | pass after fixes (56238c4); one hybrid timeline, LeSS timebox cut, Cooper and Solution Train introduced, partly-true distractors replaced, facts checked against sources |
 | 2026-12-04 | Finish pm.formats pass; D2 map mechanism | sonnet; opus | - | - | - | both stopped on the 5-hour limit; formats WIP saved as 2183219 (pass-formats-3), D2 had no commits |
 | 2026-12-04 | Finish module pass pm.formats (resumed after limit) | sonnet | - | - | - | done (eb7c7a9); bank 40/lang, 8 pictures, DMAIC toolbox sentences, lint 170 to 0; review dispatched |
+| 2026-12-04 | Review of module pass pm.formats | sonnet | 53 | 9 min | 259k | fixes staged, not committed (git commit refused by the permission check); fixture verified, contradicting key, nobody-options, best items without runner-up fixed |
