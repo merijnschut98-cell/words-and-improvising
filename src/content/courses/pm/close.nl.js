@@ -385,7 +385,7 @@ export default {
         },
         {
           q: 'De klant komt vlak voor de ondertekening met een nieuwe wens. Wat zeg je?',
-          options: ['“Prima, dat nemen we nog mee voor de ondertekening, dan tekent u straks met uw wens erin.”', '“Die wens is mooi, maar ondertekend wordt wat afgesproken, dus daar beginnen we niet aan.”', '“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”', '“Dan stel ik voor dat we de ondertekening een maand uitstellen en de criteria opnieuw bespreken.”'],
+          options: ['“Prima, dat nemen we nog mee voor de ondertekening, dan tekent u straks met uw wens erin.”', '“Die wens is mooi, maar ondertekend wordt wat we hebben afgesproken, dus daar beginnen we niet aan.”', '“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”', '“Dan stel ik voor dat we de ondertekening een maand uitstellen en de criteria opnieuw met u doornemen.”'],
           answer: '“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”',
           why: 'Je houdt je aan de afspraak en neemt de wens toch serieus: hij krijgt een eigenaar op de lijst. Erbij nemen schuift de einddatum op; afwijzen laat de klant met zijn wens zitten.',
         },
@@ -467,8 +467,8 @@ export default {
         },
         {
           q: 'Je rondt je analyse af. Welke bewaarregel geldt voor persoonsgegevens, zoals namen van monteurs bij hun storingen?',
-          options: ['Zeven jaar bewaren, net als facturen en andere financiële stukken', 'Bewaren tot de klant erom vraagt en ze dan aan hem overdragen', 'Bewaren in het archief zolang de lijn de analyse nog gebruikt', 'Niet langer bewaren dan nodig: verwijderen of anoniem maken, de opgetelde cijfers blijven'],
-          answer: 'Niet langer bewaren dan nodig: verwijderen of anoniem maken, de opgetelde cijfers blijven',
+          options: ['Zeven jaar bewaren, net als facturen en andere financiële stukken in het archief', 'Bewaren tot de klant erom vraagt en ze dan met het archief aan hem overdragen', 'Bewaren in het archief zolang de lijn de analyse nog gebruikt voor haar werk', 'Niet langer bewaren dan nodig: verwijderen of anoniem maken, cijfers blijven'],
+          answer: 'Niet langer bewaren dan nodig: verwijderen of anoniem maken, cijfers blijven',
           why: 'De AVG zegt dat persoonsgegevens niet langer bewaard worden dan nodig is voor het doel. De zeven jaar geldt voor financiële stukken.',
         },
         {
@@ -518,7 +518,7 @@ export default {
       pre: [
         {
           q: 'De stuurgroep stopt een project halverwege. De helft van de operators werkt al met de nieuwe omstelstandaard, de andere helft nog met de oude. Wat doe je voordat je weggaat?',
-          options: ['Met de eigenaar één werkwijze voor iedereen afspreken, oud of nieuw, en die vastleggen', 'Beide standaarden documenteren en de keuze per ploeg aan de teamleiders overlaten', 'De nieuwe standaard toch overal invoeren, want er is al zoveel werk in gestoken', 'De nieuwe standaard overal weghalen, want een gestopt project mag niets achterlaten'],
+          options: ['Met de eigenaar één werkwijze voor iedereen afspreken, oud of nieuw, en die vastleggen', 'Beide standaarden documenteren en de keuze per ploeg aan de teamleiders overlaten', 'De nieuwe standaard toch overal invoeren, want er is al zoveel werk in gestoken', 'De nieuwe standaard overal weghalen, want een gestopt project mag niets achterlaten in de lijn'],
           answer: 'Met de eigenaar één werkwijze voor iedereen afspreken, oud of nieuw, en die vastleggen',
           why: 'Twee standaarden naast elkaar is de gevaarlijkste toestand die een gestopt project kan achterlaten. Kies er samen met de eigenaar één, op basis van wat werkt, niet van wat er al is uitgegeven.',
         },
@@ -631,8 +631,8 @@ export default {
         },
         {
           q: 'Bij de overdracht blijft één risico over: de nieuwe werkwijze werkt, maar er is nog maar één getrainde planner. Hoe behandel je dit bij de afsluiting?',
-          options: ['Als vervallen risico, want de maatregel, de training, is genomen', 'Als issue in het issuelog, want het probleem speelt nu al', 'Als beperking in het eindrapport, zonder dat iemand er eigenaar van wordt', 'Als restrisico met een eigenaar naar het risicoregister van de lijn, en dat hardop zeggen'],
-          answer: 'Als restrisico met een eigenaar naar het risicoregister van de lijn, en dat hardop zeggen',
+          options: ['Als vervallen risico, want de maatregel, de training, is genomen', 'Als issue in het issuelog, want het probleem speelt nu al', 'Als beperking in het eindrapport zetten, zonder dat iemand er eigenaar van wordt', 'Als restrisico met een eigenaar naar het register van de lijn, hardop gezegd'],
+          answer: 'Als restrisico met een eigenaar naar het register van de lijn, hardop gezegd',
           why: 'Een restrisico is wat overblijft na de maatregelen. Het gaat met een eigenaar naar de lijn en je zegt het hardop; een bekend risico dat niemand meer ziet, is het eerste wat misgaat.',
         },
         {
@@ -708,7 +708,7 @@ export default {
       recall: [
         {
           q: 'Welke van deze lessen uit een terugblik is een actie geworden?',
-          options: ['“De communicatie tussen de ploegen kan de volgende keer beter.”', '“We moeten de volgende keer meer tijd voor IT plannen, dat duurt vaak langer.”', '“IT-toegang wordt in week 1 van het volgende project aangevraagd; eigenaar: de PMO-lead.”', '“De planners moeten de volgende keer eerder bij het ontwerp betrokken worden.”'],
+          options: ['“De communicatie tussen de ploegen kan de volgende keer beter.”', '“We moeten de volgende keer bij zo’n project meer tijd voor IT plannen, dat duurt vaak langer.”', '“IT-toegang wordt in week 1 van het volgende project aangevraagd; eigenaar: de PMO-lead.”', '“De planners moeten de volgende keer eerder bij het ontwerp betrokken worden.”'],
           answer: '“IT-toegang wordt in week 1 van het volgende project aangevraagd; eigenaar: de PMO-lead.”',
           why: 'Hij is concreet, heeft een eigenaar (het hoofd van het projectbureau) en een moment waarop hij gebruikt wordt. De andere drie zijn wensen zonder eigenaar of moment.',
         },
@@ -720,8 +720,8 @@ export default {
         },
         {
           q: 'In een terugblik laat je mensen eerst op post-its schrijven en dan pas praten. Waarom?',
-          options: ['Het gaat sneller dan een rondje waarin iedereen om de beurt praat', 'Je hebt dan meteen de post-its als verslag voor het eindrapport', 'Zodat de stille stemmen meetellen en niet alleen degene die het eerst iets zegt', 'Mensen denken beter na als ze eerst een kwartier stil zijn'],
-          answer: 'Zodat de stille stemmen meetellen en niet alleen degene die het eerst iets zegt',
+          options: ['Het gaat sneller dan een rondje waarin iedereen om de beurt zijn zegje doet', 'Je hebt dan meteen de post-its als verslag voor het eindrapport en de acties', 'Zodat de stille stemmen meetellen en niet alleen de eerste spreker', 'Mensen denken beter na als ze eerst een kwartier stil zijn'],
+          answer: 'Zodat de stille stemmen meetellen en niet alleen de eerste spreker',
           why: 'Eerst schrijven haalt ieders kijk op voordat de groep naar één verhaal trekt.',
         },
         {
@@ -769,7 +769,7 @@ export default {
       pre: [
         {
           q: 'Je wilt na het project van je klant weten wat je beter kunt doen. Welke feedbackvraag levert meestal het nuttigste antwoord op?',
-          options: ['“Wat vond je van mijn werk in het project, in het algemeen?”', '“Heb je nog feedback voor mij over hoe ik in dit project werkte?”', '“Was het in orde met hoe ik als adviseur in dit project werkte?”', '“Wat is één ding dat ik moet blijven doen en één ding dat ik anders moet doen?”'],
+          options: ['“Wat vond je van mijn werk in het project en van de samenwerking, in het algemeen?”', '“Heb je nog feedback voor mij over hoe ik in dit project met jullie werkte?”', '“Was het in orde met hoe ik als adviseur in dit project met jullie werkte?”', '“Wat is één ding dat ik moet blijven doen en één ding dat ik anders moet doen?”'],
           answer: '“Wat is één ding dat ik moet blijven doen en één ding dat ik anders moet doen?”',
           why: 'Een concrete vraag krijgt een concreet antwoord; een algemene krijgt “prima”.',
         },
@@ -886,7 +886,7 @@ export default {
         },
         {
           q: 'De dag- en de nachtploeg zijn het oneens over wat de belangrijkste les is, en de luidste stem wint vaak. Waarvoor gebruik je stippenstemmen?',
-          options: ['Om te meten hoe belangrijk de groep het project en het team vindt', 'Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt', 'Om te bepalen wie van de groep welke actie als eigenaar mee naar huis neemt', 'Om te scoren hoeveel de sessie de groep waard was voor de tijd die het kostte'],
+          options: ['Om te meten hoe belangrijk de groep het project en het team vindt', 'Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt', 'Om te bepalen wie van de groep welke actie als eigenaar mee naar huis neemt', 'Om aan het eind van de sessie te scoren hoeveel ze de groep waard was voor de tijd die het kostte'],
           answer: 'Om de groep de thema’s te laten kiezen, zodat niet de luidste stem bepaalt wat je aanpakt',
           why: 'Iedereen heeft evenveel stippen, dus de stille stemmen tellen even zwaar mee. De tevredenheid meet je niet met stippen, de waarde van de sessie met ROTI.',
         },
@@ -969,7 +969,7 @@ export default {
         },
         {
           q: 'Een bureau met een kennisbank van 300 lessen wil een duurder zoeksysteem kopen, omdat niemand erin zoekt. Wat is de kern van het probleem?',
-          options: ['Het zoeksysteem is niet goed genoeg, dus een betere zoekfunctie lost het op', 'De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in', 'De lessen zijn vertrouwelijk en mogen niet buiten het project worden gedeeld', 'Senioren schrijven erin, dus de lessen van junioren komen er niet in'],
+          options: ['Het zoeksysteem is niet goed genoeg, dus een betere en snellere zoekfunctie lost het op', 'De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in', 'De lessen zijn vertrouwelijk en mogen niet buiten het project worden gedeeld', 'Senioren schrijven erin, dus de lessen van junioren komen er niet in'],
           answer: 'De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in',
           why: 'Een les moet naar het werk komen, niet andersom. Inbouwen in sjablonen werkt beter dan opzoeken, ook met een betere zoekfunctie.',
         },
@@ -1041,7 +1041,7 @@ export default {
       recall: [
         {
           q: 'Je schrijft het eindrapport van een project. Wat moet er op het A4 staan?',
-          options: ['De projectgeschiedenis week voor week, zodat de lezer de hele route kan volgen', 'Doel, resultaat in cijfers, wat veranderd is, open punten met eigenaren en de volgende stap', 'De analyses en grafieken, zodat de klant ziet hoeveel werk er is gedaan', 'De conclusie en de besparing in euro; de open punten horen in de bijlage'],
+          options: ['De projectgeschiedenis week voor week, zodat de lezer de hele route kan volgen en nalopen', 'Doel, resultaat in cijfers, wat veranderd is, open punten met eigenaren en de volgende stap', 'De analyses en grafieken, zodat de klant ziet hoeveel werk er is gedaan', 'De conclusie en de besparing in euro; de open punten en de volgende stap horen in de bijlage'],
           answer: 'Doel, resultaat in cijfers, wat veranderd is, open punten met eigenaren en de volgende stap',
           why: 'Zo ziet de lezer wat het project heeft opgeleverd en wat er nu gebeurt. Detail en analyses horen in de bijlage, de open punten niet.',
         },
@@ -1104,7 +1104,7 @@ export default {
           q: 'Waar komen de meeste nieuwe adviesopdrachten vandaan?',
           options: ['Koude acquisitie: nieuwe bedrijven bellen en mailen', 'Offertes voor nieuwe klanten, waar meestal de laagste prijs wint', 'Bestaande klanten, plus af en toe een doorverwijzing van hen', 'Advertenties en artikelen in vakbladen over de aanpak van het bureau'],
           answer: 'Bestaande klanten, plus af en toe een doorverwijzing van hen',
-          why: 'Vertrouwen dat je opbouwt door te leveren is de sterkste bron van nieuw werk. Een doorverwijzing is een klant die je bij een ander introduceert; een openbare aanbesteding is een formele open wedstrijd om een opdracht.',
+          why: 'Vertrouwen dat je opbouwt door te leveren is de sterkste bron van nieuw werk. Een doorverwijzing is een klant die je bij een ander introduceert.',
         },
       ],
       teach: [

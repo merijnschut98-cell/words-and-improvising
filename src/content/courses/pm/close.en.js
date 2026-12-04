@@ -49,7 +49,7 @@ export default {
         },
         {
           q: 'The client’s controller, the finance person who owns the numbers, challenges your savings. What builds the most trust?',
-          options: ['Welcoming the question and going through the calculation together', 'Defending the calculation with the baseline and your own check', 'Asking the sponsor to explain why the number is right', 'Taking the saving out of the report until you have more data'],
+          options: ['Welcoming the question and going through the calculation together', 'Defending the calculation with the baseline and your own check of the data', 'Asking the sponsor to explain why the number is right', 'Taking the saving out of the report until you have more data'],
           answer: 'Welcoming the question and going through the calculation together',
           why: 'A number the controller signed off is believed; yours alone is not. Defending or removing it leaves their question unanswered.',
         },
@@ -206,7 +206,7 @@ export default {
         },
         {
           q: 'You compare line A, with the project, to line B, without it. In the baseline B swung up and down a lot and A hardly moved. What does that mean for your difference-in-differences?',
-          options: ['The parallel trend does not hold well: pick another comparison line or report the effect as uncertain', 'It does not matter, because the level of the two lines does not have to be the same', 'You work out the difference over a longer period, and then it averages out by itself', 'You take the average of both lines as the new baseline and compare against that'],
+          options: ['The parallel trend does not hold well: pick another comparison line or report the effect as uncertain', 'It does not matter much, because the level of the two lines does not have to be the same', 'You work out the difference over a longer period, and then it averages out by itself over time', 'You take the average of both lines as the new baseline and compare against that'],
           answer: 'The parallel trend does not hold well: pick another comparison line or report the effect as uncertain',
           why: 'The method only works if, without the project, the lines would have followed about the same course. The level may differ, the course may not; with a deviating line you estimate the effect wrongly.',
         },
@@ -353,7 +353,7 @@ export default {
       pre: [
         {
           q: 'When do you agree acceptance criteria, the measurable conditions that say the project is done?',
-          options: ['At the end of the project, once you know what has been achieved', 'At the start of the project, written down in the project charter', 'Halfway, as soon as the team knows the details of the delivery', 'At sign-off, together with the sponsor in the closing meeting'],
+          options: ['At the end of the project, once you know what has actually been achieved', 'At the start of the project, written down in the project charter', 'Halfway, as soon as the team knows the details of the delivery', 'At sign-off, together with the sponsor in the closing meeting'],
           answer: 'At the start of the project, written down in the project charter',
           why: 'Criteria agreed at the end become a negotiation; at the start they are a goal. The project charter is the short written agreement on goal, scope and roles.',
         },
@@ -385,7 +385,7 @@ export default {
         },
         {
           q: 'Just before sign-off the client comes with a new wish. What do you say?',
-          options: ['“Fine, we’ll fit it in before sign-off, so you sign with everything in it.”', '“That wish is nice, but what gets signed is what was agreed, so we won’t start on it.”', '“Let’s test it against the agreed criteria; this wish goes on the list for the line or a follow-on.”', '“Then I suggest we postpone the sign-off by a month and discuss the criteria again.”'],
+          options: ['“Fine, we’ll fit it in before sign-off, so you sign with everything in it, wish included.”', '“That wish is nice, but what gets signed is what we agreed up front, so we won’t take that on.”', '“Let’s test it against the agreed criteria; this wish goes on the list for the line or a follow-on.”', '“Then I suggest we postpone the sign-off by a month and go through the criteria again with you and your team.”'],
           answer: '“Let’s test it against the agreed criteria; this wish goes on the list for the line or a follow-on.”',
           why: 'You keep to the agreement and still take the wish seriously: it gets an owner on the list. Adding it moves the end date; rejecting it leaves the client with his wish.',
         },
@@ -467,7 +467,7 @@ export default {
         },
         {
           q: 'You are finishing your analysis. Which retention rule applies to personal data, such as the names of fitters next to their breakdowns?',
-          options: ['Keep for seven years, like invoices and other financial documents', 'Keep until the client asks for it and then hand it over to him', 'Keep in the archive for as long as the line still uses the analysis', 'Keep no longer than needed: delete or anonymise, the summed figures stay'],
+          options: ['Keep for seven years, like invoices and other financial documents in the archive', 'Keep until the client asks for it and then hand it over to him', 'Keep in the archive for as long as the line still uses the analysis', 'Keep no longer than needed: delete or anonymise, the summed figures stay'],
           answer: 'Keep no longer than needed: delete or anonymise, the summed figures stay',
           why: 'The GDPR says personal data is not kept longer than needed for its purpose. The seven years apply to financial documents.',
         },
@@ -631,8 +631,8 @@ export default {
         },
         {
           q: 'At handover one risk remains: the new way of working works, but only one planner is trained so far. How do you treat this at closing?',
-          options: ['As a closed risk, because the measure, the training, has been taken', 'As an issue in the issue log, because the problem is already there', 'As a limitation in the final report, without anyone owning it', 'As a residual risk with an owner in the line’s risk register, and say so out loud'],
-          answer: 'As a residual risk with an owner in the line’s risk register, and say so out loud',
+          options: ['As a closed risk, because the measure, the training, has been taken', 'As an issue in the issue log, because the problem is already there', 'As a limitation noted in the final report, without anyone becoming its owner', 'As a residual risk with an owner in the line’s register, said out loud'],
+          answer: 'As a residual risk with an owner in the line’s register, said out loud',
           why: 'A residual risk is what remains after the measures. It goes to the line with an owner and you say it out loud; a known risk nobody sees any more is the first thing to go wrong.',
         },
         {
@@ -708,7 +708,7 @@ export default {
       recall: [
         {
           q: 'Which of these lessons from a retro has become an action?',
-          options: ['“Communication between the shifts could be better next time.”', '“Next time we should plan more time for IT, it often takes longer.”', '“IT access is requested in week 1 of the next project; owner: the PMO lead.”', '“The planners should be involved earlier in the design next time.”'],
+          options: ['“Communication between the shifts could be better next time.”', '“Next time we should plan more time for IT in a project like this, it often takes longer.”', '“IT access is requested in week 1 of the next project; owner: the PMO lead.”', '“The planners should be involved earlier in the design next time.”'],
           answer: '“IT access is requested in week 1 of the next project; owner: the PMO lead.”',
           why: 'It is concrete, has an owner (the head of the project office) and a moment when it is used. The other three are wishes without an owner or a moment.',
         },
@@ -769,7 +769,7 @@ export default {
       pre: [
         {
           q: 'After the project you want to know what you can do better. Which feedback question usually gets the most useful answer?',
-          options: ['“What did you think of my work on the project, in general?”', '“Do you have any feedback for me on how I worked on this project?”', '“Was everything fine with how I worked as an adviser on this project?”', '“What is one thing I should keep doing and one thing I should do differently?”'],
+          options: ['“What did you think of my work on the project and the collaboration, in general?”', '“Do you have any feedback for me on how I worked on this project?”', '“Was everything fine with how I worked as an adviser with you on this project?”', '“What is one thing I should keep doing and one thing I should do differently?”'],
           answer: '“What is one thing I should keep doing and one thing I should do differently?”',
           why: 'A concrete question gets a concrete answer; a general one gets “fine”.',
         },
@@ -789,7 +789,7 @@ export default {
       recall: [
         {
           q: 'A client gives you feedback that stings: you reported bad news too late. What do you do?',
-          options: ['Explain why it went that way, so the other person sees the feedback in context', 'Listen, say thanks and, if needed, ask for an example: “When did you see that?”', 'Think it over for a week and then respond, without asking more', 'Ask a colleague for a second opinion on the feedback to see whether it holds'],
+          options: ['Explain why it went that way, so the other person sees the feedback in its full context', 'Listen, say thanks and, if needed, ask for an example: “When did you see that?”', 'Think it over for a week and then respond, without asking more', 'Ask a colleague for a second opinion on the feedback to see whether it holds'],
           answer: 'Listen, say thanks and, if needed, ask for an example: “When did you see that?”',
           why: 'Defending stops the feedback; curiosity gets you more of it.',
         },
@@ -886,13 +886,13 @@ export default {
         },
         {
           q: 'The day and night shifts disagree about the most important lesson, and the loudest voice often wins. What do you use dot voting for?',
-          options: ['To measure how important the group finds the project and the team', 'To let the group choose the themes, so the loudest voice does not decide what you tackle', 'To decide who in the group takes which action home as owner', 'To score how much the session was worth to the group for the time it cost'],
+          options: ['To measure how important the group finds the project and the team', 'To let the group choose the themes, so the loudest voice does not decide what you tackle', 'To decide who in the group takes which action home as owner', 'To score, at the end of the session, how much it was worth to the group for the time it cost'],
           answer: 'To let the group choose the themes, so the loudest voice does not decide what you tackle',
           why: 'Everyone has the same number of dots, so the quiet voices weigh as much. You do not measure satisfaction with dots, and the value of the session is measured with ROTI.',
         },
         {
           q: 'For a short project you choose the 4Ls as the format for collecting data. Which four questions do you ask the group?',
-          options: ['What went well, what went wrong, what do we change and who does it', 'What do you want to keep, stop, start and speed up', 'What was liked, what was not liked, what was learned and what you do tomorrow', 'What did you like, what did you learn, what was lacking and what did you long for'],
+          options: ['What went well, what went wrong, what do we change and who does it', 'What do you want to keep, stop, start and speed up', 'What was liked, what was not liked, what was learned and what you will do differently tomorrow', 'What did you like, what did you learn, what was lacking and what did you long for'],
           answer: 'What did you like, what did you learn, what was lacking and what did you long for',
           why: 'Liked, learned, lacked, longed for. The format collects what you want to keep and what you want next time.',
         },
@@ -969,7 +969,7 @@ export default {
         },
         {
           q: 'A firm with a knowledge base of 300 lessons wants to buy a more expensive search system because nobody looks in it. What is the core of the problem?',
-          options: ['The search system is not good enough, so a better search function solves it', 'The lessons are vague, not maintained and nobody searches them under time pressure', 'The lessons are confidential and may not be shared outside the project', 'Seniors write in it, so the lessons of juniors do not get in'],
+          options: ['The search system is not good enough, so a better and faster search function solves it', 'The lessons are vague, not maintained and nobody searches them under time pressure', 'The lessons are confidential and may not be shared outside the project', 'Seniors write in it, so the lessons of juniors do not get in'],
           answer: 'The lessons are vague, not maintained and nobody searches them under time pressure',
           why: 'A lesson has to come to the work, not the other way round. Building it into templates works better than looking it up, even with a better search function.',
         },
@@ -1041,7 +1041,7 @@ export default {
       recall: [
         {
           q: 'You write the final report of a project. What must be on the one page?',
-          options: ['The project history week by week, so the reader can follow the whole route', 'Goal, result in numbers, what has changed, open items with owners and the next step', 'The analyses and charts, so the client sees how much work was done', 'The conclusion and the saving in euro; the open items belong in the appendix'],
+          options: ['The project history week by week, so the reader can follow the whole route and check it', 'Goal, result in numbers, what has changed, open items with owners and the next step', 'The analyses and charts, so the client sees how much work was done', 'The conclusion and the saving in euro; the open items and the next step belong in the appendix'],
           answer: 'Goal, result in numbers, what has changed, open items with owners and the next step',
           why: 'This way the reader sees what the project delivered and what happens now. Detail and analyses belong in the appendix, the open items do not.',
         },
@@ -1104,7 +1104,7 @@ export default {
           q: 'Where do most new consulting projects come from?',
           options: ['Cold calling: phoning and mailing new companies', 'Quotes for new clients, where the lowest price usually wins', 'Existing clients, plus the occasional referral from them', 'Advertisements and articles in trade journals about the firm’s approach'],
           answer: 'Existing clients, plus the occasional referral from them',
-          why: 'Trust that you build by delivering is the strongest source of new work. A referral is a client who introduces you to someone else; a public tender is a formal open contest for an assignment.',
+          why: 'Trust that you build by delivering is the strongest source of new work. A referral is a client who introduces you to someone else.',
         },
       ],
       teach: [
@@ -1128,13 +1128,13 @@ export default {
         },
         {
           q: 'The project is closed and you want to stay in touch with the client in a natural way. What do you do?',
-          options: ['Send a short sales e-mail with your firm’s services now and then', 'Phone monthly to ask whether there is new work you can help with', 'Wait until the client calls you, so you do not seem pushy', 'Do the agreed follow-ups, plus now and then something useful that fits their problem'],
-          answer: 'Do the agreed follow-ups, plus now and then something useful that fits their problem',
+          options: ['Send a short sales e-mail about your firm’s services now and then, to stay visible', 'Phone monthly to ask whether there is new work coming up that you can help with', 'Wait until the client calls you himself, so you do not seem pushy or needy', 'Do the agreed follow-ups, plus now and then something useful for their problem'],
+          answer: 'Do the agreed follow-ups, plus now and then something useful for their problem',
           why: 'Planned contact moments and relevant help keep the relationship warm. Sales e-mails and calls for work feel like pushing.',
         },
         {
           q: 'You close a project and want to know where the next project probably starts. Where do you look?',
-          options: ['At the open items, the losses you saw and the people you worked with', 'At a new marketing campaign of your firm aimed at the same sector', 'At the client’s annual report and the goals in it', 'At a tender from another region of the same client'],
+          options: ['At the open items, the losses you saw and the people you worked with', 'At a new marketing campaign of your firm aimed at the same sector of clients', 'At the client’s annual report and the goals in it', 'At a tender from another region of the same client'],
           answer: 'At the open items, the losses you saw and the people you worked with',
           why: 'You already know the problems and the people; that is your head start.',
         },
@@ -1269,7 +1269,7 @@ export default {
       pre: [
         {
           q: 'A client wants you to solve the problem and deliver a report; you want his own planners to manage it after you leave. Which approach does Schein call process consultation?',
-          options: ['You solve the problem and deliver a report with recommendations', 'You stay present and lead the work until the result is confirmed', 'You bring in a fixed method that you also use at other clients', 'You help the planners see their own problem and solve it themselves'],
+          options: ['You solve the problem and deliver a report with recommendations', 'You stay present and lead the work yourself until the result is confirmed', 'You bring in a fixed method that you also use at other clients', 'You help the planners see their own problem and solve it themselves'],
           answer: 'You help the planners see their own problem and solve it themselves',
           why: 'In process consultation the client builds the capability himself. After the project he can carry on without the adviser.',
         },
@@ -1297,7 +1297,7 @@ export default {
         },
         {
           q: 'You advise a follow-on project that your firm would deliver. How do you handle the conflict of interest?',
-          options: ['Don’t mention it, because the client knows you earn from it anyway', 'Let a colleague give the advice, so the client does not hear it from you', 'Mention it and also give the options that the client does it himself or asks another firm', 'Give a discount on the follow-on project, so the interest is in balance'],
+          options: ['Don’t mention it, because the client knows you earn from it anyway', 'Let a colleague give the advice instead, so the client does not hear it from you directly', 'Mention it and also give the options that the client does it himself or asks another firm', 'Give a discount on the follow-on project, so your interest and the client’s are in balance'],
           answer: 'Mention it and also give the options that the client does it himself or asks another firm',
           why: 'Openness and real alternatives make your advice credible, even if it means more work for you.',
         },
