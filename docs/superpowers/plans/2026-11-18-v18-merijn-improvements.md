@@ -66,3 +66,11 @@ To do (added to the plan, after micro lessons and DMAIC live unless Merijn reord
 1. A bank of new questions for every module, written to the question standard and reviewed, Engineering included (about 40 items per language, the T1 pattern). Order: the modules Merijn uses first (eng grid first, since he is taking that test now), then the rest.
 2. Lower the recall share once a module has a bank (proposal: about 20 percent instead of 40, so the test is mostly unseen questions); decide with Merijn.
 3. Until a module has a bank, say so on the test screen ("deze toets gebruikt nog de vragen uit de lessen") so the learner knows why it feels familiar.
+
+### Merijn's rule (6 Dec, replaces points 2 and 3 above)
+
+- **0 percent repetition.** A practice test uses no question from the module's lessons (no recall, no pre, no term questions).
+- **Variants allowed, at most 20 percent.** A bank item may be a lesson question with other numbers, so it must be recalculated, not remembered. Such "half repetitions" are at most 20 percent of a module's bank and of any one test; a new question is preferred over a variant. A variant carries `variant: '<lesson question id>'` and must change every number in the stem and the answer; the validator checks the share and that the numbers differ.
+- **Without a bank there is no test.** Integrator choice: the test screen says the practice test for this module is coming, instead of falling back to lesson questions.
+- **Order changed:** the banks for the field "Energie en het net" come first (eng.gridbasics, eng.switchgear, eng.transformers, eng.power, eng.fluids, eng.gridops, eng.gridplanning), one module per agent, starting with eng.gridbasics. Then micro lessons, then DMAIC live, then banks for the other modules.
+- The 8 existing Projects banks are checked for items that copy a lesson question; copies are rewritten or turned into variants within the 20 percent.
