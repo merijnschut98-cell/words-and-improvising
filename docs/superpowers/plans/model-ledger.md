@@ -288,3 +288,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-04 | Opus review of pm.measure (D3a) | opus | 88 | 16 min | 331k | passes after fixes (53a524b); Little, GRR, Cpk, percentile, run rule facts fixed, running example aligned; caught that Q4 B (delivery lesson) was not built |
 | 2026-12-06 | pm.measure delivery lesson per Q4 B (resumed after limit) | sonnet | - | - | - | done (4fd218c on d3a-delivery); enough content moved to plan and people, 5 bank items added; review next |
 | 2026-12-06 | Review of pm.measure delivery lesson | sonnet | 25 | 2 min | 121k | sound (69324d1); b42/b43 sources fixed; D3a merged into dmaic-int (6a4f60d) |
+| 2026-12-06 | D3b build pm.analyse | sonnet | 155 | 38 min | 293k | built (7ca6a3b on dmaic-d3b, committed by the integrator after the permission check refused the agent); review next |
