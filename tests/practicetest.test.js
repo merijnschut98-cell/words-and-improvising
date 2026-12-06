@@ -366,8 +366,8 @@ test('the pick: a module without a bank has no test to offer, between modules or
     const old = { 'tiny.mod/level/1': { best: 50, last: 50, attempts: 1, lastDay: '2026-11-01', byTopic: {}, items: ['tiny.mod.a1#r0'] } };
     assert.equal(testPick(allDoneState({ tests: old }), 'tiny', TODAY, [M]), null);
   } finally { BANKS.splice(at, 0, 'tiny.mod'); }
-  // The real Engineering course has no bank yet: every lesson passed, the next step is never a test.
-  const eng = MODULES.filter((m) => m.subject === 'eng');
+  // Engineering modules without a bank (eng.gridbasics has one since 6 Dec): every lesson passed, the next step is never a test.
+  const eng = MODULES.filter((m) => m.subject === 'eng' && !BANKS.includes(m.id));
   const done = Object.fromEntries(eng.flatMap((m) => m.lessons).map((id) => [id, { passed: 1, situation: { ts: 1 }, sayIt: 1 }]));
   const st = { ...defaultState(), courses: { ...defaultState().courses, eng: { lessons: done, sessions: [] } } };
   assert.notEqual(courseTodayPick(st, 'eng', 'nl', TODAY).reason, 'test');
@@ -655,11 +655,11 @@ test('the screen (ruling 2): the score is written when the last question is answ
 });
 
 test('the screen: a module without a bank says the test is coming and starts nothing', () => {
-  assert.equal(hasBank('eng.gridbasics'), false);
+  assert.equal(hasBank('eng.flow'), false);
   for (const [t, lang, text] of [[tNl, 'nl', 'De oefentoets voor deze module komt eraan.'], [tEn, 'en', 'The practice test for this module is coming.']]) {
     const { app, calls } = fakeApp({ t, lang });
     const root = document.createElement('div');
-    renderTest(app, { subject: 'eng', moduleId: 'eng.gridbasics', testId: 'eng.gridbasics/level/1', from: 'module' }, root);
+    renderTest(app, { subject: 'eng', moduleId: 'eng.flow', testId: 'eng.flow/level/1', from: 'module' }, root);
     assert.ok(root.textContent.includes(text), root.textContent);
     assert.equal(root.querySelector('.test-start'), null);
     assert.deepEqual(calls, []);
