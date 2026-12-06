@@ -19,10 +19,10 @@ const asMap = { subject: pmMap.subject, ...phone };
 const CARD = { 390: 324, 360: 294, 320: 254, 430: 364 };
 
 test('the default mapSvg output is pinned (the films depend on it; re-pinned for the DMAIC road, D2)', () => {
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '04e08d1d182834fa');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en' })), 'fe94335730a582bd');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true })), '445f8037bc5f5279');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '46dd620165cfd854');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), 'c5a9beccc7ea18c5');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en' })), 'f768bd307a78ff24');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true })), 'f878e9006d6d9ae6');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '8426e1e8b17c466a');
 });
 
 test('the phone layout is data: same modules, same fields, valid by the rules of checkMap', () => {
@@ -45,7 +45,7 @@ test('the phone layout keeps the reading order: zones top to bottom, places left
 test('the road runs Approach, Intake, Plan, Run, Land, Close (Formats is the toolbox), each leg left to right on one row', () => {
   const flat = new Map();
   for (const [a, b] of phone.routes) flat.set(a, b);
-  const road = ['pm.approach', 'pm.intake', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'];
+  const road = ['pm.approach', 'pm.intake', 'pm.measure', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'];
   const at = (id) => phone.places.find((p) => p.module === id);
   for (const [a, b] of phone.routes) {
     assert.ok(road.indexOf(b) === road.indexOf(a) + 1, `${a} -> ${b} follows the road`);
@@ -69,7 +69,7 @@ test('rows of three: lifecycle 2+2+3 (3+3+3 once D3 fills the Meten and Analyser
     for (const p of phone.places) if (p.x >= b[0] && p.x + p.w <= b[2] && p.y >= b[1] && p.y + p.h <= b[3]) ys.set(p.y, (ys.get(p.y) || 0) + 1);
     return [...ys.keys()].sort((a, c) => a - c).map((y) => ys.get(y));
   };
-  assert.deepEqual(rows('pm.field.lifecycle'), [2, 2, 3]);
+  assert.deepEqual(rows('pm.field.lifecycle'), [3, 2, 3]);
   assert.deepEqual(rows('pm.field.people'), [3, 2]);
   assert.deepEqual(rows('pm.field.portfolio'), [2]);
   assert.ok(['2,2', '3,1'].includes(rows('pm.field.it').join()), rows('pm.field.it').join());
@@ -125,8 +125,8 @@ test('the labels sit inside their place: the last baseline plus its descent is a
 test('mapSvg with layout phone: the phone drawing, with the same classes, buttons and next mark', () => {
   const svg = mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true, layout: 'phone' });
   assert.match(svg, new RegExp(`^<svg class="subject-map subject-map-phone" [^>]*viewBox="0 0 ${phone.view.w} ${phone.view.h}"`));
-  assert.equal((svg.match(/class="map-place/g) || []).length, 18);
-  assert.equal((svg.match(/role="button" tabindex="0"/g) || []).length, 18);
+  assert.equal((svg.match(/class="map-place/g) || []).length, 19);
+  assert.equal((svg.match(/role="button" tabindex="0"/g) || []).length, 19);
   assert.match(svg, /class="map-place is-next" data-module="pm\.plan"/);
   assert.equal((svg.match(/is-next/g) || []).length, 1);
   for (const lang of ['nl', 'en']) {

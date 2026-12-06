@@ -92,6 +92,7 @@ test('pm map: phases Start, Define, Improve, Control filled; Formats is the tool
   assert.deepEqual(pmMap.phases.map((p) => [p.id, p.letter, p.modules]), [
     ['start', '', ['pm.approach']],
     ['define', 'D', ['pm.intake']],
+    ['measure', 'M', ['pm.measure']],
     ['improve', 'I', ['pm.plan', 'pm.run']],
     ['control', 'C', ['pm.land', 'pm.close']],
   ]);
@@ -110,7 +111,7 @@ test('pm map: the lifecycle zone has two rows that read like text, Start, D (M, 
   const rows = [...new Set(mine.map((p) => p.y))].sort((x, y) => x - y);
   assert.equal(rows.length, 2);
   const row = (y) => mine.filter((p) => p.y === y).sort((p, q) => p.x - q.x).map((p) => p.module);
-  assert.deepEqual(row(rows[0]), ['pm.approach', 'pm.intake']);
+  assert.deepEqual(row(rows[0]), ['pm.approach', 'pm.intake', 'pm.measure']);
   assert.deepEqual(row(rows[1]), ['pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats']);
   for (const p of mine) assert.ok(p.y >= b[1] && p.y + p.h <= b[3]);
   assert.ok(pmMap.view.h > 553 && pmMap.view.h <= 720, `view ${pmMap.view.h} high`);
@@ -118,7 +119,10 @@ test('pm map: the lifecycle zone has two rows that read like text, Start, D (M, 
 
 test('pm map: the slots for Meten and Analyseren are reserved after Intake on row 1, free, inside the zone and 44 px at 390', () => {
   assert.deepEqual(Object.keys(SLOTS), ['pm.measure', 'pm.analyse']);
-  assert.ok(!MODULES.some((m) => m.id === 'pm.measure' || m.id === 'pm.analyse'), 'D3 adds the modules, not D2');
+  assert.ok(MODULES.some((m) => m.id === 'pm.measure'), 'D3a adds Meten and takes its slot');
+  assert.ok(!MODULES.some((m) => m.id === 'pm.analyse'), 'D3b adds Analyseren');
+  assert.deepEqual(at(pmMap, 'pm.measure') && { x: at(pmMap, 'pm.measure').x, y: at(pmMap, 'pm.measure').y, w: at(pmMap, 'pm.measure').w, h: at(pmMap, 'pm.measure').h }, SLOTS['pm.measure']);
+  assert.equal(at(pmMap, 'pm.measure').draw, 'dashboard');
   const b = zoneBox(pmMap, 'pm.field.lifecycle');
   const intake = at(pmMap, 'pm.intake');
   let x = intake.x + intake.w;
@@ -133,11 +137,11 @@ test('pm map: the slots for Meten and Analyseren are reserved after Intake on ro
       assert.ok(!hit || (p.module === id && p.x === s.x && p.y === s.y), `${id} is free (or holds its own place): ${p.module}`);
     }
   }
-  // on the phone: Meten ends row 1, Analyseren starts row 2
+  // on the phone: Meten is a place on row 1 (D3a), Analyseren starts row 2
   const ps = pmMap.phone.slots;
-  assert.deepEqual(Object.keys(ps), ['pm.measure', 'pm.analyse']);
-  assert.equal(ps['pm.measure'].y, at(pmMap.phone, 'pm.intake').y);
-  assert.ok(ps['pm.measure'].x > at(pmMap.phone, 'pm.intake').x);
+  assert.deepEqual(Object.keys(ps), ['pm.analyse']);
+  assert.equal(at(pmMap.phone, 'pm.measure').y, at(pmMap.phone, 'pm.intake').y);
+  assert.ok(at(pmMap.phone, 'pm.measure').x > at(pmMap.phone, 'pm.intake').x);
   assert.equal(ps['pm.analyse'].y, at(pmMap.phone, 'pm.plan').y);
   assert.ok(ps['pm.analyse'].x < at(pmMap.phone, 'pm.plan').x);
   for (const s of Object.values(ps)) for (const p of pmMap.phone.places) assert.ok(!(p.x < s.x + s.w && s.x < p.x + p.w && p.y < s.y + s.h && s.y < p.y + p.h), p.module);
@@ -160,8 +164,8 @@ test('mapSvg draws one labelled band per phase and one for the toolbox, in nl an
   const nl = mapSvg(pmMap, { lang: 'nl' });
   const en = mapSvg(pmMap, { lang: 'en' });
   for (const svg of [nl, en]) {
-    assert.equal(count(svg, /class="map-phase-band"/g), 5);
-    for (const label of ['>Start<', '>D · Define<', '>I · Improve<', '>C · Control<']) assert.ok(svg.includes(label), label);
+    assert.equal(count(svg, /class="map-phase-band"/g), 6);
+    for (const label of ['>Start<', '>D · Define<', '>M · Measure<', '>I · Improve<', '>C · Control<']) assert.ok(svg.includes(label), label);
   }
   assert.ok(nl.includes('>Alle fasen<'));
   assert.ok(en.includes('>All phases<'));
@@ -184,7 +188,7 @@ test('mapSvg draws one labelled band per phase and one for the toolbox, in nl an
 test('mapSvg on the phone: no bands, a small letter on each place of a lettered phase', () => {
   const svg = mapSvg(pmMap, { lang: 'nl', layout: 'phone' });
   assert.equal(count(svg, /class="map-phase-band"/g), 0);
-  assert.equal(count(svg, /class="map-phase-mark"/g), 5); // intake, plan, run, land, close
+  assert.equal(count(svg, /class="map-phase-mark"/g), 6); // intake, measure, plan, run, land, close
   assert.match(svg, /data-module="pm\.intake"[^]*?<g class="map-phase-mark" aria-hidden="true"><circle[^>]*\/><text[^>]*>D<\/text><\/g><\/g>/);
 });
 

@@ -10,15 +10,15 @@
 // (72.2 units). `draw` names an object mapSvg knows. Aanpak en gereedschap is 110 wide for the
 // film kit's label fit; the lifecycle places are 104 high (two lines of label).
 
-// The places of Meten and Analyseren are kept free on row 1 until their modules exist (D3:
-// checkMap demands that every place is a module). A D3 agent adds, with its lessons:
-//   places: { module: 'pm.measure', ...SLOTS['pm.measure'], draw: 'dashboard' }
-//   phases: { id: 'measure', label: { en: 'Measure', nl: 'Measure' }, letter: 'M', modules: ['pm.measure'] }
-//     between define and improve (analyse: id 'analyse', 'Analyse', letter 'A', after measure)
-//   routes: the row-1 chain grows: ['pm.intake', 'pm.measure'], then ['pm.measure', 'pm.analyse']
-//   phone: the { slot } item in the lifecycle rows becomes ['pm.measure', 'dashboard'], and the
-//     phone routes gain ['pm.intake', 'pm.measure'] (row 1) or ['pm.analyse', 'pm.plan'] (row 2)
-//   the lifecycle field in index.js: the module after pm.intake (measure, analyse), before pm.plan
+// The place of Meten (D3a) is filled; Analyseren stays a free slot on row 1 until its module exists
+// (D3b: checkMap demands that every place is a module). A D3b agent adds, with its lessons:
+//   places: { module: 'pm.analyse', ...SLOTS['pm.analyse'], draw: 'board' }
+//   phases: { id: 'analyse', label: { en: 'Analyse', nl: 'Analyse' }, letter: 'A', modules: ['pm.analyse'] }
+//     between measure and improve
+//   routes: ['pm.measure', 'pm.analyse'] right after ['pm.intake', 'pm.measure']
+//   phone: the { slot } item in the lifecycle rows becomes ['pm.analyse', 'board'], and the
+//     phone routes gain ['pm.analyse', 'pm.plan'] (row 2)
+//   the lifecycle field in index.js: the module after pm.measure, before pm.plan
 export const SLOTS = {
   'pm.measure': { x: 246, y: 161, w: 96, h: 104 },
   'pm.analyse': { x: 354, y: 161, w: 96, h: 104 },
@@ -31,6 +31,7 @@ const zone = (y, h, x = 8, w = 624) => `M${x + 14} ${y} H${x + w - 14} Q${x + w}
 const PHASES = [
   { id: 'start', label: { en: 'Start', nl: 'Start' }, letter: '', modules: ['pm.approach'] },
   { id: 'define', label: { en: 'Define', nl: 'Define' }, letter: 'D', modules: ['pm.intake'] },
+  { id: 'measure', label: { en: 'Measure', nl: 'Measure' }, letter: 'M', modules: ['pm.measure'] },
   { id: 'improve', label: { en: 'Improve', nl: 'Improve' }, letter: 'I', modules: ['pm.plan', 'pm.run'] },
   { id: 'control', label: { en: 'Control', nl: 'Control' }, letter: 'C', modules: ['pm.land', 'pm.close'] },
 ];
@@ -55,6 +56,7 @@ const WIDE = {
     { module: 'pm.consult', x: 320, y: 24, w: 220, h: 79, draw: 'contract' },
     { module: 'pm.approach', x: 16, y: 161, w: 110, h: 104, draw: 'road-stop' },
     { module: 'pm.intake', x: 138, y: 161, w: 96, h: 104, draw: 'gate' },
+    { module: 'pm.measure', ...SLOTS['pm.measure'], draw: 'dashboard' },
     { module: 'pm.plan', x: 16, y: 291, w: 96, h: 104, draw: 'board' },
     { module: 'pm.run', x: 120, y: 291, w: 96, h: 104, draw: 'dashboard' },
     { module: 'pm.land', x: 228, y: 291, w: 96, h: 104, draw: 'road-stop' },
@@ -72,7 +74,7 @@ const WIDE = {
   ],
   // Each row is its own stretch of road, ended by an arrow; row 2 carries on from row 1, the way
   // text does. roadOrder reads the road from these legs in order.
-  routes: [['pm.approach', 'pm.intake'], ['pm.plan', 'pm.run'], ['pm.run', 'pm.land'], ['pm.land', 'pm.close']],
+  routes: [['pm.approach', 'pm.intake'], ['pm.intake', 'pm.measure'], ['pm.plan', 'pm.run'], ['pm.run', 'pm.land'], ['pm.land', 'pm.close']],
   phases: PHASES,
   toolbox: TOOLBOX,
   slots: SLOTS,
@@ -84,7 +86,7 @@ const PHONE = phoneLayout([
   { field: 'pm.field.portfolio', label: WIDE.zones[0].label, rows: [
     { cols: 2, h: 54, items: [['pm.portfolio', 'board'], ['pm.consult', 'contract']] }] },
   { field: 'pm.field.lifecycle', label: WIDE.zones[1].label, rows: [
-    { cols: 3, h: 54, items: [['pm.approach', 'road-stop'], ['pm.intake', 'gate'], { slot: 'pm.measure' }] },
+    { cols: 3, h: 54, items: [['pm.approach', 'road-stop'], ['pm.intake', 'gate'], ['pm.measure', 'dashboard']] },
     { cols: 3, h: 54, items: [{ slot: 'pm.analyse' }, ['pm.plan', 'board'], ['pm.run', 'dashboard']] },
     { cols: 3, h: 54, items: [['pm.land', 'road-stop'], ['pm.close', 'contract'], ['pm.formats', 'whiteboard']] }] },
   { field: 'pm.field.people', label: WIDE.zones[2].label, rows: [
@@ -97,7 +99,7 @@ const PHONE = phoneLayout([
 // Each row of the lifecycle is its own stretch of road, ended by an arrow; the
 // next row carries on from it, the way text does. The phone shows the phase as a
 // letter on each place instead of a band.
-PHONE.routes = [['pm.approach', 'pm.intake'], ['pm.plan', 'pm.run'], ['pm.land', 'pm.close']];
+PHONE.routes = [['pm.approach', 'pm.intake'], ['pm.intake', 'pm.measure'], ['pm.plan', 'pm.run'], ['pm.land', 'pm.close']];
 PHONE.phases = PHASES;
 PHONE.toolbox = TOOLBOX;
 
