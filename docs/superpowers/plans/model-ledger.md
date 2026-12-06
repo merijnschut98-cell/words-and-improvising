@@ -294,3 +294,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-06 | Film triage list (read-only) | haiku | 16 | 3 min | 146k | done: Projects 12 keep / 70 remove, Engineering 118 keep / 26 remove (lesson rows); 35 films without a rendered video; awaiting Merijn |
 | 2026-12-06 | Remove films per triage | sonnet | 45 | 6 min | 122k | done: 74 Projects and 26 Engineering lesson films off, 51 unused film pages dropped; Engineering commit (8e6f30f) by the integrator after the permission check refused it; focused review next |
 | 2026-12-06 | Focused review of film removal | sonnet | 11 | 1 min | 103k | sound, no fixes; borderline lessons checked in en, six-lesson spot-check skipped (film asserts already pin the points in the text); merged |
+| 2026-12-06 | Practice test no-repetition rule (resumed after limit) | sonnet | 13 | 2 min | 151k | done, 1350 pass; no copies found in the 8 Projects banks; opus review next |
