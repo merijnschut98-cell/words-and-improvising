@@ -13,7 +13,8 @@
 // The validator returns { errors, warnings }. Errors break the build; warnings
 // are size shortfalls, reported until the banks exist. Pure, so the browser
 // can load it too (the AI test generator checks its items with the same rules).
-import { KINDS, kindOf } from '../../core/questionkinds.js';
+import { KINDS, kindOf, answerText } from '../../core/questionkinds.js';
+import { nearDuplicate, stemOf } from '../../core/testgen.js';
 import { checkQuestion, checkKindParity, checkSelectAllSpread } from './validate.js';
 
 // Test sizes of the design (3.2) and the share of a test that comes from the bank.
@@ -27,6 +28,7 @@ export const MIN_LEVEL_TOP = Math.ceil(MIN_LEVEL_POOL / 2); // 5 of them at leve
 export const MIN_QUOTE_WORDS = 6; // a sentence the item rests on, not a fragment
 export const AIMS = [1, 2];
 export const TRAPS = [3, 6];
+export const MAX_VARIANT_SHARE = 0.2; // Merijn, 6 Dec: variants of a lesson question, at most a fifth of a bank
 export const ITEM_ID = /^b[1-9]\d*$/;
 
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
@@ -83,6 +85,32 @@ export function checkBankItem(it, meta, lessons, lang, at = `${lang} item`) {
   return errs;
 }
 
+// 0 percent repetition (Merijn, 6 Dec). The lesson questions of a module: recall and pre, by id
+// (<lesson>#r<n>; pre has no stable id and is only used for the copy check).
+const lessonQuestions = (lessons) => (lessons || []).flatMap((l) => [
+  ...(l.recall || []).map((q, i) => ({ ...q, id: `${l.id}#r${i}` })),
+  ...(l.pre || []).map((q, i) => ({ ...q, id: `${l.id}#p${i}` })),
+]);
+const answerOf = (q) => (kindOf(q) === 'order' ? (q.items || []).join(' ') : answerText(q));
+export const numbersOf = (q) => new Set((`${stemOf(q)} ${answerOf(q)}`.match(/\d+(?:[.,]\d+)?/g) || []).map((x) => String(Number(x.replace(',', '.')))));
+
+// A bank item is new, or a variant of one lesson question of the module with every number changed.
+// Errors of a copy start with 'copy:' so the ratchet (tests/fixtures/bank-copies-pending.json) finds them.
+export function checkCopy(it, lessons, at) {
+  const qs = lessonQuestions(lessons);
+  if (it.variant !== undefined) {
+    const orig = typeof it.variant === 'string' ? qs.find((q) => q.id === it.variant) : null;
+    if (!orig) return [`${at}: variant ${JSON.stringify(it.variant)} is not a lesson question id of the module`];
+    const a = numbersOf(it);
+    const b = numbersOf(orig);
+    if (!a.size) return [`${at}: a variant of ${it.variant} must contain numbers (a variant changes the numbers)`];
+    const same = [...a].filter((n) => b.has(n));
+    return same.length ? [`${at}: variant of ${it.variant} keeps the number(s) ${same.join(', ')} in stem or answer; change every number`] : [];
+  }
+  const hit = qs.find((q) => nearDuplicate(stemOf(it), stemOf(q)));
+  return hit ? [`${at}: copy: stem is a near duplicate of lesson question ${hit.id}; write a new question or make it a variant`] : [];
+}
+
 // One bank, one language. lessons: the module's lessons in that language.
 function checkItems(bank, meta, lessons, lang, errs) {
   const items = bank && Array.isArray(bank.items) ? bank.items : null;
@@ -99,7 +127,10 @@ function checkItems(bank, meta, lessons, lang, errs) {
     else if (retired.has(it.id)) errs.push(`${at}: id was retired and may not be reused`);
     seen.add(it.id);
     errs.push(...checkBankItem(it, meta, lessons, lang, at));
+    errs.push(...checkCopy(it, lessons, at));
   }
+  const nVar = items.filter((x) => x && typeof x === 'object' && x.variant !== undefined).length;
+  if (nVar > items.length * MAX_VARIANT_SHARE) errs.push(`${lang}: ${nVar} of ${items.length} items are variants; at most ${Math.floor(items.length * MAX_VARIANT_SHARE)} (20 percent)`);
   // No holes: every number up to the highest is an item or retired. A deleted
   // item that was not retired shows up here, before its number can come back.
   const nums = [...seen, ...retired].filter((x) => typeof x === 'string' && ITEM_ID.test(x)).map((x) => Number(x.slice(1)));
@@ -126,6 +157,7 @@ function checkParity(en, nl, errs, retiredEn = [], retiredNl = []) {
     const qb = b.get(id);
     if (!qb) continue;
     const at = `bank ${id}`;
+    if (qa.variant !== qb.variant) errs.push(`bank ${id}: variant differs between en and nl`);
     for (const k of ['topic', 'level']) if (qa[k] !== qb[k]) errs.push(`${at}: ${k} differs between en and nl`);
     if ((qa.source || {}).lesson !== (qb.source || {}).lesson) errs.push(`${at}: source lesson differs between en and nl`);
     checkKindParity(qa, qb, at, errs);
@@ -231,6 +263,13 @@ export async function bankProblems(meta) {
     return fs.existsSync(file) ? (await import(file.href)).default : null;
   };
   const r = await checkModuleBank(meta, load, async (lang) => (await loadModule(meta.subject, meta.id, lang)).lessons);
+  // The ratchet: a copy listed in bank-copies-pending.json is allowed until it is rewritten; the list only shrinks.
+  const pending = JSON.parse(fs.readFileSync(new URL('../../../tests/fixtures/bank-copies-pending.json', import.meta.url), 'utf8')).items
+    .filter((x) => x.startsWith(`${meta.id}:`)).map((x) => x.slice(meta.id.length + 1));
+  const copyId = (e) => { const m = /bank (b\d+): copy:/.exec(e); return m ? m[1] : null; };
+  const found = new Set(r.errors.map(copyId).filter(Boolean));
+  r.errors = r.errors.filter((e) => !(copyId(e) && pending.includes(copyId(e))));
+  for (const id of pending) if (!found.has(id)) r.errors.push(`${meta.id}: ${id} is in bank-copies-pending.json but no longer copies a lesson question; remove it from the list`);
   if (r.present !== BANKS.includes(meta.id)) r.errors.push(r.present ? `${meta.id}: has bank files but is not listed in banklist.js` : `${meta.id}: listed in banklist.js but has no bank files`);
   if (r.present) {
     r.warnings.forEach((w) => console.log(`  bank warning ${meta.id}: ${w}`));
