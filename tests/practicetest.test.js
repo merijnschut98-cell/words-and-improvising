@@ -14,7 +14,7 @@ import { defaultState, load, cleanTests } from '../src/core/storage.js';
 import { mergeStates, mergeTests, syncable } from '../src/core/sync.js';
 import { medalFor } from '../src/core/flair.js';
 import { courseTodayPick, reviewsToday, reviewsLeftToday } from '../src/core/course.js';
-import { bankQuestionId, isBankQuestion, MODULES } from '../src/content/courses/index.js';
+import { bankQuestionId, isBankQuestion, MODULES, loadBank, hasBank } from '../src/content/courses/index.js';
 
 const TODAY = '2026-11-21';
 const NOW = new Date(2026, 10, 21, 9).getTime();
@@ -590,7 +590,10 @@ test('the screen (ruling 2): the score is written when the last question is answ
   // Closed one question before the end: nothing stored.
   const early = make();
   const r1 = document.createElement('div');
-  await run(early.app, r1, levelSize(1) - 1);
+  const realBank = await loadBank('pm.plan', 'nl');
+  const nQ = composeTest(specOf(REAL, 'pm.plan/level/1'), testPool(REAL, [], realBank), { attempt: 0 }).length;
+  assert.ok(nQ >= 4, `the real bank gives a level 1 test of ${nQ}`);
+  await run(early.app, r1, nQ - 1);
   assert.ok(r1.querySelector('.quiz-card'), `still asking: ${r1.textContent.slice(0, 300)}`);
   r1.querySelector('header .icon-btn').click();
   assert.deepEqual(Object.keys(early.app.state.courses.pm.tests || {}), []);
@@ -605,6 +608,18 @@ test('the screen (ruling 2): the score is written when the last question is answ
   r2.querySelector('.quiz-review .btn-primary').click();
   assert.ok(r2.querySelector('.test-done'), 'Finish shows the result');
   assert.equal(full.app.state.courses.pm.tests['pm.plan/level/1'].attempts, 1, 'Finish does not score again');
+});
+
+test('the screen: a module without a bank says the test is coming and starts nothing', () => {
+  assert.equal(hasBank('eng.gridbasics'), false);
+  for (const [t, lang, text] of [[tNl, 'nl', 'De oefentoets voor deze module komt eraan.'], [tEn, 'en', 'The practice test for this module is coming.']]) {
+    const { app, calls } = fakeApp({ t, lang });
+    const root = document.createElement('div');
+    renderTest(app, { subject: 'eng', moduleId: 'eng.gridbasics', testId: 'eng.gridbasics/level/1', from: 'module' }, root);
+    assert.ok(root.textContent.includes(text), root.textContent);
+    assert.equal(root.querySelector('.test-start'), null);
+    assert.deepEqual(calls, []);
+  }
 });
 
 test('i18n (review): the new-test reason and the gold rule exist in nl and en', () => {

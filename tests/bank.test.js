@@ -293,3 +293,44 @@ test('every bank file under src is in the service worker shell', () => {
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   for (const f of files) assert.ok(sw.includes(`'${dir}/${f}'`), `${dir}/${f} missing from the SHELL in sw.js`);
 });
+
+// ---- 0 percent repetition (Merijn, 6 Dec): copies and variants ----
+
+const withRecall = (lang, recall) => lessons[lang].map((l) => (l.id === 'tiny.mod.a2' ? { ...l, recall } : l));
+const numQ = (q, number) => ({ q, number, tolerance: 0.5, unit: '%', why: 'w' });
+const withItem2 = (bank, patch) => ({ ...bank, items: bank.items.map((x) => (x.id === 'b2' ? { ...x, ...patch } : x)) });
+const ORIG = { en: 'A machine is booked for 70 percent of the shift. What share of the shift is still free?', nl: 'Een machine is voor 70 procent van de dienst ingepland. Welk deel van de dienst is nog vrij?' };
+const RLS = { en: withRecall('en', [numQ(ORIG.en, 30)]), nl: withRecall('nl', [numQ(ORIG.nl, 30)]) };
+const V = 'tiny.mod.a2#r0';
+const NEW85 = { en: 'A machine is booked for 85 percent of the shift. What share of the shift is still free?', nl: 'Een machine is voor 85 procent van de dienst ingepland. Welk deel van de dienst is nog vrij?' };
+const both = (patchEn, patchNl) => run(withItem2(bankEn, patchEn), withItem2(bankNl, patchNl), blueprint, RLS).errors;
+
+test('a bank item that is a new question passes the copy check', () => {
+  assert.deepEqual(run(bankEn, bankNl, blueprint, RLS).errors, []);
+});
+
+test('a bank item that copies a lesson question without a variant is an error', () => {
+  const errs = both({ q: ORIG.en, number: 30 }, { q: ORIG.nl, number: 30 });
+  assert.ok(errs.some((e) => /bank b2: copy: .*tiny\.mod\.a2#r0/.test(e)), errs.join('\n'));
+});
+
+test('a variant must name a lesson question of the module and change every number', () => {
+  assert.deepEqual(both({ variant: V, q: NEW85.en, number: 15 }, { variant: V, q: NEW85.nl, number: 15 }), []);
+  assert.ok(both({ variant: 'tiny.mod.a2#r9', q: NEW85.en, number: 15 }, { variant: 'tiny.mod.a2#r9', q: NEW85.nl, number: 15 }).some((e) => /not a lesson question id/.test(e)));
+  const keepStem = both({ variant: V, q: 'A machine is booked for 70 percent for 5 hours. Free?', number: 15 }, { variant: V, q: 'Een machine is 70 procent ingepland, 5 uur. Vrij?', number: 15 });
+  assert.ok(keepStem.some((e) => /keeps the number/.test(e)), keepStem.join('\n'));
+  const keepAnswer = both({ variant: V, q: NEW85.en, number: 30 }, { variant: V, q: NEW85.nl, number: 30 });
+  assert.ok(keepAnswer.some((e) => /keeps the number/.test(e)), keepAnswer.join('\n'));
+});
+
+test('variants are at most 20 percent of a bank', () => {
+  const mark = (bank, ids) => ({ ...bank, items: bank.items.map((x) => (ids.includes(x.id) ? { ...x, variant: V } : x)) });
+  const errs = run(mark(bankEn, ['b1', 'b2']), mark(bankNl, ['b1', 'b2']), blueprint, RLS).errors;
+  assert.ok(errs.some((e) => /2 of 8 items are variants; at most 1/.test(e)), errs.join('\n'));
+});
+
+test('the copy ratchet file is sorted and only names Projects bank items', () => {
+  const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items;
+  assert.deepEqual(pending, [...pending].sort());
+  assert.ok(pending.every((x) => /^pm\.[a-z]+:b\d+$/.test(x)));
+});
