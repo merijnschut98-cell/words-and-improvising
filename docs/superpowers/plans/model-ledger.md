@@ -301,4 +301,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-06 | Bank eng.switchgear (40 items per language, 0 variants) | sonnet | 51 | 18 min | 325k | done, 1357 pass; F-gas and NEN 3840 facts flagged; review next |
 | 2026-12-06 | Review of bank eng.switchgear | sonnet | 47 | 9 min | 258k | fix first: 7 items too close to lessons rewritten, F-gas checked on EUR-Lex (putting into operation), b10/b11/b28 assumptions stated; merged |
 | 2026-12-06 | Bank eng.transformers (40 items per language, 0 variants) | sonnet | 57 | 19 min | 351k | done, 1358 pass; listed lesson items first; review next |
-| 2026-12-06 | Review of bank eng.transformers | sonnet | ? | ? | ? | fix first: 10 items too close to lesson sums rewritten, lesson numbers changed in 4, real Tier 2 limits in b36, nl units; merged |
+| 2026-12-06 | Review of bank eng.transformers | sonnet | 41 | 9 min | 231k | fix first: 10 items too close to lesson sums rewritten, lesson numbers changed in 4, real Tier 2 limits in b36, nl units; merged |
