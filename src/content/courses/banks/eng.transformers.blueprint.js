@@ -20,8 +20,8 @@ export default {
         ['Two transformers of equal rating and voltage can always run in parallel', 'The neutral that is brought out sets the phase shift', 'A higher short-circuit impedance always means a lower fault current, also for a much bigger unit', 'The air temperature in the kiosk changes the short-circuit impedance'],
       ),
       3: L(
-        ['Verlieskapitalisatie toepassen: A en B, het omslagpunt tussen twee aanbiedingen en het verschil tussen nullast- en belastingverlies.', 'Berekenen bij welke belasting nullast- en belastingverlies even groot zijn.'],
-        ['Apply loss capitalisation: A and B, the break-even between two offers and the difference between no-load and load losses.', 'Calculate at which load the no-load and load losses are equal.'],
+        ['Verlieskapitalisatie toepassen: A en B, het omslagpunt tussen twee aanbiedingen en het verschil tussen nullast- en belastingverlies.', 'Berekenen bij welke belasting twee uitvoeringen met verschillend nullast- en belastingverlies evenveel jaarenergie verliezen.'],
+        ['Apply loss capitalisation: A and B, the break-even between two offers and the difference between no-load and load losses.', 'Calculate at which load two designs with different no-load and load losses lose the same yearly energy.'],
         ['B is even hoog als A', 'Belastingverliezen worden niet gekapitaliseerd', 'Meer koper verlaagt ook het nullastverlies', 'Het rendement is het hoogst bij vollast'],
         ['B is as high as A', 'Load losses are not capitalised', 'More copper also lowers the no-load loss', 'Efficiency is highest at full load'],
       ),
@@ -72,8 +72,8 @@ export default {
         ['Closing the open point before the cable is isolated', 'Closing the breaker again at once because the fault current has stopped', 'Isolating the cable between the wrong two stations', 'A second fault only affects the customers of that second fault'],
       ),
       3: L(
-        ['De juiste test kiezen bij de vraag: een losse zwakke plek (PD) of de kabel als geheel (tan delta).', 'De aankomsttijden van een PD-puls aan twee kanten koppelen aan de plaats van de bron.'],
-        ['Choose the right test for the question: a single weak spot (PD) or the cable as a whole (tan delta).', 'Link the arrival times of a PD pulse at two ends to the position of the source.'],
+        ['De juiste test kiezen bij de vraag: een losse zwakke plek (PD) of de kabel als geheel (tan delta).', 'De nauwkeurigheid van de aankomsttijden van een PD-puls vertalen naar de nauwkeurigheid van de plaats van de bron.'],
+        ['Choose the right test for the question: a single weak spot (PD) or the cable as a whole (tan delta).', 'Translate the accuracy of the arrival times of a PD pulse into the accuracy of the position of the source.'],
         ['PD vindt ook water treeing over het hele tracé', 'Een reflectiemeter meet de isolatiekwaliteit', 'Kortsluitverklikkers tonen zwakke plekken', 'Een kabel zonder storingen hoeft niet getest'],
         ['PD also finds water treeing along the whole route', 'A reflectometer measures the insulation quality', 'Fault indicators show weak spots', 'A cable without faults need not be tested'],
       ),
@@ -86,8 +86,8 @@ export default {
     },
     supply: {
       1: L(
-        ['Een aansluitgrootte (3 × 63 A, 3 × 100 A, een paar honderd kVA) koppelen aan de route die erbij hoort.', 'Het deel van de doorlooptijd dat aan werk op locatie wordt besteed uitrekenen.'],
-        ['Link a connection size (3 × 63 A, 3 × 100 A, a few hundred kVA) to the route that goes with it.', 'Calculate the share of the lead time that is spent on work on site.'],
+        ['Een aansluitgrootte (3 × 63 A, 3 × 100 A, een paar honderd kVA) koppelen aan de route die erbij hoort.', 'Uitrekenen hoeveel doorlooptijd twee maatregelen opleveren, en zien dat het wachten telt en niet het werk op locatie.'],
+        ['Link a connection size (3 × 63 A, 3 × 100 A, a few hundred kVA) to the route that goes with it.', 'Calculate how much lead time two measures save, and see that the waiting counts and not the work on site.'],
         ['Alles boven 3 × 63 A krijgt een eigen netstation', 'Alles boven 3 × 80 A krijgt een MS-aansluiting', 'De doorlooptijd bestaat vooral uit werk op locatie', 'Kleinverbruik loopt tot 3 × 100 A'],
         ['Anything above 3 × 63 A gets its own substation', 'Anything above 3 × 80 A gets an MV connection', 'The lead time consists mainly of work on site', 'Small consumption goes up to 3 × 100 A'],
       ),
