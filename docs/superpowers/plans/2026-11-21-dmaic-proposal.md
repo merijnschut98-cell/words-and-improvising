@@ -391,3 +391,10 @@ Merijn's answer Q4 B was not yet worked into section 2 before D3a was built; the
 - **A1 Gevorderd: `pm.analyse.delivery`, *Analyseren bij een opleverproject* / *Analysing in a delivery project*** (replaces `pm.analyse.depth`). Analyse in a delivery project means risks, dependencies and a fit-gap against the requirements, light but separate, and what the Analyse tollgate asks for then. Faded example.
 - **Where `depth` goes:** the depth decision (containment first when the customer is hurt, as in 8D; a quick fix when cheap and reversible; root cause when the problem returns) and time-boxing Analyse move to the Werkkennis lesson `pm.analyse.choose` ("which causes, and how deep"). Several contributing causes instead of one chain (the limits of 5 why) moves to the Expert lesson `pm.analyse.outside`. The 8D links move with them.
 - Section 2.3's level table follows: M2 Gevorderd "delivery project"; A1 Gevorderd "delivery project".
+
+## 10. Status at the pause (6 Dec)
+
+- `dmaic-int` (545ee34) holds D2, D2b, D3a (with the Q4 B delivery lesson) and D3b, all reviewed.
+- `dmaic-films` (aea7b36, on top of `dmaic-int`): `pm.approach.intro` rebuilt for the DMAIC road and rendered; `pm.field.lifecycle` rebuilt with the Measure and Analyse stations and pm.formats at the end of the field list (formats order check restored). `npm test` is fully green on it (1374 pass). Not finished: the lifecycle **render** (nl, en; manifest, VTTs, poster still from the old video), and the films' **review** agent.
+- Next steps: finish the lifecycle render, review both films (sonnet), merge `dmaic-films` into the main branch (D-int: CACHE bump, full checks, push). Then D4 (`pm.measure.intro`, `pm.analyse.intro`), SAFe S3/S4/S5 films, the remaining module passes.
+- These branches exist only in this container until they are pushed.
