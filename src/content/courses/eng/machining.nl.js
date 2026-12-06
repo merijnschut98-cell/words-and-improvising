@@ -1449,7 +1449,6 @@ export default {
     {
       id: 'eng.machining.fixtures',
       gist: 'Opspanning houdt het werkstuk elke keer op dezelfde plek en stevig vast zonder te vervormen; het 3-2-1-principe zet de zes vrijheidsgraden vast.',
-      film: 'eng.machining.workholding',
       figure: 'eng.machining.fixture',
       title: 'Opspanning en omstellen',
       pre: [
@@ -1523,7 +1522,6 @@ export default {
     {
       id: 'eng.machining.quality',
       gist: 'Meet met een resolutie van zo’n tiende van de tolerantie, bij 20 °C: 200 mm staal is bij 30 °C 0,023 mm langer.',
-      film: 'eng.machining.measuring',
       figure: 'eng.machining.fixture',
       title: 'Ruwheid, meten en fouten',
       pre: [
@@ -1596,7 +1594,6 @@ export default {
     {
       id: 'eng.machining.metrology',
       gist: 'Resolutie zegt niet hoe goed een meting is; gauge R&R test het hele meetsysteem, en volgens AIAG is boven 30 % van de tolerantie onaanvaardbaar.',
-      film: 'eng.machining.measuring',
       figure: 'eng.machining.cmm',
       title: 'Meten waar je op kunt bouwen: meetonzekerheid en gauge R&R',
       pre: [
@@ -1669,7 +1666,6 @@ export default {
     {
       id: 'eng.machining.capable',
       gist: 'Een capabel verspaningsproces houdt de Cpk de hele dag hoog ondanks slijtage en thermische groei; onder meer een opwarmprogramma helpt daarbij.',
-      film: 'eng.machining.measuring',
       figure: 'eng.machining.cmm',
       title: 'Een capabel verspaningsproces',
       pre: [

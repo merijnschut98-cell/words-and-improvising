@@ -301,7 +301,6 @@ export default {
     {
       id: 'eng.maintenance.tpm',
       gist: 'Bij TPM zijn operators eigenaar van de basiszorg (CILT), zodat monteurs vakwerk doen; blijven labels maanden hangen, dan sterft autonoom onderhoud.',
-      film: 'eng.maintenance.tpm',
       title: 'TPM en autonoom onderhoud',
       pre: [
         {

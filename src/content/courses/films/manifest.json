@@ -235,41 +235,6 @@
         "vtt": "src/content/courses/films/eng.joining.spot.en.vtt"
       }
     },
-    "eng.joining.defects": {
-      "poster": "src/content/courses/films/eng.joining.defects.jpg",
-      "nl": {
-        "dur": 356,
-        "bytes": 5029067,
-        "scenes": [
-          0,
-          20.89,
-          66.21,
-          115.42,
-          143.92,
-          187.51,
-          214.96,
-          280.89,
-          323.45
-        ],
-        "vtt": "src/content/courses/films/eng.joining.defects.nl.vtt"
-      },
-      "en": {
-        "dur": 354.4,
-        "bytes": 5027928,
-        "scenes": [
-          0,
-          21.52,
-          69.6,
-          119.63,
-          146.64,
-          194.51,
-          221.32,
-          281.47,
-          322.08
-        ],
-        "vtt": "src/content/courses/films/eng.joining.defects.en.vtt"
-      }
-    },
     "eng.joining.bolting": {
       "poster": "src/content/courses/films/eng.joining.bolting.jpg",
       "nl": {
@@ -612,41 +577,6 @@
         "vtt": "src/content/courses/films/eng.moulding.moulds.en.vtt"
       }
     },
-    "eng.machining.measuring": {
-      "poster": "src/content/courses/films/eng.machining.measuring.jpg",
-      "nl": {
-        "dur": 308,
-        "bytes": 5272496,
-        "scenes": [
-          0,
-          18.87,
-          51.62,
-          84.03,
-          108.56,
-          150.75,
-          178.98,
-          226.2,
-          275.78
-        ],
-        "vtt": "src/content/courses/films/eng.machining.measuring.nl.vtt"
-      },
-      "en": {
-        "dur": 328.9,
-        "bytes": 5611546,
-        "scenes": [
-          0,
-          21.08,
-          55.41,
-          88.97,
-          113.36,
-          158.87,
-          189.82,
-          242.35,
-          293.29
-        ],
-        "vtt": "src/content/courses/films/eng.machining.measuring.en.vtt"
-      }
-    },
     "eng.quality.spc": {
       "poster": "src/content/courses/films/eng.quality.spc.jpg",
       "nl": {
@@ -717,68 +647,6 @@
         "vtt": "src/content/courses/films/eng.quality.tolerance.en.vtt"
       }
     },
-    "eng.safety.loto": {
-      "poster": "src/content/courses/films/eng.safety.loto.jpg",
-      "nl": {
-        "dur": 299,
-        "bytes": 5165651,
-        "scenes": [
-          0,
-          55.61,
-          88.01,
-          124.89,
-          153.37,
-          195.24,
-          244.04
-        ],
-        "vtt": "src/content/courses/films/eng.safety.loto.nl.vtt"
-      },
-      "en": {
-        "dur": 312,
-        "bytes": 5321299,
-        "scenes": [
-          0,
-          58.19,
-          91.98,
-          130.74,
-          160.38,
-          203.9,
-          257.15
-        ],
-        "vtt": "src/content/courses/films/eng.safety.loto.en.vtt"
-      }
-    },
-    "eng.safety.permit": {
-      "poster": "src/content/courses/films/eng.safety.permit.jpg",
-      "nl": {
-        "dur": 284.4,
-        "bytes": 5325411,
-        "scenes": [
-          0,
-          42.32,
-          85.17,
-          100.07,
-          147.39,
-          183.72,
-          237.74
-        ],
-        "vtt": "src/content/courses/films/eng.safety.permit.nl.vtt"
-      },
-      "en": {
-        "dur": 300.5,
-        "bytes": 5545699,
-        "scenes": [
-          0,
-          44.11,
-          89.71,
-          106.75,
-          154.05,
-          194.22,
-          249.83
-        ],
-        "vtt": "src/content/courses/films/eng.safety.permit.en.vtt"
-      }
-    },
     "eng.maintenance.failure": {
       "poster": "src/content/courses/films/eng.maintenance.failure.jpg",
       "nl": {
@@ -810,39 +678,6 @@
           283.1
         ],
         "vtt": "src/content/courses/films/eng.maintenance.failure.en.vtt"
-      }
-    },
-    "eng.maintenance.tpm": {
-      "poster": "src/content/courses/films/eng.maintenance.tpm.jpg",
-      "nl": {
-        "dur": 268.3,
-        "bytes": 4198432,
-        "scenes": [
-          0,
-          30.53,
-          75.11,
-          103.34,
-          123.53,
-          155.83,
-          197.66,
-          235.66
-        ],
-        "vtt": "src/content/courses/films/eng.maintenance.tpm.nl.vtt"
-      },
-      "en": {
-        "dur": 290.8,
-        "bytes": 4448238,
-        "scenes": [
-          0,
-          37.94,
-          83.93,
-          117.23,
-          137.28,
-          171.47,
-          213.14,
-          253.8
-        ],
-        "vtt": "src/content/courses/films/eng.maintenance.tpm.en.vtt"
       }
     },
     "eng.mechanics.tensile": {
@@ -1035,39 +870,6 @@
         "vtt": "src/content/courses/films/eng.power.hydraulics.en.vtt"
       }
     },
-    "eng.drawings.reading": {
-      "poster": "src/content/courses/films/eng.drawings.reading.jpg",
-      "nl": {
-        "dur": 303.4,
-        "bytes": 4597198,
-        "scenes": [
-          0,
-          34.5,
-          68.66,
-          110.59,
-          150.12,
-          188.15,
-          223.32,
-          261.9
-        ],
-        "vtt": "src/content/courses/films/eng.drawings.reading.nl.vtt"
-      },
-      "en": {
-        "dur": 319.9,
-        "bytes": 4798348,
-        "scenes": [
-          0,
-          34.79,
-          73.31,
-          115.49,
-          156.45,
-          195.08,
-          232.11,
-          273.64
-        ],
-        "vtt": "src/content/courses/films/eng.drawings.reading.en.vtt"
-      }
-    },
     "eng.gridbasics.load": {
       "poster": "src/content/courses/films/eng.gridbasics.load.jpg",
       "nl": {
@@ -1136,68 +938,6 @@
         "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
       }
     },
-    "eng.process.plant": {
-      "poster": "src/content/courses/films/eng.process.plant.jpg",
-      "nl": {
-        "dur": 293.3,
-        "bytes": 5768880,
-        "scenes": [
-          0,
-          51.36,
-          88.18,
-          139.7,
-          180.92,
-          204.95,
-          259.53
-        ],
-        "vtt": "src/content/courses/films/eng.process.plant.nl.vtt"
-      },
-      "en": {
-        "dur": 312.1,
-        "bytes": 6068078,
-        "scenes": [
-          0,
-          51.82,
-          90.85,
-          142.53,
-          187.24,
-          213.4,
-          276.19
-        ],
-        "vtt": "src/content/courses/films/eng.process.plant.en.vtt"
-      }
-    },
-    "eng.process.measure": {
-      "poster": "src/content/courses/films/eng.process.measure.jpg",
-      "nl": {
-        "dur": 269.8,
-        "bytes": 4891394,
-        "scenes": [
-          0,
-          25.64,
-          62.45,
-          101.19,
-          142.5,
-          176.99,
-          220.95
-        ],
-        "vtt": "src/content/courses/films/eng.process.measure.nl.vtt"
-      },
-      "en": {
-        "dur": 296,
-        "bytes": 5348157,
-        "scenes": [
-          0,
-          26.26,
-          70.05,
-          115.56,
-          161.62,
-          195.9,
-          244.21
-        ],
-        "vtt": "src/content/courses/films/eng.process.measure.en.vtt"
-      }
-    },
     "eng.process.batch": {
       "poster": "src/content/courses/films/eng.process.batch.jpg",
       "nl": {
@@ -1229,74 +969,6 @@
           268.57
         ],
         "vtt": "src/content/courses/films/eng.process.batch.en.vtt"
-      }
-    },
-    "eng.ot.isa95": {
-      "poster": "src/content/courses/films/eng.ot.isa95.jpg",
-      "nl": {
-        "dur": 322.1,
-        "bytes": 5716388,
-        "scenes": [
-          0,
-          21.63,
-          50.62,
-          80.96,
-          117.63,
-          145.7,
-          183.96,
-          215.74,
-          255.82
-        ],
-        "vtt": "src/content/courses/films/eng.ot.isa95.nl.vtt"
-      },
-      "en": {
-        "dur": 345.4,
-        "bytes": 6091041,
-        "scenes": [
-          0,
-          23.55,
-          54,
-          84.82,
-          124.32,
-          153.71,
-          195.86,
-          232.09,
-          274.25
-        ],
-        "vtt": "src/content/courses/films/eng.ot.isa95.en.vtt"
-      }
-    },
-    "eng.ot.orderflow": {
-      "poster": "src/content/courses/films/eng.ot.orderflow.jpg",
-      "nl": {
-        "dur": 233.8,
-        "bytes": 3895136,
-        "scenes": [
-          0,
-          29.72,
-          59.59,
-          77.77,
-          113.41,
-          131.83,
-          165.27,
-          202.32
-        ],
-        "vtt": "src/content/courses/films/eng.ot.orderflow.nl.vtt"
-      },
-      "en": {
-        "dur": 267.2,
-        "bytes": 4357920,
-        "scenes": [
-          0,
-          31.09,
-          68,
-          87.45,
-          128.59,
-          150.95,
-          190.42,
-          232.73
-        ],
-        "vtt": "src/content/courses/films/eng.ot.orderflow.en.vtt"
       }
     },
     "eng.gridbasics.congestion": {

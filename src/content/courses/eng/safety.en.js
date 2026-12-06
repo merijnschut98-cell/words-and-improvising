@@ -82,7 +82,6 @@ export default {
     {
       id: 'eng.safety.lmra',
       gist: 'Just before starting, check on site what has changed since the planning; if an answer is no or unclear, you do not start.',
-      film: 'eng.safety.permit',
       title: 'The LMRA and stopping work',
       pre: [
         {
@@ -295,7 +294,6 @@ export default {
     {
       id: 'eng.safety.loto',
       gist: 'Stopping is not isolating: lock out every energy source with your own lock, release stored energy and verify it is all de-energised before you start.',
-      film: 'eng.safety.loto',
       title: 'Lockout-tagout: isolating energy',
       pre: [
         {
@@ -366,7 +364,6 @@ export default {
     {
       id: 'eng.safety.nen3140',
       gist: 'You cannot see voltage: only someone with a written appointment works on an installation, and as a consultant you are a layperson who touches nothing.',
-      film: 'eng.switchgear.fiverules',
       title: 'Electrical work: roles and why you don’t touch',
       pre: [
         {
@@ -437,7 +434,6 @@ export default {
     {
       id: 'eng.safety.permit',
       gist: 'A work permit records the plan for high-risk, non-routine work; it goes wrong at handover and close-out, and it does not replace the LMRA.',
-      film: 'eng.safety.permit',
       title: 'Permit to work',
       pre: [
         {

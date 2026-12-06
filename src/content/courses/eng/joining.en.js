@@ -77,7 +77,6 @@ export default {
     {
       id: 'eng.joining.weldparams',
       gist: 'Travel speed is the strongest knob: halve it at the same volts and amps and the heat input doubles.',
-      film: 'eng.joining.weldparams',
       figure: 'eng.joining.mig',
       title: 'Weld parameters: wire, voltage and speed',
       pre: [
@@ -149,7 +148,6 @@ export default {
     {
       id: 'eng.joining.wps',
       gist: 'A WPQR proves a welding method works, the WPS is the recipe at the workstation, and a WPQR only holds within its range.',
-      film: 'eng.joining.wps',
       figure: 'eng.joining.mig',
       title: 'Welding on paper: WPS, WPQR and qualified welders',
       pre: [
@@ -589,7 +587,6 @@ export default {
     {
       id: 'eng.joining.defects',
       gist: 'Porosity comes from lost gas or dirt, lack of fusion from too little heat or too fast welding, and a crack is never accepted.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'Weld defects and their causes',
       pre: [
@@ -662,7 +659,6 @@ export default {
     {
       id: 'eng.joining.inspection',
       gist: 'Visual inspection comes first; then pick the method for the flaw you fear: PT or MT for the surface, UT or RT for the inside.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'Weld inspection, WPS and WPQR',
       pre: [
@@ -734,7 +730,6 @@ export default {
     {
       id: 'eng.joining.ndt',
       gist: 'The designer or customer picks the quality level; ultrasonic finds flat flaws best, radiography round ones, and the tester must be qualified.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'NDT in practice and who chooses the quality level',
       pre: [
@@ -807,7 +802,6 @@ export default {
     {
       id: 'eng.joining.weldrca',
       gist: 'Record every defect and put them in a Pareto; the pattern, such as welder, position, robot or batch, points toward the cause.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'Recurring weld defects, distortion and residual stress',
       pre: [

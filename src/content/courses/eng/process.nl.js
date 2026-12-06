@@ -4,7 +4,6 @@ export default {
     {
       id: 'eng.process.types',
       gist: 'Batch past bij veel recepten en kleine volumes, continu bij grote volumes; verblijftijd is volume gedeeld door debiet.',
-      film: 'eng.process.plant',
       title: 'Unit operations, batch en continu',
       pre: [
         {
@@ -295,7 +294,6 @@ export default {
     {
       id: 'eng.process.variables',
       gist: 'Vraag bij elke meting wat de meter echt toont, zoals overdruk of absolute druk, volumedebiet of massadebiet.',
-      film: 'eng.process.measure',
       title: 'Druk, debiet, niveau en temperatuur',
       pre: [
         {

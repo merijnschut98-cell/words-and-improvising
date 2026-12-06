@@ -1449,7 +1449,6 @@ export default {
     {
       id: 'eng.machining.fixtures',
       gist: 'Workholding holds the part in the same place every time, firmly and without distortion; the 3-2-1 principle fixes all six degrees of freedom.',
-      film: 'eng.machining.workholding',
       figure: 'eng.machining.fixture',
       title: 'Fixtures, clamping and setup',
       pre: [
@@ -1523,7 +1522,6 @@ export default {
     {
       id: 'eng.machining.quality',
       gist: 'Measure to a resolution of about a tenth of the tolerance, at 20 °C: 200 mm of steel is 0.023 mm longer at 30 °C.',
-      film: 'eng.machining.measuring',
       figure: 'eng.machining.fixture',
       title: 'Surface finish, measuring and defects',
       pre: [
@@ -1596,7 +1594,6 @@ export default {
     {
       id: 'eng.machining.metrology',
       gist: 'Resolution does not say how good a measurement is; gauge R&R tests the whole system, and by AIAG rules over 30% of tolerance is unacceptable.',
-      film: 'eng.machining.measuring',
       figure: 'eng.machining.cmm',
       title: 'Measuring you can trust: uncertainty and gauge R&R',
       pre: [
@@ -1669,7 +1666,6 @@ export default {
     {
       id: 'eng.machining.capable',
       gist: 'A capable machining process keeps its Cpk high all day despite wear and thermal growth; among others, a warm-up program helps.',
-      film: 'eng.machining.measuring',
       figure: 'eng.machining.cmm',
       title: 'A capable machining process',
       pre: [

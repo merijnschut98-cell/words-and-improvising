@@ -301,7 +301,6 @@ export default {
     {
       id: 'eng.maintenance.tpm',
       gist: 'In TPM operators own the basic care (CILT) so mechanics can do skilled work; if tags hang for months, autonomous maintenance dies.',
-      film: 'eng.maintenance.tpm',
       title: 'TPM and autonomous maintenance',
       pre: [
         {

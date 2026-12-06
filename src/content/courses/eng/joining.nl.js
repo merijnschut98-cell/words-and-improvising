@@ -77,7 +77,6 @@ export default {
     {
       id: 'eng.joining.weldparams',
       gist: 'De lassnelheid is de sterkste knop: halveer je die bij gelijke volt en ampère, dan verdubbelt de warmte-inbreng.',
-      film: 'eng.joining.weldparams',
       figure: 'eng.joining.mig',
       title: 'Lasparameters: draad, spanning en snelheid',
       pre: [
@@ -149,7 +148,6 @@ export default {
     {
       id: 'eng.joining.wps',
       gist: 'Een LMK bewijst dat een lasmethode werkt, de LMB is het recept bij de werkplek, en een LMK geldt alleen binnen zijn geldigheidsgebied.',
-      film: 'eng.joining.wps',
       figure: 'eng.joining.mig',
       title: 'Lassen op papier: LMB, LMK en gekwalificeerde lassers',
       pre: [
@@ -589,7 +587,6 @@ export default {
     {
       id: 'eng.joining.defects',
       gist: 'Porositeit komt van gasverlies of vuil, een bindingsfout van te weinig warmte of te snel lassen, en een scheur wordt nooit geaccepteerd.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'Lasfouten en hun oorzaken',
       pre: [
@@ -662,7 +659,6 @@ export default {
     {
       id: 'eng.joining.inspection',
       gist: 'Visueel onderzoek komt eerst; kies daarna de methode bij de gevreesde fout: PT of MT voor het oppervlak, UT of RT voor binnenin.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'Lasinspectie, LMB en LMK',
       pre: [
@@ -734,7 +730,6 @@ export default {
     {
       id: 'eng.joining.ndt',
       gist: 'De ontwerper of klant kiest het kwaliteitsniveau; ultrasoon vindt platte fouten het best, radiografie ronde fouten, en de tester moet gekwalificeerd zijn.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'NDO in de praktijk en wie het kwaliteitsniveau kiest',
       pre: [
@@ -807,7 +802,6 @@ export default {
     {
       id: 'eng.joining.weldrca',
       gist: 'Leg elke fout vast en zet ze in een pareto; het patroon, zoals lasser, positie, robot of partij, wijst de richting van de oorzaak.',
-      film: 'eng.joining.defects',
       figure: 'eng.joining.ndt',
       title: 'Terugkerende lasfouten, vervorming en restspanning',
       pre: [
