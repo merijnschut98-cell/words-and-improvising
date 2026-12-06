@@ -455,12 +455,12 @@ export default {
       },
       "q": "The old process has no time stamp for “done”, so the lead time cannot be measured before the cut-over. What do you say at the Measure tollgate?",
       "options": [
-        "That the project is judged later on an agreed estimate, signed by sponsor and process owner",
+        "That the project is later judged on a signed, agreed estimate",
         "That Measure has failed and the project must go back to Define to revisit the order",
         "That the first month of the new system becomes the baseline, so that there is a number anyway",
         "That the criterion lapses, because what cannot be measured need not be demonstrated either"
       ],
-      "answer": "That the project is judged later on an agreed estimate, signed by sponsor and process owner",
+      "answer": "That the project is later judged on a signed, agreed estimate",
       "why": "You say at the tollgate that the level cannot be measured, with an estimate that sponsor and process owner sign, so the delivery can later be tested against something. Going back to Define does not supply the missing stamp, the first month of the new system measures the new, and a lapsed criterion leaves “at least as good” empty."
     },
     {
@@ -490,11 +490,11 @@ export default {
       "q": "The ERP holds 18 months of quote data, but “quote sent” is booked when the quote is archived, often two days late. Collecting by hand costs three weeks of a planner’s time. What is the best approach for the data plan?",
       "options": [
         "Collect fresh data by hand for four weeks, because then the definition is yours",
-        "Use the ERP data as it is, and mention the booking delay in the baseline report",
-        "Check ten items by hand, find the typical booking delay and use the system data with it noted",
+        "Use the ERP data as it is, and mention the booking delay in the baseline report for the sponsor",
+        "Check ten items, find the booking delay and use the system data with that delay noted",
         "Use the ERP data and subtract two days from the system dates"
       ],
-      "answer": "Check ten items by hand, find the typical booking delay and use the system data with it noted",
+      "answer": "Check ten items, find the booking delay and use the system data with that delay noted",
       "close": "Collect fresh data by hand for four weeks, because then the definition is yours",
       "why": "Ten checked items cost little and show whether the delay is stable, which keeps 18 months of data usable. Fresh collection is close and wins when the ten items show a delay that varies from zero to a week. Subtracting two days assumes a delay nobody has checked."
     },

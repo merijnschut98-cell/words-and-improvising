@@ -455,12 +455,12 @@ export default {
       },
       "q": "Het oude proces heeft geen tijdstempel voor “klaar”, dus de doorlooptijd is niet te meten voor de overgang. Wat zeg je bij de fasepoort van Measure?",
       "options": [
-        "Dat het project later op een afgesproken schatting wordt getoetst, door sponsor en proceseigenaar getekend",
+        "Dat het project later op een getekende, afgesproken schatting wordt getoetst",
         "Dat Measure is mislukt en het project terug moet naar Define om de opdracht te herzien",
         "Dat de eerste maand van het nieuwe systeem de nulmeting wordt, zodat er toch een getal is",
         "Dat het criterium vervalt, want wat niet te meten is hoeft ook niet te worden aangetoond"
       ],
-      "answer": "Dat het project later op een afgesproken schatting wordt getoetst, door sponsor en proceseigenaar getekend",
+      "answer": "Dat het project later op een getekende, afgesproken schatting wordt getoetst",
       "why": "Een onmeetbare stand zeg je bij de fasepoort, met een schatting die sponsor en proceseigenaar tekenen, zodat de oplevering later aan iets is te toetsen. Terug naar Define lost de ontbrekende stempel niet op, de eerste maand van het nieuwe systeem meet het nieuwe, en een vervallen criterium laat “minstens zo goed” leeg."
     },
     {
@@ -490,11 +490,11 @@ export default {
       "q": "De ERP bevat 18 maanden offertedata, maar “offerte verstuurd” wordt geboekt als de offerte wordt gearchiveerd, vaak twee dagen te laat. Met de hand verzamelen kost drie weken van een planner. Wat is de beste aanpak voor het dataplan?",
       "options": [
         "Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou",
-        "De ERP-data gebruiken zoals ze zijn en de vertraging in het nulmetingsrapport noemen",
-        "Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken",
+        "De ERP-data gebruiken zoals ze zijn en de vertraging in het nulmetingsrapport voor de sponsor noemen",
+        "Tien items controleren, de boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken",
         "De ERP-data gebruiken en twee dagen van de systeemdatums aftrekken"
       ],
-      "answer": "Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken",
+      "answer": "Tien items controleren, de boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken",
       "close": "Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou",
       "why": "Tien gecontroleerde items kosten weinig en laten zien of de vertraging stabiel is, waardoor 18 maanden data bruikbaar blijven. Nieuw verzamelen ligt dichtbij en wint als de tien items een vertraging laten zien die tussen nul en een week schommelt. Twee dagen aftrekken neemt een vertraging aan die niemand heeft gecontroleerd."
     },

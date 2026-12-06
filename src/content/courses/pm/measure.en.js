@@ -506,7 +506,7 @@ export default {
         },
       ],
       teach: [
-        'Not every project improves a running process. A line move, an ERP roll-out or a new substation delivers something new, and still walks the five phases of DMAIC. In Measure the question then changes: not “what is the problem in numbers”, but “what does the current process do that the new one must not lose”.',
+        'Not every project improves a running process. A delivery project, such as a line move, an ERP roll-out or a new substation, delivers something new and still walks the five phases of DMAIC. In Measure the question then changes: not “what is the problem in numbers”, but “what does the current process do that the new one must not lose”.',
         'Measure the current state you must not lose. For a line move that is throughput and quality before the move, for an ERP cut-over lead time, service level and the reports and interfaces people rely on, for a switch-over the capacity. Measure with the definitions and the system of today, before the project changes anything. Afterwards there is no old number left to test against.',
         'Turn them into acceptance criteria. “At least as good as before” can only be tested with a number: if family C now takes 20 working days, the criterion is at most 20 working days, measured with the same definition. Put the number, the source and who measures it next to each measure. Sponsor and process owner sign. What may deliberately get worse, you write down as well.',
         'Keep Measure light, but separate. You need no map of everything and no months of data: pick the few measures the customer or the shop floor feels, take them from the old system and check ten items by hand. Ask the planners what they do next to the system, such as a spreadsheet of their own. That is often what the new system forgets.',
@@ -522,7 +522,7 @@ export default {
       recall: [
         {
           q: 'Family C now has a lead time of 20 working days and 1 request in 5 comes back. The sponsor asks for an acceptance criterion for the cut-over. Which wording is testable and fits a delivery project?',
-          options: ['Lead time of C at most 20 working days and returns at most 20%, measured with today’s definitions', 'Lead time and returns of C are lower than now, so that the new system is demonstrably better', 'Lead time of C at most 15 working days, so that the new system gives the customer something', 'After a month the planners report that the new system works at least as pleasantly as the old one'],
+          options: ['Lead time of C at most 20 working days and returns at most 20%, measured with today’s definitions', 'Lead time and returns of C are lower than now, so that the new system is demonstrably better and the sponsor is content', 'Lead time of C at most 15 working days, so that the new system gives the customer something', 'After a month the planners report that the new system works at least as pleasantly as the old one'],
           answer: 'Lead time of C at most 20 working days and returns at most 20%, measured with today’s definitions',
           why: 'The criterion is today’s level as a number with the same definition. “Lower than now” has no limit, 15 days is an improvement goal that does not belong to this order, and a feeling is not a number.',
         },
@@ -537,14 +537,14 @@ export default {
         {
           q: 'You have four days for Measure on the move of family C, and the old system goes off in six weeks. What is the best approach?',
           kind: 'best',
-          options: ['Take lead time, returns and throughput from the old system, check ten items by hand and have them signed as criteria', 'Run old and new side by side for the first weeks and compare the measures of both afterwards', 'Draw a value stream map of family C, so that the waste in the current process is in the picture', 'Take the lead times from the supplier’s plan as the yardstick for the delivery'],
-          answer: 'Take lead time, returns and throughput from the old system, check ten items by hand and have them signed as criteria',
+          options: ['Take the measures from the old system, check ten items by hand and have them signed as criteria', 'Run old and new side by side for the first weeks and compare the measures of both afterwards', 'Draw a value stream map of family C, so that the waste in the current process is in the picture', 'Take the lead times from the supplier’s plan as the yardstick for the delivery'],
+          answer: 'Take the measures from the old system, check ten items by hand and have them signed as criteria',
           close: 'Run old and new side by side for the first weeks and compare the measures of both afterwards',
           why: 'Four days and a fixed end date call for a light baseline from the old system, signed before the cut-over. Side by side is close and wins when both systems can be live at once and count with the same definition.',
         },
         {
           q: 'Next to the old system, the planners of family C keep a spreadsheet of their own with queues per request type. It is nowhere in the baseline. What do you do?',
-          options: ['Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery', 'Let the spreadsheet lapse at the cut-over, so that the team works in the new system', 'Use the system numbers and leave the spreadsheet, because it was not approved by the process owner', 'Send the spreadsheet to the supplier, so that they rebuild it in the new system'],
+          options: ['Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery', 'Let the spreadsheet lapse at the cut-over, so that the team works in the new system and there is one source of truth', 'Use the system numbers and leave the spreadsheet, because it was not approved by the process owner', 'Send the spreadsheet to the supplier, so that they rebuild it in the new system'],
           answer: 'Find out with the planners what the spreadsheet does that the system does not, and make that a requirement for the delivery',
           why: 'What people do next to the system is part of the current state you must not lose. First understand what it does, then decide. Letting it lapse or rebuilding it without that understanding loses or doubles the work.',
         },

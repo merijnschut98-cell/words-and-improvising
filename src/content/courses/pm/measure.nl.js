@@ -506,7 +506,7 @@ export default {
         },
       ],
       teach: [
-        'Niet elk project verbetert een lopend proces. Een lijnverhuizing, een ERP-uitrol of een nieuw onderstation levert iets nieuws op, en loopt toch langs de vijf fasen van DMAIC. In Measure verandert dan de vraag: niet “wat is het probleem in getallen”, maar “wat doet het huidige proces dat het nieuwe niet mag verliezen”.',
+        'Niet elk project verbetert een lopend proces. Een opleverproject, zoals een lijnverhuizing, een ERP-uitrol of een nieuw onderstation, levert iets nieuws op en loopt toch langs de vijf fasen van DMAIC. In Measure verandert dan de vraag: niet “wat is het probleem in getallen”, maar “wat doet het huidige proces dat het nieuwe niet mag verliezen”.',
         'Meet de huidige situatie die je niet mag verliezen. Bij een lijnverhuizing zijn dat doorvoer en kwaliteit vóór de verhuizing, bij een ERP-overgang doorlooptijd, servicegraad en de rapporten en koppelingen waarop mensen leunen, bij een omschakeling de capaciteit. Meet met de definities en het systeem van nu, vóór het project iets verandert. Daarna is er geen oud getal meer om aan te toetsen.',
         'Maak er acceptatiecriteria van. “Minstens zo goed als eerst” is pas toetsbaar met een getal: haalt familie C nu 20 werkdagen, dan is het criterium ten hoogste 20 werkdagen, gemeten met dezelfde definitie. Zet bij elke maat het getal, de bron en wie het meet. Sponsor en proceseigenaar tekenen. Wat bewust slechter mag worden, schrijf je er ook bij.',
         'Houd Measure licht, maar apart. Je hebt geen kaart van alles en geen maanden data nodig: kies de paar maten die de klant of de werkvloer voelt, haal ze uit het oude systeem en controleer tien items met de hand. Vraag de planners wat ze naast het systeem doen, zoals een eigen spreadsheet. Dat is vaak wat het nieuwe systeem vergeet.',
@@ -522,7 +522,7 @@ export default {
       recall: [
         {
           q: 'Familie C heeft nu 20 werkdagen doorlooptijd en 1 op de 5 aanvragen komt terug. De sponsor vraagt om een acceptatiecriterium voor de overgang. Welke formulering is toetsbaar en past bij een opleverproject?',
-          options: ['Doorlooptijd van C ten hoogste 20 werkdagen en terugkomers ten hoogste 20%, gemeten met de definities van nu', 'Doorlooptijd en terugkomers van C zijn lager dan nu, zodat het nieuwe systeem aantoonbaar beter is', 'Doorlooptijd van C ten hoogste 15 werkdagen, zodat het nieuwe systeem de klant iets oplevert', 'De planners melden na een maand dat het nieuwe systeem minstens zo prettig werkt als het oude'],
+          options: ['Doorlooptijd van C ten hoogste 20 werkdagen en terugkomers ten hoogste 20%, gemeten met de definities van nu', 'Doorlooptijd en terugkomers van C zijn lager dan nu, zodat het nieuwe systeem aantoonbaar beter is en de sponsor tevreden', 'Doorlooptijd van C ten hoogste 15 werkdagen, zodat het nieuwe systeem de klant iets oplevert', 'De planners melden na een maand dat het nieuwe systeem minstens zo prettig werkt als het oude'],
           answer: 'Doorlooptijd van C ten hoogste 20 werkdagen en terugkomers ten hoogste 20%, gemeten met de definities van nu',
           why: 'Het criterium is de stand van nu als getal met dezelfde definitie. “Lager dan nu” heeft geen grens, 15 dagen is een verbeterdoel dat niet bij deze opdracht hoort en een gevoel is geen getal.',
         },
@@ -537,14 +537,14 @@ export default {
         {
           q: 'Je hebt vier dagen voor Measure bij de overgang van familie C, en het oude systeem gaat over zes weken uit. Wat is de beste aanpak?',
           kind: 'best',
-          options: ['Doorlooptijd, terugkomers en doorvoer uit het oude systeem halen, tien items met de hand controleren en als criteria laten tekenen', 'De eerste weken oud en nieuw naast elkaar draaien en de maten van beide daarna vergelijken', 'Een waardestroomkaart van familie C tekenen, zodat de verspilling in het huidige proces in beeld is', 'De doorlooptijden uit het plan van de leverancier overnemen als maatstaf voor de oplevering'],
-          answer: 'Doorlooptijd, terugkomers en doorvoer uit het oude systeem halen, tien items met de hand controleren en als criteria laten tekenen',
+          options: ['Maten uit het oude systeem halen, tien items met de hand controleren en als criteria laten tekenen', 'De eerste weken oud en nieuw naast elkaar draaien en de maten van beide daarna vergelijken', 'Een waardestroomkaart van familie C tekenen, zodat de verspilling in het huidige proces in beeld is', 'De doorlooptijden uit het plan van de leverancier overnemen als maatstaf voor de oplevering'],
+          answer: 'Maten uit het oude systeem halen, tien items met de hand controleren en als criteria laten tekenen',
           close: 'De eerste weken oud en nieuw naast elkaar draaien en de maten van beide daarna vergelijken',
           why: 'Vier dagen en een vaste einddatum vragen een lichte nulmeting uit het oude systeem, getekend voor de overgang. Naast elkaar draaien ligt dichtbij en wint als beide systemen een tijd tegelijk live kunnen en dezelfde definitie tellen.',
         },
         {
           q: 'De planners van familie C houden naast het oude systeem een eigen spreadsheet bij met wachtrijen per aanvraagtype. Het staat nergens in de nulmeting. Wat doe je?',
-          options: ['Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen', 'De spreadsheet laten vervallen bij de overgang, zodat het team in het nieuwe systeem werkt', 'De systeemgetallen gebruiken en de spreadsheet laten liggen, omdat die niet door de proceseigenaar is goedgekeurd', 'De spreadsheet naar de leverancier sturen, zodat die hem in het nieuwe systeem nabouwt'],
+          options: ['Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen', 'De spreadsheet laten vervallen bij de overgang, zodat het team in het nieuwe systeem werkt en er één bron van waarheid is', 'De systeemgetallen gebruiken en de spreadsheet laten liggen, omdat die niet door de proceseigenaar is goedgekeurd', 'De spreadsheet naar de leverancier sturen, zodat die hem in het nieuwe systeem nabouwt'],
           answer: 'Met de planners nagaan wat de spreadsheet doet dat het systeem niet doet, en dat als eis voor de oplevering opnemen',
           why: 'Wat mensen naast het systeem doen is de huidige situatie die je niet mag verliezen. Eerst begrijpen wat hij doet, dan beslissen. Laten vervallen of nabouwen zonder dat begrip verliest of verdubbelt het werk.',
         },
