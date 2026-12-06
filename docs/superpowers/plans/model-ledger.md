@@ -286,3 +286,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-04 | Review of D2b route lessons | sonnet | 25 | 2.5 min | 138k | passed after fixes (5345e7b); b6 and two lesson keys shortened, leftover "stage" wording; D2 and D2b merged on dmaic-int (8edbe12) |
 | 2026-12-04 | D3a build pm.measure | sonnet | 147 | 42 min | 99k | done (d879024 on dmaic-d3a); field film needs a Measure station; opus review next |
 | 2026-12-04 | Opus review of pm.measure (D3a) | opus | 88 | 16 min | 331k | passes after fixes (53a524b); Little, GRR, Cpk, percentile, run rule facts fixed, running example aligned; caught that Q4 B (delivery lesson) was not built |
+| 2026-12-06 | pm.measure delivery lesson per Q4 B (resumed after limit) | sonnet | - | - | - | done (4fd218c on d3a-delivery); enough content moved to plan and people, 5 bank items added; review next |
