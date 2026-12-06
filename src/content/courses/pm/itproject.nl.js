@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.itproject.requirements',
       gist: 'Een requirement is toetsbaar en volgt het to-be-proces, niet de oude schermen: functioneel zegt wat het systeem doet, niet-functioneel hoe goed.',
-      film: 'pm.itproject.mvp',
       title: 'Wat een requirement is, en hoe je er een schrijft',
       pre: [
         {
@@ -87,7 +86,6 @@ export default {
     {
       id: 'pm.itproject.mvp',
       gist: 'MoSCoW: een Must is wat je de go-live laat uitstellen als het ontbreekt; een MVP dekt het hele proces dun maar compleet.',
-      film: 'pm.itproject.mvp',
       title: 'MoSCoW en de MVP',
       pre: [
         {
@@ -673,7 +671,6 @@ export default {
     {
       id: 'pm.itproject.rollout',
       gist: 'Een invoering is big bang of gefaseerd: gefaseerd kost extra maar verkleint het risico per stap; ga nooit live in je piekseizoen.',
-      film: 'pm.itproject.migration',
       title: 'Hoe een invoering verloopt: big bang of gefaseerd',
       pre: [
         {
@@ -756,7 +753,6 @@ export default {
     {
       id: 'pm.itproject.migration',
       gist: 'Ruim data op voordat je ze verhuist, oefen met proefmigraties en laat de business tekenen voor de afstemming van oud en nieuw.',
-      film: 'pm.itproject.migration',
       title: 'Datamigratie: verhuizen, opschonen en tellen',
       pre: [
         {
@@ -839,7 +835,6 @@ export default {
     {
       id: 'pm.itproject.cutover',
       gist: 'Oefen het cutover-weekend in een generale repetitie; laat een benoemd persoon bij de go/no-go beslissen op vooraf afgesproken criteria.',
-      film: 'pm.itproject.cutover',
       title: 'Het cutover-weekend',
       pre: [
         {
@@ -1009,7 +1004,6 @@ export default {
     {
       id: 'pm.itproject.uat',
       gist: 'In de UAT controleren key users, met scenario’s uit hun echte werk en data uit de proefmigratie, of het systeem hun werk ondersteunt.',
-      film: 'pm.itproject.uat',
       title: 'De gebruikersacceptatietest',
       pre: [
         {
@@ -1093,7 +1087,6 @@ export default {
     {
       id: 'pm.itproject.defects',
       gist: 'Ernst is de impact van een bevinding, prioriteit hoe snel hij opgelost moet worden; de proceseigenaar bepaalt de ernst, niet de partner.',
-      film: 'pm.itproject.uat',
       title: 'Bevindingen, triage en exitcriteria',
       pre: [
         {

@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.plan.wbs',
       gist: 'Begin bij controleerbare resultaten, niet bij activiteiten; houd werkpakketten tussen 8 en 80 uur en maak de opdeling samen met het team.',
-      film: 'pm.plan.wbs',
       title: 'Het werk opdelen',
       pre: [
         {
@@ -432,7 +431,6 @@ export default {
     {
       id: 'pm.plan.method',
       gist: 'Kies de werkwijze naar de onzekerheid: bekend werk past bij een plan op volgorde, een onbekende oplossing bij korte rondes met feedback.',
-      film: 'pm.plan.method',
       title: 'Een werkwijze kiezen',
       pre: [
         {
@@ -687,7 +685,6 @@ export default {
     {
       id: 'pm.plan.estimate',
       gist: 'Geef een bandbreedte, geen punt: het PERT-gemiddelde is (O + 4M + P) / 6, en uren inspanning zijn nog geen doorlooptijd.',
-      film: 'pm.plan.wbs',
       title: 'Eerlijk schatten',
       pre: [
         {
@@ -1031,7 +1028,6 @@ export default {
     {
       id: 'pm.plan.risk',
       gist: 'Een bruikbare risicolijst noemt een concrete gebeurtenis, een eigenaar met naam en een actie met datum, en wordt kort en regelmatig bekeken.',
-      film: 'pm.plan.risk',
       title: 'Een risicolijst die gebruikt wordt',
       pre: [
         {
@@ -1113,7 +1109,6 @@ export default {
     {
       id: 'pm.plan.raci',
       gist: 'Een RACI zet per resultaat vast wie het doet, wie eigenaar is (precies één), wie input geeft en wie het hoort.',
-      film: 'pm.intake.stakeholders',
       title: 'Rollen en de sponsor',
       pre: [
         {

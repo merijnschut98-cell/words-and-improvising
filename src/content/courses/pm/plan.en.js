@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.plan.wbs',
       gist: 'Start from checkable results, not activities; keep work packages between 8 and 80 hours and build the breakdown with the team.',
-      film: 'pm.plan.wbs',
       title: 'Breaking the work down',
       pre: [
         {
@@ -432,7 +431,6 @@ export default {
     {
       id: 'pm.plan.method',
       gist: 'Choose the method by uncertainty: known work fits a sequential plan, an unknown solution fits short rounds with fast feedback.',
-      film: 'pm.plan.method',
       title: 'Choosing a way of working',
       pre: [
         {
@@ -687,7 +685,6 @@ export default {
     {
       id: 'pm.plan.estimate',
       gist: 'Give a range, not a point: the PERT mean is (O + 4M + P) / 6, and hours of effort are not yet duration.',
-      film: 'pm.plan.wbs',
       title: 'Estimating honestly',
       pre: [
         {
@@ -1031,7 +1028,6 @@ export default {
     {
       id: 'pm.plan.risk',
       gist: 'A usable risk register names a concrete event, an owner and an action with a date, and is reviewed briefly and often.',
-      film: 'pm.plan.risk',
       title: 'A risk register that gets used',
       pre: [
         {
@@ -1113,7 +1109,6 @@ export default {
     {
       id: 'pm.plan.raci',
       gist: 'A RACI sets for each deliverable who does it, who owns it (exactly one), who gives input and who is told.',
-      film: 'pm.intake.stakeholders',
       title: 'Roles and the sponsor',
       pre: [
         {

@@ -5,7 +5,6 @@ export default {
     {
       id: 'pm.land.training',
       gist: 'Een training telt pas als mensen anders werken: train op de werkplek vlak voor de livegang en schrijf de instructie met wie het werk doet.',
-      film: 'pm.land.training',
       title: 'Training en werkinstructies',
       pre: [
         {
@@ -342,7 +341,6 @@ export default {
       id: 'pm.land.change',
       gist: 'Mensen gaan de nieuwe manier gebruiken als die makkelijker is dan de oude, hun directe baas ernaar vraagt en de oude manier weg is.',
       pictures: [{ id: 'pm.land.change.adkar', after: 1, alt: 'De vijf ADKAR-stappen van één persoon, elk met wat die persoon zegt: Awareness, Desire, Knowledge, Ability, Reinforcement.' }],
-      film: 'pm.land.adoption',
       title: 'Wat adoptie echt drijft',
       pre: [
         {
@@ -427,7 +425,6 @@ export default {
       id: 'pm.land.resistance',
       gist: 'Weerstand is open, passief of verborgen; open kritiek vertelt je wat er mis is, en een echt verlies benoem je.',
       pictures: [{ id: 'pm.land.resistance.forms', after: 0, alt: 'Boomoverzicht van weerstand in drie vormen, open, passief en verborgen, elk met een voorbeeld uit de praktijk.' }],
-      film: 'pm.land.adoption',
       title: 'Werken met weerstand',
       pre: [
         {
@@ -509,7 +506,6 @@ export default {
     {
       id: 'pm.land.communication',
       gist: 'Vertel per groep wat er voor hen verandert, wanneer en waarom; het topmanagement legt het waarom uit, de directe baas het wat-voor-mij.',
-      film: 'pm.land.adoption',
       title: 'Verandering communiceren',
       pre: [
         {
@@ -597,7 +593,6 @@ export default {
       id: 'pm.land.handover',
       gist: 'Draag over aan één proceseigenaar in de lijn die elke week kan sturen, stapsgewijs en met middelen; eigenaarschap bewijs je met doen.',
       pictures: [{ id: 'pm.land.handover.steps', after: 2, alt: 'De overdracht in drie stappen: de eigenaar kijkt, de eigenaar doet het met jou ernaast, de eigenaar doet het alleen.' }],
-      film: 'pm.land.handover',
       title: 'Overdragen aan de lijn',
       pre: [
         {
@@ -684,7 +679,6 @@ export default {
     {
       id: 'pm.land.sustain',
       gist: 'Reken op een dip na drie maanden: plan regelmatig korte aandacht en een afgesproken trigger om terug te komen.',
-      film: 'pm.land.handover',
       title: 'Resultaten vasthouden',
       pre: [
         {

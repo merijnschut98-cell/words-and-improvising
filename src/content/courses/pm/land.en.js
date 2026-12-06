@@ -5,7 +5,6 @@ export default {
     {
       id: 'pm.land.training',
       gist: 'A training counts only when people work differently: train on the job just before go-live, and write the instruction with those who do the work.',
-      film: 'pm.land.training',
       title: 'Training and work instructions',
       pre: [
         {
@@ -342,7 +341,6 @@ export default {
       id: 'pm.land.change',
       gist: 'People adopt the new way when it is easier than the old one, their direct boss asks about it and the old way is gone.',
       pictures: [{ id: 'pm.land.change.adkar', after: 1, alt: 'The five ADKAR steps of one person, each with what that person says: Awareness, Desire, Knowledge, Ability, Reinforcement.' }],
-      film: 'pm.land.adoption',
       title: 'What really drives adoption',
       pre: [
         {
@@ -427,7 +425,6 @@ export default {
       id: 'pm.land.resistance',
       gist: 'Resistance is open, passive or hidden; open criticism tells you what is wrong, and a real loss you name.',
       pictures: [{ id: 'pm.land.resistance.forms', after: 0, alt: 'Outline of resistance in three forms, open, passive and hidden, each with an example from practice.' }],
-      film: 'pm.land.adoption',
       title: 'Working with resistance',
       pre: [
         {
@@ -509,7 +506,6 @@ export default {
     {
       id: 'pm.land.communication',
       gist: 'Tell each group what changes for them, when and why; top management explains the why, the direct boss the what-it-means-for-me.',
-      film: 'pm.land.adoption',
       title: 'Communicating change',
       pre: [
         {
@@ -597,7 +593,6 @@ export default {
       id: 'pm.land.handover',
       gist: 'Hand over to one process owner in the line who can steer weekly, step by step and with resources; ownership is proven by doing.',
       pictures: [{ id: 'pm.land.handover.steps', after: 2, alt: 'The handover in three steps: the owner watches, runs it with you beside them, then runs it alone.' }],
-      film: 'pm.land.handover',
       title: 'Handing over to the line',
       pre: [
         {
@@ -684,7 +679,6 @@ export default {
     {
       id: 'pm.land.sustain',
       gist: 'Expect a dip after three months: plan regular brief attention and an agreed trigger for coming back.',
-      film: 'pm.land.handover',
       title: 'Sustaining results',
       pre: [
         {

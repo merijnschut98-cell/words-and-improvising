@@ -334,7 +334,6 @@ export default {
     {
       id: 'pm.outside.phasequestions',
       gist: 'Je vragen zijn je vakkennis: loop in vaste volgorde scope, aannames, risico’s, schattingen en afhankelijkheden langs.',
-      film: 'pm.outside.questions',
       title: 'Vragen per fase',
       pre: [
         {
@@ -416,7 +415,6 @@ export default {
     {
       id: 'pm.outside.fail',
       gist: 'Vraag eerst “Waardoor zou dit mislukken?” en dan “Hoe weet je dat?”, en houd een premortem waarin iedereen eerst opschrijft waarom het project mislukt is.',
-      film: 'pm.outside.jargon',
       title: '“Waardoor zou dit mislukken?”',
       pre: [
         {
@@ -498,7 +496,6 @@ export default {
     {
       id: 'pm.outside.estimates',
       gist: 'Toets een schatting aan hoe hij is gemaakt: met een bandbreedte, een referentieklasse van eerdere projecten en een tweede schatting.',
-      film: 'pm.outside.questions',
       title: 'Schattingen toetsen zonder vakkennis',
       pre: [
         {
@@ -583,7 +580,6 @@ export default {
     {
       id: 'pm.outside.jargon',
       gist: 'Vertaal jargon terug naar doel, kosten, tijd en risico: parafraseer in gewone woorden, check “Klopt dat?” en vraag door naar het gevolg.',
-      film: 'pm.outside.jargon',
       title: 'Jargon terugvertalen',
       pre: [
         {
@@ -668,7 +664,6 @@ export default {
     {
       id: 'pm.outside.trust',
       gist: 'Vertrouw experts, maar controleer de resultaten die tellen, niet de methode, en controleer harder waar een fout het meest pijn doet.',
-      film: 'pm.outside.experts',
       title: 'Vertrouwen en controleren',
       pre: [
         {
@@ -749,7 +744,6 @@ export default {
     {
       id: 'pm.outside.disagree',
       gist: 'Zet bij een meningsverschil tussen experts eerst de besliscriteria op tafel, scheid feit van oordeel, en laat de sponsor de gewichten kiezen.',
-      film: 'pm.outside.disagree',
       title: 'Als experts het oneens zijn',
       pre: [
         {
@@ -830,7 +824,6 @@ export default {
     {
       id: 'pm.outside.time',
       gist: 'Experts zijn schaars en contextwisseling kost ze tijd: vraag om blokken, bereid voor zodat hun uren tellen, en geef autonomie in het hoe.',
-      film: 'pm.outside.disagree',
       title: 'Hun tijd en motivatie',
       pre: [
         {
@@ -914,7 +907,6 @@ export default {
     {
       id: 'pm.outside.redflags',
       gist: 'Drie rode vlaggen: altijd “bijna klaar”, vage antwoorden en geen demo; reageer met gerichte vragen en vraag om bewijs.',
-      film: 'pm.outside.experts',
       title: 'Rode vlaggen',
       pre: [
         {
@@ -998,7 +990,6 @@ export default {
     {
       id: 'pm.outside.progress',
       gist: 'Meet voortgang aan mijlpalen die ja of nee zijn en pas tellen als het bewijs er is; percentage gereed is een mening.',
-      film: 'pm.outside.steering',
       title: 'Voortgang meten zonder vakkennis',
       pre: [
         {
@@ -1081,7 +1072,6 @@ export default {
     {
       id: 'pm.outside.decide',
       gist: 'Vraag of een besluit omkeerbaar is: beslis een tweerichtingsdeur snel, vertraag bij een eenrichtingsdeur, en escaleer vroeg met opties en een advies.',
-      film: 'pm.outside.steering',
       title: 'Besluiten onder onzekerheid, en escaleren',
       pre: [
         {

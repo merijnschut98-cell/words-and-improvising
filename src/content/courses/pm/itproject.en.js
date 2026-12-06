@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.itproject.requirements',
       gist: 'A requirement is testable and follows the to-be process, not the old screens: functional says what the system does, non-functional how well.',
-      film: 'pm.itproject.mvp',
       title: 'What a requirement is, and how to write one',
       pre: [
         {
@@ -87,7 +86,6 @@ export default {
     {
       id: 'pm.itproject.mvp',
       gist: 'MoSCoW: a Must is what would make you postpone go-live if missing; an MVP covers the whole process, thin but complete.',
-      film: 'pm.itproject.mvp',
       title: 'MoSCoW and the MVP',
       pre: [
         {
@@ -673,7 +671,6 @@ export default {
     {
       id: 'pm.itproject.rollout',
       gist: 'A rollout is big bang or phased: phased costs extra but shrinks the risk per step; never go live in your peak season.',
-      film: 'pm.itproject.migration',
       title: 'How an implementation runs: big bang or phased',
       pre: [
         {
@@ -756,7 +753,6 @@ export default {
     {
       id: 'pm.itproject.migration',
       gist: 'Clean data before you move it, practise with trial migrations, and let the business sign for the reconciliation of old and new.',
-      film: 'pm.itproject.migration',
       title: 'Data migration: moving, cleaning and counting',
       pre: [
         {
@@ -839,7 +835,6 @@ export default {
     {
       id: 'pm.itproject.cutover',
       gist: 'Practise the cutover weekend in a dress rehearsal; let a named person decide at the go/no-go on criteria agreed in advance.',
-      film: 'pm.itproject.cutover',
       title: 'The cutover weekend',
       pre: [
         {
@@ -1009,7 +1004,6 @@ export default {
     {
       id: 'pm.itproject.uat',
       gist: 'In UAT, key users check with scenarios from their real work and data from the trial migration whether the system supports their work.',
-      film: 'pm.itproject.uat',
       title: 'The user acceptance test',
       pre: [
         {
@@ -1093,7 +1087,6 @@ export default {
     {
       id: 'pm.itproject.defects',
       gist: 'Severity is a defect\'s impact, priority is how fast it must be fixed; the process owner sets the severity, not the partner.',
-      film: 'pm.itproject.uat',
       title: 'Defects, triage and exit criteria',
       pre: [
         {

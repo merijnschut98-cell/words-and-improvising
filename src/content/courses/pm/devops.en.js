@@ -1002,7 +1002,6 @@ export default {
     {
       id: 'pm.devops.incident',
       gist: 'In ITIL you restore an incident fast, remove its cause as a problem, and assess every change that could affect a service.',
-      film: 'pm.devops.incident',
       title: 'Incident, problem, change: ITIL in plain words',
       pre: [
         {
@@ -1169,7 +1168,6 @@ export default {
     {
       id: 'pm.devops.postmortem',
       gist: 'A post-mortem is blameless: look for what in the system allowed the error, with a timeline and actions with an owner and a date.',
-      film: 'pm.devops.postmortem',
       title: 'The post-mortem: learning from an outage without a culprit',
       pre: [
         {
