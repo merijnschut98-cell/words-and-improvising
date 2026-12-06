@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { KINDS, kindOf } from '../src/core/questionkinds.js';
 import { meta, lessons, bankEn, bankNl, blueprint } from './fixtures/bank/tiny.js';
 import {
-  checkBank, checkBankItem, checkBlueprint, checkModuleBank, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
+  checkBank, checkBankItem, checkBlueprint, checkModuleBank, bankProblems, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
 } from '../src/content/courses/validatebank.js';
 import { lintBank } from '../scripts/lintquestions.js';
 import { loadBank, loadBlueprint, BANKS, hasBank, bankQuestionId, isBankQuestion, lessonOf, moduleOf } from '../src/content/courses/index.js';
@@ -271,7 +271,11 @@ test('the real banks, when there are any, come as nl, en and blueprint together 
     const m = MODULES.find((x) => x.id === id);
     assert.ok(m, `${id}: bank for an unknown module`);
     const r = await checkModuleBank(m, async (w) => (w === 'blueprint' ? loadBlueprint(id) : loadBank(id, w)), async (lang) => (await loadModule(m.subject, id, lang)).lessons);
-    assert.deepEqual(r.errors, [], `${id}: ${r.errors.join('\n')}`);
+    // Copies listed in the ratchet (bank-copies-pending.json) are allowed until rewritten; bankProblems applies it.
+    const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items.filter((x) => x.startsWith(`${id}:`)).map((x) => x.slice(id.length + 1));
+    const rest = r.errors.filter((e) => !pending.some((b) => e.includes(`bank ${b}: copy:`)));
+    assert.deepEqual(rest, [], `${id}: ${rest.join('\n')}`);
+    assert.deepEqual(await bankProblems(m), [], `${id}: the validator's line`);
   }
 });
 
@@ -292,4 +296,65 @@ test('every bank file under src is in the service worker shell', () => {
   const dir = 'src/content/courses/banks';
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   for (const f of files) assert.ok(sw.includes(`'${dir}/${f}'`), `${dir}/${f} missing from the SHELL in sw.js`);
+});
+
+// ---- 0 percent repetition (Merijn, 6 Dec): copies and variants ----
+
+const withRecall = (lang, recall) => lessons[lang].map((l) => (l.id === 'tiny.mod.a2' ? { ...l, recall } : l));
+const numQ = (q, number) => ({ q, number, tolerance: 0.5, unit: '%', why: 'w' });
+const withItem2 = (bank, patch) => ({ ...bank, items: bank.items.map((x) => (x.id === 'b2' ? { ...x, ...patch } : x)) });
+const ORIG = { en: 'A machine is booked for 70 percent of the shift. What share of the shift is still free?', nl: 'Een machine is voor 70 procent van de dienst ingepland. Welk deel van de dienst is nog vrij?' };
+const RLS = { en: withRecall('en', [numQ(ORIG.en, 30)]), nl: withRecall('nl', [numQ(ORIG.nl, 30)]) };
+const V = 'tiny.mod.a2#r0';
+const NEW85 = { en: 'A machine is booked for 85 percent of the shift. What share of the shift is still free?', nl: 'Een machine is voor 85 procent van de dienst ingepland. Welk deel van de dienst is nog vrij?' };
+const both = (patchEn, patchNl) => run(withItem2(bankEn, patchEn), withItem2(bankNl, patchNl), blueprint, RLS).errors;
+
+test('a bank item that is a new question passes the copy check', () => {
+  assert.deepEqual(run(bankEn, bankNl, blueprint, RLS).errors, []);
+});
+
+test('a bank item that copies a lesson question without a variant is an error', () => {
+  const errs = both({ q: ORIG.en, number: 30 }, { q: ORIG.nl, number: 30 });
+  assert.ok(errs.some((e) => /bank b2: copy: .*tiny\.mod\.a2#r0/.test(e)), errs.join('\n'));
+});
+
+test('a variant must name a lesson question of the module and change every number', () => {
+  assert.deepEqual(both({ variant: V, q: NEW85.en, number: 15 }, { variant: V, q: NEW85.nl, number: 15 }), []);
+  assert.ok(both({ variant: 'tiny.mod.a2#r9', q: NEW85.en, number: 15 }, { variant: 'tiny.mod.a2#r9', q: NEW85.nl, number: 15 }).some((e) => /not a recall question id/.test(e)));
+  const keepStem = both({ variant: V, q: 'A machine is booked for 70 percent for 5 hours. Free?', number: 15 }, { variant: V, q: 'Een machine is 70 procent ingepland, 5 uur. Vrij?', number: 15 });
+  assert.ok(keepStem.some((e) => /keeps the number/.test(e)), keepStem.join('\n'));
+  const keepAnswer = both({ variant: V, q: NEW85.en, number: 30 }, { variant: V, q: NEW85.nl, number: 30 });
+  assert.ok(keepAnswer.some((e) => /keeps the number/.test(e)), keepAnswer.join('\n'));
+});
+
+test('variants are at most 20 percent of a bank', () => {
+  const mark = (bank, ids) => ({ ...bank, items: bank.items.map((x) => (ids.includes(x.id) ? { ...x, variant: V } : x)) });
+  const errs = run(mark(bankEn, ['b1', 'b2']), mark(bankNl, ['b1', 'b2']), blueprint, RLS).errors;
+  assert.ok(errs.some((e) => /2 of 8 items are variants; at most 1/.test(e)), errs.join('\n'));
+});
+
+test('the copy ratchet file is sorted and only names Projects bank items', () => {
+  const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items;
+  assert.deepEqual(pending, [...pending].sort());
+  assert.ok(pending.every((x) => /^pm\.[a-z]+:b\d+$/.test(x)));
+});
+
+test('the same question with other numbers and no variant field is a copy, also when the numbers make the word overlap low', () => {
+  // A short stem: two of its words are numbers, so plain word overlap stays under the near-duplicate line.
+  const SHORT = { en: 'Booked 70 percent of 8 hours. Free share?', nl: 'Geboekt 70 procent van 8 uur. Vrij deel?' };
+  const rls = { en: withRecall('en', [numQ(SHORT.en, 30)]), nl: withRecall('nl', [numQ(SHORT.nl, 30)]) };
+  const errs = run(withItem2(bankEn, { q: 'Booked 85 percent of 6 hours. Free share?', number: 15 }), withItem2(bankNl, { q: 'Geboekt 85 procent van 6 uur. Vrij deel?', number: 15 }), blueprint, rls).errors;
+  assert.ok(errs.some((e) => /bank b2: copy: .*tiny\.mod\.a2#r0/.test(e)), errs.join('\n'));
+});
+
+test('a variant names a recall question (not a pre question) that has numbers to change', () => {
+  const pre = (lang, q) => lessons[lang].map((l) => (l.id === 'tiny.mod.a2' ? { ...l, pre: [numQ(q, 30)] } : l));
+  const rp = { en: pre('en', ORIG.en), nl: pre('nl', ORIG.nl) };
+  const errs = run(withItem2(bankEn, { variant: 'tiny.mod.a2#p0', q: NEW85.en, number: 15 }), withItem2(bankNl, { variant: 'tiny.mod.a2#p0', q: NEW85.nl, number: 15 }), blueprint, rp).errors;
+  assert.ok(errs.some((e) => /not a recall question id/.test(e)), errs.join('\n'));
+  // A recall question without numbers has nothing to vary: a "variant" of it is an error.
+  const WORDS = { en: 'What does the queue of a line do when the line is almost full?', nl: 'Wat doet de wachtrij van een lijn als de lijn bijna vol is?' };
+  const rw = { en: withRecall('en', [{ q: WORDS.en, options: ['grows', 'shrinks', 'stops', 'moves'], answer: 'grows', why: 'w' }]), nl: withRecall('nl', [{ q: WORDS.nl, options: ['groeit', 'krimpt', 'stopt', 'beweegt'], answer: 'groeit', why: 'w' }]) };
+  const e2 = run(withItem2(bankEn, { variant: V, q: NEW85.en, number: 15 }), withItem2(bankNl, { variant: V, q: NEW85.nl, number: 15 }), blueprint, rw).errors;
+  assert.ok(e2.some((e) => /bank b2: .*has no number/.test(e)), e2.join('\n'));
 });

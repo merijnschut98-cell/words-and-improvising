@@ -75,6 +75,14 @@ export function renderTest(app, params, root) {
   const title = spec.type === 'topic' ? topicTitleOf(meta, spec.topicId, app.lang) : `${meta.title[app.lang] || meta.title.en} · ${testLabel(t, meta, spec, app.lang)}`;
   const back = () => h('button', { class: 'btn btn-ghost', onclick: exit }, t('backToCourse'));
 
+  // No bank, no test (Merijn, 6 Dec): the lessons' own questions are never a test.
+  if (!hasBank(moduleId)) {
+    main.replaceChildren(h('section', { class: 'card test-intro test-coming' },
+      h('h1', { class: 'card-title' }, title),
+      h('p', {}, t('testComing'))), back());
+    return;
+  }
+
   if (!testOpen(app.state, meta, spec)) {
     main.replaceChildren(h('section', { class: 'card test-intro' },
       h('h1', { class: 'card-title' }, title),

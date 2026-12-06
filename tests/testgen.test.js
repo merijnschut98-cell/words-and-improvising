@@ -342,6 +342,20 @@ test('fewer than six survivors: the set is topped up from the bank and says so',
   assert.equal(assembleSet({ kept: [], ...ctxOf('en') }).toppedUp, EXTRA_SIZE);
 });
 
+test('the top-up takes at most 20 percent variants of a lesson question, new bank items first', () => {
+  const four = FIVE().slice(0, 4);
+  const ctx = ctxOf('en');
+  // Every breakdown item of the bank marked as a variant: only floor(10 / 5) = 2 of them may join.
+  const allVar = { ...ctx.bank, items: ctx.bank.items.map((b) => (b.topic === 'breakdown' ? { ...b, variant: `${b.source.lesson}#r0` } : b)) };
+  const set = assembleSet({ kept: four, ...ctx, bank: allVar });
+  assert.ok(set.items.filter((q) => q.variant).length <= Math.floor(set.items.length * 0.2), `${set.items.filter((q) => q.variant).length} of ${set.items.length}`);
+  // Two variants among plenty of new items: no variant is needed.
+  let n = 0;
+  const twoVar = { ...ctx.bank, items: ctx.bank.items.map((b) => (b.topic === 'breakdown' && n++ < 2 ? { ...b, variant: `${b.source.lesson}#r0` } : b)) };
+  const set2 = assembleSet({ kept: four, ...ctx, bank: twoVar });
+  assert.equal(set2.items.filter((q) => q.variant).length, 0);
+});
+
 test('six or more survivors: no top-up, at most ten items', () => {
   assert.equal(MIN_SURVIVORS, 6);
   const six = assembleSet({ kept: FIVE(), ...ctxOf('en') });

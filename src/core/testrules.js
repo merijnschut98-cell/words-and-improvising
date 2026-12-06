@@ -11,7 +11,7 @@
 //   best, last: percent 0-100 (rounded down), attempts: finished attempts,
 //   lastDay: day of the last attempt, byTopic: { topicId: { correct, total } } of
 //   the last attempt, items: the question ids of the last attempt (not repeated next time).
-import { MODULES, topicsOf, LEVELS, moduleOf } from '../content/courses/index.js';
+import { MODULES, topicsOf, LEVELS, moduleOf, hasBank } from '../content/courses/index.js';
 
 export const PASS_PCT = 80; // a test is passed at 80 percent
 export const GOLD_PCT = 90; // the final test gives gold at 90 percent
@@ -83,9 +83,10 @@ export function testStatus(state, meta, spec) {
 export const levelTests = (state, meta) => testSpecs(meta).filter((s) => s.type === 'level').map((s) => testStatus(state, meta, s));
 export const topicTests = (state, meta) => testSpecs(meta).filter((s) => s.type === 'topic').map((s) => testStatus(state, meta, s));
 
-// The open tests of a subject.
+// The open tests of a subject that can be taken: a module without a bank has no test
+// (Merijn, 6 Dec), so "your next step" never offers one (it would show "coming" every day).
 export function openTests(state, subject, modules = MODULES) {
-  return modules.filter((m) => m.subject === subject).flatMap((m) => testSpecs(m).map((s) => testStatus(state, m, s)).filter((s) => s.open));
+  return modules.filter((m) => m.subject === subject && hasBank(m.id)).flatMap((m) => testSpecs(m).map((s) => testStatus(state, m, s)).filter((s) => s.open));
 }
 
 // One test a day per subject: any test of the subject finished today (open or not).

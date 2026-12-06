@@ -339,11 +339,17 @@ export function assembleSet({ kept, meta, topicId, bank, size = EXTRA_SIZE, min 
   const stems = ai.map(stemOf);
   const pool = shuffled(((bank && bank.items) || []).filter((b) => b && b.topic === topicId && !stems.some((s) => nearDuplicate(s, stemOf(b)))), seed);
   const out = [...ai];
+  // Variants of a lesson question (Merijn, 6 Dec): new items first, and at most 20 percent of the set as it turns out.
+  const cap = Math.min(Math.floor(size * 0.2), Math.floor((ai.length + pool.filter((b) => !b.variant).length) / 4));
+  let variants = 0;
   while (out.length < size && pool.length) {
+    const fresh = pool.some((b) => !b.variant);
+    if (!fresh && variants >= cap) break;
     // the level with the most places left first, ties in the shuffled order
-    let best = 0;
-    pool.forEach((b, i) => { if ((quotas[b.level] || 0) > (quotas[pool[best].level] || 0)) best = i; });
+    let best = pool.findIndex((b) => !fresh || !b.variant);
+    pool.forEach((b, i) => { if ((!fresh || !b.variant) && (quotas[b.level] || 0) > (quotas[pool[best].level] || 0)) best = i; });
     const [b] = pool.splice(best, 1);
+    if (b.variant) variants++;
     if (quotas[b.level] > 0) quotas[b.level] -= 1;
     out.push({ ...b, id: bankQuestionId(b), src: 'bank', topic: b.topic });
   }
