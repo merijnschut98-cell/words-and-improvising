@@ -451,7 +451,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.delivery",
-        "quote": "het project wordt dan later getoetst op een afgesproken schatting, niet op een getal dat er nooit was."
+        "quote": "Is iets niet te meten, zeg dat dan bij de fasepoort: het project wordt dan later getoetst op een afgesproken schatting, niet op een getal dat er nooit was."
       },
       "q": "Het oude proces heeft geen tijdstempel voor “klaar”, dus de doorlooptijd is niet te meten voor de overgang. Wat zeg je bij de fasepoort van Measure?",
       "options": [
@@ -469,7 +469,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.delivery",
-        "quote": "dan is het criterium ten hoogste 20 werkdagen, gemeten met dezelfde definitie"
+        "quote": "Staan er na de overgang bij dezelfde doorvoer 150 open, dan is de doorlooptijd 5 weken en dus slechter."
       },
       "q": "Een dienst sluit 40 aanvragen per week af en heeft er 100 openstaan. Na de overgang staan er bij dezelfde doorvoer 160 open. Met hoeveel weken stijgt de doorlooptijd?",
       "number": 1.5,

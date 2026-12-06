@@ -451,7 +451,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.delivery",
-        "quote": "the project is then judged later on an agreed estimate, not on a number that never existed."
+        "quote": "If something cannot be measured, say so at the tollgate: the project is then judged later on an agreed estimate, not on a number that never existed."
       },
       "q": "The old process has no time stamp for “done”, so the lead time cannot be measured before the cut-over. What do you say at the Measure tollgate?",
       "options": [
@@ -469,7 +469,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.delivery",
-        "quote": "the criterion is at most 20 working days, measured with the same definition"
+        "quote": "If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse."
       },
       "q": "A department closes 40 requests a week and has 100 open. After the cut-over 160 are open at the same throughput. By how many weeks does the lead time rise?",
       "number": 1.5,
