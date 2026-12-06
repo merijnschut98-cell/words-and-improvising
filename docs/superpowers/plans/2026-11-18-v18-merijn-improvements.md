@@ -57,3 +57,12 @@ Order (Merijn's choice):
 2. **Micro lessons (second).** Split per lesson where it breaks naturally (3 to 8 steps, the agent chooses per lesson); the levels Basis to Expert stay. Each micro lesson gives a small XP reward and is saved (local and cloud sync); a lesson and its level count as done only when all its micro lessons are done. Existing progress stays valid: a lesson already done counts as all its micro lessons done (a progress-keep test, as for the v13 fixtures). Design first (opus), then one pilot module, Merijn looks, then the rest.
 3. **DMAIC live (third).** Finish the lifecycle render and the films' review on `claude/dmaic-backup`, then merge (section 10 of the DMAIC proposal). If the triage removes either film, drop it instead of rendering.
 4. Then the remaining module passes, SAFe films (S3, S4, S5) and the D4 intro films, each only if the triage says a film earns its place.
+
+## Practice tests too easy (Merijn, 6 Dec)
+
+Merijn, doing the first practice test (Engineering, het elektriciteitsnet, Basis): "De oefentoets heb je gewoon simpelweg gemaakt uit de vragen die ook in de module staan. Dat maakt het wel heel makkelijk." Cause: `src/core/practicetest.js` tests a module without a bank on its lessons' recall questions alone, and only 8 of 43 modules have a bank (all Projects: plan, intake, approach, run, land, close, formats, scaled). Every Engineering module (25) and 10 Projects modules are tested on the questions the learner already saw. Even with a bank, about 40 percent of a test is recall.
+
+To do (added to the plan, after micro lessons and DMAIC live unless Merijn reorders):
+1. A bank of new questions for every module, written to the question standard and reviewed, Engineering included (about 40 items per language, the T1 pattern). Order: the modules Merijn uses first (eng grid first, since he is taking that test now), then the rest.
+2. Lower the recall share once a module has a bank (proposal: about 20 percent instead of 40, so the test is mostly unseen questions); decide with Merijn.
+3. Until a module has a bank, say so on the test screen ("deze toets gebruikt nog de vragen uit de lessen") so the learner knows why it feels familiar.
