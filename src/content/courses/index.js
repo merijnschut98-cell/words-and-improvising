@@ -463,8 +463,8 @@ export function placeOf(lessonId, modules = MODULES) {
 export const FIELDS = [
   { id: 'pm.field.lifecycle', subject: 'pm',
     title: { en: 'A project from start to finish', nl: 'Een project van begin tot eind' },
-    blurb: { en: 'Approach, intake, measure, analyse, plan, formats, run, land and close: the road every project walks.', nl: 'Aanpak, intake, meten, analyseren, plannen, werkvormen, uitvoeren, landen en afsluiten: de weg die elk project loopt.' },
-    modules: ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close'], film: 'pm.field.lifecycle' },
+    blurb: { en: 'Approach, intake, measure, analyse, plan, run, land and close: the road every project walks, with formats and meetings as the toolbox for all phases.', nl: 'Aanpak, intake, meten, analyseren, plannen, uitvoeren, landen en afsluiten: de weg die elk project loopt, met werkvormen en overleggen als gereedschapskist voor alle fasen.' },
+    modules: ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats'], film: 'pm.field.lifecycle' },
   { id: 'pm.field.people', subject: 'pm',
     title: { en: 'People and influence', nl: 'Mensen en invloed' },
     blurb: { en: 'When it is stuck, how you lead, negotiate, work outside your field and steer on performance.', nl: 'Als het vastloopt, hoe je leidt, onderhandelt, buiten je vak werkt en op prestaties stuurt.' },

@@ -39,7 +39,7 @@ test('pm.formats: both languages validate, lessons follow the plan, no film or f
 
 test('pm.formats: the toolbox for all phases (DMAIC road, Q2 A), off the road, on the wide and the phone map, with openers for every topic', () => {
   const field = FIELDS.find((f) => f.id === 'pm.field.lifecycle');
-  assert.ok(field.modules.includes('pm.formats'), 'still in the lifecycle field (its field film keeps its station until D4)');
+  assert.equal(field.modules[field.modules.length - 1], 'pm.formats', 'last in the lifecycle field, after the road');
   const place = pmMap.places.find((p) => p.module === 'pm.formats');
   assert.equal(place.draw, 'whiteboard');
   assert.ok(pmMap.phone.places.some((p) => p.module === 'pm.formats'));

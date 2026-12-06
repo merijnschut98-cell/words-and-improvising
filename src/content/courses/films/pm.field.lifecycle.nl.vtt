@@ -1,273 +1,333 @@
 WEBVTT
 
 1
-00:00:00.848 --> 00:00:02.206
+00:00:00.832 --> 00:00:02.144
 Een fabriek bouwt een nieuwe hal.
 
 2
-00:00:02.932 --> 00:00:06.496
+00:00:02.812 --> 00:00:06.027
 Verpakkingslijn 3 moet erheen, in de zomerstop van 3 weken.
 
 3
-00:00:07.491 --> 00:00:10.544
-Elk project loopt dezelfde weg, langs zeven stations.
+00:00:07.000 --> 00:00:09.996
+Elk project loopt dezelfde weg, langs acht stations,
 
 4
-00:00:11.593 --> 00:00:15.611
-Bij elk station zie je wat er gebeurt, en wat er misgaat als je het overslaat.
+00:00:10.262 --> 00:00:11.899
+met een gereedschapskist ernaast.
 
 5
-00:00:16.889 --> 00:00:19.501
-Het eerste station is Aanpak en gereedschap.
+00:00:12.875 --> 00:00:16.602
+Bij elk station zie je wat er gebeurt, en wat er misgaat als je het overslaat.
 
 6
-00:00:20.184 --> 00:00:22.018
-Hier kies je hoe je het project aanpakt.
+00:00:17.888 --> 00:00:20.454
+Het eerste station is Aanpak en gereedschap.
 
 7
-00:00:23.077 --> 00:00:27.454
-De verhuizing past bij een voorspellende aanpak, eerst plannen en dan uitvoeren.
+00:00:21.107 --> 00:00:22.895
+Hier kies je hoe je het project aanpakt.
 
 8
-00:00:28.131 --> 00:00:29.721
-De sponsor geeft het mandaat (mandate).
+00:00:23.892 --> 00:00:28.303
+De verhuizing past bij een voorspellende aanpak, eerst plannen en dan uitvoeren.
 
 9
-00:00:30.708 --> 00:00:33.738
-Bij de aanpak gebruiken we vaak een takenbord en een ERP.
+00:00:28.955 --> 00:00:30.371
+De sponsor geeft het mandaat (mandate).
 
 10
-00:00:34.720 --> 00:00:38.864
-Zonder aanpak begin je zonder route, en kiest ieder zijn eigen gereedschap.
+00:00:31.383 --> 00:00:34.402
+Bij de aanpak gebruiken we vaak een takenbord en een ERP.
 
 11
-00:00:40.109 --> 00:00:41.955
-Het tweede station is de intake.
+00:00:35.360 --> 00:00:39.133
+Zonder aanpak begin je zonder route, en kiest ieder zijn eigen gereedschap.
 
 12
-00:00:42.671 --> 00:00:44.378
-De vraag is, verhuis lijn 3.
+00:00:40.379 --> 00:00:42.097
+Het tweede station is de intake.
 
 13
-00:00:45.049 --> 00:00:46.988
-Je vraagt door naar de vraag erachter.
+00:00:42.749 --> 00:00:44.561
+De vraag is, verhuis lijn 3.
 
 14
-00:00:47.672 --> 00:00:49.460
-Waarom, en wanneer is het gelukt?
+00:00:45.226 --> 00:00:46.851
+Je vraagt door naar de vraag erachter.
 
 15
-00:00:50.439 --> 00:00:53.277
-Het antwoord wordt het doel (goal), wat er meetbaar anders moet zijn.
+00:00:47.529 --> 00:00:49.224
+Waarom, en wanneer is het gelukt?
 
 16
-00:00:53.963 --> 00:00:56.936
-Na de stop draait lijn 3 in hal B, even snel als nu.
+00:00:50.211 --> 00:00:52.892
+Het antwoord wordt het doel (goal), wat er meetbaar anders moet zijn.
 
 17
-00:00:57.618 --> 00:00:58.849
-De sponsor beslist.
+00:00:53.606 --> 00:00:56.671
+Na de stop draait lijn 3 in hal B, even snel als nu.
 
 18
-00:00:59.838 --> 00:01:03.205
-Bij de intake gebruiken we vaak een projectopdracht en een SIPOC.
+00:00:57.325 --> 00:00:58.544
+De sponsor beslist.
 
 19
-00:01:04.200 --> 00:01:08.112
-Sla je de intake over, dan los je misschien het verkeerde probleem op.
+00:00:59.543 --> 00:01:02.608
+Bij de intake gebruiken we vaak een projectopdracht en een SIPOC.
 
 20
-00:01:09.356 --> 00:01:10.714
-Het derde station is Plannen.
+00:01:03.602 --> 00:01:07.004
+Sla je de intake over, dan los je misschien het verkeerde probleem op.
 
 21
-00:01:11.391 --> 00:01:13.701
-Van het doel maak je een plan waar mensen in geloven.
+00:01:08.237 --> 00:01:09.762
+Het derde station is Meten.
 
 22
-00:01:14.629 --> 00:01:18.202
-Het werk, de volgorde, de duur en de risico’s.
+00:01:10.436 --> 00:01:13.895
+Eerst zie je hoe het proces nu echt loopt, in een beeld en in getallen.
 
 23
-00:01:18.934 --> 00:01:20.652
-De intro van Plannen laat ze zien.
+00:01:14.850 --> 00:01:16.650
+Neem een aanvraag bij een netbeheerder.
 
 24
-00:01:21.699 --> 00:01:24.706
-Bij het plannen gebruiken we vaak een WBS en het kritieke pad.
+00:01:17.283 --> 00:01:21.927
+De doorlooptijd (lead time) is 9 dagen, en 3,6 dagen daarvan wacht hij op ontwerp.
 
 25
-00:01:25.724 --> 00:01:27.755
-Zonder plan merk je pas in de laatste week van
+00:01:22.858 --> 00:01:25.168
+Bij het meten gebruiken we vaak een swimlane-kaart (swimlane map)
 
 26
-00:01:27.779 --> 00:01:29.810
-de stop dat de nieuwe stroom niet klaar is.
+00:01:25.226 --> 00:01:26.016
+en een nulmeting (baseline).
 
 27
-00:01:31.111 --> 00:01:33.839
-Het vierde station is Werkvormen en overleggen.
+00:01:27.009 --> 00:01:29.064
+Zonder meten heeft verbeteren geen startlijn.
 
 28
-00:01:34.530 --> 00:01:35.470
-Het plan ligt er.
+00:01:30.352 --> 00:01:32.349
+Het vierde station is Analyseren.
 
 29
-00:01:36.152 --> 00:01:37.638
-Nu moet de groep samenwerken.
+00:01:33.032 --> 00:01:35.447
+Nu zoek je niet meer waar het verlies zit, maar waarom.
 
 30
-00:01:38.628 --> 00:01:41.089
-Elke overlegvorm (meeting format) heeft een doel en deelnemers,
+00:01:36.435 --> 00:01:39.245
+De 3,6 dagen wachten blijken twee oorzaken te hebben.
 
 31
-00:01:41.368 --> 00:01:42.854
-een duur en een opbrengst.
+00:01:39.938 --> 00:01:43.920
+De maandagregel kost 2,5 dagen en de wachtrij 1,1 dagen.
 
 32
-00:01:43.834 --> 00:01:47.189
-Bij werkvormen gebruiken we vaak een voorleesstuk en een brown paper.
+00:01:44.911 --> 00:01:47.860
+Bij het analyseren gebruiken we vaak een visgraatdiagram (fishbone)
 
 33
-00:01:48.180 --> 00:01:51.826
-Zonder werkvorm blijft een overleg praten, zonder uitkomst.
+00:01:47.918 --> 00:01:49.068
+en een paretodiagram (pareto chart).
 
 34
-00:01:53.101 --> 00:01:54.947
-Het vijfde station is Uitvoeren.
+00:01:50.059 --> 00:01:53.705
+Sla je dit over, dan repareer je misschien iets wat nooit het probleem was.
 
 35
-00:01:55.639 --> 00:01:57.497
-Nu moet het project in beweging blijven.
+00:01:54.974 --> 00:01:56.472
+Het vijfde station is Plannen.
 
 36
-00:01:58.461 --> 00:01:59.796
-Houd de status eerlijk.
+00:01:57.112 --> 00:01:59.330
+Van het doel maak je een plan waar mensen in geloven.
 
 37
-00:02:00.530 --> 00:02:03.746
-De schakelkast komt later dan gepland, dus nu op oranje.
+00:02:00.279 --> 00:02:03.483
+Het werk, de volgorde, de duur en de risico’s.
 
 38
-00:02:04.780 --> 00:02:07.067
-Iemand vraagt of lijn 4 meteen mee kan.
+00:02:04.154 --> 00:02:05.872
+De intro van Plannen laat ze zien.
 
 39
-00:02:07.752 --> 00:02:10.654
-Dat wordt een wijzigingsverzoek (change request), en de sponsor kiest.
+00:02:06.889 --> 00:02:09.826
+Bij het plannen gebruiken we vaak een WBS en het kritieke pad.
 
 40
-00:02:11.660 --> 00:02:15.840
-Bij het uitvoeren gebruiken we vaak een A3-statusrapport en een besluitenlijst.
+00:02:10.853 --> 00:02:12.710
+Zonder plan merk je pas in de laatste week van
 
 41
-00:02:16.857 --> 00:02:21.501
-Zonder sturing krijg je een watermeloenproject, groen van buiten en rood van binnen.
+00:02:12.757 --> 00:02:14.673
+de stop dat de nieuwe stroom niet klaar is.
 
 42
-00:02:22.788 --> 00:02:24.402
-Het zesde station is Landen.
+00:02:15.948 --> 00:02:17.759
+Het zesde station is Uitvoeren.
 
 43
-00:02:25.096 --> 00:02:28.382
-Lijn 3 staat, en nu moet de nieuwe manier van werken blijven.
+00:02:18.442 --> 00:02:20.218
+Nu moet het project in beweging blijven.
 
 44
-00:02:29.363 --> 00:02:33.032
-De operators krijgen een werkinstructie met foto’s van de echte lijn,
+00:02:21.195 --> 00:02:22.437
+Houd de status eerlijk.
 
 45
-00:02:33.345 --> 00:02:34.407
-en training op de vloer.
+00:02:23.112 --> 00:02:26.281
+De schakelkast komt later dan gepland, dus nu op oranje.
 
 46
-00:02:35.334 --> 00:02:36.425
-Dan neemt de lijn het over.
+00:02:27.299 --> 00:02:29.319
+Iemand vraagt of lijn 4 meteen mee kan.
 
 47
-00:02:37.082 --> 00:02:37.872
-Dat is adoptie (adoption).
+00:02:30.023 --> 00:02:32.810
+Dat wordt een wijzigingsverzoek (change request), en de sponsor kiest.
 
 48
-00:02:38.567 --> 00:02:41.447
-Mensen werken op de nieuwe manier, ook als niemand kijkt.
+00:02:33.795 --> 00:02:37.905
+Bij het uitvoeren gebruiken we vaak een A3-statusrapport en een besluitenlijst.
 
 49
-00:02:42.502 --> 00:02:46.589
-Bij het landen gebruiken we vaak een vaardigheidsmatrix en een overdrachtschecklist.
+00:02:38.878 --> 00:02:43.371
+Zonder sturing krijg je een watermeloenproject, groen van buiten en rood van binnen.
 
 50
-00:02:47.608 --> 00:02:51.068
-Sla je dit over, dan zakt het resultaat na een paar maanden weg.
+00:02:44.609 --> 00:02:46.385
+Het zevende station is Landen.
 
 51
-00:02:52.352 --> 00:02:54.349
-Het laatste station is Afsluiten.
+00:02:47.084 --> 00:02:50.114
+Lijn 3 staat, en nu moet de nieuwe manier van werken blijven.
 
 52
-00:02:55.004 --> 00:02:56.995
-Het werk is klaar, het project nog niet.
+00:02:51.095 --> 00:02:54.892
+De operators krijgen een werkinstructie met foto’s van de echte lijn,
 
 53
-00:02:58.074 --> 00:03:00.907
-Je meet de lijn op dezelfde manier als in de nulmeting (baseline),
+00:02:55.216 --> 00:02:56.307
+en training op de vloer.
 
 54
-00:03:01.128 --> 00:03:02.045
-van voor de verhuizing.
+00:02:57.217 --> 00:02:58.250
+Dan neemt de lijn het over.
 
 55
-00:03:02.804 --> 00:03:04.058
-Dan tekent de sponsor.
+00:02:58.905 --> 00:02:59.706
+Dat is adoptie (adoption).
 
 56
-00:03:05.079 --> 00:03:06.182
-Daarna een terugblik.
+00:03:00.426 --> 00:03:03.248
+Mensen werken op de nieuwe manier, ook als niemand kijkt.
 
 57
-00:03:06.873 --> 00:03:09.613
-Wat herhalen we, en wat doen we de volgende keer anders?
+00:03:04.247 --> 00:03:08.252
+Bij het landen gebruiken we vaak een vaardigheidsmatrix en een overdrachtschecklist.
 
 58
-00:03:10.618 --> 00:03:14.020
-Bij het afsluiten gebruiken we vaak een run chart en een eindrapport.
+00:03:09.241 --> 00:03:12.527
+Sla je dit over, dan zakt het resultaat na een paar maanden weg.
 
 59
-00:03:15.045 --> 00:03:17.181
-Zonder afsluiten weet niemand of het werkte,
+00:03:13.882 --> 00:03:16.088
+Het laatste station van de weg is Afsluiten.
 
 60
-00:03:17.448 --> 00:03:19.700
-en maakt het volgende project dezelfde fouten.
+00:03:16.747 --> 00:03:18.886
+Het werk is klaar, het project nog niet.
 
 61
-00:03:21.065 --> 00:03:22.505
-Dit is de kaart van Projecten.
+00:03:19.875 --> 00:03:23.811
+Je meet de lijn op dezelfde manier als in de nulmeting, van voor de verhuizing.
 
 62
-00:03:23.183 --> 00:03:25.308
-De zeven stations liggen op één weg.
+00:03:24.476 --> 00:03:25.649
+Dan tekent de sponsor.
 
 63
-00:03:26.302 --> 00:03:29.251
-Eerst Aanpak en de intake, de route en de vraag.
+00:03:26.640 --> 00:03:27.615
+Daarna een terugblik.
 
 64
-00:03:30.275 --> 00:03:33.398
-Dan Plannen en Werkvormen, het plan en de samenwerking.
+00:03:28.326 --> 00:03:30.845
+Wat herhalen we, en wat doen we de volgende keer anders?
 
 65
-00:03:34.455 --> 00:03:37.252
-Dan Uitvoeren en Landen, het werk en de verandering.
+00:03:31.804 --> 00:03:35.113
+Bij het afsluiten gebruiken we vaak een run chart en een eindrapport.
 
 66
-00:03:38.216 --> 00:03:40.805
-Tot slot Afsluiten, aantonen en leren.
+00:03:36.109 --> 00:03:38.129
+Zonder afsluiten weet niemand of het werkte,
 
 67
-00:03:41.812 --> 00:03:44.180
-Elk station is een module met vier onderwerpen.
+00:03:38.466 --> 00:03:40.591
+en maakt het volgende project dezelfde fouten.
 
 68
-00:03:44.873 --> 00:03:46.591
+00:03:41.887 --> 00:03:44.639
+Naast de weg ligt de gereedschapskist voor alle fasen.
+
+69
+00:03:45.283 --> 00:03:46.963
+Dat is Werkvormen en overleggen.
+
+70
+00:03:47.660 --> 00:03:49.738
+In elke fase moet een groep samen aan de slag.
+
+71
+00:03:50.777 --> 00:03:53.261
+Elke overlegvorm (meeting format) heeft een doel en deelnemers,
+
+72
+00:03:53.505 --> 00:03:54.805
+een duur en een opbrengst.
+
+73
+00:03:55.813 --> 00:03:59.006
+Bij werkvormen gebruiken we vaak een voorleesstuk en een brown paper.
+
+74
+00:03:59.968 --> 00:04:03.394
+Zonder werkvorm blijft een overleg praten, zonder uitkomst.
+
+75
+00:04:04.657 --> 00:04:06.027
+Dit is de kaart van Projecten.
+
+76
+00:04:06.716 --> 00:04:09.898
+De weg loopt in fasen, met de gereedschapskist eronder.
+
+77
+00:04:10.842 --> 00:04:13.593
+Eerst Aanpak en de intake, de route en de vraag.
+
+78
+00:04:14.599 --> 00:04:17.478
+Dan Meten en Analyseren, hoe het loopt en waarom.
+
+79
+00:04:18.476 --> 00:04:22.098
+Dan Plannen en Uitvoeren, de verbetering bouwen en invoeren.
+
+80
+00:04:23.085 --> 00:04:26.150
+Dan Landen en Afsluiten, de verandering en het bewijs.
+
+81
+00:04:27.128 --> 00:04:31.180
+De gereedschapskist is Werkvormen en overleggen, voor alle fasen.
+
+82
+00:04:32.154 --> 00:04:34.638
+Elk station is een module met vier onderwerpen.
+
+83
+00:04:35.316 --> 00:04:37.081
 Begin bij Aanpak en gereedschap.

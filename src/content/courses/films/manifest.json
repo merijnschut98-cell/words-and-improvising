@@ -3715,28 +3715,28 @@
     "pm.approach.intro": {
       "poster": "src/content/courses/films/pm.approach.intro.jpg",
       "nl": {
-        "dur": 162.4,
-        "bytes": 3414653,
+        "dur": 166.7,
+        "bytes": 3501546,
         "scenes": [
           0,
-          21.64,
-          51.99,
-          80.03,
-          100.59,
-          123.82
+          20.85,
+          57.99,
+          85.57,
+          105.53,
+          128.24
         ],
         "vtt": "src/content/courses/films/pm.approach.intro.nl.vtt"
       },
       "en": {
-        "dur": 172.8,
-        "bytes": 3593292,
+        "dur": 171.4,
+        "bytes": 3536491,
         "scenes": [
           0,
-          25.1,
-          57.41,
-          85.78,
-          108.04,
-          132.88
+          23.55,
+          62.24,
+          88.69,
+          110.07,
+          133.74
         ],
         "vtt": "src/content/courses/films/pm.approach.intro.en.vtt"
       }

@@ -81,15 +81,25 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // field's modules move), and the Basis lessons' words the narration leans on.
 const assert = (ok, what) => { if (!ok) throw new Error(`model: ${what}`); };
 const FIELD = FIELDS.find((f) => f.id === 'pm.field.lifecycle');
-const ROAD = ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close'];
-assert(JSON.stringify(FIELD.modules) === JSON.stringify(ROAD), 'the lifecycle field is the road approach, intake, plan, formats, run, land, close');
+const ROAD = ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats'];
+assert(JSON.stringify(FIELD.modules) === JSON.stringify(ROAD), 'the lifecycle field is the road approach, intake, measure, analyse, plan, run, land, close and, last, the formats toolbox');
 const lessons = await allLessons();
 // the panel's heading draws a station's module title (the kit does not measure it): at most two lines of the panel's width
 for (const m of ROAD) for (const lang of ['nl', 'en']) assert(wrapUnits(MODULES.find((x) => x.id === m).title[lang], PANEL_UNITS, CHAR_W).length <= 2, `the heading of ${m} (${lang}) wraps to more than two lines`);
 const has = (id, list, lang = 'nl') => { const l = lessons[lang].get(id); const text = [l.title, ...l.teach, ...(l.terms || []).map((t) => `${t.term} ${t.def}`)].join('\n'); for (const s of list) assert(text.includes(s), `${id} (${lang}) no longer says "${s}"`); };
+// s4: measure. The running example of the DMAIC lessons: a connection request of 9 days, 3.6 of them waiting for design
+has('pm.measure.map', ['Swimlane-kaart', 'doorlooptijd van 9 werkdagen']);
+has('pm.measure.map', ['Swimlane map', 'lead time of 9 working days'], 'en');
+has('pm.measure.baseline', ['Nulmeting', 'Zonder nulmeting heeft de verbetering geen startlijn']);
+has('pm.measure.baseline', ['Baseline', 'no starting line'], 'en');
+// s5: analyse. The 3.6 days of waiting are two causes: 2.5 days (design picks up only on Monday) and 1.1 days of queue
+has('pm.analyse.funnel', ['Aangetoonde oorzaken', 'Visgraatdiagram', 'Zonder die lijst begint Improve met een vermoeden']);
+has('pm.analyse.pareto', ['Paretodiagram', 'Het zegt waar, niet waarom']);
+has('pm.analyse.waiting', ['2,5 dagen']);
+has('pm.analyse.waiting', ['2.5 days'], 'en');
 // s2: approach and tools. The mandate from the sponsor and the predictive family (plan first, then run), the task board
 // and the ERP (the tools of pm.approach.intro's tool and systems topics)
-has('pm.approach.route', ['Een project begint met een mandaat', 'de opdracht en de bevoegdheid om te mogen starten']);
+has('pm.approach.route', ['Een project begint met een mandaat', 'de opdracht en de bevoegdheid om te starten']);
 has('pm.approach.route', ['A project begins with a mandate', 'the assignment and the authority to start'], 'en');
 has('pm.approach.families', ['Voorspellend (predictive): eerst plannen, dan uitvoeren']);
 has('pm.approach.families', ['Predictive: plan first, then execute'], 'en');
@@ -208,9 +218,9 @@ const world = [
 
 // ---------------------------------------------------------------- the panel (stage space)
 // Every part a sentence can light is a static cue group (data-cue), filled by the stage script each frame
-// (data-k). The road holds the seven stations, one cue group each (st-<slug>): in s1 a row with its number and
+// (data-k). The road holds the stations, one cue group each (st-<slug>): in s1 a row with its number and
 // title, in s2 to s6 a numbered square of the strip under the heading. The shared Projects map (mapScene,
-// the seven stations lit) sits under the panel; its places are cue groups of their own (map-<slug>).
+// the road's stations lit) sits under the panel; its places are cue groups of their own (map-<slug>).
 const STATION_CUE = Object.fromEntries(ROAD.map((id) => [id, `st-${id.split('.')[1]}`]));
 const stations = ROAD.map((id, i) => cueG(STATION_CUE[id], g(`rd${i}`, ''))).join('');
 const hud = g('hud', `<rect data-k="pbg" class="pm-panel" x="322" y="6" width="308" height="382" rx="10"/>` + g('pHead', '')
@@ -218,6 +228,8 @@ const hud = g('hud', `<rect data-k="pbg" class="pm-panel" x="322" y="6" width="3
   + cueG('goal', g('goalB', '')) + cueG('ask', g('askB', ''))
   + cueG('method', g('methodB', '')) + cueG('tboard', g('tboardB', '')) + cueG('erp', g('erpB', ''))
   + cueG('fmt', g('fmtB', '')) + cueG('tpre', g('tpreB', '')) + cueG('tpaper', g('tpaperB', ''))
+  + cueG('lead', g('leadB', '')) + cueG('tswim', g('tswimB', '')) + cueG('tbase', g('tbaseB', ''))
+  + cueG('split', g('splitB', '')) + cueG('tfish', g('tfishB', '')) + cueG('tpareto', g('tparetoB', ''))
   + cueG('plan4', g('plan4B', '')) + cueG('more', g('moreB', ''))
   + cueG('status', g('statusB', '')) + cueG('change', g('changeB', ''))
   + cueG('instr', g('instrB', '')) + cueG('handover', g('handB', ''))
@@ -283,17 +295,19 @@ const CAM = [
   { from: cam(145, 85, 70, 1), to: cam(150, 85, 70, 1.04) }, // s1 the whole hall, line 3's floor and the calendar
   { from: cam(110, 100, 70, 1.12), to: cam(150, 70, 100, 1.1) }, // s2 the sponsor, then the whiteboard and the desk
   { from: cam(110, 100, 70, 1.12), to: cam(118, 100, 70, 1.18) }, // s3 the sponsor and the empty floor
-  { from: cam(70, 60, 60, 1.2), to: cam(110, 65, 60, 1.15) }, // s4 the cabinet, the installer and the calendar
-  { from: cam(140, 85, 100, 1.02), to: cam(160, 70, 100, 1.1) }, // s5 the group, then the brown paper and the desk
-  { from: cam(170, 80, 90, 1.1), to: cam(140, 90, 80, 1.08) }, // s6 the switchboard, the buyer and line 4
-  { from: cam(200, 85, 60, 1.2), to: cam(195, 90, 60, 1.24) }, // s7 line 3, the operators and the team lead
-  { from: cam(150, 90, 60, 1.1), to: cam(145, 85, 70, 1) }, // s8 the whole hall, finished
-  { from: cam(145, 85, 70, 1), to: cam(145, 85, 70, 1) }, // s9 (the map)
+  { from: cam(100, 80, 60, 1.15), to: cam(115, 85, 60, 1.2) }, // s4 measure: the team lead and the crew at line 4
+  { from: cam(130, 80, 70, 1.1), to: cam(120, 90, 70, 1.15) }, // s5 analyse: the team lead and the sponsor
+  { from: cam(70, 60, 60, 1.2), to: cam(110, 65, 60, 1.15) }, // s6 the cabinet, the installer and the calendar
+  { from: cam(170, 80, 90, 1.1), to: cam(140, 90, 80, 1.08) }, // s7 the switchboard, the buyer and line 4
+  { from: cam(200, 85, 60, 1.2), to: cam(195, 90, 60, 1.24) }, // s8 line 3, the operators and the team lead
+  { from: cam(150, 90, 60, 1.1), to: cam(145, 85, 70, 1) }, // s9 the whole hall, finished
+  { from: cam(140, 85, 100, 1.02), to: cam(160, 70, 100, 1.1) }, // s10 the group, then the brown paper and the desk
+  { from: cam(145, 85, 70, 1), to: cam(145, 85, 70, 1) }, // s11 (the map)
 ];
 
 // ---------------------------------------------------------------- the film
 const MAPS = ROAD.map(mapCue);
-const DURS = Array(9).fill(30);
+const DURS = Array(11).fill(30);
 const spec = {
   id: 'pm.field.lifecycle',
   title: { nl: 'Een project van begin tot eind', en: 'A project from start to finish' },
@@ -305,7 +319,7 @@ const spec = {
       id: 's1', level: 1, dur: DURS[0], still: 0.9, title: { nl: 'De weg van een project', en: 'The road of a project' },
       beats: [
         { nl: 'Een fabriek bouwt een nieuwe hal. Lijn 3 moet erheen, in de zomerstop van {n:3} weken.', en: 'A plant is building a new hall. Line 3 must move there, in the {n:3}-week summer shutdown.', focus: ['goal', 'floor', 'calendar'] },
-        { nl: 'Elk project loopt dezelfde weg, langs zeven stations.', en: 'Every project walks the same road, past seven stations.', focus: 'road' },
+        { nl: 'Elk project loopt dezelfde weg, langs acht stations, met een gereedschapskist ernaast.', en: 'Every project walks the same road, past eight stations, with a toolbox beside it.', focus: 'road' },
         { nl: 'Per station: wat er gebeurt, en wat er misgaat als je het overslaat.', en: 'At each station: what happens, and what goes wrong if you skip it.', focus: 'road' },
       ],
     },
@@ -328,27 +342,36 @@ const spec = {
       ],
     },
     {
-      id: 's4', level: 1, dur: DURS[3], still: 0.9, title: { nl: 'Plannen', en: 'Plan' },
+      id: 's4', level: 1, dur: DURS[3], still: 0.9, title: { nl: 'Meten', en: 'Measure' },
       beats: [
-        { nl: 'Het derde station is Plannen: van het doel naar een plan waar mensen in geloven.', en: 'The third station is Plan: from the goal to a plan people believe in.', focus: ['st-plan', 'plan4', 'calendar'] },
+        { nl: 'Het derde station is Meten: hoe het proces nu echt loopt, in een beeld en in getallen.', en: 'The third station is Measure: how the process really runs now, in a picture and in numbers.', focus: ['st-measure', 'teamlead'] },
+        { nl: 'Een aanvraag bij een netbeheerder: {t:Doorlooptijd|doorlooptijd} {n:9} dagen, waarvan {n:3.6} dagen wachten.', en: 'A request at a grid operator: {t:Lead time|lead time} {n:9} days, of which {n:3.6} days waiting.', cue: { Doorlooptijd: 'lead' }, focus: ['lead', 'teamlead'] },
+        { nl: 'We gebruiken vaak een {t:Swimlane-kaart|swimlane-kaart} en een {t:Nulmeting|nulmeting}.', en: 'We often use a {t:Swimlane map|swimlane map} and a {t:Baseline|baseline}.', cue: { 'Swimlane-kaart': 'tswim', Nulmeting: 'tbase' }, focus: ['tswim', 'tbase', 'crew'] },
+        { nl: 'Zonder meten heeft verbeteren geen startlijn.', en: 'Without measuring, improving has no starting line.', focus: 'without' },
+      ],
+    },
+    {
+      id: 's5', level: 1, dur: DURS[4], still: 0.9, title: { nl: 'Analyseren', en: 'Analyse' },
+      beats: [
+        { nl: 'Het vierde station is Analyseren: van waar het verlies zit naar waarom.', en: 'The fourth station is Analyse: from where the loss is to why.', focus: ['st-analyse', 'teamlead'] },
+        { nl: 'De {n:3.6} dagen wachten zijn twee oorzaken: {n:2.5} dagen maandagregel en {n:1.1} dagen wachtrij.', en: 'The {n:3.6} days of waiting are two causes: {n:2.5} days of Monday rule and {n:1.1} days of queue.', cue: {}, focus: ['split', 'sponsor'] },
+        { nl: 'We gebruiken vaak een {t:Visgraatdiagram|visgraatdiagram} en een {t:Paretodiagram|paretodiagram}.', en: 'We often use a {t:Fishbone|fishbone} diagram and a {t:Pareto chart|Pareto chart}.', cue: { Visgraatdiagram: 'tfish', Paretodiagram: 'tpareto' }, focus: ['tfish', 'tpareto'] },
+        { nl: 'Zonder analyse repareer je misschien iets wat nooit het probleem was.', en: 'Without analysis you may repair something that was never the problem.', focus: 'without' },
+      ],
+    },
+    {
+      id: 's6', level: 1, dur: DURS[5], still: 0.9, title: { nl: 'Plannen', en: 'Plan' },
+      beats: [
+        { nl: 'Het vijfde station is Plannen: van het doel naar een plan waar mensen in geloven.', en: 'The fifth station is Plan: from the goal to a plan people believe in.', focus: ['st-plan', 'plan4', 'calendar'] },
         { nl: 'Het werk, de volgorde, de duur en de risico’s. De intro van Plannen laat ze zien.', en: 'The work, the order, the duration and the risks. The intro of Plan shows them.', focus: ['plan4', 'more'] },
         { nl: 'We gebruiken vaak een {t:WBS|WBS} en het {t:Kritiek pad|kritieke pad}.', en: 'We often use a {t:WBS|WBS} and the {t:Critical path|critical path}.', cue: { WBS: 'plan4', 'Kritiek pad': 'plan4' }, focus: ['plan4'] },
         { nl: 'Zonder plan blijkt pas in de laatste week dat de stroom niet klaar is.', en: 'Without a plan you only find out in the last week that the power is not ready.', focus: ['without', 'power', 'installer'] },
       ],
     },
     {
-      id: 's5', level: 1, dur: DURS[4], still: 0.9, title: { nl: 'Werkvormen en overleggen', en: 'Formats and meetings' },
+      id: 's7', level: 1, dur: DURS[6], still: 0.9, title: { nl: 'Uitvoeren', en: 'Run' },
       beats: [
-        { nl: 'Het vierde station is Werkvormen en overleggen: samen aan de slag met het plan.', en: 'The fourth station is Formats and meetings: getting to work together on the plan.', focus: 'st-formats' },
-        { nl: 'Elke {t:Overlegvorm|overlegvorm} heeft een doel, deelnemers, een duur en een opbrengst.', en: 'Each {t:Meeting format|meeting format} has a purpose, participants, a duration and an output.', cue: { Overlegvorm: 'fmt' }, focus: ['fmt', 'sponsor', 'teamlead', 'crew'] },
-        { nl: 'We gebruiken vaak een {t:Voorleesstuk|voorleesstuk} en een {t:Brown paper|brown paper}.', en: 'We often use a {t:Pre-read|pre-read} and a {t:Brown paper|brown paper}.', cue: { Voorleesstuk: 'tpre', 'Brown paper': 'tpaper' }, focus: ['tpre', 'tpaper', 'preread', 'paper'] },
-        { nl: 'Zonder werkvorm blijft een overleg praten, zonder uitkomst.', en: 'Without a format a meeting just talks, with no output.', focus: 'without' },
-      ],
-    },
-    {
-      id: 's6', level: 1, dur: DURS[5], still: 0.9, title: { nl: 'Uitvoeren', en: 'Run' },
-      beats: [
-        { nl: 'Het vijfde station is Uitvoeren: het project in beweging houden.', en: 'The fifth station is Run: keeping the project moving.', focus: 'st-run' },
+        { nl: 'Het zesde station is Uitvoeren: het project in beweging houden.', en: 'The sixth station is Run: keeping the project moving.', focus: 'st-run' },
         { nl: 'Een eerlijke {t:RAG-status|status}: de schakelkast komt later, dus nu al oranje.', en: 'An honest {t:RAG status|status}: the switchboard comes later, so amber now.', cue: { 'RAG-status': 'status' }, focus: ['status', 'switch', 'buyer'] },
         { nl: 'Lijn 4 ook meteen? Een {t:Wijzigingsverzoek|wijzigingsverzoek}, en de sponsor kiest.', en: 'Line 4 as well? A {t:Change request|change request}, and the sponsor chooses.', cue: { Wijzigingsverzoek: 'change' }, focus: ['change', 'line4', 'sponsor'] },
         { nl: 'We gebruiken vaak een {t:A3-statusrapport|A3-statusrapport} en een {t:Besluitenlijst|besluitenlijst}.', en: 'We often use an {t:A3 status report|A3 status report} and a {t:Decision log|decision log}.', cue: { 'A3-statusrapport': 'status', Besluitenlijst: 'change' }, focus: ['status', 'change'] },
@@ -356,9 +379,9 @@ const spec = {
       ],
     },
     {
-      id: 's7', level: 1, dur: DURS[6], still: 0.9, title: { nl: 'Landen', en: 'Land' },
+      id: 's8', level: 1, dur: DURS[7], still: 0.9, title: { nl: 'Landen', en: 'Land' },
       beats: [
-        { nl: 'Het zesde station is Landen: de verandering laten beklijven.', en: 'The sixth station is Land: making the change stick.', focus: ['st-land', 'line3'] },
+        { nl: 'Het zevende station is Landen: de verandering laten beklijven.', en: 'The seventh station is Land: making the change stick.', focus: ['st-land', 'line3'] },
         { nl: 'Een {t:Werkinstructie|werkinstructie} met foto’s, en training op de vloer.', en: 'A {t:Work instruction|work instruction} with photos, and training on the floor.', cue: { Werkinstructie: 'instr' }, focus: ['instr', 'crew'] },
         { nl: 'Dan neemt de lijn het over. {t:Adoptie|Adoptie}: werken op de nieuwe manier, ook als niemand kijkt.', en: 'Then the line takes over. {t:Adoption|Adoption}: working the new way, even when nobody is watching.', cue: { Adoptie: 'crew' }, focus: ['handover', 'teamlead', 'crew'] },
         { nl: 'We gebruiken vaak een {t:Vaardigheidsmatrix|vaardigheidsmatrix} en een {t:Overdrachtschecklist|overdrachtschecklist}.', en: 'We often use a {t:Skills matrix|skills matrix} and a {t:Handover checklist|handover checklist}.', cue: { Vaardigheidsmatrix: 'crew', Overdrachtschecklist: 'handover' }, focus: ['crew', 'handover'] },
@@ -366,9 +389,9 @@ const spec = {
       ],
     },
     {
-      id: 's8', level: 1, dur: DURS[7], still: 0.9, title: { nl: 'Afsluiten', en: 'Close' },
+      id: 's9', level: 1, dur: DURS[8], still: 0.9, title: { nl: 'Afsluiten', en: 'Close' },
       beats: [
-        { nl: 'Het laatste station is Afsluiten: het werk is klaar, het project nog niet.', en: 'The last station is Close: the work is done, the project is not.', focus: 'st-close' },
+        { nl: 'Het laatste station van de weg is Afsluiten: het werk is klaar, het project nog niet.', en: 'The last station of the road is Close: the work is done, the project is not.', focus: 'st-close' },
         { nl: 'Meten zoals in de {t:Nulmeting|nulmeting}, van voor de verhuizing. Dan tekent de sponsor.', en: 'Measure as in the {t:Baseline|baseline}, from before the move. Then the sponsor signs.', cue: { Nulmeting: 'proof' }, focus: ['proof', 'sign', 'sponsor'] },
         { nl: 'Een {t:Terugblik|terugblik}: wat herhalen we, en wat doen we de volgende keer anders?', en: 'A {t:Retrospective|retrospective}: what do we repeat, and what do we change next time?', cue: { Terugblik: 'retro' }, focus: ['retro', 'crew'] },
         { nl: 'We gebruiken vaak een {t:Run chart|run chart} en een {t:Eindrapport|eindrapport}.', en: 'We often use a {t:Run chart|run chart} and a {t:Closing report|closing report}.', cue: { 'Run chart': 'proof', Eindrapport: 'sign' }, focus: ['proof', 'sign'] },
@@ -376,13 +399,23 @@ const spec = {
       ],
     },
     {
-      id: 's9', level: 1, dur: DURS[8], still: 0.9, title: { nl: 'De kaart', en: 'The map' },
+      id: 's10', level: 1, dur: DURS[9], still: 0.9, title: { nl: 'Werkvormen en overleggen', en: 'Formats and meetings' },
       beats: [
-        { nl: 'De kaart van Projecten: de zeven stations liggen op één weg.', en: 'The map of Projects: the seven stations lie on one road.', focus: MAPS },
+        { nl: 'Naast de weg ligt de gereedschapskist voor alle fasen: Werkvormen en overleggen.', en: 'Beside the road lies the toolbox for all phases: Formats and meetings.', focus: 'st-formats' },
+        { nl: 'Elke {t:Overlegvorm|overlegvorm} heeft een doel, deelnemers, een duur en een opbrengst.', en: 'Each {t:Meeting format|meeting format} has a purpose, participants, a duration and an output.', cue: { Overlegvorm: 'fmt' }, focus: ['fmt', 'sponsor', 'teamlead', 'crew'] },
+        { nl: 'We gebruiken vaak een {t:Voorleesstuk|voorleesstuk} en een {t:Brown paper|brown paper}.', en: 'We often use a {t:Pre-read|pre-read} and a {t:Brown paper|brown paper}.', cue: { Voorleesstuk: 'tpre', 'Brown paper': 'tpaper' }, focus: ['tpre', 'tpaper', 'preread', 'paper'] },
+        { nl: 'Zonder werkvorm blijft een overleg praten, zonder uitkomst.', en: 'Without a format a meeting just talks, with no output.', focus: 'without' },
+      ],
+    },
+    {
+      id: 's11', level: 1, dur: DURS[10], still: 0.9, title: { nl: 'De kaart', en: 'The map' },
+      beats: [
+        { nl: 'De kaart van Projecten: de weg in fasen, met de gereedschapskist eronder.', en: 'The map of Projects: the road in phases, with the toolbox below.', focus: MAPS },
         { nl: 'Eerst Aanpak en Intake: de route en de vraag.', en: 'First Approach and Intake: the route and the question.', focus: MAPS.slice(0, 2) },
-        { nl: 'Dan Plannen en Werkvormen: het plan en de samenwerking.', en: 'Then Plan and Formats: the plan and the teamwork.', focus: MAPS.slice(2, 4) },
-        { nl: 'Dan Uitvoeren en Landen: het werk en de verandering.', en: 'Then Run and Land: the work and the change.', focus: MAPS.slice(4, 6) },
-        { nl: 'Tot slot Afsluiten: aantonen en leren.', en: 'Finally Close: proving and learning.', focus: MAPS.slice(6) },
+        { nl: 'Dan Meten en Analyseren: hoe het loopt, en waarom.', en: 'Then Measure and Analyse: how it runs, and why.', focus: MAPS.slice(2, 4) },
+        { nl: 'Dan Plannen en Uitvoeren: de verbetering bouwen en invoeren.', en: 'Then Plan and Run: building the improvement and bringing it in.', focus: MAPS.slice(4, 6) },
+        { nl: 'Dan Landen en Afsluiten: de verandering en het bewijs.', en: 'Then Land and Close: the change and the proof.', focus: MAPS.slice(6, 8) },
+        { nl: 'De gereedschapskist: Werkvormen en overleggen, voor alle fasen.', en: 'The toolbox: Formats and meetings, for all phases.', focus: MAPS[8] },
         { nl: 'Elk station is een module met vier onderwerpen. Begin bij Aanpak en gereedschap.', en: 'Each station is a module with four topics. Start with Approach and tools.', focus: MAPS[0] },
       ],
     },
@@ -404,8 +437,8 @@ const SAY = [
   [ // s1 the road
     { nl: 'Een fabriek bouwt een nieuwe hal. Verpakkingslijn 3 moet erheen, in de zomerstop van {n:3} weken.',
       en: 'A plant is building a new hall. Packing line 3 has to move there, during the summer shutdown of {n:3} weeks.' },
-    { nl: 'Elk project loopt dezelfde weg, langs zeven stations.',
-      en: 'Every project walks the same road, past seven stations.' },
+    { nl: 'Elk project loopt dezelfde weg, langs acht stations, met een gereedschapskist ernaast.',
+      en: 'Every project walks the same road, past eight stations, with a toolbox beside it.' },
     { nl: 'Bij elk station zie je wat er gebeurt, en wat er misgaat als je het overslaat.',
       en: 'At each station you see what happens, and what goes wrong if you skip it.' },
   ],
@@ -429,9 +462,29 @@ const SAY = [
     { nl: 'Sla je de intake over, dan los je misschien het verkeerde probleem op.',
       en: 'Skip the intake, and you may solve the wrong problem.' },
   ],
-  [ // s4 plan
-    { nl: 'Het derde station is Plannen. Van het doel maak je een plan waar mensen in geloven.',
-      en: 'The third station is Plan. You turn the goal into a plan that people believe in.' },
+  [ // s4 measure
+    { nl: 'Het derde station is Meten. Eerst zie je hoe het proces nu echt loopt, in een beeld en in getallen.',
+      en: 'The third station is Measure. First you see how the process really runs now, in a picture and in numbers.' },
+    { nl: 'Neem een aanvraag bij een netbeheerder. De {t:Doorlooptijd|doorlooptijd} is {n:9} dagen, en {n:3.6} dagen daarvan wacht hij op ontwerp.',
+      en: 'Take a request at a grid operator. The {t:Lead time|lead time} is {n:9} days, and {n:3.6} of those days it waits for design.' },
+    { nl: 'Bij het meten gebruiken we vaak een {t:Swimlane-kaart|swimlane-kaart} en een {t:Nulmeting|nulmeting}.',
+      en: 'When measuring we often use a {t:Swimlane map|swimlane map} and a {t:Baseline|baseline}.' },
+    { nl: 'Zonder meten heeft verbeteren geen startlijn.',
+      en: 'Without measuring, improving has no starting line.' },
+  ],
+  [ // s5 analyse
+    { nl: 'Het vierde station is Analyseren. Nu zoek je niet meer waar het verlies zit, maar waarom.',
+      en: 'The fourth station is Analyse. Now you no longer ask where the loss is, but why.' },
+    { nl: 'De {n:3.6} dagen wachten blijken twee oorzaken te hebben. De maandagregel kost {n:2.5} dagen en de wachtrij {n:1.1} dagen.',
+      en: 'The {n:3.6} days of waiting turn out to have two causes. The Monday rule costs {n:2.5} days and the queue {n:1.1} days.' },
+    { nl: 'Bij het analyseren gebruiken we vaak een {t:Visgraatdiagram|visgraatdiagram} en een {t:Paretodiagram|paretodiagram}.',
+      en: 'When analysing we often use a {t:Fishbone|fishbone} diagram and a {t:Pareto chart|Pareto chart}.' },
+    { nl: 'Sla je dit over, dan repareer je misschien iets wat nooit het probleem was.',
+      en: 'Skip this, and you may repair something that was never the problem.' },
+  ],
+  [ // s6 plan
+    { nl: 'Het vijfde station is Plannen. Van het doel maak je een plan waar mensen in geloven.',
+      en: 'The fifth station is Plan. You turn the goal into a plan that people believe in.' },
     { nl: 'Het werk, de volgorde, de duur en de risico’s. De intro van Plannen laat ze zien.',
       en: 'The work, the order, the duration and the risks. The intro of Plan shows them.' },
     { nl: 'Bij het plannen gebruiken we vaak een WBS en het kritieke pad.',
@@ -439,19 +492,9 @@ const SAY = [
     { nl: 'Zonder plan merk je pas in de laatste week van de stop dat de nieuwe stroom niet klaar is.',
       en: 'Without a plan, you only notice in the last week of the shutdown that the new power supply is not ready.' },
   ],
-  [ // s5 formats and meetings
-    { nl: 'Het vierde station is Werkvormen en overleggen. Het plan ligt er. Nu moet de groep samenwerken.',
-      en: 'The fourth station is Formats and meetings. The plan is ready. Now the group has to work together.' },
-    { nl: 'Elke {t:Overlegvorm|overlegvorm} heeft een doel en deelnemers, een duur en een opbrengst.',
-      en: 'Each {t:Meeting format|meeting format} has a purpose and participants, a duration and an output.' },
-    { nl: 'Bij werkvormen gebruiken we vaak een voorleesstuk en een brown paper.',
-      en: 'With formats we often use a pre-read and a brown paper.' },
-    { nl: 'Zonder werkvorm blijft een overleg praten, zonder uitkomst.',
-      en: 'Without a format a meeting just talks, with no output.' },
-  ],
-  [ // s6 run
-    { nl: 'Het vijfde station is Uitvoeren. Nu moet het project in beweging blijven.',
-      en: 'The fifth station is Run. Now the project has to keep moving.' },
+  [ // s7 run
+    { nl: 'Het zesde station is Uitvoeren. Nu moet het project in beweging blijven.',
+      en: 'The sixth station is Run. Now the project has to keep moving.' },
     { nl: 'Houd de status eerlijk. De schakelkast komt later dan gepland, dus nu op oranje.',
       en: 'Keep the status honest. The switchboard comes later than planned, so amber now.' },
     { nl: 'Iemand vraagt of lijn 4 meteen mee kan. Dat wordt een {t:Wijzigingsverzoek|wijzigingsverzoek}, en de sponsor kiest.',
@@ -461,9 +504,9 @@ const SAY = [
     { nl: 'Zonder sturing krijg je een watermeloenproject, groen van buiten en rood van binnen.',
       en: 'Without steering you get a watermelon project, green outside and red inside.' },
   ],
-  [ // s7 land
-    { nl: 'Het zesde station is Landen. Lijn 3 staat, en nu moet de nieuwe manier van werken blijven.',
-      en: 'The sixth station is Land. Line 3 is in place, and now the new way of working has to stick.' },
+  [ // s8 land
+    { nl: 'Het zevende station is Landen. Lijn 3 staat, en nu moet de nieuwe manier van werken blijven.',
+      en: 'The seventh station is Land. Line 3 is in place, and now the new way of working has to stick.' },
     { nl: 'De operators krijgen een werkinstructie met foto’s van de echte lijn, en training op de vloer.',
       en: 'The operators get a work instruction with photos of the real line, and training on the floor.' },
     { nl: 'Dan neemt de lijn het over. Dat is {t:Adoptie|adoptie}. Mensen werken op de nieuwe manier, ook als niemand kijkt.',
@@ -473,9 +516,9 @@ const SAY = [
     { nl: 'Sla je dit over, dan zakt het resultaat na een paar maanden weg.',
       en: 'Skip this, and the result slips away after a few months.' },
   ],
-  [ // s8 close
-    { nl: 'Het laatste station is Afsluiten. Het werk is klaar, het project nog niet.',
-      en: 'The last station is Close. The work is done, the project is not.' },
+  [ // s9 close
+    { nl: 'Het laatste station van de weg is Afsluiten. Het werk is klaar, het project nog niet.',
+      en: 'The last station of the road is Close. The work is done, the project is not.' },
     { nl: 'Je meet de lijn op dezelfde manier als in de {t:Nulmeting|nulmeting}, van voor de verhuizing. Dan tekent de sponsor.',
       en: 'You measure the line the same way as in the {t:Baseline|baseline}, from before the move. Then the sponsor signs.' },
     { nl: 'Daarna een terugblik. Wat herhalen we, en wat doen we de volgende keer anders?',
@@ -485,17 +528,29 @@ const SAY = [
     { nl: 'Zonder afsluiten weet niemand of het werkte, en maakt het volgende project dezelfde fouten.',
       en: 'Without closing nobody knows whether it worked, and the next project makes the same mistakes.' },
   ],
-  [ // s9 the map
-    { nl: 'Dit is de kaart van Projecten. De zeven stations liggen op één weg.',
-      en: 'This is the map of Projects. The seven stations lie on one road.' },
+  [ // s10 formats and meetings, the toolbox
+    { nl: 'Naast de weg ligt de gereedschapskist voor alle fasen. Dat is Werkvormen en overleggen. In elke fase moet een groep samen aan de slag.',
+      en: 'Beside the road lies the toolbox for all phases. That is Formats and meetings. In every phase a group has to work together.' },
+    { nl: 'Elke {t:Overlegvorm|overlegvorm} heeft een doel en deelnemers, een duur en een opbrengst.',
+      en: 'Each {t:Meeting format|meeting format} has a purpose and participants, a duration and an output.' },
+    { nl: 'Bij werkvormen gebruiken we vaak een voorleesstuk en een brown paper.',
+      en: 'With formats we often use a pre-read and a brown paper.' },
+    { nl: 'Zonder werkvorm blijft een overleg praten, zonder uitkomst.',
+      en: 'Without a format a meeting just talks, with no output.' },
+  ],
+  [ // s11 the map
+    { nl: 'Dit is de kaart van Projecten. De weg loopt in fasen, met de gereedschapskist eronder.',
+      en: 'This is the map of Projects. The road runs in phases, with the toolbox below.' },
     { nl: 'Eerst Aanpak en de intake, de route en de vraag.',
       en: 'First Approach and the intake, the route and the question.' },
-    { nl: 'Dan Plannen en Werkvormen, het plan en de samenwerking.',
-      en: 'Then Plan and Formats, the plan and the teamwork.' },
-    { nl: 'Dan Uitvoeren en Landen, het werk en de verandering.',
-      en: 'Then Run and Land, the work and the change.' },
-    { nl: 'Tot slot Afsluiten, aantonen en leren.',
-      en: 'Finally Close, proving and learning.' },
+    { nl: 'Dan Meten en Analyseren, hoe het loopt en waarom.',
+      en: 'Then Measure and Analyse, how it runs and why.' },
+    { nl: 'Dan Plannen en Uitvoeren, de verbetering bouwen en invoeren.',
+      en: 'Then Plan and Run, building the improvement and bringing it in.' },
+    { nl: 'Dan Landen en Afsluiten, de verandering en het bewijs.',
+      en: 'Then Land and Close, the change and the proof.' },
+    { nl: 'De gereedschapskist is Werkvormen en overleggen, voor alle fasen.',
+      en: 'The toolbox is Formats and meetings, for all phases.' },
     { nl: 'Elk station is een module met vier onderwerpen. Begin bij Aanpak en gereedschap.',
       en: 'Each station is a module with four topics. Start with Approach and tools.' },
   ],
