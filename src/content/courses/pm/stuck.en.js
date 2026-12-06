@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.stuck.diagnose',
       gist: 'Being stuck comes in four kinds: unclear goal, unclear way, people and capacity; usually start at the first “no” on the four questions.',
-      film: 'pm.stuck.diagnose',
       title: 'Naming the problem',
       pre: [
         {
@@ -498,7 +497,6 @@ export default {
     {
       id: 'pm.stuck.experiment',
       gist: 'Take a reversible decision quickly and test it with a small experiment, with a hypothesis and an agreed stop criterion; analyse irreversible decisions carefully.',
-      film: 'pm.stuck.diagnose',
       title: 'Acting under uncertainty',
       pre: [
         {
@@ -1160,7 +1158,6 @@ export default {
     {
       id: 'pm.stuck.reset',
       gist: 'If the goal is out of reach, hoping to catch up is the costliest choice; stop, analyse on one A4 and make a new agreement.',
-      film: 'pm.stuck.diagnose',
       title: 'Resetting a failing project',
       pre: [
         {

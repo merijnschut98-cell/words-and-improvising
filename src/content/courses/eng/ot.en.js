@@ -4,7 +4,6 @@ export default {
     {
       id: 'eng.ot.levels',
       gist: 'ISA-95 splits systems into five levels from 0 to 4, and the most useful feature for placing one is its timescale.',
-      film: 'eng.ot.isa95',
       title: 'The five levels of ISA-95',
       pre: [
         {
@@ -75,7 +74,6 @@ export default {
     {
       id: 'eng.ot.purdue',
       gist: 'ISA-95 is a functional model of tasks, Purdue mostly a network architecture; level 3 can mean a task or a network zone.',
-      film: 'eng.ot.isa95',
       title: 'ISA-95 and the Purdue model: two maps of the same plant',
       pre: [
         {
@@ -291,7 +289,6 @@ export default {
     {
       id: 'eng.ot.systems',
       gist: 'A production order comes from the ERP with its BOM and routing; if the master data is wrong, everything after it is wrong.',
-      film: 'eng.ot.isa95',
       title: 'From PLC to ERP: one order through every system',
       pre: [
         {
@@ -363,7 +360,6 @@ export default {
     {
       id: 'eng.ot.orderflow',
       gist: 'Orders go down from ERP to MES, confirmations go up; backflush books material on the confirmed quantity, so scrap must be confirmed too.',
-      film: 'eng.ot.orderflow',
       title: 'Orders down, confirmations up',
       pre: [
         {

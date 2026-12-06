@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.consult.proposal',
       gist: 'Een offerte wint op de eerste pagina: begin met het probleem van de klant in zijn getallen, en bied twee of drie opties.',
-      film: 'pm.consult.proposal',
       title: 'Een offerte die wint',
       pre: [
         {
@@ -88,7 +87,6 @@ export default {
     {
       id: 'pm.consult.pricing',
       gist: 'Prijs met dagtarief, waarde of vaste prijs, reken risico-opslag bij een vaste prijs, leg meerwerk schriftelijk vast en ruil korting tegen iets terug.',
-      film: 'pm.consult.proposal',
       title: 'Prijs en scope',
       pre: [
         {

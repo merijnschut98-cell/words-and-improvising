@@ -4,7 +4,6 @@ export default {
     {
       id: 'eng.process.types',
       gist: 'Batch suits many recipes and small volumes, continuous suits large volumes; residence time is volume divided by flow.',
-      film: 'eng.process.plant',
       title: 'Unit operations, batch and continuous',
       pre: [
         {
@@ -295,7 +294,6 @@ export default {
     {
       id: 'eng.process.variables',
       gist: 'Ask for every measurement what the meter really shows, such as gauge or absolute pressure, volume flow or mass flow.',
-      film: 'eng.process.measure',
       title: 'Pressure, flow, level and temperature',
       pre: [
         {

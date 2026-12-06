@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.negotiate.interests',
       gist: 'Vraag naar het belang achter een standpunt, want de meeste belangen kun je op meer dan één manier dienen.',
-      film: 'pm.negotiate.batna',
       title: 'Standpunten en belangen',
       pre: [
         {
@@ -86,7 +85,6 @@ export default {
     {
       id: 'pm.negotiate.batna',
       gist: 'Je BATNA, wat je doet als je wegloopt, bepaalt je ondergrens; bij verder gelijke voorwaarden sla je een bod eronder af.',
-      film: 'pm.negotiate.batna',
       title: 'Jouw alternatief en dat van hen',
       pre: [
         {
@@ -334,7 +332,6 @@ export default {
     {
       id: 'pm.negotiate.anchor',
       gist: 'Noem bij goede marktkennis meestal zelf het eerste getal, ambitieus en onderbouwd; op een onredelijk getal doe je geen tegenbod.',
-      film: 'pm.negotiate.batna',
       title: 'Het eerste bod en framing',
       pre: [
         {
@@ -669,7 +666,6 @@ export default {
     {
       id: 'pm.negotiate.scope',
       gist: 'Scope, tijd en kosten hangen aan elkaar: weiger niet, maar maak de ruil zichtbaar met opties en houd een wijzigingslog bij.',
-      film: 'pm.run.scope',
       title: 'Scope en tijd onderhandelen met een klant',
       pre: [
         {
@@ -1000,7 +996,6 @@ export default {
     {
       id: 'pm.negotiate.no',
       gist: 'Zeg nee in drie stappen, ja, nee, ja: duidelijk, met één echte reden, en bied een optie of ruil.',
-      film: 'pm.negotiate.batna',
       title: 'Nee zeggen en een ruil aanbieden',
       pre: [
         {
@@ -1161,7 +1156,6 @@ export default {
     {
       id: 'pm.negotiate.senior',
       gist: 'Gebruik feit, visie en verzoek om het oneens te zijn met wie hoger staat; geldt het veiligheid of integriteit, dan escaleer je.',
-      film: 'pm.lead.feedback',
       title: 'Het oneens zijn met iemand die hoger staat',
       pre: [
         {

@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.perform.kpis',
       gist: 'A KPI is a number someone acts on; leading indicators show what to do, lagging indicators measure the result afterwards.',
-      film: 'pm.perform.tree',
       title: 'A few indicators that steer',
       pre: [
         {
@@ -88,7 +87,6 @@ export default {
     {
       id: 'pm.perform.tree',
       gist: 'A KPI tree splits a goal into drivers, until you reach numbers a team can steer on every week.',
-      film: 'pm.perform.tree',
       title: 'From strategy to a team’s numbers',
       pre: [
         {
@@ -425,7 +423,6 @@ export default {
     {
       id: 'pm.perform.targets',
       gist: 'A hard, specific goal works only if people accept it, can do it and get feedback; base it on data, with a range.',
-      film: 'pm.perform.tree',
       title: 'Targets people believe',
       pre: [
         {
@@ -677,7 +674,6 @@ export default {
     {
       id: 'pm.perform.dialogue',
       gist: 'A performance conversation has three steps: facts, cause, agreement; do not jump from a red number to “try harder”.',
-      film: 'pm.lead.feedback',
       title: 'The performance conversation',
       pre: [
         {
@@ -761,7 +757,6 @@ export default {
     {
       id: 'pm.perform.gaming',
       gist: 'Once a measure becomes a target it stops being a good measure: people move the number without improving what it shows.',
-      film: 'pm.perform.tree',
       title: 'Gaming and perverse incentives',
       pre: [
         {
@@ -1097,7 +1092,6 @@ export default {
     {
       id: 'pm.perform.rhythm',
       gist: 'Build a chain of short meetings, daily to monthly, with the same definitions; set the frequency by how often the number can really change.',
-      film: 'pm.run.rhythm',
       title: 'A review rhythm that lasts',
       pre: [
         {

@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.perform.kpis',
       gist: 'Een KPI is een cijfer waar iemand op handelt; voorlopende indicatoren laten zien wat je moet doen, achterlopende meten het resultaat achteraf.',
-      film: 'pm.perform.tree',
       title: 'Een paar indicatoren die sturen',
       pre: [
         {
@@ -88,7 +87,6 @@ export default {
     {
       id: 'pm.perform.tree',
       gist: 'Een KPI-boom deelt een doel op in drivers, tot je bij cijfers komt waar een team wekelijks op kan sturen.',
-      film: 'pm.perform.tree',
       title: 'Van strategie naar de cijfers van een team',
       pre: [
         {
@@ -425,7 +423,6 @@ export default {
     {
       id: 'pm.perform.targets',
       gist: 'Een moeilijk, specifiek doel werkt alleen als mensen het accepteren, het kunnen en feedback krijgen; baseer het op data, met een bandbreedte.',
-      film: 'pm.perform.tree',
       title: 'Doelen waar mensen in geloven',
       pre: [
         {
@@ -677,7 +674,6 @@ export default {
     {
       id: 'pm.perform.dialogue',
       gist: 'Een prestatiegesprek heeft drie stappen: feiten, oorzaak, afspraak; spring niet van een rood cijfer naar “beter je best doen”.',
-      film: 'pm.lead.feedback',
       title: 'Het prestatiegesprek',
       pre: [
         {
@@ -761,7 +757,6 @@ export default {
     {
       id: 'pm.perform.gaming',
       gist: 'Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer: mensen laten het cijfer bewegen zonder te verbeteren wat het toont.',
-      film: 'pm.perform.tree',
       title: 'Gaming en verkeerde prikkels',
       pre: [
         {
@@ -1097,7 +1092,6 @@ export default {
     {
       id: 'pm.perform.rhythm',
       gist: 'Bouw een keten van korte overleggen, dagelijks tot maandelijks, met dezelfde definities; kies de frequentie naar hoe vaak het cijfer echt kan veranderen.',
-      film: 'pm.run.rhythm',
       title: 'Een overlegritme dat blijft',
       pre: [
         {

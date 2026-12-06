@@ -1002,7 +1002,6 @@ export default {
     {
       id: 'pm.devops.incident',
       gist: 'In ITIL herstel je een incident snel, neem je de oorzaak weg als probleem, en beoordeel je elke wijziging die een dienst kan raken.',
-      film: 'pm.devops.incident',
       title: 'Incident, probleem, wijziging: ITIL in gewone woorden',
       pre: [
         {
@@ -1169,7 +1168,6 @@ export default {
     {
       id: 'pm.devops.postmortem',
       gist: 'Een post-mortem is schuldvrij: je zoekt wat in het systeem de fout mogelijk maakte, met een tijdlijn en acties met eigenaar en datum.',
-      film: 'pm.devops.postmortem',
       title: 'De post-mortem: leren van een storing zonder schuldige',
       pre: [
         {

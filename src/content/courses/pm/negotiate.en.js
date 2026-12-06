@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.negotiate.interests',
       gist: 'Ask for the interest behind a position, because most interests can be served in more than one way.',
-      film: 'pm.negotiate.batna',
       title: 'Positions and interests',
       pre: [
         {
@@ -86,7 +85,6 @@ export default {
     {
       id: 'pm.negotiate.batna',
       gist: 'Your BATNA, what you do if you walk away, sets your walk-away point; all else equal, turn down any offer below it.',
-      film: 'pm.negotiate.batna',
       title: 'Your alternative and theirs',
       pre: [
         {
@@ -334,7 +332,6 @@ export default {
     {
       id: 'pm.negotiate.anchor',
       gist: 'With good market knowledge, usually name the first number yourself, ambitious and backed by a reason; do not counter an unreasonable number.',
-      film: 'pm.negotiate.batna',
       title: 'First numbers and framing',
       pre: [
         {
@@ -669,7 +666,6 @@ export default {
     {
       id: 'pm.negotiate.scope',
       gist: 'Scope, time and cost are linked: do not refuse, but make the trade visible with options and keep a change log.',
-      film: 'pm.run.scope',
       title: 'Negotiating scope and time with a client',
       pre: [
         {
@@ -1000,7 +996,6 @@ export default {
     {
       id: 'pm.negotiate.no',
       gist: 'Say no in three steps, yes, no, yes: clearly, with one real reason, and offer an option or a trade.',
-      film: 'pm.negotiate.batna',
       title: 'Saying no and offering a trade',
       pre: [
         {
@@ -1161,7 +1156,6 @@ export default {
     {
       id: 'pm.negotiate.senior',
       gist: 'Use fact, view and request to disagree with someone more senior; if it concerns safety or integrity, you escalate.',
-      film: 'pm.lead.feedback',
       title: 'Disagreeing with someone more senior',
       pre: [
         {

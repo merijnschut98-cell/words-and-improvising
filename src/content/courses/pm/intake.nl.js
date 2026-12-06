@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.intake.ask',
       gist: 'Klanten komen met een oplossing of symptoom; haal symptoom, probleem en doel uit elkaar en zoek eerst de oorzaak eronder.',
-      film: 'pm.intake.firsttalk',
       title: 'Wat ze vragen, wat ze nodig hebben',
       pre: [
         {
@@ -88,7 +87,6 @@ export default {
     {
       id: 'pm.intake.firsttalk',
       gist: 'Laat de klant 70 tot 80% van het eerste gesprek praten, geef zijn verhaal terug en spreek een datum voor de volgende stap af.',
-      film: 'pm.intake.firsttalk',
       title: 'Het eerste gesprek',
       pre: [
         {
@@ -341,7 +339,6 @@ export default {
       id: 'pm.intake.stakeholders',
       gist: 'Breng vier rollen in kaart: sponsor, proceseigenaar, gebruikers en blokkeerders; wie je kan laten stranden staat zelden op het organogram.',
       pictures: [{ id: 'pm.intake.stakeholders.grid', after: 1, alt: 'Raster van invloed en belang: beide veel wekelijks betrekken, veel invloed en weinig belang tevreden houden, weinig invloed en veel belang goed informeren, beide weinig in de gaten houden.' }],
-      film: 'pm.intake.stakeholders',
       title: 'Wie beslist, wie kan het stoppen',
       pre: [
         {
@@ -426,7 +423,6 @@ export default {
     {
       id: 'pm.intake.start',
       gist: 'Doe in de eerste weken twee dingen tegelijk: quick wins die van de mensen komen en een fundament van dataplan, rollen en overlegritme.',
-      film: 'pm.run.rhythm',
       title: 'De eerste weken',
       pre: [
         {
@@ -674,7 +670,6 @@ export default {
     {
       id: 'pm.intake.done',
       gist: 'Schrijf het doel in één zin: van X naar Y, voor een datum, gemeten hoe, vanaf een nulmeting die niemand kan betwisten.',
-      film: 'pm.plan.wbs',
       title: 'Wanneer is het af',
       pre: [
         {

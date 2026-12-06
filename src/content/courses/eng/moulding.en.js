@@ -511,7 +511,6 @@ export default {
     {
       id: 'eng.moulding.partcost',
       gist: 'Part cost is material, machine, mould and other costs; for small parts the machine usually dominates, for large heavy ones the material.',
-      film: 'eng.moulding.partcost',
       title: 'What a moulded part costs',
       pre: [
         {

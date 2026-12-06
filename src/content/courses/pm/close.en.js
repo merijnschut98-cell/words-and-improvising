@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.close.results',
       gist: 'You claim a result with a baseline measured the same way as afterwards, and freed hours are only money when something changes in the books.',
-      film: 'pm.close.results',
       title: 'Proving results',
       pre: [
         {
@@ -350,7 +349,6 @@ export default {
     {
       id: 'pm.close.acceptance',
       gist: 'Agree measurable acceptance criteria up front, let the sponsor tick them off, and put what is not done on an open-items list with an owner.',
-      film: 'pm.land.handover',
       title: 'Formal acceptance',
       pre: [
         {

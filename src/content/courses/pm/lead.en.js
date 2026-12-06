@@ -168,7 +168,6 @@ export default {
     {
       id: 'pm.lead.influence',
       gist: 'Without power you trade: find what each stakeholder cares about, offer help or information, and talk one-on-one first.',
-      film: 'pm.intake.stakeholders',
       title: 'Influence without authority',
       pre: [
         {
@@ -335,7 +334,6 @@ export default {
     {
       id: 'pm.lead.feedback',
       gist: 'Give feedback with SBI: situation, observable behaviour and impact, in private, quickly, and close with a question.',
-      film: 'pm.lead.feedback',
       title: 'Feedback that lands',
       pre: [
         {
@@ -498,7 +496,6 @@ export default {
     {
       id: 'pm.lead.difficult',
       gist: 'Every difficult conversation is three conversations: facts, feelings and identity; talk about your impact, ask about their intent and close with an agreement.',
-      film: 'pm.lead.difficult',
       title: 'Difficult conversations',
       pre: [
         {
@@ -665,7 +662,6 @@ export default {
     {
       id: 'pm.lead.listen',
       gist: 'Listen under pressure: reflect first, paraphrase, ask open questions and let a silence run before you answer.',
-      film: 'pm.intake.firsttalk#5',
       title: 'Listening under pressure',
       pre: [
         {

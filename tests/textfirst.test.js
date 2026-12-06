@@ -8,9 +8,9 @@ import fs from 'node:fs';
 import { lessonPhases, filmIsMain } from '../src/core/course.js';
 import { TEXT_FIRST_FILMS } from '../src/content/courses/films/textfirst.js';
 
-test('a text-first film keeps the reading as the main path', () => {
+test('a text-first film keeps the reading as the main path', (t) => {
   const id = [...TEXT_FIRST_FILMS][0];
-  assert.ok(id, 'the list has at least one film');
+  if (!id) return t.skip('the list is empty: every remaining lesson film is the main step');
   const lesson = { pre: [{}], teach: ['a'], film: id, example: { kind: 'worked', text: 'x' } };
   assert.equal(filmIsMain(lesson), false);
   assert.deepEqual(lessonPhases(lesson), ['pre', 'teach', 'example', 'quiz']);
