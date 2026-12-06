@@ -92,22 +92,26 @@ const lessonQuestions = (lessons) => (lessons || []).flatMap((l) => [
   ...(l.pre || []).map((q, i) => ({ ...q, id: `${l.id}#p${i}` })),
 ]);
 const answerOf = (q) => (kindOf(q) === 'order' ? (q.items || []).join(' ') : answerText(q));
-export const numbersOf = (q) => new Set((`${stemOf(q)} ${answerOf(q)}`.match(/\d+(?:[.,]\d+)?/g) || []).map((x) => String(Number(x.replace(',', '.')))));
+const NUM = /\d+(?:[.,]\d+)?/g;
+export const numbersOf = (q) => new Set((`${stemOf(q)} ${answerOf(q)}`.match(NUM) || []).map((x) => String(Number(x.replace(',', '.')))));
+// The stem with its numbers taken out: the same question with other numbers has the same words.
+const wordsOnly = (q) => stemOf(q).replace(NUM, ' ');
 
 // A bank item is new, or a variant of one lesson question of the module with every number changed.
 // Errors of a copy start with 'copy:' so the ratchet (tests/fixtures/bank-copies-pending.json) finds them.
 export function checkCopy(it, lessons, at) {
   const qs = lessonQuestions(lessons);
   if (it.variant !== undefined) {
-    const orig = typeof it.variant === 'string' ? qs.find((q) => q.id === it.variant) : null;
-    if (!orig) return [`${at}: variant ${JSON.stringify(it.variant)} is not a lesson question id of the module`];
+    const orig = typeof it.variant === 'string' && /#r\d+$/.test(it.variant) ? qs.find((q) => q.id === it.variant) : null;
+    if (!orig) return [`${at}: variant ${JSON.stringify(it.variant)} is not a recall question id of the module (<lesson>#r<n>)`];
     const a = numbersOf(it);
     const b = numbersOf(orig);
+    if (!b.size) return [`${at}: ${it.variant} has no number to change, so it has no variant; write a new question`];
     if (!a.size) return [`${at}: a variant of ${it.variant} must contain numbers (a variant changes the numbers)`];
     const same = [...a].filter((n) => b.has(n));
     return same.length ? [`${at}: variant of ${it.variant} keeps the number(s) ${same.join(', ')} in stem or answer; change every number`] : [];
   }
-  const hit = qs.find((q) => nearDuplicate(stemOf(it), stemOf(q)));
+  const hit = qs.find((q) => nearDuplicate(stemOf(it), stemOf(q)) || nearDuplicate(wordsOnly(it), wordsOnly(q)));
   return hit ? [`${at}: copy: stem is a near duplicate of lesson question ${hit.id}; write a new question or make it a variant`] : [];
 }
 

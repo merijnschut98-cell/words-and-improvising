@@ -95,7 +95,9 @@ export function composeTest(spec, pool, { attempt = 0, lastIds = [] } = {}) {
     topics[q.topic] = (topics[q.topic] || 0) + 1;
   };
   let variants = 0;
-  const cap = variantCap(spec.size);
+  // At most 20 percent of the attempt as it turns out: when the new items run out the test is
+  // shorter (every new item is taken first), and v variants need 4v new items beside them.
+  const cap = Math.min(variantCap(spec.size), Math.floor(allowed.filter((q) => !q.variant).length / 4));
   const pickFrom = (cands) => {
     const fresh = cands.filter((q) => !q.variant);
     const from = fresh.length ? fresh : (variants < cap ? cands : []);

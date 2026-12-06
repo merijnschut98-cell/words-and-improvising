@@ -14,7 +14,11 @@ import { defaultState, load, cleanTests } from '../src/core/storage.js';
 import { mergeStates, mergeTests, syncable } from '../src/core/sync.js';
 import { medalFor } from '../src/core/flair.js';
 import { courseTodayPick, reviewsToday, reviewsLeftToday } from '../src/core/course.js';
-import { bankQuestionId, isBankQuestion, MODULES, loadBank, hasBank } from '../src/content/courses/index.js';
+import { bankQuestionId, isBankQuestion, MODULES, loadBank, hasBank, BANKS } from '../src/content/courses/index.js';
+
+// The fixture module stands for a module with a bank (its bank is passed in directly): the next-step
+// picks only offer tests of modules with a bank. This file runs in its own process.
+BANKS.push('tiny.mod');
 
 const TODAY = '2026-11-21';
 const NOW = new Date(2026, 10, 21, 9).getTime();
@@ -188,15 +192,37 @@ test('variants: at most 20 percent of one attempt, new items first, whatever the
   }
   // Plenty of new items: no variant is chosen at all.
   assert.equal(composeTest(specOf(M, 'tiny.mod/level/4'), POOL, { attempt: 0 }).filter((q) => q.variant).length, 0);
-  // Only variants in the pool: the cap holds, the test is shorter.
+  // Only variants in the pool: no test (a test of variants alone is 100 percent variants).
   const only = POOL.filter((q) => q.variant);
   const spec = specOf(M, 'tiny.mod/level/4');
-  assert.equal(composeTest(spec, only, { attempt: 0 }).length, Math.floor(spec.size * 0.2) > only.length ? only.length : Math.floor(spec.size * 0.2));
-  // Not enough new items: variants fill up to the cap and no further.
+  assert.deepEqual(composeTest(spec, only, { attempt: 0 }), []);
+  // Not enough new items: variants fill up to a fifth of the shorter test and no further.
   const mixed = [...POOL.filter((q) => !q.variant).slice(0, 10), ...only];
   const qs = composeTest(spec, mixed, { attempt: 0 });
-  assert.equal(qs.filter((q) => q.variant).length, 4);
-  assert.equal(qs.length, 14);
+  assert.equal(qs.filter((q) => q.variant).length, 2);
+  assert.equal(qs.length, 12);
+  // Enough new items for a full test with room: up to a fifth of the size.
+  const qs16 = composeTest(spec, [...POOL.filter((q) => !q.variant).slice(0, 16), ...only], { attempt: 0 });
+  assert.equal(qs16.filter((q) => q.variant).length, 4);
+  assert.equal(qs16.length, 20);
+});
+
+test('variants stay at most 20 percent of the attempt as it is, also when the pool makes it shorter', () => {
+  const only = POOL.filter((q) => q.variant);
+  const spec = specOf(M, 'tiny.mod/level/4');
+  // 6 new items and plenty of variants: a test of n items holds at most floor(n / 5) variants.
+  for (const nNew of [0, 1, 3, 4, 6, 8, 10, 12, 15]) {
+    const pool = [...POOL.filter((q) => !q.variant).slice(0, nNew), ...only];
+    const qs = composeTest(spec, pool, { attempt: 0 });
+    const v = qs.filter((q) => q.variant).length;
+    assert.ok(v <= Math.floor(qs.length * 0.2), `${nNew} new: ${v} variants in ${qs.length}`);
+    assert.equal(qs.length - v, Math.min(nNew, spec.size), `${nNew} new: every new item is used`);
+  }
+  // A topic test with a short topic pool.
+  const topic = specOf(M, 'tiny.mod/topic/alpha');
+  const alpha = [...POOL.filter((q) => q.topic === 'alpha' && !q.variant).slice(0, 4), ...only.filter((q) => q.topic === 'alpha')];
+  const qs = composeTest(topic, alpha, { attempt: 0 });
+  assert.ok(qs.filter((q) => q.variant).length <= Math.floor(qs.length * 0.2), `${qs.filter((q) => q.variant).length} of ${qs.length}`);
 });
 
 // ---- score ----
@@ -327,6 +353,24 @@ test('the pick: once the lessons are done and an open test exists, the next step
 test('the pick: lessons first; a test only after the lesson steps', () => {
   const st = withLessons(ALPHA);
   assert.equal(courseTodayPick(st, 'tiny', 'nl', TODAY, [M]).reason, 'lesson');
+});
+
+test('the pick: a module without a bank has no test to offer, between modules or after the lessons', () => {
+  const at = BANKS.indexOf('tiny.mod');
+  BANKS.splice(at, 1);
+  try {
+    assert.deepEqual(openTests(withLessons(ALL), 'tiny', [M]), [], 'no open test without a bank');
+    assert.equal(testPick(allDoneState(), 'tiny', TODAY, [M]), null);
+    assert.notEqual(courseTodayPick(allDoneState(), 'tiny', 'nl', TODAY, [M]).reason, 'test');
+    // An old record of a recall-only test of a bankless module is not offered either.
+    const old = { 'tiny.mod/level/1': { best: 50, last: 50, attempts: 1, lastDay: '2026-11-01', byTopic: {}, items: ['tiny.mod.a1#r0'] } };
+    assert.equal(testPick(allDoneState({ tests: old }), 'tiny', TODAY, [M]), null);
+  } finally { BANKS.splice(at, 0, 'tiny.mod'); }
+  // The real Engineering course has no bank yet: every lesson passed, the next step is never a test.
+  const eng = MODULES.filter((m) => m.subject === 'eng');
+  const done = Object.fromEntries(eng.flatMap((m) => m.lessons).map((id) => [id, { passed: 1, situation: { ts: 1 }, sayIt: 1 }]));
+  const st = { ...defaultState(), courses: { ...defaultState().courses, eng: { lessons: done, sessions: [] } } };
+  assert.notEqual(courseTodayPick(st, 'eng', 'nl', TODAY).reason, 'test');
 });
 
 test('the pick: never tried first; then the lowest last score; then the oldest; at most one a day', () => {
