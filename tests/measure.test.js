@@ -61,9 +61,9 @@ test('pm.measure: the Basis lesson of every topic carries a DMAIC sentence, with
   }
 });
 
-test('pm.measure: the M phase sits between Define and Improve, the place holds the reserved slot, drawn as a dashboard', () => {
+test('pm.measure: the M phase sits between Define and Analyse, the place holds the reserved slot, drawn as a dashboard', () => {
   const ph = pmMap.phases.map((p) => p.id);
-  assert.deepEqual(ph.slice(0, 4), ['start', 'define', 'measure', 'improve']);
+  assert.deepEqual(ph.slice(0, 5), ['start', 'define', 'measure', 'analyse', 'improve']);
   const m = pmMap.phases.find((p) => p.id === 'measure');
   assert.deepEqual([m.letter, m.label, m.modules], ['M', { en: 'Measure', nl: 'Measure' }, ['pm.measure']]);
   const place = pmMap.places.find((p) => p.module === 'pm.measure');

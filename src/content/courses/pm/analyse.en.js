@@ -1,0 +1,1810 @@
+// pm.analyse (EN): Analyse, the A of DMAIC: from symptom to cause, pareto and stratification, testing causes with data, and waste, flow and the constraint.
+export default {
+  "lessons": [
+    {
+      "id": "pm.analyse.funnel",
+      "gist": "Analyse narrows many possible causes to a few likely ones and then to verified root causes, using the data from Measure.",
+      "title": "The Analyse funnel",
+      "pre": [
+        {
+          "q": "Measure showed that 3.6 of the 9 days of a connection request are waiting in the hand-off to design. In a session the team comes up with 30 possible reasons. What is the purpose of the Analyse phase now?",
+          "options": [
+            "To use data to narrow the 30 possible causes to the few that really cause the wait",
+            "To sort the 30 reasons by popularity and design solutions for the three favourites",
+            "To repeat the baseline with a bigger sample so that the 3.6 days can be signed off",
+            "To put the 30 reasons in the charter so that Define and Analyse say the same"
+          ],
+          "answer": "To use data to narrow the 30 possible causes to the few that really cause the wait",
+          "why": "Analyse uses data to find the why. Solutions belong to Improve, popularity is no evidence, and the baseline and the charter are already done."
+        }
+      ],
+      "teach": [
+        "Analyse is the third phase of DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC, Measure gave you the current state and a baseline; Analyse answers the why. The phase product is a short list of verified root causes, accepted by the sponsor and the process owner at the tollgate. Without it Improve starts from a hunch, and you may fix something that was never the problem.",
+        "Think of a funnel. At the wide top are the possible causes: everything the team can think of, without judging. In the middle are the likely causes: they stay because the data from Measure point at them, for example the step where the waiting sits. At the narrow bottom are the verified causes: for these you showed that the effect follows the cause. A root cause is the deepest cause you can still act on. A countermeasure belongs to Improve.",
+        "Two basic tools fill the top. The fishbone (Ishikawa) diagram puts the problem at the head and the possible causes on bones by category. For production the categories are the 6M: man, machine, method, material, measurement and mother nature. For services, headings such as people, policies, procedures and place work better. It organises ideas; it does not say which idea is true. The lesson Ishikawa and the limits of 5 whys in Engineering Improve draws one in full.",
+        "The second tool is 5 why: ask why about each answer until you reach a cause you can act on. Ohno used it at Toyota. Five is a rule of thumb, not a law. It works well for one chain of cause and effect, such as a broken part. Its limits come in a later lesson: the answers depend on who asks, and a process problem often has several causes at once. See the lesson 5 whys: asking past the symptom in Engineering Improve."
+      ],
+      "pictures": [
+        {
+          "id": "pm.analyse.funnel.tree",
+          "after": "example",
+          "alt": "Tree with the problem, the waiting before design, and four fishbone headings, each with one possible cause: people, policies, procedures and place."
+        }
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "The team looks for the cause of the 3.6 days of waiting before design. A fishbone with four service headings gets, among others: people: two vacancies in design; policies: large projects go first; procedures: forms are typed again; place: files go by courier to the second office. These are possible causes.\n\nThe data from Measure show that 30% of the requests reach design incomplete and that the queue grows after a full week. Those two stay as likely. The team tests them in the next lessons; only when the data confirm it is a cause verified."
+      },
+      "said": "What you hear on projects: “We know the cause, let us fix it right away.”",
+      "recall": [
+        {
+          "q": "A team puts “design is understaffed” on the fishbone. The data from Measure show the longest wait before design, but nobody has tested whether staffing explains it. Where is this cause now in the funnel?",
+          "options": [
+            "Likely: the data point at it, but that it causes the wait is not yet shown",
+            "Verified: the longest wait sits before design, so the cause is established and can be acted on",
+            "Root cause: it is the deepest cause the team can act on",
+            "Countermeasure: the team can hire people for it right away"
+          ],
+          "answer": "Likely: the data point at it, but that it causes the wait is not yet shown",
+          "why": "The data from Measure turn a possible cause into a likely one. It is verified only when you have shown that the effect follows the cause."
+        },
+        {
+          "q": "You build a fishbone for late requests at a grid operator’s office. Which headings fit a service best?",
+          "options": [
+            "Man, machine, method, material, measurement and mother nature, the 6M of production",
+            "Problem, cause, effect and solution, as on an A3",
+            "People, policies, procedures and place",
+            "Define, Measure, Analyse, Improve and Control, the phases of the project"
+          ],
+          "answer": "People, policies, procedures and place",
+          "why": "For services, people, policies, procedures and place are the usual headings. The 6M belong to production; the phases and the A3 parts are not cause categories."
+        },
+        {
+          "q": "What do you do with the answer to each why question in a 5 why?",
+          "options": [
+            "You ask why five times and stop at the fifth answer, whatever it is",
+            "You ask who is responsible for the answer and note the name next to the cause",
+            "You ask what the best solution for the possible cause is and test it in a small pilot",
+            "You ask why again, until you reach a cause you can act on"
+          ],
+          "answer": "You ask why again, until you reach a cause you can act on",
+          "why": "The chain stops at a cause you can act on; five is a rule of thumb. Noting names turns the process into a search for blame, and testing solutions comes later."
+        },
+        {
+          "q": "Which description fits a root cause best?",
+          "options": [
+            "The cause most team members voted for",
+            "The deepest cause you can still act on",
+            "The first cause the data from Measure point to",
+            "The cause with the biggest effect, even when nobody can act on it"
+          ],
+          "answer": "The deepest cause you can still act on",
+          "why": "A root cause is the deepest cause you can act on. Popularity and the first clue say nothing about that; a cause nobody can act on is no handle for Improve."
+        }
+      ],
+      "situation": {
+        "scene": "You are the project lead at a grid operator. The Measure tollgate is passed. The team lead says: “We know what it is: design is understaffed. Let us hire two people and skip the rest.”",
+        "ask": "What do you say?",
+        "model": "“That may be so, and it is top of my list. But two people cost a year’s salary and part of the waiting is incomplete requests. Give me two weeks to test the possible causes against the data from Measure. Then we hire for what we can show, and we need not gamble.”",
+        "rubric": [
+          "Takes the hunch seriously as a likely cause",
+          "Names what being wrong costs (two salaries)",
+          "Asks for a short, limited test with data"
+        ],
+        "pushback": {
+          "lines": [
+            "“Two weeks is too long. Customers are waiting now.”",
+            "“I have worked with this process for twenty years, I know what it is.”"
+          ],
+          "model": "“Then I start where twenty years of experience and the data agree, which is a quick start. For the customer waiting now I look at a small, reversible measure, without betting on two permanent jobs.”",
+          "rubric": [
+            "Acknowledges the haste and the experience",
+            "Starts where experience and data agree",
+            "Proposes a small, reversible step"
+          ]
+        }
+      },
+      "sayIt": "Explain to a team lead in 60 seconds why you test possible causes before the team picks a solution.",
+      "terms": [
+        {
+          "term": "Possible cause",
+          "def": "Anything the team can think of as a cause, still without data or judgement."
+        },
+        {
+          "term": "Verified cause",
+          "def": "A cause for which the data show that the effect follows it."
+        },
+        {
+          "term": "Root cause",
+          "def": "The deepest cause you can still act on, so that the problem does not come back."
+        },
+        {
+          "term": "Fishbone",
+          "def": "A diagram by Ishikawa that arranges possible causes by category on bones around the problem."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.choose",
+      "gist": "From 30 notes to three causes to test: score them in a cause-and-effect matrix, choose the depth and put a time-box around Analyse.",
+      "title": "Which causes you will test",
+      "pre": [
+        {
+          "q": "A fishbone session leaves 30 notes on the wall. What is the sensible next step, before you collect any data?",
+          "options": [
+            "Group the notes and score each candidate on how strongly it can move the Y, then pick a few",
+            "Vote with dots, so that the whole team stands behind the three winners and the choice is shared",
+            "Have the 30 notes tested in parallel so that nothing is missed",
+            "Take the cause the sponsor mentioned first, because ownership counts"
+          ],
+          "answer": "Group the notes and score each candidate on how strongly it can move the Y, then pick a few",
+          "why": "Scoring on effect on the Y makes the choice checkable. Voting measures popularity, testing 30 causes does not fit the time and the sponsor’s pick is not data."
+        }
+      ],
+      "teach": [
+        "A fishbone session gives 30 notes. You cannot test them all. Group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”). Score the rest. Voting with dots feels fair, but it measures popularity and the loudest voice, not how strongly a cause can move the Y.",
+        "The cause-and-effect matrix scores each candidate against what the customer cares about. Put the outputs on top, each with a weight from 1 to 10. Give each candidate a score per output for how strongly it can move that output: 0 none, 1 weak, 3 medium, 9 strong. Multiply score by weight and add up per candidate. The highest totals go into testing.",
+        "Be honest about what the matrix is: structured opinion. It uses the team’s knowledge, and the data from Measure should feed the scores: the step with 3.6 days of waiting scores higher. The matrix chooses what you test; it never proves a cause. A 9 everywhere means nobody thought. Write the reason next to each score so that a critic can check it.",
+        "Then decide how deep to go. Contain: when the customer is hurt now, protect the customer first and look for the cause later, as in 8D. Quick fix: when the cause is clear and the fix cheap and reversible, do it and measure. Root cause: when the problem returns or the fix is expensive or hard to undo. Set a time-box, for example three weeks, so that Analyse does not run for months.",
+        "Containing is not curing: a temporary action keeps the symptom away while the cause stays. Write down what is temporary and who removes it again. The lessons 8D: contain, find the cause, fix it for good in Engineering Improve and 8D: the real cause and the escape point in Engineering Quality teach the steps."
+      ],
+      "pictures": [
+        {
+          "id": "pm.analyse.choose.matrix",
+          "after": "example",
+          "alt": "Table of a cause-and-effect matrix with three candidates, their scores for lead time and complaints and the total."
+        }
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "The team has three candidates left for requests that are late. Output 1: lead time within 10 working days, weight 10. Output 2: complaints, weight 5.\n\nIncomplete paper forms: 9 on lead time, 3 on complaints: 90 + 15 = 105. Understaffed design team: 9 and 1: 90 + 5 = 95. Wording of the quote template: 1 and 3: 10 + 15 = 25.\n\nThe template drops out. The team tests the forms and the staffing, inside a time-box of three weeks. The customers of the open complaints meanwhile get a temporary confirmation by phone, as containment."
+      },
+      "said": "What you hear on projects: “Let us just vote, then we know what the team thinks.”",
+      "recall": [
+        {
+          "q": "Two outputs: lead time (weight 10) and complaints (weight 5). A candidate scores 3 on lead time and 9 on complaints. What is its total?",
+          "number": 75,
+          "tolerance": 0.5,
+          "unit": "",
+          "why": "3 × 10 + 9 × 5 = 30 + 45 = 75. You multiply the score by the weight per output and then add up.",
+          "hint": "Multiply per output and add up."
+        },
+        {
+          "q": "After the fishbone session the team votes with three dots each. The design manager’s cause gets the most dots. What does that vote tell you?",
+          "options": [
+            "Which cause the data from Measure support most strongly",
+            "Which causes the team can remove first, since the owner voted too and has the most say",
+            "That it is a root cause, since the team is closest to the work",
+            "How popular each cause is in the room; it does not say how strongly it moves the Y"
+          ],
+          "answer": "How popular each cause is in the room; it does not say how strongly it moves the Y",
+          "why": "A vote measures popularity and influence in the room. Whether a cause moves the Y comes from scores with reasons and later from data."
+        },
+        {
+          "q": "A batch of 40 quotes went out with the wrong tariff and customers are calling in anger. The root cause is still unclear. What do you do first?",
+          "options": [
+            "Hold a fishbone session, so that the fix is right the first time",
+            "Recall the 40 quotes, call the customers and then look for the cause",
+            "Change the tariff table and measure for a month whether the complaints fall",
+            "Fill in the matrix with the 30 candidates and test the best three"
+          ],
+          "answer": "Recall the 40 quotes, call the customers and then look for the cause",
+          "why": "The customer is hurt now, so contain first. Changing the table can follow as a quick fix, and a session or matrix comes only once the customer is protected."
+        },
+        {
+          "q": "You have three weeks for Analyse. After grouping, 12 candidates remain, with totals of 105, 95, 60, 45, 30 and the rest below 20. What do you do?",
+          "options": [
+            "Test the 12, because a low score can be a surprise",
+            "Test the top three or four inside the time-box and keep the rest on a list",
+            "Test the 105 and leave the rest, because the ranking decides and that saves the whole group time",
+            "Extend the time-box until the last candidate has been tested"
+          ],
+          "answer": "Test the top three or four inside the time-box and keep the rest on a list",
+          "why": "A time-box forces a choice: you test the top and keep the rest on the list in case the top disappoints. Testing everything or stretching the box makes Analyse endless, and one candidate is too narrow."
+        }
+      ],
+      "situation": {
+        "scene": "The team has a fishbone with 30 notes. After the session the sponsor wants to choose three causes right away: “Let the team vote, that gives support.” You have three weeks for Analyse.",
+        "ask": "What do you propose?",
+        "model": "“A vote gives support, but it does not say which cause hits the lead time hardest. Let me group the notes and score them with the team on lead time and complaints, with a reason per score. Then the three candidates are there tomorrow and everyone can see why.”",
+        "rubric": [
+          "Acknowledges the support a vote gives",
+          "Says what a vote does not show",
+          "Offers scoring with reasons in a short time"
+        ],
+        "pushback": {
+          "lines": [
+            "“A matrix is only opinions as well. What is the difference with voting?”",
+            "“We have only three weeks. Let us just tackle the first one.”"
+          ],
+          "model": "“True, they remain opinions. The difference is that every score has a reason you can check and that the data from Measure are in it. Three weeks are enough if we pick three causes, and the first one that comes to mind is surely tested too.”",
+          "rubric": [
+            "Admits that they remain opinions",
+            "Names the difference: a reason per score and data",
+            "Keeps the time-box achievable"
+          ]
+        }
+      },
+      "sayIt": "Explain in 60 seconds how you get from 30 notes on a fishbone to three causes to test, and why voting is not enough.",
+      "terms": [
+        {
+          "term": "Cause-and-effect matrix",
+          "def": "A table that scores each candidate cause on how strongly it moves the outputs, with a weight per output."
+        },
+        {
+          "term": "Contain",
+          "def": "A temporary action that protects the customer while the cause is still being sought."
+        },
+        {
+          "term": "Time-box",
+          "def": "An agreed time limit for a step, so that Analyse does not run on endlessly."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.delivery",
+      "gist": "In a delivery project Analyse means risks, dependencies and a fit-gap, light but separate, with a tollgate that signs for them.",
+      "title": "Analysing in a delivery project",
+      "pre": [
+        {
+          "q": "A plant manager is moving a production line to a new hall and says: “There is nothing to analyse, it is not a problem.” What is Analyse in such a delivery project?",
+          "options": [
+            "Judging what can stop the move and where the new set-up does not fit the current process",
+            "Using a fishbone to look for the cause of the loss of output on the old line",
+            "Writing out the move-day schedule to the hour and having it approved",
+            "Making a new baseline of the output on the new line after the move"
+          ],
+          "answer": "Judging what can stop the move and where the new set-up does not fit the current process",
+          "why": "In delivery, Analyse examines risks, dependencies and the fit between new and current. A cause search belongs to an improvement project, the schedule to Improve and a baseline afterwards to Control."
+        }
+      ],
+      "teach": [
+        "A line move, an ERP roll-out or a new substation does not improve a running process, but it walks the same five phases. In DMAIC, Analyse stays light and gets a different question: not “why does the process fail”, but “what can stop us from delivering, and where does the new solution not fit the process it must carry”. Light means shorter, not absent.",
+        "You analyse three things. Risks: what can go wrong, scored as probability times impact on a scale of 1 to 5, with an owner and an action for the top. Dependencies: what must be ready before something else can start, such as a supplier interface, a permit or the data migration, and which chain sets the date. Fit-gap: the new solution against the requirements and the current process from Measure: fits, fits after a change, or does not fit.",
+        "Each gap needs a decision, not a note. The usual choices: configure the solution, change the way people work, have custom work built, accept the gap with a workaround, or drop the requirement with the sponsor’s consent. Custom work is the costliest, because it must be built, tested and maintained. Give each decision an owner and a date.",
+        "Light but separate: a few days, on paper. The Analyse tollgate asks the sponsor to accept the top risks with owners, the fit-gap with a decision per gap, and the conditions for go-live. If the current process itself has a big problem, for instance 20% returns, you include it: otherwise the delivery automates the problem. And if you are designing something new, DMADV or stage-gate fits better than DMAIC."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "Family C moves to a new request system in six weeks. The acceptance list from Measure has 40 criteria. After the demo and a workshop with two planners: 31 fit as delivered, 6 fit after configuration or a changed way of working, 3 are not available, among them the second weekly report. There are 120 open requests to migrate, the interface with the planning system comes from the supplier in week 4, and one planner is the only one who knows the postcode rules. The sponsor says: “Analyse is for improvement projects. We have a plan.”",
+        "ask": "What do you analyse in that week, and what do you take to the tollgate?",
+        "reveal": "In one week you analyse the risks, the dependencies and the fit-gap, light. Fit-gap: 31 of 40 (77.5%) fit. The 6 partial fits each get a decision (configure or working method) with owner and date. The 3 gaps get accept, workaround or a supplier change; the planners use the second weekly report every day, so it becomes a go-live condition.\n\nDependencies: the interface in week 4 leaves two weeks for testing and is the critical chain; the postcode rules in one head are a key-person risk. Risks, probability times impact: migration of 120 requests 3 × 5 = 15, trained planners 4 × 3 = 12, interface late 2 × 4 = 8. Sponsor and process owner sign the three risks with owners, the decisions per gap and the go-live conditions. A fishbone is not needed here."
+      },
+      "said": "What you hear on projects: “Analyse is for improvement projects. We are delivering a system.”",
+      "recall": [
+        {
+          "q": "The sponsor of a system cut-over in six weeks finds Analyse unnecessary. You have one week. What is the best answer?",
+          "kind": "best",
+          "options": [
+            "Plan the training and call it done, since the plan is already agreed",
+            "Make a pareto of last quarter’s returns, so that the sponsor sees figures",
+            "Look for the root cause of the 20% returns, so that the new system is built on the right fix and not on a mere symptom",
+            "Spend the week on risks, dependencies and the fit-gap against the acceptance list and ask for a tollgate on those"
+          ],
+          "answer": "Spend the week on risks, dependencies and the fit-gap against the acceptance list and ask for a tollgate on those",
+          "close": "Look for the root cause of the 20% returns, so that the new system is built on the right fix and not on a mere symptom",
+          "why": "For a cut-over, risks, dependencies and the fit-gap are the right work. The returns cause is close and wins if the 20% returns are the reason for the move; the pareto and the training plan do not answer the question."
+        },
+        {
+          "q": "The acceptance list has 40 criteria: 31 fit as delivered, 6 fit after a change and 3 do not. What percentage fits as delivered?",
+          "number": 77.5,
+          "tolerance": 0.1,
+          "unit": "%",
+          "why": "31 ÷ 40 = 0.775, so 77.5%. The 6 and the 3 each need a decision; they do not count as “fits”.",
+          "hint": "Divide 31 by 40."
+        },
+        {
+          "q": "Risks: migration of 120 requests (probability 3, impact 5), planners not trained (probability 4, impact 3), interface late (probability 2, impact 4). In which order do they get attention?",
+          "options": [
+            "Training, migration, interface: the highest probability first",
+            "Migration, interface, training: the highest impact first",
+            "Migration (15), training (12), interface (8): probability times impact",
+            "Interface, training, migration: as they stand on the calendar"
+          ],
+          "answer": "Migration (15), training (12), interface (8): probability times impact",
+          "why": "Probability times impact gives 15, 12 and 8. Sorting on probability only or on impact only gives another order and the calendar says nothing about the risk."
+        },
+        {
+          "q": "The second weekly report does not exist in the new system and planners use it daily. What do you take to the tollgate?",
+          "options": [
+            "A decision with owner and date: a workaround at go-live, a supplier change after",
+            "A note on the gap list that the planners know the report is missing",
+            "Custom work in the new system now, because the planners use the report daily and the supplier has to build it anyway",
+            "Dropping the requirement, because the new system gives better insight anyway"
+          ],
+          "answer": "A decision with owner and date: a workaround at go-live, a supplier change after",
+          "why": "A gap gets a decision with an owner and a date. A note decides nothing, custom work now is the costliest answer and dropping the requirement without the users is not up to the project team."
+        }
+      ],
+      "situation": {
+        "scene": "It is Tuesday. The cut-over of family C is in six weeks. The sponsor says: “Analyse is for improvement projects, write the schedule instead.” The Analyse tollgate is on Friday.",
+        "ask": "What do you say?",
+        "model": "“I will write the schedule, but it rests on three things we do not know yet: what can stop the cut-over, which requirements the system does not meet and which dependency sets the date. That is three days of work. On Friday I present the top risks, the fit-gap with decisions and the go-live conditions.”",
+        "rubric": [
+          "Connects the schedule to what is unknown now",
+          "Names risks, fit-gap and dependencies",
+          "Limits it in days and to the tollgate"
+        ],
+        "pushback": {
+          "lines": [
+            "“Three days is too much. The team is already full.”",
+            "“If the supplier says it fits, then it fits.”"
+          ],
+          "model": "“Then we start with one day on the 3 gaps and the interface: those are the things that can break the date. The supplier says what fits in the demo; we have to show it fits our planners. That is an hour per planner.”",
+          "rubric": [
+            "Starts with the smallest useful part",
+            "Separates the demo from the planners’ reality",
+            "Gives a feasible effort"
+          ]
+        }
+      },
+      "sayIt": "Explain to a sponsor in 60 seconds what Analyse means in a system cut-over and what you ask at the tollgate.",
+      "terms": [
+        {
+          "term": "Fit-gap",
+          "def": "The comparison of a new solution with the requirements and the current process: fits, fits after a change, or does not fit."
+        },
+        {
+          "term": "Dependencies",
+          "def": "Something that must be ready before something else can start, such as a supplier interface."
+        },
+        {
+          "term": "Delivery",
+          "def": "A project that delivers something new, such as a line move or an ERP roll-out, and does not improve a running process."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.outside",
+      "gist": "A verified cause can lie outside your scope; bring it to the sponsor with evidence and options, and look for more than one cause.",
+      "title": "Causes outside your scope",
+      "pre": [
+        {
+          "q": "Deming estimated that about 94% of troubles belong to the system and not to the people. What follows for the question who made the error?",
+          "options": [
+            "You first ask what in the system made the error likely, before you look at the person",
+            "You look for the person with most errors, as the other 6% stays with people",
+            "You drop the question, since errors are unavoidable in any system",
+            "You report the error to the person’s manager so that he or she can adjust"
+          ],
+          "answer": "You first ask what in the system made the error likely, before you look at the person",
+          "why": "If most troubles belong to the system, a cause is more likely in the system. The 94% is Deming’s estimate, not a measured law; it is a reason to look at the system first."
+        }
+      ],
+      "teach": [
+        "In Analyse the verified cause often lies outside the project’s reach: in another department, in a policy or in a decision of the sponsor. Deming estimated that about 94% of troubles belong to the system, which management owns, and about 6% to special causes. Read that as his judgement, not a measurement. In the Stuck module the lesson Causes below the surface applies this to a project; here it is the client’s process.",
+        "“Human error” is not a root cause. It stops the search at the person. Just culture (Dekker) asks what made the error likely: an unclear form, time pressure, a screen that hides a field. Name the condition, not the person. People stop sharing facts when Analyse turns into a hunt for someone to blame.",
+        "There is often more than one cause. 5 why follows one path; Card (2017) criticised it for exactly that reason: the answer depends on who asks, the chain stops where the asker can act and causes that work together stay out of sight. Use 5 why for a simple chain and the fishbone with data for the rest. In the late requests, incomplete forms and design capacity are both contributing causes; fixing one leaves the other.",
+        "If a cause lies outside your scope, do not hide it and do not surprise the sponsor. Take the evidence to the owner first, in private, with a question: “whose number is this?” Then to the sponsor before the tollgate, with the cause and its size, what lies inside the scope and options with the cost of each: change the scope, ask the owner to act, or accept the limit. That is how you keep the sponsor.",
+        "Questions a senior asks: who owns this cause? What do the data show and how sure are we? What can we do inside our scope that still moves the Y? What does the sponsor lose if we say it? Is the policy there for a reason, for instance a rule of the regulator? You do not tackle every cause outside the scope: a legal rule stays, and you plan around it."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "The 3.6 days of waiting before design turn out to come from two causes: 1.5 days from a priority rule of the management team (large projects, family B, go first) and 2.1 days from incomplete requests that wait for missing data. The design manager says: “planners enter incomplete data, that is their mistake.” Your scope is the request process of family A. The sponsor is the head of the unit, who introduced the rule two years ago.",
+        "ask": "What do you take to the tollgate, and whom do you talk to in which order?",
+        "reveal": "Two causes, not one: the rule is 1.5 of the 3.6 days (42%), the incomplete requests 2.1 days (58%). The second lies inside your scope: change the form and the check at intake, so that a request without drawing does not go on. The rule belongs to the sponsor.\n\nOrder: first the design manager, in private, with the numbers and the question what his team needs. Then the sponsor before the tollgate, in private, with three options: change the rule, a fast lane for family A next to the rule, or accept 1.5 days and put it in the business case. Do not write “planners enter incomplete data” but “the form lets a request through without a drawing”."
+      },
+      "said": "What you hear on projects: “This is human error. Train the people and it is solved.”",
+      "recall": [
+        {
+          "q": "Verified: a priority rule of the sponsor costs 1.5 of the 3.6 days of waiting. The sponsor meets you weekly. What is the best way to bring this to the tollgate?",
+          "kind": "best",
+          "options": [
+            "Present it at the tollgate with the other findings, so that the steering group can decide with the full information in one go",
+            "Show the evidence and three options with costs in private beforehand, and meanwhile work on what lies inside the scope",
+            "Leave the rule out of the report, since the sponsor introduced it himself",
+            "Have the design manager present it first, since he knows the effect best"
+          ],
+          "answer": "Show the evidence and three options with costs in private beforehand, and meanwhile work on what lies inside the scope",
+          "close": "Present it at the tollgate with the other findings, so that the steering group can decide with the full information in one go",
+          "why": "In private beforehand with options lets the sponsor keep face and the project keep moving. The steering group first is the close alternative and wins when the sponsor wants everything in the group or the decision lies with the group."
+        },
+        {
+          "q": "A pareto in the report puts “human error” at the top, with 38% of the returns. Which question do you ask first?",
+          "options": [
+            "Which employees make the most errors, so that they can be coached",
+            "What made the error likely: the form, the screen or the time pressure",
+            "Whether the training material is up to date, since errors point to a training gap",
+            "How many errors per employee are acceptable, as a target for Improve"
+          ],
+          "answer": "What made the error likely: the form, the screen or the time pressure",
+          "why": "Human error is a description, not a cause. The question about the conditions finds something you can change. Coaching, training and a norm per person leave the system untouched."
+        },
+        {
+          "q": "A team’s 5-why chain ends at “too few planners”. The data show that requests are also late in weeks with full staffing. What does that mean?",
+          "options": [
+            "That the chain and the data contradict one another, so the data are unreliable",
+            "That the team has not yet asked the fifth why",
+            "That there are more contributing causes and the chain missed at least one",
+            "That staffing plays no role and can come off the list"
+          ],
+          "answer": "That there are more contributing causes and the chain missed at least one",
+          "why": "Late requests with full staffing show that staffing does not explain everything: more causes work together. Staffing may still contribute, so dropping it goes too far."
+        },
+        {
+          "q": "A verified cause is the legal term of 12 working days for the municipality’s permit, 30 requests per half year. Your project cannot change it. What do you do?",
+          "options": [
+            "You ask the municipality to shorten the term and make that a project goal",
+            "You leave the cause out of the report, because the project can do nothing about it",
+            "You widen the scope to the municipality, so that the project can remove the cause",
+            "You plan around it: you request the permit earlier and show it in the lead time"
+          ],
+          "answer": "You plan around it: you request the permit earlier and show it in the lead time",
+          "why": "A legal term stays; you can request earlier and report honestly. Asking the municipality, hiding the cause or stretching the scope are attempts to change something the project does not control."
+        }
+      ],
+      "situation": {
+        "scene": "Your analysis shows that a priority rule the head of the unit introduced two years ago causes 1.5 of the 3.6 days of waiting. That head is your sponsor. The tollgate is next week.",
+        "ask": "What do you tell the sponsor, and when?",
+        "model": "“I want to show you something before Thursday, in private. The rule costs family A 1.5 days; I have the numbers. There are three options: adjust the rule, a fast lane next to it, or accept it and put it in the business case. Which fits what you want to achieve?”",
+        "rubric": [
+          "Chooses the moment and place, before the tollgate",
+          "Brings the number and three options to the sponsor",
+          "Asks what the sponsor wants to achieve"
+        ],
+        "pushback": {
+          "lines": [
+            "“That rule is there for a reason. You are attacking my policy.”",
+            "“Leave this out of the report. We will solve it ourselves.”"
+          ],
+          "model": "“I believe the rule has a reason, and I want to hear it. I am not attacking the policy, I am showing what it costs. I cannot leave it out of the report, because the tollgate signs for what we know. We can decide together how we bring it.”",
+          "rubric": [
+            "Asks for the rule’s reason",
+            "Separates the policy from what it costs",
+            "Stays honest and offers to phrase it together"
+          ]
+        }
+      },
+      "sayIt": "Explain in 60 seconds how you bring a cause that lies with the sponsor to the tollgate without losing the sponsor.",
+      "terms": [
+        {
+          "term": "System",
+          "def": "A cause in the organisation’s policy, set-up or resources, which management owns and not the individual employee."
+        },
+        {
+          "term": "Contributing causes",
+          "def": "Several causes that together create the problem, so that fixing one is not enough."
+        },
+        {
+          "term": "Just culture",
+          "def": "An approach in which you ask what made an error likely, and not who made it, so that people keep sharing facts."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.pareto",
+      "gist": "A pareto chart sorts the categories from large to small and adds up the shares, so you see where most of the problem sits.",
+      "title": "Reading a pareto chart",
+      "pre": [
+        {
+          "q": "A team counted the reason for 200 late requests: 68, 54, 30, 22, 12, 8 and 6 for seven reasons. Which chart shows at a glance where most of the problem sits?",
+          "options": [
+            "A line chart of the number of late requests per week",
+            "A pie chart of the seven reasons, with the percentage in the slices",
+            "A pareto chart: bars from large to small with a cumulative line",
+            "A scatter plot of reason against lead time"
+          ],
+          "answer": "A pareto chart: bars from large to small with a cumulative line",
+          "why": "Sorted bars with a cumulative line show directly where most of it sits. A pie shows the shares but no order or running total, and a line per week or a scatter plot answer another question."
+        }
+      ],
+      "teach": [
+        "In DMAIC the pareto chart belongs to Analyse: it takes the counts from Measure and shows where most of the problem sits. It is a bar chart with the bars sorted from large to small and a line that adds up the shares. The bars give the count per category; the line gives the cumulative percentage from left to right, on a right-hand axis from 0 to 100%.",
+        "An example: 200 late requests, counted per reason. Incomplete data 68 (34%), design capacity 54 (61% cumulative), municipality permit 30 (76%), crew planning 22 (87%), quote revised 12 (93%), customer slow to respond 8 (97%) and other 6 (100%). After two bars the line is at 61%, after three at 76%: it bends there, because the next bars each add less than 12 percentage points.",
+        "Juran called the few categories that cause most of the loss “the vital few”, and the rest the trivial many. The name comes from Pareto, who noted that about 80% of the land in Italy belonged to 20% of the owners. The 80/20 rule is a rule of thumb, not a law: sometimes two categories make 90%, sometimes five make only 60%. Read the bend: where the line flattens, the next bars add little.",
+        "What the chart does not say. Count is not importance: a bar of a few expensive cases may weigh more than a long bar of small ones (the next lessons). It says where, not why. And a flat chart, without a clear bend, says that there are no vital few. On the shop floor it stands beside the check sheet and the run chart in Engineering Quality, the lesson Seeing the data: check sheet, Pareto and run chart."
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "You look at the planners’ log: for 200 late requests of family A the reason is noted. You count, sort and add up: 68, 122, 152, 174, 186, 194 and 200. As a percentage: 34%, 61%, 76%, 87%, 93%, 97% and 100%.\n\nYou read: three of the seven reasons cause 76% of the late requests. Those three are the vital few for Analyse. The other four together are 24%. You now know where to look, but not why: that needs the next step."
+      },
+      "said": "What you hear on projects: “They are all separate causes. Everything is equally important.”",
+      "recall": [
+        {
+          "q": "The bars of a pareto are 68, 54, 30, 22, 12, 8 and 6 (total 200). At which cumulative percentage is the line after the second bar?",
+          "number": 61,
+          "tolerance": 0.5,
+          "unit": "%",
+          "why": "68 + 54 = 122 and 122 ÷ 200 = 0.61, so 61%. The line adds up the bars from left to right.",
+          "hint": "Add the first two bars and divide by the total."
+        },
+        {
+          "q": "What does the line in a pareto chart show?",
+          "options": [
+            "The cumulative share of the total after each bar, from left to right",
+            "The trend of the count per category over time, to see whether it improves",
+            "The average count per category",
+            "The target each category has to reach"
+          ],
+          "answer": "The cumulative share of the total after each bar, from left to right",
+          "why": "The line is the cumulative percentage. A trend over time belongs to a run chart; an average or target is not in a pareto."
+        },
+        {
+          "q": "What did Juran mean by “the vital few” in a pareto chart?",
+          "options": [
+            "The categories customers complain about most",
+            "The categories that are cheapest to fix",
+            "The categories above the 80% line, whatever they cost to remove",
+            "The first few categories that together cause most of the loss"
+          ],
+          "answer": "The first few categories that together cause most of the loss",
+          "why": "The vital few are the first categories that together make most of the loss. Complaints, cost of fixing and a fixed 80% line are different questions."
+        },
+        {
+          "q": "The cumulative percentages are 34, 61, 76, 87, 93, 97 and 100. Where is the bend?",
+          "options": [
+            "Around the third and fourth bar, where the line passes 76% and 87% and flattens",
+            "At the first bar, because it is the largest",
+            "At the last bar, because the line reaches 100% there and the whole total has been counted",
+            "Nowhere: a bend exists when a bar drops below 5%"
+          ],
+          "answer": "Around the third and fourth bar, where the line passes 76% and 87% and flattens",
+          "why": "The line rises fast to 76% and 87% and then creeps to 100% in small steps: that is the bend. The first bar is large, but that is no bend, and a fixed limit of 5% does not exist."
+        }
+      ],
+      "situation": {
+        "scene": "You show the planners the pareto chart of the 200 late requests. A planner says: “Those are seven separate causes. We have to fix them all, otherwise the problem stays.”",
+        "ask": "What do you say?",
+        "model": "“Seven causes, yes, but they do not weigh the same. Three together are 76% of the late requests. If we tackle those three, most of it goes away. We keep the rest on a list for later. We have only three weeks, and this puts them where they pay off most.”",
+        "rubric": [
+          "Acknowledges that there are seven",
+          "Names the weight: three together 76%",
+          "Links it to limited time"
+        ],
+        "pushback": {
+          "lines": [
+            "“But then the other 24% stays. Is that not sloppy?”",
+            "“My cause is not in the first three. So my work does not count.”"
+          ],
+          "model": "“It stays on the list, not in the bin: when the three are done, we count again and see what comes to the top. Your cause counts; right now it is smaller than the first three, so we tackle it later.”",
+          "rubric": [
+            "Keeps the rest visible on a list",
+            "Promises to count again",
+            "Takes the planner’s feeling seriously"
+          ]
+        }
+      },
+      "sayIt": "Explain to a planner in 60 seconds how you find the vital few in a pareto chart and why you do not fix everything at once.",
+      "terms": [
+        {
+          "term": "Pareto chart",
+          "def": "A bar chart with the categories from large to small and a line that adds up the shares."
+        },
+        {
+          "term": "Vital few",
+          "def": "The few categories that together cause most of the loss (Juran)."
+        },
+        {
+          "term": "80/20 rule",
+          "def": "The rule of thumb that about 80% of the effect comes from 20% of the causes; not a law."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.split",
+      "gist": "You build a pareto from the data plan: fix the categories, count, sort, add up, then stratify by the factors from Measure.",
+      "title": "Building a pareto and stratifying",
+      "pre": [
+        {
+          "q": "You have a spreadsheet of 200 records of late requests and a column with the reason as free text. You want to make a pareto. What do you do first?",
+          "options": [
+            "Sort the records by reason and take the longest group as the first bar",
+            "Fix a list of categories and link each record to one category",
+            "Compute the cumulative percentages on the free text",
+            "Split the records by region to see which region scores worst"
+          ],
+          "answer": "Fix a list of categories and link each record to one category",
+          "why": "Without fixed categories you count loose sentences. First categories, then count, sort and add up; stratifying comes after."
+        }
+      ],
+      "teach": [
+        "Start from the records in the data plan of Measure. First fix the categories: each record belongs to exactly one, they do not overlap and “other” stays small. Then count, with a tally sheet or from the system. If you have free text, read a sample of 30 records and build the categories from what you see; let a second person classify ten records to check they agree.",
+        "Sort from large to small, with “other” always last, even if its count is larger than a small category. Compute the cumulative percentage: 68 of 200 is 34%; 68 + 54 = 122 is 61%; with 30 added it is 152 or 76%. Choose the vital few where the line bends, around 70 to 80%, and say why you stop there. Here that is three: 76%.",
+        "Then stratify. Stratifying is splitting the data by a factor to see whether the problem piles up in one group. Use the factors you collected in Measure: shift, region, request type, channel. Split the largest bar: of the 68 incomplete requests, 50 (74%) come via paper or e-mail, while that channel is 40% of all requests. That is a concentration.",
+        "A concentration is a clue, not proof: it shows where to look next. Mind the limits. If the factors are not in the data plan you cannot stratify, so that had to happen in Measure. With too few records per group a split says nothing. And add the source and period to every chart: a pareto without those two cannot be checked."
+      ],
+      "pictures": [
+        {
+          "id": "pm.analyse.split.pareto",
+          "after": "example",
+          "alt": "Table of the pareto of 200 late requests: per reason the count and the cumulative percentage, from 34% to 100%."
+        }
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "You build the pareto from the log of 200 late requests of family A. Categories: incomplete data 68, design capacity 54, municipality permit 30, crew planning 22, quote revised 12, customer slow to respond 8, other 6. Total 200.\n\nCumulative: 34%, 61%, 76%, 87%, 93%, 97%, 100%. The vital few are the first three, 76%. You split the largest bar by channel: 50 of the 68 incomplete requests come via paper or e-mail, 74% while that channel is 40% of the requests. You note the source (planning log) and the period (six months)."
+      },
+      "said": "What you hear on projects: “We already have the figures, it is just a few percent per region.”",
+      "recall": [
+        {
+          "q": "A team counted 120 returned quotes: wrong tariff 42, missing site data 30, wrong customer details 24, discount not approved 12, template 8, other 4. What cumulative percentage do the first three have together?",
+          "number": 80,
+          "tolerance": 0.5,
+          "unit": "%",
+          "why": "42 + 30 + 24 = 96 and 96 ÷ 120 = 0.80, so 80%. Add first, then divide by the total of 120.",
+          "hint": "Add the first three and divide by 120."
+        },
+        {
+          "q": "Of the 30 quotes with missing site data, 24 come from region North, which supplies 25% of all requests. What do you read from this?",
+          "options": [
+            "That region North is the cause and that the staff there need extra training",
+            "A concentration: 80% comes from a region with 25% of the volume, so look at what North does differently",
+            "That the split is too small to say anything, because 24 is a small number",
+            "That the pareto is wrong, because a region with 25% of the volume cannot cause 80%, so the data must be redone"
+          ],
+          "answer": "A concentration: 80% comes from a region with 25% of the volume, so look at what North does differently",
+          "why": "24 of 30 is 80%, with 25% of the volume: a clear concentration. It is a clue to where you look, not proof of a cause or of a training need; 24 records are enough for such a difference."
+        },
+        {
+          "q": "Why do you always put the category “other” as the last bar in a pareto, even if its count is larger than that of a small category?",
+          "options": [
+            "Because it is a collection of small cases; among the bars it would look like one real cause",
+            "Because otherwise the cumulative percentages do not reach 100%",
+            "Because other holds no records worth counting",
+            "Because the chart must run from important to unimportant from left to right, and that holds for other too"
+          ],
+          "answer": "Because it is a collection of small cases; among the bars it would look like one real cause",
+          "why": "“Other” is not a cause but a leftover group. In last place it does not pose as one cause. The percentages also add up if it sits elsewhere, and it is not unimportant by definition: it has to stay small."
+        },
+        {
+          "q": "You have free text as the reason in 200 records and no categories yet. What is the most sensible order?",
+          "options": [
+            "Count, think up categories, sort and then have a second person check",
+            "Build categories from a sample, classify, let a second person check ten, then count and add up",
+            "Count the words that occur most and make a bar per word",
+            "Let the most experienced planner classify the records, since he knows the work and the jargon of the field"
+          ],
+          "answer": "Build categories from a sample, classify, let a second person check ten, then count and add up",
+          "why": "Categories from the data, classifying and a check by a second person give a pareto others can verify. Counting words or letting one experienced planner judge is not reproducible."
+        }
+      ],
+      "situation": {
+        "scene": "You show the pareto of 200 records. The design manager says: “This is based on the planners’ log, and they write down what suits them. I do not trust it.”",
+        "ask": "What do you say?",
+        "model": "“It is right that you ask. I will show the source and the categories, and a second person classified ten records separately: eight times the same result. Would you check five records yourself? If the log has an error, I will count again before we decide anything.”",
+        "rubric": [
+          "Takes the doubt seriously",
+          "Shows the source and a check",
+          "Offers to count again if there is an error"
+        ],
+        "pushback": {
+          "lines": [
+            "“Is eight of ten not good enough? Two differences is a lot.”",
+            "“I want the split per planner, then we see who is sloppy.”"
+          ],
+          "model": "“Agreed: eight of ten is barely enough, so I will sharpen the two categories that differ and have a third person check. I do not split per planner: this is about the process, and the data are per team and channel.”",
+          "rubric": [
+            "Admits eight of ten is tight",
+            "Improves the definitions, not the counts",
+            "Refuses a split by person, with a reason"
+          ]
+        }
+      },
+      "sayIt": "Explain in 60 seconds how you build a pareto from 200 records and why you stratify afterwards.",
+      "terms": [
+        {
+          "term": "Stratify",
+          "def": "Splitting the data by a factor, such as region or channel, to see whether the problem piles up in one group."
+        },
+        {
+          "term": "Tally sheet",
+          "def": "A simple form on which you make a mark per category, so that the count is ready at once."
+        },
+        {
+          "term": "Cumulative percentage",
+          "def": "The share of the total that the bars up to and including the current bar have together."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.weighted",
+      "gist": "A pareto by days can reverse one by count; a second level, a large other bar or a flat chart each change what you do.",
+      "title": "Pareto on what counts",
+      "pre": [
+        {
+          "q": "A pareto by count puts “incomplete data” at the top of the late requests. The sponsor finds lost days more important than the number. What is the most sensible reaction?",
+          "options": [
+            "Tackle the incomplete data bar, because it is the largest",
+            "Make a second pareto in which you weigh each bar with the average days lost",
+            "Leave the pareto as it is, because counts are objective and days an estimate",
+            "Merge the bars into one bar, so that it is about the total"
+          ],
+          "answer": "Make a second pareto in which you weigh each bar with the average days lost",
+          "why": "Count, cost and time answer different questions. Weigh with the unit the sponsor counts. Leaving the first pareto ignores the question and merging gives no choice."
+        }
+      ],
+      "teach": [
+        "Count, cost and time each answer another question. A pareto by count shows what goes wrong most often; a pareto by cost or lost days shows what costs most. Choose the unit that the goal from Define counts. A weighted pareto multiplies the count by the average weight per case (days, euros). Averages come from samples; say so.",
+        "An example: the same 200 late requests. Incomplete data 68 × 2 days = 136, design capacity 54 × 5 = 270, permit 30 × 12 = 360, planning 22 × 4 = 88, revised quote 12 × 3 = 36, customer slow 8 × 2 = 16, other 6 × 3 = 18. Total 924 days. On days the permit is at the top (39%), then design (68% cumulative), then incomplete (83%).",
+        "A second level: look inside the top bar. Of the 68 incomplete requests, 29 lack the cable drawing, 17 the identity data, 12 the photo of the meter cupboard and 10 something else. Making a drawing mandatory in the form tackles 43% of that bar. A pareto inside a bar is the way from “incomplete” to something you can change.",
+        "Traps. An “other” bar above 10% hides categories: read the records, name the recurring ones and count again. If categories change halfway, for example through a new form, mark the date and count the two periods apart. If it is a flat pareto, for example seven bars of 11 to 17%, there are no vital few: split by where, when and who (is/is-not, Engineering Improve: Is/is-not and stratification) or look at the process itself."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "The planners count the 200 late requests by number: incomplete data 68 (34%), design capacity 54, permit 30, planning 22, revised quote 12, customer slow 8, other 6. The average delay per case is 2, 5, 12, 4, 3, 2 and 3 days. The sponsor wants to shorten the lead time. Your scope is the unit’s request process; the permit belongs to the municipality.",
+        "ask": "Which pareto do you show the sponsor, and what do you do with the top bar?",
+        "reveal": "You show both, because the sponsor wants a shorter lead time: on days lost (total 924) the permit is at the top with 360 (39%), design 270 (29%, cumulative 68%), incomplete 136 (15%, cumulative 83%). On count, incomplete is at the top. The permit is not yours; within your scope design capacity is the largest bar on days, incomplete the largest on count and the cheapest to tackle.\n\nYou split the bar of 68 incomplete requests by what is missing: cable drawing 29, identity data 17, meter cupboard photo 12 and other 10. A mandatory drawing in the form tackles 29 of the 68 (43%). State it honestly: days are averages from a sample of 20 requests."
+      },
+      "said": "What you hear on projects: “The biggest bar is the biggest problem. Tackle that.”",
+      "recall": [
+        {
+          "q": "The sponsor wants to shorten the lead time of family A. A pareto by count puts incomplete data at the top, one by lost days the municipality’s permit. Your scope is the request process. What is the best choice?",
+          "kind": "best",
+          "options": [
+            "Use the pareto by count and tackle incomplete data, because it lies inside your scope and you are responsible for it",
+            "Use the pareto by days and pick the largest bar on days inside your scope, with the permit as a plan around it",
+            "Merge both paretos into one list and let the sponsor choose which bars he wants",
+            "Tackle the permit first, because it costs the most days"
+          ],
+          "answer": "Use the pareto by days and pick the largest bar on days inside your scope, with the permit as a plan around it",
+          "close": "Use the pareto by count and tackle incomplete data, because it lies inside your scope and you are responsible for it",
+          "why": "The sponsor counts lead time, so days; inside your scope that is design capacity, with a plan around the permit. By count is the close alternative and wins if the goal counts complaints or rework."
+        },
+        {
+          "q": "Design capacity causes 54 late requests with an average delay of 5 days; the total is 924 lost days. What percentage of the lost days is that?",
+          "number": 29.2,
+          "tolerance": 0.3,
+          "unit": "%",
+          "why": "54 × 5 = 270 days and 270 ÷ 924 = 0.292, so 29.2%. First multiply by the delay, then divide by the total.",
+          "hint": "Multiply 54 by 5 and divide by 924."
+        },
+        {
+          "q": "In a pareto the “other” bar is 30%, larger than the first named bar. What do you do?",
+          "options": [
+            "Leave it: “other” sits last and the first three bars are clear",
+            "Read the records in “other”, name the recurring reasons and count again",
+            "Move it to the front, so that the sponsor sees the largest bar at once",
+            "Take it out of the pareto, because it is noise"
+          ],
+          "answer": "Read the records in “other”, name the recurring reasons and count again",
+          "why": "An “other” bar of 30% hides categories; reading, naming and recounting makes the chart usable. Leaving it leaves 30% of the problem unnamed, moving it forward suggests one cause and removing it falsifies the totals."
+        },
+        {
+          "q": "Seven categories are 17%, 16%, 15%, 15%, 14%, 12% and 11% of the late requests. What do you do?",
+          "options": [
+            "Split by where, when and who, or look at the whole process, because no category stands out",
+            "Take the first two bars, since the chart sorts them to the left and together they give 33% of the total",
+            "Collect more records until one bar stands out",
+            "Merge the three smallest categories into a bar of 37%"
+          ],
+          "answer": "Split by where, when and who, or look at the whole process, because no category stands out",
+          "why": "A flat chart has no vital few: split differently or look at the process. Taking the first two is chance, more records do not change a real flatness, and merging invents a bar."
+        }
+      ],
+      "situation": {
+        "scene": "The design manager sees the pareto by days: design capacity is the second bar with 29%. He says: “You chose the unit in which my team scores badly. By count I am second.”",
+        "ask": "What do you say?",
+        "model": "“I show both, side by side. The sponsor wants a shorter lead time, so days: that is the reason for the choice, not your team. By count incomplete is first, and that sits at intake. If you find another weighing better, I will show that.”",
+        "rubric": [
+          "Shows both paretos",
+          "Gives the reason for the unit, from the goal",
+          "Is open to another weighing"
+        ],
+        "pushback": {
+          "lines": [
+            "“The days are averages. An average of five for design is too high.”",
+            "“This makes my team the problem. It is the requests.”"
+          ],
+          "model": "“That may be: the average comes from 20 requests. Let us check ten together; if that gives 4 days, the bar falls to 24%. It is not your team but the queue, and it grows because of incomplete requests.”",
+          "rubric": [
+            "Confirms it is a sample",
+            "Proposes checking together with a number",
+            "Separates team from queue"
+          ]
+        }
+      },
+      "sayIt": "Explain to a sponsor in 60 seconds why a pareto by count and one by lost days can put another bar at the top.",
+      "terms": [
+        {
+          "term": "Weighted pareto",
+          "def": "A pareto in which each bar is the count times the average weight per case, such as days or euros."
+        },
+        {
+          "term": "Second level",
+          "def": "A pareto inside the top bar, to see which part of the category you can change."
+        },
+        {
+          "term": "Flat pareto",
+          "def": "A pareto without a clear bend, in which no category stands out."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.rescope",
+      "gist": "The pareto is a reason to narrow the scope at the tollgate; a flat one points at the system and calls for redesign.",
+      "title": "What the pareto does to your scope",
+      "pre": [
+        {
+          "q": "At the Analyse tollgate the pareto shows that two of the seven categories cause 61% of the late requests. The sponsor wants to keep the project scope unchanged “to be safe”. What is the main risk of that?",
+          "options": [
+            "The effort spreads over categories that together are 39%, and the two largest get too little",
+            "The sponsor will be less satisfied later because the project costs more than planned",
+            "The municipality’s permit lies outside the scope and so does not appear in the report",
+            "The pareto loses its meaning, because a wide scope adds new categories"
+          ],
+          "answer": "The effort spreads over categories that together are 39%, and the two largest get too little",
+          "why": "The pareto says where the loss sits; a wide scope spreads the effort over the rest. Costs, the permit and new categories are side issues for this question."
+        }
+      ],
+      "teach": [
+        "At the end of Analyse the pareto often says the scope from Define was wider than the loss. That is a reason to narrow: the effort goes to the categories that carry 61% of the problem. It runs through the sponsor, at the tollgate, as a conscious rescoping: scope, goal and plan change on paper. The lessons Adjust course or stop and Controlling changes in the Run module cover the procedure.",
+        "Check the goal against the pareto. The goal was to go from 33% to 15% late requests, with 600 requests per half year: from 200 to 90 late. So 110 of the 200 (55%) have to go. The two largest categories have 122 together. So the two fixes must remove 110 of the 122 (90%). Say it out loud: either the goal is at risk, or the scope grows, or the goal moves. At 20% late (120) it is 80 of the 200, so 66% of those two.",
+        "Politics: whoever is at the top feels singled out. Name the category as a step in the process (“waiting for design capacity”), not as a department (“design”). Show the numbers first to those they touch. And ask the sponsor why he wanted the wide scope: sometimes there is a reason, such as a promise to the board, that you then have to include in the plan.",
+        "A flat pareto, with no vital few, points at the system: the process as a whole, not a fault in one place. The answer is then a redesign of the flow, not seven repairs. Say so at the tollgate and let the sponsor choose between redesign, a smaller goal or stopping. An improvement that pulls at seven small bars costs a lot and delivers little."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "The charter: the late requests of family A from 33% to 15%. With 600 requests per half year that is 200 late now. After Analyse: incomplete data 68 and design capacity 54, together 122; permit 30, planning 22, the rest 26. The sponsor wants to keep the scope. The design manager says: “Why am I at the top? We are the only department that is always on time.”",
+        "ask": "What do you propose at the tollgate, and how do you handle the design manager?",
+        "reveal": "You propose to narrow the scope to the two categories that carry 122 of the 200 (61%). The goal of 15% means 90 late, so 110 fewer; the two fixes must remove 110 of the 122, 90%. That is tight. You put the choice: keep the goal with a risk of missing it, move the goal to 20% (80 fewer, 66% of the two) or widen the scope.\n\nYou talk to the design manager first, in private, and you call the bar “waiting for design capacity”: a step in the flow, which arises from incomplete requests and fixed weeks. His team performs; the queue does not. You ask him to help think about the solution."
+      },
+      "said": "What you hear on projects: “Keep the scope as it is. If we find something new later, we have it covered.”",
+      "recall": [
+        {
+          "q": "After Analyse two categories carry 122 of the 200 late requests. The sponsor wants to keep the wide scope for fear of criticism from the board. What is the best reaction?",
+          "kind": "best",
+          "options": [
+            "Keep the wide scope and put the two categories as a priority in the plan, so that nobody loses anything",
+            "Ask to narrow the scope, with an honest explanation to the board of what 61% of the problem means",
+            "Narrow the scope quietly and mention it first in the final report",
+            "Start a second project for the other five categories, so that the wide scope stays"
+          ],
+          "answer": "Ask to narrow the scope, with an honest explanation to the board of what 61% of the problem means",
+          "close": "Keep the wide scope and put the two categories as a priority in the plan, so that nobody loses anything",
+          "why": "Narrowing with an explanation to the board is honest and gives the two categories the effort. A wide scope with priority is the close alternative and wins if the board requires the wide scope and the effort is split anyway."
+        },
+        {
+          "q": "The goal is to go from 33% to 15% late requests, with 600 requests per half year. Now 200 are late. How many late requests must disappear?",
+          "number": 110,
+          "tolerance": 1,
+          "unit": "",
+          "why": "15% of 600 is 90, so 200 − 90 = 110. That is 55% of the current late requests.",
+          "hint": "Compute 15% of 600 and subtract from 200."
+        },
+        {
+          "q": "A pareto shows seven bars of 10 to 18% and no bend. The sponsor asks for an improvement plan per bar. What do you say?",
+          "options": [
+            "We will, but the largest three get more time",
+            "That the problem sits in the flow: a redesign, a smaller goal or stopping",
+            "That the pareto does not work and that we must go back to Measure to count again",
+            "That a plan per bar is possible, but the goal then gets lower"
+          ],
+          "answer": "That the problem sits in the flow: a redesign, a smaller goal or stopping",
+          "why": "Without vital few, pulling at separate bars helps little; the system must change. Going back to Measure is too much and a plan per bar with a lower goal is still seven repairs."
+        },
+        {
+          "q": "The top bar is “design” at 27%. The design manager attends the presentation. What is the best name for the bar?",
+          "options": [
+            "“Design”, because that is how it stands in the log and changing it looks like glossing over",
+            "“Waiting for design capacity”, a step in the flow, after you showed it to him in private",
+            "“Other”, so that nobody feels singled out",
+            "“Design, understaffed”, so that the cause is clear at once"
+          ],
+          "answer": "“Waiting for design capacity”, a step in the flow, after you showed it to him in private",
+          "why": "Naming a step in the flow and showing it first in private respects the manager and stays honest. “Other” falsifies the pareto, “understaffed” is an assumption about the cause and “design” singles out the department."
+        }
+      ],
+      "situation": {
+        "scene": "The Analyse tollgate is tomorrow. The sponsor says: “Keep the scope, the board does not want a smaller project. And do not put ‘design’ at the top: the design manager sits in the steering group.”",
+        "ask": "What do you say?",
+        "model": "“I leave the pareto as it is, otherwise the steering group signs for a picture that is not right. I call the bar ‘waiting for design capacity’ and I will see the manager first this afternoon. For the scope I put three choices with the costs, so that the board sees that narrowing keeps the goal achievable.”",
+        "rubric": [
+          "Refuses to adjust the pareto, with a reason",
+          "Names the bar as a step and shows the manager first",
+          "Puts three scope choices with costs"
+        ],
+        "pushback": {
+          "lines": [
+            "“Then my own charter was wrong. The board must not hear that.”",
+            "“You are making the project smaller and my role too.”"
+          ],
+          "model": "“The charter was right with what we knew then; now we know more, and that is the purpose of Analyse. Your role does not get smaller: you decide on a sharper project that can reach its goal. I will help you find the words for the board.”",
+          "rubric": [
+            "Places the charter in what was known then",
+            "Rephrases the sponsor’s role positively",
+            "Offers help with the message"
+          ]
+        }
+      },
+      "sayIt": "Explain to a sponsor in 60 seconds why a pareto at the tollgate is a reason to narrow the scope and what that means for the goal.",
+      "terms": [
+        {
+          "term": "Rescoping",
+          "def": "Deliberately and in writing changing scope, goal and plan with the sponsor, for example at a tollgate."
+        },
+        {
+          "term": "Tollgate",
+          "def": "The decision moment at the end of a phase at which the sponsor signs for what the phase delivered."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.hypothesis",
+      "gist": "A cause is a hypothesis until data back it; you ask what you would see if it were true and what if it were not.",
+      "title": "A cause is a hypothesis",
+      "pre": [
+        {
+          "q": "A planner says: “The requests are late because paper forms arrive incomplete.” Nothing has been counted yet. What is that statement?",
+          "options": [
+            "A fact, because the planner works with the forms daily and sees it happen himself",
+            "A root cause, because it names a concrete cause",
+            "A hypothesis: a testable statement that data can confirm or refute",
+            "An open question, because nobody has measured it yet"
+          ],
+          "answer": "A hypothesis: a testable statement that data can confirm or refute",
+          "why": "A concrete, testable statement without data is a hypothesis. Experience does not make it a fact; an open question is a question without a statement."
+        }
+      ],
+      "teach": [
+        "In DMAIC a cause in Analyse is a hypothesis for as long as data do not back it. It is a proposal you can test, not an outcome. That is no criticism of the team: it keeps you from building Improve on a statement nobody has checked. It connects to the lesson Working with hypotheses in Intake, where hypotheses give structure to the investigation.",
+        "What counts as evidence? A measurement or count from the process, with the same definitions as the baseline, that could have turned out differently. An opinion, however senior, a story about one case or a feeling of “we often see it” is a lead, not evidence. Ask of each piece: could this have shown the opposite?",
+        "Ask two questions before you look at data: what would we see if this were true, and what would we see if it were not? Write both down. If you cannot name anything that would change your mind, it is a belief and not a hypothesis. That keeps you from bending the data to your idea afterwards.",
+        "Keep three lists: facts (measured, with source), theories (hypotheses with their test) and open questions (not yet known). Teams mix them up: a theory repeated three times in a meeting starts to look like a fact. For every statement on the wall, say in which list it belongs."
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "The team has three theories about late requests. A: paper and e-mail forms arrive incomplete more often. B: design is understaffed, so the wait grows with the queue. C: the quote template confuses customers, who then accept slowly.\n\nA: if true, a larger share late for paper than online and more returned requests; if not true, an equal share. B: if true, a longer wait with a longer queue; if not true, no relation. C: if true, a long wait at “customer accepts”; if not true, a short one. From Measure we know that wait is 0.4 days: C is unlikely."
+      },
+      "said": "What you hear on projects: “This is the cause, everybody here knows that.”",
+      "recall": [
+        {
+          "q": "Which statement is a testable hypothesis?",
+          "options": [
+            "Paper and e-mail requests are late more often than online ones, because they arrive incomplete",
+            "The process is slow because people do not care enough and the motivation in the whole team is missing",
+            "Late requests are a problem for the customer",
+            "Design needs more people"
+          ],
+          "answer": "Paper and e-mail requests are late more often than online ones, because they arrive incomplete",
+          "why": "Only the first names a group, a measure and a direction that data can confirm or refute. The other three are a judgement, a finding without a cause and a solution."
+        },
+        {
+          "q": "The theory is: design is understaffed, so the wait grows with the queue. What would you see if it is not true?",
+          "options": [
+            "The wait before design does not change with the number of open requests in the queue",
+            "The wait is longer than the promised ten days week after week, also in weeks with few requests",
+            "The design manager says that his team is understaffed",
+            "The number of returned requests is higher in busy weeks"
+          ],
+          "answer": "The wait before design does not change with the number of open requests in the queue",
+          "why": "If the wait does not move with the queue, that does not support the theory. A wait above ten days or a statement of the manager says nothing about it, and returned requests belong to another theory."
+        },
+        {
+          "q": "In the meeting the head of planning says: “In twenty years it has always been the forms.” How do you record that?",
+          "options": [
+            "As a fact, because he has the most experience with the process",
+            "As a theory with a test next to it, until data show it holds",
+            "Not really, because opinions have no place in Analyse",
+            "As a fact, as soon as two others in the room agree"
+          ],
+          "answer": "As a theory with a test next to it, until data show it holds",
+          "why": "Experience is a good source of theories. A theory with a test keeps the statement serious and testable. Noting it as a fact without data is not possible, and leaving it out wastes knowledge."
+        },
+        {
+          "q": "“Of the 300 requests last quarter, 100 were late” (source: system stamps). In which list does this belong?",
+          "options": [
+            "Facts: it is measured and the source is given",
+            "Theories: it is a statement about the process",
+            "Open questions: the stamps may be wrong",
+            "No list: it is a result of Measure and does not belong in Analyse"
+          ],
+          "answer": "Facts: it is measured and the source is given",
+          "why": "A measured number with a source is a fact. That the stamps may be wrong is a check from Measure, and the baseline belongs in Analyse as the starting point."
+        }
+      ],
+      "situation": {
+        "scene": "In the team meeting an experienced planner says for the third time that it is the forms. Others nod. You want to test it first, and the team lead says: “Everybody knows this, do not make it difficult.”",
+        "ask": "What do you say?",
+        "model": "“I think the planner is right and I want to be able to show it. What would we see if it is true? Paper requests are late more often than online ones. And if not? Then they are late equally often. Counting that takes an afternoon, and then the board knows it too.”",
+        "rubric": [
+          "Admits that the planner may be right",
+          "Says what you would see if it is true and if it is not",
+          "Keeps the test small"
+        ],
+        "pushback": {
+          "lines": [
+            "“If we have to test every theory, we will never do anything.”",
+            "“And if the data show the opposite? Then I have been wrong three times.”"
+          ],
+          "model": "“Not every theory, only the few for which Improve will cost a lot; this is one. And if the data say otherwise, you have found something valuable: a cause we should not tackle, or one we should complement.”",
+          "rubric": [
+            "Limits testing to what costs a lot",
+            "Takes the shame out of a refutation",
+            "Stays respectful"
+          ]
+        }
+      },
+      "sayIt": "Explain to a team lead in 60 seconds why a cause is a hypothesis until data back it, and which two questions you ask.",
+      "terms": [
+        {
+          "term": "Hypothesis",
+          "def": "A testable statement about a cause, which data can show to be right or wrong."
+        },
+        {
+          "term": "Evidence",
+          "def": "A measurement or count from the process, with the same definitions as the baseline, that could have turned out differently."
+        },
+        {
+          "term": "Three lists",
+          "def": "Three separate lists: what is measured, what still has to be tested and what is not yet known."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.evidence",
+      "gist": "Three simple tests with simple numbers: a stratified comparison, a scatter plot and a before-and-after on a run chart.",
+      "title": "Simple evidence",
+      "pre": [
+        {
+          "q": "The theory is: paper and e-mail requests are late more often than online requests. For last quarter you have each request’s channel and whether it was late. What is the simplest test?",
+          "options": [
+            "Put the share of late requests per channel side by side",
+            "Compute the average number of late requests of the whole quarter",
+            "Make a run chart of the weekly number of late requests",
+            "Compare the largest and the smallest week"
+          ],
+          "answer": "Put the share of late requests per channel side by side",
+          "why": "The theory compares two groups, so you put the shares per group side by side. The average, a run chart over time and two single weeks answer another question."
+        }
+      ],
+      "teach": [
+        "First the stratified comparison. Put the share of late requests per group side by side, with the same definition of “late”. Last quarter: online 180 requests, 40 late, so 22%. Paper and e-mail 120 requests, 60 late, so 50%. The difference is 28 percentage points, more than double. That supports the hypothesis, but it does not say why paper lags behind.",
+        "Then the scatter plot. Each dot is a week: on one axis the suspected cause (open requests at design), on the other the effect (wait in days). Read direction and strength, without formulas. If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation. From 20 to 65 open requests the wait rises from 1.5 to 6.4 days: strong and positive.",
+        "Third a before-and-after on a run chart (see Reading a run chart in Close). Take the median of the baseline, for instance 12 weeks with 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7 late requests. Sorted, 8 and 8 are in the middle: median 8. After a check on the form: 5, 4, 6, 5, 3, 5 and 4. Seven points in a row below the median: a shift, since six or more is enough.",
+        "What these three are and are not. They show a pattern that is rarely chance, not proof that the cause works: a relation between two things can come from a third, and a before-and-after can miss another effect. The next lesson is about those traps. Use the three as a first step and state the limitation with them."
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "You test theory A: paper and e-mail forms are late more often. The log of last quarter has 300 requests of family A: online 180, paper or e-mail 120. Of the online requests 40 are late (22%), of paper and e-mail 60 (50%). The same definition of late, the same source, the same quarter.\n\nYou note: “supports the theory: 50% against 22%; does not say why, and channel may relate to request type”. You plan a split by request type and then a small pilot with a check at the form."
+      },
+      "said": "What you hear on projects: “Put it in a chart, then we will see.”",
+      "recall": [
+        {
+          "q": "Paper and e-mail: 120 requests, 60 late. Online: 180 requests, 40 late. What percentage of the online requests is late?",
+          "number": 22.2,
+          "tolerance": 0.2,
+          "unit": "%",
+          "why": "40 ÷ 180 = 0.222, so 22.2%. You divide the late requests by the number of requests of that group, not by the total of 300.",
+          "hint": "Divide 40 by 180."
+        },
+        {
+          "q": "A scatter plot of 10 weeks shows the wait at design rising from 1.5 to 6.4 days as the queue grows from 20 to 65 requests, with dots close to a line. What do you read?",
+          "options": [
+            "A strong positive relation: a longer queue goes with a longer wait",
+            "A weak positive relation: the dots form a cloud without a clear line",
+            "A strong negative relation: a longer queue goes with a shorter wait",
+            "No relation: at a given queue length different waits occur"
+          ],
+          "answer": "A strong positive relation: a longer queue goes with a longer wait",
+          "why": "The dots rise and lie close to a line: strong and positive. Negative would mean falling, weak a wide cloud, and no relation a flat cloud."
+        },
+        {
+          "q": "The median of the baseline is 8 late requests per week. After a check at the form the weeks are 6, 5, 7, 8, 5, 6 and 4. Is there a shift?",
+          "options": [
+            "No: the 8 lies on the median and breaks the run below the median, so there are five points left",
+            "No: a shift needs at least ten points",
+            "Yes: six points in a row below the median; the 8 on the median is skipped",
+            "Yes, but just when the values are at least two below the median"
+          ],
+          "answer": "Yes: six points in a row below the median; the 8 on the median is skipped",
+          "why": "Points on the median are skipped. Without the 8 six points remain below the median: a shift. The break and the minimum of ten are common misunderstandings, and a margin of two is no rule."
+        },
+        {
+          "q": "The baseline has 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7 late requests per week. What is the median?",
+          "number": 8,
+          "tolerance": 0.1,
+          "unit": "",
+          "why": "Sorted: 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 11. The middle values are the sixth and seventh, 8 and 8, so the median is 8.",
+          "hint": "Sort and take the middle of twelve values."
+        }
+      ],
+      "situation": {
+        "scene": "You show the planning manager the comparison: 22% late online, 50% for paper and e-mail. He says: “So paper forms are the problem. Ban them.”",
+        "ask": "What do you say?",
+        "model": "“The numbers support the theory, and the difference is large. But they do not say why paper lags: it may be the form, or the customers who choose paper. I want to see the split by request type first and try a check at the form for four weeks. Banning can follow later, with proof.”",
+        "rubric": [
+          "Acknowledges what the number supports",
+          "Says what it does not prove",
+          "Proposes a small pilot before banning"
+        ],
+        "pushback": {
+          "lines": [
+            "“A four-week pilot is too long. I want a result now.”",
+            "“50% against 22% is clear, is it not? Why more research?”"
+          ],
+          "model": "“Within the pilot you have a first picture after two weeks. The difference is clear, but it does not say that banning helps: customers who choose paper may also send more complicated requests. The pilot shows that before you lose customers.”",
+          "rubric": [
+            "Gives a first result after two weeks",
+            "Explains that a difference is not a cause",
+            "Names what a ban can cost"
+          ]
+        }
+      },
+      "sayIt": "Explain to a manager in 60 seconds how you test a hypothesis with a stratified comparison and what the result does not prove.",
+      "terms": [
+        {
+          "term": "Stratified comparison",
+          "def": "Putting the share or average per group side by side, with the same definition and source."
+        },
+        {
+          "term": "Scatter plot",
+          "def": "A chart in which each dot is a case (here a week), with the suspected cause on one axis and the effect on the other."
+        },
+        {
+          "term": "Shift",
+          "def": "Six or more points in a row on the same side of the median; points on the median do not count."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.traps",
+      "gist": "A relation is not a cause; watch for a third factor, few points and picked weeks, and test by switching the cause on and off.",
+      "title": "Traps in evidence",
+      "pre": [
+        {
+          "q": "In weeks with more incomplete forms the wait before design is longer. A colleague says: “So incomplete forms cause the wait.” What is the first point of doubt?",
+          "options": [
+            "That the data come from the log, and logs are not reliable enough to prove anything",
+            "That a third factor, such as the number of requests per week, can make both rise",
+            "That the wait is an average, and averages are misleading",
+            "That the relation is not large enough to see in a chart"
+          ],
+          "answer": "That a third factor, such as the number of requests per week, can make both rise",
+          "why": "Two things that rise together can have a common cause, such as volume. The source, the average and the visibility are not the core of the doubt."
+        }
+      ],
+      "teach": [
+        "A relation is not a cause. Two things can rise together because a third factor pushes both: in busy weeks there are more incomplete forms and a longer wait, both because of volume. Always ask: what could make both rise, such as volume, season or staff? Split the weeks by that factor and see whether the relation stays.",
+        "More traps. Too few points: four weeks hardly separate chance from a pattern. Regression to the mean: after an extremely bad week a better one usually follows, even without any action; so do not measure the effect of a fix on the worst week only. Picking weeks: whoever starts at the week where it came out well always sees what he is looking for. Fix the period beforehand.",
+        "The strongest test is switching the cause on and off, with a prediction beforehand. Put the check at the form on for four weeks, then off, then on; predict beforehand that the wait at equal volume falls by half a day and rises again. If the effect follows the switch each time, the cause is strong. A small pilot with a prediction is worth more than a lot of passive data.",
+        "When do you call a statistician or Black Belt? When the decision is expensive or irreversible, the effect is small against the week-to-week swing, the data are few or skewed, or several factors influence each other. You decide that, and ask: which test, why that one, what is the p-value and what does the difference mean in days? A p-value is the chance of a difference this size if nothing is going on; under 5% is an agreement, not a law, and it says nothing about importance."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "For eight weeks the team notes the requests per week, the number incomplete and the wait before design. Requests: 20, 22, 25, 25, 30, 32, 35, 38. Incomplete: 4, 4, 5, 5, 6, 6, 7, 8. Wait in days: 2.0, 2.2, 2.6, 2.8, 3.4, 3.7, 4.1, 4.5. The team: “The more incomplete forms, the longer the wait. Improve the forms and the wait goes down.”",
+        "ask": "What is wrong with this conclusion, and what do you do?",
+        "reveal": "The incomplete share is about 20% every week (4 of 20, 5 of 25, 8 of 38 is 21%). The number of incomplete forms thus rises with volume, and so does the wait: both follow the third factor. The relation does not show that incomplete forms cause the wait. Eight points are also few.\n\nYou test by switching on and off: four weeks with a check at the form, with the prediction that the incomplete share falls below 10% and the wait at equal volume falls by half a day, then four weeks off. Only when the effect follows the switch is the cause verified. For an expensive decision, such as permanent staff, you ask a statistician or Black Belt to review the pilot."
+      },
+      "said": "What you hear on projects: “The chart is clear: it goes together, so it is the cause.”",
+      "recall": [
+        {
+          "q": "You want to test whether a check at the form shortens the wait before design. You can intervene for four weeks. What is the best test?",
+          "kind": "best",
+          "options": [
+            "A scatter plot of the weekly incomplete share against the wait over twenty weeks from the log kept by the intake team",
+            "Switch the check on for four weeks with a prediction beforehand, then off and on again, and compare at equal volume",
+            "Ask the three experienced planners whether the check at the form helps",
+            "Compare the best and the worst week to see the difference"
+          ],
+          "answer": "Switch the check on for four weeks with a prediction beforehand, then off and on again, and compare at equal volume",
+          "close": "A scatter plot of the weekly incomplete share against the wait over twenty weeks from the log kept by the intake team",
+          "why": "Switching on and off with a prediction shows whether the effect follows the switch. The scatter plot is the close alternative and wins if you cannot intervene or want to look cheaply first; the rest is opinion or two single points."
+        },
+        {
+          "q": "The median is 8 late requests per week. Last week was the worst of the year with 14. You now introduce a fix; next week there are 9. What do you conclude?",
+          "options": [
+            "Nothing yet: after an extreme week values usually move back towards the median",
+            "The fix works: a fall from 14 to 9 is more than a third",
+            "The fix works halfway: five of the six extra late requests disappeared in the week after",
+            "The median of 8 is wrong, because the last weeks are higher"
+          ],
+          "answer": "Nothing yet: after an extreme week values usually move back towards the median",
+          "why": "An extreme week is usually followed by a more ordinary one, so 14 to 9 proves little. Measure over more weeks and compare with the median."
+        },
+        {
+          "q": "A test of 22% late online against 50% for paper gives p below 0.001. What does that mean?",
+          "options": [
+            "That paper is the cause of the late requests with more than 99.9% certainty and that the effect is large",
+            "That the difference of 28 points is large enough to be important",
+            "That such a large difference almost never happens by chance; it says nothing about the size",
+            "That the test is wrong, because a p-value below 0.05 does not exist"
+          ],
+          "answer": "That such a large difference almost never happens by chance; it says nothing about the size",
+          "why": "The p-value is the chance of such a difference by chance alone. It proves no cause and measures no importance. That the value is small is possible: the difference is large and the numbers reasonable."
+        },
+        {
+          "q": "Which of these situations most calls for a statistician or a Black Belt in the team?",
+          "options": [
+            "A pareto of 200 records with a clear bend after three bars",
+            "A run chart with seven points below the old median after a new check at the intake form of family A",
+            "A decision to hire three permanent designers, based on twelve weeks with a small effect",
+            "A comparison of 22% and 50% late on 300 requests"
+          ],
+          "answer": "A decision to hire three permanent designers, based on twelve weeks with a small effect",
+          "why": "An expensive, irreversible decision with a small effect and little data calls for help. The other three are simple evidence with a clear pattern."
+        }
+      ],
+      "situation": {
+        "scene": "The team shows a chart: over 8 weeks incomplete forms and wait rise together. The sponsor says: “Clear. Add two people to check the forms.”",
+        "ask": "What do you say?",
+        "model": "“They rise together, but both follow volume: the incomplete share stays around 20% every week. Two people is a year’s salary. Give me four weeks to switch the check on and see whether the wait falls at equal volume. Then we know whether it is the forms.”",
+        "rubric": [
+          "Points to volume as the third factor",
+          "Names the cost of being wrong",
+          "Proposes an on-off pilot with a duration"
+        ],
+        "pushback": {
+          "lines": [
+            "“Four weeks is too long. The customers are waiting.”",
+            "“The relation is clear, is it not? A chart does not lie.”"
+          ],
+          "model": "“A temporary check without new people we can switch on tomorrow, so customers do not wait longer. The chart does not lie, but it only says both go with volume. That is why I test it before you commit a salary.”",
+          "rubric": [
+            "Offers a fast, cheap step",
+            "Says what the chart does and does not show",
+            "Links the test to the decision"
+          ]
+        }
+      },
+      "sayIt": "Explain to a sponsor in 60 seconds why two things that rise together do not prove a cause and how you do test the cause.",
+      "terms": [
+        {
+          "term": "Third factor",
+          "def": "A factor, such as volume or season, that makes two things rise at once and so creates a false relation."
+        },
+        {
+          "term": "Regression to the mean",
+          "def": "The phenomenon that after an extreme value a more ordinary one usually follows, even without action."
+        },
+        {
+          "term": "P-value",
+          "def": "The chance of a difference this large by chance alone; it says nothing about size or importance."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.tollgate",
+      "gist": "At the Analyse tollgate the burden of proof matches the cost of the decision; you show uncertainty honestly and ask the sponsor for five decisions.",
+      "title": "Defending the analysis at the tollgate",
+      "pre": [
+        {
+          "q": "The same analysis leads to two decisions: a check at the form (two days of work, reversible in a day) and three permanent designers (€285,000 a year). What is the sensible starting point for the evidence?",
+          "options": [
+            "The same standard for both, so that the report is consistent",
+            "The strictest burden of proof for both, because errors can be prevented",
+            "A light standard for the reversible check and a heavier one for the permanent staff",
+            "No standard for the reversible check: the sponsor decides and the data are supporting"
+          ],
+          "answer": "A light standard for the reversible check and a heavier one for the permanent staff",
+          "why": "The evidence matches what an error costs and whether you can reverse it. An equal or strictest standard wastes time on the check; without a standard the decision becomes an opinion."
+        }
+      ],
+      "teach": [
+        "At the Analyse tollgate the burden of proof matches the cost of the decision. A reversible step that costs little, such as a check at the form, deserves a small pilot with a prediction: a comparison and a run chart are enough. An irreversible decision, such as three permanent designers, asks for more: a pilot with temporary staff, a second opinion, sometimes a statistician. In the lesson Acting under uncertainty in the Stuck module you find the logic of small, reversible experiments.",
+        "Show uncertainty honestly. Say what you know (measured, with source), how sure you are (“the queue explains the wait in eight of ten weeks”), what you do not know and what would change your mind. A range is more honest than a single estimate. Certainty you do not have costs you credibility as soon as a number turns out wrong; doubt you do not have costs it too.",
+        "The opinion of the highest-paid person in the room (HiPPO) often weighs more than the data. Counter it by having the hypotheses and their tests recorded beforehand, by showing the data first and only then asking for judgement, and by speaking to the HiPPO in private beforehand. The left half of the A3 is the story from Define to Analyse: background, current condition, goal and cause analysis; see The A3 report in Engineering Improve.",
+        "What must the sponsor decide at the end of Analyse? One: which causes Improve will tackle. Two: whether scope and goal are still right. Three: which money and people Improve gets. Four: who owns the causes outside the project. Five: do we go on, in what form, or do we stop. Put those five on one page with your recommendation, and have the sponsor sign."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "Your analysis gives two possible decisions. A: a mandatory drawing in the form, two days of work, reversible in a day; evidence: 22% against 50% late per channel and a small pilot. B: three permanent designers, 3 × €95,000 = €285,000 a year; evidence: in eight of ten weeks the wait follows the queue. The head of the unit says: “It is the staffing, I have known that for years. Hire three people.”",
+        "ask": "What burden of proof do you ask for each decision, and what do you put to the sponsor?",
+        "reveal": "A is light, reversible and cheap: the evidence is enough; you do it as a pilot with a prediction and measure for four weeks. B is expensive and irreversible: eight of ten weeks is strong, but not certain, and two weeks fell outside it. You propose a six-week pilot with two temporary designers: 2 × €95,000 × 6/52 = €21,923, about 8% of a year of the three.\n\nTo the head of the unit beforehand, in private: “Your experience is my best hypothesis; I test it against data before we commit.” On the page for the tollgate: recommendation A directly, B after the pilot, and the five decisions with the uncertainty in words (“eight of ten weeks, two deviating”)."
+      },
+      "said": "What you hear on projects: “We have enough evidence. Let us decide now.”",
+      "recall": [
+        {
+          "q": "Your analysis supports two decisions: a mandatory drawing in the form (two days, reversible in a day) and three permanent designers (€285,000 a year). The sponsor wants one level of evidence for the report. What is the best reaction?",
+          "kind": "best",
+          "options": [
+            "The highest level for both, so that nobody can criticise the report later and the sponsor is at ease",
+            "Two levels: the drawing as a pilot, the permanent staff after a pilot with temporary staff",
+            "The lowest level for both, since the evidence points the same way",
+            "Support the drawing and leave the permanent staff to the sponsor"
+          ],
+          "answer": "Two levels: the drawing as a pilot, the permanent staff after a pilot with temporary staff",
+          "close": "The highest level for both, so that nobody can criticise the report later and the sponsor is at ease",
+          "why": "Two levels let cost and reversibility decide what you must show. The highest level for both is the close alternative and wins if the organisation has one audit rule for all decisions; the rest leaves the costliest choice untested."
+        },
+        {
+          "q": "A six-week pilot with two temporary designers costs 2 × €95,000 × 6/52. How much is that in euros, rounded to a hundred?",
+          "number": 21900,
+          "tolerance": 100,
+          "unit": "€",
+          "why": "2 × 95,000 = 190,000 a year; × 6/52 = 21,923, rounded €21,900. That is about 8% of €285,000, the cost of a year for the three permanent staff.",
+          "hint": "Compute 190,000 times 6 divided by 52."
+        },
+        {
+          "q": "The design director, the highest paid in the room, says in advance that the cause is staffing. How do you handle it?",
+          "options": [
+            "You adopt his judgement and test it just if someone asks",
+            "You record the hypothesis and its test beforehand, show the data first and speak to him in private beforehand",
+            "You leave his statement out of the report, so that the data speak for themselves",
+            "You let him speak first, so that the room knows where the limit of the investigation lies and he feels heard by the room"
+          ],
+          "answer": "You record the hypothesis and its test beforehand, show the data first and speak to him in private beforehand",
+          "why": "His experience is a hypothesis with a test; showing data first and speaking beforehand protects him and the investigation. Adopting it drops the test, leaving it out makes him an opponent and letting him speak first anchors the room."
+        },
+        {
+          "q": "At the tollgate you have to show the uncertainty about the queue and the wait. Which phrasing is best?",
+          "options": [
+            "“The queue explains the wait.”",
+            "“The queue explains the wait in eight of ten weeks; in two weeks it does not, and we do not yet know why.”",
+            "“There is some indication that the queue plays a role, but more research is needed before we say anything.”",
+            "“The queue explains the wait with 80% certainty.”"
+          ],
+          "answer": "“The queue explains the wait in eight of ten weeks; in two weeks it does not, and we do not yet know why.”",
+          "why": "A count with the exception and what you do not know is honest and testable. The most definite sentence hides two weeks, the vaguest is unusable and “80% certainty” is false precision."
+        }
+      ],
+      "situation": {
+        "scene": "The Analyse tollgate is tomorrow. The sponsor emails: “Put only the good news on the page, the steering group does not want to hear doubt.” You have two deviating weeks and a cause outside your scope.",
+        "ask": "What do you answer?",
+        "model": "“I put the recommendations first, clear and short. The two deviating weeks and the cause outside our scope go on one line below, so that nobody later says we knew. If the steering group balks at doubt, it cannot trust this decision. Shall we read the wording together?”",
+        "rubric": [
+          "Starts with the recommendations",
+          "Keeps the uncertainty visible, in one line",
+          "Offers to read the wording together"
+        ],
+        "pushback": {
+          "lines": [
+            "“Doubt confuses the steering group and we lose momentum.”",
+            "“If you do not mention it, it does not come up. Why make yourself vulnerable?”"
+          ],
+          "model": "“One line confuses nobody, and a surprise later costs more momentum than doubt now. I am not making myself vulnerable but reliable: the steering group then knows where we are sure and where we are still testing.”",
+          "rubric": [
+            "Weighs honesty against momentum",
+            "Names the cost of a surprise later",
+            "Chooses reliability"
+          ]
+        }
+      },
+      "sayIt": "Explain to a sponsor in 60 seconds how much evidence you ask per decision and why you show uncertainty in words.",
+      "terms": [
+        {
+          "term": "Burden of proof",
+          "def": "The evidence you ask for a decision; larger if the decision is expensive or irreversible."
+        },
+        {
+          "term": "HiPPO",
+          "def": "The opinion of the highest-paid person in the room, which often weighs more than data."
+        },
+        {
+          "term": "Left half",
+          "def": "The story from Define to Analyse on one sheet: background, current condition, goal and cause analysis."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.valueadd",
+      "gist": "Sort each step of the map: value-adding, necessary but not value-adding, or waste from the eight of Measure.",
+      "title": "Value-adding or not",
+      "pre": [
+        {
+          "q": "You have the map of a request with seven steps and 3.5 hours of work. How do you decide whether a step adds value?",
+          "options": [
+            "You look at whether the step takes long, since long steps are usually the heavy ones and cost the customer most",
+            "You ask whether the customer would pay for it, whether it changes the item and goes right first time",
+            "You ask the employee whether the step is important, since he knows the work",
+            "You look at whether the step is in the procedure, since what is there is agreed"
+          ],
+          "answer": "You ask whether the customer would pay for it, whether it changes the item and goes right first time",
+          "why": "Value-adding is defined from the customer’s side: willing to pay, changes the item, right the first time. Duration, the employee’s view of importance and a place in the procedure say nothing about that."
+        }
+      ],
+      "teach": [
+        "In DMAIC, Analyse also asks the process itself where the time goes. Take each step of the map from Measure and sort it. Value-adding (VA): the customer would pay for it, the step changes the item or service and it goes right the first time. Necessary but not value-adding: the customer would not pay, but it is required, by law, safety or contract. Waste: the rest, traced back to the eight wastes from Measure.",
+        "Ask three questions per step. Would the customer pay for it if he saw it? Does it change the item? Does it go right the first time? Three yes answers is value-adding. “No, but it is required” is necessary. “No” is waste: name which of the eight. Do it with the people who do the work, not at a desk. The sorting is a judgement, so discuss it; the outcome is a conversation, not a measurement.",
+        "Calculate. Add up the hours of each class and divide by the process time: value-adding is a percentage of the work. Also divide by the lead time: that is usually a small number. Office processes surprise: often less than 5% of the lead time is value-adding. Keep the two numbers side by side, because a high share of the work and a small share of the time each say something different.",
+        "Mind two things. Waste sits in the design of the step, not in the person: say what is in the way, not who does it. And necessary is not forever: ask whether the owner can change the requirement. A check that exists because there are errors is waste that you can drop only when the cause of the errors is gone; until then it stays."
+      ],
+      "pictures": [
+        {
+          "id": "pm.analyse.valueadd.strip",
+          "after": "example",
+          "alt": "Flow of the seven steps of a request, each with its class and time: waste, value-adding or necessary."
+        }
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "You sort the map of a request at the grid operator with the people who do the work. Receive and log: waste, 0.25 hours (typing the same data again is overprocessing). Check completeness: waste, 0.5 hours (inspection because 3 of 10 requests are incomplete). Design the connection: value-adding, 1.5 hours. Write the quote: necessary, 0.5 hours (the operator must give a price). Customer accepts: necessary, 0.25 hours. Schedule the crew: necessary, 0.25 hours. Confirm the date: necessary, 0.25 hours.\n\nOf the 3.5 hours, 1.5 hours is value-adding (43%), 1.25 hours necessary (36%) and 0.75 hours waste (21%). Of the 72 hours of lead time, 1.5 hours is value-adding: 2.1%."
+      },
+      "said": "What you hear on projects: “Every step is needed, otherwise it would not be there.”",
+      "recall": [
+        {
+          "q": "Of the 3.5 hours of work, 1.5 hours is value-adding. What percentage of the process time is that?",
+          "number": 42.9,
+          "tolerance": 0.2,
+          "unit": "%",
+          "why": "1.5 ÷ 3.5 = 0.429, so 42.9%. That is the share of the work, not of the time.",
+          "hint": "Divide 1.5 by 3.5."
+        },
+        {
+          "q": "The lead time is 72 hours, of which 1.5 hours is value-adding. What percentage of the lead time is that, to one decimal?",
+          "number": 2.1,
+          "tolerance": 0.1,
+          "unit": "%",
+          "why": "1.5 ÷ 72 = 0.0208, so 2.1%. That number shows how little of the time the customer gets something he would pay for.",
+          "hint": "Divide 1.5 by 72."
+        },
+        {
+          "q": "A legal safety check on a connection takes 0.5 hours and the customer does not pay for it separately. How do you sort it?",
+          "options": [
+            "As value-adding, since the customer is safer because of it",
+            "As waste, since the customer does not pay for it and it takes time",
+            "As necessary but not value-adding, since the law requires it",
+            "As waiting, since the fitter waits until the check is done"
+          ],
+          "answer": "As necessary but not value-adding, since the law requires it",
+          "why": "A legal requirement makes a step necessary, even if the customer does not pay for it separately. It could become waste if the law changes; until then it stays. Waiting time is something other than work."
+        },
+        {
+          "q": "Step 2, the completeness check, catches 30% incomplete requests every week. How do you sort it, and what is the long-term answer?",
+          "options": [
+            "As value-adding, since the customer is protected against a wrong design and a late quote",
+            "As necessary, since without the check errors enter the design",
+            "As waste that exists because of defects: remove the cause first, then the check can go",
+            "As waste: drop the check now, so the lead time becomes shorter"
+          ],
+          "answer": "As waste that exists because of defects: remove the cause first, then the check can go",
+          "why": "The check exists because there are incomplete requests; it is waste, but stays until the cause is gone. Dropping it at once sends errors on to the design."
+        }
+      ],
+      "situation": {
+        "scene": "You sort the map with the planners. The planner of step 1 says: “My step is waste, says your list? I have done this for twenty years. Do you want me to quit?”",
+        "ask": "What do you say?",
+        "model": "“No, it is not about you. The step, typing the same data again, takes time the customer notices nothing of; that sits in the design of the process. Your work stays needed. I want to look with you at how we remove the typing so that you keep time for what the customer does value.”",
+        "rubric": [
+          "Separates the step from the person",
+          "Says what the customer does not notice",
+          "Offers to improve together"
+        ],
+        "pushback": {
+          "lines": [
+            "“But my step is needed, otherwise we have no file.”",
+            "“You only measure what the customer sees. The internal work then does not count.”"
+          ],
+          "model": "“The file is needed, the typing is not: if the data go straight from the form into the system, the file stays. And internal work counts: it is necessary if it is required. We drop nothing without asking what makes it necessary.”",
+          "rubric": [
+            "Separates file from typing",
+            "Acknowledges necessary internal work",
+            "Promises to ask before dropping"
+          ]
+        }
+      },
+      "sayIt": "Explain to a planner in 60 seconds how you sort a step as value-adding, necessary or waste, without it being about the person.",
+      "terms": [
+        {
+          "term": "Value-adding",
+          "def": "A step the customer would pay for, that changes the item or service and goes right the first time."
+        },
+        {
+          "term": "Necessary but not value-adding",
+          "def": "A step the customer would not pay for but that is required by law, safety or contract."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.waiting",
+      "gist": "Work waits where it arrives faster than it leaves or until a batch is full; a WIP cap alone moves the wait.",
+      "title": "Where the work waits",
+      "pre": [
+        {
+          "q": "In the hand-off to design a request waits 28.8 hours on average. Design picks up new requests once a week, on Monday. What explains part of that wait?",
+          "options": [
+            "Batching: with a weekly hand-off a request waits half a week on average",
+            "The fact that design does not like to pick up new requests",
+            "The process time of 1.5 hours, which counts together with the wait and so forms the largest part",
+            "The number of steps in the map, because a step costs a day"
+          ],
+          "answer": "Batching: with a weekly hand-off a request waits half a week on average",
+          "why": "With a weekly batch a request waits half the interval on average. The process time is small, the number of steps says nothing about waiting, and motivation is a guess."
+        }
+      ],
+      "teach": [
+        "Lead time is mostly waiting. In the map of seven steps, 72 hours of lead time and 3.5 hours of work leave 68.5 hours of waiting, 95%. Put the waits per step in a row and rank them, as in a pareto: 28.8 hours before design, 16 hours before the check, and the other four together 23.7 hours. The two largest, 44.8 hours, are 65% of the waiting. Start there.",
+        "Work waits for two reasons: it arrives faster than it leaves, or it is held until a batch is full. Each hand-off is a queue: the work lies with one person and waits until the next is ready. More hand-offs mean more queues. At each large wait, look at two things: how work is handed over (batch or one by one) and whether the next step has capacity (next lesson).",
+        "Batching is simple arithmetic. If requests arrive evenly and design picks them up once a week, a request waits on average half of five working days: 2.5 days, 20 hours. With a daily hand-off it is half a day, 4 hours. So in a wait of 28.8 hours, 20 hours is batch; the other 8.8 hours is a real queue. A daily hand-off saves 16 hours.",
+        "A cap on work in progress (a WIP cap) alone moves the wait. Little’s law says: lead time = work in progress divided by throughput. For family C: 120 open requests and 30 a week is 4 weeks. Cap design at 60 open requests with throughput staying at 30, and the other 60 wait before the cap: the customer still waits 4 weeks. A cap makes the queue visible and forces a choice; the lead time falls only when throughput rises or the inflow falls."
+      ],
+      "example": {
+        "kind": "worked",
+        "text": "In the map of seven steps the wait before design is 28.8 hours: the 3.6 days from Measure, converted to hours of eight a day, 3.6 × 8 = 28.8. Design picks up requests on Monday. A weekly hand-off gives 2.5 days or 20 hours of batch waiting; the other 8.8 hours is queue.\n\nA daily hand-off leaves on average 4 hours of batch waiting: 8.8 + 4 = 12.8 hours. That is 16 hours less and the lead time goes from 72 to 56 hours, 7 days. It costs a line in the work meeting, no people."
+      },
+      "said": "What you hear on projects: “Put a cap on the number of open requests, then the lead time is shorter by itself.”",
+      "recall": [
+        {
+          "q": "The lead time is 72 hours, the process time 3.5 hours. What percentage of the lead time is waiting, to one decimal?",
+          "number": 95.1,
+          "tolerance": 0.2,
+          "unit": "%",
+          "why": "72 − 3.5 = 68.5 hours of waiting and 68.5 ÷ 72 = 0.951, so 95.1%. It is the complement of the share of work.",
+          "hint": "Subtract the process time from 72 and divide by 72."
+        },
+        {
+          "q": "Requests arrive evenly and design picks them up once a week, over five working days. How many working days does a request wait on average for the batch?",
+          "number": 2.5,
+          "tolerance": 0.1,
+          "unit": "days",
+          "why": "Half of five working days is 2.5 working days. Whoever arrives just after the hand-off waits five days, whoever arrives just before waits almost nothing.",
+          "hint": "Take half the interval."
+        },
+        {
+          "q": "Family C has 120 open requests and a throughput of 30 a week. You cap design at 60 open requests; throughput stays 30 and the rest waits before the cap. What happens to the lead time for the customer?",
+          "options": [
+            "It falls to 2 weeks, since design now holds half",
+            "It stays about 4 weeks: the queue in design halves, but 60 requests wait before it",
+            "It rises, because design works with fewer requests at the same time and has less to sort",
+            "It falls to 3 weeks, the average of the old and the new queue"
+          ],
+          "answer": "It stays about 4 weeks: the queue in design halves, but 60 requests wait before it",
+          "why": "Little’s law: 120 ÷ 30 = 4 weeks. The cap moves 60 requests to before design and the throughput is equal, so the customer still waits 4 weeks. Only higher throughput or lower inflow shortens the time."
+        },
+        {
+          "q": "The waits before the steps are 16 hours (check), 28.8 hours (design), 6 hours (quote), 8 hours (accept), 6 hours (schedule) and 3.7 hours (confirm). Which two do you analyse first, and why?",
+          "options": [
+            "The two smallest waits, because they are quickest to fix",
+            "The customer’s accept and the quote, because those are outside the team",
+            "The six waits in the order of the process, so that nothing is missed",
+            "Design and check: together 44.8 of the 68.5 hours of waiting, so 65%"
+          ],
+          "answer": "Design and check: together 44.8 of the 68.5 hours of waiting, so 65%",
+          "why": "As in a pareto: the two largest waits carry 65% of the waiting. The smallest first yields little, what is outside the team is not the first choice and six at once spreads the effort."
+        }
+      ],
+      "situation": {
+        "scene": "The team sees the queue before design and wants a cap: “At most 20 open requests in design, then it is solved.” The design team has the same capacity as now.",
+        "ask": "What do you say?",
+        "model": "“A cap makes the queue visible, and that is something. But with the same capacity throughput does not go up, so the requests then wait before the cap; the customer notices nothing. Next to the cap, let us look at the weekly hand-off and the incomplete requests, because those do cost time.”",
+        "rubric": [
+          "Acknowledges what the cap does",
+          "Explains that the wait moves",
+          "Points to batch and incomplete as real causes"
+        ],
+        "pushback": {
+          "lines": [
+            "“Without a cap design is overrun. We have to start somewhere.”",
+            "“The customers notice nothing if the queue moves? Then it is only my problem.”"
+          ],
+          "model": "“Starting with a cap is fine, as long as we say the customer does not notice it yet and we try the daily hand-off within two weeks. Then the team takes the problem out of the queue, not just out of your sight.”",
+          "rubric": [
+            "Accepts the cap as a start",
+            "Says honestly that the customer notices nothing",
+            "Plans the real measure within two weeks"
+          ]
+        }
+      },
+      "sayIt": "Explain to a team lead in 60 seconds why a cap on the number of open requests only moves the wait, and what does shorten the lead time.",
+      "terms": [
+        {
+          "term": "Batching",
+          "def": "Holding work until there is enough to hand over or process together, for example once a week."
+        },
+        {
+          "term": "WIP cap",
+          "def": "An upper limit on the number of open items in a step; it makes the queue visible but does not shorten the lead time by itself."
+        },
+        {
+          "term": "Hand-off",
+          "def": "The moment work passes from one person or department to the next, a queue every time."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.constraint",
+      "gist": "You recognise the constraint in a people process by the queue before it; above 80 to 85% utilisation the waiting grows fast.",
+      "title": "The constraint in a process run by people",
+      "pre": [
+        {
+          "q": "The design team has 84 hours of capacity per week and a demand of 75 hours. A team member says: “Then there are 9 hours of slack, so it runs fine.” What is the best reaction?",
+          "options": [
+            "That is right: as long as demand stays below capacity, no queue forms",
+            "That at 89% utilisation and varying requests the wait already rises sharply",
+            "That the capacity must be raised to 100% of the demand",
+            "That 9 hours of slack is too little because design drops out weekly"
+          ],
+          "answer": "That at 89% utilisation and varying requests the wait already rises sharply",
+          "why": "With varying requests and arrivals the wait rises sharply well before 100%. Capacity equal to demand is not the aim, and a weekly dropout is not given."
+        }
+      ],
+      "teach": [
+        "In a process run by people the constraint is the step with the least capacity relative to the demand. You recognise it by the queue before it, high utilisation and steps after it waiting for it. Capacity is people times productive hours divided by hours per item; utilisation is demand divided by capacity. Family C design: three designers with 28 productive hours give 84 hours; 30 requests a week of 2.5 hours is 75 hours; utilisation 89%.",
+        "Why a queue explodes before 100% is what Kingman says in words: the average wait grows with utilisation divided by (1 − utilisation), times the variation, times the process time. That first factor is 1 at 50%, 4 at 80%, 9 at 90% and 19 at 95%. From 80 to 90% the wait becomes 9 ÷ 4 = 2.25 times as long. Requests differ and come in waves: that is the variation. Many people notice problems from 80 to 85%; it is a rule of thumb.",
+        "What do you do with the constraint? Three ways. Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again (see The five focusing steps and drum-buffer-rope in Engineering Flow). Remove the waste around it, such as rework that eats its time. Or reduce the variation, for example with a fast lane for standard requests. Choose on cost and speed: first waste and variation, adding capacity last, unless the demand exceeds the capacity.",
+        "An exception: the constraint is one expert. Hiring takes six months. Exploit him then: take away from him everything others can do, protect his time from meetings, let only complete files reach him. Put the rest of the process at the service of his rhythm. Record his knowledge and train a second person; and acknowledge the risk that he falls ill or leaves. That is elevating through training, not through recruitment."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "Family B, new housing estates: 90 requests a year, lead time 120 days, every project different. All designs are signed off by one senior engineer, on average 12 hours per project. He has 1,000 productive hours a year. The sponsor wants to hire a second engineer, which takes six months: “Then we solve it.”",
+        "ask": "What is the engineer’s utilisation, and what do you do in the six months?",
+        "reveal": "Demand: 90 × 12 = 1,080 hours; capacity 1,000 hours. Utilisation 1,080 ÷ 1,000 = 108%: demand exceeds capacity, so the queue grows without limit, and that fits 120 days and rising. He is the constraint.\n\nIn the six months you exploit him: take 2 hours of routine checks per project away from him (to the designers), which makes it 10 hours per project and 900 hours, 90%. Protect 150 hours of his year from meetings and side work: capacity 1,150, utilisation 900 ÷ 1,150 = 78%. That is still high for varying projects, so the second engineer remains needed. You train a designer as a reserve. Waiting for the recruitment lets the queue grow."
+      },
+      "said": "What you hear on projects: “We are at 90%, that is efficient, is it not?”",
+      "recall": [
+        {
+          "q": "Three designers with 28 productive hours give 84 hours of capacity. The demand is 30 requests of 2.5 hours. What utilisation is that, in percent to one decimal?",
+          "number": 89.3,
+          "tolerance": 0.2,
+          "unit": "%",
+          "why": "30 × 2.5 = 75 hours and 75 ÷ 84 = 0.893, so 89.3%. Demand divided by capacity.",
+          "hint": "Compute the demand in hours first and divide by 84."
+        },
+        {
+          "q": "The design team’s utilisation rises from 80% to 90%, with the same variation. What happens roughly to the average wait?",
+          "options": [
+            "It rises by an eighth, in proportion to the utilisation",
+            "It stays stable until utilisation reaches 100%",
+            "It becomes more than twice as long: the factor goes from 4 to 9",
+            "It rises by 10%, as much as the utilisation"
+          ],
+          "answer": "It becomes more than twice as long: the factor goes from 4 to 9",
+          "why": "The factor utilisation ÷ (1 − utilisation) goes from 0.8 ÷ 0.2 = 4 to 0.9 ÷ 0.1 = 9: 2.25 times. Proportional or stable until 100% is the intuition that Kingman corrects."
+        },
+        {
+          "q": "Design is the constraint at 89%. One in five requests comes back and costs six hours of design time a week. An extra designer takes six months. What is the best first step?",
+          "kind": "best",
+          "options": [
+            "Set up a fast lane for standard requests to reduce the variation",
+            "Stop the returns at intake: that frees six hours and brings utilisation to 82% within weeks",
+            "Put a cap of 20 open requests on design to limit the queue",
+            "Wait for the extra designer, since capacity solves a constraint for good and it is arranged within two months"
+          ],
+          "answer": "Stop the returns at intake: that frees six hours and brings utilisation to 82% within weeks",
+          "close": "Set up a fast lane for standard requests to reduce the variation",
+          "why": "Removing returns costs little, works within weeks and takes utilisation from 89% to 82%. The fast lane is the close alternative and wins if variation is the main cause and the returns are small; a cap moves the wait and waiting wastes six months."
+        },
+        {
+          "q": "One senior engineer is the constraint for family B: 108% utilised. The sponsor wants to wait for the new hire. What is the first step?",
+          "options": [
+            "Protect his time and take away from him everything others can do, while a second one is trained",
+            "Stop the projects of family B for the time being until the new engineer is there and has been trained",
+            "Have him work more hours, since the demand is above his capacity",
+            "Let the requests run faster so that less lies with him"
+          ],
+          "answer": "Protect his time and take away from him everything others can do, while a second one is trained",
+          "why": "Exploiting and subordinating to his rhythm is the first step with a one-person constraint. Stopping causes damage, extra hours are not sustainable and passing work faster increases his queue."
+        }
+      ],
+      "situation": {
+        "scene": "The design team lead says proudly: “My team is at 90% utilisation. That is efficient.” The lead time for family C is 20 days and customers complain about waiting.",
+        "ask": "What do you say?",
+        "model": "“The team does its best, and 90% shows nobody sits idle. But at 90% the factor in waiting is 9 against 4 at 80%: more than twice as much waiting. Let us look at which 6 hours of rework we can take out of the team, so that it comes under 85% without anyone having to work extra.”",
+        "rubric": [
+          "Appreciates the team’s effort",
+          "Names the figure 9 against 4",
+          "Offers a way without extra work"
+        ],
+        "pushback": {
+          "lines": [
+            "“People who are not busy cost money. The board wants high utilisation.”",
+            "“That formula is theory. In practice it runs fine.”"
+          ],
+          "model": "“Slack costs money, that is right, but waiting costs the customer days and us complaints. Let us put both numbers side by side for the board. And it is a rule of thumb: look at the queue you see now, that is the formula in practice.”",
+          "rubric": [
+            "Acknowledges that slack costs money",
+            "Puts the cost of waiting next to it",
+            "Points to the queue as evidence"
+          ]
+        }
+      },
+      "sayIt": "Explain to a team lead in 60 seconds why 90% utilisation gives a long wait and what you do about it.",
+      "terms": [
+        {
+          "term": "Constraint",
+          "def": "The step with the least capacity relative to the demand; it sets how much the whole process delivers."
+        },
+        {
+          "term": "Utilisation",
+          "def": "The demand divided by the capacity of a step, as a percentage."
+        },
+        {
+          "term": "Five focusing steps",
+          "def": "Goldratt’s sequence for a constraint: identify, exploit, subordinate the rest, elevate, repeat."
+        }
+      ]
+    },
+    {
+      "id": "pm.analyse.future",
+      "gist": "Improve takes a few big moves that touch the whole stream; spare capacity costs money and buys lead time, and the case is updated first.",
+      "title": "From analysis to the future state",
+      "pre": [
+        {
+          "q": "Crew planning is 11% of the late requests and the planners want to make that step 10% faster. Design is the constraint and sits before it. What is the problem with this proposal?",
+          "options": [
+            "A faster step after the constraint improves a local figure but not the lead time for the customer",
+            "Planners have no time for it because they are already full with the daily run and a pilot would delay the requests",
+            "A step that is 11% of the problem is too small to tackle",
+            "It yields too little money to justify a business case"
+          ],
+          "answer": "A faster step after the constraint improves a local figure but not the lead time for the customer",
+          "why": "Throughput is set by the constraint; working faster after it does not serve the customer faster. Time, size and money are side issues for this question."
+        }
+      ],
+      "teach": [
+        "Analyse ends with the choice of what Improve will tackle. Trap: optimising locally, making a step faster that does not limit the stream. That improves a department’s figure and not the lead time. Look at the whole stream from request to delivery and choose a few big moves: a few that change the stream, instead of many small ones, because each action costs coordination and the team has limited attention.",
+        "Questions for the future state (Rother and Shook): at what pace does the customer ask (takt or rhythm)? Where can you create continuous flow, without waiting between steps, for example by removing two hand-offs? Where do you need pull, with a signal that the next step has room, instead of push? At which single point do you schedule the work (the pacemaker)? How do you release work in an even rhythm? Which improvements do you need for that? See also Value stream mapping in Engineering Improve.",
+        "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor is 8.3; at 80% (93.75 hours needed) it is 4: about half. That is 9.75 hours extra, 0.35 fte at 28 hours: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains.",
+        "Update the business case before Improve starts. What is the gain per cause (days times volume times value), what does Improve cost, which risks and sensitivities are there? The lesson A business case that holds in Intake shows how. If the case no longer holds, say so now, before money is spent: an honest stop at the tollgate costs far less than a failed Improve."
+      ],
+      "example": {
+        "kind": "faded",
+        "text": "Family A has a lead time of 9 days against a promise of 10. Improve has 60 days of work and a maximum of €40,000 a year. Four candidates: 1. Check and mandatory drawing at intake: 10 days of work, lead time about 1.0 day shorter. 2. Daily instead of weekly hand-off to design: 3 days of work, 2.0 days shorter. 3. Crew planning 10% faster: 30 days of work, 0.2 day shorter. 4. 0.35 fte extra design: €33,000 a year, 0.6 day shorter.",
+        "ask": "What do you recommend Improve does, and what do you put in the updated business case?",
+        "reveal": "Choose 2 and 1: together 13 days of work and no recurring costs, and 3.0 days shorter, from 9 to 6 days. Those are two big moves that change the stream. Candidate 3 is local optimisation: crew planning lies after the constraint and costs 30 days for 0.2 day. Candidate 4 you keep as a next step: €33,000 a year for 0.6 day.\n\nIn the business case: lead time from 9 to 6 days for 13 days of work (of the 60), with the assumptions (the effect per measure comes from estimates and is measured in the pilot) and the sensitivity: if measure 1 delivers only 0.5 day, it is 5.5 days. Candidate 4 is in as an option with its cost, for decision."
+      },
+      "said": "What you hear on projects: “Tackle everything, every improvement counts.”",
+      "recall": [
+        {
+          "q": "Improve has 60 days of work and a maximum of €40,000 a year. Candidates: check at intake (10 days, −1.0 day), daily hand-off (3 days, −2.0 days), faster crew planning (30 days, −0.2 day), extra design (€33,000, −0.6 day). What is the best proposal?",
+          "kind": "best",
+          "options": [
+            "Do the four, since the budget allows it and a day counts",
+            "The daily hand-off and the check at intake: 13 days of work, 3.0 days shorter",
+            "The extra design, since the constraint sets the throughput",
+            "Faster crew planning and the check: together 40 days and 1.2 days shorter, within the budget"
+          ],
+          "answer": "The daily hand-off and the check at intake: 13 days of work, 3.0 days shorter",
+          "close": "The extra design, since the constraint sets the throughput",
+          "why": "Two cheap moves deliver 3.0 days and change the stream. Extra design is the close alternative and wins if the constraint still limits after the first two and the sponsor will pay the €33,000; doing all four spreads attention, crew planning is local."
+        },
+        {
+          "q": "Design has 75 hours of demand per week. How many hours of capacity are needed for a utilisation of 80%?",
+          "number": 93.75,
+          "tolerance": 0.3,
+          "unit": "hours",
+          "why": "75 ÷ 0.8 = 93.75 hours. That is 9.75 hours more than the current 84 hours, about 0.35 fte at 28 hours.",
+          "hint": "Divide the demand by 0.8."
+        },
+        {
+          "q": "The board judges planners on a utilisation of 95%. In the future state you want to plan design at 80%. What do you tell the sponsor?",
+          "options": [
+            "That utilisation is a bad measure and must be abolished",
+            "That slack costs about 0.35 fte or €33,000 a year and halves the waiting factor; let him choose",
+            "That 80% is enough, so the board’s norm of 95% must come down",
+            "That you will no longer measure utilisation, since the lead time counts and utilisation is an internal figure"
+          ],
+          "answer": "That slack costs about 0.35 fte or €33,000 a year and halves the waiting factor; let him choose",
+          "why": "A utilisation of 80% is a choice with a price and a payoff; the sponsor decides with both figures. Abolishing a measure or demanding a norm anticipates that decision."
+        },
+        {
+          "q": "Design is the constraint of the whole stream of requests. Which of these proposals is local optimisation?",
+          "options": [
+            "Make the crew planning 10% faster, a step after design",
+            "Stop returned requests at intake, before design",
+            "Hand over to design daily instead of weekly",
+            "Run standard requests through design via a fast lane next to the queue"
+          ],
+          "answer": "Make the crew planning 10% faster, a step after design",
+          "why": "A faster step after the constraint improves a local figure; throughput stays that of design. The other three touch the stream at or before the constraint."
+        }
+      ],
+      "situation": {
+        "scene": "The team has twelve improvement ideas for Improve. The sponsor says: “Anything that shortens the lead time is allowed. Do them all.” You have 60 days of work and one project team of four people.",
+        "ask": "What do you say?",
+        "model": "“We cannot do them all: twelve ideas in 60 days means five days per idea and no attention for the questions that come with them. I propose two big moves that change the stream at the constraint, with 13 days of work and 3 days shorter. I keep the rest on a list, and we decide after the pilot.”",
+        "rubric": [
+          "Calculates the effort per idea",
+          "Proposes two big moves with a figure",
+          "Keeps the rest visible on a list"
+        ],
+        "pushback": {
+          "lines": [
+            "“If we do only two, the board will think we do too little.”",
+            "“The planners’ idea is not among the two. Then they will drop out.”"
+          ],
+          "model": "“We show the board the 3 days: six days is a shorter process, not a smaller project. And the planners’ idea gets a place on the list, with a reason and a date on which we look at it again.”",
+          "rubric": [
+            "Translates two moves into a result",
+            "Gives the planners’ idea a place and a reason",
+            "Names a date to revisit"
+          ]
+        }
+      },
+      "sayIt": "Explain to a sponsor in 60 seconds why Improve chooses two big moves instead of twelve small ones, and what slack in capacity costs.",
+      "terms": [
+        {
+          "term": "Optimising locally",
+          "def": "Making a step faster that does not limit the stream, so a local figure improves and the lead time does not."
+        },
+        {
+          "term": "Future state",
+          "def": "The design of how the process will run after Improve, with pace, flow, pull and a place to schedule."
+        },
+        {
+          "term": "Pull",
+          "def": "Starting work only when the next step has room and signals it, instead of pushing it on."
+        }
+      ]
+    }
+  ]
+};
