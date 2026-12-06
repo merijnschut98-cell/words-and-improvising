@@ -73,7 +73,7 @@ test('pm.analyse: section 9, the Gevorderd lesson of the cause topic is the deli
   assert.match(choose(nl), /tijdsbox/i);
   const outside = (m) => m.lessons.find((l) => l.id === 'pm.analyse.outside').teach.join(' ');
   assert.match(outside(en), /5 why/);
-  assert.match(outside(nl), /5 why/);
+  assert.match(outside(nl), /5 keer waarom/);
 });
 
 test('pm.analyse: the A phase sits between Measure and Improve, the place holds the reserved slot, drawn as a board', () => {

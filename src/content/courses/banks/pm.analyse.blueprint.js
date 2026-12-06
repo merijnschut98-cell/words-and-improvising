@@ -8,13 +8,13 @@ export default {
   topics: {
     cause: {
       1: L(
-        ['Mogelijke, waarschijnlijke en aangetoonde oorzaak uit elkaar halen en de grondoorzaak benoemen.', 'Het visgraatdiagram en 5 why kunnen plaatsen.'],
+        ['Mogelijke, waarschijnlijke en aangetoonde oorzaak uit elkaar halen en de grondoorzaak benoemen.', 'Het visgraatdiagram en 5 keer waarom kunnen plaatsen.'],
         ['Tell possible, likely and verified cause apart and name the root cause.', 'Place the fishbone diagram and the 5 why.'],
         ['Een idee uit de brainstorm is al een oorzaak', 'De tegenmaatregel hoort bij Analyse', 'Een visgraat bewijst welke oorzaak telt', 'De eerste why geeft de grondoorzaak'],
         ['An idea from the brainstorm is already a cause', 'The countermeasure belongs to Analyse', 'A fishbone proves which cause counts', 'The first why gives the root cause'],
       ),
       2: L(
-        ['Oorzaken scoren in een oorzaak-gevolgmatrix en rekenen met score maal gewicht.', 'Kiezen tussen insluiten, snelle fix en grondoorzaak.'],
+        ['Oorzaken scoren in een oorzaak-gevolgmatrix en rekenen met score maal gewicht.', 'Kiezen tussen indammen, snelle fix en grondoorzaak.'],
         ['Score causes in a cause-and-effect matrix and compute score times weight.', 'Choose between containment, quick fix and root cause.'],
         ['De matrix bewijst de oorzaak', 'Elke fout verdient een volledig onderzoek', 'De hoogste stem in de groep bepaalt de score', 'Een snelle fix is slordig'],
         ['The matrix proves the cause', 'Every error deserves a full study', 'The loudest voice in the group sets the score', 'A quick fix is sloppy'],
@@ -26,7 +26,7 @@ export default {
         ['In delivery you skip Analyse', 'A full cause analysis of the old system is always needed', 'The schedule belongs to Analyse', 'A risk without an owner is enough'],
       ),
       4: L(
-        ['Een oorzaak buiten je scope bij de sponsor brengen en menselijke fout niet als oorzaak accepteren.', 'Omgaan met meer dan één oorzaak en de grenzen van 5 why.'],
+        ['Een oorzaak buiten je scope bij de sponsor brengen en menselijke fout niet als oorzaak accepteren.', 'Omgaan met meer dan één oorzaak en de grenzen van 5 keer waarom.'],
         ['Bring a cause outside your scope to the sponsor and refuse human error as a cause.', 'Handle more than one cause and the limits of 5 why.'],
         ['Menselijke fout is een grondoorzaak', 'Je laat een oorzaak buiten het rapport als ze buiten je scope valt', 'Eerst de sponsor, dan de eigenaar', 'Er is altijd precies één grondoorzaak'],
         ['Human error is a root cause', 'You leave a cause out of the report if it is outside your scope', 'First the sponsor, then the owner', 'There is always exactly one root cause'],

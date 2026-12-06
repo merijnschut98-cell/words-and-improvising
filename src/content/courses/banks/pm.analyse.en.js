@@ -64,9 +64,9 @@ export default {
       },
       "q": "Which tool arranges possible causes by category around the problem?",
       "options": [
-        "The fishbone diagram of Ishikawa",
-        "The pareto chart with a cumulative line over the causes",
         "The SIPOC with the suppliers and customers of the problem",
+        "The pareto chart with a cumulative line over the causes",
+        "The fishbone diagram of Ishikawa",
         "The 5 why with a chain of questions"
       ],
       "answer": "The fishbone diagram of Ishikawa",
@@ -113,12 +113,12 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Quick fix: when the cause is clear and the fix cheap and reversible, do it and measure."
       },
-      "q": "A quarterly overview goes to the customer with a wrong date column. The cause is known and the fix is a small, reversible change in the template. What do you choose?",
+      "q": "A quarterly overview goes to the customer with a wrong date column. Nobody is harmed by it, the cause is known and the fix is a small, reversible change in the template. What do you choose?",
       "options": [
         "A root-cause study with a fishbone, to rule out recurrence",
-        "Change the template at once and measure whether the error stays away",
+        "Set a time-box of three weeks for a thorough analysis",
         "Recall the overviews sent and send them again as containment to the customers",
-        "Set a time-box of three weeks for a thorough analysis"
+        "Change the template at once and measure whether the error stays away"
       ],
       "answer": "Change the template at once and measure whether the error stays away",
       "why": "A clear cause with a cheap, reversible fix is a quick fix: do it and measure. A big study or a recall is more than the case asks for."
@@ -177,8 +177,8 @@ export default {
       },
       "q": "A return is attributed in the report to “planner’s slip”. According to just culture, what is the right follow-up question?",
       "options": [
-        "Which of the planners makes this slip more often, in order to coach",
         "What made the slip likely, such as a screen or time pressure",
+        "Which of the planners makes this slip more often, in order to coach",
         "Whether the planner has read and signed the procedure",
         "How many slips per planner are acceptable as a norm"
       ],
@@ -196,9 +196,9 @@ export default {
       "kind": "best",
       "q": "A verified cause lies in the policy of a manager who is a peer of your sponsor. What is the best first step?",
       "options": [
-        "Show the evidence in private to that manager and ask whose number it is",
-        "Ask the sponsor to instruct that manager, since she has the authority",
         "Put the cause in the report and let the steering group decide",
+        "Ask the sponsor to instruct that manager, since she has the authority",
+        "Show the evidence in private to that manager and ask whose number it is",
         "Leave the cause out of the report, since it falls outside the scope"
       ],
       "answer": "Show the evidence in private to that manager and ask whose number it is",
@@ -253,7 +253,7 @@ export default {
         ],
         [
           "Flat chart",
-          "There is no clear vital few"
+          "There are no clear vital few"
         ]
       ],
       "why": "Each term has its own meaning: the vital few are the first categories, the 80/20 rule a rule of thumb, the bend the flattening and a flat chart the absence of it."
@@ -317,10 +317,10 @@ export default {
       },
       "q": "You have 150 records with a free-text reason. How do you build the categories for a pareto?",
       "options": [
-        "You read 30 records, build the categories from what you see and let a second person classify ten",
+        "You take the categories from the procedure, since they are agreed",
         "You count the words that occur most and make a bar per word",
         "You let the experienced planner classify the records, since he knows the work and the jargon of the field",
-        "You take the categories from the procedure, since they are agreed"
+        "You read 30 records, build the categories from what you see and let a second person classify ten"
       ],
       "answer": "You read 30 records, build the categories from what you see and let a second person classify ten",
       "why": "Categories from the data with a check by a second person can be repeated. Counting words, a single judgement or the procedure leave the real reasons out of sight."
@@ -336,8 +336,8 @@ export default {
       "kind": "best",
       "q": "The sponsor wants less rework in the hours of the team. A pareto by count puts “wrong tariff” at the top, one by lost hours “missing site data”. What is the best choice?",
       "options": [
-        "Use the pareto by hours, because the goal counts hours",
         "Use the pareto by count, because counts are more objective than hours",
+        "Use the pareto by hours, because the goal counts hours",
         "Tackle both bars, since both are at the top",
         "Make a third pareto on cost and decide on that"
       ],
@@ -364,9 +364,10 @@ export default {
       ],
       "answers": [
         "The other bar is 25%",
+        "The categories changed halfway through the period",
         "The chart has no source or period"
       ],
-      "why": "A large other bar and a missing source are reasons for doubt. A largest first bar and a sorted order belong to every pareto, and changed categories call for marking but are here named as a point of attention, not as doubt about the source."
+      "why": "A large other bar, categories that changed halfway and a missing source are reasons for doubt. A largest first bar and a sorted order belong to every pareto."
     },
     {
       "id": "b19",
@@ -394,9 +395,9 @@ export default {
       "q": "After Analyse six bars are 14 to 20% and no bend is visible. What do you advise the sponsor?",
       "options": [
         "Make six improvement plans, one per bar of the pareto",
-        "Redesign the flow as a whole, reduce the goal or stop",
+        "Choose the two largest bars, since together they give 40%",
         "Reject the pareto and go back to Measure",
-        "Choose the two largest bars, since together they give 40%"
+        "Redesign the flow as a whole, reduce the goal or stop"
       ],
       "answer": "Redesign the flow as a whole, reduce the goal or stop",
       "why": "A flat pareto points at the system; redesign, a smaller goal or stopping are the choices. Six plans remain six repairs, back to Measure is too much and 40% is too little for a narrowing."
@@ -461,7 +462,7 @@ export default {
       "q": "A colleague says for the third time in the meeting that the forms are the cause. What is the danger?",
       "options": [
         "That the theory comes to look like a fact through repetition while nobody has tested it",
-        "That the colleague is wrong and must therefore keep quiet for the rest of the whole meeting",
+        "That the colleague is wrong and the team must therefore drop the form altogether",
         "That the data from Measure grow old through repetition",
         "That the meeting takes too long and the planning overruns"
       ],
@@ -530,8 +531,8 @@ export default {
       "kind": "best",
       "q": "You want to know whether a new intake form lowers returns. You can introduce it for three weeks and take it away again. What is the best test?",
       "options": [
-        "Introduce the form for three weeks with a prediction beforehand and compare the returns with before and after",
         "Compare the returns of the three weeks with the same weeks last year, because the season is then the same and nothing is withdrawn",
+        "Introduce the form for three weeks with a prediction beforehand and compare the returns with before and after",
         "Ask the planners whether the form helps",
         "Introduce the form permanently and compare the returns after a year"
       ],
@@ -547,7 +548,7 @@ export default {
         "lesson": "pm.analyse.traps",
         "quote": "Two things can rise together because a third factor pushes both: in busy weeks there are more incomplete forms and a longer wait, both because of volume."
       },
-      "q": "The number of complaints and the number of requests rise together. A colleague says that complaints therefore cause the requests. Which question helps most?",
+      "q": "The number of complaints and the number of requests rise together. A colleague says that more requests therefore cause more complaints. Which question helps most?",
       "options": [
         "Is the sample large enough to compute a p-value?",
         "What could make both rise, such as season or a campaign?",
@@ -583,9 +584,9 @@ export default {
       "q": "At the tollgate you must report that a cause was confirmed in six of eight weeks. Which phrasing is best?",
       "options": [
         "“It is proven that the cause works.”",
-        "“Confirmed in six of eight weeks; in two weeks not, and we do not yet know why.”",
+        "“With 75% certainty the cause is right.”",
         "“There are some indications of the cause, but we cannot say anything.”",
-        "“With 75% certainty the cause is right.”"
+        "“Confirmed in six of eight weeks; in two weeks not, and we do not yet know why.”"
       ],
       "answer": "“Confirmed in six of eight weeks; in two weeks not, and we do not yet know why.”",
       "why": "A count with the exception and what you do not know is honest and usable. “Proven” hides two weeks, “cannot say anything” does not help the sponsor and 75% is false precision."
@@ -698,8 +699,8 @@ export default {
       "q": "A step waits on average 2.5 days, even in weeks when the next step has nothing to do. What does that point to?",
       "options": [
         "A shortage of capacity at the next step, because the queue grows with the load",
-        "A batch: work is held until the hand-off, for example once a week",
         "A high process time of the next step",
+        "A batch: work is held until the hand-off, for example once a week",
         "A badly filled baseline of the wait"
       ],
       "answer": "A batch: work is held until the hand-off, for example once a week",
@@ -726,7 +727,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.constraint",
-        "quote": "Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again (see The five focusing steps and drum-buffer-rope in Engineering Flow)."
+        "quote": "Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again (see The five focusing steps and drum-buffer-rope in Capacity and flow)."
       },
       "kind": "all",
       "q": "Which measures relieve a constraint in a process run by people? Tick all that apply.",
