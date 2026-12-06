@@ -345,3 +345,9 @@ Scope: lesson films only (every `film:` in `src/content/courses/pm/*.nl.js` and 
 - `pm.field.lifecycle`: rendered
 - `pm.field.people`: rendered
 - `pm.field.portfolio`: rendered
+
+## Decision (Merijn, 6 Dec)
+
+- **Projects: stricter than the list.** Keep only the Kanban board (`pm.agile.kanban`), forecast and burndown (`pm.agile.forecast`), the DevOps pipeline (`pm.devops.pipeline`) and the critical path (`pm.plan.schedule`), on the lessons the table lists for them. Also remove `pm.itproject.migration` and `pm.run.scope`. Every other Projects lesson film comes off.
+- **Engineering: as listed.** The 26 REMOVE rows come off; the rest stay.
+- Next task (one agent, sonnet): remove the films from those lessons (lesson `film:` fields, `textfirst.js` entries no longer needed, film tests, SHELL and manifest only where a film is no longer used anywhere), make sure each lesson still reads well as text (the teach blocks carry what the film carried; add a picture where a static structure helps, rule 5.2), then a review. Keep the film folders and pages in git history; delete the built pages and VTTs from the app only if nothing references them. Unfinished films (no rendered video) that stay get rendered later; those that go need nothing.
