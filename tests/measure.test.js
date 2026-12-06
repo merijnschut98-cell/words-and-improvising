@@ -14,7 +14,7 @@ const meta = MODULES.find((m) => m.id === 'pm.measure');
 const TOPICS = ['current', 'baseline', 'flow', 'trust'];
 const LESSONS = [
   'pm.measure.walk', 'pm.measure.map', 'pm.measure.vsm', 'pm.measure.exposes',
-  'pm.measure.baseline', 'pm.measure.plan', 'pm.measure.enough', 'pm.measure.people',
+  'pm.measure.baseline', 'pm.measure.plan', 'pm.measure.delivery', 'pm.measure.people',
   'pm.measure.flowbasics', 'pm.measure.little', 'pm.measure.metrics', 'pm.measure.money',
   'pm.measure.trust', 'pm.measure.agree', 'pm.measure.capability', 'pm.measure.challenge',
 ];

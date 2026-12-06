@@ -287,7 +287,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.plan",
-        "quote": "The columns answer: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract from a system."
+        "quote": "The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract."
       },
       "kind": "match",
       "q": "Match each column of the data collection plan to what it holds.",
@@ -317,7 +317,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.plan",
-        "quote": "With 20 working days and about 10 requests a day you get 200 records."
+        "quote": "20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten."
       },
       "q": "A plan runs for 20 working days at 9 requests a day, spread evenly over 3 request types. How many records does each request type get?",
       "number": 60,
@@ -347,13 +347,13 @@ export default {
     {
       "id": "b17",
       "topic": "baseline",
-      "level": 3,
+      "level": 4,
       "source": {
-        "lesson": "pm.measure.enough",
+        "lesson": "pm.measure.people",
         "quote": "A drift, a jump or a one-off week, such as an outage, a holiday or a storm, makes it two baselines instead of one."
       },
       "kind": "best",
-      "q": "Your run chart of 24 weekly lead times shows a median of 8 days in weeks 1 to 12 and 5 days in weeks 13 to 24. A new quote template started in week 13. What is the best way to set the baseline?",
+      "q": "Your run chart of 24 weekly lead times shows a median of 8 days in weeks 1 to 12 and 5 days in weeks 13 to 24. A new quote template started in week 13 and the sponsor wants the baseline signed next week. What is the best way to set the baseline?",
       "options": [
         "Treat it as two baselines, and use the weeks since the change as the current state",
         "Average the 24 weeks into one baseline of 6.5 days, so that both periods are in it",
@@ -367,9 +367,9 @@ export default {
     {
       "id": "b18",
       "topic": "baseline",
-      "level": 3,
+      "level": 2,
       "source": {
-        "lesson": "pm.measure.enough",
+        "lesson": "pm.measure.plan",
         "quote": "Many practitioners want at least 20 events in the baseline; it is a rule of thumb, not a law."
       },
       "q": "A defect occurs in about 1 of 250 items, which is 0.4%. You want at least 20 defects in the baseline, and the line makes 1,000 items a day. How many working days do you need?",
@@ -420,6 +420,101 @@ export default {
       ],
       "answer": "People worked differently while watched, so the weeks overstate normal",
       "why": "A watched week is often better than normal, so the later gain would look smaller or be disputed. The other points are weaker: the observer and the stopwatch can be fixed, and the length is not why these weeks are too good."
+    },
+    {
+      "id": "b41",
+      "topic": "baseline",
+      "level": 3,
+      "source": {
+        "lesson": "pm.measure.delivery",
+        "quote": "Put the number, the source and who measures it next to each measure."
+      },
+      "kind": "all",
+      "q": "What belongs next to each measure in the list of acceptance criteria of a delivery project that sponsor and process owner sign? Tick all that apply.",
+      "options": [
+        "The number of the current state",
+        "The source and the definition it was measured with",
+        "Who measures it after the cut-over",
+        "A target value that is better than now",
+        "The expected saving of the new system"
+      ],
+      "answers": [
+        "The number of the current state",
+        "The source and the definition it was measured with",
+        "Who measures it after the cut-over"
+      ],
+      "why": "A criterion is today’s level with a source, a definition and a measurer, so that it can be repeated after the cut-over. A better target value is an improvement goal and a saving is the business case, not an acceptance criterion."
+    },
+    {
+      "id": "b42",
+      "topic": "baseline",
+      "level": 3,
+      "source": {
+        "lesson": "pm.measure.delivery",
+        "quote": "the project is then judged later on an agreed estimate, not on a number that never existed."
+      },
+      "q": "The old process has no time stamp for “done”, so the lead time cannot be measured before the cut-over. What do you say at the Measure tollgate?",
+      "options": [
+        "That the project is judged later on an agreed estimate, signed by sponsor and process owner",
+        "That Measure has failed and the project must go back to Define to revisit the order",
+        "That the first month of the new system becomes the baseline, so that there is a number anyway",
+        "That the criterion lapses, because what cannot be measured need not be demonstrated either"
+      ],
+      "answer": "That the project is judged later on an agreed estimate, signed by sponsor and process owner",
+      "why": "You say at the tollgate that the level cannot be measured, with an estimate that sponsor and process owner sign, so the delivery can later be tested against something. Going back to Define does not supply the missing stamp, the first month of the new system measures the new, and a lapsed criterion leaves “at least as good” empty."
+    },
+    {
+      "id": "b43",
+      "topic": "baseline",
+      "level": 3,
+      "source": {
+        "lesson": "pm.measure.delivery",
+        "quote": "the criterion is at most 20 working days, measured with the same definition"
+      },
+      "q": "A department closes 40 requests a week and has 100 open. After the cut-over 160 are open at the same throughput. By how many weeks does the lead time rise?",
+      "number": 1.5,
+      "tolerance": 0.1,
+      "unit": "weeks",
+      "why": "100 ÷ 40 = 2.5 weeks and 160 ÷ 40 = 4 weeks, so the lead time rises by 1.5 weeks. With a criterion of at most 2.5 weeks the cut-over is not acceptable.",
+      "hint": "Work out the lead time before and after as open work ÷ throughput."
+    },
+    {
+      "id": "b44",
+      "topic": "baseline",
+      "level": 2,
+      "source": {
+        "lesson": "pm.measure.plan",
+        "quote": "Use system data when its definition matches yours and ten items you checked agree with it."
+      },
+      "kind": "best",
+      "q": "The ERP holds 18 months of quote data, but “quote sent” is booked when the quote is archived, often two days late. Collecting by hand costs three weeks of a planner’s time. What is the best approach for the data plan?",
+      "options": [
+        "Collect fresh data by hand for four weeks, because then the definition is yours",
+        "Use the ERP data as it is, and mention the booking delay in the baseline report",
+        "Check ten items by hand, find the typical booking delay and use the system data with it noted",
+        "Use the ERP data and subtract two days from the system dates"
+      ],
+      "answer": "Check ten items by hand, find the typical booking delay and use the system data with it noted",
+      "close": "Collect fresh data by hand for four weeks, because then the definition is yours",
+      "why": "Ten checked items cost little and show whether the delay is stable, which keeps 18 months of data usable. Fresh collection is close and wins when the ten items show a delay that varies from zero to a week. Subtracting two days assumes a delay nobody has checked."
+    },
+    {
+      "id": "b45",
+      "topic": "baseline",
+      "level": 4,
+      "source": {
+        "lesson": "pm.measure.people",
+        "quote": "Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer."
+      },
+      "q": "Your run chart of 20 weekly points shows an even level, except week 7: a storm stopped field work for four days and lead time was three times higher. The process owner wants week 7 left out, the sponsor wants it kept, and the baseline is signed next week. What do you record?",
+      "options": [
+        "Leave week 7 out, because the process owner knows the work best",
+        "Keep week 7, because the sponsor pays for the baseline and does not want to lose data",
+        "Mark week 7 as a one-off with its reason and put both versions in the signed note",
+        "Replace week 7 with the average of weeks 6 and 8, so that both get a smooth number"
+      ],
+      "answer": "Mark week 7 as a one-off with its reason and put both versions in the signed note",
+      "why": "With both versions in the signed note nobody can say at the end that the baseline was smoothed, and the decision stays visible. Leaving it out or keeping it lets one party win, and smoothing hides a fact."
     },
     {
       "id": "b21",

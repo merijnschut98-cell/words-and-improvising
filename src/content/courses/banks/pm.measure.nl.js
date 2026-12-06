@@ -287,7 +287,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.plan",
-        "quote": "De kolommen beantwoorden: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export uit een systeem."
+        "quote": "De kolommen: wat precies, met de definitie; bron; wie verzamelt; hoe lang en hoeveel; en hoe vastgelegd, op een turflijst met de hand of als export."
       },
       "kind": "match",
       "q": "Koppel elke kolom van het dataverzamelplan aan wat erin staat.",
@@ -317,7 +317,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.plan",
-        "quote": "Met 20 werkdagen en zo’n 10 aanvragen per dag krijg je 200 records."
+        "quote": "20 werkdagen met zo’n 10 aanvragen per dag geven 200 records, genoeg voor twee of drie uitsplitsingen, niet voor tien."
       },
       "q": "Een plan loopt 20 werkdagen met 9 aanvragen per dag, gelijk verdeeld over 3 aanvraagtypen. Hoeveel records krijgt elk aanvraagtype?",
       "number": 60,
@@ -347,13 +347,13 @@ export default {
     {
       "id": "b17",
       "topic": "baseline",
-      "level": 3,
+      "level": 4,
       "source": {
-        "lesson": "pm.measure.enough",
+        "lesson": "pm.measure.people",
         "quote": "Een drift, een sprong of een eenmalige week, zoals een storing, een vakantie of een storm, maakt er twee nulmetingen van in plaats van één."
       },
       "kind": "best",
-      "q": "Je run chart van 24 wekelijkse doorlooptijden toont een mediaan van 8 dagen in week 1 tot 12 en 5 dagen in week 13 tot 24. In week 13 begon een nieuw offertesjabloon. Wat is de beste manier om de nulmeting vast te stellen?",
+      "q": "Je run chart van 24 wekelijkse doorlooptijden toont een mediaan van 8 dagen in week 1 tot 12 en 5 dagen in week 13 tot 24. In week 13 begon een nieuw offertesjabloon en de sponsor wil de nulmeting volgende week laten tekenen. Wat is de beste manier om de nulmeting vast te stellen?",
       "options": [
         "Het als twee nulmetingen behandelen en de weken sinds de verandering als huidige situatie nemen",
         "De 24 weken middelen tot één nulmeting van 6,5 dagen, zodat beide periodes erin zitten",
@@ -367,9 +367,9 @@ export default {
     {
       "id": "b18",
       "topic": "baseline",
-      "level": 3,
+      "level": 2,
       "source": {
-        "lesson": "pm.measure.enough",
+        "lesson": "pm.measure.plan",
         "quote": "Veel praktijkmensen willen minstens 20 gebeurtenissen in de nulmeting; het is een vuistregel, geen wet."
       },
       "q": "Een fout komt voor bij ongeveer 1 op de 250 items, dat is 0,4%. Je wilt minstens 20 fouten in de nulmeting en de lijn maakt 1.000 items per dag. Hoeveel werkdagen heb je nodig?",
@@ -420,6 +420,101 @@ export default {
       ],
       "answer": "Mensen werkten anders doordat ze bekeken werden, dus de weken overschatten normaal",
       "why": "Een bekeken week is vaak beter dan normaal, dus de latere winst zou kleiner lijken of worden betwist. De andere punten zijn zwakker: waarnemer en stopwatch zijn te herstellen en de lengte is niet de reden dat deze weken te goed zijn."
+    },
+    {
+      "id": "b41",
+      "topic": "baseline",
+      "level": 3,
+      "source": {
+        "lesson": "pm.measure.delivery",
+        "quote": "Zet bij elke maat het getal, de bron en wie het meet."
+      },
+      "kind": "all",
+      "q": "Wat hoort bij elke maat in de lijst acceptatiecriteria van een opleverproject die sponsor en proceseigenaar tekenen? Kies alle juiste antwoorden.",
+      "options": [
+        "Het getal van de huidige situatie",
+        "De bron en de definitie waarmee het gemeten is",
+        "Wie het na de overgang meet",
+        "Een streefwaarde die beter is dan nu",
+        "De verwachte besparing van het nieuwe systeem"
+      ],
+      "answers": [
+        "Het getal van de huidige situatie",
+        "De bron en de definitie waarmee het gemeten is",
+        "Wie het na de overgang meet"
+      ],
+      "why": "Een criterium is de stand van nu met een bron, een definitie en een meter, zodat het na de overgang herhaald kan worden. Een betere streefwaarde is een verbeterdoel en een besparing is de business case, geen acceptatiecriterium."
+    },
+    {
+      "id": "b42",
+      "topic": "baseline",
+      "level": 3,
+      "source": {
+        "lesson": "pm.measure.delivery",
+        "quote": "het project wordt dan later getoetst op een afgesproken schatting, niet op een getal dat er nooit was."
+      },
+      "q": "Het oude proces heeft geen tijdstempel voor “klaar”, dus de doorlooptijd is niet te meten voor de overgang. Wat zeg je bij de fasepoort van Measure?",
+      "options": [
+        "Dat het project later op een afgesproken schatting wordt getoetst, door sponsor en proceseigenaar getekend",
+        "Dat Measure is mislukt en het project terug moet naar Define om de opdracht te herzien",
+        "Dat de eerste maand van het nieuwe systeem de nulmeting wordt, zodat er toch een getal is",
+        "Dat het criterium vervalt, want wat niet te meten is hoeft ook niet te worden aangetoond"
+      ],
+      "answer": "Dat het project later op een afgesproken schatting wordt getoetst, door sponsor en proceseigenaar getekend",
+      "why": "Een onmeetbare stand zeg je bij de fasepoort, met een schatting die sponsor en proceseigenaar tekenen, zodat de oplevering later aan iets is te toetsen. Terug naar Define lost de ontbrekende stempel niet op, de eerste maand van het nieuwe systeem meet het nieuwe, en een vervallen criterium laat “minstens zo goed” leeg."
+    },
+    {
+      "id": "b43",
+      "topic": "baseline",
+      "level": 3,
+      "source": {
+        "lesson": "pm.measure.delivery",
+        "quote": "dan is het criterium ten hoogste 20 werkdagen, gemeten met dezelfde definitie"
+      },
+      "q": "Een dienst sluit 40 aanvragen per week af en heeft er 100 openstaan. Na de overgang staan er bij dezelfde doorvoer 160 open. Met hoeveel weken stijgt de doorlooptijd?",
+      "number": 1.5,
+      "tolerance": 0.1,
+      "unit": "weken",
+      "why": "100 ÷ 40 = 2,5 weken en 160 ÷ 40 = 4 weken, dus de doorlooptijd stijgt met 1,5 week. Met een criterium van ten hoogste 2,5 weken is de overgang niet aanvaardbaar.",
+      "hint": "Reken de doorlooptijd voor en na uit met openstaand werk ÷ doorvoer."
+    },
+    {
+      "id": "b44",
+      "topic": "baseline",
+      "level": 2,
+      "source": {
+        "lesson": "pm.measure.plan",
+        "quote": "Gebruik systeemdata als de definitie overeenkomt met de jouwe en tien items die je controleerde ermee kloppen."
+      },
+      "kind": "best",
+      "q": "De ERP bevat 18 maanden offertedata, maar “offerte verstuurd” wordt geboekt als de offerte wordt gearchiveerd, vaak twee dagen te laat. Met de hand verzamelen kost drie weken van een planner. Wat is de beste aanpak voor het dataplan?",
+      "options": [
+        "Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou",
+        "De ERP-data gebruiken zoals ze zijn en de vertraging in het nulmetingsrapport noemen",
+        "Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken",
+        "De ERP-data gebruiken en twee dagen van de systeemdatums aftrekken"
+      ],
+      "answer": "Tien items met de hand controleren, de typische boekingsvertraging bepalen en de systeemdata met die vertraging gebruiken",
+      "close": "Vier weken met de hand nieuwe data verzamelen, want dan is de definitie van jou",
+      "why": "Tien gecontroleerde items kosten weinig en laten zien of de vertraging stabiel is, waardoor 18 maanden data bruikbaar blijven. Nieuw verzamelen ligt dichtbij en wint als de tien items een vertraging laten zien die tussen nul en een week schommelt. Twee dagen aftrekken neemt een vertraging aan die niemand heeft gecontroleerd."
+    },
+    {
+      "id": "b45",
+      "topic": "baseline",
+      "level": 4,
+      "source": {
+        "lesson": "pm.measure.people",
+        "quote": "Markeer eenmalige weken met hun reden en beslis met de proceseigenaar: weglaten met een notitie, tonen met en zonder, of langer meten."
+      },
+      "q": "Je run chart van 20 weekpunten toont een gelijkmatig niveau, behalve week 7: een storm legde het buitenwerk vier dagen stil en de doorlooptijd was drie keer zo hoog. De proceseigenaar wil week 7 weglaten, de sponsor wil hem laten staan, en de nulmeting wordt volgende week getekend. Wat leg je vast?",
+      "options": [
+        "Week 7 weglaten, want de proceseigenaar kent het werk het best",
+        "Week 7 laten staan, want de sponsor betaalt voor de nulmeting en wil zijn data niet kwijt",
+        "Week 7 markeren als eenmalig met de reden en beide versies in de getekende notitie opnemen",
+        "Week 7 vervangen door het gemiddelde van week 6 en 8, zodat beiden een glad getal krijgen"
+      ],
+      "answer": "Week 7 markeren als eenmalig met de reden en beide versies in de getekende notitie opnemen",
+      "why": "Met beide versies in de getekende notitie kan niemand aan het eind zeggen dat de nulmeting is gladgestreken, en het besluit blijft zichtbaar. Weglaten of laten staan laat één partij winnen, en gladstrijken verbergt een feit."
     },
     {
       "id": "b21",

@@ -1033,16 +1033,16 @@ export default {
   },
   'pm.measure/baseline': {
     2: {
-      nl: 'Op Werkkennis maak je het dataverzamelplan. Je legt per maat definitie, bron, verzamelaar en aantal vast, en je noteert nu de uitsplitsingen die Analyse later wil. Daarna kun je een plan op één pagina opstellen en testen.',
-      en: 'At Working knowledge you make the data collection plan. You record the definition, the source, the collector and the number for each measure, and you note now the splits that Analyse will want later. Afterwards you can write and test a plan on one page.',
+      nl: 'Op Werkkennis maak je het dataverzamelplan. Je legt per maat definitie, bron, verzamelaar en aantal vast, kiest tussen systeemdata en de hand, en bepaalt hoe lang en hoeveel. Daarna kun je een plan op één pagina opstellen en testen.',
+      en: 'At Working knowledge you make the data collection plan. You record the definition, the source, the collector and the number for each measure, choose between system data and the hand, and set how long and how many. Afterwards you can write and test a plan on one page.',
     },
     3: {
-      nl: 'Met Gevorderd beslis je of data genoeg en goed genoeg zijn. Je kiest tussen systeemdata en nieuw verzamelen, bepaalt hoe lang en hoeveel, en beoordeelt of de nulmeting stabiel is. Straks kun je zeggen wanneer een nulmeting door de fasepoort komt.',
-      en: 'With Advanced you decide whether the data are enough and good enough. You choose between system data and fresh collection, set how long and how many, and judge whether the baseline is stable. Soon you can say when a baseline passes the tollgate.',
+      nl: 'Met Gevorderd meet je bij een opleverproject. Je legt de huidige situatie vast die je niet mag verliezen, vóór het oude systeem uitgaat, en maakt er acceptatiecriteria van. Straks kun je zeggen wanneer die lijst door de fasepoort komt.',
+      en: 'With Advanced you measure in a delivery project. You record the current state you must not lose, before the old system goes off, and turn it into acceptance criteria. Soon you can say when that list passes the tollgate.',
     },
     4: {
-      nl: 'Bij Expert raakt het meten aan het werk van mensen. Je weegt de ondernemingsraad, dataminimalisatie en het waarnemingseffect, en legt de nulmeting schriftelijk vast. Dan kun je de vragen stellen die voorkomen dat de nulmeting aan het eind wordt betwist.',
-      en: 'With Expert the measuring touches the work of people. You weigh the works council, data minimisation and the observer effect, and you put the baseline in writing. Then you can ask the questions that stop the baseline from being disputed at the end.',
+      nl: 'Bij Expert raakt het meten aan het werk van mensen. Je weegt de ondernemingsraad, dataminimalisatie en het waarnemingseffect, toetst of de nulmeting stabiel en goed genoeg is, en legt haar schriftelijk vast. Dan kun je de vragen stellen die voorkomen dat de nulmeting aan het eind wordt betwist.',
+      en: 'With Expert the measuring touches the work of people. You weigh the works council, data minimisation and the observer effect, test whether the baseline is stable and good enough, and put it in writing. Then you can ask the questions that stop the baseline from being disputed at the end.',
     },
   },
   'pm.measure/flow': {
