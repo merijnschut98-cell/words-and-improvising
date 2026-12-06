@@ -397,4 +397,4 @@ Merijn's answer Q4 B was not yet worked into section 2 before D3a was built; the
 - `dmaic-int` (545ee34) holds D2, D2b, D3a (with the Q4 B delivery lesson) and D3b, all reviewed.
 - `dmaic-films` (aea7b36, on top of `dmaic-int`): `pm.approach.intro` rebuilt for the DMAIC road and rendered; `pm.field.lifecycle` rebuilt with the Measure and Analyse stations and pm.formats at the end of the field list (formats order check restored). `npm test` is fully green on it (1374 pass). Not finished: the lifecycle **render** (nl, en; manifest, VTTs, poster still from the old video), and the films' **review** agent.
 - Next steps: finish the lifecycle render, review both films (sonnet), merge `dmaic-films` into the main branch (D-int: CACHE bump, full checks, push). Then D4 (`pm.measure.intro`, `pm.analyse.intro`), SAFe S3/S4/S5 films, the remaining module passes.
-- These branches exist only in this container until they are pushed.
+- Backup (Merijn, 6 Dec): `dmaic-films` is pushed as `claude/dmaic-backup` (aea7b36). Not live; start the next session from it: `git fetch origin claude/dmaic-backup`.
