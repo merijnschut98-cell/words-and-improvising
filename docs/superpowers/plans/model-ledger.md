@@ -297,3 +297,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-06 | Practice test no-repetition rule (resumed after limit) | sonnet | 13 | 2 min | 151k | done, 1350 pass; no copies found in the 8 Projects banks; opus review next |
 | 2026-12-06 | Review of practice test no-repetition rule (shared code) | opus | 52 | 7 min | 167k | fix first: 6 bugs fixed (openTests offered bankless tests, variant cap on real size, AI top-up, number-stripped copy check found 4 copies, variant ids, real-bank test); merged |
 | 2026-12-06 | Bank eng.gridbasics (40 items per language, 3 variants) | sonnet | 71 | 17 min | 304k | done, 1356 pass; b16 load-shedding order flagged; review next |
+| 2026-12-06 | Review of bank eng.gridbasics | sonnet | 39 | 9 min | 250k | fix first: 10 items rewritten (b16 load shedding, b3/b22/b32/b14/b17/b9/b34/b13 too close to lessons, b23 variant numbers); merged |
