@@ -332,7 +332,6 @@ export default {
     {
       id: 'pm.agile.scrumbasics',
       gist: 'Scrum is een raamwerk voor een klein team dat in sprints van hooguit een maand werkt, met Product Owner, Scrum Master en Developers.',
-      film: 'pm.agile.scrum',
       title: 'Scrum: het team en de sprint',
       pre: [
         {
@@ -416,7 +415,6 @@ export default {
     {
       id: 'pm.agile.events',
       gist: 'Scrum kent vijf events met een vaste timebox: de sprint, met daarin Sprint Planning, Daily Scrum, Sprint Review en Sprint Retrospective.',
-      film: 'pm.agile.scrum',
       title: 'De vijf events van Scrum',
       pre: [
         {
@@ -499,7 +497,6 @@ export default {
     {
       id: 'pm.agile.artefacts',
       gist: 'Elk van de drie artefacten heeft een toezegging: Product Backlog met Product Goal, Sprint Backlog met Sprint Goal, Increment met Definition of Done.',
-      film: 'pm.agile.scrum',
       title: 'De drie artefacten en hun toezeggingen',
       pre: [
         {
@@ -667,7 +664,6 @@ export default {
     {
       id: 'pm.agile.stories',
       gist: 'Een user story is “Als [rol] wil ik [iets], zodat [waarde]”: een kaartje voor een gesprek, met acceptatiecriteria die het toetsbaar maken.',
-      film: 'pm.agile.backlog',
       title: 'User stories: werk beschrijven vanuit de gebruiker',
       pre: [
         {
@@ -748,7 +744,6 @@ export default {
     {
       id: 'pm.agile.refine',
       gist: 'Refinement knipt backlog-items verticaal in kleine, schatbare stukken die elk iets werkends opleveren; INVEST is de checklist voor een goede story.',
-      film: 'pm.agile.backlog',
       title: 'Refinement: de backlog klaar maken',
       pre: [
         {
@@ -830,7 +825,6 @@ export default {
     {
       id: 'pm.agile.points',
       gist: 'Schat relatief in story points en bespreek grote verschillen in planning poker; gebruik de spreiding van velocity, niet één gemiddelde.',
-      film: 'pm.agile.backlog',
       title: 'Story points, planning poker en velocity',
       pre: [
         {

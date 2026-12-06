@@ -332,7 +332,6 @@ export default {
     {
       id: 'pm.agile.scrumbasics',
       gist: 'Scrum is a framework for a small team working in sprints of at most a month, with a Product Owner, a Scrum Master and Developers.',
-      film: 'pm.agile.scrum',
       title: 'Scrum: the team and the sprint',
       pre: [
         {
@@ -416,7 +415,6 @@ export default {
     {
       id: 'pm.agile.events',
       gist: 'Scrum has five events with a fixed timebox: the sprint, which holds Sprint Planning, the Daily Scrum, the Sprint Review and the Sprint Retrospective.',
-      film: 'pm.agile.scrum',
       title: 'The five Scrum events',
       pre: [
         {
@@ -499,7 +497,6 @@ export default {
     {
       id: 'pm.agile.artefacts',
       gist: 'Each of the three artefacts has a commitment: Product Backlog with Product Goal, Sprint Backlog with Sprint Goal, Increment with Definition of Done.',
-      film: 'pm.agile.scrum',
       title: 'The three artefacts and their commitments',
       pre: [
         {
@@ -667,7 +664,6 @@ export default {
     {
       id: 'pm.agile.stories',
       gist: 'A user story is “As a [role] I want [something], so that [value]”: a card for a conversation, with acceptance criteria that make it testable.',
-      film: 'pm.agile.backlog',
       title: 'User stories: describing work from the user’s side',
       pre: [
         {
@@ -748,7 +744,6 @@ export default {
     {
       id: 'pm.agile.refine',
       gist: 'Refinement slices backlog items vertically into small, estimable pieces that each deliver something that works; INVEST is the checklist for a good story.',
-      film: 'pm.agile.backlog',
       title: 'Refinement: getting the backlog ready',
       pre: [
         {
@@ -830,7 +825,6 @@ export default {
     {
       id: 'pm.agile.points',
       gist: 'Estimate relatively in story points and discuss big differences in planning poker; use the spread of velocity, not a single average.',
-      film: 'pm.agile.backlog',
       title: 'Story points, planning poker and velocity',
       pre: [
         {
