@@ -40,8 +40,8 @@ export default {
         ['A gauge in the red means overload', 'A flap that opens means the panel has no arc classification', 'The pressure gauge reads the vacuum of the interrupter', 'An RMU has three ring panels'],
       ),
       2: L(
-        ['De bespaarde klantminuten van afstandsbediening rekenen en de keuze van de ring op de businesscase baseren.', 'Automatiseringsstappen rangschikken op de uitval die ze overlaten.'],
-        ['Calculate the customer minutes saved by remote control and base the choice of ring on the business case.', 'Rank automation steps by the outage they leave.'],
+        ['De bespaarde klantminuten van afstandsbediening rekenen en de keuze van de ring op de businesscase baseren.', 'Ringen rangschikken op de klantminuten die één storing bespaart met afstandsbediening.'],
+        ['Calculate the customer minutes saved by remote control and base the choice of ring on the business case.', 'Rank rings by the customer minutes that one fault saves with remote control.'],
         ['Een kleine ring is per klant altijd het voordeligst', 'Elke ring levert dezelfde besparing per storing', 'Kortsluitverklikkers besparen niets zonder afstandsbediening', 'Een zelfherstellende ring heeft geen communicatie nodig'],
         ['A small ring is always the cheapest per customer', 'Every ring gives the same saving per fault', 'Fault indicators save nothing without remote control', 'A self-healing ring needs no communication'],
       ),
@@ -54,8 +54,8 @@ export default {
       4: L(
         ['De F-gasregels (datum per spanning, uitzondering voor reparatie, besteldatum) toepassen op een concreet geval.', 'De uitstoot van een bestand SF6-units met een lekpercentage in CO2-equivalent uitrekenen.'],
         ['Apply the F-gas rules (date per voltage, exception for repair, order date) to a concrete case.', 'Calculate the emission of a fleet of SF6 units with a leak rate in CO2 equivalent.'],
-        ['Bestaande SF6-units moeten vanaf 2026 uit bedrijf', 'Een contract uit 2025 telt voor de uitzondering van vóór maart 2024', 'Bijvullen met hetzelfde gas is verboden bij een reparatie', 'Alle SF6 uit een bestand lekt in het eerste jaar weg'],
-        ['Existing SF6 units must leave service from 2026', 'A contract from 2025 counts for the exception from before March 2024', 'Topping up with the same gas is forbidden in a repair', 'All the SF6 of a fleet leaks away in the first year'],
+        ['Bestaande SF6-units moeten vanaf 2026 uit bedrijf', 'Een contract uit 2025 telt voor de uitzondering van vóór maart 2024', 'Een lekkende unit moet worden vervangen, repareren mag niet', 'Alle SF6 uit een bestand lekt in het eerste jaar weg'],
+        ['Existing SF6 units must leave service from 2026', 'A contract from 2025 counts for the exception from before March 2024', 'A leaking unit must be replaced, repairing is not allowed', 'All the SF6 of a fleet leaks away in the first year'],
       ),
     },
     protection: {
@@ -104,10 +104,10 @@ export default {
         ['A VP may do any operating action he did before', 'A repeat-back replaces an appointment', 'Repeating just the station number is enough', 'A short circuit on switching on comes from missing permission of the IV'],
       ),
       4: L(
-        ['De tijdtrap gebruiken om de hoofdbeveiliging van een klant selectief in te stellen en het afstelvenster te berekenen.', 'De eisen aan een periodieke inspectie volgens NEN 3840 toepassen op een bedrijf dat niet wil stilleggen.'],
-        ['Use the grading margin to set a customer’s main protection selectively and calculate the setting window.', 'Apply the demands of a periodic inspection under NEN 3840 to a plant that does not want to stop.'],
-        ['De netbeheerder verhoogt zijn vertraging zodat de klant zijn instelling kan houden', 'Een visuele controle eens per vijf jaar is genoeg', 'Metingen vervangen de visuele controle', 'De maatstaf is het veiligheidsniveau van het bouwjaar'],
-        ['The operator raises its delay so that the customer can keep its setting', 'A visual check once in five years is enough', 'Measurements replace the visual check', 'The reference is the safety level of the year of building'],
+        ['De tijdtrap gebruiken om de hoofdbeveiliging van een klant selectief in te stellen en het afstelvenster te berekenen.', 'Afwijkingen van de stand der techniek in een oude klantinstallatie beoordelen volgens NEN 3840.'],
+        ['Use the grading margin to set a customer’s main protection selectively and calculate the setting window.', 'Judge deviations from the state of the art in an old customer installation under NEN 3840.'],
+        ['De netbeheerder verhoogt zijn vertraging zodat de klant zijn instelling kan houden', 'Een afwijking mag blijven omdat de installatie al jaren goed werkt', 'Eisen aan boogklasse gelden alleen voor nieuwe installaties', 'De maatstaf is het veiligheidsniveau van het bouwjaar'],
+        ['The operator raises its delay so that the customer can keep its setting', 'A deviation may stay because the installation has worked for years', 'Arc classification demands apply to new installations only', 'The reference is the safety level of the year of building'],
       ),
     },
   },
