@@ -29,9 +29,9 @@ const placesOf = (m, field) => {
 };
 
 test('Projects is pinned: its map data and its default drawing (re-pinned for the DMAIC road, D2)', () => {
-  assert.equal(sha(JSON.stringify(pmMap)), '72f801ac787f0e96');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), 'c5a9beccc7ea18c5');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '8426e1e8b17c466a');
+  assert.equal(sha(JSON.stringify(pmMap)), '5e3b2b7b90409655');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '6051842d9f928dd6');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), 'e85c7428f854ac14');
 });
 
 test('five Engineering fields cover all 26 modules, each in exactly one, and the validator is happy', () => {

@@ -698,6 +698,6 @@ test('applyDue returns goalReached when its XP crosses the daily goal', () => {
 test('roadOrder on the DMAIC road: Start, Define, Improve, Control, then Formats with the level-2 modules', async () => {
   const { roadOrder } = await import('../src/core/course.js');
   const ids = roadOrder('pm').map((m) => m.id);
-  assert.deepEqual(ids.slice(0, 7), ['pm.approach', 'pm.intake', 'pm.measure', 'pm.plan', 'pm.run', 'pm.land', 'pm.close']);
-  assert.deepEqual(ids.slice(7, 10), ['pm.formats', 'pm.agile', 'pm.devops']);
+  assert.deepEqual(ids.slice(0, 8), ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close']);
+  assert.deepEqual(ids.slice(8, 11), ['pm.formats', 'pm.agile', 'pm.devops']);
 });

@@ -1073,4 +1073,60 @@ export default {
       en: 'With Expert you test the numbers of others. You weigh when a measurement system study is worth its cost and sometimes treat bad measurement as a finding. Then you can make a claim hold with an audit trail.',
     },
   },
+  'pm.analyse/cause': {
+    2: {
+      nl: 'Op Werkkennis kies je welke oorzaken je gaat toetsen. Je scoort de notities van een visgraatsessie in een oorzaak-gevolgmatrix en kiest hoe diep je gaat. Daarna kun je uitleggen waarom een stemming geen bewijs is.',
+      en: 'At Working knowledge you choose which causes to test. You score the notes of a fishbone session in a cause-and-effect matrix and decide how deep to go. Afterwards you can explain why a vote is not evidence.',
+    },
+    3: {
+      nl: 'Met Gevorderd analyseer je een opleverproject. Je let op risico’s, afhankelijkheden en de fit-gap in plaats van op een grondoorzaak en weet wat de fasepoort dan vraagt. Straks kun je uitleggen waarom Analyse ook voor een systeemovergang nodig is.',
+      en: 'With Advanced you analyse a delivery project. You look at risks, dependencies and the fit-gap instead of a root cause and know what the tollgate then asks. Soon you can explain why Analyse is needed for a system cut-over too.',
+    },
+    4: {
+      nl: 'Bij Expert ligt de oorzaak buiten je scope. Je weegt hoe je haar bij de sponsor brengt, waarom menselijke fout geen oorzaak is en wanneer er meer dan één oorzaak is. Dan kun je een oorzaak van de sponsor bespreken zonder hem te verliezen.',
+      en: 'With Expert the cause lies outside your scope. You weigh how to bring it to the sponsor, why human error is not a cause and when there is more than one cause. Then you can discuss a cause that belongs to the sponsor without losing him.',
+    },
+  },
+  'pm.analyse/pareto': {
+    2: {
+      nl: 'Op Werkkennis bouw je zelf een pareto. Je legt categorieën vast, telt, sorteert, telt de percentages op en splitst de grootste staaf uit naar een factor. Daarna kun je uitleggen waar het probleem zich ophoopt.',
+      en: 'Once you reach Working knowledge you build a pareto yourself. You fix the categories, count, sort, add up the percentages and split the largest bar by a factor. Afterwards you can explain where the problem piles up.',
+    },
+    3: {
+      nl: 'Met Gevorderd kies je waarop je telt. Je weegt aantal, kosten en tijd, kijkt binnen de bovenste staaf en weet wat je doet met een grote overig-staaf of een vlak diagram. Straks kun je uitleggen waarom een pareto op dagen een andere staaf bovenaan zet.',
+      en: 'With Advanced you choose what to count. You weigh number, cost and time, look inside the top bar and know what to do with a large other bar or a flat chart. Soon you can explain why a pareto by days puts another bar at the top.',
+    },
+    4: {
+      nl: 'Bij Expert verandert de pareto je scope. Je weegt of je de scope bij de fasepoort versmalt, wat dat voor het doel betekent en hoe je een staaf noemt zonder een afdeling aan te wijzen. Dan kun je een herscoping met de sponsor voeren.',
+      en: 'With Expert the pareto changes your scope. You weigh whether to narrow the scope at the tollgate, what that means for the goal and how to name a bar without singling out a department. Then you can lead a rescoping with the sponsor.',
+    },
+  },
+  'pm.analyse/verify': {
+    2: {
+      nl: 'Op Werkkennis toets je een oorzaak met eenvoudig bewijs. Je zet groepen naast elkaar, leest een spreidingsdiagram en vergelijkt voor en na op een run chart. Daarna kun je uitleggen wat zo’n patroon wel en niet bewijst.',
+      en: 'Once you reach Working knowledge you test a cause with simple evidence. You put groups side by side, read a scatter plot and compare before and after on a run chart. Afterwards you can explain what such a pattern does and does not prove.',
+    },
+    3: {
+      nl: 'Met Gevorderd herken je de valkuilen in bewijs. Je let op een derde factor, te weinig punten en gekozen weken, en kiest de sterkste toets, aan en uit zetten met een voorspelling. Straks kun je beslissen wanneer je een statisticus erbij haalt.',
+      en: 'With Advanced you spot the traps in evidence. You watch for a third factor, too few points and picked weeks, and choose the strongest test, switching on and off with a prediction. Soon you can decide when to call in a statistician.',
+    },
+    4: {
+      nl: 'Bij Expert verdedig je de analyse bij de fasepoort. Je laat de bewijslast passen bij de kosten van het besluit, toont onzekerheid eerlijk en legt de sponsor vijf besluiten voor. Dan kun je een analyse verdedigen tegenover de mening van de best betaalde in de zaal.',
+      en: 'With Expert you defend the analysis at the tollgate. You match the burden of proof to the cost of the decision, show uncertainty honestly and put five decisions to the sponsor. Then you can defend an analysis against the opinion of the highest paid in the room.',
+    },
+  },
+  'pm.analyse/flow': {
+    2: {
+      nl: 'Op Werkkennis zoek je waar het werk wacht. Je rangschikt de wachttijden van de kaart, rekent het effect van batchen uit en weet waarom een limiet op het werk in uitvoering alleen de wachttijd verplaatst. Daarna kun je de twee grootste rijen aanwijzen.',
+      en: 'Once you reach Working knowledge you look for where the work waits. You rank the waiting times of the map, calculate the effect of batching and know why a cap on work in progress only moves the wait. Afterwards you can point to the two biggest queues.',
+    },
+    3: {
+      nl: 'Met Gevorderd vind je de bottleneck in een proces met mensen. Je rekent de bezetting uit, ziet waarom wachten bij een hoge bezetting snel groeit en kiest tussen verhogen, verspilling wegnemen en variatie verlagen. Straks kun je omgaan met een bottleneck die één expert is.',
+      en: 'With Advanced you find the constraint in a process run by people. You calculate the utilisation, see why waiting grows fast at a high utilisation and choose between lifting it, removing waste and reducing variation. Soon you can handle a constraint that is one expert.',
+    },
+    4: {
+      nl: 'Bij Expert kies je wat Improve gaat aanpakken. Je weegt lokale optimalisatie tegen de hele stroom, een paar grote stappen tegen veel kleine en wat ruimte in capaciteit kost. Dan kun je een toekomstbeeld en een bijgewerkte businesscase voorleggen.',
+      en: 'With Expert you choose what Improve will tackle. You weigh local optimisation against the whole stream, a few big moves against many small ones and what slack in capacity costs. Then you can put a future state and an updated business case forward.',
+    },
+  },
 };
