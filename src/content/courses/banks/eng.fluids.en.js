@@ -88,12 +88,12 @@ export default {
       },
       kind: 'gap',
       q: 'Fill in the missing number.',
-      text: 'A fully open globe valve (K = 8) sits in a line with a 100 mm bore and a friction factor f of 0.025. Its pressure loss equals that of ___ m of straight pipe of the same bore.',
+      text: 'A line with an 80 mm bore and a friction factor f of 0.02 has four elbows (K = 0.75 each) and one swing check valve (K = 2). Together these fittings lose as much pressure as ___ m of straight pipe of the same bore.',
       accept: [
-        '32'
+        '20'
       ],
-      why: 'The fitting loses K × ρv² / 2, straight pipe loses f × (L / D) × ρv² / 2. Equal losses give L = K × D / f = 8 × 0.1 / 0.025 = 32 m. That is how engineers turn a table of K values into the equivalent length of a line, and why a few valves and elbows can double the length of a compact line.',
-      hint: 'Set K × velocity head equal to f × (L / D) × velocity head; the velocity head cancels.'
+      why: 'The fittings lose (4 × 0.75 + 2) × ρv² / 2 = 5 × ρv² / 2 together; straight pipe loses f × (L / D) × ρv² / 2. Equal losses give L = ΣK × D / f = 5 × 0.08 / 0.02 = 20 m. That is how engineers turn a table of K values into the equivalent length of a line, and why a few valves and elbows can make a compact line much longer.',
+      hint: 'Add the K values and set the sum equal to f × (L / D); the velocity head cancels.'
     },
     {
       id: 'b6',
@@ -402,7 +402,7 @@ export default {
         lesson: 'eng.fluids.transfer',
         quote: 'Wet insulation insulates badly, and water trapped under cladding causes corrosion under insulation.'
       },
-      q: 'A chilled water line at 6 °C runs through a warm, humid production hall. A contractor wants to insulate it with open mineral wool and a plain aluminium cover with open joints, as on the 150 °C steam line next to it. Why will that fail on the chilled line?',
+      q: 'A chilled water line at 6 °C runs through a warm, humid production hall. A contractor wants to insulate it with open mineral wool and a plain aluminium cover with unsealed joints, as on the 150 °C steam line next to it. Why will that fail on the chilled line?',
       options: [
         'Humid air condenses on the cold pipe and soaks the wool; wet insulation insulates badly and the pipe corrodes underneath',
         'Mineral wool conducts more heat when it is cold, so a much thicker layer would be needed than on the steam line next to it',
@@ -420,15 +420,13 @@ export default {
         lesson: 'eng.fluids.transfer',
         quote: 'For walls and pipes engineers combine them: heat flow Q = U × A × ΔT.'
       },
-      q: 'A bare steam line at 150 °C stands outdoors in a yard. In July the air is 15 °C; in a cold January week it is minus 5 °C. Keep the U-value and the area the same, and assume still air. How much more heat does the line lose per metre in January?',
-      options: [
-        'About 130% more: the air is 20 °C colder than the 15 °C of July, and the loss follows that change',
-        'About 15% more: the temperature difference between steam and air rises from 135 to 155 °C',
-        'No more: the loss of a bare steam line depends on the steam temperature, not on the air',
-        'About 7% more: just the film of air next to the pipe cools, not the steel wall itself'
-      ],
-      answer: 'About 15% more: the temperature difference between steam and air rises from 135 to 155 °C',
-      why: 'Heat flow = U × A × ΔT, and ΔT is the difference between steam and air: 150 − 15 = 135 °C in July, 150 − (−5) = 155 °C in January. 155 / 135 = 1.148, so about 15% more. Comparing only the air temperatures (20 against 15) is the tempting mistake: the loss follows the difference between pipe and air, not the air temperature itself.'
+      kind: 'num',
+      q: 'A 20 m² oven wall is lined with 100 mm of mineral wool (thermal conductivity 0.04 W per m per °C). The inside face of the wool is at 200 °C, the hall is at 20 °C. Take U as the wool alone (U = conductivity / thickness) and ignore the air films and the steel plate. How much heat does the wall lose, in kW?',
+      number: 1.44,
+      tolerance: 0.03,
+      unit: 'kW',
+      why: 'U = 0.04 / 0.1 = 0.4 W per m² per °C. Q = U × A × ΔT = 0.4 × 20 × (200 − 20) = 1,440 W = 1.44 kW. Doubling the thickness to 200 mm halves the loss to 0.72 kW: a thicker layer is a larger resistance.',
+      hint: 'Work out U from the thickness and the conductivity first, then use Q = U × A × ΔT.'
     },
     {
       id: 'b24',
@@ -579,12 +577,12 @@ export default {
         quote: 'It carries its heat mainly as latent heat, the heat released when it turns back into water.'
       },
       kind: 'num',
-      q: 'A heater must supply 800 kW. Option A uses condensing steam at 7 bar(g), which gives 2,050 kJ per kg. Option B uses hot water that enters at 110 °C and leaves at 90 °C (specific heat 4.19 kJ per kg per °C). How many times more mass flow of hot water than of steam does the heater need?',
-      number: 24.5,
-      tolerance: 0.5,
+      q: 'A heater must supply 600 kW. Option A uses condensing steam at 3 bar(g), which gives 2,134 kJ per kg. Option B uses hot water that enters at 90 °C and leaves at 75 °C (specific heat 4.19 kJ per kg per °C). How many times more mass flow of hot water than of steam does the heater need?',
+      number: 34,
+      tolerance: 0.7,
       unit: 'times',
-      why: 'Steam: 800 / 2,050 = 0.39 kg per second. Hot water: 800 / (4.19 × 20) = 9.55 kg per second. The ratio is 24.5. Condensing steam packs its heat into latent heat at a fixed temperature, so a kilogram of it does the work of almost 25 kilograms of hot water cooling by 20 °C.',
-      hint: 'Work out the kg per second each carrier needs for 800 kW, then divide.'
+      why: 'Steam: 600 / 2,134 = 0.28 kg per second. Hot water: 600 / (4.19 × 15) = 9.55 kg per second. The ratio is 34. Condensing steam packs its heat into latent heat at a fixed temperature, so a kilogram of it does the work of about 34 kilograms of hot water cooling by 15 °C.',
+      hint: 'Work out the kg per second each carrier needs for 600 kW, then divide.'
     },
     {
       id: 'b33',

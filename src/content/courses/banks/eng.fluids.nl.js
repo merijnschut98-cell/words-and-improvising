@@ -88,12 +88,12 @@ export default {
       },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
-      text: 'Een volledig open klepafsluiter (K = 8) zit in een leiding met een binnendiameter van 100 mm en een wrijvingsfactor f van 0,025. Zijn drukverlies is gelijk aan dat van ___ m rechte buis met dezelfde diameter.',
+      text: 'Een leiding met een binnendiameter van 80 mm en een wrijvingsfactor f van 0,02 heeft vier bochten (K = 0,75 per stuk) en één terugslagklep (K = 2). Samen verliezen deze onderdelen evenveel druk als ___ m rechte buis met dezelfde diameter.',
       accept: [
-        '32'
+        '20'
       ],
-      why: 'Het onderdeel verliest K × ρv² / 2, rechte buis verliest f × (L / D) × ρv² / 2. Gelijk verlies geeft L = K × D / f = 8 × 0,1 / 0,025 = 32 m. Zo vertalen engineers een tabel met K-waarden naar een equivalente leidinglengte, en daarom kunnen een paar afsluiters en bochten een compacte leiding twee keer zo lang maken.',
-      hint: 'Stel K × snelheidsdruk gelijk aan f × (L / D) × snelheidsdruk; de snelheidsdruk valt weg.'
+      why: 'De onderdelen verliezen samen (4 × 0,75 + 2) × ρv² / 2 = 5 × ρv² / 2; rechte buis verliest f × (L / D) × ρv² / 2. Gelijk verlies geeft L = ΣK × D / f = 5 × 0,08 / 0,02 = 20 m. Zo vertalen engineers een tabel met K-waarden naar een equivalente leidinglengte, en daarom kunnen een paar afsluiters en bochten een compacte leiding veel langer maken.',
+      hint: 'Tel de K-waarden op en stel de som gelijk aan f × (L / D); de snelheidsdruk valt weg.'
     },
     {
       id: 'b6',
@@ -402,7 +402,7 @@ export default {
         lesson: 'eng.fluids.transfer',
         quote: 'Natte isolatie isoleert slecht, en water onder de beplating veroorzaakt corrosie onder isolatie (corrosion under insulation).'
       },
-      q: 'Een koudwaterleiding van 6 °C loopt door een warme, vochtige productiehal. Een aannemer wil hem isoleren met open minerale wol en een gewone aluminium mantel met open naden, zoals op de stoomleiding van 150 °C ernaast. Waarom mislukt dat op de koudwaterleiding?',
+      q: 'Een koudwaterleiding van 6 °C loopt door een warme, vochtige productiehal. Een aannemer wil hem isoleren met open minerale wol en een gewone aluminium mantel met niet-afgedichte naden, zoals op de stoomleiding van 150 °C ernaast. Waarom mislukt dat op de koudwaterleiding?',
       options: [
         'Vochtige lucht condenseert op de koude buis en maakt de wol nat; natte isolatie isoleert slecht en de buis corrodeert eronder',
         'Minerale wol geleidt meer warmte als hij koud is, dus op de koudwaterleiding is een veel dikkere laag nodig dan op de stoomleiding',
@@ -420,15 +420,13 @@ export default {
         lesson: 'eng.fluids.transfer',
         quote: 'Voor wanden en leidingen combineren engineers ze: warmtestroom Q = U × A × ΔT.'
       },
-      q: 'Een kale stoomleiding van 150 °C loopt buiten over een terrein. In juli is de lucht 15 °C; in een koude januariweek min 5 °C. Houd U-waarde en oppervlak gelijk en neem stilstaande lucht aan. Hoeveel meer warmte verliest de leiding per meter in januari?',
-      options: [
-        'Zo’n 130% meer: de lucht is 20 °C kouder dan de 15 °C van juli, en het verlies volgt die verandering',
-        'Zo’n 15% meer: het temperatuurverschil tussen stoom en lucht stijgt van 135 naar 155 °C',
-        'Niet meer: het verlies van een kale stoomleiding hangt af van de stoomtemperatuur, niet van de lucht',
-        'Zo’n 7% meer: slechts de luchtfilm naast de buis koelt, niet de stalen wand zelf'
-      ],
-      answer: 'Zo’n 15% meer: het temperatuurverschil tussen stoom en lucht stijgt van 135 naar 155 °C',
-      why: 'Warmtestroom = U × A × ΔT, en ΔT is het verschil tussen stoom en lucht: 150 − 15 = 135 °C in juli, 150 − (−5) = 155 °C in januari. 155 / 135 = 1,148, dus zo’n 15% meer. Alleen de luchttemperaturen vergelijken (20 tegen 15) is de verleidelijke fout: het verlies volgt het verschil tussen buis en lucht, niet de luchttemperatuur zelf.'
+      kind: 'num',
+      q: 'Een ovenwand van 20 m² is bekleed met 100 mm minerale wol (warmtegeleidingscoëfficiënt 0,04 W per m per °C). De binnenkant van de wol is 200 °C, de hal is 20 °C. Neem als U-waarde alleen de wol (U = geleidingscoëfficiënt / dikte) en verwaarloos de luchtfilms en de stalen plaat. Hoeveel warmte verliest de wand, in kW?',
+      number: 1.44,
+      tolerance: 0.03,
+      unit: 'kW',
+      why: 'U = 0,04 / 0,1 = 0,4 W per m² per °C. Q = U × A × ΔT = 0,4 × 20 × (200 − 20) = 1.440 W = 1,44 kW. Verdubbelt de dikte naar 200 mm, dan halveert het verlies tot 0,72 kW: een dikkere laag is een grotere weerstand.',
+      hint: 'Bereken eerst U uit de dikte en de geleidingscoëfficiënt, en gebruik dan Q = U × A × ΔT.'
     },
     {
       id: 'b24',
@@ -579,12 +577,12 @@ export default {
         quote: 'Die draagt zijn warmte vooral als latente warmte (latent heat), de warmte die vrijkomt als hij weer water wordt.'
       },
       kind: 'num',
-      q: 'Een verwarmer moet 800 kW leveren. Optie A gebruikt condenserende stoom van 7 bar(g), die 2.050 kJ per kg afgeeft. Optie B gebruikt heet water dat op 110 °C binnenkomt en op 90 °C vertrekt (soortelijke warmte 4,19 kJ per kg per °C). Hoeveel keer meer massadebiet heet water dan stoom heeft de verwarmer nodig?',
-      number: 24.5,
-      tolerance: 0.5,
+      q: 'Een verwarmer moet 600 kW leveren. Optie A gebruikt condenserende stoom van 3 bar(g), die 2.134 kJ per kg afgeeft. Optie B gebruikt heet water dat op 90 °C binnenkomt en op 75 °C vertrekt (soortelijke warmte 4,19 kJ per kg per °C). Hoeveel keer meer massadebiet heet water dan stoom heeft de verwarmer nodig?',
+      number: 34,
+      tolerance: 0.7,
       unit: 'keer',
-      why: 'Stoom: 800 / 2.050 = 0,39 kg per seconde. Heet water: 800 / (4,19 × 20) = 9,55 kg per seconde. De verhouding is 24,5. Condenserende stoom pakt zijn warmte in latente warmte bij een vaste temperatuur, dus een kilogram doet het werk van bijna 25 kilogram heet water dat 20 °C afkoelt.',
-      hint: 'Reken uit hoeveel kg per seconde elke warmtedrager voor 800 kW nodig heeft en deel dan.'
+      why: 'Stoom: 600 / 2.134 = 0,28 kg per seconde. Heet water: 600 / (4,19 × 15) = 9,55 kg per seconde. De verhouding is 34. Condenserende stoom pakt zijn warmte in latente warmte bij een vaste temperatuur, dus een kilogram doet het werk van zo’n 34 kilogram heet water dat 15 °C afkoelt.',
+      hint: 'Reken uit hoeveel kg per seconde elke warmtedrager voor 600 kW nodig heeft en deel dan.'
     },
     {
       id: 'b33',
