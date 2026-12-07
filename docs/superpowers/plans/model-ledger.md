@@ -302,3 +302,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-06 | Review of bank eng.switchgear | sonnet | 47 | 9 min | 258k | fix first: 7 items too close to lessons rewritten, F-gas checked on EUR-Lex (putting into operation), b10/b11/b28 assumptions stated; merged |
 | 2026-12-06 | Bank eng.transformers (40 items per language, 0 variants) | sonnet | 57 | 19 min | 351k | done, 1358 pass; listed lesson items first; review next |
 | 2026-12-06 | Review of bank eng.transformers | sonnet | 41 | 9 min | 231k | fix first: 10 items too close to lesson sums rewritten, lesson numbers changed in 4, real Tier 2 limits in b36, nl units; merged |
+| 2026-12-07 | Bank eng.power (40 items per language, 0 variants; resumed after limit) | sonnet | 23 (resume) | 8 min | 318k | done, 1359 pass; review next |
+| 2026-12-07 | Review of bank eng.power | sonnet | 45 | 16 min | 314k | fix first: 15 items rewritten (lesson copies), 2 factual errors (b37 dew point, b38 incoherent stem), 6 smaller fixes; merged |
