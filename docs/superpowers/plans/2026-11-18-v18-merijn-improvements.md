@@ -1,51 +1,46 @@
-# v18: Merijn's improvement points (18 Nov 2026), PRIORITY
+# v18: Merijn's improvement points (18 Nov 2026 onwards), PRIORITY
 
-Status: **recorded only, not started.** Merijn: "Zet ze alleen in het plan. Ga er nog niet mee aan de slag. Deze punten hebben wel prioriteit." These points come before the remaining Task 17 batches and the remaining kernzin batches once Merijn says to start. Each item gets a design pass (and, where it decides something for Merijn, a multiple-choice question) before any build.
+Status (cleaned up 7 Dec): this file is the live plan. The queue below is the order of work; the sections after it are the decisions it comes from, oldest first.
 
-## The points, as Merijn wrote them
+## Queue (7 Dec)
 
-- [ ] Projecten met DMAIC ipv huidige structuur. Iets meer Lean-gericht. In ieder geval naar DMAIC en andere structuren refereren.
-- [ ] Grotere oefentoetsen om kennis te testen, zowel per (groter) onderwerp, als per totale module.
-- [ ] Oefentoetsen echt moeilijker maken.
-- [ ] Extra oefentoetsen zijn door AI te genereren. Basis van tevoren vastleggen.
-- [ ] Oefentoetsen zijn de basis om te blijven leren wanneer (een groot deel van) de modules zijn afgerond. Blijven trainen in alle onderwerpen. Ze komen beschikbaar per niveau wanneer het hele onderdeel is afgerond, zoals nu op de map te zien is.
-- [ ] Mogelijkheid geven om terugkomende oefeningen te skippen wanneer het te veel worden.
-- [ ] Methode familie tekst klopt niet. Interpunctie mist, en er staan maar drie methoden.
-- [ ] DMAIC in de methode families is niet alleen voor Six Sigma! Het houdt juist zo mooi de projectstructuur vast.
-- [ ] Vragen mogen een stuk lastiger. Zowel de vragen als meerdere antwoorden die lijken op een goed antwoord. Nu is vaak het antwoord duidelijk als je gewoon logisch leest. Vooral opties die nergens op slaan wil ik er veel gewoon uit hebben. Zeker in de moeilijkere modules, maar ook in de makkelijke moeten er geen opties zijn die nergens op slaan.
-- [ ] Vragen mogen ook meerdere goede antwoorden hebben, dat je alle goede moet aanvinken.
-- [ ] Er mogen ook meerdere passende antwoorden staan, en dat je de BEST passende moet kiezen. Zo maken we het moeilijk.
-- [ ] Er mogen ook andere vragen zijn dan alleen meerkeuze. Invulvragen waar een woord ontbreekt bijvoorbeeld, of een puzzelvorm. Daar leer je meer van.
-- [ ] Vragen (vraagstellingen) en antwoorden moeten een extra review krijgen. Sommige vragen laten veel open voor eigen interpretatie, of kloppen überhaupt niet. De situatie moet soms echt duidelijker beschreven worden.
-- [ ] We hebben besproken dat filmpjes niet nodig zijn als het visueel niks toevoegt, maar er blijven toch nog vrij veel filmpjes. Daarom toevoegen: als afbeeldingen volstaan mag dat ook in plaats van filmpjes. Belangrijk daarbij is wel dat er tekst is ter ondersteuning. Engineering-onderwerpen houden eigenlijk altijd filmpjes.
+1. **Practice-test banks for "Energie en het net"** (Merijn's rule, 6 Dec). Live: eng.gridbasics, eng.switchgear, eng.transformers, eng.power, eng.fluids. Being written: eng.gridops. Then eng.gridplanning. One writer plus one review per module.
+2. **Micro lessons** (6 Dec): opus design, one pilot module, Merijn looks, then the rest.
+3. **DMAIC live** (6 Dec): finish the pm.field.lifecycle render and the films' review on `claude/dmaic-backup`, merge the film-removal changes into it, then merge into main (DMAIC proposal section 10).
+4. **Banks for the other modules**, under the same rule: 18 Engineering and 10 Projects modules still have no bank and so no practice test. Also rewrite the 4 Projects bank items on the copy list (`tests/fixtures/bank-copies-pending.json`: pm.close b4, pm.intake b42, pm.run b9, b19).
+5. **Small UI task** (7 Dec points 1 and 2, plus the open points from the test-rule review): drop the doubled field list below "Ophalen"; "Your next step" directly below the Andon; test chips and topic-test stops of modules without a bank show "komt eraan" instead of looking open; a short test no longer says "check your connection"; gold for modules without a bank (Merijn to choose).
+6. **Speaking as modules** with a voice module (7 Dec): opus design, Merijn approves, pilot "Hoe je het zegt".
+7. **The World** (6 Dec): opus design, Merijn approves, pilot module plus the first "Wereld nu" pack.
+8. Later: the remaining module passes, SAFe films S3 to S5 and the D4 intro films (only where a film earns its place, per the 6 Dec triage), the pm.run DMAIC-sentence follow-up, lesson questions that still have lint findings (ratchet `tests/fixtures/v18-lint-baseline.json`), and the known e2e failures (below).
 
-## Grouping for the design pass (integrator note, not a decision)
+## The points of 18 Nov, as Merijn wrote them (status 7 Dec)
 
-1. **Projects structure and method families:** DMAIC as the project spine (Lean-oriented, referring to DMAIC and other structures); fix the method-families text (punctuation, more than three methods, DMAIC not only for Six Sigma). Touches `pm.approach` and the Projects map/modules.
-2. **Question quality:** harder questions; no nonsense distractors at any level; plausible near-miss options; "choose the best answer"; multiple correct answers (select all); other formats (fill in the missing word, puzzle forms); an extra review of every question and answer for ambiguity and correctness, with clearer situations. Touches the question schema (`checkQuestion` in `src/content/courses/validate.js`), the quiz UI (`src/ui/quiz.js`) and every lesson's `pre`/`recall`.
-3. **Practice tests:** larger tests per topic and per module; really harder; extra tests AI-generated from a fixed base; the tests are how one keeps training after the modules are done; unlocked per level when the whole part is done, as the map shows now.
-4. **Review load:** an option to skip recurring review exercises when there are too many.
-5. **Films vs pictures:** where pictures suffice, pictures with supporting text instead of a film (extends the text-first rule of 17 Nov, `src/content/courses/films/textfirst.js`); Engineering keeps films.
+- [~] Projecten met DMAIC ipv huidige structuur. Iets meer Lean-gericht. In ieder geval naar DMAIC en andere structuren refereren. *(Built on `claude/dmaic-backup`, not live: queue 3.)*
+- [x] Grotere oefentoetsen om kennis te testen, zowel per (groter) onderwerp, als per totale module. *(T1, T2.)*
+- [~] Oefentoetsen echt moeilijker maken. *(No lesson questions in tests since 6 Dec; banks per module: queue 1 and 4.)*
+- [x] Extra oefentoetsen zijn door AI te genereren. Basis van tevoren vastleggen. *(T3.)*
+- [x] Oefentoetsen zijn de basis om te blijven leren wanneer (een groot deel van) de modules zijn afgerond. Blijven trainen in alle onderwerpen. Ze komen beschikbaar per niveau wanneer het hele onderdeel is afgerond, zoals nu op de map te zien is. *(T2.)*
+- [x] Mogelijkheid geven om terugkomende oefeningen te skippen wanneer het te veel worden. *(F3, v380.)*
+- [x] Methode familie tekst klopt niet. Interpunctie mist, en er staan maar drie methoden. *(F4, v379.)*
+- [x] DMAIC in de methode families is niet alleen voor Six Sigma! Het houdt juist zo mooi de projectstructuur vast. *(F4.)*
+- [~] Vragen mogen een stuk lastiger. Zowel de vragen als meerdere antwoorden die lijken op een goed antwoord. Nu is vaak het antwoord duidelijk als je gewoon logisch leest. Vooral opties die nergens op slaan wil ik er veel gewoon uit hebben. Zeker in de moeilijkere modules, maar ook in de makkelijke moeten er geen opties zijn die nergens op slaan. *(Question standard and lint for all new questions; older lesson questions are on the lint ratchet: queue 8.)*
+- [x] Vragen mogen ook meerdere goede antwoorden hebben, dat je alle goede moet aanvinken. *(Kind `all`.)*
+- [x] Er mogen ook meerdere passende antwoorden staan, en dat je de BEST passende moet kiezen. Zo maken we het moeilijk. *(Kind `best`.)*
+- [x] Er mogen ook andere vragen zijn dan alleen meerkeuze. Invulvragen waar een woord ontbreekt bijvoorbeeld, of een puzzelvorm. Daar leer je meer van. *(Kinds `gap`, `order`, `match`, `num`.)*
+- [~] Vragen (vraagstellingen) en antwoorden moeten een extra review krijgen. Sommige vragen laten veel open voor eigen interpretatie, of kloppen überhaupt niet. De situatie moet soms echt duidelijker beschreven worden. *(Every bank and module pass gets a review; older lesson questions: queue 8.)*
+- [x] We hebben besproken dat filmpjes niet nodig zijn als het visueel niks toevoegt, maar er blijven toch nog vrij veel filmpjes. Daarom toevoegen: als afbeeldingen volstaan mag dat ook in plaats van filmpjes. Belangrijk daarbij is wel dat er tekst is ter ondersteuning. Engineering-onderwerpen houden eigenlijk altijd filmpjes. *(G1 picture kit; film triage 6 Dec, which also trimmed Engineering on Merijn's word.)*
 
-## State when this was recorded (18 Nov)
+## History (compressed 7 Dec)
 
-Three agents stopped on the 5-hour usage limit on 17 Nov (reset 21:50 UTC); their work is saved in their worktrees and NOT resumed (standing rule: Merijn decides when work starts):
-- render of the four cnc pilot films (`eng.machining.cnc`, `gcode`, `offsets`, `cam`), partly rendered;
-- kernzin batch 4 (`eng.cost`, `cyber`, `drawings`, `fluids`, `gridbasics`, `gridops`), partly written;
-- review of kernzin batch 3 (`pm.itproject` … `pm.stuck`, commit 36fabb2), in progress.
-Live: v374 (kernzin for eng.flow and all Projects modules except batch 3, which waits on its review).
-
-## Priorities (Merijn, 25 Nov)
-
-- **Higher:** the SAFe module (`pm.scaled`): Merijn looked at it recently and finds the explanation very unclear. It needs a content pass before the other module passes. The practice exams also have more priority; Merijn has not yet played the pm.plan pilot (checkpoint P0) and will do so later.
-- **Lower:** the DMAIC film re-renders (Q5 B in the DMAIC proposal): plan them only where they are already relevant.
-- **State:** kernzin is on every lesson (batches 7 and 8 merged 25 Nov). T3 (AI extra tests) was rebuilt and merged after its opus review (v389). DMAIC proposal approved 25 Nov. Nothing new is built until Merijn says start.
-- **Known e2e failures, also on the baseline:** three Today-card steps ("topics: where you are (fixture)", "module return… Today card", "breadth-first…") and the flair step (waits for `.check-btn`, probably the module-check button T2 replaced).
+- 18 Nov: points recorded; the design pass grouped them into DMAIC and method families, question quality, practice tests, review load, films vs pictures. Built since: F3, F4, G1, T1 to T3, the question standard and lint.
+- 25 Nov: SAFe (`pm.scaled`) content pass first (done: S1b, S2 bank); DMAIC proposal approved; DMAIC film re-renders only where relevant.
+- Known e2e failures (also on the baseline since 25 Nov): three Today-card steps ("topics: where you are (fixture)", "module return… Today card", "breadth-first…") and the flair step (waits for `.check-btn`, which T2 replaced).
 
 ## Working mode (Merijn, 4 Dec)
 
-- One agent at a time, because the usage limit ran out too fast with three. Order of the queue: finish pm.formats, review it, then SAFe S2 (bank), D2 (map mechanism) with D2b, then D3a/D3b, then S3, S4, S5 films, then the remaining module passes.
+- One agent at a time, because the usage limit ran out too fast with three. (The queue of that day is done; the current order is the Queue at the top.)
 - graphify (integrator check, 4 Dec): not used. The repo has about 1,500 files, of which roughly 700 are docs, subtitles, film pages and images; a graph would send each of them through the model once, which costs more than it saves. The agents' cost is in reading and writing lesson text, which a graph does not shorten. Cheaper levers used instead: one agent, resume a stopped agent instead of a fresh one, short briefs that name the exact files.
+- Decisions for Merijn are asked as multiple choice (Merijn, 6 Dec).
 - Commits (Merijn, 4 Dec, "Altijd akkoord"): when the permission check refuses an agent's `git commit` and its checks are green, the integrator commits the agent's work itself. Pushing stays with the integrator after the full checks.
 
 ## New priorities (Merijn, 6 Dec)

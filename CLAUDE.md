@@ -32,5 +32,10 @@ Every `Agent` call carries an explicit `model` (`haiku`, `sonnet`, `opus` or `fa
 - No model names in commit message bodies.
 - Never ask for or show secrets.
 - Content: every topic has four levels (Basis, Werkkennis, Gevorderd, Expert) and each level teaches something the lower one does not. A new module's proposal lists what each level teaches per topic before anything is written. Definitions: design addendum 3 in `docs/superpowers/specs/2026-11-13-v17-big-picture-design.md`.
+- Practice tests (Merijn, 6 Dec): no lesson question (recall, pre, term) ever appears in a practice test. A bank item may be a lesson question with every number changed (`variant:`), at most 20 percent; a new question is preferred. A module without a bank has no test. The validator enforces this; every new module gets a bank and a review.
+- Films (Merijn, 6 Dec): a film only where motion or a spatial picture makes it much clearer; otherwise text, with a picture where a static structure helps (`docs/superpowers/plans/2026-12-06-film-triage.md`).
+- Micro lessons (Merijn, 6 Dec): once the design is live, every new or reworked lesson is split into 3 to 8 micro lessons, with XP per micro lesson and progress kept.
+- Decisions for Merijn are asked as multiple choice. When the permission check refuses an agent's commit and its checks are green, the integrator commits it (Merijn, 4 Dec); the integrator always pushes, after the checks.
+- The live plan and its queue: `docs/superpowers/plans/2026-11-18-v18-merijn-improvements.md`.
 - Film length (Merijn, 14 Nov): a video is as long as its content needs. A minute, or even half a minute, is enough when that says it; do not pad a film to reach a length. Every film brief gives the length as "what the content needs", not a target to fill.
-- Film rules and the integrator notes: `docs/superpowers/plans/2026-11-11-v16-notes.md`. Current plan: `docs/superpowers/plans/2026-11-13-v17-big-picture.md`; priority points (18 Nov): `docs/superpowers/plans/2026-11-18-v18-merijn-improvements.md`.
+- Film rules and the integrator notes: `docs/superpowers/plans/2026-11-11-v16-notes.md`. Background plan: `docs/superpowers/plans/2026-11-13-v17-big-picture.md`.
