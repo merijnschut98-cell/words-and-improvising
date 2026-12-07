@@ -306,3 +306,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-07 | Review of bank eng.power | sonnet | 45 | 16 min | 314k | fix first: 15 items rewritten (lesson copies), 2 factual errors (b37 dew point, b38 incoherent stem), 6 smaller fixes; merged |
 | 2026-12-07 | Bank eng.fluids (40 items per language, 0 variants) | sonnet | 60 | 24 min | 104k | done, 1360 pass; review next |
 | 2026-12-07 | Review of bank eng.fluids (resumed after limit) | sonnet | 19 (resume) | 3 min | 200k | pass with fixes: 3 lesson echoes rewritten (b5, b23, b32), b22 wording; steam values confirmed; merged |
+| 2026-12-07 | Bank eng.gridops (40 items per language, 0 variants) | sonnet | 63 | 22 min | 360k | done, 1361 pass; flagged a possible lesson error on compensation; review next |
+| 2026-12-07 | Review of bank eng.gridops (with the new calculation cap) | sonnet | ? | ? | ? | fix first: 18 items rewritten, 3 changed; calculation items down to 2; compensation lesson checked against Netcode 8.8, correct (13 h is EUR 55); unconfirmed lesson facts no longer carry an item; merged |
