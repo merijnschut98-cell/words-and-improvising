@@ -463,3 +463,38 @@ test('eng.transformers bank: 40 items, spread over four topics and four levels, 
     assert.deepEqual(found, [], `${lang}: lint`);
   }
 });
+
+// ---- eng.power: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.power bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.power'), 'eng.power is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.power');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.power', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
