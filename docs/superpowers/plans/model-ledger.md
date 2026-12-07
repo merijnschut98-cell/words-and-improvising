@@ -305,4 +305,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-07 | Bank eng.power (40 items per language, 0 variants; resumed after limit) | sonnet | 23 (resume) | 8 min | 318k | done, 1359 pass; review next |
 | 2026-12-07 | Review of bank eng.power | sonnet | 45 | 16 min | 314k | fix first: 15 items rewritten (lesson copies), 2 factual errors (b37 dew point, b38 incoherent stem), 6 smaller fixes; merged |
 | 2026-12-07 | Bank eng.fluids (40 items per language, 0 variants) | sonnet | 60 | 24 min | 104k | done, 1360 pass; review next |
-| 2026-12-07 | Review of bank eng.fluids (resumed after limit) | sonnet | ? | ? | ? | pass with fixes: 3 lesson echoes rewritten (b5, b23, b32), b22 wording; steam values confirmed; merged |
+| 2026-12-07 | Review of bank eng.fluids (resumed after limit) | sonnet | 19 (resume) | 3 min | 200k | pass with fixes: 3 lesson echoes rewritten (b5, b23, b32), b22 wording; steam values confirmed; merged |
