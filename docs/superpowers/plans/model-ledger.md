@@ -308,3 +308,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-07 | Review of bank eng.fluids (resumed after limit) | sonnet | 19 (resume) | 3 min | 200k | pass with fixes: 3 lesson echoes rewritten (b5, b23, b32), b22 wording; steam values confirmed; merged |
 | 2026-12-07 | Bank eng.gridops (40 items per language, 0 variants) | sonnet | 63 | 22 min | 360k | done, 1361 pass; flagged a possible lesson error on compensation; review next |
 | 2026-12-07 | Review of bank eng.gridops (with the new calculation cap) | sonnet | 61 | 14 min | 298k | fix first: 18 items rewritten, 3 changed; calculation items down to 2; compensation lesson checked against Netcode 8.8, correct (13 h is EUR 55); unconfirmed lesson facts no longer carry an item; merged |
+| 2026-12-07 | Calculation cap validator (ratchet) + eng.gridbasics rewrite to 2 calculation items | sonnet | 51 | 9 min | 200k | done, 1364 pass; 9 items replaced; validator checked by the integrator |
+| 2026-12-07 | Review of the gridbasics calculation rewrite (9 items) | sonnet | ? | ? | ? | 2 items reworked (b12 re-skin of a recall, b29 unconfirmed 2027 tariff claim); merged |
