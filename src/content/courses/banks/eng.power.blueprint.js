@@ -20,8 +20,8 @@ export default {
         ['A short spike counts at its full height in the quarter-hour', 'A larger transformer gives more transport capacity', 'A lower kWh price lowers the kW peak', 'A higher kWh per tonne always means worse work'],
       ),
       3: L(
-        ['Blindvermogen, schijnbaar vermogen en compensatie combineren op een transformator met nieuwe belasting.', 'Overcompensatie en het rekenen met tangenten herkennen.'],
-        ['Combine reactive power, apparent power and compensation on a transformer with a new load.', 'Recognise overcompensation and the use of tangents.'],
+        ['Compensatie plaatsen waar de blindstroom getrokken wordt (niet achter een regelaar) en een bank dimensioneren op een kVA-grens van de transformator.', 'Overcompensatie en het rekenen met tangenten herkennen.'],
+        ['Place compensation where the reactive current is drawn (not behind a VFD) and size a bank on a kVA limit of the transformer.', 'Recognise overcompensation and the use of tangents.'],
         ['Een vaste bank van de piekbelasting past altijd', 'Compensatie rekent met het verschil in arbeidsfactor', 'Een grotere transformator lost de arbeidsfactor op', 'Een gesperde bank is alleen nodig bij kleine belastingen'],
         ['A fixed bank sized for the peak load always fits', 'Compensation uses the difference in power factor', 'A larger transformer solves the power factor', 'A detuned bank is only needed for small loads'],
       ),
@@ -40,8 +40,8 @@ export default {
         ['More poles give a higher speed', 'A gearbox raises torque without lowering speed', 'The speed depends on the load alone', 'Power is torque times speed without conversion'],
       ),
       2: L(
-        ['De belasting schatten uit de slip en de besparing van een betere motor op de gemeten belasting rekenen.', 'Zien dat een premiummotor op een ventilator meer kan trekken door zijn hogere toerental.'],
-        ['Estimate the load from the slip and work out the saving of a better motor on the measured load.', 'See that a premium motor on a fan can draw more through its higher speed.'],
+        ['Per motor de verstandige zet kiezen uit gemeten belasting en draaiuren, en rekenen wat een betere motor op een ventilator werkelijk geeft.', 'Zien dat een premiummotor op een ventilator meer kan trekken door zijn hogere toerental.'],
+        ['Choose the sensible move per motor from measured load and running hours, and work out what a better motor really gives on a fan.', 'See that a premium motor on a fan can draw more through its higher speed.'],
         ['De besparing volgt het nominaal vermogen', 'Een hogere IE-klasse verlaagt altijd het opgenomen vermogen', 'Een lager toerental betekent minder belasting', 'De stroom daalt evenredig met de belasting'],
         ['The saving follows the nameplate power', 'A higher IE class always lowers the input power', 'A lower speed means less load', 'The current falls in step with the load'],
       ),
@@ -60,8 +60,8 @@ export default {
     },
     drives: {
       1: L(
-        ['De aanloopstroom bij ster-driehoek uit die van direct inschakelen afleiden.', 'Het veldtoerental bij een andere frequentie berekenen.'],
-        ['Derive the star-delta start current from the direct-on-line one.', 'Work out the field speed at another frequency.'],
+        ['De aanloopstroom bij ster-driehoek uit die van direct inschakelen afleiden.', 'De snelheid bij een andere frequentie instellen.'],
+        ['Derive the star-delta start current from the direct-on-line one.', 'Set the speed for another frequency.'],
         ['Ster-driehoek verlaagt de stroom maar niet het koppel', 'Het toerental is onafhankelijk van de frequentie', 'Direct inschakelen trekt de nominale stroom', 'Ster-driehoek past bij zware starts'],
         ['Star-delta lowers the current but not the torque', 'Speed is independent of the frequency', 'Direct on line draws the rated current', 'Star-delta suits heavy starts'],
       ),
@@ -86,14 +86,14 @@ export default {
     },
     fluid: {
       1: L(
-        ['Een netto besparing van lagere netdruk met een lokale booster berekenen.', 'Maatregelen kiezen die echt compressor-elektriciteit besparen.'],
-        ['Work out the net saving of a lower network pressure with a local booster.', 'Choose measures that really save compressor electricity.'],
+        ['Uitrekenen vanaf welk verbruik een lagere netdruk met een lokale booster loont.', 'Maatregelen kiezen die echt compressor-elektriciteit besparen.'],
+        ['Work out from what use a lower network pressure with a local booster pays.', 'Choose measures that really save compressor electricity.'],
         ['Warmteterugwinning verlaagt de compressorelektriciteit', 'Een groter vat verwijdert lekken', 'Elke bar kost 20% energie', 'Lekken tellen niet mee buiten productietijd'],
         ['Heat recovery lowers the compressor electricity', 'A larger receiver removes leaks', 'Each bar costs 20% energy', 'Leaks do not count outside production'],
       ),
       2: L(
-        ['Voorspellen welke cilinder het eerst beweegt als de last de druk bepaalt.', 'Reinheidscodes omzetten naar een reductiefactor en een injectieletsel goed behandelen.'],
-        ['Predict which cylinder moves first when the load sets the pressure.', 'Turn cleanliness codes into a reduction factor and handle an injection injury correctly.'],
+        ['Voorspellen welke cilinder het eerst beweegt als de last de druk bepaalt.', 'De warmte van een drukbegrenzingsventiel uitrekenen en een injectieletsel goed behandelen.'],
+        ['Predict which cylinder moves first when the load sets the pressure.', 'Work out the heat of a relief valve and handle an injection injury correctly.'],
         ['Gelijke cilinders delen het debiet gelijk', 'De hoogste last beweegt eerst', 'Een lagere code betekent een lagere factor van twee per getal', 'Een kleine prik zonder pijn is onschuldig'],
         ['Equal cylinders share the flow equally', 'The highest load moves first', 'A lower code means a factor of two per number', 'A small prick without pain is harmless'],
       ),
@@ -104,8 +104,8 @@ export default {
         ['Unloaded running costs no energy', 'Drying everything drier is the safe choice', 'Higher pressure compensates loss in a filter', 'A larger receiver removes pressure drop'],
       ),
       4: L(
-        ['Pneumatisch en elektrisch vergelijken op jaarkosten en terugverdientijd.', 'Het lasthoudventiel op de juiste plaats beoordelen.'],
-        ['Compare pneumatic and electric on yearly cost and payback.', 'Judge the load-holding valve in the right place.'],
+        ['Pneumatische cilinders rangschikken op luchtverbruik per jaar om de eerste kandidaat voor een elektrische actuator te vinden.', 'Het lasthoudventiel op de juiste plaats beoordelen.'],
+        ['Rank pneumatic cylinders on yearly air use to find the first candidate for an electric actuator.', 'Judge the load-holding valve in the right place.'],
         ['Een elektrische actuator verdient zich nooit terug', 'Het ventiel in het blok houdt de last bij slangbreuk', 'Een tweede cilinder neemt de last over', 'Een manometer voorkomt het zakken'],
         ['An electric actuator never pays back', 'The valve in the block holds the load when a hose bursts', 'A second cylinder takes over the load', 'A gauge prevents dropping'],
       ),
