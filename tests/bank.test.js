@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { KINDS, kindOf } from '../src/core/questionkinds.js';
 import { meta, lessons, bankEn, bankNl, blueprint } from './fixtures/bank/tiny.js';
 import {
-  checkBank, checkBankItem, checkBlueprint, checkModuleBank, bankProblems, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
+  MAX_CALC_ITEMS, calcItems, calcProblems, checkBank, checkBankItem, checkBlueprint, checkModuleBank, bankProblems, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
 } from '../src/content/courses/validatebank.js';
 import { lintBank } from '../scripts/lintquestions.js';
 import { loadBank, loadBlueprint, BANKS, hasBank, bankQuestionId, isBankQuestion, lessonOf, moduleOf } from '../src/content/courses/index.js';
@@ -571,3 +571,28 @@ test('eng.gridops bank: 40 items, spread over four topics and four levels, kinds
   }
 });
 
+
+// ---- Calculation cap (Merijn, 7 Dec): at most 2 calculation items per Engineering bank ----
+test('a calculation item is a num item or a gap whose answer is a number', () => {
+  assert.equal(MAX_CALC_ITEMS, 2);
+  assert.deepEqual(calcItems(bankEn.items).map((x) => x.id), ['b2']);
+  assert.equal(calcItems([{ kind: 'gap', text: 'Ratio is ___ to one', accept: ['4,5'] }]).length, 1);
+  assert.equal(calcItems([{ kind: 'gap', text: 'A ___ trips', accept: ['relay'] }]).length, 0);
+});
+
+test('an Engineering bank with 3 calculation items fails unless listed; Projects banks are exempt', () => {
+  const num = (id) => ({ id, kind: 'num', number: 1 });
+  const three = { items: [num('b1'), num('b2'), num('b3')] };
+  assert.deepEqual(calcProblems('eng.x', three, ['eng.x']), []);
+  assert.ok(calcProblems('eng.x', three, []).some((e) => /3 calculation items; at most 2/.test(e)));
+  assert.deepEqual(calcProblems('pm.x', three, []), []);
+  assert.deepEqual(calcProblems('eng.x', { items: [num('b1'), num('b2')] }, []), []);
+  assert.ok(calcProblems('eng.x', { items: [num('b1')] }, ['eng.x']).some((e) => /bank-calc-pending\.json but is within the cap/.test(e)));
+});
+
+test('the calc ratchet file is sorted, names only listed Engineering banks, and never lists a bank within the cap', () => {
+  const j = JSON.parse(fs.readFileSync('tests/fixtures/bank-calc-pending.json', 'utf8'));
+  assert.deepEqual(j.banks, [...j.banks].sort());
+  assert.ok(j.banks.every((x) => /^eng\.[a-z]+$/.test(x) && BANKS.includes(x)));
+  assert.ok(!j.banks.includes('eng.gridops') && !j.banks.includes('eng.gridbasics'));
+});

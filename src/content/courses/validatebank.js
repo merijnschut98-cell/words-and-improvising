@@ -115,6 +115,21 @@ export function checkCopy(it, lessons, at) {
   return hit ? [`${at}: copy: stem is a near duplicate of lesson question ${hit.id}; write a new question or make it a variant`] : [];
 }
 
+// Calculation cap (Merijn, 7 Dec): an Engineering bank has at most 2 calculation items,
+// each basic one-step arithmetic. A calculation item is kind num, or a gap whose answer is a number.
+// Projects (pm.*) is exempt. tests/fixtures/bank-calc-pending.json lists the banks still over the cap; it only shrinks.
+export const MAX_CALC_ITEMS = 2;
+export const calcItems = (items) => (items || []).filter((q) => q && typeof q === 'object' && (kindOf(q) === 'num'
+  || (kindOf(q) === 'gap' && Array.isArray(q.accept) && /^\s*-?\d+(?:[.,]\d+)?\s*$/.test(String(q.accept[0] ?? '')))));
+export function calcProblems(moduleId, bank, pending = []) {
+  if (!String(moduleId).startsWith('eng.')) return [];
+  const n = calcItems(bank && bank.items).length;
+  const listed = pending.includes(moduleId);
+  if (n > MAX_CALC_ITEMS && !listed) return [`${moduleId}: ${n} calculation items; at most ${MAX_CALC_ITEMS} (num items and gaps with a number as answer). Replace the rest with application questions`];
+  if (n <= MAX_CALC_ITEMS && listed) return [`${moduleId}: is in bank-calc-pending.json but is within the cap; remove it from the list`];
+  return [];
+}
+
 // One bank, one language. lessons: the module's lessons in that language.
 function checkItems(bank, meta, lessons, lang, errs) {
   const items = bank && Array.isArray(bank.items) ? bank.items : null;
@@ -274,6 +289,10 @@ export async function bankProblems(meta) {
   const found = new Set(r.errors.map(copyId).filter(Boolean));
   r.errors = r.errors.filter((e) => !(copyId(e) && pending.includes(copyId(e))));
   for (const id of pending) if (!found.has(id)) r.errors.push(`${meta.id}: ${id} is in bank-copies-pending.json but no longer copies a lesson question; remove it from the list`);
+  if (r.present) {
+    const calcPending = JSON.parse(fs.readFileSync(new URL('../../../tests/fixtures/bank-calc-pending.json', import.meta.url), 'utf8')).banks;
+    for (const lang of ['en', 'nl']) r.errors.push(...calcProblems(meta.id, await load(lang), calcPending).map((e) => `${lang}: ${e}`));
+  }
   if (r.present !== BANKS.includes(meta.id)) r.errors.push(r.present ? `${meta.id}: has bank files but is not listed in banklist.js` : `${meta.id}: listed in banklist.js but has no bank files`);
   if (r.present) {
     r.warnings.forEach((w) => console.log(`  bank warning ${meta.id}: ${w}`));
