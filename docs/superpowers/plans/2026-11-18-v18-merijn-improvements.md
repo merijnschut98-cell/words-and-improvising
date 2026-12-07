@@ -4,6 +4,8 @@ Status (cleaned up 7 Dec): this file is the live plan. The queue below is the or
 
 ## Queue (7 Dec)
 
+After step 3, steps 4 to 7 alternate (Merijn, 7 Dec, "Afwisselen"): a few banks, then the UI task, a few banks, the Speaking design, a few banks, The World design, and so on; the banks keep running in between.
+
 1. **Practice-test banks for "Energie en het net"** (Merijn's rule, 6 Dec). Live: eng.gridbasics, eng.switchgear, eng.transformers, eng.power, eng.fluids. Being written: eng.gridops. Then eng.gridplanning. One writer plus one review per module.
 2. **Micro lessons** (6 Dec): opus design, one pilot module, Merijn looks, then the rest.
 3. **DMAIC live** (6 Dec): finish the pm.field.lifecycle render and the films' review on `claude/dmaic-backup`, merge the film-removal changes into it, then merge into main (DMAIC proposal section 10).
