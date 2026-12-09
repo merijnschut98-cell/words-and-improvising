@@ -310,3 +310,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-07 | Review of bank eng.gridops (with the new calculation cap) | sonnet | 61 | 14 min | 298k | fix first: 18 items rewritten, 3 changed; calculation items down to 2; compensation lesson checked against Netcode 8.8, correct (13 h is EUR 55); unconfirmed lesson facts no longer carry an item; merged |
 | 2026-12-07 | Calculation cap validator (ratchet) + eng.gridbasics rewrite to 2 calculation items | sonnet | 51 | 9 min | 200k | done, 1364 pass; 9 items replaced; validator checked by the integrator |
 | 2026-12-07 | Review of the gridbasics calculation rewrite (9 items) | sonnet | 21 | 3 min | 131k | 2 items reworked (b12 re-skin of a recall, b29 unconfirmed 2027 tariff claim); merged |
+| 2026-12-09 | eng.switchgear bank rewrite to 2 calculation items | sonnet | 38 | 11 min | 253k | done, 1364 pass; 14 items replaced, removed from the calc pending list |
+| 2026-12-09 | Review of the switchgear calculation rewrite | sonnet | ? | ? | ? | sound with fixes: b5 defensible distractor, b9 and b33 lesson echoes, b20 GWP basis, b39 premise; merged |
