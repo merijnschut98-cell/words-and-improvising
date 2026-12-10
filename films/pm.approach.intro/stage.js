@@ -136,11 +136,11 @@ const STAGE = (() => {
     return op(a, s);
   }
 
-  // ---- s2: the route. Five stages, the stage product of each, the mandate, the status check of a running project.
+  // ---- s2: the route. Five phases, the phase product of each, the mandate, the status check of a running project.
   const SY = (i) => 94 + i * 36;
   function routeParts(b, p) {
-    const names = [tr('Intake', 'Intake', 140), tr('Plannen', 'Plan', 140), tr('Uitvoeren', 'Run', 140), tr('Landen', 'Land', 140), tr('Afsluiten', 'Close', 140)];
-    const prods = [tr('opdracht', 'assignment', 150), tr('plan', 'plan', 150), tr('ritme', 'rhythm', 150), tr('overdracht', 'handover', 150), tr('besluit', 'decision', 150)];
+    const names = [tr('Define', 'Define', 140), tr('Measure', 'Measure', 140), tr('Analyse', 'Analyse', 140), tr('Improve', 'Improve', 140), tr('Control', 'Control', 140)];
+    const prods = [tr('opdracht', 'assignment', 150), tr('nulmeting', 'baseline', 150), tr('oorzaken', 'root causes', 150), tr('oplossing', 'solution', 150), tr('borgplan', 'control plan', 150)];
     const ask = rect(334, 98, 284, 50, 'pm-card', 8) + txt(346, 130, tr('Van begin tot eind?', 'From start to finish?', 262), 22, 'start', 'pm-big');
     let stages = '';
     let products = '';
@@ -150,13 +150,15 @@ const STAGE = (() => {
       const pa = b === 2 ? span(p, i * 0.1, i * 0.1 + 0.3) : b > 2 ? 1 : 0;
       products += op(pa, txt(606, SY(i) + 24, prods[i], 22, 'end', 'pm-mute'));
     });
-    const mandate = rect(334, 282, 284, 40, 'pm-crit', 8) + txt(346, 309, tr('Mandaat: de sponsor', 'Mandate: the sponsor', 262), 22, 'start', 'pm-on');
+    const mandate = rect(334, 278, 284, 34, 'pm-crit', 8) + txt(346, 303, tr('Mandaat: de sponsor', 'Mandate: the sponsor', 262), 22, 'start', 'pm-on');
+    const gov = rect(334, 318, 284, 34, 'pm-card', 8) + txt(346, 343, tr('Besluit per fase', 'A decision per phase', 262), 22, 'start', 'pm-txt');
     return {
       askB: b === 0 ? op(span(p, 0.1, 0.5), ask) : '',
       stagesB: stages,
       productsB: products,
       mandateB: b >= 3 ? op(b === 3 ? span(p, 0, 0.4) : 1, mandate) : '',
-      ...tool(b, p, 4, 336, tr('Statuscheck', 'Status check', 262)),
+      govB: b >= 4 ? op(b === 4 ? span(p, 0, 0.4) : 1, gov) : '',
+      ...tool(b, p, 5, 358, tr('Statuscheck', 'Status check', 262)),
     };
   }
 
@@ -251,7 +253,7 @@ const STAGE = (() => {
     return out;
   }
 
-  const KEYS = ['reqB', 'pathB', 'stagesB', 'productsB', 'mandateB', 'askB', 'famsB', 'predB', 'sigB', 'worthB', 'tfamsB', 'sysB', 'recordB', 'projB', 'tool1B', 'l1', 'l2', 'l3', 'l4', 'st'];
+  const KEYS = ['reqB', 'pathB', 'stagesB', 'productsB', 'mandateB', 'govB', 'askB', 'famsB', 'predB', 'sigB', 'worthB', 'tfamsB', 'sysB', 'recordB', 'projB', 'tool1B', 'l1', 'l2', 'l3', 'l4', 'st'];
   function render(si, u) {
     camera(si, u);
     const { b, p } = beatOf(si, u);

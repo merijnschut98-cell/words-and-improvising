@@ -123,7 +123,8 @@ export function fitLabels(svg, places) {
   return out;
 }
 
-const LABEL = /<text class="map-(?:zone-)?label"[^>]*>[\s\S]*?<\/text>/g;
+// D2: the phase bands carry a label too (map-phase-label), switched like the others
+const LABEL = /<text class="map-(?:zone-|phase-)?label"[^>]*>[\s\S]*?<\/text>/g;
 
 // Each highlighted place becomes lit and a cue group; every other place loses its
 // hit area. A highlighted place whose markup is not found is an error: the film

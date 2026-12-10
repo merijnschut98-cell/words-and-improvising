@@ -19,6 +19,9 @@ const LABEL = 74; // first baseline of the title
 const LINE = 17; // line height of the title
 const LABEL_FONT_W = 8; // average glyph width at the label size, for wrapping
 const MAX_LINES = 4;
+// D2: a phase band is BAND_H high and ends 4 units above the places it covers.
+const BAND_H = 16;
+const BAND_UP = 20;
 // The phone layout (map.phone, drawn when the card is narrower than PHONE_BELOW
 // px): fewer places per row and a taller picture, so the labels can be bigger.
 export const PHONE_BELOW = 460;
@@ -174,6 +177,25 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
       + `<text class="map-zone-label" x="${box0[0] + zdx}" y="${box0[1] + zdy}">${esc(z.label[lang] || z.label.en)}</text></g>`);
   }
 
+  // D2: a labelled band over the places of each phase (and of the toolbox), on the wide map
+  // only; one band per row a phase has places on. A map without phases draws none.
+  if (!phone) {
+    const groups = [...(map.phases || []).map((ph) => ({ cls: `map-phase ph-${slug(ph.id)}`, text: ph.letter ? `${ph.letter} · ${ph.label[lang] || ph.label.en}` : (ph.label[lang] || ph.label.en), modules: ph.modules })),
+      ...(map.toolbox ? [{ cls: 'map-phase map-toolbox', text: map.toolbox.label[lang] || map.toolbox.label.en, modules: map.toolbox.modules }] : [])];
+    for (const g of groups) {
+      const rows = new Map();
+      for (const p of g.modules.map((id) => byId.get(id)).filter(Boolean)) rows.set(p.y, [...(rows.get(p.y) || []), p]);
+      for (const [y, ps] of rows) {
+        const x0 = Math.min(...ps.map((p) => p.x));
+        const x1 = Math.max(...ps.map((p) => p.x + p.w));
+        const by = y - BAND_UP;
+        out.push(`<g class="${g.cls}"><rect class="map-phase-band" x="${x0}" y="${by}" width="${x1 - x0}" height="${BAND_H}" rx="${BAND_H / 2}"/>`
+          + `<text class="map-phase-label" text-anchor="middle" x="${f((x0 + x1) / 2)}" y="${by + 12}">${esc(g.text)}</text></g>`);
+      }
+    }
+  }
+  const letterOf = new Map(phone ? (map.phases || []).filter((ph) => ph.letter).flatMap((ph) => ph.modules.map((m) => [m, ph.letter])) : []);
+
   for (const [a, b] of map.routes || []) {
     const p = byId.get(a);
     const q = byId.get(b);
@@ -205,6 +227,7 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
       + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${scale})">`
       + `<g class="map-plinth">${box(34, 26, 0, 3, 0, 0, 'p')}</g>${(OBJECTS[p.draw] || OBJECTS.desk)().join('')}</g>`
       + `<text class="map-label" text-anchor="middle">${lines.map((l, i) => `<tspan x="${cx}" y="${p.y + top + i * step}">${esc(l)}</tspan>`).join('')}</text>`
+      + (letterOf.has(p.module) ? `<g class="map-phase-mark" aria-hidden="true"><circle cx="${p.x + 9}" cy="${p.y + 9}" r="6.5"/><text text-anchor="middle" x="${p.x + 9}" y="${f(p.y + 11.9)}">${esc(letterOf.get(p.module))}</text></g>` : '')
       + '</g>');
   }
   out.push('</svg>');

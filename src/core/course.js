@@ -273,6 +273,13 @@ export function openerText(openers, topicKey, level, lang) {
   const text = o && (o[lang === 'en' ? 'en' : 'nl'] || o.en);
   return typeof text === 'string' && text.trim() ? text : null;
 }
+// Film cleanup (10 Dec): the text introduction of a module that has no intro film,
+// as a list of paragraphs in the learner's language ([] when there is none).
+export function introTextOf(texts, moduleId, lang) {
+  const o = texts && texts[moduleId];
+  const ps = o && (o[lang === 'en' ? 'en' : 'nl']);
+  return Array.isArray(ps) ? ps.filter((p) => typeof p === 'string' && p.trim()).map((p) => p.trim()) : [];
+}
 // Is an opener due before this lesson? Levels 2 to 4, not seen yet, and not a
 // level he has been at already: a lesson he passed before the openers existed
 // counts as been there. Opening the lesson does not (it is marked opened
