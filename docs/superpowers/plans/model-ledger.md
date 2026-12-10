@@ -313,3 +313,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-09 | eng.switchgear bank rewrite to 2 calculation items | sonnet | 38 | 11 min | 253k | done, 1364 pass; 14 items replaced, removed from the calc pending list |
 | 2026-12-09 | Review of the switchgear calculation rewrite | sonnet | 30 | 6 min | 174k | sound with fixes: b5 defensible distractor, b9 and b33 lesson echoes, b20 GWP basis, b39 premise; merged |
 | 2026-12-10 | Micro-lessons design | opus | ? | ? | ? | done: parts in lessons, append-only recall ids, union sync of parts, XP 15 shared + 5 bonus, 900 ms finish, kinds mix rules, pilot eng.gridbasics; merged |
+| 2026-12-10 | Calc rewrite eng.transformers bank | sonnet | 50 | 12 min | 224k | done: 24 calc items to 2, 21 items replaced; review next |
+| 2026-12-10 | Micro-lessons design (fill-in) | opus | 51 | 9 min | 249k | see line above |
