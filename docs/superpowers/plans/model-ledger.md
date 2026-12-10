@@ -345,3 +345,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Opus review Speaking pilot speak.voice topic 1 | opus | 148 | 30 min | 296k | ready after 8 fix commits (voiceLog sync loss, mic races, boot recognition check, medal loop, lint, content); merged |
 | 2026-12-10 | Bank pm.agile | sonnet | 27 | 10 min | 252k | 40 items per language, 0 variants, checks green; to review |
 | 2026-12-10 | Film cleanup: intros to text, delete list | sonnet | 24+? | 10 min+? | 222k+? | 41 intros to text, 2 kept; delete list 69 films 548 MiB; to opus review |
+| 2026-12-10 | Review pm.agile bank | sonnet | ? | ? | ? | 4 rewritten (echoes), 2 sharpened; merged |
