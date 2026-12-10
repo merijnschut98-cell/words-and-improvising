@@ -26,16 +26,16 @@ export default {
         ['Pointing at the station with the fullest buffer as the bottleneck.', 'Confusing a blocked station with a starved one.', 'Thinking an empty buffer behind a station means its predecessor is faster.'],
       ),
       4: L(
-        ['Een simulatiemodel beoordelen: eerst het heden nabootsen, dan pas voorspellen, en de stopdata ter discussie stellen.'],
-        ['Judge a simulation model: reproduce today first, forecast later, and question the stop data.'],
-        ['Een vaste correctie op de uitkomst toepassen in plaats van de oorzaak te zoeken.', 'Denken dat een spreadsheet voor een gekoppelde lijn voldoende is.', 'De bestaande lijn de schuld geven als het model te veel voorspelt.'],
-        ['Applying a flat correction to the result instead of finding the cause.', 'Thinking a spreadsheet is enough for a coupled line.', 'Blaming the existing line when the model predicts too much.'],
+        ['Een simulatie en de wet van Little beoordelen: het eindpunt is niet de weg ernaartoe (opstartcurve), en de doorlooptijd volgt uit onderhanden werk en output.'],
+        ['Judge a simulation and Little’s law: the end point is not the way there (ramp-up curve), and lead time follows from work in progress and output.'],
+        ['Een vast percentage als opstartcurve gebruiken.', 'Denken dat grotere buffers de doorlooptijd korter maken.', 'De doorlooptijd los zien van het onderhanden werk.'],
+        ['Using a flat percentage as the ramp-up curve.', 'Thinking bigger buffers shorten the lead time.', 'Seeing lead time as unrelated to work in progress.'],
       ),
     },
     robots: {
       1: L(
-        ['Weten dat een robotprogramma posities van het TCP zijn en dat een ander gereedschap het TCP verschuift.'],
-        ['Know that a robot program is a list of TCP positions and that another tool moves the TCP.'],
+        ['Weten dat een robotprogramma posities van het TCP zijn, dat een ander gereedschap het TCP verschuift, en waarom de vrijgaveknop drie standen heeft.'],
+        ['Know that a robot program is a list of TCP positions, that another tool moves the TCP, and why the enabling switch has three positions.'],
         ['Denken dat de robot een nieuw gereedschap zelf opmerkt en corrigeert.', 'Het TCP verwarren met het midden van de robotvoet.', 'Alleen het extra gewicht van het gereedschap als gevolg zien.'],
         ['Thinking the robot notices a new tool and corrects for it.', 'Mixing up the TCP with the centre of the robot base.', 'Seeing only the extra weight of the tool as the consequence.'],
       ),
@@ -46,16 +46,16 @@ export default {
         ['Choosing a light curtain for rare access or a door for an open side.', 'Blaming software or law for the drop in allowed weight.', 'Thinking a cobot needs no assessment of the application.'],
       ),
       3: L(
-        ['Een robotcel doorgronden: de machine bepaalt het tempo en de veiligheidsafstand hangt af van de gemeten stoptijd.'],
-        ['Understand a robot cell: the machine sets the pace and the safety distance depends on the measured stopping time.'],
-        ['Denken dat een snellere arm de output evenredig verhoogt.', 'Aannemen dat een snellere robot eerder stopt.', 'Denken dat de resolutie van het lichtscherm de hele veiligheidsafstand bepaalt.'],
-        ['Thinking a faster arm raises the output in proportion.', 'Assuming a faster robot stops sooner.', 'Thinking the resolution of the curtain decides the whole safety distance.'],
+        ['Een robotcel doorgronden: de machine bepaalt het tempo en de veiligheidsafstand volgt uit stoptijd en resolutie van het lichtscherm.'],
+        ['Understand a robot cell: the machine sets the pace and the safety distance follows from the stopping time and the resolution of the curtain.'],
+        ['Denken dat een snellere arm de output evenredig verhoogt.', 'Aannemen dat een snellere robot eerder stopt.', 'Denken dat de resolutie van het lichtscherm niets aan de veiligheidsafstand verandert.'],
+        ['Thinking a faster arm raises the output in proportion.', 'Assuming a faster robot stops sooner.', 'Thinking the resolution of the curtain changes nothing in the safety distance.'],
       ),
       4: L(
-        ['De collaboratieve modi uit elkaar houden en het vision-middel kiezen dat bij het probleem past.'],
-        ['Tell the collaborative modes apart and pick the vision tool that fits the problem.'],
-        ['3D-vision kiezen voor platte onderdelen op een band.', 'Denken dat vision niet werkt op een bewegende band.', 'Bewaakte stop, handgeleiding en kracht- en vermogensbegrenzing door elkaar halen.'],
-        ['Choosing 3D vision for flat parts on a belt.', 'Thinking vision cannot work on a moving belt.', 'Mixing up monitored stop, hand guiding and power and force limiting.'],
+        ['Beoordelen waar een cobot past en wanneer vision nodig is: onderdelen op bekende plekken vragen geen camera.'],
+        ['Judge where a cobot fits and when vision is needed: parts in known positions need no camera.'],
+        ['3D-vision kiezen voor onderdelen die al op bekende plekken liggen.', 'Denken dat een camera altijd flexibeler en dus beter is.', 'Een cobot kiezen voor zware lasten, een korte takt of scherp gereedschap.'],
+        ['Choosing 3D vision for parts that already sit in known positions.', 'Thinking a camera is always more flexible and so better.', 'Choosing a cobot for heavy loads, a short takt or a sharp tool.'],
       ),
     },
     errorproof: {
@@ -74,8 +74,8 @@ export default {
       3: L(
         ['Een sensor kiezen op wat goed van fout fysiek onderscheidt en een check valideren met referentiedelen, ook na een aanpassing.'],
         ['Choose a sensor by what physically separates good from bad, and validate a check with reference parts, also after a change.'],
-        ['Een reflectietaster niet door een glanzende achtergrond laten misleiden.', 'Alleen kijken naar klachtendata na het verbreden van een venster.', 'Een inductieve sensor kiezen voor kunststof of rubber.'],
-        ['Not letting a shiny background fool a diffuse sensor.', 'Looking only at complaint data after widening a window.', 'Choosing an inductive sensor for plastic or rubber.'],
+        ['Een capacitieve sensor niet door vocht en vuil laten misleiden.', 'Alleen kijken naar klachtendata na het verbreden van een venster.', 'Een inductieve sensor kiezen voor kunststof of rubber.'],
+        ['Not letting moisture and dirt fool a capacitive sensor.', 'Looking only at complaint data after widening a window.', 'Choosing an inductive sensor for plastic or rubber.'],
       ),
       4: L(
         ['Beoordelen wat een red rabbit bewijst en hoe het controle-interval de omvang van een terughaalactie bepaalt.'],
