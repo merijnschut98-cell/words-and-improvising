@@ -1327,16 +1327,16 @@ export default {
   },
   'eng.gridbasics/rules': {
     2: {
-      nl: 'Bij Werkkennis ken je de wetten en codes. Je weet welke wet het kader vormt en hoe de oude netcode nu heet. Daarna kun je beantwoorden sinds wanneer die wet geldt en wat de nieuwe naam van de code is.',
-      en: 'At Working knowledge you know the laws and codes. You know which law sets the framework and what the old grid code is now called. Afterwards you can answer since when that law applies and what the new name of the code is.',
+      nl: 'Bij Werkkennis gebruik je de wetten en codes. Je toetst of een oude regel nog geldt en of een idee een codewijziging vraagt. Daarna kun je beantwoorden sinds wanneer de Energiewet geldt en hoe de Netcode nu heet.',
+      en: 'At Working knowledge you use the laws and codes. You check whether an old rule still holds and whether an idea needs a change of the code. Afterwards you can answer since when the Energy Act applies and what the Grid Code is called now.',
     },
     3: {
-      nl: 'Op Gevorderd regel je aansluiting, transport en tarief. Je weegt wat een klant betaalt voor capaciteit tegen wat hij gebruikt. Straks kun je uitleggen wat het verschil is tussen aansluit- en transportcapaciteit en hoe een aanpassing uitpakt.',
-      en: 'At Advanced you handle connection, transport and tariff. You weigh what a customer pays for capacity against what they use. By the end you can explain the difference between connection and transport capacity and how an adjustment works out.',
+      nl: 'Op Gevorderd bepaal je welk vermogen een klant echt nodig heeft. Je weegt wat een klant betaalt voor capaciteit tegen wat hij gebruikt, en wat er met ongebruikt vermogen gebeurt. Straks kun je het verschil tussen aansluit- en transportcapaciteit uitleggen en zeggen wat je een klant in een congestiegebied adviseert.',
+      en: 'At Advanced you settle what capacity a customer really needs. You weigh what a customer pays for capacity against what they use, and what happens to capacity that stays unused. By the end you can explain the difference between connection and transport capacity and what you advise a customer in a congested area.',
     },
     4: {
-      nl: 'Met Expert begrijpt een senior hoe een netbeheerder zijn geld verdient. Het gaat om investeringen, afschrijving en wat de toezichthouder toestaat. Aan het eind kun je een tariefbesluit plaatsen en uitleggen wat erin zit.',
-      en: 'From Expert on, a senior understands how a grid operator earns its money. It is about investments, depreciation and what the regulator allows. Once you finish, you can place a tariff decision and explain what is in it.',
+      nl: 'Met Expert weegt een senior hoe een netbeheerder zijn geld verdient. Het gaat om investeringen, de methode van de toezichthouder en wat een besparing waard is. Aan het eind kun je een tariefbesluit plaatsen en uitleggen wie het voordeel van een besparing krijgt.',
+      en: 'From Expert on, a senior weighs how a grid operator earns its money. It is about investments, the method of the regulator and what a saving is worth. Once you finish, you can place a tariff decision and explain who gets the benefit of a saving.',
     },
   },
   'eng.gridbasics/congestion': {

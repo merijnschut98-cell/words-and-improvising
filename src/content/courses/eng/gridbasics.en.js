@@ -1383,7 +1383,6 @@ export default {
     {
       id: 'eng.gridbasics.roles',
       gist: 'A grid operator connects, transports, maintains, fixes faults and plans the grid; it sells no energy and is supervised by the ACM.',
-      film: 'eng.gridbasics.congestion',
       title: 'What a grid operator does',
       pre: [
         {
@@ -1393,17 +1392,52 @@ export default {
           why: 'Suppliers sell energy; the grid operator transports it and maintains the grid.',
         },
       ],
-      teach: [
-        'A regional grid operator has five core tasks: connect customers; transport electricity (and often gas) to them; maintain the grid so it stays safe and reliable; restore outages, day and night; and plan and build the grid of the future. Every two years it publishes an investment plan that shows what it will build.\n\nIt does not sell energy: energy suppliers such as Eneco or Vattenfall do that, and you choose your own.',
-        'Most outages happen in the MV and LV grid: a digger hits a cable, an old joint (the connection between two cable lengths) fails, a fuse blows.\n\nThe Dutch grid is among the most reliable in Europe: in 2025 unplanned outages left a customer without power for about 23 minutes on average (23.4, Netbeheer Nederland); planned work added about 27 minutes (27.2). Operators track outage minutes per customer per year, officially the annual outage duration.',
-        'A grid operator is a regulated monopoly: each has its own area, and customers cannot choose. The ACM (Authority for Consumers and Markets), the regulator, sets how much income operators may earn through tariffs, fixes the technical and connection rules in the grid codes, and checks quality.\n\nSince 1 January 2026, the new Energy Act sets the legal framework; it replaced the Electricity Act of 1998 (more in the lesson on laws and codes).',
-        'The shares are public: provinces and municipalities own the regional operators, and by law they cannot be sold to private owners. Because the operators must invest billions in the energy transition, the Dutch state has also started to put in capital, for example in Stedin.\n\nTenneT is owned by the Dutch state. Expect political attention: tariffs, waiting lists and investment speed are national news.',
-        'The work is changing fast. With the energy transition, operators connect and build more than ever, while technicians and materials are scarce; the sector is short of thousands of technicians.\n\nThat is why they push standardisation, plan work in bigger packages and chase every hour of efficiency in the field. A sharp question for any improvement project: where does a technician’s day actually go?',
+      parts: [
+        {
+          id: 'tasks',
+          title: 'Five tasks, no energy sales',
+          teach: [
+            'A regional grid operator has five core tasks: connect customers; transport electricity (and often gas) to them; maintain the grid so it stays safe and reliable; restore outages, day and night; and plan and build the grid of the future. Every two years it publishes an investment plan that shows what it will build.\n\nIt does not sell energy: energy suppliers such as Eneco or Vattenfall do that, and you choose your own.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'outage',
+          title: 'Outages and outage minutes',
+          teach: [
+            'Most outages happen in the MV and LV grid: a digger hits a cable, an old joint (the connection between two cable lengths) fails, a fuse blows.\n\nThe Dutch grid is among the most reliable in Europe: in 2025 unplanned outages left a customer without power for about 23 minutes on average (23.4, Netbeheer Nederland); planned work added about 27 minutes (27.2). Operators track outage minutes per customer per year, officially the annual outage duration.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A regional operator has 2.8 million customers. In one year, its outages add up to 70 million customer minutes, mostly from MV cable faults.\n\nOne big MV fault that cuts 3,000 customers for 90 minutes adds 270,000 customer minutes on its own. That is why restoring most customers quickly, by switching, matters even before the cable is repaired.',
+          },
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'monopoly',
+          title: 'A regulated monopoly',
+          teach: [
+            'A grid operator is a regulated monopoly: each has its own area, and customers cannot choose. The ACM (Authority for Consumers and Markets), the regulator, sets how much income operators may earn through tariffs, fixes the technical and connection rules in the grid codes, and checks quality.\n\nSince 1 January 2026, the new Energy Act sets the legal framework; it replaced the Electricity Act of 1998 (more in the lesson on laws and codes).',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'owners',
+          title: 'Who owns the operators',
+          teach: [
+            'The shares are public: provinces and municipalities own the regional operators, and by law they cannot be sold to private owners. Because the operators must invest billions in the energy transition, the Dutch state has also started to put in capital, for example in Stedin.\n\nTenneT is owned by the Dutch state. Expect political attention: tariffs, waiting lists and investment speed are national news.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'work',
+          title: 'Where the hours go',
+          teach: [
+            'The work is changing fast. With the energy transition, operators connect and build more than ever, while technicians and materials are scarce; the sector is short of thousands of technicians.\n\nThat is why they push standardisation, plan work in bigger packages and chase every hour of efficiency in the field. A sharp question for any improvement project: where does a technician’s day actually go?',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A regional operator has 2.8 million customers. In one year, its outages add up to 70 million customer minutes, mostly from MV cable faults. Average per customer: 70,000,000 / 2,800,000 = 25 minutes.\n\nOne big MV fault that cuts 3,000 customers for 90 minutes alone adds 3,000 × 90 = 270,000 customer minutes. That is why restoring most customers quickly, by switching, matters even before the cable is repaired.',
-      },
       said: 'What engineers say: “We don’t sell a single kWh. We move it, we connect, and we fix it when it breaks.”',
       recall: [
         {
@@ -1415,22 +1449,74 @@ export default {
           why: '50,000,000 / 2,000,000 = 25 minutes.',
         },
         {
-          q: 'What does the ACM do for grid operators?',
-          options: ['It builds the grid operators’ substations', 'It sells electricity to households and to companies in the country', 'It sets allowed income, rules and checks quality', 'It operates the Dutch 380 kV grid'],
-          answer: 'It sets allowed income, rules and checks quality',
-          why: 'The ACM regulates the monopoly grid operators.',
+          q: 'A customer thinks her regional grid operator charges too much, and she cannot switch to another one. Who decides how much the operator may earn?',
+          options: [
+            'Her energy supplier, in her contract',
+            'The operator itself, in talks with its customers',
+            'The ACM, through allowed income and rules',
+            'TenneT, as the national operator',
+          ],
+          answer: 'The ACM, through allowed income and rules',
+          why: 'A regional operator is a regulated monopoly, so customers cannot switch. The ACM sets how much income it may earn through tariffs, fixes the rules and checks quality.',
         },
         {
-          q: 'Where do most outages for customers start?',
-          options: ['At the power plants that generate it', 'In TenneT’s 380 kV grid', 'In appliances behind the meter', 'In the MV and LV grid'],
+          q: 'A street loses power for an hour. Where did the fault most likely start?',
+          options: ['At the power plants that generate it', 'In TenneT’s 380 kV grid', 'Behind the meter, in the customer’s own wiring', 'In the MV and LV grid'],
           answer: 'In the MV and LV grid',
-          why: 'Cable damage, joint failures and blown fuses in the regional grid cause most outages.',
+          why: 'Cable damage, failing joints and blown fuses in the regional MV and LV grid cause most outages.',
         },
         {
-          q: 'Who owns the Dutch regional grid operators?',
-          options: ['Energy suppliers', 'Provinces and municipalities', 'Foreign investment funds and banks', 'TenneT'],
-          answer: 'Provinces and municipalities',
-          why: 'They are publicly owned and by law cannot be privatised; the Dutch state has recently also started to put in capital.',
+          q: 'A private fund wants to buy a regional grid operator. Who owns it today, and can the owners sell it?',
+          options: [
+            'Energy suppliers, who may sell it if the ACM agrees',
+            'Provinces and municipalities; by law they cannot sell it to private owners',
+            'Foreign banks and funds, who may sell it to any private buyer',
+            'TenneT, which decides on any sale',
+          ],
+          answer: 'Provinces and municipalities; by law they cannot sell it to private owners',
+          why: 'The regional operators are publicly owned and by law cannot be privatised; the Dutch state has recently also started to put in capital.',
+        },
+        {
+          q: 'A resident calls a regional grid operator with five requests. Which of them are the operator’s job? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'A new house needs a connection',
+            'A street lost power after a digger hit a cable',
+            'An old cable in the street is due for replacement before it fails',
+            'The resident wants a cheaper price per kWh',
+            'The resident wants a fixed-price contract for two years',
+          ],
+          answers: [
+            'A new house needs a connection',
+            'A street lost power after a digger hit a cable',
+            'An old cable in the street is due for replacement before it fails',
+          ],
+          why: 'Connecting customers, restoring outages and maintaining the grid are operator tasks. The price per kWh and the contract are for the energy supplier, which sells the energy and which you choose yourself.',
+        },
+        {
+          q: 'Connecting a new house now takes an operator 12 weeks, up from 8, and technicians are scarce. What is the best first question for an improvement engineer?',
+          kind: 'best',
+          options: [
+            'How many of the 12 weeks is hands-on work, and how many is waiting for permits, materials or planning?',
+            'Can connections be planned in bigger packages, so fewer trips are needed?',
+            'Can we hire more technicians from other operators in the area?',
+            'Which supplier delivers the material fastest?',
+          ],
+          answer: 'How many of the 12 weeks is hands-on work, and how many is waiting for permits, materials or planning?',
+          close: 'Can connections be planned in bigger packages, so fewer trips are needed?',
+          why: 'First find out where the weeks really go. Bigger work packages may well help, but only once you know where the time leaks. Hiring is hard when technicians are scarce, and a faster material supplier only helps if material is what you wait for.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each party to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Energy supplier', 'Sells you energy, and you choose it yourself'],
+            ['Regional grid operator', 'Connects, transports, maintains and restores the grid'],
+            ['ACM', 'Sets allowed income and rules, and checks quality'],
+          ],
+          why: 'The supplier sells the energy. The regional operator runs the grid and fixes faults. The ACM supervises the monopoly of the operators.',
         },
       ],
       situation: {
@@ -1459,47 +1545,129 @@ export default {
       pre: [
         {
           q: 'A company applies for a connection in an area where the grid is full at peak times. What does the law require of the grid operator?',
-          options: ['Refuse, because the grid is full', 'Pass the application on to the ACM for a decision', 'Connect, but limit transport if there is truly no room', 'Connect and always transport in full, whatever it may cost'],
+          options: [
+            'Refuse, because the grid is full',
+            'Pass the application on to the ACM for a decision',
+            'Connect, but limit transport if there is truly no room',
+            'Connect and always transport in full, whatever it may cost',
+          ],
           answer: 'Connect, but limit transport if there is truly no room',
           why: 'Connecting is always required; the operator may refuse or limit transport if there is reasonably no capacity.',
         },
       ],
-      teach: [
-        'Since 1 January 2026 the legal framework is the Energy Act. On that same day it replaced the Electricity Act of 1998 and the Gas Act, and it turns European rules into Dutch law. Under the act sits the Energy Decree, with the details.\n\nIn older contracts, policy papers and slides you still see the Electricity Act. For every rule from an old document, ask whether it still holds this way under the Energy Act.',
-        'The technical and commercial rules are in codes set by the ACM. By a decision of 5 February 2026, in force since 21 February, the ACM replaced the old codes. The Grid Code for electricity, the rulebook for connection, transport and congestion management, became the Electricity System Code 2026, next to the Electricity Tariff Code 2026 and the Electricity Definitions Code 2026 (English names: our translations).\n\nMany people still say “the Grid Code”. The operators propose code changes jointly through Netbeheer Nederland, their industry association; the ACM decides.',
-        'Two duties are central. The duty to connect: whoever asks for a connection gets one, within a reasonable time. The duty to transport: the operator must also transport, but may refuse if there is reasonably no capacity.\n\nThat is why in a congested area you can get a connection but no, or only limited, transport capacity. That difference between connection and transport is the source of much confusion for customers.',
-        'The law also sets who may do what. Unbundling: a grid operator may not be in one group with energy generation or supply. That is why Enexis and Essent, Liander and Nuon, and Stedin and Eneco split between 2009 and 2017. A grid operator must be independent and treat every customer under the same rules.\n\nThe ACM supervises and can impose fines; a customer with a dispute can turn to the ACM.',
-        'In practice many improvement ideas run into a code, such as a new kind of contract or a different order in the queue. Then the route is a code change, and that takes months. Experts argue whether the codes move fast enough with congestion; in recent years the ACM has fast-tracked many new rules.\n\nA sharp question: “Is this an internal agreement we can change ourselves, or is it in the code?”',
+      parts: [
+        {
+          id: 'act',
+          title: 'The Energy Act',
+          teach: [
+            'Since 1 January 2026 the legal framework is the Energy Act. On that same day it replaced the Electricity Act of 1998 and the Gas Act, and it turns European rules into Dutch law. Under the act sits the Energy Decree, with the details.\n\nIn older contracts, policy papers and slides you still see the Electricity Act. For every rule from an old document, ask whether it still holds this way under the Energy Act.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'codes',
+          title: 'The codes of the ACM',
+          teach: [
+            'The technical and commercial rules are in codes set by the ACM. By a decision of 5 February 2026, in force since 21 February, the ACM replaced the codes. The electricity Grid Code, the rulebook for connection, transport and congestion management, became the Electricity System Code 2026, next to the Electricity Tariff Code 2026 (tariffs) and the Electricity Definitions Code 2026 (terms); English names are our translations.\n\nMany people still say “the Grid Code”. The operators propose code changes jointly through Netbeheer Nederland, their industry association; the ACM decides.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'duties',
+          title: 'Two duties: connect, transport',
+          teach: [
+            'Two duties are central. The duty to connect: whoever asks for a connection gets one, within a reasonable time. The duty to transport: the operator must also transport, but may refuse if there is reasonably no capacity.\n\nThat is why in a congested area you can get a connection but no, or only limited, transport capacity. That difference between connection and transport is the source of much confusion for customers.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'unbundling',
+          title: 'Unbundling and equal treatment',
+          teach: [
+            'The law also sets who may do what. Unbundling: a grid operator may not be in one group with energy generation or supply. That is why Enexis and Essent, Liander and Nuon, and Stedin and Eneco split between 2009 and 2017. A grid operator must be independent and treat every customer under the same rules.\n\nThe ACM supervises and can impose fines; a customer with a dispute can turn to the ACM.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'codechange',
+          title: 'Law, code or agreement?',
+          teach: [
+            'In practice many improvement ideas run into a code, such as a new kind of contract or a different order in the queue. Then the route is a code change, and that takes months. Experts argue whether the codes move fast enough with congestion; in recent years the ACM has fast-tracked many new rules.\n\nA sharp question: “Is this an internal agreement we can change ourselves, or is it in the code?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A greenhouse grower in the Westland wants a 2 MW heat pump and applies for a bigger connection with Westland Infra. The area has no room left for extra consumption.\n\nStep 1, connection: the operator must build the connection, within a reasonable time. Step 2, transport: there is no room at peak times, so the extra transport capacity goes on the waiting list, or the grower gets a contract with limits. Step 3, rules: which contracts are allowed and how the queue works is in the Electricity System Code; the order follows the ACM’s prioritisation framework.\n\nThe grower hears “yes” and “no” at once. Explain why.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A greenhouse grower in the Westland wants a 2 MW heat pump and applies for a bigger connection with Westland Infra. The area has no room left for extra consumption.\n\nStep 1, connection: the operator must build the connection, within a reasonable time. Step 2, transport: there is no room at peak times, so the extra transport capacity goes on the waiting list, or the grower gets a contract with limits. Step 3, rules: which contracts are allowed and how the queue works is in the Electricity System Code; the order follows the ACM’s prioritisation framework.\n\nThe grower hears “yes” and “no” at once. Explain why.',
-      },
       said: 'What engineers say: “We always have to connect. We only transport if there’s room. We have to explain that difference to every customer.”',
       recall: [
         {
-          q: 'Which law has set the framework for grid operators since 1 January 2026?',
-          options: ['The Electricity Act of 1998', 'The Environment and Planning Act', 'The Heat Supply Act', 'The Energy Act'],
-          answer: 'The Energy Act',
-          why: 'On 1 January 2026 the Energy Act replaced the Electricity Act of 1998 and the Gas Act.',
+          q: 'A policy paper from 2024 refers to a rule “under the Electricity Act”. What do you do before relying on it?',
+          options: [
+            'Rely on it as written: rules from an older act stay valid',
+            'Check whether it still holds under the Energy Act, which replaced that act',
+            'Drop it: the Energy Act removed the rules of the old acts',
+            'Ask the ACM for a ruling, because the ACM reads old acts for the operators',
+          ],
+          answer: 'Check whether it still holds under the Energy Act, which replaced that act',
+          why: 'The Energy Act replaced the Electricity Act of 1998 and the Gas Act on 1 January 2026, so a rule from an old document has to be checked against it. Many rules carry over, but you cannot assume it.',
         },
         {
-          q: 'What is the former Grid Code for electricity called since 21 February 2026? The names are English renderings of the Dutch titles.',
+          q: 'A tender from 2025 says congestion contracts follow “the Grid Code”. Under which name do you look for those rules now? The names are English renderings of the Dutch titles.',
           options: ['Electricity Tariff Code 2026', 'Electricity Definitions Code 2026', 'Electricity System Code 2026', 'Electricity Connection Code 2026'],
           answer: 'Electricity System Code 2026',
           why: 'The ACM replaced the codes by a decision of 5 February 2026, in force on 21 February; the rules for connection, transport and congestion management are now in the System Code.',
         },
         {
-          q: 'What is the difference between the duty to connect and the duty to transport?',
-          options: ['Connecting is always required; transport can be limited if short', 'They mean the same thing, they are just in a different act', 'Transport is always required; connecting may be refused when busy', 'The duty to connect is for gas, the duty to transport only for power'],
-          answer: 'Connecting is always required; transport can be limited if short',
-          why: 'That is why a customer in a congested area can get a connection but no, or limited, transport.',
+          q: 'A logistics company in a congested area asks for a connection for 20 charge points at its depot. The operator says: “Yes to the connection, but limited transport.” What is the best way to explain that answer?',
+          kind: 'best',
+          options: [
+            'The duty to connect is firm; the duty to transport may be limited when there is reasonably no room',
+            'Refer the company to the ACM, because it decides on transport',
+            'The operator may refuse the connection too, as long as the grid is full',
+            'Transport must be delivered in full, so the operator is wrong',
+          ],
+          answer: 'The duty to connect is firm; the duty to transport may be limited when there is reasonably no room',
+          close: 'Refer the company to the ACM, because it decides on transport',
+          why: 'Both duties hold at once: the connection is owed, the transport can be limited if there is reasonably no capacity. The ACM can help with a dispute, but it is not where the explanation starts.',
         },
         {
-          q: 'Why may a grid operator not sell electricity?',
-          options: ['Because grid operators cannot generate any power themselves', 'Unbundling: grid and supply do not belong in one group', 'Because the ACM sets the electricity price for them', 'Because TenneT buys all the power in the country on their behalf'],
+          q: 'A grid operator wants to offer its own energy contract to the customers in its area. Which rule stands in the way?',
+          options: [
+            'Grid operators cannot generate any power themselves',
+            'Unbundling: grid and supply do not belong in one group',
+            'The ACM sets the electricity price for them',
+            'An energy contract of an operator has to be approved by the ACM first',
+          ],
           answer: 'Unbundling: grid and supply do not belong in one group',
-          why: 'The law separates the monopoly on the grid from the market for generation and supply, so the operator treats everyone equally.',
+          why: 'The law separates the monopoly on the grid from the market for generation and supply, so the operator treats every customer under the same rules.',
+        },
+        {
+          q: 'A regional operator brings forward five ideas. Which can it introduce itself, without a change of the code? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'A new internal checklist to handle applications faster',
+            'An internal agreement on how the work is planned',
+            'A new kind of transport contract that the code does not know',
+            'A different order in the queue than the code and the prioritisation framework give',
+            'A different tariff structure than the one in the Electricity Tariff Code 2026',
+          ],
+          answers: ['A new internal checklist to handle applications faster', 'An internal agreement on how the work is planned'],
+          why: 'Internal agreements and ways of working are the operator’s own to change. A new kind of contract, a different queue order and another tariff structure all sit in the codes, so they need a code change.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each need to the code where you find it.',
+          kind: 'match',
+          pairs: [
+            ['How the tariffs are built up', 'Electricity Tariff Code 2026'],
+            ['What a defined term means', 'Electricity Definitions Code 2026'],
+            ['The rules for connecting, transport and congestion management', 'Electricity System Code 2026'],
+          ],
+          why: 'Since 21 February 2026 there are three codes: the System Code for connection, transport and congestion, the Tariff Code for tariffs and the Definitions Code for the terms.',
         },
       ],
       situation: {
@@ -1528,51 +1696,153 @@ export default {
       pre: [
         {
           q: 'A factory has a 2,000 kVA connection, but a transport contract of 1,200 kW. How much may it take under the contract?',
-          options: ['2,000 kVA, because that is what the connection can do', 'As much as the main fuse allows at that moment', 'Up to 1,200 kW, what the contract says', 'The average of both, roughly 1,600 kW'],
+          options: [
+            '2,000 kVA, because that is what the connection can do',
+            'As much as the main fuse allows at that moment',
+            'Up to 1,200 kW, what the contract says',
+            'The average of both, roughly 1,600 kW',
+          ],
           answer: 'Up to 1,200 kW, what the contract says',
           why: 'The connection is what the link can physically do; the contract sets what you may transport.',
         },
       ],
-      teach: [
-        'For a large consumer two things exist side by side. The connection: the physical link with cable, switchgear and meter, with a maximum, the connection capacity. And transport: the right to take power from or feed power into the grid, set as contracted transport capacity (CTC), in kW.\n\nBoth are in the connection and transport agreement with the operator. The energy supplier and the balance responsible party have separate contracts.',
-        'Small and large consumers pay differently. Small consumption pays a fixed capacity tariff per year that depends only on the size of the connection: a 3 × 25 A pays the same, however many kWh flow through it. Large consumption pays, among other things, for the CTC per year and for the highest measured quarter-hour value per month, the kWmax.\n\nFor a large consumer one short peak really costs money; for a household it does not.',
-        'In a congested area, a request for a higher CTC goes on the waiting list, even if the cable could carry it.\n\nWhoever does not use their CTC keeps the grid occupied for nothing. So in congested areas operators may take back unused capacity: use it or lose it (UIOLI). A customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation; hospitals, among others, are exempt. Since 2026 this also hits existing customers.',
-        'How a connection is built, from request to commissioning, is covered in Transformers and cables and in Grid operations and assets. Here the customer side matters: which CTC do you really need? Customers often ask for a lot “to be safe”, and that makes the waiting list longer.\n\nA good application conversation is about the profile: which machines, when, how simultaneous, what can shift. A charging hub with 20 chargers of 50 kW does not need 1,000 kW if smart charging keeps the peak at 600 kW.',
-        'Experts argue about the price of capacity. A fixed CTC costs the same whether you use it at the peak or at night; contracts with a discount for use outside busy hours now exist (see Grid planning and the transition), but the tariff structure keeps changing.\n\nTypical mistakes: a CTC that has been too high for years, or a high kWmax from one morning when everything switched on at once. A sharp question: “What is our CTC, what was our highest quarter-hour value, and why do they differ?”',
+      parts: [
+        {
+          id: 'link',
+          title: 'Connection versus transport',
+          teach: [
+            'For a large consumer two things exist side by side. The connection: the physical link with cable, switchgear and meter, with a maximum, the connection capacity. And transport: the right to take power from or feed power into the grid, set as contracted transport capacity (CTC), in kW.\n\nBoth are in the connection and transport agreement with the operator. The energy supplier and the balance responsible party have separate contracts.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'tariff',
+          title: 'How small and large users pay',
+          teach: [
+            'Small and large consumers pay differently. Small consumption pays a fixed capacity tariff per year that depends only on the size of the connection: a 3 × 25 A pays the same, however many kWh flow through it. Large consumption pays, among other things, for the CTC per year and for the highest measured quarter-hour value per month, the kWmax.\n\nFor a large consumer one short peak really costs money; for a household it does not.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'waitlist',
+          title: 'Waiting list and UIOLI',
+          teach: [
+            'In a congested area, a request for a higher CTC goes on the waiting list, even if the cable could carry it.\n\nWhoever does not use their CTC keeps the grid occupied for nothing. So in congested areas operators may take back unused capacity: use it or lose it (UIOLI). A customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation; hospitals, among others, are exempt. Since 2026 this also hits existing customers.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'need',
+          title: 'Which CTC do you need?',
+          teach: [
+            'How a connection is built, from request to commissioning, is covered in Transformers and cables and in Grid operations and assets. Here the customer side matters: which CTC do you really need? Customers often ask for a lot “to be safe”, and that makes the waiting list longer.\n\nA good application conversation is about the profile: which machines, when, how simultaneous, what can shift. A charging hub with 20 chargers of 50 kW does not need 1,000 kW if smart charging keeps the peak at 600 kW.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A distribution centre near Tilburg, connected to Enexis’s grid, has a 1,500 kVA connection and a CTC of 1,200 kW. Its highest quarter-hour value over the past twelve months was 560 kW. The area is congested. In two years the company wants to charge 30 electric vans, each at 22 kW, about 660 kW if they all charge at once.',
+            ask: 'What do you advise the company to do with its charging plans and its CTC?',
+            reveal: 'Charging all vans at once would push the peak just above the CTC, to about 1,220 kW. With smart charging at night, when the halls are quiet, it fits easily, so no higher CTC is needed.\n\nBut the company now uses less than half its CTC (560 of 1,200 kW). In a congested area the operator can then take part back under use it or lose it. So put the charging plans on paper now, with numbers and dates, so the capacity has a well-founded purpose.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'price',
+          title: 'Price of capacity, typical mistakes',
+          teach: [
+            'Experts argue about the price of capacity. A fixed CTC costs the same whether you use it at the peak or at night; contracts with a discount for use outside busy hours now exist (see Grid planning and the transition), but the tariff structure keeps changing.\n\nTypical mistakes: a CTC that has been too high for years, or a high kWmax from one morning when everything switched on at once. A sharp question: “What is our CTC, what was our highest quarter-hour value, and why do they differ?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A distribution centre near Tilburg, connected to Enexis’s grid, has a 1,500 kVA connection and a CTC of 1,200 kW. Its highest quarter-hour value over the past twelve months was 560 kW. The area is congested. In two years the company wants to charge 30 electric vans, each at 22 kW.',
-        ask: 'Does the charging fit within the CTC, and what does use it or lose it mean here?',
-        reveal: 'If all vans charge at once: 30 × 22 = 660 kW. On top of the 560 kW peak that makes 1,220 kW, just above the CTC of 1,200 kW. With smart charging at night, when the halls are quiet, it fits easily.\n\nBut the company now uses less than half its CTC (560 of 1,200 kW). In a congested area the operator can then take part of it back under use it or lose it. So put the charging plans on paper now, with numbers and dates, so the capacity has a well-founded purpose.',
-      },
       said: 'What engineers say: “They contracted twelve hundred kilowatts and never go above six hundred. That capacity could help someone on the waiting list.”',
       recall: [
         {
-          q: 'A company has a CTC of 900 kW. Its highest quarter-hour value was 520 kW. It installs 12 charge points of 22 kW. How many kW are left within the CTC if all charge points charge at the moment of the peak?',
-          number: 116,
-          tolerance: 1,
-          unit: 'kW',
-          hint: 'Add the peak and the power of all charge points, and subtract that from the CTC.',
-          why: '12 × 22 = 264 kW; 520 + 264 = 784 kW; 900 − 784 = 116 kW.',
+          q: 'A factory’s connection can physically carry 1,500 kVA, but its transport contract says 900 kW. A new line needs 1,200 kW. What does the factory have to arrange?',
+          options: [
+            'A higher CTC in its connection and transport agreement',
+            'A thicker cable between the factory and the street',
+            'A separate contract with its energy supplier for the extra kW',
+            'A new balance responsible party for the extra 300 kW',
+          ],
+          answer: 'A higher CTC in its connection and transport agreement',
+          why: 'The cable can do enough, but the CTC is the right to transport, and that is in the connection and transport agreement. The supplier and the balance responsible party have separate contracts.',
         },
         {
-          q: 'What is the difference between connection capacity and CTC?',
-          options: ['Connection capacity is for feed-in, CTC only for consumption', 'Connection capacity is physical, CTC is what you may use', 'Connection capacity is paid per kWh, CTC as a fixed yearly amount', 'There is no difference; they are two names for the same number'],
-          answer: 'Connection capacity is physical, CTC is what you may use',
-          why: 'The connection is physical, the CTC is a right in the contract. In a congested area the cable may be able to carry more while the CTC may not go up.',
+          q: 'A bakery on a 3 × 25 A connection and a factory both have one very busy morning. Who pays extra for that single peak?',
+          options: [
+            'The bakery: small consumption pays per month for its peak',
+            'The factory: large consumption pays for its highest quarter-hour value of the month',
+            'Both the same, since the transport tariff is per kWh',
+            'Neither: peaks are paid by the energy supplier',
+          ],
+          answer: 'The factory: large consumption pays for its highest quarter-hour value of the month',
+          why: 'Large consumption pays for the CTC and for the kWmax. A small connection pays a fixed capacity tariff that depends on the size of the connection, so one busy morning costs the bakery nothing extra.',
         },
         {
-          q: 'How does a household with a 3 × 25 A connection pay for the transport of electricity?',
-          options: ['Per kWh it uses in a year', 'Per kWmax, the highest peak of each month', 'Only once, when the connection is built', 'With a fixed capacity tariff per year'],
-          answer: 'With a fixed capacity tariff per year',
-          why: 'Small consumers pay a fixed amount for transport that depends on the size of the connection, not on their use.',
+          q: 'In a congested area a factory waits on the list for 1 MW more CTC, although the cable could carry it. Next door, a warehouse leaves 1.5 MW of its CTC unused all year. What can the operator do?',
+          options: [
+            'Talk to the warehouse about a lower CTC, which can free capacity for the factory',
+            'Give the factory its 1 MW now, because the cable can carry it',
+            'Take back the warehouse’s CTC at once, without a conversation',
+            'Fine the warehouse for the 1.5 MW it leaves unused',
+          ],
+          answer: 'Talk to the warehouse about a lower CTC, which can free capacity for the factory',
+          why: 'In a congested area unused CTC can be taken back, after a conversation, and that frees room for those waiting. The cable alone does not decide: the CTC is a right the operator has to be able to give.',
         },
         {
-          q: 'When can an operator take back part of the CTC under use it or lose it?',
-          options: ['When a congested-area customer leaves its CTC largely unused', 'When the customer pays the transport bill late on one occasion', 'When the customer is a hospital or a public transport company', 'When the customer puts solar panels on the roof of its premises'],
-          answer: 'When a congested-area customer leaves its CTC largely unused',
-          why: 'Use it or lose it applies in congested areas to capacity that stays unused, such as at most half over twelve months. Hospitals and public transport are in fact exempt.',
+          q: 'In a congested area, with which of these customers can the operator ask for part of the CTC back under use it or lose it? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'A warehouse that used at most half of its CTC over twelve months',
+            'A plant that left 1 MW or more of its CTC unused over twelve months',
+            'A customer connected for twenty years that used at most half of its CTC over twelve months',
+            'A hospital that used a third of its CTC',
+            'A distribution centre that used about 80% of its CTC over twelve months',
+          ],
+          answers: [
+            'A warehouse that used at most half of its CTC over twelve months',
+            'A plant that left 1 MW or more of its CTC unused over twelve months',
+            'A customer connected for twenty years that used at most half of its CTC over twelve months',
+          ],
+          why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and since 2026 it also covers existing customers. Hospitals, among others, are exempt, and a customer that really uses its CTC has nothing to give back.',
+        },
+        {
+          q: 'A cold store in a congested area has a CTC of 600 kW and peaked at 480 kW last year. A new freezer line adds 150 kW. The manager wants to apply for 1,100 kW “to be safe”. What is the best advice?',
+          kind: 'best',
+          options: [
+            'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
+            'Apply for 1,100 kW anyway, and give back later what proves too much',
+            'Do not apply: in a congested area there is no room',
+            'Wait until the operator has built more capacity, then apply',
+          ],
+          answer: 'Apply for what the profile shows, about 650 kW: the peak plus the new line, with a small margin',
+          close: 'Apply for 1,100 kW anyway, and give back later what proves too much',
+          why: 'The conversation is about the profile: the peak plus the new line comes to about 630 kW, so a small step up is enough. Asking for 1,100 kW to be safe lengthens the waiting list, and waiting or not applying only loses time.',
+        },
+        {
+          q: 'A factory’s kWmax last month is far above its normal peak, because on one morning all machines started at once. What is the best step?',
+          kind: 'best',
+          options: [
+            'Stagger the start-up of the machines, so they do not all switch on together',
+            'Ask for a higher CTC so such a morning fits',
+            'Ask the operator to take that quarter-hour off the bill',
+            'Move to a supplier that charges less for peaks',
+          ],
+          answer: 'Stagger the start-up of the machines, so they do not all switch on together',
+          close: 'Ask for a higher CTC so such a morning fits',
+          why: 'A one-off peak from simultaneous start-up is a habit you can change for free. A higher CTC costs money every year and lengthens the waiting list, and the transport tariff does not come from the supplier.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each description to the right term.',
+          kind: 'match',
+          pairs: [
+            ['The physical link with cable, switchgear and meter', 'Connection capacity'],
+            ['The right to take power from or feed power into the grid, in kW', 'Contracted transport capacity (CTC)'],
+            ['The contract with the operator for both', 'Connection and transport agreement'],
+          ],
+          why: 'The connection is physical, the CTC is a right, and both are written down in the connection and transport agreement.',
         },
       ],
       situation: {
@@ -1602,51 +1872,148 @@ export default {
       pre: [
         {
           q: 'Who decides how much income a regional grid operator may collect through grid tariffs?',
-          options: ['The operator itself, after talks with its shareholders', 'Netbeheer Nederland, for all grid operators together', 'The councils of the municipalities in the area', 'The ACM, with a method for a period of years'],
+          options: [
+            'The operator itself, after talks with its shareholders',
+            'Netbeheer Nederland, for all grid operators together',
+            'The councils of the municipalities in the area',
+            'The ACM, with a method for a period of years',
+          ],
           answer: 'The ACM, with a method for a period of years',
           why: 'A monopoly without competition could charge too much; that is why the regulator sets the allowed income.',
         },
       ],
-      teach: [
-        'A monopoly without supervision could charge too much. That is why the ACM sets each operator’s allowed revenue, in a method decision for a regulatory period of five years, now 2027 to 2031. Each year’s grid tariff that customers pay follows from it.\n\nThe revenue must cover efficient costs: running the business, depreciation of the grid and a reasonable return on the money invested, so the operator can borrow and invest.',
-        'Until 2026 the ACM used yardstick competition: the operators were compared with each other, and their tariffs followed the sector’s average costs. Whoever worked cheaper than average kept the difference as profit; whoever worked more expensively lost out.\n\nFrom 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance; each year the tariffs are corrected from estimates to actual costs. The reason: price caps held back the investment the energy transition needs.',
-        'Why are tariffs rising? Operators invest more than ever: from over €8 billion in 2024 to an expected €15 billion or so a year towards 2040. Netbeheer Nederland’s estimates for the total up to 2040 range from about €195 to €235 billion, depending on assumptions. That money is paid back through tariffs over decades.\n\nIn September 2026 the ACM expected a household to pay on average about €89 a year more in 2027 for the transport of electricity; the final tariffs are set at the end of 2026.',
-        'The method decision for 2027–2031 (February 2026) followed an agreement between operators, grid users and the ACM: the parties agreed not to go to court over the method, apart from one point on the value of old grid assets. The ACM will review investment plans more closely.\n\nEfficiency is now guarded differently: the ACM reviews business processes and monitors costs, can demand an improvement plan, and does not pay back costs it judges evidently inefficient. Meanwhile the state and the shareholders are putting in extra capital.',
-        'For an improvement project this is the background of every business case. Efficiency at a grid operator turns into lower tariffs or more work for the same money, not into profit for investors; under cost-based regulation the yearly correction passes it on quickly. Experts argue whether the new method keeps enough pressure on costs, and who should pay for grid expansion.\n\nA typical trap: presenting a saving as profit. A sharp question: “How does this saving count in the regulation, and would the ACM expect it anyway?”',
+      parts: [
+        {
+          id: 'revenue',
+          title: 'What the allowed revenue covers',
+          teach: [
+            'A monopoly without supervision could charge too much. That is why the ACM sets each operator’s allowed revenue, in a method decision for a regulatory period of five years, now 2027 to 2031. Each year’s grid tariff that customers pay follows from it.\n\nThe revenue must cover efficient costs: running the business, depreciation of the grid and a reasonable return on the money invested, so the operator can borrow and invest.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'method',
+          title: 'From yardstick to actual costs',
+          teach: [
+            'Until 2026 the ACM used yardstick competition: the operators were compared with each other, and their tariffs followed the sector’s average costs. Whoever worked cheaper than average kept the difference as profit; whoever worked more expensively lost out.\n\nFrom 2027 that changes. Under cost-based regulation an operator gets back its actual efficient costs, plus a return the ACM sets in advance; each year the tariffs are corrected from estimates to actual costs. The reason: price caps held back the investment the energy transition needs.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'invest',
+          title: 'Why tariffs are rising',
+          teach: [
+            'Why are tariffs rising? Operators invest more than ever: from over €8 billion in 2024 to an expected €15 billion or so a year towards 2040. Netbeheer Nederland’s estimates for the total up to 2040 range from about €195 to €235 billion, depending on assumptions. That money is paid back through tariffs over decades.\n\nIn September 2026 the ACM expected a household to pay on average about €89 a year more in 2027 for the transport of electricity; the final tariffs are set at the end of 2026.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'efficiency',
+          title: 'How the ACM guards efficiency',
+          teach: [
+            'The method decision for 2027–2031 (February 2026) followed an agreement between operators, grid users and the ACM: the parties agreed not to go to court over the method, apart from one point on the value of old grid assets. The ACM will review investment plans more closely.\n\nEfficiency is now guarded differently: the ACM reviews business processes and monitors costs, can demand an improvement plan, and does not pay back costs it judges evidently inefficient. Meanwhile the state and the shareholders are putting in extra capital.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'saving',
+          title: 'What a saving is worth',
+          teach: [
+            'For an improvement project this is the background of every business case. Efficiency at a grid operator turns into lower tariffs or more work for the same money, not into profit for investors; under cost-based regulation the yearly correction passes it on quickly. Experts argue whether the new method keeps enough pressure on costs, and who should pay for grid expansion.\n\nA typical trap: presenting a saving as profit. A sharp question: “How does this saving count in the regulation, and would the ACM expect it anyway?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A grid operator’s costs per customer are 4% above the sector average. A Lean programme would cut its operating costs of €600 million a year by 5%, about €30 million a year. The board asks whether that “makes money”.',
+            ask: 'How do you answer the board, and do you advise going ahead?',
+            reveal: 'Under the cost-based method from 2027 the saving does not stay as profit: through the yearly correction it goes to customers as lower tariffs. The operator moves from 4% above the sector average to just below it.\n\nIt still pays. Costs well above the sector invite ACM questions and perhaps an improvement plan, and costs judged evidently inefficient are not paid back. The strongest argument is capacity: the same people can connect and reinforce more. Ask the regulation department how the ACM will look at it.',
+          },
+          ask: ['r4', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator compares its costs per customer with the other operators and is 4% above the sector average. A Lean programme would cut operating costs of €600 million a year by 5%. The board asks whether that “makes money”.',
-        ask: 'How much does it save per year, and what does that mean in a regulated setting?',
-        reveal: '5% of €600 million is €30 million a year. Against the sector the operator moves from 4% above to just below average (1.04 × 0.95 ≈ 0.99). Under the cost-based method from 2027 the saving does not stay as profit: through the yearly correction it goes to customers as lower tariffs.\n\nIt still pays. Costs well above the sector invite ACM questions and perhaps an improvement plan, and costs judged evidently inefficient are not paid back. The strongest argument is capacity: the same people can connect and reinforce more. Ask the regulation department how the ACM will look at it.',
-      },
       said: 'What engineers say: “A saving isn’t profit for us. It’s more grid for the same money, and in time a lower tariff.”',
       recall: [
         {
-          q: 'A grid operator invests €2.4 billion in grid assets that last 40 years. How much depreciation per year enters the costs with straight-line depreciation, in million euros?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'million €',
-          hint: 'Divide the investment by the life in years.',
-          why: '€2,400 million / 40 years = €60 million a year.',
+          q: 'Which of these does the allowed revenue of a regional grid operator have to cover? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'Running the business',
+            'Depreciation of the grid',
+            'A reasonable return on the money invested',
+            'The energy that customers buy from their supplier',
+            'The supplier’s margin on the energy it sells',
+          ],
+          answers: ['Running the business', 'Depreciation of the grid', 'A reasonable return on the money invested'],
+          why: 'The revenue covers efficient costs: running the business, depreciation of the grid and a reasonable return, so the operator can borrow and invest. Energy is bought from the supplier and sits on a separate bill.',
         },
         {
           q: 'How does the ACM set a regional operator’s allowed revenue from 2027?',
-          options: ['By comparing operators; cheaper than average keeps the gain', 'From its actual efficient costs, corrected each year', 'Through an auction among the operators every five years', 'As a fixed amount per customer, the same in every region'],
+          options: [
+            'By comparing operators; cheaper than average keeps the gain',
+            'From its actual efficient costs, corrected each year',
+            'Through an auction among the operators every five years',
+            'As a fixed amount per customer, the same in every region',
+          ],
           answer: 'From its actual efficient costs, corrected each year',
           why: 'From 2027 the ACM uses cost-based regulation. Comparing operators, yardstick competition, was the method until 2026.',
         },
         {
-          q: 'How long does an ACM regulatory period for the regional grid operators usually last, such as 2027–2031?',
-          options: ['A single year', 'Two years', 'Ten years', 'Five years'],
-          answer: 'Five years',
-          why: 'The method decision applies for five years, now 2027 to 2031; tariffs are derived from it each year.',
+          q: 'A household asks why its grid tariff rises while it does not use more electricity. What is the main reason?',
+          options: [
+            'Operators invest far more, and customers pay that back through tariffs over decades',
+            'The ACM raised the return to reward efficient work',
+            'Operators buy more energy from suppliers and pass the price on',
+            'Shareholders asked for a higher dividend',
+          ],
+          answer: 'Operators invest far more, and customers pay that back through tariffs over decades',
+          why: 'Operators are investing more than ever for the energy transition, and that money is paid back through the grid tariffs over decades. It is not about the supplier’s energy price or a dividend.',
+        },
+        {
+          q: 'A grid operator’s costs are well above the sector. What can the ACM do?',
+          options: [
+            'Review its business processes, demand an improvement plan and not pay back evidently inefficient costs',
+            'Set its tariff at the sector average, as under the old yardstick method',
+            'Cut the allowed revenue of the whole sector by a fixed percentage',
+            'Leave it alone: under cost-based regulation actual costs are paid back anyway',
+          ],
+          answer: 'Review its business processes, demand an improvement plan and not pay back evidently inefficient costs',
+          why: 'Under cost-based regulation efficiency is guarded differently: the ACM reviews processes and costs, can demand an improvement plan and does not pay back what it judges evidently inefficient.',
         },
         {
           q: 'A grid operator makes a lasting cost saving. Where does that mainly end up over time?',
-          options: ['With customers, through lower tariffs', 'With investors, as a higher dividend', 'With TenneT, as extra budget for 380 kV', 'With the ACM, as a reserve for fines'],
+          options: [
+            'With customers, through lower tariffs',
+            'With investors, as a higher dividend',
+            'With TenneT, as extra budget for 380 kV',
+            'With the ACM, as a reserve for fines',
+          ],
           answer: 'With customers, through lower tariffs',
           why: 'Under cost-based regulation the ACM corrects the tariffs to actual costs each year, and the shareholders are public bodies.',
+        },
+        {
+          q: 'Under cost-based regulation a saving does not stay with the operator. Which argument for a Lean programme is best for the operator itself?',
+          kind: 'best',
+          options: [
+            'The same people can connect and reinforce more',
+            'Customers will pay less in the long run',
+            'Shareholders will receive a higher dividend',
+            'The ACM will pay the saving back as extra return',
+          ],
+          answer: 'The same people can connect and reinforce more',
+          close: 'Customers will pay less in the long run',
+          why: 'The saving itself goes to customers through the yearly correction, so it is no profit argument and a lower tariff is not the operator’s own gain. What the operator gains is capacity, while the waiting list grows, and a cost level the ACM does not question.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps in order, from the decision to the correction.',
+          kind: 'order',
+          items: [
+            'The ACM sets the method for 2027–2031 in a method decision',
+            'Each year the tariff is set from the allowed revenue, using estimated costs',
+            'During the year the operator makes its actual costs',
+            'The tariff is corrected from the estimates to the actual efficient costs',
+          ],
+          why: 'The method decision comes first and covers five years. Each year’s tariff is set in advance from estimates; once the costs are known, the tariff is corrected to the actual efficient costs.',
         },
       ],
       situation: {
