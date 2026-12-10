@@ -336,3 +336,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Speaking modules design | opus | 29 | 9 min | 194k | done: design, 11 MC questions for Merijn; merged |
 | 2026-12-10 | Review eng.quality bank | sonnet | 41 | 11 min | 251k | rework: 12 rewritten, 9 partial (echoed lessons); b20 now tap; merged |
 | 2026-12-10 | Split gridbasics topic rules | sonnet | 57 | 13 min | 276k | done: 4 lessons in 5 parts, no retypes, roles film dropped; review running |
+| 2026-12-10 | DMAIC live: merge, flow check, renders | sonnet | 86 | 27 min | 208k | done: conflicts resolved, both films flow-checked and rendered; 6 bank copies left (brief forbade bank edits) |
+| 2026-12-10 | Fix DMAIC bank copies | sonnet | 31 | 5 min | 148k | done: 6 flagged + 12 number-swaps rewritten; many became num sums, opus review checks calc load |
