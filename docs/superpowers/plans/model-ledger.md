@@ -365,3 +365,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review pm.consult bank | sonnet | 37 | 10 min | 285k | 21 rewritten, 11 tuned, Dutch fixes; merged |
 | 2026-12-10 | Bank eng.safety | sonnet | 49 | 18 min | 309k | 40 items; to review |
 | 2026-12-10 | Bank eng.mechanics | sonnet | 42 | 22 min | 92k | 40 items; to review |
+| 2026-12-10 | Review eng.safety bank | sonnet | 36 | 10 min | 243k | 19 rewritten, length cues removed, testgen test made robust; merged |
