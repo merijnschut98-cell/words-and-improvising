@@ -60,28 +60,28 @@ export default {
     },
     a3: {
       1: L(
-        ['Een toetsbare hypothese herkennen, een resultaat dat afwijkt van de voorspelling lezen als informatie en een proef klein houden.'],
-        ['Recognise a testable hypothesis, read a result that differs from the prediction as information and keep a trial small.'],
-        ['Een wens of een conclusie zien als hypothese.', 'Een resultaat beter dan voorspeld meteen standaardiseren.', 'Alle lijnen tegelijk omzetten om het in de maandcijfers te zien.'],
-        ['Seeing a wish or a conclusion as a hypothesis.', 'Standardising at once a result better than predicted.', 'Switching all lines at once to see it in the monthly figures.'],
+        ['Een voorspelling opschrijven vóór de proef, een resultaat dat afwijkt van de voorspelling lezen als informatie, een proef klein houden en na een gehaalde voorspelling standaardiseren en delen.'],
+        ['Write a prediction before the trial, read a result that differs from the prediction as information, keep a trial small and, once the prediction is met, standardise and share.'],
+        ['Een wens of een conclusie zien als hypothese.', 'Een resultaat beter dan voorspeld meteen standaardiseren.', 'Alle lijnen tegelijk omzetten om het in de maandcijfers te zien.', 'Een gehaalde voorspelling archiveren zonder standaard en zonder het te delen met vergelijkbare lijnen.'],
+        ['Seeing a wish or a conclusion as a hypothesis.', 'Standardising at once a result better than predicted.', 'Switching all lines at once to see it in the monthly figures.', 'Filing a met prediction with no standard and no sharing with similar lines.'],
       ),
       2: L(
         ['Beoordelen wat in het vak huidige situatie hoort en wat een A3 die achteraf is geschreven wel en niet doet.'],
         ['Judge what belongs in the current-condition box and what an A3 written afterwards does and does not do.'],
-        ['Een volledig logboek of een fabrieksrapport als huidige situatie zien.', 'Denken dat de volgorde van schrijven niets uitmaakt.', 'Een achteraf geschreven A3 afwijzen omdat de analyse verzonnen zou zijn.'],
-        ['Seeing a full log or a plant report as the current condition.', 'Thinking the order of writing makes no difference.', 'Rejecting an A3 written afterwards because the analysis must be invented.'],
+        ['Een volledig logboek of een fabrieksrapport als huidige situatie zien.', 'Denken dat de volgorde van schrijven niets uitmaakt.', 'Een achteraf geschreven A3 afwijzen omdat de analyse verzonnen zou zijn.', 'Nette, volledige vellen zien als bewijs dat de eigenaren goed nadachten.'],
+        ['Seeing a full log or a plant report as the current condition.', 'Thinking the order of writing makes no difference.', 'Rejecting an A3 written afterwards because the analysis must be invented.', 'Seeing neat, complete sheets as proof that the owners thought hard.'],
       ),
       3: L(
         ['Zwakke regels in een concept-8D aanwijzen en de juiste vraag koppelen, en eerlijk omgaan met een termijn van de klant.'],
         ['Point out weak lines in a draft 8D, link the right question, and deal honestly with a customer deadline.'],
-        ['Meer inspectie of een herinnering zien als blijvende maatregel.', 'Een door het team vastgestelde oorzaak als bewezen zien.', 'Een onbewezen oorzaak als bevestigd sturen om de termijn te halen.'],
-        ['Seeing more inspection or a reminder as a permanent action.', 'Seeing a cause fixed by the team as proven.', 'Sending an unproven cause as confirmed to meet the deadline.'],
+        ['Meer inspectie of een herinnering zien als blijvende maatregel.', 'Een door het team vastgestelde oorzaak als bewezen zien.', 'Een onbewezen oorzaak als bevestigd sturen om de termijn te halen.', 'Een 8D-team van alleen kwaliteitsmensen, of een D2 zonder cijfers, goed genoeg vinden.', 'Valideren met dezelfde test die het defect miste.'],
+        ['Seeing more inspection or a reminder as a permanent action.', 'Seeing a cause fixed by the team as proven.', 'Sending an unproven cause as confirmed to meet the deadline.', 'Accepting an 8D team of quality people only, or a D2 without numbers.', 'Validating with the same test that missed the defect.'],
       ),
       4: L(
         ['Catchball gebruiken bij een doel van bovenaf en bepalen hoe een eigenaar zonder zeggenschap instemming verdient.'],
         ['Use catchball for a target from above and decide how an owner without authority earns agreement.'],
-        ['Het doel herhalen of gelijk over diensten verdelen als catchball zien.', 'Een bevel van de stuurgroep zien als manier om instemming te krijgen.', 'De scope beperken of het vak door de afdeling laten schrijven.'],
-        ['Seeing repeating the target or splitting it evenly over shifts as catchball.', 'Seeing an order from the steering group as a way to get agreement.', 'Narrowing the scope or letting the department write the box.'],
+        ['Het doel herhalen of gelijk over diensten verdelen als catchball zien.', 'Een bevel van de stuurgroep zien als manier om instemming te krijgen.', 'De scope beperken of het vak door de afdeling laten schrijven.', 'Een bezwaar van de andere afdeling (‘goede reden’) zien als weerstand in plaats van als informatie.'],
+        ['Seeing repeating the target or splitting it evenly over shifts as catchball.', 'Seeing an order from the steering group as a way to get agreement.', 'Narrowing the scope or letting the department write the box.', 'Seeing the other department’s objection (‘good reasons’) as resistance rather than information.'],
       ),
     },
     kaizen: {
