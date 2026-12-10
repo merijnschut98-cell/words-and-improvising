@@ -400,4 +400,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Align eng.cost blueprint | sonnet | 17 | 3.6 min | 133k | all 16 cells aligned to reviewed items; merged |
 | 2026-12-10 | Borrowed-film audit (read-only) | haiku | 21 | 5.7 min | 167k | 84 borrowed, 75 keep, 9 drop; list for Merijn |
 | 2026-12-10 | Review eng.machining bank | sonnet | 84 | 16.9 min | 350k | 19 rewritten, 9 reworded, lint cleared, blueprint aligned; merged |
-| 2026-12-10 | Review eng.moulding bank | sonnet | ? | ? | ? | 15 rewritten, ~20 reworded, length cues fixed in ~35 items, kinds rebalanced; merged |
+| 2026-12-10 | Review eng.moulding bank | sonnet | 56 | 18.2 min | 103k | 15 rewritten, ~20 reworded, length cues fixed in ~35 items, kinds rebalanced; merged |
+| 2026-12-10 | Fix stale smoke e2e steps | sonnet | 115 | 42 min | 199k | 5 stale steps fixed (test only), smoke 114 ok; check-screen decision parked; merged |
