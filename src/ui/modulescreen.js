@@ -6,8 +6,8 @@ import { ico } from './icons.js';
 import { metaOf, fieldOf, SUBJECTS } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
-import { introSeen, markIntroSeen, openerText } from '../core/course.js';
-import { loadOpeners } from '../content/courses/index.js';
+import { introSeen, markIntroSeen, openerText, introTextOf } from '../core/course.js';
+import { loadOpeners, loadIntroTexts } from '../content/courses/index.js';
 import { openerInline } from './opener.js';
 import { pathModel } from './pathmap.js';
 import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
@@ -44,6 +44,25 @@ export function moduleModel(state, meta, lang) {
   };
 }
 
+// A module without an intro film opens with a short text introduction: the
+// blurb at once, then (when the text file has loaded) what the module is about,
+// its topics in order and where to start. A failed load leaves the blurb.
+function textIntro(app, meta, model, blurb) {
+  const sec = h('section', { class: 'module-intro module-intro-text' },
+    h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')), blurb());
+  loadIntroTexts().then((texts) => {
+    const ps = introTextOf(texts, meta.id, app.lang);
+    if (!ps.length) return;
+    const first = meta.topics[0];
+    const topic = first.title[app.lang] || first.title.en;
+    sec.replaceChildren(
+      h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')),
+      ...ps.map((p) => h('p', { class: 'module-intro-p' }, p)),
+      h('p', { class: 'module-intro-p module-intro-start' }, STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic)));
+  }, () => {});
+  return sec;
+}
+
 export function renderModule(app, { subject, moduleId } = {}, root) {
   const meta = moduleFor(moduleId);
   // A module that no longer exists: the course home of the subject he came
@@ -64,7 +83,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
         text: blurb,
         onSeen: () => { app.setState(markIntroSeen(app.state, meta.id)); guideIntroSeen(andon); },
       }))
-    : h('section', { class: 'module-intro module-intro-text' }, blurb());
+    : textIntro(app, meta, model, blurb);
 
   // The info button on a level of the path reads that level's opener again,
   // inline under the topic's path. It never changes what is seen. A second tap

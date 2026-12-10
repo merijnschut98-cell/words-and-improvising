@@ -1458,3 +1458,6 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .path-stop .arc-fill { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: butt; }
 .path-partial { font-size: 0.66rem; color: var(--accent-dark); }
 .lesson-parts { margin-left: auto; }
+/* Film cleanup (10 Dec): the text introduction of a module without an intro film. */
+.module-intro-p { margin: 0 0 10px; line-height: 1.55; }
+.module-intro-start { color: var(--muted, inherit); }

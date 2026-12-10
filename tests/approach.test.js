@@ -20,7 +20,7 @@ test('pm.approach: a Projects module of level 1 on the project track with four t
   assert.deepEqual(checkTopics(meta), []);
   assert.equal(new Set(meta.lessons).size, 16);
   for (const t of meta.topics) assert.equal(t.levels.length, 4);
-  assert.equal(meta.intro, 'pm.approach.intro', 'the module intro film is wired (films/pm.approach.intro, in the SHELL)');
+  assert.equal(meta.intro, undefined, 'no intro film since the 10 Dec film cleanup: a text introduction (introtext.js)');
   for (const id of meta.lessons) assert.equal(meta.questions[id], 4, id);
 });
 
