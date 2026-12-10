@@ -1313,8 +1313,8 @@ export default {
   },
   'eng.gridbasics/grid': {
     2: {
-      nl: 'Vanaf Werkkennis volg je het net van onderstation tot stopcontact. Je ziet wat er in een verdeelstation staat en hoe je een transformator dimensioneert. Als je klaar bent, kun je beantwoorden hoeveel woningen een transformator aankan.',
-      en: 'Once you open Working knowledge, you follow the grid from substation to socket. You see what is in a distribution substation and how to size a transformer. When you are done, you can answer how many homes a transformer can serve.',
+      nl: 'Vanaf Werkkennis volg je het net van onderstation tot stopcontact. Je ziet hoe een ring na een storing wordt omgeschakeld, wat er in een netstation staat en tot waar de aansluiting van de netbeheerder loopt. Als je klaar bent, kun je uitleggen wat er na een kabelstoring gebeurt en wat een netstation ongeveer aankan.',
+      en: 'Once you open Working knowledge, you follow the grid from substation to socket. You see how a ring is switched after a fault, what is in a distribution substation and where the grid operator’s connection ends. Afterwards you can explain what happens after a cable fault and roughly what one substation serves.',
     },
     3: {
       nl: 'Zodra je Gevorderd bereikt, begrijp je evenwicht en frequentie. Je ziet wat een afwijking van de frequentie zegt en wie voor balans zorgt. Na afloop kun je uitleggen wat een frequentie onder de norm betekent en wat een balansverantwoordelijke doet.',

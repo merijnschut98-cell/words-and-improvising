@@ -777,7 +777,6 @@ export default {
     {
       id: 'eng.gridbasics.levels',
       gist: 'Bij gelijk vermogen betekent tien keer zo hoge spanning tien keer minder stroom en honderd keer minder verlies, dus vermogen reist op hoge spanning.',
-      film: 'eng.gridbasics.path',
       figure: 'eng.gridbasics.levels',
       title: 'Spanningsniveaus en wie wat beheert',
       pre: [
@@ -788,26 +787,58 @@ export default {
           why: 'TenneT beheert alle netten van 110 kV en hoger; de regionale netbeheerders de lagere spanningen.',
         },
       ],
-      teach: [
-        'Waarom hoogspanning? Vermogen = spanning × stroom, en de warmte die in een kabel verloren gaat, groeit met het kwadraat van de stroom. Maak de spanning 10 keer zo hoog en de stroom voor hetzelfde vermogen wordt 10 keer zo klein, dus de verliezen 100 keer zo klein.\n\nDaarom gaat vermogen over grote afstanden op heel hoge spanning en zetten transformatoren het pas dicht bij de gebruiker omlaag.',
-        'De Nederlandse niveaus van boven naar beneden: extra hoogspanning (EHS) van 380 en 220 kV, en hoogspanning (HS) van 150 en 110 kV. Beide beheert TenneT, de landelijke netbeheerder (transmission system operator, TSO), eigendom van de Staat.\n\nDaaronder nemen de regionale netbeheerders het over. In sommige regio’s zit er nog een tussenspanning (TS) van zo’n 50 of 25 kV tussen hoog- en middenspanning.',
-        'Middenspanning (MS) is meestal 10 tot 20 kV. Die loopt van de onderstations door steden en dorpen naar de netstations in de straten, en rechtstreeks naar grote klanten zoals fabrieken en kassen.\n\nLaagspanning (LS) is 400/230 V: de kabels in je straat en de aansluiting van je huis. Bijna elke woning en elk klein bedrijf hangt aan laagspanning.',
-        'De regionale netbeheerders (distribution system operators, DSO’s) zijn Enexis, Liander en Stedin, plus een paar kleinere zoals Westland Infra, Coteq en Rendo.\n\nElk heeft een monopolie in zijn eigen gebied: Enexis in grote delen van het noorden, oosten en zuiden; Liander vooral in Gelderland, Noord-Holland, Flevoland en Friesland; Stedin vooral in Zuid-Holland, Utrecht en Zeeland. Zij bezitten en beheren het MS- en LS-net.',
-        'In overleggen telt de grens. TenneT en de regionale netbeheerder komen samen in het onderstation: TenneT beheert de HS-kant, de regionale netbeheerder de MS-kant en de uitgaande kabels, en wie eigenaar is van de transformator daartussen verschilt per station.\n\nLoopt een project vast, dan is de nuttige vraag: zit de grens aan de HS-kant van TenneT of aan onze MS-kant, en wie moet er in actie komen?',
+      parts: [
+        {
+          id: 'why',
+          title: 'Waarom hoogspanning?',
+          teach: [
+            'Waarom hoogspanning? Vermogen = spanning × stroom, dus bij hetzelfde vermogen betekent een hogere spanning minder stroom. De warmte die in een kabel verloren gaat, groeit met het kwadraat van de stroom. Maak de spanning 10 keer zo hoog en de stroom voor hetzelfde vermogen wordt 10 keer zo klein, dus de verliezen 100 keer zo klein.\n\nDaarom gaat vermogen over grote afstanden op heel hoge spanning en zetten transformatoren het pas dicht bij de gebruiker omlaag.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een windpark levert 100 MW aan het net. Op 10 kV zou dat een stroom van zo’n 5.800 A vragen, veel te veel voor een normale kabel. Op 150 kV is het zo’n 385 A: 15 keer minder stroom, en zo’n 225 keer minder verlies in dezelfde kabel.\n\nDaarom sluit het windpark aan op een 150 kV-station van TenneT, terwijl een losse windturbine of een klein zonnepark op het MS-net van de regionale netbeheerder komt.',
+          },
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'levels',
+          title: 'De Nederlandse spanningsniveaus',
+          teach: [
+            'De Nederlandse niveaus van boven naar beneden: extra hoogspanning (EHS) van 380 en 220 kV, en hoogspanning (HS) van 150 en 110 kV. Beide beheert TenneT, de landelijke netbeheerder (transmission system operator, TSO), eigendom van de Staat.\n\nDaaronder nemen de regionale netbeheerders het over. In sommige regio’s zit er nog een tussenspanning (TS) van zo’n 50 of 25 kV tussen hoog- en middenspanning.',
+            'Middenspanning (MS) is meestal 10 tot 20 kV. Die loopt van de onderstations door steden en dorpen naar de netstations in de straten, en rechtstreeks naar grote klanten zoals fabrieken en kassen.\n\nLaagspanning (LS) is 400/230 V: de kabels in je straat en de aansluiting van je huis. Bijna elke woning en elk klein bedrijf hangt aan laagspanning.',
+          ],
+          ask: ['r4', 'r1', 'c0'],
+        },
+        {
+          id: 'dso',
+          title: 'Wie de regionale netten beheert',
+          teach: [
+            'De regionale netbeheerders (distribution system operators, DSO’s) zijn Enexis, Liander en Stedin, plus een paar kleinere zoals Westland Infra, Coteq en Rendo.\n\nElk heeft een monopolie in zijn eigen gebied: Enexis in grote delen van het noorden, oosten en zuiden; Liander vooral in Gelderland, Noord-Holland, Flevoland en Friesland; Stedin vooral in Zuid-Holland, Utrecht en Zeeland. Zij bezitten en beheren het MS- en LS-net.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'border',
+          title: 'Aan wiens kant van het station?',
+          teach: [
+            'In overleggen telt de grens. TenneT en de regionale netbeheerder komen samen in het onderstation: TenneT beheert de HS-kant, de regionale netbeheerder de MS-kant en de uitgaande kabels, en wie eigenaar is van de transformator daartussen verschilt per station.\n\nLoopt een project vast, dan is de nuttige vraag: zit de grens aan de HS-kant van TenneT of aan onze MS-kant, en wie moet er in actie komen?',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een windpark levert 100 MW aan het net. Op 10 kV zou dat een stroom vragen van ruwweg 100.000.000 / (1,73 × 10.000) ≈ 5.800 A, veel te veel voor een normale kabel. Op 150 kV is het zo’n 385 A: 15 keer minder stroom, en zo’n 225 keer minder verlies in dezelfde kabel.\n\nDaarom sluit het windpark aan op een 150 kV-station van TenneT, terwijl een losse windturbine of een klein zonnepark op het MS-net van de regionale netbeheerder komt.',
-      },
       said: 'Wat engineers zeggen: “Dat is de kant van TenneT in het station. Wij beginnen bij de 10 kV-rail.”',
       recall: [
         {
-          q: 'Een netbeheerder zet een MS-net om van 10 kV naar 20 kV en transporteert hetzelfde vermogen over dezelfde kabels. Met welke factor veranderen de kabelverliezen? Geef de factor als decimaal getal.',
-          number: 0.25,
-          tolerance: 0.02,
-          unit: '',
+          q: 'Een netbeheerder zet een MS-net om van 10 kV naar 20 kV en transporteert hetzelfde vermogen over dezelfde kabels. Wat gebeurt er met de kabelverliezen?',
+          options: [
+            'Ze worden twee keer zo klein, want het verlies volgt de stroom',
+            'Ze blijven gelijk, want het vermogen en de kabels blijven gelijk',
+            'Ze worden ongeveer vier keer zo klein, want het verlies volgt het kwadraat van de stroom',
+            'Ze worden twee keer zo groot, want de spanning wordt twee keer zo hoog',
+          ],
+          answer: 'Ze worden ongeveer vier keer zo klein, want het verlies volgt het kwadraat van de stroom',
           hint: 'Dubbele spanning halveert de stroom, en verliezen gaan met het kwadraat van de stroom.',
-          why: 'Dubbele spanning halveert de stroom; verliezen schalen met het kwadraat van de stroom: 0,5² = 0,25.',
+          why: 'Dubbele spanning halveert de stroom, en de warmte die in een kabel verloren gaat groeit met het kwadraat van de stroom. De verliezen worden dus ongeveer vier keer zo klein, niet twee keer.',
         },
         {
           q: 'Welke spanning is typisch voor het MS-net in Nederland?',
@@ -826,6 +857,60 @@ export default {
           options: ['Het is veiliger voor wie onder de lijnen woont', 'Minder stroom betekent veel minder verlies', 'Kabels voor hoge spanning zijn goedkoper', 'Woningen hebben hoge spanning nodig voor hun apparaten'],
           answer: 'Minder stroom betekent veel minder verlies',
           why: 'Verliezen schalen met het kwadraat van de stroom; hogere spanning betekent minder stroom voor hetzelfde vermogen.',
+        },
+        {
+          q: 'Zet de Nederlandse spanningsniveaus op volgorde, van het hoogste naar het laagste.',
+          kind: 'order',
+          items: [
+            '380 en 220 kV: extra hoogspanning',
+            '150 en 110 kV: hoogspanning',
+            '10 tot 20 kV: middenspanning',
+            '400/230 V: laagspanning',
+          ],
+          why: 'Het net gaat stap voor stap omlaag: van de extra hoogspanning als ruggengraat via hoog- en middenspanning naar de laagspanningskabels in de straat.',
+        },
+        {
+          q: 'Koppel elke netbeheerder aan wat hij beheert.',
+          kind: 'match',
+          pairs: [
+            ['TenneT', 'Het net van 110 kV en hoger'],
+            ['Enexis', 'Grote delen van het noorden, oosten en zuiden'],
+            ['Liander', 'Gelderland, Noord-Holland, Flevoland en Friesland'],
+            ['Stedin', 'Zuid-Holland, Utrecht en Zeeland'],
+          ],
+          why: 'TenneT beheert het landelijke net van 110 kV en hoger; de drie grote regionale netbeheerders hebben elk hun eigen gebied voor het MS- en LS-net.',
+        },
+        {
+          q: 'Een glastuinbouwgebied wil er 20 MW bij. De regionale netbeheerder zegt: “De 150/20 kV-transformator in het onderstation zit vol.” Wat is de beste eerste vraag?',
+          kind: 'best',
+          options: [
+            'Wie is de eigenaar, en zit de grens aan de kant van TenneT of aan onze kant?',
+            'Kunnen de kwekers zelf dikkere kabels in hun eigen straat leggen?',
+            'Kan TenneT naast de kassen een nieuw 380 kV-station bouwen?',
+            'Kan de leverancier voor het gebied meer kWh inkopen?',
+          ],
+          answer: 'Wie is de eigenaar, en zit de grens aan de kant van TenneT of aan onze kant?',
+          close: 'Kan TenneT naast de kassen een nieuw 380 kV-station bouwen?',
+          why: 'Zoek eerst uit aan wiens kant de grens zit en wie in actie moet komen. Een nieuw 380 kV-station kan uiteindelijk nodig zijn, maar het staat ver van een eerste vraag. Dikkere kabels helpen niet als de transformator vol zit, en kWh van een leverancier zijn het probleem niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke uitspraken over het middenspanningsnet in Nederland kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Het loopt van de onderstations door steden en dorpen naar de netstations',
+            'Grote klanten zoals fabrieken en kassen kunnen er rechtstreeks op aansluiten',
+            'De regionale netbeheerders beheren het',
+            'Woningen zijn er rechtstreeks op aangesloten',
+            'TenneT beheert het',
+          ],
+          answers: [
+            'Het loopt van de onderstations door steden en dorpen naar de netstations',
+            'Grote klanten zoals fabrieken en kassen kunnen er rechtstreeks op aansluiten',
+            'De regionale netbeheerders beheren het',
+          ],
+          why: 'MS brengt stroom van de onderstations naar de netstations en naar grote klanten, en de regionale netbeheerders beheren het. Woningen hangen aan laagspanning, en TenneT beheert 110 kV en hoger.',
         },
       ],
       situation: {
@@ -860,17 +945,54 @@ export default {
           why: 'Een ring wordt als lus gebouwd maar open bedreven, zodat je na een storing het openpunt kunt sluiten om weer te voeden.',
         },
       ],
-      teach: [
-        'De stroom komt van TenneT binnen in een onderstation: een omheind terrein waar grote transformatoren de spanning van 150 of 110 kV omlaag zetten naar 10 of 20 kV. Vanaf de MS-rail (busbar), een dikke koperen staaf waar alle kabels op aansluiten, vertrekken MS-kabels alle kanten op.\n\nIn het onderstation komen het landelijke en het regionale net samen, en daar ligt vaak de capaciteit voor een hele stad of regio vast.',
-        'MS-kabels liggen in ringen: een kabel vertrekt uit het onderstation, gaat langs een reeks netstations en komt terug. De ring wordt op één punt open bedreven, het normaal openpunt, zodat elke helft van één kant gevoed wordt; een gesloten ring vraagt een veel ingewikkelder beveiliging (protection) om fouten te vinden.\n\nNa een kabelstoring schakelen de bedrijfsvoerders het kapotte stuk vrij en sluiten ze het openpunt. Zo hebben de meeste klanten weer stroom terwijl de kabel gerepareerd wordt.',
-        'Het netstation, ook wel wijktrafo of trafohuisje, is het kleine stenen gebouwtje of de groene kast in je straat. Daarin: een MS-installatie (switchgear, de schakelaars) voor de ring, een transformator van 10 kV naar 400 V van meestal 400 of 630 kVA (oudere 250, sommige nieuwe 1.000), en een LS-rek met zekeringen voor elke uitgaande straatkabel.\n\nIn kantoorgebouwen en bij grote klanten staat de MS-apparatuur vaak in een aparte MS-ruimte.',
-        'Vanaf het netstation lopen LS-kabels door de straten, elk voor tientallen woningen. Naar elk huis loopt een aansluitkabel die eindigt bij de hoofdzekering, de zekering die de hele aansluiting beveiligt, en de meter in de meterkast.\n\nTot en met de meter is alles van de netbeheerder; alles daarna is van de eigenaar.',
-        'Wat je in het veld ziet: op veel plekken wordt het openpunt nog met de hand geschakeld, dus een monteur rijdt eerst naar het station. Nieuwere stations krijgen afstandsbediening en kortsluitverklikkers (fault passage indicators), kastjes die laten zien langs welk stuk de foutstroom ging. Daarom duurt herstel in het ene gebied 30 minuten en in het andere 2 uur.\n\nEen scherpe vraag: waar zit het openpunt, en kunnen we het op afstand schakelen?',
+      parts: [
+        {
+          id: 'substation',
+          title: 'Het onderstation zet de spanning omlaag',
+          teach: [
+            'De stroom komt van TenneT binnen in een onderstation: een omheind terrein waar grote transformatoren de spanning van 150 of 110 kV omlaag zetten naar 10 of 20 kV. Vanaf de MS-rail (busbar), een dikke koperen staaf waar alle kabels op aansluiten, vertrekken MS-kabels alle kanten op.\n\nIn het onderstation komen het landelijke en het regionale net samen, en daar ligt vaak de capaciteit voor een hele stad of regio vast.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ring',
+          title: 'Ringen met een openpunt',
+          teach: [
+            'MS-kabels liggen in ringen: een kabel vertrekt uit het onderstation, gaat langs een reeks netstations en komt terug. De ring wordt op één punt open bedreven, het normaal openpunt, zodat elke helft van één kant gevoed wordt; een gesloten ring vraagt een veel ingewikkelder beveiliging (protection) om fouten te vinden.\n\nNa een kabelstoring schakelen de bedrijfsvoerders het kapotte stuk vrij en sluiten ze het openpunt. Zo hebben de meeste klanten weer stroom terwijl de kabel gerepareerd wordt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'street',
+          title: 'Het netstation in de straat',
+          teach: [
+            'Het netstation, ook wel wijktrafo of trafohuisje, is het kleine stenen gebouwtje of de groene kast in je straat. Daarin: een MS-installatie (switchgear, de schakelaars) voor de ring, een transformator van 10 kV naar 400 V van meestal 400 of 630 kVA (oudere 250, sommige nieuwe 1.000), en een LS-rek met zekeringen voor elke uitgaande straatkabel.\n\nIn kantoorgebouwen en bij grote klanten staat de MS-apparatuur vaak in een aparte MS-ruimte.',
+            'Planners rekenen met zo’n 2 kVA piekbelasting per woning, dus een transformator van 400 kVA voedt ruwweg 200 woningen, nog zonder marge voor groei.\n\nWarmtepompen en elektrische auto’s verhogen die piek, daarom zijn netstations vaak een knelpunt.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'connection',
+          title: 'Tot en met de meter',
+          teach: [
+            'Vanaf het netstation lopen LS-kabels door de straten, elk voor tientallen woningen. Naar elk huis loopt een aansluitkabel die eindigt bij de hoofdzekering, de zekering die de hele aansluiting beveiligt, en de meter in de meterkast.\n\nTot en met de meter is alles van de netbeheerder; alles daarna is van de eigenaar.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'field',
+          title: 'Met de hand of op afstand',
+          teach: [
+            'Wat je in het veld ziet: op veel plekken wordt het openpunt nog met de hand geschakeld, dus een monteur rijdt eerst naar het station. Nieuwere stations krijgen afstandsbediening en kortsluitverklikkers (fault passage indicators), kastjes die laten zien langs welk stuk de foutstroom ging. Daarom duurt herstel in het ene gebied 30 minuten en in het andere 2 uur.\n\nEen scherpe vraag: waar zit het openpunt, en kunnen we het op afstand schakelen?',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een huis in Tilburg: TenneT levert 150 kV aan het onderstation, waar twee 150/10 kV-transformatoren een 10 kV-rail voeden. Een 10 kV-kabel vertrekt in een ring langs 12 netstations.\n\nNetstation 7 heeft een transformator van 400 kVA en zes LS-kabels; één daarvan loopt door de straat en voedt 35 woningen. De aansluitkabel van het huis eindigt bij een hoofdzekering van 3 × 25 A.\n\nValt de ringkabel tussen netstation 6 en 7 uit, dan openen de bedrijfsvoerders de schakelaars aan beide kanten van dat stuk en sluiten ze het normaal openpunt: netstation 7 krijgt weer stroom van de andere kant.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een huis in Tilburg: TenneT levert 150 kV aan het onderstation, waar twee 150/10 kV-transformatoren een 10 kV-rail voeden. Een 10 kV-kabel vertrekt in een ring langs 12 netstations.\n\nNetstation 7 heeft een transformator van 400 kVA en zes LS-kabels; één daarvan loopt door de straat en voedt 35 woningen. De aansluitkabel van het huis eindigt bij een hoofdzekering van 3 × 25 A.\n\nValt de ringkabel tussen netstation 6 en 7 uit, dan openen de bedrijfsvoerders de schakelaars aan beide kanten van dat stuk en sluiten ze het normaal openpunt: netstation 7 krijgt weer stroom van de andere kant.',
-      },
       said: 'Wat engineers zeggen: “We hebben station 7 teruggevoed vanuit de andere helft van de ring. Het defecte stuk is vrijgeschakeld.”',
       recall: [
         {
@@ -898,6 +1020,34 @@ export default {
           options: ['De straatkabel', 'Het netstation', 'Het eerste stopcontact in huis', 'Tot en met de meter'],
           answer: 'Tot en met de meter',
           why: 'De aansluiting en de meter zijn van de netbeheerder; de installatie daarachter van de eigenaar.',
+        },
+        {
+          q: 'Zet op volgorde wat er gebeurt na een storing op een MS-ringkabel, van eerst naar laatst.',
+          kind: 'order',
+          items: [
+            'Een storing legt één stuk van de ring plat',
+            'De bedrijfsvoerders schakelen het kapotte stuk vrij',
+            'De bedrijfsvoerders sluiten het normaal openpunt',
+            'Klanten hebben weer stroom terwijl de kabel wordt gerepareerd',
+          ],
+          why: 'Eerst wordt het kapotte stuk vrijgeschakeld, daarna gaat het openpunt dicht en voedt de andere kant van de ring de rest. De reparatie mag intussen rustig duren.',
+        },
+        {
+          q: 'Na een storing op een MS-kabel: welke van deze dingen korten de tijd zonder stroom in? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Een ring met een normaal openpunt dat je kunt omschakelen',
+            'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden',
+            'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging',
+            'Een dikkere LS-kabel in de straten',
+            'Een grotere transformator in de netstations',
+          ],
+          answers: [
+            'Een ring met een normaal openpunt dat je kunt omschakelen',
+            'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden',
+            'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging',
+          ],
+          why: 'Herstel draait om snel vinden welk stuk kapot is en daar omheen schakelen. De dikte van de LS-kabel of de grootte van de transformator verandert dat niet.',
         },
       ],
       situation: {
@@ -931,19 +1081,54 @@ export default {
           why: 'Er is ineens minder productie dan verbruik; de draaiende generatoren remmen af en de frequentie daalt, in heel het gekoppelde net tegelijk.',
         },
       ],
-      teach: [
-        'Elektriciteit sla je in het net zelf niet op: elke seconde moet de productie gelijk zijn aan het verbruik. Het teken daarvan is de frequentie, 50 Hz in heel continentaal Europa, één groot gekoppeld net van Portugal tot Polen.\n\nIs er te weinig productie, dan remmen de draaiende generatoren een beetje af en zakt de frequentie; bij te veel stijgt hij. Op een gewone dag gaat het om honderdsten van een hertz.',
-        'TenneT is in Nederland ook de systeembeheerder (system operator): naast het hoogspanningsnet bewaakt het de balans. Dat doet het niet met eigen centrales; het koopt reservevermogen in bij producenten, batterijen en grote verbruikers.\n\nDe snelste laag is FCR (frequency containment reserve): reservevermogen dat automatisch binnen seconden op de frequentie reageert, verdeeld over heel Europa. Daarna nemen aFRR, die TenneT binnen minuten automatisch aanstuurt, en mFRR, die bij langere afwijkingen wordt afgeroepen, het over en brengen de frequentie terug naar 50 Hz.',
-        'Elke aansluiting valt onder een balanceringsverantwoordelijke (balance responsible party, BRP), tot 2026 programmaverantwoordelijke genoemd: een bedrijf, vaak de energieleverancier, dat de dag ervoor opgeeft hoeveel het zal produceren en afnemen. Wijkt het daar in werkelijkheid van af, dan is dat onbalans, en betaalt het de onbalansprijs.\n\nZo voelt de markt de kosten van balanceren. Let op: balans is een landelijk vraagstuk, congestie een lokaal. Een net kan in balans zijn en toch op één plek vol zitten.',
-        'Bij grote verstoringen: de Europese regels gaan uit van een referentie-incident van 3.000 MW, zoals het wegvallen van twee grote eenheden, en daarop is de FCR berekend. Zakt de frequentie toch ver, rond 49 Hz, dan worden automatisch delen van het verbruik afgeschakeld (load shedding) om de rest te redden.\n\nDraaiende generatoren geven inertie (inertia): hun zware massa remt snelle frequentiedalingen af. Zon en wind via omvormers geven die niet vanzelf, en daarover discussiëren netbeheerders.',
-        'Voor een regionale netbeheerder speelt balans op twee manieren. Netverliezen (grid losses): elk net verliest een paar procent van het transport als warmte in kabels en transformatoren, en die stroom koopt de netbeheerder zelf in. En flex: een batterij die TenneT helpt met de balans, kan lokaal juist congestie veroorzaken als hij op het verkeerde moment laadt.\n\nEen scherpe vraag: “Voor wie stuurt deze batterij: voor de markt, voor TenneT of voor ons lokale net?”',
+      parts: [
+        {
+          id: 'frequency',
+          title: 'De frequentie laat de balans zien',
+          teach: [
+            'Elektriciteit sla je in het net zelf niet op: elke seconde moet de productie gelijk zijn aan het verbruik. Het teken daarvan is de frequentie, 50 Hz in heel continentaal Europa, één groot gekoppeld net van Portugal tot Polen.\n\nIs er te weinig productie, dan remmen de draaiende generatoren een beetje af en zakt de frequentie; bij te veel stijgt hij. Op een gewone dag gaat het om honderdsten van een hertz.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'reserves',
+          title: 'Wie de balans bewaakt',
+          teach: [
+            'TenneT is in Nederland ook de systeembeheerder (system operator): naast het hoogspanningsnet bewaakt het de balans. Dat doet het niet met eigen centrales; het koopt reservevermogen in bij producenten, batterijen en grote verbruikers.\n\nDe snelste laag is FCR (frequency containment reserve): reservevermogen dat automatisch binnen seconden op de frequentie reageert, verdeeld over heel Europa. Daarna nemen aFRR, die TenneT binnen minuten automatisch aanstuurt, en mFRR, die bij langere afwijkingen wordt afgeroepen, het over en brengen de frequentie terug naar 50 Hz.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'brp',
+          title: 'De balanceringsverantwoordelijke',
+          teach: [
+            'Elke aansluiting valt onder een balanceringsverantwoordelijke (balance responsible party, BRP), tot 2026 programmaverantwoordelijke genoemd: een bedrijf, vaak de energieleverancier, dat de dag ervoor opgeeft hoeveel het zal produceren en afnemen. Wijkt het daar in werkelijkheid van af, dan is dat onbalans, en betaalt het de onbalansprijs.\n\nZo voelt de markt de kosten van balanceren. Let op: balans is een landelijk vraagstuk, congestie een lokaal. Een net kan in balans zijn en toch op één plek vol zitten.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'disturb',
+          title: 'Grote verstoringen en inertie',
+          teach: [
+            'Bij grote verstoringen: de Europese regels gaan uit van een referentie-incident van 3.000 MW, zoals het wegvallen van twee grote eenheden, en daarop is de FCR berekend. Zakt de frequentie toch ver, rond 49 Hz, dan worden automatisch delen van het verbruik afgeschakeld (load shedding) om de rest te redden.\n\nDraaiende generatoren geven inertie (inertia): hun zware massa remt snelle frequentiedalingen af. Zon en wind via omvormers geven die niet vanzelf, en daarover discussiëren netbeheerders.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'local',
+          title: 'Balans en het regionale net',
+          teach: [
+            'Voor een regionale netbeheerder speelt balans op twee manieren. Netverliezen (grid losses): elk net verliest een paar procent van het transport als warmte in kabels en transformatoren, en die stroom koopt de netbeheerder zelf in. En flex: een batterij die TenneT helpt met de balans, kan lokaal juist congestie veroorzaken als hij op het verkeerde moment laadt.\n\nEen scherpe vraag: “Voor wie stuurt deze batterij: voor de markt, voor TenneT of voor ons lokale net?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Op een zonnige zondag in mei produceren de Nederlandse zonnepanelen meer dan het land verbruikt en kan Nederland exporteren. TenneT ziet in zijn gebied meer stroom dan de programma’s aangaven, en de onbalansprijs wordt negatief. Tegelijk ziet een regionale netbeheerder dat een batterij van 10 MW in een gebied vol zonneparken op volle kracht begint te laden.',
+            ask: 'Is die batterij voor het lokale net goed of slecht nieuws, en wat vraag je?',
+            reveal: 'Er is te veel productie in het Nederlandse gebied: TenneT roept reserves af om af te regelen, en een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren. De batterij helpt de landelijke balans. De frequentie beweegt nauwelijks: een landelijk overschot verdeelt zich over het hele Europese net, dus TenneT bewaakt de balans van zijn eigen gebied.\n\nLokaal hangt het af van de richting van de congestie. In een gebied vol zonneparken zit de knel in de invoeding rond het middaguur; een batterij die dan laadt, haalt juist stroom van de drukke kabel: goed nieuws. Zou dezelfde batterij om 18:00 op volle kracht laden in een gebied met een avondpiek in afname, dan is het slecht nieuws. Vraag dus welke afspraken er over het laadmoment zijn.',
+          },
+          ask: ['r2', 'r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Op een zonnige zondag in mei produceren de Nederlandse zonnepanelen meer dan het land verbruikt en kan Nederland exporteren. TenneT ziet in zijn gebied meer stroom dan de programma’s aangaven, en de onbalansprijs wordt negatief. Tegelijk ziet een regionale netbeheerder dat een batterij van 10 MW in een gebied vol zonneparken op volle kracht begint te laden.',
-        ask: 'Wat gebeurt er hier, en is die batterij voor het lokale net goed of slecht nieuws?',
-        reveal: 'Er is te veel productie in het Nederlandse gebied: TenneT roept reserves af om af te regelen, en een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren. De batterij helpt de landelijke balans. De frequentie beweegt nauwelijks: een landelijk overschot verdeelt zich over het hele Europese net, dus TenneT bewaakt de balans van zijn eigen gebied.\n\nLokaal hangt het af van de richting van de congestie. In een gebied vol zonneparken zit de knel in de invoeding rond het middaguur; een batterij die dan laadt, haalt juist stroom van de drukke kabel: goed nieuws. Zou dezelfde batterij om 18:00 op volle kracht laden in een gebied met een avondpiek in afname, dan is het slecht nieuws. Vraag dus welke afspraken er over het laadmoment zijn.',
-      },
       said: 'Wat engineers zeggen: “Landelijk staat alles in balans, maar deze trafo heeft daar niks aan.”',
       recall: [
         {
@@ -971,6 +1156,56 @@ export default {
           options: ['Balans is landelijk, congestie lokaal', 'Balans geldt alleen voor gas en congestie alleen voor stroom', 'In balans loopt er geen stroom meer door de kabels', 'Congestie bestaat alleen als de frequentie te laag is'],
           answer: 'Balans is landelijk, congestie lokaal',
           why: 'Productie en verbruik kunnen landelijk gelijk zijn terwijl één kabel of trafo de stroom tussen die twee niet kan dragen.',
+        },
+        {
+          q: 'Zet de reserves op volgorde van hoe snel ze reageren, van de snelste naar de langzaamste.',
+          kind: 'order',
+          items: [
+            'FCR: automatisch, binnen seconden',
+            'aFRR: automatisch aangestuurd, binnen minuten',
+            'mFRR: afgeroepen bij langere afwijkingen',
+          ],
+          why: 'FCR vangt de afwijking binnen seconden op, aFRR neemt het binnen minuten over en mFRR wordt afgeroepen bij langere afwijkingen, tot de frequentie weer op 50 Hz staat.',
+        },
+        {
+          q: 'Waarom discussiëren netbeheerders over zon en wind die via omvormers invoeden?',
+          options: [
+            'Omvormers laten de frequentie boven 50 Hz stijgen',
+            'Ze geven niet vanzelf inertie, dus de frequentie kan na een verstoring sneller veranderen',
+            'Ze kunnen geen reservevermogen leveren',
+            'Ze schakelen uit zodra de frequentie van 50 Hz afwijkt',
+          ],
+          answer: 'Ze geven niet vanzelf inertie, dus de frequentie kan na een verstoring sneller veranderen',
+          why: 'Draaiende generatoren remmen een snelle frequentiedaling af met hun zware massa. Zon en wind via omvormers doen dat niet vanzelf.',
+        },
+        {
+          q: 'Op een zonnige zondag produceert Nederlandse zonne-energie meer dan het land verbruikt, en de onbalansprijs wordt negatief. Welke uitspraken kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'TenneT roept reserves af om productie terug te regelen',
+            'Een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren',
+            'In een gebied vol zonneparken haalt een batterij die rond het middaguur laadt belasting van de drukke kabel',
+            'De frequentie in heel Europa zakt scherp',
+            'Een batterij die om 18:00 op volle kracht laadt in een gebied met een avondpiek helpt het lokale net',
+          ],
+          answers: [
+            'TenneT roept reserves af om productie terug te regelen',
+            'Een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren',
+            'In een gebied vol zonneparken haalt een batterij die rond het middaguur laadt belasting van de drukke kabel',
+          ],
+          why: 'Een landelijk overschot wordt opgevangen met reserves en een negatieve prijs. De frequentie beweegt nauwelijks, want het overschot verdeelt zich over het hele Europese net. Lokaal telt het moment: laden rond het middaguur ontlast een zonnegebied, laden om 18:00 in een avondpiek maakt het erger.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Referentie-incident', 'Het wegvallen van zo’n 3.000 MW, bijvoorbeeld twee grote eenheden, waarop de FCR is berekend'],
+            ['Load shedding', 'Delen van het verbruik automatisch afschakelen als de frequentie ver zakt'],
+            ['Inertie', 'De zware draaiende massa van generatoren, die snelle frequentiedalingen afremt'],
+          ],
+          why: 'Het referentie-incident bepaalt hoe groot de snelle reserve is, load shedding is het laatste redmiddel rond 49 Hz, en inertie remt de eerste seconden van een frequentiedaling af.',
         },
       ],
       situation: {
@@ -1005,19 +1240,55 @@ export default {
           why: 'Een lange kabel moet bij wisselstroom steeds opgeladen worden; over grote afstand vult die laadstroom de kabel. Gelijkstroom heeft dat probleem niet.',
         },
       ],
-      teach: [
-        'Het 380 kV-net is de ruggengraat: een ring van verbindingen langs de grote productieplekken, zoals de Maasvlakte, de Eemshaven en Borssele, en de grote steden, met delen op 220 kV. Vanuit 380/150 kV-stations wordt het 150 kV-net gevoed, en daaruit de regionale netten.\n\nOp dit niveau ontwerpt TenneT op N-1 (zie Netplanning en de energietransitie). Een uitbreiding in het hoogspanningsnet duurt al gauw zes tot tien jaar, vooral door planvorming, vergunningen en bezwaarprocedures.',
-        'Wind op zee komt binnen via het net op zee (offshore grid) van TenneT. De eerste parken, zoals Borssele en Hollandse Kust, hebben platforms van 700 MW die met 220 kV-wisselstroom aan land komen.\n\nVerder op zee, zoals bij IJmuiden Ver, bouwt TenneT volgens een standaard van 2 GW met 525 kV-gelijkstroom: HVDC (high-voltage direct current). Een converterstation op zee zet wisselstroom om in gelijkstroom, en een tweede op land, bijvoorbeeld op de Maasvlakte, maakt er weer 380 kV-wisselstroom van.',
-        'Waarom gelijkstroom? Een kabel werkt als een condensator (capacitor): bij wisselstroom laadt hij zich 50 keer per seconde op en ontlaadt hij weer. Die laadstroom (charging current) loopt door de kabel zonder nuttig transport, en groeit met de lengte. Boven ruwweg 80 tot 100 km zeekabel blijft er te weinig ruimte over.\n\nGelijkstroom heeft dat probleem niet, maar vraagt dure converterstations. Vuistregel: wisselstroom dichtbij, gelijkstroom ver weg. Dat geldt ook voor lange verbindingen met het buitenland.',
-        'Interconnectoren verbinden Nederland met de buren: wisselstroomlijnen naar Duitsland en België, en gelijkstroomkabels zoals NorNed naar Noorwegen (700 MW), BritNed naar Groot-Brittannië (1.000 MW) en COBRAcable naar Denemarken (700 MW).\n\nZe maken handel mogelijk, helpen bij storingen en maken het Europese net sterker. Maar ze vragen ook ruimte op het 380 kV-net: stroom die doorloopt naar het buitenland neemt capaciteit in die dan niet voor Nederlandse klanten beschikbaar is.',
-        'Waarom dit de regio raakt: grote nieuwe vraag, zoals elektrische boilers in de industrie of datacenters, en grote productie van zee landen op een handvol 380 kV-stations. Zit daar geen ruimte, dan helpt geen enkele MS-kabel. Zo kan schaarste bij TenneT in hele regio’s de wachtrij van de regionale netbeheerder bepalen.\n\nExperts discussiëren of nieuwe industrie naar de stroom aan de kust moet, of de stroom naar de industrie. Een scherpe vraag: “Zit deze grens bij ons, of bij TenneT op 150 of 380 kV?”',
+      parts: [
+        {
+          id: 'ring',
+          title: 'De 380 kV-ring',
+          teach: [
+            'Het 380 kV-net is de ruggengraat: een ring van verbindingen langs de grote productieplekken, zoals de Maasvlakte, de Eemshaven en Borssele, en de grote steden, met delen op 220 kV. Vanuit 380/150 kV-stations wordt het 150 kV-net gevoed, en daaruit de regionale netten.\n\nOp dit niveau ontwerpt TenneT op N-1 (zie Netplanning en de energietransitie). Een uitbreiding in het hoogspanningsnet duurt al gauw zes tot tien jaar, vooral door planvorming, vergunningen en bezwaarprocedures.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'offshore',
+          title: 'Wind van zee komt aan land',
+          teach: [
+            'Wind op zee komt binnen via het net op zee (offshore grid) van TenneT. De eerste parken, zoals Borssele en Hollandse Kust, hebben platforms van 700 MW die met 220 kV-wisselstroom aan land komen.',
+            'Verder op zee, zoals bij IJmuiden Ver, bouwt TenneT volgens een standaard van 2 GW met 525 kV-gelijkstroom: HVDC (high-voltage direct current). Een converterstation op zee zet wisselstroom om in gelijkstroom, en een op land, bijvoorbeeld op de Maasvlakte, maakt er weer 380 kV-wisselstroom van. De hogere spanning houdt de stroom in de kabel beheersbaar, ook bij 2 GW.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'dc',
+          title: 'Waarom gelijkstroom ver weg',
+          teach: [
+            'Waarom gelijkstroom? Een kabel werkt als een condensator (capacitor): bij wisselstroom laadt hij zich 50 keer per seconde op en ontlaadt hij weer. Die laadstroom (charging current) loopt door de kabel zonder nuttig transport, en groeit met de lengte. Boven ruwweg 80 tot 100 km zeekabel blijft er te weinig ruimte over.\n\nGelijkstroom heeft dat probleem niet, maar vraagt dure converterstations. Vuistregel: wisselstroom dichtbij, gelijkstroom ver weg. Dat geldt ook voor lange verbindingen met het buitenland.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'abroad',
+          title: 'Verbindingen met het buitenland',
+          teach: [
+            'Interconnectoren verbinden Nederland met de buren: wisselstroomlijnen naar Duitsland en België, en gelijkstroomkabels zoals NorNed naar Noorwegen (700 MW), BritNed naar Groot-Brittannië (1.000 MW) en COBRAcable naar Denemarken (700 MW).\n\nZe maken handel mogelijk, helpen bij storingen en maken het Europese net sterker. Maar ze vragen ook ruimte op het 380 kV-net: stroom die doorloopt naar het buitenland neemt capaciteit in die dan niet voor Nederlandse klanten beschikbaar is.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'higher',
+          title: 'Grens hoger in het net',
+          teach: [
+            'Waarom dit de regio raakt: grote nieuwe vraag, zoals elektrische boilers in de industrie of datacenters, en grote productie van zee landen op een handvol 380 kV-stations. Zit daar geen ruimte, dan helpt geen enkele MS-kabel. Zo kan schaarste bij TenneT in hele regio’s de wachtrij van de regionale netbeheerder bepalen.\n\nExperts discussiëren of nieuwe industrie naar de stroom aan de kust moet, of de stroom naar de industrie. Een scherpe vraag: “Zit deze grens bij ons, of bij TenneT op 150 of 380 kV?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een chemiebedrijf in Zeeland wil zijn gasgestookte stoomketels vervangen door elektrische boilers van samen 200 MW. Dat is veel meer dan het regionale net van Stedin kan dragen: het zou zo’n 770 A vragen op 150 kV of zo’n 300 A op 380 kV. Het dichtstbijzijnde 380 kV-station heeft volgens TenneT pas over acht jaar ruimte.',
+            ask: 'Hoort dit bij de regionale netbeheerder, en welke vragen stel je voordat iemand een plan maakt?',
+            reveal: 'Dit hoort duidelijk bij TenneT: 200 MW gaat over het hoogspanningsnet, niet over MS-kabels.\n\nVragen: kan het bedrijf in fasen aansluiten, bijvoorbeeld een deel nu met een contract dat in drukke uren mag worden teruggeregeld? Kan het een hybride opzet kiezen, boilers als er veel wind is en gas als reserve? En wie voert het gesprek met TenneT, het bedrijf of Stedin? Dan zijn de acht jaar geen eindpunt maar het begin van een plan in stappen.',
+          },
+          ask: ['r3', 'r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een chemiebedrijf in Zeeland wil zijn gasgestookte stoomketels vervangen door elektrische boilers van samen 200 MW. Het regionale net van Stedin kan dat niet dragen; het moet op 150 of 380 kV. Het dichtstbijzijnde 380 kV-station heeft volgens TenneT pas over acht jaar ruimte.',
-        ask: 'Hoeveel stroom vraagt dat ruwweg op 150 en op 380 kV, en welke vragen stel je voordat iemand een plan maakt?',
-        reveal: 'Stroom = vermogen ÷ (√3 × spanning): op 150 kV is 200 MW ruwweg 200.000.000 / (1,73 × 150.000) ≈ 770 A, op 380 kV zo’n 300 A. Dat hoort duidelijk bij TenneT.\n\nVragen: kan het bedrijf in fasen aansluiten, bijvoorbeeld een deel nu met een contract dat in drukke uren mag worden teruggeregeld? Kan het een hybride opzet kiezen, boilers als er veel wind is en gas als reserve? En wie voert het gesprek met TenneT, het bedrijf of Stedin? Dan zijn de acht jaar geen eindpunt maar het begin van een plan in stappen.',
-      },
       said: 'Wat engineers zeggen: “Dat is geen MS-vraag meer. Tweehonderd megawatt gaat over het 380 kV-station, en daar beslist TenneT.”',
       recall: [
         {
@@ -1027,12 +1298,16 @@ export default {
           why: 'Voor grote afstanden en 2 GW per platform gebruikt TenneT een standaard 525 kV-gelijkstroomverbinding; de oudere 700 MW-platforms dichter bij de kust gebruiken 220 kV-wisselstroom.',
         },
         {
-          q: 'Een windpark op zee levert 700 MW via een 220 kV-wisselstroomverbinding. Hoeveel stroom loopt er ruwweg, in ampère? Gebruik √3 ≈ 1,73.',
-          number: 1839,
-          tolerance: 20,
-          unit: 'A',
-          hint: 'Stroom = vermogen ÷ (√3 × spanning), met het vermogen in watt en de spanning in volt.',
-          why: '700.000.000 / (1,73 × 220.000) ≈ 1.839 A, in de praktijk verdeeld over twee kabels.',
+          q: 'De oudere platforms van 700 MW komen aan land op 220 kV wisselstroom, de nieuwe van 2 GW op 525 kV gelijkstroom. Waarom is voor het grotere platform een veel hogere spanning gekozen?',
+          options: [
+            'De stroom in de kabel blijft beheersbaar, ook bij bijna drie keer zoveel vermogen',
+            'Een hogere spanning laat de turbines sneller draaien',
+            'Zeewater vraagt een hogere spanning om de kabel geïsoleerd te houden',
+            'De toezichthouder schrijft 525 kV voor bij kabels boven 1 GW',
+          ],
+          answer: 'De stroom in de kabel blijft beheersbaar, ook bij bijna drie keer zoveel vermogen',
+          hint: 'Voor dezelfde kabel betekent meer vermogen bij dezelfde spanning meer stroom.',
+          why: 'Bij hetzelfde vermogen betekent een hogere spanning minder stroom. Bijna drie keer zoveel vermogen op de oude spanning zou veel te veel stroom in één kabel vragen.',
         },
         {
           q: 'Waarom gebruikt men voor lange zeekabels gelijkstroom?',
@@ -1045,6 +1320,45 @@ export default {
           options: ['De bedrijven hebben allemaal te kleine hoofdzekeringen', 'De grens zit hoger, bij TenneT', 'De frequentie is in die regio net te laag', 'De capaciteitskaart toont daar nog oude data'],
           answer: 'De grens zit hoger, bij TenneT',
           why: 'Elke laag hangt aan de laag erboven: als het hoogspanningsstation vol zit, helpt ruimte in het MS-net niet.',
+        },
+        {
+          q: 'Waardoor duurt een uitbreiding van het hoogspanningsnet vooral zes tot tien jaar?',
+          options: [
+            'Planvorming, vergunningen en bezwaarprocedures',
+            'De lijnen zelf, die tien jaar nodig hebben om te bouwen',
+            'Wachten tot nieuwe centrales klaar zijn',
+            'De trage levering van transformatoren aan de regionale netbeheerders',
+          ],
+          answer: 'Planvorming, vergunningen en bezwaarprocedures',
+          why: 'Het bouwen van de lijnen is het kortste deel. De meeste tijd gaat zitten in planvorming, vergunningen en bezwaarprocedures.',
+        },
+        {
+          q: 'Koppel elke verbinding aan het land of de landen waarmee ze Nederland verbindt.',
+          kind: 'match',
+          pairs: [
+            ['NorNed', 'Noorwegen'],
+            ['BritNed', 'Groot-Brittannië'],
+            ['COBRAcable', 'Denemarken'],
+            ['De wisselstroomlijnen', 'Duitsland en België'],
+          ],
+          why: 'De lange verbindingen naar Noorwegen, Groot-Brittannië en Denemarken zijn gelijkstroomkabels; de directe buren Duitsland en België zijn met wisselstroomlijnen verbonden.',
+        },
+        {
+          q: 'Een elektrische boiler van 200 MW wil aansluiten in een gebied waar het dichtstbijzijnde 380 kV-station acht jaar vol zit. Wat is nog de moeite van onderzoeken waard? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld',
+            'Een hybride opzet: boilers bij veel wind, gas als reserve',
+            'Afspreken wie het gesprek met TenneT voert',
+            'Een langere MS-kabel vanuit het regionale net',
+            'Acht jaar wachten en tot dan niets doen',
+          ],
+          answers: [
+            'In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld',
+            'Een hybride opzet: boilers bij veel wind, gas als reserve',
+            'Afspreken wie het gesprek met TenneT voert',
+          ],
+          why: 'De grens zit bij TenneT, dus een MS-kabel helpt niet, en niets doen verspilt de jaren. Fasering, een hybride opzet en een duidelijke trekker maken van de acht jaar een plan in stappen.',
         },
       ],
       situation: {

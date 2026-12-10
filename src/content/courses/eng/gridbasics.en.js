@@ -777,7 +777,6 @@ export default {
     {
       id: 'eng.gridbasics.levels',
       gist: 'At equal power, ten times the voltage means a tenth of the current and a hundredth of the losses, so power travels at high voltage.',
-      film: 'eng.gridbasics.path',
       figure: 'eng.gridbasics.levels',
       title: 'Voltage levels and who runs them',
       pre: [
@@ -788,26 +787,58 @@ export default {
           why: 'TenneT runs all grids of 110 kV and higher; regional operators run the lower voltages.',
         },
       ],
-      teach: [
-        'Why high voltage? Power = voltage × current, and the heat lost in a cable grows with the current squared. Raise the voltage 10 times and the current for the same power drops 10 times, so the losses drop 100 times.\n\nThat is why power travels long distances at very high voltage and is stepped down by transformers close to the user.',
-        'The Dutch levels from the top: extra-high voltage (EHV) of 380 and 220 kV, and high voltage (HV) of 150 and 110 kV. Both are run by TenneT, the national transmission system operator (TSO), owned by the Dutch state.\n\nBelow that, regional grid operators take over. Some regions also have an intermediate level of around 50 or 25 kV between high and medium voltage.',
-        'Medium voltage (MV) is mostly 10 to 20 kV. It runs from the substations through towns and villages to the small distribution substations in the streets, and directly to large customers such as factories and greenhouses.\n\nLow voltage (LV) is 400/230 V: the cables in your street and the connection to your house. Almost every home and small business is connected at low voltage.',
-        'The regional grid operators, called DSOs (distribution system operators), are Enexis, Liander and Stedin, plus smaller ones such as Westland Infra, Coteq and Rendo.\n\nEach has a monopoly in its area: Enexis in large parts of the north, east and south; Liander mainly in Gelderland, North Holland, Flevoland and Friesland; Stedin mainly in South Holland, Utrecht and Zeeland. They own and run the MV and LV grid.',
-        'In meetings, the boundary matters. TenneT and the DSO meet inside the substation: TenneT runs the HV side, the DSO the MV side and the outgoing cables, and who owns the transformer in between differs per station.\n\nWhen a project stalls, the useful question is: is the limit on TenneT’s HV side or on our MV side, and who has to act?',
+      parts: [
+        {
+          id: 'why',
+          title: 'Why high voltage?',
+          teach: [
+            'Why high voltage? Power = voltage × current, so for the same power a higher voltage means a smaller current. The heat lost in a cable grows with the current squared. Raise the voltage 10 times and the current for the same power drops 10 times, so the losses drop 100 times.\n\nThat is why power travels long distances at very high voltage and is stepped down by transformers close to the user.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A wind farm sends 100 MW into the grid. At 10 kV that would mean a current of about 5,800 A, far too much for any normal cable. At 150 kV it is about 385 A: 15 times less current, and about 225 times lower losses in the same cable.\n\nThat is why the wind farm connects to a TenneT 150 kV station, while a single wind turbine or a small solar park connects to the MV grid of the regional operator.',
+          },
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'levels',
+          title: 'The Dutch voltage levels',
+          teach: [
+            'The Dutch levels from the top: extra-high voltage (EHV) of 380 and 220 kV, and high voltage (HV) of 150 and 110 kV. Both are run by TenneT, the national transmission system operator (TSO), owned by the Dutch state.\n\nBelow that, regional grid operators take over. Some regions also have an intermediate level of around 50 or 25 kV between high and medium voltage.',
+            'Medium voltage (MV) is mostly 10 to 20 kV. It runs from the substations through towns and villages to the small distribution substations in the streets, and directly to large customers such as factories and greenhouses.\n\nLow voltage (LV) is 400/230 V: the cables in your street and the connection to your house. Almost every home and small business is connected at low voltage.',
+          ],
+          ask: ['r4', 'r1', 'c0'],
+        },
+        {
+          id: 'dso',
+          title: 'Who runs the regional grids',
+          teach: [
+            'The regional grid operators, called DSOs (distribution system operators), are Enexis, Liander and Stedin, plus smaller ones such as Westland Infra, Coteq and Rendo.\n\nEach has a monopoly in its area: Enexis in large parts of the north, east and south; Liander mainly in Gelderland, North Holland, Flevoland and Friesland; Stedin mainly in South Holland, Utrecht and Zeeland. They own and run the MV and LV grid.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'border',
+          title: 'Whose side of the station?',
+          teach: [
+            'In meetings, the boundary matters. TenneT and the DSO meet inside the substation: TenneT runs the HV side, the DSO the MV side and the outgoing cables, and who owns the transformer in between differs per station.\n\nWhen a project stalls, the useful question is: is the limit on TenneT’s HV side or on our MV side, and who has to act?',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A wind farm sends 100 MW into the grid. At 10 kV that would need a current of roughly 100,000,000 / (1.73 × 10,000) ≈ 5,800 A, far too much for any normal cable. At 150 kV it is about 385 A, 15 times less current, and about 225 times lower losses for the same cable.\n\nThat is why the wind farm connects to a TenneT 150 kV station, while a single wind turbine or a small solar park connects to the MV grid of the regional operator.',
-      },
       said: 'What engineers say: “That’s TenneT’s side of the station. We start at the 10 kV rail.”',
       recall: [
         {
-          q: 'An operator converts an MV grid from 10 kV to 20 kV and carries the same power over the same cables. By what factor do the cable losses change? Give the factor as a decimal number.',
-          number: 0.25,
-          tolerance: 0.02,
-          unit: '',
+          q: 'An operator converts an MV grid from 10 kV to 20 kV and carries the same power over the same cables. What happens to the cable losses?',
+          options: [
+            'They halve, because the current halves',
+            'They stay the same, because the power stays the same',
+            'They fall to about a quarter: the current halves and losses follow the current squared',
+            'They double, because the voltage doubles',
+          ],
+          answer: 'They fall to about a quarter: the current halves and losses follow the current squared',
           hint: 'Double the voltage halves the current, and losses go with the square of the current.',
-          why: 'Double the voltage halves the current; losses scale with current squared: 0.5² = 0.25.',
+          why: 'Double the voltage halves the current, and the heat lost in a cable grows with the current squared, so the losses fall to about a quarter, not a half.',
         },
         {
           q: 'Which voltage is typical for the MV grid in the Netherlands?',
@@ -826,6 +857,60 @@ export default {
           options: ['It is safer for people living under the lines', 'Lower current means much lower losses', 'Cables for high voltage are cheaper', 'Homes need high voltage for their appliances'],
           answer: 'Lower current means much lower losses',
           why: 'Losses scale with current squared; higher voltage means less current for the same power.',
+        },
+        {
+          q: 'Put the Dutch voltage levels in order, from the highest to the lowest.',
+          kind: 'order',
+          items: [
+            '380 and 220 kV: extra-high voltage',
+            '150 and 110 kV: high voltage',
+            '10 to 20 kV: medium voltage',
+            '400/230 V: low voltage',
+          ],
+          why: 'The grid steps down from the extra-high voltage backbone, through high and medium voltage, to the low-voltage cables in the street.',
+        },
+        {
+          q: 'Match each operator to what it runs.',
+          kind: 'match',
+          pairs: [
+            ['TenneT', 'The grid of 110 kV and higher'],
+            ['Enexis', 'Large parts of the north, east and south'],
+            ['Liander', 'Gelderland, North Holland, Flevoland and Friesland'],
+            ['Stedin', 'South Holland, Utrecht and Zeeland'],
+          ],
+          why: 'TenneT runs the national grid of 110 kV and higher; the three large regional operators each have their own area for the MV and LV grid.',
+        },
+        {
+          q: 'A greenhouse area wants 20 MW more. The regional operator says: “The 150/20 kV transformer at the substation is full.” What is the best first question?',
+          kind: 'best',
+          options: [
+            'Who is the owner, and does the limit sit on TenneT’s side or on ours?',
+            'Can the greenhouses simply lay thicker cables in their own street?',
+            'Can TenneT build a new 380 kV station next to the greenhouses?',
+            'Can the supplier buy more kWh for the area?',
+          ],
+          answer: 'Who is the owner, and does the limit sit on TenneT’s side or on ours?',
+          close: 'Can TenneT build a new 380 kV station next to the greenhouses?',
+          why: 'First find out on whose side the limit sits and who has to act. A new 380 kV station may be needed in the end, but it is a long way from the first question. Thicker cables do not help when the transformer is full, and kWh from a supplier are not the issue.',
+        },
+      ],
+      practice: [
+        {
+          q: 'In the Netherlands, which statements about the medium-voltage grid are true? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'It runs from the substations through towns and villages to the street stations',
+            'Large customers such as factories and greenhouses can connect to it directly',
+            'The regional grid operators run it',
+            'Homes connect to it directly',
+            'TenneT runs it',
+          ],
+          answers: [
+            'It runs from the substations through towns and villages to the street stations',
+            'Large customers such as factories and greenhouses can connect to it directly',
+            'The regional grid operators run it',
+          ],
+          why: 'MV carries power from the substations to the street stations and to large customers, and the regional operators run it. Homes sit on the low-voltage cables, and TenneT runs 110 kV and higher.',
         },
       ],
       situation: {
@@ -860,17 +945,54 @@ export default {
           why: 'A ring is built as a loop but run open, so after a fault the open point can be closed to restore supply.',
         },
       ],
-      teach: [
-        'Power arrives from TenneT at a substation: a fenced site where large transformers step the voltage down from 150 or 110 kV to 10 or 20 kV. From its MV busbar, a thick copper bar that all cables connect to, MV cables leave in many directions.\n\nThe substation is where the national and regional grids meet, and where the capacity for a whole town or region is often decided.',
-        'MV cables are laid in rings: a cable leaves the substation, passes a series of distribution substations and returns. The ring is run open at one point, the normally open point, so each half is fed from one side only; a closed ring would need more complex protection to locate faults.\n\nAfter a cable fault, operators isolate the damaged section and close the open point, so most customers are back on supply while the cable is repaired.',
-        'The distribution substation is the small brick building or green cabinet in your street. Inside: MV switchgear (the switches) for the ring, a transformer from 10 kV to 400 V, typically 400 or 630 kVA (older ones 250, some new ones 1,000), and an LV rack with fuses for each outgoing street cable.\n\nIn office buildings and at large customers, the MV equipment often sits in a separate MV room.',
-        'From the distribution substation, LV cables run along the streets, each feeding dozens of homes. A connection cable runs to each house and ends at the main fuse, the fuse that protects the whole connection, and the meter in the meter cupboard.\n\nUp to and including the meter, it belongs to the grid operator; everything after it belongs to the owner.',
-        'What you see in the field: in many places the open point is still switched by hand, so a technician first drives to the station. Newer stations get remote control and fault indicators, small devices that show which section the fault current passed. That is why restoring supply takes 30 minutes in one area and 2 hours in another.\n\nA sharp question: where is the open point, and can we switch it remotely?',
+      parts: [
+        {
+          id: 'substation',
+          title: 'The substation steps it down',
+          teach: [
+            'Power arrives from TenneT at a substation: a fenced site where large transformers step the voltage down from 150 or 110 kV to 10 or 20 kV. From its MV busbar, a thick copper bar that all cables connect to, MV cables leave in many directions.\n\nThe substation is where the national and regional grids meet, and where the capacity for a whole town or region is often decided.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ring',
+          title: 'Rings with an open point',
+          teach: [
+            'MV cables are laid in rings: a cable leaves the substation, passes a series of distribution substations and returns. The ring is run open at one point, the normally open point, so each half is fed from one side only; a closed ring would need more complex protection to locate faults.\n\nAfter a cable fault, operators isolate the damaged section and close the open point, so most customers are back on supply while the cable is repaired.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'street',
+          title: 'The distribution substation',
+          teach: [
+            'The distribution substation is the small brick building or green cabinet in your street. Inside: MV switchgear (the switches) for the ring, a transformer from 10 kV to 400 V, typically 400 or 630 kVA (older ones 250, some new ones 1,000), and an LV rack with fuses for each outgoing street cable.\n\nIn office buildings and at large customers, the MV equipment often sits in a separate MV room.',
+            'Planners count about 2 kVA of peak load per home, so a 400 kVA transformer feeds roughly 200 homes before any margin for growth.\n\nHeat pumps and electric cars raise that peak, which is why street stations are a common bottleneck.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'connection',
+          title: 'Up to the meter',
+          teach: [
+            'From the distribution substation, LV cables run along the streets, each feeding dozens of homes. A connection cable runs to each house and ends at the main fuse, the fuse that protects the whole connection, and the meter in the meter cupboard.\n\nUp to and including the meter, it belongs to the grid operator; everything after it belongs to the owner.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'field',
+          title: 'Switching by hand or remotely',
+          teach: [
+            'What you see in the field: in many places the open point is still switched by hand, so a technician first drives to the station. Newer stations get remote control and fault indicators, small devices that show which section the fault current passed. That is why restoring supply takes 30 minutes in one area and 2 hours in another.\n\nA sharp question: where is the open point, and can we switch it remotely?',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A house in Tilburg: TenneT delivers at 150 kV to the substation, where two 150/10 kV transformers feed a 10 kV busbar. A 10 kV cable leaves in a ring past 12 distribution substations.\n\nStation number 7 has a 400 kVA transformer and six LV cables; one of them runs down the street, feeding 35 homes. The house’s connection cable ends at a 3 × 25 A main fuse.\n\nIf the ring cable between stations 6 and 7 fails, operators open switches at both ends of that section and close the normally open point, and station 7 is back on from the other side.',
+          },
+          film: true,
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A house in Tilburg: TenneT delivers at 150 kV to the substation, where two 150/10 kV transformers feed a 10 kV busbar. A 10 kV cable leaves in a ring past 12 distribution substations.\n\nStation number 7 has a 400 kVA transformer and six LV cables; one of them runs down the street, feeding 35 homes. The house’s connection cable ends at a 3 × 25 A main fuse.\n\nIf the ring cable between stations 6 and 7 fails, operators open switches at both ends of that section and close the normally open point, and station 7 is back on from the other side.',
-      },
       said: 'What engineers say: “We back-fed station 7 from the other half of the ring. The faulty section is switched out.”',
       recall: [
         {
@@ -898,6 +1020,34 @@ export default {
           options: ['The street cable', 'The distribution substation', 'The first socket in the house', 'Up to and including the meter'],
           answer: 'Up to and including the meter',
           why: 'The connection and meter belong to the grid operator; the installation after it to the owner.',
+        },
+        {
+          q: 'Put what happens after a fault on an MV ring cable in order, first to last.',
+          kind: 'order',
+          items: [
+            'A fault takes out one section of the ring',
+            'Operators switch the damaged section free',
+            'Operators close the normally open point',
+            'Customers are back on supply while the cable is repaired',
+          ],
+          why: 'The damaged section is isolated first, and then the open point is closed so the other side of the ring feeds the rest. The repair can take its time.',
+        },
+        {
+          q: 'After a fault on an MV cable, which of these shorten the time customers are without power? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'A ring with a normally open point that can be switched',
+            'Remote control of that switch, so nobody has to drive to the station first',
+            'Fault indicators that show which section the fault current passed',
+            'A thicker LV cable in the streets',
+            'A larger transformer in the distribution substations',
+          ],
+          answers: [
+            'A ring with a normally open point that can be switched',
+            'Remote control of that switch, so nobody has to drive to the station first',
+            'Fault indicators that show which section the fault current passed',
+          ],
+          why: 'Restoring supply is about finding the faulty section and switching around it quickly. The size of the LV cable or the transformer does not change that.',
         },
       ],
       situation: {
@@ -931,19 +1081,54 @@ export default {
           why: 'Suddenly there is less generation than consumption; the spinning generators slow down and the frequency falls, across the whole connected grid at once.',
         },
       ],
-      teach: [
-        'You cannot store electricity in the grid itself: every second, generation must equal consumption. The sign of that is the frequency, 50 Hz across continental Europe, one large connected grid from Portugal to Poland.\n\nIf there is too little generation, the spinning generators slow down a little and the frequency falls; with too much it rises. On a normal day it moves by hundredths of a hertz.',
-        'In the Netherlands TenneT is also the system operator: besides the high-voltage grid it guards the balance. It does not do this with its own power plants; it buys reserve power from generators, batteries and large consumers.\n\nThe fastest layer is FCR (frequency containment reserve): reserve power that reacts automatically within seconds to the frequency, shared across Europe. Then aFRR, which TenneT steers automatically within minutes, and mFRR, called on for longer deviations, take over and bring the frequency back to 50 Hz.',
-        'Every connection falls under a balance responsible party (BRP): a company, often the energy supplier, that states the day before how much it will generate and consume. If it deviates in reality, that is imbalance, and it pays the imbalance price.\n\nThat way the market feels the cost of balancing. Note: balance is a national question, congestion a local one. A grid can be in balance and still be full in one place.',
-        'In large disturbances: European rules assume a reference incident of 3,000 MW, such as the loss of two large units, and FCR is sized on that. If the frequency still falls far, around 49 Hz, parts of the consumption are switched off automatically (load shedding) to save the rest.\n\nSpinning generators give inertia: their heavy mass slows fast frequency drops. Solar and wind via inverters do not give it by themselves, and grid operators argue about that.',
-        'For a regional grid operator, balance plays out in two ways. Grid losses: every grid loses a few percent of what it carries as heat in cables and transformers, and the operator buys that electricity itself. And flex: a battery that helps TenneT with the balance can cause local congestion if it charges at the wrong moment.\n\nA sharp question: “Who is this battery steering for: the market, TenneT or our local grid?”',
+      parts: [
+        {
+          id: 'frequency',
+          title: 'Frequency shows the balance',
+          teach: [
+            'You cannot store electricity in the grid itself: every second, generation must equal consumption. The sign of that is the frequency, 50 Hz across continental Europe, one large connected grid from Portugal to Poland.\n\nIf there is too little generation, the spinning generators slow down a little and the frequency falls; with too much it rises. On a normal day it moves by hundredths of a hertz.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'reserves',
+          title: 'Who keeps it in balance',
+          teach: [
+            'In the Netherlands TenneT is also the system operator: besides the high-voltage grid it guards the balance. It does not do this with its own power plants; it buys reserve power from generators, batteries and large consumers.\n\nThe fastest layer is FCR (frequency containment reserve): reserve power that reacts automatically within seconds to the frequency, shared across Europe. Then aFRR, which TenneT steers automatically within minutes, and mFRR, called on for longer deviations, take over and bring the frequency back to 50 Hz.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'brp',
+          title: 'Balance responsible parties',
+          teach: [
+            'Every connection falls under a balance responsible party (BRP): a company, often the energy supplier, that states the day before how much it will generate and consume. If it deviates in reality, that is imbalance, and it pays the imbalance price.\n\nThat way the market feels the cost of balancing. Note: balance is a national question, congestion a local one. A grid can be in balance and still be full in one place.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'disturb',
+          title: 'Big disturbances and inertia',
+          teach: [
+            'In large disturbances: European rules assume a reference incident of 3,000 MW, such as the loss of two large units, and FCR is sized on that. If the frequency still falls far, around 49 Hz, parts of the consumption are switched off automatically (load shedding) to save the rest.\n\nSpinning generators give inertia: their heavy mass slows fast frequency drops. Solar and wind via inverters do not give it by themselves, and grid operators argue about that.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'local',
+          title: 'Balance and the regional grid',
+          teach: [
+            'For a regional grid operator, balance plays out in two ways. Grid losses: every grid loses a few percent of what it carries as heat in cables and transformers, and the operator buys that electricity itself. And flex: a battery that helps TenneT with the balance can cause local congestion if it charges at the wrong moment.\n\nA sharp question: “Who is this battery steering for: the market, TenneT or our local grid?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'On a sunny Sunday in May, Dutch solar panels generate more than the country consumes and can export. TenneT sees more power in its area than the schedules said, and the imbalance price turns negative. At the same time a regional grid operator sees a 10 MW battery in an area full of solar parks start charging at full power.',
+            ask: 'Is that battery good or bad news for the local grid, and what do you ask?',
+            reveal: 'There is too much generation in the Dutch area: TenneT calls on reserves to turn down, and a negative price pays parties to consume more or generate less. The battery helps the national balance. The frequency barely moves: a national surplus spreads over the whole European grid, so TenneT watches its own area’s balance.\n\nLocally it depends on the direction of the congestion. In an area full of solar parks the bottleneck is feed-in around midday; a battery charging then takes power off the busy cable: good news. If the same battery charged at full power at 18:00 in an area with an evening consumption peak, it would be bad news. So ask which agreements exist on when it charges.',
+          },
+          ask: ['r2', 'r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'On a sunny Sunday in May, Dutch solar panels generate more than the country consumes and can export. TenneT sees more power in its area than the schedules said, and the imbalance price turns negative. At the same time a regional grid operator sees a 10 MW battery in an area full of solar parks start charging at full power.',
-        ask: 'What is happening here, and is that battery good or bad news for the local grid?',
-        reveal: 'There is too much generation in the Dutch area: TenneT calls on reserves to turn down, and a negative price pays parties to consume more or generate less. The battery helps the national balance. The frequency barely moves: a national surplus spreads over the whole European grid, so TenneT watches its own area’s balance.\n\nLocally it depends on the direction of the congestion. In an area full of solar parks the bottleneck is feed-in around midday; a battery charging then takes power off the busy cable: good news. If the same battery charged at full power at 18:00 in an area with an evening consumption peak, it would be bad news. So ask which agreements exist on when it charges.',
-      },
       said: 'What engineers say: “Nationally everything’s in balance, but that does nothing for this transformer.”',
       recall: [
         {
@@ -971,6 +1156,56 @@ export default {
           options: ['Balance is national, congestion is local', 'Balance applies only to gas and congestion only to electricity', 'In balance, no current flows through the cables any more', 'Congestion only exists when the frequency is too low'],
           answer: 'Balance is national, congestion is local',
           why: 'Generation and consumption can be equal nationally while one cable or transformer cannot carry the flow between them.',
+        },
+        {
+          q: 'Put the reserves in the order in which they react, from the fastest to the slowest.',
+          kind: 'order',
+          items: [
+            'FCR: automatic, within seconds',
+            'aFRR: steered automatically, within minutes',
+            'mFRR: called on for longer deviations',
+          ],
+          why: 'FCR catches the deviation within seconds, aFRR takes over within minutes and mFRR is called on for longer deviations, until the frequency is back at 50 Hz.',
+        },
+        {
+          q: 'Why do grid operators argue about solar and wind that feed in through inverters?',
+          options: [
+            'Inverters make the frequency rise above 50 Hz',
+            'They give no inertia by themselves, so the frequency can change faster after a disturbance',
+            'They cannot supply any reserve power',
+            'They switch off as soon as the frequency leaves 50 Hz',
+          ],
+          answer: 'They give no inertia by themselves, so the frequency can change faster after a disturbance',
+          why: 'Spinning generators slow a fast frequency drop with their heavy mass. Solar and wind via inverters do not do that by themselves.',
+        },
+        {
+          q: 'On a sunny Sunday Dutch solar generates more than the country uses, and the imbalance price turns negative. Which statements are right? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'TenneT calls on reserves to turn generation down',
+            'A negative price pays parties to consume more or generate less',
+            'In an area full of solar parks, a battery that charges at midday takes load off the busy cable',
+            'The frequency across Europe drops sharply',
+            'A battery charging at full power at 18:00 in an area with an evening peak helps the local grid',
+          ],
+          answers: [
+            'TenneT calls on reserves to turn generation down',
+            'A negative price pays parties to consume more or generate less',
+            'In an area full of solar parks, a battery that charges at midday takes load off the busy cable',
+          ],
+          why: 'A national surplus is met with reserves and a negative price. The frequency barely moves, because the surplus spreads over the whole European grid. Locally the moment decides: charging at midday relieves a solar area, charging at 18:00 into an evening peak makes it worse.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Reference incident', 'The loss of about 3,000 MW, such as two large units, that FCR is sized on'],
+            ['Load shedding', 'Parts of the consumption switched off automatically when the frequency falls far'],
+            ['Inertia', 'The heavy mass of spinning generators, which slows fast frequency drops'],
+          ],
+          why: 'The reference incident sizes the fast reserve, load shedding is the last defence around 49 Hz, and inertia slows the first seconds of a frequency drop.',
         },
       ],
       situation: {
@@ -1005,19 +1240,55 @@ export default {
           why: 'With AC a long cable has to be charged over and over; over a long distance that charging current fills the cable. DC does not have this problem.',
         },
       ],
-      teach: [
-        'The 380 kV grid is the backbone: a ring of lines past the big generation sites, such as the Maasvlakte, the Eemshaven and Borssele, and the big cities, with parts at 220 kV. From 380/150 kV stations the 150 kV grid is fed, and from that the regional grids.\n\nAt this level TenneT designs to N-1 (see Grid planning and the transition). An extension of the high-voltage grid easily takes six to ten years, mostly because of planning, permits and objection procedures.',
-        'Offshore wind comes in through TenneT’s offshore grid. The first farms, such as Borssele and Hollandse Kust, have 700 MW platforms that come ashore with 220 kV alternating current.\n\nFurther out, such as at IJmuiden Ver, TenneT is building to a 2 GW standard with 525 kV direct current: HVDC (high-voltage direct current). A converter station at sea turns AC into DC, and a second one on land, for example on the Maasvlakte, turns it back into 380 kV AC.',
-        'Why direct current? A cable acts as a capacitor: with AC it charges and discharges 50 times a second. That charging current flows through the cable without useful transport, and it grows with length. Beyond roughly 80 to 100 km of subsea cable too little room is left.\n\nDC does not have this problem, but needs expensive converter stations. Rule of thumb: AC close by, DC far away. The same holds for long links with other countries.',
-        'Interconnectors link the Netherlands with its neighbours: AC lines to Germany and Belgium, and DC cables such as NorNed to Norway (700 MW), BritNed to Great Britain (1,000 MW) and COBRAcable to Denmark (700 MW).\n\nThey make trade possible, help during faults and make the European grid stronger. But they also need room on the 380 kV grid: power flowing through to other countries takes capacity that is then not available for Dutch customers.',
-        'Why this hits the regions: big new demand, such as electric boilers in industry or data centres, and big generation from the sea land on a handful of 380 kV stations. If there is no room there, no MV cable helps. That is how scarcity at TenneT can set a regional operator’s waiting list across whole regions.\n\nExperts argue whether new industry should move to the power at the coast, or the power to the industry. A sharp question: “Is this limit ours, or TenneT’s at 150 or 380 kV?”',
+      parts: [
+        {
+          id: 'ring',
+          title: 'The 380 kV ring',
+          teach: [
+            'The 380 kV grid is the backbone: a ring of lines past the big generation sites, such as the Maasvlakte, the Eemshaven and Borssele, and the big cities, with parts at 220 kV. From 380/150 kV stations the 150 kV grid is fed, and from that the regional grids.\n\nAt this level TenneT designs to N-1 (see Grid planning and the transition). An extension of the high-voltage grid easily takes six to ten years, mostly because of planning, permits and objection procedures.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'offshore',
+          title: 'Wind from the sea comes ashore',
+          teach: [
+            'Offshore wind comes in through TenneT’s offshore grid. The first farms, such as Borssele and Hollandse Kust, have 700 MW platforms that come ashore with 220 kV alternating current.',
+            'Further out, such as at IJmuiden Ver, TenneT is building to a 2 GW standard with 525 kV direct current: HVDC (high-voltage direct current). A converter station at sea turns AC into DC, and one on land, for example on the Maasvlakte, turns it back into 380 kV AC. The higher voltage keeps the current in the cable manageable, even at 2 GW.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'dc',
+          title: 'Why direct current far out',
+          teach: [
+            'Why direct current? A cable acts as a capacitor: with AC it charges and discharges 50 times a second. That charging current flows through the cable without useful transport, and it grows with length. Beyond roughly 80 to 100 km of subsea cable too little room is left.\n\nDC does not have this problem, but needs expensive converter stations. Rule of thumb: AC close by, DC far away. The same holds for long links with other countries.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'abroad',
+          title: 'Links to other countries',
+          teach: [
+            'Interconnectors link the Netherlands with its neighbours: AC lines to Germany and Belgium, and DC cables such as NorNed to Norway (700 MW), BritNed to Great Britain (1,000 MW) and COBRAcable to Denmark (700 MW).\n\nThey make trade possible, help during faults and make the European grid stronger. But they also need room on the 380 kV grid: power flowing through to other countries takes capacity that is then not available for Dutch customers.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'higher',
+          title: 'When the limit sits higher up',
+          teach: [
+            'Why this hits the regions: big new demand, such as electric boilers in industry or data centres, and big generation from the sea land on a handful of 380 kV stations. If there is no room there, no MV cable helps. That is how scarcity at TenneT can set a regional operator’s waiting list across whole regions.\n\nExperts argue whether new industry should move to the power at the coast, or the power to the industry. A sharp question: “Is this limit ours, or TenneT’s at 150 or 380 kV?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A chemical company in Zeeland wants to replace its gas-fired steam boilers with electric boilers totalling 200 MW. That is far more than Stedin’s regional grid can carry: it would take about 770 A at 150 kV or about 300 A at 380 kV. According to TenneT, the nearest 380 kV station has room only in eight years.',
+            ask: 'Does this belong with the regional operator, and what do you ask before anyone makes a plan?',
+            reveal: 'It clearly belongs with TenneT: 200 MW goes through the high-voltage grid, not through MV cables.\n\nQuestions: can the company connect in phases, for example part now with a contract that may be curtailed in busy hours? Can it choose a hybrid set-up, boilers when there is a lot of wind and gas as back-up? And who leads the talks with TenneT, the company or Stedin? Then the eight years are not an end point but the start of a stepwise plan.',
+          },
+          ask: ['r3', 'r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A chemical company in Zeeland wants to replace its gas-fired steam boilers with electric boilers totalling 200 MW. Stedin’s regional grid cannot carry that; it has to be at 150 or 380 kV. According to TenneT, the nearest 380 kV station has room only in eight years.',
-        ask: 'Roughly how much current does that take at 150 and at 380 kV, and what do you ask before anyone makes a plan?',
-        reveal: 'Current = power ÷ (√3 × voltage): at 150 kV, 200 MW is roughly 200,000,000 / (1.73 × 150,000) ≈ 770 A, at 380 kV about 300 A. That clearly belongs with TenneT.\n\nQuestions: can the company connect in phases, for example part now with a contract that may be curtailed in busy hours? Can it choose a hybrid set-up, boilers when there is a lot of wind and gas as back-up? And who leads the talks with TenneT, the company or Stedin? Then the eight years are not an end point but the start of a stepwise plan.',
-      },
       said: 'What engineers say: “That’s not an MV question any more. Two hundred megawatts goes through the 380 kV station, and TenneT decides there.”',
       recall: [
         {
@@ -1027,12 +1298,16 @@ export default {
           why: 'For long distances and 2 GW per platform TenneT uses a standard 525 kV DC link; the older 700 MW platforms closer to the coast use 220 kV AC.',
         },
         {
-          q: 'An offshore wind farm delivers 700 MW through a 220 kV AC link. Roughly how much current flows, in amperes? Use √3 ≈ 1.73.',
-          number: 1839,
-          tolerance: 20,
-          unit: 'A',
-          hint: 'Current = power ÷ (√3 × voltage), with the power in watts and the voltage in volts.',
-          why: '700,000,000 / (1.73 × 220,000) ≈ 1,839 A, in practice shared over two cables.',
+          q: 'The older 700 MW platforms come ashore at 220 kV AC, the new 2 GW platforms at 525 kV DC. Why is a much higher voltage chosen for the bigger platform?',
+          options: [
+            'The current in the cable stays manageable, even with almost three times the power',
+            'A higher voltage makes the turbines turn faster',
+            'Seawater needs a higher voltage to keep the cable insulated',
+            'The regulator prescribes 525 kV for cables above 1 GW',
+          ],
+          answer: 'The current in the cable stays manageable, even with almost three times the power',
+          hint: 'For the same cable, more power at the same voltage means more current.',
+          why: 'For the same power a higher voltage means less current. Three times the power at the old voltage would need far too much current in one cable.',
         },
         {
           q: 'Why are long subsea cables run on direct current?',
@@ -1045,6 +1320,45 @@ export default {
           options: ['The companies all have main fuses that are too small', 'The limit is higher up, at TenneT', 'The frequency in that region is slightly too low', 'The capacity map there still shows old data'],
           answer: 'The limit is higher up, at TenneT',
           why: 'Each layer hangs from the one above: if the high-voltage station is full, room in the MV grid does not help.',
+        },
+        {
+          q: 'What mostly makes an extension of the high-voltage grid take six to ten years?',
+          options: [
+            'Planning, permits and objection procedures',
+            'The lines themselves, which take ten years to build',
+            'Waiting for new power plants to be finished',
+            'The slow delivery of transformers to the regional operators',
+          ],
+          answer: 'Planning, permits and objection procedures',
+          why: 'Building the lines is the shorter part. Most of the time goes into planning, permits and objection procedures.',
+        },
+        {
+          q: 'Match each link to the country or countries it connects the Netherlands with.',
+          kind: 'match',
+          pairs: [
+            ['NorNed', 'Norway'],
+            ['BritNed', 'Great Britain'],
+            ['COBRAcable', 'Denmark'],
+            ['The AC lines', 'Germany and Belgium'],
+          ],
+          why: 'The long links to Norway, Great Britain and Denmark are DC cables; the neighbours next door, Germany and Belgium, are linked by AC lines.',
+        },
+        {
+          q: 'A 200 MW electric boiler wants to connect in an area where the nearest 380 kV station is full for eight years. Which of these can still be worth exploring? Tick all that apply.',
+          kind: 'all',
+          options: [
+            'Connecting at the 380 kV station in phases, with a contract that may be curtailed in busy hours',
+            'A hybrid set-up: boilers when there is a lot of wind, gas as back-up',
+            'Agreeing who leads the talks with TenneT',
+            'A longer MV cable from the regional grid alone',
+            'Waiting eight years and doing nothing until then',
+          ],
+          answers: [
+            'Connecting at the 380 kV station in phases, with a contract that may be curtailed in busy hours',
+            'A hybrid set-up: boilers when there is a lot of wind, gas as back-up',
+            'Agreeing who leads the talks with TenneT',
+          ],
+          why: 'The limit is at TenneT, so an MV cable does not help, and doing nothing wastes the years. Phasing, a hybrid set-up and clear leadership turn the eight years into a stepwise plan.',
         },
       ],
       situation: {
