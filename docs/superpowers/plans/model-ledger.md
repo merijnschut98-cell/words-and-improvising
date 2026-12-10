@@ -331,3 +331,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review eng.flow bank | sonnet | 51 | 12 min | 254k | rework: 21 of 40 rewritten (echoed lessons); merged |
 | 2026-12-10 | Opus review power topic split | opus | 94 | 16 min | 258k | merge after fixes: derivations removed, load film starts at scene 5, questions moved to the part that teaches them, openers, offline film-part bug in lesson.js; merged |
 | 2026-12-10 | Split gridbasics topic grid | sonnet | 44 | 10 min | 253k | done: 4 lessons in 4-5 parts, module calc at cap 4; review running |
+| 2026-12-10 | Review grid topic split | sonnet | 37 | 5 min | 177k | approve with 3 fixes (path teach gave r0 answer, backbone distractor, nl wording); merged |
+| 2026-12-10 | Write eng.quality bank | sonnet | 53 | 19 min | 320k | done: 40 items, 1 calc, per-item difference list; review running |
+| 2026-12-10 | Speaking modules design | opus | 29 | 9 min | 194k | done: design, 11 MC questions for Merijn; merged |
+| 2026-12-10 | Review eng.quality bank | sonnet | 41 | 11 min | 251k | rework: 12 rewritten, 9 partial (echoed lessons); b20 now tap; merged |
+| 2026-12-10 | Split gridbasics topic rules | sonnet | 57 | 13 min | 276k | done: 4 lessons in 5 parts, no retypes, roles film dropped; review running |
