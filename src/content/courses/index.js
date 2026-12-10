@@ -4,6 +4,7 @@
 // '<moduleId>.<slug>', question id '<lessonId>#r<n>' (recall) or '#p<n>' (pre),
 // or '<lessonId>#b<n>' for a practice-test bank item (v18).
 import { BANKS } from './banklist.js';
+import { flatLesson, partIdsOf } from '../../core/micro.js';
 
 export const SUBJECTS = ['eng', 'pm'];
 export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'] };
@@ -485,8 +486,22 @@ export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modul
 export async function loadModule(subject, moduleId, lang, attempt = 0) {
   const slug = String(moduleId).split('.')[1];
   const mod = await import(`./${subject}/${slug}.${lang === 'en' ? 'en' : 'nl'}.js${attempt ? `?retry=${attempt}` : ''}`);
-  return mod.default;
+  return normaliseModule(mod.default);
 }
+
+// Micro lessons (design 1.4): a split lesson also gets the flat fields the older readers
+// expect (teach, example, pictures with `after`), derived from its parts. A module
+// without split lessons comes back as it is (the same object).
+export function normaliseModule(mod) {
+  if (!mod || !Array.isArray(mod.lessons) || !mod.lessons.some((l) => l && Array.isArray(l.parts))) return mod;
+  return { ...mod, lessons: mod.lessons.map(flatLesson) };
+}
+
+// The part ids of a split lesson from the index (meta.parts, next to `questions`), in
+// order, or null for a lesson that is not split. The course home draws "3/6" from this
+// without loading a lesson body.
+export const partsOf = (meta, lessonId) => partIdsOf(meta, lessonId);
+export const isSplit = (meta, lessonId) => partIdsOf(meta, lessonId) !== null;
 
 // v17 Task 19: the level openers of a subject, { '<moduleId>/<topicId>': { 2|3|4: { nl, en } } }.
 // One file per subject, loaded when a lesson at level 2 to 4 opens or the module screen needs it.

@@ -1,7 +1,8 @@
 // Merging progress from another device. Never an overwrite: anything done on
 // either device survives. Device settings (API key, theme, language) and ui
 // state never leave the device. Pure.
-import { cleanPlans, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
+import { cleanParts } from './micro.js';
+import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
 
 const HISTORY_CAP = 200;
 const SESSIONS_CAP = 200;
@@ -59,6 +60,12 @@ function mergeLesson(x, y) {
   const pa = isObj(a.pushback) ? a.pushback : null;
   const pb = isObj(b.pushback) ? b.pushback : null;
   if (pa || pb) out.pushback = !pa ? pb : !pb ? pa : (pb.ts > pa.ts ? pb : pa);
+  // Micro lessons (design 2.5): a union by part id. A part done on either device stays done,
+  // with its earliest ts, and ok when it was perfect anywhere. A malformed entry is dropped.
+  const ma = isObj(a.parts) ? cleanParts(a.parts) : null;
+  const mb = isObj(b.parts) ? cleanParts(b.parts) : null;
+  if (ma || mb) out.parts = perKey(ma, mb, (p, q) => ({ ts: Math.min(p.ts, q.ts), ok: !!(p.ok || q.ok) }));
+  else delete out.parts;
   return out;
 }
 
@@ -198,7 +205,7 @@ function clean(r) {
   out.titles = cleanTitles(r.titles);
   out.speakMedals = cleanSpeakMedals(r.speakMedals);
   if (isObj(r.courses)) {
-    out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => [k, isObj(c) ? { ...c, medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests) } : c]));
+    out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => [k, isObj(c) ? { ...c, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests) } : c]));
   }
   return out;
 }

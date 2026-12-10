@@ -121,7 +121,7 @@ export function lintModule(moduleContent, meta, lang) {
   for (const l of (moduleContent && moduleContent.lessons) || []) {
     const tier = tiers.get(l.id) ?? meta.level;
     const topicText = [l.title, ...(l.teach || []), l.example && l.example.text, l.said, ...(l.terms || []).flatMap((t) => [t.term, t.def])].filter(Boolean).join(' ');
-    const groups = [['pre', 'p', l.pre || []], ['recall', 'r', l.recall || []]];
+    const groups = [['pre', 'p', l.pre || []], ['recall', 'r', l.recall || []], ['recall', 'c', l.practice || []]]; // practice (#c) is linted as recall
     for (const [kind, tag, list] of groups) {
       list.forEach((qn, i) => {
         for (const f of lintQuestion(qn, { lang, tier, kind, topicText })) out.push({ module: meta.id, lesson: l.id, id: `${l.id}#${tag}${i}`, lang, level: tier, q: qn.q, ...f });

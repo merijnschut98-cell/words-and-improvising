@@ -15,7 +15,8 @@
 // can load it too (the AI test generator checks its items with the same rules).
 import { KINDS, kindOf, answerText } from '../../core/questionkinds.js';
 import { nearDuplicate, stemOf } from '../../core/testgen.js';
-import { checkQuestion, checkKindParity, checkSelectAllSpread } from './validate.js';
+import { checkQuestion, checkKindParity, checkSelectAllSpread, calcItems } from './validate.js';
+export { calcItems }; // the one definition lives in validate.js (lessons are capped the same way)
 
 // Test sizes of the design (3.2) and the share of a test that comes from the bank.
 export const TEST_SIZES = { topic: 12, level: 16, mix: 20 };
@@ -90,6 +91,7 @@ export function checkBankItem(it, meta, lessons, lang, at = `${lang} item`) {
 // (<lesson>#r<n>; pre has no stable id and is only used for the copy check).
 const lessonQuestions = (lessons) => (lessons || []).flatMap((l) => [
   ...(l.recall || []).map((q, i) => ({ ...q, id: `${l.id}#r${i}` })),
+  ...(l.practice || []).map((q, i) => ({ ...q, id: `${l.id}#c${i}` })), // practice: a bank item may not copy it (design 5.1)
   ...(l.pre || []).map((q, i) => ({ ...q, id: `${l.id}#p${i}` })),
 ]);
 const answerOf = (q) => (kindOf(q) === 'order' ? (q.items || []).join(' ') : answerText(q));
@@ -120,8 +122,6 @@ export function checkCopy(it, lessons, at) {
 // each basic one-step arithmetic. A calculation item is kind num, or a gap whose answer is a number.
 // Projects (pm.*) is exempt. tests/fixtures/bank-calc-pending.json lists the banks still over the cap; it only shrinks.
 export const MAX_CALC_ITEMS = 2;
-export const calcItems = (items) => (items || []).filter((q) => q && typeof q === 'object' && (kindOf(q) === 'num'
-  || (kindOf(q) === 'gap' && Array.isArray(q.accept) && /^\s*-?\d+(?:[.,]\d+)?\s*$/.test(String(q.accept[0] ?? '')))));
 export function calcProblems(moduleId, bank, pending = []) {
   if (!String(moduleId).startsWith('eng.')) return [];
   const n = calcItems(bank && bank.items).length;

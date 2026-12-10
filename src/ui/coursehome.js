@@ -2,11 +2,11 @@
 import { h, enableOnFail } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, realWeekEntry, progressBar } from './home.js';
-import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank } from '../content/courses/index.js';
+import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn } from './guide.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday, partsDone } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, guideGreeting, goldNote } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
@@ -28,7 +28,15 @@ export function placeLabel(t, lang, lessonId, modules = MODULES) {
 
 // The why line of a course pick: a topic lesson names its topic and level, a
 // lesson elsewhere its module.
+// A split lesson says which micro lesson comes next (resume), or how many it has (fresh).
+const partWhy = (t, pick) => (pick.part && pick.lessonId ? ` · ${pick.part.resume ? t('partOf', pick.part.index + 1, pick.part.total) : t('partsCount', pick.part.total)}` : '');
+
 export function pickWhy(t, lang, pick, meta, modules = MODULES) {
+  if (pick.part && pick.reason === 'lesson') return pickWhyBase(t, lang, { ...pick, part: undefined }, meta, modules) + partWhy(t, pick);
+  return pickWhyBase(t, lang, pick, meta, modules);
+}
+
+function pickWhyBase(t, lang, pick, meta, modules = MODULES) {
   if (pick.reason === 'test' && meta) {
     const spec = specOf(meta, pick.testId);
     return spec ? `${courseWhy(t, pick)} · ${testLabel(t, meta, spec, lang)}` : courseWhy(t, pick);
@@ -59,17 +67,21 @@ function todayCard(app, subject, pick) {
   const what = h('p', { class: 'today-what' }, ico(COURSE_ICON[pick.reason]), ' ',
     meta ? modTitle(app, meta) : t(`courseWhat_${pick.reason}`, pick.count || 0));
   // The lesson title lives in the module file: fill it in once it is loaded.
+  const why = h('p', { class: 'muted small today-why' }, pickWhy(t, app.lang, pick, meta));
   if (pick.lessonId && meta) {
     app.openModule(subject, meta.id).then((mod) => {
       const l = mod.lessons.find((x) => x.id === pick.lessonId);
       if (l && what.isConnected) what.replaceChildren(ico(COURSE_ICON[pick.reason]), ' ', l.title);
+      // the micro lesson's title lives in the module file too
+      const part = pick.part && pick.part.resume && l && l.parts && l.parts[pick.part.index];
+      if (part && why.isConnected) why.textContent = `${why.textContent} · ${part.title}`;
     }).catch(() => {});
   }
   return h('section', { class: 'card today-card course-today' },
     h('p', { class: 'today-label' }, t('courseNext')),
     what,
     // All done: Andon above already says the done sentence; with him off, the card says it.
-    pick.reason === 'done' && guideOn(app.state) ? null : h('p', { class: 'muted small today-why' }, pickWhy(t, app.lang, pick, meta)),
+    pick.reason === 'done' && guideOn(app.state) ? null : why,
     pick.reason === 'done' ? null : h('button', {
       class: 'btn btn-primary today-go',
       onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, openPick(app, subject, pick)); },
@@ -181,10 +193,12 @@ function moduleRow(app, meta) {
   const fill = () => app.openModule(meta.subject, meta.id).then((mod) => {
     list.replaceChildren(...mod.lessons.map((l) => {
       const p = lessons[l.id] || {};
+      const ids = partsOf(meta, l.id);
+      const some = ids && !p.passed ? partsDone(lessons, l.id, ids) : 0;
       return h('button', {
         class: `lesson-row${p.passed ? ' passed' : ''}`,
         onclick: () => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId: l.id }),
-      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', {}, l.title));
+      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', {}, l.title), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
     }));
   }).catch(() => list.replaceChildren(h('p', { class: 'note' }, t('loadError'))));
   return h('details', { class: 'module', ontoggle: (e) => { if (e.currentTarget.open && !list.childElementCount) fill(); } },

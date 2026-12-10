@@ -11,8 +11,11 @@ import { creditXp, isPerfect, goalJustReached } from './xp.js';
 import { awardFlair } from './flair.js';
 import { judge, answerText, valueText } from './questionkinds.js';
 import { testPick, freshTestPick } from './testrules.js';
+import { LESSON_TOTAL_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, partIdsOf, lastPartTs, anyPart, settleParts, validPart } from './micro.js';
 
-const LESSON_XP = 20;
+const LESSON_XP = LESSON_TOTAL_XP;
+// Micro lessons (design 2026-12-10): the pure helpers live in micro.js.
+export { LESSON_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, settleParts };
 const SITUATION_XP = 10;
 const DUE_XP = 10;
 const DUE_XP_MAX = 20;
@@ -121,30 +124,77 @@ export function countRound(state, today, xp) {
   return { ...s, streak: updateStreak(s.streak, today), days: { ...s.days, [today]: (s.days[today] || 0) + 1 } };
 }
 
+// The shared end of a lesson (whole, or its last micro lesson): read, passed and
+// perfect on the record, the `lesson` session, and the flair it earned.
+function finishLesson(state, { subject, lessonId, before, perfect, results, now }, today) {
+  const next = withSubject(state, subject, (c) => logSession({
+    ...c,
+    lessons: { ...c.lessons, [lessonId]: { ...before, read: before.read || now, passed: before.passed || now, ...(before.perfect || perfect ? { perfect: before.perfect || now } : {}) } },
+  }, { day: today, kind: 'lesson', lessonId, correct: results.filter(Boolean).length, total: results.length, ts: now }));
+  // v16 flair: medals and titles this lesson earned.
+  return awardFlair(next, now);
+}
+
+// Spaced recall of a lesson's own #r answers. Only these are spaced; term questions,
+// the guess, practice (#c) and earlier-level questions are practice in this quiz (v16).
+function scheduleRecall(reviews, { firstTry, sure, lessonId, subject, lang }, today) {
+  let out = reviews;
+  for (const [questionId, ok] of Object.entries(firstTry || {})) {
+    if (!questionId.startsWith(`${lessonId}#r`)) continue;
+    // A retake before the question is due can't count as a spaced recall:
+    // a miss still resets it, a hit leaves it where it is.
+    const cur = out[`${lang}|${questionId}`];
+    if (ok && cur && cur.due > today) continue;
+    out = scheduleCourseReview(out, { questionId, lessonId, subject, lang }, today, ok, (sure || {})[questionId] !== false);
+  }
+  return out;
+}
+
 export function applyLesson(state, { subject, lessonId, firstTry, sure = {}, lang }, today, now) {
   const before = ((state.courses || {})[subject] || { lessons: {} }).lessons[lessonId] || {};
   const xp = before.passed ? 0 : LESSON_XP;
   let next = countRound(state, today, xp);
-  let reviews = next.courseReviews || {};
-  for (const [questionId, ok] of Object.entries(firstTry || {})) {
-    // Only the lesson's own recall questions are spaced; term questions, the
-    // guess and earlier-level questions are practice in this quiz (v16).
-    if (!questionId.startsWith(`${lessonId}#r`)) continue;
-    // A retake before the question is due can't count as a spaced recall:
-    // a miss still resets it, a hit leaves it where it is.
-    const cur = reviews[`${lang}|${questionId}`];
-    if (ok && cur && cur.due > today) continue;
-    reviews = scheduleCourseReview(reviews, { questionId, lessonId, subject, lang }, today, ok, (sure || {})[questionId] !== false);
-  }
-  next = { ...next, courseReviews: reviews };
-  const results = Object.values(firstTry || {});
-  next = withSubject(next, subject, (c) => logSession({
-    ...c,
-    lessons: { ...c.lessons, [lessonId]: { ...before, read: before.read || now, passed: before.passed || now, ...(before.perfect || isPerfect(firstTry, sure) ? { perfect: before.perfect || now } : {}) } },
-  }, { day: today, kind: 'lesson', lessonId, correct: results.filter(Boolean).length, total: results.length, ts: now }));
-  // v16 flair: medals and titles this lesson earned, and the daily goal.
-  const won = awardFlair(next, now);
+  next = { ...next, courseReviews: scheduleRecall(next.courseReviews || {}, { firstTry, sure, lessonId, subject, lang }, today) };
+  const won = finishLesson(next, { subject, lessonId, before, perfect: isPerfect(firstTry, sure), results: Object.values(firstTry || {}), now }, today);
   return { state: won.state, xp, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today) };
+}
+
+// A micro lesson counts for the streak and gives its XP, but not as a round: `days`
+// (the rounds counter that weekly and the quests read) only goes up when the whole
+// lesson is done, as today.
+export function countPart(state, today, xp) {
+  const s = creditXp(reconcileStreak(state, today).state, xp, today);
+  return { ...s, streak: updateStreak(s.streak, today) };
+}
+
+// One micro lesson done (design 2.2). XP the first time this part is done; the
+// part's #r answers are spaced as in applyLesson; the part is recorded as
+// parts[partId] = { ts (the first completion), ok (every question right first time, no hint, at any run) };
+// and when every part is done the lesson is passed through the same end as a whole
+// lesson, with the 5 XP bonus. Running the same part again gives no XP and no session.
+export function applyPart(state, { subject, lessonId, partId, partIds, firstTry, sure = {}, lang }, today, now) {
+  const index = (partIds || []).indexOf(partId);
+  if (index < 0) return { state, xp: 0, partXp: 0, bonusXp: 0, lessonDone: false, medals: [], speakMedals: [], titles: [], goalReached: false };
+  const before = ((state.courses || {})[subject] || { lessons: {} }).lessons[lessonId] || {};
+  const old = before.parts && validPart(before.parts[partId]) ? before.parts[partId] : null;
+  const gained = !before.passed && !old ? partXp(partIds.length, index) : 0;
+  let next = countPart(state, today, gained);
+  next = { ...next, courseReviews: scheduleRecall(next.courseReviews || {}, { firstTry, sure, lessonId, subject, lang }, today) };
+  const parts = { ...(before.parts || {}), [partId]: { ts: old ? Math.min(old.ts, now) : now, ok: !!(old && old.ok) || isPerfect(firstTry, sure) } };
+  const rec = { ...before, parts };
+  next = withSubject(next, subject, (c) => ({ ...c, lessons: { ...c.lessons, [lessonId]: rec } }));
+  const complete = !before.passed && partIds.every((id) => validPart(parts[id]));
+  let bonusXp = 0;
+  let won = { state: next, medals: [], speakMedals: [], titles: [] };
+  if (complete) {
+    bonusXp = LESSON_BONUS_XP;
+    next = countRound(next, today, bonusXp);
+    won = finishLesson(next, { subject, lessonId, before: rec, perfect: partIds.every((id) => parts[id].ok), results: Object.values(firstTry || {}), now }, today);
+  }
+  return {
+    state: won.state, xp: gained + bonusXp, partXp: gained, bonusXp, lessonDone: complete,
+    medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today),
+  };
 }
 
 export function applyDue(state, { subject, results, sure = {}, lang, maintenance = false, prep = null }, today, now) {
@@ -230,7 +280,7 @@ export function openerText(openers, topicKey, level, lang) {
 export function openerDue(state, subject, topicKey, level, lessonId = null) {
   if (!openerLevel(level) || levelSeen(state, subject, topicKey, level)) return false;
   const done = lessonId && ((((state.courses || {})[subject]) || {}).lessons || {})[lessonId];
-  return !(done && (done.passed || done.read));
+  return !(done && (done.passed || done.read || anyPart(done)));
 }
 // The opener to show before a lesson, or null: only when one is due and there
 // is a text. Pure.
@@ -271,7 +321,9 @@ const passedIn = (state, subject) => (((state.courses || {})[subject]) || { less
 // When he last did anything with a lesson: opened, read, passed, or
 // practised it (a situation or the say-it round).
 const lastTouched = (p) => Math.max((p && p.opened) || 0, (p && p.read) || 0, (p && p.passed) || 0,
-  (p && p.situation && p.situation.ts) || 0, (p && p.sayIt) || 0);
+  (p && p.situation && p.situation.ts) || 0, (p && p.sayIt) || 0, lastPartTs(p));
+// Opened, or a micro lesson done: he has started this lesson.
+const started = (p) => !!(p && (p.opened || anyPart(p)));
 
 // The lesson touched last among ids (first in order on ties), or null.
 function mostRecent(lessons, ids) {
@@ -287,7 +339,7 @@ export function resumeLesson(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
   const ids = modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons);
   const id = mostRecent(lessons, ids);
-  if (!id || lessons[id].passed || !lessons[id].opened) return null;
+  if (!id || lessons[id].passed || !started(lessons[id])) return null;
   return { moduleId: moduleOf(id), lessonId: id };
 }
 
@@ -342,7 +394,7 @@ export function nextLesson(state, meta) {
   const lessons = passedIn(state, meta.subject);
   const done = (id) => !!(lessons[id] && lessons[id].passed);
   const recent = mostRecent(lessons, meta.lessons);
-  if (recent && !done(recent) && lessons[recent].opened) return recent;
+  if (recent && !done(recent) && started(lessons[recent])) return recent;
   return moduleBreadth(meta).find((id) => !done(id)) || null;
 }
 
@@ -385,6 +437,18 @@ export function levelsDone(state, meta) {
 function placed(pick, modules) {
   const p = placeOf(pick.lessonId, modules);
   return p ? { ...pick, topicId: p.topicId, level: p.level } : pick;
+}
+
+// A lesson pick of a split lesson says which micro lesson comes next (from the index
+// alone): { index (0-based), total, partId, resume }. resume: he did a part already.
+// An unsplit lesson's pick is returned as it is.
+function withPart(state, pick, modules) {
+  const meta = modules.find((m) => m.id === pick.moduleId);
+  const ids = partIdsOf(meta, pick.lessonId);
+  if (!ids) return pick;
+  const lessons = passedIn(state, meta.subject);
+  const index = nextPart(lessons, pick.lessonId, ids);
+  return { ...pick, part: { index, total: ids.length, partId: ids[index], resume: partsDone(lessons, pick.lessonId, ids) > 0 && !(lessons[pick.lessonId] || {}).passed } };
 }
 
 // The module of the subject's next lesson, breadth-first by level (see
@@ -443,7 +507,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES) 
   const reviews = state.courseReviews || {};
   // Where he left off: a lesson he opened and did not finish comes back first (v16).
   const back = resumeLesson(state, subject, modules);
-  if (back) return placed({ reason: 'lesson', why: 'resume', ...back }, modules);
+  if (back) return withPart(state, placed({ reason: 'lesson', why: 'resume', ...back }, modules), modules);
   // A plan follow-up is quick and time-sensitive: first.
   const plan = openPlans(state, subject, today)[0];
   if (plan) return { reason: 'apply', planId: plan.id, lessonId: plan.lessonId, moduleId: moduleOf(plan.lessonId) };
@@ -462,7 +526,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES) 
     const last = mostRecent(passedIn(state, subject), ids);
     const workedIn = last ? moduleOf(last) : null;
     const fresh = workedIn && workedIn !== rec.moduleId ? freshTestPick(state, subject, today, modules, workedIn) : null;
-    return fresh || placed({ reason: 'lesson', ...rec }, modules);
+    return fresh || withPart(state, placed({ reason: 'lesson', ...rec }, modules), modules);
   }
   // v18 T2: every lesson is done; the next step keeps him training with a practice test (one a day).
   const test = testPick(state, subject, today, modules);
@@ -590,6 +654,37 @@ export function lessonQuiz(lesson, { level = null, ask = (d) => d, pool = [], ea
     const miss = pre.findIndex((q, i) => g(i) != null && !judge(q, g(i)));
     const i = miss >= 0 ? miss : 0;
     out.push({ ...pre[i], id: `${lesson.id}#p${i}`, guess: g(i) });
+  }
+  return out;
+}
+
+// The questions of one micro lesson (design 4.3): the part's `ask` refs in the order
+// written, '<lessonId>#r<n>' (recall, spaced) or '<lessonId>#c<n>' (practice, never
+// spaced). The last part also asks the guess back (#p, as lessonQuiz does) and one
+// recall question from the nearest earlier level of the topic, which keeps today's
+// interleaving. No generated term questions: a match question covers the terms.
+export function partQuiz(lesson, i, { earlier = [], guesses = [] } = {}) {
+  const parts = lesson.parts || [];
+  const part = parts[i];
+  if (!part) return [];
+  const pick = (ref) => {
+    const list = ref[0] === 'c' ? lesson.practice : lesson.recall;
+    const q = (list || [])[Number(ref.slice(1))];
+    return q ? { ...q, id: `${lesson.id}#${ref}` } : null;
+  };
+  const out = (part.ask || []).map(pick).filter(Boolean);
+  if (i !== parts.length - 1) return out;
+  for (const l of [...(earlier || [])].reverse()) {
+    const q = recallQuestions(l)[0];
+    if (q) { out.push(q); break; }
+  }
+  // The guess comes back only when he made one in this run (a lesson resumed at its last part has none).
+  const pre = lesson.pre || [];
+  if (pre.length && (guesses || []).some((x) => x != null)) {
+    const g = (k) => (guesses[k] == null ? null : guesses[k]);
+    const miss = pre.findIndex((q, k) => g(k) != null && !judge(q, g(k)));
+    const k = miss >= 0 ? miss : 0;
+    out.push({ ...pre[k], id: `${lesson.id}#p${k}`, guess: g(k) });
   }
   return out;
 }

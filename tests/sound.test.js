@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CUES, soundOn, play } from '../src/core/sound.js';
 
-test('six short cues, each a list of [frequency, seconds] notes under a second', () => {
-  assert.deepEqual(Object.keys(CUES).sort(), ['best', 'lesson', 'medal', 'quest', 'switch', 'twist']);
+test('seven short cues, each a list of [frequency, seconds] notes under a second', () => {
+  assert.deepEqual(Object.keys(CUES).sort(), ['best', 'lesson', 'medal', 'part', 'quest', 'switch', 'twist']);
   for (const notes of Object.values(CUES)) {
     assert.ok(notes.length >= 1);
     assert.ok(notes.reduce((s, [, d]) => s + d, 0) < 1);

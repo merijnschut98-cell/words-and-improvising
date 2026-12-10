@@ -22,6 +22,11 @@ const STRINGS = {
     tier_intro: 'Intro', tier_deeper: 'Deeper', tier_specialist: 'Specialist',
     trackModules: (n) => `${n} ${n === 1 ? 'module' : 'modules'}`, trackDone: (done, total) => `${done}/${total} done`,
     stepsLabel: 'Lesson steps', step_guess: 'Guess', step_read: 'Read', step_film: 'Film', step_example: 'Example', step_check: 'Check',
+    // Micro lessons (a lesson in 3 to 8 short parts)
+    partsLabel: 'Micro lessons', partOf: (n, total) => `Micro lesson ${n} of ${total}`, partOfTitle: (n, total, title) => `Micro lesson ${n} of ${total}: ${title}`,
+    partGoTo: (n, title) => `Back to micro lesson ${n}: ${title}`, partsDone: (done, total) => `${done} of ${total} micro lessons done`, partsCount: (n) => `${n} micro lessons`,
+    partFinishTitle: 'Micro lesson done', partNextUp: (title) => `Next: ${title}`, partNextBtn: 'Next micro lesson', partLater: 'Later',
+    partDoneLive: (n, total, xp) => (xp ? `Micro lesson ${n} of ${total} done, plus ${xp} XP` : `Micro lesson ${n} of ${total} done`), lessonBonusLine: (xp, bonus) => `+${xp} XP · +${bonus} bonus`,
     set_language: 'Language', set_coach: 'Coach and API key', set_practice: 'Practice', set_appearance: 'Appearance', set_data: 'Data',
     welcomeStart: "Let’s go",
     welcomeLook: 'Have a look around',
@@ -603,6 +608,11 @@ const STRINGS = {
     tier_intro: 'Instap', tier_deeper: 'Verdieping', tier_specialist: 'Specialist',
     trackModules: (n) => `${n} ${n === 1 ? 'module' : 'modules'}`, trackDone: (done, total) => `${done}/${total} klaar`,
     stepsLabel: 'Stappen van de les', step_guess: 'Raden', step_read: 'Lezen', step_film: 'Film', step_example: 'Voorbeeld', step_check: 'Check',
+    // Microlessen (een les in 3 tot 8 korte delen)
+    partsLabel: 'Microlessen', partOf: (n, total) => `Microles ${n} van ${total}`, partOfTitle: (n, total, title) => `Microles ${n} van ${total}: ${title}`,
+    partGoTo: (n, title) => `Terug naar microles ${n}: ${title}`, partsDone: (done, total) => `${done} van ${total} microlessen klaar`, partsCount: (n) => `${n} microlessen`,
+    partFinishTitle: 'Microles klaar', partNextUp: (title) => `Volgende: ${title}`, partNextBtn: 'Volgende microles', partLater: 'Later',
+    partDoneLive: (n, total, xp) => (xp ? `Microles ${n} van ${total} klaar, plus ${xp} XP` : `Microles ${n} van ${total} klaar`), lessonBonusLine: (xp, bonus) => `+${xp} XP · +${bonus} bonus`,
     set_language: 'Taal', set_coach: 'Coach en API-sleutel', set_practice: 'Oefenen', set_appearance: 'Weergave', set_data: 'Gegevens',
     welcomeStart: 'Aan de slag',
     welcomeLook: 'Ik kijk rond',
