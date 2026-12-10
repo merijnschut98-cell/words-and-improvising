@@ -355,3 +355,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Bank pm.negotiate | sonnet | 43 | 16 min | 308k | 40 items, 0 variants; to review |
 | 2026-12-10 | Bank eng.process | sonnet | 45 | 18 min | 310k | 42 items, 0 calc; to review |
 | 2026-12-10 | Review pm.negotiate bank | sonnet | 40 | 15 min | 315k | 30 of 40 rewritten (echoes, option lengths); merged |
+| 2026-12-10 | Review eng.process bank | sonnet | 48 | 16 min | 305k | 31 of 42 rewritten (echoes, length cues, trivial order items); 1 calc item; merged |
