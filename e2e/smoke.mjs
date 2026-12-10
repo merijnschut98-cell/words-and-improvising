@@ -3510,11 +3510,11 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   if (await p.locator('.speak-home .guide-greeting[data-line="intro"]').count()) throw new Error('the introduction came twice');
   await onePrimary(p, 'speaking home with Andon');
   await both('andon-home');
-  // Projects home: above the map card.
+  // Projects home: above the map card, and "Your next step" is the first block under him (12 Dec).
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
   await p.locator('.course-pm .map-card').waitFor();
   await greeting('Projects home', '.course-pm');
-  if (!/map-card/.test(await p.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error('the map is not the first block under Andon');
+  if (!/course-today/.test(await p.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error('the next step is not the first block under Andon');
   await both('andon-pm');
   // One Andon and one guide line per screen: with the daily goal half done the
   // XP left is his line in the greeting, not a second line under the Today card.
@@ -3618,7 +3618,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
     return { n: m.querySelectorAll('.guide, .guide-greeting').length, firstClass: first.className, gap: first.getBoundingClientRect().top - m.getBoundingClientRect().top };
   });
   if (off.n) throw new Error('Andon on the Engineering home with the guide off');
-  if (!/map-card/.test(off.firstClass)) throw new Error(`the map is not first with the guide off: ${off.firstClass}`);
+  if (!/course-today/.test(off.firstClass)) throw new Error(`the next step is not first with the guide off: ${off.firstClass}`);
   if (off.gap > 40) throw new Error(`a gap of ${off.gap}px above the first card with the guide off`);
   await p.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await p.locator('.speak-home').waitFor();
@@ -3626,7 +3626,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
   await p.locator('.course-pm .map-card').waitFor();
   if (await p.locator('.course-pm .guide, .course-pm .guide-greeting').count()) throw new Error('Andon on the Projects home with the guide off');
-  if (!/map-card/.test(await p.locator('.course-pm > :nth-child(2)').getAttribute('class'))) throw new Error('the map is not first with the guide off');
+  if (!/course-today/.test(await p.locator('.course-pm > :nth-child(2)').getAttribute('class'))) throw new Error('the next step is not first with the guide off');
   await both('andon-home-off');
   await c.close();
 });
