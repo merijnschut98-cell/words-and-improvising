@@ -136,7 +136,7 @@ export default {
         'A faster closing valve passes more water while it is closing, so the pressure in the line goes up with the extra flow that passes',
         'Closing much faster than the pressure wave needs to run up and down the line gives the full surge, which hits supports and flanges',
         'The new actuator is the wrong size and leaves the valve not fully shut, so the leaking flange is a separate problem',
-        'The supports were loose already and were noticed now, because the closing time of a valve does not change the pressure in a line'
+        'The supports were loose already and were noticed now, because the closing time of a valve does not change the pressure in a line itself'
       ],
       answer: 'Closing much faster than the pressure wave needs to run up and down the line gives the full surge, which hits supports and flanges',
       why: 'Closing slowly, well beyond the time the pressure wave needs to run up and down the line, lets the wave relax and keeps the surge small. At 2 seconds the valve closes faster than the wave makes its round trip on a long line, so the full surge appears, which shakes supports and opens flanges. The closing time matters, and a quicker closure does not pass more water. The fix is to slow the actuator again, or to fit a surge vessel on the line.'
@@ -154,7 +154,7 @@ export default {
       options: [
         'A drive saves part of the valve loss, but the pump must still reach the lift, so the saving is smaller than the cube law says',
         'A drive saves nothing, since a pump that lifts water to a tank must run at full speed whatever the flow is',
-        'A drive saves the full cube-law amount, since the valve is gone and the static head is a minor part of the total head of the pump',
+        'A drive saves the full cube-law amount, since the valve is gone and no throttling loss is left, whatever the lift is',
         'Keep the valve: it gives finer control than a drive and burns no extra energy at part flow'
       ],
       answer: 'A drive saves part of the valve loss, but the pump must still reach the lift, so the saving is smaller than the cube law says',
@@ -169,15 +169,15 @@ export default {
         lesson: 'eng.fluids.sizing',
         quote: 'They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.'
       },
-      q: 'A designer sizes a new line for a shear-thinning yoghurt with the design velocities for water, 1 to 3 m/s, and picks a pump on the pressure drop expected for water. The yoghurt will flow slowly and in layers at the planned flow. What do you ask?',
+      q: 'A designer sizes a new line for a shear-thinning paint with the design velocities for water, 1 to 3 m/s, and picks a pump on the pressure drop expected for water. The paint will flow slowly and in layers at the planned flow. What do you ask?',
       options: [
-        'Ask for a rougher pipe wall, so that the yoghurt mixes better and the flow turns turbulent at once',
-        'Ask for the rheology of the yoghurt and a pump for thick products, since the water rules do not hold for laminar flow',
-        'Ask for the density of the yoghurt, since the density alone sets the friction of a thick product',
+        'Ask for a rougher pipe wall, so that the paint mixes better and the flow turns turbulent at once',
+        'Ask for the rheology of the paint and a pump for thick products, since the water rules do not hold for laminar flow',
+        'Ask for the density of the paint, since the density alone sets the friction of a thick product',
         'Ask for nothing: the water rules are on the safe side, because a thicker liquid loses less pressure than water does in a pipe'
       ],
-      answer: 'Ask for the rheology of the yoghurt and a pump for thick products, since the water rules do not hold for laminar flow',
-      why: 'Thick food products such as yoghurt are often shear-thinning: they get thinner the faster they are sheared, so the viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square, so the water rules for velocity and pressure drop do not carry over. Sizing needs rheology data and usually a positive displacement pump. A rougher wall does not make a thick product turbulent, and a thicker liquid loses more pressure, not less.'
+      answer: 'Ask for the rheology of the paint and a pump for thick products, since the water rules do not hold for laminar flow',
+      why: 'Thick products such as paint, sauces and yoghurt are often shear-thinning: they get thinner the faster they are sheared, so the viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square, so the water rules for velocity and pressure drop do not carry over. Sizing needs rheology data and usually a positive displacement pump. A rougher wall does not make a thick product turbulent, and a thicker liquid loses more pressure, not less.'
     },
     {
       id: 'b10',
@@ -197,7 +197,7 @@ export default {
       ],
       answer: 'Build the parallel line: the flow splits over two lines, so the friction drop falls to a fraction and no production is lost',
       close: 'Replace the line by a larger diameter: the drop falls the most and the pump needs the least energy for years to come',
-      why: 'Friction follows the flow squared, so about a quarter more flow means over half again as much friction in the old line, more than the pump can add. Two equal lines each carry half the flow, so the drop falls to about a quarter of the single-line value and no production stops. A larger line also fixes the drop, but costs ten days of output. A stronger pump on the old line would run at a high friction loss for the life of the plant, and a drop that rises in step with the flow is the common linear mistake.'
+      why: 'Friction follows the flow squared, so about a quarter more flow means over half again as much friction in the old line, more than the pump can add. Two equal lines each carry half the flow, so at the same total flow the drop falls to about a quarter, and even with a quarter more flow it ends up well below today’s value, with no production stopped. A larger line also fixes the drop, but costs ten days of output. A stronger pump on the old line would run at a high friction loss for the life of the plant, and a drop that rises in step with the flow is the common linear mistake.'
     },
     // ---- pumps: Pumps ----
     {
@@ -253,12 +253,12 @@ export default {
         quote: 'Hydraulic power = density × g × flow × head; the motor must supply that divided by the pump efficiency.'
       },
       kind: 'num',
-      q: 'A centrifugal pump with a 30 kW motor takes 24 kW at the shaft pumping water (1,000 kg/m³) at its duty point. The plant wants to pump a brine instead, at the same flow and speed. Up to which brine density, in kg/m³, can the pump run before the 30 kW motor is fully loaded? Ignore the service factor.',
-      number: 1250,
-      tolerance: 10,
-      unit: 'kg/m³',
-      why: 'A centrifugal pump gives the same head in metres with any thin liquid, so the hydraulic power = density × g × flow × head rises in proportion to the density. 30 / 24 = 1.25, so up to 1,250 kg/m³. A brine of 1,300 kg/m³ would take 31.2 kW and overload the motor. The discharge pressure rises by the same factor, which the pipe class has to allow.',
-      hint: 'The head stays the same, so the power follows one property of the liquid.'
+      q: 'A centrifugal pump takes 20 kW at the shaft pumping water. The plant wants to pump a brine that is 1.25 times as dense as water, at the same flow and speed. How many kW does the pump take on the brine? Assume the efficiency stays the same.',
+      number: 25,
+      tolerance: 0.5,
+      unit: 'kW',
+      why: 'A centrifugal pump gives the same head in metres with any thin liquid at the same speed, so the hydraulic power = density × g × flow × head rises in proportion to the density. 20 kW × 1.25 = 25 kW. The discharge pressure rises by the same factor, so check the motor and the pipe class before changing the liquid.',
+      hint: 'The head in metres stays the same, so the power follows the density.'
     },
     {
       id: 'b14',
@@ -513,7 +513,8 @@ export default {
       q: 'Fill in the missing word.',
       text: 'A dairy needs a heat exchanger for a clean, low-pressure product that can be opened quickly for cleaning and inspection. The usual choice is a ___ heat exchanger.',
       accept: [
-        'plate'
+        'plate',
+        'plates'
       ],
       why: 'A plate exchanger is a stack of thin plates with gaskets: compact, efficient and easy to open and clean, which suits food. It is limited in pressure and sensitive to particles; for high pressure, high temperature or a dirty stream, a shell and tube exchanger is the usual choice.',
       hint: 'The type that is a stack of thin, ribbed sheets with gaskets.'
@@ -631,7 +632,7 @@ export default {
       options: [
         'Hot water carries more heat per kilogram than condensing steam, so the heater would have to be made smaller and cheaper',
         'Hot water loops need a steam trap at the heater, so the project saves no equipment and no maintenance',
-        'The water would flow through the heater too fast to give up its heat, because water is lighter than steam',
+        'Water loops are harder to control than steam, so the product would be heated unevenly and the batch would spoil',
         'The water is colder than the target, so it cannot reach 95 °C; it can preheat, and steam must give the last degrees'
       ],
       answer: 'The water is colder than the target, so it cannot reach 95 °C; it can preheat, and steam must give the last degrees',
@@ -750,7 +751,7 @@ export default {
         'No for fuel use: casing losses and purges weigh more at low load, so one boiler at a higher load burns less than two at low load'
       ],
       answer: 'No for fuel use: casing losses and purges weigh more at low load, so one boiler at a higher load burns less than two at low load',
-      why: 'A boiler is least efficient at low load: casing losses stay the same at any load, and a boiler that cycles purges the hot furnace with cold air at each restart. Two boilers at low load therefore burn more fuel per tonne of steam than one at a higher load. Keep the second boiler as standby, and rotate the duty over the year so that both are kept in service.'
+      why: 'A boiler is least efficient at low load: casing losses stay the same at any load, and a boiler that cycles purges the hot furnace with cold air at each restart. Two boilers at low load therefore burn more fuel per tonne of steam than one at a higher load. Keep the second boiler as standby (switched off if the start-up time allows), and rotate the duty over the year so that both are kept in service.'
     },
     {
       id: 'b39',
@@ -760,13 +761,17 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Avoid double counting between projects that claim the same kWh.'
       },
-      kind: 'num',
-      q: 'A compressor house uses 1,000,000 kWh a year. Project A repairs leaks and cuts the demand for air, and the energy with it, by 20%. Project B replaces the compressor by a speed-controlled one that saves 15% of the energy it would use. Each was written up on its own: A claims 200,000 kWh and B claims 150,000 kWh. Both are carried out. What is the real combined saving, in kWh per year?',
-      number: 320000,
-      tolerance: 1000,
-      unit: 'kWh',
-      why: 'Project A saves 20% of 1,000,000 = 200,000 kWh, leaving 800,000 kWh. Project B saves 15% of what is left: 120,000 kWh. Together 320,000 kWh, not the 350,000 that the two write-ups add up to. The 30,000 kWh difference is counted twice. A claim of savings on one baseline cannot be added to a claim on the same kWh: write the second project against the situation after the first.',
-      hint: 'Project B saves a share of what the compressor uses after project A.'
+      kind: 'best',
+      q: 'A compressor house uses 1,000,000 kWh a year. Project A repairs leaks and is written up as saving 20%. Project B fits a speed-controlled compressor and is written up as saving 15%, also on today’s use. The energy manager adds them and reports a saving of 35%. What is the best view?',
+      options: [
+        'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
+        'Right: both claims are a percentage of the same yearly use, so they can simply be added up to a total saving of 35%',
+        'Too low: the two projects strengthen one another, so the combined saving is more than the 35% that was reported',
+        'Right, once both projects have run for a full year, since then the claims have been confirmed by the bills'
+      ],
+      answer: 'Too high: project B saves 15% of what is left after project A, so the real total is below the two claims added',
+      close: 'Right: both claims are a percentage of the same yearly use, so they can simply be added up to a total saving of 35%',
+      why: 'Once project A has cut the use, project B can only save its 15% of what is left, not of the original use. In kWh: A saves 200,000 and leaves 800,000; B then saves 120,000 instead of the 150,000 it claims. The real total is 320,000 kWh, not 350,000, and the 30,000 kWh difference is counted twice. Write the second project against the situation after the first, or the report promises more than the bills will show. Waiting a year does not change this: the bills will show the lower total, and the projects do not strengthen one another here.'
     },
     {
       id: 'b40',

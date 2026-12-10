@@ -154,7 +154,7 @@ export default {
       options: [
         'Een regelaar bespaart een deel van het klepverlies, maar de pomp moet nog steeds de lift halen, dus de besparing is kleiner dan de derdemachtswet zegt',
         'Een regelaar bespaart niets, want een pomp die water naar een tank tilt moet op vol toerental draaien, wat het debiet ook is',
-        'Een regelaar bespaart het volledige bedrag van de derdemachtswet, want de klep verdwijnt en de statische opvoerhoogte is een klein deel van de totale opvoerhoogte',
+        'Een regelaar bespaart het volledige bedrag van de derdemachtswet, want de klep verdwijnt en er is geen smoorverlies meer, hoe hoog de lift ook is',
         'Houd de klep: die regelt fijner dan een regelaar en verstookt op deellast geen extra energie'
       ],
       answer: 'Een regelaar bespaart een deel van het klepverlies, maar de pomp moet nog steeds de lift halen, dus de besparing is kleiner dan de derdemachtswet zegt',
@@ -169,15 +169,15 @@ export default {
         lesson: 'eng.fluids.sizing',
         quote: 'Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat.'
       },
-      q: 'Een ontwerper dimensioneert een nieuwe leiding voor een afschuifverdunnende yoghurt met de ontwerpsnelheden voor water, 1 tot 3 m/s, en kiest een pomp op de drukval die voor water wordt verwacht. De yoghurt stroomt bij het geplande debiet langzaam en in lagen. Wat vraag je?',
+      q: 'Een ontwerper dimensioneert een nieuwe leiding voor een afschuifverdunnende verf met de ontwerpsnelheden voor water, 1 tot 3 m/s, en kiest een pomp op de drukval die voor water wordt verwacht. De verf stroomt bij het geplande debiet langzaam en in lagen. Wat vraag je?',
       options: [
-        'Vraag om een ruwere leidingwand, zodat de yoghurt beter mengt en de stroming meteen turbulent wordt',
-        'Vraag om de reologie van de yoghurt en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
-        'Vraag om de dichtheid van de yoghurt, want de dichtheid bepaalt de wrijving van een dik product',
+        'Vraag om een ruwere leidingwand, zodat de verf beter mengt en de stroming meteen turbulent wordt',
+        'Vraag om de reologie van de verf en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
+        'Vraag om de dichtheid van de verf, want de dichtheid bepaalt de wrijving van een dik product',
         'Vraag nergens om: de waterregels zitten aan de veilige kant, want een dikkere vloeistof verliest minder druk dan water doet in een leiding'
       ],
-      answer: 'Vraag om de reologie van de yoghurt en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
-      why: 'Dikke voedingsproducten zoals yoghurt zijn vaak afschuifverdunnend: ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat, dus de waterregels voor snelheid en drukval gaan niet op. Voor het dimensioneren heb je reologiedata nodig en meestal een verdringerpomp. Een ruwere wand maakt een dik product niet turbulent, en een dikkere vloeistof verliest meer druk, niet minder.'
+      answer: 'Vraag om de reologie van de verf en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
+      why: 'Dikke producten zoals verf, sauzen en yoghurt zijn vaak afschuifverdunnend: ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat, dus de waterregels voor snelheid en drukval gaan niet op. Voor het dimensioneren heb je reologiedata nodig en meestal een verdringerpomp. Een ruwere wand maakt een dik product niet turbulent, en een dikkere vloeistof verliest meer druk, niet minder.'
     },
     {
       id: 'b10',
@@ -197,7 +197,7 @@ export default {
       ],
       answer: 'Bouw de parallelle leiding: het debiet verdeelt zich over twee leidingen, dus de drukval zakt naar een fractie en er gaat geen productie verloren',
       close: 'Vervang de leiding door een grotere diameter: de drukval daalt het meest en de pomp heeft jaren lang de minste energie nodig',
-      why: 'Wrijving volgt het debiet in het kwadraat, dus zo’n kwart meer debiet geeft ruim anderhalf keer zoveel wrijving in de oude leiding, meer dan de pomp erbij kan leveren. Twee gelijke leidingen dragen elk de helft van het debiet, dus de drukval zakt naar zo’n kwart van die van één leiding en er staat niets stil. Een grotere leiding lost de drukval ook op, maar kost tien dagen productie. Een sterkere pomp op de oude leiding draait voor de rest van de levensduur op een hoog wrijvingsverlies, en een drukval die meestijgt met het debiet is de bekende lineaire denkfout.'
+      why: 'Wrijving volgt het debiet in het kwadraat, dus zo’n kwart meer debiet geeft ruim anderhalf keer zoveel wrijving in de oude leiding, meer dan de pomp erbij kan leveren. Twee gelijke leidingen dragen elk de helft van het debiet, dus bij hetzelfde totale debiet zakt de drukval naar zo’n kwart, en zelfs met een kwart meer debiet blijft hij ruim onder de huidige waarde, zonder dat er iets stilstaat. Een grotere leiding lost de drukval ook op, maar kost tien dagen productie. Een sterkere pomp op de oude leiding draait voor de rest van de levensduur op een hoog wrijvingsverlies, en een drukval die meestijgt met het debiet is de bekende lineaire denkfout.'
     },
     // ---- pumps: Pompen ----
     {
@@ -253,12 +253,12 @@ export default {
         quote: 'Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.'
       },
       kind: 'num',
-      q: 'Een centrifugaalpomp met een motor van 30 kW neemt 24 kW aan de as op bij het verpompen van water (1.000 kg/m³) in zijn werkpunt. De fabriek wil in plaats daarvan pekel verpompen, bij gelijk debiet en toerental. Tot welke dichtheid, in kg/m³, kan de pomp draaien voordat de motor van 30 kW vol belast is? Negeer de servicefactor.',
-      number: 1250,
-      tolerance: 10,
-      unit: 'kg/m³',
-      why: 'Een centrifugaalpomp geeft bij elke dunne vloeistof dezelfde opvoerhoogte in meters, dus het hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte stijgt evenredig met de dichtheid. 30 / 24 = 1,25, dus tot 1.250 kg/m³. Pekel van 1.300 kg/m³ zou 31,2 kW vragen en de motor overbelasten. De persdruk stijgt met dezelfde factor, en dat moet de drukklasse van de leiding aankunnen.',
-      hint: 'De opvoerhoogte blijft gelijk, dus het vermogen volgt één eigenschap van de vloeistof.'
+      q: 'Een centrifugaalpomp neemt 20 kW aan de as op bij het verpompen van water. De fabriek wil een pekel verpompen die 1,25 keer zo dicht is als water, bij gelijk debiet en toerental. Hoeveel kW neemt de pomp op bij de pekel? Neem aan dat het rendement gelijk blijft.',
+      number: 25,
+      tolerance: 0.5,
+      unit: 'kW',
+      why: 'Een centrifugaalpomp geeft bij elke dunne vloeistof en gelijk toerental dezelfde opvoerhoogte in meters, dus het hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte stijgt evenredig met de dichtheid. 20 kW × 1,25 = 25 kW. De persdruk stijgt met dezelfde factor, dus controleer motor en drukklasse voordat je de vloeistof verandert.',
+      hint: 'De opvoerhoogte in meters blijft gelijk, dus het vermogen volgt de dichtheid.'
     },
     {
       id: 'b14',
@@ -517,7 +517,7 @@ export default {
         'plaat'
       ],
       why: 'Een platenwisselaar is een pakket dunne platen met pakkingen: compact, efficiënt en makkelijk open te maken en te reinigen, wat past bij voeding. Hij is beperkt in druk en gevoelig voor deeltjes; bij hoge druk, hoge temperatuur of een vuile stroom is een pijpenbundelwisselaar de gebruikelijke keuze.',
-      hint: 'Het type dat uit een stapel dunne, geribbelde schijven met pakkingen bestaat.'
+      hint: 'Het type dat uit een stapel dunne, geribbelde vellen met pakkingen bestaat.'
     },
     {
       id: 'b27',
@@ -632,7 +632,7 @@ export default {
       options: [
         'Heet water draagt per kilogram meer warmte dan condenserende stoom, dus de verwarmer moet kleiner worden gemaakt',
         'Heetwaterlussen hebben bij de verwarmer een condenspot nodig, dus het project bespaart geen apparatuur en ook geen onderhoud',
-        'Het water zou te snel door de verwarmer stromen om zijn warmte af te geven, omdat water lichter is dan stoom',
+        'Waterlussen zijn moeilijker te regelen dan stoom, dus het product wordt ongelijk verwarmd en de partij raakt bedorven',
         'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren'
       ],
       answer: 'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren',
@@ -751,7 +751,7 @@ export default {
         'Nee voor het brandstofverbruik: mantelverliezen en spoelingen wegen zwaarder bij lage last, dus één ketel op hogere last verstookt minder'
       ],
       answer: 'Nee voor het brandstofverbruik: mantelverliezen en spoelingen wegen zwaarder bij lage last, dus één ketel op hogere last verstookt minder',
-      why: 'Een ketel is het minst zuinig bij lage last: de mantelverliezen blijven bij elke last gelijk, en een ketel die aan en uit pendelt spoelt bij elke herstart de hete vuurhaard door met koude lucht. Twee ketels op lage last verstoken dus meer brandstof per ton stoom dan één op hogere last. Houd de tweede ketel als reserve, en wissel de taak door het jaar heen af zodat beide in gebruik blijven.'
+      why: 'Een ketel is het minst zuinig bij lage last: de mantelverliezen blijven bij elke last gelijk, en een ketel die aan en uit pendelt spoelt bij elke herstart de hete vuurhaard door met koude lucht. Twee ketels op lage last verstoken dus meer brandstof per ton stoom dan één op hogere last. Houd de tweede ketel als reserve (uit als de opstarttijd het toelaat), en wissel de taak door het jaar heen af zodat beide in gebruik blijven.'
     },
     {
       id: 'b39',
@@ -761,13 +761,17 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Voorkom dubbeltellingen tussen projecten die dezelfde kWh claimen.'
       },
-      kind: 'num',
-      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en verlaagt de luchtvraag, en de energie daarmee, met 20%. Project B vervangt de compressor door een toerengeregelde die 15% bespaart van de energie die hij anders zou gebruiken. Elk is los uitgeschreven: A claimt 200.000 kWh en B claimt 150.000 kWh. Beide worden uitgevoerd. Wat is de echte gezamenlijke besparing, in kWh per jaar?',
-      number: 320000,
-      tolerance: 1000,
-      unit: 'kWh',
-      why: 'Project A bespaart 20% van 1.000.000 = 200.000 kWh, waarna 800.000 kWh overblijft. Project B bespaart 15% van wat er over is: 120.000 kWh. Samen 320.000 kWh, niet de 350.000 die de twee uitwerkingen opgeteld geven. Het verschil van 30.000 kWh is dubbel geteld. Een besparing op één referentie kun je niet optellen bij een claim op dezelfde kWh: schrijf het tweede project uit ten opzichte van de situatie na het eerste.',
-      hint: 'Project B bespaart een deel van wat de compressor na project A nog gebruikt.'
+      kind: 'best',
+      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en is uitgeschreven als 20% besparing. Project B plaatst een toerengeregelde compressor en is uitgeschreven als 15% besparing, ook op het huidige verbruik. De energiemanager telt ze op en meldt 35% besparing. Wat is het beste oordeel?',
+      options: [
+        'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
+        'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',
+        'Te laag: de twee projecten versterken elkaar, dus de gezamenlijke besparing is meer dan de gemelde 35%',
+        'Klopt, zodra beide projecten een vol jaar hebben gedraaid, want dan zijn de claims door de rekeningen bevestigd'
+      ],
+      answer: 'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
+      close: 'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',
+      why: 'Zodra project A het verbruik heeft verlaagd, kan project B alleen nog zijn 15% besparen van wat er over is, niet van het oorspronkelijke verbruik. In kWh: A bespaart 200.000 en laat 800.000 over; B bespaart dan 120.000 in plaats van de 150.000 die het claimt. Het echte totaal is 320.000 kWh, niet 350.000, en het verschil van 30.000 kWh is dubbel geteld. Schrijf het tweede project uit ten opzichte van de situatie na het eerste, anders belooft het rapport meer dan de rekeningen laten zien. Een jaar wachten verandert dit niet: de rekeningen laten het lagere totaal zien, en de projecten versterken elkaar hier niet.'
     },
     {
       id: 'b40',
