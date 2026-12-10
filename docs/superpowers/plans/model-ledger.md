@@ -396,3 +396,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review eng.cyber bank | sonnet | 71 | 15.6 min | 313k | 23 of 42 rewritten, b22/b30 legal items checked against lesson, blueprint aligned; merged |
 | 2026-12-10 | Bank eng.machining (writer) | sonnet | 65 | 27.1 min | 171k | 48 items, checks green, sent to review |
 | 2026-12-10 | Review eng.industry40 bank | sonnet | 46 | 20 min | 367k | ~30 rewritten, b29 calc order replaced, key positions balanced, lint cleared; merged |
+| 2026-12-10 | Bank eng.moulding (writer) | sonnet | 46 | 22.8 min | 98k | 48 items, checks green, sent to review |
+| 2026-12-10 | Align eng.cost blueprint | sonnet | 17 | 3.6 min | 133k | all 16 cells aligned to reviewed items; merged |
