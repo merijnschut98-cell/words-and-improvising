@@ -4,22 +4,29 @@
 export const VOICE_LOG_CAP = 200;
 export const VOICE_MIN_SECONDS = 3; // a take with this much sound counts as done
 
+const MAX_TS = 8.64e15; // the last moment a Date can hold
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const STAT_KEYS = ['seconds', 'voiced', 'phonation', 'pauses', 'longPauses', 'meanPause', 'phrases', 'medianPhrase', 'rate', 'pitchHz', 'pitchRange', 'falling', 'rising', 'volSpread', 'endDrop'];
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const cleanStats = (s) => Object.fromEntries(STAT_KEYS.map((k) => [k, num(isObj(s) ? s[k] : null)]));
 
 function cleanTake(t) {
-  if (!isObj(t) || !num(t.ts) || typeof t.lessonId !== 'string' || typeof t.partId !== 'string' || !isObj(t.stats)) return null;
+  if (!isObj(t) || !(num(t.ts) > 0 && t.ts <= MAX_TS) || typeof t.lessonId !== 'string' || typeof t.partId !== 'string' || !isObj(t.stats)) return null;
   const out = { ts: t.ts, lessonId: t.lessonId.slice(0, 80), partId: t.partId.slice(0, 40), kind: typeof t.kind === 'string' ? t.kind.slice(0, 12) : 'free', lang: t.lang === 'en' ? 'en' : 'nl', stats: cleanStats(t.stats) };
   if (t.baseline === true) out.baseline = true;
   return out;
 }
 
-// A list that is safe to keep: well-formed takes only, newest first, at most VOICE_LOG_CAP.
+// One take is one moment in one part: two devices can record in the same millisecond, never in the same part.
+export const takeKey = (t) => `${t.ts}|${t.lessonId}|${t.partId}`;
+
+// A list that is safe to keep: well-formed takes only, each once (the first copy wins), newest first,
+// at most VOICE_LOG_CAP. Cleaning comes before the cap, so junk can never push a good take out.
 export function cleanVoiceLog(v) {
   if (!Array.isArray(v)) return [];
-  return v.map(cleanTake).filter(Boolean).sort((a, b) => b.ts - a.ts).slice(0, VOICE_LOG_CAP);
+  const seen = new Map();
+  for (const t of v.map(cleanTake)) if (t && !seen.has(takeKey(t))) seen.set(takeKey(t), t);
+  return [...seen.values()].sort((a, b) => b.ts - a.ts).slice(0, VOICE_LOG_CAP);
 }
 
 export function addTake(state, take) {

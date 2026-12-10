@@ -110,6 +110,37 @@ test('sync: two devices merge their takes by time, capped, and the numbers trave
   assert.equal(again.voiceLog.length, 2);
 });
 
+test('sync review: junk from the other side never pushes good takes out of the cap', () => {
+  const good = Array.from({ length: 50 }, (_, i) => take(1000 + i));
+  const junk = Array.from({ length: VOICE_LOG_CAP }, (_, i) => ({ ts: 1e6 + i, lessonId: 7, stats: 'x' }));
+  const m = mergeStates({ ...defaultState(), voiceLog: good }, { ...syncable(defaultState()), voiceLog: junk });
+  assert.equal(m.voiceLog.length, 50);
+});
+
+test('sync review: two takes on two devices in the same millisecond are both kept', () => {
+  const a = addTake(defaultState(), take(10, { partId: 'measure' }));
+  const b = addTake(defaultState(), take(10, { lessonId: 'speak.voice.pause', partId: 'read' }));
+  assert.equal(mergeStates(a, syncable(b)).voiceLog.length, 2);
+  assert.equal(mergeStates(a, syncable(a)).voiceLog.length, 1, 'the same take is one take');
+});
+
+test('sync review: merging in any order over three devices loses no take and caps at the newest', () => {
+  const dev = (start) => ({ ...defaultState(), voiceLog: cleanVoiceLog(Array.from({ length: 90 }, (_, i) => take(start + i * 3))) });
+  const [a, b, c] = [dev(1), dev(2), dev(3)];
+  const ab = mergeStates(mergeStates(a, syncable(b)), syncable(c));
+  const ca = mergeStates(mergeStates(c, syncable(a)), syncable(b));
+  assert.equal(ab.voiceLog.length, VOICE_LOG_CAP);
+  assert.deepEqual(ab.voiceLog.map((t) => t.ts), ca.voiceLog.map((t) => t.ts));
+  const all = [...a.voiceLog, ...b.voiceLog, ...c.voiceLog].map((t) => t.ts).sort((x, y) => y - x).slice(0, VOICE_LOG_CAP);
+  assert.deepEqual(ab.voiceLog.map((t) => t.ts), all);
+});
+
+test('cleanVoiceLog review: a time that is not a real moment is dropped; ids are short strings', () => {
+  assert.deepEqual(cleanVoiceLog([take(-5), take(0), take(Infinity), take(8.64e15 + 1)]), []);
+  const [c] = cleanVoiceLog([take(9, { lessonId: 'x'.repeat(500), kind: 'k'.repeat(50) })]);
+  assert.ok(c.lessonId.length <= 80 && c.kind.length <= 12);
+});
+
 test('voiceFacts: one line per asked measure, none for a measure that could not be read', () => {
   const a = { pauses: { count: 3, long: 1 }, syllableRate: 4.46, phrases: { count: 4, medianSec: 5.04 }, pitch: { rangeSt: 6.26 }, volume: { spreadDb: 7.1 }, phraseEndDropDb: -3.33, endings: { falling: 2, rising: 1, flat: 1 }, phonation: 0.734 };
   assert.deepEqual(voiceFacts(a, ['pauses', 'pace', 'phrases']), [['pauses', 3, 1], ['pace', 4.5], ['phrases', 4, 5]]);
