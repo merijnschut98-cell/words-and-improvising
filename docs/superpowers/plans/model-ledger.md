@@ -339,3 +339,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | DMAIC live: merge, flow check, renders | sonnet | 86 | 27 min | 208k | done: conflicts resolved, both films flow-checked and rendered; 6 bank copies left (brief forbade bank edits) |
 | 2026-12-10 | Fix DMAIC bank copies | sonnet | 31 | 5 min | 148k | done: 6 flagged + 12 number-swaps rewritten; many became num sums, opus review checks calc load |
 | 2026-12-10 | Review rules topic split | sonnet | ? | ? | ? | approve with 8 fixes (teach answers in stems, weak distractors, arguable order); merged |
+| 2026-12-10 | Opus review DMAIC branch | opus | 143 | 18 min | 348k | merge after fixes: bank sums 12→4 and 10→2, paraphrases, phase pill; merged on local dmaic-ready, waits for film storage decision |
+| 2026-12-10 | Build Speaking modules pilot (step 1) | sonnet | ? | ? | 216k | done: speak subject, voicestats, Tempo en de pauze, on-device recognition; opus review running |

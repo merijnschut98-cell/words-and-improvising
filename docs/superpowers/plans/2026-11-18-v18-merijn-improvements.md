@@ -102,3 +102,7 @@ Merijn: "These additions aren't high priority, but they do need to be picked up 
    - **AI coach listening to the voice.** What can run on the phone without a key or upload: pitch range and melody (pitch tracking with the Web Audio API), volume, pauses and talking pace, shown as a picture next to the listen-back. Feedback on content or articulation by an AI model needs sending audio to a server, so a secret and a privacy choice; that is a later decision for Merijn, not part of the first build.
    - Each topic keeps four levels; the level proposal comes before writing, as for every new module.
 - **Order:** after the energy banks; UI points 1 and 2 are small and can go in one task; the Speaking redesign gets an opus design first, Merijn approves, then a pilot module ("Hoe je het zegt").
+
+## Film storage (Merijn, 10 Dec)
+
+Supabase free plan over its 1 GB: bucket `films` holds 122 films, about 1,057 MB (intros 43 films, 277 MB). Decision (MC): keep intro films only where motion is really needed, the rest become text intros; also remove lesson films the 6 Dec triage marked REMOVE. Merijn chose that the integrator deletes the storage objects via SQL, after the app version without them is live and after showing him the final list. DMAIC (`dmaic-ready`, opus-reviewed) waits for this, because `pm.approach.intro` is an intro film; its upload is on hold.
