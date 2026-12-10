@@ -367,3 +367,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Bank eng.mechanics | sonnet | 42 | 22 min | 92k | 40 items; to review |
 | 2026-12-10 | Review eng.safety bank | sonnet | 36 | 10 min | 243k | 19 rewritten, length cues removed, testgen test made robust; merged |
 | 2026-12-10 | Review eng.mechanics bank | sonnet | ? | ? | ? | 7 rewritten, 6 edited, PMI fact fixed; merged |
+| 2026-12-10 | Bank eng.drawings | sonnet | 32 | 13 min | 280k | 40 items; to review |
+| 2026-12-10 | Bank eng.improve | sonnet | 65 | 18 min | 332k | 40 items; to review |
+| 2026-12-10 | Bank pm.portfolio | sonnet | 41 | 19 min | 341k | 40 items; to review |
+| 2026-12-10 | Review pm.portfolio bank | sonnet | ? | ? | ? | 8 rewritten (fewest so far), 2 nl fixes; merged |
