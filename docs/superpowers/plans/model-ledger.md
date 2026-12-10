@@ -347,4 +347,10 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Film cleanup: intros to text, delete list | sonnet | 24+? | 10 min+? | 222k+? | 41 intros to text, 2 kept; delete list 69 films 548 MiB; to opus review |
 | 2026-12-10 | Review pm.agile bank | sonnet | 29 | 5 min | 168k | 4 rewritten (echoes), 2 sharpened; merged |
 | 2026-12-10 | Bank pm.lead | sonnet | 34 | 12 min | 240k | 40 items per language, 0 variants; to review |
-| 2026-12-10 | Review pm.lead bank | sonnet | ? | ? | ? | 9 echoes rewritten, typed num to tap, option lengths evened (correct longest 0 of 21); merged |
+| 2026-12-10 | Review pm.lead bank | sonnet | 52 | 12 min | 252k | 9 echoes rewritten, typed num to tap, option lengths evened (correct longest 0 of 21); merged |
+| 2026-12-10 | Opus review film cleanup (first run) | opus | 91 | 12 min | 227k | stopped by Merijn's interrupt; restarted fresh |
+| 2026-12-10 | Bank pm.stuck (first run) | sonnet | ? | ? | ? | stopped by interrupt; restarted fresh |
+| 2026-12-10 | Bank pm.stuck | sonnet | 40 | 12 min | 275k | 40 items, 4 variants; to review |
+| 2026-12-10 | Review pm.stuck bank | sonnet | 30 | 9 min | 226k | 26 of 40 rewritten (echoes of lesson text/examples); merged |
+| 2026-12-10 | Bank pm.negotiate | sonnet | 43 | 16 min | 308k | 40 items, 0 variants; to review |
+| 2026-12-10 | Bank eng.process | sonnet | 45 | 18 min | 310k | 42 items, 0 calc; to review |
