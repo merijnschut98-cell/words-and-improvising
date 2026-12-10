@@ -511,7 +511,6 @@ export default {
     {
       id: 'eng.moulding.partcost',
       gist: 'De kostprijs bestaat uit materiaal, machine, matrijs en overig; bij kleine producten domineert meestal de machinepost, bij grote zware het materiaal.',
-      film: 'eng.moulding.partcost',
       title: 'Wat een spuitgietproduct kost',
       pre: [
         {

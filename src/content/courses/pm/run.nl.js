@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.run.status',
       gist: 'Spreek vooraf af wat de kleuren betekenen; rood is geen falen maar een vraag om een besluit, en slecht nieuws meld je vroeg.',
-      film: 'pm.run.escalation',
       title: 'Eerlijke status',
       pre: [
         {
@@ -350,7 +349,6 @@ export default {
     {
       id: 'pm.run.scope',
       gist: 'Scope creep is groei zonder besluit: je blokkeert niet maar laat zien wat elk verzoek kost, en de sponsor beslist.',
-      film: 'pm.run.scope',
       title: 'Scope creep',
       pre: [
         {
@@ -691,7 +689,6 @@ export default {
     {
       id: 'pm.run.rhythm',
       gist: 'Een project draait op drie overleggen: stand-up, weekoverleg en stuurgroep; agenda\'s vragen om besluiten, het verslag noemt alleen besluiten en acties.',
-      film: 'pm.run.rhythm',
       title: 'Een overlegritme dat werkt',
       pre: [
         {
@@ -855,7 +852,6 @@ export default {
     {
       id: 'pm.run.conflict',
       gist: 'Onderhandel over belangen, niet over standpunten: vraag waarom iemand iets wil, want daar zit de ruimte voor een oplossing voor beide.',
-      film: 'pm.run.conflict',
       title: 'Conflict en het lastige gesprek',
       pre: [
         {
@@ -1113,7 +1109,6 @@ export default {
     {
       id: 'pm.run.decisions',
       gist: 'Kom met twee of drie opties en een advies op één A4, en zet erbij wat het kost als er niet besloten wordt.',
-      film: 'pm.run.escalation',
       title: 'Besluiten voor elkaar krijgen',
       pre: [
         {

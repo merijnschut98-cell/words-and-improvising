@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.run.status',
       gist: 'Agree up front what the colours mean; red is not a failure but a request for a decision, and bad news is reported early.',
-      film: 'pm.run.escalation',
       title: 'Honest status',
       pre: [
         {
@@ -350,7 +349,6 @@ export default {
     {
       id: 'pm.run.scope',
       gist: 'Scope creep is growth without a decision: you do not block it, you show what each request costs and the sponsor decides.',
-      film: 'pm.run.scope',
       title: 'Scope creep',
       pre: [
         {
@@ -691,7 +689,6 @@ export default {
     {
       id: 'pm.run.rhythm',
       gist: 'A project runs on three meetings: stand-up, weekly meeting and steering group; agendas ask for decisions, minutes hold only decisions and actions.',
-      film: 'pm.run.rhythm',
       title: 'A meeting rhythm that works',
       pre: [
         {
@@ -855,7 +852,6 @@ export default {
     {
       id: 'pm.run.conflict',
       gist: 'Negotiate interests, not positions: ask why someone wants something, because that is where room for a solution for both sits.',
-      film: 'pm.run.conflict',
       title: 'Conflict and the difficult conversation',
       pre: [
         {
@@ -1113,7 +1109,6 @@ export default {
     {
       id: 'pm.run.decisions',
       gist: 'Bring two or three options and a recommendation on one page, and add what it costs if no decision is made.',
-      film: 'pm.run.escalation',
       title: 'Getting decisions made',
       pre: [
         {

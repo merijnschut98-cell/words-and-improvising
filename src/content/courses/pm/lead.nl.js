@@ -168,7 +168,6 @@ export default {
     {
       id: 'pm.lead.influence',
       gist: 'Zonder macht ruil je: ontdek waar elke stakeholder belang bij heeft, bied hulp of informatie, en praat eerst één-op-één.',
-      film: 'pm.intake.stakeholders',
       title: 'Invloed zonder macht',
       pre: [
         {
@@ -335,7 +334,6 @@ export default {
     {
       id: 'pm.lead.feedback',
       gist: 'Geef feedback met SBI: situatie, waarneembaar gedrag en impact, onder vier ogen, snel, en sluit af met een vraag.',
-      film: 'pm.lead.feedback',
       title: 'Feedback die aankomt',
       pre: [
         {
@@ -498,7 +496,6 @@ export default {
     {
       id: 'pm.lead.difficult',
       gist: 'Elk moeilijk gesprek is drie gesprekken: feiten, gevoel en identiteit; spreek over jouw impact, vraag naar zijn bedoeling en sluit af met een afspraak.',
-      film: 'pm.lead.difficult',
       title: 'Moeilijke gesprekken',
       pre: [
         {
@@ -665,7 +662,6 @@ export default {
     {
       id: 'pm.lead.listen',
       gist: 'Luister onder druk: spiegel eerst terug, parafraseer, stel open vragen en laat een stilte vallen voordat je antwoordt.',
-      film: 'pm.intake.firsttalk#5',
       title: 'Luisteren onder druk',
       pre: [
         {

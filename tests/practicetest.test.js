@@ -14,7 +14,11 @@ import { defaultState, load, cleanTests } from '../src/core/storage.js';
 import { mergeStates, mergeTests, syncable } from '../src/core/sync.js';
 import { medalFor } from '../src/core/flair.js';
 import { courseTodayPick, reviewsToday, reviewsLeftToday } from '../src/core/course.js';
-import { bankQuestionId, isBankQuestion, MODULES } from '../src/content/courses/index.js';
+import { bankQuestionId, isBankQuestion, MODULES, loadBank, hasBank, BANKS } from '../src/content/courses/index.js';
+
+// The fixture module stands for a module with a bank (its bank is passed in directly): the next-step
+// picks only offer tests of modules with a bank. This file runs in its own process.
+BANKS.push('tiny.mod');
 
 const TODAY = '2026-11-21';
 const NOW = new Date(2026, 10, 21, 9).getTime();
@@ -22,7 +26,13 @@ const M = { ...meta, questions: Object.fromEntries(meta.lessons.map((id) => [id,
 
 const recallOf = (id) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ q: `${id} vraag ${i}`, options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }));
 const modLessons = lessons.nl.map((l) => ({ ...l, recall: recallOf(l.id) }));
-const POOL = testPool(M, modLessons, bankNl);
+// The fixture bank has 8 items; a test needs more, so each is cloned 8 times (64 items, 8 per topic and level).
+// The last clone of each is a variant of a lesson question (8 of 64: under the 20 percent cap).
+const BIG = { items: Array.from({ length: 64 }, (_, n) => {
+  const base = bankNl.items[n % 8];
+  return { ...base, id: `b${n + 1}`, q: `${base.q} (${n + 1})`, ...(n >= 56 ? { variant: `${base.source.lesson}#r0` } : {}) };
+}) };
+const POOL = testPool(M, modLessons, BIG);
 
 const withLessons = (ids, extra = {}) => ({ ...defaultState(), courses: { ...defaultState().courses, tiny: { lessons: Object.fromEntries(ids.map((id) => [id, { passed: 1 }])), sessions: [], ...extra } } });
 const ALPHA = meta.topics[0].levels;
@@ -88,16 +98,13 @@ test('status and the module screen rows: passed at 80 percent, the final test is
 
 // ---- the pool and the composition ----
 
-test('the pool: recall questions and bank items, marked with topic, level and source; bank ids are lesson#b<n>', () => {
-  assert.equal(POOL.length, 8 * 8 + 8);
-  const bank = POOL.filter((q) => q.src === 'bank');
-  assert.equal(bank.length, 8);
-  assert.ok(bank.every((q) => isBankQuestion(q.id) && q.id === `${q.source.lesson}#${q.id.split('#')[1]}`));
-  assert.equal(bankQuestionId(bankNl.items[0]), POOL.find((q) => q.src === 'bank').id);
-  assert.ok(POOL.filter((q) => q.src === 'recall').every((q) => /#r\d$/.test(q.id) && q.topic && q.level >= 1));
+test('the pool: the bank only (no lesson question, whatever the lessons hold); bank ids are lesson#b<n>; no bank, no pool', () => {
+  assert.equal(POOL.length, 64);
+  assert.ok(POOL.every((q) => q.src === 'bank' && isBankQuestion(q.id) && q.id === `${q.source.lesson}#${q.id.split('#')[1]}`));
+  assert.equal(bankQuestionId(BIG.items[0]), POOL[0].id);
   assert.equal(new Set(POOL.map((q) => q.id)).size, POOL.length);
-  // No bank: recall alone.
-  assert.ok(testPool(M, modLessons, null).every((q) => q.src === 'recall'));
+  assert.ok(POOL.every((q) => !/#r\d+$/.test(q.id)), 'no recall id');
+  assert.deepEqual(testPool(M, modLessons, null), []);
 });
 
 test('level quotas: a topic test weights toward the higher levels; level N puts half on level N', () => {
@@ -121,8 +128,8 @@ test('a topic test: 12 items of that topic, weighted to the higher levels, some 
   assert.ok(qs.every((q) => q.topic === 'alpha'));
   const per = [1, 2, 3, 4].map((l) => qs.filter((q) => q.level === l).length);
   assert.ok(per[3] >= per[0], `Expert at least as many as Basis: ${per}`);
-  const bank = qs.filter((q) => q.src === 'bank').length;
-  assert.ok(bank >= 4 && bank <= 7, `bank share ${bank}/12`);
+  assert.ok(qs.every((q) => q.src === 'bank'), 'nothing from the lessons');
+  assert.ok(qs.filter((q) => q.variant).length <= 2, 'variants at most 20 percent of 12');
   assert.ok(new Set(qs.map(kindOf)).size >= 3, 'a mix of kinds');
 });
 
@@ -170,11 +177,52 @@ test('a small pool gives a shorter test, never a repeated item; an empty pool gi
   assert.deepEqual(composeTest(spec, [], { attempt: 0 }), []);
 });
 
-test('a module without a bank is tested on its recall questions', () => {
+test('a module without a bank has no questions at all: no fallback to its lessons', () => {
   const pool = testPool(M, modLessons, null);
-  const qs = composeTest(specOf(M, 'tiny.mod/level/2'), pool, { attempt: 0 });
-  assert.equal(qs.length, 18);
-  assert.ok(qs.every((q) => q.src === 'recall'));
+  assert.deepEqual(composeTest(specOf(M, 'tiny.mod/level/2'), pool, { attempt: 0 }), []);
+});
+
+test('variants: at most 20 percent of one attempt, new items first, whatever the attempt', () => {
+  for (const id of ['tiny.mod/topic/alpha', 'tiny.mod/level/1', 'tiny.mod/level/2', 'tiny.mod/level/3', 'tiny.mod/level/4']) {
+    const spec = specOf(M, id);
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const qs = composeTest(spec, POOL, { attempt });
+      assert.ok(qs.filter((q) => q.variant).length <= Math.floor(spec.size * 0.2), `${id} attempt ${attempt}`);
+    }
+  }
+  // Plenty of new items: no variant is chosen at all.
+  assert.equal(composeTest(specOf(M, 'tiny.mod/level/4'), POOL, { attempt: 0 }).filter((q) => q.variant).length, 0);
+  // Only variants in the pool: no test (a test of variants alone is 100 percent variants).
+  const only = POOL.filter((q) => q.variant);
+  const spec = specOf(M, 'tiny.mod/level/4');
+  assert.deepEqual(composeTest(spec, only, { attempt: 0 }), []);
+  // Not enough new items: variants fill up to a fifth of the shorter test and no further.
+  const mixed = [...POOL.filter((q) => !q.variant).slice(0, 10), ...only];
+  const qs = composeTest(spec, mixed, { attempt: 0 });
+  assert.equal(qs.filter((q) => q.variant).length, 2);
+  assert.equal(qs.length, 12);
+  // Enough new items for a full test with room: up to a fifth of the size.
+  const qs16 = composeTest(spec, [...POOL.filter((q) => !q.variant).slice(0, 16), ...only], { attempt: 0 });
+  assert.equal(qs16.filter((q) => q.variant).length, 4);
+  assert.equal(qs16.length, 20);
+});
+
+test('variants stay at most 20 percent of the attempt as it is, also when the pool makes it shorter', () => {
+  const only = POOL.filter((q) => q.variant);
+  const spec = specOf(M, 'tiny.mod/level/4');
+  // 6 new items and plenty of variants: a test of n items holds at most floor(n / 5) variants.
+  for (const nNew of [0, 1, 3, 4, 6, 8, 10, 12, 15]) {
+    const pool = [...POOL.filter((q) => !q.variant).slice(0, nNew), ...only];
+    const qs = composeTest(spec, pool, { attempt: 0 });
+    const v = qs.filter((q) => q.variant).length;
+    assert.ok(v <= Math.floor(qs.length * 0.2), `${nNew} new: ${v} variants in ${qs.length}`);
+    assert.equal(qs.length - v, Math.min(nNew, spec.size), `${nNew} new: every new item is used`);
+  }
+  // A topic test with a short topic pool.
+  const topic = specOf(M, 'tiny.mod/topic/alpha');
+  const alpha = [...POOL.filter((q) => q.topic === 'alpha' && !q.variant).slice(0, 4), ...only.filter((q) => q.topic === 'alpha')];
+  const qs = composeTest(topic, alpha, { attempt: 0 });
+  assert.ok(qs.filter((q) => q.variant).length <= Math.floor(qs.length * 0.2), `${qs.filter((q) => q.variant).length} of ${qs.length}`);
 });
 
 // ---- score ----
@@ -245,23 +293,12 @@ test('applyTest: the record keeps the best, the last, the attempts, the day, the
   assert.deepEqual(r3.state.courses.tiny.sessions[0], { day: '2026-11-23', kind: 'test', testId: spec.id, moduleId: 'tiny.mod', correct: 0, total: qs.length, ts: NOW + 9 });
 });
 
-test('applyTest (Q5 A): recall answers are scheduled like a due session; bank answers never join the review pile', () => {
+test('applyTest: bank answers never join the review pile', () => {
   const spec = specOf(M, 'tiny.mod/level/4');
   const qs = questionsOf(spec);
-  const recall = qs.filter((q) => q.src === 'recall');
-  const bank = qs.filter((q) => q.src === 'bank');
-  assert.ok(recall.length > 0 && bank.length > 0);
-  const seed = { ...withLessons(ALL), courseReviews: { [`nl|${recall[0].id}`]: { box: 2, due: '2026-11-25', lesson: 'x', subject: 'tiny' }, [`nl|${recall[1].id}`]: { box: 2, due: TODAY, lesson: 'x', subject: 'tiny' } } };
-  const results = Object.fromEntries(qs.map((q) => [q.id, true]));
-  results[recall[2].id] = false;
-  const r = applyTest(seed, { subject: 'tiny', testId: spec.id, questions: qs, results, lang: 'nl' }, TODAY, NOW);
-  const rv = r.state.courseReviews;
-  assert.equal(rv[`nl|${recall[0].id}`].box, 2, 'right before its due date does not climb');
-  assert.equal(rv[`nl|${recall[1].id}`].box, 3, 'right on a due question climbs a box');
-  assert.equal(rv[`nl|${recall[2].id}`].box, 1, 'a miss goes to box 1');
-  assert.ok(recall.slice(3).every((q) => rv[`nl|${q.id}`] && rv[`nl|${q.id}`].box === 2), 'a first right answer starts at box 2');
-  assert.ok(bank.every((q) => !Object.keys(rv).some((k) => k.endsWith(q.id))), 'no bank item in the review pile');
-  assert.equal(Object.keys(rv).filter((k) => /#b\d+$/.test(k)).length, 0);
+  assert.ok(qs.length > 0 && qs.every((q) => q.src === 'bank'));
+  const r = applyTest(withLessons(ALL), { subject: 'tiny', testId: spec.id, questions: qs, results: allRight(qs), lang: 'nl' }, TODAY, NOW);
+  assert.deepEqual(Object.keys(r.state.courseReviews || {}), []);
 });
 
 // ---- medals: the final test (Q4 A) ----
@@ -316,6 +353,24 @@ test('the pick: once the lessons are done and an open test exists, the next step
 test('the pick: lessons first; a test only after the lesson steps', () => {
   const st = withLessons(ALPHA);
   assert.equal(courseTodayPick(st, 'tiny', 'nl', TODAY, [M]).reason, 'lesson');
+});
+
+test('the pick: a module without a bank has no test to offer, between modules or after the lessons', () => {
+  const at = BANKS.indexOf('tiny.mod');
+  BANKS.splice(at, 1);
+  try {
+    assert.deepEqual(openTests(withLessons(ALL), 'tiny', [M]), [], 'no open test without a bank');
+    assert.equal(testPick(allDoneState(), 'tiny', TODAY, [M]), null);
+    assert.notEqual(courseTodayPick(allDoneState(), 'tiny', 'nl', TODAY, [M]).reason, 'test');
+    // An old record of a recall-only test of a bankless module is not offered either.
+    const old = { 'tiny.mod/level/1': { best: 50, last: 50, attempts: 1, lastDay: '2026-11-01', byTopic: {}, items: ['tiny.mod.a1#r0'] } };
+    assert.equal(testPick(allDoneState({ tests: old }), 'tiny', TODAY, [M]), null);
+  } finally { BANKS.splice(at, 0, 'tiny.mod'); }
+  // Engineering modules without a bank (eng.gridbasics has one since 6 Dec): every lesson passed, the next step is never a test.
+  const eng = MODULES.filter((m) => m.subject === 'eng' && !BANKS.includes(m.id));
+  const done = Object.fromEntries(eng.flatMap((m) => m.lessons).map((id) => [id, { passed: 1, situation: { ts: 1 }, sayIt: 1 }]));
+  const st = { ...defaultState(), courses: { ...defaultState().courses, eng: { lessons: done, sessions: [] } } };
+  assert.notEqual(courseTodayPick(st, 'eng', 'nl', TODAY).reason, 'test');
 });
 
 test('the pick: never tried first; then the lowest last score; then the oldest; at most one a day', () => {
@@ -544,12 +599,12 @@ test('sync mergeTests: a full tie (same day, same attempts) merges to the same r
   assert.deepEqual(mergeTests(a, b).x, R(80, 70, 2, TODAY, ['p']));
 });
 
-test('reviews and the daily limit (F3): test answers are scheduled but do not use up the limit', () => {
+test('reviews and the daily limit (F3): test answers are not scheduled and do not use up the limit', () => {
   const spec = specOf(M, 'tiny.mod/level/4');
   const qs = questionsOf(spec);
   const st = { ...withLessons(ALL), settings: { ...defaultState().settings, reviewCap: 10 } };
   const r = applyTest(st, { subject: 'tiny', testId: spec.id, questions: qs, results: {}, lang: 'nl' }, TODAY, NOW);
-  assert.ok(Object.keys(r.state.courseReviews).length > 0, 'the recall answers were scheduled');
+  assert.equal(Object.keys(r.state.courseReviews || {}).length, 0, 'bank answers join no reviews');
   assert.equal(reviewsToday(r.state, 'tiny', TODAY), 0);
   assert.equal(reviewsLeftToday(r.state, 'tiny', TODAY), 10);
 });
@@ -579,7 +634,10 @@ test('the screen (ruling 2): the score is written when the last question is answ
   // Closed one question before the end: nothing stored.
   const early = make();
   const r1 = document.createElement('div');
-  await run(early.app, r1, levelSize(1) - 1);
+  const realBank = await loadBank('pm.plan', 'nl');
+  const nQ = composeTest(specOf(REAL, 'pm.plan/level/1'), testPool(REAL, [], realBank), { attempt: 0 }).length;
+  assert.ok(nQ >= 4, `the real bank gives a level 1 test of ${nQ}`);
+  await run(early.app, r1, nQ - 1);
   assert.ok(r1.querySelector('.quiz-card'), `still asking: ${r1.textContent.slice(0, 300)}`);
   r1.querySelector('header .icon-btn').click();
   assert.deepEqual(Object.keys(early.app.state.courses.pm.tests || {}), []);
@@ -596,8 +654,130 @@ test('the screen (ruling 2): the score is written when the last question is answ
   assert.equal(full.app.state.courses.pm.tests['pm.plan/level/1'].attempts, 1, 'Finish does not score again');
 });
 
+test('the screen: a module without a bank says the test is coming and starts nothing', () => {
+  // Any Engineering module without a bank will do; picked live so a new bank does not break this test.
+  const bare = MODULES.find((m) => m.id.startsWith('eng.') && !hasBank(m.id));
+  assert.ok(bare, 'an Engineering module without a bank exists');
+  for (const [t, lang, text] of [[tNl, 'nl', 'De oefentoets voor deze module komt eraan.'], [tEn, 'en', 'The practice test for this module is coming.']]) {
+    const { app, calls } = fakeApp({ t, lang });
+    const root = document.createElement('div');
+    renderTest(app, { subject: 'eng', moduleId: bare.id, testId: `${bare.id}/level/1`, from: 'module' }, root);
+    assert.ok(root.textContent.includes(text), root.textContent);
+    assert.equal(root.querySelector('.test-start'), null);
+    assert.deepEqual(calls, []);
+  }
+});
+
 test('i18n (review): the new-test reason and the gold rule exist in nl and en', () => {
   for (const k of ['courseWhy_testNew']) { assert.notEqual(tNl(k), k); assert.notEqual(tEn(k), k); }
   assert.match(tNl('medalHow_gold'), /eindtoets/);
   assert.match(tEn('medalHow_gold'), /final test/);
+});
+
+// ---- 12 Dec (queue item 5): modules without a bank ----
+const NOBANK = MODULES.find((m) => m.subject === 'eng' && !hasBank(m.id));
+const nobankState = () => {
+  const st = defaultState();
+  return { ...st, courses: { ...st.courses, eng: { ...st.courses.eng, lessons: Object.fromEntries(NOBANK.lessons.map((id) => [id, { passed: 1 }])) } } };
+};
+
+test('the level chip of a module without a bank says "komt eraan", is muted and is not marked new; it may still open the coming screen', () => {
+  const rows = levelTests(nobankState(), NOBANK);
+  assert.ok(rows[0].open, 'the test itself is open by the rules');
+  const opened = [];
+  const chip = testChip(tNl, rows[0], (id) => opened.push(id), NOBANK, 'nl');
+  assert.match(chip.textContent, /komt eraan/);
+  assert.match(chip.className, /coming/);
+  assert.doesNotMatch(chip.getAttribute('aria-label'), /nog niet gedaan/);
+  assert.match(chip.getAttribute('aria-label'), /komt eraan/);
+  chip.click();
+  assert.deepEqual(opened, [rows[0].id]);
+  assert.match(testChip(tEn, rows[0], () => {}, NOBANK, 'en').textContent, /coming/);
+  // A module with a bank is unchanged.
+  const real = levelTests(REALPASSED(REAL.lessons), REAL)[0];
+  assert.doesNotMatch(testChip(tNl, real, () => {}, REAL, 'nl').textContent, /komt eraan/);
+  assert.match(testChip(tNl, real, () => {}, REAL, 'nl').getAttribute('aria-label'), /nog niet gedaan/);
+});
+
+test('the test row of a module without a bank shows every open chip as coming', () => {
+  const el = testRows(tNl, nobankState(), NOBANK, () => {}, 'nl');
+  assert.ok(el.querySelectorAll('.test-chip.coming').length >= 1);
+  assert.doesNotMatch(el.textContent, /nog niet gedaan/);
+});
+
+test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
+  const topic = REAL.topics[0];
+  const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
+  const opened = [];
+  const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => opened.push('t') });
+  const stop = el.querySelector('.path-test');
+  assert.match(stop.className, /coming/);
+  assert.match(stop.textContent, /straks/);
+  assert.doesNotMatch(stop.getAttribute('aria-label'), /nog niet gedaan/);
+  stop.click();
+  assert.deepEqual(opened, ['t']);
+  const en = topicPath(tEn, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => {} });
+  assert.match(en.querySelector('.path-test').textContent, /soon/);
+});
+
+test('the screen: fewer than MIN_ITEMS questions is a neutral "not enough questions yet", not a connection error, and no bank failure', async () => {
+  const loads = [];
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: () => Promise.resolve({ lessons: [] }),
+    loadBank: (id, lang, attempt) => { loads.push(attempt || 0); return Promise.resolve({ items: [] }); },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  const start = root.querySelector('.test-start');
+  start.click(); await tick(); await tick();
+  assert.match(root.textContent, /nog niet genoeg vragen/);
+  assert.doesNotMatch(root.textContent, /verbinding/);
+  start.click(); await tick(); await tick();
+  assert.ok(loads.every((a) => a === 0), `no retry counter was raised: ${loads}`);
+});
+
+test('the screen: a real load failure still says to check the connection and raises the retry counter', async () => {
+  const loads = [];
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: () => Promise.resolve({ lessons: [] }),
+    loadBank: (id, lang, attempt) => { loads.push(attempt || 0); return Promise.reject(new Error('offline')); },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  const start = root.querySelector('.test-start');
+  start.click(); await tick(); await tick();
+  assert.match(root.textContent, /verbinding/);
+  start.click(); await tick(); await tick();
+  assert.deepEqual(loads, [0, 1]);
+});
+
+test('gold for a module without a bank: the note says the practice test is coming; modules with a bank show none', async () => {
+  const { goldNote } = await import('../src/ui/flairui.js');
+  assert.match(goldNote(tNl, NOBANK, null), /komt eraan/);
+  assert.match(goldNote(tEn, NOBANK, 'silver'), /coming/);
+  assert.equal(goldNote(tNl, NOBANK, 'gold'), null, 'gold already earned: nothing to explain');
+  assert.equal(goldNote(tNl, REAL, null), null);
+  // How gold is earned is unchanged: still the final test (or an old perfect check), nothing else.
+  assert.equal(medalFor(realState({}, true), REAL), 'silver');
+});
+
+test('the module screen shows the gold note for a module without a bank only', async () => {
+  const { renderModule } = await import('../src/ui/modulescreen.js');
+  const show = (moduleId, subject) => {
+    const { app } = fakeApp();
+    const root = document.createElement('div');
+    renderModule(app, { subject, moduleId }, root);
+    return root;
+  };
+  assert.ok(show(NOBANK.id, 'eng').querySelector('.gold-note'));
+  assert.equal(show(REAL.id, 'pm').querySelector('.gold-note'), null);
+});
+
+test('i18n: the coming strings exist in nl and en', () => {
+  for (const k of ['testChipComing', 'testStopComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
+    assert.notEqual(tNl(k), k, `nl ${k}`);
+    assert.notEqual(tEn(k), k, `en ${k}`);
+  }
 });

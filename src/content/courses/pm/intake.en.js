@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.intake.ask',
       gist: 'Clients arrive with a solution or a symptom; separate symptom, problem and goal, and look first for the cause underneath.',
-      film: 'pm.intake.firsttalk',
       title: 'What they ask vs what they need',
       pre: [
         {
@@ -88,7 +87,6 @@ export default {
     {
       id: 'pm.intake.firsttalk',
       gist: 'Let the client talk 70 to 80% of a first meeting, paraphrase what you hear, and leave with a date for the next step.',
-      film: 'pm.intake.firsttalk',
       title: 'The first conversation',
       pre: [
         {
@@ -341,7 +339,6 @@ export default {
       id: 'pm.intake.stakeholders',
       gist: 'Map four roles: sponsor, process owner, users and blockers; whoever can make you fail is rarely on the org chart.',
       pictures: [{ id: 'pm.intake.stakeholders.grid', after: 1, alt: 'Grid of influence and interest: high on both involve weekly, high influence and low interest keep satisfied, low influence and high interest keep informed, low on both watch.' }],
-      film: 'pm.intake.stakeholders',
       title: 'Who decides, who can stop it',
       pre: [
         {
@@ -426,7 +423,6 @@ export default {
     {
       id: 'pm.intake.start',
       gist: 'In the first weeks do two things at once: quick wins that come from the people and a base of data plan, roles and rhythm.',
-      film: 'pm.run.rhythm',
       title: 'The first weeks',
       pre: [
         {
@@ -674,7 +670,6 @@ export default {
     {
       id: 'pm.intake.done',
       gist: 'Write the goal in one sentence: from X to Y, by a date, measured how, from a baseline nobody can dispute.',
-      film: 'pm.plan.wbs',
       title: 'Defining done',
       pre: [
         {

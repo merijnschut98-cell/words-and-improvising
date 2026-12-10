@@ -2,14 +2,13 @@
 import { h, enableOnFail } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, realWeekEntry, progressBar } from './home.js';
-import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf } from '../content/courses/index.js';
+import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn } from './guide.js';
-import { filmButton } from './film.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday, partsDone } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
-import { medalSeal, metaSeal, moduleEndModel, guideGreeting } from './flairui.js';
+import { medalSeal, metaSeal, moduleEndModel, guideGreeting, goldNote } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
 import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
@@ -29,7 +28,15 @@ export function placeLabel(t, lang, lessonId, modules = MODULES) {
 
 // The why line of a course pick: a topic lesson names its topic and level, a
 // lesson elsewhere its module.
+// A split lesson says which micro lesson comes next (resume), or how many it has (fresh).
+const partWhy = (t, pick) => (pick.part && pick.lessonId ? ` · ${pick.part.resume ? t('partOf', pick.part.index + 1, pick.part.total) : t('partsCount', pick.part.total)}` : '');
+
 export function pickWhy(t, lang, pick, meta, modules = MODULES) {
+  if (pick.part && pick.reason === 'lesson') return pickWhyBase(t, lang, { ...pick, part: undefined }, meta, modules) + partWhy(t, pick);
+  return pickWhyBase(t, lang, pick, meta, modules);
+}
+
+function pickWhyBase(t, lang, pick, meta, modules = MODULES) {
   if (pick.reason === 'test' && meta) {
     const spec = specOf(meta, pick.testId);
     return spec ? `${courseWhy(t, pick)} · ${testLabel(t, meta, spec, lang)}` : courseWhy(t, pick);
@@ -60,17 +67,21 @@ function todayCard(app, subject, pick) {
   const what = h('p', { class: 'today-what' }, ico(COURSE_ICON[pick.reason]), ' ',
     meta ? modTitle(app, meta) : t(`courseWhat_${pick.reason}`, pick.count || 0));
   // The lesson title lives in the module file: fill it in once it is loaded.
+  const why = h('p', { class: 'muted small today-why' }, pickWhy(t, app.lang, pick, meta));
   if (pick.lessonId && meta) {
     app.openModule(subject, meta.id).then((mod) => {
       const l = mod.lessons.find((x) => x.id === pick.lessonId);
       if (l && what.isConnected) what.replaceChildren(ico(COURSE_ICON[pick.reason]), ' ', l.title);
+      // the micro lesson's title lives in the module file too
+      const part = pick.part && pick.part.resume && l && l.parts && l.parts[pick.part.index];
+      if (part && why.isConnected) why.textContent = `${why.textContent} · ${part.title}`;
     }).catch(() => {});
   }
   return h('section', { class: 'card today-card course-today' },
     h('p', { class: 'today-label' }, t('courseNext')),
     what,
     // All done: Andon above already says the done sentence; with him off, the card says it.
-    pick.reason === 'done' && guideOn(app.state) ? null : h('p', { class: 'muted small today-why' }, pickWhy(t, app.lang, pick, meta)),
+    pick.reason === 'done' && guideOn(app.state) ? null : why,
     pick.reason === 'done' ? null : h('button', {
       class: 'btn btn-primary today-go',
       onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, openPick(app, subject, pick)); },
@@ -117,7 +128,7 @@ const openLesson = (app, meta) => (lessonId) => app.go('lesson', { subject: meta
 function topicTest(app, meta, topic) {
   if (!topic.done) return null;
   const st = testStatus(app.state, meta, specOf(meta, topicTestId(meta.id, topic.id)));
-  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
+  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, coming: !st.record && !hasBank(meta.id), onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
 }
 
 // A topic module's topics: one row per topic with its path of levels, from the
@@ -164,7 +175,8 @@ function topicModuleRow(app, meta) {
 // replaces the module check (the check screen stays for old links and records).
 export function moduleEnd(app, meta) {
   const end = moduleEndModel(app.state, meta, app.today());
-  return h('div', { class: 'path-end' }, medalSeal(app.t, end.tier, 24));
+  const note = goldNote(app.t, meta, end.tier);
+  return h('div', { class: 'path-end' }, medalSeal(app.t, end.tier, 24), note ? h('p', { class: 'muted small gold-note' }, note) : null);
 }
 
 // The row of level tests under the topics of the module screen.
@@ -181,10 +193,12 @@ function moduleRow(app, meta) {
   const fill = () => app.openModule(meta.subject, meta.id).then((mod) => {
     list.replaceChildren(...mod.lessons.map((l) => {
       const p = lessons[l.id] || {};
+      const ids = partsOf(meta, l.id);
+      const some = ids && !p.passed ? partsDone(lessons, l.id, ids) : 0;
       return h('button', {
         class: `lesson-row${p.passed ? ' passed' : ''}`,
         onclick: () => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId: l.id }),
-      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', {}, l.title));
+      }, ico(p.passed ? 'circle-check' : 'circle'), h('span', {}, l.title), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
     }));
   }).catch(() => list.replaceChildren(h('p', { class: 'note' }, t('loadError'))));
   return h('details', { class: 'module', ontoggle: (e) => { if (e.currentTarget.open && !list.childElementCount) fill(); } },
@@ -235,15 +249,13 @@ function zoneSection(app, group, open) {
     group.modules.map((m) => moduleRow(app, m)));
 }
 
-// The blocks of a subject home, top to bottom. A subject with a map shows it
-// first (v17), then the next step, and a row of field films before the tracks.
+// The blocks of a subject home, top to bottom. "Your next step" comes first, directly below the
+// Andon, on phone and desktop (12 Dec). A subject with a map shows it next (v17). The fields are
+// listed once, as the field cards (tracks); a field's film lives in its modules' screens.
 // The XP left for the daily goal is Andon's line in the greeting above these.
 export const homeOrder = (subject, hasMap) => (hasMap
-  ? ['map', 'next', 'quick', 'due', 'fields', 'tracks']
+  ? ['next', 'map', 'quick', 'due', 'tracks']
   : ['next', 'quick', 'due', 'tracks']);
-
-// The subject's fields that have a film of their own, in the order of FIELDS.
-export const fieldFilms = (subject, fields = FIELDS) => fields.filter((f) => f.subject === subject && f.film);
 
 // The drawn map in a card; every place opens its module screen. The place of
 // "Your next step" is marked. The map shows no progress.
@@ -257,17 +269,6 @@ function mapCard(app, subject, map, pick) {
       next: mapNextModule(pick, app.state.courseReviews, app.today(), subject, app.lang, moduleOf),
       onPlace: (moduleId) => app.go('module', { subject, moduleId }),
     }));
-}
-
-// One compact entry per field film: the field's title, then the film button.
-// It opens the rendered video in place, as the module intro does; the HTML film
-// only when there is no video, the field's blurb when neither loads.
-function fieldsRow(app, subject) {
-  const films = fieldFilms(subject);
-  if (!films.length) return null;
-  return h('section', { class: 'field-films' }, films.map((f) => h('div', { class: 'field-film' },
-    h('span', { class: 'field-film-title' }, f.title[app.lang] || f.title.en),
-    filmButton(app, f.film, null, { video: true, text: () => h('p', { class: 'muted small' }, f.blurb[app.lang] || f.blurb.en) }))));
 }
 
 // The due card (v18 F3): skipped today it turns quiet with a way back in; with the
@@ -307,7 +308,6 @@ export function courseHome(app, subject) {
       h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
       realWeekEntry(app, true)),
     due: () => dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' }),
-    fields: () => fieldsRow(app, subject),
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };
   return h('main', { class: `screen home course-home course-${subject}` },

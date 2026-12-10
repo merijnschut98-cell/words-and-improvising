@@ -5,7 +5,6 @@ export default {
     {
       id: 'pm.portfolio.programme',
       gist: 'A programme steers projects together that deliver one outcome none of them reaches alone; programmes mostly go wrong at the seams between projects.',
-      film: 'pm.portfolio.prioritise',
       title: 'Programme or project',
       pre: [
         {
@@ -345,7 +344,6 @@ export default {
     {
       id: 'pm.portfolio.prioritise',
       gist: 'Score projects on value, effort, risk and fit, and rank by value per scarce day, because the bottleneck is usually scarce experts, not money.',
-      film: 'pm.portfolio.prioritise',
       title: 'Prioritising the portfolio',
       pre: [
         {
@@ -429,7 +427,6 @@ export default {
     {
       id: 'pm.portfolio.capacity',
       gist: 'Build a capacity matrix of the scarce people with their real available days, because a few overbooked rows often explain most of the delay.',
-      film: 'pm.portfolio.prioritise',
       title: 'The same experts everywhere',
       pre: [
         {
@@ -685,7 +682,6 @@ export default {
     {
       id: 'pm.portfolio.governance',
       gist: 'Set down in advance who decides what, with tolerances, and have a steering group take decisions instead of hearing updates.',
-      film: 'pm.run.escalation',
       title: 'Governance that decides',
       pre: [
         {
@@ -1024,7 +1020,6 @@ export default {
     {
       id: 'pm.portfolio.benefits',
       gist: 'A project delivers output; the line owns outcomes and benefits, so name the benefit owner and fix the baseline before you start.',
-      film: 'pm.portfolio.benefits',
       title: 'From output to benefit',
       pre: [
         {

@@ -72,7 +72,7 @@ test('mapFor: Engineering has its map now, with a phone layout, and no road', ()
   assert.equal(engMap.subject, 'eng');
   assert.deepEqual(engMap.routes || [], []);
   assert.deepEqual(phone.routes || [], []);
-  assert.deepEqual(homeOrder('eng', true), ['map', 'next', 'quick', 'due', 'fields', 'tracks']);
+  assert.deepEqual(homeOrder('eng', true), ['next', 'map', 'quick', 'due', 'tracks']);
 });
 
 test('both layouts pass checkMap: 26 places, every module once, inside its zone, no overlaps', () => {

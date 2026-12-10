@@ -877,7 +877,6 @@ export default {
     {
       id: 'eng.switchgear.safety',
       gist: 'Spanningsloos werken volgt de vijf veiligheidsregels altijd in volgorde; wie een stap overslaat omdat “hij echt uit is”, riskeert een ernstig ongeval.',
-      film: 'eng.switchgear.fiverules',
       title: 'Veilig werken: de vijf veiligheidsregels en NEN 3140',
       pre: [
         {

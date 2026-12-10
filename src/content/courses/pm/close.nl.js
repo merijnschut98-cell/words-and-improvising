@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.close.results',
       gist: 'Een resultaat claim je met een nulmeting die hetzelfde gemeten is als erna, en uren zijn alleen geld als er iets verandert in de boeken.',
-      film: 'pm.close.results',
       title: 'Resultaat aantonen',
       pre: [
         {
@@ -350,7 +349,6 @@ export default {
     {
       id: 'pm.close.acceptance',
       gist: 'Spreek meetbare acceptatiecriteria vooraf af, laat de sponsor ze afvinken, en zet wat niet af is op een openpuntenlijst met eigenaar.',
-      film: 'pm.land.handover',
       title: 'Formele acceptatie',
       pre: [
         {

@@ -283,3 +283,51 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-04 | D2 DMAIC map mechanism (resumed after limit) | opus | ~75 | - | - | done (fce52ef on dmaic-d2), 16 tests added, held until D3; opus review next |
 | 2026-12-04 | Opus review of D2 map mechanism | opus | - | - | - | passed after two fixes (4655f80); other maps byte-identical, D3 simulated; held until D-int |
 | 2026-12-04 | D2b route lessons for the DMAIC road | sonnet | - | - | - | done (044a3c1 on dmaic-d2b); 2 film tests red (pm.approach.intro asserts old terms), held; review next |
+| 2026-12-04 | Review of D2b route lessons | sonnet | 25 | 2.5 min | 138k | passed after fixes (5345e7b); b6 and two lesson keys shortened, leftover "stage" wording; D2 and D2b merged on dmaic-int (8edbe12) |
+| 2026-12-04 | D3a build pm.measure | sonnet | 147 | 42 min | 99k | done (d879024 on dmaic-d3a); field film needs a Measure station; opus review next |
+| 2026-12-04 | Opus review of pm.measure (D3a) | opus | 88 | 16 min | 331k | passes after fixes (53a524b); Little, GRR, Cpk, percentile, run rule facts fixed, running example aligned; caught that Q4 B (delivery lesson) was not built |
+| 2026-12-06 | pm.measure delivery lesson per Q4 B (resumed after limit) | sonnet | - | - | - | done (4fd218c on d3a-delivery); enough content moved to plan and people, 5 bank items added; review next |
+| 2026-12-06 | Review of pm.measure delivery lesson | sonnet | 25 | 2 min | 121k | sound (69324d1); b42/b43 sources fixed; D3a merged into dmaic-int (6a4f60d) |
+| 2026-12-06 | D3b build pm.analyse | sonnet | 155 | 38 min | 293k | built (7ca6a3b on dmaic-d3b, committed by the integrator after the permission check refused the agent); review next |
+| 2026-12-06 | Review of pm.analyse (D3b) | sonnet | 97 | 15 min | 360k | passed after fixes (e7f1bd4); running example reconciled (3.6 days = 2.5 + 1.1), numbers, p-value wording, Dutch titles and house terms, key positions spread; merged into dmaic-int (545ee34) |
+| 2026-12-06 | Rebuild and render pm.approach.intro and pm.field.lifecycle | sonnet | - | - | - | stopped at the pause (Merijn); WIP aea7b36 on dmaic-films, tests green, lifecycle render and film review open |
+| 2026-12-06 | Film triage list (read-only) | haiku | 16 | 3 min | 146k | done: Projects 12 keep / 70 remove, Engineering 118 keep / 26 remove (lesson rows); 35 films without a rendered video; awaiting Merijn |
+| 2026-12-06 | Remove films per triage | sonnet | 45 | 6 min | 122k | done: 74 Projects and 26 Engineering lesson films off, 51 unused film pages dropped; Engineering commit (8e6f30f) by the integrator after the permission check refused it; focused review next |
+| 2026-12-06 | Focused review of film removal | sonnet | 11 | 1 min | 103k | sound, no fixes; borderline lessons checked in en, six-lesson spot-check skipped (film asserts already pin the points in the text); merged |
+| 2026-12-06 | Practice test no-repetition rule (resumed after limit) | sonnet | 13 | 2 min | 151k | done, 1350 pass; no copies found in the 8 Projects banks; opus review next |
+| 2026-12-06 | Review of practice test no-repetition rule (shared code) | opus | 52 | 7 min | 167k | fix first: 6 bugs fixed (openTests offered bankless tests, variant cap on real size, AI top-up, number-stripped copy check found 4 copies, variant ids, real-bank test); merged |
+| 2026-12-06 | Bank eng.gridbasics (40 items per language, 3 variants) | sonnet | 71 | 17 min | 304k | done, 1356 pass; b16 load-shedding order flagged; review next |
+| 2026-12-06 | Review of bank eng.gridbasics | sonnet | 39 | 9 min | 250k | fix first: 10 items rewritten (b16 load shedding, b3/b22/b32/b14/b17/b9/b34/b13 too close to lessons, b23 variant numbers); merged |
+| 2026-12-06 | Bank eng.switchgear (40 items per language, 0 variants) | sonnet | 51 | 18 min | 325k | done, 1357 pass; F-gas and NEN 3840 facts flagged; review next |
+| 2026-12-06 | Review of bank eng.switchgear | sonnet | 47 | 9 min | 258k | fix first: 7 items too close to lessons rewritten, F-gas checked on EUR-Lex (putting into operation), b10/b11/b28 assumptions stated; merged |
+| 2026-12-06 | Bank eng.transformers (40 items per language, 0 variants) | sonnet | 57 | 19 min | 351k | done, 1358 pass; listed lesson items first; review next |
+| 2026-12-06 | Review of bank eng.transformers | sonnet | 41 | 9 min | 231k | fix first: 10 items too close to lesson sums rewritten, lesson numbers changed in 4, real Tier 2 limits in b36, nl units; merged |
+| 2026-12-07 | Bank eng.power (40 items per language, 0 variants; resumed after limit) | sonnet | 23 (resume) | 8 min | 318k | done, 1359 pass; review next |
+| 2026-12-07 | Review of bank eng.power | sonnet | 45 | 16 min | 314k | fix first: 15 items rewritten (lesson copies), 2 factual errors (b37 dew point, b38 incoherent stem), 6 smaller fixes; merged |
+| 2026-12-07 | Bank eng.fluids (40 items per language, 0 variants) | sonnet | 60 | 24 min | 104k | done, 1360 pass; review next |
+| 2026-12-07 | Review of bank eng.fluids (resumed after limit) | sonnet | 19 (resume) | 3 min | 200k | pass with fixes: 3 lesson echoes rewritten (b5, b23, b32), b22 wording; steam values confirmed; merged |
+| 2026-12-07 | Bank eng.gridops (40 items per language, 0 variants) | sonnet | 63 | 22 min | 360k | done, 1361 pass; flagged a possible lesson error on compensation; review next |
+| 2026-12-07 | Review of bank eng.gridops (with the new calculation cap) | sonnet | 61 | 14 min | 298k | fix first: 18 items rewritten, 3 changed; calculation items down to 2; compensation lesson checked against Netcode 8.8, correct (13 h is EUR 55); unconfirmed lesson facts no longer carry an item; merged |
+| 2026-12-07 | Calculation cap validator (ratchet) + eng.gridbasics rewrite to 2 calculation items | sonnet | 51 | 9 min | 200k | done, 1364 pass; 9 items replaced; validator checked by the integrator |
+| 2026-12-07 | Review of the gridbasics calculation rewrite (9 items) | sonnet | 21 | 3 min | 131k | 2 items reworked (b12 re-skin of a recall, b29 unconfirmed 2027 tariff claim); merged |
+| 2026-12-09 | eng.switchgear bank rewrite to 2 calculation items | sonnet | 38 | 11 min | 253k | done, 1364 pass; 14 items replaced, removed from the calc pending list |
+| 2026-12-09 | Review of the switchgear calculation rewrite | sonnet | 30 | 6 min | 174k | sound with fixes: b5 defensible distractor, b9 and b33 lesson echoes, b20 GWP basis, b39 premise; merged |
+| 2026-12-10 | Micro-lessons design | opus | ? | ? | ? | done: parts in lessons, append-only recall ids, union sync of parts, XP 15 shared + 5 bonus, 900 ms finish, kinds mix rules, pilot eng.gridbasics; merged |
+| 2026-12-10 | Calc rewrite eng.transformers bank | sonnet | 50 | 12 min | 224k | done: 24 calc items to 2, 21 items replaced; review next |
+| 2026-12-10 | Micro-lessons design (fill-in) | opus | 51 | 9 min | 249k | see line above |
+| 2026-12-10 | Calc rewrite eng.power bank | sonnet | 70 | 16 min | 317k | done: 15 counted (+11 hidden) calc items to 2; review next |
+| 2026-12-10 | Calc rewrite eng.fluids bank | sonnet | 63 | 18 min | 331k | done: 17 counted (+13 hidden) calc items to 2; review next |
+| 2026-12-10 | Review transformers calc rewrite | sonnet | 41 | 9 min | 201k | merge after fixes: 5 items too close to lessons rewritten, distractors fixed; calc 1; merged |
+| 2026-12-10 | Review power calc rewrite | sonnet | 39 | 6 min | 184k | merge after fixes: b13 stem was 'undefined', b22 made one-step, b15/b27 too close to lessons, b12/b24/b39 facts; calc 2; merged |
+| 2026-12-10 | Review fluids calc rewrite | sonnet | 53 | 10 min | 182k | approved after fixes: b13 one step, b39 no sum, b9 lesson example replaced, distractors and key lengths; calc 1; merged. All Engineering banks within the calc cap |
+| 2026-12-10 | Write eng.gridplanning bank | sonnet | 45 | 17 min | 336k | done: 40 items, 1 calc, 0 variants; review running |
+| 2026-12-10 | Build micro-lessons mechanism | sonnet | 94 | 18 min | 102k | done: micro.js, partfinish, applyPart/settleParts, union sync, checkParts, 70 tests; opus review running |
+| 2026-12-10 | Small UI task (home tidy, coming chips, gold note) | sonnet | 69 | 27 min | 209k | done: 5 points, e2e updated; review running |
+| 2026-12-10 | Review eng.gridplanning bank | sonnet | 36 | 9 min | 217k | merge after fixes: 11 items rewritten (7 too close to lessons, b5 MV/LV, b24 years, b40 claim); merged |
+| 2026-12-10 | Review UI home tidy | sonnet | 45 | 15 min | 127k | approve with fix: 320 px sideways scroll on topic path, shorter coming labels; merged. Stale e2e step 'flair: perfect module check' (checkEntry has no caller) noted |
+| 2026-12-10 | Opus review micro-lessons build | opus | 112 | 30 min | 260k | merge after fixes: "null" text in finish moment, part pins now a real guard, split lessons may not keep lesson-level teach, fixture leak; old-client and 3-device merge property tests; e2e/micro.mjs; merged |
+| 2026-12-10 | Split gridbasics topic power (micro pilot) | sonnet | 55 | 10 min | 260k | done: 4 lessons in 5-6 parts, 2 retypes, 1 calc kept; opus review running |
+| 2026-12-10 | Write eng.flow bank | sonnet | 47 | 15 min | 273k | done: 40 items, 1 calc, 0 variants; review running |
+| 2026-12-10 | Review eng.flow bank | sonnet | 51 | 12 min | 254k | rework: 21 of 40 rewritten (echoed lessons); merged |
+| 2026-12-10 | Opus review power topic split | opus | 94 | 16 min | 258k | merge after fixes: derivations removed, load film starts at scene 5, questions moved to the part that teaches them, openers, offline film-part bug in lesson.js; merged |
+| 2026-12-10 | Split gridbasics topic grid | sonnet | 44 | 10 min | 253k | done: 4 lessons in 4-5 parts, module calc at cap 4; review running |

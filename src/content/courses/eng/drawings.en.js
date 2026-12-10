@@ -5,7 +5,6 @@ export default {
     {
       id: 'eng.drawings.views',
       gist: 'A part is drawn in views, sections and details; read the dimensions and never measure with a ruler on a printout.',
-      film: 'eng.drawings.reading',
       title: 'Reading a technical drawing',
       pre: [
         {
@@ -374,7 +373,6 @@ export default {
     {
       id: 'eng.drawings.gdt',
       gist: 'A plus-minus tolerance sets only the size; GD&T adds form and position through a feature control frame and datums, whose order matters.',
-      film: 'eng.drawings.reading',
       title: 'Tolerances on drawings and GD&T',
       pre: [
         {

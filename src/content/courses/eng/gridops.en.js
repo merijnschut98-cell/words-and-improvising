@@ -368,7 +368,6 @@ export default {
     {
       id: 'eng.gridops.switching',
       gist: 'A switching plan is a step-by-step script in fixed order, following the five safety rules: isolate, secure against re-energising, verify dead, earth and short-circuit, screen.',
-      film: 'eng.switchgear.fiverules',
       title: 'Switching plans',
       pre: [
         {

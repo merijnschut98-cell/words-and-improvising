@@ -4,7 +4,6 @@ export default {
     {
       id: 'pm.consult.proposal',
       gist: 'A proposal wins on its first page: start with the client\'s problem in his numbers, and offer two or three options.',
-      film: 'pm.consult.proposal',
       title: 'A proposal that wins',
       pre: [
         {
@@ -88,7 +87,6 @@ export default {
     {
       id: 'pm.consult.pricing',
       gist: 'Price by day rate, value or fixed price, add a risk margin to fixed bids, put extra work in writing, and trade discounts for something.',
-      film: 'pm.consult.proposal',
       title: 'Pricing and scope',
       pre: [
         {

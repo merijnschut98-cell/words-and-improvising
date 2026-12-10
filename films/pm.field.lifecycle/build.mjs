@@ -345,7 +345,7 @@ const spec = {
       id: 's4', level: 1, dur: DURS[3], still: 0.9, title: { nl: 'Meten', en: 'Measure' },
       beats: [
         { nl: 'Het derde station is Meten: hoe het proces nu echt loopt, in een beeld en in getallen.', en: 'The third station is Measure: how the process really runs now, in a picture and in numbers.', focus: ['st-measure', 'teamlead'] },
-        { nl: 'Een aanvraag bij een netbeheerder: {t:Doorlooptijd|doorlooptijd} {n:9} dagen, waarvan {n:3.6} dagen wachten.', en: 'A request at a grid operator: {t:Lead time|lead time} {n:9} days, of which {n:3.6} days waiting.', cue: { Doorlooptijd: 'lead' }, focus: ['lead', 'teamlead'] },
+        { nl: 'Ander proces, een aanvraag bij een netbeheerder: {t:Doorlooptijd|doorlooptijd} {n:9} dagen, waarvan {n:3.6} dagen wachten.', en: 'Other process, a request at a grid operator: {t:Lead time|lead time} {n:9} days, of which {n:3.6} days waiting.', cue: { Doorlooptijd: 'lead' }, focus: ['lead', 'teamlead'] },
         { nl: 'We gebruiken vaak een {t:Swimlane-kaart|swimlane-kaart} en een {t:Nulmeting|nulmeting}.', en: 'We often use a {t:Swimlane map|swimlane map} and a {t:Baseline|baseline}.', cue: { 'Swimlane-kaart': 'tswim', Nulmeting: 'tbase' }, focus: ['tswim', 'tbase', 'crew'] },
         { nl: 'Zonder meten heeft verbeteren geen startlijn.', en: 'Without measuring, improving has no starting line.', focus: 'without' },
       ],
@@ -362,7 +362,7 @@ const spec = {
     {
       id: 's6', level: 1, dur: DURS[5], still: 0.9, title: { nl: 'Plannen', en: 'Plan' },
       beats: [
-        { nl: 'Het vijfde station is Plannen: van het doel naar een plan waar mensen in geloven.', en: 'The fifth station is Plan: from the goal to a plan people believe in.', focus: ['st-plan', 'plan4', 'calendar'] },
+        { nl: 'Het vijfde station is Plannen. Terug bij lijn 3: van het doel naar een plan waar mensen in geloven.', en: 'The fifth station is Plan. Back at line 3: from the goal to a plan people believe in.', focus: ['st-plan', 'plan4', 'calendar'] },
         { nl: 'Het werk, de volgorde, de duur en de risico’s. De intro van Plannen laat ze zien.', en: 'The work, the order, the duration and the risks. The intro of Plan shows them.', focus: ['plan4', 'more'] },
         { nl: 'We gebruiken vaak een {t:WBS|WBS} en het {t:Kritiek pad|kritieke pad}.', en: 'We often use a {t:WBS|WBS} and the {t:Critical path|critical path}.', cue: { WBS: 'plan4', 'Kritiek pad': 'plan4' }, focus: ['plan4'] },
         { nl: 'Zonder plan blijkt pas in de laatste week dat de stroom niet klaar is.', en: 'Without a plan you only find out in the last week that the power is not ready.', focus: ['without', 'power', 'installer'] },
@@ -410,7 +410,7 @@ const spec = {
     {
       id: 's11', level: 1, dur: DURS[10], still: 0.9, title: { nl: 'De kaart', en: 'The map' },
       beats: [
-        { nl: 'De kaart van Projecten: de weg in fasen, met de gereedschapskist eronder.', en: 'The map of Projects: the road in phases, with the toolbox below.', focus: MAPS },
+        { nl: 'De kaart van Projecten: de weg volgt de vijf fasen van DMAIC, met de gereedschapskist eronder.', en: 'The map of Projects: the road follows the five phases of DMAIC, with the toolbox below.', focus: MAPS },
         { nl: 'Eerst Aanpak en Intake: de route en de vraag.', en: 'First Approach and Intake: the route and the question.', focus: MAPS.slice(0, 2) },
         { nl: 'Dan Meten en Analyseren: hoe het loopt, en waarom.', en: 'Then Measure and Analyse: how it runs, and why.', focus: MAPS.slice(2, 4) },
         { nl: 'Dan Plannen en Uitvoeren: de verbetering bouwen en invoeren.', en: 'Then Plan and Run: building the improvement and bringing it in.', focus: MAPS.slice(4, 6) },
@@ -445,8 +445,8 @@ const SAY = [
   [ // s2 approach and tools
     { nl: 'Het eerste station is Aanpak en gereedschap. Hier kies je hoe je het project aanpakt.',
       en: 'The first station is Approach and tools. Here you choose how to run the project.' },
-    { nl: 'De verhuizing past bij een voorspellende aanpak, eerst plannen en dan uitvoeren. De sponsor geeft het {t:Mandaat|mandaat}.',
-      en: 'The move suits a predictive approach, plan first and then run. The sponsor gives the {t:Mandate|mandate}.' },
+    { nl: 'De verhuizing past bij een voorspellende aanpak, eerst plannen en dan uitvoeren. De sponsor betaalt het project en geeft het {t:Mandaat|mandaat}, de bevoegdheid om te starten.',
+      en: 'The move suits a predictive approach, plan first and then run. The sponsor pays for the project and gives the {t:Mandate|mandate}, the authority to start.' },
     { nl: 'Bij de aanpak gebruiken we vaak een takenbord en een ERP.',
       en: 'With the approach we often use a task board and an ERP.' },
     { nl: 'Zonder aanpak begin je zonder route, en kiest ieder zijn eigen gereedschap.',
@@ -465,8 +465,8 @@ const SAY = [
   [ // s4 measure
     { nl: 'Het derde station is Meten. Eerst zie je hoe het proces nu echt loopt, in een beeld en in getallen.',
       en: 'The third station is Measure. First you see how the process really runs now, in a picture and in numbers.' },
-    { nl: 'Neem een aanvraag bij een netbeheerder. De {t:Doorlooptijd|doorlooptijd} is {n:9} dagen, en {n:3.6} dagen daarvan wacht hij op ontwerp.',
-      en: 'Take a request at a grid operator. The {t:Lead time|lead time} is {n:9} days, and {n:3.6} of those days it waits for design.' },
+    { nl: 'Neem als voorbeeld een ander proces, een aanvraag bij een netbeheerder. De {t:Doorlooptijd|doorlooptijd} is {n:9} dagen, en {n:3.6} dagen daarvan wacht hij op ontwerp.',
+      en: 'Take as an example another process, a request at a grid operator. The {t:Lead time|lead time} is {n:9} days, and {n:3.6} of those days it waits for design.' },
     { nl: 'Bij het meten gebruiken we vaak een {t:Swimlane-kaart|swimlane-kaart} en een {t:Nulmeting|nulmeting}.',
       en: 'When measuring we often use a {t:Swimlane map|swimlane map} and a {t:Baseline|baseline}.' },
     { nl: 'Zonder meten heeft verbeteren geen startlijn.',
@@ -475,16 +475,16 @@ const SAY = [
   [ // s5 analyse
     { nl: 'Het vierde station is Analyseren. Nu zoek je niet meer waar het verlies zit, maar waarom.',
       en: 'The fourth station is Analyse. Now you no longer ask where the loss is, but why.' },
-    { nl: 'De {n:3.6} dagen wachten blijken twee oorzaken te hebben. De maandagregel kost {n:2.5} dagen en de wachtrij {n:1.1} dagen.',
-      en: 'The {n:3.6} days of waiting turn out to have two causes. The Monday rule costs {n:2.5} days and the queue {n:1.1} days.' },
+    { nl: 'De {n:3.6} dagen wachten blijken twee oorzaken te hebben. Ontwerp pakt alleen maandag op. Die maandagregel kost {n:2.5} dagen en de wachtrij {n:1.1} dagen.',
+      en: 'The {n:3.6} days of waiting turn out to have two causes. Design only picks up on Monday. That Monday rule costs {n:2.5} days and the queue {n:1.1} days.' },
     { nl: 'Bij het analyseren gebruiken we vaak een {t:Visgraatdiagram|visgraatdiagram} en een {t:Paretodiagram|paretodiagram}.',
       en: 'When analysing we often use a {t:Fishbone|fishbone} diagram and a {t:Pareto chart|Pareto chart}.' },
     { nl: 'Sla je dit over, dan repareer je misschien iets wat nooit het probleem was.',
       en: 'Skip this, and you may repair something that was never the problem.' },
   ],
   [ // s6 plan
-    { nl: 'Het vijfde station is Plannen. Van het doel maak je een plan waar mensen in geloven.',
-      en: 'The fifth station is Plan. You turn the goal into a plan that people believe in.' },
+    { nl: 'Het vijfde station is Plannen. Terug bij lijn 3, van het doel maak je een plan waar mensen in geloven.',
+      en: 'The fifth station is Plan. Back at line 3, you turn the goal into a plan that people believe in.' },
     { nl: 'Het werk, de volgorde, de duur en de risico’s. De intro van Plannen laat ze zien.',
       en: 'The work, the order, the duration and the risks. The intro of Plan shows them.' },
     { nl: 'Bij het plannen gebruiken we vaak een WBS en het kritieke pad.',
@@ -539,8 +539,8 @@ const SAY = [
       en: 'Without a format a meeting just talks, with no output.' },
   ],
   [ // s11 the map
-    { nl: 'Dit is de kaart van Projecten. De weg loopt in fasen, met de gereedschapskist eronder.',
-      en: 'This is the map of Projects. The road runs in phases, with the toolbox below.' },
+    { nl: 'Dit is de kaart van Projecten. De weg volgt de vijf fasen van DMAIC, met de gereedschapskist eronder.',
+      en: 'This is the map of Projects. The road follows the five phases of DMAIC, with the toolbox below.' },
     { nl: 'Eerst Aanpak en de intake, de route en de vraag.',
       en: 'First Approach and the intake, the route and the question.' },
     { nl: 'Dan Meten en Analyseren, hoe het loopt en waarom.',
@@ -560,7 +560,7 @@ const SAY = [
   const plainSay = (src) => src.replace(/\{t:[^|}]*\|([^}]*)\}/g, '$1').replace(/\{n:([^}]*)\}/g, '$1');
   const said = SAY.map((sc) => sc.reduce((a, l) => a + wordsOf(plainSay(l.nl)), 0));
   const all = said.reduce((a, b) => a + b, 0);
-  const TOTAL = Math.min(298, Math.ceil(all / 2.5) + 2 * SAY.length);
+  const TOTAL = Math.min(293, Math.ceil(all / 2.5) + 2 * SAY.length);
   spec.scenes.forEach((s, si) => {
     const cap = Math.max(...['nl', 'en'].map((lang) => minSceneDur(wordsOf(s.beats.map((b) => plainSay(b[lang])).join(' ')) + 4)));
     s.dur = Math.max(Math.ceil(cap), Math.floor((said[si] / all) * TOTAL));

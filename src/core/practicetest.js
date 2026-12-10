@@ -2,23 +2,22 @@
 // composition of one attempt, its score and what a finished attempt changes in
 // the state. Pure. Rules (ids, unlocks, the pick) are in testrules.js.
 //
-// Sources: the module's test bank (about 60 percent, all kinds) and the lessons'
-// recall questions (about 40 percent). A module without a bank is tested on recall
-// questions alone. Term questions are not used. Pre (guess) questions are not
-// used either: they are made to be answered before the lesson, and have no stable id.
-// Reviews (Q5 A): a recall answer is scheduled like a due answer; a bank answer never
-// is, so tests do not grow the review pile.
-import { countRound, recallQuestions } from './course.js';
+// Source: the module's test bank only (all kinds). No question of the lessons is
+// used (Merijn, 6 Dec: 0 percent repetition), and a module without a bank has no
+// test. A bank item may be a variant of a lesson question with other numbers
+// (`variant` field); at most 20 percent of one attempt, and new items come first.
+// Reviews: a bank answer never joins the review pile, so tests do not grow it.
+import { countRound } from './course.js';
 import { scheduleCourseReview } from './coursereview.js';
 import { seededRng } from './lesson.js';
 import { kindOf } from './questionkinds.js';
 import { awardFlair, goalJustReached } from './flair.js';
-import { placeOf, lessonOf, bankQuestionId, isBankQuestion, topicsOf } from '../content/courses/index.js';
+import { lessonOf, bankQuestionId, isBankQuestion, topicsOf } from '../content/courses/index.js';
 import { PASS_PCT, GOLD_PCT, parseTestId, testRecord } from './testrules.js';
 
 export * from './testrules.js';
 
-export const BANK_SHARE = 0.6;
+export const VARIANT_SHARE = 0.2;
 export const TEST_XP = 20;
 export const TEST_PASS_XP = 10;
 const SESSIONS_CAP = 200;
@@ -38,21 +37,15 @@ function shuffled(list, rng) {
   return a;
 }
 
-// Every question a test of this module may draw on, each marked with its topic,
-// level and source ('bank' or 'recall'). lessons: the module's lessons in the
-// language; bank: loadBank's result, or null for a module without a bank.
+// Every question a test of this module may draw on: the bank's items, each with its
+// topic, level and src 'bank'. bank: loadBank's result; a module without a bank has no
+// pool, so no test. The lessons are not a source (the argument stays for the callers).
 export function testPool(meta, lessons, bank) {
-  const out = [];
-  for (const lesson of lessons || []) {
-    const place = placeOf(lesson.id, [meta]);
-    if (!place) continue;
-    for (const q of recallQuestions(lesson)) out.push({ ...q, topic: place.topicId, level: place.level, src: 'recall' });
-  }
-  for (const item of (bank && bank.items) || []) {
-    out.push({ ...item, id: bankQuestionId(item), src: 'bank' });
-  }
-  return out;
+  return ((bank && bank.items) || []).map((item) => ({ ...item, id: bankQuestionId(item), src: 'bank' }));
 }
+
+// How many variants one attempt of this size may hold.
+export const variantCap = (size) => Math.floor(size * VARIANT_SHARE);
 
 // How many of `size` items each level gets. A topic test weights the levels 1:2:3:4;
 // a level test puts half of the items on level N and spreads the rest over the lower levels.
@@ -82,8 +75,8 @@ export function levelQuotas(spec) {
 }
 
 // One attempt: spec.size items (fewer when the pool is smaller), no item of the
-// last attempt while the pool allows it, 60 percent from the bank when there is
-// one, kinds and topics spread. Seeded by test and attempt number: a restart of
+// last attempt while the pool allows it, at most 20 percent variants (non-variants
+// first), kinds and topics spread. Seeded by test and attempt number: a restart of
 // the same attempt asks the same set; the next attempt differs.
 export function composeTest(spec, pool, { attempt = 0, lastIds = [] } = {}) {
   const rng = seededRng(seedOf(`${spec.id}|${attempt}`));
@@ -96,17 +89,19 @@ export function composeTest(spec, pool, { attempt = 0, lastIds = [] } = {}) {
   const topics = {};
   const take = (q) => {
     chosen.push(q);
+    if (q.variant) variants++;
     used.add(q.id);
     kinds[kindOf(q)] = (kinds[kindOf(q)] || 0) + 1;
     topics[q.topic] = (topics[q.topic] || 0) + 1;
   };
-  // The next slot wants a bank item 60 percent of the time (Bresenham spacing).
-  const wantBank = () => Math.floor((chosen.length + 1) * BANK_SHARE) > Math.floor(chosen.length * BANK_SHARE);
+  let variants = 0;
+  // At most 20 percent of the attempt as it turns out: when the new items run out the test is
+  // shorter (every new item is taken first), and v variants need 4v new items beside them.
+  const cap = Math.min(variantCap(spec.size), Math.floor(allowed.filter((q) => !q.variant).length / 4));
   const pickFrom = (cands) => {
-    if (!cands.length) return null;
-    const bank = wantBank();
-    const preferred = cands.filter((q) => (q.src === 'bank') === bank);
-    const from = preferred.length ? preferred : cands;
+    const fresh = cands.filter((q) => !q.variant);
+    const from = fresh.length ? fresh : (variants < cap ? cands : []);
+    if (!from.length) return null;
     return [...from].sort((a, b) => (topics[a.topic] || 0) - (topics[b.topic] || 0)
       || (kinds[kindOf(a)] || 0) - (kinds[kindOf(b)] || 0) || order.get(a.id) - order.get(b.id))[0];
   };

@@ -368,7 +368,6 @@ export default {
     {
       id: 'eng.gridops.switching',
       gist: 'Een schakelplan is een stap-voor-stap-script in vaste volgorde, volgens de vijf veiligheidsregels: vrijschakelen, beveiligen tegen herinschakelen, spanningsloosheid vaststellen, aarden en kortsluiten, afschermen.',
-      film: 'eng.switchgear.fiverules',
       title: 'Schakelplannen',
       pre: [
         {

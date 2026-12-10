@@ -6,6 +6,7 @@ import { pictureSvg, pictureLabels, KINDS, PIC_W, PIC_FONT, wrap } from '../src/
 import { checkPictures, checkPictureData, checkModulePictures, checkPictureLabels, MAX_ALT_WORDS } from '../src/content/courses/validate.js';
 import { MODULES, loadModule, loadPictures } from '../src/content/courses/index.js';
 import { filmAtEnd, picturesAfter, lessonPhases } from '../src/core/course.js';
+import { TEXT_FIRST_FILMS } from '../src/content/courses/films/textfirst.js';
 
 const L = (en, nl) => ({ en, nl });
 const SAMPLES = {
@@ -130,15 +131,17 @@ test('pm.approach.families has the families table, nl and en', async () => {
   }
 });
 
-test('a lesson with pictures and a text-first film moves the film to the end link', () => {
+test('a lesson with pictures and a text-first film moves the film to the end link', (t) => {
+  const tf = [...TEXT_FIRST_FILMS][0];
   const pics = [{ id: 'pm.run.x', after: 0, alt: 'a' }];
-  assert.equal(filmAtEnd({ film: 'pm.run.escalation', pictures: pics }), true);
-  assert.equal(filmAtEnd({ film: 'pm.run.escalation' }), false, 'no pictures: the button stays on the first block');
-  assert.equal(filmAtEnd({ film: 'pm.run.escalation', pictures: [] }), false);
   assert.equal(filmAtEnd({ film: 'eng.machining.turning', pictures: pics }), false, 'a main film is never replaced');
   assert.equal(filmAtEnd({ pictures: pics }), false, 'no film, no link');
-  assert.deepEqual(lessonPhases({ film: 'pm.run.escalation', pictures: pics }), ['teach', 'example', 'quiz']);
   assert.deepEqual(lessonPhases({ film: 'eng.machining.turning', pictures: pics }), ['film', 'quiz']);
+  if (!tf) return t.skip('no text-first films left (6 Dec)');
+  assert.equal(filmAtEnd({ film: tf, pictures: pics }), true);
+  assert.equal(filmAtEnd({ film: tf }), false, 'no pictures: the button stays on the first block');
+  assert.equal(filmAtEnd({ film: tf, pictures: [] }), false);
+  assert.deepEqual(lessonPhases({ film: tf, pictures: pics }), ['teach', 'example', 'quiz']);
 });
 
 test('the service worker caches the picture kit and its data', () => {

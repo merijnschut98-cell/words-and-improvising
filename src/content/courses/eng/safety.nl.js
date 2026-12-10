@@ -82,7 +82,6 @@ export default {
     {
       id: 'eng.safety.lmra',
       gist: 'Check vlak voor de start op de werkplek wat er sinds de planning veranderd is; bij een nee of onduidelijk antwoord begin je niet.',
-      film: 'eng.safety.permit',
       title: 'De LMRA en werk stilleggen',
       pre: [
         {
@@ -295,7 +294,6 @@ export default {
     {
       id: 'eng.safety.loto',
       gist: 'Stoppen is geen scheiden: sluit elke energiebron af met je eigen slot, ontlaad opgeslagen energie en controleer dat alles energieloos is voor je begint.',
-      film: 'eng.safety.loto',
       title: 'Vergrendelen en labelen: energie scheiden',
       pre: [
         {
@@ -366,7 +364,6 @@ export default {
     {
       id: 'eng.safety.nen3140',
       gist: 'Spanning zie je niet: alleen wie schriftelijk is aangewezen werkt aan een installatie, en als consultant ben je leek en raak je niets aan.',
-      film: 'eng.switchgear.fiverules',
       title: 'Elektrisch werk: rollen, en waarom jij nergens aankomt',
       pre: [
         {
@@ -437,7 +434,6 @@ export default {
     {
       id: 'eng.safety.permit',
       gist: 'Een werkvergunning legt het plan voor risicovol, niet-routinematig werk vast; fouten ontstaan bij overdracht en afsluiten, en hij vervangt de LMRA niet.',
-      film: 'eng.safety.permit',
       title: 'De werkvergunning',
       pre: [
         {

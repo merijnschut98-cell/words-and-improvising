@@ -877,7 +877,6 @@ export default {
     {
       id: 'eng.switchgear.safety',
       gist: 'De-energised work follows the five safety rules, always in order; whoever skips a step because it is “really off” risks a serious accident.',
-      film: 'eng.switchgear.fiverules',
       title: 'Working safely: the five rules and NEN 3140',
       pre: [
         {

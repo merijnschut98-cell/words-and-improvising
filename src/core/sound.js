@@ -5,6 +5,7 @@ export const CUES = {
   quest: [[523, 0.08], [659, 0.08], [784, 0.14]], // small arpeggio
   best: [[523, 0.1], [784, 0.1], [1047, 0.22]], // bigger arpeggio
   lesson: [[523, 0.1], [784, 0.18]], // two soft notes rising: lesson, check or daily goal (v16)
+  part: [[660, 0.06], [990, 0.1]], // a micro lesson done: softer and shorter than lesson
 };
 CUES.medal = CUES.best; // a medal or a title reuses the bigger arpeggio (v16)
 

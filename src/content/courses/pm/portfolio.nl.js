@@ -5,7 +5,6 @@ export default {
     {
       id: 'pm.portfolio.programme',
       gist: 'Een programma stuurt projecten samen die één uitkomst leveren die geen van hen alleen haalt; programma’s gaan meestal mis op de naden tussen projecten.',
-      film: 'pm.portfolio.prioritise',
       title: 'Programma of project',
       pre: [
         {
@@ -345,7 +344,6 @@ export default {
     {
       id: 'pm.portfolio.prioritise',
       gist: 'Scoor projecten op waarde, inspanning, risico en fit, en rangschik op waarde per schaarse dag, want de bottleneck is meestal schaarse experts, niet geld.',
-      film: 'pm.portfolio.prioritise',
       title: 'Het portfolio prioriteren',
       pre: [
         {
@@ -429,7 +427,6 @@ export default {
     {
       id: 'pm.portfolio.capacity',
       gist: 'Maak een capaciteitsmatrix van de schaarse mensen met hun echte beschikbare dagen, want een paar overboekte rijen verklaren vaak het grootste deel van de vertraging.',
-      film: 'pm.portfolio.prioritise',
       title: 'Overal dezelfde experts',
       pre: [
         {
@@ -685,7 +682,6 @@ export default {
     {
       id: 'pm.portfolio.governance',
       gist: 'Leg vooraf vast wie wat beslist met toleranties, en laat een stuurgroep besluiten nemen in plaats van updates te horen.',
-      film: 'pm.run.escalation',
       title: 'Governance die beslist',
       pre: [
         {
@@ -1024,7 +1020,6 @@ export default {
     {
       id: 'pm.portfolio.benefits',
       gist: 'Een project levert output; de lijn is eigenaar van uitkomsten en baten, dus benoem de batenhouder en leg de nulmeting vast voordat je begint.',
-      film: 'pm.portfolio.benefits',
       title: 'Van output naar baten',
       pre: [
         {

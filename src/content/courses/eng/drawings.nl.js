@@ -5,7 +5,6 @@ export default {
     {
       id: 'eng.drawings.views',
       gist: 'Een onderdeel staat getekend in aanzichten, doorsneden en details; lees de maten en meet nooit met een liniaal op een print.',
-      film: 'eng.drawings.reading',
       title: 'Een technische tekening lezen',
       pre: [
         {
@@ -374,7 +373,6 @@ export default {
     {
       id: 'eng.drawings.gdt',
       gist: 'Een ±-tolerantie bepaalt alleen de maat; GD&T voegt vorm en plaats toe via een tolerantiekader en referentievlakken, waarvan de volgorde telt.',
-      film: 'eng.drawings.reading',
       title: 'Toleranties op tekening en GD&T',
       pre: [
         {

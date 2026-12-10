@@ -13,7 +13,7 @@ import {
   EXTRA_SIZE, extraAvailable, generateExtra, readSets, saveSet, setKey, addFlag, applyExtra, extraScore,
 } from '../core/testgen.js';
 import {
-  specOf, testOpen, testRecord, testStatus, levelTests, testPool, composeTest, applyTest, weakestTopic, topicTitleOf, PASS_PCT, GOLD_PCT,
+  specOf, testOpen, testRecord, testStatus, levelTests, testPool, composeTest, applyTest, weakestTopic, topicTitleOf, parseTestId, PASS_PCT, GOLD_PCT,
 } from '../core/practicetest.js';
 
 const MIN_ITEMS = 4;
@@ -30,6 +30,18 @@ export function testChip(t, status, onOpen, meta = null, lang = 'nl') {
   const rec = status.record;
   if (!status.open) {
     return h('span', { class: 'test-chip locked', 'aria-label': t('testChipAria', name, t('testRowLocked')) }, name, ' ', h('span', { class: 'muted' }, `(${t('testRowLocked')})`));
+  }
+  // A module without a bank has no test yet (Merijn, 6 Dec): the chip says so, muted and not "new", and
+  // may still open the coming screen. A test already tried or passed keeps its own state.
+  const parsed = parseTestId(status.id);
+  const coming = !rec && parsed && !hasBank(parsed.moduleId);
+  if (coming) {
+    return h('button', {
+      type: 'button',
+      class: 'test-chip coming btn btn-ghost small',
+      'aria-label': t('testChipAria', name, t('testChipComing')),
+      onclick: () => onOpen(status.id),
+    }, name, ' ', h('span', { class: 'muted' }, `(${t('testChipComing')})`));
   }
   const state = status.passed ? t('testStatePassed') : rec ? t('testStateTried') : t('testStateNew');
   const score = rec ? `${rec.best}%` : null;
@@ -74,6 +86,14 @@ export function renderTest(app, params, root) {
     main);
   const title = spec.type === 'topic' ? topicTitleOf(meta, spec.topicId, app.lang) : `${meta.title[app.lang] || meta.title.en} · ${testLabel(t, meta, spec, app.lang)}`;
   const back = () => h('button', { class: 'btn btn-ghost', onclick: exit }, t('backToCourse'));
+
+  // No bank, no test (Merijn, 6 Dec): the lessons' own questions are never a test.
+  if (!hasBank(moduleId)) {
+    main.replaceChildren(h('section', { class: 'card test-intro test-coming' },
+      h('h1', { class: 'card-title' }, title),
+      h('p', {}, t('testComing'))), back());
+    return;
+  }
 
   if (!testOpen(app.state, meta, spec)) {
     main.replaceChildren(h('section', { class: 'card test-intro' },
@@ -189,11 +209,17 @@ export function renderTest(app, params, root) {
     note.replaceChildren();
     return Promise.all([
       app.openModule(subject, moduleId),
-      hasBank(moduleId) ? loadBank(moduleId, app.lang, bankFails) : null,
+      hasBank(moduleId) ? (app.loadBank || loadBank)(moduleId, app.lang, bankFails) : null,
     ]).then(([mod, bank]) => {
       const pool = testPool(meta, mod.lessons, bank);
       const questions = composeTest(spec, pool, { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
-      if (questions.length < MIN_ITEMS) throw new Error('no questions');
+      if (questions.length < MIN_ITEMS) {
+        // Not a failed load: the bank simply has too few questions for this test yet. Say so, and do not
+        // count it as a bank failure (that counter only asks the loader for a fresh copy).
+        note.replaceChildren(h('p', { class: 'note test-too-few' }, t('testTooFew')));
+        start.disabled = false;
+        return;
+      }
       const box = h('div', {});
       main.replaceChildren(box);
       // The score is written when the last question is answered (onScore), not at Finish:

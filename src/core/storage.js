@@ -1,6 +1,8 @@
 // Versioned persistence on a localStorage-like backend ({getItem, setItem}).
 import { DRILLS } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
+import { cleanParts, settleParts } from './micro.js';
+import { MODULES } from '../content/courses/index.js';
 
 // The key keeps the app's old name on purpose: renaming it would lose everyone's progress.
 export const KEY = 'spraakwater:v1';
@@ -71,10 +73,19 @@ const cleanByTopic = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : 
 export const cleanTests = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([, t]) => validTest(t))
   .map(([k, t]) => [k, { best: t.best, last: t.last, attempts: t.attempts, lastDay: t.lastDay, byTopic: cleanByTopic(t.byTopic), items: strings(t.items).slice(0, 20) }]));
 
+// A lesson record with its micro-lesson parts cleaned (design 2.3): malformed entries are dropped, a
+// non-object `parts` is removed. A record without `parts` comes back as the same object.
+export function cleanLessonParts(rec) {
+  if (!isObject(rec) || !('parts' in rec)) return rec;
+  const { parts, ...rest } = rec;
+  return isObject(parts) ? { ...rest, parts: cleanParts(parts) } : rest;
+}
+export const cleanLessons = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).map(([id, rec]) => [id, cleanLessonParts(rec)]));
+
 export const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 export const cleanPlans = (v) => (Array.isArray(v) ? v.filter(validPlan) : []);
 
-export function load(backend) {
+export function load(backend, modules = MODULES) {
   const base = defaultState();
   let raw = null;
   try {
@@ -111,7 +122,7 @@ export function load(backend) {
   merged.courses = Object.fromEntries(Object.keys(base.courses).map((k) => {
     const c = isObject(courses[k]) ? courses[k] : {};
     const { dueSkip, ...rest } = c;
-    return [k, { ...rest, lessons: isObject(c.lessons) ? c.lessons : {}, sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    return [k, { ...rest, lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.xpDays = cleanXpDays(parsed.xpDays);
   merged.dailyGoal = cleanGoal(parsed.dailyGoal);
@@ -147,7 +158,8 @@ export function load(backend) {
   if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   const pr = merged.programme;
   if (!(isObject(pr) && typeof pr.start === 'string' && isObject(pr.baseline) && typeof pr.baseline.promptId === 'string')) merged.programme = null;
-  return merged;
+  // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
+  return settleParts(merged, modules);
 }
 
 export function save(backend, state) {

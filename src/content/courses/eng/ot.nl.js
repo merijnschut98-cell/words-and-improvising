@@ -4,7 +4,6 @@ export default {
     {
       id: 'eng.ot.levels',
       gist: 'ISA-95 deelt systemen in vijf niveaus van 0 tot 4, en het handigste kenmerk om er een te plaatsen is de tijdschaal.',
-      film: 'eng.ot.isa95',
       title: 'De vijf niveaus van ISA-95',
       pre: [
         {
@@ -75,7 +74,6 @@ export default {
     {
       id: 'eng.ot.purdue',
       gist: 'ISA-95 is een functiemodel van taken, het Purdue-model wordt vooral gebruikt als netwerkarchitectuur; niveau 3 kan dus een taak of een netwerkdeel bedoelen.',
-      film: 'eng.ot.isa95',
       title: 'ISA-95 en het Purdue-model: twee kaarten van dezelfde fabriek',
       pre: [
         {
@@ -291,7 +289,6 @@ export default {
     {
       id: 'eng.ot.systems',
       gist: 'Een productieorder komt met stuklijst en routing uit het ERP; kloppen de stamdata niet, dan klopt alles erna niet.',
-      film: 'eng.ot.isa95',
       title: 'Van PLC tot ERP: één order door alle systemen',
       pre: [
         {
@@ -363,7 +360,6 @@ export default {
     {
       id: 'eng.ot.orderflow',
       gist: 'Orders gaan omlaag van ERP naar MES, terugmeldingen omhoog; backflush boekt materiaal af op de teruggemelde hoeveelheid, dus afkeur moet ook worden teruggemeld.',
-      film: 'eng.ot.orderflow',
       title: 'Orders omlaag, terugmeldingen omhoog',
       pre: [
         {

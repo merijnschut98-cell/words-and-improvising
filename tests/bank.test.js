@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { KINDS, kindOf } from '../src/core/questionkinds.js';
 import { meta, lessons, bankEn, bankNl, blueprint } from './fixtures/bank/tiny.js';
 import {
-  checkBank, checkBankItem, checkBlueprint, checkModuleBank, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
+  MAX_CALC_ITEMS, calcItems, calcProblems, checkBank, checkBankItem, checkBlueprint, checkModuleBank, bankProblems, normText, quoteOccurs, MIN_PER_TOPIC, MIN_PER_TOPIC_LEVEL,
 } from '../src/content/courses/validatebank.js';
 import { lintBank } from '../scripts/lintquestions.js';
 import { loadBank, loadBlueprint, BANKS, hasBank, bankQuestionId, isBankQuestion, lessonOf, moduleOf } from '../src/content/courses/index.js';
@@ -271,7 +271,11 @@ test('the real banks, when there are any, come as nl, en and blueprint together 
     const m = MODULES.find((x) => x.id === id);
     assert.ok(m, `${id}: bank for an unknown module`);
     const r = await checkModuleBank(m, async (w) => (w === 'blueprint' ? loadBlueprint(id) : loadBank(id, w)), async (lang) => (await loadModule(m.subject, id, lang)).lessons);
-    assert.deepEqual(r.errors, [], `${id}: ${r.errors.join('\n')}`);
+    // Copies listed in the ratchet (bank-copies-pending.json) are allowed until rewritten; bankProblems applies it.
+    const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items.filter((x) => x.startsWith(`${id}:`)).map((x) => x.slice(id.length + 1));
+    const rest = r.errors.filter((e) => !pending.some((b) => e.includes(`bank ${b}: copy:`)));
+    assert.deepEqual(rest, [], `${id}: ${rest.join('\n')}`);
+    assert.deepEqual(await bankProblems(m), [], `${id}: the validator's line`);
   }
 });
 
@@ -292,4 +296,309 @@ test('every bank file under src is in the service worker shell', () => {
   const dir = 'src/content/courses/banks';
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   for (const f of files) assert.ok(sw.includes(`'${dir}/${f}'`), `${dir}/${f} missing from the SHELL in sw.js`);
+});
+
+// ---- 0 percent repetition (Merijn, 6 Dec): copies and variants ----
+
+const withRecall = (lang, recall) => lessons[lang].map((l) => (l.id === 'tiny.mod.a2' ? { ...l, recall } : l));
+const numQ = (q, number) => ({ q, number, tolerance: 0.5, unit: '%', why: 'w' });
+const withItem2 = (bank, patch) => ({ ...bank, items: bank.items.map((x) => (x.id === 'b2' ? { ...x, ...patch } : x)) });
+const ORIG = { en: 'A machine is booked for 70 percent of the shift. What share of the shift is still free?', nl: 'Een machine is voor 70 procent van de dienst ingepland. Welk deel van de dienst is nog vrij?' };
+const RLS = { en: withRecall('en', [numQ(ORIG.en, 30)]), nl: withRecall('nl', [numQ(ORIG.nl, 30)]) };
+const V = 'tiny.mod.a2#r0';
+const NEW85 = { en: 'A machine is booked for 85 percent of the shift. What share of the shift is still free?', nl: 'Een machine is voor 85 procent van de dienst ingepland. Welk deel van de dienst is nog vrij?' };
+const both = (patchEn, patchNl) => run(withItem2(bankEn, patchEn), withItem2(bankNl, patchNl), blueprint, RLS).errors;
+
+test('a bank item that is a new question passes the copy check', () => {
+  assert.deepEqual(run(bankEn, bankNl, blueprint, RLS).errors, []);
+});
+
+test('a bank item that copies a lesson question without a variant is an error', () => {
+  const errs = both({ q: ORIG.en, number: 30 }, { q: ORIG.nl, number: 30 });
+  assert.ok(errs.some((e) => /bank b2: copy: .*tiny\.mod\.a2#r0/.test(e)), errs.join('\n'));
+});
+
+test('a variant must name a lesson question of the module and change every number', () => {
+  assert.deepEqual(both({ variant: V, q: NEW85.en, number: 15 }, { variant: V, q: NEW85.nl, number: 15 }), []);
+  assert.ok(both({ variant: 'tiny.mod.a2#r9', q: NEW85.en, number: 15 }, { variant: 'tiny.mod.a2#r9', q: NEW85.nl, number: 15 }).some((e) => /not a recall question id/.test(e)));
+  const keepStem = both({ variant: V, q: 'A machine is booked for 70 percent for 5 hours. Free?', number: 15 }, { variant: V, q: 'Een machine is 70 procent ingepland, 5 uur. Vrij?', number: 15 });
+  assert.ok(keepStem.some((e) => /keeps the number/.test(e)), keepStem.join('\n'));
+  const keepAnswer = both({ variant: V, q: NEW85.en, number: 30 }, { variant: V, q: NEW85.nl, number: 30 });
+  assert.ok(keepAnswer.some((e) => /keeps the number/.test(e)), keepAnswer.join('\n'));
+});
+
+test('variants are at most 20 percent of a bank', () => {
+  const mark = (bank, ids) => ({ ...bank, items: bank.items.map((x) => (ids.includes(x.id) ? { ...x, variant: V } : x)) });
+  const errs = run(mark(bankEn, ['b1', 'b2']), mark(bankNl, ['b1', 'b2']), blueprint, RLS).errors;
+  assert.ok(errs.some((e) => /2 of 8 items are variants; at most 1/.test(e)), errs.join('\n'));
+});
+
+test('the copy ratchet file is sorted and only names Projects bank items', () => {
+  const pending = JSON.parse(fs.readFileSync('tests/fixtures/bank-copies-pending.json', 'utf8')).items;
+  assert.deepEqual(pending, [...pending].sort());
+  assert.ok(pending.every((x) => /^pm\.[a-z]+:b\d+$/.test(x)));
+});
+
+test('the same question with other numbers and no variant field is a copy, also when the numbers make the word overlap low', () => {
+  // A short stem: two of its words are numbers, so plain word overlap stays under the near-duplicate line.
+  const SHORT = { en: 'Booked 70 percent of 8 hours. Free share?', nl: 'Geboekt 70 procent van 8 uur. Vrij deel?' };
+  const rls = { en: withRecall('en', [numQ(SHORT.en, 30)]), nl: withRecall('nl', [numQ(SHORT.nl, 30)]) };
+  const errs = run(withItem2(bankEn, { q: 'Booked 85 percent of 6 hours. Free share?', number: 15 }), withItem2(bankNl, { q: 'Geboekt 85 procent van 6 uur. Vrij deel?', number: 15 }), blueprint, rls).errors;
+  assert.ok(errs.some((e) => /bank b2: copy: .*tiny\.mod\.a2#r0/.test(e)), errs.join('\n'));
+});
+
+test('a variant names a recall question (not a pre question) that has numbers to change', () => {
+  const pre = (lang, q) => lessons[lang].map((l) => (l.id === 'tiny.mod.a2' ? { ...l, pre: [numQ(q, 30)] } : l));
+  const rp = { en: pre('en', ORIG.en), nl: pre('nl', ORIG.nl) };
+  const errs = run(withItem2(bankEn, { variant: 'tiny.mod.a2#p0', q: NEW85.en, number: 15 }), withItem2(bankNl, { variant: 'tiny.mod.a2#p0', q: NEW85.nl, number: 15 }), blueprint, rp).errors;
+  assert.ok(errs.some((e) => /not a recall question id/.test(e)), errs.join('\n'));
+  // A recall question without numbers has nothing to vary: a "variant" of it is an error.
+  const WORDS = { en: 'What does the queue of a line do when the line is almost full?', nl: 'Wat doet de wachtrij van een lijn als de lijn bijna vol is?' };
+  const rw = { en: withRecall('en', [{ q: WORDS.en, options: ['grows', 'shrinks', 'stops', 'moves'], answer: 'grows', why: 'w' }]), nl: withRecall('nl', [{ q: WORDS.nl, options: ['groeit', 'krimpt', 'stopt', 'beweegt'], answer: 'groeit', why: 'w' }]) };
+  const e2 = run(withItem2(bankEn, { variant: V, q: NEW85.en, number: 15 }), withItem2(bankNl, { variant: V, q: NEW85.nl, number: 15 }), blueprint, rw).errors;
+  assert.ok(e2.some((e) => /bank b2: .*has no number/.test(e)), e2.join('\n'));
+});
+
+// ---- eng.gridbasics: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.gridbasics bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.gridbasics'), 'eng.gridbasics is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.gridbasics');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.gridbasics', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
+
+// ---- eng.switchgear: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.switchgear bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.switchgear'), 'eng.switchgear is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.switchgear');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.switchgear', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
+
+// ---- eng.transformers: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.transformers bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.transformers'), 'eng.transformers is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.transformers');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.transformers', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
+
+// ---- eng.power: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.power bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.power'), 'eng.power is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.power');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.power', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
+
+// ---- eng.fluids: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.fluids bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.fluids'), 'eng.fluids is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.fluids');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.fluids', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    assert.ok(items.filter((x) => x.level === 1).length >= 10, `${lang}: at least 10 items at level 1`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
+
+// ---- eng.gridops: the practice-test bank (Merijn, 6 Dec: nothing of the module comes back, variants at most 20 percent) ----
+
+test('eng.gridops bank: 40 items, spread over four topics and four levels, kinds and keys balanced', async () => {
+  assert.ok(BANKS.includes('eng.gridops'), 'eng.gridops is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.gridops');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.gridops', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.ok(mine.length >= 8 && mine.length <= 12, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+    // variants: the same lesson question with every number changed; the validator caps them at a fifth, fewer is better
+    assert.ok(items.filter((x) => x.variant).length <= 4, `${lang}: at most 4 variants`);
+    assert.ok(items.filter((x) => x.level === 1).length >= 10, `${lang}: at least 10 items at level 1`);
+    // single-answer items: the key is the strictly longest option in 12 to 20 percent, never over 1.2x the next, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    const lens = (x) => x.options.map((o) => o.length);
+    const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+    assert.ok(longest.length / single.length >= 0.12 && longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+    for (const x of single) {
+      const l = lens(x); const at = x.options.indexOf(x.answer);
+      assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    // the lint (absolute words, length, echo, off-topic options, short stems at level 3-4) finds nothing
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
+
+
+// ---- Calculation cap (Merijn, 7 Dec): at most 2 calculation items per Engineering bank ----
+test('a calculation item is a num item or a gap whose answer is a number', () => {
+  assert.equal(MAX_CALC_ITEMS, 2);
+  assert.deepEqual(calcItems(bankEn.items).map((x) => x.id), ['b2']);
+  assert.equal(calcItems([{ kind: 'gap', text: 'Ratio is ___ to one', accept: ['4,5'] }]).length, 1);
+  assert.equal(calcItems([{ kind: 'gap', text: 'A ___ trips', accept: ['relay'] }]).length, 0);
+});
+
+test('an Engineering bank with 3 calculation items fails unless listed; Projects banks are exempt', () => {
+  const num = (id) => ({ id, kind: 'num', number: 1 });
+  const three = { items: [num('b1'), num('b2'), num('b3')] };
+  assert.deepEqual(calcProblems('eng.x', three, ['eng.x']), []);
+  assert.ok(calcProblems('eng.x', three, []).some((e) => /3 calculation items; at most 2/.test(e)));
+  assert.deepEqual(calcProblems('pm.x', three, []), []);
+  assert.deepEqual(calcProblems('eng.x', { items: [num('b1'), num('b2')] }, []), []);
+  assert.ok(calcProblems('eng.x', { items: [num('b1')] }, ['eng.x']).some((e) => /bank-calc-pending\.json but is within the cap/.test(e)));
+});
+
+test('the calc ratchet file is sorted, names only listed Engineering banks, and never lists a bank within the cap', () => {
+  const j = JSON.parse(fs.readFileSync('tests/fixtures/bank-calc-pending.json', 'utf8'));
+  assert.deepEqual(j.banks, [...j.banks].sort());
+  assert.ok(j.banks.every((x) => /^eng\.[a-z]+$/.test(x) && BANKS.includes(x)));
+  assert.ok(!j.banks.includes('eng.gridops') && !j.banks.includes('eng.gridbasics'));
+});
+
+test('checkBankItem refuses the text "undefined" or "null" anywhere in an item (a lost stem)', () => {
+  const it = { ...clone(item(bankEn, 'b1')), id: 'g1' };
+  has(checkBankItem({ ...it, q: 'undefined' }, meta, lessons.en, 'en'), /undefined or null as text/);
+  has(checkBankItem({ ...it, why: 'null' }, meta, lessons.en, 'en'), /undefined or null as text/);
 });

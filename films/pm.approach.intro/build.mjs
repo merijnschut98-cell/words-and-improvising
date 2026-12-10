@@ -310,7 +310,7 @@ const spec = {
         { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter dat de volgende nodig heeft.', en: 'Each phase leaves one {t:Phase product|phase product} that the next one needs.', cue: { Faseproduct: 'products' }, focus: ['products'] },
         { nl: 'Het begint met een {t:Mandaat|mandaat}: de bevoegdheid om te starten.', en: 'It starts with a {t:Mandate|mandate}: the authority to start.', cue: { Mandaat: 'mandate' }, focus: ['mandate', 'sponsor'] },
         { nl: 'Over de fasen ligt een {t:Governance-laag|governance-laag}: na elke fase beslist de stuurgroep of het doorgaat.', en: 'Over the phases lies a {t:Governance layer|governance layer}: after each phase the steering group decides whether to go on.', cue: { 'Governance-laag': 'gov' }, focus: ['gov'] },
-        { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}.', en: 'If you take over a running project, you first do a {t:Status check|status check}.', cue: { Statuscheck: 'tool1' }, focus: ['tool1', 'jij'] },
+        { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}: kijken waar het staat.', en: 'If you take over a running project, you first do a {t:Status check|status check}: look at where it stands.', cue: { Statuscheck: 'tool1' }, focus: ['tool1', 'jij'] },
       ],
     },
     {
@@ -319,7 +319,7 @@ const spec = {
         { nl: 'Tweede onderwerp: Een aanpak kiezen. Welke manier van werken past?', en: 'Second topic: Choosing an approach. Which way of working fits?', focus: ['tMethod', 'ask', 'sponsor'] },
         { nl: 'Er zijn vier {t:Methodefamilie|methodefamilies} en een mengvorm. Voorspellend, agile, Lean en DMAIC.', en: 'There are four {t:Method family|method families} and a mix. Predictive, agile, Lean and DMAIC.', cue: { Methodefamilie: 'fams' }, focus: ['fams'] },
         { nl: 'De verhuizing is voorspellend: eerst plannen, dan uitvoeren.', en: 'The move is predictive: plan first, then run.', focus: ['predict', 'floor', 'calendar'] },
-        { nl: 'Elk verbeterproject bouw je op met {t:DMAIC|DMAIC}, vijf fasen die het project bij elkaar houden.', en: 'Any improvement project you build on {t:DMAIC|DMAIC}, five phases that hold the project together.', cue: { DMAIC: 'tool1' }, focus: ['sigma', 'tool1'] },
+        { nl: 'Een verbeterproject bouw je op met {t:DMAIC|DMAIC}, de vijf fasen van daarnet.', en: 'An improvement project you build on {t:DMAIC|DMAIC}, the five phases from just now.', cue: { DMAIC: 'tool1' }, focus: ['sigma', 'tool1'] },
       ],
     },
     {
@@ -372,10 +372,10 @@ const spec = {
 // The s6 narration says what its captions say, with the app's level words.
 const SAY = [
   [ // s1 first day
-    { nl: 'Een grote fabriek bouwt een nieuwe hal. Lijn 3 moet erheen, in de zomerstop. Jij begint als adviseur en de sponsor vraagt, verhuis lijn 3.',
-      en: 'A large plant is building a new hall. Line 3 has to move there, during the summer shutdown. You start as a consultant and the sponsor asks, move line 3.' },
-    { nl: 'Voordat de intake begint, kies je hoe je het project aanpakt.',
-      en: 'Before the intake begins, you choose how to run the project.' },
+    { nl: 'Een grote fabriek bouwt een nieuwe hal. Lijn 3 moet erheen, in de zomerstop. Jij begint als adviseur. De sponsor betaalt het project en vraagt, verhuis lijn 3.',
+      en: 'A large plant is building a new hall. Line 3 has to move there, during the summer shutdown. You start as a consultant. The sponsor pays for the project and asks, move line 3.' },
+    { nl: 'Voordat de intake begint, het eerste gesprek over de vraag, kies je hoe je het project aanpakt.',
+      en: 'Before the intake begins, the first talk about the question, you choose how to run the project.' },
     { nl: 'We volgen dit verzoek langs vier onderwerpen. Twee gaan over hoe je werkt, en twee over waarmee je werkt.',
       en: 'We follow this request through four topics. Two are about how you work, and two about what you work with.' },
   ],
@@ -384,14 +384,14 @@ const SAY = [
       en: 'The first topic is The route, what first and what next. How does a project run from start to finish?' },
     { nl: 'Een project loopt over vijf {t:Fase|fasen}, van Define tot Control.',
       en: 'A project runs over five {t:Phase|phases}, from Define to Control.' },
-    { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter, dat de volgende nodig heeft. Zoals een opdracht, een nulmeting of een borgplan.',
-      en: 'Each phase leaves one {t:Phase product|phase product} that the next one needs. Like an assignment, a baseline or a control plan.' },
+    { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter, dat de volgende nodig heeft. Na de eerste fase is dat een opdracht, wat we gaan doen en waarom.',
+      en: 'Each phase leaves one {t:Phase product|phase product} that the next one needs. After the first phase it is an assignment, what we will do and why.' },
     { nl: 'Het begint met een {t:Mandaat|mandaat}. Dat is de bevoegdheid om te starten, van de sponsor.',
       en: 'It starts with a {t:Mandate|mandate}. That is the authority to start, from the sponsor.' },
     { nl: 'Over de fasen ligt een {t:Governance-laag|governance-laag}. Aan het eind van elke fase beslist de stuurgroep of het project doorgaat.',
       en: 'Over the phases lies a {t:Governance layer|governance layer}. At the end of each phase the steering group decides whether the project goes on.' },
-    { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}.',
-      en: 'If you take over a running project, you first do a {t:Status check|status check}.' },
+    { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}. Je kijkt waar het staat, voordat je iets verandert.',
+      en: 'If you take over a running project, you first do a {t:Status check|status check}. You look at where it stands, before you change anything.' },
   ],
   [ // s3 choosing an approach
     { nl: 'Het tweede onderwerp is Een aanpak kiezen. Welke manier van werken past bij dit project?',
@@ -400,8 +400,8 @@ const SAY = [
       en: 'There are four {t:Method family|method families} and a mix. Predictive, agile, Lean and improving with DMAIC. The mix is called hybrid.' },
     { nl: 'De verhuizing is voorspellend. Eerst plannen, dan uitvoeren.',
       en: 'The move is predictive. Plan first, then run.' },
-    { nl: 'Elk verbeterproject bouw je op met {t:DMAIC|DMAIC}, vijf fasen die het project bij elkaar houden.',
-      en: 'Any improvement project you build on {t:DMAIC|DMAIC}, five phases that hold the project together.' },
+    { nl: 'Een proces verbeteren is een ander soort project. Elk verbeterproject bouw je op met {t:DMAIC|DMAIC}, de vijf fasen van daarnet.',
+      en: 'Improving a process is another kind of project. Any improvement project you build on {t:DMAIC|DMAIC}, the five phases from just now.' },
   ],
   [ // s4 choosing tools
     { nl: 'Het derde onderwerp is Gereedschap kiezen. Welk gereedschap kies je, en wanneer loont dat?',
@@ -420,8 +420,8 @@ const SAY = [
       en: 'Each system has one task, such as hours and money, projects or drawings.' },
     { nl: 'Een {t:Systeem van vastlegging|systeem van vastlegging} is het systeem waar een feit officieel staat.',
       en: 'A {t:System of record|system of record} is the system where a fact is officially kept.' },
-    { nl: 'De planner geeft je het {t:Projectnummer|projectnummer}. Daaronder boek je uren in het {t:ERP|ERP}.',
-      en: 'The planner gives you the {t:Project code|project code}. Under it you book hours in the {t:ERP|ERP}.' },
+    { nl: 'De planner geeft je het {t:Projectnummer|projectnummer}. Daaronder boek je uren in het {t:ERP|ERP}, het systeem voor uren en geld.',
+      en: 'The planner gives you the {t:Project code|project code}. Under it you book hours in the {t:ERP|ERP}, the system for hours and money.' },
   ],
   [ // s6 the map
     { nl: 'Dit is de kaart van Projecten. Aanpak en gereedschap is het eerste station op de weg van een project.',
