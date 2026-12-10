@@ -323,3 +323,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Write eng.gridplanning bank | sonnet | 45 | 17 min | 336k | done: 40 items, 1 calc, 0 variants; review running |
 | 2026-12-10 | Build micro-lessons mechanism | sonnet | 94 | 18 min | 102k | done: micro.js, partfinish, applyPart/settleParts, union sync, checkParts, 70 tests; opus review running |
 | 2026-12-10 | Small UI task (home tidy, coming chips, gold note) | sonnet | 69 | 27 min | 209k | done: 5 points, e2e updated; review running |
+| 2026-12-10 | Review eng.gridplanning bank | sonnet | 36 | 9 min | 217k | merge after fixes: 11 items rewritten (7 too close to lessons, b5 MV/LV, b24 years, b40 claim); merged |
