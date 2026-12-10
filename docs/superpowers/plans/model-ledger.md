@@ -377,3 +377,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review pm.devops bank | sonnet | 13+ (resumed) | 5 min (last run) | 238k | 18 rewritten (echo, select-all from lesson lists, silly distractors); merged |
 | 2026-12-10 | Review eng.reliability bank | sonnet | 11+ (resumed) | 6 min (last run) | 298k | 19 rewritten, 9 tidied; merged |
 | 2026-12-10 | Review eng.spc bank | sonnet | 20+ (resumed) | 7 min (last run) | 291k | 25 of 42 rewritten, blueprint aligned; merged |
+| 2026-12-10 | Bank pm.itproject (writer) | sonnet | 47 | 15.6 min | 295k | 40 items, 3 tap calc items, checks green, sent to review |
