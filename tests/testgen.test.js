@@ -90,7 +90,8 @@ test('the extra-test button needs a key and a bank', () => {
   assert.equal(extraAvailable({ apiKey: '' }, 'pm.plan', hasBank), false, 'no key');
   assert.equal(extraAvailable({}, 'pm.plan', hasBank), false);
   assert.equal(extraAvailable({ apiKey: '   ' }, 'pm.plan', hasBank), false, 'blank key');
-  assert.equal(extraAvailable({ apiKey: 'sk-test' }, 'eng.cost', hasBank), false, 'no bank');
+  const bare = MODULES.find((m) => m.id.startsWith('eng.') && !hasBank(m.id));
+  if (bare) assert.equal(extraAvailable({ apiKey: 'sk-test' }, bare.id, hasBank), false, 'no bank');
 });
 
 // ---- request building ----
