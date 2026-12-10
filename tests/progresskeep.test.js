@@ -224,3 +224,57 @@ test('v19: a lesson passed before the split counts as every micro lesson done', 
   // r0 was due on 2026-12-12 and a hit before it is due does not climb; the other reviews are untouched
   assert.equal(JSON.stringify(s.courseReviews), before);
 });
+
+// v19 (Speaking modules, design 1.4): Speaking becomes a course subject, and nothing a learner
+// earned in the drills is moved, rewritten or lost. The new modules read the old state.
+test('speaking modules: drill progress and medals survive', async () => {
+  const { load, KEY } = await import('../src/core/storage.js');
+  const { masteryOf } = await import('../src/core/mastery.js');
+  const { DRILLS } = await import('../src/core/progress.js');
+  const { titleFor, storedTitle, awardFlair, afterSync } = await import('../src/core/flair.js');
+  const { dueReviews } = await import('../src/core/spaced.js');
+  const { groupByDrill } = await import('../src/core/recordings.js');
+  const { speakModuleModel, basicsBadge, drillsOf } = await import('../src/core/speakmodules.js');
+  const { default: promptsNl } = await import('../src/content/prompts.nl.js');
+  const fx = fixture('v19-state-before-speak-modules.json');
+  const raw = JSON.stringify(fx.state);
+  const { now } = fx.expected;
+  const state = load({ getItem: (k) => (k === KEY ? raw : null), setItem() {} });
+  // the old state loads as it was: history, levels, reviews, XP, streak, medals, titles
+  for (const k of ['history', 'drillLevels', 'reviews', 'xp', 'streak', 'days', 'speakMedals', 'titles']) assert.deepEqual(state[k], fx.state[k], k);
+  assert.equal(state.history.length, 40);
+  assert.equal(new Set(state.history.map((e) => e.drill)).size, 12);
+  // mastery per drill is what it was
+  for (const d of DRILLS) assert.equal(masteryOf(state.history, d, now), fx.expected.mastery[d], d);
+  // the module screen model of Structuren shows the same owned and practised drills, and silver
+  const structure = MODULES.find((m) => m.id === 'speak.structure');
+  assert.ok(structure, 'speak.structure is in the index');
+  const model = speakModuleModel(state, structure, now);
+  const mine = drillsOf('speak.structure');
+  assert.deepEqual(model.drills.map((d) => d.drill), mine);
+  assert.deepEqual(Object.fromEntries(model.drills.map((d) => [d.drill, d.mastery])), Object.fromEntries(mine.map((d) => [d, fx.expected.mastery[d]])));
+  assert.equal(model.owned, mine.filter((d) => fx.expected.mastery[d] === 'own').length);
+  assert.equal(model.practised, mine.filter((d) => fx.expected.mastery[d] === 'practise').length);
+  assert.equal(model.medal, 'silver');
+  // the basics badge stays listed; the other modules show their old groups
+  assert.equal(basicsBadge(state, now), 'bronze');
+  assert.equal(speakModuleModel(state, MODULES.find((m) => m.id === 'speak.talk'), now).medal, null);
+  // the title never drops: the higher of the drill formula and the course formula
+  assert.ok(Math.max(storedTitle(state, 'speak'), titleFor(state, 'speak', now)) >= 2);
+  assert.equal(titleFor(state, 'speak', now), fx.expected.titleSpeak);
+  // awarding flair and a sync never lower a medal or a title, and change no XP or streak
+  const after = afterSync(state, now);
+  assert.equal(after.speakMedals.structure.tier, 'silver');
+  assert.equal(after.speakMedals.basics.tier, 'bronze');
+  assert.ok(after.titles.speak.rank >= 2);
+  assert.equal(awardFlair(state, now).state.xp, state.xp);
+  assert.equal(after.xp, fx.state.xp);
+  assert.deepEqual(after.streak, fx.state.streak);
+  // the three due reviews are the same
+  assert.deepEqual(Object.keys(state.reviews).sort(), Object.keys(fx.state.reviews).sort());
+  assert.equal(dueReviews(state.reviews, '2026-12-10', promptsNl, 'nl').length, dueReviews(fx.state.reviews, '2026-12-10', promptsNl, 'nl').length);
+  // recordings (metadata, as the listen-back keeps it) group as before
+  assert.deepEqual(groupByDrill(fx.recordings).map((g) => g.drill), ['prep', 'listen']);
+  // the course record for Speaking exists and is empty: lessons will count on top, never replace
+  assert.deepEqual(state.courses.speak.lessons, {});
+});

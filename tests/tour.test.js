@@ -84,5 +84,5 @@ test('tour: Engineering and Projecten list the map zones in the map order', asyn
     assert.equal(rows.length, zones.length);
     assert.ok(rows[0].textContent.includes(zones[0].label.nl));
   }
-  assert.equal(root.querySelectorAll('.tour-speak .tour-zone').length, 0);
+  assert.equal(root.querySelectorAll('.tour-speak .tour-zone').length, mapFor('speak').zones.length);
 });

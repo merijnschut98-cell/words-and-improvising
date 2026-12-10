@@ -5,7 +5,7 @@ import { todayPick, startCards, homeNotices } from '../core/today.js';
 import { speakLayout, toggleSpeak, speakOpen, DRILL_GROUPS, groupProgress, openGroups, toggleGroup } from '../core/layout.js';
 import { programmeWeek, PROGRAMME, startProgramme, stopProgramme, baselineDue } from '../core/programme.js';
 import { challengePrompt } from '../core/share.js';
-import { MODULES } from '../content/courses/index.js';
+import { MODULES, isComing } from '../content/courses/index.js';
 import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
@@ -17,7 +17,8 @@ import { currentQuests, questTarget } from '../core/quests.js';
 import { bossAvailable } from '../core/boss.js';
 import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
-import { courseHome, COURSE_ICON, openPick, pickWhy, placeLabel } from './coursehome.js';
+import { levelsDone } from '../core/course.js';
+import { courseHome, COURSE_ICON, openPick, pickWhy, placeLabel, modSummary, moduleMeta } from './coursehome.js';
 import { listenEntry } from './listenback.js';
 
 // The Vantage mark (one image per theme, CSS shows the right one) and the wordmark.
@@ -230,6 +231,21 @@ function drillGroup(app, g, open) {
   h('div', { class: 'drill-grid' }, g.drills.map((d) => drillTile(app, d))));
 }
 
+// The speaking modules, first on the practise band: one row per module. An open module opens its
+// screen; a module still to come is a quiet row with a label, never a dead button.
+function speakModules(app) {
+  const t = app.t;
+  const rows = MODULES.filter((m) => m.subject === 'speak').map((meta) => (isComing(meta)
+    ? h('div', { class: 'module topic-module module-coming' },
+      modSummary(app, meta, 'div', { class: 'module-row', 'aria-disabled': 'true' }, h('span', { class: 'pill tier' }, t('moduleComing'))))
+    : h('div', { class: 'module topic-module' },
+      modSummary(app, meta, 'button', {
+        type: 'button', class: 'module-row module-link',
+        onclick: () => app.go('module', { subject: 'speak', moduleId: meta.id }),
+      }, ...moduleMeta(app, meta, t('moduleLevels', ...((m) => [m.done, m.total])(levelsDone(app.state, meta))))))));
+  return h('section', { class: 'card speak-modules' }, h('h2', { class: 'card-title' }, t('speakModules')), h('p', { class: 'muted small' }, t('speakModulesSub')), rows);
+}
+
 // The speaking home below the header: four bands (speakLayout), one primary button; quests and practice fold shut.
 function speakBands(app) {
   const t = app.t;
@@ -249,7 +265,8 @@ function speakBands(app) {
       h('span', { class: 'hero-title' }, ico('repeat'), ' ', t('reviewTitle')),
       h('span', { class: 'hero-sub' }, t('reviewSub', Math.min(3, dueCount)))) : null),
     quick: () => h('button', { class: 'btn btn-ghost quick-btn', onclick: () => app.startQuick() }, ico('timer'), ' ', t('quickRound')),
-    groups: (o) => speakFold(app, 'practice', 'card practice-fold', o,
+    modules: () => speakModules(app),
+    allDrills: (o) => speakFold(app, 'practice', 'card practice-fold', o,
       [h('h2', { class: 'card-title' }, t('speakPractice')),
         h('span', { class: 'muted small' }, t('speakPracticeCount', DRILL_GROUPS.reduce((n, g) => n + g.drills.length, 0)))],
       h('div', { class: 'drill-groups fold-body' }, DRILL_GROUPS.map((g) => drillGroup(app, g, open.includes(g.id))))),

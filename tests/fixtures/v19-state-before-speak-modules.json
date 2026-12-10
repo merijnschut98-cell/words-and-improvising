@@ -1,0 +1,850 @@
+{
+ "state": {
+  "version": 1,
+  "settings": {
+   "lang": "nl",
+   "mode": "speak",
+   "apiKey": "",
+   "model": "claude-opus-5-5",
+   "record": false,
+   "remind": false,
+   "theme": "auto",
+   "voiceStats": false,
+   "context": "",
+   "guide": true,
+   "cheer": false,
+   "reviewCap": 20
+  },
+  "xp": 640,
+  "streak": {
+   "count": 5,
+   "lastDay": "2026-12-09"
+  },
+  "days": {
+   "2026-12-09": 2,
+   "2026-12-08": 1
+  },
+  "drillLevels": {
+   "minute": 2,
+   "explain": 1,
+   "prep": 3,
+   "bridge": 1,
+   "smalltalk": 1,
+   "rapid": 1,
+   "story": 1,
+   "pause": 1,
+   "debate": 1,
+   "yesAnd": 1,
+   "listen": 2,
+   "expert": 1,
+   "frame": 2,
+   "real": 1,
+   "followUp": 1,
+   "pressure": 1
+  },
+  "history": [
+   {
+    "ts": 1796731140000,
+    "drill": "prep",
+    "promptId": "prep1",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 91,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796730900000,
+    "drill": "listen",
+    "promptId": "listen5",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 95,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796730720000,
+    "drill": "minute",
+    "promptId": "minute8",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 98,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796730240000,
+    "drill": "explain",
+    "promptId": "explain16",
+    "lang": "nl",
+    "rating": 2,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 106,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796729520000,
+    "drill": "followUp",
+    "promptId": "followUp28",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 118,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796644680000,
+    "drill": "prep",
+    "promptId": "prep2",
+    "lang": "nl",
+    "rating": 5,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 92,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796644140000,
+    "drill": "pause",
+    "promptId": "pause11",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 101,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796644020000,
+    "drill": "frame",
+    "promptId": "frame13",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 103,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796643300000,
+    "drill": "real",
+    "promptId": "real25",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 115,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796558220000,
+    "drill": "prep",
+    "promptId": "prep3",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 93,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796557560000,
+    "drill": "frame",
+    "promptId": "frame14",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 104,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796557200000,
+    "drill": "story",
+    "promptId": "story20",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 110,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796556300000,
+    "drill": "pressure",
+    "promptId": "pressure35",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 125,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796471640000,
+    "drill": "listen",
+    "promptId": "listen6",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 96,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796470980000,
+    "drill": "explain",
+    "promptId": "explain17",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 107,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796470080000,
+    "drill": "rapid",
+    "promptId": "rapid32",
+    "lang": "nl",
+    "rating": 2,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 122,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796385060000,
+    "drill": "minute",
+    "promptId": "minute9",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 99,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796384280000,
+    "drill": "bridge",
+    "promptId": "bridge22",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 112,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796383620000,
+    "drill": "rapid",
+    "promptId": "rapid33",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 123,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796298780000,
+    "drill": "listen",
+    "promptId": "listen7",
+    "lang": "nl",
+    "rating": 5,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 97,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796298120000,
+    "drill": "explain",
+    "promptId": "explain18",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 108,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796297820000,
+    "drill": "bridge",
+    "promptId": "bridge23",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 113,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796297460000,
+    "drill": "followUp",
+    "promptId": "followUp29",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 119,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796212080000,
+    "drill": "pause",
+    "promptId": "pause12",
+    "lang": "nl",
+    "rating": 2,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 102,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796211000000,
+    "drill": "followUp",
+    "promptId": "followUp30",
+    "lang": "nl",
+    "rating": 2,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 120,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796125800000,
+    "drill": "minute",
+    "promptId": "minute10",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 100,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796124840000,
+    "drill": "real",
+    "promptId": "real26",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 116,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796039760000,
+    "drill": "prep",
+    "promptId": "prep4",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 94,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796038740000,
+    "drill": "story",
+    "promptId": "story21",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 111,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796038380000,
+    "drill": "real",
+    "promptId": "real27",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 117,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1796037840000,
+    "drill": "pressure",
+    "promptId": "pressure36",
+    "lang": "nl",
+    "rating": 2,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 126,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1795952700000,
+    "drill": "frame",
+    "promptId": "frame15",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 105,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1795951560000,
+    "drill": "rapid",
+    "promptId": "rapid34",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 124,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1795865760000,
+    "drill": "bridge",
+    "promptId": "bridge24",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 114,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1795779660000,
+    "drill": "explain",
+    "promptId": "explain19",
+    "lang": "nl",
+    "rating": 4,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 109,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1795778580000,
+    "drill": "pressure",
+    "promptId": "pressure37",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 127,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1795692540000,
+    "drill": "followUp",
+    "promptId": "followUp31",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 121,
+     "wpm": 130,
+     "fillerRate": 3,
+     "fillers": {
+      "eh": 2
+     }
+    }
+   },
+   {
+    "ts": 1792411200000,
+    "drill": "pause",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 80,
+     "wpm": 125,
+     "fillerRate": 4,
+     "fillers": {}
+    }
+   },
+   {
+    "ts": 1792324800000,
+    "drill": "prep",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 80,
+     "wpm": 125,
+     "fillerRate": 4,
+     "fillers": {}
+    }
+   },
+   {
+    "ts": 1792238400000,
+    "drill": "frame",
+    "lang": "nl",
+    "rating": 3,
+    "durationS": 60,
+    "xp": 10,
+    "metrics": {
+     "words": 80,
+     "wpm": 125,
+     "fillerRate": 4,
+     "fillers": {}
+    }
+   }
+  ],
+  "seen": {},
+  "onboarded": false,
+  "quests": {
+   "day": null,
+   "items": []
+  },
+  "freezes": 0,
+  "freezeLog": [],
+  "ui": {},
+  "plan": {
+   "cue": "",
+   "hour": null
+  },
+  "bests": {},
+  "milestones": [],
+  "reviews": {
+   "nl|minute4": {
+    "box": 1,
+    "due": "2026-12-09",
+    "drill": "minute",
+    "lang": "nl"
+   },
+   "nl|prep2": {
+    "box": 2,
+    "due": "2026-12-10",
+    "drill": "prep",
+    "lang": "nl"
+   },
+   "nl|listen9": {
+    "box": 1,
+    "due": "2026-12-08",
+    "drill": "listen",
+    "lang": "nl"
+   }
+  },
+  "events": [],
+  "weekly": {
+   "week": null,
+   "focus": null
+  },
+  "programme": null,
+  "friendAsks": {},
+  "friendRatings": {},
+  "courses": {
+   "eng": {
+    "lessons": {},
+    "sessions": [],
+    "plans": [],
+    "prepped": [],
+    "medals": {},
+    "checks": {},
+    "tests": {},
+    "seenIntros": [],
+    "seenLevels": []
+   },
+   "pm": {
+    "lessons": {},
+    "sessions": [],
+    "plans": [],
+    "prepped": [],
+    "medals": {},
+    "checks": {},
+    "tests": {},
+    "seenIntros": [],
+    "seenLevels": []
+   }
+  },
+  "xpDays": {},
+  "dailyGoal": {
+   "xp": 30,
+   "ts": 0
+  },
+  "titles": {
+   "speak": {
+    "rank": 2,
+    "ts": 1796558400000
+   }
+  },
+  "speakMedals": {
+   "structure": {
+    "tier": "silver",
+    "ts": 1796558400000
+   },
+   "basics": {
+    "tier": "bronze",
+    "ts": 1796299200000
+   }
+  },
+  "courseReviews": {}
+ },
+ "recordings": [
+  {
+   "id": 1796731200000,
+   "ts": 1796731200000,
+   "drill": "prep",
+   "promptId": "prep2",
+   "lang": "nl",
+   "durationS": 58,
+   "score": 4
+  },
+  {
+   "id": 1796644800000,
+   "ts": 1796644800000,
+   "drill": "listen",
+   "promptId": "listen9",
+   "lang": "nl",
+   "durationS": 61,
+   "score": 4
+  }
+ ],
+ "expected": {
+  "now": 1796817600000,
+  "mastery": {
+   "minute": "practise",
+   "explain": "practise",
+   "prep": "own",
+   "bridge": "practise",
+   "smalltalk": "learn",
+   "rapid": "practise",
+   "story": "learn",
+   "pause": "practise",
+   "debate": "learn",
+   "yesAnd": "learn",
+   "listen": "own",
+   "expert": "learn",
+   "frame": "practise",
+   "real": "practise",
+   "followUp": "practise",
+   "pressure": "practise"
+  },
+  "titleSpeak": 2
+ }
+}

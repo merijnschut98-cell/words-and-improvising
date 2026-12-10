@@ -1,5 +1,5 @@
 import { callClaude, withFallbacks, lastJson } from './claude.js';
-import { MODULES } from '../content/courses/index.js';
+import { MODULES, isComing } from '../content/courses/index.js';
 
 // "My real week": upcoming real events he wants to rehearse, and a short
 // reflection afterwards. Free text stays on the device and is only ever
@@ -36,8 +36,10 @@ const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 
 // Course topics linked to an event: known module ids, at most two.
 const TOPICS_MAX = 2;
+// The modules a moment can be linked to: a module still to come (Speaking pilot) has nothing to refresh.
+export const pickableModules = (subject, modules = MODULES) => modules.filter((m) => m.subject === subject && !isComing(m));
 const cleanTopics = (topics) => (Array.isArray(topics)
-  ? [...new Set(topics.filter((x) => MODULES.some((m) => m.id === x)))].slice(0, TOPICS_MAX) : []);
+  ? [...new Set(topics.filter((x) => MODULES.some((m) => m.id === x && !isComing(m))))].slice(0, TOPICS_MAX) : []);
 
 export function addEvent(events, { type, date, text, topics }, id) {
   const t = clean(text, TEXT_MAX);

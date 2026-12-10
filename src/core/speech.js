@@ -37,6 +37,53 @@ const Recognition = typeof window !== 'undefined'
 
 export const speechSupported = !!Recognition;
 
+// On-device recognition (Speaking pilot, Q5). Where the browser says it can recognise this language on the
+// phone (SpeechRecognition.available with processLocally), rounds use it, so the audio does not go to a
+// server. 'available': ready; 'downloadable': the language pack is not there yet (rounds stay as they are);
+// 'unavailable': the browser has no on-device option; 'unknown': it has the switch but cannot tell.
+export const speechTag = (lang) => (lang === 'nl' ? 'nl-NL' : 'en-US');
+export async function onDeviceStatus(lang, Ctor = Recognition) {
+  if (!Ctor) return 'unavailable';
+  try {
+    if (typeof Ctor.available === 'function') {
+      const r = await Ctor.available({ langs: [speechTag(lang)], processLocally: true });
+      if (r === 'available') return 'available';
+      if (r === 'downloadable' || r === 'downloading' || r === 'after-download') return 'downloadable';
+      return 'unavailable';
+    }
+    return Ctor.prototype && 'processLocally' in Ctor.prototype ? 'unknown' : 'unavailable';
+  } catch { return 'unknown'; }
+}
+const localSeen = {};
+const asking = {};
+const SETTLED = new Set(['available', 'unavailable']);
+// Asked lazily, when a spoken round, the conversation, the situation finder or Settings opens; never at boot,
+// so a browser whose check misbehaves cannot stop the app from starting. One question at a time per
+// language, a timeout ('unknown' when the browser does not answer in time), and a settled answer
+// ('available', 'unavailable') is kept for the session. An automated browser (webdriver) is never asked:
+// asking crashed headless Chromium. `fresh` (tests) forgets what was seen before.
+export function refreshOnDevice(lang, { Ctor = Recognition, nav = typeof navigator !== 'undefined' ? navigator : {}, timeoutMs = 2000, fresh = false } = {}) {
+  if (fresh) { delete localSeen[lang]; delete asking[lang]; }
+  try { if (nav && nav.webdriver) return Promise.resolve('unknown'); } catch { return Promise.resolve('unknown'); }
+  if (SETTLED.has(localSeen[lang])) return Promise.resolve(localSeen[lang]);
+  if (asking[lang]) return asking[lang];
+  let timer = null;
+  const late = new Promise((resolve) => { timer = setTimeout(() => resolve('unknown'), timeoutMs); });
+  let ask;
+  try { ask = onDeviceStatus(lang, Ctor); } catch { ask = Promise.resolve('unknown'); }
+  const p = Promise.race([Promise.resolve(ask).catch(() => 'unknown'), late]).then((r) => {
+    clearTimeout(timer);
+    if (asking[lang] === p) delete asking[lang];
+    if (r !== 'unknown' || !localSeen[lang]) localSeen[lang] = r;
+    return localSeen[lang];
+  });
+  asking[lang] = p;
+  return p;
+}
+export const onDeviceKnown = (lang) => localSeen[lang] || 'unknown';
+// The voice lessons use no recognition at all unless on-device recognition is confirmed for the language.
+export const voiceRecognitionAllowed = (status) => status === 'available';
+
 // Does this engine take a MediaStreamTrack (start(audioTrack))? Calls start()
 // with an ended clone of the track: a supporting engine throws InvalidStateError
 // and starts nothing; an older one ignores the argument and starts on the mic,
@@ -70,7 +117,8 @@ export function createRecognizer({ lang, onText, onError, track = null }) {
 
   function spawn() {
     rec = new Recognition();
-    rec.lang = lang === 'nl' ? 'nl-NL' : 'en-US';
+    rec.lang = speechTag(lang);
+    if (onDeviceKnown(lang) === 'available') { try { rec.processLocally = true; } catch { /* the engine keeps its own way */ } }
     rec.continuous = true;
     rec.interimResults = true;
     rec.onresult = (e) => {

@@ -2,6 +2,7 @@
 import { DRILLS } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, settleParts } from './micro.js';
+import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
 
 // The key keeps the app's old name on purpose: renaming it would lose everyone's progress.
@@ -28,12 +29,13 @@ export function defaultState() {
     bests: {},
     milestones: [],
     reviews: {},
+    voiceLog: [], // small numbers per recorded take (speaking modules), never audio
     events: [],
     weekly: { week: null, focus: null },
     programme: null,
     friendAsks: {}, // nonce -> { promptId, drill, ts }: links sent to a friend
     friendRatings: {}, // nonce -> { clear, structured, confident, line, ts }
-    courses: { eng: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, pm: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] } }, // per subject: lessonId -> progress, session log, plans to use a lesson, events refreshed for
+    courses: { eng: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, pm: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, speak: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] } }, // per subject: lessonId -> progress, session log, plans to use a lesson, events refreshed for
     xpDays: {}, // v16: 'YYYY-MM-DD' -> XP earned that day (last 60 days)
     dailyGoal: { xp: 30, ts: 0 }, // v16: daily goal in XP (20, 30 or 50), synced, later ts wins
     titles: {}, // v16: subject -> { rank 1..4, ts }, never lowered
@@ -116,6 +118,7 @@ export function load(backend, modules = MODULES) {
   // Course topics on an event (v9): a list of module ids; old events stay as they were.
   merged.events = merged.events.map((e) => (isObject(e) && 'topics' in e ? { ...e, topics: strings(e.topics) } : e));
   if (!isObject(merged.reviews)) merged.reviews = {};
+  merged.voiceLog = cleanVoiceLog(merged.voiceLog);
   if (!isObject(merged.friendAsks)) merged.friendAsks = {};
   if (!isObject(merged.friendRatings)) merged.friendRatings = {};
   const courses = isObject(parsed.courses) ? parsed.courses : {};
@@ -155,7 +158,7 @@ export function load(backend, modules = MODULES) {
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
-  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
+  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   const pr = merged.programme;
   if (!(isObject(pr) && typeof pr.start === 'string' && isObject(pr.baseline) && typeof pr.baseline.promptId === 'string')) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.

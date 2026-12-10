@@ -2,6 +2,7 @@
 // either device survives. Device settings (API key, theme, language) and ui
 // state never leave the device. Pure.
 import { cleanParts } from './micro.js';
+import { cleanVoiceLog } from './voicelog.js';
 import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
 
 const HISTORY_CAP = 200;
@@ -221,6 +222,8 @@ export function mergeStates(local, remote) {
   m.streak = laterStreak(l.streak, r.streak);
   m.freezes = Math.max(l.freezes || 0, r.freezes || 0);
   m.freezeLog = [...new Set([...arr(l.freezeLog), ...arr(r.freezeLog)])].sort();
+  // Each side is cleaned before the union and the cap, and a take is keyed by moment and part (voicelog.js).
+  m.voiceLog = cleanVoiceLog([...cleanVoiceLog(l.voiceLog), ...cleanVoiceLog(r.voiceLog)]);
   m.reviews = perKey(l.reviews, r.reviews, laterDue);
   m.courseReviews = perKey(l.courseReviews, r.courseReviews, laterDue);
   m.courses = mergeCourses(l.courses, r.courses);

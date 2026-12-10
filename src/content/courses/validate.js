@@ -179,6 +179,48 @@ function checkKindMix(l, at, errs) {
   });
 }
 
+// ---- Voice parts (Speaking pilot, design 4.2) ----
+// A part may carry a `voice` take: he records, sees the picture, listens back and ticks a self-check.
+// It never fails on a measured number. The fixed lists live here and in i18n (voice_check_<id>).
+export const VOICE_KINDS = ['read', 'hold', 'glide', 'free', 'shadow'];
+export const VOICE_MEASURES = ['pauses', 'pace', 'phrases', 'pitch', 'volume', 'endings', 'phonation'];
+export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack'];
+export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
+export const VOICE_SECONDS = [5, 120];
+
+export function checkVoice(v, w, errs) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) { errs.push(`${w}: voice must be an object`); return; }
+  if (!VOICE_KINDS.includes(v.kind)) errs.push(`${w}: voice kind must be one of ${VOICE_KINDS.join(', ')}`);
+  if ((v.kind === 'read' || v.kind === 'shadow') && !str(v.text)) errs.push(`${w}: a ${v.kind} voice part needs text`);
+  if (v.kind !== 'read' && v.kind !== 'shadow' && 'text' in v) errs.push(`${w}: only read and shadow take text`);
+  if (!(Number.isInteger(v.seconds) && v.seconds >= VOICE_SECONDS[0] && v.seconds <= VOICE_SECONDS[1])) errs.push(`${w}: voice seconds must be a whole number from ${VOICE_SECONDS[0]} to ${VOICE_SECONDS[1]}`);
+  if (!Array.isArray(v.measure) || !v.measure.length || !v.measure.every((m) => VOICE_MEASURES.includes(m)) || !distinct(v.measure)) errs.push(`${w}: voice measure must list known measures (${VOICE_MEASURES.join(', ')})`);
+  if (!Array.isArray(v.check) || !v.check.length || v.check.length > 3 || !v.check.every((c) => VOICE_CHECKS.includes(c)) || !distinct(v.check)) errs.push(`${w}: voice check must list 1 to 3 known self-check items (${VOICE_CHECKS.join(', ')})`);
+  if ('compare' in v && !VOICE_COMPARE.includes(v.compare)) errs.push(`${w}: voice compare must be one of ${VOICE_COMPARE.join(', ')}`);
+  for (const k of Object.keys(v)) if (!['kind', 'text', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
+  if ('baseline' in v && v.baseline !== true) errs.push(`${w}: voice baseline must be true`);
+}
+
+// Every lesson of the voice module has at least one voice part, and en and nl agree on them.
+export function checkVoiceModule(en, nl, meta) {
+  const errs = [];
+  if (meta.id !== 'speak.voice') return errs;
+  for (const [lang, file] of [['en', en], ['nl', nl]]) {
+    for (const l of (file && file.lessons) || []) {
+      if (!l || !Array.isArray(l.parts)) continue;
+      if (!l.parts.some((p) => p && p.voice)) errs.push(`${lang} ${l.id}: a lesson of the voice module has at least one voice part`);
+    }
+  }
+  for (const id of meta.lessons) {
+    const a = ((en && en.lessons) || []).find((l) => l && l.id === id);
+    const b = ((nl && nl.lessons) || []).find((l) => l && l.id === id);
+    if (!a || !b || !Array.isArray(a.parts) || !Array.isArray(b.parts)) continue;
+    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline] : null)));
+    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare and baseline must match)`);
+  }
+  return errs;
+}
+
 // One split lesson, raw (as written, with `parts`). meta.parts of the index must list the same ids in the same order.
 export function checkParts(l, meta, lang, errs) {
   const at = `${lang} ${l.id}`;
@@ -219,6 +261,7 @@ export function checkParts(l, meta, lang, errs) {
       if (p.film !== true) errs.push(`${w}: film must be true`);
       else films += 1;
     }
+    if ('voice' in p) checkVoice(p.voice, w, errs);
     const ask = p.ask;
     if (!Array.isArray(ask) || ask.length < 1 || ask.length > 3) { errs.push(`${w}: ask needs 1 to 3 questions`); return; }
     let hasRecall = false;
@@ -269,6 +312,31 @@ export function lessonCalcProblems(lessons, meta, lang, pending = []) {
 }
 
 const TOPIC_ID = /^[a-z0-9]+$/;
+
+// A pilot module's topics still to be written (Speaking): 1 to 4 of them, each a slug id (not one of the
+// written topics) with a title in en and nl. A module with `coming: true` has no lessons at all and lists
+// its 4 topics here; it has no files, so nothing else of it is checked.
+export function checkComing(meta) {
+  const errs = [];
+  const coming = meta && meta.comingTopics;
+  if (meta && meta.coming === true) {
+    if (Array.isArray(meta.lessons) && meta.lessons.length) errs.push(`${meta.id}: a coming module has no lessons`);
+    if (Array.isArray(meta.topics) && meta.topics.length) errs.push(`${meta.id}: a coming module has no topics yet (list them in comingTopics)`);
+    if (!Array.isArray(coming) || coming.length < 2) errs.push(`${meta.id}: a coming module lists its topics in comingTopics`);
+  }
+  if (coming === undefined) return errs;
+  if (!Array.isArray(coming)) return [...errs, `${meta.id}: comingTopics must be a list`];
+  const written = new Set((Array.isArray(meta.topics) ? meta.topics : []).map((t) => t && t.id));
+  const seen = new Set();
+  for (const t of coming) {
+    const id = t && t.id;
+    if (typeof id !== 'string' || !TOPIC_ID.test(id)) errs.push(`${meta.id}: coming topic id ${id} must match [a-z0-9]+`);
+    else if (seen.has(id) || written.has(id)) errs.push(`${meta.id}: coming topic ${id} is a duplicate or already written`);
+    seen.add(id);
+    if (!(t && t.title && str(t.title.en) && str(t.title.nl))) errs.push(`${meta.id}: coming topic ${id} needs a title in en and nl`);
+  }
+  return errs;
+}
 
 // v17: a module's intro film, played at the top of the module before its
 // topics. Named after the module, and always from the start.
@@ -372,8 +440,10 @@ export function checkMap(map, modules, fields) {
 export function checkTopics(meta) {
   const errs = [];
   const topics = meta && meta.topics;
-  if (!Array.isArray(topics) || topics.length < 2 || topics.length > 8) {
-    errs.push(`${meta && meta.id}: needs 2–8 topics`);
+  // A pilot module (Speaking) with comingTopics may have written only one topic so far; the others are listed as coming.
+  const written = Array.isArray(meta && meta.comingTopics) && meta.comingTopics.length ? 1 : 2;
+  if (!Array.isArray(topics) || topics.length < written || topics.length + ((meta && meta.comingTopics) || []).length > 8) {
+    errs.push(`${meta && meta.id}: needs ${written}–8 topics`);
     if (!Array.isArray(topics)) return errs;
   }
   const lessons = (meta && meta.lessons) || [];
@@ -440,6 +510,7 @@ export function validateModule(en, nl, meta) {
   const topical = Array.isArray(meta.topics);
   if (topical) errs.push(...checkTopics(meta));
   errs.push(...checkIntro(meta));
+  errs.push(...checkVoiceModule(en, nl, meta));
   for (const id of Object.keys(meta.parts || {})) if (!meta.lessons.includes(id)) errs.push(`${meta.id}: parts lists ${id}, which is not a lesson of the module`);
   const tiers = tiersOf(meta);
   const byLang = { en, nl };
@@ -670,10 +741,11 @@ export async function runAll() {
     if (map.phone) report(`map ${subject} phone`, checkMap({ subject: map.subject, ...map.phone }, MODULES, FIELDS));
   }
   for (const m of MODULES) {
+    if (m.coming) { report(`module ${m.id} (coming)`, checkComing(m)); continue; }
     const [en, nl] = [await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl')];
     // The files as written (loadModule derives a split lesson's flat fields, which would hide a stray copy).
     const raw = async (lang) => (await import(`./${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default;
-    const errs = [...checkIntro(m), ...validateModule(await raw('en'), await raw('nl'), m)]; // validateModule includes checkTopics
+    const errs = [...checkIntro(m), ...checkComing(m), ...validateModule(await raw('en'), await raw('nl'), m)]; // validateModule includes checkTopics
     errs.push(...checkModulePictures(en, nl, fs.existsSync(new URL(`src/content/courses/pictures/${m.id}.js`, root)) ? await loadPictures(m.id) : null, m.id)); // v18 G1
     for (const lang of [en, nl]) {
       for (const l of lang.lessons.filter((x) => x.figure)) {
