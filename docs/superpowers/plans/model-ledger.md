@@ -315,3 +315,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Micro-lessons design | opus | ? | ? | ? | done: parts in lessons, append-only recall ids, union sync of parts, XP 15 shared + 5 bonus, 900 ms finish, kinds mix rules, pilot eng.gridbasics; merged |
 | 2026-12-10 | Calc rewrite eng.transformers bank | sonnet | 50 | 12 min | 224k | done: 24 calc items to 2, 21 items replaced; review next |
 | 2026-12-10 | Micro-lessons design (fill-in) | opus | 51 | 9 min | 249k | see line above |
+| 2026-12-10 | Calc rewrite eng.power bank | sonnet | 70 | 16 min | 317k | done: 15 counted (+11 hidden) calc items to 2; review next |
