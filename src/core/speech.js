@@ -55,7 +55,10 @@ export async function onDeviceStatus(lang, Ctor = Recognition) {
   } catch { return 'unknown'; }
 }
 const localSeen = {};
-export async function refreshOnDevice(lang) { const r = await onDeviceStatus(lang); localSeen[lang] = r; return r; }
+// An automated browser (webdriver) is never asked: asking crashes headless Chromium.
+export async function refreshOnDevice(lang) {
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return 'unknown';
+  const r = await onDeviceStatus(lang); localSeen[lang] = r; return r; }
 export const onDeviceKnown = (lang) => localSeen[lang] || 'unknown';
 // The voice lessons use no recognition at all unless on-device recognition is confirmed for the language.
 export const voiceRecognitionAllowed = (status) => status === 'available';
