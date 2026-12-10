@@ -16,7 +16,7 @@ export default {
   },
   'eng.quality': {
     nl: ['Goed is geen gevoel maar een grens, een meting en een bewijs. Deze module geeft je de woorden waarmee engineers over goede onderdelen praten, zodat je kunt meepraten als de kwaliteitsafdeling iets meldt.',
-      'Je begint met Toleranties en meten: wat is goed en hoe stel je dat vast. Dan Spreiding en procesgeschiktheid: past het proces binnen de grenzen. Daarna SPC en regelkaarten: zien dat een proces verschuift voor er afkeur komt. Tot slot Risico en beheersing: hoe je oorzaken van afkeur vindt en bij houdt.'],
+      'Je begint met Toleranties en meten: wat is goed en hoe stel je dat vast. Dan Spreiding en procesgeschiktheid: past het proces binnen de grenzen. Daarna SPC en regelkaarten: zien dat een proces verschuift voor er afkeur komt. Tot slot Risico en beheersing: hoe je oorzaken van afkeur vindt en voorkomt.'],
     en: ['Good is not a feeling but a limit, a measurement and a proof. This module gives you the words engineers use about good parts, so you can follow along when the quality department reports something.',
       'You start with Tolerances and measuring: what counts as good and how you establish it. Then Variation and capability: does the process fit inside the limits. Next SPC and control charts: seeing a process drift before scrap appears. Last Risk and control: how you find the causes of scrap and keep them away.'],
   },
@@ -51,15 +51,15 @@ export default {
       'First Risk and controls: from the RI&E to barriers and change. Then Isolation, electrical work and permits: lockout, NEN 3140 roles and work permits. Next Machine safety: guarding and the Machinery Regulation. Last Incidents and safety culture: how an organisation learns from accidents.'],
   },
   'eng.fluids': {
-    nl: ['Pompen, leidingen en warmtewisselaars zijn de utilities achter elke procesfabriek, en ze verspillen veel energie. Deze module laat zien hoe ze werken en waar het misgaat.',
+    nl: ['Pompen, leidingen en warmtewisselaars zijn de utilities achter elke procesfabriek, en ze gebruiken veel energie. Deze module laat zien hoe ze werken en waar het misgaat.',
       'Je begint met Stroming en druk in leidingen: wrijving en kleppen. Dan Pompen: de pompkarakteristiek, toerenregeling en cavitatie. Daarna Warmteoverdracht en warmtewisselaars: warmte doorgeven zonder te mengen. Tot slot Stoom en utilities: stoom en koelwater en wat ze kosten.'],
-    en: ['Pumps, pipes and heat exchangers are the utilities behind every process plant, and they waste a lot of energy. This module shows how they work and where it goes wrong.',
+    en: ['Pumps, pipes and heat exchangers are the utilities behind every process plant, and they use a lot of energy. This module shows how they work and where it goes wrong.',
       'You begin with Flow and pressure in pipes: friction and valves. Then Pumps: the pump curve, speed control and cavitation. Next Heat transfer and heat exchangers: passing on heat without mixing. Last Steam and utilities: steam and cooling water and what they cost.'],
   },
   'eng.power': {
-    nl: ['Elke machine hangt aan stroom, perslucht of olie onder druk, en alle drie kosten energie. Deze module gaat van kW en kWh naar de motor, de aandrijving en de compressor.',
+    nl: ['Elke machine draait op stroom, perslucht of olie onder druk, en alle drie kosten energie. Deze module gaat van kW en kWh naar de motor, de aandrijving en de compressor.',
       'Eerst Elektriciteit en energie in de fabriek: vermogen, arbeidsfactor en een energiebaseline. Dan Elektromotoren: hoe een asynchrone motor draait en wordt beveiligd. Daarna Aanlopen en aandrijvingen: starters, frequentieregelaars en harmonischen. Tot slot Perslucht en hydrauliek: waar lekken en verlies zitten.'],
-    en: ['Every machine hangs on electricity, compressed air or oil under pressure, and all three cost energy. This module goes from kW and kWh to the motor, the drive and the compressor.',
+    en: ['Every machine runs on electricity, compressed air or oil under pressure, and all three cost energy. This module goes from kW and kWh to the motor, the drive and the compressor.',
       'First Electricity and energy in the plant: power, power factor and an energy baseline. Then Electric motors: how an induction motor runs and is protected. Next Starting and drives: starters, VFDs and harmonics. Last Compressed air and hydraulics: where leaks and losses sit.'],
   },
   'eng.improve': {
@@ -81,10 +81,10 @@ export default {
       'First Failure and its patterns: how parts fail and Weibull. Then FMEA and criticality: what counts most. Next RCM and asset strategy: the maintenance approach per asset and ISO 55001. Last Reliability data and decisions: MTBF, availability, spare parts and life-cycle cost.'],
   },
   'eng.joining': {
-    nl: ['Eén frame kan op zes manieren worden verbonden, en elke verbinding heeft haar eigen manier van falen. Deze module laat zien welke verbinding wanneer past en wat er mis kan gaan.',
-      'Je start met Booglassen: MIG en TIG. Dan Puntlassen. Daarna Lasfouten en inspectie: wat je ziet en wat je moet testen. Dan Boutverbindingen en Lijmen en mechanisch verbinden. Tot slot Lassen in productie: opspanning, lasparameters en hoe je vervorming voorkomt.'],
-    en: ['One frame can be joined in six ways, and every joint has its own way of failing. This module shows which joint fits when and what can go wrong.',
-      'You start with Arc welding: MIG and TIG. Then Spot welding. Next Weld defects and inspection: what you can see and what you must test. Then Bolted joints and Bonding and mechanical joining. Last Welding in production: fixtures, weld parameters and how to prevent distortion.'],
+    nl: ['Een frame kun je lassen, bouten of lijmen, en elke verbinding bezwijkt op haar eigen manier. Deze module laat zien welke verbinding wanneer past en wat er mis kan gaan.',
+      'Je start met Booglassen: MIG en TIG. Dan Puntlassen. Daarna Lasfouten en inspectie: wat je ziet en wat je moet testen. Dan Boutverbindingen, en daarna Lijmen en mechanisch verbinden. Tot slot Lassen in productie: opspanning, lasparameters en hoe je vervorming voorkomt.'],
+    en: ['A frame can be welded, bolted or bonded, and every joint fails in its own way. This module shows which joint fits when and what can go wrong.',
+      'You start with Arc welding: MIG and TIG. Then Spot welding. Next Weld defects and inspection: what you can see and what you must test. Then Bolted joints, and after that Bonding and mechanical joining. Last Welding in production: fixtures, weld parameters and how to prevent distortion.'],
   },
   'eng.lines': {
     nl: ['Een assemblagelijn automatiseren is meer dan robots plaatsen: het gaat om ontwerp, foutvrij maken en een businesscase die klopt. Deze module loopt van lijnopzet tot de vraag of het zich terugbetaalt.',
@@ -93,9 +93,9 @@ export default {
       'First Line design: balance and layout. Then Robots: what they do well and badly. Next Error-proofing: poka-yoke. Then Variants and changeover. Then Control and data: how the line uses its signals. Last Business case: what the investment returns.'],
   },
   'eng.cost': {
-    nl: ['Een te lichte doos kost geld, en een verbetering kost ook geld. Deze module leert je uitrekenen wat een onderdeel echt kost en hoe je besparingen geloofwaardig maakt voor de controller.',
+    nl: ['Elke keuze op de vloer heeft een prijs, en een verbetering kost eerst ook geld. Deze module laat zien wat een onderdeel echt kost en hoe je besparingen geloofwaardig maakt voor de controller.',
       'Eerst Kostprijs en uurtarieven: waar de prijs van een onderdeel uit bestaat. Dan Relevante kosten en prijzen: welke kosten bij een beslissing horen. Daarna Investeringen beoordelen: terugverdientijd en rendement. Tot slot Lean accounting en besparingen: Lean-winst die de financiële afdeling accepteert.'],
-    en: ['A too-light carton costs money, and an improvement costs money too. This module teaches you what a part really costs and how to make savings credible to the controller.',
+    en: ['Every choice on the floor has a price, and an improvement costs money first too. This module shows what a part really costs and how to make savings credible to the controller.',
       'First Cost price and hour rates: what the price of a part is made of. Then Relevant costs and pricing: which costs belong to a decision. Next Investment appraisal: payback and return. Last Lean accounting and savings: Lean gains the finance department accepts.'],
   },
   'eng.itbasics': {
@@ -129,9 +129,9 @@ export default {
       'First Power, load and voltage: kWh, kW and the voltage band. Then The grid from high to low: from socket to the sea. Next Roles, rules and money: who does what under the Energy Act and how operators earn. Last Congestion and the energy transition: why the grid is full.'],
   },
   'eng.transformers': {
-    nl: ['De transformator en de kabel zijn de plek waar stroom voor de fabriek verandert en verplaatst. Deze module laat zien hoe ze werken, verouderen, falen en worden ingekocht en gebouwd.',
+    nl: ['In de transformator verandert de spanning, door de kabel gaat de stroom naar de klant. Deze module laat zien hoe ze werken, verouderen, falen en worden ingekocht en gebouwd.',
       'Eerst De transformator en zijn station: opbouw en indeling. Dan Belasting, veroudering en conditie: warmte en olie. Daarna Kabels en kabelstoringen: MS en LS en hoe je fouten vindt. Tot slot Aansluitingen, standaarden en levering: wat een aansluiting vraagt.'],
-    en: ['The transformer and the cable are where power for the plant changes and moves. This module shows how they work, age, fail and get bought and built.',
+    en: ['The transformer changes the voltage, the cable carries the power to the customer. This module shows how they work, age, fail and get bought and built.',
       'First The transformer and its station: build and layout. Then Loading, ageing and condition: heat and oil. Next Cables and cable faults: MV and LV and how you find faults. Last Connections, standards and supply: what a connection takes.'],
   },
   'eng.switchgear': {
@@ -154,12 +154,12 @@ export default {
   },
   'pm.approach': {
     nl: ['Een project begint bij jou en de klant, nog voor er een plan is. Deze module helpt je de route te bepalen, een aanpak te kiezen die past en met de tools te werken die je tegenkomt.',
-      'Eerst De route: wat eerst, wat daarna: de stappen van een verbeterproject. Dan Een aanpak kiezen: welke methode bij het probleem past. Daarna Gereedschap kiezen: wat je zelf inzet. Tot slot Gereedschap bij grote organisaties: wat je bij de klant aantreft.'],
+      'Eerst De route: wat eerst, wat daarna, met de stappen van een verbeterproject. Dan Een aanpak kiezen: welke methode bij het probleem past. Daarna Gereedschap kiezen: wat je zelf inzet. Tot slot Gereedschap bij grote organisaties: wat je bij de klant aantreft.'],
     en: ['A project starts with you and the client, before there is a plan. This module helps you set the route, choose an approach that fits and work with the tools you meet.',
-      'First The route: what first, what next: the steps of an improvement project. Then Choosing an approach: which method fits the problem. Next Choosing tools: what you bring yourself. Last Tools at large organisations: what you find at the client.'],
+      'First The route: what first, what next, with the steps of an improvement project. Then Choosing an approach: which method fits the problem. Next Choosing tools: what you bring yourself. Last Tools at large organisations: what you find at the client.'],
   },
   'pm.intake': {
-    nl: ['Een project dat het waard is begint met een goede intake: de vraag van de klant omzetten in een probleem dat je kunt oplossen. Deze module loopt van het eerste gesprek tot het voorstel.',
+    nl: ['Een goed project begint met een goede intake: de vraag van de klant omzetten in een probleem dat je kunt oplossen. Deze module loopt van het eerste gesprek tot het voorstel.',
       'Eerst Van vraag naar probleem: wat de klant echt bedoelt. Dan Stakeholders en vertrouwen: wie telt mee. Daarna Scope en projectopdracht: wat erbij hoort en wat niet. Tot slot Businesscase en voorstel: waarom het de moeite waard is.'],
     en: ['A project worth doing starts with a good intake: turning the client\'s question into a problem you can solve. This module runs from the first talk to the proposal.',
       'First From question to problem: what the client really means. Then Stakeholders and trust: who counts. Next Scope and charter: what is in and what is out. Last Business case and proposal: why it is worth the effort.'],
@@ -177,7 +177,7 @@ export default {
       'First From symptom to cause: how you search. Then Pareto and stratification: where most of it sits. Next Testing causes with data: proving whether it holds. Last Waste, flow and the constraint: what slows the flow.'],
   },
   'pm.plan': {
-    nl: ['Een plan waar mensen in geloven maakt van een doel een route. Deze module laat zien hoe je opdeelt, plant, schat en risico\'s aanpakt, zodat het plan standhoudt als de werkelijkheid botst.',
+    nl: ['Een plan waar mensen in geloven maakt van een doel een route. Deze module laat zien hoe je opdeelt, plant, schat en risico\'s aanpakt, zodat het plan standhoudt als de werkelijkheid anders loopt.',
       'Eerst Opdeling en scope: wat je oplevert en wat niet. Dan Planning en kritiek pad: volgorde en afhankelijkheden. Daarna Schatten en buffers: een bandbreedte in plaats van één getal. Tot slot Risico\'s en mensen: wie wat doet en wat er mis kan.'],
     en: ['A plan people believe in turns a goal into a route. This module shows how to break down, schedule, estimate and handle risks, so the plan holds when reality bites.',
       'First Breakdown and scope: what you deliver and what you do not. Then Schedule and critical path: order and dependencies. Next Estimating and buffers: a range instead of one number. Last Risk and resources: who does what and what can go wrong.'],
@@ -208,7 +208,7 @@ export default {
   },
   'pm.stuck': {
     nl: ['Soms staat een project stil, en dan helpt harder werken niet. Deze module laat zien hoe je vaststelt waarom het vastzit en hoe je het weer in beweging brengt.',
-      'Eerst Diagnose: waarom het vastzit: wat er echt speelt. Dan Als je het niet weet: wat je doet zonder antwoord. Daarna Weerstand en politiek: omgaan met mensen die dwarsliggen. Tot slot Herstarten met de sponsor: opnieuw beginnen met steun.'],
+      'Eerst Diagnose: waarom het vastzit, en wat er echt speelt. Dan Als je het niet weet: wat je doet zonder antwoord. Daarna Weerstand en politiek: omgaan met mensen die dwarsliggen. Tot slot Herstarten met de sponsor: opnieuw beginnen met steun.'],
     en: ['Sometimes a project stands still, and working harder does not help. This module shows how to find out why it is stuck and how to get it moving again.',
       'First Diagnosing why it\'s stuck: what is really going on. Then When you don\'t know: what you do without an answer. Next Resistance and politics: dealing with people who block. Last Restarting with the sponsor: starting again with backing.'],
   },
@@ -231,9 +231,9 @@ export default {
       'First Preparing: interests and alternatives. Then At the table: offers and trades. Next Scope, fees and clients: the deal with a client. Last Holding your ground: also with seniors.'],
   },
   'pm.outside': {
-    nl: ['Soms is de inhoud te diep om te beoordelen. Deze module laat zien wat je rol dan is, welke vragen een plan toetsen en hoe je op bewijs stuurt.',
+    nl: ['Soms is de inhoud te technisch om zelf te beoordelen. Deze module laat zien wat je rol dan is, welke vragen een plan toetsen en hoe je op bewijs stuurt.',
       'Eerst Instelling: wat van je verwacht wordt. Dan Vragen stellen: de vragen die een plan toetsen. Daarna Werken met experts: begrijpen zonder het zelf te zijn. Tot slot Sturen en besluiten: kiezen op bewijs.'],
-    en: ['Sometimes the content is too deep to judge. This module shows what your role is then, which questions test a plan and how to steer on evidence.',
+    en: ['Sometimes the content is too technical to judge yourself. This module shows what your role is then, which questions test a plan and how to steer on evidence.',
       'First Mindset: what is expected of you. Then Asking questions: the questions that test a plan. Next Working with experts: understanding without being one. Last Steering and deciding: choosing on evidence.'],
   },
   'pm.portfolio': {
@@ -268,8 +268,14 @@ export default {
   },
   'pm.itproject': {
     nl: ['Een MES kiezen en invoeren is een IT-project met een fabriek als klant. Deze module volgt het van wensen tot echt gebruik.',
-      'Eerst Requirements en scope: MoSCoW en een MVP. Dan Leverancier, SaaS en contract kiezen: wat je tekent. Daarna ERP/MES invoeren: van migratie tot hypercare: de go-live. Tot slot Testen en adoptie: van UAT tot gebruik.'],
+      'Eerst Requirements en scope: MoSCoW en een MVP. Dan Leverancier, SaaS en contract kiezen: wat je tekent. Daarna ERP/MES invoeren: van migratie tot hypercare, rond de go-live. Tot slot Testen en adoptie: van UAT tot gebruik.'],
     en: ['Choosing and introducing an MES is an IT project with a factory as the client. This module follows it from wishes to real use.',
-      'First Requirements and scope: MoSCoW and an MVP. Then Choosing a vendor, SaaS and contracts: what you sign. Next ERP/MES implementation: from migration to hypercare: the go-live. Last Testing and adoption: from UAT to use.'],
+      'First Requirements and scope: MoSCoW and an MVP. Then Choosing a vendor, SaaS and contracts: what you sign. Next ERP/MES implementation: from migration to hypercare, around the go-live. Last Testing and adoption: from UAT to use.'],
+  },
+  'speak.voice': {
+    nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
+      'Het eerste onderwerp is Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Toonhoogte en melodie, adem en warming-up, en volume en articulatie volgen later in deze module.'],
+    en: ['How you say something helps decide whether people follow and believe you. You can train your voice like an instrument: in this module you record yourself, look and listen back and try again. Your recordings stay on your phone.',
+      'The first topic is Pace and the pause: speaking more calmly, pausing in the right place and daring to let a silence fall. Pitch and melody, breath and warming up, and volume and articulation follow later in this module.'],
   },
 };

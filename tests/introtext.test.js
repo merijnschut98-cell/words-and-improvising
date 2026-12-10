@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { MODULES, loadIntroTexts } from '../src/content/courses/index.js';
+import { MODULES, loadIntroTexts, isComing } from '../src/content/courses/index.js';
 import { introTextOf } from '../src/core/course.js';
 import { STRINGS } from '../src/i18n.js';
 
@@ -22,8 +22,11 @@ test('introTextOf: the paragraphs of a module in a language, or an empty list', 
   assert.deepEqual(introTextOf({ 'pm.fx': { nl: 'x' } }, 'pm.fx', 'nl'), []);
 });
 
+// A module still to come (Speaking pilot) never opens its screen, so it has no introduction.
+const OPEN = MODULES.filter((m) => !isComing(m));
+
 test('every module without an intro film has a text introduction in both languages', () => {
-  for (const m of MODULES) {
+  for (const m of OPEN) {
     if (m.intro) continue;
     for (const lang of ['nl', 'en']) {
       const ps = introTextOf(TEXTS, m.id, lang);
@@ -34,7 +37,7 @@ test('every module without an intro film has a text introduction in both languag
 });
 
 test('the route paragraph names every topic, in the order of the path', () => {
-  for (const m of MODULES) {
+  for (const m of OPEN) {
     if (m.intro) continue;
     for (const lang of ['nl', 'en']) {
       const route = norm(introTextOf(TEXTS, m.id, lang)[1]);
@@ -49,7 +52,7 @@ test('the route paragraph names every topic, in the order of the path', () => {
 });
 
 test('no text for a module that keeps its film or does not exist; no leftovers', () => {
-  const ids = new Set(MODULES.map((m) => m.id));
+  const ids = new Set(OPEN.map((m) => m.id));
   for (const id of Object.keys(TEXTS)) {
     assert.ok(ids.has(id), `${id}: not a module`);
     assert.ok(!MODULES.find((m) => m.id === id).intro, `${id}: keeps its film, so no text introduction`);
