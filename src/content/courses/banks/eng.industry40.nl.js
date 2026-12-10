@@ -43,15 +43,15 @@ export default {
         "quote": "Hetzelfde stoplog kan goed genoeg zijn voor een pareto-diagram per maand en te slecht voor een live scherm."
       },
       "kind": "mc",
-      "q": "Het logboek van een pasteurisator komt vier uur na elke run in de database. Voor welk gebruik is die vertraging een datakwaliteitsprobleem?",
+      "q": "Het mengloggboek van een verffabriek komt vier uur na elke batch in de database. Voor welk gebruik is die vertraging een datakwaliteitsprobleem?",
       "options": [
-        "De jaarlijkse energie per liter melk uitrekenen",
+        "De energie per batch over een heel jaar uitrekenen",
         "De reinigingscycli van dit kwartaal vergelijken met hetzelfde kwartaal vorig jaar",
-        "Direct na een run beslissen of de melk naar de vullijn mag",
-        "Uitzoeken welke leverancier vorig jaar de meeste geblokkeerde partijen veroorzaakte"
+        "Direct na een batch beslissen of hij naar de vullijn mag",
+        "Uitzoeken welke leverancier van oplosmiddel vorig jaar de meeste geblokkeerde batches veroorzaakte"
       ],
-      "answer": "Direct na een run beslissen of de melk naar de vullijn mag",
-      "why": "Datakwaliteit betekent geschikt zijn voor het gebruik. Vier uur vertraging maakt voor een jaar- of kwartaalanalyse niets uit, maar is te laat voor een vrijgavebeslissing die direct na de run valt."
+      "answer": "Direct na een batch beslissen of hij naar de vullijn mag",
+      "why": "Datakwaliteit betekent geschikt voor het gebruik. Een vertraging van vier uur doet er niet toe voor een analyse over een jaar of een kwartaal, maar is te laat voor een vrijgavebeslissing die direct na de batch wordt genomen."
     },
     {
       "id": "b3",
@@ -64,8 +64,8 @@ export default {
       "kind": "mc",
       "q": "Een vuller uit 1998 en een etiketteermachine uit 2022 voeden allebei een nieuw dataplatform. De etiketteermachine biedt OPC UA; de vuller spreekt alleen Modbus. Welk extra werk vraagt de vuller?",
       "options": [
-        "Iemand moet per register vastleggen wat het betekent: de naam, de eenheid en de schaalfactor ervan",
         "Er is een tweede edge gateway nodig, want één gateway kan geen twee verschillende protocollen lezen",
+        "Iemand moet per register vastleggen wat het betekent: de naam, de eenheid en de schaalfactor ervan",
         "De waarden moeten met de hand worden ingevoerd, want Modbus is niet automatisch uit te lezen",
         "De waarden moeten tien keer sneller worden bemonsterd, om het simpelere protocol te compenseren"
       ],
@@ -84,13 +84,13 @@ export default {
       "q": "In de historian van een verpakkingslijn staan 40 tags met tijdstempel: snelheden, temperaturen en tellers, maar nergens staat welke folie er geladen was. Een kwaliteitsengineer vraagt of de hoge afkeur van dinsdag van de nieuwe folieleverancier kwam. Wat is de beste volgende stap?",
       "options": [
         "De leverancier om zijn eigen kwaliteitsgegevens van de geleverde foliepartij vragen",
-        "Context toevoegen: welke order, welk product en welke foliepartij in elk tijdvenster liep",
+        "Vastleggen welke foliepartij in elk tijdvenster op de lijn lag en dat aan de tagdata koppelen",
         "Op de 40 tags een model bouwen dat afkeur voorspelt en kijken welke tag het zwaarst weegt",
         "Eerst alle tags opschonen: klokverschillen en eenheden moeten kloppen voordat je iets vergelijkt"
       ],
-      "answer": "Context toevoegen: welke order, welk product en welke foliepartij in elk tijdvenster liep",
+      "answer": "Vastleggen welke foliepartij in elk tijdvenster op de lijn lag en dat aan de tagdata koppelen",
       "close": "De leverancier om zijn eigen kwaliteitsgegevens van de geleverde foliepartij vragen",
-      "why": "Een stroom tagwaarden betekent weinig zonder context. Als je elk tijdvenster koppelt aan order, product en foliepartij, kun je de nieuwe leverancier met de oude vergelijken. De data van de leverancier, een model of meer opschonen laten niet zien welke folie er wanneer draaide."
+      "why": "Een stroom tagwaarden zegt weinig zonder context. Als je elk tijdvenster koppelt aan de foliepartij die liep, kun je de nieuwe leverancier met de oude vergelijken. De gegevens van de leverancier, een model of meer opschonen vertellen niet welke folie wanneer liep."
     },
     {
       "id": "b5",
@@ -103,13 +103,13 @@ export default {
       "kind": "mc",
       "q": "Een gateway leest de status van een afdopmachine één keer per minuut uit. De machine staat meerdere keren per uur 20 tot 40 seconden stil, en operators zeggen dat de lijn veel slechter draait dan de 98% beschikbaarheid in de data. Wat is de waarschijnlijkste oorzaak?",
       "options": [
-        "De klok van de machine loopt voor op die van de gateway, waardoor elke stop korter lijkt",
-        "Een teller is overgelopen en naar nul gesprongen, waardoor de stopduren te klein uitkomen",
+        "De klok van de machine loopt voor op die van de gateway, waardoor de stops korter lijken",
+        "Operators hebben voor de korte stops geen redencode ingevoerd, dus het systeem laat ze weg",
         "De gateway buffert data bij netwerkuitval en verliest een deel daarvan bij het doorsturen",
         "De meeste stops beginnen en eindigen tussen twee uitlezingen in en komen niet in de data"
       ],
       "answer": "De meeste stops beginnen en eindigen tussen twee uitlezingen in en komen niet in de data",
-      "why": "Eén keer per minuut uitlezen kan elke stop missen die korter is dan een minuut. Leg je de status vast als event, op het moment dat hij verandert, dan staat elke stop erin, hoe kort ook. Een klokverschil verschuift tijden maar haalt geen stops weg, een telleroverloop raakt tellingen, en een buffer speelt alleen bij netwerkuitval."
+      "why": "Eén keer per minuut uitlezen kan elke stop missen die korter is dan een minuut. Als je de status als gebeurtenis vastlegt, op het moment dat hij verandert, staat elke stop erin, hoe kort ook. Een klokverschil verschuift tijden maar haalt geen stops weg, ontbrekende redencodes halen stops niet uit machinedata, en een buffer doet er alleen toe als het netwerk wegvalt."
     },
     {
       "id": "b6",
@@ -120,22 +120,21 @@ export default {
         "quote": "Daarom kijk je eerst in de stamdata als een KPI te mooi of te slecht lijkt."
       },
       "kind": "all",
-      "q": "Nadat een nieuw product in het MES is vrijgegeven, springt de OEE van lijn 2 binnen een week van 61% naar 74%, terwijl de operators zeggen dat er op de lijn niets veranderd is. Welke controles zijn zinvol? Selecteer alles wat past.",
+      "q": "Nadat een nieuw bottelproduct in het MES is vrijgegeven, springt de output per uur van lijn 2 binnen een week 30% omhoog, terwijl de pallets die de lijn verlaten gelijk zijn aan voorheen. Welke controles zijn zinvol? Selecteer alles wat past.",
       "options": [
-        "Kijk naar de ideale cyclustijd die in de routing van het nieuwe product is ingevoerd",
-        "Ga na of de definitie van geplande tijd in dezelfde release is veranderd",
-        "Vergelijk het aantal goede stuks in het MES met de eigen teller van de machine over dezelfde week",
-        "Neem het nieuwe niveau over als nulmeting, want het MES is het leidende systeem",
-        "Controleer het aantal stuks per cyclus in de routing van het nieuwe product",
-        "Laat operators de stops van vorige week met de hand opnieuw invoeren om te zien of het cijfer klopt"
+        "Het aantal flessen per cyclus in de routing van het nieuwe product controleren",
+        "Het nieuwe niveau overnemen als nulmeting, want het MES is het leidende systeem",
+        "Nagaan of de productgegevens het nieuwe product in flessen tellen, terwijl de oude producten in dozen werden geteld",
+        "De lijst met redencodes uitbreiden zodat de stops beter worden verklaard",
+        "De MES-telling over de week vergelijken met de pallets die de lijn hebben verlaten",
+        "Operators vanaf nu aan het eind van hun dienst de output met de hand laten tellen"
       ],
       "answers": [
-        "Kijk naar de ideale cyclustijd die in de routing van het nieuwe product is ingevoerd",
-        "Ga na of de definitie van geplande tijd in dezelfde release is veranderd",
-        "Vergelijk het aantal goede stuks in het MES met de eigen teller van de machine over dezelfde week",
-        "Controleer het aantal stuks per cyclus in de routing van het nieuwe product"
+        "Het aantal flessen per cyclus in de routing van het nieuwe product controleren",
+        "Nagaan of de productgegevens het nieuwe product in flessen tellen, terwijl de oude producten in dozen werden geteld",
+        "De MES-telling over de week vergelijken met de pallets die de lijn hebben verlaten"
       ],
-      "why": "Een sprong zonder verandering op de vloer wijst op instellingen, niet op de lijn. Stamdata zoals de ideale cyclustijd, het aantal stuks per cyclus en de definitie van geplande tijd veranderen de OEE zonder dat er iets aan het werk verandert, en de eigen teller van de machine laat zien of de output echt steeg. Dat het MES het leidende systeem is, maakt zijn instellingen niet juist, en stops opnieuw intypen brengt de menselijke fouten terug die automatisch vastleggen juist wegneemt."
+      "why": "Een output die in het systeem stijgt terwijl de pallets gelijk blijven, wijst op instellingen en niet op de lijn. De flessen per cyclus en de eenheid in de productgegevens bepalen hoe een machinesignaal een telling wordt, en de pallets laten zien wat er echt uitkwam. Het nieuwe niveau als nulmeting nemen accepteert de fout, een snellere teller herstelt een verkeerde omrekening niet, en met de hand tellen vervangt de fout door extra werk."
     },
     {
       "id": "b7",
@@ -146,16 +145,16 @@ export default {
         "quote": "Veel MES-projecten lopen vast omdat die te laat worden opgeschoond, of omdat operators extra moeten typen en er niets voor terugkrijgen."
       },
       "kind": "best",
-      "q": "Drie maanden na de MES-uitrol op lijn 4 typen operators de hele dienst redencodes en scannen ze partijen, maar de schermen laten hun niets terug zien, en planners vinden steeds foute cyclustijden in de routings. Wat is de beste manier vooruit?",
+      "q": "Een fabriek introduceert zo’n vier nieuwe producten per maand. In het MES voert een planner de routing en cyclustijd van een nieuw product in na de eerste run, als de cijfers vreemd lijken. Welke verandering is het beste?",
       "options": [
-        "Bij elke stop, hoe kort ook, een redencode verplicht stellen, zodat de data volledig worden",
-        "Het pakket vervangen door zelfgebouwde software, die beter op de lijn kan worden afgestemd",
-        "Het scannen en de redencodes pauzeren tot de routings volledig zijn gecorrigeerd",
-        "Operators een beeld van hun eigen uur en stops geven en iemand de routings laten herstellen"
+        "Operators de cyclustijd op de terminal laten aanpassen als ze denken dat hij niet klopt of te traag is",
+        "Nog een analist aannemen die de cyclustijden van de nieuwe producten aan het einde van de maand corrigeert",
+        "Een complete routing en een afgesproken ideale cyclustijd, met een eigenaar, eisen voordat de eerste order wordt vrijgegeven",
+        "De OEE van nieuwe producten de eerste maand uit de managementrapporten weglaten, totdat de cijfers zich hebben gestabiliseerd"
       ],
-      "answer": "Operators een beeld van hun eigen uur en stops geven en iemand de routings laten herstellen",
-      "close": "Bij elke stop, hoe kort ook, een redencode verplicht stellen, zodat de data volledig worden",
-      "why": "Dit zijn de twee klassieke redenen dat een MES vastloopt: operators krijgen extra typwerk en niets terug, en de stamdata worden niet op orde gehouden. De werkvloer iets teruggeven en een eigenaar op de stamdata zetten pakt beide aan. Meer verplicht typen maakt het eerste probleem erger, en noch herbouwen noch pauzeren lost een van de oorzaken op."
+      "answer": "Een complete routing en een afgesproken ideale cyclustijd, met een eigenaar, eisen voordat de eerste order wordt vrijgegeven",
+      "close": "Nog een analist aannemen die de cyclustijden van de nieuwe producten aan het einde van de maand corrigeert",
+      "why": "Een foute stamdatawaarde werkt door in elk rapport dat hem gebruikt, dus de controle hoort vóór de eerste order, waar de fout goedkoop is, en met een eigenaar die ervoor instaat. Corrigeren aan het einde van de maand is te laat, vrije wijzigingen op de terminal scheppen nieuwe waarden zonder eigenaar, en cijfers weglaten verbergt het probleem."
     },
     {
       "id": "b8",
@@ -165,16 +164,15 @@ export default {
         "lesson": "eng.industry40.mes",
         "quote": "Traceerbaarheid (traceability), of genealogie, legt vast welke grondstofpartijen in welke eindpartijen of serienummers zijn gegaan, terug en vooruit."
       },
-      "kind": "mc",
-      "q": "Een pigmentleverancier waarschuwt dat partij 4471 mogelijk verontreinigd is. Welke MES-gegevens laten de fabriek precies zien welke geleverde producten zijn geraakt?",
-      "options": [
-        "De OEE-geschiedenis van elke lijn over alle weken waarin partij 4471 op voorraad lag bij de fabriek",
-        "Genealogie: de koppeling van grondstofpartijen aan de eindpartijen waarin ze zijn verwerkt",
-        "De redencodes van de stops die zijn voorgekomen op de lijnen die pigment gebruikten",
-        "De routing, met de productiestappen en de cyclustijd per product"
+      "kind": "order",
+      "q": "Een klant stuurt een tandwielkast met serienummer 88213 terug met een gescheurde behuizing. Je wilt weten welke andere klanten behuizingen uit dezelfde harspartij kregen. Zet de stappen in de goede volgorde.",
+      "items": [
+        "Opzoeken welke harspartij in de behuizing van serienummer 88213 is gegaan",
+        "De andere eindpartijen en serienummers opsommen die uit die harspartij zijn gemaakt",
+        "Nagaan welke daarvan al zijn verzonden, en naar wie",
+        "Die klanten inlichten en afspreken wat er met de geraakte exemplaren gebeurt"
       ],
-      "answer": "Genealogie: de koppeling van grondstofpartijen aan de eindpartijen waarin ze zijn verwerkt",
-      "why": "Genealogie koppelt grondstofpartijen vooruit aan de eindpartijen en serienummers, zodat de terugroepactie beperkt blijft tot wat echt partij 4471 bevat. OEE-historie, stopredenen en routings zeggen niets over welke partij in welk product zat."
+      "why": "Genealogie loopt eerst terug, van het eindproduct naar de grondstofpartij, en dan vooruit, van die partij naar elke andere eindpartij waarin ze is gegaan. Pas dan zie je wat de fabriek heeft verlaten en wie het heeft."
     },
     {
       "id": "b9",
@@ -186,7 +184,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
-      "text": "De laadronde van vannacht bracht 3.100 rijen in plaats van de gebruikelijke 48.000, en elke waarde erin is geldig. Een bereikregel laat dat door; een ___controle zou het melden.",
+      "text": "De nachtelijke laadronde van de weegstations brengt normaal zo’n 48.000 rijen. Vannacht stopte de job halverwege en laadde 21.000 rijen. Elke rij is geldig en uniek, en de nieuwste rij is van vanochtend 03:10. Een bereikregel laat de lading door; een ___controle zou hem melden.",
       "accept": [
         "volume"
       ],
@@ -196,7 +194,7 @@ export default {
         "formaat",
         "uniciteit"
       ],
-      "why": "Een laadronde met veel minder rijen dan gebruikelijk kan toch alleen geldige waarden bevatten, dus bereikregels laten haar door. Een volumecontrole vergelijkt het aantal rijen met het gebruikelijke aantal en meldt het verschil. Een versheidscontrole vraagt of waarden veranderen, een formaatcontrole kijkt naar hoe een waarde is geschreven, en een uniciteitscontrole zoekt dubbelen."
+      "why": "Een lading die halverwege stopte, kan toch alleen geldige, unieke en recente waarden bevatten, dus bereikregels laten haar door. Een volumecontrole vergelijkt het aantal rijen met het gebruikelijke aantal en meldt het gat. Een versheidscontrole vraagt of de data recent zijn veranderd, en dat zijn ze, een formaatcontrole kijkt naar hoe een waarde is geschreven, en een uniciteitscontrole zoekt dubbelen."
     },
     {
       "id": "b10",
@@ -210,17 +208,18 @@ export default {
       "q": "Een scorekaart datakwaliteit toont dat de regel ‘elke afgewerkte pallet heeft een partijnummer uit het MES’ op lijn 2 binnen drie weken van 99% naar 91% zakte. Welke reacties passen bij datakwaliteit managen, en niet alleen bij het rapport schoonmaken? Selecteer alles wat past.",
       "options": [
         "Een stap aan het Power BI-rapport toevoegen die de pallets zonder partijnummer weglaat",
-        "Naar lijn 2 gaan en uitzoeken waarom pallets de lijn verlaten zonder dat hun partijnummer is gescand",
+        "Nagaan wat er op lijn 2 is veranderd rond het moment dat het slagingspercentage begon te dalen, zoals een nieuwe scanner, etiket of pallettype",
         "De drempel van de regel verlagen naar 90%, zodat hij weer slaagt",
-        "De persoon aanwijzen die bericht krijgt als deze regel zakt en die bepaalt wat er gebeurt",
-        "Nagaan welke KPI’s op het partijnummer leunen, om te weten hoeveel je ze in de tussentijd kunt vertrouwen"
+        "Kijken of de ontbrekende partijnummers zich concentreren in één dienst, één product of één scanpunt",
+        "Het kwaliteitsteam de ontbrekende partijnummers eens per week uit de papieren laten aanvullen",
+        "De mensen die op partijnummers vertrouwen, zoals bij recalls, waarschuwen dat het slagingspercentage is gezakt"
       ],
       "answers": [
-        "Naar lijn 2 gaan en uitzoeken waarom pallets de lijn verlaten zonder dat hun partijnummer is gescand",
-        "De persoon aanwijzen die bericht krijgt als deze regel zakt en die bepaalt wat er gebeurt",
-        "Nagaan welke KPI’s op het partijnummer leunen, om te weten hoeveel je ze in de tussentijd kunt vertrouwen"
+        "Nagaan wat er op lijn 2 is veranderd rond het moment dat het slagingspercentage begon te dalen, zoals een nieuwe scanner, etiket of pallettype",
+        "Kijken of de ontbrekende partijnummers zich concentreren in één dienst, één product of één scanpunt",
+        "De mensen die op partijnummers vertrouwen, zoals bij recalls, waarschuwen dat het slagingspercentage is gezakt"
       ],
-      "why": "Managen betekent uitzoeken waarom de foute records ontstaan, de regel een eigenaar geven die handelt als het slagingspercentage zakt, en gebruikers vertellen hoeveel ze een rapport in de tussentijd kunnen vertrouwen. Records in het rapport weglaten verstopt de oorzaak, en de drempel verlagen maakt het probleem alleen onzichtbaar."
+      "why": "Datakwaliteit managen betekent uitzoeken waarom de records fout worden gemaakt: wat er rond het begin van de daling is veranderd, en of de ontbrekende nummers zich concentreren, wijst naar de oorzaak zodat je die bij de bron kunt oplossen. De mensen die partijnummers gebruiken moeten weten hoeveel ze die tussentijds kunnen vertrouwen. De pallets in het rapport weglaten, de drempel verlagen of nummers met de hand aanvullen verbergt de daling in plaats van haar te stoppen."
     },
     // ---- dashboards: dashboards and visual management ----
     {
@@ -234,12 +233,12 @@ export default {
       "kind": "best",
       "q": "Het kwaliteitsteam wil het first pass yield van de afgelopen acht weken per dag tonen, tegen een doel van 96%. Welke weergave is de beste?",
       "options": [
-        "Een lijngrafiek met de dagwaarden van acht weken en het doel als lijn",
+        "Een tabel met de 56 dagwaarden waarin de dagen onder het doel rood zijn",
         "Een meter met de waarde van vandaag en een groene, gele en rode zone",
         "Een 3D-kolommengrafiek met een kolom per dag en een gearceerde achtergrond",
-        "Een tabel met de 56 dagwaarden waarin de dagen onder het doel rood zijn"
+        "Een lijngrafiek met de dagwaarden en het doel van 96% als referentielijn"
       ],
-      "answer": "Een lijngrafiek met de dagwaarden van acht weken en het doel als lijn",
+      "answer": "Een lijngrafiek met de dagwaarden en het doel van 96% als referentielijn",
       "close": "Een meter met de waarde van vandaag en een groene, gele en rode zone",
       "why": "Een simpele lijn met een dunne doellijn laat niveau, trend en afstand tot het doel in één oogopslag zien. Een meter toont één waarde op veel ruimte en geen trend, 3D en arcering voegen inkt zonder data toe, en bij een tabel moet de lezer het patroon zelf zien."
     },
@@ -251,16 +250,20 @@ export default {
         "lesson": "eng.industry40.kpi",
         "quote": "Een voorlopende indicator beweegt vóór het resultaat, zoals het aandeel omstellingen volgens de standaard, of het aantal openstaande onderhoudsacties."
       },
-      "kind": "mc",
-      "q": "Een fabriek wil een voorlopende indicator voor te late leveringen. Welk getal past het best?",
+      "kind": "all",
+      "q": "Een fabriek wil getallen die waarschuwen voor te late leveringen voordat die gebeuren. Welke van deze zijn voorlopende indicatoren? Selecteer alles wat past.",
       "options": [
-        "Het percentage orders dat vorige maand op tijd is geleverd aan de klant",
-        "Het aantal klachten van klanten over te late leveringen dat dit kwartaal binnenkwam",
-        "Het aandeel orders dat met alle materiaal op voorraad aan de lijn is vrijgegeven",
+        "Het percentage orders dat vorige maand op tijd is geleverd",
+        "Het aandeel orders dat met zijn materiaal op voorraad aan de lijn is vrijgegeven",
+        "Het aantal klachten van klanten over te late leveringen dit kwartaal",
+        "Het aantal inkoopregels voor de komende week dat bij de leverancier al te laat is",
         "De gemiddelde doorlooptijd van de orders die vorige week zijn geleverd"
       ],
-      "answer": "Het aandeel orders dat met alle materiaal op voorraad aan de lijn is vrijgegeven",
-      "why": "Een voorlopende indicator beweegt vóór het resultaat: orders die zonder hun materiaal worden vrijgegeven, komen te laat. Leverbetrouwbaarheid, klachten en doorlooptijd van geleverde orders melden alle drie wat al gebeurd is."
+      "answers": [
+        "Het aandeel orders dat met zijn materiaal op voorraad aan de lijn is vrijgegeven",
+        "Het aantal inkoopregels voor de komende week dat bij de leverancier al te laat is"
+      ],
+      "why": "Een voorlopende indicator beweegt vóór het resultaat. Orders die zonder hun materiaal zijn vrijgegeven, en inkoopregels die bij de leverancier al te laat zijn, leiden tot te late leveringen tenzij iemand nu ingrijpt. Het op-tijd-percentage, de klachten en de doorlooptijd van geleverde orders melden wat al gebeurd is."
     },
     {
       "id": "b13",
@@ -270,17 +273,22 @@ export default {
         "lesson": "eng.industry40.kpi",
         "quote": "En het is om te volgen, niet om te graven; graven hoort in een apart rapport."
       },
-      "kind": "best",
-      "q": "In een ontwerpreview vraagt de plantmanager om de stopredenen van elke machine over de afgelopen twaalf maanden toe te voegen aan het dashboard voor het ochtendoverleg. Wat is de beste plek voor die informatie?",
+      "kind": "all",
+      "q": "Een ochtendoverleg van 15 minuten beslist welke orders met voorrang moeten en waar mensen naartoe verplaatst worden. Het dashboard voor dat overleg heeft ruimte voor een handvol getallen. Welke verzoeken horen erop thuis? Selecteer alles wat past.",
       "options": [
-        "Een tweede dashboardscherm waar het overleg na de kerngetallen naartoe scrolt",
-        "Een tegel op het eerste scherm, met een grafiek die klein genoeg is gemaakt om te passen",
-        "Een apart rapport dat mensen vanuit het dashboard openen als ze dieper willen graven",
-        "Een wekelijkse mail met de volledige tabel van stopredenen als bijlage"
+        "First pass yield per lijn van gisteren, tegen het doel, met de trend van de afgelopen weken",
+        "Een gedetailleerd rapport met de stopredenen per machine over de afgelopen twaalf maanden",
+        "Een filterpaneel op het dashboard om een willekeurige machine, product en periode te kiezen",
+        "Het aantal orders dat zijn verzenddatum dreigt te missen, per klant",
+        "De lijst met openstaande onderhoudsorders met hun onderdelenlijsten",
+        "Leveringen van leveranciers die de komende twee dagen verwacht worden en nog niet binnen zijn"
       ],
-      "answer": "Een apart rapport dat mensen vanuit het dashboard openen als ze dieper willen graven",
-      "close": "Een tweede dashboardscherm waar het overleg na de kerngetallen naartoe scrolt",
-      "why": "Een dashboard is om de kerngetallen in één oogopslag te volgen; graven hoort in een apart rapport dat een klik verder zit. Een tweede scherm of een volle tegel haalt het overleg nog steeds weg bij de paar getallen die het nodig heeft, en een gemailde tabel is niet meer aan het dashboard gekoppeld."
+      "answers": [
+        "First pass yield per lijn van gisteren, tegen het doel, met de trend van de afgelopen weken",
+        "Het aantal orders dat zijn verzenddatum dreigt te missen, per klant",
+        "Leveringen van leveranciers die de komende twee dagen verwacht worden en nog niet binnen zijn"
+      ],
+      "why": "Het overleg heeft één doel, beslissen wat vandaag met voorrang moet, en een dashboard is om de weinige getallen te volgen die die beslissing steunen. Graven hoort in een apart rapport: stopredenen over een jaar, een paneel om mee te verkennen en onderhoudsdetails dienen andere beslissingen."
     },
     {
       "id": "b14",
@@ -307,19 +315,18 @@ export default {
       "level": 2,
       "source": {
         "lesson": "eng.industry40.powerbi",
-        "quote": "Verhoudingen zoals OEE, afkeurpercentage en leverbetrouwbaarheid moeten metingen zijn die sommen delen, in DAX: DIVIDE(som van de volledig productieve tijd, som van de geplande tijd)."
+        "quote": "IT-fundamenten (eng.itbasics) legt het stermodel uit en waarom slordige koppelingen dubbel tellen."
       },
-      "kind": "best",
-      "q": "Een tegel ‘afkeurpercentage’ moet de slicers voor datum, lijn en dienst volgen. Wat is de beste manier om hem te bouwen?",
+      "kind": "mc",
+      "q": "Een analist koppelt in het model de stoptabel aan de ordertabel, en de koppeling geeft elke stop één rij per orderregel. De stilstandsuren in het rapport zijn nu 1,8 keer het MES-totaal. Waar moet hij het eerst kijken?",
       "options": [
-        "Een berekende kolom met afkeur gedeeld door gemaakt per rij, samengevat als gemiddelde",
-        "Een meting die de som van de afgekeurde stuks deelt door de som van de gemaakte stuks",
-        "Een Power Query-stap die het percentage per dag en lijn uitrekent vóór het laden van de data",
-        "Een aparte tabel per dienst, elk met een eigen afkeurpercentage"
+        "Bij het vernieuwingsschema: het rapport toont een mix van oude en nieuwe data",
+        "Bij de rapportpagina: het soort grafiek bepaalt hoe uren worden opgeteld",
+        "Bij de relatie tussen de twee tabellen: een stop komt er nu meerdere keren in voor",
+        "Bij de licentie: een Pro-werkruimte telt uren anders op dan een Premium-werkruimte"
       ],
-      "answer": "Een meting die de som van de afgekeurde stuks deelt door de som van de gemaakte stuks",
-      "close": "Een berekende kolom met afkeur gedeeld door gemaakt per rij, samengevat als gemiddelde",
-      "why": "Een meting rekent voor het filter dat actief is, en sommen delen geeft op elk niveau het goede percentage. Een kolom legt per rij één percentage vast, en die middelen negeert hoeveel stuks elke rij vertegenwoordigt. Een Power Query-stap legt de groepering vast voordat de gebruiker filtert, en een tabel per dienst kan de slicers niet volgen."
+      "answer": "Bij de relatie tussen de twee tabellen: een stop komt er nu meerdere keren in voor",
+      "why": "Een koppeling die een stop herhaalt voor elke orderregel laat zijn uren meerdere keren meetellen. Dat is een modelleerfout in de tweede laag, die een zuiver stermodel voorkomt. Het soort grafiek, het vernieuwmoment en de licentie vermenigvuldigen geen uren."
     },
     {
       "id": "b16",
@@ -329,15 +336,16 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "Veel Lean-fabrieken werken met getrapt overleg (tiered meetings): tier 1 bij de lijn aan het begin van elke dienst, tier 2 voor de afdeling, tier 3 voor de fabriek, waarbij elke laag doorgeeft wat hij zelf niet kan oplossen."
       },
-      "kind": "mc",
-      "q": "Op het tier 1-bord van lijn 5 loopt het team al drie dagen achter op plan, omdat een ingekocht onderdeel steeds te laat komt, wat het team niet kan beïnvloeden. Wat is de juiste volgende stap in een getrapt overleg?",
+      "kind": "best",
+      "q": "Op het tier 1-bord van lijn 5 loopt het team al drie dagen achter op plan, omdat een ingekocht onderdeel steeds te laat komt, wat het team niet kan beïnvloeden. Wat is de beste volgende stap in een getrapt overleg?",
       "options": [
-        "Het op het tier 1-bord laten staan tot het team het zelf heeft opgelost",
-        "Wachten op het tier 3-fabrieksoverleg, dat naar trends over weken kijkt",
+        "Het probleem doorgeven aan het tier 2-overleg, dat op de toelevering kan sturen",
+        "Wachten op het tier 3-overleg van de fabriek, dat naar trends over weken kijkt",
         "Het uur-per-uurbord op het lijnscherm vervangen door een wekelijks pareto-diagram",
-        "Het probleem doorgeven aan het tier 2-overleg, dat op de toelevering kan sturen"
+        "Het op het tier 1-bord laten staan tot het team het zelf heeft opgelost"
       ],
       "answer": "Het probleem doorgeven aan het tier 2-overleg, dat op de toelevering kan sturen",
+      "close": "Wachten op het tier 3-overleg van de fabriek, dat naar trends over weken kijkt",
       "why": "Elke laag geeft door wat hij zelf niet kan oplossen. Het team kan de toelevering niet beïnvloeden, dus gaat het naar het afdelingsniveau, waar iemand met inkoop kan praten. Het op de lijn laten staan houdt het vast, wachten op tier 3 is te traag, en het lijnscherm aanpassen doet niets aan het late onderdeel."
     },
     {
@@ -346,18 +354,19 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.floor",
-        "quote": "Elke laag heeft een eigen beeld nodig."
+        "quote": "Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
       },
-      "kind": "mc",
-      "q": "Een plantmanager bereidt het maandelijkse tier 3-overleg voor. Welk materiaal past daar het best bij?",
+      "kind": "best",
+      "q": "Op lijn 6 toont een nieuw scherm andon-oproepen in rood. Sindsdien drukken operators op de knop en gaan ze door, in de veronderstelling dat de supervisor het scherm ziet, en de tijd tot er hulp komt is verdubbeld. Wat is de beste manier vooruit?",
       "options": [
-        "Het uur-per-uurbord van de dienst van vandaag met plan, werkelijk en verschil voor elke lijn",
-        "Een pareto-diagram van de verliezen over twaalf weken, met de stand van de acties",
-        "Een live scherm met de stop die nu loopt en de duur ervan voor elke lijn",
-        "Plan tegen werkelijk van gisteren per uur voor de afdeling"
+        "De andon-oproepen op het scherm uitzetten en voor de hele lijn weer naar het whiteboard gaan",
+        "Het scherm op een groter display boven de lijn hangen, zodat de supervisors op de werkvloer geen oproep kunnen missen",
+        "Operators twee keer op de knop laten drukken, zodat de oproep in het rood op het scherm opvalt",
+        "Het licht of geluid bij de lijn als de oproep zelf houden en het scherm de oproepen alleen laten tonen en vastleggen"
       ],
-      "answer": "Een pareto-diagram van de verliezen over twaalf weken, met de stand van de acties",
-      "why": "Tier 3 kijkt naar de fabriek over weken: waar de structurele verliezen zitten en of de acties ertegen werken. Dienst, uur en gisteren horen bij de lagere lagen, die beslissen wat er vandaag moet gebeuren."
+      "answer": "Het licht of geluid bij de lijn als de oproep zelf houden en het scherm de oproepen alleen laten tonen en vastleggen",
+      "close": "Het scherm op een groter display boven de lijn hangen, zodat de supervisors op de werkvloer geen oproep kunnen missen",
+      "why": "Een scherm is een goede weergave en vastlegging, maar vervangt de oproep zelf niet: een licht of geluid bij de lijn brengt hulp op gang. Een groter scherm hangt nog steeds af van iemand die kijkt, twee keer drukken is een omweg, en terug naar het whiteboard gooit de vastlegging weg."
     },
     {
       "id": "b18",
@@ -365,19 +374,19 @@ export default {
       "level": 4,
       "source": {
         "lesson": "eng.industry40.alerts",
-        "quote": "Leg de alertdrempel, de waarde waarbij hij afgaat, op de eigen variatie van het proces, niet op het doel."
+        "quote": "Veel locaties lopen elke maand alle alerts na en schrappen die waar niemand op handelde."
       },
       "kind": "best",
-      "q": "De uurwaarde van de uitlaattemperatuur van een koelmachine varieert al maanden tussen 3,1 en 3,9 °C. Het doel is 3,5 °C en de klantspecificatie staat tot 4,5 °C toe. Welke alertregel is het beste voor de technicus van dienst?",
+      "q": "Een fabriek laat elke engineer alerts aanmaken in zijn dataplatform. Na een jaar zijn er 400 regels, en de onderhoudsleider zegt dat hij op ongeveer één op de twintig alerts handelt. De directie wil dat een centraal team elke nieuwe alert goedkeurt, maar engineers zeggen dat nuttige alerts er dan nooit komen. Wat is de beste manier vooruit?",
       "options": [
-        "Alarmeren als de waarde boven 4,5 °C komt, de grens van de klant, zodat technici niet eerder worden lastiggevallen",
-        "Alarmeren zodra een uurwaarde boven het doel van 3,5 °C ligt",
-        "Alarmeren als een uurwaarde meer dan 0,2 °C van de vorige afwijkt",
-        "Alarmeren als uurwaarden twee uur achter elkaar buiten de regelgrenzen uit de historie vallen"
+        "Het aanmaken naar het centrale team verplaatsen, zodat de regels onderling consistent blijven en het aantal alerts laag blijft",
+        "Het aanmaken open houden, maar bij elke alert een eigenaar en een actie eisen en ongebruikte alerts maandelijks schrappen",
+        "De regels laten zoals ze zijn en de regels dempen die vaker dan tien keer per week afgaan, om de ruis te beperken",
+        "De alerts naar een gedeelde mailbox sturen die de onderhoudsleider dagelijks leest, vóór zijn eerste overleg"
       ],
-      "answer": "Alarmeren als uurwaarden twee uur achter elkaar buiten de regelgrenzen uit de historie vallen",
-      "close": "Alarmeren als de waarde boven 4,5 °C komt, de grens van de klant, zodat technici niet eerder worden lastiggevallen",
-      "why": "Een drempel op de eigen variatie van het proces meldt wanneer er echt iets veranderd is, en een korte persistentie voorkomt dat één vreemd uur iemand wakker maakt. Een alert op het doel gaat ongeveer de helft van de tijd af, een stap van 0,2 °C valt binnen de normale spreiding, en wachten op de klantgrens waarschuwt te laat om nog iets te doen."
+      "answer": "Het aanmaken open houden, maar bij elke alert een eigenaar en een actie eisen en ongebruikte alerts maandelijks schrappen",
+      "close": "Het aanmaken naar het centrale team verplaatsen, zodat de regels onderling consistent blijven en het aantal alerts laag blijft",
+      "why": "Open aanmaken laat alerts vermenigvuldigen en een centrale poort houdt nuttige tegen. Een lichte afspraak, een eigenaar en een benoemde actie per alert, plus een maandelijkse controle die schrapt waar niemand op handelde, houdt de voordelen van beide. Aanmaken bij een centraal team brengt de flessenhals terug, dempen op aantal kan een echte storing het zwijgen opleggen, en een gedeelde mailbox leidt tot alertmoeheid."
     },
     {
       "id": "b19",
@@ -388,16 +397,16 @@ export default {
         "quote": "Voeg bij snelle sensorwaarden persistentie toe: alleen alarmeren als de waarde bijvoorbeeld drie aflezingen achter elkaar buiten de grens blijft, zodat één ruizige aflezing niemand wakker maakt."
       },
       "kind": "best",
-      "q": "Een trillingssensor op een ventilator stuurt elke seconde een waarde. Zo’n drie keer per week piekt één aflezing zonder duidelijke reden, en wordt de technicus van dienst wakker gebeld. Wat is de beste aanpassing?",
+      "q": "Een sensor in een koelcel leest de temperatuur één keer per minuut. Als de deur openstaat, ligt de aflezing 2 tot 4 minuten boven de grens, wat onschuldig is; voedsel loopt pas risico na zo’n 30 minuten boven de grens. De alert gaat nu af bij de eerste aflezing boven de grens. Wat is de beste aanpassing?",
       "options": [
-        "De alert laten afgaan als de waarde een paar aflezingen achter elkaar buiten de grens ligt",
-        "De alertgrens met 20% verhogen, zodat pieken hem niet meer halen",
-        "De alert naar het hele onderhoudsteam sturen, zodat de nachtdienst de last met anderen deelt",
-        "De alert tussen 22:00 en 06:00 uitzetten"
+        "De alert laten afgaan na twee aflezingen achter elkaar boven de grens",
+        "De alert laten afgaan na 30 minuten boven de grens, als het voedsel risico loopt",
+        "De alert laten afgaan als de aflezing zo’n 10 minuten boven de grens is gebleven",
+        "De grens met 2 °C verhogen, zodat deuropeningen hem niet meer halen"
       ],
-      "answer": "De alert laten afgaan als de waarde een paar aflezingen achter elkaar buiten de grens ligt",
-      "close": "De alertgrens met 20% verhogen, zodat pieken hem niet meer halen",
-      "why": "Eén aflezing buiten de grens is ruis; een waarde die buiten blijft, is een signaal. Een paar aflezingen achter elkaar eisen houdt de bescherming en haalt de valse nachtelijke oproepen weg. Een grens die 20% hoger ligt, verbergt ook echte, kleinere afwijkingen, een groter publiek verdeelt de ruis in plaats van hem weg te halen, en een nachtelijke uitschakeling laat de ventilator onbeschermd."
+      "answer": "De alert laten afgaan als de aflezing zo’n 10 minuten boven de grens is gebleven",
+      "close": "De alert laten afgaan na 30 minuten boven de grens, als het voedsel risico loopt",
+      "why": "Persistentie betekent alleen alarmeren als een waarde buiten de grens blijft. De wachttijd moet langer zijn dan de onschuldige uitschieters van maximaal 4 minuten en kort genoeg om tijd te laten voor actie voordat het voedsel bij 30 minuten risico loopt: zo’n 10 minuten doet beide. Twee aflezingen gaan nog steeds af bij een deuropening, 30 minuten wachten laat geen tijd om te handelen, en een hogere grens verbergt echte, kleinere afwijkingen."
     },
     {
       "id": "b20",
@@ -415,7 +424,7 @@ export default {
           "Een telefoontje naar de kwaliteitstechnicus van dienst, met escalatie naar de chef als niemand reageert"
         ],
         [
-          "De afkeur op lijn 3 ligt voor de derde week achter elkaar boven het doel",
+          "Verpakkingslijn 2 zat op drie van de laatste vijf dagen onder het opbrengstdoel",
           "Een punt op het dashboard en op de agenda van het weekoverleg, met een eigenaar voor de actie"
         ],
         [
@@ -423,7 +432,7 @@ export default {
           "Een bericht aan de rapporteigenaar, vóór het eerste overleg dat het rapport gebruikt"
         ],
         [
-          "De OEE van lijn 6 is 72% tegen een doel van 75%",
+          "De first pass yield van vandaag is 97,1% tegen een doel van 97,5%",
           "Een getal op het dashboard, zonder alert"
         ]
       ],
@@ -436,19 +445,19 @@ export default {
       "level": 1,
       "source": {
         "lesson": "eng.industry40.stack",
-        "quote": "Zonder die afspraak begint elk overleg met een discussie over wiens cijfer klopt."
+        "quote": "Dezelfde productie is vaak drie verschillende getallen."
       },
       "kind": "best",
-      "q": "Productie meldt 10.200 stuks voor vorige week en financiën 9.850. Elk maandagoverleg begint met discussie over welk cijfer klopt. Wat is de beste structurele oplossing?",
+      "q": "De MES-tegel voor lijn 3 toont voor vorige week een OEE van 78%, terwijl het SCADA-scherm 84% toont. De plantmanager vraagt welke klopt. Wat is de beste eerste vraag?",
       "options": [
-        "De twee cijfers elke vrijdag met de hand afstemmen, zodat het maandagoverleg met één getal begint",
-        "Het cijfer van financiën vervangen door de PLC-telling, want de PLC zit het dichtst bij de machine",
-        "Per KPI afspreken welk systeem als bron van waarheid telt en wie er eigenaar van is, en dat tonen",
-        "Elke afdeling haar eigen cijfer laten houden en er een voetnoot met haar definitie bij zetten"
+        "Wat telt elk systeem, en hoe definieert elk systeem geplande tijd en goede stuks?",
+        "Welk van de twee getallen zit het dichtst bij de machine, want dat is de waarheid?",
+        "Wat is het gemiddelde van de twee getallen, zodat beide systemen recht wordt gedaan?",
+        "Welk van de twee vernieuwt het vaakst, want het nieuwste getal is het beste?"
       ],
-      "answer": "Per KPI afspreken welk systeem als bron van waarheid telt en wie er eigenaar van is, en dat tonen",
-      "close": "De twee cijfers elke vrijdag met de hand afstemmen, zodat het maandagoverleg met één getal begint",
-      "why": "PLC, MES en ERP tellen elk iets anders en elk klopt voor zijn eigen doel. De oplossing is een besluit per KPI: welke waarde telt en wie is eigenaar. Met de hand afstemmen herhaalt het werk elke week, de PLC-telling bevat cycli die nooit goede stuks waren, en voetnoten houden de discussie in leven."
+      "answer": "Wat telt elk systeem, en hoe definieert elk systeem geplande tijd en goede stuks?",
+      "close": "Welk van de twee getallen zit het dichtst bij de machine, want dat is de waarheid?",
+      "why": "Dezelfde productie wordt vaak op verschillende manieren geteld, en elk systeem klopt voor zijn eigen doel. Een OEE hangt af van wat er geteld wordt en hoe tijd en goede stuks zijn gedefinieerd, dus dat komt eerst; pas daarna kun je afspreken welk systeem de bron van waarheid voor de KPI is. Het getal dat het dichtst bij de machine zit kiezen, middelen of het nieuwste nemen slaat die stap over."
     },
     {
       "id": "b22",
@@ -456,19 +465,19 @@ export default {
       "level": 1,
       "source": {
         "lesson": "eng.industry40.stack",
-        "quote": "OT zet beschikbaarheid en veiligheid voorop en patcht (installeert beveiligingsupdates) zelden en pas na testen, want een herstart kan een lijn stilleggen."
+        "quote": "De PLC zit het dichtst bij de werkelijkheid; bestaande systemen zijn sneller en veiliger aan te tappen."
       },
       "kind": "best",
-      "q": "Het securityteam vraagt dat alle servers binnen zeven dagen zijn gepatcht. De SCADA-server van een vullijn heeft een patch nodig die een herstart vraagt, en de lijn draait drie diensten. Wat is de beste aanpak?",
+      "q": "Een team heeft de ovenwaarde van lijn 4 elke minuut nodig voor een rapport. De historian bewaart de temperatuur al om de 5 seconden. Een ontwikkelaar stelt voor de PLC rechtstreeks met een script uit te lezen. Wat is het beste advies?",
       "options": [
-        "Hem bij de volgende ploegwissel zonder testen installeren, om binnen de zeven dagen te blijven",
-        "De patch testen en installeren in een geplande stop, afgesproken met de besturingsengineer",
-        "Hem uitstellen tot de volgende jaarlijkse stilstand, ongeacht hoe ernstig de kwetsbaarheid is",
-        "De server van het netwerk halen tot de lijn de volgende keer stilstaat"
+        "Het MES de ovenwaarde laten leveren, want dat kent de orders",
+        "De PLC rechtstreeks uitlezen, want de PLC zit het dichtst bij de werkelijkheid en de historian kan achterlopen",
+        "De PLC rechtstreeks uitlezen zodra IT de poort in het kantoornetwerk heeft geopend",
+        "Eerst uit de historian lezen; het signaal wordt daar al verzameld en de PLC krijgt er geen extra belasting bij"
       ],
-      "answer": "De patch testen en installeren in een geplande stop, afgesproken met de besturingsengineer",
-      "close": "Hem bij de volgende ploegwissel zonder testen installeren, om binnen de zeven dagen te blijven",
-      "why": "In OT gaan beschikbaarheid en veiligheid voor, dus patches worden getest en tijdens een geplande stop geïnstalleerd; een herstart kan de lijn stilleggen of het besturingssysteem van slag brengen. Blind patchen bij de ploegwissel riskeert precies dat, een jaar wachten negeert een ernstige kwetsbaarheid, en de server loskoppelen snijdt de data af waar de fabriek op leunt."
+      "answer": "Eerst uit de historian lezen; het signaal wordt daar al verzameld en de PLC krijgt er geen extra belasting bij",
+      "close": "De PLC rechtstreeks uitlezen, want de PLC zit het dichtst bij de werkelijkheid en de historian kan achterlopen",
+      "why": "Bestaande systemen zoals de historian zijn sneller en veiliger aan te tappen, en een waarde om de 5 seconden is ruim genoeg voor een rapport per minuut. De PLC rechtstreeks uitlezen geeft extra belasting en risico en vraagt eerst de besturingsengineer en OT-security, IT alleen kan dat niet goedkeuren, en het MES bewaart geen procesdata op dit detailniveau."
     },
     {
       "id": "b23",
@@ -482,12 +491,12 @@ export default {
       "q": "Het kwaliteitslab corrigeert in het MES een meting van afgelopen dinsdag. De nachtelijke job van het platform laadt alleen de rijen die sinds de vorige run zijn aangemaakt, en het rapport toont nog de oude waarde. Wat verklaart dit?",
       "options": [
         "Het platform transformeert de data vóór het laden, waardoor latere correcties worden geblokkeerd",
-        "Data lineage overschrijft elke latere correctie met de oorspronkelijke waarde",
+        "De nachtelijke job draait vóór het lab de correcties van de dag invoert, dus hij mist die van dezelfde dag",
         "De laadronde pakt rijen op aanmaakdatum, dus een gecorrigeerde oude rij komt er niet meer in",
-        "Het rapport vernieuwt vaker dan de dataload, dus het toont steeds een oude kopie"
+        "Het rapport vernieuwt vaker dan de dataload, dus het toont een oude kopie"
       ],
       "answer": "De laadronde pakt rijen op aanmaakdatum, dus een gecorrigeerde oude rij komt er niet meer in",
-      "why": "Incrementeel laden is snel doordat het alleen ophaalt wat nieuw is, maar een correctie op een oud record is niet nieuw en wordt gemist als de load er niet voor ontworpen is, bijvoorbeeld met een laatst-gewijzigd-tijdstip. Transformeren vóór het laden, lineage en de vernieuwfrequentie verklaren niet waarom een oude rij onveranderd blijft."
+      "why": "Een incrementele load is snel omdat hij alleen ophaalt wat nieuw is, maar een correctie op een oud record is niet nieuw en wordt gemist als de load daar niet voor is ontworpen, bijvoorbeeld met een tijdstip van laatste wijziging. Een nachtelijke job die vóór de correcties van dezelfde dag draait verklaart alleen gemiste correcties van dezelfde dag, en transformeren vóór het laden of de vernieuwfrequentie verklaren niet waarom een oude rij onveranderd blijft."
     },
     {
       "id": "b24",
@@ -497,15 +506,16 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Veel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen."
       },
-      "kind": "mc",
-      "q": "Een platform bewaart data in een brons-, zilver- en goudlaag. Een nieuw Power BI-rapport heeft afkeur per product per dag nodig. Uit welke laag moet het semantisch model lezen?",
+      "kind": "best",
+      "q": "Een platform bewaart data in een brons-, zilver- en goudlaag. Een nieuw Power BI-rapport heeft afkeur per product per dag nodig. Welke laag is de beste bron voor het semantisch model?",
       "options": [
-        "Goud: opgeschoonde data, gecombineerd en klaargemaakt voor rapporten, zoals afkeur per product",
         "Brons, want de ruwe data bevatten het meeste detail voor het afkeurrapport van dit product",
+        "Goud: opgeschoonde data, gecombineerd en klaargemaakt voor rapporten, zoals afkeur per product",
         "Brons en zilver samen, zodat het rapport de opschoonstappen zelf kan herhalen en controleren",
         "Geen laag: Power BI hoort rechtstreeks uit de bronsystemen te lezen, zonder platform of model ertussen"
       ],
       "answer": "Goud: opgeschoonde data, gecombineerd en klaargemaakt voor rapporten, zoals afkeur per product",
+      "close": "Brons, want de ruwe data bevatten het meeste detail voor het afkeurrapport van dit product",
       "why": "De goudlaag bevat data die opgeschoond, gecombineerd en klaar voor rapporten zijn, zodat het rapport één afgesproken definitie van afkeur krijgt. Uit ruwe of half opgeschoonde lagen lezen laat elk rapport het opschonen herhalen, en naar de bronsystemen gaan omzeilt het platform en zijn lineage."
     },
     {
@@ -517,16 +527,16 @@ export default {
         "quote": "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt."
       },
       "kind": "best",
-      "q": "Een historian bevat secondewaarden van 3.000 tags. Een team wil ze allemaal naar de cloud kopiëren ‘voor toekomstige AI’. Wat is het beste advies?",
+      "q": "Een historian bevat secondewaarden van 3.000 tags. Een team wil ze allemaal naar de cloud kopiëren ‘voor toekomstige AI’, terwijl de eerste toepassing een wekelijks energierapport per lijn is. Wat is het beste advies?",
       "options": [
-        "Nu alles kopiëren, want een latere AI-toepassing wil waarschijnlijk de volledige historie van elke tag",
-        "De data in de historian laten en de rapporten eraan koppelen, want de cloud voegt vertraging toe",
-        "Enkel de tags van de bottleneckmachine kopiëren, maar dan op de volle snelheid van één waarde per seconde",
-        "Aggregaten kopiëren, zoals minuten per machinestatus per uur, en de ruwe data in de historian laten"
+        "De energietotalen per lijn en dienst voor het rapport kopiëren en de ruwe seconden in de historian laten",
+        "De data in de historian laten en het rapport eraan koppelen, want de cloud voegt vertraging toe",
+        "De tags van de grootste energieverbruikers kopiëren, maar dan op de volle snelheid van één waarde per seconde",
+        "Het nu kopiëren, want opslag in de cloud is goedkoop en een latere AI-toepassing wil misschien het volledige detail"
       ],
-      "answer": "Aggregaten kopiëren, zoals minuten per machinestatus per uur, en de ruwe data in de historian laten",
-      "close": "Nu alles kopiëren, want een latere AI-toepassing wil waarschijnlijk de volledige historie van elke tag",
-      "why": "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt. Aggregaten beantwoorden de vragen van vandaag met een fractie van het volume, terwijl de historian het detail bewaart voor de dag dat een vraag het nodig heeft. De rapporten direct aan de historian koppelen negeert het platform, en een secondekopie van één machine betaalt nog steeds voor detail waar niemand om vroeg."
+      "answer": "De energietotalen per lijn en dienst voor het rapport kopiëren en de ruwe seconden in de historian laten",
+      "close": "Het nu kopiëren, want opslag in de cloud is goedkoop en een latere AI-toepassing wil misschien het volledige detail",
+      "why": "Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt. Totalen per dienst beantwoorden de vraag van vandaag met een fractie van het volume, terwijl de historian het detail bewaart voor de dag dat een vraag het nodig heeft. Het rapport rechtstreeks aan de historian koppelen negeert het platform, en een kopie per seconde van de grootste verbruikers betaalt nog steeds voor detail waar niemand om vroeg."
     },
     {
       "id": "b26",
@@ -534,18 +544,19 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.ownership",
-        "quote": "IT houdt de database draaiend; het kan niet bepalen wat “geplande tijd” betekent."
+        "quote": "Typische fout: een data-eigenaar die op papier staat maar nooit iets beslist."
       },
-      "kind": "mc",
-      "q": "Financiën wil omstellingen als geplande stilstand boeken; productie wil ze als verlies tellen. Beide bouwen OEE uit dezelfde MES-feed. Wie moet beslissen wat de stilstandcategorieën betekenen?",
+      "kind": "best",
+      "q": "De plantmanager is op papier de data-eigenaar voor stilstand. Het afgelopen jaar heeft IT de redenlijst drie keer aangepast op verzoek van wie er maar om vroeg, en elke keer ging er een rapport kapot. Wat is de beste oplossing?",
       "options": [
-        "De MES-leverancier, die de software heeft gebouwd en weet hoe de categorieën erin werken",
-        "IT, als technisch databeheerder van de systemen die de data opslaan en verplaatsen",
-        "De rapportmaker, die de visuals bouwt en de DAX-formules schrijft",
-        "De data-eigenaar voor stilstand, meestal de productiemanager, in overleg met financiën"
+        "De redenlijst een jaar bevriezen, zodat er in de rapporten niets meer kan kapotgaan",
+        "Het eigenaarschap naar IT verplaatsen, want IT voert de wijzigingen toch al door en beheert de lijst",
+        "De eigenaar elke wijziging laten beslissen, met een steward die haar voorbereidt en de rapporteigenaren vooraf informeren",
+        "Elke rapporteigenaar een privékopie van de lijst laten houden, zodat wijzigingen elders zijn rapport niet bereiken, ook niet bij een nieuwe versie"
       ],
-      "answer": "De data-eigenaar voor stilstand, meestal de productiemanager, in overleg met financiën",
-      "why": "Wat een categorie betekent is een besluit van de business, genomen door de data-eigenaar van dat domein, hier de productiemanager, die financiën hoort en het antwoord in de definitie vastlegt. IT houdt de systemen draaiend maar kan niet bepalen wat geplande tijd betekent, en een leverancier of rapportmaker heeft geen zeggenschap over de betekenis van de data van de fabriek."
+      "answer": "De eigenaar elke wijziging laten beslissen, met een steward die haar voorbereidt en de rapporteigenaren vooraf informeren",
+      "close": "Het eigenaarschap naar IT verplaatsen, want IT voert de wijzigingen toch al door en beheert de lijst",
+      "why": "Een eigenaar die alleen op papier bestaat is een typische fout: iemand moet over wijzigingen beslissen, en de gebruikers van de data moeten het horen voordat het live gaat. De steward doet het dagelijkse werk, de eigenaar beslist. IT houdt de systemen draaiend maar kan niet bepalen wat een categorie betekent, een bevroren lijst houdt de fabriek van leren af, en privékopieën splitsen één betekenis in meerdere."
     },
     {
       "id": "b27",
@@ -558,13 +569,13 @@ export default {
       "kind": "mc",
       "q": "Bij elke reorganisatie past het BI-team de toegangslijst van 40 teamleiders met de hand aan, en voormalige lijnleiders blijven hun oude lijn zien. Welke aanpak lost dit op?",
       "options": [
-        "Elke teamleider vragen het bij het BI-team te melden zodra hij naar een andere lijn gaat",
-        "Rechten aan een rol per lijn geven en mensen eraan toewijzen, zodat een overstap één wijziging is",
-        "De dashboards afsluiten en het BI-team elke week een pdf van zijn lijn aan elke teamleider laten sturen",
-        "Elke teamleider toegang tot alle lijnen geven en erop vertrouwen dat hij naar zijn eigen lijn kijkt"
+        "De teamleiders vragen het bij het BI-team te melden zodra ze naar een andere lijn gaan",
+        "De rechten aan een rol per lijn koppelen en mensen tussen rollen verplaatsen, zodat een overstap één wijziging is",
+        "De dashboards afsluiten en het BI-team wekelijks een pdf van hun lijn naar de teamleiders laten sturen",
+        "De teamleiders toegang geven tot de gegevens van de hele fabriek en erop vertrouwen dat ze naar hun eigen lijn kijken"
       ],
-      "answer": "Rechten aan een rol per lijn geven en mensen eraan toewijzen, zodat een overstap één wijziging is",
-      "why": "Bij rolgebaseerde toegang horen de rechten bij de rol, bijvoorbeeld teamleider van lijn 3, en worden mensen eraan toegewezen. Een reorganisatie verandert dan één toewijzing en de oude toegang verdwijnt vanzelf mee. Mensen vragen het te melden, pdf’s sturen en alles openzetten laten het probleem bij mensen liggen of geven data weg."
+      "answer": "De rechten aan een rol per lijn koppelen en mensen tussen rollen verplaatsen, zodat een overstap één wijziging is",
+      "why": "Bij rolgebaseerde toegang horen de rechten bij de rol, bijvoorbeeld teamleider van lijn 3, en worden mensen eraan toegewezen. Bij een reorganisatie verandert dan één toewijzing en verdwijnt de oude toegang vanzelf mee. Mensen vragen het te melden, pdf’s sturen en alles openzetten laten het probleem bij mensen liggen of geven meer weg dan nodig."
     },
     {
       "id": "b28",
@@ -572,19 +583,18 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.ownership",
-        "quote": "Het bruikbare deel is het principe dat wie data maakt, ook eigenaar is van de kwaliteit voor anderen."
+        "quote": "elk domein, zoals productie, onderhoud of kwaliteit, publiceert zijn data als product, met een eigenaar, documentatie en kwaliteitsbeloften, op een gedeeld platform"
       },
-      "kind": "best",
-      "q": "Een adviseur raadt een enkele fabriek van 120 medewerkers aan een volledige data mesh in te voeren, met vijf domeinteams die elk dataproducten publiceren. Wat is de beste reactie?",
+      "kind": "mc",
+      "q": "Een adviseur zegt dat productie zijn stilstandsdata als ‘dataproduct’ moet publiceren. Welke van deze telt als dataproduct in de zin van data mesh?",
       "options": [
-        "Het principe houden dat datamakers de kwaliteit bezitten, in een lichte opzet voor één locatie",
-        "De volledige opzet accepteren, want een mesh geeft elk domein een eigen datateam en dus betere data",
-        "Het idee afwijzen, want eigenaarschap van data hoort bij IT als de partij die de systemen draait",
-        "Elk besluit over eigenaarschap uitstellen tot er een centraal datateam is aangenomen"
+        "Een gedeelde map met de Excel-exports die de afdelingen zelf van de stilstandsdata hebben gemaakt, per afdeling",
+        "Een kopie van de MES-stilstandstabel die IT ’s nachts in het platform laadt, voor gebruik door de rapporten",
+        "Een Power BI-rapport met de stilstands-KPI’s, gebouwd en onderhouden door het BI-team voor de managers",
+        "De stilstandstabel, met een benoemde eigenaar, veldbeschrijvingen, een beloofde versheid en een contactpersoon"
       ],
-      "answer": "Het principe houden dat datamakers de kwaliteit bezitten, in een lichte opzet voor één locatie",
-      "close": "De volledige opzet accepteren, want een mesh geeft elk domein een eigen datateam en dus betere data",
-      "why": "Een volledige mesh kan voor één fabriek te zwaar zijn, maar het kernidee is bruikbaar: wie de data maakt, is ook verantwoordelijk voor de kwaliteit ervan richting anderen. Een lichte versie daarvan, met benoemde eigenaren per domein, geeft het meeste voordeel. Eigenaarschap bij IT legt de verantwoordelijkheid weg bij de mensen die de betekenis kennen."
+      "answer": "De stilstandstabel, met een benoemde eigenaar, veldbeschrijvingen, een beloofde versheid en een contactpersoon",
+      "why": "Data mesh vraagt dat elk domein zijn data als product publiceert: met een eigenaar, documentatie en kwaliteitsbeloften, op een gedeeld platform. Een kopie die IT laadt, een rapport van iemand anders en een map met exports hebben geen eigenaar die de gebruikers kwaliteit belooft."
     },
     {
       "id": "b29",
@@ -594,15 +604,21 @@ export default {
         "lesson": "eng.industry40.case",
         "quote": "Baten tellen alleen als ze geld worden: vrijgespeelde uren tellen als je meer verkoopt, of diensten of overuren schrapt."
       },
-      "kind": "order",
-      "q": "Zet deze jaarlijkse winsten op volgorde van de hoogste naar de laagste geldelijke baat.",
-      "items": [
-        "40 extra draaiuren op de bottleneck tegen €1.000 marge per uur",
-        "10 extra draaiuren op de bottleneck tegen €2.000 marge per uur",
-        "60 bespaarde overuren tegen €50 per uur",
-        "250 uur vrijgespeeld op een machine met overcapaciteit en zonder extra orders"
+      "kind": "all",
+      "q": "Een pilotrapport claimt de onderstaande baten. Welke daarvan mogen in de businesscase als geld meetellen? Selecteer alles wat past.",
+      "options": [
+        "Minder storingen op de bottleneck laten de fabriek 3% meer verzenden uit een orderachterstand waar klanten op wachten",
+        "Planners besteden vier uur per week minder aan het zoeken naar data, en hun werkdruk per week blijft gelijk",
+        "Snellere omstellingen laten een lijn haar zaterdagse overwerkdienst laten vervallen",
+        "De OEE stijgt 4 punten op een lijn die al meer maakt dan de fabriek kan verkopen",
+        "Minder afkeur op de bottleneck betekent dat het bespaarde materiaal niet meer wordt ingekocht"
       ],
-      "why": "Extra uren op de bottleneck zijn de marge van de hele lijn waard: 40 uur à €1.000 is €40.000 en 10 uur à €2.000 is €20.000. Bespaarde overuren zijn echt geld: 60 uur à €50 is €3.000. Uren die vrijkomen op een machine met overcapaciteit en zonder extra orders leveren helemaal geen geld op."
+      "answers": [
+        "Minder storingen op de bottleneck laten de fabriek 3% meer verzenden uit een orderachterstand waar klanten op wachten",
+        "Snellere omstellingen laten een lijn haar zaterdagse overwerkdienst laten vervallen",
+        "Minder afkeur op de bottleneck betekent dat het bespaarde materiaal niet meer wordt ingekocht"
+      ],
+      "why": "Baten tellen alleen als ze geld worden: extra verkoop die op de bottleneck wachtte, overwerk dat niet meer wordt betaald, en materiaal dat niet meer wordt ingekocht. Uren die vrijkomen voor mensen wier werkdruk gelijk blijft, en extra output zonder koper, veranderen niets aan wat de fabriek verdient of uitgeeft."
     },
     {
       "id": "b30",
@@ -615,13 +631,13 @@ export default {
       "kind": "mc",
       "q": "Een pilot voor machinedata draaide een jaar op een testopstelling, met de laptop van een leveranciersengineer en een tijdelijke netwerkkabel. Hij werkte goed, maar is niet uitgerold. Wat is de waarschijnlijkste oorzaak?",
       "options": [
-        "De pilot was te kort om enig voordeel van de data in de cijfers te laten zien",
-        "De machines in de pilot waren te nieuw om representatief te zijn voor de oudere machines in de fabriek",
-        "Hij was niet gebouwd op de architectuur en beveiligingsopzet die op schaal gebruikt zouden worden",
-        "De pilot verzamelde te weinig datapunten per machine voor een betrouwbaar resultaat"
+        "Hij draaide op een eenmalige opstelling, dus integratie en goedkeuring van de beveiliging moesten nog gebeuren",
+        "De machines in de pilot waren te nieuw om representatief te zijn voor de oudere machines in de rest van de fabriek",
+        "De pilot was te kort om enig voordeel van de data in de cijfers van de fabriek te laten zien",
+        "De pilot verzamelde te weinig datapunten per machine voor een betrouwbaar resultaat op de lijn"
       ],
-      "answer": "Hij was niet gebouwd op de architectuur en beveiligingsopzet die op schaal gebruikt zouden worden",
-      "why": "Een pilot op een tijdelijke opstelling moet opnieuw worden gebouwd, met integratie en beveiligingsgoedkeuring, voordat hij kan opschalen; daar lopen pilots vast, bekend als pilot purgatory. Een jaar is lang genoeg, en de andere oorzaken verklaren niet waarom een pilot die werkte toch een pilot blijft."
+      "answer": "Hij draaide op een eenmalige opstelling, dus integratie en goedkeuring van de beveiliging moesten nog gebeuren",
+      "why": "Een pilot op een tijdelijke opstelling moet worden herbouwd, met integratie en goedkeuring van de beveiliging, voordat hij kan opschalen; in dat gat lopen pilots vast, bekend als pilot purgatory. Een jaar is lang genoeg, en de andere oorzaken verklaren niet waarom een pilot die werkte toch een pilot blijft."
     },
     // ---- ai: AI and models ----
     {
@@ -630,18 +646,25 @@ export default {
       "level": 1,
       "source": {
         "lesson": "eng.industry40.ml",
-        "quote": "Een regel: “afkeuren als de diameter boven 10,05 mm komt.” Machine learning: laat de computer duizenden oude batches zien met hun instellingen en uitkomst, en laat hem zoeken welke instellingen samengaan met afkeur."
+        "quote": "Ongesuperviseerd leren krijgt geen labels. Het vindt zelf structuur: groepen vergelijkbare producten, of datapunten die niet in het gewone patroon passen."
       },
-      "kind": "mc",
-      "q": "Welk van deze problemen vraagt om machine learning in plaats van een vaste regel?",
-      "options": [
-        "Uitzoeken welke mix van lijnsnelheid, lijmtemperatuur en vochtigheid bij slechte kartonnaden hoort",
-        "Een vuller stoppen zodra de lijndruk zijn machinegrens van 6,5 bar overschrijdt tijdens het draaien",
-        "Een temperatuur in graden Celsius op het scherm tonen terwijl de sensor in Fahrenheit meldt",
-        "Een batch markeren waarvan het gewicht buiten de tolerantie op de tekening valt"
+      "kind": "match",
+      "q": "Koppel elke taak aan de aanpak die erbij past.",
+      "pairs": [
+        [
+          "Een pomp stoppen zodra de druk boven 8 bar komt",
+          "Een vaste regel"
+        ],
+        [
+          "Uit de instellingen voorspellen of een batch goed zal zijn, met 5.000 eerdere batches die als goed of afkeur zijn gemarkeerd",
+          "Gesuperviseerd leren"
+        ],
+        [
+          "Twee jaar lijnstops groeperen in terugkerende patronen, zonder labels",
+          "Ongesuperviseerd leren"
+        ]
       ],
-      "answer": "Uitzoeken welke mix van lijnsnelheid, lijmtemperatuur en vochtigheid bij slechte kartonnaden hoort",
-      "why": "Machine learning is voor patronen die niemand als regel kan opschrijven: hier een onbekende combinatie van veel instellingen die samengaat met slechte naden, die een model uit duizenden oude runs kan halen. Een drukgrens, een eenhedenomrekening en een tolerantiecontrole zijn gewone regels die iedereen kan opschrijven."
+      "why": "Een grens die iedereen kan opschrijven is een regel. Leren van voorbeelden waar het antwoord bij staat, hier goed of afkeur, is gesuperviseerd leren. Groepen of vreemde punten vinden in data zonder labels is ongesuperviseerd leren."
     },
     {
       "id": "b32",
@@ -654,18 +677,19 @@ export default {
       "kind": "all",
       "q": "Een afkeurmodel is getraind op acht weken data, allemaal van dagdiensten en één materiaalleverancier, en scoort 93% op een testset uit dezelfde periode. Welke stappen zijn zinvol voordat het op alle diensten wordt gebruikt? Selecteer alles wat past.",
       "options": [
-        "Blijven trainen tot de score op de trainingsdata 100% haalt",
-        "Het testen op data uit een latere periode, met nachtdiensten en de tweede leverancier erbij",
-        "De score vergelijken met een triviale basislijn, zoals elke keer de meest voorkomende uitkomst voorspellen",
+        "Nagaan hoe het model scoort op een latere periode, met nachtdiensten en de tweede leverancier erbij",
+        "Blijven trainen tot de score op de trainingsdata zo hoog mogelijk is",
+        "Mensen van de nachtdienst vragen wat er ’s nachts anders is, zoals materialen en snelheden, om te beoordelen of de dagpatronen standhouden",
+        "De 93% ook voor de andere diensten als nauwkeurigheid melden, omdat de testset apart is gehouden",
         "De moeilijkste batches uit de testset halen, zodat de score eerlijk oogt",
         "Data van nachtdiensten en van beide leveranciers toevoegen en opnieuw trainen"
       ],
       "answers": [
-        "Het testen op data uit een latere periode, met nachtdiensten en de tweede leverancier erbij",
-        "De score vergelijken met een triviale basislijn, zoals elke keer de meest voorkomende uitkomst voorspellen",
+        "Nagaan hoe het model scoort op een latere periode, met nachtdiensten en de tweede leverancier erbij",
+        "Mensen van de nachtdienst vragen wat er ’s nachts anders is, zoals materialen en snelheden, om te beoordelen of de dagpatronen standhouden",
         "Data van nachtdiensten en van beide leveranciers toevoegen en opnieuw trainen"
       ],
-      "why": "De trainingsdata dekken de variatie niet die het model tegenkomt, dus het moet getest worden op latere data die dat wel doet, en opnieuw getraind met data van nachtdiensten en beide leveranciers. Een triviale basislijn laat zien of 93% iets waard is als de meeste batches goed zijn. De trainingsscore naar 100% duwen nodigt overfitting uit, en moeilijke batches weghalen maakt de test oneerlijk."
+      "why": "De trainingsdata dekken niet de variatie die het model zal tegenkomen. Test het op een latere periode die dat wel doet, vraag de mensen die weten hoe nachten verschillen, en train opnieuw met data van nachten en beide leveranciers. Een testset uit dezelfde smalle periode zegt niets over andere diensten, de trainingsscore opdrijven nodigt uit tot overfitting, en moeilijke batches weghalen maakt de test oneerlijk."
     },
     {
       "id": "b33",
@@ -676,16 +700,16 @@ export default {
         "quote": "Gesuperviseerd leren leert van voorbeelden waar het antwoord bij staat, het label: deze batch was goed, die afkeur; dit lager faalde na 400 uur."
       },
       "kind": "best",
-      "q": "Een fabriek wil een model trainen dat de oorzaak van elke stop herkent uit machinesignalen. De enige labels zijn de redenen die operators op de terminal kozen, en zo’n derde daarvan is ‘overig’ of het eerste item uit de lijst. Wat is de beste eerste stap?",
+      "q": "Een fabriek wil een model dat afkeur per batch voorspelt. De enige labels zijn de afkeurhoeveelheden die in het ERP zijn geboekt, maar operators boeken afkeur vaak op welke order openstaat, dus een groot deel staat op de verkeerde batch. Wat is de beste eerste stap?",
       "options": [
-        "De redenlijst verbeteren en een steekproef op de vloer controleren, want het model leert wat de labels zeggen",
-        "Een ongesuperviseerde methode de stops zelf laten groeperen en de groepen achteraf samen met de operators een naam geven",
+        "Een ongesuperviseerde methode de batches zelf laten groeperen en de groepen achteraf samen met de operators een naam geven",
+        "Voor een steekproef op de vloer nagaan hoe goed de geboekte afkeur klopt met wat er echt gebeurde",
         "Trainen op de labels zoals ze zijn en op de testset vertrouwen om de problemen te laten zien",
-        "De stops met ‘overig’ weglaten en de resterende twee derde als juist beschouwen"
+        "De batches zonder geboekte afkeur weglaten en de overige als juist beschouwen"
       ],
-      "answer": "De redenlijst verbeteren en een steekproef op de vloer controleren, want het model leert wat de labels zeggen",
-      "close": "Een ongesuperviseerde methode de stops zelf laten groeperen en de groepen achteraf samen met de operators een naam geven",
-      "why": "Een gesuperviseerd model kopieert zijn labels, fouten inbegrepen, en een testset met dezelfde slechte labels laat het niet zien. Betere labels komen eerst. Ongesuperviseerd groeperen kan later helpen maar geeft de oorzaken geen naam, en ‘overig’ weglaten laat de eerste-item-keuzes nog in de data zitten."
+      "answer": "Voor een steekproef op de vloer nagaan hoe goed de geboekte afkeur klopt met wat er echt gebeurde",
+      "close": "Een ongesuperviseerde methode de batches zelf laten groeperen en de groepen achteraf samen met de operators een naam geven",
+      "why": "Een gesuperviseerd model kopieert zijn labels, fouten inbegrepen, en een testset uit dezelfde boekingen laat ze niet zien. Betere labels komen eerst. Ongesuperviseerd groeperen kan later helpen maar zegt niet welke batches echt zijn afgekeurd, en de batches zonder afkeur weglaten gooit de goede voorbeelden weg."
     },
     {
       "id": "b34",
@@ -696,7 +720,7 @@ export default {
         "quote": "Een model dat alles markeert, heeft een perfecte detectiegraad en een belabberde precisie."
       },
       "kind": "mc",
-      "q": "Een anomaliemodel op 20 compressoren geeft zoveel meldingen dat monteurs het zijn gaan negeren; negen op de tien zijn vals. Wat gebeurt er als de drempel strenger wordt gezet?",
+      "q": "Een anomaliemodel op 12 transportbandreductoren geeft zoveel meldingen dat monteurs het zijn gaan negeren; negen op de tien zijn vals. Wat gebeurt er als de drempel strenger wordt gezet?",
       "options": [
         "Zowel de detectiegraad als de precisie verbeteren, omdat het model selectiever wordt in wat het meldt",
         "De detectiegraad blijft gelijk en de precisie verbetert vanzelf",
@@ -714,16 +738,17 @@ export default {
         "lesson": "eng.industry40.predictive",
         "quote": "De keerzijde: een anomalie betekent “anders”, niet “kapot”."
       },
-      "kind": "mc",
-      "q": "Bij een mixermotor geeft een anomaliemodel een melding de ochtend nadat de fabriek op een zwaarder recept is overgestapt. Wat is de verstandige eerste stap?",
+      "kind": "best",
+      "q": "Bij een mixermotor geeft een anomaliemodel een melding de ochtend nadat de fabriek in een geplande wijziging het toerental van de motor van 1.200 naar 1.500 omw/min heeft verhoogd. Wat is de beste eerste stap?",
       "options": [
         "Het lager van de motor bij de eerstvolgende stop vervangen, want het model heeft abnormale trilling gezien",
-        "Nagaan of de veranderde bedrijfsomstandigheden de afwijking verklaren, voor je van storing uitgaat",
-        "Het model opnieuw trainen op de data van het nieuwe recept en de oude data weggooien",
+        "Nagaan of de geplande toerentalwijziging de afwijking verklaart, voor je van storing uitgaat",
+        "Het model opnieuw trainen op de data bij het nieuwe toerental en de oude data weggooien",
         "Een week wachten of de melding terugkomt voordat je iemand van onderhoud inlicht"
       ],
-      "answer": "Nagaan of de veranderde bedrijfsomstandigheden de afwijking verklaren, voor je van storing uitgaat",
-      "why": "Een anomalie betekent ‘anders’, niet ‘kapot’. Een zwaarder recept verandert de belasting, dus de motor ziet er anders uit zonder dat er iets mis is. Controleer eerst de verklaring en bepaal dan of het model het nieuwe recept als normaal moet leren. Onderdelen vervangen, historie weggooien of zwijgend wachten slaat die controle over."
+      "answer": "Nagaan of de geplande toerentalwijziging de afwijking verklaart, voor je van storing uitgaat",
+      "close": "Het lager van de motor bij de eerstvolgende stop vervangen, want het model heeft abnormale trilling gezien",
+      "why": "Een anomalie betekent “anders”, niet “kapot”. Een hoger toerental verandert de trilling van een gezonde motor, dus hij valt op zonder dat er iets stuk is. Ga eerst de verklaring na en beslis dan of het model het nieuwe toerental als normaal moet leren. Onderdelen vervangen, historie weggooien of in stilte wachten slaat die controle over."
     },
     {
       "id": "b36",
@@ -737,19 +762,19 @@ export default {
       "q": "Koppel elke inspectietaak aan de aanpak die erbij past.",
       "pairs": [
         [
-          "De datamatrixcode op een doos lezen",
+          "De breedte van een rubberen afdichtingsprofiel meten tegen zijn tolerantie",
           "Regelgebaseerde vision"
         ],
         [
-          "Wisselende krassen en watervlekken op een geborsteld roestvrijstalen paneel vinden",
+          "Leren huiden sorteren op zichtbare fouten zoals littekens en insectenbeten, die op elke huid anders eruitzien",
           "AI-vision die op gelabelde beelden is getraind"
         ],
         [
-          "Krimpholtes in een gegoten behuizing vinden",
+          "Een losse schroef in een afgesloten reductorhuis vinden",
           "Een techniek die naar binnen kijkt, zoals röntgen; een camera ziet het niet"
         ]
       ],
-      "why": "Een code heeft een vast, meetbaar patroon, dat regelgebaseerde vision precies leest. Krassen en watervlekken wisselen te veel voor vaste regels, en een deep-learningmodel kan ze uit gelabelde voorbeelden leren. Holtes in het metaal ziet een camera niet, welke software er ook achter zit, dus daar is een andere techniek voor nodig."
+      "why": "Een breedte heeft een vast, meetbaar patroon, en dat meet regelgebaseerde vision nauwkeurig. Fouten die op elke huid anders eruitzien zijn niet in vaste regels te vatten, maar een deep-learningmodel kan ze leren van gelabelde voorbeelden. Een schroef in een afgesloten huis is voor elke camera onzichtbaar, welke software er ook draait, dus daar is een andere techniek voor nodig."
     },
     {
       "id": "b37",
@@ -757,18 +782,19 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.vision",
-        "quote": "Vergelijk die twee wekenlang, over partijen en diensten heen."
+        "quote": "Keurders zijn het bij twijfelgevallen vaak oneens, en het model leert die onenigheid mee."
       },
-      "kind": "mc",
-      "q": "Een AI-systeem dat gegoten behuizingen inspecteert, draaide vier weken in shadow mode, alleen op dagdiensten, en komt goed overeen met de keurders. De fabriek wil het aanzetten voor alle drie de diensten en twee harsleveranciers. Wat ontbreekt er nog?",
+      "kind": "best",
+      "q": "Om een AI-systeem op gelakte panelen te trainen, labelen twee keurders 500 beelden als goed of fout. Ze zijn het over ongeveer één beeld op de zes oneens, meestal over kleine plekjes bij de rand. Wat is de beste manier om verder te gaan?",
       "options": [
-        "Verdere controles zijn niet nodig: vier weken goede overeenkomst bewijst het ook voor de andere diensten en leveranciers",
-        "Een hoger nauwkeurigheidscijfer van de leverancier, gemeten op een nieuwe set van zijn eigen demobeelden",
-        "Shadow-resultaten over de andere diensten en de tweede leverancier, want licht en materiaal verschillen",
-        "Een tweede camera op dezelfde lijn, om het systeem met zichzelf te vergelijken"
+        "Nog 2.000 beelden op dezelfde manier laten labelen door dezelfde keurders, zodat de onenigheid uitmiddelt",
+        "Trainen op de beelden waarover beide keurders het eens zijn en de betwiste beelden weglaten uit de trainingsset",
+        "Een derde keurder de meningsverschillen over de 500 beelden laten beslechten en het model op zijn oordelen trainen",
+        "De keurders eerst afspreken wat bij de rand als fout telt, met beelden, en de betwiste beelden opnieuw labelen"
       ],
-      "answer": "Shadow-resultaten over de andere diensten en de tweede leverancier, want licht en materiaal verschillen",
-      "why": "Een systeem kan wegdrijven als het beelden krijgt die anders zijn dan zijn trainingsset: ander licht ’s nachts, een andere harskleur. Shadow mode moet de diensten en partijen beslaan die het in het echt tegenkomt, voordat iemand op zijn oordeel handelt. Het demo-cijfer van de leverancier en een tweede camera testen dat niet."
+      "answer": "De keurders eerst afspreken wat bij de rand als fout telt, met beelden, en de betwiste beelden opnieuw labelen",
+      "close": "Een derde keurder de meningsverschillen over de 500 beelden laten beslechten en het model op zijn oordelen trainen",
+      "why": "Het model leert de onenigheid van de keurders mee, dus het eerste probleem is de onuitgesproken grens tussen goed en fout. Die grens afspreken met voorbeeldbeelden en de betwiste beelden opnieuw labelen geeft consistente labels. Een derde keurder beslecht losse gevallen zonder het criterium vast te leggen, betwiste beelden weglaten haalt precies de twijfelgevallen weg die het systeem zal tegenkomen, en meer beelden op dezelfde manier labelen voegt meer onenigheid toe."
     },
     {
       "id": "b38",
@@ -776,19 +802,19 @@ export default {
       "level": 4,
       "source": {
         "lesson": "eng.industry40.twin",
-        "quote": "Bouw eerst de huidige lijn en check dat die de output van vandaag binnen een paar procent geeft."
+        "quote": "Validatie betekent nagaan of het model de huidige werkelijkheid nabootst, voordat je zijn antwoorden over morgen vertrouwt."
       },
       "kind": "best",
-      "q": "Een klant wil een simulatie van een assemblagelijn die nog wordt ontworpen, om de buffergroottes te bepalen. Wat is de beste manier om de uitkomst geloofwaardig te maken?",
+      "q": "Een simulatie van een bestaande vullijn geeft 1.240 stuks per uur, terwijl de lijn in het echt 1.020 maakt. Het team wil het model toch gebruiken om de buffers van een geplande tweede lijn te dimensioneren. Wat is de beste reactie?",
       "options": [
-        "Het model van de nieuwe lijn honderd keer draaien met gemiddelde cyclustijden en storingspercentages en het gemiddelde rapporteren",
-        "Eerst de aanpak valideren op een bestaande vergelijkbare lijn met echte data, en dan de nieuwe lijn op dezelfde manier modelleren",
-        "De 3D-animatie van de integrator als model gebruiken, want de lay-outtekeningen zijn exact en volledig",
-        "De leveranciers om een gegarandeerde output vragen en dat getal als doel in het model invoeren"
+        "Het model gebruiken om buffergroottes onderling te rangschikken, want de fout werkt dan op de groottes even sterk door",
+        "Het model gebruiken, maar de uitkomsten met 18% verlagen zodat ze met de werkelijkheid van de bestaande lijn kloppen",
+        "Eerst uitzoeken wat het model weglaat, zoals korte stops, dat met metingen toevoegen en opnieuw met 1.020 vergelijken",
+        "Het model boven het gemeten getal vertrouwen, want het model zelf bevat geen meetfouten, anders dan het gemeten getal"
       ],
-      "answer": "Eerst de aanpak valideren op een bestaande vergelijkbare lijn met echte data, en dan de nieuwe lijn op dezelfde manier modelleren",
-      "close": "Het model van de nieuwe lijn honderd keer draaien met gemiddelde cyclustijden en storingspercentages en het gemiddelde rapporteren",
-      "why": "Een model wordt pas voor morgen vertrouwd als het heeft laten zien dat het vandaag reproduceert. De aanpak valideren op een vergelijkbare bestaande lijn, met echte verdelingen, geeft dat bewijs. Honderd runs met gemiddelden herhalen dezelfde fout honderd keer, een animatie bewijst niets over output, en een garantie van een leverancier is een invoer om te controleren, geen uitkomst."
+      "answer": "Eerst uitzoeken wat het model weglaat, zoals korte stops, dat met metingen toevoegen en opnieuw met 1.020 vergelijken",
+      "close": "Het model gebruiken om buffergroottes onderling te rangschikken, want de fout werkt dan op de groottes even sterk door",
+      "why": "Een model moet de output van vandaag nabootsen voordat zijn antwoorden over morgen te vertrouwen zijn. Een verschil van 18% betekent dat het verliezen weglaat, en de ontbrekende korte stops en het leeglopen bepalen juist hoe groot een buffer moet zijn, dus de uitkomst terugschalen of groottes vergelijken herstelt dat niet. Het gemeten getal is de werkelijkheid waartegen het model wordt gecontroleerd."
     },
     {
       "id": "b39",
@@ -799,15 +825,15 @@ export default {
         "quote": "Een model is speelgoed als er geen beslissing van afhangt, als een spreadsheet het antwoord al geeft, als de data om het te voeden niet bestaan, of als het een mooie 3D-animatie is die niemand bijwerkt."
       },
       "kind": "mc",
-      "q": "Welk model is waarschijnlijk speelgoed in plaats van een beslissingsinstrument?",
+      "q": "Een plantmanager vraagt welke van vier voorgestelde modellen je als eerste zou financieren. Welke is waarschijnlijk speelgoed in plaats van een beslissingsinstrument?",
       "options": [
-        "Een gedetailleerd model van één losstaande machine met vaste cyclustijd en zonder storingen, waar een spreadsheet dezelfde output geeft",
-        "Een stroommodel van de nieuwe verpakkingslijn met haar storingsdata, gebruikt om de buffergrootte te kiezen voordat de transporteurs worden besteld",
-        "Een model voor virtuele inbedrijfstelling, gebruikt om de PLC-code te testen voordat de machine wordt geleverd",
-        "Een model van de bottleneckcel, gevalideerd tegen de output van vorige maand, gebruikt om een tweede robot te dimensioneren"
+        "Een model van de bottleneckcel, gevalideerd tegen de output van vorige maand, gebruikt om een tweede robot te dimensioneren",
+        "Een stroommodel van de geplande verpakkingslijn, gebouwd met gemeten storingsdata, om tussen twee lay-outs te kiezen",
+        "Een model voor virtuele inbedrijfstelling van de nieuwe machine, gebruikt om de PLC-code te testen voordat de machine wordt geleverd",
+        "Een live twin van de hele fabriek met realtimedata van elke machine, gestart zonder dat iemand een beslissing benoemde"
       ],
-      "answer": "Een gedetailleerd model van één losstaande machine met vaste cyclustijd en zonder storingen, waar een spreadsheet dezelfde output geeft",
-      "why": "Een model is speelgoed als er geen beslissing van afhangt of als een spreadsheet het antwoord al geeft. Eén machine zonder variatie is precies dat geval. De andere drie dienen elk een beslissing die genomen wordt voordat het geld is uitgegeven: een buffergrootte, code die op dag één moet werken en een aantal robots."
+      "answer": "Een live twin van de hele fabriek met realtimedata van elke machine, gestart zonder dat iemand een beslissing benoemde",
+      "why": "Een model is speelgoed als er geen beslissing van afhangt. Een live twin van alles kost maanden en voortdurend onderhoud, en zonder benoemde beslissing kan niemand zeggen waarvoor hij dient. De andere drie steunen elk een beslissing voordat er geld wordt uitgegeven: een lay-out, code die op dag één moet werken, en een aantal robots."
     },
     {
       "id": "b40",
@@ -820,10 +846,10 @@ export default {
       "kind": "mc",
       "q": "Een vuller staat tussen een mixer en een afdopmachine met een kleine buffer. In een model krijgt hij de gemiddelde cyclustijd van 14,4 seconden, maar in het echt duren de meeste cycli 12 seconden en één op de twintig 60 seconden door een storing. Wat doet alleen het gemiddelde met de uitkomst?",
       "options": [
-        "Het maakt de output lager dan in het echt, omdat de trage cycli dubbel worden geteld in het model",
+        "Het verbergt het blokkeren en leeglopen door trage cycli, dus de output lijkt hoger dan hij is",
         "Het maakt voor de output geen verschil, want de gemiddelde cyclustijd van de vuller is gelijk",
         "Het model gaat er trager van draaien, omdat gemiddelden meer rekentijd kosten dan losse waarden",
-        "Het verbergt het blokkeren en leeglopen door trage cycli, dus de output lijkt hoger dan hij is"
+        "Het maakt de output lager dan in het echt, omdat de trage cycli dubbel worden geteld in het model"
       ],
       "answer": "Het verbergt het blokkeren en leeglopen door trage cycli, dus de output lijkt hoger dan hij is",
       "why": "Met alleen het gemiddelde krijgt de vuller nooit de lange storing die de buffer leegmaakt en zijn buren stilzet, dus blokkeren en leeglopen verdwijnen en lijkt de output te mooi. Het model heeft de echte verdeling van cyclustijden en storingen nodig om zich als de lijn te gedragen."

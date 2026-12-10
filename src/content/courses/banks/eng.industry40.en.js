@@ -43,15 +43,15 @@ export default {
         "quote": "The same stop log can be good enough for a monthly Pareto chart and too poor for a live screen."
       },
       "kind": "mc",
-      "q": "A dairy’s pasteuriser log reaches the database four hours after each run. For which use is that delay a data quality problem?",
+      "q": "A paint plant’s mixing log reaches the database four hours after each batch. For which use is that delay a data quality problem?",
       "options": [
-        "Working out the yearly energy use per litre of milk",
+        "Working out the yearly energy use per tonne of paint",
         "Comparing this quarter’s cleaning cycles with the same quarter last year",
-        "Deciding straight after a run whether the milk may go to the filling line",
-        "Finding out which supplier’s milk led to the most blocked batches last year"
+        "Deciding straight after a batch whether it may go to the filling line",
+        "Finding out which solvent supplier led to the most blocked batches last year"
       ],
-      "answer": "Deciding straight after a run whether the milk may go to the filling line",
-      "why": "Data quality means fit for the use. A four-hour delay does not matter for a yearly or quarterly analysis, but it is too late for a release decision that is taken straight after the run."
+      "answer": "Deciding straight after a batch whether it may go to the filling line",
+      "why": "Data quality means fit for the use. A four-hour delay does not matter for a yearly or quarterly analysis, but it is too late for a release decision that is taken straight after the batch."
     },
     {
       "id": "b3",
@@ -64,8 +64,8 @@ export default {
       "kind": "mc",
       "q": "A 1998 filler and a 2022 labeller both feed a new data platform. The labeller offers OPC UA; the filler speaks only Modbus. What extra work does the filler need?",
       "options": [
-        "Someone must document what each register means: its name, unit and scaling factor",
         "A second edge gateway is needed, because one gateway cannot read two different protocols",
+        "Someone must document what each register means: its name, unit and scaling factor",
         "The values must be keyed in by hand, because Modbus cannot be read automatically",
         "The values must be sampled ten times faster, to make up for the simpler protocol"
       ],
@@ -84,13 +84,13 @@ export default {
       "q": "The historian of a packing line holds 40 time-stamped tags: speeds, temperatures and counters, but nothing says which film was loaded. A quality engineer asks whether Tuesday’s high scrap came from the new film supplier. What is the best next step?",
       "options": [
         "Ask the supplier for its own quality data on the delivered film lot",
-        "Add context: which order, product and film lot was running in each time window",
+        "Record which film lot was on the line in each time window and link that to the tag data",
         "Build a model on the 40 tags that predicts scrap and see which tag weighs most",
         "Clean all tags first: clock offsets and units must be right before anything is compared"
       ],
-      "answer": "Add context: which order, product and film lot was running in each time window",
+      "answer": "Record which film lot was on the line in each time window and link that to the tag data",
       "close": "Ask the supplier for its own quality data on the delivered film lot",
-      "why": "A stream of tag values means little without context. Linking every time window to the order, product and film lot turns it into data that can compare the new supplier with the old one. The supplier’s data, a model or more cleaning do not tell you which film was running when."
+      "why": "A stream of tag values means little without context. Linking every time window to the film lot that was running turns it into data that can compare the new supplier with the old one. The supplier’s data, a model or more cleaning do not tell you which film was running when."
     },
     {
       "id": "b5",
@@ -104,12 +104,12 @@ export default {
       "q": "A gateway reads the state of a capping machine once a minute. The machine stops for 20 to 40 seconds several times an hour, and operators say the line runs far worse than the 98% availability in the data. What is the most likely cause?",
       "options": [
         "The machine’s clock runs ahead of the gateway’s clock, which shortens every stop",
-        "A counter rolled over, so the stop durations came out too small",
+        "Operators have not entered reason codes for the short stops, so the system leaves them out",
         "The gateway buffers data when the network drops and loses part of it",
         "Most stops start and end between two readings, so they never reach the data"
       ],
       "answer": "Most stops start and end between two readings, so they never reach the data",
-      "why": "Reading once a minute can miss any stop that is shorter than a minute. Capturing the state as an event, at the moment it changes, records every stop however short. A clock offset shifts times but removes no stops, a counter rollover affects counts, and a buffer only matters when the network drops."
+      "why": "Reading once a minute can miss any stop that is shorter than a minute. Capturing the state as an event, at the moment it changes, records every stop however short. A clock offset shifts times but removes no stops, missing reason codes do not remove stops from machine data, and a buffer only matters when the network drops."
     },
     {
       "id": "b6",
@@ -120,22 +120,21 @@ export default {
         "quote": "That makes master data the first place to look when a KPI seems too good or too bad."
       },
       "kind": "all",
-      "q": "After a new product is released in the MES, the OEE of line 2 jumps from 61% to 74% within a week, while the operators say nothing has changed on the line. Which checks make sense? Select all that apply.",
+      "q": "After a new bottling product is released in the MES, the output per hour of line 2 jumps by 30% within a week, while the pallets leaving the line are the same as before. Which checks make sense? Select all that apply.",
       "options": [
-        "Check the ideal cycle time entered in the routing of the new product",
-        "Check whether the definition of planned time changed in the same release",
-        "Compare the MES’s good-part count with the machine’s own counter for the same week",
+        "Check the number of bottles per cycle in the routing of the new product",
         "Take the new level as the baseline, since the MES is the leading system",
-        "Check the number of units per cycle in the routing of the new product",
-        "Have operators re-enter last week’s stops by hand to see whether the figure holds"
+        "Check whether the product data count the new product in bottles while the old products were counted in cases",
+        "Extend the list of reason codes so that the stops are explained better",
+        "Compare the MES count for the week with the pallets that left the line",
+        "Have operators count the output by hand at the end of their shift from now on"
       ],
       "answers": [
-        "Check the ideal cycle time entered in the routing of the new product",
-        "Check whether the definition of planned time changed in the same release",
-        "Compare the MES’s good-part count with the machine’s own counter for the same week",
-        "Check the number of units per cycle in the routing of the new product"
+        "Check the number of bottles per cycle in the routing of the new product",
+        "Check whether the product data count the new product in bottles while the old products were counted in cases",
+        "Compare the MES count for the week with the pallets that left the line"
       ],
-      "why": "A jump with no change on the floor points at settings, not at the line. Master data such as the ideal cycle time, the units per cycle and the definition of planned time all change OEE without any change in the work, and the machine’s own counter shows whether output really rose. The MES being the leading system does not make its settings right, and typing last week’s stops again would bring back the human errors that automatic capture removes."
+      "why": "Output that rises in the system while the pallets stay the same points at settings, not at the line. The bottles per cycle and the unit of measure in the product data decide how a machine signal becomes a count, and the pallets show what really came out. Taking the new level as the baseline accepts the error, a faster counter does not repair a wrong conversion, and counting by hand replaces the fault with work."
     },
     {
       "id": "b7",
@@ -146,16 +145,16 @@ export default {
         "quote": "Many MES projects stall because it is cleaned up too late, or because operators get extra typing and nothing back."
       },
       "kind": "best",
-      "q": "Three months into an MES roll-out on line 4, operators type reason codes and scan lots all shift but the screens show them nothing in return, and planners keep finding wrong cycle times in the routings. What is the best way forward?",
+      "q": "A plant introduces about four new products a month. In its MES, a planner enters the routing and cycle time of a new product after the first run, once the figures look strange. Which change is best?",
       "options": [
-        "Make a reason code mandatory for every stop, however short, so that the data become complete",
-        "Replace the package by software built in-house, which can be made to fit the line better",
-        "Pause the scanning and the reason codes until the routings have been corrected completely",
-        "Give operators a view of their own hour and stops, and appoint someone to fix the routings"
+        "Let operators change the cycle time on the terminal whenever they think it is wrong or too slow",
+        "Hire another analyst who corrects the cycle times of the new products at the end of the month",
+        "Require a complete routing and an agreed ideal cycle time, with an owner, before the first order is released",
+        "Hide the OEE of new products from the management reports during their first month, until the figures have settled"
       ],
-      "answer": "Give operators a view of their own hour and stops, and appoint someone to fix the routings",
-      "close": "Make a reason code mandatory for every stop, however short, so that the data become complete",
-      "why": "These are the two classic reasons for a stalled MES: operators get extra typing and nothing back, and the master data are not kept right. Giving the shop floor something in return and putting an owner on the master data addresses both. More mandatory typing makes the first problem worse, and neither a rebuild nor a pause fixes either cause."
+      "answer": "Require a complete routing and an agreed ideal cycle time, with an owner, before the first order is released",
+      "close": "Hire another analyst who corrects the cycle times of the new products at the end of the month",
+      "why": "A wrong master-data value spreads into every report that uses it, so the check belongs before the first order, where the error is cheap, and with an owner who answers for it. Correcting at month-end is too late, free changes at the terminal create new unowned values, and hiding the figures hides the problem."
     },
     {
       "id": "b8",
@@ -165,16 +164,15 @@ export default {
         "lesson": "eng.industry40.mes",
         "quote": "Traceability, or genealogy, links which raw-material lots (batches) went into which finished lots or serial numbers, backwards and forwards."
       },
-      "kind": "mc",
-      "q": "A pigment supplier warns that lot 4471 may be contaminated. Which MES data let the plant see exactly which delivered products are affected?",
-      "options": [
-        "The OEE history of each line for all the weeks in which lot 4471 was in stock",
-        "Genealogy: the link from raw-material lots to the finished lots they went into",
-        "The reason codes of the stops that occurred on the lines that used the pigment",
-        "The routing, which lists the production steps and the cycle time per product"
+      "kind": "order",
+      "q": "A customer returns a gearbox with serial number 88213 and a cracked housing. You want to know which other customers received housings from the same resin lot. Put the steps in the right order.",
+      "items": [
+        "Look up which resin lot went into the housing of serial 88213",
+        "List the other finished lots and serial numbers made from that resin lot",
+        "Check which of those have already been shipped, and to whom",
+        "Inform those customers and agree what to do with the affected units"
       ],
-      "answer": "Genealogy: the link from raw-material lots to the finished lots they went into",
-      "why": "Genealogy links raw-material lots forwards to the finished lots and serial numbers, so the recall can be limited to what really contains lot 4471. OEE history, stop reasons and routings say nothing about which lot went into which product."
+      "why": "Genealogy runs backwards first, from the finished unit to the raw-material lot, and then forwards, from that lot to every other finished lot it went into. Only then can you see what has left the plant and who has it."
     },
     {
       "id": "b9",
@@ -186,7 +184,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "Last night’s load brought 3,100 rows instead of the usual 48,000, and every value in them is valid. A range rule passes it; a ___ check would flag it.",
+      "text": "The nightly load of the weighing stations normally brings about 48,000 rows. Last night the job stopped halfway and loaded 21,000 rows. Every row is valid and unique, and the newest row is from 03:10 this morning. A range rule passes the load; a ___ check would flag it.",
       "accept": [
         "volume"
       ],
@@ -196,7 +194,7 @@ export default {
         "format",
         "uniqueness"
       ],
-      "why": "A load with far fewer rows than usual can still hold only valid values, so range rules pass it. A volume check compares the row count with the usual number and flags the gap. A freshness check asks whether values change, a format check looks at how a value is written, and a uniqueness check looks for duplicates."
+      "why": "A load that stopped halfway can still hold only valid, unique and recent values, so range rules pass it. A volume check compares the row count with the usual number and flags the gap. A freshness check asks whether data have changed recently, which they have, a format check looks at how a value is written, and a uniqueness check looks for duplicates."
     },
     {
       "id": "b10",
@@ -210,17 +208,18 @@ export default {
       "q": "A data quality scorecard shows that the rule ‘every finished pallet carries a lot number from the MES’ fell from 99% to 91% on line 2 within three weeks. Which responses fit managing data quality, and not just cleaning the report? Select all that apply.",
       "options": [
         "Add a step to the Power BI report that drops the pallets without a lot number",
-        "Go to line 2 and find out why pallets leave the line without their lot number being scanned",
+        "Check what changed on line 2 around the time the pass rate began to fall, such as a new scanner, label or pallet type",
         "Lower the rule’s threshold to 90% so that it passes again",
-        "Name the person who is told when this rule drops, and who decides what to do",
-        "Check which KPIs rely on the lot number, to know how far to trust them in the meantime"
+        "Look at whether the missing lot numbers cluster in one shift, one product or one scan station",
+        "Let the quality team add the missing lot numbers from the paperwork once a week",
+        "Warn the people who rely on lot numbers, such as for recalls, that the pass rate has dropped"
       ],
       "answers": [
-        "Go to line 2 and find out why pallets leave the line without their lot number being scanned",
-        "Name the person who is told when this rule drops, and who decides what to do",
-        "Check which KPIs rely on the lot number, to know how far to trust them in the meantime"
+        "Check what changed on line 2 around the time the pass rate began to fall, such as a new scanner, label or pallet type",
+        "Look at whether the missing lot numbers cluster in one shift, one product or one scan station",
+        "Warn the people who rely on lot numbers, such as for recalls, that the pass rate has dropped"
       ],
-      "why": "Managing means finding out why the bad records are made, giving the rule an owner who acts when the pass rate drops, and telling users how far a report can be trusted meanwhile. Dropping the records in the report hides the cause, and lowering the threshold only makes the problem invisible."
+      "why": "Managing data quality means finding out why the records are made wrong: what changed around the start of the drop, and whether the missing numbers cluster, point at the cause so it can be fixed at the source. The people who use lot numbers need to know how far to trust them in the meantime. Dropping the pallets in the report, lowering the threshold or adding numbers by hand hides the fall instead of stopping it."
     },
     // ---- dashboards: dashboards and visual management ----
     {
@@ -234,13 +233,13 @@ export default {
       "kind": "best",
       "q": "The quality team wants to show daily first-pass yield for the past eight weeks against a target of 96%. Which display is best?",
       "options": [
-        "A line chart of the daily values with the target as a thin line",
-        "A gauge with today’s value and a green, yellow and red band",
-        "A 3D column chart with one column per day and a shaded background",
-        "A table of the 56 daily values with the days below target in red"
+        "A table of the 56 daily values, with the days below target marked in red",
+        "A gauge with today’s value and a green, yellow and red band around the target",
+        "A 3D column chart with one column per day and a shaded background per week",
+        "A line chart of the daily values with the 96% target as a reference line"
       ],
-      "answer": "A line chart of the daily values with the target as a thin line",
-      "close": "A gauge with today’s value and a green, yellow and red band",
+      "answer": "A line chart of the daily values with the 96% target as a reference line",
+      "close": "A gauge with today’s value and a green, yellow and red band around the target",
       "why": "A simple line with a thin target line shows the level, the trend and the gap to target at a glance. A gauge shows one value in a lot of space and no trend, 3D and shading add ink without data, and a table makes the reader do the work of seeing the pattern."
     },
     {
@@ -251,16 +250,20 @@ export default {
         "lesson": "eng.industry40.kpi",
         "quote": "A leading indicator moves before the result does, such as the share of changeovers done to the standard, or the number of open maintenance actions."
       },
-      "kind": "mc",
-      "q": "A plant wants a leading indicator for late deliveries. Which figure serves best?",
+      "kind": "all",
+      "q": "A plant wants figures that warn about late deliveries before they happen. Which of these are leading indicators? Select all that apply.",
       "options": [
-        "The percentage of orders delivered on time over the previous month",
-        "The number of customer complaints about late deliveries received this quarter",
-        "The share of orders released to the line with all materials in stock",
-        "The average lead time of the orders that were delivered last week"
+        "The percentage of orders delivered on time last month",
+        "The share of orders released to the line with their materials in stock",
+        "The number of customer complaints about late deliveries this quarter",
+        "The number of purchase order lines for the coming week that are already overdue at the supplier",
+        "The average lead time of the orders delivered last week"
       ],
-      "answer": "The share of orders released to the line with all materials in stock",
-      "why": "A leading indicator moves before the result does: orders released without their materials will be late. On-time delivery, complaints and lead time of delivered orders all report what has already happened."
+      "answers": [
+        "The share of orders released to the line with their materials in stock",
+        "The number of purchase order lines for the coming week that are already overdue at the supplier"
+      ],
+      "why": "A leading indicator moves before the result does. Orders released without their materials, and purchase lines already overdue at the supplier, will cause late deliveries unless someone acts now. The on-time percentage, the complaints and the lead time of delivered orders report what has already happened."
     },
     {
       "id": "b13",
@@ -270,17 +273,22 @@ export default {
         "lesson": "eng.industry40.kpi",
         "quote": "And it is for monitoring, not for digging; digging belongs in a separate report."
       },
-      "kind": "best",
-      "q": "In a design review the plant manager asks for the stop reasons of every machine over the past twelve months to be added to the morning-meeting dashboard. What is the best place for that information?",
+      "kind": "all",
+      "q": "A 15-minute morning meeting decides which orders to expedite and where to move people. The dashboard for that meeting has room for a handful of numbers. Which requests belong on it? Select all that apply.",
       "options": [
-        "A second dashboard screen that the meeting scrolls to after the key numbers",
-        "A tile on the first screen, with the chart made small enough to fit",
-        "A separate report that people open from the dashboard to dig deeper",
-        "A weekly e-mail with the full table of stop reasons attached"
+        "First-pass yield per line for yesterday, against its target, with the trend of recent weeks",
+        "A detailed report of the stop reasons per machine over the past twelve months",
+        "A filter panel on the dashboard for picking any machine, product and period",
+        "The number of orders at risk of missing their ship date, by customer",
+        "The list of open maintenance work orders with their parts lists",
+        "Supplier deliveries due in the next two days that have not arrived yet"
       ],
-      "answer": "A separate report that people open from the dashboard to dig deeper",
-      "close": "A second dashboard screen that the meeting scrolls to after the key numbers",
-      "why": "A dashboard is for monitoring the key numbers at a glance; digging belongs in a separate report that is one click away. A second screen or a crowded tile still pulls the meeting away from the few numbers it needs, and an e-mailed table is no longer connected to the dashboard."
+      "answers": [
+        "First-pass yield per line for yesterday, against its target, with the trend of recent weeks",
+        "The number of orders at risk of missing their ship date, by customer",
+        "Supplier deliveries due in the next two days that have not arrived yet"
+      ],
+      "why": "The meeting has one purpose, deciding what to expedite today, and a dashboard is for monitoring the few numbers that support that decision. Digging belongs in a separate report: stop reasons over a year, a panel to explore with, and maintenance detail serve other decisions."
     },
     {
       "id": "b14",
@@ -307,19 +315,18 @@ export default {
       "level": 2,
       "source": {
         "lesson": "eng.industry40.powerbi",
-        "quote": "Ratios such as OEE, scrap rate and on-time delivery must be measures that divide sums, in DAX: DIVIDE(sum of fully productive time, sum of planned time)."
+        "quote": "IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count."
       },
-      "kind": "best",
-      "q": "A ‘scrap rate’ tile must follow the slicers for date, line and shift. What is the best way to build it?",
+      "kind": "mc",
+      "q": "An analyst joins the stop table to the order table in the model, and the join gives each stop one row per order line. The downtime hours in the report are now 1.8 times the MES total. Where should he look first?",
       "options": [
-        "A calculated column with scrap divided by produced for each row, summarised as an average",
-        "A measure that divides the sum of scrapped parts by the sum of produced parts",
-        "A Power Query step that calculates the rate per day and line before the data load",
-        "A separate table per shift, each with its own scrap rate"
+        "At the refresh schedule: the report shows a mix of old and new data",
+        "At the report page: the chart type decides how hours are added up",
+        "At the relationship between the two tables: a stop now appears several times",
+        "At the licence: a Pro workspace adds up hours differently from a Premium one"
       ],
-      "answer": "A measure that divides the sum of scrapped parts by the sum of produced parts",
-      "close": "A calculated column with scrap divided by produced for each row, summarised as an average",
-      "why": "A measure calculates for whatever filter is active, and dividing sums gives the right rate at every level. A column fixes one percentage per row, and averaging those ignores how many parts each row stands for. A Power Query step freezes the grouping before the user filters, and a table per shift cannot follow the slicers."
+      "answer": "At the relationship between the two tables: a stop now appears several times",
+      "why": "A join that repeats a stop for each order line makes its hours count several times. That is a modelling error in the second layer, which a clean star schema avoids. The chart type, the refresh time and the licence do not multiply hours."
     },
     {
       "id": "b16",
@@ -329,15 +336,16 @@ export default {
         "lesson": "eng.industry40.floor",
         "quote": "Many Lean plants run tiered meetings: tier 1 at the line at the start of each shift, tier 2 for the department, tier 3 for the plant, each passing up the problems it cannot solve."
       },
-      "kind": "mc",
-      "q": "At the tier 1 board of line 5 the team has been behind plan three days in a row, because a purchased component keeps arriving late, which the team cannot influence. What is the right next step in a tiered meeting system?",
+      "kind": "best",
+      "q": "At the tier 1 board of line 5 the team has been behind plan three days in a row, because a purchased component keeps arriving late, which the team cannot influence. What is the best next step in a tiered meeting system?",
       "options": [
-        "Keep it on the tier 1 board until the team has solved it by itself",
+        "Pass the problem up to the tier 2 meeting, which can act on supply",
         "Wait for the tier 3 plant meeting, which looks at trends over weeks",
         "Replace the hour-by-hour chart on the line screen by a weekly Pareto chart",
-        "Pass the problem up to the tier 2 meeting, which can act on supply"
+        "Keep it on the tier 1 board until the team has solved it by itself"
       ],
       "answer": "Pass the problem up to the tier 2 meeting, which can act on supply",
+      "close": "Wait for the tier 3 plant meeting, which looks at trends over weeks",
       "why": "Each tier passes up the problems it cannot solve. The team cannot influence supply, so it goes to the department level, where someone can talk to purchasing. Keeping it at the line leaves it stuck, waiting for tier 3 is too slow, and changing the line screen does nothing about the late component."
     },
     {
@@ -346,18 +354,19 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.floor",
-        "quote": "Each tier needs its own view."
+        "quote": "A screen can show andon calls, but should not replace the call itself."
       },
-      "kind": "mc",
-      "q": "A plant manager prepares the monthly tier 3 meeting. Which material fits it best?",
+      "kind": "best",
+      "q": "On line 6 a new screen shows andon calls in red. Since then operators press the button and carry on, trusting that the supervisor sees the screen, and the time before help arrives has doubled. What is the best way forward?",
       "options": [
-        "The hour-by-hour chart of today’s shift with the plan, the actual and the gap for every line",
-        "A Pareto chart of the losses over twelve weeks, with the status of the actions",
-        "A live screen with the stop that is running now and its duration for each line",
-        "Yesterday’s plan against the actual numbers per hour for the whole department"
+        "Switch off the andon calls on the screen and go back to the whiteboard for the line, as before",
+        "Mount the screen on a larger display above the line, so that the supervisors on the shop floor cannot miss a call",
+        "Ask operators to press the button twice, so that the call stands out on the screen in red",
+        "Keep the light or sound at the line as the call itself, and let the screen show and log the calls"
       ],
-      "answer": "A Pareto chart of the losses over twelve weeks, with the status of the actions",
-      "why": "Tier 3 looks at the plant over weeks: where the structural losses are and whether the actions against them are working. Shift, hour and yesterday belong to the lower tiers, which decide what to do today."
+      "answer": "Keep the light or sound at the line as the call itself, and let the screen show and log the calls",
+      "close": "Mount the screen on a larger display above the line, so that the supervisors on the shop floor cannot miss a call",
+      "why": "A screen is a good display and record, but it does not replace the call itself: a light or sound at the line gets help moving. A larger screen still depends on someone looking at it, pressing twice is a workaround, and going back to the whiteboard throws away the record."
     },
     {
       "id": "b18",
@@ -365,19 +374,19 @@ export default {
       "level": 4,
       "source": {
         "lesson": "eng.industry40.alerts",
-        "quote": "Set the alert threshold, the value that triggers it, on the process’s own variation, not on the target."
+        "quote": "Many sites review all alerts monthly and remove those nobody acted on."
       },
       "kind": "best",
-      "q": "The hourly outlet temperature of a chiller has varied between 3.1 and 3.9 °C for months. The target is 3.5 °C and the customer specification allows up to 4.5 °C. Which alert rule is best for the technician on call?",
+      "q": "A plant lets any engineer create alerts in its data platform. After a year there are 400 rules, and the maintenance lead says he acts on about one alert in twenty. Management wants a central team to approve every new alert, but engineers say useful alerts would then never get made. What is the best way forward?",
       "options": [
-        "Alert when the value passes 4.5 °C, the customer’s limit, so that technicians are not bothered earlier",
-        "Alert whenever an hourly value is above the 3.5 °C target",
-        "Alert when an hourly value differs from the previous one by more than 0.2 °C",
-        "Alert when hourly values leave control limits based on the history, two hours in a row"
+        "Move creation to the central team, so that the rules stay consistent and the number of alerts stays low",
+        "Keep creation open, but require an owner and an action for each alert, and drop unused ones monthly",
+        "Keep the rules as they are and mute the ones that fire more than ten times a week, to cut the noise",
+        "Send the alerts to a shared mailbox that the maintenance lead reads daily, before his first meeting"
       ],
-      "answer": "Alert when hourly values leave control limits based on the history, two hours in a row",
-      "close": "Alert when the value passes 4.5 °C, the customer’s limit, so that technicians are not bothered earlier",
-      "why": "A threshold set on the process’s own variation signals when something has really changed, and a short persistence keeps one odd hour from waking anyone. An alert at the target fires about half the time, a step of 0.2 °C is within normal scatter, and waiting for the customer limit warns too late to act."
+      "answer": "Keep creation open, but require an owner and an action for each alert, and drop unused ones monthly",
+      "close": "Move creation to the central team, so that the rules stay consistent and the number of alerts stays low",
+      "why": "Open creation multiplies alerts and a central gate stops useful ones. A light rule, an owner and a named action for each alert, plus a monthly review that drops what nobody acted on, keeps the benefits of both. Moving creation to a central team recreates the bottleneck, muting by volume can silence a real fault, and a shared mailbox is the road to alert fatigue."
     },
     {
       "id": "b19",
@@ -388,16 +397,16 @@ export default {
         "quote": "For fast sensor readings, add persistence: alert only when a value stays out for, say, three readings in a row, so one noisy reading wakes nobody."
       },
       "kind": "best",
-      "q": "A vibration sensor on a fan sends a reading every second. About three times a week a single reading spikes for no clear reason, and the technician on call is woken up. What is the best change?",
+      "q": "A cold-room sensor reads the temperature once a minute. When the door is open, the reading is above the limit for 2 to 4 minutes, which is harmless; food is at risk only after about 30 minutes above the limit. The alert now goes out at the first reading above the limit. What is the best change?",
       "options": [
-        "Let the alert go out when the value stays beyond its limit for a few readings in a row",
-        "Raise the alert limit by 20% so that spikes no longer reach it",
-        "Send the alert to the whole maintenance team, so that the load is shared by the night shift",
-        "Switch the alert off between 22:00 and 06:00"
+        "Let the alert go out after two readings in a row above the limit",
+        "Let the alert go out after 30 minutes above the limit, which is when the food is at risk",
+        "Let the alert go out when the reading has stayed above the limit for about 10 minutes",
+        "Raise the limit by 2 °C so that door openings no longer reach it"
       ],
-      "answer": "Let the alert go out when the value stays beyond its limit for a few readings in a row",
-      "close": "Raise the alert limit by 20% so that spikes no longer reach it",
-      "why": "A single reading outside the limit is noise; a value that stays outside is a signal. Requiring a few readings in a row keeps the protection and removes the false wake-ups. A 20% higher limit also hides real, smaller deviations, a larger audience spreads the noise instead of removing it, and a night-time switch-off leaves the fan unprotected."
+      "answer": "Let the alert go out when the reading has stayed above the limit for about 10 minutes",
+      "close": "Let the alert go out after 30 minutes above the limit, which is when the food is at risk",
+      "why": "Persistence means alerting only when a value stays out of bounds. The wait must be longer than the harmless excursions of up to 4 minutes and short enough to leave time to act before the food is at risk at 30 minutes: about 10 minutes does both. Two readings still trip on a door opening, waiting 30 minutes leaves no time to act, and a higher limit hides real, smaller deviations."
     },
     {
       "id": "b20",
@@ -415,7 +424,7 @@ export default {
           "A phone call to the quality technician on duty, escalating to the supervisor if no one responds"
         ],
         [
-          "Scrap on line 3 has been above target for the third week in a row",
+          "Packing line 2 has been below its yield target on three of the last five days",
           "An item on the dashboard and on the agenda of the weekly meeting, with an owner for the action"
         ],
         [
@@ -423,7 +432,7 @@ export default {
           "A message to the report owner, before the first meeting that uses the report"
         ],
         [
-          "OEE of line 6 is 72% against a target of 75%",
+          "Today’s first-pass yield is 97.1% against a target of 97.5%",
           "A figure on the dashboard, without an alert"
         ]
       ],
@@ -436,19 +445,19 @@ export default {
       "level": 1,
       "source": {
         "lesson": "eng.industry40.stack",
-        "quote": "Without that, every meeting starts with an argument about whose figure is right."
+        "quote": "The same output is often three different numbers."
       },
       "kind": "best",
-      "q": "Production reports 10,200 parts for last week and finance 9,850. Every Monday meeting starts with arguing about which figure is right. What is the best structural fix?",
+      "q": "The MES tile for line 3 shows an OEE of 78% for last week, while the SCADA screen shows 84%. The plant manager asks which one is right. What is the best first question?",
       "options": [
-        "Reconcile the two figures by hand every Friday, so that the Monday meeting starts with one number",
-        "Replace the finance figure by the PLC count, since the PLC is closest to the machine",
-        "Agree per KPI which system’s value counts as the source of truth and who owns it",
-        "Let each department keep its own figure and add a footnote with its definition"
+        "What does each system count, and how does each define planned time and good parts?",
+        "Which of the two numbers is closest to the machine, since that one must be the truth?",
+        "What is the average of the two numbers, so that both systems are respected?",
+        "Which of the two refreshes more often, since the newest number is the best one?"
       ],
-      "answer": "Agree per KPI which system’s value counts as the source of truth and who owns it",
-      "close": "Reconcile the two figures by hand every Friday, so that the Monday meeting starts with one number",
-      "why": "The PLC, the MES and ERP each count something different and each is right for its own purpose. The fix is a decision per KPI: which system’s value counts, and who owns it. Reconciling by hand repeats the work every week, the PLC count includes cycles that were never good parts, and footnotes keep the argument alive."
+      "answer": "What does each system count, and how does each define planned time and good parts?",
+      "close": "Which of the two numbers is closest to the machine, since that one must be the truth?",
+      "why": "The same output is often counted in different ways, and each system is right for its own purpose. An OEE depends on what is counted and how time and good parts are defined, so that comes first; only then can you agree which system is the source of truth for the KPI. Picking the number closest to the machine, averaging, or taking the newest skips that step."
     },
     {
       "id": "b22",
@@ -456,19 +465,19 @@ export default {
       "level": 1,
       "source": {
         "lesson": "eng.industry40.stack",
-        "quote": "OT puts availability and safety first and patches, installs security updates, rarely and only after testing, because a reboot can stop a line."
+        "quote": "The PLC is closest to reality; existing systems are quicker and safer to tap."
       },
       "kind": "best",
-      "q": "The security team asks that all servers are patched within seven days. The SCADA server of a filling line needs a patch that requires a reboot, and the line runs three shifts. What is the best approach?",
+      "q": "A team needs the oven temperature of line 4 once a minute for a report. The historian already stores it every 5 seconds. A developer proposes to read the PLC directly with a script. What is the best advice?",
       "options": [
-        "Install it at the next shift change without testing, to stay within the seven days",
-        "Test the patch, then install it in a planned stop agreed with the controls engineer",
-        "Postpone it until the next annual shutdown, whatever the severity of the vulnerability",
-        "Disconnect the server from the network until the line is next stopped"
+        "Ask the MES to supply the oven temperature, since the MES already knows the orders and the line",
+        "Read the PLC directly, as the PLC is closest to reality and the historian data may lag behind it by minutes",
+        "Read the PLC directly as soon as IT has opened the right port in the office network for it",
+        "Read it from the historian first; the signal is already collected there and the PLC stays unloaded"
       ],
-      "answer": "Test the patch, then install it in a planned stop agreed with the controls engineer",
-      "close": "Install it at the next shift change without testing, to stay within the seven days",
-      "why": "In OT availability and safety come first, so patches are tested and installed in a planned stop; a reboot can stop the line or upset the control system. Patching blind at a shift change risks exactly that, waiting a year ignores a serious vulnerability, and disconnecting the server cuts the data the plant relies on."
+      "answer": "Read it from the historian first; the signal is already collected there and the PLC stays unloaded",
+      "close": "Read the PLC directly, as the PLC is closest to reality and the historian data may lag behind it by minutes",
+      "why": "Existing systems such as the historian are quicker and safer to tap, and a value every 5 seconds is more than enough for a report by the minute. Reading the PLC directly adds load and risk and needs the controls engineer and OT security first, IT alone cannot approve it, and the MES does not hold process values at this resolution."
     },
     {
       "id": "b23",
@@ -482,12 +491,12 @@ export default {
       "q": "The quality lab corrects a measurement from last Tuesday in the MES. The platform’s nightly job loads only the rows created since the last run, and the report still shows the old value. What explains this?",
       "options": [
         "The platform transforms the data before loading them, which blocks later corrections",
-        "Data lineage overwrites corrections with the original value",
+        "The nightly job runs before the lab enters the day’s corrections, so it misses those of the same day",
         "The load selects rows by creation date, so a corrected old row is not fetched again",
         "The report refreshes more often than the data load, so it shows an old copy"
       ],
       "answer": "The load selects rows by creation date, so a corrected old row is not fetched again",
-      "why": "An incremental load is fast because it fetches only what is new, but a correction to an old record is not new, so it is missed unless the load is designed for it, for example by using a last-modified time. Transforming before loading, lineage and the refresh frequency do not explain why an old row stays unchanged."
+      "why": "An incremental load is fast because it fetches only what is new, but a correction to an old record is not new, so it is missed unless the load is designed for it, for example by using a last-modified time. A nightly job that runs before same-day corrections explains only same-day misses, and transforming before loading or the refresh frequency do not explain why an old row stays unchanged."
     },
     {
       "id": "b24",
@@ -497,15 +506,16 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Many platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary."
       },
-      "kind": "mc",
-      "q": "A platform stores data in bronze, silver and gold layers. A new Power BI report needs scrap per product per day. From which layer should the semantic model read?",
+      "kind": "best",
+      "q": "A platform stores data in bronze, silver and gold layers. A new Power BI report needs scrap per product per day. Which layer is the best source for the semantic model?",
       "options": [
-        "Gold: cleaned data, combined and shaped for reports such as scrap per product per day",
         "Bronze, because the raw data hold the most detail for the report",
+        "Gold: cleaned data, combined and shaped for reports such as scrap per product per day",
         "Bronze and silver together, so that the report can repeat the cleaning step itself",
         "No layer: Power BI should read from the source systems directly, without any platform"
       ],
       "answer": "Gold: cleaned data, combined and shaped for reports such as scrap per product per day",
+      "close": "Bronze, because the raw data hold the most detail for the report",
       "why": "The gold layer holds data that are cleaned, combined and ready for reports, so the report gets one agreed definition of scrap. Reading raw or half-cleaned layers makes every report repeat the cleaning, and going to the source systems bypasses the platform and its lineage."
     },
     {
@@ -517,16 +527,16 @@ export default {
         "quote": "Copying every second of every tag is expensive and rarely used."
       },
       "kind": "best",
-      "q": "A historian holds second-by-second values of 3,000 tags. A team wants to copy all of them to the cloud ‘for future AI’. What is the best advice?",
+      "q": "A historian holds second-by-second values of 3,000 tags. A team wants to copy all of them to the cloud ‘for future AI’, while the first use case is a weekly energy report per line. What is the best advice?",
       "options": [
-        "Copy everything now, since a later AI project will probably want the full history of every tag in the plant",
-        "Leave the data in the historian and link the reports to it, since the cloud adds delay",
-        "Copy just the tags of the bottleneck machine, but at the full rate of one value per second",
-        "Copy aggregates such as minutes per machine state per hour, and keep the raw data in the historian"
+        "Copy the energy totals per line and shift for the report, and keep the raw seconds in the historian",
+        "Leave the data in the historian and link the report to it, since the cloud adds delay and costs",
+        "Copy the tags of the largest energy users, but at the full rate of one value per second, to be sure",
+        "Copy it now, since storage in the cloud is cheap and a later AI project may want the full detail"
       ],
-      "answer": "Copy aggregates such as minutes per machine state per hour, and keep the raw data in the historian",
-      "close": "Copy everything now, since a later AI project will probably want the full history of every tag in the plant",
-      "why": "Copying every second of every tag is expensive and rarely used. Aggregates answer today’s questions at a fraction of the volume, while the historian keeps the detail for the day a question needs it. Linking the reports straight to the historian ignores the platform, and a one-second copy of a single machine still pays for detail nobody asked for."
+      "answer": "Copy the energy totals per line and shift for the report, and keep the raw seconds in the historian",
+      "close": "Copy it now, since storage in the cloud is cheap and a later AI project may want the full detail",
+      "why": "Copying every second of every tag is expensive and rarely used. Totals per shift answer today’s question at a fraction of the volume, while the historian keeps the detail for the day a question needs it. Linking the report straight to the historian ignores the platform, and a one-second copy of the biggest users still pays for detail nobody asked for."
     },
     {
       "id": "b26",
@@ -534,18 +544,19 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.ownership",
-        "quote": "IT keeps the database running; it cannot decide what “planned time” means."
+        "quote": "Typical failure: a data owner named on paper who never decides anything."
       },
-      "kind": "mc",
-      "q": "Finance wants changeovers booked as planned downtime; production wants them counted as losses. Both build OEE from the same MES feed. Who should decide what the downtime categories mean?",
+      "kind": "best",
+      "q": "The plant manager is the data owner for downtime on paper. Over the past year, IT has changed the reason list three times at the request of whoever asked, and each time a report broke. What is the best fix?",
       "options": [
-        "The MES supplier, who built the software and knows exactly how the categories work in it",
-        "IT, as the custodian of the systems that store and move the data",
-        "The report author, who builds the visuals and writes the DAX formulas",
-        "The data owner for downtime, usually the production manager, with finance’s input"
+        "Freeze the reason list for a year, so that nothing in the reports can break again",
+        "Move the ownership to IT, since IT already makes the changes and runs the reason list anyway",
+        "Let the owner decide on every change, with a steward preparing it and the report owners told in advance",
+        "Let each report owner keep a private copy of the list, so that changes made elsewhere do not reach the report"
       ],
-      "answer": "The data owner for downtime, usually the production manager, with finance’s input",
-      "why": "What a category means is a business decision, taken by the data owner of that domain, here the production manager, who listens to finance and writes the answer down in the definition. IT keeps the systems running but cannot decide what planned time means, and a supplier or a report author has no say over the meaning of the plant’s data."
+      "answer": "Let the owner decide on every change, with a steward preparing it and the report owners told in advance",
+      "close": "Move the ownership to IT, since IT already makes the changes and runs the reason list anyway",
+      "why": "An owner who exists only on paper is a typical failure: someone has to decide on changes, and the people who use the data must hear about them before they go live. The steward does the daily work, the owner decides. IT keeps the systems running but cannot decide what a category means, a frozen list stops the plant from learning, and private copies split one meaning into several."
     },
     {
       "id": "b27",
@@ -558,13 +569,13 @@ export default {
       "kind": "mc",
       "q": "At every reorganisation the BI team edits the access list of 40 team leaders by hand, and former line leaders keep seeing their old line. Which approach fixes this?",
       "options": [
-        "Ask each team leader to report to the BI team whenever he moves to another line",
-        "Give rights to a role per line and assign people to it, so a move changes one entry",
-        "Lock the dashboards and have the BI team send each team leader a weekly PDF of his line",
-        "Give every team leader access to all lines and trust him to look at his own line"
+        "Ask the team leaders to report to the BI team when they move to another line, so the list can be updated",
+        "Give the rights to a role per line and move people between roles, so a line change is one change",
+        "Lock the dashboards and have the BI team send the team leaders a weekly PDF of their line",
+        "Give the team leaders access to the data of the whole plant and trust them to look at their own line"
       ],
-      "answer": "Give rights to a role per line and assign people to it, so a move changes one entry",
-      "why": "With role-based access the rights belong to the role, for example team leader of line 3, and people are assigned to it. A reorganisation then changes one assignment and the old access disappears with it. Asking people to report, sending PDFs and opening everything all leave the problem with people or give away data."
+      "answer": "Give the rights to a role per line and move people between roles, so a line change is one change",
+      "why": "With role-based access the rights belong to the role, for example team leader of line 3, and people are assigned to it. A reorganisation then changes one assignment and the old access disappears with it. Asking people to report, sending PDFs and opening up the data all leave the problem with people or give away more than needed."
     },
     {
       "id": "b28",
@@ -572,19 +583,18 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.ownership",
-        "quote": "The useful part is the principle that the people who create data also own its quality for others."
+        "quote": "each domain, such as production, maintenance or quality, publishes its data as a product with an owner, documentation and quality promises, on a shared platform"
       },
-      "kind": "best",
-      "q": "A consultant advises a single plant of 120 employees to introduce a full data mesh, with five domain teams that each publish data products. What is the best reaction?",
+      "kind": "mc",
+      "q": "A consultant says that production should publish its downtime data as a ‘data product’. Which of these would count as one in the sense of data mesh?",
       "options": [
-        "Keep the principle that data creators own its quality, in a light set-up for one site",
-        "Accept the full set-up, since a mesh gives every domain its own data team and so better data",
-        "Reject the idea, since ownership of data belongs with IT as the party that runs the systems",
-        "Postpone every ownership decision until a central data team has been hired"
+        "A shared folder with the Excel exports that the departments made of the downtime data themselves",
+        "A copy of the MES downtime table that IT loads into the platform overnight, for use by the reports",
+        "A Power BI report with the downtime KPIs, built and maintained by the BI team for the managers",
+        "The downtime table, with a named owner, field descriptions, a promised freshness and a contact"
       ],
-      "answer": "Keep the principle that data creators own its quality, in a light set-up for one site",
-      "close": "Accept the full set-up, since a mesh gives every domain its own data team and so better data",
-      "why": "A full mesh can be too heavy for one plant, but its core idea is useful: whoever creates the data is also responsible for its quality towards others. A light version of that, with named owners per domain, gives most of the benefit. Ownership with IT puts accountability away from the people who know the meaning."
+      "answer": "The downtime table, with a named owner, field descriptions, a promised freshness and a contact",
+      "why": "Data mesh asks each domain to publish its data as a product: an owner, documentation and quality promises, on a shared platform. A copy loaded by IT, a report built by someone else and a folder of exports have no owner who promises quality to the users."
     },
     {
       "id": "b29",
@@ -594,15 +604,21 @@ export default {
         "lesson": "eng.industry40.case",
         "quote": "Benefits only count when they become money: freed hours count if you sell more, or cut shifts or overtime."
       },
-      "kind": "order",
-      "q": "Order these yearly gains from the highest to the lowest money benefit.",
-      "items": [
-        "40 extra run hours on the bottleneck at €1,000 margin per hour",
-        "10 extra run hours on the bottleneck at €2,000 margin per hour",
-        "60 overtime hours saved at €50 per hour",
-        "250 hours freed on a machine that has spare capacity and no extra orders"
+      "kind": "all",
+      "q": "A pilot report claims the benefits below. Which of them can be counted as money in the business case? Select all that apply.",
+      "options": [
+        "Fewer breakdowns on the bottleneck let the plant ship 3% more from an order backlog that customers are waiting for",
+        "Planners spend four hours a week less on looking for data, and their weekly workload stays the same",
+        "Faster changeovers let a line drop its Saturday overtime shift",
+        "OEE rises by 4 points on a line that already makes more than the plant can sell",
+        "Less scrap on the bottleneck means the saved material is no longer bought"
       ],
-      "why": "Extra hours on the bottleneck are worth the margin of the whole line: 40 hours at €1,000 is €40,000 and 10 hours at €2,000 is €20,000. Saved overtime is real money: 60 hours at €50 is €3,000. Hours freed on a machine with spare capacity and no extra orders turn into no money at all."
+      "answers": [
+        "Fewer breakdowns on the bottleneck let the plant ship 3% more from an order backlog that customers are waiting for",
+        "Faster changeovers let a line drop its Saturday overtime shift",
+        "Less scrap on the bottleneck means the saved material is no longer bought"
+      ],
+      "why": "Benefits only count when they become money: extra sales that were waiting on the bottleneck, overtime that is no longer paid, and material that is no longer bought. Hours freed for people whose workload stays the same, and extra output that has no buyer, change nothing in what the plant earns or spends."
     },
     {
       "id": "b30",
@@ -615,12 +631,12 @@ export default {
       "kind": "mc",
       "q": "A pilot of machine-data collection ran for a year on a test set-up, with a vendor engineer’s laptop and a temporary network cable. It worked well, yet it has not been rolled out. What is the most likely cause?",
       "options": [
-        "The pilot was too short for any benefit of the data to show up in the figures",
+        "It ran on a one-off set-up, so integration and security approval were still to be done",
         "The pilot machines were too new to be representative of the older machines in the plant",
-        "It was not built on the architecture and security set-up that would be used at scale",
-        "The pilot collected too few data points per machine for a reliable result"
+        "The pilot was too short for any benefit of the data to show up in the figures of the plant",
+        "The pilot collected too few data points per machine for a reliable result on the line"
       ],
-      "answer": "It was not built on the architecture and security set-up that would be used at scale",
+      "answer": "It ran on a one-off set-up, so integration and security approval were still to be done",
       "why": "A pilot that runs on a temporary set-up has to be rebuilt, with integration and security approval, before it can scale; that gap is where pilots get stuck, known as pilot purgatory. A year is long enough, and the other causes do not explain why a pilot that worked still stays a pilot."
     },
     // ---- ai: AI and models ----
@@ -630,18 +646,25 @@ export default {
       "level": 1,
       "source": {
         "lesson": "eng.industry40.ml",
-        "quote": "A rule: “reject if the diameter is over 10.05 mm.” Machine learning: show the computer thousands of past batches with their settings and outcome, and let it find which settings go with scrap."
+        "quote": "Unsupervised learning gets no labels. It finds structure on its own: groups of similar products, or data points that do not fit the usual pattern."
       },
-      "kind": "mc",
-      "q": "Which of these problems calls for machine learning rather than a fixed rule?",
-      "options": [
-        "Finding which mix of line speed, glue temperature and humidity goes with poor carton seals",
-        "Stopping a filler when the line pressure exceeds its machine limit of 6.5 bar",
-        "Showing a temperature in degrees Celsius on the screen when the sensor reports in Fahrenheit",
-        "Flagging a batch whose weight lies outside the tolerance printed on the drawing"
+      "kind": "match",
+      "q": "Match each task with the approach that fits it.",
+      "pairs": [
+        [
+          "Stop a pump as soon as its pressure passes 8 bar",
+          "A fixed rule"
+        ],
+        [
+          "Predict from the settings whether a batch will pass, using 5,000 past batches marked good or scrap",
+          "Supervised learning"
+        ],
+        [
+          "Group two years of line stops into recurring patterns, without any labels",
+          "Unsupervised learning"
+        ]
       ],
-      "answer": "Finding which mix of line speed, glue temperature and humidity goes with poor carton seals",
-      "why": "Machine learning is for patterns that nobody can write as a rule: here an unknown combination of many settings that goes with poor seals, which a model can find in thousands of past runs. A pressure limit, a unit conversion and a tolerance check are plain rules that anyone can write down."
+      "why": "A limit that anyone can write down is a rule. Learning from examples with the answer attached, here good or scrap, is supervised learning. Finding groups or odd points in data that carry no labels is unsupervised learning."
     },
     {
       "id": "b32",
@@ -654,18 +677,19 @@ export default {
       "kind": "all",
       "q": "A scrap model was trained on eight weeks of data, all from day shifts and one material supplier, and scores 93% on a test set from the same period. Before it is used on all shifts, which steps make sense? Select all that apply.",
       "options": [
-        "Keep training until its score on the training data reaches 100%",
-        "Test it on data from a later period, including nights and the second supplier",
-        "Compare its score with a trivial baseline, such as predicting the most common outcome every time",
+        "Check how the model scores on a later period, including night shifts and the second supplier",
+        "Keep training until its score on the training data is as high as possible",
+        "Ask people from the night shift what differs on nights, such as materials and speeds, to judge whether the day patterns carry over",
+        "Report the 93% as the accuracy for the other shifts too, since the test set was kept apart",
         "Remove the hardest batches from the test set so that the score looks fair",
         "Add data from nights and from both suppliers and train again"
       ],
       "answers": [
-        "Test it on data from a later period, including nights and the second supplier",
-        "Compare its score with a trivial baseline, such as predicting the most common outcome every time",
+        "Check how the model scores on a later period, including night shifts and the second supplier",
+        "Ask people from the night shift what differs on nights, such as materials and speeds, to judge whether the day patterns carry over",
         "Add data from nights and from both suppliers and train again"
       ],
-      "why": "The training data do not cover the variation the model will meet, so it has to be tested on later data that does, and retrained with data from nights and both suppliers. A trivial baseline shows whether 93% is worth anything when most batches are good. Pushing the training score to 100% invites overfitting, and removing hard batches makes the test dishonest."
+      "why": "The training data do not cover the variation the model will meet. Test it on a later period that does, ask the people who know how nights differ, and retrain with data from nights and both suppliers. A test set from the same narrow period says nothing about other shifts, pushing the training score up invites overfitting, and removing hard batches makes the test dishonest."
     },
     {
       "id": "b33",
@@ -676,16 +700,16 @@ export default {
         "quote": "Supervised learning learns from examples with the answer attached, the label: this batch was good, that one scrap; this bearing failed after 400 hours."
       },
       "kind": "best",
-      "q": "A plant wants to train a model that recognises the cause of each stop from machine signals. The only labels are the reasons operators picked on the terminal, and about a third of them are ‘other’ or the first item in the list. What is the best first step?",
+      "q": "A plant wants a model that predicts scrap per batch. The only labels are the scrap quantities booked in ERP, but operators often book scrap to whichever order is open, so a large share sits on the wrong batch. What is the best first step?",
       "options": [
-        "Improve the reason list and check a sample of reasons on the floor, since the model learns what the labels say",
-        "Let an unsupervised method group the stops by itself, then name the groups together with the operators afterwards",
-        "Train on the labels as they are and rely on the test set to show the problems",
-        "Drop the ‘other’ stops and treat the remaining two thirds as accurate"
+        "Let an unsupervised method group the batches by itself, and name the groups with the operators afterwards",
+        "Check on the floor, for a sample, how well the booked scrap matches what really happened",
+        "Train on the labels as they are, and rely on the test set to show the problems",
+        "Leave out the batches with zero booked scrap and treat the remaining ones as correct"
       ],
-      "answer": "Improve the reason list and check a sample of reasons on the floor, since the model learns what the labels say",
-      "close": "Let an unsupervised method group the stops by itself, then name the groups together with the operators afterwards",
-      "why": "A supervised model copies its labels, mistakes included, and a test set with the same poor labels will not show it. Better labels come first. Unsupervised grouping may help later but does not give the causes a name, and dropping ‘other’ still leaves the first-item picks in the data."
+      "answer": "Check on the floor, for a sample, how well the booked scrap matches what really happened",
+      "close": "Let an unsupervised method group the batches by itself, and name the groups with the operators afterwards",
+      "why": "A supervised model copies its labels, mistakes included, and a test set built from the same bookings will not expose them. Better labels come first. Unsupervised grouping may help later but does not tell which batches really scrapped, and leaving out the zero-scrap batches throws away the good examples."
     },
     {
       "id": "b34",
@@ -696,7 +720,7 @@ export default {
         "quote": "A model that flags everything has a perfect detection rate and terrible precision."
       },
       "kind": "mc",
-      "q": "An anomaly model on 20 compressors raises so many alerts that technicians have started to ignore it; nine in ten are false. What happens when the threshold is made stricter?",
+      "q": "An anomaly model on 12 conveyor gearboxes raises so many alerts that technicians have started to ignore it; nine in ten are false. What happens when the threshold is made stricter?",
       "options": [
         "Both the detection rate and the precision improve, since the model becomes more selective in what it flags",
         "The detection rate stays the same and the precision improves automatically",
@@ -714,16 +738,17 @@ export default {
         "lesson": "eng.industry40.predictive",
         "quote": "The flip side: an anomaly means “different”, not “broken”."
       },
-      "kind": "mc",
-      "q": "On a mixer motor, an anomaly model raises an alert the morning after the plant switched to a heavier recipe. What is the sensible first step?",
+      "kind": "best",
+      "q": "On a mixer motor, an anomaly model raises an alert the morning after the plant raised the motor speed from 1,200 to 1,500 rpm in a planned change. What is the best first step?",
       "options": [
         "Replace the motor’s bearing at the next planned stop, since the model has detected abnormal vibration",
-        "Check whether the changed operating conditions explain the deviation before calling it a fault",
-        "Retrain the model on the data of the new recipe alone and discard the old data",
+        "Check whether the planned speed change explains the deviation before calling it a fault",
+        "Retrain the model on the data at the new speed alone and discard the old data",
         "Wait a week and see whether the alert repeats before telling anyone in maintenance"
       ],
-      "answer": "Check whether the changed operating conditions explain the deviation before calling it a fault",
-      "why": "An anomaly means ‘different’, not ‘broken’. A heavier recipe changes the load, so the motor will look different without any fault. Check the explanation first, then decide whether the model needs the new recipe as part of normal. Replacing parts, discarding history or waiting in silence all skip that check."
+      "answer": "Check whether the planned speed change explains the deviation before calling it a fault",
+      "close": "Replace the motor’s bearing at the next planned stop, since the model has detected abnormal vibration",
+      "why": "An anomaly means ‘different’, not ‘broken’. A higher speed changes the vibration of a healthy motor, so it looks anomalous without any fault. Check the explanation first, then decide whether the model needs the new speed as part of normal. Replacing parts, discarding history or waiting in silence all skip that check."
     },
     {
       "id": "b36",
@@ -737,19 +762,19 @@ export default {
       "q": "Match each inspection job with the approach that fits it.",
       "pairs": [
         [
-          "Read the data matrix code on a carton",
+          "Measure the width of a rubber seal profile against its tolerance",
           "Rule-based vision"
         ],
         [
-          "Find varied scratches and water marks on a brushed stainless panel",
+          "Sort leather hides by visible flaws such as scars and insect bites, which look different on every hide",
           "AI vision trained on labelled images"
         ],
         [
-          "Find shrinkage cavities inside a cast housing",
+          "Find a loose screw inside a sealed gearbox housing",
           "A technique that sees inside, such as X-ray; a camera cannot see it"
         ]
       ],
-      "why": "A code has a fixed, measurable pattern, which rule-based vision reads precisely. Scratches and water marks vary too much for fixed rules, and a deep-learning model can learn them from labelled examples. Cavities inside the metal are invisible to a camera, whatever the software, so they need another technique."
+      "why": "A width has a fixed, measurable pattern, which rule-based vision measures precisely. Flaws that look different on every hide cannot be written as fixed rules, but a deep-learning model can learn them from labelled examples. A screw inside a sealed housing is invisible to any camera, whatever the software, so it needs another technique."
     },
     {
       "id": "b37",
@@ -757,18 +782,19 @@ export default {
       "level": 3,
       "source": {
         "lesson": "eng.industry40.vision",
-        "quote": "Compare the two for weeks, across batches and shifts."
+        "quote": "Inspectors often disagree on borderline parts, and the model learns their disagreement."
       },
-      "kind": "mc",
-      "q": "An AI system that inspects moulded housings ran in shadow mode for four weeks, on day shifts only, and agrees well with the inspectors. The plant wants to switch it on for all three shifts and two resin suppliers. What is still missing?",
+      "kind": "best",
+      "q": "To train an AI system on painted panels, two inspectors label 500 images as good or defect. They disagree on about one image in six, mostly over small marks near the edge. What is the best way to continue?",
       "options": [
-        "No further checks are needed: four weeks of good agreement proves it for the other shifts and suppliers",
-        "A higher accuracy figure from the supplier, measured on a new set of the supplier’s own demo images",
-        "Shadow results for the other shifts and the second supplier’s batches, as light and material differ",
-        "A second camera on the same line, to compare the system with itself"
+        "Label 2,000 more images in the same way, so that the disagreement between the inspectors averages out",
+        "Train on the images where both inspectors agree and leave out the images that they dispute",
+        "Let a third inspector settle the disagreements on the 500 images and train the model on his verdicts",
+        "Let the inspectors first agree what counts as a defect near the edge, then relabel the disputed ones"
       ],
-      "answer": "Shadow results for the other shifts and the second supplier’s batches, as light and material differ",
-      "why": "A system can drift when it meets images unlike its training set: other lighting at night, a different resin colour. Shadow mode has to span the shifts and batches it will meet in real use before anyone acts on its verdicts. The supplier’s own demo figure and a second camera do not test that."
+      "answer": "Let the inspectors first agree what counts as a defect near the edge, then relabel the disputed ones",
+      "close": "Let a third inspector settle the disagreements on the 500 images and train the model on his verdicts",
+      "why": "The model learns the inspectors’ disagreement, so the first problem is the unwritten line between good and defect. Agreeing on that line with example images, and relabelling the disputed images, gives consistent labels. A third inspector settles single cases without fixing the criterion, leaving out disputed images removes exactly the borderline cases the system will meet, and more images labelled the same way add more disagreement."
     },
     {
       "id": "b38",
@@ -776,19 +802,19 @@ export default {
       "level": 4,
       "source": {
         "lesson": "eng.industry40.twin",
-        "quote": "Build the current line first and check that it gives today’s output within a few percent."
+        "quote": "Validation means checking that the model reproduces today’s reality before you trust its answers about tomorrow."
       },
       "kind": "best",
-      "q": "A client wants a simulation of an assembly line that is still being designed, to decide on the buffer sizes. What is the best way to make its output credible?",
+      "q": "A simulation of an existing filling line gives 1,240 parts per hour, while the line really makes 1,020. The team wants to use the model anyway to size the buffers of a planned second line. What is the best response?",
       "options": [
-        "Run the new line’s model a hundred times with average cycle times and breakdown rates, and report the mean output",
-        "Validate the method first on an existing comparable line, using real data, then model the new line the same way",
-        "Use the integrator’s 3D animation of the line as the model, since the layout drawings are exact and complete",
-        "Ask the equipment vendors for a guaranteed output and enter that number as the target in the model"
+        "Use the model to rank the buffer sizes against one another, since the error then affects the sizes equally",
+        "Use the model, but scale its results down by 18% so that they match the reality of the existing line",
+        "First find what the model leaves out, such as short stops, add it with data, and compare with 1,020 again",
+        "Trust the model over the measured figure, since the model itself contains no measurement errors, unlike the figure"
       ],
-      "answer": "Validate the method first on an existing comparable line, using real data, then model the new line the same way",
-      "close": "Run the new line’s model a hundred times with average cycle times and breakdown rates, and report the mean output",
-      "why": "A model is only trusted for tomorrow when it has shown that it reproduces today. Validating the method on a comparable existing line, with real distributions, gives that proof. A hundred runs with averages repeat the same flaw a hundred times, an animation proves nothing about output, and a vendor guarantee is an input to check, not a result."
+      "answer": "First find what the model leaves out, such as short stops, add it with data, and compare with 1,020 again",
+      "close": "Use the model to rank the buffer sizes against one another, since the error then affects the sizes equally",
+      "why": "A model has to reproduce today’s output before its answers about tomorrow can be trusted. A gap of 18% means it leaves out losses, and the missing short stops and starving are exactly what decides how large a buffer must be, so scaling the result or comparing sizes does not repair it. The measured figure is the reality that the model is checked against."
     },
     {
       "id": "b39",
@@ -799,15 +825,15 @@ export default {
         "quote": "A model is a toy when no decision depends on it, when a spreadsheet already gives the answer, when the data to feed it do not exist, or when it is a fine 3D animation nobody updates."
       },
       "kind": "mc",
-      "q": "Which model is most likely a toy rather than a decision tool?",
+      "q": "A plant manager asks which of four proposed models you would fund first. Which one is most likely a toy rather than a decision tool?",
       "options": [
-        "A detailed model of one stand-alone machine with constant cycle time and no breakdowns, where a spreadsheet gives the answer",
-        "A flow model of the new packing line with its breakdown data, used to choose the buffer size before the conveyors are ordered",
+        "A model of the bottleneck cell, validated against last month’s output, used to decide on a second robot",
+        "A flow model of the planned packing line, built with measured breakdown data, to choose between two layouts",
         "A virtual commissioning model of the new machine, used to test its PLC code before the machine is delivered",
-        "A model of the bottleneck cell, validated against last month’s output, used to size a second robot"
+        "A live twin of the whole plant with real-time data for every machine, started without any named decision"
       ],
-      "answer": "A detailed model of one stand-alone machine with constant cycle time and no breakdowns, where a spreadsheet gives the answer",
-      "why": "A model is a toy when no decision depends on it or a spreadsheet already gives the answer. A single machine without variation is exactly that case. The other three each serve a decision that is made before money is spent: a buffer size, code that has to work on day one, and a robot count."
+      "answer": "A live twin of the whole plant with real-time data for every machine, started without any named decision",
+      "why": "A model is a toy when no decision depends on it. A live twin of everything takes months and constant upkeep, and without a named decision nobody can say what it is for. The other three each support a decision before money is spent: a layout, code that has to work on the first day, and a robot count."
     },
     {
       "id": "b40",
@@ -820,10 +846,10 @@ export default {
       "kind": "mc",
       "q": "A filler sits between a mixer and a capper with a small buffer. In a model it gets the average cycle time of 14.4 seconds, but in reality most cycles take 12 seconds and one in twenty takes 60 because of a jam. What does using only the average do to the results?",
       "options": [
-        "It makes the output lower than reality, since the slow cycles are counted twice in the model",
+        "It hides the blocking and starving that slow cycles cause, so the output looks higher than real",
         "It makes no difference to the output, because the average cycle time of the filler is the same",
         "It makes the model run more slowly, because averages take more computing time than single values",
-        "It hides the blocking and starving that slow cycles cause, so the output looks higher than real"
+        "It makes the output lower than reality, since the slow cycles are counted twice in the model"
       ],
       "answer": "It hides the blocking and starving that slow cycles cause, so the output looks higher than real",
       "why": "With only the average, the filler never has the long jam that empties the buffer and stops its neighbours, so blocking and starving disappear and the output looks too good. The model needs the real distribution of cycle times and breakdowns to behave like the line."
