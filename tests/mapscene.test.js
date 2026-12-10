@@ -17,13 +17,16 @@ const count = (s, re) => (s.match(re) || []).length;
 test('mapScene: the shared map, one place per module, both languages in the same drawing', async () => {
   const svg = await mapScene({ subject: 'pm', highlight: ['pm.plan'] });
   assert.match(svg, /^<svg class="subject-map"/);
-  assert.equal(count(svg, /class="map-place/g), 18);
+  assert.equal(count(svg, /class="map-place/g), 20);
   for (const m of MODULES.filter((x) => x.subject === 'pm')) assert.match(svg, new RegExp(`data-module="${m.id.replace('.', '\\.')}"`));
   // each label exists in both languages, hidden by the page language
   assert.match(svg, /class="l-nl"[^]*Plannen/);
   assert.match(svg, /class="l-en"[^]*>Plan</);
   assert.match(svg, /Een project van begin tot eind/);
   assert.match(svg, /A project from start to finish/);
+  // D2: the phase bands' labels switch with the page language too (the toolbox band differs: Alle fasen / All phases)
+  assert.match(svg, /class="l-nl"><text class="map-phase-label"[^>]*>Alle fasen</);
+  assert.match(svg, /class="l-en"><text class="map-phase-label"[^>]*>All phases</);
   // one drawing: the shapes are those of the app's mapSvg
   const app = mapSvg(pmMap, { lang: 'nl' });
   for (const piece of app.match(/<path class="map-zone-area"[^>]*>/g)) assert.ok(svg.includes(piece), piece.slice(0, 40));

@@ -271,6 +271,26 @@ export const MODULES = [
     ],
     lessons: ['pm.intake.ask', 'pm.intake.firsttalk', 'pm.intake.problemstatement', 'pm.intake.issuetree', 'pm.intake.stakeholders', 'pm.intake.start', 'pm.intake.contracting', 'pm.intake.coalition', 'pm.intake.done', 'pm.intake.charter', 'pm.intake.sipoc', 'pm.intake.phasing', 'pm.intake.value', 'pm.intake.proposal', 'pm.intake.no', 'pm.intake.sensitivity'],
     questions: { 'pm.intake.ask': 4, 'pm.intake.firsttalk': 4, 'pm.intake.problemstatement': 4, 'pm.intake.issuetree': 4, 'pm.intake.stakeholders': 4, 'pm.intake.start': 4, 'pm.intake.contracting': 4, 'pm.intake.coalition': 4, 'pm.intake.done': 4, 'pm.intake.charter': 4, 'pm.intake.sipoc': 4, 'pm.intake.phasing': 4, 'pm.intake.value': 4, 'pm.intake.proposal': 4, 'pm.intake.no': 4, 'pm.intake.sensitivity': 4 } },
+  // D3a: Measure, the M of DMAIC. No intro film yet (D4 adds `intro: 'pm.measure.intro'` with the film).
+  { id: 'pm.measure', subject: 'pm', track: 'project', level: 2, title: { en: 'Measure', nl: 'Meten' }, blurb: { en: 'The current state in a picture and in numbers: seeing the process, a baseline that holds, counting flow and waste, and data you can build on.', nl: 'De huidige situatie in beeld en in getallen: het proces zien, een nulmeting die standhoudt, flow en verspilling tellen, en data waarop je kunt bouwen.' },
+    topics: [
+      { id: 'current', title: { en: 'Seeing the current process', nl: 'Het huidige proces zien' }, levels: ['pm.measure.walk', 'pm.measure.map', 'pm.measure.vsm', 'pm.measure.exposes'] },
+      { id: 'baseline', title: { en: 'Baseline and data plan', nl: 'Nulmeting en dataplan' }, levels: ['pm.measure.baseline', 'pm.measure.plan', 'pm.measure.delivery', 'pm.measure.people'] },
+      { id: 'flow', title: { en: 'Flow and waste in numbers', nl: 'Flow en verspilling in getallen' }, levels: ['pm.measure.flowbasics', 'pm.measure.little', 'pm.measure.metrics', 'pm.measure.money'] },
+      { id: 'trust', title: { en: 'Data you can trust', nl: 'Data waarop je kunt bouwen' }, levels: ['pm.measure.trust', 'pm.measure.agree', 'pm.measure.capability', 'pm.measure.challenge'] },
+    ],
+    lessons: ['pm.measure.walk', 'pm.measure.map', 'pm.measure.vsm', 'pm.measure.exposes', 'pm.measure.baseline', 'pm.measure.plan', 'pm.measure.delivery', 'pm.measure.people', 'pm.measure.flowbasics', 'pm.measure.little', 'pm.measure.metrics', 'pm.measure.money', 'pm.measure.trust', 'pm.measure.agree', 'pm.measure.capability', 'pm.measure.challenge'],
+    questions: { 'pm.measure.walk': 4, 'pm.measure.map': 4, 'pm.measure.vsm': 4, 'pm.measure.exposes': 4, 'pm.measure.baseline': 4, 'pm.measure.plan': 4, 'pm.measure.delivery': 4, 'pm.measure.people': 4, 'pm.measure.flowbasics': 4, 'pm.measure.little': 4, 'pm.measure.metrics': 4, 'pm.measure.money': 4, 'pm.measure.trust': 4, 'pm.measure.agree': 4, 'pm.measure.capability': 4, 'pm.measure.challenge': 4 } },
+  // D3b: Analyse, the A of DMAIC. No intro film yet (D4 adds `intro: 'pm.analyse.intro'` with the film).
+  { id: 'pm.analyse', subject: 'pm', track: 'project', level: 2, title: { en: 'Analyse', nl: 'Analyseren' }, blurb: { en: 'From where the loss is to why: finding and choosing causes, pareto and stratifying, testing causes with data, and waste and the constraint.', nl: 'Van waar het verlies zit naar waarom: oorzaken zoeken en kiezen, pareto en uitsplitsen, oorzaken toetsen met data, en verspilling en de bottleneck.' },
+    topics: [
+      { id: 'cause', title: { en: 'From symptom to cause', nl: 'Van symptoom naar oorzaak' }, levels: ['pm.analyse.funnel', 'pm.analyse.choose', 'pm.analyse.delivery', 'pm.analyse.outside'] },
+      { id: 'pareto', title: { en: 'Pareto and stratification', nl: 'Pareto en uitsplitsen' }, levels: ['pm.analyse.pareto', 'pm.analyse.split', 'pm.analyse.weighted', 'pm.analyse.rescope'] },
+      { id: 'verify', title: { en: 'Testing causes with data', nl: 'Oorzaken toetsen met data' }, levels: ['pm.analyse.hypothesis', 'pm.analyse.evidence', 'pm.analyse.traps', 'pm.analyse.tollgate'] },
+      { id: 'flow', title: { en: 'Waste, flow and the constraint', nl: 'Verspilling, flow en de bottleneck' }, levels: ['pm.analyse.valueadd', 'pm.analyse.waiting', 'pm.analyse.constraint', 'pm.analyse.future'] },
+    ],
+    lessons: ['pm.analyse.funnel', 'pm.analyse.choose', 'pm.analyse.delivery', 'pm.analyse.outside', 'pm.analyse.pareto', 'pm.analyse.split', 'pm.analyse.weighted', 'pm.analyse.rescope', 'pm.analyse.hypothesis', 'pm.analyse.evidence', 'pm.analyse.traps', 'pm.analyse.tollgate', 'pm.analyse.valueadd', 'pm.analyse.waiting', 'pm.analyse.constraint', 'pm.analyse.future'],
+    questions: { 'pm.analyse.funnel': 4, 'pm.analyse.choose': 4, 'pm.analyse.delivery': 4, 'pm.analyse.outside': 4, 'pm.analyse.pareto': 4, 'pm.analyse.split': 4, 'pm.analyse.weighted': 4, 'pm.analyse.rescope': 4, 'pm.analyse.hypothesis': 4, 'pm.analyse.evidence': 4, 'pm.analyse.traps': 4, 'pm.analyse.tollgate': 4, 'pm.analyse.valueadd': 4, 'pm.analyse.waiting': 4, 'pm.analyse.constraint': 4, 'pm.analyse.future': 4 } },
   { id: 'pm.plan', subject: 'pm', track: 'project', level: 1, intro: 'pm.plan.intro', title: { en: 'Plan', nl: 'Plannen' }, blurb: { en: 'Turn a goal into a plan people believe: scope, steps, estimates, risks and a rhythm.', nl: 'Van een doel naar een plan waar mensen in geloven: scope, stappen, schattingen, risico’s en ritme.' },
     topics: [
       { id: 'breakdown', title: { en: 'Breakdown and scope', nl: 'Opdeling en scope' }, levels: ['pm.plan.wbs', 'pm.plan.scope', 'pm.plan.products', 'pm.plan.control'] },
@@ -445,8 +465,8 @@ export function placeOf(lessonId, modules = MODULES) {
 export const FIELDS = [
   { id: 'pm.field.lifecycle', subject: 'pm',
     title: { en: 'A project from start to finish', nl: 'Een project van begin tot eind' },
-    blurb: { en: 'Approach, intake, plan, formats, run, land and close: the road every project walks.', nl: 'Aanpak, intake, plannen, werkvormen, uitvoeren, landen en afsluiten: de weg die elk project loopt.' },
-    modules: ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close'], film: 'pm.field.lifecycle' },
+    blurb: { en: 'Approach, intake, measure, analyse, plan, run, land and close: the road every project walks, with formats and meetings as the toolbox for all phases.', nl: 'Aanpak, intake, meten, analyseren, plannen, uitvoeren, landen en afsluiten: de weg die elk project loopt, met werkvormen en overleggen als gereedschapskist voor alle fasen.' },
+    modules: ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close', 'pm.formats'], film: 'pm.field.lifecycle' },
   { id: 'pm.field.people', subject: 'pm',
     title: { en: 'People and influence', nl: 'Mensen en invloed' },
     blurb: { en: 'When it is stuck, how you lead, negotiate, work outside your field and steer on performance.', nl: 'Als het vastloopt, hoe je leidt, onderhandelt, buiten je vak werkt en op prestaties stuurt.' },

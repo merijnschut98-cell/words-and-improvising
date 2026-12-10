@@ -70,7 +70,7 @@ const STAGE = (() => {
   }
 
   // ---- the cast of hall B: who stands there when. [scene, first beat]: present from that beat to the scene's end
-  const FROM = { sponsor: [[1, 1], [2, 0], [4, 1], [5, 2], [7, 1]], installer: [[3, 2]], buyer: [[5, 1]], crew: [[4, 1], [6, 1], [7, 2]], lead: [[4, 1], [6, 2], [7, 0]] };
+  const FROM = { sponsor: [[1, 1], [2, 0], [4, 2], [6, 2], [8, 1], [9, 1]], installer: [[5, 2]], buyer: [[6, 1]], crew: [[3, 2], [7, 1], [8, 2], [9, 1]], lead: [[3, 0], [4, 1], [7, 2], [8, 0], [9, 1]] };
   function cast(si, b, p) {
     for (const who of Object.keys(FROM)) {
       let a = 0;
@@ -81,11 +81,11 @@ const STAGE = (() => {
   // the things that change: the cable is connected once the plan is done; line 3 stands in its outline and the
   // switchboard hangs on the wall from Land on (the move happens in the shutdown, while the project runs)
   function things(si) {
-    const moved = si >= 6 ? 1 : 0;
+    const moved = si >= 7 ? 1 : 0;
     show(E.line3S, moved);
     show(E.swS, moved);
     show(E.swG, 1 - moved);
-    const wired = si >= 5 ? 1 : 0;
+    const wired = si >= 6 ? 1 : 0;
     show(E.cabOn, wired);
     show(E.cabOff, 1 - wired);
   }
@@ -94,19 +94,27 @@ const STAGE = (() => {
   // (wrapped into at most two lines of ROW units). s2 on: a strip of numbered squares under the heading, the
   // scene's own station filled.
   const N = TITLES.length;
-  const rowY = (i) => 52 + i * 47;
+  const TOOLBOX = N - 1; // the last module of the field is the toolbox for all phases, drawn off the road
+  // rows of variable height: one line of title 34 units, two lines 46 (the road holds nine rows in the panel)
+  const rowH = TITLES.map((t) => (wrapUnits(t, ROW, CW).length > 1 ? 46 : 34));
+  const rowTop = rowH.map((h, i) => 46 + rowH.slice(0, i).reduce((x, y) => x + y, 0) + (i === TOOLBOX ? 6 : 0));
   function roadRows(a4) {
     const rows = TITLES.map((t, i) => {
-      const y = rowY(i);
+      const y = rowTop[i];
       const lines = wrapUnits(t, ROW, CW);
-      const label = lines.map((ln, j) => txt(380, y + (lines.length > 1 ? 16 + j * 26 : 28), ln, 22, 'start', 'pm-big')).join('');
-      return op(a4[i], `<circle class="pm-dot" cx="352" cy="${y + 20}" r="16"/>` + txt(352, y + 28, String(i + 1), 22, 'middle', 'pm-on') + label);
+      const two = lines.length > 1;
+      const cy = y + (two ? 22 : 17);
+      const label = lines.map((ln, j) => txt(380, y + (two ? 14 + j * 24 : 25), ln, 22, 'start', 'pm-big')).join('');
+      const mark = i === TOOLBOX
+        ? rect(338, cy - 14, 28, 28, 'pm-out', 4) + txt(352, cy + 8, '+', 22, 'middle', 'pm-big')
+        : `<circle class="pm-dot" cx="352" cy="${cy}" r="14"/>` + txt(352, cy + 8, String(i + 1), 22, 'middle', 'pm-on');
+      return op(a4[i], mark + label);
     });
-    const line = `<path class="pm-road" d="M352 ${rowY(0) + 38}V${rowY(N - 1) + 2}"/>`;
+    const line = `<path class="pm-road" d="M352 ${rowTop[0] + 31}V${rowTop[TOOLBOX - 1] + 3}"/>`;
     return { rows, line: op(a4[0], line) };
   }
   function strip(cur) {
-    return TITLES.map((t, i) => rect(334 + i * 24, 72, 22, 22, i === cur ? 'pm-crit' : 'pm-tile', 4) + txt(334 + i * 24 + 11, 90, String(i + 1), 22, 'middle', i === cur ? 'pm-on' : 'pm-mute'));
+    return TITLES.map((t, i) => rect(334 + i * 24, 72, 22, 22, i === cur ? 'pm-crit' : i === TOOLBOX ? 'pm-out' : 'pm-tile', 4) + txt(334 + i * 24 + 11, 90, i === TOOLBOX ? '+' : String(i + 1), 22, 'middle', i === cur ? 'pm-on' : 'pm-mute'));
   }
   // the dashed card at the foot of each station: what goes wrong without it
   function without(text, a) {
@@ -155,6 +163,38 @@ const STAGE = (() => {
       tpreB: op(b >= 2 ? (b === 2 ? span(p, 0, 0.4) : 1) : 0, toolRow(210, sheet, tr('Voorleesstuk', 'Pre-read', 210))),
       tpaperB: op(b >= 2 ? (b === 2 ? span(p, 0.15, 0.55) : 1) : 0, toolRow(266, brown, tr('Brown paper', 'Brown paper', 210))),
       withoutB: without(tr('geen uitkomst', 'no output', 240), b >= 3 ? span(p, 0, 0.4) : 0),
+    };
+  }
+
+  // ---- s4: measure. A connection request at a grid operator: 9 days of lead time, 3.6 of them waiting for design; the
+  // tools are a swimlane map (lanes and hand-offs) and a baseline (a line, measured the way it is measured again).
+  function measure(b, p) {
+    const bar = rect(346, 138, 156, 24, 'pm-bar', 4) + rect(502, 138, 104, 24, 'pm-crit', 4);
+    const lead = rect(334, 98, 284, 112, 'pm-card', 8) + txt(346, 128, tr('Doorlooptijd: 9 dagen', 'Lead time: 9 days', 262), 22, 'start', 'pm-big') + bar
+      + txt(346, 192, tr('3,6 dagen wachten', '3.6 days waiting', 262), 22, 'start', 'pm-txt');
+    const lanes = (y) => `<path class="pm-link" d="M346 ${y + 8}H386M346 ${y + 18}H386M346 ${y + 28}H386"/>` + rect(350, y + 2, 10, 8, 'pm-crit', 2) + rect(372, y + 12, 10, 8, 'pm-crit', 2) + rect(358, y + 22, 10, 8, 'pm-crit', 2);
+    const line = (y) => `<path class="pm-link" d="M346 ${y + 6}V${y + 38}H388"/><path class="pm-arrow" d="M346 ${y + 24}H388"/>`;
+    return {
+      leadB: op(b >= 1 ? (b === 1 ? span(p, 0, 0.45) : 1) : 0, lead),
+      tswimB: op(b >= 2 ? (b === 2 ? span(p, 0, 0.4) : 1) : 0, toolRow(220, lanes(224), tr('Swimlane-kaart', 'Swimlane map', 210))),
+      tbaseB: op(b >= 2 ? (b === 2 ? span(p, 0.15, 0.55) : 1) : 0, toolRow(276, line(274), tr('Nulmeting', 'Baseline', 210))),
+      withoutB: without(tr('geen startlijn', 'no starting line', 240), b >= 3 ? span(p, 0, 0.4) : 0),
+    };
+  }
+
+  // ---- s5: analyse. The 3.6 days of waiting split into two causes (2.5 days of Monday rule, 1.1 days of queue); the tools
+  // are a fishbone diagram and a Pareto chart.
+  function analyse(b, p) {
+    const bar = rect(346, 136, 180, 24, 'pm-crit', 4) + rect(526, 136, 80, 24, 'pm-range', 4);
+    const split = rect(334, 98, 284, 128, 'pm-card', 8) + txt(346, 126, tr('Wachten: 3,6 dagen', 'Waiting: 3.6 days', 262), 22, 'start', 'pm-big') + bar
+      + txt(346, 188, tr('2,5 dagen op maandag', '2.5 days Monday rule', 262), 22, 'start', 'pm-txt') + txt(346, 214, tr('1,1 dagen wachtrij', '1.1 days queue', 262), 22, 'start', 'pm-mute');
+    const fish = (y) => `<path class="pm-link" d="M346 ${y + 24}H388M372 ${y + 24}L362 ${y + 12}M372 ${y + 24}L362 ${y + 36}M384 ${y + 24}L378 ${y + 14}M384 ${y + 24}L378 ${y + 34}"/>`;
+    const par = (y) => rect(346, y + 6, 8, 28, 'pm-crit', 1) + rect(358, y + 16, 8, 18, 'pm-bar', 1) + rect(370, y + 24, 8, 10, 'pm-bar', 1) + rect(382, y + 29, 8, 5, 'pm-bar', 1);
+    return {
+      splitB: op(b >= 1 ? (b === 1 ? span(p, 0, 0.45) : 1) : 0, split),
+      tfishB: op(b >= 2 ? (b === 2 ? span(p, 0, 0.4) : 1) : 0, toolRow(234, fish(234), tr('Visgraatdiagram', 'Fishbone diagram', 210))),
+      tparetoB: op(b >= 2 ? (b === 2 ? span(p, 0.15, 0.55) : 1) : 0, toolRow(286, par(286), tr('Paretodiagram', 'Pareto chart', 210))),
+      withoutB: without(tr('verkeerd gerepareerd', 'the wrong fix', 240), b >= 3 ? span(p, 0, 0.4) : 0),
     };
   }
 
@@ -257,9 +297,10 @@ const STAGE = (() => {
   // to the map's edges, so the zoom never shows the empty stage beside the map.
   const WHOLE = { s: 0.77, x: 73.6, y: 0 };
   const ROADV = { s: 1, x: 0, y: 200 - 171.5 };
-  const zoom = (cx) => ({ s: 1.5, x: clamp(320 - cx * 1.5, 640 - 640 * 1.5, 0), y: 200 - MAPZ[0][1] * 1.5 });
-  const mid = (i, j) => (MAPZ[i][0] + MAPZ[j][0]) / 2;
-  const VIEWS = [ROADV, zoom(mid(0, 1)), zoom(mid(2, 3)), zoom(mid(4, 5)), zoom(MAPZ[6][0]), WHOLE];
+  const zoom = (cx) => ({ s: 1.5, x: clamp(320 - cx * 1.5, 640 - 640 * 1.5, 0), y: 0 });
+  const mid = (i, j) => [(MAPZ[i][0] + MAPZ[j][0]) / 2, (MAPZ[i][1] + MAPZ[j][1]) / 2];
+  const at = (i, j = i) => { const [cx, cy] = mid(i, j); return { ...zoom(cx), y: clamp(200 - cy * 1.5, 400 - 520 * 1.5, 0) }; };
+  const VIEWS = [ROADV, at(0, 1), at(2, 3), at(4, 5), at(6, 7), at(8), WHOLE];
   function closing(b, p) {
     const from = b === 0 ? WHOLE : VIEWS[b - 1];
     const to = VIEWS[b];
@@ -268,7 +309,7 @@ const STAGE = (() => {
     move(E.mapG, `translate(${f1(v.x)} ${f1(v.y)}) scale(${v.s.toFixed(4)})`);
   }
 
-  const PANEL = ['methodB', 'tboardB', 'erpB', 'fmtB', 'tpreB', 'tpaperB', 'askB', 'goalB', 'plan4B', 'moreB', 'statusB', 'changeB', 'instrB', 'handB', 'proofB', 'signB', 'retroB', 'withoutB', 'roadB'];
+  const PANEL = ['methodB', 'tboardB', 'erpB', 'fmtB', 'tpreB', 'tpaperB', 'leadB', 'tswimB', 'tbaseB', 'splitB', 'tfishB', 'tparetoB', 'askB', 'goalB', 'plan4B', 'moreB', 'statusB', 'changeB', 'instrB', 'handB', 'proofB', 'signB', 'retroB', 'withoutB', 'roadB'];
   function render(si, u) {
     camera(si, u);
     const { b, p } = beatOf(si, u);
@@ -278,13 +319,13 @@ const STAGE = (() => {
     const rd = TITLES.map(() => '');
     let title = '';
     let lab = tr('voorbeeld', 'example');
-    const isMap = si === 8;
+    const isMap = si === 10;
     // the task board and the desk with the laptop in the approach, the brown paper and the desk with the pre-read in the formats
     show(E['pp-board'], si === 1 && b >= 2 ? (b === 2 ? span(p, 0, 0.35) : 1) : 0);
-    show(E['pp-paper'], si === 4 && b >= 2 ? (b === 2 ? span(p, 0, 0.35) : 1) : 0);
-    show(E['pp-desk'], (si === 1 || si === 4) && b >= 2 ? (b === 2 ? span(p, 0, 0.35) : 1) : 0);
+    show(E['pp-paper'], si === 9 && b >= 2 ? (b === 2 ? span(p, 0, 0.35) : 1) : 0);
+    show(E['pp-desk'], (si === 1 || si === 9) && b >= 2 ? (b === 2 ? span(p, 0, 0.35) : 1) : 0);
     show(E['pp-laptop'], si === 1 ? 1 : 0);
-    show(E['pp-sheet'], si === 4 ? 1 : 0);
+    show(E['pp-sheet'], si === 9 ? 1 : 0);
     show(E.world, isMap ? 0 : 1);
     show(E.mapG, isMap ? 1 : 0);
     show(E.hud, isMap ? 0 : 1);
@@ -299,17 +340,17 @@ const STAGE = (() => {
         r.rows.forEach((x, i) => { rd[i] = x; });
         o.roadB = r.line;
       }
-    } else if (si <= 7) {
+    } else if (si <= 9) {
       title = TITLES[si - 1];
       // the plan's four tiles are the module's map, not the line's move
-      if (si === 3) lab = tr('schema', 'diagram');
+      if (si === 5) lab = tr('schema', 'diagram');
       strip(si - 1).forEach((x, i) => { rd[i] = x; });
-      Object.assign(o, [approach, intake, plan, formats, run, land, close][si - 1](b, p));
+      Object.assign(o, [approach, intake, measure, analyse, plan, run, land, close, formats][si - 1](b, p));
     } else closing(b, p);
     // a station's title wraps over the panel's width (two lines at most, the longest module titles); its label stands at the
     // right of the strip's row (the kit does not measure the heading: the build asserts the titles wrap to two lines)
-    const head = isMap ? '' : si >= 1 && si <= 7
-      ? wrapUnits(title, HEAD, CW).map((ln, j) => txt(334, 34 + j * 26, ln, 22, 'start', 'pm-big')).join('') + txt(618, 92, lab, 22, 'end', 'pm-mute')
+    const head = isMap ? '' : si >= 1 && si <= 9
+      ? wrapUnits(title, HEAD, CW).map((ln, j) => txt(334, 34 + j * 26, ln, 22, 'start', 'pm-big')).join('') + txt(618, 62, lab, 22, 'end', 'pm-mute')
       : txt(334, 38, title, 22, 'start', 'pm-big') + txt(618, 38, lab, 22, 'end', 'pm-mute');
     set(E.pHead, head);
     rd.forEach((x, i) => set(E[`rd${i}`], x));
