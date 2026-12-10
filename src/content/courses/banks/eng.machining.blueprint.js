@@ -26,18 +26,18 @@ export default {
         ["Wanting to solve every vibration problem with more speed.","Always looking for the cause in the tool.","Calling a bad size a measuring error without looking at the process."],
       ),
       4: L(
-        ["De volgorde en de voordelen van een draaicel met tegenspil beredeneren."],
-        ["Reason about the sequence and the benefits of a turning cell with a sub-spindle."],
-        ["Denken dat het deel eerst wordt afgestoken en daarna vastgepakt.","Denken dat een tegenspil alleen tijd bespaart bij korte series.","Handmatig omspannen als even snel zien."],
-        ["Thinking the part is parted off before it is gripped.","Thinking a sub-spindle only saves time on short runs.","Seeing manual re-clamping as just as fast."],
+        ["De volgorde en de voordelen van een draaicel met tegenspil beredeneren, en zien welke onderdelen er winst mee halen."],
+        ["Reason about the sequence and the benefits of a turning cell with a sub-spindle, and see which parts gain from it."],
+        ["Denken dat het deel eerst wordt afgestoken en daarna vastgepakt.","Een draaifreescentrum als beter zien voor elk onderdeel, ook voor een onderdeel dat alleen gedraaid wordt.","Handmatig omspannen als even snel zien."],
+        ["Thinking the part is parted off before it is gripped.","Seeing a turn-mill centre as better for every part, even one that is only turned.","Seeing manual re-clamping as just as fast."],
       ),
     },
     milling: {
       1: L(
-        ["Het verschil tussen freesstrategieen en hun gevolgen voor gereedschap en oppervlak benoemen."],
-        ["Name the difference between milling strategies and what each does to tool and surface."],
-        ["Denken dat tegenlopend en meelopend frezen niets verschillen.","Meer tanden als altijd beter zien.","Denken dat een grotere frees altijd sneller is."],
-        ["Thinking up-cut and down-cut milling make no difference.","Seeing more teeth as always better.","Thinking a bigger cutter is always faster."],
+        ["Het aantal tanden en de ronde vorm van een frees koppelen aan spaanruimte en aan wat een frees wel of niet kan maken."],
+        ["Link the number of teeth and the round shape of a cutter to chip room and to what a cutter can and cannot make."],
+        ["Meer tanden als altijd beter zien.","Denken dat een grotere of kleinere frees een scherpe binnenhoek kan maken.","Denken dat een grotere frees altijd sneller is."],
+        ["Seeing more teeth as always better.","Thinking a bigger or smaller cutter can make a sharp inside corner.","Thinking a bigger cutter is always faster."],
       ),
       2: L(
         ["Voeding per tand, voeding en toerental uit elkaar houden en hun gevolg zien."],
@@ -46,10 +46,10 @@ export default {
         ["Mixing up feed per tooth and feed rate.","Thinking a lower feed spares the tool.","Leaving the number of teeth out of the picture."],
       ),
       3: L(
-        ["Een freesstrategie kiezen die de belasting van het gereedschap gelijk houdt."],
-        ["Choose a milling strategy that keeps the tool load even."],
-        ["Denken dat een volle sleuf de snelste manier van ruimen is.","Hoeken in het baanverloop als onschuldig zien.","Alleen de snedediepte als maat voor belasting zien."],
-        ["Thinking a full slot is the fastest way to clear material.","Seeing corners in the toolpath as harmless.","Seeing depth of cut as the only measure of load."],
+        ["Een freesstrategie kiezen die de belasting van het gereedschap gelijk houdt, en zien bij welke klus ze loont."],
+        ["Choose a milling strategy that keeps the tool load even, and see on which job it pays."],
+        ["Denken dat een volle sleuf de snelste manier van ruimen is.","Hoeken in het baanverloop als onschuldig zien.","Trochoïdaal frezen zien als winst bij elke kamer, ook een ondiepe."],
+        ["Thinking a full slot is the fastest way to clear material.","Seeing corners in the toolpath as harmless.","Seeing trochoidal milling as a gain on every pocket, even a shallow one."],
       ),
       4: L(
         ["Weten wanneer vijfassig frezen echt iets oplost en wat het kost."],
@@ -60,10 +60,10 @@ export default {
     },
     drilling: {
       1: L(
-        ["Een boorprobleem herleiden tot de geometrie van de boor en de spaanafvoer."],
-        ["Trace a drilling problem back to the drill geometry and chip removal."],
-        ["Denken dat een scherpere tophoek altijd beter is.","Spaanafvoer buiten beschouwing laten bij korte gaten.","Een stompe boor met meer druk willen redden."],
-        ["Thinking a sharper point angle is always better.","Ignoring chip removal for short holes.","Trying to rescue a dull drill with more force."],
+        ["Zien voor welke gaten een boor genoeg is, en wat de kegelvormige punt van een boor met de diepte doet."],
+        ["See for which holes a drill alone is enough, and what the cone-shaped tip of a drill does to the depth."],
+        ["Denken dat een geboord gat elke passing haalt.","Denken dat een blind gat over de hele geprogrammeerde diepte volle diameter heeft.","Een stompe boor met meer druk willen redden."],
+        ["Thinking a drilled hole reaches any fit.","Thinking a blind hole has full diameter all the way to the programmed depth.","Trying to rescue a dull drill with more force."],
       ),
       2: L(
         ["Een toleranties-eis voor een gat koppelen aan het juiste proces en de juiste controle."],
@@ -74,8 +74,8 @@ export default {
       3: L(
         ["Diep boren herleiden tot spaanafvoer en koeling, niet tot snijkracht."],
         ["Reduce deep drilling to chip removal and coolant, not to cutting force."],
-        ["Denken dat de snijkracht groeit met de diepte.","Pikken zien als tijdverlies zonder voordeel.","Koeling aan de buitenkant als gelijkwaardig zien."],
-        ["Thinking the cutting force grows with depth.","Seeing pecking as lost time with no benefit.","Seeing outside coolant as equivalent."],
+        ["Denken dat de snijkracht groeit met de diepte.","Denken dat een zacht materiaal een diep gat makkelijk maakt.","Een voorboor bij een lange boor zien als een stap die je kunt besparen."],
+        ["Thinking the cutting force grows with depth.","Thinking a soft material makes a deep hole easy.","Seeing the pilot drill before a long drill as a step you can save."],
       ),
       4: L(
         ["Oorzaken van maat-, vorm- en positiefouten in gaten uit elkaar houden."],
@@ -86,10 +86,10 @@ export default {
     },
     cnc: {
       1: L(
-        ["Uitleggen wat nulpunten en correcties doen en waarom een eerste-stukcontrole nodig is."],
-        ["Explain what work and tool offsets do and why a first-off check is needed."],
-        ["Denken dat correcties in de besturing altijd blijven kloppen.","Het werkstuknulpunt en de gereedschapscorrectie als hetzelfde zien.","De eerste-stukcontrole alleen bij een nieuw programma nodig vinden."],
-        ["Thinking offsets in the control stay right by themselves.","Seeing work offset and tool offset as the same thing.","Thinking a first-off check is needed only for a new program."],
+        ["Uitleggen wat nulpunten en correcties doen, en waarom naast een eerste-stukcontrole ook controles tijdens de serie nodig zijn."],
+        ["Explain what work and tool offsets do, and why checks during the batch are needed besides a first-off check."],
+        ["Denken dat een goed eerste stuk de hele serie bewijst.","Het werkstuknulpunt en de gereedschapscorrectie als hetzelfde zien.","Denken dat correcties in de besturing altijd blijven kloppen."],
+        ["Thinking a good first part proves the whole batch.","Seeing work offset and tool offset as the same thing.","Thinking offsets in the control stay right by themselves."],
       ),
       2: L(
         ["Modale G-codes volgen en voorspellen waar het gereedschap eindigt."],
@@ -106,16 +106,16 @@ export default {
       4: L(
         ["De rol van CAM, postprocessor en simulatie beoordelen, met hun grenzen."],
         ["Judge the role of CAM, post-processor and simulation, with their limits."],
-        ["Een geposte NC-file als overal bruikbaar zien.","Een schone simulatie als bewijs dat er geen botsing komt.","Het aangepaste bestand aan de machine als master bewaren."],
-        ["Seeing a posted NC file as usable anywhere.","Taking a clean simulation as proof of no collision.","Keeping the file edited at the machine as the master."],
+        ["Een post die de leverancier testte als bewezen op je eigen machine zien.","Een schone simulatie als bewijs dat er geen botsing komt.","Het aangepaste bestand aan de machine als master bewaren."],
+        ["Seeing a post that the supplier tested as proven on your own machine.","Taking a clean simulation as proof of no collision.","Keeping the file edited at the machine as the master."],
       ),
     },
     tooling: {
       1: L(
-        ["Gereedschapsmateriaal en snijsoort kiezen bij materiaal en machine."],
-        ["Pick tool material and grade to suit the material and the machine."],
-        ["Denken dat hardmetaal altijd meer output geeft.","Een P-soort als geschikt voor rvs zien.","HSS als altijd taaier en dus beter zien."],
-        ["Thinking carbide always gives more output.","Seeing a P grade as suited to stainless steel.","Seeing HSS as always tougher and so better."],
+        ["Gereedschapsmateriaal en coating kiezen bij de snede en de machine."],
+        ["Pick tool material and coating to suit the cut and the machine."],
+        ["Denken dat hardmetaal altijd meer output geeft.","Een dikkere coating als beter zien voor elke klus.","HSS als altijd taaier en dus beter zien."],
+        ["Thinking carbide always gives more output.","Seeing a thicker coating as better for every job.","Seeing HSS as always tougher and so better."],
       ),
       2: L(
         ["Slijtagevormen herkennen en de juiste ingreep kiezen."],
@@ -126,14 +126,14 @@ export default {
       3: L(
         ["Standtijd en snelheid koppelen via Taylor en gereedschapsbeheer inrichten."],
         ["Link tool life and speed through Taylor and set up tool management."],
-        ["Standtijd en snelheid als evenredig zien.","Een standtijdteller als bewaking van breuk zien.","Denken dat de exponent n voor elke soort gelijk is."],
-        ["Seeing tool life and speed as proportional.","Seeing a tool-life counter as break monitoring.","Thinking the exponent n is equal for every grade."],
+        ["De standtijdlimiet boven het punt zetten waar gereedschap begint te falen.","Een standtijdteller als bewaking van breuk zien.","Denken dat de exponent n voor elke soort gelijk is."],
+        ["Setting the tool-life limit above the point where tools start to fail.","Seeing a tool-life counter as break monitoring.","Thinking the exponent n is equal for every grade."],
       ),
       4: L(
         ["De economische standtijd beredeneren uit wisseltijd en gereedschapsprijs."],
         ["Reason about the economic tool life from change time and tool price."],
-        ["Gereedschap tot de breuk willen gebruiken.","De wisseltijd als niet van invloed zien.","De machineuurprijs buiten de afweging laten."],
-        ["Wanting to use a tool until it breaks.","Seeing change time as having no effect.","Leaving the machine hour rate out of the trade-off."],
+        ["Alle programma’s willen herschrijven voor een klein verschil met het optimum.","De wisseltijd als niet van invloed zien.","De machineuurprijs buiten de afweging laten."],
+        ["Wanting to rewrite all programs for a small gap to the optimum.","Seeing change time as having no effect.","Leaving the machine hour rate out of the trade-off."],
       ),
     },
     workholding: {
@@ -152,8 +152,8 @@ export default {
       3: L(
         ["Resolutie, herhaalbaarheid en gauge R&R uit elkaar houden en een studie beoordelen."],
         ["Keep resolution, repeatability and gauge R&R apart and judge a study."],
-        ["Resolutie als maat voor nauwkeurigheid zien.","Een percentage onder 10 als voldoende zien zonder de categorieen.","Een afgekeurde studie meteen als een afgekeurd instrument zien."],
-        ["Seeing resolution as a measure of accuracy.","Seeing a percentage under 10 as enough without the categories.","Seeing a failed study at once as a failed instrument."],
+        ["Een studie waarin operators een stuk achter elkaar herhalen met zicht op de vorige meting als eerlijk zien.","Een percentage onder 10 als voldoende zien zonder de categorieen.","Een afgekeurde studie meteen als een afgekeurd instrument zien."],
+        ["Seeing a study where operators repeat a part in a row with the last reading in view as a fair one.","Seeing a percentage under 10 as enough without the categories.","Seeing a failed study at once as a failed instrument."],
       ),
       4: L(
         ["Cpk lezen en bepalen of centreren of spreiding het probleem is, en meten in de machine beoordelen."],
