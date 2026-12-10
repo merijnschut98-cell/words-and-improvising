@@ -73,6 +73,10 @@ export function partQuizFor(lesson, i, mod, guesses = []) {
   return partQuiz(lesson, i, { earlier, guesses });
 }
 
+// The text a film part shows when no film can play: its teach blocks, then its example (a film
+// part may hold only the example, as eng.gridbasics.load's station part does).
+export const partFilmText = (part) => [...(part.teach || []), ...(part.example ? [part.example.text] : [])].join('\n\n');
+
 // The bar of a split lesson: one short segment per micro lesson, done ones filled, the current one
 // marked. A done segment is a button back to that part (a review: no XP the second time).
 // current: the index, or null on the finish moment (the one just done shows as done).
@@ -331,7 +335,7 @@ export function renderLesson(app, params, root) {
         // A main film is the "watch" step of its own part: the video, "Lees mee" under it, the part's text when no film can play.
         show(h('section', { class: 'card film-card' },
           pi === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
-          filmStep(app, lesson, level, { text: () => prose('teach-text', (part.teach || []).join('\n\n'), terms) }),
+          filmStep(app, lesson, level, { text: () => prose('teach-text', partFilmText(part), terms) }),
           (part.teach || []).map((_, k) => picturesOf(starts[pi] + k)),
           lastPart && lesson.said ? h('p', { class: 'said' }, lesson.said) : null),
         h('button', { class: 'btn btn-primary btn-big film-next', onclick: goOn }, t('quizNext')), back());

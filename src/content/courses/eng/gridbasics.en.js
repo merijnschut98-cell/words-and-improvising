@@ -50,7 +50,7 @@ export default {
           id: 'connection',
           title: 'What 3 × 25 A means',
           teach: [
-            'A common Dutch house connection is 3 × 25 A: three phases of 25 A each, at most about 3 × 230 × 25 ≈ 17 kVA. kVA (kilovolt-ampere) is the unit for what a cable or fuse must carry; for a home it is close to kW.\n\nOlder homes may have 1 × 35 A. That maximum is set by the main fuse; the house normally uses far less. In any grid discussion, ask: are we talking about the yearly energy or the peak?',
+            'A common Dutch house connection is 3 × 25 A: three phases of 25 A each, at most about 17 kVA. kVA (kilovolt-ampere) is the unit for what a cable or fuse must carry; for a home it is close to kW.\n\nOlder homes may have 1 × 35 A. That maximum is set by the main fuse; the house normally uses far less. In any grid discussion, ask: are we talking about the yearly energy or the peak?',
           ],
           ask: ['r1'],
         },
@@ -105,8 +105,8 @@ export default {
         {
           q: 'Match each quantity to what it describes.',
           kind: 'match',
-          pairs: [['Voltage', 'The electrical push'], ['Current', 'The flow of electricity'], ['Power', 'How fast energy is used'], ['Energy', 'Power × time, in kWh']],
-          why: 'Voltage pushes, current flows, power is the rate and energy is the amount, counted in kWh.',
+          pairs: [['Voltage', 'The electrical push'], ['Current', 'The flow of electricity'], ['Power', 'How fast energy is used'], ['Kilowatt', 'A thousand watts']],
+          why: 'Voltage pushes, current flows and power is the rate at which energy is used, usually counted in kilowatts of 1,000 W each.',
         },
         {
           q: 'A family has a modest yearly total but blows a main fuse at 18:00. Which statements fit? Tick all that apply.',
@@ -191,7 +191,7 @@ export default {
     {
       id: 'eng.gridbasics.load',
       gist: 'Grid components are rated in kVA; simultaneity is the share of everyone\'s maximum that occurs together, and heat pumps and cars push it up.',
-      film: 'eng.gridbasics.load',
+      film: 'eng.gridbasics.load#5',
       title: 'Capacity, peak load and simultaneity',
       pre: [
         {
@@ -239,7 +239,7 @@ export default {
           id: 'argue',
           title: 'What experts argue about',
           teach: [
-            'What experts argue about: which simultaneity to assume for heat pumps and chargers. Too low and the grid overloads in the first cold week; too high and streets are dug up years too early. Smart charging, which spreads car charging over the night, can cut the peak a lot, but only if people allow it.\n\nA sharp question: which simultaneity is this plan based on, and where does that number come from?',
+            'The open question is which simultaneity to assume for heat pumps and chargers. Too low and the grid overloads in the first cold week; too high and streets are dug up years too early. Smart charging, which spreads car charging over the night, can cut the peak a lot, but only if people allow it.\n\nA sharp question: which simultaneity is this plan based on, and where does that number come from?',
           ],
           ask: ['r5'],
         },
@@ -432,7 +432,7 @@ export default {
           teach: [
             'With feed-in it reverses. Current from solar panels flows to the distribution substation, and the voltage at the far end climbs above the substation’s: voltage rise, with the same formula. Distribution substations are often set a little above 230 V to cope with the evening peak, so on a sunny afternoon 253 V is reached quickly.\n\nThen inverters switch off. In rural areas voltage is therefore often the first limit, before the current the cable can carry.',
           ],
-          ask: ['r2', 'r5'],
+          ask: ['r2'],
         },
         {
           id: 'levers',
@@ -440,7 +440,7 @@ export default {
           teach: [
             'There are four levers. A thicker or extra cable lowers the resistance. The transformer in the distribution substation can go one step down with its off-load tap changer, but then the winter evening gets tighter; a regulating distribution transformer does this automatically (see Transformers and cables). Inverters can absorb reactive power, current that swings back and forth and pushes the voltage down a little. And customers can limit their feed-in or store it.\n\nWhich lever is cheapest differs per street.',
           ],
-          ask: ['r3', 'c0'],
+          ask: ['r3', 'r5'],
         },
         {
           id: 'field',
@@ -450,11 +450,11 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'An LV cable of 600 metres (aluminium 150 mm², roughly 0.2 Ω per km per conductor) feeds a row of 30 homes with solar panels at its far end. On a sunny afternoon 120 A per phase flows back to the distribution substation, which is set at 236 V.',
-            ask: 'Roughly how high does the voltage get at the far end, and what do you ask the grid operator?',
-            reveal: 'The rise over the full 600 metres is about 14 V, so the far end reaches about 250 V. That is an upper bound, because homes further along feed in over part of the way, but it is close to 253 V; a slightly sunnier day or a few more installations and the inverters trip.\n\nFirst ask whether there are measurements. Then which lever is cheapest: the transformer one step down (does the winter evening allow it?), an extra cable when the street is opened anyway, or agreements on feed-in. And how many more homes want panels.',
+            text: 'An LV cable of 600 metres feeds a row of 30 homes with solar panels at its far end. On a sunny afternoon 120 A per phase flows back to the distribution substation, which is set at 236 V. Over the full length that current raises the voltage by up to about 14 V.',
+            ask: 'Is the far end still safe, and what do you ask the grid operator?',
+            reveal: 'The far end reaches about 250 V. That is an upper bound, because homes further along feed in over part of the way, but it is close to 253 V; a slightly sunnier day or a few more installations and the inverters trip.\n\nFirst ask whether there are measurements. Then which lever is cheapest: the transformer one step down (does the winter evening allow it?), an extra cable when the street is opened anyway, or agreements on feed-in. And how many more homes want panels.',
           },
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
       ],
       said: 'What engineers say: “That feeder isn’t full on current, it’s full on voltage.”',
@@ -510,26 +510,26 @@ export default {
             'Ask whether the complaints sit at the ends of long cables',
             'Get voltage measurements per cable',
             'Pick the cheapest lever that works',
-            'Check what the winter evening looks like afterwards',
+            'Check that the winter evening still stays within the band',
           ],
           why: 'First find out whether it is a voltage problem, then measure it, choose the cheapest lever and check that the fix does not cause a new problem on a winter evening.',
         },
         {
-          q: 'Which of these make the voltage at the end of an LV cable rise? Tick all that apply.',
+          q: 'On a sunny afternoon, solar roofs feed back along a long LV cable. Which of these push the voltage at the far end higher? Tick all that apply.',
           kind: 'all',
           options: [
-            'Many solar roofs feeding back at noon',
+            'More roofs on the cable feeding back at the same time',
             'A transformer set one tap step higher',
             'A longer cable to the last home',
-            'Many homes drawing power on a winter evening',
+            'Homes on the cable using more of their own power at noon',
             'An extra cable next to the old one',
           ],
           answers: [
-            'Many solar roofs feeding back at noon',
+            'More roofs on the cable feeding back at the same time',
             'A transformer set one tap step higher',
             'A longer cable to the last home',
           ],
-          why: 'Feed-in, a higher tap and a longer cable all raise the voltage at the far end. Homes drawing power make the voltage drop, and an extra cable lowers the resistance.',
+          why: 'More feed-in, a higher tap and a longer cable all raise the far end. Homes that use their own power send less back, and an extra cable lowers the resistance.',
         },
       ],
       practice: [
@@ -639,9 +639,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A Stedin substation has a limit of 30 MW. Last year’s quarter-hour values contain 400 quarter-hours above the limit, on average 1.5 MW over. Of those, 120 fall in one week when a neighbouring station was fed through this one after a fault.',
-            ask: 'Is the station structurally over its limit, and for how long? What do you ask next?',
-            reveal: 'The 400 quarter-hours are about 100 hours, but 120 of them come from the fault week. Without it about 70 hours remain, roughly 105 MWh a year above the limit. That is small: a few customers shifting in those hours solve it for now.\n\nThen ask: was the winter mild, so what does it look like after temperature correction? And how much promised capacity is not yet used? Then you know whether next year’s problem is 70 hours or 300.',
+            text: 'A Stedin substation has a limit of 30 MW. Last year’s quarter-hour values contain 400 quarter-hours above the limit, about 100 hours, on average 1.5 MW over. Of those, 120 quarter-hours (30 hours) fall in one week when a neighbouring station was fed through this one after a fault.',
+            ask: 'Is the station structurally over its limit, and what do you ask next?',
+            reveal: 'Without the fault week about 70 hours remain, roughly 105 MWh a year above the limit. That is small: a few customers shifting in those hours solve it for now.\n\nThen ask: was the winter mild, so what does it look like after temperature correction? And how much promised capacity is not yet used? Then you know whether next year’s problem is 70 hours or 300.',
           },
           ask: ['r3', 'r5'],
         },
@@ -670,12 +670,12 @@ export default {
         {
           q: 'A station is 2 MW over its limit on average, but for just 100 hours a year. How does the flexibility needed compare with what the station carries in a year?',
           options: [
-            'Small: those hours are a tiny share of the 8,760 hours in a year',
+            'Small: only the 2 MW above the limit in those 100 hours has to move',
             'Equal to the yearly energy, because the whole load must be shifted',
             'Large, because a station over its limit needs a full reinforcement first',
             'It depends on the peak, not on the number of hours',
           ],
-          answer: 'Small: those hours are a tiny share of the 8,760 hours in a year',
+          answer: 'Small: only the 2 MW above the limit in those 100 hours has to move',
           why: 'The energy above the limit is the hours above the limit times how far over it is. A few hundred MWh is small next to the thousands of MWh the station carries in a year.',
         },
         {

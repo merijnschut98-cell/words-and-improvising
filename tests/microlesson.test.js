@@ -9,7 +9,7 @@ import { normaliseModule } from '../src/content/courses/index.js';
 import { LESSON_ID, PART_IDS, sampleModule, sampleLesson } from './fixtures/micro-sample.js';
 
 installFakeDom();
-const { renderLesson, partBar } = await import('../src/ui/lesson.js');
+const { renderLesson, partBar, partFilmText } = await import('../src/ui/lesson.js');
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const mod = normaliseModule(sampleModule('nl'));
@@ -178,4 +178,11 @@ test('an unsplit lesson still runs as before, with the step row', async () => {
   await tick();
   assert.ok(root.querySelector('.steps'));
   assert.equal(root.querySelector('.part-bar'), null);
+});
+
+test('a film part with only an example still has text when no film can play', () => {
+  // eng.gridbasics.load: the film plays in the station part, which has an example and no teach blocks
+  assert.equal(partFilmText({ id: 'station', film: true, example: { kind: 'worked', text: 'A station gets heat pumps.' } }), 'A station gets heat pumps.');
+  assert.equal(partFilmText({ id: 'x', film: true, teach: ['One.', 'Two.'] }), 'One.\n\nTwo.');
+  assert.equal(partFilmText({ id: 'y', film: true, teach: ['One.'], example: { kind: 'worked', text: 'Ex.' } }), 'One.\n\nEx.');
 });

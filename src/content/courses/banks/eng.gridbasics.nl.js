@@ -27,7 +27,7 @@ export default {
       id: 'b3',
       topic: 'power',
       level: 1,
-      source: { lesson: 'eng.gridbasics.basics', quote: 'maximaal zo’n 3 × 230 × 25 ≈ 17 kVA' },
+      source: { lesson: 'eng.gridbasics.basics', quote: 'Een gangbare huisaansluiting in Nederland is 3 × 25 A: drie fasen van elk 25 A, maximaal zo’n 17 kVA' },
       q: 'Een bewoner met een aansluiting van 3 × 25 A op 230 V per fase wil een laadpaal van 22 kW laten plaatsen. Wat is het probleem?',
       options: ['Zijn 22 kW is meer dan de zo’n 17 kVA die de aansluiting maximaal aankan', 'De laadpaal past als de oven en de wasmachine op dat moment uitstaan', 'Een laadpaal heeft 400 V per fase nodig en de aansluiting levert maar 230 V', 'Een aansluiting van 3 × 25 A geldt voor kWh per jaar en niet voor vermogen'],
       answer: 'Zijn 22 kW is meer dan de zo’n 17 kVA die de aansluiting maximaal aankan',
