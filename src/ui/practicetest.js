@@ -114,7 +114,8 @@ export function renderTest(app, params, root) {
       h('p', {}, intro),
       h('p', { class: 'small muted' }, spec.final ? t('testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
       rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null),
-    note, start, extraBox(), back());
+    // replaceChildren is the DOM's own: a null child would print "null", so drop the absent AI box.
+    ...[note, start, extraBox(), back()].filter(Boolean));
 
   // The AI extra test (v18 T3, design 3.3): only on a topic test, with a key and a bank. The sets of the last
   // generations stay on this device for offline use. Nothing here shows or logs the key.
