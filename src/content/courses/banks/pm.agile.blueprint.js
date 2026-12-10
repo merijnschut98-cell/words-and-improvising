@@ -53,8 +53,8 @@ export default {
       4: L(
         ['Scrumfouten herkennen: proxy Product Owner, secretaris-Scrum Master, ScrumBut, te lange sprints.', 'Onderscheiden wat in de Guide staat en wat een populaire praktijk is.'],
         ['Recognise Scrum mistakes: proxy Product Owner, secretary Scrum Master, ScrumBut, too-long sprints.', 'Tell what is in the Guide from what is a popular practice.'],
-        ['Story points en burndowns zijn verplicht volgens de Guide', 'Een team met stories en punten doet geen Scrum meer', 'Sprints van zes weken passen binnen de Guide', 'Een Product Owner die alles navraagt is voorzichtig en dus goed'],
-        ['Story points and burndowns are required by the Guide', 'A team with stories and points no longer does Scrum', 'Six-week sprints fit within the Guide', 'A Product Owner who checks everything is careful and therefore good'],
+        ['Story points en burndowns zijn verplicht volgens de Guide', 'Een team met stories en punten doet geen Scrum meer', 'Sprints van zes weken passen binnen de Guide', 'Een Product Owner die alles navraagt is voorzichtig en dus goed', 'Een Sprint Review overslaan en mailen komt op hetzelfde neer'],
+        ['Story points and burndowns are required by the Guide', 'A team with stories and points no longer does Scrum', 'Six-week sprints fit within the Guide', 'A Product Owner who checks everything is careful and therefore good', 'Skipping the Sprint Review and mailing a summary comes to the same thing'],
       ),
     },
     backlog: {
@@ -71,10 +71,10 @@ export default {
         ['Cutting by layer gives smaller pieces with value', 'A dependency is solved with acceptance criteria', 'The biggest slice with everything for one product is the best first slice', 'A database design is a good first piece'],
       ),
       3: L(
-        ['Een bandbreedte uit de spreiding van velocity halen in plaats van één gemiddelde.', 'Weten wat punten wel en niet zijn, en wat planning poker oplevert.'],
-        ['Derive a range from the spread of velocity instead of one average.', 'Know what points are and are not, and what planning poker delivers.'],
-        ['Het gemiddelde van de velocity is de verwachting', 'Eén punt is één uur', 'Een team met meer punten is productiever dan een ander team', 'Planning poker draait om het gemiddelde of de meerderheid'],
-        ['The average velocity is the expectation', 'One point is one hour', 'A team with more points is more productive than another team', 'Planning poker is about the average or the majority'],
+        ['Een bandbreedte uit de spreiding van velocity halen in plaats van één gemiddelde.', 'Weten wat punten wel en niet zijn, en nieuw werk relatief schatten tegen een bekende story.'],
+        ['Derive a range from the spread of velocity instead of one average.', 'Know what points are and are not, and estimate new work relative to a known story.'],
+        ['Het gemiddelde van de velocity is de verwachting', 'Eén punt is één uur', 'Een team met meer punten is productiever dan een ander team', 'Drie keer zoveel werk als een story van 3 krijgt een 9 of een 10'],
+        ['The average velocity is the expectation', 'One point is one hour', 'A team with more points is more productive than another team', 'Three times the work of a 3-point story gets a 9 or a 10'],
       ),
       4: L(
         ['Een voorspelling met kans opbouwen uit de historie, met de stappen van Monte Carlo.', 'De wet van Goodhart herkennen bij een doel op velocity.'],
