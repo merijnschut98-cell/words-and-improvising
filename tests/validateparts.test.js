@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { checkParts, validateModule, lessonCalcProblems, calcItems, MAX_LESSON_CALC, MAX_MODULE_CALC, checkModulePictures } from '../src/content/courses/validate.js';
-import { MODULES, loadModule } from '../src/content/courses/index.js';
+import { MODULES, loadModule, normaliseModule } from '../src/content/courses/index.js';
 import { LESSON_ID, SAMPLE_META, sampleLesson, sampleModule } from './fixtures/micro-sample.js';
 
 const metaWith = (over = {}) => ({ ...SAMPLE_META, ...over });
@@ -186,4 +186,8 @@ test('a split lesson has no teach, example or pictures of its own: flatLesson wo
   has(problems((l) => { l.example = { kind: 'worked', text: 'Left behind.' }; }), /teach, example and pictures belong in the parts/);
   has(problems((l) => { l.pictures = [{ id: 'eng.sample.phases', alt: 'x', after: 0 }]; }), /teach, example and pictures belong in the parts/);
   assert.deepEqual(problems(null), []);
+  // the same lesson after loadModule (normaliseModule) carries the derived fields: still valid
+  const loaded = (lang) => normaliseModule(sampleModule(lang));
+  assert.ok(loaded('en').lessons[0].teach.length);
+  assert.deepEqual(validateModule(loaded('en'), loaded('nl'), SAMPLE_META), []);
 });

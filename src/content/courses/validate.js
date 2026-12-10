@@ -184,8 +184,10 @@ export function checkParts(l, meta, lang, errs) {
   const at = `${lang} ${l.id}`;
   const parts = l.parts;
   if (!Array.isArray(parts)) { errs.push(`${at}: parts must be an array`); return; }
-  // flatLesson derives these from the parts, so a lesson-level copy would be silently dropped
-  for (const k of ['teach', 'example', 'pictures']) if (k in l) errs.push(`${at}: has its own ${k}; in a split lesson teach, example and pictures belong in the parts`);
+  // flatLesson derives these from the parts, so a lesson-level copy as written would be silently dropped.
+  // (A lesson that came through loadModule carries exactly the derived ones, which is fine.)
+  const derived = flatLesson(l);
+  for (const k of ['teach', 'example', 'pictures']) if (k in l && JSON.stringify(l[k]) !== JSON.stringify(derived[k])) errs.push(`${at}: has its own ${k}; in a split lesson teach, example and pictures belong in the parts`);
   if (parts.length < 3 || parts.length > 8) errs.push(`${at}: needs 3–8 parts (has ${parts.length})`);
   const ids = parts.map((p) => p && p.id);
   ids.forEach((id) => { if (typeof id !== 'string' || !PART_ID.test(id)) errs.push(`${at}: part id ${JSON.stringify(id)} must match [a-z0-9]+`); });
@@ -669,7 +671,9 @@ export async function runAll() {
   }
   for (const m of MODULES) {
     const [en, nl] = [await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl')];
-    const errs = [...checkIntro(m), ...validateModule(en, nl, m)]; // validateModule includes checkTopics
+    // The files as written (loadModule derives a split lesson's flat fields, which would hide a stray copy).
+    const raw = async (lang) => (await import(`./${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default;
+    const errs = [...checkIntro(m), ...validateModule(await raw('en'), await raw('nl'), m)]; // validateModule includes checkTopics
     errs.push(...checkModulePictures(en, nl, fs.existsSync(new URL(`src/content/courses/pictures/${m.id}.js`, root)) ? await loadPictures(m.id) : null, m.id)); // v18 G1
     for (const lang of [en, nl]) {
       for (const l of lang.lessons.filter((x) => x.figure)) {
