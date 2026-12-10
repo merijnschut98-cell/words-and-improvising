@@ -1405,3 +1405,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .pic-arrow, .pic-dot { fill: var(--accent-dark); stroke: none; }
 .film-end { margin: 14px 0 0; }
 .film-end .film-btn { width: auto; font-size: 0.92rem; }
+/* A topic path with four levels, the flag and a test stop is 20 px too wide at 320 px: trim the cells and lines there. */
+@media (max-width: 349px) {
+  .path-cell { width: 58px; }
+  .path-line { flex-basis: 2px; min-width: 2px; }
+  .path-end-cell { width: 44px; }
+  .path-label { font-size: 0.66rem; }
+}

@@ -703,19 +703,19 @@ test('the test row of a module without a bank shows every open chip as coming', 
   assert.doesNotMatch(el.textContent, /nog niet gedaan/);
 });
 
-test('the topic-test stop of a module without a bank reads "komt eraan", muted, and still opens', () => {
+test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
   const topic = REAL.topics[0];
   const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
   const opened = [];
   const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => opened.push('t') });
   const stop = el.querySelector('.path-test');
   assert.match(stop.className, /coming/);
-  assert.match(stop.textContent, /komt eraan/);
+  assert.match(stop.textContent, /straks/);
   assert.doesNotMatch(stop.getAttribute('aria-label'), /nog niet gedaan/);
   stop.click();
   assert.deepEqual(opened, ['t']);
   const en = topicPath(tEn, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => {} });
-  assert.match(en.querySelector('.path-test').textContent, /coming/);
+  assert.match(en.querySelector('.path-test').textContent, /soon/);
 });
 
 test('the screen: fewer than MIN_ITEMS questions is a neutral "not enough questions yet", not a connection error, and no bank failure', async () => {
