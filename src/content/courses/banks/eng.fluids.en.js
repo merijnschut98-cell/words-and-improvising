@@ -11,15 +11,15 @@ export default {
         lesson: 'eng.fluids.flow',
         quote: 'Above that, erosion (the liquid wearing the pipe away), noise and pressure drop climb; below it, solids may settle.'
       },
-      q: 'A wastewater pump pushes 36 m³ per hour of sandy rinse water through a DN100 line (take the inside diameter as 100 mm). To save energy, the operators turn the flow down to 10 m³ per hour with a speed drive. Within weeks the line clogs with sand. What most likely happened?',
+      q: 'A plant pumps sandy rinse water through a long line to a treatment tank. To save energy, the operators turn the pump down with a speed drive to about a quarter of the old flow. Within weeks the line clogs with sand. What most likely happened?',
       options: [
-        'The flow turned laminar at 10 m³ per hour, so the water became thick and the sand could no longer be carried on',
-        'The velocity rose to about 3.5 m/s at the lower flow, and the sand scoured the wall until the line jammed',
-        'The velocity fell to about 0.35 m/s, under the usual 1 to 3 m/s, so the sand settled on the bottom of the pipe',
-        'The friction drop rose at the lower flow, so the pump could no longer carry the sand along with the water'
+        'The flow turned laminar at the lower flow, so the water became thick and could no longer carry the sand along',
+        'The velocity rose at the lower flow, and the sand scoured the wall until the line jammed completely',
+        'The velocity fell below the level that keeps sand moving, so the sand settled on the bottom of the pipe',
+        'The friction drop rose at the lower flow, so the pump could no longer push the sand along with the water'
       ],
-      answer: 'The velocity fell to about 0.35 m/s, under the usual 1 to 3 m/s, so the sand settled on the bottom of the pipe',
-      why: 'Velocity = flow / area: 10 / 3,600 = 0.00278 m³/s through 0.00785 m² is about 0.35 m/s, against 1.3 m/s before. Below roughly 1 m/s sand settles. The flow is still turbulent (Reynolds number about 35,000) and the friction drop fell with the square of the flow, so the other explanations fail. A speed drive only saves energy while the line keeps its solids moving: set a minimum speed or use a smaller line.'
+      answer: 'The velocity fell below the level that keeps sand moving, so the sand settled on the bottom of the pipe',
+      why: 'Velocity = flow / cross-section, so a quarter of the flow gives a quarter of the velocity. If it was about 1.3 m/s before, it is now around 0.3 m/s, well under the roughly 1 m/s that keeps sand in motion, so the sand settles. The water stays thin and the flow stays turbulent, and the friction drop falls with the square of the flow, so the other explanations fail. A speed drive only saves energy while the line keeps its solids moving: set a minimum speed or use a smaller line.'
     },
     {
       id: 'b2',
@@ -29,13 +29,15 @@ export default {
         lesson: 'eng.fluids.flow',
         quote: 'In practice every bend, valve and filter adds its own pressure drop; engineers count each as a length of straight pipe that loses the same.'
       },
-      kind: 'num',
-      q: 'A clean DN80 water line has 50 m of straight pipe, 4 elbows and one strainer. Assume each elbow loses as much pressure as 2.5 m of straight pipe, and the clean strainer as much as 10 m. At this flow, straight DN80 pipe loses 0.5 bar per 100 m. How large is the total friction drop of the line, in bar?',
-      number: 0.35,
-      tolerance: 0.01,
-      unit: 'bar',
-      why: 'Equivalent length = 50 + 4 × 2.5 + 10 = 70 m; at 0.5 bar per 100 m that is 0.35 bar. If the strainer clogs and starts to lose three times as much, it counts for 30 m and the line goes to 90 m, or 0.45 bar: one dirty strainer adds 0.1 bar to the whole line.',
-      hint: 'Count every fitting as a length of straight pipe and add it to the 50 m.'
+      q: 'A project engineer says the new 15 m transfer line “will hardly lose any pressure, because it is so short”. The drawing shows 9 elbows, 3 valves, a strainer and a flow meter. What is the best response?',
+      options: [
+        'Ask for the fittings to be counted too: a bend, valve or filter loses as much as a stretch of straight pipe, so they can dominate',
+        'Agree: fittings lose very little next to straight pipe and are left out in practice, so the length of the line decides the pressure drop',
+        'Agree if the flow is turbulent, because in turbulent flow the fittings stop adding to the pressure drop of the line',
+        'Ask for the pump curve instead: in a short line the pump runs at its shut-off head, so friction does not matter'
+      ],
+      answer: 'Ask for the fittings to be counted too: a bend, valve or filter loses as much as a stretch of straight pipe, so they can dominate',
+      why: 'Every bend, valve and filter adds its own loss, which engineers count as a length of straight pipe. Here 9 elbows, 3 valves, a strainer and a meter can easily be worth more pipe than the 15 m itself. Turbulent flow does not remove these losses, and a pump does not sit at shut-off just because the line is short. Ask for the total pressure drop with the fittings included before the pump is chosen.'
     },
     {
       id: 'b3',
@@ -66,17 +68,17 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.friction',
-        quote: 'In turbulent flow engineers read it from the Moody chart, published by Lewis Moody in 1944: a graph of f against the Reynolds number, with one curve for each relative roughness.'
+        quote: 'In laminar flow it is simply 64 / Reynolds number.'
       },
-      q: 'Heavy fuel oil flows through a DN80 line at 20 °C with a Reynolds number of about 1,200. A heater cuts the viscosity to a third at the same flow. What can you say about the friction factor f afterwards?',
+      q: 'A heavy fuel oil line runs without trouble in summer. In winter the plant switches off the heat tracing on the line to save energy, and the pump trips on high pressure although the flow is the same. Which explanation is right?',
       options: [
-        'The Reynolds number is now about 3,600, between laminar and turbulent, so neither 64 / Re nor the Moody chart is reliable',
-        'The Reynolds number is now about 3,600, so the flow is turbulent and f can be read straight from the Moody chart for this pipe',
-        'The Reynolds number is still about 1,200 because the flow did not change, so f stays at 64 / 1,200 = 0.053',
-        'The Reynolds number fell to about 400 as thinner oil rubs less, so f becomes 64 / 400 = 0.16 and the drop rises'
+        'Cold oil is denser, so the flow turns more turbulent and the pressure drop rises with the square of the velocity of the oil',
+        'The cold pipe shrinks enough to narrow the bore, and that on its own explains the higher pressure',
+        'The viscosity of the oil does not enter the friction loss, so the cause must lie in the motor of the pump',
+        'Cold oil is much thicker, and in laminar flow friction rises with the viscosity, so the pressure climbs'
       ],
-      answer: 'The Reynolds number is now about 3,600, between laminar and turbulent, so neither 64 / Re nor the Moody chart is reliable',
-      why: 'Reynolds number = density × velocity × diameter / viscosity, so a third of the viscosity means three times the number: about 3,600. Laminar flow ends near 2,300 and turbulent flow starts near 4,000. In between the flow flips unpredictably and f cannot be taken from 64 / Re or from the chart; engineers design away from that band or measure the drop. Before heating, f was 64 / 1,200 = 0.053.'
+      answer: 'Cold oil is much thicker, and in laminar flow friction rises with the viscosity, so the pressure climbs',
+      why: 'Heavy fuel oil is thick, so at normal speeds it flows laminar, and there the friction rises in proportion to the viscosity (f = 64 / Reynolds number). Cold oil can be many times thicker than warm oil, so the same flow needs many times the pressure. Its density changes only a few percent, steel shrinks a negligible amount, and the viscosity does enter the loss. The fix is to restore the tracing or to lower the flow.'
     },
     {
       id: 'b5',
@@ -84,16 +86,16 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.friction',
-        quote: 'Bends, tees, valves and strainers add a minor loss: K × ρ × v² / 2, with K a number per fitting from tables.'
+        quote: 'Roughness is the height of the bumps on the inside wall.'
       },
       kind: 'gap',
-      q: 'Fill in the missing number.',
-      text: 'A line with an 80 mm bore and a friction factor f of 0.02 has four elbows (K = 0.75 each) and one swing check valve (K = 2). Together these fittings lose as much pressure as ___ m of straight pipe of the same bore.',
+      q: 'Fill in the missing word.',
+      text: 'The pump of a new stainless line cannot reach the design flow. The inside of the welds turned out rough and crusty because no shielding gas was used when welding. The extra friction comes from the higher ___ of the wall.',
       accept: [
-        '20'
+        'roughness'
       ],
-      why: 'The fittings lose (4 × 0.75 + 2) × ρv² / 2 = 5 × ρv² / 2 together; straight pipe loses f × (L / D) × ρv² / 2. Equal losses give L = ΣK × D / f = 5 × 0.08 / 0.02 = 20 m. That is how engineers turn a table of K values into the equivalent length of a line, and why a few valves and elbows can make a compact line much longer.',
-      hint: 'Add the K values and set the sum equal to f × (L / D); the velocity head cancels.'
+      why: 'Roughness is the height of the bumps on the inside wall. At the same bore, a higher roughness raises the friction factor, so the same flow loses more pressure. Drawn stainless is among the smoothest pipes there is; rough welds undo that, and in a food line they also hold product, which is a hygiene problem.',
+      hint: 'It is the height of the bumps on the inside wall.'
     },
     {
       id: 'b6',
@@ -101,17 +103,25 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.friction',
-        quote: 'It depends on two things: the Reynolds number from the previous lesson, and the roughness of the wall compared with the diameter.'
+        quote: 'That is the classic slow loss: the same pump delivers a bit less every year, and nobody notices until a new user is added.'
       },
-      kind: 'order',
-      q: 'Four lines carry water at a Reynolds number of 100,000. Put them in order of the friction factor f, from the lowest to the highest. The roughness is the height of the bumps on the wall.',
-      items: [
-        'A plastic line: roughness 0.002 mm, bore 100 mm',
-        'An old cast iron main: roughness 0.25 mm, bore 250 mm',
-        'A new steel line: roughness 0.05 mm, bore 20 mm',
-        'A badly scaled steel line: roughness 1 mm, bore 100 mm'
+      kind: 'match',
+      q: 'An engineer collects three complaints about lines in a plant. Match each complaint to its most likely cause.',
+      pairs: [
+        [
+          'The same pump delivers a little less every year, with nothing changed in the line',
+          'Rust and scale have made the wall rougher and the bore narrower'
+        ],
+        [
+          'A short skid with many elbows and valves loses far more pressure than its length suggests',
+          'The fittings add their own losses, each worth a stretch of straight pipe'
+        ],
+        [
+          'After a maintenance stop the flow is lower and the drop over one filter has tripled',
+          'The filter element is clogged or fitted wrongly and now acts as a restriction'
+        ]
       ],
-      why: 'The Moody chart reads f from the relative roughness, the roughness divided by the bore: 0.002 / 100 = 0.00002, 0.25 / 250 = 0.001, 0.05 / 20 = 0.0025 and 1 / 100 = 0.01. The old rough main in a wide pipe still beats the new small steel tube, because its bumps are small against its bore. The friction factors are roughly 0.018, 0.022, 0.027 and 0.038.'
+      why: 'A slow decline over years is the classic sign of scale and rust: the wall gets rougher and the bore narrower, and nobody notices until a new user is added. A compact skid with many fittings loses much of its pressure in the fittings, which engineers count as lengths of straight pipe. A sudden change after maintenance points at the part that was touched: a filter that loses several times its datasheet value is clogged or fitted wrongly.'
     },
     {
       id: 'b7',
@@ -121,15 +131,15 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Against surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines.'
       },
-      q: 'A 900 m steel water line carries water at 2.0 m/s. The pressure wave travels at 1,200 m/s in this line (density 1,000 kg/m³). The operators want to close the valve at the end of the line in 0.8 s. Which statement is right?',
+      q: 'A long water line to a storage tank has a motor valve at the end. For years it closed in about 30 seconds without trouble. After a refit the new actuator closes the valve in 2 seconds. From then on the supports at the end of the line shake and a flange starts to leak after every stop. Which explanation is right?',
       options: [
-        'A stop from 2 m/s gives a surge of just 12 bar, so closing in 0.8 s is slow enough',
-        'The wave needs 2 × 900 / 1,200 = 1.5 s to run up and down, so closing in 0.8 s gives the full surge of about 24 bar',
-        'A surge of about 24 bar appears when the closing takes longer than 1.5 s, since the wave then has time to build up fully',
-        'The closing time makes no difference, because the surge follows from the length of the line and the flow'
+        'A faster closing valve passes more water while it is closing, so the pressure in the line goes up with the extra flow that passes',
+        'Closing much faster than the pressure wave needs to run up and down the line gives the full surge, which hits supports and flanges',
+        'The new actuator is the wrong size and leaves the valve not fully shut, so the leaking flange is a separate problem',
+        'The supports were loose already and were noticed now, because the closing time of a valve does not change the pressure in a line'
       ],
-      answer: 'The wave needs 2 × 900 / 1,200 = 1.5 s to run up and down, so closing in 0.8 s gives the full surge of about 24 bar',
-      why: 'Joukowsky: 1,000 × 1,200 × 2.0 = 2.4 million Pa = 24 bar. This full value appears when the valve closes faster than the wave needs for the round trip, 2 × 900 / 1,200 = 1.5 s. Closing well beyond 1.5 s, say in 10 s, lets the reflected wave relieve the pressure and cuts the surge sharply. Half of 24 bar would need a velocity change of 1 m/s, not 2 m/s.'
+      answer: 'Closing much faster than the pressure wave needs to run up and down the line gives the full surge, which hits supports and flanges',
+      why: 'Closing slowly, well beyond the time the pressure wave needs to run up and down the line, lets the wave relax and keeps the surge small. At 2 seconds the valve closes faster than the wave makes its round trip on a long line, so the full surge appears, which shakes supports and opens flanges. The closing time matters, and a quicker closure does not pass more water. The fix is to slow the actuator again, or to fit a surge vessel on the line.'
     },
     {
       id: 'b8',
@@ -139,15 +149,17 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less.'
       },
-      q: 'A pump lifts water to an elevated tank. The static head is 4.5 bar and the friction drop is 1.5 bar at the full flow of 40 m³ per hour. At the half flow of 20 m³ per hour that the plant needs most of the year, a control valve is measured to burn 3.0 bar. A supplier says a speed drive instead of the valve would cut the pump power at half flow by 87%, as the cube law says. Assume the same flow, no drive losses and friction that follows the flow squared. What is the saving of hydraulic power, roughly?',
+      kind: 'best',
+      q: 'A pump lifts water to a tank 40 m above it. Most of the year it runs at part flow, and a control valve in the discharge line burns a lot of pressure. The plant considers a speed drive instead of the throttling, and a supplier says the power will fall with the cube of the speed. What is the best view?',
       options: [
-        'About 87%, because the cube law fixes the power at half speed for a centrifugal pump',
-        'About 62%, because the head falls from 7.9 bar to 4.9 bar and the pump keeps that share',
-        'About 19%, because just the 1.5 bar of friction can be saved while the static head stays in the system',
-        'About 38%, because at the same flow the head needed falls from 7.9 to 4.9 bar, as the valve no longer burns its 3.0 bar'
+        'A drive saves part of the valve loss, but the pump must still reach the lift, so the saving is smaller than the cube law says',
+        'A drive saves nothing, since a pump that lifts water to a tank must run at full speed whatever the flow is',
+        'A drive saves the full cube-law amount, since the valve is gone and the static head is a minor part of the total head of the pump',
+        'Keep the valve: it gives finer control than a drive and burns no extra energy at part flow'
       ],
-      answer: 'About 38%, because at the same flow the head needed falls from 7.9 to 4.9 bar, as the valve no longer burns its 3.0 bar',
-      why: 'With the valve the pump makes 4.5 + 0.375 + 3.0 = 7.9 bar at 20 m³ per hour (friction is 1.5 × (20 / 40)² = 0.375 bar). With a drive the valve is open and the pump needs only 4.5 + 0.4 = 4.9 bar. At the same flow the hydraulic power falls by 1 − 4.9 / 7.9 = 38%. The cube law only holds in a system without static head; here 4.5 of the 6.0 bar at full flow is static, so the real saving is under half of the 87% promised.'
+      answer: 'A drive saves part of the valve loss, but the pump must still reach the lift, so the saving is smaller than the cube law says',
+      close: 'A drive saves nothing, since a pump that lifts water to a tank must run at full speed whatever the flow is',
+      why: 'With a large static head, speed can only come down a limited way before the flow collapses, because the pump must still reach the head of the lift. The cube law holds for a system that is all friction. Here a drive does recover part of what the valve burns at part flow, but clearly less than the supplier says, so ask for the saving from the real system curve. Many plants combine a drive that sets the pressure with a valve for the last bit of trimming.'
     },
     {
       id: 'b9',
@@ -155,15 +167,17 @@ export default {
       level: 4,
       source: {
         lesson: 'eng.fluids.sizing',
-        quote: 'So the friction drop scales with about 1 / D⁵.'
+        quote: 'They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.'
       },
-      kind: 'num',
-      q: 'After twelve years a 100 mm carbon steel line has scale on its wall: the bore is down to 92 mm and the friction factor has risen from 0.020 to 0.026. The flow is unchanged. By how many percent has the friction pressure drop risen?',
-      number: 97,
-      tolerance: 1.5,
-      unit: '%',
-      why: 'At the same flow the drop scales with f / D⁵: (100 / 92)⁵ = 1.52 and 0.026 / 0.020 = 1.30, together 1.97. The drop has nearly doubled, and with it the friction power: the same pump delivers less every year, and nobody sees it until a new user is added.',
-      hint: 'Multiply the effect of the narrower bore (diameter to the fifth power) by the effect of the higher friction factor.'
+      q: 'A designer sizes a new line for a shear-thinning yoghurt with the design velocities for water, 1 to 3 m/s, and picks a pump on the pressure drop expected for water. The yoghurt will flow slowly and in layers at the planned flow. What do you ask?',
+      options: [
+        'Ask for a rougher pipe wall, so that the yoghurt mixes better and the flow turns turbulent at once',
+        'Ask for the rheology of the yoghurt and a pump for thick products, since the water rules do not hold for laminar flow',
+        'Ask for the density of the yoghurt, since the density alone sets the friction of a thick product',
+        'Ask for nothing: the water rules are on the safe side, because a thicker liquid loses less pressure than water does in a pipe'
+      ],
+      answer: 'Ask for the rheology of the yoghurt and a pump for thick products, since the water rules do not hold for laminar flow',
+      why: 'Thick food products such as yoghurt are often shear-thinning: they get thinner the faster they are sheared, so the viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square, so the water rules for velocity and pressure drop do not carry over. Sizing needs rheology data and usually a positive displacement pump. A rougher wall does not make a thick product turbulent, and a thicker liquid loses more pressure, not less.'
     },
     {
       id: 'b10',
@@ -174,16 +188,16 @@ export default {
         quote: 'Replacing it with a bigger one stops production; a parallel line next to it splits the flow, and two equal lines each carry half, so the drop falls to about a quarter.'
       },
       kind: 'best',
-      q: 'A DN100 line of 250 m carries 80 m³ per hour and loses 4.0 bar to friction. A new customer needs 100 m³ per hour, and the pump can add at most 5.0 bar at that flow. Replacing the line by DN125 costs €70,000 and stops production for 10 days at €20,000 per day. A second, parallel DN100 line costs €55,000 and is built while the plant runs. What is the best choice?',
+      q: 'A DN100 line is the bottleneck of a plant that must add a customer who needs about a quarter more flow, and the pump has no reserve. Replacing the line by a larger diameter stops production for ten days, worth far more than the pipe itself. A second, parallel DN100 line is built while the plant keeps running. A supplier suggests a stronger pump on the old line instead. What is the best choice?',
       options: [
-        'Build the parallel DN100 line: each carries 50 m³ per hour, the drop falls to about 1.6 bar and no output is lost',
-        'Replace the line by DN125: the drop falls to about 2.1 bar, but 10 days of lost output cost €200,000 on top of the €70,000',
-        'Keep the DN100 line and buy a stronger pump: the drop is about 6.3 bar, but the pumping power stays about four times as high',
-        'Keep the line and the pump: at 100 m³ per hour the drop is about 5.0 bar, which just fits within what the pump can add'
+        'Replace the line by a larger diameter: the drop falls the most and the pump needs the least energy for years to come',
+        'Build the parallel line: the flow splits over two lines, so the friction drop falls to a fraction and no production is lost',
+        'Keep the line and fit a stronger pump: it needs no pipework, and the extra friction power is small',
+        'Keep the line and raise the flow in steps: the pressure drop rises in step with the flow'
       ],
-      answer: 'Build the parallel DN100 line: each carries 50 m³ per hour, the drop falls to about 1.6 bar and no output is lost',
-      close: 'Replace the line by DN125: the drop falls to about 2.1 bar, but 10 days of lost output cost €200,000 on top of the €70,000',
-      why: 'The drop follows the flow squared. In the old line at 100 m³ per hour: 4.0 × (100 / 80)² = 6.25 bar, over the 5.0 bar the pump can add, so scaling the drop linearly to 5.0 bar is an error. DN125: × (100 / 125)⁵ = 0.33 gives 2.1 bar. Parallel: each line carries 50 m³ per hour, 4.0 × (50 / 80)² = 1.6 bar. Both fix the flow, but DN125 costs €70,000 plus 10 × €20,000 against €55,000 for the parallel line. A stronger pump would burn 6.25 against 1.6 bar of friction at 100 m³ per hour, about four times the friction power, for the rest of the life of the line.'
+      answer: 'Build the parallel line: the flow splits over two lines, so the friction drop falls to a fraction and no production is lost',
+      close: 'Replace the line by a larger diameter: the drop falls the most and the pump needs the least energy for years to come',
+      why: 'Friction follows the flow squared, so about a quarter more flow means over half again as much friction in the old line, more than the pump can add. Two equal lines each carry half the flow, so the drop falls to about a quarter of the single-line value and no production stops. A larger line also fixes the drop, but costs ten days of output. A stronger pump on the old line would run at a high friction loss for the life of the plant, and a drop that rises in step with the flow is the common linear mistake.'
     },
     // ---- pumps: Pumps ----
     {
@@ -254,13 +268,23 @@ export default {
         lesson: 'eng.fluids.speed',
         quote: 'In such systems the savings are smaller than the cube law suggests: ask what share of the head is static.'
       },
-      kind: 'num',
-      q: 'A pump has a full-speed curve H = 60 − 0.001 Q² (H in metres, Q in m³ per hour). The system has 30 m of static head plus friction of 0.002 Q² metres, so at full speed the pump delivers 100 m³ per hour. A speed drive lowers the frequency to 45 Hz, 90% of full speed. Use the affinity laws. What flow does the pump deliver at 45 Hz, in m³ per hour?',
-      number: 78.7,
-      tolerance: 1,
-      unit: 'm³/h',
-      why: 'At 90% speed the shut-off head becomes 60 × 0.9² = 48.6 m, and the curve still loses 0.001 Q²: H = 48.6 − 0.001 Q². Setting it equal to the system curve, 30 + 0.002 Q², gives 18.6 = 0.003 Q², so Q = 78.7 m³ per hour. Speed fell 10% but flow fell 21%, because the 30 m of static head has to be reached before any flow starts. Flow only follows speed in a system without static head.',
-      hint: 'Scale the shut-off head with speed squared, keep the Q² term, then find where pump and system curves meet.'
+      kind: 'match',
+      q: 'A speed drive lowers the speed of a pump by 10%. Match each system to what happens to the flow.',
+      pairs: [
+        [
+          'A closed cooling loop with no height difference',
+          'The flow falls about 10%, in step with the speed'
+        ],
+        [
+          'A line that lifts water 30 m to a tank, with some friction',
+          'The flow falls by clearly more than 10%, since the pump must still reach the lift'
+        ],
+        [
+          'A pump that pushes into a vessel at a pressure close to its full-speed head',
+          'The flow can fall to almost nothing, since the pump barely reaches the pressure any more'
+        ]
+      ],
+      why: 'In a system with only friction, the flow follows the speed. With static head the pump must first reach that head, and its head falls with the speed squared, so the flow falls faster than the speed. When the vessel pressure is close to what the pump makes at full speed, a small drop in speed can stop the flow. That is why a drive saves less than the cube law suggests where the static share is large.'
     },
     {
       id: 'b15',
@@ -311,17 +335,17 @@ export default {
       level: 3,
       source: {
         lesson: 'eng.fluids.cavitation',
-        quote: 'Fixes: raise the tank or lower the pump, a wider and shorter suction line, cooler liquid, a clean strainer, and never throttle on the suction side.'
+        quote: 'Running above design flow raises NPSHr.'
       },
-      kind: 'order',
-      q: 'A pump draws water of 80 °C from an open tank and cavitates at low tank level. Four measures are considered. Put them in order of how much NPSH available each adds, from the smallest to the largest. Use 10 m of water = 1 bar. The vapour pressure of water is 0.20 bar absolute at 60 °C and 0.47 bar at 80 °C.',
-      items: [
-        'Lower the pump by 0.6 m',
-        'Clean the suction strainer, so the friction in the suction line falls from 1.3 to 0.4 m',
-        'Raise the tank level by 1.5 m',
-        'Cool the water in the tank from 80 to 60 °C'
+      q: 'A cooling water pump runs quietly today, with a modest NPSH margin. Production wants 30% more flow through the same pump and the same suction line. What do you ask the process engineer first?',
+      options: [
+        'Whether the discharge pipe is wide enough for the new flow, since cavitation starts on the discharge side of a pump',
+        'Whether the motor has spare power, since the size of the motor decides if a pump cavitates',
+        'Nothing yet: a pump that is quiet today keeps its margin when the flow is raised, so there is no check',
+        'What NPSHa and NPSHr are at the new flow, since a higher flow raises NPSHr and lowers NPSHa'
       ],
-      why: 'NPSHa = surface pressure as head + liquid height − suction friction − vapour pressure as head. Lowering the pump adds 0.6 m. The clean strainer adds 1.3 − 0.4 = 0.9 m. The tank level adds 1.5 m. Cooling lowers the vapour pressure from 0.47 to 0.20 bar, 0.27 bar = 2.7 m, the biggest lever here. That is why hot liquid is the classic cavitation problem.'
+      answer: 'What NPSHa and NPSHr are at the new flow, since a higher flow raises NPSHr and lowers NPSHa',
+      why: 'NPSHr rises with the flow, and the suction line takes more friction at a higher flow, so NPSHa falls: the margin shrinks from two sides. Check both at the new flow, at the lowest tank level and on the hottest day, before agreeing. Cavitation starts at the pump inlet, not the discharge side, and the size of the motor does not set it.'
     },
     {
       id: 'b18',
@@ -331,15 +355,15 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'NPSHa (available) comes from the installation: the pressure on the liquid surface as head, plus the liquid height above the pump inlet, minus friction in the suction line (the pipe from tank to pump), minus the vapour pressure as head.'
       },
-      q: 'A transfer pump draws water that boils in a vessel under vacuum, so the surface pressure equals the vapour pressure. The liquid level is 2.0 m above the pump inlet and the suction line loses 0.6 m. The pump needs an NPSH of 2.5 m at its duty flow, and the designer wants a margin of at least 1.3 times that. Which change does the job?',
+      q: 'A transfer pump draws water that is boiling in a vessel under vacuum, and it cavitates. The surface pressure on the liquid equals its vapour pressure. Operators want to cure it with one change. Which change does the job?',
       options: [
-        'Fit a larger impeller, because more discharge head gives more NPSH available on the suction side',
-        'Draw a deeper vacuum on the vessel by 0.2 bar, so that the liquid boils cooler and NPSH available rises by about 2 m',
+        'Draw a deeper vacuum on the vessel, so that the liquid boils at a lower temperature',
+        'Fit a larger impeller, since more discharge head gives more NPSH available on the suction side',
         'Close the suction valve a little, so that the pump needs less NPSH at a lower flow and runs quieter',
-        'Place the pump 2 m lower, so that NPSH available rises from 1.4 m to 3.4 m, about 1.4 times what the pump needs'
+        'Place the pump lower, so that a taller column of liquid stands above its inlet'
       ],
-      answer: 'Place the pump 2 m lower, so that NPSH available rises from 1.4 m to 3.4 m, about 1.4 times what the pump needs',
-      why: 'Boiling liquid in a vessel has a surface pressure equal to its vapour pressure, so those two cancel: NPSHa = 2.0 − 0.6 = 1.4 m, under the 2.5 m the pump needs. A deeper vacuum only lowers the boiling temperature; the liquid still sits at its vapour pressure and nothing changes. A bigger impeller raises the discharge head, not the suction margin, and a half-closed suction valve adds friction and lowers NPSHa. Only extra height helps: 2 m lower gives 3.4 m, about 1.4 times 2.5 m.'
+      answer: 'Place the pump lower, so that a taller column of liquid stands above its inlet',
+      why: 'For boiling liquid the surface pressure and the vapour pressure cancel, so what is left is the height of liquid above the pump inlet minus the friction in the suction line. A deeper vacuum only makes the liquid boil cooler; the two pressures still cancel. A larger impeller raises the discharge head, not the margin at the inlet, and a half-closed suction valve adds friction. Extra height (the pump lower, or the vessel level higher) or less suction friction is what helps.'
     },
     {
       id: 'b19',
@@ -350,16 +374,16 @@ export default {
         quote: 'Impeller trimming follows the affinity laws for diameter: flow scales with it, head with its square, power roughly with its cube.'
       },
       kind: 'best',
-      q: 'A cooling pump in a friction-only circuit takes 40 kW and runs 25% above the flow the plant needs. The need is a constant 80% of the present flow for the rest of the life of the site, with no seasonal variation. The pump runs 8,000 hours a year. A speed drive costs €14,000; trimming the impeller to about 80% costs €1,200. Both bring the flow to 80%: the power then falls to about 0.8³ × 40 = 20.5 kW, and the drive adds 3% losses. What is the best choice?',
+      q: 'A cooling pump in a friction-only circuit runs about a quarter above the flow the plant needs. The need is constant for the rest of the life of the site, with no seasonal variation. A speed drive costs about ten times as much as trimming the impeller. What is the best choice?',
       options: [
-        'Close the discharge valve until the flow is 80%: it costs nothing and the power falls in proportion to the flow',
-        'Fit a speed drive at 80% speed: the same flow at about the same power, and it can follow any later change in demand',
-        'Trim the impeller to about 80% of its diameter: about the same power as with a drive, for €1,200 instead of €14,000',
-        'Trim the impeller to 50% of its diameter: the power then falls by 87%, as the flow falls to half'
+        'Close the discharge valve until the flow is right: it costs nothing and the power falls in step with the flow',
+        'Fit a speed drive at the right speed: the same flow at about the same power, and it can follow any later change in demand',
+        'Trim the impeller to fit the need: the power falls about as much as with a drive, at a fraction of the cost, and the demand does not vary',
+        'Trim the impeller to half its diameter, since a smaller wheel saves more power'
       ],
-      answer: 'Trim the impeller to about 80% of its diameter: about the same power as with a drive, for €1,200 instead of €14,000',
-      close: 'Fit a speed drive at 80% speed: the same flow at about the same power, and it can follow any later change in demand',
-      why: 'In a friction-only circuit, 80% flow needs 80% speed or about 80% impeller diameter; either way the power falls to about 0.8³ = 51%, from 40 to about 20.5 kW. The drive adds 3% losses and costs €14,000; trimming costs €1,200 and gives up a point or two of efficiency. Demand is fixed, so there is no part-load flexibility to pay for; if demand varied through the year, the drive would win. Throttling saves little, and trimming to 50% would give half the flow, below the 70% that impellers rarely go under.'
+      answer: 'Trim the impeller to fit the need: the power falls about as much as with a drive, at a fraction of the cost, and the demand does not vary',
+      close: 'Fit a speed drive at the right speed: the same flow at about the same power, and it can follow any later change in demand',
+      why: 'In a friction-only circuit, trimming the impeller or slowing the pump by the same amount gives about the same power. The drive adds about 3% losses and costs about ten times as much; as the demand never changes, there is no part-load variation to pay for. If the demand varied through the year, the drive would win. Throttling burns the surplus in the valve, and trimming far below about 70% of the diameter costs efficiency and cannot give the flow either.'
     },
     {
       id: 'b20',
@@ -367,15 +391,18 @@ export default {
       level: 4,
       source: {
         lesson: 'eng.fluids.pumpsystem',
-        quote: 'Starting a second identical pump does not double the flow where the system has much friction: the system curve steepens, so the second pump adds far less.'
+        quote: 'The options, roughly in order: switch off what isn’t needed (pumps for nothing, open bypass lines); remove system losses (open valves, clean strainers); right-size, by impeller trimming or a smaller pump; speed control; restore efficiency by refurbishing.'
       },
-      kind: 'num',
-      q: 'Two identical pumps feed one header in parallel. In a system with only friction, H = 30 (Q / 100)², one pump alone delivers 100 m³ per hour at 30 m. The curve of each pump is H = 45 − 15 (q / 100)², with q the flow through that pump in m³ per hour. When both run, the flow splits equally. What total flow do the two pumps deliver together, in m³ per hour?',
-      number: 115.5,
-      tolerance: 1,
-      unit: 'm³/h',
-      why: 'Both pumps work at the same head with half the flow each: 45 − 15 (Q / 200)² = 30 (Q / 100)². That gives 45 = 0.003375 Q², so Q = 115 m³ per hour. The second pump adds 15%, not 100%: friction grows with the flow squared, so the pair runs at about 40 m head instead of 30 m, and each pump delivers only 58 m³ per hour.',
-      hint: 'Put q = Q / 2 in the pump curve and set it equal to the system curve.'
+      kind: 'order',
+      q: 'An energy audit of a cooling water pump house lists five possible measures. Put them in the order in which they should normally be considered, from first to last.',
+      items: [
+        'Close the bypass line that is open and sends water round for nothing',
+        'Clean the clogged strainer and open the half-closed valves in the circuit',
+        'Trim the impellers of the pumps that are far too big for the duty',
+        'Fit a speed drive on the pump that follows a varying demand',
+        'Refurbish the worn wear rings of the pump that stays in service'
+      ],
+      why: 'Roughly, you work from the cheapest and the most certain to the dearest: first switch off what is not needed, such as a bypass that sends water round for nothing; then remove system losses, because a clogged strainer or a half-closed valve burns energy for free; then right-size the pumps that are too big; then add speed control where the demand varies; and last restore the efficiency of the pump that stays in service. Putting a drive on a pump in a system with a clogged strainer or a bypass open would save less than it promises.'
     },
     // ---- heat: Heat transfer and heat exchangers ----
     {
@@ -384,15 +411,17 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.transfer',
-        quote: 'Engineers add the resistances like links in a chain: 1 / U = the sum of all the film and wall resistances.'
+        quote: 'Insulation works because it traps still air in fibres or foam.'
       },
-      kind: 'num',
-      q: 'The cooling jacket of a reactor has three resistances to heat: a coolant film of 3,000 W per m² per °C, a 6 mm carbon steel wall (conductivity 50 W per m per °C) and a film on the liquid side of 500 W per m² per °C. A faster agitator raises the liquid film to 800 W per m² per °C. What is U afterwards, in W per m² per °C?',
-      number: 587,
-      tolerance: 6,
-      unit: 'W/m²·°C',
-      why: 'Resistances add: 1 / U = 1 / 3,000 + 0.006 / 50 + 1 / 800 = 0.000333 + 0.00012 + 0.00125 = 0.001703, so U ≈ 587. Before it was 1 / 0.002453 = 408. The better agitator raised U by 44%; doubling the coolant film instead would have gained only 7%. The weakest film sets U, so you improve that side first.',
-      hint: 'Add 1 / film for each side and thickness / conductivity for the wall, then invert the sum.'
+      q: 'To save space around a steam line, a maintenance crew presses the mineral wool flat under a thin cover. A few weeks later the cover feels much hotter than before. Which explanation is right?',
+      options: [
+        'Wool insulates by trapping still air; pressed flat it holds little air, so it conducts more heat and the surface gets hotter',
+        'Pressing the wool packs more material into the layer, so it should insulate better and the hotter cover must have another cause',
+        'A thinner layer has a cooler surface, so the cover is hotter because the steam must have got hotter',
+        'Mineral wool insulates better when it is damp, so pressing it dry made it worse'
+      ],
+      answer: 'Wool insulates by trapping still air; pressed flat it holds little air, so it conducts more heat and the surface gets hotter',
+      why: 'Insulation works because it traps still air in the fibres. Pressing the wool flat removes most of that air, so the layer conducts heat much better, the surface runs hotter and more heat is lost. Wet wool is worse, not better. Insulation must keep its thickness and its dry, open structure; if space is short, choose a thinner material with a lower conductivity instead of squeezing wool.'
     },
     {
       id: 'b22',
@@ -418,15 +447,23 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.transfer',
-        quote: 'For walls and pipes engineers combine them: heat flow Q = U × A × ΔT.'
+        quote: 'Insulation also protects people from burns.'
       },
-      kind: 'num',
-      q: 'A 20 m² oven wall is lined with 100 mm of mineral wool (thermal conductivity 0.04 W per m per °C). The inside face of the wool is at 200 °C, the hall is at 20 °C. Take U as the wool alone (U = conductivity / thickness) and ignore the air films and the steel plate. How much heat does the wall lose, in kW?',
-      number: 1.44,
-      tolerance: 0.03,
-      unit: 'kW',
-      why: 'U = 0.04 / 0.1 = 0.4 W per m² per °C. Q = U × A × ΔT = 0.4 × 20 × (200 − 20) = 1,440 W = 1.44 kW. Doubling the thickness to 200 mm halves the loss to 0.72 kW: a thicker layer is a larger resistance.',
-      hint: 'Work out U from the thickness and the conductivity first, then use Q = U × A × ΔT.'
+      kind: 'all',
+      q: 'A 120 °C hot water line runs through a production hall at head height. Which are real benefits of insulating it? Tick all that apply.',
+      options: [
+        'Less heat is lost, so less fuel is burned to keep the water hot',
+        'The outside of the line stays cool enough to protect people from burns',
+        'The water arrives at the users closer to its set temperature',
+        'The pipe wall gets stronger, so it can carry a higher pressure',
+        'Corrosion under the insulation stops, because the pipe is covered'
+      ],
+      answers: [
+        'Less heat is lost, so less fuel is burned to keep the water hot',
+        'The outside of the line stays cool enough to protect people from burns',
+        'The water arrives at the users closer to its set temperature'
+      ],
+      why: 'Insulation holds back heat, so less fuel is needed, the water arrives hotter at the users and the outside of the pipe stays at a safe temperature; that is why insulation is also part of safety. It does nothing for the strength of the pipe wall, and it does not stop corrosion: water trapped under cladding even causes corrosion under insulation, so the cladding must be kept tight.'
     },
     {
       id: 'b24',
@@ -436,13 +473,15 @@ export default {
         lesson: 'eng.fluids.heat',
         quote: 'It follows from either stream: Q = m × cp × ΔT (mass flow × specific heat × temperature change).'
       },
-      kind: 'num',
-      q: 'A steam heater warms 8 m³ per hour of thermal oil (density 850 kg/m³, specific heat 2.0 kJ per kg per °C) from 30 to 90 °C. The steam is saturated at 7 bar(g) and condenses completely, giving 2,050 kJ per kg. Ignore losses. How much steam does the heater use, in kg per hour?',
-      number: 398,
-      tolerance: 4,
-      unit: 'kg/h',
-      why: 'Mass flow = 8 × 850 = 6,800 kg per hour. Heat duty = 6,800 × 2.0 × 60 = 816,000 kJ per hour, about 227 kW. Steam = 816,000 / 2,050 = 398 kg per hour. Water-like liquids hide the density step because 1 m³ is about 1,000 kg; with oil the volume flow gives a wrong answer if you skip it.',
-      hint: 'Turn the volume flow into a mass flow first.'
+      q: 'A utilities engineer checks the steam use of a heater that warms thermal oil. The energy report converts the oil flow in m³ per hour to kilograms as if it were water (1 m³ is 1,000 kg), then multiplies by the specific heat of the oil and the temperature rise. The heater seems to use less steam than the report says. What is the likely cause?',
+      options: [
+        'The steam gives more heat than the report assumes, since condensing steam releases extra heat once the oil is hot',
+        'The heater is oversized, so part of the steam leaves through the condensate line without giving heat',
+        'The oil is lighter than water, so the real mass flow and the real heat duty are lower than the report assumes',
+        'The temperature rise of the oil does not matter, since the heat duty depends on the inlet temperature of the oil'
+      ],
+      answer: 'The oil is lighter than water, so the real mass flow and the real heat duty are lower than the report assumes',
+      why: 'The heat duty Q = m × cp × ΔT needs the mass flow. Thermal oil of about 850 kg per m³ holds roughly a sixth less mass than the same volume of water, so treating it as water overstates the duty by that much. Water-like liquids hide this step because 1 m³ is about 1,000 kg; with oil the volume flow needs its own density. The other options do not change the balance: the steam gives its latent heat, and the temperature rise is part of the formula.'
     },
     {
       id: 'b25',
@@ -468,16 +507,16 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.heat',
-        quote: 'At steady state the hot side gives what the cold side takes, minus small losses.'
+        quote: 'A plate heat exchanger is a stack of thin corrugated plates with rubber gaskets: compact, efficient, easy to open and clean; common in food and building services, but limited in pressure and sensitive to particles.'
       },
       kind: 'gap',
-      q: 'Fill in the missing number.',
-      text: 'Hot water enters a heat exchanger at 90 °C with 3 kg per second. It heats the same kind of water from 20 to 60 °C at 1.5 kg per second. Ignore losses. The hot water leaves at ___ °C.',
+      q: 'Fill in the missing word.',
+      text: 'A dairy needs a heat exchanger for a clean, low-pressure product that can be opened quickly for cleaning and inspection. The usual choice is a ___ heat exchanger.',
       accept: [
-        '70'
+        'plate'
       ],
-      why: 'The cold stream takes 1.5 × 4.2 × 40 = 252 kW. The hot stream has twice the flow, so it cools only half as much: 40 / 2 = 20 °C, from 90 to 70 °C. With equal flows the hot water would have cooled by 40 °C and left at 50 °C.',
-      hint: 'The heat the cold stream takes equals the heat the hot stream gives; compare the two flows.'
+      why: 'A plate exchanger is a stack of thin plates with gaskets: compact, efficient and easy to open and clean, which suits food. It is limited in pressure and sensitive to particles; for high pressure, high temperature or a dirty stream, a shell and tube exchanger is the usual choice.',
+      hint: 'The type that is a stack of thin, ribbed sheets with gaskets.'
     },
     {
       id: 'b27',
@@ -487,13 +526,15 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'Fouling adds a resistance: 1 / U dirty = 1 / U clean + fouling resistance, in m² °C per W.'
       },
-      kind: 'num',
-      q: 'A plate exchanger is designed with a clean U of 3,000 W per m² per °C. Experience says that by cleaning time the deposits add a fouling resistance of 0.0001 m² °C per W. Duty and LMTD stay the same. By how many percent must the area be larger than the clean case, so that the exchanger still meets its duty at the end of the run?',
-      number: 30,
-      tolerance: 1,
-      unit: '%',
-      why: '1 / U dirty = 1 / 3,000 + 0.0001 = 0.000433, so U dirty = 2,308. For the same duty and LMTD the area is inversely proportional to U: 3,000 / 2,308 = 1.30, so 30% extra area. The usual margin is 10 to 25%; 30% is high because the clean U is high: the same deposit costs more where U is large.',
-      hint: 'Find the dirty U first, then compare the areas needed at the same duty and LMTD.'
+      q: 'A supplier offers a compact plate exchanger for a milk cooler and has sized it with no fouling margin: “the clean U is so high that a thin film of deposit will not matter.” What do you answer?',
+      options: [
+        'Accept: a high clean U means deposits cannot build up on the plates, so a fouling margin is not needed',
+        'Ask for a fouling resistance and extra area: with a high U the same deposit costs a larger share of U',
+        'Accept: the same deposit costs the same share of U in any exchanger, so a high U is a safe starting point',
+        'Ask for a larger flow margin instead, since fouling lowers the flow through the plates and does not change the U'
+      ],
+      answer: 'Ask for a fouling resistance and extra area: with a high U the same deposit costs a larger share of U',
+      why: 'Fouling adds a fixed resistance: 1 / U dirty = 1 / U clean + fouling resistance. When the clean U is very high, 1 / U clean is small, so the same deposit weighs much more: the dirty U can fall by a quarter or more. Designers therefore add a fouling margin, often 10 to 25% extra area, and ask for the fouling resistance used. Deposits do build up, especially on hot plates in milk, and they lower U, not the flow.'
     },
     {
       id: 'b28',
@@ -504,16 +545,16 @@ export default {
         quote: 'A tight approach shrinks the LMTD, so the area must grow.'
       },
       kind: 'best',
-      q: 'A heat recovery exchanger links two streams that both carry 20 kW per °C. At a 10 °C approach it needs 40 m² of plates. Assume the area is inversely proportional to the approach: 5 °C needs 80 m² and 2 °C needs 200 m². Plates cost €1,500 per m² installed. Recovered heat is worth €0.05 per kWh and the plant runs 6,000 hours a year. Ignore pumping costs. What is the best choice?',
+      q: 'A heat recovery exchanger can be bought with three plate packs. A tight approach recovers more heat but needs much more plate area. The supplier gives the simple payback of each step: from the loosest to the middle approach it is 2 years, from the middle to the tightest approach 10 years. The plant accepts steps that pay back within 5 years, as the Dutch energy-saving obligation asks, and the exchanger will run for at least 15 years. Which pack is the best choice?',
       options: [
-        'Take the 10 °C approach: the smallest area, and the extra plates cost more than the heat they recover',
-        'Take the 2 °C approach: it recovers the most heat, 160 kW more than the 10 °C approach, and that is worth the extra area',
-        'Take the 5 °C approach: the step from 10 to 5 °C pays back in 2 years, the step from 5 to 2 °C in about 10 years',
-        'Take the 5 °C approach, because halving the approach halves the energy loss and the plate area stays the same'
+        'The loosest pack: it has the smallest area, and extra plates are not worth their price',
+        'The tightest pack: it recovers the most heat and the exchanger runs for at least 15 years',
+        'The middle pack: its extra plates pay back within the limit, while the last step does not',
+        'Any pack, since the heat recovered is the same whichever approach is chosen'
       ],
-      answer: 'Take the 5 °C approach: the step from 10 to 5 °C pays back in 2 years, the step from 5 to 2 °C in about 10 years',
-      close: 'Take the 10 °C approach: the smallest area, and the extra plates cost more than the heat they recover',
-      why: 'From 10 to 5 °C: 40 m² extra at €1,500 is €60,000, and the exchanger recovers 5 × 20 = 100 kW more, which is 600,000 kWh × €0.05 = €30,000 a year: payback 2 years. From 5 to 2 °C: 120 m² extra is €180,000, for 3 × 20 = 60 kW more, 360,000 kWh or €18,000 a year: payback 10 years. A tight approach recovers a lot of heat, but each step costs more area for less gain. The area is not constant: halving the approach doubles it.'
+      answer: 'The middle pack: its extra plates pay back within the limit, while the last step does not',
+      close: 'The tightest pack: it recovers the most heat and the exchanger runs for at least 15 years',
+      why: 'The middle step pays back in 2 years, within the limit of 5; the last step pays back in 10 years, outside it, even if the exchanger lasts 15 years. A tight approach recovers a lot of heat, but each step costs more area for less extra heat. The loosest pack leaves a step with a 2-year payback unused, and the three packs do not recover the same heat.'
     },
     {
       id: 'b29',
@@ -524,14 +565,14 @@ export default {
         quote: 'The cleaning interval that costs least is where the average cost per production hour, energy loss plus cleaning, is lowest.'
       },
       kind: 'order',
-      q: 'A plate heater is cleaned at a cost of €1,800 per clean (downtime, chemicals and water). After a clean, fouling costs extra energy: €1 per hour for every hour since the clean, so after 10 hours the plant loses €10 per hour. Put the cleaning intervals in order of the average cost per production hour (cleaning plus extra energy), from the lowest to the highest.',
+      q: 'A dairy wants to set the cleaning interval of its plate heater on cost instead of on habit. Put the steps in the order in which they are taken.',
       items: [
-        'Clean every 60 hours',
-        'Clean every 45 hours',
-        'Clean every 90 hours',
-        'Clean every 30 hours'
+        'Trend U from the plant’s own temperatures and flows after each clean',
+        'Turn the fall in U into extra energy cost per hour since the clean',
+        'Add the cost of one clean to that loss, for each cleaning interval that is considered',
+        'Pick the interval at which the average cost per production hour is lowest'
       ],
-      why: 'Per hour: cleaning cost 1,800 / T plus the average fouling loss T / 2. At 60 hours: 30 + 30 = €60. At 45 hours: 40 + 22.5 = €62.5. At 90 hours: 20 + 45 = €65. At 30 hours: 60 + 15 = €75. The minimum lies where the two terms are equal, at 60 hours. Cleaning 50% too late (90 hours) costs less than cleaning 50% too early (30 hours): the curve is flatter on the late side.'
+      why: 'First you need the fouling curve: U measured after each clean. Then you can value the energy that the fouling wastes per hour, add what a clean costs for each interval you consider, and pick the interval where the total per production hour is lowest. Plants that clean every Friday rarely know where that point is. Check the trend again after a few cleans, since the real deposit rate differs per product and season.'
     },
     {
       id: 'b30',
@@ -558,15 +599,25 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.steam',
-        quote: 'When hot condensate drops to a lower pressure, part of it boils off as flash steam: from 7 bar(g) to the open air, about 13% of the condensate.'
+        quote: 'Experts tell them apart by the look: live steam from a failed trap is clear for a few centimetres from the outlet; flash steam is white from the start, lazy and wet.'
       },
-      kind: 'num',
-      q: 'A steam heater at 3 bar(g) sends 2,000 kg per hour of condensate to an open tank at atmospheric pressure. Take the heat content of the condensate as 605 kJ per kg at 3 bar(g) and 419 kJ per kg at atmospheric pressure; the heat of evaporation at atmospheric pressure is 2,257 kJ per kg. How much flash steam leaves the tank vent, in kg per hour?',
-      number: 165,
-      tolerance: 3,
-      unit: 'kg/h',
-      why: 'The condensate gives up 605 − 419 = 186 kJ per kg as it drops to atmospheric pressure, and that heat boils off 186 / 2,257 = 8.2% of it. Of 2,000 kg per hour about 165 kg per hour becomes flash steam: the white, lazy plume at the vent. It is not a leak, but it is lost heat: a flash vessel or a lower-pressure heater could use it.',
-      hint: 'The heat the condensate gives up while it drops in pressure boils part of it.'
+      kind: 'match',
+      q: 'During a plant walk an energy coach notes three things about the steam system. Match each observation to what it most likely is.',
+      pairs: [
+        [
+          'A white, lazy plume from the vent of the condensate tank whenever the heater runs',
+          'Flash steam: hot condensate boils off a little as its pressure drops'
+        ],
+        [
+          'A clear, fast jet right at the outlet of a trap, turning white a few centimetres further on',
+          'Live steam passing a trap that has failed open'
+        ],
+        [
+          'A heater that heats badly, with bangs in the line and a trap that is cold',
+          'A trap stuck closed: the heater floods and slugs of water cause water hammer'
+        ]
+      ],
+      why: 'Not every plume is a leak. Hot condensate that drops to a lower pressure boils off a little as flash steam: white from the start, lazy and wet, and always present at a vent. Live steam from a trap that failed open is clear for a few centimetres from the outlet, because the steam is invisible until it cools. A trap stuck closed does the opposite: condensate stays in the heater, heating drops and slugs of water cause bangs, with a cold trap.'
     },
     {
       id: 'b32',
@@ -574,15 +625,17 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.steam',
-        quote: 'It carries its heat mainly as latent heat, the heat released when it turns back into water.'
+        quote: 'Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.'
       },
-      kind: 'num',
-      q: 'A heater must supply 600 kW. Option A uses condensing steam at 3 bar(g), which gives 2,134 kJ per kg. Option B uses hot water that enters at 90 °C and leaves at 75 °C (specific heat 4.19 kJ per kg per °C). How many times more mass flow of hot water than of steam does the heater need?',
-      number: 34,
-      tolerance: 0.7,
-      unit: 'times',
-      why: 'Steam: 600 / 2,134 = 0.28 kg per second. Hot water: 600 / (4.19 × 15) = 9.55 kg per second. The ratio is 34. Condensing steam packs its heat into latent heat at a fixed temperature, so a kilogram of it does the work of about 34 kilograms of hot water cooling by 15 °C.',
-      hint: 'Work out the kg per second each carrier needs for 600 kW, then divide.'
+      q: 'A food plant heats a product to 95 °C with steam at 3 bar(g), which condenses at about 143 °C. A project proposes to use 90 °C water from a heat recovery loop instead, because that heat is free. What is the problem?',
+      options: [
+        'Hot water carries more heat per kilogram than condensing steam, so the heater would have to be made smaller and cheaper',
+        'Hot water loops need a steam trap at the heater, so the project saves no equipment and no maintenance',
+        'The water would flow through the heater too fast to give up its heat, because water is lighter than steam',
+        'The water is colder than the target, so it cannot reach 95 °C; it can preheat, and steam must give the last degrees'
+      ],
+      answer: 'The water is colder than the target, so it cannot reach 95 °C; it can preheat, and steam must give the last degrees',
+      why: 'Heat only flows from hot to cold, so a product cannot be heated to the temperature of the medium or above, and in practice it needs a margin below it. Water at 90 °C can preheat the product, a good use of recovered heat, but the last degrees need a hotter source such as steam. Steam also carries far more heat per kilogram, because most of it is latent heat released at a fixed temperature, while water only gives what it cools by.'
     },
     {
       id: 'b33',
@@ -613,17 +666,17 @@ export default {
       kind: 'all',
       q: 'On the hottest design day the air is 35 °C (dry bulb) and 22 °C (wet bulb). A process needs cooling water of 28 °C. Which options can deliver it on that day? Tick all that apply.',
       options: [
-        'An open cooling tower with an approach of 5 °C to the wet bulb',
-        'A dry cooler with finned coils and an approach of 8 °C to the air',
-        'A water-cooled chiller set to 28 °C',
+        'An open cooling tower that cools to a few degrees above the wet bulb',
         'A dry cooler with finned coils and a very large surface',
-        'An open cooling tower with an approach of 8 °C to the wet bulb'
+        'A water-cooled chiller set to 28 °C',
+        'A dry cooler with finned coils and a bigger fan',
+        'A dry cooler in series with a plate exchanger'
       ],
       answers: [
-        'An open cooling tower with an approach of 5 °C to the wet bulb',
+        'An open cooling tower that cools to a few degrees above the wet bulb',
         'A water-cooled chiller set to 28 °C'
       ],
-      why: 'A dry cooler cannot go below the air temperature of 35 °C, however large it is. An open tower cools towards the wet bulb: 22 + 5 = 27 °C works, 22 + 8 = 30 °C does not. A chiller can make any temperature at the price of electricity, so it delivers 28 °C too, but where a tower reaches 28 °C, the chiller is the wasteful choice.'
+      why: 'A dry cooler cannot go below the air temperature of 35 °C, however large it is, with whatever fan or exchanger. An open tower cools towards the wet bulb of 22 °C, a few degrees above it, so 28 °C is within reach. A chiller can make any temperature at the price of electricity, so it delivers 28 °C too, but where a tower reaches the temperature, the chiller is the wasteful choice.'
     },
     {
       id: 'b35',
@@ -633,13 +686,15 @@ export default {
         lesson: 'eng.fluids.cooling',
         quote: 'A chiller’s COP, coefficient of performance, is cold delivered per unit of electricity, often around 3 to 6 for water-cooled machines.'
       },
-      kind: 'num',
-      q: 'A water-cooled chiller delivers 800 kW of cold at a COP of 4.0. All its heat, the cold plus the electricity it used, leaves through an open cooling tower. Take 2,400 kJ to evaporate 1 kg of water and assume all heat leaves by evaporation. How much water evaporates in the tower, in m³ per hour?',
-      number: 1.5,
-      tolerance: 0.05,
-      unit: 'm³/h',
-      why: 'COP 4.0 means 800 / 4.0 = 200 kW of electricity. The tower rejects the cold plus the electricity: 800 + 200 = 1,000 kW. Evaporation = 1,000 kJ per second / 2,400 kJ per kg = 0.417 kg per second = 1,500 kg per hour = 1.5 m³ per hour. Sizing the tower on the 800 kW of cold would give 1.2 m³ per hour and leave the tower 20% short.',
-      hint: 'Find the electricity from the COP first; the tower has to reject cold and electricity together.'
+      q: 'A new water-cooled chiller delivers the cold the process needs. Its cooling tower was sized for the same number of kilowatts as the cold load, and on the first hot summer days the tower cannot hold the cooling water temperature. Which explanation is right?',
+      options: [
+        'The tower must reject the cold plus the electricity the chiller used, which ends up as heat, so it was too small',
+        'The tower has to reject just the electricity of the chiller, since the cold goes to the process, so it was sized on the wrong figure',
+        'A high COP means the chiller adds no heat of its own, so a tower sized on the cold load should have been enough for the chiller',
+        'Towers lose capacity when the process runs on chilled water, since the wet bulb of the air rises with the chiller load'
+      ],
+      answer: 'The tower must reject the cold plus the electricity the chiller used, which ends up as heat, so it was too small',
+      why: 'A chiller moves the process heat to its condenser and adds the work of its compressor on top: heat rejected = cold + electricity. At a COP of 4 that is a quarter more than the cold load. A tower sized on the cold alone is therefore too small, and the first hot days show it. Size the tower for the heat rejected at the design wet bulb. A high COP lowers the electricity but never takes it to zero.'
     },
     {
       id: 'b36',
@@ -649,13 +704,15 @@ export default {
         lesson: 'eng.fluids.cooling',
         quote: 'A dry cooler blows air over finned coils and can never get below the air temperature.'
       },
-      kind: 'num',
-      q: 'A 300 kW process cooling load is made all year by a chiller with a COP of 4.0. A dry cooler with a plate exchanger could carry the whole load when the outside air is at 4 °C or colder (its approach to the air is 4 °C, so it then delivers 8 °C water), using 12 kW of fans and pumps instead. Assume the air is at or below 4 °C for 1,800 hours a year, and electricity costs €0.14 per kWh. How much can the plant save per year, in euros?',
-      number: 15900,
-      tolerance: 250,
-      unit: '€',
-      why: 'In the cold hours the chiller takes 300 / 4.0 = 75 kW of electricity; the dry cooler takes 12 kW, so 63 kW less. Over 1,800 hours that is 113,400 kWh, and at €0.14 about €15,900 a year. A dry cooler can never get below the air temperature, so it only helps in the cold hours; in summer the chiller (or a tower) has to take over.',
-      hint: 'In those hours the chiller electricity is replaced by the fan and pump power.'
+      q: 'A process needs 8 °C chilled water all year, made by a chiller. A supplier proposes a dry cooler with a plate exchanger for free cooling in winter. What do you ask the utilities engineer first?',
+      options: [
+        'How many hours a year the outside air is a few degrees colder than 8 °C, since the dry cooler can carry the load then',
+        'What the wet-bulb temperature is in winter, since a dry cooler cools towards the wet bulb of the air',
+        'How large the dry cooler is, since a large enough surface lets it cool below the air temperature',
+        'Whether the chiller can be removed, since free cooling covers the load in summer too, when the outside air is at its warmest'
+      ],
+      answer: 'How many hours a year the outside air is a few degrees colder than 8 °C, since the dry cooler can carry the load then',
+      why: 'A dry cooler can never get below the air temperature, so it can replace the chiller only when the air is colder than the water the process needs, with a few degrees for the approach. For 8 °C water that is a modest share of the Dutch year; the chiller takes over the rest. The saving follows from those hours and the chiller electricity you avoid in them. The wet bulb belongs to a tower, and no surface makes a dry cooler colder than the air.'
     },
     {
       id: 'b37',
@@ -663,15 +720,19 @@ export default {
       level: 3,
       source: {
         lesson: 'eng.fluids.steamloss',
-        quote: 'The cost of a tonne of steam follows from three numbers: the heat in the steam minus the heat already in the feed water, the boiler efficiency, and the fuel price.'
+        quote: 'Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.'
       },
-      kind: 'num',
-      q: 'A steam boiler runs at 88% on natural gas at €0.40 per m³ (31.65 MJ per m³). An electric boiler would reach 99%. At which electricity price, in euros per kWh, does a tonne of steam cost the same with both? Use 1 kWh = 3.6 MJ and ignore network charges and taxes.',
-      number: 0.051,
-      tolerance: 0.002,
-      unit: '€/kWh',
-      why: 'Per MJ in the steam: gas costs 0.40 / 31.65 / 0.88 = €0.01436; electricity costs p / 3.6 / 0.99 = p / 3.564. They are equal at p = €0.051 per kWh. At €0.12 per kWh an e-boiler makes steam about 2.3 times as dear as gas does. The switch pays only if the power price falls, if gas and CO₂ costs rise, or if the boiler runs in hours with cheap surplus power.',
-      hint: 'Compare the cost per MJ of heat that ends up in the steam.'
+      kind: 'best',
+      q: 'A supplier proposes an electric boiler to replace a gas-fired steam boiler: “99% efficient against 88%, so it must be cheaper to run.” What is the best response?',
+      options: [
+        'Reject it: electricity cannot reach the temperature that is needed to make steam in a boiler',
+        'Compare the cost per unit of heat in the steam: electricity usually costs more per unit of energy than gas',
+        'Efficiency decides: a boiler that wastes 1% makes steam cheaper than one that wastes 12%, whatever the price of the energy',
+        'Accept it if the e-boiler lasts longer, since gas and electricity cost about the same per kWh of energy'
+      ],
+      answer: 'Compare the cost per unit of heat in the steam: electricity usually costs more per unit of energy than gas',
+      close: 'Efficiency decides: a boiler that wastes 1% makes steam cheaper than one that wastes 12%, whatever the price of the energy',
+      why: 'The cost per MJ in the steam is the price per MJ of the energy divided by the efficiency. A better efficiency of 99% against 88% is worth about 12%, far less than the usual price gap between electricity and gas per unit of energy. The e-boiler pays when power is cheap, for instance in surplus hours, or when gas and CO₂ become dearer; network charges and taxes matter too. In the Netherlands the gas and power prices decide. Electric boilers can make steam, so that objection fails.'
     },
     {
       id: 'b38',
@@ -681,15 +742,15 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'A boiler that cycles on and off at low load wastes too: each restart purges the hot furnace with cold air, and casing losses stay the same at any load.'
       },
-      q: 'In summer a plant needs 6 tonnes of steam per hour from two boilers of 10 tonnes per hour each. At 60% load a boiler turns 88% of its fuel energy into steam; at 30% load only 80%, because casing losses and purges weigh relatively more. Which operation burns less fuel, and by how much?',
+      q: 'In summer a plant needs only a small part of the capacity of its two equal steam boilers. Operators prefer to run both at low load, “so that neither works hard”. A manager asks whether that is a good habit. What is the right assessment?',
       options: [
-        'Two boilers at 30% load: the load is shared and both work less hard, so the fuel use falls by about 10%',
-        'Both operations use about the same fuel, since the same steam is made and the fuel follows the steam',
-        'One boiler at 60%: it burns about 25% less fuel, because just one casing loses heat to the boiler house',
-        'One boiler at 60%: it burns about 9% less fuel than two at 30%, as 1 / 0.88 is less than 1 / 0.80'
+        'Yes: a boiler wears less at low load, and the fuel use follows the steam made, so the fuel use is the same whichever way the load is shared',
+        'Yes: a boiler is most efficient at its lowest load, so two boilers at low load burn less fuel than one',
+        'It depends on the size of the boilers, since the efficiency of a boiler does not change with its load',
+        'No for fuel use: casing losses and purges weigh more at low load, so one boiler at a higher load burns less than two at low load'
       ],
-      answer: 'One boiler at 60%: it burns about 9% less fuel than two at 30%, as 1 / 0.88 is less than 1 / 0.80',
-      why: 'Fuel per tonne of steam is proportional to 1 / efficiency: 1 / 0.88 = 1.136 against 1 / 0.80 = 1.25. One boiler at 60% needs 1.136 / 1.25 = 91%, so about 9% less fuel than two at 30%. Low load wastes fuel: casing losses stay the same at any load, and each restart purges the hot furnace with cold air. Sharing the load over two boilers feels fair but halves the load of each.'
+      answer: 'No for fuel use: casing losses and purges weigh more at low load, so one boiler at a higher load burns less than two at low load',
+      why: 'A boiler is least efficient at low load: casing losses stay the same at any load, and a boiler that cycles purges the hot furnace with cold air at each restart. Two boilers at low load therefore burn more fuel per tonne of steam than one at a higher load. Keep the second boiler as standby, and rotate the duty over the year so that both are kept in service.'
     },
     {
       id: 'b39',
@@ -716,16 +777,16 @@ export default {
         quote: 'Fix leaks before sizing a new compressor or boiler, or you buy capacity for losses.'
       },
       kind: 'best',
-      q: 'A dairy plans a new boiler. Today’s peak steam demand is 9.0 tonnes per hour. A trap survey finds failed traps worth 1.5 tonnes per hour, and bare valves and pipes worth another 0.6 tonnes per hour. Both repairs pay back within a year. The dairy wants a margin of 15% on the real peak. The supplier offers a 10 tonne per hour boiler (today’s peak plus 10%) or an 8 tonne per hour one. What is the best plan?',
+      q: 'A dairy plans a new boiler for today’s peak steam demand. A trap survey finds failed traps that lose a large part of that peak, and bare valves and pipes lose more on top. Both repairs pay back within a year. The supplier offers a large boiler, sized for today’s peak plus a margin, or a smaller one that stays below today’s peak. What is the best plan?',
       options: [
-        'Order the 10 tonne boiler now and repair the traps later: the savings then show up as lower fuel use',
-        'Repair the traps now but keep the order for the 10 tonne boiler, so that a later rise in the production of the plant is covered',
-        'Repair traps and insulation first, measure the new peak of about 6.9 tonnes per hour and size the boiler at about 8 tonnes',
-        'Order the 8 tonne boiler now and repair the traps later: it is then sized for today’s demand'
+        'Order the large boiler now and repair the traps later: the savings then show up as lower fuel use',
+        'Repair the traps now but keep the order for the large boiler, so that a later rise in production is covered',
+        'Repair traps and insulation first, measure the new peak and size the boiler on that plus a margin',
+        'Order the smaller boiler now and repair the traps later: it then fits what the plant needs'
       ],
-      answer: 'Repair traps and insulation first, measure the new peak of about 6.9 tonnes per hour and size the boiler at about 8 tonnes',
-      close: 'Repair the traps now but keep the order for the 10 tonne boiler, so that a later rise in the production of the plant is covered',
-      why: 'Today’s peak of 9.0 tonnes per hour includes 1.5 + 0.6 = 2.1 tonnes of losses. After the repairs the real demand is about 6.9 tonnes, and with a margin of 15% that gives about 8 tonnes per hour. A 10 tonne boiler would be bought partly to feed losses, and runs at low load most of the time. The 8 tonne boiler ordered before the repairs would be too small for today’s 9.0 tonne peak. Fix the demand first, measure again, then size the supply.'
+      answer: 'Repair traps and insulation first, measure the new peak and size the boiler on that plus a margin',
+      close: 'Repair the traps now but keep the order for the large boiler, so that a later rise in production is covered',
+      why: 'Today’s peak includes the steam lost through failed traps and bare pipes. After the repairs the real demand is clearly lower, and the boiler can be sized on that with a margin. A boiler sized on today’s peak buys capacity for losses and then runs at low load, where its efficiency drops. The smaller boiler ordered before the repairs would fall short of today’s peak until they are done. Fix the demand first, measure again, then size the supply.'
     },
   ],
 };
