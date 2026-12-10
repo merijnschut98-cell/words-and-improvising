@@ -30,6 +30,33 @@
       "numbers",
       "traps",
       "future"
+    ],
+    "eng.gridbasics.levels": [
+      "why",
+      "levels",
+      "dso",
+      "border"
+    ],
+    "eng.gridbasics.path": [
+      "substation",
+      "ring",
+      "street",
+      "connection",
+      "field"
+    ],
+    "eng.gridbasics.balance": [
+      "frequency",
+      "reserves",
+      "brp",
+      "disturb",
+      "local"
+    ],
+    "eng.gridbasics.backbone": [
+      "ring",
+      "offshore",
+      "dc",
+      "abroad",
+      "higher"
     ]
   }
 }
