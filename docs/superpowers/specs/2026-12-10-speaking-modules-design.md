@@ -656,3 +656,12 @@ Recommended options are marked ★.
 - A. ★ Recorded in the first lesson, then offered every four weeks to see the trend.
 - B. Only when he asks for it.
 - C. No baseline; compare each take only with the one before.
+
+## Decisions (Merijn, 10 Dec, multiple choice)
+
+- Q5 recognition in today's drills: use on-device recognition automatically where the browser offers it; otherwise as today, plus a line in Settings that says what happens. (A)
+- Q4 recognition in the voice module: off, on-device only when the browser confirms it (follows from Q5). (A)
+- Q3 first pilot topic: Tempo en de pauze. (A)
+- Q8 gold: tap test plus a spoken module check that never fails on a number. (B)
+- Q1 drills on the home: inside modules plus a small "Alle oefeningen" link. (B)
+- The other questions (Q2, Q6, Q7, Q9, Q10, Q11) take the recommended option; Merijn may overrule: five modules now with Presenteren later; summary numbers sync, audio never; drawn target line, text marks and his own best take as the model; old medals kept (three map onto modules, basics a badge); body language only where it affects the voice; baseline passage in the first lesson, then every 4 weeks.
