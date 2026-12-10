@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Je geeft je team een korte update en wilt dat het blijft hangen. Wat denk je dat de luisteraar het meest helpt?',
-          options: ['Op het kernpunt even stil zijn', 'Sneller praten om het kort te houden', 'Het hele verhaal herhalen', 'Zachter praten, dan luisteren ze beter'],
+          options: ['Op het kernpunt even stil zijn', 'Sneller praten om het kort te houden', 'Het hele verhaal herhalen, in hetzelfde tempo', 'Zachter praten, zodat de luisteraar beter oplet'],
           answer: 'Op het kernpunt even stil zijn',
           why: 'Een korte stilte geeft het kernpunt ruimte en de luisteraar tijd om het te verwerken. Sneller praten doet het omgekeerde.',
         },
@@ -108,7 +108,7 @@ export default {
           options: [
             'Hij krijgt tijd om te verwerken wat je zei',
             'Wat voor of na de pauze komt, valt meer op',
-            'Hij denkt meteen dat je de draad kwijt bent',
+            'Hij denkt meteen dat je na de pauze de draad kwijt bent',
             'Hij kan je beter bijhouden',
           ],
           answers: [
@@ -186,8 +186,8 @@ export default {
       pre: [
         {
           q: 'Je zegt vaak “eh” als je nadenkt. Wat hoort een luisteraar als jij op die plek gewoon even stil bent?',
-          options: ['Iemand die rustig nadenkt', 'Iemand die de draad kwijt is', 'Iemand die zich verveelt', 'Iemand die niets te zeggen heeft'],
-          answer: 'Iemand die rustig nadenkt',
+          options: ['Iemand die in de stilte rustig en zeker overkomt', 'Iemand die in de stilte de draad kwijt is', 'Iemand die zich in de stilte verveelt', 'Iemand die in de stilte niets te zeggen heeft'],
+          answer: 'Iemand die in de stilte rustig en zeker overkomt',
           why: 'Een korte stilte leest meestal als rust en controle. Een opvuller klinkt als zoeken.',
         },
       ],
@@ -313,7 +313,7 @@ export default {
         {
           q: 'Waar past een pauze goed? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Vlak voor je kernpunt', 'Direct na je kernpunt', 'Midden in een woord', 'Tussen losse woorden van een zin'],
+          options: ['Vlak voor je kernpunt', 'Direct na je kernpunt', 'Midden in een woord van je kernpunt', 'Tussen losse woorden van een zin'],
           answers: ['Vlak voor je kernpunt', 'Direct na je kernpunt'],
           why: 'Een pauze zet het kernpunt apart, en je legt hem aan het einde van zinsstukken. Midden in een woord of tussen losse woorden breekt hij de zin.',
         },
@@ -431,7 +431,7 @@ export default {
           q: 'Een collega vraagt in het overleg hoe lang de ombouw duurt. Wat doe je als eerste, nog voor je antwoordt?',
           options: [
             'Twee tellen stil zijn en dan antwoorden',
-            'Meteen beginnen, om zeker te klinken',
+            'Meteen in een hoog tempo beginnen, om zeker te klinken',
             'De vraag herhalen zonder iets toe te voegen',
             'Eerst zeggen dat het een goede vraag is',
           ],
@@ -457,12 +457,12 @@ export default {
           kind: 'best',
           options: [
             'Het verzoek trager zeggen, met stilte ervoor en erna',
-            'Alles trager zeggen, ook de context',
+            'Ook de context trager zeggen',
             'Het verzoek herhalen om het te benadrukken',
             'De context weglaten, zodat het verzoek korter wordt',
           ],
           answer: 'Het verzoek trager zeggen, met stilte ervoor en erna',
-          close: 'Alles trager zeggen, ook de context',
+          close: 'Ook de context trager zeggen',
           why: 'Het verschil in tempo laat het verzoek opvallen. Alles trager dempt dat verschil, en herhalen kost tijd zonder dat de stilte werkt.',
         },
       ],
@@ -473,7 +473,7 @@ export default {
             'Drie seconden stil blijven en rustig rondkijken',
             'De vraag meteen anders formuleren',
             'Zelf een risico noemen om te beginnen',
-            'Doorgaan naar het volgende punt',
+            'Na een korte stilte doorgaan naar het volgende punt',
           ],
           answer: 'Drie seconden stil blijven en rustig rondkijken',
           why: 'Mensen hebben tijd nodig om na te denken. Wie meteen invult, krijgt nooit hun antwoord.',

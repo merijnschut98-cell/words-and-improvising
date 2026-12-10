@@ -12,7 +12,7 @@ export default {
           options: [
             'Going quiet for a moment at the key point',
             'Talking faster to keep it short',
-            'Repeating the whole story',
+            'Repeating the whole story at the same pace',
             'Talking softer so they listen harder',
           ],
           answer: 'Going quiet for a moment at the key point',
@@ -182,8 +182,8 @@ export default {
       pre: [
         {
           q: 'You often say “um” when you think. What does a listener hear when you simply stay quiet at that spot?',
-          options: ['Someone who is thinking calmly', 'Someone who lost the thread', 'Someone who is bored', 'Someone who has nothing to say'],
-          answer: 'Someone who is thinking calmly',
+          options: ['Someone who sounds calm and sure in the silence', 'Someone who lost the thread in the silence', 'Someone who is bored by the silence', 'Someone who has nothing to say in the silence'],
+          answer: 'Someone who sounds calm and sure in the silence',
           why: 'A short silence usually reads as calm and control. A filler sounds like searching.',
         },
       ],
@@ -291,7 +291,7 @@ export default {
         {
           q: 'Daan’s second take has no more pauses than the first, but sounds better. What is the best explanation here?',
           kind: 'best',
-          options: ['The pauses now sit at his key point', 'He now talks much slower than before', 'His microphone was closer', 'The recording became shorter'],
+          options: ['The pauses now sit at his key point', 'He now talks much slower than before', 'His microphone was closer to his mouth', 'His second take was shorter than the first'],
           answer: 'The pauses now sit at his key point',
           close: 'He now talks much slower than before',
           why: 'What matters is where the pauses sit, not how many there are. They now sit before and after what he wants them to remember.',
@@ -499,7 +499,7 @@ export default {
           options: [
             'After a short moment to think, even if it feels long',
             'Within a second, or you seem unsure',
-            'Only after half a minute',
+            'After about half a minute',
             'As fast as possible, to keep the mood good',
           ],
           answer: 'After a short moment to think, even if it feels long',
@@ -627,7 +627,7 @@ export default {
           options: [
             'Stay quiet for two counts and then calmly say who decides and why',
             'Explain at once why planning left no other choice',
-            'Say you do not know yet and will come back to it',
+            'Say you do not know yet and will come back to the decision',
             'Quietly ignore the question and carry on with the schedule',
           ],
           answer: 'Stay quiet for two counts and then calmly say who decides and why',

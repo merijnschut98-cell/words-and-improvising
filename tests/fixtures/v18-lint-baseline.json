@@ -278,10 +278,5 @@
     "shortstem": 32,
     "echo": 2,
     "nobody": 2
-  },
-  "speak.voice": {
-    "offtopic": 10,
-    "echo": 1,
-    "absolute": 2
   }
 }
