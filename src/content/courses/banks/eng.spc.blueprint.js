@@ -28,8 +28,8 @@ export default {
       4: L(
         ['Meetonzekerheid in een beslissing toepassen: de veiligheidsband van ISO 14253-1, en sparren over %GRR en het klanthandboek.'],
         ['Apply measurement uncertainty in a decision: the ISO 14253-1 guard band, and spar about %GRR and the customer manual.'],
-        ['Een meetwaarde binnen de spec zien als bewijs van conformiteit, ook als hij in de veiligheidsband ligt.', 'Een meetwaarde plus U boven de grens zien als bewijs van afkeur.', 'Een audit gebruiken om het klanthandboek te weerleggen in plaats van het gevraagde getal te geven.'],
-        ['Seeing a reading inside the spec as proof of conformity, even inside the guard band.', 'Seeing a reading plus U beyond the limit as proof of rejection.', 'Using an audit to refute the customer manual instead of giving the figure asked for.'],
+        ['Een meetwaarde binnen de spec zien als bewijs van conformiteit, ook als hij in de veiligheidsband ligt.', 'Dezelfde meetwaarde even sterk laten bewijzen bij een zekere en een onzekere meting.', 'Een audit gebruiken om het klanthandboek te weerleggen in plaats van het gevraagde getal te geven.'],
+        ['Seeing a reading inside the spec as proof of conformity, even inside the guard band.', 'Letting the same reading prove as much with a certain and an uncertain measurement.', 'Using an audit to refute the customer manual instead of giving the figure asked for.'],
       ),
     },
     charts: {
@@ -42,8 +42,8 @@ export default {
       2: L(
         ['De kaart kiezen en onderhouden: een meetwaarde boven een telling, de juiste telkaart, en nieuwe grenzen alleen na een bewuste wijziging.'],
         ['Choose and maintain the chart: a measured value over a count, the right count chart, and new limits only after a deliberate change.'],
-        ['Een grotere steekproef zien als de oplossing voor een p-kaart die op nul staat.', 'Grenzen verbreden of wekelijks herberekenen om signalen te laten verdwijnen.', 'De u-kaart en de c-kaart door elkaar halen.'],
-        ['Seeing a larger sample as the fix for a p chart that sits at zero.', 'Widening limits or recalculating weekly to make signals go away.', 'Mixing up the u chart and the c chart.'],
+        ['Een grotere steekproef zien als de oplossing voor een p-kaart die op nul staat.', 'Grenzen uit een handvol subgroepen als definitief zien, of zonder grenzen lopen tot er 25 zijn.', 'De u-kaart en de c-kaart door elkaar halen.'],
+        ['Seeing a larger sample as the fix for a p chart that sits at zero.', 'Seeing limits from a handful of subgroups as final, or running without limits until 25 are in.', 'Mixing up the u chart and the c chart.'],
       ),
       3: L(
         ['CUSUM en EWMA gebruiken en lezen: geheugen voor kleine verschuivingen, de rol van λ en het dateren van een verschuiving.'],
@@ -94,20 +94,20 @@ export default {
       2: L(
         ['Overbijsturen herkennen en afspraken maken over bijstellen: planmatige slijtagecorrectie, filteren van automatische correcties en niet bijstellen op losse metingen.'],
         ['Recognise tampering and agree rules for adjusting: planned wear compensation, filtering automatic corrections and not adjusting on single readings.'],
-        ['Een fijner display zien als fijnere sturing.', 'Minder vaak bijstellen op losse metingen zien als de oplossing.', 'Minder uitval zien als bewijs dat de spreiding beter werd.'],
-        ['Seeing a finer display as finer control.', 'Seeing less frequent adjustment on single readings as the fix.', 'Seeing lower scrap as proof that the spread improved.'],
+        ['Bijstellen op alleen de zeldzame stukken buiten de spec onschuldig vinden.', 'Minder vaak bijstellen op losse metingen zien als de oplossing.', 'Een reactieplan dat opnieuw meet en doorgaat zien als reageren.'],
+        ['Seeing adjustment on only the rare out-of-spec parts as harmless.', 'Seeing less frequent adjustment on single readings as the fix.', 'Seeing a reaction plan that re-measures and carries on as reacting.'],
       ),
       3: L(
         ['Patronen lezen en de oorzaak vinden: stap, trend, cyclus en losse oorzaak, ook in het meetsysteem, met het proceslogboek als houvast.'],
         ['Read patterns and find the cause: step, trend, cycle and one-off cause, also in the measurement system, with the process log as the anchor.'],
-        ['Een stap alleen aan het proces toeschrijven en niet aan het meetmiddel of de meetwijze.', 'Grenzen herberekenen om een signaal te laten verdwijnen.', 'Een losse oorzaak behandelen als een verandering in het hele proces.'],
-        ['Attributing a step to the process only and not to the gauge or the way of measuring.', 'Recalculating limits to make a signal go away.', 'Treating a one-off cause as a change in the whole process.'],
+        ['Een stap alleen aan het proces toeschrijven en niet aan het meetmiddel of de meetwijze.', 'Een stap door een correctie van een operator zien als een echte procesverschuiving.', 'Een losse oorzaak behandelen als een verandering in het hele proces.'],
+        ['Attributing a step to the process only and not to the gauge or the way of measuring.', 'Seeing a step caused by an operator’s correction as a real process shift.', 'Treating a one-off cause as a change in the whole process.'],
       ),
       4: L(
-        ['Een SPC-programma leiden: reageren op signalen veilig maken en kaarten kiezen op risico, niet op gemak.'],
-        ['Run an SPC programme: make reacting to signals safe and choose charts on risk, not on convenience.'],
-        ['Een operator die stilzet op een meetfout bestraffen.', 'De bevoegdheid om stil te zetten bij de procesengineer leggen of twee signalen eisen.', 'Kaarten kiezen waar de data al beschikbaar is of waar al gemeten wordt.'],
-        ['Reprimanding an operator who stops on a measurement fault.', 'Moving the authority to stop to the process engineer or demanding two signals.', 'Choosing charts where the data are already available or where measuring already happens.'],
+        ['Een SPC-programma leiden: terugkerende oorzaken uit de signaalnotities halen en kaarten kiezen op risico, niet op gemak.'],
+        ['Run an SPC programme: remove repeat causes found in the signal notes and choose charts on risk, not on convenience.'],
+        ['Een hoge reactiegraad met volledige notities zien als bewijs dat niets hoeft te veranderen.', 'Terugkerende meetmiddelsignalen uit de telling halen.', 'Kaarten kiezen waar de data al beschikbaar is of waar al gemeten wordt.'],
+        ['Seeing a high reaction rate with complete notes as proof that nothing needs to change.', 'Dropping repeat gauge signals from the count.', 'Choosing charts where the data are already available or where measuring already happens.'],
       ),
     },
   },
