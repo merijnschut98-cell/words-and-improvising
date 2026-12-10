@@ -571,6 +571,37 @@ test('eng.gridops bank: 40 items, spread over four topics and four levels, kinds
   }
 });
 
+// ---- eng.improve: the practice-test bank (fresh situations, no lesson echo; no calculation items) ----
+
+test('eng.improve bank: 40 items, spread over four topics and four levels, no tell in key length or position', async () => {
+  assert.ok(BANKS.includes('eng.improve'), 'eng.improve is in banklist.js');
+  const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+  const m = MODULES.find((x) => x.id === 'eng.improve');
+  for (const lang of ['en', 'nl']) {
+    const items = (await loadBank('eng.improve', lang)).items;
+    assert.equal(items.length, 40, `${lang}: 40 items`);
+    for (const t of m.topics) {
+      const mine = items.filter((x) => x.topic === t.id);
+      assert.equal(mine.length, 10, `${lang} ${t.id}: ${mine.length} items`);
+      assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+      for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+    }
+    assert.equal(items.filter((x) => x.variant).length, 0, `${lang}: no variants`);
+    assert.equal(calcItems(items).length, 0, `${lang}: no calculation items`);
+    assert.ok(items.every((x) => kindOf(x) !== 'num'), `${lang}: no typed number answers`);
+    // single-answer items: the key is never the unique longest or the unique shortest option, and every position is used about equally
+    const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+    for (const x of single) {
+      const l = x.options.map((o) => o.length); const k = l[x.options.indexOf(x.answer)];
+      assert.ok(!(k === Math.max(...l) && l.filter((n) => n === k).length === 1), `${lang} ${x.id}: key is the unique longest option`);
+      assert.ok(!(k === Math.min(...l) && l.filter((n) => n === k).length === 1), `${lang} ${x.id}: key is the unique shortest option`);
+    }
+    const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+    assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+    const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+    assert.deepEqual(found, [], `${lang}: lint`);
+  }
+});
 
 // ---- Calculation cap (Merijn, 7 Dec): at most 2 calculation items per Engineering bank ----
 test('a calculation item is a num item or a gap whose answer is a number', () => {
