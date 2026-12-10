@@ -109,3 +109,10 @@ Merijn: "These additions aren't high priority, but they do need to be picked up 
 Supabase free plan over its 1 GB: bucket `films` holds 122 films, about 1,057 MB (intros 43 films, 277 MB). Decision (MC): keep intro films only where motion is really needed, the rest become text intros; also remove lesson films the 6 Dec triage marked REMOVE. Merijn chose that the integrator deletes the storage objects via SQL, after the app version without them is live and after showing him the final list. DMAIC (`dmaic-ready`, opus-reviewed) waits for this, because `pm.approach.intro` is an intro film; its upload is on hold.
 
 10 Dec: cleanup built, opus-reviewed and merged together with DMAIC (v487). 41 intros became text intros (`src/content/courses/introtext.js`); kept eng.machining.intro and eng.moulding.intro. Merijn chose (MC) to delete both groups: 41 intros plus 28 lesson films removed from the app on 6 Dec, 69 films, 138 objects, 548.3 MiB; list in `docs/superpowers/plans/2026-12-10-film-storage-cleanup.md`. Merijn still uploads pm.field.lifecycle (nl, en); pm.approach.intro is no longer needed. Follow-up: films a device already downloaded stay in the `vantage-films` cache when they leave the manifest. 10 Dec: Merijn deleted the 69 films in the dashboard (SQL delete is blocked by Supabase's protect_delete). Verified: bucket holds 106 objects, 508.7 MiB; all 53 manifest films present with nl and en (pm.field.lifecycle included), nothing extra. DONE.
+
+### Paused 10 Dec, evening (Merijn: stop, resume after the usage reset)
+Three bank reviews were stopped midway; nothing of theirs is merged. Resume each by sending its agent a message, or restart it from the writer's commit:
+- pm.devops review: writer commit e22296f (worktree agent-ae80cd3d85d19c9c7).
+- eng.reliability review: writer commit fe19c4c (worktree agent-a0433f53bda8b0b6c).
+- eng.spc review: writer commit 33d9ef4 (worktree agent-a7e28eafad9eef9bb).
+After each review: merge with the guard, ledger line, CACHE bump, checks, push.
