@@ -317,3 +317,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Micro-lessons design (fill-in) | opus | 51 | 9 min | 249k | see line above |
 | 2026-12-10 | Calc rewrite eng.power bank | sonnet | 70 | 16 min | 317k | done: 15 counted (+11 hidden) calc items to 2; review next |
 | 2026-12-10 | Calc rewrite eng.fluids bank | sonnet | 63 | 18 min | 331k | done: 17 counted (+13 hidden) calc items to 2; review next |
+| 2026-12-10 | Review transformers calc rewrite | sonnet | ? | ? | ? | merge after fixes: 5 items too close to lessons rewritten, distractors fixed; calc 1; merged |
