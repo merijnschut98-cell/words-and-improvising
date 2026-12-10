@@ -81,12 +81,12 @@ export default {
         "lesson": "pm.measure.map",
         "quote": "Lead time is the elapsed time from start to end, waiting included."
       },
-      "q": "A request has a lead time of 5 working days of 8 hours and a process time of 3 hours. What share of the lead time is process time, in percent?",
-      "number": 7.5,
-      "tolerance": 0.1,
-      "unit": "%",
-      "why": "5 days × 8 hours = 40 hours, and 3 ÷ 40 = 0.075, so 7.5%. The other 92.5% is waiting.",
-      "hint": "Turn the lead time into hours first, then divide."
+      "q": "A claim passes four steps with process times of 10, 25, 5 and 20 minutes. It waits 30, 90 and 55 minutes between the steps. What is the lead time of the claim, in minutes?",
+      "number": 235,
+      "tolerance": 0.5,
+      "unit": "minutes",
+      "why": "The process times add up to 10 + 25 + 5 + 20 = 60 minutes and the waits to 30 + 90 + 55 = 175 minutes. Lead time includes the waiting, so 60 + 175 = 235 minutes, of which only 60 is work.",
+      "hint": "Add the process times and the waiting times."
     },
     {
       "id": "b5",
@@ -471,11 +471,11 @@ export default {
         "lesson": "pm.measure.delivery",
         "quote": "If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse."
       },
-      "q": "A department closes 40 requests a week and has 100 open. After the cut-over 160 are open at the same throughput. By how many weeks does the lead time rise?",
-      "number": 1.5,
+      "q": "The claims desk has 60 open claims and closes 20 a week. After the cut-over to a new system it still has 60 open, but closes only 15 a week. By how many weeks does the lead time rise?",
+      "number": 1,
       "tolerance": 0.1,
       "unit": "weeks",
-      "why": "100 ÷ 40 = 2.5 weeks and 160 ÷ 40 = 4 weeks, so the lead time rises by 1.5 weeks. With a criterion of at most 2.5 weeks the cut-over is not acceptable.",
+      "why": "60 ÷ 20 = 3 weeks before and 60 ÷ 15 = 4 weeks after, so the lead time rises by 1 week. The cut-over must be judged against the criterion, even though the open work did not grow.",
       "hint": "Work out the lead time before and after as open work ÷ throughput."
     },
     {
@@ -577,12 +577,12 @@ export default {
         "lesson": "pm.measure.flowbasics",
         "quote": "If 90 of 100 requests pass the check at once, the FPY of that step is 90%."
       },
-      "q": "Of 80 requests, 72 pass the completeness check at once. What is the first pass yield of the check, in percent?",
-      "number": 90,
+      "q": "A packing desk prepares 200 parcels. For 30 of them the label or the contents must be corrected before they can leave. What is the first pass yield of packing, in percent?",
+      "number": 85,
       "tolerance": 0.1,
       "unit": "%",
-      "why": "72 ÷ 80 = 0.90, so 90%. The 8 requests that go back are the hidden rework.",
-      "hint": "Divide the requests that pass at once by all requests."
+      "why": "200 − 30 = 170 parcels were right at once, and 170 ÷ 200 = 0.85, so 85%. The 30 corrected parcels are hidden rework.",
+      "hint": "Count the parcels that were right the first time, then divide by all parcels."
     },
     {
       "id": "b24",
@@ -641,21 +641,21 @@ export default {
         "quote": "A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending."
       },
       "kind": "all",
-      "q": "Which of these are balancing measures for a project that shortens the quote lead time? Tick all that apply.",
+      "q": "Which of these are balancing measures for a project that shortens the wait for a callback from the service desk? Tick all that apply.",
       "options": [
-        "The share of quotes revised after sending",
-        "The overtime hours of the planners on the quotes",
-        "The share of customer complaints about errors in quotes",
-        "The share of quotes sent within 10 working days",
-        "The % complete and accurate at the completeness check",
-        "The number of requests received per week"
+        "The share of customers who have to call again about the same problem",
+        "The overtime hours of the service agents",
+        "The share of customer complaints about the advice given",
+        "The share of callbacks made within 4 working hours",
+        "The % of calls logged with a complete customer number",
+        "The number of calls received per day"
       ],
       "answers": [
-        "The share of quotes revised after sending",
-        "The overtime hours of the planners on the quotes",
-        "The share of customer complaints about errors in quotes"
+        "The share of customers who have to call again about the same problem",
+        "The overtime hours of the service agents",
+        "The share of customer complaints about the advice given"
       ],
-      "why": "A balancing measure watches what could get worse: revisions, overtime and complaints about errors. The share within 10 days is the outcome measure, the %C&A is a process measure and the requests received is volume."
+      "why": "A balancing measure watches what could get worse: repeat calls, overtime and complaints about the advice. The share within 4 hours is the outcome measure, the complete customer number is a process measure and the calls received is volume."
     },
     {
       "id": "b28",
@@ -665,12 +665,12 @@ export default {
         "lesson": "pm.measure.metrics",
         "quote": "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method)."
       },
-      "q": "A baseline has 80 lead times, sorted from low to high. By the nearest-rank method, the 85th percentile is the value at which position?",
-      "number": 68,
+      "q": "The sponsor wants to promise a quote time that 85% of orders meet. In the baseline of 60 order lead times, sorted from low to high, the 85th percentile by nearest rank is the 51st value: 14 working days. No two lead times are equal. How many of the 60 orders took longer than 14 working days?",
+      "number": 9,
       "tolerance": 0.1,
-      "unit": "position",
-      "why": "0.85 × 80 = 68, so the 68th value when sorted from low to high.",
-      "hint": "Multiply 0.85 by the number of values."
+      "unit": "orders",
+      "why": "The 51st value is the last one within the promise, so 60 − 51 = 9 orders are longer. That is 15%, the share the 85th percentile leaves out.",
+      "hint": "Count the values after the 51st."
     },
     {
       "id": "b29",
@@ -680,12 +680,12 @@ export default {
         "lesson": "pm.measure.money",
         "quote": "At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once."
       },
-      "q": "A line holds 300 crates of work in progress, worth 40 euro each, and finishes 100 crates a day. A project cuts the lead time from 3 to 2 days at the same output. How many euro of cash is freed once?",
-      "number": 4000,
-      "tolerance": 50,
+      "q": "An invoice team finishes 40 invoices a day, and every open invoice ties up 150 euro of unpaid cash. A project cuts the lead time from 10 to 7 days at the same output. How many euro of cash is freed once?",
+      "number": 18000,
+      "tolerance": 100,
       "unit": "euro",
-      "why": "The lead time is 300 ÷ 100 = 3 days. At 2 days the work in progress is 100 × 2 = 200 crates. That is 100 crates fewer, and 100 × 40 = 4,000 euro, released once and not every year.",
-      "hint": "Work out the new work in progress at the same output, then value the crates you no longer hold."
+      "why": "Work in progress is output × lead time: 40 × 10 = 400 invoices before and 40 × 7 = 280 after. That is 120 fewer open invoices, and 120 × 150 = 18,000 euro, released once and not every year.",
+      "hint": "Multiply output by lead time for the work in progress before and after, then value the difference."
     },
     {
       "id": "b30",
@@ -785,12 +785,12 @@ export default {
         "lesson": "pm.measure.agree",
         "quote": "Count the agreement: 17 of 20 the same is 85%."
       },
-      "q": "Two people classify 25 delayed requests and give the same code to 22 of them. What is the agreement, in percent?",
-      "number": 88,
+      "q": "Two inspectors grade 50 photos of damaged parcels as minor or major, and they give a different grade to 7 of them. What is the agreement, in percent?",
+      "number": 86,
       "tolerance": 0.1,
       "unit": "%",
-      "why": "22 ÷ 25 = 0.88, so 88%.",
-      "hint": "Divide the requests with the same code by all requests."
+      "why": "They agree on 50 − 7 = 43 photos, and 43 ÷ 50 = 0.86, so 86%.",
+      "hint": "Subtract the photos they differ on, then divide by all photos."
     },
     {
       "id": "b35",
@@ -856,12 +856,12 @@ export default {
         "lesson": "pm.measure.capability",
         "quote": "If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million."
       },
-      "q": "In a stable baseline, 6 of 50 quotes took longer than 10 working days. How many defects per million opportunities is that?",
-      "number": 120000,
-      "tolerance": 1000,
-      "unit": "DPMO",
-      "why": "6 ÷ 50 = 0.12, so 12% defects, which is 120,000 per million.",
-      "hint": "Work out the share of late quotes, then scale it to one million."
+      "q": "A baseline of 250 claim decisions shows 40,000 defects per million opportunities against the requirement of a decision within 5 working days. How many of the 250 decisions were late?",
+      "number": 10,
+      "tolerance": 0.5,
+      "unit": "decisions",
+      "why": "40,000 per million is 4%, and 4% of 250 is 10 decisions. DPMO is the share of items that miss the requirement, scaled to a million.",
+      "hint": "Scale 40,000 per million back to a percentage first."
     },
     {
       "id": "b39",

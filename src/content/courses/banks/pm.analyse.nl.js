@@ -80,12 +80,12 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Vermenigvuldig score en gewicht en tel op per kandidaat."
       },
-      "q": "Uitkomsten: doorlooptijd (gewicht 8) en klachten (gewicht 4). Een kandidaat scoort 9 op doorlooptijd en 3 op klachten. Wat is zijn totaal?",
-      "number": 84,
+      "q": "Twee uitkomsten scoren de kandidaat-oorzaken van late leveringen: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” scoort 7 en 2, “fout adres” scoort 4 en 9. Wat is het totaal van de kandidaat die bovenaan staat?",
+      "number": 46,
       "tolerance": 0.5,
       "unit": "",
-      "why": "9 × 8 + 3 × 4 = 72 + 12 = 84. Je vermenigvuldigt per uitkomst score en gewicht en telt op.",
-      "hint": "Vermenigvuldig per uitkomst en tel op."
+      "why": "Late ophaling: 7 × 6 + 2 × 2 = 42 + 4 = 46. Fout adres: 4 × 6 + 9 × 2 = 24 + 18 = 42. Late ophaling staat bovenaan met 46, omdat het zware gewicht op betrouwbaarheid het meest telt.",
+      "hint": "Reken het totaal van beide kandidaten uit en neem het hoogste."
     },
     {
       "id": "b5",
@@ -266,12 +266,12 @@ export default {
         "lesson": "pm.analyse.pareto",
         "quote": "Na twee staven zit de lijn op 61%, na drie op 76%: daar buigt ze af, want de volgende staven voegen minder dan 12 procentpunt toe."
       },
-      "q": "Een pareto heeft de staven 45, 25, 15, 10 en 5 (totaal 100). Op welk opgeteld percentage zit de lijn na de derde staaf?",
-      "number": 85,
+      "q": "Een pareto van 80 klachten heeft “late levering” met 32 klachten, “beschadigde goederen” met 24 en vier kleinere staven. Op welk opgeteld percentage zit de lijn na de tweede staaf?",
+      "number": 70,
       "tolerance": 0.5,
       "unit": "%",
-      "why": "45 + 25 + 15 = 85 en 85 ÷ 100 = 85%. De lijn telt de staven van links naar rechts op.",
-      "hint": "Tel de eerste drie staven op."
+      "why": "32 + 24 = 56 en 56 ÷ 80 = 0,70, dus 70%. De lijn telt de staven van links naar rechts op en deelt door het totaal.",
+      "hint": "Tel de eerste twee staven op en deel door 80."
     },
     {
       "id": "b14",
@@ -377,12 +377,12 @@ export default {
         "lesson": "pm.analyse.rescope",
         "quote": "Toets het doel aan de pareto."
       },
-      "q": "Het doel is van 40% naar 20% te late aanvragen, bij 500 aanvragen per half jaar. Nu zijn er 200 te laat. Hoeveel te late aanvragen moeten verdwijnen?",
-      "number": 100,
-      "tolerance": 1,
-      "unit": "",
-      "why": "20% van 500 is 100, dus 200 − 100 = 100 aanvragen moeten verdwijnen: de helft van de huidige te late.",
-      "hint": "Bereken 20% van 500 en trek af van 200."
+      "q": "Het doel is het herwerk terug te brengen van 60 uur per week naar 30. De pareto van het herwerk zet de grootste oorzaak op 22% van de uren en de tweede op 14%. Als je beide oorzaken helemaal wegnam, hoeveel uur herwerk bleef er dan over?",
+      "number": 38.4,
+      "tolerance": 0.2,
+      "unit": "uur",
+      "why": "22% + 14% = 36%, en 36% van 60 is 21,6 uur. 60 − 21,6 = 38,4 uur blijft over, boven het doel van 30, dus deze twee oorzaken halen het niet: stel het doel bij of kijk naar meer oorzaken.",
+      "hint": "Neem het aandeel van de twee staven van 60 uur en trek het af."
     },
     {
       "id": "b20",
@@ -477,12 +477,12 @@ export default {
         "lesson": "pm.analyse.evidence",
         "quote": "Zet het aandeel te late aanvragen per groep naast elkaar, met dezelfde definitie van “te laat”."
       },
-      "q": "Regio Noord heeft 200 aanvragen, waarvan 50 te laat. Regio Zuid heeft 100 aanvragen, waarvan 40 te laat. Welk percentage van Zuid is te laat?",
-      "number": 40,
+      "q": "De dagploeg handelde 300 orders af met 30 fouten. De nachtploeg handelde 80 orders af met 12 fouten. Met hoeveel procentpunt is het foutenpercentage van de nachtploeg hoger dan dat van de dagploeg?",
+      "number": 5,
       "tolerance": 0.2,
-      "unit": "%",
-      "why": "40 ÷ 100 = 40%, tegen 50 ÷ 200 = 25% in Noord. Je deelt per groep door het aantal van die groep.",
-      "hint": "Deel de te late aanvragen door alle aanvragen van die regio."
+      "unit": "punten",
+      "why": "Dag: 30 ÷ 300 = 10%. Nacht: 12 ÷ 80 = 15%. Het verschil is 5 procentpunt. Je deelt per groep door het aantal van die groep, zodat de groepen vergelijkbaar zijn.",
+      "hint": "Reken eerst het foutenpercentage per ploeg uit."
     },
     {
       "id": "b25",
@@ -510,15 +510,15 @@ export default {
         "lesson": "pm.analyse.evidence",
         "quote": "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband."
       },
-      "q": "In een spreidingsdiagram dalen de stippen van linksboven naar rechtsonder, dicht rond een lijn. Wat lees je?",
+      "q": "Een spreidingsdiagram van 15 diensten zet de overuren af tegen het aantal fouten. De stippen stijgen van linksonder naar rechtsboven, maar in een brede wolk. Wat lees je?",
       "options": [
         "Een sterk positief verband",
-        "Een zwak negatief verband",
-        "Een sterk negatief verband",
-        "Geen verband"
+        "Geen verband",
+        "Een zwak positief verband",
+        "Een sterk negatief verband"
       ],
-      "answer": "Een sterk negatief verband",
-      "why": "Dalend en dicht rond een lijn is sterk negatief. Positief zou stijgen betekenen, zwak een brede wolk en geen verband een vlakke wolk."
+      "answer": "Een zwak positief verband",
+      "why": "Stijgend is positief en een brede wolk is zwak. Sterk zou dicht rond een lijn betekenen, negatief dalend en geen verband een vlakke wolk."
     },
     {
       "id": "b27",
@@ -566,12 +566,12 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "Bij de fasepoort van Analyse past de bewijslast bij de kosten van het besluit; je toont onzekerheid eerlijk en vraagt de sponsor vijf besluiten."
       },
-      "q": "Een proef van vier weken met drie tijdelijke ontwerpers kost 3 × € 90.000 × 4/52 (een jaar is 52 weken). Hoeveel is dat in euro’s, afgerond op honderd?",
-      "number": 20800,
+      "q": "Een proef van tien weken gebruikt twee tijdelijke planners tegen € 1.200 per week per persoon, plus één extra softwarelicentie van € 300 voor de hele proef. Hoeveel kost de proef in totaal, in euro’s?",
+      "number": 24300,
       "tolerance": 100,
       "unit": "€",
-      "why": "3 × 90.000 = 270.000 per jaar; × 4/52 = 20.769, afgerond € 20.800. Dat is ongeveer 7,7% van een jaar voor de drie.",
-      "hint": "Reken 270.000 maal 4 gedeeld door 52."
+      "why": "De planners kosten 2 × 1.200 × 10 = 24.000 en de licentie 300, samen € 24.300. Dat is de prijs van het besluit waar de proef over informeert en dat bepaalt hoeveel bewijs je nodig hebt.",
+      "hint": "Reken de kosten van de planners over alle tien weken uit en tel de licentie erbij."
     },
     {
       "id": "b30",
@@ -581,15 +581,15 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "Zeg wat je weet (gemeten, met bron), hoe zeker je bent (“de rij verklaart de wachttijd in acht van tien weken”), wat je niet weet en wat je van mening zou doen veranderen."
       },
-      "q": "Je moet bij de fasepoort melden dat een oorzaak in zes van acht weken werd bevestigd. Welke formulering is het best?",
+      "q": "Een proef met het nieuwe intakeformulier liep in één regio en de retouren daalden in alle zes weken. Welke formulering is bij de fasepoort het best?",
       "options": [
-        "“Het is bewezen dat de oorzaak werkt.”",
-        "“Met 75% zekerheid is de oorzaak juist.”",
-        "“Er zijn enkele aanwijzingen voor de oorzaak, maar we kunnen niets zeggen.”",
-        "“In zes van acht weken bevestigd; in twee weken niet, en we weten nog niet waarom.”"
+        "“Het nieuwe intakeformulier verlaagt de retouren in de hele afdeling.”",
+        "“Het formulier is bewezen effectief, want alle zes weken verbeterden.”",
+        "“Er is een kleine aanwijzing dat het formulier helpt, maar meer onderzoek is nodig.”",
+        "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”"
       ],
-      "answer": "“In zes van acht weken bevestigd; in twee weken niet, en we weten nog niet waarom.”",
-      "why": "Een telling met de uitzondering en wat je niet weet is eerlijk en bruikbaar. “Bewezen” verbergt twee weken, “niets zeggen” helpt de sponsor niet en 75% is schijnprecisie."
+      "answer": "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”",
+      "why": "Een telling met haar grens en wat je niet getest hebt is eerlijk en bruikbaar. De eerste twee beweren meer dan één regio kan laten zien en de derde zegt te weinig om op te besluiten."
     },
     {
       "id": "b31",
@@ -648,12 +648,12 @@ export default {
         "lesson": "pm.analyse.valueadd",
         "quote": "Deel ook door de doorlooptijd: dat is meestal een klein getal."
       },
-      "q": "De doorlooptijd is 80 uur, waarvan 2 uur waarde toevoegend. Welk percentage van de doorlooptijd is waarde toevoegend?",
-      "number": 2.5,
-      "tolerance": 0.1,
+      "q": "Een intake heeft vier stappen van 10, 5, 20 en 15 minuten werk. Alleen de stap van 20 minuten voegt waarde toe voor de klant. Welk percentage van de bewerkingstijd is waarde toevoegend?",
+      "number": 40,
+      "tolerance": 0.2,
       "unit": "%",
-      "why": "2 ÷ 80 = 0,025, dus 2,5%. De rest, 97,5%, is wachten, noodzakelijk of verspilling.",
-      "hint": "Deel 2 door 80."
+      "why": "De bewerkingstijd is 10 + 5 + 20 + 15 = 50 minuten en 20 ÷ 50 = 0,40, dus 40%. Dat is het aandeel van het werk; het aandeel van de doorlooptijd is door het wachten veel kleiner.",
+      "hint": "Tel de vier stappen op en deel de waarde toevoegende stap door dat totaal."
     },
     {
       "id": "b34",
@@ -663,12 +663,12 @@ export default {
         "lesson": "pm.analyse.waiting",
         "quote": "Komen aanvragen gelijkmatig binnen en pakt ontwerp ze eens per week op, dan wacht een aanvraag gemiddeld de helft van vijf werkdagen: 2,5 dagen, 20 uur."
       },
-      "q": "Aanvragen komen gelijkmatig binnen en een team pakt ze om de twee weken op, over tien werkdagen. Hoeveel werkdagen wacht een aanvraag gemiddeld op de batch?",
-      "number": 5,
-      "tolerance": 0.1,
-      "unit": "days",
-      "why": "De helft van tien werkdagen is 5 werkdagen. Een kortere overdracht, dagelijks, geeft een halve dag.",
-      "hint": "Neem de helft van het interval."
+      "q": "Een koerier haalt pakketten om de 3 uur op bij een depot en de pakketten komen gelijkmatig binnen. Als de koerier om de 90 minuten komt, met hoeveel minuten daalt dan de gemiddelde wachttijd op de ophaling?",
+      "number": 45,
+      "tolerance": 0.5,
+      "unit": "minuten",
+      "why": "De helft van 180 minuten is 90 minuten; de helft van 90 minuten is 45. De gemiddelde wachttijd daalt met 45 minuten: het interval halveren halveert de wachttijd.",
+      "hint": "De gemiddelde wachttijd is het halve interval, ervoor en erna."
     },
     {
       "id": "b35",
@@ -775,12 +775,12 @@ export default {
         "lesson": "pm.analyse.future",
         "quote": "Ruimte kost geld en koopt doorlooptijd."
       },
-      "q": "Een team heeft 60 uur vraag per week. Hoeveel uur capaciteit is nodig voor een bezetting van 75%?",
-      "number": 80,
-      "tolerance": 0.3,
-      "unit": "hours",
-      "why": "60 ÷ 0,75 = 80 uur. Ruimte van 20 uur kost geld en koopt een kortere wachttijd.",
-      "hint": "Deel de vraag door 0,75."
+      "q": "Bij een bezetting van 90% heeft een stap een gemiddelde wachttijd van 6 dagen. De wachttijd groeit met de factor bezetting ÷ (1 − bezetting), die 9 is bij 90% en 3 bij 75%. Welke wachttijd verwacht je bij 75%, voor hetzelfde werk?",
+      "number": 2,
+      "tolerance": 0.1,
+      "unit": "dagen",
+      "why": "De factor daalt van 9 naar 3, dus tot een derde, en de wachttijd daalt mee: 6 ÷ 3 = 2 dagen. Dat koopt de ruimte, tegen de prijs van de uren die onbenut blijven.",
+      "hint": "Deel de wachttijd door dezelfde verhouding als de twee factoren."
     }
   ]
 };

@@ -81,12 +81,12 @@ export default {
         "lesson": "pm.measure.map",
         "quote": "Doorlooptijd is de verstreken tijd van begin tot eind, wachttijd inbegrepen."
       },
-      "q": "Een aanvraag heeft een doorlooptijd van 5 werkdagen van 8 uur en een bewerkingstijd van 3 uur. Welk deel van de doorlooptijd is bewerkingstijd, in procent?",
-      "number": 7.5,
-      "tolerance": 0.1,
-      "unit": "%",
-      "why": "5 dagen × 8 uur = 40 uur, en 3 ÷ 40 = 0,075, dus 7,5%. De andere 92,5% is wachten.",
-      "hint": "Reken de doorlooptijd eerst om naar uren en deel dan."
+      "q": "Een claim doorloopt vier stappen met bewerkingstijden van 10, 25, 5 en 20 minuten. Tussen de stappen wacht hij 30, 90 en 55 minuten. Wat is de doorlooptijd van de claim, in minuten?",
+      "number": 235,
+      "tolerance": 0.5,
+      "unit": "minuten",
+      "why": "De bewerkingstijden zijn samen 10 + 25 + 5 + 20 = 60 minuten en het wachten is 30 + 90 + 55 = 175 minuten. Doorlooptijd is inclusief wachttijd, dus 60 + 175 = 235 minuten, waarvan maar 60 werk is.",
+      "hint": "Tel de bewerkingstijden en de wachttijden op."
     },
     {
       "id": "b5",
@@ -471,11 +471,11 @@ export default {
         "lesson": "pm.measure.delivery",
         "quote": "Staan er na de overgang bij dezelfde doorvoer 150 open, dan is de doorlooptijd 5 weken en dus slechter."
       },
-      "q": "Een dienst sluit 40 aanvragen per week af en heeft er 100 openstaan. Na de overgang staan er bij dezelfde doorvoer 160 open. Met hoeveel weken stijgt de doorlooptijd?",
-      "number": 1.5,
+      "q": "De schadedienst heeft 60 openstaande claims en sluit er 20 per week af. Na de overgang naar een nieuw systeem staan er nog steeds 60 open, maar worden er maar 15 per week afgesloten. Met hoeveel weken stijgt de doorlooptijd?",
+      "number": 1,
       "tolerance": 0.1,
       "unit": "weken",
-      "why": "100 ÷ 40 = 2,5 weken en 160 ÷ 40 = 4 weken, dus de doorlooptijd stijgt met 1,5 week. Met een criterium van ten hoogste 2,5 weken is de overgang niet aanvaardbaar.",
+      "why": "60 ÷ 20 = 3 weken ervoor en 60 ÷ 15 = 4 weken erna, dus de doorlooptijd stijgt met 1 week. De overgang moet aan het criterium worden getoetst, ook al is het openstaande werk niet gegroeid.",
       "hint": "Reken de doorlooptijd voor en na uit met openstaand werk ÷ doorvoer."
     },
     {
@@ -578,12 +578,12 @@ export default {
         "lesson": "pm.measure.flowbasics",
         "quote": "Als 90 van de 100 aanvragen de controle meteen halen, is de FPY van die stap 90%."
       },
-      "q": "Van 80 aanvragen komen er 72 in één keer door de volledigheidscontrole. Wat is de first pass yield van de controle, in procent?",
-      "number": 90,
+      "q": "Een inpakbalie maakt 200 pakketten klaar. Bij 30 ervan moet het etiket of de inhoud worden gecorrigeerd voordat ze weg kunnen. Wat is de first pass yield van het inpakken, in procent?",
+      "number": 85,
       "tolerance": 0.1,
       "unit": "%",
-      "why": "72 ÷ 80 = 0,90, dus 90%. De 8 aanvragen die terugkomen zijn het verborgen herwerk.",
-      "hint": "Deel de aanvragen die in één keer doorkomen door alle aanvragen."
+      "why": "200 − 30 = 170 pakketten waren meteen goed en 170 ÷ 200 = 0,85, dus 85%. De 30 gecorrigeerde pakketten zijn het verborgen herwerk.",
+      "hint": "Tel de pakketten die de eerste keer goed waren en deel door alle pakketten."
     },
     {
       "id": "b24",
@@ -642,21 +642,21 @@ export default {
         "quote": "Een tegenmaat is wat slechter kan worden door de verandering, zoals het aandeel offertes dat na verzending is herzien."
       },
       "kind": "all",
-      "q": "Welke van deze zijn tegenmaten voor een project dat de doorlooptijd van offertes verkort? Kies alle juiste antwoorden.",
+      "q": "Welke van deze zijn tegenmaten voor een project dat de wachttijd op een terugbelverzoek bij de servicedesk verkort? Kies alle juiste antwoorden.",
       "options": [
-        "Het aandeel offertes dat na verzending is herzien",
-        "De overuren van de planners bij de offertes",
-        "Het aandeel klachten van klanten over fouten in offertes",
-        "Het aandeel offertes dat binnen 10 werkdagen is verstuurd",
-        "Het % compleet en juist bij de volledigheidscontrole",
-        "Het aantal offertes dat per week wordt verstuurd"
+        "Het aandeel klanten dat voor hetzelfde probleem opnieuw moet bellen",
+        "De overuren van de medewerkers van de servicedesk",
+        "Het aandeel klachten van klanten over het gegeven advies",
+        "Het aandeel terugbelverzoeken dat binnen 4 werkuur is afgehandeld",
+        "Het % gesprekken dat met een compleet klantnummer is vastgelegd",
+        "Het aantal gesprekken dat per dag binnenkomt"
       ],
       "answers": [
-        "Het aandeel offertes dat na verzending is herzien",
-        "De overuren van de planners bij de offertes",
-        "Het aandeel klachten van klanten over fouten in offertes"
+        "Het aandeel klanten dat voor hetzelfde probleem opnieuw moet bellen",
+        "De overuren van de medewerkers van de servicedesk",
+        "Het aandeel klachten van klanten over het gegeven advies"
       ],
-      "why": "Een tegenmaat bewaakt wat slechter kan worden: herzieningen, overuren en klachten over fouten. Het aandeel binnen 10 dagen is de uitkomstmaat, het %C&A is een procesmaat en de binnengekomen aanvragen zijn volume."
+      "why": "Een tegenmaat bewaakt wat slechter kan worden: herhaalde telefoontjes, overuren en klachten over het advies. Het aandeel binnen 4 uur is de uitkomstmaat, het complete klantnummer is een procesmaat en het aantal gesprekken is volume."
     },
     {
       "id": "b28",
@@ -666,12 +666,12 @@ export default {
         "lesson": "pm.measure.metrics",
         "quote": "Met 20 offertes gesorteerd van laag naar hoog is het 85e percentiel de 17e waarde (0,85 × 20 = 17, de nearest-rank-methode)."
       },
-      "q": "Een nulmeting heeft 80 doorlooptijden, gesorteerd van laag naar hoog. Volgens de nearest-rank-methode staat het 85e percentiel op welke positie?",
-      "number": 68,
+      "q": "De sponsor wil een offertetijd beloven die 85% van de orders haalt. In de nulmeting van 60 doorlooptijden van orders, gesorteerd van laag naar hoog, is het 85e percentiel volgens nearest rank de 51e waarde: 14 werkdagen. Geen twee doorlooptijden zijn gelijk. Hoeveel van de 60 orders duurden langer dan 14 werkdagen?",
+      "number": 9,
       "tolerance": 0.1,
-      "unit": "positie",
-      "why": "0,85 × 80 = 68, dus de 68e waarde als je van laag naar hoog sorteert.",
-      "hint": "Vermenigvuldig 0,85 met het aantal waarden."
+      "unit": "orders",
+      "why": "De 51e waarde is de laatste binnen de belofte, dus 60 − 51 = 9 orders zijn langer. Dat is 15%, het aandeel dat het 85e percentiel buiten beschouwing laat.",
+      "hint": "Tel de waarden na de 51e."
     },
     {
       "id": "b29",
@@ -681,12 +681,12 @@ export default {
         "lesson": "pm.measure.money",
         "quote": "Bij constante throughput zegt de wet van Little dat een kortere doorlooptijd het onderhanden werk met hetzelfde aandeel verkleint, en de voorraad die je niet meer houdt is eenmalig vrijgekomen geld."
       },
-      "q": "Een lijn heeft 300 kratten onderhanden werk van elk 40 euro en maakt 100 kratten per dag af. Een project verkort de doorlooptijd van 3 naar 2 dagen bij dezelfde output. Hoeveel euro cash komt er eenmalig vrij?",
-      "number": 4000,
-      "tolerance": 50,
+      "q": "Een factuurteam rondt 40 facturen per dag af en elke openstaande factuur houdt 150 euro aan onbetaald geld vast. Een project verkort de doorlooptijd van 10 naar 7 dagen bij dezelfde output. Hoeveel euro cash komt er eenmalig vrij?",
+      "number": 18000,
+      "tolerance": 100,
       "unit": "euro",
-      "why": "De doorlooptijd is 300 ÷ 100 = 3 dagen. Bij 2 dagen is het onderhanden werk 100 × 2 = 200 kratten. Dat zijn er 100 minder en 100 × 40 = 4.000 euro, eenmalig vrijgekomen en niet elk jaar.",
-      "hint": "Reken uit hoeveel onderhanden werk er bij dezelfde output overblijft en waardeer dan de kratten die je niet meer vasthoudt."
+      "why": "Onderhanden werk is output × doorlooptijd: 40 × 10 = 400 facturen ervoor en 40 × 7 = 280 erna. Dat zijn er 120 minder en 120 × 150 = 18.000 euro, eenmalig vrijgekomen en niet elk jaar.",
+      "hint": "Vermenigvuldig output en doorlooptijd voor het onderhanden werk ervoor en erna en waardeer dan het verschil."
     },
     {
       "id": "b30",
@@ -786,12 +786,12 @@ export default {
         "lesson": "pm.measure.agree",
         "quote": "Tel de overeenstemming: 17 van de 20 gelijk is 85%."
       },
-      "q": "Twee mensen delen 25 vertraagde aanvragen in en geven 22 ervan dezelfde code. Wat is de overeenstemming, in procent?",
-      "number": 88,
+      "q": "Twee inspecteurs beoordelen 50 foto’s van beschadigde pakketten als licht of zwaar en geven bij 7 ervan een verschillend oordeel. Wat is de overeenstemming, in procent?",
+      "number": 86,
       "tolerance": 0.1,
       "unit": "%",
-      "why": "22 ÷ 25 = 0,88, dus 88%.",
-      "hint": "Deel de aanvragen met dezelfde code door alle aanvragen."
+      "why": "Ze zijn het eens over 50 − 7 = 43 foto’s en 43 ÷ 50 = 0,86, dus 86%.",
+      "hint": "Trek de foto’s af waarop ze verschillen en deel door alle foto’s."
     },
     {
       "id": "b35",
@@ -857,12 +857,12 @@ export default {
         "lesson": "pm.measure.capability",
         "quote": "Zijn 30 van de 40 offertes binnen, dan is dat 75%, dus 25% defecten: 250.000 per miljoen."
       },
-      "q": "In een stabiele nulmeting duurden 6 van de 50 offertes langer dan 10 werkdagen. Hoeveel defecten per miljoen kansen is dat?",
-      "number": 120000,
-      "tolerance": 1000,
-      "unit": "DPMO",
-      "why": "6 ÷ 50 = 0,12, dus 12% defecten, dat is 120.000 per miljoen.",
-      "hint": "Reken het aandeel late offertes uit en reken dat om naar een miljoen."
+      "q": "Een nulmeting van 250 schadebeslissingen laat 40.000 defecten per miljoen kansen zien ten opzichte van de eis van een beslissing binnen 5 werkdagen. Hoeveel van de 250 beslissingen waren te laat?",
+      "number": 10,
+      "tolerance": 0.5,
+      "unit": "beslissingen",
+      "why": "40.000 per miljoen is 4%, en 4% van 250 is 10 beslissingen. DPMO is het aandeel items dat de eis mist, omgerekend naar een miljoen.",
+      "hint": "Reken 40.000 per miljoen eerst terug naar een percentage."
     },
     {
       "id": "b39",

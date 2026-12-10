@@ -80,12 +80,12 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Multiply score by weight and add up per candidate."
       },
-      "q": "Outputs: lead time (weight 8) and complaints (weight 4). A candidate scores 9 on lead time and 3 on complaints. What is its total?",
-      "number": 84,
+      "q": "Two outputs score the candidate causes of late deliveries: delivery reliability (weight 6) and cost of rework (weight 2). “Late pickup” scores 7 and 2, “wrong address” scores 4 and 9. What is the total of the candidate that ranks first?",
+      "number": 46,
       "tolerance": 0.5,
       "unit": "",
-      "why": "9 × 8 + 3 × 4 = 72 + 12 = 84. You multiply score and weight per output and add up.",
-      "hint": "Multiply per output and add up."
+      "why": "Late pickup: 7 × 6 + 2 × 2 = 42 + 4 = 46. Wrong address: 4 × 6 + 9 × 2 = 24 + 18 = 42. Late pickup ranks first with 46, because the heavy weight on reliability counts most.",
+      "hint": "Work out the total of both candidates and take the highest."
     },
     {
       "id": "b5",
@@ -266,12 +266,12 @@ export default {
         "lesson": "pm.analyse.pareto",
         "quote": "After two bars the line is at 61%, after three at 76%: it bends there, because the next bars each add less than 12 percentage points."
       },
-      "q": "A pareto has the bars 45, 25, 15, 10 and 5 (total 100). At which cumulative percentage is the line after the third bar?",
-      "number": 85,
+      "q": "A pareto of 80 complaints has “late delivery” with 32 complaints, “damaged goods” with 24 and four smaller bars. At which cumulative percentage is the line after the second bar?",
+      "number": 70,
       "tolerance": 0.5,
       "unit": "%",
-      "why": "45 + 25 + 15 = 85 and 85 ÷ 100 = 85%. The line adds up the bars from left to right.",
-      "hint": "Add the first three bars."
+      "why": "32 + 24 = 56 and 56 ÷ 80 = 0.70, so 70%. The line adds up the bars from left to right and divides by the total.",
+      "hint": "Add the first two bars and divide by 80."
     },
     {
       "id": "b14",
@@ -377,12 +377,12 @@ export default {
         "lesson": "pm.analyse.rescope",
         "quote": "Check the goal against the pareto."
       },
-      "q": "The goal is to go from 40% to 20% late requests, with 500 requests per half year. Now 200 are late. How many late requests must disappear?",
-      "number": 100,
-      "tolerance": 1,
-      "unit": "",
-      "why": "20% of 500 is 100, so 200 − 100 = 100 requests must disappear: half of the current late ones.",
-      "hint": "Compute 20% of 500 and subtract from 200."
+      "q": "The goal is to cut rework from 60 hours a week to 30. The pareto of the rework puts the biggest cause at 22% of the hours and the second at 14%. If you removed both causes completely, how many hours of rework would remain?",
+      "number": 38.4,
+      "tolerance": 0.2,
+      "unit": "hours",
+      "why": "22% + 14% = 36%, and 36% of 60 is 21.6 hours. 60 − 21.6 = 38.4 hours remain, above the goal of 30, so these two causes cannot deliver it: rescope the goal or look at more causes.",
+      "hint": "Take the share of the two bars of 60 hours and subtract it."
     },
     {
       "id": "b20",
@@ -477,12 +477,12 @@ export default {
         "lesson": "pm.analyse.evidence",
         "quote": "Put the share of late requests per group side by side, with the same definition of “late”."
       },
-      "q": "Region North has 200 requests, of which 50 are late. Region South has 100 requests, of which 40 are late. What percentage of South is late?",
-      "number": 40,
+      "q": "The day shift handled 300 orders with 30 errors. The night shift handled 80 orders with 12 errors. By how many percentage points is the error rate of the night shift higher than that of the day shift?",
+      "number": 5,
       "tolerance": 0.2,
-      "unit": "%",
-      "why": "40 ÷ 100 = 40%, against 50 ÷ 200 = 25% in North. You divide per group by the number of that group.",
-      "hint": "Divide the late requests by all requests of that region."
+      "unit": "points",
+      "why": "Day: 30 ÷ 300 = 10%. Night: 12 ÷ 80 = 15%. The difference is 5 percentage points. You divide per group by the number of that group, so the groups can be compared.",
+      "hint": "Work out the error rate per shift first."
     },
     {
       "id": "b25",
@@ -510,15 +510,15 @@ export default {
         "lesson": "pm.analyse.evidence",
         "quote": "If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation."
       },
-      "q": "In a scatter plot the dots fall from top left to bottom right, close around a line. What do you read?",
+      "q": "A scatter plot of 15 shifts shows the overtime hours against the number of errors. The dots rise from bottom left to top right, but in a wide cloud. What do you read?",
       "options": [
         "A strong positive relation",
-        "A weak negative relation",
-        "A strong negative relation",
-        "No relation"
+        "No relation",
+        "A weak positive relation",
+        "A strong negative relation"
       ],
-      "answer": "A strong negative relation",
-      "why": "Falling and close around a line is strong negative. Positive would mean rising, weak a wide cloud and no relation a flat cloud."
+      "answer": "A weak positive relation",
+      "why": "Rising means positive and a wide cloud means weak. Strong would mean the dots lie close to a line, negative would mean falling and no relation a flat cloud."
     },
     {
       "id": "b27",
@@ -566,12 +566,12 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "At the Analyse tollgate the burden of proof matches the cost of the decision; you show uncertainty honestly and ask the sponsor for five decisions."
       },
-      "q": "A four-week pilot with three temporary designers costs 3 × €90,000 × 4/52 (a year is 52 weeks). How much is that in euros, rounded to a hundred?",
-      "number": 20800,
+      "q": "A pilot of ten weeks uses two temporary planners at €1,200 a week each, plus one extra software licence at €300 for the whole pilot. How much does the pilot cost in total, in euros?",
+      "number": 24300,
       "tolerance": 100,
       "unit": "€",
-      "why": "3 × 90,000 = 270,000 a year; × 4/52 = 20,769, rounded €20,800. That is about 7.7% of a year for the three.",
-      "hint": "Compute 270,000 times 4 divided by 52."
+      "why": "The planners cost 2 × 1,200 × 10 = 24,000 and the licence 300, together €24,300. That is the price of the decision the pilot informs, which sets how much evidence you need.",
+      "hint": "Work out the planners’ cost for all ten weeks and add the licence."
     },
     {
       "id": "b30",
@@ -581,15 +581,15 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "Say what you know (measured, with source), how sure you are (“the queue explains the wait in eight of ten weeks”), what you do not know and what would change your mind."
       },
-      "q": "At the tollgate you must report that a cause was confirmed in six of eight weeks. Which phrasing is best?",
+      "q": "A pilot of the new intake form ran in one region only, and the returns fell in all six weeks. At the tollgate, which phrasing is best?",
       "options": [
-        "“It is proven that the cause works.”",
-        "“With 75% certainty the cause is right.”",
-        "“There are some indications of the cause, but we cannot say anything.”",
-        "“Confirmed in six of eight weeks; in two weeks not, and we do not yet know why.”"
+        "“The new intake form lowers returns in the whole department.”",
+        "“The form is proven to work, since all six weeks improved.”",
+        "“There is a small indication that the form helps, but more research is needed.”",
+        "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”"
       ],
-      "answer": "“Confirmed in six of eight weeks; in two weeks not, and we do not yet know why.”",
-      "why": "A count with the exception and what you do not know is honest and usable. “Proven” hides two weeks, “cannot say anything” does not help the sponsor and 75% is false precision."
+      "answer": "“In one region the returns fell in all six weeks; the other regions we have not tested yet.”",
+      "why": "A count with its limit and what you did not test is honest and usable. The first two claim more than one region can show, and the third says too little for the sponsor to decide."
     },
     {
       "id": "b31",
@@ -648,12 +648,12 @@ export default {
         "lesson": "pm.analyse.valueadd",
         "quote": "Also divide by the lead time: that is usually a small number."
       },
-      "q": "The lead time is 80 hours, of which 2 hours is value-adding. What percentage of the lead time is value-adding?",
-      "number": 2.5,
-      "tolerance": 0.1,
+      "q": "An intake has four steps of 10, 5, 20 and 15 minutes of work. Only the step of 20 minutes adds value for the customer. What percentage of the process time is value-adding?",
+      "number": 40,
+      "tolerance": 0.2,
       "unit": "%",
-      "why": "2 ÷ 80 = 0.025, so 2.5%. The rest, 97.5%, is waiting, necessary work or waste.",
-      "hint": "Divide 2 by 80."
+      "why": "The process time is 10 + 5 + 20 + 15 = 50 minutes, and 20 ÷ 50 = 0.40, so 40%. That is the share of the work; the share of the lead time is much smaller because of the waiting.",
+      "hint": "Add the four steps and divide the value-adding step by that total."
     },
     {
       "id": "b34",
@@ -663,12 +663,12 @@ export default {
         "lesson": "pm.analyse.waiting",
         "quote": "If requests arrive evenly and design picks them up once a week, a request waits on average half of five working days: 2.5 days, 20 hours."
       },
-      "q": "Requests arrive evenly and a team picks them up every two weeks, over ten working days. How many working days does a request wait on average for the batch?",
-      "number": 5,
-      "tolerance": 0.1,
-      "unit": "days",
-      "why": "Half of ten working days is 5 working days. A shorter hand-off, daily, gives half a day.",
-      "hint": "Take half the interval."
+      "q": "A courier collects parcels from a depot every 3 hours, and parcels arrive evenly. If the courier comes every 90 minutes instead, by how many minutes does the average wait for the pickup drop?",
+      "number": 45,
+      "tolerance": 0.5,
+      "unit": "minutes",
+      "why": "Half of 180 minutes is 90 minutes; half of 90 minutes is 45. The average wait drops by 45 minutes: halving the interval halves the wait.",
+      "hint": "The average wait is half the interval, before and after."
     },
     {
       "id": "b35",
@@ -775,12 +775,12 @@ export default {
         "lesson": "pm.analyse.future",
         "quote": "Spare capacity costs money and buys lead time."
       },
-      "q": "A team has 60 hours of demand per week. How many hours of capacity are needed for a utilisation of 75%?",
-      "number": 80,
-      "tolerance": 0.3,
-      "unit": "hours",
-      "why": "60 ÷ 0.75 = 80 hours. Slack of 20 hours costs money and buys a shorter wait.",
-      "hint": "Divide the demand by 0.75."
+      "q": "At a utilisation of 90% a step has an average wait of 6 days. The wait grows with the factor utilisation ÷ (1 − utilisation), which is 9 at 90% and 3 at 75%. What wait do you expect at 75%, for the same work?",
+      "number": 2,
+      "tolerance": 0.1,
+      "unit": "days",
+      "why": "The factor falls from 9 to 3, so to a third, and the wait falls with it: 6 ÷ 3 = 2 days. That is what the spare capacity buys, at the price of the hours that stay unused.",
+      "hint": "Divide the wait by the same ratio as the two factors."
     }
   ]
 };
