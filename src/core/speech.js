@@ -37,6 +37,29 @@ const Recognition = typeof window !== 'undefined'
 
 export const speechSupported = !!Recognition;
 
+// On-device recognition (Speaking pilot, Q5). Where the browser says it can recognise this language on the
+// phone (SpeechRecognition.available with processLocally), rounds use it, so the audio does not go to a
+// server. 'available': ready; 'downloadable': the language pack is not there yet (rounds stay as they are);
+// 'unavailable': the browser has no on-device option; 'unknown': it has the switch but cannot tell.
+export const speechTag = (lang) => (lang === 'nl' ? 'nl-NL' : 'en-US');
+export async function onDeviceStatus(lang, Ctor = Recognition) {
+  if (!Ctor) return 'unavailable';
+  try {
+    if (typeof Ctor.available === 'function') {
+      const r = await Ctor.available({ langs: [speechTag(lang)], processLocally: true });
+      if (r === 'available') return 'available';
+      if (r === 'downloadable' || r === 'downloading' || r === 'after-download') return 'downloadable';
+      return 'unavailable';
+    }
+    return Ctor.prototype && 'processLocally' in Ctor.prototype ? 'unknown' : 'unavailable';
+  } catch { return 'unknown'; }
+}
+const localSeen = {};
+export async function refreshOnDevice(lang) { const r = await onDeviceStatus(lang); localSeen[lang] = r; return r; }
+export const onDeviceKnown = (lang) => localSeen[lang] || 'unknown';
+// The voice lessons use no recognition at all unless on-device recognition is confirmed for the language.
+export const voiceRecognitionAllowed = (status) => status === 'available';
+
 // Does this engine take a MediaStreamTrack (start(audioTrack))? Calls start()
 // with an ended clone of the track: a supporting engine throws InvalidStateError
 // and starts nothing; an older one ignores the argument and starts on the mic,
@@ -70,7 +93,8 @@ export function createRecognizer({ lang, onText, onError, track = null }) {
 
   function spawn() {
     rec = new Recognition();
-    rec.lang = lang === 'nl' ? 'nl-NL' : 'en-US';
+    rec.lang = speechTag(lang);
+    if (onDeviceKnown(lang) === 'available') { try { rec.processLocally = true; } catch { /* the engine keeps its own way */ } }
     rec.continuous = true;
     rec.interimResults = true;
     rec.onresult = (e) => {

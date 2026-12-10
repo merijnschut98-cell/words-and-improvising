@@ -18,9 +18,18 @@ function micShareNote(t) {
   if (tested === true) return null;
   return h('p', { class: 'note mic-share-note' }, t(tested === false ? 'micShareAndroid' : 'micShareAndroidTest'));
 }
-import { speechSupported } from '../core/speech.js';
+import { speechSupported, refreshOnDevice, onDeviceKnown } from '../core/speech.js';
 import { REVIEW_CAPS, reviewCapOf } from '../core/coursereview.js';
 import { readFlags, removeFlag, clearFlags, flagKey, flagText } from '../core/testgen.js';
+
+// What happens to the audio when speech recognition is used (Speaking pilot, Q5). The line follows what the
+// browser says about this language and updates when it answers; voice lessons use no recognition at all.
+function recognitionNote(t, lang) {
+  if (!speechSupported) return h('p', { class: 'muted small recognition-note' }, t('recogNone'));
+  const p = h('p', { class: 'muted small recognition-note' }, t(`recog_${onDeviceKnown(lang)}`));
+  refreshOnDevice(lang).then((r) => { p.textContent = t(`recog_${r}`); }, () => {});
+  return p;
+}
 
 export function renderSettings(app, _params, root) {
   const t = app.t;
@@ -222,7 +231,8 @@ export function renderSettings(app, _params, root) {
         toggle(!!s.voiceStats, (e) => set({ voiceStats: e.target.checked }), t('voiceStats'), h('p', { class: 'muted small' }, t('voiceStatsHelp'))),
         // One note for both toggles: on Android they share the mic with live
         // recognition only where the recogniser takes a track (tested in a round).
-        micShareNote(t)),
+        micShareNote(t),
+        recognitionNote(t, app.lang)),
       group('appearance',
         segmented(THEMES.includes(s.theme) ? s.theme : 'auto', THEMES.map((th) => [th, t(`theme_${th}`)]), (v) => set({ theme: v }, true)),
         h('p', { class: 'muted small' }, t('themeHelp')),

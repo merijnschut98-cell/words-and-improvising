@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sessionText, joinText } from '../src/core/speech.js';
+import { sessionText, joinText, onDeviceStatus, voiceRecognitionAllowed, speechTag } from '../src/core/speech.js';
 
 const r = (transcript, isFinal) => Object.assign([{ transcript }], { isFinal });
 
@@ -100,4 +100,25 @@ test('probeTrackInput: an engine that ignores the argument starts on the mic, so
   assert.equal(probeTrackInput(null), false);
   assert.equal(probeTrackInput({ kind: 'audio' }), false); // no clone(): cannot test
   delete globalThis.window;
+});
+
+test('on-device recognition: only a browser that says "available" for the language counts as on the phone', async () => {
+  const withAvail = (answer) => ({ available: async (o) => { assert.deepEqual(o, { langs: ['nl-NL'], processLocally: true }); return answer; } });
+  assert.equal(await onDeviceStatus('nl', withAvail('available')), 'available');
+  assert.equal(await onDeviceStatus('nl', withAvail('downloadable')), 'downloadable');
+  assert.equal(await onDeviceStatus('nl', withAvail('downloading')), 'downloadable');
+  assert.equal(await onDeviceStatus('nl', withAvail('unavailable')), 'unavailable');
+  assert.equal(await onDeviceStatus('nl', { available: async () => { throw new Error('x'); } }), 'unknown');
+  // an engine with the switch but no way to ask is not confirmed
+  function Old() {}
+  Old.prototype.processLocally = false;
+  assert.equal(await onDeviceStatus('en', Old), 'unknown');
+  assert.equal(await onDeviceStatus('en', function Plain() {}), 'unavailable');
+  assert.equal(await onDeviceStatus('en', undefined), 'unavailable');
+  assert.equal(speechTag('en'), 'en-US');
+});
+
+test('voice lessons use recognition only when on-device recognition is confirmed', () => {
+  for (const s of ['downloadable', 'unavailable', 'unknown', undefined]) assert.equal(voiceRecognitionAllowed(s), false);
+  assert.equal(voiceRecognitionAllowed('available'), true);
 });
