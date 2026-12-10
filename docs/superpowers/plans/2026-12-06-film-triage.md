@@ -352,3 +352,55 @@ Scope: lesson films only (every `film:` in `src/content/courses/pm/*.nl.js` and 
 - **Engineering: as listed.** The 26 REMOVE rows come off; the rest stay.
 - Next task (one agent, sonnet): remove the films from those lessons (lesson `film:` fields, `textfirst.js` entries no longer needed, film tests, SHELL and manifest only where a film is no longer used anywhere), make sure each lesson still reads well as text (the teach blocks carry what the film carried; add a picture where a static structure helps, rule 5.2), then a review. Keep the film folders and pages in git history; delete the built pages and VTTs from the app only if nothing references them. Unfinished films (no rendered video) that stay get rendered later; those that go need nothing.
 - Done (6 Dec): removal merged into the main branch (CACHE v425). Open: the DMAIC branch `claude/dmaic-backup` still has `pm.field.lifecycle` and `pm.approach.intro` (both intro/field films, outside this triage) and will need a merge with this removal when it lands.
+
+## Module intro films, triaged (10 Dec)
+
+Storage was over its limit (Merijn, 10 Dec). Rule applied: an intro film stays only where a moving process is the core and one picture cannot show it. Most intros walk the topics and end on a map, which is a static structure, so they become a text introduction (`src/content/courses/introtext.js`, shown on the module screen). Field films (`*.field.*`) are out of scope and stay.
+
+| intro film | decision | reason |
+|---|---|---|
+| `eng.cost.intro` | TEXT | cost build-up and investment appraisal are tables and a cash-flow picture; static |
+| `eng.cyber.intro` | TEXT | zones, a guarded link, the law and an incident plan; a zone map is static |
+| `eng.drawings.intro` | TEXT | reading a drawing is a still document; control loops are one block diagram |
+| `eng.flow.intro` | TEXT | topics are four ideas (takt, bottleneck, OEE, changeover) and the closing map; a yamazumi and a loss tree are static pictures |
+| `eng.fluids.intro` | TEXT | pump curve, heat exchanger and steam are curves and diagrams; the pipe layout fits one picture |
+| `eng.gridbasics.intro` | TEXT | kWh to 380 kV, roles and money, congestion are a one-line grid picture plus text; static |
+| `eng.gridops.intro` | TEXT | the connection process and outage handling are a sequence of steps; a numbered list does the job |
+| `eng.gridplanning.intro` | TEXT | forecasts, N-1, investment plan and flexibility are charts and a decision; static |
+| `eng.improve.intro` | TEXT | root cause tools, PDCA, A3 and kaizen are diagrams and a cycle; static |
+| `eng.industry40.intro` | TEXT | data quality, dashboards, integration and AI are a pipeline diagram; static |
+| `eng.itbasics.intro` | TEXT | network, server, database and API are a layered diagram; static |
+| `eng.joining.intro` | TEXT | six ways of joining compared: a table of methods with a picture each; the moving arc and spot lessons carry their own films |
+| `eng.lines.intro` | TEXT | line layout, robots, poka-yoke and a business case are structures and a calculation; static |
+| `eng.machining.intro` | KEEP | a part being cut from a block by tools that move; chip, tool path and workpiece are a moving, three-dimensional picture a static map cannot give. |
+| `eng.maintenance.intro` | TEXT | strategies, TPM, planning and KPIs are a list and a loop; static |
+| `eng.mechanics.intro` | TEXT | forces, tests and fatigue are shown well by one picture each; the lessons that need motion have their own film |
+| `eng.moulding.intro` | KEEP | one press cycle in time (close, inject, hold, cool, open, eject); plastic flowing into a mould and the order of the phases is the content. |
+| `eng.ot.intro` | TEXT | ISA-95 and Purdue are layers of one map; static |
+| `eng.power.intro` | TEXT | kW, motors, drives and air are formulas and a single-line picture; the rotating field has its own lesson film |
+| `eng.process.intro` | TEXT | a process flow diagram and a mass balance are static structures; the flow through the plant fits in one diagram |
+| `eng.quality.intro` | TEXT | tolerances, capability, control charts and risk are definitions and charts; nothing moves |
+| `eng.reliability.intro` | TEXT | bathtub curve, FMECA table and RCM logic are static charts and tables |
+| `eng.safety.intro` | TEXT | risk, lockout, machine safety and culture are rules and steps; a numbered list does the job |
+| `eng.spc.intro` | TEXT | measurement systems, control charts and capability are charts; static |
+| `eng.switchgear.intro` | TEXT | devices, installations, protection and the five rules are structures and steps; static |
+| `eng.transformers.intro` | TEXT | transformer, loading, cable and connection: structure and condition, one picture each; static |
+| `pm.agile.intro` | TEXT | mindset, Scrum, backlog and Kanban are a loop and a board; the moving board has its own lesson film |
+| `pm.approach.intro` | TEXT | a route, a method choice and tools; a map and a table |
+| `pm.close.intro` | TEXT | proving results, handover, retrospective are steps and documents; static |
+| `pm.consult.intro` | TEXT | proposal, relationship, ethics and growth are a story and a list; people talking |
+| `pm.devops.intro` | TEXT | a pipeline and DORA numbers are one diagram; the moving pipeline has its own lesson film |
+| `pm.formats.intro` | TEXT | meeting formats are a table; people talking is not motion |
+| `pm.intake.intro` | TEXT | question to proposal is a list of steps and documents; static |
+| `pm.itproject.intro` | TEXT | requirements, vendor choice, go-live and adoption are lists and a timeline; static |
+| `pm.land.intro` | TEXT | standard work, handover, sustaining and benefits are steps; static |
+| `pm.lead.intro` | TEXT | influence, feedback and coaching are conversations; people talking |
+| `pm.negotiate.intro` | TEXT | interests, alternatives, trades are a conversation; people talking |
+| `pm.outside.intro` | TEXT | questions and working with experts are conversations; people talking |
+| `pm.plan.intro` | TEXT | WBS, schedule, estimates and risk are four static pictures |
+| `pm.portfolio.intro` | TEXT | programmes, priorities and gates are a table and a map; static |
+| `pm.run.intro` | TEXT | steering, change control, meetings, escalation are routines and lists; static |
+| `pm.scaled.intro` | TEXT | SAFe train and PI planning are a structure; static |
+| `pm.stuck.intro` | TEXT | diagnosis, politics and restarting are a conversation and a checklist; people talking |
+
+Count: 2 kept, 41 dropped (43 intro films before). The 24 Engineering and 17 Projects intros that go were 5 to 9 MB each. Pm.measure, pm.analyse and pm.perform never had an intro film; they get a text introduction as well, so every module opens the same way.

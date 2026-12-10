@@ -3325,7 +3325,9 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   const pm = q.locator('.module-screen');
   await pm.waitFor();
   if (!(await pm.locator('.module-field', { hasText: 'Mensen en invloed' }).count())) throw new Error('no field label');
-  if (await pm.locator('.film-step, .module-intro-title').count()) throw new Error('a module without an intro shows a film');
+  // Film cleanup (10 Dec): no film, but the text introduction with its start line.
+  if (await pm.locator('.film-step, .module-intro video').count()) throw new Error('a module without an intro shows a film');
+  await pm.locator('.module-intro-text .module-intro-start').waitFor({ timeout: 5000 });
   if (!(await pm.locator('.module-intro-text').innerText()).trim()) throw new Error('no blurb');
   if (!(await pm.locator('.topic-row').count())) throw new Error('no topics');
   await onePrimary(q, 'module screen without an intro');
