@@ -1383,7 +1383,6 @@ export default {
     {
       id: 'eng.gridbasics.roles',
       gist: 'Een netbeheerder sluit aan, transporteert, onderhoudt, herstelt storingen en plant het net; hij verkoopt geen energie en staat onder toezicht van de ACM.',
-      film: 'eng.gridbasics.congestion',
       title: 'Wat een netbeheerder doet',
       pre: [
         {
@@ -1393,17 +1392,52 @@ export default {
           why: 'Leveranciers verkopen energie; de netbeheerder transporteert het en onderhoudt het net.',
         },
       ],
-      teach: [
-        'Een regionale netbeheerder heeft vijf kerntaken: klanten aansluiten; elektriciteit (en vaak gas) naar ze transporteren; het net onderhouden zodat het veilig en betrouwbaar blijft; storingen verhelpen, dag en nacht; en het net van de toekomst plannen en bouwen. Elke twee jaar publiceert hij een investeringsplan dat laat zien wat hij gaat bouwen.\n\nHij verkoopt geen energie: dat doen energieleveranciers zoals Eneco of Vattenfall, en die kies je zelf.',
-        'De meeste storingen ontstaan in het MS- en LS-net: een graafmachine raakt een kabel, een oude mof (joint, de verbinding tussen twee kabelstukken) begeeft het, een zekering slaat door.\n\nHet Nederlandse net is een van de betrouwbaarste van Europa: in 2025 zat een klant door onvoorziene onderbrekingen gemiddeld zo’n 23 minuten zonder stroom (23,4, Netbeheer Nederland); gepland werk kwam daar met zo’n 27 minuten bovenop (27,2). Netbeheerders sturen op de jaarlijkse uitvalduur per klant, in de wandeling de uitvalminuten.',
-        'Een netbeheerder is een gereguleerd monopolie: elk heeft zijn eigen gebied, en klanten kunnen niet kiezen. De ACM (Autoriteit Consument & Markt), de toezichthouder, bepaalt hoeveel inkomsten ze via de tarieven mogen halen, legt de technische en aansluitregels vast in de codes, en controleert de kwaliteit.\n\nSinds 1 januari 2026 geeft de nieuwe Energiewet het wettelijke kader; die verving de Elektriciteitswet 1998 (meer in de les over wetten en codes).',
-        'De aandelen zijn publiek: provincies en gemeenten zijn eigenaar van de regionale netbeheerders, en volgens de wet mogen die niet aan private partijen verkocht worden. Omdat de netbeheerders miljarden moeten investeren in de energietransitie, is de Staat ook kapitaal gaan inbrengen, bijvoorbeeld bij Stedin.\n\nTenneT is eigendom van de Staat. Reken op politieke aandacht: tarieven, wachtrijen en investeringstempo zijn landelijk nieuws.',
-        'Het werk verandert snel. Door de energietransitie sluiten netbeheerders meer aan en bouwen ze meer dan ooit, terwijl monteurs en materiaal schaars zijn; de sector komt duizenden monteurs tekort.\n\nDaarom zijn ze zo bezig met standaardiseren, werk in grotere pakketten plannen en elk uur efficiëntie in het veld. Een scherpe vraag voor elk verbeterproject: waar gaat de dag van een monteur echt naartoe?',
+      parts: [
+        {
+          id: 'tasks',
+          title: 'Vijf taken, geen energieverkoop',
+          teach: [
+            'Een regionale netbeheerder heeft vijf kerntaken: klanten aansluiten; elektriciteit (en vaak gas) naar ze transporteren; het net onderhouden zodat het veilig en betrouwbaar blijft; storingen verhelpen, dag en nacht; en het net van de toekomst plannen en bouwen. Elke twee jaar publiceert hij een investeringsplan dat laat zien wat hij gaat bouwen.\n\nHij verkoopt geen energie: dat doen energieleveranciers zoals Eneco of Vattenfall, en die kies je zelf.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'outage',
+          title: 'Storingen en uitvalminuten',
+          teach: [
+            'De meeste storingen ontstaan in het MS- en LS-net: een graafmachine raakt een kabel, een oude mof (joint, de verbinding tussen twee kabelstukken) begeeft het, een zekering slaat door.\n\nHet Nederlandse net is een van de betrouwbaarste van Europa: in 2025 zat een klant door onvoorziene onderbrekingen gemiddeld zo’n 23 minuten zonder stroom (23,4, Netbeheer Nederland); gepland werk kwam daar met zo’n 27 minuten bovenop (27,2). Netbeheerders sturen op de jaarlijkse uitvalduur per klant, in de wandeling de uitvalminuten.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een regionale netbeheerder heeft 2,8 miljoen klanten. In een jaar tellen de storingen op tot 70 miljoen klantminuten, vooral door storingen in MS-kabels.\n\nEén grote MS-storing waarbij 3.000 klanten 90 minuten zonder stroom zitten, is al 270.000 klantminuten. Daarom telt het zo om de meeste klanten snel terug te schakelen, nog voordat de kabel gerepareerd is.',
+          },
+          ask: ['r2', 'r0'],
+        },
+        {
+          id: 'monopoly',
+          title: 'Een gereguleerd monopolie',
+          teach: [
+            'Een netbeheerder is een gereguleerd monopolie: elk heeft zijn eigen gebied, en klanten kunnen niet kiezen. De ACM (Autoriteit Consument & Markt), de toezichthouder, bepaalt hoeveel inkomsten ze via de tarieven mogen halen, legt de technische en aansluitregels vast in de codes, en controleert de kwaliteit.\n\nSinds 1 januari 2026 geeft de nieuwe Energiewet het wettelijke kader; die verving de Elektriciteitswet 1998 (meer in de les over wetten en codes).',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'owners',
+          title: 'Wie de netbeheerders bezit',
+          teach: [
+            'De aandelen zijn publiek: provincies en gemeenten zijn eigenaar van de regionale netbeheerders, en volgens de wet mogen die niet aan private partijen verkocht worden. Omdat de netbeheerders miljarden moeten investeren in de energietransitie, is de Staat ook kapitaal gaan inbrengen, bijvoorbeeld bij Stedin.\n\nTenneT is eigendom van de Staat. Reken op politieke aandacht: tarieven, wachtrijen en investeringstempo zijn landelijk nieuws.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'work',
+          title: 'Waar de uren naartoe gaan',
+          teach: [
+            'Het werk verandert snel. Door de energietransitie sluiten netbeheerders meer aan en bouwen ze meer dan ooit, terwijl monteurs en materiaal schaars zijn; de sector komt duizenden monteurs tekort.\n\nDaarom zijn ze zo bezig met standaardiseren, werk in grotere pakketten plannen en elk uur efficiëntie in het veld. Een scherpe vraag voor elk verbeterproject: waar gaat de dag van een monteur echt naartoe?',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een regionale netbeheerder heeft 2,8 miljoen klanten. In een jaar tellen de storingen op tot 70 miljoen klantminuten, vooral door storingen in MS-kabels. Gemiddeld per klant: 70.000.000 / 2.800.000 = 25 minuten.\n\nEén grote MS-storing waarbij 3.000 klanten 90 minuten zonder stroom zitten, is al 3.000 × 90 = 270.000 klantminuten. Daarom telt het zo om de meeste klanten snel terug te schakelen, nog voordat de kabel gerepareerd is.',
-      },
       said: 'Wat engineers zeggen: “We verkopen geen enkele kWh. We transporteren het, we sluiten aan, en we repareren het als het stukgaat.”',
       recall: [
         {
@@ -1415,22 +1449,74 @@ export default {
           why: '50.000.000 / 2.000.000 = 25 minuten.',
         },
         {
-          q: 'Wat doet de ACM voor netbeheerders?',
-          options: ['Ze bouwt de onderstations van de netbeheerders', 'Ze verkoopt stroom aan huishoudens en aan bedrijven in Nederland', 'Ze bepaalt inkomsten en regels, en controleert kwaliteit', 'Ze beheert het 380 kV-net van Nederland'],
-          answer: 'Ze bepaalt inkomsten en regels, en controleert kwaliteit',
-          why: 'De ACM houdt toezicht op de netbeheerders, die een monopolie hebben.',
+          q: 'Een klant vindt dat haar regionale netbeheerder te veel rekent, en ze kan niet overstappen naar een andere. Wie bepaalt hoeveel de netbeheerder mag verdienen?',
+          options: [
+            'Haar energieleverancier, in haar contract',
+            'De netbeheerder zelf, in overleg met zijn klanten',
+            'De ACM, via toegestane inkomsten en regels',
+            'TenneT, als landelijke netbeheerder',
+          ],
+          answer: 'De ACM, via toegestane inkomsten en regels',
+          why: 'Een regionale netbeheerder is een gereguleerd monopolie, dus klanten kunnen niet overstappen. De ACM bepaalt hoeveel inkomsten hij via de tarieven mag halen, legt de regels vast en controleert de kwaliteit.',
         },
         {
-          q: 'Waar ontstaan de meeste storingen voor klanten?',
-          options: ['Bij de centrales die de stroom opwekken', 'In het 380 kV-net van TenneT', 'In apparaten achter de meter', 'In het MS- en LS-net'],
+          q: 'Een straat zit een uur zonder stroom. Waar is de storing het waarschijnlijkst begonnen?',
+          options: ['Bij de centrales die de stroom opwekken', 'In het 380 kV-net van TenneT', 'Achter de meter, in de eigen bedrading van de klant', 'In het MS- en LS-net'],
           answer: 'In het MS- en LS-net',
-          why: 'Kabelschade, kapotte moffen en doorgeslagen zekeringen in het regionale net veroorzaken de meeste storingen.',
+          why: 'Kabelschade, kapotte moffen en doorgeslagen zekeringen in het regionale MS- en LS-net veroorzaken de meeste storingen.',
         },
         {
-          q: 'Wie zijn de eigenaren van de Nederlandse regionale netbeheerders?',
-          options: ['Energieleveranciers', 'Provincies en gemeenten', 'Buitenlandse investeerders', 'TenneT'],
-          answer: 'Provincies en gemeenten',
-          why: 'Ze zijn publiek eigendom en mogen volgens de wet niet geprivatiseerd worden; de Staat is recent ook kapitaal gaan inbrengen.',
+          q: 'Een particulier fonds wil een regionale netbeheerder kopen. Wie is nu eigenaar, en mogen die verkopen?',
+          options: [
+            'Energieleveranciers, die mogen verkopen als de ACM instemt',
+            'Provincies en gemeenten; volgens de wet mogen ze niet aan private partijen verkopen',
+            'Buitenlandse banken en fondsen, die aan een particuliere koper mogen verkopen',
+            'TenneT, dat over een verkoop beslist',
+          ],
+          answer: 'Provincies en gemeenten; volgens de wet mogen ze niet aan private partijen verkopen',
+          why: 'De regionale netbeheerders zijn publiek eigendom en mogen volgens de wet niet geprivatiseerd worden; de Staat is recent ook kapitaal gaan inbrengen.',
+        },
+        {
+          q: 'Een bewoner belt een regionale netbeheerder met vijf verzoeken. Welke daarvan zijn werk van de netbeheerder? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een nieuw huis heeft een aansluiting nodig',
+            'Een straat zit zonder stroom nadat een graafmachine een kabel raakte',
+            'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt',
+            'De bewoner wil een lagere prijs per kWh',
+            'De bewoner wil een vast contract voor twee jaar',
+          ],
+          answers: [
+            'Een nieuw huis heeft een aansluiting nodig',
+            'Een straat zit zonder stroom nadat een graafmachine een kabel raakte',
+            'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt',
+          ],
+          why: 'Aansluiten, storingen verhelpen en het net onderhouden zijn taken van de netbeheerder. De prijs per kWh en het contract horen bij de energieleverancier, die de energie verkoopt en die je zelf kiest.',
+        },
+        {
+          q: 'Het herstellen van storingen duurt bij een netbeheerder langer dan gepland, en monteurs zijn schaars. Wat is de beste eerste vraag voor een verbeteringenieur?',
+          kind: 'best',
+          options: [
+            'Waar gaan de uren voor het herstel naartoe: reistijd, de fout zoeken, wachten op onderdelen of de reparatie zelf?',
+            'Kan het herstelwerk in grotere pakketten worden gepland, zodat er minder ritten nodig zijn?',
+            'Kunnen we meer monteurs aannemen van andere netbeheerders in de buurt?',
+            'Welke leverancier levert het materiaal het snelst?',
+          ],
+          answer: 'Waar gaan de uren voor het herstel naartoe: reistijd, de fout zoeken, wachten op onderdelen of de reparatie zelf?',
+          close: 'Kan het herstelwerk in grotere pakketten worden gepland, zodat er minder ritten nodig zijn?',
+          why: 'Zoek eerst uit waar de tijd echt blijft. Grotere werkpakketten kunnen best helpen, maar pas als je weet waar de uren weglekken. Aannemen is lastig als monteurs schaars zijn, en de kabelprijs verklaart geen traag herstel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke partij aan wat ze doet.',
+          kind: 'match',
+          pairs: [
+            ['Energieleverancier', 'Verkoopt je energie, en die kies je zelf'],
+            ['Regionale netbeheerder', 'Sluit aan, transporteert, onderhoudt en herstelt het net'],
+            ['ACM', 'Bepaalt inkomsten en regels, en controleert kwaliteit'],
+          ],
+          why: 'De leverancier verkoopt de energie. De regionale netbeheerder beheert het net en verhelpt storingen. De ACM houdt toezicht op het monopolie van de netbeheerders.',
         },
       ],
       situation: {
@@ -1459,47 +1545,134 @@ export default {
       pre: [
         {
           q: 'Een bedrijf vraagt een aansluiting aan in een gebied waar het net in de piek vol zit. Wat moet de netbeheerder volgens de wet?',
-          options: ['Weigeren, want het net zit vol', 'De aanvraag doorsturen naar de ACM voor een besluit', 'Aansluiten, maar transport beperken als er echt geen ruimte is', 'Aansluiten en altijd volledig transporteren, wat het ook mag kosten'],
+          options: [
+            'Weigeren, want het net zit vol',
+            'De aanvraag doorsturen naar de ACM voor een besluit',
+            'Aansluiten, maar transport beperken als er echt geen ruimte is',
+            'Aansluiten en altijd volledig transporteren, wat het ook mag kosten',
+          ],
           answer: 'Aansluiten, maar transport beperken als er echt geen ruimte is',
           why: 'Aansluiten moet altijd; transport mag de netbeheerder weigeren of beperken als er redelijkerwijs geen capaciteit is.',
         },
       ],
-      teach: [
-        'Het wettelijke kader is sinds 1 januari 2026 de Energiewet. Die verving op dezelfde dag de Elektriciteitswet 1998 en de Gaswet, en zet Europese regels om in Nederlandse wet. Onder de wet hangt het Energiebesluit, met uitwerkingen.\n\nIn oudere contracten, beleidsstukken en presentaties zie je nog de Elektriciteitswet. Vraag bij elke regel uit een oud document of hij onder de Energiewet nog zo geldt.',
-        'De technische en commerciële spelregels staan in codes die de ACM vaststelt. Met een besluit van 5 februari 2026, in werking sinds 21 februari, verving de ACM de oude codes: de Netcode elektriciteit, het regelboek voor aansluiten, transport en congestiemanagement, heet nu Systeemcode elektriciteit 2026. Daarnaast zijn er de Tarievencode elektriciteit 2026 (de opbouw van tarieven) en de Begrippencode elektriciteit 2026 (de definities).\n\nVeel mensen zeggen nog “de Netcode”. De netbeheerders stellen samen codewijzigingen voor via Netbeheer Nederland, hun brancheorganisatie; de ACM beslist.',
-        'Twee plichten staan centraal. De aansluitplicht (duty to connect): wie een aansluiting vraagt, krijgt die, binnen een redelijke termijn. De transportplicht (duty to transport): de netbeheerder moet ook transporteren, maar mag dat weigeren als er redelijkerwijs geen capaciteit is.\n\nDaarom kun je in een congestiegebied wel een aansluiting krijgen, maar geen of beperkte transportcapaciteit (transport capacity). Dat verschil tussen aansluiting en transport is de bron van veel verwarring bij klanten.',
-        'De wet regelt ook wie wat mag. Splitsing (unbundling): een netbeheerder mag niet in één groep zitten met productie of levering van energie. Daarom gingen Enexis en Essent, Liander en Nuon, en Stedin en Eneco tussen 2009 en 2017 uit elkaar. Een netbeheerder moet onafhankelijk zijn en elke klant onder dezelfde regels behandelen.\n\nDe ACM houdt toezicht en kan boetes opleggen; een klant met een geschil kan bij de ACM terecht.',
-        'In de praktijk botsen veel verbeterideeën op een code, zoals een nieuw soort contract of een andere volgorde in de wachtrij. Dan is de route een codewijziging, en dat duurt maanden. Experts discussiëren of de codes snel genoeg meebewegen met de netcongestie; de ACM heeft de laatste jaren veel nieuwe regels versneld vastgesteld.\n\nEen scherpe vraag: “Is dit een interne afspraak die we zelf kunnen veranderen, of staat het in de code?”',
+      parts: [
+        {
+          id: 'act',
+          title: 'De Energiewet',
+          teach: [
+            'Het wettelijke kader is sinds 1 januari 2026 de Energiewet. Die verving op dezelfde dag de Elektriciteitswet 1998 en de Gaswet, en zet Europese regels om in Nederlandse wet. Onder de wet hangt het Energiebesluit, met uitwerkingen.\n\nIn oudere contracten, beleidsstukken en presentaties zie je nog de Elektriciteitswet. Vraag bij elke regel uit een oud document of hij onder de Energiewet nog zo geldt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'codes',
+          title: 'De codes van de ACM',
+          teach: [
+            'De technische en commerciële spelregels staan in codes die de ACM vaststelt. Met een besluit van 5 februari 2026, in werking sinds 21 februari, verving de ACM de oude codes: de Netcode elektriciteit, het regelboek voor aansluiten, transport en congestiemanagement, heet nu Systeemcode elektriciteit 2026. Daarnaast zijn er de Tarievencode elektriciteit 2026 (de opbouw van tarieven) en de Begrippencode elektriciteit 2026 (de definities).\n\nVeel mensen zeggen nog “de Netcode”. De netbeheerders stellen samen codewijzigingen voor via Netbeheer Nederland, hun brancheorganisatie; de ACM beslist.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'duties',
+          title: 'Twee plichten: aansluiten, transport',
+          teach: [
+            'Twee plichten staan centraal. De aansluitplicht (duty to connect): wie een aansluiting vraagt, krijgt die, binnen een redelijke termijn. De transportplicht (duty to transport): de netbeheerder moet ook transporteren, maar mag dat weigeren als er redelijkerwijs geen capaciteit is.\n\nDaarom kun je in een congestiegebied wel een aansluiting krijgen, maar geen of beperkte transportcapaciteit (transport capacity). Dat verschil tussen aansluiting en transport is de bron van veel verwarring bij klanten.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'unbundling',
+          title: 'Splitsing en gelijke behandeling',
+          teach: [
+            'De wet regelt ook wie wat mag. Splitsing (unbundling): een netbeheerder mag niet in één groep zitten met productie of levering van energie. Daarom gingen Enexis en Essent, Liander en Nuon, en Stedin en Eneco tussen 2009 en 2017 uit elkaar. Een netbeheerder moet onafhankelijk zijn en elke klant onder dezelfde regels behandelen.\n\nDe ACM houdt toezicht en kan boetes opleggen; een klant met een geschil kan bij de ACM terecht.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'codechange',
+          title: 'Wet, code of afspraak?',
+          teach: [
+            'In de praktijk botsen veel verbeterideeën op een code, zoals een nieuw soort contract of een andere volgorde in de wachtrij. Dan is de route een codewijziging, en dat duurt maanden. Experts discussiëren of de codes snel genoeg meebewegen met de netcongestie; de ACM heeft de laatste jaren veel nieuwe regels versneld vastgesteld.\n\nEen scherpe vraag: “Is dit een interne afspraak die we zelf kunnen veranderen, of staat het in de code?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een tuinder in het Westland wil een warmtepomp van 2 MW en vraagt een zwaardere aansluiting aan bij Westland Infra. Het gebied heeft geen ruimte meer voor extra afname.\n\nStap 1, aansluiting: de netbeheerder moet de aansluiting maken, binnen een redelijke termijn. Stap 2, transport: in de piek is er geen ruimte, dus de extra transportcapaciteit komt op de wachtrij, of de tuinder krijgt een contract met beperkingen. Stap 3, regels: welke contracten mogen en hoe de wachtrij werkt, staat in de Systeemcode; de volgorde volgt het prioriteringskader van de ACM.\n\nDe tuinder hoort dus “ja” en “nee” tegelijk. Leg uit waarom.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een tuinder in het Westland wil een warmtepomp van 2 MW en vraagt een zwaardere aansluiting aan bij Westland Infra. Het gebied heeft geen ruimte meer voor extra afname.\n\nStap 1, aansluiting: de netbeheerder moet de aansluiting maken, binnen een redelijke termijn. Stap 2, transport: in de piek is er geen ruimte, dus de extra transportcapaciteit komt op de wachtrij, of de tuinder krijgt een contract met beperkingen. Stap 3, regels: welke contracten mogen en hoe de wachtrij werkt, staat in de Systeemcode; de volgorde volgt het prioriteringskader van de ACM.\n\nDe tuinder hoort dus “ja” en “nee” tegelijk. Leg uit waarom.',
-      },
       said: 'Wat engineers zeggen: “Aansluiten moeten we altijd. Transporteren alleen als er ruimte is. Dat verschil moeten we elke klant uitleggen.”',
       recall: [
         {
-          q: 'Welke wet geeft sinds 1 januari 2026 het kader voor netbeheerders?',
-          options: ['De Elektriciteitswet 1998', 'De Omgevingswet', 'De Warmtewet', 'De Energiewet'],
-          answer: 'De Energiewet',
-          why: 'De Energiewet verving op 1 januari 2026 de Elektriciteitswet 1998 en de Gaswet.',
+          q: 'Een beleidsstuk uit 2024 noemt een regel “onder de Elektriciteitswet”. Wat doe je voordat je erop leunt?',
+          options: [
+            'Je gebruikt hem zoals hij er staat: regels uit een oudere wet blijven gelden',
+            'Je checkt of hij onder de Energiewet, die de oude wet verving, nog zo geldt',
+            'Je laat hem vallen: de Energiewet schrapte de regels van de oude wetten',
+            'Je vraagt de ACM om een oordeel, want de ACM leest oude wetten voor netbeheerders',
+          ],
+          answer: 'Je checkt of hij onder de Energiewet, die de oude wet verving, nog zo geldt',
+          why: 'De Energiewet verving op 1 januari 2026 de Elektriciteitswet 1998 en de Gaswet, dus een regel uit een oud document toets je aan de nieuwe wet. Veel regels gelden nog, maar dat mag je niet aannemen.',
         },
         {
-          q: 'Hoe heet de vroegere Netcode elektriciteit sinds 21 februari 2026?',
-          options: ['Tarievencode elektriciteit 2026', 'Begrippencode elektriciteit 2026', 'Systeemcode elektriciteit 2026', 'Aansluitcode elektriciteit 2026'],
+          q: 'In een aanbesteding uit 2025 staat dat congestiecontracten de “Netcode” volgen. Onder welke naam zoek je die regels nu?',
+          options: [
+            'Tarievencode elektriciteit 2026',
+            'Begrippencode elektriciteit 2026',
+            'Systeemcode elektriciteit 2026',
+            'Aansluitcode elektriciteit 2026',
+          ],
           answer: 'Systeemcode elektriciteit 2026',
           why: 'De ACM verving de codes met een besluit van 5 februari 2026, in werking op 21 februari; de regels voor aansluiten, transport en congestiemanagement staan nu in de Systeemcode.',
         },
         {
-          q: 'Wat is het verschil tussen de aansluitplicht en de transportplicht?',
-          options: ['Aansluiten moet altijd; transport kan beperkt worden bij tekort', 'Ze betekenen hetzelfde, alleen staan ze in een andere wet', 'Transport moet altijd; aansluiten mag geweigerd worden bij drukte', 'Aansluitplicht geldt voor gas, transportplicht alleen voor stroom'],
-          answer: 'Aansluiten moet altijd; transport kan beperkt worden bij tekort',
-          why: 'Daarom kan een klant in een congestiegebied wel een aansluiting krijgen maar geen of beperkt transport.',
+          q: 'Een tuinder in een congestiegebied vraagt een zwaardere aansluiting aan. De netbeheerder zegt: “Ja voor de aansluiting, maar beperkt transport.” Wat is de beste uitleg van dat antwoord?',
+          kind: 'best',
+          options: [
+            'De aansluitplicht staat vast; de transportplicht mag beperkt worden als er redelijkerwijs geen ruimte is',
+            'Verwijs de tuinder naar de ACM, want die beslist over transport',
+            'De netbeheerder mag ook de aansluiting weigeren zolang het net vol zit',
+            'Transport moet volledig geleverd worden, dus de netbeheerder heeft het mis',
+          ],
+          answer: 'De aansluitplicht staat vast; de transportplicht mag beperkt worden als er redelijkerwijs geen ruimte is',
+          close: 'Verwijs de tuinder naar de ACM, want die beslist over transport',
+          why: 'Beide plichten gelden tegelijk: de aansluiting is verschuldigd, het transport mag beperkt worden als er redelijkerwijs geen capaciteit is. De ACM kan bij een geschil helpen, maar de uitleg begint daar niet.',
         },
         {
-          q: 'Waarom mag een netbeheerder geen stroom verkopen?',
-          options: ['Omdat netbeheerders zelf geen stroom kunnen opwekken', 'Door splitsing: net en levering horen niet in één groep', 'Omdat de ACM de stroomprijs voor hen vaststelt', 'Omdat TenneT namens hen alle stroom in Nederland inkoopt'],
-          answer: 'Door splitsing: net en levering horen niet in één groep',
-          why: 'De wet scheidt het monopolie op het net van de markt voor productie en levering, zodat de netbeheerder iedereen gelijk behandelt.',
+          q: 'Een netbeheerder wil de klanten in zijn gebied ook een eigen energiecontract aanbieden. Welke regel staat dat in de weg?',
+          options: [
+            'Netbeheerders kunnen zelf geen stroom opwekken',
+            'Splitsing: net en levering horen niet in één groep',
+            'Klanten kunnen hun netbeheerder niet kiezen',
+            'TenneT koopt de stroom voor hen in',
+          ],
+          answer: 'Splitsing: net en levering horen niet in één groep',
+          why: 'De wet scheidt het monopolie op het net van de markt voor productie en levering, zodat de netbeheerder iedereen onder dezelfde regels behandelt.',
+        },
+        {
+          q: 'Een regionale netbeheerder bedenkt vijf ideeën. Welke kan hij zelf invoeren, zonder wijziging van de code? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een nieuwe interne checklist om aanvragen sneller te behandelen',
+            'Een interne afspraak over hoe het werk wordt gepland',
+            'Een nieuw soort transportcontract dat de code niet kent',
+            'Een andere volgorde in de wachtrij dan de code en het prioriteringskader geven',
+            'Een andere tariefopbouw dan in de Tarievencode elektriciteit 2026',
+          ],
+          answers: ['Een nieuwe interne checklist om aanvragen sneller te behandelen', 'Een interne afspraak over hoe het werk wordt gepland'],
+          why: 'Interne afspraken en werkwijzen mag de netbeheerder zelf veranderen. Een nieuw soort contract, een andere volgorde in de wachtrij en een andere tariefopbouw staan in de codes, dus daarvoor is een codewijziging nodig.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke behoefte aan de code waarin je het vindt.',
+          kind: 'match',
+          pairs: [
+            ['Hoe de tarieven zijn opgebouwd', 'Tarievencode elektriciteit 2026'],
+            ['Wat een vakterm betekent', 'Begrippencode elektriciteit 2026'],
+            ['De regels voor aansluiten, transport en congestiemanagement', 'Systeemcode elektriciteit 2026'],
+          ],
+          why: 'Sinds 21 februari 2026 zijn er drie codes: de Systeemcode voor aansluiten, transport en congestie, de Tarievencode voor de tarieven en de Begrippencode voor de termen.',
         },
       ],
       situation: {
@@ -1528,51 +1701,153 @@ export default {
       pre: [
         {
           q: 'Een fabriek heeft een aansluiting van 2.000 kVA, maar een transportcontract van 1.200 kW. Hoeveel mag ze volgens het contract afnemen?',
-          options: ['2.000 kVA, want dat is wat de aansluiting kan', 'Zoveel als de hoofdzekering op dat moment toelaat', 'Tot 1.200 kW, wat er in het contract staat', 'Het gemiddelde van beide, ruwweg 1.600 kW'],
+          options: [
+            '2.000 kVA, want dat is wat de aansluiting kan',
+            'Zoveel als de hoofdzekering op dat moment toelaat',
+            'Tot 1.200 kW, wat er in het contract staat',
+            'Het gemiddelde van beide, ruwweg 1.600 kW',
+          ],
           answer: 'Tot 1.200 kW, wat er in het contract staat',
           why: 'De aansluiting is wat de verbinding fysiek kan; het contract bepaalt wat je mag transporteren.',
         },
       ],
-      teach: [
-        'Voor een grootverbruiker bestaan twee dingen naast elkaar. De aansluiting: de fysieke verbinding met kabel, schakelaars en meter, met een maximum, de aansluitcapaciteit (connection capacity). En het transport: het recht om stroom af te nemen of in te voeden, vastgelegd als gecontracteerd transportvermogen (GTV; contracted transport capacity), in kW.\n\nBeide staan in de aansluit- en transportovereenkomst (ATO) met de netbeheerder. De energieleverancier en de balanceringsverantwoordelijke hebben aparte contracten.',
-        'Kleinverbruik en grootverbruik betalen anders. Kleinverbruik betaalt een vast capaciteitstarief per jaar, dat alleen afhangt van de grootte van de aansluiting: een 3 × 25 A betaalt hetzelfde, hoeveel kWh er ook doorheen gaat. Grootverbruik betaalt onder meer voor het GTV per jaar en voor de hoogste gemeten kwartierwaarde per maand, de kWmax.\n\nVoor een grootverbruiker kost één korte piek dus echt geld; voor een huishouden niet.',
-        'In een congestiegebied komt een verzoek om een hoger GTV op de wachtrij, ook als de kabel het fysiek aankan.\n\nWie zijn GTV niet gebruikt, houdt het net onnodig bezet. Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it). Wie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen; onder meer ziekenhuizen zijn uitgezonderd. Sinds 2026 geldt dat ook voor bestaande klanten.',
-        'Hoe een aansluiting wordt gebouwd, van aanvraag tot inbedrijfname, behandelen Transformatoren en kabels en Netbedrijf en assetmanagement. Hier telt de klantkant: welk GTV heb je echt nodig? Klanten vragen vaak ruim aan “voor de zekerheid”, en dat maakt de wachtrij langer.\n\nEen goed aanvraaggesprek gaat over het profiel: welke machines, wanneer, hoe gelijktijdig, wat kan schuiven. Een laadplein met 20 laders van 50 kW vraagt geen 1.000 kW als slim laden de piek op 600 kW houdt.',
-        'Experts discussiëren over de prijs van capaciteit. Een vast GTV kost evenveel of je het nu in de piek gebruikt of ’s nachts; contracten met korting voor gebruik buiten de drukke uren bestaan inmiddels (zie Netplanning en de energietransitie), maar de tariefstructuur blijft in beweging.\n\nTypische fouten: een GTV dat jaren te hoog staat, of een hoge kWmax door één ochtend waarop alles tegelijk aanging. Een scherpe vraag: “Wat is ons GTV, wat was onze hoogste kwartierwaarde, en waarom verschillen die?”',
+      parts: [
+        {
+          id: 'link',
+          title: 'Aansluiting en transport',
+          teach: [
+            'Voor een grootverbruiker bestaan twee dingen naast elkaar. De aansluiting: de fysieke verbinding met kabel, schakelaars en meter, met een maximum, de aansluitcapaciteit (connection capacity). En het transport: het recht om stroom af te nemen of in te voeden, vastgelegd als gecontracteerd transportvermogen (GTV; contracted transport capacity), in kW.\n\nBeide staan in de aansluit- en transportovereenkomst (ATO) met de netbeheerder. De energieleverancier en de balanceringsverantwoordelijke hebben aparte contracten.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'tariff',
+          title: 'Hoe klein en groot betalen',
+          teach: [
+            'Kleinverbruik en grootverbruik betalen anders. Kleinverbruik betaalt een vast capaciteitstarief per jaar, dat alleen afhangt van de grootte van de aansluiting: een 3 × 25 A betaalt hetzelfde, hoeveel kWh er ook doorheen gaat. Grootverbruik betaalt onder meer voor het GTV per jaar en voor de hoogste gemeten kwartierwaarde per maand, de kWmax.\n\nVoor een grootverbruiker kost één korte piek dus echt geld; voor een huishouden niet.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'waitlist',
+          title: 'Wachtrij en GOTORK',
+          teach: [
+            'In een congestiegebied komt een verzoek om een hoger GTV op de wachtrij, ook als de kabel het fysiek aankan.\n\nWie zijn GTV niet gebruikt, houdt het net onnodig bezet. Daarom mogen netbeheerders in congestiegebieden ongebruikt vermogen terugnemen: GOTORK, “gebruik op tijd of raak het kwijt” (use it or lose it). Wie twaalf maanden hooguit de helft gebruikte, of 1 MW of meer liet liggen, kan na een gesprek een lager GTV krijgen; onder meer ziekenhuizen zijn uitgezonderd. Sinds 2026 geldt dat ook voor bestaande klanten.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'need',
+          title: 'Welk GTV heb je nodig?',
+          teach: [
+            'Hoe een aansluiting wordt gebouwd, van aanvraag tot inbedrijfname, behandelen Transformatoren en kabels en Netbedrijf en assetmanagement. Hier telt de klantkant: welk GTV heb je echt nodig? Klanten vragen vaak ruim aan “voor de zekerheid”, en dat maakt de wachtrij langer.\n\nEen goed aanvraaggesprek gaat over het profiel: welke machines, wanneer, hoe gelijktijdig, wat kan schuiven. Een laadplein met 20 laders van 50 kW vraagt geen 1.000 kW als slim laden de piek op 600 kW houdt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een distributiecentrum bij Tilburg, aangesloten op het net van Enexis, heeft een aansluiting van 1.500 kVA en een GTV van 1.200 kW. De hoogste kwartierwaarde van de afgelopen twaalf maanden was 560 kW. Het gebied is congestiegebied. Het bedrijf wil over twee jaar 30 elektrische bestelbussen laden, elk op 22 kW, samen ongeveer 660 kW als ze tegelijk laden.',
+            ask: 'Wat adviseer je het bedrijf te doen met zijn laadplannen en zijn GTV?',
+            reveal: 'Als alle bussen tegelijk laden, komt de piek net boven het GTV uit, op ongeveer 1.220 kW. Met slim laden, ’s nachts als de hallen rustig zijn, past het ruim, dus een hoger GTV is niet nodig.\n\nMaar het bedrijf gebruikt nu minder dan de helft van zijn GTV (560 van 1.200 kW). In een congestiegebied kan de netbeheerder dan met GOTORK een deel terugnemen. Zet de laadplannen dus nu concreet op papier, met aantallen en data, zodat het vermogen een onderbouwde bestemming heeft.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'price',
+          title: 'Prijs van capaciteit en fouten',
+          teach: [
+            'Experts discussiëren over de prijs van capaciteit. Een vast GTV kost evenveel of je het nu in de piek gebruikt of ’s nachts; contracten met korting voor gebruik buiten de drukke uren bestaan inmiddels (zie Netplanning en de energietransitie), maar de tariefstructuur blijft in beweging.\n\nTypische fouten: een GTV dat jaren te hoog staat, of een hoge kWmax door één ochtend waarop alles tegelijk aanging. Een scherpe vraag: “Wat is ons GTV, wat was onze hoogste kwartierwaarde, en waarom verschillen die?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een distributiecentrum bij Tilburg, aangesloten op het net van Enexis, heeft een aansluiting van 1.500 kVA en een GTV van 1.200 kW. De hoogste kwartierwaarde van de afgelopen twaalf maanden was 560 kW. Het gebied is congestiegebied. Het bedrijf wil over twee jaar 30 elektrische bestelbussen laden, elk op 22 kW.',
-        ask: 'Past het laden binnen het GTV, en wat betekent GOTORK hier?',
-        reveal: 'Als alle bussen tegelijk laden: 30 × 22 = 660 kW. Bovenop de piek van 560 kW wordt dat 1.220 kW, net boven het GTV van 1.200 kW. Met slim laden, ’s nachts als de hallen rustig zijn, past het ruim.\n\nMaar het bedrijf gebruikt nu minder dan de helft van zijn GTV (560 van 1.200 kW). In een congestiegebied kan de netbeheerder dan met GOTORK een deel terugnemen. Zet de laadplannen dus nu concreet op papier, met aantallen en data, zodat het vermogen een onderbouwde bestemming heeft.',
-      },
       said: 'Wat engineers zeggen: “Ze hebben twaalfhonderd kilowatt gecontracteerd en halen nooit meer dan zeshonderd. Dat vermogen kan iemand op de wachtrij helpen.”',
       recall: [
         {
-          q: 'Een bedrijf heeft een GTV van 900 kW. De hoogste kwartierwaarde was 520 kW. Het plaatst 12 laadpunten van 22 kW. Hoeveel kW blijft er binnen het GTV over als alle laadpunten op het moment van de piek laden?',
-          number: 116,
-          tolerance: 1,
-          unit: 'kW',
-          hint: 'Tel de piek en het vermogen van alle laadpunten op, en trek dat af van het GTV.',
-          why: '12 × 22 = 264 kW; 520 + 264 = 784 kW; 900 − 784 = 116 kW.',
+          q: 'De aansluiting van een fabriek kan fysiek 1.500 kVA aan, maar haar transportcontract zegt 900 kW. Een nieuwe lijn heeft 1.200 kW nodig. Wat moet de fabriek regelen?',
+          options: [
+            'Een hoger GTV in haar aansluit- en transportovereenkomst',
+            'Een dikkere kabel tussen de fabriek en de straat',
+            'Een apart contract met haar energieleverancier voor de extra kW',
+            'Een nieuwe balanceringsverantwoordelijke voor de extra 300 kW',
+          ],
+          answer: 'Een hoger GTV in haar aansluit- en transportovereenkomst',
+          why: 'De kabel kan genoeg, maar het GTV is het recht om te transporteren, en dat staat in de aansluit- en transportovereenkomst. De leverancier en de balanceringsverantwoordelijke hebben aparte contracten.',
         },
         {
-          q: 'Wat is het verschil tussen aansluitcapaciteit en GTV?',
-          options: ['Aansluitcapaciteit geldt voor invoeding, GTV alleen voor afname', 'Aansluitcapaciteit is wat de kabel kan, GTV wat je mag gebruiken', 'Aansluitcapaciteit betaal je per kWh, GTV per jaar als vast bedrag', 'Er is geen verschil; het zijn twee namen voor hetzelfde getal'],
-          answer: 'Aansluitcapaciteit is wat de kabel kan, GTV wat je mag gebruiken',
-          why: 'De aansluiting is fysiek, het GTV is een recht in het contract. In een congestiegebied kan de kabel genoeg kunnen terwijl het GTV niet omhoog mag.',
+          q: 'Een bakker met een 3 × 25 A-aansluiting en een fabriek hebben allebei één erg drukke ochtend. Wie betaalt extra voor die ene piek?',
+          options: [
+            'De bakker: kleinverbruik betaalt per maand voor zijn piek',
+            'De fabriek: grootverbruik betaalt voor de hoogste kwartierwaarde van de maand',
+            'Allebei hetzelfde, want het transporttarief gaat per kWh',
+            'Geen van beiden: pieken worden door de energieleverancier betaald',
+          ],
+          answer: 'De fabriek: grootverbruik betaalt voor de hoogste kwartierwaarde van de maand',
+          why: 'Grootverbruik betaalt voor het GTV en voor de kWmax. Een kleine aansluiting betaalt een vast capaciteitstarief dat afhangt van de grootte van de aansluiting, dus één drukke ochtend kost de bakker niets extra.',
         },
         {
-          q: 'Hoe betaalt een huishouden met een 3 × 25 A-aansluiting voor het transport van stroom?',
-          options: ['Per kWh die het in een jaar verbruikt', 'Per kWmax, de hoogste piek van elke maand', 'Alleen eenmalig bij de aanleg van de aansluiting', 'Met een vast capaciteitstarief per jaar'],
-          answer: 'Met een vast capaciteitstarief per jaar',
-          why: 'Kleinverbruikers betalen voor transport een vast bedrag dat afhangt van de grootte van de aansluiting, niet van het verbruik.',
+          q: 'In een congestiegebied vraagt een bedrijf een hoger GTV aan. De kabel kan het fysiek aan. Wat gebeurt er met het verzoek?',
+          options: [
+            'Het komt op de wachtrij',
+            'Het wordt toegekend, want de kabel kan het aan',
+            'Het wordt toegekend als het bedrijf een hoger capaciteitstarief betaalt',
+            'Het gaat door naar de energieleverancier',
+          ],
+          answer: 'Het komt op de wachtrij',
+          why: 'In een congestiegebied wacht een verzoek om een hoger GTV op zijn beurt, ook als de kabel het aankan: het GTV is een recht dat de netbeheerder moet kunnen geven.',
         },
         {
-          q: 'Wanneer kan een netbeheerder met GOTORK een deel van het GTV terugnemen?',
-          options: ['Bij structureel ongebruikt GTV in een congestiegebied', 'Als de klant één keer zijn rekening voor het transport te laat betaalt', 'Als de klant een ziekenhuis of een openbaar vervoerbedrijf is', 'Als de klant zonnepanelen op het dak van zijn bedrijf legt'],
-          answer: 'Bij structureel ongebruikt GTV in een congestiegebied',
-          why: 'GOTORK geldt in congestiegebieden voor vermogen dat ongebruikt blijft, zoals hooguit de helft over twaalf maanden. Ziekenhuizen en openbaar vervoer zijn juist uitgezonderd.',
+          q: 'In een congestiegebied: bij welke klanten kan de netbeheerder met GOTORK een deel van het GTV terugvragen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte',
+            'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen',
+            'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte',
+            'Een ziekenhuis dat een derde van zijn GTV gebruikt',
+            'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte',
+          ],
+          answers: [
+            'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte',
+            'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen',
+            'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte',
+          ],
+          why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en sinds 2026 geldt het ook voor bestaande klanten. Ziekenhuizen zijn onder meer uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
+        },
+        {
+          q: 'Een busstation in een congestiegebied wil 12 bussen laden van elk 80 kW, samen 960 kW als alles tegelijk laadt. De bussen staan negen uur ’s nachts stil. Wat is het beste advies voor de aanvraag van het GTV?',
+          kind: 'best',
+          options: [
+            'Vraag een GTV aan dat past bij een slim laadprofiel, met het plan en de aantallen erbij',
+            'Vraag de volle 960 kW aan voor de zekerheid en geef later terug wat te veel blijkt',
+            'Vraag niets aan: in een congestiegebied is er geen ruimte',
+            'Wacht tot de netbeheerder meer capaciteit heeft gebouwd en vraag dan pas aan',
+          ],
+          answer: 'Vraag een GTV aan dat past bij een slim laadprofiel, met het plan en de aantallen erbij',
+          close: 'Vraag de volle 960 kW aan voor de zekerheid en geef later terug wat te veel blijkt',
+          why: 'Het gesprek gaat over het profiel: slim laden ’s nachts houdt de piek ruim onder 960 kW. De volle aanvraag voor de zekerheid maakt de wachtrij langer, en wachten of niets aanvragen kost alleen tijd.',
+        },
+        {
+          q: 'De kWmax van een fabriek van vorige maand ligt ver boven de normale piek, omdat alle machines op één ochtend tegelijk aangingen. Wat is de beste stap?',
+          kind: 'best',
+          options: [
+            'Het opstarten van de machines spreiden, zodat ze niet tegelijk aangaan',
+            'Een hoger GTV aanvragen zodat zo’n ochtend erin past',
+            'De netbeheerder vragen dat kwartier van de rekening te halen',
+            'Overstappen naar een leverancier die minder rekent voor pieken',
+          ],
+          answer: 'Het opstarten van de machines spreiden, zodat ze niet tegelijk aangaan',
+          close: 'Een hoger GTV aanvragen zodat zo’n ochtend erin past',
+          why: 'Een eenmalige piek door tegelijk opstarten is een gewoonte die je gratis kunt veranderen. Een hoger GTV kost elk jaar geld en maakt de wachtrij langer, en het transporttarief komt niet van de leverancier.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke omschrijving aan de juiste term.',
+          kind: 'match',
+          pairs: [
+            ['De fysieke verbinding met kabel, schakelaars en meter', 'Aansluitcapaciteit'],
+            ['Het recht om stroom af te nemen of in te voeden, in kW', 'Gecontracteerd transportvermogen (GTV)'],
+            ['Het contract met de netbeheerder voor beide', 'Aansluit- en transportovereenkomst (ATO)'],
+          ],
+          why: 'De aansluiting is fysiek, het GTV is een recht, en beide staan in de aansluit- en transportovereenkomst.',
         },
       ],
       situation: {
@@ -1602,51 +1877,148 @@ export default {
       pre: [
         {
           q: 'Wie bepaalt hoeveel inkomsten een regionale netbeheerder via de nettarieven mag ophalen?',
-          options: ['De netbeheerder zelf, na overleg met de aandeelhouders', 'Netbeheer Nederland, voor alle netbeheerders samen', 'De gemeenteraden van de gemeenten in het gebied', 'De ACM, met een methode voor een periode van jaren'],
+          options: [
+            'De netbeheerder zelf, na overleg met de aandeelhouders',
+            'Netbeheer Nederland, voor alle netbeheerders samen',
+            'De gemeenteraden van de gemeenten in het gebied',
+            'De ACM, met een methode voor een periode van jaren',
+          ],
           answer: 'De ACM, met een methode voor een periode van jaren',
           why: 'Een monopolist zonder concurrentie zou te veel kunnen vragen; daarom legt de toezichthouder de toegestane inkomsten vast.',
         },
       ],
-      teach: [
-        'Een monopolist zonder toezicht zou te veel kunnen vragen. Daarom bepaalt de ACM de toegestane inkomsten (allowed revenue) van elke netbeheerder, in een methodebesluit (method decision) voor een reguleringsperiode van vijf jaar, nu 2027 tot en met 2031. Daaruit volgt elk jaar het nettarief dat klanten betalen.\n\nDe inkomsten moeten de efficiënte kosten dekken: de bedrijfsvoering, de afschrijving van het net en een redelijk rendement op het geïnvesteerde geld, zodat de netbeheerder kan lenen en investeren.',
-        'Tot en met 2026 werkte de ACM met maatstafconcurrentie (yardstick competition): de netbeheerders werden met elkaar vergeleken, en hun tarieven volgden de gemiddelde kosten van de sector. Wie goedkoper werkte dan het gemiddelde, hield het verschil als winst; wie duurder werkte, leverde in.\n\nVanaf 2027 verandert dat. Bij kostengebaseerde regulering (cost-based regulation) krijgt een netbeheerder zijn werkelijke efficiënte kosten terug, plus een rendement dat de ACM vooraf vaststelt; elk jaar worden de tarieven bijgesteld van schatting naar werkelijke kosten. De reden: een prijsplafond remde de investeringen die de energietransitie vraagt.',
-        'Waarom stijgen de tarieven? Netbeheerders investeren meer dan ooit: van ruim €8 miljard in 2024 tot naar verwachting zo’n €15 miljard per jaar richting 2040. Schattingen van Netbeheer Nederland voor het totaal tot 2040 lopen van zo’n €195 tot €235 miljard, afhankelijk van de aannames. Dat geld wordt over tientallen jaren via de tarieven terugbetaald.\n\nIn september 2026 verwachtte de ACM dat een huishouden in 2027 gemiddeld zo’n €89 per jaar meer betaalt voor het transport van stroom; de definitieve tarieven komen eind 2026.',
-        'Het methodebesluit voor 2027–2031 (februari 2026) kwam er na een akkoord tussen netbeheerders, netgebruikers en de ACM: partijen spraken af niet naar de rechter te stappen over de methode, op één punt over de waarde van oude netdelen na. De ACM gaat investeringsplannen inhoudelijker toetsen.\n\nEfficiëntie wordt nu anders bewaakt: de ACM toetst de bedrijfsvoeringsprocessen en volgt de kosten, kan een verbeterplan eisen, en vergoedt geen kosten die ze evident inefficiënt vindt. Daarnaast brengen de Staat en de aandeelhouders extra kapitaal in.',
-        'Voor een verbeterproject is dit de achtergrond van elke businesscase. Efficiëntie bij een netbeheerder vertaalt zich in lagere tarieven of meer werk voor hetzelfde geld, niet in winst voor beleggers; bij kostengebaseerde regulering geeft de jaarlijkse correctie het snel door. Experts discussiëren of de nieuwe methode genoeg druk op de kosten houdt, en wie de netuitbreiding moet betalen.\n\nEen typische valkuil: een besparing presenteren als winst. Een scherpe vraag: “Hoe telt deze besparing mee in de regulering, en zou de ACM haar sowieso verwachten?”',
+      parts: [
+        {
+          id: 'revenue',
+          title: 'Wat de toegestane inkomsten dekken',
+          teach: [
+            'Een monopolist zonder toezicht zou te veel kunnen vragen. Daarom bepaalt de ACM de toegestane inkomsten (allowed revenue) van elke netbeheerder, in een methodebesluit (method decision) voor een reguleringsperiode van vijf jaar, nu 2027 tot en met 2031. Daaruit volgt elk jaar het nettarief dat klanten betalen.\n\nDe inkomsten moeten de efficiënte kosten dekken: de bedrijfsvoering, de afschrijving van het net en een redelijk rendement op het geïnvesteerde geld, zodat de netbeheerder kan lenen en investeren.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'method',
+          title: 'Van maatstaf naar werkelijke kosten',
+          teach: [
+            'Tot en met 2026 werkte de ACM met maatstafconcurrentie (yardstick competition): de netbeheerders werden met elkaar vergeleken, en hun tarieven volgden de gemiddelde kosten van de sector. Wie goedkoper werkte dan het gemiddelde, hield het verschil als winst; wie duurder werkte, leverde in.\n\nVanaf 2027 verandert dat. Bij kostengebaseerde regulering (cost-based regulation) krijgt een netbeheerder zijn werkelijke efficiënte kosten terug, plus een rendement dat de ACM vooraf vaststelt; elk jaar worden de tarieven bijgesteld van schatting naar werkelijke kosten. De reden: een prijsplafond remde de investeringen die de energietransitie vraagt.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'invest',
+          title: 'Waarom tarieven stijgen',
+          teach: [
+            'Waarom stijgen de tarieven? Netbeheerders investeren meer dan ooit: van ruim €8 miljard in 2024 tot naar verwachting zo’n €15 miljard per jaar richting 2040. Schattingen van Netbeheer Nederland voor het totaal tot 2040 lopen van zo’n €195 tot €235 miljard, afhankelijk van de aannames. Dat geld wordt over tientallen jaren via de tarieven terugbetaald.\n\nIn september 2026 verwachtte de ACM dat een huishouden in 2027 gemiddeld zo’n €89 per jaar meer betaalt voor het transport van stroom; de definitieve tarieven komen eind 2026.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'efficiency',
+          title: 'Hoe de ACM efficiëntie bewaakt',
+          teach: [
+            'Het methodebesluit voor 2027–2031 (februari 2026) kwam er na een akkoord tussen netbeheerders, netgebruikers en de ACM: partijen spraken af niet naar de rechter te stappen over de methode, op één punt over de waarde van oude netdelen na. De ACM gaat investeringsplannen inhoudelijker toetsen.\n\nEfficiëntie wordt nu anders bewaakt: de ACM toetst de bedrijfsvoeringsprocessen en volgt de kosten, kan een verbeterplan eisen, en vergoedt geen kosten die ze evident inefficiënt vindt. Daarnaast brengen de Staat en de aandeelhouders extra kapitaal in.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'saving',
+          title: 'Wat een besparing waard is',
+          teach: [
+            'Voor een verbeterproject is dit de achtergrond van elke businesscase. Efficiëntie bij een netbeheerder vertaalt zich in lagere tarieven of meer werk voor hetzelfde geld, niet in winst voor beleggers; bij kostengebaseerde regulering geeft de jaarlijkse correctie het snel door. Experts discussiëren of de nieuwe methode genoeg druk op de kosten houdt, en wie de netuitbreiding moet betalen.\n\nEen typische valkuil: een besparing presenteren als winst. Een scherpe vraag: “Hoe telt deze besparing mee in de regulering, en zou de ACM haar sowieso verwachten?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De kosten per klant van een netbeheerder liggen 4% boven het sectorgemiddelde. Een Lean-programma zou zijn bedrijfskosten van €600 miljoen per jaar met 5% verlagen, ongeveer €30 miljoen per jaar. De directie vraagt of dat “geld oplevert”.',
+            ask: 'Hoe antwoord je de directie, en adviseer je door te gaan?',
+            reveal: 'Bij de kostengebaseerde methode vanaf 2027 blijft de besparing geen winst: via de jaarlijkse correctie gaat ze als lagere tarieven naar de klanten. De netbeheerder gaat van 4% boven het sectorgemiddelde naar net eronder.\n\nToch loont het. Kosten ruim boven de sector roepen vragen van de ACM op en misschien een verbeterplan, en kosten die evident inefficiënt zijn, worden niet vergoed. Het sterkste argument is capaciteit: dezelfde mensen kunnen meer aansluiten en verzwaren. Vraag de afdeling regulering hoe de ACM ernaar zal kijken.',
+          },
+          ask: ['r4', 'r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder vergelijkt zijn kosten per klant met die van de andere netbeheerders en zit 4% boven het sectorgemiddelde. Een Lean-programma zou de bedrijfskosten van €600 miljoen per jaar met 5% verlagen. De directie vraagt of dat “geld oplevert”.',
-        ask: 'Hoeveel scheelt het per jaar, en wat betekent dat in een gereguleerde omgeving?',
-        reveal: '5% van €600 miljoen is €30 miljoen per jaar. Vergeleken met de sector gaat de netbeheerder van 4% boven naar net onder het gemiddelde (1,04 × 0,95 ≈ 0,99). Bij de kostengebaseerde methode vanaf 2027 blijft de besparing geen winst: via de jaarlijkse correctie gaat ze als lagere tarieven naar de klanten.\n\nToch loont het. Kosten ruim boven de sector roepen vragen van de ACM op en misschien een verbeterplan, en kosten die evident inefficiënt zijn, worden niet vergoed. Het sterkste argument is capaciteit: dezelfde mensen kunnen meer aansluiten en verzwaren. Vraag de afdeling regulering hoe de ACM ernaar zal kijken.',
-      },
       said: 'Wat engineers zeggen: “Een besparing is bij ons geen winst. Het is meer net voor hetzelfde geld, en op termijn een lager tarief.”',
       recall: [
         {
-          q: 'Een netbeheerder investeert €2,4 miljard in netdelen die 40 jaar meegaan. Hoeveel afschrijving per jaar komt er bij lineair afschrijven in de kosten, in miljoen euro?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'miljoen €',
-          hint: 'Deel het investeringsbedrag door de levensduur in jaren.',
-          why: '€2.400 miljoen / 40 jaar = €60 miljoen per jaar.',
+          q: 'Welke kosten moeten de toegestane inkomsten van een regionale netbeheerder dekken? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'De bedrijfsvoering',
+            'De afschrijving van het net',
+            'Een redelijk rendement op het geïnvesteerde geld',
+            'De energie die klanten bij hun leverancier kopen',
+            'De winstmarge van de leverancier op de energie',
+          ],
+          answers: ['De bedrijfsvoering', 'De afschrijving van het net', 'Een redelijk rendement op het geïnvesteerde geld'],
+          why: 'De inkomsten dekken de efficiënte kosten: de bedrijfsvoering, de afschrijving van het net en een redelijk rendement, zodat de netbeheerder kan lenen en investeren. Energie koop je bij de leverancier, op een aparte rekening.',
         },
         {
           q: 'Hoe stelt de ACM vanaf 2027 de toegestane inkomsten van een regionale netbeheerder vast?',
-          options: ['Door netbeheerders te vergelijken; wie goedkoper is, houdt de winst', 'Uit de werkelijke efficiënte kosten, jaarlijks bijgesteld', 'Via een veiling onder alle netbeheerders, eens per vijf jaar', 'Als vast bedrag per klant, in elke regio precies hetzelfde'],
+          options: [
+            'Door netbeheerders te vergelijken; wie goedkoper is, houdt de winst',
+            'Uit de werkelijke efficiënte kosten, jaarlijks bijgesteld',
+            'Via een veiling onder alle netbeheerders, eens per vijf jaar',
+            'Als vast bedrag per klant, in elke regio precies hetzelfde',
+          ],
           answer: 'Uit de werkelijke efficiënte kosten, jaarlijks bijgesteld',
           why: 'Vanaf 2027 werkt de ACM met kostengebaseerde regulering. Vergelijken van netbeheerders, maatstafconcurrentie, was de methode tot en met 2026.',
         },
         {
-          q: 'Hoe lang duurt een reguleringsperiode van de ACM voor de regionale netbeheerders, zoals 2027–2031?',
-          options: ['Eén jaar', 'Twee jaar', 'Tien jaar', 'Vijf jaar'],
-          answer: 'Vijf jaar',
-          why: 'Het methodebesluit geldt voor vijf jaar, nu 2027 tot en met 2031; de tarieven worden elk jaar daaruit afgeleid.',
+          q: 'Een huishouden vraagt waarom zijn nettarief stijgt terwijl het niet meer stroom gebruikt. Wat is de belangrijkste reden?',
+          options: [
+            'Netbeheerders investeren veel meer, en klanten betalen dat over tientallen jaren via de tarieven terug',
+            'De ACM verhoogde het rendement om efficiënt werken te belonen',
+            'Netbeheerders kopen meer energie in bij leveranciers en rekenen die prijs door',
+            'Aandeelhouders vroegen om een hoger dividend',
+          ],
+          answer: 'Netbeheerders investeren veel meer, en klanten betalen dat over tientallen jaren via de tarieven terug',
+          why: 'Netbeheerders investeren meer dan ooit voor de energietransitie, en dat geld wordt over tientallen jaren via de nettarieven terugbetaald. Het gaat niet om de energieprijs van de leverancier of om dividend.',
+        },
+        {
+          q: 'De kosten van een netbeheerder liggen ruim boven de sector. Wat kan de ACM doen?',
+          options: [
+            'De bedrijfsvoeringsprocessen toetsen, een verbeterplan eisen en evident inefficiënte kosten niet vergoeden',
+            'De tarieven van de netbeheerders vastzetten op het sectorgemiddelde',
+            'De toegestane inkomsten van de hele sector met een vast percentage verlagen',
+            'Niets: de werkelijke kosten worden toch terugbetaald',
+          ],
+          answer: 'De bedrijfsvoeringsprocessen toetsen, een verbeterplan eisen en evident inefficiënte kosten niet vergoeden',
+          why: 'Bij kostengebaseerde regulering wordt efficiëntie anders bewaakt: de ACM toetst processen en kosten, kan een verbeterplan eisen en vergoedt niet wat ze evident inefficiënt vindt.',
         },
         {
           q: 'Een netbeheerder bespaart structureel op zijn kosten. Waar komt dat op termijn vooral terecht?',
-          options: ['Bij de klanten, via lagere tarieven', 'Bij beleggers, als hoger dividend', 'Bij TenneT, als extra budget voor 380 kV', 'Bij de ACM, als reserve voor boetes'],
+          options: [
+            'Bij de klanten, via lagere tarieven',
+            'Bij beleggers, als hoger dividend',
+            'Bij TenneT, als extra budget voor 380 kV',
+            'Bij de ACM, als reserve voor boetes',
+          ],
           answer: 'Bij de klanten, via lagere tarieven',
           why: 'Bij kostengebaseerde regulering stelt de ACM de tarieven elk jaar bij naar de werkelijke kosten, en de aandeelhouders zijn publieke partijen.',
+        },
+        {
+          q: 'Je moet een Lean-programma bij een netbeheerder verdedigen onder kostengebaseerde regulering. Welk argument is het beste?',
+          kind: 'best',
+          options: [
+            'Dezelfde mensen kunnen meer aansluiten en verzwaren',
+            'Klanten betalen op termijn minder',
+            'Aandeelhouders krijgen een hoger dividend',
+            'De ACM vergoedt de besparing als extra rendement',
+          ],
+          answer: 'Dezelfde mensen kunnen meer aansluiten en verzwaren',
+          close: 'Klanten betalen op termijn minder',
+          why: 'De besparing zelf gaat via de jaarlijkse correctie naar de klanten, dus het is geen winstargument. Wat de netbeheerder wint is capaciteit terwijl de wachtrij groeit, en een kostenniveau waar de ACM geen vragen over stelt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen op volgorde, van het besluit tot de correctie.',
+          kind: 'order',
+          items: [
+            'De ACM legt de methode vast voor een reguleringsperiode van vijf jaar',
+            'De ACM bepaalt de toegestane inkomsten van elke netbeheerder',
+            'Uit de toegestane inkomsten volgt het nettarief voor het jaar',
+            'Het tarief wordt bijgesteld van schatting naar werkelijke kosten',
+          ],
+          why: 'Het methodebesluit geldt voor vijf jaar en legt de toegestane inkomsten vast; daaruit volgt elk jaar het tarief, dat bij kostengebaseerde regulering daarna wordt bijgesteld naar de werkelijke efficiënte kosten.',
         },
       ],
       situation: {
