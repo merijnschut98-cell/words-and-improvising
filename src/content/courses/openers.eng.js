@@ -1299,16 +1299,16 @@ export default {
   },
   'eng.gridbasics/power': {
     2: {
-      nl: 'Met Werkkennis reken je met capaciteit en gelijktijdigheid. Je ziet waarom veel kleine verbruikers niet tegelijk piekt. Aan het eind kun je beantwoorden wat een wijk op een zonnige dag teruglevert en wat gelijktijdigheid beschrijft.',
-      en: 'From Working knowledge on, you calculate with capacity and simultaneity. You see why many small users do not peak at the same time. Once you finish, you can answer what a neighbourhood feeds back on a sunny day and what simultaneity describes.',
+      nl: 'Met Werkkennis werk je met capaciteit en gelijktijdigheid. Je ziet waarom veel kleine verbruikers niet tegelijk pieken, en waarom warmtepompen en auto’s dat veranderen. Aan het eind kun je uitleggen wat een zonnige dag met een straat doet en wat gelijktijdigheid beschrijft.',
+      en: 'From Working knowledge on, you work with capacity and simultaneity. You see why many small users do not peak at the same time, and why heat pumps and cars change that. Once you finish, you can explain what a sunny day does to a street and what simultaneity describes.',
     },
     3: {
-      nl: 'Nu je Gevorderd opent, volg je de spanning langs de kabel. Je berekent verlies en stijging en let op de toegestane band. Dan kun je uitleggen hoeveel spanning een kabel kost en welke marge klanten mogen hebben.',
-      en: 'As you step into Advanced, you follow the voltage along the cable. You work out drop and rise and watch the allowed band. Then you can explain how much voltage a cable costs and which margin customers may have.',
+      nl: 'Nu je Gevorderd opent, volg je de spanning langs de kabel. Je ziet hoe daling en stijging groeien met lengte en teruglevering, en let op de toegestane band. Dan kun je beslissen of een kabel vol zit op stroom of op spanning, en welke knop past.',
+      en: 'As you step into Advanced, you follow the voltage along the cable. You see how drop and rise grow with length and feed-in, and watch the allowed band. Then you can decide whether a cable is full on current or on voltage, and which lever fits.',
     },
     4: {
-      nl: 'Op Expert leest een senior meetdata. Het gaat om de belastingduurkromme en om hoe vaak een station zijn grens overschrijdt. Straks kun je uit meetgegevens afleiden hoe groot een probleem werkelijk is.',
-      en: 'At Expert a senior reads metering data. It is about the load duration curve and how often a station exceeds its limit. By the end you can derive from metering data how big a problem really is.',
+      nl: 'Op Expert leest een senior meetdata. Het gaat om de belastingduurkromme en om hoe lang en hoe ver een station zijn grens overschrijdt. Straks kun je wegen wat meetgegevens zeggen over hoe groot een probleem werkelijk is.',
+      en: 'At Expert a senior reads metering data. It is about the load duration curve and how long and how far a station exceeds its limit. By the end you can weigh what metering data says about how big a problem really is.',
     },
   },
   'eng.gridbasics/grid': {

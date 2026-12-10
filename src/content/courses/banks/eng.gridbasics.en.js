@@ -27,7 +27,7 @@ export default {
       id: 'b3',
       topic: 'power',
       level: 1,
-      source: { lesson: 'eng.gridbasics.basics', quote: 'at most about 3 × 230 × 25 ≈ 17 kVA' },
+      source: { lesson: 'eng.gridbasics.basics', quote: 'A common Dutch house connection is 3 × 25 A: three phases of 25 A each, at most about 17 kVA' },
       q: 'A resident with a connection of 3 × 25 A at 230 V per phase wants a 22 kW charger installed. What is the problem?',
       options: ['Its 22 kW is more than the roughly 17 kVA the connection can carry at most', 'The charger fits if the oven and the washing machine are off at that moment', 'A charger needs 400 V per phase and the connection supplies just 230 V', 'A connection of 3 × 25 A applies to kWh per year and not to power'],
       answer: 'Its 22 kW is more than the roughly 17 kVA the connection can carry at most',

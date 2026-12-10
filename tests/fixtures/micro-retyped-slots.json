@@ -1,4 +1,7 @@
 {
   "about": "Pinned recall slots whose calculation went when a lesson was split (design 5.3): { \"<lessonId>#r<n>\": \"reason\" }. A pinned num slot may become mc or best only when listed here, because the slot then asks about the same concept. The list only grows during the split of that lesson, and every entry needs a reason.",
-  "slots": {}
+  "slots": {
+    "eng.gridbasics.basics#r1": "17.3 kVA multi-step sum (3 x 230 x 25), now: what sets the most a 3 x 25 A connection can draw at one moment (the main fuse)",
+    "eng.gridbasics.load#r0": "300 kW solar feed-in sum over 100 homes, now: what feed-in from many roofs does at the street transformer (a peak the other way)"
+  }
 }
