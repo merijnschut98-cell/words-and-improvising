@@ -480,3 +480,9 @@ Only the points still open after his 10 Dec choices.
 - A. The next micro lesson starts by itself after about 2 seconds unless you tap "Later" (like a reel).
 - B. You tap "Volgende microles" to go on; "Later" takes you back. *(recommended: a quick win should be a moment you can stop at, and on a phone an auto-start that you did not ask for feels pushy)*
 - C. After each micro lesson you go back to the module screen, and the next one is the highlighted stop.
+
+## Decisions on the open questions (integrator, 10 Dec, while Merijn was away; he may overrule)
+
+- Q1: B. At most 1 basic one-step sum per Engineering lesson and 4 per module.
+- Q2: B. 4 to 8 spaced questions per lesson, at least one per micro lesson; the rest are practice inside the lesson only.
+- Q3: B. After the finish moment he taps "Volgende microles" to go on; "Later" takes him back. No auto-start.

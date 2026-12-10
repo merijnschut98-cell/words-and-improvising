@@ -312,3 +312,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-07 | Review of the gridbasics calculation rewrite (9 items) | sonnet | 21 | 3 min | 131k | 2 items reworked (b12 re-skin of a recall, b29 unconfirmed 2027 tariff claim); merged |
 | 2026-12-09 | eng.switchgear bank rewrite to 2 calculation items | sonnet | 38 | 11 min | 253k | done, 1364 pass; 14 items replaced, removed from the calc pending list |
 | 2026-12-09 | Review of the switchgear calculation rewrite | sonnet | 30 | 6 min | 174k | sound with fixes: b5 defensible distractor, b9 and b33 lesson echoes, b20 GWP basis, b39 premise; merged |
+| 2026-12-10 | Micro-lessons design | opus | ? | ? | ? | done: parts in lessons, append-only recall ids, union sync of parts, XP 15 shared + 5 bonus, 900 ms finish, kinds mix rules, pilot eng.gridbasics; merged |
