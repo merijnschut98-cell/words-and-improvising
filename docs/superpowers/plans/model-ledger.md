@@ -371,3 +371,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Bank eng.improve | sonnet | 65 | 18 min | 332k | 40 items; to review |
 | 2026-12-10 | Bank pm.portfolio | sonnet | 41 | 19 min | 341k | 40 items; to review |
 | 2026-12-10 | Review pm.portfolio bank | sonnet | ? | ? | ? | 8 rewritten (fewest so far), 2 nl fixes; merged |
+| 2026-12-10 | Review eng.drawings bank | sonnet | ? | ? | ? | 31 rewritten (echoes, silly distractors, calc item dropped); merged |
+| 2026-12-10 | Review eng.improve bank | sonnet | ? | ? | ? | 10 rewritten, 9 correctness fixes; merged |
