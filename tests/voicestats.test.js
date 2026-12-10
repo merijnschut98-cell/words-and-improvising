@@ -170,3 +170,29 @@ test('summarise keeps only small numbers (no samples) and rounds them', () => {
   for (const v of Object.values(s)) assert.ok(typeof v === 'number' || v === null, JSON.stringify(v));
   assert.equal(s.pauses, 1);
 });
+
+// ---- review: the cases of the design's test plan (4.4) that were not covered yet ----
+test('review: 100 Hz and 300 Hz sines read their own pitch (no octave jump)', () => {
+  near(analyseTake(tone(2, 100), SR).pitch.medianHz, 100, 2, '100 Hz');
+  near(analyseTake(tone(2, 300), SR).pitch.medianHz, 300, 3, '300 Hz');
+});
+
+test('review: tone, 600 ms, tone, 1.2 s, tone gives two pauses, one deliberate, and three phrases of the right length', () => {
+  const r = analyseTake(cat(gap(0.3), tone(1), gap(0.6), tone(1.5), gap(1.2), tone(2), gap(0.3)), SR);
+  assert.equal(r.pauses.count, 2);
+  assert.equal(r.pauses.long, 1);
+  assert.equal(r.phrases.count, 3);
+  const lens = r.segments.map(([a, b]) => b - a);
+  near(lens[0], 1, 0.1, 'first'); near(lens[1], 1.5, 0.1, 'second'); near(lens[2], 2, 0.1, 'third');
+});
+
+test('review: with noise at 20 dB SNR, pauses and syllable rate still read, with wider margins', () => {
+  const s = cat(gap(0.3), tone(1), gap(0.6), tone(1.5), gap(1.2), tone(2), gap(0.3));
+  const r = analyseTake(mix(s, noise(s.length / SR, 0.3 / Math.SQRT2 / 10, 3)), SR);
+  assert.equal(r.pauses.count, 2);
+  assert.equal(r.phrases.count, 3);
+  const burst = cat(tone(0.1), gap(0.15));
+  const parts = []; for (let i = 0; i < 12; i++) parts.push(burst);
+  const b = cat(...parts);
+  near(analyseTake(mix(b, noise(b.length / SR, 0.3 / Math.SQRT2 / 10, 5)), SR).syllableRate, 4, 0.8);
+});
