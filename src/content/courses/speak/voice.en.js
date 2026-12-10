@@ -240,7 +240,7 @@ export default {
           title: 'Before and after',
           example: {
             kind: 'worked',
-            text: 'Daan records his weekly update and sees two pauses, both at the end of a sentence. He listens back and hears “um” right before his most important point: that the delivery is on Friday. In the second take he finishes his sentence, closes his mouth, counts one and then says “The delivery is on Friday”. His picture now has a pause directly before that point and one directly after it. There are no more of them than before, but they sit where it counts. He listens to both takes one after the other and hears the difference in the key point itself.',
+            text: 'Daan records his weekly update and sees two pauses, both at the end of a sentence. He listens back and hears “um” right before his most important point: that the delivery is on Friday. In the second take he finishes his sentence, closes his mouth, counts one and then says “The delivery is on Friday”. His picture now has a pause directly before that point and one directly after it. There are no more of them than before, but they sit where it counts. When he listens back, he hears the difference in the key point itself.',
           },
           ask: ['r4'],
         },
@@ -416,7 +416,7 @@ export default {
           why: 'A difference in pace shows what counts. Even and calm throughout beats hurried, but then the decision does not stand out.',
         },
         {
-          q: 'Someone asks you a hard question in the meeting. What do you do first, before you answer?',
+          q: 'A colleague asks in the meeting how long the changeover will take. What do you do first, before you answer?',
           options: [
             'Stay quiet for a count of two and then answer',
             'Start straight away, to sound sure',

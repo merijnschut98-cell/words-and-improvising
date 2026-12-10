@@ -244,7 +244,7 @@ export default {
           title: 'Voor en na',
           example: {
             kind: 'worked',
-            text: 'Daan neemt zijn weekupdate op en ziet twee pauzes, allebei aan het eind van een zin. Hij luistert terug en hoort “eh” precies vóór zijn belangrijkste punt: dat de levering vrijdag is. Bij de tweede opname maakt hij zijn zin af, sluit zijn mond, telt één en zegt dan “De levering is vrijdag”. Zijn beeld heeft nu een pauze direct voor dat punt en één direct erna. Het zijn er niet meer dan eerst, maar ze staan op de plek die telt. Hij luistert beide opnames na elkaar en hoort het verschil in het kernpunt zelf.',
+            text: 'Daan neemt zijn weekupdate op en ziet twee pauzes, allebei aan het eind van een zin. Hij luistert terug en hoort “eh” precies vóór zijn belangrijkste punt: dat de levering vrijdag is. Bij de tweede opname maakt hij zijn zin af, sluit zijn mond, telt één en zegt dan “De levering is vrijdag”. Zijn beeld heeft nu een pauze direct voor dat punt en één direct erna. Het zijn er niet meer dan eerst, maar ze staan op de plek die telt. Als hij terugluistert, hoort hij het verschil in het kernpunt zelf.',
           },
           ask: ['r4'],
         },
@@ -428,7 +428,7 @@ export default {
           why: 'Verschil in tempo laat horen wat telt. Overal even rustig is beter dan gejaagd, maar dan valt het besluit niet op.',
         },
         {
-          q: 'Iemand stelt je in het overleg een lastige vraag. Wat doe je als eerste, nog voor je antwoordt?',
+          q: 'Een collega vraagt in het overleg hoe lang de ombouw duurt. Wat doe je als eerste, nog voor je antwoordt?',
           options: [
             'Twee tellen stil zijn en dan antwoorden',
             'Meteen beginnen, om zeker te klinken',
