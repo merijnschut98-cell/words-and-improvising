@@ -411,10 +411,10 @@ await step('subject bar switches to Engineering and Projects and back; speaking 
 await step('Projects home: the map is the first thing; tapping Planning opens its module screen; the field film entry is there; Engineering has its map too', async () => {
   await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
   await page.locator('.course-pm .map-card .subject-map').waitFor();
-  // the map is the first block, "Your next step" the second
+  // "Your next step" is the first block, directly below the Andon; the map the second (12 Dec)
   const order = await page.evaluate(() => [...document.querySelector('.course-pm').children].map((e) => e.className.split(' ')[1] || e.className).slice(0, 3));
-  if (!/map-card/.test(await page.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error(`the map is not first: ${order}`);
-  if (!/course-today/.test(await page.locator('.course-pm > :nth-child(4)').getAttribute('class'))) throw new Error(`next step is not second: ${order}`);
+  if (!/course-today/.test(await page.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error(`next step is not first: ${order}`);
+  if (!/map-card/.test(await page.locator('.course-pm > :nth-child(4)').getAttribute('class'))) throw new Error(`the map is not second: ${order}`);
   // every place is a button, 44 px at 390, the next module marked, tracks closed, no sideways scroll
   const places = await page.locator('.course-pm .map-place').evaluateAll((gs) => gs.map((g) => {
     const r = g.querySelector('.map-hit').getBoundingClientRect();
@@ -428,26 +428,21 @@ await step('Projects home: the map is the first thing; tapping Planning opens it
   if (await page.locator('.course-pm .map-place.is-next').count() !== 1) throw new Error('the next module is not marked once');
   if (await page.locator('.course-pm details.track[open]').count() !== 0) throw new Error('a track is open on a subject with a map');
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('sideways scroll');
-  // the field film entries: one per field with a film, in FIELDS order, each a
-  // title and a film button (field films land one by one, so no fixed count)
-  const withFilm = await page.evaluate(async () => (await import('/src/content/courses/index.js')).FIELDS
-    .filter((f) => f.subject === 'pm' && f.film).map((f) => f.title.nl));
-  await page.locator('.course-pm .field-film .film-btn').first().waitFor();
-  const entries = await page.locator('.course-pm .field-film').evaluateAll((es) => es.map((e) => ({
-    title: e.querySelector('.field-film-title')?.textContent || '', buttons: e.querySelectorAll('.film-btn').length })));
-  if (JSON.stringify(entries.map((e) => e.title)) !== JSON.stringify(withFilm)) throw new Error(`field film entries ${JSON.stringify(entries.map((e) => e.title))}, expected ${JSON.stringify(withFilm)}`);
-  if (entries.some((e) => e.buttons !== 1)) throw new Error(`a field film entry without exactly one film button: ${JSON.stringify(entries)}`);
+  // the fields are listed once (the cards below); the list of field films is gone from the home
+  if (await page.locator('.course-pm .field-film').count()) throw new Error('the home still lists field films');
   await shot('map-home-pm');
-  // the lifecycle field film, by its title, plays the rendered video (Piper voice, captions), the HTML film only as its fallback
-  const life = page.locator('.course-pm .field-film').filter({ has: page.locator('.field-film-title', { hasText: 'Een project van begin tot eind' }) });
-  if (await life.count() !== 1) throw new Error('the lifecycle field film entry is not there once');
-  await life.locator('.film-btn').click();
-  await life.locator('.film-step[data-mode="video"] video.film-video').waitFor();
-  if (await life.locator('iframe.film-frame').count()) throw new Error('the field film opened the HTML film, not the video');
-  if (await page.locator('.course-pm .field-film .film-step').count() !== 1) throw new Error('opening one field film opened another too');
+  // the field film lives inside the field: on the module screen of its modules, under the field name.
+  await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
+  await page.locator('.module-screen .module-head .field-film .film-btn').waitFor();
+  if (await page.locator('.module-screen .module-head .field-film .film-btn').count() !== 1) throw new Error('not exactly one field film button on the module screen');
+  await page.locator('.module-screen .module-head .field-film .film-btn').click();
+  await page.locator('.module-head .field-film .film-step[data-mode="video"] video.film-video').waitFor();
+  if (await page.locator('.module-head .field-film iframe.film-frame').count()) throw new Error('the field film opened the HTML film, not the video');
   if (await page.locator('.btn-primary:visible').count() !== 1) throw new Error('more than one filled button with the field film open');
-  await life.locator('.film-btn').click();
-  if (await page.locator('.course-pm .field-film .film-step').count()) throw new Error('the field film did not close');
+  await page.locator('.module-head .field-film .film-btn').click();
+  if (await page.locator('.module-head .field-film .film-step').count()) throw new Error('the field film did not close');
+  await page.locator('.module-screen .lesson-back').click();
+  await page.locator('.course-pm .map-card').waitFor();
   // dark
   await page.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
@@ -468,11 +463,9 @@ await step('Projects home: the map is the first thing; tapping Planning opens it
   // Engineering (Task 13): the map first, 26 buttons, four zones, a field film entry per field that has one, the tracks closed; Enter and a tap open the module
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-eng .map-card .subject-map').waitFor();
-  // the field film entries of Engineering: one per field with a film, in FIELDS order (the films land one by one)
-  const engFilms = await page.evaluate(async () => (await import('/src/content/courses/index.js')).FIELDS.filter((f) => f.subject === 'eng' && f.film).map((f) => f.title.nl));
-  const engEntries = await page.locator('.course-eng .field-film .field-film-title').allTextContents();
-  if (JSON.stringify(engEntries) !== JSON.stringify(engFilms)) throw new Error(`Engineering field film entries ${JSON.stringify(engEntries)}, expected ${JSON.stringify(engFilms)}`);
-  if (!/map-card/.test(await page.locator('.course-eng > :nth-child(3)').getAttribute('class'))) throw new Error('Engineering: the map is not first');
+  if (await page.locator('.course-eng .field-film').count()) throw new Error('Engineering home still lists field films');
+  if (!/course-today/.test(await page.locator('.course-eng > :nth-child(3)').getAttribute('class'))) throw new Error('Engineering: the next step is not first');
+  if (!/map-card/.test(await page.locator('.course-eng > :nth-child(4)').getAttribute('class'))) throw new Error('Engineering: the map is not second');
   if (await page.locator('.course-eng .map-place[role="button"]').count() !== 26) throw new Error('Engineering: not 26 places');
   if (await page.locator('.course-eng .map-zone').count() !== 5) throw new Error('Engineering: not 5 zones');
   if (await page.locator('.course-eng .map-place.is-next').count() !== 1) throw new Error('Engineering: the next place is not marked once');
@@ -509,18 +502,20 @@ await step('offline (video and page not cached): Projects home field film falls 
   });
   let dropped = [];
   // The lifecycle field film entry, by its title (other fields have films too).
-  const life = () => page.locator('.course-pm .field-film').filter({ has: page.locator('.field-film-title', { hasText: 'Een project van begin tot eind' }) });
+  // (the field film is on the module screen now, 12 Dec: Planning is in the lifecycle field)
+  const life = () => page.locator('.module-screen .module-head .field-film');
   // Opens the field film and waits for the mode it should fall back to (the
   // step shows "video" first, until the video fails); returns the mode it has.
   const openField = async (want) => {
     await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-    await life().locator('.field-film-title').waitFor();
+    await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
     await life().locator('.film-btn').waitFor({ timeout: 4000 });
     await life().locator('.film-btn').click();
     await life().locator(`.film-step[data-mode="${want}"]`).waitFor({ timeout: 5000 }).catch(() => {});
     return life().locator('.film-step').getAttribute('data-mode');
   };
   const back = async () => {
+    await page.locator('.module-screen .lesson-back').click();
     await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
     await page.locator('.btn-hero').waitFor();
   };

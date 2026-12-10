@@ -201,3 +201,24 @@ test('module row: the title text is complete in the DOM (the ellipsis is only vi
   const row = modSummary({ lang: 'nl' }, long, 'button', {});
   assert.equal(row.querySelector('.module-title').textContent, long.title.nl);
 });
+
+// ---- the field film lives inside the field (12 Dec: the list of field films on the home is gone) ----
+test('moduleModel: the field film of the module\'s field, or null for a field without one', () => {
+  assert.equal(moduleModel(defaultState(), byId('pm.plan'), 'nl').fieldFilm, 'pm.field.lifecycle');
+  assert.equal(moduleModel(defaultState(), byId('eng.machining'), 'nl').fieldFilm, 'eng.field.making');
+  const none = { ...byId('pm.plan'), id: 'pm.nowhere' };
+  assert.equal(moduleModel(defaultState(), none, 'nl').fieldFilm, null);
+});
+
+test('renderModule: the field film button sits under the field name, quiet (never primary); both languages have its label', () => {
+  const { app } = fakeApp();
+  const root = fakeRoot();
+  renderModule(app, { subject: 'pm', moduleId: 'pm.plan' }, root);
+  const head = root.querySelector('.module-head');
+  assert.ok(head.querySelector('.module-field'), 'the field name');
+  const btn = head.querySelector('.field-film .film-btn');
+  assert.ok(btn, 'the field film button is in the module head');
+  assert.doesNotMatch(btn.className, /btn-primary/);
+  assert.equal(root.querySelectorAll('.btn-primary').length, 1, 'still one primary button');
+  for (const lang of ['nl', 'en']) assert.ok(STRINGS[lang].fieldFilmWatch, lang);
+});

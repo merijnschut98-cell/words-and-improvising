@@ -2,14 +2,13 @@
 import { h, enableOnFail } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, realWeekEntry, progressBar } from './home.js';
-import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf } from '../content/courses/index.js';
+import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn } from './guide.js';
-import { filmButton } from './film.js';
 import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
-import { medalSeal, metaSeal, moduleEndModel, guideGreeting } from './flairui.js';
+import { medalSeal, metaSeal, moduleEndModel, guideGreeting, goldNote } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
 import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
@@ -117,7 +116,7 @@ const openLesson = (app, meta) => (lessonId) => app.go('lesson', { subject: meta
 function topicTest(app, meta, topic) {
   if (!topic.done) return null;
   const st = testStatus(app.state, meta, specOf(meta, topicTestId(meta.id, topic.id)));
-  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
+  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, coming: !st.record && !hasBank(meta.id), onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
 }
 
 // A topic module's topics: one row per topic with its path of levels, from the
@@ -164,7 +163,8 @@ function topicModuleRow(app, meta) {
 // replaces the module check (the check screen stays for old links and records).
 export function moduleEnd(app, meta) {
   const end = moduleEndModel(app.state, meta, app.today());
-  return h('div', { class: 'path-end' }, medalSeal(app.t, end.tier, 24));
+  const note = goldNote(app.t, meta, end.tier);
+  return h('div', { class: 'path-end' }, medalSeal(app.t, end.tier, 24), note ? h('p', { class: 'muted small gold-note' }, note) : null);
 }
 
 // The row of level tests under the topics of the module screen.
@@ -235,15 +235,13 @@ function zoneSection(app, group, open) {
     group.modules.map((m) => moduleRow(app, m)));
 }
 
-// The blocks of a subject home, top to bottom. A subject with a map shows it
-// first (v17), then the next step, and a row of field films before the tracks.
+// The blocks of a subject home, top to bottom. "Your next step" comes first, directly below the
+// Andon, on phone and desktop (12 Dec). A subject with a map shows it next (v17). The fields are
+// listed once, as the field cards (tracks); a field's film lives in its modules' screens.
 // The XP left for the daily goal is Andon's line in the greeting above these.
 export const homeOrder = (subject, hasMap) => (hasMap
-  ? ['map', 'next', 'quick', 'due', 'fields', 'tracks']
+  ? ['next', 'map', 'quick', 'due', 'tracks']
   : ['next', 'quick', 'due', 'tracks']);
-
-// The subject's fields that have a film of their own, in the order of FIELDS.
-export const fieldFilms = (subject, fields = FIELDS) => fields.filter((f) => f.subject === subject && f.film);
 
 // The drawn map in a card; every place opens its module screen. The place of
 // "Your next step" is marked. The map shows no progress.
@@ -257,17 +255,6 @@ function mapCard(app, subject, map, pick) {
       next: mapNextModule(pick, app.state.courseReviews, app.today(), subject, app.lang, moduleOf),
       onPlace: (moduleId) => app.go('module', { subject, moduleId }),
     }));
-}
-
-// One compact entry per field film: the field's title, then the film button.
-// It opens the rendered video in place, as the module intro does; the HTML film
-// only when there is no video, the field's blurb when neither loads.
-function fieldsRow(app, subject) {
-  const films = fieldFilms(subject);
-  if (!films.length) return null;
-  return h('section', { class: 'field-films' }, films.map((f) => h('div', { class: 'field-film' },
-    h('span', { class: 'field-film-title' }, f.title[app.lang] || f.title.en),
-    filmButton(app, f.film, null, { video: true, text: () => h('p', { class: 'muted small' }, f.blurb[app.lang] || f.blurb.en) }))));
 }
 
 // The due card (v18 F3): skipped today it turns quiet with a way back in; with the
@@ -307,7 +294,6 @@ export function courseHome(app, subject) {
       h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
       realWeekEntry(app, true)),
     due: () => dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' }),
-    fields: () => fieldsRow(app, subject),
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };
   return h('main', { class: `screen home course-home course-${subject}` },

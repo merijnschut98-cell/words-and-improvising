@@ -3,18 +3,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { homeOrder, fieldFilms, zoneGroups } from '../src/ui/coursehome.js';
+import { homeOrder, zoneGroups } from '../src/ui/coursehome.js';
 import { mapFor } from '../src/content/courses/maps/index.js';
 import engMap from '../src/content/courses/maps/eng.js';
 import pmMap from '../src/content/courses/maps/pm.js';
 import { FIELDS, MODULES } from '../src/content/courses/index.js';
 import { STRINGS } from '../src/i18n.js';
 
-test('homeOrder: a subject with a map shows it first, then the next step', () => {
-  assert.deepEqual(homeOrder('pm', true), ['map', 'next', 'quick', 'due', 'fields', 'tracks']);
-});
-test('homeOrder: a subject without a map keeps today\'s order', () => {
+test('homeOrder: "Your next step" is the first block, directly below the Andon, with or without a map (12 Dec)', () => {
+  assert.deepEqual(homeOrder('pm', true), ['next', 'map', 'quick', 'due', 'tracks']);
   assert.deepEqual(homeOrder('eng', false), ['next', 'quick', 'due', 'tracks']);
+});
+test('homeOrder: no second list of fields below the due card; the field cards (tracks) are the only list', () => {
+  for (const hasMap of [true, false]) {
+    const order = homeOrder('eng', hasMap);
+    assert.ok(!order.includes('fields'));
+    assert.equal(order.filter((k) => k === 'tracks').length, 1);
+  }
 });
 
 test('mapFor: Projects and Engineering have their maps', () => {
@@ -23,15 +28,10 @@ test('mapFor: Projects and Engineering have their maps', () => {
   assert.equal(mapFor('nope'), null);
 });
 
-test('fieldFilms: only fields with a film, in the order of FIELDS', () => {
-  // Every pm field with a film, in FIELDS order (field films land one by one).
-  assert.deepEqual(fieldFilms('pm').map((f) => f.film), FIELDS.filter((f) => f.subject === 'pm' && f.film).map((f) => f.film));
-  assert.ok(fieldFilms('pm').some((f) => f.film === 'pm.field.lifecycle'));
-  assert.ok(fieldFilms('pm', [{ id: 'pm.field.x', subject: 'pm', modules: [] }]).length === 0, 'a field without a film is left out');
-  // Engineering: the same, one field at a time (the zone Making things has its film since 15 Nov)
-  assert.deepEqual(fieldFilms('eng').map((f) => f.film), FIELDS.filter((f) => f.subject === 'eng' && f.film).map((f) => f.film));
-  assert.ok(fieldFilms('eng').some((f) => f.film === 'eng.field.making'));
-  assert.equal(fieldFilms('pm').length, FIELDS.filter((f) => f.subject === 'pm' && f.film).length);
+test('every field with a film names it by its own id, so the module screen can offer it', () => {
+  const withFilm = FIELDS.filter((f) => f.film);
+  assert.ok(withFilm.some((f) => f.subject === 'pm') && withFilm.some((f) => f.subject === 'eng'));
+  for (const f of withFilm) assert.equal(f.film, f.id);
 });
 
 test('the map heading exists in both languages', () => {
