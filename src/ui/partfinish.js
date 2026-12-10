@@ -36,7 +36,7 @@ export function partFinish(app, { index, total, doneBefore, doneAfter, xp = 0, g
   };
   const live = t('partDoneLive', index + 1, total, xp);
   const goal = goalReached ? goalProgress(app.state, app.today()) : null;
-  el.append(
+  el.append(...[ // the native append writes a null child as the text "null": left-out lines are filtered
     h('div', { class: 'part-ring', 'aria-hidden': 'true' },
       h('span', { class: 'part-ring-wrap', html: ringSvg(doneAfter / total, doneBefore / total) }),
       h('span', { class: 'part-count mono' }, `${doneAfter}/${total}`)),
@@ -47,7 +47,7 @@ export function partFinish(app, { index, total, doneBefore, doneAfter, xp = 0, g
     h('p', { class: 'sr', 'aria-live': 'polite' }, live),
     h('div', { class: 'quiz-actions part-actions' },
       next ? h('button', { class: 'btn btn-primary btn-big part-next-btn', onclick: () => { settle(); onNext(); } }, t('partNextBtn')) : null,
-      h('button', { class: `btn ${next ? 'btn-ghost' : 'btn-primary btn-big'} part-later-btn`, onclick: () => { settle(); onLater(); } }, next ? t('partLater') : t('backToCourse'))));
+      h('button', { class: `btn ${next ? 'btn-ghost' : 'btn-primary btn-big'} part-later-btn`, onclick: () => { settle(); onLater(); } }, next ? t('partLater') : t('backToCourse')))].filter(Boolean));
   // A tap anywhere, Enter or Space: the end state at once. The buttons keep their own action.
   el.addEventListener('click', settle);
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') settle(); });

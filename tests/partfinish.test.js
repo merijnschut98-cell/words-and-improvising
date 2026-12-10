@@ -90,3 +90,10 @@ test('without a next part there is no next line; with no XP no XP line; the goal
   assert.match(texts(el), /Dagdoel gehaald/);
   assert.equal(el.querySelector('.part-xp'), null);
 });
+
+test('a line that is left out leaves no "null" on the screen (seen in the browser at 320 px)', () => {
+  for (const over of [{}, { xp: 0 }, { next: null }, { goalReached: true }, { xp: 0, next: null, goalReached: false }]) {
+    const el = partFinish(app(), { ...base, ...over, onNext() {}, onLater() {} }, { play: () => {} });
+    assert.ok(!/null|undefined/.test(texts(el)), `${JSON.stringify(over)}: ${texts(el)}`);
+  }
+});
