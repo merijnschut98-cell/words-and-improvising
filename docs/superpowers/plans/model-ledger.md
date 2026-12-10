@@ -375,3 +375,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review eng.improve bank | sonnet | ? | ? | ? | 10 rewritten, 9 correctness fixes; merged |
 | 2026-12-10 | Bank pm.devops (writer) | sonnet | 31 | 13.5 min | 286k | 40 items, checks green, sent to review |
 | 2026-12-10 | Review pm.devops bank | sonnet | 13+ (resumed) | 5 min (last run) | 238k | 18 rewritten (echo, select-all from lesson lists, silly distractors); merged |
+| 2026-12-10 | Review eng.reliability bank | sonnet | 11+ (resumed) | 6 min (last run) | 298k | 19 rewritten, 9 tidied; merged |
