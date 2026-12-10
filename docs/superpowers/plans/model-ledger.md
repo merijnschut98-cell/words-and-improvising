@@ -327,3 +327,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review UI home tidy | sonnet | 45 | 15 min | 127k | approve with fix: 320 px sideways scroll on topic path, shorter coming labels; merged. Stale e2e step 'flair: perfect module check' (checkEntry has no caller) noted |
 | 2026-12-10 | Opus review micro-lessons build | opus | 112 | 30 min | 260k | merge after fixes: "null" text in finish moment, part pins now a real guard, split lessons may not keep lesson-level teach, fixture leak; old-client and 3-device merge property tests; e2e/micro.mjs; merged |
 | 2026-12-10 | Split gridbasics topic power (micro pilot) | sonnet | 55 | 10 min | 260k | done: 4 lessons in 5-6 parts, 2 retypes, 1 calc kept; opus review running |
+| 2026-12-10 | Write eng.flow bank | sonnet | 47 | 15 min | 273k | done: 40 items, 1 calc, 0 variants; review running |
