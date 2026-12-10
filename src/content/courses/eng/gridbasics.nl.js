@@ -967,7 +967,7 @@ export default {
           title: 'Het netstation in de straat',
           teach: [
             'Het netstation, ook wel wijktrafo of trafohuisje, is het kleine stenen gebouwtje of de groene kast in je straat. Daarin: een MS-installatie (switchgear, de schakelaars) voor de ring, een transformator van 10 kV naar 400 V van meestal 400 of 630 kVA (oudere 250, sommige nieuwe 1.000), en een LS-rek met zekeringen voor elke uitgaande straatkabel.\n\nIn kantoorgebouwen en bij grote klanten staat de MS-apparatuur vaak in een aparte MS-ruimte.',
-            'Planners rekenen met zo’n 2 kVA piekbelasting per woning, dus een transformator van 400 kVA voedt ruwweg 200 woningen, nog zonder marge voor groei.\n\nWarmtepompen en elektrische auto’s verhogen die piek, daarom zijn netstations vaak een knelpunt.',
+            'Planners rekenen met zo’n 2 kVA piekbelasting per woning, dus een transformator van 630 kVA voedt ruwweg 300 woningen, nog zonder marge voor groei.\n\nWarmtepompen en elektrische auto’s verhogen die piek, daarom zijn netstations vaak een knelpunt.',
           ],
           ask: ['r1', 'r0'],
         },
@@ -1179,7 +1179,7 @@ export default {
           why: 'Draaiende generatoren remmen een snelle frequentiedaling af met hun zware massa. Zon en wind via omvormers doen dat niet vanzelf.',
         },
         {
-          q: 'Op een zonnige zondag produceert Nederlandse zonne-energie meer dan het land verbruikt, en de onbalansprijs wordt negatief. Welke uitspraken kloppen? Kies alles wat past.',
+          q: 'Op een zonnige zondag produceren de Nederlandse zonnepanelen meer dan het land verbruikt, en de onbalansprijs wordt negatief. Welke uitspraken kloppen? Kies alles wat past.',
           kind: 'all',
           options: [
             'TenneT roept reserves af om productie terug te regelen',
@@ -1301,7 +1301,7 @@ export default {
           q: 'De oudere platforms van 700 MW komen aan land op 220 kV wisselstroom, de nieuwe van 2 GW op 525 kV gelijkstroom. Waarom is voor het grotere platform een veel hogere spanning gekozen?',
           options: [
             'De stroom in de kabel blijft beheersbaar, ook bij bijna drie keer zoveel vermogen',
-            'Een hogere spanning laat de turbines sneller draaien',
+            'Gelijkstroom heeft een heel hoge spanning nodig om vermogen te dragen',
             'Zeewater vraagt een hogere spanning om de kabel geïsoleerd te houden',
             'De toezichthouder schrijft 525 kV voor bij kabels boven 1 GW',
           ],

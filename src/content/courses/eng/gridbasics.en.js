@@ -967,7 +967,7 @@ export default {
           title: 'The distribution substation',
           teach: [
             'The distribution substation is the small brick building or green cabinet in your street. Inside: MV switchgear (the switches) for the ring, a transformer from 10 kV to 400 V, typically 400 or 630 kVA (older ones 250, some new ones 1,000), and an LV rack with fuses for each outgoing street cable.\n\nIn office buildings and at large customers, the MV equipment often sits in a separate MV room.',
-            'Planners count about 2 kVA of peak load per home, so a 400 kVA transformer feeds roughly 200 homes before any margin for growth.\n\nHeat pumps and electric cars raise that peak, which is why street stations are a common bottleneck.',
+            'Planners count about 2 kVA of peak load per home, so a 630 kVA transformer feeds roughly 300 homes before any margin for growth.\n\nHeat pumps and electric cars raise that peak, which is why street stations are a common bottleneck.',
           ],
           ask: ['r1', 'r0'],
         },
@@ -1301,7 +1301,7 @@ export default {
           q: 'The older 700 MW platforms come ashore at 220 kV AC, the new 2 GW platforms at 525 kV DC. Why is a much higher voltage chosen for the bigger platform?',
           options: [
             'The current in the cable stays manageable, even with almost three times the power',
-            'A higher voltage makes the turbines turn faster',
+            'Direct current needs a very high voltage to carry any power',
             'Seawater needs a higher voltage to keep the cable insulated',
             'The regulator prescribes 525 kV for cables above 1 GW',
           ],
