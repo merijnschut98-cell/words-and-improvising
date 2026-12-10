@@ -57,6 +57,34 @@
       "dc",
       "abroad",
       "higher"
+    ],
+    "speak.voice.pace": [
+      "words",
+      "nerves",
+      "pause",
+      "measure",
+      "listen"
+    ],
+    "speak.voice.pause": [
+      "swap",
+      "keypoint",
+      "read",
+      "free",
+      "compare"
+    ],
+    "speak.voice.chunk": [
+      "groups",
+      "vary",
+      "wait",
+      "standup",
+      "example"
+    ],
+    "speak.voice.silence": [
+      "silence",
+      "online",
+      "profile",
+      "answer",
+      "announce"
     ]
   }
 }

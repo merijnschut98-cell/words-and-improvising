@@ -6,8 +6,8 @@
 import { BANKS } from './banklist.js';
 import { flatLesson, partIdsOf } from '../../core/micro.js';
 
-export const SUBJECTS = ['eng', 'pm'];
-export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'] };
+export const SUBJECTS = ['eng', 'pm', 'speak'];
+export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'], speak: ['core', 'use', 'pressure'] };
 
 export const MODULES = [
   { id: 'eng.flow', subject: 'eng', track: 'basics', level: 1, intro: 'eng.flow.intro', title: { en: 'Capacity and flow', nl: 'Capaciteit en flow' }, blurb: { en: 'Takt, bottlenecks, OEE: how much a line can make and why it doesn’t.', nl: 'Takt, bottlenecks, OEE: hoeveel een lijn kan maken en waarom dat niet lukt.' },
@@ -413,7 +413,61 @@ export const MODULES = [
     ],
     lessons: ['pm.itproject.requirements', 'pm.itproject.mvp', 'pm.itproject.fitgap', 'pm.itproject.scopegov', 'pm.itproject.saas', 'pm.itproject.selection', 'pm.itproject.tco', 'pm.itproject.contract', 'pm.itproject.rollout', 'pm.itproject.migration', 'pm.itproject.cutover', 'pm.itproject.hypercare', 'pm.itproject.uat', 'pm.itproject.defects', 'pm.itproject.roles', 'pm.itproject.change'],
     questions: { 'pm.itproject.requirements': 4, 'pm.itproject.mvp': 4, 'pm.itproject.fitgap': 4, 'pm.itproject.scopegov': 4, 'pm.itproject.saas': 4, 'pm.itproject.selection': 4, 'pm.itproject.tco': 4, 'pm.itproject.contract': 4, 'pm.itproject.rollout': 4, 'pm.itproject.migration': 4, 'pm.itproject.cutover': 4, 'pm.itproject.hypercare': 4, 'pm.itproject.uat': 4, 'pm.itproject.defects': 4, 'pm.itproject.roles': 4, 'pm.itproject.change': 4 } },
+  // Speaking (v19 pilot): the five modules of the design (2026-12-10-speaking-modules). Only speak.voice is open and only
+  // its first topic is written; the other topics and modules are `coming`: listed on the map and on the module screen,
+  // with comingTopics for what is still to be written. Their lessons will be added to `topics` one topic at a time.
+  { id: 'speak.words', subject: 'speak', track: 'core', level: 1, coming: true, title: { en: 'What you say', nl: 'Wat je zegt' }, blurb: { en: 'Word choice and framing for assertiveness: short and clear, firm without being hard, no weakening words, disagreeing and giving feedback.', nl: 'Woordkeuze en formulering voor assertiviteit: kort en helder, stevig zonder hard te zijn, geen verzwakkende woorden, oneens zijn en feedback geven.' },
+    comingTopics: [
+      { id: 'short', title: { en: 'Short and clear', nl: 'Kort en helder' } },
+      { id: 'assert', title: { en: 'Assertive without being hard', nl: 'Assertief zonder hard' } },
+      { id: 'hedges', title: { en: 'Words that weaken your message', nl: 'Woorden die je boodschap verzwakken' } },
+      { id: 'disagree', title: { en: 'Disagreeing and giving feedback', nl: 'Oneens zijn en feedback geven' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'speak.voice', subject: 'speak', track: 'core', level: 1, title: { en: 'How you say it: your voice as an instrument', nl: 'Hoe je het zegt: je stem als instrument' }, blurb: { en: 'Pace and the pause first, then pitch and melody, breath and warming up, volume and articulation. You record, look, listen back and try again, and compare with your own earlier takes. Nothing leaves your phone.', nl: 'Eerst tempo en de pauze, dan toonhoogte en melodie, adem en warming-up, volume en articulatie. Je neemt op, kijkt, luistert terug en probeert opnieuw, en vergelijkt met je eigen eerdere opnames. Er verlaat niets je telefoon.' },
+    topics: [
+      { id: 'pace', title: { en: 'Pace and the pause', nl: 'Tempo en de pauze' }, levels: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence'] },
+    ],
+    comingTopics: [
+      { id: 'pitch', title: { en: 'Pitch and melody', nl: 'Toonhoogte en melodie' } },
+      { id: 'breath', title: { en: 'Breath, support and warming up', nl: 'Adem, steun en warming-up' } },
+      { id: 'clarity', title: { en: 'Volume, resonance and articulation', nl: 'Volume, klank en articulatie' } },
+    ],
+    lessons: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence'],
+    questions: { 'speak.voice.pace': 5, 'speak.voice.pause': 5, 'speak.voice.chunk': 5, 'speak.voice.silence': 5 },
+    parts: { 'speak.voice.pace': ['words', 'nerves', 'pause', 'measure', 'listen'], 'speak.voice.pause': ['swap', 'keypoint', 'read', 'free', 'compare'], 'speak.voice.chunk': ['groups', 'vary', 'wait', 'standup', 'example'], 'speak.voice.silence': ['silence', 'online', 'profile', 'answer', 'announce'] } },
+  { id: 'speak.structure', subject: 'speak', track: 'use', level: 2, coming: true, title: { en: 'Structures', nl: 'Structuren' }, blurb: { en: 'Answer first, explain simply, tell a story with a point and give a short talk: the structures behind a clear spoken message.', nl: 'Antwoord eerst, eenvoudig uitleggen, een verhaal met een punt en een korte presentatie: de structuren achter een helder gesproken boodschap.' },
+    comingTopics: [
+      { id: 'answer', title: { en: 'Answer first', nl: 'Antwoord eerst' } },
+      { id: 'explain', title: { en: 'Explaining', nl: 'Uitleggen' } },
+      { id: 'story', title: { en: 'Stories with a point', nl: 'Verhalen met een punt' } },
+      { id: 'present', title: { en: 'A short talk', nl: 'Een korte presentatie' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'speak.talk', subject: 'speak', track: 'use', level: 2, coming: true, title: { en: 'Conversation and listening', nl: 'Gesprek en luisteren' }, blurb: { en: 'Listen actively, ask on, make contact and keep tension in a conversation useful.', nl: 'Actief luisteren, doorvragen, contact maken en spanning in een gesprek bruikbaar houden.' },
+    comingTopics: [
+      { id: 'listen', title: { en: 'Active listening', nl: 'Actief luisteren' } },
+      { id: 'ask', title: { en: 'Asking on', nl: 'Doorvragen' } },
+      { id: 'contact', title: { en: 'Making contact', nl: 'Contact maken' } },
+      { id: 'tension', title: { en: 'Tension in a conversation', nl: 'Spanning in een gesprek' } },
+    ],
+    topics: [], lessons: [], questions: {} },
+  { id: 'speak.pressure', subject: 'speak', track: 'pressure', level: 3, coming: true, title: { en: 'Under pressure', nl: 'Onder druk' }, blurb: { en: 'Nerves and calm, thinking fast, interruptions and hard questions, and defending your point.', nl: 'Zenuwen en kalmte, snel denken, onderbrekingen en lastige vragen, en je standpunt verdedigen.' },
+    comingTopics: [
+      { id: 'nerves', title: { en: 'Nerves and calm', nl: 'Zenuwen en kalmte' } },
+      { id: 'quick', title: { en: 'Thinking fast', nl: 'Snel denken' } },
+      { id: 'hard', title: { en: 'Interruptions and hard questions', nl: 'Onderbrekingen en lastige vragen' } },
+      { id: 'defend', title: { en: 'Defending your point', nl: 'Je standpunt verdedigen' } },
+    ],
+    topics: [], lessons: [], questions: {} },
 ];
+
+// Speaking pilot: a module with `coming: true` has no lessons yet (a place on the map, nothing to open);
+// `comingTopics` lists the topics still to be written, four lessons each. A module is also unfinished
+// while it has comingTopics: its lesson total counts those, so a half-written module earns no medal.
+export const isComing = (meta) => !!(meta && meta.coming === true);
+export const lessonTotal = (meta) => ((meta && meta.lessons) || []).length + 4 * ((meta && Array.isArray(meta.comingTopics)) ? meta.comingTopics.length : 0);
+export const unfinished = (meta) => !!(meta && Array.isArray(meta.comingTopics) && meta.comingTopics.length);
 
 export const subjectOf = (id) => String(id).split('.')[0];
 export const moduleOf = (id) => String(id).split('#')[0].split('.').slice(0, 2).join('.');
@@ -479,12 +533,18 @@ export const FIELDS = [
     title: { en: 'Automation and IT', nl: 'Automatisering en IT' },
     blurb: { en: 'IT fundamentals, IT and OT on the shop floor, cybersecurity, lines and automation, and data for digital manufacturing.', nl: 'IT-fundamenten, IT en OT op de fabrieksvloer, cybersecurity, lijnen en automatisering, en data voor digitale productie.' },
     modules: ['eng.itbasics', 'eng.ot', 'eng.cyber', 'eng.lines', 'eng.industry40'], film: 'eng.field.digital' },
+  { id: 'speak.field.speaking', subject: 'speak',
+    title: { en: 'Speaking', nl: 'Spreken' },
+    blurb: { en: 'What you say, how you say it, how you structure it and how you hold up under pressure.', nl: 'Wat je zegt, hoe je het zegt, hoe je het opbouwt en hoe je standhoudt onder druk.' },
+    modules: ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure'] },
 ];
 export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modules.includes(moduleId)) || null;
 
 // One module file per language; rejects when the file can't be loaded. A
 // browser remembers a failed import, so a retry asks for a fresh URL.
 export async function loadModule(subject, moduleId, lang, attempt = 0) {
+  // A module that is only a place on the map (Speaking pilot) has no file: an empty one, so nothing breaks on it.
+  if (isComing(metaOf(moduleId))) return { lessons: [] };
   const slug = String(moduleId).split('.')[1];
   const mod = await import(`./${subject}/${slug}.${lang === 'en' ? 'en' : 'nl'}.js${attempt ? `?retry=${attempt}` : ''}`);
   return normaliseModule(mod.default);

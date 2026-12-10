@@ -20,7 +20,7 @@ test('speaking home: four bands in order, each item in exactly one band', () => 
   assert.deepEqual(SPEAK_BANDS[0].items, ['next', 'lesson', 'reviews', 'quests']);
   assert.deepEqual([...SPEAK_BANDS[2].items].sort(), ['boss', 'programme', 'targeted']);
   assert.deepEqual([...SPEAK_BANDS[3].items].sort(), ['conversation', 'finder', 'listen', 'realweek']);
-  assert.ok(SPEAK_BANDS[1].items.includes('groups'));
+  assert.deepEqual(SPEAK_BANDS[1].items, ['modules', 'quick', 'allDrills']);
 });
 
 test('drill groups: four groups that hold every drill exactly once', () => {
@@ -112,7 +112,7 @@ test('speakLayout: the next round is first and quests and practice start closed'
   assert.equal(lay[0].items[0].fold, null);
   const flat = lay.flatMap((b) => b.items);
   const quests = flat.find((i) => i.id === 'quests');
-  const groups = flat.find((i) => i.id === 'groups');
+  const groups = flat.find((i) => i.id === 'allDrills');
   assert.deepEqual([quests.fold, quests.open], ['quests', false]);
   assert.deepEqual([groups.fold, groups.open], ['practice', false]);
   // Lesson and review are plain, visible items; nothing is dropped.
@@ -123,7 +123,7 @@ test('speakLayout: the next round is first and quests and practice start closed'
 test('speakLayout: what he opened is open, nothing else', () => {
   const st = { ...defaultState(), ui: { speakOpen: ['practice'] } };
   const flat = speakLayout(st).flatMap((b) => b.items);
-  assert.equal(flat.find((i) => i.id === 'groups').open, true);
+  assert.equal(flat.find((i) => i.id === 'allDrills').open, true);
   assert.equal(flat.find((i) => i.id === 'quests').open, false);
 });
 

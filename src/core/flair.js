@@ -2,7 +2,7 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES } from '../content/courses/index.js';
+import { MODULES, lessonTotal, unfinished } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
@@ -25,7 +25,7 @@ const courseOf = (state, subject) => ((state && state.courses) || {})[subject] |
 export function medalFor(state, meta) {
   const c = courseOf(state, meta.subject);
   const lessons = c.lessons || {};
-  if (!meta.lessons.length || !meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return null;
+  if (!meta.lessons.length || unfinished(meta) || !meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return null;
   const perfect = meta.lessons.filter((id) => lessons[id].perfect).length;
   if (perfect < Math.ceil(meta.lessons.length * SILVER_SHARE)) return 'bronze';
   const check = (c.checks || {})[meta.id];
@@ -98,7 +98,7 @@ export const SUBJECTS_TITLED = ['eng', 'pm', 'speak'];
 function courseStanding(state, subject, modules) {
   const mods = modules.filter((m) => m.subject === subject);
   const lessons = courseOf(state, subject).lessons || {};
-  const total = mods.reduce((a, m) => a + m.lessons.length, 0);
+  const total = mods.reduce((a, m) => a + lessonTotal(m), 0); // lessons still to come count: a half-written module earns no rank early
   const passed = mods.reduce((a, m) => a + m.lessons.filter((id) => lessons[id] && lessons[id].passed).length, 0);
   const tiers = mods.map((m) => Math.max(rankOf(storedMedal(state, subject, m.id)), rankOf(medalFor(state, m))));
   const atLeast = (tier) => tiers.filter((r) => r >= rankOf(tier)).length;
@@ -125,14 +125,20 @@ const speakMeets = (r, s) => s.rounds >= (r.rounds || 0) && s.practised >= (r.pr
 
 // The rank the rules give now (0 before the first lesson or round): the
 // highest rank whose rule holds.
-export function titleFor(state, subject, now, modules = MODULES) {
-  if (subject === 'speak') {
-    const s = speakStanding(state, now);
-    return TITLE_RULES.speak.reduce((best, r) => (speakMeets(r, s) ? r.rank : best), 0);
-  }
+const courseRank = (state, subject, modules) => {
   const s = courseStanding(state, subject, modules);
   if (!s.total) return 0;
   return TITLE_RULES.course.reduce((best, r) => (s.passed >= needLevels(r, s.total) && (!r.tier || s.atLeast(r.tier) >= r.medals) ? r.rank : best), 0);
+};
+
+export function titleFor(state, subject, now, modules = MODULES) {
+  if (subject === 'speak') {
+    // The higher of the drill formula and the course formula (design 1.4); stored ranks never drop anyway.
+    const s = speakStanding(state, now);
+    const drills = TITLE_RULES.speak.reduce((best, r) => (speakMeets(r, s) ? r.rank : best), 0);
+    return Math.max(drills, courseRank(state, subject, modules));
+  }
+  return courseRank(state, subject, modules);
 }
 
 export const storedTitle = (state, subject) => {

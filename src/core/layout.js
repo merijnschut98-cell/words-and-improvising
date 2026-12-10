@@ -7,13 +7,13 @@ import { MODULES, TRACKS, trackOf } from '../content/courses/index.js';
 // The speaking home, top to bottom. Items are rendered by ui/home.js.
 export const SPEAK_BANDS = [
   { id: 'today', items: ['next', 'lesson', 'reviews', 'quests'] },
-  { id: 'practise', items: ['quick', 'groups'] },
+  { id: 'practise', items: ['modules', 'quick', 'allDrills'] },
   { id: 'challenge', items: ['boss', 'programme', 'targeted'] },
   { id: 'real', items: ['realweek', 'conversation', 'finder', 'listen'] },
 ];
 
 // Items that fold shut on the speaking home, and the key that remembers them.
-const FOLDS = { quests: 'quests', groups: 'practice' };
+const FOLDS = { quests: 'quests', allDrills: 'practice' };
 const SPEAK_KEYS = ['quests', 'practice'];
 
 // Known keys, once each, in order; null when not a list.
