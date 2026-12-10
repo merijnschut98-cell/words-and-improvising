@@ -8,7 +8,7 @@ import { introSeen, markIntroSeen, openerText } from '../core/course.js';
 import { loadOpeners } from '../content/courses/index.js';
 import { openerInline } from './opener.js';
 import { pathModel } from './pathmap.js';
-import { filmStep, introFilm, closeFilms } from './film.js';
+import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
 import { guideIntro, guideIntroSeen } from './flairui.js';
 import { topicsSection, moduleEnd, levelTestRows, continueButton } from './coursehome.js';
 
@@ -27,6 +27,8 @@ export function moduleModel(state, meta, lang) {
     titleEn: l === 'nl' && en && en !== meta.title.nl ? en : null,
     blurb: meta.blurb[l] || meta.blurb.en,
     field: fieldOf(meta.id),
+    // The field's own film: reachable from inside the field (12 Dec), not as a list on the subject home.
+    fieldFilm: (fieldOf(meta.id) || {}).film || null,
     hasIntro: !!introFilm(meta),
     introSeen: introSeen(state, meta.id),
     topics: path.topics,
@@ -84,7 +86,9 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     h('header', { class: 'module-head' },
       h('h1', { class: 'module-screen-title' }, model.title),
       model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null,
-      model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null),
+      model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,
+      model.fieldFilm ? h('div', { class: 'field-film' },
+        filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null),
     intro,
     topicsEl,
     levelTestRows(app, meta),

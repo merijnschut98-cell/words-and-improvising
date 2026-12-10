@@ -671,3 +671,111 @@ test('i18n (review): the new-test reason and the gold rule exist in nl and en', 
   assert.match(tNl('medalHow_gold'), /eindtoets/);
   assert.match(tEn('medalHow_gold'), /final test/);
 });
+
+// ---- 12 Dec (queue item 5): modules without a bank ----
+const NOBANK = MODULES.find((m) => m.subject === 'eng' && !hasBank(m.id));
+const nobankState = () => {
+  const st = defaultState();
+  return { ...st, courses: { ...st.courses, eng: { ...st.courses.eng, lessons: Object.fromEntries(NOBANK.lessons.map((id) => [id, { passed: 1 }])) } } };
+};
+
+test('the level chip of a module without a bank says "komt eraan", is muted and is not marked new; it may still open the coming screen', () => {
+  const rows = levelTests(nobankState(), NOBANK);
+  assert.ok(rows[0].open, 'the test itself is open by the rules');
+  const opened = [];
+  const chip = testChip(tNl, rows[0], (id) => opened.push(id), NOBANK, 'nl');
+  assert.match(chip.textContent, /komt eraan/);
+  assert.match(chip.className, /coming/);
+  assert.doesNotMatch(chip.getAttribute('aria-label'), /nog niet gedaan/);
+  assert.match(chip.getAttribute('aria-label'), /komt eraan/);
+  chip.click();
+  assert.deepEqual(opened, [rows[0].id]);
+  assert.match(testChip(tEn, rows[0], () => {}, NOBANK, 'en').textContent, /coming/);
+  // A module with a bank is unchanged.
+  const real = levelTests(REALPASSED(REAL.lessons), REAL)[0];
+  assert.doesNotMatch(testChip(tNl, real, () => {}, REAL, 'nl').textContent, /komt eraan/);
+  assert.match(testChip(tNl, real, () => {}, REAL, 'nl').getAttribute('aria-label'), /nog niet gedaan/);
+});
+
+test('the test row of a module without a bank shows every open chip as coming', () => {
+  const el = testRows(tNl, nobankState(), NOBANK, () => {}, 'nl');
+  assert.ok(el.querySelectorAll('.test-chip.coming').length >= 1);
+  assert.doesNotMatch(el.textContent, /nog niet gedaan/);
+});
+
+test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
+  const topic = REAL.topics[0];
+  const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
+  const opened = [];
+  const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => opened.push('t') });
+  const stop = el.querySelector('.path-test');
+  assert.match(stop.className, /coming/);
+  assert.match(stop.textContent, /straks/);
+  assert.doesNotMatch(stop.getAttribute('aria-label'), /nog niet gedaan/);
+  stop.click();
+  assert.deepEqual(opened, ['t']);
+  const en = topicPath(tEn, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => {} });
+  assert.match(en.querySelector('.path-test').textContent, /soon/);
+});
+
+test('the screen: fewer than MIN_ITEMS questions is a neutral "not enough questions yet", not a connection error, and no bank failure', async () => {
+  const loads = [];
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: () => Promise.resolve({ lessons: [] }),
+    loadBank: (id, lang, attempt) => { loads.push(attempt || 0); return Promise.resolve({ items: [] }); },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  const start = root.querySelector('.test-start');
+  start.click(); await tick(); await tick();
+  assert.match(root.textContent, /nog niet genoeg vragen/);
+  assert.doesNotMatch(root.textContent, /verbinding/);
+  start.click(); await tick(); await tick();
+  assert.ok(loads.every((a) => a === 0), `no retry counter was raised: ${loads}`);
+});
+
+test('the screen: a real load failure still says to check the connection and raises the retry counter', async () => {
+  const loads = [];
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: () => Promise.resolve({ lessons: [] }),
+    loadBank: (id, lang, attempt) => { loads.push(attempt || 0); return Promise.reject(new Error('offline')); },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  const start = root.querySelector('.test-start');
+  start.click(); await tick(); await tick();
+  assert.match(root.textContent, /verbinding/);
+  start.click(); await tick(); await tick();
+  assert.deepEqual(loads, [0, 1]);
+});
+
+test('gold for a module without a bank: the note says the practice test is coming; modules with a bank show none', async () => {
+  const { goldNote } = await import('../src/ui/flairui.js');
+  assert.match(goldNote(tNl, NOBANK, null), /komt eraan/);
+  assert.match(goldNote(tEn, NOBANK, 'silver'), /coming/);
+  assert.equal(goldNote(tNl, NOBANK, 'gold'), null, 'gold already earned: nothing to explain');
+  assert.equal(goldNote(tNl, REAL, null), null);
+  // How gold is earned is unchanged: still the final test (or an old perfect check), nothing else.
+  assert.equal(medalFor(realState({}, true), REAL), 'silver');
+});
+
+test('the module screen shows the gold note for a module without a bank only', async () => {
+  const { renderModule } = await import('../src/ui/modulescreen.js');
+  const show = (moduleId, subject) => {
+    const { app } = fakeApp();
+    const root = document.createElement('div');
+    renderModule(app, { subject, moduleId }, root);
+    return root;
+  };
+  assert.ok(show(NOBANK.id, 'eng').querySelector('.gold-note'));
+  assert.equal(show(REAL.id, 'pm').querySelector('.gold-note'), null);
+});
+
+test('i18n: the coming strings exist in nl and en', () => {
+  for (const k of ['testChipComing', 'testStopComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
+    assert.notEqual(tNl(k), k, `nl ${k}`);
+    assert.notEqual(tEn(k), k, `en ${k}`);
+  }
+});

@@ -12,7 +12,7 @@ import { guide, guideLine, guideSvg, guideOn, guideFigure, statusModel, andonInt
 import { dueSignal } from '../core/course.js';
 import { introFilm } from './film.js';
 import { introSeen } from '../core/course.js';
-import { MODULES, placeOf } from '../content/courses/index.js';
+import { MODULES, placeOf, hasBank } from '../content/courses/index.js';
 
 const CHECK_PATH = '<path class="seal-check" d="M7.5 12.5 10.5 15.5 16.5 9" />';
 
@@ -49,6 +49,13 @@ export function moduleEndModel(state, meta, today) {
   if (!tier) return { tier: null, check: null };
   const c = checkOf(state, meta.subject, meta.id);
   return { tier, check: c && c.last === today ? 'tomorrow' : 'open' };
+}
+
+// Gold stays tied to the final test (Merijn, 10 Dec). A module without a practice-test bank has
+// no final test yet, so where its medal shows, one line says the test is coming and gold is not
+// within reach. null for a module with a bank, or once gold is earned.
+export function goldNote(t, meta, tier) {
+  return tier === 'gold' || hasBank(meta.id) ? null : t('goldComing');
 }
 
 // On a module row's meta line: the stored medal, small; nothing without one.

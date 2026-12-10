@@ -68,6 +68,15 @@ export function topicPath(t, topicTitle, topic, go, onInfo = null, test = null) 
 
 // The topic test's stop, under the flag: a small button with its score once tried.
 function testStop(t, topicTitle, test) {
+  // test.coming: the module has no bank yet, so the stop says "coming" (muted) and may still open the coming screen.
+  if (test.coming) {
+    return h('button', {
+      type: 'button',
+      class: 'path-test coming',
+      'aria-label': t('testChipAria', t('testTopicName', topicTitle), t('testChipComing')),
+      onclick: test.onOpen,
+    }, ico('notebook-pen'), h('span', { class: 'path-test-label' }, t('testStopComing')));
+  }
   const state = test.passed ? t('testStatePassed') : test.pct != null ? t('testStateTried') : t('testStateNew');
   return h('button', {
     type: 'button',

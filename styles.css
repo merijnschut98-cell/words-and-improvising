@@ -1111,6 +1111,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .path-test { min-width: 44px; min-height: 44px; margin-top: -2px; padding: 0 2px; border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; cursor: pointer; border-radius: var(--radius-sm); font: inherit; }
 .path-test .ico { width: 16px; height: 16px; }
 .path-test.passed { color: var(--accent-dark); }
+.path-test.coming { color: var(--muted); }
 .path-test-label { font-size: 0.7rem; line-height: 1.15; }
 .path-test:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 @media (hover: hover) { .path-test:hover { color: var(--accent-dark); } }
@@ -1120,6 +1121,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .test-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm); font-size: 0.9rem; }
 .test-chip.passed { color: var(--accent-dark); }
 .test-chip.locked { border: 1px dashed var(--line); color: var(--muted); }
+.test-chip.coming { color: var(--muted); border-style: dashed; }
 .test-extra { margin-top: 12px; }
 .test-extra .test-extra-btn { margin: 8px 0; }
 .test-extra-sets { margin-top: 8px; }
@@ -1250,9 +1252,8 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 /* v17: the map first on a subject home, and the field films under the next step */
 .map-card { padding-bottom: 12px; }
 .map-card .map-hint { margin: 0 0 8px; }
-.field-films { display: grid; gap: 8px; }
-.field-film { display: grid; gap: 4px; }
-.field-film-title { font-weight: 600; color: var(--heading); }
+.module-head .field-film { margin-top: 4px; }
+.gold-note { margin: 6px 0 0; flex: 1 1 100%; }
 /* The map sits inside the card's content box at every width, with the same inset
    as the card's text. (It once bled to the screen edge with margin 0 -33px, which
    ran the zones past the card's edges and, at 320 px, scrolled the page sideways.)
@@ -1404,3 +1405,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .pic-arrow, .pic-dot { fill: var(--accent-dark); stroke: none; }
 .film-end { margin: 14px 0 0; }
 .film-end .film-btn { width: auto; font-size: 0.92rem; }
+/* A topic path with four levels, the flag and a test stop is 20 px too wide at 320 px: trim the cells and lines there. */
+@media (max-width: 349px) {
+  .path-cell { width: 58px; }
+  .path-line { flex-basis: 2px; min-width: 2px; }
+  .path-end-cell { width: 44px; }
+  .path-label { font-size: 0.66rem; }
+}
