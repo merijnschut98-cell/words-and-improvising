@@ -343,3 +343,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Build Speaking modules pilot (step 1) | sonnet | ? | ? | 216k | done: speak subject, voicestats, Tempo en de pauze, on-device recognition; opus review running |
 | 2026-12-10 | Split + review gridbasics topic congestion | sonnet | 49+? | 15 min+? | 319k+? | sound after fixes: silly distractors, stems echoing teach, scarcity r6 rewritten; merged. Unpinned slots changed kind (scarcity r0, options r0/r1, transition r1): accepted, low risk |
 | 2026-12-10 | Opus review Speaking pilot speak.voice topic 1 | opus | 148 | 30 min | 296k | ready after 8 fix commits (voiceLog sync loss, mic races, boot recognition check, medal loop, lint, content); merged |
+| 2026-12-10 | Bank pm.agile | sonnet | 27 | 10 min | 252k | 40 items per language, 0 variants, checks green; to review |
+| 2026-12-10 | Film cleanup: intros to text, delete list | sonnet | 24+? | 10 min+? | 222k+? | 41 intros to text, 2 kept; delete list 69 films 548 MiB; to opus review |
