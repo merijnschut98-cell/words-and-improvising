@@ -1,4 +1,35 @@
 {
   "about": "Part ids of split lessons that are live (design 5.3), append only: { \"<lessonId>\": [\"push\", \"kwh\", ...] }. A removed part id stays in the list as a tombstone with a leading minus (\"-old\"), so it is never reused.",
-  "lessons": {}
+  "lessons": {
+    "eng.gridbasics.basics": [
+      "push",
+      "kwh",
+      "ac",
+      "phases",
+      "connection",
+      "peak"
+    ],
+    "eng.gridbasics.load": [
+      "kva",
+      "simul",
+      "heatpump",
+      "solar",
+      "argue",
+      "station"
+    ],
+    "eng.gridbasics.voltage": [
+      "drop",
+      "band",
+      "rise",
+      "levers",
+      "field"
+    ],
+    "eng.gridbasics.profile": [
+      "quarter",
+      "curve",
+      "numbers",
+      "traps",
+      "future"
+    ]
+  }
 }
