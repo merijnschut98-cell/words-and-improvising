@@ -360,3 +360,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Bank pm.outside | sonnet | ? | ? | ? | 42 items; to review |
 | 2026-12-10 | Bank eng.maintenance | sonnet | ? | ? | ? | 42 items; to review |
 | 2026-12-10 | Review pm.outside bank | sonnet | 34 | 11 min | 235k | 17 rewritten, 6 tidied (fewer echoes than before with the echo definition in the brief); merged |
+| 2026-12-10 | Review eng.maintenance bank | sonnet | 45 | 11 min | 259k | 21 rewritten, 7 tidied; merged |
