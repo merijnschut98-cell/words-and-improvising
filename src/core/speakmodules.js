@@ -4,7 +4,7 @@
 import { DRILLS } from './progress.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
-import { medalFor, speakMedalFor, storedSpeakMedal, TIERS } from './flair.js';
+import { medalFor, storedMedal, speakMedalFor, storedSpeakMedal, TIERS } from './flair.js';
 
 const rankOf = (tier) => TIERS.indexOf(tier) + 1;
 
@@ -54,7 +54,8 @@ export function speakModuleModel(state, meta, now = Date.now()) {
   const history = (state && state.history) || [];
   const drills = drillsOf(meta.id).map((drill) => ({ drill, mastery: masteryOf(history, drill, now) }));
   const oldGroup = Object.keys(GROUP_MODULE).find((g) => GROUP_MODULE[g] === meta.id) || null;
-  const medal = higher(medalFor(state, meta), oldGroup ? groupTier(state, oldGroup, now) : null);
+  const course = higher(storedMedal(state, meta.subject, meta.id), medalFor(state, meta));
+  const medal = higher(course, oldGroup ? groupTier(state, oldGroup, now) : null);
   return {
     id: meta.id,
     drills,

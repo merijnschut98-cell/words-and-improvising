@@ -6,7 +6,9 @@ import { DRILLS } from '../src/core/progress.js';
 import { DRILL_GROUPS, SPEAK_BANDS } from '../src/core/layout.js';
 import { DRILL_MODULE, GROUP_MODULE, drillsOf, drillModule, speakModuleModel, basicsBadge } from '../src/core/speakmodules.js';
 import { mapFor } from '../src/content/courses/maps/index.js';
-import { defaultState } from '../src/core/storage.js';
+import { defaultState, load, KEY } from '../src/core/storage.js';
+import { awardFlair, backfillFlair } from '../src/core/flair.js';
+import { pickableModules, addEvent } from '../src/core/realweek.js';
 
 const SPEAK = ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure'];
 
@@ -65,4 +67,35 @@ test('the speaking home has no drill-group fold; its drills hang under "Alle oef
   assert.ok(items.includes('modules'));
   assert.ok(items.includes('allDrills'));
   assert.equal(SPEAK_BANDS[0].items[0], 'next');
+});
+
+// ---- review ----
+const finishedSpeak = { id: 'speak.x', subject: 'speak', track: 'core', level: 1, title: { en: 'X', nl: 'X' }, topics: [{ id: 'a', title: { en: 'A', nl: 'A' }, levels: ['speak.x.a'] }], lessons: ['speak.x.a'], questions: { 'speak.x.a': 4 } };
+const passedSpeak = () => { const s = defaultState(); return { ...s, courses: { ...s.courses, speak: { ...s.courses.speak, lessons: { 'speak.x.a': { passed: 10 } } } } }; };
+
+test('review: a finished Speaking module earns and stores its course medal like the other subjects', () => {
+  const r = awardFlair(passedSpeak(), 100, [finishedSpeak]);
+  assert.deepEqual(r.medals.map((m) => [m.subject, m.moduleId, m.tier]), [['speak', 'speak.x', 'bronze']]);
+  assert.equal(r.state.courses.speak.medals['speak.x'].tier, 'bronze');
+  const b = backfillFlair(passedSpeak(), 100, [finishedSpeak]);
+  assert.equal(b.state.courses.speak.medals['speak.x'].tier, 'bronze');
+});
+
+test('review: a stored course medal of a Speaking module shows on its model, never lower', () => {
+  const s = defaultState();
+  const stored = { ...s, courses: { ...s.courses, speak: { ...s.courses.speak, medals: { 'speak.structure': { tier: 'gold', ts: 1 } } } }, speakMedals: { structure: { tier: 'bronze', ts: 1 } } };
+  assert.equal(speakModuleModel(stored, metaOf('speak.structure'), 0).medal, 'gold');
+});
+
+test('review: the done-card plan draft of a Speaking lesson survives a reload', () => {
+  const raw = JSON.stringify({ ...defaultState(), ui: { planDraft: { subject: 'speak', lessonId: 'speak.voice.pace', text: 'Pauze voor mijn kernpunt' } } });
+  const s = load({ getItem: (k) => (k === KEY ? raw : null), setItem() {} });
+  assert.equal(s.ui.planDraft && s.ui.planDraft.subject, 'speak');
+});
+
+test('review: the real-week topic picker never offers a module still to come', () => {
+  assert.deepEqual(pickableModules('speak').map((m) => m.id), ['speak.voice']);
+  assert.ok(pickableModules('eng').length > 5);
+  const ev = addEvent([], { type: 'teamtalk', date: '2026-12-11', text: 'MT', topics: ['speak.words', 'speak.voice'] }, 'e1');
+  assert.deepEqual(ev[0].topics, ['speak.voice'], 'a coming module is not kept as an event topic');
 });

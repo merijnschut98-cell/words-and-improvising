@@ -2,7 +2,7 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES, lessonTotal, unfinished } from '../content/courses/index.js';
+import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
@@ -159,7 +159,7 @@ export function newTitles(state, now, modules = MODULES) {
 export function awardFlair(state, now, modules = MODULES) {
   let next = state;
   const medals = [];
-  for (const subject of ['eng', 'pm']) {
+  for (const subject of COURSE_SUBJECTS) {
     const found = newMedals(next, subject, modules);
     if (!found.length) continue;
     const c = courseOf(next, subject);
@@ -192,7 +192,7 @@ export function backfillFlair(state, now, modules = MODULES) {
   if (ui.flairBackfilled) return { state, summary: null };
   let next = state;
   let count = 0;
-  for (const subject of ['eng', 'pm']) {
+  for (const subject of COURSE_SUBJECTS) {
     const add = Object.fromEntries(modules.filter((m) => m.subject === subject && medalFor(next, m) && !storedMedal(next, subject, m.id))
       .map((m) => [m.id, { tier: 'bronze', ts: now }]));
     const n = Object.keys(add).length;

@@ -179,8 +179,8 @@ test('plan draft: device only (never synced); a malformed one is dropped on load
   assert.equal('ui' in syncable(s), false);
   const bad = load(backend(JSON.stringify({ ...defaultState(), ui: { planDraft: { subject: 'eng', lessonId: 5, text: 'x' } } })));
   assert.equal('planDraft' in bad.ui, false);
-  const odd = load(backend(JSON.stringify({ ...defaultState(), ui: { planDraft: { subject: 'speak', lessonId: 'x', text: 'x' } } })));
-  assert.equal('planDraft' in odd.ui, false);
+  const odd = load(backend(JSON.stringify({ ...defaultState(), ui: { planDraft: { subject: 'cooking', lessonId: 'x', text: 'x' } } })));
+  assert.equal('planDraft' in odd.ui, false); // speak is a course subject since the Speaking modules
   const good = load(backend(JSON.stringify({ ...defaultState(), ui: { planDraft: { subject: 'pm', lessonId: 'pm.x.a', text: 'y' } } })));
   assert.deepEqual(good.ui.planDraft, { subject: 'pm', lessonId: 'pm.x.a', text: 'y' });
 });

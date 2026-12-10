@@ -158,7 +158,7 @@ export function load(backend, modules = MODULES) {
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
-  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
+  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   const pr = merged.programme;
   if (!(isObject(pr) && typeof pr.start === 'string' && isObject(pr.baseline) && typeof pr.baseline.promptId === 'string')) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
