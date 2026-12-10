@@ -1341,16 +1341,16 @@ export default {
   },
   'eng.gridbasics/congestion': {
     2: {
-      nl: 'Zodra je Werkkennis bereikt, kijk je naar schaarste en de wachtrij. Je leest een capaciteitskaart en telt wat al beloofd is. Na afloop kun je beantwoorden hoeveel ruimte een station nog heeft en wat het verschil is tussen twee soorten capaciteit.',
-      en: 'When you reach Working knowledge, you look at scarcity and the queue. You read a capacity map and count what is already promised. After this you can answer how much room a station still has and what the difference is between two kinds of capacity.',
+      nl: 'Zodra je Werkkennis bereikt, kijk je naar schaarste en de wachtrij. Je leest een capaciteitskaart en ziet wat al beloofd is. Na afloop kun je uitleggen waarom een gebied rood kan zijn terwijl de kabels vandaag niet vol zitten.',
+      en: 'When you reach Working knowledge, you look at scarcity and the queue. You read a capacity map and see what is already promised. After this you can explain why an area can be red while the cables are not full today.',
     },
     3: {
-      nl: 'Bij Gevorderd bedenk je wat een grootverbruiker zelf kan doen. Je beslist of een piek te dempen valt en welke afspraak met andere gebruikers helpt. Daarna kun je uitleggen wat een groepsafspraak regelt en hoe een korte piek te beheersen is.',
-      en: 'With Advanced you work out what a large consumer can do itself. You decide whether a peak can be reduced and which agreement with other users helps. Afterwards you can explain what a group agreement arranges and how a short peak can be managed.',
+      nl: 'Bij Gevorderd bedenk je wat een grootverbruiker zelf kan doen. Je kiest tussen peak shaving, een batterij en samenwerken met buren, en let op wat vastloopt. Daarna kun je adviseren welke optie bij een wachtend bedrijf past.',
+      en: 'With Advanced you work out what a large consumer can do itself. You choose between peak shaving, a battery and working together with neighbours, and watch what gets stuck. Afterwards you can advise which option fits a waiting company.',
     },
     4: {
-      nl: 'Vanaf Expert plaatst een senior de energietransitie in het net. Het gaat om wat elektrisch koken, laden en warmte samen vragen van een station. Als je klaar bent, kun je een schatting van de groei verdedigen.',
-      en: 'Once you open Expert, a senior places the energy transition in the grid. It is about what electric cooking, charging and heating together ask of a substation. When you are done, you can defend an estimate of growth.',
+      nl: 'Vanaf Expert plaatst een senior de energietransitie in het net. Het gaat om wat warmtepompen, laden en zonnepanelen samen vragen van een station, en om bouwen op voorhand of wachten. Als je klaar bent, kun je een plan toetsen op het scenario eronder.',
+      en: 'Once you open Expert, a senior places the energy transition in the grid. It is about what heat pumps, charging and solar panels together ask of a substation, and about building ahead or waiting. When you are done, you can test a plan against the scenario beneath it.',
     },
   },
   'eng.transformers/transformer': {

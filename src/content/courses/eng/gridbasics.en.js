@@ -2039,54 +2039,166 @@ export default {
     {
       id: 'eng.gridbasics.congestion',
       gist: 'Grid congestion is overload at peak moments; building takes years, so the existing grid must be used better, for example with flexibility.',
-      film: 'eng.gridbasics.congestion',
+      film: 'eng.gridbasics.congestion#3',
       title: 'Grid congestion',
       pre: [
         {
           q: 'A substation is officially “congested”. For how many hours a year is it typically actually overloaded?',
-          options: ['All 8,760 hours of the year', 'Often only tens to a few hundred hours', 'Exactly half of the year, every summer', 'Never really, it is only a legal status on paper'],
-          answer: 'Often only tens to a few hundred hours',
+          options: ['About the whole year, day and night', 'Often tens to a few hundred hours', 'About half of the year, in the summer', 'Hardly any hours: it is a legal status on paper'],
+          answer: 'Often tens to a few hundred hours',
           why: 'Congestion is about the peak hours; most of the year there is room left.',
         },
       ],
-      teach: [
-        'Grid congestion means that at peak moments, the demand for transport capacity is higher than what part of the grid, a cable, transformer or substation, can safely carry.\n\nIt can be on the consumption side, for example an industrial area that wants more power, or on the feed-in side, for example solar parks in a rural area pushing power into the grid. Large parts of the Netherlands are now congested for one or both.',
-        'In congested areas, new large consumers (connections above 3 × 80 A, about 55 kVA: a supermarket, a factory, a charging hub) and existing ones that want more capacity end up on a waiting list. Thousands of companies are waiting.\n\nSmall connections, such as homes and small shops, used to have capacity set aside; since July 2026 they follow the same priority rules, so in some regions they can have to wait too. The public capacity map shows where there is room and where not.',
-        'Reinforcing the grid takes years: a new substation often takes 5 to 10 years, including permits, land and space for cables under the street. MV reinforcement is faster, but still months to years. Technicians, transformers and digging space are all scarce.\n\nSo building alone will not solve congestion this decade; the existing grid has to be used better.',
-        'Congestion management means paying or contracting customers to use less or feed in less at peak moments. Grid operators often buy this flexibility through GOPACS, the joint platform of the Dutch grid operators where they post requests and companies offer to shift.\n\nA flexible contract gives a customer capacity except at peak hours, or for a set share of the year, usually at a lower tariff. Since most congestion lasts a few hundred hours a year, a little flexibility frees a lot of room.',
-        'What experts argue about: who gets scarce capacity first. Since 2024 the ACM has let grid operators put social projects ahead of first come, first served: first projects that relieve congestion, then safety (such as hospitals), then basic needs (such as housing and education). A court annulled that first framework in March 2025; the new one keeps the same order and, since July 2026, also covers small connections. Others wait longer.\n\nA sharp question: how many hours a year is this station really over its limit, and by how much?',
+      parts: [
+        {
+          id: 'what',
+          title: 'What grid congestion is',
+          teach: [
+            'Grid congestion means that at peak moments, the demand for transport capacity is higher than what part of the grid, a cable, transformer or substation, can safely carry.\n\nIt can be on the consumption side, for example an industrial area that wants more power, or on the feed-in side, for example solar parks in a rural area pushing power into the grid. Large parts of the Netherlands are now congested for one or both.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'waiting',
+          title: 'Who ends up waiting',
+          teach: [
+            'In congested areas, new large consumers (connections above 3 × 80 A, about 55 kVA: a supermarket, a factory, a charging hub) and existing ones that want more capacity end up on a waiting list. Thousands of companies are waiting.\n\nSmall connections, such as homes and small shops, used to have capacity set aside; since July 2026 they follow the same priority rules, so in some regions they can have to wait too. The public capacity map shows where there is room and where not.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'slow',
+          title: 'Why building takes years',
+          teach: [
+            'Reinforcing the grid takes years: a new substation often takes 5 to 10 years, including permits, land and space for cables under the street. MV reinforcement is faster, but still months to years. Technicians, transformers and digging space are all scarce.\n\nSo building alone will not solve congestion this decade; the existing grid has to be used better.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hours',
+          title: 'Full for only a few hours',
+          teach: [
+            'A congested station is rarely full all year. Sort the 8,760 hours of a year from high to low load, and the part above the station’s limit is usually only tens to a few hundred hours.\n\nThat is why the sharp question about any full station is: for how many hours a year is it really over its limit, and by how much?',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An industrial area is fed by a 30 MVA substation. Peak load is 29 MVA, and three companies want 6 MVA more. The answer is a waiting list until the new substation is ready in about 7 years.\n\nThe operator looks closer: the load is above 24 MVA for only 180 hours a year, about 2% of the time. A cold store agrees to shift 4 MVA of cooling away from those hours for a fee, and one company accepts a contract without capacity at peak hours. Two of the three can connect within a year.',
+          },
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'flex',
+          title: 'Paying to shift the peak',
+          teach: [
+            'Congestion management means paying or contracting customers to use less or feed in less at peak moments. Grid operators often buy this flexibility through GOPACS, the joint platform of the Dutch grid operators where they post requests and companies offer to shift.\n\nA flexible contract gives a customer capacity except at peak hours, or for a set share of the year, usually at a lower tariff. Since most congestion lasts a few hundred hours a year, a little flexibility frees a lot of room.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'first',
+          title: 'Who gets scarce capacity first',
+          teach: [
+            'What experts argue about: who gets scarce capacity first. Since 2024 the ACM has let grid operators put social projects ahead of first come, first served: first projects that relieve congestion, then safety (such as hospitals), then basic needs (such as housing and education). A court annulled that first framework in March 2025; the new one keeps the same order and, since July 2026, also covers small connections. Others wait longer.',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An industrial area is fed by a 30 MVA substation. Peak load is 29 MVA, and three companies want 6 MVA more. The answer is a waiting list until the new substation is ready in about 7 years.\n\nThe operator looks closer: the load is above 24 MVA for only 180 hours a year, about 2% of the time. A cold store agrees to shift 4 MVA of cooling away from those hours for a fee, and one company accepts a contract without capacity at peak hours. Two of the three can connect within a year.',
-      },
       said: 'What engineers say: “The station is only full 200 hours a year. Find flex for those hours and we can let people on.”',
       recall: [
         {
-          q: 'A substation is overloaded for 150 hours a year. What percentage of the 8,760 hours in a year is that, rounded to one decimal?',
-          number: 1.7,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Divide the hours of overload by the number of hours in a year, and turn it into a percentage.',
-          why: '150 / 8,760 = 0.017, about 1.7%.',
+          q: 'A substation is on the congested list. Its load data show 150 hours a year above its limit. How would you describe that to a business owner who is told the station is full?',
+          options: [
+            'Over its limit for most of the year, with 150 hours as the worst stretch',
+            'Over its limit in under 2% of the year, with room in most other hours',
+            'Not really congested, because under 1,000 hours does not count',
+            'Safe, because overload for a few hundred hours does little harm',
+          ],
+          answer: 'Over its limit in under 2% of the year, with room in most other hours',
+          why: 'In 150 hours the load is above the limit, a little under 2% of the 8,760 hours of a year. Congestion is about the peak moments; in most other hours there is still room.',
         },
         {
-          q: 'Who usually ends up on a waiting list in a congested area?',
-          options: ['Every household in the area, without exception', 'Nobody, because the law forbids waiting lists for power', 'Only owners of solar panels on their roofs', 'New large customers and those wanting more'],
-          answer: 'New large customers and those wanting more',
-          why: 'Large connections wait for capacity; since July 2026 small ones can have to wait too in some regions, but not every household.',
+          q: 'A supermarket in a congested area asks its grid operator for a larger connection. What is the most likely answer?',
+          options: [
+            'A larger connection within a few weeks, because supermarkets are exempt',
+            'A refusal for good, because large consumers can no longer apply there',
+            'A larger connection at once, if the supermarket pays for the cable',
+            'A place on the waiting list until the operator has capacity for it',
+          ],
+          answer: 'A place on the waiting list until the operator has capacity for it',
+          why: 'New large consumers and customers who want more are the ones who go on the waiting list; a supermarket is a large consumer (above 3 × 80 A). Neither an exemption nor a quick extra cable is how it works in a congested area.',
         },
         {
-          q: 'What is congestion management?',
-          options: ['Paying customers to shift their peak use', 'Building a new substation next to the old one', 'Raising the electricity price for everyone in the area', 'Cutting off households in turns at peak moments'],
-          answer: 'Paying customers to shift their peak use',
-          why: 'It frees capacity on the existing grid at the moments it is full.',
+          q: 'A water treatment plant agrees to delay its pumping until after the evening peak, for a fee from the grid operator. What does this illustrate?',
+          options: [
+            'Congestion management: a customer is paid to use less at the peak',
+            'Grid reinforcement: the operator adds capacity at the substation',
+            'A waiting list: the request is postponed until capacity is available',
+            'Social prioritisation: projects with a public purpose are served first',
+          ],
+          answer: 'Congestion management: a customer is paid to use less at the peak',
+          why: 'The plant is paid to shift its use out of the peak, which frees capacity on the existing grid at the moment it is full. Reinforcement builds new capacity, a waiting list postpones a request and prioritisation orders projects.',
         },
         {
-          q: 'Why does a little flexibility free up a lot of capacity?',
-          options: ['Flexibility makes the cables in the ground thicker and stronger', 'Customers then stop using power altogether', 'The overload only occurs in a small number of hours', 'TenneT then adds extra capacity to the station'],
-          answer: 'The overload only occurs in a small number of hours',
-          why: 'Shifting load out of those hours keeps the grid within its limit.',
+          q: 'An operator wants to free up room on a station that is over its limit for about 120 hours a year. Why can a modest flexible contract be enough?',
+          options: [
+            'The flexible customer stays off the grid for most of the year',
+            'A flexible contract raises the station’s limit as soon as it is signed',
+            'Only the load in that small number of hours has to move away',
+            'The operator can add a second transformer within a few months',
+          ],
+          answer: 'Only the load in that small number of hours has to move away',
+          why: 'The overload sits in a small number of hours, so shifting the load out of those hours keeps the station within its limit. The limit itself does not change, and the customer stays connected the rest of the year.',
+        },
+        {
+          q: 'In a rural area a wind farm and a new charging hub share a substation. Tick every situation that is grid congestion.',
+          kind: 'all',
+          options: [
+            'On a windy night the wind farm wants to feed in more than the cable can safely carry',
+            'In the evening peak the charging hub wants more power than the substation can safely carry',
+            'The substation is loaded to about 60% at its busiest moment of the year',
+            'A customer pays more per kWh than a neighbour with another supplier',
+            'An old cable carries far less than it can safely carry',
+          ],
+          answers: [
+            'On a windy night the wind farm wants to feed in more than the cable can safely carry',
+            'In the evening peak the charging hub wants more power than the substation can safely carry',
+          ],
+          why: 'Congestion is demand above what part of the grid can safely carry at peak moments, on the feed-in side (the wind farm) or the consumption side (the hub). A substation at 60% has room, the price per kWh is a matter for the supplier, and an old cable that carries little is not overloaded.',
+        },
+        {
+          q: 'An alderman asks for a new substation to relieve a congested industrial estate, and wants it within two years. What is the most realistic reply?',
+          options: [
+            'That is unlikely: permits, land and cable routes usually take a new substation 5 to 10 years',
+            'That is possible if the operator hires more technicians, since the building work on a substation takes a few months',
+            'That is possible if the municipality grants the permits quickly and the land for the substation is available',
+            'That is possible if the operator orders the transformer early, since delivery is the main delay for a substation',
+          ],
+          answer: 'That is unlikely: permits, land and cable routes usually take a new substation 5 to 10 years',
+          why: 'A new substation often takes 5 to 10 years: permits, land and space for cables under the street. Technicians and transformers are scarce too, so extra staff or an early order does not bring it within two years.',
+        },
+        {
+          q: 'A new housing estate and a data centre apply on the same day for scarce capacity in an area with social prioritisation. What decides who is helped first?',
+          options: [
+            'The size of the connection, with the smaller request served first',
+            'Whether the project relieves congestion, serves safety or meets basic needs such as housing',
+            'The price an applicant is willing to pay for the capacity',
+            'The date of the application, since first come, first served stays the rule',
+          ],
+          answer: 'Whether the project relieves congestion, serves safety or meets basic needs such as housing',
+          why: 'With social prioritisation the order follows what the project does: first projects that relieve congestion, then safety, then basic needs such as housing. Size, price and date of application do not decide it; first come, first served is the default without prioritisation.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Congestion management', 'Paying or contracting customers to use less or feed in less at the peak'],
+            ['GOPACS', 'The joint platform of the grid operators where companies offer to shift'],
+            ['Flexible contract', 'Capacity except at peak hours, usually at a lower tariff'],
+          ],
+          why: 'Congestion management is the idea, GOPACS is where the operators buy it, and a flexible contract is the connection agreement that builds it in.',
         },
       ],
       situation: {
@@ -2116,49 +2228,154 @@ export default {
       pre: [
         {
           q: 'An area is red on the capacity map, but no cable there is overloaded today. How can that be?',
-          options: ['The map is usually a few years behind', 'Red means there is a fault somewhere', 'The map only shows feed-in from solar parks', 'Red also counts capacity already promised'],
+          options: ['The map is usually a few years behind', 'Red means there is a fault somewhere', 'The map covers feed-in from solar parks, not use', 'Red also counts capacity already promised'],
           answer: 'Red also counts capacity already promised',
           why: 'Red means transport scarcity: the expected peak, including capacity already promised to new customers, is larger than what the grid can carry.',
         },
       ],
-      teach: [
-        'Netbeheer Nederland makes a distinction that often gets lost in conversation. Grid congestion in the strict sense is physical overload now, at peak moments. Transport scarcity is an expectation: the future peak is larger than the capacity. That future peak is the current peak, plus the capacity already promised to new customers (even if they are still building), plus natural growth at existing customers.\n\nWhat the news calls “grid congestion” is usually transport scarcity.',
-        'The capacity map shows per area whether there is room left, separately for offtake (taking power from the grid) and for feed-in. Red means transport scarcity: no new or bigger connections with firm transport, and applications go on a queue. In-between colours show limited room or an ongoing study.\n\nThe map looks per station or area. A red area can contain streets where the local grid still has room, and the other way round.',
-        'Before an operator says no, the code requires it to study whether congestion management can create room: are there customers willing to limit their peak for a fee or under a different contract? That study is published. Only if it does not yield enough do applications go on the queue.\n\nThere the default is first come, first served. With social prioritisation, projects that relieve congestion, safety and basic needs go first (see Grid operations and assets).',
-        'How big is it? In mid-2026 the regional grid operators had about 15,500 offtake requests from businesses and institutions on the queue, together about 10 GW (government progress report, autumn 2026); the figure keeps moving. Since 1 July 2026 there has been one queue for small and large consumption; the separate reserve for small consumption has ended.\n\nSince autumn 2026 municipalities can apply for capacity up to ten years ahead for housing and schools. That creates no extra room, but a timely place in the queue.',
-        'In projects you see customers who do not know whether their problem sits with the regional operator or with TenneT, applications that are too large “to be safe”, and queues nobody explains well. Experts argue whether counting promised but unused capacity turns an area red too early; use it or lose it is one answer to that.\n\nA sharp question: “Is this area red because of today’s peak, or because of what we have already promised?”',
+      parts: [
+        {
+          id: 'future',
+          title: 'Overload now, shortage ahead',
+          teach: [
+            'Netbeheer Nederland makes a distinction that often gets lost in conversation. Grid congestion in the strict sense is physical overload now, at peak moments. Transport scarcity is an expectation: the future peak is larger than the capacity. That future peak is the current peak, plus the capacity already promised to new customers (even if they are still building), plus natural growth at existing customers.\n\nWhat the news calls “grid congestion” is usually transport scarcity.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'map',
+          title: 'What red on the map means',
+          teach: [
+            'The capacity map shows per area whether there is room left, separately for offtake (taking power from the grid) and for feed-in. Red means transport scarcity: no new or bigger connections with firm transport, and applications go on a queue. In-between colours show limited room or an ongoing study.\n\nThe map looks per station or area. A red area can contain streets where the local grid still has room, and the other way round.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'study',
+          title: 'Study first, then the queue',
+          teach: [
+            'Before an operator says no, the code requires it to study whether congestion management can create room: are there customers willing to limit their peak for a fee or under a different contract? That study is published. Only if it does not yield enough do applications go on the queue.\n\nThere the default is first come, first served. With social prioritisation, projects that relieve congestion, safety and basic needs go first (see Grid operations and assets).',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'queue',
+          title: 'The queue today',
+          teach: [
+            'How big is it? In mid-2026 the regional grid operators had about 15,500 offtake requests from businesses and institutions on the queue, together about 10 GW (government progress report, autumn 2026); the figure keeps moving. Since 1 July 2026 there has been one queue for small and large consumption; the separate reserve for small consumption has ended.\n\nSince autumn 2026 municipalities can apply for capacity up to ten years ahead for housing and schools. That creates no extra room, but a timely place in the queue.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'check',
+          title: 'Today’s peak or promises?',
+          teach: [
+            'In projects you see customers who do not know whether their problem sits with the regional operator or with TenneT, applications that are too large “to be safe”, and queues nobody explains well. Experts argue whether counting promised but unused capacity turns an area red too early; use it or lose it is one answer to that.\n\nA sharp question: “Is this area red because of today’s peak, or because of what we have already promised?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A Liander substation can carry 60 MW of offtake. Last year’s peak was 48 MW. Another 9 MW is promised to new customers who are still building, and existing customers grow by about 2 MW a year for the two years until the reinforcement is ready.\n\nTogether that gives a future peak of about 61 MW. That is above 60 MW: transport scarcity, even though the station seems to have 12 MW of room today. New applications go on the queue, and Liander starts a congestion management study.\n\nIf part of the 9 MW is never used, the picture changes; that is why use it or lose it matters.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A Liander substation can carry 60 MW of offtake. Last year’s peak: 48 MW. Promised to new customers who are still building: 9 MW. Natural growth at existing customers: 2 MW a year, for the two years until the reinforcement is ready.\n\nFuture peak: 48 + 9 + 2 × 2 = 61 MW. That is above 60 MW: transport scarcity, even though the station seems to have 12 MW of room today. New applications go on the queue, and Liander starts a congestion management study.\n\nIf part of the 9 MW is never used, the picture changes; that is why use it or lose it matters.',
-      },
       said: 'What engineers say: “There’s room today, but it’s already been given away. Red on the map is about tomorrow.”',
       recall: [
         {
-          q: 'A station can carry 40 MW. Current peak 31 MW, promised but not yet used 6 MW, expected growth at existing customers 2 MW. How many MW of room are left for new applications?',
-          number: 1,
-          tolerance: 0.1,
-          unit: 'MW',
-          hint: 'Add the current peak, the promises and the growth, and subtract that from what the station can carry.',
-          why: '40 − (31 + 6 + 2) = 40 − 39 = 1 MW.',
+          q: 'A station can carry 40 MW and peaks at 31 MW today. The operator has promised 6 MW to customers who are still building and expects 2 MW of growth. Which statement fits best?',
+          options: [
+            'There is 9 MW of room, because the current peak is what counts for new applications',
+            'There is no room, because promised capacity counts twice in the future peak',
+            'There is little room, because the promises and the growth already claim most of the free 9 MW',
+            'There is room until the promised 6 MW is actually drawn by those customers',
+          ],
+          answer: 'There is little room, because the promises and the growth already claim most of the free 9 MW',
+          why: 'The future peak is the current peak plus the promised capacity plus the growth, so most of the 9 MW that looks free is already spoken for. Promised capacity counts once, and it counts before it is drawn.',
         },
         {
-          q: 'What is the difference between grid congestion and transport scarcity?',
-          options: ['Congestion applies to feed-in, scarcity only to offtake', 'Congestion is overload now, scarcity an expected shortfall', 'Congestion sits at TenneT, scarcity at the regional operator', 'There is no difference; they are two words for the same thing'],
-          answer: 'Congestion is overload now, scarcity an expected shortfall',
-          why: 'Transport scarcity also counts promised capacity and growth; congestion is about what actually flows through the cables now.',
+          q: 'Area A is overloaded at the evening peak today. Area B is not overloaded today, but its expected future peak is larger than its capacity. Which statement is right?',
+          options: [
+            'Both have grid congestion in the strict sense, because both count as full',
+            'A has transport scarcity, and B has grid congestion',
+            'A has grid congestion in the strict sense, and B has transport scarcity',
+            'B has grid congestion, because expected overload counts as overload now',
+          ],
+          answer: 'A has grid congestion in the strict sense, and B has transport scarcity',
+          why: 'Grid congestion in the strict sense is overload now, as in area A. Transport scarcity is an expected shortfall, as in area B, where promises and growth push the future peak above the capacity.',
         },
         {
-          q: 'What must a grid operator do before it puts new applications on a queue?',
-          options: ['Fine the applicants for applying too late', 'Wait until TenneT has built a new station', 'Study whether congestion management can create room', 'Ask all existing customers in the area for permission'],
-          answer: 'Study whether congestion management can create room',
-          why: 'The code first requires a congestion management study; only if that does not yield enough room is there a queue.',
+          q: 'An operator in a red area wants to put a bakery’s application straight on the queue to save time. What does the code require first?',
+          options: [
+            'Approval from the ACM for the separate application',
+            'A new capacity map for the area before any application is handled',
+            'A published study of whether congestion management can create room',
+            'A check that the bakery has first asked TenneT for capacity',
+          ],
+          answer: 'A published study of whether congestion management can create room',
+          why: 'Before an operator says no, the code requires a study of whether customers willing to limit their peak can create room. Only if that does not yield enough do applications go on the queue.',
         },
         {
-          q: 'What changed on 1 July 2026 for small consumers in areas with transport scarcity?',
-          options: ['They joined the large consumers’ queue', 'They got priority over all large consumers in the queue', 'They could no longer connect solar panels', 'They had to reduce their connection to 1 × 25 A'],
-          answer: 'They joined the large consumers’ queue',
-          why: 'The separate reserve for small consumption ended; there is now one queue under the rules of the prioritisation framework.',
+          q: 'A small bakery and a large factory in the same red area both apply in the same month. How does the queue treat them since 1 July 2026?',
+          options: [
+            'The bakery goes first, because small consumption has its own reserve',
+            'The factory goes first, because larger requests are handled first',
+            'The bakery has to wait until the area turns green again',
+            'They stand in one queue under the same priority rules',
+          ],
+          answer: 'They stand in one queue under the same priority rules',
+          why: 'The separate reserve for small consumption ended on 1 July 2026. There is now one queue, with the rules of the prioritisation framework, for small and large consumption.',
+        },
+        {
+          q: 'On the capacity map a station area is red for offtake and green for feed-in. Tick every statement that can be true for that area.',
+          kind: 'all',
+          options: [
+            'New or bigger offtake connections with firm transport are not available there',
+            'The cables in the area are not overloaded today',
+            'Some streets in the area still have room on their local grid',
+            'A fault at the station explains the red colour',
+            'New solar parks are refused feed-in because the area is red',
+          ],
+          answers: [
+            'New or bigger offtake connections with firm transport are not available there',
+            'The cables in the area are not overloaded today',
+            'Some streets in the area still have room on their local grid',
+          ],
+          why: 'Red for offtake means transport scarcity: an expected shortfall, so no new firm offtake, even when cables are not overloaded today and some streets have room. The map shows offtake and feed-in separately, so green for feed-in means no refusal there, and red is no sign of a fault.',
+        },
+        {
+          q: 'A municipality plans 600 homes and a school for 2033. What can it do in 2026 to get a timely place in the queue?',
+          options: [
+            'Wait until 2031, because applications are accepted five years ahead at most',
+            'Ask TenneT directly, since municipalities do not apply to the regional operator',
+            'Apply now, which creates extra room at the station for these projects',
+            'Apply now for capacity up to ten years ahead, which gives a place but no extra room',
+          ],
+          answer: 'Apply now for capacity up to ten years ahead, which gives a place but no extra room',
+          why: 'Since autumn 2026 municipalities can apply for capacity up to ten years ahead for housing and schools. That creates no extra room at the station, but it secures a timely place in the queue.',
+        },
+        {
+          q: 'A developer applies for 15 MW “to be safe” but expects to use 8 MW in the first years. What can that do to the area for other customers?',
+          options: [
+            'Nothing, because the capacity counts once it is drawn',
+            'The unused part counts in the future peak and can keep the area red for others',
+            'The operator must reserve the same amount for the other customers',
+            'The area turns green, because large promises show that the station is used well',
+          ],
+          answer: 'The unused part counts in the future peak and can keep the area red for others',
+          why: 'Promised capacity counts in the future peak even when it is not drawn yet. An application that is too large therefore uses up room that other customers could have had; use it or lose it is one answer to that.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of an application in a red area in order, from first to last.',
+          kind: 'order',
+          items: [
+            'A customer applies for new or bigger capacity',
+            'The operator studies whether congestion management can create room',
+            'The study does not yield enough room, so the application goes on the queue',
+            'The customer is connected once capacity becomes available',
+          ],
+          why: 'The application comes first. Before an operator says no it must study whether congestion management can create room, and only if that is not enough does the application go on the queue, where it waits for capacity.',
         },
       ],
       situation: {
@@ -2187,51 +2404,134 @@ export default {
       pre: [
         {
           q: 'A company is on the queue for 2 MW extra. Which question usually opens up the most room?',
-          options: ['At which hours do you really need that power?', 'How many MWh do you use in a whole calendar year?', 'How many people work at this site?', 'How old is the main connection of your building?'],
+          options: ['At which hours do you really need that power?', 'How much energy do you use in a whole calendar year?', 'How many people work at this site?', 'How long has the cable to your building been in the ground?'],
           answer: 'At which hours do you really need that power?',
           why: 'The grid is full only part of the time. Whoever can stay out of those hours can often be helped sooner.',
         },
       ],
-      teach: [
-        'A customer on the queue does not have to sit still. Start with its own profile: which quarter-hour values, which machines, which peaks. Often the peak turns out to come from a few mornings when everything starts at once.\n\nPeak shaving behind the meter, with control that briefly turns chargers or cooling down, lowers that peak without changing anything on the grid. That helps twice: a lower kWmax on the bill, and room within the existing CTC.',
-        'A battery of its own can absorb peaks: charging when it is quiet, discharging at the peak. With its own generation, such as solar panels on the roof, it also uses more itself. But a battery is expensive, and if it also trades on the market, it must not charge at the busiest moment (see Grid planning and the transition).\n\nA hybrid installation, such as an electric boiler with the gas boiler as back-up, uses electricity when there is room and falls back on gas otherwise.',
-        'More is possible together with the neighbours. In an energy hub, companies on one site pool their demand, generation and storage, so one company’s peak falls in another’s trough.\n\nIn late 2025 the ACM set the group transport agreement: companies sign one transport contract with the operator together and share the capacity among themselves. Operators signed the first ones in 2025, and from 1 January 2027 they must offer it. The group then needs less than the sum of the separate applications.',
-        'In cable pooling, a solar park and a wind farm share one connection: the sun delivers mostly at midday and in summer, wind more often in winter and at night. That fits more generation on the same cable.\n\nFlexible contracts with the operator itself, such as a time-dependent contract or a capacity steering contract (CSC), are covered in Grid planning and the transition. For every option: the customer must really keep it up, also in a cold week.',
-        'In practice these options get stuck more often on organisation than on technology: who is liable if one company leaves the hub, who meters, who controls. Experts argue whether customers are solving the operator’s problem this way, or the operator theirs. For a grid operator, customers who shift on their own are worth gold.\n\nA sharp question for every waiting customer: “If tomorrow you could get 70% of your request, outside peak hours, what would you do?”',
+      parts: [
+        {
+          id: 'profile',
+          title: 'Start with your own profile',
+          teach: [
+            'A customer on the queue does not have to sit still. Start with its own profile: which quarter-hour values, which machines, which peaks. Often the peak turns out to come from a few mornings when everything starts at once.\n\nPeak shaving behind the meter, with control that briefly turns chargers or cooling down, lowers that peak without changing anything on the grid. That helps twice: a lower kWmax on the bill, and room within the existing CTC.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'battery',
+          title: 'Battery, own solar and hybrid',
+          teach: [
+            'A battery of its own can absorb peaks: charging when it is quiet, discharging at the peak. With its own generation, such as solar panels on the roof, it also uses more itself. But a battery is expensive, and if it also trades on the market, it must not charge at the busiest moment (see Grid planning and the transition).\n\nA hybrid installation, such as an electric boiler with the gas boiler as back-up, uses electricity when there is room and falls back on gas otherwise.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'hub',
+          title: 'Energy hub and group agreement',
+          teach: [
+            'More is possible together with the neighbours. In an energy hub, companies on one site pool their demand, generation and storage, so one company’s peak falls in another’s trough.\n\nIn late 2025 the ACM set the group transport agreement: companies sign one transport contract with the operator together and share the capacity among themselves. Operators signed the first ones in 2025, and from 1 January 2027 they must offer it. The group then needs less than the sum of the separate applications.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'pooling',
+          title: 'Sharing a cable: cable pooling',
+          teach: [
+            'In cable pooling, a solar park and a wind farm share one connection: the sun delivers mostly at midday and in summer, wind more often in winter and at night. That fits more generation on the same cable.\n\nFlexible contracts with the operator itself, such as a time-dependent contract or a capacity steering contract (CSC), are covered in Grid planning and the transition.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'together',
+          title: 'Where the options get stuck',
+          teach: [
+            'For every option the customer must really keep it up, also in a cold week. In practice these options get stuck more often on organisation than on technology: who is liable if one company leaves the hub, who meters, who controls.',
+            'Experts argue whether customers are solving the operator’s problem this way, or the operator theirs. For a grid operator, customers who shift on their own are worth gold.\n\nA sharp question for every waiting customer: “If tomorrow you could get 70% of your request, outside peak hours, what would you do?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'On an industrial estate in Enexis’s area, three companies together want 3 MW extra: a bakery (1.2 MW, mostly at night), a cold store (1.0 MW, by day, can shift) and a charging hub for vans (0.8 MW, in the evening). The grid on the estate has 2 MW left at every moment of the day.',
+            ask: 'Do you advise them to apply separately or together, and what must they settle first?',
+            reveal: 'Together. Applied for separately, the requests do not fit in the 2 MW that is left. But the peaks fall at different times: at night the bakery needs about 1.5 MW with some cooling, by day the cold store about 1.0 MW, and in the evening the chargers about 0.8 MW plus the bakery starting up. That stays under 2 MW, if the chargers charge smartly.\n\nWith a group transport agreement of 2 MW they can get on the grid together, provided they agree beforehand who meters, who controls and who pays what if someone leaves.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'On an industrial estate in Enexis’s area, three companies together want 3 MW extra: a bakery (1.2 MW, mostly at night), a cold store (1.0 MW, by day, can shift) and a charging hub for vans (0.8 MW, in the evening). The grid on the estate has 2 MW left at every moment of the day.',
-        ask: 'Do they fit together, and how would you organise it?',
-        reveal: 'Added up separately it is 1.2 + 1.0 + 0.8 = 3.0 MW, more than the 2 MW. But the peaks fall at different times. At night the bakery with 1.2 MW plus some cooling: about 1.5 MW. By day the cold store with 1.0 MW. In the evening the chargers with 0.8 MW plus the bakery starting up: also under 2 MW, if the chargers charge smartly.\n\nWith a group transport agreement of 2 MW they can get on the grid together, provided they agree beforehand who meters, who controls and who pays what if someone leaves.',
-      },
       said: 'What engineers say: “Separately none of them fits. As a hub, all three fit together.”',
       recall: [
         {
-          q: 'A company has a peak of 1,000 kW that occurs only 40 hours a year; otherwise it never goes above 700 kW. With peak shaving it keeps the peak at 750 kW. How many kW of room does that free compared with the old peak?',
-          number: 250,
-          tolerance: 1,
-          unit: 'kW',
-          hint: 'Subtract the new, capped peak from the old peak.',
-          why: '1,000 kW − 750 kW = 250 kW.',
+          q: 'A food company on the queue sees that its 1,000 kW peak comes from a few mornings when all machines start at once. Which measure fits that peak best?',
+          options: [
+            'Asking the operator for a larger connection and waiting in the queue',
+            'Peak shaving behind the meter, with control that staggers the start of the machines',
+            'Replacing the main fuse of the connection by a higher one',
+            'Switching to a supplier with a cheaper tariff for peak hours',
+          ],
+          answer: 'Peak shaving behind the meter, with control that staggers the start of the machines',
+          why: 'A peak that comes from a few mornings of everything starting at once can be lowered by control behind the meter, without changing anything on the grid. A larger connection means waiting, a fuse is not capacity, and a supplier’s tariff does not change the load on the grid.',
         },
         {
-          q: 'What does a group transport agreement arrange?',
-          options: ['That each company must place its own battery on the site', 'That the operator gives the estate priority in the queue', 'That companies sign one contract together and share it', 'That companies may resell their power to households'],
-          answer: 'That companies sign one contract together and share it',
-          why: 'With a group transport agreement the group gets contracted capacity together, which it shares among its members; because the peaks do not coincide, that is less than the sum.',
+          q: 'Three companies on one estate are considering a group transport agreement with the operator. Tick every statement about it that is true.',
+          kind: 'all',
+          options: [
+            'They sign one transport contract with the grid operator together',
+            'They share the contracted capacity among themselves',
+            'From 1 January 2027 grid operators must offer it',
+            'The group is given the sum of its separate applications',
+            'The companies keep separate contracts of their own with the operator',
+          ],
+          answers: [
+            'They sign one transport contract with the grid operator together',
+            'They share the contracted capacity among themselves',
+            'From 1 January 2027 grid operators must offer it',
+          ],
+          why: 'A group transport agreement is one contract that the group shares among itself, and operators must offer it from 1 January 2027. Because the peaks do not coincide, the group needs less than the sum of the separate applications, and the companies do not keep separate contracts of their own.',
         },
         {
-          q: 'Why does a solar park often fit on one connection together with a wind farm?',
-          options: ['Wind turbines only need the connection in winter', 'Wind and sun usually deliver at different times', 'The ACM lets solar parks feed in at only half power', 'The cable cools better because the wind blows past it'],
-          answer: 'Wind and sun usually deliver at different times',
-          why: 'Their peaks rarely coincide, so the shared cable is used much better.',
+          q: 'A developer plans a new solar park and wants to share one connection through cable pooling. Which partner leaves the cable least loaded at its busiest moment?',
+          options: [
+            'A second solar park a few kilometres away',
+            'A biomass plant that runs day and night',
+            'A wind farm, whose output often peaks in winter and at night',
+            'A rooftop solar array on a nearby warehouse',
+          ],
+          answer: 'A wind farm, whose output often peaks in winter and at night',
+          why: 'Sun and wind usually deliver at different times, so their peaks rarely coincide and the shared cable is used better. Another solar park or a rooftop array peaks at midday too, and a plant that runs day and night adds to the load at every moment.',
         },
         {
-          q: 'What does an energy hub most often get stuck on in practice?',
-          options: ['The technology of the batteries and inverters', 'The capacity map, which cannot show hubs', 'The frequency, which a hub makes unstable', 'Agreements on risk, metering and control'],
-          answer: 'Agreements on risk, metering and control',
-          why: 'The technology is usually available; who does what and who carries the risk if someone leaves is harder.',
+          q: 'A cold store promises to shift its cooling out of the evening peak so a neighbour can connect. Which risk must the operator settle before relying on that promise?',
+          options: [
+            'That the cold store has the same energy supplier as the neighbour',
+            'That the cold store keeps the shift up, also in a cold week',
+            'That the cold store’s connection is older than ten years',
+            'That the cold store tells the ACM about the shift in advance',
+          ],
+          answer: 'That the cold store keeps the shift up, also in a cold week',
+          why: 'For every option the customer must really keep it up, also when it is cold and the cooling would rather run. Who the supplier is, how old the connection is and whether the ACM is told do not decide whether the room is really there.',
+        },
+        {
+          q: 'A company with a battery wants to earn from market prices and also keep its grid peak low. In which situation do those two goals clash most?',
+          options: [
+            'When prices are low at the busiest grid moment, so the battery charges then',
+            'When prices are high at a quiet hour, so the battery discharges then',
+            'When the battery is full while the rooftop panels deliver at midday',
+            'When a hybrid boiler runs on gas because electricity is scarce',
+          ],
+          answer: 'When prices are low at the busiest grid moment, so the battery charges then',
+          why: 'A battery that charges at the busiest moment adds to the peak the grid has to carry, and that is exactly what it was meant to lower. Discharging at a quiet hour, a full battery and a hybrid boiler on gas do not add to the peak.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each option to how it works.',
+          kind: 'match',
+          pairs: [
+            ['Battery', 'Charges when it is quiet and discharges at the peak'],
+            ['Hybrid installation', 'Uses electricity when there is room and gas otherwise'],
+            ['Own solar panels', 'Cover part of the use itself, so less comes from the grid'],
+          ],
+          why: 'A battery moves energy in time, a hybrid installation switches source, and own generation covers part of the demand on the spot.',
         },
       ],
       situation: {
@@ -2260,51 +2560,146 @@ export default {
       pre: [
         {
           q: 'Annual electricity use in the Netherlands has stayed roughly flat since 2015. Why is the grid full anyway?',
-          options: ['The cables in the ground have become thinner since 2015', 'There are far fewer grid operators since 2015', 'All the annual use now falls in the winter months', 'The timing and place of use and generation are changing'],
+          options: ['The cables in the ground have become thinner since 2015', 'There are far fewer grid operators since 2015', 'Most of the annual use now falls in the winter months', 'The timing and place of use and generation are changing'],
           answer: 'The timing and place of use and generation are changing',
           why: 'Heat pumps, cars and solar panels draw or deliver a lot of power at the same moments, often in places where the grid was not built for it.',
         },
       ],
-      teach: [
-        'Annual electricity use has stayed roughly flat or fallen slightly since 2015, thanks to more efficient appliances and high prices after 2021. The problem is when and where. About 1.3 million plug-in cars (early 2024) and over 620,000 extra heat pumps since 2015 draw a lot of power at the same moments.\n\nNetbeheer Nederland estimates that the average power per home at peak rose from about 1.5 to about 5 kW. That means far fewer homes fit on one transformer.',
-        'On the generation side, solar capacity grew by a factor of 28 since 2015, to almost 29 GW, and in 2024 more than half (54%) of electricity came from renewable sources for the first time. On sunny afternoons the Netherlands sometimes generates more than it uses, and power flows “the wrong way”: from neighbourhoods to the high-voltage grid.\n\nMany solar parks also sit where the grid has always been thin, in the countryside.',
-        'What is happening: the National Grid Congestion Action Programme (LAN), since late 2022, brings together the national government, the grid operators, the ACM and the provinces and municipalities: build faster, use the grid better, share more smartly. The investment plans work with scenarios for 2030 to 2050, such as the Integrated Infrastructure Outlook 2030–2050 (II3050).\n\nYet demand grows faster than building can keep up: an extension of the high-voltage grid easily takes six to ten years.',
-        'The core dilemma: do you build for what is certain, or for what is likely to come? Anticipatory investment builds ahead, with the risk of cables that stay unused for years; waiting for certainty means queues. The ACM says the new method decision allows all the investment needed.\n\nMeanwhile the problem shifts: heat pumps turn a short evening peak into a long cold winter evening, and there flexibility helps less than with a two-hour peak.',
-        'For a consultant at a grid operator the energy transition is not background but the workload: more connections, more reinforcements, scarce technicians (see Grid operations and assets). Experts argue whether the Netherlands wants too much at once: electrification of industry and homes, offshore wind, hydrogen and house building. Prioritising and picking up speed go together.\n\nA sharp question: “Which scenario sits under this plan, and what do we do if it turns out higher or lower?”',
+      parts: [
+        {
+          id: 'peak',
+          title: 'A higher peak, not more energy',
+          teach: [
+            'Annual electricity use has stayed roughly flat or fallen slightly since 2015, thanks to more efficient appliances and high prices after 2021. The problem is when and where. About 1.3 million plug-in cars (early 2024) and over 620,000 extra heat pumps since 2015 draw a lot of power at the same moments.\n\nNetbeheer Nederland estimates that the average power per home at peak rose from about 1.5 to about 5 kW. That means far fewer homes fit on one transformer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'solar',
+          title: 'Power flowing the wrong way',
+          teach: [
+            'On the generation side, solar capacity grew by a factor of 28 since 2015, to almost 29 GW, and in 2024 more than half (54%) of electricity came from renewable sources for the first time. On sunny afternoons the Netherlands sometimes generates more than it uses, and power flows “the wrong way”: from neighbourhoods to the high-voltage grid.\n\nMany solar parks also sit where the grid has always been thin, in the countryside.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'plan',
+          title: 'Plans, scenarios and build times',
+          teach: [
+            'What is happening: the National Grid Congestion Action Programme (LAN), since late 2022, brings together the national government, the grid operators, the ACM and the provinces and municipalities: build faster, use the grid better, share more smartly. The investment plans work with scenarios for 2030 to 2050, such as the Integrated Infrastructure Outlook 2030–2050 (II3050).\n\nYet demand grows faster than building can keep up: an extension of the high-voltage grid easily takes six to ten years.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'dilemma',
+          title: 'Build ahead or wait',
+          teach: [
+            'The core dilemma: do you build for what is certain, or for what is likely to come? Anticipatory investment builds ahead, with the risk of cables that stay unused for years; waiting for certainty means queues. The ACM says the new method decision allows all the investment needed.\n\nMeanwhile the problem shifts: heat pumps turn a short evening peak into a long cold winter evening, and there flexibility helps less than with a two-hour peak.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'workload',
+          title: 'The transition is the workload',
+          teach: [
+            'For a consultant at a grid operator the energy transition is not background but the workload: more connections, more reinforcements, scarce technicians (see Grid operations and assets). Experts argue whether the Netherlands wants too much at once: electrification of industry and homes, offshore wind, hydrogen and house building. Prioritising and picking up speed go together.\n\nA sharp question: “Which scenario sits under this plan, and what do we do if it turns out higher or lower?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A neighbourhood of 600 homes hangs from four 400 kVA distribution substations, 1,600 kVA in total. Today the peak is about 900 kVA, 56% of that. The municipality wants the neighbourhood off gas within ten years, and Netbeheer Nederland names about 5 kW per home as the new average. That would bring the peak to about 3,000 kVA, almost twice the capacity.',
+            ask: 'The renovation will run in phases over ten years. Do you advise reinforcing everything in one go, or step by step, and what do you ask first?',
+            reveal: 'That growth would take about eight stations of 400 kVA instead of four, or five of 630 kVA, plus heavier LV cables.\n\nThe choices: everything at once during the gas-free renovation (bundling), or growing step by step with the pace of heat pumps. Stepping follows real demand and avoids stations that stand unused for years. And 5 kW is an average: well-insulated homes and smart charging can bring it down. So ask first how fast the heat pumps will really come, and which signals tell us in time.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A neighbourhood of 600 homes hangs from four 400 kVA distribution substations, 1,600 kVA in total. Today the peak is about 1.5 kVA per home. The municipality wants the neighbourhood off gas within ten years, and Netbeheer Nederland names about 5 kW per home as the new average.',
-        ask: 'Roughly how big does the peak get, how many distribution substations are needed, and what choices does the operator have?',
-        reveal: 'Today 600 × 1.5 = 900 kVA, 56% of 1,600 kVA. Later 600 × 5 = 3,000 kVA (5 kW is about 5 kVA at a power factor near 1): almost twice today’s capacity. That means eight 400 kVA distribution substations instead of four (3,000 / 400 = 7.5), or five of 630 kVA, plus heavier LV cables.\n\nChoices: everything at once during the gas-free renovation (bundling), or growing step by step with the pace of heat pumps. And 5 kW is an average: well-insulated homes and smart charging can bring it down.',
-      },
       said: 'What engineers say: “Annual use has hardly gone up. It’s the peak we can’t get rid of any more.”',
       recall: [
         {
-          q: 'A distribution substation has a 630 kVA transformer. Planners count 5 kVA per fully electric home. How many homes can it feed, rounded down?',
-          number: 126,
-          tolerance: 0.5,
-          unit: 'homes',
-          hint: 'Divide the transformer’s capacity by the capacity per home, and round down.',
-          why: '630 kVA / 5 kVA per home = 126 homes, still without margin.',
+          q: 'A distribution substation was sized when homes peaked at about 1.5 kVA each. The neighbourhood now goes all-electric, at about 5 kW per home at peak. What does that mean for the substation?',
+          options: [
+            'Far fewer homes fit on it, because each home draws several times more at the peak',
+            'Nothing changes, because the annual energy use per home stays about the same',
+            'The same number of homes fit, since heat pumps and cars rarely run at the same time',
+            'More homes fit, because electric homes use their energy more efficiently',
+          ],
+          answer: 'Far fewer homes fit on it, because each home draws several times more at the peak',
+          why: 'A transformer follows the peak, not the annual energy. If every home draws several times more at the peak, far fewer homes fit on the same transformer, while the annual use hardly changes.',
         },
         {
-          q: 'What share of Dutch electricity came from renewable sources in 2024?',
-          options: ['About a quarter of all electricity', 'About a third of all electricity', 'Almost three quarters of all electricity', 'Just over half'],
-          answer: 'Just over half',
-          why: 'In 2024, for the first time, more than half, 54%, came from renewable sources, mainly solar and wind.',
+          q: 'On a sunny afternoon a rural area has many solar parks on a grid that was built for few users. Tick every statement that can be true.',
+          kind: 'all',
+          options: [
+            'Power flows from the neighbourhoods up towards the high-voltage grid',
+            'The thin grid in the countryside limits how much the parks can feed in',
+            'The Netherlands generates more than it uses at that moment',
+            'The annual use of electricity has risen sharply since 2015',
+            'Heat pumps are the main reason the cables are full at that moment',
+          ],
+          answers: [
+            'Power flows from the neighbourhoods up towards the high-voltage grid',
+            'The thin grid in the countryside limits how much the parks can feed in',
+            'The Netherlands generates more than it uses at that moment',
+          ],
+          why: 'On sunny afternoons generation can exceed use, power flows the wrong way, up towards the high-voltage grid, and solar parks in thin rural grids hit the limit. Annual use has stayed flat since 2015, and heat pumps peak on cold evenings, not on sunny afternoons.',
         },
         {
-          q: 'Why does flexibility help less when many heat pumps are added?',
-          options: ['By law, heat pumps may not be controlled remotely', 'Heat pumps run mostly on sunny summer afternoons', 'The short evening peak becomes a long cold winter evening', 'Heat pumps feed electricity back into the grid themselves'],
-          answer: 'The short evening peak becomes a long cold winter evening',
-          why: 'A two-hour peak can be absorbed with some shifting; a peak that lasts the whole cold evening cannot.',
+          q: 'A neighbourhood switches to heat pumps, and the operator hopes to manage the peak by shifting load for a few hours. Why is that less likely to be enough on a cold winter evening?',
+          options: [
+            'Heat pumps run mostly on sunny afternoons, when the grid is already quiet',
+            'Heat pumps feed power back into the grid in the evening, which adds to the peak',
+            'A long cold evening gives a peak of many hours, which load cannot simply move out of',
+            'Flexible contracts are not permitted for homes with a heat pump',
+          ],
+          answer: 'A long cold evening gives a peak of many hours, which load cannot simply move out of',
+          why: 'A two-hour peak can be absorbed with some shifting; a peak that lasts the whole cold evening leaves little time to shift load into.',
         },
         {
-          q: 'What is the risk of anticipatory investment?',
-          options: ['A longer queue for all customers in the area', 'Cables and stations that stay unused for years', 'More faults because the grid is loaded too heavily', 'That the ACM always forbids investment in advance'],
-          answer: 'Cables and stations that stay unused for years',
-          why: 'Whoever builds ahead bets on demand; if it comes later or smaller, customers pay for unused grid.',
+          q: 'A developer plans 800 homes but has not said when building starts. What is the main risk of reinforcing the grid there already now?',
+          options: [
+            'A longer queue for customers elsewhere, because the money is used up',
+            'More outages, because a reinforced grid is loaded too heavily',
+            'A ban by the ACM on any reinforcement in advance',
+            'Cables and stations that stay unused for years while customers pay for them',
+          ],
+          answer: 'Cables and stations that stay unused for years while customers pay for them',
+          why: 'Whoever builds ahead bets on demand; if it comes later or smaller, customers pay for grid that is not used. Waiting for certainty has its own price, in queues.',
+        },
+        {
+          q: 'Operator A starts a high-voltage extension only when applications arrive; operator B plans from scenarios for 2030 to 2050. What is the main advantage of B?',
+          options: [
+            'B pays less for the extension, since scenario plans are cheaper to build',
+            'B can refuse applications that fall outside its scenarios',
+            'B’s extension can be ready sooner, since it takes six to ten years to build',
+            'B no longer needs permits, since scenario plans are approved in advance',
+          ],
+          answer: 'B’s extension can be ready sooner, since it takes six to ten years to build',
+          why: 'An extension of the high-voltage grid easily takes six to ten years, and demand grows faster than building can follow. Whoever waits for the applications starts that clock too late.',
+        },
+        {
+          q: 'A programme manager says: “Electrifying industry and homes, offshore wind, hydrogen and new housing all need grid now, so we do everything at once.” Which reply is best for a consultant at the operator?',
+          kind: 'best',
+          options: [
+            'Ask which projects have to come first, because technicians and materials are scarce',
+            'Ask for more technicians from other operators in the region',
+            'Agree, since the grid will follow the demand anyway',
+            'Ask the ACM to decide which sector goes first',
+          ],
+          answer: 'Ask which projects have to come first, because technicians and materials are scarce',
+          close: 'Ask for more technicians from other operators in the region',
+          why: 'Technicians and materials are scarce, so prioritising and picking up speed go together. More technicians can help, but they are hard to find, and it does not answer which work should come first. Doing everything at once and leaving the choice to the ACM do not prioritise at all.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each item to what it is.',
+          kind: 'match',
+          pairs: [
+            ['LAN', 'The joint approach of government, operators, ACM and regions since late 2022'],
+            ['II3050', 'The operators’ scenarios for the energy system, 2030 to 2050'],
+            ['A high-voltage extension', 'Easily takes six to ten years'],
+          ],
+          why: 'LAN is the programme, II3050 the scenarios the plans work with, and the six to ten years is the build time that makes planning ahead necessary.',
         },
       ],
       situation: {
