@@ -206,7 +206,7 @@ export function checkLocal(item, ctx) {
   const bankHit = ((ctx.bank && ctx.bank.items) || []).find((b) => nearDuplicate(stem, stemOf(b)));
   if (bankHit) reasons.push(`duplicate of bank item ${bankHit.id}`);
   for (const l of ctx.lessons || []) {
-    const hit = [...recallQuestions(l), ...(l.pre || [])].find((q) => nearDuplicate(stem, stemOf(q)));
+    const hit = [...recallQuestions(l), ...(l.practice || []), ...(l.pre || [])].find((q) => nearDuplicate(stem, stemOf(q)));
     if (hit) { reasons.push(`duplicate of a lesson question (${l.id})`); break; }
   }
   if ((ctx.accepted || []).some((s) => nearDuplicate(stem, s))) reasons.push('duplicate of another item in the set');

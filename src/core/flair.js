@@ -6,6 +6,7 @@ import { MODULES } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
+import { settleParts } from './micro.js';
 
 export { creditXp, XP_DAYS_KEEP, GOALS, DEFAULT_GOAL, goalOf, goalProgress, goalJustReached, setGoal, isPerfect } from './xp.js';
 
@@ -173,7 +174,9 @@ export function awardFlair(state, now, modules = MODULES) {
 
 // After a sync merge: what another device earned is stored here too, quietly
 // (no celebration for things earned elsewhere).
-export const afterSync = (state, now, modules = MODULES) => awardFlair(state, now, modules).state;
+// What another device earned: a micro lesson whose parts came together from two devices is passed
+// first (no XP), then the medals and titles that follow from it.
+export const afterSync = (state, now, modules = MODULES) => awardFlair(settleParts(state, modules), now, modules).state;
 
 // First v16 start (Q7): existing progress earns its bronze medals and its
 // titles quietly, never silver or gold (old sessions did not log hints).

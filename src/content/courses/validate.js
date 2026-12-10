@@ -4,6 +4,7 @@
 import { containsAnswer } from '../../core/hint.js';
 import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
+import { flatLesson } from '../../core/micro.js';
 
 const MAX_BLOCK_WORDS = 90;
 const MAX_HINT_WORDS = 25;
@@ -102,8 +103,10 @@ function checkLesson(l, meta, lang, errs, tier = meta.level) {
     // the pre card is a single tap or a number; the puzzle kinds belong in recall and the banks
     if (qn && !['mc', 'num', 'best'].includes(kindOf(qn))) errs.push(`${at} pre ${i}: kind ${kindOf(qn)} is not supported in a pre question`);
   });
+  // A split lesson (micro lessons) has its blocks in parts: 3 to 12 in all, and checkParts judges each part.
+  const split = Array.isArray(l.parts);
   const teach = l.teach || [];
-  if (teach.length < 3 || teach.length > 5) errs.push(`${at}: needs 3–5 teach blocks`);
+  if (split ? teach.length < 3 || teach.length > 12 : teach.length < 3 || teach.length > 5) errs.push(`${at}: needs ${split ? '3–12' : '3–5'} teach blocks`);
   teach.forEach((b, i) => {
     if (!str(b)) errs.push(`${at}: teach ${i} empty`);
     else if (words(b) > MAX_BLOCK_WORDS) errs.push(`${at}: teach ${i} has ${words(b)} words (max ${MAX_BLOCK_WORDS})`);
@@ -118,8 +121,15 @@ function checkLesson(l, meta, lang, errs, tier = meta.level) {
   // the kernzin (17 Nov): optional during the rollout (tests/gist.test.js), one sentence of at most 25 words
   if ('gist' in l && !(str(l.gist) && words(l.gist) <= 25 && /[.!?]$/.test(l.gist.trim()))) errs.push(`${at}: gist must be one sentence of at most 25 words`);
   const recall = l.recall || [];
-  if (recall.length < 3 || recall.length > 5) errs.push(`${at}: needs 3–5 recall questions`);
+  if (split ? recall.length < 4 || recall.length > 8 : recall.length < 3 || recall.length > 5) errs.push(`${at}: needs ${split ? '4–8' : '3–5'} recall questions`);
   recall.forEach((qn, i) => checkQuestion(qn, `${at} recall ${i}`, errs, lang));
+  // practice (#c): checks inside a part that are never spaced; only a split lesson has them
+  if ('practice' in l) {
+    const practice = l.practice;
+    if (!split) errs.push(`${at}: practice questions belong to a split lesson (parts)`);
+    else if (!Array.isArray(practice) || practice.length > 6) errs.push(`${at}: practice needs 0–6 questions`);
+    else practice.forEach((qn, i) => checkQuestion(qn, `${at} practice ${i}`, errs, lang));
+  }
   if (meta.questions && meta.questions[l.id] !== recall.length) errs.push(`${at}: recall count ${recall.length} differs from the index count ${meta.questions[l.id]}`);
   const s = l.situation || {};
   if (!(str(s.scene) && str(s.ask) && str(s.model))) errs.push(`${at}: situation needs scene, ask and model`);
@@ -132,6 +142,126 @@ function checkLesson(l, meta, lang, errs, tier = meta.level) {
   if ('figure' in l && !(typeof l.figure === 'string' && /^[a-z]+(\.[a-z0-9]+)+$/.test(l.figure))) errs.push(`${at}: figure must be an id like eng.flow.line`);
   // An explainer film, optionally opened at a start scene: eng.machining.turning#3.
   if ('film' in l && !(typeof l.film === 'string' && /^[a-z]+(\.[a-z0-9]+)+(#[1-9])?$/.test(l.film))) errs.push(`${at}: film must be an id like eng.machining.turning, optionally #1–#9`);
+}
+
+// ---- Micro lessons (design 2026-12-10, section 5) ----
+const PART_ID = /^[a-z0-9]+$/;
+const MAX_PART_TITLE_WORDS = 6;
+const GAP_WORD_MAX = 20;
+const ORDER_MAX_ITEMS = 5;
+const MATCH_MAX_PAIRS = 4;
+export const MAX_LESSON_CALC = 1; // Merijn, 10 Dec (Q1 B): at most one basic one-step sum per Engineering lesson ...
+export const MAX_MODULE_CALC = 4; // ... and four per module
+
+// A calculation item: kind num, or a gap whose answer is a number (Engineering banks and lessons are capped).
+export const calcItems = (items) => (items || []).filter((q) => q && typeof q === 'object' && (kindOf(q) === 'num'
+  || (kindOf(q) === 'gap' && Array.isArray(q.accept) && /^\s*-?\d+(?:[.,]\d+)?\s*$/.test(String(q.accept[0] ?? '')))));
+
+// The calculation items of a lesson: pre, recall and practice.
+const lessonCalcs = (l) => calcItems([...(l.pre || []), ...(l.recall || []), ...(l.practice || [])]).length;
+
+// The questions a split lesson asks, kind by kind: the mix rules of design 4.2.
+function checkKindMix(l, at, errs) {
+  const qs = [...(l.recall || []), ...(l.practice || [])].filter((q) => q && typeof q === 'object');
+  if (!qs.length) return;
+  const kinds = qs.map((q) => kindOf(q));
+  if (new Set(kinds).size < 3) errs.push(`${at}: needs at least 3 different question kinds across recall and practice (has ${[...new Set(kinds)].join(', ')})`);
+  if (kinds.filter((k) => ['all', 'order', 'match', 'gap'].includes(k)).length < 2) errs.push(`${at}: needs at least 2 questions of kind all, order, match or gap`);
+  const typed = kinds.filter((k) => k === 'gap' || k === 'num').length;
+  if ((qs.length - typed) / qs.length < 0.8) errs.push(`${at}: at most 20 percent of the questions may need typing (gap, num); ${typed} of ${qs.length} do`);
+  if (kinds.filter((k) => k === 'gap').length > 1) errs.push(`${at}: at most 1 gap question per lesson`);
+  qs.forEach((q, i) => {
+    const k = kindOf(q);
+    const name = `${at} ${i < (l.recall || []).length ? `recall ${i}` : `practice ${i - (l.recall || []).length}`}`;
+    if (k === 'gap' && Array.isArray(q.accept) && q.accept.some((a) => typeof a !== 'string' || /\s/.test(a.trim()) || a.trim().length > GAP_WORD_MAX)) errs.push(`${name}: a gap answer is one word of at most ${GAP_WORD_MAX} characters`);
+    if (k === 'order' && Array.isArray(q.items) && q.items.length > ORDER_MAX_ITEMS) errs.push(`${name}: an order question has at most ${ORDER_MAX_ITEMS} items on a phone`);
+    if (k === 'match' && Array.isArray(q.pairs) && q.pairs.length > MATCH_MAX_PAIRS) errs.push(`${name}: a match question has at most ${MATCH_MAX_PAIRS} pairs on a phone`);
+  });
+}
+
+// One split lesson, raw (as written, with `parts`). meta.parts of the index must list the same ids in the same order.
+export function checkParts(l, meta, lang, errs) {
+  const at = `${lang} ${l.id}`;
+  const parts = l.parts;
+  if (!Array.isArray(parts)) { errs.push(`${at}: parts must be an array`); return; }
+  if (parts.length < 3 || parts.length > 8) errs.push(`${at}: needs 3–8 parts (has ${parts.length})`);
+  const ids = parts.map((p) => p && p.id);
+  ids.forEach((id) => { if (typeof id !== 'string' || !PART_ID.test(id)) errs.push(`${at}: part id ${JSON.stringify(id)} must match [a-z0-9]+`); });
+  if (new Set(ids).size !== ids.length) errs.push(`${at}: duplicate part id`);
+  const indexed = meta && meta.parts && meta.parts[l.id];
+  if (!Array.isArray(indexed)) errs.push(`${at}: has parts but the index has no parts for it (meta.parts)`);
+  else if (indexed.join() !== ids.join()) errs.push(`${at}: part ids [${ids.join(', ')}] differ from the index [${indexed.join(', ')}]; same ids in the same order`);
+  const recallN = (l.recall || []).length;
+  const practiceN = (l.practice || []).length;
+  const asked = new Map();
+  let examples = 0;
+  let films = 0;
+  parts.forEach((p, i) => {
+    const w = `${at} part ${i}${typeof (p && p.id) === 'string' ? ` (${p.id})` : ''}`;
+    if (!p || typeof p !== 'object') { errs.push(`${w}: must be an object`); return; }
+    if (!str(p.title)) errs.push(`${w}: title missing`);
+    else if (words(p.title) > MAX_PART_TITLE_WORDS) errs.push(`${w}: title has ${words(p.title)} words (max ${MAX_PART_TITLE_WORDS})`);
+    const teach = p.teach === undefined ? [] : p.teach;
+    if (!Array.isArray(teach) || teach.length > 2) errs.push(`${w}: teach needs 1 or 2 blocks`);
+    else {
+      if (!teach.length && !p.example) errs.push(`${w}: needs 1 or 2 teach blocks, or the example`);
+      teach.forEach((b, k) => {
+        if (!str(b)) errs.push(`${w}: teach ${k} empty`);
+        else if (words(b) > MAX_BLOCK_WORDS) errs.push(`${w}: teach ${k} has ${words(b)} words (max ${MAX_BLOCK_WORDS})`);
+      });
+    }
+    if ('example' in p) examples += 1;
+    if ('film' in p) {
+      if (p.film !== true) errs.push(`${w}: film must be true`);
+      else films += 1;
+    }
+    const ask = p.ask;
+    if (!Array.isArray(ask) || ask.length < 1 || ask.length > 3) { errs.push(`${w}: ask needs 1 to 3 questions`); return; }
+    let hasRecall = false;
+    for (const ref of ask) {
+      const m = typeof ref === 'string' && /^([rc])(\d+)$/.exec(ref);
+      if (!m) { errs.push(`${w}: ask ${JSON.stringify(ref)} must look like r0 (recall) or c0 (practice)`); continue; }
+      const n = Number(m[2]);
+      if (n >= (m[1] === 'r' ? recallN : practiceN)) errs.push(`${w}: ask ${ref} does not exist (${m[1] === 'r' ? `${recallN} recall` : `${practiceN} practice`} questions)`);
+      asked.set(ref, (asked.get(ref) || 0) + 1);
+      if (m[1] === 'r') hasRecall = true;
+    }
+    if (!hasRecall) errs.push(`${w}: asks no recall question; every part feeds the review queue with at least one`);
+  });
+  if (examples !== 1) errs.push(`${at}: exactly one part has the example (has ${examples})`);
+  if (films > 1) errs.push(`${at}: at most one part has film: true`);
+  if (films && !l.film) errs.push(`${at}: a part has film: true but the lesson has no film`);
+  if (l.film && films !== 1) errs.push(`${at}: a lesson with a film needs exactly one part with film: true (has ${films})`);
+  for (let n = 0; n < recallN; n++) if ((asked.get(`r${n}`) || 0) !== 1) errs.push(`${at}: recall r${n} must be asked by exactly one part (asked ${asked.get(`r${n}`) || 0} times)`);
+  for (let n = 0; n < practiceN; n++) if ((asked.get(`c${n}`) || 0) !== 1) errs.push(`${at}: practice c${n} must be asked by exactly one part (asked ${asked.get(`c${n}`) || 0} times)`);
+  if (recallN < 4 || recallN > 8) errs.push(`${at}: a split lesson needs 4–8 recall questions (has ${recallN})`);
+  if (meta && meta.questions && meta.questions[l.id] !== recallN) errs.push(`${at}: recall count ${recallN} differs from the index count ${meta.questions[l.id]}`);
+  checkKindMix(l, at, errs);
+}
+
+// Engineering lessons have no advanced calculations (Merijn, 7 and 10 Dec). A split lesson has at most MAX_LESSON_CALC
+// calculation items, and a module whose lessons are all split at most MAX_MODULE_CALC. pending: the ids of unsplit
+// Engineering lessons that are over the cap today (tests/fixtures/lesson-calc-pending.json): a ratchet that only
+// shrinks. A split lesson may never be on it, an unsplit one is on it exactly while it is over the cap.
+// Projects (pm.*) is exempt. lessons: the module's lessons in one language.
+export function lessonCalcProblems(lessons, meta, lang, pending = []) {
+  if (!meta || !String(meta.id).startsWith('eng.')) return [];
+  const errs = [];
+  const own = (lessons || []).filter((l) => l && meta.lessons.includes(l.id));
+  for (const l of own) {
+    const n = lessonCalcs(l);
+    const listed = pending.includes(l.id);
+    const split = Array.isArray(l.parts);
+    if (split && listed) errs.push(`${lang} ${l.id}: is split, so it may not be in lesson-calc-pending.json; remove it from the list`);
+    else if (split && n > MAX_LESSON_CALC) errs.push(`${lang} ${l.id}: ${n} calculation items; a split Engineering lesson has at most ${MAX_LESSON_CALC} (num items and gaps with a number as answer). Turn the rest into explanation questions`);
+    else if (!split && n > MAX_LESSON_CALC && !listed) errs.push(`${lang} ${l.id}: ${n} calculation items and not in lesson-calc-pending.json; a new lesson has at most ${MAX_LESSON_CALC}`);
+    else if (!split && n <= MAX_LESSON_CALC && listed) errs.push(`${lang} ${l.id}: is in lesson-calc-pending.json but is within the cap; remove it from the list`);
+  }
+  if (own.length && own.every((l) => Array.isArray(l.parts))) {
+    const total = own.reduce((a, l) => a + lessonCalcs(l), 0);
+    if (total > MAX_MODULE_CALC) errs.push(`${lang} ${meta.id}: ${total} calculation items in the module; at most ${MAX_MODULE_CALC}`);
+  }
+  return errs;
 }
 
 const TOPIC_ID = /^[a-z0-9]+$/;
@@ -297,7 +427,7 @@ export function checkKindParity(qa, qb, where, errs) {
 // keys, or "always two" becomes a tell.
 export function checkSelectAllSpread(lessons, lang, errs) {
   const counts = [];
-  for (const l of lessons) for (const qn of [...(l.pre || []), ...(l.recall || [])]) if (qn && kindOf(qn) === 'all' && Array.isArray(qn.answers)) counts.push(qn.answers.length);
+  for (const l of lessons) for (const qn of [...(l.pre || []), ...(l.recall || []), ...(l.practice || [])]) if (qn && kindOf(qn) === 'all' && Array.isArray(qn.answers)) counts.push(qn.answers.length);
   if (counts.length >= 2 && new Set(counts).size === 1) errs.push(`${lang}: every select-all question has ${counts[0]} correct answers; vary the number`);
 }
 
@@ -306,6 +436,7 @@ export function validateModule(en, nl, meta) {
   const topical = Array.isArray(meta.topics);
   if (topical) errs.push(...checkTopics(meta));
   errs.push(...checkIntro(meta));
+  for (const id of Object.keys(meta.parts || {})) if (!meta.lessons.includes(id)) errs.push(`${meta.id}: parts lists ${id}, which is not a lesson of the module`);
   const tiers = tiersOf(meta);
   const byLang = { en, nl };
   for (const lang of ['en', 'nl']) {
@@ -314,7 +445,12 @@ export function validateModule(en, nl, meta) {
     for (const id of meta.lessons) if (!ids.includes(id)) errs.push(`${lang}: lesson ${id} missing`);
     for (const id of ids) if (!meta.lessons.includes(id)) errs.push(`${lang}: lesson ${id} not in the index`);
     if (ids.join() !== meta.lessons.filter((id) => ids.includes(id)).join()) errs.push(`${lang}: lessons out of index order`);
-    for (const l of lessons) if (l && meta.lessons.includes(l.id)) checkLesson(l, meta, lang, errs, tiers.get(l.id) ?? meta.level);
+    for (const l of lessons) {
+      if (!l || !meta.lessons.includes(l.id)) continue;
+      if (Array.isArray(l.parts)) checkParts(l, meta, lang, errs); // micro lessons: the parts first, then today's checks on the flattened lesson
+      else if (meta.parts && meta.parts[l.id]) errs.push(`${lang} ${l.id}: the index lists parts for it but the lesson has none`);
+      checkLesson(flatLesson(l), meta, lang, errs, tiers.get(l.id) ?? meta.level);
+    }
     checkSelectAllSpread(lessons.filter(Boolean), lang, errs);
     // A topic module defines each term once (in the lowest level that uses it);
     // the lesson screen makes every term of the module tappable.
@@ -338,6 +474,18 @@ export function validateModule(en, nl, meta) {
     if (!a || !b) continue;
     if ((a.recall || []).length !== (b.recall || []).length) errs.push(`${id}: recall counts differ between en and nl`);
     if ((a.pre || []).length !== (b.pre || []).length) errs.push(`${id}: pre counts differ between en and nl`);
+    if ((a.practice || []).length !== (b.practice || []).length) errs.push(`${id}: practice counts differ between en and nl`);
+    // Micro lessons: the same parts (ids, order, what each asks, where the film plays) in both languages.
+    if (Array.isArray(a.parts) || Array.isArray(b.parts)) {
+      const shape = (l) => JSON.stringify((l.parts || []).map((p) => [p && p.id, p && p.ask, !!(p && p.film), !!(p && p.example), ((p && p.teach) || []).length]));
+      if (shape(a) !== shape(b)) errs.push(`${id}: parts differ between en and nl (ids, order, ask, film, example and number of teach blocks must match)`);
+    }
+    (a.practice || []).forEach((qa, i) => {
+      const qb = (b.practice || [])[i];
+      if (qb && ('number' in qa) !== ('number' in qb)) errs.push(`${id} practice ${i}: numeric in one language only`);
+      if (qb && qa.options && qb.options && qa.options.indexOf(qa.answer) !== qb.options.indexOf(qb.answer)) errs.push(`${id} practice ${i}: answer position differs between en and nl`);
+      checkKindParity(qa, qb, `${id} practice ${i}`, errs);
+    });
     // The Dutch screen pairs terms with their English word by position.
     if ((a.terms || []).length !== (b.terms || []).length) errs.push(`${id}: terms counts differ between en and nl`);
     (a.pre || []).forEach((qa, i) => {
@@ -484,7 +632,7 @@ export function checkPictureLabels(lesson, pictures, lang, errs) {
 // All the picture checks of one module in both languages (validateModule and runAll call this).
 export function checkModulePictures(en, nl, pictures, moduleId) {
   const errs = [];
-  const files = { en: (en && en.lessons) || [], nl: (nl && nl.lessons) || [] };
+  const files = { en: ((en && en.lessons) || []).map(flatLesson), nl: ((nl && nl.lessons) || []).map(flatLesson) }; // a split lesson's pictures sit in its parts
   for (const lang of ['en', 'nl']) {
     checkPictures(files[lang], pictures, moduleId, lang, errs);
     for (const l of files[lang]) if (l && l.pictures) checkPictureLabels(l, pictures, lang, errs);
@@ -527,6 +675,8 @@ export async function runAll() {
       }
     }
     errs.push(...await (await import('./validatebank.js')).bankProblems(m)); // a module without a bank passes
+    const calcPending = JSON.parse(fs.readFileSync(new URL('tests/fixtures/lesson-calc-pending.json', root), 'utf8')).lessons;
+    for (const [lang, file] of [['en', en], ['nl', nl]]) errs.push(...lessonCalcProblems(file.lessons, m, lang, calcPending));
     report(`module ${m.id}`, errs);
   }
   for (const subject of SUBJECTS) {
