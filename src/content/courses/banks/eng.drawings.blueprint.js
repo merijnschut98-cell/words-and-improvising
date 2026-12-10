@@ -22,8 +22,8 @@ export default {
       3: L(
         ["Ruwheidssymbolen en hun kosten lezen en de functie van een eis bevragen."],
         ["Read surface symbols and their cost, and question the function behind a requirement."],
-        ["Een rondje in het ruwheidssymbool als verspanen lezen.","Een fijne ruwheid als vanzelfsprekend zien.","De vraag naar de functie overslaan en het symbool alleen controleren."],
-        ["Reading a circle in the surface symbol as machining.","Treating a very fine roughness as a given.","Skipping the question about function and only checking the symbol."],
+        ["Een gewoon vinkje met een Ra-waarde lezen als 'moet verspaand worden'.","Een fijne ruwheid als vanzelfsprekend zien.","De vraag naar de functie overslaan en het symbool alleen controleren."],
+        ["Reading a plain tick with an Ra value as 'must be machined'.","Treating a very fine roughness as a given.","Skipping the question about function and only checking the symbol."],
       ),
       4: L(
         ["De gevolgen van een revisie zonder nieuw nummer en van een onduidelijke master doorzien."],
@@ -42,8 +42,8 @@ export default {
       2: L(
         ["Referenties, bonustolerantie en wat een ±-tolerantie niet begrenst toepassen op een onderdeel."],
         ["Apply datums, bonus tolerance and what a ± tolerance does not control to a part."],
-        ["Een extra aanslag op de mal als nauwkeuriger zien.","Een maattolerantie ook voor vorm of stand laten gelden.","Denken dat een groter gat minder afwijking mag hebben."],
-        ["Seeing an extra stop on the fixture as more accurate.","Letting a size tolerance cover form or orientation.","Thinking a larger hole may have less deviation."],
+        ["Een extra aanslag op de mal als nauwkeuriger zien.","Een maattolerantie ook voor vorm of stand laten gelden.","De gatlogica op een pen toepassen: denken dat een kleinere pen minder afwijking mag hebben."],
+        ["Seeing an extra stop on the fixture as more accurate.","Letting a size tolerance cover form or orientation.","Applying hole logic to a pin: thinking a smaller pin may have less deviation."],
       ),
       3: L(
         ["Het juiste GD&T-symbool of de juiste toevoeging kiezen bij een eis."],
@@ -54,16 +54,16 @@ export default {
       4: L(
         ["Een meetverschil tussen kaliber en CMM verklaren en de beslisregel met meetonzekerheid toepassen."],
         ["Explain a measuring difference between gauge and CMM and apply the decision rule with measurement uncertainty."],
-        ["Een meting onder de grens zonder onzekerheid als bewijs nemen.","Een kaliber boven een CMM stellen.","Normale correcties als oorzaak van een verschil zien."],
-        ["Taking a reading below the limit as proof without uncertainty.","Putting a gauge above a CMM.","Seeing normal corrections as the cause of a difference."],
+        ["Een meting onder de grens zonder onzekerheid als bewijs nemen.","Opnieuw meten tot er een mooie waarde verschijnt.","Normale correcties als oorzaak van een verschil zien."],
+        ["Taking a reading below the limit as proof without uncertainty.","Measuring again until a good reading shows up.","Seeing normal corrections as the cause of a difference."],
       ),
     },
     schematics: {
       1: L(
         ["Een stukje P&ID lezen: tags, lijnsoorten en klepsymbolen, en weten wat het wel en niet toont."],
         ["Read a piece of P&ID: tags, line types and valve symbols, and know what it does and does not show."],
-        ["Een regelaar met een aanwijzer of een veiligheidsklep verwarren.","Lengtes of tracé uit een P&ID halen.","Het pad van het signaal in de verkeerde richting lezen."],
-        ["Mixing up a controller with an indicator or a safety valve.","Taking lengths or routes from a P&ID.","Reading the signal path in the wrong direction."],
+        ["Een regelaar met een aanwijzer of een veiligheidsklep verwarren.","Lengtes of tracé uit een P&ID halen.","Een tagletter verkeerd lezen, zoals A of S voor een regelaar aanzien."],
+        ["Mixing up a controller with an indicator or a safety valve.","Taking lengths or routes from a P&ID.","Misreading a tag letter, such as taking A or S for a controller."],
       ),
       2: L(
         ["Onderscheid maken tussen een procesinterlock en een veiligheidsfunctie en een vastzittende stap diagnosticeren."],
@@ -94,14 +94,14 @@ export default {
       2: L(
         ["De werking van P, I en D en windup herkennen op een trend, en kiezen wat een probleem oplost."],
         ["Recognise the effect of P, I and D and windup on a trend, and choose what fixes a problem."],
-        ["Een trage kring als kapot zien.","Een offset oplossen met alleen meer versterking.","De oorzaak van doorschot na een lange uitval niet in de I-term zoeken."],
-        ["Seeing a sluggish loop as broken.","Curing an offset with more gain alone.","Not looking for the cause of overshoot after a long outage in the I term."],
+        ["Een trage kring als kapot zien.","Differentiërende actie aanzetten om een trillend signaal te kalmeren.","De oorzaak van doorschot na een lange uitval niet in de I-term zoeken."],
+        ["Seeing a sluggish loop as broken.","Switching on derivative action to calm a jittery signal.","Not looking for the cause of overshoot after a long outage in the I term."],
       ),
       3: L(
-        ["Een staptest lezen en eenheden van een regelaar omrekenen bij het overnemen van instellingen."],
-        ["Read a bump test and convert controller units when copying settings."],
-        ["Dode tijd meetellen in de tijdconstante.","Herhalingen per minuut als integratietijd overnemen.","De tijd tot de volledige verandering als tijdconstante nemen."],
-        ["Counting dead time in the time constant.","Copying repeats per minute as the integral time.","Taking the time to the full change as the time constant."],
+        ["Beoordelen of een staptest te vertrouwen is en bij lambda-tuning een haalbaar doel kiezen."],
+        ["Judge whether a bump test can be trusted and choose a feasible target in lambda tuning."],
+        ["Een staptest met drift als schoon resultaat gebruiken.","Lambda korter kiezen dan de dode tijd om een snelle kring te krijgen.","Lambda gelijkstellen aan de tijdconstante als enige juiste waarde."],
+        ["Using a bump test with drift as a clean result.","Choosing lambda shorter than the dead time to get a fast loop.","Setting lambda equal to the time constant as the only right value."],
       ),
       4: L(
         ["Kringen rangschikken op waarde en een patroon van slingerende kringen terugvoeren op een bron."],
