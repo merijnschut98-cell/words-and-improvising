@@ -170,6 +170,11 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
       else if (v.compare !== 'none') kids.push(h('p', { class: 'muted small' }, t('voiceFirstTake')));
       if (url) kids.push(h('audio', { class: 'voice-audio', controls: true, src: url, 'aria-label': t('voiceListen') }));
       kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => { analysis = null; dropUrl(); changed(); } }, t('voiceAgain')));
+      // Too little voice to count (a quiet mic, a far phone): say so, and let him go on by saying it aloud.
+      if (!voiceDone(analysis, said)) {
+        kids.push(h('p', { class: 'notice', role: 'status' }, t('voiceTooQuiet')),
+          h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => { said = true; changed(); } }, t('voiceSaidIt')));
+      }
     }
     if (voiceDone(analysis, said)) kids.push(h('div', { class: 'voice-checks' }, h('h3', { class: 'small' }, t('voiceCheckTitle')), v.check.map(chooseBox)));
     root.replaceChildren(...kids);

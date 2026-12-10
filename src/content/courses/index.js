@@ -424,7 +424,7 @@ export const MODULES = [
       { id: 'disagree', title: { en: 'Disagreeing and giving feedback', nl: 'Oneens zijn en feedback geven' } },
     ],
     topics: [], lessons: [], questions: {} },
-  { id: 'speak.voice', subject: 'speak', track: 'core', level: 1, title: { en: 'How you say it: your voice as an instrument', nl: 'Hoe je het zegt: je stem als instrument' }, blurb: { en: 'Pace and the pause first, then pitch and melody, breath and warming up, volume and articulation. You record, look, listen back and try again, and compare with your own earlier takes. Nothing leaves your phone.', nl: 'Eerst tempo en de pauze, dan toonhoogte en melodie, adem en warming-up, volume en articulatie. Je neemt op, kijkt, luistert terug en probeert opnieuw, en vergelijkt met je eigen eerdere opnames. Er verlaat niets je telefoon.' },
+  { id: 'speak.voice', subject: 'speak', track: 'core', level: 1, title: { en: 'How you say it: your voice as an instrument', nl: 'Hoe je het zegt: je stem als instrument' }, blurb: { en: 'Pace and the pause first, then pitch and melody, breath and warming up, volume and articulation. You record, look, listen back and try again, and compare with your own earlier takes. Your recordings never leave your phone.', nl: 'Eerst tempo en de pauze, dan toonhoogte en melodie, adem en warming-up, volume en articulatie. Je neemt op, kijkt, luistert terug en probeert opnieuw, en vergelijkt met je eigen eerdere opnames. Je opnames verlaten je telefoon niet.' },
     topics: [
       { id: 'pace', title: { en: 'Pace and the pause', nl: 'Tempo en de pauze' }, levels: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence'] },
     ],
