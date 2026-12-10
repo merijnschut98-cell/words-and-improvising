@@ -655,11 +655,13 @@ test('the screen (ruling 2): the score is written when the last question is answ
 });
 
 test('the screen: a module without a bank says the test is coming and starts nothing', () => {
-  assert.equal(hasBank('eng.quality'), false);
+  // Any Engineering module without a bank will do; picked live so a new bank does not break this test.
+  const bare = MODULES.find((m) => m.id.startsWith('eng.') && !hasBank(m.id));
+  assert.ok(bare, 'an Engineering module without a bank exists');
   for (const [t, lang, text] of [[tNl, 'nl', 'De oefentoets voor deze module komt eraan.'], [tEn, 'en', 'The practice test for this module is coming.']]) {
     const { app, calls } = fakeApp({ t, lang });
     const root = document.createElement('div');
-    renderTest(app, { subject: 'eng', moduleId: 'eng.quality', testId: 'eng.quality/level/1', from: 'module' }, root);
+    renderTest(app, { subject: 'eng', moduleId: bare.id, testId: `${bare.id}/level/1`, from: 'module' }, root);
     assert.ok(root.textContent.includes(text), root.textContent);
     assert.equal(root.querySelector('.test-start'), null);
     assert.deepEqual(calls, []);
