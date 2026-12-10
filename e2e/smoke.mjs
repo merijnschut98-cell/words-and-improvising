@@ -8,6 +8,7 @@ import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
+import { dayKey } from '../src/core/progress.js';
 
 const require = createRequire(import.meta.url);
 let playwright;
@@ -2618,6 +2619,27 @@ async function answerRight(pg, lesson, scope = '.quiz-card') {
   return q;
 }
 
+// answerRight for the question kinds too: select all (tick every right option) and match pairs; the
+// other kinds fall through to answerRight (a wrong answer would only repeat the question: "Nog een keer").
+async function answerRightKind(pg, lesson, scope = '.quiz-card') {
+  const text = (await pg.locator(`${scope} .quiz-q`).innerText()).trim();
+  const q = (lesson.quiz || lesson.recall).find((x) => x.q.trim() === text);
+  if (q && q.kind === 'all') {
+    for (const a of q.answers) await pg.locator(`${scope} .opt-tick`, { hasText: a }).first().click();
+    await pg.locator(`${scope} .quiz-check`).click();
+    return q;
+  }
+  if (q && q.kind === 'match') {
+    for (const [l, r] of q.pairs) {
+      await pg.locator(`${scope} .match-col`).first().locator('.match-item:not(.paired)', { hasText: l }).first().click();
+      await pg.locator(`${scope} .match-col`).last().locator('.match-item:not(.paired)', { hasText: r }).first().click();
+    }
+    await pg.locator(`${scope} .quiz-check`).click();
+    return q;
+  }
+  return answerRight(pg, lesson, scope);
+}
+
 await step('use it this week: plan at lesson end, check back two days later', async () => {
   // A speaking round today, so the start screen suggests Engineering.
   const round = await page.evaluate(() => ((JSON.parse(localStorage.getItem('spraakwater:v1')) || {}).history || [])[0]);
@@ -2718,11 +2740,16 @@ await step('before the meeting: event with a topic offers a refresh', async () =
   });
   await p.locator('.course-today .today-go').click();
   await p.locator('.screen.due .quiz-card').waitFor();
-  for (let i = 0; i < 4; i++) {
+  // The prep set is up to five questions (every recall question of the lesson counts, not just the four seeded ones).
+  for (let i = 0; i < 5 && !(await p.locator('.screen.due .quiz-review').count()); i++) {
     await p.locator('.screen.due .quiz-card').waitFor();
-    if (!(await p.locator('.screen.due .opt').count())) await onePrimary(p, 'prep due screen');
+    // The prep set draws from every recall question of the lesson, so it holds the new kinds (select all,
+    // match pairs, ...) too: those have options AND a Controleer button by design (v18 F1). Only a plain
+    // choice question must show no filled button next to its options.
+    const kind = await p.locator('.screen.due .quiz-card [class*="kind-"]').count();
+    if (!(await p.locator('.screen.due .opt').count()) || kind) await onePrimary(p, 'prep due screen');
     else if (await p.locator('.btn-primary:visible').count()) throw new Error('prep: filled button next to the options');
-    await answerRight(p, lesson, '.screen.due .quiz-card');
+    await answerRightKind(p, lesson, '.screen.due .quiz-card');
   }
   await p.locator('.screen.due .quiz-review .btn-primary').click();
   await p.locator('.due-done').waitFor();
@@ -3064,6 +3091,10 @@ const topicSeed = () => {
   const seenLevels = [3, 4].map((n) => `eng.machining/turning#${n}`);
   return { courses: { eng: { lessons, sessions: [], seenLevels } }, courseReviews };
 };
+// Since the practice tests (v18 T2) "your next step" offers an open test he never took, between
+// modules, once a day. The steps below that check the next LESSON turn that off: one test of the
+// subject finished today (a record with lastDay today) is enough. The test offer has its own step.
+const testedTodaySeed = (seed, subject) => ({ ...seed, courses: { ...seed.courses, [subject]: { ...seed.courses[subject], tests: { [`${subject === 'eng' ? 'eng.machining' : 'pm.intake'}/level/1`]: { best: 50, last: 50, attempts: 1, lastDay: dayKey() } } } } });
 // v17: a topic module lives on its own screen; tap its row on the course home.
 const openTopicModule = async (p) => {
   if (!(await p.locator('.module-screen').count())) {
@@ -3146,8 +3177,16 @@ await step('topics: the path map in a module (fixture)', async () => {
   await c.close();
 });
 
+// v18 T2: when the level just finished opens a practice test, "your next step" offers it (once, between
+// modules) before the next lesson. The two steps below turn the offer off to check the lesson pick.
+await step('topics: finishing a level offers its practice test as the next step (fixture)', async () => {
+  const { c, p } = await topicContext(topicSeed());
+  await p.locator('.course-today .today-why', { hasText: 'Net open: toets wat je weet' }).waitFor();
+  await c.close();
+});
+
 await step('topics: where you are (fixture)', async () => {
-  const { c, p, shotP } = await topicContext(topicSeed());
+  const { c, p, shotP } = await topicContext(testedTodaySeed(topicSeed(), 'eng'));
   const mod = await openTopicModule(p);
   // Chip 3 is Gevorderd: eng.machining.tools in the fixture.
   await mod.locator('.topic-row').first().locator('.path-stop').nth(2).click();
@@ -3222,7 +3261,7 @@ await step('module return: a lesson opened from the module screen ends on the mo
 });
 
 await step('module return: a lesson opened from the Today card still returns to the course home (fixture)', async () => {
-  const { c, p } = await topicContext(topicSeed());
+  const { c, p } = await topicContext(testedTodaySeed(topicSeed(), 'eng'));
   await p.locator('.course-today .today-go').click();
   await p.locator('.lesson .pre-card, .lesson .teach-card, .lesson .film-card').first().waitFor();
   await p.locator('.round-top .icon-btn').first().click();
@@ -3232,21 +3271,23 @@ await step('module return: a lesson opened from the Today card still returns to 
 });
 
 // Breadth-first: Intake's last Basis lesson, opened from the Today card, ends
-// with "next" pointing at Plannen's first Basis lesson, as the start card does.
-await step('breadth-first: the last Basis lesson of Intake leads to Plannen\'s first Basis lesson', async () => {
-  const lessons = Object.fromEntries(['pm.intake.ask', 'pm.intake.stakeholders', 'pm.intake.done'].map((id, i) => [id, { read: 1000 + i, passed: 1000 + i }]));
-  const { c, p, shotP } = await topicContext({ courses: { pm: { lessons, sessions: [] } }, ui: { subject: 'pm', andonIntro: true } });
+// with "next" pointing at the first Basis lesson of the next module on the road, as the start card
+// does. Since 4 Dec that is Measure (DMAIC), no longer Plan: the road runs Intake, Measure, Analyse, Plan.
+await step('breadth-first: the last Basis lesson of Intake leads to Measure\'s first Basis lesson', async () => {
+  // Approach and tools (first on the road) has its four Basis lessons passed too, so Intake is next.
+  const lessons = Object.fromEntries(['pm.approach.route', 'pm.approach.families', 'pm.approach.toolfamilies', 'pm.approach.systems', 'pm.intake.ask', 'pm.intake.stakeholders', 'pm.intake.done'].map((id, i) => [id, { read: 1000 + i, passed: 1000 + i }]));
+  const { c, p, shotP } = await topicContext(testedTodaySeed({ courses: { pm: { lessons, sessions: [] } }, ui: { subject: 'pm', andonIntro: true } }, 'pm'));
   await p.locator('.course-pm .course-today .today-why', { hasText: 'Businesscase en voorstel · Basis' }).waitFor();
   if (await p.locator('.course-pm .map-place.is-next[data-module="pm.intake"]').count() !== 1) throw new Error('the map does not mark Intake');
   await p.locator('.course-today .today-go').click();
   await playLesson(p, 'pm', 'intake', 'pm.intake.value');
   const next = p.locator('.next-level');
-  if ((await next.innerText()).trim() !== 'Volgende: Plannen · Opdeling en scope · Basis') throw new Error(`next: ${await next.innerText()}`);
+  if ((await next.innerText()).trim() !== 'Volgende: Meten · Het huidige proces zien · Basis') throw new Error(`next: ${await next.innerText()}`);
   await shotP('116-breadth-next-module');
   await p.getByRole('button', { name: 'Terug naar de cursus' }).click();
-  await p.locator('.course-pm .course-today .today-why', { hasText: 'Opdeling en scope · Basis' }).waitFor();
-  if (await p.locator('.course-pm .map-place.is-next[data-module="pm.plan"]').count() !== 1) throw new Error('the map does not mark Plannen');
-  if (!/Begin met Opdeling en scope\.$/.test(await p.locator('.course-pm .guide-greeting .guide-say').innerText())) throw new Error('Andon does not name Plannen\'s first topic');
+  await p.locator('.course-pm .course-today .today-why', { hasText: 'Het huidige proces zien · Basis' }).waitFor();
+  if (await p.locator('.course-pm .map-place.is-next[data-module="pm.measure"]').count() !== 1) throw new Error('the map does not mark Meten');
+  if (!/Begin met Het huidige proces zien\.$/.test(await p.locator('.course-pm .guide-greeting .guide-say').innerText())) throw new Error('Andon does not name Meten\'s first topic');
   await c.close();
 });
 
@@ -4022,8 +4063,10 @@ await step('flair: start ring and title, path map with the bronze seal, a perfec
   await mod.locator('.path-end .medal-bronze').waitFor();
   if (!(await mod.locator('.topic-row').first().locator('.path-flag').count())) throw new Error('a finished topic has no flag');
   if (await mod.locator('.path-stub').count()) throw new Error('a finished module shows a stub');
-  await mod.locator('.check-btn').waitFor();
-  if (await mod.locator('.check-btn.btn-primary').count()) throw new Error('the check is a primary button');
+  // v18 T2 replaced the check button on the module screen by the level tests (the Expert test is the final
+  // test): the button is gone, the check screen stays reachable for old links and records.
+  if (await mod.locator('.check-btn').count()) throw new Error('the module screen still has the check button (replaced by the level tests)');
+  if (!(await mod.locator('.tests .test-chip').count())) throw new Error('the module screen shows no practice tests');
   await mod.scrollIntoViewIfNeeded();
   await mod.screenshot({ path: `${out}/flair-02-path-medal-390.png`, animations: 'disabled' });
   await dark(true);
@@ -4031,7 +4074,7 @@ await step('flair: start ring and title, path map with the bronze seal, a perfec
   await mod.screenshot({ path: `${out}/flair-02-path-medal-390-dark.png`, animations: 'disabled' });
   await dark(false);
   // The module check: the guide's intro, ten questions, one pass, all right.
-  await mod.locator('.check-btn').click();
+  await p.evaluate(async () => window.__app.go('check', { subject: 'eng', moduleId: 'eng.flow', from: (await import('/src/core/moduleexit.js')).FROM_MODULE }));
   await p.locator('.check-intro .guide').waitFor();
   if (!(await p.locator('.check-intro', { hasText: 'Tien vragen, geen hints' }).count())) throw new Error('no guide line on the check intro');
   await onePrimary(p, 'check intro');
@@ -4077,7 +4120,8 @@ await step('flair: start ring and title, path map with the bronze seal, a perfec
   // v17 Task 6b: opened from the module screen, the check's primary returns to it.
   await p.locator('.check-done ~ .btn-primary').click();
   const mod2 = p.locator('.module-screen');
-  await mod2.locator('.check-tomorrow', { hasText: 'Morgen kan het weer' }).waitFor();
+  await mod2.locator('.path-end').waitFor();
+  if (await mod2.locator('.check-btn, .check-tomorrow').count()) throw new Error('the module screen offers the check again (replaced by the level tests)');
   // Andon in a review: a miss lights the middle ochre, with one line.
   await p.evaluate(() => window.__app.go('due', { subject: 'eng', questionIds: ['eng.flow.takt#r0', 'eng.flow.takt#r1'] }));
   const dueQs = await p.evaluate(async () => {
