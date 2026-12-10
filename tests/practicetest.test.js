@@ -655,11 +655,11 @@ test('the screen (ruling 2): the score is written when the last question is answ
 });
 
 test('the screen: a module without a bank says the test is coming and starts nothing', () => {
-  assert.equal(hasBank('eng.flow'), false);
+  assert.equal(hasBank('eng.quality'), false);
   for (const [t, lang, text] of [[tNl, 'nl', 'De oefentoets voor deze module komt eraan.'], [tEn, 'en', 'The practice test for this module is coming.']]) {
     const { app, calls } = fakeApp({ t, lang });
     const root = document.createElement('div');
-    renderTest(app, { subject: 'eng', moduleId: 'eng.flow', testId: 'eng.flow/level/1', from: 'module' }, root);
+    renderTest(app, { subject: 'eng', moduleId: 'eng.quality', testId: 'eng.quality/level/1', from: 'module' }, root);
     assert.ok(root.textContent.includes(text), root.textContent);
     assert.equal(root.querySelector('.test-start'), null);
     assert.deepEqual(calls, []);
