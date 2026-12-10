@@ -184,6 +184,8 @@ export function checkParts(l, meta, lang, errs) {
   const at = `${lang} ${l.id}`;
   const parts = l.parts;
   if (!Array.isArray(parts)) { errs.push(`${at}: parts must be an array`); return; }
+  // flatLesson derives these from the parts, so a lesson-level copy would be silently dropped
+  for (const k of ['teach', 'example', 'pictures']) if (k in l) errs.push(`${at}: has its own ${k}; in a split lesson teach, example and pictures belong in the parts`);
   if (parts.length < 3 || parts.length > 8) errs.push(`${at}: needs 3–8 parts (has ${parts.length})`);
   const ids = parts.map((p) => p && p.id);
   ids.forEach((id) => { if (typeof id !== 'string' || !PART_ID.test(id)) errs.push(`${at}: part id ${JSON.stringify(id)} must match [a-z0-9]+`); });

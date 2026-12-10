@@ -55,7 +55,7 @@ const COPY = {
 
 // The lesson in one language. `edit(lesson)` may change the copy before it is returned.
 export function sampleLesson(lang, edit = null) {
-  const c = COPY[lang];
+  const c = structuredClone(COPY[lang]); // a fresh copy each time, so one test's edit never leaks into the next
   const lesson = {
     id: LESSON_ID, title: c.title, gist: c.gist, pre: [c.pre],
     parts: [

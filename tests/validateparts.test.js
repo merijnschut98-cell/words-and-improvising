@@ -180,3 +180,10 @@ test('lesson-calc-pending.json lists only real, unsplit, over-the-cap Engineerin
     }
   }
 });
+
+test('a split lesson has no teach, example or pictures of its own: flatLesson would hide them', () => {
+  has(problems((l) => { l.teach = ['An old block left behind.']; }), /teach, example and pictures belong in the parts/);
+  has(problems((l) => { l.example = { kind: 'worked', text: 'Left behind.' }; }), /teach, example and pictures belong in the parts/);
+  has(problems((l) => { l.pictures = [{ id: 'eng.sample.phases', alt: 'x', after: 0 }]; }), /teach, example and pictures belong in the parts/);
+  assert.deepEqual(problems(null), []);
+});
