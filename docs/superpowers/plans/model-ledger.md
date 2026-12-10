@@ -381,4 +381,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review pm.itproject bank | sonnet | 46 | 9.5 min | 269k | 14 rewritten (lesson examples, re-asked questions, pitfall distractors); merged |
 | 2026-12-10 | Bank eng.lines (writer) | sonnet | 45 | 21.6 min | 340k | 48 items, checks green, sent to review |
 | 2026-12-10 | Bank eng.cost (writer) | sonnet | 57 | 22.1 min | 358k | 42 items, 1 calc item, checks green, sent to review |
-| 2026-12-10 | Review eng.lines bank | sonnet | ? | ? | ? | 30 of 48 rewritten, blueprint aligned; merged |
+| 2026-12-10 | Review eng.lines bank | sonnet | 62 | 17.6 min | 329k | 30 of 48 rewritten, blueprint aligned; merged |
+| 2026-12-10 | Review eng.cost bank | sonnet | 50 | 17.3 min | 331k | 27 of 42 rewritten; blueprint traps for b20, b21, b34 still to align; merged |
