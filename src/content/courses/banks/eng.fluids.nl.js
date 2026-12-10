@@ -11,15 +11,15 @@ export default {
         lesson: 'eng.fluids.flow',
         quote: 'Daarboven nemen erosie (de vloeistof slijt de leiding weg), geluid en drukval toe; daaronder kunnen vaste deeltjes bezinken.'
       },
-      q: 'Een afvalwaterpomp verpompt 36 m³ per uur zandig spoelwater door een DN100-leiding (neem de binnendiameter als 100 mm). Om energie te besparen draaien de operators het debiet met een frequentieregelaar terug naar 10 m³ per uur. Binnen enkele weken loopt de leiding vol zand. Wat is er het meest waarschijnlijk gebeurd?',
+      q: 'Een installatie pompt zandig spoelwater door een lange leiding naar een zuiveringstank. Om energie te besparen draaien de operators de pomp met een frequentieregelaar terug tot zo’n kwart van het oude debiet. Binnen enkele weken loopt de leiding vol zand. Wat is er het meest waarschijnlijk gebeurd?',
       options: [
-        'Het debiet werd laminair bij 10 m³ per uur, waardoor het water dik werd en het zand niet meer werd meegevoerd',
-        'De snelheid steeg bij het lagere debiet naar zo’n 3,5 m/s, en het zand schuurde de wand tot de leiding helemaal vastliep',
-        'De snelheid zakte naar zo’n 0,35 m/s, onder de gebruikelijke 1 tot 3 m/s, waardoor het zand op de leidingbodem bezonk',
-        'De drukval nam toe bij het lagere debiet, waardoor de pomp het zand niet meer met het water mee kon voeren'
+        'De stroming werd laminair bij het lagere debiet, waardoor het water dik werd en het zand niet meer kon meevoeren',
+        'De snelheid steeg bij het lagere debiet, en het zand schuurde de wand tot de leiding helemaal vastliep',
+        'De snelheid zakte onder het niveau waarop zand in beweging blijft, waardoor het zand op de leidingbodem bezonk',
+        'De drukval nam toe bij het lagere debiet, waardoor de pomp het zand niet meer met het water mee kon duwen'
       ],
-      answer: 'De snelheid zakte naar zo’n 0,35 m/s, onder de gebruikelijke 1 tot 3 m/s, waardoor het zand op de leidingbodem bezonk',
-      why: 'Snelheid = debiet / doorsnede: 10 / 3.600 = 0,00278 m³/s door 0,00785 m² is zo’n 0,35 m/s, tegen 1,3 m/s eerst. Onder ruwweg 1 m/s bezinkt zand. De stroming is nog turbulent (getal van Reynolds zo’n 35.000) en de drukval daalde met het kwadraat van het debiet, dus de andere verklaringen vallen af. Een frequentieregelaar bespaart alleen energie zolang de leiding het vaste materiaal in beweging houdt: stel een minimumtoerental in of kies een kleinere leiding.'
+      answer: 'De snelheid zakte onder het niveau waarop zand in beweging blijft, waardoor het zand op de leidingbodem bezonk',
+      why: 'Snelheid = debiet / doorsnede, dus een kwart van het debiet geeft een kwart van de snelheid. Was die eerst zo’n 1,3 m/s, dan is hij nu rond 0,3 m/s, ruim onder de ruwweg 1 m/s waarbij zand in beweging blijft, dus het zand bezinkt. Het water blijft dun en de stroming blijft turbulent, en de drukval daalt met het kwadraat van het debiet, dus de andere verklaringen vallen af. Een frequentieregelaar bespaart alleen energie zolang de leiding het vaste materiaal in beweging houdt: stel een minimumtoerental in of kies een kleinere leiding.'
     },
     {
       id: 'b2',
@@ -29,13 +29,15 @@ export default {
         lesson: 'eng.fluids.flow',
         quote: 'In de praktijk geeft elke bocht, afsluiter en filter zijn eigen drukval; engineers tellen elk als een stuk rechte leiding dat evenveel verliest.'
       },
-      kind: 'num',
-      q: 'Een schone DN80-waterleiding heeft 50 m rechte buis, 4 bochten en één zeef. Neem aan dat elke bocht evenveel druk verliest als 2,5 m rechte buis en de schone zeef evenveel als 10 m. Rechte DN80-buis verliest bij dit debiet 0,5 bar per 100 m. Hoe groot is de totale drukval door wrijving in de leiding, in bar?',
-      number: 0.35,
-      tolerance: 0.01,
-      unit: 'bar',
-      why: 'Equivalente lengte = 50 + 4 × 2,5 + 10 = 70 m; bij 0,5 bar per 100 m is dat 0,35 bar. Als de zeef verstopt raakt en driemaal zoveel verliest, telt hij voor 30 m mee en komt de leiding op 90 m, oftewel 0,45 bar: één vuile zeef voegt 0,1 bar toe aan de hele leiding.',
-      hint: 'Tel elk onderdeel als een stuk rechte buis en tel het op bij de 50 m.'
+      q: 'Een projectengineer zegt dat de nieuwe transferleiding van 15 m “nauwelijks druk verliest, omdat hij zo kort is”. De tekening toont 9 bochten, 3 afsluiters, een vuilfilter en een debietmeter. Wat is het beste antwoord?',
+      options: [
+        'Vraag om de onderdelen mee te tellen: een bocht, afsluiter of filter verliest evenveel als een stuk rechte buis, dus ze kunnen de drukval bepalen',
+        'Ga akkoord: onderdelen verliezen weinig naast rechte buis en blijven in de praktijk buiten beschouwing, dus de lengte van de leiding bepaalt de drukval',
+        'Ga akkoord als de stroming turbulent is, want bij turbulente stroming voegen bochten en afsluiters niets meer toe aan de drukval',
+        'Vraag in plaats daarvan om de pompkarakteristiek: in een korte leiding werkt de pomp op zijn opvoerhoogte bij nuldebiet, dus wrijving doet er niet toe'
+      ],
+      answer: 'Vraag om de onderdelen mee te tellen: een bocht, afsluiter of filter verliest evenveel als een stuk rechte buis, dus ze kunnen de drukval bepalen',
+      why: 'Elke bocht, afsluiter en filter geeft zijn eigen verlies, dat engineers tellen als een stuk rechte buis. Hier kunnen 9 bochten, 3 afsluiters, een filter en een meter makkelijk meer buis waard zijn dan de 15 m zelf. Turbulente stroming haalt die verliezen niet weg, en een pomp zit niet op nuldebiet omdat de leiding kort is. Vraag om de totale drukval inclusief de onderdelen voordat de pomp wordt gekozen.'
     },
     {
       id: 'b3',
@@ -66,17 +68,17 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.friction',
-        quote: 'Bij turbulente stroming lezen engineers hem af uit het Moody-diagram (Moody chart), in 1944 gepubliceerd door Lewis Moody: een grafiek van f tegen het getal van Reynolds, met één lijn per relatieve ruwheid.'
+        quote: 'Bij laminaire stroming is hij gewoon 64 / getal van Reynolds.'
       },
-      q: 'Zware stookolie stroomt bij 20 °C door een DN80-leiding met een getal van Reynolds van zo’n 1.200. Een verwarmer verlaagt de viscositeit tot een derde bij hetzelfde debiet. Wat kun je daarna zeggen over de wrijvingsfactor f?',
+      q: 'Een leiding met zware stookolie loopt in de zomer zonder problemen. In de winter zet de fabriek de tracing (de meeverwarming) van de leiding uit om energie te besparen, en de pomp slaat af op hoge druk terwijl het debiet gelijk is. Welke verklaring klopt?',
       options: [
-        'Het getal van Reynolds is nu zo’n 3.600, tussen laminair en turbulent in, dus noch 64 / Re noch het Moody-diagram is betrouwbaar',
-        'Het getal van Reynolds is nu zo’n 3.600, dus de stroming is turbulent en f is direct af te lezen in het Moody-diagram',
-        'Het getal van Reynolds blijft zo’n 1.200 omdat het debiet niet veranderde, dus f blijft op 64 / 1.200 = 0,053',
-        'Het getal van Reynolds daalde naar zo’n 400 omdat dunne olie minder wrijft, dus f wordt 64 / 400 = 0,16 en de drukval stijgt sterk'
+        'Koude olie is dichter, waardoor de stroming turbulenter wordt en de drukval met het kwadraat van de snelheid van de olie toeneemt',
+        'De koude leiding krimpt genoeg om de doorsnede te verkleinen, en dat verklaart de hogere druk al',
+        'De viscositeit van de olie speelt geen rol in het wrijvingsverlies, dus de oorzaak zit in de motor van de pomp',
+        'Koude olie is veel dikker, en bij laminaire stroming stijgt de wrijving mee met de viscositeit, dus de druk loopt op'
       ],
-      answer: 'Het getal van Reynolds is nu zo’n 3.600, tussen laminair en turbulent in, dus noch 64 / Re noch het Moody-diagram is betrouwbaar',
-      why: 'Getal van Reynolds = dichtheid × snelheid × diameter / viscositeit, dus een derde van de viscositeit geeft drie keer het getal: zo’n 3.600. Laminaire stroming eindigt rond 2.300 en turbulente begint rond 4.000. Daartussen springt de stroming onvoorspelbaar heen en weer en is f niet uit 64 / Re of uit het diagram te halen; engineers ontwerpen weg van dat gebied of meten de drukval. Voor het verwarmen was f 64 / 1.200 = 0,053.'
+      answer: 'Koude olie is veel dikker, en bij laminaire stroming stijgt de wrijving mee met de viscositeit, dus de druk loopt op',
+      why: 'Zware stookolie is dik, dus bij normale snelheden stroomt hij laminair, en dan stijgt de wrijving evenredig met de viscositeit (f = 64 / getal van Reynolds). Koude olie kan vele malen dikker zijn dan warme olie, dus hetzelfde debiet vraagt vele malen meer druk. De dichtheid verandert maar een paar procent, staal krimpt verwaarloosbaar weinig, en de viscositeit speelt wel degelijk mee in het verlies. De oplossing is de tracing herstellen of het debiet verlagen.'
     },
     {
       id: 'b5',
@@ -84,16 +86,16 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.friction',
-        quote: 'Bochten, T-stukken, afsluiters en vuilfilters geven een lokale weerstand (minor loss): K × ρ × v² / 2, met K een getal per onderdeel uit tabellen.'
+        quote: 'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand.'
       },
       kind: 'gap',
-      q: 'Vul het ontbrekende getal in.',
-      text: 'Een leiding met een binnendiameter van 80 mm en een wrijvingsfactor f van 0,02 heeft vier bochten (K = 0,75 per stuk) en één terugslagklep (K = 2). Samen verliezen deze onderdelen evenveel druk als ___ m rechte buis met dezelfde diameter.',
+      q: 'Vul het ontbrekende woord in.',
+      text: 'De pomp van een nieuwe rvs-leiding haalt het ontwerpdebiet niet. De binnenkant van de lassen bleek ruw en korstig omdat er bij het lassen geen beschermgas is gebruikt. De extra wrijving komt van de hogere ___ van de wand.',
       accept: [
-        '20'
+        'ruwheid'
       ],
-      why: 'De onderdelen verliezen samen (4 × 0,75 + 2) × ρv² / 2 = 5 × ρv² / 2; rechte buis verliest f × (L / D) × ρv² / 2. Gelijk verlies geeft L = ΣK × D / f = 5 × 0,08 / 0,02 = 20 m. Zo vertalen engineers een tabel met K-waarden naar een equivalente leidinglengte, en daarom kunnen een paar afsluiters en bochten een compacte leiding veel langer maken.',
-      hint: 'Tel de K-waarden op en stel de som gelijk aan f × (L / D); de snelheidsdruk valt weg.'
+      why: 'Wandruwheid is de hoogte van de oneffenheden op de binnenwand. Bij dezelfde doorsnede geeft een hogere ruwheid een hogere wrijvingsfactor, dus hetzelfde debiet verliest meer druk. Getrokken rvs is een van de gladste buizen die er zijn; ruwe lassen maken dat ongedaan, en in een voedingsleiding houden ze ook product vast, wat een hygiëneprobleem is.',
+      hint: 'Het is de hoogte van de oneffenheden op de binnenwand.'
     },
     {
       id: 'b6',
@@ -101,17 +103,25 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.friction',
-        quote: 'Hij hangt af van het getal van Reynolds uit de vorige les, en de ruwheid van de wand vergeleken met de diameter.'
+        quote: 'Dat is het klassieke sluipende verlies: dezelfde pomp levert elk jaar een beetje minder, en niemand merkt het tot er een nieuwe gebruiker bijkomt.'
       },
-      kind: 'order',
-      q: 'Vier leidingen voeren water bij een getal van Reynolds van 100.000. Zet ze op volgorde van wrijvingsfactor f, van laag naar hoog. De wandruwheid is de hoogte van de oneffenheden op de wand.',
-      items: [
-        'Een kunststof leiding: ruwheid 0,002 mm, binnendiameter 100 mm',
-        'Een oude gietijzeren hoofdleiding: ruwheid 0,25 mm, binnendiameter 250 mm',
-        'Een nieuwe stalen leiding: ruwheid 0,05 mm, binnendiameter 20 mm',
-        'Een sterk beschaalde stalen leiding: ruwheid 1 mm, binnendiameter 100 mm'
+      kind: 'match',
+      q: 'Een engineer verzamelt drie klachten over leidingen in een fabriek. Koppel elke klacht aan de meest waarschijnlijke oorzaak.',
+      pairs: [
+        [
+          'Dezelfde pomp levert elk jaar iets minder, zonder dat er aan de leiding iets is veranderd',
+          'Roest en aanslag hebben de wand ruwer en de doorsnede nauwer gemaakt'
+        ],
+        [
+          'Een korte skid met veel bochten en afsluiters verliest veel meer druk dan zijn lengte doet vermoeden',
+          'De onderdelen geven elk een eigen verlies, gelijk aan een stuk rechte buis'
+        ],
+        [
+          'Na een onderhoudsstop is het debiet lager en is de drukval over één filter verdrievoudigd',
+          'Het filterelement is verstopt of verkeerd gemonteerd en werkt nu als een vernauwing'
+        ]
       ],
-      why: 'Het Moody-diagram geeft f bij de relatieve ruwheid, de ruwheid gedeeld door de diameter: 0,002 / 100 = 0,00002, 0,25 / 250 = 0,001, 0,05 / 20 = 0,0025 en 1 / 100 = 0,01. De oude ruwe hoofdleiding in een wijde buis wint het nog van het nieuwe, dunne stalen buisje, omdat de oneffenheden klein zijn vergeleken met de diameter. De wrijvingsfactoren zijn ruwweg 0,018, 0,022, 0,027 en 0,038.'
+      why: 'Een langzame daling over jaren is het klassieke teken van aanslag en roest: de wand wordt ruwer en de doorsnede nauwer, en niemand merkt het tot er een nieuwe gebruiker bijkomt. Een compacte skid met veel onderdelen verliest veel druk in die onderdelen, die engineers tellen als stukken rechte buis. Een plotselinge verandering na onderhoud wijst op het onderdeel waar aan gewerkt is: een filter dat meerdere malen zijn datasheetwaarde verliest, is verstopt of verkeerd gemonteerd.'
     },
     {
       id: 'b7',
@@ -121,15 +131,15 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Tegen drukstoten: kleppen langzaam sluiten, ruim langer dan de tijd die de golf nodig heeft om de leiding op en neer te lopen, en windketels (surge vessels) op lange leidingen.'
       },
-      q: 'Een stalen waterleiding van 900 m voert water met 2,0 m/s. De drukgolf loopt er met 1.200 m/s doorheen (dichtheid 1.000 kg/m³). De operators willen de afsluiter aan het eind van de leiding in 0,8 s sluiten. Welke bewering klopt?',
+      q: 'Een lange waterleiding naar een opslagtank heeft aan het einde een motorklep. Jarenlang sloot die in zo’n 30 seconden zonder problemen. Na een renovatie sluit de nieuwe actuator de klep in 2 seconden. Sindsdien schudden de steunen aan het einde van de leiding en gaat er na elke stop een flens lekken. Welke verklaring klopt?',
       options: [
-        'Een stop vanaf 2 m/s geeft een drukstoot van maar 12 bar, dus sluiten in 0,8 s is traag genoeg',
-        'De golf heeft 2 × 900 / 1.200 = 1,5 s nodig voor heen en terug, dus sluiten in 0,8 s geeft de volle drukstoot van zo’n 24 bar',
-        'Een drukstoot van zo’n 24 bar ontstaat als het sluiten langer dan 1,5 s duurt, omdat de golf dan tijd krijgt om volledig op te bouwen',
-        'De sluittijd maakt geen verschil, omdat de drukstoot volgt uit de lengte van de leiding en het debiet'
+        'Een sneller sluitende klep laat tijdens het sluiten meer water door, dus de druk in de leiding loopt op met de extra stroom die erdoor gaat',
+        'Veel sneller sluiten dan de drukgolf nodig heeft om de leiding op en neer te lopen geeft de volle drukstoot op steunen en flenzen',
+        'De nieuwe actuator heeft de verkeerde maat en laat de klep niet helemaal dichtgaan, dus de lekkende flens is een los probleem',
+        'De steunen zaten al los en vielen nu pas op, want de sluittijd van een klep verandert de druk in een leiding niet'
       ],
-      answer: 'De golf heeft 2 × 900 / 1.200 = 1,5 s nodig voor heen en terug, dus sluiten in 0,8 s geeft de volle drukstoot van zo’n 24 bar',
-      why: 'Joukowsky: 1.000 × 1.200 × 2,0 = 2,4 miljoen Pa = 24 bar. Deze volle waarde ontstaat als de klep sneller sluit dan de golf nodig heeft voor heen en terug, 2 × 900 / 1.200 = 1,5 s. Sluiten ruim boven 1,5 s, bijvoorbeeld in 10 s, laat de teruggekaatste golf de druk ontlasten en verkleint de stoot sterk. De helft van 24 bar hoort bij een snelheidsverandering van 1 m/s, niet van 2 m/s.'
+      answer: 'Veel sneller sluiten dan de drukgolf nodig heeft om de leiding op en neer te lopen geeft de volle drukstoot op steunen en flenzen',
+      why: 'Langzaam sluiten, ruim langer dan de tijd die de drukgolf nodig heeft om de leiding op en neer te lopen, laat de golf wegebben en houdt de drukstoot klein. Bij 2 seconden sluit de klep sneller dan de golf over een lange leiding heen en weer is, dus de volle drukstoot treedt op, die steunen laat schudden en flenzen laat lekken. De sluittijd doet ertoe, en een snellere sluiting laat niet meer water door. De oplossing is de actuator weer te vertragen of een windketel (surge vessel) op de leiding te zetten.'
     },
     {
       id: 'b8',
@@ -139,15 +149,17 @@ export default {
         lesson: 'eng.fluids.valves',
         quote: 'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder.'
       },
-      q: 'Een pomp voert water omhoog naar een hoge tank. De statische opvoerhoogte is 4,5 bar en de wrijvingsdrukval is 1,5 bar bij het volle debiet van 40 m³ per uur. Bij het halve debiet van 20 m³ per uur dat de fabriek het grootste deel van het jaar nodig heeft, verstookt een regelklep gemeten 3,0 bar. Een leverancier zegt dat een frequentieregelaar in plaats van de klep het pompvermogen bij half debiet met 87% verlaagt, zoals de derdemachtswet zegt. Neem hetzelfde debiet, geen regelaarverliezen en wrijving die met het kwadraat van het debiet groeit. Hoe groot is ongeveer de besparing op hydraulisch vermogen?',
+      kind: 'best',
+      q: 'Een pomp tilt water naar een tank 40 m hoger. Het grootste deel van het jaar draait hij op deellast, en een regelklep in de persleiding verstookt veel druk. De fabriek overweegt een frequentieregelaar in plaats van het smoren, en een leverancier zegt dat het vermogen met de derde macht van het toerental daalt. Wat is het beste oordeel?',
       options: [
-        'Zo’n 87%, omdat de derdemachtswet het vermogen van een centrifugaalpomp bij half toerental vastlegt, ook met statische druk',
-        'Zo’n 62%, omdat de opvoerhoogte daalt van 7,9 naar 4,9 bar en de pomp dat deel overhoudt',
-        'Zo’n 19%, omdat de 1,5 bar wrijving het enige is dat bespaard kan worden terwijl de statische druk blijft',
-        'Zo’n 38%, omdat bij hetzelfde debiet de benodigde opvoerhoogte daalt van 7,9 naar 4,9 bar, nu de klep zijn 3,0 bar niet meer verstookt'
+        'Een regelaar bespaart een deel van het klepverlies, maar de pomp moet nog steeds de lift halen, dus de besparing is kleiner dan de derdemachtswet zegt',
+        'Een regelaar bespaart niets, want een pomp die water naar een tank tilt moet op vol toerental draaien, wat het debiet ook is',
+        'Een regelaar bespaart het volledige bedrag van de derdemachtswet, want de klep verdwijnt en er is geen smoorverlies meer, hoe hoog de lift ook is',
+        'Houd de klep: die regelt fijner dan een regelaar en verstookt op deellast geen extra energie'
       ],
-      answer: 'Zo’n 38%, omdat bij hetzelfde debiet de benodigde opvoerhoogte daalt van 7,9 naar 4,9 bar, nu de klep zijn 3,0 bar niet meer verstookt',
-      why: 'Met de klep maakt de pomp 4,5 + 0,375 + 3,0 = 7,9 bar bij 20 m³ per uur (de wrijving is 1,5 × (20 / 40)² = 0,375 bar). Met een regelaar staat de klep open en heeft de pomp maar 4,5 + 0,4 = 4,9 bar nodig. Bij hetzelfde debiet daalt het hydraulisch vermogen met 1 − 4,9 / 7,9 = 38%. De derdemachtswet geldt alleen in een systeem zonder statische druk; hier is 4,5 van de 6,0 bar bij vol debiet statisch, dus de echte besparing is minder dan de helft van de beloofde 87%.'
+      answer: 'Een regelaar bespaart een deel van het klepverlies, maar de pomp moet nog steeds de lift halen, dus de besparing is kleiner dan de derdemachtswet zegt',
+      close: 'Een regelaar bespaart niets, want een pomp die water naar een tank tilt moet op vol toerental draaien, wat het debiet ook is',
+      why: 'Bij een grote statische opvoerhoogte kan het toerental maar beperkt omlaag voordat het debiet instort, want de pomp moet de hoogte van de lift nog steeds halen. De derdemachtswet geldt voor een systeem dat alleen uit wrijving bestaat. Hier haalt een regelaar wel een deel terug van wat de klep op deellast verstookt, maar duidelijk minder dan de leverancier zegt, dus vraag om de besparing uit de echte systeemkarakteristiek. Veel fabrieken combineren een regelaar die de druk instelt met een klep voor het laatste beetje bijregelen.'
     },
     {
       id: 'b9',
@@ -155,15 +167,17 @@ export default {
       level: 4,
       source: {
         lesson: 'eng.fluids.sizing',
-        quote: 'De wrijvingsdrukval schaalt dus met ongeveer 1 / D⁵.'
+        quote: 'Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat.'
       },
-      kind: 'num',
-      q: 'Na twaalf jaar zit er aanslag op de wand van een stalen leiding van 100 mm: de binnendiameter is gekrompen tot 92 mm en de wrijvingsfactor is gestegen van 0,020 naar 0,026. Het debiet is gelijk gebleven. Met hoeveel procent is de wrijvingsdrukval gestegen?',
-      number: 97,
-      tolerance: 1.5,
-      unit: '%',
-      why: 'Bij gelijk debiet schaalt de drukval met f / D⁵: (100 / 92)⁵ = 1,52 en 0,026 / 0,020 = 1,30, samen 1,97. De drukval is bijna verdubbeld, en het wrijvingsvermogen daarmee: dezelfde pomp levert elk jaar minder en niemand merkt het tot er een nieuwe gebruiker bijkomt.',
-      hint: 'Vermenigvuldig het effect van de smallere buis (diameter tot de vijfde macht) met het effect van de hogere wrijvingsfactor.'
+      q: 'Een ontwerper dimensioneert een nieuwe leiding voor een afschuifverdunnende verf met de ontwerpsnelheden voor water, 1 tot 3 m/s, en kiest een pomp op de drukval die voor water wordt verwacht. De verf stroomt bij het geplande debiet langzaam en in lagen. Wat vraag je?',
+      options: [
+        'Vraag om een ruwere leidingwand, zodat de verf beter mengt en de stroming meteen turbulent wordt',
+        'Vraag om de reologie van de verf en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
+        'Vraag om de dichtheid van de verf, want de dichtheid bepaalt de wrijving van een dik product',
+        'Vraag nergens om: de waterregels zitten aan de veilige kant, want een dikkere vloeistof verliest minder druk dan water doet in een leiding'
+      ],
+      answer: 'Vraag om de reologie van de verf en een pomp voor dikke producten, want de waterregels gelden niet voor laminaire stroming',
+      why: 'Dikke producten zoals verf, sauzen en yoghurt zijn vaak afschuifverdunnend: ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat, dus de waterregels voor snelheid en drukval gaan niet op. Voor het dimensioneren heb je reologiedata nodig en meestal een verdringerpomp. Een ruwere wand maakt een dik product niet turbulent, en een dikkere vloeistof verliest meer druk, niet minder.'
     },
     {
       id: 'b10',
@@ -174,16 +188,16 @@ export default {
         quote: 'Vervangen door een dikkere legt de productie stil; een parallelle leiding ernaast verdeelt het debiet, en twee gelijke leidingen dragen elk de helft, dus de drukval zakt naar zo’n kwart.'
       },
       kind: 'best',
-      q: 'Een DN100-leiding van 250 m voert 80 m³ per uur en verliest 4,0 bar aan wrijving. Een nieuwe klant heeft 100 m³ per uur nodig en de pomp kan bij dat debiet maximaal 5,0 bar leveren. De leiding vervangen door DN125 kost €70.000 en legt de productie 10 dagen stil, tegen €20.000 per dag. Een tweede, parallelle DN100-leiding kost €55.000 en wordt gebouwd terwijl de fabriek draait. Wat is de beste keuze?',
+      q: 'Een DN100-leiding is de bottleneck van een fabriek die een klant erbij moet nemen die zo’n kwart meer debiet nodig heeft, en de pomp heeft geen reserve. De leiding vervangen door een grotere diameter legt de productie tien dagen stil, wat veel meer waard is dan de buis zelf. Een tweede, parallelle DN100-leiding wordt gebouwd terwijl de fabriek blijft draaien. Een leverancier stelt een sterkere pomp op de oude leiding voor. Wat is de beste keuze?',
       options: [
-        'Bouw de parallelle DN100-leiding: elk voert 50 m³ per uur, de drukval daalt naar zo’n 1,6 bar en er gaat geen productie verloren',
-        'Vervang de leiding door DN125: de drukval daalt naar zo’n 2,1 bar, maar 10 dagen gemiste productie kosten €200.000 bovenop de €70.000',
-        'Houd de DN100-leiding en koop een sterkere pomp: de drukval is zo’n 6,3 bar, maar het pompvermogen blijft zo’n vier keer zo hoog',
-        'Houd de leiding en de pomp: bij 100 m³ per uur is de drukval zo’n 5,0 bar, en dat past net binnen wat de pomp kan leveren'
+        'Vervang de leiding door een grotere diameter: de drukval daalt het meest en de pomp heeft jaren lang de minste energie nodig',
+        'Bouw de parallelle leiding: het debiet verdeelt zich over twee leidingen, dus de drukval zakt naar een fractie en er gaat geen productie verloren',
+        'Houd de leiding en plaats een sterkere pomp: dat vraagt geen leidingwerk, en het extra wrijvingsvermogen is klein',
+        'Houd de leiding en verhoog het debiet in stappen: de drukval stijgt mee met het debiet'
       ],
-      answer: 'Bouw de parallelle DN100-leiding: elk voert 50 m³ per uur, de drukval daalt naar zo’n 1,6 bar en er gaat geen productie verloren',
-      close: 'Vervang de leiding door DN125: de drukval daalt naar zo’n 2,1 bar, maar 10 dagen gemiste productie kosten €200.000 bovenop de €70.000',
-      why: 'De drukval volgt het debiet in het kwadraat. In de oude leiding bij 100 m³ per uur: 4,0 × (100 / 80)² = 6,25 bar, boven de 5,0 bar die de pomp kan leveren, dus de drukval lineair schalen naar 5,0 bar is een rekenfout. DN125: × (100 / 125)⁵ = 0,33 geeft 2,1 bar. Parallel: elke leiding voert 50 m³ per uur, 4,0 × (50 / 80)² = 1,6 bar. Beide lossen het debiet op, maar DN125 kost €70.000 plus 10 × €20.000 tegen €55.000 voor de parallelle leiding. Een sterkere pomp verstookt 6,25 tegen 1,6 bar wrijving bij 100 m³ per uur, zo’n vier keer het wrijvingsvermogen, voor de rest van de levensduur van de leiding.'
+      answer: 'Bouw de parallelle leiding: het debiet verdeelt zich over twee leidingen, dus de drukval zakt naar een fractie en er gaat geen productie verloren',
+      close: 'Vervang de leiding door een grotere diameter: de drukval daalt het meest en de pomp heeft jaren lang de minste energie nodig',
+      why: 'Wrijving volgt het debiet in het kwadraat, dus zo’n kwart meer debiet geeft ruim anderhalf keer zoveel wrijving in de oude leiding, meer dan de pomp erbij kan leveren. Twee gelijke leidingen dragen elk de helft van het debiet, dus bij hetzelfde totale debiet zakt de drukval naar zo’n kwart, en zelfs met een kwart meer debiet blijft hij ruim onder de huidige waarde, zonder dat er iets stilstaat. Een grotere leiding lost de drukval ook op, maar kost tien dagen productie. Een sterkere pomp op de oude leiding draait voor de rest van de levensduur op een hoog wrijvingsverlies, en een drukval die meestijgt met het debiet is de bekende lineaire denkfout.'
     },
     // ---- pumps: Pompen ----
     {
@@ -239,12 +253,12 @@ export default {
         quote: 'Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.'
       },
       kind: 'num',
-      q: 'Een centrifugaalpomp met een motor van 30 kW neemt 24 kW aan de as op bij het verpompen van water (1.000 kg/m³) in zijn werkpunt. De fabriek wil in plaats daarvan pekel verpompen, bij gelijk debiet en toerental. Tot welke dichtheid, in kg/m³, kan de pomp draaien voordat de motor van 30 kW vol belast is? Negeer de servicefactor.',
-      number: 1250,
-      tolerance: 10,
-      unit: 'kg/m³',
-      why: 'Een centrifugaalpomp geeft bij elke dunne vloeistof dezelfde opvoerhoogte in meters, dus het hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte stijgt evenredig met de dichtheid. 30 / 24 = 1,25, dus tot 1.250 kg/m³. Pekel van 1.300 kg/m³ zou 31,2 kW vragen en de motor overbelasten. De persdruk stijgt met dezelfde factor, en dat moet de drukklasse van de leiding aankunnen.',
-      hint: 'De opvoerhoogte blijft gelijk, dus het vermogen volgt één eigenschap van de vloeistof.'
+      q: 'Een centrifugaalpomp neemt 20 kW aan de as op bij het verpompen van water. De fabriek wil een pekel verpompen die 1,25 keer zo dicht is als water, bij gelijk debiet en toerental. Hoeveel kW neemt de pomp op bij de pekel? Neem aan dat het rendement gelijk blijft.',
+      number: 25,
+      tolerance: 0.5,
+      unit: 'kW',
+      why: 'Een centrifugaalpomp geeft bij elke dunne vloeistof en gelijk toerental dezelfde opvoerhoogte in meters, dus het hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte stijgt evenredig met de dichtheid. 20 kW × 1,25 = 25 kW. De persdruk stijgt met dezelfde factor, dus controleer motor en drukklasse voordat je de vloeistof verandert.',
+      hint: 'De opvoerhoogte in meters blijft gelijk, dus het vermogen volgt de dichtheid.'
     },
     {
       id: 'b14',
@@ -254,13 +268,23 @@ export default {
         lesson: 'eng.fluids.speed',
         quote: 'In zulke systemen is de besparing kleiner dan de derdemachtswet suggereert: vraag hoeveel van de opvoerhoogte statisch is.'
       },
-      kind: 'num',
-      q: 'Een pomp heeft op vol toerental de karakteristiek H = 60 − 0,001 Q² (H in meters, Q in m³ per uur). Het systeem heeft 30 m statische opvoerhoogte plus wrijving van 0,002 Q² meter, dus op vol toerental levert de pomp 100 m³ per uur. Een frequentieregelaar verlaagt de frequentie naar 45 Hz, 90% van het volle toerental. Gebruik de affiniteitswetten. Welk debiet levert de pomp bij 45 Hz, in m³ per uur?',
-      number: 78.7,
-      tolerance: 1,
-      unit: 'm³/h',
-      why: 'Bij 90% toerental wordt de opvoerhoogte bij nul debiet 60 × 0,9² = 48,6 m, en de kromme verliest nog steeds 0,001 Q²: H = 48,6 − 0,001 Q². Gelijkstellen aan de leidingkarakteristiek, 30 + 0,002 Q², geeft 18,6 = 0,003 Q², dus Q = 78,7 m³ per uur. Het toerental daalde 10% maar het debiet 21%, omdat de 30 m statische opvoerhoogte gehaald moet worden voordat er debiet is. Het debiet volgt het toerental alleen in een systeem zonder statische opvoerhoogte.',
-      hint: 'Schaal de opvoerhoogte bij nul debiet met het toerental in het kwadraat, houd de Q²-term en zoek het snijpunt met de leidingkarakteristiek.'
+      kind: 'match',
+      q: 'Een frequentieregelaar verlaagt het toerental van een pomp met 10%. Koppel elk systeem aan wat er met het debiet gebeurt.',
+      pairs: [
+        [
+          'Een gesloten koelcircuit zonder hoogteverschil',
+          'Het debiet daalt zo’n 10%, in de pas met het toerental'
+        ],
+        [
+          'Een leiding die water 30 m naar een tank tilt, met wat wrijving',
+          'Het debiet daalt duidelijk meer dan 10%, want de pomp moet de lift nog steeds halen'
+        ],
+        [
+          'Een pomp die in een vat perst met een druk dicht bij zijn opvoerhoogte op vol toerental',
+          'Het debiet kan bijna tot nul zakken, want de pomp haalt de druk nauwelijks meer'
+        ]
+      ],
+      why: 'In een systeem met alleen wrijving volgt het debiet het toerental. Bij statische opvoerhoogte moet de pomp eerst die hoogte halen, en zijn opvoerhoogte daalt met het kwadraat van het toerental, dus het debiet daalt sneller dan het toerental. Ligt de vatdruk dicht bij wat de pomp op vol toerental maakt, dan kan een kleine toerentaldaling het debiet stilzetten. Daarom bespaart een regelaar minder dan de derdemachtswet doet vermoeden waar het statische aandeel groot is.'
     },
     {
       id: 'b15',
@@ -311,17 +335,17 @@ export default {
       level: 3,
       source: {
         lesson: 'eng.fluids.cavitation',
-        quote: 'Oplossingen: de tank hoger of de pomp lager, een wijdere en kortere zuigleiding, koelere vloeistof, een schoon filter, en nooit aan de zuigkant knijpen.'
+        quote: 'Boven het ontwerpdebiet draaien verhoogt NPSHr.'
       },
-      kind: 'order',
-      q: 'Een pomp zuigt water van 80 °C uit een open tank en cavitateert bij laag tankniveau. Vier maatregelen liggen op tafel. Zet ze op volgorde van hoeveel beschikbare NPSH ze toevoegen, van klein naar groot. Reken met 10 m water = 1 bar. De dampspanning van water is 0,20 bar absoluut bij 60 °C en 0,47 bar bij 80 °C.',
-      items: [
-        'De pomp 0,6 m lager plaatsen',
-        'De zuigzeef reinigen, zodat de wrijving in de zuigleiding daalt van 1,3 naar 0,4 m',
-        'Het tankniveau 1,5 m verhogen',
-        'Het water in de tank koelen van 80 naar 60 °C'
+      q: 'Een koelwaterpomp draait vandaag rustig, met een bescheiden NPSH-marge. De productie wil 30% meer debiet door dezelfde pomp en dezelfde zuigleiding. Wat vraag je de procesengineer als eerste?',
+      options: [
+        'Of de persleiding wijd genoeg is voor het nieuwe debiet, want cavitatie begint aan de perszijde van een pomp',
+        'Of de motor vermogen over heeft, want de grootte van de motor bepaalt of een pomp caviteert',
+        'Nog niets: een pomp die vandaag rustig loopt houdt zijn marge als het debiet omhoog gaat, dus er is niets te controleren',
+        'Wat NPSHa en NPSHr zijn bij het nieuwe debiet, want een hoger debiet verhoogt NPSHr en verlaagt NPSHa'
       ],
-      why: 'NPSHa = oppervlaktedruk als hoogte + vloeistofhoogte − wrijving in de zuigleiding − dampspanning als hoogte. De pomp lager plaatsen geeft 0,6 m. De schone zeef geeft 1,3 − 0,4 = 0,9 m. Het tankniveau geeft 1,5 m. Koelen verlaagt de dampspanning van 0,47 naar 0,20 bar, 0,27 bar = 2,7 m, de grootste hefboom hier. Daarom is hete vloeistof het klassieke cavitatieprobleem.'
+      answer: 'Wat NPSHa en NPSHr zijn bij het nieuwe debiet, want een hoger debiet verhoogt NPSHr en verlaagt NPSHa',
+      why: 'NPSHr stijgt met het debiet, en de zuigleiding geeft bij een hoger debiet meer wrijving, dus NPSHa daalt: de marge krimpt van twee kanten. Controleer beide bij het nieuwe debiet, bij het laagste tankniveau en op de heetste dag, voordat je akkoord gaat. Cavitatie begint bij de pompinlaat, niet aan de perszijde, en de grootte van de motor bepaalt het niet.'
     },
     {
       id: 'b18',
@@ -331,15 +355,15 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'NPSHa (available, beschikbaar) volgt uit de installatie: de druk op het vloeistofoppervlak als opvoerhoogte, plus de vloeistofhoogte boven de pompinlaat, min de wrijving in de zuigleiding (de leiding van tank naar pomp), min de dampspanning als opvoerhoogte.'
       },
-      q: 'Een overpompinstallatie zuigt water dat kookt in een vat onder vacuüm, dus de oppervlaktedruk is gelijk aan de dampspanning. Het vloeistofniveau staat 2,0 m boven de pompinlaat en de zuigleiding verliest 0,6 m. De pomp heeft bij zijn werkpunt een NPSH van 2,5 m nodig en de ontwerper wil een marge van minstens 1,3 keer dat. Welke maatregel werkt?',
+      q: 'Een transferpomp zuigt water aan dat kookt in een vat onder vacuüm, en caviteert. De druk op het vloeistofoppervlak is gelijk aan de dampspanning. De operators willen het met één wijziging verhelpen. Welke wijziging doet dat?',
       options: [
-        'Een grotere waaier plaatsen, omdat meer opvoerhoogte aan de perszijde meer beschikbare NPSH aan de zuigzijde geeft',
-        'Een dieper vacuüm op het vat trekken met 0,2 bar, zodat de vloeistof koeler kookt en de beschikbare NPSH ongeveer 2 m stijgt',
-        'De zuigafsluiter iets dichtdraaien, zodat de pomp bij lager debiet minder NPSH nodig heeft en rustiger loopt',
-        'De pomp 2 m lager plaatsen, zodat de beschikbare NPSH stijgt van 1,4 m naar 3,4 m, zo’n 1,4 keer wat de pomp nodig heeft'
+        'Een dieper vacuüm op het vat trekken, zodat de vloeistof bij een lagere temperatuur kookt',
+        'Een grotere waaier plaatsen, want meer opvoerhoogte aan de perszijde geeft meer beschikbare NPSH aan de zuigzijde',
+        'De zuigafsluiter iets dichtdraaien, zodat de pomp bij een lager debiet minder NPSH nodig heeft en rustiger loopt',
+        'De pomp lager plaatsen, zodat er een hogere vloeistofkolom boven de inlaat staat'
       ],
-      answer: 'De pomp 2 m lager plaatsen, zodat de beschikbare NPSH stijgt van 1,4 m naar 3,4 m, zo’n 1,4 keer wat de pomp nodig heeft',
-      why: 'Kokende vloeistof in een vat heeft een oppervlaktedruk gelijk aan de dampspanning, dus die twee heffen elkaar op: NPSHa = 2,0 − 0,6 = 1,4 m, onder de 2,5 m die de pomp nodig heeft. Een dieper vacuüm verlaagt alleen de kooktemperatuur; de vloeistof zit nog steeds op zijn dampspanning en er verandert niets. Een grotere waaier verhoogt de opvoerhoogte aan de perszijde, niet de zuigmarge, en een half dichte zuigafsluiter voegt wrijving toe en verlaagt NPSHa. Alleen extra hoogte helpt: 2 m lager geeft 3,4 m, zo’n 1,4 keer 2,5 m.'
+      answer: 'De pomp lager plaatsen, zodat er een hogere vloeistofkolom boven de inlaat staat',
+      why: 'Bij kokende vloeistof heffen de oppervlaktedruk en de dampspanning elkaar op, dus wat overblijft is de vloeistofhoogte boven de pompinlaat min de wrijving in de zuigleiding. Een dieper vacuüm laat de vloeistof alleen koeler koken; de twee drukken heffen elkaar nog steeds op. Een grotere waaier verhoogt de opvoerhoogte aan de perszijde, niet de marge bij de inlaat, en een half dichte zuigafsluiter voegt wrijving toe. Extra hoogte (de pomp lager of het vloeistofniveau hoger) of minder zuigwrijving helpt wel.'
     },
     {
       id: 'b19',
@@ -350,16 +374,16 @@ export default {
         quote: 'De waaier afdraaien (impeller trimming) volgt de affiniteitswetten voor de diameter: debiet met de diameter, opvoerhoogte met het kwadraat, vermogen ruwweg met de derde macht.'
       },
       kind: 'best',
-      q: 'Een koelwaterpomp in een circuit met alleen wrijving neemt 40 kW op en draait 25% boven het debiet dat de fabriek nodig heeft. De behoefte is gedurende de rest van de levensduur van de locatie constant 80% van het huidige debiet, zonder seizoensvariatie. De pomp draait 8.000 uur per jaar. Een frequentieregelaar kost €14.000; de waaier afdraaien tot zo’n 80% kost €1.200. Beide brengen het debiet op 80%: het vermogen daalt dan naar ongeveer 0,8³ × 40 = 20,5 kW, en de regelaar voegt 3% verlies toe. Wat is de beste keuze?',
+      q: 'Een koelpomp in een circuit met alleen wrijving draait zo’n kwart boven het debiet dat de fabriek nodig heeft. De behoefte is constant voor de rest van de levensduur van de site, zonder seizoensvariatie. Een frequentieregelaar kost ongeveer tien keer zoveel als het afdraaien van de waaier. Wat is de beste keuze?',
       options: [
-        'De persafsluiter dichtdraaien tot het debiet 80% is: het kost niets en het vermogen daalt evenredig met het debiet',
-        'Een frequentieregelaar op 80% toerental: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt latere veranderingen van de vraag gemakkelijk',
-        'De waaier afdraaien tot zo’n 80% van zijn diameter: ongeveer hetzelfde vermogen als met een regelaar, voor €1.200 in plaats van €14.000',
-        'De waaier afdraaien tot 50% van zijn diameter: het vermogen daalt dan met 87%, nu het debiet tot de helft zakt'
+        'De persafsluiter dichtknijpen tot het debiet klopt: dat kost niets en het vermogen daalt mee met het debiet',
+        'Een frequentieregelaar op het juiste toerental plaatsen: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt een latere vraagverandering',
+        'De waaier afdraaien op de behoefte: het vermogen daalt ongeveer evenveel als met een regelaar, voor een fractie van de kosten, en de vraag blijft gelijk',
+        'De waaier tot de helft van zijn diameter afdraaien, want een kleiner wiel bespaart meer vermogen'
       ],
-      answer: 'De waaier afdraaien tot zo’n 80% van zijn diameter: ongeveer hetzelfde vermogen als met een regelaar, voor €1.200 in plaats van €14.000',
-      close: 'Een frequentieregelaar op 80% toerental: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt latere veranderingen van de vraag gemakkelijk',
-      why: 'In een circuit met alleen wrijving vraagt 80% debiet om 80% toerental of zo’n 80% waaierdiameter; het vermogen daalt in beide gevallen naar ongeveer 0,8³ = 51%, van 40 naar zo’n 20,5 kW. De regelaar voegt 3% verlies toe en kost €14.000; afdraaien kost €1.200 en levert een punt of twee rendement in. De vraag staat vast, dus er is geen deellastflexibiliteit om voor te betalen; zou de vraag door het jaar variëren, dan won de regelaar. Smoren bespaart weinig, en afdraaien tot 50% geeft half debiet, onder de 70% waaronder waaiers zelden komen.'
+      answer: 'De waaier afdraaien op de behoefte: het vermogen daalt ongeveer evenveel als met een regelaar, voor een fractie van de kosten, en de vraag blijft gelijk',
+      close: 'Een frequentieregelaar op het juiste toerental plaatsen: hetzelfde debiet bij ongeveer hetzelfde vermogen, en hij volgt een latere vraagverandering',
+      why: 'In een circuit met alleen wrijving geeft het afdraaien van de waaier of het even ver terugtoeren van de pomp ongeveer hetzelfde vermogen. De regelaar voegt zo’n 3% verlies toe en kost ongeveer tien keer zoveel; omdat de vraag niet verandert, is er geen deellastvariatie om voor te betalen. Varieerde de vraag door het jaar, dan won de regelaar. Smoren verstookt het overschot in de klep, en ver onder zo’n 70% van de diameter afdraaien kost rendement en geeft ook het debiet niet.'
     },
     {
       id: 'b20',
@@ -367,15 +391,18 @@ export default {
       level: 4,
       source: {
         lesson: 'eng.fluids.pumpsystem',
-        quote: 'Een tweede identieke pomp bijzetten verdubbelt het debiet niet als het systeem veel wrijving heeft: de leidingkarakteristiek wordt steiler, dus de tweede pomp voegt veel minder toe.'
+        quote: 'De opties, ruwweg op volgorde: uitzetten wat niet nodig is (pompen voor niks, open bypassleidingen); systeemverliezen weghalen (kleppen open, filters schoon); goed dimensioneren (waaier afdraaien, kleinere pomp); toerenregeling; rendement herstellen door revisie.'
       },
-      kind: 'num',
-      q: 'Twee identieke pompen voeden parallel één verzamelleiding. In een systeem met alleen wrijving, H = 30 (Q / 100)², levert één pomp alleen 100 m³ per uur bij 30 m. De karakteristiek van elke pomp is H = 45 − 15 (q / 100)², met q het debiet door die pomp in m³ per uur. Als beide draaien, verdeelt het debiet zich gelijk. Welk totaal debiet leveren de twee pompen samen, in m³ per uur?',
-      number: 115.5,
-      tolerance: 1,
-      unit: 'm³/h',
-      why: 'Beide pompen werken bij dezelfde opvoerhoogte met elk de helft van het debiet: 45 − 15 (Q / 200)² = 30 (Q / 100)². Dat geeft 45 = 0,003375 Q², dus Q = 115 m³ per uur. De tweede pomp voegt 15% toe, geen 100%: wrijving groeit met het debiet in het kwadraat, dus het paar draait op zo’n 40 m opvoerhoogte in plaats van 30 m, en elke pomp levert maar 58 m³ per uur.',
-      hint: 'Vul q = Q / 2 in de pompkarakteristiek in en stel hem gelijk aan de leidingkarakteristiek.'
+      kind: 'order',
+      q: 'Een energieaudit van een koelwaterpompenhuis noemt vijf mogelijke maatregelen. Zet ze in de volgorde waarin ze normaal overwogen worden, van eerst naar laatst.',
+      items: [
+        'De bypassleiding sluiten die openstaat en water voor niks rondpompt',
+        'Het verstopte filter schoonmaken en de half dichte kleppen in het circuit openen',
+        'De waaiers afdraaien van de pompen die veel te groot zijn voor het werk',
+        'Een frequentieregelaar plaatsen op de pomp die een wisselende vraag volgt',
+        'De versleten slijtringen herstellen van de pomp die in bedrijf blijft'
+      ],
+      why: 'Ruwweg werk je van het goedkoopste en meest zekere naar het duurste: eerst uitzetten wat niet nodig is, zoals een bypass die water voor niks rondpompt; dan systeemverliezen weghalen, want een verstopt filter of een half dichte klep verstookt gratis energie; dan de te grote pompen goed dimensioneren; dan toerenregeling waar de vraag varieert; en als laatste het rendement herstellen van de pomp die in bedrijf blijft. Een regelaar op een pomp met een verstopt filter of een open bypass bespaart minder dan hij belooft.'
     },
     // ---- heat: Warmteoverdracht en warmtewisselaars ----
     {
@@ -384,15 +411,17 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.transfer',
-        quote: 'Engineers tellen de weerstanden op als schakels in een ketting: 1 / U = de som van alle laag- en wandweerstanden.'
+        quote: 'Isolatie werkt omdat ze stilstaande lucht vasthoudt in vezels of schuim.'
       },
-      kind: 'num',
-      q: 'De koelmantel van een reactor heeft drie weerstanden tegen warmte: een koelmiddelfilm van 3.000 W per m² per °C, een stalen wand van 6 mm (geleidingscoëfficiënt 50 W per m per °C) en een film aan de vloeistofzijde van 500 W per m² per °C. Een snellere roerder verhoogt de vloeistoffilm naar 800 W per m² per °C. Wat is U daarna, in W per m² per °C?',
-      number: 587,
-      tolerance: 6,
-      unit: 'W/m²·°C',
-      why: 'Weerstanden tellen op: 1 / U = 1 / 3.000 + 0,006 / 50 + 1 / 800 = 0,000333 + 0,00012 + 0,00125 = 0,001703, dus U ≈ 587. Eerst was het 1 / 0,002453 = 408. De betere roerder verhoogde U met 44%; de koelmiddelfilm verdubbelen had maar 7% opgeleverd. De zwakste film bepaalt U, dus verbeter eerst die kant.',
-      hint: 'Tel 1 / film op voor elke zijde en dikte / geleidingscoëfficiënt voor de wand, en keer de som om.'
+      q: 'Om ruimte te besparen rond een stoomleiding drukt een onderhoudsploeg de minerale wol plat onder een dunne mantel. Een paar weken later voelt de mantel veel heter dan eerst. Welke verklaring klopt?',
+      options: [
+        'Wol isoleert door stilstaande lucht vast te houden; plat gedrukt houdt ze weinig lucht vast, dus ze geleidt meer warmte',
+        'Door het indrukken zit er meer materiaal in de laag, dus ze zou beter moeten isoleren en de hetere mantel moet een andere oorzaak hebben',
+        'Een dunnere laag heeft een koeler oppervlak, dus de mantel is heter omdat de stoom heter moet zijn geworden',
+        'Minerale wol isoleert beter als ze vochtig is, dus door het droog te drukken werd het slechter'
+      ],
+      answer: 'Wol isoleert door stilstaande lucht vast te houden; plat gedrukt houdt ze weinig lucht vast, dus ze geleidt meer warmte',
+      why: 'Isolatie werkt omdat ze stilstaande lucht vasthoudt in de vezels. Plat drukken haalt het grootste deel van die lucht weg, dus de laag geleidt warmte veel beter, het oppervlak wordt heter en er gaat meer warmte verloren. Natte wol is slechter, niet beter. Isolatie moet haar dikte en haar droge, open structuur houden; is er te weinig ruimte, kies dan een dunner materiaal met een lagere warmtegeleiding in plaats van wol samen te persen.'
     },
     {
       id: 'b22',
@@ -418,15 +447,23 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.transfer',
-        quote: 'Voor wanden en leidingen combineren engineers ze: warmtestroom Q = U × A × ΔT.'
+        quote: 'Isolatie beschermt mensen ook tegen brandwonden.'
       },
-      kind: 'num',
-      q: 'Een ovenwand van 20 m² is bekleed met 100 mm minerale wol (warmtegeleidingscoëfficiënt 0,04 W per m per °C). De binnenkant van de wol is 200 °C, de hal is 20 °C. Neem als U-waarde alleen de wol (U = geleidingscoëfficiënt / dikte) en verwaarloos de luchtfilms en de stalen plaat. Hoeveel warmte verliest de wand, in kW?',
-      number: 1.44,
-      tolerance: 0.03,
-      unit: 'kW',
-      why: 'U = 0,04 / 0,1 = 0,4 W per m² per °C. Q = U × A × ΔT = 0,4 × 20 × (200 − 20) = 1.440 W = 1,44 kW. Verdubbelt de dikte naar 200 mm, dan halveert het verlies tot 0,72 kW: een dikkere laag is een grotere weerstand.',
-      hint: 'Bereken eerst U uit de dikte en de geleidingscoëfficiënt, en gebruik dan Q = U × A × ΔT.'
+      kind: 'all',
+      q: 'Een heetwaterleiding van 120 °C loopt op hoofdhoogte door een productiehal. Wat zijn echte voordelen van isoleren? Kies alle juiste.',
+      options: [
+        'Er gaat minder warmte verloren, dus er wordt minder brandstof verstookt om het water heet te houden',
+        'De buitenkant van de leiding blijft koel genoeg om mensen tegen brandwonden te beschermen',
+        'Het water komt bij de gebruikers dichter bij zijn ingestelde temperatuur aan',
+        'De isolatie maakt de buiswand sterker, zodat de leiding een hogere druk kan dragen',
+        'Corrosie onder de isolatie stopt, omdat de leiding bedekt is'
+      ],
+      answers: [
+        'Er gaat minder warmte verloren, dus er wordt minder brandstof verstookt om het water heet te houden',
+        'De buitenkant van de leiding blijft koel genoeg om mensen tegen brandwonden te beschermen',
+        'Het water komt bij de gebruikers dichter bij zijn ingestelde temperatuur aan'
+      ],
+      why: 'Isolatie houdt warmte tegen, dus er is minder brandstof nodig, het water komt heter bij de gebruikers aan en de buitenkant van de buis blijft op een veilige temperatuur; daarom hoort isolatie ook bij de veiligheid. Ze doet niets voor de sterkte van de buiswand en ze stopt corrosie niet: water dat onder de beplating blijft zitten veroorzaakt zelfs corrosie onder isolatie, dus de beplating moet dicht blijven.'
     },
     {
       id: 'b24',
@@ -436,13 +473,15 @@ export default {
         lesson: 'eng.fluids.heat',
         quote: 'Die volgt uit elk van beide stromen: Q = m × cp × ΔT (massadebiet × soortelijke warmte × temperatuurverschil).'
       },
-      kind: 'num',
-      q: 'Een stoomverwarmer verwarmt 8 m³ per uur thermische olie (dichtheid 850 kg/m³, soortelijke warmte 2,0 kJ per kg per °C) van 30 naar 90 °C. De stoom is verzadigd op 7 bar(g) en condenseert volledig, waarbij hij 2.050 kJ per kg afgeeft. Negeer verliezen. Hoeveel stoom gebruikt de verwarmer, in kg per uur?',
-      number: 398,
-      tolerance: 4,
-      unit: 'kg/h',
-      why: 'Massadebiet = 8 × 850 = 6.800 kg per uur. Warmtelast = 6.800 × 2,0 × 60 = 816.000 kJ per uur, zo’n 227 kW. Stoom = 816.000 / 2.050 = 398 kg per uur. Waterachtige vloeistoffen verbergen de dichtheidsstap, omdat 1 m³ ongeveer 1.000 kg is; bij olie geeft het volumedebiet een verkeerd antwoord als je die stap overslaat.',
-      hint: 'Reken eerst het volumedebiet om naar een massadebiet.'
+      q: 'Een utilitiesengineer controleert het stoomverbruik van een verwarmer die thermische olie opwarmt. Het energierapport rekent het oliedebiet in m³ per uur om naar kilo’s alsof het water was (1 m³ is 1.000 kg), en vermenigvuldigt dat met de soortelijke warmte van de olie en de temperatuurstijging. De verwarmer lijkt minder stoom te gebruiken dan het rapport zegt. Wat is de waarschijnlijke oorzaak?',
+      options: [
+        'De stoom geeft meer warmte af dan het rapport aanneemt, want condenserende stoom geeft extra warmte vrij zodra de olie heet is',
+        'De verwarmer is te groot, dus een deel van de stoom verlaat via de condensaatleiding zonder warmte af te geven',
+        'De olie is lichter dan water, dus het echte massadebiet en de echte warmtelast zijn lager dan het rapport aanneemt',
+        'De temperatuurstijging van de olie doet er niet toe, want de warmtelast hangt af van de ingangstemperatuur van de olie'
+      ],
+      answer: 'De olie is lichter dan water, dus het echte massadebiet en de echte warmtelast zijn lager dan het rapport aanneemt',
+      why: 'De warmtelast Q = m × cp × ΔT heeft het massadebiet nodig. Thermische olie van zo’n 850 kg per m³ bevat ruwweg een zesde minder massa dan dezelfde hoeveelheid water, dus als water behandelen overschat de warmtelast met zoveel. Waterachtige vloeistoffen verbergen deze stap omdat 1 m³ ongeveer 1.000 kg is; bij olie heeft het volumedebiet zijn eigen dichtheid nodig. De andere opties veranderen de balans niet: de stoom geeft zijn latente warmte af en de temperatuurstijging zit in de formule.'
     },
     {
       id: 'b25',
@@ -468,16 +507,17 @@ export default {
       level: 2,
       source: {
         lesson: 'eng.fluids.heat',
-        quote: 'In stationaire toestand geeft de warme kant af wat de koude kant opneemt, min kleine verliezen.'
+        quote: 'Een platenwarmtewisselaar is een pakket dunne, geprofileerde platen met rubberen pakkingen: compact, efficiënt, makkelijk open te maken en te reinigen; veel in voeding en installatietechniek, maar beperkt in druk en gevoelig voor deeltjes.'
       },
       kind: 'gap',
-      q: 'Vul het ontbrekende getal in.',
-      text: 'Warm water komt met 3 kg per seconde bij 90 °C een warmtewisselaar binnen. Het verwarmt hetzelfde soort water van 20 naar 60 °C bij 1,5 kg per seconde. Negeer verliezen. Het warme water verlaat de wisselaar op ___ °C.',
+      q: 'Vul het ontbrekende woord in.',
+      text: 'Een zuivelfabriek heeft een warmtewisselaar nodig voor een schoon product bij lage druk, die snel open kan voor reiniging en inspectie. De gebruikelijke keuze is dan een ___wisselaar.',
       accept: [
-        '70'
+        'platen',
+        'plaat'
       ],
-      why: 'De koude stroom neemt 1,5 × 4,2 × 40 = 252 kW op. De warme stroom heeft twee keer het debiet, dus koelt maar half zoveel af: 40 / 2 = 20 °C, van 90 naar 70 °C. Bij gelijke debieten was het warme water 40 °C afgekoeld en op 50 °C vertrokken.',
-      hint: 'De warmte die de koude stroom opneemt is gelijk aan wat de warme stroom afgeeft; vergelijk de twee debieten.'
+      why: 'Een platenwisselaar is een pakket dunne platen met pakkingen: compact, efficiënt en makkelijk open te maken en te reinigen, wat past bij voeding. Hij is beperkt in druk en gevoelig voor deeltjes; bij hoge druk, hoge temperatuur of een vuile stroom is een pijpenbundelwisselaar de gebruikelijke keuze.',
+      hint: 'Het type dat uit een stapel dunne, geribbelde vellen met pakkingen bestaat.'
     },
     {
       id: 'b27',
@@ -487,13 +527,15 @@ export default {
         lesson: 'eng.fluids.lmtd',
         quote: 'Vervuiling (fouling) voegt een weerstand toe, de vervuilingsweerstand (fouling resistance): 1 / U vuil = 1 / U schoon + vervuilingsweerstand, in m² °C per W.'
       },
-      kind: 'num',
-      q: 'Een platenwisselaar is ontworpen met een schone U van 3.000 W per m² per °C. Ervaring zegt dat de aanslag tegen het reinigingsmoment een vervuilingsweerstand van 0,0001 m² °C per W toevoegt. Warmtelast en LMTD blijven gelijk. Met hoeveel procent moet het oppervlak groter zijn dan in het schone geval, zodat de wisselaar aan het eind van de run zijn warmtelast nog haalt?',
-      number: 30,
-      tolerance: 1,
-      unit: '%',
-      why: '1 / U vuil = 1 / 3.000 + 0,0001 = 0,000433, dus U vuil = 2.308. Bij gelijke warmtelast en LMTD is het oppervlak omgekeerd evenredig met U: 3.000 / 2.308 = 1,30, dus 30% extra oppervlak. De gebruikelijke marge is 10 tot 25%; 30% is hoog omdat de schone U hoog is: dezelfde aanslag kost meer waar U groot is.',
-      hint: 'Zoek eerst de vuile U en vergelijk dan de benodigde oppervlakken bij gelijke warmtelast en LMTD.'
+      q: 'Een leverancier biedt een compacte platenwisselaar aan voor een melkkoeler en heeft hem zonder vervuilingsmarge gedimensioneerd: “de schone U is zo hoog dat een dun laagje aanslag niet uitmaakt.” Wat antwoord je?',
+      options: [
+        'Ga akkoord: een hoge schone U betekent dat er geen aanslag op de platen kan ontstaan, dus een vervuilingsmarge is niet nodig',
+        'Vraag om een vervuilingsweerstand en extra oppervlak: bij een hoge U kost dezelfde aanslag een groter deel van U',
+        'Ga akkoord: dezelfde aanslag kost in een willekeurige wisselaar hetzelfde deel van U, dus een hoge U is een veilig vertrekpunt',
+        'Vraag in plaats daarvan om een grotere debietmarge, want vervuiling verlaagt het debiet door de platen en verandert U niet'
+      ],
+      answer: 'Vraag om een vervuilingsweerstand en extra oppervlak: bij een hoge U kost dezelfde aanslag een groter deel van U',
+      why: 'Vervuiling voegt een vaste weerstand toe: 1 / U vuil = 1 / U schoon + vervuilingsweerstand. Is de schone U erg hoog, dan is 1 / U schoon klein, dus dezelfde aanslag weegt veel zwaarder: de vuile U kan een kwart of meer zakken. Ontwerpers geven daarom een vervuilingsmarge, vaak 10 tot 25% extra oppervlak, en vragen welke vervuilingsweerstand is gebruikt. Aanslag ontstaat wel, zeker op hete platen bij melk, en hij verlaagt U, niet het debiet.'
     },
     {
       id: 'b28',
@@ -504,16 +546,16 @@ export default {
         quote: 'Een krappe naderingstemperatuur verkleint de LMTD, dus het oppervlak moet groeien.'
       },
       kind: 'best',
-      q: 'Een warmteterugwinwisselaar koppelt twee stromen die allebei 20 kW per °C voeren. Bij een naderingstemperatuur van 10 °C is 40 m² plaatoppervlak nodig. Neem aan dat het oppervlak omgekeerd evenredig is met de naderingstemperatuur: 5 °C vraagt 80 m² en 2 °C vraagt 200 m². Platen kosten €1.500 per m² geïnstalleerd. Teruggewonnen warmte is €0,05 per kWh waard en de fabriek draait 6.000 uur per jaar. Negeer pompkosten. Wat is de beste keuze?',
+      q: 'Een warmteterugwinwisselaar is te koop met drie plaatpakketten. Een krappe nadering wint meer warmte terug maar vraagt veel meer plaatoppervlak. De leverancier geeft de eenvoudige terugverdientijd van elke stap: van de ruimste naar de middelste nadering 2 jaar, van de middelste naar de krapste nadering 10 jaar. De fabriek accepteert stappen die zichzelf binnen 5 jaar terugbetalen, zoals de Nederlandse energiebesparingsplicht vraagt, en de wisselaar gaat minstens 15 jaar mee. Wat is de beste keuze?',
       options: [
-        'Kies 10 °C nadering: het kleinste oppervlak, en de extra platen kosten meer dan de warmte die ze terugwinnen',
-        'Kies 2 °C nadering: het wint de meeste warmte terug, 160 kW meer dan bij 10 °C nadering, en dat is het oppervlak waard',
-        'Kies 5 °C nadering: de stap van 10 naar 5 °C verdient zich in 2 jaar terug, de stap van 5 naar 2 °C in zo’n 10 jaar',
-        'Kies 5 °C nadering, want een halvering van de nadering halveert het energieverlies en het plaatoppervlak blijft gelijk'
+        'Het ruimste pakket: het heeft het kleinste oppervlak, en extra platen zijn hun prijs niet waard, ook niet de eerste',
+        'Het krapste pakket: het wint de meeste warmte terug en de wisselaar gaat minstens 15 jaar mee',
+        'Het middelste pakket: de extra platen verdienen zich binnen de grens terug, de laatste stap niet',
+        'Een willekeurig pakket, want de teruggewonnen warmte is gelijk, welke nadering je ook kiest'
       ],
-      answer: 'Kies 5 °C nadering: de stap van 10 naar 5 °C verdient zich in 2 jaar terug, de stap van 5 naar 2 °C in zo’n 10 jaar',
-      close: 'Kies 10 °C nadering: het kleinste oppervlak, en de extra platen kosten meer dan de warmte die ze terugwinnen',
-      why: 'Van 10 naar 5 °C: 40 m² extra à €1.500 is €60.000, en de wisselaar wint 5 × 20 = 100 kW meer terug, dat is 600.000 kWh × €0,05 = €30.000 per jaar: terugverdientijd 2 jaar. Van 5 naar 2 °C: 120 m² extra is €180.000, voor 3 × 20 = 60 kW meer, 360.000 kWh of €18.000 per jaar: terugverdientijd 10 jaar. Een krappe nadering wint veel warmte terug, maar elke stap kost meer oppervlak voor minder winst. Het oppervlak blijft niet gelijk: halvering van de nadering verdubbelt het.'
+      answer: 'Het middelste pakket: de extra platen verdienen zich binnen de grens terug, de laatste stap niet',
+      close: 'Het krapste pakket: het wint de meeste warmte terug en de wisselaar gaat minstens 15 jaar mee',
+      why: 'De middelste stap verdient zich in 2 jaar terug, binnen de grens van 5; de laatste stap in 10 jaar, erbuiten, ook al gaat de wisselaar 15 jaar mee. Een krappe nadering wint veel warmte terug, maar elke stap kost meer oppervlak voor minder extra warmte. Het ruimste pakket laat een stap met 2 jaar terugverdientijd liggen, en de drie pakketten winnen niet dezelfde warmte terug.'
     },
     {
       id: 'b29',
@@ -524,14 +566,14 @@ export default {
         quote: 'Het reinigingsinterval dat het minst kost, ligt waar de gemiddelde kosten per productie-uur, energieverlies plus reinigen, het laagst zijn.'
       },
       kind: 'order',
-      q: 'Een platenverwarmer wordt gereinigd tegen €1.800 per reiniging (stilstand, chemicaliën en water). Na een reiniging kost vervuiling extra energie: €1 per uur voor elk uur sinds de reiniging, dus na 10 uur verliest de fabriek €10 per uur. Zet de reinigingsintervallen op volgorde van de gemiddelde kosten per productieuur (reinigen plus extra energie), van laag naar hoog.',
+      q: 'Een zuivelfabriek wil het reinigingsinterval van zijn plaatverwarmer bepalen op kosten in plaats van op gewoonte. Zet de stappen in de volgorde waarin ze worden genomen.',
       items: [
-        'Elke 60 uur reinigen',
-        'Elke 45 uur reinigen',
-        'Elke 90 uur reinigen',
-        'Elke 30 uur reinigen'
+        'U in een trend zetten uit de eigen temperaturen en debieten van de fabriek na elke reiniging',
+        'De daling van U omrekenen naar extra energiekosten per uur sinds de reiniging',
+        'De kosten van één reiniging bij dat verlies optellen, voor elk interval dat wordt overwogen',
+        'Het interval kiezen waarbij de gemiddelde kosten per productie-uur het laagst zijn'
       ],
-      why: 'Per uur: reinigingskosten 1.800 / T plus het gemiddelde vervuilingsverlies T / 2. Bij 60 uur: 30 + 30 = €60. Bij 45 uur: 40 + 22,5 = €62,5. Bij 90 uur: 20 + 45 = €65. Bij 30 uur: 60 + 15 = €75. Het minimum ligt waar beide termen gelijk zijn, bij 60 uur. 50% te laat reinigen (90 uur) kost minder dan 50% te vroeg (30 uur): de kromme is aan de late kant vlakker.'
+      why: 'Eerst heb je de vervuilingscurve nodig: U gemeten na elke reiniging. Dan kun je de energie waarderen die de vervuiling per uur verspilt, de kosten van een reiniging erbij tellen voor elk interval dat je overweegt, en het interval kiezen waar het totaal per productie-uur het laagst is. Fabrieken die “elke vrijdag” reinigen, weten zelden waar dat punt ligt. Controleer de trend na een paar reinigingen opnieuw, want de echte aangroei verschilt per product en seizoen.'
     },
     {
       id: 'b30',
@@ -558,15 +600,25 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.steam',
-        quote: 'Zakt heet condensaat naar een lagere druk, dan kookt een deel ervan op als flashstoom (ook wel nastoom genoemd): van 7 bar(g) naar de buitenlucht zo’n 13% van het condensaat.'
+        quote: 'Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat.'
       },
-      kind: 'num',
-      q: 'Een stoomverwarmer op 3 bar(g) voert 2.000 kg per uur condensaat af naar een open tank op atmosferische druk. Neem de warmte-inhoud van het condensaat als 605 kJ per kg bij 3 bar(g) en 419 kJ per kg bij atmosferische druk; de verdampingswarmte bij atmosferische druk is 2.257 kJ per kg. Hoeveel flashstoom komt uit de ontluchting van de tank, in kg per uur?',
-      number: 165,
-      tolerance: 3,
-      unit: 'kg/h',
-      why: 'Het condensaat geeft 605 − 419 = 186 kJ per kg af bij de daling naar atmosferische druk, en die warmte laat 186 / 2.257 = 8,2% koken. Van 2.000 kg per uur wordt zo’n 165 kg per uur flashstoom: de witte, loom opstijgende pluim bij de ontluchting. Het is geen lek, maar wel verloren warmte: een flashvat of een verwarmer op lagere druk kan hem gebruiken.',
-      hint: 'De warmte die het condensaat afgeeft bij de drukdaling laat een deel koken.'
+      kind: 'match',
+      q: 'Tijdens een rondgang noteert een energiecoach drie dingen aan het stoomsysteem. Koppel elke waarneming aan wat het waarschijnlijk is.',
+      pairs: [
+        [
+          'Een witte, lome pluim uit de ontluchting van de condensaattank zodra de verwarmer draait',
+          'Flashstoom: heet condensaat kookt een beetje op als de druk daalt'
+        ],
+        [
+          'Een heldere, snelle straal vlak bij de uitlaat van een condenspot, die een paar centimeter verder wit wordt',
+          'Verse stoom die langs een condenspot loopt die open is blijven staan'
+        ],
+        [
+          'Een verwarmer die slecht verwarmt, met klappen in de leiding en een koude condenspot',
+          'Een condenspot die dicht zit: de verwarmer loopt vol en proppen water geven waterslag'
+        ]
+      ],
+      why: 'Niet elke pluim is een lek. Heet condensaat dat naar een lagere druk zakt kookt een beetje op als flashstoom: wit vanaf het begin, lui en nat, en altijd aanwezig bij een ontluchting. Verse stoom uit een pot die open staat is een paar centimeter vanaf de uitlaat helder, omdat stoom onzichtbaar is tot hij afkoelt. Een pot die dicht zit doet het tegenovergestelde: condensaat blijft in de verwarmer, de verwarming zakt en proppen water geven klappen, met een koude pot.'
     },
     {
       id: 'b32',
@@ -574,15 +626,17 @@ export default {
       level: 1,
       source: {
         lesson: 'eng.fluids.steam',
-        quote: 'Die draagt zijn warmte vooral als latente warmte (latent heat), de warmte die vrijkomt als hij weer water wordt.'
+        quote: 'Condenseert 1 kg van ongeveer 7 bar(g), dan komt er zo’n 2.050 kJ vrij, bij een vaste temperatuur van ongeveer 170 °C.'
       },
-      kind: 'num',
-      q: 'Een verwarmer moet 600 kW leveren. Optie A gebruikt condenserende stoom van 3 bar(g), die 2.134 kJ per kg afgeeft. Optie B gebruikt heet water dat op 90 °C binnenkomt en op 75 °C vertrekt (soortelijke warmte 4,19 kJ per kg per °C). Hoeveel keer meer massadebiet heet water dan stoom heeft de verwarmer nodig?',
-      number: 34,
-      tolerance: 0.7,
-      unit: 'keer',
-      why: 'Stoom: 600 / 2.134 = 0,28 kg per seconde. Heet water: 600 / (4,19 × 15) = 9,55 kg per seconde. De verhouding is 34. Condenserende stoom pakt zijn warmte in latente warmte bij een vaste temperatuur, dus een kilogram doet het werk van zo’n 34 kilogram heet water dat 15 °C afkoelt.',
-      hint: 'Reken uit hoeveel kg per seconde elke warmtedrager voor 600 kW nodig heeft en deel dan.'
+      q: 'Een voedingsmiddelenfabriek verwarmt een product tot 95 °C met stoom van 3 bar(g), die condenseert bij zo’n 143 °C. Een project stelt voor in plaats daarvan water van 90 °C uit een warmteterugwinlus te gebruiken, omdat die warmte gratis is. Wat is het probleem?',
+      options: [
+        'Heet water draagt per kilogram meer warmte dan condenserende stoom, dus de verwarmer moet kleiner worden gemaakt',
+        'Heetwaterlussen hebben bij de verwarmer een condenspot nodig, dus het project bespaart geen apparatuur en ook geen onderhoud',
+        'Waterlussen zijn moeilijker te regelen dan stoom, dus het product wordt ongelijk verwarmd en de partij raakt bedorven',
+        'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren'
+      ],
+      answer: 'Het water is kouder dan het doel, dus het haalt geen 95 °C; het kan voorverwarmen, en stoom moet de laatste graden leveren',
+      why: 'Warmte stroomt alleen van warm naar koud, dus een product kan niet tot de temperatuur van het medium of erboven worden verwarmd, en in de praktijk heeft het een marge eronder nodig. Water van 90 °C kan het product voorverwarmen, een goed gebruik van teruggewonnen warmte, maar de laatste graden vragen een heetere bron zoals stoom. Stoom draagt bovendien veel meer warmte per kilogram, omdat het grootste deel latente warmte is die bij een vaste temperatuur vrijkomt, terwijl water alleen afgeeft wat het afkoelt.'
     },
     {
       id: 'b33',
@@ -611,19 +665,19 @@ export default {
         quote: 'Een toren kan alleen koelen richting de natteboltemperatuur: de laagste temperatuur die verdamping in de buitenlucht kan halen.'
       },
       kind: 'all',
-      q: 'Op de heetste ontwerpdag is de lucht 35 °C (droge bol) en 22 °C (natte bol). Een proces heeft koelwater van 28 °C nodig. Welke opties kunnen dat op die dag leveren? Kies alle juiste.',
+      q: 'Op de heetste ontwerpdag is de lucht 35 °C (drogebol) en 22 °C (natteboltemperatuur). Een proces heeft koelwater van 28 °C nodig. Welke opties kunnen dat op die dag leveren? Kies alle juiste.',
       options: [
-        'Een open koeltoren met een nadering van 5 °C tot de natte bol',
-        'Een droge koeler met lamellenbatterij en een nadering van 8 °C tot de lucht',
-        'Een watergekoelde koelmachine, ingesteld op 28 °C',
-        'Een droge koeler met lamellenbatterij en een zeer groot oppervlak',
-        'Een open koeltoren met een nadering van 8 °C tot de natte bol'
+        'Een open koeltoren die tot een paar graden boven de natte bol koelt',
+        'Een droge koeler met vinnenbuizen en een heel groot oppervlak',
+        'Een watergekoelde koelmachine ingesteld op 28 °C',
+        'Een droge koeler met vinnenbuizen en een grotere ventilator',
+        'Een droge koeler in serie met een platenwisselaar'
       ],
       answers: [
-        'Een open koeltoren met een nadering van 5 °C tot de natte bol',
-        'Een watergekoelde koelmachine, ingesteld op 28 °C'
+        'Een open koeltoren die tot een paar graden boven de natte bol koelt',
+        'Een watergekoelde koelmachine ingesteld op 28 °C'
       ],
-      why: 'Een droge koeler komt nooit onder de luchttemperatuur van 35 °C, hoe groot hij ook is. Een open toren koelt richting de natte bol: 22 + 5 = 27 °C lukt, 22 + 8 = 30 °C niet. Een koelmachine kan elke temperatuur maken ten koste van elektriciteit, dus die levert ook 28 °C, maar waar een toren 28 °C haalt, is de koelmachine de verspillende keuze.'
+      why: 'Een droge koeler komt niet onder de luchttemperatuur van 35 °C, hoe groot hij ook is, met welke ventilator of wisselaar dan ook. Een open toren koelt richting de natte bol van 22 °C, een paar graden erboven, dus 28 °C is haalbaar. Een koelmachine kan elke temperatuur maken ten koste van elektriciteit, dus die levert ook 28 °C, maar waar een toren de temperatuur haalt, is de koelmachine de verspillende keuze.'
     },
     {
       id: 'b35',
@@ -633,13 +687,15 @@ export default {
         lesson: 'eng.fluids.cooling',
         quote: 'De COP (coefficient of performance) van een koelmachine is de geleverde koude per eenheid elektriciteit, vaak zo’n 3 tot 6 voor watergekoelde machines.'
       },
-      kind: 'num',
-      q: 'Een watergekoelde koelmachine levert 800 kW koude met een COP van 4,0. Al zijn warmte, de koude plus de gebruikte elektriciteit, verlaat de installatie via een open koeltoren. Neem 2.400 kJ om 1 kg water te verdampen en neem aan dat alle warmte door verdamping vertrekt. Hoeveel water verdampt er in de toren, in m³ per uur?',
-      number: 1.5,
-      tolerance: 0.05,
-      unit: 'm³/h',
-      why: 'COP 4,0 betekent 800 / 4,0 = 200 kW elektriciteit. De toren voert de koude plus de elektriciteit af: 800 + 200 = 1.000 kW. Verdamping = 1.000 kJ per seconde / 2.400 kJ per kg = 0,417 kg per seconde = 1.500 kg per uur = 1,5 m³ per uur. Een toren dimensioneren op de 800 kW koude geeft 1,2 m³ per uur en laat de toren 20% tekortkomen.',
-      hint: 'Haal de elektriciteit eerst uit de COP; de toren moet koude en elektriciteit samen afvoeren.'
+      q: 'Een nieuwe watergekoelde koelmachine levert de koude die het proces nodig heeft. De koeltoren is gedimensioneerd op evenveel kilowatt als de koudebelasting, en op de eerste hete zomerdagen houdt de toren de koelwatertemperatuur niet vast. Welke verklaring klopt?',
+      options: [
+        'De toren moet de koude plus de elektriciteit afvoeren die de koelmachine gebruikte en die als warmte eindigt, dus hij was te klein',
+        'De toren moet de elektriciteit van de koelmachine afvoeren, want de koude gaat naar het proces, dus hij is op het verkeerde getal gedimensioneerd',
+        'Een hoge COP betekent dat de koelmachine zelf geen warmte toevoegt, dus een toren op de koudebelasting had genoeg moeten zijn',
+        'Torens verliezen capaciteit als het proces op gekoeld water draait, omdat de natte bol stijgt met de belasting van de koelmachine'
+      ],
+      answer: 'De toren moet de koude plus de elektriciteit afvoeren die de koelmachine gebruikte en die als warmte eindigt, dus hij was te klein',
+      why: 'Een koelmachine brengt de procesenergie naar zijn condensor en telt het werk van zijn compressor erbij op: af te voeren warmte = koude + elektriciteit. Bij een COP van 4 is dat een kwart meer dan de koudebelasting. Een toren op alleen de koude is dus te klein, en de eerste hete dagen laten dat zien. Dimensioneer de toren op de af te voeren warmte bij de ontwerpnatte bol. Een hoge COP verlaagt de elektriciteit, maar brengt hem niet naar nul.'
     },
     {
       id: 'b36',
@@ -649,13 +705,15 @@ export default {
         lesson: 'eng.fluids.cooling',
         quote: 'Een droge koeler (dry cooler) blaast lucht over vinnenbuizen en komt nooit onder de luchttemperatuur.'
       },
-      kind: 'num',
-      q: 'Een proceskoelbelasting van 300 kW wordt het hele jaar gemaakt door een koelmachine met een COP van 4,0. Een droge koeler met platenwisselaar zou de hele belasting kunnen dragen als de buitenlucht 4 °C of kouder is (zijn nadering tot de lucht is 4 °C, dus hij levert dan water van 8 °C), met 12 kW voor ventilatoren en pompen. Neem aan dat de lucht 1.800 uur per jaar op of onder 4 °C is, en dat elektriciteit €0,14 per kWh kost. Hoeveel kan de fabriek per jaar besparen, in euro?',
-      number: 15900,
-      tolerance: 250,
-      unit: '€',
-      why: 'In de koude uren neemt de koelmachine 300 / 4,0 = 75 kW elektriciteit op; de droge koeler neemt 12 kW, dus 63 kW minder. Over 1.800 uur is dat 113.400 kWh, en bij €0,14 zo’n €15.900 per jaar. Een droge koeler komt nooit onder de luchttemperatuur, dus hij helpt alleen in de koude uren; in de zomer moet de koelmachine (of een toren) het overnemen.',
-      hint: 'In die uren vervangt het vermogen van ventilatoren en pompen de elektriciteit van de koelmachine.'
+      q: 'Een proces heeft het hele jaar gekoeld water van 8 °C nodig, gemaakt door een koelmachine. Een leverancier stelt een droge koeler met een platenwisselaar voor als gratis koeling in de winter. Wat vraag je de utilitiesengineer als eerste?',
+      options: [
+        'Hoeveel uur per jaar de buitenlucht een paar graden kouder is dan 8 °C, want dan kan de droge koeler de belasting dragen',
+        'Wat de natteboltemperatuur in de winter is, want een droge koeler koelt richting de natte bol van de lucht',
+        'Hoe groot de droge koeler is, want een groot genoeg oppervlak laat hem onder de luchttemperatuur koelen',
+        'Of de koelmachine weg kan, want gratis koeling dekt de belasting ook in de zomer, wanneer de buitenlucht op zijn warmst is'
+      ],
+      answer: 'Hoeveel uur per jaar de buitenlucht een paar graden kouder is dan 8 °C, want dan kan de droge koeler de belasting dragen',
+      why: 'Een droge koeler komt nooit onder de luchttemperatuur, dus hij kan de koelmachine alleen vervangen als de lucht kouder is dan het water dat het proces nodig heeft, met een paar graden voor de nadering. Voor water van 8 °C is dat een bescheiden deel van het Nederlandse jaar; de koelmachine neemt de rest over. De besparing volgt uit die uren en de elektriciteit van de koelmachine die je daarin uitspaart. De natte bol hoort bij een toren, en geen enkel oppervlak maakt een droge koeler kouder dan de lucht.'
     },
     {
       id: 'b37',
@@ -663,15 +721,19 @@ export default {
       level: 3,
       source: {
         lesson: 'eng.fluids.steamloss',
-        quote: 'Wat een ton stoom kost, volgt uit drie getallen: de warmte in de stoom min de warmte die al in het voedingswater zit, het ketelrendement en de brandstofprijs.'
+        quote: 'Nederlandse fabrieken wegen nu ook e-boilers en warmtepompen af tegen gas; de gas- en stroomprijs beslissen.'
       },
-      kind: 'num',
-      q: 'Een stoomketel draait op 88% op aardgas van €0,40 per m³ (31,65 MJ per m³). Een elektrische ketel haalt 99%. Bij welke elektriciteitsprijs, in euro per kWh, kost een ton stoom met beide hetzelfde? Reken met 1 kWh = 3,6 MJ en negeer netkosten en belastingen.',
-      number: 0.051,
-      tolerance: 0.002,
-      unit: '€/kWh',
-      why: 'Per MJ in de stoom kost gas 0,40 / 31,65 / 0,88 = €0,01436; elektriciteit kost p / 3,6 / 0,99 = p / 3,564. Ze zijn gelijk bij p = €0,051 per kWh. Bij €0,12 per kWh maakt een e-boiler stoom zo’n 2,3 keer zo duur als gas. De overstap loont alleen als de stroomprijs daalt, als gas- en CO₂-kosten stijgen, of als de ketel draait in uren met goedkoop overschotstroom.',
-      hint: 'Vergelijk de kosten per MJ warmte die in de stoom terechtkomt.'
+      kind: 'best',
+      q: 'Een leverancier stelt een elektrische ketel voor ter vervanging van een gasgestookte stoomketel: “99% rendement tegen 88%, dus hij moet goedkoper zijn.” Wat is het beste antwoord?',
+      options: [
+        'Wijs hem af: elektriciteit kan de temperatuur die nodig is om stoom te maken in een ketel niet halen',
+        'Vergelijk de kosten per eenheid warmte in de stoom: elektriciteit kost per eenheid energie meestal meer dan gas',
+        'Het rendement beslist: een ketel die 1% verspilt maakt goedkopere stoom dan een die 12% verspilt, wat de energieprijs ook is',
+        'Ga akkoord als de e-boiler langer meegaat, want gas en elektriciteit kosten ongeveer hetzelfde per kWh energie'
+      ],
+      answer: 'Vergelijk de kosten per eenheid warmte in de stoom: elektriciteit kost per eenheid energie meestal meer dan gas',
+      close: 'Het rendement beslist: een ketel die 1% verspilt maakt goedkopere stoom dan een die 12% verspilt, wat de energieprijs ook is',
+      why: 'De kosten per MJ in de stoom zijn de prijs per MJ van de energie gedeeld door het rendement. Een beter rendement van 99% tegen 88% is zo’n 12% waard, veel minder dan het gebruikelijke prijsverschil tussen elektriciteit en gas per eenheid energie. De e-boiler loont als stroom goedkoop is, bijvoorbeeld in overschoturen, of als gas en CO₂ duurder worden; netkosten en belastingen tellen ook mee. In Nederland beslissen de gas- en stroomprijs. Elektrische ketels kunnen wel stoom maken, dus dat bezwaar vervalt.'
     },
     {
       id: 'b38',
@@ -681,15 +743,15 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'Een ketel die bij lage last aan en uit pendelt, verspilt ook: bij elke herstart spoelt koude lucht de hete vuurhaard door, en de mantelverliezen blijven bij elke last gelijk.'
       },
-      q: 'In de zomer heeft een fabriek 6 ton stoom per uur nodig uit twee ketels van elk 10 ton per uur. Bij 60% belasting zet een ketel 88% van zijn brandstofenergie om in stoom; bij 30% belasting maar 80%, omdat mantelverliezen en spoelen relatief zwaarder wegen. Welke werkwijze verbruikt minder brandstof, en hoeveel?',
+      q: 'In de zomer heeft een fabriek maar een klein deel van de capaciteit van zijn twee gelijke stoomketels nodig. De operators draaien liever beide op lage last, “zodat geen van beide zwaar werkt”. Een manager vraagt of dat een goede gewoonte is. Wat is het juiste oordeel?',
       options: [
-        'Twee ketels op 30% belasting: de belasting wordt gedeeld en beide werken minder hard, dus het brandstofverbruik daalt zo’n 10%',
-        'Beide werkwijzen verbruiken ongeveer evenveel brandstof, want er wordt evenveel stoom gemaakt en de brandstof volgt de stoom',
-        'Eén ketel op 60%: die verbruikt zo’n 25% minder brandstof, omdat maar één mantel warmte aan het ketelhuis verliest',
-        'Eén ketel op 60%: die verbruikt zo’n 9% minder brandstof dan twee op 30%, want 1 / 0,88 is minder dan 1 / 0,80'
+        'Ja: een ketel slijt minder bij lage last, en het brandstofverbruik volgt de geproduceerde stoom, dus het verbruik is hoe dan ook hetzelfde',
+        'Ja: een ketel is het zuinigst op zijn laagste last, dus twee op lage last verstoken minder dan één',
+        'Dat hangt af van de grootte van de ketels, want het rendement van een ketel verandert niet met de last',
+        'Nee voor het brandstofverbruik: mantelverliezen en spoelingen wegen zwaarder bij lage last, dus één ketel op hogere last verstookt minder'
       ],
-      answer: 'Eén ketel op 60%: die verbruikt zo’n 9% minder brandstof dan twee op 30%, want 1 / 0,88 is minder dan 1 / 0,80',
-      why: 'Brandstof per ton stoom is evenredig met 1 / rendement: 1 / 0,88 = 1,136 tegen 1 / 0,80 = 1,25. Eén ketel op 60% heeft 1,136 / 1,25 = 91% nodig, dus zo’n 9% minder brandstof dan twee op 30%. Lage belasting verspilt brandstof: mantelverliezen blijven gelijk bij elke belasting en elke herstart spoelt de hete ketel met koude lucht. De belasting over twee ketels delen voelt eerlijk maar halveert de belasting van elk.'
+      answer: 'Nee voor het brandstofverbruik: mantelverliezen en spoelingen wegen zwaarder bij lage last, dus één ketel op hogere last verstookt minder',
+      why: 'Een ketel is het minst zuinig bij lage last: de mantelverliezen blijven bij elke last gelijk, en een ketel die aan en uit pendelt spoelt bij elke herstart de hete vuurhaard door met koude lucht. Twee ketels op lage last verstoken dus meer brandstof per ton stoom dan één op hogere last. Houd de tweede ketel als reserve (uit als de opstarttijd het toelaat), en wissel de taak door het jaar heen af zodat beide in gebruik blijven.'
     },
     {
       id: 'b39',
@@ -699,13 +761,17 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Voorkom dubbeltellingen tussen projecten die dezelfde kWh claimen.'
       },
-      kind: 'num',
-      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en verlaagt de luchtvraag, en de energie daarmee, met 20%. Project B vervangt de compressor door een toerengeregelde die 15% bespaart van de energie die hij anders zou gebruiken. Elk is los uitgeschreven: A claimt 200.000 kWh en B claimt 150.000 kWh. Beide worden uitgevoerd. Wat is de echte gezamenlijke besparing, in kWh per jaar?',
-      number: 320000,
-      tolerance: 1000,
-      unit: 'kWh',
-      why: 'Project A bespaart 20% van 1.000.000 = 200.000 kWh, waarna 800.000 kWh overblijft. Project B bespaart 15% van wat er over is: 120.000 kWh. Samen 320.000 kWh, niet de 350.000 die de twee uitwerkingen opgeteld geven. Het verschil van 30.000 kWh is dubbel geteld. Een besparing op één referentie kun je niet optellen bij een claim op dezelfde kWh: schrijf het tweede project uit ten opzichte van de situatie na het eerste.',
-      hint: 'Project B bespaart een deel van wat de compressor na project A nog gebruikt.'
+      kind: 'best',
+      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en is uitgeschreven als 20% besparing. Project B plaatst een toerengeregelde compressor en is uitgeschreven als 15% besparing, ook op het huidige verbruik. De energiemanager telt ze op en meldt 35% besparing. Wat is het beste oordeel?',
+      options: [
+        'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
+        'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',
+        'Te laag: de twee projecten versterken elkaar, dus de gezamenlijke besparing is meer dan de gemelde 35%',
+        'Klopt, zodra beide projecten een vol jaar hebben gedraaid, want dan zijn de claims door de rekeningen bevestigd'
+      ],
+      answer: 'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
+      close: 'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',
+      why: 'Zodra project A het verbruik heeft verlaagd, kan project B alleen nog zijn 15% besparen van wat er over is, niet van het oorspronkelijke verbruik. In kWh: A bespaart 200.000 en laat 800.000 over; B bespaart dan 120.000 in plaats van de 150.000 die het claimt. Het echte totaal is 320.000 kWh, niet 350.000, en het verschil van 30.000 kWh is dubbel geteld. Schrijf het tweede project uit ten opzichte van de situatie na het eerste, anders belooft het rapport meer dan de rekeningen laten zien. Een jaar wachten verandert dit niet: de rekeningen laten het lagere totaal zien, en de projecten versterken elkaar hier niet.'
     },
     {
       id: 'b40',
@@ -716,16 +782,16 @@ export default {
         quote: 'Dicht lekken voordat je een nieuwe compressor of ketel dimensioneert, anders koop je capaciteit voor verliezen.'
       },
       kind: 'best',
-      q: 'Een zuivelfabriek plant een nieuwe ketel. De huidige piekvraag naar stoom is 9,0 ton per uur. Een condenspotonderzoek vindt defecte condenspotten ter waarde van 1,5 ton per uur, en kale afsluiters en leidingen ter waarde van nog eens 0,6 ton per uur. Beide reparaties verdienen zich binnen een jaar terug. De zuivelfabriek wil een marge van 15% op de echte piek. De leverancier biedt een ketel van 10 ton per uur (huidige piek plus 10%) of een van 8 ton per uur. Wat is het beste plan?',
+      q: 'Een zuivelfabriek plant een nieuwe ketel voor de huidige piekvraag naar stoom. Een condenspotonderzoek vindt defecte potten die een groot deel van die piek verliezen, en blote afsluiters en leidingen verliezen daar nog meer bovenop. Beide reparaties verdienen zich binnen een jaar terug. De leverancier biedt een grote ketel, gedimensioneerd op de huidige piek plus marge, of een kleinere die onder de huidige piek blijft. Wat is het beste plan?',
       options: [
-        'Bestel nu de ketel van 10 ton en repareer de condenspotten later: de besparing blijkt dan uit een lager brandstofverbruik',
-        'Repareer de condenspotten nu maar houd de bestelling van de ketel van 10 ton, zodat een latere productiestijging volledig gedekt is',
-        'Repareer eerst condenspotten en isolatie, meet de nieuwe piek van zo’n 6,9 ton per uur en dimensioneer de ketel op ongeveer 8 ton',
-        'Bestel nu de ketel van 8 ton en repareer de condenspotten later: hij is dan gedimensioneerd op de huidige vraag'
+        'Bestel nu de grote ketel en repareer de potten later: de besparing zie je dan terug als lager brandstofverbruik',
+        'Repareer de potten nu maar houd de bestelling voor de grote ketel aan, zodat een latere groei van de productie gedekt is',
+        'Repareer eerst potten en isolatie, meet de nieuwe piek en dimensioneer de ketel daarop plus marge',
+        'Bestel nu de kleinere ketel en repareer de potten later: dan past hij bij wat de fabriek nodig heeft'
       ],
-      answer: 'Repareer eerst condenspotten en isolatie, meet de nieuwe piek van zo’n 6,9 ton per uur en dimensioneer de ketel op ongeveer 8 ton',
-      close: 'Repareer de condenspotten nu maar houd de bestelling van de ketel van 10 ton, zodat een latere productiestijging volledig gedekt is',
-      why: 'De huidige piek van 9,0 ton per uur bevat 1,5 + 0,6 = 2,1 ton verlies. Na de reparaties is de echte vraag zo’n 6,9 ton, en met een marge van 15% komt dat op ongeveer 8 ton per uur. Een ketel van 10 ton zou deels gekocht worden om verliezen te voeden en draait het grootste deel van de tijd op lage belasting. De ketel van 8 ton die vóór de reparaties wordt besteld, zou te klein zijn voor de huidige piek van 9,0 ton. Pak eerst de vraag aan, meet opnieuw en dimensioneer dan de levering.'
+      answer: 'Repareer eerst potten en isolatie, meet de nieuwe piek en dimensioneer de ketel daarop plus marge',
+      close: 'Repareer de potten nu maar houd de bestelling voor de grote ketel aan, zodat een latere groei van de productie gedekt is',
+      why: 'De huidige piek bevat de stoom die door defecte potten en blote leidingen verloren gaat. Na de reparaties is de echte vraag duidelijk lager, en kan de ketel daarop met marge gedimensioneerd worden. Een ketel op de huidige piek koopt capaciteit voor verliezen en draait daarna op lage last, waar zijn rendement daalt. De kleinere ketel die voor de reparaties wordt besteld, zou tot die klaar zijn onder de huidige piek blijven. Los eerst de vraag op, meet opnieuw, dimensioneer dan het aanbod.'
     },
   ],
 };
