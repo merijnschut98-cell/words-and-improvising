@@ -654,10 +654,18 @@ test('the screen (ruling 2): the score is written when the last question is answ
   assert.equal(full.app.state.courses.pm.tests['pm.plan/level/1'].attempts, 1, 'Finish does not score again');
 });
 
-test('the screen: a module without a bank says the test is coming and starts nothing', () => {
-  // Any Engineering module without a bank will do; picked live so a new bank does not break this test.
-  const bare = MODULES.find((m) => m.id.startsWith('eng.') && !hasBank(m.id));
-  assert.ok(bare, 'an Engineering module without a bank exists');
+// Since 10 Dec every module has a bank. The tests for a module without one take one
+// Engineering bank out of BANKS for their own run and put it back afterwards.
+const BARE_ID = 'eng.moulding';
+const withoutBank = (fn) => async () => {
+  const at = BANKS.indexOf(BARE_ID);
+  if (at >= 0) BANKS.splice(at, 1);
+  try { return await fn(); } finally { if (at >= 0) BANKS.splice(at, 0, BARE_ID); }
+};
+
+test('the screen: a module without a bank says the test is coming and starts nothing', withoutBank(() => {
+  const bare = MODULES.find((m) => m.id === BARE_ID);
+  assert.ok(bare && !hasBank(bare.id), 'the module has no bank during this test');
   for (const [t, lang, text] of [[tNl, 'nl', 'De oefentoets voor deze module komt eraan.'], [tEn, 'en', 'The practice test for this module is coming.']]) {
     const { app, calls } = fakeApp({ t, lang });
     const root = document.createElement('div');
@@ -666,7 +674,7 @@ test('the screen: a module without a bank says the test is coming and starts not
     assert.equal(root.querySelector('.test-start'), null);
     assert.deepEqual(calls, []);
   }
-});
+}));
 
 test('i18n (review): the new-test reason and the gold rule exist in nl and en', () => {
   for (const k of ['courseWhy_testNew']) { assert.notEqual(tNl(k), k); assert.notEqual(tEn(k), k); }
@@ -675,13 +683,13 @@ test('i18n (review): the new-test reason and the gold rule exist in nl and en', 
 });
 
 // ---- 12 Dec (queue item 5): modules without a bank ----
-const NOBANK = MODULES.find((m) => m.subject === 'eng' && !hasBank(m.id));
+const NOBANK = MODULES.find((m) => m.id === BARE_ID);
 const nobankState = () => {
   const st = defaultState();
   return { ...st, courses: { ...st.courses, eng: { ...st.courses.eng, lessons: Object.fromEntries(NOBANK.lessons.map((id) => [id, { passed: 1 }])) } } };
 };
 
-test('the level chip of a module without a bank says "komt eraan", is muted and is not marked new; it may still open the coming screen', () => {
+test('the level chip of a module without a bank says "komt eraan", is muted and is not marked new; it may still open the coming screen', withoutBank(() => {
   const rows = levelTests(nobankState(), NOBANK);
   assert.ok(rows[0].open, 'the test itself is open by the rules');
   const opened = [];
@@ -697,13 +705,13 @@ test('the level chip of a module without a bank says "komt eraan", is muted and 
   const real = levelTests(REALPASSED(REAL.lessons), REAL)[0];
   assert.doesNotMatch(testChip(tNl, real, () => {}, REAL, 'nl').textContent, /komt eraan/);
   assert.match(testChip(tNl, real, () => {}, REAL, 'nl').getAttribute('aria-label'), /nog niet gedaan/);
-});
+}));
 
-test('the test row of a module without a bank shows every open chip as coming', () => {
+test('the test row of a module without a bank shows every open chip as coming', withoutBank(() => {
   const el = testRows(tNl, nobankState(), NOBANK, () => {}, 'nl');
   assert.ok(el.querySelectorAll('.test-chip.coming').length >= 1);
   assert.doesNotMatch(el.textContent, /nog niet gedaan/);
-});
+}));
 
 test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
   const topic = REAL.topics[0];
@@ -753,7 +761,7 @@ test('the screen: a real load failure still says to check the connection and rai
   assert.deepEqual(loads, [0, 1]);
 });
 
-test('gold for a module without a bank: the note says the practice test is coming; modules with a bank show none', async () => {
+test('gold for a module without a bank: the note says the practice test is coming; modules with a bank show none', withoutBank(async () => {
   const { goldNote } = await import('../src/ui/flairui.js');
   assert.match(goldNote(tNl, NOBANK, null), /komt eraan/);
   assert.match(goldNote(tEn, NOBANK, 'silver'), /coming/);
@@ -761,9 +769,9 @@ test('gold for a module without a bank: the note says the practice test is comin
   assert.equal(goldNote(tNl, REAL, null), null);
   // How gold is earned is unchanged: still the final test (or an old perfect check), nothing else.
   assert.equal(medalFor(realState({}, true), REAL), 'silver');
-});
+}));
 
-test('the module screen shows the gold note for a module without a bank only', async () => {
+test('the module screen shows the gold note for a module without a bank only', withoutBank(async () => {
   const { renderModule } = await import('../src/ui/modulescreen.js');
   const show = (moduleId, subject) => {
     const { app } = fakeApp();
@@ -773,7 +781,7 @@ test('the module screen shows the gold note for a module without a bank only', a
   };
   assert.ok(show(NOBANK.id, 'eng').querySelector('.gold-note'));
   assert.equal(show(REAL.id, 'pm').querySelector('.gold-note'), null);
-});
+}));
 
 test('i18n: the coming strings exist in nl and en', () => {
   for (const k of ['testChipComing', 'testStopComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
