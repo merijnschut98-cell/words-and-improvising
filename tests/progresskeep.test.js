@@ -126,16 +126,62 @@ test('v19: a pinned num slot may become mc or best only via micro-retyped-slots.
   }
 });
 
-test('v19: live micro lessons keep their part ids', () => {
-  for (const [lessonId, pinned] of Object.entries(partPins)) {
-    const meta = MODULES.find((m) => m.id === moduleOf(lessonId));
-    assert.ok(meta && meta.lessons.includes(lessonId), `${lessonId} is no longer in the index`);
+// The part-id pins against the index: [] when kept. Every split lesson in the index is pinned, and
+// its pin lists exactly its part ids in order (a new part is pinned in the same change); a pinned id
+// never goes (it stays as a tombstone, "-id") and a tombstone is never reused.
+export function partPinProblems(modules, pins) {
+  const out = [];
+  for (const [lessonId, pinnedIds] of Object.entries(pins)) {
+    const meta = modules.find((m) => m.id === moduleOf(lessonId));
+    if (!meta || !meta.lessons.includes(lessonId)) { out.push(`${lessonId} is no longer in the index`); continue; }
     const now = (meta.parts || {})[lessonId] || [];
-    const live = pinned.filter((id) => !id.startsWith('-'));
-    const dead = pinned.filter((id) => id.startsWith('-')).map((id) => id.slice(1));
-    assert.deepEqual(now.filter((id) => live.includes(id)), live, `${lessonId}: pinned part ids must stay, in order (append only)`);
-    for (const id of dead) assert.ok(!now.includes(id), `${lessonId}: part id ${id} was removed and may never be reused`);
+    const live = pinnedIds.filter((id) => !id.startsWith('-'));
+    const dead = pinnedIds.filter((id) => id.startsWith('-')).map((id) => id.slice(1));
+    if (now.join() !== live.join()) out.push(`${lessonId}: part ids [${now.join(', ')}] differ from the pin [${live.join(', ')}]; pinned ids stay in order, a new one is appended to the pin, a removed one becomes "-id"`);
+    for (const id of dead) if (now.includes(id)) out.push(`${lessonId}: part id ${id} was removed and may never be reused`);
   }
+  for (const m of modules) for (const lessonId of Object.keys(m.parts || {})) if (!pins[lessonId]) out.push(`${lessonId}: is split but its part ids are not pinned in micro-parts-pins.json`);
+  return out;
+}
+
+// The retype list against the recall pins: [] when every entry is a pinned num slot of a split lesson.
+export function retypeProblems(retypedSlots, modules, recallPins) {
+  const out = [];
+  for (const slot of Object.keys(retypedSlots)) {
+    const [lessonId, n] = slot.split('#r');
+    const meta = modules.find((m) => m.id === moduleOf(lessonId));
+    if (!meta || !(meta.parts || {})[lessonId]) out.push(`${slot}: a slot is retyped only when its lesson is split`);
+    const pin = recallPins[lessonId];
+    if (!pin || ['en', 'nl'].some((lang) => !(pin[lang] && pin[lang].recall[Number(n)] && pin[lang].recall[Number(n)].kind === 'num'))) out.push(`${slot}: only a pinned num slot can be retyped`);
+  }
+  return out;
+}
+
+const allRecallPins = () => Object.assign({}, pinned, ...fs.readdirSync(new URL('./fixtures/', import.meta.url))
+  .filter((f) => /^v13-.+-recall-keys\.json$/.test(f)).map(fixture));
+
+test('v19: live micro lessons keep their part ids', () => {
+  assert.deepEqual(partPinProblems(MODULES, partPins), []);
+  // the guard itself, on a made-up index
+  const mods = [{ id: 'eng.x', lessons: ['eng.x.a', 'eng.x.b'], parts: { 'eng.x.a': ['p', 'q', 'r'] } }];
+  assert.deepEqual(partPinProblems(mods, { 'eng.x.a': ['p', 'q', 'r'] }), []);
+  assert.match(partPinProblems(mods, {}).join(), /not pinned/, 'a split lesson must be pinned');
+  assert.match(partPinProblems(mods, { 'eng.x.a': ['p', 'q'] }).join(), /differ from the pin/, 'an added part is pinned in the same change');
+  assert.match(partPinProblems(mods, { 'eng.x.a': ['p', 'q', 'r', 's'] }).join(), /differ from the pin/, 'a pinned part cannot go');
+  assert.match(partPinProblems(mods, { 'eng.x.a': ['q', 'p', 'r'] }).join(), /differ from the pin/, 'nor move');
+  assert.match(partPinProblems(mods, { 'eng.x.a': ['p', 'q', 'r', '-r'] }).join(), /never be reused/);
+  assert.match(partPinProblems(mods, { 'eng.x.gone': ['p'] }).join(), /no longer in the index/);
+});
+
+test('v19: only a pinned num slot of a split lesson can be on the retype list', () => {
+  assert.deepEqual(retypeProblems(retyped, MODULES, allRecallPins()), []);
+  const mods = [{ id: 'eng.x', lessons: ['eng.x.a', 'eng.x.b'], parts: { 'eng.x.a': ['p', 'q', 'r'] } }];
+  const pins = { 'eng.x.a': { en: { recall: [{ kind: 'num', number: 3 }, { kind: 'mc', answerIndex: 1 }] }, nl: { recall: [{ kind: 'num', number: 3 }, { kind: 'mc', answerIndex: 1 }] } },
+    'eng.x.b': { en: { recall: [{ kind: 'num', number: 3 }] }, nl: { recall: [{ kind: 'num', number: 3 }] } } };
+  assert.deepEqual(retypeProblems({ 'eng.x.a#r0': 'reason' }, mods, pins), []);
+  assert.match(retypeProblems({ 'eng.x.b#r0': 'reason' }, mods, pins).join(), /only when its lesson is split/);
+  assert.match(retypeProblems({ 'eng.x.a#r1': 'reason' }, mods, pins).join(), /only a pinned num slot/);
+  assert.match(retypeProblems({ 'eng.x.a#r5': 'reason' }, mods, pins).join(), /only a pinned num slot/);
 });
 
 test('v19: a lesson passed before the split counts as every micro lesson done', async () => {
