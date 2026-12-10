@@ -4,8 +4,10 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { metaOf, fieldOf, SUBJECTS, isComing } from '../content/courses/index.js';
-import { introSeen, markIntroSeen, openerText } from '../core/course.js';
-import { loadOpeners } from '../content/courses/index.js';
+import { phaseOf } from '../content/courses/maps/index.js';
+import { STRINGS } from '../i18n.js';
+import { introSeen, markIntroSeen, openerText, introTextOf } from '../core/course.js';
+import { loadOpeners, loadIntroTexts } from '../content/courses/index.js';
 import { openerInline } from './opener.js';
 import { pathModel } from './pathmap.js';
 import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
@@ -21,7 +23,13 @@ export function moduleModel(state, meta, lang) {
   const l = lang === 'en' ? 'en' : 'nl';
   const path = pathModel(state, meta, l);
   const en = meta.title.en;
+  // D2: the DMAIC phase of a road module, as a pill over the title ("Define · Intake").
+  const ph = phaseOf(meta.id);
+  const title = meta.title[l] || meta.title.en;
+  const phaseName = ph && (ph.id === 'all' ? STRINGS[l].phaseAll : (ph.label[l] || ph.label.en));
   return {
+    // a module named after its phase (Measure, Analyse in English) shows the phase once, not "Measure · Measure"
+    phase: ph ? (phaseName === title ? phaseName : STRINGS[l].phasePill(phaseName, title)) : null,
     title: meta.title[l] || meta.title.en,
     // In Dutch, the English name too: he needs both words at work.
     titleEn: l === 'nl' && en && en !== meta.title.nl ? en : null,
@@ -34,6 +42,25 @@ export function moduleModel(state, meta, lang) {
     topics: path.topics,
     next: path.next,
   };
+}
+
+// A module without an intro film opens with a short text introduction: the
+// blurb at once, then (when the text file has loaded) what the module is about,
+// its topics in order and where to start. A failed load leaves the blurb.
+function textIntro(app, meta, model, blurb) {
+  const sec = h('section', { class: 'module-intro module-intro-text' },
+    h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')), blurb());
+  loadIntroTexts().then((texts) => {
+    const ps = introTextOf(texts, meta.id, app.lang);
+    if (!ps.length) return;
+    const first = meta.topics[0];
+    const topic = first.title[app.lang] || first.title.en;
+    sec.replaceChildren(
+      h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')),
+      ...ps.map((p) => h('p', { class: 'module-intro-p' }, p)),
+      h('p', { class: 'module-intro-p module-intro-start' }, STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic)));
+  }, () => {});
+  return sec;
 }
 
 export function renderModule(app, { subject, moduleId } = {}, root) {
@@ -58,7 +85,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
         text: blurb,
         onSeen: () => { app.setState(markIntroSeen(app.state, meta.id)); guideIntroSeen(andon); },
       }))
-    : h('section', { class: 'module-intro module-intro-text' }, blurb());
+    : textIntro(app, meta, model, blurb);
 
   // The info button on a level of the path reads that level's opener again,
   // inline under the topic's path. It never changes what is seen. A second tap
@@ -86,6 +113,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     h('button', { class: 'btn btn-ghost small lesson-back', onclick: () => app.setSubject(meta.subject) },
       ico('chevron-left'), ' ', t('backToCourse')),
     h('header', { class: 'module-head' },
+      model.phase ? h('p', { class: 'module-phase' }, model.phase) : null,
       h('h1', { class: 'module-screen-title' }, model.title),
       model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null,
       model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,

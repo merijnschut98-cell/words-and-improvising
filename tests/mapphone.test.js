@@ -18,11 +18,11 @@ const asMap = { subject: pmMap.subject, ...phone };
 // Card content width at a phone viewport, as e2e/mapfit.mjs measures it: 390 -> 324, 320 -> 254.
 const CARD = { 390: 324, 360: 294, 320: 254, 430: 364 };
 
-test('the default mapSvg output is byte-identical to before the phone layout (the films depend on it)', () => {
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '28145ee93370646c');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en' })), '6728c49352de35a3');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true })), 'b4a8ffa55bcaa70c');
-  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), '02f9f813af9455b5');
+test('the default mapSvg output is pinned (the films depend on it; re-pinned for the DMAIC road, D2)', () => {
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '6051842d9f928dd6');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en' })), '1d5a7a2050fd5d75');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true })), '98597d938e2d3bf5');
+  assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), 'e85c7428f854ac14');
 });
 
 test('the phone layout is data: same modules, same fields, valid by the rules of checkMap', () => {
@@ -42,10 +42,10 @@ test('the phone layout keeps the reading order: zones top to bottom, places left
   assert.deepEqual(order(phone), order(pmMap));
 });
 
-test('the road still runs Approach, Intake, Plan, Formats, Run, Land, Close, each leg left to right, and the same chain', () => {
+test('the road runs Approach, Intake, Measure, Analyse, Plan, Run, Land, Close (Formats is the toolbox), each leg left to right on one row', () => {
   const flat = new Map();
   for (const [a, b] of phone.routes) flat.set(a, b);
-  const road = ['pm.approach', 'pm.intake', 'pm.plan', 'pm.formats', 'pm.run', 'pm.land', 'pm.close'];
+  const road = ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close'];
   const at = (id) => phone.places.find((p) => p.module === id);
   for (const [a, b] of phone.routes) {
     assert.ok(road.indexOf(b) === road.indexOf(a) + 1, `${a} -> ${b} follows the road`);
@@ -61,7 +61,7 @@ test('labels are big: at least 11 px at 390 and 9 px at 320 (the wide map had 7.
   assert.ok(px(CARD[360]) >= 10, `${px(CARD[360])} px at 360`);
 });
 
-test('rows of three: lifecycle 3+2+2, people 3+2, IT 2+2 or 3+1, portfolio 2, never more than three', () => {
+test('rows of three: lifecycle 2+2+3 (3+3+3 once D3 fills the Meten and Analyseren slots), people 3+2, IT 2+2 or 3+1, portfolio 2, never more than three', () => {
   const rows = (field) => {
     const z = phone.zones.find((q) => q.field === field);
     const b = pathBox(z.path);
@@ -69,7 +69,7 @@ test('rows of three: lifecycle 3+2+2, people 3+2, IT 2+2 or 3+1, portfolio 2, ne
     for (const p of phone.places) if (p.x >= b[0] && p.x + p.w <= b[2] && p.y >= b[1] && p.y + p.h <= b[3]) ys.set(p.y, (ys.get(p.y) || 0) + 1);
     return [...ys.keys()].sort((a, c) => a - c).map((y) => ys.get(y));
   };
-  assert.deepEqual(rows('pm.field.lifecycle'), [3, 2, 2]);
+  assert.deepEqual(rows('pm.field.lifecycle'), [3, 3, 3]);
   assert.deepEqual(rows('pm.field.people'), [3, 2]);
   assert.deepEqual(rows('pm.field.portfolio'), [2]);
   assert.ok(['2,2', '3,1'].includes(rows('pm.field.it').join()), rows('pm.field.it').join());
@@ -125,8 +125,8 @@ test('the labels sit inside their place: the last baseline plus its descent is a
 test('mapSvg with layout phone: the phone drawing, with the same classes, buttons and next mark', () => {
   const svg = mapSvg(pmMap, { lang: 'nl', next: 'pm.plan', interactive: true, layout: 'phone' });
   assert.match(svg, new RegExp(`^<svg class="subject-map subject-map-phone" [^>]*viewBox="0 0 ${phone.view.w} ${phone.view.h}"`));
-  assert.equal((svg.match(/class="map-place/g) || []).length, 18);
-  assert.equal((svg.match(/role="button" tabindex="0"/g) || []).length, 18);
+  assert.equal((svg.match(/class="map-place/g) || []).length, 20);
+  assert.equal((svg.match(/role="button" tabindex="0"/g) || []).length, 20);
   assert.match(svg, /class="map-place is-next" data-module="pm\.plan"/);
   assert.equal((svg.match(/is-next/g) || []).length, 1);
   for (const lang of ['nl', 'en']) {

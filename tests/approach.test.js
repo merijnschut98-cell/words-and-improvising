@@ -20,7 +20,7 @@ test('pm.approach: a Projects module of level 1 on the project track with four t
   assert.deepEqual(checkTopics(meta), []);
   assert.equal(new Set(meta.lessons).size, 16);
   for (const t of meta.topics) assert.equal(t.levels.length, 4);
-  assert.equal(meta.intro, 'pm.approach.intro', 'the module intro film is wired (films/pm.approach.intro, in the SHELL)');
+  assert.equal(meta.intro, undefined, 'no intro film since the 10 Dec film cleanup: a text introduction (introtext.js)');
   for (const id of meta.lessons) assert.equal(meta.questions[id], 4, id);
 });
 
@@ -200,4 +200,15 @@ test('v18 F4: the families lesson keeps its four recall slots (kind and answer p
   const [en, nl] = [await lessonOf('en', 'pm.approach.families'), await lessonOf('nl', 'pm.approach.families')];
   for (const l of [en, nl]) assert.deepEqual(l.recall.map((q) => ('number' in q ? 'num' : q.options.indexOf(q.answer))), [2, 3, 0, 'num']);
   assert.equal(nl.pre[0].options.indexOf(nl.pre[0].answer), 2);
+});
+
+// ---- D2b: the route lesson teaches the DMAIC road and the governance layer over it
+test('pm.approach.route names the five DMAIC phases and the governance layer, in both languages', async () => {
+  for (const lang of ['en', 'nl']) {
+    const route = (await load(lang)).lessons.find((l) => l.id === 'pm.approach.route');
+    const text = [...route.teach, route.example.text].join('\n');
+    for (const phase of ['Define', 'Measure', 'Analyse', 'Improve', 'Control']) assert.match(text, new RegExp(`\\b${phase}\\b`), `${lang} names ${phase}`);
+    assert.match(text, /governance[- ](?:layer|laag)/i, `${lang} names the governance layer`);
+    assert.match(route.gist, /DMAIC/, `${lang} gist names DMAIC`);
+  }
 });

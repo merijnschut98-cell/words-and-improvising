@@ -25,7 +25,7 @@
 // per topic (the sponsor, the team lead, the planner), and "jij" stands in the room throughout.
 //   s1 first day: the sponsor's request, the module sits between the request and the intake, the four topics
 //      in two groups (how you work: route and approach; what you work with: tools and the client's systems)
-//   s2 De route: five stages, one stage product each, the mandate from the sponsor; tool: status check
+//   s2 De route: five DMAIC phases, one phase product each, the mandate from the sponsor; tool: status check
 //                                                         → pm.approach.route (Basis), .takeover (Werkkennis)
 //   s3 Een aanpak kiezen: the four method families and a mix, the move is predictive, an improvement project of
 //      any kind is built on DMAIC (a project structure, not Six Sigma only); tool: DMAIC         → pm.approach.families (Basis), .dmaic (Werkkennis)
@@ -81,9 +81,9 @@ const LEVELS = {
 assert(JSON.stringify(MOD.topics.map((t) => [t.id, t.levels])) === JSON.stringify(Object.entries(LEVELS)), 'pm.approach has the four topics and levels this film draws');
 const lessons = await allLessons();
 const has = (id, list, lang = 'nl') => { const l = lessons[lang].get(id); const text = [l.title, ...l.teach, ...(l.terms || []).map((t) => t.term)].join('\n'); for (const s of list) assert(text.includes(s), `${id} (${lang}) no longer says "${s}"`); };
-// s2: five stages, one stage product each, the mandate from the sponsor, the status check of a running project
-has('pm.approach.route', ['vijf fasen', 'Intake', 'Plannen', 'Uitvoeren', 'Landen', 'Afsluiten', 'faseproduct', 'Een project begint met een mandaat', 'de opdracht en de bevoegdheid om te mogen starten', 'Sponsor']);
-has('pm.approach.route', ['five stages', 'Intake', 'Plan', 'Run', 'Land', 'Close', 'stage product', 'A project begins with a mandate', 'the assignment and the authority to start', 'Sponsor'], 'en');
+// s2: five DMAIC phases, one phase product each, the mandate from the sponsor, the status check of a running project
+has('pm.approach.route', ['vijf fasen', 'Define', 'Measure', 'Analyse', 'Improve', 'Control', 'faseproduct', 'Een project begint met een mandaat', 'de opdracht en de bevoegdheid om te starten', 'Sponsor', 'governance-laag', 'besluitmoment']);
+has('pm.approach.route', ['five phases', 'Define', 'Measure', 'Analyse', 'Improve', 'Control', 'phase product', 'A project begins with a mandate', 'the assignment and the authority to start', 'Sponsor', 'governance layer', 'decision point'], 'en');
 has('pm.approach.takeover', ['Statuscheck', 'een eerste meting van waar het project echt staat']);
 has('pm.approach.takeover', ['Status check', 'a first measurement of where the project really stands'], 'en');
 // s3: the four families and a mix, the predictive family (the move), DMAIC as a project structure for any improvement
@@ -203,7 +203,7 @@ const tiles = ['tRoute', 'tMethod', 'tTools', 'tSys'].map((key, i) => cueG(key, 
 const hud = g('hud', `<rect data-k="pbg" class="pm-panel" x="322" y="12" width="308" height="376" rx="10"/>` + g('pHead', '')
   + cueG('route', tiles) + cueG('lv1', g('l1', '')) + cueG('lv2', g('l2', '')) + cueG('lv3', g('l3', '')) + cueG('lv4', g('l4', '')) + cueG('start', g('st', ''))
   + cueG('req', g('reqB', '')) + cueG('path', g('pathB', ''))
-  + cueG('stages', g('stagesB', '')) + cueG('products', g('productsB', '')) + cueG('mandate', g('mandateB', ''))
+  + cueG('stages', g('stagesB', '')) + cueG('products', g('productsB', '')) + cueG('mandate', g('mandateB', '')) + cueG('gov', g('govB', ''))
   + cueG('ask', g('askB', '')) + cueG('fams', g('famsB', '')) + cueG('predict', g('predB', '')) + cueG('sigma', g('sigB', ''))
   + cueG('worth', g('worthB', '')) + cueG('tfams', g('tfamsB', ''))
   + cueG('sys', g('sysB', '')) + cueG('record', g('recordB', '')) + cueG('proj', g('projB', ''))
@@ -306,10 +306,11 @@ const spec = {
       id: 's2', level: 1, dur: DURS[1], still: 0.9, title: { nl: 'De route', en: 'The route' },
       beats: [
         { nl: 'Eerste onderwerp: De route: wat eerst, wat daarna.', en: 'First topic: The route: what first, what next.', focus: ['tRoute', 'jij', 'sponsor'] },
-        { nl: 'Een project loopt over vijf {t:Fase|fasen}, van intake tot afsluiten.', en: 'A project runs over five {t:Stage|stages}, from intake to close.', cue: { Fase: 'stages' }, focus: ['stages'] },
-        { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter dat de volgende nodig heeft.', en: 'Each stage leaves one {t:Stage product|stage product} that the next one needs.', cue: { Faseproduct: 'products' }, focus: ['products'] },
+        { nl: 'Een project loopt over vijf {t:Fase|fasen}, van Define tot Control.', en: 'A project runs over five {t:Phase|phases}, from Define to Control.', cue: { Fase: 'stages' }, focus: ['stages'] },
+        { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter dat de volgende nodig heeft.', en: 'Each phase leaves one {t:Phase product|phase product} that the next one needs.', cue: { Faseproduct: 'products' }, focus: ['products'] },
         { nl: 'Het begint met een {t:Mandaat|mandaat}: de bevoegdheid om te starten.', en: 'It starts with a {t:Mandate|mandate}: the authority to start.', cue: { Mandaat: 'mandate' }, focus: ['mandate', 'sponsor'] },
-        { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}.', en: 'If you take over a running project, you first do a {t:Status check|status check}.', cue: { Statuscheck: 'tool1' }, focus: ['tool1', 'jij'] },
+        { nl: 'Over de fasen ligt een {t:Governance-laag|governance-laag}: na elke fase beslist de stuurgroep of het doorgaat.', en: 'Over the phases lies a {t:Governance layer|governance layer}: after each phase the steering group decides whether to go on.', cue: { 'Governance-laag': 'gov' }, focus: ['gov'] },
+        { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}: kijken waar het staat.', en: 'If you take over a running project, you first do a {t:Status check|status check}: look at where it stands.', cue: { Statuscheck: 'tool1' }, focus: ['tool1', 'jij'] },
       ],
     },
     {
@@ -318,7 +319,7 @@ const spec = {
         { nl: 'Tweede onderwerp: Een aanpak kiezen. Welke manier van werken past?', en: 'Second topic: Choosing an approach. Which way of working fits?', focus: ['tMethod', 'ask', 'sponsor'] },
         { nl: 'Er zijn vier {t:Methodefamilie|methodefamilies} en een mengvorm. Voorspellend, agile, Lean en DMAIC.', en: 'There are four {t:Method family|method families} and a mix. Predictive, agile, Lean and DMAIC.', cue: { Methodefamilie: 'fams' }, focus: ['fams'] },
         { nl: 'De verhuizing is voorspellend: eerst plannen, dan uitvoeren.', en: 'The move is predictive: plan first, then run.', focus: ['predict', 'floor', 'calendar'] },
-        { nl: 'Elk verbeterproject bouw je op met {t:DMAIC|DMAIC}, vijf fasen die het project bij elkaar houden.', en: 'Any improvement project you build on {t:DMAIC|DMAIC}, five phases that hold the project together.', cue: { DMAIC: 'tool1' }, focus: ['sigma', 'tool1'] },
+        { nl: 'Een verbeterproject bouw je op met {t:DMAIC|DMAIC}, de vijf fasen van daarnet.', en: 'An improvement project you build on {t:DMAIC|DMAIC}, the five phases from just now.', cue: { DMAIC: 'tool1' }, focus: ['sigma', 'tool1'] },
       ],
     },
     {
@@ -371,24 +372,26 @@ const spec = {
 // The s6 narration says what its captions say, with the app's level words.
 const SAY = [
   [ // s1 first day
-    { nl: 'Een grote fabriek bouwt een nieuwe hal. Lijn 3 moet erheen, in de zomerstop. Jij begint als adviseur en de sponsor vraagt, verhuis lijn 3.',
-      en: 'A large plant is building a new hall. Line 3 has to move there, during the summer shutdown. You start as a consultant and the sponsor asks, move line 3.' },
-    { nl: 'Voordat de intake begint, kies je hoe je het project aanpakt.',
-      en: 'Before the intake begins, you choose how to run the project.' },
+    { nl: 'Een grote fabriek bouwt een nieuwe hal. Lijn 3 moet erheen, in de zomerstop. Jij begint als adviseur. De sponsor betaalt het project en vraagt, verhuis lijn 3.',
+      en: 'A large plant is building a new hall. Line 3 has to move there, during the summer shutdown. You start as a consultant. The sponsor pays for the project and asks, move line 3.' },
+    { nl: 'Voordat de intake begint, het eerste gesprek over de vraag, kies je hoe je het project aanpakt.',
+      en: 'Before the intake begins, the first talk about the question, you choose how to run the project.' },
     { nl: 'We volgen dit verzoek langs vier onderwerpen. Twee gaan over hoe je werkt, en twee over waarmee je werkt.',
       en: 'We follow this request through four topics. Two are about how you work, and two about what you work with.' },
   ],
   [ // s2 the route
     { nl: 'Het eerste onderwerp is De route, wat eerst en wat daarna. Hoe loopt een project van begin tot eind?',
       en: 'The first topic is The route, what first and what next. How does a project run from start to finish?' },
-    { nl: 'Een project loopt over vijf {t:Fase|fasen}, van intake tot afsluiten.',
-      en: 'A project runs over five {t:Stage|stages}, from intake to close.' },
-    { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter, dat de volgende nodig heeft. Zoals een opdracht, een plan of een besluit.',
-      en: 'Each stage leaves one {t:Stage product|stage product} that the next one needs. Like an assignment, a plan or a decision.' },
+    { nl: 'Een project loopt over vijf {t:Fase|fasen}, van Define tot Control.',
+      en: 'A project runs over five {t:Phase|phases}, from Define to Control.' },
+    { nl: 'Elke fase laat één {t:Faseproduct|faseproduct} achter, dat de volgende nodig heeft. Na de eerste fase is dat een opdracht, wat we gaan doen en waarom.',
+      en: 'Each phase leaves one {t:Phase product|phase product} that the next one needs. After the first phase it is an assignment, what we will do and why.' },
     { nl: 'Het begint met een {t:Mandaat|mandaat}. Dat is de bevoegdheid om te starten, van de sponsor.',
       en: 'It starts with a {t:Mandate|mandate}. That is the authority to start, from the sponsor.' },
-    { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}.',
-      en: 'If you take over a running project, you first do a {t:Status check|status check}.' },
+    { nl: 'Over de fasen ligt een {t:Governance-laag|governance-laag}. Aan het eind van elke fase beslist de stuurgroep of het project doorgaat.',
+      en: 'Over the phases lies a {t:Governance layer|governance layer}. At the end of each phase the steering group decides whether the project goes on.' },
+    { nl: 'Neem je een lopend project over, dan doe je eerst een {t:Statuscheck|statuscheck}. Je kijkt waar het staat, voordat je iets verandert.',
+      en: 'If you take over a running project, you first do a {t:Status check|status check}. You look at where it stands, before you change anything.' },
   ],
   [ // s3 choosing an approach
     { nl: 'Het tweede onderwerp is Een aanpak kiezen. Welke manier van werken past bij dit project?',
@@ -397,8 +400,8 @@ const SAY = [
       en: 'There are four {t:Method family|method families} and a mix. Predictive, agile, Lean and improving with DMAIC. The mix is called hybrid.' },
     { nl: 'De verhuizing is voorspellend. Eerst plannen, dan uitvoeren.',
       en: 'The move is predictive. Plan first, then run.' },
-    { nl: 'Elk verbeterproject bouw je op met {t:DMAIC|DMAIC}, vijf fasen die het project bij elkaar houden.',
-      en: 'Any improvement project you build on {t:DMAIC|DMAIC}, five phases that hold the project together.' },
+    { nl: 'Een proces verbeteren is een ander soort project. Elk verbeterproject bouw je op met {t:DMAIC|DMAIC}, de vijf fasen van daarnet.',
+      en: 'Improving a process is another kind of project. Any improvement project you build on {t:DMAIC|DMAIC}, the five phases from just now.' },
   ],
   [ // s4 choosing tools
     { nl: 'Het derde onderwerp is Gereedschap kiezen. Welk gereedschap kies je, en wanneer loont dat?',
@@ -417,8 +420,8 @@ const SAY = [
       en: 'Each system has one task, such as hours and money, projects or drawings.' },
     { nl: 'Een {t:Systeem van vastlegging|systeem van vastlegging} is het systeem waar een feit officieel staat.',
       en: 'A {t:System of record|system of record} is the system where a fact is officially kept.' },
-    { nl: 'De planner geeft je het {t:Projectnummer|projectnummer}. Daaronder boek je uren in het {t:ERP|ERP}.',
-      en: 'The planner gives you the {t:Project code|project code}. Under it you book hours in the {t:ERP|ERP}.' },
+    { nl: 'De planner geeft je het {t:Projectnummer|projectnummer}. Daaronder boek je uren in het {t:ERP|ERP}, het systeem voor uren en geld.',
+      en: 'The planner gives you the {t:Project code|project code}. Under it you book hours in the {t:ERP|ERP}, the system for hours and money.' },
   ],
   [ // s6 the map
     { nl: 'Dit is de kaart van Projecten. Aanpak en gereedschap is het eerste station op de weg van een project.',
@@ -513,7 +516,7 @@ const css = PM_CSS + HALL_CSS + `
 
 const label = {
   nl: 'Hal B van een grote fabriek, waar lijn 3 naartoe moet: de lijn staat nog in de oude hal. Op de vloer de nieuwe plek van lijn 3 met een gestippelde omtrek; ernaast staat lijn 4, die blijft waar hij is. Links de stroomkast met de kabel van buiten, nog niet aangesloten, aan de achterwand een whiteboard en de plek van de schakelkast als gestippelde omtrek, en aan de zijwand een kalender met weken, waarvan de laatste drie de zomerstop zijn. Op het whiteboard komen later de taken van de verhuizing als kaarten in kolommen. Rechts voor staat een bureau met een laptop. Per onderwerp komen er mensen bij: jij als adviseur, de sponsor, de teamleider en de planner van de klant. Rechts een paneel, gemarkeerd als voorbeeld of schema: het verzoek van de sponsor, de plek van de module tussen het verzoek en de intake en de vier onderwerpen van de module als tegels in twee groepen; de vijf fasen met hun faseproduct, het mandaat en een statuscheck; de vier methodefamilies en een mengvorm, de verhuizing als voorspellend en DMAIC als structuur van een verbeterproject; een tool die meer oplevert dan hij kost, de toolfamilies en het takenbord; de systemen van een grote klant met elk één taak, het systeem van vastlegging, het projectnummer en het ERP; de vier keuzes samen en de weg naar de intake. Aan het eind de kaart van Projecten met Aanpak en gereedschap verlicht, en de vier onderwerpen van de module met elk vier niveaus: Basis, Werkkennis, Gevorderd en Expert.',
-  en: 'Hall B of a large plant, where line 3 has to go: the line still stands in the old hall. On the floor the new place of line 3 with a dashed outline; next to it stands line 4, which stays where it is. At the left the power cabinet with the cable from outside, not connected yet, on the back wall a whiteboard and the place of the switchboard as a dashed outline, and on the side wall a calendar of weeks, the last three of which are the summer shutdown. Later the tasks of the move appear on the whiteboard as cards in columns. At the front right stands a desk with a laptop. Each topic brings people: you as the consultant, the sponsor, the team lead and the client’s planner. At the right a panel, marked as an example or a diagram: the sponsor’s request, the place of the module between the request and the intake and the module’s four topics as tiles in two groups; the five stages with their stage product, the mandate and a status check; the four method families and a mix, the move as predictive and DMAIC as the structure of an improvement project; a tool that yields more than it costs, the tool families and the task board; the systems of a large client with one task each, the system of record, the project code and the ERP; the four choices together and the road to the intake. At the end the map of Projects with Approach and tools lit, and the module’s four topics with four levels each: Basics, Working knowledge, Advanced and Expert.',
+  en: 'Hall B of a large plant, where line 3 has to go: the line still stands in the old hall. On the floor the new place of line 3 with a dashed outline; next to it stands line 4, which stays where it is. At the left the power cabinet with the cable from outside, not connected yet, on the back wall a whiteboard and the place of the switchboard as a dashed outline, and on the side wall a calendar of weeks, the last three of which are the summer shutdown. Later the tasks of the move appear on the whiteboard as cards in columns. At the front right stands a desk with a laptop. Each topic brings people: you as the consultant, the sponsor, the team lead and the client’s planner. At the right a panel, marked as an example or a diagram: the sponsor’s request, the place of the module between the request and the intake and the module’s four topics as tiles in two groups; the five DMAIC phases with their phase product, the governance layer, the mandate and a status check; the four method families and a mix, the move as predictive and DMAIC as the structure of an improvement project; a tool that yields more than it costs, the tool families and the task board; the systems of a large client with one task each, the system of record, the project code and the ERP; the four choices together and the road to the intake. At the end the map of Projects with Approach and tools lit, and the module’s four topics with four levels each: Basics, Working knowledge, Advanced and Expert.',
 };
 
 const { data } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
