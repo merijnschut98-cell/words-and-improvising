@@ -330,3 +330,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Write eng.flow bank | sonnet | 47 | 15 min | 273k | done: 40 items, 1 calc, 0 variants; review running |
 | 2026-12-10 | Review eng.flow bank | sonnet | 51 | 12 min | 254k | rework: 21 of 40 rewritten (echoed lessons); merged |
 | 2026-12-10 | Opus review power topic split | opus | 94 | 16 min | 258k | merge after fixes: derivations removed, load film starts at scene 5, questions moved to the part that teaches them, openers, offline film-part bug in lesson.js; merged |
+| 2026-12-10 | Split gridbasics topic grid | sonnet | 44 | 10 min | 253k | done: 4 lessons in 4-5 parts, module calc at cap 4; review running |
