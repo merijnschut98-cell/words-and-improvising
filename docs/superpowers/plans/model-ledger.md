@@ -357,3 +357,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review pm.negotiate bank | sonnet | 40 | 15 min | 315k | 30 of 40 rewritten (echoes, option lengths); merged |
 | 2026-12-10 | Review eng.process bank | sonnet | 48 | 16 min | 305k | 31 of 42 rewritten (echoes, length cues, trivial order items); 1 calc item; merged |
 | 2026-12-10 | Opus review film cleanup (restart) | opus | 89 | 41 min | 202k | ready after fixes: speak.voice intro, Dutch intro fixes, fallback and race e2e, stray null on test start screen; merged with DMAIC |
+| 2026-12-10 | Bank pm.outside | sonnet | ? | ? | ? | 42 items; to review |
+| 2026-12-10 | Bank eng.maintenance | sonnet | ? | ? | ? | 42 items; to review |
+| 2026-12-10 | Review pm.outside bank | sonnet | 34 | 11 min | 235k | 17 rewritten, 6 tidied (fewer echoes than before with the echo definition in the brief); merged |
