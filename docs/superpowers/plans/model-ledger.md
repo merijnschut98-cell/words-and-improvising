@@ -398,3 +398,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review eng.industry40 bank | sonnet | 46 | 20 min | 367k | ~30 rewritten, b29 calc order replaced, key positions balanced, lint cleared; merged |
 | 2026-12-10 | Bank eng.moulding (writer) | sonnet | 46 | 22.8 min | 98k | 48 items, checks green, sent to review |
 | 2026-12-10 | Align eng.cost blueprint | sonnet | 17 | 3.6 min | 133k | all 16 cells aligned to reviewed items; merged |
+| 2026-12-10 | Borrowed-film audit (read-only) | haiku | 21 | 5.7 min | 167k | 84 borrowed, 75 keep, 9 drop; list for Merijn |
