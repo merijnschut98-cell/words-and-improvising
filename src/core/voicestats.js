@@ -66,7 +66,7 @@ const NO_SOUND = (seconds) => ({
   seconds, voicedSeconds: 0, phonation: 0,
   pauses: { count: 0, long: 0, meanSec: null },
   phrases: { count: 0, medianSec: null },
-  pitch: null, endings: { falling: 0, rising: 0, flat: 0 },
+  segments: [], pitch: null, endings: { falling: 0, rising: 0, flat: 0 },
   volume: null, phraseEndDropDb: null, syllableRate: null,
 });
 
@@ -211,6 +211,8 @@ export function analyseTake(samples, sampleRate) {
       meanSec: gaps.length ? (mean(gaps) + 1) * HOP_S : null,
     },
     phrases: { count: phrases.length, medianSec: percentile(phraseSec, 0.5) },
+    // where the phrases are, in seconds from the start: the picture draws them, the log does not keep them
+    segments: phrases.map((p) => [Math.round(p.a * HOP_S * 100) / 100, Math.round((p.b + 1) * HOP_S * 100) / 100]),
     pitch: pitchOut,
     endings,
     volume: levels.length ? { spreadDb: percentile(levels, 0.9) - percentile(levels, 0.1) } : null,

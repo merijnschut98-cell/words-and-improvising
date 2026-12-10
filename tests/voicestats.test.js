@@ -71,6 +71,9 @@ test('pauses: tone, silence, tone counts one pause; a gap under 250 ms is not a 
   assert.equal(one.pauses.count, 1);
   assert.equal(one.pauses.long, 0);
   assert.equal(one.phrases.count, 2);
+  assert.equal(one.segments.length, 2);
+  near(one.segments[0][1], 1.2, 0.05);
+  near(one.segments[1][0], 1.8, 0.05);
   near(one.pauses.meanSec, 0.6, 0.12);
   const none = analyseTake(cat(tone(1.2), gap(0.18), tone(1.2)), SR);
   assert.equal(none.pauses.count, 0);

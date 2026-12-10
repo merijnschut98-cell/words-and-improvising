@@ -2,6 +2,7 @@
 import { DRILLS } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, settleParts } from './micro.js';
+import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
 
 // The key keeps the app's old name on purpose: renaming it would lose everyone's progress.
@@ -28,6 +29,7 @@ export function defaultState() {
     bests: {},
     milestones: [],
     reviews: {},
+    voiceLog: [], // small numbers per recorded take (speaking modules), never audio
     events: [],
     weekly: { week: null, focus: null },
     programme: null,
@@ -116,6 +118,7 @@ export function load(backend, modules = MODULES) {
   // Course topics on an event (v9): a list of module ids; old events stay as they were.
   merged.events = merged.events.map((e) => (isObject(e) && 'topics' in e ? { ...e, topics: strings(e.topics) } : e));
   if (!isObject(merged.reviews)) merged.reviews = {};
+  merged.voiceLog = cleanVoiceLog(merged.voiceLog);
   if (!isObject(merged.friendAsks)) merged.friendAsks = {};
   if (!isObject(merged.friendRatings)) merged.friendRatings = {};
   const courses = isObject(parsed.courses) ? parsed.courses : {};

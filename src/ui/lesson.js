@@ -14,6 +14,7 @@ import { runExplain, runExplainBack } from '../core/coursecoach.js';
 import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
+import { voicePart } from './voicepart.js';
 
 // Where he is in the lesson: Guess · Read (or Film) · Example · Check, the current one
 // marked. With onJump, a step already done is a button back to it.
@@ -104,6 +105,7 @@ export function renderLesson(app, params, root) {
   const title = h('div', { class: 'round-title' }, t('lessonTitle'));
   const main = h('main', { class: 'screen lesson' }, h('p', { class: 'muted loading' }, '…'));
   let onLeave = null; // the plan from the done card is saved on the way out
+  let voiceLive = null; // the voice part on screen: its microphone and recording go when the screen changes
   root.append(
     h('header', { class: 'top round-top' },
       h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: exit }, ico('x')),
@@ -129,7 +131,7 @@ export function renderLesson(app, params, root) {
     const pics = lesson.pictures && lesson.pictures.length ? loadPictures(moduleId).catch(() => ({})) : Promise.resolve({});
     return pics.then((pictures) => { if (seq === app.navSeq) run(lesson, meta, glossary([{ ...mod, id: moduleId }]), mod, pictures); });
   }).catch(fail);
-  return () => { closeFilms(); if (onLeave) onLeave(); };
+  return () => { closeFilms(); if (voiceLive) { voiceLive.cleanup(); voiceLive = null; } if (onLeave) onLeave(); };
 
   function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}) {
     // The pictures that sit after a teach block (or 'example'): figure with the drawing, alt text on the svg.
@@ -195,11 +197,12 @@ export function renderLesson(app, params, root) {
     function partItems(i) {
       const part = parts[i];
       if (part.film && filmIsMain(lesson)) return [{ kind: 'film' }];
-      return [...(part.teach || []).map((text, k) => ({ kind: 'teach', g: starts[i] + k, text })), ...(part.example ? [{ kind: 'example' }] : [])];
+      return [...(part.teach || []).map((text, k) => ({ kind: 'teach', g: starts[i] + k, text })), ...(part.voice ? [{ kind: 'voice' }] : []), ...(part.example ? [{ kind: 'example' }] : [])];
     }
 
     function draw() {
       closeFilms(); // a film never plays on under another step
+      if (voiceLive) { voiceLive.cleanup(); voiceLive = null; }
       const phase = parts ? (stage === 'pre' ? 'pre' : 'part') : phases[p];
       window.scrollTo(0, 0);
       if (phase === 'part') { drawPart(); return; }
@@ -331,6 +334,13 @@ export function renderLesson(app, params, root) {
       const lastPart = pi === parts.length - 1;
       const goOn = () => { if (lastItem) { stage = 'check'; item = 0; draw(); } else { item += 1; draw(); } };
       if (it.kind === 'example') { show(...exampleNodes(goOn, back()).filter(Boolean)); return; }
+      if (it.kind === 'voice') {
+        // Record or say it aloud, look at the take, check yourself; the button is there once that is done.
+        const next = h('button', { class: 'btn btn-primary btn-big', disabled: true, onclick: goOn }, t('quizNext'));
+        voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => { next.disabled = !ok; } });
+        show(voiceLive.el, next, back());
+        return;
+      }
       if (it.kind === 'film') {
         // A main film is the "watch" step of its own part: the video, "Lees mee" under it, the part's text when no film can play.
         show(h('section', { class: 'card film-card' },
