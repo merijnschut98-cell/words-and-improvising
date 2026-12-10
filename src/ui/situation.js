@@ -8,7 +8,7 @@ import { ico } from './icons.js';
 import { applySituation, paragraphs } from '../core/course.js';
 import { runGrade, runScene } from '../core/coursecoach.js';
 import { pushbackTurns, runPushback, runPushbackGrade, applyPushback } from '../core/pushback.js';
-import { createRecognizer, speechSupported } from '../core/speech.js';
+import { createRecognizer, speechSupported, refreshOnDevice } from '../core/speech.js';
 
 const prose = (cls, text) => h('div', { class: cls }, paragraphs(text).map((x) => h('p', {}, x)));
 
@@ -16,6 +16,7 @@ export function renderSituation(app, params, root) {
   const { subject, moduleId, lessonId } = params;
   const exit = () => app.go(...exitTarget(params));
   const t = app.t;
+  if (speechSupported) refreshOnDevice(app.lang).catch(() => {}); // lazily, never at boot
   const seq = app.navSeq;
   const main = h('main', { class: 'screen situation' }, h('p', { class: 'muted loading' }, '…'));
   let rec = null;

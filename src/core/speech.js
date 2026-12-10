@@ -55,10 +55,31 @@ export async function onDeviceStatus(lang, Ctor = Recognition) {
   } catch { return 'unknown'; }
 }
 const localSeen = {};
-// An automated browser (webdriver) is never asked: asking crashes headless Chromium.
-export async function refreshOnDevice(lang) {
-  if (typeof navigator !== 'undefined' && navigator.webdriver) return 'unknown';
-  const r = await onDeviceStatus(lang); localSeen[lang] = r; return r; }
+const asking = {};
+const SETTLED = new Set(['available', 'unavailable']);
+// Asked lazily, when a spoken round, the conversation, the situation finder or Settings opens; never at boot,
+// so a browser whose check misbehaves cannot stop the app from starting. One question at a time per
+// language, a timeout ('unknown' when the browser does not answer in time), and a settled answer
+// ('available', 'unavailable') is kept for the session. An automated browser (webdriver) is never asked:
+// asking crashed headless Chromium. `fresh` (tests) forgets what was seen before.
+export function refreshOnDevice(lang, { Ctor = Recognition, nav = typeof navigator !== 'undefined' ? navigator : {}, timeoutMs = 2000, fresh = false } = {}) {
+  if (fresh) { delete localSeen[lang]; delete asking[lang]; }
+  try { if (nav && nav.webdriver) return Promise.resolve('unknown'); } catch { return Promise.resolve('unknown'); }
+  if (SETTLED.has(localSeen[lang])) return Promise.resolve(localSeen[lang]);
+  if (asking[lang]) return asking[lang];
+  let timer = null;
+  const late = new Promise((resolve) => { timer = setTimeout(() => resolve('unknown'), timeoutMs); });
+  let ask;
+  try { ask = onDeviceStatus(lang, Ctor); } catch { ask = Promise.resolve('unknown'); }
+  const p = Promise.race([Promise.resolve(ask).catch(() => 'unknown'), late]).then((r) => {
+    clearTimeout(timer);
+    if (asking[lang] === p) delete asking[lang];
+    if (r !== 'unknown' || !localSeen[lang]) localSeen[lang] = r;
+    return localSeen[lang];
+  });
+  asking[lang] = p;
+  return p;
+}
 export const onDeviceKnown = (lang) => localSeen[lang] || 'unknown';
 // The voice lessons use no recognition at all unless on-device recognition is confirmed for the language.
 export const voiceRecognitionAllowed = (status) => status === 'available';

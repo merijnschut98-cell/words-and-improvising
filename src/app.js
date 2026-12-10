@@ -33,7 +33,6 @@ import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
 import { createSyncer, authReturn } from './core/syncer.js';
 import { homeSubject } from './core/today.js';
-import { refreshOnDevice } from './core/speech.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
 import { renderCheck } from './ui/modulecheck.js';
@@ -451,6 +450,4 @@ document.addEventListener('visibilitychange', () => {
     app.go(needsWelcome(app.state) ? 'welcome' : 'home');
   }
 }
-// Ask the browser once whether it can recognise speech on the phone; rounds use it from the next one (never blocks).
-refreshOnDevice(app.lang).catch(() => {});
 window.__app = app; // handy for debugging on device

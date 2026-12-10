@@ -122,3 +122,43 @@ test('voice lessons use recognition only when on-device recognition is confirmed
   for (const s of ['downloadable', 'unavailable', 'unknown', undefined]) assert.equal(voiceRecognitionAllowed(s), false);
   assert.equal(voiceRecognitionAllowed('available'), true);
 });
+
+// Review (Speaking pilot): asking the browser about on-device recognition must never crash or stall a start.
+// It is asked lazily (a round, a conversation, the situation finder or Settings), at most once at a time per
+// language, with a timeout, and never in an automated browser.
+test('refreshOnDevice: a browser that never answers gives "unknown" after the timeout, never a hang', async () => {
+  const { refreshOnDevice } = await import('../src/core/speech.js');
+  const hang = { available: () => new Promise(() => {}) };
+  const t0 = Date.now();
+  assert.equal(await refreshOnDevice('nl', { Ctor: hang, nav: {}, timeoutMs: 30, fresh: true }), 'unknown');
+  assert.ok(Date.now() - t0 < 1000);
+});
+
+test('refreshOnDevice: a throw (even a synchronous one) gives "unknown"; an automated browser is never asked', async () => {
+  const { refreshOnDevice, onDeviceKnown } = await import('../src/core/speech.js');
+  const boom = { available: () => { throw new Error('crash'); } };
+  assert.equal(await refreshOnDevice('en', { Ctor: boom, nav: {}, fresh: true }), 'unknown');
+  let asked = 0;
+  const counted = { available: async () => { asked++; return 'available'; } };
+  assert.equal(await refreshOnDevice('en', { Ctor: counted, nav: { webdriver: true }, fresh: true }), 'unknown');
+  assert.equal(asked, 0);
+  assert.equal(await refreshOnDevice('en', { Ctor: counted, nav: {}, fresh: true }), 'available');
+  assert.equal(onDeviceKnown('en'), 'available');
+});
+
+test('refreshOnDevice: calls at the same time ask the browser once; a settled answer is kept', async () => {
+  const { refreshOnDevice } = await import('../src/core/speech.js');
+  let asked = 0;
+  const slow = { available: () => { asked++; return new Promise((r) => setTimeout(() => r('unavailable'), 20)); } };
+  const [a, b] = await Promise.all([refreshOnDevice('nl', { Ctor: slow, nav: {}, fresh: true }), refreshOnDevice('nl', { Ctor: slow, nav: {} })]);
+  assert.deepEqual([a, b], ['unavailable', 'unavailable']);
+  assert.equal(await refreshOnDevice('nl', { Ctor: slow, nav: {} }), 'unavailable');
+  assert.equal(asked, 1, 'a settled "unavailable" is not asked again');
+});
+
+test('the app does not ask about on-device recognition at boot; a round and Settings ask lazily', async () => {
+  const fs = await import('node:fs');
+  const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.ok(!/^refreshOnDevice\(/m.test(app), 'no top-level call in app.js');
+  for (const f of ['round.js', 'settings.js']) assert.match(fs.readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8'), /refreshOnDevice\(/, f);
+});
