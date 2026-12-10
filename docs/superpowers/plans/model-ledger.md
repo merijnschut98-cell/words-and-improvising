@@ -387,4 +387,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review pm.perform bank | sonnet | 31 | 8.3 min | 255k | 15 rewritten, blueprint aligned; merged |
 | 2026-12-10 | Bank eng.itbasics (writer) | sonnet | 57 | 16.6 min | 330k | 40 items, checks green, sent to review |
 | 2026-12-10 | Bank eng.joining (writer) | sonnet | 72 | 25.8 min | 162k | 48 items, checks green, sent to review |
-| 2026-12-10 | Review eng.itbasics bank | sonnet | ? | ? | ? | 17 rewritten, length cues and key positions fixed, blueprint aligned; merged |
+| 2026-12-10 | Review eng.itbasics bank | sonnet | 56 | 12.9 min | 284k | 17 rewritten, length cues and key positions fixed, blueprint aligned; merged |
+| 2026-12-10 | Bank eng.ot (writer) | sonnet | 40 | 15.5 min | 299k | 42 items, checks green, sent to review |
+| 2026-12-10 | Review eng.joining bank | sonnet | 66 | 19.4 min | 91k | 16 rewritten, 11 reworded, 4 kind conversions, lint cleared, blueprint aligned; merged |
