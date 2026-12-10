@@ -28,7 +28,8 @@ export function moduleModel(state, meta, lang) {
   const title = meta.title[l] || meta.title.en;
   const phaseName = ph && (ph.id === 'all' ? STRINGS[l].phaseAll : (ph.label[l] || ph.label.en));
   return {
-    phase: ph ? STRINGS[l].phasePill(phaseName, title) : null,
+    // a module named after its phase (Measure, Analyse in English) shows the phase once, not "Measure · Measure"
+    phase: ph ? (phaseName === title ? phaseName : STRINGS[l].phasePill(phaseName, title)) : null,
     title: meta.title[l] || meta.title.en,
     // In Dutch, the English name too: he needs both words at work.
     titleEn: l === 'nl' && en && en !== meta.title.nl ? en : null,

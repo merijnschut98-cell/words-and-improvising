@@ -227,4 +227,8 @@ test('module screen pill: "Define · Intake", "Improve · Plan", "Alle fasen · 
   assert.equal(moduleModel(s, byId('pm.lead'), 'nl').phase, null);
   assert.equal(moduleModel(s, byId('eng.machining'), 'en').phase, null);
   assert.equal(STRINGS.nl.phasePill('Define', 'Intake'), 'Define · Intake');
+  // a module named after its phase does not repeat the name ("Measure · Measure" in English)
+  assert.equal(moduleModel(s, byId('pm.measure'), 'nl').phase, 'Measure · Meten');
+  assert.equal(moduleModel(s, byId('pm.measure'), 'en').phase, 'Measure');
+  assert.equal(moduleModel(s, byId('pm.analyse'), 'en').phase, 'Analyse');
 });

@@ -81,12 +81,15 @@ export default {
         "lesson": "pm.measure.map",
         "quote": "Lead time is the elapsed time from start to end, waiting included."
       },
-      "q": "A claim passes four steps with process times of 10, 25, 5 and 20 minutes. It waits 30, 90 and 55 minutes between the steps. What is the lead time of the claim, in minutes?",
-      "number": 235,
-      "tolerance": 0.5,
-      "unit": "minutes",
-      "why": "The process times add up to 10 + 25 + 5 + 20 = 60 minutes and the waits to 30 + 90 + 55 = 175 minutes. Lead time includes the waiting, so 60 + 175 = 235 minutes, of which only 60 is work.",
-      "hint": "Add the process times and the waiting times."
+      "q": "A claim passes four steps with process times of 10, 25, 5 and 20 minutes. It waits 30, 90 and 55 minutes between the steps. Which statement about its lead time is right?",
+      "options": [
+        "Lead time 235 minutes, of which 175 are work and 60 waiting",
+        "Lead time 235 minutes, of which 60 are work and 175 waiting",
+        "Lead time 60 minutes, because waiting is not part of the claim",
+        "Lead time 175 minutes, because the steps overlap with the waits"
+      ],
+      "answer": "Lead time 235 minutes, of which 60 are work and 175 waiting",
+      "why": "Lead time runs from start to end, waiting included: 60 minutes of work (10 + 25 + 5 + 20) plus 175 minutes of waiting (30 + 90 + 55) is 235 minutes. Only a quarter of it is work, which is typical."
     },
     {
       "id": "b5",
@@ -319,12 +322,15 @@ export default {
         "lesson": "pm.measure.plan",
         "quote": "20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten."
       },
-      "q": "A plan runs for 20 working days at 9 requests a day, spread evenly over 3 request types. How many records does each request type get?",
-      "number": 60,
-      "tolerance": 1,
-      "unit": "records",
-      "why": "9 × 20 = 180 records, and 180 ÷ 3 = 60 per type. That is enough to compare the types, but not to split by ten factors.",
-      "hint": "Work out all the records first, then divide by the types."
+      "q": "A plan runs for 20 working days at 9 requests a day, spread evenly over 3 request types. Analyse wants to compare the types and also split each type by 4 regions. What do you tell the sponsor?",
+      "options": [
+        "180 records is enough to split by any number of factors at once",
+        "60 per type is too few to compare the three types with one another",
+        "Collect one type, so that the 180 records can be compared directly",
+        "About 60 per type is enough to compare; 15 per region is thin"
+      ],
+      "answer": "About 60 per type is enough to compare; 15 per region is thin",
+      "why": "9 × 20 = 180 records, so about 60 per type: enough to compare the types. Split again by 4 regions, each group holds about 15, too few to read much from. Extend the period or split by fewer factors."
     },
     {
       "id": "b16",
@@ -372,12 +378,15 @@ export default {
         "lesson": "pm.measure.plan",
         "quote": "Many practitioners want at least 20 events in the baseline; it is a rule of thumb, not a law."
       },
-      "q": "A defect occurs in about 1 of 250 items, which is 0.4%. You want at least 20 defects in the baseline, and the line makes 1,000 items a day. How many working days do you need?",
-      "number": 5,
-      "tolerance": 0.1,
-      "unit": "working days",
-      "why": "20 ÷ 0.004 = 5,000 items, and 5,000 ÷ 1,000 = 5 working days.",
-      "hint": "Work out the number of items you must inspect first."
+      "q": "A defect occurs in about 1 of 250 items. You want at least 20 defects in the baseline, and the line makes 1,000 items a day. Which collection period do you plan?",
+      "options": [
+        "About 5 working days: 5,000 items give about 20 defects",
+        "One working day: 1,000 items is a large enough sample to judge",
+        "Half a working day: 20 defects need 500 items",
+        "About 20 working days: one defect per working day"
+      ],
+      "answer": "About 5 working days: 5,000 items give about 20 defects",
+      "why": "At 1 in 250, 20 defects need about 20 × 250 = 5,000 items, and at 1,000 a day that is 5 working days. One day gives only about 4 defects; rare events need far more items than common ones."
     },
     {
       "id": "b19",
@@ -471,12 +480,15 @@ export default {
         "lesson": "pm.measure.delivery",
         "quote": "If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse."
       },
-      "q": "The claims desk has 60 open claims and closes 20 a week. After the cut-over to a new system it still has 60 open, but closes only 15 a week. By how many weeks does the lead time rise?",
-      "number": 1,
-      "tolerance": 0.1,
-      "unit": "weeks",
-      "why": "60 ÷ 20 = 3 weeks before and 60 ÷ 15 = 4 weeks after, so the lead time rises by 1 week. The cut-over must be judged against the criterion, even though the open work did not grow.",
-      "hint": "Work out the lead time before and after as open work ÷ throughput."
+      "q": "The claims desk has 60 open claims and closes 20 a week. After the cut-over to a new system it still has 60 open, but closes only 15 a week. The acceptance criterion says the lead time may not get longer. What do you conclude?",
+      "options": [
+        "The lead time stays 3 weeks, because the open work did not grow",
+        "Lead time goes from 3 to 4 weeks, so the criterion is missed",
+        "The lead time falls, because fewer claims are closed per week",
+        "Nothing yet: lead time changes when the open work changes, not before"
+      ],
+      "answer": "Lead time goes from 3 to 4 weeks, so the criterion is missed",
+      "why": "By Little’s law lead time is open work divided by throughput: 60 ÷ 20 = 3 weeks before and 60 ÷ 15 = 4 weeks after. The pile stayed the same, but it drains more slowly, so the cut-over fails the criterion."
     },
     {
       "id": "b44",
@@ -573,21 +585,23 @@ export default {
       "id": "b23",
       "topic": "flow",
       "level": 1,
+      "variant": "pm.measure.flowbasics#r2",
       "source": {
         "lesson": "pm.measure.flowbasics",
         "quote": "If 90 of 100 requests pass the check at once, the FPY of that step is 90%."
       },
-      "q": "A packing desk prepares 200 parcels. For 30 of them the label or the contents must be corrected before they can leave. What is the first pass yield of packing, in percent?",
+      "q": "A packing desk prepares 200 parcels. 170 leave right the first time; for the other 30 the label or the contents must be corrected. What is the first pass yield of packing, in percent?",
       "number": 85,
       "tolerance": 0.1,
       "unit": "%",
-      "why": "200 − 30 = 170 parcels were right at once, and 170 ÷ 200 = 0.85, so 85%. The 30 corrected parcels are hidden rework.",
-      "hint": "Count the parcels that were right the first time, then divide by all parcels."
+      "why": "170 ÷ 200 = 0.85, so 85%. The 30 corrected parcels are hidden rework.",
+      "hint": "Divide the parcels that were right at once by all parcels."
     },
     {
       "id": "b24",
       "topic": "flow",
       "level": 2,
+      "variant": "pm.measure.little#r0",
       "source": {
         "lesson": "pm.measure.little",
         "quote": "With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks."
@@ -607,12 +621,15 @@ export default {
         "lesson": "pm.measure.little",
         "quote": "Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere."
       },
-      "q": "Three steps pass 96%, 92% and 90% of their items first time. What is the rolled throughput yield, in percent?",
-      "number": 79.5,
-      "tolerance": 0.2,
-      "unit": "%",
-      "why": "You multiply: 0.96 × 0.92 × 0.90 = 0.7949, so about 79.5%. Roughly 1 item in 5 needs rework somewhere.",
-      "hint": "Multiply the three yields as fractions."
+      "q": "A team leader reports: “Our three steps pass 96%, 92% and 90% of their items first time, so about 93% of the items go through without any rework.” What do you reply?",
+      "options": [
+        "That is right: the rolled yield is the average of the steps",
+        "Take the lowest step: 90% go through all three right first time",
+        "That is the average; multiplied, only about 80% get through clean",
+        "Take the highest step: 96% go through, since every item passes it"
+      ],
+      "answer": "That is the average; multiplied, only about 80% get through clean",
+      "why": "Rolled throughput yield multiplies the first pass yields: 0.96 × 0.92 × 0.90 ≈ 0.79, so about 80%. Averaging hides that an item must pass every step; about 1 item in 5 needs rework somewhere."
     },
     {
       "id": "b26",
@@ -648,14 +665,14 @@ export default {
         "The share of customer complaints about the advice given",
         "The share of callbacks made within 4 working hours",
         "The % of calls logged with a complete customer number",
-        "The number of calls received per day"
+        "The number of callback requests received per day"
       ],
       "answers": [
         "The share of customers who have to call again about the same problem",
         "The overtime hours of the service agents",
         "The share of customer complaints about the advice given"
       ],
-      "why": "A balancing measure watches what could get worse: repeat calls, overtime and complaints about the advice. The share within 4 hours is the outcome measure, the complete customer number is a process measure and the calls received is volume."
+      "why": "A balancing measure watches what could get worse: repeat calls, overtime and complaints about the advice. The share within 4 hours is the outcome measure, the complete customer number is a process measure and the number of callback requests per day is volume."
     },
     {
       "id": "b28",
@@ -665,12 +682,15 @@ export default {
         "lesson": "pm.measure.metrics",
         "quote": "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method)."
       },
-      "q": "The sponsor wants to promise a quote time that 85% of orders meet. In the baseline of 60 order lead times, sorted from low to high, the 85th percentile by nearest rank is the 51st value: 14 working days. No two lead times are equal. How many of the 60 orders took longer than 14 working days?",
-      "number": 9,
-      "tolerance": 0.1,
-      "unit": "orders",
-      "why": "The 51st value is the last one within the promise, so 60 − 51 = 9 orders are longer. That is 15%, the share the 85th percentile leaves out.",
-      "hint": "Count the values after the 51st."
+      "q": "The sponsor wants to promise a quote time that 85% of orders meet. In the baseline of 60 order lead times, sorted from low to high, the 85th percentile by nearest rank is the 51st value: 14 working days. No two lead times are equal. What can you tell the sponsor?",
+      "options": [
+        "51 of the 60 orders took longer than 14 working days",
+        "85% of the orders took 14 working days to the day",
+        "The average lead time of the 60 orders is 14 working days",
+        "9 of the 60 orders, 15%, took longer than 14 working days"
+      ],
+      "answer": "9 of the 60 orders, 15%, took longer than 14 working days",
+      "why": "The 51st value is the last one within 14 days, so 60 − 51 = 9 orders take longer: the 15% the 85th percentile leaves out. A percentile says nothing about the average or about one exact value."
     },
     {
       "id": "b29",
@@ -680,12 +700,15 @@ export default {
         "lesson": "pm.measure.money",
         "quote": "At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once."
       },
-      "q": "An invoice team finishes 40 invoices a day, and every open invoice ties up 150 euro of unpaid cash. A project cuts the lead time from 10 to 7 days at the same output. How many euro of cash is freed once?",
-      "number": 18000,
-      "tolerance": 100,
-      "unit": "euro",
-      "why": "Work in progress is output × lead time: 40 × 10 = 400 invoices before and 40 × 7 = 280 after. That is 120 fewer open invoices, and 120 × 150 = 18,000 euro, released once and not every year.",
-      "hint": "Multiply output by lead time for the work in progress before and after, then value the difference."
+      "q": "An invoice team finishes 40 invoices a day, and every open invoice ties up 150 euro of unpaid cash. A project cuts the lead time from 10 to 7 days at the same output. Which claim do you agree with the controller?",
+      "options": [
+        "18,000 euro of cash freed once, from 120 fewer open invoices",
+        "18,000 euro saved per year, from 120 fewer open invoices",
+        "60,000 euro freed once, because the 400 open invoices get paid",
+        "6,000 euro freed once: 40 invoices a day at 150 euro apiece"
+      ],
+      "answer": "18,000 euro of cash freed once, from 120 fewer open invoices",
+      "why": "Open work is output × lead time: 400 invoices before, 280 after, so 120 fewer at 150 euro is 18,000 euro. That cash is released once; the yearly effect is only the cost of capital on it."
     },
     {
       "id": "b30",
@@ -781,16 +804,17 @@ export default {
       "id": "b34",
       "topic": "trust",
       "level": 2,
+      "variant": "pm.measure.agree#r0",
       "source": {
         "lesson": "pm.measure.agree",
         "quote": "Count the agreement: 17 of 20 the same is 85%."
       },
-      "q": "Two inspectors grade 50 photos of damaged parcels as minor or major, and they give a different grade to 7 of them. What is the agreement, in percent?",
+      "q": "Two inspectors grade the same 50 photos of damaged parcels as minor or major. They give the same grade to 43 of them. What is the agreement, in percent?",
       "number": 86,
       "tolerance": 0.1,
       "unit": "%",
-      "why": "They agree on 50 − 7 = 43 photos, and 43 ÷ 50 = 0.86, so 86%.",
-      "hint": "Subtract the photos they differ on, then divide by all photos."
+      "why": "43 ÷ 50 = 0.86, so 86%. Look at the 7 photos they graded differently to sharpen the definitions of minor and major.",
+      "hint": "Divide the photos they agree on by all photos."
     },
     {
       "id": "b35",
@@ -856,12 +880,15 @@ export default {
         "lesson": "pm.measure.capability",
         "quote": "If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million."
       },
-      "q": "A baseline of 250 claim decisions shows 40,000 defects per million opportunities against the requirement of a decision within 5 working days. How many of the 250 decisions were late?",
-      "number": 10,
-      "tolerance": 0.5,
-      "unit": "decisions",
-      "why": "40,000 per million is 4%, and 4% of 250 is 10 decisions. DPMO is the share of items that miss the requirement, scaled to a million.",
-      "hint": "Scale 40,000 per million back to a percentage first."
+      "q": "A baseline of 250 claim decisions shows 40,000 defects per million opportunities against the requirement of a decision within 5 working days. What does this baseline tell you?",
+      "options": [
+        "40 of the 250 decisions were late, which is 16%",
+        "4% of the decisions were late: 10 of the 250",
+        "0.4% of the decisions were late: 1 of the 250",
+        "96% of the decisions were late against the rule"
+      ],
+      "answer": "4% of the decisions were late: 10 of the 250",
+      "why": "40,000 per million is 4%, and 4% of 250 is 10 late decisions. DPMO is the share that misses the requirement, scaled to a million; the other 96% were on time."
     },
     {
       "id": "b39",

@@ -602,3 +602,39 @@ test('checkBankItem refuses the text "undefined" or "null" anywhere in an item (
   has(checkBankItem({ ...it, q: 'undefined' }, meta, lessons.en, 'en'), /undefined or null as text/);
   has(checkBankItem({ ...it, why: 'null' }, meta, lessons.en, 'en'), /undefined or null as text/);
 });
+
+// ---- pm.measure and pm.analyse: the DMAIC banks (Merijn, 7 and 8 Dec: Projects keeps simple project-lead sums, but typing is rare on a phone) ----
+
+for (const [id, size] of [['pm.measure', 45], ['pm.analyse', 40]]) {
+  test(`${id} bank: spread over topics and levels, kinds and keys balanced, lint clean, only a few one-step sums`, async () => {
+    assert.ok(BANKS.includes(id), `${id} is in banklist.js`);
+    const { MODULES, loadModule } = await import('../src/content/courses/index.js');
+    const m = MODULES.find((x) => x.id === id);
+    for (const lang of ['en', 'nl']) {
+      const { items } = (await import(`../src/content/courses/banks/${id}.${lang}.js`)).default;
+      assert.equal(items.length, size, `${lang}: ${size} items`);
+      for (const t of m.topics) {
+        const mine = items.filter((x) => x.topic === t.id);
+        assert.ok(new Set(mine.map(kindOf)).size >= 3, `${lang} ${t.id}: at least 3 kinds`);
+        for (const level of [1, 2, 3, 4]) assert.ok(mine.filter((x) => x.level === level).length >= MIN_PER_TOPIC_LEVEL, `${lang} ${t.id} level ${level}`);
+      }
+      assert.deepEqual([...new Set(items.map(kindOf))].sort(), [...KINDS].sort(), `${lang}: every kind is used`);
+      // a few simple sums: at most 4 calculation items, and no typed item at level 4 (the senior level judges, it does not compute)
+      const calc = calcItems(items);
+      assert.ok(calc.length <= 4, `${lang}: ${calc.length} calculation items (${calc.map((x) => x.id).join(', ')}); at most 4`);
+      assert.deepEqual(calc.filter((x) => x.level === 4).map((x) => x.id), [], `${lang}: no calculation at level 4`);
+      const single = items.filter((x) => Array.isArray(x.options) && x.answer !== undefined);
+      const lens = (x) => x.options.map((o) => o.length);
+      const longest = single.filter((x) => { const l = lens(x); const k = l[x.options.indexOf(x.answer)]; const s = [...l].sort((a, b) => b - a); return k === s[0] && s[0] > s[1]; });
+      assert.ok(longest.length / single.length <= 0.2, `${lang}: key strictly longest in ${longest.length} of ${single.length}`);
+      for (const x of single) {
+        const l = lens(x); const at = x.options.indexOf(x.answer);
+        assert.ok(l[at] <= 1.2 * Math.max(...l.filter((_, i) => i !== at)), `${lang} ${x.id}: key over 1.2x the next option`);
+      }
+      const pos = [0, 1, 2, 3].map((p) => single.filter((x) => x.options.indexOf(x.answer) === p).length);
+      assert.ok(pos.every((n) => n / single.length >= 0.15 && n / single.length <= 0.35), `${lang}: key positions ${pos}`);
+      const found = lintBank({ items }, m, lang, (await loadModule(m.subject, m.id, lang)).lessons).map((f) => `${f.id} ${f.rule}: ${f.detail || ''}`);
+      assert.deepEqual(found, [], `${lang}: lint`);
+    }
+  });
+}

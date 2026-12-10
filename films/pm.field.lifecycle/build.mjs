@@ -1,9 +1,12 @@
 // Dev tool, not shipped. Builds the field film "Een project van begin tot eind /
 // A project from start to finish" (pm.field.lifecycle), the first field film
-// (v17): the level above the module intros. It places the seven modules of the
-// lifecycle field (FIELDS in src/content/courses/index.js: approach, intake, plan,
-// formats, run, land, close) on one road and says, per station, what happens there and what
-// goes wrong without it. The map, not a lesson: no calculations, one number.
+// (v17): the level above the module intros. It places the nine modules of the
+// lifecycle field (FIELDS in src/content/courses/index.js: approach, intake, measure,
+// analyse, plan, run, land, close, and formats as the toolbox beside the road) on one road
+// and says, per station, what happens there and what goes wrong without it. The map, not a
+// lesson: no calculations, few numbers. DMAIC rebuild (Dec): the scene list below is the
+// first version's; the current order is the SAY list further down (s4 Meten, s5 Analyseren,
+// then plan, run, land, close, the toolbox, the map).
 //
 //   node films/pm.field.lifecycle/build.mjs            build the page
 //   node films/pm.field.lifecycle/build.mjs --audit    build, then report pace, terms and words

@@ -80,12 +80,15 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Vermenigvuldig score en gewicht en tel op per kandidaat."
       },
-      "q": "Twee uitkomsten scoren de kandidaat-oorzaken van late leveringen: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” scoort 7 en 2, “fout adres” scoort 4 en 9. Wat is het totaal van de kandidaat die bovenaan staat?",
-      "number": 46,
-      "tolerance": 0.5,
-      "unit": "",
-      "why": "Late ophaling: 7 × 6 + 2 × 2 = 42 + 4 = 46. Fout adres: 4 × 6 + 9 × 2 = 24 + 18 = 42. Late ophaling staat bovenaan met 46, omdat het zware gewicht op betrouwbaarheid het meest telt.",
-      "hint": "Reken het totaal van beide kandidaten uit en neem het hoogste."
+      "q": "Twee uitkomsten scoren de kandidaat-oorzaken van late leveringen: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” scoort 7 en 2, “fout adres” scoort 4 en 9. Welke kandidaat staat bovenaan?",
+      "options": [
+        "Fout adres: 13 punten tegen 9 voor late ophaling",
+        "Late ophaling: 46 punten tegen 42 voor fout adres",
+        "Fout adres: 62 punten tegen 26 voor late ophaling",
+        "Geen van beide: met het gewicht erbij zijn de totalen gelijk"
+      ],
+      "answer": "Late ophaling: 46 punten tegen 42 voor fout adres",
+      "why": "Vermenigvuldig elke score met zijn gewicht en tel op: late ophaling 7 × 6 + 2 × 2 = 46, fout adres 4 × 6 + 9 × 2 = 42. De kale scores optellen (13 tegen 9) of de gewichten omdraaien keert de volgorde om."
     },
     {
       "id": "b5",
@@ -262,16 +265,17 @@ export default {
       "id": "b13",
       "topic": "pareto",
       "level": 1,
+      "variant": "pm.analyse.pareto#r0",
       "source": {
         "lesson": "pm.analyse.pareto",
         "quote": "Na twee staven zit de lijn op 61%, na drie op 76%: daar buigt ze af, want de volgende staven voegen minder dan 12 procentpunt toe."
       },
-      "q": "Een pareto van 80 klachten heeft “late levering” met 32 klachten, “beschadigde goederen” met 24 en vier kleinere staven. Op welk opgeteld percentage zit de lijn na de tweede staaf?",
+      "q": "Een pareto van 80 klachten: de eerste twee staven, late levering en beschadigde goederen, hebben samen 56 klachten. Waar staat de opgetelde lijn na de tweede staaf, in procent?",
       "number": 70,
       "tolerance": 0.5,
       "unit": "%",
-      "why": "32 + 24 = 56 en 56 ÷ 80 = 0,70, dus 70%. De lijn telt de staven van links naar rechts op en deelt door het totaal.",
-      "hint": "Tel de eerste twee staven op en deel door 80."
+      "why": "56 ÷ 80 = 0,70, dus 70%. De lijn telt de staven van links naar rechts op en deelt door het totaal.",
+      "hint": "Deel de klachten van de eerste twee staven door het totaal."
     },
     {
       "id": "b14",
@@ -300,11 +304,11 @@ export default {
         "lesson": "pm.analyse.split",
         "quote": "Stratificeren is de gegevens opdelen naar een factor, om te zien of het probleem zich ophoopt in één groep."
       },
-      "q": "Van 40 retouren komen er 30 uit de nachtdienst, die 25% van alle orders verwerkt. Welk percentage van de retouren komt uit de nachtdienst?",
+      "q": "Van 50 retouren komen er 35 uit de nachtdienst, die 20% van alle orders verwerkt. Welk percentage van de retouren komt uit de nachtdienst?",
       "number": 75,
       "tolerance": 0.5,
       "unit": "%",
-      "why": "30 ÷ 40 = 0,75, dus 75% van de retouren uit 25% van de orders: een ophoping die om uitleg vraagt.",
+      "why": "35 ÷ 50 = 0,70, dus 70% van de retouren komt uit 20% van de orders: een concentratie die om uitleg vraagt.",
       "hint": "Deel 30 door 40."
     },
     {
@@ -315,15 +319,15 @@ export default {
         "lesson": "pm.analyse.split",
         "quote": "Heb je vrije tekst, lees dan een steekproef van 30 records en bouw de categorieën uit wat je ziet; laat een tweede persoon tien records indelen om te controleren dat het eens is."
       },
-      "q": "Je hebt 150 records met een vrije-tekstreden. Hoe bouw je de categorieën voor een pareto?",
+      "q": "Je bouwde zes categorieën voor een pareto uit een steekproef van 30 records met vrije tekst. Een tweede persoon deelt tien records in en zet er vier in een andere categorie dan jij. Wat doe je nu?",
       "options": [
-        "Je neemt de categorieën uit de procedure, want die zijn afgesproken",
-        "Je telt de woorden die het vaakst voorkomen en maakt een staaf per woord, zodat je niets hoeft te bedenken",
-        "Je laat de ervaren planner de records indelen, want die kent het werk",
-        "Je leest 30 records, bouwt de categorieën uit wat je ziet en laat een tweede tien records indelen"
+        "Toch tellen: tien records zijn te weinig om de categorieën te beoordelen",
+        "De keuzes van de tweede persoon nemen, want een frisse blik is objectiever",
+        "De vier betwiste records in een staaf “overig” zetten en doorgaan",
+        "De definities scherper maken waar jullie verschillen, en opnieuw toetsen"
       ],
-      "answer": "Je leest 30 records, bouwt de categorieën uit wat je ziet en laat een tweede tien records indelen",
-      "why": "Categorieën uit de data met een controle door een tweede persoon zijn te herhalen. Woorden tellen, één oordeel of de procedure laten de werkelijke redenen buiten beeld."
+      "answer": "De definities scherper maken waar jullie verschillen, en opnieuw toetsen",
+      "why": "Vier van de tien verschillend betekent dat de categorieën nog niet helder genoeg zijn om te tellen. Maak de definities scherper waar jullie verschillen en toets opnieuw op nieuwe records. Nu tellen, het oordeel van één persoon nemen of de onenigheid in “overig” verstoppen geeft een onbetrouwbare pareto."
     },
     {
       "id": "b17",
@@ -377,12 +381,15 @@ export default {
         "lesson": "pm.analyse.rescope",
         "quote": "Toets het doel aan de pareto."
       },
-      "q": "Het doel is het herwerk terug te brengen van 60 uur per week naar 30. De pareto van het herwerk zet de grootste oorzaak op 22% van de uren en de tweede op 14%. Als je beide oorzaken helemaal wegnam, hoeveel uur herwerk bleef er dan over?",
-      "number": 38.4,
-      "tolerance": 0.2,
-      "unit": "uur",
-      "why": "22% + 14% = 36%, en 36% van 60 is 21,6 uur. 60 − 21,6 = 38,4 uur blijft over, boven het doel van 30, dus deze twee oorzaken halen het niet: stel het doel bij of kijk naar meer oorzaken.",
-      "hint": "Neem het aandeel van de twee staven van 60 uur en trek het af."
+      "q": "Het doel is het herwerk terug te brengen van 60 uur per week naar 30. De pareto van het herwerk zet de grootste oorzaak op 22% van de uren en de tweede op 14%. Wat betekent dit voor het doel?",
+      "options": [
+        "Het doel wordt gehaald: samen zijn de twee oorzaken meer dan de helft van het gat",
+        "Het doel wordt gehaald zolang beide oorzaken binnen de timebox weg zijn",
+        "Er valt niets te zeggen tot de pareto opnieuw gemeten is",
+        "Er blijft zo’n 38 uur over, boven 30: neem meer oorzaken of verschuif het doel"
+      ],
+      "answer": "Er blijft zo’n 38 uur over, boven 30: neem meer oorzaken of verschuif het doel",
+      "why": "22% + 14% = 36% van 60 uur is zo’n 22 uur, dus ook met beide oorzaken weg blijft er zo’n 38 uur over, boven het doel van 30. Neem dat mee naar de tollgate: pak meer oorzaken aan of stel het doel bij."
     },
     {
       "id": "b20",
@@ -477,12 +484,15 @@ export default {
         "lesson": "pm.analyse.evidence",
         "quote": "Zet het aandeel te late aanvragen per groep naast elkaar, met dezelfde definitie van “te laat”."
       },
-      "q": "De dagploeg handelde 300 orders af met 30 fouten. De nachtploeg handelde 80 orders af met 12 fouten. Met hoeveel procentpunt is het foutenpercentage van de nachtploeg hoger dan dat van de dagploeg?",
-      "number": 5,
-      "tolerance": 0.2,
-      "unit": "punten",
-      "why": "Dag: 30 ÷ 300 = 10%. Nacht: 12 ÷ 80 = 15%. Het verschil is 5 procentpunt. Je deelt per groep door het aantal van die groep, zodat de groepen vergelijkbaar zijn.",
-      "hint": "Reken eerst het foutenpercentage per ploeg uit."
+      "q": "De dagploeg handelde 300 orders af met 30 fouten. De nachtploeg handelde 80 orders af met 12 fouten. Wat laat de vergelijking zien?",
+      "options": [
+        "Nacht 15% tegen dag 10%: 5 punten hoger per order",
+        "Dag is slechter: 30 fouten tegen 12 voor de nachtploeg",
+        "De ploegen zijn gelijk: beide maken bij een deel van hun orders fouten",
+        "Nacht 12% tegen dag 30%: de nacht maakt minder fouten"
+      ],
+      "answer": "Nacht 15% tegen dag 10%: 5 punten hoger per order",
+      "why": "Vergelijk percentages, geen aantallen: dag 30 ÷ 300 = 10%, nacht 12 ÷ 80 = 15%. Per afgehandelde order maakt de nachtploeg meer fouten, al is het aantal lager omdat die minder orders afhandelt."
     },
     {
       "id": "b25",
@@ -529,16 +539,16 @@ export default {
         "quote": "De sterkste toets is de oorzaak aan en uit zetten, met een voorspelling vooraf."
       },
       "kind": "best",
-      "q": "Je wilt weten of een nieuw intakeformulier retouren verlaagt. Je kunt het drie weken invoeren en weer weghalen. Wat is de beste toets?",
+      "q": "Een nieuw intakeformulier ging drie weken aan, één week uit en weer aan, met de voorspelling dat de retouren zouden dalen. De retouren gingen van 20% naar 12%, terug naar 19% in de week zonder en weer naar 11%, bij gelijk volume. Het formulier is goedkoop te veranderen. Wat is de beste conclusie?",
       "options": [
-        "De retouren van de drie weken vergelijken met dezelfde weken vorig jaar, omdat het seizoen dan gelijk is",
-        "Drie weken invoeren met een voorspelling vooraf en het retourpercentage vergelijken met ervoor en erna",
-        "De planners vragen of het formulier helpt",
-        "Het formulier blijvend invoeren en na een jaar de retouren vergelijken"
+        "Enig bewijs: herhaal het aan en uit zetten nog een keer voordat je iets besluit",
+        "Goed bewijs: de retouren volgden de schakelaar bij gelijk volume; maak het standaard",
+        "Geen bewijs: de planners is niet gevraagd of het formulier hen helpt",
+        "Nog geen bewijs: drie weken is te kort, verzamel eerst een jaar data voordat je besluit"
       ],
-      "answer": "Drie weken invoeren met een voorspelling vooraf en het retourpercentage vergelijken met ervoor en erna",
-      "close": "De retouren van de drie weken vergelijken met dezelfde weken vorig jaar, omdat het seizoen dan gelijk is",
-      "why": "Aan en uit met een voorspelling toont of het effect de schakelaar volgt. Dezelfde weken vorig jaar is het naaste alternatief en wint als je niet kunt terugdraaien en het seizoen stabiel is; een vraag aan planners is mening en een jaar wachten is te traag en te vervuild."
+      "answer": "Goed bewijs: de retouren volgden de schakelaar bij gelijk volume; maak het standaard",
+      "close": "Enig bewijs: herhaal het aan en uit zetten nog een keer voordat je iets besluit",
+      "why": "Het effect volgde de schakelaar twee keer, zoals voorspeld, bij gelijk volume: dat is de sterkste eenvoudige toets. Herhalen is het naaste alternatief en wint als het besluit duur of moeilijk terug te draaien is; een goedkoop formulier kan standaard worden terwijl je blijft meten. Meningen of een jaar passieve data voegen weinig toe."
     },
     {
       "id": "b28",
@@ -566,12 +576,15 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "Bij de fasepoort van Analyse past de bewijslast bij de kosten van het besluit; je toont onzekerheid eerlijk en vraagt de sponsor vijf besluiten."
       },
-      "q": "Een proef van tien weken gebruikt twee tijdelijke planners tegen € 1.200 per week per persoon, plus één extra softwarelicentie van € 300 voor de hele proef. Hoeveel kost de proef in totaal, in euro’s?",
-      "number": 24300,
-      "tolerance": 100,
-      "unit": "€",
-      "why": "De planners kosten 2 × 1.200 × 10 = 24.000 en de licentie 300, samen € 24.300. Dat is de prijs van het besluit waar de proef over informeert en dat bepaalt hoeveel bewijs je nodig hebt.",
-      "hint": "Reken de kosten van de planners over alle tien weken uit en tel de licentie erbij."
+      "q": "Een proef van tien weken met twee tijdelijke planners kost zo’n € 24.300. Hij onderbouwt het aannemen van drie vaste planners, zo’n € 285.000 per jaar en moeilijk terug te draaien. De sponsor wil de proef overslaan om het geld te besparen. Wat antwoord je?",
+      "options": [
+        "Overslaan: € 24.300 is veel geld voor een project van deze omvang",
+        "Doen als de analyse tot nu toe nauwelijks data heeft",
+        "Doen: minder dan een tiende van een jaar koopt bewijs voor een blijvende keuze",
+        "Overslaan: een proef verandert zelden een besluit dat de sponsor toch al wil nemen"
+      ],
+      "answer": "Doen: minder dan een tiende van een jaar koopt bewijs voor een blijvende keuze",
+      "why": "De bewijslast volgt de kosten van het besluit. € 24.300 is minder dan een tiende van één jaar van de vaste krachten, en dat besluit is moeilijk terug te draaien, dus de proef is een goedkope verzekering, ook als de analyse al die kant op wijst."
     },
     {
       "id": "b30",
@@ -648,12 +661,15 @@ export default {
         "lesson": "pm.analyse.valueadd",
         "quote": "Deel ook door de doorlooptijd: dat is meestal een klein getal."
       },
-      "q": "Een intake heeft vier stappen van 10, 5, 20 en 15 minuten werk. Alleen de stap van 20 minuten voegt waarde toe voor de klant. Welk percentage van de bewerkingstijd is waarde toevoegend?",
-      "number": 40,
-      "tolerance": 0.2,
-      "unit": "%",
-      "why": "De bewerkingstijd is 10 + 5 + 20 + 15 = 50 minuten en 20 ÷ 50 = 0,40, dus 40%. Dat is het aandeel van het werk; het aandeel van de doorlooptijd is door het wachten veel kleiner.",
-      "hint": "Tel de vier stappen op en deel de waarde toevoegende stap door dat totaal."
+      "q": "Een intake heeft vier stappen van 10, 5, 20 en 15 minuten werk, en de doorlooptijd is twee werkdagen. Alleen de stap van 20 minuten voegt waarde toe voor de klant. Welke uitspraak klopt?",
+      "options": [
+        "25% van het werk voegt waarde toe, want één stap van de vier doet dat",
+        "40% van het werk voegt waarde toe, en een veel kleiner deel van de doorlooptijd",
+        "40% van de doorlooptijd voegt waarde toe, want de wachttijd telt niet mee als tijd",
+        "Geen stap voegt waarde toe tot het wachten is weggenomen"
+      ],
+      "answer": "40% van het werk voegt waarde toe, en een veel kleiner deel van de doorlooptijd",
+      "why": "Het werk is 10 + 5 + 20 + 15 = 50 minuten, en 20 daarvan voegen waarde toe: 40% van het werk. Afgezet tegen twee werkdagen doorlooptijd is het waarde toevoegende deel maar een paar procent. Tel minuten, geen stappen."
     },
     {
       "id": "b34",
@@ -663,12 +679,15 @@ export default {
         "lesson": "pm.analyse.waiting",
         "quote": "Komen aanvragen gelijkmatig binnen en pakt ontwerp ze eens per week op, dan wacht een aanvraag gemiddeld de helft van vijf werkdagen: 2,5 dagen, 20 uur."
       },
-      "q": "Een koerier haalt pakketten om de 3 uur op bij een depot en de pakketten komen gelijkmatig binnen. Als de koerier om de 90 minuten komt, met hoeveel minuten daalt dan de gemiddelde wachttijd op de ophaling?",
-      "number": 45,
-      "tolerance": 0.5,
-      "unit": "minuten",
-      "why": "De helft van 180 minuten is 90 minuten; de helft van 90 minuten is 45. De gemiddelde wachttijd daalt met 45 minuten: het interval halveren halveert de wachttijd.",
-      "hint": "De gemiddelde wachttijd is het halve interval, ervoor en erna."
+      "q": "Een koerier haalt pakketten om de 3 uur op bij een depot en de pakketten komen gelijkmatig binnen. Wat gebeurt er met de gemiddelde wachttijd op de ophaling als de koerier om de 90 minuten komt?",
+      "options": [
+        "Die halveert, van 90 naar 45 minuten",
+        "Die blijft 90 minuten: de pakketten komen nog even snel binnen",
+        "Die daalt met 90 minuten, tot helemaal geen wachttijd",
+        "Die verdubbelt, omdat de koerier twee keer zo vaak komt"
+      ],
+      "answer": "Die halveert, van 90 naar 45 minuten",
+      "why": "Bij gelijkmatige aankomst wacht een pakket gemiddeld de helft van de tussentijd: de helft van 180 minuten is 90, de helft van 90 is 45. Halveer je de tussentijd, dan halveer je het wachten op de batch."
     },
     {
       "id": "b35",
@@ -714,12 +733,15 @@ export default {
         "lesson": "pm.analyse.constraint",
         "quote": "Die eerste factor is 1 bij 50%, 4 bij 80%, 9 bij 90% en 19 bij 95%."
       },
-      "q": "Hoe groot is de factor bezetting ÷ (1 − bezetting) bij een bezetting van 85%, op één decimaal?",
-      "number": 5.7,
-      "tolerance": 0.1,
-      "unit": "",
-      "why": "0,85 ÷ 0,15 = 5,67, afgerond 5,7. Het ligt tussen 4 bij 80% en 9 bij 90%.",
-      "hint": "Deel 0,85 door 0,15."
+      "q": "Een planningsmanager zegt: “We draaien op 85% bezetting, dus we hebben nog 15% speling. De wachtrij kan het probleem niet zijn.” Welk antwoord past bij de factor bezetting ÷ (1 − bezetting)?",
+      "options": [
+        "Bij 85% is de factor 0,85, dus het wachten ligt onder de bewerkingstijd",
+        "Bij 85% is de factor zo’n 5,7, tegen 1 bij 50%: de wachtrij is lang",
+        "De factor telt pas boven 100%, als de vraag de capaciteit overstijgt",
+        "Bij 85% is de factor 15, de speling in procent, dus de rij is kort"
+      ],
+      "answer": "Bij 85% is de factor zo’n 5,7, tegen 1 bij 50%: de wachtrij is lang",
+      "why": "0,85 ÷ 0,15 ≈ 5,7, tussen 4 bij 80% en 9 bij 90%. Het gemiddelde wachten is al een veelvoud van dat bij 50%, dus 15% speling is geen reden om de wachtrij uit te sluiten."
     },
     {
       "id": "b38",
@@ -775,12 +797,15 @@ export default {
         "lesson": "pm.analyse.future",
         "quote": "Ruimte kost geld en koopt doorlooptijd."
       },
-      "q": "Bij een bezetting van 90% heeft een stap een gemiddelde wachttijd van 6 dagen. De wachttijd groeit met de factor bezetting ÷ (1 − bezetting), die 9 is bij 90% en 3 bij 75%. Welke wachttijd verwacht je bij 75%, voor hetzelfde werk?",
-      "number": 2,
-      "tolerance": 0.1,
-      "unit": "dagen",
-      "why": "De factor daalt van 9 naar 3, dus tot een derde, en de wachttijd daalt mee: 6 ÷ 3 = 2 dagen. Dat koopt de ruimte, tegen de prijs van de uren die onbenut blijven.",
-      "hint": "Deel de wachttijd door dezelfde verhouding als de twee factoren."
+      "q": "Bij een bezetting van 90% heeft een stap een gemiddelde wachttijd van 6 dagen. De wachttijd groeit met de factor bezetting ÷ (1 − bezetting), die 9 is bij 90% en 3 bij 75%. Wat verwacht je bij 75%, voor hetzelfde werk?",
+      "options": [
+        "Zo’n 5 dagen: de bezetting daalt een zesde, het wachten dus ook",
+        "6 dagen: onder 100% bezetting hangt het wachten er niet van af",
+        "Zo’n 3 dagen: het wachten halveert als de bezetting 15 punten daalt",
+        "Zo’n 2 dagen: de factor daalt tot een derde, betaald met lege uren"
+      ],
+      "answer": "Zo’n 2 dagen: de factor daalt tot een derde, betaald met lege uren",
+      "why": "De factor daalt van 9 naar 3, tot een derde, en het wachten daalt mee: 6 ÷ 3 = 2 dagen. Dat koopt reservecapaciteit, tegen de prijs van uren die onbenut blijven, dus leg beide aan de sponsor voor."
     }
   ]
 };

@@ -80,12 +80,15 @@ export default {
         "lesson": "pm.analyse.choose",
         "quote": "Multiply score by weight and add up per candidate."
       },
-      "q": "Two outputs score the candidate causes of late deliveries: delivery reliability (weight 6) and cost of rework (weight 2). “Late pickup” scores 7 and 2, “wrong address” scores 4 and 9. What is the total of the candidate that ranks first?",
-      "number": 46,
-      "tolerance": 0.5,
-      "unit": "",
-      "why": "Late pickup: 7 × 6 + 2 × 2 = 42 + 4 = 46. Wrong address: 4 × 6 + 9 × 2 = 24 + 18 = 42. Late pickup ranks first with 46, because the heavy weight on reliability counts most.",
-      "hint": "Work out the total of both candidates and take the highest."
+      "q": "Two outputs score the candidate causes of late deliveries: delivery reliability (weight 6) and cost of rework (weight 2). “Late pickup” scores 7 and 2, “wrong address” scores 4 and 9. Which candidate ranks first?",
+      "options": [
+        "Wrong address: 13 points against 9 for late pickup",
+        "Late pickup: 46 points against 42 for wrong address",
+        "Wrong address: 62 points against 26 for late pickup",
+        "Neither: the two totals tie once you weight them"
+      ],
+      "answer": "Late pickup: 46 points against 42 for wrong address",
+      "why": "Multiply each score by its weight and add up: late pickup 7 × 6 + 2 × 2 = 46, wrong address 4 × 6 + 9 × 2 = 42. Adding the raw scores (13 against 9) or swapping the weights turns the order around."
     },
     {
       "id": "b5",
@@ -262,16 +265,17 @@ export default {
       "id": "b13",
       "topic": "pareto",
       "level": 1,
+      "variant": "pm.analyse.pareto#r0",
       "source": {
         "lesson": "pm.analyse.pareto",
         "quote": "After two bars the line is at 61%, after three at 76%: it bends there, because the next bars each add less than 12 percentage points."
       },
-      "q": "A pareto of 80 complaints has “late delivery” with 32 complaints, “damaged goods” with 24 and four smaller bars. At which cumulative percentage is the line after the second bar?",
+      "q": "A pareto of 80 complaints: the first two bars, late delivery and damaged goods, hold 56 complaints together. Where does the cumulative line stand after the second bar, in percent?",
       "number": 70,
       "tolerance": 0.5,
       "unit": "%",
-      "why": "32 + 24 = 56 and 56 ÷ 80 = 0.70, so 70%. The line adds up the bars from left to right and divides by the total.",
-      "hint": "Add the first two bars and divide by 80."
+      "why": "56 ÷ 80 = 0.70, so 70%. The line adds up the bars from left to right and divides by the total.",
+      "hint": "Divide the complaints of the first two bars by the total."
     },
     {
       "id": "b14",
@@ -300,11 +304,11 @@ export default {
         "lesson": "pm.analyse.split",
         "quote": "Stratifying is splitting the data by a factor to see whether the problem piles up in one group."
       },
-      "q": "Of 40 returns, 30 come from the night shift, which handles 25% of all orders. What percentage of the returns comes from the night shift?",
+      "q": "Of 50 returns, 35 come from the night shift, which handles 20% of all orders. What percentage of the returns comes from the night shift?",
       "number": 75,
       "tolerance": 0.5,
       "unit": "%",
-      "why": "30 ÷ 40 = 0.75, so 75% of the returns from 25% of the orders: a concentration that calls for explanation.",
+      "why": "35 ÷ 50 = 0.70, so 70% of the returns come from 20% of the orders: a concentration that calls for explanation.",
       "hint": "Divide 30 by 40."
     },
     {
@@ -315,15 +319,15 @@ export default {
         "lesson": "pm.analyse.split",
         "quote": "If you have free text, read a sample of 30 records and build the categories from what you see; let a second person classify ten records to check they agree."
       },
-      "q": "You have 150 records with a free-text reason. How do you build the categories for a pareto?",
+      "q": "You built six categories for a pareto from a sample of 30 free-text records. A second person classifies ten records and puts four of them in another category than you did. What do you do next?",
       "options": [
-        "You take the categories from the procedure, since they are agreed",
-        "You count the words that occur most and make a bar per word",
-        "You let the experienced planner classify the records, since he knows the work and the jargon of the field",
-        "You read 30 records, build the categories from what you see and let a second person classify ten"
+        "Count anyway: ten records are too few to judge the categories",
+        "Use the second person’s choices, since a fresh eye is more objective",
+        "Put the four disputed records in an “other” bar and carry on",
+        "Sharpen the category definitions where you differ, then check again"
       ],
-      "answer": "You read 30 records, build the categories from what you see and let a second person classify ten",
-      "why": "Categories from the data with a check by a second person can be repeated. Counting words, a single judgement or the procedure leave the real reasons out of sight."
+      "answer": "Sharpen the category definitions where you differ, then check again",
+      "why": "Four of ten different means the categories are not yet clear enough to count. Sharpen the definitions where you differ and test again on new records. Counting now, taking one person’s view or hiding the disagreement in “other” leaves an unreliable pareto."
     },
     {
       "id": "b17",
@@ -377,12 +381,15 @@ export default {
         "lesson": "pm.analyse.rescope",
         "quote": "Check the goal against the pareto."
       },
-      "q": "The goal is to cut rework from 60 hours a week to 30. The pareto of the rework puts the biggest cause at 22% of the hours and the second at 14%. If you removed both causes completely, how many hours of rework would remain?",
-      "number": 38.4,
-      "tolerance": 0.2,
-      "unit": "hours",
-      "why": "22% + 14% = 36%, and 36% of 60 is 21.6 hours. 60 − 21.6 = 38.4 hours remain, above the goal of 30, so these two causes cannot deliver it: rescope the goal or look at more causes.",
-      "hint": "Take the share of the two bars of 60 hours and subtract it."
+      "q": "The goal is to cut rework from 60 hours a week to 30. The pareto of the rework puts the biggest cause at 22% of the hours and the second at 14%. What does this mean for the goal?",
+      "options": [
+        "The goal is met: together the two causes are more than half the gap",
+        "The goal is met as long as both causes go within the time-box",
+        "Nothing can be said until both causes are removed and measured",
+        "About 38 hours would remain, above 30: add causes or move the goal"
+      ],
+      "answer": "About 38 hours would remain, above 30: add causes or move the goal",
+      "why": "22% + 14% = 36% of 60 hours is about 22 hours, so even with both causes gone about 38 hours remain, above the goal of 30. Take that to the tollgate: tackle more causes, or rescope the goal."
     },
     {
       "id": "b20",
@@ -477,12 +484,15 @@ export default {
         "lesson": "pm.analyse.evidence",
         "quote": "Put the share of late requests per group side by side, with the same definition of “late”."
       },
-      "q": "The day shift handled 300 orders with 30 errors. The night shift handled 80 orders with 12 errors. By how many percentage points is the error rate of the night shift higher than that of the day shift?",
-      "number": 5,
-      "tolerance": 0.2,
-      "unit": "points",
-      "why": "Day: 30 ÷ 300 = 10%. Night: 12 ÷ 80 = 15%. The difference is 5 percentage points. You divide per group by the number of that group, so the groups can be compared.",
-      "hint": "Work out the error rate per shift first."
+      "q": "The day shift handled 300 orders with 30 errors. The night shift handled 80 orders with 12 errors. What does the comparison show?",
+      "options": [
+        "Night 15% against day 10%: 5 points higher per order",
+        "Day is worse: 30 errors against 12 for the night shift",
+        "The shifts are equal: both make errors on some of their orders",
+        "Night 12% against day 30%: the night makes fewer errors"
+      ],
+      "answer": "Night 15% against day 10%: 5 points higher per order",
+      "why": "Compare rates, not counts: day 30 ÷ 300 = 10%, night 12 ÷ 80 = 15%. Per order handled the night shift makes more errors, although its count is lower because it handles fewer orders."
     },
     {
       "id": "b25",
@@ -529,16 +539,16 @@ export default {
         "quote": "The strongest test is switching the cause on and off, with a prediction beforehand."
       },
       "kind": "best",
-      "q": "You want to know whether a new intake form lowers returns. You can introduce it for three weeks and take it away again. What is the best test?",
+      "q": "A new intake form was switched on for three weeks, off for one and on again, with the prediction that returns would fall. Returns went from 20% to 12%, back to 19% in the week off and to 11% again, at equal volume. The form is cheap to change. What is the best conclusion?",
       "options": [
-        "Compare the returns of the three weeks with the same weeks last year, because the season is then the same and nothing is withdrawn",
-        "Introduce the form for three weeks with a prediction beforehand and compare the returns with before and after",
-        "Ask the planners whether the form helps",
-        "Introduce the form permanently and compare the returns after a year"
+        "Some evidence: repeat the switch once more before you decide anything",
+        "Good evidence: returns followed the switch at equal volume; make it standard",
+        "No evidence: the planners were not asked whether the form helps them",
+        "Not yet evidence: three weeks are too few, so collect a year of data before deciding"
       ],
-      "answer": "Introduce the form for three weeks with a prediction beforehand and compare the returns with before and after",
-      "close": "Compare the returns of the three weeks with the same weeks last year, because the season is then the same and nothing is withdrawn",
-      "why": "On and off with a prediction shows whether the effect follows the switch. The same weeks last year is the close alternative and wins if you cannot revert and the season is stable; asking planners is opinion and waiting a year is too slow and too contaminated."
+      "answer": "Good evidence: returns followed the switch at equal volume; make it standard",
+      "close": "Some evidence: repeat the switch once more before you decide anything",
+      "why": "The effect followed the switch twice, as predicted, at equal volume: that is the strongest simple test. Repeating it is the close alternative and wins when the decision is expensive or hard to undo; a cheap form can become standard while you keep measuring. Opinions or a year of passive data add little."
     },
     {
       "id": "b28",
@@ -566,12 +576,15 @@ export default {
         "lesson": "pm.analyse.tollgate",
         "quote": "At the Analyse tollgate the burden of proof matches the cost of the decision; you show uncertainty honestly and ask the sponsor for five decisions."
       },
-      "q": "A pilot of ten weeks uses two temporary planners at €1,200 a week each, plus one extra software licence at €300 for the whole pilot. How much does the pilot cost in total, in euros?",
-      "number": 24300,
-      "tolerance": 100,
-      "unit": "€",
-      "why": "The planners cost 2 × 1,200 × 10 = 24,000 and the licence 300, together €24,300. That is the price of the decision the pilot informs, which sets how much evidence you need.",
-      "hint": "Work out the planners’ cost for all ten weeks and add the licence."
+      "q": "A ten-week pilot with two temporary planners costs about €24,300. It informs the hiring of three permanent planners, about €285,000 a year and hard to undo. The sponsor wants to skip the pilot to save the money. What do you answer?",
+      "options": [
+        "Skip it: €24,300 is a large sum for a project of this size",
+        "Run it if the analysis so far has hardly any data",
+        "Run it: under a tenth of a year’s cost buys evidence for a lasting choice",
+        "Skip it: a pilot seldom changes a decision that the sponsor already likes"
+      ],
+      "answer": "Run it: under a tenth of a year’s cost buys evidence for a lasting choice",
+      "why": "The burden of proof follows the cost of the decision. €24,300 is less than a tenth of one year of the hires, and the hires are hard to reverse, so the pilot is cheap insurance, even when the analysis already points that way."
     },
     {
       "id": "b30",
@@ -648,12 +661,15 @@ export default {
         "lesson": "pm.analyse.valueadd",
         "quote": "Also divide by the lead time: that is usually a small number."
       },
-      "q": "An intake has four steps of 10, 5, 20 and 15 minutes of work. Only the step of 20 minutes adds value for the customer. What percentage of the process time is value-adding?",
-      "number": 40,
-      "tolerance": 0.2,
-      "unit": "%",
-      "why": "The process time is 10 + 5 + 20 + 15 = 50 minutes, and 20 ÷ 50 = 0.40, so 40%. That is the share of the work; the share of the lead time is much smaller because of the waiting.",
-      "hint": "Add the four steps and divide the value-adding step by that total."
+      "q": "An intake has four steps of 10, 5, 20 and 15 minutes of work, and its lead time is two working days. Only the step of 20 minutes adds value for the customer. Which statement is right?",
+      "options": [
+        "25% of the work adds value, since one step out of four does",
+        "40% of the work adds value, and a far smaller share of the lead time",
+        "40% of the lead time adds value, since the waiting is not counted as time",
+        "No step adds value until the waiting has been removed"
+      ],
+      "answer": "40% of the work adds value, and a far smaller share of the lead time",
+      "why": "The work is 10 + 5 + 20 + 15 = 50 minutes, and 20 of them add value: 40% of the work. Measured against two working days of lead time, the value-adding share is only a few percent. Count minutes, not steps."
     },
     {
       "id": "b34",
@@ -663,12 +679,15 @@ export default {
         "lesson": "pm.analyse.waiting",
         "quote": "If requests arrive evenly and design picks them up once a week, a request waits on average half of five working days: 2.5 days, 20 hours."
       },
-      "q": "A courier collects parcels from a depot every 3 hours, and parcels arrive evenly. If the courier comes every 90 minutes instead, by how many minutes does the average wait for the pickup drop?",
-      "number": 45,
-      "tolerance": 0.5,
-      "unit": "minutes",
-      "why": "Half of 180 minutes is 90 minutes; half of 90 minutes is 45. The average wait drops by 45 minutes: halving the interval halves the wait.",
-      "hint": "The average wait is half the interval, before and after."
+      "q": "A courier collects parcels from a depot every 3 hours, and parcels arrive evenly. What happens to the average wait for the pickup if the courier comes every 90 minutes instead?",
+      "options": [
+        "It halves, from 90 to 45 minutes",
+        "It stays 90 minutes: the parcels still arrive at the same rate",
+        "It drops by 90 minutes, so parcels no longer wait",
+        "It doubles, because the courier comes twice as often"
+      ],
+      "answer": "It halves, from 90 to 45 minutes",
+      "why": "With even arrivals a parcel waits on average half the interval: half of 180 minutes is 90, half of 90 is 45. Halving the interval halves the batch wait."
     },
     {
       "id": "b35",
@@ -714,12 +733,15 @@ export default {
         "lesson": "pm.analyse.constraint",
         "quote": "That first factor is 1 at 50%, 4 at 80%, 9 at 90% and 19 at 95%."
       },
-      "q": "How large is the factor utilisation ÷ (1 − utilisation) at a utilisation of 85%, to one decimal?",
-      "number": 5.7,
-      "tolerance": 0.1,
-      "unit": "",
-      "why": "0.85 ÷ 0.15 = 5.67, rounded 5.7. It lies between 4 at 80% and 9 at 90%.",
-      "hint": "Divide 0.85 by 0.15."
+      "q": "A planning manager says: “We run at 85% utilisation, so we still have 15% slack. The queue cannot be the problem.” Which reply fits the factor utilisation ÷ (1 − utilisation)?",
+      "options": [
+        "At 85% the factor is 0.85, so the wait is below the process time",
+        "At 85% the factor is about 5.7, against 1 at 50%: the queue is long",
+        "The factor counts from 100% upward, when demand exceeds capacity",
+        "At 85% the factor is 15, the slack in percent, so the queue is short"
+      ],
+      "answer": "At 85% the factor is about 5.7, against 1 at 50%: the queue is long",
+      "why": "0.85 ÷ 0.15 ≈ 5.7, between 4 at 80% and 9 at 90%. The average wait is already several times what it is at 50%, so 15% slack is no reason to rule out the queue."
     },
     {
       "id": "b38",
@@ -775,12 +797,15 @@ export default {
         "lesson": "pm.analyse.future",
         "quote": "Spare capacity costs money and buys lead time."
       },
-      "q": "At a utilisation of 90% a step has an average wait of 6 days. The wait grows with the factor utilisation ÷ (1 − utilisation), which is 9 at 90% and 3 at 75%. What wait do you expect at 75%, for the same work?",
-      "number": 2,
-      "tolerance": 0.1,
-      "unit": "days",
-      "why": "The factor falls from 9 to 3, so to a third, and the wait falls with it: 6 ÷ 3 = 2 days. That is what the spare capacity buys, at the price of the hours that stay unused.",
-      "hint": "Divide the wait by the same ratio as the two factors."
+      "q": "At a utilisation of 90% a step has an average wait of 6 days. The wait grows with the factor utilisation ÷ (1 − utilisation), which is 9 at 90% and 3 at 75%. What do you expect at 75%, for the same work?",
+      "options": [
+        "About 5 days: utilisation falls by a sixth, so the wait falls too",
+        "6 days: below 100% utilisation the wait does not depend on it",
+        "About 3 days: the wait halves when utilisation drops 15 points",
+        "About 2 days: the factor falls to a third, paid for in idle hours"
+      ],
+      "answer": "About 2 days: the factor falls to a third, paid for in idle hours",
+      "why": "The factor falls from 9 to 3, a third, and the wait with it: 6 ÷ 3 = 2 days. That is what spare capacity buys, at the price of hours that stay unused, so put both to the sponsor."
     }
   ]
 };
