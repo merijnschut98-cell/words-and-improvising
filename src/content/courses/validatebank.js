@@ -72,6 +72,7 @@ export function checkBankItem(it, meta, lessons, lang, at = `${lang} item`) {
   if (!it || typeof it !== 'object') return [`${at}: not an object`];
   checkQuestion(it, at, errs, lang);
   if (/[<>]/.test(JSON.stringify(it))) errs.push(`${at}: no < or > allowed in text`);
+  if (/"(undefined|null)"/.test(JSON.stringify(it))) errs.push(`${at}: undefined or null as text (a lost stem or field)`);
   const t = (meta.topics || []).find((x) => x.id === it.topic);
   if (!t) errs.push(`${at}: topic ${JSON.stringify(it.topic)} is not a topic of ${meta.id}`);
   if (!Number.isInteger(it.level) || it.level < 1 || it.level > 4) errs.push(`${at}: level must be 1, 2, 3 or 4`);

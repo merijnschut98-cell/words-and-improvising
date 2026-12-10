@@ -596,3 +596,9 @@ test('the calc ratchet file is sorted, names only listed Engineering banks, and 
   assert.ok(j.banks.every((x) => /^eng\.[a-z]+$/.test(x) && BANKS.includes(x)));
   assert.ok(!j.banks.includes('eng.gridops') && !j.banks.includes('eng.gridbasics'));
 });
+
+test('checkBankItem refuses the text "undefined" or "null" anywhere in an item (a lost stem)', () => {
+  const it = { ...clone(item(bankEn, 'b1')), id: 'g1' };
+  has(checkBankItem({ ...it, q: 'undefined' }, meta, lessons.en, 'en'), /undefined or null as text/);
+  has(checkBankItem({ ...it, why: 'null' }, meta, lessons.en, 'en'), /undefined or null as text/);
+});
