@@ -342,3 +342,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Opus review DMAIC branch | opus | 143 | 18 min | 348k | merge after fixes: bank sums 12→4 and 10→2, paraphrases, phase pill; merged on local dmaic-ready, waits for film storage decision |
 | 2026-12-10 | Build Speaking modules pilot (step 1) | sonnet | ? | ? | 216k | done: speak subject, voicestats, Tempo en de pauze, on-device recognition; opus review running |
 | 2026-12-10 | Split + review gridbasics topic congestion | sonnet | 49+? | 15 min+? | 319k+? | sound after fixes: silly distractors, stems echoing teach, scarcity r6 rewritten; merged. Unpinned slots changed kind (scarcity r0, options r0/r1, transition r1): accepted, low risk |
+| 2026-12-10 | Opus review Speaking pilot speak.voice topic 1 | opus | 148 | 30 min | 296k | ready after 8 fix commits (voiceLog sync loss, mic races, boot recognition check, medal loop, lint, content); merged |
