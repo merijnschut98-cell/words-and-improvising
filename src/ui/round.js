@@ -9,7 +9,7 @@ import { h, DRILL_ICON, fmtTime } from './dom.js';
 const secs = (s) => (s >= 60 ? fmtTime(s) : `${fmtTime(s)}s`);
 import { ico } from './icons.js';
 import { drillTiming, twistEvery, debateSide, CUED_DRILLS } from '../core/progress.js';
-import { createRecognizer, speechSupported, joinText, probeTrackInput } from '../core/speech.js';
+import { createRecognizer, speechSupported, joinText, probeTrackInput, refreshOnDevice } from '../core/speech.js';
 import { say, hush, voiceSupported, speakCapMs } from '../core/voice.js';
 import { prepSecondsUsed } from '../core/quests.js';
 import TIPS from '../content/tips.js';
@@ -226,6 +226,8 @@ function promptCard(app, prompt, state) {
 export function renderRound(app, { prompt, notice = '', previous = null, timing: timingOverride = null, modifier = undefined }, root) {
   const t = app.t;
   const settings = app.state.settings;
+  // Ask now (lazily, never at boot) whether this browser recognises speech on the phone; the recogniser uses the answer.
+  if (speechSupported) refreshOnDevice(app.lang).catch(() => {});
   const timing = timingOverride || prompt.timing || drillTiming(prompt.drill, app.state.drillLevels[prompt.drill]);
   const totalS = roundSeconds(timing, prompt);
   const st = {

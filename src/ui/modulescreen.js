@@ -3,7 +3,7 @@
 // level paths, the medal and module check, and one button that continues.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { metaOf, fieldOf, SUBJECTS } from '../content/courses/index.js';
+import { metaOf, fieldOf, SUBJECTS, isComing } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
 import { introSeen, markIntroSeen, openerText, introTextOf } from '../core/course.js';
@@ -68,6 +68,8 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   // A module that no longer exists: the course home of the subject he came
   // from, or home when that is unknown too.
   if (!meta) { if (SUBJECTS.includes(subject)) app.setSubject(subject); else app.go('home'); return; }
+  // A module still to come (Speaking pilot) has nothing to open: its subject's home, where it is listed.
+  if (isComing(meta)) { app.setSubject(meta.subject); return; }
   const t = app.t;
   const model = moduleModel(app.state, meta, app.lang);
   const blurb = () => h('p', { class: 'module-blurb-text' }, model.blurb);

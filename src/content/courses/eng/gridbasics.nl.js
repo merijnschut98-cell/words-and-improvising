@@ -2044,54 +2044,166 @@ export default {
     {
       id: 'eng.gridbasics.congestion',
       gist: 'Netcongestie is overbelasting op piekmomenten; bouwen duurt jaren, dus het bestaande net moet beter benut worden, bijvoorbeeld met flexibiliteit.',
-      film: 'eng.gridbasics.congestion',
+      film: 'eng.gridbasics.congestion#3',
       title: 'Netcongestie',
       pre: [
         {
           q: 'Een onderstation is officieel “congestiegebied”. Hoeveel uur per jaar is het meestal echt overbelast?',
-          options: ['Alle 8.760 uur van het jaar', 'Vaak maar tientallen tot een paar honderd uur', 'Precies de helft van het jaar, elke zomer', 'Nooit echt, het is alleen een juridische status op papier'],
-          answer: 'Vaak maar tientallen tot een paar honderd uur',
+          options: ['Ongeveer het hele jaar, dag en nacht', 'Vaak tientallen tot een paar honderd uur', 'Ongeveer de helft van het jaar, in de zomer', 'Bijna geen uur: het station is op papier overbelast'],
+          answer: 'Vaak tientallen tot een paar honderd uur',
           why: 'Congestie gaat over de piekuren; het grootste deel van het jaar is er nog ruimte.',
         },
       ],
-      teach: [
-        'Netcongestie betekent dat op piekmomenten de vraag naar transportcapaciteit groter is dan wat een deel van het net, een kabel, transformator of onderstation, veilig kan dragen.\n\nDat kan aan de afnamekant zijn, bijvoorbeeld een bedrijventerrein dat meer vermogen wil, of aan de invoedingskant (feed-in), bijvoorbeeld zonneparken in een landelijk gebied die stroom het net op duwen. Grote delen van Nederland zitten inmiddels vol voor een van beide of allebei.',
-        'In congestiegebieden komen nieuwe grootverbruikers (aansluitingen boven 3 × 80 A, zo’n 55 kVA: een supermarkt, een fabriek, een laadplein) en bestaande die meer capaciteit willen op een wachtrij (waiting list). Duizenden bedrijven wachten.\n\nVoor kleine aansluitingen, zoals woningen en winkels, werd capaciteit apart gehouden; sinds juli 2026 vallen ook zij onder dezelfde voorrangsregels, dus in sommige regio’s kunnen ook zij moeten wachten. De openbare capaciteitskaart laat zien waar nog ruimte is en waar niet.',
-        'Het net verzwaren kost jaren: een nieuw onderstation duurt vaak 5 tot 10 jaar, met vergunningen, grond en ruimte voor kabels onder de straat. MS-verzwaring gaat sneller, maar ook dat is maanden tot jaren. Monteurs, transformatoren en ruimte in de grond zijn allemaal schaars.\n\nAlleen bouwen lost netcongestie dit decennium dus niet op; het bestaande net moet beter benut worden.',
-        'Congestiemanagement betekent dat klanten betaald of gecontracteerd worden om op piekmomenten minder af te nemen of minder in te voeden. Netbeheerders kopen die flexibiliteit vaak in via GOPACS, het gezamenlijke platform van de Nederlandse netbeheerders waar zij verzoeken plaatsen en bedrijven aanbieden om te schuiven.\n\nEen flexibel contract geeft een klant capaciteit behalve op de piekuren, of voor een vast deel van het jaar, meestal tegen een lager tarief. Omdat congestie meestal maar een paar honderd uur per jaar speelt, levert een beetje flexibiliteit veel ruimte op.',
-        'Waar experts over discussiëren: wie de schaarse capaciteit het eerst krijgt. Sinds 2024 mogen netbeheerders van de ACM maatschappelijke projecten voorrang geven, in plaats van wie het eerst komt: eerst projecten die congestie verlichten, dan veiligheid (zoals ziekenhuizen), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde dat eerste kader in maart 2025; het nieuwe houdt dezelfde volgorde en geldt sinds juli 2026 ook voor kleine aansluitingen. Wie verderop staat, wacht langer.\n\nEen scherpe vraag: hoeveel uur per jaar zit dit station echt boven zijn grens, en hoeveel erboven?',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat netcongestie is',
+          teach: [
+            'Netcongestie betekent dat op piekmomenten de vraag naar transportcapaciteit groter is dan wat een deel van het net, een kabel, transformator of onderstation, veilig kan dragen.\n\nDat kan aan de afnamekant zijn, bijvoorbeeld een bedrijventerrein dat meer vermogen wil, of aan de invoedingskant (feed-in), bijvoorbeeld zonneparken in een landelijk gebied die stroom het net op duwen. Grote delen van Nederland zitten inmiddels vol voor een van beide of allebei.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'waiting',
+          title: 'Wie er moet wachten',
+          teach: [
+            'In congestiegebieden komen nieuwe grootverbruikers (aansluitingen boven 3 × 80 A, zo’n 55 kVA: een supermarkt, een fabriek, een laadplein) en bestaande die meer capaciteit willen op een wachtrij (waiting list). Duizenden bedrijven wachten.\n\nVoor kleine aansluitingen, zoals woningen en winkels, werd capaciteit apart gehouden; sinds juli 2026 vallen ook zij onder dezelfde voorrangsregels, dus in sommige regio’s kunnen ook zij moeten wachten. De openbare capaciteitskaart laat zien waar nog ruimte is en waar niet.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'slow',
+          title: 'Waarom bouwen jaren duurt',
+          teach: [
+            'Het net verzwaren kost jaren: een nieuw onderstation duurt vaak 5 tot 10 jaar, met vergunningen, grond en ruimte voor kabels onder de straat. MS-verzwaring gaat sneller, maar ook dat is maanden tot jaren. Monteurs, transformatoren en ruimte in de grond zijn allemaal schaars.\n\nAlleen bouwen lost netcongestie dit decennium dus niet op; het bestaande net moet beter benut worden.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'hours',
+          title: 'Maar een paar uur vol',
+          teach: [
+            'Een station met netcongestie zit zelden het hele jaar vol. Zet de 8.760 uur van een jaar van hoge naar lage belasting, en het deel boven de grens van het station is meestal maar tientallen tot een paar honderd uur.\n\nDaarom is de scherpe vraag bij elk vol station: hoeveel uur per jaar zit het echt boven zijn grens, en hoeveel erboven?',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een bedrijventerrein hangt aan een onderstation van 30 MVA. De piekbelasting is 29 MVA, en drie bedrijven willen samen 6 MVA extra. Het antwoord: een wachtrij tot het nieuwe onderstation klaar is, over zo’n 7 jaar.\n\nDe netbeheerder kijkt beter: de belasting zit maar 180 uur per jaar boven de 24 MVA, zo’n 2% van de tijd. Een koelhuis verschuift tegen een vergoeding 4 MVA koeling weg uit die uren, en één bedrijf accepteert een contract zonder capaciteit op de piekuren. Twee van de drie kunnen binnen een jaar aansluiten.',
+          },
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'flex',
+          title: 'Betalen om de piek te verschuiven',
+          teach: [
+            'Congestiemanagement betekent dat klanten betaald of gecontracteerd worden om op piekmomenten minder af te nemen of minder in te voeden. Netbeheerders kopen die flexibiliteit vaak in via GOPACS, het gezamenlijke platform van de Nederlandse netbeheerders waar zij verzoeken plaatsen en bedrijven aanbieden om te schuiven.\n\nEen flexibel contract geeft een klant capaciteit behalve op de piekuren, of voor een vast deel van het jaar, meestal tegen een lager tarief. Omdat congestie meestal maar een paar honderd uur per jaar speelt, levert een beetje flexibiliteit veel ruimte op.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'first',
+          title: 'Wie schaarse capaciteit eerst krijgt',
+          teach: [
+            'Waar experts over discussiëren: wie de schaarse capaciteit het eerst krijgt. Sinds 2024 mogen netbeheerders van de ACM maatschappelijke projecten voorrang geven, in plaats van wie het eerst komt: eerst projecten die congestie verlichten, dan veiligheid (zoals ziekenhuizen), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde dat eerste kader in maart 2025; het nieuwe houdt dezelfde volgorde en geldt sinds juli 2026 ook voor kleine aansluitingen. Wie verderop staat, wacht langer.',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een bedrijventerrein hangt aan een onderstation van 30 MVA. De piekbelasting is 29 MVA, en drie bedrijven willen samen 6 MVA extra. Het antwoord: een wachtrij tot het nieuwe onderstation klaar is, over zo’n 7 jaar.\n\nDe netbeheerder kijkt beter: de belasting zit maar 180 uur per jaar boven de 24 MVA, zo’n 2% van de tijd. Een koelhuis verschuift tegen een vergoeding 4 MVA koeling weg uit die uren, en één bedrijf accepteert een contract zonder capaciteit op de piekuren. Twee van de drie kunnen binnen een jaar aansluiten.',
-      },
       said: 'Wat engineers zeggen: “Het station zit maar 200 uur per jaar vol. Vind flex voor die uren en we kunnen mensen erop laten.”',
       recall: [
         {
-          q: 'Een onderstation is 150 uur per jaar overbelast. Welk percentage van de 8.760 uur in een jaar is dat, afgerond op één decimaal?',
-          number: 1.7,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Deel de uren overbelasting door het aantal uren in een jaar, en maak er een percentage van.',
-          why: '150 / 8.760 = 0,017, zo’n 1,7%.',
+          q: 'Een onderstation staat op de lijst met congestie. De belastingdata laten 150 uur per jaar boven de grens zien. Hoe beschrijf je dat aan een ondernemer die hoort dat het station vol is?',
+          options: [
+            'Boven de grens voor het grootste deel van het jaar, met 150 uur als de zwaarste periode',
+            'Boven de grens in minder dan 2% van het jaar, met ruimte in de meeste andere uren',
+            'Niet echt congestie, want 150 uur is te weinig om mee te tellen',
+            'Veilig, want overbelasting van een paar honderd uur doet weinig kwaad',
+          ],
+          answer: 'Boven de grens in minder dan 2% van het jaar, met ruimte in de meeste andere uren',
+          why: 'In 150 uur zit de belasting boven de grens, iets minder dan 2% van de 8.760 uur van een jaar. Congestie gaat over de piekmomenten; in de meeste andere uren is er nog ruimte.',
         },
         {
-          q: 'Wie komt er in een congestiegebied meestal op een wachtrij?',
-          options: ['Elk huishouden in het gebied, zonder uitzondering', 'Niemand, want de wet verbiedt wachtrijen voor stroom', 'Alleen eigenaren van zonnepanelen op hun dak', 'Nieuwe grootverbruikers en klanten die meer willen'],
-          answer: 'Nieuwe grootverbruikers en klanten die meer willen',
-          why: 'Grote aansluitingen wachten op capaciteit; sinds juli 2026 kunnen in sommige regio’s ook kleine moeten wachten, maar niet elk huishouden.',
+          q: 'Een glastuinbouwbedrijf in een congestiegebied vraagt de netbeheerder voor een uitbreiding een aansluiting die veel groter is dan 3 × 80 A. Wat is het meest waarschijnlijke antwoord?',
+          options: [
+            'Een grotere aansluiting binnen een paar weken, want de netbeheerder houdt ruimte achter voor uitbreidingen',
+            'Een definitieve afwijzing, want grootverbruikers kunnen daar niet meer aanvragen',
+            'Een grotere aansluiting meteen, als het bedrijf zelf de extra kabel betaalt',
+            'Een plek op de wachtrij tot de netbeheerder er capaciteit voor heeft',
+          ],
+          answer: 'Een plek op de wachtrij tot de netbeheerder er capaciteit voor heeft',
+          why: 'Nieuwe grootverbruikers (boven 3 × 80 A) en klanten die meer willen komen op de wachtrij. Ruimte die achtergehouden wordt voor uitbreidingen of een snel betaalde kabel is niet hoe het in een congestiegebied gaat.',
         },
         {
-          q: 'Wat is congestiemanagement?',
-          options: ['Klanten betalen om hun piekgebruik te verschuiven', 'Een nieuw onderstation bouwen naast het oude station', 'De stroomprijs verhogen voor iedereen in het gebied', 'Huishoudens op piekmomenten om beurten afsluiten'],
-          answer: 'Klanten betalen om hun piekgebruik te verschuiven',
-          why: 'Zo komt er capaciteit vrij op het bestaande net, precies op de momenten dat het vol zit.',
+          q: 'Een waterzuivering stemt ermee in het pompen uit te stellen tot na de avondpiek, tegen een vergoeding van de netbeheerder. Waarvan is dit een voorbeeld?',
+          options: [
+            'Congestiemanagement: een klant wordt betaald om op de piek minder te gebruiken',
+            'Netverzwaring: de netbeheerder bouwt extra capaciteit bij het station',
+            'Een wachtrij: de aanvraag wordt uitgesteld tot er capaciteit is',
+            'Maatschappelijk prioriteren: projecten met een publiek doel gaan voor',
+          ],
+          answer: 'Congestiemanagement: een klant wordt betaald om op de piek minder te gebruiken',
+          why: 'De installatie wordt betaald om haar gebruik uit de piek te halen, zodat er capaciteit vrijkomt op het bestaande net op het moment dat het vol zit. Verzwaren bouwt nieuwe capaciteit, een wachtrij stelt een aanvraag uit en prioriteren zet projecten in een volgorde.',
         },
         {
-          q: 'Waarom levert een beetje flexibiliteit veel capaciteit op?',
-          options: ['Flexibiliteit maakt de kabels in de grond dikker', 'Klanten stoppen dan helemaal met stroom gebruiken', 'De overbelasting zit maar in een klein aantal uren', 'TenneT voegt dan extra capaciteit toe aan het station'],
-          answer: 'De overbelasting zit maar in een klein aantal uren',
-          why: 'Als je belasting uit die uren schuift, blijft het net binnen zijn grens.',
+          q: 'Een netbeheerder wil ruimte maken op een station dat zo’n 120 uur per jaar boven zijn grens zit. Waarom kan een bescheiden flexibel contract genoeg zijn?',
+          options: [
+            'De flexibele klant blijft het grootste deel van het jaar van het net af',
+            'Een flexibel contract verhoogt de grens van het station zodra het is getekend',
+            'Alleen de belasting in dat kleine aantal uren hoeft te verdwijnen',
+            'De netbeheerder kan binnen een paar maanden een tweede transformator bijplaatsen',
+          ],
+          answer: 'Alleen de belasting in dat kleine aantal uren hoeft te verdwijnen',
+          why: 'De overbelasting zit in een klein aantal uren, dus als je de belasting uit die uren schuift, blijft het station binnen zijn grens. De grens zelf verandert niet, en de klant blijft de rest van het jaar aangesloten.',
+        },
+        {
+          q: 'In een landelijk gebied delen een windpark en een nieuw laadplein een onderstation. Vink elke situatie aan die netcongestie is.',
+          kind: 'all',
+          options: [
+            'Op een winderige nacht wil het windpark meer invoeden dan de kabel veilig kan dragen',
+            'In de avondpiek wil het laadplein meer vermogen dan het onderstation veilig kan dragen',
+            'Het onderstation is op het drukste moment van het jaar voor zo’n 60% belast',
+            'Een wijk valt een uur zonder stroom na een kabelfout',
+            'De netfrequentie wijkt een paar minuten licht af van 50 Hz',
+          ],
+          answers: [
+            'Op een winderige nacht wil het windpark meer invoeden dan de kabel veilig kan dragen',
+            'In de avondpiek wil het laadplein meer vermogen dan het onderstation veilig kan dragen',
+          ],
+          why: 'Congestie is een vraag boven wat een deel van het net op piekmomenten veilig kan dragen, aan de invoedingskant (het windpark) of de afnamekant (het laadplein). Een station met 60% belasting heeft ruimte, een stroomstoring na een fout of een afwijkende frequentie is een ander probleem dan vraag boven wat het net kan dragen.',
+        },
+        {
+          q: 'Een wethouder vraagt om een nieuw onderstation om een vol bedrijventerrein te ontlasten, en wil het over twee jaar. Wat is het meest realistische antwoord?',
+          options: [
+            'Dat is onwaarschijnlijk: vergunningen, grond en kabeltracés maken dat een nieuw onderstation meestal 5 tot 10 jaar duurt',
+            'Dat kan als de netbeheerder meer monteurs aanneemt, want het bouwwerk aan een onderstation duurt een paar maanden',
+            'Dat kan als de gemeente de vergunningen snel verleent en de grond voor het onderstation beschikbaar is',
+            'Dat kan als de netbeheerder de transformator vroeg bestelt, want de levering is de grootste vertraging bij een onderstation',
+          ],
+          answer: 'Dat is onwaarschijnlijk: vergunningen, grond en kabeltracés maken dat een nieuw onderstation meestal 5 tot 10 jaar duurt',
+          why: 'Een nieuw onderstation duurt vaak 5 tot 10 jaar: vergunningen, grond en ruimte voor kabels onder de straat. Monteurs en transformatoren zijn ook schaars, dus extra mensen of een vroege bestelling brengen het niet binnen twee jaar.',
+        },
+        {
+          q: 'Een nieuwbouwwijk en een datacenter vragen op dezelfde dag schaarse capaciteit aan in een gebied met maatschappelijk prioriteren. Wat bepaalt wie het eerst wordt geholpen?',
+          options: [
+            'De grootte van de aansluiting, waarbij de kleinste aanvraag eerst komt',
+            'Of het project congestie verlicht, veiligheid dient of basisbehoeften zoals wonen invult',
+            'De prijs die een aanvrager voor de capaciteit wil betalen',
+            'De datum van de aanvraag, want wie het eerst komt, het eerst maalt blijft de regel',
+          ],
+          answer: 'Of het project congestie verlicht, veiligheid dient of basisbehoeften zoals wonen invult',
+          why: 'Bij maatschappelijk prioriteren volgt de volgorde wat het project doet: eerst projecten die congestie verlichten, dan veiligheid, dan basisbehoeften zoals wonen. Grootte, prijs en datum van aanvraag beslissen het niet; wie het eerst komt, het eerst maalt geldt als standaard zonder prioritering.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Congestiemanagement', 'Klanten betalen of contracteren om op de piek minder af te nemen of in te voeden'],
+            ['GOPACS', 'Het gezamenlijke platform van de netbeheerders waar bedrijven aanbieden om te schuiven'],
+            ['Flexibel contract', 'Capaciteit behalve op piekuren, meestal tegen een lager tarief'],
+          ],
+          why: 'Congestiemanagement is het idee, GOPACS is waar de netbeheerders het inkopen, en een flexibel contract is de aansluitafspraak waarin het is ingebouwd.',
         },
       ],
       situation: {
@@ -2121,49 +2233,154 @@ export default {
       pre: [
         {
           q: 'Een gebied is rood op de capaciteitskaart, maar de kabels zijn vandaag nergens overbelast. Hoe kan dat?',
-          options: ['De kaart loopt meestal een paar jaar achter', 'Rood betekent dat er ergens een storing is', 'De kaart toont alleen de invoeding van zonneparken', 'Rood telt ook capaciteit die al is toegezegd'],
+          options: ['De kaart loopt meestal een paar jaar achter', 'Rood betekent dat er ergens een storing is', 'De kaart toont de invoeding van zonneparken, niet het gebruik', 'Rood telt ook capaciteit die al is toegezegd'],
           answer: 'Rood telt ook capaciteit die al is toegezegd',
           why: 'Rood betekent transportschaarste: de verwachte piek, inclusief capaciteit die al aan nieuwe klanten is beloofd, is groter dan wat het net kan.',
         },
       ],
-      teach: [
-        'Netbeheer Nederland maakt een onderscheid dat in gesprekken vaak verdwijnt. Netcongestie in strikte zin is fysieke overbelasting nu, op piekmomenten. Transportschaarste (transport scarcity) is een verwachting: de toekomstige piek is groter dan de capaciteit. Die toekomstige piek is de huidige piek, plus de capaciteit die al aan nieuwe klanten is toegezegd (ook als die nog bouwen), plus de natuurlijke groei bij bestaande klanten.\n\nWat in het nieuws “netcongestie” heet, is meestal transportschaarste.',
-        'De capaciteitskaart (capacity map) laat per gebied zien of er nog ruimte is, apart voor afname (stroom van het net halen) en voor invoeding. Rood betekent transportschaarste: geen nieuwe of zwaardere aansluitingen met vast transport, en aanvragen komen op een wachtrij. Tussenkleuren geven beperkte ruimte of een lopend onderzoek aan.\n\nDe kaart kijkt per station of gebied. Een rood gebied kan straten bevatten waar het lokale net nog ruimte heeft, en andersom.',
-        'Voordat een netbeheerder nee zegt, moet hij volgens de code onderzoeken of congestiemanagement ruimte kan maken: zijn er klanten die tegen vergoeding of met een ander contract hun piek willen beperken? Dat onderzoek wordt gepubliceerd. Pas als het niet genoeg oplevert, komen aanvragen op de wachtrij.\n\nDaar geldt standaard: wie het eerst komt, het eerst maalt. Met maatschappelijk prioriteren gaan projecten die congestie verlichten, veiligheid en basisbehoeften voor (zie Netbedrijf en assetmanagement).',
-        'Hoe groot is het? Medio 2026 stonden bij de regionale netbeheerders zo’n 15.500 aanvragen voor afname van bedrijven en instellingen op de wachtrij (queue), samen zo’n 10 GW (voortgangsrapportage van het kabinet, najaar 2026); het getal verandert steeds. Sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik; de aparte reservering voor kleinverbruik is gestopt.\n\nSinds het najaar van 2026 kunnen gemeenten voor woningbouw en scholen tot tien jaar vooruit capaciteit aanvragen. Dat maakt geen extra ruimte, wel een tijdige plek in de rij.',
-        'In projecten zie je klanten die niet weten of hun probleem bij de regionale netbeheerder of bij TenneT zit, aanvragen die “voor de zekerheid” te groot zijn, en wachtrijen die niemand goed uitlegt. Experts discussiëren of het meetellen van toegezegde maar ongebruikte capaciteit een gebied niet te vroeg rood maakt; GOTORK is een antwoord daarop.\n\nEen scherpe vraag: “Is dit gebied rood door de piek van nu, of door wat we al hebben toegezegd?”',
+      parts: [
+        {
+          id: 'future',
+          title: 'Overbelast nu, tekort straks',
+          teach: [
+            'Netbeheer Nederland maakt een onderscheid dat in gesprekken vaak verdwijnt. Netcongestie in strikte zin is fysieke overbelasting nu, op piekmomenten. Transportschaarste (transport scarcity) is een verwachting: de toekomstige piek is groter dan de capaciteit. Die toekomstige piek is de huidige piek, plus de capaciteit die al aan nieuwe klanten is toegezegd (ook als die nog bouwen), plus de natuurlijke groei bij bestaande klanten.\n\nWat in het nieuws “netcongestie” heet, is meestal transportschaarste.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'map',
+          title: 'Wat rood op de kaart betekent',
+          teach: [
+            'De capaciteitskaart (capacity map) laat per gebied zien of er nog ruimte is, apart voor afname (stroom van het net halen) en voor invoeding. Rood betekent transportschaarste: geen nieuwe of zwaardere aansluitingen met vast transport, en aanvragen komen op een wachtrij. Tussenkleuren geven beperkte ruimte of een lopend onderzoek aan.\n\nDe kaart kijkt per station of gebied. Een rood gebied kan straten bevatten waar het lokale net nog ruimte heeft, en andersom.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'study',
+          title: 'Eerst onderzoek, dan de wachtrij',
+          teach: [
+            'Voordat een netbeheerder nee zegt, moet hij volgens de code onderzoeken of congestiemanagement ruimte kan maken: zijn er klanten die tegen vergoeding of met een ander contract hun piek willen beperken? Dat onderzoek wordt gepubliceerd. Pas als het niet genoeg oplevert, komen aanvragen op de wachtrij.\n\nDaar geldt standaard: wie het eerst komt, het eerst maalt. Met maatschappelijk prioriteren gaan projecten die congestie verlichten, veiligheid en basisbehoeften voor (zie Netbedrijf en assetmanagement).',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'queue',
+          title: 'De wachtrij nu',
+          teach: [
+            'Hoe groot is het? Medio 2026 stonden bij de regionale netbeheerders zo’n 15.500 aanvragen voor afname van bedrijven en instellingen op de wachtrij (queue), samen zo’n 10 GW (voortgangsrapportage van het kabinet, najaar 2026); het getal verandert steeds. Sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik; de aparte reservering voor kleinverbruik is gestopt.\n\nSinds het najaar van 2026 kunnen gemeenten voor woningbouw en scholen tot tien jaar vooruit capaciteit aanvragen. Dat maakt geen extra ruimte, wel een tijdige plek in de rij.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'check',
+          title: 'De piek van nu of beloftes?',
+          teach: [
+            'In projecten zie je klanten die niet weten of hun probleem bij de regionale netbeheerder of bij TenneT zit, aanvragen die “voor de zekerheid” te groot zijn, en wachtrijen die niemand goed uitlegt. Experts discussiëren of het meetellen van toegezegde maar ongebruikte capaciteit een gebied niet te vroeg rood maakt; GOTORK is een antwoord daarop.\n\nEen scherpe vraag: “Is dit gebied rood door de piek van nu, of door wat we al hebben toegezegd?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een onderstation van Liander kan 60 MW afname dragen. De piek vorig jaar was 48 MW. Nog eens 9 MW is toegezegd aan nieuwe klanten die nog bouwen, en bestaande klanten groeien zo’n 2 MW per jaar, de twee jaar tot de verzwaring klaar is.\n\nSamen geeft dat een toekomstige piek van zo’n 61 MW. Dat is boven de 60 MW: transportschaarste, hoewel het station vandaag 12 MW ruimte lijkt te hebben. Nieuwe aanvragen komen op de wachtrij, en Liander start een onderzoek naar congestiemanagement.\n\nAls een deel van de 9 MW nooit gebruikt wordt, verandert het beeld; daarom telt GOTORK.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een onderstation van Liander kan 60 MW afname dragen. De piek vorig jaar: 48 MW. Toegezegd aan nieuwe klanten die nog bouwen: 9 MW. Natuurlijke groei bij bestaande klanten: 2 MW per jaar, voor de twee jaar tot de verzwaring klaar is.\n\nToekomstige piek: 48 + 9 + 2 × 2 = 61 MW. Dat is boven de 60 MW: transportschaarste, hoewel het station vandaag 12 MW ruimte lijkt te hebben. Nieuwe aanvragen komen op de wachtrij, en Liander start een onderzoek naar congestiemanagement.\n\nAls een deel van de 9 MW nooit gebruikt wordt, verandert het beeld; daarom telt GOTORK.',
-      },
       said: 'Wat engineers zeggen: “Vandaag is er ruimte, maar die is al weggegeven. Rood op de kaart gaat over morgen.”',
       recall: [
         {
-          q: 'Een station kan 40 MW dragen. Huidige piek 31 MW, toegezegd maar nog niet gebruikt 6 MW, verwachte groei bij bestaande klanten 2 MW. Hoeveel MW ruimte blijft er over voor nieuwe aanvragen?',
-          number: 1,
-          tolerance: 0.1,
-          unit: 'MW',
-          hint: 'Tel de huidige piek, de toezeggingen en de groei op, en trek dat af van wat het station kan dragen.',
-          why: '40 − (31 + 6 + 2) = 40 − 39 = 1 MW.',
+          q: 'Een station kan 40 MW dragen en piekt vandaag op 31 MW. De netbeheerder heeft 6 MW toegezegd aan klanten die nog bouwen en verwacht 2 MW groei. Welke uitspraak past het best?',
+          options: [
+            'Er is 9 MW ruimte, want de huidige piek is wat telt voor nieuwe aanvragen',
+            'Er is geen ruimte, want toegezegde capaciteit telt dubbel mee in de toekomstige piek',
+            'Er is weinig ruimte, want de toezeggingen en de groei nemen het grootste deel van de vrije 9 MW al in beslag',
+            'Er is ruimte tot de toegezegde 6 MW echt wordt afgenomen door die klanten',
+          ],
+          answer: 'Er is weinig ruimte, want de toezeggingen en de groei nemen het grootste deel van de vrije 9 MW al in beslag',
+          why: 'De toekomstige piek is de huidige piek plus de toegezegde capaciteit plus de groei, dus het grootste deel van de 9 MW die vrij lijkt, is al vergeven. Toegezegde capaciteit telt één keer mee, en al voordat ze wordt afgenomen.',
         },
         {
-          q: 'Wat is het verschil tussen netcongestie en transportschaarste?',
-          options: ['Congestie geldt voor invoeding, schaarste alleen voor afname', 'Congestie is overbelasting nu, schaarste een verwacht tekort', 'Congestie zit bij TenneT, schaarste bij de regionale netbeheerder', 'Er is geen verschil; het zijn twee woorden voor hetzelfde'],
-          answer: 'Congestie is overbelasting nu, schaarste een verwacht tekort',
-          why: 'Transportschaarste telt ook toegezegde capaciteit en groei mee; congestie gaat over wat er nu echt door de kabels loopt.',
+          q: 'Gebied A is vandaag overbelast op de avondpiek. Gebied B is vandaag niet overbelast, maar de verwachte toekomstige piek is groter dan de capaciteit. Welke uitspraak klopt?',
+          options: [
+            'Beide hebben netcongestie in strikte zin, want beide gelden als vol',
+            'A heeft transportschaarste en B heeft netcongestie',
+            'A heeft netcongestie in strikte zin en B heeft transportschaarste',
+            'B heeft netcongestie, want verwachte overbelasting telt als overbelasting nu',
+          ],
+          answer: 'A heeft netcongestie in strikte zin en B heeft transportschaarste',
+          why: 'Netcongestie in strikte zin is overbelasting nu, zoals in gebied A. Transportschaarste is een verwacht tekort, zoals in gebied B, waar toezeggingen en groei de toekomstige piek boven de capaciteit duwen.',
         },
         {
-          q: 'Wat moet een netbeheerder doen voordat hij nieuwe aanvragen op een wachtrij zet?',
-          options: ['De aanvragers een boete geven voor een late aanvraag', 'Wachten tot TenneT een nieuw station heeft gebouwd', 'Onderzoeken of congestiemanagement ruimte kan maken', 'Alle bestaande klanten in het gebied om toestemming vragen'],
-          answer: 'Onderzoeken of congestiemanagement ruimte kan maken',
-          why: 'De code vraagt eerst een onderzoek naar congestiemanagement; pas als dat niet genoeg ruimte geeft, komt er een wachtrij.',
+          q: 'Een netbeheerder in een rood gebied wil de aanvraag van een bakkerij direct op de wachtrij zetten om tijd te winnen. Wat vraagt de code eerst?',
+          options: [
+            'Goedkeuring van de ACM voor de afzonderlijke aanvraag',
+            'Een nieuwe capaciteitskaart van het gebied voordat een aanvraag wordt behandeld',
+            'Een gepubliceerd onderzoek of congestiemanagement ruimte kan maken',
+            'Een controle of de bakkerij eerst capaciteit bij TenneT heeft gevraagd',
+          ],
+          answer: 'Een gepubliceerd onderzoek of congestiemanagement ruimte kan maken',
+          why: 'Voordat een netbeheerder nee zegt, vraagt de code een onderzoek of klanten die hun piek willen beperken ruimte kunnen maken. Pas als dat niet genoeg oplevert, komen aanvragen op de wachtrij.',
         },
         {
-          q: 'Wat veranderde op 1 juli 2026 voor kleinverbruikers in gebieden met transportschaarste?',
-          options: ['Ze kwamen in de wachtrij van grootverbruikers', 'Ze kregen voorrang boven alle grootverbruikers in de rij', 'Ze mochten geen zonnepanelen meer aansluiten', 'Ze moesten hun aansluiting verkleinen tot 1 × 25 A'],
-          answer: 'Ze kwamen in de wachtrij van grootverbruikers',
-          why: 'De aparte reservering voor kleinverbruik stopte; er is nu één wachtrij met de regels van het prioriteringskader.',
+          q: 'Een kleine bakkerij en een grote fabriek in hetzelfde rode gebied vragen in dezelfde maand aan. Hoe behandelt de wachtrij hen sinds 1 juli 2026?',
+          options: [
+            'De bakkerij gaat voor, want kleinverbruik heeft een eigen reservering',
+            'De fabriek gaat voor, want grotere aanvragen worden eerst behandeld',
+            'De bakkerij moet wachten tot het gebied weer groen is',
+            'Ze staan in één wachtrij met dezelfde voorrangsregels',
+          ],
+          answer: 'Ze staan in één wachtrij met dezelfde voorrangsregels',
+          why: 'De aparte reservering voor kleinverbruik stopte op 1 juli 2026. Er is nu één wachtrij, met de regels van het prioriteringskader, voor klein- en grootverbruik.',
+        },
+        {
+          q: 'Op de capaciteitskaart is een stationsgebied rood voor afname en groen voor invoeding. Vink elke uitspraak aan die voor dat gebied waar kan zijn.',
+          kind: 'all',
+          options: [
+            'Nieuwe of zwaardere afnameaansluitingen met vast transport zijn daar niet beschikbaar',
+            'De kabels in het gebied zijn vandaag niet overbelast',
+            'Sommige straten in het gebied hebben op hun lokale net nog ruimte',
+            'Een storing bij het station verklaart de rode kleur',
+            'Nieuwe zonneparken worden geweigerd voor invoeding omdat het gebied rood is',
+          ],
+          answers: [
+            'Nieuwe of zwaardere afnameaansluitingen met vast transport zijn daar niet beschikbaar',
+            'De kabels in het gebied zijn vandaag niet overbelast',
+            'Sommige straten in het gebied hebben op hun lokale net nog ruimte',
+          ],
+          why: 'Rood voor afname betekent transportschaarste: een verwacht tekort, dus geen nieuwe vaste afname, ook als de kabels vandaag niet overbelast zijn en sommige straten ruimte hebben. De kaart toont afname en invoeding apart, dus groen voor invoeding is geen weigering, en rood wijst niet op een storing.',
+        },
+        {
+          q: 'Een gemeente plant 600 woningen en een school voor 2033. Wat kan ze in 2026 doen om een tijdige plek in de wachtrij te krijgen?',
+          options: [
+            'Wachten tot 2031, want aanvragen worden hooguit vijf jaar vooruit aangenomen',
+            'Rechtstreeks aan TenneT vragen, want gemeenten vragen niet aan bij de regionale netbeheerder',
+            'Nu aanvragen, wat extra ruimte op het station maakt voor deze projecten',
+            'Nu tot tien jaar vooruit capaciteit aanvragen, wat een plek geeft maar geen extra ruimte',
+          ],
+          answer: 'Nu tot tien jaar vooruit capaciteit aanvragen, wat een plek geeft maar geen extra ruimte',
+          why: 'Sinds het najaar van 2026 kunnen gemeenten voor woningbouw en scholen tot tien jaar vooruit capaciteit aanvragen. Dat maakt geen extra ruimte op het station, maar het zekert een tijdige plek in de wachtrij.',
+        },
+        {
+          q: 'Drie jaar geleden is ontwikkelaars 20 MW toegezegd in een rood gebied, en er is niets van afgenomen. Een gemeente zegt dat het gebied te vroeg rood is geworden. Wat is het sterkste voorstel?',
+          options: [
+            'Stoppen met het meetellen van toezeggingen, zodat de kaart de piek van vandaag toont',
+            'De grens van het station op papier verhogen, zodat de toezeggingen erin passen',
+            'Toegezegde capaciteit die ongebruikt blijft terugnemen (GOTORK), zodat anderen erop kunnen',
+            'Het gebied groen kleuren tot de ontwikkelaars stroom gaan afnemen',
+          ],
+          answer: 'Toegezegde capaciteit die ongebruikt blijft terugnemen (GOTORK), zodat anderen erop kunnen',
+          why: 'Toegezegde capaciteit telt mee in de toekomstige piek, ook als ze nog niet wordt afgenomen, waardoor een gebied te vroeg rood kan worden. Wat ongebruikt blijft terugnemen maakt ruimte voor anderen. Toezeggingen negeren breekt afspraken, en de kaart omkleuren of een grens op papier verhogen maakt geen echte ruimte.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een aanvraag in een rood gebied op volgorde, van eerst naar laatst.',
+          kind: 'order',
+          items: [
+            'Een klant vraagt nieuwe of zwaardere capaciteit aan',
+            'De netbeheerder onderzoekt of congestiemanagement ruimte kan maken',
+            'Het onderzoek levert niet genoeg ruimte op, dus de aanvraag komt op de wachtrij',
+            'De klant wordt aangesloten zodra er capaciteit beschikbaar komt',
+          ],
+          why: 'De aanvraag komt eerst. Voordat een netbeheerder nee zegt, moet hij onderzoeken of congestiemanagement ruimte kan maken, en pas als dat niet genoeg is, komt de aanvraag op de wachtrij, waar ze op capaciteit wacht.',
         },
       ],
       situation: {
@@ -2192,51 +2409,134 @@ export default {
       pre: [
         {
           q: 'Een bedrijf staat op de wachtrij voor 2 MW extra. Welke vraag levert meestal de meeste ruimte op?',
-          options: ['Op welke uren heeft u dat vermogen echt nodig?', 'Hoeveel MWh gebruikt u in een heel kalenderjaar?', 'Hoeveel mensen werken er op deze locatie?', 'Hoe oud is de hoofdaansluiting van uw pand?'],
+          options: ['Op welke uren heeft u dat vermogen echt nodig?', 'Hoeveel energie gebruikt u in een heel kalenderjaar?', 'Hoeveel mensen werken er op deze locatie?', 'Hoe lang ligt de kabel naar uw pand al in de grond?'],
           answer: 'Op welke uren heeft u dat vermogen echt nodig?',
           why: 'Het net zit maar een deel van de uren vol. Wie buiten die uren kan blijven, kan vaak eerder geholpen worden.',
         },
       ],
-      teach: [
-        'Een klant op de wachtrij hoeft niet stil te zitten. Begin met het eigen profiel: welke kwartierwaarden, welke machines, welke pieken. Vaak blijkt de piek op een paar ochtenden te ontstaan doordat alles tegelijk opstart.\n\nPeak shaving achter de meter, met een sturing die laders of koeling even terugzet, verlaagt die piek zonder iets aan het net te veranderen. Dat helpt dubbel: een lagere kWmax op de rekening, en ruimte binnen het bestaande GTV.',
-        'Een eigen batterij kan pieken opvangen: laden als het rustig is, ontladen op de piek. Met eigen opwek, zoals zonnepanelen op het dak, gebruik je ook meer zelf. Maar een batterij is duur, en als hij ook op de markt handelt, moet hij niet juist op het drukste moment laden (zie Netplanning en de energietransitie).\n\nEen hybride installatie (hybrid installation), zoals een elektrische boiler met de gasketel als reserve, gebruikt stroom als er ruimte is en valt anders terug op gas.',
-        'Samen met buren kan meer. In een energiehub (energy hub) bundelen bedrijven op een terrein hun vraag, opwek en opslag, zodat de piek van het ene bedrijf in het dal van het andere valt.\n\nEind 2025 legde de ACM de groepstransportovereenkomst (GTO; group transport agreement) vast: bedrijven sluiten samen één transportcontract met de netbeheerder en verdelen het vermogen onderling. In 2025 sloten netbeheerders al de eerste, en vanaf 1 januari 2027 moeten ze hem aanbieden. De groep heeft dan minder nodig dan de som van de losse aanvragen.',
-        'Bij cable pooling delen een zonnepark en een windpark één aansluiting: de zon levert vooral midden op de dag en in de zomer, wind vaker in de winter en ’s nachts. Zo past er meer opwek op dezelfde kabel.\n\nFlexibele contracten met de netbeheerder zelf, zoals een tijdsafhankelijk contract of een capaciteitssturingscontract (CSC), behandelt Netplanning en de energietransitie. Voor elke optie geldt: de klant moet het echt volhouden, ook in een koude week.',
-        'In de praktijk lopen deze opties vaker vast op organisatie dan op techniek: wie is aansprakelijk als één bedrijf uit de hub stapt, wie meet, wie stuurt. Experts discussiëren of klanten zo het probleem van de netbeheerder oplossen, of de netbeheerder het hunne. Voor een netbeheerder zijn klanten die zelf schuiven goud waard.\n\nEen scherpe vraag aan elke wachtende klant: “Als u morgen 70% van uw aanvraag kon krijgen, buiten de piekuren, wat zou u dan doen?”',
+      parts: [
+        {
+          id: 'profile',
+          title: 'Begin met je eigen profiel',
+          teach: [
+            'Een klant op de wachtrij hoeft niet stil te zitten. Begin met het eigen profiel: welke kwartierwaarden, welke machines, welke pieken. Vaak blijkt de piek op een paar ochtenden te ontstaan doordat alles tegelijk opstart.\n\nPeak shaving achter de meter, met een sturing die laders of koeling even terugzet, verlaagt die piek zonder iets aan het net te veranderen. Dat helpt dubbel: een lagere kWmax op de rekening, en ruimte binnen het bestaande GTV.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'battery',
+          title: 'Batterij, eigen zon en hybride',
+          teach: [
+            'Een eigen batterij kan pieken opvangen: laden als het rustig is, ontladen op de piek. Met eigen opwek, zoals zonnepanelen op het dak, gebruik je ook meer zelf. Maar een batterij is duur, en als hij ook op de markt handelt, moet hij niet juist op het drukste moment laden (zie Netplanning en de energietransitie).\n\nEen hybride installatie (hybrid installation), zoals een elektrische boiler met de gasketel als reserve, gebruikt stroom als er ruimte is en valt anders terug op gas.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'hub',
+          title: 'Energiehub en groepsafspraak',
+          teach: [
+            'Samen met buren kan meer. In een energiehub (energy hub) bundelen bedrijven op een terrein hun vraag, opwek en opslag, zodat de piek van het ene bedrijf in het dal van het andere valt.\n\nEind 2025 legde de ACM de groepstransportovereenkomst (GTO; group transport agreement) vast: bedrijven sluiten samen één transportcontract met de netbeheerder en verdelen het vermogen onderling. In 2025 sloten netbeheerders al de eerste, en vanaf 1 januari 2027 moeten ze hem aanbieden. De groep heeft dan minder nodig dan de som van de losse aanvragen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'pooling',
+          title: 'Een kabel delen: cable pooling',
+          teach: [
+            'Bij cable pooling delen een zonnepark en een windpark één aansluiting: de zon levert vooral midden op de dag en in de zomer, wind vaker in de winter en ’s nachts. Zo past er meer opwek op dezelfde kabel.\n\nFlexibele contracten met de netbeheerder zelf, zoals een tijdsafhankelijk contract of een capaciteitssturingscontract (CSC), behandelt Netplanning en de energietransitie.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'together',
+          title: 'Waar de opties op vastlopen',
+          teach: [
+            'Voor elke optie geldt: de klant moet het echt volhouden, ook in een koude week. In de praktijk lopen deze opties vaker vast op organisatie dan op techniek: wie is aansprakelijk als één bedrijf uit de hub stapt, wie meet, wie stuurt.',
+            'Experts discussiëren of klanten zo het probleem van de netbeheerder oplossen, of de netbeheerder het hunne. Voor een netbeheerder zijn klanten die zelf schuiven goud waard.\n\nEen scherpe vraag aan elke wachtende klant: “Als u morgen 70% van uw aanvraag kon krijgen, buiten de piekuren, wat zou u dan doen?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Op een bedrijventerrein in het gebied van Enexis willen drie bedrijven samen 3 MW extra: een bakkerij (1,2 MW, vooral ’s nachts), een koelhuis (1,0 MW, overdag, te verschuiven) en een laadplein voor bestelbussen (0,8 MW, ’s avonds). Het net op het terrein heeft op elk moment van de dag nog 2 MW over.',
+            ask: 'Adviseer je ze om apart of samen aan te vragen, en wat moeten ze eerst regelen?',
+            reveal: 'Samen. Los aangevraagd passen de verzoeken niet in de 2 MW die over is. Maar de pieken vallen op verschillende momenten: ’s nachts heeft de bakkerij met wat koeling zo’n 1,5 MW nodig, overdag het koelhuis zo’n 1,0 MW, en ’s avonds de laders zo’n 0,8 MW plus de opstart van de bakkerij. Dat blijft onder 2 MW, als de laders slim laden.\n\nMet een groepstransportovereenkomst van 2 MW kunnen ze samen op het net, mits ze vooraf afspreken wie meet, wie stuurt en wie wat betaalt als iemand eruit stapt.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Op een bedrijventerrein in het gebied van Enexis willen drie bedrijven samen 3 MW extra: een bakkerij (1,2 MW, vooral ’s nachts), een koelhuis (1,0 MW, overdag, te verschuiven) en een laadplein voor bestelbussen (0,8 MW, ’s avonds). Het net op het terrein heeft op elk moment van de dag nog 2 MW over.',
-        ask: 'Passen ze samen, en hoe zou je het organiseren?',
-        reveal: 'Los opgeteld is het 1,2 + 1,0 + 0,8 = 3,0 MW, meer dan de 2 MW. Maar de pieken vallen op verschillende momenten. ’s Nachts de bakkerij met 1,2 MW plus wat koeling: rond 1,5 MW. Overdag het koelhuis met 1,0 MW. ’s Avonds de laders met 0,8 MW plus de opstart van de bakkerij: ook onder 2 MW, als de laders slim laden.\n\nMet een groepstransportovereenkomst van 2 MW kunnen ze samen op het net, mits ze vooraf afspreken wie meet, wie stuurt en wie wat betaalt als iemand eruit stapt.',
-      },
       said: 'Wat engineers zeggen: “Los past niemand erbij. Als hub passen ze er samen alle drie op.”',
       recall: [
         {
-          q: 'Een bedrijf heeft een piek van 1.000 kW die maar 40 uur per jaar optreedt; daarbuiten komt het nooit boven 700 kW. Met peak shaving houdt het de piek op 750 kW. Hoeveel kW ruimte maakt dat vrij ten opzichte van de oude piek?',
-          number: 250,
-          tolerance: 1,
-          unit: 'kW',
-          hint: 'Trek de nieuwe, begrensde piek af van de oude piek.',
-          why: '1.000 kW − 750 kW = 250 kW.',
+          q: 'Een voedingsbedrijf op de wachtrij ziet dat zijn piek van 1.000 kW ontstaat op een paar ochtenden waarop alle machines tegelijk opstarten. Welke maatregel past het best bij die piek?',
+          options: [
+            'Een grotere aansluiting vragen bij de netbeheerder en op de wachtrij blijven staan',
+            'Peak shaving achter de meter, met een sturing die het opstarten van de machines spreidt',
+            'De hoofdzekering van de aansluiting vervangen door een hogere',
+            'Overstappen naar een leverancier met een goedkoper tarief voor piekuren',
+          ],
+          answer: 'Peak shaving achter de meter, met een sturing die het opstarten van de machines spreidt',
+          why: 'Een piek die ontstaat doordat alles op een paar ochtenden tegelijk opstart, is te verlagen met sturing achter de meter, zonder iets aan het net te veranderen. Een grotere aansluiting betekent wachten, een zekering is geen capaciteit, en het tarief van een leverancier verandert de belasting van het net niet.',
         },
         {
-          q: 'Wat regelt een groepstransportovereenkomst?',
-          options: ['Dat elk bedrijf een eigen batterij op het terrein moet plaatsen', 'Dat de netbeheerder het terrein voorrang geeft in de wachtrij', 'Dat bedrijven samen één contract sluiten en verdelen', 'Dat bedrijven hun stroom mogen doorverkopen aan huishoudens'],
-          answer: 'Dat bedrijven samen één contract sluiten en verdelen',
-          why: 'Met een GTO krijgt de groep samen gecontracteerd vermogen, dat ze onderling verdelen; omdat de pieken niet samenvallen, is dat minder dan de som.',
+          q: 'Drie bedrijven op één terrein overwegen een groepstransportovereenkomst met de netbeheerder. Vink elke uitspraak erover aan die klopt.',
+          kind: 'all',
+          options: [
+            'Ze sluiten samen één transportcontract met de netbeheerder',
+            'Ze verdelen het gecontracteerde vermogen onderling',
+            'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden',
+            'De groep krijgt de som van haar losse aanvragen',
+            'De bedrijven houden ieder een eigen contract met de netbeheerder',
+          ],
+          answers: [
+            'Ze sluiten samen één transportcontract met de netbeheerder',
+            'Ze verdelen het gecontracteerde vermogen onderling',
+            'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden',
+          ],
+          why: 'Een groepstransportovereenkomst is één contract dat de groep onderling verdeelt, en netbeheerders moeten het vanaf 1 januari 2027 aanbieden. Omdat de pieken niet samenvallen, heeft de groep minder nodig dan de som van de losse aanvragen, en houden de bedrijven niet ieder een eigen contract.',
         },
         {
-          q: 'Waarom past een zonnepark samen met een windpark vaak op één aansluiting?',
-          options: ['Windturbines hebben de aansluiting alleen in de winter nodig', 'Wind en zon leveren meestal op verschillende momenten', 'Zonneparken mogen van de ACM maar half invoeden', 'De kabel koelt beter af doordat de wind erlangs blaast'],
-          answer: 'Wind en zon leveren meestal op verschillende momenten',
-          why: 'Hun pieken vallen zelden samen, dus de gedeelde kabel wordt veel beter benut.',
+          q: 'Een ontwikkelaar plant een nieuw zonnepark en wil één aansluiting delen via cable pooling. Welke partner laat de kabel op het drukste moment het minst belast?',
+          options: [
+            'Een tweede zonnepark een paar kilometer verderop',
+            'Een biomassacentrale die dag en nacht draait',
+            'Een windpark, waarvan de opbrengst vaak in de winter en ’s nachts piekt',
+            'Een zonne-installatie op het dak van een nabijgelegen magazijn',
+          ],
+          answer: 'Een windpark, waarvan de opbrengst vaak in de winter en ’s nachts piekt',
+          why: 'Zon en wind leveren meestal op verschillende momenten, dus hun pieken vallen zelden samen en de gedeelde kabel wordt beter benut. Een tweede zonnepark of een dakinstallatie piekt ook midden op de dag, en een centrale die dag en nacht draait telt op elk moment mee.',
         },
         {
-          q: 'Waar loopt een energiehub in de praktijk het vaakst op vast?',
-          options: ['Op de techniek van de batterijen en de omvormers', 'Op de capaciteitskaart, die hubs niet kan tonen', 'Op de frequentie, die door een hub instabiel wordt', 'Op afspraken over risico, meten en sturen'],
-          answer: 'Op afspraken over risico, meten en sturen',
-          why: 'De techniek is meestal beschikbaar; de vraag wie wat doet en wie het risico draagt als iemand uitstapt, is lastiger.',
+          q: 'Een koelhuis belooft zijn koeling uit de avondpiek te schuiven zodat een buurman kan aansluiten. Wat moet de netbeheerder regelen voordat hij op die belofte bouwt?',
+          options: [
+            'Dat het schuiven minder kost dan de kabel verzwaren',
+            'Dat het koelhuis het schuiven echt kan volhouden in zijn zwaarste weken',
+            'Dat de buurman ook een flexibel contract tekent',
+            'Dat het koelhuis als grootverbruiker telt',
+          ],
+          answer: 'Dat het koelhuis het schuiven echt kan volhouden in zijn zwaarste weken',
+          why: 'De ruimte bestaat alleen als de klant de belofte nakomt wanneer het het zwaarst is, ook in een koude week. De kosten ten opzichte van verzwaren, het contract van de buurman en de grootte van de aansluiting zeggen niet of die ruimte er echt is.',
+        },
+        {
+          q: 'Een bedrijf met een batterij wil verdienen op marktprijzen en ook zijn netpiek laag houden. In welke situatie botsen die twee doelen het meest?',
+          options: [
+            'Als de prijs laag is op het drukste netmoment, waardoor de batterij dan laadt',
+            'Als de prijs hoog is op een rustig uur, waardoor de batterij dan ontlaadt',
+            'Als de batterij vol is terwijl de dakpanelen midden op de dag leveren',
+            'Als een hybride boiler op gas draait omdat stroom schaars is',
+          ],
+          answer: 'Als de prijs laag is op het drukste netmoment, waardoor de batterij dan laadt',
+          why: 'Een batterij die op het drukste moment laadt, telt op bij de piek die het net moet dragen, en juist die wilde je verlagen. Ontladen op een rustig uur, een volle batterij en een hybride boiler op gas voegen niets toe aan de piek.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke optie aan hoe hij werkt.',
+          kind: 'match',
+          pairs: [
+            ['Batterij', 'Laadt als het rustig is en ontlaadt op de piek'],
+            ['Hybride installatie', 'Gebruikt stroom als er ruimte is en anders gas'],
+            ['Eigen zonnepanelen', 'Dekken een deel van het gebruik zelf, dus er komt minder van het net'],
+          ],
+          why: 'Een batterij verschuift energie in de tijd, een hybride installatie wisselt van bron, en eigen opwek dekt een deel van de vraag ter plekke.',
         },
       ],
       situation: {
@@ -2265,51 +2565,146 @@ export default {
       pre: [
         {
           q: 'Het jaarlijkse stroomverbruik in Nederland bleef sinds 2015 ongeveer gelijk. Waarom zit het net toch vol?',
-          options: ['De kabels in de grond zijn sinds 2015 dunner geworden', 'Er zijn sinds 2015 veel minder netbeheerders', 'Het hele jaarverbruik valt nu in de wintermaanden', 'Het moment en de plek van gebruik en opwek veranderen'],
+          options: ['De kabels in de grond zijn sinds 2015 dunner geworden', 'Er zijn sinds 2015 veel minder netbeheerders', 'Het meeste jaarverbruik valt nu in de wintermaanden', 'Het moment en de plek van gebruik en opwek veranderen'],
           answer: 'Het moment en de plek van gebruik en opwek veranderen',
           why: 'Warmtepompen, auto’s en zonnepanelen vragen of leveren veel vermogen op dezelfde momenten, vaak op plekken waar het net daar niet op gebouwd is.',
         },
       ],
-      teach: [
-        'Het jaarverbruik van stroom bleef sinds 2015 ongeveer gelijk of daalde licht, door zuinigere apparaten en hoge prijzen na 2021. Het probleem zit in wanneer en waar. Zo’n 1,3 miljoen stekkerauto’s (begin 2024) en ruim 620.000 extra warmtepompen sinds 2015 vragen veel vermogen op dezelfde momenten.\n\nNetbeheer Nederland schat dat het gemiddelde vermogen per woning in de piek steeg van zo’n 1,5 naar zo’n 5 kW. Daardoor passen er veel minder woningen op één transformator.',
-        'Aan de opwekkant groeide het vermogen aan zonnepanelen sinds 2015 met een factor 28, tot bijna 29 GW, en in 2024 kwam voor het eerst meer dan de helft (54%) van de stroom uit hernieuwbare bronnen. Op zonnige middagen produceert Nederland soms meer dan het verbruikt, en stroomt het “verkeerd om”: van woonwijken naar het hoogspanningsnet.\n\nVeel zonneparken liggen bovendien waar het net van oudsher dun is, op het platteland.',
-        'Wat er gebeurt: het Landelijk Actieprogramma Netcongestie (LAN), sinds eind 2022, bundelt de aanpak van het Rijk, de netbeheerders, de ACM en de provincies en gemeenten: sneller bouwen, het net beter benutten, slimmer verdelen. De investeringsplannen rekenen met scenario’s voor 2030 tot 2050, zoals de Integrale Infrastructuurverkenning 2030–2050 (II3050).\n\nToch groeit de vraag sneller dan er gebouwd kan worden: een uitbreiding in het hoogspanningsnet duurt al gauw zes tot tien jaar.',
-        'De kern van het dilemma: bouw je voor wat zeker is, of voor wat waarschijnlijk komt? Anticiperend investeren (anticipatory investment) bouwt vooruit, met het risico van kabels die jaren ongebruikt blijven; wachten op zekerheid betekent wachtrijen. De ACM zegt dat het nieuwe methodebesluit alle nodige investeringen mogelijk maakt.\n\nIntussen verschuift het probleem: warmtepompen maken van een korte avondpiek een lange koude winteravond, en daarin helpt flexibiliteit minder dan bij een piek van twee uur.',
-        'Voor een consultant bij een netbeheerder is de energietransitie geen achtergrond maar de werkvoorraad: meer aansluitingen, meer verzwaringen, schaarse monteurs (zie Netbedrijf en assetmanagement). Experts discussiëren of Nederland te veel tegelijk wil: elektrificatie van industrie en woningen, wind op zee, waterstof en woningbouw. Prioriteren en tempo maken horen bij elkaar.\n\nEen scherpe vraag: “Welk scenario zit onder dit plan, en wat doen we als het hoger of lager uitvalt?”',
+      parts: [
+        {
+          id: 'peak',
+          title: 'Een hogere piek, niet meer energie',
+          teach: [
+            'Het jaarverbruik van stroom bleef sinds 2015 ongeveer gelijk of daalde licht, door zuinigere apparaten en hoge prijzen na 2021. Het probleem zit in wanneer en waar. Zo’n 1,3 miljoen stekkerauto’s (begin 2024) en ruim 620.000 extra warmtepompen sinds 2015 vragen veel vermogen op dezelfde momenten.\n\nNetbeheer Nederland schat dat het gemiddelde vermogen per woning in de piek steeg van zo’n 1,5 naar zo’n 5 kW. Daardoor passen er veel minder woningen op één transformator.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'solar',
+          title: 'Stroom de verkeerde kant op',
+          teach: [
+            'Aan de opwekkant groeide het vermogen aan zonnepanelen sinds 2015 met een factor 28, tot bijna 29 GW, en in 2024 kwam voor het eerst meer dan de helft (54%) van de stroom uit hernieuwbare bronnen. Op zonnige middagen produceert Nederland soms meer dan het verbruikt, en stroomt het “verkeerd om”: van woonwijken naar het hoogspanningsnet.\n\nVeel zonneparken liggen bovendien waar het net van oudsher dun is, op het platteland.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'plan',
+          title: 'Plannen, scenario’s en bouwtijd',
+          teach: [
+            'Wat er gebeurt: het Landelijk Actieprogramma Netcongestie (LAN), sinds eind 2022, bundelt de aanpak van het Rijk, de netbeheerders, de ACM en de provincies en gemeenten: sneller bouwen, het net beter benutten, slimmer verdelen. De investeringsplannen rekenen met scenario’s voor 2030 tot 2050, zoals de Integrale Infrastructuurverkenning 2030–2050 (II3050).\n\nToch groeit de vraag sneller dan er gebouwd kan worden: een uitbreiding in het hoogspanningsnet duurt al gauw zes tot tien jaar.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'dilemma',
+          title: 'Vooruit bouwen of wachten',
+          teach: [
+            'De kern van het dilemma: bouw je voor wat zeker is, of voor wat waarschijnlijk komt? Anticiperend investeren (anticipatory investment) bouwt vooruit, met het risico van kabels die jaren ongebruikt blijven; wachten op zekerheid betekent wachtrijen. De ACM zegt dat het nieuwe methodebesluit alle nodige investeringen mogelijk maakt.\n\nIntussen verschuift het probleem: warmtepompen maken van een korte avondpiek een lange koude winteravond, en daarin helpt flexibiliteit minder dan bij een piek van twee uur.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'workload',
+          title: 'De transitie is je werkvoorraad',
+          teach: [
+            'Voor een consultant bij een netbeheerder is de energietransitie geen achtergrond maar de werkvoorraad: meer aansluitingen, meer verzwaringen, schaarse monteurs (zie Netbedrijf en assetmanagement). Experts discussiëren of Nederland te veel tegelijk wil: elektrificatie van industrie en woningen, wind op zee, waterstof en woningbouw. Prioriteren en tempo maken horen bij elkaar.\n\nEen scherpe vraag: “Welk scenario zit onder dit plan, en wat doen we als het hoger of lager uitvalt?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een wijk van 600 woningen hangt aan vier netstations van 400 kVA, samen 1.600 kVA. Vandaag is de piek zo’n 900 kVA, 56% daarvan. De gemeente wil de wijk binnen tien jaar van het gas af, en Netbeheer Nederland noemt zo’n 5 kW per woning als nieuw gemiddelde. Dat zou de piek op zo’n 3.000 kVA brengen, bijna twee keer de capaciteit.',
+            ask: 'De verbouwing loopt in fasen over tien jaar. Adviseer je alles in één keer te verzwaren, of stap voor stap, en wat vraag je eerst?',
+            reveal: 'Die groei vraagt zo’n acht netstations van 400 kVA in plaats van vier, of vijf van 630 kVA, plus zwaardere LS-kabels.\n\nDe keuzes: alles in één keer tijdens de gasvrije verbouwing (bundelen), of stap voor stap meegroeien met het tempo van de warmtepompen. Stap voor stap volgt de echte vraag en voorkomt stations die jaren ongebruikt staan. En 5 kW is een gemiddelde: goed geïsoleerde huizen en slim laden kunnen het lager maken. Vraag dus eerst hoe snel de warmtepompen echt komen, en welke signalen ons dat op tijd vertellen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een wijk van 600 woningen hangt aan vier netstations van 400 kVA, samen 1.600 kVA. Vandaag is de piek zo’n 1,5 kVA per woning. De gemeente wil de wijk binnen tien jaar van het gas af, en Netbeheer Nederland noemt zo’n 5 kW per woning als nieuw gemiddelde.',
-        ask: 'Hoe groot wordt de piek ruwweg, hoeveel netstations zijn er nodig, en welke keuzes heeft de netbeheerder?',
-        reveal: 'Vandaag 600 × 1,5 = 900 kVA, 56% van 1.600 kVA. Straks 600 × 5 = 3.000 kVA (5 kW is bij een arbeidsfactor rond 1 ongeveer 5 kVA): bijna twee keer de huidige capaciteit. Dat zijn acht netstations van 400 kVA in plaats van vier (3.000 / 400 = 7,5), of vijf van 630 kVA, plus zwaardere LS-kabels.\n\nKeuzes: alles in één keer tijdens de gasvrije verbouwing (bundelen), of stap voor stap meegroeien met het tempo van de warmtepompen. En 5 kW is een gemiddelde: goed geïsoleerde huizen en slim laden kunnen het lager maken.',
-      },
       said: 'Wat engineers zeggen: “Het jaarverbruik is nauwelijks gestegen. Het is de piek die we niet meer kwijtkunnen.”',
       recall: [
         {
-          q: 'Een netstation heeft een transformator van 630 kVA. Planners rekenen met 5 kVA per volledig elektrische woning. Hoeveel woningen kan het voeden, naar beneden afgerond?',
-          number: 126,
-          tolerance: 0.5,
-          unit: 'woningen',
-          hint: 'Deel het vermogen van de transformator door het vermogen per woning, en rond af naar beneden.',
-          why: '630 kVA / 5 kVA per woning = 126 woningen, nog zonder marge.',
+          q: 'Een planner dimensioneert de transformatoren van een wijk op het jaarverbruik per woning, dat sinds 2015 nauwelijks is veranderd. Waarom blijken die transformatoren waarschijnlijk te klein zodra de woningen volledig elektrisch zijn?',
+          options: [
+            'Een transformator volgt het moment van hoogste vraag, en de piek per woning wordt een veelvoud',
+            'Een transformator volgt de jaarenergie, en volledig elektrische woningen gebruiken daar per jaar veel meer van',
+            'Volledig elektrische woningen vragen een gelijkmatig vermogen, dus de transformatoren moeten groter zijn',
+            'De transformatoren zijn dan ouder, en oudere transformatoren dragen minder',
+          ],
+          answer: 'Een transformator volgt het moment van hoogste vraag, en de piek per woning wordt een veelvoud',
+          why: 'Een transformator wordt gedimensioneerd op de piek, niet op de jaarenergie. Warmtepompen en auto’s laten elke woning op dezelfde momenten een veelvoud vragen, dus er passen veel minder woningen op één transformator terwijl het jaarverbruik nauwelijks verandert.',
         },
         {
-          q: 'Welk deel van de Nederlandse stroom kwam in 2024 uit hernieuwbare bronnen?',
-          options: ['Ongeveer een kwart van alle stroom', 'Ongeveer een derde van alle stroom', 'Bijna driekwart van alle stroom', 'Iets meer dan de helft'],
-          answer: 'Iets meer dan de helft',
-          why: 'In 2024 kwam voor het eerst meer dan de helft, 54%, uit hernieuwbare bronnen, vooral zon en wind.',
+          q: 'Op een zonnige middag staan in een landelijk gebied veel zonneparken op een net dat voor weinig gebruikers is gebouwd. Vink elke uitspraak aan die waar kan zijn.',
+          kind: 'all',
+          options: [
+            'Stroom gaat van de woonwijken omhoog naar het hoogspanningsnet',
+            'Het dunne net op het platteland beperkt hoeveel de parken kunnen invoeden',
+            'Nederland produceert op dat moment meer dan het verbruikt',
+            'Het jaarverbruik van stroom is sinds 2015 sterk gestegen',
+            'Warmtepompen zijn de belangrijkste reden dat de kabels op dat moment vol zitten',
+          ],
+          answers: [
+            'Stroom gaat van de woonwijken omhoog naar het hoogspanningsnet',
+            'Het dunne net op het platteland beperkt hoeveel de parken kunnen invoeden',
+            'Nederland produceert op dat moment meer dan het verbruikt',
+          ],
+          why: 'Op zonnige middagen kan de opwek het gebruik overtreffen, stroomt het verkeerd om, omhoog naar het hoogspanningsnet, en lopen zonneparken in dunne landelijke netten tegen de grens aan. Het jaarverbruik is sinds 2015 gelijk gebleven, en warmtepompen pieken op koude avonden, niet op zonnige middagen.',
         },
         {
-          q: 'Waarom helpt flexibiliteit minder als er veel warmtepompen bijkomen?',
-          options: ['Warmtepompen mogen volgens de wet niet worden aangestuurd', 'Warmtepompen draaien vooral op zonnige middagen in de zomer', 'De korte avondpiek wordt een lange koude winteravond', 'Warmtepompen leveren zelf stroom terug aan het net'],
-          answer: 'De korte avondpiek wordt een lange koude winteravond',
-          why: 'Een piek van twee uur kun je met wat schuiven opvangen; een piek die de hele koude avond duurt niet.',
+          q: 'Een wijk stapt over op warmtepompen, en de netbeheerder hoopt de piek te beheersen door belasting een paar uur te schuiven. Waarom is dat op een koude winteravond minder vaak genoeg?',
+          options: [
+            'Warmtepompen draaien vooral op zonnige middagen, als het net al rustig is',
+            'Warmtepompen voeden ’s avonds stroom terug op het net, wat de piek vergroot',
+            'Een lange koude avond geeft een piek van vele uren, waaruit belasting niet zomaar kan verdwijnen',
+            'Een warmtepomp vraagt maar een paar minuten per dag stroom, dus er is weinig te schuiven',
+          ],
+          answer: 'Een lange koude avond geeft een piek van vele uren, waaruit belasting niet zomaar kan verdwijnen',
+          why: 'Een piek van twee uur kun je met wat schuiven opvangen; een piek die de hele koude avond duurt laat weinig tijd om belasting naartoe te schuiven.',
         },
         {
-          q: 'Wat is het risico van anticiperend investeren?',
-          options: ['Een langere wachtrij voor alle klanten in het gebied', 'Kabels en stations die jaren ongebruikt blijven', 'Meer storingen doordat het net te zwaar wordt belast', 'Dat de ACM investeringen vooraf altijd verbiedt'],
-          answer: 'Kabels en stations die jaren ongebruikt blijven',
-          why: 'Wie vooruit bouwt, gokt op de vraag; komt die later of kleiner, dan betalen klanten voor ongebruikt net.',
+          q: 'Een ontwikkelaar plant 800 woningen maar heeft niet gezegd wanneer de bouw start. Wat is het grootste risico als de netbeheerder het net daar nu al verzwaart?',
+          options: [
+            'Een langere wachtrij voor klanten elders, omdat het geld op is',
+            'Meer storingen, omdat een verzwaard net te zwaar wordt belast',
+            'Dat de nieuwe capaciteit door andere klanten wordt opgeëist voordat de woningen gebouwd zijn',
+            'Kabels en stations die jaren ongebruikt blijven terwijl klanten ervoor betalen',
+          ],
+          answer: 'Kabels en stations die jaren ongebruikt blijven terwijl klanten ervoor betalen',
+          why: 'Wie vooruit bouwt, gokt op de vraag; komt die later of kleiner, dan betalen klanten voor net dat niet wordt gebruikt. Wachten op zekerheid heeft zijn eigen prijs, in wachtrijen.',
+        },
+        {
+          q: 'Netbeheerder A start een hoogspanningsuitbreiding pas als de aanvragen binnen zijn; netbeheerder B plant op basis van scenario’s voor 2030 tot 2050. Wat is het belangrijkste voordeel van B?',
+          options: [
+            'B betaalt minder voor de uitbreiding, want scenarioplannen zijn goedkoper te bouwen',
+            'B vermijdt het risico op ongebruikte kabels, want scenario’s geven een betrouwbare voorspelling van de vraag',
+            'De uitbreiding van B kan eerder klaar zijn, want bouwen duurt zes tot tien jaar',
+            'B kan vandaag sneller klanten aansluiten, want vooruit plannen maakt ruimte vrij op het bestaande net',
+          ],
+          answer: 'De uitbreiding van B kan eerder klaar zijn, want bouwen duurt zes tot tien jaar',
+          why: 'Een uitbreiding van het hoogspanningsnet duurt al gauw zes tot tien jaar, en de vraag groeit sneller dan er gebouwd kan worden. Wie op de aanvragen wacht, start die klok te laat.',
+        },
+        {
+          q: 'Een programmamanager zegt: “Elektrificatie van industrie en woningen, wind op zee, waterstof en woningbouw hebben nu allemaal net nodig, dus we doen alles tegelijk.” Welk antwoord is het beste voor een consultant bij de netbeheerder?',
+          kind: 'best',
+          options: [
+            'Vragen welke projecten eerst moeten komen, want monteurs en materiaal zijn schaars',
+            'Vragen om meer monteurs van andere netbeheerders in de regio',
+            'Het eens zijn, want het net volgt de vraag toch wel',
+            'De ACM vragen te bepalen welke sector voorgaat',
+          ],
+          answer: 'Vragen welke projecten eerst moeten komen, want monteurs en materiaal zijn schaars',
+          close: 'Vragen om meer monteurs van andere netbeheerders in de regio',
+          why: 'Monteurs en materiaal zijn schaars, dus prioriteren en tempo maken horen bij elkaar. Meer monteurs kunnen helpen, maar ze zijn moeilijk te vinden, en het beantwoordt niet welk werk eerst moet. Alles tegelijk doen en de keuze aan de ACM laten prioriteert geen van beide.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['LAN', 'De gezamenlijke aanpak van Rijk, netbeheerders, ACM en regio’s sinds eind 2022'],
+            ['II3050', 'De scenario’s van de netbeheerders voor het energiesysteem, 2030 tot 2050'],
+            ['Een uitbreiding van het hoogspanningsnet', 'Duurt al gauw zes tot tien jaar'],
+          ],
+          why: 'LAN is het programma, II3050 de scenario’s waarmee de plannen rekenen, en de zes tot tien jaar is de bouwtijd die vooruit plannen nodig maakt.',
         },
       ],
       situation: {

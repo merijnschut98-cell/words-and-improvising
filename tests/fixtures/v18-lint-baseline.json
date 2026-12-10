@@ -161,11 +161,10 @@
     "echo": 3
   },
   "eng.gridbasics": {
-    "absolute": 48,
-    "definition": 12,
-    "shortstem": 13,
-    "offtopic": 18,
-    "nobody": 2
+    "absolute": 28,
+    "definition": 8,
+    "shortstem": 8,
+    "offtopic": 11
   },
   "eng.transformers": {
     "absolute": 37,

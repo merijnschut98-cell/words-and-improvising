@@ -2,13 +2,14 @@ import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
 import { makePrompt } from '../core/lesson.js';
 import { runPartner, MAX_USER_TURNS } from '../core/partner.js';
-import { createRecognizer, speechSupported } from '../core/speech.js';
+import { createRecognizer, speechSupported, refreshOnDevice } from '../core/speech.js';
 import { say, hush } from '../core/voice.js';
 import { tokenize } from '../core/metrics.js';
 
 export function renderConversation(app, _params, root) {
   const t = app.t;
   const lang = app.lang;
+  if (speechSupported) refreshOnDevice(lang).catch(() => {}); // lazily, never at boot
   const prompt = makePrompt('smalltalk', app.content, Math.random, app.state.seen);
   const turns = [];
   const st = { mode: speechSupported ? app.state.settings.mode : 'type', speakS: 0, busy: false, ended: false };

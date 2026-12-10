@@ -575,7 +575,7 @@ test('checkLabels: the road is held to the label of a labelled station, not to i
 const STATION_LATER = { 'eng.power': ['nl'] };
 test('checkLabels: every module title of every field fits a station of the road', () => {
   const tooLong = {};
-  for (const f of INDEX_FIELDS) for (const id of f.modules) {
+  for (const f of INDEX_FIELDS.filter((x) => x.film)) for (const id of f.modules) { // a field without a film has no road
     const m = INDEX_MODULES.find((x) => x.id === id);
     // the reference film draws a station title with the kit's own wrap
     for (const lang of ['nl', 'en']) if (wrapUnits(m.title[lang], STATION_UNITS, CHAR_W).length > STATION_LINES) (tooLong[id] = tooLong[id] || []).push(lang);

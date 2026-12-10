@@ -120,5 +120,12 @@ test('parts never make settleParts lower anything, whatever arrives from a merge
 test('v18 state loads the same under the new storage as under the old one', () => {
   const raw = fs.readFileSync(new URL('./fixtures/v18-state-before-micro.json', import.meta.url), 'utf8');
   const b = { getItem: (k) => (k === KEY ? raw : null), setItem() {} };
-  assert.deepEqual(load(b), oldLoad(b));
+  // v19 Speaking is a course subject: its empty record is the only difference an old client does not know
+  const now = load(b);
+  assert.deepEqual(now.courses.speak, defaultState().courses.speak);
+  // and so is the voice log (numbers per recorded take), empty for him
+  assert.deepEqual(now.voiceLog, []);
+  const { speak, ...rest } = now.courses;
+  const { voiceLog, ...others } = now;
+  assert.deepEqual({ ...others, courses: rest }, oldLoad(b));
 });

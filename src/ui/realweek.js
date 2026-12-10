@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { EVENT_TYPES, SKILLS, addEvent, upcoming, needsReflection, reflect, rehearsalPrompts, setShare, runHardQuestion } from '../core/realweek.js';
-import { MODULES, SUBJECTS as COURSE_SUBJECTS, metaOf } from '../content/courses/index.js';
+import { EVENT_TYPES, SKILLS, pickableModules, addEvent, upcoming, needsReflection, reflect, rehearsalPrompts, setShare, runHardQuestion } from '../core/realweek.js';
+import { SUBJECTS as COURSE_SUBJECTS, metaOf } from '../content/courses/index.js';
 import { prepQuestions } from '../core/course.js';
 
 // Event type -> icon name in icons.js.
@@ -99,7 +99,7 @@ export function renderRealweek(app, _params, root) {
   const makeTopicSel = () => h('select', { class: 'rw-topic-select', 'aria-label': t('rwTopic') },
     h('option', { value: '' }, t('rwTopicNone')),
     COURSE_SUBJECTS.map((sub) => h('optgroup', { label: t(`subject_${sub}`) },
-      MODULES.filter((m) => m.subject === sub).map((m) => h('option', { value: m.id }, m.title[app.lang] || m.title.en)))));
+      pickableModules(sub).map((m) => h('option', { value: m.id }, m.title[app.lang] || m.title.en)))));
   // Exactly one filled button: the first action on the screen gets it.
   let filled = false;
   const primary = () => (filled ? 'btn-ghost' : ((filled = true), 'btn-primary'));

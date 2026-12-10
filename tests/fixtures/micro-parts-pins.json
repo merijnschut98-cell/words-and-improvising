@@ -58,6 +58,34 @@
       "abroad",
       "higher"
     ],
+    "speak.voice.pace": [
+      "words",
+      "nerves",
+      "pause",
+      "measure",
+      "listen"
+    ],
+    "speak.voice.pause": [
+      "swap",
+      "keypoint",
+      "read",
+      "free",
+      "compare"
+    ],
+    "speak.voice.chunk": [
+      "groups",
+      "vary",
+      "wait",
+      "standup",
+      "example"
+    ],
+    "speak.voice.silence": [
+      "silence",
+      "online",
+      "profile",
+      "answer",
+      "announce"
+    ],
     "eng.gridbasics.roles": [
       "tasks",
       "outage",
@@ -85,6 +113,35 @@
       "invest",
       "efficiency",
       "saving"
+    ],
+    "eng.gridbasics.congestion": [
+      "what",
+      "waiting",
+      "slow",
+      "hours",
+      "flex",
+      "first"
+    ],
+    "eng.gridbasics.scarcity": [
+      "future",
+      "map",
+      "study",
+      "queue",
+      "check"
+    ],
+    "eng.gridbasics.options": [
+      "profile",
+      "battery",
+      "hub",
+      "pooling",
+      "together"
+    ],
+    "eng.gridbasics.transition": [
+      "peak",
+      "solar",
+      "plan",
+      "dilemma",
+      "workload"
     ]
   }
 }

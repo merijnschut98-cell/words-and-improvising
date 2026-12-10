@@ -23,8 +23,9 @@ const fxEn = { lessons: [lesson('eng.fx.a'), lesson('eng.fx.b')] };
 const fxNl = { lessons: [lesson('eng.fx.a'), lesson('eng.fx.b')] };
 
 test('index: every module has a known subject and track, ≥ 3 lessons, level 1–4, titles in both languages', () => {
-  assert.deepEqual(SUBJECTS, ['eng', 'pm']);
+  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak']);
   for (const m of MODULES) {
+    if (m.coming) { assert.ok(m.title.en && m.title.nl && m.blurb.en && m.blurb.nl, m.id); continue; }
     assert.ok(SUBJECTS.includes(m.subject), m.id);
     assert.ok(TRACKS[m.subject].includes(m.track), m.id);
     assert.ok(m.id.startsWith(`${m.subject}.`), m.id);
@@ -94,7 +95,7 @@ test('validateModule: question counts must match the index', () => {
 
 test('every shipped module validates and its files are in the service worker shell', async () => {
   const sw = fs.readFileSync('sw.js', 'utf8');
-  for (const m of MODULES) {
+  for (const m of MODULES.filter((x) => !x.coming)) {
     const en = await loadModule(m.subject, m.id, 'en');
     const nl = await loadModule(m.subject, m.id, 'nl');
     assert.deepEqual(validateModule(en, nl, m), [], m.id);
@@ -138,7 +139,7 @@ test('validator: a lesson may explain up to 6 terms, not 7', () => {
 });
 
 test('every topic module in the index passes checkTopics', () => {
-  for (const m of MODULES.filter((x) => Array.isArray(x.topics))) assert.deepEqual(checkTopics(m), [], m.id);
+  for (const m of MODULES.filter((x) => Array.isArray(x.topics) && !x.coming)) assert.deepEqual(checkTopics(m), [], m.id);
 });
 
 test('content: every term is tappable in its own lesson’s teach text (en and nl)', async () => {

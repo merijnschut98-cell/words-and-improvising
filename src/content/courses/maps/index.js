@@ -2,8 +2,9 @@
 // home.
 import pm from './pm.js';
 import eng from './eng.js';
+import speak from './speak.js';
 
-const MAPS = { pm, eng };
+const MAPS = { pm, eng, speak };
 export const mapFor = (subject) => MAPS[subject] || null;
 
 // D2 (DMAIC road): the phase of a module on its subject's map: the phase it is in
