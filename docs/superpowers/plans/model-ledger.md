@@ -320,3 +320,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review transformers calc rewrite | sonnet | 41 | 9 min | 201k | merge after fixes: 5 items too close to lessons rewritten, distractors fixed; calc 1; merged |
 | 2026-12-10 | Review power calc rewrite | sonnet | 39 | 6 min | 184k | merge after fixes: b13 stem was 'undefined', b22 made one-step, b15/b27 too close to lessons, b12/b24/b39 facts; calc 2; merged |
 | 2026-12-10 | Review fluids calc rewrite | sonnet | 53 | 10 min | 182k | approved after fixes: b13 one step, b39 no sum, b9 lesson example replaced, distractors and key lengths; calc 1; merged. All Engineering banks within the calc cap |
+| 2026-12-10 | Write eng.gridplanning bank | sonnet | 45 | 17 min | 336k | done: 40 items, 1 calc, 0 variants; review running |
+| 2026-12-10 | Build micro-lessons mechanism | sonnet | 94 | 18 min | 102k | done: micro.js, partfinish, applyPart/settleParts, union sync, checkParts, 70 tests; opus review running |
+| 2026-12-10 | Small UI task (home tidy, coming chips, gold note) | sonnet | 69 | 27 min | 209k | done: 5 points, e2e updated; review running |
