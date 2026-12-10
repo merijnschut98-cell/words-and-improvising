@@ -33,9 +33,9 @@ export function addTake(state, take) {
   return { ...state, voiceLog: cleanVoiceLog([take, ...(state.voiceLog || [])]) };
 }
 
-// The latest earlier take of the same kind of exercise (kind, optionally one lesson), or null.
-export function lastTake(state, { kind, lessonId = null, before = Infinity } = {}) {
-  return (state.voiceLog || []).find((t) => t.kind === kind && t.ts < before && (!lessonId || t.lessonId === lessonId)) || null;
+// The latest earlier take of the same kind of exercise (kind, optionally one lesson and one part), or null.
+export function lastTake(state, { kind, lessonId = null, partId = null, before = Infinity } = {}) {
+  return (state.voiceLog || []).find((t) => t.kind === kind && t.ts < before && (!lessonId || t.lessonId === lessonId) && (!partId || t.partId === partId)) || null;
 }
 
 // The latest take that was read from the fixed baseline text.

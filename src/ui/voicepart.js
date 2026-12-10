@@ -58,55 +58,86 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
   const root = h('section', { class: 'card voice-part' });
 
   const isDone = () => voiceDone(analysis, said) && v.check.every((c) => c in answers);
-  const release = () => {
+  // disposed: the step was left. From then on nothing is drawn, logged or kept, and a stream or a decode
+  // that finishes late is closed at once. busy: the microphone is being asked for or a take is running,
+  // so a second tap on Record opens no second stream.
+  let disposed = false;
+  let busy = false;
+  const stopTracks = (s) => { if (s) for (const tr of s.getTracks()) { try { tr.stop(); } catch { /* already stopped */ } } };
+  const stopRecorder = () => {
     if (timer) { clearInterval(timer); timer = null; }
     if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch { /* already stopped */ } }
-    if (stream) { for (const tr of stream.getTracks()) tr.stop(); stream = null; }
   };
-  const cleanup = () => { release(); if (url) { URL.revokeObjectURL(url); url = null; } };
-  const changed = () => { draw(); onChange(isDone()); };
+  const release = () => { stopRecorder(); stopTracks(stream); stream = null; };
+  const dropUrl = () => { if (url) { URL.revokeObjectURL(url); url = null; } };
+  const cleanup = () => { disposed = true; release(); dropUrl(); };
+  const changed = () => { if (disposed) return; draw(); onChange(isDone()); };
+
+  // The recording is decoded and analysed here, then thrown away except for the blob URL to listen back.
+  async function finish(chunks, type) {
+    let ctx = null;
+    try {
+      const blob = new Blob(chunks, { type });
+      const buf = await blob.arrayBuffer();
+      if (disposed) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      ctx = new Ctx();
+      const audio = await ctx.decodeAudioData(buf);
+      if (disposed) return;
+      const result = analyseTake(audio.getChannelData(0), audio.sampleRate);
+      dropUrl();
+      url = URL.createObjectURL(blob);
+      analysis = result;
+      if (result) {
+        // Compared with his own earlier take of this same part (the same text or task), never another one.
+        const prior = v.compare === 'baseline' ? baselineTake(app.state) : v.compare === 'previous' ? lastTake(app.state, { kind: v.kind, lessonId, partId: part.id }) : null;
+        result.previous = prior;
+        app.setState(addTake(app.state, { ts: Date.now(), lessonId, partId: part.id, kind: v.kind, lang: app.lang, stats: summarise(result), ...(v.baseline ? { baseline: true } : {}) }));
+      } else notice = t('voiceTooShort');
+    } catch {
+      if (disposed) return;
+      analysis = null; tier = 'self'; notice = t('voiceDecodeFail');
+    } finally {
+      if (ctx) { try { Promise.resolve(ctx.close()).catch(() => {}); } catch { /* closed */ } }
+    }
+    changed();
+  }
 
   async function record() {
+    if (busy || disposed) return;
+    busy = true;
     notice = '';
+    let s;
     try {
       // Raw sound: the processing a phone applies for calls would hide exactly what we measure.
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch {
-      tier = 'self'; notice = t('voiceNoMic'); changed(); return;
+      busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
     }
+    if (disposed) { stopTracks(s); return; }
+    stream = s;
     const chunks = [];
-    recorder = new MediaRecorder(stream);
-    recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-    recorder.onstop = async () => {
-      const type = recorder.mimeType || 'audio/webm';
-      release();
-      try {
-        const buf = await new Blob(chunks, { type }).arrayBuffer();
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new Ctx();
-        const audio = await ctx.decodeAudioData(buf);
-        ctx.close();
-        const result = analyseTake(audio.getChannelData(0), audio.sampleRate);
-        if (url) URL.revokeObjectURL(url);
-        url = URL.createObjectURL(new Blob(chunks, { type }));
-        analysis = result;
-        if (result) {
-          const prior = v.compare === 'baseline' ? baselineTake(app.state) : v.compare === 'previous' ? lastTake(app.state, { kind: v.kind }) : null;
-          result.previous = prior;
-          app.setState(addTake(app.state, { ts: Date.now(), lessonId, partId: part.id, kind: v.kind, lang: app.lang, stats: summarise(result), ...(v.baseline ? { baseline: true } : {}) }));
-        } else notice = t('voiceTooShort');
-      } catch {
-        analysis = null; tier = 'self'; notice = t('voiceDecodeFail');
-      }
-      changed();
-    };
-    recorder.start();
+    let rec;
+    try {
+      rec = new MediaRecorder(s);
+      recorder = rec;
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        const type = rec.mimeType || 'audio/webm';
+        release();
+        busy = false;
+        if (!disposed) finish(chunks, type);
+      };
+      rec.start();
+    } catch {
+      release(); busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
+    }
     const started = Date.now();
     draw(true, 0);
     timer = setInterval(() => {
-      const s = (Date.now() - started) / 1000;
-      if (s >= v.seconds) { recorder.stop(); return; }
-      draw(true, s);
+      const secs = (Date.now() - started) / 1000;
+      if (secs >= v.seconds) { stopRecorder(); return; }
+      draw(true, secs);
     }, 250);
   }
 
@@ -122,7 +153,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
     if (notice) kids.push(h('p', { class: 'notice', role: 'status' }, notice));
     if (recording) {
       kids.push(h('p', { class: 'voice-timer', role: 'timer' }, ico('mic'), ' ', `${Math.floor(secs)} / ${v.seconds} s`),
-        h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: () => recorder && recorder.stop() }, ico('square'), ' ', t('voiceStop')));
+        h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: stopRecorder }, ico('square'), ' ', t('voiceStop')));
     } else if (tier === 'full' && !analysis) {
       kids.push(h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: record }, ico('mic'), ' ', t('voiceRecord')));
     } else if (tier === 'self' && !said) {
@@ -138,7 +169,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {} }) {
         h('ul', { class: 'voice-facts' }, cmp.map((c) => h('li', {}, t(`voice_cmp_${c.key}_${c.change}`))))));
       else if (v.compare !== 'none') kids.push(h('p', { class: 'muted small' }, t('voiceFirstTake')));
       if (url) kids.push(h('audio', { class: 'voice-audio', controls: true, src: url, 'aria-label': t('voiceListen') }));
-      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => { analysis = null; if (url) { URL.revokeObjectURL(url); url = null; } changed(); } }, t('voiceAgain')));
+      kids.push(h('button', { type: 'button', class: 'btn btn-ghost small', onclick: () => { analysis = null; dropUrl(); changed(); } }, t('voiceAgain')));
     }
     if (voiceDone(analysis, said)) kids.push(h('div', { class: 'voice-checks' }, h('h3', { class: 'small' }, t('voiceCheckTitle')), v.check.map(chooseBox)));
     root.replaceChildren(...kids);

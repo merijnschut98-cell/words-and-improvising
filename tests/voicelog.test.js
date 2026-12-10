@@ -48,6 +48,9 @@ test('lastTake finds the latest take of the same kind of exercise; baselineTake 
   assert.equal(lastTake(s, { kind: 'free' }).ts, 3);
   assert.equal(lastTake(s, { kind: 'read', before: 4 }).ts, 2);
   assert.equal(lastTake(s, { kind: 'shadow' }), null);
+  // review: a part compares only with its own earlier take (the same text), never with another part's
+  assert.equal(lastTake(s, { kind: 'read', lessonId: 'speak.voice.pause', partId: 'read' }).ts, 2);
+  assert.equal(lastTake(s, { kind: 'read', lessonId: 'speak.voice.chunk', partId: 'standup' }), null);
   assert.equal(baselineTake(s).ts, 4);
   assert.equal(baselineTake(defaultState()), null);
 });
