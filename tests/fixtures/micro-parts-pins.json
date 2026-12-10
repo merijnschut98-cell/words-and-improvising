@@ -57,6 +57,34 @@
       "dc",
       "abroad",
       "higher"
+    ],
+    "eng.gridbasics.roles": [
+      "tasks",
+      "outage",
+      "monopoly",
+      "owners",
+      "work"
+    ],
+    "eng.gridbasics.law": [
+      "act",
+      "codes",
+      "duties",
+      "unbundling",
+      "codechange"
+    ],
+    "eng.gridbasics.contract": [
+      "link",
+      "tariff",
+      "waitlist",
+      "need",
+      "price"
+    ],
+    "eng.gridbasics.regulation": [
+      "revenue",
+      "method",
+      "invest",
+      "efficiency",
+      "saving"
     ]
   }
 }
