@@ -962,7 +962,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 }
 .step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .step-done { color: var(--accent-dark); border-bottom-color: var(--accent); }
-.step-jump { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 32px; width: 100%; }
+.step-jump { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 44px; width: 100%; }
 .step-jump:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
 .guess-review { margin-top: 12px; }
 
@@ -1515,3 +1515,31 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .intro-more[open] { display: flex; flex-direction: column; gap: 8px; }
 .tests-locked { margin: 0; }
 .path-stub { white-space: nowrap; }
+
+/* ---- UI phase 6: film and match (F7, F13, F11) ----
+   On a phone the Film step has no card around it: the summary line, the full-bleed video, the tools and "Lees mee" sit on the canvas.
+   The video runs from screen edge to screen edge (the 16 px gutter of .screen; no card border and padding any more). */
+@media (max-width: 479px) {
+  .card.film-card { background: none; border: 0; box-shadow: none; padding: 0; }
+  .card.film-card .film-box.figure-wrap, .card.film-card .film-video-wrap { margin-left: calc(-1 * var(--space-4)); margin-right: calc(-1 * var(--space-4)); }
+  .card.film-card .film-step { margin-top: var(--space-3, 12px); }
+}
+/* A figure keeps its place while it draws: a quiet line, the frame hidden until it has asked for its height. */
+.figure-wrap.is-loading .figure-frame { visibility: hidden; }
+.figure-loading { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; }
+/* Match pairs: no hyphens, no word cut in two. Under 480 px the terms sit above the definitions, full width. */
+.match-item { hyphens: none; overflow-wrap: break-word; }
+.match-cols { grid-template-columns: fit-content(45%) 1fr; }
+@media (max-width: 479px) {
+  .match-cols { grid-template-columns: 1fr; gap: 16px; }
+  .match-cols .match-col:first-child { flex-direction: row; flex-wrap: wrap; }
+  .match-cols .match-col:first-child .match-item { width: auto; flex: 0 1 auto; }
+}
+/* Progress: the four tiles go 2 by 2 on a narrow phone, so "minuten gesproken" has room. */
+@media (max-width: 399px) {
+  .screen.progress .stats { grid-template-columns: 1fr 1fr; }
+}
+/* The jump controls reach 44 px: the done step fills its tab with the button; a part segment stays thin and grows a hit area. */
+.step-done { padding-block: 0; }
+.part-jump { position: relative; }
+.part-jump::before { content: ''; position: absolute; inset: -6px 0; }

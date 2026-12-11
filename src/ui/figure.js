@@ -60,7 +60,7 @@ export const figureHeight = (asked, viewport) => Math.round(Math.max(220, Math.m
 
 // Listens for one frame: its height on a phone, and full screen. Returns a stop
 // function; a frame that has left the page stops its own bridge.
-export function figureBridge(frame, wrap, { win = globalThis.window, doc = globalThis.document, label = 'Close' } = {}) {
+export function figureBridge(frame, wrap, { win = globalThis.window, doc = globalThis.document, label = 'Close', onSize = () => {} } = {}) {
   let full = false;
   let stopped = false;
   const post = (msg) => { try { frame.contentWindow.postMessage({ type: 'vp-figure', ...msg }, '*'); } catch { /* frame gone */ } };
@@ -87,7 +87,7 @@ export function figureBridge(frame, wrap, { win = globalThis.window, doc = globa
     if (!frame.isConnected) { stop(); return; }
     const m = figureMessage(event, frame.contentWindow);
     if (!m) return;
-    if (m.op === 'size') { if (!full) frame.style.height = `${figureHeight(m.height, win.innerHeight || 640)}px`; }
+    if (m.op === 'size') { if (!full) frame.style.height = `${figureHeight(m.height, win.innerHeight || 640)}px`; onSize(); }
     else if (m.op === 'full') setFull(m.on);
   }
   function stop() {
@@ -104,22 +104,36 @@ export function figureBridge(frame, wrap, { win = globalThis.window, doc = globa
   return stop;
 }
 
-// Returns the wrapper at once; the frame goes in only when the page is there.
+// Returns the wrapper at once; it takes its place (a quiet "Laden" line, the frame hidden) when the page is
+// there, and shows the figure when it has drawn: its first height message, or a second after the frame loaded
+// (a figure that never asks, as on a wide screen). A frame that has not loaded after 10 s is taken out again.
+export const FIGURE_SETTLE_MS = 1000;
+export const FIGURE_GIVE_UP_MS = 10000;
 export function figureFrame(app, id, level) {
   const t = app.t;
   const dark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
   const src = figureSrc(id, figureTheme(app.state.settings.theme, dark), app.lang, level);
-  const wrap = h('figure', { class: 'figure-wrap', hidden: true });
+  const wrap = h('figure', { class: 'figure-wrap is-loading', hidden: true });
   const frame = h('iframe', {
     class: 'figure-frame',
     sandbox: 'allow-scripts',
     title: t('figureTitle'),
   });
+  const loading = h('p', { class: 'figure-loading muted small', role: 'status' }, t('figureLoading'));
+  let settled = false;
+  const ready = () => {
+    if (settled) return;
+    settled = true;
+    wrap.classList.remove('is-loading');
+    loading.remove();
+  };
   loadFigure(frame, src).then((ok) => {
     if (!ok) { wrap.remove(); return; }
     wrap.prepend(frame);
-    wrap.append(h('figcaption', { class: 'muted small' }, t('figureHint')));
-    figureBridge(frame, wrap, { label: t('figureClose') });
+    wrap.append(loading, h('figcaption', { class: 'muted small' }, t('figureHint')));
+    figureBridge(frame, wrap, { label: t('figureClose'), onSize: ready });
+    frame.addEventListener('load', () => setTimeout(ready, FIGURE_SETTLE_MS));
+    setTimeout(() => { if (!settled) wrap.remove(); }, FIGURE_GIVE_UP_MS);
     wrap.hidden = false;
   });
   return wrap;
