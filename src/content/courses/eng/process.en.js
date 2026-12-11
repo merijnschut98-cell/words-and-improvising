@@ -35,20 +35,20 @@ export default {
         },
         {
           q: 'Which of these is a unit operation?',
-          options: ['Production planning', 'Evaporation', 'A quality audit', 'A shift handover'],
+          options: ['Production planning', 'Evaporation', 'A quality audit', 'Checking a batch record'],
           answer: 'Evaporation',
-          why: 'Unit operations are physical process steps; evaporation boils off water to concentrate a liquid. Planning, audits and handovers are organisational.',
+          why: 'Unit operations are physical process steps; evaporation boils off water to concentrate a liquid. Planning, audits and checking records are organisational.',
         },
         {
           q: 'Why do continuous plants try hard to avoid stopping?',
-          options: ['Start-ups and shutdowns take hours and make off-spec product', 'Their machines are built so they cannot be switched off at all', 'Continuous plants need no maintenance, so there is no reason', 'Every stop forces them to change the recipe of the product'],
+          options: ['Start-ups and shutdowns take hours and make off-spec product', 'After a stop the regulator must approve the plant again', 'A stop makes the product lose its traceability to a time period', 'A stop makes the raw materials for the next hour unusable'],
           answer: 'Start-ups and shutdowns take hours and make off-spec product',
           why: 'A continuous plant only makes good product at steady state; every stop costs hours of the way back to it, and the product made meanwhile is outside its specification.',
         },
         {
           q: 'A pharmaceutical company makes 40 different products in small volumes and must trace every lot. Which way of running fits best?',
-          options: ['Continuous', 'Batch', 'Either, it makes no difference', 'Neither: only manual work'],
-          answer: 'Batch',
+          options: ['Continuous, because start-up loss per tonne then stays small', 'Batch, because one batch gives one traceable record', 'Continuous, because a line that keeps running switches recipes faster', 'Batch, because a vessel runs at steady state with no cleaning time'],
+          answer: 'Batch, because one batch gives one traceable record',
           why: 'Batch handles many recipes and small volumes, and one batch gives one traceable record.',
         },
       ],
@@ -77,10 +77,10 @@ export default {
       title: 'Block diagrams, PFDs and P&IDs',
       pre: [
         {
-          q: 'You want to know which valves and instruments sit on the pipe between a buffer tank and a filler, each with its own code. Which drawing do you ask for?',
-          options: ['The block flow diagram with all steps of the site', 'The stream table with the design flows per stream', 'The site plan with all the buildings and the roads', 'The P&ID, the piping and instrumentation diagram'],
+          q: 'You want to know which valves and meters sit on the stretch of pipe between a buffer tank and a filler, each with its own code. Which drawing do you ask for?',
+          options: ['The block flow diagram with the steps of the whole site', 'The stream table with the design flows per stream', 'The process flow diagram (PFD) with the main equipment and main lines', 'The P&ID, the piping and instrumentation diagram'],
           answer: 'The P&ID, the piping and instrumentation diagram',
-          why: 'Only the P&ID shows every pipe, valve and instrument with its code. A block flow diagram shows steps, a stream table shows numbers.',
+          why: 'Only the P&ID shows every pipe, valve and instrument with its code. A block flow diagram shows steps, a PFD the main equipment and a stream table numbers.',
         },
       ],
       teach: [
@@ -112,13 +112,13 @@ export default {
         },
         {
           q: 'Why do hygiene engineers in a food plant dislike a dead leg?',
-          options: ['It raises the pump energy of the whole line quite noticeably', 'It makes the flow meter just after it read too high', 'Product stands still there and cleaning hardly reaches it', 'It makes the P&ID much harder to read for new operators'],
+          options: ['Product flows through it too fast and wears the side branch', 'It makes the flow meter just after it read too high', 'Product stands still there and cleaning hardly reaches it', 'It makes the P&ID much harder to read for new operators'],
           answer: 'Product stands still there and cleaning hardly reaches it',
           why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow.',
         },
         {
           q: 'Operators tell you a bypass shown on the P&ID was removed years ago. What does that mean for your analysis?',
-          options: ['The diagram is not as-built, so walk the line before you trust it', 'The bypass is probably still there, so the operators must be wrong', 'Nothing: P&IDs only ever show the original design of the plant', 'The P&ID should be thrown away and drawn again from scratch'],
+          options: ['The diagram is not as-built, so walk the line before you trust it', 'The bypass is probably still there, so the operators must be wrong', 'Nothing: operators often misremember changes, so the drawing wins', 'The P&ID should be thrown away and drawn again from scratch'],
           answer: 'The diagram is not as-built, so walk the line before you trust it',
           why: 'If one change is missing, others may be too. Check the real plant before you base conclusions on the drawing.',
         },
@@ -192,8 +192,8 @@ export default {
         },
         {
           q: 'A plant wants to double the size of a buffer tank for a pasteurised product “for safety”. What is the main downside to raise?',
-          options: ['Product may wait past its hold time limit, and more must be cleaned out', 'A larger tank makes the filler after it run more slowly and less steadily', 'Bigger tanks always need a higher pressure rating and a thicker wall', 'The level sensor can no longer measure a taller tank with enough accuracy'],
-          answer: 'Product may wait past its hold time limit, and more must be cleaned out',
+          options: ['The product may wait past its hold time limit, and more must be cleaned out', 'The filler after it gets a less steady flow of product, because a big tank smooths worse', 'The filler can run for a shorter time when the batch side fails than with the smaller tank', 'The usable volume gets smaller, because the pump’s minimum level grows with the tank'],
+          answer: 'The product may wait past its hold time limit, and more must be cleaned out',
           why: 'A buffer is also waiting time: product ages, may exceed the hold time limit in the food safety plan, and more product sits in the tank at cleaning time.',
         },
       ],
@@ -222,7 +222,7 @@ export default {
       pre: [
         {
           q: 'A continuous juice line holds 2,000 litres of product between the mixer and the filler. At each change to another juice, part of that product is mixed with the next one. Where does the cost of a changeover mainly come from?',
-          options: ['The mixed product that must be downgraded or thrown away', 'The time the operators need to change the labels on the filler', 'Extra wear on the pumps and valves during the change', 'The paperwork and checks for the new production order'],
+          options: ['The mixed product that must be downgraded or thrown away', 'The time the operators need to change the labels on the filler', 'Extra wear on the pumps and valves during the change', 'The energy needed to keep the line at temperature during the change'],
           answer: 'The mixed product that must be downgraded or thrown away',
           why: 'In a continuous line the product inside the equipment gets mixed with the next product at a change; that mixed part is lost or sold cheaply.',
         },
@@ -258,13 +258,13 @@ export default {
         },
         {
           q: 'How can a continuous pharma process define a batch, according to the guideline ICH Q13?',
-          options: ['Only by the contents of one vessel, as in batch production', 'By the number of operators on duty during the run', 'It cannot: continuous processes have no batches at all', 'By a quantity of material or by run time at a set flow'],
+          options: ['As the contents of one vessel, just as in batch production', 'By the average residence time of the product in the plant', 'It cannot: under the guideline a continuous process has no batches', 'By a quantity of material or by run time at a set flow'],
           answer: 'By a quantity of material or by run time at a set flow',
           why: 'ICH Q13 lets a continuous process define a batch by the quantity of input or output, or by run time at a defined mass flow, so lots can still be traced and released.',
         },
         {
-          q: 'Which product fits a continuous line best?',
-          options: ['One milk powder at 30,000 tonnes a year, few recipe changes', 'Forty specialty coatings of only a few tonnes each per year', 'A new drug in clinical trials, made in small lots for testing', 'Seasonal sauces whose recipe changes every few weeks or so'],
+          q: 'A plant is considering a new continuous line. For which of these products would you build one rather than a batch line?',
+          options: ['One milk powder at 30,000 tonnes a year, few recipe changes', 'Forty specialty coatings of just a few tonnes per product a year', 'A new drug in clinical trials, made in small lots for testing', 'Seasonal sauces whose recipe changes after a few weeks'],
           answer: 'One milk powder at 30,000 tonnes a year, few recipe changes',
           why: 'High volume and few changes keep start-up and interface losses small per tonne, which is where continuous pays.',
         },
@@ -399,7 +399,7 @@ export default {
         },
         {
           q: 'Which loop is usually the slowest?',
-          options: ['The flow loop on a dosing pump for a liquid', 'The pressure loop on a long compressed air line', 'The temperature loop of a large jacketed vessel', 'The speed loop of a pump motor with a speed drive'],
+          options: ['The flow loop on a dosing pump for a liquid', 'The pressure loop on a long compressed air line', 'The temperature loop of a large jacketed vessel', 'The steam pressure loop for a small heat exchanger'],
           answer: 'The temperature loop of a large jacketed vessel',
           why: 'Heating a large mass through a jacket takes minutes, so its time constant is long. Flow and pressure react in seconds.',
         },
@@ -436,7 +436,7 @@ export default {
       pre: [
         {
           q: 'A soft-drink line doses syrup into water. The water flow varies by up to 10%. What keeps the drink at the right sweetness best?',
-          options: ['A fixed syrup flow, checked by the lab once every hour', 'A larger syrup tank, so the syrup dosing itself stays steady', 'Operators adjusting the syrup flow by hand from the screen', 'A syrup flow that follows the measured water flow'],
+          options: ['A fixed syrup flow, set to the average water flow', 'A larger syrup tank, so the syrup dosing itself stays steady', 'Operators adjusting the syrup by hand from the screen', 'A syrup flow that follows the measured water flow'],
           answer: 'A syrup flow that follows the measured water flow',
           why: 'If the syrup setpoint is the water flow times the recipe ratio, the mix stays right whatever the water flow does.',
         },
@@ -471,8 +471,8 @@ export default {
           why: 'The outer loop, product temperature, sets the setpoint of the fast inner loop on the jacket or the steam, which catches disturbances first.',
         },
         {
-          q: 'What is the main advantage of feedforward over feedback alone?',
-          options: ['It needs no model of the process at all to work well', 'It replaces every feedback loop in the plant for good', 'It keeps working even if the sensor on the disturbance fails', 'It acts on a disturbance before the product is affected'],
+          q: 'An operator asks why you add feedforward to a loop that already has feedback. What is the main advantage?',
+          options: ['It needs no model of the process, so it is simple to set up', 'It makes the feedback loop redundant, so that can be switched off', 'It keeps working even if the sensor on the disturbance fails', 'It acts on a disturbance before the product is affected'],
           answer: 'It acts on a disturbance before the product is affected',
           why: 'Feedforward measures the disturbance and corrects at once; feedback waits until an error shows up in the product.',
         },
@@ -509,7 +509,7 @@ export default {
       pre: [
         {
           q: 'A dryer’s product may contain at most 4.0% moisture. Better control halves the spread of the moisture. Where does the money come from?',
-          options: ['From the lower energy use of the new control system', 'From fewer lab samples needed on every shift', 'From less wear on the dryer, its fans and its burners over the years', 'From aiming closer to 4.0%, so more water sells as product'],
+          options: ['From the lower energy use of the new control system', 'From fewer operators needed to keep an eye on the dryer', 'From less wear on the dryer, its fans and its burners over the years', 'From aiming closer to 4.0%, so more water sells as product'],
           answer: 'From aiming closer to 4.0%, so more water sells as product',
           why: 'With less spread you can aim closer to the limit without breaking it. The extra moisture is sold at the price of powder.',
         },
@@ -551,7 +551,7 @@ export default {
         },
         {
           q: 'A project halved the spread of a product’s protein content. Six months later finance sees no gain. What is the most likely reason?',
-          options: ['Nobody moved the setpoint closer to the limit', 'Halving the spread always takes a year to pay off', 'The lab measures protein less often now', 'Less spread raises the energy use of the plant'],
+          options: ['Nobody moved the setpoint closer to the limit', 'A smaller spread lowers the average protein content, which cancels the gain', 'The lab measures protein less often now', 'The spread was halved at the meter, but not in the product itself'],
           answer: 'Nobody moved the setpoint closer to the limit',
           why: 'Less variation creates room; the money comes only when the target moves into that room.',
         },
@@ -615,14 +615,14 @@ export default {
           why: 'Yield = good output / input = 1,700 / 2,000 = 85%.',
         },
         {
-          q: 'Over a week, the mass balance of a mixing tank does not close: 1.5% of the input is missing. What is the right first step?',
-          options: ['Book the 1.5% as normal process loss and move on to the next topic', 'Check the meters, the tank stock change and small streams such as rinse water', 'Replace the tank, because a gap like this usually points to a leak in the wall', 'Ask the night shift to explain the gap, since losses usually happen at night'],
-          answer: 'Check the meters, the tank stock change and small streams such as rinse water',
+          q: 'Over a week, the mass balance of a mixing tank does not close: 6% of the input is missing. What is the right first step?',
+          options: ['Book the 6% as normal process loss and move on to the next topic', 'Check the meters, the stock change and small streams such as rinse water', 'Replace the tank, because a gap like this points to a leak in the wall', 'Ask the night shift to explain the gap, since losses usually happen at night'],
+          answer: 'Check the meters, the stock change and small streams such as rinse water',
           why: 'Most gaps come from measurement, stock changes or forgotten streams; only then is it a real loss.',
         },
         {
           q: 'Why do process engineers balance in mass rather than in volume?',
-          options: ['Mass is conserved; volume changes with temperature and mixing', 'Mass meters are always cheaper and easier to install than volume meters', 'Volume cannot be measured reliably anywhere in a process plant', 'Customers only buy by mass, so the books have to be kept in kg'],
+          options: ['Mass is conserved; volume changes with temperature and mixing', 'Mass is easier and cheaper to measure than volume', 'Measuring volume is too inaccurate in a process plant to be useful', 'Customers pay per kg of product, so the books have to be kept in kg'],
           answer: 'Mass is conserved; volume changes with temperature and mixing',
           why: 'Only mass is guaranteed to add up; volumes can shrink or grow, as water plus ethanol shows.',
         },
@@ -688,7 +688,7 @@ export default {
           why: '3 kg/s × 4.0 kJ per kg per °C × 20 °C = 240 kJ per second = 240 kW.',
         },
         {
-          q: 'Why does drying by evaporation take so much energy?',
+          q: 'Why do dryers and evaporators use so much energy?',
           options: ['Dryers are usually badly insulated, so most heat leaks away', 'Evaporating water takes a lot of latent heat per kg', 'Powder has a very high specific heat compared with water', 'The fans that move the air use most of the energy'],
           answer: 'Evaporating water takes a lot of latent heat per kg',
           why: 'About 2,260 kJ per kg of water evaporated, far more than heating it.',
@@ -761,8 +761,8 @@ export default {
           why: 'The unit sees more than the fresh feed: unit feed = fresh feed + recycle. The recycle only cancels in the box around the whole plant.',
         },
         {
-          q: 'Why does a loop that reuses cleaning water need a purge?',
-          options: ['To keep the water flow through the pumps high enough', 'To cool the water down between two cleaning runs', 'To measure the water flow in the loop more accurately', 'Because salts and dirt build up every round otherwise'],
+          q: 'A loop reuses cleaning water and bleeds a small purge stream from it. Why is that purge needed?',
+          options: ['To make up for the loss of cleaning water in the loop', 'To cool the water down between two cleaning runs', 'To keep the cleaning water in the loop at temperature', 'Because salts and dirt build up every round otherwise'],
           answer: 'Because salts and dirt build up every round otherwise',
           why: 'What the loop cannot remove accumulates; the purge bleeds off as much as comes in, so the concentration stops rising.',
         },
@@ -834,8 +834,8 @@ export default {
           why: 'With equal flows and specific heat the gap is the same all along, so the cold outlet meets the hot inlet. It can come within ΔTmin of it (70 − 10 = 60 °C), no closer.',
         },
         {
-          q: 'Which is one of the basic rules of pinch analysis?',
-          options: ['Always choose the smallest ΔTmin you can buy', 'Cool with cooling water above the pinch where you can', 'Do not heat with steam below the pinch', 'Heat every stream with the hottest steam available'],
+          q: 'A team redesigns a heat exchanger network with pinch analysis. Which of these rules applies?',
+          options: ['Choose the smallest ΔTmin you can buy', 'Cool with cooling water above the pinch where you can', 'Do not heat with steam below the pinch', 'Heat the streams with the hottest steam available'],
           answer: 'Do not heat with steam below the pinch',
           why: 'Below the pinch there is surplus heat already; heating there with steam means paying for heat you then have to cool away.',
         },
@@ -873,7 +873,7 @@ export default {
       pre: [
         {
           q: 'A reactor’s batch cycle: fill 30 minutes, heat 60, react 120, cool 45, empty 15, clean 30. Which saving raises output per day the most?',
-          options: ['20 minutes off the reaction, because it is the core step', '20 minutes off cleaning, because cleaning is pure waste', 'Any 20 minutes saved in the cycle gives the same gain', 'Only a saving on heating counts, because heating uses energy'],
+          options: ['20 minutes off the reaction, because it is the core step', '20 minutes off cleaning, because cleaning is pure waste', 'Any 20 minutes saved in the cycle gives the same gain', 'A saving on heating counts the most, because heating uses energy'],
           answer: 'Any 20 minutes saved in the cycle gives the same gain',
           why: 'Output depends on the total cycle time, here 300 minutes; every minute counts the same.',
         },
@@ -915,7 +915,7 @@ export default {
         },
         {
           q: 'What is the best first data source to find hidden capacity in a batch plant?',
-          options: ['The nameplates on the vessels, with their volume and rating', 'Batch reports with actual phase times over many batches', 'The original design study that the vessels were bought for', 'The maintenance budget and the list of planned repairs'],
+          options: ['The nameplates on the vessels, with their volume and rating', 'Batch reports with actual phase times over many batches', 'The original design study that the vessels were bought for', 'The maintenance logs of the vessels, with failures and repairs'],
           answer: 'Batch reports with actual phase times over many batches',
           why: 'They show where time really goes and how far the slow batches are from the fast ones.',
         },
@@ -974,19 +974,19 @@ export default {
         },
         {
           q: 'The same vessel, scaled up 3 times in every dimension: what happens to the wall area per m³ of volume?',
-          options: ['It stays the same', 'It becomes one third', 'It triples', 'It becomes one ninth'],
+          options: ['It stays the same', 'It becomes one third', 'It triples', 'It grows nine times'],
           answer: 'It becomes one third',
           why: 'Area × 9, volume × 27: area per volume = 9 / 27 = one third.',
         },
         {
           q: 'Why can a heat-releasing reaction run fine in the lab but overheat in the plant?',
-          options: ['Raw materials bought for the plant are always of a worse quality', 'The cooling surface per kg of product falls as the vessel grows', 'Thermometers in a plant are less accurate than those in a lab', 'Operators in a plant tend to dose faster than lab chemists do'],
+          options: ['Raw materials for the plant are less pure than those for the lab', 'The cooling surface per kg of product falls as the vessel grows', 'Thermometers in a plant are less accurate than those in a lab', 'Operators in a plant tend to dose faster than lab chemists do'],
           answer: 'The cooling surface per kg of product falls as the vessel grows',
           why: 'Heat release grows with volume, cooling with area; the gap widens with size.',
         },
         {
           q: 'In a large tank, a reaction runs faster than the mixing. What is the typical result?',
-          options: ['A faster and cleaner reaction, because the reagent is concentrated', 'Local excess of a reagent and hot spots, so more by-products', 'No effect at all, as long as the average temperature is right', 'Lower energy use, because the stirrer can run more slowly'],
+          options: ['A faster and cleaner reaction, because the reagent is concentrated', 'Local excess of a reagent and hot spots, so more by-products', 'A slower reaction, because the reagent is diluted across the tank', 'Lower energy use, because the stirrer can run more slowly'],
           answer: 'Local excess of a reagent and hot spots, so more by-products',
           why: 'Where the reagent enters, it reacts before it is spread out.',
         },
@@ -1017,7 +1017,7 @@ export default {
       pre: [
         {
           q: 'A mixing vessel makes a plain sauce and a sauce with nuts. Switching from nut to plain needs a long validated clean; plain to nut needs only a rinse. How do you order a week?',
-          options: ['Alternate the two sauces so both stocks stay level', 'Nut sauce first, plain sauce at the end of the week', 'Plain sauce first, the nut sauce in one run after it', 'The order makes no difference at all to the cleaning time'],
+          options: ['Alternate the two sauces so both stocks stay level', 'Nut sauce first, plain sauce at the end of the week', 'Plain sauce first, the nut sauce in one run after it', 'The order makes no difference to the cleaning time'],
           answer: 'Plain sauce first, the nut sauce in one run after it',
           why: 'Running the allergen product last, in one run, needs only one long clean, at the end.',
         },
@@ -1052,14 +1052,14 @@ export default {
           why: '5 − 1 = 4 switches avoided × 3 hours = 12 hours a week.',
         },
         {
-          q: 'Which sequence rule do batch plants usually follow?',
+          q: 'One vessel makes products in several colours, with and without allergens, in a single week. Which sequence rule fits best?',
           options: ['Light colours before dark, allergen-free before allergen', 'Dark colours first, then light colours, then allergens', 'Longest batches first, whatever the product', 'Allergen products first, while the vessel is still clean'],
           answer: 'Light colours before dark, allergen-free before allergen',
           why: 'Going from light to dark, or from allergen-free to allergen, needs only a rinse; the reverse needs a full clean.',
         },
         {
-          q: 'What does pre-weighing do for a batch vessel?',
-          options: ['It makes the batch size more accurate on the vessel’s scale', 'It replaces the lab check that every batch needs before its release', 'It takes preparation out of the vessel’s cycle, which gets shorter', 'It allows a larger batch than the working volume of the vessel'],
+          q: 'A batch vessel often waits while operators weigh the raw materials. What changes if you introduce pre-weighing?',
+          options: ['It makes the weighing more accurate, so fewer batches are rejected', 'It replaces the lab check that a batch needs before its release', 'It takes preparation out of the vessel’s cycle, which gets shorter', 'It allows a larger batch than the working volume of the vessel'],
           answer: 'It takes preparation out of the vessel’s cycle, which gets shorter',
           why: 'The raw materials are ready before the vessel is free, so charging takes minutes and the vessel spends less time per batch.',
         },
@@ -1090,7 +1090,7 @@ export default {
       pre: [
         {
           q: 'A batch plant has two reactors of 8 hours per batch, one filter of 3.5 hours and one dryer of 4.5 hours. Management wants a second dryer. How much faster can the plant then make a batch?',
-          options: ['Twice as fast: a batch every 2.25 hours', 'No faster at all: the reactors then limit it', 'From one batch every 4.5 hours to one every 4 hours', 'From one batch every 4.5 hours to one every 3.5 hours'],
+          options: ['Twice as fast: one batch per 2.25 hours', 'No faster: the reactors then limit it', 'From one batch every 4.5 hours to one every 4 hours', 'From one batch every 4.5 hours to one every 3.5 hours'],
           answer: 'From one batch every 4.5 hours to one every 4 hours',
           why: 'With two dryers the dryer stage takes 2.25 hours per batch, but the two reactors give one batch per 8 / 2 = 4 hours. That becomes the limit.',
         },
@@ -1125,14 +1125,14 @@ export default {
           why: '€400,000 / 800 tonnes = €500 per tonne of yearly capacity.',
         },
         {
-          q: 'What is demonstrated capacity?',
-          options: ['The capacity stated on the nameplates of all the equipment', 'The capacity the plant was originally designed and built for', 'The capacity needed to meet next year’s sales plan in full', 'The best rate the plant has really kept up, say over a month'],
+          q: 'A manager wants to know how much the plant can really deliver for a new order. What is the demonstrated capacity?',
+          options: ['The capacity stated on the nameplates of the equipment', 'The capacity the plant was originally designed and built for', 'The capacity needed to meet next year’s sales plan in full', 'The best rate the plant has really kept up, say over a month'],
           answer: 'The best rate the plant has really kept up, say over a month',
           why: 'Demonstrated capacity is proven in practice; design and nameplate figures are promises.',
         },
         {
           q: 'A team has just removed the bottleneck at the reactors. What should the capacity profile tell them next?',
-          options: ['Which stage or utility becomes the limit now, and at what rate', 'That the plant now runs at its full design capacity everywhere', 'That the reactors will need a second round of investment soon', 'Nothing more: a plant only ever has one bottleneck to remove'],
+          options: ['Which stage or utility becomes the limit now, and at what rate', 'That the plant now runs at its full design capacity everywhere', 'That the reactors will need a second round of investment soon', 'Nothing more: a plant has a single bottleneck, and it is now gone'],
           answer: 'Which stage or utility becomes the limit now, and at what rate',
           why: 'Once one bottleneck goes, the next stage or utility sets the limit; knowing which and how much tells you what the fix is really worth.',
         },

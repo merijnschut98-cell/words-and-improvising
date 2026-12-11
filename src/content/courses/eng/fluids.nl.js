@@ -51,7 +51,7 @@ export default {
         },
         {
           q: 'Waarom warmt een dikke saus traag op in een buizenwarmtewisselaar?',
-          options: ['Hij stroomt laminair, met weinig menging bij de wand', 'Dikke vloeistoffen slaan geen warmte op, dus warmen niet', 'Buizenwisselaars zijn voor elke saus gewoon te kort', 'Dikke vloeistoffen komen altijd veel te koud binnen'],
+          options: ['Hij stroomt laminair, met weinig menging bij de wand', 'Een dikke saus heeft een lagere soortelijke warmte, dus hij warmt trager op', 'De stroming is te snel, waardoor de saus te kort in de buis blijft', 'De buiswand geleidt de warmte te slecht naar de saus'],
           answer: 'Hij stroomt laminair, met weinig menging bij de wand',
           why: 'Laminaire stroming heeft een trage laag langs de wand en weinig menging, dus de warmte komt er langzaam in.',
         },
@@ -83,7 +83,7 @@ export default {
       pre: [
         {
           q: 'Een oude koolstofstalen koelwaterleiding levert duidelijk minder debiet dan toen hij nieuw was, met dezelfde pomp op hetzelfde toerental. Wat is de meest waarschijnlijke reden?',
-          options: ['Het water is in de loop der jaren merkbaar dikker geworden', 'Pompen verliezen na vijf jaar altijd de helft van hun opvoerhoogte', 'Oude leidingen lekken zo erg dat de debietmeter veel te laag aanwijst', 'Roest en aanslag maakten de wand ruwer en de binnenmaat nauwer'],
+          options: ['Het water is in de loop der jaren merkbaar dikker geworden', 'Pompen verliezen na vijf jaar de helft van hun opvoerhoogte', 'Oude leidingen lekken zo erg dat de debietmeter veel te laag aanwijst', 'Roest en aanslag maakten de wand ruwer en de binnenmaat nauwer'],
           answer: 'Roest en aanslag maakten de wand ruwer en de binnenmaat nauwer',
           why: 'Corrosie en afzettingen verhogen de wandruwheid en verkleinen de binnendiameter; allebei verhogen ze de wrijvingsdrukval, dus het werkpunt schuift naar minder debiet.',
         },
@@ -123,7 +123,7 @@ export default {
         },
         {
           q: 'Een volledig open klepafsluiter zit in een leiding naast een volledig open schuifafsluiter van dezelfde maat. Welke verliest meer druk, en waarom?',
-          options: ['De schuifafsluiter, want zijn schuif hangt altijd half in de stroming', 'Ze verliezen allebei evenveel druk als ze helemaal open staan', 'De klepafsluiter, want de stroming moet door zijn zitting draaien', 'Geen van beide verliest druk als hij helemaal open staat'],
+          options: ['De schuifafsluiter, want zijn schuif hangt half in de stroming', 'Ze verliezen allebei evenveel druk als ze helemaal open staan', 'De klepafsluiter, want de stroming moet door zijn zitting draaien', 'Geen van beide verliest druk als hij helemaal open staat'],
           answer: 'De klepafsluiter, want de stroming moet door zijn zitting draaien',
           why: 'Een open schuifafsluiter laat een bijna rechte doorgang (K zo’n 0,2); een klepafsluiter dwingt de stroming omhoog en om een zitting heen (K zo’n 5 tot 10).',
         },
@@ -154,7 +154,7 @@ export default {
       pre: [
         {
           q: 'Een regelklep in een koelwaterleiding staat bijna het hele jaar op 15% open. Wat zegt dat waarschijnlijk?',
-          options: ['De klep is precies goed gekozen voor dit werk en hoeft niet te veranderen', 'De debietmeter in de leiding is kapot en wijst veel te hoog aan', 'De leiding is te klein voor het debiet, dus de klep gaat nauwelijks open', 'Klep en pomp zijn te groot, dus de klep verstookt de overtollige pompdruk'],
+          options: ['De klep is goed gekozen voor dit werk en hoeft niet te veranderen', 'De debietmeter in de leiding is kapot en wijst veel te hoog aan', 'De leiding is te klein voor het debiet, dus de klep gaat nauwelijks open', 'Klep en pomp zijn te groot, dus de klep verstookt de overtollige pompdruk'],
           answer: 'Klep en pomp zijn te groot, dus de klep verstookt de overtollige pompdruk',
           why: 'Een klep die nauwelijks opengaat, smoort druk weg die de pomp voor niks maakt, en regelt slecht vlak bij zijn zitting.',
         },
@@ -190,13 +190,13 @@ export default {
         },
         {
           q: 'In een drukprofiel geeft een vuilfilter 0,9 bar drukval bij ontwerpdebiet. Het datablad geeft 0,2 bar als het schoon is. Wat concludeer je?',
-          options: ['Het filter zit dicht: reinig het en bewaak voortaan het drukverschil', 'Het datablad klopt niet; vuilfilters verliezen altijd zo’n 1 bar aan druk', 'De pomp is te klein voor dit circuit en moet eerst vervangen worden', 'Het debiet is te laag om dit filter te laten werken zoals bedoeld'],
+          options: ['Het filter zit dicht: reinig het en bewaak voortaan het drukverschil', 'Het datablad klopt niet; vuilfilters verliezen in de praktijk zo’n 1 bar aan druk', 'De pomp is te klein voor dit circuit en moet eerst vervangen worden', 'Het debiet is te laag om dit filter te laten werken zoals bedoeld'],
           answer: 'Het filter zit dicht: reinig het en bewaak voortaan het drukverschil',
           why: 'Meer dan vier keer de schone drukval bij hetzelfde debiet betekent vuil; een drukverschilmeter erover vertelt operators wanneer ze moeten reinigen.',
         },
         {
-          q: 'Waarom laten engineers kleppen in lange vloeistofleidingen langzaam sluiten?',
-          options: ['Om te voorkomen dat de klepzitting al in het eerste jaar slijt', 'Omdat snelle kleppen altijd veel duurder zijn in aanschaf', 'Om de debietmeter in de leiding genoeg tijd te geven om te stabiliseren', 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt'],
+          q: 'Een operator wil een klep in een lange vloeistofleiding in een seconde laten dichtgaan. Waarom laten engineers zulke kleppen juist langzaam sluiten?',
+          options: ['Om te voorkomen dat de klepzitting al in het eerste jaar slijt', 'Omdat snelle kleppen veel duurder zijn in aanschaf', 'Om de debietmeter in de leiding genoeg tijd te geven om te stabiliseren', 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt'],
           answer: 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt',
           why: 'Snel sluiten zet de vloeistof plotseling stil; de drukstoot volgens Joukowsky kan tientallen bar halen.',
         },
@@ -227,7 +227,7 @@ export default {
       pre: [
         {
           q: 'Bij hetzelfde debiet verdubbelt de binnendiameter van een leiding. De stroming blijft turbulent met dezelfde wrijvingsfactor. Wat gebeurt er ongeveer met de wrijvingsdrukval?',
-          options: ['Die halveert', 'Die zakt naar ongeveer een kwart', 'Die zakt naar ongeveer een dertigste', 'Die blijft gelijk aan die van vóór de wijziging'],
+          options: ['Die halveert ongeveer', 'Die zakt naar ongeveer een kwart', 'Die zakt naar ongeveer een dertigste', 'Die blijft ongeveer gelijk'],
           answer: 'Die zakt naar ongeveer een dertigste',
           why: 'Bij hetzelfde debiet schaalt de drukval met 1 / D⁵: 1 / 2⁵ = 1 / 32.',
         },
@@ -262,8 +262,8 @@ export default {
           why: 'Drukval × debiet geeft hydraulische watt. Delen door het rendement van net tot water (vaak 50 tot 70%) geeft elektrische watt, en vermenigvuldigen met de bedrijfsuren geeft kWh per jaar.',
         },
         {
-          q: 'Waarom verschuift een hogere stroomprijs de economische leidingdiameter?',
-          options: ['Staalprijzen volgen de stroomprijs altijd op de voet', 'Hogere prijzen maken van turbulente stroming laminaire', 'Pompenergie weegt zwaarder, dus dikkere leidingen lonen', 'Dat doet hij niet: de maat hangt alleen van het debiet af'],
+          q: 'Een fabriek verwacht dat de stroomprijs fors stijgt. Waarom verschuift dat de economische leidingdiameter bij een nieuw project?',
+          options: ['Staalprijzen stijgen mee met de stroomprijs, dus dunnere leidingen worden goedkoper', 'Duurdere stroom maakt een hogere stroomsnelheid in de leiding lonend', 'Pompenergie weegt zwaarder, dus dikkere leidingen lonen', 'Dat doet hij niet: de maat volgt uit het debiet en de vaste ontwerpsnelheid'],
           answer: 'Pompenergie weegt zwaarder, dus dikkere leidingen lonen',
           why: 'Het optimum weegt aanschafkosten af tegen pompkosten over de levensduur; duurdere energie kantelt het naar grotere diameters.',
         },
@@ -300,7 +300,7 @@ export default {
       pre: [
         {
           q: 'Een centrifugaalpomp, een pomp met een draaiend wiel erin, draait met de persafsluiter (de afsluiter op zijn uitlaat) helemaal dicht. Wat gebeurt er?',
-          options: ['De druk stijgt wat, het debiet is nul en de vloeistof warmt op', 'De druk loopt steeds verder op tot de leiding ten slotte knapt', 'De pomp slaat vanzelf af zodra het debiet op nul komt', 'Niks bijzonders: dat is gewoon een normaal werkpunt'],
+          options: ['De druk stijgt wat, het debiet is nul en de vloeistof warmt op', 'De druk loopt op tot de leiding ten slotte knapt', 'De pomp slaat vanzelf af zodra het debiet op nul komt', 'Niks bijzonders: dat is gewoon een normaal werkpunt'],
           answer: 'De druk stijgt wat, het debiet is nul en de vloeistof warmt op',
           why: 'Een centrifugaalpomp heeft zijn hoogste opvoerhoogte bij nul debiet; al zijn vermogen wordt dan warmte in de ingesloten vloeistof.',
         },
@@ -320,7 +320,7 @@ export default {
       recall: [
         {
           q: 'Een tandwielpomp, een verdringerpomp, draait en iemand draait de persafsluiter dicht. Wat beschermt pomp en leiding?',
-          options: ['De pompkarakteristiek van de fabrikant', 'Een overdrukventiel', 'Een terugslagklep in de persleiding', 'Niks: het debiet stopt gewoon'],
+          options: ['De pompkarakteristiek van de fabrikant', 'Een overdrukventiel', 'Een vuilfilter aan de zuigzijde van de pomp', 'Niks: het debiet stopt gewoon'],
           answer: 'Een overdrukventiel',
           why: 'Een verdringerpomp blijft volume duwen, dus de druk loopt op tot een overdrukventiel opent of er iets breekt. Een terugslagklep houdt alleen terugstroming tegen.',
         },
@@ -340,7 +340,7 @@ export default {
         },
         {
           q: 'Een centrifugaalpomp draait het hele jaar op 40% van zijn BEP-debiet. Wat is het waarschijnlijke gevolg?',
-          options: ['Hij draait op zijn zuinigste punt', 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers', 'Hij levert zijn hoogste opvoerhoogte en gaat daardoor het langst mee', 'Geen enkel gevolg voor de pomp'],
+          options: ['Hij draait op zijn zuinigste punt', 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers', 'Hij levert zijn hoogste opvoerhoogte en gaat daardoor het langst mee', 'Geen merkbaar gevolg voor de pomp'],
           answer: 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers',
           why: 'Ver links van het BEP wordt de stroming in de pomp onrustig en belast die as, afdichtingen en lagers.',
         },
@@ -408,13 +408,13 @@ export default {
         },
         {
           q: 'Waar bespaart een frequentieregelaar op een pomp meestal het minst?',
-          options: ['Op een gesloten circulatiecircuit zonder enig hoogteverschil', 'Op een pomp die vooral water tegen een groot vast hoogteverschil oppompt', 'Op een ventilator die het grootste deel van de dag op deellast blijft draaien', 'Op een koelwatercircuit dat nu met smoorkleppen wordt geregeld'],
+          options: ['Op een gesloten circulatiecircuit zonder hoogteverschil', 'Op een pomp die vooral water tegen een groot vast hoogteverschil oppompt', 'Op een ventilator die het grootste deel van de dag op deellast blijft draaien', 'Op een circulatiepomp met veel wrijving en een regelklep die bijna dicht staat'],
           answer: 'Op een pomp die vooral water tegen een groot vast hoogteverschil oppompt',
           why: 'Bij veel statische opvoerhoogte kan het toerental maar een beetje omlaag voordat het debiet stopt, dus de winst volgens de derdemachtswet blijft klein.',
         },
         {
-          q: 'Wat heb je nodig om de jaarlijkse besparing van een frequentieregelaar op een pomp te schatten?',
-          options: ['Alleen het vermogen op het typeplaatje van de motor', 'Een belastingprofiel: uren per jaar per debiet', 'De aanschafprijs van de pomp zelf', 'De folder van de leverancier en zijn garantie'],
+          q: 'Wat is de belangrijkste invoer om de jaarlijkse besparing van een frequentieregelaar op een pomp te schatten?',
+          options: ['Het vermogen op het typeplaatje van de motor en de energieprijs', 'Een belastingprofiel: uren per jaar per debiet', 'De aanschafprijs van de pomp zelf', 'De ontwerpopvoerhoogte en het ontwerpdebiet van de pomp'],
           answer: 'Een belastingprofiel: uren per jaar per debiet',
           why: 'De besparing hangt af van hoe lang de pomp op lager debiet draait; op vol debiet bespaart een regelaar niks.',
         },
@@ -445,8 +445,8 @@ export default {
       pre: [
         {
           q: 'Een pomp klinkt alsof hij grind verpompt. Zijn zuigtank, de tank waar hij uit zuigt, is bijna leeg en de vloeistof is heet. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Een losse motor op zijn grondplaat', 'Te veel weerstand aan de perskant', 'Een verstopte koelopening van de motor', 'Cavitatie'],
-          answer: 'Cavitatie',
+          options: ['Een losse koppeling tussen de motor en de pomp', 'Te veel weerstand aan de perskant van de pomp', 'Een verstopte koelopening van de motor van de pomp', 'Cavitatie door te weinig zuigmarge'],
+          answer: 'Cavitatie door te weinig zuigmarge',
           why: 'Een laag tankniveau en hete vloeistof verkleinen allebei de marge tegen koken bij de pompinlaat; de bellen die ontstaan en imploderen klinken als grind.',
         },
       ],
@@ -466,14 +466,14 @@ export default {
       said: 'Wat engineers zeggen: “Heet condensaat met anderhalve meter vloeistof boven de pomp. Natuurlijk caviteert die. Zet die tank hoger.”',
       recall: [
         {
-          q: 'Welke verandering verlaagt de NPSH die beschikbaar is voor een pomp?',
-          options: ['Een hoger vloeistofniveau in de zuigtank', 'Hetere vloeistof in de zuigtank', 'Een wijdere, kortere zuigleiding vanaf de tank', 'De afsluiter aan de perskant dichtknijpen'],
+          q: 'Een pomp zuigt uit een open tank en begint te cavitateren. Welke verandering verlaagt de beschikbare NPSH nog verder?',
+          options: ['Een hoger vloeistofniveau in de zuigtank', 'Hetere vloeistof in de zuigtank', 'Een wijdere, kortere zuigleiding vanaf de tank', 'De pomp op een lager toerental laten draaien'],
           answer: 'Hetere vloeistof in de zuigtank',
           why: 'Hetere vloeistof heeft een hogere dampspanning, en die gaat er bij NPSHa af.',
         },
         {
-          q: 'Waar moet je aan voldoen om cavitatie te voorkomen?',
-          options: ['NPSHr moet boven NPSHa blijven', 'NPSHa boven NPSHr, met marge', 'De pomp moet onder 1.500 toeren draaien', 'De persdruk moet boven 3 bar blijven'],
+          q: 'Een installatie met een pomp onder een open tank wordt gecontroleerd op cavitatie. Aan welke voorwaarde moet je voldoen?',
+          options: ['De dampspanning van de vloeistof moet boven de druk bij de pompinlaat blijven', 'NPSHa boven NPSHr, met marge', 'NPSHr moet boven NPSHa blijven', 'De zuigleiding moet zo nauw mogelijk zijn, zodat de vloeistof sneller binnenkomt'],
           answer: 'NPSHa boven NPSHr, met marge',
           why: 'De installatie moet meer zuigmarge bieden dan de pomp bij dat debiet nodig heeft, en NPSHr zit al op 3% verlies aan opvoerhoogte.',
         },
@@ -487,7 +487,7 @@ export default {
         },
         {
           q: 'Een operator draait de zuigafsluiter van een centrifugaalpomp half dicht om het debiet te verlagen. Wat doet dat?',
-          options: ['Dat is de aanbevolen manier om het debiet van een pomp te verlagen', 'Meer kans op cavitatie; knijp liever aan de perskant', 'Het verlaagt de NPSHr die de pomp zelf bij dat debiet nodig heeft', 'Het heeft geen enkel effect op de pomp, de afdichting of de lagers'],
+          options: ['Dat is de aanbevolen manier om het debiet van een pomp te verlagen', 'Meer kans op cavitatie; knijp liever aan de perskant', 'Het verhoogt de NPSHa, omdat er minder vloeistof naar de pomp stroomt', 'Het heeft geen merkbaar effect op de pomp, de afdichting of de lagers'],
           answer: 'Meer kans op cavitatie; knijp liever aan de perskant',
           why: 'Knijpen aan de zuigkant geeft extra wrijving vóór de pomp, en dat verlaagt NPSHa.',
         },
@@ -518,7 +518,7 @@ export default {
       pre: [
         {
           q: 'Een koelsysteem draait het hele jaar twee identieke pompen parallel, allebei gesmoord. Eén pomp bij zijn BEP kan het grootste deel van het jaar de vraag aan. Wat is de eerste stap?',
-          options: ['Beide pompen vervangen door grotere en zuinigere modellen', 'Beide smoorkleppen helemaal openzetten en het extra debiet accepteren', 'Op elke pomp een frequentieregelaar zetten en beide laten draaien', 'Meten, dan één pomp draaien en de tweede pas bij vraag bijzetten'],
+          options: ['Beide pompen vervangen door grotere en zuinigere modellen', 'Beide smoorkleppen helemaal openzetten en het extra debiet accepteren', 'Op beide pompen een frequentieregelaar zetten en ze laten draaien', 'Meten, dan één pomp draaien en de tweede pas bij vraag bijzetten'],
           answer: 'Meten, dan één pomp draaien en de tweede pas bij vraag bijzetten',
           why: 'Eerst uitzetten wat niet nodig is, op basis van metingen; pas daarna kijken naar toerenregeling of nieuwe pompen.',
         },
@@ -560,7 +560,7 @@ export default {
         },
         {
           q: 'Een koelcircuit met veel wrijving draait op één pomp. Een tweede identieke pomp wordt parallel bijgezet. Wat gebeurt er met het debiet?',
-          options: ['Dat stijgt, maar veel minder dan het dubbele', 'Dat verdubbelt precies, want de pompen zijn gelijk', 'Dat daalt, want de pompen werken elkaar tegen', 'Dat blijft gelijk, alleen de druk stijgt'],
+          options: ['Dat stijgt, maar veel minder dan het dubbele', 'Dat verdubbelt, want de pompen zijn gelijk', 'Dat daalt, want de pompen werken elkaar tegen', 'Dat blijft gelijk, want de leiding laat niet meer door'],
           answer: 'Dat stijgt, maar veel minder dan het dubbele',
           why: 'Meer debiet betekent meer wrijving: de leidingkarakteristiek wordt steiler, dus het werkpunt schuift naar een hogere opvoerhoogte en de tweede pomp voegt veel minder toe.',
         },
@@ -627,13 +627,13 @@ export default {
         },
         {
           q: 'Welk van deze materialen geleidt warmte het slechtst?',
-          options: ['Koolstofstaal', 'Roestvast staal', 'Water', 'Minerale wol'],
+          options: ['Koolstofstaal', 'Rvs', 'Water', 'Minerale wol'],
           answer: 'Minerale wol',
           why: 'Minerale wol, zo’n 0,04 W per m per °C, houdt stilstaande lucht vast; water is 0,6, rvs zo’n 16, koolstofstaal zo’n 50.',
         },
         {
           q: 'In een buizenverwarmer verwarmt heet water aan de ene kant een dikke, trage saus aan de andere kant. Waar verbeter je U het eerst?',
-          options: ['Aan de heetwaterkant, door meer water te laten stromen', 'In de buiswand, door over te stappen op koperen buizen', 'Aan de sauskant, waar het traagste laagje het meest remt', 'Nergens: U hangt alleen af van het materiaal van de wand'],
+          options: ['Aan de heetwaterkant, door meer water te laten stromen', 'In de buiswand, door over te stappen op koperen buizen', 'Aan de sauskant, waar het traagste laagje het meest remt', 'Nergens: U wordt bepaald door het materiaal van de wand'],
           answer: 'Aan de sauskant, waar het traagste laagje het meest remt',
           why: 'De weerstanden tellen op en de grootste, het trage sauslaagje, beperkt U; betere menging aan die kant helpt het meest.',
         },
@@ -664,8 +664,8 @@ export default {
       pre: [
         {
           q: 'In een tegenstroomwarmtewisselaar stromen de warme en de koude stroom in tegengestelde richting. Kan de koude stroom er warmer uitkomen dan de warme stroom eruit komt?',
-          options: ['Nee, dat kan nooit', 'Alleen als stoom het verwarmingsmedium is', 'Alleen als beide debieten precies gelijk zijn', 'Ja, bij tegenstroom kan dat'],
-          answer: 'Ja, bij tegenstroom kan dat',
+          options: ['Nee, warmte stroomt van warm naar koud, dus de koude uitlaat blijft onder de warme uitlaat', 'Nee, dat gebeurt bij meestroom, waar beide stromen aan hetzelfde einde binnenkomen', 'Nee, tenzij stoom het verwarmingsmedium is', 'Ja: bij tegenstroom verlaat de koude stroom de wisselaar aan het einde waar de warme stroom binnenkomt'],
+          answer: 'Ja: bij tegenstroom verlaat de koude stroom de wisselaar aan het einde waar de warme stroom binnenkomt',
           why: 'De koude stroom gaat eruit aan de kant waar de warme stroom binnenkomt, dus hij kan de inlaattemperatuur van de warme kant benaderen.',
         },
       ],
@@ -700,8 +700,8 @@ export default {
         },
         {
           q: 'Bij welke stromingsrichting draagt een wisselaar de meeste warmte over per m² oppervlak?',
-          options: ['Meestroom, beide stromen dezelfde kant op', 'Tegenstroom', 'Allebei evenveel, bij gelijk oppervlak', 'Dat hangt alleen van de pompmaat af'],
-          answer: 'Tegenstroom',
+          options: ['Meestroom, beide stromen in dezelfde richting', 'Tegenstroom, de stromen in tegengestelde richting', 'Kruisstroom, de stromen haaks op elkaar', 'Dat maakt niet uit: bij gelijk oppervlak dragen ze evenveel over'],
+          answer: 'Tegenstroom, de stromen in tegengestelde richting',
           why: 'Tegenstroom houdt over de hele lengte een groter gemiddeld temperatuurverschil.',
         },
         {
@@ -738,7 +738,7 @@ export default {
       pre: [
         {
           q: 'Waarom gebruiken engineers voor een warmtewisselaar het logaritmisch gemiddeld temperatuurverschil (LMTD) in plaats van het gewone gemiddelde van de twee eindverschillen?',
-          options: ['Het gewone gemiddelde is bij turbulente stroming altijd veel te laag', 'De LMTD is alleen een gewoonte uit oude stoomtabellen', 'Het temperatuurverschil verloopt niet lineair langs de wisselaar', 'Het gewone gemiddelde negeert welke vloeistof aan welke kant zit'],
+          options: ['Het gewone gemiddelde is bij turbulente stroming te laag', 'De LMTD is een gewoonte uit oude stoomtabellen', 'Het temperatuurverschil verloopt niet lineair langs de wisselaar', 'Het gewone gemiddelde negeert welke vloeistof aan welke kant zit'],
           answer: 'Het temperatuurverschil verloopt niet lineair langs de wisselaar',
           why: 'Het temperatuurverschil verandert langs een kromme; het logaritmisch gemiddelde is het echte gemiddelde voor tegenstroom of meestroom, en ligt onder het gewone gemiddelde als de eindverschillen uiteenlopen.',
         },
@@ -774,13 +774,13 @@ export default {
         },
         {
           q: 'De U uit fabrieksdata is in drie maanden van 4.000 naar 3.000 W per m² per °C gezakt, bij dezelfde debieten. Wat is de beste reactie?',
-          options: ['Vervang de sensoren, want U zelf kan niet veranderen', 'Verhoog het productdebiet om de platen schoon te spoelen', 'Bestel meteen een grotere wisselaar', 'Zie het als vervuiling en plan de reiniging op de trend'],
+          options: ['Vervang de sensoren, want U is een vaste waarde van de wisselaar', 'Verhoog het productdebiet om de platen schoon te spoelen', 'Bestel meteen een grotere wisselaar', 'Zie het als vervuiling en plan de reiniging op de trend'],
           answer: 'Zie het als vervuiling en plan de reiniging op de trend',
           why: 'Een gestage daling van U bij gelijke debieten is het kenmerk van vervuiling; met de trend reinig je voordat het de productie raakt.',
         },
         {
           q: 'Waarom heeft een koeler die ontworpen is voor 2 °C nadering veel meer oppervlak nodig dan een voor 8 °C?',
-          options: ['Het gemiddelde verschil dat de warmte drijft is kleiner', 'Krappe naderingen werken alleen met platen van roestvast staal', 'Het koelwater moet dan vier keer zo snel stromen', 'U is bij een krappe nadering altijd veel lager'],
+          options: ['Het gemiddelde verschil dat de warmte drijft is kleiner', 'Krappe naderingen vragen platen van roestvast staal', 'Het koelwater moet dan vier keer zo snel stromen', 'U is bij een krappe nadering veel lager'],
           answer: 'Het gemiddelde verschil dat de warmte drijft is kleiner',
           why: 'Q = U × A × LMTD: een kleinere LMTD vraagt een groter A voor dezelfde warmtelast.',
         },
@@ -810,7 +810,7 @@ export default {
       pre: [
         {
           q: 'De regeneratie van een melkpasteur draait op 85%. De leverancier biedt extra platen om 93% te halen. Wat koop je daar vooral mee?',
-          options: ['Minder verwarmen en koelen, voor meer oppervlak en drukval', 'Alleen een kortere reinigingstijd tussen twee productieruns per dag', 'Een hogere pasteurisatietemperatuur voor dezelfde melk', 'Minder productverlies elke keer dat de lijn na een stop weer opstart'],
+          options: ['Minder verwarmen en koelen, voor meer oppervlak en drukval', 'Een kortere reinigingstijd tussen twee productieruns op een dag', 'Een hogere pasteurisatietemperatuur voor dezelfde melk', 'Minder product in de installatie dat bij de reiniging verloren gaat'],
           answer: 'Minder verwarmen en koelen, voor meer oppervlak en drukval',
           why: 'Meer regeneratie betekent dat de ingaande melk warmer bij de verwarmer komt en de uitgaande melk kouder bij de koeler; de prijs is plaatoppervlak, drukval en product in de installatie.',
         },
@@ -845,8 +845,8 @@ export default {
           why: '90% regeneratie dekt 90% van de stijging van 70 °C, van 5 tot 68 °C. De verwarmer levert alleen de laatste 10%, van 68 tot 75 °C.',
         },
         {
-          q: 'Waarom reinig je een vervuilende verwarmer niet zo zelden mogelijk?',
-          options: ['Reinigingsmiddelen verliezen hun kracht terwijl ze in het magazijn staan', 'De platen slijten sneller als ze de hele tijd schoon worden gehouden', 'De voedselwet schrijft voor elke verwarmer een vast aantal reinigingen per week voor', 'Energie- en doorzetverlies tussen reinigingen kost dan meer dan reinigen'],
+          q: 'Een plantmanager wil de verwarmer van de pasteur zo zelden mogelijk reinigen, om productietijd te sparen. Waarom is dat niet het goedkoopste?',
+          options: ['Vervuiling vertraagt de doorzet, maar kost geen extra energie', 'De platen slijten sneller als ze vaak gereinigd worden', 'De voedselwet schrijft voor een verwarmer een vast aantal reinigingen per week voor', 'Energie- en doorzetverlies tussen reinigingen kost dan meer dan reinigen'],
           answer: 'Energie- en doorzetverlies tussen reinigingen kost dan meer dan reinigen',
           why: 'Het goedkoopste interval weegt het groeiende energie- en doorzetverlies af tegen de kosten van elke reiniging.',
         },
@@ -918,13 +918,13 @@ export default {
         },
         {
           q: 'Waarom sturen fabrieken het condensaat terug naar de ketel?',
-          options: ['De wet verplicht elke fabriek om al haar condensaat terug te sturen', 'Heet, schoon water: scheelt brandstof, water en chemicaliën', 'Condensaat mag nooit naar de afvoer of het riool', 'Teruggestuurd condensaat verhoogt de stoomdruk in de ketel'],
+          options: ['De wet verplicht fabrieken om hun condensaat terug te sturen', 'Heet, schoon water: scheelt brandstof, water en chemicaliën', 'Condensaat is te vuil om in de ketel te gebruiken, dus het wordt opgewerkt', 'Teruggestuurd condensaat verhoogt de stoomdruk in de ketel'],
           answer: 'Heet, schoon water: scheelt brandstof, water en chemicaliën',
           why: 'Teruggestuurd condensaat bevat al warmte en hoeft nauwelijks behandeld te worden.',
         },
         {
           q: 'De stoomdruk in een verwarmer gaat van 3 naar 6 bar(g). Wat gebeurt er met de verwarmingstemperatuur?',
-          options: ['Die stijgt: verzadigde stoom condenseert heter bij hogere druk', 'Die daalt, want dichtere stoom draagt minder warmte per kilogram', 'Die blijft gelijk, want stoom is altijd precies 100 °C', 'Dat hangt alleen af van het type condenspot dat erop zit'],
+          options: ['Die stijgt: verzadigde stoom condenseert heter bij hogere druk', 'Die daalt, want dichtere stoom draagt minder warmte per kilogram', 'Die blijft gelijk, want stoom is 100 °C', 'Dat hangt af van het type condenspot dat erop zit'],
           answer: 'Die stijgt: verzadigde stoom condenseert heter bij hogere druk',
           why: 'Verzadigde stoom condenseert bij hogere druk op een hogere temperatuur (ongeveer 144 °C bij 3 bar(g), 165 °C bij 6 bar(g)).',
         },
@@ -955,7 +955,7 @@ export default {
       pre: [
         {
           q: 'Hoe wordt in een open koeltoren de meeste warmte uit het water gehaald?',
-          options: ['Door een klein deel van het water in de lucht te laten verdampen', 'Door het koude metaal van de torenwanden en de vulling', 'Door de chemicaliën die aan het water worden toegevoegd', 'Door de ventilator die de warmte alleen als warme lucht wegblaast'],
+          options: ['Door een klein deel van het water in de lucht te laten verdampen', 'Door het water door vinnenbuizen te laten stromen waar lucht overheen blaast', 'Door een koelmachine in de toren die met elektriciteit koude maakt', 'Door koude buitenlucht die het water afkoelt zonder dat er water verdampt'],
           answer: 'Door een klein deel van het water in de lucht te laten verdampen',
           why: 'Water verdampen kost veel warmte, dus een klein deel dat verdampt koelt de rest.',
         },
@@ -989,13 +989,13 @@ export default {
         },
         {
           q: 'Een toren levert koud water van 30 °C terwijl de natteboltemperatuur 21 °C is. Zijn ontwerpnadering is 4 °C. Wat concludeer je?',
-          options: ['Alles normaal voor een koeltoren op een warme dag', 'De toren is prima, maar de koelmachine is te klein voor de last', 'De waterbehandeling doseert veel te veel chemicaliën', 'Slechte toren: check vulling, ventilatoren en sproeiers'],
+          options: ['Normaal voor een koeltoren op een warme dag', 'De toren is prima, maar de indikkingsfactor is te hoog ingesteld', 'De waterbehandeling doseert veel te veel chemicaliën', 'Slechte toren: check vulling, ventilatoren en sproeiers'],
           answer: 'Slechte toren: check vulling, ventilatoren en sproeiers',
           why: 'Een nadering van 9 °C tegen een ontwerp van 4 °C betekent dat de toren zijn werk niet doet: vervuilde vulling, een kapotte ventilator of slechte waterverdeling zijn typische oorzaken.',
         },
         {
           q: 'Een proces heeft koelwater van zo’n 30 °C nodig maar wordt gekoeld met ijswater van 6 °C. Waar zit de verspilling?',
-          options: ['Nergens: kouder is voor het proces altijd de veiligste keus', 'De pompenergie voor het extra debiet aan ijswater', 'Koelmachinestroom voor koude die een toren goedkoper levert', 'De isolatie die de ijswaterleidingen nodig hebben'],
+          options: ['Nergens: kouder is voor het proces de veiligste keus', 'De pompenergie voor het extra debiet aan ijswater', 'Koelmachinestroom voor koude die een toren goedkoper levert', 'De isolatie die de ijswaterleidingen nodig hebben'],
           answer: 'Koelmachinestroom voor koude die een toren goedkoper levert',
           why: 'Een koelmachine maakt koude met elektriciteit; torenwater van 30 °C kost alleen ventilator- en pompenergie.',
         },
@@ -1027,7 +1027,7 @@ export default {
       pre: [
         {
           q: 'Waar verliest een gewone gasgestookte stoomketel de meeste warmte?',
-          options: ['Met het hete rookgas de schoorsteen uit', 'Via de buitenmantel en de deuren van de ketel', 'In de waterbehandeling voor het voedingswater', 'Via de veiligheidsklep op de stoomtrommel'],
+          options: ['Met het hete rookgas de schoorsteen uit', 'Via de buitenmantel en de deuren van de ketel', 'In de waterbehandeling voor het voedingswater', 'Via de spui, het aflaten van ingedikt ketelwater'],
           answer: 'Met het hete rookgas de schoorsteen uit',
           why: 'Het rookgasverlies, warmte die met de uitlaatgassen weggaat, is meestal het grootste ketelverlies; mantel- en spuiverliezen zijn kleiner.',
         },
@@ -1063,7 +1063,7 @@ export default {
         },
         {
           q: 'Maar 30% van het condensaat komt terug bij het ketelhuis; de rest wordt geloosd omdat er product in zou kunnen zitten. Wat is de scherpe volgende stap?',
-          options: ['Al het condensaat terugsturen en het risico op product accepteren', 'De ketelzijdige druk verhogen om de verloren warmte te compenseren', 'De schone stromen terugsturen en alleen de riskante bewaken', 'Een grotere waterbehandeling kopen voor het suppletiewater'],
+          options: ['Het condensaat terugsturen en het risico op product accepteren', 'De keteldruk verhogen om de verloren warmte te compenseren', 'De schone stromen terugsturen en alleen de riskante bewaken', 'Een grotere waterbehandeling kopen voor het suppletiewater'],
           answer: 'De schone stromen terugsturen en alleen de riskante bewaken',
           why: 'Het meeste condensaat is schoon; een geleidbaarheids- of troebelheidsmeter voert alleen het vervuilde deel af.',
         },
@@ -1100,7 +1100,7 @@ export default {
       pre: [
         {
           q: 'Op een zaterdag met de productie stil: welke meting zegt het meest over verspilling in de utilities?',
-          options: ['Het vermogen op het typeplaatje van de ketel', 'Het aantal operators dat in de weekenddienst werkt', 'De totale energierekening van vorig jaar', 'Wat de utilities nog leveren terwijl niks draait'],
+          options: ['Het vermogen op het typeplaatje van de ketel', 'Hoeveel stoom en koeling er op een gewone werkdag worden gebruikt', 'De totale energierekening van de utilities vorig jaar', 'Wat de utilities nog leveren terwijl niks draait'],
           answer: 'Wat de utilities nog leveren terwijl niks draait',
           why: 'Wat utilities nog leveren zonder productie, is vooral lekkage, verlies en dingen die zijn blijven aanstaan.',
         },
@@ -1135,7 +1135,7 @@ export default {
           why: 'Lekken lopen ongeacht de productie, dus ze zitten in het vaste deel, de basislast. Een daling daar is zichtbaar; een daling in het totale verbruik kan door een drukkere maand verborgen raken.',
         },
         {
-          q: 'Welke locatie valt onder de Nederlandse energiebesparingsplicht?',
+          q: 'Een bedrijf vraagt of zijn locatie onder de Nederlandse energiebesparingsplicht valt. Welke van deze locaties valt eronder?',
           options: ['Een locatie met 40.000 kWh elektriciteit en 30.000 m³ gas per jaar', 'Een locatie met 30.000 kWh elektriciteit en 15.000 m³ gas per jaar', 'Een locatie met 45.000 kWh elektriciteit en 20.000 m³ gas per jaar', 'Een locatie met 20.000 kWh elektriciteit en 10.000 m³ gas per jaar'],
           answer: 'Een locatie met 40.000 kWh elektriciteit en 30.000 m³ gas per jaar',
           why: 'De grenzen zijn 50.000 kWh elektriciteit of 25.000 m³ gas per jaar; 30.000 m³ gas gaat over de gasgrens.',

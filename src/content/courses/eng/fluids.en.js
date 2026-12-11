@@ -51,7 +51,7 @@ export default {
         },
         {
           q: 'Why does a thick sauce heat up slowly in a tube heat exchanger?',
-          options: ['It flows laminar, with little mixing near the wall', 'Thick liquids store no heat, so they cannot warm up', 'Tube heat exchangers are too short for any sauce', 'Thick liquids always enter the exchanger far too cold'],
+          options: ['It flows laminar, with little mixing near the wall', 'A thick sauce has a lower specific heat, so it warms up more slowly', 'The flow is too fast, so the sauce spends too little time in the tube', 'The tube wall conducts the heat to the sauce too poorly'],
           answer: 'It flows laminar, with little mixing near the wall',
           why: 'Laminar flow has a slow layer at the wall and little mixing, so heat moves in slowly.',
         },
@@ -83,7 +83,7 @@ export default {
       pre: [
         {
           q: 'An old carbon steel cooling water line delivers clearly less flow than when it was new, with the same pump at the same speed. What is the most likely reason?',
-          options: ['The water has become noticeably thicker over the years', 'Pumps always lose half their head after five years', 'Old pipes leak so badly that the flow meter reads very low', 'Rust and scale made the wall rougher and the bore narrower'],
+          options: ['The water has become noticeably thicker over the years', 'Pumps lose half their head after five years', 'Old pipes leak so badly that the flow meter reads very low', 'Rust and scale made the wall rougher and the bore narrower'],
           answer: 'Rust and scale made the wall rougher and the bore narrower',
           why: 'Corrosion and deposits raise the wall roughness and shrink the inside diameter; both raise the friction pressure drop, so the duty point moves to less flow.',
         },
@@ -123,7 +123,7 @@ export default {
         },
         {
           q: 'A fully open globe valve sits in a line next to a fully open gate valve of the same size. Which one loses more pressure, and why?',
-          options: ['The gate valve, because its gate always hangs partly in the flow', 'Both lose the same pressure when they are fully open', 'The globe valve, because the flow has to turn through its seat', 'Neither loses any pressure when it is fully open'],
+          options: ['The gate valve, because its gate hangs partly in the flow', 'Both lose the same pressure when they are fully open', 'The globe valve, because the flow has to turn through its seat', 'Neither loses any pressure when it is fully open'],
           answer: 'The globe valve, because the flow has to turn through its seat',
           why: 'An open gate valve leaves a nearly straight bore (K about 0.2); a globe valve forces the flow up and around through a seat (K around 5 to 10).',
         },
@@ -154,7 +154,7 @@ export default {
       pre: [
         {
           q: 'A control valve on a cooling water line sits at 15% open almost all year. What does that most likely tell you?',
-          options: ['The valve is sized exactly right for this job and needs no change', 'The flow meter in the line is broken and reads far too high', 'The pipe is too small for the flow, so the valve barely opens', 'Valve and pump are oversized, so pressure burns in the valve'],
+          options: ['The valve is well chosen for this job and needs no change', 'The flow meter in the line is broken and reads far too high', 'The pipe is too small for the flow, so the valve barely opens', 'Valve and pump are oversized, so pressure burns in the valve'],
           answer: 'Valve and pump are oversized, so pressure burns in the valve',
           why: 'A valve that barely opens is throttling away pressure the pump makes for nothing, and it controls poorly near its seat.',
         },
@@ -190,13 +190,13 @@ export default {
         },
         {
           q: 'In a pressure survey, a strainer shows 0.9 bar drop at design flow. Its datasheet gives 0.2 bar when clean. What do you conclude?',
-          options: ['It is clogged: clean it and add a pressure-difference check', 'The datasheet is wrong; strainers always lose about 1 bar of pressure', 'The pump is too small for this circuit and must be replaced first', 'The flow is too low for this strainer to work as it is designed to'],
+          options: ['It is clogged: clean it and add a pressure-difference check', 'The datasheet is wrong; strainers in practice lose about 1 bar of pressure', 'The pump is too small for this circuit and must be replaced first', 'The flow is too low for this strainer to work as it is designed to'],
           answer: 'It is clogged: clean it and add a pressure-difference check',
           why: 'More than four times the clean drop at the same flow means debris; a pressure-difference gauge across it tells operators when to clean.',
         },
         {
-          q: 'Why do engineers make valves on long liquid lines close slowly?',
-          options: ['To keep the valve seat from wearing out within the first year', 'Because fast-acting valves always cost far more to buy', 'To give the flow meter in the line enough time to settle down', 'To avoid a surge that bursts gaskets and loosens supports'],
+          q: 'An operator wants a valve on a long liquid line to close in one second. Why do engineers make such valves close slowly instead?',
+          options: ['To keep the valve seat from wearing out within the first year', 'Because fast-acting valves cost far more to buy', 'To give the flow meter in the line enough time to settle down', 'To avoid a surge that bursts gaskets and loosens supports'],
           answer: 'To avoid a surge that bursts gaskets and loosens supports',
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar.',
         },
@@ -227,7 +227,7 @@ export default {
       pre: [
         {
           q: 'At the same flow, a line’s inside diameter doubles. The flow stays turbulent with the same friction factor. Roughly what happens to the friction pressure drop?',
-          options: ['It halves', 'It falls to about a quarter', 'It falls to about a thirtieth', 'It stays the same as before the change'],
+          options: ['It roughly halves', 'It falls to about a quarter', 'It falls to about a thirtieth', 'It stays about the same'],
           answer: 'It falls to about a thirtieth',
           why: 'At the same flow the drop scales with 1 / D⁵: 1 / 2⁵ = 1 / 32.',
         },
@@ -262,8 +262,8 @@ export default {
           why: 'Pressure drop × flow gives hydraulic watts. Dividing by the efficiency from grid to water (often 50 to 70%) gives electric watts, and multiplying by the running hours gives kWh a year.',
         },
         {
-          q: 'Why does a rise in electricity prices shift the economic pipe diameter?',
-          options: ['Steel prices always follow the power prices closely', 'Higher prices turn turbulent flow into laminar flow', 'Pumping energy weighs more, so larger pipes pay off', 'It doesn’t: the pipe size depends only on the flow'],
+          q: 'A plant expects the electricity price to rise sharply. Why does that shift the economic pipe diameter on a new project?',
+          options: ['Steel prices rise with the power price, so thinner pipes get cheaper', 'Dearer power makes a higher flow velocity in the pipe worthwhile', 'Pumping energy weighs more, so larger pipes pay off', 'It doesn’t: the pipe size follows from the flow and the fixed design velocity'],
           answer: 'Pumping energy weighs more, so larger pipes pay off',
           why: 'The optimum balances purchase cost against lifetime pumping cost; dearer energy tips it to bigger diameters.',
         },
@@ -300,7 +300,7 @@ export default {
       pre: [
         {
           q: 'A centrifugal pump, one with a spinning wheel inside, runs with its discharge valve (the valve on its outlet) fully closed. What happens?',
-          options: ['Pressure rises a little, flow is zero and the liquid heats up', 'The pressure keeps climbing until the pipe finally bursts open', 'The pump stops by itself as soon as the flow drops to zero', 'Nothing special happens: it is a normal operating point'],
+          options: ['Pressure rises a little, flow is zero and the liquid heats up', 'The pressure climbs until the pipe finally bursts open', 'The pump stops by itself as soon as the flow drops to zero', 'Nothing special happens: it is a normal operating point'],
           answer: 'Pressure rises a little, flow is zero and the liquid heats up',
           why: 'A centrifugal pump has a maximum head at zero flow; all its power then turns into heat in the trapped liquid.',
         },
@@ -320,7 +320,7 @@ export default {
       recall: [
         {
           q: 'A gear pump, a positive displacement pump, is running and someone closes the discharge valve. What protects the pump and pipe?',
-          options: ['The pump curve printed by the maker', 'A pressure relief valve', 'A check valve on the discharge line', 'Nothing: the flow simply stops'],
+          options: ['The pump curve printed by the maker', 'A pressure relief valve', 'A strainer on the suction side of the pump', 'Nothing: the flow simply stops'],
           answer: 'A pressure relief valve',
           why: 'A positive displacement pump keeps pushing volume, so pressure climbs until a relief valve opens or something breaks. A check valve only stops backflow.',
         },
@@ -340,7 +340,7 @@ export default {
         },
         {
           q: 'A centrifugal pump runs at 40% of its best-efficiency flow, all year. What is the likely consequence?',
-          options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'It delivers its highest head and so lasts longer than any pump', 'No consequence at all for the pump'],
+          options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'It delivers its highest head and so lasts longer than any pump', 'No noticeable consequence for the pump'],
           answer: 'More vibration, heating, and seal and bearing wear',
           why: 'Far left of BEP, flow inside the pump becomes unstable and loads the shaft, seals and bearings.',
         },
@@ -408,13 +408,13 @@ export default {
         },
         {
           q: 'Where does a VFD on a pump usually save the least energy?',
-          options: ['On a closed circulation loop with no height difference at all', 'On a pump that mostly lifts water against a large fixed height', 'On a ventilation fan that runs at part load most of the day long', 'On a cooling water loop that is now controlled by throttle valves'],
+          options: ['On a closed circulation loop with no height difference', 'On a pump that mostly lifts water against a large fixed height', 'On a ventilation fan that runs at part load most of the day long', 'On a circulation pump with a lot of friction and a control valve almost closed'],
           answer: 'On a pump that mostly lifts water against a large fixed height',
           why: 'With high static head, speed can drop only a little before flow stops, so the cube law gains are small.',
         },
         {
-          q: 'What do you need to estimate the yearly savings of a VFD on a pump?',
-          options: ['Only the motor’s nameplate power', 'A load profile: hours a year at each flow', 'The purchase price of the pump itself', 'The drive supplier’s brochure and its guarantee'],
+          q: 'What is the key input to estimate the yearly savings of a VFD on a pump?',
+          options: ['The motor’s nameplate power and the electricity price', 'A load profile: hours a year at each flow', 'The purchase price of the pump itself', 'The design head and the design flow of the pump'],
           answer: 'A load profile: hours a year at each flow',
           why: 'Savings depend on how long the pump runs at reduced flow; at full flow a VFD saves nothing.',
         },
@@ -445,8 +445,8 @@ export default {
       pre: [
         {
           q: 'A pump sounds as if it is pumping gravel. Its suction tank, the tank it draws from, is nearly empty and the liquid is hot. What is the most likely cause?',
-          options: ['A loose motor on its baseplate', 'Too much flow resistance on the discharge side', 'A blocked cooling vent on the motor', 'Cavitation'],
-          answer: 'Cavitation',
+          options: ['A loose coupling between the motor and the pump', 'Too much flow resistance on the discharge side', 'A blocked cooling vent on the pump motor', 'Cavitation from too little suction margin'],
+          answer: 'Cavitation from too little suction margin',
           why: 'A low tank level and hot liquid both reduce the margin against boiling at the pump inlet; the bubbles that form and collapse sound like gravel.',
         },
       ],
@@ -466,14 +466,14 @@ export default {
       said: 'What engineers say: “It’s hot condensate with a metre and a half of liquid above the pump. Of course it cavitates. Raise the tank.”',
       recall: [
         {
-          q: 'Which change lowers the NPSH available to a pump?',
-          options: ['A higher liquid level in the suction tank', 'Hotter liquid in the suction tank', 'A wider, shorter suction pipe from the tank', 'Throttling the valve on the discharge side'],
+          q: 'A pump draws from an open tank and starts to cavitate. Which change lowers the available NPSH even further?',
+          options: ['A higher liquid level in the suction tank', 'Hotter liquid in the suction tank', 'A wider, shorter suction pipe from the tank', 'Running the pump at a lower speed'],
           answer: 'Hotter liquid in the suction tank',
           why: 'Hotter liquid has a higher vapour pressure, which is subtracted in NPSHa.',
         },
         {
-          q: 'What must hold to avoid cavitation?',
-          options: ['NPSHr must stay above NPSHa', 'NPSHa above NPSHr, with a margin', 'The pump must run below 1,500 rpm', 'The discharge pressure must stay above 3 bar'],
+          q: 'An installation with a pump below an open tank is checked for cavitation. Which condition must hold?',
+          options: ['The vapour pressure of the liquid must stay above the pressure at the pump inlet', 'NPSHa above NPSHr, with a margin', 'NPSHr must stay above NPSHa', 'The suction pipe must be as narrow as possible so the liquid enters faster'],
           answer: 'NPSHa above NPSHr, with a margin',
           why: 'The installation must offer more suction head than the pump needs at that flow, and NPSHr already includes a 3% head loss.',
         },
@@ -487,7 +487,7 @@ export default {
         },
         {
           q: 'An operator closes the suction valve of a centrifugal pump halfway to reduce its flow. What does that do?',
-          options: ['It is the recommended way to reduce the flow of a pump', 'It raises the cavitation risk; throttle on the discharge side', 'It lowers the NPSHr that the pump itself needs at that flow rate', 'It has no effect at all on the pump, its seals or bearings'],
+          options: ['It is the recommended way to reduce the flow of a pump', 'It raises the cavitation risk; throttle on the discharge side', 'It raises the NPSHa, because less liquid flows to the pump', 'It has no noticeable effect on the pump, its seals or bearings'],
           answer: 'It raises the cavitation risk; throttle on the discharge side',
           why: 'Throttling the suction adds friction before the pump, which lowers NPSHa.',
         },
@@ -518,7 +518,7 @@ export default {
       pre: [
         {
           q: 'A cooling system runs two identical pumps in parallel all year, both throttled. One pump near its BEP could meet demand most of the year. What is the first step?',
-          options: ['Replace both pumps with larger and more efficient models', 'Open both throttle valves fully and accept the extra flow', 'Fit a VFD to each pump and keep both of them running', 'Measure, then run one pump and start the second on demand'],
+          options: ['Replace both pumps with larger and more efficient models', 'Open both throttle valves fully and accept the extra flow', 'Fit a VFD to both pumps and keep them running', 'Measure, then run one pump and start the second on demand'],
           answer: 'Measure, then run one pump and start the second on demand',
           why: 'First switch off what is not needed, based on measurements; only then look at speed drives or new pumps.',
         },
@@ -560,7 +560,7 @@ export default {
         },
         {
           q: 'A cooling loop with a lot of friction runs one pump. A second identical pump is started in parallel. What happens to the flow?',
-          options: ['It rises, but far less than double', 'It doubles exactly, because the pumps are identical', 'It drops, because the pumps work against each other', 'It stays the same, only the pressure rises'],
+          options: ['It rises, but far less than double', 'It doubles, because the pumps are identical', 'It drops, because the pumps work against one another', 'It stays the same, because the pipe cannot carry more'],
           answer: 'It rises, but far less than double',
           why: 'More flow means more friction: the system curve steepens, so the duty point moves to a higher head and the second pump adds much less.',
         },
@@ -633,7 +633,7 @@ export default {
         },
         {
           q: 'In a tube heater, hot water on one side heats a thick, slow sauce on the other. Where do you improve U first?',
-          options: ['On the hot water side, by raising the flow of water', 'In the tube wall, by switching to copper tubes', 'On the sauce side, whose film resists most', 'Nowhere: U depends only on the wall material'],
+          options: ['On the hot water side, by raising the flow of water', 'In the tube wall, by switching to copper tubes', 'On the sauce side, whose film resists most', 'Nowhere: U is set by the material of the wall'],
           answer: 'On the sauce side, whose film resists most',
           why: 'The resistances add up and the largest one, the slow sauce film, limits U; better mixing on that side helps most.',
         },
@@ -664,8 +664,8 @@ export default {
       pre: [
         {
           q: 'In a counterflow heat exchanger, hot and cold streams move in opposite directions. Can the cold stream leave hotter than the hot stream leaves?',
-          options: ['No, that is never possible', 'Only when steam is the heating medium', 'Only if both flows are exactly equal', 'Yes, in counterflow it can'],
-          answer: 'Yes, in counterflow it can',
+          options: ['No, heat flows from hot to cold, so the cold outlet stays below the hot outlet', 'No, that happens in parallel flow, where both streams enter at the same end', 'No, unless steam is the heating medium', 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters'],
+          answer: 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters',
           why: 'The cold stream leaves at the end where the hot stream enters, so it can approach the hot inlet temperature.',
         },
       ],
@@ -700,8 +700,8 @@ export default {
         },
         {
           q: 'Which flow arrangement transfers the most heat per m² of exchanger area?',
-          options: ['Parallel flow, both streams the same way', 'Counterflow', 'Both the same, if the area is equal', 'It depends only on the pump size'],
-          answer: 'Counterflow',
+          options: ['Parallel flow, both streams in the same direction', 'Counterflow, the streams in opposite directions', 'Cross flow, the streams at right angles', 'It makes no difference: with equal area they transfer the same'],
+          answer: 'Counterflow, the streams in opposite directions',
           why: 'Counterflow keeps a larger average temperature difference along the whole length.',
         },
         {
@@ -738,7 +738,7 @@ export default {
       pre: [
         {
           q: 'Why do engineers use the log mean temperature difference (LMTD) for a heat exchanger instead of the simple average of the two end gaps?',
-          options: ['The simple average is always far too low in turbulent flow', 'The log mean is only a convention from old steam tables', 'The gap does not change linearly along the exchanger', 'The simple average ignores which liquid is on which side'],
+          options: ['The simple average is too low in turbulent flow', 'The log mean is a convention from old steam tables', 'The gap does not change linearly along the exchanger', 'The simple average ignores which liquid is on which side'],
           answer: 'The gap does not change linearly along the exchanger',
           why: 'The temperature gap changes along a curve; the log mean is the true average for a counterflow or parallel-flow exchanger, and it is below the simple average when the end gaps differ.',
         },
@@ -774,13 +774,13 @@ export default {
         },
         {
           q: 'U calculated from plant data has slid from 4,000 to 3,000 W per m² per °C over three months, with the same flows. What is the best response?',
-          options: ['Replace the sensors, because U itself cannot change', 'Raise the product flow to scour the plates clean', 'Order a larger exchanger straight away', 'Treat it as fouling and plan the clean on the trend'],
+          options: ['Replace the sensors, because U is a fixed value of the exchanger', 'Raise the product flow to scour the plates clean', 'Order a larger exchanger straight away', 'Treat it as fouling and plan the clean on the trend'],
           answer: 'Treat it as fouling and plan the clean on the trend',
           why: 'A steady fall in U at constant flows is the signature of fouling; the trend lets you clean before it hurts production.',
         },
         {
           q: 'Why does a cooler designed for a 2 °C approach need far more area than one designed for 8 °C?',
-          options: ['The mean gap that drives the heat is smaller', 'Tight approaches only work with stainless steel plates', 'The cooling water must flow four times as fast', 'U is always far lower at a tight approach'],
+          options: ['The mean gap that drives the heat is smaller', 'Tight approaches need stainless steel plates', 'The cooling water must flow four times as fast', 'U is far lower at a tight approach'],
           answer: 'The mean gap that drives the heat is smaller',
           why: 'Q = U × A × LMTD: a smaller LMTD needs a larger A for the same duty.',
         },
@@ -810,7 +810,7 @@ export default {
       pre: [
         {
           q: 'A milk pasteuriser’s regeneration runs at 85%. The supplier offers extra plates to reach 93%. What does that mainly buy?',
-          options: ['Less heating and cooling, for more area and pressure drop', 'Only a shorter cleaning time between two production runs each day', 'A higher pasteurisation temperature for the same milk', 'Less product lost each time the line starts up again after a stop'],
+          options: ['Less heating and cooling, for more area and pressure drop', 'A shorter cleaning time between two production runs in a day', 'A higher pasteurisation temperature for the same milk', 'Less product held in the plant that is lost when it is cleaned'],
           answer: 'Less heating and cooling, for more area and pressure drop',
           why: 'More regeneration means the incoming milk arrives hotter at the heater and the outgoing milk arrives colder at the cooler; the price is plate area, pressure drop and hold-up.',
         },
@@ -845,8 +845,8 @@ export default {
           why: '90% regeneration covers 90% of the 70 °C rise, from 5 to 68 °C. The heater only supplies the last 10%, from 68 to 75 °C.',
         },
         {
-          q: 'Why not clean a fouling heater as rarely as possible?',
-          options: ['Cleaning chemicals lose their strength while they sit in storage', 'The plates wear out faster when they are kept clean all the time', 'Food law sets a fixed number of cleans per week for all heaters', 'Energy and throughput losses between cleans can exceed its cost'],
+          q: 'A plant manager wants to clean the pasteuriser’s heater as rarely as possible to save production time. Why is that not the cheapest?',
+          options: ['Fouling slows the throughput, but costs no extra energy', 'The plates wear out faster when they are cleaned often', 'Food law sets a fixed number of cleans per week for a heater', 'Energy and throughput losses between cleans can exceed its cost'],
           answer: 'Energy and throughput losses between cleans can exceed its cost',
           why: 'The cheapest interval balances the growing energy and throughput loss against the cost of each clean.',
         },
@@ -918,13 +918,13 @@ export default {
         },
         {
           q: 'Why do plants return condensate to the boiler?',
-          options: ['Dutch law requires every plant to return all of its condensate', 'It is hot, clean water: it saves fuel, water and chemicals', 'Condensate may never be sent to the drain or the sewer', 'Returned condensate raises the steam pressure in the boiler'],
+          options: ['Dutch law requires plants to return their condensate', 'It is hot, clean water: it saves fuel, water and chemicals', 'Condensate is too dirty to use in the boiler, so it is reprocessed', 'Returned condensate raises the steam pressure in the boiler'],
           answer: 'It is hot, clean water: it saves fuel, water and chemicals',
           why: 'Returned condensate already carries heat and needs little treatment.',
         },
         {
           q: 'The steam pressure in a heater is raised from 3 to 6 bar(g). What happens to the heating temperature?',
-          options: ['It rises: saturated steam condenses hotter at higher pressure', 'It falls, because denser steam carries less heat per kilogram', 'It stays the same, because steam is always exactly 100 °C', 'It depends only on the type of steam trap that is fitted'],
+          options: ['It rises: saturated steam condenses hotter at higher pressure', 'It falls, because denser steam carries less heat per kilogram', 'It stays the same, because steam is 100 °C', 'It depends on the type of steam trap that is fitted'],
           answer: 'It rises: saturated steam condenses hotter at higher pressure',
           why: 'Saturated steam at higher pressure condenses at a higher temperature (about 144 °C at 3 bar(g), 165 °C at 6 bar(g)).',
         },
@@ -955,8 +955,8 @@ export default {
       pre: [
         {
           q: 'In an open cooling tower, how is most of the heat removed from the water?',
-          options: ['By evaporating a small part of the water', 'By the cold metal of the tower walls and the fill', 'By the chemicals that are added to the water', 'By the fan blowing the heat out as warm air only'],
-          answer: 'By evaporating a small part of the water',
+          options: ['By evaporating a small part of the water into the air', 'By running the water through finned tubes with air blown over them', 'By a chiller in the tower that makes cold with electricity', 'By cold outside air that cools the water without any water evaporating'],
+          answer: 'By evaporating a small part of the water into the air',
           why: 'Evaporating water takes a lot of heat, so a small share that evaporates cools the rest.',
         },
       ],
@@ -989,13 +989,13 @@ export default {
         },
         {
           q: 'A tower delivers cold water at 30 °C while the wet-bulb temperature is 21 °C. Its design approach is 4 °C. What do you conclude?',
-          options: ['Everything is normal for a cooling tower on a warm day', 'The tower is fine, but the chiller is too small for the load', 'The water treatment is dosing far too many chemicals', 'The tower performs badly: check fill, fans and spray'],
+          options: ['Normal for a cooling tower on a warm day', 'The tower is fine, but the cycles of concentration are set too high', 'The water treatment is dosing far too many chemicals', 'The tower performs badly: check fill, fans and spray'],
           answer: 'The tower performs badly: check fill, fans and spray',
           why: 'An approach of 9 °C against a design of 4 °C means the tower is not doing its job: fouled fill, a failed fan or poor water distribution are typical causes.',
         },
         {
           q: 'A process needs cooling water at about 30 °C but is cooled with 6 °C chilled water. Where is the waste?',
-          options: ['There is no waste at all: colder is always the safer choice', 'The pump energy needed for the extra flow of chilled water', 'Chiller power for cold a cooling tower makes far cheaper', 'The insulation that the chilled water pipes need'],
+          options: ['Nowhere: colder is the safer choice for the process', 'The pump energy needed for the extra flow of chilled water', 'Chiller power for cold a cooling tower makes far cheaper', 'The insulation that the chilled water pipes need'],
           answer: 'Chiller power for cold a cooling tower makes far cheaper',
           why: 'A chiller makes cold with electricity; tower water at 30 °C costs only fan and pump energy.',
         },
@@ -1027,7 +1027,7 @@ export default {
       pre: [
         {
           q: 'Where does a typical gas-fired steam boiler lose most of its heat?',
-          options: ['With the hot flue gas up the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the safety valve on the steam drum'],
+          options: ['With the hot flue gas up the stack', 'Through the boiler’s outer casing and its doors', 'In the water treatment plant for the feed water', 'Through the blowdown, the draining of concentrated boiler water'],
           answer: 'With the hot flue gas up the stack',
           why: 'The flue gas loss, heat leaving with the exhaust gases, is usually the largest boiler loss; casing and blowdown losses are smaller.',
         },
@@ -1063,7 +1063,7 @@ export default {
         },
         {
           q: 'Only 30% of condensate returns to the boiler house; most is drained because it might contain product. What is the sharp next step?',
-          options: ['Return all condensate and accept the risk of product in it', 'Raise the boiler pressure to make up for the lost heat', 'Return the clean streams; monitor the risky ones', 'Buy a larger water treatment plant for the make-up'],
+          options: ['Return the condensate and accept the risk of product in it', 'Raise the boiler pressure to make up for the lost heat', 'Return the clean streams; monitor the risky ones', 'Buy a larger water treatment plant for the make-up'],
           answer: 'Return the clean streams; monitor the risky ones',
           why: 'Most condensate is clean; a conductivity or turbidity monitor diverts only the contaminated part.',
         },
@@ -1100,7 +1100,7 @@ export default {
       pre: [
         {
           q: 'On a Saturday with production stopped, which reading tells you most about utility waste?',
-          options: ['The rating on the boiler’s nameplate', 'The number of operators on the weekend shift', 'Last year’s total energy bill for the site', 'Utilities still used with nothing running'],
+          options: ['The rating on the boiler’s nameplate', 'How much steam and cooling are used on an ordinary working day', 'Last year’s total energy bill of the utilities', 'Utilities still used with nothing running'],
           answer: 'Utilities still used with nothing running',
           why: 'What utilities still deliver with no production is mostly leaks, losses and things left on.',
         },
@@ -1135,14 +1135,14 @@ export default {
           why: 'Leaks run whatever the output, so they sit in the fixed part, the base load. A drop there is visible; a drop in total energy can be hidden by a busier month.',
         },
         {
-          q: 'Which site falls under the Dutch energy-saving obligation?',
+          q: 'A company asks whether its site falls under the Dutch energy-saving obligation. Which of these sites does?',
           options: ['A site using 40,000 kWh of electricity and 30,000 m³ of gas a year', 'A site using 30,000 kWh of electricity and 15,000 m³ of gas a year', 'A site using 45,000 kWh of electricity and 20,000 m³ of gas a year', 'A site using 20,000 kWh of electricity and 10,000 m³ of gas a year'],
           answer: 'A site using 40,000 kWh of electricity and 30,000 m³ of gas a year',
           why: 'The thresholds are 50,000 kWh of electricity or 25,000 m³ of gas a year; 30,000 m³ of gas crosses the gas threshold.',
         },
         {
           q: 'A plant wants to cut utility energy. In what order do you work?',
-          options: ['New supply first, then efficiency, and demand only at the very end', 'Efficiency first, then a new source, and demand only at the end', 'Cut demand, then make supply efficient, then the source', 'Start with whatever measure needs the biggest investment'],
+          options: ['New supply first, then efficiency, and demand not until the very end', 'Efficiency first, then a new source, and demand not until the end', 'Cut demand, then make supply efficient, then the source', 'Start with whatever measure needs the biggest investment'],
           answer: 'Cut demand, then make supply efficient, then the source',
           why: 'Cutting demand first avoids buying supply capacity for losses, and it is usually cheapest.',
         },
