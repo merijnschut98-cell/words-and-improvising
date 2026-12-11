@@ -37,41 +37,6 @@
         "vtt": "src/content/courses/films/eng.moulding.setting.en.vtt"
       }
     },
-    "eng.machining.tooling": {
-      "poster": "src/content/courses/films/eng.machining.tooling.jpg",
-      "nl": {
-        "dur": 289.3,
-        "bytes": 6173125,
-        "scenes": [
-          0,
-          23.23,
-          49.93,
-          96.65,
-          119.9,
-          148.23,
-          176.32,
-          219.35,
-          273.65
-        ],
-        "vtt": "src/content/courses/films/eng.machining.tooling.nl.vtt"
-      },
-      "en": {
-        "dur": 311.8,
-        "bytes": 6598763,
-        "scenes": [
-          0,
-          24.8,
-          52.61,
-          104.71,
-          130.29,
-          161.17,
-          190.84,
-          237.84,
-          296.51
-        ],
-        "vtt": "src/content/courses/films/eng.machining.tooling.en.vtt"
-      }
-    },
     "eng.joining.bolting": {
       "poster": "src/content/courses/films/eng.joining.bolting.jpg",
       "nl": {

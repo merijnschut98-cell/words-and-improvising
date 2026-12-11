@@ -1162,8 +1162,11 @@ export default {
     {
       id: 'eng.machining.toolbasics',
       gist: 'Snijgereedschap moet hard blijven als het heet is: hardmetaal snijdt zo’n drie tot vier keer sneller dan HSS maar is bros.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolbasics.code', after: 3, alt: 'De ISO-code CNMG 120408 letter voor letter: C de vorm, N geen vrijloophoek, M de tolerantieklasse, G een klemgat, 12 de lengte, 04 de dikte, 08 de hoekradius.' },
+        { id: 'eng.machining.toolbasics.groups', after: 4, alt: 'De zes materiaalgroepen met hun kleur: P blauw staal, M geel roestvast staal, K rood gietijzer, N groen aluminium, S bruin superlegeringen, H grijs gehard staal.' },
+      ],
       title: 'Snijgereedschap: materialen, wisselplaten en houders',
       pre: [
         {
@@ -1235,7 +1238,7 @@ export default {
     {
       id: 'eng.machining.tools',
       gist: 'Slijtage laat zich onder meer zien aan maatverloop en spilbelasting; stel de standtijd per snijkant in: te laat kost afkeur, te vroeg verspilt goedkope snijkanten.',
-      film: 'eng.machining.tooling',
+      film: 'eng.machining.tools',
       figure: 'eng.machining.insert',
       title: 'Slijtage, standtijd en koeling',
       pre: [
@@ -1308,8 +1311,11 @@ export default {
     {
       id: 'eng.machining.toollife',
       gist: 'De Taylorvergelijking toont hoe de standtijd met de snelheid daalt: bij n = 0,25 laat 25 % meer snelheid minder dan de helft over.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toollife.speed', after: 1, alt: 'Wat een andere snelheid met de standtijd doet: 25 % sneller geeft 0,41 keer de standtijd, 20 % langzamer geeft ruim het dubbele.' },
+        { id: 'eng.machining.toollife.management', after: 3, alt: 'Gereedschapsbeheer in drie stappen: een teller per gereedschap, een zustergereedschap dat het overneemt en gereedschapsbewaking die de machine stopt bij een breuk.' },
+      ],
       title: 'Standtijd: Taylor, slijtagegrenzen en gereedschapsbeheer',
       pre: [
         {
@@ -1380,8 +1386,11 @@ export default {
     {
       id: 'eng.machining.toolcost',
       gist: 'Snijkosten per stuk zijn machinetijd, gereedschapswissels en gereedschapskosten; sneller snijden verkleint alleen de machinetijd, dus het totaal heeft een minimum.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolcost.pieces', after: 0, alt: 'De drie delen van de kosten per stuk: machinetijd wordt kleiner bij sneller snijden, wissels en gereedschap worden groter.' },
+        { id: 'eng.machining.toolcost.levers', after: 2, alt: 'Twee hefbomen op de economische standtijd: een kortere wisseltijd geeft sneller snijden, duur gereedschap geeft rustiger lopen.' },
+      ],
       title: 'Gereedschapskosten per stuk: de economische snijsnelheid',
       pre: [
         {

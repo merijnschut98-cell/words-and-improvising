@@ -15,6 +15,7 @@
     "eng.machining.millfeeds",
     "eng.machining.millstrategy",
     "eng.machining.processes",
+    "eng.machining.tools",
     "eng.machining.turncell",
     "eng.machining.turnfinish",
     "eng.mechanics.load",

@@ -1,9 +1,6 @@
-// The stage of the film "De wisselplaat en zijn slijtage / The insert and its
-// wear": a pure function of (scene, u). Inlined into the page after the anatomy
-// kit (iso-kit functions in scope, the lathe module as G) and a preamble from
-// build.mjs that defines P (projection), C (world constants), CAM (one camera
-// move per scene), W and H. Moves are placed per caption beat (beatStarts), so
-// the video's narration timing (films/_kit/beatwarp.js) keeps them in step.
+// The stage library of the tooling films: a pure function of (scene, u), shared by the lesson films of this family.
+// Inlined into the page after the anatomy kit (iso-kit functions in scope, the lathe module as G) and a preamble from
+// room.mjs that defines P (projection), C (world constants), CAM (one camera move per scene), OLDI, W and H.
 /* global G, P, C, CAM, W, H, iso, pathOf, solidSvg, lineSvg, dotsSvg, extrude, onTop, slabOf, sideMatrix, faceTextSvg, translateAlong, span, beatStarts */
 const STAGE = (() => {
   const svg = document.querySelector('.fp-stage svg');
@@ -543,7 +540,9 @@ const STAGE = (() => {
   const HUDS = ['mag', 'code', 'load', 'chart', 'preset'];
   let shown = -1;
 
-  function render(si, u) {
+  // ov: { b, p } names the old caption beat and its progress; a film that plays a part of a room scene gives it, since its own
+  // scenes and beats are not the room's
+  function renderScene(si, u, ov) {
     if (si !== shown) {
       shown = si;
       const lathe = LATHE.includes(si);
@@ -552,7 +551,7 @@ const STAGE = (() => {
       if (!lathe) for (const k of BENCH_PARTS) show(E[k], BENCH_VIS[si].includes(k));
     }
     camera(si, u);
-    const { b, p } = beatOf(si, u);
+    const { b, p } = ov || beatOf(si, u);
     const hud = { mag: 0, code: 0, load: 0, chart: 0, preset: 0 };
     let mag = { grains: 0, coat: 0, vb: 0, bue: 0, crit: false };
     let chart = null;
@@ -680,5 +679,31 @@ const STAGE = (() => {
     }
   }
 
-  return { render };
-})();
+
+  // ------------------------------------------------------------ the film's own cards (film split): language, beats and a HUD card
+  // Each film draws its cards in its own stage.js with cardSvg; every label there is tr('nl', 'en', width) so the label fit measures it.
+  const EN = document.documentElement.getAttribute('lang') === 'en';
+  const tr = (nl, en) => (EN ? en : nl);
+  const FILM = JSON.parse(document.getElementById('film-data').textContent);
+  const FR = FILM.scenes.map((sc) => beatStarts(sc, 'nl').map((x) => x / sc.dur));
+  // which caption beat u falls in, and how far through it (0..1)
+  function beat(i, u) {
+    const fr = FR[i];
+    let k = 0;
+    for (let j = 0; j < fr.length; j++) if (u >= fr[j] - 1e-9) k = j;
+    const end = k + 1 < fr.length ? fr[k + 1] : 1;
+    return { k, p: end > fr[k] ? clamp((u - fr[k]) / (end - fr[k]), 0, 1) : 1 };
+  }
+  const cardText = (x, y, text, size, anchor, cls) => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;
+  // a card at the right of the stage: a title and rows (strings already in the page language); p: 0..1 how far the rows have come in
+  function cardSvg(title, rows, p, o = {}) {
+    const x = o.x === undefined ? 288 : o.x;
+    const y = o.y === undefined ? 44 : o.y;
+    const w = o.w || 340;
+    const h = 52 + 30 * rows.length;
+    const lines = rows.map((s, i) => {
+      const a = span(p, i * 0.12, i * 0.12 + 0.1);
+      return a <= 0.001 ? '' : `<g style="opacity:${a.toFixed(2)}">${cardText(x + 16, y + 74 + 30 * i, s, 20, 'start', 'fp-small')}</g>`;
+    }).join('');
+    return `<rect class="fp-card" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>${cardText(x + 16, y + 34, title, 22, 'start', 'fp-label')}${lines}`;
+  }

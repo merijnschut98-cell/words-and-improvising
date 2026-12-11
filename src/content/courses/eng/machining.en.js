@@ -1162,8 +1162,11 @@ export default {
     {
       id: 'eng.machining.toolbasics',
       gist: 'A cutting tool must stay hard when hot: carbide cuts about three to four times faster than HSS but is brittle.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolbasics.code', after: 3, alt: 'The ISO code CNMG 120408 read letter by letter: shape, clearance angle, tolerance class, clamping hole, length, thickness and nose radius.' },
+        { id: 'eng.machining.toolbasics.groups', after: 4, alt: 'The six material groups with their colour: P blue steel, M yellow stainless steel, K red cast iron, N green aluminium, S brown superalloys, H grey hardened steel.' },
+      ],
       title: 'Cutting tools: materials, inserts and holders',
       pre: [
         {
@@ -1235,7 +1238,7 @@ export default {
     {
       id: 'eng.machining.tools',
       gist: 'Wear shows in, among others, size drift and spindle load; set a tool life per edge: too late costs scrap, too early wastes cheap edges.',
-      film: 'eng.machining.tooling',
+      film: 'eng.machining.tools',
       figure: 'eng.machining.insert',
       title: 'Tool wear, tool life and coolant',
       pre: [
@@ -1308,8 +1311,11 @@ export default {
     {
       id: 'eng.machining.toollife',
       gist: 'The Taylor equation shows how fast tool life falls with speed: at n = 0.25, 25% more speed leaves less than half the life.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toollife.speed', after: 1, alt: 'What a change of speed does to tool life: 25 % faster gives 0.41 times the tool life, 20 % slower gives more than double.' },
+        { id: 'eng.machining.toollife.management', after: 3, alt: 'Tool management in three steps: a counter per tool, a sister tool that takes over and tool monitoring that stops the machine at a break.' },
+      ],
       title: 'Tool life: Taylor, wear limits and tool management',
       pre: [
         {
@@ -1380,8 +1386,11 @@ export default {
     {
       id: 'eng.machining.toolcost',
       gist: 'Cutting cost per part is machine time, tool changes and tool cost; faster cutting shrinks only machine time, so the total has a minimum.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolcost.pieces', after: 0, alt: 'The three pieces of the cost per part: machine time shrinks with faster cutting, tool changes and tool cost grow.' },
+        { id: 'eng.machining.toolcost.levers', after: 2, alt: 'Two levers on the economic tool life: a shorter change time lets you cut faster, an expensive tool means running slower and gentler.' },
+      ],
       title: 'Tool cost per part: the economic cutting speed',
       pre: [
         {
