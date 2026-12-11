@@ -254,6 +254,33 @@
       "capacity",
       "materials",
       "speed"
+    ],
+    "eng.gridops.request": [
+      "size",
+      "offer",
+      "term",
+      "large",
+      "capacity"
+    ],
+    "eng.gridops.chain": [
+      "chain",
+      "wait",
+      "ready",
+      "commission"
+    ],
+    "eng.gridops.data": [
+      "kinds",
+      "errors",
+      "asbuilt",
+      "twin",
+      "clean"
+    ],
+    "eng.gridops.promise": [
+      "queues",
+      "little",
+      "date",
+      "failure",
+      "sequence"
     ]
   }
 }

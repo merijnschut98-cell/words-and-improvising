@@ -14,26 +14,59 @@ export default {
           why: 'Tot en met 3 × 80 A is het kleinverbruik, met eigen termijnen; daarboven is de klant grootverbruiker, met andere termijnen en vaak eerst een capaciteitsvraag.',
         },
       ],
-      teach: [
-        'Een aansluiting begint met een aanvraag (request) bij de regionale netbeheerder, zoals Liander, Stedin of Enexis. De eerste splitsing is de grootte. Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat (laagspanning, 400/230 V).\n\nWie meer vraagt, is grootverbruiker: een eigen kabel uit het netstation of een MS-aansluiting (middenspanning, 10 of 20 kV). Hoe die technisch gebouwd wordt, behandelt de module Transformatoren en kabels; hier gaat het om het proces en de regels.',
-        'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn; de ACM tikte Enexis in 2025 nog op de vingers voor een offerte die vier maanden duurde.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
-        'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. Tot 21 februari 2025 stond in de Elektriciteitswet een vaste termijn van 18 weken; die is geschrapt omdat volgens het Europese Hof de toezichthouder zulke termijnen moet vaststellen, niet de wetgever. Ook de Energiewet, sinds 1 januari 2026, vraagt alleen een redelijke termijn.\n\nVoor kleinverbruik werkt de ACM aan concrete termijnen; in geschillen nam ze 18 tot 22 weken als vertrekpunt.',
-        'Voor grote aansluitingen besloot de ACM in maart 2024 over termijnen; die gelden sinds 1 januari 2025, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode). Na een analyse van de complexiteit: 26 weken voor eenvoudige klussen, 52 voor middelzware; complexe krijgen maatwerk, een termijn die de netbeheerder onderbouwt.\n\nDaarbovenop mag een regionale wachttijd komen, per kwartaal en per regio bepaald uit de voorraad werk. Die was in 2025 begrensd op 40 weken; die grens zakt met twee weken per jaar, naar 20 weken eind 2034.',
-        'Let op twee verschillende dingen: de aansluiting (connection), het fysieke stuk kabel en meter, en transportcapaciteit, het recht om stroom af te nemen of in te voeden. Is er geen transportcapaciteit, dan komt de klant op de wachtrij en schuift de termijn op tot er ruimte is.\n\nVraag in elk gesprek: “Is deze klant aan het wachten op werk, of op capaciteit?” Het antwoord bepaalt wie het kan oplossen.',
+      parts: [
+        {
+          id: 'size',
+          title: 'Klein en groot verbruik',
+          teach: [
+            'Een aansluiting begint met een aanvraag (request) bij de regionale netbeheerder, zoals Liander, Stedin of Enexis. De eerste splitsing is de grootte. Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat (laagspanning, 400/230 V).\n\nWie meer vraagt, is grootverbruiker: een eigen kabel uit het netstation of een MS-aansluiting (middenspanning, 10 of 20 kV). Hoe die technisch gebouwd wordt, behandelt de module Transformatoren en kabels; hier gaat het om het proces en de regels.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'offer',
+          title: 'Offerte en realisatie',
+          teach: [
+            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn; de ACM tikte Enexis in 2025 nog op de vingers voor een offerte die vier maanden duurde.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'term',
+          title: 'De aansluittermijn',
+          teach: [
+            'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. Tot 21 februari 2025 stond in de Elektriciteitswet een vaste termijn van 18 weken; die is geschrapt omdat volgens het Europese Hof de toezichthouder zulke termijnen moet vaststellen, niet de wetgever. Ook de Energiewet, sinds 1 januari 2026, vraagt alleen een redelijke termijn.\n\nVoor kleinverbruik werkt de ACM aan concrete termijnen; in geschillen nam ze 18 tot 22 weken als vertrekpunt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'large',
+          title: 'Termijnen voor grote aansluitingen',
+          teach: [
+            'Voor grote aansluitingen besloot de ACM in maart 2024 over termijnen; die gelden sinds 1 januari 2025, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode). Na een analyse van de complexiteit: 26 weken voor eenvoudige klussen, 52 voor middelzware; complexe krijgen maatwerk, een termijn die de netbeheerder onderbouwt.\n\nDaarbovenop mag een regionale wachttijd komen, per kwartaal en per regio bepaald uit de voorraad werk. Die was in 2025 begrensd op 40 weken; die grens zakt met twee weken per jaar, naar 20 weken eind 2034.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'capacity',
+          title: 'Wachten op werk of capaciteit',
+          teach: [
+            'Let op twee verschillende dingen: de aansluiting (connection), het fysieke stuk kabel en meter, en transportcapaciteit, het recht om stroom af te nemen of in te voeden. Is er geen transportcapaciteit, dan komt de klant op de wachtrij en schuift de termijn op tot er ruimte is.\n\nVraag in elk gesprek: “Is deze klant aan het wachten op werk, of op capaciteit?” Het antwoord bepaalt wie het kan oplossen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een zuivelfabriek bij Tilburg vraagt een MS-aansluiting van 2 MVA aan. Er is transportcapaciteit in het onderstation. Enexis beoordeelt de klus als middelzwaar: een nieuwe MS-kabel van 1,5 km met een vergunning onder een provinciale weg. Dat geeft 52 weken.\n\nDe regionale wachttijd voor dit kwartaal is 16 weken, omdat de ploegen in die regio vol zitten. Samen is dat een uiterste termijn van 68 weken, ruim een jaar en een kwart.\n\nDe bakkerij om de hoek, met 3 × 63 A, valt onder kleinverbruik: offerte binnen 10 werkdagen, en een redelijke termijn waarvoor de ACM 18 tot 22 weken als vertrekpunt nam.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een zuivelfabriek bij Tilburg vraagt een MS-aansluiting van 2 MVA aan. Er is transportcapaciteit in het onderstation. Enexis beoordeelt de klus als middelzwaar: een nieuwe MS-kabel van 1,5 km met een vergunning onder een provinciale weg. Dat geeft 52 weken.\n\nDe regionale wachttijd voor dit kwartaal is 16 weken, omdat de ploegen in die regio vol zitten. Uiterste termijn: 52 + 16 = 68 weken, ruim een jaar en een kwart.\n\nDe bakkerij om de hoek, met 3 × 63 A, valt onder kleinverbruik: offerte binnen 10 werkdagen, en een redelijke termijn waarvoor de ACM 18 tot 22 weken als vertrekpunt nam.',
-      },
       said: 'Wat engineers zeggen: “De offerte is de deur uit, maar die klant wacht niet op ons werk. Hij wacht op transportcapaciteit, en die is er pas na de verzwaring.”',
       recall: [
         {
-          q: 'De netbeheerder beoordeelt een grote aansluiting als eenvoudig: 26 weken. De regionale wachttijd dit kwartaal is 14 weken, en er is transportcapaciteit. Wat is de uiterste termijn, in weken?',
-          number: 40,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'Tel de termijn voor de complexiteit en de wachttijd van de regio bij elkaar op.',
-          why: '26 + 14 = 40 weken: de termijn voor een eenvoudige klus plus de regionale wachttijd.',
+          q: 'Een grote aansluiting is als eenvoudig beoordeeld en er is transportcapaciteit. Welke uiterste termijn geldt voor de klant?',
+          options: ['52 weken, plus de regionale wachttijd van dat kwartaal', '26 weken, waarin de regionale wachttijd al zit', 'Een redelijke termijn, zonder vast aantal weken', '26 weken, plus de regionale wachttijd van dat kwartaal'],
+          answer: '26 weken, plus de regionale wachttijd van dat kwartaal',
+          why: 'Eenvoudige klussen krijgen 26 weken; de regionale wachttijd van dat kwartaal komt daar bovenop. Middelzware klussen krijgen 52 weken, complexe maatwerk.',
         },
         {
           q: 'Binnen hoeveel tijd moet een netbeheerder een offerte sturen voor een kleinverbruikaansluiting, na een complete aanvraag?',
@@ -52,6 +85,36 @@ export default {
           options: ['Die schuift op tot er transportcapaciteit is', 'De netbeheerder krijgt een boete als de aansluittermijn van 52 weken verstrijkt', 'De aansluittermijn vervalt en de klant moet opnieuw aanvragen', 'Die blijft 26 weken, zoals de code voor eenvoudig werk zegt'],
           answer: 'Die schuift op tot er transportcapaciteit is',
           why: 'Zonder transport hoeft de aansluiting niet eerder klaar te zijn dan het transport; de klant staat op de wachtrij.',
+        },
+        {
+          q: 'Welke van deze klanten valt onder kleinverbruik, met de termijnen die daarbij horen?',
+          options: ['Een fabriek met een eigen kabel uit het netstation', 'Een winkel met een aansluiting van 3 × 80 A op de LS-kabel in de straat', 'Een datacenter met een MS-aansluiting van 10 kV', 'Een bedrijventerrein met een eigen onderstation'],
+          answer: 'Een winkel met een aansluiting van 3 × 80 A op de LS-kabel in de straat',
+          why: 'Kleinverbruik gaat tot en met 3 × 80 A en hangt aan de LS-kabel in de straat. Een eigen kabel uit het netstation of een MS-aansluiting is grootverbruik.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Kleinverbruik', 'Aansluiting tot en met 3 × 80 A, op de LS-kabel in de straat'],
+            ['Grootverbruiker', 'Aansluiting boven 3 × 80 A, met een eigen kabel of op MS'],
+            ['Offerte', 'Aanbod met wat er komt, wat het kost en wanneer'],
+            ['Regionale wachttijd', 'Extra tijd bovenop de termijn voor grote aansluitingen, per kwartaal en regio'],
+          ],
+          why: 'De grootte, 3 × 80 A, splitst klein- van grootverbruik. De offerte is het aanbod, en de regionale wachttijd komt alleen bovenop de termijn voor grote aansluitingen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een aanvraag op volgorde, van eerst naar laatst.',
+          kind: 'order',
+          items: [
+            'De klant dient een complete aanvraag in',
+            'De netbeheerder stuurt een offerte',
+            'De klant accepteert en betaalt',
+            'De realisatie begint: ontwerp, werkvoorbereiding en uitvoering',
+          ],
+          why: 'Pas na een complete aanvraag volgt de offerte, en pas na acceptatie en betaling begint de realisatie. Een onvolledige aanvraag gaat terug en de klok begint opnieuw.',
         },
       ],
       situation: {
@@ -85,26 +148,52 @@ export default {
           why: 'Het grootste deel van de doorlooptijd is wachten: op voorbereiding, vergunningen, materiaal en schakelen.',
         },
       ],
-      teach: [
-        'De keten: aanvraag, offerte en contract, werkvoorbereiding (ontwerp, schouw ter plaatse, schakelplan), vergunningen (toestemming van de gemeente, en vóór elk graafwerk een KLIC-melding, die laat zien waar andere kabels en leidingen liggen), materiaal, ploegplanning (eigen mensen of aannemer), uitvoering, inbedrijfname, en ten slotte revisie en administratieve afsluiting.\n\nElke stap is vaak een ander team met een ander systeem, en bij elke overdracht gaat informatie verloren.',
-        'Doorlooptijd is de kalendertijd van aanvraag tot werkende aansluiting. Bij een verzwaring is dat vaak maanden tot jaren, terwijl het veldwerk dagen kost.\n\nWelke termijn de netbeheerder heeft, zag je in de vorige les: een redelijke termijn voor kleinverbruik, 26 of 52 weken plus regionale wachttijd voor grootverbruik. Die termijn is een plafond; de vraag hier is waarom de keten zo dicht tegen dat plafond aan zit.',
-        'Waar de flow breekt: wachtrijen vóór de werkvoorbereiding, vergunningen die weken tot maanden duren, lange levertijden voor transformatoren en MS-installaties, wachten op een schakelmoment, herstelwerk als data of ontwerp veranderen.\n\nKijk naar het wachten, niet alleen naar het werken. Volg tien orders van begin tot eind en schrijf per stap op hoe lang ze wachtten en hoe lang eraan gewerkt werd. Vaak lopen stappen na elkaar die parallel kunnen.',
-        'Geef een klus pas vrij voor uitvoering als alles klaar is: ontwerp, vergunning, materiaal, schakelplan en ploeg. Een eenvoudige gereedheidscheck voorkomt dat ploegen bij klussen aankomen die niet kunnen.\n\nDat voelt eerst trager; het maakt de weekplanning betrouwbaar. Experts discussiëren hoe streng je moet zijn: een klus die voor 90% klaar is, is verleidelijk. Vraag: “Welk deel van de klussen komt in één keer door de check?”',
-        'Inbedrijfname sluit de lus: testen zoals een isolatietest en een fasecontrole (staan de drie fasen in de goede volgorde?), beveiligingsinstellingen, terugschakelen volgens het plan, en de revisietekeningen in het GIS (de kaartregistratie van het net).\n\nSla die laatste stap over en de volgende klus begint op verkeerde data. Een klassieke fout: de klus is “klaar” voor de ploeg, maar staat maanden open in de administratie.',
+      parts: [
+        {
+          id: 'chain',
+          title: 'De keten en de doorlooptijd',
+          teach: [
+            'De keten: aanvraag, offerte en contract, werkvoorbereiding (ontwerp, schouw ter plaatse, schakelplan), vergunningen (toestemming van de gemeente, en vóór elk graafwerk een KLIC-melding, die laat zien waar andere kabels en leidingen liggen), materiaal, ploegplanning (eigen mensen of aannemer), uitvoering, inbedrijfname, en ten slotte revisie en administratieve afsluiting.\n\nElke stap is vaak een ander team met een ander systeem, en bij elke overdracht gaat informatie verloren.',
+            'Doorlooptijd is de kalendertijd van aanvraag tot werkende aansluiting. Bij een verzwaring is dat vaak maanden tot jaren, terwijl het veldwerk dagen kost.\n\nWelke termijn de netbeheerder heeft, zag je in de vorige les: een redelijke termijn voor kleinverbruik, 26 of 52 weken plus regionale wachttijd voor grootverbruik. Die termijn is een plafond; de vraag hier is waarom de keten zo dicht tegen dat plafond aan zit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'wait',
+          title: 'Waar de flow breekt',
+          teach: [
+            'Waar de flow breekt: wachtrijen vóór de werkvoorbereiding, vergunningen die weken tot maanden duren, lange levertijden voor transformatoren en MS-installaties, wachten op een schakelmoment, herstelwerk als data of ontwerp veranderen.\n\nKijk naar het wachten, niet alleen naar het werken. Volg tien orders van begin tot eind en schrijf per stap op hoe lang ze wachtten en hoe lang eraan gewerkt werd. Vaak lopen stappen na elkaar die parallel kunnen.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'ready',
+          title: 'De gereedheidscheck',
+          teach: [
+            'Geef een klus pas vrij voor uitvoering als alles klaar is: ontwerp, vergunning, materiaal, schakelplan en ploeg. Een eenvoudige gereedheidscheck voorkomt dat ploegen bij klussen aankomen die niet kunnen.\n\nDat voelt eerst trager; het maakt de weekplanning betrouwbaar. Experts discussiëren hoe streng je moet zijn: een klus die voor 90% klaar is, is verleidelijk. Vraag: “Welk deel van de klussen komt in één keer door de check?”',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'commission',
+          title: 'Inbedrijfname en revisie',
+          teach: [
+            'Inbedrijfname sluit de lus: testen zoals een isolatietest en een fasecontrole (staan de drie fasen in de goede volgorde?), beveiligingsinstellingen, terugschakelen volgens het plan, en de revisietekeningen in het GIS (de kaartregistratie van het net).\n\nSla die laatste stap over en de volgende klus begint op verkeerde data. Een klassieke fout: de klus is “klaar” voor de ploeg, maar staat maanden open in de administratie.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je volgde tien verzwaringsorders. Gemiddelde doorlooptijd: 34 weken. Daarvan 8 weken wachten op werkvoorbereiding, 3 weken voorbereiding, 9 weken vergunning (aangevraagd nadat het ontwerp af is), 13 weken materiaal (besteld nadat de vergunning er is) en 1 week uitvoering.\n\nVergunning en materiaal lopen na elkaar en kosten samen 22 weken. Vraag de vergunning aan en bestel materiaal met lange levertijden zodra het ontwerp vastligt, dan lopen ze parallel. De doorlooptijd wordt 25 weken, zonder dat iemand harder werkt.\n\nHet risico: materiaal besteld voor klussen die afvallen; standaardmateriaal beperkt dat, omdat het naar een andere klus kan. Daarna de 8 weken wachtrij vóór de voorbereiding: worden er te veel klussen tegelijk gestart?',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je volgde tien verzwaringsorders. Gemiddelde doorlooptijd: 34 weken. Daarvan 8 weken wachten op werkvoorbereiding, 3 weken voorbereiding, 9 weken vergunning (aangevraagd nadat het ontwerp af is), 13 weken materiaal (besteld nadat de vergunning er is) en 1 week uitvoering.\n\nVergunning en materiaal lopen na elkaar: 9 + 13 = 22 weken. Vraag de vergunning aan en bestel materiaal met lange levertijden zodra het ontwerp vastligt, dan lopen ze parallel. De doorlooptijd wordt 8 + 3 + 13 + 1 = 25 weken, zonder dat iemand harder werkt.\n\nHet risico: materiaal besteld voor klussen die afvallen; standaardmateriaal beperkt dat, omdat het naar een andere klus kan. Daarna de 8 weken wachtrij vóór de voorbereiding: worden er te veel klussen tegelijk gestart?',
-      },
       said: 'Wat engineers zeggen: “Het ontwerp ligt er sinds maart. We wachten op de gemeente, en daarna heeft de trafo 30 weken levertijd.”',
       recall: [
         {
-          q: 'Stappen: voorbereiding 4 weken, dan vergunning 10 weken en materiaal 12 weken, dan uitvoering 2 weken. Als vergunning en materiaal parallel lopen, wat is dan de doorlooptijd in weken?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'Bij parallelle stappen telt alleen de langste mee; tel die op bij de stappen ervoor en erna.',
-          why: '4 + max(10, 12) + 2 = 18 weken, in plaats van 4 + 10 + 12 + 2 = 28 na elkaar.',
+          q: 'De vergunning duurt 6 weken en het materiaal 14 weken. Beide kunnen starten zodra het ontwerp vastligt. Hoe lang duurt dat stuk van de keten dan?',
+          options: ['Zo’n 6 weken, de snelste stap bepaalt het tempo', 'Zo’n 14 weken, de langste stap bepaalt het tempo', 'Zo’n 20 weken, de tijden tellen op', 'Zo’n 10 weken, het gemiddelde van de twee'],
+          answer: 'Zo’n 14 weken, de langste stap bepaalt het tempo',
+          why: 'Stappen die naast elkaar lopen kosten alleen de tijd van de langste. Pas als ze na elkaar komen, tellen ze op.',
         },
         {
           q: 'Wat voorkomt een gereedheidscheck vóór de uitvoering?',
@@ -123,6 +212,27 @@ export default {
           options: ['Kosten en afwijking van de begroting van de stap', 'Wie de stap deed en wanneer die klaar was', 'Einddatum en of de stap op tijd klaar was', 'Wachttijd en werktijd van de order'],
           answer: 'Wachttijd en werktijd van de order',
           why: 'Doorlooptijd is vooral wachten; dat zie je alleen als je het per stap meet.',
+        },
+        {
+          q: 'Zet de grote stappen van de keten op volgorde, van offerte tot afsluiting.',
+          kind: 'order',
+          items: [
+            'Offerte en contract',
+            'Werkvoorbereiding: ontwerp, schouw en schakelplan',
+            'Vergunningen en materiaal',
+            'Uitvoering door de ploeg',
+            'Inbedrijfname en revisie',
+          ],
+          why: 'De keten loopt van offerte en contract via werkvoorbereiding, vergunning en materiaal naar de uitvoering, en sluit met inbedrijfname en revisie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke dingen moeten klaar zijn voordat een klus wordt vrijgegeven voor uitvoering? Kies alles wat past.',
+          kind: 'all',
+          options: ['Het ontwerp', 'Het materiaal', 'Het goedgekeurde schakelplan', 'De revisietekening van deze klus', 'De inbedrijfname van de aansluiting'],
+          answers: ['Het ontwerp', 'Het materiaal', 'Het goedgekeurde schakelplan'],
+          why: 'Ontwerp, vergunning, materiaal, schakelplan en ploeg moeten klaar zijn. De revisietekening en de inbedrijfname komen pas na de uitvoering.',
         },
       ],
       situation: {
@@ -156,19 +266,54 @@ export default {
           why: 'Onderstations worden gemeten; de meeste laagspanningskabels (LS) en netstations hadden lang geen meting.',
         },
       ],
-      teach: [
-        'Drie soorten data. Registratie: wat ligt waar, vastgelegd in het GIS, de registratie van het net op kaart: kabeltracés, kabeltypen, moffen (joints, de verbindingen tussen kabelstukken), stations en aansluitingen. Conditiedata: inspecties, metingen van partiële ontladingen (piepkleine vonkjes in verouderende isolatie), olieanalyse van transformatoren, storingshistorie. Belasting: metingen in onderstations, steeds vaker in MS- en LS-stations, en slimmemeterdata.\n\nRegistratie voedt ontwerp, conditie voedt vervanging, belasting voedt capaciteitsbesluiten.',
-        'De registratie is in decennia opgebouwd, deels uit papieren tekeningen. Typische fouten: kabeltype onbekend, een mof die niet geregistreerd is, een verkeerd tracé, een huis aan de verkeerde LS-kabel.\n\nDan moet de ontwerper ter plaatse kijken, vindt de graafploeg verrassingen en wordt het schakelplan herschreven. Elke verrassing kost dagen, en planners leren op elke klus speling te zetten. Je hoort het zo: “GIS zegt GPLK, de ploeg vond XLPE”: het register toont de oude kabel met papier en olie, in de grond ligt het nieuwere kunststof type.',
-        'De lus die het erger maakt: na elke klus levert de ploeg revisietekeningen in, die laten zien wat er echt is gelegd. Komen die laat of onvolledig binnen, dan wordt het GIS met elke klus slechter, en de revisieachterstand wordt een verborgen wachtrij.\n\nLos het op bij de bron: maak revisie eenvoudig, met foto’s en een app, en sluit een klus pas als de tekeningen verwerkt zijn. Vraag: “Hoeveel weken revisiewerk ligt er te wachten?”',
-        'Een digital twin is een verbonden rekenmodel van het net, topologie plus assetdata plus gemeten belasting, waarmee je belastingen berekent en schakelacties of nieuwe aansluitingen simuleert. Topologie is wat met wat verbonden is: welk huis aan welke kabel, welke kabel aan welk station.\n\nEen twin is zo goed als zijn topologie. Eén die rust op LS-aansluitingen die voor 85% kloppen, geeft voor hele straten verkeerde antwoorden over congestie.',
-        'Experts discussiëren of je data in één groot project opschoont of repareert waar het pijn doet. Grote opschoonacties vervallen weer als de instroom niet klopt.\n\nSlimme meters kunnen laten zien welk huis aan welke kabel hangt, maar privacyregels beperken hoe netbeheerders die data mogen gebruiken, dus vaak per straat of station. Vraag: “Hoe compleet is de topologie, en hoe weten jullie dat?”',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Drie soorten data',
+          teach: [
+            'Drie soorten data. Registratie: wat ligt waar, vastgelegd in het GIS, de registratie van het net op kaart: kabeltracés, kabeltypen, moffen (joints, de verbindingen tussen kabelstukken), stations en aansluitingen. Conditiedata: inspecties, metingen van partiële ontladingen (piepkleine vonkjes in verouderende isolatie), olieanalyse van transformatoren, storingshistorie. Belasting: metingen in onderstations, steeds vaker in MS- en LS-stations, en slimmemeterdata.\n\nRegistratie voedt ontwerp, conditie voedt vervanging, belasting voedt capaciteitsbesluiten.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'errors',
+          title: 'Wat een GIS-fout kost',
+          teach: [
+            'De registratie is in decennia opgebouwd, deels uit papieren tekeningen. Typische fouten: kabeltype onbekend, een mof die niet geregistreerd is, een verkeerd tracé, een huis aan de verkeerde LS-kabel.\n\nDan moet de ontwerper ter plaatse kijken, vindt de graafploeg verrassingen en wordt het schakelplan herschreven. Elke verrassing kost dagen, en planners leren op elke klus speling te zetten. Je hoort het zo: “GIS zegt GPLK, de ploeg vond XLPE”: het register toont de oude kabel met papier en olie, in de grond ligt het nieuwere kunststof type.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'asbuilt',
+          title: 'De revisielus',
+          teach: [
+            'De lus die het erger maakt: na elke klus levert de ploeg revisietekeningen in, die laten zien wat er echt is gelegd. Komen die laat of onvolledig binnen, dan wordt het GIS met elke klus slechter, en de revisieachterstand wordt een verborgen wachtrij.\n\nLos het op bij de bron: maak revisie eenvoudig, met foto’s en een app, en sluit een klus pas als de tekeningen verwerkt zijn. Vraag: “Hoeveel weken revisiewerk ligt er te wachten?”',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'twin',
+          title: 'Digital twin en topologie',
+          teach: [
+            'Een digital twin is een verbonden rekenmodel van het net, topologie plus assetdata plus gemeten belasting, waarmee je belastingen berekent en schakelacties of nieuwe aansluitingen simuleert. Topologie is wat met wat verbonden is: welk huis aan welke kabel, welke kabel aan welk station.\n\nEen twin is zo goed als zijn topologie. Eén die rust op LS-aansluitingen die voor 85% kloppen, geeft voor hele straten verkeerde antwoorden over congestie.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'clean',
+          title: 'Opschonen of repareren',
+          teach: [
+            'Experts discussiëren of je data in één groot project opschoont of repareert waar het pijn doet. Grote opschoonacties vervallen weer als de instroom niet klopt.\n\nSlimme meters kunnen laten zien welk huis aan welke kabel hangt, maar privacyregels beperken hoe netbeheerders die data mogen gebruiken, dus vaak per straat of station. Vraag: “Hoe compleet is de topologie, en hoe weten jullie dat?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een regio bereidt 1.000 klussen per jaar voor. Bij 25% loopt de werkvoorbereider tegen een datafout aan die een extra bezoek ter plaatse vraagt: een halve dag tijd van de werkvoorbereider en zo’n week vertraging.\n\nHet management stelt een project van twee jaar voor om alle GIS-data op te schonen.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Dat zijn 250 klussen per jaar: samen zo’n 125 dagen werkvoorbereiding, meer dan een halve voltijder, plus 250 klusweken vertraging. Het oplossen waard, maar niet blind.\n\nNeem de laatste 50 klussen met een datafout en sorteer de fouten per type: is het vooral LS-topologie, kabeltypen, of ontbrekende moffen? Los eerst de grootste één of twee op, daar waar ze gebruikt worden. Kijk ook naar de revisieachterstand: als tekeningen maanden liggen, is elke opschoning binnen een jaar weer weg.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een regio bereidt 1.000 klussen per jaar voor. Bij 25% loopt de werkvoorbereider tegen een datafout aan die een extra bezoek ter plaatse vraagt: een halve dag tijd van de werkvoorbereider en zo’n week vertraging.\n\nHet management stelt een project van twee jaar voor om alle GIS-data op te schonen.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: '250 klussen × 0,5 dag = 125 dagen werkvoorbereiding per jaar, meer dan een halve voltijder (zo’n 200 werkdagen), plus 250 klusweken vertraging. Het oplossen waard, maar niet blind.\n\nNeem de laatste 50 klussen met een datafout en sorteer de fouten per type: is het vooral LS-topologie, kabeltypen, of ontbrekende moffen? Los eerst de grootste één of twee op, daar waar ze gebruikt worden. Kijk ook naar de revisieachterstand: als tekeningen maanden liggen, is elke opschoning binnen een jaar weer weg.',
-      },
       said: 'Wat engineers zeggen: “GIS zegt GPLK, de ploeg vond XLPE en een mof die niemand had geregistreerd. Schakelplan kan opnieuw.”',
       recall: [
         {
@@ -178,12 +323,10 @@ export default {
           why: 'Zonder revisie maakt elke klus het GIS een beetje meer fout.',
         },
         {
-          q: 'Een regio bereidt 800 klussen per jaar voor; 30% loopt tegen een datafout aan die per klus 4 extra uur werkvoorbereiding kost. Hoeveel uur werkvoorbereiding per jaar is dat?',
-          number: 960,
-          tolerance: 10,
-          unit: 'uur',
-          hint: 'Reken eerst uit hoeveel klussen een datafout hebben, en vermenigvuldig dan met de extra uren per klus.',
-          why: '800 × 0,3 = 240 klussen; 240 × 4 = 960 uur.',
+          q: 'Een werkvoorbereider ziet vlak voor de uitvoering dat het GIS een ander kabeltype toont dan er in de grond ligt. Wat is daarvan meestal het gevolg voor de klus?',
+          options: ['De klus wordt geannuleerd en de werkvoorbereiding begint opnieuw', 'Het ontwerp en het schakelplan moeten opnieuw, en de klus schuift dagen op', 'De netbeheerder moet de vergunning opnieuw aanvragen', 'De kabel wordt uit voorzorg vervangen'],
+          answer: 'Het ontwerp en het schakelplan moeten opnieuw, en de klus schuift dagen op',
+          why: 'Een ander kabeltype of tracé betekent opnieuw kijken ter plaatse, het ontwerp en het schakelplan aanpassen en de ploeg opnieuw plannen: dat kost dagen.',
         },
         {
           q: 'Een digital twin geeft voor een hele straat een congestieantwoord dat de ploeg in het veld niet herkent. Wat is de meest waarschijnlijke oorzaak?',
@@ -196,6 +339,25 @@ export default {
           options: ['De GIS-data in twee jaar tijd regio voor regio opschonen', 'Een nieuw GIS-systeem kopen en de data overzetten', 'De fouten met het meeste herstelwerk bij de bron oplossen', 'Ploegen de data ter plaatse laten nalopen voordat ze gaan graven'],
           answer: 'De fouten met het meeste herstelwerk bij de bron oplossen',
           why: 'Gerichte reparaties plus een goede instroom winnen het van een grote opschoning die weer vervalt.',
+        },
+        {
+          q: 'Koppel elk soort data aan waar het voor dient.',
+          kind: 'match',
+          pairs: [
+            ['Registratie in het GIS', 'Voedt het ontwerp van een klus'],
+            ['Conditiedata', 'Voedt de keuze wat vervangen wordt'],
+            ['Belasting', 'Voedt besluiten over capaciteit'],
+          ],
+          why: 'Registratie voedt het ontwerp, conditiedata voedt vervanging en belasting voedt besluiten over capaciteit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Wat helpt om het GIS na een klus op orde te houden? Kies alles wat past.',
+          kind: 'all',
+          options: ['Revisie eenvoudig maken, met foto’s en een app', 'Een klus pas sluiten als de tekeningen verwerkt zijn', 'De tekeningen een kwartaal laten liggen en dan in één keer verwerken', 'Ploegen hun eigen tekeningen laten bijhouden buiten het GIS'],
+          answers: ['Revisie eenvoudig maken, met foto’s en een app', 'Een klus pas sluiten als de tekeningen verwerkt zijn'],
+          why: 'Maak revisie makkelijk en sluit een klus pas als de tekeningen verwerkt zijn. Tekeningen laten liggen of buiten het GIS bijhouden maakt de registratie met elke klus slechter.',
         },
       ],
       situation: {
@@ -230,28 +392,61 @@ export default {
           why: '1.200 / 60 = 20 weken: de werkvoorraad gedeeld door wat er per week afkomt.',
         },
       ],
-      teach: [
-        'Bij een netbeheerder wachten klanten in twee verschillende rijen. De wachtrij voor transportcapaciteit: wie wacht tot het net ruimte heeft. En de werkvoorraad (work stock): klussen die wel mogen, maar wachten op voorbereiding, ploegen of materiaal.\n\nDe eerste los je op met verzwaren en congestiemanagement, de tweede met flow. Wie ze op één hoop gooit, belooft datums die nergens op slaan.',
-        'Voor de werkvoorraad geldt de wet van Little: gemiddelde doorlooptijd = werkvoorraad / doorstroom (throughput), het aantal orders dat per week afkomt. De module Capaciteit en flow werkt die uit.\n\nDe les voor de planning: zolang de instroom (inflow), het aantal nieuwe orders per week, groter is dan de doorstroom, groeit de voorraad en daarmee de doorlooptijd. Harder werken helpt even; de verhouding tussen instroom en doorstroom beslist.',
-        'Een datum belooft je op gemeten doorstroom, niet op hoop. Kijk hoe lang vergelijkbare orders de afgelopen kwartalen echt duurden en noem een datum die je in zo’n acht op de tien gevallen haalt. Leverbetrouwbaarheid, het deel van de toegezegde datums dat gehaald wordt, zegt klanten meer dan een snelle belofte.\n\nDe regionale wachttijd in de Systeemcode werkt hetzelfde: per kwartaal bepaald uit de voorraad werk in die regio.',
-        'Faalvraag (failure demand) is vraag die ontstaat doordat iets eerder misging: “Waar blijft mijn aansluiting?”, een onvolledige aanvraag die terugkomt, een datum die opnieuw moet. Bij veel aansluitafdelingen is dat een groot deel van de telefoontjes en mails.\n\nElke faalvraag kost tijd die niet naar echte orders gaat. Een eerlijke datum en een status die de klant zelf kan zien, halen veel van die vraag weg.',
-        'Waar experts over discussiëren: welke volgorde in de werkvoorraad? De wachtrij voor capaciteit volgt de ACM-regels voor maatschappelijk prioriteren; binnen de werkvoorraad heeft de netbeheerder meer ruimte, maar moet hij klanten gelijk behandelen.\n\nEen typische fout: te veel orders tegelijk starten om iedereen het gevoel te geven dat er iets gebeurt. Vraag: “Hoeveel orders starten we per week, en hoeveel maken we er af?”',
+      parts: [
+        {
+          id: 'queues',
+          title: 'Twee wachtrijen',
+          teach: [
+            'Bij een netbeheerder wachten klanten in twee verschillende rijen. De wachtrij voor transportcapaciteit: wie wacht tot het net ruimte heeft. En de werkvoorraad (work stock): klussen die wel mogen, maar wachten op voorbereiding, ploegen of materiaal.\n\nDe eerste los je op met verzwaren en congestiemanagement, de tweede met flow. Wie ze op één hoop gooit, belooft datums die nergens op slaan.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'little',
+          title: 'Instroom, doorstroom en doorlooptijd',
+          teach: [
+            'Voor de werkvoorraad geldt de wet van Little: gemiddelde doorlooptijd = werkvoorraad / doorstroom (throughput), het aantal orders dat per week afkomt. De module Capaciteit en flow werkt die uit.\n\nDe les voor de planning: zolang de instroom (inflow), het aantal nieuwe orders per week, groter is dan de doorstroom, groeit de voorraad en daarmee de doorlooptijd. Harder werken helpt even; de verhouding tussen instroom en doorstroom beslist.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'date',
+          title: 'Een eerlijke datum',
+          teach: [
+            'Een datum belooft je op gemeten doorstroom, niet op hoop. Kijk hoe lang vergelijkbare orders de afgelopen kwartalen echt duurden en noem een datum die je in zo’n acht op de tien gevallen haalt. Leverbetrouwbaarheid, het deel van de toegezegde datums dat gehaald wordt, zegt klanten meer dan een snelle belofte.\n\nDe regionale wachttijd in de Systeemcode werkt hetzelfde: per kwartaal bepaald uit de voorraad werk in die regio.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'failure',
+          title: 'Faalvraag',
+          teach: [
+            'Faalvraag (failure demand) is vraag die ontstaat doordat iets eerder misging: “Waar blijft mijn aansluiting?”, een onvolledige aanvraag die terugkomt, een datum die opnieuw moet. Bij veel aansluitafdelingen is dat een groot deel van de telefoontjes en mails.\n\nElke faalvraag kost tijd die niet naar echte orders gaat. Een eerlijke datum en een status die de klant zelf kan zien, halen veel van die vraag weg.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sequence',
+          title: 'Volgorde en te veel starten',
+          teach: [
+            'Waar experts over discussiëren: welke volgorde in de werkvoorraad? De wachtrij voor capaciteit volgt de ACM-regels voor maatschappelijk prioriteren; binnen de werkvoorraad heeft de netbeheerder meer ruimte, maar moet hij klanten gelijk behandelen.\n\nEen typische fout: te veel orders tegelijk starten om iedereen het gevoel te geven dat er iets gebeurt. Vraag: “Hoeveel orders starten we per week, en hoeveel maken we er af?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een regio van Stedin heeft 1.320 aansluitorders in de werkvoorraad en maakt er 60 per week af. Er komen 70 per week binnen. Het verkoopteam belooft nieuwe klanten 18 weken.\n\nDe leverbetrouwbaarheid is gezakt naar 40%, en een kwart van de telefoontjes gaat over “waar blijft mijn aansluiting?”.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'De doorlooptijd is nu 22 weken, dus 18 weken beloven is een belofte die je bijna nooit haalt. En de voorraad groeit met 10 orders per week: over een kwartaal is hij 1.450, en dan is de doorlooptijd zo’n 24 weken.\n\nStap één: beloof op gemeten doorlooptijd, en laat de klant de status zien. Dat haalt faalvraag weg en geeft tijd terug. Stap twee: vergroot de doorstroom waar de bottleneck zit, of het nu werkvoorbereiding of ploegen zijn. Stap drie: start niet meer orders dan je afmaakt.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een regio van Stedin heeft 1.320 aansluitorders in de werkvoorraad en maakt er 60 per week af. Er komen 70 per week binnen. Het verkoopteam belooft nieuwe klanten 18 weken.\n\nDe leverbetrouwbaarheid is gezakt naar 40%, en een kwart van de telefoontjes gaat over “waar blijft mijn aansluiting?”.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Doorlooptijd nu: 1.320 / 60 = 22 weken, dus 18 weken beloven is een belofte die je bijna nooit haalt. En de voorraad groeit met 70 − 60 = 10 orders per week: over een kwartaal van 13 weken is hij 1.450, en dan is de doorlooptijd zo’n 24 weken.\n\nStap één: beloof op gemeten doorlooptijd, en laat de klant de status zien. Dat haalt faalvraag weg en geeft tijd terug. Stap twee: vergroot de doorstroom waar de bottleneck zit, of het nu werkvoorbereiding of ploegen zijn. Stap drie: start niet meer orders dan je afmaakt.',
-      },
       said: 'Wat engineers zeggen: “We beloven 18 weken, maar de voorraad zegt 22. Dan bellen ze ons over vier maanden toch weer.”',
       recall: [
         {
-          q: 'Een aansluitafdeling heeft 900 orders in de werkvoorraad en maakt er gemiddeld 45 per week af. Wat is de gemiddelde doorlooptijd, in weken?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'Deel de werkvoorraad door het aantal orders dat per week afkomt.',
-          why: 'Wet van Little: 900 / 45 = 20 weken.',
+          q: 'Een afdeling houdt zijn werkvoorraad gelijk, maar de doorstroom verdubbelt na een betere werkvoorbereiding. Wat gebeurt er volgens de wet van Little met de gemiddelde doorlooptijd?',
+          options: ['Die verdubbelt, want meer werk afmaken kost meer tijd', 'Die blijft gelijk, want de voorraad is niet veranderd', 'Die halveert, want dezelfde voorraad is twee keer zo snel weg', 'Die daalt met een kwart, doordat ploegen bijleren'],
+          answer: 'Die halveert, want dezelfde voorraad is twee keer zo snel weg',
+          why: 'Doorlooptijd is voorraad gedeeld door doorstroom. Bij gelijke voorraad en dubbele doorstroom halveert de doorlooptijd.',
         },
         {
           q: 'Een klant heeft een getekende offerte en zijn aansluiting is als eenvoudig beoordeeld, maar er is geen transportcapaciteit in het gebied. In welke rij staat hij?',
@@ -270,6 +465,32 @@ export default {
           options: ['De gemeten doorlooptijd van vergelijkbare orders', 'De oude wettelijke termijn van 18 weken', 'De datum die de klant zegt nodig te hebben', 'De snelste order van vorig jaar'],
           answer: 'De gemeten doorlooptijd van vergelijkbare orders',
           why: 'Gemeten doorstroom zegt wat je echt haalt; een datum die je zelden haalt, levert alleen faalvraag op.',
+        },
+        {
+          q: 'Welke van deze telefoontjes en mails komen voort uit iets dat eerder misging? Kies alles wat past.',
+          kind: 'all',
+          options: ['“Waar blijft mijn aansluiting?”', 'Een onvolledige aanvraag die terugkomt', 'Een klant die een zwaardere aansluiting aanvraagt', 'Een datum die opnieuw moet worden gegeven', 'Een klant die zijn aansluiting naar een nieuw adres wil verplaatsen'],
+          answers: ['“Waar blijft mijn aansluiting?”', 'Een onvolledige aanvraag die terugkomt', 'Een datum die opnieuw moet worden gegeven'],
+          why: 'Faalvraag ontstaat doordat iets eerder misging: een gemiste datum, een onvolledige aanvraag, een klant die moet navragen. Een nieuwe aanvraag of een verhuisverzoek is gewone vraag.',
+        },
+        {
+          q: 'Binnen de werkvoorraad kiest de netbeheerder zelf de volgorde van klussen. Wat beperkt die keuze?',
+          options: ['Hij moet de ACM-regels voor maatschappelijk prioriteren volgen, net als bij de wachtrij', 'Hij moet klanten gelijk behandelen, maar heeft meer ruimte dan bij de wachtrij', 'Hij moet de klussen strikt op volgorde van binnenkomst doen', 'Hij mag vrij kiezen, ook voor de klant die het hardst belt'],
+          answer: 'Hij moet klanten gelijk behandelen, maar heeft meer ruimte dan bij de wachtrij',
+          why: 'De wachtrij voor capaciteit volgt de ACM-regels voor maatschappelijk prioriteren. In de werkvoorraad heeft de netbeheerder meer ruimte, maar hij moet klanten gelijk behandelen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen voor een eerlijke datum op volgorde.',
+          kind: 'order',
+          items: [
+            'Kijk hoe lang vergelijkbare orders de afgelopen kwartalen echt duurden',
+            'Noem een datum die je in zo’n acht op de tien gevallen haalt',
+            'Laat de klant de status van zijn order zelf zien',
+            'Meet achteraf hoeveel van de toegezegde datums gehaald zijn',
+          ],
+          why: 'Een datum baseer je op gemeten doorlooptijd, liefst met een status die de klant zelf ziet. Achteraf meet je de leverbetrouwbaarheid, zodat je ervan leert.',
         },
       ],
       situation: {

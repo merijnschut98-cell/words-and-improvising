@@ -14,26 +14,59 @@ export default {
           why: 'Up to and including 3 × 80 A is small consumption, with its own terms; above that the customer is a large consumer, with other terms and often a capacity question first.',
         },
       ],
-      teach: [
-        'A connection starts with a request to the regional grid operator, such as Liander, Stedin or Enexis. The first split is size. Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street (low voltage, 400/230 V).\n\nAnyone asking for more is a large consumer: an own cable from the secondary substation or an MV connection (medium voltage, 10 or 20 kV). How it is built is covered in Transformers and cables; here it is about the process and the rules.',
-        'After a complete request the operator sends an offer: what is built, what it costs and when. For small consumption the ACM’s code says it must arrive within 10 working days; in 2025 the ACM still rapped Enexis for an offer that took four months.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
-        'The connection term is the time the operator has to deliver. Until 21 February 2025 the Electricity Act set a fixed term of 18 weeks; it was dropped because, according to the European Court, the regulator must set such terms, not the legislator. The Energy Act, in force since 1 January 2026, also asks only for a reasonable term.\n\nFor small consumption the ACM is working on concrete terms; in disputes it took 18 to 22 weeks as a starting point.',
-        'For large connections the ACM decided terms in March 2024; they apply since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code). After a complexity analysis: 26 weeks for simple jobs, 52 for medium ones; complex ones get a custom term the operator must justify.\n\nA regional waiting time may come on top, set per quarter and region from the stock of work: at most 40 weeks in 2025, falling two weeks a year to 20 at the end of 2034.',
-        'Keep two things apart: the connection, the physical piece of cable and meter, and transport capacity, the right to take or feed in power. If there is no transport capacity, the customer goes on the queue and the term moves until there is room.\n\nAsk in every conversation: “Is this customer waiting for work, or for capacity?” The answer decides who can solve it.',
+      parts: [
+        {
+          id: 'size',
+          title: 'Small and large consumers',
+          teach: [
+            'A connection starts with a request to the regional grid operator, such as Liander, Stedin or Enexis. The first split is size. Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street (low voltage, 400/230 V).\n\nAnyone asking for more is a large consumer: an own cable from the secondary substation or an MV connection (medium voltage, 10 or 20 kV). How it is built is covered in Transformers and cables; here it is about the process and the rules.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'offer',
+          title: 'Quote and realisation',
+          teach: [
+            'After a complete request the operator sends an offer: what is built, what it costs and when. For small consumption the ACM’s code says it must arrive within 10 working days; in 2025 the ACM still rapped Enexis for an offer that took four months.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'term',
+          title: 'The connection period',
+          teach: [
+            'The connection term is the time the operator has to deliver. Until 21 February 2025 the Electricity Act set a fixed term of 18 weeks; it was dropped because, according to the European Court, the regulator must set such terms, not the legislator. The Energy Act, in force since 1 January 2026, also asks only for a reasonable term.\n\nFor small consumption the ACM is working on concrete terms; in disputes it took 18 to 22 weeks as a starting point.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'large',
+          title: 'Periods for large connections',
+          teach: [
+            'For large connections the ACM decided terms in March 2024; they apply since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code). After a complexity analysis: 26 weeks for simple jobs, 52 for medium ones; complex ones get a custom term the operator must justify.\n\nA regional waiting time may come on top, set per quarter and region from the stock of work: at most 40 weeks in 2025, falling two weeks a year to 20 at the end of 2034.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'capacity',
+          title: 'Waiting for work or capacity',
+          teach: [
+            'Keep two things apart: the connection, the physical piece of cable and meter, and transport capacity, the right to take or feed in power. If there is no transport capacity, the customer goes on the queue and the term moves until there is room.\n\nAsk in every conversation: “Is this customer waiting for work, or for capacity?” The answer decides who can solve it.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A dairy plant near Tilburg requests a 2 MVA MV connection. There is transport capacity at the substation. Enexis rates the job as medium: a new 1.5 km MV cable with a permit under a provincial road. That gives 52 weeks.\n\nThe regional waiting time this quarter is 16 weeks, because the crews in that region are fully booked. Together that is a latest term of 68 weeks, well over a year and a quarter.\n\nThe bakery round the corner, at 3 × 63 A, falls under small consumption: an offer within 10 working days, and a reasonable term for which the ACM took 18 to 22 weeks as a starting point.',
+          },
+          ask: ['r3', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A dairy plant near Tilburg requests a 2 MVA MV connection. There is transport capacity at the substation. Enexis rates the job as medium: a new 1.5 km MV cable with a permit under a provincial road. That gives 52 weeks.\n\nThe regional waiting time this quarter is 16 weeks, because the crews in that region are fully booked. Latest term: 52 + 16 = 68 weeks, well over a year and a quarter.\n\nThe bakery round the corner, at 3 × 63 A, falls under small consumption: an offer within 10 working days, and a reasonable term for which the ACM took 18 to 22 weeks as a starting point.',
-      },
       said: 'What engineers say: “The offer’s out, but that customer isn’t waiting for our work. He’s waiting for transport capacity, and that only comes after the reinforcement.”',
       recall: [
         {
-          q: 'The operator rates a large connection as simple: 26 weeks. The regional waiting time this quarter is 14 weeks, and there is transport capacity. What is the latest term, in weeks?',
-          number: 40,
-          tolerance: 0.5,
-          unit: 'weeks',
-          hint: 'Add the term for the complexity and the region’s waiting time.',
-          why: '26 + 14 = 40 weeks: the term for a simple job plus the regional waiting time.',
+          q: 'A large connection is rated as simple and there is transport capacity. What is the latest period for the customer?',
+          options: ['52 weeks, plus the regional waiting time of that quarter', '26 weeks, with the regional waiting time already included', 'A reasonable period, without a set number of weeks', '26 weeks, plus the regional waiting time of that quarter'],
+          answer: '26 weeks, plus the regional waiting time of that quarter',
+          why: 'Simple jobs get 26 weeks; the regional waiting time of that quarter comes on top. Medium jobs get 52 weeks, complex ones a tailored period.',
         },
         {
           q: 'Within what time must an operator send an offer for a small-consumption connection, after a complete request?',
@@ -52,6 +85,36 @@ export default {
           options: ['It moves until transport capacity is available', 'The operator is fined once the connection term of 52 weeks has passed', 'The connection term lapses and the customer has to apply again', 'It stays 26 weeks, as the code sets for simple jobs'],
           answer: 'It moves until transport capacity is available',
           why: 'Without transport the connection need not be ready earlier than the transport; the customer is on the queue.',
+        },
+        {
+          q: 'Which of these customers falls under small consumption, with the periods that go with it?',
+          options: ['A factory with its own cable from the substation', 'A shop with a 3 × 80 A connection on the LV cable in the street', 'A data centre with a 10 kV MV connection', 'An industrial estate with its own substation'],
+          answer: 'A shop with a 3 × 80 A connection on the LV cable in the street',
+          why: 'Small consumption goes up to and including 3 × 80 A and hangs on the LV cable in the street. A cable of its own from the substation or an MV connection is large consumption.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Small consumption', 'Connection up to and including 3 × 80 A, on the LV cable in the street'],
+            ['Large consumer', 'Connection above 3 × 80 A, with its own cable or on MV'],
+            ['Quote', 'Offer saying what is coming, what it costs and when'],
+            ['Regional waiting time', 'Extra time on top of the period for large connections, set per quarter and region'],
+          ],
+          why: 'Size, 3 × 80 A, splits small from large consumption. The quote is the offer, and the regional waiting time comes on top of the period for large connections only.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a request in order, first to last.',
+          kind: 'order',
+          items: [
+            'The customer submits a complete request',
+            'The grid operator sends a quote',
+            'The customer accepts and pays',
+            'Realisation starts: design, work preparation and execution',
+          ],
+          why: 'The quote only follows a complete request, and realisation only starts after acceptance and payment. An incomplete request goes back and the clock starts again.',
         },
       ],
       situation: {
@@ -85,26 +148,52 @@ export default {
           why: 'Most of the lead time is waiting: for preparation, permits, materials and switching.',
         },
       ],
-      teach: [
-        'The chain: request, offer and contract, work preparation (design, site survey, switching plan), permits (consent from the municipality, and a KLIC notification before any digging, which tells you where other cables and pipes lie), materials, crew planning (own staff or contractor), execution, commissioning, and finally as-built and administrative close.\n\nEach step is often another team and another system, and every handover loses information.',
-        'Lead time is the calendar time from request to working connection. For a reinforcement it is often months to years, while the field work takes days.\n\nWhich term the operator has, you saw in the previous lesson: a reasonable term for small consumption, 26 or 52 weeks plus regional waiting time for large consumption. That term is a ceiling; the question here is why the chain runs so close to it.',
-        'Where flow breaks: queues before work preparation, permits that take weeks to months, long delivery times for transformers and MV switchgear, waiting for a switching slot, rework when data or designs change.\n\nLook at waiting, not just working. Follow ten orders end to end and write down for each step how long it waited and how long it was worked on. Steps often run one after another that could run in parallel.',
-        'Release a job to execution only when everything is ready: design, permit, material, switching plan and crew. A simple readiness check stops crews arriving at jobs that cannot be done.\n\nIt feels slower at first; it makes the weekly schedule reliable. Experts argue about how strict to be: a job 90% ready tempts everyone. Ask: “What share of jobs passes the check on its first try?”',
-        'Commissioning closes the loop: tests such as an insulation test and a phase check (are the three phases in the right order?), protection settings, switching back in via the plan, and the as-built drawings into the GIS (the map-based register of the grid).\n\nSkip that last step and the next job starts on wrong data. A common failure: the job is “done” for the crew but stays open for months in the administration.',
+      parts: [
+        {
+          id: 'chain',
+          title: 'The chain and the lead time',
+          teach: [
+            'The chain: request, offer and contract, work preparation (design, site survey, switching plan), permits (consent from the municipality, and a KLIC notification before any digging, which tells you where other cables and pipes lie), materials, crew planning (own staff or contractor), execution, commissioning, and finally as-built and administrative close.\n\nEach step is often another team and another system, and every handover loses information.',
+            'Lead time is the calendar time from request to working connection. For a reinforcement it is often months to years, while the field work takes days.\n\nWhich term the operator has, you saw in the previous lesson: a reasonable term for small consumption, 26 or 52 weeks plus regional waiting time for large consumption. That term is a ceiling; the question here is why the chain runs so close to it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'wait',
+          title: 'Where the flow breaks',
+          teach: [
+            'Where flow breaks: queues before work preparation, permits that take weeks to months, long delivery times for transformers and MV switchgear, waiting for a switching slot, rework when data or designs change.\n\nLook at waiting, not just working. Follow ten orders end to end and write down for each step how long it waited and how long it was worked on. Steps often run one after another that could run in parallel.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'ready',
+          title: 'The readiness check',
+          teach: [
+            'Release a job to execution only when everything is ready: design, permit, material, switching plan and crew. A simple readiness check stops crews arriving at jobs that cannot be done.\n\nIt feels slower at first; it makes the weekly schedule reliable. Experts argue about how strict to be: a job 90% ready tempts everyone. Ask: “What share of jobs passes the check on its first try?”',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'commission',
+          title: 'Commissioning and as-built records',
+          teach: [
+            'Commissioning closes the loop: tests such as an insulation test and a phase check (are the three phases in the right order?), protection settings, switching back in via the plan, and the as-built drawings into the GIS (the map-based register of the grid).\n\nSkip that last step and the next job starts on wrong data. A common failure: the job is “done” for the crew but stays open for months in the administration.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You followed ten reinforcement orders. Average lead time: 34 weeks. Of that, 8 weeks waiting for work preparation, 3 weeks of preparation, 9 weeks for the permit (applied for after the design is finished), 13 weeks for materials (ordered after the permit is granted) and 1 week of execution.\n\nPermit and materials run one after the other and together take 22 weeks. Apply for the permit and order long-lead materials as soon as the design is fixed, and they run in parallel. Lead time becomes 25 weeks, without anyone working faster.\n\nThe risk: material ordered for jobs that get cancelled; standard materials limit that, because they can go to another job. Next, the 8-week queue before preparation: are too many jobs started at once?',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You followed ten reinforcement orders. Average lead time: 34 weeks. Of that, 8 weeks waiting for work preparation, 3 weeks of preparation, 9 weeks for the permit (applied for after the design is finished), 13 weeks for materials (ordered after the permit is granted) and 1 week of execution.\n\nPermit and materials run one after the other: 9 + 13 = 22 weeks. Apply for the permit and order long-lead materials as soon as the design is fixed, and they run in parallel. Lead time becomes 8 + 3 + 13 + 1 = 25 weeks, without anyone working faster.\n\nThe risk: material ordered for jobs that get cancelled; standard materials limit that, because they can go to another job. Next, the 8-week queue before preparation: are too many jobs started at once?',
-      },
       said: 'What engineers say: “The design’s been ready since March. We’re waiting on the municipality, and then the transformer has a 30-week delivery time.”',
       recall: [
         {
-          q: 'Steps: preparation 4 weeks, then permit 10 weeks and materials 12 weeks, then execution 2 weeks. If permit and materials run in parallel, what is the lead time in weeks?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'weeks',
-          hint: 'With parallel steps only the longest counts; add it to the steps before and after.',
-          why: '4 + max(10, 12) + 2 = 18 weeks, instead of 4 + 10 + 12 + 2 = 28 in sequence.',
+          q: 'The permit takes 6 weeks and the materials 14 weeks. Both can start as soon as the design is fixed. How long does that stretch of the chain take?',
+          options: ['About 6 weeks, the fastest step sets the pace', 'About 14 weeks, the longest step sets the pace', 'About 20 weeks, the times add up', 'About 10 weeks, the average of the two'],
+          answer: 'About 14 weeks, the longest step sets the pace',
+          why: 'Steps that run side by side cost only the time of the longest one. Only when they come one after the other do they add up.',
         },
         {
           q: 'What does a readiness check before execution prevent?',
@@ -123,6 +212,27 @@ export default {
           options: ['Cost and deviation from budget of the step', 'Who did the step and when it was finished', 'End date and whether the step finished on time', 'Waiting time and working time of the order'],
           answer: 'Waiting time and working time of the order',
           why: 'Lead time is mostly waiting; you only see that if you measure it per step.',
+        },
+        {
+          q: 'Put the main steps of the chain in order, from quote to close-out.',
+          kind: 'order',
+          items: [
+            'Quote and contract',
+            'Work preparation: design, site visit and switching plan',
+            'Permits and materials',
+            'Execution by the crew',
+            'Commissioning and as-built records',
+          ],
+          why: 'The chain runs from quote and contract through work preparation, permits and materials to execution, and closes with commissioning and as-built records.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which things must be ready before a job is released for execution? Select all that apply.',
+          kind: 'all',
+          options: ['The design', 'The materials', 'The approved switching plan', 'The as-built drawing of this job', 'The commissioning of the connection'],
+          answers: ['The design', 'The materials', 'The approved switching plan'],
+          why: 'Design, permit, materials, switching plan and crew must be ready. The as-built drawing and the commissioning only come after execution.',
         },
       ],
       situation: {
@@ -156,19 +266,54 @@ export default {
           why: 'Substations are measured; most low-voltage (LV) cables and secondary substations long had no measurement at all.',
         },
       ],
-      teach: [
-        'Three kinds of data. Registration: what is where, kept in the GIS, the map-based register of cable routes, cable types, joints (the connections between cable lengths), stations and connections. Condition data: inspections, partial-discharge measurements (tiny sparks inside ageing insulation), oil analysis of transformers, failure history. Load: measurements in substations, more and more in MV and LV stations, and smart-meter data.\n\nRegistration feeds design, condition feeds replacement, load feeds capacity decisions.',
-        'Registration was built over decades, partly from paper drawings. Typical errors: unknown cable type, an unregistered joint, a wrong route, a house on the wrong LV cable.\n\nThen the designer has to check on site, the dig crew finds surprises, and the switching plan gets rewritten. Each surprise costs days, and planners learn to add slack to every job. You hear it as: “GIS says paper-insulated, the crew found XLPE”: the register shows the older oil-and-paper cable, the ground holds the newer plastic-insulated type.',
-        'The loop that makes it worse: after each job, the crew hands in as-built drawings, showing what was really laid. If those come late or incomplete, the GIS gets worse with every job, and the as-built backlog becomes a hidden queue.\n\nFix it at the source: make as-built simple, with photos and an app, and close a job only when its drawings are processed. Ask: “How many weeks of as-built work are waiting?”',
-        'A digital twin is a connected computer model of the grid, topology plus asset data plus measured load, that lets you calculate loads and simulate switching or new connections. Topology means what is connected to what: which house on which cable, which cable to which station.\n\nA twin is only as good as its topology. One built on LV connections that are 85% right gives wrong congestion answers for whole streets.',
-        'Experts argue whether to clean data in one big project or fix it where it hurts. Big cleanups decay again unless the inflow is fixed.\n\nSmart meters could show which house sits on which cable, but privacy rules limit how operators may use their data, so it is often used per street or station. Ask: “How complete is the topology, and how do you know?”',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Three kinds of data',
+          teach: [
+            'Three kinds of data. Registration: what is where, kept in the GIS, the map-based register of cable routes, cable types, joints (the connections between cable lengths), stations and connections. Condition data: inspections, partial-discharge measurements (tiny sparks inside ageing insulation), oil analysis of transformers, failure history. Load: measurements in substations, more and more in MV and LV stations, and smart-meter data.\n\nRegistration feeds design, condition feeds replacement, load feeds capacity decisions.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'errors',
+          title: 'What a GIS error costs',
+          teach: [
+            'Registration was built over decades, partly from paper drawings. Typical errors: unknown cable type, an unregistered joint, a wrong route, a house on the wrong LV cable.\n\nThen the designer has to check on site, the dig crew finds surprises, and the switching plan gets rewritten. Each surprise costs days, and planners learn to add slack to every job. You hear it as: “GIS says paper-insulated, the crew found XLPE”: the register shows the older oil-and-paper cable, the ground holds the newer plastic-insulated type.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'asbuilt',
+          title: 'The as-built loop',
+          teach: [
+            'The loop that makes it worse: after each job, the crew hands in as-built drawings, showing what was really laid. If those come late or incomplete, the GIS gets worse with every job, and the as-built backlog becomes a hidden queue.\n\nFix it at the source: make as-built simple, with photos and an app, and close a job only when its drawings are processed. Ask: “How many weeks of as-built work are waiting?”',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'twin',
+          title: 'Digital twin and topology',
+          teach: [
+            'A digital twin is a connected computer model of the grid, topology plus asset data plus measured load, that lets you calculate loads and simulate switching or new connections. Topology means what is connected to what: which house on which cable, which cable to which station.\n\nA twin is only as good as its topology. One built on LV connections that are 85% right gives wrong congestion answers for whole streets.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'clean',
+          title: 'Clean up or repair',
+          teach: [
+            'Experts argue whether to clean data in one big project or fix it where it hurts. Big cleanups decay again unless the inflow is fixed.\n\nSmart meters could show which house sits on which cable, but privacy rules limit how operators may use their data, so it is often used per street or station. Ask: “How complete is the topology, and how do you know?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A region prepares 1,000 jobs a year. In 25% of them the work preparer hits a data error that needs an extra site visit: half a day of preparer time and about one week of delay.\n\nManagement proposes a two-year project to clean up all GIS data.',
+            ask: 'What would you do next?',
+            reveal: 'That is 250 jobs a year: about 125 preparer days, more than half a full-time person, plus 250 job-weeks of delay. That is worth fixing, but not blindly.\n\nTake the last 50 jobs with a data error and sort the errors by type: is it mostly LV topology, cable types, or missing joints? Fix the top one or two first, where they are used. Check the as-built backlog too: if drawings take months to process, any cleanup is undone within a year.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A region prepares 1,000 jobs a year. In 25% of them the work preparer hits a data error that needs an extra site visit: half a day of preparer time and about one week of delay.\n\nManagement proposes a two-year project to clean up all GIS data.',
-        ask: 'What would you do next?',
-        reveal: '250 jobs × 0.5 day = 125 preparer days a year, more than half a full-time person (about 200 working days), plus 250 job-weeks of delay. That is worth fixing, but not blindly.\n\nTake the last 50 jobs with a data error and sort the errors by type: is it mostly LV topology, cable types, or missing joints? Fix the top one or two first, where they are used. Check the as-built backlog too: if drawings take months to process, any cleanup is undone within a year.',
-      },
       said: 'What engineers say: “GIS says paper-insulated, the crew found XLPE and a joint nobody registered. Switching plan’s back to the drawing board.”',
       recall: [
         {
@@ -178,12 +323,10 @@ export default {
           why: 'Without it, every job makes the GIS a little more wrong.',
         },
         {
-          q: 'A region prepares 800 jobs a year; 30% hit a data error costing 4 extra preparer hours each. How many preparer hours a year is that?',
-          number: 960,
-          tolerance: 10,
-          unit: 'hours',
-          hint: 'First work out how many jobs have a data error, then multiply by the extra hours per job.',
-          why: '800 × 0.3 = 240 jobs; 240 × 4 = 960 hours.',
+          q: 'Just before execution a work preparer sees that the GIS shows a different cable type than the one in the ground. What is usually the consequence for the job?',
+          options: ['The job is cancelled and the work preparation starts over', 'The design and the switching plan have to be redone, and the job slips by days', 'The grid operator has to apply for the permit again', 'The cable is replaced as a precaution'],
+          answer: 'The design and the switching plan have to be redone, and the job slips by days',
+          why: 'A different cable type or route means another look on site, adjusting the design and the switching plan and rescheduling the crew: that costs days.',
         },
         {
           q: 'A digital twin gives a congestion answer for a whole street that the field crew does not recognise. What is the most likely cause?',
@@ -196,6 +339,25 @@ export default {
           options: ['Clean up the GIS data region by region over two years', 'Buy a new GIS system and migrate the data into it', 'Fix the errors that cause most rework, at the source', 'Ask crews to check the data on site before they dig'],
           answer: 'Fix the errors that cause most rework, at the source',
           why: 'Targeted fixes plus fixing the inflow beat a big cleanup that decays again.',
+        },
+        {
+          q: 'Match each kind of data to what it feeds.',
+          kind: 'match',
+          pairs: [
+            ['Registration in the GIS', 'Feeds the design of a job'],
+            ['Condition data', 'Feeds the choice of what to replace'],
+            ['Load', 'Feeds decisions on capacity'],
+          ],
+          why: 'Registration feeds the design, condition data feeds replacement and load feeds decisions on capacity.',
+        },
+      ],
+      practice: [
+        {
+          q: 'What helps to keep the GIS in order after a job? Select all that apply.',
+          kind: 'all',
+          options: ['Making as-built records easy, with photos and an app', 'Closing a job once the drawings are processed', 'Letting the drawings wait a quarter and processing them in one go', 'Crews keeping their own drawings outside the GIS'],
+          answers: ['Making as-built records easy, with photos and an app', 'Closing a job once the drawings are processed'],
+          why: 'Make as-built records easy and close a job once the drawings are processed. Letting drawings wait or keeping them outside the GIS makes the registration worse with every job.',
         },
       ],
       situation: {
@@ -230,28 +392,61 @@ export default {
           why: '1,200 / 60 = 20 weeks: the work stock divided by what is finished per week.',
         },
       ],
-      teach: [
-        'At a grid operator, customers wait in two different lines. The queue for transport capacity: those waiting until the grid has room. And the work stock: jobs that are allowed but wait for preparation, crews or materials.\n\nThe first you solve with reinforcement and congestion management, the second with flow. Lump them together and you promise dates that make no sense.',
-        'For the work stock, Little’s law holds: average lead time = work stock / throughput, the number of orders finished per week. The module Capacity and flow works it out.\n\nThe lesson for planning: as long as the inflow, the number of new orders per week, is larger than the throughput, the stock grows and so does the lead time. Working harder helps for a while; the ratio between inflow and throughput decides.',
-        'You promise a date on measured throughput, not on hope. Look at how long similar orders really took over the last quarters and name a date you meet in about eight cases out of ten. Delivery reliability, the share of promised dates that are met, tells customers more than a quick promise.\n\nThe regional waiting time in the Electricity System Code works the same way: set per quarter from the stock of work in that region.',
-        'Failure demand is demand that arises because something went wrong earlier: “Where is my connection?”, an incomplete request that comes back, a date that has to be reset. In many connection departments it is a large part of the calls and emails.\n\nEvery bit of failure demand takes time that does not go to real orders. An honest date and a status the customer can see themselves remove much of it.',
-        'What experts argue about: which order within the work stock? The queue for capacity follows the ACM rules for social prioritisation; within the work stock the operator has more room, but must treat customers equally.\n\nA typical failure: starting too many orders at once to give everyone the feeling something is happening. Ask: “How many orders do we start per week, and how many do we finish?”',
+      parts: [
+        {
+          id: 'queues',
+          title: 'Two queues',
+          teach: [
+            'At a grid operator, customers wait in two different lines. The queue for transport capacity: those waiting until the grid has room. And the work stock: jobs that are allowed but wait for preparation, crews or materials.\n\nThe first you solve with reinforcement and congestion management, the second with flow. Lump them together and you promise dates that make no sense.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'little',
+          title: 'Inflow, throughput and lead time',
+          teach: [
+            'For the work stock, Little’s law holds: average lead time = work stock / throughput, the number of orders finished per week. The module Capacity and flow works it out.\n\nThe lesson for planning: as long as the inflow, the number of new orders per week, is larger than the throughput, the stock grows and so does the lead time. Working harder helps for a while; the ratio between inflow and throughput decides.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'date',
+          title: 'An honest date',
+          teach: [
+            'You promise a date on measured throughput, not on hope. Look at how long similar orders really took over the last quarters and name a date you meet in about eight cases out of ten. Delivery reliability, the share of promised dates that are met, tells customers more than a quick promise.\n\nThe regional waiting time in the Electricity System Code works the same way: set per quarter from the stock of work in that region.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'failure',
+          title: 'Failure demand',
+          teach: [
+            'Failure demand is demand that arises because something went wrong earlier: “Where is my connection?”, an incomplete request that comes back, a date that has to be reset. In many connection departments it is a large part of the calls and emails.\n\nEvery bit of failure demand takes time that does not go to real orders. An honest date and a status the customer can see themselves remove much of it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sequence',
+          title: 'Order and starting too much',
+          teach: [
+            'What experts argue about: which order within the work stock? The queue for capacity follows the ACM rules for social prioritisation; within the work stock the operator has more room, but must treat customers equally.\n\nA typical failure: starting too many orders at once to give everyone the feeling something is happening. Ask: “How many orders do we start per week, and how many do we finish?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A Stedin region has 1,320 connection orders in its work stock and finishes 60 a week. 70 a week come in. The sales team promises new customers 18 weeks.\n\nDelivery reliability has dropped to 40%, and a quarter of the calls are about “where is my connection?”.',
+            ask: 'What would you do next?',
+            reveal: 'The lead time is now 22 weeks, so promising 18 weeks is a promise you almost never keep. And the stock grows by 10 orders a week: over a quarter it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A Stedin region has 1,320 connection orders in its work stock and finishes 60 a week. 70 a week come in. The sales team promises new customers 18 weeks.\n\nDelivery reliability has dropped to 40%, and a quarter of the calls are about “where is my connection?”.',
-        ask: 'What would you do next?',
-        reveal: 'Lead time now: 1,320 / 60 = 22 weeks, so promising 18 weeks is a promise you almost never keep. And the stock grows by 70 − 60 = 10 orders a week: over a quarter of 13 weeks it reaches 1,450, and then the lead time is about 24 weeks.\n\nStep one: promise on measured lead time, and let the customer see the status. That removes failure demand and gives time back. Step two: raise throughput where the bottleneck is, whether that is work preparation or crews. Step three: do not start more orders than you finish.',
-      },
       said: 'What engineers say: “We promise 18 weeks, but the stock says 22. Then they call us again in four months anyway.”',
       recall: [
         {
-          q: 'A connections department has 900 orders in its work stock and finishes 45 a week on average. What is the average lead time, in weeks?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'weeks',
-          hint: 'Divide the work stock by the number of orders finished per week.',
-          why: 'Little’s law: 900 / 45 = 20 weeks.',
+          q: 'A department keeps its work stock the same, but its throughput doubles after better work preparation. What happens to the average lead time according to Little’s law?',
+          options: ['It doubles, because finishing more work takes more time', 'It stays the same, because the stock has not changed', 'It halves, because the same stock is cleared twice as fast', 'It drops by a quarter, because crews learn as they go'],
+          answer: 'It halves, because the same stock is cleared twice as fast',
+          why: 'Lead time is stock divided by throughput. With the same stock and double the throughput, the lead time halves.',
         },
         {
           q: 'A customer has a signed offer and the connection was assessed as simple, but there is no transport capacity in the area. Which line is it in?',
@@ -270,6 +465,32 @@ export default {
           options: ['The measured lead time of similar orders', 'The old statutory term of 18 weeks', 'The date the customer says it needs', 'Last year’s fastest order'],
           answer: 'The measured lead time of similar orders',
           why: 'Measured throughput says what you really achieve; a date you rarely meet only produces failure demand.',
+        },
+        {
+          q: 'Which of these calls and mails come from something that went wrong earlier? Select all that apply.',
+          kind: 'all',
+          options: ['“Where is my connection?”', 'An incomplete request that comes back', 'A customer applying for a heavier connection', 'A date that has to be given again', 'A customer who wants a connection moved to a new address'],
+          answers: ['“Where is my connection?”', 'An incomplete request that comes back', 'A date that has to be given again'],
+          why: 'Failure demand arises because something went wrong earlier: a missed date, an incomplete request, a customer who has to chase. A new application or a request to move a connection is normal demand.',
+        },
+        {
+          q: 'Inside the work stock the grid operator chooses the order of jobs himself. What limits that choice?',
+          options: ['He has to follow the ACM rules on prioritising by social importance, as in the queue', 'He has to treat customers equally, but has more room than in the queue', 'He has to do the jobs strictly in order of arrival', 'He may choose freely, including the customer who calls the loudest'],
+          answer: 'He has to treat customers equally, but has more room than in the queue',
+          why: 'The queue for capacity follows the ACM rules on prioritising by social importance. In the work stock the operator has more room, but he must treat customers equally.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for an honest date in order.',
+          kind: 'order',
+          items: [
+            'Look at how long comparable orders really took in past quarters',
+            'Give a date you meet in about eight cases out of ten',
+            'Let the customer see the status of his order himself',
+            'Afterwards, measure how many of the promised dates were met',
+          ],
+          why: 'You base a date on measured lead time, preferably with a status the customer can see himself. Afterwards you measure delivery reliability, so you learn from it.',
         },
       ],
       situation: {

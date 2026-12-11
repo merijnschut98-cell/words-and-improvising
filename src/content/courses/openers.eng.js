@@ -1475,8 +1475,8 @@ export default {
       en: 'Advanced is about data on the assets. You decide how to record the as-built data and what errors in the data cost in preparation hours. Afterwards you can explain what the as-built step is and why a digital twin only helps with good data.',
     },
     4: {
-      nl: 'Op Expert weegt een senior de werkvoorraad en eerlijke data. Het gaat om wat een klant wil horen en wat je kunt waarmaken. Straks kun je uit een voorraad en een doorvoer een datum afleiden en die verdedigen.',
-      en: 'At Expert a senior weighs the work stock and honest dates. It is about what a customer wants to hear and what you can deliver. By the end you can derive a date from a stock and a throughput and defend it.',
+      nl: 'Op Expert weegt een senior de werkvoorraad en eerlijke data. Het gaat om wat een klant wil horen en wat je kunt waarmaken. Straks kun je uit de voorraad en de doorstroom een eerlijke datum noemen en die verdedigen.',
+      en: 'At Expert a senior weighs the work stock and honest dates. It is about what a customer wants to hear and what you can deliver. By the end you can name an honest date from the stock and the throughput and defend it.',
     },
   },
   'eng.gridops/field': {
