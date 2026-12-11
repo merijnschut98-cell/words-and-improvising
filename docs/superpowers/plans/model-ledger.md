@@ -430,4 +430,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Lesson question lint: eng.drawings, eng.reliability | sonnet | 36 | 12.4 min | 253k | 189 → 0 findings; ~55 questions; merged after review |
 | 2026-12-11 | Review: lint eng.drawings, eng.reliability | sonnet | 24 | 5 min | 162k | merge after 4 fixes (defensible distractors, nl grammar) |
 | 2026-12-11 | Lesson calc items to reasoning: eng.transformers, eng.spc | sonnet | 31 | 8.7 min | 188k | 13 lessons within the cap; transformers.principle pinned; merged after review |
-| 2026-12-11 | Review: calc rewrite eng.transformers, eng.spc | sonnet | ? | ? | ? | merge after fixes (key positions spread, a number not in the lesson removed, a silly distractor) |
+| 2026-12-11 | Review: calc rewrite eng.transformers, eng.spc | sonnet | 9 | 1.8 min | 118k | merge after fixes (key positions spread, a number not in the lesson removed, a silly distractor) |
+| 2026-12-11 | Lesson question lint: pm.itproject, eng.gridops | sonnet | 41 | 12.2 min | 278k | 237 → 22 findings; 87 questions; review running |
