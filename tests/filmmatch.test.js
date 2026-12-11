@@ -1,14 +1,14 @@
 // UI phase 6 (F7, F13, F11): the film step without a card on phones, the figure's
 // placeholder, the match question layout, the progress tiles 2 by 2, and the two
 // jump controls at 44 px.
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { STRINGS } from '../src/i18n.js';
 import { installFakeDom } from './fixtures/fakedom.js';
 
 installFakeDom();
-const { figureBridge } = await import('../src/ui/figure.js');
+const { figureBridge, figureFrame, FIGURE_SETTLE_MS, FIGURE_GIVE_UP_MS } = await import('../src/ui/figure.js');
 
 const CSS = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const BLOCK = CSS.slice(CSS.indexOf('UI phase 6'));
@@ -60,6 +60,49 @@ test('figureBridge: the first height message from the frame says the figure has 
   assert.equal(frame.style.height, '400px');
 });
 
+// figureFrame with a fake page, fake timers and a window that counts its listeners.
+async function framed() {
+  const added = new Set();
+  window.addEventListener = (n, f) => added.add(f);
+  window.removeEventListener = (n, f) => added.delete(f);
+  document.addEventListener = () => {};
+  document.removeEventListener = () => {};
+  globalThis.fetch = async () => ({ ok: true, text: async () => '<p>fig</p>' });
+  const app = { t: (k) => STRINGS.nl[k], lang: 'nl', state: { settings: { theme: 'light' } } };
+  const host = document.createElement('div');
+  const wrap = figureFrame(app, 'x', 2);
+  host.append(wrap);
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  const frame = wrap.querySelector('iframe');
+  assert.ok(frame, 'the frame is in once the page is there');
+  return { host, wrap, frame, added };
+}
+
+test('figureFrame: a frame that loads late (just before the give-up) still shows, it is not taken out', async (t) => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  t.after(() => mock.timers.reset());
+  const { host, wrap, frame } = await framed();
+  assert.ok(wrap.classList.contains('is-loading'));
+  mock.timers.tick(FIGURE_GIVE_UP_MS - 500);
+  frame.dispatch('load');
+  mock.timers.tick(500);
+  assert.equal(wrap.parentNode, host, 'a loaded frame is not removed while it settles');
+  mock.timers.tick(FIGURE_SETTLE_MS);
+  assert.equal(wrap.classList.contains('is-loading'), false);
+  assert.equal(wrap.querySelector('.figure-loading'), null);
+});
+
+test('figureFrame: a frame that never loads is taken out after the give-up, and its bridge stops listening', async (t) => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  t.after(() => mock.timers.reset());
+  const { host, wrap, added } = await framed();
+  assert.ok(added.size > 0, 'the bridge listens');
+  mock.timers.tick(FIGURE_GIVE_UP_MS);
+  assert.equal(wrap.parentNode, null);
+  assert.equal(host.childNodes.length, 0);
+  assert.equal(added.size, 0, 'no window listeners left behind');
+});
+
 test('F13: match terms and definitions never hyphenate or break inside a word', () => {
   assert.notEqual(val(CSS, '.match-item', 'hyphens'), 'auto');
   assert.equal(val(BLOCK, '.match-item', 'hyphens'), 'none');
@@ -85,7 +128,7 @@ test('F11: the progress tiles go 2 by 2 under 400 px', () => {
 test('the step and part jumps reach 44 px', () => {
   assert.equal(val(CSS, '.step-jump', 'min-height'), '44px');
   assert.equal(val(BLOCK, '.step-done', 'padding-block'), '0', 'the done step has no padding of its own: the button fills it');
-  // the part bar keeps its thin segments: the button grows a hit area, 32 px plus 8 px above and below
+  // the part bar keeps its thin segments: the button grows a hit area, 32 px plus 6 px above and below (44 px)
   assert.equal(val(CSS, '.part-jump', 'min-height'), '32px');
   assert.equal(val(BLOCK, '.part-jump', 'position'), 'relative');
   assert.equal(val(BLOCK, '.part-jump::before', 'inset'), '-6px 0');

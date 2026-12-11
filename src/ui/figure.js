@@ -131,9 +131,11 @@ export function figureFrame(app, id, level) {
     if (!ok) { wrap.remove(); return; }
     wrap.prepend(frame);
     wrap.append(loading, h('figcaption', { class: 'muted small' }, t('figureHint')));
-    figureBridge(frame, wrap, { label: t('figureClose'), onSize: ready });
-    frame.addEventListener('load', () => setTimeout(ready, FIGURE_SETTLE_MS));
-    setTimeout(() => { if (!settled) wrap.remove(); }, FIGURE_GIVE_UP_MS);
+    const stop = figureBridge(frame, wrap, { label: t('figureClose'), onSize: ready });
+    let loaded = false;
+    frame.addEventListener('load', () => { loaded = true; setTimeout(ready, FIGURE_SETTLE_MS); });
+    // only a frame that never loaded (nor asked for its height) goes; one that loaded late still settles
+    setTimeout(() => { if (!loaded && !settled) { stop(); wrap.remove(); } }, FIGURE_GIVE_UP_MS);
     wrap.hidden = false;
   });
   return wrap;
