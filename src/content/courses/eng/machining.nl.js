@@ -297,7 +297,7 @@ export default {
     {
       id: 'eng.machining.mill',
       gist: 'Een bewerkingscentrum wisselt zelf gereedschap, en een ronde frees laat een binnenhoek achter met minstens de straal van de frees.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.mill',
       figure: 'eng.machining.mill',
       title: 'Frezen: het bewerkingscentrum',
       pre: [
@@ -368,7 +368,7 @@ export default {
     {
       id: 'eng.machining.millfeeds',
       gist: 'Reken bij frezen in snijsnelheid en voeding per tand, niet in S en F: toerental omhoog met F gelijk laat de frees schrapen.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millfeeds',
       figure: 'eng.machining.mill',
       title: 'Snijwaarden bij frezen',
       pre: [
@@ -439,7 +439,7 @@ export default {
     {
       id: 'eng.machining.millstrategy',
       gist: 'Meelopend frezen is standaard op moderne CNC-machines; bij kleine snedebreedte corrigeer je de voeding per tand voor spaanverdunning, en trochoïdaal frezen haalt vaak meer volume.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millstrategy',
       figure: 'eng.machining.mill',
       title: 'Freesstrategie: meelopend, spaanverdunning, trochoïdaal',
       pre: [
@@ -511,7 +511,7 @@ export default {
     {
       id: 'eng.machining.fiveaxis',
       gist: 'Een vijfassige machine bespaart opspanningen; 3+2 doen de meeste toeleveranciers, simultaan bewegen is nodig voor vrije vormen zoals pompwaaiers en turbinebladen.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.fiveaxis',
       figure: 'eng.machining.fiveaxis',
       title: 'Vijfassig frezen: 3+2 of simultaan',
       pre: [
@@ -582,7 +582,7 @@ export default {
     {
       id: 'eng.machining.drill',
       gist: 'Een spiraalboor maakt goedkope maar onnauwkeurige gaten, een paar honderdsten te groot; lees op de tekening welk gat het moet zijn.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.drill',
       figure: 'eng.machining.drill',
       title: 'Boren: de basis',
       pre: [
@@ -654,7 +654,7 @@ export default {
     {
       id: 'eng.machining.holes',
       gist: 'Een passend gat krijgt een ISO 286-code zoals H7 (bij Ø10: 0 tot +0,015 mm); boor iets te klein en ruim of kotter op maat.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.holes',
       figure: 'eng.machining.drill',
       title: 'Gaten op maat: ruimen, tappen, kotteren',
       pre: [
@@ -726,7 +726,7 @@ export default {
     {
       id: 'eng.machining.deephole',
       gist: 'Boven zo’n 3 tot 5 × D draait diep boren om spaanafvoer; onder meer pikken, koeling door de spil en een kanonboor lossen dat op.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.deephole',
       figure: 'eng.machining.drill',
       title: 'Diep boren: spanen eruit krijgen',
       pre: [
@@ -798,8 +798,11 @@ export default {
     {
       id: 'eng.machining.holequality',
       gist: 'Een gat met de goede maat kan op de verkeerde plek zitten; positie is een diameter, dus check of de CMM diameter of straal rapporteert.',
-      film: 'eng.machining.drilling',
       figure: 'eng.machining.drill',
+      pictures: [
+        { id: 'eng.machining.holequality.position', after: 1, alt: 'Dezelfde verschuiving als afstand en als positie: 0,03 en 0,04 mm is een afstand van 0,05 mm en positie 0,10; een afstand van 0,06 mm is positie 0,12.' },
+        { id: 'eng.machining.holequality.causes', after: 2, alt: 'Oorzaken van een verschoven positie: een boor die wegloopt, een grote uitsteeklengte, een mal die niet goed positioneert, een verkeerde offset en een machine die opwarmt.' },
+      ],
       title: 'Gatkwaliteit: positie en haaksheid',
       pre: [
         {
@@ -1159,8 +1162,11 @@ export default {
     {
       id: 'eng.machining.toolbasics',
       gist: 'Snijgereedschap moet hard blijven als het heet is: hardmetaal snijdt zo’n drie tot vier keer sneller dan HSS maar is bros.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolbasics.code', after: 3, alt: 'De ISO-code CNMG 120408 letter voor letter: C de vorm, N geen vrijloophoek, M de tolerantieklasse, G een klemgat, 12 de lengte, 04 de dikte, 08 de hoekradius.' },
+        { id: 'eng.machining.toolbasics.groups', after: 4, alt: 'De zes materiaalgroepen met hun kleur: P blauw staal, M geel roestvast staal, K rood gietijzer, N groen aluminium, S bruin superlegeringen, H grijs gehard staal.' },
+      ],
       title: 'Snijgereedschap: materialen, wisselplaten en houders',
       pre: [
         {
@@ -1232,7 +1238,7 @@ export default {
     {
       id: 'eng.machining.tools',
       gist: 'Slijtage laat zich onder meer zien aan maatverloop en spilbelasting; stel de standtijd per snijkant in: te laat kost afkeur, te vroeg verspilt goedkope snijkanten.',
-      film: 'eng.machining.tooling',
+      film: 'eng.machining.tools',
       figure: 'eng.machining.insert',
       title: 'Slijtage, standtijd en koeling',
       pre: [
@@ -1305,8 +1311,11 @@ export default {
     {
       id: 'eng.machining.toollife',
       gist: 'De Taylorvergelijking toont hoe de standtijd met de snelheid daalt: bij n = 0,25 laat 25 % meer snelheid minder dan de helft over.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toollife.speed', after: 1, alt: 'Wat een andere snelheid met de standtijd doet: 25 % sneller geeft 0,41 keer de standtijd, 20 % langzamer geeft ruim het dubbele.' },
+        { id: 'eng.machining.toollife.management', after: 3, alt: 'Gereedschapsbeheer in drie stappen: een teller per gereedschap, een zustergereedschap dat het overneemt en gereedschapsbewaking die de machine stopt bij een breuk.' },
+      ],
       title: 'Standtijd: Taylor, slijtagegrenzen en gereedschapsbeheer',
       pre: [
         {
@@ -1377,8 +1386,11 @@ export default {
     {
       id: 'eng.machining.toolcost',
       gist: 'Snijkosten per stuk zijn machinetijd, gereedschapswissels en gereedschapskosten; sneller snijden verkleint alleen de machinetijd, dus het totaal heeft een minimum.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolcost.pieces', after: 0, alt: 'De drie delen van de kosten per stuk: machinetijd wordt kleiner bij sneller snijden, wissels en gereedschap worden groter.' },
+        { id: 'eng.machining.toolcost.levers', after: 2, alt: 'Twee hefbomen op de economische standtijd: een kortere wisseltijd geeft sneller snijden, duur gereedschap geeft rustiger lopen.' },
+      ],
       title: 'Gereedschapskosten per stuk: de economische snijsnelheid',
       pre: [
         {

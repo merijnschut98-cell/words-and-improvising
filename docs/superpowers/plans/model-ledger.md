@@ -466,3 +466,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: film split eng.moulding | sonnet | 126 | 15 min | 358k | approve after fixes per family (working steps off readouts, gap-beat cards, close-up camera, dead stage code trimmed) |
 | 2026-12-11 | Micro split: eng.gridops (16 lessons, 4 topics) | sonnet | 61 | 25 min | 369k | merged after opus review |
 | 2026-12-11 | Review: micro split eng.gridops | opus | 49 | 10 min | 245k | pass after small fixes (select-all options spread, recall using example numbers, sums as facts, wording) |
+| 2026-12-11 | Film split: eng.machining part 2 (milling, drilling, tooling: 8 films, 4 text) | sonnet | 169 | 34 min | 250k | reviewed, merged |
+| 2026-12-11 | Review: eng.machining part 2 film split | sonnet | 117 | 14 min | 353k | spoken sums removed, gap beats fixed, table to 2 cols |

@@ -297,7 +297,7 @@ export default {
     {
       id: 'eng.machining.mill',
       gist: 'A machining centre changes its own tools, and a round cutter leaves an inside corner with at least the radius of the cutter.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.mill',
       figure: 'eng.machining.mill',
       title: 'Milling: the machining centre',
       pre: [
@@ -368,7 +368,7 @@ export default {
     {
       id: 'eng.machining.millfeeds',
       gist: 'In milling, think in cutting speed and feed per tooth, not S and F: raise the speed and leave F alone, and the cutter rubs.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millfeeds',
       figure: 'eng.machining.mill',
       title: 'Cutting data in milling',
       pre: [
@@ -439,7 +439,7 @@ export default {
     {
       id: 'eng.machining.millstrategy',
       gist: 'Climb milling is standard on modern CNC machines; at small width of cut, correct feed per tooth for chip thinning; trochoidal milling often removes more.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millstrategy',
       figure: 'eng.machining.mill',
       title: 'Milling strategy: climb, chip thinning, trochoidal',
       pre: [
@@ -511,7 +511,7 @@ export default {
     {
       id: 'eng.machining.fiveaxis',
       gist: 'A five-axis machine saves setups; most suppliers use 3+2, and simultaneous motion is needed for free-form shapes such as impellers and turbine blades.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.fiveaxis',
       figure: 'eng.machining.fiveaxis',
       title: 'Five-axis milling: 3+2 or simultaneous',
       pre: [
@@ -582,7 +582,7 @@ export default {
     {
       id: 'eng.machining.drill',
       gist: 'A twist drill makes cheap but imprecise holes, a few hundredths oversize; read the drawing for what kind of hole is wanted.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.drill',
       figure: 'eng.machining.drill',
       title: 'Drilling: the basics',
       pre: [
@@ -654,7 +654,7 @@ export default {
     {
       id: 'eng.machining.holes',
       gist: 'A fitted hole gets an ISO 286 code such as H7 (at Ø10: 0 to +0.015 mm); drill slightly undersize, then ream or bore.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.holes',
       figure: 'eng.machining.drill',
       title: 'Holes to size: reaming, tapping, boring',
       pre: [
@@ -726,7 +726,7 @@ export default {
     {
       id: 'eng.machining.deephole',
       gist: 'Beyond about 3 to 5 × D, deep drilling is about chip evacuation; among others, peck drilling, through-spindle coolant and a gun drill solve it.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.deephole',
       figure: 'eng.machining.drill',
       title: 'Deep-hole drilling: getting the chips out',
       pre: [
@@ -798,8 +798,11 @@ export default {
     {
       id: 'eng.machining.holequality',
       gist: 'A hole of the right size can sit in the wrong place; position is a diameter, so check whether the CMM reports diameter or radius.',
-      film: 'eng.machining.drilling',
       figure: 'eng.machining.drill',
+      pictures: [
+        { id: 'eng.machining.holequality.position', after: 1, alt: 'The same shift as distance and position: 0.03 and 0.04 mm is a distance of 0.05 mm and position 0.10; a distance of 0.06 mm is position 0.12.' },
+        { id: 'eng.machining.holequality.causes', after: 2, alt: 'Causes of a shifted position: a drill that wanders, a big overhang, a fixture that does not locate well, a wrong offset and a machine warming up.' },
+      ],
       title: 'Hole quality: position and perpendicularity',
       pre: [
         {
@@ -1159,8 +1162,11 @@ export default {
     {
       id: 'eng.machining.toolbasics',
       gist: 'A cutting tool must stay hard when hot: carbide cuts about three to four times faster than HSS but is brittle.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolbasics.code', after: 3, alt: 'The ISO code CNMG 120408 read letter by letter: shape, clearance angle, tolerance class, clamping hole, length, thickness and nose radius.' },
+        { id: 'eng.machining.toolbasics.groups', after: 4, alt: 'The six material groups with their colour: P blue steel, M yellow stainless steel, K red cast iron, N green aluminium, S brown superalloys, H grey hardened steel.' },
+      ],
       title: 'Cutting tools: materials, inserts and holders',
       pre: [
         {
@@ -1232,7 +1238,7 @@ export default {
     {
       id: 'eng.machining.tools',
       gist: 'Wear shows in, among others, size drift and spindle load; set a tool life per edge: too late costs scrap, too early wastes cheap edges.',
-      film: 'eng.machining.tooling',
+      film: 'eng.machining.tools',
       figure: 'eng.machining.insert',
       title: 'Tool wear, tool life and coolant',
       pre: [
@@ -1305,8 +1311,11 @@ export default {
     {
       id: 'eng.machining.toollife',
       gist: 'The Taylor equation shows how fast tool life falls with speed: at n = 0.25, 25% more speed leaves less than half the life.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toollife.speed', after: 1, alt: 'What a change of speed does to tool life: 25 % faster gives 0.41 times the tool life, 20 % slower gives more than double.' },
+        { id: 'eng.machining.toollife.management', after: 3, alt: 'Tool management in three steps: a counter per tool, a sister tool that takes over and tool monitoring that stops the machine at a break.' },
+      ],
       title: 'Tool life: Taylor, wear limits and tool management',
       pre: [
         {
@@ -1377,8 +1386,11 @@ export default {
     {
       id: 'eng.machining.toolcost',
       gist: 'Cutting cost per part is machine time, tool changes and tool cost; faster cutting shrinks only machine time, so the total has a minimum.',
-      film: 'eng.machining.tooling',
       figure: 'eng.machining.insert',
+      pictures: [
+        { id: 'eng.machining.toolcost.pieces', after: 0, alt: 'The three pieces of the cost per part: machine time shrinks with faster cutting, tool changes and tool cost grow.' },
+        { id: 'eng.machining.toolcost.levers', after: 2, alt: 'Two levers on the economic tool life: a shorter change time lets you cut faster, an expensive tool means running slower and gentler.' },
+      ],
       title: 'Tool cost per part: the economic cutting speed',
       pre: [
         {

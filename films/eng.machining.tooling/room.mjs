@@ -1,30 +1,17 @@
-// Dev tool, not shipped. Builds the explainer film "De wisselplaat en zijn
-// slijtage / The insert and its wear" for the tooling topic of Verspanen
-// (toolbasics L1, tools L2, toollife L3, toolcost L4).
-//
-//   node films/eng.machining.tooling/build.mjs            build the page
-//   node films/eng.machining.tooling/build.mjs --audit    build, then report pace, terms and geometry
-//
-// Writes src/content/courses/films/eng.machining.tooling.html: one offline page
-// with the anatomy kit, the stage script and the player inlined. Storyboard:
-// docs/superpowers/plans/2026-11-07-v14-explainer-films.md, section 3.1.
-//
-// Two places on one stage. The lathe (as in the figure eng.machining.insert and
-// the turning film): a headstock and chuck, a steel bar, and a tool block on
-// the carriage with two holders, the working insert and its sister tool, and a
-// coolant nozzle. And the bench: an insert magnified six times, an HSS tool
-// bit, the box with its ISO code and a row of boxes in the ISO material-group
-// colours. Charts (Taylor, cost per part), a loupe on the flank and a spindle
-// load trace sit in stage space over the drawing.
-//
-// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it
-// lives somewhere else on your machine.
+// Dev tool, not shipped. The lathe and the bench of the tooling family: an insert, its wear, the coolant, presetting and the sister tool, the Taylor chart and the cost per part.
+// Film split (11 Dec 2026, plan docs/superpowers/plans/2026-12-11-film-split-design.md): the old family film is split
+// into one film per lesson, like eng.machining.cnc in Task 17 pilot P1. This room keeps the model (asserted against the
+// worked examples of the lessons), the static drawing and the HUD pieces; stage-lib.js keeps the stage; each lesson
+// film (films/<lesson id>/build.mjs and stage.js) imports both, takes its scenes (oldIndex names the room scene a film
+// scene draws) and adds its own opening and beats. The kit comes from the anatomy skill; point ANATOMY_SKILL at its
+// folder if it lives somewhere else on your machine.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { defineFilm, auditReport } from '../_kit/build-film.mjs';
+import { shake, shakeModule } from '../_kit/shake.mjs';
 
-const SKILL = process.env.ANATOMY_SKILL
+
+export const SKILL = process.env.ANATOMY_SKILL
   ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
 const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
@@ -302,6 +289,7 @@ const hud = [
   g('load', '', ' data-cue="load"'),
   g('chart', g('chBase', '') + `<g data-cue="curve">${g('chCurve', '')}</g><g data-cue="curves">${g('chCurves', '')}</g><g data-cue="min">${g('chMin', '')}</g><g data-cue="min2">${g('chMin2', '')}</g>`),
   g('preset', '', ' data-cue="preset"'),
+  g('card', ''),
 ].join('');
 
 // ---------------------------------------------------------------- the drawing, back to front
@@ -356,203 +344,18 @@ const CAM = [
   { from: cam([-40, -36, -100], 340), to: cam([-40, -10, -100], 300), a: 0.2, b: 0.8 },
 ];
 
-// ---------------------------------------------------------------- the film
-const BASICS = 'eng.machining.toolbasics';
-const TOOLS = 'eng.machining.tools';
-const LIFE = 'eng.machining.toollife';
-const COST = 'eng.machining.toolcost';
-const spec = {
-  id: 'eng.machining.tooling',
-  title: { nl: 'De wisselplaat en zijn slijtage', en: 'The insert and its wear' },
-  lessons: [BASICS, TOOLS, LIFE, COST],
-  scenes: [
-    {
-      id: 's1', lesson: BASICS, level: 1, dur: DUR[0], still: 0.9, title: { nl: 'Een snijkant schilt een spaan', en: 'An edge peels a chip' },
-      beats: [
-        { nl: 'De as draait, en een harde snijkant schilt er een spaan af.', en: 'The bar turns, and a hard cutting edge peels a chip off it.', cues: ['insert'] },
-        { nl: 'De {t:Gereedschapshouder|gereedschapshouder} klemt de wisselplaat vast en past in de machine.', en: 'The {t:Tool holder|tool holder} clamps the insert and fits into the machine.', cue: { Gereedschapshouder: 'holder' } },
-        { nl: 'De snijkant wordt heet. Versleten? Draai de plaat naar de volgende kant.', en: 'The edge gets hot. Worn? Turn the insert to the next edge.', cues: ['edge'] },
-      ],
-    },
-    {
-      id: 's2', lesson: BASICS, level: 1, dur: DUR[1], still: 0.85, title: { nl: 'HSS of hardmetaal', en: 'HSS or carbide' },
-      beats: [
-        { nl: '{t:HSS|HSS} is taai en goedkoop: voor kleine boren, tappen en speciaal gereedschap.', en: '{t:HSS|HSS} is tough and cheap: for small drills, taps and special tools.', cue: { HSS: 'hss' } },
-        { nl: '{t:Hardmetaal|Hardmetaal} blijft hard als het heet is en snijdt zo’n drie tot vier keer sneller.', en: '{t:Cemented carbide|Cemented carbide} stays hard when hot and cuts about three to four times faster.', cue: { Hardmetaal: 'grains' }, cues: ['shape'] },
-        { nl: 'Een {t:Coating|coating} van een paar duizendste millimeter kan tegen hitte en slijtage.', en: 'A {t:Coating|coating} a few thousandths of a millimetre thick resists heat and wear.', cue: { Coating: 'coat' } },
-      ],
-    },
-    {
-      id: 's3', lesson: BASICS, level: 1, dur: DUR[2], still: 0.97, title: { nl: 'De ISO-code op de doos', en: 'The ISO code on the box' },
-      beats: [
-        { nl: 'Op de doos staat de {t:ISO-code|ISO-code}: CNMG 120408. Lees hem van links naar rechts.', en: 'The box carries the {t:ISO insert code|ISO insert code}: CNMG 120408. Read it left to right.', cue: { 'ISO-code': 'code' }, cues: ['box'], still: 0.12 },
-        { nl: 'C: een ruit van {n:80}°. N: geen vrijloophoek. M: de tolerantie. G: een gat en spaanbrekers.', en: 'C: an {n:80}° diamond. N: no clearance angle. M: the tolerance. G: a hole and chip breakers.', cues: ['code'], still: 0.45 },
-        { nl: 'Dan de maten: {n:12.7} mm groot, {n:4.76} mm dik, en een hoekradius van {n:0.8} mm.', en: 'Then the sizes: {n:12.7} mm across, {n:4.76} mm thick, and a nose radius of {n:0.8} mm.', cues: ['code'], still: 0.72 },
-        { nl: '{n:4} snijkanten: bij €{n:14} per plaat €{n:3.50} per kant; bij {n:70} stuks €{n:0.05} per stuk.', en: '{n:4} edges: at €{n:14} an insert, €{n:3.50} an edge; at {n:70} parts, €{n:0.05} a part.', cues: ['shape'], read: { nl: '€{n:14} / {n:4} = €{n:3.50} · / {n:70} = €{n:0.05} per stuk', en: '€{n:14} / {n:4} = €{n:3.50} · / {n:70} = €{n:0.05} per part' } },
-      ],
-    },
-    {
-      id: 's4', lesson: BASICS, level: 1, dur: DUR[3], still: 0.7, title: { nl: 'De soort en de materiaalgroep', en: 'The grade and the material group' },
-      beats: [
-        { nl: 'Op de doos staat ook de soort, gekozen voor een {t:Materiaalgroep|materiaalgroep}.', en: 'The box also names the grade, chosen for a {t:Material group|material group}.', cue: { Materiaalgroep: 'groups' } },
-        { nl: 'P blauw: staal. M geel: rvs. K rood: gietijzer. N groen: aluminium. S bruin: titaan. H grijs: gehard.', en: 'P blue: steel. M yellow: stainless. K red: cast iron. N green: aluminium. S brown: titanium. H grey: hardened.', still: 0.5 },
-        { nl: 'Een P-soort in rvs werkt wel, maar slecht. Klopt de soort bij deze order?', en: 'A P grade in stainless works, but badly. Does the grade match this job?', cues: ['box'] },
-      ],
-    },
-    {
-      id: 's5', lesson: TOOLS, level: 2, dur: DUR[4], still: 0.5, title: { nl: 'Hoe een snijkant slijt', en: 'How an edge wears' },
-      beats: [
-        { nl: '{t:Vrijloopslijtage|Vrijloopslijtage}: langs de snijkant groeit een dof randje.', en: '{t:Flank wear|Flank wear}: a dull band grows along the cutting edge.', cue: { Vrijloopslijtage: 'wear' } },
-        { nl: 'Bij aluminium last materiaal zich vast op de kant: een {t:Opbouwsnede|opbouwsnede}.', en: 'On aluminium, material welds onto the edge: a {t:Built-up edge|built-up edge}.', cue: { Opbouwsnede: 'bue' } },
-        { nl: 'Een botte kant vraagt meer kracht: de {t:Spilbelasting|spilbelasting} stijgt.', en: 'A blunt edge needs more force: the {t:Spindle load|spindle load} rises.', cue: { Spilbelasting: 'load' } },
-      ],
-    },
-    {
-      id: 's6', lesson: TOOLS, level: 2, dur: DUR[5], still: 0.3, title: { nl: 'Koeling, voorinstellen en de zuster', en: 'Coolant, presetting and the sister' },
-      beats: [
-        { nl: '{t:Emulsie|Emulsie} koelt, smeert en spoelt: olie in water, meestal {n:5} tot {n:8}% olie.', en: '{t:Emulsion|Emulsion} cools, lubricates and flushes: oil in water, usually {n:5} to {n:8}% oil.', cue: { Emulsie: 'coolant' }, still: 0.15 },
-        { nl: 'Bij {t:Voorinstellen|voorinstellen} meet je lengte en radius buiten de machine.', en: 'With {t:Presetting|presetting} you measure length and radius outside the machine.', cue: { Voorinstellen: 'preset' }, still: 0.45 },
-        { nl: 'Op de grens neemt het {t:Zustergereedschap|zustergereedschap} het over.', en: 'At the limit the {t:Sister tool|sister tool} takes over.', cue: { Zustergereedschap: 'sister' }, read: { nl: '€{n:12} / {n:4} = €{n:3} per kant · / {n:80} = €{n:0.0375} per stuk', en: '€{n:12} / {n:4} = €{n:3} per edge · / {n:80} = €{n:0.0375} per part' }, still: 0.92 },
-      ],
-    },
-    {
-      id: 's7', lesson: LIFE, level: 3, dur: DUR[6], still: 0.55, title: { nl: 'De Taylorvergelijking', en: 'The Taylor equation' },
-      beats: [
-        { nl: 'De {t:Taylorvergelijking|Taylorvergelijking}: V × Tⁿ = C. Sneller snijden kost standtijd.', en: 'The {t:Taylor equation|Taylor equation}: V × Tⁿ = C. Cutting faster costs tool life.', cue: { Taylorvergelijking: 'curve' } },
-        { nl: 'Met een {t:Taylor-exponent|Taylor-exponent} van {n:0.25}: {n:25}% sneller laat {n:0.41} van de standtijd over.', en: 'With a {t:Taylor exponent|Taylor exponent} of {n:0.25}: {n:25}% faster leaves {n:0.41} of the tool life.', cue: { 'Taylor-exponent': 'curve' }, read: { nl: '({n:200} / {n:250})⁴ = {n:0.41}', en: '({n:200} / {n:250})⁴ = {n:0.41}' } },
-        { nl: '{n:200} m/min: {n:15} minuten, {n:30} stuks. {n:220} m/min: {n:10.2} minuten, zo’n {n:22} stuks.', en: '{n:200} m/min: {n:15} minutes, {n:30} parts. {n:220} m/min: {n:10.2} minutes, about {n:22} parts.', cues: ['curve'], read: { nl: 'T = {n:15} × ({n:200} / {n:220})⁴ = {n:10.2} min', en: 'T = {n:15} × ({n:200} / {n:220})⁴ = {n:10.2} min' } },
-        { nl: 'Het {t:Slijtagecriterium|slijtagecriterium}: gemiddeld {n:0.3} mm vrijloopslijtage.', en: 'The {t:Wear criterion|wear criterion}: {n:0.3} mm of flank wear on average.', cue: { Slijtagecriterium: 'crit' }, read: { nl: 'VB = {n:0.3} mm (ISO 3685)', en: 'VB = {n:0.3} mm (ISO 3685)' } },
-        { nl: '{t:Gereedschapsbewaking|Gereedschapsbewaking} volgt de spilbelasting en stopt de machine bij een breuk.', en: '{t:Tool monitoring|Tool monitoring} watches the spindle load and stops the machine if a tool breaks.', cue: { Gereedschapsbewaking: 'load' } },
-      ],
-    },
-    {
-      id: 's8', lesson: COST, level: 4, dur: DUR[7], still: 0.75, title: { nl: 'De goedkoopste snelheid', en: 'The cheapest speed' },
-      beats: [
-        { nl: 'Per stuk: machinetijd, wissels en gereedschap. Sneller snijden verschuift de kosten.', en: 'Per part: machine time, changes and tools. Cutting faster shifts the costs.', cues: ['curves'] },
-        { nl: 'De {t:Wisseltijd|wisseltijd} is {n:2} minuten, een kant kost €{n:4}, de machine €{n:1.50} per minuut.', en: 'The {t:Change time|change time} is {n:2} minutes, an edge costs €{n:4}, the machine €{n:1.50} a minute.', cue: { Wisseltijd: 'curves' }, read: { nl: '{n:2} + €{n:4} / €{n:1.50} = {n:2} + {n:2.67} = {n:4.67} min', en: '{n:2} + €{n:4} / €{n:1.50} = {n:2} + {n:2.67} = {n:4.67} min' } },
-        { nl: 'De {t:Economische standtijd|economische standtijd}: {n:3} × {n:4.67} = {n:14} minuten.', en: 'The {t:Economic tool life|economic tool life}: {n:3} × {n:4.67} = {n:14} minutes.', cue: { 'Economische standtijd': 'min' } },
-        { nl: 'De {t:Economische snijsnelheid|economische snijsnelheid}: zo’n {n:204} m/min, waar het totaal het laagst is.', en: 'The {t:Economic cutting speed|economic cutting speed}: about {n:204} m/min, where the total is lowest.', cue: { 'Economische snijsnelheid': 'min' }, read: { nl: 'V = {n:394} / {n:14}^{n:0.25} ≈ {n:204} m/min', en: 'V = {n:394} / {n:14}^{n:0.25} ≈ {n:204} m/min' } },
-        { nl: 'Met een zustergereedschap: {n:0.3} minuut stop, {n:8.9} minuten standtijd, {n:228} m/min.', en: 'With a sister tool: a {n:0.3} minute stop, {n:8.9} minutes of tool life, {n:228} m/min.', cues: ['min2'] },
-      ],
-    },
-    {
-      id: 's9', lesson: COST, level: 4, dur: DUR[8], still: 0.9, title: { nl: 'Minder soorten', en: 'Fewer kinds' },
-      beats: [
-        { nl: '{t:Gereedschapsstandaardisatie|Gereedschapsstandaardisatie}: minder soorten, hetzelfde op elke machine.', en: '{t:Tool standardisation|Tool standardisation}: fewer kinds, the same on every machine.', cue: { Gereedschapsstandaardisatie: 'shelf' } },
-        { nl: 'Jaag niet op de goedkoopste wisselplaat, maar op het goedkoopste stuk.', en: 'Don’t chase the cheapest insert; chase the cheapest part.', cues: ['shelf'] },
-      ],
-    },
-  ],
-  skip: [],
-};
 
-// ---------------------------------------------------------------- the narration (v14b)
-// What the voice says, per scene and beat: a fuller explanation than the
-// caption on screen, so the learner needs nothing else. Same markers; the build
-// checks the terms and numbers against the lessons. films/_kit/narrate.mjs
-// records each phrase with Piper.
-const SAY = [
-  [ // s1 how it works (Basis)
-    { nl: 'De as draait, en de snijkant van een klein, hard plaatje schilt er een spaan staal af. Dat plaatje heet een wisselplaat.',
-      en: 'The bar turns, and the cutting edge of a small, hard plate peels a chip of steel off it. That plate is called an insert.' },
-    { nl: 'Het zit in een {t:Gereedschapshouder|gereedschapshouder}: een stalen lichaam met een klem, dat in de revolver past.',
-      en: 'It sits in a {t:Tool holder|tool holder}: a steel body with a clamp, which fits into the turret.' },
-    { nl: 'De snijkant wordt heet, dus het gereedschap moet hard blijven als het heet is. Versleten? Dan draai je de plaat naar de volgende kant.',
-      en: 'The edge gets hot, so the tool must stay hard when it is hot. Worn? Then you turn the insert to the next edge.' },
-  ],
-  [ // s2 HSS or carbide
-    { nl: '{t:HSS|HSS} is snelstaal. Het is taai, goedkoop en makkelijk te slijpen, voor kleine boren en tappen.',
-      en: '{t:HSS|HSS} is high-speed steel: tough, cheap and easy to grind, for small drills and taps.' },
-    { nl: '{t:Hardmetaal|Hardmetaal} bestaat uit korrels wolfraamcarbide, gebonden met kobalt. Het blijft hard als het heet wordt, en snijdt zo’n drie tot vier keer sneller. Maar het is bros.',
-      en: '{t:Cemented carbide|Cemented carbide} is made of grains of tungsten carbide, bound with cobalt. It stays hard when it gets hot, and cuts about three to four times faster. But it is brittle.' },
-    { nl: 'Bijna elk hardmetalen gereedschap heeft een {t:Coating|coating}: een laagje van een paar duizendste millimeter, tegen hitte en slijtage.',
-      en: 'Almost every carbide tool has a {t:Coating|coating}: a layer a few thousandths of a millimetre thick, against heat and wear.' },
-  ],
-  [ // s3 the ISO code
-    { nl: 'Op de doos staat een {t:ISO-code|ISO-code}: CNMG 12 04 08.',
-      en: 'The box carries an {t:ISO insert code|ISO insert code}: CNMG 12 04 08.' },
-    { nl: 'C is de vorm: een ruit met hoeken van {n:80} graden. N: geen vrijloophoek, dus beide kanten zijn bruikbaar. M is de tolerantieklasse, en G: een gat om te klemmen, en spaanbrekers.',
-      en: 'C is the shape: a diamond with {n:80} degree corners. N: no clearance angle, so both faces can be used. M is the tolerance class, and G: a hole for clamping, and chip breakers.' },
-    { nl: '12 is de lengte van de snijkant in hele millimeters: bij deze ruit een ingeschreven cirkel van {n:12.7} millimeter. 04 is de dikte: {n:4.76} millimeter. En 08 is de hoekradius: {n:0.8} millimeter.',
-      en: '12 is the cutting edge length in whole millimetres: for this diamond, an inscribed circle of {n:12.7} millimetres. 04 is the thickness: {n:4.76} millimetres. And 08 is the nose radius: {n:0.8} millimetres.' },
-    { nl: 'Twee hoeken per kant, twee kanten: {n:4} snijkanten. Bij €{n:14} per plaat is dat 3 euro 50 per kant, en bij {n:70} stuks per kant 5 cent per stuk.',
-      en: 'Two corners per face, two faces: {n:4} edges. At €{n:14} an insert, that is 3 euros 50 an edge, and at {n:70} parts an edge, 5 cents a part.' },
-  ],
-  [ // s4 the grade and the material group
-    { nl: 'Op de doos staat ook de soort: het hardmetaal en de coating, gekozen voor een {t:Materiaalgroep|materiaalgroep}.',
-      en: 'The box also names the grade: the carbide and the coating, chosen for a {t:Material group|material group}.' },
-    { nl: 'P blauw is staal, M geel roestvast staal, K rood gietijzer, N groen aluminium, S bruin titaan en hittebestendige legeringen, en H grijs gehard staal.',
-      en: 'P blue is steel, M yellow stainless steel, K red cast iron, N green aluminium, S brown titanium and heat-resistant alloys, and H grey hardened steel.' },
-    { nl: 'Een P-soort in roestvast staal werkt, maar slecht. Klopt de soort op de doos bij deze order?',
-      en: 'A P grade in stainless steel works, but badly. Does the grade on the box match this job?' },
-  ],
-  [ // s5 how an edge wears
-    { nl: 'Bij {t:Vrijloopslijtage|vrijloopslijtage} groeit langs de snijkant een dof randje: eerst langzaam, dan steeds sneller. Bij kolkslijtage slijt er bovenop een kuiltje, waar de hete spaan overheen schuurt.',
-      en: 'With {t:Flank wear|flank wear}, a dull band grows along the cutting edge: slowly at first, then faster and faster. With crater wear, a hollow wears into the top, where the hot chip slides over it.' },
-    { nl: 'Bij aluminium en zacht staal last materiaal zich vast op de kant: een {t:Opbouwsnede|opbouwsnede}. Dat verpest de maat en het oppervlak.',
-      en: 'On aluminium and soft steel, material welds onto the edge: a {t:Built-up edge|built-up edge}. That spoils the size and the surface.' },
-    { nl: 'Slijtage zie je aan verlopende maten en bramen. En de {t:Spilbelasting|spilbelasting} stijgt: de motor moet harder werken.',
-      en: 'You see wear in drifting sizes and burrs. And the {t:Spindle load|spindle load} rises: the motor has to work harder.' },
-  ],
-  [ // s6 coolant, presetting and the sister tool
-    { nl: '{t:Emulsie|Emulsie} koelt, smeert en spoelt de spanen weg: olie in water, meestal {n:5} tot {n:8} procent olie.',
-      en: '{t:Emulsion|Emulsion} cools, lubricates and flushes the chips away: oil in water, usually {n:5} to {n:8} percent oil.' },
-    { nl: 'Bij {t:Voorinstellen|voorinstellen} meet je de lengte en de radius van een gereedschap buiten de machine, zodat die blijft verspanen.',
-      en: 'With {t:Presetting|presetting} you measure the length and radius of a tool outside the machine, so the machine keeps cutting.' },
-    { nl: 'Is de standtijd op, dan neemt een {t:Zustergereedschap|zustergereedschap} het over. Dat is een identiek reservegereedschap. Een plaat van €{n:12} met {n:4} kanten is €{n:3} per kant: bij {n:80} stuks drie en driekwart cent per stuk.',
-      en: 'When the tool life is up, a {t:Sister tool|sister tool} takes over: an identical spare tool. A €{n:12} insert with {n:4} edges is €{n:3} an edge: at {n:80} parts, 3.75 cents a part.' },
-  ],
-  [ // s7 the Taylor equation
-    { nl: 'De {t:Taylorvergelijking|Taylorvergelijking} koppelt de standtijd aan de snelheid: V maal T tot de macht n is gelijk aan een constante C.',
-      en: 'The {t:Taylor equation|Taylor equation} links tool life to speed: V times T to the power n equals a constant C.' },
-    { nl: 'De {t:Taylor-exponent|Taylor-exponent} n is voor hardmetaal vaak zo’n {n:0.25}. Ga je dan {n:25} procent sneller, van {n:200} naar {n:250}, dan blijft er maar {n:0.41} van de standtijd over.',
-      en: 'The {t:Taylor exponent|Taylor exponent} n is often about {n:0.25} for carbide. Then {n:25} percent faster, from {n:200} to {n:250}, leaves only {n:0.41} of the tool life.' },
-    { nl: 'Bij {n:200} meter per minuut gaat een kant {n:15} minuten mee: {n:30} stuks. Bij {n:220} wordt dat {n:10.2} minuten, en zo’n {n:22} stuks.',
-      en: 'At {n:200} metres a minute an edge lasts {n:15} minutes: {n:30} parts. At {n:220} that becomes {n:10.2} minutes, and about {n:22} parts.' },
-    { nl: 'In een standtijdtest is het {t:Slijtagecriterium|slijtagecriterium} meestal een slijtagerand van gemiddeld {n:0.3} millimeter.',
-      en: 'In a tool-life test, the {t:Wear criterion|wear criterion} is usually a wear land of {n:0.3} millimetres on average.' },
-    { nl: 'En {t:Gereedschapsbewaking|gereedschapsbewaking} volgt de spilbelasting, en stopt de machine als een gereedschap breekt.',
-      en: 'And {t:Tool monitoring|tool monitoring} watches the spindle load, and stops the machine when a tool breaks.' },
-  ],
-  [ // s8 the cheapest speed
-    { nl: 'Een stuk kost machinetijd, wissels en gereedschap. Sneller snijden verkleint de machinetijd, maar vergroot de rest.',
-      en: 'A part costs machine time, tool changes and tools. Cutting faster shrinks the machine time, but grows the rest.' },
-    { nl: 'De {t:Wisseltijd|wisseltijd} is {n:2} minuten. Een kant van €{n:4} is bij 1 euro 50 per minuut {n:2.67} machineminuten. Samen {n:4.67} minuten.',
-      en: 'The {t:Change time|change time} is {n:2} minutes. An edge of €{n:4}, at 1 euro 50 a minute, is {n:2.67} machine minutes. Together, {n:4.67} minutes.' },
-    { nl: 'De {t:Economische standtijd|economische standtijd} is 1 gedeeld door n, min 1, keer die {n:4.67} minuten. Met n is {n:0.25} is dat {n:3} keer {n:4.67}: {n:14} minuten.',
-      en: 'The {t:Economic tool life|economic tool life} is 1 over n, minus 1, times those {n:4.67} minutes. With n at {n:0.25}, that is {n:3} times {n:4.67}: {n:14} minutes.' },
-    { nl: 'Met Taylor volgt de {t:Economische snijsnelheid|economische snijsnelheid}: C gedeeld door de vierdemachtswortel van {n:14}, zo’n {n:204} meter per minuut: daar zijn de kosten het laagst.',
-      en: 'Taylor then gives the {t:Economic cutting speed|economic cutting speed}: C divided by the fourth root of {n:14}, about {n:204} metres a minute: where the cost is lowest.' },
-    { nl: 'Met een zustergereedschap zakt de stop naar {n:0.3} minuut: {n:8.9} minuten, bij {n:228} meter per minuut. Sneller loont pas als wisselen goedkoop is.',
-      en: 'With a sister tool, the stop drops to {n:0.3} minutes: {n:8.9} minutes, at {n:228} metres a minute. Faster only pays when changing is cheap.' },
-  ],
-  [ // s9 fewer kinds
-    { nl: 'Het grotere geld zit vaak in {t:Gereedschapsstandaardisatie|gereedschapsstandaardisatie}: minder soorten, hetzelfde op elke machine, en snijgegevens die iedereen kent.',
-      en: 'The bigger money is often in {t:Tool standardisation|tool standardisation}: fewer kinds, the same on every machine, and cutting data everyone knows.' },
-    { nl: 'Jaag dus niet op de goedkoopste wisselplaat. Jaag op het goedkoopste stuk.',
-      en: 'So don’t chase the cheapest insert. Chase the cheapest part.' },
-  ],
-];
-spec.scenes.forEach((s, si) => {
-  if (!SAY[si] || SAY[si].length !== s.beats.length) throw new Error(`narration: scene ${si + 1} needs ${s.beats.length} lines`);
-  s.beats.forEach((b, bi) => { b.say = SAY[si][bi]; });
-});
+export { k, G, kitScript, HERE, C, CAM, BAR_L, BENCH_Z, BIG, BIG_C, BIG_DL, BIG_DS, BIG_HOLE, BIG_T, BIG_TOP, BIG_U, BIG_V, BLOCK, BOX, CE, CF, C_T, DUR, Dt, EDGES, FIT, H, IC, INS, L, M, MAIN, NOZ, N_T, P, R0, RC, RE, S, SIDE, SIS, SISTER, T1, TABLE, THICK, V1, W, X, Y, Z, assert, at, bed, big, bigAt, bigRing, block, box, cam, carriage, centreOf, costOf, discX, g, head, hexHead, holder, hss, hud, insertBox, lifeOf, near, nozzle, post, prism, roundPoly, scaleRing, seam, svg, table, teOf, world };
 
-// ---------------------------------------------------------------- page script and styles
-const latheSource = readFileSync(join(SKILL, 'kit/lathe.mjs'), 'utf8').replace(/^import .*$/m, '').replace(/^export /gm, '');
-const latheScript = `const G = (() => {${latheSource}\nreturn { viewOf, scaleOf, frameOf, pointOf, radialOf, tangentOf, solidOf, prismOf, lathe, disc, dotsOf, arcOf, circleOf, dot3, add3, sub3, mul3 };})();\n`;
-const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify({ ...C, BIG_C, BIG_TOP, BIG_U, BIG_V, BIG_DL, BIG_DS, bigRing: bigRing.map(([x, y]) => [Math.round(x * 100) / 100, Math.round(y * 100) / 100]), BOX, NOZ })};\nconst CAM = ${JSON.stringify(CAM)};\nconst W = ${W}, H = ${H};\n`;
-const stageScript = kitScript() + '\n' + latheScript + preamble + readFileSync(join(HERE, 'stage.js'), 'utf8')
-  + '\n;\n' + readFileSync(join(HERE, '../_kit/beatwarp.js'), 'utf8');
-
-// ISO 513 colours (the subject of scene 4), toned to the palette
-const css = `
+export const css = `
 .iso{--tl-P:#4C7FC0;--tl-M:#D2B13A;--tl-K:#C0544A;--tl-N:#4F9A62;--tl-S:#9A6B45;--tl-H:#8E9696;--tl-grain:#1B3E47;--tl-co:#0A1B1F;--tl-heat:#E39A4C}
 .iso[data-theme="light"]{--tl-P:#2F63A8;--tl-M:#C49A12;--tl-K:#AE3E33;--tl-N:#3A8150;--tl-S:#87582F;--tl-H:#7B8484;--tl-grain:#DCE3DD;--tl-co:#A9AE9E;--tl-heat:#C9711F}
 .fp-svg .fp-label{font-family:var(--fp-sans);font-weight:600}
 .fp-svg .tl-mono{font-family:var(--anatomy-mono);font-weight:700}
 .fp-chip{fill:var(--anatomy-face);stroke:var(--anatomy-hi);stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .fp-hud-bg{fill:var(--anatomy-shade-0);stroke:none;opacity:.96}
+.fp-card{fill:var(--anatomy-card);stroke:var(--anatomy-mid);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.96}
+.fp-svg .fp-small{font-family:var(--fp-sans);font-weight:500}
 .fp-box{fill:var(--anatomy-shade-0);stroke:var(--anatomy-mid);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .tl-panel{fill:var(--anatomy-shade-0);stroke:var(--fp-hair);stroke-width:1;opacity:.97}
 .tl-hole{fill:var(--anatomy-shade-0);stroke:none}
@@ -593,17 +396,28 @@ const css = `
 [data-hi] .iso-shade{fill:var(--anatomy-lit-shade)}
 [data-hi] .fp-mark{stroke:var(--fp-accent)}
 `;
-
-const label = {
+export const label = {
   nl: 'Een draaibank van dichtbij: een klauwplaat met een stalen as, en een gereedschapsblok met twee houders, de werkende wisselplaat en een zustergereedschap, en een koelmiddelsproeier. Daarna een werkbank met een wisselplaat op zes keer ware grootte, een HSS-beitel, een doos met de ISO-code en dozen in de kleuren van de materiaalgroepen. Grafieken tonen de slijtage, de spilbelasting, de Taylorcurve en de kosten per stuk.',
   en: 'A lathe up close: a chuck with a steel bar, and a tool block with two holders, the working insert and a sister tool, and a coolant nozzle. Then a bench with an insert at six times its size, an HSS tool bit, a box with the ISO code and boxes in the material-group colours. Charts show the wear, the spindle load, the Taylor curve and the cost per part.',
 };
 
-const { data } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
-
-if (process.argv.includes('--audit')) {
-  console.log(auditReport(data));
-  const bad = [...svg.matchAll(/ d="([^"]*)"/g)].filter(([, d]) => /NaN|undefined|Infinity|object/.test(d));
-  if (bad.length) throw new Error(`${bad.length} static paths with NaN or undefined`);
-  console.log(`static drawing: ${(svg.length / 1024).toFixed(1)} KB, no NaN in any path`);
+// ---------------------------------------------------------------- page script (shared by the films)
+const latheSource = readFileSync(join(SKILL, 'kit/lathe.mjs'), 'utf8');
+const noComments = (s) => s.replace(/^[ \t]*\/\/.*\n/gm, ''); // whole-line comments stay in the source only
+// The page script of a film: the kit and the lathe module (both shaken to what the stage names), the preamble (what the
+// stage reads), the stage library of this folder and the film's own stage (its render and the closing of the function),
+// then the beat warp. oldIndex[i]: the room scene that film scene i draws; dur[i]: its length; cams: one camera move per
+// film scene (default: the room's). The room's per-scene tables (dur, cameras) are filled at the room index.
+export function stageScriptOf(ownStage, { oldIndex, dur, cams, extra = {} }) {
+  const LIB = noComments(readFileSync(join(HERE, 'stage-lib.js'), 'utf8'));
+  const OWN = noComments(readFileSync(ownStage, 'utf8'));
+  const n = CAM.length;
+  const atRoom = (vals, fill) => Array.from({ length: n }, (_, o) => { const i = oldIndex.indexOf(o); return i < 0 ? fill : vals[i]; });
+  const camsOf = cams || oldIndex.map((o) => CAM[o]);
+  const C2 = { ...C, BIG_C, BIG_TOP, BIG_U, BIG_V, BIG_DL, BIG_DS, bigRing: bigRing.map(([x, y]) => [Math.round(x * 100) / 100, Math.round(y * 100) / 100]), BOX, NOZ, ...extra, dur: atRoom(dur, 1) };
+  const LATHE = shakeModule(latheSource, 'G', `${LIB}\n${OWN}`);
+  const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C2)};\nconst CAM = ${JSON.stringify(atRoom(camsOf, CAM[0]))};\nconst OLDI = ${JSON.stringify(oldIndex)};\nconst W = ${W}, H = ${H};\n`;
+  const RUN = ['timeline.mjs', 'player-runtime.js', 'beatwarp.js'].map((f) => readFileSync(join(HERE, '../_kit', f), 'utf8')).join('\n');
+  const kit = shake(kitScript(), `${LIB}\n${OWN}\n${LATHE}\n${RUN}`);
+  return `${kit.prelude}${kit.body}\n${LATHE}${preamble}${LIB}${OWN}\n;\n${readFileSync(join(HERE, '../_kit/beatwarp.js'), 'utf8')}`;
 }
