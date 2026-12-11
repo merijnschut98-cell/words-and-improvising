@@ -34,7 +34,7 @@ export function renderDone(app, { xp = 0, levelUp = false, highlights = [], mile
       class: 'btn btn-ghost',
       onclick: async () => {
         const rows = [[t('shareXp'), `+${xp} XP`], [t('streak', app.state.streak.count), app.state.streak.count]];
-        if (wins[0]) rows.push([bestLabel(t, wins[0]), wins[0].value]);
+        if (wins[0]) rows.push([bestLabel(t, wins[0]), t.num(wins[0].value)]);
         const blob = await drawShareCard({ title: t('shareLessonTitle'), rows, footer: 'Vantage Point' });
         await shareFile(blob, 'vantage-point.png', t('shareLessonTitle'));
       },

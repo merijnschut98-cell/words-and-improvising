@@ -8,6 +8,7 @@ import { MILESTONES } from '../core/milestones.js';
 import { masteryOf } from '../core/mastery.js';
 import { masteryBadge } from './home.js';
 import { subjectBar } from './subjectbar.js';
+import { fmtNum, fmtFixed } from '../core/numfmt.js';
 import { courseSummary, planStats } from '../core/course.js';
 import { MODULES } from '../content/courses/index.js';
 import { weekRings, subjectTitle, titleNextLine, medalsLine } from './flairui.js';
@@ -58,13 +59,14 @@ function goalCard(app) {
     weekRings(app.t, app.state, app.today(), app.lang));
 }
 
-function delta(now, prev, lowerIsBetter) {
+function delta(now, prev, lowerIsBetter, lang) {
+  const n = (v) => fmtNum(v, lang);
   if (now == null) return { text: '–', tone: '' };
-  if (prev == null) return { text: String(now), tone: '' };
+  if (prev == null) return { text: String(n(now)), tone: '' };
   const d = Math.round((now - prev) * 10) / 10;
-  if (d === 0) return { text: `${now} (=)`, tone: '' };
+  if (d === 0) return { text: `${n(now)} (=)`, tone: '' };
   const good = lowerIsBetter ? d < 0 : d > 0;
-  return { text: `${now} (${d < 0 ? '▼' : '▲'} ${Math.abs(d)})`, tone: good ? 'good' : 'bad' };
+  return { text: `${n(now)} (${d < 0 ? '▼' : '▲'} ${n(Math.abs(d))})`, tone: good ? 'good' : 'bad' };
 }
 
 function weekCard(app) {
@@ -72,8 +74,8 @@ function weekCard(app) {
   const r = weeklyReview(app.state.history, Date.now());
   const row = (label, value, tone = '') => h('div', { class: 'week-row' },
     h('span', {}, label), h('b', { class: tone }, value));
-  const fr = delta(r.thisWeek.fillerRate, r.lastWeek.fillerRate, true);
-  const wpm = delta(r.thisWeek.wpm, r.lastWeek.wpm, false);
+  const fr = delta(r.thisWeek.fillerRate, r.lastWeek.fillerRate, true, app.lang);
+  const wpm = delta(r.thisWeek.wpm, r.lastWeek.wpm, false, app.lang);
   const f = r.focus;
   const focusText = f.kind === 'filler' ? t('focusFiller', f.value)
     : f.kind === 'drill' ? t('focusDrill', t(`drill_${f.value}`))
@@ -85,17 +87,17 @@ function weekCard(app) {
     row(t('minutesSpoken'), `${r.thisWeek.minutes} (${t('lastWeekShort')} ${r.lastWeek.minutes})`),
     row(t('m_fillers'), fr.text, fr.tone),
     row(t('m_wpm'), wpm.text, wpm.tone),
-    r.boss ? row(t('bossTitle'), `${r.boss.words} ${t('m_words')} · ${r.boss.fillerRate} ${t('m_fillers')}`) : null,
+    r.boss ? row(t('bossTitle'), `${r.boss.words} ${t('m_words')} · ${t.num(r.boss.fillerRate)} ${t('m_fillers')}`) : null,
     r.topFiller ? row(t('topFillerWeek'), `“${r.topFiller.word}” ×${r.topFiller.count}`) : null,
-    r.best ? row(t('bestDrill'), `${t(`drill_${r.best.drill}`)} (${r.best.avg})`) : null,
+    r.best ? row(t('bestDrill'), `${t(`drill_${r.best.drill}`)} (${t.num(r.best.avg)})`) : null,
     r.worst && r.worst.drill !== r.best.drill
-      ? row(t('worstDrill'), `${t(`drill_${r.worst.drill}`)} (${r.worst.avg})`) : null,
+      ? row(t('worstDrill'), `${t(`drill_${r.worst.drill}`)} (${t.num(r.worst.avg)})`) : null,
     h('div', { class: 'focus' }, h('b', {}, `${t('focusNext')}: `), focusText),
     r.thisWeek.rounds ? h('button', {
       class: 'btn btn-ghost small',
       onclick: async () => {
         const rows = [[t('rounds'), r.thisWeek.rounds], [t('minutesSpoken'), r.thisWeek.minutes]];
-        if (r.thisWeek.fillerRate != null) rows.push([t('m_fillers'), r.thisWeek.fillerRate]);
+        if (r.thisWeek.fillerRate != null) rows.push([t('m_fillers'), t.num(r.thisWeek.fillerRate)]);
         const blob = await drawShareCard({ title: t('shareWeekTitle'), rows, footer: 'Vantage Point' });
         await shareFile(blob, 'vantage-point-week.png', t('shareWeekTitle'));
       },
@@ -217,8 +219,8 @@ function wordsCard(app) {
     s.movers.length ? h('p', { class: 'muted small' }, s.hasBefore ? t('wordsMovers') : t('wordsNow')) : null,
     s.movers.map((m) => (s.hasBefore
       ? h('div', { class: 'week-row' }, h('span', {}, `“${m.word}”`),
-        h('b', { class: m.change < 0 ? 'good' : 'bad' }, `${m.before} → ${m.now} ${per} ${m.change < 0 ? '▼' : '▲'}`))
-      : h('div', { class: 'week-row' }, h('span', {}, `“${m.word}”`), h('b', {}, `${m.now} ${per}`)))),
+        h('b', { class: m.change < 0 ? 'good' : 'bad' }, `${t.num(m.before)} → ${t.num(m.now)} ${per} ${m.change < 0 ? '▼' : '▲'}`))
+      : h('div', { class: 'week-row' }, h('span', {}, `“${m.word}”`), h('b', {}, `${t.num(m.now)} ${per}`)))),
     s.vague ? h('p', { class: 'words-vague' }, t('wordsVague', s.vague.word, s.vague.count)) : null,
     swap ? h('p', { class: 'small' }, h('b', {}, `${t('wordsSwap')}: `), `“${s.vague.word}” → ${swap}`) : null,
     h('p', { class: 'muted small' }, t('wordsSttNote')));
@@ -269,7 +271,7 @@ export function renderProgress(app, _params, root) {
   if (last10.length >= 3 && prev10.length >= 3) {
     const diff = avg(last10) - avg(prev10);
     trend = h('p', { class: diff <= 0 ? 'good-text' : 'note' },
-      `${diff <= 0 ? '▼' : '▲'} ${Math.abs(diff).toFixed(1)} ${t('m_fillers')} ${diff <= 0 ? t('better') : t('worse')}`);
+      `${diff <= 0 ? '▼' : '▲'} ${fmtFixed(Math.abs(diff), app.lang)} ${t('m_fillers')} ${diff <= 0 ? t('better') : t('worse')}`);
   }
 
   const dateFmt = new Intl.DateTimeFormat(app.lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -317,7 +319,7 @@ export function renderProgress(app, _params, root) {
           h('summary', {},
             h('span', { class: 'hist-icon' }, ico(DRILL_ICON[e.drill])),
             h('span', { class: 'hist-main' }, h('b', {}, e.body), h('small', { class: 'muted' }, dateFmt.format(e.ts))),
-            h('span', { class: 'hist-meta' }, `${e.metrics.fillerRate}/min`)),
+            h('span', { class: 'hist-meta' }, `${t.num(e.metrics.fillerRate)}/min`)),
           h('p', { class: 'transcript small' }, e.transcript),
           e.coach ? h('p', { class: 'small' }, h('b', {}, `${t('improvement')}: `), e.coach.improvement) : null,
           e.coach ? h('p', { class: 'small muted' }, h('b', {}, `${t('stronger')}: `), e.coach.stronger_version) : null))))),

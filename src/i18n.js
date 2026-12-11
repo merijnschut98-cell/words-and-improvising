@@ -1,3 +1,4 @@
+import { fmtNum } from './core/numfmt.js';
 // UI strings. The practice language setting also sets the UI language.
 const STRINGS = {
   en: {
@@ -942,7 +943,7 @@ const STRINGS = {
     friendTryApp: 'Probeer Vantage Point zelf',
     friendRated: 'Een vriend heeft je ronde beoordeeld',
     friendUnknown: 'Deze beoordeling hoort niet bij een verzoek op deze telefoon.',
-    friendsCalib: (n, c, s, f) => `Vrienden (${n}): duidelijk ${c} · structuur ${s} · zelfverzekerd ${f}`,
+    friendsCalib: (n, c, s, f) => `Vrienden (${n}): duidelijk ${d(c)} · structuur ${d(s)} · zelfverzekerd ${d(f)}`,
     friendLatest: (d, c, s, f) => `Laatste${d ? ` (${d})` : ''}: duidelijk ${c} · structuur ${s} · zelfverzekerd ${f}`,
     weekTitle: 'Nieuwe week', weekLooking: 'Terugblik',
     weekRounds: (n, m) => (n ? `${n} ${n === 1 ? 'ronde' : 'rondes'} in de afgelopen 7 dagen, ${m ? `${m} ${m === 1 ? 'minuut' : 'minuten'}` : '<1 minuut'} gepraat.` : 'Geen rondes in de afgelopen 7 dagen.'),
@@ -1107,9 +1108,9 @@ const STRINGS = {
     skillsCoach: (n) => `Uit de scores van de coach over je laatste ${n} rondes met coach.`,
     skillsLocal: 'Geschat zonder coach: vloeiendheid uit stopwoorden, woordkeus uit woordvariatie. Helderheid en structuur (lichter) komen alleen uit je eigen beoordeling.',
     calibTitle: 'Hoe goed beoordeel je jezelf?',
-    calib_harsh: (g, n) => `Je geeft jezelf ${Math.abs(g)} lager dan de coach (laatste ${n} rondes). Je bent strenger voor jezelf dan nodig.`,
-    calib_fair: (g, n) => `Je eigen cijfer zit binnen ${Math.abs(g) || 0} van de coach (laatste ${n} rondes). Je schat jezelf goed in.`,
-    calib_generous: (g, n) => `Je geeft jezelf ${g} hoger dan de coach (laatste ${n} rondes). Luister eerst een opname terug voordat je jezelf beoordeelt.`,
+    calib_harsh: (g, n) => `Je geeft jezelf ${d(Math.abs(g))} lager dan de coach (laatste ${n} rondes). Je bent strenger voor jezelf dan nodig.`,
+    calib_fair: (g, n) => `Je eigen cijfer zit binnen ${d(Math.abs(g) || 0)} van de coach (laatste ${n} rondes). Je schat jezelf goed in.`,
+    calib_generous: (g, n) => `Je geeft jezelf ${d(g)} hoger dan de coach (laatste ${n} rondes). Luister eerst een opname terug voordat je jezelf beoordeelt.`,
     calibLocal_harsh: 'Je stopwoorden gingen omlaag, maar je eigen cijfer ging niet omhoog. Je bent meer vooruitgegaan dan je jezelf gunt.',
     calibLocal_fair: 'Je eigen cijfer beweegt mee met je stopwoorden. Je schat jezelf goed in.',
     calibLocal_generous: 'Je eigen cijfer ging omhoog terwijl je stopwoorden ook omhoog gingen. Luister eerst een opname terug voordat je jezelf beoordeelt.',
@@ -1149,9 +1150,9 @@ const STRINGS = {
     lbCheck_opening: 'Opening in één zin', lbCheck_fillers: 'Weinig stopwoorden', lbCheck_pace: 'Rustig tempo', lbCheck_ending: 'Duidelijk einde', lbCheck_voice: 'Variatie in je stem',
     lbHintFillers: (n) => `${n} geteld`, lbHintPace: (n) => `${n} woorden/min`,
     lbAfterQ: 'En nu je het gehoord hebt?',
-    lbGap_generous: (b, a, g) => `Voor het luisteren ${b}, erna ${a}: je gaf jezelf ${g} te hoog. Luister de volgende keer eerst.`,
-    lbGap_harsh: (b, a, g) => `Voor het luisteren ${b}, erna ${a}: het klonk ${g} beter dan je dacht.`,
-    lbGap_fair: (b, a) => `Voor het luisteren ${b}, erna ${a}: je schatte jezelf goed in.`,
+    lbGap_generous: (b, a, g) => `Voor het luisteren ${d(b)}, erna ${d(a)}: je gaf jezelf ${d(g)} te hoog. Luister de volgende keer eerst.`,
+    lbGap_harsh: (b, a, g) => `Voor het luisteren ${d(b)}, erna ${d(a)}: het klonk ${d(g)} beter dan je dacht.`,
+    lbGap_fair: (b, a) => `Voor het luisteren ${d(b)}, erna ${d(a)}: je schatte jezelf goed in.`,
     lbFixTitle: 'Eén punt voor de volgende ronde', lbFixHelp: 'Dit wordt de extra opdracht van je volgende ronde.',
     lbCompareTitle: 'Zelfde opdracht, eerder en nu', lbOld: 'Eerder', lbNew: 'Nu', lbFillerLegend: 'stopwoord',
     lbSave: 'Opslaan', lbSaved: 'Opgeslagen.', lbSavedFix: (m) => `Opgeslagen. Volgende ronde: ${m}.`,
@@ -1161,8 +1162,8 @@ const STRINGS = {
     lbKept: 'Bewaard op dit apparaat, onder Terugluisteren.',
     lbAskTitle: 'Je opnames bewaren?', lbAskBody: 'Terugluisteren is de snelste manier om te horen wat een luisteraar hoort. Met opnemen aan blijven je laatste 20 gesproken rondes op dit apparaat.',
     lbAskOn: 'Ja, opnemen', lbAskOff: 'Nu niet', lbAskYes: 'Opnemen staat aan. Je volgende ronde komt onder Terugluisteren.', lbAskNo: 'Prima. Je kunt het altijd aanzetten in Instellingen.',
-    calibListen_generous: (g, n) => `Na het terugluisteren geef je jezelf gemiddeld ${g} lager (${n}×). Luister eerst, beoordeel daarna.`,
-    calibListen_harsh: (g, n) => `Na het terugluisteren geef je jezelf gemiddeld ${Math.abs(g)} hoger (${n}×). Je klinkt beter dan je denkt.`,
+    calibListen_generous: (g, n) => `Na het terugluisteren geef je jezelf gemiddeld ${d(g)} lager (${n}×). Luister eerst, beoordeel daarna.`,
+    calibListen_harsh: (g, n) => `Na het terugluisteren geef je jezelf gemiddeld ${d(Math.abs(g))} hoger (${n}×). Je klinkt beter dan je denkt.`,
     calibListen_fair: (g, n) => `Terugluisteren verandert je cijfer nauwelijks (${n}×). Je schat jezelf goed in.`,
     mod_oneLine: 'Open in één zin', modHow_oneLine: 'Je eerste zin is het antwoord. Daarna het waarom.',
     mod_noFillers: 'Geen stopwoorden', modHow_noFillers: 'Pauzeer in plaats van eh. Minder dan 2 stopwoorden per minuut.',
@@ -1252,12 +1253,22 @@ const STRINGS = {
   },
 };
 
+const d = (n) => fmtNum(n, 'nl'); // nl templates: decimal comma
+const DECIMAL_KEYS = /^(pb_|weekFillers|challengeText$|lbHintPace$|voice_fact_(pace|phrases|pitch)$)/;
+
 export function translator(lang) {
   const table = STRINGS[lang] || STRINGS.en;
-  return (key, ...args) => {
+  const t = (key, ...args) => {
     const v = table[key] ?? STRINGS.en[key] ?? key;
-    return typeof v === 'function' ? v(...args) : v;
+    if (typeof v !== 'function') return v;
+    // Decimals follow the language (nl: comma). voice_fact_volume compares its
+    // second argument, so only its first is formatted.
+    if (DECIMAL_KEYS.test(key)) return v(...args.map((a) => fmtNum(a, lang)));
+    if (key === 'voice_fact_volume') return v(fmtNum(args[0], lang), ...args.slice(1));
+    return v(...args);
   };
+  t.num = (n) => fmtNum(n, lang);
+  return t;
 }
 
 export { STRINGS };
