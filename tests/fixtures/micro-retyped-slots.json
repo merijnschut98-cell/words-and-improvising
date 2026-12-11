@@ -22,6 +22,10 @@
     "eng.power.basics#r2": "85.5% chain efficiency sum (0.95 x 0.90), now: how the efficiency of a whole chain compares with its weakest link (lower, because the efficiencies multiply)",
     "eng.power.energy#r0": "300 kW x 100 h = 30,000 kWh base load sum, now: where to find the source of a weekend base load (a walk-round outside production hours, before any investment)",
     "eng.power.motors#r1": "4% slip sum ((1,500 - 1,440) / 1,500), now: what happens to the slip when the load rises (it grows, because more torque needs more rotor current)",
-    "eng.power.motors#r2": "72.4 Nm torque sum (11 kW at 1,450 rpm, power = torque x speed / 9,550), now: what a 10 to 1 gearbox does to speed and torque (speed down about ten times, torque up about ten times, minus losses)"
+    "eng.power.motors#r2": "72.4 Nm torque sum (11 kW at 1,450 rpm, power = torque x speed / 9,550), now: what a 10 to 1 gearbox does to speed and torque (speed down about ten times, torque up about ten times, minus losses)",
+    "eng.power.air#r0": "3 m3/min leak flow sum (25% x 12 m3/min), now: what a compressor that keeps running loaded when production is stopped tells you (air escapes through leaks)",
+    "eng.power.air#r1": "14% saving sum (2 bar x 7%), now: what lowering the network pressure from 8 to 6 bar does to the compressor energy (about 14% less, and the leaks shrink too)",
+    "eng.power.hydraulics#r0": "30 kN force sum (150 bar on 2,000 mm2), now: what the cylinder force depends on (oil pressure and piston area)",
+    "eng.power.hydraulics#r1": "50 mm/s speed sum (0.0005 m3/s on 0.01 m2), now: what the piston speed depends on (flow divided by piston area)"
   }
 }

@@ -1521,34 +1521,66 @@ export default {
           why: 'Het meeste wordt warmte in de compressor; lekken en drukverliezen nemen nog meer weg.',
         },
       ],
-      teach: [
-        'Perslucht (compressed air) is schoon en handig, en daarom zit het overal: cilinders, blaaspistolen, gereedschap, ventielen. Het is ook de duurste manier om energie in een fabriek rond te brengen.\n\nEen compressor perst buitenlucht samen tot zo’n 7 bar boven de atmosferische druk. Het grootste deel van zijn stroom wordt warmte; maar zo’n 10% doet nuttig werk bij de gebruiker. Warmteterugwinning, die warmte gebruiken voor warm water of ruimteverwarming, haalt daar een deel van terug. Blaas nooit perslucht op je huid of kleding.',
-        'Lekken zijn het grote verlies. In fabrieken zonder lekprogramma ontsnapt vaak 20 tot 30% van wat de compressor levert via koppelingen, slangen en ventielen.\n\nEen lektest laat het zien: kijk in het weekend, met de productie stil, hoeveel van de tijd de compressor nog in last draait, dus echt lucht samenperst. Dat deel van zijn levering is vooral lekkage. Ultrasone detectoren horen het sissen dat jij niet hoort; lekken labelen en repareren is een klassieke snelle winst.',
-        'Druk kost energie. De netdruk is de druk die de compressoren in de leidingen houden. Elke bar extra kost ruwweg 7% meer compressorenergie (schattingen lopen van zo’n 6 tot 8%), en elk lek wordt er groter door.\n\nVeel fabrieken draaien op 7 of 8 bar omdat één machine dat nodig heeft. Los die machine lokaal op (een booster, een kleine extra compressor voor die machine; een dikkere aanvoerleiding; een lokaal buffervat) en verlaag het hele net.',
-        'Lucht moet schoon en droog zijn: water en olie beschadigen ventielen en cilinders. Een droger na de compressor haalt het water eruit, anders verzamelt condenswater zich in de leidingen; filters halen olie en stof eruit.\n\nVóór elke machine zit een verzorgingseenheid (FRL: filter, regelaar, olienevelaar): die filtert nog eens, zet de druk die de machine nodig heeft, en voegt een olienevel toe waar componenten erom vragen. Veel moderne componenten draaien zonder olienevelaar.',
-        'Oneigenlijk gebruik is het derde verlies: open blaaspijpjes, koelen met lucht, vacuüm maken met perslucht, terwijl een elektrische ventilator, blower of vacuümpomp een fractie van de energie zou gebruiken.\n\nExperts discussiëren over de beste eerste stap: zuinigere compressoren met toerenregeling, of minder vraag. De vraag verlagen is meestal goedkoper. De scherpe vraag tijdens een rondgang: “Waarvoor is deze lucht, en wat kan dat zonder perslucht?”',
+      parts: [
+        {
+          id: 'cost',
+          title: 'Waarom perslucht duur is',
+          teach: [
+            'Perslucht (compressed air) is schoon en handig, en daarom zit het overal: cilinders, blaaspistolen, gereedschap, ventielen. Het is ook de duurste manier om energie in een fabriek rond te brengen.\n\nEen compressor perst buitenlucht samen tot zo’n 7 bar boven de atmosferische druk. Het grootste deel van zijn stroom wordt warmte; maar zo’n 10% doet nuttig werk bij de gebruiker. Warmteterugwinning, die warmte gebruiken voor warm water of ruimteverwarming, haalt daar een deel van terug. Blaas nooit perslucht op je huid of kleding.',
+          ],
+          film: true,
+          ask: ['r4'],
+        },
+        {
+          id: 'leaks',
+          title: 'Lekken vinden met de weekendtest',
+          teach: [
+            'Lekken zijn het grote verlies. In fabrieken zonder lekprogramma ontsnapt vaak 20 tot 30% van wat de compressor levert via koppelingen, slangen en ventielen.\n\nEen lektest laat het zien: kijk in het weekend, met de productie stil, hoeveel van de tijd de compressor nog in last draait, dus echt lucht samenperst. Dat deel van zijn levering is vooral lekkage. Ultrasone detectoren horen het sissen dat jij niet hoort; lekken labelen en repareren is een klassieke snelle winst.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW levert in last 10 m³ lucht per minuut en draait 40% van de tijd in last. De lekkage is dus zo’n 4 m³ per minuut, en de lekken lopen het hele jaar door, 8.760 uur: 75 kW × 40% × 8.760 uur is zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en het vermogen in nullast tellen we nog niet eens mee. Een ronde lekken zoeken en repareren kost meestal een paar duizend euro.\n\nDe lekken eerst. Ze kosten zo’n €39.000 per jaar en de reparatie een paar duizend euro, dus dat verdient zich snel terug.\n\nZet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
+          },
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'pressure',
+          title: 'Druk kost energie',
+          teach: [
+            'Druk kost energie. De netdruk is de druk die de compressoren in de leidingen houden. Elke bar extra kost ruwweg 7% meer compressorenergie (schattingen lopen van zo’n 6 tot 8%), en elk lek wordt er groter door.\n\nVeel fabrieken draaien op 7 of 8 bar omdat één machine dat nodig heeft. Los die machine lokaal op (een booster, een kleine extra compressor voor die machine; een dikkere aanvoerleiding; een lokaal buffervat) en verlaag het hele net.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'quality',
+          title: 'Schone en droge lucht',
+          teach: [
+            'Lucht moet schoon en droog zijn: water en olie beschadigen ventielen en cilinders. Een droger na de compressor haalt het water eruit, anders verzamelt condenswater zich in de leidingen; filters halen olie en stof eruit.\n\nVóór elke machine zit een verzorgingseenheid (FRL: filter, regelaar, olienevelaar): die filtert nog eens, zet de druk die de machine nodig heeft, en voegt een olienevel toe waar componenten erom vragen. Veel moderne componenten draaien zonder olienevelaar.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'misuse',
+          title: 'Oneigenlijk gebruik',
+          teach: [
+            'Oneigenlijk gebruik is het derde verlies: open blaaspijpjes, koelen met lucht, vacuüm maken met perslucht, terwijl een elektrische ventilator, blower of vacuümpomp een fractie van de energie zou gebruiken.\n\nExperts discussiëren over de beste eerste stap: zuinigere compressoren met toerenregeling, of minder vraag. De vraag verlagen is meestal goedkoper. De scherpe vraag tijdens een rondgang: “Waarvoor is deze lucht, en wat kan dat zonder perslucht?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW, die in last 10 m³ lucht per minuut levert, draait 40% van de tijd in last. De lekkage is dus zo’n 40% × 10 = 4 m³ per minuut.\n\nLekken lopen het hele jaar door. Als we 75 kW nemen als wat hij in last opneemt: 75 kW × 40% × 8.760 uur = zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en dan tellen we het vermogen in nullast, draaien zonder samen te persen, nog niet eens mee.\n\nEen ronde lekken zoeken en repareren kost meestal een paar duizend euro. Zet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
-      },
       said: 'Wat engineers zeggen: “Zaterdag, alles stil, en de compressor zit nog veertig procent van de tijd in last. Dat is onze lekrekening.”',
       recall: [
         {
-          q: 'Weekendtest: de productie ligt stil en niks zou lucht moeten gebruiken. De compressor levert in last 12 m³ per minuut en draait 25% van de tijd in last. Hoe groot is de gemiddelde lekkage, in m³ per minuut?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'm³/min',
-          hint: 'Vermenigvuldig de levering in last met het deel van de tijd dat de compressor in last draait.',
-          why: '25% × 12 = 3 m³ per minuut, en dat lekt allemaal weg.',
+          q: 'De productie ligt stil, maar de compressor draait nog regelmatig in last. Wat vertelt dat je?',
+          options: ['De compressor staat op een te hoge druk afgesteld', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
+          answer: 'Er ontsnapt lucht door lekken, want niemand gebruikt hem',
+          why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
         },
         {
-          q: 'De netdruk gaat van 8 naar 6 bar. Reken met ruwweg 7% compressorenergie per bar. Hoeveel compressorenergie bespaar je ongeveer, in procent?',
-          number: 14,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Vermenigvuldig de drukverlaging in bar met de besparing per bar.',
-          why: '2 bar × 7% per bar = zo’n 14%.',
+          q: 'De netdruk gaat omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met de compressorenergie?',
+          options: ['Het daalt met zo’n 14%, en de lekken worden ook kleiner', 'Het blijft gelijk, want de compressor levert hetzelfde volume', 'Het stijgt, want de compressor moet langer draaien', 'Het daalt een paar procent, maar de lekken blijven even groot'],
+          answer: 'Het daalt met zo’n 14%, en de lekken worden ook kleiner',
+          why: 'Elke bar kost ruwweg 7% compressorenergie; twee bar lager is dus zo’n 14% minder, en bij lagere druk lekt er ook minder weg.',
         },
         {
           q: 'Wat is het duidelijkste teken van een groot lekprobleem?',
@@ -1561,6 +1593,36 @@ export default {
           options: ['Het hele net voor de zekerheid op 8 bar houden', 'Die machine lokaal boosten, de rest verlagen', 'Het net naar 9 bar zetten voor wat marge', 'Een tweede compressor zodat 8 bar blijft'],
           answer: 'Die machine lokaal boosten, de rest verlagen',
           why: 'Een booster of dikkere aanvoerleiding voor die ene machine laat het net zakken; één veeleisende gebruiker hoort niet de druk, en de energiekosten, van de hele fabriek te bepalen.',
+        },
+        {
+          q: 'Perslucht is schoon en handig. Waarom kijkt een energiespecialist er toch kritisch naar?',
+          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Het vraagt veel meer ruimte dan elektrische aandrijving', 'Cilinders slijten er sneller door dan door olie'],
+          answer: 'Het is de duurste manier om energie in een fabriek rond te brengen',
+          why: 'Veel van de energie wordt warmte en lekt weg, daarom is perslucht de duurste utility. Het gemak zit juist in het overal gebruiken.',
+        },
+        {
+          q: 'Condenswater verzamelt zich in de leidingen en tast ventielen en cilinders aan. Wat helpt het meest?',
+          options: ['Een grotere compressor die meer lucht levert', 'Een hogere netdruk zodat het water wegblaast', 'Een filter vóór de compressor op de aanzuigleiding', 'Een droger na de compressor'],
+          answer: 'Een droger na de compressor',
+          why: 'Een droger na de compressor haalt het water eruit; filters halen olie en stof eruit. Meer druk of een grotere compressor lost niets op.',
+        },
+        {
+          q: 'Koppel elk oneigenlijk gebruik van perslucht aan het zuinigere alternatief.',
+          kind: 'match',
+          pairs: [
+            ['Koelen met perslucht', 'Een elektrische ventilator'],
+            ['Een open blaaspijpje', 'Een blower'],
+            ['Vacuüm maken met perslucht', 'Een vacuümpomp'],
+          ],
+          why: 'Ventilator, blower en vacuümpomp gebruiken een fractie van de energie van dezelfde taak met perslucht.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om perslucht zuiniger te maken in de goede volgorde.',
+          kind: 'order',
+          items: ['Doe een weekendtest om de lekkage te meten', 'Zoek en repareer de lekken', 'Zet de netdruk een bar lager', 'Vervang oneigenlijk gebruik door een blower of ventilator'],
+          why: 'Meet eerst wat er weglekt, repareer dat, verlaag dan de druk en pak daarna het oneigenlijk gebruik aan. Lagere druk op een lekkend net is minder winst.',
         },
       ],
       situation: {
@@ -1596,34 +1658,66 @@ export default {
           why: '200 bar = 20 N/mm²; 20 × 7.854 = 157.080 N, ongeveer 157 kN.',
         },
       ],
-      teach: [
-        'Hydrauliek gebruikt olie onder hoge druk, meestal 100 tot 350 bar, om grote krachten te maken in een kleine ruimte: persen, spuitgietmachines, graafmachines, heftafels.\n\nKracht = druk × zuigeroppervlak. 1 bar is 0,1 N/mm², dus 200 bar op een zuiger met een boring van 100 mm, de binnendiameter van de cilinder (oppervlak 7.854 mm²), geeft zo’n 157 kN, het gewicht van 16 ton.',
-        'Een hydraulische pomp (tandwiel-, schoepen- of zuigerpomp) maakt het debiet (flow), de liters per minuut; de belasting maakt de druk. Ventielen sturen de olie. Een stuurventiel kiest waar de olie heen gaat: uit of terug. Een drukbegrenzingsventiel begrenst de druk door boven een ingestelde waarde naar de tank te openen. Smoorventielen bepalen de snelheid.\n\nCilindersnelheid = debiet / zuigeroppervlak. Een versleten pomp of een lekkend ventiel verliest debiet, en de cilinder wordt trager.',
-        'Een accumulator is een vat met een blaas of zuiger met gas erin, dat olie onder druk opslaat: voor snelle bewegingen, of om druk te houden bij een stroomstoring. Hij blijft onder druk als de pomp stilstaat.\n\nEen machine veilig stellen voor onderhoud betekent dus ook de accumulator drukloos maken, en opgeheven lasten ondersteunen of laten zakken. Check dat de manometer op nul staat voordat je iets opendraait.',
-        'Vervuiling is de grootste vijand: de meeste hydraulische storingen zijn terug te voeren op vuil, water of lucht in de olie. Reinheid wordt uitgedrukt volgens ISO 4406 met drie getallen, zoals 18/16/13: het aantal deeltjes per milliliter groter dan 4, 6 en 14 micrometer. Eén stap lager halveert dat aantal ruwweg, dus lager is schoner.\n\nGoede praktijk: filters gekozen op een streefcode, afgesloten ontluchters (breathers, de luchtopeningen op de tank), olieanalyse, en nooit bijvullen uit een open vat.',
-        'Warmte is de tweede vijand. Elk drukverlies over een ventiel wordt warmte. Olie die steeds boven zo’n 60 °C draait, veroudert snel en afdichtingen verharden; een gangbare vuistregel zegt dat de levensduur van olie ruwweg halveert per 10 °C warmer.\n\nLekken zijn een veiligheidsrisico: een speldenprikstraal kan olie onder de huid spuiten, ook bij bescheiden druk. Zo’n injectieletsel lijkt een prikje, maar kan een vinger of hand kosten: altijd een medisch spoedgeval. Voel nooit met je hand naar lekken; gebruik een stuk karton.',
+      parts: [
+        {
+          id: 'force',
+          title: 'De kracht van druk',
+          teach: [
+            'Hydrauliek gebruikt olie onder hoge druk, meestal 100 tot 350 bar, om grote krachten te maken in een kleine ruimte: persen, spuitgietmachines, graafmachines, heftafels.\n\nKracht = druk × zuigeroppervlak. 1 bar is 0,1 N/mm², dus 200 bar op een zuiger met een boring van 100 mm, de binnendiameter van de cilinder (oppervlak 7.854 mm²), geeft zo’n 157 kN, het gewicht van 16 ton.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'pump',
+          title: 'Pomp, ventielen en snelheid',
+          teach: [
+            'Een hydraulische pomp (tandwiel-, schoepen- of zuigerpomp) maakt het debiet (flow), de liters per minuut; de belasting maakt de druk. Ventielen sturen de olie. Een stuurventiel kiest waar de olie heen gaat: uit of terug. Een drukbegrenzingsventiel begrenst de druk door boven een ingestelde waarde naar de tank te openen. Smoorventielen bepalen de snelheid.\n\nCilindersnelheid = debiet / zuigeroppervlak. Een versleten pomp of een lekkend ventiel verliest debiet, en de cilinder wordt trager.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'accumulator',
+          title: 'De accumulator',
+          teach: [
+            'Een accumulator is een vat met een blaas of zuiger met gas erin, dat olie onder druk opslaat: voor snelle bewegingen, of om druk te houden bij een stroomstoring. Hij blijft onder druk als de pomp stilstaat.\n\nEen machine veilig stellen voor onderhoud betekent dus ook de accumulator drukloos maken, en opgeheven lasten ondersteunen of laten zakken. Check dat de manometer op nul staat voordat je iets opendraait.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'dirt',
+          title: 'Vervuiling in de olie',
+          teach: [
+            'Vervuiling is de grootste vijand: de meeste hydraulische storingen zijn terug te voeren op vuil, water of lucht in de olie. Reinheid wordt uitgedrukt volgens ISO 4406 met drie getallen, zoals 18/16/13: het aantal deeltjes per milliliter groter dan 4, 6 en 14 micrometer. Eén stap lager halveert dat aantal ruwweg, dus lager is schoner.\n\nGoede praktijk: filters gekozen op een streefcode, afgesloten ontluchters (breathers, de luchtopeningen op de tank), olieanalyse, en nooit bijvullen uit een open vat.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmte en olieleven',
+          teach: [
+            'Warmte is de tweede vijand. Elk drukverlies over een ventiel wordt warmte. Olie die steeds boven zo’n 60 °C draait, veroudert snel en afdichtingen verharden; een gangbare vuistregel zegt dat de levensduur van olie ruwweg halveert per 10 °C warmer.\n\nLekken zijn een veiligheidsrisico: een speldenprikstraal kan olie onder de huid spuiten, ook bij bescheiden druk. Zo’n injectieletsel lijkt een prikje, maar kan een vinger of hand kosten: altijd een medisch spoedgeval. Voel nooit met je hand naar lekken; gebruik een stuk karton.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een perscilinder met een boring van 125 mm moet snel uitschuiven, gevoed door een pomp van 60 liter per minuut. Dat zuigeroppervlak is zo’n 12.272 mm², oftewel 0,01227 m², en 60 liter per minuut is 0,001 m³ per seconde. De cilinder zou dus zo’n 81 mm/s moeten halen. Gemeten: 60 mm/s, en de olie is 70 °C.\n\nEen kwart van het debiet komt niet bij de cilinder aan. Waarschijnlijke oorzaken: een versleten pomp die inwendig lekt, of een drukbegrenzingsventiel dat te vroeg opent.\n\nAllebei maken ze van het verloren debiet warmte, en dat verklaart de hete olie.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een perscilinder met een boring van 125 mm moet snel uitschuiven, gevoed door een pomp van 60 liter per minuut. Zuigeroppervlak: π / 4 × 125² ≈ 12.272 mm² = 0,01227 m². Debiet: 60 liter per minuut = 0,001 m³ per seconde.\n\nVerwachte snelheid: 0,001 / 0,01227 = 0,081 m/s, zo’n 81 mm/s. Gemeten: 60 mm/s, en de olie is 70 °C. Een kwart van het debiet komt dus niet bij de cilinder aan.\n\nWaarschijnlijke oorzaken: een versleten pomp die inwendig lekt, of een drukbegrenzingsventiel dat te vroeg opent. Allebei maken ze van het verloren debiet warmte, en dat verklaart de hete olie.',
-      },
       said: 'Wat engineers zeggen: “De cilinder is traag en de olie is heet. Dat debiet gaat ergens heen: versleten pomp of een overdrukventiel dat doorlaat.”',
       recall: [
         {
-          q: 'Een cilinder heeft een zuigeroppervlak van 2.000 mm² en werkt op 150 bar. 1 bar = 0,1 N/mm². Welke kracht geeft hij, in kN?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'kN',
-          hint: 'Reken bar eerst om naar N/mm², vermenigvuldig met het oppervlak, en zet newton om in kN.',
-          why: '150 bar = 15 N/mm²; 15 × 2.000 = 30.000 N = 30 kN.',
+          q: 'Waar hangt de kracht af die een hydraulische cilinder kan leveren?',
+          options: ['Het debiet van de pomp en de viscositeit van de olie', 'De inhoud van de tank en het toerental van de pomp', 'De slaglengte van de cilinder en de olietemperatuur', 'De druk van de olie en het zuigeroppervlak'],
+          answer: 'De druk van de olie en het zuigeroppervlak',
+          why: 'Kracht is druk maal oppervlak: met 150 bar en 2.000 mm² krijg je 30 kN. Het debiet bepaalt de snelheid, niet de kracht.',
         },
         {
-          q: 'Een cilinder heeft een zuigeroppervlak van 0,01 m². De pomp stuurt er 0,0005 m³ per seconde in, het hele debiet. Hoe snel beweegt de zuiger, in mm per seconde?',
-          number: 50,
-          tolerance: 1,
-          unit: 'mm/s',
-          hint: 'Deel het debiet door het oppervlak voor meter per seconde, en reken om naar mm.',
-          why: 'Snelheid = debiet / oppervlak = 0,0005 / 0,01 = 0,05 m/s = 50 mm/s.',
+          q: 'Waar hangt de snelheid van de zuiger van een hydraulische cilinder vooral van af?',
+          options: ['Het debiet dat erin gaat, gedeeld door het zuigeroppervlak', 'De druk waarop het drukbegrenzingsventiel is afgesteld', 'De viscositeit van de olie in de tank', 'Het gewicht van de last op de zuiger'],
+          answer: 'Het debiet dat erin gaat, gedeeld door het zuigeroppervlak',
+          why: 'Snelheid is debiet gedeeld door oppervlak: 0,0005 m³/s op 0,01 m² geeft 50 mm/s. De last bepaalt de druk, niet de snelheid.',
         },
         {
           q: 'Wat bepaalt in een hydraulisch systeem de druk?',
@@ -1636,6 +1730,27 @@ export default {
           options: ['Niks meer, het systeem is nu veilig', 'De accumulator drukloos maken', 'Eerst alle olie uit de tank aftappen', 'Eerst de retourfilters vervangen'],
           answer: 'De accumulator drukloos maken',
           why: 'Een accumulator houdt olie onder druk als de pomp stilstaat en kan delen laten bewegen of olie laten spuiten. Opgeheven lasten moet je ook ondersteunen of laten zakken.',
+        },
+        {
+          q: 'Welke uitspraken over olievervuiling en de reinheidscode ISO 4406 kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een hoger getal in de code betekent schonere olie', 'De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De code geeft de viscositeitsklasse van de olie', 'De meeste storingen komen van vuil, water of lucht in de olie'],
+          answers: ['De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De meeste storingen komen van vuil, water of lucht in de olie'],
+          why: 'De drie getallen tellen deeltjes groter dan 4, 6 en 14 micrometer; lager is schoner. Vervuiling is de grootste vijand van een hydraulisch systeem.',
+        },
+        {
+          q: 'Een hydraulische installatie gaat van olie op 45 °C naar olie op 65 °C. Wat zegt de vuistregel over de levensduur van de olie?',
+          options: ['Hij verdubbelt, want de hydraulische olie wordt dunner', 'Hij blijft gelijk, ook de afdichtingen lijden niet', 'Hij wordt ruwweg een kwart', 'Hij halveert, want de olie wordt 20 °C warmer'],
+          answer: 'Hij wordt ruwweg een kwart',
+          why: 'De levensduur halveert ruwweg per 10 °C warmer; 20 °C erbij betekent twee keer halveren, dus een kwart. Warmte is de tweede vijand na vuil.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen voor veilig onderhoud aan een hydraulische machine in de goede volgorde.',
+          kind: 'order',
+          items: ['Zet de pomp uit en vergrendel hem', 'Laat de druk van de accumulator af', 'Ondersteun of laat verhoogde lasten zakken', 'Stel vast dat er geen druk meer staat en begin met het werk'],
+          why: 'Een accumulator en een opgetilde last houden energie vast nadat de pomp stilstaat. Pas als alles is afgelaten en ondersteund, is het veilig.',
         },
       ],
       situation: {
@@ -1670,28 +1785,61 @@ export default {
           why: 'In last/nullast draait de compressor een groot deel van de tijd in nullast, en trekt dan nog steeds een flink deel van zijn vermogen.',
         },
       ],
-      teach: [
-        'Specifiek vermogen (specific power) is het elektrisch vermogen per hoeveelheid geleverde lucht: kW per m³/min vrije lucht bij een opgegeven druk. Een goede schroefcompressor op zo’n 7 bar heeft ruwweg 6 tot 7 kW per m³/min nodig (Amerikaans DOE-materiaal rekent vaak met zo’n 18 kW per 100 cfm, hetzelfde). Hele systemen zitten vaak flink hoger.\n\nBij 6,5 kW per m³/min kost één kubieke meter 6,5 / 60 = zo’n 0,11 kWh, minder dan €0,02 bij €0,15. Weinig per m³, maar fabrieken gebruiken er miljoenen.',
-        'Nullastbedrijf (unloaded running) is een vasttoerige compressor die draait zonder samen te persen, wachtend tot de druk zakt. Hij trekt dan nog ruwweg 25 tot 35% van zijn vollastvermogen. Een compressor die de helft van zijn uren in nullast draait, verspilt veel.\n\nEen toerengeregelde compressor (VSD compressor), een met een frequentieregelaar, volgt in plaats daarvan de vraag. De gebruikelijke beste opstelling: vasttoerige compressoren vol belast voor de basis, één toerengeregelde compressor die daarbovenop bijregelt, en een masterregeling die ze aanstuurt.',
-        'Een persluchtvat (air receiver) is een opslagtank na de compressoren. Het vangt korte pieken op, laat de compressoren langere, rustigere cycli draaien en houdt de druk stabiel.\n\nDrukverlies is het andere systeemverlies: drogers, filters en dunne leidingen nemen elk een deel. Volgens DOE-richtlijnen hoort het verlies van compressor tot gebruiker ruim onder 10% van de compressordruk te blijven. Meet tegelijk bij de compressor en aan het eind van het net.',
-        'ISO 8573-1 deelt luchtkwaliteit in met drie getallen: vaste deeltjes, water en olie, geschreven als 1.4.1. Waterklasse 4 betekent een drukdauwpunt (pressure dew point) van +3 °C, typisch voor een koeldroger; klasse 2 betekent −40 °C, en daarvoor heb je een adsorptiedroger nodig die een deel van de lucht gebruikt om zichzelf te regenereren.\n\nSpecificeer wat elke gebruiker nodig heeft. De hele fabriek drogen tot −40 °C voor één gevoelige machine kost elk uur van het jaar energie.',
-        'Het grootste deel van wat een compressor opneemt, wordt warmte. Verwarmt de warme lucht van een luchtgekoelde schroefcompressor een ruimte, dan noemt het DOE-factsheet terugwinning van 80 tot 90% van die warmte gangbaar; water verwarmen haalt meestal 50 tot 60%.\n\nISO 11011 beschrijft hoe je een persluchtsysteem beoordeelt. Experts zijn het eens over eerst meten: log vermogen, debiet en druk een of twee weken voor het vraagprofiel. Een scherpe vraag: “Wat is ons specifiek vermogen, en hoeveel uur draait elke compressor in nullast?”',
+      parts: [
+        {
+          id: 'specific',
+          title: 'Specifiek vermogen',
+          teach: [
+            'Specifiek vermogen (specific power) is het elektrisch vermogen per hoeveelheid geleverde lucht: kW per m³/min vrije lucht bij een opgegeven druk. Een goede schroefcompressor op zo’n 7 bar heeft ruwweg 6 tot 7 kW per m³/min nodig (Amerikaans DOE-materiaal rekent vaak met zo’n 18 kW per 100 cfm, hetzelfde). Hele systemen zitten vaak flink hoger.\n\nBij 6,5 kW per m³/min kost één kubieke meter 6,5 / 60 = zo’n 0,11 kWh, minder dan €0,02 bij €0,15. Weinig per m³, maar fabrieken gebruiken er miljoenen.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'unloaded',
+          title: 'Nullastbedrijf',
+          teach: [
+            'Nullastbedrijf (unloaded running) is een vasttoerige compressor die draait zonder samen te persen, wachtend tot de druk zakt. Hij trekt dan nog ruwweg 25 tot 35% van zijn vollastvermogen. Een compressor die de helft van zijn uren in nullast draait, verspilt veel.\n\nEen toerengeregelde compressor (VSD compressor), een met een frequentieregelaar, volgt in plaats daarvan de vraag. De gebruikelijke beste opstelling: vasttoerige compressoren vol belast voor de basis, één toerengeregelde compressor die daarbovenop bijregelt, en een masterregeling die ze aanstuurt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'receiver',
+          title: 'Het persluchtvat',
+          teach: [
+            'Een persluchtvat (air receiver) is een opslagtank na de compressoren. Het vangt korte pieken op, laat de compressoren langere, rustigere cycli draaien en houdt de druk stabiel.\n\nDrukverlies is het andere systeemverlies: drogers, filters en dunne leidingen nemen elk een deel. Volgens DOE-richtlijnen hoort het verlies van compressor tot gebruiker ruim onder 10% van de compressordruk te blijven. Meet tegelijk bij de compressor en aan het eind van het net.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'quality',
+          title: 'Luchtkwaliteit en drogers',
+          teach: [
+            'ISO 8573-1 deelt luchtkwaliteit in met drie getallen: vaste deeltjes, water en olie, geschreven als 1.4.1. Waterklasse 4 betekent een drukdauwpunt (pressure dew point) van +3 °C, typisch voor een koeldroger; klasse 2 betekent −40 °C, en daarvoor heb je een adsorptiedroger nodig die een deel van de lucht gebruikt om zichzelf te regenereren.\n\nSpecificeer wat elke gebruiker nodig heeft. De hele fabriek drogen tot −40 °C voor één gevoelige machine kost elk uur van het jaar energie.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmteterugwinning',
+          teach: [
+            'Het grootste deel van wat een compressor opneemt, wordt warmte. Verwarmt de warme lucht van een luchtgekoelde schroefcompressor een ruimte, dan noemt het DOE-factsheet terugwinning van 80 tot 90% van die warmte gangbaar; water verwarmen haalt meestal 50 tot 60%.\n\nISO 11011 beschrijft hoe je een persluchtsysteem beoordeelt. Experts zijn het eens over eerst meten: log vermogen, debiet en druk een of twee weken voor het vraagprofiel. Een scherpe vraag: “Wat is ons specifiek vermogen, en hoeveel uur draait elke compressor in nullast?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een compressorruimte heeft twee vasttoerige schroefcompressoren van 90 kW in last/nullast. Twee weken loggen: de vraag is gemiddeld 14 m³ per minuut, en samen trekken ze gemiddeld 140 kW. Dat is 10 kW per m³/min. Een goed geregeld systeem met een toerengeregelde bijregelaar haalt zo’n 7 kW per m³/min, dus 98 kW voor dezelfde lucht. Ze draaien zo’n 8.000 uur per jaar. Dat scheelt 42 kW: zo’n 336.000 kWh, ruwweg €50.000 per jaar bij €0,15 per kWh.',
+            ask: 'Wat doe je eerst: de bijregelaar kiezen of de lekken aanpakken, en waarom?',
+            reveal: 'Los eerst de lekken op. Dan krimpt die 14 m³/min, en de bijregelaar kies je op wat overblijft.\n\nAnders koop je een machine voor lucht die straks niet meer nodig is.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een compressorruimte heeft twee vasttoerige schroefcompressoren van 90 kW in last/nullast. Twee weken loggen: de vraag is gemiddeld 14 m³ per minuut, en samen trekken ze gemiddeld 140 kW. Ze draaien zo’n 8.000 uur per jaar. Een goed geregeld systeem met een toerengeregelde bijregelaar zou zo’n 7 kW per m³/min halen. Stroom kost €0,15 per kWh.',
-        ask: 'Wat is het specifiek vermogen nu, en wat kan de ruimte per jaar besparen bij 7 kW per m³/min?',
-        reveal: 'Nu 140 / 14 = 10 kW per m³/min. Bij 7 kW per m³/min vraagt dezelfde 14 m³/min 98 kW.\n\nBesparing 42 kW × 8.000 uur = 336.000 kWh, zo’n €50.000 per jaar. Los eerst de lekken op, dan krimpt die 14 m³/min, en kies daarna de toerengeregelde bijregelaar op wat overblijft.',
-      },
       said: 'Wat engineers zeggen: “Tien kilowatt per kuub. De halve ruimte draait in nullast. Lekken eruit, dan één toerengeregelde als bijregelaar en een masterregeling.”',
       recall: [
         {
-          q: 'Een compressorruimte trekt gemiddeld 120 kW en levert 16 m³ vrije lucht per minuut. Wat is het specifiek vermogen, in kW per m³/min?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'kW per m³/min',
-          hint: 'Deel het gemiddelde elektrisch vermogen door het gemiddelde geleverde luchtdebiet.',
-          why: '120 / 16 = 7,5 kW per m³/min.',
+          q: 'Een compressorruimte meet als geheel 12 kW per m³/min, terwijl een goede schroefcompressor op 7 bar 6 tot 7 nodig heeft. Wat is de meest waarschijnlijke oorzaak van het gat?',
+          options: ['Nullast, lekken en een slechte regeling kosten veel vermogen', 'Schroefcompressoren halen als hele ruimte nu eenmaal zo’n 12', 'De stroomprijs in de compressorruimte is hoog', 'Het kW per m³/min van een ruimte is niet te vergelijken met dat van een compressor'],
+          answer: 'Nullast, lekken en een slechte regeling kosten veel vermogen',
+          why: 'Een hele ruimte zit vaak flink boven de waarde van de compressor zelf. Het verschil zit in nullast, lekken, druk en regeling; de stroomprijs speelt geen rol in kW per m³/min.',
         },
         {
           q: 'Wat trekt een vasttoerige compressor terwijl hij in nullast draait?',
@@ -1706,12 +1854,31 @@ export default {
           why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan.',
         },
         {
-          q: 'Een systeem heeft een specifiek vermogen van 6 kW per m³/min. Stroom kost €0,15 per kWh. Wat kost 1.000 m³ perslucht, in euro?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '€',
-          hint: 'Specifiek vermogen gedeeld door 60 geeft kWh per kubieke meter; schaal op naar het volume en vermenigvuldig met de prijs.',
-          why: '6 / 60 = 0,1 kWh per m³; × 1.000 = 100 kWh; × €0,15 = €15.',
+          q: 'Systeem A levert lucht tegen 6 kW per m³/min, systeem B tegen 9. De stroomprijs is gelijk. Wat klopt?',
+          options: ['Systeem B kost per m³ lucht ongeveer 9% meer', 'Systeem B kost per m³ lucht ongeveer de helft meer', 'Beide kosten evenveel, ze leveren dezelfde lucht', 'Systeem A kost meer, want het is zuiniger gebouwd'],
+          answer: 'Systeem B kost per m³ lucht ongeveer de helft meer',
+          why: 'De kosten per m³ volgen het specifiek vermogen: 9 / 6 = 1,5, dus ruim de helft meer voor dezelfde lucht.',
+        },
+        {
+          q: 'Welke uitspraken over een persluchtvat na de compressoren kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het maakt de lucht droog genoeg voor ISO-waterklasse 2', 'Het vangt korte pieken in de vraag op', 'Het vervangt de compressor als die uitvalt', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
+          answers: ['Het vangt korte pieken in de vraag op', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
+          why: 'Een persluchtvat is een opslagtank na de compressoren. Het droogt de lucht niet en maakt er ook geen lucht bij; het dempt pieken en houdt de druk stabiel.',
+        },
+        {
+          q: 'Een bedrijf wil de warmte van een luchtgekoelde schroefcompressor gebruiken om water te verwarmen. Hoeveel van die warmte haalt dat gangbaar terug?',
+          options: ['Zo’n 10 tot 20%', 'Zo’n 50 tot 60%', 'Zo’n 80 tot 90%', 'Zo’n 100%'],
+          answer: 'Zo’n 50 tot 60%',
+          why: 'Water verwarmen haalt meestal 50 tot 60% terug; de warme lucht zelf voor het verwarmen van een ruimte haalt 80 tot 90%. Het grootste deel van wat een compressor opneemt, wordt warmte.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen voor een compressorruimte in de goede volgorde.',
+          kind: 'order',
+          items: ['Log vraag en vermogen over een paar weken', 'Los de lekken op', 'Kies de toerengeregelde bijregelaar op wat overblijft', 'Kijk of de warmte terug te winnen is'],
+          why: 'Eerst meten wat je hebt, dan de vraag verkleinen, dan pas de machine kiezen. Warmteterugwinning komt als laatste, op de uren die overblijven.',
         },
       ],
       situation: {
@@ -1745,19 +1912,54 @@ export default {
           why: 'De toevoer dichtdraaien maakt leidingen en cilinders niet leeg; ingesloten lucht kan een last vasthouden, of plotseling laten bewegen.',
         },
       ],
-      teach: [
-        'ISO 4413 (hydrauliek) en ISO 4414 (pneumatiek) geven de algemene regels en veiligheidseisen voor vloeistof- en luchtaandrijvingen (fluid power). Machinebouwers gebruiken ze om aan de EU-machineregels te voldoen: de Machinerichtlijn, die vanaf 20 januari 2027 wordt vervangen door de Machineverordening (EU) 2023/1230.\n\nDe kern: geen onverwachte beweging, een manier om elke drukbron te scheiden en af te laten, onderdelen die de hoogste druk aankunnen, en bescherming tegen falende slangen.',
-        'Opgeslagen energie (stored energy) is wat na het scheiden overblijft. Bij hydrauliek en pneumatiek: accumulatoren, die zich volgens ISO 4413 bij uitschakelen automatisch moeten ontladen of veilig worden afgesloten; druk ingesloten in cilinders achter terugslagkleppen of dichte ventielen; lasten die door druk omhoog worden gehouden; veren.\n\nEen lasthoudventiel (load-holding valve) op een cilinder voorkomt dat een opgeheven last valt als een slang knapt. Vergrendelen en nul aantonen gaat zoals in Veilig werken op de vloer en in het station: manometers op nul, lasten geblokkeerd, dan een startpoging.',
-        'Pneumatische machines hebben een afsluit- en ontluchtingsventiel (dump valve) nodig: een vergrendelbaar ventiel dat de toevoer afsluit en de lucht erachter laat ontsnappen. Na een stop bouwt een softstartventiel de druk langzaam op, zodat cilinders die tijdens de stop zijn verschoven bij het herstarten niet naar hun eindstand klappen.\n\nWat je ziet bij een goede machine: één vergrendelbaar ontluchtingsventiel per machine, duidelijk gemarkeerd, met een manometer erachter.',
-        'Een rondslaande slang (hose whip) is het heftige zwiepen van een slang onder druk die knapt of uit zijn koppeling schiet. Slangbreukbeveiligingen, afschermingen en een goede routing beschermen ertegen.\n\nSlangen verouderen ook als ze er goed uitzien. De Duitse DGUV-regel 113-020 adviseert hydraulische slangleidingen na hooguit zes jaar gebruik te vervangen, tenzij de fabrikant iets anders zegt. Controleer op schuren, knikken, bulten en lekken bij de geperste uiteinden; voel nooit met je hand naar lekken.',
-        'De actuator kiezen: pneumatiek is goedkoop in aanschaf en simpel, maar draait op de duurste energie in de fabriek. Elektrische actuatoren kosten meer, maar gebruiken veel minder energie voor frequente, precieze bewegingen. Hydrauliek wint bij zeer grote krachten.\n\nHydraulische aggregaten met een vaste pomp draaien vaak de hele ploeg voor korte stukjes werk; toerengeregelde pompaandrijvingen besparen daar volgens veel praktijkverhalen een derde of meer. Een scherpe vraag: “Wat vraagt deze beweging: kracht, snelheid, posities of vasthouden?”',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Normen voor fluid power',
+          teach: [
+            'ISO 4413 (hydrauliek) en ISO 4414 (pneumatiek) geven de algemene regels en veiligheidseisen voor vloeistof- en luchtaandrijvingen (fluid power). Machinebouwers gebruiken ze om aan de EU-machineregels te voldoen: de Machinerichtlijn, die vanaf 20 januari 2027 wordt vervangen door de Machineverordening (EU) 2023/1230.\n\nDe kern: geen onverwachte beweging, een manier om elke drukbron te scheiden en af te laten, onderdelen die de hoogste druk aankunnen, en bescherming tegen falende slangen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'stored',
+          title: 'Opgeslagen energie',
+          teach: [
+            'Opgeslagen energie (stored energy) is wat na het scheiden overblijft. Bij hydrauliek en pneumatiek: accumulatoren, die zich volgens ISO 4413 bij uitschakelen automatisch moeten ontladen of veilig worden afgesloten; druk ingesloten in cilinders achter terugslagkleppen of dichte ventielen; lasten die door druk omhoog worden gehouden; veren.\n\nEen lasthoudventiel (load-holding valve) op een cilinder voorkomt dat een opgeheven last valt als een slang knapt. Vergrendelen en nul aantonen gaat zoals in Veilig werken op de vloer en in het station: manometers op nul, lasten geblokkeerd, dan een startpoging.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'dump',
+          title: 'Afsluit- en ontluchtingsventiel',
+          teach: [
+            'Pneumatische machines hebben een afsluit- en ontluchtingsventiel (dump valve) nodig: een vergrendelbaar ventiel dat de toevoer afsluit en de lucht erachter laat ontsnappen. Na een stop bouwt een softstartventiel de druk langzaam op, zodat cilinders die tijdens de stop zijn verschoven bij het herstarten niet naar hun eindstand klappen.\n\nWat je ziet bij een goede machine: één vergrendelbaar ontluchtingsventiel per machine, duidelijk gemarkeerd, met een manometer erachter.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'whip',
+          title: 'Rondslaande slangen',
+          teach: [
+            'Een rondslaande slang (hose whip) is het heftige zwiepen van een slang onder druk die knapt of uit zijn koppeling schiet. Slangbreukbeveiligingen, afschermingen en een goede routing beschermen ertegen.\n\nSlangen verouderen ook als ze er goed uitzien. De Duitse DGUV-regel 113-020 adviseert hydraulische slangleidingen na hooguit zes jaar gebruik te vervangen, tenzij de fabrikant iets anders zegt. Controleer op schuren, knikken, bulten en lekken bij de geperste uiteinden; voel nooit met je hand naar lekken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'choice',
+          title: 'De juiste actuator kiezen',
+          teach: [
+            'De actuator kiezen: pneumatiek is goedkoop in aanschaf en simpel, maar draait op de duurste energie in de fabriek. Elektrische actuatoren kosten meer, maar gebruiken veel minder energie voor frequente, precieze bewegingen. Hydrauliek wint bij zeer grote krachten.\n\nHydraulische aggregaten met een vaste pomp draaien vaak de hele ploeg voor korte stukjes werk; toerengeregelde pompaandrijvingen besparen daar volgens veel praktijkverhalen een derde of meer. Een scherpe vraag: “Wat vraagt deze beweging: kracht, snelheid, posities of vasthouden?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 20 cycli per minuut, 4.000 uur per jaar. Hij verbruikt zo’n 26.000 m³ vrije lucht per jaar. Bij 0,11 kWh per m³ en €0,15 per kWh is dat zo’n 2.900 kWh, ruwweg €430 per jaar, nog zonder lekken.',
+            ask: 'Wat betekent dit voor een lijn met 40 van zulke cilinders?',
+            reveal: 'Dat is zo’n €17.000 per jaar aan lucht, nog zonder lekken.\n\nEen elektrische actuator voor de drukste cilinders is het bekijken waard.',
+          },
+          ask: ['r1', 'r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 20 cycli per minuut, 4.000 uur per jaar. Eén cyclus vult de cilinder twee keer (uit en terug; laat de stang buiten beschouwing). Vrije lucht per vulling is het cilindervolume × (6 + 1,013) / 1,013. Reken met 0,11 kWh per m³ vrije lucht en €0,15 per kWh.',
-        ask: 'Hoeveel vrije lucht gebruikt de cilinder per jaar, en wat kost dat?',
-        reveal: 'Volume: 1.963 mm² × 200 mm = 0,39 liter. Per cyclus: 2 × 0,39 × 6,92 = 5,4 liter vrije lucht. Per uur: 5,4 × 20 × 60 = 6,5 m³; per jaar zo’n 26.000 m³.\n\nEnergie: 26.000 × 0,11 = zo’n 2.900 kWh, ruwweg €430 per jaar voor één cilinder, nog zonder lekken. Een lijn met 40 van die cilinders, of een elektrische actuator voor de drukste, is het bekijken waard.',
-      },
       said: 'Wat engineers zeggen: “Hoofdschakelaar uit is niet genoeg. Lucht eraf, de stempel blokkeren, checken dat de manometer op nul staat, dan pas proberen. En die slang is negen jaar oud.”',
       recall: [
         {
@@ -1767,12 +1969,10 @@ export default {
           why: 'Een opgeheven stempel is opgeslagen energie: hij moet mechanisch geblokkeerd zijn en de druk aantoonbaar weg, voordat iemand eronder reikt.',
         },
         {
-          q: 'Een cilinder heeft een zuigeroppervlak van 1.963 mm² (boring 50 mm) en een slag van 200 mm. Welk volume verplaatst één slag, in liter?',
-          number: 0.39,
-          tolerance: 0.01,
-          unit: 'liter',
-          hint: 'Vermenigvuldig oppervlak met slag voor mm³, en deel door een miljoen voor liters.',
-          why: '1.963 × 200 = 392.600 mm³ = 0,39 liter.',
+          q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
+          options: ['Of elektrische actuatoren het met veel minder energie kunnen', 'Of hydrauliek op 200 bar goedkoper is', 'Of de cilinders een grotere boring kunnen krijgen', 'Of de compressor een hogere druk kan leveren'],
+          answer: 'Of elektrische actuatoren het met veel minder energie kunnen',
+          why: 'Pneumatiek draait op de duurste energie in de fabriek. Voor frequente, precieze bewegingen gebruiken elektrische actuatoren veel minder energie; hydrauliek wint pas bij zeer grote krachten.',
         },
         {
           q: 'Welk onderdeel voorkomt bij een cilinder die een last omhoog houdt, dat de last valt als een slang knapt?',
@@ -1781,12 +1981,36 @@ export default {
           why: 'Een lasthoudventiel zit op de cilinder en opent alleen op een stuursignaal, dus een geknapte slang kan hem niet leeg laten lopen.',
         },
         {
-          q: 'De luchtcilinders van een machine gebruiken 10 m³ vrije lucht per uur, 4.000 uur per jaar. Reken met 0,11 kWh per m³ en €0,15 per kWh. Wat kost die lucht per jaar, in euro?',
-          number: 660,
-          tolerance: 10,
-          unit: '€/jaar',
-          hint: 'Bereken het luchtvolume per jaar, reken dat om naar kWh met de energie per kubieke meter, en dan naar euro.',
-          why: '10 × 4.000 = 40.000 m³; × 0,11 = 4.400 kWh; × €0,15 = €660 per jaar.',
+          q: 'Waarom kost een pneumatische cilinder meer energie dan zijn eigen volume doet vermoeden?',
+          options: ['De zuiger moet bij elke slag de stang zelf ook verplaatsen', 'De cilinder lekt altijd meer dan een hydraulische cilinder', 'Elke vulling bevat lucht op meerdere bar, een veelvoud van het volume in vrije lucht', 'De lucht moet eerst worden gedroogd bij elke slag'],
+          answer: 'Elke vulling bevat lucht op meerdere bar, een veelvoud van het volume in vrije lucht',
+          why: 'Een vulling op 6 bar overdruk is zo’n 7 keer het cilindervolume aan vrije lucht, en die lucht moet de compressor eerst maken.',
+        },
+        {
+          q: 'Koppel elke norm of regel aan waar hij over gaat.',
+          kind: 'match',
+          pairs: [
+            ['ISO 4413', 'Veiligheidseisen voor hydrauliek'],
+            ['ISO 4414', 'Veiligheidseisen voor pneumatiek'],
+            ['Verordening (EU) 2023/1230', 'Vervangt de Machinerichtlijn vanaf 20 januari 2027'],
+          ],
+          why: 'ISO 4413 en 4414 geven de regels voor vloeistof- en luchtaandrijvingen; machinebouwers gebruiken ze voor de EU-machineregels.',
+        },
+        {
+          q: 'Welke uitspraken over het afsluit- en ontluchtingsventiel en het softstartventiel kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het softstartventiel bouwt de druk meteen volledig op', 'Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het laat de lucht achter het ventiel ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          answers: ['Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het laat de lucht achter het ventiel ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          why: 'Het ventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke energie blijft na het scheiden van een hydraulische of pneumatische machine nog over? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De hoeveelheid olie in de tank van de machine', 'Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
+          answers: ['Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
+          why: 'Opgeslagen energie is wat na het scheiden overblijft: accumulatoren, ingesloten druk, lasten omhoog en veren. Het olieniveau is geen energie.',
         },
       ],
       situation: {

@@ -560,6 +560,34 @@
       "regen",
       "sto",
       "emc"
+    ],
+    "eng.power.air": [
+      "cost",
+      "leaks",
+      "pressure",
+      "quality",
+      "misuse"
+    ],
+    "eng.power.hydraulics": [
+      "force",
+      "pump",
+      "accumulator",
+      "dirt",
+      "heat"
+    ],
+    "eng.power.airsystem": [
+      "specific",
+      "unloaded",
+      "receiver",
+      "quality",
+      "heat"
+    ],
+    "eng.power.fluidsafety": [
+      "rules",
+      "stored",
+      "dump",
+      "whip",
+      "choice"
     ]
   }
 }

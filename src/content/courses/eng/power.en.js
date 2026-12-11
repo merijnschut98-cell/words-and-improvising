@@ -1521,34 +1521,66 @@ export default {
           why: 'Most of the input becomes heat in the compressor; leaks and pressure drops take more.',
         },
       ],
-      teach: [
-        'Compressed air is clean and handy, which is why it is everywhere: cylinders, blow-offs (air nozzles that blow parts clean or dry), tools, valves. It is also the most expensive way to deliver energy in a plant.\n\nA compressor squeezes outside air to around 7 bar above atmospheric pressure. Most of its electricity becomes heat; only around 10% does useful work at the point of use. Heat recovery, using that heat for hot water or space heating, wins part of it back. Never blow air at skin or clothes.',
-        'Leaks are the big loss. In plants without a leak programme, often 20 to 30% of the compressor output escapes through couplings, hoses and valves.\n\nA leak test shows it: at a weekend, with production stopped, check how much of the time the compressor still runs loaded, actually compressing. That share of its output is mostly leaks. Ultrasonic detectors hear the hiss you can’t; tagging and fixing leaks is a classic quick win.',
-        'Pressure costs energy. The network pressure is the pressure the compressors keep in the pipes. Each extra bar costs roughly 7% more compressor energy (estimates run from about 6 to 8%), and it makes every leak bigger.\n\nMany plants run at 7 or 8 bar because one machine needs it. Solve that machine locally (a booster, a small extra compressor for that machine; a bigger supply line; a local tank) and lower the whole network.',
-        'Air must be clean and dry: water and oil damage valves and cylinders. A dryer after the compressor takes the water out, or condensate, water that condenses out of the air, collects in the pipes; filters take out oil and dust.\n\nAn FRL unit (filter, regulator, lubricator) sits before each machine: it filters again, sets the pressure the machine needs, and adds an oil mist where components ask for it. Many modern components run without the lubricator.',
-        'Inappropriate use is the third loss: open blow-offs, cooling with air, making vacuum with air, where an electric fan, blower or vacuum pump would use a fraction of the energy.\n\nExperts argue about the best first step: more efficient compressors with variable speed, or less demand. Cutting demand is usually cheaper. The sharp question on a walk: “What is this air used for, and what could do it without compressed air?”',
+      parts: [
+        {
+          id: 'cost',
+          title: 'Why compressed air is costly',
+          teach: [
+            'Compressed air is clean and handy, which is why it is everywhere: cylinders, blow-offs (air nozzles that blow parts clean or dry), tools, valves. It is also the most expensive way to deliver energy in a plant.\n\nA compressor squeezes outside air to around 7 bar above atmospheric pressure. Most of its electricity becomes heat; only around 10% does useful work at the point of use. Heat recovery, using that heat for hot water or space heating, wins part of it back. Never blow air at skin or clothes.',
+          ],
+          film: true,
+          ask: ['r4'],
+        },
+        {
+          id: 'leaks',
+          title: 'Finding leaks: the weekend test',
+          teach: [
+            'Leaks are the big loss. In plants without a leak programme, often 20 to 30% of the compressor output escapes through couplings, hoses and valves.\n\nA leak test shows it: at a weekend, with production stopped, check how much of the time the compressor still runs loaded, actually compressing. That share of its output is mostly leaks. Ultrasonic detectors hear the hiss you can’t; tagging and fixing leaks is a classic quick win.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A weekend test: production stopped, nothing should use air. The 75 kW compressor delivers 10 m³ of air per minute when loaded and runs loaded 40% of the time. So leaks are about 4 m³ per minute, and they run all year, 8,760 hours: 75 kW × 40% × 8,760 hours is about 263,000 kWh, roughly €39,000 a year at €0.15 per kWh, and we have not even counted the power it draws running unloaded. A leak survey and repair round typically costs a few thousand euros.\n\nThe leaks first. They cost about €39,000 a year and the repair a few thousand euros, so it pays back quickly.\n\nThen lower the pressure by 1 bar and save roughly another 7%.',
+          },
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'pressure',
+          title: 'Pressure costs energy',
+          teach: [
+            'Pressure costs energy. The network pressure is the pressure the compressors keep in the pipes. Each extra bar costs roughly 7% more compressor energy (estimates run from about 6 to 8%), and it makes every leak bigger.\n\nMany plants run at 7 or 8 bar because one machine needs it. Solve that machine locally (a booster, a small extra compressor for that machine; a bigger supply line; a local tank) and lower the whole network.',
+          ],
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'quality',
+          title: 'Clean and dry air',
+          teach: [
+            'Air must be clean and dry: water and oil damage valves and cylinders. A dryer after the compressor takes the water out, or condensate, water that condenses out of the air, collects in the pipes; filters take out oil and dust.\n\nAn FRL unit (filter, regulator, lubricator) sits before each machine: it filters again, sets the pressure the machine needs, and adds an oil mist where components ask for it. Many modern components run without the lubricator.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'misuse',
+          title: 'Misuse of air',
+          teach: [
+            'Inappropriate use is the third loss: open blow-offs, cooling with air, making vacuum with air, where an electric fan, blower or vacuum pump would use a fraction of the energy.\n\nExperts argue about the best first step: more efficient compressors with variable speed, or less demand. Cutting demand is usually cheaper. The sharp question on a walk: “What is this air used for, and what could do it without compressed air?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A weekend test: production stopped, nothing should use air. The 75 kW compressor, which delivers 10 m³ of air per minute when loaded, runs loaded 40% of the time. So leaks are about 40% × 10 = 4 m³ per minute.\n\nLeaks run all year. Taking 75 kW as its loaded power draw: 75 kW × 40% × 8,760 hours = about 263,000 kWh, roughly €39,000 a year at €0.15 per kWh, ignoring the power it draws running unloaded, idling without compressing.\n\nA leak survey and repair round typically costs a few thousand euros. Then lower the pressure by 1 bar and save roughly another 7%.',
-      },
       said: 'What engineers say: “Saturday, nothing running, and the compressor still loads forty percent of the time. That’s our leak bill.”',
       recall: [
         {
-          q: 'Weekend test: production is stopped and nothing should use air. The compressor delivers 12 m³ per minute when loaded and runs loaded 25% of the time. What is the average leak flow, in m³ per minute?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'm³/min',
-          hint: 'Multiply the loaded output by the share of time the compressor runs loaded.',
-          why: '25% × 12 = 3 m³ per minute, all of it leaking.',
+          q: 'Production is stopped, but the compressor still runs loaded regularly. What does that tell you?',
+          options: ['The compressor is set to too high a pressure', 'The dryer asks for extra air at the weekend', 'Air is escaping through leaks, because nobody is using it', 'The compressor is too small for the plant'],
+          answer: 'Air is escaping through leaks, because nobody is using it',
+          why: 'If nothing uses air, what the compressor still delivers equals what leaks away. The more often it runs loaded, the bigger the leak.',
         },
         {
-          q: 'The network pressure is lowered from 8 to 6 bar. Using roughly 7% compressor energy per bar, about how much compressor energy is saved, in percent?',
-          number: 14,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Multiply the drop in pressure, in bar, by the saving per bar.',
-          why: '2 bar × 7% per bar = about 14%.',
+          q: 'The network pressure is lowered from 8 to 6 bar. What happens to the compressor energy, roughly?',
+          options: ['It drops by about 14%, and the leaks get smaller too', 'It stays the same, because the compressor delivers the same volume', 'It rises, because the compressor has to run longer', 'It drops a few percent, but the leaks stay the same size'],
+          answer: 'It drops by about 14%, and the leaks get smaller too',
+          why: 'Each bar costs roughly 7% compressor energy; two bar lower is therefore about 14% less, and at lower pressure less leaks away.',
         },
         {
           q: 'What is the clearest sign of a large leak problem?',
@@ -1561,6 +1593,36 @@ export default {
           options: ['Keep the whole network at 8 bar, to be safe', 'Boost that machine locally, lower the rest', 'Raise the network to 9 bar for some margin', 'Add a second compressor so 8 bar holds'],
           answer: 'Boost that machine locally, lower the rest',
           why: 'A booster or a bigger supply line for that one machine lets the network drop; one demanding user shouldn’t set the pressure, and the energy cost, for the whole plant.',
+        },
+        {
+          q: 'Compressed air is clean and handy. Why does an energy specialist still look at it critically?',
+          options: ['The air is too dirty for cylinders and tools', 'It is the most expensive way to deliver energy in a plant', 'It needs much more room than electric drives', 'Cylinders wear faster on it than on oil'],
+          answer: 'It is the most expensive way to deliver energy in a plant',
+          why: 'Much of the energy turns into heat and leaks away, which is why compressed air is the most expensive utility. The convenience is exactly why it is used everywhere.',
+        },
+        {
+          q: 'Condensed water collects in the pipes and damages valves and cylinders. What helps most?',
+          options: ['A bigger compressor that delivers more air', 'A higher network pressure so the water blows away', 'A filter before the compressor on the intake', 'A dryer after the compressor'],
+          answer: 'A dryer after the compressor',
+          why: 'A dryer after the compressor takes the water out; filters take out oil and dust. More pressure or a bigger compressor solves nothing.',
+        },
+        {
+          q: 'Match each misuse of compressed air with the more efficient alternative.',
+          kind: 'match',
+          pairs: [
+            ['Cooling with compressed air', 'An electric fan'],
+            ['An open blow pipe', 'A blower'],
+            ['Making a vacuum with compressed air', 'A vacuum pump'],
+          ],
+          why: 'A fan, blower or vacuum pump uses a fraction of the energy of the same job done with compressed air.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps to make compressed air more efficient in the right order.',
+          kind: 'order',
+          items: ['Run a weekend test to measure the leakage', 'Find and repair the leaks', 'Lower the network pressure by a bar', 'Replace misuse with a blower or fan'],
+          why: 'First measure what leaks away, repair it, then lower the pressure and tackle the misuse. Lower pressure on a leaking network gains less.',
         },
       ],
       situation: {
@@ -1596,34 +1658,66 @@ export default {
           why: '200 bar = 20 N/mm²; 20 × 7,854 = 157,080 N, about 157 kN.',
         },
       ],
-      teach: [
-        'Hydraulics uses oil under high pressure, typically 100 to 350 bar, to make large forces in a small space: presses, injection moulding machines, excavators, lifting tables.\n\nForce = pressure × piston area. 1 bar is 0.1 N/mm², so 200 bar on a piston of 100 mm bore, the inside diameter of the cylinder (area 7,854 mm²), gives about 157 kN, the weight of 16 tonnes.',
-        'A hydraulic pump (gear, vane or piston type) makes the flow, the litres per minute; the load makes the pressure. Valves steer the oil. A directional valve chooses where the oil goes: out or back. A pressure relief valve caps the pressure by opening to the tank above a set value. Flow control valves set the speed.\n\nCylinder speed = flow / piston area. A worn pump or a leaking valve loses flow, and the cylinder slows down.',
-        'An accumulator is a vessel with a gas-filled bladder or piston that stores oil under pressure, to supply fast movements or hold pressure during a power cut. It stays pressurised after the pump stops.\n\nSo making a machine safe for maintenance includes bleeding off the accumulator, and supporting or lowering any raised load. Check that the gauge reads zero before opening anything.',
-        'Contamination is the main enemy: most hydraulic failures trace back to dirt, water or air in the oil. Cleanliness is coded to ISO 4406 with three numbers such as 18/16/13: particle counts per millilitre above 4, 6 and 14 micrometres. One step lower roughly halves the count, so lower is cleaner.\n\nGood practice: filters chosen for a target code, sealed breathers (the air vents on the tank), oil analysis, and never topping up from an open drum.',
-        'Heat is the second enemy. Every pressure drop across a valve turns into heat. Oil kept above about 60 °C ages fast and seals harden; a common rule of thumb says oil life roughly halves for each 10 °C hotter.\n\nLeaks are a safety issue: a pinhole jet can inject oil under the skin, even at modest pressure. That injection injury looks like a small prick but can cost a finger or a hand: treat it as a medical emergency. Never feel for leaks by hand; use cardboard.',
+      parts: [
+        {
+          id: 'force',
+          title: 'The force of pressure',
+          teach: [
+            'Hydraulics uses oil under high pressure, typically 100 to 350 bar, to make large forces in a small space: presses, injection moulding machines, excavators, lifting tables.\n\nForce = pressure × piston area. 1 bar is 0.1 N/mm², so 200 bar on a piston of 100 mm bore, the inside diameter of the cylinder (area 7,854 mm²), gives about 157 kN, the weight of 16 tonnes.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'pump',
+          title: 'Pump, valves and speed',
+          teach: [
+            'A hydraulic pump (gear, vane or piston type) makes the flow, the litres per minute; the load makes the pressure. Valves steer the oil. A directional valve chooses where the oil goes: out or back. A pressure relief valve caps the pressure by opening to the tank above a set value. Flow control valves set the speed.\n\nCylinder speed = flow / piston area. A worn pump or a leaking valve loses flow, and the cylinder slows down.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'accumulator',
+          title: 'The accumulator',
+          teach: [
+            'An accumulator is a vessel with a gas-filled bladder or piston that stores oil under pressure, to supply fast movements or hold pressure during a power cut. It stays pressurised after the pump stops.\n\nSo making a machine safe for maintenance includes bleeding off the accumulator, and supporting or lowering any raised load. Check that the gauge reads zero before opening anything.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'dirt',
+          title: 'Dirt in the oil',
+          teach: [
+            'Contamination is the main enemy: most hydraulic failures trace back to dirt, water or air in the oil. Cleanliness is coded to ISO 4406 with three numbers such as 18/16/13: particle counts per millilitre above 4, 6 and 14 micrometres. One step lower roughly halves the count, so lower is cleaner.\n\nGood practice: filters chosen for a target code, sealed breathers (the air vents on the tank), oil analysis, and never topping up from an open drum.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'heat',
+          title: 'Heat and oil life',
+          teach: [
+            'Heat is the second enemy. Every pressure drop across a valve turns into heat. Oil kept above about 60 °C ages fast and seals harden; a common rule of thumb says oil life roughly halves for each 10 °C hotter.\n\nLeaks are a safety issue: a pinhole jet can inject oil under the skin, even at modest pressure. That injection injury looks like a small prick but can cost a finger or a hand: treat it as a medical emergency. Never feel for leaks by hand; use cardboard.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A press cylinder of 125 mm bore should extend fast, fed by a pump of 60 litres per minute. That piston area is about 12,272 mm², or 0.01227 m², and 60 litres per minute is 0.001 m³ per second. So the cylinder should reach about 81 mm/s. Measured: 60 mm/s, and the oil is 70 °C.\n\nAbout a quarter of the flow is not reaching the cylinder. Likely causes: a worn pump leaking internally, or a relief valve that opens too early.\n\nBoth turn the lost flow into heat, which explains the hot oil.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A press cylinder of 125 mm bore should extend fast, fed by a pump of 60 litres per minute. Piston area: π / 4 × 125² ≈ 12,272 mm² = 0.01227 m². Flow: 60 litres per minute = 0.001 m³ per second.\n\nExpected speed: 0.001 / 0.01227 = 0.081 m/s, about 81 mm/s. Measured: 60 mm/s, and the oil runs at 70 °C. So about a quarter of the flow is not reaching the cylinder.\n\nLikely causes: a worn pump leaking internally, or a relief valve that opens too early. Both turn the lost flow into heat, which explains the hot oil.',
-      },
       said: 'What engineers say: “The cylinder’s slow and the oil’s hot. That flow is going somewhere: worn pump or a relief valve bypassing.”',
       recall: [
         {
-          q: 'A cylinder has a piston area of 2,000 mm² and works at 150 bar. 1 bar = 0.1 N/mm². What force does it give, in kN?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'kN',
-          hint: 'Convert bar to N/mm² first, multiply by the area, then turn newtons into kN.',
-          why: '150 bar = 15 N/mm²; 15 × 2,000 = 30,000 N = 30 kN.',
+          q: 'What does the force a hydraulic cylinder can deliver depend on?',
+          options: ['The pump flow and the viscosity of the oil', 'The tank volume and the speed of the pump', 'The stroke length of the cylinder and the oil temperature', 'The oil pressure and the piston area'],
+          answer: 'The oil pressure and the piston area',
+          why: 'Force is pressure times area: 150 bar on 2,000 mm² gives 30 kN. The flow sets the speed, not the force.',
         },
         {
-          q: 'A cylinder has a piston area of 0.01 m². The pump sends 0.0005 m³ per second into it, all of the flow. How fast does the piston move, in mm per second?',
-          number: 50,
-          tolerance: 1,
-          unit: 'mm/s',
-          hint: 'Divide the flow by the area to get metres per second, then convert to mm.',
-          why: 'Speed = flow / area = 0.0005 / 0.01 = 0.05 m/s = 50 mm/s.',
+          q: 'What does the speed of the piston of a hydraulic cylinder mainly depend on?',
+          options: ['The flow going in, divided by the piston area', 'The pressure the relief valve is set to', 'The viscosity of the oil in the tank', 'The weight of the load on the piston'],
+          answer: 'The flow going in, divided by the piston area',
+          why: 'Speed is flow divided by area: 0.0005 m³/s on 0.01 m² gives 50 mm/s. The load sets the pressure, not the speed.',
         },
         {
           q: 'In a hydraulic system, what sets the pressure?',
@@ -1636,6 +1730,27 @@ export default {
           options: ['Nothing more, the system is now safe', 'Bleed off the accumulator pressure', 'Drain all the oil from the tank first', 'Replace the return-line filters first'],
           answer: 'Bleed off the accumulator pressure',
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
+        },
+        {
+          q: 'Which statements about oil contamination and the ISO 4406 cleanliness code are right? Choose all that apply.',
+          kind: 'all',
+          options: ['A higher number in the code means cleaner oil', 'The code consists of three numbers, such as 18/16/13', 'One step lower roughly halves the particle count', 'The code gives the viscosity grade of the oil', 'Most failures come from dirt, water or air in the oil'],
+          answers: ['The code consists of three numbers, such as 18/16/13', 'One step lower roughly halves the particle count', 'Most failures come from dirt, water or air in the oil'],
+          why: 'The three numbers count particles larger than 4, 6 and 14 micrometres; lower is cleaner. Contamination is the biggest enemy of a hydraulic system.',
+        },
+        {
+          q: 'A hydraulic installation goes from oil at 45 °C to oil at 65 °C. What does the rule of thumb say about the oil life?',
+          options: ['It doubles, because the hydraulic oil gets thinner', 'It stays the same, the seals do not suffer either', 'It becomes roughly a quarter', 'It halves, because the oil gets 20 °C warmer'],
+          answer: 'It becomes roughly a quarter',
+          why: 'The life roughly halves for every 10 °C warmer; 20 °C more means halving twice, so a quarter. Heat is the second enemy after dirt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for safe maintenance on a hydraulic machine in the right order.',
+          kind: 'order',
+          items: ['Switch off the pump and lock it out', 'Bleed off the accumulator pressure', 'Support or lower raised loads', 'Verify there is no pressure left and start the work'],
+          why: 'An accumulator and a raised load hold energy after the pump has stopped. Only when everything is released and supported is it safe.',
         },
       ],
       situation: {
@@ -1670,28 +1785,61 @@ export default {
           why: 'In load/unload the compressor spends much of its time running unloaded, still drawing a good share of its power.',
         },
       ],
-      teach: [
-        'Specific power is the electrical power per unit of air delivered: kW per m³/min of free air at a stated pressure. A good screw compressor at about 7 bar needs roughly 6 to 7 kW per m³/min (US DOE material often assumes about 18 kW per 100 cfm, the same thing). Whole systems are often far worse.\n\nAt 6.5 kW per m³/min one cubic metre costs 6.5 / 60 = about 0.11 kWh, under €0.02 at €0.15. Small per m³, but plants use millions.',
-        'Unloaded running is a fixed-speed compressor turning without compressing, waiting for the pressure to drop. It still draws roughly 25 to 35% of its full-load power. A compressor that runs half its hours unloaded wastes a lot.\n\nA VSD compressor, one with a variable speed drive, follows the demand instead. The usual best setup: fixed-speed units running fully loaded for the base, one VSD compressor trimming on top, and a master controller that sequences them.',
-        'An air receiver is a storage tank after the compressors. It absorbs short peaks, lets the compressors run longer, calmer cycles and keeps the pressure steady.\n\nPressure drop is the other system loss: dryers, filters and thin pipes each take some. DOE guidance says the drop from compressor to point of use should be well under 10% of the compressor pressure. Measure at the compressor and at the far end at the same time.',
-        'ISO 8573-1 classes air quality with three numbers: solid particles, water and oil, written like 1.4.1. Water class 4 means a pressure dew point of +3 °C, typical of a refrigeration dryer; class 2 means −40 °C, which needs a desiccant dryer that uses part of the air to regenerate itself.\n\nSpecify what each user needs. Drying the whole plant to −40 °C for one sensitive machine costs energy every hour of the year.',
-        'Most of a compressor’s input becomes heat. Where an air-cooled screw compressor’s warm air heats a space, DOE’s fact sheet calls recovery of 80 to 90% of that heat common; heating water typically recovers 50 to 60%.\n\nISO 11011 describes how to assess a compressed air system. Experts agree on measuring first: log power, flow and pressure for one or two weeks to get the demand profile. A sharp question: “What is our specific power, and how many hours does each compressor run unloaded?”',
+      parts: [
+        {
+          id: 'specific',
+          title: 'Specific power',
+          teach: [
+            'Specific power is the electrical power per unit of air delivered: kW per m³/min of free air at a stated pressure. A good screw compressor at about 7 bar needs roughly 6 to 7 kW per m³/min (US DOE material often assumes about 18 kW per 100 cfm, the same thing). Whole systems are often far worse.\n\nAt 6.5 kW per m³/min one cubic metre costs 6.5 / 60 = about 0.11 kWh, under €0.02 at €0.15. Small per m³, but plants use millions.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'unloaded',
+          title: 'Unloaded running',
+          teach: [
+            'Unloaded running is a fixed-speed compressor turning without compressing, waiting for the pressure to drop. It still draws roughly 25 to 35% of its full-load power. A compressor that runs half its hours unloaded wastes a lot.\n\nA VSD compressor, one with a variable speed drive, follows the demand instead. The usual best setup: fixed-speed units running fully loaded for the base, one VSD compressor trimming on top, and a master controller that sequences them.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'receiver',
+          title: 'The air receiver',
+          teach: [
+            'An air receiver is a storage tank after the compressors. It absorbs short peaks, lets the compressors run longer, calmer cycles and keeps the pressure steady.\n\nPressure drop is the other system loss: dryers, filters and thin pipes each take some. DOE guidance says the drop from compressor to point of use should be well under 10% of the compressor pressure. Measure at the compressor and at the far end at the same time.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'quality',
+          title: 'Air quality and dryers',
+          teach: [
+            'ISO 8573-1 classes air quality with three numbers: solid particles, water and oil, written like 1.4.1. Water class 4 means a pressure dew point of +3 °C, typical of a refrigeration dryer; class 2 means −40 °C, which needs a desiccant dryer that uses part of the air to regenerate itself.\n\nSpecify what each user needs. Drying the whole plant to −40 °C for one sensitive machine costs energy every hour of the year.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'heat',
+          title: 'Heat recovery',
+          teach: [
+            'Most of a compressor’s input becomes heat. Where an air-cooled screw compressor’s warm air heats a space, DOE’s fact sheet calls recovery of 80 to 90% of that heat common; heating water typically recovers 50 to 60%.\n\nISO 11011 describes how to assess a compressed air system. Experts agree on measuring first: log power, flow and pressure for one or two weeks to get the demand profile. A sharp question: “What is our specific power, and how many hours does each compressor run unloaded?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A compressor room has two fixed-speed 90 kW screw compressors in load/unload. Two weeks of logging: demand averages 14 m³ per minute, and the two together draw 140 kW on average. That is 10 kW per m³/min. A well-run system with a VSD trim compressor reaches about 7 kW per m³/min, so 98 kW for the same air. They run about 8,000 hours a year. That is 42 kW less: about 336,000 kWh, roughly €50,000 a year at €0.15 per kWh.',
+            ask: 'What do you do first: choose the trim compressor or tackle the leaks, and why?',
+            reveal: 'Fix the leaks first. Then that 14 m³/min shrinks, and you size the trim compressor on what is left.\n\nOtherwise you buy a machine for air that is no longer needed.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A compressor room has two fixed-speed 90 kW screw compressors in load/unload. Two weeks of logging: demand averages 14 m³ per minute, and the two together draw 140 kW on average. They run about 8,000 hours a year. A well-run system with a VSD trim compressor would reach about 7 kW per m³/min. Electricity costs €0.15 per kWh.',
-        ask: 'What is the specific power now, and what could the room save per year at 7 kW per m³/min?',
-        reveal: 'Now 140 / 14 = 10 kW per m³/min. At 7 kW per m³/min the same 14 m³/min needs 98 kW.\n\nSaving 42 kW × 8,000 h = 336,000 kWh, about €50,000 a year. Fix the leaks first, which shrinks the 14 m³/min, then size the VSD trim compressor to what is left.',
-      },
       said: 'What engineers say: “Ten kilowatts per cube. Half that room is running unloaded. Fix the leaks, then one VSD on trim and a controller.”',
       recall: [
         {
-          q: 'A compressor room draws 120 kW on average and delivers 16 m³ of free air per minute. What is its specific power, in kW per m³/min?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'kW per m³/min',
-          hint: 'Divide the average electrical power by the average air flow delivered.',
-          why: '120 / 16 = 7.5 kW per m³/min.',
+          q: 'A compressor room measures 12 kW per m³/min as a whole, while a good screw compressor at 7 bar needs 6 to 7. What is the most likely cause of the gap?',
+          options: ['Unloaded running, leaks and poor control cost a lot of power', 'As a whole room, screw compressors simply reach about 12', 'The electricity price in the compressor room is high', 'The kW per m³/min of a room cannot be compared with that of a compressor'],
+          answer: 'Unloaded running, leaks and poor control cost a lot of power',
+          why: 'A whole room is often well above the value of the compressor itself. The difference sits in unloaded running, leaks, pressure and control; the electricity price plays no part in kW per m³/min.',
         },
         {
           q: 'What does a fixed-speed compressor draw while it runs unloaded?',
@@ -1706,12 +1854,31 @@ export default {
           why: 'A desiccant dryer uses part of the air to regenerate; drying everything for one user wastes energy. A local dryer may do.',
         },
         {
-          q: 'A system has a specific power of 6 kW per m³/min. Electricity costs €0.15 per kWh. What do 1,000 m³ of compressed air cost, in euros?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '€',
-          hint: 'Specific power divided by 60 gives kWh per cubic metre; scale up to the volume and multiply by the price.',
-          why: '6 / 60 = 0.1 kWh per m³; × 1,000 = 100 kWh; × €0.15 = €15.',
+          q: 'System A delivers air at 6 kW per m³/min, system B at 9. The electricity price is the same. What is right?',
+          options: ['System B costs about 9% more per m³ of air', 'System B costs about half as much again per m³ of air', 'Both cost the same, they deliver the same air', 'System A costs more, because it is built more efficiently'],
+          answer: 'System B costs about half as much again per m³ of air',
+          why: 'The cost per m³ follows the specific power: 9 / 6 = 1.5, so half as much again for the same air.',
+        },
+        {
+          q: 'Which statements about an air receiver are right? Choose all that apply.',
+          kind: 'all',
+          options: ['It dries the air enough for ISO water class 2', 'It absorbs short peaks in demand', 'It replaces the compressor when it fails', 'It lets the compressors run longer, calmer cycles', 'It keeps the pressure stable'],
+          answers: ['It absorbs short peaks in demand', 'It lets the compressors run longer, calmer cycles', 'It keeps the pressure stable'],
+          why: 'An air receiver is a storage tank after the compressors. It does not dry the air or make more of it; it smooths peaks and keeps the pressure stable.',
+        },
+        {
+          q: 'A plant wants to use the heat of an air-cooled screw compressor to heat water. How much of that heat does that typically recover?',
+          options: ['About 10 to 20%', 'About 50 to 60%', 'About 80 to 90%', 'About 100%'],
+          answer: 'About 50 to 60%',
+          why: 'Heating water usually recovers 50 to 60%; using the warm air itself to heat a room recovers 80 to 90%. Most of what a compressor takes in becomes heat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for a compressor room in the right order.',
+          kind: 'order',
+          items: ['Log demand and power over a few weeks', 'Fix the leaks', 'Size the VSD trim compressor on what is left', 'See whether the heat can be recovered'],
+          why: 'First measure what you have, then shrink the demand, then choose the machine. Heat recovery comes last, on the hours that remain.',
         },
       ],
       situation: {
@@ -1745,19 +1912,54 @@ export default {
           why: 'Closing the supply does not empty the lines and cylinders; trapped air can hold, or suddenly move, a load.',
         },
       ],
-      teach: [
-        'ISO 4413 (hydraulics) and ISO 4414 (pneumatics) give the general rules and safety requirements for fluid power systems. Machine builders use them to meet the EU machinery rules: the Machinery Directive, which the Machinery Regulation (EU) 2023/1230 replaces from 20 January 2027.\n\nThe core ideas: no unexpected movement, a way to isolate and release every source of pressure, components rated for the highest pressure, and protection against hose failure.',
-        'Stored energy is what remains after isolation. In fluid power: accumulators, which ISO 4413 expects to discharge automatically or be safely isolated at shutdown; pressure trapped in cylinders behind check valves or closed valves; loads held up by pressure; springs.\n\nA load-holding valve on a cylinder keeps a raised load from dropping if a hose bursts. Locking out and proving zero follows Safety on the floor and in the substation: gauges at zero, loads blocked, then a try.',
-        'Pneumatic machines need a dump valve: a lockable valve that cuts the supply and vents the air downstream. After a stop, a soft-start valve builds the pressure up slowly, so cylinders that moved during the stop don’t slam to their end positions on restart.\n\nWhat you see on a good machine: one lockable dump valve per machine, clearly marked, and a pressure gauge after it.',
-        'A hose whip is the violent lashing of a pressurised hose that bursts or pulls out of its fitting. Restraints, shields and correct routing guard against it.\n\nHoses age even when they look fine. The German DGUV rule 113-020 advises replacing hydraulic hose assemblies after at most six years of use unless the maker says otherwise. Inspect for chafing, kinks, bulges and leaks at the crimped ends; never feel for leaks by hand.',
-        'Choosing the actuator: pneumatics is cheap to buy and simple, but runs on the most expensive energy in the plant. Electric actuators cost more but use far less energy for frequent, precise moves. Hydraulics wins for very high forces.\n\nHydraulic power units with a fixed pump often run all shift for short bursts of work; variable-speed pump drives are often reported to cut that energy by a third or more. A sharp question: “What does this motion need: force, speed, positions or holding?”',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Standards for fluid power',
+          teach: [
+            'ISO 4413 (hydraulics) and ISO 4414 (pneumatics) give the general rules and safety requirements for fluid power systems. Machine builders use them to meet the EU machinery rules: the Machinery Directive, which the Machinery Regulation (EU) 2023/1230 replaces from 20 January 2027.\n\nThe core ideas: no unexpected movement, a way to isolate and release every source of pressure, components rated for the highest pressure, and protection against hose failure.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'stored',
+          title: 'Stored energy',
+          teach: [
+            'Stored energy is what remains after isolation. In fluid power: accumulators, which ISO 4413 expects to discharge automatically or be safely isolated at shutdown; pressure trapped in cylinders behind check valves or closed valves; loads held up by pressure; springs.\n\nA load-holding valve on a cylinder keeps a raised load from dropping if a hose bursts. Locking out and proving zero follows Safety on the floor and in the substation: gauges at zero, loads blocked, then a try.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'dump',
+          title: 'Dump valve and soft start',
+          teach: [
+            'Pneumatic machines need a dump valve: a lockable valve that cuts the supply and vents the air downstream. After a stop, a soft-start valve builds the pressure up slowly, so cylinders that moved during the stop don’t slam to their end positions on restart.\n\nWhat you see on a good machine: one lockable dump valve per machine, clearly marked, and a pressure gauge after it.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'whip',
+          title: 'Hose whip',
+          teach: [
+            'A hose whip is the violent lashing of a pressurised hose that bursts or pulls out of its fitting. Restraints, shields and correct routing guard against it.\n\nHoses age even when they look fine. The German DGUV rule 113-020 advises replacing hydraulic hose assemblies after at most six years of use unless the maker says otherwise. Inspect for chafing, kinks, bulges and leaks at the crimped ends; never feel for leaks by hand.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'choice',
+          title: 'Choosing the actuator',
+          teach: [
+            'Choosing the actuator: pneumatics is cheap to buy and simple, but runs on the most expensive energy in the plant. Electric actuators cost more but use far less energy for frequent, precise moves. Hydraulics wins for very high forces.\n\nHydraulic power units with a fixed pump often run all shift for short bursts of work; variable-speed pump drives are often reported to cut that energy by a third or more. A sharp question: “What does this motion need: force, speed, positions or holding?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A double-acting pneumatic cylinder, 50 mm bore and 200 mm stroke, works at 6 bar gauge, 20 cycles a minute, 4,000 hours a year. It uses about 26,000 m³ of free air a year. At 0.11 kWh per m³ and €0.15 per kWh that is about 2,900 kWh, roughly €430 a year, not counting leaks.',
+            ask: 'What does this mean for a line with 40 of these cylinders?',
+            reveal: 'That is about €17,000 a year in air, not counting leaks.\n\nAn electric actuator for the busiest cylinders is worth a look.',
+          },
+          ask: ['r1', 'r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A double-acting pneumatic cylinder, 50 mm bore and 200 mm stroke, works at 6 bar gauge, 20 cycles a minute, 4,000 hours a year. One cycle fills the cylinder twice (out and back; ignore the rod). Free air per filling is the cylinder volume × (6 + 1.013) / 1.013. Take 0.11 kWh per m³ of free air and €0.15 per kWh.',
-        ask: 'How much free air does the cylinder use per year, and what does that cost?',
-        reveal: 'Volume: 1,963 mm² × 200 mm = 0.39 litres. Per cycle: 2 × 0.39 × 6.92 = 5.4 litres of free air. Per hour: 5.4 × 20 × 60 = 6.5 m³; per year about 26,000 m³.\n\nEnergy: 26,000 × 0.11 = about 2,900 kWh, roughly €430 a year for one cylinder, before leaks. A line with 40 of them, or an electric actuator for the busiest ones, is worth a look.',
-      },
       said: 'What engineers say: “Isolator off isn’t enough. Dump the air, block the ram, check the gauge reads zero, then try it. And that hose is nine years old.”',
       recall: [
         {
@@ -1767,12 +1969,10 @@ export default {
           why: 'A raised ram is stored energy: it must be mechanically blocked and the pressure proven released before anyone reaches under.',
         },
         {
-          q: 'A cylinder has a piston area of 1,963 mm² (50 mm bore) and a stroke of 200 mm. What volume does one stroke sweep, in litres?',
-          number: 0.39,
-          tolerance: 0.01,
-          unit: 'litres',
-          hint: 'Multiply area by stroke to get mm³, then divide by a million to get litres.',
-          why: '1,963 × 200 = 392,600 mm³ = 0.39 litres.',
+          q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
+          options: ['Whether electric actuators can do it with much less energy', 'Whether hydraulics at 200 bar would be cheaper', 'Whether the cylinders can be given a larger bore', 'Whether the compressor can deliver a higher pressure'],
+          answer: 'Whether electric actuators can do it with much less energy',
+          why: 'Pneumatics runs on the most expensive energy in the plant. For frequent, precise movements electric actuators use much less energy; hydraulics wins only at very large forces.',
         },
         {
           q: 'On a cylinder that holds a load overhead, which component stops the load from dropping if a hose bursts?',
@@ -1781,12 +1981,36 @@ export default {
           why: 'A load-holding valve sits on the cylinder and only opens on a pilot signal, so a burst hose cannot drain it.',
         },
         {
-          q: 'A machine’s air cylinders use 10 m³ of free air per hour, 4,000 hours a year. Take 0.11 kWh per m³ and €0.15 per kWh. What does that air cost per year, in euros?',
-          number: 660,
-          tolerance: 10,
-          unit: '€/year',
-          hint: 'Find the yearly air volume, convert it to kWh with the energy per cubic metre, then to euros.',
-          why: '10 × 4,000 = 40,000 m³; × 0.11 = 4,400 kWh; × €0.15 = €660 a year.',
+          q: 'Why does a pneumatic cylinder use more energy than its own volume suggests?',
+          options: ['The piston has to move the rod itself on each stroke too', 'The cylinder always leaks more than a hydraulic cylinder', 'Each filling holds air at several bar, a multiple of the volume in free air', 'The air has to be dried first on every stroke'],
+          answer: 'Each filling holds air at several bar, a multiple of the volume in free air',
+          why: 'A filling at 6 bar gauge is about 7 times the cylinder volume in free air, and the compressor has to make that air first.',
+        },
+        {
+          q: 'Match each standard or rule with what it covers.',
+          kind: 'match',
+          pairs: [
+            ['ISO 4413', 'Safety requirements for hydraulics'],
+            ['ISO 4414', 'Safety requirements for pneumatics'],
+            ['Regulation (EU) 2023/1230', 'Replaces the Machinery Directive from 20 January 2027'],
+          ],
+          why: 'ISO 4413 and 4414 give the rules for fluid power systems; machine builders use them for the EU machinery rules.',
+        },
+        {
+          q: 'Which statements about the dump valve and the soft-start valve are right? Choose all that apply.',
+          kind: 'all',
+          options: ['The soft-start valve builds the pressure up fully at once', 'The dump valve can be locked', 'It lets the air behind the valve escape', 'The soft-start valve protects the air dryer', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          answers: ['The dump valve can be locked', 'It lets the air behind the valve escape', 'The soft-start valve stops cylinders slamming to their end position on restart'],
+          why: 'The valve shuts the supply and lets the air behind it escape. After a stop the soft-start valve builds pressure slowly, so cylinders that moved do not slam.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which energy is still left after isolating a hydraulic or pneumatic machine? Choose all that apply.',
+          kind: 'all',
+          options: ['The amount of oil in the tank of the machine', 'Accumulators still under pressure', 'Pressure trapped in cylinders behind check valves', 'Loads held up by pressure', 'Springs that are compressed'],
+          answers: ['Accumulators still under pressure', 'Pressure trapped in cylinders behind check valves', 'Loads held up by pressure', 'Springs that are compressed'],
+          why: 'Stored energy is what remains after isolation: accumulators, trapped pressure, raised loads and springs. The oil level is not energy.',
         },
       ],
       situation: {
