@@ -48,7 +48,7 @@ test('topicPath: stops are buttons with i18n aria-labels; the stub is not focusa
   assert.equal(stub.tagName, 'SPAN');
   assert.equal(stub.getAttribute('tabindex'), null);
   assert.equal(stub.getAttribute('aria-label'), t('pathMore', 2));
-  assert.equal(stub.textContent, '+2');
+  assert.equal(stub.textContent, '+2 niveaus');
   assert.equal(el.querySelector('.path-flag'), null);
 });
 

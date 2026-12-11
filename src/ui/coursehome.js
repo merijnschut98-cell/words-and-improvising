@@ -236,29 +236,54 @@ export function zoneGroups(subject, map, fields = FIELDS, modules = MODULES) {
   });
 }
 
-// One zone of the map: the same fold as a track, titled with the zone's name.
-function zoneSection(app, group, open) {
+// UI phase 5 (F6, D4 a): under a map the zones are not repeated as folds. One row, "All modules as a list",
+// opens the same list for readers who prefer one: the modules of each zone in the map's order, with the
+// zone's progress. A phone has the map for the picture; this row is the plain way in.
+export function allModulesRow(app, subject, map) {
   const t = app.t;
-  const { done, total } = trackProgress(app.state, group.modules);
-  const slug = group.field.id.split('.').pop();
-  return h('details', { class: `card track track-zone zone-${slug}`, open },
+  const groups = zoneGroups(subject, map) || [];
+  const all = groups.flatMap((g) => g.modules);
+  const { done, total } = trackProgress(app.state, all);
+  return h('details', { class: 'card track all-modules' },
     h('summary', { class: 'track-head' },
-      h('h2', { class: 'card-title' }, group.label[app.lang] || group.label.en),
-      h('span', { class: 'track-meta muted small' }, t('trackModules', group.modules.length), ' · ', t('trackDone', done, total)),
+      h('h2', { class: 'card-title' }, t('allModules')),
+      h('span', { class: 'track-meta muted small' }, t('trackModules', all.length), ' · ', t('trackDone', done, total)),
       progressBar(total ? done / total : 0)),
-    group.modules.map((m) => moduleRow(app, m)));
+    groups.map((g) => {
+      const zp = trackProgress(app.state, g.modules);
+      return h('section', { class: 'zone-list' },
+        h('div', { class: 'topic-head' },
+          h('h3', { class: 'topic-title' }, g.label[app.lang] || g.label.en),
+          h('span', { class: 'mono topic-count' }, t('trackDone', zp.done, zp.total))),
+        g.modules.map((m) => moduleRow(app, m)));
+    }));
+}
+
+// What the map shows of progress (UI phase 5): per place the levels passed of its module, per zone the
+// sum. From the state and the index alone; `label` is the place's spoken line for the screen reader.
+export function mapProgress(state, subject, map, t) {
+  const places = {};
+  const zones = {};
+  for (const g of zoneGroups(subject, map) || []) {
+    for (const m of g.modules) {
+      const { done, total } = levelsDone(state, m);
+      places[m.id] = { done, total, label: t('mapPlaceProgress', done, total) };
+    }
+    zones[g.field.id] = trackProgress(state, g.modules);
+  }
+  return { places, zones };
 }
 
 // The blocks of a subject home, top to bottom. "Your next step" comes first, directly below the
-// Andon, on phone and desktop (12 Dec). A subject with a map shows it next (v17). The fields are
-// listed once, as the field cards (tracks); a field's film lives in its modules' screens.
+// Andon, on phone and desktop (12 Dec). A subject with a map shows it next (v17). Under a map the
+// list is one row ("All modules as a list"); without one the tracks are folds. A field's film lives in its modules' screens.
 // The XP left for the daily goal is Andon's line in the greeting above these.
 export const homeOrder = (subject, hasMap) => (hasMap
   ? ['next', 'map', 'quick', 'due', 'tracks']
   : ['next', 'quick', 'due', 'tracks']);
 
 // The drawn map in a card; every place opens its module screen. The place of
-// "Your next step" is marked. The map shows no progress.
+// "Your next step" is marked, and each place and zone shows what is passed (UI phase 5).
 function mapCard(app, subject, map, pick) {
   const t = app.t;
   return h('section', { class: 'card map-card' },
@@ -267,6 +292,7 @@ function mapCard(app, subject, map, pick) {
     subjectMap(app, map, {
       lang: app.lang,
       next: mapNextModule(pick, app.state.courseReviews, app.today(), subject, app.lang, moduleOf),
+      progress: mapProgress(app.state, subject, map, t),
       onPlace: (moduleId) => app.go('module', { subject, moduleId }),
     }));
 }
@@ -298,8 +324,7 @@ export function courseHome(app, subject) {
   const pick = courseTodayPick(app.state, subject, app.lang, app.today());
   // With a map the tracks stay closed: the map is the way in.
   const first = map ? null : openTrack(app.state, subject, pick);
-  const zones = zoneGroups(subject, map);
-  const tracks = zones ? zones.map((g) => zoneSection(app, g, false)) : TRACKS[subject].map((track) => trackSection(app, subject, track, track === first));
+  const tracks = map ? [allModulesRow(app, subject, map)] : TRACKS[subject].map((track) => trackSection(app, subject, track, track === first));
   const blocks = {
     map: () => mapCard(app, subject, map, pick),
     next: () => todayCard(app, subject, pick),

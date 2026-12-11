@@ -1118,7 +1118,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .path-stop .ico { position: relative; width: 16px; height: 16px; }
 .path-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 @media (hover: hover) { .path-stop.s-todo:hover::before { border-color: var(--accent); } }
-.path-label { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.path-label { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); text-align: center; }
 .path-stop.s-next + .path-label { color: var(--ink); }
 .path-next { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-dark); }
 /* v17 Task 19: the info button under a level stop (pulled up over the label's spare space; the target stays 44 px), and the opener cards. */
@@ -1295,11 +1295,11 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .subject-map-wrap .z-making { --zone: var(--primary); }
 .subject-map-wrap .z-energy { --zone: var(--ok); }
 .subject-map-wrap .z-digital { --zone: var(--secondary-fill); }
-/* v273: the phone layout (map.phone, drawn by subjectMap when the card is under 460 px): a 300-unit sheet, so 10.6 units
-   are 11.4 px at 390 and 9.0 px at 320, three places to a row. These rules start with .subject-map-wrap, so the films do not carry them. */
+/* v273: the phone layout (map.phone, drawn by subjectMap when the card is under 460 px): a 300-unit sheet, so 12.4 units
+   are 13.4 px at 390, 12.2 px at 360 and 10.5 px at 320 (UI phase 5; a row of three holds short titles only). These rules start with .subject-map-wrap, so the films do not carry them. */
 .subject-map-wrap .subject-map-phone { max-width: 400px; margin: 0 auto; }
-.subject-map-wrap .subject-map-phone .map-label { font-size: 10.6px; }
-.subject-map-wrap .subject-map-phone .map-zone-label { font-size: 10.6px; }
+.subject-map-wrap .subject-map-phone .map-label { font-size: 12.4px; }
+.subject-map-wrap .subject-map-phone .map-zone-label { font-size: 12.4px; }
 .subject-map-wrap .subject-map-phone .map-road { stroke-width: 11; }
 .subject-map-wrap .subject-map-phone .map-road-line { stroke-width: 1.5; stroke-dasharray: 5 5; }
 
@@ -1491,3 +1491,27 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* Film cleanup (10 Dec): the text introduction of a module without an intro film. */
 .module-intro-p { margin: 0 0 8px; line-height: 1.55; }
 .module-intro-start { color: var(--muted, inherit); }
+
+/* ---- UI phase 5: map homes and the module screen (F6, F8) ----
+   The map shows progress: a short bar in each place (a free corner on the phone, under the title on the wide map, see
+   gaugeSpot in subjectmap.js) and a "done/total" count at the right of each zone's label. A full bar takes --ok-text,
+   not --ok: the amber of --ok reaches only 1.9:1 on the light zone tints, --ok-text 3.6:1 or more in both themes. Like the phone rules above they start with .subject-map-wrap, so the films do not carry them. */
+.subject-map-wrap .map-prog-track { fill: color-mix(in srgb, var(--heading) 22%, transparent); }
+.subject-map-wrap .map-prog-fill { fill: color-mix(in srgb, var(--heading) 75%, var(--card)); }
+.subject-map-wrap .map-prog.is-done .map-prog-fill { fill: var(--ok-text); }
+.subject-map-wrap .map-zone-count { fill: var(--heading); font: 500 14px/1 var(--font-body, system-ui, sans-serif); }
+.subject-map-wrap .subject-map-phone .map-zone-count { font-size: 12.4px; }
+/* "All modules as a list": the one row under the map, and the list it opens, grouped by the map's zones. */
+.all-modules .zone-list { padding-top: 8px; }
+.all-modules .zone-list + .zone-list { margin-top: 8px; border-top: 1px solid var(--border-subtle); }
+.all-modules .zone-list .topic-head { margin-bottom: 0; }
+.all-modules .zone-list .module:first-of-type { border-top: 0; }
+/* The module screen: the intro folds after its first paragraph; locked tests are one muted line. */
+.module-intro-body { display: flex; flex-direction: column; gap: 8px; }
+.module-intro-body .module-intro-p { margin: 0; line-height: 1.55; }
+.intro-more > .intro-more-sum { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-dark); font-size: var(--text-sm); font-weight: 500; }
+.intro-more > .intro-more-sum:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-sm); }
+.intro-more[open] > .intro-more-sum { margin-bottom: 4px; }
+.intro-more[open] { display: flex; flex-direction: column; gap: 8px; }
+.tests-locked { margin: 0; }
+.path-stub { white-space: nowrap; }

@@ -53,10 +53,13 @@ export function testChip(t, status, onOpen, meta = null, lang = 'nl') {
   }, status.passed ? ico('check') : null, status.passed ? ' ' : null, name, score ? ` ${score}` : null);
 }
 
-// The row of the four level tests under a module's topics: "Basis ✓ · Werkkennis 72% · Gevorderd (op slot) · Expert (op slot)".
+// The row of the four level tests under a module's topics: "Basis ✓ · Werkkennis 72% · Gevorderd (op slot) · Expert (op slot)",
+// or one muted line while none is open.
 export function testRows(t, state, meta, onOpen, lang = 'nl') {
   const rows = levelTests(state, meta);
   if (!rows.length) return null;
+  // While nothing is open the four chips would be four locked words: one muted line says it (UI phase 5, F8).
+  if (!rows.some((s) => s.open)) return h('p', { class: 'muted small tests-locked' }, t('testsLockedLine'));
   return h('section', { class: 'tests', 'aria-labelledby': 'tests-title' },
     h('h3', { class: 'topic-title', id: 'tests-title' }, t('testsTitle')),
     h('ul', { class: 'test-rows' }, rows.map((s) => h('li', {}, testChip(t, s, onOpen, meta, lang)))),

@@ -38,29 +38,30 @@ const WIDE = wideLayout('eng', [
     { h: 104, items: [['eng.lines', 'arm'], ['eng.industry40', 'dashboard']] }]),
 ]);
 
-// The phone layout (see layout.js): eleven rows. Three places of 90 units to a row
-// (15 characters a line) where every word of both titles fits, otherwise two of
-// 137. The energy zone keeps its three long Dutch words (elektriciteitsnet,
-// schakelinstallaties, energietransitie) in rows of two, with the three titles
-// that fit between them. A row is 54 units (a tap of 45.7 px at 320 px), 65 when
-// a title takes three lines.
+// The phone layout (see layout.js): the labels are 12.4 units, 12.2 px at 360 px. A place of 92 units
+// holds 13 characters a line, so only short titles go three to a row (none here: Engineering's
+// words are long); the others go two to a row (138 units, 19 characters, "schakelinstallaties" fits).
+// A row is 54 units (a tap of 45.7 px at 320 px), 58 for two lines, 72 for three.
 const PHONE = phoneLayout([
   sec('eng.field.run', [
     { cols: 2, h: 54, items: [['eng.flow', 'conveyor'], ['eng.quality', 'gate']] },
-    { cols: 2, h: 54, items: [['eng.maintenance', 'desk'], ['eng.safety', 'road-stop']] }]),
+    { cols: 2, h: 72, items: [['eng.maintenance', 'desk'], ['eng.safety', 'road-stop']] }]),
   sec('eng.field.better', [
-    { cols: 2, h: 54, items: [['eng.improve', 'board'], ['eng.spc', 'whiteboard']] },
-    { cols: 2, h: 54, items: [['eng.cost', 'contract'], ['eng.reliability', 'dashboard']] }]),
+    { cols: 2, h: 58, items: [['eng.improve', 'board'], ['eng.spc', 'whiteboard']] },
+    { cols: 2, h: 58, items: [['eng.cost', 'contract'], ['eng.reliability', 'dashboard']] }]),
   sec('eng.field.making', [
-    { cols: 3, h: 65, items: [['eng.mechanics', 'beam'], ['eng.machining', 'machine'], ['eng.process', 'tank']] },
-    { cols: 3, h: 54, items: [['eng.drawings', 'desk'], ['eng.joining', 'weld'], ['eng.moulding', 'press']] }]),
+    { cols: 2, h: 58, items: [['eng.mechanics', 'beam'], ['eng.machining', 'machine']] },
+    { cols: 2, h: 58, items: [['eng.process', 'tank'], ['eng.drawings', 'desk']] },
+    { cols: 2, h: 54, items: [['eng.joining', 'weld'], ['eng.moulding', 'press']] }]),
   sec('eng.field.energy', [
-    { cols: 2, h: 54, items: [['eng.gridbasics', 'pylon'], ['eng.switchgear', 'cabinet']] },
-    { cols: 3, h: 65, items: [['eng.transformers', 'transformer'], ['eng.power', 'motor'], ['eng.fluids', 'pump']] },
-    { cols: 2, h: 54, items: [['eng.gridops', 'dashboard'], ['eng.gridplanning', 'board']] }]),
+    { cols: 2, h: 58, items: [['eng.gridbasics', 'pylon'], ['eng.switchgear', 'cabinet']] },
+    { cols: 2, h: 72, items: [['eng.transformers', 'transformer'], ['eng.power', 'motor']] },
+    { cols: 2, h: 58, items: [['eng.fluids', 'pump'], ['eng.gridops', 'dashboard']] },
+    { cols: 1, h: 58, items: [['eng.gridplanning', 'board']] }]),
   sec('eng.field.digital', [
-    { cols: 3, h: 54, items: [['eng.itbasics', 'server'], ['eng.ot', 'cabinet'], ['eng.cyber', 'lock']] },
-    { cols: 2, h: 54, items: [['eng.lines', 'arm'], ['eng.industry40', 'dashboard']] }]),
-], { cols: { 3: { w: 90, xs: [10, 105, 200] } } });
+    { cols: 2, h: 58, items: [['eng.itbasics', 'server'], ['eng.ot', 'cabinet']] },
+    { cols: 2, h: 58, items: [['eng.cyber', 'lock'], ['eng.lines', 'arm']] },
+    { cols: 1, h: 58, items: [['eng.industry40', 'dashboard']] }]),
+]);
 
 export default { ...WIDE, phone: PHONE };

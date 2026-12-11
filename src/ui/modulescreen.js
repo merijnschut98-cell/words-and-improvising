@@ -1,6 +1,7 @@
 // The module screen (v17): the home of one module. The big picture first (the
-// intro film, or the blurb when there is none), then the topics with their
-// level paths, the medal, and one button that continues.
+// intro film, or the blurb when there is none; a text intro folds after its first
+// paragraph), then the one button that continues, the topics with their level paths,
+// the level tests and the medal.
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { metaOf, fieldOf, SUBJECTS, isComing } from '../content/courses/index.js';
@@ -44,6 +45,17 @@ export function moduleModel(state, meta, lang) {
   };
 }
 
+// The paragraphs of a text introduction (UI phase 5, F8): the first stays open, the rest and the start line sit
+// behind "Read more" so the path and the continue button are not pushed off the phone. One paragraph and no
+// start line: no fold. The paragraphs stay in the page (a closed fold hides them, it does not remove them).
+export function introFold(app, paragraphs, start) {
+  const [first, ...rest] = paragraphs;
+  const more = [...rest.map((p) => h('p', { class: 'module-intro-p' }, p)), start ? h('p', { class: 'module-intro-p module-intro-start' }, start) : null].filter(Boolean);
+  return h('div', { class: 'module-intro-body' },
+    h('p', { class: 'module-intro-p' }, first),
+    more.length ? h('details', { class: 'intro-more' }, h('summary', { class: 'intro-more-sum' }, app.t('introMore')), ...more) : null);
+}
+
 // A module without an intro film opens with a short text introduction: the
 // blurb at once, then (when the text file has loaded) what the module is about,
 // its topics in order and where to start. A failed load leaves the blurb.
@@ -57,8 +69,7 @@ function textIntro(app, meta, model, blurb) {
     const topic = first.title[app.lang] || first.title.en;
     sec.replaceChildren(
       h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')),
-      ...ps.map((p) => h('p', { class: 'module-intro-p' }, p)),
-      h('p', { class: 'module-intro-p module-intro-start' }, STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic)));
+      introFold(app, ps, STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic)));
   }, () => {});
   return sec;
 }
@@ -120,10 +131,11 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
       model.fieldFilm ? h('div', { class: 'field-film' },
         filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null),
     intro,
+    // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
+    continueButton(app, meta, model.next, 'btn btn-primary module-continue'),
     topicsEl,
     levelTestRows(app, meta),
-    moduleEnd(app, meta),
-    continueButton(app, meta, model.next, 'btn btn-primary module-continue')));
+    moduleEnd(app, meta)));
   // Leaving the screen closes an open film, as in a lesson.
   return () => closeFilms();
 }

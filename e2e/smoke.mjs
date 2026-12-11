@@ -2871,19 +2871,21 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   // Course homes: exactly one track open, the one with the next step; Begrippen and the real week in one row.
   await p.evaluate(() => window.__app.setSubject('eng'));
   await p.locator('.course-eng .track').first().waitFor();
-  // Engineering has a map now, like Projecten: the list under it is the map's zones (15 Nov), closed, open on tap.
+  // Engineering has a map now, like Projecten. UI phase 5 (F6): under the map one closed row, "Alle modules als lijst",
+  // not a fold per zone; open, it lists the map's zones in the map's order, each with its field's modules.
   if (await p.locator('.course-eng details.track[open]').count() !== 0) throw new Error('expected no open track under the map');
-  // the zone folds: the map's names, in the map's order, each counting its field's modules
   const zoneList = async (subject) => {
     const want = await p.evaluate(async (s) => { const [{ mapFor }, { FIELDS }] = await Promise.all([import('/src/content/courses/maps/index.js'), import('/src/content/courses/index.js')]);
       return mapFor(s).zones.map((z) => ({ name: z.label.nl, n: FIELDS.find((f) => f.id === z.field).modules.length })); }, subject);
-    const got = await p.locator(`.course-${subject} details.track-zone`).evaluateAll((ds) => ds.map((d) => ({ name: d.querySelector('summary h2').textContent, n: d.querySelectorAll(':scope > :not(summary)').length })));
+    if (await p.locator(`.course-${subject} details.track`).count() !== 1 || await p.locator(`.course-${subject} details.track-zone`).count()) throw new Error(`${subject}: expected one list row under the map, no zone folds`);
+    const row = p.locator(`.course-${subject} details.all-modules`);
+    if (!/^Alle modules als lijst$/.test((await row.locator('summary h2').innerText()).trim())) throw new Error(`${subject}: list row title ${await row.locator('summary h2').innerText()}`);
+    const got = await row.locator('.zone-list').evaluateAll((ss) => ss.map((z) => ({ name: z.querySelector('.topic-title').textContent, n: z.querySelectorAll('.module-row').length })));
     if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${subject} zone list ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
   };
   await zoneList('eng');
-  if (await p.locator('.course-eng details.track-zone').count() !== await p.locator('.course-eng details.track').count()) throw new Error('an old track is still listed under the Engineering map');
-  await p.locator('details.zone-run > summary').click();
-  await p.locator('details.zone-run[open] .module-row', { hasText: 'Capaciteit en flow' }).waitFor();
+  await p.locator('.course-eng details.all-modules > summary').click();
+  await p.locator('.course-eng details.all-modules[open] .module-row', { hasText: 'Capaciteit en flow' }).waitFor();
   await p.locator('.quick-row .glossary-entry').waitFor();
   await p.locator('.quick-row .rw-entry').waitFor();
   const tiers = await p.locator('.course-eng details.track[open] .module-meta .tier').allInnerTexts();
@@ -2893,9 +2895,8 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   await p.evaluate(() => window.__app.setSubject('pm'));
   await p.locator('.course-pm .track').first().waitFor();
   await zoneList('pm');
-  if (await p.locator('.course-pm details.track-zone').count() !== await p.locator('.course-pm details.track').count()) throw new Error('an old track is still listed under the Projecten map');
-  await p.locator('details.zone-it > summary').click();
-  await p.locator('details.zone-it[open] .module-row').first().waitFor();
+  await p.locator('.course-pm details.all-modules > summary').click();
+  await p.locator('.course-pm details.all-modules[open] .zone-list').last().locator('.module-row').first().waitFor();
   await shotP('98-home-pm-agile-open');
   await c.close();
 });
@@ -3150,9 +3151,9 @@ await step('topics: the path map in a module (fixture)', async () => {
   if ((await mod.locator('.topic-row').first().locator('.path-next').innerText()).trim() !== 'Volgende') throw new Error('next stop not labelled Volgende');
   if (await chips.nth(1).getAttribute('aria-label') !== 'Draaien, Werkkennis: beheerst') throw new Error(`aria: ${await chips.nth(1).getAttribute('aria-label')}`);
   if (await mod.locator('.path-stop.btn-primary').count()) throw new Error('a stop is a primary button');
-  // The hidden level: a faint dashed stub with +1, no name, not focusable.
+  // The hidden level: a faint dashed stub that says what it counts (+1 niveau, UI phase 5), no name, not focusable.
   const stub = mod.locator('.topic-row').first().locator('.path-stub');
-  if ((await stub.innerText()).trim() !== '+1') throw new Error(`stub: ${await stub.innerText()}`);
+  if ((await stub.innerText()).trim() !== '+1 niveau') throw new Error(`stub: ${await stub.innerText()}`);
   if (await stub.evaluate((e) => e.tabIndex >= 0)) throw new Error('the stub is focusable');
   if (!(await mod.locator('.topic-count', { hasText: '2/4' }).count())) throw new Error('no topic count');
   if (!(await mod.locator('.module-continue', { hasText: 'Verder: Draaien · Gevorderd' }).count())) throw new Error('continue does not name the level');
@@ -3338,8 +3339,8 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   if ((await ms.locator('.module-intro-title').innerText()).trim() !== 'Begin hier: het grote plaatje') throw new Error('intro heading');
   const video = ms.locator('.module-intro video.film-video');
   await video.waitFor({ timeout: 8000 });
-  // Order: title, intro block, topics, continue.
-  const tops = await ms.evaluate((el) => ['.module-screen-title', '.module-intro', '.topics', '.module-continue'].map((q) => el.querySelector(q).getBoundingClientRect().top));
+  // Order: title, intro block, continue, topics (UI phase 5, F8: the next step right under the intro).
+  const tops = await ms.evaluate((el) => ['.module-screen-title', '.module-intro', '.module-continue', '.topics'].map((q) => el.querySelector(q).getBoundingClientRect().top));
   if (!(tops[0] < tops[1] && tops[1] < tops[2] && tops[2] < tops[3])) throw new Error(`order: ${tops}`);
   await onePrimary(p, 'module screen');
   const cont = ms.locator('.btn-primary.module-continue');
@@ -3378,9 +3379,14 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   const pm = q.locator('.module-screen');
   await pm.waitFor();
   if (!(await pm.locator('.module-field', { hasText: 'Mensen en invloed' }).count())) throw new Error('no field label');
-  // Film cleanup (10 Dec): no film, but the text introduction with its start line.
+  // Film cleanup (10 Dec): no film, but the text introduction with its start line. UI phase 5 (F8): the first paragraph
+  // shows, the rest and the start line sit behind "Lees meer", which opens them.
   if (await pm.locator('.film-step, .module-intro video').count()) throw new Error('a module without an intro shows a film');
-  await pm.locator('.module-intro-text .module-intro-start').waitFor({ timeout: 5000 });
+  const start = pm.locator('.module-intro-text .module-intro-start');
+  await start.waitFor({ state: 'attached', timeout: 5000 });
+  if (await start.isVisible()) throw new Error('the start line shows before "Lees meer"');
+  await pm.locator('.module-intro-text .intro-more > summary', { hasText: 'Lees meer' }).click();
+  await start.waitFor();
   if (!(await pm.locator('.module-intro-text').innerText()).trim()) throw new Error('no blurb');
   if (!(await pm.locator('.topic-row').count())) throw new Error('no topics');
   await onePrimary(q, 'module screen without an intro');
@@ -4066,7 +4072,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   // Course home: the path map, the bronze seal on the module and at its end, the check flag.
   await p.locator('.start-eng').click();
   await p.locator('.course-home').waitFor();
-  await p.locator('details.zone-run > summary').click(); // the zone folds stay closed under the map
+  await p.locator('details.all-modules > summary').click(); // the list row stays closed under the map
   const row = p.locator('.module-row', { hasText: 'Capaciteit en flow' });
   await row.locator('.medal-bronze', { hasText: 'Brons' }).waitFor();
   await shotP('flair-02-course-home-390');
