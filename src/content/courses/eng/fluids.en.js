@@ -1611,26 +1611,59 @@ export default {
           why: 'Most of steam’s heat is latent heat, released when it turns back into water, at the condensing temperature set by its pressure.',
         },
       ],
-      teach: [
-        'Plants mostly use saturated steam: steam at the boiling point that belongs to its pressure. It carries its heat mainly as latent heat, the heat released when it turns back into water. Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.\n\nThat makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature. Raise the pressure and the temperature rises with it.',
-        'After condensing, the water, called condensate, must leave the heat exchanger, or it floods the surface and heating drops. A steam trap does that: an automatic valve that lets condensate out and keeps steam in.\n\nA trap stuck open blows live steam, fresh steam straight from the supply, into the condensate line. A trap stuck closed waterlogs the exchanger and can cause water hammer: steam slams slugs of water through the pipes, with bangs that break pipes and gaskets.',
-        'Traps fail quietly. In systems without a test programme, 15 to 30% of the traps can be failed: the US DOE gives that range for systems not maintained for three to five years. Good plants test every trap regularly by listening with an ultrasound tester or measuring the temperature on both sides.\n\nCondensate is hot, clean water: returning it to the boiler saves fuel, water and treatment chemicals. It still holds roughly a tenth of the heat the boiler put into the steam.',
-        'Not every plume means a leak. When hot condensate drops to a lower pressure, part of it boils off as flash steam: from 7 bar(g) to the open air, about 13% of the condensate. A vent (an open pipe to the air) on a condensate tank always shows some.\n\nExperts tell them apart by the look: live steam from a failed trap is clear for a few centimetres from the outlet; flash steam is white from the start, lazy and wet.',
-        'Steam leaks and uninsulated pipes and valves are visible money. The numbers to ask for: boiler efficiency, the share of condensate returned, and steam use per tonne of product.\n\nFouling in steam-heated exchangers, such as scale (hard mineral deposits) or burnt-on product, lowers heat transfer like in any exchanger. A sharp question: “When was every trap last tested, and what share failed?”',
+      parts: [
+        {
+          id: 'latent',
+          title: 'Steam and latent heat',
+          teach: [
+            'Plants mostly use saturated steam: steam at the boiling point that belongs to its pressure. It carries its heat mainly as latent heat, the heat released when it turns back into water. Condensing 1 kg at about 7 bar(g) releases around 2,050 kJ, at a fixed temperature of about 170 °C.\n\nThat makes steam compact to distribute and easy to control: the steam pressure sets the heating temperature. Raise the pressure and the temperature rises with it.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'trap',
+          title: 'The steam trap',
+          teach: [
+            'After condensing, the water, called condensate, must leave the heat exchanger, or it floods the surface and heating drops. A steam trap does that: an automatic valve that lets condensate out and keeps steam in.\n\nA trap stuck open blows live steam, fresh steam straight from the supply, into the condensate line. A trap stuck closed waterlogs the exchanger and can cause water hammer: steam slams slugs of water through the pipes, with bangs that break pipes and gaskets.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fail',
+          title: 'Steam traps fail quietly',
+          teach: [
+            'Traps fail quietly. In systems without a test programme, 15 to 30% of the traps can be failed: the US DOE gives that range for systems not maintained for three to five years. Good plants test every trap regularly by listening with an ultrasound tester or measuring the temperature on both sides.\n\nCondensate is hot, clean water: returning it to the boiler saves fuel, water and treatment chemicals. It still holds roughly a tenth of the heat the boiler put into the steam.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'flash',
+          title: 'Flash steam and real leaks',
+          teach: [
+            'Not every plume means a leak. When hot condensate drops to a lower pressure, part of it boils off as flash steam: from 7 bar(g) to the open air, about 13% of the condensate. A vent (an open pipe to the air) on a condensate tank always shows some.\n\nExperts tell them apart by the look: live steam from a failed trap is clear for a few centimetres from the outlet; flash steam is white from the start, lazy and wet.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'numbers',
+          title: 'The numbers to ask for',
+          teach: [
+            'Steam leaks and uninsulated pipes and valves are visible money. The numbers to ask for: boiler efficiency, the share of condensate returned, and steam use per tonne of product.\n\nFouling in steam-heated exchangers, such as scale (hard mineral deposits) or burnt-on product, lowers heat transfer like in any exchanger. A sharp question: “When was every trap last tested, and what share failed?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A trap survey at a food plant finds 30 of 200 traps failed open. One failed-open trap is estimated to lose 15 kg of steam per hour: about 120 tonnes of steam a year at 8,000 hours.\n\nAt an assumed €40 per tonne of steam (it depends on the gas price), that is €4,800 a year per trap, and €144,000 for all 30, if each loses that much. A new trap costs a few hundred euros. Even if the real average loss is half the estimate, the repair pays back within a few months.\n\nReplace traps only with the line isolated, depressurised and cooled down. Then set up a regular trap test so it doesn’t creep back.',
+          },
+          ask: ['r0', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A trap survey at a food plant finds 30 of 200 traps failed open. One failed-open trap is estimated to lose 15 kg of steam per hour. Over 8,000 hours that is 120 tonnes of steam a year per trap.\n\nAt an assumed €40 per tonne of steam (it depends on the gas price), that is €4,800 a year per trap, and €144,000 for all 30, if each loses that much. A new trap costs a few hundred euros. Even if the real average loss is half the estimate, the repair pays back within a few months.\n\nReplace traps only with the line isolated, depressurised and cooled down. Then set up a regular trap test so it doesn’t creep back.',
-      },
       said: 'What engineers say: “Before we talk about a new boiler, let’s survey the traps. Every failed-open trap is a small leak you pay for all year.”',
       recall: [
         {
-          q: 'Steam releases 2,050 kJ per kg when it condenses. A heater needs 410 kW from condensing steam. Ignore losses. How many kg of steam does it need per hour?',
-          number: 720,
-          tolerance: 5,
-          unit: 'kg/h',
-          hint: 'Turn kW into kJ per hour, then divide by the heat each kg of steam gives up.',
-          why: '410 kW = 410 kJ per second; × 3,600 = 1,476,000 kJ per hour; / 2,050 kJ per kg = 720 kg per hour.',
+          q: 'A heater gets a heat duty twice as large from condensing steam, at the same steam pressure. Roughly what happens to its steam use in kg per hour?',
+          options: ['It stays the same, because the steam pressure sets the use', 'The steam use becomes about four times larger', 'The steam use roughly halves', 'It roughly doubles, because each kg of steam gives up the same heat'],
+          answer: 'It roughly doubles, because each kg of steam gives up the same heat',
+          why: 'At a fixed pressure each kg of steam gives up the same heat as it condenses, so steam use follows the duty: twice the duty, twice the kg of steam per hour.',
         },
         {
           q: 'The steam trap on a heat exchanger is stuck closed. What happens?',
@@ -1649,6 +1682,32 @@ export default {
           options: ['It rises: saturated steam condenses hotter at higher pressure', 'It falls, because denser steam carries less heat per kilogram', 'It stays the same, because steam is 100 °C', 'It depends on the type of steam trap that is fitted'],
           answer: 'It rises: saturated steam condenses hotter at higher pressure',
           why: 'Saturated steam at higher pressure condenses at a higher temperature (about 144 °C at 3 bar(g), 165 °C at 6 bar(g)).',
+        },
+        {
+          q: 'Which statements about flash steam are right? Choose all that apply.',
+          kind: 'all',
+          options: ['It forms when hot condensate drops to a lower pressure and partly boils', 'A vent on a condensate tank often shows some', 'Flash steam means a steam trap is stuck open', 'Flash steam is clear for a few centimetres from the outlet', 'Flash steam forms with steam above 20 bar, not below'],
+          answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'A vent on a condensate tank often shows some'],
+          why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
+        },
+        {
+          q: 'Put the steps of an approach to failed steam traps in the right order.',
+          kind: 'order',
+          items: ['Test each trap with an ultrasound tester or by measuring the temperature on both sides', 'Estimate the loss of each failed-open trap in kg of steam per hour', 'Convert it to tonnes of steam and euros a year', 'Replace the failed traps with the line isolated, depressurised and cooled down', 'Set up a regular test, so it does not creep back'],
+          why: 'First you find the failed traps, then you know what they cost, then you repair them safely, and only a regular test keeps the gain.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Steam trap', 'Automatic valve that lets condensate out and keeps steam in'],
+            ['Latent heat', 'The heat released when steam turns back into water'],
+            ['Flash steam', 'Steam formed when hot condensate drops to a lower pressure'],
+            ['Water hammer', 'Steam slamming slugs of water through the pipes with a bang'],
+          ],
+          why: 'The steam trap and latent heat belong to how a steam heater works; flash steam and water hammer to what you see and hear when it goes wrong.',
         },
       ],
       situation: {
@@ -1682,17 +1741,52 @@ export default {
           why: 'Evaporating water takes a lot of heat, so a small share that evaporates cools the rest.',
         },
       ],
-      teach: [
-        'Plants cool in four ways. Once-through cooling uses tap or ground water once and drains it: simple and wasteful. An open cooling tower cools by evaporation. A dry cooler blows air over finned coils and can never get below the air temperature. A chiller, a refrigeration machine, makes water colder than the outside air, at the cost of electricity.\n\nEach is a utility: a service the process needs but does not sell.',
-        'Evaporating 1 kg of water takes about 2,400 kJ. So a cooling tower loses roughly 1% of its circulating water for every 6 °C of cooling. The range is the drop from warm water in to cold water out.\n\nA tower can only cool towards the wet-bulb temperature: the lowest temperature evaporation can reach in the outside air. The gap between cold water out and wet bulb is the tower’s approach, as with heat exchangers, often a few degrees.',
-        'Evaporation leaves the salts behind. Cycles of concentration tell how many times more concentrated the tower water is than the make-up water, measured by conductivity. To hold the salts at a limit, part of the water is drained: the blowdown.\n\nBlowdown = evaporation / (cycles − 1). The US Federal Energy Management Program notes many systems run at 2 to 4 cycles, while 6 or more may be possible with good water treatment.',
-        'A chiller’s COP, coefficient of performance, is cold delivered per unit of electricity, often around 3 to 6 for water-cooled machines. Every degree warmer chilled water typically saves a few percent.\n\nIn the Netherlands a wet cooling tower also needs a Legionella risk analysis, a management plan and a logbook, under the Dutch decree on environmental activities (Bal). Legionella bacteria grow in warm water and spread in the spray.',
-        'Typical waste a Lean eye spots: tap water cooling a vacuum pump once and then going to the drain; chilled water at 6 °C used where 30 °C tower water would do; chillers running in winter when outside air could cool for free; tower fans at full speed all year.\n\nExperts argue about cycles: more saves water, but scale and corrosion need better treatment. A sharp question: “What temperature does this user really need, and where does its cold come from?”',
+      parts: [
+        {
+          id: 'ways',
+          title: 'Four ways to cool',
+          teach: [
+            'Plants cool in four ways. Once-through cooling uses tap or ground water once and drains it: simple and wasteful. An open cooling tower cools by evaporation. A dry cooler blows air over finned coils and can never get below the air temperature. A chiller, a refrigeration machine, makes water colder than the outside air, at the cost of electricity.\n\nEach is a utility: a service the process needs but does not sell.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'evaporation',
+          title: 'Evaporation and wet bulb',
+          teach: [
+            'Evaporating 1 kg of water takes about 2,400 kJ. So a cooling tower loses roughly 1% of its circulating water for every 6 °C of cooling. The range is the drop from warm water in to cold water out.\n\nA tower can only cool towards the wet-bulb temperature: the lowest temperature evaporation can reach in the outside air. The gap between cold water out and wet bulb is the tower’s approach, as with heat exchangers, often a few degrees.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'blowdown',
+          title: 'Cycles and blowdown',
+          teach: [
+            'Evaporation leaves the salts behind. Cycles of concentration tell how many times more concentrated the tower water is than the make-up water, measured by conductivity. To hold the salts at a limit, part of the water is drained: the blowdown.\n\nBlowdown = evaporation / (cycles − 1). The US Federal Energy Management Program notes many systems run at 2 to 4 cycles, while 6 or more may be possible with good water treatment.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A food plant’s cooling tower circulates 200 m³ per hour and cools it from 35 to 29 °C, a 6 °C range. That takes an evaporation of about 2.1 m³ per hour.\n\nAt 3 cycles the blowdown is about 1.05 m³ per hour and the make-up 3.15 m³ per hour. At 5 cycles the blowdown falls to about 0.53 and the make-up to 2.63 m³ per hour.\n\nThe saving, about 0.53 m³ per hour over 6,000 hours, is roughly 3,150 m³ a year: at an assumed €2 per m³ for water plus discharge, about €6,300, if the water treatment can handle 5 cycles.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'chiller',
+          title: 'Chillers and Legionella',
+          teach: [
+            'A chiller’s COP, coefficient of performance, is cold delivered per unit of electricity, often around 3 to 6 for water-cooled machines. Every degree warmer chilled water typically saves a few percent.\n\nIn the Netherlands a wet cooling tower also needs a Legionella risk analysis, a management plan and a logbook, under the Dutch decree on environmental activities (Bal). Legionella bacteria grow in warm water and spread in the spray.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'waste',
+          title: 'Waste in cooling water',
+          teach: [
+            'Typical waste a Lean eye spots: tap water cooling a vacuum pump once and then going to the drain; chilled water at 6 °C used where 30 °C tower water would do; chillers running in winter when outside air could cool for free; tower fans at full speed all year.\n\nExperts argue about cycles: more saves water, but scale and corrosion need better treatment. A sharp question: “What temperature does this user really need, and where does its cold come from?”',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food plant’s cooling tower circulates 200 m³ per hour and cools it from 35 to 29 °C, a 6 °C range. Evaporation: 200,000 kg × 4.2 × 6 / 2,400 = 2,100 kg per hour, about 2.1 m³ per hour.\n\nAt 3 cycles: blowdown 2.1 / (3 − 1) = 1.05 m³ per hour, make-up 2.1 + 1.05 = 3.15 m³ per hour. At 5 cycles: blowdown 2.1 / 4 = 0.53, make-up 2.63 m³ per hour.\n\nThe saving, about 0.53 m³ per hour over 6,000 hours, is roughly 3,150 m³ a year: at an assumed €2 per m³ for water plus discharge, about €6,300, if the water treatment can handle 5 cycles.',
-      },
       said: 'What engineers say: “That vacuum pump runs on tap water straight to the drain. Put it on the tower loop and stop paying twice.”',
       recall: [
         {
@@ -1702,12 +1796,10 @@ export default {
           why: 'Evaporating 1 kg takes about 2,400 kJ, and a tower loses roughly 1% of its water per 6 °C of cooling. Twice the range removes twice the heat, so twice the water evaporates.',
         },
         {
-          q: 'A cooling tower evaporates 3 m³ per hour and runs at 4 cycles of concentration. How much blowdown does it need, in m³ per hour?',
-          number: 1,
-          tolerance: 0.05,
-          unit: 'm³/h',
-          hint: 'Blowdown equals evaporation divided by the cycles of concentration minus one.',
-          why: 'Blowdown = 3 / (4 − 1) = 1 m³ per hour.',
+          q: 'A cooling tower goes from 2 cycles of concentration to 4, at the same evaporation. Roughly what happens to the blowdown?',
+          options: ['It halves, as the cycles double', 'It falls to about a third of its value', 'It stays the same, as the evaporation does', 'It doubles, as the cycles double'],
+          answer: 'It falls to about a third of its value',
+          why: 'Blowdown = evaporation / (cycles − 1). At 2 cycles the blowdown equals the evaporation, at 4 only a third of it: higher cycles save a lot of water, provided the water treatment can cope.',
         },
         {
           q: 'A tower delivers cold water at 30 °C while the wet-bulb temperature is 21 °C. Its design approach is 4 °C. What do you conclude?',
@@ -1720,6 +1812,34 @@ export default {
           options: ['Nowhere: colder is the safer choice for the process', 'The pump energy needed for the extra flow of chilled water', 'Chiller power for cold a cooling tower makes far cheaper', 'The insulation that the chilled water pipes need'],
           answer: 'Chiller power for cold a cooling tower makes far cheaper',
           why: 'A chiller makes cold with electricity; tower water at 30 °C costs only fan and pump energy.',
+        },
+        {
+          q: 'Match each cooling method with what it does.',
+          kind: 'match',
+          pairs: [
+            ['Once-through cooling', 'Uses water once and drains it'],
+            ['Open cooling tower', 'Cools by evaporation'],
+            ['Dry cooler', 'Blows air over finned coils and can never get below the air temperature'],
+            ['Chiller', 'Makes water colder than the outside air, using electricity'],
+          ],
+          why: 'Each method has its own price: water, evaporation, a higher final temperature or electricity.',
+        },
+        {
+          q: 'Which statements about chillers, cooling towers and Legionella are right? Choose all that apply.',
+          kind: 'all',
+          options: ['A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature', 'Legionella grows mainly in cold water', 'A chiller makes cold without using electricity'],
+          answers: ['A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
+          why: 'Legionella grows in warm water and spreads in the spray, and a chiller only makes cold with electricity. The other four are as the lesson has them.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A vacuum pump is cooled with tap water that then goes to the drain. What is the best first question?',
+          kind: 'best',
+          options: ['What do the tap water and discharge cost a year?', 'What temperature does the pump really need, and can cooling tower water supply it?', 'Could the tap water be colder, so the pump runs more efficiently?', 'Could the vacuum pump run without cooling?'],
+          answer: 'What temperature does the pump really need, and can cooling tower water supply it?',
+          close: 'What do the tap water and discharge cost a year?',
+          why: 'The sharp question is what temperature the user really needs and where its cold comes from. The yearly cost helps to back up the improvement, but comes after that question.',
         },
       ],
       situation: {
@@ -1754,19 +1874,54 @@ export default {
           why: 'The flue gas loss, heat leaving with the exhaust gases, is usually the largest boiler loss; casing and blowdown losses are smaller.',
         },
       ],
-      teach: [
-        'The cost of a tonne of steam follows from three numbers: the heat in the steam minus the heat already in the feed water, the boiler efficiency, and the fuel price. Steam at 10 bar(g) holds about 2,780 kJ per kg; feed water at 80 °C about 335.\n\nSo each tonne needs about 2,445 MJ; at 88% efficiency 2,780 MJ of gas, about 88 m³ of Dutch natural gas (31.65 MJ per m³). At €0.45 per m³ that is about €40 per tonne.',
-        'In the boiler house, the flue gas loss is the biggest: heat leaving with the exhaust. An economiser recovers part of it. Blowdown, draining concentrated boiler water, takes a few percent more.\n\nA boiler that cycles on and off at low load wastes too: each restart purges the hot furnace with cold air, and casing losses stay the same at any load. Boiler efficiency is the share of fuel energy that ends up in the steam.',
-        'In distribution: leaks, failed traps, bare pipes and valves (lesson How heat moves), and dead legs, unused branches still kept hot. DOE advises testing traps weekly to monthly at high pressure, monthly to quarterly at medium and at least yearly at low pressure.\n\nHot condensate from high pressure can feed a flash vessel: a tank at lower pressure where the flash steam is separated and used, for example for low-pressure heating.',
-        'Condensate return is the share of condensate that gets back to the boiler. Every tonne drained loses its heat, some 335 MJ at 90 °C compared with make-up water at 10 °C, plus the water, the treatment chemicals and the discharge fee.\n\nSome condensate is drained because it might be contaminated with product. A conductivity or turbidity monitor can divert only the bad batches instead of draining everything.',
-        'Experts draw a steam balance: steam produced against steam used per area, measured, with the gap as losses. The unexplained gap is often larger than anyone expected. Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.\n\nA sharp question: “What does a tonne of our steam cost, and how much of it reaches a product?”',
+      parts: [
+        {
+          id: 'price',
+          title: 'What a tonne of steam costs',
+          teach: [
+            'The cost of a tonne of steam follows from three numbers: the heat in the steam minus the heat already in the feed water, the boiler efficiency, and the fuel price. Steam at 10 bar(g) holds about 2,780 kJ per kg; feed water at 80 °C about 335.\n\nSo each tonne needs about 2,445 MJ; at 88% efficiency 2,780 MJ of gas, about 88 m³ of Dutch natural gas (31.65 MJ per m³). At €0.45 per m³ that is about €40 per tonne.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'boilerhouse',
+          title: 'Losses in the boiler house',
+          teach: [
+            'In the boiler house, the flue gas loss is the biggest: heat leaving with the exhaust. An economiser recovers part of it. Blowdown, draining concentrated boiler water, takes a few percent more.\n\nA boiler that cycles on and off at low load wastes too: each restart purges the hot furnace with cold air, and casing losses stay the same at any load. Boiler efficiency is the share of fuel energy that ends up in the steam.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'distribution',
+          title: 'Losses in distribution',
+          teach: [
+            'In distribution: leaks, failed traps, bare pipes and valves (lesson How heat moves), and dead legs, unused branches still kept hot. DOE advises testing traps weekly to monthly at high pressure, monthly to quarterly at medium and at least yearly at low pressure.\n\nHot condensate from high pressure can feed a flash vessel: a tank at lower pressure where the flash steam is separated and used, for example for low-pressure heating.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'return',
+          title: 'Condensate return',
+          teach: [
+            'Condensate return is the share of condensate that gets back to the boiler. Every tonne drained loses its heat, some 335 MJ at 90 °C compared with make-up water at 10 °C, plus the water, the treatment chemicals and the discharge fee.\n\nSome condensate is drained because it might be contaminated with product. A conductivity or turbidity monitor can divert only the bad batches instead of draining everything.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A food plant raises 20,000 tonnes of steam a year. 45% of the condensate returns at 90 °C; make-up water enters at 10 °C. A project could raise the return to 75%. Boiler efficiency 88%, gas 31.65 MJ per m³ at €0.45, water plus treatment plus discharge about €3 per tonne. Water heat: 4.19 kJ per kg per °C. The extra return is about 6,000 tonnes a year; each tonne enters 80 °C warmer than make-up water, which saves about 12 m³ of gas.',
+            ask: 'What is the project worth a year, and what do you set against it?',
+            reveal: 'Gas: about 72,000 m³ a year, roughly €32,500. Water and treatment: 6,000 × €3 is about €18,000. About €50,000 a year in all, to be weighed against pipes, pumps and a meter against contamination.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'balance',
+          title: 'The steam balance',
+          teach: [
+            'Experts draw a steam balance: steam produced against steam used per area, measured, with the gap as losses. The unexplained gap is often larger than anyone expected. Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.\n\nA sharp question: “What does a tonne of our steam cost, and how much of it reaches a product?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A food plant raises 20,000 tonnes of steam a year. 45% of the condensate returns at 90 °C; make-up water enters at 10 °C. A project could raise the return to 75%. Boiler efficiency 88%, gas 31.65 MJ per m³ at €0.45, water plus treatment plus discharge about €3 per tonne. Water heat: 4.19 kJ per kg per °C.',
-        ask: 'How many extra tonnes return, how much gas does that save, and what is it worth a year?',
-        reveal: 'Extra return: 20,000 × (0.75 − 0.45) = 6,000 tonnes. Each tonne arrives 80 °C warmer than make-up: 4.19 × 80 = 335 MJ, / 0.88 = 381 MJ of gas, / 31.65 = 12.0 m³.\n\nGas: 6,000 × 12.0 = about 72,000 m³, roughly €32,500. Water and treatment: 6,000 × €3 = €18,000. Together about €50,000 a year, to weigh against pipes, pumps and a contamination monitor.',
-      },
       said: 'What engineers say: “We drain half our condensate because one line might carry product. Put a conductivity probe on that line and bring the rest home.”',
       recall: [
         {
@@ -1776,12 +1931,10 @@ export default {
           why: 'The cost follows from the heat the water must gain (heat in the steam minus heat in the feed water), the boiler efficiency and the fuel price: about 2,445 MJ per tonne, or 2,780 MJ of gas at 88%.',
         },
         {
-          q: 'A plant has 400 steam traps that nobody has tested for four years. Using the lower end of the DOE range of 15 to 30% failed, how many failed traps would you expect at least?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'traps',
-          hint: 'Multiply the number of traps by the lower end of the range.',
-          why: '400 × 15% = 60 traps.',
+          q: 'A plant has 400 steam traps that nobody has tested for four years. Roughly how many failed traps do you expect?',
+          options: ['Probably nothing is wrong, because steam traps are robust', 'Probably about 15 to 30% have failed: a good number worth testing for', 'Probably about 1 to 2% have failed: a stray trap', 'Probably more than half have failed'],
+          answer: 'Probably about 15 to 30% have failed: a good number worth testing for',
+          why: 'The US DOE gives 15 to 30% failed traps for systems not maintained for three to five years. Steam traps fail quietly, so without a test programme nobody notices.',
         },
         {
           q: 'Only 30% of condensate returns to the boiler house; most is drained because it might contain product. What is the sharp next step?',
@@ -1794,6 +1947,29 @@ export default {
           options: ['The burner uses more gas for each start than in a full hour', 'Steam made at low load is always wet', 'The safety valve opens at every start', 'Each restart purges heat; casing losses stay the same'],
           answer: 'Each restart purges heat; casing losses stay the same',
           why: 'Purge cycles blow heat out of the furnace, and fixed losses weigh more at low load, so efficiency falls.',
+        },
+        {
+          q: 'Which statements about steam distribution and condensate handling are right? Choose all that apply.',
+          kind: 'all',
+          options: ['Dead legs are unused branches that are still kept hot', 'Hot condensate from high pressure can feed a flash vessel, where the flash steam is put to use', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed traps, bare pipes and bare valves are distribution losses', 'Bare pipes lose heat when the steam is wet, not when it is dry'],
+          answers: ['Dead legs are unused branches that are still kept hot', 'Hot condensate from high pressure can feed a flash vessel, where the flash steam is put to use', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed traps, bare pipes and bare valves are distribution losses'],
+          why: 'The DOE advises testing weekly to monthly at high pressure and at least yearly at low pressure. Bare pipes lose heat as long as they are hot, also with dry steam.',
+        },
+        {
+          q: 'A plant wants to know where its steam goes: far more is produced than arrives at the departments. What is the best approach?',
+          kind: 'best',
+          options: ['Assume the boiler efficiency from the nameplate and call the rest consumption', 'Measure steam per department and set it against the production: the unexplained gap is the loss', 'Fit a larger boiler so the gap is no longer noticed', 'Lower the steam pressure so less can be lost'],
+          answer: 'Measure steam per department and set it against the production: the unexplained gap is the loss',
+          close: 'Assume the boiler efficiency from the nameplate and call the rest consumption',
+          why: 'A steam balance sets the steam produced against the steam measured per area, and the unexplained gap is often larger than anyone expected. Assumptions about efficiency hide that gap instead of showing it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for building up the gas cost of a tonne of steam in the right order.',
+          kind: 'order',
+          items: ['Take the heat in the steam and subtract the heat in the feed water', 'Divide by the boiler efficiency for the fuel energy', 'Convert the fuel energy to m³ of gas', 'Multiply by the gas price for the cost per tonne'],
+          why: 'The order follows the three numbers that set the steam price: heat added, boiler efficiency and fuel price.',
         },
       ],
       situation: {
@@ -1827,28 +2003,61 @@ export default {
           why: 'What utilities still deliver with no production is mostly leaks, losses and things left on.',
         },
       ],
-      teach: [
-        'Utility waste hides because nobody owns it. Treat it like any waste: go and see. The weekend test shows the base load: air compressors still loading (leaks, often 20 to 30% of output in plants without a leak programme; see Motors, drives and fluid power), steam still flowing, chillers and tower fans running, pumps circulating for nothing.\n\nWrite each finding down with an estimate of kW and hours.',
-        'Savings need an energy baseline (Motors, drives and fluid power shows how to prove savings with one): the energy a plant would have used without the change, normalised for output. A common form is a straight line fitted through monthly data: energy = fixed part + variable part × tonnes.\n\nThe fixed part is the base load, the variable part the kWh per tonne. A drop in the fixed part after a leak campaign is visible; a drop hidden by a busier month is not.',
-        'Prioritise by money and effort, and in the right order: first reduce demand (switch off, fix leaks, lower pressures and temperatures), then make the supply efficient, then change the source.\n\nPayback time, investment divided by yearly cash saving, is the common first filter; Cost engineering covers NPV and the rest. Fix leaks before sizing a new compressor or boiler, or you buy capacity for losses.',
-        'In the Netherlands the energy-saving obligation applies to sites using 50,000 kWh of electricity or 25,000 m³ of natural gas (or equivalent) a year or more. They must take all measures with a payback time of five years or less, calculated with a legally fixed method and prices. A move to seven years from 2027 has been proposed, so check RVO (the Netherlands Enterprise Agency).\n\nThey report every four years, using RVO’s recognised measures list of accepted measures per sector.',
-        'Sites from 10 million kWh or 170,000 m³ of gas a year may also have a separate research duty: an energy audit of their processes.\n\nExperts know savings fade: a fixed leak returns, a valve gets closed again. Savings stick with an owner, a daily or weekly kWh per tonne on the board, and a check in the routine.\n\nAvoid double counting between projects that claim the same kWh. A sharp question: “Who looks at this utility’s number every week, and what do they do when it rises?”',
+      parts: [
+        {
+          id: 'weekend',
+          title: 'The weekend test',
+          teach: [
+            'Utility waste hides because nobody owns it. Treat it like any waste: go and see. The weekend test shows the base load: air compressors still loading (leaks, often 20 to 30% of output in plants without a leak programme; see Motors, drives and fluid power), steam still flowing, chillers and tower fans running, pumps circulating for nothing.\n\nWrite each finding down with an estimate of kW and hours.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'baseline',
+          title: 'The energy baseline',
+          teach: [
+            'Savings need an energy baseline (Motors, drives and fluid power shows how to prove savings with one): the energy a plant would have used without the change, normalised for output. A common form is a straight line fitted through monthly data: energy = fixed part + variable part × tonnes.\n\nThe fixed part is the base load, the variable part the kWh per tonne. A drop in the fixed part after a leak campaign is visible; a drop hidden by a busier month is not.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'priority',
+          title: 'Priorities and payback',
+          teach: [
+            'Prioritise by money and effort, and in the right order: first reduce demand (switch off, fix leaks, lower pressures and temperatures), then make the supply efficient, then change the source.\n\nPayback time, investment divided by yearly cash saving, is the common first filter; Cost engineering covers NPV and the rest. Fix leaks before sizing a new compressor or boiler, or you buy capacity for losses.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A weekend walk at a dairy gives four measures, each with an investment and a yearly cash saving: repair air leaks, €4,000 for €30,000; repair failed steam traps, €6,000 for €25,000; speed drives on the cooling tower pumps, €25,000 for €9,000; a heat pump for the CIP water, €400,000 for €60,000. The paybacks are about seven weeks, about 0.24 years, about 2.8 years and about 6.7 years. The site uses well over 25,000 m³ of gas a year.',
+            ask: 'Which measures pass a first check at five years, and in what order do you tackle them?',
+            reveal: 'The first three pass a check at five years, so they probably fall under the energy-saving obligation; confirm that with the legal method and prices. Do leaks and steam traps first: they also shrink the heat and air demand that the heat pump and the controls are sized for.',
+          },
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'law',
+          title: 'The energy-saving obligation',
+          teach: [
+            'In the Netherlands the energy-saving obligation applies to sites using 50,000 kWh of electricity or 25,000 m³ of natural gas (or equivalent) a year or more. They must take all measures with a payback time of five years or less, calculated with a legally fixed method and prices. A move to seven years from 2027 has been proposed, so check RVO (the Netherlands Enterprise Agency).\n\nThey report every four years, using RVO’s recognised measures list of accepted measures per sector.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'stick',
+          title: 'Making savings stick',
+          teach: [
+            'Sites from 10 million kWh or 170,000 m³ of gas a year may also have a separate research duty: an energy audit of their processes.\n\nExperts know savings fade: a fixed leak returns, a valve gets closed again. Savings stick with an owner, a daily or weekly kWh per tonne on the board, and a check in the routine.\n\nAvoid double counting between projects that claim the same kWh. A sharp question: “Who looks at this utility’s number every week, and what do they do when it rises?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A weekend walk at a dairy gives four measures, each with an investment and a yearly cash saving: repair air leaks, €4,000 for €30,000; repair failed steam traps, €6,000 for €25,000; speed drives on the cooling tower pumps, €25,000 for €9,000; a heat pump for the CIP water, €400,000 for €60,000. The site uses well over 25,000 m³ of gas a year.',
-        ask: 'What is the payback time of each, which pass a first five-year check, and in what order do you do them?',
-        reveal: 'Leaks 4,000 / 30,000 = 0.13 years (about seven weeks); traps 6,000 / 25,000 = 0.24 years; drives 25,000 / 9,000 = 2.8 years; heat pump 400,000 / 60,000 = 6.7 years.\n\nThe first three pass a five-year check, so they likely fall under the energy-saving obligation; confirm with the legal method and prices. Do leaks and traps first: they also shrink the heat and air demand the heat pump and drives are sized for.',
-      },
       said: 'What engineers say: “Saturday morning, nothing running, and the plant still pulls a third of its weekday load. That’s our first project list.”',
       recall: [
         {
-          q: 'A speed drive costs €18,000 and saves 60,000 kWh a year at €0.15 per kWh. What is its payback time, in years?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'years',
-          hint: 'Turn the kWh into euros first, then divide the investment by the yearly cash saving.',
-          why: '60,000 × €0.15 = €9,000 a year; 18,000 / 9,000 = 2 years.',
+          q: 'A speed drive costs €18,000 and saves €9,000 a year in electricity. How do you work out the payback time of that measure?',
+          options: ['The yearly cash saving divided by the investment', 'The investment multiplied by the life of the measure', 'The investment divided by the yearly cash saving', 'The saving in kWh divided by the running hours'],
+          answer: 'The investment divided by the yearly cash saving',
+          why: 'Payback time is the investment divided by the yearly cash saving, and it is the common first filter. Cost engineering shows how to use NPV and the rest after that.',
         },
         {
           q: 'A plant fits its energy baseline as energy = fixed part + variable part × tonnes. A leak campaign removes compressed air leaks that ran all day, whatever the output. Which part of the baseline should drop?',
@@ -1867,6 +2076,34 @@ export default {
           options: ['New supply first, then efficiency, and demand not until the very end', 'Efficiency first, then a new source, and demand not until the end', 'Cut demand, then make supply efficient, then the source', 'Start with whatever measure needs the biggest investment'],
           answer: 'Cut demand, then make supply efficient, then the source',
           why: 'Cutting demand first avoids buying supply capacity for losses, and it is usually cheapest.',
+        },
+        {
+          q: 'A plant reads its consumption on a Saturday with production stopped. Which findings point to waste that the weekend test makes visible? Choose all that apply.',
+          kind: 'all',
+          options: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running', 'The consumption per tonne of product at full production', 'The payback time of a measure'],
+          answers: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running'],
+          why: 'The weekend test shows the base load: what runs while nothing is made. The consumption per tonne and the payback time need production or a calculation, and come later.',
+        },
+        {
+          q: 'A leak campaign saved a lot of compressed air last year, but this year the consumption is creeping up again. What is the best first question?',
+          kind: 'best',
+          options: ['Should we start a new leak detection campaign?', 'Who looks at this number every week, and what do they do when it rises?', 'Which measure has the longest payback time?', 'What does the next compressor cost?'],
+          answer: 'Who looks at this number every week, and what do they do when it rises?',
+          close: 'Should we start a new leak detection campaign?',
+          why: 'Savings fade: a fixed leak returns. They only stay with an owner, a number on the board and a check in the routine. A new campaign without that grip gives the same decay.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Energy baseline', 'The energy that would have been used without the change, normalised for output'],
+            ['Base load', 'The fixed part of the consumption, even when stopped'],
+            ['Payback time', 'Investment divided by the yearly cash saving'],
+            ['Weekend test', 'A check with production stopped that shows hidden consumption'],
+          ],
+          why: 'The baseline and the base load prove a saving; the weekend test finds the waste and the payback time ranks the measures.',
         },
       ],
       situation: {

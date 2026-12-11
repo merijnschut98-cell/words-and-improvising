@@ -338,6 +338,34 @@
       "cleaning",
       "sources",
       "loops"
+    ],
+    "eng.fluids.steam": [
+      "latent",
+      "trap",
+      "fail",
+      "flash",
+      "numbers"
+    ],
+    "eng.fluids.cooling": [
+      "ways",
+      "evaporation",
+      "blowdown",
+      "chiller",
+      "waste"
+    ],
+    "eng.fluids.steamloss": [
+      "price",
+      "boilerhouse",
+      "distribution",
+      "return",
+      "balance"
+    ],
+    "eng.fluids.audit": [
+      "weekend",
+      "baseline",
+      "priority",
+      "law",
+      "stick"
     ]
   }
 }

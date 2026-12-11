@@ -1611,26 +1611,59 @@ export default {
           why: 'De meeste warmte in stoom is latente warmte, die vrijkomt als de stoom weer water wordt, bij de condensatietemperatuur die bij de druk hoort.',
         },
       ],
-      teach: [
-        'Fabrieken gebruiken meestal verzadigde stoom: stoom op het kookpunt dat bij zijn druk hoort. Die draagt zijn warmte vooral als latente warmte (latent heat), de warmte die vrijkomt als hij weer water wordt. Condenseert 1 kg van ongeveer 7 bar(g), dan komt er zo’n 2.050 kJ vrij, bij een vaste temperatuur van ongeveer 170 °C.\n\nDaardoor is stoom compact te verdelen en makkelijk te regelen: de stoomdruk bepaalt de verwarmingstemperatuur. Druk omhoog, temperatuur omhoog.',
-        'Na het condenseren moet het water, het condensaat, de warmtewisselaar uit, anders loopt het oppervlak onder en zakt de verwarming. Daar is een condenspot (steam trap) voor: een automatische klep die condensaat doorlaat en stoom tegenhoudt.\n\nEen condenspot die openstaat blaast verse stoom de condensaatleiding in. Een die dicht zit laat de wisselaar vollopen en kan waterslag geven: stoom slingert proppen water door de leidingen, met klappen die leidingen en pakkingen kapotmaken.',
-        'Condenspotten gaan stilletjes stuk. In systemen zonder testprogramma kan 15 tot 30% van de potten defect zijn: het Amerikaanse DOE noemt die marge voor systemen die drie tot vijf jaar niet onderhouden zijn. Goede fabrieken testen elke pot regelmatig door te luisteren met een ultrasoon tester of de temperatuur aan beide kanten te meten.\n\nCondensaat is heet, schoon water: terug naar de ketel scheelt brandstof, water en chemicaliën voor de waterbehandeling. Het bevat nog zo’n tiende van de warmte die de ketel in de stoom stopte.',
-        'Niet elke pluim is een lek. Zakt heet condensaat naar een lagere druk, dan kookt een deel ervan op als flashstoom (ook wel nastoom genoemd): van 7 bar(g) naar de buitenlucht zo’n 13% van het condensaat. Een ontluchting (een open pijp naar buiten) op een condensaattank laat altijd wat zien.\n\nExperts zien het verschil aan de vorm: verse stoom uit een kapotte pot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat.',
-        'Stoomlekken en ongeïsoleerde leidingen en afsluiters zijn zichtbaar geld. De getallen om naar te vragen: ketelrendement, het aandeel condensaat dat terugkomt, en stoomverbruik per ton product.\n\nVervuiling in stoomverwarmde wisselaars, zoals ketelsteen (scale, harde kalkaanslag) of aangebrand product, verlaagt de warmteoverdracht net als in elke wisselaar. Scherpe vraag: “Wanneer is elke condenspot voor het laatst getest, en welk deel was stuk?”',
+      parts: [
+        {
+          id: 'latent',
+          title: 'Stoom en latente warmte',
+          teach: [
+            'Fabrieken gebruiken meestal verzadigde stoom: stoom op het kookpunt dat bij zijn druk hoort. Die draagt zijn warmte vooral als latente warmte (latent heat), de warmte die vrijkomt als hij weer water wordt. Condenseert 1 kg van ongeveer 7 bar(g), dan komt er zo’n 2.050 kJ vrij, bij een vaste temperatuur van ongeveer 170 °C.\n\nDaardoor is stoom compact te verdelen en makkelijk te regelen: de stoomdruk bepaalt de verwarmingstemperatuur. Druk omhoog, temperatuur omhoog.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'trap',
+          title: 'De condenspot',
+          teach: [
+            'Na het condenseren moet het water, het condensaat, de warmtewisselaar uit, anders loopt het oppervlak onder en zakt de verwarming. Daar is een condenspot (steam trap) voor: een automatische klep die condensaat doorlaat en stoom tegenhoudt.\n\nEen condenspot die openstaat blaast verse stoom de condensaatleiding in. Een die dicht zit laat de wisselaar vollopen en kan waterslag geven: stoom slingert proppen water door de leidingen, met klappen die leidingen en pakkingen kapotmaken.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'fail',
+          title: 'Condenspotten gaan stilletjes stuk',
+          teach: [
+            'Condenspotten gaan stilletjes stuk. In systemen zonder testprogramma kan 15 tot 30% van de potten defect zijn: het Amerikaanse DOE noemt die marge voor systemen die drie tot vijf jaar niet onderhouden zijn. Goede fabrieken testen elke pot regelmatig door te luisteren met een ultrasoon tester of de temperatuur aan beide kanten te meten.\n\nCondensaat is heet, schoon water: terug naar de ketel scheelt brandstof, water en chemicaliën voor de waterbehandeling. Het bevat nog zo’n tiende van de warmte die de ketel in de stoom stopte.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'flash',
+          title: 'Flashstoom en echte lekken',
+          teach: [
+            'Niet elke pluim is een lek. Zakt heet condensaat naar een lagere druk, dan kookt een deel ervan op als flashstoom (ook wel nastoom genoemd): van 7 bar(g) naar de buitenlucht zo’n 13% van het condensaat. Een ontluchting (een open pijp naar buiten) op een condensaattank laat altijd wat zien.\n\nExperts zien het verschil aan de vorm: verse stoom uit een kapotte pot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'numbers',
+          title: 'De getallen om naar te vragen',
+          teach: [
+            'Stoomlekken en ongeïsoleerde leidingen en afsluiters zijn zichtbaar geld. De getallen om naar te vragen: ketelrendement, het aandeel condensaat dat terugkomt, en stoomverbruik per ton product.\n\nVervuiling in stoomverwarmde wisselaars, zoals ketelsteen (scale, harde kalkaanslag) of aangebrand product, verlaagt de warmteoverdracht net als in elke wisselaar. Scherpe vraag: “Wanneer is elke condenspot voor het laatst getest, en welk deel was stuk?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een inspectie van condenspotten bij een voedingsfabriek vindt 30 van de 200 potten die openstaan. Eén openstaande pot verliest naar schatting 15 kg stoom per uur: zo’n 120 ton stoom per jaar bij 8.000 uur.\n\nBij een aangenomen €40 per ton stoom (afhankelijk van de gasprijs) is dat €4.800 per jaar per pot, en €144.000 voor alle 30, als ze elk zoveel lekken. Een nieuwe pot kost een paar honderd euro. Zelfs als het echte gemiddelde verlies de helft is, verdient de reparatie zich binnen een paar maanden terug.\n\nVervang potten alleen met de leiding afgesloten, drukloos en afgekoeld. Zet daarna een vaste test op, zodat het niet terugsluipt.',
+          },
+          ask: ['r0', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een inspectie van condenspotten bij een voedingsfabriek vindt 30 van de 200 potten die openstaan. Eén openstaande pot verliest naar schatting 15 kg stoom per uur. Over 8.000 uur is dat 120 ton stoom per jaar per pot.\n\nBij een aangenomen €40 per ton stoom (afhankelijk van de gasprijs) is dat €4.800 per jaar per pot, en €144.000 voor alle 30, als ze elk zoveel lekken. Een nieuwe pot kost een paar honderd euro. Zelfs als het echte gemiddelde verlies de helft is, verdient de reparatie zich binnen een paar maanden terug.\n\nVervang potten alleen met de leiding afgesloten, drukloos en afgekoeld. Zet daarna een vaste test op, zodat het niet terugsluipt.',
-      },
       said: 'Wat engineers zeggen: “Voordat we het over een nieuwe ketel hebben: eerst de condenspotten doorlopen. Elke pot die openstaat is een lekje dat je het hele jaar betaalt.”',
       recall: [
         {
-          q: 'Stoom geeft bij condenseren 2.050 kJ per kg af. Een verwarmer heeft 410 kW nodig uit condenserende stoom. Verwaarloos verliezen. Hoeveel kg stoom per uur heeft hij nodig?',
-          number: 720,
-          tolerance: 5,
-          unit: 'kg/h',
-          hint: 'Reken kW om naar kJ per uur, en deel door de warmte die elke kg stoom afgeeft.',
-          why: '410 kW = 410 kJ per seconde; × 3.600 = 1.476.000 kJ per uur; / 2.050 kJ per kg = 720 kg per uur.',
+          q: 'Een verwarmer krijgt een twee keer zo grote warmtelast uit condenserende stoom, op dezelfde stoomdruk. Wat gebeurt er ongeveer met zijn stoomverbruik in kg per uur?',
+          options: ['Het blijft gelijk, want de stoomdruk bepaalt het verbruik', 'Het wordt ongeveer vier keer zo groot', 'Het halveert ongeveer', 'Het verdubbelt ongeveer, want elke kg stoom geeft evenveel warmte af'],
+          answer: 'Het verdubbelt ongeveer, want elke kg stoom geeft evenveel warmte af',
+          why: 'Bij een vaste druk geeft elke kg stoom bij condenseren evenveel warmte af, dus het stoomverbruik volgt de warmtelast: dubbele warmtelast, dubbel zoveel kg stoom per uur.',
         },
         {
           q: 'De condenspot van een warmtewisselaar zit dicht. Wat gebeurt er?',
@@ -1649,6 +1682,32 @@ export default {
           options: ['Die stijgt: verzadigde stoom condenseert heter bij hogere druk', 'Die daalt, want dichtere stoom draagt minder warmte per kilogram', 'Die blijft gelijk, want stoom is 100 °C', 'Dat hangt af van het type condenspot dat erop zit'],
           answer: 'Die stijgt: verzadigde stoom condenseert heter bij hogere druk',
           why: 'Verzadigde stoom condenseert bij hogere druk op een hogere temperatuur (ongeveer 144 °C bij 3 bar(g), 165 °C bij 6 bar(g)).',
+        },
+        {
+          q: 'Welke uitspraken over flashstoom kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Een ontluchting op een condensaattank laat vaak wat zien', 'Flashstoom betekent dat een condenspot openstaat', 'Flashstoom is helder tot een paar centimeter van de uitlaat', 'Flashstoom ontstaat bij stoom boven 20 bar'],
+          answers: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Een ontluchting op een condensaattank laat vaak wat zien'],
+          why: 'Van 7 bar(g) naar de buitenlucht kookt zo’n 13% van het condensaat op. Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is eerst helder, flashstoom is meteen wit, lui en nat.',
+        },
+        {
+          q: 'Zet de stappen van een aanpak voor kapotte condenspotten in de goede volgorde.',
+          kind: 'order',
+          items: ['Test elke pot met een ultrasoon apparaat of door de temperatuur aan beide kanten te meten', 'Schat het verlies van elke openstaande pot in kg stoom per uur', 'Reken het om naar ton stoom en euro’s per jaar', 'Vervang de kapotte potten met de leiding afgesloten, drukloos en afgekoeld', 'Zet een vaste test op, zodat het niet terugsluipt'],
+          why: 'Eerst vind je de kapotte potten, dan weet je wat ze kosten, dan repareer je ze veilig, en pas een vaste test houdt de winst vast.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Condenspot', 'Automatische klep die condensaat doorlaat en stoom tegenhoudt'],
+            ['Latente warmte', 'Warmte die vrijkomt als stoom weer water wordt'],
+            ['Flashstoom', 'Stoom die ontstaat als heet condensaat naar lagere druk zakt'],
+            ['Waterslag', 'Stoom die proppen water met een klap door de leidingen slingert'],
+          ],
+          why: 'De condenspot en de latente warmte horen bij hoe een stoomverwarmer werkt; flashstoom en waterslag bij wat je ziet en hoort als het misgaat.',
         },
       ],
       situation: {
@@ -1682,17 +1741,52 @@ export default {
           why: 'Water verdampen kost veel warmte, dus een klein deel dat verdampt koelt de rest.',
         },
       ],
-      teach: [
-        'Fabrieken koelen op vier manieren. Doorstroomkoeling (once-through) gebruikt leidingwater of grondwater één keer en loost het: simpel en verspillend. Een open koeltoren koelt door verdamping. Een droge koeler (dry cooler) blaast lucht over vinnenbuizen en komt nooit onder de luchttemperatuur. Een koelmachine maakt water kouder dan de buitenlucht, ten koste van elektriciteit.\n\nHet zijn allemaal utilities: hulpsystemen die het proces nodig heeft maar niet verkoopt.',
-        'Water verdampen kost zo’n 2.400 kJ per kg. Een koeltoren verliest daardoor ruwweg 1% van zijn circulerende water per 6 °C afkoeling. Het koelbereik (range) is de daling van warm water in naar koud water uit.\n\nEen toren kan alleen koelen richting de natteboltemperatuur: de laagste temperatuur die verdamping in de buitenlucht kan halen. Het verschil tussen koud water uit en natteboltemperatuur is de naderingstemperatuur van de toren, net als bij wisselaars, vaak een paar graden.',
-        'Verdamping laat de zouten achter. De indikkingsfactor (cycles of concentration) zegt hoeveel keer geconcentreerder het torenwater is dan het suppletiewater (make-up water), gemeten via de geleidbaarheid. Om de zouten onder een grens te houden, wordt een deel van het water afgelaten: de spui (blowdown).\n\nSpui = verdamping / (indikkingsfactor − 1). Het Amerikaanse Federal Energy Management Program noemt dat veel systemen op 2 tot 4 draaien, terwijl 6 of meer kan met goede waterbehandeling.',
-        'De COP (coefficient of performance) van een koelmachine is de geleverde koude per eenheid elektriciteit, vaak zo’n 3 tot 6 voor watergekoelde machines. Elke graad warmer ijswater bespaart meestal een paar procent.\n\nIn Nederland vraagt een natte koeltoren ook een legionella-risicoanalyse, een beheersplan en een logboek, volgens het Besluit activiteiten leefomgeving (Bal). Legionellabacteriën groeien in warm water en verspreiden zich met de nevel.',
-        'Typische verspilling die een Lean-oog ziet: leidingwater dat een vacuümpomp één keer koelt en dan het riool in gaat; ijswater van 6 °C waar torenwater van 30 °C zou volstaan; koelmachines die in de winter draaien terwijl buitenlucht gratis kan koelen (free cooling); torenventilatoren het hele jaar op vol toeren.\n\nExperts discussiëren over de indikking: hoger spaart water, maar kalkaanslag en corrosie vragen betere behandeling. Scherpe vraag: “Welke temperatuur heeft deze gebruiker echt nodig, en waar komt zijn koude vandaan?”',
+      parts: [
+        {
+          id: 'ways',
+          title: 'Vier manieren om te koelen',
+          teach: [
+            'Fabrieken koelen op vier manieren. Doorstroomkoeling (once-through) gebruikt leidingwater of grondwater één keer en loost het: simpel en verspillend. Een open koeltoren koelt door verdamping. Een droge koeler (dry cooler) blaast lucht over vinnenbuizen en komt nooit onder de luchttemperatuur. Een koelmachine maakt water kouder dan de buitenlucht, ten koste van elektriciteit.\n\nHet zijn allemaal utilities: hulpsystemen die het proces nodig heeft maar niet verkoopt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'evaporation',
+          title: 'Verdamping en natteboltemperatuur',
+          teach: [
+            'Water verdampen kost zo’n 2.400 kJ per kg. Een koeltoren verliest daardoor ruwweg 1% van zijn circulerende water per 6 °C afkoeling. Het koelbereik (range) is de daling van warm water in naar koud water uit.\n\nEen toren kan alleen koelen richting de natteboltemperatuur: de laagste temperatuur die verdamping in de buitenlucht kan halen. Het verschil tussen koud water uit en natteboltemperatuur is de naderingstemperatuur van de toren, net als bij wisselaars, vaak een paar graden.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'blowdown',
+          title: 'Indikking en spui',
+          teach: [
+            'Verdamping laat de zouten achter. De indikkingsfactor (cycles of concentration) zegt hoeveel keer geconcentreerder het torenwater is dan het suppletiewater (make-up water), gemeten via de geleidbaarheid. Om de zouten onder een grens te houden, wordt een deel van het water afgelaten: de spui (blowdown).\n\nSpui = verdamping / (indikkingsfactor − 1). Het Amerikaanse Federal Energy Management Program noemt dat veel systemen op 2 tot 4 draaien, terwijl 6 of meer kan met goede waterbehandeling.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De koeltoren van een voedingsfabriek laat 200 m³ per uur rondgaan en koelt dat van 35 naar 29 °C, een koelbereik van 6 °C. Dat vraagt een verdamping van zo’n 2,1 m³ per uur.\n\nBij indikkingsfactor 3 is de spui zo’n 1,05 m³ per uur en de suppletie 3,15 m³ per uur. Bij factor 5 zakt de spui naar zo’n 0,53 en de suppletie naar 2,63 m³ per uur.\n\nDe besparing, zo’n 0,53 m³ per uur over 6.000 uur, is ruwweg 3.150 m³ per jaar: bij een aangenomen €2 per m³ voor water plus lozing zo’n €6.300, als de waterbehandeling indikking 5 aankan.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'chiller',
+          title: 'Koelmachines en legionella',
+          teach: [
+            'De COP (coefficient of performance) van een koelmachine is de geleverde koude per eenheid elektriciteit, vaak zo’n 3 tot 6 voor watergekoelde machines. Elke graad warmer ijswater bespaart meestal een paar procent.\n\nIn Nederland vraagt een natte koeltoren ook een legionella-risicoanalyse, een beheersplan en een logboek, volgens het Besluit activiteiten leefomgeving (Bal). Legionellabacteriën groeien in warm water en verspreiden zich met de nevel.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'waste',
+          title: 'Verspilling in koelwater',
+          teach: [
+            'Typische verspilling die een Lean-oog ziet: leidingwater dat een vacuümpomp één keer koelt en dan het riool in gaat; ijswater van 6 °C waar torenwater van 30 °C zou volstaan; koelmachines die in de winter draaien terwijl buitenlucht gratis kan koelen (free cooling); torenventilatoren het hele jaar op vol toeren.\n\nExperts discussiëren over de indikking: hoger spaart water, maar kalkaanslag en corrosie vragen betere behandeling. Scherpe vraag: “Welke temperatuur heeft deze gebruiker echt nodig, en waar komt zijn koude vandaan?”',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De koeltoren van een voedingsfabriek laat 200 m³ per uur rondgaan en koelt dat van 35 naar 29 °C, een koelbereik van 6 °C. Verdamping: 200.000 kg × 4,2 × 6 / 2.400 = 2.100 kg per uur, zo’n 2,1 m³ per uur.\n\nBij indikkingsfactor 3: spui 2,1 / (3 − 1) = 1,05 m³ per uur, suppletie 2,1 + 1,05 = 3,15 m³ per uur. Bij 5: spui 2,1 / 4 = 0,53, suppletie 2,63 m³ per uur.\n\nDe besparing, zo’n 0,53 m³ per uur over 6.000 uur, is ruwweg 3.150 m³ per jaar: bij een aangenomen €2 per m³ voor water plus lozing zo’n €6.300, als de waterbehandeling indikking 5 aankan.',
-      },
       said: 'Wat engineers zeggen: “Die vacuümpomp draait op leidingwater recht het riool in. Hang hem aan het torencircuit en stop met dubbel betalen.”',
       recall: [
         {
@@ -1702,12 +1796,10 @@ export default {
           why: 'Een kg verdampen kost ongeveer 2.400 kJ, en een toren verliest ruwweg 1% van zijn water per 6 °C afkoeling. Een dubbel bereik voert dubbel zoveel warmte af, dus verdampt er dubbel zoveel water.',
         },
         {
-          q: 'Een koeltoren verdampt 3 m³ per uur en draait op een indikkingsfactor van 4. Hoeveel spui heeft hij nodig, in m³ per uur?',
-          number: 1,
-          tolerance: 0.05,
-          unit: 'm³/h',
-          hint: 'De spui is de verdamping gedeeld door de indikkingsfactor min één.',
-          why: 'Spui = 3 / (4 − 1) = 1 m³ per uur.',
+          q: 'Een koeltoren draait op een indikkingsfactor van 2 en gaat naar 4, bij dezelfde verdamping. Wat gebeurt er ongeveer met de spui?',
+          options: ['Hij halveert', 'Hij zakt tot ongeveer een derde', 'Hij blijft gelijk, want de verdamping blijft gelijk', 'Hij verdubbelt'],
+          answer: 'Hij zakt tot ongeveer een derde',
+          why: 'Spui = verdamping / (indikkingsfactor − 1). Bij 2 is de spui gelijk aan de verdamping, bij 4 nog maar een derde ervan: een hogere indikking spaart dus veel water, mits de waterbehandeling het aankan.',
         },
         {
           q: 'Een toren levert koud water van 30 °C terwijl de natteboltemperatuur 21 °C is. Zijn ontwerpnadering is 4 °C. Wat concludeer je?',
@@ -1720,6 +1812,34 @@ export default {
           options: ['Nergens: kouder is voor het proces de veiligste keus', 'De pompenergie voor het extra debiet aan ijswater', 'Koelmachinestroom voor koude die een toren goedkoper levert', 'De isolatie die de ijswaterleidingen nodig hebben'],
           answer: 'Koelmachinestroom voor koude die een toren goedkoper levert',
           why: 'Een koelmachine maakt koude met elektriciteit; torenwater van 30 °C kost alleen ventilator- en pompenergie.',
+        },
+        {
+          q: 'Koppel elke koelmethode aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Doorstroomkoeling', 'Gebruikt water één keer en loost het'],
+            ['Open koeltoren', 'Koelt door verdamping'],
+            ['Droge koeler', 'Blaast lucht over vinnenbuizen en komt nooit onder de luchttemperatuur'],
+            ['Koelmachine', 'Maakt water kouder dan de buitenlucht, met elektriciteit'],
+          ],
+          why: 'Elke methode heeft zijn eigen prijs: water, verdamping, een hogere eindtemperatuur of stroom.',
+        },
+        {
+          q: 'Welke uitspraken over koelmachines, koeltorens en legionella kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur', 'Legionella groeit vooral in koud water', 'Een koelmachine maakt koude zonder elektriciteit te gebruiken'],
+          answers: ['De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur'],
+          why: 'Legionella groeit juist in warm water en verspreidt zich met de nevel, en een koelmachine maakt koude alleen met elektriciteit. De andere vier staan zo in de les.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een vacuümpomp wordt gekoeld met leidingwater dat daarna het riool in gaat. Wat is de beste eerste vraag?',
+          kind: 'best',
+          options: ['Wat kost het leidingwater plus lozing per jaar?', 'Welke temperatuur heeft de pomp echt nodig, en kan koeltorenwater die leveren?', 'Kan het leidingwater nog kouder, zodat de pomp zuiniger draait?', 'Kan de vacuümpomp zonder koeling draaien?'],
+          answer: 'Welke temperatuur heeft de pomp echt nodig, en kan koeltorenwater die leveren?',
+          close: 'Wat kost het leidingwater plus lozing per jaar?',
+          why: 'De scherpe vraag is welke temperatuur de gebruiker echt nodig heeft en waar zijn koude vandaan komt. De kosten per jaar zijn nuttig om de verbetering te onderbouwen, maar komen na die vraag.',
         },
       ],
       situation: {
@@ -1754,19 +1874,54 @@ export default {
           why: 'Het rookgasverlies, warmte die met de uitlaatgassen weggaat, is meestal het grootste ketelverlies; mantel- en spuiverliezen zijn kleiner.',
         },
       ],
-      teach: [
-        'Wat een ton stoom kost, volgt uit drie getallen: de warmte in de stoom min de warmte die al in het voedingswater zit, het ketelrendement en de brandstofprijs. Stoom van 10 bar(g) bevat zo’n 2.780 kJ per kg; voedingswater van 80 °C zo’n 335.\n\nElke ton vraagt dus zo’n 2.445 MJ; bij 88% rendement 2.780 MJ gas, zo’n 88 m³ Nederlands aardgas (31,65 MJ per m³). Bij €0,45 per m³ is dat zo’n €40 per ton.',
-        'In het ketelhuis is het rookgasverlies het grootst: warmte die met de uitlaatgassen weggaat. Een economiser wint daar een deel van terug. De spui, het aflaten van ingedikt ketelwater, kost nog een paar procent.\n\nEen ketel die bij lage last aan en uit pendelt, verspilt ook: bij elke herstart spoelt koude lucht de hete vuurhaard door, en de mantelverliezen blijven bij elke last gelijk. Het ketelrendement is het deel van de brandstofenergie dat in de stoom terechtkomt.',
-        'In de distributie: lekken, kapotte condenspotten, kale leidingen en afsluiters (les Hoe warmte beweegt), en dode einden (dead legs), ongebruikte aftakkingen die nog warm gehouden worden. Het DOE adviseert condenspotten wekelijks tot maandelijks te testen bij hoge druk, maandelijks tot per kwartaal bij middeldruk en minstens jaarlijks bij lage druk.\n\nHeet condensaat van hoge druk kan naar een flashvat: een tank op lagere druk waar de flashstoom wordt afgescheiden en gebruikt, bijvoorbeeld voor verwarming op lage druk.',
-        'De condensaatretour is het deel van het condensaat dat terugkomt bij de ketel. Elke ton die naar het riool gaat, verliest zijn warmte, zo’n 335 MJ bij 90 °C vergeleken met suppletiewater van 10 °C, plus het water, de chemicaliën voor de behandeling en de lozingsheffing.\n\nSommig condensaat wordt geloosd omdat er product in zou kunnen zitten. Een geleidbaarheids- of troebelheidsmeter kan dan alleen de slechte partijen afvoeren in plaats van alles.',
-        'Experts maken een stoombalans: geproduceerde stoom tegen verbruikte stoom per afdeling, gemeten, met het gat als verlies. Het onverklaarde gat is vaak groter dan iemand dacht. Nederlandse fabrieken wegen nu ook e-boilers en warmtepompen af tegen gas; de gas- en stroomprijs beslissen.\n\nScherpe vraag: “Wat kost een ton van onze stoom, en hoeveel daarvan bereikt een product?”',
+      parts: [
+        {
+          id: 'price',
+          title: 'Wat een ton stoom kost',
+          teach: [
+            'Wat een ton stoom kost, volgt uit drie getallen: de warmte in de stoom min de warmte die al in het voedingswater zit, het ketelrendement en de brandstofprijs. Stoom van 10 bar(g) bevat zo’n 2.780 kJ per kg; voedingswater van 80 °C zo’n 335.\n\nElke ton vraagt dus zo’n 2.445 MJ; bij 88% rendement 2.780 MJ gas, zo’n 88 m³ Nederlands aardgas (31,65 MJ per m³). Bij €0,45 per m³ is dat zo’n €40 per ton.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'boilerhouse',
+          title: 'Verliezen in het ketelhuis',
+          teach: [
+            'In het ketelhuis is het rookgasverlies het grootst: warmte die met de uitlaatgassen weggaat. Een economiser wint daar een deel van terug. De spui, het aflaten van ingedikt ketelwater, kost nog een paar procent.\n\nEen ketel die bij lage last aan en uit pendelt, verspilt ook: bij elke herstart spoelt koude lucht de hete vuurhaard door, en de mantelverliezen blijven bij elke last gelijk. Het ketelrendement is het deel van de brandstofenergie dat in de stoom terechtkomt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'distribution',
+          title: 'Verliezen in de distributie',
+          teach: [
+            'In de distributie: lekken, kapotte condenspotten, kale leidingen en afsluiters (les Hoe warmte beweegt), en dode einden (dead legs), ongebruikte aftakkingen die nog warm gehouden worden. Het DOE adviseert condenspotten wekelijks tot maandelijks te testen bij hoge druk, maandelijks tot per kwartaal bij middeldruk en minstens jaarlijks bij lage druk.\n\nHeet condensaat van hoge druk kan naar een flashvat: een tank op lagere druk waar de flashstoom wordt afgescheiden en gebruikt, bijvoorbeeld voor verwarming op lage druk.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'return',
+          title: 'Condensaatretour',
+          teach: [
+            'De condensaatretour is het deel van het condensaat dat terugkomt bij de ketel. Elke ton die naar het riool gaat, verliest zijn warmte, zo’n 335 MJ bij 90 °C vergeleken met suppletiewater van 10 °C, plus het water, de chemicaliën voor de behandeling en de lozingsheffing.\n\nSommig condensaat wordt geloosd omdat er product in zou kunnen zitten. Een geleidbaarheids- of troebelheidsmeter kan dan alleen de slechte partijen afvoeren in plaats van alles.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een voedingsfabriek maakt 20.000 ton stoom per jaar. 45% van het condensaat komt terug op 90 °C; suppletiewater komt binnen op 10 °C. Een project kan de retour naar 75% brengen. Ketelrendement 88%, gas 31,65 MJ per m³ voor €0,45, water plus behandeling plus lozing zo’n €3 per ton. Warmte in water: 4,19 kJ per kg per °C. De extra retour is zo’n 6.000 ton per jaar; elke ton komt 80 °C warmer binnen dan suppletiewater, wat zo’n 12 m³ gas scheelt.',
+            ask: 'Wat is het project per jaar waard, en wat zet je ertegenover?',
+            reveal: 'Gas: zo’n 72.000 m³ per jaar, ruwweg €32.500. Water en behandeling: 6.000 × €3 is zo’n €18.000. Samen zo’n €50.000 per jaar, af te wegen tegen leidingen, pompen en een meter tegen vervuiling.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'balance',
+          title: 'De stoombalans',
+          teach: [
+            'Experts maken een stoombalans: geproduceerde stoom tegen verbruikte stoom per afdeling, gemeten, met het gat als verlies. Het onverklaarde gat is vaak groter dan iemand dacht. Nederlandse fabrieken wegen nu ook e-boilers en warmtepompen af tegen gas; de gas- en stroomprijs beslissen.\n\nScherpe vraag: “Wat kost een ton van onze stoom, en hoeveel daarvan bereikt een product?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een voedingsfabriek maakt 20.000 ton stoom per jaar. 45% van het condensaat komt terug op 90 °C; suppletiewater komt binnen op 10 °C. Een project kan de retour naar 75% brengen. Ketelrendement 88%, gas 31,65 MJ per m³ voor €0,45, water plus behandeling plus lozing zo’n €3 per ton. Warmte in water: 4,19 kJ per kg per °C.',
-        ask: 'Hoeveel ton komt er extra terug, hoeveel gas scheelt dat, en wat is het per jaar waard?',
-        reveal: 'Extra retour: 20.000 × (0,75 − 0,45) = 6.000 ton. Elke ton komt 80 °C warmer binnen dan suppletiewater: 4,19 × 80 = 335 MJ, / 0,88 = 381 MJ gas, / 31,65 = 12,0 m³.\n\nGas: 6.000 × 12,0 = zo’n 72.000 m³, ruwweg €32.500. Water en behandeling: 6.000 × €3 = €18.000. Samen zo’n €50.000 per jaar, af te wegen tegen leidingen, pompen en een meter tegen vervuiling.',
-      },
       said: 'Wat engineers zeggen: “We lozen de helft van ons condensaat omdat er in één leiding product zou kunnen zitten. Zet op die leiding een geleidbaarheidsmeter en haal de rest naar huis.”',
       recall: [
         {
@@ -1776,12 +1931,10 @@ export default {
           why: 'De kosten volgen uit de warmte die het water moet opnemen (warmte in de stoom min warmte in het voedingswater), het ketelrendement en de brandstofprijs: zo’n 2.445 MJ per ton, ofwel 2.780 MJ gas bij 88%.',
         },
         {
-          q: 'Een fabriek heeft 400 condenspotten die al vier jaar niemand getest heeft. Met de onderkant van de DOE-marge van 15 tot 30% defect: hoeveel kapotte potten verwacht je minstens?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'potten',
-          hint: 'Vermenigvuldig het aantal potten met de onderkant van de marge.',
-          why: '400 × 15% = 60 potten.',
+          q: 'Een fabriek heeft 400 condenspotten die al vier jaar niemand heeft getest. Wat verwacht je ongeveer aan defecte potten?',
+          options: ['Waarschijnlijk is er niets mis, want condenspotten zijn robuust', 'Waarschijnlijk is zo’n 15 tot 30% defect: een flink aantal dat testen waard is', 'Waarschijnlijk is zo’n 1 tot 2% defect: een enkele pot', 'Waarschijnlijk is meer dan de helft defect'],
+          answer: 'Waarschijnlijk is zo’n 15 tot 30% defect: een flink aantal dat testen waard is',
+          why: 'Het Amerikaanse DOE noemt 15 tot 30% defecte potten voor systemen die drie tot vijf jaar niet onderhouden zijn. Condenspotten gaan stilletjes stuk, dus zonder testprogramma merkt niemand het.',
         },
         {
           q: 'Maar 30% van het condensaat komt terug bij het ketelhuis; de rest wordt geloosd omdat er product in zou kunnen zitten. Wat is de scherpe volgende stap?',
@@ -1794,6 +1947,29 @@ export default {
           options: ['De brander gebruikt per start meer gas dan in een heel uur draaien', 'Stoom die bij lage last gemaakt wordt is altijd nat', 'De veiligheidsklep gaat bij elke start open', 'Elke herstart spoelt warmte weg; mantelverlies blijft gelijk'],
           answer: 'Elke herstart spoelt warmte weg; mantelverlies blijft gelijk',
           why: 'Spoelcycli blazen warmte uit de vuurhaard, en vaste verliezen wegen bij lage last zwaarder, dus het rendement zakt.',
+        },
+        {
+          q: 'Welke uitspraken over de stoomdistributie en de condensaatafvoer kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Dode einden zijn ongebruikte aftakkingen die toch warm gehouden worden', 'Heet condensaat van hoge druk kan naar een flashvat, waar de flashstoom nuttig gebruikt wordt', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte potten, kale leidingen en kale afsluiters horen bij de distributieverliezen', 'Kale leidingen verliezen pas warmte als de stoom nat is'],
+          answers: ['Dode einden zijn ongebruikte aftakkingen die toch warm gehouden worden', 'Heet condensaat van hoge druk kan naar een flashvat, waar de flashstoom nuttig gebruikt wordt', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte potten, kale leidingen en kale afsluiters horen bij de distributieverliezen'],
+          why: 'Het DOE adviseert wekelijks tot maandelijks testen bij hoge druk en minstens jaarlijks bij lage druk. Kale leidingen verliezen warmte zolang ze heet zijn, ook bij droge stoom.',
+        },
+        {
+          q: 'Een fabriek wil weten waar haar stoom blijft: er wordt veel meer geproduceerd dan er bij de afdelingen aankomt. Wat is de beste aanpak?',
+          kind: 'best',
+          options: ['Het ketelrendement van het typeplaatje aannemen en de rest als stoomverbruik zien', 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies', 'Een grotere ketel plaatsen, zodat het stoomgat bij de afdelingen niet opvalt', 'De stoomdruk verlagen zodat er minder stoom verloren kan gaan'],
+          answer: 'Stoom per afdeling meten en tegen de productie zetten: het onverklaarde gat is het verlies',
+          close: 'Het ketelrendement van het typeplaatje aannemen en de rest als stoomverbruik zien',
+          why: 'Een stoombalans zet de geproduceerde stoom tegen de gemeten stoom per afdeling, en het onverklaarde gat is vaak groter dan iemand dacht. Aannames over het rendement verstoppen dat gat in plaats van het te tonen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om de gaskosten van een ton stoom op te bouwen in de goede volgorde.',
+          kind: 'order',
+          items: ['Neem de warmte in de stoom en trek de warmte in het voedingswater af', 'Deel door het ketelrendement voor de brandstofenergie', 'Reken de brandstofenergie om naar m³ gas', 'Vermenigvuldig met de gasprijs voor de kosten per ton'],
+          why: 'De volgorde volgt de drie getallen die de stoomprijs bepalen: toegevoegde warmte, ketelrendement en brandstofprijs.',
         },
       ],
       situation: {
@@ -1827,28 +2003,61 @@ export default {
           why: 'Wat utilities nog leveren zonder productie, is vooral lekkage, verlies en dingen die zijn blijven aanstaan.',
         },
       ],
-      teach: [
-        'Verspilling in de utilities verstopt zich omdat niemand er eigenaar van is. Behandel het als elke verspilling: ga kijken. De weekendtest laat de basislast zien: compressoren die nog laden (lekken, vaak 20 tot 30% van de output in fabrieken zonder lekprogramma; zie Motoren, aandrijvingen en perslucht), stoom die nog stroomt, koelmachines en torenventilatoren die draaien, pompen die voor niks rondpompen.\n\nSchrijf elke vondst op met een schatting van kW en uren.',
-        'Besparingen vragen een energiebaseline (Motoren, aandrijvingen en perslucht laat zien hoe je er besparingen mee bewijst): de energie die een fabriek zonder de verandering had gebruikt, gecorrigeerd voor de productie. Een gangbare vorm is een rechte lijn door maanddata: energie = vast deel + variabel deel × tonnen.\n\nHet vaste deel is de basislast, het variabele deel de kWh per ton. Zakt het vaste deel na een lekcampagne, dan zie je dat; een daling die door een drukkere maand wordt gemaskeerd, zie je niet.',
-        'Prioriteer op geld en moeite, en in de goede volgorde: eerst de vraag verlagen (uitzetten, lekken dichten, drukken en temperaturen omlaag), dan de opwekking efficiënt maken, dan de bron veranderen.\n\nDe terugverdientijd, investering gedeeld door de jaarlijkse kasbesparing, is de gangbare eerste zeef; Kostprijs en investeringen behandelt NPV en de rest. Dicht lekken voordat je een nieuwe compressor of ketel dimensioneert, anders koop je capaciteit voor verliezen.',
-        'In Nederland geldt de energiebesparingsplicht voor locaties die per jaar 50.000 kWh elektriciteit of 25.000 m³ aardgas (of het equivalent) of meer gebruiken. Zij moeten alle maatregelen nemen met een terugverdientijd van vijf jaar of minder, berekend met een wettelijk vastgelegde methode en prijzen. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland).\n\nZe rapporteren elke vier jaar, met de Erkende maatregelenlijst van RVO met geaccepteerde maatregelen per sector.',
-        'Locaties vanaf 10 miljoen kWh of 170.000 m³ gas per jaar hebben mogelijk ook een aparte onderzoeksplicht: een energieonderzoek naar hun processen.\n\nExperts weten dat besparingen wegzakken: een gedicht lek komt terug, een klep gaat weer dicht. Besparingen blijven met een eigenaar, een dagelijkse of wekelijkse kWh per ton op het bord, en een controle in de routine.\n\nVoorkom dubbeltellingen tussen projecten die dezelfde kWh claimen. Scherpe vraag: “Wie kijkt elke week naar het getal van deze utility, en wat doet die als het stijgt?”',
+      parts: [
+        {
+          id: 'weekend',
+          title: 'De weekendtest',
+          teach: [
+            'Verspilling in de utilities verstopt zich omdat niemand er eigenaar van is. Behandel het als elke verspilling: ga kijken. De weekendtest laat de basislast zien: compressoren die nog laden (lekken, vaak 20 tot 30% van de output in fabrieken zonder lekprogramma; zie Motoren, aandrijvingen en perslucht), stoom die nog stroomt, koelmachines en torenventilatoren die draaien, pompen die voor niks rondpompen.\n\nSchrijf elke vondst op met een schatting van kW en uren.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'baseline',
+          title: 'De energiebaseline',
+          teach: [
+            'Besparingen vragen een energiebaseline (Motoren, aandrijvingen en perslucht laat zien hoe je er besparingen mee bewijst): de energie die een fabriek zonder de verandering had gebruikt, gecorrigeerd voor de productie. Een gangbare vorm is een rechte lijn door maanddata: energie = vast deel + variabel deel × tonnen.\n\nHet vaste deel is de basislast, het variabele deel de kWh per ton. Zakt het vaste deel na een lekcampagne, dan zie je dat; een daling die door een drukkere maand wordt gemaskeerd, zie je niet.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'priority',
+          title: 'Prioriteren en terugverdientijd',
+          teach: [
+            'Prioriteer op geld en moeite, en in de goede volgorde: eerst de vraag verlagen (uitzetten, lekken dichten, drukken en temperaturen omlaag), dan de opwekking efficiënt maken, dan de bron veranderen.\n\nDe terugverdientijd, investering gedeeld door de jaarlijkse kasbesparing, is de gangbare eerste zeef; Kostprijs en investeringen behandelt NPV en de rest. Dicht lekken voordat je een nieuwe compressor of ketel dimensioneert, anders koop je capaciteit voor verliezen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een weekendronde bij een zuivelfabriek levert vier maatregelen op, elk met een investering en een jaarlijkse kasbesparing: luchtlekken repareren, €4.000 voor €30.000; kapotte condenspotten vervangen, €6.000 voor €25.000; toerenregeling op de koeltorenpompen, €25.000 voor €9.000; een warmtepomp voor het CIP-water, €400.000 voor €60.000. De terugverdientijden zijn zo’n zeven weken, zo’n 0,24 jaar, zo’n 2,8 jaar en zo’n 6,7 jaar. De locatie gebruikt ruim meer dan 25.000 m³ gas per jaar.',
+            ask: 'Welke maatregelen halen een eerste check op vijf jaar, en in welke volgorde pak je ze aan?',
+            reveal: 'De eerste drie halen een check op vijf jaar, dus vallen waarschijnlijk onder de energiebesparingsplicht; bevestig dat met de wettelijke methode en prijzen. Doe lekken en condenspotten eerst: die verkleinen ook de warmte- en luchtvraag waarop de warmtepomp en de regelingen gedimensioneerd worden.',
+          },
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'law',
+          title: 'De energiebesparingsplicht',
+          teach: [
+            'In Nederland geldt de energiebesparingsplicht voor locaties die per jaar 50.000 kWh elektriciteit of 25.000 m³ aardgas (of het equivalent) of meer gebruiken. Zij moeten alle maatregelen nemen met een terugverdientijd van vijf jaar of minder, berekend met een wettelijk vastgelegde methode en prijzen. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland).\n\nZe rapporteren elke vier jaar, met de Erkende maatregelenlijst van RVO met geaccepteerde maatregelen per sector.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'stick',
+          title: 'Besparingen laten blijven',
+          teach: [
+            'Locaties vanaf 10 miljoen kWh of 170.000 m³ gas per jaar hebben mogelijk ook een aparte onderzoeksplicht: een energieonderzoek naar hun processen.\n\nExperts weten dat besparingen wegzakken: een gedicht lek komt terug, een klep gaat weer dicht. Besparingen blijven met een eigenaar, een dagelijkse of wekelijkse kWh per ton op het bord, en een controle in de routine.\n\nVoorkom dubbeltellingen tussen projecten die dezelfde kWh claimen. Scherpe vraag: “Wie kijkt elke week naar het getal van deze utility, en wat doet die als het stijgt?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een weekendronde bij een zuivelfabriek levert vier maatregelen op, elk met een investering en een jaarlijkse kasbesparing: luchtlekken repareren, €4.000 voor €30.000; kapotte condenspotten vervangen, €6.000 voor €25.000; toerenregeling op de koeltorenpompen, €25.000 voor €9.000; een warmtepomp voor het CIP-water, €400.000 voor €60.000. De locatie gebruikt ruim meer dan 25.000 m³ gas per jaar.',
-        ask: 'Wat is de terugverdientijd van elke maatregel, welke halen een eerste check op vijf jaar, en in welke volgorde pak je ze aan?',
-        reveal: 'Lekken 4.000 / 30.000 = 0,13 jaar (zo’n zeven weken); condenspotten 6.000 / 25.000 = 0,24 jaar; toerenregeling 25.000 / 9.000 = 2,8 jaar; warmtepomp 400.000 / 60.000 = 6,7 jaar.\n\nDe eerste drie halen een check op vijf jaar, dus vallen waarschijnlijk onder de energiebesparingsplicht; bevestig dat met de wettelijke methode en prijzen. Doe lekken en condenspotten eerst: die verkleinen ook de warmte- en luchtvraag waarop de warmtepomp en de regelingen gedimensioneerd worden.',
-      },
       said: 'Wat engineers zeggen: “Zaterdagochtend, niks draait, en de fabriek trekt nog een derde van haar doordeweekse last. Dat is onze eerste projectenlijst.”',
       recall: [
         {
-          q: 'Een toerenregeling kost €18.000 en bespaart 60.000 kWh per jaar bij €0,15 per kWh. Wat is de terugverdientijd, in jaren?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'jaar',
-          hint: 'Reken de kWh eerst om naar euro’s, en deel dan de investering door de jaarlijkse kasbesparing.',
-          why: '60.000 × €0,15 = €9.000 per jaar; 18.000 / 9.000 = 2 jaar.',
+          q: 'Een toerenregeling kost €18.000 en bespaart €9.000 per jaar aan stroom. Hoe bereken je de terugverdientijd van die maatregel?',
+          options: ['De jaarlijkse kasbesparing gedeeld door de investering', 'De investering vermenigvuldigd met de levensduur van de maatregel', 'De investering gedeeld door de jaarlijkse kasbesparing', 'De besparing in kWh gedeeld door het aantal bedrijfsuren'],
+          answer: 'De investering gedeeld door de jaarlijkse kasbesparing',
+          why: 'Terugverdientijd is de investering gedeeld door de jaarlijkse kasbesparing, en is de gangbare eerste zeef. Kostprijs en investeringen laat zien hoe je daarna NPV en de rest gebruikt.',
         },
         {
           q: 'Een fabriek legt haar energiebaseline vast als energie = vast deel + variabel deel × ton. Een lekcampagne haalt persluchtlekken weg die de hele dag liepen, ongeacht de productie. Welk deel van de baseline moet dalen?',
@@ -1867,6 +2076,34 @@ export default {
           options: ['Eerst nieuwe opwekking, dan efficiëntie, en de vraag pas helemaal aan het eind', 'Eerst efficiëntie, dan een nieuwe bron, en de vraag pas aan het eind', 'Eerst de vraag omlaag, dan de opwekking efficiënter, dan de bron', 'Begin met de maatregel die de grootste investering vraagt'],
           answer: 'Eerst de vraag omlaag, dan de opwekking efficiënter, dan de bron',
           why: 'Eerst de vraag verlagen voorkomt dat je opwekcapaciteit koopt voor verliezen, en het is meestal het goedkoopst.',
+        },
+        {
+          q: 'Een fabriek meet op zaterdag, met de productie stil, haar verbruik. Welke bevindingen wijzen op verspilling die de weekendtest zichtbaar maakt? Kies alles wat past.',
+          kind: 'all',
+          options: ['Persluchtcompressoren die nog laden door lekken', 'Stoom die nog stroomt, bijvoorbeeld door lekken of kapotte potten', 'Koelmachines en torenventilatoren die nog draaien', 'Het verbruik per ton product bij volle productie', 'De terugverdientijd van een maatregel'],
+          answers: ['Persluchtcompressoren die nog laden door lekken', 'Stoom die nog stroomt, bijvoorbeeld door lekken of kapotte potten', 'Koelmachines en torenventilatoren die nog draaien'],
+          why: 'De weekendtest laat de basislast zien: wat draait terwijl er niets gemaakt wordt. Het verbruik per ton en de terugverdientijd vragen productie of een berekening, en volgen later.',
+        },
+        {
+          q: 'Een lekkage-campagne bespaarde vorig jaar veel perslucht, maar dit jaar loopt het verbruik weer op. Wat is de beste eerste vraag?',
+          kind: 'best',
+          options: ['Moeten we een nieuwe lekdetectiecampagne starten?', 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?', 'Welke maatregel heeft de langste terugverdientijd?', 'Hoeveel kost de volgende compressor?'],
+          answer: 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?',
+          close: 'Moeten we een nieuwe lekdetectiecampagne starten?',
+          why: 'Besparingen zakken weg: een gedicht lek komt terug. Ze blijven alleen met een eigenaar, een getal op het bord en een controle in de routine. Een nieuwe campagne zonder die borging levert hetzelfde verval.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Energiebaseline', 'De energie die zonder de verandering was gebruikt, gecorrigeerd voor productie'],
+            ['Basislast', 'Het vaste deel van het verbruik, ook bij stilstand'],
+            ['Terugverdientijd', 'Investering gedeeld door de jaarlijkse kasbesparing'],
+            ['Weekendtest', 'Meting bij stilstaande productie die verborgen verbruik laat zien'],
+          ],
+          why: 'De baseline en de basislast bewijzen een besparing; de weekendtest vindt de verspilling en de terugverdientijd rangschikt de maatregelen.',
         },
       ],
       situation: {
