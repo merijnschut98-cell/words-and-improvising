@@ -525,7 +525,6 @@ export default {
     {
       id: 'eng.switchgear.installations',
       gist: 'SF6 insulates excellently but is a very strong greenhouse gas, so new MV switchgear up to 24 kV may no longer use it from 2026.',
-      film: 'eng.switchgear.devices',
       title: 'MV switchgear and ring main units',
       pre: [
         {
@@ -539,15 +538,16 @@ export default {
         {
           id: 'fields',
           title: 'Panels, AIS and GIS',
+          pictures: [{ id: 'eng.switchgear.installations.airgas', alt: "Table with air-insulated switchgear (AIS), large with air, and gas-insulated switchgear (GIS), much more compact with a sealed tank filled with SF6." }],
           teach: [
             'In a substation, the MV switchgear is a row of steel cabinets. Each cabinet is a panel, one per feeder or transformer, with a circuit breaker, measuring transformers that scale current and voltage down, and a protection relay.\n\nOlder air-insulated switchgear (AIS) is large: air between the live parts insulates them, so they need distance. Gas-insulated switchgear (GIS) puts the live parts in a sealed tank filled with SF6, an insulating gas, which makes it much more compact.',
           ],
-          film: true,
           ask: ['r2'],
         },
         {
           id: 'rmu',
           title: 'The RMU in the secondary substation',
+          pictures: [{ id: 'eng.switchgear.installations.rmu', alt: "An RMU has two cable panels for the ring and one transformer panel." }],
           teach: [
             'In a secondary substation, the MV part is usually an RMU, a ring main unit: one compact block with two cable panels for the ring and one transformer panel. Many RMUs from recent decades are SF6-insulated.\n\nOlder types are still very common in Dutch stations, such as the Magnefix, which is insulated with solid resin instead of gas. For some older types, operators have extra rules on how and when they may be operated.',
           ],
@@ -1199,7 +1199,7 @@ export default {
     {
       id: 'eng.switchgear.selectivity',
       gist: 'Selectivity means only the protection closest to the fault trips, so as few customers as possible lose power.',
-      film: 'eng.switchgear.protection',
+      film: 'eng.switchgear.selectivity',
       figure: 'eng.switchgear.selectivity',
       title: 'Selectivity',
       pre: [

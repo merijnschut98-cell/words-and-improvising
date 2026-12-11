@@ -231,74 +231,6 @@
         "vtt": "src/content/courses/films/eng.power.hydraulics.en.vtt"
       }
     },
-    "eng.gridbasics.load": {
-      "poster": "src/content/courses/films/eng.gridbasics.load.jpg",
-      "nl": {
-        "dur": 323.1,
-        "bytes": 6099268,
-        "scenes": [
-          0,
-          38.78,
-          74.2,
-          111.34,
-          145.32,
-          188.24,
-          219.5,
-          260.47,
-          293.47
-        ],
-        "vtt": "src/content/courses/films/eng.gridbasics.load.nl.vtt"
-      },
-      "en": {
-        "dur": 356.1,
-        "bytes": 6631492,
-        "scenes": [
-          0,
-          42.12,
-          82.73,
-          126.01,
-          161.81,
-          209.44,
-          242.84,
-          288.83,
-          325.33
-        ],
-        "vtt": "src/content/courses/films/eng.gridbasics.load.en.vtt"
-      }
-    },
-    "eng.switchgear.devices": {
-      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
-      "nl": {
-        "dur": 291.1,
-        "bytes": 4448249,
-        "scenes": [
-          0,
-          36.71,
-          66.34,
-          97.97,
-          135.49,
-          179.48,
-          221.68,
-          271.05
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
-      },
-      "en": {
-        "dur": 309.5,
-        "bytes": 4656330,
-        "scenes": [
-          0,
-          40.48,
-          72.1,
-          104.43,
-          145.65,
-          192.06,
-          235.25,
-          290.67
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
-      }
-    },
     "eng.process.batch": {
       "poster": "src/content/courses/films/eng.process.batch.jpg",
       "nl": {
@@ -330,41 +262,6 @@
           268.57
         ],
         "vtt": "src/content/courses/films/eng.process.batch.en.vtt"
-      }
-    },
-    "eng.gridbasics.congestion": {
-      "poster": "src/content/courses/films/eng.gridbasics.congestion.jpg",
-      "nl": {
-        "dur": 338.6,
-        "bytes": 5764954,
-        "scenes": [
-          0,
-          31.31,
-          68.69,
-          108.38,
-          131.04,
-          171.05,
-          208.75,
-          236.85,
-          288.67
-        ],
-        "vtt": "src/content/courses/films/eng.gridbasics.congestion.nl.vtt"
-      },
-      "en": {
-        "dur": 359.4,
-        "bytes": 6826382,
-        "scenes": [
-          0,
-          33.7,
-          74.51,
-          116.92,
-          142.13,
-          183.37,
-          222.79,
-          251.57,
-          305.89
-        ],
-        "vtt": "src/content/courses/films/eng.gridbasics.congestion.en.vtt"
       }
     },
     "eng.gridops.outage": {
@@ -427,41 +324,6 @@
           289.11
         ],
         "vtt": "src/content/courses/films/eng.switchgear.automation.en.vtt"
-      }
-    },
-    "eng.gridplanning.loadflow": {
-      "poster": "src/content/courses/films/eng.gridplanning.loadflow.jpg",
-      "nl": {
-        "dur": 346.4,
-        "bytes": 6790956,
-        "scenes": [
-          0,
-          23.79,
-          58.24,
-          82.12,
-          136.16,
-          186.81,
-          237.11,
-          261.37,
-          302
-        ],
-        "vtt": "src/content/courses/films/eng.gridplanning.loadflow.nl.vtt"
-      },
-      "en": {
-        "dur": 357.2,
-        "bytes": 7018243,
-        "scenes": [
-          0,
-          27.1,
-          63.71,
-          89.36,
-          141.24,
-          194.05,
-          247.82,
-          273.2,
-          313.09
-        ],
-        "vtt": "src/content/courses/films/eng.gridplanning.loadflow.en.vtt"
       }
     },
     "pm.plan.schedule": {

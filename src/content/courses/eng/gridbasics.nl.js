@@ -183,7 +183,7 @@ export default {
     {
       id: 'eng.gridbasics.load',
       gist: 'Netcomponenten hebben een capaciteit in kVA; gelijktijdigheid is het deel van ieders maximum dat tegelijk optreedt, en warmtepompen en auto’s drijven dat omhoog.',
-      film: 'eng.gridbasics.load#5',
+      film: 'eng.gridbasics.load',
       title: 'Capaciteit, piekbelasting en gelijktijdigheid',
       pre: [
         {
@@ -1932,7 +1932,7 @@ export default {
     {
       id: 'eng.gridbasics.congestion',
       gist: 'Netcongestie is overbelasting op piekmomenten; bouwen duurt jaren, dus het bestaande net moet beter benut worden, bijvoorbeeld met flexibiliteit.',
-      film: 'eng.gridbasics.congestion#3',
+      film: 'eng.gridbasics.congestion',
       title: 'Netcongestie',
       pre: [
         {

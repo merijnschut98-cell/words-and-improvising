@@ -821,7 +821,7 @@ export default {
     {
       id: 'eng.gridplanning.redundancy',
       gist: 'N-1 means the grid keeps supplying when one component fails; firm capacity is what the station delivers without its largest component.',
-      film: 'eng.gridplanning.loadflow',
+      film: 'eng.gridplanning.redundancy',
       figure: 'eng.gridplanning.n1',
       title: 'N-1 and redundancy',
       pre: [
@@ -1921,7 +1921,7 @@ export default {
     {
       id: 'eng.gridplanning.storage',
       gist: 'A battery shifts energy in time: MW is power, MWh is energy, and it helps mostly when it is steered at the local bottleneck.',
-      film: 'eng.gridplanning.flex',
+      film: 'eng.gridplanning.storage',
       title: 'Batteries on the grid',
       pre: [
         {
