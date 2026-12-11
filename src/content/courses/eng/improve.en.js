@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'Why does Toyota call the action a countermeasure rather than a solution?',
-          options: ['It is a step you test and may change', 'A countermeasure is a temporary stopgap, a solution stays', 'A countermeasure is cheaper than a solution', 'The word solution sounds too uncertain to a customer in an 8D report'],
+          options: ['It is a step you test and may change', 'A countermeasure is a temporary stopgap, a solution stays', 'A countermeasure is cheaper than a solution', 'A solution has to be approved by management, a countermeasure does not'],
           answer: 'It is a step you test and may change',
           why: 'The word keeps the team honest: the action is a hypothesis until the problem stays away.',
         },
@@ -841,8 +841,8 @@ export default {
           why: 'Shotgun countermeasures mix their effects; you can’t learn which one worked or keep only that one.',
         },
         {
-          q: 'A department head and his team agree an A3 target with each other step by step. What is that way of working called?',
-          options: ['Catchball: passing a proposal between levels until both agree', 'Nemawashi: informing everyone one by one beforehand, before the A3 goes to the meeting', 'Having the department head set a proposal for the team without consultation', 'Having management approve the A3 before it is carried out'],
+          q: 'A department head and his team pass an A3 target back and forth, each adding what they know, until it fits both. What is that way of working called?',
+          options: ['Catchball: passing a proposal between levels until both agree', 'Nemawashi: informing everyone one by one beforehand, before the A3 goes to the meeting', 'Top-down deployment: the department head sets the target and the team carries it out', 'Management sign-off: the A3 is approved before it is carried out'],
           answer: 'Catchball: passing a proposal between levels until both agree',
           why: 'Each level adds what it knows; the agreement that comes out of it holds.',
         },

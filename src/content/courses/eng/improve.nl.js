@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'Waarom noemt Toyota de actie een tegenmaatregel en geen oplossing?',
-          options: ['Het is een stap die je test en kunt aanpassen', 'Een tegenmaatregel is een tijdelijke noodgreep, een oplossing blijft', 'Een tegenmaatregel is goedkoper dan een oplossing', 'Het woord oplossing klinkt in een 8D-rapport te onzeker voor de klant'],
+          options: ['Het is een stap die je test en kunt aanpassen', 'Een tegenmaatregel is een tijdelijke noodgreep, een oplossing blijft', 'Een tegenmaatregel is goedkoper dan een oplossing', 'Een oplossing moet door het management goedgekeurd worden, een tegenmaatregel niet'],
           answer: 'Het is een stap die je test en kunt aanpassen',
           why: 'Het woord houdt het team eerlijk: de actie is een hypothese tot het probleem wegblijft.',
         },
@@ -841,8 +841,8 @@ export default {
           why: 'Hagelschot-tegenmaatregelen mengen hun effecten; je leert niet welke werkte en kunt niet alleen die houden.',
         },
         {
-          q: 'Een afdelingshoofd en zijn team stemmen een A3-doel stap voor stap met elkaar af. Hoe heet die manier van werken?',
-          options: ['Catchball: een voorstel tussen niveaus heen en weer spelen tot beide het eens zijn', 'Nemawashi: iedereen vooraf een voor een informeren voordat de A3 naar de vergadering gaat', 'Een voorstel van het team zonder overleg door het afdelingshoofd laten vaststellen', 'De A3 door de directie laten goedkeuren voordat hij wordt uitgevoerd'],
+          q: 'Een afdelingshoofd en zijn team spelen een A3-doel heen en weer, en ieder voegt toe wat hij weet, tot het voor beiden past. Hoe heet die manier van werken?',
+          options: ['Catchball: een voorstel tussen niveaus heen en weer spelen tot beide het eens zijn', 'Nemawashi: iedereen vooraf een voor een informeren voordat de A3 naar de vergadering gaat', 'Top-down uitrol: het afdelingshoofd stelt het doel vast en het team voert het uit', 'Directieakkoord: de A3 wordt goedgekeurd voordat de tegenmaatregelen starten'],
           answer: 'Catchball: een voorstel tussen niveaus heen en weer spelen tot beide het eens zijn',
           why: 'Elk niveau voegt toe wat het weet; de afspraak die eruit komt, houdt stand.',
         },

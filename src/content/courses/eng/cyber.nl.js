@@ -283,7 +283,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek koopt een nieuwe lijn. Wie is volgens IEC 62443 verantwoordelijk voor de beveiliging ervan?',
-          options: ['Fabriek, integrator en leverancier, ieder voor een eigen deel', 'De IT-afdeling van de fabriek, die het netwerk en de servers beheert', 'De systeemintegrator die de lijn bouwt en koppelt, na oplevering ook', 'De leverancier van de PLC’s en de schermen, via zijn productgarantie'],
+          options: ['Fabriek, integrator en leverancier, ieder voor een eigen deel', 'De IT-afdeling van de fabriek in haar eentje, want die beheert het netwerk en de servers', 'De systeemintegrator in zijn eentje, die de lijn bouwt en koppelt', 'De leverancier van de PLC’s en de schermen in zijn eentje, via zijn productgarantie'],
           answer: 'Fabriek, integrator en leverancier, ieder voor een eigen deel',
           why: 'IEC 62443 verdeelt de taken over drie rollen. De fabriek blijft eigenaar van het risico, maar kan eisen stellen aan de andere twee.',
         },
@@ -323,7 +323,7 @@ export default {
         },
         {
           q: 'De directie wil de beveiliging van de fabriek vooral met één sterke firewall regelen. Wat is het bezwaar vanuit gelaagde verdediging?',
-          options: ['De beveiliging moet per jaar een laag strenger worden gemaakt', 'De firewall moet strenger zijn dan de rest van het netwerk', 'Het gebouw hoort per verdieping een eigen netwerk te krijgen', 'Als die ene laag faalt, is er niets meer dat de aanvaller stopt'],
+          options: ['Een strenge firewall vertraagt het fabrieksnetwerk te veel', 'Een firewall houdt aanvallers van buiten de fabriek niet tegen', 'Een aparte firewall per verdieping van het gebouw werkt beter', 'Als die ene laag faalt, is er niets meer dat de aanvaller stopt'],
           answer: 'Als die ene laag faalt, is er niets meer dat de aanvaller stopt',
           why: 'Geen maatregel is perfect. Fysiek, netwerk, accounts, hardening en bewaking samen houden een aanvaller op als één laag faalt.',
         },
@@ -577,8 +577,8 @@ export default {
       said: 'Wat de compliance officer zegt: “Dit is geen IT-project. Het bestuur tekent voor de maatregelen en moet zelf een training volgen.”',
       recall: [
         {
-          q: 'Een collega zegt dat NIS2 een Nederlandse wet is voor energiebedrijven en ziekenhuizen. Wat klopt er niet?',
-          options: ['Het is een Nederlandse wet, maar ook voor veel meer sectoren', 'Het is een EU-richtlijn die landen omzetten in een eigen wet', 'Het is een EU-verordening die zonder nationale wet direct geldt', 'Het is een certificaat dat bedrijven kunnen halen bij het NCSC'],
+          q: 'Een collega zegt: “NIS2 is een Nederlandse wet.” Wat is het eigenlijk?',
+          options: ['Een Nederlandse wet, maar dan voor veel meer sectoren dan energie en ziekenhuizen', 'Het is een EU-richtlijn die landen omzetten in een eigen wet', 'Het is een EU-verordening die zonder nationale wet direct geldt', 'Het is een certificaat dat bedrijven kunnen halen bij het NCSC'],
           answer: 'Het is een EU-richtlijn die landen omzetten in een eigen wet',
           why: 'NIS2 is een Europese richtlijn; de Cyberbeveiligingswet is de Nederlandse omzetting ervan.',
         },
@@ -805,7 +805,7 @@ export default {
         },
         {
           q: 'Bij een ransomware-aanval zijn ook personeelsgegevens buitgemaakt. Wat moet er naast de melding onder de Cyberbeveiligingswet nog gebeuren?',
-          options: ['Niets, want één melding bij het NCSC dekt de hele situatie', 'Een bericht aan de getroffen medewerkers, zodra het onderzoek is afgerond', 'Een datalekmelding bij de Autoriteit Persoonsgegevens', 'Een melding bij de Kamer van Koophandel binnen een week'],
+          options: ['Niets, want één melding bij het NCSC dekt de hele situatie', 'Een bericht aan de getroffen medewerkers in plaats van een melding bij een autoriteit', 'Een datalekmelding bij de Autoriteit Persoonsgegevens', 'Een melding bij de Kamer van Koophandel binnen een week'],
           answer: 'Een datalekmelding bij de Autoriteit Persoonsgegevens',
           why: 'De AVG heeft een eigen meldplicht voor datalekken. Die loopt naast de meldplicht van de Cyberbeveiligingswet.',
         },
@@ -934,14 +934,14 @@ export default {
           why: '250 × 0,30 = 75 stuks verlies per uur; 4 × 5 × 16 = 320 uur; 75 × 320 = 24.000 stuks.',
         },
         {
-          q: 'De directie wil het incidentplan testen, zonder dat de productie risico loopt. Welke oefening past daarbij?',
-          options: ['Een training waarin operators leren hoe ze het incidentplan uitvoeren', 'Een echte aanval laten uitvoeren door een extern bedrijf', 'Een herstelsoefening waarbij de back-ups op een testserver worden teruggezet', 'Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken'],
+          q: 'De directie wil testen wie bij een incident wat beslist en wie wie belt, zonder dat de productie risico loopt. Welke oefening past daarbij?',
+          options: ['Een training waarin operators leren hoe het crisisteam het incidentplan uitvoert', 'Een echte aanval laten uitvoeren door een extern bedrijf', 'Een herstelsoefening waarbij de back-ups op een testserver worden teruggezet', 'Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken'],
           answer: 'Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken',
           why: 'Zo’n oefening laat zien waar het plan hapert, wie wat niet weet en welke beslissingen lastig zijn, zonder risico voor de productie.',
         },
         {
           q: 'Wat leert het geval Norsk Hydro over communicatie bij een incident?',
-          options: ['Open en vaak communiceren hield het vertrouwen vast', 'Wachten met communiceren tot het incident is opgelost', 'Zwijgen tot de systemen zijn hersteld voorkomt paniek bij klanten', 'Communicatie het best aan de verzekeraar en zijn advocaten overlaten'],
+          options: ['Open en vaak communiceren hield het vertrouwen vast', 'Klanten en pers vermoedens vertellen zodra ze opkomen', 'Zwijgen tot de systemen zijn hersteld voorkomt paniek bij klanten', 'Communicatie het best aan de verzekeraar en zijn advocaten overlaten'],
           answer: 'Open en vaak communiceren hield het vertrouwen vast',
           why: 'Hydro gaf vanaf dag één dagelijks updates. Dat wordt vaak genoemd als voorbeeld van hoe het moet.',
         },

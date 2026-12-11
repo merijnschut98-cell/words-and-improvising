@@ -283,7 +283,7 @@ export default {
       pre: [
         {
           q: 'A plant buys a new line. Who is responsible for its security under IEC 62443?',
-          options: ['Plant, integrator and supplier, each for its own part', 'The plant’s IT department, which runs the network and the servers', 'The system integrator who builds and connects the line, after handover too', 'The supplier of the PLCs and the screens, through its product warranty'],
+          options: ['Plant, integrator and supplier, each for its own part', 'The plant’s IT department alone, since it runs the network and the servers', 'The system integrator alone, who builds and connects the line', 'The supplier of the PLCs and the screens alone, through its product warranty'],
           answer: 'Plant, integrator and supplier, each for its own part',
           why: 'IEC 62443 splits the tasks over three roles. The plant remains owner of the risk, but can set requirements for the other two.',
         },
@@ -323,7 +323,7 @@ export default {
         },
         {
           q: 'Management wants to secure the plant mainly with one strong firewall. What is the objection from defence in depth?',
-          options: ['Security must be made one layer stricter per year', 'The firewall must be stricter than the rest of the network', 'The building should get a network of its own per floor', 'If that one layer fails, nothing else stops the attacker'],
+          options: ['A strict firewall slows the plant network down too much', 'A firewall cannot stop attacks that come from outside the plant', 'A separate firewall per floor of the building works better', 'If that one layer fails, nothing else stops the attacker'],
           answer: 'If that one layer fails, nothing else stops the attacker',
           why: 'No measure is perfect. Physical, network, accounts, hardening and monitoring together hold an attacker up if one layer fails.',
         },
@@ -577,8 +577,8 @@ export default {
       said: 'What the compliance officer says: “This is not an IT project. The board signs off the measures and must take a training itself.”',
       recall: [
         {
-          q: 'A colleague says NIS2 is a Dutch law for energy companies and hospitals. What is wrong with that?',
-          options: ['It is a Dutch law, but it covers many more sectors too', 'It is an EU directive that countries turn into their own law', 'It is an EU regulation that applies directly without a national law', 'It is a certificate companies can obtain from the NCSC'],
+          q: 'A colleague says: “NIS2 is a Dutch law.” What is it really?',
+          options: ['A Dutch law, but covering many more sectors than energy and hospitals', 'It is an EU directive that countries turn into their own law', 'It is an EU regulation that applies directly without a national law', 'It is a certificate companies can obtain from the NCSC'],
           answer: 'It is an EU directive that countries turn into their own law',
           why: 'NIS2 is a European directive; the Dutch Cybersecurity Act is the Dutch implementation of it.',
         },
@@ -805,7 +805,7 @@ export default {
         },
         {
           q: 'In a ransomware attack, staff data was stolen too. What must happen besides the report under the Dutch Cybersecurity Act?',
-          options: ['Nothing, because one report to the NCSC covers the whole situation', 'A message to the affected employees, once the investigation has been completed', 'Report to the Dutch Data Protection Authority', 'A report to the Chamber of Commerce within a week'],
+          options: ['Nothing, because one report to the NCSC covers the whole situation', 'A message to the affected employees instead of a report to any authority', 'Report to the Dutch Data Protection Authority', 'A report to the Chamber of Commerce within a week'],
           answer: 'Report to the Dutch Data Protection Authority',
           why: 'The GDPR has its own reporting obligation for personal data breaches. It runs alongside the reporting obligation of the Dutch Cybersecurity Act.',
         },
@@ -934,14 +934,14 @@ export default {
           why: '250 × 0.30 = 75 pieces lost per hour; 4 × 5 × 16 = 320 hours; 75 × 320 = 24,000 pieces.',
         },
         {
-          q: 'Management wants to test the incident plan without putting production at risk. Which exercise fits?',
-          options: ['A training in which operators learn how to carry out the incident plan', 'Having an outside firm carry out a real attack', 'A restore exercise in which the backups are brought back on a test server', 'A tabletop exercise: talking a scenario through at a table without touching systems'],
+          q: 'Management wants to test who decides what and who calls whom in an incident, without putting production at risk. Which exercise fits?',
+          options: ['A training in which operators learn how the crisis team carries out the incident plan', 'Having an outside firm carry out a real attack', 'A restore exercise in which the backups are brought back on a test server', 'A tabletop exercise: talking a scenario through at a table without touching systems'],
           answer: 'A tabletop exercise: talking a scenario through at a table without touching systems',
           why: 'Such an exercise shows where the plan falters, who does not know what and which decisions are hard, with no risk to production.',
         },
         {
           q: 'What does the Norsk Hydro case teach about communication in an incident?',
-          options: ['Open, frequent updates kept customers’ and investors’ trust', 'Waiting to communicate until the incident is resolved', 'Staying silent until the systems are restored prevents customer panic', 'Communication is best left to the insurer and its own crisis lawyers'],
+          options: ['Open, frequent updates kept customers’ and investors’ trust', 'Telling press and customers suspicions as soon as they come up', 'Staying silent until the systems are restored prevents customer panic', 'Communication is best left to the insurer and its own crisis lawyers'],
           answer: 'Open, frequent updates kept customers’ and investors’ trust',
           why: 'Hydro gave daily updates from day one. It is often cited as an example of how to do it.',
         },
