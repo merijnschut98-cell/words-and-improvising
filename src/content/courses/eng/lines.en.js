@@ -5,7 +5,7 @@ export default {
       id: 'eng.lines.linebasics',
       gist: 'The station with the longest cycle time sets the output of the line, and every cycle time must stay at or below takt.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.linebasics',
       title: 'Reading a line: stations, cycle time and transport',
       pre: [
         {
@@ -78,7 +78,7 @@ export default {
       id: 'eng.lines.layout',
       gist: 'A buffer absorbs stops but costs space and stock and hides problems; inspect above all before a costly or irreversible step.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.layout',
       title: 'Line types, buffers and inspection',
       pre: [
         {
@@ -149,7 +149,7 @@ export default {
       id: 'eng.lines.buffers',
       gist: 'A buffer needs stop duration divided by cycle time in slots, enough for most stops, and only works if it can refill after a stop.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.buffers',
       title: 'Sizing buffers: blocking, starving and refilling',
       pre: [
         {
@@ -222,7 +222,10 @@ export default {
       id: 'eng.lines.simulation',
       gist: 'Work in progress equals output times lead time (Little\'s law); simulate a coupled line for costly decisions and validate the model first.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      pictures: [
+        { id: 'eng.lines.simulation.little', after: 2, alt: "Little’s law as the quick check on the example: WIP is throughput times lead time, 40 over 112 is 0.36 hour, close to the planned 20 minutes." },
+        { id: 'eng.lines.simulation.stops', after: 'example', alt: "Table: the model stops exactly 3 minutes every 2 hours, real stops last 30 seconds to 20 minutes and they cluster." },
+      ],
       title: 'Line simulation, Little’s law and ramp-up',
       pre: [
         {
@@ -294,7 +297,7 @@ export default {
     {
       id: 'eng.lines.robotbasics',
       gist: 'A robot arm usually has six axes; the tool on the wrist decides the job, and every taught position is a position of the TCP.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotbasics',
       figure: 'eng.lines.robotcell',
       title: 'What a robot is: axes, gripper and teach pendant',
       pre: [
@@ -438,7 +441,7 @@ export default {
     {
       id: 'eng.lines.robotcell',
       gist: 'The machine usually sets the pace of a robot cell, and the safety distance of a light curtain depends on the measured stopping time.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotcell',
       figure: 'eng.lines.robotcell',
       title: 'Designing a robot cell: cycle, feeding and safety distance',
       pre: [
@@ -512,8 +515,11 @@ export default {
     {
       id: 'eng.lines.vision',
       gist: 'Believe a bin-picking demo only with pick rate and cycle on your own parts, and work out a cobot\'s cycle at its permitted speed.',
-      film: 'eng.lines.robots',
       figure: 'eng.lines.robotcell',
+      pictures: [
+        { id: 'eng.lines.vision.modes', after: 2, alt: "The collaborative modes: a monitored stop, speed and separation monitoring, and power and force limiting." },
+        { id: 'eng.lines.vision.takt', after: 'example', alt: "The cobot at half speed: a 12-second motion plus 4 seconds is 16 seconds, against a takt of 14." },
+      ],
       title: 'Vision, offline programming and when a cobot fits',
       pre: [
         {
@@ -586,7 +592,7 @@ export default {
       id: 'eng.lines.errors',
       gist: 'Poka-yoke catches a mistake before it becomes a defect; a stop is stronger than a warning.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.errors',
       title: 'Why people make mistakes, and poka-yoke',
       pre: [
         {
@@ -657,7 +663,7 @@ export default {
       id: 'eng.lines.pokayoke',
       gist: 'Prevention beats detection and detection beats final inspection; a sensor only counts if an interlock in the PLC blocks the next step.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.pokayoke',
       title: 'Error-proofing with sensors and fixtures',
       pre: [
         {
@@ -730,7 +736,10 @@ export default {
       id: 'eng.lines.sensors',
       gist: 'Choose a sensor by what physically separates good from bad, and validate it with reference parts for every failure mode, including the borderline.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.sensors.table', after: 1, alt: "Which sensor sees what: inductive only metal, capacitive also plastic, photoelectric light, camera several features." },
+        { id: 'eng.lines.sensors.validate', after: 'example', alt: "Proving a sensor: build reference parts, run them often, record the rejections, then into the control plan." },
+      ],
       title: 'Choosing and validating sensors for error-proofing',
       pre: [
         {
@@ -802,7 +811,10 @@ export default {
       id: 'eng.lines.detection',
       gist: 'Escapes are defects made times the share that is missed; a red rabbit proves every shift that a check still works.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.detection.order', after: 1, alt: "The order of preference: make it impossible, detect at the station and stop, detect later, inspect last." },
+        { id: 'eng.lines.detection.reaction', after: 3, alt: "The reaction plan: stop, repair and verify the check again, contain everything since the last good check." },
+      ],
       title: 'Error-proofing as a strategy: PFMEA, escapes and daily checks',
       pre: [
         {
@@ -875,8 +887,11 @@ export default {
     {
       id: 'eng.lines.variants',
       gist: 'Changeover runs from the last good product to the first good product at full speed; larger batches cost less changeover time but more stock.',
-      film: 'eng.lines.variants',
       figure: 'eng.lines.mixed',
+      pictures: [
+        { id: 'eng.lines.variants.ways', after: 1, alt: "In batches or mixed: a run of one variant and then a switch, or no switch at all when the stations allow it." },
+        { id: 'eng.lines.variants.batches', after: 'example', alt: "Four switches per shift cost 80 minutes and leave 340 machines, two cost 40 minutes and leave 380." },
+      ],
       title: 'Several products on one line: variants and what they cost',
       pre: [
         {
@@ -946,7 +961,7 @@ export default {
     {
       id: 'eng.lines.linechange',
       gist: 'Automated changeover has a software half, the recipe, and a hardware half, the format parts; SMED moves external work out of the stop.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.linechange',
       figure: 'eng.lines.mixed',
       title: 'Changeover on an automated line: recipes, change parts and SMED',
       pre: [
@@ -1017,7 +1032,7 @@ export default {
     {
       id: 'eng.lines.mixed',
       gist: 'You balance a mixed-model line on the weighted average, but the heaviest variant and the sequence decide whether a station really keeps up.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.mixed',
       figure: 'eng.lines.mixed',
       title: 'Mixed-model lines',
       pre: [
@@ -1091,7 +1106,7 @@ export default {
     {
       id: 'eng.lines.sequencing',
       gist: 'Heijunka levels mix and volume in a small repeating pattern, but only works if switching costs little or no changeover time.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.sequencing',
       figure: 'eng.lines.mixed',
       title: 'Sequencing and heijunka: levelling the work on a line',
       pre: [
@@ -1164,7 +1179,7 @@ export default {
     {
       id: 'eng.lines.plc',
       gist: 'A sensor sees, the PLC decides and an actuator acts; when a machine stands still, ask which input the PLC was waiting for.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.plc',
       figure: 'eng.lines.plc',
       title: 'PLC, sensors and actuators: how a machine thinks',
       pre: [
@@ -1236,8 +1251,11 @@ export default {
     {
       id: 'eng.lines.safety',
       gist: 'An emergency stop is an extra measure and never replaces guarding; the risk assessment sets the required performance level.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.safety.order', after: 0, alt: "The order of measures: design the hazard away, guard it, warn and instruct." },
+        { id: 'eng.lines.safety.level', after: 2, alt: "Three questions set the performance level: severity, exposure and getting away." },
+      ],
       title: 'Machine safety: emergency stop, guarding and the rules',
       pre: [
         {
@@ -1306,7 +1324,7 @@ export default {
     {
       id: 'eng.lines.oee_auto',
       gist: 'On automated lines microstops are the hidden loss; only PLC data shows them, and it also shows where the hidden bottleneck is.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.oee_auto',
       figure: 'eng.lines.auto',
       title: 'OEE on automated lines',
       pre: [
@@ -1379,8 +1397,11 @@ export default {
     {
       id: 'eng.lines.stoppages',
       gist: 'Record first-out alarms and put stops in a Pareto, by count and by minutes lost; give every top stop an owner.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.stoppages.pareto', after: 1, alt: "The same Pareto chart twice: by count it shows micro-stops, by lost minutes the long breakdowns." },
+        { id: 'eng.lines.stoppages.routine', after: 3, alt: "The daily meeting: yesterday’s top stops, an owner for each, check the Pareto again." },
+      ],
       title: 'Micro-stops and fault data: from alarm log to action',
       pre: [
         {

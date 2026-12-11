@@ -5,7 +5,7 @@ export default {
       id: 'eng.lines.linebasics',
       gist: 'Het station met de langste cyclustijd bepaalt de output van de lijn, en elke cyclustijd moet op of onder de takt blijven.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.linebasics',
       title: 'Een lijn lezen: stations, cyclustijd en transport',
       pre: [
         {
@@ -78,7 +78,7 @@ export default {
       id: 'eng.lines.layout',
       gist: 'Een buffer vangt stops op maar kost ruimte en voorraad en verstopt problemen; inspecteer vooral vóór een dure of onomkeerbare stap.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.layout',
       title: 'Lijntypes, buffers en inspectie',
       pre: [
         {
@@ -149,7 +149,7 @@ export default {
       id: 'eng.lines.buffers',
       gist: 'Een buffer heeft stopduur gedeeld door cyclustijd aan plekken nodig, genoeg voor de meeste stops, en werkt alleen als hij weer kan vollopen.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.buffers',
       title: 'Buffers dimensioneren: blocked, starved en bijvullen',
       pre: [
         {
@@ -222,7 +222,10 @@ export default {
       id: 'eng.lines.simulation',
       gist: 'Onderhanden werk is output maal doorlooptijd (wet van Little); simuleer een gekoppelde lijn bij dure beslissingen en valideer het model eerst.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      pictures: [
+        { id: 'eng.lines.simulation.little', after: 2, alt: "De wet van Little als snelle check op het voorbeeld: onderhanden werk is output maal doorlooptijd, 40 gedeeld door 112 is 0,36 uur, dicht bij de geplande 20 minuten." },
+        { id: 'eng.lines.simulation.stops', after: 'example', alt: "Tabel: het model stopt precies 3 minuten per 2 uur, echte stops duren 30 seconden tot 20 minuten en komen in clusters." },
+      ],
       title: 'Lijnsimulatie, de wet van Little en opstarten',
       pre: [
         {
@@ -294,7 +297,7 @@ export default {
     {
       id: 'eng.lines.robotbasics',
       gist: 'Een robotarm heeft meestal zes assen; het gereedschap op de pols bepaalt de klus, en elke ingeleerde positie is een positie van de TCP.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotbasics',
       figure: 'eng.lines.robotcell',
       title: 'Wat een robot is: assen, grijper en teach pendant',
       pre: [
@@ -438,7 +441,7 @@ export default {
     {
       id: 'eng.lines.robotcell',
       gist: 'De machine bepaalt meestal het tempo van een robotcel, en de veiligheidsafstand van een lichtscherm hangt af van de gemeten stoptijd.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotcell',
       figure: 'eng.lines.robotcell',
       title: 'Een robotcel ontwerpen: cyclus, aanvoer en veiligheidsafstand',
       pre: [
@@ -512,8 +515,11 @@ export default {
     {
       id: 'eng.lines.vision',
       gist: 'Geloof een bin-picking-demo pas met pakpercentage en cyclus op je eigen onderdelen, en reken de cyclus van een cobot op de toegestane snelheid.',
-      film: 'eng.lines.robots',
       figure: 'eng.lines.robotcell',
+      pictures: [
+        { id: 'eng.lines.vision.modes', after: 2, alt: "De collaboratieve manieren: bewaakte stop, snelheids- en afstandsbewaking en kracht- en vermogensbegrenzing." },
+        { id: 'eng.lines.vision.takt', after: 'example', alt: "De cobot op halve snelheid: een beweging van 12 seconden plus 4 is 16 seconden, tegen een takt van 14." },
+      ],
       title: 'Vision, offline programmeren en wanneer een cobot past',
       pre: [
         {
@@ -586,7 +592,7 @@ export default {
       id: 'eng.lines.errors',
       gist: 'Poka-yoke vangt een vergissing voordat die een defect wordt; een stop is sterker dan een waarschuwing.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.errors',
       title: 'Waarom mensen zich vergissen, en poka-yoke',
       pre: [
         {
@@ -657,7 +663,7 @@ export default {
       id: 'eng.lines.pokayoke',
       gist: 'Voorkomen gaat boven detecteren en detecteren boven eindcontrole; een sensor telt pas als een interlock in de PLC de volgende stap blokkeert.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.pokayoke',
       title: 'Foutvrij maken met sensoren en mallen',
       pre: [
         {
@@ -730,7 +736,10 @@ export default {
       id: 'eng.lines.sensors',
       gist: 'Kies een sensor naar wat een goed en fout product fysiek onderscheidt, en valideer hem met referentiedelen voor elke faalwijze, ook het grensgeval.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.sensors.table', after: 1, alt: "Welke sensor wat ziet: inductief alleen metaal, capacitief ook kunststof, foto-elektrisch licht, camera meerdere kenmerken." },
+        { id: 'eng.lines.sensors.validate', after: 'example', alt: "Een sensor bewijzen: referentiedelen maken, vaak laten langskomen, afkeuring vastleggen, dan het control plan in." },
+      ],
       title: 'Sensoren kiezen en valideren voor foutvrij maken',
       pre: [
         {
@@ -802,7 +811,10 @@ export default {
       id: 'eng.lines.detection',
       gist: 'Escapes zijn gemaakte fouten maal het deel dat gemist wordt; een red rabbit bewijst elke dienst dat een check nog werkt.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.detection.order', after: 1, alt: "De volgorde van voorkeur: onmogelijk maken, op het station detecteren en stoppen, later detecteren, met het oog keuren." },
+        { id: 'eng.lines.detection.reaction', after: 3, alt: "Het reactieplan: stoppen, de check repareren en opnieuw verifiëren, alles sinds de laatste goede check blokkeren." },
+      ],
       title: 'Foutvrij maken als strategie: PFMEA, escapes en dagelijkse checks',
       pre: [
         {
@@ -875,8 +887,11 @@ export default {
     {
       id: 'eng.lines.variants',
       gist: 'Omstellen loopt van het laatste goede product tot het eerste goede product op volle snelheid; grotere series kosten minder omsteltijd maar meer voorraad.',
-      film: 'eng.lines.variants',
       figure: 'eng.lines.mixed',
+      pictures: [
+        { id: 'eng.lines.variants.ways', after: 1, alt: "In series of gemengd: een tijd lang één variant en dan omschakelen, of zonder omschakelen als de stations het toelaten." },
+        { id: 'eng.lines.variants.batches', after: 'example', alt: "Vier keer omstellen per dienst kost 80 minuten en laat 340 machines over, twee keer kost 40 minuten en laat 380 over." },
+      ],
       title: 'Meerdere producten op één lijn: varianten en wat ze kosten',
       pre: [
         {
@@ -946,7 +961,7 @@ export default {
     {
       id: 'eng.lines.linechange',
       gist: 'Omstellen op een geautomatiseerde lijn heeft een softwarehelft, het recept, en een hardwarehelft, de formaatdelen; SMED haalt extern werk uit de stilstand.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.linechange',
       figure: 'eng.lines.mixed',
       title: 'Omstellen op een geautomatiseerde lijn: recepten, formaatdelen en SMED',
       pre: [
@@ -1017,7 +1032,7 @@ export default {
     {
       id: 'eng.lines.mixed',
       gist: 'Een mixed-model lijn balanceer je op het gewogen gemiddelde, maar de zwaarste variant en de volgorde bepalen of het station echt bijblijft.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.mixed',
       figure: 'eng.lines.mixed',
       title: 'Mixed-model lijnen',
       pre: [
@@ -1091,7 +1106,7 @@ export default {
     {
       id: 'eng.lines.sequencing',
       gist: 'Heijunka egaliseert mix en volume in een klein herhalend patroon, maar werkt alleen als wisselen weinig of geen omsteltijd kost.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.sequencing',
       figure: 'eng.lines.mixed',
       title: 'Volgorde en heijunka: het werk op een lijn egaliseren',
       pre: [
@@ -1164,7 +1179,7 @@ export default {
     {
       id: 'eng.lines.plc',
       gist: 'Een sensor ziet, de PLC beslist en een actuator doet; staat een machine stil, vraag dan op welke ingang de PLC wachtte.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.plc',
       figure: 'eng.lines.plc',
       title: 'PLC, sensoren en actuatoren: hoe een machine denkt',
       pre: [
@@ -1236,8 +1251,11 @@ export default {
     {
       id: 'eng.lines.safety',
       gist: 'Een noodstop is een extra maatregel en vervangt nooit de afscherming; de risicobeoordeling bepaalt het vereiste performance level.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.safety.order', after: 0, alt: "De volgorde van maatregelen: het gevaar wegontwerpen, afschermen, waarschuwen en instrueren." },
+        { id: 'eng.lines.safety.level', after: 2, alt: "Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen." },
+      ],
       title: 'Machineveiligheid: noodstop, afscherming en de regels',
       pre: [
         {
@@ -1306,7 +1324,7 @@ export default {
     {
       id: 'eng.lines.oee_auto',
       gist: 'Op geautomatiseerde lijnen zijn microstops het verborgen verlies; alleen PLC-data laat ze zien, en daaruit blijkt ook waar de verborgen bottleneck zit.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.oee_auto',
       figure: 'eng.lines.auto',
       title: 'OEE op geautomatiseerde lijnen',
       pre: [
@@ -1379,8 +1397,11 @@ export default {
     {
       id: 'eng.lines.stoppages',
       gist: 'Leg first-out alarmen vast en zet stops in een pareto, op aantal en op verloren minuten; geef elke topstop een eigenaar.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.stoppages.pareto', after: 1, alt: "Hetzelfde pareto-diagram twee keer: op aantal laat het microstops zien, op verloren minuten de lange storingen." },
+        { id: 'eng.lines.stoppages.routine', after: 3, alt: "Het dagelijkse overleg: topstops van gisteren, een eigenaar per stop, pareto opnieuw checken." },
+      ],
       title: 'Microstops en storingsdata: van alarmlog naar actie',
       pre: [
         {
