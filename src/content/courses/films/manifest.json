@@ -1710,6 +1710,33 @@
         ],
         "vtt": "src/content/courses/films/pm.agile.forecast.en.vtt"
       }
+    },
+    "pm.agile.flowsteer": {
+      "poster": "src/content/courses/films/pm.agile.flowsteer.jpg",
+      "nl": {
+        "dur": 146.3,
+        "bytes": 3231914,
+        "scenes": [
+          0,
+          8.15,
+          31.48,
+          65.55,
+          108.56
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowsteer.nl.vtt"
+      },
+      "en": {
+        "dur": 154.6,
+        "bytes": 3345830,
+        "scenes": [
+          0,
+          8.81,
+          32.84,
+          69.74,
+          114.38
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowsteer.en.vtt"
+      }
     }
   }
 }

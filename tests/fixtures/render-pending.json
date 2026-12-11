@@ -15,7 +15,6 @@
     "eng.transformers.principle",
     "pm.agile.board",
     "pm.agile.flowmetrics",
-    "pm.agile.flowsteer",
     "pm.agile.wip"
   ]
 }
