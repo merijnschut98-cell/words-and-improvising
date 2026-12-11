@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Een stalen beugel krijgt 4 minuten echte bewerking (knippen, zetten, lassen). Hoe lang zit hij meestal in de fabriek, van plaatstaal tot verzending?',
-          options: ['Ongeveer 4 minuten', 'Ongeveer een uur', 'Een paar dagen', 'Precies één dienst'],
+          options: ['Ongeveer 4 minuten', 'Ongeveer een uur', 'Een paar dagen', 'Ongeveer één dienst'],
           answer: 'Een paar dagen',
           why: 'Het grootste deel van die tijd is wachten: in wachtrijen en in kleine voorraden tussen de stappen. Bewerken is vaak minder dan 1% van het totaal.',
         },
@@ -112,13 +112,13 @@ export default {
         },
         {
           q: 'Een station doet gemiddeld 55 seconden bij een takt van 60, maar schommelt tussen 45 en 75 seconden. Wat volgt daaruit?',
-          options: ['Prima, want het gemiddelde zit 5 seconden onder de takt, en dat telt', 'Zet de takt op 75 seconden', 'Hij houdt de lijn vaak op; verklein de spreiding of zet een buffer', 'Het maakt alleen uit als het het eerste station is'],
+          options: ['Prima, want het gemiddelde zit 5 seconden onder de takt, en dat telt', 'Verleng de takt naar 75 seconden zodat hij hem haalt', 'Hij houdt de lijn vaak op; verklein de spreiding of zet een buffer', 'Dat is een kwestie van beter opletten door de operator'],
           answer: 'Hij houdt de lijn vaak op; verklein de spreiding of zet een buffer',
           why: 'Elke trage cyclus houdt de stations erna op; een gemiddelde verbergt dat.',
         },
         {
           q: 'Waarom kun je niet zomaar elke taak naar elk station schuiven?',
-          options: ['Volgorde: sommige taken moeten vóór andere gebeuren', 'De cao verbiedt het', 'De takt houdt het tegen', 'Het balansverlies stijgt altijd als je een taak verschuift'],
+          options: ['Volgorde: sommige taken moeten vóór andere gebeuren', 'De werkinhoud van het product groeit mee als je een taak verschuift', 'De takt van de lijn laat dat niet toe', 'Het balansverlies stijgt zodra je een taak verschuift'],
           answer: 'Volgorde: sommige taken moeten vóór andere gebeuren',
           why: 'De montagevolgorde bepaalt welke werkelementen kunnen schuiven.',
         },
@@ -179,7 +179,7 @@ export default {
         },
         {
           q: 'Waarom plaats je bij de RPW-methode taken met een hoog positioneel gewicht als eerste?',
-          options: ['Ze hebben altijd de langste eigen taaktijd', 'Ze kosten het meeste geld per stuk', 'Er hangt veel werk achter; laat plaatsen blokkeert de rest', 'Dan heb je het volgordediagram verder niet meer nodig bij het vullen'],
+          options: ['Ze hebben de langste taaktijd van de hele lijn', 'Ze horen volgens de kwaliteitsnorm op het eerste station', 'Er hangt veel werk achter; laat plaatsen blokkeert de rest', 'Zo blijft het eerste station het minst belast'],
           answer: 'Er hangt veel werk achter; laat plaatsen blokkeert de rest',
           why: 'Het gewicht telt het werk dat op de taak wacht. Plaats je zo’n taak laat, dan kan al dat werk ook pas laat.',
         },
@@ -258,7 +258,7 @@ export default {
         },
         {
           q: 'Een mixed-model lijn is op de gewogen werkinhoud gebalanceerd, onder de takt. Toch loopt hij vast als er vijf zware varianten achter elkaar komen. Waarom?',
-          options: ['De takt verandert bij elke zware variant', 'Ze zitten op sommige stations boven de takt; achter elkaar stapelt dat op', 'Het gemiddelde klopt niet meer zodra de mix verandert', 'Operators werken trager aan zware varianten, en dat zit nergens in de balans'],
+          options: ['De takt wordt langer zodra er een zware variant komt', 'Ze zitten op sommige stations boven de takt; achter elkaar stapelt dat op', 'Het gemiddelde klopt niet meer zodra de mix verandert', 'Operators werken trager aan zware varianten, en dat zit nergens in de balans'],
           answer: 'Ze zitten op sommige stations boven de takt; achter elkaar stapelt dat op',
           why: 'Eén zware variant vangt het station op met de lichte erna. Vijf achter elkaar niet: de volgorde moet zwaar en licht mengen.',
         },
@@ -369,7 +369,7 @@ export default {
       pre: [
         {
           q: 'De bezettingsgraad van een machine (bezette tijd als deel van de beschikbare tijd) gaat van 80% naar 95%. Wat gebeurt er ongeveer met de wachttijd in de rij ervoor?',
-          options: ['Die stijgt met zo’n 15%', 'Die wordt ongeveer twee keer zo lang', 'Die wordt zo’n 5 keer langer', 'Niets'],
+          options: ['Die stijgt met zo’n 15%', 'Die wordt ongeveer twee keer zo lang', 'Die wordt zo’n 5 keer langer', 'De wachttijd blijft vrijwel gelijk'],
           answer: 'Die wordt zo’n 5 keer langer',
           why: 'Wachttijd groeit met u / (1 − u): 4 bij 80%, 19 bij 95%, bijna 5 keer zoveel.',
         },
@@ -409,7 +409,7 @@ export default {
         },
         {
           q: 'Waarom moeten niet-bottlenecks reservecapaciteit hebben?',
-          options: ['Om na een verstoring in te halen en de bottleneck te blijven voeden', 'Langzaam draaien is goedkoper in energie en slijtage dan snel draaien', 'Om de operators bezig te houden', 'Omdat OEE dat vereist'],
+          options: ['Om na een verstoring in te halen en de bottleneck te blijven voeden', 'Langzaam draaien is goedkoper in energie en slijtage dan snel draaien', 'Zodat ze de bottleneck kunnen vervangen als die uitvalt', 'Omdat de takt dat voor niet-bottlenecks voorschrijft'],
           answer: 'Om na een verstoring in te halen en de bottleneck te blijven voeden',
           why: 'Zonder reserve haalt een niet-bottleneck verloren tijd nooit in, en valt de bottleneck droog.',
         },
@@ -440,7 +440,7 @@ export default {
       pre: [
         {
           q: 'De bottleneck van een fabriek staat elke dag een uur stil tijdens pauzes. Wat is volgens de Theory of Constraints de eerste stap, nog vóór je een extra machine koopt?',
-          options: ['Pauzes aflossen zodat hij doordraait', 'Een tweede machine bestellen', 'Alle andere machines sneller zetten', 'Meer voorraad aan het begin van de lijn'],
+          options: ['Pauzes aflossen zodat hij doordraait', 'Een tweede machine bestellen', 'De machine voor de bottleneck sneller laten draaien', 'Meer voorraad aan het begin van de lijn'],
           answer: 'Pauzes aflossen zodat hij doordraait',
           why: 'Eerst haal je alles uit de bottleneck wat zonder investering kan. Dat heet benutten.',
         },
@@ -462,7 +462,7 @@ export default {
       recall: [
         {
           q: 'Welke stap komt volgens de vijf focusstappen vóór investeren in een extra machine?',
-          options: ['Alle machines op 100% bezetting brengen', 'De voorraad aan het begin van de lijn flink laten groeien', 'Een nieuwe takt voor de hele lijn berekenen', 'De bottleneck benutten en de rest eraan onderschikken'],
+          options: ['De bezetting van de hele lijn zo hoog mogelijk maken', 'De voorraad aan het begin van de lijn flink laten groeien', 'Een nieuwe takt voor de bottleneck berekenen', 'De bottleneck benutten en de rest eraan onderschikken'],
           answer: 'De bottleneck benutten en de rest eraan onderschikken',
           why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit.',
         },
@@ -474,9 +474,9 @@ export default {
           why: '45 minuten = 0,75 uur; 0,75 × 24 = 18 stuks per dag.',
         },
         {
-          q: 'Wat is bij drum-buffer-rope de rope?',
-          options: ['De transportband die de stations aan elkaar koppelt', 'Het signaal dat werk pas vrijgeeft als de bottleneck ruimte heeft', 'De voorraad die vlak vóór de bottleneck klaarligt, als bescherming', 'Het tempo dat de klant met zijn orders vraagt'],
-          answer: 'Het signaal dat werk pas vrijgeeft als de bottleneck ruimte heeft',
+          q: 'Een fabriek zet elke ochtend nieuw werk vrij, hoe vol het voor de bottleneck ook staat. De rij daarvoor wordt steeds langer. Wat ontbreekt er in hun drum-buffer-rope?',
+          options: ['Een tweede machine naast de bottleneck', 'Een signaal dat werk pas vrijgeeft als de bottleneck ruimte heeft', 'Een grotere voorraad vlak vóór de bottleneck', 'Een tempo dat uit de orders van de klant volgt'],
+          answer: 'Een signaal dat werk pas vrijgeeft als de bottleneck ruimte heeft',
           why: 'De rope koppelt de vrijgave aan het begin aan het tempo van de drum. De voorraad vóór de bottleneck is de buffer.',
         },
         {
@@ -727,7 +727,7 @@ export default {
       pre: [
         {
           q: 'Twee fabrieken van hetzelfde concern melden 78% en 62% OEE op dezelfde machine. Wat check je eerst?',
-          options: ['Of ze dezelfde definitie gebruiken', 'Welke fabriek de beste operators heeft', 'Welke machine het nieuwst is', 'Of 78% world class is'],
+          options: ['Of ze dezelfde definitie gebruiken', 'Welke fabriek de beste operators heeft', 'Welke machine het nieuwst is', 'Of 78% een goede score is'],
           answer: 'Of ze dezelfde definitie gebruiken',
           why: 'OEE hangt af van wat je in de geplande tijd telt en welke ideale cyclustijd je gebruikt. Met verschillende definities vergelijk je appels met peren.',
         },
@@ -768,7 +768,7 @@ export default {
         },
         {
           q: 'Hoe bepaal je de OEE van een lijn met vijf machines achter elkaar?',
-          options: ['Het gemiddelde van de vijf losse OEE-getallen', 'Goede output aan het eind tegen de ideale tijd van de bottleneck', 'De OEE van de eerste machine, want die voedt alle andere machines', 'De laagste OEE van de vijf machines op de lijn'],
+          options: ['Het gemiddelde van de vijf losse OEE-getallen', 'Goede output aan het eind tegen de ideale tijd van de bottleneck', 'De OEE van de eerste machine, want die voedt de rest van de lijn', 'De laagste OEE van de vijf machines op de lijn'],
           answer: 'Goede output aan het eind tegen de ideale tijd van de bottleneck',
           why: 'De lijn levert wat er aan het eind uitkomt, en het tempo daarvan wordt begrensd door de bottleneck.',
         },
@@ -834,13 +834,13 @@ export default {
         },
         {
           q: 'Op een machine met ruim 30% reservecapaciteit stijgt de OEE van 60% naar 70%. Wat levert dat vooral op?',
-          options: ['Minder benodigde uren: overwerk of een ploeg kan eraf', 'Meer omzet, want er komen meer stuks uit', 'Niets, want OEE-winst telt alleen op de bottleneck van de fabriek', 'Een hogere kwaliteit van alle stuks'],
+          options: ['Minder benodigde uren: overwerk of een ploeg kan eraf', 'Meer omzet, want er komen meer stuks uit', 'Niets, want OEE-winst op een niet-bottleneck maakt geen verschil', 'Een hogere kwaliteit per stuk'],
           answer: 'Minder benodigde uren: overwerk of een ploeg kan eraf',
           why: 'Zonder extra vraag of bottleneck worden er niet meer stuks verkocht; je maakt hetzelfde in minder uren.',
         },
         {
-          q: 'Welk OEE-doel is meestal het verstandigst?',
-          options: ['85% op elke machine, want dat is world class', '100%, anders accepteer je verlies', 'Een verbetering tegen je eigen nulmeting, op de grootste verliestak', 'Het gemiddelde van de sector, uit een recent benchmarkrapport van de branche'],
+          q: 'Een fabriek wil OEE-doelen stellen voor het komende jaar, voor machines met uiteenlopende producten en definities. Welk doel is meestal het verstandigst?',
+          options: ['85% op de machines van de hele fabriek, want dat is world class', 'Zo dicht mogelijk bij 100% op de machines, want verlies is vermijdbaar', 'Een verbetering tegen je eigen nulmeting, op de grootste verliestak', 'Het gemiddelde van de sector, uit een recent benchmarkrapport over de machines'],
           answer: 'Een verbetering tegen je eigen nulmeting, op de grootste verliestak',
           why: 'Elke machine en definitie is anders. Een doel tegen je eigen startpunt, gericht op de grootste verliespost, levert echte stuks op.',
         },
@@ -870,7 +870,7 @@ export default {
       pre: [
         {
           q: 'Een omstelling (een machine ombouwen van het ene product naar het volgende) duurt 60 minuten. Hoeveel kun je daar meestal vanaf halen door alleen voor te bereiden terwijl de machine nog draait, zonder investering?',
-          options: ['Vaak 30 tot 50%', 'Bijna niks, hooguit een paar minuten', 'Zo’n 5%', 'Alles'],
+          options: ['Vaak 30 tot 50%', 'Zo’n 70 tot 80%', 'Zo’n 5%', 'Bijna de hele omsteltijd'],
           answer: 'Vaak 30 tot 50%',
           why: 'Gereedschap, matrijzen en papieren halen tijdens de stop is heel gewoon, en makkelijk naar vóór de stop te halen.',
         },
@@ -910,7 +910,7 @@ export default {
         },
         {
           q: 'Waarom verlaagt een kortere omsteltijd de voorraad?',
-          options: ['Je hebt minder operators nodig per omstelling en per dienst', 'De machine draait sneller', 'De afkeur verdwijnt', 'Je kunt kleinere series draaien bij hetzelfde tijdverlies'],
+          options: ['Je hebt minder operators nodig per omstelling en per dienst', 'De machine draait sneller', 'De kwaliteit van de serie stijgt vanzelf', 'Je kunt kleinere series draaien bij hetzelfde tijdverlies'],
           answer: 'Je kunt kleinere series draaien bij hetzelfde tijdverlies',
           why: 'De gemiddelde voorraad is ongeveer een halve serie; kleinere series betekenen minder voorraad en een kortere doorlooptijd.',
         },
@@ -942,7 +942,7 @@ export default {
       pre: [
         {
           q: 'Twee mensen doen voortaan samen het interne omstelwerk dat één persoon 30 minuten kostte. Wat gebeurt er met de mensuren voor die omstelling?',
-          options: ['Die halveren, omdat het werk over twee mensen gaat', 'Die verdubbelen', 'Die blijven ongeveer gelijk of stijgen iets', 'Die worden nul'],
+          options: ['Die halveren, omdat het werk over twee mensen gaat', 'De mensuren verdubbelen', 'Die blijven ongeveer gelijk of stijgen iets', 'De mensuren worden nul'],
           answer: 'Die blijven ongeveer gelijk of stijgen iets',
           why: 'De machine staat korter stil, maar het werk zelf blijft. Met afstemming erbij kost het vaak iets meer mensuren.',
         },
@@ -975,7 +975,7 @@ export default {
         },
         {
           q: 'Wat maakt een SMED-verbetering blijvend?',
-          options: ['Een tweede workshop over een jaar', 'De video goed bewaren als instructie voor nieuwe mensen', 'Een bonus voor elke snelle omstelling', 'Een omstelstandaard met eigenaar en meting'],
+          options: ['Een tweede workshop over een jaar', 'De video goed bewaren als instructie voor nieuwe mensen', 'Een bonus voor snelle omstellingen', 'Een omstelstandaard met eigenaar en meting'],
           answer: 'Een omstelstandaard met eigenaar en meting',
           why: 'Zonder vastgelegde werkwijze, iemand die hem bewaakt en een gemeten tijd zakt de winst weg.',
         },
@@ -1012,7 +1012,7 @@ export default {
       pre: [
         {
           q: 'De kosten van één omstelling halveren. Wat doet de seriegrootte die de totale kosten het laagst houdt, volgens de klassieke formule?',
-          options: ['Die halveert ook', 'Die daalt met zo’n 30%', 'Die verdubbelt', 'Die verandert helemaal niet'],
+          options: ['Die halveert ook', 'Die daalt met zo’n 30%', 'Die verdubbelt', 'De seriegrootte blijft gelijk'],
           answer: 'Die daalt met zo’n 30%',
           why: 'In de formule staat een wortel. De helft van de omstelkosten geeft √0,5 = 0,71 keer de serie: zo’n 30% kleiner.',
         },
@@ -1048,7 +1048,7 @@ export default {
         },
         {
           q: 'Door SMED dalen de omstelkosten tot een kwart; de vraag en de voorraadkosten blijven gelijk. Wat doet de EOQ?',
-          options: ['Die halveert', 'Die daalt tot een kwart', 'Die daalt met zo’n 30%', 'Die blijft precies gelijk'],
+          options: ['Die halveert', 'Die daalt tot een kwart', 'Die daalt met zo’n 30%', 'Die blijft gelijk'],
           answer: 'Die halveert',
           why: 'De EOQ hangt af van de wortel van de omstelkosten: √0,25 = 0,5, dus een halve serie.',
         },
@@ -1120,7 +1120,7 @@ export default {
           why: 'Elke serie moet de vraag tot de volgende ronde dekken: 4 × 250 = 1.000 stuks.',
         },
         {
-          q: 'Waarom zet je in een productwiel licht vóór donker?',
+          q: 'Een fabriek plant een productwiel op een lijn met kleurstof en reiniging tussen de producten. Waarom zet je daarin licht vóór donker?',
           options: ['Donkere producten verkopen beter als ze aan het eind van de week klaar zijn', 'Lichte kleurstof is goedkoper in grote series', 'Van licht naar donker hoeft minder gereinigd te worden dan andersom', 'De machine draait sneller op lichte kleuren'],
           answer: 'Van licht naar donker hoeft minder gereinigd te worden dan andersom',
           why: 'Een restje licht valt weg in donker. Een restje donker in wit is meteen afkeur.',

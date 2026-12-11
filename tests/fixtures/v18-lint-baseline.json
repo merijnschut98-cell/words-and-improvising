@@ -1,12 +1,5 @@
 {
-  "eng.flow": {
-    "absolute": 28,
-    "offtopic": 21,
-    "length": 3,
-    "echo": 2,
-    "definition": 1,
-    "shortstem": 5
-  },
+  "eng.flow": {},
   "eng.quality": {
     "absolute": 36,
     "offtopic": 35,
@@ -101,14 +94,7 @@
     "shortstem": 29,
     "definition": 14
   },
-  "eng.cost": {
-    "absolute": 44,
-    "offtopic": 15,
-    "shortstem": 12,
-    "definition": 5,
-    "length": 2,
-    "echo": 2
-  },
+  "eng.cost": {},
   "eng.itbasics": {},
   "eng.ot": {
     "offtopic": 31,
