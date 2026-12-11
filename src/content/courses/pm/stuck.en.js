@@ -46,7 +46,7 @@ export default {
         },
         {
           q: 'What is a useful early signal that you yourself are stuck?',
-          options: ['You’ve been “about to” do it for two weeks', 'The client is friendly and relaxed with you', 'You are back to working normal hours', 'The steering group meets again next week'],
+          options: ['You’ve been “about to” do it for two weeks', 'Your calendar is full of meetings about the project', 'The team asks questions you can’t answer yet', 'A team member disagrees with your approach'],
           answer: 'You’ve been “about to” do it for two weeks',
           why: 'Repeated postponing usually means something is blocking you that you haven’t named yet.',
         },
@@ -129,7 +129,7 @@ export default {
         },
         {
           q: 'A team hits a PPC of 90% week after week, but the milestones keep slipping. What is a likely explanation?',
-          options: ['The team mostly commits to easy things', 'A PPC that high always makes milestones slip', 'The PPC is being calculated wrongly', 'The team is deliberately reporting too high'],
+          options: ['The team mostly commits to easy things', 'The sponsor set the milestones too ambitiously', 'The PPC is being calculated wrongly', 'The team is deliberately reporting too high'],
           answer: 'The team mostly commits to easy things',
           why: 'PPC measures whether promises are kept, not whether the work moves the project forward.',
         },
@@ -172,7 +172,7 @@ export default {
       pre: [
         {
           q: 'A planner keeps forgetting the material check. In Deming’s line of thinking, what is the best first question?',
-          options: ['“Who needs to be held to account for this?”', '“What in the system makes this keep happening?”', '“Does this planner need extra training?”', '“Exactly how often did it go wrong this month?”'],
+          options: ['“Who needs to be held to account for this?”', '“What in the system makes this keep happening?”', '“Does this planner need extra training?”', '“How often did it go wrong this month, and when?”'],
           answer: '“What in the system makes this keep happening?”',
           why: 'Deming estimated that most problems come from the system, not the person. Training or a talk can still come later.',
         },
@@ -193,9 +193,9 @@ export default {
       said: 'What you hear on projects: “It’s the mentality here. A project can’t do anything about that.”',
       recall: [
         {
-          q: 'What is the difference between a symptom and a cause?',
-          options: ['A symptom you see; a cause produces it', 'A symptom is small; a cause is big', 'A symptom comes from people; a cause from machines', 'No difference, they are two words for the same'],
-          answer: 'A symptom you see; a cause produces it',
+          q: 'A planner keeps forgetting the material check. The sponsor wants the cause. Which sentence best describes the difference between symptom and cause?',
+          options: ['The symptom is what you see happening; the cause is what lets it happen', 'The symptom is the small problem; the cause is the big problem', 'The symptom sits with the person; the cause sits with the material', 'The symptom is what the client notices; the cause is what the manager notices'],
+          answer: 'The symptom is what you see happening; the cause is what lets it happen',
           why: 'If you only tackle what is visible, the problem comes back.',
         },
         {
@@ -205,15 +205,15 @@ export default {
           why: 'An appraisal rule is a structure: it creates the pattern of slipping project actions.',
         },
         {
-          q: 'When do you stop digging for the cause?',
-          options: ['At something concrete that someone can change', 'After exactly five whys', 'When you arrive at the company’s culture', 'When someone says they don’t know'],
+          q: 'You have asked “why” four times on a stalling project. When do you stop digging for the cause?',
+          options: ['At something concrete that someone can change', 'After five whys, even if you have nothing concrete yet', 'When you arrive at the company’s culture', 'When someone says they don’t know'],
           answer: 'At something concrete that someone can change',
           why: 'A cause nobody can act on does not move the project forward.',
         },
         {
-          q: 'How do you best use Deming’s estimate that about 94% belongs to the system?',
-          options: ['As proof that you may never hold people to account', 'As a figure you measure again in every project', 'As an argument that management is failing', 'Examine the system first, a person only after'],
-          answer: 'Examine the system first, a person only after',
+          q: 'The sponsor declares that 94% of problems lie in the system. How do you best use Deming’s estimate?',
+          options: ['As proof that the system is to blame and people are not', 'As a fixed figure for your projects', 'As an argument that management is failing', 'As an order: investigate the system first, a person only after that'],
+          answer: 'As an order: investigate the system first, a person only after that',
           why: 'It is an estimate from experience that sets the order of your inquiry, not a measurement and not a free pass.',
         },
       ],
@@ -276,27 +276,27 @@ export default {
       said: 'What you hear on projects: “Could you just come and see what’s wrong? But without too much fuss, OK?”',
       recall: [
         {
-          q: 'Why does the project manager see the review report first?',
-          options: ['Because she has to approve the report', 'So she can still adjust the verdicts', 'Because the sponsor won’t read it otherwise', 'So it does not feel like a reckoning'],
-          answer: 'So it does not feel like a reckoning',
+          q: 'The project manager sees the review report first, before the sponsor does. What is the best reason?',
+          options: ['She has to approve the report before it goes out', 'She can still adjust the verdicts if she disagrees with them', 'The sponsor won’t read it carefully otherwise', 'It does not feel like a reckoning, and factual errors get corrected'],
+          answer: 'It does not feel like a reckoning, and factual errors get corrected',
           why: 'People who know they will not be surprised answer more honestly; she may correct factual errors, the verdict stays yours.',
         },
         {
-          q: 'How many people do you often interview in a project review?',
-          options: ['Only the sponsor and the project manager', 'Two or three people from the team', 'Eight to twelve, spread over all levels', 'Everyone who has anything to do with the project'],
-          answer: 'Eight to twelve, spread over all levels',
+          q: 'You do a project review of a project with forty people. About how many people do you interview?',
+          options: ['The sponsor and the project manager', 'Two or three people from the team', 'Eight to twelve, spread across all levels', 'Around thirty, so nobody is missed'],
+          answer: 'Eight to twelve, spread across all levels',
           why: 'Enough to see patterns, and from sponsor to user, so you do not hear just one layer.',
         },
         {
-          q: 'Why give a delivery confidence rather than only a colour for the current status?',
-          options: ['It looks at the goal, not at today', 'It is required in every review report', 'The project manager accepts it more easily', 'It makes recommendations unnecessary'],
+          q: 'In the review report you give a delivery confidence, not only a colour for the current status. Why?',
+          options: ['It looks at the goal, not at today', 'It is common practice in a review report', 'The project manager accepts it more easily', 'It makes recommendations less necessary'],
           answer: 'It looks at the goal, not at today',
           why: 'A status colour says how things stand now; a delivery confidence judges whether the goal will be reached.',
         },
         {
-          q: 'Why do you limit a review to three to five recommendations?',
-          options: ['Because the report must fit on one page', 'Because the UK government prescribes it', 'Because a long list usually does not get done', 'Because more recommendations harm the project manager'],
-          answer: 'Because a long list usually does not get done',
+          q: 'Your review yields twenty findings. Why do you limit the recommendations to three to five?',
+          options: ['The report must fit on one page', 'The client wants it that way', 'A long list usually does not get done', 'More recommendations make the project manager look bad'],
+          answer: 'A long list usually does not get done',
           why: 'A short list with owner and date gets picked up; a long list ends up in a drawer.',
         },
       ],
@@ -358,25 +358,25 @@ export default {
       recall: [
         {
           q: 'What are the two rules when you promise to come back with an answer?',
-          options: ['Be vague about timing, and over-deliver', 'Name a specific moment, and keep it', 'Always answer within one hour, and copy your manager', 'Promise only in writing, and never by phone'],
+          options: ['Stay vague about timing, so you keep room to move', 'Name a specific moment, and keep it', 'Answer within one hour, and copy your manager', 'Promise it in writing, and not by phone'],
           answer: 'Name a specific moment, and keep it',
           why: 'A kept promise builds trust; a vague one sounds like avoidance.',
         },
         {
           q: 'What does a holding statement contain?',
-          options: ['A full analysis of the cause, with the evidence', 'An apology and a promise it won’t happen again', 'What we know, what we’re doing, when you’ll hear more', 'Only reassurance that everything is under control'],
+          options: ['A full analysis of the cause, with the evidence', 'An apology and a promise it won’t happen again', 'What we know, what we’re doing, when you’ll hear more', 'Reassurance that it is under control'],
           answer: 'What we know, what we’re doing, when you’ll hear more',
           why: 'It gives facts and a next moment, without guessing at causes.',
         },
         {
           q: 'A client insists on one number now, but you only have a range. What is best?',
-          options: ['Give the midpoint as if it were certain', 'Refuse to give any number until you are sure', 'Give the highest number so he stays happy for now', 'Give the range, what drives it, when it narrows'],
+          options: ['Give the midpoint and act as if it is certain', 'Hold back a number until you are sure', 'Give the highest number so he stays happy for now', 'Give the range, what drives it, when it narrows'],
           answer: 'Give the range, what drives it, when it narrows',
           why: 'Honest about the uncertainty, and still helpful for his decision.',
         },
         {
           q: 'Why do senior people trust a consultant who separates what he knows, thinks and doesn’t know?',
-          options: ['It shows judgement about how solid each claim is', 'It makes reports longer and more complete', 'It lets him avoid taking any position at all', 'It is required in most consulting contracts'],
+          options: ['It shows judgement about how solid each claim is', 'It makes reports longer and more complete', 'It lets him cover himself if things turn out differently', 'It is required in most consulting contracts'],
           answer: 'It shows judgement about how solid each claim is',
           why: 'Sounding equally sure about everything signals you can’t tell the difference.',
         },
@@ -419,7 +419,7 @@ export default {
       pre: [
         {
           q: 'When do senior consultants most want a junior to ask for help?',
-          options: ['Only when the project is in serious trouble', 'Never, juniors should solve it themselves', 'Early, after trying one or two things', 'At the monthly review'],
+          options: ['Once the project is in serious trouble', 'At the monthly review, with the facts in hand', 'Early, after trying one or two things', 'When you can no longer solve it yourself'],
           answer: 'Early, after trying one or two things',
           why: 'Help in week 2 is cheap; help in week 8 is a rescue.',
         },
@@ -439,7 +439,7 @@ export default {
       recall: [
         {
           q: 'Which is the best way to ask a busy senior for help?',
-          options: ['“Do you have time to talk sometime this week or next?”', '“Stuck on X; tried A and B; question C. 15 minutes Thursday?”', 'A long e-mail with all the background and history', '“Could you take over this part for me for a while?”'],
+          options: ['“Do you have time to talk sometime this week or next?”', '“Stuck on X; tried A and B; question C. 15 minutes Thursday?”', 'A thorough e-mail with the background and history attached', '“Could you take over this part for me for a while?”'],
           answer: '“Stuck on X; tried A and B; question C. 15 minutes Thursday?”',
           why: 'It is short, shows your effort, and makes helping easy.',
         },
@@ -501,7 +501,7 @@ export default {
       pre: [
         {
           q: 'You’re not sure whether a new planning rule will help. Which approach is usually best?',
-          options: ['Analyse more data until you are completely sure', 'Roll it out everywhere and see what happens', 'Let the most senior person decide for everyone', 'Try it small with a clear measure, then decide'],
+          options: ['Analyse more data until you are sure', 'Roll it out everywhere and see what happens', 'Let the most senior person decide for everyone', 'Try it small with a clear measure, then decide'],
           answer: 'Try it small with a clear measure, then decide',
           why: 'A small test answers the question faster and more convincingly than more debate.',
         },
@@ -530,20 +530,20 @@ export default {
           why: '40 × 6 = 240 minutes; 240 / 60 = 4 hours.',
         },
         {
-          q: 'Which decision deserves the slowest, most careful analysis?',
+          q: 'You get four change proposals. Which decision deserves the slowest, most careful analysis?',
           options: ['A new agenda for the weekly meeting', 'A trial of a planning rule with two planners', 'Changing the shift contract for 200 operators', 'Moving a board to another wall'],
           answer: 'Changing the shift contract for 200 operators',
           why: 'It is hard to undo and affects many people; reversible changes can be tested.',
         },
         {
-          q: 'When should you agree what result means continue or stop?',
-          options: ['Before the experiment starts', 'After you see the results', 'Only if the result is disappointing', 'Never, you decide case by case'],
+          q: 'You start an experiment with a new planning rule. When do you agree which result means continue or stop?',
+          options: ['Before the experiment starts', 'As soon as the experiment gives first results', 'When the result turns out disappointing', 'At the end, together with the team'],
           answer: 'Before the experiment starts',
           why: 'Deciding afterwards invites everyone to read the result their own way.',
         },
         {
-          q: 'Which of these should never be part of a quick experiment?',
-          options: ['The order of agenda items', 'How planners confirm material', 'Where the planning board hangs', 'The steps of a switching procedure'],
+          q: 'Your team wants to experiment quickly. Which part never belongs in such an experiment?',
+          options: ['How planners confirm material', 'Where the planning board hangs', 'The order of the agenda items in the meeting', 'The steps of a switching procedure'],
           answer: 'The steps of a switching procedure',
           why: 'Safety procedures, such as the steps for switching grid parts off and on safely, are not tested by trial and error.',
         },
@@ -614,13 +614,13 @@ export default {
           why: 'There is an answer there, but you need knowledge or analysis to find it.',
         },
         {
-          q: 'Which approach fits a complex problem?',
-          options: ['Recognise, categorise, apply the known way of working', 'Investigate, analyse, and only then act', 'Act first to stabilise the situation', 'Probe with small trials, sense, respond'],
+          q: 'A problem has causes you only see in hindsight. Which approach fits?',
+          options: ['Recognise, categorise, apply the known way of working', 'Investigate, analyse, and then act', 'Act first to stabilise the situation', 'Probe with small trials, sense, respond'],
           answer: 'Probe with small trials, sense, respond',
           why: 'Cause and effect show only in hindsight, so you learn through small, safe trials.',
         },
         {
-          q: 'According to this lesson, what is the typical mistake in a stuck project?',
+          q: 'A project has been stuck for weeks and the team writes a new report every week. According to this lesson, what is the typical mistake?',
           options: ['Calling in an expert too quickly for a breakdown', 'Keep analysing where you should be trying', 'Collecting too little data before a decision', 'Following the known way of working too strictly'],
           answer: 'Keep analysing where you should be trying',
           why: 'Treating a complex problem as complicated keeps the team in endless analysis.',
@@ -690,14 +690,14 @@ export default {
       recall: [
         {
           q: '“I don’t understand why this is needed.” Which level of resistance is this according to Maurer?',
-          options: ['Level 1: information is missing', 'Level 2: an emotional reaction', 'Level 3: no trust in you', 'No resistance, just a question'],
+          options: ['Level 1: information is missing', 'Level 2: an emotional reaction', 'Level 3: no trust in you', 'It is a plain question, not resistance'],
           answer: 'Level 1: information is missing',
           why: 'Not understanding points to missing information; explanation and numbers help then.',
         },
         {
           q: 'A manager fears the project will make his department look bad. What helps least?',
-          options: ['Listening to what exactly he fears', 'Agreeing how the numbers will be presented', 'Giving another presentation on the benefits', 'Letting him see the numbers first'],
-          answer: 'Giving another presentation on the benefits',
+          options: ['Listening to what he really fears', 'Agreeing how the numbers will be presented', 'Giving yet another presentation on the benefits', 'Letting him see the numbers first'],
+          answer: 'Giving yet another presentation on the benefits',
           why: 'This is level 2, fear. More explanation then feels like pressure.',
         },
         {
@@ -708,7 +708,7 @@ export default {
         },
         {
           q: 'The conversation gets you nowhere. What do you do before escalating to the sponsor?',
-          options: ['Tell him yourself first', 'Approach his people directly', 'Wait until it sorts itself out', 'Raise it in the team meeting'],
+          options: ['Tell him yourself first', 'Approach his people directly', 'Give it a few weeks to see if it improves', 'Raise it in the team meeting'],
           answer: 'Tell him yourself first',
           why: 'Escalating without telling him damages trust for good.',
         },
@@ -776,13 +776,13 @@ export default {
         },
         {
           q: 'Which question often reveals that the real need is smaller than the demand?',
-          options: ['“What do you need to show on Monday?”', '“Why didn’t you tell me earlier?”', '“Who else knows about this?”', '“Is this really necessary?”'],
+          options: ['“What do you need to show on Monday?”', '“Why didn’t you tell me earlier?”', '“Who else has a view on this?”', '“Who came up with this?”'],
           answer: '“What do you need to show on Monday?”',
           why: 'Behind a deadline demand there is often a specific thing to show someone.',
         },
         {
           q: 'Where do trade-offs between time, scope and risk belong?',
-          options: ['In a call with the angriest manager', 'With the project team only', 'With the consultant alone', 'In the steering group, with the sponsor'],
+          options: ['In a call with the angriest manager', 'Within the project team, where the knowledge is', 'With the consultant, who has the overview', 'In the steering group, with the sponsor'],
           answer: 'In the steering group, with the sponsor',
           why: 'Those are sponsor decisions, taken with the full picture.',
         },
@@ -852,7 +852,7 @@ export default {
       said: 'What you hear on projects: “Yes, yes, fine, we’ll do it. Just send me the details.”',
       recall: [
         {
-          q: 'What makes a commitment specific?',
+          q: 'A manager says in the meeting “yes, I’ll sort that”. What makes that commitment specific?',
           options: ['That it is written word for word in the minutes', 'That everyone in the room agreed', 'That the sponsor was present at the time', 'Who, what, by when, and how you will see it'],
           answer: 'Who, what, by when, and how you will see it',
           why: 'With a name, a date and a visible result, a vague yes can no longer hide.',
@@ -865,13 +865,13 @@ export default {
         },
         {
           q: 'A commitment stays untouched, even after a one-on-one conversation. How do you bring it to the steering group?',
-          options: ['As an accusation, so everyone sees who is stopping it', 'Not at all, you always solve it outside the steering group', 'As a fact with its consequence, and whether the decision stands', 'Through a colleague of that person, to spare him'],
+          options: ['As an accusation, so everyone sees who is stopping it', 'Don’t, you solve it outside the steering group', 'As a fact with its consequence, and whether the decision stands', 'Through a colleague of that person, to spare him'],
           answer: 'As a fact with its consequence, and whether the decision stands',
           why: 'That keeps it about the decision, not the person, and lets the steering group choose.',
         },
         {
-          q: 'According to this lesson, where is the limit in political behaviour?',
-          options: ['No rumours or coalitions behind someone’s back', 'Never hold conversations in advance with members', 'Never bring anything back to the steering group', 'Agree everything exclusively in writing'],
+          q: 'A colleague thinks political behaviour is dirty by definition. According to this lesson, where is the limit?',
+          options: ['No rumours or coalitions behind someone’s back', 'No conversations in advance with members', 'Bringing nothing back to the steering group', 'Putting agreements mainly on paper'],
           answer: 'No rumours or coalitions behind someone’s back',
           why: 'Conversations in advance are open work; games behind someone’s back cost you your credibility.',
         },
@@ -934,26 +934,26 @@ export default {
       said: 'What you hear on projects: “If it lands with me, it won’t work. Ask him by all means, but you know what he’ll say.”',
       recall: [
         {
-          q: 'What is local optimisation?',
-          options: ['A project that just misses its goal', 'A department with too few people', 'Each part wins, the whole loses', 'A KPI that is measured wrongly'],
+          q: 'Every department hits its own KPI, but the client gets the order late. What is going on here?',
+          options: ['A project that just misses its goal', 'A department with too few people', 'Each part wins, the whole loses', 'A client order that got lost in the system'],
           answer: 'Each part wins, the whole loses',
           why: 'Each part does what is best for its own number, and the whole pays the bill.',
         },
         {
           q: 'Why do both heads approve the page before it goes up?',
-          options: ['Because the boss won’t read it otherwise', 'Because the charter says so', 'So that you are not responsible for anything', 'That way you escalate a choice, not a person'],
+          options: ['Because the boss won’t read it otherwise', 'Because the charter says so', 'So that you are not the one who decides', 'That way you escalate a choice, not a person'],
           answer: 'That way you escalate a choice, not a person',
           why: 'Nobody feels betrayed, and the boss sees both sides fairly.',
         },
         {
-          q: 'Who receives a joint escalation?',
+          q: 'Two department heads can’t agree and you are going to escalate. Who receives a joint escalation?',
           options: ['The sponsor of your project, whoever that is', 'The director with the most influence', 'Your own partner at the firm', 'The first person above them both'],
           answer: 'The first person above them both',
           why: 'Only someone above both departments can choose between their goals.',
         },
         {
-          q: 'What is often the structural solution when departments keep clashing?',
-          options: ['Changing a KPI or introducing a shared goal', 'Having one of the two heads replaced', 'Making the project smaller and simpler', 'An extra meeting every week with both heads'],
+          q: 'Two departments keep clashing over the same project. What is often the structural solution?',
+          options: ['Changing a KPI or introducing a shared goal', 'Having one of the two heads replaced', 'Making the project smaller and simpler', 'An extra weekly meeting with both heads'],
           answer: 'Changing a KPI or introducing a shared goal',
           why: 'As long as the numbers clash, the people keep clashing.',
         },
@@ -1031,13 +1031,13 @@ export default {
         },
         {
           q: 'What is air cover from the sponsor?',
-          options: ['Increasing the project’s budget', 'Checking the team’s schedule', 'Protecting the project and showing it matters', 'Appraising the project manager every year'],
+          options: ['Increasing the project’s budget', 'Checking the team’s schedule weekly', 'Protecting the project and showing it matters', 'Formally appraising the project manager on results'],
           answer: 'Protecting the project and showing it matters',
           why: 'Air cover is protection against opposition, plus visible importance.',
         },
         {
           q: 'How strong is Prosci’s finding on sponsorship?',
-          options: ['Proven in controlled experiments', 'Consistent in surveys by a consulting firm', 'An opinion without any research', 'A requirement from a European standard'],
+          options: ['Proven in controlled experiments', 'Consistent in surveys by a consulting firm', 'An experience of a few sponsors, without research', 'A requirement from an industry standard'],
           answer: 'Consistent in surveys by a consulting firm',
           why: 'The picture is always the same, but these are surveys by a commercial firm, not experiments.',
         },
@@ -1079,7 +1079,7 @@ export default {
       pre: [
         {
           q: 'A team has been stuck for weeks and is tired. According to Teresa Amabile’s research, what brings back the most energy?',
-          options: ['A team outing after the next milestone', 'Noticing progress, even in small steps', 'A bonus if the final result is achieved', 'A new, experienced project manager'],
+          options: ['A team outing after the next milestone', 'Noticing progress, even in small steps', 'A bonus for achieving the final result', 'A new, experienced project manager'],
           answer: 'Noticing progress, even in small steps',
           why: 'In her diary research, progress in meaningful work was the strongest factor in a good workday.',
         },
@@ -1099,7 +1099,7 @@ export default {
       recall: [
         {
           q: 'In Amabile and Kramer’s diary research, how does a setback weigh against a step forward of the same size?',
-          options: ['About the same', 'More heavily', 'Less heavily, it is soon forgotten', 'Only for the manager'],
+          options: ['About the same', 'More heavily', 'Less heavily, it is soon forgotten', 'It differs per person, not per setback'],
           answer: 'More heavily',
           why: 'A setback weighs more than a success of the same size, so preventing setbacks matters as much as creating wins.',
         },
@@ -1162,7 +1162,7 @@ export default {
       pre: [
         {
           q: 'Which outcome of a reset conversation, an honest talk with the sponsor about a failing project, can count as a success?',
-          options: ['Stopping the project', 'Keeping the original plan unchanged', 'Agreeing to work harder', 'Postponing the decision to the next quarter'],
+          options: ['Stopping the project', 'Continuing the project on the original plan', 'Agreeing to work harder', 'Putting the decision off for a quarter'],
           answer: 'Stopping the project',
           why: 'Stopping a project that can’t deliver frees people and money; continuing it wastes both.',
         },
@@ -1183,20 +1183,20 @@ export default {
       said: 'What you hear in projects: “We’re a bit behind, but if everyone pushes in the last few weeks we’ll still make it.”',
       recall: [
         {
-          q: 'Why include your own part in the honest assessment?',
-          options: ['It is required by your firm’s method', 'It makes the rest of the assessment credible', 'It protects the client from any blame', 'It shortens the conversation considerably'],
+          q: 'In a reset conversation you also name your own part in the honest assessment. Why?',
+          options: ['Your firm’s method prescribes it', 'It makes the rest of the assessment credible', 'It protects the client from questions of blame', 'It makes the conversation a lot shorter'],
           answer: 'It makes the rest of the assessment credible',
           why: 'When you name your own mistakes, the sponsor trusts your view of the rest.',
         },
         {
-          q: 'Whom do you talk to before the sponsor?',
-          options: ['The whole project team', 'The sponsor’s boss', 'Your own manager', 'Nobody, the sponsor should hear it first'],
+          q: 'You have to tell the sponsor the project can’t be saved as it runs. Whom do you talk to before that?',
+          options: ['A few key people from the project team', 'The sponsor’s boss', 'Your own manager', 'Nobody, the sponsor should hear it first'],
           answer: 'Your own manager',
           why: 'Your firm should not be surprised, and your manager can help you prepare.',
         },
         {
-          q: 'What does a good re-contract, the new written agreement after a reset, contain?',
-          options: ['New goal, scope, date, roles, sponsor commitments, checkpoint', 'Only a new end date, with the rest of the plan unchanged', 'An apology letter to the sponsor, signed by your partner', 'A promise from the team to work harder in the last weeks'],
+          q: 'After a reset you write the new agreement, the re-contract. What goes into it?',
+          options: ['New goal, scope, date, roles, sponsor commitments, checkpoint', 'A new end date, with the rest of the plan unchanged', 'An apology letter to the sponsor, signed by your partner', 'A promise from the team to work harder in the last weeks'],
           answer: 'New goal, scope, date, roles, sponsor commitments, checkpoint',
           why: 'A reset only works if the conditions change, not just the dates.',
         },
@@ -1274,13 +1274,13 @@ export default {
           why: '60% × 40 = 24 working days at most; 30 − 24 = 6 days of must haves move to should have.',
         },
         {
-          q: 'What goes into a good recovery plan?',
-          options: ['A new vision for the next two years', 'A complete list of everything that went wrong', 'A few weeks of work with weekly milestones', 'A new end date with the same approach'],
+          q: 'The project has stalled and you are writing a recovery plan. What goes into a good recovery plan?',
+          options: ['A new vision for the next two years', 'A list of what went wrong', 'A few weeks of work with weekly milestones', 'A new end date with the same approach'],
           answer: 'A few weeks of work with weekly milestones',
           why: 'Short and concrete: what must be done in four to six weeks, who does it and how you see it every week.',
         },
         {
-          q: 'What does it mean when every wish is a “must have”?',
+          q: 'A sponsor marks every wish “must have”. What does that say about the plan, in MoSCoW terms?',
           options: ['That no choice has been made', 'That the team is ambitious', 'That the project is well prepared', 'That more budget is needed'],
           answer: 'That no choice has been made',
           why: 'MoSCoW only works if a large part is not a must; that is the room for setbacks.',

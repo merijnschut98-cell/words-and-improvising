@@ -29,7 +29,7 @@ export default {
       recall: [
         {
           q: 'What does the project leader own when the content is outside his field?',
-          options: ['The process: who decides what, when, and how progress is shown', 'The technical solution, since he answers for the overall result', 'Nothing beyond the schedule; the experts lead the content', 'The code review, so quality is checked independently'],
+          options: ['The process: who decides what, when, and how progress is shown', 'The technical solution, since he answers for the overall result', 'The schedule and the reporting, while the experts make the decisions', 'The technical reviews, so quality is checked independently'],
           answer: 'The process: who decides what, when, and how progress is shown',
           why: 'The expert owns how it works; you own how the work gets done and whether it serves the goal.',
         },
@@ -47,7 +47,7 @@ export default {
         },
         {
           q: 'Which is a typical failure of a project leader outside his field?',
-          options: ['Asking the experts too many basic questions', 'Writing the goal down before the plan and the budget are ready', 'Holding a weekly meeting with every owner', 'Trying to become a half-expert and losing the debates'],
+          options: ['Asking the experts basic questions they find hard', 'Writing the goal down before the plan and the budget are ready', 'Asking the owners for weekly progress', 'Trying to become a half-expert and losing the debates'],
           answer: 'Trying to become a half-expert and losing the debates',
           why: 'You burn credibility on ground you can’t hold, and neglect the planning and the people meanwhile.',
         },
@@ -128,7 +128,7 @@ export default {
         },
         {
           q: 'What is fake humility?',
-          options: ['Asking but never learning, so experts keep repeating themselves', 'Asking so few questions that experts assume you already know it all', 'Admitting a mistake only after someone else has pointed it out', 'Saying “I don’t know” to avoid taking a position in a meeting'],
+          options: ['Asking but never learning, so experts keep repeating themselves', 'Asking so few questions that experts assume you already know it', 'Admitting a mistake only after someone else has pointed it out', 'Saying “I don’t know” to avoid taking a position in a meeting'],
           answer: 'Asking but never learning, so experts keep repeating themselves',
           why: 'Real humility learns; asking the same thing again costs them time and you credibility.',
         },
@@ -198,14 +198,14 @@ export default {
           why: 'The more you seem focused on yourself, the more it cancels out credibility, reliability and intimacy.',
         },
         {
-          q: 'What does credibility mean for a project leader outside his field?',
-          options: ['Never admitting a gap, so the experts keep their confidence in him', 'Knowing the technical content almost as well as the experts', 'Having the most senior title in the room', 'Knowing plan, risks and decisions best, and being open about gaps'],
+          q: 'A project leader without a technical background wants to be credible with a team of experts. What does he build that credibility on?',
+          options: ['Not admitting a gap if he can avoid it, so the experts keep their confidence', 'Knowing the technical content almost as well as the experts', 'Making it clear that the sponsor stands behind him', 'Knowing plan, risks and decisions best, and being open about gaps'],
           answer: 'Knowing plan, risks and decisions best, and being open about gaps',
           why: 'You can’t compete on content, so you lead on the process and on honesty.',
         },
         {
-          q: 'What is the problem with borrowed authority (“the sponsor wants this”)?',
-          options: ['It breaks the project’s governance rules', 'It slows decisions down, because the sponsor must confirm', 'It works once and weakens you every time after', 'Experts don’t know who the sponsor is'],
+          q: 'You keep telling an expert “the sponsor wants this”. What is the problem with that borrowed authority?',
+          options: ['It costs the sponsor too much time', 'It slows decisions down, because the sponsor must confirm', 'It works once and weakens you every time after', 'Experts don’t know who the sponsor is'],
           answer: 'It works once and weakens you every time after',
           why: 'People learn that you have no reasons of your own, only someone else’s weight.',
         },
@@ -253,8 +253,8 @@ export default {
       title: 'What you never hand over',
       pre: [
         {
-          q: 'The automation supplier proposes to drop the second safety test “because the first one went fine”. Who should decide that?',
-          options: ['The supplier, because they know the cell best', 'Whoever answers for the project’s risks, with expert advice', 'The PLC programmer, because he wrote the safety code', 'The safety engineer alone, because it is purely a safety question'],
+          q: 'The automation supplier proposes to drop the second safety test “because the first one went fine”. Who should ultimately decide that?',
+          options: ['The supplier, because they know the cell best', 'Whoever answers for the project’s risks, with expert advice', 'The PLC programmer, because he wrote the safety code', 'The safety engineer, because it is a safety question'],
           answer: 'Whoever answers for the project’s risks, with expert advice',
           why: 'Experts advise on the risk; the decision to accept it stays with the person accountable for the project.',
         },
@@ -275,20 +275,20 @@ export default {
       said: 'What you hear in projects: “Don’t worry about that, it’s a technical detail.” Sometimes it is. Sometimes it’s your biggest risk.',
       recall: [
         {
-          q: 'Which three things does the project leader never hand over?',
+          q: 'A project leader hands a lot of work to experts. Which three things does he never hand over?',
           options: ['The budget, the tools and the meetings', 'The design, the code and the tests', 'The goal, the risks and the decisions', 'The team, the supplier and the client'],
           answer: 'The goal, the risks and the decisions',
           why: 'Hand those over and you report on the project instead of leading it.',
         },
         {
-          q: 'In a RACI chart, how many people are Accountable for a task?',
-          options: ['Exactly one', 'At least two, for safety', 'As many as needed', 'None; accountability is shared'],
+          q: 'You build a RACI for a deliverable. How many people are Accountable for a task?',
+          options: ['Exactly one', 'Two: the person doing it and his manager', 'As many as needed', 'None; accountability is shared'],
           answer: 'Exactly one',
           why: 'One A means it is clear who answers for the result.',
         },
         {
-          q: 'Why is “the supplier handles the risks” dangerous?',
-          options: ['Suppliers rarely know enough about the client’s risks', 'It usually breaches the contract with the supplier', 'Risks in IT projects are mostly too small to matter', 'The risks then get managed against the supplier’s goals'],
+          q: 'A supplier says he will handle the risks himself. Why is “the supplier handles the risks” dangerous?',
+          options: ['Suppliers rarely know enough about the client’s risks', 'The client loses its right to a warranty that way', 'Risks in IT projects are mostly too small to matter', 'The risks then get managed against the supplier’s goals'],
           answer: 'The risks then get managed against the supplier’s goals',
           why: 'The supplier’s goal, such as finishing on budget, isn’t always the client’s goal.',
         },
@@ -445,7 +445,7 @@ export default {
         },
         {
           q: 'In the 1989 study Klein cites, roughly how many more reasons did people come up with when they imagined the event had already happened?',
-          options: ['About 80% more', 'About 30% more', 'No more at all', 'About 5% more'],
+          options: ['About 80% more', 'About 30% more', 'Hardly any more', 'About 5% more'],
           answer: 'About 30% more',
           why: 'Mitchell, Russo and Pennington (1989), cited by Klein (2007). Klein calls it a 30% better ability to identify reasons; the study counted how many reasons people gave, not how good they were.',
         },
@@ -521,9 +521,9 @@ export default {
       said: 'What you hear in projects: “Three weeks, if nothing goes wrong.” Something always does.',
       recall: [
         {
-          q: 'What is the planning fallacy?',
-          options: ['Making a plan before the budget has been approved', 'Underestimating your own task, even knowing similar ones ran late', 'Planning so far ahead that the plan is already outdated before it starts', 'Overestimating risks, so plans carry too much buffer'],
-          answer: 'Underestimating your own task, even knowing similar ones ran late',
+          q: 'An expert estimates his own task at four weeks, while similar tasks kept running late. Which thinking error is this?',
+          options: ['Budget bias: planning first and sorting out the money later', 'The planning fallacy: judging your own task too rosily', 'Horizon error: planning so far ahead that the plan goes stale', 'Caution: sizing risks so big that plans carry too much buffer'],
+          answer: 'The planning fallacy: judging your own task too rosily',
           why: 'Named by Kahneman and Tversky (1979); experts are not immune.',
         },
         {
@@ -534,8 +534,8 @@ export default {
           why: '(4 + 4 × 6 + 14) ÷ 6 = 42 ÷ 6 = 7 weeks.',
         },
         {
-          q: 'What is a reference class?',
-          options: ['A training course that teaches experts to estimate', 'The estimate of the most senior expert, used as a benchmark', 'A group of similar past projects used as a yardstick', 'The price in the contract, used as a ceiling'],
+          q: 'You want to test an expert’s estimate without knowing the technology. What do you use as a reference class?',
+          options: ['A training course that teaches experts to estimate', 'The estimate of the most senior expert, used as a benchmark', 'A group of similar past projects used as a yardstick', 'The budget of this project, used as a yardstick'],
           answer: 'A group of similar past projects used as a yardstick',
           why: 'Past outcomes of similar work are a better check than reasoning from the plan alone.',
         },
@@ -584,7 +584,7 @@ export default {
       pre: [
         {
           q: 'The grid engineer says: “The short-circuit level at the connection point is too high for that switchgear.” What is the best reply for a project leader?',
-          options: ['“Okay, noted. Let’s keep going for now and pick this up again at the next meeting.”', '“Let’s take that offline; can you and the installer sort out a solution this week?”', '“Can you send me the calculation so I can go through it over the weekend?”', '“So that switchgear can’t take a fault there? What does it mean for cost and date?”'],
+          options: ['“Okay, noted. Let’s keep going for now and pick this up again at the next meeting.”', '“Let’s take that offline; can you and the installer sort out the switchgear this week?”', '“Can you send me the calculation so I can go through it over the weekend?”', '“So that switchgear can’t take a fault there? What does it mean for cost and date?”'],
           answer: '“So that switchgear can’t take a fault there? What does it mean for cost and date?”',
           why: 'Paraphrasing in plain words checks you understood, and the follow-up turns jargon into a project consequence. (Short-circuit level: how much current flows in a fault; the switchgear must be able to switch it off safely.)',
         },
@@ -605,25 +605,25 @@ export default {
       said: 'What you hear in projects: “So what you’re saying is…” The most useful five words a project leader has.',
       recall: [
         {
-          q: 'What do the letters of MORE PIES stand for?',
+          q: 'You want to listen actively in a conversation with an expert, using MORE PIES. Which list sits behind the letters?',
           options: ['Mood, Open questions, Reflecting, Empathy, Positivity, Interest, Evaluation, Summarising', 'Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence', 'Motivation, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Evaluation, Silence', 'Mood, Observing, Reflecting, Encouraging, Paraphrasing, Interest, Experience, Summarising'],
           answer: 'Mood, Open questions, Reflecting, Empathy, Paraphrasing, Inquiry, Experience, Silence',
           why: 'A checklist for active listening; Paraphrasing and Inquiry do most of the translating work.',
         },
         {
-          q: 'Which three questions turn jargon into a project consequence?',
+          q: 'An expert uses jargon you don’t follow. Which three questions turn it into a project consequence?',
           options: ['Who owns it, what does it need, where is it stuck?', 'Why, why and why again, until you reach the root cause?', 'Is it in scope, is it tested, is it signed off?', 'What does it mean for the date, the cost and the risk?'],
           answer: 'What does it mean for the date, the cost and the risk?',
           why: 'Those are the terms the sponsor decides in.',
         },
         {
-          q: 'What is teach-back, used by a project leader?',
+          q: 'You want to be sure you understood an expert before you tell the sponsor. What do you do in teach-back?',
           options: ['Sending the meeting minutes to the expert for his review and approval', 'Teaching the expert the basics of project management', 'Retelling his point as you’d tell the sponsor, for him to correct', 'Asking the expert to explain the change to the operators'],
           answer: 'Retelling his point as you’d tell the sponsor, for him to correct',
           why: 'It gives you a plain sentence the expert agrees with, so you don’t misquote him upstairs.',
         },
         {
-          q: 'Which is a typical failure when translating jargon?',
+          q: 'You translate an expert’s jargon for the sponsor. Which is a typical failure?',
           options: ['Translating so loosely the meaning shifts: “so it’s basically fine?”', 'Asking the expert to correct your paraphrase in front of the sponsor', 'Staying silent after the paraphrase until the expert fills the gap', 'Asking the expert for the one sentence the sponsor must really remember'],
           answer: 'Translating so loosely the meaning shifts: “so it’s basically fine?”',
           why: 'A loose translation invites a polite yes and loses the risk.',
@@ -688,25 +688,25 @@ export default {
       recall: [
         {
           q: 'What do you verify when you can’t judge the method?',
-          options: ['The expert’s CV and the references from his previous projects', 'Nothing more; trust is enough with a good expert', 'The results, and that a qualified second person checked them', 'Every step of the work, as far as you can follow it'],
+          options: ['The expert’s CV and the references from his previous projects', 'Nothing more; trust is enough with a good expert', 'The results, and that a qualified second person checked them', 'The work itself, step by step, as far as you can follow it'],
           answer: 'The results, and that a qualified second person checked them',
           why: 'You check outcomes and make sure the four-eyes check exists, without being the second pair of eyes.',
         },
         {
           q: 'What is the four-eyes principle?',
-          options: ['Important work is checked by a second qualified person', 'Every critical part is bought from two different suppliers', 'Every project has two leaders who share the role', 'Every expert works with a junior who watches over his shoulder'],
+          options: ['Important work is checked by a second qualified person', 'Critical parts are bought from two different suppliers', 'The project has two leaders who share the role', 'Experts work with a junior who watches over their shoulder'],
           answer: 'Important work is checked by a second qualified person',
           why: 'A second qualified check catches what the first person can’t see in their own work.',
         },
         {
           q: 'Which items get a full check in risk-based checking?',
-          options: ['All items equally, so nobody feels singled out', 'The newest items, because they are untested', 'Whatever the expert says is most important', 'Safety, money, and anything you can’t undo'],
+          options: ['The items equally, so nobody feels singled out', 'The newest items, because they are untested', 'Whatever the expert says is most important', 'Safety, money, and anything you can’t undo'],
           answer: 'Safety, money, and anything you can’t undo',
           why: 'Check hardest where a mistake hurts most; spot-check the routine.',
         },
         {
           q: 'When should you agree the checks with experts?',
-          options: ['After the first problem', 'At the start, as routine', 'Never, just do them', 'At go-live'],
+          options: ['After the first problem', 'At the start, as routine', 'When the expert asks for it', 'At go-live'],
           answer: 'At the start, as routine',
           why: 'Agreed upfront it is normal; introduced after trouble it feels like suspicion.',
         },
@@ -768,13 +768,13 @@ export default {
       recall: [
         {
           q: 'What do you put on the table first when experts disagree?',
-          options: ['The options, so everyone sees what is on the table', 'The budget, since it limits every option', 'The decision criteria', 'Each expert’s track record'],
+          options: ['The options, so everyone sees what is on the table', 'The budget, since it limits the options', 'The decision criteria', 'The experts’ track records'],
           answer: 'The decision criteria',
           why: 'Agreed criteria turn the argument into a comparison you can follow.',
         },
         {
           q: 'Where do most expert disagreements sit?',
-          options: ['In judgements and assumptions', 'In facts that can be checked', 'In what was said in earlier meetings', 'In the wording of the contract'],
+          options: ['In judgements and assumptions', 'In facts that can be checked', 'In the figures of the schedule', 'In the wording of the contract'],
           answer: 'In judgements and assumptions',
           why: 'Facts can be checked; experts differ on what they mean and what will happen.',
         },
@@ -786,7 +786,7 @@ export default {
         },
         {
           q: 'How do you brief a second-opinion expert?',
-          options: ['Tell them which side you lean towards, to save time', 'Give them the cheaper option only, to keep it focused', 'On the question and the criteria, not on who said what', 'Forward the whole email thread so they see every view'],
+          options: ['Tell them which side you lean towards, to save time', 'Give them the cheaper option, to keep it focused', 'On the question and the criteria, not on who said what', 'Forward the whole email thread so they see the views'],
           answer: 'On the question and the criteria, not on who said what',
           why: 'An independent view only helps if it is not steered.',
         },
@@ -849,26 +849,26 @@ export default {
       said: 'What you hear in projects: “I’m on four projects. I’ll get to yours this week.” Translation: maybe.',
       recall: [
         {
-          q: 'What is context switching?',
-          options: ['Changing suppliers halfway through a project', 'Changing the project scope after the plan has been agreed with the sponsor', 'Moving from on-site servers to the cloud', 'Moving between tasks and losing time getting back into each'],
+          q: 'An expert jumps between three projects all day. What is meant by context switching?',
+          options: ['Changing suppliers halfway through a project', 'Changing the project scope after the plan has been agreed with the sponsor', 'An expert being moved from one team to another', 'Moving between tasks and losing time getting back into each'],
           answer: 'Moving between tasks and losing time getting back into each',
           why: 'Every switch costs time to get back up to speed.',
         },
         {
-          q: 'How should you ask for an expert’s time?',
-          options: ['As a percentage of his week', 'As blocks: fixed days or half days', 'Only when a problem comes up', 'Through the sponsor, every week, so it gets priority'],
+          q: 'You need an expert for two half-days a week. How do you ask for his time?',
+          options: ['As a percentage of his week', 'As blocks: fixed days or half days', 'When a problem comes up', 'Week after week through the sponsor, so it gets priority'],
           answer: 'As blocks: fixed days or half days',
           why: 'Blocks reduce switching and are easier to protect than a percentage.',
         },
         {
-          q: 'Which three drivers does Daniel Pink name for knowledge work?',
+          q: 'You want to motivate a team of knowledge workers. Which three drivers does Daniel Pink name for knowledge work?',
           options: ['Money, status and security', 'Rules, rewards and deadlines', 'Feedback, targets and bonuses', 'Autonomy, mastery and purpose'],
           answer: 'Autonomy, mastery and purpose',
           why: 'From Drive (2009), building on Deci and Ryan’s self-determination theory.',
         },
         {
-          q: 'Where should you give an expert autonomy?',
-          options: ['On the scope, so he feels ownership', 'On the deadline, so he can plan his own work', 'On the how, while firm on the what and when', 'On everything, because he is the expert'],
+          q: 'An expert wants to know what he is free to decide. Where do you give an expert autonomy?',
+          options: ['On the scope, so he feels ownership', 'On the deadline, so he can plan his own work', 'On the how, while firm on the what and when', 'On the whole project, because he is the expert'],
           answer: 'On the how, while firm on the what and when',
           why: 'The method is their craft; the goal and timing are the project’s.',
         },
@@ -932,14 +932,14 @@ export default {
       said: 'What you hear in projects: “It’s basically done, just some small things left.” Ask for the list.',
       recall: [
         {
-          q: 'What does the ninety-ninety rule warn about?',
+          q: 'The project is “almost done”, and has been for weeks. What does the ninety-ninety rule warn about?',
           options: ['That about 90% of large projects overrun their budget', 'That the last 10% can take as long as the first 90%', 'That 90% of the bugs tend to sit in 10% of the code', 'That 90% of the value comes from the first 10% of work'],
           answer: 'That the last 10% can take as long as the first 90%',
           why: 'Credited to Tom Cargill, popularised by Jon Bentley (1985): “almost done” can last a long time.',
         },
         {
-          q: 'What is watermelon status?',
-          options: ['A project that is red but slowly turning green', 'A status report that nobody reads to the end', 'A status reported green while the team knows it is red', 'A project whose demand changes with the season'],
+          q: 'You read “watermelon status” in a report from a supplier. What does the writer mean by that?',
+          options: ['A project that is red but slowly turning green', 'A status that is updated at the end of the month', 'A status reported green while the team knows it is red', 'A project whose demand changes with the season'],
           answer: 'A status reported green while the team knows it is red',
           why: 'Green outside, red inside.',
         },
@@ -950,8 +950,8 @@ export default {
           why: 'Working results can’t be faked in a live demo; their absence after months says a lot.',
         },
         {
-          q: 'You see one red flag. What is the right response?',
-          options: ['Escalate it to the sponsor straight away, before it grows', 'Start looking for a replacement supplier', 'Ignore it until you have seen three', 'Ask specific questions and ask for evidence'],
+          q: 'You spot one red flag in a project, for example a demo that keeps being postponed. What is the right response?',
+          options: ['Escalate it to the sponsor straight away, before it grows', 'Start looking for a replacement supplier', 'Wait until you have seen three', 'Ask specific questions and ask for evidence'],
           answer: 'Ask specific questions and ask for evidence',
           why: 'One flag is a reason to ask, not proof; questions and evidence show whether there is a problem.',
         },
@@ -994,7 +994,7 @@ export default {
       pre: [
         {
           q: 'Which progress report gives you the most grip when you can’t judge the work?',
-          options: ['“We’re at 70% complete, slightly ahead of where we planned to be.”', '“Four of six milestones are done with test reports; the fifth is due Friday.”', '“The team has worked hard and put in extra hours this month.”', '“We’ve spent 70% of the budget, which is exactly in line with the plan for this month.”'],
+          options: ['“We’re at 70% complete, slightly ahead of where we planned to be.”', '“Four of six milestones are done with test reports; the fifth is due Friday.”', '“The team has worked hard and put in extra hours this month.”', '“We’ve spent 70% of the budget, right in line with the plan for this month.”'],
           answer: '“Four of six milestones are done with test reports; the fifth is due Friday.”',
           why: 'Completed milestones with evidence are checkable; percentages and effort are not.',
         },
@@ -1014,7 +1014,7 @@ export default {
       recall: [
         {
           q: 'Why is percent complete a weak measure outside your field?',
-          options: ['It is too precise for an estimate', 'Sponsors don’t understand percentages', 'Suppliers each calculate it differently, so you can’t compare', 'It is an opinion and tends to stall near 90%'],
+          options: ['It is too coarse to base a decision on', 'A percentage says nothing about cost', 'Suppliers calculate it differently, so you can’t compare', 'It is an opinion and tends to stall near 90%'],
           answer: 'It is an opinion and tends to stall near 90%',
           why: 'You can’t check it, and the last part of the work usually takes longest.',
         },
@@ -1026,7 +1026,7 @@ export default {
         },
         {
           q: 'What is the difference between FAT and SAT?',
-          options: ['FAT is at the supplier before shipping; SAT after installation on site', 'FAT tests the software; SAT tests the hardware and wiring', 'FAT is the formal contract test; SAT is an informal check by the operators', 'FAT is optional for standard machines; SAT is always required'],
+          options: ['FAT is at the supplier before shipping; SAT after installation on site', 'FAT tests the software; SAT tests the hardware and wiring', 'FAT is the formal contract test; SAT is an informal check by the operators', 'FAT is a test of the design; SAT is a test of the build'],
           answer: 'FAT is at the supplier before shipping; SAT after installation on site',
           why: 'Factory acceptance test and site acceptance test.',
         },
@@ -1076,7 +1076,7 @@ export default {
       pre: [
         {
           q: 'The team can’t agree whether to start the data migration this week or wait two weeks for more test results. The migration can be rerun if needed. What kind of decision is this?',
-          options: ['An irreversible one; wait until all the test results are in', 'A reversible one; decide fairly quickly with what you have', 'A technical one; leave it to the migration specialist', 'A strategic one; take it to the board for a decision'],
+          options: ['An irreversible one; wait for the test results', 'A reversible one; decide fairly quickly with what you have', 'A technical one; leave it to the migration specialist', 'A strategic one; take it to the board for a decision'],
           answer: 'A reversible one; decide fairly quickly with what you have',
           why: 'If a decision can be undone at low cost, waiting for certainty usually costs more than being a bit wrong.',
         },
@@ -1096,7 +1096,7 @@ export default {
       recall: [
         {
           q: 'What is a one-way door decision?',
-          options: ['A decision only one person is allowed to make', 'A decision that has to be made in a single meeting', 'An irreversible decision, hard or costly to undo', 'A yes-or-no decision with no middle option'],
+          options: ['A decision that one person has to make', 'A decision that has to be made in a single meeting', 'An irreversible decision, hard or costly to undo', 'A yes-or-no decision with no middle option'],
           answer: 'An irreversible decision, hard or costly to undo',
           why: 'Bezos’s term: walk through and you can’t come back, so take more care.',
         },
@@ -1108,7 +1108,7 @@ export default {
         },
         {
           q: 'How should you escalate?',
-          options: ['Late, once you are sure there really is a problem', 'Only with the expert in the room to explain it', 'By email to everyone involved, so nobody is surprised', 'Early, with options and a recommendation'],
+          options: ['Late, once you are sure there really is a problem', 'With the expert in the room to explain it', 'By email to the people involved, so nobody is surprised', 'Early, with options and a recommendation'],
           answer: 'Early, with options and a recommendation',
           why: 'Early keeps options open; a recommendation saves the sponsor’s thinking time.',
         },
@@ -1157,7 +1157,7 @@ export default {
       pre: [
         {
           q: 'You need to tell the factory director that energising slips by four weeks. How do you open?',
-          options: ['With the technical background, so he understands exactly why it slipped', 'With how the delay came about and whose part caused it', 'With an apology, so he sees you take it seriously', 'With the conclusion: the new date, what it means for him, your plan'],
+          options: ['With the technical background, so he understands why it slipped', 'With how the delay came about and whose part caused it', 'With an apology, so he sees you take it seriously', 'With the conclusion: the new date, what it means for him, your plan'],
           answer: 'With the conclusion: the new date, what it means for him, your plan',
           why: 'Senior people want the point first; the background comes if they ask for it.',
         },
@@ -1178,26 +1178,26 @@ export default {
       said: 'What you hear in projects: “Can you just tell me what it means for me?”',
       recall: [
         {
-          q: 'What does the pyramid principle say?',
+          q: 'You are writing an update for a senior manager. What does the pyramid principle say about it?',
           options: ['Start with the background, then build up to the conclusion', 'Tell senior people last, once the detail is settled', 'Conclusion first, then the main reasons, then the detail', 'Use three slides at most, one idea per slide'],
           answer: 'Conclusion first, then the main reasons, then the detail',
           why: 'Barbara Minto: senior readers decide from the first lines whether to read on.',
         },
         {
-          q: 'What do Pfeffer’s 7 Rules of Power suggest about announcing a decision?',
+          q: 'You have to announce a decision that not everyone will like. What do Pfeffer’s 7 Rules of Power suggest?',
           options: ['Announce it plainly and confidently, without over-explaining', 'Apologise first, to keep people on your side', 'Let the expert announce it, so it carries technical authority', 'Wait until everyone agrees before announcing it'],
           answer: 'Announce it plainly and confidently, without over-explaining',
           why: 'People judge competence partly from how confident you appear.',
         },
         {
-          q: 'What should you hedge?',
-          options: ['The facts, not the forecast', 'The forecast, not the facts', 'Everything, to be safe', 'Nothing, ever'],
+          q: 'You report a status to the sponsor. What should you hedge?',
+          options: ['The facts, not the forecast', 'The forecast, not the facts', 'The conclusion, not the details', 'Both, to be safe'],
           answer: 'The forecast, not the facts',
           why: '“The cable is tested” is a fact; “we expect week 42” is a forecast with honest uncertainty.',
         },
         {
-          q: 'Which is a typical communication failure outside your field?',
-          options: ['Opening every message with the conclusion', 'Telling operators what changes on their shift', 'Forwarding the expert’s email with “see below”', 'Ending with what you need from the reader'],
+          q: 'You pass an expert’s explanation on to people outside the field. Which is a typical communication failure?',
+          options: ['Opening the message with the conclusion', 'Telling operators what changes on their shift', 'Forwarding the expert’s email with “see below”', 'Ending with what you need from the reader'],
           answer: 'Forwarding the expert’s email with “see below”',
           why: 'It hands the translation work to people who can’t do it.',
         },
@@ -1266,8 +1266,8 @@ export default {
           why: 'Days 31–60 are for understanding the system: a mental model, corrected by an expert. The words come first (days 1–30); contributing comes last (days 61–90).',
         },
         {
-          q: 'What should a glossary entry contain?',
-          options: ['The term only, so the list stays short', 'The term, a one-line meaning and an example', 'The full definition from the technical standard', 'The term and the name of the expert who uses it'],
+          q: 'You build a glossary in a new field. What should a glossary entry contain?',
+          options: ['The term, so the list stays short', 'The term, a one-line meaning and an example', 'The full definition from the technical standard', 'The term and the name of the expert who uses it'],
           answer: 'The term, a one-line meaning and an example',
           why: 'Short enough to keep up, concrete enough to remember.',
         },
@@ -1278,7 +1278,7 @@ export default {
           why: 'Correcting a picture is quick for them and very instructive for you.',
         },
         {
-          q: 'Which is a typical failure when learning a new field?',
+          q: 'You start a project in a field you don’t know. Which is a typical failure when learning it?',
           options: ['Asking experts basic questions in the first week', 'Drawing the system before you fully understand it', 'Reading theory for weeks before talking to anyone', 'Keeping a glossary that is still incomplete'],
           answer: 'Reading theory for weeks before talking to anyone',
           why: 'You learn what matters for the project from the people in it.',
