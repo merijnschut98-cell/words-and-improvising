@@ -40,13 +40,13 @@ export default {
         },
         {
           q: 'What is the ISA-95 standard mainly about?',
-          options: ['How to write a PLC program in a ladder diagram', 'Which firewall to put between the office and the plant', 'How a sensor passes its signal to the PLC on the floor', 'Information between production control and planning'],
+          options: ['How PLCs of different brands run the same program', 'Which firewall to put between the office and the plant', 'How a sensor passes its signal to the PLC on the floor', 'Information between production control and planning'],
           answer: 'Information between production control and planning',
           why: 'The centre of gravity of ISA-95 is the boundary between level 3 (MES) and level 4 (ERP): which data goes back and forth there.',
         },
         {
           q: 'The ERP is down for an hour. What usually happens on the line?',
-          options: ['The machines stop at once, because they get no more instructions', 'The PLCs switch automatically to an emergency program', 'The line keeps running; bookings are caught up later', 'The operators must run all machines by hand'],
+          options: ['The machines stop at once, because they get no more instructions', 'The PLCs freeze and have to be restarted', 'The line keeps running; bookings are caught up later', 'The operators wait until the ERP is back, because they do not start without an order'],
           answer: 'The line keeps running; bookings are caught up later',
           why: 'The higher the level, the less direct its effect on the machine. If a PLC fails, the machine does stop.',
         },
@@ -98,7 +98,7 @@ export default {
       recall: [
         {
           q: 'What is the main difference between ISA-95 and the Purdue model as security people use it?',
-          options: ['ISA-95 describes tasks, Purdue mainly network zones', 'ISA-95 is older than Purdue and replaces it entirely', 'Purdue has four levels and ISA-95 has six of them', 'Purdue covers only ERP, ISA-95 covers only the PLCs'],
+          options: ['ISA-95 describes tasks, Purdue mainly network zones', 'ISA-95 is older than Purdue and replaces it entirely', 'Purdue has four levels and ISA-95 has six of them', 'Purdue covers ERP, ISA-95 covers the PLCs'],
           answer: 'ISA-95 describes tasks, Purdue mainly network zones',
           why: 'ISA-95 is a functional model; Purdue is mostly used as a network architecture, with the DMZ at 3.5.',
         },
@@ -116,7 +116,7 @@ export default {
         },
         {
           q: 'A supplier shows a slide with neat Purdue layers. What do you ask to check that the layers really exist?',
-          options: ['How many layers exactly are on the slide', 'Which firewall rules separate the layers', 'Whether the slide follows the house style', 'Which version of ISA-95 the supplier uses'],
+          options: ['How many layers are on the slide', 'Which firewall rules separate the layers', 'Whether the slide follows the house style', 'Which version of ISA-95 the supplier uses'],
           answer: 'Which firewall rules separate the layers',
           why: 'Layers on paper prove nothing. Only the rules between the network zones show whether the separation is real.',
         },
@@ -147,7 +147,7 @@ export default {
       pre: [
         {
           q: 'Two plants of the same company call the same machine “Press 2” and “P02-TLB”. What is the biggest drawback?',
-          options: ['The machines run more slowly because of it', 'The PLCs cannot handle names that contain digits', 'Data from the two sites is hard to compare', 'The supplier charges a higher licence price'],
+          options: ['Maintenance orders the wrong spare parts for the machine', 'The PLCs cannot handle names that contain digits', 'Data from the two sites is hard to compare', 'The supplier charges a higher licence price'],
           answer: 'Data from the two sites is hard to compare',
           why: 'Without fixed naming, someone has to work out by hand each time which machine is which. That costs time and causes errors in reports.',
         },
@@ -182,14 +182,14 @@ export default {
           why: 'Part 3 of ISA-95 describes these four areas. Purchasing and finance belong to level 4.',
         },
         {
-          q: 'What is a work unit in the equipment hierarchy?',
-          options: ['A group of lines that together make one end product', 'A branch of the company with its own management team', 'A shift of eight hours in which one crew works', 'The smallest piece of equipment you collect data on'],
+          q: 'A plant builds the ISA-95 equipment hierarchy for its MES. What is a work unit in it?',
+          options: ['A group of equipment that together makes one end product', 'A branch of the company with its own management team', 'A planned production order with a fixed start and end date', 'The smallest piece of equipment you collect data on'],
           answer: 'The smallest piece of equipment you collect data on',
           why: 'For example one press or one oven. Lines and cells are work centers; a location is a site.',
         },
         {
           q: 'Why does a fixed naming convention pay off in a group with several sites?',
-          options: ['Otherwise the PLCs can no longer send their data', 'Data from all sites becomes directly comparable', 'The law has recently required fixed names for all machines', 'It lowers the licence costs of the MES considerably'],
+          options: ['Otherwise the PLCs can no longer send their data', 'Data from all sites becomes directly comparable', 'That way maintenance no longer needs its own system', 'It makes the ERP faster at booking orders'],
           answer: 'Data from all sites becomes directly comparable',
           why: 'With the same layers in the same order you find the same machine in the same place in the path everywhere.',
         },
@@ -249,20 +249,20 @@ export default {
           why: '6 hours × 150 pieces per hour = 900 pieces not made.',
         },
         {
-          q: 'Where does a task belong that must respond within a few milliseconds?',
-          options: ['In the cloud MES, because that is where most computing power is', 'In the PLC at the machine', 'In the ERP, because all orders are there', 'In the edge layer in the office network'],
+          q: 'A plant moves many functions to a cloud MES. Where does a task belong that must respond within a few milliseconds?',
+          options: ['In the cloud MES, because that is where most computing power is', 'In the PLC at the machine', 'In the ERP, because the orders are there', 'In the edge layer in the office network'],
           answer: 'In the PLC at the machine',
           why: 'Only the control at the machine reliably reaches such response times. A round trip to the cloud already takes tens of milliseconds, and the line can drop.',
         },
         {
-          q: 'What does site autonomy mean?',
-          options: ['How long a site runs without central systems', 'Each site picks its own MES supplier', 'A site has its own IT department and its own budget', 'A site may decide on its own security rules'],
+          q: 'A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?',
+          options: ['How long a site runs without central systems', 'A site picks its own MES supplier', 'A site has its own IT department and its own budget', 'A site may decide on its own security rules'],
           answer: 'How long a site runs without central systems',
           why: 'It is a requirement on the architecture, for example being able to run for eight hours without the cloud.',
         },
         {
-          q: 'What does an edge layer do in an architecture with a cloud MES?',
-          options: ['It replaces the PLCs of all machines on the line', 'It is the ERP’s backup at a second location', 'It buffers data and runs critical tasks locally', 'It makes the internet line faster and cheaper'],
+          q: 'A plant moves to a cloud MES. What role does the edge layer play between the machines and that cloud?',
+          options: ['It replaces the PLCs of the machines on the line', 'It translates PLC data into the format of the ERP', 'It buffers data and runs critical tasks locally', 'It makes the internet line faster and cheaper'],
           answer: 'It buffers data and runs critical tasks locally',
           why: 'The edge layer absorbs a loss of connection: data is kept and the most important tasks carry on.',
         },
@@ -293,7 +293,7 @@ export default {
       pre: [
         {
           q: 'Where is the bill of materials usually kept: which materials, and how much, go into one product?',
-          options: ['In the PLC of the first machine on the line', 'In the ERP, as master data for the product', 'In the SCADA system of the control room', 'In the historian, as a measurement with a timestamp'],
+          options: ['In the PLC of the machine that makes the product', 'In the ERP, as master data for the product', 'In the SCADA system of the control room', 'In the historian, as a measurement with a timestamp'],
           answer: 'In the ERP, as master data for the product',
           why: 'Bills of materials and routings are master data and are usually managed in the ERP. The MES gets a copy with the order.',
         },
@@ -333,7 +333,7 @@ export default {
         },
         {
           q: 'The master data says 10 seconds cycle time; the machine manages 12. What do you see in the reports?',
-          options: ['Every shift seems to perform better than it does', 'The machine is automatically set to run faster', 'Nothing changes, the PLC corrects it by itself', 'Every shift seems slower than it really is'],
+          options: ['Every shift seems to perform better than it does', 'The machine is automatically set to run faster', 'The MES adjusts the master data to the real time automatically', 'Every shift seems slower than it really is'],
           answer: 'Every shift seems slower than it really is',
           why: 'The standard is too tight, so every actual time looks like a loss. Wrong master data distorts every figure after it.',
         },
@@ -404,7 +404,7 @@ export default {
         },
         {
           q: 'What is backflush?',
-          options: ['Sending an order back to the ERP when it does not fit', 'Flushing a machine after a product change', 'Restoring a backup of the MES', 'Booking material out automatically via the BOM'],
+          options: ['Sending an order back to the ERP when it does not fit', 'Flushing a machine after a product change', 'Returning surplus material to the warehouse', 'Booking material out automatically via the BOM'],
           answer: 'Booking material out automatically via the BOM',
           why: 'It saves scanning, but calculates with the standard. If the standard is wrong, or scrap does not count, stock drifts.',
         },
@@ -435,7 +435,7 @@ export default {
       pre: [
         {
           q: 'A PLC counter can count up to 65,535 and then jumps back to 0. At 10:00 it reads 65,000, at 11:00 it reads 300. What does a naive interface calculate?',
-          options: ['An output of 835 parts in that hour', 'A negative output, or an error', 'Exactly 300 parts, because it starts again', 'Nothing, the PLC reports the rollover to the MES itself'],
+          options: ['An output of 835 parts in that hour', 'A negative output, or an error', '300 parts, because it starts again', 'Nothing, the PLC reports the rollover to the MES itself'],
           answer: 'A negative output, or an error',
           why: '300 − 65,000 is negative. An interface that does not know about rollover reports nonsense or skips the hour.',
         },
@@ -465,19 +465,19 @@ export default {
         },
         {
           q: 'Why is a cumulative counter more robust than a counter that resets to zero after each reading?',
-          options: ['A missed reading is caught up at the next one', 'It counts faster, because it never has to wait', 'It can never roll over, however long the machine runs', 'It does not need a PLC to be able to count parts'],
+          options: ['A missed reading is caught up at the next one', 'It counts faster, because it does not have to wait', 'It cannot roll over, however long the machine runs', 'It needs fewer readings from the PLC, so there is less traffic'],
           answer: 'A missed reading is caught up at the next one',
           why: 'The difference between two readings is always right. A resetting counter loses the parts of a missed reading.',
         },
         {
-          q: 'What is a source timestamp?',
+          q: 'A MES receives a value from a PLC. Which moment is called the source timestamp of that value?',
           options: ['The moment the MES writes the value into its database', 'The date on which the PLC was last programmed', 'The moment the PLC or sensor captured the value', 'The time shown on the clock in the control room'],
           answer: 'The moment the PLC or sensor captured the value',
           why: 'With buffering or delay the arrival time can be minutes later. For downtime and OEE analysis the source time counts.',
         },
         {
-          q: 'What does a handshake between PLC and MES prevent?',
-          options: ['Someone reaching the PLC without a password', 'The PLC using too much power', 'The machine running faster than the recipe allows', 'A part being lost when the MES is briefly slow'],
+          q: 'A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?',
+          options: ['Someone reaching the PLC without a password', 'Two PLCs updating the same counter at once', 'The machine running faster than the recipe allows', 'A part being lost when the MES is briefly slow'],
           answer: 'A part being lost when the MES is briefly slow',
           why: 'The PLC waits for the MES to confirm before it prepares the data of the next part.',
         },
@@ -544,13 +544,13 @@ export default {
         },
         {
           q: 'At what granularity does the ERP usually want to hear what was made?',
-          options: ['Per part, straight after every cycle', 'Per order or per shift', 'Per second, for the live dashboards', 'Per quarter, at the year-end close'],
+          options: ['Per part, straight after the cycle', 'Per order or per shift', 'Per hour, for the production meeting', 'Per quarter, at the year-end close'],
           answer: 'Per order or per shift',
           why: 'Per part is too much for the ERP; per quarter too little for stock and planning. Per order or shift is common.',
         },
         {
-          q: 'What is the main task of an interface owner?',
-          options: ['Writing and testing the interface software personally', 'Paying the licences of the MES and the ERP', 'Keeping the interface working and handling errors', 'Deciding which products the plant will make'],
+          q: 'An interface between the MES and the ERP has an owner. What is the main task of that interface owner?',
+          options: ['Writing and testing the interface software personally', 'Collecting the users’ wishes for the MES', 'Keeping the interface working and handling errors', 'Deciding which products the plant will make'],
           answer: 'Keeping the interface working and handling errors',
           why: 'Without an owner, IT, the MES supplier and the ERP partner point at each other and errors stay put.',
         },
@@ -580,7 +580,7 @@ export default {
       pre: [
         {
           q: 'A temperature barely changes all shift, but it is stored every second. What is the result?',
-          options: ['The historian stores thousands of almost identical values', 'The temperature is controlled much more accurately because of it', 'The PLC has to be restarted more often', 'The operator sees the value later on his screen'],
+          options: ['The historian stores thousands of almost identical values', 'The temperature is controlled much more accurately because of it', 'The historian has to back up its data more often', 'The operator sees the value later on his screen'],
           answer: 'The historian stores thousands of almost identical values',
           why: 'A fixed interval of one second gives 86,400 values a day, even when nothing happens. That is why historians use a deadband and compression.',
         },
@@ -651,7 +651,7 @@ export default {
       pre: [
         {
           q: 'A machine builder supplies a list: “register 40001 = counter, register 40002 = status”. What is mainly missing?',
-          options: ['A faster network cable from the cabinet to the machine', 'A second PLC as a spare in the control cabinet', 'Meaning: unit, range and what the codes stand for', 'An extra licence for the plant’s ERP system'],
+          options: ['A faster network cable from the cabinet to the machine', 'An encrypted connection between the machine and the MES', 'Meaning: unit, range and what the codes stand for', 'A list of the machine’s alarms'],
           answer: 'Meaning: unit, range and what the codes stand for',
           why: 'Bare registers are numbers without explanation. Every interface then has to work out by hand what 3 or 7 means.',
         },
@@ -671,7 +671,7 @@ export default {
       recall: [
         {
           q: 'What does the OPC UA information model add to a list of values?',
-          options: ['A faster connection than plain Ethernet can deliver', 'Names, units and relations, so meaning', 'An automatic backup of the complete PLC program', 'A translation of all values into Dutch'],
+          options: ['A faster connection than plain Ethernet can deliver', 'Names, units and relations, so meaning', 'An archive of the values of the past month', 'An encryption of the values so nobody can read them'],
           answer: 'Names, units and relations, so meaning',
           why: 'The client sees not just 213, but “temperature zone 1 in °C” and where it belongs.',
         },
@@ -689,7 +689,7 @@ export default {
         },
         {
           q: 'What is the advantage of a subscription over polling?',
-          options: ['The client then needs no certificate or password at all', 'The data is then booked into the ERP automatically', 'The machine can then work without a PLC as well', 'The server reports changes itself, with less traffic'],
+          options: ['The client then needs no certificate or password', 'The data is then booked into the ERP automatically', 'The machine can then work without a PLC as well', 'The server reports changes itself, with less traffic'],
           answer: 'The server reports changes itself, with less traffic',
           why: 'With polling the client asks again and again, even when nothing has changed.',
         },
@@ -750,20 +750,20 @@ export default {
           why: '86,400 s / 10 s = 8,640 messages per machine per day; 8,640 × 40 = 345,600 messages per day.',
         },
         {
-          q: 'What does the wildcard + mean in an MQTT subscription?',
+          q: 'A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?',
           options: ['Exactly one layer of the topic', 'All layers below, however deep', 'Only messages with QoS 2', 'The last stored message of a topic'],
           answer: 'Exactly one layer of the topic',
           why: '+ replaces one layer; # replaces all layers below.',
         },
         {
-          q: 'What does Sparkplug add to MQTT?',
-          options: ['A faster connection over satellite or 4G', 'A fixed structure for topics, messages and status', 'Its own historian that keeps all messages for years', 'Encryption, which MQTT itself cannot use at all'],
+          q: 'Two machine builders send MQTT messages in their own layout. What does Sparkplug add to MQTT?',
+          options: ['A faster connection over satellite or 4G', 'A fixed structure for topics, messages and status', 'Its own historian that keeps the messages for years', 'Encryption, which MQTT itself cannot use'],
           answer: 'A fixed structure for topics, messages and status',
           why: 'MQTT leaves the content open; Sparkplug fixes it and handles the status of devices.',
         },
         {
           q: 'A new dashboard starts up and must show each machine’s current status at once, not wait for the next message. Which MQTT feature helps?',
-          options: ['Last will', 'QoS 0', 'The wildcard # on everything', 'Retained message'],
+          options: ['Last will', 'QoS 0', 'The # wildcard', 'Retained message'],
           answer: 'Retained message',
           why: 'The broker keeps the last message on the topic and hands it to a new reader at once.',
         },
@@ -795,7 +795,7 @@ export default {
       pre: [
         {
           q: 'A supplier says: “With a unified namespace you no longer need interfaces.” How much of that is true?',
-          options: ['All of it: every interface disappears once there is a broker', 'None of it: a unified namespace is just another name for ERP', 'Part of it: fewer interfaces, but not everything fits', 'All of it, provided every system supports Sparkplug'],
+          options: ['Completely: interfaces disappear once there is a broker', 'Nothing: a unified namespace is another name for ERP', 'Part of it: fewer interfaces, but not everything fits', 'Completely, provided the systems support Sparkplug'],
           answer: 'Part of it: fewer interfaces, but not everything fits',
           why: 'A central hub replaces many separate interfaces, but transactions such as orders still need acknowledgement and their own logic.',
         },
@@ -824,20 +824,20 @@ export default {
           why: '10 × 9 = 90; divided by 2, because A-B is the same interface as B-A: 45 interfaces.',
         },
         {
-          q: 'What is the unified namespace formally?',
+          q: 'A supplier calls the unified namespace a standard. What is the unified namespace formally?',
           options: ['An official ISO standard since 2016, just like MQTT itself', 'A product of one particular supplier', 'A part of the ISA-95 standard, part 3', 'An architecture idea without an official definition'],
           answer: 'An architecture idea without an official definition',
           why: 'The term became popular through consultants and suppliers; no standard defines it.',
         },
         {
-          q: 'Which data fits a unified namespace best?',
-          options: ['The current state, such as a machine status', 'Orders that must arrive exactly once at the MES', 'Ten years of trend data for all temperatures', 'The operators’ salary data'],
+          q: 'A plant sets up a unified namespace. Which data fits it best?',
+          options: ['The current state, such as a machine status', 'Orders that must reach the MES without duplicates', 'Ten years of trend data for the temperatures', 'Raw sensor values that change a thousand times per second'],
           answer: 'The current state, such as a machine status',
           why: 'A UNS shares how things are now. History belongs in a historian, transactions in an interface with acknowledgement.',
         },
         {
-          q: 'What is usually the hardest part of a unified namespace?',
-          options: ['Installing an MQTT broker on its own server in the plant', 'Data governance: agreements on names and ownership', 'Arranging a fast and stable network connection', 'Choosing the right colour for the dashboards'],
+          q: 'A plant builds a unified namespace. What usually turns out to be the hardest part in practice?',
+          options: ['Installing an MQTT broker on its own server in the plant', 'Data governance: agreements on names and ownership', 'Getting the PLC data sent to the broker', 'Building a dashboard that shows the status values'],
           answer: 'Data governance: agreements on names and ownership',
           why: 'The technology is up in a day. Without agreements and someone guarding them, it becomes a junk attic.',
         },
@@ -869,7 +869,7 @@ export default {
       pre: [
         {
           q: 'On the line stands a Windows PC with a machine’s operating software. Who is responsible for the Windows updates on that PC in most plants?',
-          options: ['Often nobody: it falls between IT, OT and the builder', 'Always IT, because it is simply a Windows PC', 'Always the machine builder, because he supplied the PC', 'The operator, because he works with it every day'],
+          options: ['Often nobody: it falls between IT, OT and the builder', 'IT, because it is simply a Windows PC', 'The machine builder, because he supplied the PC', 'The operator, because he works with it daily'],
           answer: 'Often nobody: it falls between IT, OT and the builder',
           why: 'Such PCs are the classic grey area. Without an agreement nobody patches, or IT patches without asking the builder.',
         },
@@ -889,25 +889,25 @@ export default {
       recall: [
         {
           q: 'What does the A in a RACI table stand for?',
-          options: ['Assistant: helps with the work', 'Absent: need not be involved', 'Adviser: is only asked for advice', 'Accountable: the one answerable'],
+          options: ['Assistant: helps with the work', 'Absent: need not be involved', 'Adviser: is asked for advice', 'Accountable: the one answerable'],
           answer: 'Accountable: the one answerable',
           why: 'Each task has exactly one A. More than one means nobody in practice.',
         },
         {
           q: 'What does a system integrator do?',
-          options: ['Connects systems from different suppliers', 'Builds the mechanical parts of the machine himself', 'Runs all the office PCs and laptops of the company', 'Inspects the machine under the safety law'],
+          options: ['Connects systems from different suppliers', 'Builds the mechanical parts of the machine himself', 'Runs the office PCs and laptops of the company', 'Inspects the machine under the safety law'],
           answer: 'Connects systems from different suppliers',
           why: 'Often he also writes PLC or SCADA software. The machine builder supplies the machine itself.',
         },
         {
           q: 'Production has put its own data collector with a dashboard on the line, outside IT and OT. What is the biggest risk?',
-          options: ['The dashboard shows the figures in the wrong colours and units', 'The machine runs faster than allowed because of it', 'No patches, no backup, and the knowledge sits with one person', 'The ERP licence lapses automatically because of it'],
+          options: ['The dashboard shows the figures in the wrong colours and units', 'The operators do not trust the dashboard figures', 'No patches, no backup, and the knowledge sits with one person', 'The data collector sends duplicate bookings to the ERP'],
           answer: 'No patches, no backup, and the knowledge sits with one person',
           why: 'Shadow IT often solves a real problem, but without management it becomes a risk.',
         },
         {
           q: 'Which device is a typical grey area between IT and OT?',
-          options: ['The controller’s laptop in the finance department', 'The mail server in the head office data centre', 'The telephone exchange at reception', 'The line’s Windows PC with machine software'],
+          options: ['The controller’s laptop in the finance department', 'The printer of the planning office on the plant network', 'The telephone exchange at reception', 'The line’s Windows PC with machine software'],
           answer: 'The line’s Windows PC with machine software',
           why: 'IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it.',
         },
@@ -938,7 +938,7 @@ export default {
       pre: [
         {
           q: 'Microsoft ended regular support for Windows 10 on 14 October 2025. Thirty line PCs still run Windows 10. What do you want to know first?',
-          options: ['How many new PCs are on special offer this month', 'Whether the builder supports his software on Windows 11', 'Whether the operators find Windows 11 nicer to work with', 'How much memory and disk space each PC has'],
+          options: ['How much a new PC costs', 'Whether the builder supports his software on Windows 11', 'Whether the operators find Windows 11 nicer to work with', 'How much memory and disk space the PCs have'],
           answer: 'Whether the builder supports his software on Windows 11',
           why: 'The builder’s operating software must work on the new Windows and have his approval. Otherwise an upgrade can stop the machine.',
         },
@@ -966,7 +966,7 @@ export default {
         },
         {
           q: 'What is a qualified patch?',
-          options: ['An update anyone can download for free', 'An update installed automatically every night', 'An update the builder has tested and approved', 'An update meant only for office PCs'],
+          options: ['An update anyone can download for free', 'An update installed automatically overnight', 'An update the builder has tested and approved', 'An update meant for office PCs'],
           answer: 'An update the builder has tested and approved',
           why: 'The builder tests whether his software keeps working with the patch. Other patches can cost you support.',
         },
@@ -1039,20 +1039,20 @@ export default {
           why: '18 / 60 = 0.30, so 30% of the PLCs have a backup more than a year old.',
         },
         {
-          q: 'What is the baseline of a PLC program?',
+          q: 'A team wants to see what changed in a PLC program after a failure. What is the baseline version they compare against?',
           options: ['The last approved version, to compare against', 'The very first version the machine builder ever supplied', 'The version the operator gets to see on his HMI screen', 'The version that uses the least memory'],
           answer: 'The last approved version, to compare against',
           why: 'If the PLC differs from the baseline, something has changed without being recorded.',
         },
         {
           q: 'What must happen when a change touches a safety function, such as a light curtain?',
-          options: ['Nothing extra, as long as the machine runs again afterwards', 'The operator must pay extra attention at that machine', 'The safety function must be validated again', 'The machine needs a new CE marking from the supplier'],
+          options: ['Nothing extra for the safety function, as long as the machine runs again afterwards', 'The operator must pay extra attention at that machine', 'The safety function must be validated again', 'The machine needs a new CE marking from the supplier'],
           answer: 'The safety function must be validated again',
           why: 'A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine; see Lines and automation, lesson “Machine safety: emergency stop, guarding and the rules”.',
         },
         {
-          q: 'What is the difference between an emergency change and a normal change?',
-          options: ['An emergency change never needs to go into the log or the system', 'Assessment and records may follow afterwards, within a fixed term', 'An emergency change may only be carried out by the machine builder', 'An emergency change is always an online change to the PLC'],
+          q: 'A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?',
+          options: ['An emergency change goes in the log at the next audit', 'Assessment and records may follow afterwards, within a fixed term', 'An emergency change has to be carried out by the machine builder', 'An emergency change is an online change to the PLC'],
           answer: 'Assessment and records may follow afterwards, within a fixed term',
           why: 'The change may go ahead at once with an authorised person’s approval, but is still assessed and recorded afterwards.',
         },
@@ -1083,7 +1083,7 @@ export default {
       pre: [
         {
           q: 'A group with three plants is unsure whether OT should sit under the IT director or under engineering. What is the best starting point?',
-          options: ['OT must always sit under IT, because that is the standard', 'OT must always sit under engineering, because it is pure technology', 'It does not matter which model, as long as the machines run', 'Agreements on tasks and standards outweigh the reporting line'],
+          options: ['OT belongs under IT, because that is the standard', 'OT belongs under engineering, because it is pure technology', 'It does not matter which model, as long as the machines run', 'Agreements on tasks and standards outweigh the reporting line'],
           answer: 'Agreements on tasks and standards outweigh the reporting line',
           why: 'No single model works everywhere. What is needed everywhere: who decides, which standards apply and who holds the budget.',
         },
@@ -1112,20 +1112,20 @@ export default {
           why: '90 PCs / 6 years = 15 PCs per year. That number belongs in the lifecycle budget.',
         },
         {
-          q: 'Who is the asset owner according to IEC 62443?',
+          q: 'A plant has an integrator build a system. Who is the asset owner according to IEC 62443?',
           options: ['The maker of the PLCs and the switches in the cabinet', 'The integrator who designed and built the system', 'The company that owns and operates the installation', 'The government body that checks the rules'],
           answer: 'The company that owns and operates the installation',
           why: 'The asset owner stays ultimately responsible, even when suppliers and integrators do the work.',
         },
         {
-          q: 'What does an OT steering group do?',
-          options: ['It sets standards together and makes the calls', 'It runs the machines when the operators are absent', 'It buys all new machines for the plants', 'It programs the PLCs of all sites itself'],
+          q: 'A group with several plants sets up an OT steering group. What is the main task of that group?',
+          options: ['It sets standards together and makes the calls', 'It handles the fault reports from the operators', 'It buys the new machines for the plants', 'It programs the PLCs of the sites itself'],
           answer: 'It sets standards together and makes the calls',
           why: 'It is the standing meeting where IT, OT, production and maintenance decide together on standards and conflicts.',
         },
         {
-          q: 'Why does OT need a lifecycle budget?',
-          options: ['Because all OT systems must be replaced every year', 'Because replacement otherwise peaks after failures', 'Because the law prescribes a fixed amount per machine', 'Because it pays the licences of the ERP'],
+          q: 'A plant pays for OT replacements from separate projects. Why does OT need a lifecycle budget?',
+          options: ['Because OT replacement must follow a fixed rhythm', 'Because replacement otherwise peaks after failures', 'Because the insurer demands a fixed amount per machine', 'Because it pays the licences of the MES and the historian'],
           answer: 'Because replacement otherwise peaks after failures',
           why: 'OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment.',
         },

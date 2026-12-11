@@ -49,11 +49,8 @@
     "nobody": 2
   },
   "eng.safety": {
-    "absolute": 52,
-    "offtopic": 61,
-    "shortstem": 25,
-    "echo": 7,
-    "definition": 11
+    "offtopic": 36,
+    "definition": 1
   },
   "eng.fluids": {
     "absolute": 50,
@@ -139,11 +136,8 @@
     "length": 1
   },
   "eng.ot": {
-    "offtopic": 49,
-    "absolute": 45,
-    "definition": 22,
-    "shortstem": 29,
-    "echo": 7
+    "offtopic": 31,
+    "echo": 1
   },
   "eng.cyber": {
     "absolute": 71,

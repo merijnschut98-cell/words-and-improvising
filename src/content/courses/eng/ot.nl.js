@@ -40,13 +40,13 @@ export default {
         },
         {
           q: 'Waar gaat de ISA-95-norm vooral over?',
-          options: ['Hoe je een PLC-programma schrijft in een ladderdiagram', 'Welke firewall je tussen kantoor en de fabriek zet', 'Hoe een sensor zijn signaal aan de PLC doorgeeft op de vloer', 'Gegevens tussen productiesturing en bedrijfsplanning'],
+          options: ['Hoe PLC’s van verschillende merken hetzelfde programma draaien', 'Welke firewall je tussen kantoor en de fabriek zet', 'Hoe een sensor zijn signaal aan de PLC doorgeeft op de vloer', 'Gegevens tussen productiesturing en bedrijfsplanning'],
           answer: 'Gegevens tussen productiesturing en bedrijfsplanning',
           why: 'Het zwaartepunt van ISA-95 is de grens tussen niveau 3 (MES) en niveau 4 (ERP): welke gegevens daar heen en weer gaan.',
         },
         {
           q: 'Het ERP valt een uur uit. Wat gebeurt er meestal op de lijn?',
-          options: ['De machines stoppen meteen, want ze krijgen geen opdrachten meer', 'De PLC’s schakelen automatisch over naar een noodprogramma', 'De lijn draait door; boekingen worden later ingehaald', 'De operators moeten alle machines met de hand bedienen'],
+          options: ['De machines stoppen meteen, want ze krijgen geen opdrachten meer', 'De PLC’s lopen vast en moeten opnieuw worden gestart', 'De lijn draait door; boekingen worden later ingehaald', 'De operators wachten tot het ERP terug is, want zonder order starten ze niet'],
           answer: 'De lijn draait door; boekingen worden later ingehaald',
           why: 'Hoe hoger het niveau, hoe minder direct de invloed op de machine. Valt een PLC uit, dan staat de machine wel stil.',
         },
@@ -98,7 +98,7 @@ export default {
       recall: [
         {
           q: 'Wat is het belangrijkste verschil tussen ISA-95 en het Purdue-model zoals security-mensen het gebruiken?',
-          options: ['ISA-95 beschrijft taken, Purdue vooral netwerkdelen', 'ISA-95 is ouder dan Purdue en vervangt het helemaal', 'Purdue heeft vier niveaus en ISA-95 heeft er zes', 'Purdue gaat alleen over ERP, ISA-95 alleen over PLC’s'],
+          options: ['ISA-95 beschrijft taken, Purdue vooral netwerkdelen', 'ISA-95 is ouder dan Purdue en vervangt het helemaal', 'Purdue heeft vier niveaus en ISA-95 heeft er zes', 'Purdue gaat over ERP, ISA-95 over PLC’s'],
           answer: 'ISA-95 beschrijft taken, Purdue vooral netwerkdelen',
           why: 'ISA-95 is een functiemodel; Purdue wordt vooral als netwerkarchitectuur gebruikt, met de DMZ op 3.5.',
         },
@@ -116,7 +116,7 @@ export default {
         },
         {
           q: 'Een leverancier toont een plaat met keurige Purdue-lagen. Wat vraag je om te checken of die lagen echt bestaan?',
-          options: ['Hoeveel lagen er precies op de plaat staan', 'Welke firewallregels de lagen scheiden', 'Of de plaat volgens de huisstijl is gemaakt', 'Welke versie van ISA-95 de leverancier gebruikt'],
+          options: ['Hoeveel lagen er op de plaat staan', 'Welke firewallregels de lagen scheiden', 'Of de plaat volgens de huisstijl is gemaakt', 'Welke versie van ISA-95 de leverancier gebruikt'],
           answer: 'Welke firewallregels de lagen scheiden',
           why: 'Lagen op papier zeggen niets. Pas de regels tussen de netwerkdelen laten zien of de scheiding echt is.',
         },
@@ -147,7 +147,7 @@ export default {
       pre: [
         {
           q: 'Twee fabrieken van hetzelfde bedrijf noemen dezelfde machine “Pers 2” en “P02-TLB”. Wat is daarvan het grootste nadeel?',
-          options: ['De machines draaien daardoor langzamer', 'De PLC’s kunnen geen namen met cijfers verwerken', 'Data van beide sites is moeilijk te vergelijken', 'De leverancier rekent een hogere licentieprijs'],
+          options: ['Het onderhoud bestelt de verkeerde onderdelen voor de machine', 'De PLC’s kunnen geen namen met cijfers verwerken', 'Data van beide sites is moeilijk te vergelijken', 'De leverancier rekent een hogere licentieprijs'],
           answer: 'Data van beide sites is moeilijk te vergelijken',
           why: 'Zonder vaste naamgeving moet iemand elke keer met de hand uitzoeken welke machine wat is. Dat kost tijd en geeft fouten in rapporten.',
         },
@@ -182,14 +182,14 @@ export default {
           why: 'Deel 3 van ISA-95 beschrijft deze vier gebieden. Inkoop en financiën horen bij niveau 4.',
         },
         {
-          q: 'Wat is een werkeenheid in de apparatuurhiërarchie?',
-          options: ['Een groep lijnen die samen één eindproduct maken', 'Een vestiging van het bedrijf met een eigen directie', 'Een dienst van acht uur waarin één ploeg werkt', 'Het kleinste apparaat waarop je data verzamelt'],
+          q: 'Een fabriek bouwt de apparatuurhiërarchie van ISA-95 op voor haar MES. Wat is daarin een werkeenheid?',
+          options: ['Een groep apparatuur die samen één eindproduct maakt', 'Een vestiging van het bedrijf met een eigen directie', 'Een geplande productieorder met een vaste start- en einddatum', 'Het kleinste apparaat waarop je data verzamelt'],
           answer: 'Het kleinste apparaat waarop je data verzamelt',
           why: 'Bijvoorbeeld één pers of één oven. Lijnen en cellen zijn werkcentra, een vestiging is een site.',
         },
         {
           q: 'Waarom loont een vaste naamgevingsconventie in een groep met meerdere sites?',
-          options: ['Anders kunnen de PLC’s hun data niet meer versturen', 'Dan is data van alle sites direct vergelijkbaar', 'De wet eist sinds kort vaste namen voor alle machines', 'Het verlaagt de licentiekosten van het MES flink'],
+          options: ['Anders kunnen de PLC’s hun data niet meer versturen', 'Dan is data van alle sites direct vergelijkbaar', 'Zo hoeft het onderhoud geen eigen systeem meer te hebben', 'Het maakt het ERP sneller bij het boeken van orders'],
           answer: 'Dan is data van alle sites direct vergelijkbaar',
           why: 'Met dezelfde lagen in dezelfde volgorde vind je overal dezelfde machine op dezelfde plek in het pad.',
         },
@@ -249,20 +249,20 @@ export default {
           why: '6 uur × 150 stuks per uur = 900 stuks die niet gemaakt zijn.',
         },
         {
-          q: 'Waar hoort een taak die binnen enkele milliseconden moet reageren?',
-          options: ['In het cloud-MES, omdat daar de meeste rekenkracht is', 'In de PLC bij de machine', 'In het ERP, omdat daar alle orders staan', 'In de edge-laag in het kantoornetwerk'],
+          q: 'Een fabriek verhuist veel functies naar een cloud-MES. Waar hoort een taak die binnen enkele milliseconden moet reageren?',
+          options: ['In het cloud-MES, omdat daar de meeste rekenkracht is', 'In de PLC bij de machine', 'In het ERP, omdat daar de orders staan', 'In de edge-laag in het kantoornetwerk'],
           answer: 'In de PLC bij de machine',
           why: 'Alleen de besturing bij de machine haalt zulke reactietijden betrouwbaar. Een rondje naar de cloud kost al tientallen milliseconden, en de lijn kan wegvallen.',
         },
         {
-          q: 'Wat betekent site-autonomie?',
-          options: ['Hoe lang een site zonder centrale systemen draait', 'Elke site kiest zelf zijn eigen MES-leverancier', 'Een site heeft een eigen IT-afdeling en eigen budget', 'Een site mag zelf beslissen over beveiligingsregels'],
+          q: 'Een groep verbindt alle fabrieken met één cloud. Wat betekent site-autonomie voor een fabriek in die groep?',
+          options: ['Hoe lang een site zonder centrale systemen draait', 'Een site kiest zelf zijn eigen MES-leverancier', 'Een site heeft een eigen IT-afdeling en eigen budget', 'Een site mag zelf beslissen over beveiligingsregels'],
           answer: 'Hoe lang een site zonder centrale systemen draait',
           why: 'Het is een eis aan de architectuur, bijvoorbeeld acht uur zonder cloud kunnen doordraaien.',
         },
         {
-          q: 'Wat doet een edge-laag in een architectuur met een cloud-MES?',
-          options: ['Hij vervangt de PLC’s van alle machines op de lijn', 'Hij is de back-up van het ERP op een tweede locatie', 'Hij buffert data en doet kritieke taken lokaal', 'Hij maakt de internetlijn sneller en goedkoper'],
+          q: 'Een fabriek stapt over op een cloud-MES. Welke rol heeft de edge-laag tussen de machines en die cloud?',
+          options: ['Hij vervangt de PLC’s van de machines op de lijn', 'Hij vertaalt PLC-data naar het formaat van het ERP', 'Hij buffert data en doet kritieke taken lokaal', 'Hij maakt de internetlijn sneller en goedkoper'],
           answer: 'Hij buffert data en doet kritieke taken lokaal',
           why: 'De edge-laag vangt uitval van de verbinding op: data wordt bewaard en de belangrijkste taken lopen door.',
         },
@@ -293,7 +293,7 @@ export default {
       pre: [
         {
           q: 'Waar staat meestal de stuklijst: welke materialen en hoeveel er in één product gaan?',
-          options: ['In de PLC van de eerste machine van de lijn', 'In het ERP, als stamdata bij het product', 'In het SCADA-systeem van de controlekamer', 'In de historian, als meetwaarde met tijdstempel'],
+          options: ['In de PLC van de machine die het product maakt', 'In het ERP, als stamdata bij het product', 'In het SCADA-systeem van de controlekamer', 'In de historian, als meetwaarde met tijdstempel'],
           answer: 'In het ERP, als stamdata bij het product',
           why: 'Stuklijsten en routings zijn stamdata en worden meestal in het ERP beheerd. Het MES krijgt een kopie mee met de order.',
         },
@@ -333,7 +333,7 @@ export default {
         },
         {
           q: 'In de stamdata staat 10 seconden cyclustijd; de machine haalt er 12. Wat zie je in de rapportage?',
-          options: ['Elke dienst lijkt beter te presteren dan hij doet', 'De machine wordt automatisch sneller gezet', 'Er verandert niets, de PLC corrigeert het zelf', 'Elke dienst lijkt trager te zijn dan hij is'],
+          options: ['Elke dienst lijkt beter te presteren dan hij doet', 'De machine wordt automatisch sneller gezet', 'Het MES past de stamdata automatisch aan de werkelijke tijd aan', 'Elke dienst lijkt trager te zijn dan hij is'],
           answer: 'Elke dienst lijkt trager te zijn dan hij is',
           why: 'De norm is te scherp, dus elke werkelijke tijd lijkt een verlies. Foute stamdata vertekenen alle cijfers erna.',
         },
@@ -404,7 +404,7 @@ export default {
         },
         {
           q: 'Wat is backflush?',
-          options: ['Een order terugsturen naar het ERP als hij niet past', 'Het spoelen van een machine na een productwissel', 'Het terugzetten van een back-up van het MES', 'Materiaal automatisch afboeken via de stuklijst'],
+          options: ['Een order terugsturen naar het ERP als hij niet past', 'Het spoelen van een machine na een productwissel', 'Het teruggeven van overtollig materiaal aan het magazijn', 'Materiaal automatisch afboeken via de stuklijst'],
           answer: 'Materiaal automatisch afboeken via de stuklijst',
           why: 'Het scheelt scannen, maar rekent met de norm. Klopt de norm niet, of telt de afkeur niet mee, dan wijkt de voorraad af.',
         },
@@ -435,7 +435,7 @@ export default {
       pre: [
         {
           q: 'Een PLC-teller kan tot 65.535 tellen en springt dan terug naar 0. Om 10:00 staat hij op 65.000, om 11:00 op 300. Wat rekent een naïeve koppeling uit?',
-          options: ['Een productie van 835 stuks in dat uur', 'Een negatieve productie, of een storing', 'Precies 300 stuks, want hij begint opnieuw', 'Niets, de PLC meldt de overloop zelf aan het MES'],
+          options: ['Een productie van 835 stuks in dat uur', 'Een negatieve productie, of een storing', '300 stuks, want hij begint opnieuw', 'Niets, de PLC meldt de overloop zelf aan het MES'],
           answer: 'Een negatieve productie, of een storing',
           why: '300 − 65.000 is negatief. Een koppeling die de overloop niet kent, meldt onzin of slaat het uur over.',
         },
@@ -465,19 +465,19 @@ export default {
         },
         {
           q: 'Waarom is een cumulatieve teller robuuster dan een teller die na elke uitlezing op nul gaat?',
-          options: ['Een gemiste uitlezing wordt bij de volgende ingehaald', 'Hij telt sneller, omdat hij nooit hoeft te wachten', 'Hij kan nooit overlopen, hoe lang de machine ook draait', 'Hij heeft geen PLC nodig om stuks te kunnen tellen'],
+          options: ['Een gemiste uitlezing wordt bij de volgende ingehaald', 'Hij telt sneller, omdat hij niet hoeft te wachten', 'Hij kan niet overlopen, hoe lang de machine ook draait', 'Hij vraagt minder uitlezingen aan de PLC, dus is er minder verkeer'],
           answer: 'Een gemiste uitlezing wordt bij de volgende ingehaald',
           why: 'Het verschil tussen twee standen klopt altijd. Een nulzettende teller verliest de stuks van een gemiste uitlezing.',
         },
         {
-          q: 'Wat is een brontijdstempel?',
+          q: 'Een MES ontvangt een waarde van een PLC. Welk tijdstip heet de brontijdstempel van die waarde?',
           options: ['Het moment waarop het MES de waarde in de database zet', 'De datum waarop de PLC voor het laatst is geprogrammeerd', 'Het moment waarop PLC of sensor de waarde vastlegde', 'De tijd die op de klok in de controlekamer staat'],
           answer: 'Het moment waarop PLC of sensor de waarde vastlegde',
           why: 'Bij buffering of vertraging kan de aankomsttijd minuten later zijn. Voor stilstand- en OEE-analyse telt de brontijd.',
         },
         {
-          q: 'Wat voorkomt een handshake tussen PLC en MES?',
-          options: ['Dat iemand zonder wachtwoord bij de PLC kan', 'Dat de PLC te veel stroom verbruikt', 'Dat de machine sneller draait dan het recept toestaat', 'Dat een stuk verloren gaat als het MES even traag is'],
+          q: 'Een PLC meldt een stuk aan het MES en wacht op bevestiging. Wat voorkomt zo’n handshake tussen PLC en MES?',
+          options: ['Dat iemand zonder wachtwoord bij de PLC kan', 'Dat twee PLC’s dezelfde teller tegelijk bijwerken', 'Dat de machine sneller draait dan het recept toestaat', 'Dat een stuk verloren gaat als het MES even traag is'],
           answer: 'Dat een stuk verloren gaat als het MES even traag is',
           why: 'De PLC wacht op de bevestiging van het MES voordat hij de gegevens van het volgende stuk klaarzet.',
         },
@@ -544,13 +544,13 @@ export default {
         },
         {
           q: 'Op welke granulariteit wil het ERP meestal horen wat er gemaakt is?',
-          options: ['Per stuk, direct na elke cyclus', 'Per order of per dienst', 'Per seconde, voor de live dashboards', 'Per kwartaal, bij de jaarafsluiting'],
+          options: ['Per stuk, direct na de cyclus', 'Per order of per dienst', 'Per uur, voor het productieoverleg', 'Per kwartaal, bij de jaarafsluiting'],
           answer: 'Per order of per dienst',
           why: 'Per stuk is te veel voor het ERP; per kwartaal te weinig voor voorraad en planning. Per order of dienst is gangbaar.',
         },
         {
-          q: 'Wat is de belangrijkste taak van een interface-eigenaar?',
-          options: ['De software van de koppeling zelf schrijven en testen', 'De licenties van het MES en het ERP betalen', 'Bewaken dat de koppeling werkt en fouten oppakken', 'Bepalen welke producten de fabriek gaat maken'],
+          q: 'Een koppeling tussen MES en ERP heeft een eigenaar. Wat is de belangrijkste taak van die interface-eigenaar?',
+          options: ['De software van de koppeling zelf schrijven en testen', 'De wensen van de gebruikers voor het MES verzamelen', 'Bewaken dat de koppeling werkt en fouten oppakken', 'Bepalen welke producten de fabriek gaat maken'],
           answer: 'Bewaken dat de koppeling werkt en fouten oppakken',
           why: 'Zonder eigenaar wijzen IT, MES-leverancier en ERP-partner naar elkaar en blijven fouten liggen.',
         },
@@ -580,7 +580,7 @@ export default {
       pre: [
         {
           q: 'Een temperatuur verandert de hele dienst nauwelijks, maar wordt elke seconde opgeslagen. Wat is daarvan het gevolg?',
-          options: ['De historian slaat duizenden bijna gelijke waarden op', 'De temperatuur wordt daardoor veel nauwkeuriger geregeld', 'De PLC moet vaker opnieuw worden opgestart', 'De operator ziet de waarde later op zijn scherm'],
+          options: ['De historian slaat duizenden bijna gelijke waarden op', 'De temperatuur wordt daardoor veel nauwkeuriger geregeld', 'De historian moet vaker een back-up maken van de data', 'De operator ziet de waarde later op zijn scherm'],
           answer: 'De historian slaat duizenden bijna gelijke waarden op',
           why: 'Een vast interval van één seconde geeft 86.400 waarden per dag, ook als er niets gebeurt. Daarom gebruiken historians een deadband en compressie.',
         },
@@ -651,7 +651,7 @@ export default {
       pre: [
         {
           q: 'Een machinebouwer levert een lijst: “register 40001 = teller, register 40002 = status”. Wat ontbreekt er vooral?',
-          options: ['Een snellere netwerkkabel van de kast naar de machine', 'Een tweede PLC als reserve in de besturingskast', 'Betekenis: eenheid, bereik en uitleg van de codes', 'Een extra licentie voor het ERP-systeem van de fabriek'],
+          options: ['Een snellere netwerkkabel van de kast naar de machine', 'Een versleutelde verbinding tussen de machine en het MES', 'Betekenis: eenheid, bereik en uitleg van de codes', 'Een lijst met de alarmen van de machine'],
           answer: 'Betekenis: eenheid, bereik en uitleg van de codes',
           why: 'Kale registers zijn getallen zonder uitleg. Elke koppeling moet dan met de hand uitzoeken wat 3 of 7 betekent.',
         },
@@ -671,7 +671,7 @@ export default {
       recall: [
         {
           q: 'Wat voegt het informatiemodel van OPC UA toe aan een lijst waarden?',
-          options: ['Een snellere verbinding dan gewoon Ethernet kan leveren', 'Namen, eenheden en relaties, dus betekenis', 'Een automatische back-up van het complete PLC-programma', 'Een vertaling van alle waarden naar het Nederlands'],
+          options: ['Een snellere verbinding dan gewoon Ethernet kan leveren', 'Namen, eenheden en relaties, dus betekenis', 'Een archief van de waarden van de afgelopen maand', 'Een versleuteling van de waarden, zodat niemand ze kan lezen'],
           answer: 'Namen, eenheden en relaties, dus betekenis',
           why: 'De client ziet niet alleen 213, maar “temperatuur zone 1 in °C” en waar die bij hoort.',
         },
@@ -750,20 +750,20 @@ export default {
           why: '86.400 s / 10 s = 8.640 berichten per machine per dag; 8.640 × 40 = 345.600 berichten per dag.',
         },
         {
-          q: 'Wat betekent de wildcard + in een MQTT-abonnement?',
+          q: 'Een dashboard abonneert zich op fabriek/lijn1/+/status. Wat betekent de wildcard + in dat abonnement?',
           options: ['Precies één laag van het topic', 'Alle lagen eronder, hoe diep ook', 'Alleen berichten met QoS 2', 'Het laatste bewaarde bericht van een topic'],
           answer: 'Precies één laag van het topic',
           why: '+ vervangt één laag; # vervangt alle lagen eronder.',
         },
         {
-          q: 'Wat voegt Sparkplug toe aan MQTT?',
-          options: ['Een snellere verbinding via satelliet of 4G', 'Een vaste opbouw van topics, berichten en status', 'Een eigen historian die alle berichten bewaart', 'Versleuteling, die MQTT zelf helemaal niet kan gebruiken'],
+          q: 'Twee machinebouwers sturen MQTT-berichten in een eigen opbouw. Wat voegt Sparkplug toe aan MQTT?',
+          options: ['Een snellere verbinding via satelliet of 4G', 'Een vaste opbouw van topics, berichten en status', 'Een eigen historian die de berichten bewaart', 'Versleuteling, die MQTT zelf niet kan gebruiken'],
           answer: 'Een vaste opbouw van topics, berichten en status',
           why: 'MQTT laat de inhoud open; Sparkplug legt die vast en regelt de status van apparaten.',
         },
         {
           q: 'Een nieuw dashboard start op en moet meteen de huidige status van elke machine tonen, niet wachten op het volgende bericht. Welke MQTT-functie helpt?',
-          options: ['Last will', 'QoS 0', 'De wildcard # op alles', 'Retained message'],
+          options: ['Last will', 'QoS 0', 'De wildcard #', 'Retained message'],
           answer: 'Retained message',
           why: 'De broker bewaart het laatste bericht op het topic en geeft het meteen aan een nieuwe lezer.',
         },
@@ -795,7 +795,7 @@ export default {
       pre: [
         {
           q: 'Een leverancier zegt: “Met een unified namespace heb je geen koppelingen meer nodig.” Wat klopt daarvan?',
-          options: ['Alles: elke koppeling verdwijnt zodra er een broker staat', 'Niets: een unified namespace is alleen een andere naam voor ERP', 'Een deel: minder koppelingen, maar niet alles past', 'Alles, mits elk systeem Sparkplug ondersteunt'],
+          options: ['Volledig: koppelingen verdwijnen zodra er een broker staat', 'Niets: een unified namespace is een andere naam voor ERP', 'Een deel: minder koppelingen, maar niet alles past', 'Volledig, mits de systemen Sparkplug ondersteunen'],
           answer: 'Een deel: minder koppelingen, maar niet alles past',
           why: 'Een centrale hub vervangt veel losse koppelingen, maar transacties zoals orders vragen nog steeds bevestiging en eigen logica.',
         },
@@ -824,20 +824,20 @@ export default {
           why: '10 × 9 = 90; gedeeld door 2, want A-B is dezelfde koppeling als B-A: 45 koppelingen.',
         },
         {
-          q: 'Wat is de unified namespace formeel?',
+          q: 'Een leverancier noemt de unified namespace een standaard. Wat is de unified namespace formeel?',
           options: ['Een officiële ISO-norm sinds 2016, net als MQTT zelf', 'Een product van één bepaalde leverancier', 'Een onderdeel van de ISA-95-norm, deel 3', 'Een architectuuridee zonder officiële definitie'],
           answer: 'Een architectuuridee zonder officiële definitie',
           why: 'De term is populair geworden via consultants en leveranciers; er is geen norm die hem vastlegt.',
         },
         {
-          q: 'Welke gegevens passen het best in een unified namespace?',
-          options: ['De huidige toestand, zoals een machinestatus', 'Orders die precies één keer moeten aankomen bij het MES', 'Tien jaar trenddata van alle temperaturen', 'De salarisgegevens van de operators'],
+          q: 'Een fabriek zet een unified namespace op. Welke gegevens passen daar het best in?',
+          options: ['De huidige toestand, zoals een machinestatus', 'Orders die zonder dubbelen bij het MES moeten aankomen', 'Tien jaar trenddata van de temperaturen', 'De ruwe sensorwaarden die duizend keer per seconde veranderen'],
           answer: 'De huidige toestand, zoals een machinestatus',
           why: 'Een UNS deelt hoe het nu is. Geschiedenis hoort in een historian, transacties in een koppeling met bevestiging.',
         },
         {
-          q: 'Wat is bij een unified namespace meestal het moeilijkste deel?',
-          options: ['Een MQTT-broker installeren op een eigen server in de fabriek', 'Datagovernance: afspraken over namen en eigenaarschap', 'Een snelle en stabiele netwerkverbinding regelen', 'De juiste kleur voor de dashboards kiezen'],
+          q: 'Een fabriek bouwt een unified namespace. Wat blijkt in de praktijk meestal het moeilijkste deel?',
+          options: ['Een MQTT-broker installeren op een eigen server in de fabriek', 'Datagovernance: afspraken over namen en eigenaarschap', 'De gegevens van de PLC’s naar de broker laten sturen', 'Een dashboard bouwen dat de statuswaarden toont'],
           answer: 'Datagovernance: afspraken over namen en eigenaarschap',
           why: 'De techniek staat in een dag. Zonder afspraken en iemand die ze bewaakt, wordt het een rommelzolder.',
         },
@@ -869,7 +869,7 @@ export default {
       pre: [
         {
           q: 'Op de lijn staat een Windows-pc met de bedieningssoftware van een machine. Wie is in de meeste fabrieken verantwoordelijk voor de Windows-updates op die pc?',
-          options: ['Vaak niemand echt: het valt tussen IT, OT en bouwer', 'Altijd IT, want het is gewoon een Windows-pc', 'Altijd de machinebouwer, want hij heeft de pc geleverd', 'De operator, want hij werkt er dagelijks mee'],
+          options: ['Vaak niemand echt: het valt tussen IT, OT en bouwer', 'IT, want het is gewoon een Windows-pc', 'De machinebouwer, want hij heeft de pc geleverd', 'De operator, want hij werkt er dagelijks mee'],
           answer: 'Vaak niemand echt: het valt tussen IT, OT en bouwer',
           why: 'Zulke pc’s zijn het klassieke grijze gebied. Zonder afspraak patcht niemand, of patcht IT zonder de bouwer te vragen.',
         },
@@ -889,25 +889,25 @@ export default {
       recall: [
         {
           q: 'Wat betekent de A in een RACI-tabel?',
-          options: ['Assistent: helpt bij de uitvoering', 'Afwezig: hoeft niet betrokken te worden', 'Adviseur: wordt alleen om advies gevraagd', 'Accountable: één eindverantwoordelijke'],
+          options: ['Assistent: helpt bij de uitvoering', 'Afwezig: hoeft niet betrokken te worden', 'Adviseur: wordt om advies gevraagd', 'Accountable: één eindverantwoordelijke'],
           answer: 'Accountable: één eindverantwoordelijke',
           why: 'Per taak is er precies één A. Meer dan één betekent in de praktijk niemand.',
         },
         {
           q: 'Wat doet een systeemintegrator?',
-          options: ['Hij koppelt systemen van verschillende leveranciers', 'Hij bouwt de mechanische delen van de machine zelf', 'Hij beheert alle kantoor-pc’s en laptops van het bedrijf', 'Hij keurt de machine volgens de veiligheidswet'],
+          options: ['Hij koppelt systemen van verschillende leveranciers', 'Hij bouwt de mechanische delen van de machine zelf', 'Hij beheert de kantoor-pc’s en laptops van het bedrijf', 'Hij keurt de machine volgens de veiligheidswet'],
           answer: 'Hij koppelt systemen van verschillende leveranciers',
           why: 'Vaak schrijft hij ook PLC- of SCADA-software. De machinebouwer levert de machine zelf.',
         },
         {
           q: 'Productie heeft zelf een dataverzamelaar met dashboard op de lijn gezet, buiten IT en OT om. Wat is het grootste risico?',
-          options: ['Het dashboard toont de cijfers in de verkeerde kleuren en eenheden', 'De machine gaat er sneller door draaien dan toegestaan', 'Geen patches, geen back-up, en de kennis zit bij één persoon', 'De licentie van het ERP vervalt daardoor automatisch'],
+          options: ['Het dashboard toont de cijfers in de verkeerde kleuren en eenheden', 'De operators geloven de cijfers van het dashboard niet', 'Geen patches, geen back-up, en de kennis zit bij één persoon', 'De dataverzamelaar stuurt dubbele boekingen naar het ERP'],
           answer: 'Geen patches, geen back-up, en de kennis zit bij één persoon',
           why: 'Schaduw-IT lost vaak een echt probleem op, maar zonder beheer wordt het een risico.',
         },
         {
           q: 'Welk apparaat is een typisch grijs gebied tussen IT en OT?',
-          options: ['De laptop van de controller op de financiële afdeling', 'De mailserver in het datacenter van het hoofdkantoor', 'De telefooncentrale bij de receptie', 'De Windows-pc met bedieningssoftware op de lijn'],
+          options: ['De laptop van de controller op de financiële afdeling', 'De printer van het planningskantoor op het fabrieksnetwerk', 'De telefooncentrale bij de receptie', 'De Windows-pc met bedieningssoftware op de lijn'],
           answer: 'De Windows-pc met bedieningssoftware op de lijn',
           why: 'IT kent Windows, OT kent de machine, de bouwer kent de software. Zonder afspraak doet niemand het onderhoud.',
         },
@@ -938,7 +938,7 @@ export default {
       pre: [
         {
           q: 'Microsoft stopte op 14 oktober 2025 met de gewone ondersteuning van Windows 10. Op 30 lijn-pc’s draait nog Windows 10. Wat is het eerste wat je wilt weten?',
-          options: ['Hoeveel nieuwe pc’s er deze maand in de aanbieding zijn', 'Of de bouwer zijn software op Windows 11 ondersteunt', 'Of de operators Windows 11 prettiger vinden werken', 'Hoeveel werkgeheugen en schijfruimte elke pc heeft'],
+          options: ['Hoeveel een nieuwe pc per stuk kost', 'Of de bouwer zijn software op Windows 11 ondersteunt', 'Of de operators Windows 11 prettiger vinden werken', 'Hoeveel werkgeheugen en schijfruimte de pc’s hebben'],
           answer: 'Of de bouwer zijn software op Windows 11 ondersteunt',
           why: 'De bedieningssoftware van de bouwer moet op het nieuwe Windows werken en zijn goedkeuring hebben. Anders kan een upgrade de machine stilleggen.',
         },
@@ -966,7 +966,7 @@ export default {
         },
         {
           q: 'Wat is een vrijgegeven patch?',
-          options: ['Een update die gratis te downloaden is voor iedereen', 'Een update die automatisch elke nacht wordt geïnstalleerd', 'Een update die de bouwer heeft getest en goedgekeurd', 'Een update die alleen voor kantoor-pc’s bedoeld is'],
+          options: ['Een update die gratis te downloaden is voor iedereen', 'Een update die automatisch ’s nachts wordt geïnstalleerd', 'Een update die de bouwer heeft getest en goedgekeurd', 'Een update die voor kantoor-pc’s bedoeld is'],
           answer: 'Een update die de bouwer heeft getest en goedgekeurd',
           why: 'De bouwer test of zijn software met de patch blijft werken. Andere patches kunnen de ondersteuning kosten.',
         },
@@ -1039,20 +1039,20 @@ export default {
           why: '18 / 60 = 0,30, dus 30% van de PLC’s heeft een back-up die ouder is dan een jaar.',
         },
         {
-          q: 'Wat is de referentieversie van een PLC-programma?',
+          q: 'Een team wil na een storing zien wat er in een PLC-programma is veranderd. Wat is de referentieversie waarmee ze vergelijken?',
           options: ['De laatst goedgekeurde versie, om mee te vergelijken', 'De allereerste versie die de machinebouwer ooit leverde', 'De versie die de operator op zijn HMI-scherm te zien krijgt', 'De versie die het minst geheugen gebruikt'],
           answer: 'De laatst goedgekeurde versie, om mee te vergelijken',
           why: 'Wijkt de PLC af van de referentieversie, dan is er iets veranderd zonder het vast te leggen.',
         },
         {
           q: 'Wat moet er gebeuren als een wijziging een veiligheidsfunctie raakt, zoals een lichtscherm?',
-          options: ['Niets extra, als de machine daarna weer draait', 'De operator moet extra opletten bij die machine', 'De veiligheidsfunctie moet opnieuw gevalideerd worden', 'De machine moet een nieuwe CE-markering van de leverancier krijgen'],
+          options: ['Niets extra aan de veiligheidsfunctie, als de machine daarna weer draait', 'De operator moet extra opletten bij die machine', 'De veiligheidsfunctie moet opnieuw gevalideerd worden', 'De machine moet een nieuwe CE-markering van de leverancier krijgen'],
           answer: 'De veiligheidsfunctie moet opnieuw gevalideerd worden',
           why: 'Een veiligheidsfunctie moet aantoonbaar blijven werken, dus wordt ze opnieuw getest. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine (substantial modification); zie Lijnen en automatisering, les “Machineveiligheid: noodstop, afscherming en de regels”.',
         },
         {
-          q: 'Wat is het verschil tussen een spoedwijziging en een gewone wijziging?',
-          options: ['Een spoedwijziging hoeft nooit in het logboek of het systeem te komen', 'Beoordeling en vastlegging mogen achteraf, binnen een vaste termijn', 'Een spoedwijziging mag alleen de machinebouwer zelf uitvoeren', 'Een spoedwijziging is altijd een online wijziging aan de PLC'],
+          q: 'Een storing dwingt tot een snelle aanpassing van een PLC-programma. Wat is het verschil tussen zo’n spoedwijziging en een gewone wijziging?',
+          options: ['Een spoedwijziging komt pas bij de volgende audit in het logboek', 'Beoordeling en vastlegging mogen achteraf, binnen een vaste termijn', 'Een spoedwijziging moet de machinebouwer zelf uitvoeren', 'Een spoedwijziging is een online wijziging aan de PLC'],
           answer: 'Beoordeling en vastlegging mogen achteraf, binnen een vaste termijn',
           why: 'De wijziging mag meteen met akkoord van een bevoegd persoon, maar wordt daarna alsnog beoordeeld en vastgelegd.',
         },
@@ -1083,7 +1083,7 @@ export default {
       pre: [
         {
           q: 'Een groep met drie fabrieken twijfelt of OT onder de IT-directeur of onder engineering moet vallen. Wat is het beste uitgangspunt?',
-          options: ['OT moet altijd onder IT vallen, want dat is de norm', 'OT moet altijd onder engineering vallen, want het is pure techniek', 'Het maakt niet uit welk model, zolang de machines draaien', 'Afspraken over taken en standaarden wegen zwaarder dan de lijn'],
+          options: ['OT hoort onder IT te vallen, want dat is de norm', 'OT hoort onder engineering te vallen, want het is pure techniek', 'Het maakt niet uit welk model, zolang de machines draaien', 'Afspraken over taken en standaarden wegen zwaarder dan de lijn'],
           answer: 'Afspraken over taken en standaarden wegen zwaarder dan de lijn',
           why: 'Er is geen enkel model dat overal werkt. Wat wel overal nodig is: wie beslist, welke standaarden gelden en wie het budget heeft.',
         },
@@ -1112,20 +1112,20 @@ export default {
           why: '90 pc’s / 6 jaar = 15 pc’s per jaar. Dat getal hoort in het levenscyclusbudget.',
         },
         {
-          q: 'Wie is volgens IEC 62443 de asseteigenaar?',
+          q: 'Een fabriek laat een integrator een systeem bouwen. Wie is volgens IEC 62443 de asseteigenaar?',
           options: ['De fabrikant van de PLC’s en de switches in de kast', 'De integrator die het systeem heeft ontworpen en gebouwd', 'Het bedrijf dat de installatie bezit en gebruikt', 'De overheid die de regels controleert'],
           answer: 'Het bedrijf dat de installatie bezit en gebruikt',
           why: 'De asseteigenaar blijft eindverantwoordelijk, ook als leveranciers en integrators het werk doen.',
         },
         {
-          q: 'Wat doet een OT-stuurgroep?',
-          options: ['Hij stelt samen standaarden vast en hakt knopen door', 'Hij bedient de machines als de operators er niet zijn', 'Hij koopt alle nieuwe machines voor de fabrieken in', 'Hij programmeert de PLC’s van alle sites zelf'],
+          q: 'Een groep met meerdere fabrieken richt een OT-stuurgroep op. Wat is de belangrijkste taak van die stuurgroep?',
+          options: ['Hij stelt samen standaarden vast en hakt knopen door', 'Hij behandelt de storingsmeldingen van de operators', 'Hij koopt de nieuwe machines voor de fabrieken in', 'Hij programmeert de PLC’s van de sites zelf'],
           answer: 'Hij stelt samen standaarden vast en hakt knopen door',
           why: 'Het is het vaste overleg waar de partijen samen beslissen over standaarden en conflicten.',
         },
         {
-          q: 'Waarom is een levenscyclusbudget nodig voor OT?',
-          options: ['Omdat alle OT-systemen elk jaar vervangen moeten worden', 'Omdat vervanging anders in pieken komt, na storingen', 'Omdat de wet een vast bedrag per machine voorschrijft', 'Omdat het de licenties van het ERP betaalt'],
+          q: 'Een fabriek betaalt OT-vervangingen nu uit losse projecten. Waarom is een levenscyclusbudget nodig voor OT?',
+          options: ['Omdat vervanging van OT-systemen in een vast ritme moet', 'Omdat vervanging anders in pieken komt, na storingen', 'Omdat de verzekeraar een vast bedrag per machine eist', 'Omdat het de licenties van het MES en de historian betaalt'],
           answer: 'Omdat vervanging anders in pieken komt, na storingen',
           why: 'OT gaat lang mee; zonder jaarlijkse reservering staat er ineens een grote rekening, en meestal op het slechtste moment.',
         },

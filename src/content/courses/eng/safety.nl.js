@@ -14,7 +14,7 @@ export default {
         },
         {
           q: 'Operators krijgen hoofdpijn van een oplosmiddel (een vloeistof die vet oplost en dampen afgeeft) waarmee ze een machine schoonmaken. Welke maatregel is het sterkst?',
-          options: ['Overstappen op een reiniger zonder schadelijke dampen', 'Adembescherming (een masker) voor elke operator die schoonmaakt', 'Een bord bij de tank dat waarschuwt voor de dampen', 'Kortere schoonmaakdiensten, zodat de blootstelling kort blijft'],
+          options: ['Overstappen op een reiniger zonder schadelijke dampen', 'Adembescherming (een masker) voor de operators die schoonmaken', 'Een bord bij de tank dat waarschuwt voor de dampen', 'Kortere schoonmaakdiensten, zodat de blootstelling kort blijft'],
           answer: 'Overstappen op een reiniger zonder schadelijke dampen',
           why: 'Vervangen door iets minder schadelijks haalt het gevaar weg bij de bron. Borden, roosters en maskers werken alleen zolang mensen ze goed gebruiken.',
         },
@@ -46,7 +46,7 @@ export default {
         },
         {
           q: 'Wat is de RI&E?',
-          options: ['Een vrijwillig veiligheidscertificaat waar klanten om vragen', 'De verplichte risicobeoordeling, met een plan van aanpak', 'Een formulier van de verzekeraar bij elke verlenging', 'Het rapport dat de inspectie na een ongeval schrijft'],
+          options: ['Het VCA-certificaat dat aannemers nodig hebben bij klanten', 'De verplichte risicobeoordeling, met een plan van aanpak', 'Een formulier van de verzekeraar bij de verlenging', 'Het rapport dat de inspectie na een ongeval schrijft'],
           answer: 'De verplichte risicobeoordeling, met een plan van aanpak',
           why: 'Volgens artikel 5 van de Arbowet moet elke werkgever met personeel er een hebben, met een plan van wie wat wanneer doet.',
         },
@@ -86,7 +86,7 @@ export default {
       pre: [
         {
           q: 'Wat is een LMRA?',
-          options: ['Een korte check door de ploeg vlak voor de start', 'Een jaarlijkse veiligheidsaudit door een externe certificeerder', 'Een formulier dat de veiligheidskundige wekelijks invult', 'De risicobeoordeling voor een nieuw gebouw'],
+          options: ['Een korte check door de ploeg vlak voor de start', 'Een veiligheidsronde van de teamleider aan het einde van de dienst', 'Een formulier dat de veiligheidskundige wekelijks invult', 'De risicobeoordeling voor een nieuw gebouw'],
           answer: 'Een korte check door de ploeg vlak voor de start',
           why: 'LMRA staat voor laatste minuut risicoanalyse: de laatste check die vangt wat er veranderd is sinds de klus werd gepland.',
         },
@@ -106,7 +106,7 @@ export default {
       recall: [
         {
           q: 'Wie doet de LMRA?',
-          options: ['De veiligheidskundige, één keer per week voor alle klussen', 'De ploeg die de klus doet, ter plaatse, vlak ervoor', 'De planner, bij het opstellen van de werkorder', 'De klant, bij de overdracht als de hele klus klaar is'],
+          options: ['De veiligheidskundige, bij de weekplanning van de klussen', 'De ploeg die de klus doet, ter plaatse, vlak ervoor', 'De planner, bij het opstellen van de werkorder', 'De klant, bij de overdracht als de hele klus klaar is'],
           answer: 'De ploeg die de klus doet, ter plaatse, vlak ervoor',
           why: 'Alleen zij zien de echte situatie op dat moment.',
         },
@@ -118,7 +118,7 @@ export default {
         },
         {
           q: 'Wat geeft artikel 29 van de Arbowet werknemers?',
-          options: ['Elke taak weigeren die ze vervelend of vies vinden', 'Stilleggen bij ernstig, direct gevaar, met loon', 'Een bonus voor elk gemeld bijna-ongeval', 'De financiële administratie van de werkgever inzien'],
+          options: ['Werk weigeren dat buiten hun functieomschrijving valt', 'Stilleggen bij ernstig, direct gevaar, met loon', 'Extra pauzes bij werk onder hoge werkdruk', 'Het jaarverslag van de werkgever inzien'],
           answer: 'Stilleggen bij ernstig, direct gevaar, met loon',
           why: 'Het geldt als het gevaar naar hun redelijk oordeel ernstig en direct is; ze moeten hun leidinggevende meteen inlichten.',
         },
@@ -155,7 +155,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek noemt “training van de operator” als een van drie barrières tegen een pers die op een hand sluit. Wat is het belangrijkste probleem?',
-          options: ['Het ondersteunt een barrière, maar houdt zelf niks tegen', 'Training is te duur om als echte barrière te tellen', 'Drie barrières is veel te veel voor één risico', 'Barrières mogen alleen fysieke hardware op de machine zijn'],
+          options: ['Het ondersteunt een barrière, maar houdt zelf niks tegen', 'Training is te duur om als echte barrière te tellen', 'Drie barrières is veel te veel voor één risico', 'Barrières horen fysieke hardware op de machine te zijn'],
           answer: 'Het ondersteunt een barrière, maar houdt zelf niks tegen',
           why: 'Training helpt mensen een barrière te bedienen, zoals reageren op een alarm. Op zichzelf stopt het geen pers. Procedures met een geteste reactie kunnen wel barrières zijn, dus “alleen hardware” klopt ook niet.',
         },
@@ -176,7 +176,7 @@ export default {
       said: 'Wat veiligheidskundigen zeggen: “Laat me de barrière zien, wie de eigenaar is en wanneer hij voor het laatst is getest. Anders is het een wens.”',
       recall: [
         {
-          q: 'Wat staat er in een bowtie in het midden?',
+          q: 'Wat staat er in een bowtie in het midden, tussen de oorzaken links en de gevolgen rechts?',
           options: ['De volledige lijst van mensen die aan het risico staan bloot', 'Het ergste gevolg dat het risico kan hebben', 'De barrière die de auditor het sterkst vond', 'Het top event: het moment dat de controle weg is'],
           answer: 'Het top event: het moment dat de controle weg is',
           why: 'Links ervan staan de oorzaken en preventieve barrières, rechts de gevolgen en herstelbarrières.',
@@ -191,13 +191,13 @@ export default {
         },
         {
           q: 'Twee “onafhankelijke” barrières leunen allebei op dezelfde niveausensor. Wat betekent dat?',
-          options: ['Ze zijn sterker, omdat de sensor twee keer wordt gecontroleerd', 'De sensor telt als derde barrière op de bowtie', 'Eén defecte sensor schakelt beide barrières uit', 'Niks, zolang de sensor elk jaar wordt gekalibreerd'],
+          options: ['De barrières zijn sterker, omdat de sensor twee keer wordt gecontroleerd', 'De sensor telt als derde barrière op de bowtie', 'Eén defecte sensor schakelt beide barrières uit', 'Niks, zolang de sensor goed wordt gekalibreerd'],
           answer: 'Eén defecte sensor schakelt beide barrières uit',
           why: 'Gedeelde onderdelen laten barrières samen falen, dus het vermenigvuldigen van faalkansen klopt dan niet meer.',
         },
         {
-          q: 'Welke van deze is een escalatiefactor?',
-          options: ['Een beveiliging die maanden is overbrugd', 'Een overdrukventiel dat elk jaar wordt getest', 'Een afscherming met een geteste beveiliging', 'Een alarm met een getrainde reactie van de operator'],
+          q: 'Welke van deze situaties op de vloer is een escalatiefactor in een bowtie?',
+          options: ['Een beveiliging die maanden is overbrugd', 'Een overdrukventiel dat jaarlijks wordt getest', 'Een afscherming met een geteste beveiliging', 'Een alarm met een getrainde reactie van de operator'],
           answer: 'Een beveiliging die maanden is overbrugd',
           why: 'Een escalatiefactor is een omstandigheid waardoor een barrière faalt. De andere drie zijn barrières die werken.',
         },
@@ -228,7 +228,7 @@ export default {
       pre: [
         {
           q: 'Een leanteam verplaatst een kanbanrek om een looproute te verkorten. Het rek blokkeert nu deels een nooduitgang. Welke routine had dit vóór de verplaatsing moeten vangen?',
-          options: ['De jaarlijkse ontruimingsoefening van facilitair', 'De volgende externe ISO-audit', 'Een wijzigingstoets vooraf (MOC)', 'De dagelijkse 5S-ronde van de teamleider'],
+          options: ['De vluchtwegcontrole die facilitair twee keer per jaar doet', 'De volgende externe ISO-audit', 'Een wijzigingstoets vooraf (MOC)', 'De dagelijkse 5S-ronde van de teamleider'],
           answer: 'Een wijzigingstoets vooraf (MOC)',
           why: 'Een oefening, audit of 5S-ronde ziet het misschien achteraf. Een wijzigingstoets vraagt vóór de verplaatsing of layout, verkeer of vluchtwegen veranderen.',
         },
@@ -250,25 +250,25 @@ export default {
       recall: [
         {
           q: 'Wat eist artikel 5 van de Arbowet als een verandering in werkmethoden of arbeidsomstandigheden daar aanleiding toe geeft?',
-          options: ['Niks tot de volgende jaarlijkse audit', 'Een nieuw ISO 45001-certificaat', 'Een melding bij de Arbeidsinspectie', 'Een bijgewerkte RI&E'],
+          options: ['Een nieuwe werkinstructie voor de betrokken operators', 'Een nieuw ISO 45001-certificaat', 'Een melding bij de Arbeidsinspectie', 'Een bijgewerkte RI&E'],
           answer: 'Een bijgewerkte RI&E',
           why: 'De RI&E moet bij het werk blijven passen. Wijzigingsbeheer is de routine die dat vóór de verandering regelt.',
         },
         {
-          q: 'Waarom zijn tijdelijke wijzigingen extra riskant?',
-          options: ['Ze slaan de beoordeling over en blijven dan', 'Ze zijn meestal groter dan blijvende wijzigingen', 'De wet verbiedt tijdelijke wijzigingen', 'Ze hebben twee handtekeningen nodig in plaats van één'],
+          q: 'Waarom zijn tijdelijke wijzigingen in een fabriek extra riskant, vergeleken met blijvende?',
+          options: ['Ze slaan de beoordeling over en blijven dan', 'Ze zijn meestal groter dan blijvende wijzigingen', 'De wet verbiedt tijdelijke wijzigingen', 'Ze worden strenger gecontroleerd dan blijvende wijzigingen'],
           answer: 'Ze slaan de beoordeling over en blijven dan',
           why: 'De tijdelijke bypassleiding van Flixborough is het klassieke voorbeeld. Een einddatum en een eigenaar houden “tijdelijk” eerlijk.',
         },
         {
-          q: 'Wat is een opstartcontrole?',
+          q: 'Hoe past een opstartcontrole in het wijzigingsbeheer, vlak voordat mensen in de nieuwe situatie werken?',
           options: ['De goedkeuring van het budget voordat een project start', 'De kick-off waarin het kaizenteam elkaar ontmoet', 'Een proefrun van de nieuwe layout zonder mensen erbij', 'Een rondgang die de acties checkt vóór de livegang'],
           answer: 'Een rondgang die de acties checkt vóór de livegang',
           why: 'Die bewijst dat de acties uit de risicobespreking klaar zijn voordat mensen in de nieuwe situatie werken.',
         },
         {
           q: 'Welke verandering in een slankere organisatie kan een barrière weghalen die nooit op papier stond?',
-          options: ['De looppaden in een felle kleur verven', 'Een visueel bord toevoegen aan het dagstartoverleg', 'De chef schrappen die de vergrendelingen controleerde', 'De koffieautomaat dichter bij de productielijn zetten'],
+          options: ['De looppaden in een felle kleur verven', 'De ploegoverdracht vastleggen op een magneetbord', 'De chef schrappen die de vergrendelingen controleerde', 'De koffieautomaat dichter bij de productielijn zetten'],
           answer: 'De chef schrappen die de vergrendelingen controleerde',
           why: 'Mensen werken vaak als barrière zonder dat het ergens staat. Veranderingen in bezetting horen in de wijzigingstoets.',
         },
@@ -298,7 +298,7 @@ export default {
       pre: [
         {
           q: 'Een verpakkingsmachine staat stil en de noodstop (de rode paddenstoelknop) is ingedrukt. Kan een monteur nu veilig naar binnen grijpen om een opstopping weg te halen?',
-          options: ['Ja: de noodstop haalt alle energie van de machine', 'Ja, zolang een collega de hele tijd bij de knop blijft staan', 'Nee: stoppen is geen scheiden; eerst vergrendelen en meten', 'Alleen als de machine eerst is afgekoeld'],
+          options: ['Ja: de noodstop haalt de energie van de machine', 'Ja, zolang een collega de hele tijd bij de knop blijft staan', 'Nee: stoppen is geen scheiden; eerst vergrendelen en meten', 'Ja, als de machine eerst is afgekoeld'],
           answer: 'Nee: stoppen is geen scheiden; eerst vergrendelen en meten',
           why: 'Een noodstop kan door iemand anders worden teruggezet of falen, en hij haalt opgeslagen energie zoals luchtdruk of een opgeheven last er niet af.',
         },
@@ -318,25 +318,25 @@ export default {
       recall: [
         {
           q: 'Waarom is de noodstop indrukken niet genoeg voordat je in een machine grijpt?',
-          options: ['Hij is te traag voor een machine die op volle snelheid draait', 'Hij kan worden teruggezet of falen; opgeslagen energie blijft', 'Hij werkt alleen goed op machines die na 2006 zijn gebouwd', 'Bij een kleine machine is de noodstop wel genoeg'],
+          options: ['Hij is te traag voor een machine die op volle snelheid draait', 'Hij kan worden teruggezet of falen; opgeslagen energie blijft', 'Hij is pas verplicht op machines die na 2006 zijn gebouwd', 'Bij een kleine machine is de noodstop wel genoeg'],
           answer: 'Hij kan worden teruggezet of falen; opgeslagen energie blijft',
           why: 'Scheiden, een persoonlijk slot en opgeslagen energie ontladen maken de machine veilig om aan te werken.',
         },
         {
           q: 'Welke van deze is opgeslagen energie die je bij vergrendelen moet ontladen of blokkeren?',
-          options: ['De verfkleur van het machineframe', 'Een stoter die door oliedruk omhoog blijft', 'De productieplanning die in de machine staat', 'De verlichting boven de machine in de productiehal'],
+          options: ['De snelheid die de operator op het paneel heeft ingesteld', 'Een stoter die door oliedruk omhoog blijft', 'De productieplanning die in de machine staat', 'De verlichting boven de machine in de productiehal'],
           answer: 'Een stoter die door oliedruk omhoog blijft',
           why: 'Als de druk wegvalt of een klep verschuift, valt de stoter. Die moet je mechanisch blokkeren en drukloos maken.',
         },
         {
           q: 'Wat is de stap nadat je de energie hebt gescheiden en de opgeslagen energie hebt ontladen?',
-          options: ['Meteen beginnen, nu de scheidingen nog vers zijn', 'Energieloos controleren: starten proberen en meters lezen', 'De sloten eraf halen zodat de ploeg vrij kan bewegen', 'Het logboek tekenen, zodat de volgende ploeg het ook weet'],
+          options: ['Beginnen met het werk en het meten later doen', 'Energieloos controleren: starten proberen en meters lezen', 'De sloten eraf halen zodat de ploeg vrij kan bewegen', 'Het logboek tekenen, zodat de volgende ploeg het ook weet'],
           answer: 'Energieloos controleren: starten proberen en meters lezen',
           why: 'Je bewijst dat hij dood is in plaats van het aan te nemen. Een verkeerde schakelaar of een tweede bron komt hier boven.',
         },
         {
           q: 'Vier mensen werken aan een lijn die met een groepsslotkast is vergrendeld. Wie hangt er een persoonlijk slot op de slotkast?',
-          options: ['Alleen de teamleider, namens de hele ploeg', 'Alleen degene die de lijn heeft gescheiden', 'Elk van de vier, met een eigen slot', 'Niemand: de afgesloten slotkast is genoeg'],
+          options: ['De teamleider, die verantwoordelijk is voor de hele ploeg', 'Alleen degene die de lijn heeft gescheiden', 'Elk van de vier, met een eigen slot', 'Niemand: de afgesloten slotkast is genoeg'],
           answer: 'Elk van de vier, met een eigen slot',
           why: 'Dan kan de lijn pas weer aan als de laatste zijn eigen slot eraf heeft gehaald.',
         },
@@ -368,7 +368,7 @@ export default {
       pre: [
         {
           q: 'Tijdens een bezoek nodigt een engineer je uit om een kast in een laagspanningsinstallatie (tot 1.000 V wisselspanning) open te doen en naar de bedrading te kijken. Wat doe je?',
-          options: ['Hem zelf rustig en voorzichtig opendoen', 'Hem opendoen, maar alleen met isolerende handschoenen', 'Hem opendoen zodra de hoofdschakelaar uit staat', 'Bedanken: een aangewezen persoon opent hem, jij kijkt'],
+          options: ['Hem zelf opendoen, de engineer staat er immers bij', 'Hem opendoen, met isolerende handschoenen aan', 'Hem opendoen zodra de hoofdschakelaar uit staat', 'Bedanken: een aangewezen persoon opent hem, jij kijkt'],
           answer: 'Bedanken: een aangewezen persoon opent hem, jij kijkt',
           why: 'Handschoenen of een uitgeschakelde hoofdschakelaar maken je niet vakbekwaam of aangewezen. Jouw werk is kijken en vragen, niet aanraken.',
         },
@@ -400,13 +400,13 @@ export default {
         },
         {
           q: 'Een monteur is vakkundig, maar heeft geen schriftelijke aanwijzing van de werkgever voor deze installatie. Mag hij er als VP, vakbekwaam persoon, aan werken?',
-          options: ['Ja: kunde en ervaring zijn wat uiteindelijk telt', 'Nee: hij heeft de schriftelijke aanwijzing nodig', 'Ja, zolang een collega het goedvindt', 'Ja, als hij een geldig VCA-diploma heeft'],
+          options: ['Ja: kunde en ervaring zijn wat uiteindelijk telt', 'Nee: hij heeft de schriftelijke aanwijzing nodig', 'Ja, als een collega schriftelijk bevestigt dat hij vakkundig is', 'Ja, als hij een geldig VCA-diploma heeft'],
           answer: 'Nee: hij heeft de schriftelijke aanwijzing nodig',
           why: 'De aanwijzing maakt hem VP voor dat werk, niet zijn kunde alleen.',
         },
         {
           q: 'Wat is het verschil tussen een VP en een VOP?',
-          options: ['Een VOP is de hogere rol en stuurt de VP aan', 'Een VP beoordeelt de risico’s; een VOP doet vaste taken', 'Geen: de twee namen betekenen precies hetzelfde', 'Een VP werkt alleen aan hoogspanning, een VOP aan laagspanning'],
+          options: ['Een VOP heeft meer ervaring dan een VP en mag meer', 'Een VP beoordeelt de risico’s; een VOP doet vaste taken', 'Het zijn twee namen voor dezelfde rol in een andere norm', 'Een VP werkt aan hoogspanning, een VOP aan laagspanning'],
           answer: 'Een VP beoordeelt de risico’s; een VOP doet vaste taken',
           why: 'Een VOP doet een vaste taak goed; een VP kan een situatie beoordelen die niet standaard is.',
         },
@@ -438,7 +438,7 @@ export default {
       pre: [
         {
           q: 'Voor welke klus in een fabriek is het meest waarschijnlijk een schriftelijke werkvergunning nodig?',
-          options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Een printercartridge vervangen op het planningskantoor', 'Met een gast in bezoekershesje over de vloer lopen', 'Een werkinstructie bijwerken op de gedeelde schijf'],
+          options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Het vloeistofpeil van een machine controleren tijdens de ronde', 'Met een gast in bezoekershesje over de vloer lopen', 'Een werkinstructie bijwerken op de gedeelde schijf'],
           answer: 'Lassen naast een tank waar brandbare vloeistof in zat',
           why: 'Heet werk bij brandbare resten is niet-routinematig en kan brand of een explosie veroorzaken, en daar zijn vergunningen precies voor.',
         },
@@ -460,12 +460,12 @@ export default {
       recall: [
         {
           q: 'Wie bevestigt op een werkvergunning dat het gebied klaar is voor de klus?',
-          options: ['De houder, meestal de ploegleider', 'De afgever, vaak van de operatie', 'De inkoopafdeling van de klant', 'Iedereen uit de ploeg die tekent'],
+          options: ['De houder, meestal de ploegleider', 'De afgever, vaak van de operatie', 'De veiligheidskundige, bij de dienststart', 'Iedereen uit de ploeg die tekent'],
           answer: 'De afgever, vaak van de operatie',
           why: 'De afgever gaat over het gebied en de scheidingen; de houder neemt de vergunning aan en geeft de ploeg instructie.',
         },
         {
-          q: 'Op welke momenten gaan vergunningsystemen het vaakst mis?',
+          q: 'Op welke momenten gaan vergunningsystemen in een fabriek met meerdere ploegen het vaakst mis?',
           options: ['Als de vergunning wordt geprint en gekopieerd', 'Bij de dienstwissel en bij het teruggeven', 'Bij het uitdelen van de PBM aan de hele ploeg', 'In de lunchpauze, als het gebied leeg is'],
           answer: 'Bij de dienstwissel en bij het teruggeven',
           why: 'Informatie raakt kwijt tussen mensen. Piper Alpha is het klassieke voorbeeld van een vergunning die bij de dienstwissel niet werd doorgegeven.',
@@ -531,8 +531,8 @@ export default {
       said: 'Wat engineers zeggen: “Wat is de invallende energie op dit veld, en kunnen we het van buiten schakelen?”',
       recall: [
         {
-          q: 'Wat is de vlambooggrens?',
-          options: ['Waar de energie tot zo’n 1,2 cal/cm² zakt', 'Het hek dat de rand van het stationsterrein markeert', 'De afstand die een ploeg houdt van een spanningsloze kabel', 'De lijn op de vloer waar alleen de IV overheen mag'],
+          q: 'Een ploeg werkt bij een schakelveld en wil weten tot waar een vlamboog nog een brandwond kan geven. Wat is de vlambooggrens?',
+          options: ['Waar de energie tot zo’n 1,2 cal/cm² zakt', 'De afstand waarop de beveiliging de boog afschakelt', 'De afstand die een ploeg houdt van een spanningsloze kabel', 'De lijn op de vloer die de IV heeft aangegeven voor bezoekers'],
           answer: 'Waar de energie tot zo’n 1,2 cal/cm² zakt',
           why: 'Binnen die afstand kan iemand zonder bescherming een tweedegraads brandwond oplopen door een vlamboog.',
         },
@@ -546,13 +546,13 @@ export default {
         },
         {
           q: 'Wat mag een ploeg zonder opleiding voor werken onder spanning in de zone voor werken onder spanning?',
-          options: ['Er werken, zolang ze vlamboogwerende kleding dragen', 'Er werken als een vakbekwaam persoon meekijkt', 'Er even in om een meter af te lezen', 'Niks: alleen opgeleide ploegen gaan erin'],
+          options: ['Er werken, zolang ze vlamboogwerende kleding dragen', 'Er werken als een vakbekwaam persoon meekijkt', 'Er even in voor een controle, als de IV het goedvindt', 'Niks: alleen opgeleide ploegen gaan erin'],
           answer: 'Niks: alleen opgeleide ploegen gaan erin',
           why: 'Wie in die zone komt, werkt onder spanning, en dat vraagt speciale opleiding, gereedschap en procedures.',
         },
         {
-          q: 'Waar staat vlamboogwerende kleding in de arbeidshygiënische strategie?',
-          options: ['Technische maatregel, want hij is getest', 'Weghalen, want hij voorkomt de brandwond', 'PBM, de laatste verdedigingslinie', 'Organisatorisch, want een regel schrijft hem voor'],
+          q: 'Een bedrijf koopt vlamboogwerende kleding voor de ploeg bij het schakelveld. Waar staat dat in de arbeidshygiënische strategie?',
+          options: ['Technische maatregel, want hij is getest', 'Weghalen, want hij voorkomt de brandwond', 'PBM, de laatste verdedigingslinie', 'Organisatorisch, want de ploeg krijgt een instructie'],
           answer: 'PBM, de laatste verdedigingslinie',
           why: 'Hij beschermt één persoon, en alleen als hij gedragen wordt en de juiste waarde heeft. Spanningsloos werken of op afstand schakelen komt eerst.',
         },
@@ -621,7 +621,7 @@ export default {
         },
         {
           q: 'Wat vertelt een omzeilde afscherming je meestal?',
-          options: ['De operators geven niks om veiligheid', 'De machine is te oud om nog te draaien', 'De afscherming zit het werk in de weg', 'De veiligheidsregels zijn hier te streng'],
+          options: ['De operators geven niks om veiligheid', 'De afscherming is te oud en moet worden vervangen', 'De afscherming zit het werk in de weg', 'De operators kennen de werking van de afscherming niet'],
           answer: 'De afscherming zit het werk in de weg',
           why: 'Mensen omzeilen afschermingen om het werk gedaan te krijgen. Los de reden op, en houd de afscherming.',
         },
@@ -692,7 +692,7 @@ export default {
         },
         {
           q: 'Waarom meet je een stoptijd in plaats van hem uit de catalogus te halen?',
-          options: ['De catalogus geeft de waarde altijd in inches', 'De wet eist dat je hem elke week meet', 'Remmen slijten, dus de echte tijd kan groeien', 'De catalogus noemt alleen de reactietijd'],
+          options: ['De catalogus geeft een gemiddelde over de machinetypen van de maker', 'De wet eist dat de leverancier hem meet', 'Remmen slijten, dus de echte tijd kan groeien', 'De catalogus noemt de reactietijd van de beveiliging, niet de stoptijd'],
           answer: 'Remmen slijten, dus de echte tijd kan groeien',
           why: 'Een langere stoptijd betekent dat de beveiliging te dichtbij kan staan om de machine op tijd te stoppen.',
         },
@@ -723,7 +723,7 @@ export default {
       pre: [
         {
           q: 'Een deurschakelaar van een robotcel is aangesloten op de gewone PLC die ook de productie stuurt. Wat is het belangrijkste probleem?',
-          options: ['De PLC is te traag om een deurschakelaar te lezen', 'Deurschakelaars mogen alleen op persen', 'De PLC is niet gebouwd en getest voor veiligheid', 'Niks, zolang de PLC een goede back-upbatterij heeft'],
+          options: ['De PLC is te traag om een deurschakelaar te lezen', 'Een deurschakelaar hoort op een aparte voeding te zitten', 'De PLC is niet gebouwd en getest voor veiligheid', 'Niks, zolang de PLC zelf regelmatig wordt getest'],
           answer: 'De PLC is niet gebouwd en getest voor veiligheid',
           why: 'Een veiligheidsfunctie draait op een veiligheidsrelais of veiligheids-PLC, ontworpen en getest om veilig te falen.',
         },
@@ -744,20 +744,20 @@ export default {
       said: 'Wat veiligheidskundigen zeggen: “Vereist PL d, prima. Laat me nu het behaalde PL en het validatierapport zien.”',
       recall: [
         {
-          q: 'Wat beschrijft categorie 3 in ISO 13849-1?',
-          options: ['Eén kanaal van beproefde onderdelen', 'Eén kanaal met een periodieke test', 'Twee kanalen; één fout neemt de functie niet weg', 'Twee kanalen waarin fouten zich nooit kunnen opstapelen'],
+          q: 'Welk ontwerp van een veiligheidsfunctie beschrijft categorie 3 in ISO 13849-1, en wat betekent dat voor een enkele fout?',
+          options: ['Eén kanaal van beproefde onderdelen', 'Eén kanaal met een periodieke test', 'Twee kanalen; één fout neemt de functie niet weg', 'Twee kanalen waarin fouten zich niet kunnen opstapelen'],
           answer: 'Twee kanalen; één fout neemt de functie niet weg',
           why: 'Categorie 4 is die waarin fouten zich niet kunnen opstapelen; categorieën B, 1 en 2 hebben één kanaal.',
         },
         {
-          q: 'Wat is diagnostische dekking?',
+          q: 'Een ontwerper noemt de diagnostische dekking van een veiligheidsfunctie hoog. Wat betekent dat?',
           options: ['Het deel van de gevaarlijke fouten dat het ontdekt', 'Het aantal veiligheidsfuncties dat op één machine draait', 'De tijd tot er een gevaarlijk falen optreedt, in jaren', 'Het deel van de machine dat achter afschermingen zit'],
           answer: 'Het deel van de gevaarlijke fouten dat het ontdekt',
           why: 'De tijd tot een gevaarlijk falen is MTTFd; diagnostische dekking gaat over fouten ontdekken.',
         },
         {
           q: 'Een aannemer past de software van een veiligheidsfunctie aan. Wat moet er gebeuren voordat de machine weer draait?',
-          options: ['Een nieuwe CE-markering voor de machine', 'Een notitie in het onderhoudslogboek van de machine', 'Validatie van de aangepaste veiligheidsfunctie', 'Een proefrun op volle productiesnelheid gedurende één dienst'],
+          options: ['Een nieuwe CE-markering voor de machine', 'Een notitie in het onderhoudslogboek van de machine', 'Validatie van de aangepaste veiligheidsfunctie', 'Een proefrun van de machine onder toezicht van de veiligheidskundige'],
           answer: 'Validatie van de aangepaste veiligheidsfunctie',
           why: 'Een wijziging kan de functie of haar PL breken. Alleen een nieuwe validatie laat zien dat ze nog klopt.',
         },
@@ -795,7 +795,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek koppelt twee machines met CE-markering via een transportband en één gedeelde besturing. Wat klopt?',
-          options: ['De twee CE-markeringen dekken de lijn automatisch', 'Alleen de transportband heeft nu een eigen CE-markering nodig', 'De lijn heeft misschien een eigen conformiteitsbeoordeling nodig', 'CE-markering doet er niet meer toe zodra machines in gebruik zijn'],
+          options: ['De twee CE-markeringen dekken de lijn automatisch', 'De transportband heeft nu een eigen CE-markering nodig', 'De lijn heeft misschien een eigen conformiteitsbeoordeling nodig', 'CE-markering doet er niet meer toe zodra machines in gebruik zijn'],
           answer: 'De lijn heeft misschien een eigen conformiteitsbeoordeling nodig',
           why: 'Machines die gekoppeld zijn en samen worden bestuurd, kunnen een nieuw samenstel vormen, met eigen risico’s op de koppelpunten.',
         },
@@ -822,8 +822,8 @@ export default {
           why: 'Ze trad in 2023 in werking, met een overgangstermijn tot 20 januari 2027.',
         },
         {
-          q: 'Wie geldt na een substantiële wijziging als fabrikant?',
-          options: ['Wie de wijziging uitvoerde', 'De oorspronkelijke maker, altijd', 'De aangemelde instantie die het controleert', 'De nationale arbeidsinspectie'],
+          q: 'Een bedrijf bouwt een machine substantieel om voor eigen gebruik. Wie geldt daarna als fabrikant van de gewijzigde machine?',
+          options: ['Wie de wijziging uitvoerde', 'De oorspronkelijke maker, want die zette de CE-markering', 'De aangemelde instantie die de wijziging beoordeelt', 'De leverancier van de onderdelen die zijn vervangen'],
           answer: 'Wie de wijziging uitvoerde',
           why: 'Die persoon of dat bedrijf krijgt alle plichten van een fabrikant voor de gewijzigde machine.',
         },
@@ -834,8 +834,8 @@ export default {
           why: 'Elke machine in gebruik moet aan de minimumeisen voor arbeidsmiddelen voldoen, hoe oud ook.',
         },
         {
-          q: 'Welke wijziging telt het meest waarschijnlijk als substantiële wijziging?',
-          options: ['Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn', 'Een versleten motor vervangen door een identieke van dezelfde maker', 'Het machineframe overschilderen', 'De opmaak van de gebruiksaanwijzing bijwerken'],
+          q: 'Een fabriek past een machine aan. Welke wijziging telt het meest waarschijnlijk als substantiële wijziging?',
+          options: ['Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn', 'Een versleten motor vervangen door een identieke van dezelfde maker', 'Een slijtdeel vervangen door een gelijkwaardig deel van een ander merk', 'De opmaak van de gebruiksaanwijzing bijwerken'],
           answer: 'Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn',
           why: 'Dat geeft een hoger risico dat nieuwe beschermende maatregelen vraagt. Eén-op-één vervangen doet dat niet.',
         },
@@ -886,25 +886,25 @@ export default {
       recall: [
         {
           q: 'Wat is een bijna-ongeval?',
-          options: ['Een ongeval met alleen licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een inspectie zonder bevindingen', 'Een levering die net te laat kwam'],
+          options: ['Een ongeval met licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een inspectie zonder bevindingen', 'Een storing die de productie een uur stilzette'],
           answer: 'Iets wat schade had kunnen doen, maar dat niet deed',
           why: 'Het bevat dezelfde lessen als een ongeval, zonder dat er iemand gewond raakt.',
         },
         {
           q: 'Waarom bewijzen lage cijfers voor licht letsel niet dat er geen ernstige ongevallen gaan gebeuren?',
-          options: ['Omdat licht letsel vaak helemaal niet wordt geregistreerd', 'Omdat ernstige vaak andere oorzaken hebben', 'Omdat letselcijfers toch altijd en overal fout zijn', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
+          options: ['Omdat licht letsel vaak helemaal niet wordt geregistreerd', 'Omdat ernstige vaak andere oorzaken hebben', 'Omdat letselcijfers vaak te laat worden doorgegeven', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
           answer: 'Omdat ernstige vaak andere oorzaken hebben',
           why: 'Texas City had goede cijfers voor persoonlijk letsel. Ernstige risico’s vragen hun eigen aandacht.',
         },
         {
           q: 'Welk arbeidsongeval moet een werkgever in Nederland direct melden bij de Nederlandse Arbeidsinspectie?',
-          options: ['Elk ongeval, ook een schram op een hand', 'Dood, blijvend letsel of een ziekenhuisopname', 'Alleen ongevallen waarbij een aannemer gewond raakte', 'Alleen dodelijke ongevallen, verder niets'],
+          options: ['Een ongeval waarbij de bedrijfshulpverlener moest helpen', 'Dood, blijvend letsel of een ziekenhuisopname', 'Een ongeval waarbij iemand een dag of langer verzuimt', 'Een ongeval met dodelijke afloop; de rest hoeft niet gemeld'],
           answer: 'Dood, blijvend letsel of een ziekenhuisopname',
           why: 'Dat is de meldplicht uit artikel 9 van de Arbowet.',
         },
         {
           q: 'Wat doet een just culture?',
-          options: ['Nooit iemand ergens verantwoordelijk voor houden', 'Leren van fouten, optreden tegen roekeloosheid', 'Elke fout straffen als voorbeeld voor de rest van de ploeg', 'Elk incident overlaten aan HR'],
+          options: ['Fouten vergeven zodat niemand zich verantwoordelijk hoeft te voelen', 'Leren van fouten, optreden tegen roekeloosheid', 'Fouten straffen als voorbeeld voor de rest van de ploeg', 'Incidenten overlaten aan HR, die over de gevolgen beslist'],
           answer: 'Leren van fouten, optreden tegen roekeloosheid',
           why: 'Mensen blijven melden als eerlijke fouten niet worden gestraft, terwijl roekeloos gedrag wel wordt aangepakt.',
         },
@@ -936,7 +936,7 @@ export default {
       pre: [
         {
           q: 'Een operator raakt met zijn hand bekneld als hij een opstopping weghaalt. In het conceptrapport staat: “Oorzaak: menselijke fout. Actie: opnieuw trainen.” Wat is de grootste zwakte?',
-          options: ['Het is te kort om door de inspectie geaccepteerd te worden', 'Het noemt de operator in plaats van het machinetype', 'Het is te snel na het incident geschreven', 'Het stopt bij de persoon, met de zwakste oplossing'],
+          options: ['Het noemt geen datum waarop de actie klaar moet zijn', 'Het noemt de operator in plaats van het machinetype', 'Het is te snel na het incident geschreven', 'Het stopt bij de persoon, met de zwakste oplossing'],
           answer: 'Het stopt bij de persoon, met de zwakste oplossing',
           why: 'Waarom was erin grijpen logisch, en waarom kon een hand er überhaupt bekneld raken? Opnieuw trainen staat onderaan de arbeidshygiënische strategie.',
         },
@@ -956,19 +956,19 @@ export default {
       recall: [
         {
           q: 'Wat is lokale rationaliteit?',
-          options: ['Mensen doen wat op dat moment voor hen logisch is', 'Elke afdeling stelt eigen veiligheidsregels en doelen op', 'Regels moeten altijd aan de lokale en landelijke wet worden aangepast', 'Onderzoek gebeurt alleen door lokaal personeel'],
+          options: ['Mensen doen wat op dat moment voor hen logisch is', 'Een afdeling stelt eigen veiligheidsregels en doelen op', 'Regels worden aangepast aan de lokale en landelijke wet', 'Onderzoek wordt gedaan door lokaal personeel'],
           answer: 'Mensen doen wat op dat moment voor hen logisch is',
           why: 'Begrijpen waarom iets logisch was, laat zien wat in het systeem mensen die kant op duwde.',
         },
         {
           q: 'Wat is wijsheid achteraf in een onderzoek?',
-          options: ['Alleen kijken naar wat er in het laatste uur gebeurde', 'De oudste getuige meer geloven dan de jongste', 'Signalen duidelijk vinden als je de afloop kent', 'Het rapport schrijven voordat de tijdlijn af is'],
+          options: ['Kijken naar wat er in het laatste uur gebeurde', 'De getuigen in een andere volgorde ondervragen', 'Signalen duidelijk vinden als je de afloop kent', 'Het rapport schrijven voordat de tijdlijn af is'],
           answer: 'Signalen duidelijk vinden als je de afloop kent',
           why: 'De betrokkenen kenden de afloop niet. Wie hen beoordeelt met wat je nu weet, mist de echte oorzaken.',
         },
         {
           q: 'Welke actie uit een onderzoek is het sterkst?',
-          options: ['Een vaste houder die het mes afgedekt houdt', 'Iedereen opnieuw trainen op de veilige werkwijze voor de taak', 'Een poster die mensen aan voorzichtigheid herinnert', 'Een aantekening in het personeelsdossier'],
+          options: ['Een vaste houder die het mes afgedekt houdt', 'Iedereen opnieuw trainen op de veilige werkwijze voor de taak', 'Een poster die mensen aan voorzichtigheid herinnert', 'Een gesprek met de operator over zijn aandacht'],
           answer: 'Een vaste houder die het mes afgedekt houdt',
           why: 'Die verandert de machine, dus hij werkt wat mensen ook doen. Training en posters zijn zwakker; schuld is geen oplossing.',
         },
@@ -1005,7 +1005,7 @@ export default {
       pre: [
         {
           q: 'Een bedrijf betaalt een teambonus voor elke maand zonder verzuimongeval. Wat is het grootste risico?',
-          options: ['Letsel en bijna-ongevallen blijven ongemeld', 'De bonus kost uiteindelijk meer dan de ongevallen', 'Teams concurreren te hard op productie', 'Het maandcijfer is te lastig uit te rekenen'],
+          options: ['Letsel en bijna-ongevallen blijven ongemeld', 'De bonus kost uiteindelijk meer dan de ongevallen', 'Teams concurreren te hard op productie', 'Het bonusbedrag is te laag om het gedrag te sturen'],
           answer: 'Letsel en bijna-ongevallen blijven ongemeld',
           why: 'Het cijfer verbetert terwijl de risico’s blijven. De fabriek verliest haar vroege waarschuwingen.',
         },
@@ -1080,7 +1080,7 @@ export default {
       pre: [
         {
           q: 'Wat bestudeert Safety-II, zoals Hollnagel het bedoelt, vooral?',
-          options: ['Alleen de ongevallen met de ernstigste afloop', 'De veiligheidsregels die in elk afzonderlijk land gelden', 'Hoe normaal werk goed gaat bij wisselende omstandigheden', 'De karaktertrekken van werknemers die altijd voorzichtig zijn'],
+          options: ['De ongevallen met de ernstigste afloop', 'De verschillen tussen de procedures van twee afdelingen', 'Hoe normaal werk goed gaat bij wisselende omstandigheden', 'De karaktertrekken van werknemers die voorzichtig zijn'],
           answer: 'Hoe normaal werk goed gaat bij wisselende omstandigheden',
           why: 'Safety-II kijkt naar alledaags werk en hoe mensen zich aanpassen om het te laten lukken, naast leren van wat misgaat.',
         },
@@ -1101,7 +1101,7 @@ export default {
       said: 'Wat veiligheidsleiders zeggen: “Vertel me hoe de klus echt gaat. Ik ken liever het verschil dan dat we doen alsof het er niet is.”',
       recall: [
         {
-          q: 'Wat is work-as-done?',
+          q: 'Een auditor leest de procedure en ziet de operator anders werken. Wat is dan work-as-done?',
           options: ['Hoe het werk echt gaat op de vloer', 'Hoe de procedure zegt dat het werk moet gaan', 'Hoe de planner het werk in uren schatte', 'Hoe de auditor het werk vorig jaar scoorde'],
           answer: 'Hoe het werk echt gaat op de vloer',
           why: 'Work-as-imagined is de procedure en de planning; in het verschil tussen de twee begint het leren.',
@@ -1113,14 +1113,14 @@ export default {
           why: 'Reactief handelt na ongevallen; proactief en generatief werken vooruit; pathologisch maakt het niet uit.',
         },
         {
-          q: 'Welke vraag hoort bij een herstelgerichte just culture?',
-          options: ['Welke regel is overtreden, en door wie?', 'Hoe zwaar moet de sanctie zijn?', 'Welke afdeling betaalt de schade?', 'Wie is geraakt, en wat hebben ze nodig?'],
+          q: 'Na een incident met schade onderzoekt een fabriek de fout. Welke vraag hoort bij een herstelgerichte just culture?',
+          options: ['Welke regel is overtreden, en door wie?', 'Welke straf past bij de ernst van de schade?', 'Welke afdeling betaalt de schade?', 'Wie is geraakt, en wat hebben ze nodig?'],
           answer: 'Wie is geraakt, en wat hebben ze nodig?',
           why: 'Overtreden regels en sancties zijn vergeldende vragen. Herstelgericht kijkt naar schade, behoeften en verplichtingen.',
         },
         {
           q: 'Een manager zegt dat Safety-II betekent dat de fabriek wat barrières kan schrappen, want “mensen passen zich toch aan”. Wat klopt daar niet aan?',
-          options: ['Safety-II vult Safety-I aan; barrières blijven', 'Niks: mensen die zich aanpassen maken barrières overbodig', 'Safety-II geldt alleen voor luchtvaart en ziekenhuizen', 'Barrières mogen pas na een ISO-audit weg'],
+          options: ['Safety-II vult Safety-I aan; barrières blijven', 'Niks: mensen die zich aanpassen maken barrières overbodig', 'Safety-II is bedoeld voor luchtvaart en ziekenhuizen', 'Barrières mogen pas na een ISO-audit weg'],
           answer: 'Safety-II vult Safety-I aan; barrières blijven',
           why: 'Hollnagel ziet de twee als aanvullend. Leren van wat goed gaat is geen reden om bescherming weg te halen.',
         },
