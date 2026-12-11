@@ -1116,7 +1116,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .path-stop .ico { position: relative; width: 16px; height: 16px; }
 .path-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 @media (hover: hover) { .path-stop.s-todo:hover::before { border-color: var(--accent); } }
-.path-label { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.02em; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.path-label { font-size: var(--text-xs); line-height: 1.15; letter-spacing: -0.05em; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
 .path-stop.s-next + .path-label { color: var(--ink); }
 .path-next { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-dark); }
 /* v17 Task 19: the info button under a level stop (pulled up over the label's spare space; the target stays 44 px), and the opener cards. */
