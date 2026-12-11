@@ -184,10 +184,10 @@ export default {
           why: 'Het gewicht telt het werk dat op de taak wacht. Plaats je zo’n taak laat, dan kan al dat werk ook pas laat.',
         },
         {
-          q: 'De werkinhoud gedeeld door de geplande cyclustijd per station komt op 5,6 stations. Wat plan je?',
-          options: ['6 stations, want je kunt geen 0,6 station bouwen en met 5 raken ze overbelast', '5 stations, want 5,6 ligt dichter bij 5 dan bij 6 en dat laatste stukje krijg je er wel in', '5,6 stations, met één operator die twee lijnen deelt', '7 stations, om op het laatste station ruimte voor een tweede cyclustijd te houden'],
-          answer: '6 stations, want je kunt geen 0,6 station bouwen en met 5 raken ze overbelast',
-          why: 'De uitkomst is een minimum en je rondt naar boven af: met 5 stations past het werk niet in de geplande cyclustijd. In de praktijk heb je vaak een station extra, omdat taken niet netjes te verdelen zijn.',
+          q: 'De werkinhoud gedeeld door de geplande cyclustijd per station komt op 5,6. Hoeveel stations heb je minimaal nodig?',
+          options: ['5 stations: 5,6 ligt dichter bij 5 en het laatste stukje krijg je er wel in', '5 stations: de laatste 0,6 vang je op doordat de operators iets sneller werken', '6 stations: met 5 past het werk niet in de geplande cyclustijd', '7 stations: een berekend minimum heeft nog een veiligheidsstation nodig'],
+          answer: '6 stations: met 5 past het werk niet in de geplande cyclustijd',
+          why: 'De uitkomst is een minimum en je rondt naar boven af: met 5 stations past het werk niet in de geplande cyclustijd. In de praktijk heb je soms nog een station extra, omdat taken niet netjes te verdelen zijn.',
         },
         {
           q: 'Een station zit volgens de balans op 44 seconden bij een geplande cyclustijd van 48. De operator loopt per product 6 meter naar een rek, en dat lopen staat niet in de taaktijden. Wat doe je eerst?',
@@ -251,10 +251,10 @@ export default {
           why: 'Geplande cyclustijd = 0,9 × 60 = 54 seconden; 330 / 54 = 6,1; naar boven afgerond zijn dat 7 operators.',
         },
         {
-          q: 'Eén lijn bouwt variant A (200 seconden werk) en variant B (300 seconden). Verkoop zegt dat de mix volgend kwartaal naar B kan schuiven. Welk getal vraag je om de bezetting te bepalen?',
-          options: ['Het verwachte aandeel van elke variant in het volume, om de werkinhoud te wegen', 'Het gemiddelde van 200 en 300 seconden, want de lijn bouwt beide', 'De werkinhoud van B alleen, want die is het langst en bepaalt het tempo', 'Het aantal varianten, want voor elke variant is een eigen operator nodig'],
-          answer: 'Het verwachte aandeel van elke variant in het volume, om de werkinhoud te wegen',
-          why: 'De bezetting volgt de gewogen werkinhoud: de mix bepaalt die. Een gewoon gemiddelde negeert de aantallen, en rekenen met alleen B geeft te veel mensen als A het grootste deel is.',
+          q: 'Eén lijn bouwt de varianten A (200 seconden werk) en B (300 seconden) door elkaar. Voor de bezetting balanceer je op de gewogen werkinhoud. Wat heb je nodig om die te wegen?',
+          options: ['Het gewone gemiddelde van 200 en 300 seconden, want de lijn bouwt beide', 'Het verwachte aandeel van elke variant in het volume, zodat je kunt wegen', 'De werkinhoud van B alleen, want de langste variant bepaalt het tempo', 'De volgorde waarin de varianten lopen, want de reeks bepaalt het gewicht'],
+          answer: 'Het verwachte aandeel van elke variant in het volume, zodat je kunt wegen',
+          why: 'De gewogen werkinhoud is het gemiddelde gewogen met de aantallen, dus je hebt het aandeel van elke variant nodig. Een gewoon gemiddelde negeert de aantallen en B alleen geeft te veel mensen als A het grootste deel is; de volgorde telt pas later, voor de achterstand.',
         },
         {
           q: 'Een mixed-model lijn is op de gewogen werkinhoud gebalanceerd, onder de takt. Toch loopt hij vast als er vijf zware varianten achter elkaar komen. Waarom?',
@@ -481,7 +481,7 @@ export default {
         },
         {
           q: 'De bottleneck keurt 3% af van wat hij bewerkt, door een fout die je vóór de bottleneck al kon zien. Waar sorteer je die fout uit?',
-          options: ['Vóór de bottleneck, zodat zijn tijd naar stukken gaat die goede producten worden', 'Na de bottleneck, waar de uitval toch al wordt gevonden', 'Aan het eind van de lijn, waar de output van de bottleneck wordt gecontroleerd', 'Op een willekeurige plek, want uitval kost hetzelfde waar je hem ook vindt'],
+          options: ['Na de bottleneck, waar het stuk meer waard is en de controle het meest oplevert', 'Aan het eind van de lijn, waar toch de hele output wordt gecontroleerd', 'Waar controleren het goedkoopst is, want uitval kost op een willekeurige stap evenveel', 'Vóór de bottleneck, zodat zijn tijd naar stukken gaat die goede producten worden'],
           answer: 'Vóór de bottleneck, zodat zijn tijd naar stukken gaat die goede producten worden',
           why: 'Een uur dat de bottleneck verliest, verliest de hele fabriek. Als je de fout er vóór uithaalt, werkt de bottleneck alleen aan stukken die verkocht worden.',
         },
@@ -533,10 +533,10 @@ export default {
       said: 'Wat engineers zeggen: “Op kostprijs lijkt die order verliesgevend, maar hij komt niet op de laser. Hij draait op de kantbank, en die heeft ruimte.”',
       recall: [
         {
-          q: 'Twee producten strijden om de bottleneck. Product P verkoopt voor €150 met €90 materiaal en kost daar 4 minuten; product Q verkoopt voor €100 met €30 materiaal en kost daar 7 minuten. Welk getal vraag je de engineer als eerste?',
-          options: ['De minuten die elk product op de bottleneck nodig heeft, om throughput per knelpuntminuut te vergelijken', 'De volledige kostprijs van elk product, inclusief overhead', 'De verkoopprijs van elk product, want de hoogste prijs wint', 'Het aantal operators op elk product'],
-          answer: 'De minuten die elk product op de bottleneck nodig heeft, om throughput per knelpuntminuut te vergelijken',
-          why: 'Bij een bottleneck vergelijk je throughput (prijs min materiaal) per minuut van het knelpunt. Hier geeft P €15 per minuut en Q ongeveer €10: P wint, ook al heeft Q de hogere marge per stuk.',
+          q: 'De bottleneck zit vol met verkochte orders. Product P levert meer throughput per stuk, maar Q heeft veel minder bottleneckminuten per stuk nodig. Hoe rangschik je ze voor de bottleneck?',
+          options: ['Op throughput per bottleneckminuut, wat Q best voor P kan zetten', 'Op throughput per stuk, want het hogere cijfer levert de fabriek meer op', 'Op volledige kostprijs, want het product met de laagste kostprijs wint', 'Op de marge per stuk, want de hoogste marge wint'],
+          answer: 'Op throughput per bottleneckminuut, wat Q best voor P kan zetten',
+          why: 'Bij een volle bottleneck rangschik je op throughput (prijs min materiaal) per knelpuntminuut. Een product met minder throughput per stuk maar veel minder minuten kan per bottleneckuur meer opleveren; de kostprijs weegt elk uur even zwaar.',
         },
         {
           q: 'De bottleneck maakt 30 stuks per uur, met €40 throughput per stuk. Een storing kost 2 uur die je niet kunt inhalen. Hoeveel throughput is de fabriek kwijt, in euro?',
@@ -689,10 +689,10 @@ export default {
           why: 'Verloren tijd is wat output kost. Veel korte stops kunnen meer tijd kosten dan één lange.',
         },
         {
-          q: 'Een machine liep 400 minuten bij een ideale cyclustijd van 20 seconden per stuk en de teller zegt 1.020 stuks. Die stuks hadden op ideale snelheid minder dan 400 minuten nodig. Waar is het verschil gebleven?',
-          options: ['In microstops en langzaam lopen die nooit op de stilstandlijst kwamen', 'In geplande pauzes, die al uit de looptijd zijn gehaald', 'In omstellingen, die de machine als stop registreert', 'In uitval, die de teller niet meetelt'],
-          answer: 'In microstops en langzaam lopen die nooit op de stilstandlijst kwamen',
-          why: 'Looptijd min de tijd die de stuks op ideale snelheid nodig hadden is het snelheidsverlies: korte stops en langzaam lopen. Ze zijn te kort om als stilstand te worden vastgelegd, dus ze blijven verborgen.',
+          q: 'Een machine liep 400 minuten bij een ideale cyclustijd van 20 seconden per stuk en de teller zegt 1.020 stuks. Op ideale snelheid hadden die stuks minder dan 400 minuten nodig. Waar is het verschil gebleven?',
+          options: ['In geplande pauzes, die al uit de looptijd van 400 minuten zijn gehaald', 'In omstellingen en storingen, die de besturing van de machine als stop vastlegt', 'In microstops en langzaam lopen die nooit op de stilstandlijst zijn gezet', 'In wachten op materiaal, dat de operators op de stilstandlijst boeken'],
+          answer: 'In microstops en langzaam lopen die nooit op de stilstandlijst zijn gezet',
+          why: 'Looptijd min de tijd die de stuks op ideale snelheid nodig hadden (1.020 × 20 s = 340 minuten) is het snelheidsverlies: 60 minuten korte stops en langzaam lopen. Die zijn te kort om als stilstand te worden vastgelegd, dus ze blijven verborgen.',
         },
         {
           q: 'In de stilstandregistratie is “overig” de grootste post, met 30% van de minuten. Wat doe je eerst?',
@@ -762,8 +762,8 @@ export default {
         },
         {
           q: 'Het standaardblad zegt 12 seconden per stuk. De lijn maakte 1.650 stuks in 300 minuten looptijd, waardoor de performance boven 100% uitkomt. Wat zegt dat?',
-          options: ['De standaard is te traag, dus het performancecijfer zegt niets tot hij is gecontroleerd', 'De lijn is zo goed dat de OEE ook boven 100% komt', 'De teller telde dubbel, dus de stuks moeten opnieuw worden geteld', 'De operators werken buiten de veilige snelheid van de machine'],
-          answer: 'De standaard is te traag, dus het performancecijfer zegt niets tot hij is gecontroleerd',
+          options: ['De lijn is uitstekend, dus het cijfer klopt en andere lijnen moeten hem kopiëren', 'De teller telde dubbel, dus de stuks moeten eerst opnieuw worden geteld', 'De operators lopen boven de veilige snelheid van de machine, wat een risico is', 'De ideale tijd op het blad is te traag, dus de standaard moet eerst worden gecontroleerd'],
+          answer: 'De ideale tijd op het blad is te traag, dus de standaard moet eerst worden gecontroleerd',
           why: 'Performance boven 100% betekent dat de lijn sneller is dan zijn ideale cyclustijd, en dat kan niet: de ideale tijd op het blad is fout of verouderd. Herstel de standaard voordat je een OEE vertrouwt.',
         },
         {
@@ -819,10 +819,10 @@ export default {
       said: 'Wat engineers zeggen: “Tien OEE-punten op de pers is een zesde machine. Die koop je niet voor de prijs van een SMED-workshop en een onderhoudsplan.”',
       recall: [
         {
-          q: 'Een machine heeft 80 geplande uren per week en een ideale snelheid van 40 stuks per uur. Je moet kiezen tussen een project dat de OEE met 1 punt verhoogt en een dat 1 geplande uur toevoegt. Welk getal vraag je om ze te vergelijken?',
-          options: ['De waarde van een goed stuk en de ideale output per geplande uur, om beide in stuks per week te zetten', 'De OEE van de beste machine van de fabriek, om het gat te zien', 'De investering voor de twee projecten', 'Het aantal operators op de machine'],
-          answer: 'De waarde van een goed stuk en de ideale output per geplande uur, om beide in stuks per week te zetten',
-          why: 'Eén OEE-punt is 1% van 80 × 40 = 3.200 ideale stuks. Een extra geplande uur levert 40 × de OEE. Ze zijn pas te vergelijken als ze in goede stuks per week staan.',
+          q: 'Een machine heeft 80 geplande uren per week en een ideale snelheid van 40 stuks per uur, dus één OEE-punt is 32 goede stuks per week waard. Wat controleer je voordat je er euro’s op zet?',
+          options: ['De OEE van de beste machine van de fabriek, om te zien hoe groot het gat is', 'Of de machine de bottleneck is, met verkochte orders die wachten', 'De jaarlijkse afschrijving van de machine, want de stuks moeten die dekken', 'De kostprijs per stuk, want de euro-waarde volgt daaruit'],
+          answer: 'Of de machine de bottleneck is, met verkochte orders die wachten',
+          why: 'Eén OEE-punt is 1% van 80 × 40 = 3.200 ideale stuks, dus 32 stuks. Ze leveren alleen omzet op als de machine de bottleneck is en er orders wachten; elders besparen ze uren, en dat is geld in kosten, niet in omzet.',
         },
         {
           q: 'De OEE gaat van 50% naar 60%, bij dezelfde geplande tijd. Met hoeveel procent stijgt de goede output?',
@@ -962,9 +962,9 @@ export default {
       recall: [
         {
           q: 'Intern omstelwerk kost één persoon 30 minuten. Nu doen twee mensen het samen, met een paar minuten extra afstemming per persoon. Wat verwacht je voor de tijd dat de machine stilstaat?',
-          options: ['Die daalt, maar met minder dan de helft, omdat de afstemming een deel van de winst opeet', 'Die halveert, want twee mensen doen het werk in de helft van de tijd', 'Die blijft gelijk, want de omstelling zelf is niet veranderd', 'Die stijgt, want twee mensen lopen elkaar in de weg'],
-          answer: 'Die daalt, maar met minder dan de helft, omdat de afstemming een deel van de winst opeet',
-          why: 'Twee mensen verdelen het werk, maar afstemming is een nieuwe taak voor beiden. In het voorbeeld gaat 30 minuten naar 19, niet naar 15. Werk splitsen geeft zelden een nette halvering.',
+          options: ['Die daalt, maar met minder dan de helft: de afstemming eet een deel van de winst op', 'Die halveert, omdat twee mensen hetzelfde werk in de helft van de tijd doen', 'Die blijft gelijk, omdat de werkinhoud van de omstelling niet is veranderd', 'Die stijgt, omdat twee mensen die afstemmen meer tijd nodig hebben dan één'],
+          answer: 'Die daalt, maar met minder dan de helft: de afstemming eet een deel van de winst op',
+          why: 'Twee mensen verdelen het werk, maar afstemming is een nieuwe taak voor beiden. Met bijvoorbeeld 4 minuten elk gaat 30 minuten naar 15 + 4 = 19, niet naar 15. Werk splitsen geeft zelden een nette halvering.',
         },
         {
           q: 'Een omstelling gaat van 50 naar 30 minuten. Er zijn 3 omstellingen per dag, 5 dagen per week. Hoeveel uur per week komt er vrij?',
@@ -1033,10 +1033,10 @@ export default {
       said: 'Wat engineers zeggen: “Die serie van 5.000 staat al sinds de invoering van het ERP-systeem. De omsteltijd is sindsdien gehalveerd.”',
       recall: [
         {
-          q: 'De EOQ-formule weegt omstelkosten per omstelling af tegen voorraadkosten per stuk per jaar. Een SMED-project verlaagt de omstelkosten per omstelling met 75%. Wat gebeurt er met de economische seriegrootte?',
-          options: ['Die daalt tot ongeveer de helft, want de seriegrootte volgt de wortel van de omstelkosten', 'Die daalt met 75%, gelijk op met de omstelkosten', 'Die blijft gelijk, want de voorraadkosten zijn niet veranderd', 'Die stijgt, want goedkopere omstellingen nodigen uit tot langere runs'],
-          answer: 'Die daalt tot ongeveer de helft, want de seriegrootte volgt de wortel van de omstelkosten',
-          why: 'EOQ = √(2 × vraag × omstelkosten / voorraadkosten). Een kwart van de omstelkosten geeft de helft van de serie. Goedkopere omstellingen betekenen kleinere series en minder voorraad.',
+          q: 'De EOQ-formule weegt de omstelkosten per omstelling af tegen de voorraadkosten per stuk per jaar. Een SMED-project verlaagt de omstelkosten per omstelling met 75%. Wat gebeurt er met de economische seriegrootte?',
+          options: ['Die daalt ook met 75%, omdat de seriegrootte meebeweegt met de omstelkosten', 'Die blijft gelijk, omdat de voorraadkosten per stuk niet zijn veranderd', 'Die halveert, omdat de seriegrootte de wortel van de omstelkosten volgt', 'Die stijgt, omdat goedkopere omstellingen langere series aantrekkelijk maken'],
+          answer: 'Die halveert, omdat de seriegrootte de wortel van de omstelkosten volgt',
+          why: 'EOQ = √(2 × D × S / H). Een kwart van de omstelkosten S geeft de helft van de serie, want √0,25 = 0,5. Goedkopere omstellingen betekenen kleinere series en minder voorraad.',
         },
         {
           q: 'Een machine heeft 75 uur per week beschikbaar en de productie vraagt 66 uur. Eén omstelling duurt 45 minuten. Hoeveel omstellingen passen er maximaal per week?',
@@ -1107,8 +1107,8 @@ export default {
       recall: [
         {
           q: 'Een machine heeft 15 uur per week over voor omstellen en draait tien producten op een productwiel. De directie wil dat elk product vaker langskomt. Welke hefboom helpt het meest?',
-          options: ['De omstelling korter maken, want dezelfde omsteluren geven dan meer rondes van het wiel', 'Producten aan het wiel toevoegen, want variatie vult de planning', 'De series langer maken, zodat een ronde langer duurt', 'De omstelluren naar het weekend verschuiven, zodat het wiel doordraait'],
-          answer: 'De omstelling korter maken, want dezelfde omsteluren geven dan meer rondes van het wiel',
+          options: ['De series langer maken, zodat een ronde meer van de producten maakt', 'De omstelling korter maken: dezelfde uren kopen dan meer rondes van het wiel', 'Meer producten op het wiel zetten, zodat een omstelling meer output dient', 'Op leverdatum plannen in plaats van in vaste volgorde, zodat producten komen als ze besteld zijn'],
+          answer: 'De omstelling korter maken: dezelfde uren kopen dan meer rondes van het wiel',
           why: 'Het wiel draait zo vaak als de omstelluren toelaten. Een kortere omstelling geeft meer omstellingen in dezelfde uren, dus een kortere EPEI. Meer producten of langere series maken het wiel trager.',
         },
         {

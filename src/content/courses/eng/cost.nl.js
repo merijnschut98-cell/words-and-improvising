@@ -187,10 +187,10 @@ export default {
           why: '€150.000 / 2.500 inspecties = €60 per inspectie.',
         },
         {
-          q: 'Je wilt een speciale order kosten met time-driven ABC. Welke twee getallen vraag je aan de afdeling?',
-          options: ['De jaarkosten van de afdeling en haar praktische capaciteit in tijd, voor een tarief per minuut', 'De jaarkosten van de afdeling en het aantal orders dat ze kreeg', 'De bezetting en het gemiddelde salaris, voor de kosten per persoon', 'De gewerkte uren van vorig jaar en de doeluren van volgend jaar'],
-          answer: 'De jaarkosten van de afdeling en haar praktische capaciteit in tijd, voor een tarief per minuut',
-          why: 'Time-driven ABC deelt de kosten van de afdeling door haar praktische capaciteit in minuten. De speciale order kost dan de minuten die hij duurt maal dat tarief.',
+          q: 'Je wilt een capaciteitskostentarief voor time-driven ABC. Welke twee getallen vraag je aan de afdeling?',
+          options: ['De jaarkosten en het aantal orders dat ze heeft behandeld', 'Het aantal medewerkers en de gemiddelde kosten per persoon', 'De uren die vorig jaar zijn gewerkt en de uren die volgend jaar zijn gepland', 'De jaarkosten en de praktische capaciteit die ze heeft, in minuten'],
+          answer: 'De jaarkosten en de praktische capaciteit die ze heeft, in minuten',
+          why: 'Time-driven ABC deelt de kosten van de afdeling door haar praktische capaciteit in minuten. Een order kost dan de minuten die hij duurt maal dat tarief.',
         },
         {
           q: 'Waarom deelt time-driven ABC de kosten van een afdeling door de praktische capaciteit, en niet door de uren die mensen zeggen bezig te zijn?',
@@ -476,8 +476,8 @@ export default {
       recall: [
         {
           q: 'Een onderdeel kost €60 om te maken. Verkoop zegt: “We willen 25% marge, dus tel er 25% bij op en bied €75.” Wat is daar mis mee?',
-          options: ['Dat is 20% marge op de prijs; 25% marge op de prijs vraagt een hogere offerte', 'Niets, want 25% bovenop de kosten is 25% marge', 'De offerte is te hoog, want marge reken je op kosten, niet op prijs', 'De marge moet twee keer van de prijs af'],
-          answer: 'Dat is 20% marge op de prijs; 25% marge op de prijs vraagt een hogere offerte',
+          options: ['Niets, want 25% bovenop de kostprijs is hetzelfde als 25% marge', 'Dat is 20% marge op de prijs; voor 25% marge is een hogere offerte nodig', 'De offerte is te hoog, want marge wordt over de kostprijs gerekend en niet over de prijs', 'Het is 25% marge op de kostprijs, dus de marge op de prijs is nog hoger'],
+          answer: 'Dat is 20% marge op de prijs; voor 25% marge is een hogere offerte nodig',
           why: 'De €15 winst op €75 is 20% van de prijs. Bij 25% marge op de prijs zijn de kosten 75% van de prijs, dus de offerte is €60 / 0,75 = €80. Opslag op kosten en marge op prijs zijn verschillende getallen.',
         },
         {
@@ -557,7 +557,7 @@ export default {
         },
         {
           q: 'Een productlijn heeft €120.000 dekkingsbijdrage, €70.000 directe vaste kosten (een eigen matrijs en een planner) en €90.000 toegerekende overhead. De directie wil weten wat stoppen met de lijn met de winst doet. Welke conclusie klopt niet?',
-          options: ['De €90.000 overhead verdwijnt met de lijn, dus de winst stijgt', 'De lijn levert zijn bijdrage in maar bespaart zijn directe vaste kosten', 'De toegerekende overhead blijft bij de fabriek en verschuift naar andere lijnen', 'De lijn verliest minder winst dan de bijdrage op zich doet vermoeden'],
+          options: ['De €90.000 overhead verdwijnt met de lijn, dus de winst stijgt', 'De lijn geeft haar dekkingsbijdrage op maar bespaart haar directe vaste kosten', 'De €90.000 overhead blijft bij de fabriek en komt op de andere lijnen terecht', 'Stoppen kost minder winst dan de bijdrage zelf doet vermoeden'],
           answer: 'De €90.000 overhead verdwijnt met de lijn, dus de winst stijgt',
           why: 'Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek verliest €120.000 − €70.000 = €50.000 winst. De foute conclusie ziet toerekening als besparing.',
         },
@@ -619,9 +619,9 @@ export default {
       said: 'Wat een controller zegt: “Afschrijving is geen geld dat de deur uit gaat. Laat me het kasgeld zien, jaar voor jaar, en wanneer het begint.”',
       recall: [
         {
-          q: 'Een compressor van €80.000 met een levensduur van 10 jaar en geen restwaarde bespaart €20.000 per jaar aan kasgeld. De controller zegt dat hij de winst met minder dan €20.000 per jaar verhoogt. Waarom?',
-          options: ['Afschrijving wordt als kost tegen de besparing geboekt, terwijl er in die jaren geen geld uitgaat', 'De rente op de lening wordt dubbel geboekt', 'Kasbesparingen worden tegen een dubbel tarief belast', 'De aanschafprijs wordt na het eerste jaar opnieuw als kost geboekt'],
-          answer: 'Afschrijving wordt als kost tegen de besparing geboekt, terwijl er in die jaren geen geld uitgaat',
+          q: 'Een compressor van €80.000 met 10 jaar levensduur en geen restwaarde bespaart €20.000 per jaar aan kasgeld. De controller zegt dat hij de winst vóór belasting per jaar met minder dan €20.000 verhoogt. Waarom?',
+          options: ['De besparing telt als winst zodra de machine is afbetaald', 'Kasbesparingen worden winst na belasting, en die neemt een groot deel', 'Afschrijving telt als kost tegen de besparing, terwijl er geen geld meer uitgaat', 'De besparing wordt één keer geboekt, aan het begin, niet in de latere jaren'],
+          answer: 'Afschrijving telt als kost tegen de besparing, terwijl er geen geld meer uitgaat',
           why: 'De €80.000 is in jaar nul betaald. De boekhouding spreidt dat als €8.000 afschrijving per jaar, dus de winst stijgt met €20.000 − €8.000 = €12.000, terwijl het kaseffect €20.000 per jaar is.',
         },
         {
@@ -776,8 +776,8 @@ export default {
         },
         {
           q: 'Een project brengt €40.000 op in jaar 1 en €60.000 in jaar 2, verdisconteerd tegen 10%. Een collega telt ze op en zegt dat het project vandaag €100.000 waard is. Wat klopt er niet?',
-          options: ['Het latere geld is vandaag minder waard, dus het totaal ligt lager dan €100.000', 'Niets, want beide bedragen zijn zeker', 'De kasstroom van jaar 1 moet worden verdisconteerd, die van jaar 2 niet', 'Het totaal moet hoger zijn, want geld groeit met de tijd'],
-          answer: 'Het latere geld is vandaag minder waard, dus het totaal ligt lager dan €100.000',
+          options: ['Niets, want beide bedragen zijn zeker en hoeven niet te worden verdisconteerd', 'Het geld van jaar 1 wordt verdisconteerd; dat van jaar 2 telt vol mee', 'Het totaal moet hoger zijn, want geld groeit met de jaren', 'Geld dat later komt is vandaag minder waard, dus het totaal ligt onder €100.000'],
+          answer: 'Geld dat later komt is vandaag minder waard, dus het totaal ligt onder €100.000',
           why: 'Elke kasstroom wordt voor elk jaar wachten door 1,1 gedeeld. Samen zijn ze vandaag ongeveer €85.950 waard. Onverdisconteerd optellen overschat het project.',
         },
         {
@@ -847,9 +847,9 @@ export default {
           why: '€300.000 / 5,747 = zo’n €52.201 per jaar.',
         },
         {
-          q: 'Een case belooft €80.000 per jaar gedurende 8 jaar op een investering van €250.000. De laatste vier cases leverden 70% van hun beloofde besparing. Wat doet een scherpe directie met deze case?',
-          options: ['De NCW toetsen op de staat van dienst van 70%, en op dat cijfer besluiten', 'De case goedkeuren op de beloofde besparing, want de NCW lijkt positief', 'Afwijzen, want eerdere cases bleven achter', 'De investering met 30% verhogen om het gat te dichten'],
-          answer: 'De NCW toetsen op de staat van dienst van 70%, en op dat cijfer besluiten',
+          q: 'Een case belooft €80.000 per jaar gedurende 8 jaar op een investering van €250.000, met een drempelrendement van 8%. De laatste vier cases leverden 70% van hun beloofde besparing. Wat doet een scherp bestuur met deze case?',
+          options: ['Goedkeuren op de beloofde besparing, want de NCW ziet er positief uit', 'De NCW toetsen op het trackrecord van 70% en op dat cijfer beslissen', 'Afwijzen, want eerdere cases bleven achter bij hun belofte', 'Terugsturen om opnieuw in te dienen met een langere levensduur, zodat de NCW veiliger lijkt'],
+          answer: 'De NCW toetsen op het trackrecord van 70% en op dat cijfer beslissen',
           why: '70% van €80.000 is €56.000 per jaar. Met de annuïteitsfactor voor 8 jaar geeft dat een NCW van ongeveer €72.000: nog steeds positief. De case houdt stand onder de korting, dus je besluit op bewijs, niet op de belofte.',
         },
         {
@@ -920,8 +920,8 @@ export default {
         },
         {
           q: 'De kostprijs van de omzet blijft €7,3 miljoen per jaar en de voorraad daalt van €1,0 miljoen naar €0,8 miljoen. Wat gebeurt er met de voorraaddagen?',
-          options: ['Ze dalen, want dezelfde dagelijkse kostprijs van de omzet dekt nu een kleinere voorraad', 'Ze stijgen, want minder voorraad betekent meer omlopen', 'Ze blijven gelijk, want de omzet is niet veranderd', 'Ze dalen gelijk op met de omzet'],
-          answer: 'Ze dalen, want dezelfde dagelijkse kostprijs van de omzet dekt nu een kleinere voorraad',
+          options: ['Die dalen, omdat dezelfde dagelijkse kostprijs van de omzet een kleinere voorraad dekt', 'Die stijgen, omdat een kleinere voorraad vaker omslaat dan eerst', 'Die blijven gelijk, omdat de kostprijs van de omzet niet is veranderd', 'Die stijgen, omdat het aanhouden van de kleinere voorraad per stuk meer kost'],
+          answer: 'Die dalen, omdat dezelfde dagelijkse kostprijs van de omzet een kleinere voorraad dekt',
           why: 'Voorraaddagen = voorraad / kostprijs van de omzet per dag. Bij €20.000 per dag is €1,0 miljoen 50 dagen en €0,8 miljoen 40 dagen. Dezelfde omzet, minder voorraad, minder dagen.',
         },
         {
@@ -991,10 +991,10 @@ export default {
           why: '2.000 × €8,50 = €17.000 per jaar.',
         },
         {
-          q: 'Herbewerking kost 6 uur per week, helemaal in overwerk, tegen een uurloon van €38. De engineer prijst het op €38 per uur. Welke kosten ontbreken?',
-          options: ['De overwerktoeslag, want overwerkuren kosten meer dan gewone uren', 'De machine-uren van de herbewerking, want de machines draaien langer', 'De verkoopprijs van de stuks, want herbewerking vertraagt ze', 'De vakantietoeslag over het loon van de herbewerking, want die komt bovenop het loon'],
-          answer: 'De overwerktoeslag, want overwerkuren kosten meer dan gewone uren',
-          why: 'Omdat de herbewerking in overwerk gebeurt, kost elk uur het loon plus de toeslag: €38 × 1,5 = €57. Over 46 weken van 6 uur is dat €15.732 per jaar, niet €10.488.',
+          q: 'Herwerk kost 6 uur per week, helemaal in overwerk, tegen een loon van €38 per uur. De engineer rekent het door tegen €38 per uur. Wat klopt er niet?',
+          options: ['Niets: lonen worden toch betaald, dus het herwerk kost niets extra', 'Het moet tegen de volledige kostprijs van de stuks, niet per uur', 'Overwerkuren hebben een toeslag, dus elk uur kost meer dan €38', 'Het moet onder €38 liggen, omdat herwerk eenvoudiger werk is'],
+          answer: 'Overwerkuren hebben een toeslag, dus elk uur kost meer dan €38',
+          why: 'Omdat het herwerk in overwerk gebeurt, kost elk uur het loon plus de toeslag: bij 50% toeslag wordt €38 dus €57 per uur. Rekenen tegen €38 onderschat de kosten.',
         },
         {
           q: 'Welke hiervan zijn externe faalkosten?',
@@ -1058,8 +1058,8 @@ export default {
       recall: [
         {
           q: 'De vaste productieoverhead is €1,5 miljoen per jaar bij een normaal volume van 50.000 stuks. Een Lean-project haalt dit jaar 4.000 stuks uit voorraad, dus de fabriek maakt er 4.000 minder dan ze verkoopt. Wat gebeurt er met de winst van dit jaar?',
-          options: ['Die daalt, want overhead die in eerdere jaren in voorraad zat, komt nu in de cijfers', 'Die stijgt, want minder voorraad betekent lagere kosten', 'Die blijft gelijk, want overhead is toch vast', 'Die stijgt, want het project maakte de fabriek efficiënter'],
-          answer: 'Die daalt, want overhead die in eerdere jaren in voorraad zat, komt nu in de cijfers',
+          options: ['Die stijgt, omdat minder voorraad lagere voorraadkosten en minder vastgelegd kapitaal betekent', 'Die daalt, omdat overhead die eerder in voorraad zat nu in de cijfers van dit jaar komt', 'Die blijft gelijk, omdat de vaste overhead gelijk is wat er ook wordt geproduceerd', 'Die stijgt, omdat het project de fabriek efficiënter heeft gemaakt in het maken van stuks'],
+          answer: 'Die daalt, omdat overhead die eerder in voorraad zat nu in de cijfers van dit jaar komt',
           why: 'Bij integrale kostprijs draagt elk stuk €30 overhead. Stuks uit voorraad zetten die overhead dit jaar in de kosten, ongeveer €120.000 extra, terwijl er op de werkvloer niets slechter werd.',
         },
         {
@@ -1139,8 +1139,8 @@ export default {
         },
         {
           q: 'Project A claimt €40.000 per jaar, inclusief €15.000 aan zaterdags overwerk dat stopte. Project B claimt €25.000, inclusief diezelfde €15.000. Hoe ga je met de claims om als je ze optelt?',
-          options: ['De gedeelde €15.000 één keer tellen, zodat de besparing onder de som van de claims blijft', 'Beide claims optellen, want de projecten deden hun eigen werk', 'Project B schrappen, want project A kwam eerst', 'De €15.000 bij project B tellen, want dat is het kleinere project'],
-          answer: 'De gedeelde €15.000 één keer tellen, zodat de besparing onder de som van de claims blijft',
+          options: ['Beide claims volledig optellen, want de projecten deden hun eigen werk', 'Project B laten vallen, want project A claimde het overwerk eerst', 'De twee claims middelen, want niemand kan zeggen welk project het overwerk bespaarde', 'De gedeelde €15.000 één keer tellen, zodat het totaal onder de som van de claims blijft'],
+          answer: 'De gedeelde €15.000 één keer tellen, zodat het totaal onder de som van de claims blijft',
           why: 'Een euro overwerk kun je maar één keer besparen. €40.000 + €25.000 − €15.000 = €50.000 gezamenlijk. Twee projecten die dezelfde kosten claimen, laten het totaal groter lijken dan het is.',
         },
         {

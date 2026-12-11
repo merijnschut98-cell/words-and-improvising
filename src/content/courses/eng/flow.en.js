@@ -184,10 +184,10 @@ export default {
           why: 'The weight counts the work waiting on the task. Place such a task late, and all that work can only go late too.',
         },
         {
-          q: 'The work content divided by the planned cycle time per station comes to 5.6 stations. What do you plan?',
-          options: ['6 stations, because you cannot build 0.6 of a station and 5 would overload them', '5 stations, because 5.6 is closer to 5 than to 6 and the last bit can be squeezed in', '5.6 stations, with one operator shared between two lines', '7 stations, to leave room for a second cycle time on the last one'],
-          answer: '6 stations, because you cannot build 0.6 of a station and 5 would overload them',
-          why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned cycle time. Real lines often need one more, because the tasks do not split neatly.',
+          q: 'The work content divided by the planned cycle time per station comes to 5.6. What is the minimum number of stations?',
+          options: ['5 stations: 5.6 is closer to 5, and the last bit can be squeezed in', '5 stations: the last 0.6 is covered by the operators working a little faster', '6 stations: with 5 the work does not fit in the planned cycle time', '7 stations: a calculated minimum needs a safety station on top'],
+          answer: '6 stations: with 5 the work does not fit in the planned cycle time',
+          why: 'The result is a minimum and you round up: with 5 stations the work does not fit in the planned cycle time. In practice a line may still need one more, because tasks do not divide neatly.',
         },
         {
           q: 'According to the balance a station runs at 44 seconds against a planned cycle time of 48. The operator walks 6 metres to a rack per product, and that walking is not in the task times. What do you do first?',
@@ -251,10 +251,10 @@ export default {
           why: 'Planned cycle time = 0.9 × 60 = 54 seconds; 330 / 54 = 6.1; rounded up that is 7 operators.',
         },
         {
-          q: 'One line builds variant A (200 seconds of work) and variant B (300 seconds). Sales says the mix may shift towards B next quarter. Which number do you ask for to size the staffing?',
-          options: ['The expected share of each variant in the volume, to weigh the work content', 'The average of 200 and 300 seconds, because the line builds both', 'The work content of B alone, because it is the longest and sets the pace', 'The number of variants, because each one needs its own operator'],
-          answer: 'The expected share of each variant in the volume, to weigh the work content',
-          why: 'Staffing follows the weighted work content: the mix decides it. A plain average ignores the volumes, and sizing on B alone overstaffs when A is the bulk.',
+          q: 'One line builds variants A (200 seconds of work) and B (300 seconds) mixed together. To size the staffing you balance on the weighted work content. What do you need to weigh it?',
+          options: ['The plain average of 200 and 300 seconds, as the line builds both', 'The expected share of each variant in the volume, so the work is weighted', 'The work content of B alone, as the longest variant sets the pace', 'The order in which the variants run, as the sequence sets the weight'],
+          answer: 'The expected share of each variant in the volume, so the work is weighted',
+          why: 'Weighted work content is the average weighted by volume, so you need the share of each variant. A plain average ignores the volumes, and B alone overstaffs the line when A is the bulk; the sequence matters later, for the backlog.',
         },
         {
           q: 'A mixed-model line is balanced on the weighted work content, under takt. Yet it gets stuck when five heavy variants come in a row. Why?',
@@ -481,8 +481,8 @@ export default {
         },
         {
           q: 'The bottleneck scraps 3% of what it processes, for a defect you could already see before it. Where do you sort that defect out?',
-          options: ['Before the bottleneck, so its time goes to parts that will become good products', 'After the bottleneck, where the scrap is found anyway', 'At the end of the line, where the bottleneck output is inspected', 'Anywhere, because scrap costs the same wherever it is found'],
-          answer: 'Before the bottleneck, so its time goes to parts that will become good products',
+          options: ['After the bottleneck, where the part is worth more and the check pays off', 'At the end of the line, where the whole output is inspected anyway', 'Wherever it is cheapest to inspect, as scrap costs the same at any step', 'Before the bottleneck, so its time goes to parts that become good products'],
+          answer: 'Before the bottleneck, so its time goes to parts that become good products',
           why: 'An hour lost at the bottleneck is an hour lost for the whole plant. Sorting out the defect before it means the bottleneck only works on parts that will sell.',
         },
       ],
@@ -533,10 +533,10 @@ export default {
       said: 'What engineers say: “On cost price that order looks loss-making, but it doesn’t touch the laser. It runs on the press brake, and that has room.”',
       recall: [
         {
-          q: 'Two products compete for the bottleneck. Product P sells for €150 with €90 of material and takes 4 minutes there; product Q sells for €100 with €30 of material and takes 7 minutes there. Which number do you ask the engineer for first?',
-          options: ['The minutes each product needs on the bottleneck, to compare throughput per constraint minute', 'The full cost price of each product, including overhead', 'The selling price of each product, because the higher price wins', 'The number of operators on each product'],
-          answer: 'The minutes each product needs on the bottleneck, to compare throughput per constraint minute',
-          why: 'With a bottleneck you compare throughput (price minus material) per minute of the constraint. Here P gives €15 a minute and Q about €10: P wins, although Q has the higher margin per part.',
+          q: 'The bottleneck is full of sold orders. Product P brings more throughput per part, but Q needs far fewer bottleneck minutes per part. How do you rank them for the bottleneck?',
+          options: ['By throughput per bottleneck minute, which may well put Q ahead of P', 'By throughput per part, as the higher figure earns the plant more', 'By full cost price, as the product with the lower cost price wins', 'By margin per part, as the highest margin wins'],
+          answer: 'By throughput per bottleneck minute, which may well put Q ahead of P',
+          why: 'With a full bottleneck you rank by throughput (price minus material) per constraint minute. A product with less throughput per part but far fewer minutes can earn more per bottleneck hour; the cost price weighs every hour the same.',
         },
         {
           q: 'The bottleneck makes 30 parts per hour, with €40 of throughput per part. A breakdown costs 2 hours that you cannot make up. How much throughput does the plant lose, in euros?',
@@ -689,10 +689,10 @@ export default {
           why: 'Lost time is what costs output. Many short stops can cost more time than one long one.',
         },
         {
-          q: 'A machine ran 400 minutes at an ideal cycle time of 20 seconds per part, and the counter says 1,020 parts. The parts would have needed less than 400 minutes at ideal speed. Where did the difference go?',
-          options: ['Into micro-stops and slow running that never made it onto the downtime list', 'Into planned breaks, which are already excluded from run time', 'Into changeovers, which the machine logs as stops', 'Into scrap, which the counter does not include'],
-          answer: 'Into micro-stops and slow running that never made it onto the downtime list',
-          why: 'Run time minus the time the parts needed at ideal speed is the speed loss: short stops and slow running. They are too short to be logged as downtime, so they stay hidden.',
+          q: 'A machine ran 400 minutes at an ideal cycle time of 20 seconds per part, and the counter says 1,020 parts. At ideal speed those parts would have needed less than 400 minutes. Where did the difference go?',
+          options: ['Planned breaks, which were already left out of the run time of 400 minutes', 'Changeovers and breakdowns, which the machine controller logs as stops', 'Micro-stops and slow running that were never written on the downtime list', 'Waiting for material, which the operators book on the downtime list'],
+          answer: 'Micro-stops and slow running that were never written on the downtime list',
+          why: 'Run time minus the time the parts needed at ideal speed (1,020 × 20 s = 340 minutes) is the speed loss: 60 minutes of short stops and slow running. They are too short to be logged as downtime, so they stay hidden.',
         },
         {
           q: 'In the downtime log, “other” is the biggest item, with 30% of the minutes. What do you do first?',
@@ -761,9 +761,9 @@ export default {
           why: 'Not one more part is made; only the denominator shrinks. And faster changeovers no longer count in the figure.',
         },
         {
-          q: 'The standard sheet says 12 seconds per part. The line made 1,650 parts in 300 minutes of run time, which puts performance above 100%. What does that tell you?',
-          options: ['The standard is too slow, so the performance figure has lost its meaning until it is checked', 'The line is so good that the OEE is above 100% as well', 'The counter double counted, so the parts must be recounted', 'The operators are working beyond the safe speed of the machine'],
-          answer: 'The standard is too slow, so the performance figure has lost its meaning until it is checked',
+          q: 'The standard sheet says 12 seconds per part. The line made 1,650 parts in 300 minutes of run time, so performance comes out above 100%. What does that tell you?',
+          options: ['The line is outstanding, so the figure stands and other lines should copy it', 'The counter double counted, so the parts must be recounted before anything else', 'The operators run beyond the safe speed of the machine, which is a risk', 'The ideal time on the sheet is too slow, so the standard needs checking first'],
+          answer: 'The ideal time on the sheet is too slow, so the standard needs checking first',
           why: 'Performance above 100% means the line beats its ideal cycle time, which cannot be: the ideal time on the sheet is wrong or outdated. Fix the standard before you trust any OEE.',
         },
         {
@@ -819,10 +819,10 @@ export default {
       said: 'What engineers say: “Ten OEE points on the press is a sixth of a machine. You can’t buy that for the price of a SMED workshop and a maintenance plan.”',
       recall: [
         {
-          q: 'A machine has 80 planned hours a week and an ideal speed of 40 parts an hour. You must choose between a project that raises OEE by 1 point and one that adds 1 planned hour. Which number do you ask for to compare them?',
-          options: ['The value of a good part and the ideal output per planned hour, to put both in parts per week', 'The OEE of the best machine in the plant, to see the gap', 'The investment needed for the two projects', 'The number of operators on the machine'],
-          answer: 'The value of a good part and the ideal output per planned hour, to put both in parts per week',
-          why: 'One OEE point is 1% of 80 × 40 = 3,200 ideal parts. An extra planned hour adds 40 × the OEE. Both only compare once they are in good parts per week.',
+          q: 'A machine has 80 planned hours a week and an ideal speed of 40 parts an hour, so one OEE point is worth 32 good parts a week. What do you check before you put euros on those 32 parts?',
+          options: ['The OEE of the best machine in the plant, to see how big the gap is', 'Whether the machine is the bottleneck, with sold orders waiting', 'The yearly depreciation of the machine, as the parts must cover it', 'The cost price per part, as the euro value follows from it'],
+          answer: 'Whether the machine is the bottleneck, with sold orders waiting',
+          why: 'One OEE point is 1% of 80 × 40 = 3,200 ideal parts, so 32 parts. They only bring sales when the machine is the bottleneck and orders are waiting; elsewhere they save hours, which is money in costs, not in sales.',
         },
         {
           q: 'OEE goes from 50% to 60%, with the same planned time. By what percentage does good output rise?',
@@ -962,9 +962,9 @@ export default {
       recall: [
         {
           q: 'Internal changeover work takes one person 30 minutes. Two people now do it together, with a few minutes of extra coordination each. What do you expect for the time the machine stands still?',
-          options: ['It drops, but by less than half, because the coordination eats part of the gain', 'It halves, because two people do the work in half the time', 'It stays the same, because the work content has not changed', 'It rises, because two people block one another'],
-          answer: 'It drops, but by less than half, because the coordination eats part of the gain',
-          why: 'Two people split the work, but coordination is a new task for both. In the example 30 minutes becomes 19, not 15. Splitting work rarely gives a clean halving.',
+          options: ['It drops, but by less than half, as the coordination eats part of the gain', 'It halves, as two people get the same work done in half the time', 'It stays the same, as the work content of the changeover has not changed', 'It rises, as two people coordinating need more time than one working alone'],
+          answer: 'It drops, but by less than half, as the coordination eats part of the gain',
+          why: 'Two people split the work, but coordination is a new task for both. With 4 minutes each, for example, 30 minutes becomes 15 + 4 = 19, not 15. Splitting work rarely halves the time cleanly.',
         },
         {
           q: 'A changeover goes from 50 to 30 minutes. There are 3 changeovers a day, 5 days a week. How many hours per week are freed up?',
@@ -1033,10 +1033,10 @@ export default {
       said: 'What engineers say: “That batch of 5,000 has been there since the ERP system went live. The changeover time has halved since then.”',
       recall: [
         {
-          q: 'The EOQ formula balances setup cost per changeover against holding cost per part per year. A SMED project cuts the setup cost per changeover by 75%. What happens to the economic batch size?',
-          options: ['It falls to about half, because the batch size follows the square root of the setup cost', 'It falls by 75%, in step with the setup cost', 'It stays the same, because holding cost has not changed', 'It rises, because cheaper changeovers invite longer runs'],
-          answer: 'It falls to about half, because the batch size follows the square root of the setup cost',
-          why: 'EOQ = √(2 × demand × setup cost / holding cost). A quarter of the setup cost gives half the batch. Cheaper changeovers mean smaller batches and less stock.',
+          q: 'The EOQ formula balances the setup cost per changeover against the holding cost per part per year. A SMED project cuts the setup cost per changeover by 75%. What happens to the economic batch size?',
+          options: ['It falls by 75% as well, as batch size moves in step with the setup cost', 'It stays the same, as the holding cost per part has not changed', 'It halves, as the batch size follows the square root of the setup cost', 'It rises, as cheaper changeovers make longer production runs attractive'],
+          answer: 'It halves, as the batch size follows the square root of the setup cost',
+          why: 'EOQ = √(2 × D × S / H). A quarter of the setup cost S gives half the batch, because √0.25 = 0.5. Cheaper changeovers mean smaller batches and less stock.',
         },
         {
           q: 'A machine has 75 hours per week available and production needs 66 hours. One changeover takes 45 minutes. What is the maximum number of changeovers per week?',
@@ -1107,8 +1107,8 @@ export default {
       recall: [
         {
           q: 'A machine has 15 hours a week left for changeovers and runs ten products on a product wheel. Management wants every product to come round more often. Which lever helps most?',
-          options: ['Shorten the changeover, because the same changeover hours then buy more turns of the wheel', 'Add products to the wheel, because variety fills the schedule', 'Lengthen the batches, so a turn lasts longer', 'Move the changeover hours to the weekend, so the wheel keeps turning'],
-          answer: 'Shorten the changeover, because the same changeover hours then buy more turns of the wheel',
+          options: ['Lengthen the batches, so a turn makes more of the products', 'Shorten the changeover: the same hours then buy more turns of the wheel', 'Add more products to the wheel, so a changeover serves more output', 'Plan by due date instead of the fixed sequence, so products come when ordered'],
+          answer: 'Shorten the changeover: the same hours then buy more turns of the wheel',
           why: 'The wheel turns as often as the changeover hours allow. A shorter changeover gives more changeovers in the same hours, so a shorter EPEI. More products or longer batches slow the wheel down.',
         },
         {

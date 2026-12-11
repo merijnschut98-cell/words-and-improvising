@@ -187,10 +187,10 @@ export default {
           why: '€150,000 / 2,500 inspections = €60 per inspection.',
         },
         {
-          q: 'You want to cost a special order with time-driven ABC. Which two numbers do you ask the department for?',
-          options: ['The department’s yearly cost and its practical capacity in time, to get a rate per minute', 'The department’s yearly cost and the number of orders it received', 'The headcount and the average salary, to get the cost per person', 'The hours worked last year and the target hours for next year'],
-          answer: 'The department’s yearly cost and its practical capacity in time, to get a rate per minute',
-          why: 'Time-driven ABC divides the department’s cost by its practical capacity in minutes. The special order then costs the minutes it takes times that rate.',
+          q: 'You want a capacity cost rate for time-driven ABC. Which two numbers do you ask the department for?',
+          options: ['Its yearly cost and the number of orders it has handled', 'Its headcount and the average cost per person', 'The hours worked last year and the hours planned for next year', 'Its yearly cost and the practical capacity it has, in minutes'],
+          answer: 'Its yearly cost and the practical capacity it has, in minutes',
+          why: 'Time-driven ABC divides the department’s cost by its practical capacity in minutes. An order then costs the minutes it takes times that rate.',
         },
         {
           q: 'Why does time-driven ABC divide a department’s cost by its practical capacity, not by the hours people say they were busy?',
@@ -476,8 +476,8 @@ export default {
       recall: [
         {
           q: 'A part costs €60 to make. Sales says: “We want 25% margin, so add 25% and quote €75.” What is wrong with that?',
-          options: ['That is a 20% margin on price; a 25% margin on price needs a higher quote', 'Nothing, because 25% on top of cost is 25% margin', 'The quote is too high, because margin is counted on cost, not on price', 'The margin should be taken off the price twice'],
-          answer: 'That is a 20% margin on price; a 25% margin on price needs a higher quote',
+          options: ['Nothing is wrong, as 25% on top of the cost is a 25% margin', 'That is a 20% margin on price; a 25% margin needs a higher quote', 'The quote is too high, as margin is counted on cost and not on price', 'It is a 25% margin on cost, so the margin on price is even higher'],
+          answer: 'That is a 20% margin on price; a 25% margin needs a higher quote',
           why: 'The €15 profit on €75 is 20% of the price. With a 25% margin on price the cost is 75% of the price, so the quote is €60 / 0.75 = €80. Markup on cost and margin on price are different numbers.',
         },
         {
@@ -557,7 +557,7 @@ export default {
         },
         {
           q: 'A product line has €120,000 of contribution, €70,000 of direct fixed costs (a dedicated tool and a planner) and €90,000 of allocated overhead. Management wants to know what stopping the line does to profit. Which conclusion is wrong?',
-          options: ['The €90,000 of overhead goes away with the line, so profit goes up', 'The line gives up its contribution but saves its direct fixed costs', 'The allocated overhead stays with the plant and moves to other lines', 'The line loses less profit than its contribution alone suggests'],
+          options: ['The €90,000 of overhead goes away with the line, so profit goes up', 'The line gives up its contribution but saves its direct fixed costs', 'The €90,000 of overhead stays with the plant and lands on the other lines', 'Stopping loses less profit than the contribution alone suggests'],
           answer: 'The €90,000 of overhead goes away with the line, so profit goes up',
           why: 'Only costs that disappear with the line count. Allocated overhead stays, so the plant loses €120,000 − €70,000 = €50,000 of profit. The wrong conclusion treats allocation as saving.',
         },
@@ -619,9 +619,9 @@ export default {
       said: 'What a controller says: “Depreciation isn’t money going out. Show me the cash, year by year, and when it starts.”',
       recall: [
         {
-          q: 'A €80,000 compressor with a 10-year life and no residual value saves €20,000 a year in cash. The finance controller says it raises profit by less than €20,000 a year. Why?',
-          options: ['Depreciation is booked as a cost against the saving, though no cash leaves in those years', 'Interest on the loan is booked twice', 'Cash savings are taxed at twice the normal rate', 'The purchase price is booked as a cost again after year one'],
-          answer: 'Depreciation is booked as a cost against the saving, though no cash leaves in those years',
+          q: 'A €80,000 compressor with a 10-year life and no residual value saves €20,000 a year in cash. The controller says it raises yearly profit before tax by less than €20,000. Why?',
+          options: ['The saving becomes profit when the machine has been paid off', 'Cash savings become profit after tax, which takes a large part', 'Depreciation counts as a cost against the saving, though no cash leaves', 'The saving is booked once, at the start, not in the later years'],
+          answer: 'Depreciation counts as a cost against the saving, though no cash leaves',
           why: 'The €80,000 was paid in year zero. Accounting spreads it as €8,000 depreciation a year, so profit rises by €20,000 − €8,000 = €12,000, while the cash effect is €20,000 a year.',
         },
         {
@@ -776,8 +776,8 @@ export default {
         },
         {
           q: 'A project brings €40,000 in year 1 and €60,000 in year 2, discounted at 10%. A colleague adds the two and says the project is worth €100,000 today. What is wrong?',
-          options: ['The later cash is worth less today, so the total is lower than €100,000', 'Nothing, because both amounts are certain', 'The year 1 cash should be discounted, the year 2 cash should not', 'The total should be higher, because cash grows with time'],
-          answer: 'The later cash is worth less today, so the total is lower than €100,000',
+          options: ['Nothing, as both amounts are certain and need no discounting', 'The year 1 cash is discounted; the year 2 cash counts in full', 'The total should be higher, as money grows over the years', 'Cash that comes later is worth less today, so the total is below €100,000'],
+          answer: 'Cash that comes later is worth less today, so the total is below €100,000',
           why: 'Each cash flow is divided by 1.1 for every year of waiting. The two together are worth about €85,950 today. Adding them up undiscounted overstates the project.',
         },
         {
@@ -847,9 +847,9 @@ export default {
           why: '€300,000 / 5.747 = about €52,201 a year.',
         },
         {
-          q: 'A case promises €80,000 a year for 8 years on an investment of €250,000. The last four cases delivered 70% of their promised savings. What does a sharp board do with this case?',
-          options: ['Test the NPV at the track record of 70%, and decide on that figure', 'Approve the case at its promised savings, because the NPV looks positive', 'Reject it, because earlier cases fell short', 'Raise the investment by 30% to cover the gap'],
-          answer: 'Test the NPV at the track record of 70%, and decide on that figure',
+          q: 'A case promises €80,000 a year for 8 years on an investment of €250,000, with a hurdle rate of 8%. The last four cases delivered 70% of their promised savings. What does a sharp board do with this case?',
+          options: ['Approve it at the promised savings, as the NPV looks positive', 'Test the NPV at the 70% track record and decide on that figure', 'Reject it, as earlier cases fell short of their promise', 'Send it back to be resubmitted with a longer life, so the NPV looks safer'],
+          answer: 'Test the NPV at the 70% track record and decide on that figure',
           why: '70% of €80,000 is €56,000 a year. At the 8-year annuity factor that gives an NPV of about €72,000: still positive. The case holds up under the haircut, so it is a decision on evidence, not on the promise.',
         },
         {
@@ -920,8 +920,8 @@ export default {
         },
         {
           q: 'Cost of goods sold stays at €7.3 million a year, and stock falls from €1.0 million to €0.8 million. What happens to the days of inventory?',
-          options: ['They fall, because the same daily cost of sales now covers a smaller stock', 'They rise, because less stock means more turns', 'They stay the same, because sales have not changed', 'They fall in step with sales'],
-          answer: 'They fall, because the same daily cost of sales now covers a smaller stock',
+          options: ['They fall, as the same daily cost of sales now covers a smaller stock', 'They rise, as a smaller stock turns over more often than before', 'They stay the same, as the cost of goods sold has not changed', 'They rise, as holding the smaller stock costs more per part'],
+          answer: 'They fall, as the same daily cost of sales now covers a smaller stock',
           why: 'Days of inventory = stock / cost of goods sold per day. At €20,000 a day, €1.0 million is 50 days and €0.8 million is 40 days. Same sales, less stock, fewer days.',
         },
         {
@@ -991,10 +991,10 @@ export default {
           why: '2,000 × €8.50 = €17,000 a year.',
         },
         {
-          q: 'Rework takes 6 hours a week, all on overtime, at a wage of €38 an hour. The engineer prices it at €38 an hour. Which cost is missing?',
-          options: ['The overtime premium, because overtime hours cost more than ordinary hours', 'The machine hours of the rework, because the machines run longer', 'The sales price of the parts, because rework delays them', 'The holiday allowance, because it is paid on top of wages'],
-          answer: 'The overtime premium, because overtime hours cost more than ordinary hours',
-          why: 'Because the rework runs on overtime, each hour costs the wage plus the premium: €38 × 1.5 = €57. Over 46 weeks of 6 hours that is €15,732 a year, not €10,488.',
+          q: 'Rework takes 6 hours a week, all on overtime, at a wage of €38 an hour. The engineer prices it at €38 an hour. What is wrong?',
+          options: ['Nothing: wages are paid anyway, so the rework costs nothing extra', 'It should be priced at the full cost price of the parts, not per hour', 'Overtime hours carry a premium, so each hour costs more than €38', 'It should be priced below €38, as rework is simpler work'],
+          answer: 'Overtime hours carry a premium, so each hour costs more than €38',
+          why: 'Because the rework runs on overtime, each hour costs the wage plus the premium: with a 50% premium, €38 becomes €57 an hour. Pricing it at €38 understates the cost.',
         },
         {
           q: 'Which of these is an external failure cost?',
@@ -1058,8 +1058,8 @@ export default {
       recall: [
         {
           q: 'Fixed production overhead is €1.5 million a year at a normal volume of 50,000 units. A Lean project takes 4,000 units out of stock this year, so the plant produces 4,000 fewer than it sells. What happens to this year’s profit?',
-          options: ['It drops, because overhead that was parked in stock in earlier years now hits the books', 'It rises, because less stock means lower costs', 'It stays the same, because overhead is fixed anyway', 'It rises, because the project made the plant more efficient'],
-          answer: 'It drops, because overhead that was parked in stock in earlier years now hits the books',
+          options: ['It rises, as less stock means lower holding costs and less capital tied up', 'It drops, as overhead parked in stock earlier now reaches this year’s books', 'It stays the same, as the fixed overhead is the same whatever is produced', 'It rises, as the project made the plant more efficient at making parts'],
+          answer: 'It drops, as overhead parked in stock earlier now reaches this year’s books',
           why: 'Under absorption costing every unit carries €30 of overhead. Units from stock release that overhead into this year’s costs, about €120,000 more, although nothing got worse on the shop floor.',
         },
         {
@@ -1139,8 +1139,8 @@ export default {
         },
         {
           q: 'Project A claims €40,000 a year, including €15,000 of Saturday overtime that stopped. Project B claims €25,000, including the same €15,000. How do you handle the claims when you add them up?',
-          options: ['Count the shared €15,000 once, so the combined saving is below the sum of the claims', 'Add both claims, because the projects did their own work', 'Drop project B, because project A came first', 'Count the €15,000 under project B, because it is the smaller project'],
-          answer: 'Count the shared €15,000 once, so the combined saving is below the sum of the claims',
+          options: ['Add both claims in full, as the projects did their own work', 'Drop project B, as project A claimed the overtime first', 'Average the two claims, as nobody can tell which project saved it', 'Count the shared €15,000 once, so the total is below the sum of the claims'],
+          answer: 'Count the shared €15,000 once, so the total is below the sum of the claims',
           why: 'A euro of overtime can only be saved once. €40,000 + €25,000 − €15,000 = €50,000 combined. Two projects claiming the same cost makes the total look bigger than it is.',
         },
         {
