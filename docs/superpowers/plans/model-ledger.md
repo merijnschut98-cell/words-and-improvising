@@ -445,4 +445,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Lesson question lint: pm.perform (+ pm.outside, pm.stuck leftovers) | sonnet | 36 | 8.5 min | 213k | pm.perform 105 → 0; outside/stuck leftovers false positives; merged after review |
 | 2026-12-11 | Review: lint pm.perform, pm.stuck | sonnet | 13 | 3.9 min | 124k | merge after 4 distractor fixes and 2 nl/en mismatches |
 | 2026-12-11 | Second-pass lint: eng.safety, eng.ot, pm.portfolio, pm.lead | sonnet | 23 | 4.8 min | 136k | 16 questions; mostly false positives left; merged after review |
-| 2026-12-11 | Review: second-pass lint eng.safety, eng.ot, pm.lead | sonnet | ? | ? | ? | merge after 2 fixes (absolute word in a distractor, an arguably correct pre distractor) |
+| 2026-12-11 | Review: second-pass lint eng.safety, eng.ot, pm.lead | sonnet | 13 | 5.8 min | 107k | merge after 2 fixes (absolute word in a distractor, an arguably correct pre distractor) |
+| 2026-12-11 | Dutch decimal comma in UI numbers (numfmt) | sonnet | 18 | 3.5 min | 113k | shared formatter, i18n args; merged after opus review |
+| 2026-12-11 | Head check (read-only) | haiku | 1 | 0.1 min | 84k | done; not needed |
+| 2026-12-11 | Review: decimal comma (shared i18n) | opus | 36 | 28 min | 145k | approve with fixes (en calib_fair regression, 4 missed nl spots); full smoke all good |
