@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.820 --> 00:00:04.036
+Kanban comes from Taiichi Ohno's Toyota Production System.
+
+2
+00:00:04.745 --> 00:00:06.637
+A card goes with a bin of parts.
+
+3
+00:00:07.687 --> 00:00:11.100
+When the bin is empty the card goes back and someone makes more.
+
+4
+00:00:11.769 --> 00:00:15.392
+Consumption pulls production, so there is no overproduction.
+
+5
+00:00:16.383 --> 00:00:20.319
+In knowledge work Kanban makes the flow of work visible and steerable.
+
+6
+00:00:20.987 --> 00:00:24.006
+David Anderson made it known from two thousand four.
+
+7
+00:00:24.998 --> 00:00:29.096
+The Kanban Guide calls Kanban a strategy to optimise the flow of value,
+
+8
+00:00:29.200 --> 00:00:30.489
+visual and pull-based.
+
+9
+00:00:31.825 --> 00:00:35.029
+The Kanban board has a column per step, from to do to done.
+
+10
+00:00:35.969 --> 00:00:40.392
+Each work item, a request or a fault, is a card moving from left to right.
+
+11
+00:00:41.455 --> 00:00:44.474
+Start where you are and draw the work as it really flows.
+
+12
+00:00:45.257 --> 00:00:47.115
+No fixed roles or sprints.
+
+13
+00:00:48.160 --> 00:00:51.724
+The Definition of Workflow is the shared agreement about the board.
+
+14
+00:00:52.464 --> 00:00:55.250
+Start and done, steps, limits and rules.
+
+15
+00:00:56.318 --> 00:00:59.882
+A card that cannot move on is blocked, often with a red sticker.
+
+16
+00:01:00.621 --> 00:01:02.908
+Such cards show where the system stutters.
+
+17
+00:01:03.969 --> 00:01:07.444
+For you as a Lean consultant it is a visual management board,
+
+18
+00:01:07.642 --> 00:01:09.337
+and a blocked card is an andon.
+
+19
+00:01:10.614 --> 00:01:11.868
+An honest difference.
+
+20
+00:01:12.647 --> 00:01:15.618
+At Toyota a standard part, here every item differs.
+
+21
+00:01:16.413 --> 00:01:17.876
+The card describes work.
+
+22
+00:01:18.907 --> 00:01:22.088
+A typical mistake is a board full of cards with no limit.
+
+23
+00:01:22.870 --> 00:01:25.669
+Then it is a to-do list, not yet a pull system.
+
+24
+00:01:26.675 --> 00:01:27.546
+An example.
+
+25
+00:01:28.227 --> 00:01:32.615
+At a machine builder the engineering department has forty loose sticky notes,
+
+26
+00:01:32.801 --> 00:01:34.856
+and nobody knows what is really running.
+
+27
+00:01:35.874 --> 00:01:40.019
+You draw the columns as the work really flows, from requested to released.
+
+28
+00:01:41.210 --> 00:01:42.986
+An hour later all forty are up.
+
+29
+00:01:43.688 --> 00:01:48.444
+Twelve in design, nine waiting for the customer, six of them for over three weeks.
+
+30
+00:01:49.490 --> 00:01:50.384
+Four are blocked.
+
+31
+00:01:51.161 --> 00:01:55.166
+Started is when someone takes the card, done when the drawing is released.

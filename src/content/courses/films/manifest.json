@@ -1737,6 +1737,29 @@
         ],
         "vtt": "src/content/courses/films/pm.agile.flowsteer.en.vtt"
       }
+    },
+    "pm.agile.board": {
+      "poster": "src/content/courses/films/pm.agile.board.jpg",
+      "nl": {
+        "dur": 112.8,
+        "bytes": 2737755,
+        "scenes": [
+          0,
+          30.74,
+          69.39
+        ],
+        "vtt": "src/content/courses/films/pm.agile.board.nl.vtt"
+      },
+      "en": {
+        "dur": 116.9,
+        "bytes": 2781046,
+        "scenes": [
+          0,
+          31.4,
+          70.18
+        ],
+        "vtt": "src/content/courses/films/pm.agile.board.en.vtt"
+      }
     }
   }
 }
