@@ -1179,7 +1179,7 @@ export default {
     {
       id: 'eng.lines.plc',
       gist: 'A sensor sees, the PLC decides and an actuator acts; when a machine stands still, ask which input the PLC was waiting for.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.plc',
       figure: 'eng.lines.plc',
       title: 'PLC, sensors and actuators: how a machine thinks',
       pre: [
@@ -1251,8 +1251,11 @@ export default {
     {
       id: 'eng.lines.safety',
       gist: 'An emergency stop is an extra measure and never replaces guarding; the risk assessment sets the required performance level.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.safety.order', after: 0, alt: "The order of measures: design the hazard away, guard it, warn and instruct." },
+        { id: 'eng.lines.safety.level', after: 2, alt: "Three questions set the performance level: severity, exposure and getting away." },
+      ],
       title: 'Machine safety: emergency stop, guarding and the rules',
       pre: [
         {
@@ -1321,7 +1324,7 @@ export default {
     {
       id: 'eng.lines.oee_auto',
       gist: 'On automated lines microstops are the hidden loss; only PLC data shows them, and it also shows where the hidden bottleneck is.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.oee_auto',
       figure: 'eng.lines.auto',
       title: 'OEE on automated lines',
       pre: [
@@ -1394,8 +1397,11 @@ export default {
     {
       id: 'eng.lines.stoppages',
       gist: 'Record first-out alarms and put stops in a Pareto, by count and by minutes lost; give every top stop an owner.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.stoppages.pareto', after: 1, alt: "The same Pareto chart twice: by count it shows micro-stops, by lost minutes the long breakdowns." },
+        { id: 'eng.lines.stoppages.routine', after: 3, alt: "The daily meeting: yesterday’s top stops, an owner for each, check the Pareto again." },
+      ],
       title: 'Micro-stops and fault data: from alarm log to action',
       pre: [
         {

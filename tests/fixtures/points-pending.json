@@ -10,7 +10,6 @@
     "eng.joining.bolting",
     "eng.joining.bonding",
     "eng.joining.production",
-    "eng.lines.control",
     "eng.machining.drilling",
     "eng.machining.milling",
     "eng.machining.tooling",

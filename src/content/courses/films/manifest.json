@@ -169,41 +169,6 @@
         "vtt": "src/content/courses/films/eng.joining.bonding.en.vtt"
       }
     },
-    "eng.lines.control": {
-      "poster": "src/content/courses/films/eng.lines.control.jpg",
-      "nl": {
-        "dur": 327.3,
-        "bytes": 5695999,
-        "scenes": [
-          0,
-          36.74,
-          70.69,
-          110.13,
-          143.8,
-          185.9,
-          217.89,
-          257.71,
-          287.48
-        ],
-        "vtt": "src/content/courses/films/eng.lines.control.nl.vtt"
-      },
-      "en": {
-        "dur": 345.5,
-        "bytes": 5961616,
-        "scenes": [
-          0,
-          39.14,
-          75.71,
-          118.55,
-          154.45,
-          200.72,
-          232.51,
-          271.53,
-          302.1
-        ],
-        "vtt": "src/content/courses/films/eng.lines.control.en.vtt"
-      }
-    },
     "eng.quality.spc": {
       "poster": "src/content/courses/films/eng.quality.spc.jpg",
       "nl": {

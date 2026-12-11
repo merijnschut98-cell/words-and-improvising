@@ -109,6 +109,42 @@ const PICTURES = {
       [L('340 machines', '340 machines'), L('the output 380', 'de output 380')],
     ],
   },
+
+  // safety: the order of measures, and the three questions that set the performance level
+  'eng.lines.safety.order': {
+    kind: 'flow',
+    steps: [
+      { label: L('design the hazard away', 'het gevaar wegontwerpen') },
+      { label: L('guard it', 'afschermen') },
+      { label: L('warn and instruct', 'waarschuwen en instrueren') },
+    ],
+  },
+  'eng.lines.safety.level': {
+    kind: 'flow',
+    steps: [
+      { label: L('how severe is the injury', 'hoe ernstig is het letsel') },
+      { label: L('how often is someone exposed', 'hoe vaak loopt iemand het risico') },
+      { label: L('can they get out of the way', 'kan hij nog wegkomen') },
+      { label: L('performance level', 'performance level') },
+    ],
+  },
+
+  // stoppages: the same stops in a Pareto chart twice, and the daily routine at the line
+  'eng.lines.stoppages.pareto': {
+    kind: 'table',
+    head: [L('By count', 'Op aantal'), L('By lost minutes', 'Op verloren minuten')],
+    rows: [
+      [L('micro-stops', 'microstops'), L('the long breakdowns', 'de lange storingen')],
+    ],
+  },
+  'eng.lines.stoppages.routine': {
+    kind: 'flow',
+    steps: [
+      { label: L('looks at yesterday’s top stops', 'bekijkt de topstops van gisteren') },
+      { label: L('gives each one an owner', 'geeft elke stop een eigenaar') },
+      { label: L('checks the Pareto again after a fix', 'checkt het pareto-diagram opnieuw na een verbetering') },
+    ],
+  },
 };
 
 // One casing rule for every picture: a table's headings and its first column, and each step of a flow, start with a capital.

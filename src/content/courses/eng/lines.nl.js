@@ -1179,7 +1179,7 @@ export default {
     {
       id: 'eng.lines.plc',
       gist: 'Een sensor ziet, de PLC beslist en een actuator doet; staat een machine stil, vraag dan op welke ingang de PLC wachtte.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.plc',
       figure: 'eng.lines.plc',
       title: 'PLC, sensoren en actuatoren: hoe een machine denkt',
       pre: [
@@ -1251,8 +1251,11 @@ export default {
     {
       id: 'eng.lines.safety',
       gist: 'Een noodstop is een extra maatregel en vervangt nooit de afscherming; de risicobeoordeling bepaalt het vereiste performance level.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.safety.order', after: 0, alt: "De volgorde van maatregelen: het gevaar wegontwerpen, afschermen, waarschuwen en instrueren." },
+        { id: 'eng.lines.safety.level', after: 2, alt: "Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen." },
+      ],
       title: 'Machineveiligheid: noodstop, afscherming en de regels',
       pre: [
         {
@@ -1321,7 +1324,7 @@ export default {
     {
       id: 'eng.lines.oee_auto',
       gist: 'Op geautomatiseerde lijnen zijn microstops het verborgen verlies; alleen PLC-data laat ze zien, en daaruit blijkt ook waar de verborgen bottleneck zit.',
-      film: 'eng.lines.control',
+      film: 'eng.lines.oee_auto',
       figure: 'eng.lines.auto',
       title: 'OEE op geautomatiseerde lijnen',
       pre: [
@@ -1394,8 +1397,11 @@ export default {
     {
       id: 'eng.lines.stoppages',
       gist: 'Leg first-out alarmen vast en zet stops in een pareto, op aantal en op verloren minuten; geef elke topstop een eigenaar.',
-      film: 'eng.lines.control',
       figure: 'eng.lines.plc',
+      pictures: [
+        { id: 'eng.lines.stoppages.pareto', after: 1, alt: "Hetzelfde pareto-diagram twee keer: op aantal laat het microstops zien, op verloren minuten de lange storingen." },
+        { id: 'eng.lines.stoppages.routine', after: 3, alt: "Het dagelijkse overleg: topstops van gisteren, een eigenaar per stop, pareto opnieuw checken." },
+      ],
       title: 'Microstops en storingsdata: van alarmlog naar actie',
       pre: [
         {

@@ -12,6 +12,8 @@
     "eng.lines.linebasics",
     "eng.lines.linechange",
     "eng.lines.mixed",
+    "eng.lines.oee_auto",
+    "eng.lines.plc",
     "eng.lines.pokayoke",
     "eng.lines.robotbasics",
     "eng.lines.robotcell",
