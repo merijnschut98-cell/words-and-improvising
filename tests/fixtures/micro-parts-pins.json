@@ -226,6 +226,34 @@
       "drying",
       "dynamic",
       "weak"
+    ],
+    "eng.transformers.connections": [
+      "steps",
+      "size",
+      "wait",
+      "terms",
+      "improve"
+    ],
+    "eng.transformers.standard": [
+      "catalogue",
+      "sizes",
+      "buying",
+      "cost",
+      "discipline"
+    ],
+    "eng.transformers.procurement": [
+      "spec",
+      "criteria",
+      "fat",
+      "delivery",
+      "prices"
+    ],
+    "eng.transformers.wave": [
+      "waves",
+      "bundling",
+      "capacity",
+      "materials",
+      "speed"
     ]
   }
 }

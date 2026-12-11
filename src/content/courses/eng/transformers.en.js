@@ -1594,17 +1594,52 @@ export default {
           why: 'The work in the street often takes days; permits, coordination and materials can take months.',
         },
       ],
-      teach: [
-        'A new connection goes through five steps. Request: the customer applies, for small connections usually online. Capacity check: the operator checks whether the grid has room; in congested areas, where the grid is full, the request may wait in a queue.\n\nDesign: the route, the cable, and whether a new secondary substation or an MV connection is needed. Work preparation: permits, digging maps, materials, crew planning. Execution: digging, laying cable, joints, connecting, the meter and putting it into service.',
-        'Size decides the route. Small consumption, connections up to 3 × 80 A (three phases of 80 A, about 55 kVA), goes on the LV cable in the street. Larger ones get a heavy LV cable straight from the secondary substation.\n\nAbove roughly a few hundred kVA, the customer usually gets an MV connection with an MV room: a space in or next to the customer’s building with the operator’s MV switchgear. That takes much more design and coordination.',
-        'The work itself is short, often one or two days on site. The lead time, the calendar time from request to a working connection, is mostly waiting: for the capacity check, a digging permit from the municipality, materials, or a free crew. Rework, when the design does not match the street, adds weeks.\n\nWork preparation is where much of that lead time sits. One missing permit or a transformer that is not in stock stops the job (see Buying transformers for delivery times).',
-        'The connection term is the time the operator has to deliver. The fixed term of 18 weeks was dropped in February 2025; the Energy Act, which replaced the Electricity Act 1998 on 1 January 2026, only asks for a “reasonable term”, and congestion can justify more.\n\nLarge connections have ACM terms since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code): 26 weeks for simple jobs, 52 for medium ones, plus a capped regional wait; complex ones get a custom term.',
-        'That makes work preparation a natural target for improvement: standard packages, permits requested during design, and a site check before the crew arrives.\n\nTypical failures: a design made from old maps, a permit requested only when everything else is ready, a crew that finds the route blocked. A sharp question: “Of all the weeks this connection took, in how many was anyone actually working on it?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Five steps to a connection',
+          teach: [
+            'A new connection goes through five steps. Request: the customer applies, for small connections usually online. Capacity check: the operator checks whether the grid has room; in congested areas, where the grid is full, the request may wait in a queue.\n\nDesign: the route, the cable, and whether a new secondary substation or an MV connection is needed. Work preparation: permits, digging maps, materials, crew planning. Execution: digging, laying cable, joints, connecting, the meter and putting it into service.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'size',
+          title: 'Size decides the route',
+          teach: [
+            'Size decides the route. Small consumption, connections up to 3 × 80 A (three phases of 80 A, about 55 kVA), goes on the LV cable in the street. Larger ones get a heavy LV cable straight from the secondary substation.\n\nAbove roughly a few hundred kVA, the customer usually gets an MV connection with an MV room: a space in or next to the customer’s building with the operator’s MV switchgear. That takes much more design and coordination.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'wait',
+          title: 'Where the lead time goes',
+          teach: [
+            'The work itself is short, often one or two days on site. The lead time, the calendar time from request to a working connection, is mostly waiting: for the capacity check, a digging permit from the municipality, materials, or a free crew. Rework, when the design does not match the street, adds weeks.\n\nWork preparation is where much of that lead time sits. One missing permit or a transformer that is not in stock stops the job (see Buying transformers for delivery times).',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A supermarket requests a connection of 3 × 250 A. Request handling: 2 weeks. Capacity check: 1 week, there is room in the secondary substation.\n\nDesign: 3 weeks, a new LV cable of 180 m from the station. Work preparation: 8 weeks, mainly the municipal permit to dig under a cycle path.\n\nExecution: planned 4 weeks out, 2 days on site. Total: 2 + 1 + 3 + 8 + 4 = 18 weeks, for 2 days of work in the street. Requesting the permit during design would have saved up to 3 weeks.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'terms',
+          title: 'Connection terms',
+          teach: [
+            'The connection term is the time the operator has to deliver. The fixed term of 18 weeks was dropped in February 2025; the Energy Act, which replaced the Electricity Act 1998 on 1 January 2026, only asks for a “reasonable term”, and congestion can justify more.\n\nLarge connections have ACM terms since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code): 26 weeks for simple jobs, 52 for medium ones, plus a capped regional wait; complex ones get a custom term.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'improve',
+          title: 'What to improve first',
+          teach: [
+            'That makes work preparation a natural target for improvement: standard packages, permits requested during design, and a site check before the crew arrives.\n\nTypical failures: a design made from old maps, a permit requested only when everything else is ready, a crew that finds the route blocked. A sharp question: “Of all the weeks this connection took, in how many was anyone actually working on it?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A supermarket requests a connection of 3 × 250 A. Request handling: 2 weeks. Capacity check: 1 week, there is room in the secondary substation.\n\nDesign: 3 weeks, a new LV cable of 180 m from the station. Work preparation: 8 weeks, mainly the municipal permit to dig under a cycle path.\n\nExecution: planned 4 weeks out, 2 days on site. Total: 2 + 1 + 3 + 8 + 4 = 18 weeks, for 2 days of work in the street. Requesting the permit during design would have saved up to 3 weeks.',
-      },
       said: 'What engineers say: “The crew is there two days. It’s the eighteen weeks around it we need to talk about.”',
       recall: [
         {
@@ -1632,6 +1667,29 @@ export default {
           options: ['Requesting permits earlier, in parallel with design', 'Hiring more field crews to dig and lay the cable faster', 'Using a thicker cable than the design asks for', 'Asking the customer to accept a later date'],
           answer: 'Requesting permits earlier, in parallel with design',
           why: 'Waiting for permits is often the longest step; doing it in parallel removes weeks.',
+        },
+        {
+          q: 'Put the five steps of a new connection in order.',
+          kind: 'order',
+          items: [
+            'Request',
+            'Capacity check',
+            'Design',
+            'Work preparation',
+            'Execution',
+          ],
+          why: 'The customer requests, the operator checks capacity, designs the route, prepares the work with permits and materials, and then the crew executes it.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Connection term', 'The time the operator has to deliver'],
+            ['Lead time', 'Calendar time from request to a working connection'],
+            ['26 weeks', 'ACM term for a simple large connection'],
+            ['52 weeks', 'ACM term for a medium large connection'],
+          ],
+          why: 'The term is what the operator has, the lead time what the customer sees. Large connections have ACM terms of 26 weeks for simple jobs and 52 for medium ones, plus a capped regional wait.',
         },
       ],
       situation: {
@@ -1666,17 +1724,52 @@ export default {
           why: 'Standard designs remove design hours, allow bulk orders and make the work routine.',
         },
       ],
-      teach: [
-        'With more work than people, Dutch grid operators such as Enexis, Liander and Stedin standardise. A standard secondary substation is a prefab kiosk, a small concrete or steel housing, with fixed MV switchgear, a transformer of 400 or 630 kVA and a standard LV rack, the frame with the fuses for the street cables.\n\nInstead of designing each station, the designer picks a type from a catalogue.',
-        'Connections are standardised too: a fixed set of sizes for small connections (3 × 25 A, 3 × 35 A, up to 3 × 80 A) and standard designs for MV customer connections.\n\nThe more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working, and spare parts fit everywhere.',
-        'Purchasing changes with it. Operators sign framework agreements: multi-year contracts with fixed specifications and prices, under which they order volumes as needed.\n\nOperators also align specifications with each other, so suppliers can switch to series production: making the same product in large runs. That shortens delivery times and cuts errors. Since about 2021, transformer delivery times have often stretched to a year or more, so predictable volumes matter.',
-        'The cost is oversizing: a standard is sometimes larger or more expensive than a custom design for one location, for example 630 kVA where 400 would do today. Across hundreds of jobs that is usually worth it, and the spare capacity often gets used once heat pumps and cars arrive.\n\nExperts argue about how few types are enough: too few and you oversize everywhere, too many and the standard stops being one.',
-        'The hard part is discipline. Every exception (“this case is special”) brings back design hours and stock problems. A good standard has an exception process: a fixed way to request, approve and record a deviation, with its reason.\n\nA sharp question: “What share of last year’s jobs used the standard without changes?”',
+      parts: [
+        {
+          id: 'catalogue',
+          title: 'A catalogue instead of a design',
+          teach: [
+            'With more work than people, Dutch grid operators such as Enexis, Liander and Stedin standardise. A standard secondary substation is a prefab kiosk, a small concrete or steel housing, with fixed MV switchgear, a transformer of 400 or 630 kVA and a standard LV rack, the frame with the fuses for the street cables.\n\nInstead of designing each station, the designer picks a type from a catalogue.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'sizes',
+          title: 'Standard connections',
+          teach: [
+            'Connections are standardised too: a fixed set of sizes for small connections (3 × 25 A, 3 × 35 A, up to 3 × 80 A) and standard designs for MV customer connections.\n\nThe more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working, and spare parts fit everywhere.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'buying',
+          title: 'Framework agreements and series',
+          teach: [
+            'Purchasing changes with it. Operators sign framework agreements: multi-year contracts with fixed specifications and prices, under which they order volumes as needed.\n\nOperators also align specifications with each other, so suppliers can switch to series production: making the same product in large runs. That shortens delivery times and cuts errors. Since about 2021, transformer delivery times have often stretched to a year or more, so predictable volumes matter.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'cost',
+          title: 'The price of a standard',
+          teach: [
+            'The cost is oversizing: a standard is sometimes larger or more expensive than a custom design for one location, for example 630 kVA where 400 would do today. Across hundreds of jobs that is usually worth it, and the spare capacity often gets used once heat pumps and cars arrive.\n\nExperts argue about how few types are enough: too few and you oversize everywhere, too many and the standard stops being one.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An operator builds 300 new secondary substations a year. A custom design takes about 40 engineering hours; with a standard type it takes about 8 hours to choose and adapt. The saving is about 9,600 hours a year, roughly six full-time designers.\n\nStandard transformers ordered in yearly volumes also arrive faster. The trade-off: in some places a 630 kVA standard station is placed where 400 kVA would have done, which also leaves room for future heat pumps and cars.',
+          },
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'discipline',
+          title: 'Discipline and exceptions',
+          teach: [
+            'The hard part is discipline. Every exception (“this case is special”) brings back design hours and stock problems. A good standard has an exception process: a fixed way to request, approve and record a deviation, with its reason.\n\nA sharp question: “What share of last year’s jobs used the standard without changes?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An operator builds 300 new secondary substations a year. A custom design takes about 40 engineering hours; with a standard type it takes about 8 hours to choose and adapt. Saving: 300 × 32 = 9,600 hours a year, about six full-time designers at roughly 1,600 productive hours each.\n\nStandard transformers ordered in yearly volumes also arrive faster. The trade-off: in some places a 630 kVA standard station is placed where 400 kVA would have done, which also leaves room for future heat pumps and cars.',
-      },
       said: 'What engineers say: “Just put a standard 630 in. It’s faster to build, and in five years you’ll need it anyway.”',
       recall: [
         {
@@ -1704,6 +1797,30 @@ export default {
           options: ['Too few types in the catalogue to choose from', 'Suppliers that change their product without notice', 'Bad weather that delays building on site', 'Many exceptions with no clear process'],
           answer: 'Many exceptions with no clear process',
           why: 'Each exception brings back custom design and stock problems.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Prefab kiosk', 'Small concrete or steel housing built as a standard type'],
+            ['Framework agreement', 'Multi-year contract with fixed specifications and prices'],
+            ['Series production', 'Making the same product in large runs'],
+            ['Exception process', 'Fixed way to request, approve and record a deviation'],
+          ],
+          why: 'A standard works through a catalogue of prefab kiosks, framework agreements that give suppliers predictable volumes for series production, and an exception process that keeps deviations under control.',
+        },
+        {
+          q: 'What does a standard bring? Tick all that apply.',
+          kind: 'all',
+          options: ['Less engineering per job', 'Fewer surprises on site', 'Technicians who learn one way of working', 'Spare parts that fit in many places', 'No need for exception rules'],
+          answers: ['Less engineering per job', 'Fewer surprises on site', 'Technicians who learn one way of working', 'Spare parts that fit in many places'],
+          why: 'The more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working and parts fit. The standard still needs an exception process.',
+        },
+        {
+          q: 'A designer starts on a new secondary substation. What does a standard change for that designer?',
+          options: ['They pick a type from a catalogue instead of designing the station', 'They design the station but use a standard cable', 'They order the transformer first and design afterwards', 'They copy the nearest existing station on the map'],
+          answer: 'They pick a type from a catalogue instead of designing the station',
+          why: 'With a standard the designer picks a prefab type from a catalogue, so each station takes hours to choose and adapt instead of a full design.',
         },
       ],
       situation: {
@@ -1737,28 +1854,62 @@ export default {
           why: 'With several factories in several countries, one supplier’s problem does not stop all projects; Enexis named delivery reliability as a reason.',
         },
       ],
-      teach: [
-        'Grid operators buy distribution transformers by the thousand; Enexis alone expects to add about 2,700 a year. The process starts with a technical specification: ratings, voltages, losses, noise, tank, oil, tests and documents, often aligned between Dutch operators so suppliers can build in series.\n\nGrid operators count as utilities, so purchases above the EU threshold go through a European tender under the Utilities Directive (2014/25/EU), which the Dutch Public Procurement Act 2012 puts into national law.',
-        'Award criteria go beyond price. In its 2026 tender Enexis weighed energy losses, sustainability and material use, the supply chain, control and traceability, and total cost of ownership. Of 17 parties that registered, it chose five suppliers in several countries: multi-sourcing, to spread the risk of late or failed deliveries.\n\nThe losses are priced with A and B values as in the losses lesson; materials and recyclability are a newer criterion.',
-        'Before delivery, each unit passes routine tests in the factory under IEC 60076-1: winding resistance, ratio and vector group, short-circuit impedance and load losses, no-load losses and current, and dielectric tests. In a factory acceptance test (FAT) the buyer witnesses such tests, for a first unit or a sample. Type tests, such as the temperature-rise test, are done once per design.\n\nMeasured losses above the guaranteed values can bring a penalty, or rejection if Ecodesign limits are missed.',
-        'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the lead time of a spare part in Reliability and asset strategy: the longer it is, the more units sit in the pipeline and the earlier you must order.',
-        'Price clauses matter too: copper and electrical steel prices move, so contracts often index them (see material index clauses in Cost engineering). Experts argue between one large contract for low prices and several smaller ones for resilience.\n\nTypical failures: a specification that differs slightly per region, killing series production; no capacity reserved at the supplier; a FAT skipped under time pressure. A sharp question: “How many units are on order now, and what are their confirmed delivery dates?”',
+      parts: [
+        {
+          id: 'spec',
+          title: 'Specification and EU tender',
+          teach: [
+            'Grid operators buy distribution transformers by the thousand; Enexis alone expects to add about 2,700 a year. The process starts with a technical specification: ratings, voltages, losses, noise, tank, oil, tests and documents, often aligned between Dutch operators so suppliers can build in series.\n\nGrid operators count as utilities, so purchases above the EU threshold go through a European tender under the Utilities Directive (2014/25/EU), which the Dutch Public Procurement Act 2012 puts into national law.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'criteria',
+          title: 'Award criteria and multi-sourcing',
+          teach: [
+            'Award criteria go beyond price. In its 2026 tender Enexis weighed energy losses, sustainability and material use, the supply chain, control and traceability, and total cost of ownership. Of 17 parties that registered, it chose five suppliers in several countries: multi-sourcing, to spread the risk of late or failed deliveries.\n\nThe losses are priced with A and B values as in the losses lesson; materials and recyclability are a newer criterion.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'fat',
+          title: 'Factory tests and the FAT',
+          teach: [
+            'Before delivery, each unit passes routine tests in the factory under IEC 60076-1: winding resistance, ratio and vector group, short-circuit impedance and load losses, no-load losses and current, and dielectric tests. In a factory acceptance test (FAT) the buyer witnesses such tests, for a first unit or a sample. Type tests, such as the temperature-rise test, are done once per design.\n\nMeasured losses above the guaranteed values can bring a penalty, or rejection if Ecodesign limits are missed.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'delivery',
+          title: 'Delivery times',
+          teach: [
+            'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the lead time of a spare part in Reliability and asset strategy: the longer it is, the more units sit in the pipeline and the earlier you must order.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A grid operator installs about 50 distribution transformers a week. The confirmed delivery time is 52 weeks. One of its four suppliers, which normally delivers a quarter of the volume, announces that its factory will deliver nothing for 10 weeks after a fire. The warehouse holds 300 units.',
+            ask: 'How many units should be on order at any time, how big is the gap, and what can the operator do?',
+            reveal: 'Pipeline: at 50 a week and a 52-week delivery time, about 2,600 units must be on order to keep the flow going. The gap: a quarter of the weekly volume for 10 weeks is about 125 units.\n\nThe 300 in stock cover the gap but leave little for faults. Options: extra call-offs from the other three suppliers under their framework agreements, delaying non-urgent replacements in favour of new connections, and pooling units across regions. Afterwards, check whether four suppliers and 300 units are enough buffer.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'prices',
+          title: 'Price clauses and failures',
+          teach: [
+            'Price clauses matter too: copper and electrical steel prices move, so contracts often index them (see material index clauses in Cost engineering). Experts argue between one large contract for low prices and several smaller ones for resilience.\n\nTypical failures: a specification that differs slightly per region, killing series production; no capacity reserved at the supplier; a FAT skipped under time pressure. A sharp question: “How many units are on order now, and what are their confirmed delivery dates?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator installs about 50 distribution transformers a week. The confirmed delivery time is 52 weeks. One of its four suppliers, which normally delivers a quarter of the volume, announces that its factory will deliver nothing for 10 weeks after a fire. The warehouse holds 300 units.',
-        ask: 'How many units should be on order at any time, how big is the gap, and what can the operator do?',
-        reveal: 'Pipeline: 50 × 52 = 2,600 units on order to keep the flow going. The gap: a quarter of 50 is 12.5 units a week for 10 weeks, about 125 units.\n\nThe 300 in stock cover the gap but leave little for faults. Options: extra call-offs from the other three suppliers under their framework agreements, delaying non-urgent replacements in favour of new connections, and pooling units across regions. Afterwards, check whether four suppliers and 300 units are enough buffer.',
-      },
       said: 'What engineers say: “The design’s ready, the crew’s booked, and the transformer is 40 weeks out. We should have called it off last spring.”',
       recall: [
         {
-          q: 'A grid operator installs 40 transformers a week and the delivery time is 30 weeks. Ignoring stock, how many transformers must be on order at any moment to keep up?',
-          number: 1200,
-          tolerance: 10,
-          unit: 'units',
-          hint: 'Units in the pipeline equal the weekly use times the delivery time in weeks.',
-          why: '40 × 30 = 1,200 units on order.',
+          q: 'Delivery times rise from 30 to 52 weeks while the weekly use stays the same. What happens to the number of units that must be on order?',
+          options: ['It rises in step with the delivery time: more weeks of use are on order', 'It stays the same, because the use per week is unchanged', 'It falls, because suppliers plan better with a long delivery time', 'It rises with the square of the delivery time'],
+          answer: 'It rises in step with the delivery time: more weeks of use are on order',
+          hint: 'The pipeline holds as many weeks of use as the delivery time.',
+          why: 'Units in the pipeline equal the weekly use times the delivery time, so a longer delivery time means proportionally more units on order, and ordering earlier.',
         },
         {
           q: 'A grid operator wants to see for itself, before delivery, that a produced transformer meets the contract. Which test is the factory acceptance test (FAT)?',
@@ -1777,6 +1928,29 @@ export default {
           options: ['The law requires a fixed price for metals', 'They move a lot over a multi-year contract', 'It makes the transformers more efficient in use', 'The supplier then has to deliver faster'],
           answer: 'They move a lot over a multi-year contract',
           why: 'An index clause shares the price risk, so suppliers need not add a large margin for it.',
+        },
+        {
+          q: 'Put the stages of buying distribution transformers in order.',
+          kind: 'order',
+          items: [
+            'Technical specification, aligned between operators',
+            'European tender and award on several criteria',
+            'Framework agreement and orders in volumes',
+            'Factory acceptance test, watched by the buyer',
+            'Delivery to site',
+          ],
+          why: 'The specification comes first and is aligned so suppliers can build in series. The tender awards on more than price, the framework agreement sets the orders, and the factory tests come before the unit leaves.',
+        },
+        {
+          q: 'Match each test to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Routine test', 'Done on each unit in the factory, such as losses and ratio'],
+            ['Type test', 'Done once per design, such as the temperature-rise test'],
+            ['FAT', 'Routine tests that the buyer witnesses, for a first unit or a sample'],
+            ['Losses above the guarantee', 'Can bring a penalty, or rejection above the Ecodesign limits'],
+          ],
+          why: 'Routine tests run on each unit, type tests once per design, and in a FAT the buyer is present. Measured losses above the guaranteed values have consequences in the contract.',
         },
       ],
       situation: {
@@ -1810,28 +1984,62 @@ export default {
           why: 'A hump in the age profile means a hump in replacements, on top of the build-out for the energy transition.',
         },
       ],
-      teach: [
-        'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ joint infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',
-        'Replacing by age alone would mean thousands of units in the same few years. Health index and loading data (see the condition topic) spread the work by risk. The biggest lever is bundling: where a street needs reinforcement anyway, replace the oldest station with a bigger standard one, so one job solves both.\n\nIt works the other way too: a transformer removed for upsizing that is still healthy can be reused elsewhere, which can save up to a year of delivery time.',
-        'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. The regulator ACM has warned that operators will not manage to carry out all planned investments on time.\n\nOperators answer with standard stations and connections, framework agreements, prefab and modular builds, training their own technicians, and digital planning. Social prioritisation, the rules on which connection requests go first, is covered in Grid operations and assets.',
-        'Material choices change too. Natural ester, a transformer liquid made from vegetable oils, is biodegradable and has a fire point above 300 °C, so it is safer near buildings, and paper in ester ages more slowly. It costs more and behaves differently in the cold.\n\nRefurbishment of a large substation transformer, drying, new gaskets and oil treatment, can add a decade or more where the paper is still good (check its DP); for sealed distribution units it rarely pays.',
-        'Experts argue about speed versus quality: building fast with less experienced crews may create the joint and station failures of 2040. Another debate: build ahead of demand, or wait for firm requests and risk new congestion.\n\nA sharp question: “What share of next year’s replacements is bundled with reinforcement, and what does that number say about our planning?”',
+      parts: [
+        {
+          id: 'waves',
+          title: 'Two waves at once',
+          teach: [
+            'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ joint infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bundling',
+          title: 'Bundling and reuse',
+          teach: [
+            'Replacing by age alone would mean thousands of units in the same few years. Health index and loading data (see the condition topic) spread the work by risk. The biggest lever is bundling: where a street needs reinforcement anyway, replace the oldest station with a bigger standard one, so one job solves both.\n\nIt works the other way too: a transformer removed for upsizing that is still healthy can be reused elsewhere, which can save up to a year of delivery time.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An operator has 40,000 secondary substations. It plans to replace about 600 a year on condition, and must build about 1,800 new or upsized stations a year for reinforcement and new connections. One crew builds or replaces about three stations a week, over 46 working weeks. A study shows that 30% of the stations due for replacement sit in streets that also need reinforcement within five years.',
+            ask: 'How many crews does the plan need, and how much can bundling save?',
+            reveal: 'Total: about 2,400 stations a year, 600 replacements and 1,800 new or upsized. One crew does about 138 a year, so the plan needs roughly 18 crews.\n\nBundling: 30% of the 600 replacements, about 180, can be done as part of reinforcement jobs. That removes about 180 jobs, 1.3 crews, and gives those streets a bigger station once instead of twice. The harder question is whether 18 crews exist at all, so standard designs and training count as much as the budget.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'capacity',
+          title: 'Capacity is the real limit',
+          teach: [
+            'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. The regulator ACM has warned that operators will not manage to carry out all planned investments on time.\n\nOperators answer with standard stations and connections, framework agreements, prefab and modular builds, training their own technicians, and digital planning. Social prioritisation, the rules on which connection requests go first, is covered in Grid operations and assets.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'materials',
+          title: 'Ester and refurbishment',
+          teach: [
+            'Material choices change too. Natural ester, a transformer liquid made from vegetable oils, is biodegradable and has a fire point above 300 °C, so it is safer near buildings, and paper in ester ages more slowly. It costs more and behaves differently in the cold.\n\nRefurbishment of a large substation transformer, drying, new gaskets and oil treatment, can add a decade or more where the paper is still good (check its DP); for sealed distribution units it rarely pays.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'speed',
+          title: 'Speed against quality',
+          teach: [
+            'Experts argue about speed versus quality: building fast with less experienced crews may create the joint and station failures of 2040. Another debate: build ahead of demand, or wait for firm requests and risk new congestion.\n\nA sharp question: “What share of next year’s replacements is bundled with reinforcement, and what does that number say about our planning?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An operator has 40,000 secondary substations. It plans to replace about 600 a year on condition, and must build about 1,800 new or upsized stations a year for reinforcement and new connections. One crew builds or replaces about three stations a week, over 46 working weeks. A study shows that 30% of the stations due for replacement sit in streets that also need reinforcement within five years.',
-        ask: 'How many crews does the plan need, and how much can bundling save?',
-        reveal: 'Total: 600 + 1,800 = 2,400 stations a year. One crew: 3 × 46 = 138 a year, so 2,400 / 138 ≈ 17.4, roughly 18 crews.\n\nBundling: 30% of 600 = 180 replacements can be done as part of reinforcement jobs. That removes about 180 jobs, 1.3 crews, and gives those streets a bigger station once instead of twice. The harder question is whether 18 crews exist at all, so standard designs and training count as much as the budget.',
-      },
       said: 'What engineers say: “Don’t replace that 1972 station like for like. The street needs reinforcing in three years; put the 630 in now.”',
       recall: [
         {
-          q: 'An operator has 30,000 secondary substations and assumes an average life of 60 years. In a steady state, how many must it replace each year?',
-          number: 500,
-          tolerance: 5,
-          unit: 'stations',
-          hint: 'Divide the fleet size by the average life in years.',
-          why: '30,000 / 60 = 500 a year. A hump in the age profile means more in some years.',
+          q: 'An operator has thousands of secondary substations built in the 1960s and 1970s. Why is replacing the fleet size divided by the average life each year not enough?',
+          options: ['The age profile has a hump, so many units come due in the same few years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'A steady rate works when the grid does not grow'],
+          answer: 'The age profile has a hump, so many units come due in the same few years',
+          hint: 'Look at how many assets were installed in each year.',
+          why: 'In a steady state you replace the fleet size divided by the average life each year, but the age profile has a big hump from the 1960s and 1970s, so far more units come due in some years than the average.',
         },
         {
           q: 'What usually limits a replacement and build-out programme the most?',
@@ -1850,6 +2058,24 @@ export default {
           options: ['It burns less easily and is biodegradable', 'It is cheaper than mineral oil', 'It needs no steel tank around the windings', 'It conducts heat less than mineral oil'],
           answer: 'It burns less easily and is biodegradable',
           why: 'Its fire point is above 300 °C and it breaks down in soil, which lowers fire and pollution risk.',
+        },
+        {
+          q: 'Match each measure to how it helps the build-out.',
+          kind: 'match',
+          pairs: [
+            ['Standard stations and connections', 'Less engineering per job'],
+            ['Framework agreements', 'Predictable volumes for suppliers'],
+            ['Prefab and modular builds', 'Less work in the street'],
+            ['Training own technicians', 'More crews to do the work'],
+          ],
+          why: 'Capacity is the real limit, so each measure attacks one part of it: less engineering, steadier supply, less work on site and more crews.',
+        },
+        {
+          q: 'Which of these are real risks in the debate on speed against quality? Tick all that apply.',
+          kind: 'all',
+          options: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid', 'Bundling removes the need for permits', 'A replacement wave smooths itself out over the years', 'Standard designs make training unnecessary'],
+          answers: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid'],
+          why: 'Building fast with less experienced crews can create tomorrow’s failures, and waiting for firm requests can cause new congestion. Bundling does not remove permits, the wave does not smooth itself, and standards do not replace training.',
         },
       ],
       situation: {

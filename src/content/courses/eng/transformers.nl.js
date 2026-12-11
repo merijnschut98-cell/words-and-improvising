@@ -1594,17 +1594,52 @@ export default {
           why: 'Het werk in de straat kost vaak dagen; vergunningen, afstemming en materiaal kunnen maanden kosten.',
         },
       ],
-      teach: [
-        'Een nieuwe aansluiting gaat door vijf stappen. Aanvraag: de klant vraagt aan, voor kleine aansluitingen meestal online. Capaciteitscheck: de netbeheerder kijkt of er ruimte is in het net; in congestiegebieden, waar het net vol zit, kan de aanvraag in een wachtrij komen.\n\nOntwerp: het tracé, de kabel, en of er een nieuw netstation of een MS-aansluiting nodig is. Werkvoorbereiding: vergunningen, KLIC, materiaal, ploegplanning. Uitvoering: graven, kabel leggen, moffen, aansluiten, meter, en in bedrijf nemen.',
-        'De grootte bepaalt de route. Kleinverbruik, aansluitingen tot 3 × 80 A (drie fasen van 80 A, zo’n 55 kVA), komt op de LS-kabel in de straat. Grotere aansluitingen krijgen een zware LS-kabel rechtstreeks uit het netstation.\n\nBoven ruwweg een paar honderd kVA krijgt de klant meestal een MS-aansluiting met een MS-ruimte: een ruimte in of naast het gebouw van de klant met de MS-installatie (switchgear) van de netbeheerder. Dat vraagt veel meer ontwerp en afstemming.',
-        'Het werk zelf is kort, vaak één of twee dagen op locatie. De doorlooptijd, de kalendertijd van aanvraag tot werkende aansluiting, is vooral wachten: op de capaciteitscheck, een graafvergunning van de gemeente, materiaal of een vrije ploeg. Herstelwerk, als het ontwerp niet klopt met de straat, kost weken extra.\n\nIn de werkvoorbereiding zit vaak een groot deel van die doorlooptijd. Eén ontbrekende vergunning of een transformator die niet op voorraad is, en het werk ligt stil (zie Transformatoren inkopen voor levertijden).',
-        'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt; ook de Energiewet, die op 1 januari 2026 de Elektriciteitswet 1998 verving, vraagt alleen een “redelijke termijn”, en bij congestie mag het langer duren.\n\nVoor grote aansluitingen gelden sinds 1 januari 2025 termijnen van de ACM, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode): 26 weken voor eenvoudige klussen, 52 voor middelzware, plus een begrensde regionale wachttijd; complexe krijgen maatwerk.',
-        'Daarom is de werkvoorbereiding een logisch verbeterdoel: standaardpakketten, vergunningen aanvragen tijdens het ontwerp, en de locatie checken voordat de ploeg komt.\n\nTypische fouten: een ontwerp op oude kaarten, een vergunning die pas wordt aangevraagd als al het andere klaar is, een ploeg die het tracé geblokkeerd vindt. Een scherpe vraag: “Van alle weken die deze aansluiting duurde, in hoeveel werkte er echt iemand aan?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Vijf stappen naar een aansluiting',
+          teach: [
+            'Een nieuwe aansluiting gaat door vijf stappen. Aanvraag: de klant vraagt aan, voor kleine aansluitingen meestal online. Capaciteitscheck: de netbeheerder kijkt of er ruimte is in het net; in congestiegebieden, waar het net vol zit, kan de aanvraag in een wachtrij komen.\n\nOntwerp: het tracé, de kabel, en of er een nieuw netstation of een MS-aansluiting nodig is. Werkvoorbereiding: vergunningen, KLIC, materiaal, ploegplanning. Uitvoering: graven, kabel leggen, moffen, aansluiten, meter, en in bedrijf nemen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'size',
+          title: 'De grootte bepaalt de route',
+          teach: [
+            'De grootte bepaalt de route. Kleinverbruik, aansluitingen tot 3 × 80 A (drie fasen van 80 A, zo’n 55 kVA), komt op de LS-kabel in de straat. Grotere aansluitingen krijgen een zware LS-kabel rechtstreeks uit het netstation.\n\nBoven ruwweg een paar honderd kVA krijgt de klant meestal een MS-aansluiting met een MS-ruimte: een ruimte in of naast het gebouw van de klant met de MS-installatie (switchgear) van de netbeheerder. Dat vraagt veel meer ontwerp en afstemming.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'wait',
+          title: 'Waar de doorlooptijd blijft',
+          teach: [
+            'Het werk zelf is kort, vaak één of twee dagen op locatie. De doorlooptijd, de kalendertijd van aanvraag tot werkende aansluiting, is vooral wachten: op de capaciteitscheck, een graafvergunning van de gemeente, materiaal of een vrije ploeg. Herstelwerk, als het ontwerp niet klopt met de straat, kost weken extra.\n\nIn de werkvoorbereiding zit vaak een groot deel van die doorlooptijd. Eén ontbrekende vergunning of een transformator die niet op voorraad is, en het werk ligt stil (zie Transformatoren inkopen voor levertijden).',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een supermarkt vraagt een aansluiting van 3 × 250 A aan. Aanvraag behandelen: 2 weken. Capaciteitscheck: 1 week, er is ruimte in het netstation.\n\nOntwerp: 3 weken, een nieuwe LS-kabel van 180 m vanaf het netstation. Werkvoorbereiding: 8 weken, vooral de gemeentelijke vergunning om onder een fietspad door te graven.\n\nUitvoering: ingepland over 4 weken, 2 dagen op locatie. Totaal: 2 + 1 + 3 + 8 + 4 = 18 weken, voor 2 dagen werk in de straat. De vergunning tijdens het ontwerp aanvragen had tot 3 weken gescheeld.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'terms',
+          title: 'Aansluittermijnen',
+          teach: [
+            'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt; ook de Energiewet, die op 1 januari 2026 de Elektriciteitswet 1998 verving, vraagt alleen een “redelijke termijn”, en bij congestie mag het langer duren.\n\nVoor grote aansluitingen gelden sinds 1 januari 2025 termijnen van de ACM, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode): 26 weken voor eenvoudige klussen, 52 voor middelzware, plus een begrensde regionale wachttijd; complexe krijgen maatwerk.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'improve',
+          title: 'Wat je eerst verbetert',
+          teach: [
+            'Daarom is de werkvoorbereiding een logisch verbeterdoel: standaardpakketten, vergunningen aanvragen tijdens het ontwerp, en de locatie checken voordat de ploeg komt.\n\nTypische fouten: een ontwerp op oude kaarten, een vergunning die pas wordt aangevraagd als al het andere klaar is, een ploeg die het tracé geblokkeerd vindt. Een scherpe vraag: “Van alle weken die deze aansluiting duurde, in hoeveel werkte er echt iemand aan?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een supermarkt vraagt een aansluiting van 3 × 250 A aan. Aanvraag behandelen: 2 weken. Capaciteitscheck: 1 week, er is ruimte in het netstation.\n\nOntwerp: 3 weken, een nieuwe LS-kabel van 180 m vanaf het netstation. Werkvoorbereiding: 8 weken, vooral de gemeentelijke vergunning om onder een fietspad door te graven.\n\nUitvoering: ingepland over 4 weken, 2 dagen op locatie. Totaal: 2 + 1 + 3 + 8 + 4 = 18 weken, voor 2 dagen werk in de straat. De vergunning tijdens het ontwerp aanvragen had tot 3 weken gescheeld.',
-      },
       said: 'Wat engineers zeggen: “De ploeg staat er twee dagen. Het gaat om de achttien weken eromheen.”',
       recall: [
         {
@@ -1632,6 +1667,29 @@ export default {
           options: ['Vergunningen eerder aanvragen, parallel aan het ontwerp', 'Meer veldploegen aannemen om sneller te graven en kabel te leggen', 'Een dikkere kabel gebruiken dan het ontwerp vraagt', 'De klant vragen een latere datum te accepteren'],
           answer: 'Vergunningen eerder aanvragen, parallel aan het ontwerp',
           why: 'Wachten op vergunningen is vaak de langste stap; parallel werken scheelt weken.',
+        },
+        {
+          q: 'Zet de vijf stappen van een nieuwe aansluiting op volgorde.',
+          kind: 'order',
+          items: [
+            'Aanvraag',
+            'Capaciteitscheck',
+            'Ontwerp',
+            'Werkvoorbereiding',
+            'Uitvoering',
+          ],
+          why: 'De klant vraagt aan, de netbeheerder checkt de capaciteit, ontwerpt het tracé, bereidt het werk voor met vergunningen en materiaal, en daarna voert de ploeg het uit.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Aansluittermijn', 'De tijd die de netbeheerder heeft om te leveren'],
+            ['Doorlooptijd', 'Kalendertijd van aanvraag tot werkende aansluiting'],
+            ['26 weken', 'ACM-termijn voor een eenvoudige grote aansluiting'],
+            ['52 weken', 'ACM-termijn voor een middelzware grote aansluiting'],
+          ],
+          why: 'De termijn is wat de netbeheerder heeft, de doorlooptijd wat de klant ziet. Grote aansluitingen hebben ACM-termijnen van 26 weken voor eenvoudige klussen en 52 voor middelzware, plus een begrensde regionale wachttijd.',
         },
       ],
       situation: {
@@ -1666,17 +1724,52 @@ export default {
           why: 'Standaardontwerpen schrappen ontwerpuren, maken grote bestellingen mogelijk en maken het werk routine.',
         },
       ],
-      teach: [
-        'Met meer werk dan mensen gaan netbeheerders als Enexis, Liander en Stedin standaardiseren. Een standaard netstation is een prefab kiosk, een kleine behuizing van beton of staal, met een vaste MS-installatie, een transformator van 400 of 630 kVA en een standaard LS-rek, het frame met de zekeringen voor de straatkabels.\n\nIn plaats van elk station te ontwerpen kiest de ontwerper een type uit een catalogus.',
-        'Ook aansluitingen zijn gestandaardiseerd: een vaste set groottes voor kleine aansluitingen (3 × 25 A, 3 × 35 A, tot 3 × 80 A) en standaardontwerpen voor MS-klantaansluitingen.\n\nHoe meer klussen een standaard volgen, hoe minder engineering elke klus vraagt en hoe minder verrassingen er op locatie zijn. Monteurs leren één manier van werken, en reservedelen passen overal.',
-        'De inkoop verandert mee. Netbeheerders sluiten een raamovereenkomst: een contract voor meerdere jaren met vaste specificaties en prijzen, waaronder ze volumes afroepen als dat nodig is.\n\nNetbeheerders stemmen ook onderling specificaties af, zodat leveranciers kunnen overstappen op serieproductie: hetzelfde product in grote series maken. Dat verkort de levertijd (delivery time) en scheelt fouten. Sinds zo’n 2021 lopen levertijden van transformatoren vaak op tot een jaar of meer, dus voorspelbare volumes tellen.',
-        'De prijs is overdimensionering: een standaard is op een bepaalde plek soms groter of duurder dan een ontwerp op maat, bijvoorbeeld 630 kVA waar vandaag 400 genoeg is. Over honderden klussen is dat meestal de moeite waard, en de extra ruimte wordt vaak gebruikt zodra warmtepompen en auto’s komen.\n\nExperts zijn het oneens over hoe weinig types genoeg is: te weinig en je overdimensioneert overal, te veel en de standaard is geen standaard meer.',
-        'Het lastige is discipline. Elke uitzondering (“dit geval is bijzonder”) brengt ontwerpuren en voorraadproblemen terug. Een goede standaard heeft een uitzonderingsproces: een vaste manier om een afwijking aan te vragen, goed te keuren en vast te leggen, met de reden erbij.\n\nEen scherpe vraag: “Welk deel van de klussen van vorig jaar volgde de standaard zonder aanpassingen?”',
+      parts: [
+        {
+          id: 'catalogue',
+          title: 'Catalogus in plaats van ontwerp',
+          teach: [
+            'Met meer werk dan mensen gaan netbeheerders als Enexis, Liander en Stedin standaardiseren. Een standaard netstation is een prefab kiosk, een kleine behuizing van beton of staal, met een vaste MS-installatie, een transformator van 400 of 630 kVA en een standaard LS-rek, het frame met de zekeringen voor de straatkabels.\n\nIn plaats van elk station te ontwerpen kiest de ontwerper een type uit een catalogus.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'sizes',
+          title: 'Standaardaansluitingen',
+          teach: [
+            'Ook aansluitingen zijn gestandaardiseerd: een vaste set groottes voor kleine aansluitingen (3 × 25 A, 3 × 35 A, tot 3 × 80 A) en standaardontwerpen voor MS-klantaansluitingen.\n\nHoe meer klussen een standaard volgen, hoe minder engineering elke klus vraagt en hoe minder verrassingen er op locatie zijn. Monteurs leren één manier van werken, en reservedelen passen overal.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'buying',
+          title: 'Raamovereenkomsten en series',
+          teach: [
+            'De inkoop verandert mee. Netbeheerders sluiten een raamovereenkomst: een contract voor meerdere jaren met vaste specificaties en prijzen, waaronder ze volumes afroepen als dat nodig is.\n\nNetbeheerders stemmen ook onderling specificaties af, zodat leveranciers kunnen overstappen op serieproductie: hetzelfde product in grote series maken. Dat verkort de levertijd (delivery time) en scheelt fouten. Sinds zo’n 2021 lopen levertijden van transformatoren vaak op tot een jaar of meer, dus voorspelbare volumes tellen.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'cost',
+          title: 'De prijs van een standaard',
+          teach: [
+            'De prijs is overdimensionering: een standaard is op een bepaalde plek soms groter of duurder dan een ontwerp op maat, bijvoorbeeld 630 kVA waar vandaag 400 genoeg is. Over honderden klussen is dat meestal de moeite waard, en de extra ruimte wordt vaak gebruikt zodra warmtepompen en auto’s komen.\n\nExperts zijn het oneens over hoe weinig types genoeg is: te weinig en je overdimensioneert overal, te veel en de standaard is geen standaard meer.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een netbeheerder bouwt 300 nieuwe netstations per jaar. Een ontwerp op maat kost zo’n 40 engineeringuren; met een standaardtype kost kiezen en aanpassen zo’n 8 uur. De besparing is zo’n 9.600 uur per jaar, ruwweg zes fulltime ontwerpers.\n\nStandaardtransformatoren die per jaar besteld worden, komen ook sneller binnen. De keerzijde: op sommige plekken komt een standaardstation van 630 kVA waar 400 kVA genoeg was geweest, maar dat laat ook ruimte voor toekomstige warmtepompen en auto’s.',
+          },
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'discipline',
+          title: 'Discipline en uitzonderingen',
+          teach: [
+            'Het lastige is discipline. Elke uitzondering (“dit geval is bijzonder”) brengt ontwerpuren en voorraadproblemen terug. Een goede standaard heeft een uitzonderingsproces: een vaste manier om een afwijking aan te vragen, goed te keuren en vast te leggen, met de reden erbij.\n\nEen scherpe vraag: “Welk deel van de klussen van vorig jaar volgde de standaard zonder aanpassingen?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een netbeheerder bouwt 300 nieuwe netstations per jaar. Een ontwerp op maat kost zo’n 40 engineeringuren; met een standaardtype kost kiezen en aanpassen zo’n 8 uur. Besparing: 300 × 32 = 9.600 uur per jaar, zo’n zes fulltime ontwerpers van elk ruwweg 1.600 productieve uren.\n\nStandaardtransformatoren die per jaar besteld worden, komen ook sneller binnen. De keerzijde: op sommige plekken komt een standaardstation van 630 kVA waar 400 kVA genoeg was geweest, maar dat laat ook ruimte voor toekomstige warmtepompen en auto’s.',
-      },
       said: 'Wat engineers zeggen: “Zet er gewoon een standaard 630 neer. Bouwt sneller, en over vijf jaar heb je hem toch nodig.”',
       recall: [
         {
@@ -1704,6 +1797,30 @@ export default {
           options: ['Te weinig types in de catalogus om uit te kiezen', 'Leveranciers die hun product zonder bericht wijzigen', 'Slecht weer dat het bouwen op locatie vertraagt', 'Veel uitzonderingen zonder helder proces'],
           answer: 'Veel uitzonderingen zonder helder proces',
           why: 'Elke uitzondering brengt maatwerk en voorraadproblemen terug.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Prefab kiosk', 'Kleine behuizing van beton of staal als standaardtype'],
+            ['Raamovereenkomst', 'Contract voor meerdere jaren met vaste specificaties en prijzen'],
+            ['Serieproductie', 'Hetzelfde product in grote series maken'],
+            ['Uitzonderingsproces', 'Vaste manier om een afwijking aan te vragen, goed te keuren en vast te leggen'],
+          ],
+          why: 'Een standaard werkt via een catalogus van prefab kiosken, raamovereenkomsten die leveranciers voorspelbare volumes geven voor serieproductie, en een uitzonderingsproces dat afwijkingen onder controle houdt.',
+        },
+        {
+          q: 'Wat levert een standaard op? Kies alles wat past.',
+          kind: 'all',
+          options: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen', 'Geen uitzonderingsregels meer nodig'],
+          answers: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen'],
+          why: 'Hoe meer klussen een standaard volgen, hoe minder engineering elke klus vraagt en hoe minder verrassingen er op locatie zijn. Monteurs leren één manier van werken en onderdelen passen. De standaard heeft nog steeds een uitzonderingsproces nodig.',
+        },
+        {
+          q: 'Een ontwerper begint aan een nieuw netstation. Wat verandert een standaard voor hem?',
+          options: ['Hij kiest een type uit een catalogus in plaats van het station te ontwerpen', 'Hij ontwerpt het station maar gebruikt een standaardkabel', 'Hij bestelt eerst de transformator en ontwerpt daarna', 'Hij kopieert het dichtstbijzijnde bestaande station op de kaart'],
+          answer: 'Hij kiest een type uit een catalogus in plaats van het station te ontwerpen',
+          why: 'Met een standaard kiest de ontwerper een prefab type uit een catalogus, dus elk station kost uren om te kiezen en aan te passen in plaats van een volledig ontwerp.',
         },
       ],
       situation: {
@@ -1737,28 +1854,62 @@ export default {
           why: 'Met meerdere fabrieken in meerdere landen legt een probleem bij één leverancier niet alle projecten stil; Enexis noemde leveringszekerheid als reden.',
         },
       ],
-      teach: [
-        'Netbeheerders kopen distributietransformatoren per duizend in; Enexis alleen verwacht er zo’n 2.700 per jaar bij te plaatsen. Het begint met een technische specificatie: vermogens, spanningen, verliezen, geluid, tank, olie, tests en documenten, vaak afgestemd tussen Nederlandse netbeheerders zodat leveranciers in serie kunnen bouwen.\n\nNetbeheerders vallen onder de speciale sectoren, dus inkoop boven de Europese drempel gaat via een Europese aanbesteding (tender) onder de Speciale-sectorenrichtlijn (Utilities Directive, 2014/25/EU), in Nederland uitgewerkt in de Aanbestedingswet 2012.',
-        'De gunningscriteria gaan verder dan prijs. In zijn aanbesteding van 2026 woog Enexis energieverliezen, duurzaamheid en materiaalgebruik, de leveringsketen (supply chain), beheersing en traceerbaarheid, en total cost of ownership. Van 17 partijen die zich meldden, koos het vijf leveranciers in verschillende landen: multi-sourcing, om het risico van late of mislukte leveringen te spreiden.\n\nDe verliezen worden geprijsd met A- en B-waarden zoals in de les over verliezen; materialen en recyclebaarheid zijn een nieuwer criterium.',
-        'Vóór levering doorloopt elke transformator in de fabriek de routinetests van IEC 60076-1: wikkelweerstand, verhouding en schakelgroep, kortsluitspanning en belastingverliezen, nullastverliezen en -stroom, en diëlektrische tests. Bij een fabrieksacceptatietest (factory acceptance test, FAT) is de koper bij zulke tests, voor een eerste exemplaar of een steekproef. Typetests, zoals de opwarmproef, gebeuren één keer per ontwerp.\n\nGemeten verliezen boven de gegarandeerde waarden kunnen een boete opleveren, of afkeur als de Ecodesigngrenzen niet gehaald worden.',
-        'De levertijd, van bestelling tot transformator op locatie, liep na 2021 hard op: op het hoogtepunt in 2023–2024 vaak een jaar of meer voor distributietransformatoren, en twee tot vier jaar voor grote vermogenstransformatoren. Elektrisch staal, koper en testcapaciteit waren de knelpunten. De cijfers verschuiven elk jaar, dus vraag het leveranciers, niet oude rapporten.\n\nHet werkt als de levertijd van een reservedeel in Betrouwbaarheid en assetstrategie: hoe langer hij is, hoe meer transformatoren er in de pijplijn zitten en hoe eerder je moet bestellen.',
-        'Ook prijsclausules tellen: koper- en staalprijzen bewegen, dus contracten indexeren ze vaak (zie materiaalindexclausules in Kostprijs en investeringen). Experts zijn het oneens: één groot contract voor een lage prijs, of meerdere kleinere voor weerbaarheid.\n\nTypische fouten: een specificatie die per regio net anders is, wat serieproductie doodt; geen capaciteit gereserveerd bij de leverancier; een FAT overgeslagen onder tijdsdruk. Een scherpe vraag: “Hoeveel transformatoren staan er nu in bestelling, en wat zijn hun bevestigde leverdata?”',
+      parts: [
+        {
+          id: 'spec',
+          title: 'Specificatie en Europese aanbesteding',
+          teach: [
+            'Netbeheerders kopen distributietransformatoren per duizend in; Enexis alleen verwacht er zo’n 2.700 per jaar bij te plaatsen. Het begint met een technische specificatie: vermogens, spanningen, verliezen, geluid, tank, olie, tests en documenten, vaak afgestemd tussen Nederlandse netbeheerders zodat leveranciers in serie kunnen bouwen.\n\nNetbeheerders vallen onder de speciale sectoren, dus inkoop boven de Europese drempel gaat via een Europese aanbesteding (tender) onder de Speciale-sectorenrichtlijn (Utilities Directive, 2014/25/EU), in Nederland uitgewerkt in de Aanbestedingswet 2012.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'criteria',
+          title: 'Gunningscriteria en multi-sourcing',
+          teach: [
+            'De gunningscriteria gaan verder dan prijs. In zijn aanbesteding van 2026 woog Enexis energieverliezen, duurzaamheid en materiaalgebruik, de leveringsketen (supply chain), beheersing en traceerbaarheid, en total cost of ownership. Van 17 partijen die zich meldden, koos het vijf leveranciers in verschillende landen: multi-sourcing, om het risico van late of mislukte leveringen te spreiden.\n\nDe verliezen worden geprijsd met A- en B-waarden zoals in de les over verliezen; materialen en recyclebaarheid zijn een nieuwer criterium.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'fat',
+          title: 'Fabriekstests en de FAT',
+          teach: [
+            'Vóór levering doorloopt elke transformator in de fabriek de routinetests van IEC 60076-1: wikkelweerstand, verhouding en schakelgroep, kortsluitspanning en belastingverliezen, nullastverliezen en -stroom, en diëlektrische tests. Bij een fabrieksacceptatietest (factory acceptance test, FAT) is de koper bij zulke tests, voor een eerste exemplaar of een steekproef. Typetests, zoals de opwarmproef, gebeuren één keer per ontwerp.\n\nGemeten verliezen boven de gegarandeerde waarden kunnen een boete opleveren, of afkeur als de Ecodesigngrenzen niet gehaald worden.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'delivery',
+          title: 'Levertijden',
+          teach: [
+            'De levertijd, van bestelling tot transformator op locatie, liep na 2021 hard op: op het hoogtepunt in 2023–2024 vaak een jaar of meer voor distributietransformatoren, en twee tot vier jaar voor grote vermogenstransformatoren. Elektrisch staal, koper en testcapaciteit waren de knelpunten. De cijfers verschuiven elk jaar, dus vraag het leveranciers, niet oude rapporten.\n\nHet werkt als de levertijd van een reservedeel in Betrouwbaarheid en assetstrategie: hoe langer hij is, hoe meer transformatoren er in de pijplijn zitten en hoe eerder je moet bestellen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een netbeheerder plaatst zo’n 50 distributietransformatoren per week. De bevestigde levertijd is 52 weken. Eén van zijn vier leveranciers, die normaal een kwart van het volume levert, meldt dat zijn fabriek na een brand 10 weken niets levert. Het magazijn heeft 300 transformatoren.',
+            ask: 'Hoeveel transformatoren moeten er steeds in bestelling staan, hoe groot is het gat, en wat kan de netbeheerder doen?',
+            reveal: 'Pijplijn: bij 50 per week en een levertijd van 52 weken moeten er zo’n 2.600 transformatoren in bestelling staan om de stroom gaande te houden. Het gat: een kwart van het weekvolume, 10 weken lang, is zo’n 125 stuks.\n\nDe 300 op voorraad dekken het gat, maar laten weinig over voor storingen. Opties: extra afroepen bij de andere drie leveranciers onder hun raamovereenkomsten, niet-dringende vervangingen uitstellen ten gunste van nieuwe aansluitingen, en transformatoren tussen regio’s poolen. Toets daarna of vier leveranciers en 300 stuks genoeg buffer zijn.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'prices',
+          title: 'Prijsclausules en fouten',
+          teach: [
+            'Ook prijsclausules tellen: koper- en staalprijzen bewegen, dus contracten indexeren ze vaak (zie materiaalindexclausules in Kostprijs en investeringen). Experts zijn het oneens: één groot contract voor een lage prijs, of meerdere kleinere voor weerbaarheid.\n\nTypische fouten: een specificatie die per regio net anders is, wat serieproductie doodt; geen capaciteit gereserveerd bij de leverancier; een FAT overgeslagen onder tijdsdruk. Een scherpe vraag: “Hoeveel transformatoren staan er nu in bestelling, en wat zijn hun bevestigde leverdata?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder plaatst zo’n 50 distributietransformatoren per week. De bevestigde levertijd is 52 weken. Eén van zijn vier leveranciers, die normaal een kwart van het volume levert, meldt dat zijn fabriek na een brand 10 weken niets levert. Het magazijn heeft 300 transformatoren.',
-        ask: 'Hoeveel transformatoren moeten er steeds in bestelling staan, hoe groot is het gat, en wat kan de netbeheerder doen?',
-        reveal: 'Pijplijn: 50 × 52 = 2.600 transformatoren in bestelling om de stroom gaande te houden. Het gat: een kwart van 50 is 12,5 per week, 10 weken lang, zo’n 125 stuks.\n\nDe 300 op voorraad dekken het gat, maar laten weinig over voor storingen. Opties: extra afroepen bij de andere drie leveranciers onder hun raamovereenkomsten, niet-dringende vervangingen uitstellen ten gunste van nieuwe aansluitingen, en transformatoren tussen regio’s poolen. Toets daarna of vier leveranciers en 300 stuks genoeg buffer zijn.',
-      },
       said: 'Wat engineers zeggen: “Het ontwerp is klaar, de ploeg is geboekt, en de transformator komt over 40 weken. We hadden hem vorig voorjaar moeten afroepen.”',
       recall: [
         {
-          q: 'Een netbeheerder plaatst 40 transformatoren per week en de levertijd is 30 weken. Hoeveel transformatoren moeten er, voorraad buiten beschouwing, steeds in bestelling staan om bij te blijven?',
-          number: 1200,
-          tolerance: 10,
-          unit: 'stuks',
-          hint: 'Het aantal in de pijplijn is het weekverbruik maal de levertijd in weken.',
-          why: '40 × 30 = 1.200 transformatoren in bestelling.',
+          q: 'De levertijd loopt op van 30 naar 52 weken terwijl het weekverbruik gelijk blijft. Wat gebeurt er met het aantal transformatoren dat in bestelling moet staan?',
+          options: ['Het stijgt in de pas met de levertijd: er staan meer weken verbruik in bestelling', 'Het blijft gelijk, omdat het verbruik per week niet verandert', 'Het daalt, omdat leveranciers bij een lange levertijd beter plannen', 'Het stijgt met het kwadraat van de levertijd'],
+          answer: 'Het stijgt in de pas met de levertijd: er staan meer weken verbruik in bestelling',
+          hint: 'De pijplijn bevat evenveel weken verbruik als de levertijd.',
+          why: 'Het aantal transformatoren in de pijplijn is het weekverbruik maal de levertijd, dus een langere levertijd betekent evenredig meer in bestelling, en eerder bestellen.',
         },
         {
           q: 'Een netbeheerder wil vóór de levering zelf zien dat een geproduceerde transformator aan het contract voldoet. Welke test is de fabrieksacceptatietest (FAT)?',
@@ -1777,6 +1928,29 @@ export default {
           options: ['De wet eist een vaste prijs voor metalen', 'Die bewegen veel over een contract van jaren', 'Het maakt de transformatoren zuiniger in gebruik', 'De leverancier moet dan sneller leveren'],
           answer: 'Die bewegen veel over een contract van jaren',
           why: 'Een indexclausule deelt het prijsrisico, zodat leveranciers er geen grote marge voor hoeven op te tellen.',
+        },
+        {
+          q: 'Zet de fasen van het inkopen van distributietransformatoren op volgorde.',
+          kind: 'order',
+          items: [
+            'Technische specificatie, afgestemd tussen netbeheerders',
+            'Europese aanbesteding en gunning op meerdere criteria',
+            'Raamovereenkomst en bestellingen in volumes',
+            'Fabrieksacceptatietest, bijgewoond door de koper',
+            'Levering op locatie',
+          ],
+          why: 'De specificatie komt eerst en wordt afgestemd zodat leveranciers in serie kunnen bouwen. De aanbesteding gunt op meer dan prijs, de raamovereenkomst regelt de bestellingen, en de fabriekstests komen voordat de transformator vertrekt.',
+        },
+        {
+          q: 'Koppel elke test aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Routinetest', 'Gebeurt bij elke transformator in de fabriek, zoals verliezen en verhouding'],
+            ['Typetest', 'Gebeurt één keer per ontwerp, zoals de opwarmproef'],
+            ['FAT', 'Routinetests die de koper bijwoont, voor een eerste exemplaar of een steekproef'],
+            ['Verliezen boven de garantie', 'Kunnen een boete geven, of afkeur boven de Ecodesigngrenzen'],
+          ],
+          why: 'Routinetests gebeuren bij elke transformator, typetests één keer per ontwerp, en bij een FAT is de koper erbij. Gemeten verliezen boven de gegarandeerde waarden hebben gevolgen in het contract.',
         },
       ],
       situation: {
@@ -1810,28 +1984,62 @@ export default {
           why: 'Een bult in de leeftijdsopbouw betekent een bult vervangingen, bovenop de uitbreiding voor de energietransitie.',
         },
       ],
-      teach: [
-        'Nederlandse netbeheerders hebben twee golven tegelijk. De vervangingsgolf (replacement wave): veel van het net is in de jaren zestig en zeventig gebouwd, dus de leeftijdsopbouw (age profile), hoeveel assets er per jaar geplaatst zijn, heeft een grote bult die nu 50 tot 60 jaar oud is. En de uitbreiding: de gezamenlijke Integrale Infrastructuurverkenning van de netbeheerders uit 2023 (II3050) schatte dat er tot 2050 zo’n 50.000 nieuwe transformatorstations en 100.000 km kabel nodig zijn, afhankelijk van het scenario.\n\nBeide trekken aan dezelfde mensen, transformatoren en ruimte in de straat.',
-        'Alleen op leeftijd vervangen zou duizenden stations in dezelfde paar jaar betekenen. Health index en belastingdata (zie het onderwerp conditie) spreiden het werk op risico. De grootste hefboom is bundelen: waar een straat toch verzwaard moet worden, vervang je het oudste station door een groter standaardstation, zodat één klus beide oplost.\n\nHet werkt ook andersom: een transformator die bij opwaarderen weggaat en nog gezond is, kan elders opnieuw dienen, en dat kan tot een jaar levertijd schelen.',
-        'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. De toezichthouder ACM heeft gewaarschuwd dat netbeheerders niet alle geplande investeringen op tijd zullen uitvoeren.\n\nNetbeheerders antwoorden met standaardstations en -aansluitingen, raamovereenkomsten, prefab en modulaire bouw, eigen monteurs opleiden, en digitaal plannen. Maatschappelijk prioriteren, de regels over welke aansluitaanvragen voorgaan, staat in Netbedrijf en assetmanagement.',
-        'Ook materiaalkeuzes veranderen. Natuurlijke ester, een transformatorvloeistof van plantaardige olie, is biologisch afbreekbaar en heeft een brandpunt (fire point) boven 300 °C, dus veiliger bij gebouwen, en papier in ester veroudert langzamer. Het is duurder en gedraagt zich anders in de kou.\n\nReviseren van een grote onderstationtransformator, drogen, nieuwe pakkingen en oliebehandeling, kan tien jaar of meer toevoegen als het papier nog goed is (check de DP); bij hermetische distributietransformatoren loont het zelden.',
-        'Experts zijn het oneens over snelheid tegenover kwaliteit: snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren. Een ander debat: bouwen vóór de vraag uit, of wachten op vaste aanvragen en nieuwe congestie riskeren.\n\nEen scherpe vraag: “Welk deel van de vervangingen van volgend jaar is gebundeld met verzwaring, en wat zegt dat getal over onze planning?”',
+      parts: [
+        {
+          id: 'waves',
+          title: 'Twee golven tegelijk',
+          teach: [
+            'Nederlandse netbeheerders hebben twee golven tegelijk. De vervangingsgolf (replacement wave): veel van het net is in de jaren zestig en zeventig gebouwd, dus de leeftijdsopbouw (age profile), hoeveel assets er per jaar geplaatst zijn, heeft een grote bult die nu 50 tot 60 jaar oud is. En de uitbreiding: de gezamenlijke Integrale Infrastructuurverkenning van de netbeheerders uit 2023 (II3050) schatte dat er tot 2050 zo’n 50.000 nieuwe transformatorstations en 100.000 km kabel nodig zijn, afhankelijk van het scenario.\n\nBeide trekken aan dezelfde mensen, transformatoren en ruimte in de straat.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bundling',
+          title: 'Bundelen en hergebruik',
+          teach: [
+            'Alleen op leeftijd vervangen zou duizenden stations in dezelfde paar jaar betekenen. Health index en belastingdata (zie het onderwerp conditie) spreiden het werk op risico. De grootste hefboom is bundelen: waar een straat toch verzwaard moet worden, vervang je het oudste station door een groter standaardstation, zodat één klus beide oplost.\n\nHet werkt ook andersom: een transformator die bij opwaarderen weggaat en nog gezond is, kan elders opnieuw dienen, en dat kan tot een jaar levertijd schelen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een netbeheerder heeft 40.000 netstations. Hij wil er zo’n 600 per jaar op conditie vervangen, en moet zo’n 1.800 nieuwe of opgewaardeerde stations per jaar bouwen voor verzwaring en nieuwe aansluitingen. Eén ploeg bouwt of vervangt zo’n drie stations per week, over 46 werkweken. Uit een studie blijkt dat 30% van de te vervangen stations in straten staat die binnen vijf jaar ook verzwaard moeten worden.',
+            ask: 'Hoeveel ploegen vraagt het plan, en hoeveel scheelt bundelen?',
+            reveal: 'Totaal: zo’n 2.400 stations per jaar, 600 vervangingen en 1.800 nieuwe of opgewaardeerde. Eén ploeg doet er zo’n 138 per jaar, dus het plan vraagt ruwweg 18 ploegen.\n\nBundelen: 30% van de 600 vervangingen, zo’n 180, kan mee in verzwaringsklussen. Dat schrapt zo’n 180 klussen, 1,3 ploeg, en die straten krijgen één keer een groter station in plaats van twee keer werk. De moeilijkere vraag is of die 18 ploegen er wel zijn, dus standaardontwerpen en opleiden tellen net zo zwaar als het budget.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'capacity',
+          title: 'Capaciteit is de echte grens',
+          teach: [
+            'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. De toezichthouder ACM heeft gewaarschuwd dat netbeheerders niet alle geplande investeringen op tijd zullen uitvoeren.\n\nNetbeheerders antwoorden met standaardstations en -aansluitingen, raamovereenkomsten, prefab en modulaire bouw, eigen monteurs opleiden, en digitaal plannen. Maatschappelijk prioriteren, de regels over welke aansluitaanvragen voorgaan, staat in Netbedrijf en assetmanagement.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'materials',
+          title: 'Ester en revisie',
+          teach: [
+            'Ook materiaalkeuzes veranderen. Natuurlijke ester, een transformatorvloeistof van plantaardige olie, is biologisch afbreekbaar en heeft een brandpunt (fire point) boven 300 °C, dus veiliger bij gebouwen, en papier in ester veroudert langzamer. Het is duurder en gedraagt zich anders in de kou.\n\nReviseren van een grote onderstationtransformator, drogen, nieuwe pakkingen en oliebehandeling, kan tien jaar of meer toevoegen als het papier nog goed is (check de DP); bij hermetische distributietransformatoren loont het zelden.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'speed',
+          title: 'Snelheid tegen kwaliteit',
+          teach: [
+            'Experts zijn het oneens over snelheid tegenover kwaliteit: snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren. Een ander debat: bouwen vóór de vraag uit, of wachten op vaste aanvragen en nieuwe congestie riskeren.\n\nEen scherpe vraag: “Welk deel van de vervangingen van volgend jaar is gebundeld met verzwaring, en wat zegt dat getal over onze planning?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder heeft 40.000 netstations. Hij wil er zo’n 600 per jaar op conditie vervangen, en moet zo’n 1.800 nieuwe of opgewaardeerde stations per jaar bouwen voor verzwaring en nieuwe aansluitingen. Eén ploeg bouwt of vervangt zo’n drie stations per week, over 46 werkweken. Uit een studie blijkt dat 30% van de te vervangen stations in straten staat die binnen vijf jaar ook verzwaard moeten worden.',
-        ask: 'Hoeveel ploegen vraagt het plan, en hoeveel scheelt bundelen?',
-        reveal: 'Totaal: 600 + 1.800 = 2.400 stations per jaar. Eén ploeg: 3 × 46 = 138 per jaar, dus 2.400 / 138 ≈ 17,4, ruwweg 18 ploegen.\n\nBundelen: 30% van 600 = 180 vervangingen kunnen mee in verzwaringsklussen. Dat schrapt zo’n 180 klussen, 1,3 ploeg, en die straten krijgen één keer een groter station in plaats van twee keer werk. De moeilijkere vraag is of die 18 ploegen er wel zijn, dus standaardontwerpen en opleiden tellen net zo zwaar als het budget.',
-      },
       said: 'Wat engineers zeggen: “Vervang dat station uit 1972 niet één op één. De straat moet over drie jaar verzwaard worden; zet er nu die 630 in.”',
       recall: [
         {
-          q: 'Een netbeheerder heeft 30.000 netstations en gaat uit van een gemiddelde levensduur van 60 jaar. Hoeveel moet hij in een stabiele situatie per jaar vervangen?',
-          number: 500,
-          tolerance: 5,
-          unit: 'stations',
-          hint: 'Deel de omvang van het bestand door de gemiddelde levensduur in jaren.',
-          why: '30.000 / 60 = 500 per jaar. Een bult in de leeftijdsopbouw betekent in sommige jaren meer.',
+          q: 'Een netbeheerder heeft duizenden netstations uit de jaren zestig en zeventig. Waarom is elk jaar het aantal stations gedeeld door de gemiddelde levensduur vervangen niet genoeg?',
+          options: ['De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De wet dwingt vervanging van een station af na 50 jaar', 'Een gelijkmatig tempo werkt als het net niet groeit'],
+          answer: 'De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt',
+          hint: 'Kijk naar hoeveel assets er per jaar geplaatst zijn.',
+          why: 'In een evenwichtssituatie vervang je per jaar het aantal stations gedeeld door de gemiddelde levensduur, maar de leeftijdsopbouw heeft een grote bult uit de jaren zestig en zeventig, dus in sommige jaren komen veel meer stations aan de beurt dan het gemiddelde.',
         },
         {
           q: 'Wat remt een programma voor vervanging en uitbreiding van netten in de praktijk meestal het sterkst?',
@@ -1850,6 +2058,24 @@ export default {
           options: ['Brandt minder snel en breekt af in de bodem', 'Het is goedkoper dan minerale olie', 'Er is geen stalen tank om de wikkelingen heen nodig', 'Het geleidt warmte slechter dan minerale olie'],
           answer: 'Brandt minder snel en breekt af in de bodem',
           why: 'Het brandpunt ligt boven 300 °C en het breekt af in de bodem, wat brand- en vervuilingsrisico verlaagt.',
+        },
+        {
+          q: 'Koppel elke maatregel aan hoe hij de uitbreiding helpt.',
+          kind: 'match',
+          pairs: [
+            ['Standaardstations en -aansluitingen', 'Minder engineering per klus'],
+            ['Raamovereenkomsten', 'Voorspelbare volumes voor leveranciers'],
+            ['Prefab en modulaire bouw', 'Minder werk in de straat'],
+            ['Eigen monteurs opleiden', 'Meer ploegen om het werk te doen'],
+          ],
+          why: 'Capaciteit is de echte grens, dus elke maatregel pakt één deel aan: minder engineering, stabielere levering, minder werk op locatie en meer ploegen.',
+        },
+        {
+          q: 'Welke van deze dingen zijn echte risico’s in het debat over snelheid tegen kwaliteit? Kies alles wat past.',
+          kind: 'all',
+          options: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven', 'Bundelen maakt vergunningen overbodig', 'Een vervangingsgolf vlakt zichzelf met de jaren uit', 'Standaardontwerpen maken opleiden overbodig'],
+          answers: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven'],
+          why: 'Snel bouwen met minder ervaren ploegen kan de storingen van morgen veroorzaken, en wachten op vaste aanvragen kan nieuwe congestie geven. Bundelen schrapt geen vergunningen, de golf vlakt zichzelf niet uit, en standaarden vervangen opleiden niet.',
         },
       ],
       situation: {
