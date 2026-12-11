@@ -113,9 +113,9 @@ export default {
         },
         {
           q: 'De transformator van 400 kVA van een station wordt vervangen door een van 630 kVA, beide met 4% kortsluitspanning. Wat gebeurt er met de kortsluitstroom op de LS-klemmen?',
-          options: ['Hij blijft gelijk, want de kortsluitspanning is niet veranderd', 'Hij daalt, want een grotere transformator heeft meer impedantie', 'Hij stijgt, ruwweg evenredig met het vermogen', 'Hij stijgt aan de MS-kant; het LS-rek merkt er niets van'],
+          options: ['Hij blijft gelijk, want de kortsluitspanning is niet veranderd', 'Hij daalt, want een grotere transformator heeft meer impedantie', 'Hij stijgt aan de MS-kant; het LS-rek merkt er niets van', 'Hij stijgt, ruwweg evenredig met het vermogen'],
           answer: 'Hij stijgt, ruwweg evenredig met het vermogen',
-          why: 'De kortsluitstroom is ongeveer de nominale stroom gedeeld door uk. Bij dezelfde 4% heeft de transformator van 630 kVA de hogere nominale stroom: zo’n 23 kA op de klemmen tegen ruim 14 kA, en het LS-rek moet dat kunnen onderbreken.',
+          why: 'De kortsluitstroom is ongeveer de nominale stroom gedeeld door uk. Bij dezelfde 4% heeft de transformator van 630 kVA de hogere nominale stroom: zo’n 23 kA op de klemmen, en het LS-rek moet dat kunnen onderbreken.',
         },
         {
           q: 'Wat vertelt de “n” in schakelgroep Dyn5?',
@@ -185,7 +185,7 @@ export default {
         },
         {
           q: 'De belastingstroom van een transformator verdubbelt. Wat gebeurt er met de verliezen?',
-          options: ['Nullastverlies en belastingverlies verdubbelen allebei', 'Nullastverlies verdubbelt, belastingverlies blijft gelijk', 'Nullast blijft gelijk, belastingverlies wordt viermaal zo groot', 'Beide blijven gelijk, de wikkeling wordt wat warmer'],
+          options: ['Nullast blijft gelijk, belastingverlies wordt viermaal zo groot', 'Nullastverlies en belastingverlies verdubbelen allebei', 'Nullastverlies verdubbelt, belastingverlies blijft gelijk', 'Beide blijven gelijk, de wikkeling wordt wat warmer'],
           answer: 'Nullast blijft gelijk, belastingverlies wordt viermaal zo groot',
           why: 'Nullastverlies loopt het hele jaar, wat de belasting ook is; belastingverlies groeit met de belasting in het kwadraat, dus bij dubbele stroom is het vier keer zo groot.',
         },
@@ -257,7 +257,7 @@ export default {
         },
         {
           q: 'Om de zomerse spanningsstijging te stoppen, wordt de aftakschakelaar van een station een stap lager gezet. Wat is het risico?',
-          options: ['Op winteravonden kan het kabeleind onder 207 V zakken', 'Op zonnige middagen stijgt de spanning nog verder', 'Het nullastverlies van de transformator gaat een stap omhoog', 'De faseverschuiving van de schakelgroep verandert met 30°'],
+          options: ['Op zonnige middagen stijgt de spanning nog verder', 'Op winteravonden kan het kabeleind onder 207 V zakken', 'Het nullastverlies van de transformator gaat een stap omhoog', 'De faseverschuiving van de schakelgroep verandert met 30°'],
           answer: 'Op winteravonden kan het kabeleind onder 207 V zakken',
           why: 'De stand staat het hele jaar vast: zet je hem lager voor de zomer, dan kan de winteravond, met zijn grote daling langs de kabel, onder 207 V komen.',
         },
@@ -465,7 +465,7 @@ export default {
       recall: [
         {
           q: 'Een punt in de Duvaldriehoek heeft methaan 30%, etheen 65% en acetyleen 5% van hun som. Welke foutzone is dat?',
-          options: ['Partiële ontlading, zone PD', 'Oververhitting boven 700 °C, zone T3', 'Vlambogen met hoge energie, zone D2', 'Oververhitting bij lage temperatuur, zone T1'],
+          options: ['Partiële ontlading, zone PD', 'Vlambogen met hoge energie, zone D2', 'Oververhitting boven 700 °C, zone T3', 'Oververhitting bij lage temperatuur, zone T1'],
           answer: 'Oververhitting boven 700 °C, zone T3',
           why: 'Vooral etheen met weinig acetyleen is de zone van hete thermische fouten, T3; bij vlambogen zou het aandeel acetyleen groot zijn.',
         },
@@ -538,7 +538,7 @@ export default {
       recall: [
         {
           q: 'Hoe achterhaal je of een health index meer toevoegt dan alleen de ouderdom?',
-          options: ['Meer invoer toevoegen tot de scores gelijkmatig over de schaal verdeeld zijn', 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt', 'De fabrikant vragen de score van de transformatoren in het park te bevestigen', 'Nagaan of de gewichten van de invoer in het rekenblad samen 100% zijn'],
+          options: ['Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt', 'Meer invoer toevoegen tot de scores gelijkmatig over de schaal verdeeld zijn', 'De fabrikant vragen de score van de transformatoren in het park te bevestigen', 'Nagaan of de gewichten van de invoer in het rekenblad samen 100% zijn'],
           answer: 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt',
           why: 'Een index die units alleen op leeftijd ordent, voegt niets toe. Voorspelt de ranglijst zonder leeftijd nog echte storingen, dan dragen de andere invoer informatie.',
         },
@@ -755,7 +755,7 @@ export default {
       recall: [
         {
           q: 'Bij een kabel met PD-sensoren aan beide uiteinden bereikt een ontladingspuls eind A eerder dan eind B. Wat zegt dat?',
-          options: ['De bron zit dichter bij eind B, het eind dat hem het laatst hoort', 'De bron zit in het midden en het verschil is een meetfout', 'De bron zit dichter bij eind A, sterker bij een groter verschil', 'De puls is een schakelverschijnsel in het net, geen ontlading'],
+          options: ['De bron zit dichter bij eind B, het eind dat hem het laatst hoort', 'De bron zit dichter bij eind A, sterker bij een groter verschil', 'De bron zit in het midden en het verschil is een meetfout', 'De puls is een schakelverschijnsel in het net, geen ontlading'],
           answer: 'De bron zit dichter bij eind A, sterker bij een groter verschil',
           why: 'Een ontlading stuurt een puls twee kanten op, en het eind dat hem het eerst hoort zit het dichtstbij. De bron ligt (L − v × Δt) / 2 van eind A, dus een groter verschil Δt zet hem dichter bij A.',
         },
@@ -827,7 +827,7 @@ export default {
       recall: [
         {
           q: 'Welke van deze dingen verlaagt de belastbaarheid van een kabeltracé NIET?',
-          options: ['Een stadsverwarmingsleiding naast het tracé', 'De grond rond de kabel die uitdroogt', 'Een stuk dat dieper ligt dan de rest van het tracé', 'Vochtige grond met een lage thermische bodemweerstand'],
+          options: ['Vochtige grond met een lage thermische bodemweerstand', 'Een stadsverwarmingsleiding naast het tracé', 'De grond rond de kabel die uitdroogt', 'Een stuk dat dieper ligt dan de rest van het tracé'],
           answer: 'Vochtige grond met een lage thermische bodemweerstand',
           why: 'Vochtige grond, zo’n 1 K·m/W, voert warmte beter af dan droog zand met 2,5 of meer. Een warmteleiding, uitdroging en een dieper stuk verlagen de belastbaarheid wel.',
         },
@@ -1126,7 +1126,7 @@ export default {
         },
         {
           q: 'Wat remt een programma voor vervanging en uitbreiding van netten in de praktijk meestal het sterkst?',
-          options: ['Het ontbreken van standaardontwerpen voor stations en aansluitingen', 'De snelheid waarmee transformatoren in het veld slijten', 'Ploegen, engineers, vergunningen en schakelmomenten', 'Klanten die liever op een grotere transformator wachten'],
+          options: ['Het ontbreken van standaardontwerpen voor stations en aansluitingen', 'De snelheid waarmee transformatoren in het veld slijten', 'De weigering van de toezichthouder om de investeringen goed te keuren', 'Ploegen, engineers, vergunningen en schakelmomenten'],
           answer: 'Ploegen, engineers, vergunningen en schakelmomenten',
           why: 'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. Netbeheerders werken al met standaardstations en standaardaansluitingen.',
         },

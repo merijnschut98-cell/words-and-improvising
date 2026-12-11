@@ -471,7 +471,7 @@ export default {
         },
         {
           q: 'Bij een EWMA-kaart gaat de wegingsfactor λ van 0,2 naar 0,05. Wat gebeurt er?',
-          options: ['Elke nieuwe meting telt zwaarder en oude metingen vervagen sneller', 'Elke nieuwe meting telt minder en oude metingen blijven langer meetellen', 'Elke meting telt even zwaar, zoals in een gewoon gemiddelde van alle metingen', 'De kaart gebruikt eerdere metingen niet meer en zet losse punten uit'],
+          options: ['Elke nieuwe meting telt zwaarder en oude metingen vervagen sneller', 'Elke meting telt even zwaar, zoals in een gewoon gemiddelde van alle metingen', 'De kaart gebruikt eerdere metingen niet meer en zet losse punten uit', 'Elke nieuwe meting telt minder en oude metingen blijven langer meetellen'],
           answer: 'Elke nieuwe meting telt minder en oude metingen blijven langer meetellen',
           why: 'λ bepaalt hoeveel elke nieuwe waarde telt: bij 0,05 voegt een nieuwe meting weinig toe en vervagen oudere langzaam, dus de kaart loopt vloeiender.',
         },
@@ -535,7 +535,7 @@ export default {
       recall: [
         {
           q: 'Een onderdeel is 35,000 +0,030/0 mm. Waarom gebruik je op een DNOM-kaart het midden van de tolerantie als doel en niet 35,000?',
-          options: ['Zo lijkt de spreiding van het proces kleiner dan ze is', 'Met 35,000 als doel lijken bijna alle afwijkingen te hoog', 'Zo kunnen artikelen met verschillende spreidingen één kaart delen', 'Zo hoef je de wissels van artikel niet meer op de kaart te markeren'],
+          options: ['Met 35,000 als doel lijken bijna alle afwijkingen te hoog', 'Zo lijkt de spreiding van het proces kleiner dan ze is', 'Zo kunnen artikelen met verschillende spreidingen één kaart delen', 'Zo hoef je de wissels van artikel niet meer op de kaart te markeren'],
           answer: 'Met 35,000 als doel lijken bijna alle afwijkingen te hoog',
           why: 'De onderdelen worden rond het midden van de band gemaakt, 35,015; tegen 35,000 zou bijna elke afwijking hoog uitkomen.',
         },
@@ -823,7 +823,7 @@ export default {
       recall: [
         {
           q: 'Een proces heeft Cp 1,25 maar Cpm 1,0: het gemiddelde zit 0,006 mm naast het doel en elk onderdeel zit binnen de spec. Wat zegt het verschil?',
-          options: ['Het proces is te kort bemonsterd om Cp te vertrouwen', 'Naast het doel zitten kost geschiktheid, ook binnen de spec', 'Cpm telt de onderdelen buiten de spec dubbel', 'Cp is met de verkeerde tolerantie uitgerekend'],
+          options: ['Het proces is te kort bemonsterd om Cp te vertrouwen', 'Cpm telt de onderdelen buiten de spec dubbel', 'Naast het doel zitten kost geschiktheid, ook binnen de spec', 'Cp is met de verkeerde tolerantie uitgerekend'],
           answer: 'Naast het doel zitten kost geschiktheid, ook binnen de spec',
           why: 'Cpm telt de afstand tot het doel bij σ op, dus een gemiddelde naast het midden verlaagt hem, ook als elk onderdeel binnen de spec zit.',
         },

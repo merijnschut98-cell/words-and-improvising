@@ -113,9 +113,9 @@ export default {
         },
         {
           q: 'The 400 kVA transformer of a station is replaced by a 630 kVA unit, both at 4% short-circuit impedance. What happens to the fault current at its LV terminals?',
-          options: ['It stays the same, because uk has not changed', 'It falls, since a larger unit has more impedance', 'It rises, roughly in proportion to the rating', 'It rises on the MV side; the LV rack is unaffected'],
+          options: ['It stays the same, because uk has not changed', 'It falls, since a larger unit has more impedance', 'It rises on the MV side; the LV rack is unaffected', 'It rises, roughly in proportion to the rating'],
           answer: 'It rises, roughly in proportion to the rating',
-          why: 'The fault current is about the rated current divided by uk. At the same 4%, the 630 kVA unit has the higher rated current: about 23 kA at its terminals instead of roughly 14 kA, and the LV rack must interrupt it.',
+          why: 'The fault current is about the rated current divided by uk. At the same 4%, the 630 kVA unit has the higher rated current: about 23 kA at its terminals, and the LV rack must interrupt it.',
         },
         {
           q: 'What does the “n” in vector group Dyn5 tell you?',
@@ -185,7 +185,7 @@ export default {
         },
         {
           q: 'The load current of a transformer doubles. What happens to its losses?',
-          options: ['No-load losses and load losses both double', 'No-load losses double while load losses stay the same', 'No-load losses stay the same, load losses quadruple', 'Both stay the same, the winding just gets a bit warmer'],
+          options: ['No-load losses stay the same, load losses quadruple', 'No-load losses and load losses both double', 'No-load losses double while load losses stay the same', 'Both stay the same, the winding just gets a bit warmer'],
           answer: 'No-load losses stay the same, load losses quadruple',
           why: 'No-load losses run all year whatever the load; load losses grow with the load squared, so at double the current they are four times as large.',
         },
@@ -257,7 +257,7 @@ export default {
         },
         {
           q: 'To stop the summer voltage rise, the off-load tap changer of a station is set one step lower. What is the risk?',
-          options: ['On winter evenings the cable end may fall below 207 V', 'On sunny afternoons the voltage rises even higher', 'The no-load losses of the transformer go up by one step', 'The phase shift of the vector group changes by 30°'],
+          options: ['On sunny afternoons the voltage rises even higher', 'On winter evenings the cable end may fall below 207 V', 'The no-load losses of the transformer go up by one step', 'The phase shift of the vector group changes by 30°'],
           answer: 'On winter evenings the cable end may fall below 207 V',
           why: 'The tap setting stays fixed all year: lower it for the summer and the winter evening, with its large drop along the cable, can fall below 207 V.',
         },
@@ -465,7 +465,7 @@ export default {
       recall: [
         {
           q: 'A point in the Duval triangle has methane 30%, ethylene 65% and acetylene 5% of their sum. Which fault zone is that?',
-          options: ['Partial discharge, zone PD', 'Overheating above 700 °C, zone T3', 'High-energy arcing, zone D2', 'Low-temperature overheating, zone T1'],
+          options: ['Partial discharge, zone PD', 'High-energy arcing, zone D2', 'Overheating above 700 °C, zone T3', 'Low-temperature overheating, zone T1'],
           answer: 'Overheating above 700 °C, zone T3',
           why: 'Mostly ethylene with little acetylene is the zone of hot thermal faults, T3; arcing would show a large share of acetylene.',
         },
@@ -538,7 +538,7 @@ export default {
       recall: [
         {
           q: 'How do you find out if a health index adds anything beyond age?',
-          options: ['Add more inputs until the scores are spread evenly over the scale', 'Take age out and see whether the ranking still predicts last year’s failures', 'Ask the manufacturer to confirm the score of the transformers in the fleet', 'Check that the weights of the inputs add up to 100% in the sheet'],
+          options: ['Take age out and see whether the ranking still predicts last year’s failures', 'Add more inputs until the scores are spread evenly over the scale', 'Ask the manufacturer to confirm the score of the transformers in the fleet', 'Check that the weights of the inputs add up to 100% in the sheet'],
           answer: 'Take age out and see whether the ranking still predicts last year’s failures',
           why: 'An index that only orders units by age adds nothing. If the ranking still predicts real failures without age, the other inputs carry information.',
         },
@@ -755,7 +755,7 @@ export default {
       recall: [
         {
           q: 'On a cable with PD sensors at both ends, a discharge pulse reaches end A earlier than end B. What does that tell you?',
-          options: ['The source is nearer end B, the last end to hear it', 'The source is halfway and the gap is a measurement error', 'The source is nearer end A, the more so the bigger the gap', 'The pulse is a switching transient, not a discharge'],
+          options: ['The source is nearer end B, the last end to hear it', 'The source is nearer end A, the more so the bigger the gap', 'The source is halfway and the gap is a measurement error', 'The pulse is a switching transient, not a discharge'],
           answer: 'The source is nearer end A, the more so the bigger the gap',
           why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. The source lies (L − v × Δt) / 2 from end A, so a bigger gap Δt puts it closer to A.',
         },
@@ -827,7 +827,7 @@ export default {
       recall: [
         {
           q: 'Which of these does NOT lower the current rating of a cable route?',
-          options: ['A district heating pipe laid next to the route', 'The soil around the cable drying out', 'A stretch laid deeper than the rest of the route', 'Moist soil with a low thermal resistivity'],
+          options: ['Moist soil with a low thermal resistivity', 'A district heating pipe laid next to the route', 'The soil around the cable drying out', 'A stretch laid deeper than the rest of the route'],
           answer: 'Moist soil with a low thermal resistivity',
           why: 'Moist soil, about 1 K·m/W, carries heat away better than dry sand at 2.5 or more. A heat pipe, drying out and a deeper stretch all lower the rating.',
         },
@@ -1126,7 +1126,7 @@ export default {
         },
         {
           q: 'What usually limits a replacement and build-out programme the most?',
-          options: ['The lack of standard designs for stations and connections', 'The speed at which transformers wear out in the field', 'Crews, engineers, permits and switching slots', 'Customers who prefer to wait for a larger unit'],
+          options: ['The lack of standard designs for stations and connections', 'The speed at which transformers wear out in the field', 'The regulator’s refusal to approve the investments', 'Crews, engineers, permits and switching slots'],
           answer: 'Crews, engineers, permits and switching slots',
           why: 'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. Operators already work with standard stations and connections.',
         },

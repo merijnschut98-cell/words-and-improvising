@@ -471,7 +471,7 @@ export default {
         },
         {
           q: 'An EWMA chart changes its smoothing constant λ from 0.2 to 0.05. What happens?',
-          options: ['Each new reading counts more, and old readings fade sooner', 'Each new reading counts less, and old readings stay in longer', 'Each reading counts the same, as in a plain average of all readings', 'The chart stops using earlier readings and plots single points'],
+          options: ['Each new reading counts more, and old readings fade sooner', 'Each reading counts the same, as in a plain average of all readings', 'The chart stops using earlier readings and plots single points', 'Each new reading counts less, and old readings stay in longer'],
           answer: 'Each new reading counts less, and old readings stay in longer',
           why: 'λ sets how much each new value counts: at 0.05 a new reading adds little and older ones fade slowly, so the chart is smoother.',
         },
@@ -535,7 +535,7 @@ export default {
       recall: [
         {
           q: 'A part is 35.000 +0.030/0 mm. Why is the middle of the tolerance used as the target on a DNOM chart, and not 35.000?',
-          options: ['It makes the spread of the process look smaller than it is', 'With 35.000 as target, nearly all deviations look high', 'It lets part numbers with different spreads share one chart', 'It removes the need to mark each part-number change'],
+          options: ['With 35.000 as target, nearly all deviations look high', 'It makes the spread of the process look smaller than it is', 'It lets part numbers with different spreads share one chart', 'It removes the need to mark each part-number change'],
           answer: 'With 35.000 as target, nearly all deviations look high',
           why: 'The parts are made around the middle of the band, 35.015; against 35.000 almost every deviation would read high.',
         },
@@ -823,7 +823,7 @@ export default {
       recall: [
         {
           q: 'A process has Cp 1.25 but Cpm 1.0: its mean sits 0.006 mm off target, and every part is inside the spec. What does the gap say?',
-          options: ['The process was sampled too briefly for Cp to be trusted', 'Being off target costs capability even inside the spec', 'Cpm counts the parts outside the spec twice', 'Cp has been worked out with the wrong tolerance width'],
+          options: ['The process was sampled too briefly for Cp to be trusted', 'Cpm counts the parts outside the spec twice', 'Being off target costs capability even inside the spec', 'Cp has been worked out with the wrong tolerance width'],
           answer: 'Being off target costs capability even inside the spec',
           why: 'Cpm adds the distance to the target to σ, so an off-centre mean lowers it even when every part is inside the spec.',
         },
