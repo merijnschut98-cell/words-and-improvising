@@ -13,7 +13,6 @@
     "eng.joining.weldcell",
     "eng.lines.buffers",
     "eng.lines.errors",
-    "eng.lines.layout",
     "eng.lines.linechange",
     "eng.lines.mixed",
     "eng.lines.oee_auto",

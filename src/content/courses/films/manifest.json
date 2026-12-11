@@ -1526,6 +1526,31 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.linebasics.en.vtt"
       }
+    },
+    "eng.lines.layout": {
+      "poster": "src/content/courses/films/eng.lines.layout.jpg",
+      "nl": {
+        "dur": 195.3,
+        "bytes": 3874181,
+        "scenes": [
+          0,
+          12.57,
+          57.16,
+          162.64
+        ],
+        "vtt": "src/content/courses/films/eng.lines.layout.nl.vtt"
+      },
+      "en": {
+        "dur": 209.4,
+        "bytes": 4068620,
+        "scenes": [
+          0,
+          13.57,
+          59.36,
+          173.54
+        ],
+        "vtt": "src/content/courses/films/eng.lines.layout.en.vtt"
+      }
     }
   }
 }
