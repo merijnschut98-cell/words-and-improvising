@@ -1,10 +1,10 @@
-// The stage of the film "Kracht, moment en spanning / Force, moment and
-// stress": a pure function of (scene, u). Inlined into the page after the
+// The stage of the film "Spanning, rek en stijfheid / Stress, strain and
+// stiffness": a pure function of (scene, u). Inlined into the page after the
 // anatomy kit (iso-kit functions in scope) and a preamble from build.mjs that
 // defines P (projection), C (world constants and the model's data), CAM (one
 // camera move per scene), W and H. Moves are placed per caption beat
 // (beatStarts), so the video's narration timing (films/_kit/beatwarp.js) keeps
-// them in step. Card helpers as in eng.mechanics.tensile.
+// them in step. Card helpers as in eng.mechanics.strength.
 /* global P, C, CAM, W, H, iso, span, beatStarts, cylinder, solidSvg */
 const STAGE = (() => {
   const svg = document.querySelector('.fp-stage svg');
@@ -68,34 +68,6 @@ const STAGE = (() => {
   const O = at([0, 0, 0]);
   const shift = (dx, dz) => { const a = at([dx, 0, dz]); return `translate(${f2(a[0] - O[0])} ${f2(a[1] - O[1])})`; };
 
-  // ------------------------------------------------------------ set A: arrows
-  // the weight at the motor's centre of gravity, the lever arm, the bolts' pull
-  function arrowsA(mx, wA, armA, boltA, mom) {
-    const cz = C.MOT.cz;
-    let w = '';
-    if (wA > 0.01) w = op(wA, warrow([mx, 0, cz], [mx, 0, cz - 34 * wA], 12) + `<circle class="ml-acc" cx="${f1(at([mx, 0, cz])[0])}" cy="${f1(at([mx, 0, cz])[1])}" r="1.6"/>`);
-    set(E.arrW, w);
-    let m = '';
-    if (armA > 0.01) {
-      const y = 13;
-      const z = C.ARM_Z[0] - 1;
-      const a = at([0, y, z]);
-      const b = at([0 + mx * armA, y, z]);
-      m = `<path class="ml-arrow" d="M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}"/>`
-        + `<path class="ml-arrow" d="M${at([0, y, z - 3]).map(f1).join(' ')}L${at([0, y, z + 3]).map(f1).join(' ')}M${at([mx * armA, y, z - 3]).map(f1).join(' ')}L${at([mx * armA, y, z + 3]).map(f1).join(' ')}"/>`
-        + `<path class="ml-arrow" style="stroke-dasharray:3 3" d="M${at([mx * armA, y, z]).map(f1).join(' ')}L${at([mx * armA, 0, C.MOT.cz]).map(f1).join(' ')}"/>`;
-    }
-    set(E.arrM, m);
-    // the top bolts are pulled out of the wall (+x); the plate's foot presses on it (−x)
-    let t = '';
-    if (boltA > 0.01) {
-      const L = 6 + 10 * mom;
-      for (const [y, z] of C.BOLTS.filter(([, zz]) => zz > 150)) t += warrow([C.BP.x + 3, y, z], [C.BP.x + 3 + L * boltA, y, z], 8);
-      t += warrow([C.BP.x + 3 + L * boltA, 0, C.BP_Z[0] + 2], [C.BP.x + 3, 0, C.BP_Z[0] + 2], 8);
-    }
-    set(E.arrB, t);
-  }
-
   // ------------------------------------------------------------ set B: rods, trolley, arrows
   const RX = C.ROD.x;
   const ZC = 280; // the saw cut
@@ -124,127 +96,7 @@ const STAGE = (() => {
     for (let j = 0; j < 24; j++) { const a = (j / 24) * Math.PI * 2; pts.push([c[0] + Math.cos(a) * r * sx, c[1] + Math.sin(a) * r * sy]); }
     return `<path class="ml-cap" d="${fmt(pts)}Z"/>`;
   }
-  // forces in kN: [left rod, right rod, load]
-  function arrowsB(tx, F, a, dl) {
-    if (a <= 0.01) return '';
-    const s = 7;
-    let out = '';
-    const top = RX;
-    out += warrow([-top, 0, C.RB_Z[1] + 14 - dl], [-top, 0, C.RB_Z[1] + 14 - dl + s * F[0]], 10);
-    out += warrow([top, 0, C.RB_Z[1] + 14 - dl], [top, 0, C.RB_Z[1] + 14 - dl + s * F[1]], 10);
-    out += warrow([tx, 13, 30], [tx, 13, 30 - s * F[2]], 10);
-    return op(a, out);
-  }
-
   // ------------------------------------------------------------ cards
-  function cardW(b, p) {
-    let out = PANEL();
-    out += txt(XL, 82, tr('gewicht', 'weight'), 22, 'start', 'ml-mute');
-    out += txt(XL, 128, `${C.MASS} kg × ${dec(9.81, 2)}`, 28, 'start', 'ml-big');
-    out += txt(XL, 176, `= ${C.WEIGHT} N`, 38, 'start', 'ml-on');
-    if (b >= 2) {
-      const a = b === 2 ? span(p, 0.05, 0.3) : 1;
-      out += op(a, rect(XL - 4, 214, PW - 28, 56, 'ml-tile', 6) + txt(XL + 10, 250, `100 kg ≈ 1 kN`, 26, 'start', 'ml-big')
-        + txt(XL, 312, `1 kN = ${grp(1000)} N`, 24, 'start', 'ml-txt') + txt(XL, 350, tr('belasting: N of kN', 'loads: N or kN'), 22, 'start', 'ml-mute'));
-    }
-    return out;
-  }
-  function cardM(b, p, mx) {
-    let out = PANEL();
-    if (b <= 2) {
-      out += txt(XL, 82, tr('moment = kracht × arm', 'torque = force × arm'), 22, 'start', 'ml-mute');
-      if (b >= 1) {
-        const arm = mx / 100;
-        const m = C.WEIGHT * arm;
-        out += txt(XL, 134, `${C.WEIGHT} N × ${dec(arm, 1)} m`, 28, 'start', 'ml-big');
-        out += txt(XL, 182, `= ${Math.round(m)} Nm`, 36, 'start', 'ml-on');
-        const full = PW - 40;
-        out += rect(XL, 214, full, 22, 'ml-meter', 3).replace('ml-meter"', 'ml-meter" style="opacity:.3"');
-        out += `<rect class="ml-meter" data-top="" x="${XL}" y="214" width="${f1(full * m / C.M1)}" height="22" rx="3"/>`;
-        out += txt(XL, 268, tr('trek in de bovenste bouten', 'pull in the top bolts'), 22, 'start', 'ml-txt');
-        if (b === 2 && p > 0.6) out += txt(XL, 312, tr('2 × zo groot', '2 × as large'), 26, 'start', 'ml-on');
-      }
-      return out;
-    }
-    // the wrench: a nut, a handle as long as the arm, the force at its end
-    const arm = p < 0.55 ? 0.25 : lerp(0.25, 0.5, span(p, 0.55, 0.8));
-    const force = 50 / arm;
-    const nx = XL + 30;
-    const ny = 150;
-    const len = 380 * arm;
-    const hex = [];
-    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; hex.push([nx + 18 * Math.cos(a), ny + 18 * Math.sin(a)]); }
-    out += `<path class="ml-solid" d="M${f1(nx)} ${ny - 12}H${f1(nx + len)}V${ny + 12}H${f1(nx)}Z"/>` + `<circle class="ml-solid" cx="${nx}" cy="${ny}" r="26"/>` + `<path class="ml-hatch" d="${fmt(hex)}Z"/>`;
-    out += arrow(nx + len - 8, ny - 70 + 0 * force, nx + len - 8, ny - 16) + txt(nx + len - 18, ny - 46, `${Math.round(force)} N`, 22, 'end', 'ml-on');
-    out += txt(XL, 196, `${Math.round(force)} N × ${dec(arm, 2)} m`, 26, 'start', 'ml-big');
-    out += txt(XL, 240, '= 50 Nm', 34, 'start', 'ml-on');
-    if (p > 0.6) out += op(span(p, 0.6, 0.8), txt(XL, 292, tr('dubbele arm,', 'double the arm,'), 22, 'start', 'ml-txt') + txt(XL, 322, tr('halve kracht', 'half the force'), 22, 'start', 'ml-txt'));
-    return out;
-  }
-  function cardF(tx, F) {
-    let out = PANEL(SCH);
-    const x0 = XL + 12;
-    const x1 = PX + PW - 30;
-    const y = 214;
-    out += txt(XL, 82, tr('balk los getekend', 'the beam on its own'), 22, 'start', 'ml-mute');
-    out += `<rect class="ml-tile" x="${x0 - 4}" y="${y - 7}" width="${f1(x1 - x0 + 8)}" height="14" rx="3"/>`;
-    const lx = lerp(x0, x1, (tx + RX) / (2 * RX));
-    const s = 15;
-    out += arrow(x0, y - 10 - s * F[0] * 0 - 2, x0, y - 12 - s * F[0]) + txt(x0, y - 22 - s * F[0], `${dec(F[0], 1)}`, 24, 'middle', 'ml-on');
-    out += arrow(x1, y - 2 - 10, x1, y - 12 - s * F[1]) + txt(x1, y - 22 - s * F[1], `${dec(F[1], 1)}`, 24, 'middle', 'ml-on');
-    out += arrow(lx, y + 12, lx, y + 12 + s * F[2]) + txt(lx + 10, y + 12 + s * F[2] + 4, `${C.LOAD}`, 24, 'start', 'ml-big');
-    out += txt(XL, 362, tr(`samen ${dec(F[0] + F[1], 1)} kN`, `sum ${dec(F[0] + F[1], 1)} kN`), 24, 'start', 'ml-txt');
-    return out;
-  }
-  // the force on the hook over time: still, lowering, a stop and the bounce
-  const forceT = (t) => (t < 0.35 ? 1 : 1 + 0.75 * Math.exp(-(t - 0.35) * 5) * Math.sin((t - 0.35) * 30));
-  function cardD(b, p, prog) {
-    let out = PANEL(SCH);
-    const ox = XL + 8;
-    const oy = 300;
-    const x1 = PX + PW - 20;
-    const fy = (f) => oy - 78 * f;
-    out += line(ox, 70, ox, oy) + line(ox, oy, x1, oy);
-    out += txt(ox + 8, 86, tr('kracht', 'force'), 22, 'start', 'ml-mute') + txt(x1, oy + 28, tr('tijd →', 'time →'), 22, 'end', 'ml-mute');
-    out += `<path class="ml-lim" d="M${ox} ${f1(fy(1))}H${x1}"/>` + txt(ox + 10, fy(1) + 28, tr('gewicht', 'weight'), 22, 'start', 'ml-mute');
-    const pts = [];
-    const n = Math.max(2, Math.round(80 * prog));
-    for (let i = 0; i <= n; i++) { const t = (i / 80); pts.push([lerp(ox, x1, t), fy(forceT(t))]); }
-    out += `<path class="ml-line" d="${fmt(pts)}"/>`;
-    if (b >= 2) out += op(b === 2 ? span(p, 0.2, 0.45) : 1, `<path class="ml-lim" d="M${ox} ${f1(fy(2))}H${x1}"/>` + txt(ox + 10, fy(2) - 10, tr(`factor ${dec(1.1, 1)} tot 2`, `factor ${dec(1.1, 1)} to 2`), 22, 'start', 'ml-on'));
-    return out;
-  }
-  function cardWll(b, p) {
-    let out = PANEL(SCH);
-    if (b === 3) {
-      out += rect(XL + 10, 72, 150, 92, 'ml-tile', 8) + `<circle class="ml-hatch" cx="${XL + 30}" cy="92" r="6"/>` + txt(XL + 92, 132, 'WLL', 34, 'middle', 'ml-big');
-      const full = PW - 40;
-      const wA = span(p, 0.1, 0.4);
-      out += op(wA, txt(XL, 214, 'WLL', 22, 'start', 'ml-txt') + `<rect class="ml-meter" data-top="" x="${XL}" y="226" width="${f1(full / 7)}" height="22" rx="3"/>`);
-      const bA = span(p, 0.4, 0.75);
-      out += op(bA, txt(XL, 290, tr(`breuklast: ${C.BREAK[0]} tot ${C.BREAK[1]} ×`, `breaking: ${C.BREAK[0]} to ${C.BREAK[1]} ×`), 22, 'start', 'ml-txt')
-        + `<rect class="ml-meter" x="${XL}" y="302" width="${f1(full * 4 / 7)}" height="22" rx="3"/><rect class="ml-meter" style="opacity:.4" x="${f1(XL + full * 4 / 7)}" y="302" width="${f1(full * 3 / 7)}" height="22" rx="3"/>`
-        + txt(XL, 360, tr('niet jouw marge', 'not your margin'), 22, 'start', 'ml-on'));
-      return out;
-    }
-    // the sling at 120°: each leg pulls as hard as the whole load
-    const hx = PX + PW / 2;
-    const hy = 96;
-    const leg = 120;
-    const ang = (C.SLING / 2) * Math.PI / 180;
-    const ax = hx - leg * Math.sin(ang);
-    const bx = hx + leg * Math.sin(ang);
-    const ly = hy + leg * Math.cos(ang);
-    out += `<path class="ml-line" d="M${f1(ax)} ${f1(ly)}L${hx} ${hy}L${f1(bx)} ${f1(ly)}"/>` + dot(hx, hy, 6);
-    out += rect(ax - 16, ly, bx - ax + 32, 54, 'ml-solid', 4);
-    const s = span(p, 0.15, 0.5);
-    out += op(s, arrow(hx, ly + 64, hx, ly + 64 + 50) + txt(hx + 12, ly + 104, 'F', 26, 'start', 'ml-big')
-      + arrow(ax, ly, ax + (hx - ax) * 0.42, ly - (ly - hy) * 0.42) + arrow(bx, ly, bx - (bx - hx) * 0.42, ly - (ly - hy) * 0.42)
-      + txt(ax - 4, ly - 56, 'F', 26, 'end', 'ml-on') + txt(bx + 4, ly - 56, 'F', 26, 'start', 'ml-on'));
-    out += txt(hx, hy - 16, `${C.SLING}°`, 22, 'middle', 'ml-txt');
-    out += op(span(p, 0.4, 0.6), txt(XL, 368, tr('elke poot: de volle last', 'each leg: the full load'), 22, 'start', 'ml-on'));
-    return out;
-  }
   function cardS(b, p) {
     let out = PANEL();
     const cx = PX + 92;
@@ -259,7 +111,7 @@ const STAGE = (() => {
       if (b >= 1) out += op(b === 1 ? span(p, 0.3, 0.6) : 1, txt(cx + R + 18, cy - 8, 'A =', 22, 'start', 'ml-mute') + txt(cx + R + 18, cy + 24, `${C.AREA} mm²`, 24, 'start', 'ml-big'));
       if (b === 0) out += txt(XL, 290, tr('spanning =', 'stress ='), 24, 'start', 'ml-txt') + txt(XL, 328, tr('kracht / doorsnede', 'force / cross-section'), 24, 'start', 'ml-on');
       if (b === 2) {
-        out += op(span(p, 0.05, 0.3), txt(XL, 268, `F = ${dec(C.F_ROD, 1)} kN`, 24, 'start', 'ml-txt'));
+        out += op(span(p, 0.05, 0.3), txt(XL, 268, tr('F = 31,4 kN', 'F = 31.4 kN'), 24, 'start', 'ml-txt'));
         out += op(span(p, 0.3, 0.55), txt(XL, 306, `${grp(31400)} / ${C.AREA}`, 26, 'start', 'ml-big'));
         out += op(span(p, 0.5, 0.75), txt(XL, 350, `= ${Math.round(C.SIG)} MPa`, 34, 'start', 'ml-on'));
       }
@@ -304,19 +156,19 @@ const STAGE = (() => {
       lines += dot(sx(eNow), sy(eNow * C.E_ST), 6) + txt(sx(0.0008), sy(70), tr('heen en terug', 'out and back'), 22, 'start', 'ml-on');
       return { base: out, str, lines };
     }
-    const mat = [[C.E_ST, tr('staal', 'steel')], [C.E_AL, 'alu'], [2500, tr('kunststof', 'plastic')]];
+    const mat = [[C.E_ST, tr('staal', 'steel')], [C.E_AL, tr('alu', 'alu')], [2500, tr('kunststof', 'plastic')]];
     const lA = b === 2 ? span(p, 0.3, 0.6) : 1;
     for (const [E0, name] of mat) {
       const e1 = Math.min(0.0022, 125 / E0);
       const right = sx(e1) < SX1 - 70;
       lines += op(lA, `<path class="ml-line" d="M${SOX} ${SOY}L${f1(sx(e1))} ${f1(sy(e1 * E0))}"/>` + txt(right ? sx(e1) + 8 : sx(e1), right ? sy(e1 * E0) + 8 : sy(e1 * E0) - 12, name, 22, right ? 'start' : 'end', 'ml-txt'));
     }
-    if (b === 2) lines += op(lA, txt(SX1, 128, 'E', 30, 'end', 'ml-on'));
+    if (b === 2) lines += op(lA, txt(SX1, 128, tr('E', 'E'), 30, 'end', 'ml-on'));
     if (b >= 3) {
       out += `<path class="ml-lim" d="M${SOX} ${f1(sy(100))}H${f1(SX1)}"/>` + txt(SOX - 8, sy(100) + 8, '100', 22, 'end', 'ml-mute');
       str += dot(sx(C.EPS), sy(100), 6);
       if (b === 3) str += txt(XL, 346, `${tr('rek', 'strain')} ${dec(C.EPS, 6)}`, 22, 'start', 'ml-big') + txt(XL, 374, `${tr('staal', 'steel')}: ΔL = ${dec(C.DL_ST, 2)} mm`, 22, 'start', 'ml-on');
-      else str += dot(sx(100 / C.E_AL), sy(100), 6) + txt(XL, 346, `${tr('staal', 'steel')}: ${dec(C.DL_ST, 2)} mm`, 22, 'start', 'ml-txt') + txt(XL, 374, `alu: ${dec(C.DL_AL, 2)} mm`, 22, 'start', 'ml-on');
+      else str += dot(sx(100 / C.E_AL), sy(100), 6) + txt(XL, 346, `${tr('staal', 'steel')}: ${dec(C.DL_ST, 2)} mm`, 22, 'start', 'ml-txt') + txt(XL, 374, `${tr('alu', 'alu')}: ${dec(C.DL_AL, 2)} mm`, 22, 'start', 'ml-on');
     }
     return { base: out, str, lines };
   }
@@ -328,7 +180,7 @@ const STAGE = (() => {
       out += txt(XL, 82, tr('spanning', 'stress'), 22, 'start', 'ml-mute');
       out += `<path class="ml-lim" d="M${XL} 120H${PX + PW - 20}"/>` + txt(PX + PW - 20, 112, tr('vloeigrens', 'yield'), 22, 'end', 'ml-txt');
       out += `<rect class="ml-meter" x="${XL + 30}" y="180" width="40" height="70" rx="3"/><rect class="ml-meter" x="${XL + 130}" y="180" width="40" height="70" rx="3"/>`;
-      out += txt(XL + 50, 276, tr('staal', 'steel'), 22, 'middle', 'ml-txt') + txt(XL + 150, 276, 'alu', 22, 'middle', 'ml-txt');
+      out += txt(XL + 50, 276, tr('staal', 'steel'), 22, 'middle', 'ml-txt') + txt(XL + 150, 276, tr('alu', 'alu'), 22, 'middle', 'ml-txt');
       const a = span(p, 0.4, 0.7);
       out += op(a, txt(XL, 320, tr('beweging', 'movement'), 22, 'start', 'ml-mute')
         + `<rect class="ml-meter" x="${XL}" y="332" width="40" height="16" rx="3"/><rect class="ml-meter" data-top="" x="${XL + 130}" y="332" width="${f1(40 * C.DL_AL / C.DL_ST)}" height="16" rx="3"/>`
@@ -356,7 +208,7 @@ const STAGE = (() => {
       out += rect(XL + 20, 190, 40, 60, 'ml-solid', 2) + txt(XL + 40, 280, 'h', 24, 'middle', 'ml-txt') + txt(XL + 40, 314, '1 ×', 24, 'middle', 'ml-txt');
       const a = span(p, 0.15, 0.45);
       out += op(a, rect(XL + 110, 130, 40, 120, 'ml-solid', 2) + txt(XL + 130, 280, '2h', 24, 'middle', 'ml-txt') + txt(XL + 130, 314, '8 ×', 30, 'middle', 'ml-on'));
-      const i = op(span(p, 0.5, 0.75), `<path class="ml-solid" d="M${XL + 196} 130h64v12h-26v96h26v12h-64v-12h26v-96h-26Z"/>` + txt(XL + 228, 280, 'I', 24, 'middle', 'ml-txt'));
+      const i = op(span(p, 0.5, 0.75), `<path class="ml-solid" d="M${XL + 196} 130h64v12h-26v96h26v12h-64v-12h26v-96h-26Z"/>` + txt(XL + 228, 280, tr('I', 'I'), 24, 'middle', 'ml-txt'));
       out += i;
       return { base: out, stiff, str };
     }
@@ -366,105 +218,54 @@ const STAGE = (() => {
   }
 
   // ------------------------------------------------------------ the scenes
-  const HUDS = ['cW', 'cM', 'cF', 'cD', 'cS', 'cE', 'cK'];
+  const HUDS = ['cS', 'cE', 'cK'];
   function render(si, u) {
     camera(si, u);
     const { b, p } = beatOf(si, u);
     const vis = {};
-    const A = si <= 1;
-    show(E.setA, A);
-    show(E.setB, !A);
-    if (A) {
-      let mx = C.MX[0];
-      let wA = 0;
-      let armA = 0;
-      let boltA = 0;
-      if (si === 0) {
-        wA = b >= 1 ? (b === 1 ? span(p, 0.15, 0.45) : 1) : 0;
-        vis.cW = b >= 1 ? (b === 1 ? span(p, 0.2, 0.4) : 1) : 0;
-        set(E.cWIn, cardW(b, p));
-      } else {
-        wA = 1;
-        armA = b === 0 ? ease(span(p, 0.3, 0.7)) : 1;
-        if (b === 2) mx = lerp(C.MX[0], C.MX[1], ease(span(p, 0.1, 0.55)));
-        if (b === 3) mx = C.MX[1];
-        boltA = b >= 1 ? (b === 1 ? span(p, 0.45, 0.7) : 1) : 0;
-        vis.cM = span(u, 0, 0.05);
-        set(E.cMIn, cardM(b, p, mx));
+    let dl = 0;
+    let gap = 0;
+    let cut = false;
+    const full = 7; // the drawn stretch at 100 MPa, cm (exaggerated)
+    if (si === 0) {
+      // the question, on the card side so the right half is not empty
+      vis.cS = span(u, 0.25, 0.55);
+      set(E.cSIn, PANEL('') + txt(XL, 120, tr('hoe zwaar?', 'how hard?'), 34, 'start', 'ml-big') + txt(XL, 166, tr('spanning', 'stress'), 30, 'start', 'ml-on')
+        + txt(XL, 260, tr('hoeveel langer?', 'how much longer?'), 34, 'start', 'ml-big') + txt(XL, 306, tr('rek', 'strain'), 30, 'start', 'ml-on'));
+    } else if (si === 1) {
+      // no stretch yet: it is named, and called exaggerated, in the next scene
+      if (b === 1) { cut = true; gap = 12 * ease(span(p, 0.15, 0.4)); }
+      if (b === 2) { cut = p < 0.25; gap = 12 * (1 - ease(span(p, 0, 0.2))); }
+      vis.cS = span(u, 0, 0.06);
+      set(E.cSIn, cardS(b, p));
+    } else if (si === 2) {
+      dl = b === 0 ? full * ease(span(p, 0.08, 0.4)) : full;
+      let eNow = C.EPS;
+      if (b === 1) {
+        const k2 = 0.5 - 0.5 * Math.cos(Math.PI * 2 * span(p, 0.1, 0.9));
+        dl = full * (1 - k2);
+        eNow = 0.000476 * (1 - k2);
       }
-      move(E.motor, shift(mx, 0));
-      arrowsA(mx, wA, armA, boltA, (mx * C.WEIGHT / 100) / C.M1);
-    } else {
-      set(E.arrW, '');
-      set(E.arrM, '');
-      let tx = 0;
-      let bob = 0;
-      let dl = 0;
-      let gap = 0;
-      let cut = false;
-      let arrB = 0;
-      const full = 7; // the drawn stretch at 100 MPa, cm (exaggerated)
-      if (si === 2) {
-        if (b === 2) tx = 80 * ease(span(p, 0.08, 0.6));
-        arrB = b === 0 ? span(p, 0.4, 0.7) : 1;
-        vis.cF = b === 0 ? span(p, 0.4, 0.6) : 1;
-      } else if (si === 3) {
-        // the crate lowers, stops and bounces (beat 2), then hangs still
-        let prog = 0;
-        if (b === 0) prog = 0.3 * span(p, 0.2, 0.9);
-        else if (b === 1) prog = lerp(0.3, 1, span(p, 0.05, 0.85));
-        else prog = 1;
-        const tt = prog;
-        bob = tt < 0.35 ? -8 * (tt / 0.35) * 0 : -0.9 * Math.exp(-(tt - 0.35) * 5) * Math.sin((tt - 0.35) * 30) * 3;
-        if (b === 1 && p < 0.3) bob = -4 * span(p, 0, 0.3) + 4;
-        vis.cD = 1;
-        if (b <= 2) set(E.cDIn, cardD(b, p, b === 0 ? 0.3 : prog));
-        else set(E.cDIn, '');
-        set(E.cDWll, b >= 3 ? cardWll(b, p) : '');
-      } else if (si === 4) {
-        // no stretch yet: it is named, and called exaggerated, in the next scene
-        if (b === 1) { cut = true; gap = 12 * ease(span(p, 0.15, 0.4)); }
-        if (b === 2) { cut = p < 0.25; gap = 12 * (1 - ease(span(p, 0, 0.2))); }
-        vis.cS = span(u, 0, 0.06);
-        set(E.cSIn, cardS(b, p));
-      } else if (si === 5) {
-        dl = b === 0 ? full * ease(span(p, 0.08, 0.4)) : full;
-        let eNow = C.EPS;
-        if (b === 1) {
-          const k2 = 0.5 - 0.5 * Math.cos(Math.PI * 2 * span(p, 0.1, 0.9));
-          dl = full * (1 - k2);
-          eNow = 0.000476 * (1 - k2);
-        }
-        vis.cE = 1;
-        const ce = cardE(b, p, eNow);
-        set(E.cEIn, ce.base);
-        set(E.cEStr, ce.str);
-        set(E.cELines, ce.lines);
-      } else {
-        dl = full;
-        vis.cK = 1;
-        const ck = cardK(b, p);
-        set(E.cKIn, ck.base);
-        set(E.cKStiff, ck.stiff);
-        set(E.cKStr, ck.str);
-      }
-      const key = [dl, gap, cut].map(String).join();
-      if (E.rods.__key !== key) {
-        E.rods.innerHTML = rodSvg(-RX, dl, 0, false) + rodSvg(RX, dl, gap, cut);
-        E.rods.__key = key;
-      }
-      set(E.cut, capSvg(cut ? gap : 0));
-      move(E.runway, shift(0, -dl));
-      const tt = shift(tx, 0);
-      move(E.trolB, tt);
-      move(E.wheelsB, tt);
-      move(E.wheelsF, tt);
-      move(E.trolF, tt);
-      move(E.hookset, shift(0, bob));
-      const F = [C.LOAD * (RX - tx) / (2 * RX), C.LOAD * (RX + tx) / (2 * RX), C.LOAD];
-      set(E.arrB, arrowsB(tx, F, arrB, dl));
-      if (si === 2) set(E.cFIn, cardF(tx, F));
+      vis.cE = 1;
+      const ce = cardE(b, p, eNow);
+      set(E.cEIn, ce.base);
+      set(E.cEStr, ce.str);
+      set(E.cELines, ce.lines);
+    } else if (si === 3) {
+      dl = full;
+      vis.cK = 1;
+      const ck = cardK(b, p);
+      set(E.cKIn, ck.base);
+      set(E.cKStiff, ck.stiff);
+      set(E.cKStr, ck.str);
     }
+    const key = [dl, gap, cut].map(String).join();
+    if (E.rods.__key !== key) {
+      E.rods.innerHTML = rodSvg(-RX, dl, 0, false) + rodSvg(RX, dl, gap, cut);
+      E.rods.__key = key;
+    }
+    set(E.cut, capSvg(cut ? gap : 0));
+    move(E.runway, shift(0, -dl));
     for (const h of HUDS) { const a = Math.min(1, vis[h] || 0); show(E[h], a > 0.01); fade(E[h], a); }
   }
 

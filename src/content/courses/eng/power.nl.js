@@ -5,7 +5,6 @@ export default {
     {
       id: 'eng.power.basics',
       gist: 'Vermogen (kW) en energie (kWh = kW × tijd) zijn niet hetzelfde; rendementen in een keten vermenigvuldigen zich.',
-      film: 'eng.power.motor',
       title: 'Vermogen, energie en draaistroom',
       pre: [
         {
@@ -22,7 +21,7 @@ export default {
           teach: [
             'Vermogen (power) is hoe snel je energie verbruikt, in watt (W) of kilowatt (kW, 1.000 W). Energie is vermogen × tijd, in kWh (kilowattuur). Een motor die 8 uur 15 kW trekt, verbruikt 120 kWh.\n\nDe energierekening rekent in kWh; de netaansluiting en piekkosten gaan over kW. Die twee door elkaar halen is de meest gemaakte fout in energiegesprekken.',
           ],
-          film: true,
+          pictures: [{ id: 'eng.power.basics.kwh', alt: 'Tabel met vermogen in kW en energie in kWh: wat elk meet en waarvoor je ervoor betaalt.' }],
           ask: ['r0'],
         },
         {
@@ -35,6 +34,7 @@ export default {
             kind: 'worked',
             text: 'Een koelwaterpomp moet 11 kW hydraulisch vermogen (het vermogen dat echt in het water gaat) leveren zolang hij draait, 6.000 uur per jaar. De pomp haalt 70% rendement, de motor 92%.\n\nSamen is dat 0,70 × 0,92, zo’n 64%, dus de pomp neemt 17,1 kW elektrisch op: 102.600 kWh per jaar, zo’n €15.400 bij €0,15 per kWh, waarschijnlijk meer dan de pomp heeft gekost.\n\nEen pomp van 80% in plaats van 70% neemt zo’n 15 kW op: ongeveer 13.000 kWh en €2.000 per jaar minder. Rendement is een lopende kostenpost, geen detail op een datasheet.',
           },
+          pictures: [{ id: 'eng.power.basics.chain', alt: 'Een keten van motor, tandwielkast en pomp met hun rendement, en het rendement van de hele keten van stopcontact tot water.' }],
           ask: ['r2'],
         },
         {
@@ -503,7 +503,7 @@ export default {
     {
       id: 'eng.power.motors',
       gist: 'Een asynchrone motor draait iets langzamer dan het synchrone toerental, 120 × frequentie / polen; het verschil heet slip, meestal 1 tot 5%.',
-      film: 'eng.power.motor',
+      film: 'eng.power.motors',
       title: 'Asynchrone motoren',
       pre: [
         {
@@ -521,6 +521,7 @@ export default {
             'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
             'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 8 polen 750.',
           ],
+          film: true,
           ask: ['r0'],
         },
         {
@@ -529,7 +530,6 @@ export default {
           teach: [
             'De rotor draait altijd iets langzamer dan het synchrone toerental: dat verschil is de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
           ],
-          film: true,
           ask: ['r1', 'c0'],
         },
         {

@@ -1319,7 +1319,7 @@ test('speak variant: the consulting module intro words in Dutch', () => {
 });
 
 // The field film "Making things" (eng.field.making), checked with espeak-ng phonemes through Piper's nl bridge: it reads
-// frame as "fra-me" (a Dutch engineer says "freem"; said freem, only in this film's phrases, since eng.mechanics.load,
+// frame as "fra-me" (a Dutch engineer says "freem"; said freem, only in this film's phrases, since eng.mechanics.stress,
 // eng.machining.measuring and eng.joining.production say frame in other sentences), engineer as "eng-i-neer" (said
 // entsjinier, only in "Jij bent de engineer", as the rules above for the other films' sentences). The closing says
 // "de hele kaart", so Engineering needs no rule. Verspanen, spuitgieten, vingerfrees, spiraalboor, heetkanaal,

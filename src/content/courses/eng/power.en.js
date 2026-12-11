@@ -5,7 +5,6 @@ export default {
     {
       id: 'eng.power.basics',
       gist: 'Power (kW) and energy (kWh = kW × time) are not the same; efficiencies in a chain multiply.',
-      film: 'eng.power.motor',
       title: 'Power, energy and three-phase',
       pre: [
         {
@@ -22,7 +21,7 @@ export default {
           teach: [
             'Power is the rate of using energy, in watts (W) or kilowatts (kW, 1,000 W). Energy is power × time, in kWh (kilowatt-hours). A motor drawing 15 kW for 8 hours uses 120 kWh.\n\nThe energy bill charges kWh; the grid connection and peak charges are about kW. Mixing the two up is the most common error in energy discussions.',
           ],
-          film: true,
+          pictures: [{ id: 'eng.power.basics.kwh', alt: 'Table with power in kW and energy in kWh: what each measures and what you are charged for.' }],
           ask: ['r0'],
         },
         {
@@ -35,6 +34,7 @@ export default {
             kind: 'worked',
             text: 'A cooling-water pump must deliver 11 kW of hydraulic power (the power that actually goes into the water) whenever it runs, 6,000 hours a year. The pump is 70% efficient and the motor 92%.\n\nTogether that is 0.70 × 0.92, about 64%, so the pump takes 17.1 kW of electricity: 102,600 kWh a year, about €15,400 at €0.15 per kWh, likely more than the pump cost to buy.\n\nA pump at 80% instead of 70% takes about 15 kW: roughly 13,000 kWh and €2,000 a year less. Efficiency is a running cost, not a spec-sheet detail.',
           },
+          pictures: [{ id: 'eng.power.basics.chain', alt: 'A chain of motor, gearbox and pump with their efficiencies, and the efficiency of the whole chain from the plug to the water.' }],
           ask: ['r2'],
         },
         {
@@ -503,7 +503,7 @@ export default {
     {
       id: 'eng.power.motors',
       gist: 'An induction motor runs slightly slower than synchronous speed, 120 × frequency / poles; the difference is called slip, usually 1 to 5%.',
-      film: 'eng.power.motor',
+      film: 'eng.power.motors',
       title: 'Induction motors',
       pre: [
         {
@@ -521,6 +521,7 @@ export default {
             'The three-phase induction motor (also called asynchronous or squirrel-cage motor) drives most pumps, fans, conveyors and compressors: robust, cheap, little maintenance. The stator, the fixed outer part with copper windings, makes a rotating magnetic field.\n\nThe rotor, the turning part inside on the shaft, is dragged along by that field. Its speed is set by the grid frequency and the number of poles: the magnetic poles the windings form, 2, 4, 6 or more.',
             'Synchronous speed, the speed of the rotating field, = 120 × frequency / number of poles. At 50 Hz: 2 poles give 3,000 rpm, 4 poles 1,500, 8 poles 750.',
           ],
+          film: true,
           ask: ['r0'],
         },
         {
@@ -529,7 +530,6 @@ export default {
           teach: [
             'The rotor always runs a little slower than the synchronous speed: that difference is the slip, typically 1 to 5%. Without slip the field would not cut through the rotor, and no current and no torque would be made. A 4-pole motor turns at about 1,450 to 1,480 rpm; more load means a little more slip.',
           ],
-          film: true,
           ask: ['r1', 'c0'],
         },
         {

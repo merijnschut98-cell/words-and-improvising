@@ -5,7 +5,10 @@ export default {
     {
       id: 'eng.mechanics.forces',
       gist: 'Gewicht is massa × 9,81 m/s² en een moment is kracht × arm; dynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn.',
-      film: 'eng.mechanics.load',
+      pictures: [
+        { id: 'eng.mechanics.forces.loads', after: 3, alt: 'Tabel met drie soorten belasting en een voorbeeld van elk: statisch, dynamisch en stoot.' },
+        { id: 'eng.mechanics.forces.moment', after: 'example', alt: 'Stroomschema van het voorbeeld: gewicht 490 N, moment bij de muur 196 Nm, en bij 0,8 m uit de muur 392 Nm.' },
+      ],
       title: 'Kracht, gewicht en moment',
       pre: [
         {
@@ -19,7 +22,7 @@ export default {
         'Kracht is duwen of trekken, en meet je in newton (N). Massa is hoeveel materiaal er is, in kilogram. Gewicht is de kracht die de zwaartekracht op een massa uitoefent: massa × 9,81 m/s². Een kist van 100 kg trekt dus met zo’n 981 N aan zijn haak; engineers ronden af naar “1 kN per 100 kg” (een kilonewton, kN, is 1.000 N).\n\nTekeningen en datasheets geven belastingen (loads), de krachten die een onderdeel moet dragen, in N of kN.',
         'Een moment is een draaiende kracht: kracht × arm, de afstand van het draaipunt tot waar de kracht aangrijpt. Bij motoren heet het meestal koppel. Met 200 N duwen aan een sleutel van 0,25 m geeft 50 Nm (newtonmeter).\n\nVerdubbel de arm en je hebt de helft van de kracht nodig voor hetzelfde moment. Bouten worden aangehaald op een voorgeschreven moment, motoren leveren koppel aan hun as, en een tandwielkast (gearbox) ruilt toerental in voor koppel: langzamer eruit, meer koppel.',
         'Een onderdeel dat niet beweegt, is in evenwicht: al zijn krachten en momenten heffen elkaar op. Met die simpele regel rekenen engineers uit wat elke steun, bout of lager (bearing) draagt.\n\nEen last precies in het midden van een balk op twee steunpunten zet de helft van zijn gewicht op elke steun. Schuif hem dicht naar één steun en die draagt bijna alles. Het totaal blijft gelijk; de verdeling verandert.',
-        'Belastingen zijn er in soorten. Een statische belasting is constant, zoals een tank op zijn poten. Een dynamische belasting verandert in de tijd, zoals een persslag of een trillende motor. Een stootbelasting (impact load) is een plotselinge klap: een vallende last, een noodstop.\n\nDynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn. Ontwerpers vermenigvuldigen het gewicht met een dynamische factor, vaak tussen 1,1 en 2, afhankelijk van hoe hard de last kan stoppen of slingeren. Zegt iemand “het weegt maar 200 kg”, vraag dan hoe het belast wordt.',
+        'Belastingen zijn er in soorten, en elke soort heeft een bekend voorbeeld. Een statische belasting is constant, zoals een tank op zijn poten. Een dynamische belasting verandert in de tijd, zoals een persslag of een trillende motor. Een stootbelasting (impact load) is een plotselinge klap: een vallende last, een noodstop.\n\nDynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn. Ontwerpers vermenigvuldigen het gewicht met een dynamische factor, vaak tussen 1,1 en 2. Zegt iemand “het weegt maar 200 kg”, vraag dan hoe het belast wordt.',
         'Hijsmiddelen zoals stroppen (slings), sluitingen (shackles: U-beugels met een bout) en takels hebben een werklast (WLL): de maximale last die ze bij normaal gebruik mogen heffen, op een label of ingeslagen in het onderdeel. De breuklast ligt een paar keer hoger, meestal 4 à 7 keer, maar die marge is niet voor jou.\n\nEen veelgemaakte fout: de hoek van de stroppen vergeten: met twee poten die 120° uit elkaar staan, draagt elke poot de volle last. Vraag op de vloer: waar zit het WLL-label, en wie heeft de hoek gecheckt?',
       ],
       example: {
@@ -82,7 +85,7 @@ export default {
     {
       id: 'eng.mechanics.stress',
       gist: 'Spanning (F / A, in MPa) bepaalt of een onderdeel bezwijkt; stijfheid is iets anders dan sterkte, want sterker staal heeft bijna dezelfde E.',
-      film: 'eng.mechanics.load',
+      film: 'eng.mechanics.stress',
       title: 'Spanning, rek en stijfheid',
       pre: [
         {
@@ -310,7 +313,7 @@ export default {
     {
       id: 'eng.mechanics.strength',
       gist: 'De veiligheidsfactor is de vloeigrens gedeeld door de werkspanning; vraag altijd: veiligheidsfactor tegen wat, en op welke belasting?',
-      film: 'eng.mechanics.tensile',
+      film: 'eng.mechanics.strength',
       title: 'Vloeigrens, treksterkte en veiligheidsfactor',
       pre: [
         {

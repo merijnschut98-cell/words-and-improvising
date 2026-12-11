@@ -5,7 +5,10 @@ export default {
     {
       id: 'eng.mechanics.forces',
       gist: 'Weight is mass × 9.81 m/s² and a moment is force × arm; dynamic and impact loads can be a multiple of the static weight.',
-      film: 'eng.mechanics.load',
+      pictures: [
+        { id: 'eng.mechanics.forces.loads', after: 3, alt: 'Table of three kinds of load with an example of each: static, dynamic and impact.' },
+        { id: 'eng.mechanics.forces.moment', after: 'example', alt: 'Flow of the worked example: weight 490 N, moment at the wall 196 Nm, and 392 Nm with the motor out at 0.8 m.' },
+      ],
       title: 'Force, weight and torque',
       pre: [
         {
@@ -19,7 +22,7 @@ export default {
         'Force is a push or a pull, measured in newtons (N). Mass is how much material there is, in kilograms. Weight is the force gravity puts on a mass: mass × 9.81 m/s². So a 100 kg crate pulls on its hook with about 981 N; engineers round to “1 kN per 100 kg” (a kilonewton, kN, is 1,000 N).\n\nDrawings and data sheets give loads, the forces a part must carry, in N or kN.',
         'Torque is a turning force: force × lever arm, the distance from the turning point to where the force acts. Pushing 200 N on a wrench 0.25 m long gives 50 Nm (newton-metres).\n\nDouble the arm and you need half the force for the same torque. Bolts are tightened to a set torque, motors deliver torque at their shaft, and a gearbox trades speed for torque: slower out, more torque.',
         'A part that doesn’t move is in equilibrium: all its forces and torques balance out. That simple rule lets engineers work out what each support, bolt or bearing carries.\n\nA load exactly in the middle of a beam on two supports puts half its weight on each. Move it close to one support and that support takes nearly all of it. The total stays the same; the split changes.',
-        'Loads come in kinds. A static load is constant, like a tank on its legs. A dynamic load changes over time, like a press stroke or a vibrating motor. An impact load is a sudden blow: a dropped load, an emergency stop.\n\nDynamic and impact loads can be several times the static weight. Designers multiply the weight by a dynamic factor, often somewhere between 1.1 and 2, depending on how hard the load can stop or swing. When someone says “it only weighs 200 kg”, ask how it is loaded.',
+        'Loads come in kinds, and each has a familiar example. A static load is constant, like a tank on its legs. A dynamic load changes over time, like a press stroke or a vibrating motor. An impact load is a sudden blow: a dropped load, an emergency stop.\n\nDynamic and impact loads can be several times the static weight. Designers multiply the weight by a dynamic factor, often somewhere between 1.1 and 2. When someone says “it only weighs 200 kg”, ask how it is loaded.',
         'Lifting gear such as slings, shackles (U-shaped links closed by a pin) and hoists carries a working load limit (WLL): the maximum load it may lift in normal use, on a tag or stamped on the part. The breaking load is several times higher, typically 4 to 7 times, but that margin is not yours to use.\n\nA common mistake: forgetting the sling angle: with two legs spread 120° apart, each leg carries the full load. On the floor, ask: where is the WLL tag, and who checked the angle?',
       ],
       example: {
@@ -82,7 +85,7 @@ export default {
     {
       id: 'eng.mechanics.stress',
       gist: 'Stress (F / A, in MPa) decides whether a part fails; stiffness is not strength, because stronger steel has nearly the same E.',
-      film: 'eng.mechanics.load',
+      film: 'eng.mechanics.stress',
       title: 'Stress, strain and stiffness',
       pre: [
         {
@@ -310,7 +313,7 @@ export default {
     {
       id: 'eng.mechanics.strength',
       gist: 'The safety factor is yield strength divided by working stress; always ask: safety factor against what, and on which load?',
-      film: 'eng.mechanics.tensile',
+      film: 'eng.mechanics.strength',
       title: 'Yield, tensile strength and safety factor',
       pre: [
         {

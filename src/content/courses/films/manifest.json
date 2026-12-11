@@ -105,35 +105,6 @@
         "vtt": "src/content/courses/films/eng.maintenance.failure.en.vtt"
       }
     },
-    "eng.mechanics.tensile": {
-      "poster": "src/content/courses/films/eng.mechanics.tensile.jpg",
-      "nl": {
-        "dur": 315.3,
-        "bytes": 4920918,
-        "scenes": [
-          0,
-          55.63,
-          100.99,
-          136.73,
-          169.16,
-          233.94
-        ],
-        "vtt": "src/content/courses/films/eng.mechanics.tensile.nl.vtt"
-      },
-      "en": {
-        "dur": 352.8,
-        "bytes": 5458631,
-        "scenes": [
-          0,
-          62.98,
-          113.38,
-          154.69,
-          193.43,
-          262.3
-        ],
-        "vtt": "src/content/courses/films/eng.mechanics.tensile.en.vtt"
-      }
-    },
     "eng.mechanics.fatigue": {
       "poster": "src/content/courses/films/eng.mechanics.fatigue.jpg",
       "nl": {
@@ -192,41 +163,6 @@
           277.06
         ],
         "vtt": "src/content/courses/films/eng.mechanics.heattreat.en.vtt"
-      }
-    },
-    "eng.power.motor": {
-      "poster": "src/content/courses/films/eng.power.motor.jpg",
-      "nl": {
-        "dur": 317.5,
-        "bytes": 5783675,
-        "scenes": [
-          0,
-          39.71,
-          74.58,
-          100.97,
-          131.8,
-          166.71,
-          197.82,
-          237.28,
-          273.02
-        ],
-        "vtt": "src/content/courses/films/eng.power.motor.nl.vtt"
-      },
-      "en": {
-        "dur": 350,
-        "bytes": 6712148,
-        "scenes": [
-          0,
-          39.51,
-          77.56,
-          108.14,
-          141.67,
-          175.69,
-          212.06,
-          260.21,
-          298.09
-        ],
-        "vtt": "src/content/courses/films/eng.power.motor.en.vtt"
       }
     },
     "eng.power.drives": {
