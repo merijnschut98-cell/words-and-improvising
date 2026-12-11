@@ -16,7 +16,6 @@
     "pm.agile.board",
     "pm.agile.flowmetrics",
     "pm.agile.flowsteer",
-    "pm.agile.forecast",
     "pm.agile.wip"
   ]
 }

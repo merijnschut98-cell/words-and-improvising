@@ -1683,6 +1683,33 @@
         ],
         "vtt": "src/content/courses/films/pm.devops.pipeline.en.vtt"
       }
+    },
+    "pm.agile.forecast": {
+      "poster": "src/content/courses/films/pm.agile.forecast.jpg",
+      "nl": {
+        "dur": 174.6,
+        "bytes": 3874887,
+        "scenes": [
+          0,
+          27.77,
+          51.23,
+          75.83,
+          116.04
+        ],
+        "vtt": "src/content/courses/films/pm.agile.forecast.nl.vtt"
+      },
+      "en": {
+        "dur": 183.6,
+        "bytes": 3963842,
+        "scenes": [
+          0,
+          28.77,
+          54.16,
+          79.37,
+          121.38
+        ],
+        "vtt": "src/content/courses/films/pm.agile.forecast.en.vtt"
+      }
     }
   }
 }
