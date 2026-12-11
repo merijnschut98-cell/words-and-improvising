@@ -55,7 +55,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een zuivelfabriek bij Tilburg vraagt een MS-aansluiting van 2 MVA aan. Er is transportcapaciteit in het onderstation. Enexis beoordeelt de klus als middelzwaar: een nieuwe MS-kabel van 1,5 km met een vergunning onder een provinciale weg. Dat geeft 52 weken.\n\nDe regionale wachttijd voor dit kwartaal is 16 weken, omdat de ploegen in die regio vol zitten. Samen is dat een uiterste termijn van 68 weken, ruim een jaar en een kwart.\n\nDe bakkerij om de hoek, met 3 × 63 A, valt onder kleinverbruik: offerte binnen 10 werkdagen, en een redelijke termijn waarvoor de ACM 18 tot 22 weken als vertrekpunt nam.',
+            text: 'Een zuivelfabriek bij Tilburg vraagt een MS-aansluiting van 2 MVA aan. Er is transportcapaciteit in het onderstation. Enexis beoordeelt de klus als middelzwaar: een nieuwe MS-kabel van 1,5 km met een vergunning onder een provinciale weg. Dat geeft 52 weken.\n\nDe regionale wachttijd voor dit kwartaal is 16 weken, omdat de ploegen in die regio vol zitten. Samen is dat een uiterste termijn van 68 weken, ruim een jaar en drie maanden.\n\nDe bakkerij om de hoek, met 3 × 63 A, valt onder kleinverbruik: offerte binnen 10 werkdagen, en een redelijke termijn waarvoor de ACM 18 tot 22 weken als vertrekpunt nam.',
           },
           ask: ['r3', 'r5'],
         },
@@ -230,7 +230,7 @@ export default {
         {
           q: 'Welke dingen moeten klaar zijn voordat een klus wordt vrijgegeven voor uitvoering? Kies alles wat past.',
           kind: 'all',
-          options: ['Het ontwerp', 'Het materiaal', 'Het goedgekeurde schakelplan', 'De revisietekening van deze klus', 'De inbedrijfname van de aansluiting'],
+          options: ['Het ontwerp', 'De revisietekening van deze klus', 'Het materiaal', 'De inbedrijfname van de aansluiting', 'Het goedgekeurde schakelplan'],
           answers: ['Het ontwerp', 'Het materiaal', 'Het goedgekeurde schakelplan'],
           why: 'Ontwerp, vergunning, materiaal, schakelplan en ploeg moeten klaar zijn. De revisietekening en de inbedrijfname komen pas na de uitvoering.',
         },
@@ -355,7 +355,7 @@ export default {
         {
           q: 'Wat helpt om het GIS na een klus op orde te houden? Kies alles wat past.',
           kind: 'all',
-          options: ['Revisie eenvoudig maken, met foto’s en een app', 'Een klus pas sluiten als de tekeningen verwerkt zijn', 'De tekeningen een kwartaal laten liggen en dan in één keer verwerken', 'Ploegen hun eigen tekeningen laten bijhouden buiten het GIS'],
+          options: ['De tekeningen een kwartaal laten liggen en dan in één keer verwerken', 'Revisie eenvoudig maken, met foto’s en een app', 'Ploegen hun eigen tekeningen laten bijhouden buiten het GIS', 'Een klus pas sluiten als de tekeningen verwerkt zijn'],
           answers: ['Revisie eenvoudig maken, met foto’s en een app', 'Een klus pas sluiten als de tekeningen verwerkt zijn'],
           why: 'Maak revisie makkelijk en sluit een klus pas als de tekeningen verwerkt zijn. Tekeningen laten liggen of buiten het GIS bijhouden maakt de registratie met elke klus slechter.',
         },
@@ -389,7 +389,7 @@ export default {
           q: 'Een aansluitafdeling heeft 1.200 orders onderhanden en maakt er 60 per week af. Hoe lang wacht een nieuwe order ongeveer, als de volgorde van binnenkomst geldt?',
           options: ['Ongeveer 2 weken', 'Ongeveer 6 weken', 'Ongeveer 20 weken', 'Ongeveer 60 weken'],
           answer: 'Ongeveer 20 weken',
-          why: '1.200 / 60 = 20 weken: de werkvoorraad gedeeld door wat er per week afkomt.',
+          why: 'Bij 60 per week afgerond betekent een voorraad van 1.200 orders dat een nieuwe order zo’n 20 weken wacht: de doorlooptijd is de werkvoorraad gedeeld door wat er per week afkomt.',
         },
       ],
       parts: [
@@ -455,10 +455,10 @@ export default {
           why: 'Wie op capaciteit wacht, wacht op verzwaring of congestiemanagement; meer ploegen helpen hem niet direct.',
         },
         {
-          q: 'De instroom is al maanden 70 orders per week, de doorstroom 60. Wat gebeurt er met de doorlooptijd?',
+          q: 'De instroom is al maanden 55 orders per week, de doorstroom 50. Wat gebeurt er met de doorlooptijd?',
           options: ['Die blijft gelijk, de ploegen houden het bij', 'Die daalt langzaam doordat ploegen leren', 'Die groeit zolang dat zo blijft', 'Die hangt af van de capaciteitswachtrij, niet van de voorraad'],
           answer: 'Die groeit zolang dat zo blijft',
-          why: 'De voorraad groeit met 10 per week, en volgens Little groeit de doorlooptijd mee.',
+          why: 'De voorraad groeit met 5 per week, en volgens Little groeit de doorlooptijd mee.',
         },
         {
           q: 'Een accountmanager wil een klant een datum geven voor zijn aansluitorder. Waar baseer je een eerlijke datum op?',
@@ -469,7 +469,7 @@ export default {
         {
           q: 'Welke van deze telefoontjes en mails komen voort uit iets dat eerder misging? Kies alles wat past.',
           kind: 'all',
-          options: ['“Waar blijft mijn aansluiting?”', 'Een onvolledige aanvraag die terugkomt', 'Een klant die een zwaardere aansluiting aanvraagt', 'Een datum die opnieuw moet worden gegeven', 'Een klant die zijn aansluiting naar een nieuw adres wil verplaatsen'],
+          options: ['Een klant die een zwaardere aansluiting aanvraagt', '“Waar blijft mijn aansluiting?”', 'Een klant die zijn aansluiting naar een nieuw adres wil verplaatsen', 'Een onvolledige aanvraag die terugkomt', 'Een datum die opnieuw moet worden gegeven'],
           answers: ['“Waar blijft mijn aansluiting?”', 'Een onvolledige aanvraag die terugkomt', 'Een datum die opnieuw moet worden gegeven'],
           why: 'Faalvraag ontstaat doordat iets eerder misging: een gemiste datum, een onvolledige aanvraag, een klant die moet navragen. Een nieuwe aanvraag of een verhuisverzoek is gewone vraag.',
         },
@@ -594,7 +594,7 @@ export default {
         {
           q: 'Welke ontwikkelingen vragen om meer verzwaring en nieuwe aansluitingen op het net? Kies alles wat past.',
           kind: 'all',
-          options: ['Meer warmtepompen in woonwijken', 'Meer elektrische auto’s en laadpleinen', 'Elektrificatie van de industrie', 'Een daling van het aantal nieuwe aansluitingen'],
+          options: ['Meer warmtepompen in woonwijken', 'Een daling van het aantal nieuwe aansluitingen', 'Meer elektrische auto’s en laadpleinen', 'Elektrificatie van de industrie'],
           answers: ['Meer warmtepompen in woonwijken', 'Meer elektrische auto’s en laadpleinen', 'Elektrificatie van de industrie'],
           why: 'Warmtepompen, elektrische auto’s, zonnepanelen en de elektrificatie van de industrie vragen allemaal om meer net. Een dalend aantal nieuwe aansluitingen zou het werk juist verkleinen, maar dat is niet wat er gebeurt.',
         },
@@ -719,7 +719,7 @@ export default {
         {
           q: 'Wat staat er in elke stap van een schakelplan? Kies alles wat past.',
           kind: 'all',
-          options: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert', 'Hoeveel de klus de klant kost'],
+          options: ['Hoeveel de klus de klant kost', 'Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
           answers: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
           why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De kosten voor de klant staan niet in het schakelplan.',
         },
@@ -848,7 +848,7 @@ export default {
         {
           q: 'Een regio wil dat haar weekplanning betrouwbaar wordt. Welke gewoonten ondermijnen dat? Kies alles wat past.',
           kind: 'all',
-          options: ['De weekplanning vullen tot 100% van de uren', 'Tellen hoeveel klussen klaar zijn, zonder naar de reden van de rest te kijken', 'Een reserve voor spoedwerk inplannen', 'Een klus pas in de weekplanning zetten als de gereedheidscheck is gehaald'],
+          options: ['Een reserve voor spoedwerk inplannen', 'De weekplanning vullen tot 100% van de uren', 'Een klus pas in de weekplanning zetten als de gereedheidscheck is gehaald', 'Tellen hoeveel klussen klaar zijn, zonder naar de reden van de rest te kijken'],
           answers: ['De weekplanning vullen tot 100% van de uren', 'Tellen hoeveel klussen klaar zijn, zonder naar de reden van de rest te kijken'],
           why: 'Een planning van 100% breekt bij de eerste storing, en zonder de reden van de gemiste klussen lijkt elk probleem een trage ploeg. Een reserve en een gereedheidscheck maken de planning juist betrouwbaar.',
         },
@@ -976,7 +976,7 @@ export default {
         {
           q: 'Wat hoort bij een goede dagstart van een ploeg? Kies alles wat past.',
           kind: 'all',
-          options: ['De ploeg bespreekt wat vandaag gedaan wordt en wat gisteren misging', 'Problemen die de ploeg niet zelf oplost gaan dezelfde dag omhoog', 'De laatste minuut risicoanalyse vervalt zodra de dienst versneld wordt', 'Het overleg duurt een halve dienst, zodat het gesprek uitgebreid kan zijn'],
+          options: ['De ploeg bespreekt wat vandaag gedaan wordt en wat gisteren misging', 'De laatste minuut risicoanalyse vervalt zodra de dienst versneld wordt', 'Problemen die de ploeg niet zelf oplost gaan dezelfde dag omhoog', 'Het overleg duurt een halve dienst, zodat het gesprek uitgebreid kan zijn'],
           answers: ['De ploeg bespreekt wat vandaag gedaan wordt en wat gisteren misging', 'Problemen die de ploeg niet zelf oplost gaan dezelfde dag omhoog'],
           why: 'Een dagstart is kort, 10 tot 15 minuten, en laat problemen dezelfde dag doorstromen naar de ploegleider en de planning. De LMRA blijft altijd: veiligheid is geen verspilling.',
         },
@@ -1241,7 +1241,7 @@ export default {
         {
           q: 'Op welke manieren komt een storing bij de netbeheerder binnen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een uitschakeling die SCADA meldt', 'Telefoontjes naar het landelijke storingsnummer 0800-9009', 'Meldingen van slimme meters en sensoren', 'Een jaaroverzicht van de storingen van vorig jaar'],
+          options: ['Een uitschakeling die SCADA meldt', 'Telefoontjes naar het landelijke storingsnummer 0800-9009', 'Een jaaroverzicht van de storingen van vorig jaar', 'Meldingen van slimme meters en sensoren'],
           answers: ['Een uitschakeling die SCADA meldt', 'Telefoontjes naar het landelijke storingsnummer 0800-9009', 'Meldingen van slimme meters en sensoren'],
           why: 'Een storing komt binnen uit het net zelf via SCADA, van klanten via het storingsnummer en steeds vaker uit slimme meters en sensoren. Een jaaroverzicht komt veel te laat.',
         },
@@ -1774,7 +1774,7 @@ export default {
         {
           q: 'Welke vormen van flexibel vermogen kan een klant op afroep verschuiven of verlagen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een koelhuis dat een uur later koelt', 'Een batterij die op afroep laadt of ontlaadt', 'Een fabriek met een gasketel als reserve', 'Een transformator die de netbeheerder zwaarder maakt'],
+          options: ['Een transformator die de netbeheerder zwaarder maakt', 'Een koelhuis dat een uur later koelt', 'Een batterij die op afroep laadt of ontlaadt', 'Een fabriek met een gasketel als reserve'],
           answers: ['Een koelhuis dat een uur later koelt', 'Een batterij die op afroep laadt of ontlaadt', 'Een fabriek met een gasketel als reserve'],
           why: 'Flexibel vermogen is vermogen dat een klant op afroep kan verschuiven of verlagen, zoals een koelhuis, een batterij of een fabriek met een reserveketel. Een zwaardere transformator is verzwaren, geen flexibiliteit.',
         },
@@ -1880,7 +1880,7 @@ export default {
       said: 'Wat engineers zeggen: “Hij zou vier megawatt minderen, het werden er drie. En onze prognose zat ook nog anderhalf te laag.”',
       recall: [
         {
-          q: 'Een klant moest volgens de afroep een deel van zijn gebruik laten vallen en leverde maar driekwart daarvan. Wat vertelt zijn leveringsgraad de desk?',
+          q: 'Een klant moest volgens de afroep een deel van zijn verbruik terugbrengen en leverde maar driekwart daarvan. Wat vertelt zijn leveringsgraad de desk?',
           options: ['Hoeveel de klant per megawatt aan de afroep heeft verdiend', 'Hoeveel van de bestelde flexibiliteit echt is geleverd, en dus hoeveel marge je op zijn levering nodig hebt', 'Hoeveel flexibiliteit de klant maximaal kan aanbieden in het gebied', 'Hoe nauwkeurig de prognose voor het station was'],
           answer: 'Hoeveel van de bestelde flexibiliteit echt is geleverd, en dus hoeveel marge je op zijn levering nodig hebt',
           why: 'De leveringsgraad is geleverd gedeeld door besteld. Een klant die maar driekwart levert, vraagt om een veiligheidsmarge op zijn levering.',
@@ -1912,7 +1912,7 @@ export default {
         {
           q: 'De prognose laat voor morgen een tekort zien op een station. Welke middelen heeft de desk dan om in te grijpen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een vraag uitzetten op GOPACS voor een periode, een gebied en een richting', 'Een afroep onder een capaciteitscontract (CBC of CSC)', 'Intraday bijsturen als de prognose verschuift', 'De wachtrij voor nieuwe klanten tijdelijk sluiten'],
+          options: ['Een vraag uitzetten op GOPACS voor een periode, een gebied en een richting', 'Een afroep onder een capaciteitscontract (CBC of CSC)', 'De wachtrij voor nieuwe klanten tijdelijk sluiten', 'Intraday bijsturen als de prognose verschuift'],
           answers: ['Een vraag uitzetten op GOPACS voor een periode, een gebied en een richting', 'Een afroep onder een capaciteitscontract (CBC of CSC)', 'Intraday bijsturen als de prognose verschuift'],
           why: 'Via GOPACS zet de desk een vraag uit, onder een capaciteitscontract volgt een afroep, en intraday kan ze bijsturen. De wachtrij sluiten lost een tekort van morgen niet op.',
         },
@@ -2038,7 +2038,7 @@ export default {
         {
           q: 'Welke dingen weegt de afweging over congestiemanagement tegelijk? Kies alles wat past.',
           kind: 'all',
-          options: ['De kosten per vrijgespeelde MW', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt', 'De naam van de CSP die de flexibiliteit levert'],
+          options: ['De kosten per vrijgespeelde MW', 'De naam van de CSP die de flexibiliteit levert', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt'],
           answers: ['De kosten per vrijgespeelde MW', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt'],
           why: 'De afweging gaat over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid op het piekmoment en de reserve die het net overhoudt, bijvoorbeeld voor een N-1-storing.',
         },

@@ -55,7 +55,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A dairy plant near Tilburg requests a 2 MVA MV connection. There is transport capacity at the substation. Enexis rates the job as medium: a new 1.5 km MV cable with a permit under a provincial road. That gives 52 weeks.\n\nThe regional waiting time this quarter is 16 weeks, because the crews in that region are fully booked. Together that is a latest term of 68 weeks, well over a year and a quarter.\n\nThe bakery round the corner, at 3 × 63 A, falls under small consumption: an offer within 10 working days, and a reasonable term for which the ACM took 18 to 22 weeks as a starting point.',
+            text: 'A dairy plant near Tilburg requests a 2 MVA MV connection. There is transport capacity at the substation. Enexis rates the job as medium: a new 1.5 km MV cable with a permit under a provincial road. That gives 52 weeks.\n\nThe regional waiting time this quarter is 16 weeks, because the crews in that region are fully booked. Together that is a latest term of 68 weeks, just over a year and a quarter.\n\nThe bakery round the corner, at 3 × 63 A, falls under small consumption: an offer within 10 working days, and a reasonable term for which the ACM took 18 to 22 weeks as a starting point.',
           },
           ask: ['r3', 'r5'],
         },
@@ -230,7 +230,7 @@ export default {
         {
           q: 'Which things must be ready before a job is released for execution? Select all that apply.',
           kind: 'all',
-          options: ['The design', 'The materials', 'The approved switching plan', 'The as-built drawing of this job', 'The commissioning of the connection'],
+          options: ['The design', 'The as-built drawing of this job', 'The materials', 'The commissioning of the connection', 'The approved switching plan'],
           answers: ['The design', 'The materials', 'The approved switching plan'],
           why: 'Design, permit, materials, switching plan and crew must be ready. The as-built drawing and the commissioning only come after execution.',
         },
@@ -355,7 +355,7 @@ export default {
         {
           q: 'What helps to keep the GIS in order after a job? Select all that apply.',
           kind: 'all',
-          options: ['Making as-built records easy, with photos and an app', 'Closing a job once the drawings are processed', 'Letting the drawings wait a quarter and processing them in one go', 'Crews keeping their own drawings outside the GIS'],
+          options: ['Letting the drawings wait a quarter and processing them in one go', 'Making as-built records easy, with photos and an app', 'Crews keeping their own drawings outside the GIS', 'Closing a job once the drawings are processed'],
           answers: ['Making as-built records easy, with photos and an app', 'Closing a job once the drawings are processed'],
           why: 'Make as-built records easy and close a job once the drawings are processed. Letting drawings wait or keeping them outside the GIS makes the registration worse with every job.',
         },
@@ -389,7 +389,7 @@ export default {
           q: 'A connections department has 1,200 orders in progress and finishes 60 a week. Roughly how long does a new order wait, if first come, first served applies?',
           options: ['About 2 weeks', 'About 6 weeks', 'About 20 weeks', 'About 60 weeks'],
           answer: 'About 20 weeks',
-          why: '1,200 / 60 = 20 weeks: the work stock divided by what is finished per week.',
+          why: 'At 60 finished a week, a stock of 1,200 orders means a new order waits about 20 weeks: lead time is the work stock divided by what is finished per week.',
         },
       ],
       parts: [
@@ -455,10 +455,10 @@ export default {
           why: 'Whoever waits for capacity waits for reinforcement or congestion management; more crews do not help directly.',
         },
         {
-          q: 'Inflow has been 70 orders a week for months, throughput 60. What happens to the lead time?',
+          q: 'Inflow has been 55 orders a week for months, throughput 50. What happens to the lead time?',
           options: ['It stays the same, the crews keep pace', 'It slowly falls as crews learn', 'It grows as long as that lasts', 'It depends on the capacity queue, not on the stock'],
           answer: 'It grows as long as that lasts',
-          why: 'The stock grows by 10 a week, and by Little’s law the lead time grows with it.',
+          why: 'The stock grows by 5 a week, and by Little’s law the lead time grows with it.',
         },
         {
           q: 'An account manager wants to give a customer a date for his connection order. What do you base an honest date on?',
@@ -469,7 +469,7 @@ export default {
         {
           q: 'Which of these calls and mails come from something that went wrong earlier? Select all that apply.',
           kind: 'all',
-          options: ['“Where is my connection?”', 'An incomplete request that comes back', 'A customer applying for a heavier connection', 'A date that has to be given again', 'A customer who wants a connection moved to a new address'],
+          options: ['A customer applying for a heavier connection', '“Where is my connection?”', 'A customer who wants a connection moved to a new address', 'An incomplete request that comes back', 'A date that has to be given again'],
           answers: ['“Where is my connection?”', 'An incomplete request that comes back', 'A date that has to be given again'],
           why: 'Failure demand arises because something went wrong earlier: a missed date, an incomplete request, a customer who has to chase. A new application or a request to move a connection is normal demand.',
         },
@@ -594,7 +594,7 @@ export default {
         {
           q: 'Which developments call for more reinforcement and new connections on the grid? Select all that apply.',
           kind: 'all',
-          options: ['More heat pumps in housing estates', 'More electric cars and charging hubs', 'Electrification of industry', 'A drop in the number of new connections'],
+          options: ['More heat pumps in housing estates', 'A drop in the number of new connections', 'More electric cars and charging hubs', 'Electrification of industry'],
           answers: ['More heat pumps in housing estates', 'More electric cars and charging hubs', 'Electrification of industry'],
           why: 'Heat pumps, electric cars, solar panels and the electrification of industry all call for more grid. A falling number of new connections would shrink the work, but that is not what is happening.',
         },
@@ -719,7 +719,7 @@ export default {
         {
           q: 'What does each step of a switching plan say? Select all that apply.',
           kind: 'all',
-          options: ['Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards', 'What the job costs the customer'],
+          options: ['What the job costs the customer', 'Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
           answers: ['Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
           why: 'Each step names the switch and the station, open or close, by whom and in what order, and what to check afterwards. The cost to the customer is not in the switching plan.',
         },
@@ -812,7 +812,7 @@ export default {
             kind: 'faded',
             text: 'A Liander region scheduled 220 jobs for 30 crews last week. 154 were done as scheduled.\n\nThe other 66: 24 not ready (permit or material missing), 18 because the switching slot was dropped, 14 due to break-in work after faults, 10 because the customer or the site could not be reached. For 31 of the 66 the interruption had already been announced.',
             ask: 'What would you do next?',
-            reveal: 'Schedule compliance was 70%. Of the misses, 42 (24 not ready and 18 because of the switching slot), almost two thirds, were fixed before the week began: that is readiness and switching, not pace.\n\nSo: enforce that a job only enters the week with permit, material and a confirmed switching slot. For the 14 break-in jobs, a fixed reserve in the plan. And the 31 announced interruptions that moved: customers got a second letter; measure that separately, because it is the most expensive kind of failure.',
+            reveal: 'Schedule compliance was 70%. Of the misses, 42 (24 not ready and 18 because of the switching slot), almost two thirds, were already known before the week began: that is readiness and switching, not pace.\n\nSo: enforce that a job only enters the week with permit, material and a confirmed switching slot. For the 14 break-in jobs, a fixed reserve in the plan. And the 31 announced interruptions that moved: customers got a second letter; measure that separately, because it is the most expensive kind of failure.',
           },
           ask: ['r4'],
         },
@@ -848,7 +848,7 @@ export default {
         {
           q: 'A region wants its weekly plan to become reliable. Which habits undermine that? Select all that apply.',
           kind: 'all',
-          options: ['Filling the weekly plan to 100% of the hours', 'Counting how many jobs are done, without looking at why the rest was not', 'Planning a reserve for break-in work', 'Putting a job in the weekly plan once the readiness check is passed'],
+          options: ['Planning a reserve for break-in work', 'Filling the weekly plan to 100% of the hours', 'Putting a job in the weekly plan once the readiness check is passed', 'Counting how many jobs are done, without looking at why the rest was not'],
           answers: ['Filling the weekly plan to 100% of the hours', 'Counting how many jobs are done, without looking at why the rest was not'],
           why: 'A plan of 100% breaks at the first fault, and without the reason for the missed jobs every problem looks like a slow crew. A reserve and a readiness check make the plan reliable.',
         },
@@ -976,7 +976,7 @@ export default {
         {
           q: 'What belongs to a good daily start of a crew? Select all that apply.',
           kind: 'all',
-          options: ['The crew discusses what will be done today and what went wrong yesterday', 'Problems the crew cannot solve itself go up the same day', 'The last-minute risk analysis lapses once the shift is sped up', 'The meeting lasts half a shift, so the talk can be thorough'],
+          options: ['The crew discusses what will be done today and what went wrong yesterday', 'The last-minute risk analysis lapses once the shift is sped up', 'Problems the crew cannot solve itself go up the same day', 'The meeting lasts half a shift, so the talk can be thorough'],
           answers: ['The crew discusses what will be done today and what went wrong yesterday', 'Problems the crew cannot solve itself go up the same day'],
           why: 'A daily start is short, 10 to 15 minutes, and lets problems rise the same day to the crew leader and the planning. The LMRA stays: safety is not waste.',
         },
@@ -1241,7 +1241,7 @@ export default {
         {
           q: 'In which ways does an outage reach the grid operator? Select all that apply.',
           kind: 'all',
-          options: ['A trip that SCADA reports', 'Calls to the national fault number 0800-9009', 'Reports from smart meters and sensors', 'A yearly overview of last year’s outages'],
+          options: ['A trip that SCADA reports', 'Calls to the national fault number 0800-9009', 'A yearly overview of last year’s outages', 'Reports from smart meters and sensors'],
           answers: ['A trip that SCADA reports', 'Calls to the national fault number 0800-9009', 'Reports from smart meters and sensors'],
           why: 'An outage comes in from the grid itself through SCADA, from customers through the fault number and increasingly from smart meters and sensors. A yearly overview comes far too late.',
         },
@@ -1378,8 +1378,8 @@ export default {
         {
           q: 'Which business values does asset management score the effect of failure on? Select all that apply.',
           kind: 'all',
-          options: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment and laws and regulations', 'The number of years the asset has been in service'],
-          answers: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment and laws and regulations'],
+          options: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment, laws and regulations', 'The number of years the asset has been in service'],
+          answers: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment, laws and regulations'],
           why: 'The effect is scored on safety, reliability, money, environment, laws and regulations and reputation. The age of an asset is an input for the chance of failure, not a business value.',
         },
         {
@@ -1661,7 +1661,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Redispatch', 'Shifting generation or consumption from inside to outside the congestion area'],
-            ['Capacity limitation contract', 'A customer stays below an agreed limit when called'],
+            ['Capacity-limiting contract', 'A customer stays below an agreed limit when called'],
             ['CSP', 'Pools customers’ flexible capacity and offers it'],
             ['Regulated payment', 'A fixed payment instead of the market price when the bids are too expensive'],
           ],
@@ -1774,7 +1774,7 @@ export default {
         {
           q: 'Which forms of flexible capacity can a customer shift or reduce on call? Select all that apply.',
           kind: 'all',
-          options: ['A cold store that cools an hour later', 'A battery that charges or discharges on call', 'A factory with a gas boiler as backup', 'A transformer that the grid operator makes heavier'],
+          options: ['A transformer that the grid operator makes heavier', 'A cold store that cools an hour later', 'A battery that charges or discharges on call', 'A factory with a gas boiler as backup'],
           answers: ['A cold store that cools an hour later', 'A battery that charges or discharges on call', 'A factory with a gas boiler as backup'],
           why: 'Flexible capacity is capacity a customer can shift or reduce on call, such as a cold store, a battery or a factory with a backup boiler. A heavier transformer is reinforcement, not flexibility.',
         },
@@ -1912,7 +1912,7 @@ export default {
         {
           q: 'The forecast shows a shortfall at a station for tomorrow. Which means does the desk have to step in? Select all that apply.',
           kind: 'all',
-          options: ['Put a request on GOPACS for a period, an area and a direction', 'A call-off under a capacity contract (CBC or CSC)', 'Adjusting intraday when the forecast shifts', 'Temporarily closing the queue for new customers'],
+          options: ['Put a request on GOPACS for a period, an area and a direction', 'A call-off under a capacity contract (CBC or CSC)', 'Temporarily closing the queue for new customers', 'Adjusting intraday when the forecast shifts'],
           answers: ['Put a request on GOPACS for a period, an area and a direction', 'A call-off under a capacity contract (CBC or CSC)', 'Adjusting intraday when the forecast shifts'],
           why: 'Through GOPACS the desk puts out a request, under a capacity contract a call-off follows, and intraday it can adjust. Closing the queue does not solve tomorrow’s shortfall.',
         },
@@ -2038,7 +2038,7 @@ export default {
         {
           q: 'Which things does the trade-off on congestion management weigh at the same time? Select all that apply.',
           kind: 'all',
-          options: ['The cost per released MW', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps', 'The name of the CSP that supplies the flexibility'],
+          options: ['The cost per released MW', 'The name of the CSP that supplies the flexibility', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps'],
           answers: ['The cost per released MW', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps'],
           why: 'The trade-off covers three things at once: the cost per released MW, the certainty at the peak moment and the reserve the grid keeps, for example for an N-1 outage.',
         },
