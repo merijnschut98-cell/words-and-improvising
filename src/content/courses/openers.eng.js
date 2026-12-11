@@ -1383,12 +1383,12 @@ export default {
   },
   'eng.transformers/cables': {
     2: {
-      nl: 'Met Werkkennis zoek je een kabelfout. Je rekent de plek uit met een echo en weet wat een stootgenerator doet. Aan het eind kun je beantwoorden hoe ver een fout zit en hoe je een fout vindt die niet zichtbaar is.',
-      en: 'From Working knowledge on, you look for a cable fault. You work out the spot with an echo and know what a surge generator does. Once you finish, you can answer how far away a fault is and how to find a fault that is not visible.',
+      nl: 'Met Werkkennis zoek je een kabelfout. Je leest de plek af uit een echo en weet wat een stootgenerator doet. Aan het eind kun je beantwoorden hoe ver een fout zit en hoe je een fout vindt die niet zichtbaar is.',
+      en: 'From Working knowledge on, you look for a cable fault. You read the spot off an echo and know what a surge generator does. Once you finish, you can answer how far away a fault is and how to find a fault that is not visible.',
     },
     3: {
-      nl: 'Nu je Gevorderd opent, test je kabels voordat ze uitvallen. Je gebruikt metingen van ontladingen en vergelijkt tijden aan beide einden. Dan kun je uitleggen hoe je een ontlading lokaliseert en hoe je met een vloot aan storingscijfers rekent.',
-      en: 'As you step into Advanced, you test cables before they fail. You use partial discharge measurements and compare times at both ends. Then you can explain how to locate a discharge and how to work with failure figures for a fleet.',
+      nl: 'Nu je Gevorderd opent, test je kabels voordat ze uitvallen. Je gebruikt metingen van ontladingen en vergelijkt tijden aan beide einden. Dan kun je uitleggen hoe je een ontlading lokaliseert en hoe je een vloot aan storingscijfers leest.',
+      en: 'As you step into Advanced, you test cables before they fail. You use partial discharge measurements and compare times at both ends. Then you can explain how to locate a discharge and how to read failure figures for a fleet.',
     },
     4: {
       nl: 'Op Expert weegt een senior hoeveel stroom een kabel aankan. Het gaat om bodem, warmte en wat de temperatuur van de geleider zegt. Straks kun je een belastbaarheid beoordelen voor een bepaalde ligging.',

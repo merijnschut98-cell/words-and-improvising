@@ -1067,26 +1067,60 @@ export default {
           why: 'Joints are made by hand in the field; workmanship, moisture and ground movement make them the weak spot.',
         },
       ],
-      teach: [
-        'In the Netherlands almost all MV and LV power runs through underground cables. Two MV cable families dominate. The older one is PILC: paper-insulated, lead-covered cable, with oil-soaked paper around the conductors, a lead sheath against moisture and steel armour against damage. Much of it has been in the ground for 40 to 60 years and still works well.\n\nSince the 1980s and 1990s, new cables are mostly XLPE: cross-linked polyethylene, a tough plastic insulation that is lighter, dry and easier to work with.',
-        'LV cables went the same way: old networks have paper-insulated cables, newer ones plastic insulation with aluminium conductors.\n\nCable comes on drums of a few hundred metres up to about a kilometre, so a longer route needs joints, hand-made connections that link one cable length to the next. At each end, a termination connects the cable to the switchgear (the switches in the station) or transformer and controls the electric field where the cable’s insulation stops.',
-        'Joints are the weak spot. They are made by hand, in a trench, often in the rain. Poor workmanship, moisture and ground settlement that pulls on the cable all lead to failures, sometimes years later.\n\nA transition joint, between old paper cable and new XLPE, is especially sensitive, because oil-soaked paper and dry plastic need different materials. A good MV joint takes a trained jointer several hours.',
-        'Other causes: digging damage is the most common external cause. Overloading heats a cable and speeds up ageing. Early XLPE cables can suffer from water treeing: tiny tree-shaped channels that grow in the insulation where moisture gets in, until it breaks down.\n\nOn site you see a tent over the trench, a jointer heating shrink sleeves, plastic tubes that shrink tight around the joint, with a torch, and often a test van that checks the cable before it goes back into service.',
-        'Experts argue about replacement: replace old PILC routes before they fail, or run them until the failure data say otherwise? Some operators measure partial discharge, tiny sparks inside the insulation, on cables to decide (more in Testing cables before they fail).\n\nTypical failure: a joint made in a wet trench under time pressure. A sharp question: “Who made the joints that failed, under what conditions, and do we record that?”',
+      parts: [
+        {
+          id: 'families',
+          title: 'PILC and XLPE cables',
+          teach: [
+            'In the Netherlands almost all MV and LV power runs through underground cables. Two MV cable families dominate. The older one is PILC: paper-insulated, lead-covered cable, with oil-soaked paper around the conductors, a lead sheath against moisture and steel armour against damage. Much of it has been in the ground for 40 to 60 years and still works well.\n\nSince the 1980s and 1990s, new cables are mostly XLPE: cross-linked polyethylene, a tough plastic insulation that is lighter, dry and easier to work with.',
+          ],
+          ask: ['r4', 'r1'],
+        },
+        {
+          id: 'joints',
+          title: 'Drums, joints and terminations',
+          teach: [
+            'LV cables went the same way: old networks have paper-insulated cables, newer ones plastic insulation with aluminium conductors.\n\nCable comes on drums of a few hundred metres up to about a kilometre, so a longer route needs joints, hand-made connections that link one cable length to the next. At each end, a termination connects the cable to the switchgear (the switches in the station) or transformer and controls the electric field where the cable’s insulation stops.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A new 10 kV connection needs a 2.4 km cable route. The cable comes on drums of 600 m, so it needs 4 lengths and 3 joints, plus a termination at each end. At the old end, the new XLPE cable meets an existing PILC cable, so one of those joints is a transition joint.\n\nThe work preparer plans a jointer with a valid certificate for transition joints, and a dry, covered trench, because a moist transition joint is a classic failure a few years later.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'weak',
+          title: 'Why joints are the weak spot',
+          teach: [
+            'Joints are the weak spot. They are made by hand, in a trench, often in the rain. Poor workmanship, moisture and ground settlement that pulls on the cable all lead to failures, sometimes years later.\n\nA transition joint, between old paper cable and new XLPE, is especially sensitive, because oil-soaked paper and dry plastic need different materials. A good MV joint takes a trained jointer several hours.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'causes',
+          title: 'Other causes of failure',
+          teach: [
+            'Other causes: digging damage is the most common external cause. Overloading heats a cable and speeds up ageing. Early XLPE cables can suffer from water treeing: tiny tree-shaped channels that grow in the insulation where moisture gets in, until it breaks down.\n\nOn site you see a tent over the trench, a jointer heating shrink sleeves, plastic tubes that shrink tight around the joint, with a torch, and often a test van that checks the cable before it goes back into service.',
+          ],
+          ask: ['r5', 'r2'],
+        },
+        {
+          id: 'debate',
+          title: 'Replace early or run on',
+          teach: [
+            'Experts argue about replacement: replace old PILC routes before they fail, or run them until the failure data say otherwise? Some operators measure partial discharge, tiny sparks inside the insulation, on cables to decide (more in Testing cables before they fail).\n\nTypical failure: a joint made in a wet trench under time pressure. A sharp question: “Who made the joints that failed, under what conditions, and do we record that?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A new 10 kV connection needs a 2.4 km cable route. The cable comes on drums of 600 m, so it needs 4 lengths and 3 joints, plus a termination at each end. At the old end, the new XLPE cable meets an existing PILC cable, so one of those joints is a transition joint.\n\nThe work preparer plans a jointer with a valid certificate for transition joints, and a dry, covered trench, because a moist transition joint is a classic failure a few years later.',
-      },
       said: 'What engineers say: “It’s PILC to XLPE there, so you need a transition joint. Make sure someone qualified does it.”',
       recall: [
         {
-          q: 'A cable route is 3 km and the cable comes on drums of 500 m. How many joints are needed between the lengths (not counting the terminations at the ends)?',
-          number: 5,
-          tolerance: 0.5,
-          unit: 'joints',
-          hint: 'Divide the route by the drum length to get the number of lengths; joints sit only between lengths.',
-          why: '3,000 / 500 = 6 lengths, so 5 joints between them.',
+          q: 'A long cable route comes on drums of a few hundred metres. What does that mean for the work?',
+          options: ['One joint between each pair of lengths, plus a termination at each end', 'One joint per drum, and none at the ends', 'No joints, because the cable is laid in one piece', 'A transition joint wherever a new drum starts'],
+          answer: 'One joint between each pair of lengths, plus a termination at each end',
+          hint: 'Count the places where one length ends and the next begins.',
+          why: 'Joints sit only between lengths, so a route of N lengths has N − 1 joints, plus a termination at each end. The joints are where most failures start.',
         },
         {
           q: 'What is PILC cable?',
@@ -1105,6 +1139,30 @@ export default {
           options: ['They carry more current than other joints', 'They join two different cable types', 'They are used mostly in old LV networks', 'They are made in a factory, not on site'],
           answer: 'They join two different cable types',
           why: 'Joining paper-insulated and XLPE cable needs different materials, extra skill and care.',
+        },
+        {
+          q: 'Match each cable term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['PILC', 'Old MV cable: oil-soaked paper, lead sheath, steel armour'],
+            ['XLPE', 'Newer cable with dry, tough plastic insulation'],
+            ['Joint', 'Hand-made link between two cable lengths'],
+            ['Termination', 'Connects the cable end to switchgear or a transformer'],
+          ],
+          why: 'PILC is the older paper-and-lead cable, XLPE the newer plastic one. A joint links two lengths in the trench, and a termination ends the cable at the equipment.',
+        },
+        {
+          q: 'Which of these cause cable failures? Tick all that apply.',
+          kind: 'all',
+          options: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable', 'A tent over the trench while the joint is made'],
+          answers: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable'],
+          why: 'Digging damage, poorly made joints, overloading and water treeing all cause failures. A tent over the trench is good practice: it keeps the joint dry.',
+        },
+        {
+          q: 'A joint failed a few years after it was made. Which question gets you furthest?',
+          options: ['Who made it, under what conditions, and do we record that?', 'Which supplier delivered the joint kit?', 'How many customers lost power when the joint failed?', 'How long did the cable lie in the ground before the joint failed?'],
+          answer: 'Who made it, under what conditions, and do we record that?',
+          why: 'Joints are made by hand, often in the rain, so the useful question is who made the joints that failed and under what conditions, and whether that is recorded.',
         },
       ],
       situation: {
@@ -1139,26 +1197,60 @@ export default {
           why: 'Switching takes minutes to an hour or two; repairing the cable takes much longer.',
         },
       ],
-      teach: [
-        'The MV grid is laid out in rings. Each feeder, an outgoing MV cable from the substation, runs past a string of secondary substations, often 10 to 20, and back. Somewhere in the ring sits a normally open point: a switch left open, so each half is fed from one side only.\n\nWhen a cable fails, the circuit breaker at the substation, the switch that can interrupt a short circuit, switches off the feeder, and everyone on that half loses power. The control room sees it immediately.',
-        'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side. Most customers are back within one to two hours, faster where switching is remote.',
-        'Then the exact spot. First pre-location: a reflectometer sends a pulse into the cable and times the echo that bounces back from the fault. In a typical MV cable the pulse travels about 160 m per microsecond; the echo time covers the way there and back, so you halve it.\n\nThen pinpointing: a surge generator, nicknamed a “thumper”, sends high-voltage pulses that make the fault flash over, spark across, with a bang. A technician walks the route with a ground microphone to find it.',
-        'Repair: dig a hole, cut out the damaged piece, put in a new piece of cable with two joints, test it and switch back. That is often a full working day or more, depending on location, permits and depth.\n\nMeanwhile the ring runs without its backup, so a second fault means a longer outage. LV faults are different: often a fuse in the station, a safety link that melts on overcurrent, blows, or an LV cable burns through.',
-        'Digging damage is a big share of all faults. Before mechanical digging, Dutch law requires a KLIC notification: the excavator requests maps of all cables and pipes in the area from the national land registry. Still, cables are hit daily, because maps are inaccurate or nobody digs a trial hole by hand first.\n\nA sharp question after an outage: “How many of those minutes went to finding the fault, and how many to driving?”',
+      parts: [
+        {
+          id: 'rings',
+          title: 'Rings and the open point',
+          teach: [
+            'The MV grid is laid out in rings. Each feeder, an outgoing MV cable from the substation, runs past a string of secondary substations, often 10 to 20, and back. Somewhere in the ring sits a normally open point: a switch left open, so each half is fed from one side only.\n\nWhen a cable fails, the circuit breaker at the substation, the switch that can interrupt a short circuit, switches off the feeder, and everyone on that half loses power. The control room sees it immediately.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'switch',
+          title: 'Find the section, restore supply',
+          teach: [
+            'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side. Most customers are back within one to two hours, faster where switching is remote.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5 and close the open point: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'locate',
+          title: 'Locating the exact spot',
+          teach: [
+            'Then the exact spot. First pre-location: a reflectometer sends a pulse into the cable and times the echo that bounces back from the fault. In a typical MV cable the pulse travels about 160 m per microsecond; the echo time covers the way there and back, so you halve it.\n\nThen pinpointing: a surge generator, nicknamed a “thumper”, sends high-voltage pulses that make the fault flash over, spark across, with a bang. A technician walks the route with a ground microphone to find it.',
+          ],
+          ask: ['r0', 'r1', 'r5'],
+        },
+        {
+          id: 'repair',
+          title: 'Repair and the risk after it',
+          teach: [
+            'Repair: dig a hole, cut out the damaged piece, put in a new piece of cable with two joints, test it and switch back. That is often a full working day or more, depending on location, permits and depth.\n\nMeanwhile the ring runs without its backup, so a second fault means a longer outage. LV faults are different: often a fuse in the station, a safety link that melts on overcurrent, blows, or an LV cable burns through.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'digging',
+          title: 'Digging damage and KLIC',
+          teach: [
+            'Digging damage is a big share of all faults. Before mechanical digging, Dutch law requires a KLIC notification: the excavator requests maps of all cables and pipes in the area from the national land registry. Still, cables are hit daily, because maps are inaccurate or nobody digs a trial hole by hand first.\n\nA sharp question after an outage: “How many of those minutes went to finding the fault, and how many to driving?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5 and close the open point: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
-      },
       said: 'What engineers say: “Customers are back on, the faulty section is switched out. We’ll thump it tomorrow and get it fixed.”',
       recall: [
         {
-          q: 'A reflectometer pulse travels at about 160 m per microsecond. The echo returns after 10 microseconds. How far away is the fault, in metres?',
-          number: 800,
-          tolerance: 20,
-          unit: 'm',
-          hint: 'Multiply the speed by the echo time, then halve it: the pulse travels there and back.',
-          why: 'The pulse goes there and back: 160 × 10 / 2 = 800 m.',
+          q: 'A reflectometer sends a pulse into a faulty cable and times the echo. Why is the distance to the fault not simply the speed times the echo time?',
+          options: ['The pulse goes to the fault and back, so the distance is half of that', 'The pulse slows down in the joints, so the time overstates the distance', 'The echo comes from the far end of the cable, not from the fault', 'The pulse runs faster in the second half of the cable'],
+          answer: 'The pulse goes to the fault and back, so the distance is half of that',
+          hint: 'Think of the way the pulse has travelled when the echo arrives.',
+          why: 'The echo time covers the way there and back, so you halve it: an echo after 10 microseconds at about 160 m per microsecond puts the fault some 800 m away.',
         },
         {
           q: 'What does a surge generator do in fault location?',
@@ -1177,6 +1269,35 @@ export default {
           options: ['A permit from TenneT, the national transmission operator', 'A phone call to the customer’s energy supplier', 'Switching off the cables in the area beforehand', 'A KLIC notification to get cable and pipe maps'],
           answer: 'A KLIC notification to get cable and pipe maps',
           why: 'The KLIC notification gives the excavator the maps of underground cables and pipes.',
+        },
+        {
+          q: 'Put the steps of an MV cable fault in order, from the trip to the repair.',
+          kind: 'order',
+          items: [
+            'The breaker trips the feeder and the control room sees it',
+            'Technicians read fault indicators and find the faulty section',
+            'They open the switches around the section and close the normally open point',
+            'A reflectometer and a surge generator find the exact spot',
+            'The damaged piece is cut out, jointed and tested',
+          ],
+          why: 'First the feeder trips, then you find the section and restore most customers from the other side, and only then you find the exact spot and repair it.',
+        },
+        {
+          q: 'Match each device to its job in a cable fault.',
+          kind: 'match',
+          pairs: [
+            ['Circuit breaker at the substation', 'Interrupts the short circuit and trips the feeder'],
+            ['Fault indicator', 'Shows whether fault current passed it'],
+            ['Reflectometer', 'Times an echo to estimate how far the fault is'],
+            ['Ground microphone', 'Listens for the bang at the exact spot'],
+          ],
+          why: 'The breaker clears the fault, indicators narrow down the section, the reflectometer estimates the distance, and the microphone finds the exact spot after the surge generator makes the fault flash over.',
+        },
+        {
+          q: 'What is the normally open point in an MV ring for?',
+          options: ['After a fault the healthy part can be fed from the other side', 'The ring carries twice the current in normal operation', 'The fault indicators can be tested monthly', 'Customers on the ring get a higher voltage'],
+          answer: 'After a fault the healthy part can be fed from the other side',
+          why: 'The ring is built as a loop but run open, so each half is fed from one side. After a fault, closing the open point feeds the healthy part from the other side.',
         },
       ],
       situation: {
@@ -1211,34 +1332,68 @@ export default {
           why: 'Partial discharge shows weak spots in the insulation, often long before a breakdown; the others say little about insulation condition.',
         },
       ],
-      teach: [
-        'Cable faults are expensive: hours of outage, a dig, two joints. So operators try to find the weak spots first. The main signal is partial discharge (PD), the tiny sparks inside insulation from the ageing lesson: they reveal voids, moisture or a badly made joint, often months to years before a breakdown.\n\nOffline tests disconnect the cable and energise it from a test van. A VLF test uses a very low frequency, 0.1 Hz, so a small test set can energise a long cable; damped AC is an alternative.',
-        'Tan delta, measured during such a test, shows the dielectric losses of the whole insulation: a high or rising value points to moisture or water treeing spread along the cable, rather than one bad spot. PD testing finds and locates single weak spots; tan delta judges the cable as a whole.\n\nOffline tests need an outage and a crew, and a test at raised voltage can push a weak joint over the edge. Experts disagree on how hard to test old PILC.',
-        'Online PD monitoring listens while the cable is in service. Smart Cable Guard, developed by KEMA (now DNV) and used by Dutch grid operators, puts a sensor at each end of a cable circuit. A discharge sends a pulse both ways; from the difference in arrival time the system calculates where it started.\n\nIf the pulse reaches end A first, by a time difference Δt, the source lies (L − v × Δt) / 2 from end A; L is the cable length, v about 160 m per microsecond.',
-        'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
-        'Typical failures: PD measured once and filed, without a trend; a warning location that nobody digs up to check; replacing whole routes when one joint type is the problem.\n\nA sharp question: “Of the PD warnings we followed up last year, how many showed real damage when we dug?”',
+      parts: [
+        {
+          id: 'pd',
+          title: 'Partial discharge and offline tests',
+          teach: [
+            'Cable faults are expensive: hours of outage, a dig, two joints. So operators try to find the weak spots first. The main signal is partial discharge (PD), the tiny sparks inside insulation from the ageing lesson: they reveal voids, moisture or a badly made joint, often months to years before a breakdown.\n\nOffline tests disconnect the cable and energise it from a test van. A VLF test uses a very low frequency, 0.1 Hz, so a small test set can energise a long cable; damped AC is an alternative.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tandelta',
+          title: 'Tan delta: the whole insulation',
+          teach: [
+            'Tan delta, measured during such a test, shows the dielectric losses of the whole insulation: a high or rising value points to moisture or water treeing spread along the cable, rather than one bad spot. PD testing finds and locates single weak spots; tan delta judges the cable as a whole.\n\nOffline tests need an outage and a crew, and a test at raised voltage can push a weak joint over the edge. Experts disagree on how hard to test old PILC.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'online',
+          title: 'Online PD monitoring',
+          teach: [
+            'Online PD monitoring listens while the cable is in service. Smart Cable Guard, developed by KEMA (now DNV) and used by Dutch grid operators, puts a sensor at each end of a cable circuit. A discharge sends a pulse both ways; from the difference in arrival time the system calculates where it started.\n\nIf the pulse reaches end A first, by a time difference Δt, the source lies (L − v × Δt) / 2 from end A; L is the cable length, v about 160 m per microsecond.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Smart Cable Guard on a 1,800 m 10 kV cable between stations A and B starts reporting PD clusters, growing over three weeks. Pulses reach A 3 microseconds before B; the pulse speed is about 160 m per microsecond. The GIS map shows a joint 650 m from A, made in 2008, of a type with five earlier failures in the region.',
+            ask: 'Where is the discharge, what do you make of it, and what do you do?',
+            reveal: 'Location: about 660 m from A, roughly 10 m from the 2008 joint, within the accuracy of the system. A growing PD cluster at a joint of a type with a failure history is a strong signal.\n\nPlan a dig and a joint replacement within weeks, with the section switched to the other side of the ring, and find where else this joint type sits for a campaign.',
+          },
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'rates',
+          title: 'Fault rates and joint types',
+          teach: [
+            'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'traps',
+          title: 'Typical failures',
+          teach: [
+            'Typical failures: PD measured once and filed, without a trend; a warning location that nobody digs up to check; replacing whole routes when one joint type is the problem.\n\nA sharp question: “Of the PD warnings we followed up last year, how many showed real damage when we dug?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Smart Cable Guard on a 1,800 m 10 kV cable between stations A and B starts reporting PD clusters, growing over three weeks. Pulses reach A 3 microseconds before B; the pulse speed is about 160 m per microsecond. The GIS map shows a joint 650 m from A, made in 2008, of a type with five earlier failures in the region.',
-        ask: 'Where is the discharge, what do you make of it, and what do you do?',
-        reveal: 'Location: (1,800 − 160 × 3) / 2 = (1,800 − 480) / 2 = 660 m from A, about 10 m from the 2008 joint, within the accuracy of the system. A growing PD cluster at a joint of a type with a failure history is a strong signal.\n\nPlan a dig and a joint replacement within weeks, with the section switched to the other side of the ring, and find where else this joint type sits for a campaign.',
-      },
       said: 'What engineers say: “The monitor puts the PD at 660 metres. There’s a 2008 joint at 650. That’s our candidate; we cut it out before it goes.”',
       recall: [
         {
           q: 'On a cable with PD sensors at both ends, a discharge pulse reaches end A earlier than end B. What does that tell you?',
           options: ['The source is nearer end B, the last end to hear it', 'The source is nearer end A, the more so the bigger the gap', 'The source is halfway and the gap is a measurement error', 'The pulse is a switching transient, not a discharge'],
           answer: 'The source is nearer end A, the more so the bigger the gap',
-          why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. The source lies (L − v × Δt) / 2 from end A, so a bigger gap Δt puts it closer to A.',
+          why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. A bigger time difference puts the source closer to end A.',
         },
         {
-          q: 'An operator has 1,200 km of one MV cable type and records 36 faults on it in a year. What is the fault rate, in faults per 100 km per year?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'per 100 km',
-          hint: 'Express the length in units of 100 km, then divide the faults by that.',
-          why: '1,200 km = 12 × 100 km; 36 / 12 = 3 faults per 100 km per year.',
+          q: 'Why do operators count cable faults per 100 km per year, split by cable type, joint type and age?',
+          options: ['So that cable types and fleets of different length compare fairly', 'Because the cable drums are 100 km long', 'Because the regulator ACM fixes the unit for cable faults at 100 km', 'So that a fault is counted against the nearest station'],
+          answer: 'So that cable types and fleets of different length compare fairly',
+          hint: 'Think of comparing a short and a long network.',
+          why: 'A rate per length and per year compares fleets of different size. Split by type, joint type and age it shows which joint types fail again and again, so you can run a campaign.',
         },
         {
           q: 'A cable section shows a high tan delta in a test. What does that mainly point to?',
@@ -1251,6 +1406,34 @@ export default {
           options: ['It can make a weak joint fail', 'It drives out moisture and makes the cable better', 'It works on XLPE, but not on paper cable', 'It needs a longer outage than the repair itself'],
           answer: 'It can make a weak joint fail',
           why: 'The raised test voltage stresses the insulation; a joint near its end may break down during the test.',
+        },
+        {
+          q: 'Match each test to what it tells you.',
+          kind: 'match',
+          pairs: [
+            ['Partial discharge test', 'Finds and locates single weak spots'],
+            ['Tan delta', 'Judges the insulation as a whole'],
+            ['VLF test', 'Energises a long cable offline with a small test set'],
+            ['Online PD monitoring', 'Listens while the cable is in service'],
+          ],
+          why: 'PD finds single weak spots and tan delta judges the whole insulation. VLF is the way to energise a long cable offline, and online monitoring listens during service.',
+        },
+        {
+          q: 'Put the steps in order after an online monitor reports a growing PD cluster.',
+          kind: 'order',
+          items: [
+            'Locate the source from the arrival times at both ends',
+            'Check the map for a joint at that spot and its type history',
+            'Switch the section to the other side of the ring',
+            'Dig and replace the joint within weeks',
+          ],
+          why: 'You first locate the source, then see what sits there and whether that type has failed before, and then you plan the switching and the dig before it breaks down.',
+        },
+        {
+          q: 'An operator measures partial discharge on its old cables once a year. Which of these is a typical mistake in such a programme?',
+          options: ['Measuring PD once and filing it, without a trend', 'Testing cables while they are in service', 'Digging up a cable after a warning, to check it', 'Treating a joint type that fails again and again as a campaign'],
+          answer: 'Measuring PD once and filing it, without a trend',
+          why: 'PD measured once and filed says little: the trend and the follow-up matter. Digging after a warning, and a campaign for a bad joint type, are the right moves.',
         },
       ],
       situation: {
@@ -1283,19 +1466,54 @@ export default {
           why: 'Dry sand conducts heat badly and the neighbours add heat; moist soil carries heat away well.',
         },
       ],
-      teach: [
-        'A cable’s current rating is the current it can carry continuously without its conductor getting too hot: 90 °C for XLPE, lower for PILC, roughly 65 °C depending on design. The heat made in the conductor, I²R, must flow through the insulation and the soil to the surface.\n\nSo the rating is not a property of the cable alone. It depends on depth, soil, neighbouring cables and the load pattern. IEC 60287 gives the calculation; operators use tables based on it.',
-        'Temperature rise grows with the square of the current. If a cable reaches 90 °C at its rating with the soil at 15 °C, the rise is 75 K; at 80% current the rise is 0.64 × 75 = 48 K, so the conductor sits at 63 °C.\n\nThe soil is usually the biggest thermal resistance. Its soil thermal resistivity, how badly the ground conducts heat, is often taken as about 1 K·m/W for moist ground, while dry sand can reach 2.5 or more.',
-        'Hot cables push moisture away from themselves: drying out. The soil around the cable gets drier, conducts heat worse, and the cable gets hotter still. That is why designs assume a worse soil value close to the cable.\n\nIf the soil dominates, the rating scales roughly with the square root of 1 / thermal resistivity: going from 1.0 to 1.5 K·m/W cuts it by about 18%. Each crossing with another cable or a heat pipe, or a stretch laid deeper, gets a derating factor.',
-        'A cable also heats and cools slowly, like a transformer, so short peaks are fine. Dynamic rating uses real load and temperature to allow more than the fixed table rating most of the time. DTS, distributed temperature sensing, sends laser light through an optical fibre laid with the cable and measures the temperature every metre along it.\n\nExperts argue: dynamic rating buys capacity cheaply where congestion bites, but needs monitoring, trust in models and a control room that acts when limits come close.',
-        'Typical failures: a cable that was fine for 30 years fails after a district heating pipe is laid beside it; a crossing nobody modelled; a route under new asphalt where the soil dries out. The weakest metre sets the rating of the whole route.\n\nA sharp question: “Where on this route is the hot spot, and is that based on measurement or on assumption?”',
+      parts: [
+        {
+          id: 'rating',
+          title: 'Rating is more than the cable',
+          teach: [
+            'A cable’s current rating is the current it can carry continuously without its conductor getting too hot: 90 °C for XLPE, lower for PILC, roughly 65 °C depending on design. The heat made in the conductor, I²R, must flow through the insulation and the soil to the surface.\n\nSo the rating is not a property of the cable alone. It depends on depth, soil, neighbouring cables and the load pattern. IEC 60287 gives the calculation; operators use tables based on it.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'square',
+          title: 'Temperature rise and soil',
+          teach: [
+            'Temperature rise grows with the square of the current. If a cable reaches 90 °C at its rating with the soil at 15 °C, the rise is 75 K; at 80% of the current the rise is only 64% of that, about 48 K.\n\nThe soil is usually the biggest thermal resistance. Its soil thermal resistivity, how badly the ground conducts heat, is often taken as about 1 K·m/W for moist ground, while dry sand can reach 2.5 or more.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'drying',
+          title: 'Drying out and derating',
+          teach: [
+            'Hot cables push moisture away from themselves: drying out. The soil around the cable gets drier, conducts heat worse, and the cable gets hotter still. That is why designs assume a worse soil value close to the cable.\n\nIf the soil dominates, the rating scales roughly with the square root of 1 / thermal resistivity: going from 1.0 to 1.5 K·m/W cuts it by about 18%. Each crossing with another cable or a heat pipe, or a stretch laid deeper, gets a derating factor.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 10 kV XLPE cable is rated 300 A in the standard table, which assumes soil at 1.0 K·m/W. For 120 m it runs through a dry sandy embankment next to a district heating pipe; a soil survey finds about 1.5 K·m/W there, and the heat pipe brings a derating factor of 0.9. A customer asks for 30 A more on this feeder, which already peaks at 230 A.',
+            ask: 'What is the realistic rating of this route, and can the 30 A be connected?',
+            reveal: 'Drier soil brings the rating down to about 245 A, and the heat pipe to about 220 A. The weakest 120 m sets the route rating at about 220 A, while the feeder already peaks at 230 A: it may already run too hot at peak.\n\nSo no extra 30 A without action. Options: better backfill or a new piece of cable on that stretch, a DTS fibre to check whether the assumptions are too pessimistic, or a non-firm offer to the customer.',
+          },
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'dynamic',
+          title: 'Dynamic rating and DTS',
+          teach: [
+            'A cable also heats and cools slowly, like a transformer, so short peaks are fine. Dynamic rating uses real load and temperature to allow more than the fixed table rating most of the time. DTS, distributed temperature sensing, sends laser light through an optical fibre laid with the cable and measures the temperature every metre along it.\n\nExperts argue: dynamic rating buys capacity cheaply where congestion bites, but needs monitoring, trust in models and a control room that acts when limits come close.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'weak',
+          title: 'The weakest metre',
+          teach: [
+            'Typical failures: a cable that was fine for 30 years fails after a district heating pipe is laid beside it; a crossing nobody modelled; a route under new asphalt where the soil dries out. The weakest metre sets the rating of the whole route.\n\nA sharp question: “Where on this route is the hot spot, and is that based on measurement or on assumption?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 10 kV XLPE cable is rated 300 A in the standard table, which assumes soil at 1.0 K·m/W. For 120 m it runs through a dry sandy embankment next to a district heating pipe; a soil survey finds about 1.5 K·m/W there, and the heat pipe brings a derating factor of 0.9. A customer asks for 30 A more on this feeder, which already peaks at 230 A.',
-        ask: 'What is the realistic rating of this route, and can the 30 A be connected?',
-        reveal: 'Soil: 300 × √(1 / 1.5) ≈ 245 A, assuming the soil dominates. Heat pipe: 245 × 0.9 ≈ 220 A. The weakest 120 m sets the route rating at about 220 A, while the feeder already peaks at 230 A: it may already run too hot at peak.\n\nSo no extra 30 A without action. Options: better backfill or a new piece of cable on that stretch, a DTS fibre to check whether the assumptions are too pessimistic, or a non-firm offer to the customer.',
-      },
       said: 'What engineers say: “The table says 300 amps, but that stretch by the heat pipe is the real limit. Get a fibre in, or replace those 120 metres.”',
       recall: [
         {
@@ -1305,12 +1523,11 @@ export default {
           why: 'Moist soil, about 1 K·m/W, carries heat away better than dry sand at 2.5 or more. A heat pipe, drying out and a deeper stretch all lower the rating.',
         },
         {
-          q: 'At rated current a cable’s conductor runs 70 K above the soil temperature. Roughly how many kelvin above the soil does it run at half of rated current?',
-          number: 17.5,
-          tolerance: 0.5,
-          unit: 'K',
-          hint: 'The temperature rise grows with the square of the current: square the current fraction first.',
-          why: '0.5² = 0.25; 0.25 × 70 = 17.5 K.',
+          q: 'A cable runs at 70% of its rated current. How does its temperature rise above the soil compare with the rise at full rated current?',
+          options: ['About half of it, because the rise follows the square of the current', 'About 70% of it, because the rise follows the current', 'About 30% of it, because the soil takes up the rest', 'The same, because the soil sets the temperature'],
+          answer: 'About half of it, because the rise follows the square of the current',
+          hint: 'The rise follows the square of the current.',
+          why: 'The temperature rise grows with the square of the current, and 0.7 squared is about 0.5, so 70% of the current gives about half the rise.',
         },
         {
           q: 'A heavily loaded cable lies in sand. In a long dry summer drying out occurs around the cable. What is that?',
@@ -1323,6 +1540,25 @@ export default {
           options: ['A temperature reading every metre', 'A partial-discharge measurement along the route', 'Automatic switching when it overheats', 'A second, parallel cable for backup'],
           answer: 'A temperature reading every metre',
           why: 'An optical fibre along the cable measures temperature along its whole length, so the real hot spot is known.',
+        },
+        {
+          q: 'Match each factor to its effect on a cable’s rating.',
+          kind: 'match',
+          pairs: [
+            ['Dry sandy soil', 'Conducts heat badly, so a lower rating'],
+            ['Moist soil', 'Carries heat away, so a higher rating'],
+            ['Heat pipe or cable alongside', 'Needs a derating factor'],
+            ['DTS fibre', 'Shows the temperature every metre'],
+          ],
+          why: 'Soil and neighbours decide how well the heat leaves the cable. A DTS fibre does not change the rating itself, but it shows the real temperature so you can check the assumptions.',
+        },
+        {
+          q: 'Complete the sentence.',
+          kind: 'gap',
+          text: 'The ___ metre sets the rating of the whole route.',
+          accept: ['weakest'],
+          choices: ['weakest', 'deepest', 'newest', 'longest'],
+          why: 'The hottest stretch limits the route: one dry stretch, a crossing or a heat pipe lowers the rating of the whole route.',
         },
       ],
       situation: {

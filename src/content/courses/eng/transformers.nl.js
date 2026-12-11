@@ -1067,26 +1067,60 @@ export default {
           why: 'Moffen worden in het veld met de hand gemaakt; vakmanschap, vocht en grondbeweging maken ze het zwakke punt.',
         },
       ],
-      teach: [
-        'In Nederland loopt bijna alle MS- en LS-stroom door ondergrondse kabels. Twee families MS-kabels domineren. De oudere is GPLK: gepantserde papier-loodkabel, met in olie gedrenkt papier rond de geleiders, een loodmantel tegen vocht en een stalen pantser tegen beschadiging. Veel daarvan ligt al 40 tot 60 jaar in de grond en werkt nog prima.\n\nSinds de jaren tachtig en negentig zijn nieuwe kabels meestal XLPE, in het Nederlands ook VPE: vernet polyetheen, een taaie kunststof isolatie die lichter en droog is en makkelijker te verwerken.',
-        'LS-kabels gingen dezelfde kant op: oude netten hebben papiergeïsoleerde kabels, nieuwere kunststof isolatie met aluminium geleiders.\n\nKabel komt op haspels (drums) van een paar honderd meter tot zo’n kilometer, dus een langer tracé (route) heeft moffen nodig. Een mof is een met de hand gemaakte verbinding tussen twee kabellengtes. Aan elk eind verbindt een eindsluiting de kabel met de schakelinstallatie (switchgear), de schakelaars in het station, of de transformator, en beheerst die het elektrische veld waar de kabelisolatie ophoudt.',
-        'Moffen zijn het zwakke punt. Ze worden met de hand gemaakt, in een sleuf, vaak in de regen. Slordig werk, vocht en verzakking van de grond die aan de kabel trekt geven allemaal storingen, soms jaren later.\n\nEen overgangsmof, tussen oude papierkabel en nieuwe XLPE, is extra gevoelig, omdat in olie gedrenkt papier en droge kunststof andere materialen vragen. Een goede MS-mof is uren werk voor een opgeleide monteur.',
-        'Andere oorzaken: graafschade is de meest voorkomende externe oorzaak. Overbelasting maakt een kabel warm en versnelt de veroudering. Vroege XLPE-kabels kunnen last hebben van water treeing: piepkleine boomvormige kanaaltjes die in de isolatie groeien waar vocht binnenkomt, tot die doorslaat.\n\nTer plaatse zie je een tentje boven de sleuf, een monteur die krimpkousen, kunststof hulzen die strak om de mof krimpen, verwarmt met een brander, en vaak een meetwagen die de kabel test voordat hij weer in bedrijf gaat.',
-        'Experts zijn het oneens over vervangen: oude GPLK-tracés vervangen voordat ze falen, of laten liggen tot de storingsdata iets anders zeggen? Sommige netbeheerders meten partiële ontlading, kleine vonkjes in de isolatie, op kabels om te beslissen (meer in Kabels testen voordat ze falen).\n\nTypische fout: een mof gemaakt in een natte sleuf onder tijdsdruk. Een scherpe vraag: “Wie heeft de moffen gemaakt die faalden, onder welke omstandigheden, en leggen we dat vast?”',
+      parts: [
+        {
+          id: 'families',
+          title: 'GPLK- en XLPE-kabels',
+          teach: [
+            'In Nederland loopt bijna alle MS- en LS-stroom door ondergrondse kabels. Twee families MS-kabels domineren. De oudere is GPLK: gepantserde papier-loodkabel, met in olie gedrenkt papier rond de geleiders, een loodmantel tegen vocht en een stalen pantser tegen beschadiging. Veel daarvan ligt al 40 tot 60 jaar in de grond en werkt nog prima.\n\nSinds de jaren tachtig en negentig zijn nieuwe kabels meestal XLPE, in het Nederlands ook VPE: vernet polyetheen, een taaie kunststof isolatie die lichter en droog is en makkelijker te verwerken.',
+          ],
+          ask: ['r4', 'r1'],
+        },
+        {
+          id: 'joints',
+          title: 'Haspels, moffen en eindsluitingen',
+          teach: [
+            'LS-kabels gingen dezelfde kant op: oude netten hebben papiergeïsoleerde kabels, nieuwere kunststof isolatie met aluminium geleiders.\n\nKabel komt op haspels (drums) van een paar honderd meter tot zo’n kilometer, dus een langer tracé (route) heeft moffen nodig. Een mof is een met de hand gemaakte verbinding tussen twee kabellengtes. Aan elk eind verbindt een eindsluiting de kabel met de schakelinstallatie (switchgear), de schakelaars in het station, of de transformator, en beheerst die het elektrische veld waar de kabelisolatie ophoudt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een nieuwe 10 kV-aansluiting vraagt een kabeltracé van 2,4 km. De kabel komt op haspels van 600 m, dus er zijn 4 lengtes en 3 moffen nodig, plus aan elk eind een eindsluiting. Aan de oude kant komt de nieuwe XLPE-kabel op een bestaande GPLK-kabel, dus één van die moffen is een overgangsmof.\n\nDe werkvoorbereider plant een monteur met een geldig certificaat voor overgangsmoffen en een droge, overdekte sleuf, want een vochtige overgangsmof is een klassieke storing een paar jaar later.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'weak',
+          title: 'Waarom moffen het zwakke punt zijn',
+          teach: [
+            'Moffen zijn het zwakke punt. Ze worden met de hand gemaakt, in een sleuf, vaak in de regen. Slordig werk, vocht en verzakking van de grond die aan de kabel trekt geven allemaal storingen, soms jaren later.\n\nEen overgangsmof, tussen oude papierkabel en nieuwe XLPE, is extra gevoelig, omdat in olie gedrenkt papier en droge kunststof andere materialen vragen. Een goede MS-mof is uren werk voor een opgeleide monteur.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'causes',
+          title: 'Andere oorzaken van storingen',
+          teach: [
+            'Andere oorzaken: graafschade is de meest voorkomende externe oorzaak. Overbelasting maakt een kabel warm en versnelt de veroudering. Vroege XLPE-kabels kunnen last hebben van water treeing: piepkleine boomvormige kanaaltjes die in de isolatie groeien waar vocht binnenkomt, tot die doorslaat.\n\nTer plaatse zie je een tentje boven de sleuf, een monteur die krimpkousen, kunststof hulzen die strak om de mof krimpen, verwarmt met een brander, en vaak een meetwagen die de kabel test voordat hij weer in bedrijf gaat.',
+          ],
+          ask: ['r5', 'r2'],
+        },
+        {
+          id: 'debate',
+          title: 'Eerder vervangen of laten liggen',
+          teach: [
+            'Experts zijn het oneens over vervangen: oude GPLK-tracés vervangen voordat ze falen, of laten liggen tot de storingsdata iets anders zeggen? Sommige netbeheerders meten partiële ontlading, kleine vonkjes in de isolatie, op kabels om te beslissen (meer in Kabels testen voordat ze falen).\n\nTypische fout: een mof gemaakt in een natte sleuf onder tijdsdruk. Een scherpe vraag: “Wie heeft de moffen gemaakt die faalden, onder welke omstandigheden, en leggen we dat vast?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een nieuwe 10 kV-aansluiting vraagt een kabeltracé van 2,4 km. De kabel komt op haspels van 600 m, dus er zijn 4 lengtes en 3 moffen nodig, plus aan elk eind een eindsluiting. Aan de oude kant komt de nieuwe XLPE-kabel op een bestaande GPLK-kabel, dus één van die moffen is een overgangsmof.\n\nDe werkvoorbereider plant een monteur met een geldig certificaat voor overgangsmoffen en een droge, overdekte sleuf, want een vochtige overgangsmof is een klassieke storing een paar jaar later.',
-      },
       said: 'Wat engineers zeggen: “Daar gaat het van GPLK naar XLPE, dus je hebt een overgangsmof nodig. Zorg dat iemand die bevoegd is hem maakt.”',
       recall: [
         {
-          q: 'Een kabeltracé is 3 km en de kabel komt op haspels van 500 m. Hoeveel moffen zijn er nodig tussen de lengtes (de eindsluitingen niet meegeteld)?',
-          number: 5,
-          tolerance: 0.5,
-          unit: 'moffen',
-          hint: 'Deel het tracé door de haspellengte voor het aantal lengtes; moffen zitten alleen tussen de lengtes.',
-          why: '3.000 / 500 = 6 lengtes, dus 5 moffen ertussen.',
+          q: 'Een lang kabeltracé komt op haspels van een paar honderd meter. Wat betekent dat voor het werk?',
+          options: ['Een mof tussen elk paar lengtes, plus een eindsluiting aan elk eind', 'Een mof per haspel, en geen aan de uiteinden', 'Geen moffen, want de kabel wordt in één stuk gelegd', 'Een overgangsmof waar een nieuwe haspel begint'],
+          answer: 'Een mof tussen elk paar lengtes, plus een eindsluiting aan elk eind',
+          hint: 'Tel de plekken waar de ene lengte ophoudt en de volgende begint.',
+          why: 'Moffen zitten alleen tussen lengtes, dus een tracé van N lengtes heeft N − 1 moffen, plus een eindsluiting aan elk eind. Bij de moffen beginnen de meeste storingen.',
         },
         {
           q: 'Wat is GPLK?',
@@ -1105,6 +1139,30 @@ export default {
           options: ['Ze voeren meer stroom dan andere moffen', 'Ze verbinden twee verschillende kabeltypes', 'Ze komen vooral voor in oude LS-netten', 'Ze worden in een fabriek gemaakt, niet ter plaatse'],
           answer: 'Ze verbinden twee verschillende kabeltypes',
           why: 'Papierkabel en XLPE aan elkaar maken vraagt andere materialen, extra vakmanschap en zorg.',
+        },
+        {
+          q: 'Koppel elke kabelterm aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['GPLK', 'Oude MS-kabel: in olie gedrenkt papier, loodmantel, stalen pantser'],
+            ['XLPE', 'Nieuwere kabel met droge, taaie kunststof isolatie'],
+            ['Mof', 'Met de hand gemaakte verbinding tussen twee kabellengtes'],
+            ['Eindsluiting', 'Verbindt het kabeleinde met schakelinstallatie of transformator'],
+          ],
+          why: 'GPLK is de oudere papier-loodkabel, XLPE de nieuwere kunststofkabel. Een mof verbindt twee lengtes in de sleuf, en een eindsluiting sluit de kabel af op het materieel.',
+        },
+        {
+          q: 'Welke van deze dingen veroorzaken kabelstoringen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Graafschade door grondroerders', 'Een mof gemaakt in een natte sleuf onder tijdsdruk', 'Overbelasting, die de kabel verwarmt en de veroudering versnelt', 'Water treeing in vroege XLPE-kabel', 'Een tentje boven de sleuf terwijl de mof gemaakt wordt'],
+          answers: ['Graafschade door grondroerders', 'Een mof gemaakt in een natte sleuf onder tijdsdruk', 'Overbelasting, die de kabel verwarmt en de veroudering versnelt', 'Water treeing in vroege XLPE-kabel'],
+          why: 'Graafschade, slecht gemaakte moffen, overbelasting en water treeing veroorzaken storingen. Een tentje boven de sleuf is goede praktijk: het houdt de mof droog.',
+        },
+        {
+          q: 'Een mof faalde een paar jaar nadat hij gemaakt was. Welke vraag brengt je het verst?',
+          options: ['Wie heeft hem gemaakt, onder welke omstandigheden, en leggen we dat vast?', 'Welke leverancier heeft de moffen geleverd?', 'Hoeveel klanten zaten zonder stroom door de mof?', 'Hoe lang lag de kabel in de grond vóór de mof faalde?'],
+          answer: 'Wie heeft hem gemaakt, onder welke omstandigheden, en leggen we dat vast?',
+          why: 'Moffen worden met de hand gemaakt, vaak in de regen, dus de nuttige vraag is wie de gefaalde moffen maakte, onder welke omstandigheden, en of dat vastgelegd is.',
         },
       ],
       situation: {
@@ -1139,26 +1197,60 @@ export default {
           why: 'Omschakelen kost minuten tot een paar uur; de kabel repareren duurt veel langer.',
         },
       ],
-      teach: [
-        'Het MS-net is in ringen aangelegd. Elke streng, een uitgaande MS-kabel vanuit het onderstation, loopt langs een rij netstations, vaak 10 tot 20, en weer terug. Ergens in de ring zit een normaal openpunt: een schakelaar die open blijft staan, zodat elke helft van één kant gevoed wordt.\n\nAls een kabel uitvalt, schakelt de vermogensschakelaar (circuit breaker) in het onderstation, de schakelaar die een kortsluiting kan onderbreken, de streng af, en iedereen op die helft zit zonder stroom. Het bedrijfsvoeringscentrum (control room) ziet het meteen.',
-        'Monteurs rijden naar de stations en lezen kortsluitverklikkers af, kastjes die laten zien of er foutstroom langs is gekomen. De fout zit tussen de laatste verklikker die hem zag en de eerste die niks zag.\n\nZe openen de schakelaars aan beide kanten van dat stuk en sluiten het normaal openpunt, zodat het gezonde deel van de andere kant gevoed wordt. De meeste klanten hebben binnen één à twee uur weer stroom, sneller waar op afstand geschakeld kan worden.',
-        'Dan de precieze plek. Eerst de voorlokalisatie: een reflectiemeter, ook echometer genoemd, stuurt een puls de kabel in en meet hoe lang de echo van de fout erover doet. In een gewone MS-kabel gaat de puls zo’n 160 m per microseconde; de echotijd is heen en terug, dus die deel je door twee.\n\nDan het nalokaliseren (pinpointing): een stootgenerator stuurt hoogspanningspulsen die de fout met een klap laten doorslaan: er springt een vonk over. Een monteur loopt het tracé af met een bodemmicrofoon om hem te vinden.',
-        'Herstel: een gat graven, het beschadigde stuk eruit, een nieuw stuk kabel met twee moffen erin, testen en terugschakelen. Dat is vaak een volle werkdag of meer, afhankelijk van de plek, vergunningen en diepte.\n\nIn de tussentijd draait de ring zonder reserve, dus een tweede storing geeft een langere onderbreking. LS-storingen zijn anders: vaak slaat een zekering (fuse) in het station door, een smeltveiligheid die bij te veel stroom doorbrandt, of brandt een LS-kabel door.',
-        'Graafschade is een groot deel van alle storingen. Vóór mechanisch graven verplicht de wet een KLIC-melding: de grondroerder (excavator) vraagt bij het Kadaster de kaarten op van alle kabels en leidingen in het gebied. Toch worden er dagelijks kabels geraakt, omdat kaarten niet kloppen of niemand eerst met de hand een proefsleuf graaft.\n\nEen scherpe vraag na een storing: “Hoeveel van die minuten gingen naar zoeken, en hoeveel naar rijden?”',
+      parts: [
+        {
+          id: 'rings',
+          title: 'Ringen en het openpunt',
+          teach: [
+            'Het MS-net is in ringen aangelegd. Elke streng, een uitgaande MS-kabel vanuit het onderstation, loopt langs een rij netstations, vaak 10 tot 20, en weer terug. Ergens in de ring zit een normaal openpunt: een schakelaar die open blijft staan, zodat elke helft van één kant gevoed wordt.\n\nAls een kabel uitvalt, schakelt de vermogensschakelaar (circuit breaker) in het onderstation, de schakelaar die een kortsluiting kan onderbreken, de streng af, en iedereen op die helft zit zonder stroom. Het bedrijfsvoeringscentrum (control room) ziet het meteen.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'switch',
+          title: 'Het stuk vinden, de levering herstellen',
+          teach: [
+            'Monteurs rijden naar de stations en lezen kortsluitverklikkers af, kastjes die laten zien of er foutstroom langs is gekomen. De fout zit tussen de laatste verklikker die hem zag en de eerste die niks zag.\n\nZe openen de schakelaars aan beide kanten van dat stuk en sluiten het normaal openpunt, zodat het gezonde deel van de andere kant gevoed wordt. De meeste klanten hebben binnen één à twee uur weer stroom, sneller waar op afstand geschakeld kan worden.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Om 14:10 valt een 10 kV-streng uit: 1.800 klanten zonder stroom. Om 14:40 zijn monteurs bij station 4 en 5; de kortsluitverklikkers laten zien dat de foutstroom wel langs station 4 ging, maar niet langs station 5. Ze openen de schakelaars tussen 4 en 5 en sluiten het openpunt: om 15:30 heeft iedereen weer stroom.\n\nDe reflectiemeter zet de fout op 320 m van station 4. De stootgenerator vindt hem onder een net bestrate oprit: graafschade van vorige week. Een ploeg repareert hem de volgende dag met twee moffen; om 17:00 is de ring weer compleet.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'locate',
+          title: 'De exacte plek vinden',
+          teach: [
+            'Dan de precieze plek. Eerst de voorlokalisatie: een reflectiemeter, ook echometer genoemd, stuurt een puls de kabel in en meet hoe lang de echo van de fout erover doet. In een gewone MS-kabel gaat de puls zo’n 160 m per microseconde; de echotijd is heen en terug, dus die deel je door twee.\n\nDan het nalokaliseren (pinpointing): een stootgenerator stuurt hoogspanningspulsen die de fout met een klap laten doorslaan: er springt een vonk over. Een monteur loopt het tracé af met een bodemmicrofoon om hem te vinden.',
+          ],
+          ask: ['r0', 'r1', 'r5'],
+        },
+        {
+          id: 'repair',
+          title: 'Herstel en het risico erna',
+          teach: [
+            'Herstel: een gat graven, het beschadigde stuk eruit, een nieuw stuk kabel met twee moffen erin, testen en terugschakelen. Dat is vaak een volle werkdag of meer, afhankelijk van de plek, vergunningen en diepte.\n\nIn de tussentijd draait de ring zonder reserve, dus een tweede storing geeft een langere onderbreking. LS-storingen zijn anders: vaak slaat een zekering (fuse) in het station door, een smeltveiligheid die bij te veel stroom doorbrandt, of brandt een LS-kabel door.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'digging',
+          title: 'Graafschade en KLIC',
+          teach: [
+            'Graafschade is een groot deel van alle storingen. Vóór mechanisch graven verplicht de wet een KLIC-melding: de grondroerder (excavator) vraagt bij het Kadaster de kaarten op van alle kabels en leidingen in het gebied. Toch worden er dagelijks kabels geraakt, omdat kaarten niet kloppen of niemand eerst met de hand een proefsleuf graaft.\n\nEen scherpe vraag na een storing: “Hoeveel van die minuten gingen naar zoeken, en hoeveel naar rijden?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Om 14:10 valt een 10 kV-streng uit: 1.800 klanten zonder stroom. Om 14:40 zijn monteurs bij station 4 en 5; de kortsluitverklikkers laten zien dat de foutstroom wel langs station 4 ging, maar niet langs station 5. Ze openen de schakelaars tussen 4 en 5 en sluiten het openpunt: om 15:30 heeft iedereen weer stroom.\n\nDe reflectiemeter zet de fout op 320 m van station 4. De stootgenerator vindt hem onder een net bestrate oprit: graafschade van vorige week. Een ploeg repareert hem de volgende dag met twee moffen; om 17:00 is de ring weer compleet.',
-      },
       said: 'Wat engineers zeggen: “De klanten zijn terug, het defecte stuk is vrijgeschakeld. Morgen gaan we stoten en maken we hem.”',
       recall: [
         {
-          q: 'Een puls van de reflectiemeter gaat met zo’n 160 m per microseconde. De echo komt na 10 microseconden terug. Hoe ver weg zit de fout, in meter?',
-          number: 800,
-          tolerance: 20,
-          unit: 'm',
-          hint: 'Vermenigvuldig de snelheid met de echotijd en halveer: de puls gaat heen en terug.',
-          why: 'De puls gaat heen en terug: 160 × 10 / 2 = 800 m.',
+          q: 'Een reflectiemeter stuurt een puls de foute kabel in en meet de echotijd. Waarom is de afstand tot de fout niet gewoon snelheid maal echotijd?',
+          options: ['De puls gaat heen en terug, dus de afstand is de helft daarvan', 'De puls vertraagt in de moffen, dus de tijd overschat de afstand', 'De echo komt van het verre eind van de kabel, niet van de fout', 'De puls gaat sneller in de tweede helft van de kabel'],
+          answer: 'De puls gaat heen en terug, dus de afstand is de helft daarvan',
+          hint: 'Denk aan de weg die de puls heeft afgelegd als de echo aankomt.',
+          why: 'De echotijd is heen en terug, dus je deelt door twee: een echo na 10 microseconden bij zo’n 160 m per microseconde zet de fout op ongeveer 800 m.',
         },
         {
           q: 'Wat doet een stootgenerator bij het zoeken naar een kabelfout?',
@@ -1177,6 +1269,35 @@ export default {
           options: ['Een vergunning van TenneT, de landelijke netbeheerder', 'Een telefoontje naar de energieleverancier van de klant vooraf', 'Kabels in de buurt vooraf uitschakelen', 'Een KLIC-melding voor de kaarten van kabels en leidingen'],
           answer: 'Een KLIC-melding voor de kaarten van kabels en leidingen',
           why: 'Via de KLIC-melding krijgt de grondroerder de kaarten van ondergrondse kabels en leidingen.',
+        },
+        {
+          q: 'Zet de stappen van een MS-kabelstoring op volgorde, van de uitval tot het herstel.',
+          kind: 'order',
+          items: [
+            'De vermogensschakelaar schakelt de streng af en het bedrijfsvoeringscentrum ziet het',
+            'Monteurs lezen kortsluitverklikkers af en vinden het foute stuk',
+            'Ze openen de schakelaars rond het stuk en sluiten het normaal openpunt',
+            'Een reflectiemeter en een stootgenerator vinden de exacte plek',
+            'Het beschadigde stuk wordt eruit gehaald, gemoft en getest',
+          ],
+          why: 'Eerst valt de streng uit, dan vind je het stuk en geef je de meeste klanten stroom van de andere kant, en pas daarna zoek je de exacte plek en repareer je.',
+        },
+        {
+          q: 'Koppel elk apparaat aan zijn taak bij een kabelstoring.',
+          kind: 'match',
+          pairs: [
+            ['Vermogensschakelaar in het onderstation', 'Onderbreekt de kortsluiting en schakelt de streng af'],
+            ['Kortsluitverklikker', 'Laat zien of er foutstroom langs is gekomen'],
+            ['Reflectiemeter', 'Meet een echo om te schatten hoe ver de fout zit'],
+            ['Bodemmicrofoon', 'Luistert naar de klap op de exacte plek'],
+          ],
+          why: 'De schakelaar ruimt de fout op, verklikkers beperken het stuk, de reflectiemeter schat de afstand, en de microfoon vindt de exacte plek nadat de stootgenerator de fout laat doorslaan.',
+        },
+        {
+          q: 'Waarvoor dient het normaal openpunt in een MS-ring?',
+          options: ['Na een storing kan het gezonde deel van de andere kant gevoed worden', 'De ring voert in normaal bedrijf twee keer zoveel stroom', 'De kortsluitverklikkers kunnen maandelijks getest worden', 'Klanten aan de ring krijgen een hogere spanning'],
+          answer: 'Na een storing kan het gezonde deel van de andere kant gevoed worden',
+          why: 'De ring is als lus gebouwd maar wordt open bedreven, dus elke helft wordt van één kant gevoed. Na een storing voedt het sluiten van het openpunt het gezonde deel van de andere kant.',
         },
       ],
       situation: {
@@ -1211,34 +1332,68 @@ export default {
           why: 'Partiële ontlading laat zwakke plekken in de isolatie zien, vaak lang vóór een doorslag; de andere zeggen weinig over de isolatie.',
         },
       ],
-      teach: [
-        'Kabelstoringen zijn duur: uren onderbreking, een gat, twee moffen. Daarom zoeken netbeheerders de zwakke plekken liever vooraf. Het belangrijkste signaal is partiële ontlading (PD), de kleine vonkjes in de isolatie uit de verouderingsles: ze verraden holtes, vocht of een slecht gemaakte mof, vaak maanden tot jaren vóór een doorslag.\n\nOffline tests koppelen de kabel los en zetten er spanning op vanuit een meetwagen. Een VLF-test gebruikt een zeer lage frequentie, 0,1 Hz, zodat een kleine testset een lange kabel aankan; gedempte wisselspanning (damped AC) is een alternatief.',
-        'Tan delta, gemeten tijdens zo’n test, laat de diëlektrische verliezen van de hele isolatie zien: een hoge of stijgende waarde wijst op vocht of water treeing verspreid over de kabel, niet op één slechte plek. PD-metingen vinden en lokaliseren losse zwakke plekken; tan delta beoordeelt de kabel als geheel.\n\nOffline tests vragen een onderbreking en een ploeg, en een test op verhoogde spanning kan een zwakke mof over de rand duwen. Experts zijn het oneens over hoe hard je oude GPLK moet testen.',
-        'Online PD-monitoring luistert terwijl de kabel in bedrijf is. Smart Cable Guard, ontwikkeld door KEMA (nu DNV) en gebruikt door Nederlandse netbeheerders, zet een sensor aan elk eind van een kabelverbinding. Een ontlading stuurt een puls beide kanten op; uit het verschil in aankomsttijd berekent het systeem waar hij begon.\n\nKomt de puls eerst aan bij eind A, met een tijdsverschil Δt, dan ligt de bron op (L − v × Δt) / 2 van eind A; L is de kabellengte, v zo’n 160 m per microseconde.',
-        'Metingen en de storingsregistratie samen geven de storingsfrequentie: storingen per 100 km kabel per jaar, per kabeltype, moftype en leeftijd. Moffen domineren meestal. Sommige moftypes uit bepaalde jaren duiken steeds weer op: een typeprobleem, dat je als campagne aanpakt, niet één voor één.\n\nTer plaatse zie je een meetwagen bij het station, kabels losgekoppeld van de RMU, en een telefoontje naar het bedrijfsvoeringscentrum voordat de testspanning erop gaat.',
-        'Typische fouten: één keer PD meten en het archiveren, zonder trend; een waarschuwingsplek die niemand opgraaft om te controleren; hele tracés vervangen terwijl één moftype het probleem is.\n\nEen scherpe vraag: “Van de PD-waarschuwingen die we vorig jaar opvolgden, hoeveel lieten echte schade zien toen we groeven?”',
+      parts: [
+        {
+          id: 'pd',
+          title: 'Partiële ontlading en offline tests',
+          teach: [
+            'Kabelstoringen zijn duur: uren onderbreking, een gat, twee moffen. Daarom zoeken netbeheerders de zwakke plekken liever vooraf. Het belangrijkste signaal is partiële ontlading (PD), de kleine vonkjes in de isolatie uit de verouderingsles: ze verraden holtes, vocht of een slecht gemaakte mof, vaak maanden tot jaren vóór een doorslag.\n\nOffline tests koppelen de kabel los en zetten er spanning op vanuit een meetwagen. Een VLF-test gebruikt een zeer lage frequentie, 0,1 Hz, zodat een kleine testset een lange kabel aankan; gedempte wisselspanning (damped AC) is een alternatief.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tandelta',
+          title: 'Tan delta: de hele isolatie',
+          teach: [
+            'Tan delta, gemeten tijdens zo’n test, laat de diëlektrische verliezen van de hele isolatie zien: een hoge of stijgende waarde wijst op vocht of water treeing verspreid over de kabel, niet op één slechte plek. PD-metingen vinden en lokaliseren losse zwakke plekken; tan delta beoordeelt de kabel als geheel.\n\nOffline tests vragen een onderbreking en een ploeg, en een test op verhoogde spanning kan een zwakke mof over de rand duwen. Experts zijn het oneens over hoe hard je oude GPLK moet testen.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'online',
+          title: 'Online PD-monitoring',
+          teach: [
+            'Online PD-monitoring luistert terwijl de kabel in bedrijf is. Smart Cable Guard, ontwikkeld door KEMA (nu DNV) en gebruikt door Nederlandse netbeheerders, zet een sensor aan elk eind van een kabelverbinding. Een ontlading stuurt een puls beide kanten op; uit het verschil in aankomsttijd berekent het systeem waar hij begon.\n\nKomt de puls eerst aan bij eind A, met een tijdsverschil Δt, dan ligt de bron op (L − v × Δt) / 2 van eind A; L is de kabellengte, v zo’n 160 m per microseconde.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Smart Cable Guard op een 10 kV-kabel van 1.800 m tussen station A en B meldt PD-clusters die drie weken lang groeien. Pulsen komen 3 microseconden eerder bij A aan dan bij B; de pulssnelheid is zo’n 160 m per microseconde. De GIS-kaart toont een mof op 650 m van A, gemaakt in 2008, van een type met vijf eerdere storingen in de regio.',
+            ask: 'Waar zit de ontlading, wat maak je ervan, en wat doe je?',
+            reveal: 'Plek: zo’n 660 m van A, ongeveer 10 m van de mof uit 2008, binnen de nauwkeurigheid van het systeem. Een groeiend PD-cluster bij een mof van een type met storingshistorie is een sterk signaal.\n\nPlan binnen weken een graafklus en een nieuwe mof, met het stuk omgeschakeld naar de andere kant van de ring, en zoek uit waar dit moftype nog meer ligt voor een campagne.',
+          },
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'rates',
+          title: 'Storingsfrequentie en moftypes',
+          teach: [
+            'Metingen en de storingsregistratie samen geven de storingsfrequentie: storingen per 100 km kabel per jaar, per kabeltype, moftype en leeftijd. Moffen domineren meestal. Sommige moftypes uit bepaalde jaren duiken steeds weer op: een typeprobleem, dat je als campagne aanpakt, niet één voor één.\n\nTer plaatse zie je een meetwagen bij het station, kabels losgekoppeld van de RMU, en een telefoontje naar het bedrijfsvoeringscentrum voordat de testspanning erop gaat.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'traps',
+          title: 'Typische fouten',
+          teach: [
+            'Typische fouten: één keer PD meten en het archiveren, zonder trend; een waarschuwingsplek die niemand opgraaft om te controleren; hele tracés vervangen terwijl één moftype het probleem is.\n\nEen scherpe vraag: “Van de PD-waarschuwingen die we vorig jaar opvolgden, hoeveel lieten echte schade zien toen we groeven?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Smart Cable Guard op een 10 kV-kabel van 1.800 m tussen station A en B meldt PD-clusters die drie weken lang groeien. Pulsen komen 3 microseconden eerder bij A aan dan bij B; de pulssnelheid is zo’n 160 m per microseconde. De GIS-kaart toont een mof op 650 m van A, gemaakt in 2008, van een type met vijf eerdere storingen in de regio.',
-        ask: 'Waar zit de ontlading, wat maak je ervan, en wat doe je?',
-        reveal: 'Plek: (1.800 − 160 × 3) / 2 = (1.800 − 480) / 2 = 660 m van A, zo’n 10 m van de mof uit 2008, binnen de nauwkeurigheid van het systeem. Een groeiend PD-cluster bij een mof van een type met storingshistorie is een sterk signaal.\n\nPlan binnen weken een graafklus en een nieuwe mof, met het stuk omgeschakeld naar de andere kant van de ring, en zoek uit waar dit moftype nog meer ligt voor een campagne.',
-      },
       said: 'Wat engineers zeggen: “De monitor zet de PD op 660 meter. Op 650 zit een mof uit 2008. Dat is onze kandidaat; die halen we eruit voordat hij gaat.”',
       recall: [
         {
           q: 'Bij een kabel met PD-sensoren aan beide uiteinden bereikt een ontladingspuls eind A eerder dan eind B. Wat zegt dat?',
           options: ['De bron zit dichter bij eind B, het eind dat hem het laatst hoort', 'De bron zit dichter bij eind A, sterker bij een groter verschil', 'De bron zit in het midden en het verschil is een meetfout', 'De puls is een schakelverschijnsel in het net, geen ontlading'],
           answer: 'De bron zit dichter bij eind A, sterker bij een groter verschil',
-          why: 'Een ontlading stuurt een puls twee kanten op, en het eind dat hem het eerst hoort zit het dichtstbij. De bron ligt (L − v × Δt) / 2 van eind A, dus een groter verschil Δt zet hem dichter bij A.',
+          why: 'Een ontlading stuurt een puls twee kanten op, en het eind dat hem het eerst hoort zit het dichtstbij. Een groter tijdsverschil zet de bron dichter bij eind A.',
         },
         {
-          q: 'Een netbeheerder heeft 1.200 km van één MS-kabeltype en registreert er in een jaar 36 storingen op. Wat is de storingsfrequentie, in storingen per 100 km per jaar?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'per 100 km',
-          hint: 'Druk de lengte uit in eenheden van 100 km en deel de storingen daardoor.',
-          why: '1.200 km = 12 × 100 km; 36 / 12 = 3 storingen per 100 km per jaar.',
+          q: 'Waarom tellen netbeheerders kabelstoringen per 100 km per jaar, uitgesplitst naar kabeltype, moftype en leeftijd?',
+          options: ['Zodat kabeltypes en bestanden van verschillende lengte eerlijk te vergelijken zijn', 'Omdat de kabelhaspels 100 km lang zijn', 'Omdat de ACM de eenheid voor kabelstoringen op 100 km vastlegt', 'Zodat een storing bij het dichtstbijzijnde station wordt geteld'],
+          answer: 'Zodat kabeltypes en bestanden van verschillende lengte eerlijk te vergelijken zijn',
+          hint: 'Denk aan het vergelijken van een kort en een lang net.',
+          why: 'Een frequentie per lengte en per jaar maakt bestanden van verschillende grootte vergelijkbaar. Uitgesplitst naar type, moftype en leeftijd laat ze zien welke moftypes steeds weer falen, zodat je een campagne kunt starten.',
         },
         {
           q: 'Een kabelstuk laat bij een test een hoge tan delta zien. Waar wijst dat vooral op?',
@@ -1251,6 +1406,34 @@ export default {
           options: ['Hij kan een zwakke mof laten falen', 'Hij verdrijft vocht en maakt de kabel beter', 'Hij werkt wel op XLPE, maar niet op papier', 'Hij vraagt een langere onderbreking dan de reparatie zelf'],
           answer: 'Hij kan een zwakke mof laten falen',
           why: 'De verhoogde testspanning belast de isolatie; een mof aan het eind van zijn leven kan tijdens de test doorslaan.',
+        },
+        {
+          q: 'Koppel elke test aan wat hij je vertelt.',
+          kind: 'match',
+          pairs: [
+            ['Test op partiële ontlading', 'Vindt en lokaliseert losse zwakke plekken'],
+            ['Tan delta', 'Beoordeelt de isolatie als geheel'],
+            ['VLF-test', 'Zet een lange kabel offline onder spanning met een kleine testset'],
+            ['Online PD-monitoring', 'Luistert terwijl de kabel in bedrijf is'],
+          ],
+          why: 'PD vindt losse zwakke plekken en tan delta beoordeelt de hele isolatie. VLF is de manier om een lange kabel offline onder spanning te zetten, en online monitoring luistert tijdens bedrijf.',
+        },
+        {
+          q: 'Zet de stappen op volgorde nadat een online monitor een groeiend PD-cluster meldt.',
+          kind: 'order',
+          items: [
+            'Lokaliseer de bron aan de hand van de aankomsttijden aan beide eind',
+            'Kijk op de kaart of er op die plek een mof zit en wat de storingshistorie van dat type is',
+            'Schakel het stuk om naar de andere kant van de ring',
+            'Graaf en vervang de mof binnen weken',
+          ],
+          why: 'Je lokaliseert eerst de bron, kijkt dan wat daar zit en of dat type eerder faalde, en plant daarna het omschakelen en de graafklus voordat het doorslaat.',
+        },
+        {
+          q: 'Een netbeheerder meet jaarlijks partiële ontlading op zijn oude kabels. Welke van deze dingen is een typische fout in zo’n programma?',
+          options: ['PD eenmalig meten en opbergen, zonder trend', 'Kabels testen terwijl ze in bedrijf zijn', 'Een kabel opgraven na een waarschuwing om te controleren', 'Een moftype met veel storingen als campagne aanpakken'],
+          answer: 'PD eenmalig meten en opbergen, zonder trend',
+          why: 'PD die eenmaal gemeten en opgeborgen wordt zegt weinig: de trend en de opvolging tellen. Graven na een waarschuwing en een campagne voor een slecht moftype zijn juist de goede zetten.',
         },
       ],
       situation: {
@@ -1283,19 +1466,54 @@ export default {
           why: 'Droog zand geleidt warmte slecht en de buren voegen warmte toe; vochtige grond voert warmte goed af.',
         },
       ],
-      teach: [
-        'De stroombelastbaarheid (current rating) van een kabel is de stroom die hij continu kan voeren zonder dat de geleider te heet wordt: 90 °C voor XLPE, lager voor GPLK, ruwweg 65 °C afhankelijk van de uitvoering. De warmte uit de geleider, I²R, moet via de isolatie en de grond naar het oppervlak.\n\nDe belastbaarheid is dus geen eigenschap van de kabel alleen. Ze hangt af van diepte, grond, naburige kabels en het belastingpatroon. IEC 60287 geeft de berekening; netbeheerders gebruiken tabellen die daarop gebaseerd zijn.',
-        'De temperatuurstijging groeit met het kwadraat van de stroom. Haalt een kabel 90 °C bij zijn belastbaarheid met de grond op 15 °C, dan is de stijging 75 K; bij 80% stroom is de stijging 0,64 × 75 = 48 K, dus de geleider zit op 63 °C.\n\nDe grond is meestal de grootste thermische weerstand. De thermische bodemweerstand (soil thermal resistivity), hoe slecht de grond warmte geleidt, wordt vaak op zo’n 1 K·m/W gezet voor vochtige grond; droog zand kan 2,5 of meer halen.',
-        'Hete kabels duwen vocht van zich af: uitdroging (drying out). De grond rond de kabel wordt droger, geleidt warmte slechter, en de kabel wordt nog heter. Daarom rekenen ontwerpen met een slechtere bodemwaarde vlak bij de kabel.\n\nAls de grond overheerst, schaalt de belastbaarheid ruwweg met de wortel uit 1 / bodemweerstand: van 1,0 naar 1,5 K·m/W kost zo’n 18%. Elke kruising met een andere kabel of een warmteleiding, of een stuk dat dieper ligt, krijgt een reductiefactor (derating factor).',
-        'Een kabel warmt ook langzaam op en koelt langzaam af, net als een transformator, dus korte pieken kunnen. Dynamische belastbaarheid (dynamic rating) gebruikt echte belasting en temperatuur om meestal meer toe te staan dan de vaste tabelwaarde. DTS, distributed temperature sensing, stuurt laserlicht door een glasvezel die met de kabel meeloopt en meet de temperatuur elke meter.\n\nExperts zijn het oneens: dynamische belastbaarheid koopt goedkoop capaciteit waar congestie knelt, maar vraagt monitoring, vertrouwen in modellen en een bedrijfsvoering die ingrijpt als grenzen naderen.',
-        'Typische fouten: een kabel die 30 jaar goed ging, faalt nadat er een stadsverwarmingsleiding naast is gelegd; een kruising die niemand heeft doorgerekend; een tracé onder nieuw asfalt waar de grond uitdroogt. De zwakste meter bepaalt de belastbaarheid van het hele tracé.\n\nEen scherpe vraag: “Waar op dit tracé zit het hete punt, en is dat gemeten of aangenomen?”',
+      parts: [
+        {
+          id: 'rating',
+          title: 'Belastbaarheid is meer dan de kabel',
+          teach: [
+            'De stroombelastbaarheid (current rating) van een kabel is de stroom die hij continu kan voeren zonder dat de geleider te heet wordt: 90 °C voor XLPE, lager voor GPLK, ruwweg 65 °C afhankelijk van de uitvoering. De warmte uit de geleider, I²R, moet via de isolatie en de grond naar het oppervlak.\n\nDe belastbaarheid is dus geen eigenschap van de kabel alleen. Ze hangt af van diepte, grond, naburige kabels en het belastingpatroon. IEC 60287 geeft de berekening; netbeheerders gebruiken tabellen die daarop gebaseerd zijn.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'square',
+          title: 'Temperatuurstijging en grond',
+          teach: [
+            'De temperatuurstijging groeit met het kwadraat van de stroom. Haalt een kabel 90 °C bij zijn belastbaarheid met de grond op 15 °C, dan is de stijging 75 K; bij 80% van de stroom is de stijging nog maar 64% daarvan, zo’n 48 K.\n\nDe grond is meestal de grootste thermische weerstand. De thermische bodemweerstand (soil thermal resistivity), hoe slecht de grond warmte geleidt, wordt vaak op zo’n 1 K·m/W gezet voor vochtige grond; droog zand kan 2,5 of meer halen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'drying',
+          title: 'Uitdroging en reductiefactoren',
+          teach: [
+            'Hete kabels duwen vocht van zich af: uitdroging (drying out). De grond rond de kabel wordt droger, geleidt warmte slechter, en de kabel wordt nog heter. Daarom rekenen ontwerpen met een slechtere bodemwaarde vlak bij de kabel.\n\nAls de grond overheerst, schaalt de belastbaarheid ruwweg met de wortel uit 1 / bodemweerstand: van 1,0 naar 1,5 K·m/W kost zo’n 18%. Elke kruising met een andere kabel of een warmteleiding, of een stuk dat dieper ligt, krijgt een reductiefactor (derating factor).',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een 10 kV-XLPE-kabel heeft in de standaardtabel een belastbaarheid van 300 A, uitgaande van grond met 1,0 K·m/W. Over 120 m loopt hij door een droog zanddijkje naast een stadsverwarmingsleiding; bodemonderzoek vindt daar zo’n 1,5 K·m/W, en de warmteleiding geeft een reductiefactor van 0,9. Een klant vraagt 30 A extra op deze streng, die al piekt op 230 A.',
+            ask: 'Wat is de realistische belastbaarheid van dit tracé, en kan die 30 A erbij?',
+            reveal: 'Drogere grond brengt de belastbaarheid terug naar zo’n 245 A, en de warmteleiding naar zo’n 220 A. Die zwakste 120 m bepalen de belastbaarheid op zo’n 220 A, terwijl de streng al op 230 A piekt: hij wordt bij de piek misschien al te warm.\n\nDus geen 30 A extra zonder maatregel. Opties: betere aanvulgrond of een nieuw stuk kabel op dat traject, een DTS-glasvezel om te kijken of de aannames te somber zijn, of een non-firm aanbod aan de klant.',
+          },
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'dynamic',
+          title: 'Dynamische belastbaarheid en DTS',
+          teach: [
+            'Een kabel warmt ook langzaam op en koelt langzaam af, net als een transformator, dus korte pieken kunnen. Dynamische belastbaarheid (dynamic rating) gebruikt echte belasting en temperatuur om meestal meer toe te staan dan de vaste tabelwaarde. DTS, distributed temperature sensing, stuurt laserlicht door een glasvezel die met de kabel meeloopt en meet de temperatuur elke meter.\n\nExperts zijn het oneens: dynamische belastbaarheid koopt goedkoop capaciteit waar congestie knelt, maar vraagt monitoring, vertrouwen in modellen en een bedrijfsvoering die ingrijpt als grenzen naderen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'weak',
+          title: 'De zwakste meter',
+          teach: [
+            'Typische fouten: een kabel die 30 jaar goed ging, faalt nadat er een stadsverwarmingsleiding naast is gelegd; een kruising die niemand heeft doorgerekend; een tracé onder nieuw asfalt waar de grond uitdroogt. De zwakste meter bepaalt de belastbaarheid van het hele tracé.\n\nEen scherpe vraag: “Waar op dit tracé zit het hete punt, en is dat gemeten of aangenomen?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een 10 kV-XLPE-kabel heeft in de standaardtabel een belastbaarheid van 300 A, uitgaande van grond met 1,0 K·m/W. Over 120 m loopt hij door een droog zanddijkje naast een stadsverwarmingsleiding; bodemonderzoek vindt daar zo’n 1,5 K·m/W, en de warmteleiding geeft een reductiefactor van 0,9. Een klant vraagt 30 A extra op deze streng, die al piekt op 230 A.',
-        ask: 'Wat is de realistische belastbaarheid van dit tracé, en kan die 30 A erbij?',
-        reveal: 'Grond: 300 × √(1 / 1,5) ≈ 245 A, als de grond overheerst. Warmteleiding: 245 × 0,9 ≈ 220 A. Die zwakste 120 m bepalen de belastbaarheid op zo’n 220 A, terwijl de streng al op 230 A piekt: hij wordt bij de piek misschien al te warm.\n\nDus geen 30 A extra zonder maatregel. Opties: betere aanvulgrond of een nieuw stuk kabel op dat traject, een DTS-glasvezel om te kijken of de aannames te somber zijn, of een non-firm aanbod aan de klant.',
-      },
       said: 'Wat engineers zeggen: “De tabel zegt 300 ampère, maar dat stuk bij de warmteleiding is de echte grens. Leg er een glasvezel bij, of vervang die 120 meter.”',
       recall: [
         {
@@ -1305,12 +1523,11 @@ export default {
           why: 'Vochtige grond, zo’n 1 K·m/W, voert warmte beter af dan droog zand met 2,5 of meer. Een warmteleiding, uitdroging en een dieper stuk verlagen de belastbaarheid wel.',
         },
         {
-          q: 'Bij nominale stroom zit de geleider van een kabel 70 K boven de grondtemperatuur. Hoeveel kelvin boven de grond zit hij ongeveer bij de halve nominale stroom?',
-          number: 17.5,
-          tolerance: 0.5,
-          unit: 'K',
-          hint: 'De temperatuurstijging groeit met het kwadraat van de stroom: kwadrateer eerst het stroomdeel.',
-          why: '0,5² = 0,25; 0,25 × 70 = 17,5 K.',
+          q: 'Een kabel draait op 70% van zijn nominale stroom. Hoe verhoudt zijn temperatuurstijging boven de grond zich tot de stijging bij volle nominale stroom?',
+          options: ['Ongeveer de helft, omdat de stijging met het kwadraat van de stroom meegaat', 'Ongeveer 70%, omdat de stijging met de stroom meegaat', 'Ongeveer 30%, omdat de grond de rest opneemt', 'Gelijk, omdat de grond de temperatuur bepaalt'],
+          answer: 'Ongeveer de helft, omdat de stijging met het kwadraat van de stroom meegaat',
+          hint: 'De stijging gaat mee met het kwadraat van de stroom.',
+          why: 'De temperatuurstijging groeit met het kwadraat van de stroom, en 0,7 in het kwadraat is ongeveer 0,5, dus 70% van de stroom geeft ongeveer de helft van de stijging.',
         },
         {
           q: 'Een zwaar belaste kabel ligt in zand. In een lange droge zomer ontstaat uitdroging rond de kabel. Wat is dat?',
@@ -1323,6 +1540,25 @@ export default {
           options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
           answer: 'Elke meter een temperatuurmeting',
           why: 'Een glasvezel langs de kabel meet de temperatuur over de hele lengte, zodat je het echte hete punt kent.',
+        },
+        {
+          q: 'Koppel elke factor aan het effect op de belastbaarheid van een kabel.',
+          kind: 'match',
+          pairs: [
+            ['Droge zandgrond', 'Geleidt warmte slecht, dus een lagere belastbaarheid'],
+            ['Vochtige grond', 'Voert warmte af, dus een hogere belastbaarheid'],
+            ['Warmteleiding of kabel ernaast', 'Vraagt een reductiefactor'],
+            ['DTS-glasvezel', 'Laat de temperatuur elke meter zien'],
+          ],
+          why: 'Grond en buren bepalen hoe goed de warmte de kabel verlaat. Een DTS-glasvezel verandert de belastbaarheid zelf niet, maar laat de echte temperatuur zien zodat je de aannames kunt toetsen.',
+        },
+        {
+          q: 'Maak de zin af.',
+          kind: 'gap',
+          text: 'De ___ meter bepaalt de belastbaarheid van het hele tracé.',
+          accept: ['zwakste'],
+          choices: ['zwakste', 'diepste', 'nieuwste', 'langste'],
+          why: 'Het heetste stuk begrenst het tracé: één droog stuk, een kruising of een warmteleiding verlaagt de belastbaarheid van het hele tracé.',
         },
       ],
       situation: {

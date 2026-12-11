@@ -198,6 +198,34 @@
       "methods",
       "choices",
       "data"
+    ],
+    "eng.transformers.cables": [
+      "families",
+      "joints",
+      "weak",
+      "causes",
+      "debate"
+    ],
+    "eng.transformers.faults": [
+      "rings",
+      "switch",
+      "locate",
+      "repair",
+      "digging"
+    ],
+    "eng.transformers.diagnostics": [
+      "pd",
+      "tandelta",
+      "online",
+      "rates",
+      "traps"
+    ],
+    "eng.transformers.rating": [
+      "rating",
+      "square",
+      "drying",
+      "dynamic",
+      "weak"
     ]
   }
 }
