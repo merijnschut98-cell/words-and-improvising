@@ -6,7 +6,6 @@
     "eng.gridbasics.path",
     "eng.gridops.outage",
     "eng.gridplanning.flex",
-    "eng.gridplanning.loadflow",
     "eng.maintenance.failure",
     "eng.mechanics.fatigue",
     "eng.mechanics.heattreat",

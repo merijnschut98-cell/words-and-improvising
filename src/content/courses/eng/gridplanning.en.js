@@ -821,7 +821,7 @@ export default {
     {
       id: 'eng.gridplanning.redundancy',
       gist: 'N-1 means the grid keeps supplying when one component fails; firm capacity is what the station delivers without its largest component.',
-      film: 'eng.gridplanning.loadflow',
+      film: 'eng.gridplanning.redundancy',
       figure: 'eng.gridplanning.n1',
       title: 'N-1 and redundancy',
       pre: [

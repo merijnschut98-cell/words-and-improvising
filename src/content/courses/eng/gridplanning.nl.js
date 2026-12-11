@@ -821,7 +821,7 @@ export default {
     {
       id: 'eng.gridplanning.redundancy',
       gist: 'N-1 betekent dat het net blijft leveren als één component uitvalt; de vaste capaciteit is wat het station levert zonder het grootste component.',
-      film: 'eng.gridplanning.loadflow',
+      film: 'eng.gridplanning.redundancy',
       figure: 'eng.gridplanning.n1',
       title: 'N-1 en redundantie',
       pre: [

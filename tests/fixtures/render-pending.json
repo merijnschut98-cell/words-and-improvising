@@ -3,6 +3,8 @@
   "films": [
     "eng.gridbasics.path",
     "eng.gridplanning.flex",
+    "eng.gridplanning.loadflow",
+    "eng.gridplanning.redundancy",
     "eng.joining.arc",
     "eng.joining.metallurgy",
     "eng.mechanics.load",
