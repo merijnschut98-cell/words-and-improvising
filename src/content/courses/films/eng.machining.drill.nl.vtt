@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:02.458
+Bijna elk onderdeel heeft gaten.
+
+2
+00:00:03.123 --> 00:00:06.177
+Voor bouten, pennen, olie of kabels.
+
+3
+00:00:06.844 --> 00:00:09.178
+Het standaardgereedschap is de spiraalboor (twist drill).
+
+4
+00:00:09.797 --> 00:00:12.196
+Dat is een staaf met twee snijkanten aan de punt en
+
+5
+00:00:12.243 --> 00:00:14.658
+twee groeven die er als een spiraal omheen lopen.
+
+6
+00:00:15.347 --> 00:00:18.656
+Op een vlak oppervlak glijdt hij een fractie opzij voordat hij grijpt.
+
+7
+00:00:19.346 --> 00:00:20.387
+Dat heet weglopen (drill wander).
+
+8
+00:00:21.390 --> 00:00:23.875
+Daarom zet je eerst een kort kuiltje met een centreerboor (centre drill).
+
+9
+00:00:24.495 --> 00:00:26.991
+Dat is een korte, stijve boor met een brede punt.
+
+10
+00:00:27.696 --> 00:00:29.890
+Daarin vindt de spiraalboor meteen zijn plek.
+
+11
+00:00:30.597 --> 00:00:35.218
+Op CNC-machines gebruiken ze daar vaak een NC-aanboorder voor, een spot drill.
+
+12
+00:00:35.899 --> 00:00:37.246
+Het idee is hetzelfde.
+
+13
+00:00:38.548 --> 00:00:39.535
+Dan de spiraalboor.
+
+14
+00:00:40.222 --> 00:00:42.730
+Langs elke spaangroef (flute) draaien de spanen naar buiten.
+
+15
+00:00:43.691 --> 00:00:48.010
+Het toerental volgt uit de snijsnelheid en de diameter, net als bij draaien.
+
+16
+00:00:48.667 --> 00:00:52.812
+Een HSS-boor loopt in gewoon zacht staal op zo’n 20 tot 30 meter per minuut.
+
+17
+00:00:53.546 --> 00:00:56.356
+Een hardmetalen boor op zo’n 80 tot 120.
+
+18
+00:00:57.433 --> 00:01:03.377
+Een HSS-boor van 8 millimeter op 25 meter per minuut draait 995 toeren per minuut.
+
+19
+00:01:04.102 --> 00:01:06.459
+Wie één toerental voor alle boren laat staan,
+
+20
+00:01:06.726 --> 00:01:08.839
+verbrandt de dikke en laat de dunne schrapen.
+
+21
+00:01:10.104 --> 00:01:11.335
+De punt is een kegel.
+
+22
+00:01:11.988 --> 00:01:13.660
+De hoek van die kegel heet de tophoek (point angle).
+
+23
+00:01:14.331 --> 00:01:18.720
+Bij gewone boren van snelstaal, HSS, is dat 118 graden.
+
+24
+00:01:19.415 --> 00:01:22.456
+Boren van hardmetaal zijn duurder, maar boren veel sneller.
+
+25
+00:01:23.055 --> 00:01:25.704
+Hardmetaal is een veel harder gereedschapsmateriaal.
+
+26
+00:01:26.972 --> 00:01:28.354
+Een gat is niet zomaar een gat.
+
+27
+00:01:29.034 --> 00:01:31.635
+Op tekening kan het een doorgaand gat zijn of een blind gat (blind hole),
+
+28
+00:01:31.925 --> 00:01:32.563
+met een bodem.
+
+29
+00:01:33.248 --> 00:01:36.499
+Het kan een gat voor schroefdraad zijn, of een passend gat voor een pen,
+
+30
+00:01:36.812 --> 00:01:38.786
+met een tolerantie van een paar honderdsten.
+
+31
+00:01:39.754 --> 00:01:41.809
+Een geboord gat is goedkoop maar niet precies.
+
+32
+00:01:42.471 --> 00:01:45.314
+Het is een paar honderdsten te groot, en de plek schuift een beetje.
+
+33
+00:01:45.987 --> 00:01:49.249
+Voor alles wat nauwer moet, komt er een tweede gereedschap achteraan.
+
+34
+00:01:49.895 --> 00:01:52.217
+Lees dus altijd wat er bij het gat op tekening staat.
+
+35
+00:01:53.544 --> 00:01:56.702
+In het voorbeeld krijgt een stalen plaat vier doorgaande gaten voor bouten,
+
+36
+00:01:57.004 --> 00:02:01.055
+van 8 millimeter en 20 millimeter diep, op een bewerkingscentrum.
+
+37
+00:02:02.050 --> 00:02:04.488
+Eerst aanboren, een paar seconden per gat.
+
+38
+00:02:05.176 --> 00:02:09.948
+Dan boren met een HSS-spiraalboor van 8 millimeter op 25 meter per minuut,
+
+39
+00:02:10.296 --> 00:02:12.084
+dus 995 toeren.
+
+40
+00:02:12.764 --> 00:02:17.732
+De voeding is 0,15 millimeter per omwenteling, uit de tabel van de leverancier.
+
+41
+00:02:18.392 --> 00:02:22.490
+Dat geeft 149 millimeter per minuut en zo’n 8 seconden per gat.
+
+42
+00:02:23.479 --> 00:02:25.743
+Een hardmetalen boor op 100 meter per minuut
+
+43
+00:02:25.766 --> 00:02:30.561
+haalt 3.980 toeren en 597 millimeter per minuut,
+
+44
+00:02:30.805 --> 00:02:31.920
+2 seconden per gat.
+
+45
+00:02:32.583 --> 00:02:34.812
+Vier keer sneller, maar de boor kost veel meer.

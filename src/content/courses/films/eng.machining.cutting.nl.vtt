@@ -1,0 +1,241 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:02.622
+Een CNC-draaibank van dichtbij.
+
+2
+00:00:03.312 --> 00:00:06.331
+De klauwplaat laat een stalen as draaien en de beitel staat stil.
+
+3
+00:00:07.000 --> 00:00:08.695
+Hij snijdt met een kleine wisselplaat (carbide insert).
+
+4
+00:00:09.379 --> 00:00:12.189
+Dat is een vervangbaar puntje van heel hard wolfraamcarbide,
+
+5
+00:00:12.606 --> 00:00:13.895
+vastgeklemd in een houder.
+
+6
+00:00:14.864 --> 00:00:16.629
+De snijsnelheid (cutting speed), Vc,
+
+7
+00:00:16.966 --> 00:00:19.125
+is hoe snel het materiaal langs de snijkant gaat.
+
+8
+00:00:19.795 --> 00:00:21.126
+Dat meet je in meter per minuut.
+
+9
+00:00:21.837 --> 00:00:23.985
+Gereedschap en materiaal bepalen hem.
+
+10
+00:00:24.936 --> 00:00:28.673
+Hardmetaal draait zo’n 150 tot 300 meter per minuut in staal,
+
+11
+00:00:28.998 --> 00:00:31.169
+en 300 tot 1.000 of meer in aluminium.
+
+12
+00:00:31.832 --> 00:00:33.887
+Titanium blijft op 40 tot 80.
+
+13
+00:00:34.649 --> 00:00:38.597
+Ouder gereedschap van HSS, snelstaal, gaat zo’n 30 in staal.
+
+14
+00:00:39.845 --> 00:00:42.057
+Maar de spil draait in omwentelingen per minuut.
+
+15
+00:00:42.751 --> 00:00:45.746
+Dat toerental (spindle speed) volgt uit de snijsnelheid en de diameter.
+
+16
+00:00:46.428 --> 00:00:51.745
+Een werkstuk van 50 millimeter op 200 meter per minuut draait zo’n 1.273 toeren.
+
+17
+00:00:52.697 --> 00:00:53.880
+Hoe dunner het werkstuk,
+
+18
+00:00:54.136 --> 00:00:57.097
+hoe sneller de spil moet draaien voor dezelfde snijsnelheid.
+
+19
+00:00:57.807 --> 00:01:00.709
+Daarom hoor je een draaibank optoeren als de beitel naar het midden gaat.
+
+20
+00:01:01.419 --> 00:01:05.319
+De besturing houdt Vc gelijk, tot een ingesteld maximumtoerental.
+
+21
+00:01:06.582 --> 00:01:09.051
+Terwijl de as draait, schuift de beitel erlangs.
+
+22
+00:01:09.716 --> 00:01:12.003
+De voeding (feed) is hoe ver hij opschuift terwijl hij snijdt.
+
+23
+00:01:12.708 --> 00:01:16.853
+Bij draaien meet je dat in millimeter per omwenteling, bijvoorbeeld 0,25.
+
+24
+00:01:17.541 --> 00:01:20.942
+Bij frezen reken je per tand van de frees, zeg 0,1.
+
+25
+00:01:21.907 --> 00:01:25.506
+De snedediepte (depth of cut), ap, is hoe diep het gereedschap erin gaat.
+
+26
+00:01:26.169 --> 00:01:28.247
+Dat is de stap in de as, in millimeter.
+
+27
+00:01:29.214 --> 00:01:33.846
+Het metaal dat per minuut wegkomt volgt uit snijsnelheid, snedediepte en voeding.
+
+28
+00:01:34.577 --> 00:01:36.818
+Alle drie verhogen dat volume even sterk.
+
+29
+00:01:37.493 --> 00:01:41.022
+Maar de snijsnelheid bepaalt ook het meeste van de warmte en de slijtage.
+
+30
+00:01:42.027 --> 00:01:46.265
+In het voorbeeld wordt een as van 60 millimeter voorgedraaid over 200 millimeter,
+
+31
+00:01:46.462 --> 00:01:50.444
+met hardmetaal op 220 meter per minuut en een voeding van 0,3.
+
+32
+00:01:51.092 --> 00:01:56.850
+De spil draait dan 1.167 toeren en de beitel komt 350 millimeter per minuut vooruit.
+
+33
+00:01:57.554 --> 00:01:58.785
+Dat is de voedingssnelheid.
+
+34
+00:01:59.497 --> 00:02:01.657
+Een snede duurt 34 seconden.
+
+35
+00:02:02.966 --> 00:02:04.429
+Waarom niet gewoon sneller snijden?
+
+36
+00:02:05.058 --> 00:02:09.024
+Dan wordt de cyclustijd korter, maar de snijkant wordt heter en slijt sneller.
+
+37
+00:02:09.624 --> 00:02:11.690
+Hoe lang een snijkant meegaat heet de standtijd (tool life).
+
+38
+00:02:12.387 --> 00:02:13.769
+Vuistregel bij hardmetaal.
+
+39
+00:02:14.428 --> 00:02:16.878
+20 procent sneller halveert die ruwweg.
+
+40
+00:02:17.930 --> 00:02:20.264
+Meer voeding kost minder standtijd dan meer snelheid.
+
+41
+00:02:20.947 --> 00:02:22.503
+Maar het oppervlak wordt er ruwer van.
+
+42
+00:02:23.510 --> 00:02:26.738
+Daarom verhogen engineers eerst de voeding en de snedediepte,
+
+43
+00:02:27.109 --> 00:02:28.839
+en pas daarna de snijsnelheid.
+
+44
+00:02:29.535 --> 00:02:31.486
+Voorbewerken haalt het meeste metaal weg.
+
+45
+00:02:32.206 --> 00:02:36.653
+Een aparte, rustigere nabewerkingssnede geeft de eindmaat en het oppervlak.
+
+46
+00:02:37.632 --> 00:02:40.407
+In het voorbeeld gaat de voeding bij het voordraaien naar 0,4.
+
+47
+00:02:41.092 --> 00:02:45.237
+Een snede duurt dan 26 seconden, zo’n 8,6 seconden korter.
+
+48
+00:02:46.224 --> 00:02:49.522
+Met 3 voorbewerkingssneden per stuk en 5.000 stuks per
+
+49
+00:02:49.545 --> 00:02:52.215
+jaar scheelt dat zo’n 36 uur machinetijd per jaar.
+
+50
+00:02:52.843 --> 00:02:56.210
+De nabewerkingssnede blijft op 0,15 voor het oppervlak.
+
+51
+00:02:57.522 --> 00:03:00.633
+Op de vloer klinkt een goede snede als een gelijkmatig gesis.
+
+52
+00:03:01.293 --> 00:03:03.011
+Een hoog gejank of gegil is chatter.
+
+53
+00:03:03.674 --> 00:03:06.238
+Dat is een trilling die een golvend oppervlak achterlaat.
+
+54
+00:03:07.228 --> 00:03:08.551
+Ook de spanen vertellen veel.
+
+55
+00:03:09.238 --> 00:03:13.220
+Ze horen te breken in korte krulletjes, in de vorm van een 6 of een 9.
+
+56
+00:03:13.903 --> 00:03:15.888
+Lange slierten wikkelen zich om het werkstuk.
+
+57
+00:03:16.864 --> 00:03:19.708
+Engineers steggelen vaak over de waarden uit de catalogus
+
+58
+00:03:19.754 --> 00:03:23.098
+van de gereedschapsleverancier tegenover wat altijd werkte.
+
+59
+00:03:23.809 --> 00:03:26.247
+Een goede vraag is wie de huidige waarden heeft bepaald.
+
+60
+00:03:26.937 --> 00:03:28.702
+En wanneer ze voor het laatst zijn getest.

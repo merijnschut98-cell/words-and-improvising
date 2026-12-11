@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.822 --> 00:00:03.086
+Bij diepe gaten bepaalt één getal alles.
+
+2
+00:00:03.752 --> 00:00:07.003
+Dat is de diepte gedeeld door de diameter, L gedeeld door D.
+
+3
+00:00:07.669 --> 00:00:11.442
+Een gat van 6 millimeter en 90 millimeter diep is vijftien keer D.
+
+4
+00:00:12.703 --> 00:00:16.549
+Tot drie à vijf keer D boort een gewone spiraalboor in één keer door.
+
+5
+00:00:17.185 --> 00:00:21.608
+Daarboven raakt elke spaangroef vol, de spanen lopen vast en de punt wordt heet.
+
+6
+00:00:22.282 --> 00:00:23.884
+De boor breekt of loopt scheef.
+
+7
+00:00:24.586 --> 00:00:28.858
+Boven tien keer D spreken leveranciers van diepboren, met eigen technieken.
+
+8
+00:00:30.149 --> 00:00:30.938
+Bij pikboren (peck drilling)
+
+9
+00:00:30.962 --> 00:00:34.143
+gaat de boor een stukje in en trekt zich terug om de spanen te lossen.
+
+10
+00:00:34.802 --> 00:00:35.731
+Dan gaat hij weer verder.
+
+11
+00:00:36.409 --> 00:00:41.587
+In G-code, de taal van het CNC-programma, is dat de boorcyclus G83.
+
+12
+00:00:42.299 --> 00:00:45.596
+Het werkt met gewone boren, maar elke terugtrekking kost tijd.
+
+13
+00:00:46.881 --> 00:00:47.857
+Bij koeling door de spil (through-spindle coolant)
+
+14
+00:00:47.903 --> 00:00:50.864
+krijgt een hardmetalen boor met koelkanalen koelvloeistof
+
+15
+00:00:50.898 --> 00:00:52.942
+onder hoge druk door de spil en de boor heen.
+
+16
+00:00:53.600 --> 00:00:57.153
+De vloeistof koelt de punt en spoelt de spanen langs de groeven naar buiten.
+
+17
+00:00:57.808 --> 00:00:59.039
+Vaak kan het zonder te pikken.
+
+18
+00:01:00.320 --> 00:01:04.117
+Zulke boren halen volgens leveranciers zo’n 12 tot 30 keer D,
+
+19
+00:01:04.361 --> 00:01:06.300
+met eerst een korte boor voor een geleidegat.
+
+20
+00:01:07.003 --> 00:01:10.288
+Nog dieper, of extreem recht, wordt het een kanonboor (gun drill).
+
+21
+00:01:10.913 --> 00:01:13.061
+Die heeft één snijkant en een holle schacht.
+
+22
+00:01:13.755 --> 00:01:16.135
+De koelvloeistof gaat met hoge druk door de schacht en
+
+23
+00:01:16.182 --> 00:01:18.562
+neemt de spanen mee via een groef aan de buitenkant.
+
+24
+00:01:19.580 --> 00:01:21.403
+Diep boren draait dus om spaanafvoer (chip evacuation).
+
+25
+00:01:22.049 --> 00:01:24.522
+De spanen eruit krijgen voordat ze vastlopen.
+
+26
+00:01:25.173 --> 00:01:26.938
+De snede zelf is het probleem niet.
+
+27
+00:01:28.254 --> 00:01:29.937
+Dit weegt de procesengineer af.
+
+28
+00:01:30.590 --> 00:01:33.574
+Pikken met een goedkope boor op een machine zonder koeling door de spil.
+
+29
+00:01:34.247 --> 00:01:36.801
+Of een dure hardmetalen boor die in één keer doorboort,
+
+30
+00:01:37.104 --> 00:01:39.124
+maar een machine met hogedrukkoeling vraagt.
+
+31
+00:01:39.810 --> 00:01:41.342
+Bij een paar stuks wint vaak pikken.
+
+32
+00:01:42.000 --> 00:01:43.985
+Bij series meestal koeling door de spil.
+
+33
+00:01:44.923 --> 00:01:46.177
+Kijk ook in de spanenbak.
+
+34
+00:01:46.856 --> 00:01:49.363
+Lange slierten of blauw verkleurde spanen betekenen
+
+35
+00:01:49.410 --> 00:01:51.395
+dat de afvoer of de koeling tekortschiet.
+
+36
+00:01:52.695 --> 00:01:54.425
+In het voorbeeld krijgt een hydraulisch blok per
+
+37
+00:01:54.448 --> 00:01:57.618
+stuk één gat van 6 millimeter en 90 millimeter diep,
+
+38
+00:01:57.966 --> 00:01:58.837
+vijftien keer D.
+
+39
+00:01:59.539 --> 00:02:01.234
+Er zijn 10.000 stuks per jaar.
+
+40
+00:02:01.913 --> 00:02:05.570
+Optie A is een HSS-boor die pikt in stappen van 6 millimeter,
+
+41
+00:02:05.768 --> 00:02:07.904
+op een aangenomen 100 millimeter per minuut.
+
+42
+00:02:08.601 --> 00:02:12.502
+Dat kost 54 seconden snijden en zo’n 30 seconden terugtrekken,
+
+43
+00:02:12.722 --> 00:02:15.148
+in totaal 84 seconden per gat.
+
+44
+00:02:16.156 --> 00:02:18.896
+Optie B is een hardmetalen boor met koeling door de spil,
+
+45
+00:02:19.151 --> 00:02:22.530
+op een aangenomen 400 millimeter per minuut en zonder pikken.
+
+46
+00:02:23.186 --> 00:02:25.578
+Het korte geleidegat laten we buiten beschouwing.
+
+47
+00:02:26.267 --> 00:02:28.974
+Hoe lang duurt dat per gat, en hoeveel uur scheelt het per jaar?
+
+48
+00:02:29.942 --> 00:02:32.589
+Optie B kost 13,5 seconden per gat.
+
+49
+00:02:33.270 --> 00:02:36.823
+Het verschil met optie A is 70,5 seconden per gat.
+
+50
+00:02:37.503 --> 00:02:40.731
+Over 10.000 stuks scheelt dat 196 uur per jaar.
+
+51
+00:02:41.689 --> 00:02:45.334
+Daar staan een duurdere boor, een machine met koeling door de spil of een ombouw,
+
+52
+00:02:45.694 --> 00:02:47.227
+en het geleidegat tegenover.
+
+53
+00:02:47.907 --> 00:02:51.251
+Bij 196 uur per jaar is dat meestal snel terugverdiend.
+
+54
+00:02:51.915 --> 00:02:54.249
+Vraag wel of de machine die druk echt haalt,
+
+55
+00:02:54.516 --> 00:02:56.641
+en of de koelvloeistof goed gefilterd wordt.

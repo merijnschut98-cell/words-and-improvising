@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:04.642
+Een vingerfrees draait door een stalen blok, en elke tand neemt een hapje spaan.
+
+2
+00:00:05.291 --> 00:00:08.545
+Hoe dik dat hapje is, hangt af van hoe de tand het materiaal in gaat.
+
+3
+00:00:09.801 --> 00:00:10.585
+Kijk naar één tand.
+
+4
+00:00:11.296 --> 00:00:12.259
+Bij meelopend frezen (climb milling)
+
+5
+00:00:12.283 --> 00:00:14.605
+gaat hij dik het materiaal in en komt hij er dun uit.
+
+6
+00:00:15.620 --> 00:00:17.698
+Bij tegenlopend frezen (conventional milling) is het andersom.
+
+7
+00:00:18.347 --> 00:00:22.330
+De tand begint op nul dikte, schuurt even over het oppervlak en eindigt dik.
+
+8
+00:00:23.004 --> 00:00:27.207
+Op een moderne CNC-machine is meelopend de standaard, met minder warmte,
+
+9
+00:00:27.543 --> 00:00:29.853
+een langere standtijd en een beter oppervlak.
+
+10
+00:00:30.512 --> 00:00:32.578
+Tegenlopend kies je nog op een oude machine
+
+11
+00:00:32.636 --> 00:00:34.842
+met speling in de aandrijving van de tafel.
+
+12
+00:00:35.540 --> 00:00:37.502
+Meelopend kan die tafel naar voren rukken.
+
+13
+00:00:38.797 --> 00:00:41.026
+Zit de frees maar een klein stukje in het materiaal,
+
+14
+00:00:41.293 --> 00:00:43.325
+dan wordt de spaan dunner dan de voeding per tand.
+
+15
+00:00:44.070 --> 00:00:45.069
+Dat is spaanverdunning (chip thinning).
+
+16
+00:00:45.753 --> 00:00:48.644
+De maximale spaandikte volgt uit de voeding per tand,
+
+17
+00:00:48.935 --> 00:00:50.642
+de diameter en de snedebreedte.
+
+18
+00:00:51.653 --> 00:00:54.520
+Bij een frees van 10 millimeter en een snedebreedte van 1
+
+19
+00:00:54.544 --> 00:00:57.736
+millimeter is de spaan nog maar 0,6 keer de voeding per tand.
+
+20
+00:00:58.470 --> 00:01:02.034
+Vul je de waarde uit de catalogus gewoon in, dan schraapt de frees.
+
+21
+00:01:02.699 --> 00:01:05.985
+Dus verhoog je de voeding per tand, tot de echte spaan weer klopt.
+
+22
+00:01:07.285 --> 00:01:11.093
+CAM-software, het programma dat de route van het gereedschap plant,
+
+23
+00:01:11.279 --> 00:01:13.903
+kan een sleuf of kamer frezen met kleine ronde banen.
+
+24
+00:01:14.564 --> 00:01:15.911
+Dat is trochoïdaal frezen (trochoidal milling).
+
+25
+00:01:16.556 --> 00:01:20.956
+De frees zit maar zo’n 5 tot 15 procent van zijn diameter opzij in het materiaal,
+
+26
+00:01:21.304 --> 00:01:23.278
+maar snijdt over bijna zijn hele lengte.
+
+27
+00:01:23.975 --> 00:01:27.098
+Leveranciers noemen het ook adaptief of dynamisch frezen.
+
+28
+00:01:28.070 --> 00:01:31.181
+Omdat elke tand maar kort snijdt, blijven warmte en kracht laag.
+
+29
+00:01:31.911 --> 00:01:34.755
+Zo gebruik je de hele snijkant in plaats van alleen de punt.
+
+30
+00:01:35.455 --> 00:01:38.543
+Met een veel hogere tafelvoeding en een langere standtijd.
+
+31
+00:01:39.869 --> 00:01:41.471
+Wat weegt de procesengineer af?
+
+32
+00:01:42.162 --> 00:01:45.703
+Een volle sleuf in één keer belast de frees rondom en geeft makkelijk trilling.
+
+33
+00:01:46.353 --> 00:01:48.485
+Trochoïdaal haalt vaak meer volume per minuut.
+
+34
+00:01:49.175 --> 00:01:50.418
+Maar het programma wordt langer,
+
+35
+00:01:50.697 --> 00:01:52.810
+en de machine moet snel kunnen versnellen in de bochten.
+
+36
+00:01:53.800 --> 00:01:55.658
+Goede vragen bij een strategiekeuze.
+
+37
+00:01:56.363 --> 00:01:58.523
+Is de voeding gecorrigeerd voor de snedebreedte?
+
+38
+00:01:59.246 --> 00:02:00.802
+Hoeveel van de snijlengte gebruiken we?
+
+39
+00:02:01.542 --> 00:02:04.561
+En wat zegt het verspaningsvolume, niet de tafelvoeding,
+
+40
+00:02:04.898 --> 00:02:06.373
+van de oude en de nieuwe aanpak?
+
+41
+00:02:07.637 --> 00:02:10.029
+In het voorbeeld freest een vingerfrees van 10 millimeter
+
+42
+00:02:10.075 --> 00:02:12.989
+met 4 tanden op 6.000 toeren een kamer in staal,
+
+43
+00:02:13.326 --> 00:02:15.950
+trochoïdaal, met 1 millimeter snedebreedte.
+
+44
+00:02:16.649 --> 00:02:19.575
+De catalogus geeft 0,05 millimeter per tand,
+
+45
+00:02:19.865 --> 00:02:23.023
+en dat geeft een tafelvoeding van 1.200 millimeter per minuut.
+
+46
+00:02:24.017 --> 00:02:28.348
+Maar bij 1 millimeter snedebreedte is de echte spaan 0,6 keer de voeding per tand,
+
+47
+00:02:28.719 --> 00:02:30.344
+maar 0,03 millimeter dik.
+
+48
+00:02:31.022 --> 00:02:32.775
+De frees schraapt en slijt snel.
+
+49
+00:02:33.795 --> 00:02:36.233
+Welke voeding per tand en tafelvoeding geven
+
+50
+00:02:36.256 --> 00:02:38.636
+weer een echte spaan van 0,05 millimeter?
+
+51
+00:02:39.296 --> 00:02:42.408
+De voeding per tand moet omhoog naar 0,083 millimeter.
+
+52
+00:02:43.068 --> 00:02:46.036
+De tafelvoeding wordt dan 2.000 millimeter per minuut,
+
+53
+00:02:46.280 --> 00:02:48.823
+zo’n 67 procent sneller dan eerst.
+
+54
+00:02:49.789 --> 00:02:53.535
+Dat voelt eng voor de operator, maar de frees snijdt nu echt en gaat langer mee.
+
+55
+00:02:54.187 --> 00:02:57.902
+Probeer het op één kamer, kijk naar de spanen en de spilbelasting,
+
+56
+00:02:58.297 --> 00:03:02.349
+en leg de nieuwe waarden vast in de gereedschapsbibliotheek van de CAM-software.

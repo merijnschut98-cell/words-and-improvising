@@ -499,7 +499,7 @@ const spec = {
         say: { nl: 'Stap drie: het bewerkingscentrum, voor wat niet rond is. Hier is het andersom. Bij {t:Frezen|frezen} draait de frees.',
           en: 'Step three: the machining centre, for what is not round. Here it is the other way round. In {t:Milling|milling} the cutter spins.' } },
       { nl: 'De tafel schuift de vastgeklemde as onder de frees door.', en: 'The table moves the clamped shaft under the cutter.', cues: ['mill'], points: ['t3.1'],
-        say: { nl: 'Het werkstuk zit vast op de tafel, en schuift onder de frees door. Zo maak je vlakken, kamers, sleuven en contouren: uitsparingen en gebogen omtrekken.',
+        say: { nl: 'Het werkstuk zit vast op de tafel, en schuift onder de frees door. Zo maak je vlakken, kamers, sleuven en contouren. Dat zijn uitsparingen en gebogen omtrekken.',
           en: 'The part is clamped on the table, and moves under the cutter. That is how you make flat faces, pockets, slots and contours: recesses and curved outlines.' } },
       { nl: 'Zo ontstaat een {t:Spiebaan|spiebaan}: een sleuf van {n:10} mm breed.', en: 'That cuts a {t:Keyway|keyway}: a slot {n:10} mm wide.', cue: { Spiebaan: 'key' }, read: { nl: '3 frezen · {n:3} min', en: '3 mill · {n:3} min' }, points: ['t3.2', 'ex.text.1'],
         say: { nl: 'Hier freest hij een {t:Spiebaan|spiebaan}: een sleuf van {n:10} millimeter breed, in {n:3} minuten.',

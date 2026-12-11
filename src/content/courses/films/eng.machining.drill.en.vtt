@@ -1,0 +1,185 @@
+WEBVTT
+
+1
+00:00:00.833 --> 00:00:02.621
+Almost every part has holes.
+
+2
+00:00:03.361 --> 00:00:05.474
+For bolts, pins, oil or cables.
+
+3
+00:00:06.222 --> 00:00:08.219
+The standard tool is the twist drill.
+
+4
+00:00:08.902 --> 00:00:11.538
+That is a rod with two cutting edges at the point
+
+5
+00:00:11.607 --> 00:00:14.208
+and two grooves that run round it like a spiral.
+
+6
+00:00:14.887 --> 00:00:18.881
+On a flat surface it slides a fraction sideways before it bites.
+
+7
+00:00:19.614 --> 00:00:21.170
+That is called drill wander.
+
+8
+00:00:22.208 --> 00:00:24.960
+So first you make a short dimple with a centre drill.
+
+9
+00:00:25.648 --> 00:00:28.226
+That is a short, stiff drill with a broad point.
+
+10
+00:00:29.037 --> 00:00:32.207
+In it, the twist drill finds its place straight away.
+
+11
+00:00:32.936 --> 00:00:36.756
+On CNC machines they often use an NC spot drill for this.
+
+12
+00:00:37.526 --> 00:00:38.849
+The idea is the same.
+
+13
+00:00:40.148 --> 00:00:41.321
+Then the twist drill.
+
+14
+00:00:42.020 --> 00:00:44.551
+Along each flute the chips turn their way out.
+
+15
+00:00:45.612 --> 00:00:49.199
+The spindle speed follows from the cutting speed and the diameter,
+
+16
+00:00:49.362 --> 00:00:50.419
+just as in turning.
+
+17
+00:00:51.114 --> 00:00:56.733
+An HSS drill runs in ordinary mild steel at about 20 to 30 metres per minute.
+
+18
+00:00:57.486 --> 00:01:00.795
+A carbide drill at about 80 to 120.
+
+19
+00:01:01.854 --> 00:01:05.732
+An HSS drill of 8 millimetres at 25 metres per
+
+20
+00:01:05.790 --> 00:01:09.656
+minute turns at 995 revolutions per minute.
+
+21
+00:01:10.395 --> 00:01:12.984
+Whoever leaves one speed for all drills burns
+
+22
+00:01:13.030 --> 00:01:15.515
+the thick ones and lets the thin ones rub.
+
+23
+00:01:16.792 --> 00:01:17.941
+The point is a cone.
+
+24
+00:01:18.649 --> 00:01:20.867
+The angle of that cone is the point angle.
+
+25
+00:01:21.559 --> 00:01:26.946
+On ordinary drills of high-speed steel, HSS, that is 118 degrees.
+
+26
+00:01:27.664 --> 00:01:30.739
+Drills of carbide cost more, but drill much faster.
+
+27
+00:01:31.437 --> 00:01:33.605
+Carbide is a much harder tool material.
+
+28
+00:01:34.876 --> 00:01:36.443
+A hole is not just a hole.
+
+29
+00:01:37.111 --> 00:01:40.814
+On the drawing it can be a through hole or a blind hole, with a bottom.
+
+30
+00:01:41.487 --> 00:01:44.679
+It can be a hole for a thread, or a fitted hole for a pin,
+
+31
+00:01:44.842 --> 00:01:46.734
+with a tolerance of a few hundredths.
+
+32
+00:01:47.778 --> 00:01:50.042
+A drilled hole is cheap but not precise.
+
+33
+00:01:50.807 --> 00:01:54.243
+It is a few hundredths too big, and the position shifts a little.
+
+34
+00:01:54.908 --> 00:01:57.531
+For anything tighter, a second tool follows.
+
+35
+00:01:58.306 --> 00:02:01.023
+So always read what the drawing says at the hole.
+
+36
+00:02:02.320 --> 00:02:05.896
+In the example a steel plate gets four through holes for bolts,
+
+37
+00:02:06.070 --> 00:02:10.330
+of 8 millimetres and 20 millimetres deep, on a machining centre.
+
+38
+00:02:11.331 --> 00:02:13.700
+First spotting, a few seconds per hole.
+
+39
+00:02:14.360 --> 00:02:19.585
+Then drilling with an HSS twist drill of 8 millimetres at 25 metres per minute,
+
+40
+00:02:19.654 --> 00:02:22.255
+so 995 revolutions.
+
+41
+00:02:23.009 --> 00:02:27.862
+The feed is 0.15 millimetres per revolution, from the supplier’s table.
+
+42
+00:02:28.511 --> 00:02:33.561
+That gives 149 millimetres per minute and about 8 seconds per hole.
+
+43
+00:02:34.519 --> 00:02:37.863
+A carbide drill at 100 metres per minute reaches
+
+44
+00:02:37.921 --> 00:02:43.587
+3,980 revolutions and 597 millimetres per minute,
+
+45
+00:02:43.680 --> 00:02:44.992
+2 seconds per hole.
+
+46
+00:02:45.623 --> 00:02:48.583
+Four times faster, but the drill costs a lot more.
