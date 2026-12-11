@@ -418,4 +418,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Lesson question lint: pm.stuck, pm.outside | sonnet | 35 | 10 min | 201k | 286 → 69 findings; ~95 questions; merged after review |
 | 2026-12-11 | Review: lint pm.stuck, pm.outside | sonnet | 29 | 6.8 min | 179k | merge after 15 fixes (defensible distractors, nl/en stem mismatch, giveaways) |
 | 2026-12-11 | Lesson calc items to reasoning: eng.flow, eng.cost | sonnet | 31 | 10.3 min | 163k | 20 of 30 lessons within the cap; 10 pinned slots wait for the micro split; merged after review |
-| 2026-12-11 | Review: calc rewrite eng.flow, eng.cost | sonnet | ? | ? | ? | merge after fixes: keys spread over positions, lengths evened, 2 setups anchored in the lesson, defensible distractors replaced |
+| 2026-12-11 | Review: calc rewrite eng.flow, eng.cost | sonnet | 27 | 8.3 min | 188k | merge after fixes: keys spread over positions, lengths evened, 2 setups anchored in the lesson, defensible distractors replaced |
