@@ -526,26 +526,52 @@ export default {
           why: 'Budgets have grown faster than the number of qualified people who can prepare and build the work.',
         },
       ],
-      teach: [
-        'Heat pumps, electric cars, solar panels and electrifying industry mean many neighbourhoods and MV feeders (cable routes from a substation) need reinforcement: a heavier cable, an extra transformer or a new station. That comes on top of new connections and replacing old assets.\n\nThe investment plans of late 2025 go up to about 15 billion euros a year, yet over 400 of just over 900 larger projects are already running late. Money is rarely the limit; people are.',
-        'Netbeheer Nederland, the sector association, estimates that operators and contractors need about 30,000 extra technicians by 2030; with a scale-up plan (late 2025) they aim to recruit 5,000 extra. Figures differ by source, the direction does not.\n\nMeanwhile many regions have grid congestion: at peak moments the grid would have to carry more than it safely can. Large new or bigger connections then go on a queue for transport capacity until the reinforcement is done.',
-        'When work exceeds capacity, the question is not whether work waits but which. Safety and legal duties come first.\n\nFor the queue, the default is first come, first served. With social prioritisation, projects that relieve congestion go first, then safety (such as hospitals, emergency services and defence), then basic needs (such as housing and education). A court annulled the first framework in March 2025; the revised one keeps that order, and since 1 July 2026 there is one queue for small and large consumption.',
-        'Bundling: open a street once and do everything in it: LV reinforcement, new connections, replacing old cable, sometimes gas mains and municipal works too.\n\nIt saves digging, switching, permits and disruption for residents. The cost is more coordination and a longer run-up to align everyone. A typical failure: one party’s permit is late and the whole bundle waits.',
-        'A standard design is a fixed design for a common case: a standard MV station, standard LV feeder layouts, standard switching plans. Less design per job, faster checks, simpler training, bulk buying.\n\nEngineers push back that every situation is different. The answer: a standard for the 80%, a clear route for exceptions. And watch hands-on time: if 50% of a technician’s day is real work and that rises to 60%, you get 20% more output.',
+      parts: [
+        {
+          id: 'scale',
+          title: 'The task and the people shortage',
+          teach: [
+            'Heat pumps, electric cars, solar panels and electrifying industry mean many neighbourhoods and MV feeders (cable routes from a substation) need reinforcement: a heavier cable, an extra transformer or a new station. That comes on top of new connections and replacing old assets.\n\nThe investment plans of late 2025 go up to about 15 billion euros a year, yet over 400 of just over 900 larger projects are already running late. Money is rarely the limit; people are.',
+            'Netbeheer Nederland, the sector association, estimates that operators and contractors need about 30,000 extra technicians by 2030; with a scale-up plan (late 2025) they aim to recruit 5,000 extra. Figures differ by source, the direction does not.\n\nMeanwhile many regions have grid congestion: at peak moments the grid would have to carry more than it safely can. Large new or bigger connections then go on a queue for transport capacity until the reinforcement is done.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'priority',
+          title: 'Priorities when work does not fit',
+          teach: [
+            'When work exceeds capacity, the question is not whether work waits but which. Safety and legal duties come first.\n\nFor the queue, the default is first come, first served. With social prioritisation, projects that relieve congestion go first, then safety (such as hospitals, emergency services and defence), then basic needs (such as housing and education). A court annulled the first framework in March 2025; the revised one keeps that order, and since 1 July 2026 there is one queue for small and large consumption.',
+          ],
+          ask: ['r3', 'r0'],
+        },
+        {
+          id: 'bundling',
+          title: 'Bundling in one street',
+          teach: [
+            'Bundling: open a street once and do everything in it: LV reinforcement, new connections, replacing old cable, sometimes gas mains and municipal works too.\n\nIt saves digging, switching, permits and disruption for residents. The cost is more coordination and a longer run-up to align everyone. A typical failure: one party’s permit is late and the whole bundle waits.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'standard',
+          title: 'Standard designs and hands-on time',
+          teach: [
+            'A standard design is a fixed design for a common case: a standard MV station, standard LV feeder layouts, standard switching plans. Less design per job, faster checks, simpler training, bulk buying.\n\nEngineers push back that every situation is different. The answer: a standard for the 80%, a clear route for exceptions. And watch hands-on time: if 50% of a technician’s day is real work and that rises to 60%, you get 20% more output.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A region has 120 technicians with 1,300 productive hours each per year. Next year’s portfolio needs 210,000 hours. The regional director wants to start all congestion projects this year.\n\nThe capacity is 156,000 hours. That is 54,000 hours short, about 26% of the demand.\n\nThe levers: raising hands-on time from 50% to 60% of the day gives 20% more, about 31,000 hours. Bundling and standard designs might save another 10% on reinforcement work. Even then a gap remains, so the director has to choose openly, using the priority rules, which projects start next year, and tell customers honestly. Starting everything means finishing little.',
+          },
+          ask: ['r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A region has 120 technicians with 1,300 productive hours each per year. Next year’s portfolio needs 210,000 hours. The regional director wants to start all congestion projects this year.\n\nCapacity: 120 × 1,300 = 156,000 hours. Shortfall: 210,000 − 156,000 = 54,000 hours, about 26% of the demand.\n\nThe levers: raising hands-on time from 50% to 60% of the day gives 20% more, about 31,000 hours. Bundling and standard designs might save another 10% on reinforcement work. Even then a gap remains, so the director has to choose openly, using the priority rules, which projects start next year, and tell customers honestly. Starting everything means finishing little.',
-      },
       said: 'What engineers say: “We can’t hire our way out of this alone. If we open that street, we do everything in it in one go.”',
       recall: [
         {
-          q: 'A region has 80 technicians with 1,200 productive hours each per year. The year’s work needs 120,000 hours. What percentage of the work can they cover?',
-          number: 80,
-          tolerance: 1,
-          unit: '%',
-          hint: 'First work out the available hours: technicians times hours each. Divide that by the hours needed.',
-          why: '80 × 1,200 = 96,000 hours; 96,000 / 120,000 = 80%.',
+          q: 'A region starts all congestion projects at once, while technician hours fall short. What is the most likely consequence?',
+          options: ['The work is finished sooner, because technicians do more at the same time', 'The priority rules lapse, because no choice is needed any more', 'Little gets finished: much has been started, but nothing is done quickly', 'The work gets cheaper through bundling'],
+          answer: 'Little gets finished: much has been started, but nothing is done quickly',
+          why: 'Starting is not finishing. With too few hours, much stays half done; choosing which projects start next year, using the priority rules, delivers more.',
         },
         {
           q: 'What is the main cost of bundling work in one street?',
@@ -564,6 +590,26 @@ export default {
           options: ['So choices don’t go to whoever pushes hardest', 'Because it reduces the total amount of work in the region', 'So technicians choose their own jobs per week', 'Because customers then stop complaining to the operator'],
           answer: 'So choices don’t go to whoever pushes hardest',
           why: 'Something waits anyway; explicit rules decide what, in a way you can explain.',
+        },
+        {
+          q: 'Which developments call for more reinforcement and new connections on the grid? Select all that apply.',
+          kind: 'all',
+          options: ['More heat pumps in housing estates', 'More electric cars and charging hubs', 'Electrification of industry', 'A drop in the number of new connections'],
+          answers: ['More heat pumps in housing estates', 'More electric cars and charging hubs', 'Electrification of industry'],
+          why: 'Heat pumps, electric cars, solar panels and the electrification of industry all call for more grid. A falling number of new connections would shrink the work, but that is not what is happening.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each lever to what it delivers.',
+          kind: 'match',
+          pairs: [
+            ['Bundling', 'Digging, switching and permits once'],
+            ['Standard design', 'Less design work per job and faster checking'],
+            ['More hands-on time', 'More work with the same people'],
+            ['Priority rules', 'A choice you can explain of which work has to wait'],
+          ],
+          why: 'Each lever takes a different bite of the shortfall: bundling saves digging and switching, standards save design, hands-on time adds output, and priority rules explain what waits.',
         },
       ],
       situation: {
@@ -598,17 +644,52 @@ export default {
           why: 'Crews and materials can be ready while the job waits weeks for a moment when someone authorised can switch that section off and on.',
         },
       ],
-      teach: [
-        'A switching plan is the step-by-step script to take part of the grid out of service, make it safe to work on, and bring it back.\n\nEach step says which switch, in which station, open or close, by whom, in what order, and what to check after. Order matters: the wrong order can drop customers, or make a switch break a current it was not built for. A load-break switch may interrupt normal load current; a disconnector may only open when no current flows.',
-        'Every plan follows the five safety rules (EN 50110): disconnect; secure against reconnection with a lock and a tag; verify absence of voltage with a tested voltage detector; earth and short-circuit; protect against adjacent live parts.\n\nEarthing comes only after the test has proved the part dead. It connects the conductors to earth and to each other, so a mistaken switch-on trips the protection instead of hurting the crew. The module Switchgear and protection works the rules out.',
-        'In the Netherlands the work follows NEN 3140 for low voltage and NEN 3840 for high voltage (above 1 kV, so MV too); grid operators add their sector rules, the BEI.\n\nThe IV (person in control of the installation) is responsible for the installation and gives permission for work on it. The WV (person in control of the work) leads the job on site and is responsible for the crew’s safety. Everyone who switches is appointed in writing; see Safety on the floor and in the substation.',
-        'The approval chain. A work preparer or switching specialist writes the plan; a second qualified person checks it. The control room releases it and puts it in the switching calendar. Customers who lose power are told in advance.\n\nOn the day, the switching technician carries out each step and reports it to the control room, which keeps its live picture of the grid right. A step done but not reported is a classic near miss: the picture no longer matches the grid.',
-        'Why it becomes a bottleneck: few technicians are authorised to switch, the control room can handle only so many planned switching jobs a day, and interruptions must be announced. Crew ready, material on site, no switching slot until week 14.\n\nRemedies: bundle jobs into one outage, standard plans for standard situations, train more switching staff, plan switching slots as seriously as crews. Ask a planner: “When is the switching plan approved, compared with the job date?”',
+      parts: [
+        {
+          id: 'script',
+          title: 'The switching plan as a script',
+          teach: [
+            'A switching plan is the step-by-step script to take part of the grid out of service, make it safe to work on, and bring it back.\n\nEach step says which switch, in which station, open or close, by whom, in what order, and what to check after. Order matters: the wrong order can drop customers, or make a switch break a current it was not built for. A load-break switch may interrupt normal load current; a disconnector may only open when no current flows.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rules',
+          title: 'The five safety rules',
+          teach: [
+            'Every plan follows the five safety rules (EN 50110): disconnect; secure against reconnection with a lock and a tag; verify absence of voltage with a tested voltage detector; earth and short-circuit; protect against adjacent live parts.\n\nEarthing comes only after the test has proved the part dead. It connects the conductors to earth and to each other, so a mistaken switch-on trips the protection instead of hurting the crew. The module Switchgear and protection works the rules out.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'roles',
+          title: 'Standards and roles: IV and WV',
+          teach: [
+            'In the Netherlands the work follows NEN 3140 for low voltage and NEN 3840 for high voltage (above 1 kV, so MV too); grid operators add their sector rules, the BEI.\n\nThe IV (person in control of the installation) is responsible for the installation and gives permission for work on it. The WV (person in control of the work) leads the job on site and is responsible for the crew’s safety. Everyone who switches is appointed in writing; see Safety on the floor and in the substation.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'approval',
+          title: 'The approval chain',
+          teach: [
+            'The approval chain. A work preparer or switching specialist writes the plan; a second qualified person checks it. The control room releases it and puts it in the switching calendar. Customers who lose power are told in advance.\n\nOn the day, the switching technician carries out each step and reports it to the control room, which keeps its live picture of the grid right. A step done but not reported is a classic near miss: the picture no longer matches the grid.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'bottleneck',
+          title: 'Switching as a bottleneck',
+          teach: [
+            'Why it becomes a bottleneck: few technicians are authorised to switch, the control room can handle only so many planned switching jobs a day, and interruptions must be announced. Crew ready, material on site, no switching slot until week 14.\n\nRemedies: bundle jobs into one outage, standard plans for standard situations, train more switching staff, plan switching slots as seriously as crews. Ask a planner: “When is the switching plan approved, compared with the job date?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A region has 6 switching technicians. For planned work each does 2 switching jobs a day, 4 days a week; the fifth day is fault duty. Next quarter (12 weeks) the planning holds 700 jobs that need a section switched off. Each job needs 2 switching slots: one to switch off, one to switch back on.\n\nThe capacity is 576 switching slots. The demand is 1,400, more than twice as much (2.4 times). The quarter plan cannot happen as written, whatever the crews do.\n\nSo: make switching the constraint in the planning, so crews are scheduled to switching slots and not the other way round. Look for jobs on the same sections; each pair that shares one outage saves 2 slots. And decide openly which jobs move to next quarter.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A region has 6 switching technicians. For planned work each does 2 switching jobs a day, 4 days a week; the fifth day is fault duty. Next quarter (12 weeks) the planning holds 700 jobs that need a section switched off. Each job needs 2 switching slots: one to switch off, one to switch back on.\n\nCapacity: 6 × 2 × 4 × 12 = 576 switching slots. Demand: 700 × 2 = 1,400, 2.4 times capacity. The quarter plan cannot happen as written, whatever the crews do.\n\nSo: make switching the constraint in the planning, so crews are scheduled to switching slots and not the other way round. Look for jobs on the same sections; each pair that shares one outage saves 2 slots. And decide openly which jobs move to next quarter.',
-      },
       said: 'What engineers say: “The crew’s there, the transformer’s there, but there’s no switching slot until week 14.”',
       recall: [
         {
@@ -618,12 +699,10 @@ export default {
           why: 'Disconnect, lock it so nobody switches it back on, then prove it is dead. Only then earth and short-circuit (rule 4) and cover adjacent live parts (rule 5).',
         },
         {
-          q: 'A team has 4 switching technicians, each doing 2 slots a day, 5 days a week. Each job needs 2 slots (off and back on). How many jobs a week can they handle at most?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'jobs',
-          hint: 'First work out the switching slots per week, then divide by the slots per job.',
-          why: '4 × 2 × 5 = 40 slots a week; 40 / 2 = 20 jobs.',
+          q: 'A switching technician carries out a step of the switching plan but does not report it back to the control room. What is the consequence?',
+          options: ['The control room’s picture of the grid no longer matches the grid', 'The job does not count towards the weekly plan', 'The switching technician has to redo the step under supervision', 'The switching plan has to be approved again'],
+          answer: 'The control room’s picture of the grid no longer matches the grid',
+          why: 'The control room works with its live picture of the grid. A step done but not reported makes that picture differ from reality: a classic near-miss.',
         },
         {
           q: 'A region has ten jobs on the same MV ring and switching technicians are scarce. Why bundle as many jobs as possible into one outage?',
@@ -636,6 +715,26 @@ export default {
           options: ['The operator on duty in the control room', 'The asset manager of the region', 'The installer who works for the customer', 'The person in control of the work (WV)'],
           answer: 'The person in control of the work (WV)',
           why: 'The person in control of the installation (IV) gives permission; the person in control of the work (WV) leads the job itself.',
+        },
+        {
+          q: 'What does each step of a switching plan say? Select all that apply.',
+          kind: 'all',
+          options: ['Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards', 'What the job costs the customer'],
+          answers: ['Which switch, in which station', 'Whether it has to be open or closed', 'What to check afterwards'],
+          why: 'Each step names the switch and the station, open or close, by whom and in what order, and what to check afterwards. The cost to the customer is not in the switching plan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each step of the approval chain to who does it.',
+          kind: 'match',
+          pairs: [
+            ['Writing the plan', 'A work preparer or switching specialist'],
+            ['Checking the plan', 'A second authorised person'],
+            ['Releasing the plan', 'The control room'],
+            ['Carrying out and reporting the steps', 'The switching technician'],
+          ],
+          why: 'A work preparer or switching specialist writes the plan, a second authorised person checks it and the control room releases it. The switching technician carries out the steps and reports them back.',
         },
       ],
       situation: {
@@ -670,28 +769,61 @@ export default {
           why: 'According to the ACM at least 3 working days for small consumers; large consumers on a distribution grid at least 10 working days.',
         },
       ],
-      teach: [
-        'Field work is planned in layers. A year plan with projects and budgets, a quarter plan that shares out capacity and switching slots, a rolling plan of about six weeks, and the weekly schedule: which crew does which job on which day.\n\nA job only enters the weekly schedule once it has passed the readiness check. Then a frozen week applies: next week’s plan only changes for a real emergency, so crews, switching technicians and customers can rely on it.',
-        'A planned interruption is a moment when customers are without power because work is being done. Small consumers must hear of it at least 3 working days ahead according to the ACM, large consumers at least 10 working days. Planned maintenance does not earn customers outage compensation.\n\nIn practice it is a letter or message, sometimes a generator for a care home. If the job moves after that notice, it starts again: a second letter and an angry customer.',
-        'Break-in work pushes into the weekly schedule: faults, dangerous situations, a customer who has waited for months and escalates. Some operators keep separate fault crews, others a fixed reserve in every crew.\n\nWithout such a buffer, every fault blows up a planned job, announced interruption included. The module Maintenance covers the same logic for factories: planning separate from breakdown work, and a weekly schedule loaded to the available hours.',
-        'Schedule compliance is the share of scheduled jobs done as scheduled. A high number does not mean everyone worked hard, but that the plan matched what could be done. For every job not done, count the reason: not ready, switching slot dropped, break-in work, weather, customer not home.\n\nWhat experts argue about: who makes the plan. Crew leaders know the work, a central planner sees switching slots and materials. It often works best together, in a short weekly meeting.',
-        'A typical failure: loading the schedule to 100% of the hours. Then it breaks at the first fault, and crews learn that the plan is not serious.\n\nAnother failure: counting how many jobs were finished without looking at why the rest failed. Then every problem looks like a crew that is too slow. Ask a crew leader: “Which job last week didn’t happen, and did you know that on Monday?”',
+      parts: [
+        {
+          id: 'layers',
+          title: 'Layers and the frozen week',
+          teach: [
+            'Field work is planned in layers. A year plan with projects and budgets, a quarter plan that shares out capacity and switching slots, a rolling plan of about six weeks, and the weekly schedule: which crew does which job on which day.\n\nA job only enters the weekly schedule once it has passed the readiness check. Then a frozen week applies: next week’s plan only changes for a real emergency, so crews, switching technicians and customers can rely on it.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'notice',
+          title: 'Announced interruptions',
+          teach: [
+            'A planned interruption is a moment when customers are without power because work is being done. Small consumers must hear of it at least 3 working days ahead according to the ACM, large consumers at least 10 working days. Planned maintenance does not earn customers outage compensation.\n\nIn practice it is a letter or message, sometimes a generator for a care home. If the job moves after that notice, it starts again: a second letter and an angry customer.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'breakin',
+          title: 'Break-in work and a buffer',
+          teach: [
+            'Break-in work pushes into the weekly schedule: faults, dangerous situations, a customer who has waited for months and escalates. Some operators keep separate fault crews, others a fixed reserve in every crew.\n\nWithout such a buffer, every fault blows up a planned job, announced interruption included. The module Maintenance covers the same logic for factories: planning separate from breakdown work, and a weekly schedule loaded to the available hours.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'compliance',
+          title: 'Reading schedule compliance',
+          teach: [
+            'Schedule compliance is the share of scheduled jobs done as scheduled. A high number does not mean everyone worked hard, but that the plan matched what could be done. For every job not done, count the reason: not ready, switching slot dropped, break-in work, weather, customer not home.\n\nWhat experts argue about: who makes the plan. Crew leaders know the work, a central planner sees switching slots and materials. It often works best together, in a short weekly meeting.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'traps',
+          title: 'Typical planning mistakes',
+          teach: [
+            'A typical failure: loading the schedule to 100% of the hours. Then it breaks at the first fault, and crews learn that the plan is not serious.\n\nAnother failure: counting how many jobs were finished without looking at why the rest failed. Then every problem looks like a crew that is too slow. Ask a crew leader: “Which job last week didn’t happen, and did you know that on Monday?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A Liander region scheduled 220 jobs for 30 crews last week. 154 were done as scheduled.\n\nThe other 66: 24 not ready (permit or material missing), 18 because the switching slot was dropped, 14 due to break-in work after faults, 10 because the customer or the site could not be reached. For 31 of the 66 the interruption had already been announced.',
+            ask: 'What would you do next?',
+            reveal: 'Schedule compliance was 70%. Of the misses, 42 (24 not ready and 18 because of the switching slot), almost two thirds, were fixed before the week began: that is readiness and switching, not pace.\n\nSo: enforce that a job only enters the week with permit, material and a confirmed switching slot. For the 14 break-in jobs, a fixed reserve in the plan. And the 31 announced interruptions that moved: customers got a second letter; measure that separately, because it is the most expensive kind of failure.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A Liander region scheduled 220 jobs for 30 crews last week. 154 were done as scheduled.\n\nThe other 66: 24 not ready (permit or material missing), 18 because the switching slot was dropped, 14 due to break-in work after faults, 10 because the customer or the site could not be reached. For 31 of the 66 the interruption had already been announced.',
-        ask: 'What would you do next?',
-        reveal: 'Schedule compliance: 154 / 220 = 70%. Of the misses, 24 + 18 = 42, almost two thirds, were fixed before the week began: that is readiness and switching, not pace.\n\nSo: enforce that a job only enters the week with permit, material and a confirmed switching slot. For the 14 break-in jobs, a fixed reserve in the plan. And the 31 announced interruptions that moved: customers got a second letter; measure that separately, because it is the most expensive kind of failure.',
-      },
       said: 'What engineers say: “The letter to the customers has gone, but the switching slot is out. Now we call all 80 addresses again.”',
       recall: [
         {
-          q: 'A region scheduled 220 jobs in a week. 176 were done as scheduled. What is the schedule compliance, in percent?',
-          number: 80,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Divide the jobs done as scheduled by the jobs scheduled, and multiply by a hundred.',
-          why: '176 / 220 = 0.8 = 80%.',
+          q: 'A manager sees that the schedule compliance of a region is high. What can he safely conclude from that?',
+          options: ['That the plan matched what was possible, not necessarily that the crews worked harder', 'That the crews worked harder than in other regions', 'That there was little break-in work and no faults', 'That the customers are satisfied with the planning'],
+          answer: 'That the plan matched what was possible, not necessarily that the crews worked harder',
+          why: 'Schedule compliance says how many of the scheduled jobs were done as planned. A high figure shows that the plan matched what was possible, not that everyone worked hard.',
         },
         {
           q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
@@ -710,6 +842,26 @@ export default {
           options: ['A fixed reserve or separate fault crews in the plan', 'Loading the weekly schedule to 100% of the hours', 'Finishing the planned jobs first, then handling faults', 'No longer announcing planned interruptions to customers'],
           answer: 'A fixed reserve or separate fault crews in the plan',
           why: 'Break-in work comes anyway; with a buffer it need not blow up a planned job.',
+        },
+        {
+          q: 'A region wants its weekly plan to become reliable. Which habits undermine that? Select all that apply.',
+          kind: 'all',
+          options: ['Filling the weekly plan to 100% of the hours', 'Counting how many jobs are done, without looking at why the rest was not', 'Planning a reserve for break-in work', 'Putting a job in the weekly plan once the readiness check is passed'],
+          answers: ['Filling the weekly plan to 100% of the hours', 'Counting how many jobs are done, without looking at why the rest was not'],
+          why: 'A plan of 100% breaks at the first fault, and without the reason for the missed jobs every problem looks like a slow crew. A reserve and a readiness check make the plan reliable.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the planning layers in order, from coarse to fine.',
+          kind: 'order',
+          items: [
+            'Annual plan with projects and budgets',
+            'Quarter plan that allocates capacity and switching slots',
+            'Rolling plan of about six weeks',
+            'Weekly plan: which crew does which job on which day',
+          ],
+          why: 'The annual plan is the coarsest, followed by the quarter plan, the rolling plan of about six weeks and the weekly plan. The frozen week applies to the weekly plan.',
         },
       ],
       situation: {
@@ -743,28 +895,61 @@ export default {
           why: 'Field work is spread out: driving between jobs, waiting for a permit or switching slot and missing material eat up the day.',
         },
       ],
-      teach: [
-        'Wrench time is the share of a technician’s shift spent on actual hands-on work. In field work it is often around half or less: the rest goes on travel, waiting for a switching technician or the customer, fetching materials, looking for drawings and admin.\n\nWith a shortage of tens of thousands of technicians, every percent gained is a technician you need not find. Going from 45% to 55% hands-on work is 22% more work with the same people.',
-        'You measure it with work sampling: noting at random moments what a technician is doing. Do it together with the crew and anonymously; it is about the obstacles, not the people.\n\nExperts argue about this: technicians quickly feel measuring as control, and unions watch closely. It helps when the first result fixes something the technicians themselves were annoyed by, such as waiting at the stores.',
-        'The familiar wastes in the field and their remedies. Travel: bundle jobs by area. Waiting on site: the readiness check and switching slots that are fixed. Missing material: kitting, the parts for a job collected beforehand in one labelled kit, set out overnight by the stores or a logistics partner.\n\nSearching: drawings and the switching plan digital on the tablet. Rework: standard work for the ten most common jobs, such as a house connection or an LV joint.',
-        'Much of the work is done by contractors, often under a framework agreement: a long-term contract with a contractor for a stream of jobs at agreed terms. Lean only works there if the operator hands over jobs that are ready; a contractor standing at a job that isn’t ready bills hours and loses motivation.\n\nMaking more people multi-skilled helps too: a technician who may switch or do a simple measurement himself need not wait for a colleague.',
-        'A short daily start-up per crew, 10 to 15 minutes at the start of the shift: what do we do today, what went wrong yesterday, what do we need? Problems the crew cannot solve go up the same day to the crew leader and the planning. That is how tiered meetings work; the module Performance management covers the board and the rhythm.\n\nThe last-minute risk assessment at the job stays, whatever is sped up. Safety is not waste.',
+      parts: [
+        {
+          id: 'wrench',
+          title: 'Wrench time',
+          teach: [
+            'Wrench time is the share of a technician’s shift spent on actual hands-on work. In field work it is often around half or less: the rest goes on travel, waiting for a switching technician or the customer, fetching materials, looking for drawings and admin.\n\nWith a shortage of tens of thousands of technicians, every percent gained is a technician you need not find. Going from 45% to 55% hands-on work is 22% more work with the same people.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sampling',
+          title: 'Measuring with work sampling',
+          teach: [
+            'You measure it with work sampling: noting at random moments what a technician is doing. Do it together with the crew and anonymously; it is about the obstacles, not the people.\n\nExperts argue about this: technicians quickly feel measuring as control, and unions watch closely. It helps when the first result fixes something the technicians themselves were annoyed by, such as waiting at the stores.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'waste',
+          title: 'Waste and remedies',
+          teach: [
+            'The familiar wastes in the field and their remedies. Travel: bundle jobs by area. Waiting on site: the readiness check and switching slots that are fixed. Missing material: kitting, the parts for a job collected beforehand in one labelled kit, set out overnight by the stores or a logistics partner.\n\nSearching: drawings and the switching plan digital on the tablet. Rework: standard work for the ten most common jobs, such as a house connection or an LV joint.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'contractors',
+          title: 'Contractors and framework contracts',
+          teach: [
+            'Much of the work is done by contractors, often under a framework agreement: a long-term contract with a contractor for a stream of jobs at agreed terms. Lean only works there if the operator hands over jobs that are ready; a contractor standing at a job that isn’t ready bills hours and loses motivation.\n\nMaking more people multi-skilled helps too: a technician who may switch or do a simple measurement himself need not wait for a colleague.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'start',
+          title: 'The daily start and the LMRA',
+          teach: [
+            'A short daily start-up per crew, 10 to 15 minutes at the start of the shift: what do we do today, what went wrong yesterday, what do we need? Problems the crew cannot solve go up the same day to the crew leader and the planning. That is how tiered meetings work; the module Performance management covers the board and the rhythm.\n\nThe last-minute risk assessment at the job stays, whatever is sped up. Safety is not waste.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An Enexis contractor has 120 technicians, each about 1,600 hours a year on the job. Work sampling shows: 45% hands-on, 20% travel, 15% waiting on site, 10% fetching and searching for material, 10% other.\n\nThe region is considering recruiting 20 extra technicians, which takes years.',
+            ask: 'What would you do next?',
+            reveal: 'Hands-on time is now about 86,400 hours a year. At 55%, about 19,200 hours come on top, 22% more. That equals about 27 technicians, more than the 20 you are looking for.\n\nWhere is that 10%? Waiting on site (15%) points to readiness and switching slots; material (10%) to kitting. Start with the crews on what annoys them most, measure again after a quarter, and keep recruiting meanwhile.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An Enexis contractor has 120 technicians, each about 1,600 hours a year on the job. Work sampling shows: 45% hands-on, 20% travel, 15% waiting on site, 10% fetching and searching for material, 10% other.\n\nThe region is considering recruiting 20 extra technicians, which takes years.',
-        ask: 'What would you do next?',
-        reveal: 'Hands-on now: 120 × 1,600 × 0.45 = 86,400 hours. At 55% it is 105,600 hours: 19,200 hours, 22% more. That equals about 19,200 / (1,600 × 0.45) ≈ 27 technicians, more than the 20 you are looking for.\n\nWhere is that 10%? Waiting on site (15%) points to readiness and switching slots; material (10%) to kitting. Start with the crews on what annoys them most, measure again after a quarter, and keep recruiting meanwhile.',
-      },
       said: 'What engineers say: “We were there at half seven, but the switching technician came at ten. Two hours of coffee for four men.”',
       recall: [
         {
-          q: 'A crew’s wrench time rises from 40% to 50% of the shift. By what percentage does the hands-on work the crew delivers rise?',
-          number: 25,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Divide the new share by the old one, subtract one and convert to percent.',
-          why: '50 / 40 = 1.25: 25% more hands-on work with the same people.',
+          q: 'A crew raises its wrench time without any technicians being added. What does that deliver for the grid operator?',
+          options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer extra technicians are needed', 'More work, but after recruiting extra technicians first'],
+          answer: 'More work with the same people, so fewer extra technicians are needed',
+          why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
         },
         {
           q: 'Work sampling shows technicians lose a lot of time driving between jobs. What helps most?',
@@ -783,6 +968,26 @@ export default {
           options: ['Because the contractor has to train its technicians through the operator', 'Because the framework agreement leaves no room for a daily start or work sampling', 'Because the contractor would lose its own technicians', 'Because the contractor depends on jobs being handed over ready'],
           answer: 'Because the contractor depends on jobs being handed over ready',
           why: 'Permit, material and switching slot often come from the operator; without that readiness the contractor waits.',
+        },
+        {
+          q: 'What belongs to a good daily start of a crew? Select all that apply.',
+          kind: 'all',
+          options: ['The crew discusses what will be done today and what went wrong yesterday', 'Problems the crew cannot solve itself go up the same day', 'The last-minute risk analysis lapses once the shift is sped up', 'The meeting lasts half a shift, so the talk can be thorough'],
+          answers: ['The crew discusses what will be done today and what went wrong yesterday', 'Problems the crew cannot solve itself go up the same day'],
+          why: 'A daily start is short, 10 to 15 minutes, and lets problems rise the same day to the crew leader and the planning. The LMRA stays: safety is not waste.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each kind of waste in the field to its remedy.',
+          kind: 'match',
+          pairs: [
+            ['Travel', 'Bundle jobs by area'],
+            ['Waiting on site', 'Readiness check and fixed switching slots'],
+            ['Material missing', 'Kitting: a kit per job, prepared in advance'],
+            ['Searching for drawings', 'Drawings and switching plan digital on the tablet'],
+          ],
+          why: 'Each kind of waste has its own remedy: travel is solved in the planning, waiting with readiness and switching slots, missing material with kitting, and searching with digital drawings.',
         },
       ],
       situation: {

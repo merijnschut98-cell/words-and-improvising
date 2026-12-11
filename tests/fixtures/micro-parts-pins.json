@@ -281,6 +281,33 @@
       "date",
       "failure",
       "sequence"
+    ],
+    "eng.gridops.workload": [
+      "scale",
+      "priority",
+      "bundling",
+      "standard"
+    ],
+    "eng.gridops.switching": [
+      "script",
+      "rules",
+      "roles",
+      "approval",
+      "bottleneck"
+    ],
+    "eng.gridops.crews": [
+      "layers",
+      "notice",
+      "breakin",
+      "compliance",
+      "traps"
+    ],
+    "eng.gridops.fieldlean": [
+      "wrench",
+      "sampling",
+      "waste",
+      "contractors",
+      "start"
     ]
   }
 }

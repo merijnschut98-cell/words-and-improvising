@@ -1481,12 +1481,12 @@ export default {
   },
   'eng.gridops/field': {
     2: {
-      nl: 'Vanaf Werkkennis maak je een schakelplan. Je volgt de veiligheidsregels in volgorde en rekent uit wat een team per week aankan. Als je klaar bent, kun je beantwoorden welke de eerste drie regels zijn en hoeveel schakelingen een team haalt.',
-      en: 'Once you open Working knowledge, you draw up a switching plan. You follow the safety rules in order and work out what a team can do per week. When you are done, you can answer which are the first three rules and how many switching jobs a team can manage.',
+      nl: 'Vanaf Werkkennis maak je een schakelplan. Je volgt de veiligheidsregels in volgorde en ziet waarom het aantal schakelmomenten bepaalt wat een team per week aankan. Als je klaar bent, kun je beantwoorden welke de eerste drie regels zijn en waarom schakelen de bottleneck wordt.',
+      en: 'Once you open Working knowledge, you draw up a switching plan. You follow the safety rules in order and see why the number of switching slots sets what a team can do per week. When you are done, you can answer which are the first three rules and why switching becomes the bottleneck.',
     },
     3: {
-      nl: 'Zodra je Gevorderd bereikt, plan je ploegen en geplande onderbrekingen. Je beslist wat je bevriest en meet hoeveel van het geplande werk ook echt gebeurt. Na afloop kun je uitleggen wat een bevroren week betekent en hoe je de naleving berekent.',
-      en: 'When you reach Advanced, you plan crews and planned interruptions. You decide what to freeze and measure how much of the planned work really happens. After this you can explain what a frozen week means and how to work out compliance.',
+      nl: 'Zodra je Gevorderd bereikt, plan je ploegen en geplande onderbrekingen. Je beslist wat je bevriest en meet hoeveel van het geplande werk ook echt gebeurt. Na afloop kun je uitleggen wat een bevroren week betekent en hoe je de naleving leest.',
+      en: 'When you reach Advanced, you plan crews and planned interruptions. You decide what to freeze and measure how much of the planned work really happens. After this you can explain what a frozen week means and how to read compliance.',
     },
     4: {
       nl: 'Bij Expert past een senior lean toe in het veld. Het gaat om de tijd die technici echt met hun handen werken en om wat verspilling verbergt. Daarna kun je een verbetering in productiviteit onderbouwen met metingen.',

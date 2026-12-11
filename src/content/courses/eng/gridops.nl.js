@@ -526,26 +526,52 @@ export default {
           why: 'De budgetten zijn harder gegroeid dan het aantal gekwalificeerde mensen dat het werk kan voorbereiden en bouwen.',
         },
       ],
-      teach: [
-        'Warmtepompen, elektrische auto’s, zonnepanelen en de elektrificatie van de industrie betekenen dat veel wijken en MS-strengen (kabelroutes uit een onderstation) verzwaring nodig hebben: een zwaardere kabel, een extra transformator of een nieuw station. Dat komt bovenop nieuwe aansluitingen en het vervangen van oude assets.\n\nDe investeringsplannen van eind 2025 gaan tot zo’n 15 miljard euro per jaar, maar ruim 400 van de ruim 900 grotere projecten lopen al later dan gepland. Geld is zelden de grens; mensen wel.',
-        'Netbeheer Nederland schat dat netbeheerders en aannemers tot 2030 zo’n 30.000 technici extra nodig hebben; met een opschalingsplan (eind 2025) willen ze er 5.000 extra werven. De cijfers verschillen per bron, de richting niet.\n\nIntussen is er in veel regio’s netcongestie: op piekmomenten zou het net meer moeten dragen dan veilig kan. Grote nieuwe of grotere aansluitingen komen dan op een wachtrij voor transportcapaciteit, tot de verzwaring klaar is.',
-        'Als het werk de capaciteit overstijgt, is de vraag niet of werk wacht, maar welk. Veiligheid en wettelijke plichten eerst.\n\nVoor de wachtrij geldt standaard: wie eerst komt, eerst maalt. Met maatschappelijk prioriteren mogen projecten die congestie verlichten voor, dan veiligheid (zoals ziekenhuizen, hulpdiensten en defensie), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde het eerste kader in maart 2025; het herziene kader houdt die volgorde, en sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik.',
-        'Bundelen: open een straat één keer en doe alles erin: LS-verzwaring, nieuwe aansluitingen, oude kabel vervangen, soms ook gasleidingen en werk van de gemeente.\n\nDat scheelt graven, schakelen, vergunningen en overlast voor bewoners. De prijs is meer afstemming en een langere aanloop om iedereen op één lijn te krijgen. Een typische fout: de vergunning van één partij is te laat en de hele bundel wacht.',
-        'Een standaardontwerp is een vast ontwerp voor een veelvoorkomend geval: een standaard MS-station, standaard LS-uitleg, standaard schakelplannen. Minder ontwerp per klus, snellere controle, eenvoudiger opleiden, inkoop in bulk.\n\nEngineers zeggen dat elke situatie anders is. Het antwoord: een standaard voor de 80%, een duidelijke route voor uitzonderingen. En let op de handwerktijd: als 50% van de dag van een monteur echt werk is en dat stijgt naar 60%, krijg je 20% meer output.',
+      parts: [
+        {
+          id: 'scale',
+          title: 'Opgave en tekort aan mensen',
+          teach: [
+            'Warmtepompen, elektrische auto’s, zonnepanelen en de elektrificatie van de industrie betekenen dat veel wijken en MS-strengen (kabelroutes uit een onderstation) verzwaring nodig hebben: een zwaardere kabel, een extra transformator of een nieuw station. Dat komt bovenop nieuwe aansluitingen en het vervangen van oude assets.\n\nDe investeringsplannen van eind 2025 gaan tot zo’n 15 miljard euro per jaar, maar ruim 400 van de ruim 900 grotere projecten lopen al later dan gepland. Geld is zelden de grens; mensen wel.',
+            'Netbeheer Nederland schat dat netbeheerders en aannemers tot 2030 zo’n 30.000 technici extra nodig hebben; met een opschalingsplan (eind 2025) willen ze er 5.000 extra werven. De cijfers verschillen per bron, de richting niet.\n\nIntussen is er in veel regio’s netcongestie: op piekmomenten zou het net meer moeten dragen dan veilig kan. Grote nieuwe of grotere aansluitingen komen dan op een wachtrij voor transportcapaciteit, tot de verzwaring klaar is.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'priority',
+          title: 'Wat eerst als het niet past',
+          teach: [
+            'Als het werk de capaciteit overstijgt, is de vraag niet of werk wacht, maar welk. Veiligheid en wettelijke plichten eerst.\n\nVoor de wachtrij geldt standaard: wie eerst komt, eerst maalt. Met maatschappelijk prioriteren mogen projecten die congestie verlichten voor, dan veiligheid (zoals ziekenhuizen, hulpdiensten en defensie), dan basisbehoeften (zoals wonen en onderwijs). De rechter vernietigde het eerste kader in maart 2025; het herziene kader houdt die volgorde, en sinds 1 juli 2026 is er één wachtrij voor klein- en grootverbruik.',
+          ],
+          ask: ['r3', 'r0'],
+        },
+        {
+          id: 'bundling',
+          title: 'Bundelen in één straat',
+          teach: [
+            'Bundelen: open een straat één keer en doe alles erin: LS-verzwaring, nieuwe aansluitingen, oude kabel vervangen, soms ook gasleidingen en werk van de gemeente.\n\nDat scheelt graven, schakelen, vergunningen en overlast voor bewoners. De prijs is meer afstemming en een langere aanloop om iedereen op één lijn te krijgen. Een typische fout: de vergunning van één partij is te laat en de hele bundel wacht.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'standard',
+          title: 'Standaardontwerpen en handwerktijd',
+          teach: [
+            'Een standaardontwerp is een vast ontwerp voor een veelvoorkomend geval: een standaard MS-station, standaard LS-uitleg, standaard schakelplannen. Minder ontwerp per klus, snellere controle, eenvoudiger opleiden, inkoop in bulk.\n\nEngineers zeggen dat elke situatie anders is. Het antwoord: een standaard voor de 80%, een duidelijke route voor uitzonderingen. En let op de handwerktijd: als 50% van de dag van een monteur echt werk is en dat stijgt naar 60%, krijg je 20% meer output.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een regio heeft 120 monteurs met elk 1.300 productieve uren per jaar. Het portfolio voor volgend jaar vraagt 210.000 uur. De regiodirecteur wil alle congestieprojecten dit jaar starten.\n\nDe capaciteit is 156.000 uur. Dat is 54.000 uur te weinig, zo’n 26% van de vraag.\n\nDe hefbomen: handwerktijd van 50% naar 60% van de dag geeft 20% meer, zo’n 31.000 uur. Bundelen en standaardontwerpen schelen misschien nog 10% op het verzwaringswerk. Ook dan blijft er een gat, dus de directeur moet openlijk kiezen, met de prioriteitsregels, welke projecten volgend jaar starten, en klanten eerlijk informeren. Alles starten betekent weinig afmaken.',
+          },
+          ask: ['r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een regio heeft 120 monteurs met elk 1.300 productieve uren per jaar. Het portfolio voor volgend jaar vraagt 210.000 uur. De regiodirecteur wil alle congestieprojecten dit jaar starten.\n\nCapaciteit: 120 × 1.300 = 156.000 uur. Tekort: 210.000 − 156.000 = 54.000 uur, zo’n 26% van de vraag.\n\nDe hefbomen: handwerktijd van 50% naar 60% van de dag geeft 20% meer, zo’n 31.000 uur. Bundelen en standaardontwerpen schelen misschien nog 10% op het verzwaringswerk. Ook dan blijft er een gat, dus de directeur moet openlijk kiezen, met de prioriteitsregels, welke projecten volgend jaar starten, en klanten eerlijk informeren. Alles starten betekent weinig afmaken.',
-      },
       said: 'Wat engineers zeggen: “Dit lossen we niet op met werven alleen. Als we die straat openleggen, doen we alles in één keer.”',
       recall: [
         {
-          q: 'Een regio heeft 80 monteurs met elk 1.200 productieve uren per jaar. Het werk van het jaar vraagt 120.000 uur. Welk percentage van het werk kunnen ze dekken?',
-          number: 80,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Reken eerst de beschikbare uren uit: monteurs maal uren per monteur. Deel dat door de gevraagde uren.',
-          why: '80 × 1.200 = 96.000 uur; 96.000 / 120.000 = 80%.',
+          q: 'Een regio start alle congestieprojecten tegelijk, terwijl de monteursuren tekortschieten. Wat is daarvan het meest waarschijnlijke gevolg?',
+          options: ['Het werk komt sneller klaar, omdat monteurs meer tegelijk doen', 'De prioriteitsregels vervallen, omdat er geen keuze meer nodig is', 'Er wordt weinig afgemaakt: veel is gestart, maar niets komt snel klaar', 'Het werk wordt goedkoper door de bundeling'],
+          answer: 'Er wordt weinig afgemaakt: veel is gestart, maar niets komt snel klaar',
+          why: 'Starten is niet afmaken. Zijn er te weinig uren, dan blijft veel half liggen; kiezen welke projecten volgend jaar starten, met de prioriteitsregels, levert meer af.',
         },
         {
           q: 'Wat is de belangrijkste prijs van bundelen in één straat?',
@@ -564,6 +590,26 @@ export default {
           options: ['Zodat keuzes niet naar wie het hardst duwt gaan', 'Omdat het de totale hoeveelheid werk in de regio verkleint', 'Zodat monteurs zelf hun klussen per week kiezen', 'Omdat klanten dan niet meer klagen bij de netbeheerder'],
           answer: 'Zodat keuzes niet naar wie het hardst duwt gaan',
           why: 'Er wacht hoe dan ook iets; expliciete regels beslissen wat, op een manier die je kunt uitleggen.',
+        },
+        {
+          q: 'Welke ontwikkelingen vragen om meer verzwaring en nieuwe aansluitingen op het net? Kies alles wat past.',
+          kind: 'all',
+          options: ['Meer warmtepompen in woonwijken', 'Meer elektrische auto’s en laadpleinen', 'Elektrificatie van de industrie', 'Een daling van het aantal nieuwe aansluitingen'],
+          answers: ['Meer warmtepompen in woonwijken', 'Meer elektrische auto’s en laadpleinen', 'Elektrificatie van de industrie'],
+          why: 'Warmtepompen, elektrische auto’s, zonnepanelen en de elektrificatie van de industrie vragen allemaal om meer net. Een dalend aantal nieuwe aansluitingen zou het werk juist verkleinen, maar dat is niet wat er gebeurt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke hefboom aan wat hij oplevert.',
+          kind: 'match',
+          pairs: [
+            ['Bundelen', 'Eén keer graven, schakelen en vergunnen'],
+            ['Standaardontwerp', 'Minder ontwerpwerk per klus en snellere controle'],
+            ['Meer handwerktijd', 'Meer werk met dezelfde mensen'],
+            ['Prioriteitsregels', 'Een uitlegbare keuze welk werk moet wachten'],
+          ],
+          why: 'Elke hefboom pakt een ander stuk van het tekort aan: bundelen scheelt graven en schakelen, standaarden scheelt ontwerp, handwerktijd levert output, en prioriteitsregels leggen uit wat er wacht.',
         },
       ],
       situation: {
@@ -598,17 +644,52 @@ export default {
           why: 'Ploegen en materiaal kunnen klaarstaan terwijl de klus weken wacht op een moment waarop een bevoegde monteur dat deel uit en weer in kan schakelen.',
         },
       ],
-      teach: [
-        'Een schakelplan is het stap-voor-stap-script om een deel van het net uit bedrijf te nemen, veilig te maken om aan te werken, en terug te brengen.\n\nElke stap zegt welke schakelaar, in welk station, open of dicht, door wie, in welke volgorde, en wat je daarna controleert. Volgorde telt: de verkeerde volgorde kan klanten laten uitvallen, of een schakelaar een stroom laten onderbreken waarvoor hij niet gebouwd is. Een lastscheider mag normale belastingstroom onderbreken; een scheider mag alleen open als er geen stroom loopt.',
-        'Elk plan volgt de vijf veiligheidsregels (NEN-EN 50110): vrijschakelen; beveiligen tegen herinschakelen met een slot en een label; spanningsloosheid vaststellen met een geteste spanningzoeker; aarden en kortsluiten; naastgelegen delen onder spanning afschermen.\n\nAarden komt pas nadat de meting heeft bewezen dat het deel spanningsloos is. Het verbindt de geleiders met aarde en met elkaar, zodat per ongeluk inschakelen de beveiliging laat aanspreken in plaats van de ploeg te raken. De module Schakelinstallaties en beveiliging werkt de regels uit.',
-        'In Nederland volgt het werk NEN 3140 voor laagspanning en NEN 3840 voor hoogspanning (boven 1 kV, dus ook MS); netbeheerders werken daarbovenop met hun sectorregels, de BEI.\n\nDe IV (installatieverantwoordelijke) is verantwoordelijk voor de installatie en geeft toestemming om eraan te werken. De WV (werkverantwoordelijke) leidt de klus ter plaatse en is verantwoordelijk voor de veiligheid van de ploeg. Iedereen die schakelt, is schriftelijk aangewezen; zie Veilig werken op de vloer en in het station.',
-        'De goedkeuringsketen. Een werkvoorbereider of schakelspecialist schrijft het plan; een tweede bevoegde persoon controleert het. Het bedrijfsvoeringscentrum geeft het vrij en zet het in de schakelagenda. Klanten die zonder stroom komen, krijgen vooraf bericht.\n\nOp de dag voert de schakelmonteur elke stap uit en meldt die aan het bedrijfsvoeringscentrum, dat zo zijn actuele beeld van het net klopt. Een stap gedaan maar niet gemeld is een klassiek bijna-ongeval: het beeld klopt niet meer met het net.',
-        'Waarom het een bottleneck wordt: weinig monteurs mogen schakelen, het bedrijfsvoeringscentrum kan maar een beperkt aantal geplande schakelklussen per dag aan, en onderbrekingen moeten aangekondigd worden. Ploeg klaar, materiaal op locatie, geen schakelmoment tot week 14.\n\nOplossingen: klussen bundelen in één onderbreking, standaardplannen voor standaardsituaties, meer schakelpersoneel opleiden, schakelmomenten net zo serieus plannen als ploegen. Vraag een planner: “Wanneer is het schakelplan goedgekeurd, vergeleken met de datum van de klus?”',
+      parts: [
+        {
+          id: 'script',
+          title: 'Het schakelplan als script',
+          teach: [
+            'Een schakelplan is het stap-voor-stap-script om een deel van het net uit bedrijf te nemen, veilig te maken om aan te werken, en terug te brengen.\n\nElke stap zegt welke schakelaar, in welk station, open of dicht, door wie, in welke volgorde, en wat je daarna controleert. Volgorde telt: de verkeerde volgorde kan klanten laten uitvallen, of een schakelaar een stroom laten onderbreken waarvoor hij niet gebouwd is. Een lastscheider mag normale belastingstroom onderbreken; een scheider mag alleen open als er geen stroom loopt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rules',
+          title: 'De vijf veiligheidsregels',
+          teach: [
+            'Elk plan volgt de vijf veiligheidsregels (NEN-EN 50110): vrijschakelen; beveiligen tegen herinschakelen met een slot en een label; spanningsloosheid vaststellen met een geteste spanningzoeker; aarden en kortsluiten; naastgelegen delen onder spanning afschermen.\n\nAarden komt pas nadat de meting heeft bewezen dat het deel spanningsloos is. Het verbindt de geleiders met aarde en met elkaar, zodat per ongeluk inschakelen de beveiliging laat aanspreken in plaats van de ploeg te raken. De module Schakelinstallaties en beveiliging werkt de regels uit.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'roles',
+          title: 'Normen en rollen: IV en WV',
+          teach: [
+            'In Nederland volgt het werk NEN 3140 voor laagspanning en NEN 3840 voor hoogspanning (boven 1 kV, dus ook MS); netbeheerders werken daarbovenop met hun sectorregels, de BEI.\n\nDe IV (installatieverantwoordelijke) is verantwoordelijk voor de installatie en geeft toestemming om eraan te werken. De WV (werkverantwoordelijke) leidt de klus ter plaatse en is verantwoordelijk voor de veiligheid van de ploeg. Iedereen die schakelt, is schriftelijk aangewezen; zie Veilig werken op de vloer en in het station.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'approval',
+          title: 'De goedkeuringsketen',
+          teach: [
+            'De goedkeuringsketen. Een werkvoorbereider of schakelspecialist schrijft het plan; een tweede bevoegde persoon controleert het. Het bedrijfsvoeringscentrum geeft het vrij en zet het in de schakelagenda. Klanten die zonder stroom komen, krijgen vooraf bericht.\n\nOp de dag voert de schakelmonteur elke stap uit en meldt die aan het bedrijfsvoeringscentrum, dat zo zijn actuele beeld van het net klopt. Een stap gedaan maar niet gemeld is een klassiek bijna-ongeval: het beeld klopt niet meer met het net.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'bottleneck',
+          title: 'Schakelen als bottleneck',
+          teach: [
+            'Waarom het een bottleneck wordt: weinig monteurs mogen schakelen, het bedrijfsvoeringscentrum kan maar een beperkt aantal geplande schakelklussen per dag aan, en onderbrekingen moeten aangekondigd worden. Ploeg klaar, materiaal op locatie, geen schakelmoment tot week 14.\n\nOplossingen: klussen bundelen in één onderbreking, standaardplannen voor standaardsituaties, meer schakelpersoneel opleiden, schakelmomenten net zo serieus plannen als ploegen. Vraag een planner: “Wanneer is het schakelplan goedgekeurd, vergeleken met de datum van de klus?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een regio heeft 6 schakelmonteurs. Voor gepland werk doet elk 2 schakelklussen per dag, 4 dagen per week; de vijfde dag is storingsdienst. Het komende kwartaal (12 weken) staan er 700 klussen in de planning die een deel van het net uit bedrijf vragen. Elke klus vraagt 2 schakelmomenten: één om uit te schakelen, één om terug te schakelen.\n\nDe capaciteit is 576 schakelmomenten. De vraag is 1.400, ruim twee keer zo veel (2,4 keer). Het kwartaalplan kan zo niet, wat de ploegen ook doen.\n\nDus: maak schakelen de beperking in de planning, zodat ploegen op schakelmomenten worden ingepland en niet andersom. Zoek klussen op dezelfde delen van het net; elk paar dat één onderbreking deelt, scheelt 2 momenten. En kies openlijk welke klussen naar het volgende kwartaal gaan.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een regio heeft 6 schakelmonteurs. Voor gepland werk doet elk 2 schakelklussen per dag, 4 dagen per week; de vijfde dag is storingsdienst. Het komende kwartaal (12 weken) staan er 700 klussen in de planning die een deel van het net uit bedrijf vragen. Elke klus vraagt 2 schakelmomenten: één om uit te schakelen, één om terug te schakelen.\n\nCapaciteit: 6 × 2 × 4 × 12 = 576 schakelmomenten. Vraag: 700 × 2 = 1.400, 2,4 keer de capaciteit. Het kwartaalplan kan zo niet, wat de ploegen ook doen.\n\nDus: maak schakelen de beperking in de planning, zodat ploegen op schakelmomenten worden ingepland en niet andersom. Zoek klussen op dezelfde delen van het net; elk paar dat één onderbreking deelt, scheelt 2 momenten. En kies openlijk welke klussen naar het volgende kwartaal gaan.',
-      },
       said: 'Wat engineers zeggen: “De ploeg staat er, de trafo staat er, maar er is geen schakelmoment tot week 14.”',
       recall: [
         {
@@ -618,12 +699,10 @@ export default {
           why: 'Vrijschakelen, vergrendelen zodat niemand terugschakelt, dan bewijzen dat het spanningsloos is. Pas daarna aarden en kortsluiten (regel 4) en naastgelegen delen afschermen (regel 5).',
         },
         {
-          q: 'Een team heeft 4 schakelmonteurs die elk 2 schakelmomenten per dag doen, 5 dagen per week. Elke klus vraagt 2 momenten (uit en weer in). Hoeveel klussen per week kunnen ze hoogstens aan?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'klussen',
-          hint: 'Reken eerst de schakelmomenten per week uit, en deel door het aantal momenten per klus.',
-          why: '4 × 2 × 5 = 40 momenten per week; 40 / 2 = 20 klussen.',
+          q: 'Een schakelmonteur voert een stap uit het schakelplan uit, maar meldt die niet terug aan het bedrijfsvoeringscentrum. Wat is daarvan het gevolg?',
+          options: ['Het beeld van het net in het bedrijfsvoeringscentrum klopt niet meer met het net', 'De klus telt niet mee voor de weekplanning', 'De schakelmonteur moet de stap onder toezicht opnieuw uitvoeren', 'Het schakelplan moet opnieuw worden goedgekeurd'],
+          answer: 'Het beeld van het net in het bedrijfsvoeringscentrum klopt niet meer met het net',
+          why: 'Het bedrijfsvoeringscentrum werkt met zijn actuele beeld van het net. Een stap die gedaan maar niet gemeld is, laat dat beeld afwijken van de werkelijkheid: een klassiek bijna-ongeval.',
         },
         {
           q: 'Een regio heeft tien klussen op dezelfde MS-ring en schakelmonteurs zijn schaars. Waarom bundel je zoveel mogelijk klussen in één onderbreking?',
@@ -636,6 +715,26 @@ export default {
           options: ['De bedrijfsvoerder in het bedrijfsvoeringscentrum', 'De assetmanager van de regio', 'De installateur die voor de klant werkt', 'De werkverantwoordelijke (WV)'],
           answer: 'De werkverantwoordelijke (WV)',
           why: 'De installatieverantwoordelijke (IV) geeft toestemming; de werkverantwoordelijke (WV) leidt de klus zelf.',
+        },
+        {
+          q: 'Wat staat er in elke stap van een schakelplan? Kies alles wat past.',
+          kind: 'all',
+          options: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert', 'Hoeveel de klus de klant kost'],
+          answers: ['Welke schakelaar, in welk station', 'Of die open of dicht moet', 'Wat je daarna controleert'],
+          why: 'Elke stap noemt de schakelaar en het station, open of dicht, door wie en in welke volgorde, en wat je daarna controleert. De kosten voor de klant staan niet in het schakelplan.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke stap in de goedkeuringsketen aan wie hem doet.',
+          kind: 'match',
+          pairs: [
+            ['Het plan schrijven', 'Een werkvoorbereider of schakelspecialist'],
+            ['Het plan controleren', 'Een tweede bevoegde persoon'],
+            ['Het plan vrijgeven', 'Het bedrijfsvoeringscentrum'],
+            ['De stappen uitvoeren en terugmelden', 'De schakelmonteur'],
+          ],
+          why: 'Een werkvoorbereider of schakelspecialist schrijft het plan, een tweede bevoegde persoon controleert het en het bedrijfsvoeringscentrum geeft het vrij. De schakelmonteur voert de stappen uit en meldt ze terug.',
         },
       ],
       situation: {
@@ -670,28 +769,61 @@ export default {
           why: 'Volgens de ACM minstens 3 werkdagen voor kleinverbruikers; grootverbruikers op een distributienet minstens 10 werkdagen.',
         },
       ],
-      teach: [
-        'Veldwerk wordt in lagen gepland. Een jaarplan met projecten en budgetten, een kwartaalplan dat capaciteit en schakelmomenten verdeelt, een rollende planning van zo’n zes weken, en de weekplanning: welke ploeg welke dag welke klus doet.\n\nEen klus komt pas in de weekplanning als hij door de gereedheidscheck is. Daarna geldt een bevroren week (frozen week): het plan voor volgende week verandert alleen nog bij echte nood, zodat ploegen, schakelmonteurs en klanten erop kunnen rekenen.',
-        'Een geplande onderbreking (planned interruption) is een moment waarop klanten zonder stroom zitten omdat er gewerkt wordt. Kleinverbruikers moeten dat volgens de ACM minstens 3 werkdagen vooraf horen, grootverbruikers minstens 10 werkdagen. Voor gepland onderhoud krijgen klanten geen storingsvergoeding.\n\nIn de praktijk is het een brief of bericht, soms een aggregaat voor een zorginstelling. Verschuift de klus na die aankondiging, dan begint het opnieuw: een tweede brief en een boze klant.',
-        'Spoedwerk (break-in work) dringt de weekplanning binnen: storingen, gevaarlijke situaties, een klant die al maanden wacht en escaleert. Sommige netbeheerders houden aparte storingsploegen, anderen een vaste reserve in elke ploeg.\n\nZonder zo’n buffer blaast elke storing een geplande klus op, met de aangekondigde onderbreking erbij. De module Onderhoud behandelt dezelfde logica voor fabrieken: werkvoorbereiding los van storingswerk, en een weekplanning die gevuld wordt tot de beschikbare uren.',
-        'Schedule compliance is het deel van de ingeplande klussen dat volgens planning is gedaan. Een hoog getal betekent niet dat iedereen hard werkte, maar dat de planning klopte met wat kon. Tel per niet-gedane klus de reden: niet gereed, schakelmoment vervallen, spoedwerk, weer, klant niet thuis.\n\nWaar experts over discussiëren: wie de planning maakt. Ploegleiders kennen het werk, een centrale planning ziet schakelmomenten en materiaal. Vaak werkt het best samen, in een kort weekoverleg.',
-        'Een typische fout: de planning vullen tot 100% van de uren. Dan breekt hij bij de eerste storing, en ploegen leren dat de planning niet serieus is.\n\nEen andere fout: meten hoeveel klussen klaar zijn zonder te kijken waarom de rest niet lukte. Dan lijkt elk probleem een ploeg die te traag is. Vraag een ploegleider: “Welke klus van vorige week ging niet door, en wist je dat al op maandag?”',
+      parts: [
+        {
+          id: 'layers',
+          title: 'Lagen en de bevroren week',
+          teach: [
+            'Veldwerk wordt in lagen gepland. Een jaarplan met projecten en budgetten, een kwartaalplan dat capaciteit en schakelmomenten verdeelt, een rollende planning van zo’n zes weken, en de weekplanning: welke ploeg welke dag welke klus doet.\n\nEen klus komt pas in de weekplanning als hij door de gereedheidscheck is. Daarna geldt een bevroren week (frozen week): het plan voor volgende week verandert alleen nog bij echte nood, zodat ploegen, schakelmonteurs en klanten erop kunnen rekenen.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'notice',
+          title: 'Aangekondigde onderbrekingen',
+          teach: [
+            'Een geplande onderbreking (planned interruption) is een moment waarop klanten zonder stroom zitten omdat er gewerkt wordt. Kleinverbruikers moeten dat volgens de ACM minstens 3 werkdagen vooraf horen, grootverbruikers minstens 10 werkdagen. Voor gepland onderhoud krijgen klanten geen storingsvergoeding.\n\nIn de praktijk is het een brief of bericht, soms een aggregaat voor een zorginstelling. Verschuift de klus na die aankondiging, dan begint het opnieuw: een tweede brief en een boze klant.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'breakin',
+          title: 'Spoedwerk en een buffer',
+          teach: [
+            'Spoedwerk (break-in work) dringt de weekplanning binnen: storingen, gevaarlijke situaties, een klant die al maanden wacht en escaleert. Sommige netbeheerders houden aparte storingsploegen, anderen een vaste reserve in elke ploeg.\n\nZonder zo’n buffer blaast elke storing een geplande klus op, met de aangekondigde onderbreking erbij. De module Onderhoud behandelt dezelfde logica voor fabrieken: werkvoorbereiding los van storingswerk, en een weekplanning die gevuld wordt tot de beschikbare uren.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'compliance',
+          title: 'Schedule compliance lezen',
+          teach: [
+            'Schedule compliance is het deel van de ingeplande klussen dat volgens planning is gedaan. Een hoog getal betekent niet dat iedereen hard werkte, maar dat de planning klopte met wat kon. Tel per niet-gedane klus de reden: niet gereed, schakelmoment vervallen, spoedwerk, weer, klant niet thuis.\n\nWaar experts over discussiëren: wie de planning maakt. Ploegleiders kennen het werk, een centrale planning ziet schakelmomenten en materiaal. Vaak werkt het best samen, in een kort weekoverleg.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'traps',
+          title: 'Typische fouten in de planning',
+          teach: [
+            'Een typische fout: de planning vullen tot 100% van de uren. Dan breekt hij bij de eerste storing, en ploegen leren dat de planning niet serieus is.\n\nEen andere fout: meten hoeveel klussen klaar zijn zonder te kijken waarom de rest niet lukte. Dan lijkt elk probleem een ploeg die te traag is. Vraag een ploegleider: “Welke klus van vorige week ging niet door, en wist je dat al op maandag?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een regio van Liander plande vorige week 220 klussen voor 30 ploegen. Er werden er 154 gedaan zoals gepland.\n\nDe 66 andere: 24 niet gereed (vergunning of materiaal ontbrak), 18 omdat het schakelmoment verviel, 14 door spoedwerk na storingen, 10 omdat de klant of de locatie niet bereikbaar was. Bij 31 van de 66 was de onderbreking al aangekondigd.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'De schedule compliance was 70%. Van de missers lagen er 42 (24 niet gereed en 18 door het schakelmoment), bijna tweederde, al vóór de week vast: dat zijn gereedheid en schakelen, geen tempo.\n\nDus: aanscherpen dat een klus alleen de week in gaat met vergunning, materiaal en een bevestigd schakelmoment. Voor de 14 spoedklussen een vaste reserve in de planning. En de 31 al aangekondigde onderbrekingen die verschoven: klanten kregen een tweede brief; meet dat apart, want het is de duurste soort mislukking.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een regio van Liander plande vorige week 220 klussen voor 30 ploegen. Er werden er 154 gedaan zoals gepland.\n\nDe 66 andere: 24 niet gereed (vergunning of materiaal ontbrak), 18 omdat het schakelmoment verviel, 14 door spoedwerk na storingen, 10 omdat de klant of de locatie niet bereikbaar was. Bij 31 van de 66 was de onderbreking al aangekondigd.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Schedule compliance: 154 / 220 = 70%. Van de missers lag 24 + 18 = 42, bijna tweederde, al vóór de week vast: dat zijn gereedheid en schakelen, geen tempo.\n\nDus: aanscherpen dat een klus alleen de week in gaat met vergunning, materiaal en een bevestigd schakelmoment. Voor de 14 spoedklussen een vaste reserve in de planning. En de 31 al aangekondigde onderbrekingen die verschoven: klanten kregen een tweede brief; meet dat apart, want het is de duurste soort mislukking.',
-      },
       said: 'Wat engineers zeggen: “De brief naar de klanten is al weg, maar het schakelmoment is eruit. Dan bellen we alle 80 adressen opnieuw.”',
       recall: [
         {
-          q: 'Een regio plande 220 klussen in een week. Er werden er 176 gedaan zoals gepland. Wat is de schedule compliance, in procent?',
-          number: 80,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Deel de klussen die volgens plan gedaan zijn door de ingeplande klussen, en vermenigvuldig met honderd.',
-          why: '176 / 220 = 0,8 = 80%.',
+          q: 'Een manager ziet dat de schedule compliance van een regio hoog is. Wat mag hij daar met zekerheid uit afleiden?',
+          options: ['Dat de planning klopte met wat er kon, en niet per se dat de ploegen harder werkten', 'Dat de ploegen harder werkten dan in andere regio’s', 'Dat er weinig spoedwerk en geen storingen waren', 'Dat de klanten tevreden zijn over de planning'],
+          answer: 'Dat de planning klopte met wat er kon, en niet per se dat de ploegen harder werkten',
+          why: 'Schedule compliance zegt hoeveel van de ingeplande klussen volgens plan zijn gedaan. Een hoog getal laat zien dat de planning klopte met wat kon, niet dat iedereen hard werkte.',
         },
         {
           q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
@@ -710,6 +842,26 @@ export default {
           options: ['Een vaste reserve of aparte storingsploegen in de planning', 'De weekplanning vullen tot 100% van de uren', 'Storingen pas oppakken als de geplande klussen klaar zijn', 'Geen geplande onderbrekingen meer aankondigen aan klanten'],
           answer: 'Een vaste reserve of aparte storingsploegen in de planning',
           why: 'Spoedwerk komt toch; met een buffer hoeft het geen geplande klus op te blazen.',
+        },
+        {
+          q: 'Een regio wil dat haar weekplanning betrouwbaar wordt. Welke gewoonten ondermijnen dat? Kies alles wat past.',
+          kind: 'all',
+          options: ['De weekplanning vullen tot 100% van de uren', 'Tellen hoeveel klussen klaar zijn, zonder naar de reden van de rest te kijken', 'Een reserve voor spoedwerk inplannen', 'Een klus pas in de weekplanning zetten als de gereedheidscheck is gehaald'],
+          answers: ['De weekplanning vullen tot 100% van de uren', 'Tellen hoeveel klussen klaar zijn, zonder naar de reden van de rest te kijken'],
+          why: 'Een planning van 100% breekt bij de eerste storing, en zonder de reden van de gemiste klussen lijkt elk probleem een trage ploeg. Een reserve en een gereedheidscheck maken de planning juist betrouwbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de planlagen op volgorde, van grof naar fijn.',
+          kind: 'order',
+          items: [
+            'Jaarplan met projecten en budgetten',
+            'Kwartaalplan dat capaciteit en schakelmomenten verdeelt',
+            'Rollende planning van zo’n zes weken',
+            'Weekplanning: welke ploeg welke dag welke klus doet',
+          ],
+          why: 'Het jaarplan is het grofst, daarna volgen het kwartaalplan, de rollende planning van ongeveer zes weken en de weekplanning. Voor de weekplanning geldt de bevroren week.',
         },
       ],
       situation: {
@@ -743,28 +895,61 @@ export default {
           why: 'Veldwerk is verspreid: rijden tussen klussen, wachten op een vergunning of schakelmoment en ontbrekend materiaal eten de dag op.',
         },
       ],
-      teach: [
-        'Wrench time is het deel van een dienst dat een monteur echt aan handwerk besteedt. Bij veldwerk is dat vaak rond de helft of minder: de rest gaat op aan reizen, wachten op een schakelmonteur of de klant, materiaal halen, tekeningen zoeken en administratie.\n\nMet een tekort van tienduizenden technici is elke procent winst een monteur die je niet hoeft te vinden. Van 45% naar 55% handwerk is 22% meer werk met dezelfde mensen.',
-        'Meten doe je met een multimomentopname (work sampling): op willekeurige momenten noteren wat een monteur doet. Doe het samen met de ploeg en anoniem; het gaat om de obstakels, niet om de mensen.\n\nExperts discussiëren hierover: monteurs ervaren meten snel als controle, en vakbonden letten op. Het helpt als het eerste resultaat iets oplost wat de monteurs zelf irriteerde, zoals wachten bij het magazijn.',
-        'De bekende verspillingen in het veld en hun tegenmiddel. Reizen: klussen per gebied bundelen. Wachten op locatie: de gereedheidscheck en schakelmomenten die vastliggen. Ontbrekend materiaal: kitting, de onderdelen voor een klus vooraf in één kit met een label, ’s nachts klaargezet door het magazijn of een logistieke partner.\n\nZoeken: tekeningen en het schakelplan digitaal op de tablet. Herstelwerk: standaardwerk voor de tien meest voorkomende klussen, zoals een huisaansluiting of een LS-mof.',
-        'Veel werk doen aannemers, vaak onder een raamcontract: een langlopend contract voor een stroom klussen tegen vaste afspraken. Lean werkt daar alleen als de netbeheerder de klussen gereed aanlevert; een aannemer die op een niet-gereed werk staat, rekent uren en verliest motivatie.\n\nMeer mensen inzetbaar maken helpt ook: een monteur die zelf mag schakelen of een eenvoudige meting mag doen, hoeft niet te wachten op een collega.',
-        'Een korte dagstart per ploeg, 10 tot 15 minuten bij het begin van de dienst: wat doen we vandaag, wat is gisteren misgegaan, wat hebben we nodig? Problemen die de ploeg niet zelf oplost, gaan dezelfde dag omhoog naar de ploegleider en de planning. Zo werkt getrapt overleg (tiered meetings); de module Sturen op prestaties behandelt het bord en het ritme.\n\nDe laatste minuut risicoanalyse (LMRA) bij de klus blijft, wat er ook versneld wordt. Veiligheid is geen verspilling.',
+      parts: [
+        {
+          id: 'wrench',
+          title: 'Wrench time',
+          teach: [
+            'Wrench time is het deel van een dienst dat een monteur echt aan handwerk besteedt. Bij veldwerk is dat vaak rond de helft of minder: de rest gaat op aan reizen, wachten op een schakelmonteur of de klant, materiaal halen, tekeningen zoeken en administratie.\n\nMet een tekort van tienduizenden technici is elke procent winst een monteur die je niet hoeft te vinden. Van 45% naar 55% handwerk is 22% meer werk met dezelfde mensen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'sampling',
+          title: 'Meten met een multimomentopname',
+          teach: [
+            'Meten doe je met een multimomentopname (work sampling): op willekeurige momenten noteren wat een monteur doet. Doe het samen met de ploeg en anoniem; het gaat om de obstakels, niet om de mensen.\n\nExperts discussiëren hierover: monteurs ervaren meten snel als controle, en vakbonden letten op. Het helpt als het eerste resultaat iets oplost wat de monteurs zelf irriteerde, zoals wachten bij het magazijn.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'waste',
+          title: 'Verspilling en tegenmiddelen',
+          teach: [
+            'De bekende verspillingen in het veld en hun tegenmiddel. Reizen: klussen per gebied bundelen. Wachten op locatie: de gereedheidscheck en schakelmomenten die vastliggen. Ontbrekend materiaal: kitting, de onderdelen voor een klus vooraf in één kit met een label, ’s nachts klaargezet door het magazijn of een logistieke partner.\n\nZoeken: tekeningen en het schakelplan digitaal op de tablet. Herstelwerk: standaardwerk voor de tien meest voorkomende klussen, zoals een huisaansluiting of een LS-mof.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'contractors',
+          title: 'Aannemers en raamcontracten',
+          teach: [
+            'Veel werk doen aannemers, vaak onder een raamcontract: een langlopend contract voor een stroom klussen tegen vaste afspraken. Lean werkt daar alleen als de netbeheerder de klussen gereed aanlevert; een aannemer die op een niet-gereed werk staat, rekent uren en verliest motivatie.\n\nMeer mensen inzetbaar maken helpt ook: een monteur die zelf mag schakelen of een eenvoudige meting mag doen, hoeft niet te wachten op een collega.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'start',
+          title: 'De dagstart en de LMRA',
+          teach: [
+            'Een korte dagstart per ploeg, 10 tot 15 minuten bij het begin van de dienst: wat doen we vandaag, wat is gisteren misgegaan, wat hebben we nodig? Problemen die de ploeg niet zelf oplost, gaan dezelfde dag omhoog naar de ploegleider en de planning. Zo werkt getrapt overleg (tiered meetings); de module Sturen op prestaties behandelt het bord en het ritme.\n\nDe laatste minuut risicoanalyse (LMRA) bij de klus blijft, wat er ook versneld wordt. Veiligheid is geen verspilling.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een aannemer van Enexis heeft 120 monteurs, elk zo’n 1.600 uur per jaar op de klus. Een multimomentopname laat zien: 45% handwerk, 20% reizen, 15% wachten op locatie, 10% materiaal halen en zoeken, 10% overig.\n\nDe regio overweegt 20 monteurs extra te werven, wat jaren duurt.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Het handwerk is nu zo’n 86.400 uur per jaar. Lukt 55%, dan komt er zo’n 19.200 uur bij, 22% meer. Dat staat gelijk aan zo’n 27 monteurs, meer dan de 20 die je zoekt.\n\nWaar zit die 10%? Wachten op locatie (15%) wijst op gereedheid en schakelmomenten; materiaal (10%) op kitting. Begin met de ploegen bij wat hen het meest ergert, meet na een kwartaal opnieuw, en werf intussen gewoon door.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een aannemer van Enexis heeft 120 monteurs, elk zo’n 1.600 uur per jaar op de klus. Een multimomentopname laat zien: 45% handwerk, 20% reizen, 15% wachten op locatie, 10% materiaal halen en zoeken, 10% overig.\n\nDe regio overweegt 20 monteurs extra te werven, wat jaren duurt.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Handwerk nu: 120 × 1.600 × 0,45 = 86.400 uur. Lukt 55%, dan is het 105.600 uur: 19.200 uur, 22% meer. Dat staat gelijk aan zo’n 19.200 / (1.600 × 0,45) ≈ 27 monteurs, meer dan de 20 die je zoekt.\n\nWaar zit die 10%? Wachten op locatie (15%) wijst op gereedheid en schakelmomenten; materiaal (10%) op kitting. Begin met de ploegen bij wat hen het meest ergert, meet na een kwartaal opnieuw, en werf intussen gewoon door.',
-      },
       said: 'Wat engineers zeggen: “We stonden er om half acht, maar de schakelmonteur kwam om tien uur. Twee uur koffie voor vier man.”',
       recall: [
         {
-          q: 'De wrench time van een ploeg stijgt van 40% naar 50% van de dienst. Met hoeveel procent stijgt het handwerk dat de ploeg levert?',
-          number: 25,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Deel het nieuwe aandeel door het oude, trek er één af en reken om naar procent.',
-          why: '50 / 40 = 1,25: 25% meer handwerk met dezelfde mensen.',
+          q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat levert dat de netbeheerder op?',
+          options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, zodat er minder extra monteurs nodig zijn', 'Meer werk, maar pas na het werven van extra monteurs'],
+          answer: 'Meer werk met dezelfde mensen, zodat er minder extra monteurs nodig zijn',
+          why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
         },
         {
           q: 'Uit een multimomentopname blijkt dat monteurs veel tijd kwijt zijn aan rijden tussen klussen. Wat helpt het meest?',
@@ -783,6 +968,26 @@ export default {
           options: ['Omdat de aannemer zijn monteurs via de netbeheerder moet opleiden', 'Omdat het raamcontract geen ruimte laat voor een dagstart of multimomentopname', 'Omdat de aannemer dan zijn eigen monteurs kwijtraakt', 'Omdat de aannemer afhangt van klussen die gereed worden aangeleverd'],
           answer: 'Omdat de aannemer afhangt van klussen die gereed worden aangeleverd',
           why: 'Vergunning, materiaal en schakelmoment komen vaak van de netbeheerder; zonder die gereedheid wacht de aannemer.',
+        },
+        {
+          q: 'Wat hoort bij een goede dagstart van een ploeg? Kies alles wat past.',
+          kind: 'all',
+          options: ['De ploeg bespreekt wat vandaag gedaan wordt en wat gisteren misging', 'Problemen die de ploeg niet zelf oplost gaan dezelfde dag omhoog', 'De laatste minuut risicoanalyse vervalt zodra de dienst versneld wordt', 'Het overleg duurt een halve dienst, zodat het gesprek uitgebreid kan zijn'],
+          answers: ['De ploeg bespreekt wat vandaag gedaan wordt en wat gisteren misging', 'Problemen die de ploeg niet zelf oplost gaan dezelfde dag omhoog'],
+          why: 'Een dagstart is kort, 10 tot 15 minuten, en laat problemen dezelfde dag doorstromen naar de ploegleider en de planning. De LMRA blijft altijd: veiligheid is geen verspilling.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke verspilling in het veld aan het tegenmiddel.',
+          kind: 'match',
+          pairs: [
+            ['Reizen', 'Klussen per gebied bundelen'],
+            ['Wachten op locatie', 'Gereedheidscheck en vaste schakelmomenten'],
+            ['Materiaal ontbreekt', 'Kitting: een kit per klus, vooraf klaargezet'],
+            ['Tekeningen zoeken', 'Tekeningen en schakelplan digitaal op de tablet'],
+          ],
+          why: 'Elke verspilling heeft een eigen tegenmiddel: reizen los je op in de planning, wachten met gereedheid en schakelmomenten, ontbrekend materiaal met kitting, en zoeken met digitale tekeningen.',
         },
       ],
       situation: {
