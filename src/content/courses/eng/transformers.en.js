@@ -47,7 +47,7 @@ export default {
         },
         {
           q: 'What does ONAN mean?',
-          options: ['Oil pumped round, air blown over the fins by fans', 'Oil natural, air natural: no pumps or fans', 'No oil at all: a dry-type unit cooled by air', 'The code for a tap changer that works under load'],
+          options: ['Oil pumped round, air blown over the fins by fans', 'Oil natural, air natural: no pumps or fans', 'No oil: a dry-type unit cooled by air', 'The code for a tap changer that works under load'],
           answer: 'Oil natural, air natural: no pumps or fans',
           why: 'Warm oil rises and cools in the fins by itself; no pumps, no fans.',
         },
@@ -125,7 +125,7 @@ export default {
         },
         {
           q: 'Why do planners size a station on a peak per home after simultaneity, rather than on the sum of all main fuses?',
-          options: ['Because homes never use more than 1 kVA', 'Because the main fuses are oversized by law', 'Because the transformer can run at 200% for days', 'Because homes do not all peak at the same moment'],
+          options: ['Because a home does not use more than 1 kVA', 'Because the main fuses are oversized by law', 'Because the transformer can run at 200% for days', 'Because homes do not all peak at the same moment'],
           answer: 'Because homes do not all peak at the same moment',
           why: 'The station sees the combined peak, which is far below the sum of what each home could draw.',
         },
@@ -190,14 +190,14 @@ export default {
           why: 'No-load losses run all year whatever the load; load losses grow with the load squared, so at double the current they are four times as large.',
         },
         {
-          q: 'What does the A value in loss capitalisation stand for?',
+          q: 'A buyer compares two tenders using loss capitalisation and sees an A value in the formula. What does that A value stand for?',
           options: ['The price of one kW of transformer capacity', 'The lifetime value, today, of one kW of no-load loss', 'The yearly energy bill of one whole secondary substation', 'The penalty a supplier pays per kW above the Ecodesign limit'],
           answer: 'The lifetime value, today, of one kW of no-load loss',
           why: 'A prices a kilowatt lost all year for the whole life, brought back to today; B does the same for load losses, at the average load.',
         },
         {
           q: 'Since July 2021, which limit applies to the losses of a new 630 kVA distribution transformer sold in the EU?',
-          options: ['Tier 2 of the Ecodesign Regulation', 'Tier 1 of the Ecodesign Regulation', 'No limit, only an efficiency label', 'The operator’s own A and B values'],
+          options: ['Tier 2 of the Ecodesign Regulation', 'Tier 1 of the Ecodesign Regulation', 'No limit, but a mandatory efficiency label', 'The operator’s own A and B values'],
           answer: 'Tier 2 of the Ecodesign Regulation',
           why: 'Tier 2 of Regulation 548/2014 (amended by 2019/1783) applies from 1 July 2021: for 630 kVA at most 540 W no-load and 4,600 W load losses.',
         },
@@ -269,7 +269,7 @@ export default {
         },
         {
           q: 'Which problem can a regulated distribution transformer NOT fix on its own?',
-          options: ['A summer voltage rise on all cables of the station', 'A winter voltage drop on all cables of the station', 'One long cable too high while the others are fine', 'A daily swing between summer rise and winter drop'],
+          options: ['A summer voltage rise on the whole station', 'A winter voltage drop on the whole station', 'One long cable too high while the others are fine', 'A daily swing between summer rise and winter drop'],
           answer: 'One long cable too high while the others are fine',
           why: 'It moves the voltage of the whole station up or down; a difference between cables needs cable work or a new station.',
         },
@@ -301,7 +301,7 @@ export default {
       pre: [
         {
           q: 'What mainly determines how fast a transformer ages?',
-          options: ['The number of switching actions it has made', 'Its calendar age alone, counted in years', 'The temperature of its paper insulation', 'The colour of the oil in the sight glass'],
+          options: ['The number of switching actions it has made', 'Its calendar age, counted in years', 'The temperature of its paper insulation', 'The number of years since its last maintenance'],
           answer: 'The temperature of its paper insulation',
           why: 'Heat breaks down the cellulose paper around the windings; hotter means faster ageing.',
         },
@@ -335,13 +335,13 @@ export default {
         },
         {
           q: 'Why is a one-hour peak of 120% usually less harmful than weeks at 120%?',
-          options: ['The oil cools faster during short peaks', 'A transformer heats up slowly, over hours', 'Peaks happen only at night, when it is cool', 'The tap changer absorbs the extra current'],
+          options: ['The oil cools faster during short peaks', 'A transformer heats up slowly, over hours', 'Peaks mostly happen at night, when it is cool', 'The tap changer absorbs the extra current'],
           answer: 'A transformer heats up slowly, over hours',
           why: 'Its thermal inertia means a short peak never reaches the full temperature.',
         },
         {
           q: 'Why are secondary substation transformers rarely oil-sampled?',
-          options: ['Their oil never ages, so there is no need', 'Sampling them is forbidden by the regulator', 'There are tens of thousands, mostly sealed', 'They are dry-type units that hold no oil'],
+          options: ['Their oil does not age, so sampling is not needed', 'Sampling them is forbidden by the regulator', 'There are tens of thousands, mostly sealed', 'They are dry-type units that hold no oil'],
           answer: 'There are tens of thousands, mostly sealed',
           why: 'Operators use age, load and failure data instead.',
         },
@@ -372,7 +372,7 @@ export default {
       pre: [
         {
           q: 'A transformer runs at 120% of its rating for two hours on a cold evening and at 60% the rest of the day. What does the IEC loading guide say about that?',
-          options: ['It can be fine if the hot spot stays within limits', 'No: 100% of the rating is a hard limit, at all times', 'It is fine for any duration, as long as the oil is fresh', 'Only units under ten years old may do that'],
+          options: ['It can be fine if the hot spot stays within limits', 'No: 100% of the rating is a hard limit, even briefly', 'It is fine, as long as the oil is fresh', 'Units under ten years old may do that'],
           answer: 'It can be fine if the hot spot stays within limits',
           why: 'IEC 60076-7 allows loading above the rating as long as the hot spot, the top oil and the daily ageing stay within limits. A cold evening helps.',
         },
@@ -406,13 +406,13 @@ export default {
         },
         {
           q: 'Why is a long solar peak on a hot summer afternoon often harder on a station than a short winter evening peak of the same size?',
-          options: ['Solar current is DC, which heats the windings more', 'Warm air, and a peak long enough to heat the oil', 'The tap changer is in a different position in summer', 'Summer peaks come at night, when no one watches'],
+          options: ['Solar current is DC, which heats the windings more', 'Warm air, and a peak long enough to heat the oil', 'The tap changer is in a different position in summer', 'Summer air holds more moisture, which attacks the insulation faster'],
           answer: 'Warm air, and a peak long enough to heat the oil',
           why: 'Warm air cools worse, and a peak of several hours lets the oil reach its full temperature; a short winter peak in cold air does not.',
         },
         {
           q: 'What can happen above a hot spot of about 140 °C, even for a short time?',
-          options: ['Gas bubbles can form and cause a breakdown', 'The tap changer locks itself in its current position', 'The Ecodesign label becomes invalid', 'The oil turns thick and stops flowing to the fins'],
+          options: ['Gas bubbles can form and cause a breakdown', 'The tap changer locks itself in its current position', 'The no-load losses rise permanently', 'The oil turns thick and stops flowing to the fins'],
           answer: 'Gas bubbles can form and cause a breakdown',
           why: 'At these temperatures moisture in the paper can form gas bubbles, which weaken the insulation at once.',
         },
@@ -478,7 +478,7 @@ export default {
           why: '(8 − 2) / 2 = 3 ppm per month: a fast rise for acetylene, which calls for action.',
         },
         {
-          q: 'What does furan analysis of the oil tell you?',
+          q: 'For a 35-year-old transformer the owner wants to estimate the remaining life from an oil analysis. What does the furan result tell them?',
           options: ['How far the paper has broken down', 'Whether the tap changer is arcing right now', 'How much water the oil can still absorb', 'The fire point of the oil in the tank'],
           answer: 'How far the paper has broken down',
           why: 'Furans form only when cellulose breaks down, so they are a window on the paper and its DP.',
@@ -551,7 +551,7 @@ export default {
           why: '36 / 8,000 = 0.0045, so 0.45% a year.',
         },
         {
-          q: 'What turns a health index score into a probability of failure?',
+          q: 'A health index score from 0 to 100 says little by itself about how often a station fails. What turns it into a probability of failure?',
           options: ['Calibrating it against real failures', 'Adding more inputs with smaller weights', 'Rounding the score to whole numbers', 'Approval of the index by the regulator'],
           answer: 'Calibrating it against real failures',
           why: 'Only a comparison with real failures shows how often units with a given score actually fail.',
@@ -589,7 +589,7 @@ export default {
       pre: [
         {
           q: 'In an MV cable network, which component usually causes the most internal failures (not counting digging damage)?',
-          options: ['The cable itself in the middle of a length', 'The copper conductor inside the cable', 'The joints connecting cable lengths', 'The cable markers in the street'],
+          options: ['The cable itself in the middle of a length', 'The copper conductor inside the cable', 'The joints connecting cable lengths', 'The cable terminations in the stations'],
           answer: 'The joints connecting cable lengths',
           why: 'Joints are made by hand in the field; workmanship, moisture and ground movement make them the weak spot.',
         },
@@ -629,7 +629,7 @@ export default {
         },
         {
           q: 'Why are transition joints sensitive?',
-          options: ['They carry more current than other joints', 'They join two different cable types', 'They are used only in old LV networks', 'They are made in a factory, not on site'],
+          options: ['They carry more current than other joints', 'They join two different cable types', 'They are used mostly in old LV networks', 'They are made in a factory, not on site'],
           answer: 'They join two different cable types',
           why: 'Joining paper-insulated and XLPE cable needs different materials, extra skill and care.',
         },
@@ -661,7 +661,7 @@ export default {
       pre: [
         {
           q: 'An MV cable fails and 2,000 customers lose power. What usually gets most of them back first?',
-          options: ['Switching so they are fed from the other side', 'Repairing the damaged section of cable straight away', 'Bringing in mobile generators for every single street', 'Waiting until the fault clears all by itself again'],
+          options: ['Switching so they are fed from the other side', 'Repairing the damaged section of cable straight away', 'Placing mobile generators in the affected streets', 'Locating the fault with a surge generator first, switching afterwards'],
           answer: 'Switching so they are fed from the other side',
           why: 'Switching takes minutes to an hour or two; repairing the cable takes much longer.',
         },
@@ -701,7 +701,7 @@ export default {
         },
         {
           q: 'What is mandatory before mechanical digging in the Netherlands?',
-          options: ['A permit from TenneT, the national transmission operator', 'A phone call to the customer’s energy supplier', 'Switching off every cable in the area', 'A KLIC notification to get cable and pipe maps'],
+          options: ['A permit from TenneT, the national transmission operator', 'A phone call to the customer’s energy supplier', 'Switching off the cables in the area beforehand', 'A KLIC notification to get cable and pipe maps'],
           answer: 'A KLIC notification to get cable and pipe maps',
           why: 'The KLIC notification gives the excavator the maps of underground cables and pipes.',
         },
@@ -733,7 +733,7 @@ export default {
       pre: [
         {
           q: 'An operator wants to know which of its old PILC cable sections are closest to failure, without digging. Which measurement gives the most direct information?',
-          options: ['A visual check of the cable route from the street', 'Counting the customers connected to each section', 'Measuring the copper resistance of the conductor', 'A partial-discharge measurement on the cable'],
+          options: ['A visual check of the cable route from the street', 'Looking up the age of the section in the records', 'Measuring the copper resistance of the conductor', 'A partial-discharge measurement on the cable'],
           answer: 'A partial-discharge measurement on the cable',
           why: 'Partial discharge shows weak spots in the insulation, often long before a breakdown; the others say little about insulation condition.',
         },
@@ -768,14 +768,14 @@ export default {
           why: '1,200 km = 12 × 100 km; 36 / 12 = 3 faults per 100 km per year.',
         },
         {
-          q: 'What does a high tan delta value mainly tell you about a cable?',
-          options: ['There is one bad joint at a known spot', 'The insulation as a whole is wet or degraded', 'The cable is longer than the drawings say it is', 'The conductor is copper rather than aluminium'],
+          q: 'A cable section shows a high tan delta in a test. What does that mainly point to?',
+          options: ['There is one bad joint at a known spot', 'The insulation as a whole is wet or degraded', 'A termination was fitted badly', 'The cable section is overloaded and runs too hot'],
           answer: 'The insulation as a whole is wet or degraded',
           why: 'Tan delta measures losses over the whole insulation; single weak spots are found with PD.',
         },
         {
           q: 'Why can an offline test at raised voltage be controversial on old PILC cable?',
-          options: ['It can make a weak joint fail', 'It is not allowed by NEN 3140 at all', 'It only works on plastic XLPE cable', 'It needs the cable to be dug up first'],
+          options: ['It can make a weak joint fail', 'It drives out moisture and makes the cable better', 'It works on XLPE, but not on paper cable', 'It needs a longer outage than the repair itself'],
           answer: 'It can make a weak joint fail',
           why: 'The raised test voltage stresses the insulation; a joint near its end may break down during the test.',
         },
@@ -805,7 +805,7 @@ export default {
       pre: [
         {
           q: 'Two identical 10 kV cables carry the same current. One lies alone in moist clay, the other in dry sand next to three other loaded cables. Which runs hotter?',
-          options: ['The one alone in moist clay', 'Both the same: same cable, same current', 'The one in dry sand next to other cables', 'The one in clay, because clay holds heat in'],
+          options: ['The one in moist clay, since water makes a cable warmer', 'Both the same: same cable, same current', 'The one in dry sand next to other cables', 'The one in clay, because clay holds heat in'],
           answer: 'The one in dry sand next to other cables',
           why: 'Dry sand conducts heat badly and the neighbours add heat; moist soil carries heat away well.',
         },
@@ -840,14 +840,14 @@ export default {
           why: '0.5² = 0.25; 0.25 × 70 = 17.5 K.',
         },
         {
-          q: 'What is drying out around a cable?',
+          q: 'A heavily loaded cable lies in sand. In a long dry summer drying out occurs around the cable. What is that?',
           options: ['Moisture leaving the cable’s own insulation', 'Heat pushing moisture away from the cable', 'Water draining off after the trench is filled', 'Oil leaking out of an old PILC cable'],
           answer: 'Heat pushing moisture away from the cable',
           why: 'The dried soil conducts heat worse, so the cable gets hotter still.',
         },
         {
-          q: 'What does DTS add to a cable route?',
-          options: ['A temperature reading every metre', 'A spare conductor for faults', 'Automatic switching when it overheats', 'A second, parallel cable for backup'],
+          q: 'A grid operator runs a fibre for DTS alongside a heavily loaded MV route. What does DTS add to the route?',
+          options: ['A temperature reading every metre', 'A partial-discharge measurement along the route', 'Automatic switching when it overheats', 'A second, parallel cable for backup'],
           answer: 'A temperature reading every metre',
           why: 'An optical fibre along the cable measures temperature along its whole length, so the real hot spot is known.',
         },
@@ -952,7 +952,7 @@ export default {
       pre: [
         {
           q: 'A grid operator switches from custom-designed secondary substations to a few standard types. What is usually the biggest gain?',
-          options: ['Faster design, purchasing and building at volume', 'Each station is better tuned to its own location', 'Fewer customers need a new connection at all', 'Transformers last longer because they run cooler'],
+          options: ['Faster design, purchasing and building at volume', 'The station is better tuned to its own location', 'Fewer customers need a new connection', 'Transformers last longer because they run cooler'],
           answer: 'Faster design, purchasing and building at volume',
           why: 'Standard designs remove design hours, allow bulk orders and make the work routine.',
         },
@@ -980,13 +980,13 @@ export default {
         },
         {
           q: 'What is the main downside of standard stations?',
-          options: ['They cannot be connected to an MV ring', 'Here and there they are bigger than needed', 'They need more design hours for each station', 'The regulator ACM does not allow them'],
+          options: ['They cost more to maintain than custom stations', 'Here and there they are bigger than needed', 'They need more design hours per station', 'The regulator ACM does not allow them'],
           answer: 'Here and there they are bigger than needed',
           why: 'A standard fits most cases well, but not every case perfectly; some places get more capacity than they need today.',
         },
         {
           q: 'Why do grid operators align specifications with each other?',
-          options: ['Because the law requires a single supplier', 'Because it lowers grid tariffs straight away', 'So suppliers can make them in series, faster', 'So they can share field technicians and vans'],
+          options: ['Because the law requires a single supplier', 'Because the regulator prescribes identical specifications', 'So suppliers can make them in series, faster', 'So they can share field technicians and vans'],
           answer: 'So suppliers can make them in series, faster',
           why: 'Shared specifications give suppliers larger, predictable volumes.',
         },
@@ -1023,7 +1023,7 @@ export default {
       pre: [
         {
           q: 'In 2026 Enexis picked five suppliers from several countries for its yearly need of about 2,700 distribution transformers. What is the main reason to use several suppliers rather than only the cheapest?',
-          options: ['EU law forbids a single supplier for utilities', 'Five suppliers always give the lowest price', 'Each supplier makes only one transformer size', 'It spreads the risk of late deliveries'],
+          options: ['EU law forbids a single supplier for utilities', 'Several suppliers push the price down by themselves', 'No supplier makes the full range of transformers', 'It spreads the risk of late deliveries'],
           answer: 'It spreads the risk of late deliveries',
           why: 'With several factories in several countries, one supplier’s problem does not stop all projects; Enexis named delivery reliability as a reason.',
         },
@@ -1052,14 +1052,14 @@ export default {
           why: '40 × 30 = 1,200 units on order.',
         },
         {
-          q: 'What is a factory acceptance test (FAT)?',
-          options: ['Tests at the factory, watched by the buyer', 'A type test that is done once for each design', 'A field test after the unit is installed on site', 'The check that a tender meets EU rules'],
-          answer: 'Tests at the factory, watched by the buyer',
+          q: 'A grid operator wants to see for itself, before delivery, that a produced transformer meets the contract. Which test is the factory acceptance test (FAT)?',
+          options: ['Tests on the finished unit, watched by the buyer', 'A type test that is done once per design', 'A field test after the unit is installed on site', 'The check that a tender meets EU rules'],
+          answer: 'Tests on the finished unit, watched by the buyer',
           why: 'The buyer witnesses routine tests, such as losses and ratio, before the unit leaves the factory.',
         },
         {
           q: 'Which EU rules apply when a Dutch grid operator tenders transformers above the threshold?',
-          options: ['The Utilities Directive (2014/25/EU)', 'Only the Ecodesign Regulation for losses', 'No EU rules: grid operators buy freely', 'The Machinery Regulation for equipment'],
+          options: ['The Utilities Directive (2014/25/EU)', 'The Ecodesign Regulation for losses', 'No EU rules: grid operators buy freely', 'The Machinery Regulation for equipment'],
           answer: 'The Utilities Directive (2014/25/EU)',
           why: 'Grid operators are utilities; above the threshold they must tender under the Utilities Directive. Ecodesign sets the loss limits, not the procedure.',
         },
@@ -1096,7 +1096,7 @@ export default {
       pre: [
         {
           q: 'Many Dutch secondary substations were built in the 1960s and 1970s. Why is that a planning problem now, beyond age itself?',
-          options: ['They all have the same tap setting', 'They were never registered in the GIS at all', 'Their transformers contain no oil', 'Many reach end of life in the same years'],
+          options: ['Their permits expire in the same years', 'They were built for a different grid voltage', 'Their transformers contain no oil', 'Many reach end of life in the same years'],
           answer: 'Many reach end of life in the same years',
           why: 'A hump in the age profile means a hump in replacements, on top of the build-out for the energy transition.',
         },
@@ -1131,14 +1131,14 @@ export default {
           why: 'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. Operators already work with standard stations and connections.',
         },
         {
-          q: 'What is bundling in a replacement programme?',
-          options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing all stations of one age group at once', 'Grouping outages so customers get one letter'],
+          q: 'A grid operator wants to make its replacement programme for old stations cheaper by bundling. What is bundling in such a programme?',
+          options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Grouping outages so customers get one letter'],
           answer: 'Replacing and reinforcing in one single job',
           why: 'Where a street needs reinforcement, the old station is replaced by a bigger one in the same job: one dig, one outage.',
         },
         {
-          q: 'Why is natural ester attractive for transformers near buildings?',
-          options: ['It burns less easily and is biodegradable', 'It is cheaper than mineral oil', 'It needs no steel tank at all around the windings', 'It conducts heat less than mineral oil'],
+          q: 'For a transformer in or next to a building, a grid operator chooses natural ester instead of mineral oil. Why?',
+          options: ['It burns less easily and is biodegradable', 'It is cheaper than mineral oil', 'It needs no steel tank around the windings', 'It conducts heat less than mineral oil'],
           answer: 'It burns less easily and is biodegradable',
           why: 'Its fire point is above 300 °C and it breaks down in soil, which lowers fire and pollution risk.',
         },
