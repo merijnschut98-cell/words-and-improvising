@@ -137,8 +137,8 @@ const spec = {
 // en_GB-alan. Written around because espeak-ng misreads it: "Eén" at a sentence start (written Één).
 const SAY = [
   [ // s1 the opening
-    { nl: 'Een team werkt items af over een bord. Dit niveau gaat over de belofte die je een klant doet, en hoe je er elke dag op stuurt.',
-      en: 'A team works items across a board. This level is about the promise you make a customer, and how you steer on it every day.' },
+    { nl: 'Een team werkt items af over een bord. Hier gaat het om de belofte die je een klant doet, en hoe je er elke dag op stuurt.',
+      en: 'A team works items across a board. Here it is about the promise you make a customer, and how you steer on it every day.' },
   ],
   [ // s2 the SLE; the percentile
     { nl: 'Een {t:Service level expectation|service level expectation} is volgens de Kanban Guide een verwachting. Die zegt hoe lang een item duurt, met een kans erbij, zoals vijfentachtig procent binnen acht dagen.',
@@ -179,8 +179,8 @@ const SAY = [
       en: 'Sort the times from short to long. The seventeenth item of the twenty took eleven days, so the SLE becomes eighty-five percent within eleven working days.' },
     { nl: 'Één item staat al negen dagen in testen op de machine en nadert die grens. Bespreek het vandaag. Wat houdt het op, kan iemand helpen?',
       en: 'One item has been nine days in testing on the machine, near that limit. Discuss it today. What holds it up, can someone help?' },
-    { nl: 'Kijk ook naar de staart. Wat hadden die gemeen? Daar zit vaak de echte verbetering.',
-      en: 'Look at the tail too. What did those share? That is often the real improvement.' },
+    { nl: 'Kijk ook naar de staart van veertien, achttien en vijfentwintig dagen. Wat hadden die gemeen? Daar zit vaak de echte verbetering.',
+      en: 'Look at the tail too, fourteen, eighteen and twenty-five days. What did those share? That is often the real improvement.' },
   ],
 ];
 spec.scenes.forEach((s, si) => {
