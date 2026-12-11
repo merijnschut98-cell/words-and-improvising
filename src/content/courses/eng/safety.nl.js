@@ -652,7 +652,7 @@ export default {
       pre: [
         {
           q: 'Een machine is veilig in productie, met alle afschermingen dicht. Wanneer zijn de risico’s meestal het grootst?',
-          options: ['Tijdens normale productie op volle snelheid', 'Bij de overdracht tussen twee ploegen', 'Bij een nieuw product dat de lijn voor het eerst draait', 'Bij instellen, schoonmaken en storingzoeken'],
+          options: ['Tijdens normale productie op volle snelheid', 'Bij de overdracht tussen twee ploegen', 'In de eerste week nadat de machine is geplaatst', 'Bij instellen, schoonmaken en storingzoeken'],
           answer: 'Bij instellen, schoonmaken en storingzoeken',
           why: 'Dan staan afschermingen open, zijn mensen binnen, en staat er soms nog energie op.',
         },

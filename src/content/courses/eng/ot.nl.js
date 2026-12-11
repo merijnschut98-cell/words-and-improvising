@@ -972,7 +972,7 @@ export default {
         },
         {
           q: 'Een oude HMI-pc kan niet meer gepatcht worden. Welke compenserende maatregel past het best?',
-          options: ['De pc elke dag een keer volledig herstarten', 'Een nieuwere virusscanner installeren die de bouwer niet kent', 'Alleen de wachtwoorden van de gebruikers sterker maken', 'Een eigen netwerkzone met alleen het nodige verkeer'],
+          options: ['De pc elke dag een keer volledig herstarten', 'Een nieuwere virusscanner installeren die de bouwer niet kent', 'De pc elke maand een nieuw wachtwoord geven', 'Een eigen netwerkzone met alleen het nodige verkeer'],
           answer: 'Een eigen netwerkzone met alleen het nodige verkeer',
           why: 'Afschermen maakt het lek moeilijk bereikbaar. Een onbekende virusscanner kan de bedieningssoftware zelf verstoren.',
         },

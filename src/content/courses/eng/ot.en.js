@@ -972,7 +972,7 @@ export default {
         },
         {
           q: 'An old HMI PC can no longer be patched. Which compensating control fits best?',
-          options: ['Fully restarting the PC once every day', 'Installing a newer virus scanner the builder does not know', 'Only making the users’ passwords stronger', 'Its own network zone with only the necessary traffic'],
+          options: ['Fully restarting the PC once every day', 'Installing a newer virus scanner the builder does not know', 'Giving the PC a new password every month', 'Its own network zone with only the necessary traffic'],
           answer: 'Its own network zone with only the necessary traffic',
           why: 'Shielding makes the hole hard to reach. An unknown virus scanner can itself disrupt the operating software.',
         },

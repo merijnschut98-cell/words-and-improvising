@@ -652,7 +652,7 @@ export default {
       pre: [
         {
           q: 'A machine is safe in production, with all guards closed. When are its risks usually highest?',
-          options: ['During normal production at full speed', 'At the handover between two shifts', 'When the line runs a new product for the first time', 'During setting, cleaning and fault-finding'],
+          options: ['During normal production at full speed', 'At the handover between two shifts', 'In the first week after the machine is installed', 'During setting, cleaning and fault-finding'],
           answer: 'During setting, cleaning and fault-finding',
           why: 'Then guards are open, people are inside, and some energy may still be on.',
         },
