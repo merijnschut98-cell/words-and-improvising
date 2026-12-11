@@ -1789,6 +1789,33 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.plc.en.vtt"
       }
+    },
+    "eng.lines.oee_auto": {
+      "poster": "src/content/courses/films/eng.lines.oee_auto.jpg",
+      "nl": {
+        "dur": 196.6,
+        "bytes": 4647210,
+        "scenes": [
+          0,
+          10.35,
+          58.8,
+          118.22,
+          142.72
+        ],
+        "vtt": "src/content/courses/films/eng.lines.oee_auto.nl.vtt"
+      },
+      "en": {
+        "dur": 204.9,
+        "bytes": 4765725,
+        "scenes": [
+          0,
+          11.65,
+          60.46,
+          122.53,
+          149.22
+        ],
+        "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
+      }
     }
   }
 }

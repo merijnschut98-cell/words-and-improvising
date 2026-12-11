@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:03.414
+A bottling line with six machines in a row.
+
+2
+00:00:04.096 --> 00:00:06.232
+On the screen every machine looks fine.
+
+3
+00:00:06.948 --> 00:00:10.732
+Still the line delivers too little, and we look for where that loss sits.
+
+4
+00:00:12.090 --> 00:00:16.363
+OEE is the share of the ideal output that a line really achieves.
+
+5
+00:00:17.138 --> 00:00:19.030
+Availability, so does it run.
+
+6
+00:00:19.702 --> 00:00:22.012
+Times performance, so at full speed.
+
+7
+00:00:22.735 --> 00:00:24.825
+Times quality, so good products.
+
+8
+00:00:25.606 --> 00:00:31.760
+Every machine reports above 90 percent availability, but the line OEE is 58 percent.
+
+9
+00:00:32.788 --> 00:00:33.670
+The hidden loss.
+
+10
+00:00:34.401 --> 00:00:36.874
+The micro-stop, seconds to minutes stopped,
+
+11
+00:00:36.967 --> 00:00:39.556
+quickly reset and hardly ever written down.
+
+12
+00:00:40.531 --> 00:00:45.234
+A part stuck in the feeder, a sensor that misreads, an operator who presses reset.
+
+13
+00:00:46.000 --> 00:00:50.412
+They are rarely written down, but often cost 10 to 20 percent of the output.
+
+14
+00:00:51.466 --> 00:00:53.312
+The team wants to replace the filler,
+
+15
+00:00:53.487 --> 00:00:56.865
+the machine that fills the bottles and is the slowest on paper.
+
+16
+00:00:57.596 --> 00:00:58.037
+Rightly?
+
+17
+00:00:58.752 --> 00:00:59.553
+What would you do now?
+
+18
+00:01:00.896 --> 00:01:04.100
+Every PLC can log the machine states of every station.
+
+19
+00:01:04.798 --> 00:01:05.773
+Running and faulted.
+
+20
+00:01:06.521 --> 00:01:08.251
+Starved, waiting for supply.
+
+21
+00:01:09.030 --> 00:01:11.549
+And blocked, unable to pass the product on.
+
+22
+00:01:12.544 --> 00:01:16.410
+If a station is often starved, it waits for something before it.
+
+23
+00:01:17.197 --> 00:01:20.309
+If it is often blocked, it waits for something after it.
+
+24
+00:01:21.383 --> 00:01:23.728
+Only machine data shows micro-stops.
+
+25
+00:01:24.522 --> 00:01:27.808
+So count stops per hour, and not only the hours of downtime.
+
+26
+00:01:28.759 --> 00:01:32.452
+The filler runs 71 percent, 22 percent blocked.
+
+27
+00:01:33.229 --> 00:01:36.735
+The capper 68 percent, 25 percent blocked.
+
+28
+00:01:37.497 --> 00:01:41.397
+The labeller runs 74 percent, 23 percent faulted.
+
+29
+00:01:42.435 --> 00:01:46.545
+And the labeller logs about 40 stops an hour, most of them under a minute.
+
+30
+00:01:47.598 --> 00:01:50.315
+The labeller runs the most and hardly ever waits.
+
+31
+00:01:51.046 --> 00:01:54.924
+That is the hidden bottleneck, even though on paper it is not the slowest.
+
+32
+00:01:55.664 --> 00:01:58.265
+Filler and capper are blocked a quarter of the time,
+
+33
+00:01:58.392 --> 00:02:01.654
+so a new filler is only blocked more often and gains nothing.
+
+34
+00:02:02.954 --> 00:02:07.726
+The labeller loses almost a quarter of its time to those 40 micro-stops an hour,
+
+35
+00:02:07.865 --> 00:02:08.887
+so focus there.
+
+36
+00:02:09.581 --> 00:02:12.669
+Log the stop reasons for a week and fix the top two.
+
+37
+00:02:13.375 --> 00:02:16.080
+See whether a bigger buffer before the labeller helps.
+
+38
+00:02:17.156 --> 00:02:19.536
+So find the bottleneck in the status data,
+
+39
+00:02:19.687 --> 00:02:22.706
+and put the improvement effort and the buffer protection there.
+
+40
+00:02:23.396 --> 00:02:28.283
+Look at the status data again after every improvement, because the bottleneck moves.
+
+41
+00:02:29.651 --> 00:02:34.017
+In a rigidly coupled line, without buffers, the availabilities multiply.
+
+42
+00:02:34.767 --> 00:02:38.436
+Four machines of 90 percent give about 66 percent.
+
+43
+00:02:39.183 --> 00:02:42.863
+Five of 95 percent give about 77 percent.
+
+44
+00:02:43.591 --> 00:02:45.309
+Buffers win a part of that back.
+
+45
+00:02:46.310 --> 00:02:50.141
+Measure the line OEE at the bottleneck or at the end of the line.
+
+46
+00:02:50.816 --> 00:02:53.486
+Measure it against the ideal cycle of the bottleneck,
+
+47
+00:02:53.614 --> 00:02:55.646
+the fastest cycle it was built for.
+
+48
+00:02:56.646 --> 00:02:58.771
+A robot is not faster by itself.
+
+49
+00:02:59.484 --> 00:03:04.488
+A robot station with a cycle of 36 seconds makes 100 an hour on paper.
+
+50
+00:03:05.200 --> 00:03:10.262
+With 90 percent availability and 20 micro-stops an hour of 30 seconds each,
+
+51
+00:03:10.436 --> 00:03:12.514
+it really makes 75 an hour.
+
+52
+00:03:13.225 --> 00:03:16.964
+A person who keeps doing 45 seconds a product makes 80.
+
+53
+00:03:18.015 --> 00:03:19.431
+So the sharp question is.
+
+54
+00:03:20.210 --> 00:03:23.183
+How many stops an hour, and how long does each stop last?

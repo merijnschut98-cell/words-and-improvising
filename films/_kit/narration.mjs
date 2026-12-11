@@ -335,7 +335,7 @@ export const vttOf = (cues) => `WEBVTT\n\n${cues.map((c, i) => `${i + 1}\n${vttT
 // Public bucket `films` in the app's Supabase project (src/core/cloud.js).
 export const MANIFEST_BASE = 'https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films';
 export const filmUrl = (base, id, lang) => `${base}/${id}/${lang}.mp4`;
-const ID = /^[a-z]+(\.[a-z0-9]+)+$/;
+const ID = /^[a-z]+(\.[a-z0-9_]+)+$/;
 
 // A new manifest with this film's video in this language recorded.
 export function manifestWith(prev, id, lang, { dur, bytes, scenes }) {
