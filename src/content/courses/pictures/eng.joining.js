@@ -101,7 +101,7 @@ export default {
   // weldsystem: which ISO 3834 part an execution class asks for
   'eng.joining.weldsystem.classes': {
     kind: 'table',
-    head: [L('Execution class', 'Uitvoeringsklasse'), L('ISO 3834', 'ISO 3834')],
+    head: [L('Execution class', 'Klasse'), L('ISO 3834', 'ISO 3834')],
     rows: [
       [L('EXC1', 'EXC1'), L('part 4', 'deel 4')],
       [L('EXC2', 'EXC2'), L('part 3', 'deel 3')],

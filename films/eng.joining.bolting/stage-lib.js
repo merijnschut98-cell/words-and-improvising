@@ -332,7 +332,7 @@ const STAGE = (() => {
     if (g <= 0) return '';
     let s = `<path class="fp-sig" d="M${f1(d.xb)} ${f1(d.yv)}L${f1(d.xn)} ${f1(d.yb)}"/><path class="fp-dash" d="M${f1(d.xn)} ${f1(d.yb)}L${f1(d.xn)} ${DG.y0}"/>`;
     s += `<rect class="fp-cell-on" x="${f1(d.xn + 6)}" y="${f1(d.yb)}" width="12" height="${f1(d.yv - d.yb)}"/>`;
-    if (g > 0.9 && !plain) s += T(d.xn + 26, d.yb + 14, `+${num(2)} kN`, 21, 'start', 'fp-big') + T(560, 80, 'FA = 10 kN · Φ = 0,2'.replace('0,2', num(0.2, 1)), 20, 'end');
+    if (g > 0.9 && !plain) s += T(d.xn + 26, d.yb + 14, `+${num(2)} kN`, 21, 'start', 'fp-big') + T(560, 80, 'FA = 10 kN, Φ = 0,2'.replace('0,2', num(0.2, 1)), 20, 'end');
     return s;
   }
   function diagResid(g) {

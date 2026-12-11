@@ -21,6 +21,12 @@
     let hud = [];
     let list = '';
     if (si === 0) {
+      if (k === 0 && p > 0.3) {
+        hud = ['scrim', 'beamC'];
+        set(E.beamBase, card(24, 24, 592, 352) + T(320, 62, tr('ligger: 7 delen, 6 stompe lassen', 'beam: 7 pieces, 6 butt welds', 540), 20, 'middle', 'fp-label') + beamBase());
+        set(E.beamTack, ''); set(E.beamSeq, ''); set(E.beamPreset, '');
+        set(E.beamShrink, line([[BX0, 268], [BX0, 300]]) + line([[BX1, 268], [BX1, 300]]) + dbl(BX0, 284, BX1, 284) + tag(320, 270, 120, `${C.BEAM.len} m`, 19, 'middle') + (p > 0.6 ? tag(320, 340, 380, `${num(3, 0)} mm ${tx('te kort', 'short')}`, 20, 'middle') : ''));
+      }
       if (k === 1) {
         const w = weldPath(0.05 + 0.12 * p, 0);
         st = { ...running(0), tcp: w.tcp, arc: w.arc, u, stations: [{ bars: 5, clamps: true, beads: weldingBeads(0.05 + 0.12 * p), hot: 0 }, loadingState(1)] };
@@ -41,7 +47,7 @@
         const shrinkOn = k === 2;
         const presetOn = k === 4;
         let base = beamBase();
-        if (presetOn) base = beamBase(1 + 0.04 * (1 - span(p, 0.05, 0.4)));
+        if (presetOn) base = beamBase(1 + 0.04 * (1 - span(p, 0.1, 0.45))) + beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash');
         if (shrinkOn) base = beamBase(1 - 0.04 * span(p, 0.05, 0.4)) + (p > 0.1 ? beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash') : '');
         if (k === 3) base = beamBase(1.04) + beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash');
         set(E.beamBase, card(24, 24, 592, 352) + T(320, 62, tr('ligger: 7 delen, 6 stompe lassen', 'beam: 7 pieces, 6 butt welds', 540), 20, 'middle', 'fp-label') + base);

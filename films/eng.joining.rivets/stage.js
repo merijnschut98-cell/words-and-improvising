@@ -9,7 +9,7 @@
     const at = { x: 158, w: 324 };
     if (si === 0 && k === 2) return listCard(tr('kwaliteit blindnagel', 'blind rivet quality', W2), [tr('gat en maat', 'hole and size', W2), tr('braam van de boring', 'burr of the hole', W2), tr('klemdikte in bereik', 'grip within range', W2)], p, { ...at, y: 80 });
     if (si === 1 && k === 3) return listCard(tr('wat telt waarvoor', 'what counts for what', W2), [tr('insluiting: sterkte', 'interlock: strength', W2), tr('kophoogte: corrosie', 'head height: corrosion', W2), tr('restdikte: corrosie', 'residual: corrosion', W2)], p, { ...at, y: 80 });
-    if (si === 2 && k === 6) return listCard(tr('wat je nu doet', 'what you do now', W2), [tr('matrijs en stempel', 'die and punch', W2), tr('plaatpartij en dikte', 'sheet batch, thickness', W2), tr('macroslijp maken', 'make a cross-section', W2), tr('wisselinterval vastleggen', 'record the change interval', W2)], p, { ...at, y: 60 });
+    if (si === 2 && k === 5) return listCard(tr('wat je nu doet', 'what you do now', W2), [tr('matrijs en stempel', 'die and punch', W2), tr('plaatpartij en dikte', 'sheet batch, thickness', W2), tr('macroslijp maken', 'make a cross-section', W2), tr('wisselinterval vastleggen', 'record the change interval', W2)], p, { ...at, y: 60 });
     return '';
   }
 
@@ -31,10 +31,11 @@
       if (k === 3) { o.hud = ['scrim', 'listC']; list = cardsOf(si, k, span(p, 0, 0.8)); }
     } else if (si === 2) {
       if (k === 0) { o.hud = ['scrim', 'curveC']; set(E.curveBody, curveCard(p)); }
-      if (k === 1) { o.hud = ['scrim', 'curveC']; set(E.curveBody, curveCard(1)); }
+      if (k === 1) { o.hud = ['scrim', 'curveC']; set(E.curveBody, curveCard(1, span(p, 0.15, 0.7))); }
       if (k === 2) { o.hud = ['scrim', 'clinchC']; const c = clinchCard(1, true); set(E.clinchBody, c.body); set(E.clinchDim, c.dim); }
-      if (k >= 3 && k <= 5) { o.hud = ['scrim', 'driftC']; set(E.driftBody, driftCard(k === 5 ? 2 : 1, k === 3 ? p : k === 4 ? 1 : p)); }
-      if (k === 6) { o.hud = ['scrim', 'listC']; list = cardsOf(si, k, span(p, 0, 0.8)); }
+      if (k === 3) { o.hud = ['scrim', 'driftC']; set(E.driftBody, driftCard(1, p)); }
+      if (k === 4) { o.hud = ['scrim', 'driftC']; set(E.driftBody, driftCard(2, p)); }
+      if (k === 5) { o.hud = ['scrim', 'listC']; list = cardsOf(si, k, span(p, 0, 0.8)); }
     }
     set(E.listBody, list);
     draw(o);

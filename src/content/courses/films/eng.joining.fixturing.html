@@ -1589,10 +1589,10 @@ return s;
 function beamPreset(p) {
 const ok = [0.3, -0.6, 0.8, -0.2, 0.5];
 let s = line([[BX0, 268], [BX0, 300]]) + line([[BX1, 268], [BX1, 300]]) + dbl(BX0, 284, BX1, 284) + tag(320, 270, 120, `${C.BEAM.len} m`, 19, 'middle');
-s += T(460, 330, tx('5 liggers', '5 beams'), 19, 'end', 'fp-small');
-s += rect(476, 318, 120, 22, 'wf-band', 4);
-ok.forEach((v, i) => { if (p > 0.45 + i * 0.08) s += `<circle class="fp-ink" cx="${f1(536 + v * 50)}" cy="329" r="5"/>`; });
-if (p > 0.65) s += T(536, 364, `±${C.BEAM.after} mm`, 19, 'middle', 'fp-label');
+s += p < 0.5 ? tag(320, 236, 330, tx('vooraf langer gezet', 'set longer beforehand'), 19, 'middle') : tag(320, 236, 330, tx('de krimp trekt hem recht', 'the shrinkage pulls it true'), 19, 'middle');
+if (p > 0.5) s += T(460, 330, tx('5 liggers', '5 beams'), 19, 'end', 'fp-small') + rect(476, 318, 120, 22, 'wf-band', 4);
+ok.forEach((v, i) => { if (p > 0.55 + i * 0.08) s += `<circle class="fp-ink" cx="${f1(536 + v * 50)}" cy="329" r="5"/>`; });
+if (p > 0.75) s += T(536, 364, `±${C.BEAM.after} mm`, 19, 'middle', 'fp-label');
 return s;
 }
 const cardText = (x, y, text, size, anchor, cls) => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;
@@ -1640,6 +1640,12 @@ let st = running(u);
 let hud = [];
 let list = '';
 if (si === 0) {
+if (k === 0 && p > 0.3) {
+hud = ['scrim', 'beamC'];
+set(E.beamBase, card(24, 24, 592, 352) + T(320, 62, tr('ligger: 7 delen, 6 stompe lassen', 'beam: 7 pieces, 6 butt welds', 540), 20, 'middle', 'fp-label') + beamBase());
+set(E.beamTack, ''); set(E.beamSeq, ''); set(E.beamPreset, '');
+set(E.beamShrink, line([[BX0, 268], [BX0, 300]]) + line([[BX1, 268], [BX1, 300]]) + dbl(BX0, 284, BX1, 284) + tag(320, 270, 120, `${C.BEAM.len} m`, 19, 'middle') + (p > 0.6 ? tag(320, 340, 380, `${num(3, 0)} mm ${tx('te kort', 'short')}`, 20, 'middle') : ''));
+}
 if (k === 1) {
 const w = weldPath(0.05 + 0.12 * p, 0);
 st = { ...running(0), tcp: w.tcp, arc: w.arc, u, stations: [{ bars: 5, clamps: true, beads: weldingBeads(0.05 + 0.12 * p), hot: 0 }, loadingState(1)] };
@@ -1660,7 +1666,7 @@ hud = ['scrim', 'beamC'];
 const shrinkOn = k === 2;
 const presetOn = k === 4;
 let base = beamBase();
-if (presetOn) base = beamBase(1 + 0.04 * (1 - span(p, 0.05, 0.4)));
+if (presetOn) base = beamBase(1 + 0.04 * (1 - span(p, 0.1, 0.45))) + beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash');
 if (shrinkOn) base = beamBase(1 - 0.04 * span(p, 0.05, 0.4)) + (p > 0.1 ? beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash') : '');
 if (k === 3) base = beamBase(1.04) + beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash');
 set(E.beamBase, card(24, 24, 592, 352) + T(320, 62, tr('ligger: 7 delen, 6 stompe lassen', 'beam: 7 pieces, 6 butt welds', 540), 20, 'middle', 'fp-label') + base);

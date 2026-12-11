@@ -58,10 +58,10 @@ const STAGE = (() => {
     [[448, C.MELT.al, 'aluminium'], [560, C.MELT.steel, tx('staal', 'steel')]].forEach(([x, t, name], i) => {
       s += rect(x - 14, sy(1600), 28, sy(0) - sy(1600), 'fp-meter', 14) + `<circle class="fp-meter" cx="${x}" cy="${sy(0) + 6}" r="17"/>`;
       s += rect(x - 8, sy(t * g), 16, sy(0) - sy(t * g) + 6, i ? 'fp-fill' : 'fp-cell-on', 8) + `<circle class="${i ? 'fp-fill' : 'fp-cell-on'}" cx="${x}" cy="${sy(0) + 6}" r="11"/>`;
-      if (g > 0.95) s += T(x, sy(t) - 12, `${big(t)} °C`, 20, 'middle', 'fp-big');
+      if (g > 0.95) s += i ? T(x, sy(t) - 12, `${big(t)} °C`, 20, 'middle', 'fp-big') : T(x + 24, sy(t) + 7, `${big(t)} °C`, 20, 'start', 'fp-big');
       s += T(x, 368, name, 19, 'middle', 'fp-small');
     });
-    if (p > 0.6) s += tag(502, 94, 168, tx('gemengd: bros', 'mixed: brittle'), 19, 'middle');
+    if (p > 0.6) s += tag(502, 90, 168, tx('gemengd: bros', 'mixed: brittle'), 19, 'middle');
     return s;
   }
 
@@ -322,7 +322,7 @@ const STAGE = (() => {
 
   // ------------------------------------------------------------ s7: the force-displacement curve in its window
   const Fs = (x) => (x < 3 ? 14 * (x / 3) ** 0.8 : x < 7 ? 14 + 2 * (x - 3) : 22 + 18 * ((x - 7) / 2) ** 2);
-  function curveCard(p) {
+  function curveCard(p, out = 0) {
     let s = card(24, 24, 592, 352);
     const sx = (x) => 84 + x * 52;
     const sy = (f) => 318 - f * 5.2;
@@ -336,6 +336,12 @@ const STAGE = (() => {
     const pts = [];
     for (let x = 0; x <= end + 1e-9; x += 0.1) pts.push([sx(x), sy(Fs(x))]);
     if (pts.length > 1) s += `<path class="fp-sig" d="${pth(pts)}"/>`;
+    if (out > 0) {
+      const o = [];
+      for (let x = 0; x <= 9 * out + 1e-9; x += 0.1) o.push([sx(x), sy(Fs(x) + (x > 3.5 ? 9 * Math.min(1, (x - 3.5) / 3) : 0))]);
+      s += `<path class="fp-sig2" style="stroke-dasharray:8 6" d="${pth(o)}"/>`;
+      if (out > 0.95) s += tag(sx(4.6), sy(Fs(9) + 10) + 40, 292, tx('erbuiten: de cel stopt', 'outside: the cell stops'), 19, 'middle');
+    }
     const ph = EN ? [[1.5, 'pierce'], [5, 'flare'], [7.6, 'set']] : [[1.5, 'snijden'], [5, 'spreiden'], [7.6, 'zetten']];
     ph.forEach(([x, name]) => { if (end > x) s += T(sx(x), sy(Fs(x)) - 16, name, 19, x > 7 ? 'end' : 'middle', 'fp-small'); });
     return s;
@@ -361,7 +367,9 @@ const STAGE = (() => {
     s += dots + `<path class="fp-sig" d="M${f1(sx(-2000))} ${f1(sy(mean(-2000)))}L${f1(sx(-2000 + 2000 * g1))} ${f1(sy(mean(-2000 + 2000 * g1)))}"/>`;
     s += `<path class="fp-mark" d="M${f1(sx(0))} 318L${f1(sx(0))} 326"/>` + T(sx(0), 346, tx('nu', 'now'), 19, 'middle', 'fp-small');
     if (g1 > 0.95) s += tag(sx(0) - 10, sy(C.WIN.mean) + 34, 74, num(C.WIN.mean, 1), 20, 'end');
+    if (kb === 1 && g1 > 0.95) s += tag(104, 214, 310, tx('slijtage van stempel of matrijs', 'wear of punch or die'), 19, 'start') + tag(104, 254, 310, tx('nieuwe plaatpartij', 'a new sheet batch'), 19, 'start');
     if (kb === 2) {
+      s += tag(104, 254, 372, tx(`+${num(C.WIN.drift, 1)} kN per ${big(1000)} nagels`, `+${num(C.WIN.drift, 1)} kN per ${big(1000)} rivets`), 19, 'start');
       const g2 = span(p, 0.05, 0.5);
       const n = C.WIN.toLimit * g2;
       s += `<path class="fp-sig" style="stroke-dasharray:8 6" d="M${f1(sx(0))} ${f1(sy(mean(0)))}L${f1(sx(n))} ${f1(sy(mean(n)))}"/>`;

@@ -50,7 +50,7 @@ const spec = {
         { nl: 'Bij {t:Afpellen|afpellen} trek je één rand open, als een sticker: een dun lijntje draagt alles.', en: 'In {t:Peel|peel} you pull one edge open, like a sticker: a thin line carries it all.', cue: { Afpellen: 'peel' }, focus: ['peel'], points: ['t2.1'],
           say: { nl: 'Maar lijm is zwak op {t:Afpellen|afpellen}. Trek je één rand open, zoals je een sticker lostrekt, dan zit alle belasting op een dun lijntje.', en: 'But adhesive is weak in {t:Peel|peel}. Pull one edge open, like peeling off a sticker, and all the load sits on a thin line.' } },
         { nl: 'In een lijmnaad kun je niet kijken: zit hij erin, is hij uitgehard, hecht hij?', en: 'You cannot look into a bond line: is it there, has it cured, does it stick?', focus: ['list'], points: ['t2.2'],
-          say: { nl: 'En je kunt niet in een lijmnaad kijken. Zit hij erin en is hij uitgehard, en hecht hij wel? Een goede vraag is dan hoe we elke lijmnaad in productie controleren.', en: 'And you cannot look into a bond line. Is it there and has it cured, and does it stick? A good question is then how we check every bond line in production.' } },
+          say: { nl: 'En je kunt niet in een lijmnaad kijken. Zit hij erin en is hij uitgehard, en hecht hij wel?', en: 'And you cannot look into a bond line. Is it there and has it cured, and does it stick?' } },
       ],
     },
     {

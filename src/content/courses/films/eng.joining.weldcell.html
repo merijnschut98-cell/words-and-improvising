@@ -1589,10 +1589,10 @@ return s;
 function beamPreset(p) {
 const ok = [0.3, -0.6, 0.8, -0.2, 0.5];
 let s = line([[BX0, 268], [BX0, 300]]) + line([[BX1, 268], [BX1, 300]]) + dbl(BX0, 284, BX1, 284) + tag(320, 270, 120, `${C.BEAM.len} m`, 19, 'middle');
-s += T(460, 330, tx('5 liggers', '5 beams'), 19, 'end', 'fp-small');
-s += rect(476, 318, 120, 22, 'wf-band', 4);
-ok.forEach((v, i) => { if (p > 0.45 + i * 0.08) s += `<circle class="fp-ink" cx="${f1(536 + v * 50)}" cy="329" r="5"/>`; });
-if (p > 0.65) s += T(536, 364, `±${C.BEAM.after} mm`, 19, 'middle', 'fp-label');
+s += p < 0.5 ? tag(320, 236, 330, tx('vooraf langer gezet', 'set longer beforehand'), 19, 'middle') : tag(320, 236, 330, tx('de krimp trekt hem recht', 'the shrinkage pulls it true'), 19, 'middle');
+if (p > 0.5) s += T(460, 330, tx('5 liggers', '5 beams'), 19, 'end', 'fp-small') + rect(476, 318, 120, 22, 'wf-band', 4);
+ok.forEach((v, i) => { if (p > 0.55 + i * 0.08) s += `<circle class="fp-ink" cx="${f1(536 + v * 50)}" cy="329" r="5"/>`; });
+if (p > 0.75) s += T(536, 364, `±${C.BEAM.after} mm`, 19, 'middle', 'fp-label');
 return s;
 }
 const cardText = (x, y, text, size, anchor, cls) => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;

@@ -5,6 +5,9 @@
 
   // the list cards: a joint that opens, what a manager weighs, hydrogen and the question
   function cardsOf(si, k, p) {
+    if (si === 0 && k === 0) {
+      return listCard(tr('één bout van de steun', 'one bolt of the mount', 292), [tr('voorspanning ≥ 18,75 kN', 'preload ≥ 18.75 kN', 292), tr('trekkracht 0 tot 10 kN', 'pull 0 to 10 kN', 292), tr('doorsnede 58 mm²', 'stress area 58 mm²', 292)], p, { x: 158, y: 70, w: 324 });
+    }
     if (si === 1 && k === 2) {
       return listCard(tr('restklemkracht nul', 'no residual clamp load', 292), [tr('de delen gaan open', 'the parts open', 292), tr('bout ziet de volle kracht', 'bolt sees the full force', 292), tr('amplitude veel groter', 'amplitude much larger', 292)], p, { x: 158, y: 70, w: 324 });
     }
@@ -52,7 +55,7 @@
     };
 
     if (si === 0) {
-      if (k === 0) o.hud = [];
+      if (k === 0 && p > 0.3) { o.hud = ['scrim', 'listC']; list = cardsOf(si, k, span(p, 0.3, 0.9)); }
       if (k === 1) { o.hud = ['scrim', 'sect']; sect(170, span(p, 0.1, 0.8), { sClamp: sectClamp(span(p, 0.1, 0.9)) }); }
       if (k === 2) { o.hud = ['scrim', 'diagC']; diag(span(p, 0.05, 0.8), 0, 0, false); }
       if (k === 3) { o.hud = ['scrim', 'diagC']; diag(1, span(p, 0.1, 0.7), 0, false, true); }
