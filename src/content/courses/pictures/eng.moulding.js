@@ -7,7 +7,7 @@
 // a new mould and the SPI classes. Materials family: the four common plastics, the dryer example, the residual moisture limits and the moisture example.
 const L = (en, nl) => ({ en, nl });
 
-export default {
+const PICTURES = {
   // clamp: the four checks before a mould goes on a press
   'eng.moulding.clamp.checks': {
     kind: 'table',
@@ -122,7 +122,7 @@ export default {
     rows: [
       [L('viscosity curve', 'viscositeitscurve'), L('injection speed', 'inspuitsnelheid')],
       [L('pressure drop study', 'drukvalstudie'), L('the pressure reserve', 'de drukreserve')],
-      [L('gate freeze study', 'gate-freeze-studie'), L('holding time', 'nadruktijd')],
+      [L('gate freeze study', 'gate-freeze'), L('holding time', 'nadruktijd')],
     ],
   },
 
@@ -246,3 +246,12 @@ export default {
     ],
   },
 };
+
+// One casing rule for every picture: a table's headings and its first column, and each step of a flow, start with a capital.
+const up = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typeof v === 'string' ? v.charAt(0).toUpperCase() + v.slice(1) : v])) : x);
+const tidy = (pic) => {
+  if (pic.kind === 'table') return { ...pic, head: pic.head.map(up), rows: pic.rows.map(([first, ...rest]) => [up(first), ...rest]) };
+  if (pic.kind === 'flow') return { ...pic, steps: pic.steps.map((st) => (st.label ? { ...st, label: up(st.label) } : up(st))) };
+  return pic;
+};
+export default Object.fromEntries(Object.entries(PICTURES).map(([id, pic]) => [id, tidy(pic)]));
