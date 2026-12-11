@@ -462,8 +462,8 @@ const spec = {
 // hetzelfde (stress on the wrong syllable) are kept out of the Dutch narration.
 const SAY = [
   [ // s1 the rotating field
-    { nl: 'Pompen, ventilatoren, transportbanden en compressoren draaien bijna allemaal op een {t:Asynchrone motor|asynchrone motor}. Die heet ook kooiankermotor. Hij is robuust, goedkoop en heeft weinig onderhoud nodig.',
-      en: 'Pumps, fans, conveyors and compressors almost all run on an {t:Induction motor|induction motor}. It is also called a squirrel-cage motor, and it is robust, cheap and low on maintenance.' },
+    { nl: 'Pompen, ventilatoren, transportbanden en compressoren draaien bijna allemaal op een {t:Asynchrone motor|asynchrone motor}. Hij is robuust, goedkoop en heeft weinig onderhoud nodig.',
+      en: 'Pumps, fans, conveyors and compressors almost all run on an {t:Induction motor|induction motor}. It is robust, cheap and needs little maintenance.' },
     { nl: 'In doorsnede zie je het vaste buitendeel. Dat is de stator, met koperen wikkelingen in de groeven, een set per fase.',
       en: 'In cross-section you see the fixed outer part. That is the stator, with copper windings in its slots, one set per phase.' },
     { nl: 'De stromen in de drie fasen pieken om de beurt, dus het magnetisch veld schuift steeds op en draait rond. Er beweegt niets, en toch draait het veld.',
@@ -490,8 +490,8 @@ const SAY = [
       en: 'A motor with four poles in reality turns about {n:1450} to {n:1480} rpm. The plate of this motor says {n:1470}. That is a slip of {n:2} percent.' },
   ],
   [ // s4 torque and power
-    { nl: 'Koppel en vermogen hangen samen via het toerental. Een motor van {n:15} kilowatt op {n:1460} toeren levert zo’n {n:98} newtonmeter.',
-      en: 'Torque and power are linked through speed. A motor of {n:15} kilowatts at {n:1460} rpm delivers about {n:98} newton metres.' },
+    { nl: 'Koppel en vermogen hangen samen via het toerental. Bij hetzelfde vermogen hoort een lager toerental bij een groter koppel.',
+      en: 'Torque and power are linked through speed. At the same power, a lower speed means more torque.' },
     { nl: 'Een tandwielkast verlaagt het toerental en verhoogt het koppel in dezelfde verhouding, min zijn verliezen. Langzamer eruit, meer koppel.',
       en: 'A gearbox lowers the speed and raises the torque by the same ratio, minus its losses. Slower out, more torque.' },
     { nl: 'Onze motor van {n:30} kilowatt op {n:1470} toeren levert zo’n {n:195} newtonmeter. Dat is zijn nominale koppel.',
@@ -502,14 +502,14 @@ const SAY = [
   [ // s5 the IE class
     { nl: 'Op het plaatje staat ook de {t:IE-klasse|IE-klasse}. Dat is het rendement in klassen, van IE1 tot IE5.',
       en: 'The plate also shows the {t:IE class|IE class}. That is efficiency in classes, from IE1 to IE5.' },
-    { nl: 'In de EU moeten de meeste nieuwe motoren van {n:0.75} tot {n:1000} kilowatt sinds 2021 minstens IE3 zijn. Van {n:75} tot {n:200} kilowatt is het meestal IE4, sinds 2023.',
-      en: 'In the EU, most new motors from {n:0.75} to {n:1000} kilowatts must be at least IE3 since 2021. From {n:75} to {n:200} kilowatts it is mostly IE4, since 2023.' },
-    { nl: 'Een hogere klasse levert het meest op bij motoren die veel uren draaien. Eén procent van {n:75} kilowatt, over {n:6000} uur, is {n:4500} kilowattuur per jaar.',
-      en: 'A higher class pays most for motors that run many hours. One percent of {n:75} kilowatts, over {n:6000} hours, is {n:4500} kilowatt hours a year.' },
-    { nl: 'Een oude IE1 met zo’n {n:90} procent neemt voor {n:25} kilowatt aan de as {n:27.8} kilowatt op. Een IE3 met {n:93.6} procent neemt {n:26.7}.',
-      en: 'An old IE1 at about {n:90} percent, delivering {n:25} kilowatts at the shaft, draws {n:27.8} kilowatts. An IE3 at {n:93.6} percent draws {n:26.7}.' },
-    { nl: 'Dat scheelt {n:1.1} kilowatt. Zo’n {n:6400} kilowattuur en {n:960} euro per jaar, bij {n:0.15} euro per kilowattuur. De moeite waard als de oude het begeeft, zelden een reden om een gezonde te vervangen.',
-      en: 'That saves {n:1.1} kilowatts. About {n:6400} kilowatt hours and {n:960} euros a year, at {n:0.15} euros per kilowatt hour. Worth it when the old one fails, rarely a reason to replace a healthy one.' },
+    { nl: 'In de EU moeten de meeste nieuwe motoren sinds 2021 minstens IE3 zijn, en de grotere sinds 2023 meestal IE4.',
+      en: 'In the EU, most new motors must be at least IE3 since 2021, and the larger ones mostly IE4 since 2023.' },
+    { nl: 'Een hogere klasse levert het meest op bij motoren die veel uren draaien. Eén procent rendement op een grote motor is dan al duizenden kilowattuur per jaar.',
+      en: 'A higher class pays most for motors that run many hours. One percent of efficiency on a large motor is then already thousands of kilowatt hours a year.' },
+    { nl: 'Neem een motor die {n:25} kilowatt aan de as levert. Een oude IE1 haalt zo’n {n:90} procent en een IE3 {n:93.6}. Daardoor neemt de IE3 ruim een kilowatt minder op.',
+      en: 'Take a motor that delivers {n:25} kilowatts at the shaft. An old IE1 reaches about {n:90} percent and an IE3 {n:93.6}. So the IE3 draws a good kilowatt less.' },
+    { nl: 'Dat scheelt zo’n {n:6400} kilowattuur per jaar, bijna duizend euro. De moeite waard als de oude het begeeft, zelden een reden om een gezonde motor te vervangen.',
+      en: 'That saves about {n:6400} kilowatt hours a year, nearly a thousand euros. Worth it when the old one fails, rarely a reason to replace a healthy motor.' },
   ],
   [ // s6 how motors fail
     { nl: 'Wat valt er in zo’n motor uit? De meeste storingen zitten in de lagers en in de wikkelisolatie.',

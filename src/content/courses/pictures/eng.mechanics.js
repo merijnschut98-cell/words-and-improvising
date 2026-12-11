@@ -19,7 +19,7 @@ export default {
   // forces: the three kinds of load
   'eng.mechanics.forces.loads': {
     kind: 'table',
-    head: [L('Kind', 'Soort'), L('Like', 'Zoals')],
+    head: [L('Kind', 'Soort'), L('Example', 'Voorbeeld')],
     rows: [
       [L('Static load', 'Statische belasting'), L('a tank on its legs', 'een tank op zijn poten')],
       [L('Dynamic load', 'Dynamische belasting'), L('a press stroke or a vibrating motor', 'een persslag of een trillende motor')],

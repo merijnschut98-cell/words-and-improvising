@@ -521,6 +521,7 @@ export default {
             'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
             'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 8 polen 750.',
           ],
+          film: true,
           ask: ['r0'],
         },
         {
@@ -529,7 +530,6 @@ export default {
           teach: [
             'De rotor draait altijd iets langzamer dan het synchrone toerental: dat verschil is de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
           ],
-          film: true,
           ask: ['r1', 'c0'],
         },
         {

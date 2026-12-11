@@ -227,7 +227,12 @@ const STAGE = (() => {
     let gap = 0;
     let cut = false;
     const full = 7; // the drawn stretch at 100 MPa, cm (exaggerated)
-    if (si === 1) {
+    if (si === 0) {
+      // the question, on the card side so the right half is not empty
+      vis.cS = span(u, 0.25, 0.55);
+      set(E.cSIn, PANEL('') + txt(XL, 120, tr('hoe zwaar?', 'how hard?'), 34, 'start', 'ml-big') + txt(XL, 166, tr('spanning', 'stress'), 30, 'start', 'ml-on')
+        + txt(XL, 260, tr('hoeveel langer?', 'how much longer?'), 34, 'start', 'ml-big') + txt(XL, 306, tr('rek', 'strain'), 30, 'start', 'ml-on'));
+    } else if (si === 1) {
       // no stretch yet: it is named, and called exaggerated, in the next scene
       if (b === 1) { cut = true; gap = 12 * ease(span(p, 0.15, 0.4)); }
       if (b === 2) { cut = p < 0.25; gap = 12 * (1 - ease(span(p, 0, 0.2))); }

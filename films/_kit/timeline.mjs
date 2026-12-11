@@ -848,7 +848,7 @@ const SAY = {
     [/\b([Dd])oorverwijzingen\b/g, '$1oor-verwijzingen'],
     // the field film "Making things" (eng.field.making), a self-contained group at the end of the Dutch list, checked
     // with phonemes through Piper's nl_NL-alex bridge: espeak-ng reads frame as "fra-me" (said freem) and engineer as
-    // "eng-i-neer" (said entsjinier). Only this film's phrases: eng.mechanics.load, eng.machining.measuring and
+    // "eng-i-neer" (said entsjinier). Only this film's phrases: eng.mechanics.stress, eng.machining.measuring and
     // eng.joining.production say frame in other sentences and keep their voice. The closing says "de hele kaart", so
     // the subject's English name needs no rule. Verspanen, spuitgieten, vingerfrees, spiraalboor, heetkanaal,
     // tolerantiekader, processchema, massabalans, lasmal, instelkaart, bramen, inzakplekken and the rest have rules

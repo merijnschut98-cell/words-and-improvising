@@ -521,6 +521,7 @@ export default {
             'The three-phase induction motor (also called asynchronous or squirrel-cage motor) drives most pumps, fans, conveyors and compressors: robust, cheap, little maintenance. The stator, the fixed outer part with copper windings, makes a rotating magnetic field.\n\nThe rotor, the turning part inside on the shaft, is dragged along by that field. Its speed is set by the grid frequency and the number of poles: the magnetic poles the windings form, 2, 4, 6 or more.',
             'Synchronous speed, the speed of the rotating field, = 120 × frequency / number of poles. At 50 Hz: 2 poles give 3,000 rpm, 4 poles 1,500, 8 poles 750.',
           ],
+          film: true,
           ask: ['r0'],
         },
         {
@@ -529,7 +530,6 @@ export default {
           teach: [
             'The rotor always runs a little slower than the synchronous speed: that difference is the slip, typically 1 to 5%. Without slip the field would not cut through the rotor, and no current and no torque would be made. A 4-pole motor turns at about 1,450 to 1,480 rpm; more load means a little more slip.',
           ],
-          film: true,
           ask: ['r1', 'c0'],
         },
         {
