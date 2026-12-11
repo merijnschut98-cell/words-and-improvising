@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Je pakt een tekening bij een machine. Waar kijk je eerst om te weten of het de geldige versie is?',
-          options: ['Het grootste aanzicht op het blad, meestal het vooraanzicht', 'De maat met de nauwste tolerantie', 'De revisie in de stempel', 'De notities aan de linkerkant'],
+          options: ['Het grootste aanzicht op het blad, meestal het vooraanzicht', 'De maat met de nauwste tolerantie', 'De revisie in de stempel', 'De afdrukdatum in de kop van de print'],
           answer: 'De revisie in de stempel',
           why: 'De stempel is het vak rechtsonder; de revisieletter erin zegt welke versie je hebt. Veel afkeur door tekeningen komt doordat iemand werkt met een oude revisie.',
         },
@@ -37,19 +37,19 @@ export default {
         },
         {
           q: 'Wat betekent arcering (dunne schuine lijntjes) in een aanzicht?',
-          options: ['Het oppervlak moet na alle bewerkingen gelakt worden', 'Materiaal dat in een doorsnede is doorgesneden', 'Een gebied dat aan beide kanten van de naad gelast is', 'Een rand die achter het zichtbare materiaal ligt'],
+          options: ['Een deel van het materiaal dat nog nabewerkt moet worden', 'Materiaal dat in een doorsnede is doorgesneden', 'Een gebied dat aan beide kanten van de naad gelast is', 'Een rand die achter het zichtbare materiaal ligt'],
           answer: 'Materiaal dat in een doorsnede is doorgesneden',
           why: 'Arcering toont het massieve materiaal waar de denkbeeldige snede doorheen gaat.',
         },
         {
-          q: 'Hoe weet je of een tekening de Europese of de Amerikaanse projectie gebruikt?',
-          options: ['Aan het projectiesymbool in de stempel', 'Aan het land waar de klant zit', 'Aan de schaal', 'Aan de volgorde van de aanzichten op het blad, wat het symbool ook zegt'],
+          q: 'Een tekening toont drie aanzichten. Hoe weet je in welke indeling, Europees of Amerikaans, ze staan?',
+          options: ['Aan het projectiesymbool in de stempel', 'Aan de maten in mm of in inches', 'Aan de schaal in de stempel', 'Aan de pijlen bij de doorsnede A-A'],
           answer: 'Aan het projectiesymbool in de stempel',
           why: 'Het kegelsymbool geeft de methode aan; ga er nooit van uit.',
         },
         {
           q: 'Er staat geen tolerantie bij een maat op de tekening. Waar vind je wat er geldt?',
-          options: ['In de revisietabel', 'In het isometrische aanzicht', 'In de materiaalspecificatie die de inkoper bij de bestelling stuurt', 'Bij de algemene tolerantie in de stempel'],
+          options: ['In de revisietabel', 'In het isometrische aanzicht', 'De tolerantie van de maat ernaast', 'Bij de algemene tolerantie in de stempel'],
           answer: 'Bij de algemene tolerantie in de stempel',
           why: 'De stempel noemt de algemene tolerantie, bijvoorbeeld ISO 2768-m.',
         },
@@ -115,7 +115,7 @@ export default {
         },
         {
           q: 'Waar vind je hoeveel van elk onderdeel er in een samenstelling gaan?',
-          options: ['In de algemene opmerkingen naast de stempel', 'In de stempel, vlak naast de schaal van de tekening', 'In de onderdelenlijst op de samenstellingstekening', 'In de explosietekening, door de getoonde delen te tellen'],
+          options: ['In de algemene opmerkingen naast de stempel', 'In de stempel, vlak naast de schaal van de tekening', 'In de onderdelenlijst op de samenstellingstekening', 'In de explosietekening van de samenstelling, door de delen te tellen'],
           answer: 'In de onderdelenlijst op de samenstellingstekening',
           why: 'De onderdelenlijst geeft per onderdeel positienummer, aantal, artikelnummer en omschrijving.',
         },
@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'Bij een gat staat “M10”, zonder iets erachter. Wat is de spoed, de afstand tussen twee draadtoppen?',
-          options: ['De grove spoed voor M10: 1,5 mm', '1,0 mm, want zonder spoed is het fijne draad', 'Dat zie je niet zonder de onderdelenlijst', 'Dat hangt af van het materiaal van het deel'],
+          options: ['De grove spoed voor M10: 1,5 mm', '1,0 mm, want zonder spoed is het fijne draad', 'Dat zie je niet zonder de tolerantieklasse erbij', 'Dat hangt af van het materiaal van het deel'],
           answer: 'De grove spoed voor M10: 1,5 mm',
           why: 'Metrische draad zonder spoed is de grove reeks; fijne draad wordt uitgeschreven, zoals M10×1,25.',
         },
@@ -191,13 +191,13 @@ export default {
         },
         {
           q: 'Een ruwheidssymbool heeft een streep over het vinkje. Wat voegt die streep toe?',
-          options: ['Het oppervlak moet spiegelglad gepolijst worden', 'Er mag geen materiaal van het oppervlak af', 'De waarde geldt voor elk oppervlak van het deel', 'Er moet materiaal af, door verspanen'],
+          options: ['Het oppervlak moet spiegelglad gepolijst worden', 'Er mag geen materiaal van het oppervlak af', 'De waarde geldt ook voor de aangrenzende vlakken', 'Er moet materiaal af, door verspanen'],
           answer: 'Er moet materiaal af, door verspanen',
           why: 'Een streep betekent dat materiaal verwijderen verplicht is; een rondje dat het niet mag.',
         },
         {
           q: 'Op een ISO-tekening (Europees systeem) staat een lassymbool op de streeplijn onder de referentielijn. Waar zit de las?',
-          options: ['Alleen aan de pijlzijde van de naad', 'Aan de andere kant dan de pijl', 'Aan beide kanten van de naad tegelijk', 'Rondom het deel, als één gesloten ring'],
+          options: ['Aan de pijlzijde van de naad', 'Aan de andere kant dan de pijl', 'Aan beide kanten van de naad tegelijk', 'Rondom het deel, als één gesloten ring'],
           answer: 'Aan de andere kant dan de pijl',
           why: 'Doorgetrokken lijn: pijlzijde. Streeplijn: andere kant. Symbolen op beide: beide kanten.',
         },
@@ -228,7 +228,7 @@ export default {
       pre: [
         {
           q: 'Een technische wijziging maakt een gat iets groter; het nieuwe deel past nog overal waar het oude zat. Wat krijgt het meestal?',
-          options: ['Een gloednieuw artikelnummer in het ERP-systeem', 'Helemaal niets: kleine wijzigingen hoeven niet vastgelegd', 'Een nieuwe revisie op hetzelfde artikelnummer', 'Een getekende deviatie van het kwaliteitsteam van de klant'],
+          options: ['Een gloednieuw artikelnummer in het ERP-systeem', 'Niets: kleine wijzigingen hoeven niet vastgelegd', 'Een nieuwe revisie op hetzelfde artikelnummer', 'Een nieuw serienummer voor de gewijzigde delen'],
           answer: 'Een nieuwe revisie op hetzelfde artikelnummer',
           why: 'Blijven vorm, passing en functie uitwisselbaar, dan is de gangbare regel een nieuwe revisie; een niet-uitwisselbare wijziging krijgt een nieuw artikelnummer. Bedrijven leggen hun eigen regel vast.',
         },
@@ -265,14 +265,14 @@ export default {
           why: '1.500 × € 1,40 = € 2.100.',
         },
         {
-          q: 'Wat is PMI bij modelgebaseerde definitie?',
-          options: ['Toleranties en opmerkingen in het 3D-model', 'Een 2D-print die aan het modelbestand hangt', 'Een lijst van iedereen die de tekening goedkeurde, met datums', 'Het CMM-rapport van de eerste gemaakte delen'],
-          answer: 'Toleranties en opmerkingen in het 3D-model',
+          q: 'Je wilt dat een CMM-programma de eisen direct uit het 3D-bestand inleest, zonder overtypen. Wat moet dat bestand dan bevatten?',
+          options: ['PMI: maten, toleranties en opmerkingen in het model zelf', 'Een 2D-print die als bijlage aan het bestand hangt', 'De goedgekeurde ECN en de revisietabel', 'De geballonde tekening van de eerste delen'],
+          answer: 'PMI: maten, toleranties en opmerkingen in het model zelf',
           why: 'Product and manufacturing information is de maatvoering en de opmerkingen die in het model zelf zijn opgeslagen.',
         },
         {
           q: 'Na een wijziging past een deel niet meer waar het oude zat. Wat heeft het volgens de gangbare regel nodig?',
-          options: ['Alleen een nieuwe revisieletter', 'Een deviatie, getekend door de klant', 'Een delta-FAI en verder niets', 'Een nieuw artikelnummer'],
+          options: ['Een nieuwe revisieletter', 'Een nieuw ingangsmoment, het nummer blijft', 'Een delta-FAI in plaats van een nieuw nummer', 'Een nieuw artikelnummer'],
           answer: 'Een nieuw artikelnummer',
           why: 'Niet-uitwisselbare delen krijgen een nieuw nummer, zodat oud en nieuw niet gemengd raken in het magazijn.',
         },
@@ -304,7 +304,7 @@ export default {
       pre: [
         {
           q: 'Een maat op een tekening staat tussen haakjes: (25). Wat betekent dat?',
-          options: ['Een referentiemaat, alleen ter informatie', 'Hij moet op elk deel gemeten worden, niet steekproefsgewijs', 'Hij staat in inches in plaats van millimeters', 'Zijn tolerantie is twee keer de algemene tolerantie'],
+          options: ['Een referentiemaat, alleen ter informatie', 'De maat is optioneel: de maker mag hem aanpassen', 'Hij staat in inches in plaats van millimeters', 'Zijn tolerantie is twee keer de algemene tolerantie'],
           answer: 'Een referentiemaat, alleen ter informatie',
           why: 'Een referentiemaat volgt uit andere maten; hij is niet getolereerd en wordt niet gecontroleerd.',
         },
@@ -340,13 +340,13 @@ export default {
         },
         {
           q: 'Wat is de belangrijkste reden om gaten vanaf één basis te maatvoeren in plaats van in een ketting?',
-          options: ['Er zijn minder getallen op de tekening nodig', 'Het deel wordt goedkoper om op een lasersnijder te snijden', 'Elke tolerantie blijft los, telt niet op', 'ISO 2768 eist het voor alle gaten'],
+          options: ['Er zijn minder getallen op de tekening nodig', 'De gaten worden nauwkeuriger geboord', 'Elke tolerantie blijft los, telt niet op', 'ISO 2768 eist het voor alle gaten'],
           answer: 'Elke tolerantie blijft los, telt niet op',
           why: 'Vanaf één basis draagt elke maat alleen zijn eigen tolerantie.',
         },
         {
           q: 'Op een tekening staat “Ø20 H7”. Wat zegt de hoofdletter H?',
-          options: ['Het is een astolerantie', 'Het deel moet gehard worden', 'Het is een draadklasse', 'Het is een gattolerantie'],
+          options: ['Het is een astolerantie', 'Het is een ruwheidstolerantie', 'Het is een draadklasse', 'Het is een gattolerantie'],
           answer: 'Het is een gattolerantie',
           why: 'In ISO 286-passingscodes zijn hoofdletters gaten en kleine letters assen.',
         },
@@ -377,7 +377,7 @@ export default {
       pre: [
         {
           q: 'Een gat heeft een positietolerantie van Ø0,2 mm ten opzichte van referenties A, B en C (de vlakken waarvanaf het onderdeel gemeten wordt). Welke vorm heeft de zone waarin het hart moet vallen?',
-          options: ['Een vierkant van 0,2 × 0,2', 'Een cirkel van Ø0,2', 'Een lijn van 0,2 lang', 'Een rechthoek van 0,1 × 0,2'],
+          options: ['Een vierkant van 0,2 × 0,2', 'Een cirkel van Ø0,2', 'Een strook van 0,2', 'Een rechthoek van 0,1 × 0,2'],
           answer: 'Een cirkel van Ø0,2',
           why: 'Positiezones zijn rond, en dat past bij hoe een bout echt in een gat valt: die kan in elke richting evenveel verschuiven.',
         },
@@ -405,13 +405,13 @@ export default {
         },
         {
           q: 'Wat is referentie A in een tolerantiekader met A B C?',
-          options: ['Het kenmerk met de allernauwste tolerantie van het hele onderdeel op de tekening', 'De primaire referentie waar het onderdeel eerst op gepositioneerd wordt', 'Het kenmerk waar het kader zelf aan vastzit', 'Het laatst bewerkte vlak'],
-          answer: 'De primaire referentie waar het onderdeel eerst op gepositioneerd wordt',
+          options: ['De referentie met de nauwste tolerantie op het onderdeel', 'De primaire referentie waar het onderdeel eerst op ligt', 'Het kenmerk waar het kader zelf aan vastzit', 'De referentie die als laatste bewerkt is'],
+          answer: 'De primaire referentie waar het onderdeel eerst op ligt',
           why: 'De volgorde van de referenties is de volgorde waarin het onderdeel gepositioneerd wordt.',
         },
         {
           q: 'Een maat staat in een kader, zonder ± erbij. Wat betekent dat?',
-          options: ['Het is een referentiemaat, alleen ter informatie en nooit gemeten', 'Hij is exact; de tolerantie staat in een tolerantiekader', 'Er is geen tolerantie nodig', 'Hij moet op elk deel gemeten worden, niet op een steekproef'],
+          options: ['Het is een referentiemaat; zijn tolerantie volgt uit andere maten', 'Hij is exact; de tolerantie staat in een tolerantiekader', 'De tolerantie is de algemene tolerantie uit de stempel', 'Hij is een richtmaat: de maker mag van de waarde afwijken'],
           answer: 'Hij is exact; de tolerantie staat in een tolerantiekader',
           why: 'Theoretisch exacte maten leggen de ideale positie of vorm vast; het kader geeft de tolerantie.',
         },
@@ -449,7 +449,7 @@ export default {
       pre: [
         {
           q: 'Een vlak heeft een vlakheidstolerantie van 0,05 mm. Hoeveel mag het vlak in totaal uit het vlak zijn?',
-          options: ['0,10 mm in totaal, want het is ±0,05', '0,025 mm aan elke kant van het vlak', 'Zoveel als de maattolerantie toestaat', '0,05 mm in totaal: de bandbreedte'],
+          options: ['0,10 mm in totaal, want het is ±0,05', '0,025 mm aan beide kanten van het vlak', 'Zoveel als de tolerantie op de maat toestaat', '0,05 mm in totaal: de bandbreedte'],
           answer: '0,05 mm in totaal: de bandbreedte',
           why: 'Een geometrische tolerantie is de volle breedte van zijn zone, geen ±-waarde.',
         },
@@ -486,15 +486,15 @@ export default {
           why: '0,6 / 2 = 0,3 mm aan elke kant.',
         },
         {
-          q: 'Welke tolerantie heeft een cilindervormige tolerantiezone?',
+          q: 'Het hart van een gat moet binnen een cilindrische zone rond de ideale as vallen. Welke tolerantie is dat?',
           options: ['Een positietolerantie met Ø ervoor', 'Vlakheid van een bewerkt vlak', 'Profiel van een vlak zonder referenties', 'Evenwijdigheid van een vlak aan referentie A'],
           answer: 'Een positietolerantie met Ø ervoor',
           why: 'De Ø voor de waarde maakt de zone een cilinder rond de ideale as.',
         },
         {
-          q: 'Waarom krijgt een tapgat soms een geprojecteerde tolerantiezone Ⓟ?',
-          options: ['Omdat schroefdraad helemaal niet op een CMM-meetmachine te meten is', 'De positie telt waar de bout het tegenstuk raakt', 'Omdat het gat dieper geboord moet worden dan getekend', 'Omdat het net als MMC bonustolerantie geeft voor gaten'],
-          answer: 'De positie telt waar de bout het tegenstuk raakt',
+          q: 'Een tapgat krijgt op de tekening een Ⓟ achter de positietolerantie. Wat moet die Ⓟ daar doen?',
+          options: ['Een CMM de draad van het tapgat laten aftasten', 'De positie checken waar de bout het tegenstuk raakt', 'Het gat dieper boren dan getekend', 'Bonustolerantie geven, zoals MMC dat voor gaten doet'],
+          answer: 'De positie checken waar de bout het tegenstuk raakt',
           why: 'Een kleine scheefstand van het gat groeit op de hoogte van het tegenstuk; Ⓟ checkt de positie waar het ertoe doet.',
         },
       ],
@@ -524,7 +524,7 @@ export default {
       pre: [
         {
           q: 'Een pen Ø20 ±0,05 is iets krom, maar elke tweepuntsmeting eroverheen valt binnen de maat. Is hij goed volgens de standaardregels van ISO 8015, zonder Ⓔ op de tekening?',
-          options: ['Nee, een kromme pen keurt altijd af, welke norm ook', 'Alleen als een gaat-ring over de hele pen past', 'Ja: maat en vorm staan standaard los van elkaar', 'Alleen als de tekening ASME voorschrijft'],
+          options: ['Nee, een kromme pen keurt af, welke norm ook', 'Pas als een gaat-ring over de hele pen past', 'Ja: maat en vorm staan standaard los van elkaar', 'Pas als op de tekening staat dat de pen met een CMM gemeten wordt'],
           answer: 'Ja: maat en vorm staan standaard los van elkaar',
           why: 'Het onafhankelijkheidsbeginsel van ISO checkt de maat lokaal; volgens ASME Rule #1 zou dezelfde pen op zijn enveloppe afkeuren.',
         },
@@ -568,7 +568,7 @@ export default {
         },
         {
           q: 'Leverancier en klant zijn het oneens over een gatpositie. Wat spreek je eerst af?',
-          options: ['De norm, de referenties en de beslisregel', 'Wie de afkeur en de extra vracht betaalt', 'Een ruimere tolerantie op de volgende revisie', 'Welke van de twee CMM’s het recentst gekocht is'],
+          options: ['De norm, de referenties en de beslisregel', 'Wat er met de afgekeurde partij gebeurt', 'Een ruimere tolerantie op de volgende revisie', 'Wie van de twee het eerst een nieuw meetrapport maakt'],
           answer: 'De norm, de referenties en de beslisregel',
           why: 'Zonder dezelfde regels, referenties en beslisregel kunnen beide metingen kloppen en toch verschillen.',
         },
@@ -628,7 +628,7 @@ export default {
         },
         {
           q: 'Wat is een TIC?',
-          options: ['Een temperatuurregelaar met aanwijzing', 'Een timer in de controlekamer', 'Een temperatuurschakelaar met een lokale aanwijzing', 'Een testaansluiting voor instrumenten'],
+          options: ['Een temperatuurregelaar met aanwijzing', 'Een temperatuurtransmitter naar het DCS', 'Een temperatuurschakelaar met een lokale aanwijzing', 'Een testaansluiting voor instrumenten'],
           answer: 'Een temperatuurregelaar met aanwijzing',
           why: 'T voor temperatuur, I voor aanwijzen (indicate), C voor regelen (control).',
         },
@@ -640,7 +640,7 @@ export default {
         },
         {
           q: 'Waar staat LSHH voor?',
-          options: ['Level sensor, high heat', 'Niveauschakelaar hoog-hoog', 'Stoomleiding, hoge opvoerhoogte', 'Laag setpoint, hoog vasthouden'],
+          options: ['Niveausensor, hoge temperatuur', 'Niveauschakelaar hoog-hoog', 'Niveauregelaar, hoog-hoog', 'Niveauschakelaar met alarm bij laag niveau'],
           answer: 'Niveauschakelaar hoog-hoog',
           why: 'L niveau, S schakelaar, HH het tweede, hogere alarmpunt, meestal een uitschakeling (trip) die iets stillegt.',
         },
@@ -706,13 +706,13 @@ export default {
         },
         {
           q: 'Wat is het belangrijkste verschil tussen een HMI en SCADA?',
-          options: ['SCADA bewaakt veel PLC’s; een HMI hoort bij één machine', 'Een HMI is altijd draadloos, SCADA altijd met kabels bedraad', 'SCADA draait alleen de veiligheidsfuncties van een fabriek', 'Er is geen verschil'],
+          options: ['SCADA bewaakt veel PLC’s; een HMI hoort bij één machine', 'Een HMI werkt draadloos, SCADA via kabels', 'SCADA draait de veiligheidsfuncties van een fabriek, een HMI de regeling', 'Een HMI is een oudere vorm van SCADA voor kleine machines'],
           answer: 'SCADA bewaakt veel PLC’s; een HMI hoort bij één machine',
           why: 'SCADA is de toezichtlaag over veel besturingen en locaties.',
         },
         {
           q: 'Iemand stelt voor een machinesequentie te veranderen. Wat is de eerste vraag?',
-          options: ['Hoe snel kan het?', 'Welk merk PLC en welke softwareversie is het?', 'Kunnen de operators na de livegang getraind worden?', 'Wat beschermt deze stap?'],
+          options: ['Hoe snel kan het?', 'Staat de PLC-code in ladder of in gestructureerde tekst?', 'Kunnen de operators na de livegang getraind worden?', 'Wat beschermt deze stap?'],
           answer: 'Wat beschermt deze stap?',
           why: 'Hoort de stap bij een veiligheidsfunctie, dan vraagt veranderen eerst een risicobeoordeling en validatie.',
         },
@@ -744,7 +744,7 @@ export default {
       pre: [
         {
           q: 'In welke toestand staan de contacten van een relais getekend in een stroomloopschema?',
-          options: ['In rust: spoel uit, niets ingedrukt', 'In de toestand terwijl de machine draait', 'Altijd gesloten, zodat de tekening makkelijk leest', 'In de toestand die de tekenaar het prettigst vond'],
+          options: ['In rust: spoel uit, niets ingedrukt', 'In de toestand terwijl de machine draait', 'Gesloten, zodat het stroomloopschema makkelijk leest', 'Bekrachtigd: spoel aan, zodat je de werking ziet'],
           answer: 'In rust: spoel uit, niets ingedrukt',
           why: 'Stroomloopschema’s tonen contacten spanningsloos en niet bediend, zodat je van rust naar bedrijf kunt redeneren.',
         },
@@ -818,7 +818,7 @@ export default {
       pre: [
         {
           q: 'Waarom gebruiken ontwerpers voor één beveiliging vaak drie transmitters met 2oo3-stemming (twee van de drie moeten het eens zijn)?',
-          options: ['Om de beveiliging veel sneller te laten ingrijpen', 'Omdat de wet van elk instrument drie exemplaren eist', 'Minder valse trips, nog veilig als er één faalt', 'Om te besparen op de jaarlijkse functietest van de beveiliging'],
+          options: ['Om de beveiliging veel sneller te laten ingrijpen', 'Omdat de wet drie transmitters per beveiliging eist', 'Minder valse trips, nog veilig als er één faalt', 'Om te besparen op de jaarlijkse functietest van de beveiliging'],
           answer: 'Minder valse trips, nog veilig als er één faalt',
           why: 'Eén defecte transmitter kan in zijn eentje geen trip veroorzaken en ook geen echte trip tegenhouden.',
         },
@@ -862,7 +862,7 @@ export default {
         },
         {
           q: 'Een beveiligingsklep op de P&ID is gemarkeerd met FC. Wat gebeurt er als hij lucht of signaal verliest?',
-          options: ['Hij blijft staan waar hij stond', 'Hij gaat helemaal open', 'Hij gaat dicht', 'Hij gaat naar 50%'],
+          options: ['Hij blijft staan waar hij stond', 'Hij gaat open, want een beveiligingsklep moet druk afblazen', 'Hij gaat dicht', 'Hij gaat open of dicht, afhankelijk van het laatste signaal van het DCS'],
           answer: 'Hij gaat dicht',
           why: 'FC betekent fail closed: bij verlies van lucht of signaal drukt de veer hem dicht.',
         },
@@ -929,7 +929,7 @@ export default {
         },
         {
           q: 'Welke hiervan is open sturing?',
-          options: ['Een thermostaat die de verwarming schakelt', 'Cruise control in een auto', 'Een niveauregeling die een buffertank op 60% houdt', 'Een timer die een pomp 10 minuten laat draaien'],
+          options: ['Een thermostaat die de temperatuur meet en de verwarming schakelt', 'Cruise control in een auto', 'Een regelaar die het niveau in een buffertank op 60% houdt', 'Een timer die een pomp 10 minuten laat draaien'],
           answer: 'Een timer die een pomp 10 minuten laat draaien',
           why: 'De timer meet het resultaat niet, dus kan hij niet corrigeren.',
         },
@@ -967,7 +967,7 @@ export default {
       pre: [
         {
           q: 'Een regelaar heeft alleen P-actie (hij reageert evenredig met de afwijking), geen I. Waar komt de proceswaarde na een verstoring tot rust?',
-          options: ['Precies op het setpoint', 'Iets naast het setpoint: een blijvende afwijking', 'Hij slingert rond het setpoint en komt nooit tot rust', 'Op nul'],
+          options: ['Op het setpoint, want P blijft corrigeren tot de afwijking nul is', 'Iets naast het setpoint: een blijvende afwijking', 'Hij slingert rond het setpoint en komt niet tot rust', 'Ver van het setpoint: P kan de verstoring niet bijsturen'],
           answer: 'Iets naast het setpoint: een blijvende afwijking',
           why: 'P heeft een afwijking nodig om uitgang te geven, dus er blijft altijd een kleine afwijking over.',
         },
@@ -1001,7 +1001,7 @@ export default {
         },
         {
           q: 'De proceswaarde slingert met steeds grotere uitslagen. Wat is het meest waarschijnlijk?',
-          options: ['De kring is te traag en heeft veel meer versterking nodig om bij te komen', 'De kring is instabiel: versterking of I-actie is te hoog', 'Het setpoint is te laag', 'De sensor is te nauwkeurig'],
+          options: ['De kring is te traag en heeft veel meer versterking nodig om bij te komen', 'De kring is instabiel: versterking of I-actie is te hoog', 'Er ontbreekt I-actie: dat geeft een blijvende offset', 'De meting wijkt constant af van de werkelijke waarde'],
           answer: 'De kring is instabiel: versterking of I-actie is te hoog',
           why: 'Groeiende uitslagen betekenen dat de kring overreageert op zijn eigen correcties.',
         },
@@ -1039,7 +1039,7 @@ export default {
       pre: [
         {
           q: 'Een regeltechnicus wil een temperatuurkring goed inregelen. Wat doet ze eerst, nadat ze de klep heeft gecheckt?',
-          options: ['De instellingen overnemen van een vergelijkbare kring elders', 'De versterking opvoeren tot de operators beginnen te klagen', 'D-actie aanzetten zodat hij sneller reageert', 'In hand de uitgang een stap geven en de PV vastleggen'],
+          options: ['De instellingen overnemen van een vergelijkbare kring elders', 'De versterking opvoeren tot de operators beginnen te klagen', 'De integratietijd verkorten tot de kring rustig is', 'In hand de uitgang een stap geven en de PV vastleggen'],
           answer: 'In hand de uitgang een stap geven en de PV vastleggen',
           why: 'Die staptest levert de procesversterking, dode tijd en tijdconstante die de inregelmethodes nodig hebben.',
         },
@@ -1083,7 +1083,7 @@ export default {
         },
         {
           q: 'Wat is het belangrijkste bezwaar van de Ziegler-Nichols-methode met kritische versterking op een draaiende fabriek?',
-          options: ['Hij laat de kring blijvend slingeren en geeft agressieve instellingen', 'Hij werkt alleen op niveaukringen, zoals die op buffertanks en andere vaten', 'Hij heeft vooraf een volledig dynamisch model van de fabriek nodig', 'Hij negeert de procesversterking van de kring volledig, anders dan lambda-tuning'],
+          options: ['Hij laat de kring blijvend slingeren en geeft agressieve instellingen', 'Hij is bedoeld voor niveaukringen, zoals die op buffertanks en andere vaten', 'Hij heeft vooraf een volledig dynamisch model van de fabriek nodig', 'Hij negeert de procesversterking van de kring volledig, anders dan lambda-tuning'],
           answer: 'Hij laat de kring blijvend slingeren en geeft agressieve instellingen',
           why: 'Ku vinden betekent de kring met opzet laten slingeren, en de regels mikken op kwart-amplitude-uitdemping, wat doorschiet.',
         },
@@ -1115,7 +1115,7 @@ export default {
       pre: [
         {
           q: 'Een kring blijft slingeren, ook nadat je hem in hand op een vaste uitgang hebt gezet. Wat zegt dat?',
-          options: ['De inregeling is te agressief voor deze kring', 'De klep plakt en springt in stapjes', 'Het slingeren komt van buiten deze kring', 'De sensor moet direct gekalibreerd worden'],
+          options: ['De inregeling is te agressief voor deze kring', 'De klep plakt en springt in stapjes', 'Het slingeren komt van buiten deze kring', 'De dode tijd in de kring is te lang voor deze regelaar'],
           answer: 'Het slingeren komt van buiten deze kring',
           why: 'In hand grijpt deze kring niet meer in, dus wat nog slingert, wordt van elders aangeduwd.',
         },
@@ -1153,13 +1153,13 @@ export default {
         },
         {
           q: 'Veel kringen in één gebied slingeren met dezelfde periode. Waar zoek je eerst naar?',
-          options: ['De kring met de meeste alarmen op het overzichtsscherm van de operator', 'Een nieuwe inregeling voor elke kring in dat gebied', 'Eén bron die het verspreidt: de kring die eerst begint', 'De oudste regelklep ergens in dat deel van de fabriek'],
+          options: ['De kring met de meeste alarmen op het overzichtsscherm van de operator', 'Een nieuwe inregeling voor de kringen in dat gebied', 'Eén bron die het verspreidt: de kring die eerst begint', 'De oudste regelklep ergens in dat deel van de fabriek'],
           answer: 'Eén bron die het verspreidt: de kring die eerst begint',
           why: 'Een gedeelde periode wijst op één oorzaak, vaak een kring of plakkende klep, waarvan het slingeren overslaat op de rest.',
         },
         {
-          q: 'Welke situatie vraagt om voorwaartskoppeling in plaats van opnieuw inregelen?',
-          options: ['Een klep die plakt en dan springt', 'Een grote verstoring die je vroeg kunt meten', 'Een kring die al sinds vorig jaar in hand staat', 'Een sensor met veel ruis op zijn signaal'],
+          q: 'Voor welke situatie in een kringaudit kies je voorwaartskoppeling in plaats van het opnieuw inregelen van de kring?',
+          options: ['Een klep die plakt en dan springt', 'Een grote verstoring die je vroeg kunt meten', 'Een kring die al sinds vorig jaar in hand staat', 'Een kring met een lange dode tijd ten opzichte van de tijdconstante'],
           answer: 'Een grote verstoring die je vroeg kunt meten',
           why: 'Voorwaartskoppeling corrigeert voor een gemeten verstoring voordat de PV beweegt; terugkoppeling alleen kan pas achteraf reageren.',
         },

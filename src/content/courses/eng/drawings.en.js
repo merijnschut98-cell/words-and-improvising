@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'You pick up a drawing at a machine. Where do you look first to know whether it’s the valid version?',
-          options: ['The largest view on the sheet, usually the front', 'The dimension with the tightest tolerance', 'The revision in the title block', 'The notes on the left'],
+          options: ['The largest view on the sheet, usually the front', 'The dimension with the tightest tolerance', 'The revision in the title block', 'The print date in the header of the printout'],
           answer: 'The revision in the title block',
           why: 'The title block is the box bottom right; its revision letter says which version you hold. Much drawing-related scrap comes from someone working to an old revision.',
         },
@@ -37,19 +37,19 @@ export default {
         },
         {
           q: 'What does hatching (thin diagonal lines) in a view mean?',
-          options: ['The surface must be painted after all machining is done', 'Material that has been cut through in a section', 'An area that is welded on both sides of the joint', 'An edge hidden behind the visible material'],
+          options: ['Part of the material that still needs finishing work', 'Material that has been cut through in a section', 'An area that is welded on both sides of the joint', 'An edge hidden behind the visible material'],
           answer: 'Material that has been cut through in a section',
           why: 'Hatching shows the solid material where the imaginary cut passes.',
         },
         {
-          q: 'How do you know whether a drawing uses first-angle or third-angle projection?',
-          options: ['From the projection symbol in the title block', 'From the country where the customer is based', 'From the scale', 'From the order of the views on the sheet, whatever the symbol says'],
-          answer: 'From the projection symbol in the title block',
+          q: 'A drawing shows three views. How do you know which layout, European or American, they follow?',
+          options: ['From the cone symbol in the title block', 'From the unit of measure, mm or inch', 'From the scale in the title block', 'From the arrows at section A-A'],
+          answer: 'From the cone symbol in the title block',
           why: 'The small cone symbol states the convention; never assume it.',
         },
         {
           q: 'A dimension on the drawing has no tolerance next to it. Where do you find what applies?',
-          options: ['In the revision table', 'In the isometric view', 'In the material specification the buyer sends with the order', 'In the general tolerance note in the title block'],
+          options: ['In the revision table', 'In the isometric view', 'The tolerance of the dimension next to it', 'In the general tolerance note in the title block'],
           answer: 'In the general tolerance note in the title block',
           why: 'The title block states the general tolerance, such as ISO 2768-m.',
         },
@@ -115,13 +115,13 @@ export default {
         },
         {
           q: 'Where do you find how many of each part go into an assembly?',
-          options: ['In the general notes beside the title block', 'In the title block, right next to the drawing scale', 'In the parts list on the assembly drawing', 'In the exploded view, by counting the parts shown'],
+          options: ['In the general notes beside the title block', 'In the title block, right next to the drawing scale', 'In the parts list on the assembly drawing', 'In the exploded view of the assembly, by counting the parts'],
           answer: 'In the parts list on the assembly drawing',
           why: 'The parts list gives item number, quantity, part number and description per part.',
         },
         {
           q: 'A ball bearing appears in the parts list as “6205-2RS”. What do you usually expect to find for it?',
-          options: ['Nothing more: it is a standard part named by its code', 'A part drawing of its own, with all of its dimensions on it', 'A section view of it on the assembly drawing', 'A weld symbol for it on the housing drawing'],
+          options: ['Nothing more: it is a standard part named by its code', 'A part drawing of its own, with its full dimensions and tolerances on it', 'A section view of it on the assembly drawing', 'A weld symbol for it on the housing drawing'],
           answer: 'Nothing more: it is a standard part named by its code',
           why: 'Bought standard parts are ordered by their standard designation; they have no drawing of their own in your system.',
         },
@@ -153,7 +153,7 @@ export default {
       pre: [
         {
           q: 'A hole callout reads “M10”, with nothing after it. What is the thread pitch, the distance between two thread crests?',
-          options: ['The coarse pitch for M10: 1.5 mm', '1.0 mm, because a missing pitch means fine thread', 'You cannot tell without the parts list', 'It depends on the material of the part'],
+          options: ['The coarse pitch for M10: 1.5 mm', '1.0 mm, because a missing pitch means fine thread', 'You cannot tell without the tolerance class added', 'It depends on the material of the part'],
           answer: 'The coarse pitch for M10: 1.5 mm',
           why: 'A metric thread without a pitch is the coarse series; a fine thread is written out, such as M10×1.25.',
         },
@@ -191,13 +191,13 @@ export default {
         },
         {
           q: 'A surface texture symbol has a bar across the tick. What does the bar add?',
-          options: ['The surface must be polished to a mirror finish', 'No material may be removed from the surface', 'The value applies to every surface of the part', 'Material must be removed, by machining'],
+          options: ['The surface must be polished to a mirror finish', 'No material may be removed from the surface', 'The value also applies to the adjoining surfaces', 'Material must be removed, by machining'],
           answer: 'Material must be removed, by machining',
           why: 'A bar means material removal is required; a circle means it is not allowed.',
         },
         {
           q: 'On an ISO drawing (European system), a weld symbol sits on the dashed line under the reference line. Where is the weld?',
-          options: ['On the arrow side of the joint only', 'On the other side from the arrow', 'On both sides of the joint at once', 'All around the part, as one closed ring'],
+          options: ['On the arrow side of the joint', 'On the other side from the arrow', 'On both sides of the joint at once', 'Around the whole part, as one closed ring'],
           answer: 'On the other side from the arrow',
           why: 'Solid line: arrow side. Dashed line: other side. Symbols on both: both sides.',
         },
@@ -228,7 +228,7 @@ export default {
       pre: [
         {
           q: 'An engineering change makes a hole slightly bigger; the new part still fits wherever the old one went. What does it usually get?',
-          options: ['A brand-new part number in the ERP system', 'Nothing at all: small changes need no record', 'A new revision on the same part number', 'A signed deviation from the customer’s quality team'],
+          options: ['A brand-new part number in the ERP system', 'Nothing: small changes need no record', 'A new revision on the same part number', 'A new serial number for the changed parts'],
           answer: 'A new revision on the same part number',
           why: 'If form, fit and function stay interchangeable, the common rule is a new revision; a non-interchangeable change needs a new part number. Companies set their own rule.',
         },
@@ -265,14 +265,14 @@ export default {
           why: '1,500 × €1.40 = €2,100.',
         },
         {
-          q: 'What is PMI in model-based definition?',
-          options: ['Tolerances and notes carried in the 3D model', 'A 2D print attached to the model file', 'A list of everyone who approved the drawing, with dates', 'The CMM report of the first parts made'],
-          answer: 'Tolerances and notes carried in the 3D model',
+          q: 'You want a CMM program to read the requirements straight from the 3D file, without retyping. What must that file contain?',
+          options: ['PMI: tolerances and notes carried in the model itself', 'A 2D print attached to the file', 'The approved ECN and the revision table', 'The ballooned drawing of the first parts'],
+          answer: 'PMI: tolerances and notes carried in the model itself',
           why: 'Product and manufacturing information is the tolerancing and notes stored in the model itself.',
         },
         {
           q: 'A change makes a part that no longer fits where the old one went. What does it need, by the common rule?',
-          options: ['A new revision letter only', 'A deviation signed by the customer', 'A delta FAI and nothing else', 'A new part number'],
+          options: ['A new revision letter', 'A new effectivity date, same number', 'A delta FAI instead of a new number', 'A new part number'],
           answer: 'A new part number',
           why: 'Non-interchangeable parts get a new number so old and new cannot be mixed in stock.',
         },
@@ -304,7 +304,7 @@ export default {
       pre: [
         {
           q: 'A dimension on a drawing is written in brackets: (25). What does that mean?',
-          options: ['A reference dimension, for information only', 'It must be checked on every single part, not a sample', 'It is given in inches instead of millimetres', 'Its tolerance is twice the general tolerance'],
+          options: ['A reference dimension, for information only', 'The dimension is optional: the maker may adjust it', 'It is given in inches instead of millimetres', 'Its tolerance is twice the general tolerance'],
           answer: 'A reference dimension, for information only',
           why: 'A reference dimension follows from other dimensions; it is not toleranced and not inspected.',
         },
@@ -340,13 +340,13 @@ export default {
         },
         {
           q: 'What is the main reason to dimension holes from one baseline instead of in a chain?',
-          options: ['It needs fewer numbers on the drawing', 'It makes the part cheaper to cut on a laser cutter', 'Each tolerance stays on its own, not adding up', 'It is required by ISO 2768 for all holes'],
+          options: ['It needs fewer numbers on the drawing', 'The holes get drilled more accurately', 'Each tolerance stays on its own, not adding up', 'It is required by ISO 2768 for all holes'],
           answer: 'Each tolerance stays on its own, not adding up',
           why: 'From a baseline, every dimension carries only its own tolerance.',
         },
         {
           q: 'A drawing says “Ø20 H7”. What does the capital H tell you?',
-          options: ['It is a shaft tolerance', 'The part must be hardened', 'It is a thread class', 'It is a hole tolerance'],
+          options: ['It is a shaft tolerance', 'It is a roughness tolerance', 'It is a thread class', 'It is a hole tolerance'],
           answer: 'It is a hole tolerance',
           why: 'In ISO 286 fit codes, capitals are holes and small letters are shafts.',
         },
@@ -377,7 +377,7 @@ export default {
       pre: [
         {
           q: 'A hole has a position tolerance of Ø0.2 mm relative to datums A, B and C (the reference surfaces the part is measured from). What shape is the zone its centre must fall in?',
-          options: ['A square of 0.2 × 0.2', 'A circle of Ø0.2', 'A line 0.2 long', 'A rectangle 0.1 × 0.2'],
+          options: ['A square of 0.2 × 0.2', 'A circle of Ø0.2', 'A strip of 0.2', 'A rectangle 0.1 × 0.2'],
           answer: 'A circle of Ø0.2',
           why: 'Position zones are round, which matches how a bolt actually fits a hole: it can shift the same amount in every direction.',
         },
@@ -405,13 +405,13 @@ export default {
         },
         {
           q: 'What is datum A in a feature control frame that reads A B C?',
-          options: ['The feature with the tightest tolerance on the whole part', 'The primary datum the part is located on first', 'The feature that the frame itself is attached to', 'The last surface machined'],
+          options: ['The datum with the tightest tolerance on the part', 'The primary datum the part is located on first', 'The feature that the frame itself is attached to', 'The datum that is machined last'],
           answer: 'The primary datum the part is located on first',
           why: 'The order of datums is the order in which the part is located.',
         },
         {
           q: 'A dimension is shown in a box, with no ± next to it. What does that mean?',
-          options: ['It is a reference dimension, given for information and never checked', 'It is exact; its tolerance sits in a feature control frame', 'It needs no tolerance', 'It must be checked on every part, not on a sample'],
+          options: ['It is a reference dimension; its tolerance follows from other dimensions', 'It is exact; its tolerance sits in a feature control frame', 'Its tolerance is the general tolerance from the title block', 'It is a guide value: the maker may deviate from it'],
           answer: 'It is exact; its tolerance sits in a feature control frame',
           why: 'Basic dimensions define the true position or profile; the frame gives the tolerance.',
         },
@@ -449,7 +449,7 @@ export default {
       pre: [
         {
           q: 'A face carries a flatness tolerance of 0.05 mm. How much may the face be out of flat in total?',
-          options: ['0.10 mm in total, because it is ±0.05', '0.025 mm on each side of the face', 'As much as the size tolerance allows', '0.05 mm in total: the band width'],
+          options: ['0.10 mm in total, because it is ±0.05', '0.025 mm on both sides of the face', 'As much as the size tolerance allows', '0.05 mm in total: the band width'],
           answer: '0.05 mm in total: the band width',
           why: 'A geometric tolerance is the full width of its zone, not a ± value.',
         },
@@ -486,15 +486,15 @@ export default {
           why: '0.6 / 2 = 0.3 mm on each side.',
         },
         {
-          q: 'Which control has a cylindrical tolerance zone?',
+          q: 'The centre of a hole must stay inside a cylindrical zone around the true axis. Which control is that?',
           options: ['A position tolerance written with Ø', 'Flatness of a machined face', 'Profile of a surface without datums', 'Parallelism of a face to datum A'],
           answer: 'A position tolerance written with Ø',
           why: 'The Ø in front of the value makes the zone a cylinder around the true axis.',
         },
         {
-          q: 'Why does a threaded hole sometimes get a projected tolerance zone Ⓟ?',
-          options: ['Because threads cannot be measured on a CMM machine at all', 'Position matters where the bolt meets the mating part', 'Because the hole must be drilled deeper than drawn', 'Because it gives bonus tolerance just like MMC does for holes'],
-          answer: 'Position matters where the bolt meets the mating part',
+          q: 'A tapped hole carries a Ⓟ after its position tolerance. What is that Ⓟ there to do?',
+          options: ['Let a CMM probe the thread of the tapped hole', 'Check position where the bolt meets the mating part', 'Drill the hole deeper than drawn', 'Give bonus tolerance, as MMC does for holes'],
+          answer: 'Check position where the bolt meets the mating part',
           why: 'A small tilt in the hole grows at the height of the mating part; Ⓟ checks position where it matters.',
         },
       ],
@@ -524,7 +524,7 @@ export default {
       pre: [
         {
           q: 'A Ø20 ±0.05 pin is slightly bent, but every two-point measurement across it is within size. Under ISO 8015 defaults, with no Ⓔ on the drawing, is it good?',
-          options: ['No, a bent pin always fails, whatever the standard', 'Only if a go ring gauge fits over the whole pin', 'Yes: size and form are independent by default', 'Only if the drawing invokes ASME instead'],
+          options: ['No, a bent pin fails, whatever the standard', 'Not unless a go ring gauge fits over the whole pin', 'Yes: size and form are independent by default', 'Not unless the drawing states that the pin is measured on a CMM'],
           answer: 'Yes: size and form are independent by default',
           why: 'ISO’s independency principle checks size locally; under ASME Rule #1 the same pin would fail its envelope.',
         },
@@ -568,7 +568,7 @@ export default {
         },
         {
           q: 'Supplier and customer disagree on a hole position. What do you agree first?',
-          options: ['The standard, the datums and the decision rule', 'Who pays for the scrap and the extra freight', 'A wider tolerance on the next drawing revision', 'Which of the two CMMs was bought more recently'],
+          options: ['The standard, the datums and the decision rule', 'What happens to the rejected batch', 'A wider tolerance on the next drawing revision', 'Which of the two is first to issue a new measurement report'],
           answer: 'The standard, the datums and the decision rule',
           why: 'Without the same rules, datums and decision rule, both measurements can be right and still disagree.',
         },
@@ -628,7 +628,7 @@ export default {
         },
         {
           q: 'What is a TIC?',
-          options: ['A temperature indicating controller', 'A timer in the control room', 'A temperature switch with a local indicator', 'A test instrument connection'],
+          options: ['A temperature indicating controller', 'A temperature transmitter to the DCS', 'A temperature switch with a local indicator', 'A test instrument connection'],
           answer: 'A temperature indicating controller',
           why: 'T for temperature, I for indicate, C for control.',
         },
@@ -640,7 +640,7 @@ export default {
         },
         {
           q: 'What does LSHH stand for?',
-          options: ['Level sensor, high heat', 'Level switch high-high', 'Line steam, high head', 'Low setpoint, hold high'],
+          options: ['Level sensor, high temperature', 'Level switch high-high', 'Level controller, high-high', 'Level switch with a low-level alarm'],
           answer: 'Level switch high-high',
           why: 'L level, S switch, HH the second, higher alarm point, usually a trip that shuts something down.',
         },
@@ -706,13 +706,13 @@ export default {
         },
         {
           q: 'What is the main difference between an HMI and SCADA?',
-          options: ['SCADA watches many PLCs; an HMI serves one machine', 'An HMI is always wireless, SCADA always wired with cables', 'SCADA only runs the safety functions of a plant', 'There is no difference'],
+          options: ['SCADA watches many PLCs; an HMI serves one machine', 'An HMI works wirelessly, SCADA over cables', 'SCADA runs the safety functions of a plant, an HMI the control', 'An HMI is an older form of SCADA for small machines'],
           answer: 'SCADA watches many PLCs; an HMI serves one machine',
           why: 'SCADA is the supervisory layer over many controllers and sites.',
         },
         {
           q: 'Someone proposes changing a machine sequence. What is the first question?',
-          options: ['How fast can it be done?', 'Which PLC brand and software version is it?', 'Can the operators be trained after go-live?', 'What does this step protect?'],
+          options: ['How fast can it be done?', 'Is the PLC code written in ladder or structured text?', 'Can the operators be trained after go-live?', 'What does this step protect?'],
           answer: 'What does this step protect?',
           why: 'If the step is part of a safety function, changing it needs a risk assessment and validation first.',
         },
@@ -744,7 +744,7 @@ export default {
       pre: [
         {
           q: 'On a circuit diagram, in what state are the contacts of a relay drawn?',
-          options: ['At rest: coil off, nothing pressed', 'In the state while the machine is running', 'Always closed, so the drawing reads easily', 'In whatever state the designer preferred'],
+          options: ['At rest: coil off, nothing pressed', 'In the state while the machine is running', 'Closed, so the circuit diagram reads easily', 'Energised: coil on, so you see the action'],
           answer: 'At rest: coil off, nothing pressed',
           why: 'Circuit diagrams show contacts de-energised and not actuated, so you can reason from rest to running.',
         },
@@ -818,7 +818,7 @@ export default {
       pre: [
         {
           q: 'Why do designers often use three transmitters with 2oo3 voting (two out of three must agree) for one trip?',
-          options: ['To make the trip act a lot faster on demand', 'Because the law requires three of everything', 'Fewer false trips, still safe if one fails', 'To save on the yearly proof testing of the trip'],
+          options: ['To make the trip act a lot faster on demand', 'Because the law requires three transmitters per trip', 'Fewer false trips, still safe if one fails', 'To save on the yearly proof testing of the trip'],
           answer: 'Fewer false trips, still safe if one fails',
           why: 'One faulty transmitter can neither cause a trip on its own nor block a real one.',
         },
@@ -862,7 +862,7 @@ export default {
         },
         {
           q: 'A trip valve on the P&ID is marked FC. What happens when it loses air or signal?',
-          options: ['It stays where it was', 'It opens fully', 'It closes', 'It moves to 50%'],
+          options: ['It stays where it was', 'It opens, because a trip valve must relieve pressure', 'It closes', 'It opens or closes, depending on the last signal from the DCS'],
           answer: 'It closes',
           why: 'FC means fail closed: on loss of air or signal the spring drives it shut.',
         },
@@ -929,7 +929,7 @@ export default {
         },
         {
           q: 'Which of these is open-loop control?',
-          options: ['A thermostat switching the heating', 'A cruise control in a car', 'A level controller holding a tank at 60%', 'A timer running a pump for 10 minutes'],
+          options: ['A thermostat measuring the temperature and switching the heating', 'A cruise control in a car', 'A level controller holding a tank at 60%', 'A timer running a pump for 10 minutes'],
           answer: 'A timer running a pump for 10 minutes',
           why: 'The timer doesn’t measure the result, so it can’t correct.',
         },
@@ -967,7 +967,7 @@ export default {
       pre: [
         {
           q: 'A controller has only P action (it reacts in proportion to the error), no I. Where does the process value settle after a disturbance?',
-          options: ['Exactly at the setpoint', 'Slightly away from the setpoint: an offset', 'It oscillates around the setpoint and never settles', 'At zero'],
+          options: ['At the setpoint, because P keeps correcting until the error is zero', 'Slightly away from the setpoint: an offset', 'It oscillates around the setpoint and does not settle', 'Far from the setpoint: P cannot correct a disturbance'],
           answer: 'Slightly away from the setpoint: an offset',
           why: 'P needs an error to produce output, so a small error always remains.',
         },
@@ -1001,7 +1001,7 @@ export default {
         },
         {
           q: 'The process value swings with ever larger amplitude. What is most likely?',
-          options: ['The loop is too sluggish and needs a lot more gain to catch up', 'The loop is unstable: gain or integral action is too high', 'The setpoint is too low', 'The sensor is too accurate'],
+          options: ['The loop is too sluggish and needs a lot more gain to catch up', 'The loop is unstable: gain or integral action is too high', 'Integral action is missing: that gives a permanent offset', 'The measurement is constantly off from the actual value'],
           answer: 'The loop is unstable: gain or integral action is too high',
           why: 'Growing swings mean the loop over-reacts to its own corrections.',
         },
@@ -1039,7 +1039,7 @@ export default {
       pre: [
         {
           q: 'A control engineer wants to tune a temperature loop properly. What does she do first, after checking the valve?',
-          options: ['Copy the settings from a similar loop elsewhere', 'Raise the gain until the operators start to complain', 'Switch on D action to make it respond faster', 'Step the output in manual and record the PV'],
+          options: ['Copy the settings from a similar loop elsewhere', 'Raise the gain until the operators start to complain', 'Shorten the integral time until the loop is calm', 'Step the output in manual and record the PV'],
           answer: 'Step the output in manual and record the PV',
           why: 'That bump test gives the process gain, dead time and time constant that the tuning rules need.',
         },
@@ -1083,7 +1083,7 @@ export default {
         },
         {
           q: 'What is the main caveat of the Ziegler–Nichols ultimate gain method on a running plant?',
-          options: ['It forces steady swinging and gives aggressive settings', 'It only works on level loops, such as those on buffer tanks', 'It needs a full dynamic model of the whole plant before use', 'It ignores the process gain of the loop entirely, unlike lambda'],
+          options: ['It forces steady swinging and gives aggressive settings', 'It is meant for level loops, such as those on buffer tanks', 'It needs a full dynamic model of the whole plant before use', 'It ignores the process gain of the loop entirely, unlike lambda'],
           answer: 'It forces steady swinging and gives aggressive settings',
           why: 'Finding Ku means making the loop oscillate on purpose, and the rules aim for quarter-amplitude decay, which overshoots.',
         },
@@ -1115,7 +1115,7 @@ export default {
       pre: [
         {
           q: 'A loop keeps oscillating even after you put it in manual with a fixed output. What does that tell you?',
-          options: ['The tuning is too aggressive for this loop', 'The valve is sticking and jumps in steps', 'The swing comes from outside this loop', 'The sensor needs calibrating at once'],
+          options: ['The tuning is too aggressive for this loop', 'The valve is sticking and jumps in steps', 'The swing comes from outside this loop', 'The dead time in the loop is too long for this controller'],
           answer: 'The swing comes from outside this loop',
           why: 'In manual this loop no longer acts, so what still swings is pushed in from elsewhere.',
         },
@@ -1153,13 +1153,13 @@ export default {
         },
         {
           q: 'Many loops in one area swing with the same period. What do you look for first?',
-          options: ['The loop with the most alarms on the operator’s overview screen', 'A new tuning for every loop in that area', 'One source spreading it: the loop that starts first', 'The oldest control valve anywhere in that part of the plant'],
+          options: ['The loop with the most alarms on the operator’s overview screen', 'A new tuning for the loops in that area', 'One source spreading it: the loop that starts first', 'The oldest control valve anywhere in that part of the plant'],
           answer: 'One source spreading it: the loop that starts first',
           why: 'A shared period points to one root, often a loop or a sticking valve, whose swing spreads to the others.',
         },
         {
-          q: 'Which situation calls for feedforward rather than retuning?',
-          options: ['A valve that sticks and then jumps', 'A big disturbance you can measure early', 'A loop that has been in manual since last year', 'A sensor with a lot of noise on its signal'],
+          q: 'In a loop audit, which situation calls for feedforward rather than retuning the loop?',
+          options: ['A valve that sticks and then jumps', 'A big disturbance you can measure early', 'A loop that has been in manual since last year', 'A loop with a long dead time compared to its time constant'],
           answer: 'A big disturbance you can measure early',
           why: 'Feedforward corrects for a measured disturbance before the PV moves; feedback alone can only react after.',
         },
