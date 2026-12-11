@@ -548,7 +548,7 @@ export default {
         },
         {
           q: 'A pump has run for years at 30 kW and 150 m³ per hour. Now it still draws 30 kW but delivers only 120 m³ per hour. What does its specific pumping energy (kWh per m³) show?',
-          options: ['It has fallen: the pump uses less energy per hour', 'It has risen: the same energy now moves less water', 'It is unchanged, because the power drawn is the same', 'It cannot be determined: you first need the BEP flow'],
+          options: ['It has fallen: the pump uses less energy per hour', 'It has risen: the same energy now moves less water', 'It is unchanged, because the power drawn is the same', 'It has fallen: the lower flow means less friction in the system'],
           answer: 'It has risen: the same energy now moves less water',
           why: 'Specific pumping energy is the energy of an hour divided by the volume pumped in it. The same 30 kWh now moves 120 instead of 150 m³, so it rises from 0.20 to 0.25 kWh per m³: a drift worth investigating.',
         },
@@ -975,8 +975,8 @@ export default {
       recall: [
         {
           q: 'A cooling tower cools its circulating water by 12 °C instead of 6 °C, at the same flow. What happens to the evaporation?',
-          options: ['It stays the same: it follows the flow, not the cooling', 'It doubles: about 2% of the circulating water instead of 1%', 'It halves: a bigger range needs less water', 'It rises a little: most of the heat leaves with the air'],
-          answer: 'It doubles: about 2% of the circulating water instead of 1%',
+          options: ['It stays the same: it follows the flow, not the cooling', 'It doubles: twice the cooling, twice the heat to evaporate', 'It halves: a bigger range needs less water', 'It rises a little: most of the heat leaves with the air'],
+          answer: 'It doubles: twice the cooling, twice the heat to evaporate',
           why: 'Evaporating 1 kg takes about 2,400 kJ, and a tower loses roughly 1% of its water per 6 °C of cooling. Twice the range removes twice the heat, so twice the water evaporates.',
         },
         {
@@ -1049,7 +1049,7 @@ export default {
       recall: [
         {
           q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
-          options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Condensate return, water price and the chemicals used', 'Boiler size, running hours and the number of boilers'],
+          options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
           answer: 'Heat added per kg, boiler efficiency and fuel price',
           why: 'The cost follows from the heat the water must gain (heat in the steam minus heat in the feed water), the boiler efficiency and the fuel price: about 2,445 MJ per tonne, or 2,780 MJ of gas at 88%.',
         },

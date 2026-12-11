@@ -252,7 +252,7 @@ export default {
         },
         {
           q: 'Een continue sproeidroger heeft na elke start 2,5 uur nodig om stationair te draaien en maakt intussen poeder buiten spec. Welke ingreep verlaagt dit opstartverlies het meest?',
-          options: ['De droger ’s nachts uitzetten om energie te besparen', 'Langere campagnes, zodat de droger minder vaak start', 'Een tweede, kleinere buffertank achter de droger plaatsen', 'Vaker kleinere productwissels plannen om de voorraad laag te houden'],
+          options: ['De droger ’s nachts uitzetten om energie te besparen', 'Een tweede, kleinere buffertank achter de droger plaatsen', 'Langere campagnes, zodat de droger minder vaak start', 'Vaker kleinere productwissels plannen om de voorraad laag te houden'],
           answer: 'Langere campagnes, zodat de droger minder vaak start',
           why: 'Elke start kost ongeveer 2,5 uur poeder buiten spec, dus het aantal starts bepaalt het verlies. Een langere campagne betekent minder starts en wissels, tegen meer voorraad van elk product.',
         },
@@ -393,7 +393,7 @@ export default {
         },
         {
           q: '’s Nachts halveert het debiet in een leiding en verandert er verder niets. Wat gebeurt er met de dode tijd tussen klep en sensor?',
-          options: ['Hij halveert: de kring reageert ’s nachts sneller', 'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door', 'Hij blijft gelijk: de leiding is niet veranderd', 'De dode tijd wordt onbelangrijk: bij langzame stroming regelt de kring makkelijker'],
+          options: ['Hij halveert: de kring reageert ’s nachts sneller', 'Hij blijft gelijk: de leiding is niet veranderd', 'De dode tijd wordt onbelangrijk: bij langzame stroming regelt de kring makkelijker', 'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door'],
           answer: 'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door',
           why: 'Dode tijd is het leidingvolume gedeeld door het debiet. Bij hetzelfde volume en half debiet verdubbelt hij, dus een kring die op de dag is afgesteld kan ’s nachts gaan pompen.',
         },
@@ -539,7 +539,7 @@ export default {
         },
         {
           q: 'Een vuller vult gemiddeld 1.015 g per zak op een etiket van 1.000 g. Waarom komt die extra 15 g per zak niet terug op het afkeurrapport van de fabriek?',
-          options: ['Een afkeurrapport telt product dat bij het reinigen verloren gaat', 'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven', 'De overvulling is herwerk en wordt op een ander rapport geboekt', 'Overvulling wordt geboekt als normale productkosten, niet als verlies'],
+          options: ['Een afkeurrapport telt product dat bij het reinigen verloren gaat', 'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven', 'De overvulling is herwerk en wordt op een ander rapport geboekt', 'De 15 g valt binnen de weegfout van de weegschaal, dus niemand telt hem mee'],
           answer: 'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven',
           why: 'Weggeefproduct is goed product dat gratis de deur uitgaat, dus het komt nooit op een afkeurrapport. Bij 15 g per zak en 50.000 zakken per dag is dat 750 kg per dag.',
         },
@@ -756,8 +756,8 @@ export default {
         },
         {
           q: 'Een unit krijgt 5.000 kg per uur verse voeding. 8% van alles wat ze produceert is buiten spec en gaat direct terug in haar voeding. Wat klopt er in stationaire toestand voor de stroom door de unit?',
-          options: ['Hij is 5.000 kg/h: de recycle is geen nieuw materiaal', 'Hij is hoger dan 5.000 kg/h: voeding unit = verse voeding + recycle', 'Hij is lager dan 5.000 kg/h: het deel buiten spec gaat eruit', 'Hij is lager in de unit, omdat de recycle daar wegvalt'],
-          answer: 'Hij is hoger dan 5.000 kg/h: voeding unit = verse voeding + recycle',
+          options: ['Hij is 5.000 kg/h: de recycle is geen nieuw materiaal', 'Hij is lager dan 5.000 kg/h: het deel buiten spec gaat eruit', 'Hij is hoger dan 5.000 kg/h: de unit neemt ook de recycle op', 'Hij is lager in de unit, omdat de recycle daar wegvalt'],
+          answer: 'Hij is hoger dan 5.000 kg/h: de unit neemt ook de recycle op',
           why: 'De unit ziet meer dan de verse voeding: voeding unit = verse voeding + recycle. Alleen in het vak rond de hele fabriek valt de recycle weg.',
         },
         {
@@ -1038,10 +1038,10 @@ export default {
       said: 'Wat engineers zeggen: “Noten gaan vrijdag als laatste. Eén grote reiniging per week in plaats van vier.”',
       recall: [
         {
-          q: 'Een vat kan hooguit 8 m³ per batch aan. Welke ordergrootte benut de capaciteit van zijn batches het best?',
-          options: ['25 m³', '24 m³', '17 m³', '20 m³'],
-          answer: '24 m³',
-          why: '24 m³ vult drie batches van 8 m³ helemaal. Elke andere grootte laat een half lege laatste batch over: 20 m³ vult drie batches maar voor 20 van de 24 m³.',
+          q: 'Een vat kan hooguit 8 m³ per batch aan en er komt een order van 20 m³ binnen. Wat doet die order met de capaciteit van het vat?',
+          options: ['Er zijn twee batches nodig; de laatste 4 m³ gaat mee met de volgende order', 'Er zijn 2,5 batches nodig, dus de capaciteit wordt naar verhouding benut', 'Er zijn drie batches nodig, maar de laatste kost maar een deel van de cyclustijd', 'Er zijn drie batches nodig, dus het vat is voor 24 m³ capaciteit bezet'],
+          answer: 'Er zijn drie batches nodig, dus het vat is voor 24 m³ capaciteit bezet',
+          why: '20 m³ vraagt drie batches van hooguit 8 m³, die samen 24 m³ hadden kunnen bevatten. Een batch kost de volle cyclus, ook als de laatste maar half vol is, dus de half lege batch verspilt capaciteit.',
         },
         {
           q: 'Een lijn wisselt 5 keer per week van een product met allergeen naar een allergeenvrij product, en elke wissel vraagt een allergeenreiniging van 3 uur. Een campagneplan brengt dat terug tot 1 wissel per week. Hoeveel uur per week komt er vrij?',
@@ -1111,10 +1111,10 @@ export default {
       said: 'Wat engineers zeggen: “Een tweede droger schuift de bottleneck alleen naar de reactoren. Los eerst de filterkoek op.”',
       recall: [
         {
-          q: 'Een batchfabriek heeft één menger van 3 uur per batch, twee reactoren van elk 10 uur die parallel werken, en één vuller van 4 uur per batch. Welke stap is de bottleneck?',
-          options: ['De vuller, met 4 uur per batch', 'De reactorstap, met 5 uur per batch met beide reactoren', 'De menger, met 3 uur per batch', 'De reactorstap, met 10 uur per batch'],
-          answer: 'De reactorstap, met 5 uur per batch met beide reactoren',
-          why: 'Twee reactoren werken parallel, dus de reactorstap levert elke 10 / 2 = 5 uur een batch. Dat is trager dan de vuller (4) en de menger (3), dus dit is de bottleneck.',
+          q: 'Een batchfabriek heeft een menger, twee parallel werkende reactoren en een vuller. Eén reactor doet er per batch langer over dan elke andere eenheid, dus een collega noemt de reactoren de bottleneck. Wat check je eerst?',
+          options: ['Of de reactoren de meeste storingen hebben in de batchrapporten', 'Of beide reactoren samen per batch nog langer duren dan de andere stappen', 'Of één reactor op zichzelf per batch langer duurt dan de andere stappen', 'Of de reactoren de stap met de hoogste bedrijfskosten zijn'],
+          answer: 'Of beide reactoren samen per batch nog langer duren dan de andere stappen',
+          why: 'Parallelle eenheden delen het werk: twee reactoren samen leveren een batch in de helft van de tijd van één. De bottleneck is de stap met de langste tijd per batch na het meetellen van parallelle eenheden, dus vergelijk dat getal, niet de tijd van één eenheid.',
         },
         {
           q: 'Een optie kost € 400.000 en voegt 800 ton per jaar capaciteit toe. Wat kost die per extra ton per jaar, in euro?',

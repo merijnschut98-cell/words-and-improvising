@@ -252,7 +252,7 @@ export default {
         },
         {
           q: 'A continuous spray dryer needs 2.5 hours after each start to reach steady state, and makes off-spec powder meanwhile. Which change cuts these start-up losses most?',
-          options: ['Switching the dryer off at night to save energy', 'Longer campaigns, so the dryer starts less often', 'Adding a second, smaller buffer tank after the dryer', 'Planning more, smaller product changes to keep stocks low'],
+          options: ['Switching the dryer off at night to save energy', 'Adding a second, smaller buffer tank after the dryer', 'Longer campaigns, so the dryer starts less often', 'Planning more, smaller product changes to keep stocks low'],
           answer: 'Longer campaigns, so the dryer starts less often',
           why: 'Every start costs about 2.5 hours of off-spec powder, so the number of starts drives the loss. A longer campaign means fewer starts and changes, at the price of more stock of each product.',
         },
@@ -393,7 +393,7 @@ export default {
         },
         {
           q: 'At night the flow in a line halves and nothing else changes. What happens to the dead time between the valve and the sensor?',
-          options: ['It halves: the loop reacts faster at night', 'It doubles: the same pipe volume is emptied at half the flow', 'It stays the same: the pipe has not changed', 'It matters less: a slow flow is easier to control'],
+          options: ['It halves: the loop reacts faster at night', 'It stays the same: the pipe has not changed', 'It matters less: a slow flow is easier to control', 'It doubles: the same pipe volume is emptied at half the flow'],
           answer: 'It doubles: the same pipe volume is emptied at half the flow',
           why: 'Dead time is the pipe volume divided by the flow. With the same volume and half the flow it doubles, so a loop tuned for the day can hunt at night.',
         },
@@ -539,7 +539,7 @@ export default {
         },
         {
           q: 'A filler averages 1,015 g per bag on a 1,000 g label. Why does the extra 15 g per bag not show up in the plant’s scrap report?',
-          options: ['A scrap report counts product lost during cleaning', 'The bags are good product, so the overfill is given away unseen', 'The overfill is rework, which is booked on another report', 'Overfill is booked as a normal cost of the product, not as a loss'],
+          options: ['A scrap report counts product lost during cleaning', 'The bags are good product, so the overfill is given away unseen', 'The overfill is rework, which is booked on another report', 'The 15 g is within the weighing error of the scale, so nobody counts it'],
           answer: 'The bags are good product, so the overfill is given away unseen',
           why: 'Giveaway is good product handed out for free, so it never appears in a scrap report. At 15 g per bag and 50,000 bags a day that is 750 kg a day.',
         },
@@ -756,8 +756,8 @@ export default {
         },
         {
           q: 'A unit gets 5,000 kg per hour of fresh feed. 8% of everything it produces is off-spec and goes straight back into its feed. What is true for the flow through the unit at steady state?',
-          options: ['It is 5,000 kg/h: the recycle is not new material', 'It is higher than 5,000 kg/h: unit feed = fresh feed + recycle', 'It is lower than 5,000 kg/h: the off-spec share is taken out', 'It is lower in the unit, because the recycle cancels there'],
-          answer: 'It is higher than 5,000 kg/h: unit feed = fresh feed + recycle',
+          options: ['It is 5,000 kg/h: the recycle is not new material', 'It is lower than 5,000 kg/h: the off-spec share is taken out', 'It is higher than 5,000 kg/h: the unit also takes in the recycle', 'It is lower in the unit, because the recycle cancels there'],
+          answer: 'It is higher than 5,000 kg/h: the unit also takes in the recycle',
           why: 'The unit sees more than the fresh feed: unit feed = fresh feed + recycle. The recycle only cancels in the box around the whole plant.',
         },
         {
@@ -1038,10 +1038,10 @@ export default {
       said: 'What engineers say: “Nuts go last on Friday. One deep clean a week instead of four.”',
       recall: [
         {
-          q: 'A vessel takes at most 8 m³ per batch. Which order size uses the capacity of its batches best?',
-          options: ['25 m³', '24 m³', '17 m³', '20 m³'],
-          answer: '24 m³',
-          why: '24 m³ fills three batches of 8 m³ completely. Every other size leaves a part-empty last batch: 20 m³ fills three batches only to 20 of 24 m³.',
+          q: 'A vessel takes at most 8 m³ per batch and an order of 20 m³ comes in. What does that order do to the vessel’s capacity?',
+          options: ['It needs two batches; the last 4 m³ is made with the next order', 'It needs 2.5 batches, so capacity is used in proportion', 'It needs three batches, but the last one takes a part of the cycle time', 'It needs three batches, so the vessel is booked for 24 m³ of capacity'],
+          answer: 'It needs three batches, so the vessel is booked for 24 m³ of capacity',
+          why: '20 m³ needs three batches of at most 8 m³, which could have held 24 m³. A batch takes its full cycle even when the last one is only half full, so the part-empty batch wastes capacity.',
         },
         {
           q: 'A line switches from an allergen product to an allergen-free one 5 times a week, and each switch needs a 3-hour allergen clean. A campaign plan cuts that to 1 switch a week. How many hours a week are freed?',
@@ -1111,10 +1111,10 @@ export default {
       said: 'What engineers say: “A second dryer just moves the bottleneck to the reactors. Fix the filter cake first.”',
       recall: [
         {
-          q: 'A batch plant has one mixer of 3 hours per batch, two reactors of 10 hours each working in parallel, and one filler of 4 hours per batch. Which stage is the bottleneck?',
-          options: ['The filler, at 4 hours per batch', 'The reactor stage, at 5 hours per batch with both reactors', 'The mixer, at 3 hours per batch', 'The reactor stage, at 10 hours per batch'],
-          answer: 'The reactor stage, at 5 hours per batch with both reactors',
-          why: 'Two reactors work in parallel, so the reactor stage delivers a batch every 10 / 2 = 5 hours. That is slower than the filler (4) and the mixer (3), so it is the bottleneck.',
+          q: 'A batch plant has a mixer, two reactors working in parallel and a filler. A single reactor takes longer per batch than any other unit, so a colleague calls the reactors the bottleneck. What do you check first?',
+          options: ['Whether the reactors have the most breakdowns in the batch reports', 'Whether both reactors together still take longer per batch than the other stages', 'Whether one reactor alone takes longer per batch than the other stages', 'Whether the reactors are the stage with the highest running cost'],
+          answer: 'Whether both reactors together still take longer per batch than the other stages',
+          why: 'Parallel units share the work: two reactors together deliver a batch in half the time of one. The bottleneck is the stage with the longest time per batch after counting its parallel units, so compare that figure, not the time of a single unit.',
         },
         {
           q: 'An option costs €400,000 and adds 800 tonnes a year of capacity. What is its cost per added tonne per year, in euros?',

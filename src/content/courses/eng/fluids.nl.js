@@ -548,7 +548,7 @@ export default {
         },
         {
           q: 'Een pomp draait al jaren op 30 kW en 150 m³ per uur. Nu neemt hij nog steeds 30 kW op, maar levert hij maar 120 m³ per uur. Wat laat zijn specifiek pompenergieverbruik (kWh per m³) zien?',
-          options: ['Het is gedaald: de pomp gebruikt minder energie per uur', 'Het is gestegen: dezelfde energie verplaatst nu minder water', 'Het is gelijk gebleven, omdat het opgenomen vermogen gelijk is', 'Het is niet te bepalen: daarvoor heb je eerst het BEP-debiet nodig'],
+          options: ['Het is gedaald: de pomp gebruikt minder energie per uur', 'Het is gestegen: dezelfde energie verplaatst nu minder water', 'Het is gelijk gebleven, omdat het opgenomen vermogen gelijk is', 'Het is gedaald: het lagere debiet geeft minder wrijving in het systeem'],
           answer: 'Het is gestegen: dezelfde energie verplaatst nu minder water',
           why: 'Specifiek pompenergieverbruik is de energie van een uur gedeeld door het volume dat in dat uur verpompt wordt. Dezelfde 30 kWh verplaatst nu 120 in plaats van 150 m³, dus het stijgt van 0,20 naar 0,25 kWh per m³: een afwijking om uit te zoeken.',
         },
@@ -975,8 +975,8 @@ export default {
       recall: [
         {
           q: 'Een koeltoren koelt zijn circulatiewater 12 °C af in plaats van 6 °C, bij hetzelfde debiet. Wat gebeurt er met de verdamping?',
-          options: ['Ze blijft gelijk: ze volgt het debiet, niet de afkoeling', 'Ze verdubbelt: ongeveer 2% van het circulatiewater in plaats van 1%', 'Ze halveert: een groter bereik heeft minder water nodig', 'Ze stijgt een beetje: de meeste warmte gaat met de lucht mee'],
-          answer: 'Ze verdubbelt: ongeveer 2% van het circulatiewater in plaats van 1%',
+          options: ['Ze blijft gelijk: ze volgt het debiet, niet de afkoeling', 'Ze verdubbelt: dubbele afkoeling, dubbele verdamping', 'Ze halveert: een groter bereik heeft minder water nodig', 'Ze stijgt een beetje: de meeste warmte gaat met de lucht mee'],
+          answer: 'Ze verdubbelt: dubbele afkoeling, dubbele verdamping',
           why: 'Een kg verdampen kost ongeveer 2.400 kJ, en een toren verliest ruwweg 1% van zijn water per 6 °C afkoeling. Een dubbel bereik voert dubbel zoveel warmte af, dus verdampt er dubbel zoveel water.',
         },
         {
@@ -1049,7 +1049,7 @@ export default {
       recall: [
         {
           q: 'Welke drie getallen bepalen de gaskosten van een ton stoom uit een gasgestookte ketel?',
-          options: ['Stoomdruk, leidinglengte en het aantal condenspotten', 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs', 'Condensretour, waterprijs en de gebruikte chemicaliën', 'Ketelgrootte, bedrijfsuren en het aantal ketels'],
+          options: ['Stoomdruk, leidinglengte en het aantal condenspotten', 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs', 'Waterprijs, de gebruikte chemicaliën en lozingskosten', 'Ketelgrootte, bedrijfsuren en het aantal ketels'],
           answer: 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs',
           why: 'De kosten volgen uit de warmte die het water moet opnemen (warmte in de stoom min warmte in het voedingswater), het ketelrendement en de brandstofprijs: zo’n 2.445 MJ per ton, ofwel 2.780 MJ gas bij 88%.',
         },
