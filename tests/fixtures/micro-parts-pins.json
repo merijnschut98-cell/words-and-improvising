@@ -282,6 +282,34 @@
       "power",
       "thick",
       "retrofit"
+    ],
+    "eng.fluids.pumps": [
+      "centrifugal",
+      "displacement",
+      "curves",
+      "bep",
+      "throttle"
+    ],
+    "eng.fluids.speed": [
+      "laws",
+      "throttle",
+      "static",
+      "extras",
+      "profile"
+    ],
+    "eng.fluids.cavitation": [
+      "boiling",
+      "bubbles",
+      "npsh",
+      "fixes",
+      "margin"
+    ],
+    "eng.fluids.pumpsystem": [
+      "efficiency",
+      "specific",
+      "options",
+      "parallel",
+      "measure"
     ]
   }
 }

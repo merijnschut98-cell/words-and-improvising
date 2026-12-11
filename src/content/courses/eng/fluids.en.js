@@ -547,17 +547,52 @@ export default {
           why: 'A centrifugal pump has a maximum head at zero flow; all its power then turns into heat in the trapped liquid.',
         },
       ],
-      teach: [
-        'Two pump families. A centrifugal pump spins an impeller, a wheel with curved vanes, and flings the liquid outward. It is simple, cheap and ideal for thin liquids and large flows.\n\nIts flow drops as the pressure against it rises, and against a closed valve it just churns: pressure tops out, flow is zero, and the trapped liquid heats up.',
-        'A positive displacement pump (gear, lobe, screw, piston, diaphragm) pushes a fixed volume per turn, so its flow barely changes with pressure. It suits thick liquids, dosing and high pressures.\n\nBut against a closed valve the pressure climbs until something breaks. So it needs a relief valve: a spring-loaded valve that opens at a set pressure and sends the liquid back.',
-        'A centrifugal pump has a pump curve: head against flow, high at low flow and falling as flow rises. The pipework has a system curve: static head (height difference and vessel pressure to overcome) plus friction, which grows with flow squared.\n\nWhere the two curves cross is the duty point: the flow and head you actually get. Change the pipework, and the duty point moves along the pump curve.',
-        'Every pump has a best efficiency point (BEP), the flow where it runs most efficiently and most smoothly. Running far from it, roughly below 70% or above 120% of the BEP flow, causes vibration, heating, and wear on the seals and bearings.\n\nThe mechanical seal, where the spinning shaft leaves the casing, is usually the first to go; vibration monitoring is in the module Maintenance. Many “bad pumps” are good pumps in the wrong place on their curve.',
-        'Throttling, closing a valve to cut the flow, moves the duty point by adding friction: it works, but burns energy across the valve. Hydraulic power = density × g × flow × head; the motor must supply that divided by the pump efficiency.\n\nWhy are so many pumps oversized? Each designer adds a safety margin on flow and head, and the margins stack up. A sharp question: “What are the real flow and head now, compared with the BEP?”',
+      parts: [
+        {
+          id: 'centrifugal',
+          title: 'The centrifugal pump',
+          teach: [
+            'Two pump families. A centrifugal pump spins an impeller, a wheel with curved vanes, and flings the liquid outward. It is simple, cheap and ideal for thin liquids and large flows.\n\nIts flow drops as the pressure against it rises, and against a closed valve it just churns: pressure tops out, flow is zero, and the trapped liquid heats up.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'displacement',
+          title: 'The positive displacement pump',
+          teach: [
+            'A positive displacement pump (gear, lobe, screw, piston, diaphragm) pushes a fixed volume per turn, so its flow barely changes with pressure. It suits thick liquids, dosing and high pressures.\n\nBut against a closed valve the pressure climbs until something breaks. So it needs a relief valve: a spring-loaded valve that opens at a set pressure and sends the liquid back.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'curves',
+          title: 'Pump curve and system curve',
+          teach: [
+            'A centrifugal pump has a pump curve: head against flow, high at low flow and falling as flow rises. The pipework has a system curve: static head (height difference and vessel pressure to overcome) plus friction, which grows with flow squared.\n\nWhere the two curves cross is the duty point: the flow and head you actually get. Change the pipework, and the duty point moves along the pump curve.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'bep',
+          title: 'The best efficiency point',
+          teach: [
+            'Every pump has a best efficiency point (BEP), the flow where it runs most efficiently and most smoothly. Running far from it, roughly below 70% or above 120% of the BEP flow, causes vibration, heating, and wear on the seals and bearings.\n\nThe mechanical seal, where the spinning shaft leaves the casing, is usually the first to go; vibration monitoring is in the module Maintenance. Many “bad pumps” are good pumps in the wrong place on their curve.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'throttle',
+          title: 'Throttling and oversized pumps',
+          teach: [
+            'Throttling, closing a valve to cut the flow, moves the duty point by adding friction: it works, but burns energy across the valve. Hydraulic power = density × g × flow × head; the motor must supply that divided by the pump efficiency.\n\nWhy are so many pumps oversized? Each designer adds a safety margin on flow and head, and the margins stack up. A sharp question: “What are the real flow and head now, compared with the BEP?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A cooling pump was chosen with its best efficiency point (BEP) at 100 m³ per hour, but the plant only needs 60, so a valve is half closed. At 60 m³ per hour the pump makes 45 m of head, while the pipework needs only 25 m: the other 20 m burn in the valve.\n\nThe hydraulic power at the pump is then about 7.4 kW, while only 4.1 kW is needed. About 3.3 kW is wasted in the valve: over 26,000 kWh a year at 8,000 hours, before motor and pump losses.\n\nAnd at 60% of its BEP flow the pump vibrates: seals last four months. Trimming the impeller (machining it to a smaller diameter) or a speed drive fixes both.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cooling pump was chosen with its best efficiency point (BEP) at 100 m³ per hour, but the plant only needs 60, so a valve is half closed. At 60 m³ per hour the pump makes 45 m of head, while the pipework needs only 25 m: the other 20 m burn in the valve.\n\nHydraulic power at the pump: 1,000 × 9.81 × (60 / 3,600) × 45 = 7.4 kW. Needed: 1,000 × 9.81 × (60 / 3,600) × 25 = 4.1 kW. So about 3.3 kW is wasted in the valve, 26,000 kWh a year at 8,000 hours, before motor and pump losses.\n\nAnd at 60% of its BEP flow the pump vibrates: seals last four months. Trimming the impeller (machining it to a smaller diameter) or a speed drive fixes both.',
-      },
       said: 'What engineers say: “That pump isn’t bad, it’s throttled back to 60% of BEP. Trim the impeller and I bet the seal problem goes away.”',
       recall: [
         {
@@ -573,18 +608,42 @@ export default {
           why: 'That is the only flow and head where what the pump delivers equals what the system needs.',
         },
         {
-          q: 'A pump moves water (density 1,000 kg/m³) at 0.02 m³ per second against a head of 25 m. Use g = 9.81 m/s². Hydraulic power = density × g × flow × head. What is the hydraulic power, in kW?',
-          number: 4.9,
-          tolerance: 0.1,
-          unit: 'kW',
-          hint: 'Multiply density, g, flow and head to get watts, then divide by a thousand.',
-          why: '1,000 × 9.81 × 0.02 × 25 = 4,905 W, about 4.9 kW.',
+          q: 'A pump must keep delivering the same flow, but now against twice the head. What happens to the hydraulic power it gives to the water?',
+          options: ['It stays the same, because the flow does not change', 'It becomes four times larger', 'It drops by half', 'It doubles, because power scales with the head'],
+          answer: 'It doubles, because power scales with the head',
+          why: 'Hydraulic power = density × g × flow × head. At the same flow and density the power doubles with the head: it is not a square.',
         },
         {
           q: 'A centrifugal pump runs at 40% of its best-efficiency flow, all year. What is the likely consequence?',
           options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'It delivers its highest head and so lasts longer than any pump', 'No noticeable consequence for the pump'],
           answer: 'More vibration, heating, and seal and bearing wear',
           why: 'Far left of BEP, flow inside the pump becomes unstable and loads the shaft, seals and bearings.',
+        },
+        {
+          q: 'Which statements about a centrifugal pump are right? Choose all that apply.',
+          kind: 'all',
+          options: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'It is simple and suits thin liquids and large flows', 'Its flow barely changes with pressure', 'Against a closed valve it needs a relief valve'],
+          answers: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'It is simple and suits thin liquids and large flows'],
+          why: 'A centrifugal pump flings the liquid outward, so its flow drops as the pressure against it rises, and against a closed valve the pressure does not climb further. A fixed flow and a relief valve belong to the positive displacement pump.',
+        },
+        {
+          q: 'Put the steps for finding the duty point of a centrifugal pump in the right order.',
+          kind: 'order',
+          items: ['Take the pump curve: head against flow', 'Draw the system curve: static head plus friction that grows with flow squared', 'Find where the two lines cross: the duty point', 'Compare the duty point with the pump’s BEP'],
+          why: 'The duty point is where what the pump delivers equals what the system needs. Only then can you see whether the pump runs close enough to its BEP.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Impeller', 'Spinning wheel with curved vanes that flings the liquid outward'],
+            ['Relief valve', 'Spring-loaded valve that opens at a set pressure'],
+            ['BEP', 'The flow at which the pump runs most efficiently and smoothly'],
+            ['Mechanical seal', 'Seal where the spinning shaft leaves the casing'],
+          ],
+          why: 'The impeller and relief valve belong to the pump type; the BEP and the mechanical seal to how long a pump lasts.',
         },
       ],
       situation: {
@@ -619,26 +678,59 @@ export default {
           why: 'Power scales with speed cubed: 0.8 × 0.8 × 0.8 = 0.51.',
         },
       ],
-      teach: [
-        'A VFD, variable frequency drive, changes motor speed by changing the frequency of the electricity it feeds the motor: 50 Hz is full speed on a European grid, 40 Hz is 80%.\n\nFor a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.',
-        'Compare that with throttling: closing a valve to cut the flow. To get 80% flow that way, the pump keeps running at full speed and its power drops only a little, because the valve burns the extra head.\n\nOn systems that are mostly friction, such as circulation loops, ventilation and cooling circuits, speed control usually saves far more.',
-        'The catch is static head: the height or pressure the pump must overcome even at zero flow. If the pump has to lift liquid 30 m or push into a vessel at 5 bar, it must reach that head before any flow starts. Turn the speed down too far and flow collapses to zero.\n\nIn such systems the savings are smaller than the cube law suggests: ask what share of the head is static.',
-        'Other gains: gentle starts, no water hammer (the bang when flow stops suddenly), and control of pressure or flow straight from a sensor instead of a valve.\n\nCosts: the drive itself, about 3% drive losses, harmonics (distortion of the mains voltage that can heat transformers and upset other equipment), and bearing currents: small currents through the motor bearings that pit them. Motors and drives in depth: module Motors, drives and fluid power.',
-        'Experts warn that the cube law is optimistic: at low speed the motor and pump efficiencies drop too, so real savings are smaller. A common failure: a drive fitted but left at 50 Hz, with the old valve still throttling.\n\nSo engineers size the case with a load profile: how many hours a year at each flow. A sharp question: “Show me the speed and valve position over a normal week.”',
+      parts: [
+        {
+          id: 'laws',
+          title: 'The affinity laws',
+          teach: [
+            'A VFD, variable frequency drive, changes motor speed by changing the frequency of the electricity it feeds the motor: 50 Hz is full speed on a European grid, 40 Hz is 80%.\n\nFor a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'throttle',
+          title: 'Throttling or speed control',
+          teach: [
+            'Compare that with throttling: closing a valve to cut the flow. To get 80% flow that way, the pump keeps running at full speed and its power drops only a little, because the valve burns the extra head.\n\nOn systems that are mostly friction, such as circulation loops, ventilation and cooling circuits, speed control usually saves far more.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'static',
+          title: 'Static head',
+          teach: [
+            'The catch is static head: the height or pressure the pump must overcome even at zero flow. If the pump has to lift liquid 30 m or push into a vessel at 5 bar, it must reach that head before any flow starts. Turn the speed down too far and flow collapses to zero.\n\nIn such systems the savings are smaller than the cube law suggests: ask what share of the head is static.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'extras',
+          title: 'Gains and costs of the drive',
+          teach: [
+            'Other gains: gentle starts, no water hammer (the bang when flow stops suddenly), and control of pressure or flow straight from a sensor instead of a valve.\n\nCosts: the drive itself, about 3% drive losses, harmonics (distortion of the mains voltage that can heat transformers and upset other equipment), and bearing currents: small currents through the motor bearings that pit them. Motors and drives in depth: module Motors, drives and fluid power.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'profile',
+          title: 'The load profile',
+          teach: [
+            'Experts warn that the cube law is optimistic: at low speed the motor and pump efficiencies drop too, so real savings are smaller. A common failure: a drive fitted but left at 50 Hz, with the old valve still throttling.\n\nSo engineers size the case with a load profile: how many hours a year at each flow. A sharp question: “Show me the speed and valve position over a normal week.”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A circulation pump takes 30 kW at full speed in a friction-only loop. It runs 8,000 hours a year: 2,000 hours at full flow and 6,000 hours at 70% flow.\n\nIf a valve throttles it to 70% flow, the pump curve says it still draws about 25.5 kW: about 213,000 kWh a year in all. With a VFD at 70% speed the power falls to about 10 kW, with 3% drive losses on top: about 125,000 kWh a year in all.\n\nThat saves about 88,000 kWh a year, roughly €13,000 at €0.15 per kWh, for a drive costing a fraction of that.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A circulation pump takes 30 kW at full speed in a friction-only loop. It runs 8,000 hours a year: 2,000 hours at full flow and 6,000 hours at 70% flow.\n\nNow a valve throttles it to 70% flow; according to the pump curve it then still draws about 25.5 kW. Yearly: 30 × 2,000 + 25.5 × 6,000 = 213,000 kWh.\n\nWith a VFD at 70% speed: 0.7³ × 30 = 10.3 kW. Adding 3% drive losses: 30.9 × 2,000 + 10.6 × 6,000 = about 125,400 kWh. Saving about 88,000 kWh a year, roughly €13,000 at €0.15 per kWh, for a drive costing a fraction of that.',
-      },
       said: 'What engineers say: “It’s a closed loop, all friction. Put a drive on it and control it on differential pressure (the pressure difference across the loop); the valve can stay open.”',
       recall: [
         {
-          q: 'A pump in a friction-only loop draws 40 kW at full speed. It is slowed to 50% speed. Using the affinity laws and ignoring drive losses, what power does it draw, in kW?',
-          number: 5,
-          tolerance: 0.2,
-          unit: 'kW',
-          hint: 'Power scales with the cube of the speed ratio.',
-          why: 'Power scales with speed cubed: 0.5³ = 0.125; 0.125 × 40 kW = 5 kW.',
+          q: 'A pump in a friction-only loop is slowed to 50% speed, with no drive losses. Roughly what happens to its power?',
+          options: ['It roughly halves', 'It falls to about a quarter', 'It falls to about an eighth', 'It falls to about 70%'],
+          answer: 'It falls to about an eighth',
+          why: 'Power scales with speed cubed, so half the speed gives about an eighth of the power. The flow halves, and the head falls to a quarter.',
         },
         {
           q: 'A centrifugal pump delivers 200 m³ per hour at full speed in a friction-only loop. It is slowed to 75% speed. Using the affinity laws, what flow does it deliver, in m³ per hour?',
@@ -659,6 +751,33 @@ export default {
           options: ['The motor’s nameplate power and the electricity price', 'A load profile: hours a year at each flow', 'The purchase price of the pump itself', 'The design head and the design flow of the pump'],
           answer: 'A load profile: hours a year at each flow',
           why: 'Savings depend on how long the pump runs at reduced flow; at full flow a VFD saves nothing.',
+        },
+        {
+          q: 'A circulation pump in a friction-only loop now has to deliver 70% of the flow. What is the best response?',
+          kind: 'best',
+          options: ['Lower the speed: the power then falls far more than with throttling', 'Close the valve a bit: it is quick and cheap, and the pump draws less too', 'Add a second pump in parallel and run both at full speed', 'Fit a smaller motor and change nothing else'],
+          answer: 'Lower the speed: the power then falls far more than with throttling',
+          close: 'Close the valve a bit: it is quick and cheap, and the pump draws less too',
+          why: 'Throttling lowers the power only a little, because the valve burns the extra head. Speed control follows the cube law and saves far more in a friction loop.',
+        },
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Variable frequency drive', 'Changes motor speed by changing the frequency'],
+            ['Harmonics', 'Distortion of the mains voltage that can heat transformers'],
+            ['Bearing currents', 'Small currents through the motor bearings that pit them'],
+            ['Water hammer', 'The bang when flow stops suddenly'],
+          ],
+          why: 'The drive is the solution; harmonics and bearing currents are its side effects, and water hammer is something it prevents with a gentle start.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for proving the saving of a speed drive in the right order.',
+          kind: 'order',
+          items: ['Record how many hours a year the pump runs at which flow', 'Work out the power at each flow with a valve and with speed control', 'Turn the difference into kWh and euros a year', 'After installation, check the speed and valve position over a normal week'],
+          why: 'Without a load profile there is no saving to calculate, and without a check afterwards the valve may simply keep throttling.',
         },
       ],
       situation: {
@@ -692,19 +811,54 @@ export default {
           why: 'A low tank level and hot liquid both reduce the margin against boiling at the pump inlet; the bubbles that form and collapse sound like gravel.',
         },
       ],
-      teach: [
-        'A liquid boils when the pressure on it falls below its vapour pressure, and that rises with temperature. Water at 20 °C boils at about 0.023 bar absolute (measured from vacuum); at 80 °C already at about 0.47 bar absolute.\n\nSo boiling is not only about heat. Lower the pressure enough and cold water boils too.',
-        'The pump inlet is where the pressure dips lowest. If it falls below the vapour pressure, vapour bubbles form there and collapse violently further along the impeller, the spinning wheel. That is cavitation.\n\nSymptoms: a crackling, gravel-like noise, vibration, falling flow and head, and pitted, sponge-like damage on the impeller. Seals and bearings suffer too. Heavy cavitation can wreck an impeller within weeks.',
-        'Engineers check it with NPSH, net positive suction head, in metres. NPSHr (required) comes from the pump maker’s curve and rises with flow.\n\nNPSHa (available) comes from the installation: the pressure on the liquid surface as head, plus the liquid height above the pump inlet, minus friction in the suction line (the pipe from tank to pump), minus the vapour pressure as head. The rule: NPSHa must stay above NPSHr, with a margin.',
-        'What lowers NPSHa: a low tank level, hot liquid, a long or narrow suction line, a clogged suction strainer (coarse filter), a partly closed suction valve, a vessel under vacuum.\n\nFixes: raise the tank or lower the pump, a wider and shorter suction line, cooler liquid, a clean strainer, and never throttle on the suction side. Running above design flow raises NPSHr.',
-        'A detail many miss: makers measure NPSHr at the point where the head has already dropped 3% from cavitation. So at NPSHa = NPSHr the pump already cavitates.\n\nExperts argue about how much margin is enough. The guideline of the Hydraulic Institute, the American pump association, suggests NPSHa of roughly 1.1 to 2 times NPSHr, depending on the application: more for large, fast pumps. A sharp question: “What is NPSHa at the lowest tank level and the hottest day, not at design?”',
+      parts: [
+        {
+          id: 'boiling',
+          title: 'Boiling at low pressure',
+          teach: [
+            'A liquid boils when the pressure on it falls below its vapour pressure, and that rises with temperature. Water at 20 °C boils at about 0.023 bar absolute (measured from vacuum); at 80 °C already at about 0.47 bar absolute.\n\nSo boiling is not only about heat. Lower the pressure enough and cold water boils too.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bubbles',
+          title: 'Cavitation in the pump',
+          teach: [
+            'The pump inlet is where the pressure dips lowest. If it falls below the vapour pressure, vapour bubbles form there and collapse violently further along the impeller, the spinning wheel. That is cavitation.\n\nSymptoms: a crackling, gravel-like noise, vibration, falling flow and head, and pitted, sponge-like damage on the impeller. Seals and bearings suffer too. Heavy cavitation can wreck an impeller within weeks.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'npsh',
+          title: 'NPSHa and NPSHr',
+          teach: [
+            'Engineers check it with NPSH, net positive suction head, in metres. NPSHr (required) comes from the pump maker’s curve and rises with flow.\n\nNPSHa (available) comes from the installation: the pressure on the liquid surface as head, plus the liquid height above the pump inlet, minus friction in the suction line (the pipe from tank to pump), minus the vapour pressure as head. The rule: NPSHa must stay above NPSHr, with a margin.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'fixes',
+          title: 'What lowers NPSHa',
+          teach: [
+            'What lowers NPSHa: a low tank level, hot liquid, a long or narrow suction line, a clogged suction strainer (coarse filter), a partly closed suction valve, a vessel under vacuum.\n\nFixes: raise the tank or lower the pump, a wider and shorter suction line, cooler liquid, a clean strainer, and never throttle on the suction side. Running above design flow raises NPSHr.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'margin',
+          title: 'How much margin is enough',
+          teach: [
+            'A detail many miss: makers measure NPSHr at the point where the head has already dropped 3% from cavitation. So at NPSHa = NPSHr the pump already cavitates.\n\nExperts argue about how much margin is enough. The guideline of the Hydraulic Institute, the American pump association, suggests NPSHa of roughly 1.1 to 2 times NPSHr, depending on the application: more for large, fast pumps. A sharp question: “What is NPSHa at the lowest tank level and the hottest day, not at design?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A condensate pump takes water at 95 °C from a vented tank, open to the air. Pressure on the surface: 1.01 bar absolute; vapour pressure at 95 °C: 0.85 bar. The difference, 0.16 bar, is about 1.7 m of water.\n\nThe tank level sits 1.5 m above the pump inlet; suction friction is 0.5 m. That makes NPSHa about 2.7 m. The pump curve says NPSHr = 3.0 m at the duty flow, and the impeller is pitted.',
+            ask: 'What does this say, and what is the fix?',
+            reveal: 'NPSHa is below the 3.0 m NPSHr, so the pump cavitates, and the impeller shows it.\n\nRaising the tank 1 m gives an NPSHa of about 3.7 m: a margin of 0.7 m, about 1.2 times NPSHr. That is at the low end of the usual range, so confirm it with the pump maker. That, not a new pump brand, is the fix.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A condensate pump takes water at 95 °C from a vented tank, open to the air. Pressure on the surface: 1.01 bar absolute; vapour pressure at 95 °C: 0.85 bar. The difference, 0.16 bar, is about 1.7 m of water.\n\nThe tank level sits 1.5 m above the pump inlet; suction friction is 0.5 m. The pump curve says NPSHr = 3.0 m at the duty flow, and the impeller is pitted.',
-        ask: 'What is NPSHa now, and what margin over NPSHr would raising the tank by 1 m give?',
-        reveal: 'NPSHa = 1.7 + 1.5 − 0.5 = 2.7 m: below the 3.0 m NPSHr, so it cavitates, and the impeller shows it.\n\nRaising the tank 1 m gives NPSHa 3.7 m, a margin of 0.7 m, about 1.2 times NPSHr: at the low end of the usual range, so confirm it with the pump maker. That, not a new pump brand, is the fix.',
-      },
       said: 'What engineers say: “It’s hot condensate with a metre and a half of liquid above the pump. Of course it cavitates. Raise the tank.”',
       recall: [
         {
@@ -732,6 +886,34 @@ export default {
           options: ['It is the recommended way to reduce the flow of a pump', 'It raises the cavitation risk; throttle on the discharge side', 'It raises the NPSHa, because less liquid flows to the pump', 'It has no noticeable effect on the pump, its seals or bearings'],
           answer: 'It raises the cavitation risk; throttle on the discharge side',
           why: 'Throttling the suction adds friction before the pump, which lowers NPSHa.',
+        },
+        {
+          q: 'Which symptoms go with cavitation in a centrifugal pump whose impeller is pitted? Choose all that apply.',
+          kind: 'all',
+          options: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge', 'Rising head as the bubbles grow', 'A pump churning against a closed valve'],
+          answers: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
+          why: 'The vapour bubbles collapse further along the impeller: that gives noise, vibration, falling flow and head, and in the end pits in the metal. The head does not rise, and churning against a closed valve is a different thing.',
+        },
+        {
+          q: 'A pump has an NPSHr of 4.0 m at the duty flow and an NPSHa of 4.3 m at design. What is the best conclusion?',
+          kind: 'best',
+          options: ['The pump is safe, because NPSHa is above NPSHr', 'The pump needs a larger impeller right away', 'There is no risk as long as the pump does not crackle', 'The margin is thin: test NPSHa at the lowest level and the hottest day too'],
+          answer: 'The margin is thin: test NPSHa at the lowest level and the hottest day too',
+          close: 'The pump is safe, because NPSHa is above NPSHr',
+          why: 'NPSHr is measured where the head has already dropped 3%, so a margin of a few percent is too little. The Hydraulic Institute suggests roughly 1.1 to 2 times NPSHr, and NPSHa must hold for the worst case, not for design.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['NPSHr', 'Suction head the pump needs, from the maker’s curve; rises with flow'],
+            ['NPSHa', 'Suction head the installation offers'],
+            ['Vapour pressure', 'Pressure below which a liquid boils; rises with temperature'],
+            ['Suction strainer', 'Coarse filter before the pump that lowers NPSHa when it clogs'],
+          ],
+          why: 'NPSHr comes from the pump and NPSHa from the installation; the vapour pressure and the strainer decide how much NPSHa is left.',
         },
       ],
       situation: {
@@ -765,28 +947,61 @@ export default {
           why: 'First switch off what is not needed, based on measurements; only then look at speed drives or new pumps.',
         },
       ],
-      teach: [
-        'Wire-to-water efficiency is the hydraulic power that reaches the water divided by the electricity taken from the grid: motor × drive × pump. With 95%, 97% and 70%: 0.95 × 0.97 × 0.70 = 64%.\n\nA DOE and Hydraulic Institute sourcebook notes that pump efficiencies of 50 to 60% or lower are common in plants, and that a pump can lose 10 to 25% of its efficiency before it is replaced, from worn wear rings and impellers.',
-        'A handy plant number is specific pumping energy: kWh per m³ pumped. It shows drift over months, and compares pumps that do the same job.\n\nThe same sourcebook flags two warning signs: a pump running 30% or more away from its BEP flow, and a system imbalance above 20%, where the hydraulic power delivered exceeds what the users need by more than a fifth.',
-        'The options, roughly in order: switch off what isn’t needed (pumps for nothing, open bypass lines); remove system losses (open valves, clean strainers); right-size, by impeller trimming or a smaller pump; speed control; restore efficiency by refurbishing.\n\nImpeller trimming follows the affinity laws for diameter: flow scales with it, head with its square, power roughly with its cube. A 2% trim gives about 2% less flow, 4% less head and 6 to 8% less power (the sourcebook quotes 8%). Impellers are rarely trimmed below about 70% of their original size.',
-        'Parallel pumps are common in cooling and water systems. Starting a second identical pump does not double the flow where the system has much friction: the system curve steepens, so the second pump adds far less.\n\nStaging means running as few pumps as possible, each near its BEP. With speed drives, two pumps at reduced speed can beat one at full speed; the curves decide, not habit.',
-        'Experts measure before they buy: a clamp-on flow meter, two pressure gauges and a power meter give the real duty point and efficiency in a day. In US manufacturing, the same source says, pumps use about 27% of the electricity of industrial systems, so this matters.\n\nEnergy is usually the largest cost over a pump’s life when it runs many hours. A sharp question: “What is the kWh per m³ of this pump, and what should it be?”',
+      parts: [
+        {
+          id: 'efficiency',
+          title: 'Efficiency from wire to water',
+          teach: [
+            'Wire-to-water efficiency is the hydraulic power that reaches the water divided by the electricity taken from the grid: motor × drive × pump. With 95%, 97% and 70% that comes to about 64%.\n\nA DOE and Hydraulic Institute sourcebook notes that pump efficiencies of 50 to 60% or lower are common in plants, and that a pump can lose 10 to 25% of its efficiency before it is replaced, from worn wear rings and impellers.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'specific',
+          title: 'Specific pumping energy',
+          teach: [
+            'A handy plant number is specific pumping energy: kWh per m³ pumped. It shows drift over months, and compares pumps that do the same job.\n\nThe same sourcebook flags two warning signs: a pump running 30% or more away from its BEP flow, and a system imbalance above 20%, where the hydraulic power delivered exceeds what the users need by more than a fifth.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'options',
+          title: 'The saving options in order',
+          teach: [
+            'The options, roughly in order: switch off what isn’t needed (pumps for nothing, open bypass lines); remove system losses (open valves, clean strainers); right-size, by impeller trimming or a smaller pump; speed control; restore efficiency by refurbishing.\n\nImpeller trimming follows the affinity laws for diameter: flow scales with it, head with its square, power roughly with its cube. A 2% trim gives about 2% less flow, 4% less head and 6 to 8% less power (the sourcebook quotes 8%). Impellers are rarely trimmed below about 70% of their original size.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'parallel',
+          title: 'Pumps in parallel',
+          teach: [
+            'Parallel pumps are common in cooling and water systems. Starting a second identical pump does not double the flow where the system has much friction: the system curve steepens, so the second pump adds far less.\n\nStaging means running as few pumps as possible, each near its BEP. With speed drives, two pumps at reduced speed can beat one at full speed; the curves decide, not habit.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Measure before you buy',
+          teach: [
+            'Experts measure before they buy: a clamp-on flow meter, two pressure gauges and a power meter give the real duty point and efficiency in a day. In US manufacturing, the same source says, pumps use about 27% of the electricity of industrial systems, so this matters.\n\nEnergy is usually the largest cost over a pump’s life when it runs many hours. A sharp question: “What is the kWh per m³ of this pump, and what should it be?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Two 55 kW pumps in parallel supply cooling water at a chemical plant, both throttled. Measured: 300 m³ per hour in total at 42 m head; electrical input 2 × 40 = 80 kW. The users need 300 m³ per hour at 28 m. The plant runs 8,000 hours a year at €0.15 per kWh. Together the pumps deliver about 34 kW hydraulic, a wire-to-water efficiency of about 43%; about 23 kW is needed, so the system imbalance is about 50%. One pump with a drive delivering 23 kW at 70% wire to water would draw about 33 kW.',
+            ask: 'What does this say, and what do you propose?',
+            reveal: 'A wire-to-water efficiency of 43% and an imbalance of 50% are far from what a good system achieves: the imbalance should be under 20%. One pump with a drive that delivers what is needed saves about 47 kW: roughly 378,000 kWh and €57,000 a year.\n\nCheck the redundancy the plant needs before removing the second pump.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Two 55 kW pumps in parallel supply cooling water at a chemical plant, both throttled. Measured: 300 m³ per hour in total at 42 m head; electrical input 2 × 40 = 80 kW. The users need 300 m³ per hour at 28 m. Water density 1,000 kg/m³, g = 9.81 m/s². The plant runs 8,000 hours a year at €0.15 per kWh.',
-        ask: 'What is the wire-to-water efficiency, what is the system imbalance, and what could one right-sized pump with a drive save, at 70% wire to water?',
-        reveal: 'Delivered: 1,000 × 9.81 × (300 / 3,600) × 42 = 34.3 kW, so wire to water 34.3 / 80 = 43%. Needed: 1,000 × 9.81 × (300 / 3,600) × 28 = 22.9 kW. Imbalance 34.3 / 22.9 − 1 = 50%, far above 20%.\n\nOne pump delivering 22.9 kW at 70%: 32.7 kW electric. Saving 80 − 32.7 = 47.3 kW, × 8,000 hours = about 378,000 kWh, roughly €57,000 a year. Check the redundancy the plant needs before removing the second pump.',
-      },
       said: 'What engineers say: “Forty-three percent wire to water and fifty percent more head than anyone needs. That pump house is a heater.”',
       recall: [
         {
-          q: 'A pump delivers 15 kW of hydraulic power to the water and draws 25 kW from the grid, motor and drive included. What is its wire-to-water efficiency, in %?',
-          number: 60,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the power that reaches the water by the electrical power drawn from the grid.',
-          why: '15 / 25 = 0.60 = 60%.',
+          q: 'How do you work out the wire-to-water efficiency of a pump system with a motor, a drive and a pump?',
+          options: ['The average of the motor, drive and pump efficiencies', 'The pump efficiency, because motor and drive lose little', 'The product of the motor, drive and pump efficiencies', 'The lowest of the three efficiencies'],
+          answer: 'The product of the motor, drive and pump efficiencies',
+          why: 'Each link loses a share of what the previous one passes on, so the efficiencies multiply. With 95%, 97% and 70% only about 64% is left: lower than any single link.',
         },
         {
           q: 'A pump has run for years at 30 kW and 150 m³ per hour. Now it still draws 30 kW but delivers only 120 m³ per hour. What does its specific pumping energy (kWh per m³) show?',
@@ -805,6 +1020,29 @@ export default {
           options: ['It rises, but far less than double', 'It doubles, because the pumps are identical', 'It drops, because the pumps work against one another', 'It stays the same, because the pipe cannot carry more'],
           answer: 'It rises, but far less than double',
           why: 'More flow means more friction: the system curve steepens, so the duty point moves to a higher head and the second pump adds much less.',
+        },
+        {
+          q: 'Put the saving options for a pump system in the order in which you usually tackle them.',
+          kind: 'order',
+          items: ['Switch off what is not needed, such as pumps running for nothing and open bypass lines', 'Remove system losses: valves open, strainers clean', 'Right-size: trim the impeller or use a smaller pump', 'Add speed control', 'Restore efficiency by refurbishing'],
+          why: 'First you stop wasting energy, then you make what remains more efficient. A speed drive on a pump that is oversized or throttled through a closed valve hides the problem instead of solving it.',
+        },
+        {
+          q: 'A plant thinks its large cooling water pump uses too much power. What is the best first step?',
+          kind: 'best',
+          options: ['Order a more efficient pump and remove the old one', 'Have the impeller trimmed, because pumps are often oversized', 'Order a speed drive based on the power on the nameplate', 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point'],
+          answer: 'Measure flow, pressure and power, so you know the kWh per m³ and the real duty point',
+          close: 'Have the impeller trimmed, because pumps are often oversized',
+          why: 'With a clamp-on flow meter, two pressure gauges and a power meter you know the real duty point and efficiency in a day. Only then can you tell whether trimming, speed control or nothing is the right choice.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which signs say a pump system deserves attention? Choose all that apply.',
+          kind: 'all',
+          options: ['The pump runs 30% or more away from its BEP flow', 'The delivered hydraulic power is over a fifth above the demand', 'The specific pumping energy rises month after month', 'Two parallel pumps both run close to their BEP', 'The specific energy has stayed the same for years', 'The valve after the pump is fully open'],
+          answers: ['The pump runs 30% or more away from its BEP flow', 'The delivered hydraulic power is over a fifth above the demand', 'The specific pumping energy rises month after month'],
+          why: 'The DOE sourcebook names a pump running 30% or more from its BEP and an imbalance above 20% as warning signs, and a rising specific energy shows drift over months. The other three point to a healthy system.',
         },
       ],
       situation: {

@@ -547,17 +547,52 @@ export default {
           why: 'Een centrifugaalpomp heeft zijn hoogste opvoerhoogte bij nul debiet; al zijn vermogen wordt dan warmte in de ingesloten vloeistof.',
         },
       ],
-      teach: [
-        'Twee pompfamilies. Een centrifugaalpomp draait een waaier (impeller) rond, een wiel met gebogen schoepen, en slingert de vloeistof naar buiten. Hij is eenvoudig, goedkoop en ideaal voor dunne vloeistoffen en grote debieten.\n\nZijn debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter roert hij alleen maar: de druk bereikt zijn maximum, het debiet is nul en de ingesloten vloeistof warmt op.',
-        'Een verdringerpomp (tandwiel, lob, schroef, zuiger, membraan) duwt per omwenteling een vast volume, dus zijn debiet verandert nauwelijks met de druk. Geschikt voor dikke vloeistoffen, doseren en hoge druk.\n\nMaar tegen een dichte afsluiter loopt de druk op tot er iets breekt. Daarom heeft hij een overdrukventiel (relief valve) nodig: een veerbelaste klep die bij een ingestelde druk opengaat en de vloeistof terugstuurt.',
-        'Een centrifugaalpomp heeft een pompkarakteristiek: opvoerhoogte tegen debiet, hoog bij weinig debiet en dalend naarmate het debiet stijgt. Het leidingwerk heeft een leidingkarakteristiek: statische opvoerhoogte (hoogteverschil en vatdruk die overwonnen moeten worden) plus wrijving, die met het debiet in het kwadraat groeit.\n\nWaar de twee lijnen elkaar snijden ligt het werkpunt: het debiet en de opvoerhoogte die je echt krijgt. Verander het leidingwerk en het werkpunt schuift over de pompkarakteristiek.',
-        'Elke pomp heeft een best efficiency point (BEP), het debiet waarbij hij het zuinigst en rustigst draait. Ver ervan af, grofweg onder 70% of boven 120% van het BEP-debiet, krijg je trillingen, opwarming en slijtage van afdichtingen en lagers.\n\nDe mechanische afdichting (mechanical seal), waar de draaiende as het pomphuis uit gaat, begeeft het meestal als eerste; trillingsmetingen staan in de module Onderhoud. Veel “slechte pompen” zijn goede pompen op de verkeerde plek op hun karakteristiek.',
-        'Smoren, een afsluiter dichtknijpen om het debiet te verlagen, verschuift het werkpunt door extra wrijving: het werkt, maar je verstookt energie over de afsluiter. Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.\n\nWaarom zijn zoveel pompen te groot? Elke ontwerper telt een veiligheidsmarge op debiet en opvoerhoogte, en die marges stapelen zich op. Scherpe vraag: “Wat zijn nu het echte debiet en de opvoerhoogte, vergeleken met het BEP?”',
+      parts: [
+        {
+          id: 'centrifugal',
+          title: 'De centrifugaalpomp',
+          teach: [
+            'Twee pompfamilies. Een centrifugaalpomp draait een waaier (impeller) rond, een wiel met gebogen schoepen, en slingert de vloeistof naar buiten. Hij is eenvoudig, goedkoop en ideaal voor dunne vloeistoffen en grote debieten.\n\nZijn debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter roert hij alleen maar: de druk bereikt zijn maximum, het debiet is nul en de ingesloten vloeistof warmt op.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'displacement',
+          title: 'De verdringerpomp en het overdrukventiel',
+          teach: [
+            'Een verdringerpomp (tandwiel, lob, schroef, zuiger, membraan) duwt per omwenteling een vast volume, dus zijn debiet verandert nauwelijks met de druk. Geschikt voor dikke vloeistoffen, doseren en hoge druk.\n\nMaar tegen een dichte afsluiter loopt de druk op tot er iets breekt. Daarom heeft hij een overdrukventiel (relief valve) nodig: een veerbelaste klep die bij een ingestelde druk opengaat en de vloeistof terugstuurt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'curves',
+          title: 'Pomp- en leidingkarakteristiek',
+          teach: [
+            'Een centrifugaalpomp heeft een pompkarakteristiek: opvoerhoogte tegen debiet, hoog bij weinig debiet en dalend naarmate het debiet stijgt. Het leidingwerk heeft een leidingkarakteristiek: statische opvoerhoogte (hoogteverschil en vatdruk die overwonnen moeten worden) plus wrijving, die met het debiet in het kwadraat groeit.\n\nWaar de twee lijnen elkaar snijden ligt het werkpunt: het debiet en de opvoerhoogte die je echt krijgt. Verander het leidingwerk en het werkpunt schuift over de pompkarakteristiek.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'bep',
+          title: 'Het best efficiency point',
+          teach: [
+            'Elke pomp heeft een best efficiency point (BEP), het debiet waarbij hij het zuinigst en rustigst draait. Ver ervan af, grofweg onder 70% of boven 120% van het BEP-debiet, krijg je trillingen, opwarming en slijtage van afdichtingen en lagers.\n\nDe mechanische afdichting (mechanical seal), waar de draaiende as het pomphuis uit gaat, begeeft het meestal als eerste; trillingsmetingen staan in de module Onderhoud. Veel “slechte pompen” zijn goede pompen op de verkeerde plek op hun karakteristiek.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'throttle',
+          title: 'Smoren en te grote pompen',
+          teach: [
+            'Smoren, een afsluiter dichtknijpen om het debiet te verlagen, verschuift het werkpunt door extra wrijving: het werkt, maar je verstookt energie over de afsluiter. Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte; de motor moet dat leveren gedeeld door het pomprendement.\n\nWaarom zijn zoveel pompen te groot? Elke ontwerper telt een veiligheidsmarge op debiet en opvoerhoogte, en die marges stapelen zich op. Scherpe vraag: “Wat zijn nu het echte debiet en de opvoerhoogte, vergeleken met het BEP?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een koelwaterpomp is gekozen met zijn best efficiency point (BEP) bij 100 m³ per uur, maar de fabriek heeft er maar 60 nodig, dus een afsluiter staat half dicht. Bij 60 m³ per uur maakt de pomp 45 m opvoerhoogte, terwijl het leidingwerk maar 25 m nodig heeft: de andere 20 m gaan op in de afsluiter.\n\nHet hydraulisch vermogen van de pomp is dan zo’n 7,4 kW, terwijl er maar 4,1 kW nodig is. Zo’n 3,3 kW gaat verloren in de afsluiter: ruim 26.000 kWh per jaar bij 8.000 uur, nog vóór motor- en pompverliezen.\n\nEn op 60% van het BEP-debiet trilt de pomp: afdichtingen houden vier maanden. De waaier afdraaien (op de draaibank kleiner maken) of een toerenregeling lost allebei op.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een koelwaterpomp is gekozen met zijn best efficiency point (BEP) bij 100 m³ per uur, maar de fabriek heeft er maar 60 nodig, dus een afsluiter staat half dicht. Bij 60 m³ per uur maakt de pomp 45 m opvoerhoogte, terwijl het leidingwerk maar 25 m nodig heeft: de andere 20 m gaan op in de afsluiter.\n\nHydraulisch vermogen van de pomp: 1.000 × 9,81 × (60 / 3.600) × 45 = 7,4 kW. Nodig: 1.000 × 9,81 × (60 / 3.600) × 25 = 4,1 kW. Er gaat dus zo’n 3,3 kW verloren in de afsluiter, 26.000 kWh per jaar bij 8.000 uur, nog vóór motor- en pompverliezen.\n\nEn op 60% van het BEP-debiet trilt de pomp: afdichtingen houden vier maanden. De waaier afdraaien (op de draaibank kleiner maken) of een toerenregeling lost allebei op.',
-      },
       said: 'Wat engineers zeggen: “Die pomp is niet slecht, hij is dichtgeknepen tot 60% van zijn BEP. Draai de waaier af en ik durf te wedden dat het afdichtingsprobleem weg is.”',
       recall: [
         {
@@ -573,18 +608,42 @@ export default {
           why: 'Alleen daar is wat de pomp levert gelijk aan wat het systeem vraagt.',
         },
         {
-          q: 'Een pomp verpompt water (dichtheid 1.000 kg/m³) met 0,02 m³ per seconde tegen een opvoerhoogte van 25 m. Reken met g = 9,81 m/s². Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte. Wat is het hydraulisch vermogen, in kW?',
-          number: 4.9,
-          tolerance: 0.1,
-          unit: 'kW',
-          hint: 'Vermenigvuldig dichtheid, g, debiet en opvoerhoogte tot watt, en deel dan door duizend.',
-          why: '1.000 × 9,81 × 0,02 × 25 = 4.905 W, ongeveer 4,9 kW.',
+          q: 'Een pomp moet hetzelfde debiet blijven leveren, maar nu tegen twee keer zoveel opvoerhoogte. Wat gebeurt er met het hydraulisch vermogen dat hij aan het water afgeeft?',
+          options: ['Het blijft gelijk, want het debiet verandert niet', 'Het wordt vier keer zo groot', 'Het halveert', 'Het verdubbelt, want het vermogen schaalt met de opvoerhoogte'],
+          answer: 'Het verdubbelt, want het vermogen schaalt met de opvoerhoogte',
+          why: 'Hydraulisch vermogen = dichtheid × g × debiet × opvoerhoogte. Bij gelijk debiet en dichtheid verdubbelt het vermogen dus met de opvoerhoogte: het is geen kwadraat.',
         },
         {
           q: 'Een centrifugaalpomp draait het hele jaar op 40% van zijn BEP-debiet. Wat is het waarschijnlijke gevolg?',
           options: ['Hij draait op zijn zuinigste punt', 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers', 'Hij levert zijn hoogste opvoerhoogte en gaat daardoor het langst mee', 'Geen merkbaar gevolg voor de pomp'],
           answer: 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers',
           why: 'Ver links van het BEP wordt de stroming in de pomp onrustig en belast die as, afdichtingen en lagers.',
+        },
+        {
+          q: 'Welke uitspraken over een centrifugaalpomp kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten', 'Zijn debiet verandert nauwelijks met de druk', 'Tegen een dichte afsluiter heeft hij een overdrukventiel nodig'],
+          answers: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten'],
+          why: 'Een centrifugaalpomp slingert de vloeistof naar buiten, dus het debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter loopt de druk niet verder op. Een vast debiet en een overdrukventiel horen bij de verdringerpomp.',
+        },
+        {
+          q: 'Zet de stappen om het werkpunt van een centrifugaalpomp te bepalen in de goede volgorde.',
+          kind: 'order',
+          items: ['Neem de pompkarakteristiek: opvoerhoogte tegen debiet', 'Teken de leidingkarakteristiek: statische opvoerhoogte plus wrijving die met het debiet in het kwadraat groeit', 'Zoek het snijpunt van de twee lijnen: het werkpunt', 'Vergelijk het werkpunt met het BEP van de pomp'],
+          why: 'Het werkpunt is waar wat de pomp levert gelijk is aan wat het systeem vraagt. Pas daarna zie je of de pomp dicht genoeg bij zijn BEP draait.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Waaier', 'Draaiend wiel met gebogen schoepen dat de vloeistof naar buiten slingert'],
+            ['Overdrukventiel', 'Veerbelaste klep die bij een ingestelde druk opengaat'],
+            ['BEP', 'Het debiet waarbij de pomp het zuinigst en rustigst draait'],
+            ['Mechanische afdichting', 'Afdichting waar de draaiende as het pomphuis uitgaat'],
+          ],
+          why: 'De waaier en het overdrukventiel horen bij het type pomp; het BEP en de mechanische afdichting bij hoe lang een pomp meegaat.',
         },
       ],
       situation: {
@@ -619,26 +678,59 @@ export default {
           why: 'Vermogen schaalt met het toerental tot de derde: 0,8 × 0,8 × 0,8 = 0,51.',
         },
       ],
-      teach: [
-        'Een frequentieregelaar verandert het toerental van een motor door de frequentie te veranderen van de stroom die hij de motor geeft: 50 Hz is vol toerental op het Europese net, 40 Hz is 80%.\n\nVoor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.',
-        'Vergelijk dat met smoren: een afsluiter verder dichtdraaien om het debiet te verlagen. Wil je zo 80% debiet, dan blijft de pomp op vol toerental draaien en zakt zijn vermogen maar een beetje, want de afsluiter verstookt de extra opvoerhoogte.\n\nBij systemen die vooral wrijving zijn, zoals circulatiecircuits, ventilatie en koelcircuits, bespaart toerenregeling meestal veel meer.',
-        'Het addertje is de statische opvoerhoogte: de hoogte of druk die de pomp ook bij nul debiet moet overwinnen. Moet de pomp vloeistof 30 m omhoog brengen of in een vat van 5 bar duwen, dan moet hij die hoogte eerst halen voordat er überhaupt iets stroomt. Zet je het toerental te ver terug, dan zakt het debiet in tot nul.\n\nIn zulke systemen is de besparing kleiner dan de derdemachtswet suggereert: vraag hoeveel van de opvoerhoogte statisch is.',
-        'Andere voordelen: rustig opstarten, geen waterslag (de klap als de stroming plots stopt), en druk of debiet direct regelen vanaf een sensor in plaats van met een afsluiter.\n\nKosten: de regelaar zelf, zo’n 3% verlies in de regelaar, harmonischen (harmonics: vervorming van de netspanning die transformatoren kan opwarmen en andere apparatuur kan storen), en lagerstromen: kleine stroompjes door de motorlagers die er putjes in branden. Motoren en regelaars uitgebreid: module Motoren, aandrijvingen en perslucht.',
-        'Experts waarschuwen dat de derdemachtswet te rooskleurig is: bij laag toerental zakt ook het rendement van motor en pomp, dus de echte besparing is kleiner. Veelvoorkomende valkuil: een regelaar die erop zit maar op 50 Hz blijft staan, met de oude afsluiter nog steeds gesmoord.\n\nDaarom rekenen engineers de case door met een belastingprofiel: hoeveel uur per jaar bij welk debiet. Scherpe vraag: “Laat me het toerental en de klepstand over een normale week zien.”',
+      parts: [
+        {
+          id: 'laws',
+          title: 'De affiniteitswetten',
+          teach: [
+            'Een frequentieregelaar verandert het toerental van een motor door de frequentie te veranderen van de stroom die hij de motor geeft: 50 Hz is vol toerental op het Europese net, 40 Hz is 80%.\n\nVoor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'throttle',
+          title: 'Smoren of toerenregeling',
+          teach: [
+            'Vergelijk dat met smoren: een afsluiter verder dichtdraaien om het debiet te verlagen. Wil je zo 80% debiet, dan blijft de pomp op vol toerental draaien en zakt zijn vermogen maar een beetje, want de afsluiter verstookt de extra opvoerhoogte.\n\nBij systemen die vooral wrijving zijn, zoals circulatiecircuits, ventilatie en koelcircuits, bespaart toerenregeling meestal veel meer.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'static',
+          title: 'Statische opvoerhoogte',
+          teach: [
+            'Het addertje is de statische opvoerhoogte: de hoogte of druk die de pomp ook bij nul debiet moet overwinnen. Moet de pomp vloeistof 30 m omhoog brengen of in een vat van 5 bar duwen, dan moet hij die hoogte eerst halen voordat er überhaupt iets stroomt. Zet je het toerental te ver terug, dan zakt het debiet in tot nul.\n\nIn zulke systemen is de besparing kleiner dan de derdemachtswet suggereert: vraag hoeveel van de opvoerhoogte statisch is.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'extras',
+          title: 'Voordelen en kosten van de regelaar',
+          teach: [
+            'Andere voordelen: rustig opstarten, geen waterslag (de klap als de stroming plots stopt), en druk of debiet direct regelen vanaf een sensor in plaats van met een afsluiter.\n\nKosten: de regelaar zelf, zo’n 3% verlies in de regelaar, harmonischen (harmonics: vervorming van de netspanning die transformatoren kan opwarmen en andere apparatuur kan storen), en lagerstromen: kleine stroompjes door de motorlagers die er putjes in branden. Motoren en regelaars uitgebreid: module Motoren, aandrijvingen en perslucht.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'profile',
+          title: 'Het belastingprofiel',
+          teach: [
+            'Experts waarschuwen dat de derdemachtswet te rooskleurig is: bij laag toerental zakt ook het rendement van motor en pomp, dus de echte besparing is kleiner. Veelvoorkomende valkuil: een regelaar die erop zit maar op 50 Hz blijft staan, met de oude afsluiter nog steeds gesmoord.\n\nDaarom rekenen engineers de case door met een belastingprofiel: hoeveel uur per jaar bij welk debiet. Scherpe vraag: “Laat me het toerental en de klepstand over een normale week zien.”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een circulatiepomp trekt op vol toerental 30 kW in een circuit met alleen wrijving. Hij draait 8.000 uur per jaar: 2.000 uur op vol debiet en 6.000 uur op 70% debiet.\n\nSmoort een afsluiter hem terug naar 70% debiet, dan trekt hij volgens de pompkarakteristiek nog steeds zo’n 25,5 kW: samen zo’n 213.000 kWh per jaar. Met een frequentieregelaar op 70% toerental zakt het vermogen naar zo’n 10 kW, met 3% verlies in de regelaar erbij: samen zo’n 125.000 kWh per jaar.\n\nDat scheelt zo’n 88.000 kWh per jaar, ruwweg €13.000 bij €0,15 per kWh, voor een regelaar die een fractie daarvan kost.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een circulatiepomp trekt op vol toerental 30 kW in een circuit met alleen wrijving. Hij draait 8.000 uur per jaar: 2.000 uur op vol debiet en 6.000 uur op 70%.\n\nNu smoort een afsluiter hem terug naar 70% debiet; volgens de pompkarakteristiek trekt hij dan nog steeds zo’n 25,5 kW. Per jaar: 30 × 2.000 + 25,5 × 6.000 = 213.000 kWh.\n\nMet een frequentieregelaar op 70% toerental: 0,7³ × 30 = 10,3 kW. Met 3% verlies in de regelaar: 30,9 × 2.000 + 10,6 × 6.000 = zo’n 125.400 kWh. Dat scheelt zo’n 88.000 kWh per jaar, ruwweg €13.000 bij €0,15 per kWh, voor een regelaar die een fractie daarvan kost.',
-      },
       said: 'Wat engineers zeggen: “Het is een gesloten circuit, alleen wrijving. Zet er een regelaar op, regel op drukverschil (het verschil in druk over het circuit), en die afsluiter kan gewoon open.”',
       recall: [
         {
-          q: 'Een pomp in een circuit met alleen wrijving trekt op vol toerental 40 kW. Hij gaat terug naar 50% toerental. Welk vermogen trekt hij volgens de affiniteitswetten, zonder verliezen in de regelaar, in kW?',
-          number: 5,
-          tolerance: 0.2,
-          unit: 'kW',
-          hint: 'Het vermogen schaalt met de derde macht van de verhouding in toerental.',
-          why: 'Vermogen schaalt met het toerental tot de derde: 0,5³ = 0,125; 0,125 × 40 kW = 5 kW.',
+          q: 'Een pomp in een circuit met alleen wrijving gaat terug naar 50% toerental, zonder verliezen in de regelaar. Wat gebeurt er ongeveer met zijn vermogen?',
+          options: ['Het halveert ongeveer', 'Het zakt tot ongeveer een kwart', 'Het zakt tot ongeveer een achtste', 'Het zakt tot ongeveer 70%'],
+          answer: 'Het zakt tot ongeveer een achtste',
+          why: 'Het vermogen schaalt met het toerental tot de derde macht, dus een half toerental geeft ongeveer een achtste van het vermogen. Het debiet halveert, de opvoerhoogte zakt tot een kwart.',
         },
         {
           q: 'Een centrifugaalpomp levert op vol toerental 200 m³ per uur in een circuit met alleen wrijving. Hij gaat naar 75% toerental. Welk debiet levert hij volgens de affiniteitswetten, in m³ per uur?',
@@ -659,6 +751,33 @@ export default {
           options: ['Het vermogen op het typeplaatje van de motor en de energieprijs', 'Een belastingprofiel: uren per jaar per debiet', 'De aanschafprijs van de pomp zelf', 'De ontwerpopvoerhoogte en het ontwerpdebiet van de pomp'],
           answer: 'Een belastingprofiel: uren per jaar per debiet',
           why: 'De besparing hangt af van hoe lang de pomp op lager debiet draait; op vol debiet bespaart een regelaar niks.',
+        },
+        {
+          q: 'Een circulatiepomp in een circuit met alleen wrijving moet voortaan 70% van het debiet leveren. Wat is de beste reactie?',
+          kind: 'best',
+          options: ['Het toerental verlagen: het vermogen zakt dan veel sterker dan bij smoren', 'De afsluiter dichtknijpen: dat is snel en goedkoop, en de pomp neemt dan ook minder op', 'Een tweede pomp parallel zetten en allebei op vol toerental laten draaien', 'Een kleinere motor plaatsen en verder niets veranderen'],
+          answer: 'Het toerental verlagen: het vermogen zakt dan veel sterker dan bij smoren',
+          close: 'De afsluiter dichtknijpen: dat is snel en goedkoop, en de pomp neemt dan ook minder op',
+          why: 'Smoren verlaagt het vermogen maar een beetje, omdat de afsluiter de extra opvoerhoogte verstookt. Toerenregeling volgt de derdemachtswet en bespaart in een wrijvingscircuit veel meer.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Frequentieregelaar', 'Verandert het motortoerental door de frequentie aan te passen'],
+            ['Harmonischen', 'Vervorming van de netspanning die transformatoren kan opwarmen'],
+            ['Lagerstromen', 'Kleine stroompjes door de motorlagers die er putjes in branden'],
+            ['Waterslag', 'De klap als de stroming plots stopt'],
+          ],
+          why: 'De frequentieregelaar is de oplossing; de harmonischen en lagerstromen zijn zijn bijwerkingen en de waterslag is iets wat hij met een rustige start voorkomt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om de besparing van een toerenregeling te onderbouwen in de goede volgorde.',
+          kind: 'order',
+          items: ['Leg vast hoeveel uur per jaar de pomp op welk debiet draait', 'Bepaal bij elk debiet het vermogen met afsluiter en met toerenregeling', 'Reken het verschil om naar kWh en euro’s per jaar', 'Controleer na de installatie toerental en klepstand over een normale week'],
+          why: 'Zonder belastingprofiel is er geen besparing te rekenen, en zonder controle achteraf blijft de afsluiter soms gewoon smoren.',
         },
       ],
       situation: {
@@ -692,19 +811,54 @@ export default {
           why: 'Een laag tankniveau en hete vloeistof verkleinen allebei de marge tegen koken bij de pompinlaat; de bellen die ontstaan en imploderen klinken als grind.',
         },
       ],
-      teach: [
-        'Een vloeistof kookt als de druk erop onder zijn dampspanning zakt, en die stijgt met de temperatuur. Water van 20 °C kookt bij ongeveer 0,023 bar absoluut (gemeten vanaf vacuüm); bij 80 °C al bij zo’n 0,47 bar absoluut.\n\nKoken gaat dus niet alleen over warmte. Verlaag de druk genoeg en koud water kookt ook.',
-        'Bij de pompinlaat is de druk het laagst. Zakt die onder de dampspanning, dan ontstaan daar dampbellen die verderop in de waaier, het draaiende wiel, met geweld imploderen. Dat is cavitatie.\n\nKenmerken: een knetterend geluid alsof er grind doorheen gaat, trillingen, dalend debiet en opvoerhoogte, en een aangevreten, sponsachtige waaier. Ook afdichtingen en lagers lijden eronder. Flinke cavitatie kan een waaier in een paar weken slopen.',
-        'Engineers checken dit met NPSH, net positive suction head, in meters. NPSHr (required, benodigd) komt van de karakteristiek van de pompfabrikant en stijgt met het debiet.\n\nNPSHa (available, beschikbaar) volgt uit de installatie: de druk op het vloeistofoppervlak als opvoerhoogte, plus de vloeistofhoogte boven de pompinlaat, min de wrijving in de zuigleiding (de leiding van tank naar pomp), min de dampspanning als opvoerhoogte. De regel: NPSHa moet boven NPSHr blijven, met marge.',
-        'Wat NPSHa verlaagt: een laag tankniveau, hete vloeistof, een lange of nauwe zuigleiding, een verstopt zuigfilter (suction strainer), een half dichte zuigafsluiter, een vat onder vacuüm.\n\nOplossingen: de tank hoger of de pomp lager, een wijdere en kortere zuigleiding, koelere vloeistof, een schoon filter, en nooit aan de zuigkant knijpen. Boven het ontwerpdebiet draaien verhoogt NPSHr.',
-        'Een detail dat velen missen: fabrikanten meten NPSHr op het punt waar de opvoerhoogte al 3% is gezakt door cavitatie. Bij NPSHa = NPSHr caviteert de pomp dus al.\n\nExperts verschillen over hoeveel marge genoeg is. De richtlijn van het Hydraulic Institute, de Amerikaanse pompvereniging, adviseert een NPSHa van grofweg 1,1 tot 2 keer NPSHr, afhankelijk van de toepassing: meer voor grote, snelle pompen. Scherpe vraag: “Wat is NPSHa bij het laagste tankniveau en op de heetste dag, niet bij ontwerp?”',
+      parts: [
+        {
+          id: 'boiling',
+          title: 'Koken door lage druk',
+          teach: [
+            'Een vloeistof kookt als de druk erop onder zijn dampspanning zakt, en die stijgt met de temperatuur. Water van 20 °C kookt bij ongeveer 0,023 bar absoluut (gemeten vanaf vacuüm); bij 80 °C al bij zo’n 0,47 bar absoluut.\n\nKoken gaat dus niet alleen over warmte. Verlaag de druk genoeg en koud water kookt ook.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bubbles',
+          title: 'Cavitatie in de pomp',
+          teach: [
+            'Bij de pompinlaat is de druk het laagst. Zakt die onder de dampspanning, dan ontstaan daar dampbellen die verderop in de waaier, het draaiende wiel, met geweld imploderen. Dat is cavitatie.\n\nKenmerken: een knetterend geluid alsof er grind doorheen gaat, trillingen, dalend debiet en opvoerhoogte, en een aangevreten, sponsachtige waaier. Ook afdichtingen en lagers lijden eronder. Flinke cavitatie kan een waaier in een paar weken slopen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'npsh',
+          title: 'NPSHa en NPSHr',
+          teach: [
+            'Engineers checken dit met NPSH, net positive suction head, in meters. NPSHr (required, benodigd) komt van de karakteristiek van de pompfabrikant en stijgt met het debiet.\n\nNPSHa (available, beschikbaar) volgt uit de installatie: de druk op het vloeistofoppervlak als opvoerhoogte, plus de vloeistofhoogte boven de pompinlaat, min de wrijving in de zuigleiding (de leiding van tank naar pomp), min de dampspanning als opvoerhoogte. De regel: NPSHa moet boven NPSHr blijven, met marge.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'fixes',
+          title: 'Wat NPSHa verlaagt',
+          teach: [
+            'Wat NPSHa verlaagt: een laag tankniveau, hete vloeistof, een lange of nauwe zuigleiding, een verstopt zuigfilter (suction strainer), een half dichte zuigafsluiter, een vat onder vacuüm.\n\nOplossingen: de tank hoger of de pomp lager, een wijdere en kortere zuigleiding, koelere vloeistof, een schoon filter, en nooit aan de zuigkant knijpen. Boven het ontwerpdebiet draaien verhoogt NPSHr.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'margin',
+          title: 'Hoeveel marge is genoeg',
+          teach: [
+            'Een detail dat velen missen: fabrikanten meten NPSHr op het punt waar de opvoerhoogte al 3% is gezakt door cavitatie. Bij NPSHa = NPSHr caviteert de pomp dus al.\n\nExperts verschillen over hoeveel marge genoeg is. De richtlijn van het Hydraulic Institute, de Amerikaanse pompvereniging, adviseert een NPSHa van grofweg 1,1 tot 2 keer NPSHr, afhankelijk van de toepassing: meer voor grote, snelle pompen. Scherpe vraag: “Wat is NPSHa bij het laagste tankniveau en op de heetste dag, niet bij ontwerp?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een condensaatpomp haalt water van 95 °C uit een tank die open staat naar de buitenlucht. Druk op het oppervlak: 1,01 bar absoluut; dampspanning bij 95 °C: 0,85 bar. Het verschil, 0,16 bar, is zo’n 1,7 m water.\n\nHet vloeistofniveau staat 1,5 m boven de pompinlaat; de wrijving in de zuigleiding is 0,5 m. Daarmee is NPSHa zo’n 2,7 m. Volgens de karakteristiek is NPSHr bij dit debiet 3,0 m, en de waaier is aangevreten.',
+            ask: 'Wat zegt dit, en wat is de oplossing?',
+            reveal: 'NPSHa ligt onder de 3,0 m NPSHr, dus de pomp caviteert, en de waaier laat het zien.\n\nDe tank 1 m hoger zetten geeft NPSHa van zo’n 3,7 m: een marge van 0,7 m, zo’n 1,2 keer NPSHr. Dat is aan de lage kant van wat gebruikelijk is, dus check het bij de pompleverancier. Dát is de oplossing, niet een ander pompmerk.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een condensaatpomp haalt water van 95 °C uit een tank die open staat naar de buitenlucht. Druk op het oppervlak: 1,01 bar absoluut; dampspanning bij 95 °C: 0,85 bar. Het verschil, 0,16 bar, is zo’n 1,7 m water.\n\nHet vloeistofniveau staat 1,5 m boven de pompinlaat; de wrijving in de zuigleiding is 0,5 m. Volgens de karakteristiek is NPSHr bij dit debiet 3,0 m, en de waaier is aangevreten.',
-        ask: 'Wat is NPSHa nu, en welke marge boven NPSHr geeft het als je de tank 1 m hoger zet?',
-        reveal: 'NPSHa = 1,7 + 1,5 − 0,5 = 2,7 m: onder de 3,0 m NPSHr, dus hij caviteert, en de waaier laat het zien.\n\nDe tank 1 m hoger zetten geeft NPSHa 3,7 m, een marge van 0,7 m, zo’n 1,2 keer NPSHr: aan de lage kant van wat gebruikelijk is, dus check het bij de pompleverancier. Dát is de oplossing, niet een ander pompmerk.',
-      },
       said: 'Wat engineers zeggen: “Heet condensaat met anderhalve meter vloeistof boven de pomp. Natuurlijk caviteert die. Zet die tank hoger.”',
       recall: [
         {
@@ -732,6 +886,34 @@ export default {
           options: ['Dat is de aanbevolen manier om het debiet van een pomp te verlagen', 'Meer kans op cavitatie; knijp liever aan de perskant', 'Het verhoogt de NPSHa, omdat er minder vloeistof naar de pomp stroomt', 'Het heeft geen merkbaar effect op de pomp, de afdichting of de lagers'],
           answer: 'Meer kans op cavitatie; knijp liever aan de perskant',
           why: 'Knijpen aan de zuigkant geeft extra wrijving vóór de pomp, en dat verlaagt NPSHa.',
+        },
+        {
+          q: 'Welke verschijnselen horen bij cavitatie in een centrifugaalpomp waarvan de waaier is aangevreten? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een knetterend geluid alsof er grind doorheen gaat', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet', 'Een stijgende opvoerhoogte naarmate de bellen groeien', 'Een pomp die tegen een dichte afsluiter rondroert'],
+          answers: ['Een knetterend geluid alsof er grind doorheen gaat', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet'],
+          why: 'De dampbellen imploderen verderop in de waaier: dat geeft geluid, trillingen, dalend debiet en dalende opvoerhoogte, en uiteindelijk putjes in het metaal. De opvoerhoogte stijgt niet, en rondroeren tegen een dichte afsluiter is een ander verschijnsel.',
+        },
+        {
+          q: 'Een pomp heeft bij het ontwerpdebiet een NPSHr van 4,0 m en bij ontwerp een NPSHa van 4,3 m. Wat is de beste conclusie?',
+          kind: 'best',
+          options: ['De pomp is veilig, want NPSHa ligt boven NPSHr', 'De pomp heeft meteen een grotere waaier nodig', 'Er is geen risico zolang de pomp niet knettert', 'De marge is krap: toets NPSHa ook bij het laagste niveau en de heetste dag'],
+          answer: 'De marge is krap: toets NPSHa ook bij het laagste niveau en de heetste dag',
+          close: 'De pomp is veilig, want NPSHa ligt boven NPSHr',
+          why: 'NPSHr is gemeten op het punt waar de opvoerhoogte al 3% is gezakt, dus een marge van enkele procenten is te weinig. Het Hydraulic Institute adviseert grofweg 1,1 tot 2 keer NPSHr, en NPSHa moet gelden voor het slechtste geval, niet voor het ontwerp.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['NPSHr', 'Benodigde zuigdruk volgens de karakteristiek van de fabrikant, stijgt met het debiet'],
+            ['NPSHa', 'Beschikbare zuigdruk uit de installatie'],
+            ['Dampspanning', 'Druk waaronder een vloeistof kookt, stijgt met de temperatuur'],
+            ['Zuigfilter', 'Grof filter vóór de pomp dat NPSHa verlaagt als het dichtslibt'],
+          ],
+          why: 'NPSHr komt van de pomp en NPSHa van de installatie; de dampspanning en het zuigfilter bepalen mee hoeveel NPSHa er overblijft.',
         },
       ],
       situation: {
@@ -765,28 +947,61 @@ export default {
           why: 'Eerst uitzetten wat niet nodig is, op basis van metingen; pas daarna kijken naar toerenregeling of nieuwe pompen.',
         },
       ],
-      teach: [
-        'Het systeemrendement (wire-to-water efficiency) is het hydraulisch vermogen dat het water bereikt, gedeeld door de elektriciteit uit het net: motor × frequentieregelaar × pomp. Met 95%, 97% en 70%: 0,95 × 0,97 × 0,70 = 64%.\n\nEen handboek (sourcebook) van het Amerikaanse DOE en het Hydraulic Institute noemt pomprendementen van 50 tot 60% of lager gewoon in fabrieken, en zegt dat een pomp 10 tot 25% van zijn rendement kan verliezen voordat hij vervangen wordt, door versleten slijtringen en waaiers.',
-        'Een handig fabrieksgetal is het specifiek pompenergieverbruik: kWh per verpompte m³. Het laat afwijkingen over maanden zien, en vergelijkt pompen die hetzelfde werk doen.\n\nHetzelfde handboek noemt twee alarmsignalen: een pomp die 30% of meer van zijn BEP-debiet af draait, en een systeemonbalans boven 20%, waarbij het geleverde hydraulisch vermogen meer dan een vijfde hoger is dan wat de gebruikers nodig hebben.',
-        'De opties, ruwweg op volgorde: uitzetten wat niet nodig is (pompen voor niks, open bypassleidingen); systeemverliezen weghalen (kleppen open, filters schoon); goed dimensioneren (waaier afdraaien, kleinere pomp); toerenregeling; rendement herstellen door revisie.\n\nDe waaier afdraaien (impeller trimming) volgt de affiniteitswetten voor de diameter: debiet met de diameter, opvoerhoogte met het kwadraat, vermogen ruwweg met de derde macht. 2% afdraaien geeft zo’n 2% minder debiet, 4% minder opvoerhoogte en 6 tot 8% minder vermogen (het handboek noemt 8%). Waaiers gaan zelden onder zo’n 70% van hun oorspronkelijke maat.',
-        'Parallelle pompen zijn gewoon in koel- en watersystemen. Een tweede identieke pomp bijzetten verdubbelt het debiet niet als het systeem veel wrijving heeft: de leidingkarakteristiek wordt steiler, dus de tweede pomp voegt veel minder toe.\n\nCascaderegeling (staging) betekent zo weinig mogelijk pompen laten draaien, elk dicht bij zijn BEP. Met toerenregeling kunnen twee pompen op lager toerental zuiniger zijn dan één op vol toerental; de karakteristieken beslissen, niet de gewoonte.',
-        'Experts meten voordat ze kopen: een opklembare debietmeter (clamp-on), twee drukmeters en een vermogensmeter geven in een dag het echte werkpunt en rendement. In de Amerikaanse maakindustrie gebruiken pompen volgens dezelfde bron zo’n 27% van de elektriciteit van industriële systemen, dus dit telt.\n\nEnergie is meestal de grootste kostenpost over het leven van een pomp die veel uren draait. Scherpe vraag: “Wat is de kWh per m³ van deze pomp, en wat zou die moeten zijn?”',
+      parts: [
+        {
+          id: 'efficiency',
+          title: 'Rendement van net tot water',
+          teach: [
+            'Het systeemrendement (wire-to-water efficiency) is het hydraulisch vermogen dat het water bereikt, gedeeld door de elektriciteit uit het net: motor × frequentieregelaar × pomp. Met 95%, 97% en 70% is dat samen zo’n 64%.\n\nEen handboek (sourcebook) van het Amerikaanse DOE en het Hydraulic Institute noemt pomprendementen van 50 tot 60% of lager gewoon in fabrieken, en zegt dat een pomp 10 tot 25% van zijn rendement kan verliezen voordat hij vervangen wordt, door versleten slijtringen en waaiers.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'specific',
+          title: 'Specifiek pompenergieverbruik',
+          teach: [
+            'Een handig fabrieksgetal is het specifiek pompenergieverbruik: kWh per verpompte m³. Het laat afwijkingen over maanden zien, en vergelijkt pompen die hetzelfde werk doen.\n\nHetzelfde handboek noemt twee alarmsignalen: een pomp die 30% of meer van zijn BEP-debiet af draait, en een systeemonbalans boven 20%, waarbij het geleverde hydraulisch vermogen meer dan een vijfde hoger is dan wat de gebruikers nodig hebben.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'options',
+          title: 'De besparingsopties in volgorde',
+          teach: [
+            'De opties, ruwweg op volgorde: uitzetten wat niet nodig is (pompen voor niks, open bypassleidingen); systeemverliezen weghalen (kleppen open, filters schoon); goed dimensioneren (waaier afdraaien, kleinere pomp); toerenregeling; rendement herstellen door revisie.\n\nDe waaier afdraaien (impeller trimming) volgt de affiniteitswetten voor de diameter: debiet met de diameter, opvoerhoogte met het kwadraat, vermogen ruwweg met de derde macht. 2% afdraaien geeft zo’n 2% minder debiet, 4% minder opvoerhoogte en 6 tot 8% minder vermogen (het handboek noemt 8%). Waaiers gaan zelden onder zo’n 70% van hun oorspronkelijke maat.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'parallel',
+          title: 'Pompen parallel',
+          teach: [
+            'Parallelle pompen zijn gewoon in koel- en watersystemen. Een tweede identieke pomp bijzetten verdubbelt het debiet niet als het systeem veel wrijving heeft: de leidingkarakteristiek wordt steiler, dus de tweede pomp voegt veel minder toe.\n\nCascaderegeling (staging) betekent zo weinig mogelijk pompen laten draaien, elk dicht bij zijn BEP. Met toerenregeling kunnen twee pompen op lager toerental zuiniger zijn dan één op vol toerental; de karakteristieken beslissen, niet de gewoonte.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Meten voordat je koopt',
+          teach: [
+            'Experts meten voordat ze kopen: een opklembare debietmeter (clamp-on), twee drukmeters en een vermogensmeter geven in een dag het echte werkpunt en rendement. In de Amerikaanse maakindustrie gebruiken pompen volgens dezelfde bron zo’n 27% van de elektriciteit van industriële systemen, dus dit telt.\n\nEnergie is meestal de grootste kostenpost over het leven van een pomp die veel uren draait. Scherpe vraag: “Wat is de kWh per m³ van deze pomp, en wat zou die moeten zijn?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Twee pompen van 55 kW leveren parallel koelwater bij een chemische fabriek, allebei gesmoord. Gemeten: samen 300 m³ per uur bij 42 m opvoerhoogte; elektrisch opgenomen 2 × 40 = 80 kW. De gebruikers hebben 300 m³ per uur bij 28 m nodig. De fabriek draait 8.000 uur per jaar bij €0,15 per kWh. De pompen leveren samen zo’n 34 kW hydraulisch, een systeemrendement van zo’n 43%; nodig is zo’n 23 kW, dus de systeemonbalans is zo’n 50%. Eén pomp met frequentieregelaar die 23 kW levert bij 70% van net tot water, neemt zo’n 33 kW op.',
+            ask: 'Wat zegt dit, en wat stel je voor?',
+            reveal: 'Een systeemrendement van 43% en een onbalans van 50% liggen ver van wat een goed systeem haalt: de onbalans hoort onder de 20%. Eén pomp met frequentieregelaar die levert wat nodig is, bespaart zo’n 47 kW: ruwweg 378.000 kWh en €57.000 per jaar.\n\nCheck welke reserve de fabriek nodig heeft voordat de tweede pomp eruit gaat.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Twee pompen van 55 kW leveren parallel koelwater bij een chemische fabriek, allebei gesmoord. Gemeten: samen 300 m³ per uur bij 42 m opvoerhoogte; elektrisch opgenomen 2 × 40 = 80 kW. De gebruikers hebben 300 m³ per uur bij 28 m nodig. Dichtheid water 1.000 kg/m³, g = 9,81 m/s². De fabriek draait 8.000 uur per jaar bij €0,15 per kWh.',
-        ask: 'Wat is het systeemrendement, wat is de systeemonbalans, en wat kan één goed gekozen pomp met frequentieregelaar besparen, bij 70% van net tot water?',
-        reveal: 'Geleverd: 1.000 × 9,81 × (300 / 3.600) × 42 = 34,3 kW, dus systeemrendement 34,3 / 80 = 43%. Nodig: 1.000 × 9,81 × (300 / 3.600) × 28 = 22,9 kW. Onbalans 34,3 / 22,9 − 1 = 50%, ver boven 20%.\n\nEén pomp die 22,9 kW levert bij 70%: 32,7 kW elektrisch. Besparing 80 − 32,7 = 47,3 kW, × 8.000 uur = zo’n 378.000 kWh, ruwweg €57.000 per jaar. Check welke reserve de fabriek nodig heeft voordat de tweede pomp eruit gaat.',
-      },
       said: 'Wat engineers zeggen: “Drieënveertig procent van net tot water en de helft meer opvoerhoogte dan iemand nodig heeft. Dat pomphuis is een kachel.”',
       recall: [
         {
-          q: 'Een pomp levert 15 kW hydraulisch vermogen aan het water en neemt 25 kW uit het net, motor en frequentieregelaar inbegrepen. Wat is het systeemrendement, in %?',
-          number: 60,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel het vermogen dat het water bereikt door het elektrisch vermogen uit het net.',
-          why: '15 / 25 = 0,60 = 60%.',
+          q: 'Hoe bereken je het rendement van net tot water van een pompsysteem met motor, frequentieregelaar en pomp?',
+          options: ['Het gemiddelde van de rendementen van motor, regelaar en pomp', 'Het rendement van de pomp, want motor en regelaar verliezen weinig', 'Het product van de rendementen van motor, regelaar en pomp', 'Het laagste van de drie rendementen'],
+          answer: 'Het product van de rendementen van motor, regelaar en pomp',
+          why: 'Elke schakel verliest een deel van wat de vorige doorgeeft, dus de rendementen worden met elkaar vermenigvuldigd. Met 95%, 97% en 70% blijft er maar zo’n 64% over: lager dan elke schakel apart.',
         },
         {
           q: 'Een pomp draait al jaren op 30 kW en 150 m³ per uur. Nu neemt hij nog steeds 30 kW op, maar levert hij maar 120 m³ per uur. Wat laat zijn specifiek pompenergieverbruik (kWh per m³) zien?',
@@ -805,6 +1020,29 @@ export default {
           options: ['Dat stijgt, maar veel minder dan het dubbele', 'Dat verdubbelt, want de pompen zijn gelijk', 'Dat daalt, want de pompen werken elkaar tegen', 'Dat blijft gelijk, want de leiding laat niet meer door'],
           answer: 'Dat stijgt, maar veel minder dan het dubbele',
           why: 'Meer debiet betekent meer wrijving: de leidingkarakteristiek wordt steiler, dus het werkpunt schuift naar een hogere opvoerhoogte en de tweede pomp voegt veel minder toe.',
+        },
+        {
+          q: 'Zet de besparingsopties voor een pompsysteem in de volgorde waarin je ze meestal aanpakt.',
+          kind: 'order',
+          items: ['Zet uit wat niet nodig is, zoals pompen voor niks en open bypassleidingen', 'Haal systeemverliezen weg: kleppen open, filters schoon', 'Dimensioneer goed: waaier afdraaien of een kleinere pomp', 'Voeg toerenregeling toe', 'Herstel het rendement door revisie'],
+          why: 'Eerst voorkom je dat je energie verspilt, dan maak je wat blijft zuiniger. Een toerenregeling op een pomp die te groot is of door een dichte klep smoort, verbergt het probleem in plaats van het op te lossen.',
+        },
+        {
+          q: 'Een fabriek denkt dat haar grote koelwaterpomp te veel stroom gebruikt. Wat is de beste eerste stap?',
+          kind: 'best',
+          options: ['Een zuinigere pomp bestellen en de oude weghalen', 'De waaier laten afdraaien, want pompen zijn vaak te groot', 'Een toerenregelaar bestellen op basis van het vermogen op het typeplaatje', 'Debiet, druk en vermogen meten, zodat je kWh per m³ en het echte werkpunt kent'],
+          answer: 'Debiet, druk en vermogen meten, zodat je kWh per m³ en het echte werkpunt kent',
+          close: 'De waaier laten afdraaien, want pompen zijn vaak te groot',
+          why: 'Met een opklembare debietmeter, twee drukmeters en een vermogensmeter ken je in een dag het echte werkpunt en rendement. Pas dan weet je of afdraaien, toerenregeling of niets de goede keuze is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke signalen zeggen dat een pompsysteem aandacht verdient? Kies alles wat past.',
+          kind: 'all',
+          options: ['De pomp draait 30% of meer van zijn BEP-debiet af', 'Het geleverde hydraulisch vermogen ligt ruim een vijfde boven de vraag', 'Het specifiek pompenergieverbruik stijgt maand na maand', 'Twee parallelle pompen draaien allebei dicht bij hun BEP', 'Het specifiek verbruik is al jaren gelijk', 'De klep achter de pomp staat vol open'],
+          answers: ['De pomp draait 30% of meer van zijn BEP-debiet af', 'Het geleverde hydraulisch vermogen ligt ruim een vijfde boven de vraag', 'Het specifiek pompenergieverbruik stijgt maand na maand'],
+          why: 'Het DOE-handboek noemt een pomp die 30% of meer van zijn BEP af draait en een onbalans boven 20% als alarmsignalen, en een stijgend specifiek verbruik laat afwijkingen over maanden zien. De andere drie wijzen juist op een gezond systeem.',
         },
       ],
       situation: {
