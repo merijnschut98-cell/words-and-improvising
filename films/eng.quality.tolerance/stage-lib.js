@@ -268,7 +268,7 @@ const STAGE = (() => {
     if (a <= 0.01) return '';
     const row = (y, c, ppm, hi) => (hi ? rect(330, y - 24, 286, 34, 'tl-accf', 4) : '') + txt(340, y, c, 22, 'start', hi ? 'tl-on' : 'tl-big') + txt(606, y, ppm, 22, 'end', hi ? 'tl-on' : 'tl-txt');
     return op(a, rect(322, 54, 300, 174, 'tl-panel', 6) + row(88, `Cpk ${dec(1.67, 2)}`, '< 1 ppm', lit === 0) + row(126, `Cpk ${dec(1.33, 2)}`, '≈ 63 ppm', lit === 0)
-      + row(164, `Cpk ${dec(1, 1)}`, `≈ ${NL ? '2.700' : '2,700'} ppm`, lit === 1) + row(202, `Cpk < ${dec(1, 1)}`, tr('elke dag afkeur', 'scrap every day'), lit === 1));
+      + row(164, `Cpk ${dec(1, 1)}`, `≈ ${NL ? '2.700' : '2,700'} ppm`, lit === 1) + row(202, `Cpk < ${dec(1, 1)}`, tr('afkeur', 'scrap'), lit === 1));
   }
 
   // ------------------------------------------------------------ the run chart (s5)
@@ -286,7 +286,7 @@ const STAGE = (() => {
   function rSys(a) {
     if (a <= 0.01) return '';
     const row = (y, t) => `<rect class="tl-accf" x="346" y="${y - 22}" width="250" height="30" rx="5"/>` + txt(358, y, t, 22, 'start', 'tl-on');
-    return op(a, row(110, tr('betere machine', 'better machine')) + row(148, tr('andere opspanning', 'other fixture')) + row(186, tr('andere methode', 'other method')) + txt(346, 226, tr('besluit van het management', 'a management decision', 330), 21, 'start', 'tl-mute'));
+    return op(a, PANEL2() + exTag(620, 44) + row(110, tr('betere machine', 'better machine')) + row(148, tr('andere opspanning', 'other fixture')) + row(186, tr('andere methode', 'other method')) + txt(346, 226, tr('besluit van het management', 'a management decision', 330), 21, 'start', 'tl-mute'));
   }
   function rCom(a, words = a) {
     if (a <= 0.01) return '';
@@ -337,7 +337,7 @@ const STAGE = (() => {
     const st = Math.sqrt(1 + HOURS.reduce((x, y) => x + (y - mm) ** 2, 0) / HOURS.length);
     const pts = [];
     for (let j = -32; j <= 32; j++) { const v = mm + (j / 10) * st; pts.push([px(v), 300 - (150 / st) * Math.exp(-((j / 10) ** 2) / 2)]); }
-    const wander = drift > 0.01 ? op(drift, `<path class="tl-accl" d="M${f1(px(HOURS[0]))} 90L${f1(px(HOURS[3]))} 90M${f1(px(HOURS[3]) - 9)} 82L${f1(px(HOURS[3]))} 90L${f1(px(HOURS[3]) - 9)} 98"/>` + txt(px(HOURS[0]), 78, tr('het proces zwerft', 'the process wanders'), 21, 'start', 'tl-on')) : '';
+    const wander = drift > 0.01 ? op(drift, `<path class="tl-accl" d="M${f1(px(HOURS[0]))} 90L${f1(px(HOURS[3]))} 90M${f1(px(HOURS[3]) - 9)} 82L${f1(px(HOURS[3]))} 90L${f1(px(HOURS[3]) - 9)} 98"/>` + txt(326, 78, tr('het proces zwerft', 'the process wanders', 280), 21, 'start', 'tl-on')) : '';
     return op(a, `<path class="tl-accl" d="${fmt(pts)}"/>` + txt(326, 378, tr('alles samen: Ppk', 'all together: Ppk'), 22, 'start', 'tl-on') + wander);
   }
 
@@ -345,14 +345,14 @@ const STAGE = (() => {
   // 10,00 with a sigma of 0,01: the number line of the rule of three sigma
   function cRuler() {
     const x = (v) => 474 + (v - 10) * 4000;
-    let out = PANEL2() + exTag(620, 44) + txt(326, 44, tr('gem. 10,00 · σ 0,01', 'mean 10.00 · σ 0.01', 300), 22, 'start', 'tl-mute');
+    let out = PANEL2() + exTag(620, 44) + txt(326, 76, tr('gem. 10,00 · σ 0,01', 'mean 10.00 · σ 0.01', 300), 22, 'start', 'tl-mute');
     const pts = [];
     for (let i = -30; i <= 30; i++) { const v = 10 + i / 1000; pts.push([x(v), 230 - 120 * Math.exp(-((i / 10) ** 2) / 2)]); }
     out += `<rect class="tl-band" x="${f1(x(9.97))}" y="104" width="${f1(x(10.03) - x(9.97))}" height="126"/>`;
     out += `<path class="tl-line" d="${fmt(pts)}"/>` + line(336, 230, 612, 230);
     for (let i = -3; i <= 3; i++) {
       const v = 10 + i / 100;
-      out += line(x(v), 230, x(v), i === 0 ? 246 : 240, 'tl-axis') + txt(x(v), 270, dec(v, 2), i === 0 ? 22 : 21, 'middle', i === 0 ? 'tl-big' : 'tl-mono');
+      out += line(x(v), 230, x(v), i === 0 ? 246 : 240, 'tl-axis') + (i % 3 === 0 ? txt(x(v), 270, dec(v, 2), i === 0 ? 22 : 21, 'middle', i === 0 ? 'tl-big' : 'tl-mono') : '');
     }
     out += bracket(x(9.97), x(10.03), 304) + txt(474, 336, tr('bijna alles hier', 'nearly all of it here', 280), 22, 'middle', 'tl-big');
     return out;
@@ -389,9 +389,9 @@ const STAGE = (() => {
   }
   // Deming: more than 90 percent of the problems sit in the system
   function cDem() {
-    let out = PANEL2() + exTag(620, 44) + txt(326, 44, tr('W. Edwards Deming', 'W. Edwards Deming'), 22, 'start', 'tl-mute');
-    out += txt(326, 130, tr('het systeem', 'the system'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" data-top="" x="326" y="142" width="${f1(276 * 0.9)}" height="26" rx="4"/>` + txt(602, 130, tr('meer dan 90%', 'over 90%', 200), 22, 'end', 'tl-big');
-    out += txt(326, 240, tr('de mensen', 'the people'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" x="326" y="252" width="${f1(276 * 0.1)}" height="26" rx="4"/>` + txt(602, 240, tr('minder dan 10%', 'under 10%', 200), 22, 'end', 'tl-big');
+    let out = PANEL2() + exTag(620, 44) + txt(326, 80, tr('W. E. Deming', 'W. E. Deming'), 22, 'start', 'tl-mute');
+    out += txt(326, 140, tr('het systeem', 'the system'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" data-top="" x="326" y="152" width="${f1(276 * 0.9)}" height="26" rx="4"/>` + txt(326, 206, tr('meer dan 90%', 'over 90%', 200), 22, 'start', 'tl-big');
+    out += txt(326, 260, tr('de mensen', 'the people'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" x="326" y="272" width="${f1(276 * 0.1)}" height="26" rx="4"/>` + txt(326, 326, tr('minder dan 10%', 'under 10%', 200), 22, 'start', 'tl-big');
     return out;
   }
   // tolerance 0,10 against 6 sigma 0,075: what share of the tolerance the spread uses; sh moves it 0,025 up (Cpk)
@@ -407,31 +407,31 @@ const STAGE = (() => {
     for (let i = -30; i <= 30; i++) pts.push([bx + s * 0.0375 + (i / 10) * s * 0.0125, 330 - 96 * Math.exp(-((i / 10) ** 2) / 2)]);
     out += `<rect class="tl-band" x="${f1(bx)}" y="234" width="${s * 0.075}" height="96"/>`;
     out += `<path class="tl-line" d="${fmt(pts)}"/>` + line(X0, 330, X0 + s * 0.1, 330) + line(X0, 220, X0, 340, 'tl-lim') + line(X0 + s * 0.1, 220, X0 + s * 0.1, 340, 'tl-lim');
-    out += bracket(bx, bx + s * 0.075, 360) + txt(bx + s * 0.0375, 386, `${tr('6σ', '6σ')} ${dec(0.075, 3)}`, 21, 'middle', 'tl-big');
-    out += txt(326, 216, tr('Cp', 'Cp') + ' ' + dec(1.33, 2), 24, 'start', 'tl-big');
-    if (sh * k > 0.02) out += op(sh * k, txt(618, 216, tr('Cpk', 'Cpk') + ' ' + dec(0.67, 2), 24, 'end', 'tl-on') + `<path class="tl-accl" d="M${f1(X0 + s * 0.1)} 322L${f1(X0 + s * 0.1)} 346"/>`);
+    out += bracket(bx, bx + s * 0.075, 350) + txt(bx + s * 0.0375, 376, `${tr('6σ', '6σ')} ${dec(0.075, 3)}`, 21, 'middle', 'tl-big');
+    out += txt(326, 226, tr('Cp', 'Cp') + ' ' + dec(1.33, 2), 24, 'start', 'tl-big');
+    if (sh * k > 0.02) out += op(sh * k, txt(618, 226, tr('Cpk', 'Cpk') + ' ' + dec(0.67, 2), 24, 'end', 'tl-on') + `<path class="tl-accl" d="M${f1(X0 + s * 0.1)} 322L${f1(X0 + s * 0.1)} 340"/>`);
     return out;
   }
   // the two fixes: centre it (Cp high, Cpk low) or narrow it (both low)
   function cFix() {
     let out = PANEL2() + exTag(620, 44);
-    const lim = (y0) => line(360, y0 - 4, 360, y0 + 92, 'tl-lim') + line(584, y0 - 4, 584, y0 + 92, 'tl-lim') + line(340, y0 + 88, 604, y0 + 88);
-    const curve = (y0, cx, w, cls) => { const pts = []; for (let i = -40; i <= 40; i++) pts.push([cx + (i / 10) * w, y0 + 88 - 70 * Math.exp(-((i / 10) ** 2) / 2)]); return `<path class="${cls}" d="${fmt(pts)}"/>`; };
-    out += txt(326, 56, tr('Cp hoog, Cpk laag', 'Cp high, Cpk low'), 22, 'start', 'tl-txt') + lim(70) + curve(70, 545, 14, 'tl-line');
-    out += `<path class="tl-accl" d="M530 100L478 100M488 92L478 100L488 108"/>` + txt(326, 188, tr('centreren: vaak één offset', 'centre it: often one offset', 300), 21, 'start', 'tl-on');
-    out += txt(326, 226, tr('Cp en Cpk laag', 'Cp and Cpk low'), 22, 'start', 'tl-txt') + lim(240) + curve(240, 472, 36, 'tl-line');
-    out += `<path class="tl-accl" d="M382 270L420 270M410 262L420 270L410 278M562 270L524 270M534 262L524 270L534 278"/>`;
-    out += txt(326, 328, tr('spreiding omlaag:', 'lower the spread:'), 21, 'start', 'tl-on') + txt(326, 352, tr('opspanning, machine,', 'fixture, machine,'), 21, 'start', 'tl-on') + txt(326, 376, tr('methode', 'method'), 21, 'start', 'tl-on');
+    const lim = (y0) => line(360, y0 - 4, 360, y0 + 76, 'tl-lim') + line(584, y0 - 4, 584, y0 + 76, 'tl-lim') + line(340, y0 + 72, 604, y0 + 72);
+    const curve = (y0, cx, w, cls) => { const pts = []; for (let i = -40; i <= 40; i++) pts.push([cx + (i / 10) * w, y0 + 72 - 54 * Math.exp(-((i / 10) ** 2) / 2)]); return `<path class="${cls}" d="${fmt(pts)}"/>`; };
+    out += txt(326, 76, tr('Cp hoog, Cpk laag', 'Cp high, Cpk low'), 22, 'start', 'tl-txt') + lim(88) + curve(88, 545, 14, 'tl-line');
+    out += `<path class="tl-accl" d="M530 116L478 116M488 108L478 116L488 124"/>` + txt(326, 186, tr('centreren: vaak één offset', 'centre it: often one offset', 300), 21, 'start', 'tl-on');
+    out += txt(326, 222, tr('Cp en Cpk laag', 'Cp and Cpk low'), 22, 'start', 'tl-txt') + lim(234) + curve(234, 472, 36, 'tl-line');
+    out += `<path class="tl-accl" d="M382 262L420 262M410 254L420 262L410 270M562 262L524 262M534 254L524 262L534 270"/>`;
+    out += txt(326, 336, tr('spreiding omlaag:', 'lower the spread:'), 21, 'start', 'tl-on') + txt(326, 358, tr('opspanning, machine,', 'fixture, machine,'), 21, 'start', 'tl-on') + txt(326, 380, tr('methode', 'method'), 21, 'start', 'tl-on');
     return out;
   }
   // how many parts: thirty is shaky, fifty for a machine study, a hundred in 25 subgroups for a process study
   function cSize() {
     let out = PANEL2() + exTag(620, 44);
-    const bar = (y, n, label, note, hi) => txt(326, y, label, 22, 'start', 'tl-txt') + `<rect class="fp-meter"${hi ? ' data-top=""' : ''} x="326" y="${y + 10}" width="${f1(n * 2.4)}" height="22" rx="4"/>` + txt(326, y + 58, note, 21, 'start', 'tl-mute');
-    out += bar(76, 30, tr('30 delen', '30 parts'), tr('grote foutmarge', 'a large margin of error', 280), false);
-    out += bar(160, 50, tr('50 delen', '50 parts'), tr('voor een machinestudie', 'for a machine study', 280), false);
-    out += bar(240, 110, tr('100 of meer delen', '100 or more parts'), tr('processtudie', 'process study'), true) + txt(326, 322, tr('in 25 steekproeven', 'in 25 subgroups'), 21, 'start', 'tl-mute');
-    out += txt(326, 352, tr('Hoeveel stuks,', 'How many parts,'), 22, 'start', 'tl-on') + txt(326, 378, tr('over hoeveel dagen?', 'over how many days?'), 22, 'start', 'tl-on');
+    const bar = (y, n, label, note, hi) => txt(326, y, label, 22, 'start', 'tl-txt') + `<rect class="fp-meter"${hi ? ' data-top=""' : ''} x="326" y="${y + 8}" width="${f1(n * 2.4)}" height="18" rx="4"/>` + txt(326, y + 48, note, 21, 'start', 'tl-mute');
+    out += bar(80, 30, tr('30 delen', '30 parts'), tr('grote foutmarge', 'a large margin of error', 280), false);
+    out += bar(158, 50, tr('50 delen', '50 parts'), tr('voor een machinestudie', 'for a machine study', 280), false);
+    out += bar(236, 110, tr('100 of meer delen', '100 or more parts'), tr('processtudie', 'process study'), true) + txt(326, 306, tr('in 25 steekproeven', 'in 25 subgroups'), 21, 'start', 'tl-mute');
+    out += txt(326, 346, tr('Hoeveel stuks,', 'How many parts,'), 22, 'start', 'tl-on') + txt(326, 372, tr('over hoeveel dagen?', 'over how many days?'), 22, 'start', 'tl-on');
     return out;
   }
 
@@ -503,7 +503,7 @@ const STAGE = (() => {
       // variation: common cause, the system, the patterns of a special cause, Deming, the Monday jump and its fix
       lanes = S4;
       n = S4.length;
-      const onRun = b <= 1 || b >= 4;
+      const onRun = b === 0 || b >= 4;
       vis.run = onRun ? span(u, 0, 0.05) : 0;
       if (onRun) {
         set(E.rBase, rBase(b === 0 ? 2 + span(p, 0.05, 0.6) * 8 : THU.length));

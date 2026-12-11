@@ -49,7 +49,7 @@ const spec = {
         { nl: 'Op de kaart: een zigzag van stuk tot stuk, en meer spreiding dan de meetstudie verklaart.', en: 'On the chart: a zig-zag from part to part, and more spread than the gauge study explains.', focus: ['zig'], points: ['t1.2'],
           say: { nl: 'Op de kaart zie je een zigzag van stuk tot stuk. En er is meer spreiding dan de meetstudie verklaart.', en: 'On the chart you see a zig-zag from part to part. And there is more spread than the gauge study explains.' } },
         { nl: 'Met de beste bedoelingen: “Ik hou hem op nominaal.”', en: 'With the best intentions: “I keep it on nominal.”', focus: ['panel'], points: ['t1.2', 'ex.text.1'],
-          say: { nl: 'Operators doen het met de beste bedoelingen, zeker bij een krappe tolerantie en een digitale uitlezing met drie decimalen. Zoals de slijper die zegt dat hij hem op nominaal houdt. Zijn kaart van losse stuks laat een grotere spreiding zien dan de meetstudie verklaart, en een zigzag van stuk tot stuk.', en: 'Operators do it with the best intentions, especially with a tight tolerance and a digital readout with three decimals. Like the grinder who says he keeps it on nominal. His chart of single parts shows a larger spread than the gauge study explains, and a zig-zag from part to part.' } },
+          say: { nl: 'Operators doen het met de beste bedoelingen, zeker bij een krappe tolerantie en een digitale uitlezing met drie decimalen. Zoals de slijper die zegt dat hij hem op nominaal houdt.', en: 'Operators do it with the best intentions, especially with a tight tolerance and a digital readout with three decimals. Like the grinder who says he keeps it on nominal.' } },
       ],
     },
     {
@@ -95,7 +95,7 @@ const spec = {
         { nl: 'Scherpe vraag aan de automatiseringsengineer: de correctieregel, hoe vaak, en vergeleken zonder correctie?', en: 'Sharp question for the automation engineer: the rule, how often, and compared without the correction?', focus: ['ask'], points: ['t5.2'],
           say: { nl: 'Scherpe vraag aan de automatiseringsengineer. Wat is de correctieregel, hoe vaak grijpt hij in, en heeft iemand de spreiding vergeleken met de correctie uitgeschakeld?', en: 'Sharp question for the automation engineer. What is the correction rule, how often does it step in, and has anyone compared the spread with the correction switched off?' } },
         { nl: 'Na twee weken zakt de standaardafwijking met ruwweg {n:30}%, als overbijsturen de grootste bron was.', en: 'After two weeks the standard deviation drops by roughly {n:30}%, if tampering was the main source.', focus: ['zig'], points: ['ex.text.3'],
-          say: { nl: 'Check na twee weken. Was overbijsturen de grootste extra bron, dan zakt de standaardafwijking met ruwweg {n:30} procent. Precies is dat {n:29} procent.', en: 'Check after two weeks. If tampering was the biggest extra source, the standard deviation drops by roughly {n:30} percent. Exactly that is {n:29} percent.' } },
+          say: { nl: 'Check na twee weken. Was overbijsturen de grootste extra bron, dan zakt de standaardafwijking met ruwweg {n:30} procent.', en: 'Check after two weeks. If tampering was the biggest extra source, the standard deviation drops by roughly {n:30} percent.' } },
       ],
     },
   ],

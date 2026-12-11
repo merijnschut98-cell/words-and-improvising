@@ -104,7 +104,7 @@ const STAGE = (() => {
     FAULTS.slice(0, n).forEach(([pf, ph], i) => {
       const a = i === n - 1 ? grow : 1;
       const top = VY1 - (VY1 - VY0) * (0.03 + ph + (i === 0 ? 0.12 : 0));
-      if (a > 0.3) out += txt(vx(pf), top - 8 - (i % 2) * 22, names[i], 19, 'middle', 'mf-big');
+      if (a > 0.3) out += txt(vx(pf), top - 8 - [0, 1, 2, 0, 1][i] * 21, names[i], 19, 'middle', 'mf-big');
     });
     return out;
   }
@@ -117,14 +117,14 @@ const STAGE = (() => {
     const gx = (v) => x0 + ((x1 - x0) * v) / 6;
     let out = txt(x0, y - 26, 'mm/s RMS', 22, 'start', 'mf-txt');
     out += rect(x0, y, x1 - x0, hh, 'mf-tile', 4);
-    for (const v of [0, 2, 4, 6]) out += line(gx(v), y + hh, gx(v), y + hh + 8, 'mf-axis') + txt(gx(v), y + hh + 28, String(v), 19, 'middle', 'mf-mute');
+    for (const v of [0, 2, 4, 6]) out += line(gx(v), y + hh, gx(v), y + hh + 8, 'mf-axis') + (lim >= 1 && (v === 2 || v === 4) ? '' : txt(gx(v), y + hh + 28, String(v), 19, 'middle', 'mf-mute'));
     if (lim >= 1) {
       out += `<rect class="mf-band" x="${f1(gx(C.WARN))}" y="${y}" width="${f1(gx(C.ACT) - gx(C.WARN))}" height="${hh}"/>` + `<rect class="mf-accf" x="${f1(gx(C.ACT))}" y="${y}" width="${f1(x1 - gx(C.ACT))}" height="${hh}"/>`;
-      out += line(gx(C.WARN), y - 10, gx(C.WARN), y + hh, 'mf-lim') + txt(gx(C.WARN), y - 16, dec(C.WARN, 1), 22, 'middle', 'mf-big') + txt((gx(C.WARN) + gx(C.ACT)) / 2, y + 19, tr('waarschuwing', 'warning'), 16, 'middle', 'mf-txt');
+      out += line(gx(C.WARN), y, gx(C.WARN), y + hh + 8, 'mf-lim') + txt(gx(C.WARN), y + hh + 28, dec(C.WARN, 1), 22, 'middle', 'mf-big') + txt((gx(C.WARN) + gx(C.ACT)) / 2, y + 19, tr('waarschuwing', 'warning'), 16, 'middle', 'mf-txt');
     }
     if (lim >= 2) {
-      out += line(gx(C.ACT), y - 10, gx(C.ACT), y + hh, 'mf-lim') + txt(gx(C.ACT), y - 16, dec(C.ACT, 1), 22, 'middle', 'mf-big') + txt((gx(C.ACT) + x1) / 2, y + 19, tr('actie', 'action'), 16, 'middle', 'mf-on');
-      out += txt(x0, y + hh + 62, tr('15 tot 300 kW, stijve fundatie', '15 to 300 kW, rigid base', 400), 19, 'start', 'mf-mute') + txt(x1, y + hh + 62, 'ISO 10816-3', 19, 'end', 'mf-mute');
+      out += line(gx(C.ACT), y, gx(C.ACT), y + hh + 8, 'mf-lim') + txt(gx(C.ACT), y + hh + 28, dec(C.ACT, 1), 22, 'middle', 'mf-big') + txt((gx(C.ACT) + x1) / 2, y + 19, tr('actie', 'action'), 16, 'middle', 'mf-on');
+      out += txt(x0, y + hh + 62, tr('ISO 10816-3 · 15 tot 300 kW, stijf', 'ISO 10816-3 · 15 to 300 kW, rigid', 368), 18, 'start', 'mf-mute');
     }
     return out;
   }
@@ -149,7 +149,7 @@ const STAGE = (() => {
     const y0 = HB - HT[0];
     const y1 = HB - HT[2];
     return `<g style="opacity:${a.toFixed(2)}">${line(HX[0] + 72, y0, HX[2] + 26, y0, 'mf-lim')}<path class="mf-accl" d="M${HX[2] + 18} ${y0}L${HX[2] + 18} ${y1}M${HX[2] + 12} ${y1 + 8}L${HX[2] + 18} ${y1}L${HX[2] + 24} ${y1 + 8}"/>`
-      + txt(HX[2] + 78, (y0 + y1) / 2 + 8, tr('> 15 °C', '> 15 °C'), 24, 'start', 'mf-on') + txt(HX[0] + 80, y0 - 10, tr('zelfde verbinding, andere fase', 'same connection, other phase', 380), 17, 'start', 'mf-mute') + '</g>';
+      + txt(HX[2] + 78, (y0 + y1) / 2 + 8, tr('> 15 °C', '> 15 °C'), 24, 'start', 'mf-on') + txt(HX[0], y0 - 10, tr('zelfde plek, L1', 'same spot, L1', 220), 17, 'start', 'mf-mute') + '</g>';
   }
   function listSvg(n) {
     const rows = [tr('losse verbinding', 'loose connection'), tr('overbelaste kabel', 'overloaded cable'), tr('ongelijke fasen', 'unequal phases'), tr('verstopte koeler', 'blocked cooler')];
@@ -238,7 +238,7 @@ const STAGE = (() => {
     out += `<rect class="mf-meter" x="${x0}" y="314" width="${f1((x1 - x0) * 0.4 * n)}" height="20" rx="4" style="fill:var(--anatomy-mid)"/>` + txt(x1, 304, '4 kW', 22, 'end', 'mf-big');
     if (cost > 0.01) {
       const cx = (v) => lerp(x0, x1, v / 6000);
-      out += txt(x0, 358, tr('per jaar, dag en nacht', 'a year, day and night'), 18, 'start', 'mf-mute');
+      out += txt(x0, 358, tr('per jaar', 'a year', 100), 18, 'start', 'mf-mute');
       out += `<rect class="mf-accf" x="${f1(cx(2000))}" y="344" width="${f1((cx(5000) - cx(2000)) * cost)}" height="14" rx="3"/>`;
       if (cost > 0.9) out += txt(cx(2000), 380, euro(2000), 20, 'middle', 'mf-big') + txt(cx(5000), 380, euro(5000), 20, 'middle', 'mf-big');
     }
@@ -344,7 +344,7 @@ const STAGE = (() => {
     if (dense > 0.01) {
       let ticks = '';
       for (let m = 3.5; m <= 5.5; m += 0.5) ticks += line(rx(m), RY1 - 10, rx(m), RY1 + 10, 'mf-accl');
-      out += `<g style="opacity:${dense.toFixed(2)}">${ticks}${txt(RX1, RY1 + 54, tr('elke twee weken', 'every two weeks'), 20, 'end', 'mf-on')}</g>`;
+      out += `<g style="opacity:${dense.toFixed(2)}">${ticks}${txt(RX0, RY1 + 54, tr('elke twee weken', 'every two weeks'), 20, 'start', 'mf-on')}</g>`;
     }
     return out;
   }

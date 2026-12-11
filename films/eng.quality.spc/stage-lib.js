@@ -326,11 +326,11 @@ const STAGE = (() => {
     const y0 = 215;
     const s = 42;
     out += txt(214, 40, tr('gemiddelden van 5', 'means of 5', 220), 22, 'start', 'sp-mute');
-    out += `<rect class="sp-band" x="250" y="${f1(y0 - 3 * s)}" width="350" height="${f1(6 * s)}"/>`;
-    out += line(250, y0, 600, y0, 'sp-grid') + line(250, y0 - 3 * s, 600, y0 - 3 * s, 'sp-lim') + line(250, y0 + 3 * s, 600, y0 + 3 * s, 'sp-lim');
-    out += txt(244, y0 - 3 * s + 8, tr('+3σ', '+3σ'), 22, 'end', 'sp-big') + txt(244, y0 + 3 * s + 8, tr('−3σ', '−3σ'), 22, 'end', 'sp-big') + txt(244, y0 + 8, tr('gem.', 'mean', 70), 21, 'end', 'sp-mute');
+    out += `<rect class="sp-band" x="264" y="${f1(y0 - 3 * s)}" width="336" height="${f1(6 * s)}"/>`;
+    out += line(264, y0, 600, y0, 'sp-grid') + line(264, y0 - 3 * s, 600, y0 - 3 * s, 'sp-lim') + line(264, y0 + 3 * s, 600, y0 + 3 * s, 'sp-lim');
+    out += txt(258, y0 - 3 * s + 8, tr('+3σ', '+3σ'), 22, 'end', 'sp-big') + txt(258, y0 + 3 * s + 8, tr('−3σ', '−3σ'), 22, 'end', 'sp-big') + txt(258, y0 + 8, tr('gem.', 'mean', 62), 21, 'end', 'sp-mute');
     const vs = [0.3, -0.6, 0.5, 0.1, -0.4, 0.7, -0.2, 0.4, -0.5, 0.2, 0.6, -0.3];
-    const pts = vs.map((v, i) => [268 + i * 28, y0 - v * s]);
+    const pts = vs.map((v, i) => [280 + i * 28, y0 - v * s]);
     out += `<path class="sp-line" style="stroke-width:1.5" d="${fmt(pts)}"/>` + pts.map(([x, y]) => dot(x, y, 4)).join('');
     out += txt(214, 372, tr('uit de eigen data van het proces', 'from the process’s own data', 400), 21, 'start', 'sp-txt');
     return out;
@@ -348,7 +348,7 @@ const STAGE = (() => {
       out += txt(290, yc(spec) + 6, tr('spec', 'spec'), 21, 'end', 'sp-mute') + txt(290, yc(ctrl) + 6, tr('regel', 'ctrl', 70), 21, 'end', 'sp-big');
       out += txt(214, y0 + 142, label, 21, 'start', 'sp-txt') + txt(214, y0 + 166, label2, 21, 'start', 'sp-txt');
     };
-    row(30, 1.6, 1.0, 1.2, tr('binnen de regelgrenzen,', 'inside the control limits,', 380), tr('toch buiten spec: niet capabel', 'yet out of spec: not capable', 380));
+    row(56, 1.6, 1.0, 1.2, tr('binnen de regelgrenzen,', 'inside the control limits,', 380), tr('toch buiten spec: niet capabel', 'yet out of spec: not capable', 380));
     row(214, 0.5, 1.2, 0.8, tr('buiten regelgrenzen, binnen spec:', 'outside control limits, inside spec:', 400), tr('er is iets veranderd, grijp in', 'something changed, step in', 380));
     return out;
   }
@@ -361,13 +361,13 @@ const STAGE = (() => {
     for (let i = 0; i < 4; i++) {
       const a = clamp(k * 4 - i, 0, 1);
       const x = 262 + i * 88;
-      out += `<rect class="fp-meter" data-top="" x="${x}" y="${f1(300 - 220 * caught[i] * a)}" width="30" height="${f1(220 * caught[i] * a)}" rx="3"/>`;
-      out += `<rect class="fp-meter" x="${x + 34}" y="${f1(300 - 220 * fake[i] * a)}" width="30" height="${f1(220 * fake[i] * a)}" rx="3"/>`;
-      out += txt(x + 32, 330, tr(String(i + 1), String(i + 1)), 22, 'middle', 'sp-big');
+      out += `<rect class="fp-meter" data-top="" x="${x}" y="${f1(276 - 200 * caught[i] * a)}" width="30" height="${f1(200 * caught[i] * a)}" rx="3"/>`;
+      out += `<rect class="fp-meter" x="${x + 34}" y="${f1(276 - 200 * fake[i] * a)}" width="30" height="${f1(200 * fake[i] * a)}" rx="3"/>`;
+      out += txt(x + 32, 306, tr(String(i + 1), String(i + 1)), 22, 'middle', 'sp-big');
     }
-    out += line(240, 300, 612, 300);
-    out += `<rect class="sp-acc" x="214" y="352" width="16" height="16"/>` + txt(238, 366, tr('veranderingen gevangen', 'changes caught', 300), 21, 'start', 'sp-txt');
-    out += `<rect class="fp-meter" x="214" y="374" width="16" height="12"/>` + txt(238, 386, tr('loos alarm', 'false alarms', 200), 21, 'start', 'sp-txt');
+    out += line(240, 276, 612, 276);
+    out += `<rect class="sp-acc" x="214" y="330" width="16" height="16"/>` + txt(238, 344, tr('veranderingen gevangen', 'changes caught', 300), 21, 'start', 'sp-txt');
+    out += `<rect class="fp-meter" x="214" y="356" width="16" height="16"/>` + txt(238, 370, tr('loos alarm', 'false alarms', 200), 21, 'start', 'sp-txt');
     return out;
   }
   // the sharp question at the board, or to the automation engineer
@@ -375,9 +375,9 @@ const STAGE = (() => {
     let out = PNL();
     const lines = board
       ? [tr('Wanneer heeft deze kaart', 'When did this chart last', 380), tr('voor het laatst iemand de', 'make someone stop', 380), tr('machine laten stilzetten?', 'the machine?', 380)]
-      : [tr('Wat is de correctieregel,', 'What is the correction rule,', 380), tr('hoe vaak grijpt hij in,', 'how often does it step in,', 380), tr('en is de spreiding vergeleken', 'and was the spread compared', 380), tr('met de correctie uitgeschakeld?', 'with the correction switched off?', 380)];
+      : [tr('Wat is de correctieregel,', 'What is the correction rule,', 390), tr('hoe vaak grijpt hij in,', 'how often does it step in,', 390), tr('en is de spreiding vergeleken', 'and was the spread compared', 390), tr('met de correctie', 'with the correction', 390), tr('uitgeschakeld?', 'switched off?', 390)];
     out += txt(214, 96, board ? tr('Scherpe vraag bij het bord', 'Sharp question at the board', 380) : tr('Scherpe vraag aan de engineer', 'Sharp question for the engineer', 380), 21, 'start', 'sp-mute');
-    lines.forEach((l, i) => { out += txt(214, 160 + i * 40, l, 24, 'start', 'sp-big'); });
+    lines.forEach((l, i) => { out += txt(214, 150 + i * 38, l, 22, 'start', 'sp-big'); });
     return out;
   }
   // the funnel hung over the last landing spot: the pattern wanders off
@@ -386,7 +386,7 @@ const STAGE = (() => {
     const cx = 330;
     const cy = 250;
     out += `<circle class="sp-grid" cx="${cx}" cy="${cy}" r="26"/><circle class="sp-grid" cx="${cx}" cy="${cy}" r="56"/>` + dot(cx, cy, 4, 'sp-acc');
-    out += txt(214, 40, tr('trechter boven de laatste plek', 'funnel over the last landing', 380), 22, 'start', 'sp-mute');
+    out += txt(214, 72, tr('trechter boven de laatste plek', 'funnel over the last landing', 380), 22, 'start', 'sp-mute');
     const pts = [[cx, cy]];
     for (let i = 1; i <= 16; i++) { const [px, py] = pts[i - 1]; pts.push([px + 14 + (rnd(i + 3) - 0.4) * 22, py - 9 - (rnd(i + 9) - 0.3) * 26]); }
     const m = Math.max(2, Math.round(pts.length * clamp(prog, 0, 1)));
