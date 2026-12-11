@@ -123,26 +123,13 @@
     "length": 2,
     "echo": 2
   },
-  "eng.itbasics": {
-    "absolute": 70,
-    "offtopic": 17,
-    "echo": 5,
-    "definition": 17,
-    "shortstem": 18,
-    "length": 1
-  },
+  "eng.itbasics": {},
   "eng.ot": {
     "offtopic": 31,
     "echo": 1
   },
   "eng.cyber": {},
-  "eng.industry40": {
-    "absolute": 45,
-    "offtopic": 26,
-    "shortstem": 23,
-    "definition": 10,
-    "echo": 3
-  },
+  "eng.industry40": {},
   "eng.gridbasics": {
     "absolute": 28,
     "definition": 8,

@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'The MES terminal at line 4 has address 10.20.5.40; the server it must talk to has 10.20.8.12. Both are wired into the same network cabinet. Can they reach each other just like that?',
-          options: ['Yes, because they are both in the same network cabinet and so on the same switch', 'Yes, because all addresses that start with 10 together form one big network', 'Probably not without a router or firewall: different subnets', 'No, a terminal can never reach a server directly, not even in one subnet'],
+          options: ['Yes, because they are both in the same network cabinet and so on the same switch', 'Yes, because addresses that start with 10 belong to one big network', 'Probably not without a router or firewall: different subnets', 'Yes, because both are private addresses, and those reach one another automatically'],
           answer: 'Probably not without a router or firewall: different subnets',
           why: 'In the common layout (/24) the first three numbers must match to be in the same subnet. 5 and 8 differ, so the traffic has to go through a router or firewall.',
         },
@@ -41,13 +41,13 @@ export default {
         },
         {
           q: 'Two devices: 10.20.5.17/24 and 10.20.6.10/24. What is needed to let them talk to each other?',
-          options: ['A router or firewall that lets the traffic through', 'Nothing, because they are both in the 10 network and so in the same LAN', 'A faster switch with more ports in the network cabinet', 'A DNS record for each of the two devices on the network'],
+          options: ['A router or firewall that lets the traffic through', 'Nothing, because they are both in the 10 network and so in the same LAN', 'A faster switch with more ports in the network cabinet', 'A DNS record for both devices on the network'],
           answer: 'A router or firewall that lets the traffic through',
           why: 'With /24 the third number differs (5 against 6), so these are two subnets. Traffic between them goes through a router.',
         },
         {
           q: 'Why are IP addresses typed by hand into machine settings a risk?',
-          options: ['They make the network noticeably slower under heavy traffic', 'They only work on Wi-Fi and not on a network cable', 'They are visible from the internet to anyone who searches', 'They break silently when a server gets a new address'],
+          options: ['They make the network noticeably slower under heavy traffic', 'They stop working after a firmware update of the machine', 'They are visible from the internet to anyone who searches', 'They break silently when a server gets a new address'],
           answer: 'They break silently when a server gets a new address',
           why: 'With a name you only change the DNS record when a server moves. With a hard-coded address you have to visit every machine, and you always miss one.',
         },
@@ -79,7 +79,7 @@ export default {
       pre: [
         {
           q: 'IT says about a new interface: “The firewall is set to default deny.” What does that mean?',
-          options: ['Everything gets through, except what a rule explicitly forbids', 'Nothing gets through, except what is explicitly allowed', 'The firewall is switched off for planned maintenance', 'Only traffic to the internet is stopped; inside, everything goes'],
+          options: ['Whatever a rule does not explicitly forbid gets through', 'Nothing gets through, except what is explicitly allowed', 'The firewall is switched off for planned maintenance', 'Traffic to the internet is stopped; inside, traffic moves freely'],
           answer: 'Nothing gets through, except what is explicitly allowed',
           why: 'Default deny is the usual safe setting: every connection needs a rule of its own.',
         },
@@ -99,7 +99,7 @@ export default {
       recall: [
         {
           q: 'What does a VLAN do?',
-          options: ['It encrypts all traffic that crosses the network', 'It connects the plant to the internet over a secure line', 'It translates server names into their IP addresses', 'It splits one physical network into separate networks'],
+          options: ['It encrypts the traffic that crosses the network', 'It connects the plant to the internet over a secure line', 'It translates server names into their IP addresses', 'It splits one physical network into separate networks'],
           answer: 'It splits one physical network into separate networks',
           why: 'With VLANs the same switches can keep office and production apart.',
         },
@@ -111,14 +111,14 @@ export default {
         },
         {
           q: 'A rule request reads: “From MES server 10.20.8.20 to the quality database 10.20.30.15 (Microsoft SQL Server), port 4840, allow, owner: quality.” What do you do?',
-          options: ['Approve it: source, destination, port and owner are all filled in neatly', 'Ask which is meant: SQL Server usually listens on 1433; 4840 is OPC UA', 'Ask to open all ports instead, so that the interface is sure to work', 'Reject it: a database may never be reached through a firewall, not even with a rule'],
+          options: ['Approve it: source, destination, port and owner are filled in neatly', 'Ask which is meant: SQL Server usually listens on 1433; 4840 is OPC UA', 'Ask to open a whole port range, so the interface is sure to work', 'Reject it: a database should not be reachable through a firewall, even with a rule'],
           answer: 'Ask which is meant: SQL Server usually listens on 1433; 4840 is OPC UA',
           why: 'The port must match the service. SQL Server listens on 1433 by default; 4840 is the port of OPC UA (both registered with IANA). With the wrong port the interface doesn’t work, or a hole stays open that nobody needs.',
         },
         {
           q: 'There is a production VLAN, but the firewall between office and production has a rule “any to any”. What does that mean?',
-          options: ['The network is extra well protected because of it', 'The production VLAN becomes faster because of it', 'The separation exists only on paper', 'Only office PCs can still reach the machines'],
-          answer: 'The separation exists only on paper',
+          options: ['The traffic is strictly checked by the firewall because of it', 'The production VLAN gets priority over the office traffic because of it', 'The separation exists only on paper because of it', 'The traffic between office and production is encrypted because of it'],
+          answer: 'The separation exists only on paper because of it',
           why: 'A VLAN without strict rules in between stops nothing: all traffic may cross the border.',
         },
       ],
@@ -148,8 +148,8 @@ export default {
       pre: [
         {
           q: 'In a plant, what usually matters most for the network the machines run on?',
-          options: ['That the data stays secret from competitors and hackers', 'That the machines keep running and stay safe', 'That everyone can reach it easily from the office', 'That it always runs the newest software version'],
-          answer: 'That the machines keep running and stay safe',
+          options: ['That the data stays secret from competitors and hackers', 'That production keeps going and nobody gets hurt', 'That the office can easily get at the data of the machines', 'That the machines quickly get the newest software version'],
+          answer: 'That production keeps going and nobody gets hurt',
           why: 'In the office confidentiality often comes first; on the floor availability and safety do: a stopped line or a machine that moves wrongly is worse than a leaked file.',
         },
       ],
@@ -170,20 +170,20 @@ export default {
       recall: [
         {
           q: 'Why can OT equipment often not be patched as quickly as office PCs?',
-          options: ['OT equipment can technically never be updated, not even by its builder', 'An update often needs a shutdown and can touch the warranty', 'IT departments are not allowed in plants by law', 'OT equipment needs no security updates, because it isn’t on the internet'],
+          options: ['The builder stops supplying updates for OT equipment after handover', 'An update often needs a shutdown and can touch the warranty', 'IT departments are not allowed in plants by law', 'OT equipment needs no security updates, because it isn’t on the internet'],
           answer: 'An update often needs a shutdown and can touch the warranty',
           why: 'Patching on the floor needs planning with production and the machine builder. That is why OT security leans heavily on segmentation.',
         },
         {
-          q: 'What is the role of a DMZ between office and production?',
-          options: ['A backup of all plant data, at a separate location', 'An in-between network, so the office never talks to machines directly', 'A wireless network for visitors and suppliers anywhere on the plant site', 'A server that programs and updates the PLCs centrally'],
-          answer: 'An in-between network, so the office never talks to machines directly',
+          q: 'The office wants production figures in its reporting. Why does IT put a copy of the historian in a DMZ for that?',
+          options: ['So the office has a backup of the historian at another location', 'So the office reads along in the in-between network, without reaching the machines', 'So the data reaches the office faster than via the production network', 'So the data is encrypted on the way against hackers listening in'],
+          answer: 'So the office reads along in the in-between network, without reaching the machines',
           why: 'The DMZ holds systems that serve both sides, such as a copy of the historian.',
         },
         {
-          q: 'What is a conduit in IEC 62443?',
-          options: ['A group of devices with the same security requirements', 'A cable tray the network cables run in', 'A password every machine must have', 'The controlled connection between two zones'],
-          answer: 'The controlled connection between two zones',
+          q: 'In an IEC 62443 design, traffic from the zone with the PLCs to the zone with the historian goes through a firewall with rules. What is that part of the design?',
+          options: ['A zone: a group of devices with the same security requirements', 'A security level: how much protection a zone needs', 'An asset: a device that has to be protected', 'A conduit: the controlled connection between two zones'],
+          answer: 'A conduit: the controlled connection between two zones',
           why: 'Zones are the groups, conduits the connections between them, with the firewall and its rules.',
         },
         {
@@ -220,7 +220,7 @@ export default {
       pre: [
         {
           q: 'In 2017 the NotPetya malware brought down companies worldwide, including shipping firm Maersk. Why did it spread so fast inside companies?',
-          options: ['Through email attachments that staff opened in large numbers', 'Through USB sticks that staff shared with each other', 'Through a bug in the offices’ Wi-Fi routers', 'Through flat networks with no internal separation'],
+          options: ['Through email attachments that staff opened in large numbers', 'Through USB sticks that were passed between computers on the network', 'Through a bug in the offices’ Wi-Fi routers', 'Through flat networks with no internal separation'],
           answer: 'Through flat networks with no internal separation',
           why: 'NotPetya spread by itself across the internal network. Where there was little separation, it went from computer to computer in minutes.',
         },
@@ -242,7 +242,7 @@ export default {
       recall: [
         {
           q: 'What is the biggest risk of a flat network in a plant?',
-          options: ['The network gets too slow to handle all machine data', 'One infected computer can reach every machine', 'There are too few IP addresses available for all machines', 'The network is too expensive to maintain properly'],
+          options: ['The network gets too slow to handle all machine data', 'One infected computer can reach every machine', 'The plant runs out of IP addresses because all machines share one big network', 'The network is too expensive to maintain properly'],
           answer: 'One infected computer can reach every machine',
           why: 'Without internal separation nothing stops malware from spreading.',
         },
@@ -254,14 +254,14 @@ export default {
           why: '3,000 × 2 × 20 = 120,000 bytes per second; × 8 = 960,000 bit/s, so 0.96 Mbit/s: still under 0.1% of a 1,000 Mbit/s cable.',
         },
         {
-          q: 'Which one is a single point of failure?',
+          q: 'Which of these setups in a plant network is a single point of failure?',
           options: ['Two switches in a ring that take over each other’s work', 'A spare power supply in every network cabinet', 'One central switch that every line hangs off', 'A second fibre link to the data centre'],
           answer: 'One central switch that every line hangs off',
           why: 'If that one part fails, everything stops. The other options are forms of redundancy.',
         },
         {
           q: 'You want to segment an existing flat plant network. What do you do first?',
-          options: ['Close all rules in one weekend, then it’s done quickly', 'Measure and map the existing traffic for a few weeks', 'Buy a new firewall and let the supplier decide the rules', 'Replace all old machines first with new ones with better security'],
+          options: ['Segment the network in one weekend with a standard rule set', 'Measure and map the existing traffic for a few weeks', 'Buy a new firewall and let the supplier decide the rules', 'Replace the old machines first with new ones with better security'],
           answer: 'Measure and map the existing traffic for a few weeks',
           why: 'If you don’t know what traffic there is, you close interfaces nobody knew about. Measure first, then write rules.',
         },
@@ -312,13 +312,13 @@ export default {
       recall: [
         {
           q: 'What does on-premises mean?',
-          options: ['The software runs in a cloud provider’s data centre', 'The server is at the company itself, which also runs it', 'The software runs only in the user’s browser', 'The server is rented every month from an outside supplier'],
+          options: ['The software runs in a cloud provider’s data centre', 'The server is at the company itself, which also runs it', 'The software runs in the user’s browser, without a server of your own', 'The server is rented per month from an outside supplier'],
           answer: 'The server is at the company itself, which also runs it',
           why: 'On-prem: own room, own hardware, own management. Renting in a provider’s data centre is cloud.',
         },
         {
           q: 'What does a hypervisor do?',
-          options: ['It monitors the temperature and cooling in the server room', 'It makes a backup copy of every server each night', 'It secures the connection between the plant and the internet', 'It lets several VMs share the hardware of one server'],
+          options: ['It monitors the temperature and cooling in the server room', 'It makes a nightly backup copy of the servers', 'It secures the connection between the plant and the internet', 'It lets several VMs share the hardware of one server'],
           answer: 'It lets several VMs share the hardware of one server',
           why: 'The hypervisor (such as VMware ESXi or Hyper-V) divides processor, memory and disk among the VMs.',
         },
@@ -332,7 +332,7 @@ export default {
         },
         {
           q: 'Why does the system that drives the line directly usually still sit on-prem?',
-          options: ['The cloud is always more expensive than an own server in the plant', 'The line must keep going if the internet drops', 'Cloud providers don’t accept plants as customers', 'On-prem servers never fail, cloud servers do'],
+          options: ['The cloud is more expensive than an own server for this kind of system', 'The line must keep going if the internet drops', 'Cloud providers do not offer software for production control', 'On-prem servers are more reliable than cloud servers'],
           answer: 'The line must keep going if the internet drops',
           why: 'An internet outage must not stop production. Reporting can wait.',
         },
@@ -363,7 +363,7 @@ export default {
       pre: [
         {
           q: 'Your company uses an MES as a SaaS service. Who installs the updates of the MES software?',
-          options: ['Your own IT department, on a planned weekend', 'The operators on the line themselves', 'Nobody, SaaS software is never updated', 'The provider of the service'],
+          options: ['Your own IT department, on a planned weekend', 'The operators on the line themselves', 'The machine builder, during the yearly maintenance on the line', 'The provider of the service'],
           answer: 'The provider of the service',
           why: 'With SaaS the provider runs the whole software. You use it and manage your own data and users.',
         },
@@ -389,7 +389,7 @@ export default {
         },
         {
           q: 'What always stays your responsibility with IaaS, PaaS and SaaS alike?',
-          options: ['The cooling and power supply of the data centre', 'Patching the hypervisor on the servers', 'Who may log in and what data is in it', 'Replacing broken hardware in the servers'],
+          options: ['The physical security of the provider’s data centre', 'Patching the hypervisor on the servers', 'Who may log in and what data is in it', 'Replacing broken hardware in the servers'],
           answer: 'Who may log in and what data is in it',
           why: 'Access and data stay with the customer, in every model of shared responsibility.',
         },
@@ -403,7 +403,7 @@ export default {
         },
         {
           q: 'What is a drawback of SaaS that is often forgotten?',
-          options: ['You follow the provider’s update rhythm, even when it suits you badly', 'You have to buy and place the servers yourself and replace them after five years', 'SaaS only works on computers the provider supplies and manages itself', 'You have to keep patching the servers’ operating system yourself'],
+          options: ['You follow the provider’s update rhythm, even when it suits you badly', 'You have to buy and place the servers yourself and replace them after five years', 'You have to install and update the SaaS software on the PCs yourself', 'You have to keep patching the servers’ operating system yourself'],
           answer: 'You follow the provider’s update rhythm, even when it suits you badly',
           why: 'The provider decides when a new version comes. Ask about the rhythm and about a test environment.',
         },
@@ -435,7 +435,7 @@ export default {
       pre: [
         {
           q: 'The MES backup runs every night at 02:00. At 15:00 the server crashes and the disk can’t be saved. How many hours of production data have you lost?',
-          options: ['Nothing, there is a backup after all', 'About 2 hours', 'About 13 hours', 'About 24 hours'],
+          options: ['Nothing, a backup exists', 'About 2 hours', 'About 13 hours', 'About 24 hours'],
           answer: 'About 13 hours',
           why: 'Everything after the last backup at 02:00 is gone: from 02:00 to 15:00 is 13 hours.',
         },
@@ -456,9 +456,9 @@ export default {
       said: 'What IT says: “Our RPO for the MES is fifteen minutes, the RTO four hours. And last month we actually achieved that in a restore test.”',
       recall: [
         {
-          q: 'What does the RPO measure?',
-          options: ['How much data you may lose, in time back from the failure', 'How long the system may be down at most before it does damage', 'How many backups are made per day and how long they are kept', 'How much an hour of system downtime costs the company'],
-          answer: 'How much data you may lose, in time back from the failure',
+          q: 'A customer demands that at most one hour of production data may be lost in a failure. Which agreement sets that?',
+          options: ['The RPO, the maximum data loss expressed in time', 'The RTO, the maximum time the system may be down', 'The retention period: how long old backups are kept', 'The SLA agreement: how much of the month the system must be available'],
+          answer: 'The RPO, the maximum data loss expressed in time',
           why: 'RPO looks back: how much work is gone. RTO looks forward: how long it is stopped.',
         },
         {
@@ -470,8 +470,8 @@ export default {
           why: 'Down = noticing + restoring + testing = 1.5 + 2.5 + 1 = 5 hours. With an RTO of 4 hours you miss the target, and the lost time sits in the noticing, not in the restore.',
         },
         {
-          q: 'What does the 3-2-1 rule for backups say?',
-          options: ['3 backups per day, 2 per night and 1 extra at the end of the week', '3 administrators, 2 passwords per system, 1 safe for the keys', '3 servers, 2 data centres and 1 cloud provider as reserve', '3 copies, on 2 kinds of storage, 1 outside the building'],
+          q: 'A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?',
+          options: ['3 copies, on 3 disks in the same server room, refreshed nightly', '2 copies, on 1 kind of storage, 1 in a safe at the office', '3 copies, on 1 kind of storage, kept outside the building', '3 copies, on 2 kinds of storage, 1 outside the building'],
           answer: '3 copies, on 2 kinds of storage, 1 outside the building',
           why: 'That way at least one copy survives a broken disk, a fire or ransomware.',
         },
@@ -538,14 +538,14 @@ export default {
           why: 'Chain = 0.999 × 0.995 ≈ 0.994, so 99.4% available; outage ≈ 0.006 × 8,760 ≈ 52.5 hours, more than either link alone (8.8 and 43.8 hours).',
         },
         {
-          q: 'What does store-and-forward do during a network outage?',
-          options: ['The machine stops until the connection to the server is back', 'The data is thrown away to save memory in the machine', 'The data is kept locally and sent on later', 'The system switches automatically to a second data centre'],
+          q: 'A sensor sends readings to the server during a short network outage. What does store-and-forward do with those readings?',
+          options: ['The machine stops until the connection to the server is back', 'The data is averaged at the source into one value per hour', 'The data is kept locally and sent on later', 'The system switches automatically to a second data centre'],
           answer: 'The data is kept locally and sent on later',
           why: 'That way a short outage loses no data. Switching to a standby system is failover.',
         },
         {
           q: 'A supplier misses its SLA and the lines stood still for 8 hours. What do you usually get compensated?',
-          options: ['A discount on the monthly fee of the service', 'The full production damage of those eight hours', 'Nothing, legally an SLA is only an intention', 'A free second server as a reserve for the future'],
+          options: ['A discount on the monthly fee of the service', 'The full production damage of those eight hours', 'Nothing, because an SLA is legally not enforceable', 'The right to switch supplier immediately'],
           answer: 'A discount on the monthly fee of the service',
           why: 'SLA compensation is usually service credits: part of the monthly fee back, far below the real damage.',
         },
@@ -608,7 +608,7 @@ export default {
         },
         {
           q: 'The downtime table holds machine number M-0317. What is that column?',
-          options: ['A primary key of the downtime table', 'A free text field the operator fills in', 'A foreign key to the machine table', 'A column the database calculates itself from other columns'],
+          options: ['A primary key of the downtime table', 'A free text field with no link to another table', 'A foreign key to the machine table', 'A column the database calculates itself from other columns'],
           answer: 'A foreign key to the machine table',
           why: 'The column points to the primary key of another table.',
         },
@@ -622,7 +622,7 @@ export default {
         },
         {
           q: 'Why does a database refuse “about 10” in a column for minutes?',
-          options: ['The database is broken or set up wrongly by IT', 'Each column has a fixed type of data it accepts', 'Text takes up too much space for the database', 'Only administrators may enter text in a database'],
+          options: ['The database is broken or set up wrongly by IT', 'Each column has a fixed type of data it accepts', 'Text takes up too much space for the database', 'The administrator must approve text in a column first'],
           answer: 'Each column has a fixed type of data it accepts',
           why: 'A column for minutes accepts only numbers. That keeps the data usable for calculation.',
         },
@@ -654,7 +654,7 @@ export default {
       pre: [
         {
           q: 'An analyst sends you this line: SELECT reason, SUM(minutes) FROM stops GROUP BY reason. What do you get back?',
-          options: ['The total minutes of downtime per reason', 'All stops one by one, sorted by reason', 'The number of different machines per stop reason', 'Today’s longest stop, with its reason'],
+          options: ['The total minutes of downtime per reason', 'The stops one by one, sorted by reason', 'The number of different machines per stop reason', 'Today’s longest stop, with its reason'],
           answer: 'The total minutes of downtime per reason',
           why: 'SUM adds up the minutes, GROUP BY reason makes one line per reason.',
         },
@@ -687,13 +687,13 @@ export default {
         },
         {
           q: 'After a JOIN with the machine table, one machine’s stops are missing. What is the most likely cause?',
-          options: ['The database is too full and therefore drops the oldest rows', 'The machine isn’t in the machine table: no match', 'By default JOIN only shows the first 1,000 rows', 'The machine happened to have no stops at all that whole week'],
+          options: ['The database is full and drops the oldest rows', 'The machine isn’t in the machine table: no match', 'By default JOIN shows at most 1,000 rows', 'That machine’s stops were merged into a single row by the JOIN'],
           answer: 'The machine isn’t in the machine table: no match',
           why: 'A plain JOIN only shows rows with a match in both tables.',
         },
         {
           q: 'Why do analysts often get read-only access to a copy, not to the MES production database?',
-          options: ['Privacy law forbids analysts from seeing production data', 'A copy always holds more and better data than the original', 'Heavy queries can slow the MES while the line runs on it', 'SQL technically doesn’t work on an MES database'],
+          options: ['Privacy law forbids analysts from seeing production data', 'A copy is refreshed faster than the production database', 'Heavy queries can slow the MES while the line runs on it', 'The MES production database is too complicated for analysts to read'],
           answer: 'Heavy queries can slow the MES while the line runs on it',
           why: 'Reports run on a copy, so the line isn’t affected.',
         },
@@ -724,7 +724,7 @@ export default {
       pre: [
         {
           q: 'The MES shows an OEE of 72% for yesterday, the controller’s Power BI report 65%. What is the most common cause?',
-          options: ['One of the two systems simply calculates wrongly', 'Power BI always rounds percentages down', 'Someone tampered with one of the two data sets yesterday', 'They use different definitions and periods'],
+          options: ['One of the two systems simply calculates wrongly', 'Power BI rounds percentages down', 'The MES estimates OEE from a sample, Power BI uses the raw data', 'They use different definitions and periods'],
           answer: 'They use different definitions and periods',
           why: 'Usually both calculate correctly but measure something different: other planned time, another shift boundary, another refresh time.',
         },
@@ -745,9 +745,9 @@ export default {
       said: 'What the controller says: “My report is the state at 03:00 last night, in UTC. Your MES screen is live, in local time. Of course they differ.”',
       recall: [
         {
-          q: 'What does an ETL process do?',
-          options: ['It fetches data, converts it and loads it into a data warehouse', 'It checks day and night whether all servers and interfaces still run', 'It makes a full backup of the MES and the ERP every night', 'It encrypts data before it is sent over the internet'],
-          answer: 'It fetches data, converts it and loads it into a data warehouse',
+          q: 'Every night at 02:00, MES data is fetched, converted and loaded into the data warehouse. What is that process called?',
+          options: ['ETL: fetch, convert, load into the data warehouse', 'ELT: load into the data warehouse first, then convert', 'Backup: a copy of the MES at a second location', 'Replication: a live copy of the database for failover'],
+          answer: 'ETL: fetch, convert, load into the data warehouse',
           why: 'Extract, transform, load: fetch, convert, load, often once a night.',
         },
         {
@@ -760,13 +760,13 @@ export default {
         },
         {
           q: 'The MES screen and a data-warehouse report differ in the afternoon. The data warehouse refreshes at 03:00. What is a logical explanation?',
-          options: ['The MES is always unreliable when it comes to quantities', 'The data warehouse shows last night’s state, the MES shows now', 'The data warehouse rounds all numbers to whole tens', 'The gap is chance and disappears by itself at the end of the day'],
+          options: ['The MES counts quantities less accurately than the data warehouse', 'The data warehouse shows last night’s state, the MES shows now', 'The data warehouse leaves the scrap out of the quantities', 'The MES stores the quantities at night, the data warehouse right away'],
           answer: 'The data warehouse shows last night’s state, the MES shows now',
           why: 'The refresh time decides how old the numbers are. Always compare the same moment.',
         },
         {
           q: 'What is the best fix when production and finance each report their own “OEE” with a different formula?',
-          options: ['Make the report of the most senior boss in the meeting the leading one from now on', 'One leading definition per number; variants get a different name', 'Scrap both reports and start again with a blank sheet', 'Build a second data warehouse so each department has its own'],
+          options: ['Make the report of the most senior boss in the meeting the leading one from now on', 'One leading definition per number; variants get a different name', 'Scrap both reports and let people analyse the raw data themselves', 'Build a second data warehouse so both departments have their own'],
           answer: 'One leading definition per number; variants get a different name',
           why: 'A single source of truth starts with agreeing definitions, not with technology.',
         },
@@ -826,14 +826,14 @@ export default {
           why: 'Each stop is combined with each of the 2 operators: 5 × 2 = 10 rows, so every stop counts twice: 2 × 70 = 140 minutes instead of 70.',
         },
         {
-          q: 'What does NULL mean in a column of downtime minutes?',
-          options: ['The stop lasted exactly 0 minutes', 'The stop was later deleted from the system', 'The duration was too long to store in the column', 'The duration is unknown or not filled in'],
+          q: 'In some rows the column with downtime minutes holds NULL. How do you read that, before you calculate an average?',
+          options: ['The stop lasted 0 minutes', 'The stop was deleted from the system later', 'The duration equals that of the previous stop', 'The duration is unknown or not filled in'],
           answer: 'The duration is unknown or not filled in',
           why: 'NULL is unknown, not zero. Averages ignore NULL rows, which can skew your result.',
         },
         {
-          q: 'In a star schema, what is in the fact table?',
-          options: ['The events with their numbers, such as stops with minutes', 'The descriptions, such as the machine name, its type and the hall it stands in', 'The report’s users and their rights and passwords', 'The definitions and formulas of all KPIs in the report'],
+          q: 'An analyst builds a star schema for machine data. What goes into the fact table?',
+          options: ['The events with their numbers, such as stops with minutes', 'The descriptions, such as the machine name, its type and the hall it stands in', 'The report’s users and their rights and passwords', 'The definitions and formulas of the KPIs in the report'],
           answer: 'The events with their numbers, such as stops with minutes',
           why: 'The fact table holds what happened; the dimension tables describe it.',
         },
@@ -891,7 +891,7 @@ export default {
       recall: [
         {
           q: 'What does the client do in the client-server model?',
-          options: ['It keeps all the company’s data in one central place', 'It sends requests and shows the answers', 'It divides the traffic between the different servers', 'It makes the server’s backups every night'],
+          options: ['It keeps the company’s data in one central place', 'It sends requests and shows the answers', 'It divides the traffic between the different servers', 'It makes the server’s backups at night'],
           answer: 'It sends requests and shows the answers',
           why: 'The client is the window; the server does the work and keeps the data.',
         },
@@ -943,7 +943,7 @@ export default {
       pre: [
         {
           q: 'Every morning the ERP must send the production orders to the MES. How does that usually happen in a modern plant?',
-          options: ['A planner retypes them from the ERP every morning', 'By email with an Excel attachment to the shift leader', 'On a USB stick that someone carries from the office to the hall', 'Through an automatic interface between ERP and MES'],
+          options: ['A planner retypes them from the ERP in the morning', 'Through an Excel list of production orders that the shift leader loads into the MES', 'Through a list of production orders that the shift leader prints and enters in the MES', 'Through an automatic interface between ERP and MES'],
           answer: 'Through an automatic interface between ERP and MES',
           why: 'Retyping costs time and causes errors. Systems talk to each other through interfaces, usually through an API.',
         },
@@ -963,19 +963,19 @@ export default {
       recall: [
         {
           q: 'What is an API?',
-          options: ['A network cable between two servers in the data centre', 'A kind of database just for machine data', 'The agreed way programs talk to each other', 'A security program that stops viruses on servers'],
+          options: ['A database in which the ERP stores its orders and data', 'A screen where operators enter breakdowns', 'The agreed way programs talk to each other', 'A security program that stops viruses on servers'],
           answer: 'The agreed way programs talk to each other',
           why: 'An API sets which questions you may ask, in what form, and what you get back.',
         },
         {
           q: 'An interface gets status code 401 back. What is the likely problem?',
-          options: ['The sender isn’t logged in or has no valid key', 'The server has crashed and must be restarted', 'The requested address doesn’t exist on this server', 'Everything worked and the receiver processed the message'],
+          options: ['The sender isn’t logged in or has no valid key', 'The server has crashed and must be restarted', 'The requested address doesn’t exist on this server', 'The message succeeded and the receiver processed it'],
           answer: 'The sender isn’t logged in or has no valid key',
           why: '401 means not authenticated. 500 is a server error, 404 not found, 200 success.',
         },
         {
           q: 'Which data usually goes from MES to ERP in a plant?',
-          options: ['Production orders, bills of materials and routings for the line', 'Purchase orders for suppliers of raw materials', 'Salaries and hours worked of the operators', 'Completion reports, material used and rejects'],
+          options: ['Production orders, bills of materials and routings for the line', 'The status and sensor values of the machines, once per second', 'Salaries and hours worked of the operators', 'Completion reports, material used and rejects'],
           answer: 'Completion reports, material used and rejects',
           why: 'Orders and bills of materials go from ERP to MES; what was really made and used goes back.',
         },
@@ -1015,7 +1015,7 @@ export default {
       pre: [
         {
           q: 'The MES sends a completion report to the ERP. The ERP processes it, but the answer is lost in a network glitch. The MES tries again. What can happen?',
-          options: ['The report is booked twice and the stock is too high', 'Nothing, because the ERP always spots a duplicate report by itself', 'The order is closed automatically and can no longer be changed', 'The MES stops working until someone restarts it'],
+          options: ['The report is booked twice and the stock is too high', 'Nothing, because the ERP spots a duplicate report by itself', 'The order is closed automatically and can no longer be changed', 'The MES stops working until someone restarts it'],
           answer: 'The report is booked twice and the stock is too high',
           why: 'Without protection against duplicate messages the ERP books the second attempt as a new report.',
         },
@@ -1036,15 +1036,15 @@ export default {
       said: 'What the integration specialist says: “The retry is fine, but the processing isn’t idempotent. Every glitch is a double booking.”',
       recall: [
         {
-          q: 'What is the advantage of an asynchronous interface with a queue?',
-          options: ['The messages always arrive faster at the ERP because of it', 'With a queue no errors are possible any more in the interface', 'The MES can keep working when the ERP is briefly down', 'No network connection is needed any more between MES and ERP'],
+          q: 'A plant connects MES and ERP asynchronously, with a queue in between. What advantage does the line notice in practice?',
+          options: ['The messages reach the ERP faster because of it', 'With a queue you no longer need to check the messages', 'The MES can keep working when the ERP is briefly down', 'The interface no longer needs to be managed by IT'],
           answer: 'The MES can keep working when the ERP is briefly down',
           why: 'The queue catches the messages; the receiver picks them up when it can again.',
         },
         {
-          q: 'What does idempotent processing mean?',
-          options: ['A message is always sent twice to be on the safe side', 'A message is sent encrypted so nobody can read it', 'Messages are processed by the ERP in batches of 100 at a time', 'Processing twice gives the same result as processing once'],
-          answer: 'Processing twice gives the same result as processing once',
+          q: 'A supplier says the MES-ERP interface is idempotent. What may you expect from that when a message is repeated?',
+          options: ['The ERP forwards the message once more to be safe', 'The repeated message is sent encrypted against eavesdropping', 'The ERP waits and processes repeated messages in a batch of 100', 'The outcome is the same as with a single message'],
+          answer: 'The outcome is the same as with a single message',
           why: 'That makes a retry safe: a duplicate message doesn’t lead to a double booking.',
         },
         {
@@ -1056,7 +1056,7 @@ export default {
         },
         {
           q: 'The error queue of the MES-ERP interface holds 300 messages from the past month. What does that tell you?',
-          options: ['Nothing special, error queues fill up by themselves in every interface', 'Something is going wrong and nobody fixes it', 'The interface works extra well, because it neatly catches all errors', 'The interface server needs more memory'],
+          options: ['Nothing special: an error queue is an archive of old reports', 'Something is going wrong and nobody fixes it', 'The interface works well, because it neatly catches its errors', 'The interface server needs more memory'],
           answer: 'Something is going wrong and nobody fixes it',
           why: 'Every message in the error queue is a report that never reached the ERP. Without an owner the gap grows.',
         },
@@ -1088,7 +1088,7 @@ export default {
       pre: [
         {
           q: 'The MES supplier releases version 5.0.0; you run 4.7.2. What does that jump in the first number usually tell you?',
-          options: ['Only a few small bugs in the screens have been fixed', 'From this version on the software is free for existing customers', 'It holds changes that can break interfaces', 'Nothing has changed, only the version number went up'],
+          options: ['A few small bugs in the screens have been fixed', 'New features were added that leave existing interfaces untouched', 'It holds changes that can break interfaces', 'It is a test version for a small group of customers, not yet meant for production'],
           answer: 'It holds changes that can break interfaces',
           why: 'Under semantic versioning a new first number means: no longer compatible with the previous version.',
         },
@@ -1110,13 +1110,13 @@ export default {
       recall: [
         {
           q: 'An update goes from 3.2.4 to 3.2.5. What do you expect under semantic versioning?',
-          options: ['Changes that can break interfaces', 'Big new features', 'Bug fixes only', 'A completely new product'],
+          options: ['Changes that can break interfaces', 'Big new features', 'Bug fixes only', 'A rewritten version of the software'],
           answer: 'Bug fixes only',
           why: 'The last number is the PATCH: bug fixes without new features or breaking changes.',
         },
         {
           q: 'The release notes of MES 4.8.0 say: “The field qty_good is now called quantity_good.” The ERP interface reads that field. What do you do before 4.8.0 goes to production?',
-          options: ['Nothing: a minor version doesn’t break anything, so it can go straight in', 'Ask the supplier to rename the field back for your plant alone', 'Have the interface mapping adapted and tested in acceptance first', 'Install it and watch whether the ERP still gets its completion reports'],
+          options: ['Nothing: a minor version doesn’t break anything, so it can go straight in', 'Ask the supplier to rename the field back for your plant', 'Have the interface mapping adapted and tested in acceptance first', 'Install it and watch whether the ERP still gets its completion reports'],
           answer: 'Have the interface mapping adapted and tested in acceptance first',
           why: 'Under semver a minor version shouldn’t break anything, but the release notes say otherwise here, and they win. Waiting to see in production means completion reports that never reach the ERP.',
         },
