@@ -72,7 +72,8 @@ try {
         }
         const buttons = [...card.querySelectorAll('.map-place')].filter((g) => g.getAttribute('role') === 'button' && g.getAttribute('tabindex') === '0' && g.getAttribute('aria-label')).length;
         return { cl, cr, svgL: svg.left, svgR: svg.right, left, right, lab, place, placeH, zoneLab, spill, maxLines: Math.max(...lines), buttons, places: card.querySelectorAll('.map-place').length,
-          zones: card.querySelectorAll('.map-zone').length, phone: el.classList.contains('subject-map-phone'), cardW: cr - cl, h: svg.height, next: card.querySelectorAll('.map-place.is-next').length, over: document.documentElement.scrollWidth - innerWidth };
+          zones: card.querySelectorAll('.map-zone').length, gauges: card.querySelectorAll('.map-prog').length, zoneCounts: card.querySelectorAll('.map-zone-count').length,
+          listRows: document.querySelectorAll('.course-home details.all-modules').length, zoneFolds: document.querySelectorAll('.course-home details.track-zone').length, phone: el.classList.contains('subject-map-phone'), cardW: cr - cl, h: svg.height, next: card.querySelectorAll('.map-place.is-next').length, over: document.documentElement.scrollWidth - innerWidth };
       });
       const tag = `${subject} ${lang} ${scheme} ${width}`;
       const eps = 0.6;
@@ -81,11 +82,14 @@ try {
       {
         // the phone layout below 460 px of card, the wide map above; labels big enough; every place a 44 px button
         if (!process.env.MAPFIT_WIDE && m.phone !== (m.cardW < 460)) problems.push(`${tag}: ${m.phone ? 'phone' : 'wide'} layout in a ${m.cardW.toFixed(0)} px card`);
-        const need = width >= 390 ? 11 : width >= 360 ? 10 : 9;
+        const need = width >= 360 ? 12 : 10; // UI phase 5: the 12 px floor from 360 px up
         if (m.lab < need - 0.05) problems.push(`${tag}: place labels ${m.lab.toFixed(1)}px, need ${need}`);
         if (m.phone && m.zoneLab < need - 0.05) problems.push(`${tag}: zone labels ${m.zoneLab.toFixed(1)}px, need ${need}`);
         if (m.place < 43.5 || m.placeH < 43.5) problems.push(`${tag}: a place is ${m.place.toFixed(1)} x ${m.placeH.toFixed(1)}px, under 44`);
         if (m.spill) problems.push(`${tag}: ${m.spill} labels leave their place`);
+        // UI phase 5: progress on the map (a gauge per place, a count per zone) and one list row under it, not the zone folds
+        if (!m.gauges || m.zoneCounts !== m.zones) problems.push(`${tag}: ${m.gauges} gauges, ${m.zoneCounts} zone counts for ${m.zones} zones`);
+        if (m.listRows !== 1 || m.zoneFolds) problems.push(`${tag}: ${m.listRows} "all modules" rows, ${m.zoneFolds} zone folds under the map`);
         if (m.phone && m.maxLines > 3) problems.push(`${tag}: a label has ${m.maxLines} lines`);
         const count = subject === 'eng' ? 26 : 20; // Projects: 18 plus Measure and Analyse (DMAIC)
         if (m.places !== count || m.buttons !== count || m.next > 1) problems.push(`${tag}: ${m.places} places, ${m.buttons} buttons, ${m.next} next`);

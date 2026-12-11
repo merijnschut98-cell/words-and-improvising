@@ -28,8 +28,8 @@ const placesOf = (m, field) => {
   return m.places.filter((p) => inside(p, b)).sort((p, q) => (p.y - q.y) || (p.x - q.x)).map((p) => p.module);
 };
 
-test('Projects is pinned: its map data and its default drawing (re-pinned for the DMAIC road, D2)', () => {
-  assert.equal(sha(JSON.stringify(pmMap)), '5e3b2b7b90409655');
+test('Projects is pinned: its map data and its default drawing (re-pinned for the DMAIC road, D2, and for the 12 px phone labels, UI phase 5)', () => {
+  assert.equal(sha(JSON.stringify(pmMap)), '57f6e36a7b10a677');
   assert.equal(sha(mapSvg(pmMap, { lang: 'nl' })), '6051842d9f928dd6');
   assert.equal(sha(mapSvg(pmMap, { lang: 'en', theme: 'dark' })), 'e85c7428f854ac14');
 });
@@ -95,9 +95,9 @@ test('the phone layout keeps the order of the wide one: zones top to bottom, pla
   }
 });
 
-test('labels are big: 11 px or more at 390, 9 px at 320; rows of three at most', () => {
+test('labels are big: 12 px or more at 360 and 390 (UI phase 5), 10 px at 320; rows of three at most', () => {
   const px = (w) => phone.font * w / phone.view.w;
-  assert.ok(px(CARD[390]) >= 11 && px(CARD[360]) >= 10 && px(CARD[320]) >= 8.95);
+  assert.ok(px(CARD[390]) >= 12 && px(CARD[360]) >= 12 && px(CARD[320]) >= 10);
   const rows = new Map();
   for (const p of phone.places) rows.set(p.y, (rows.get(p.y) || 0) + 1);
   assert.ok(Math.max(...rows.values()) <= 3);
@@ -119,24 +119,27 @@ test('every title wraps to three lines or fewer, uncut, fits its place and sits 
   }
 });
 
-test('the phone map is as compact as its labels allow: 26 places in at most 815 px at 390 and 640 px at 320', () => {
-  // Merijn chose the compact Projects phone map (three to a row, 532 px at 390) over a long one;
-  // Engineering has 26 places to Projects' 20, so about 690 px would be the same density. 15 Nov: the plant zone became two
-  // (a fifth band: header, padding and a row more), 741 px at 390 became 812; Merijn accepted the extra band.
+test('the phone map is as compact as its 12 px labels allow: 26 places in at most 1070 px at 390 and 840 px at 320', () => {
+  // UI phase 5: the labels went from 10.6 to 12.4 units, so a row of three (89 units, 12 characters) no longer holds
+  // Engineering's long Dutch words; the rows are two to a row and the map is taller (810 px at 390 became 1066).
+  // The five folds that repeated the zones under it are gone, so the page is shorter overall.
   const high = (w) => phone.view.h * w / phone.view.w;
-  assert.ok(high(CARD[390]) <= 815, `${high(CARD[390])}`);
-  assert.ok(high(CARD[320]) <= 640, `${high(CARD[320])}`);
+  assert.ok(high(CARD[390]) <= 1070, `${high(CARD[390])}`);
+  assert.ok(high(CARD[320]) <= 840, `${high(CARD[320])}`);
 });
 
-test('the phone map uses rows of three wherever the titles allow: eleven rows for 26 places', () => {
+test('the phone map puts two places in a row where a word is longer than 13 characters: 14 rows for 26 places, a row of three only for short titles', () => {
   const rows = new Set(phone.places.map((p) => p.y));
-  assert.equal(rows.size, 11);
+  assert.equal(rows.size, 14);
+  const per = new Map();
+  for (const p of phone.places) per.set(p.y, (per.get(p.y) || 0) + 1);
+  assert.ok(Math.max(...per.values()) <= 2, 'every Engineering row holds two at most');
 });
 
-test('Projects keeps its phone columns: the wider three-column place is Engineering\'s own', () => {
+test('Projects keeps its three-column phone places (92 units); Engineering has only the wide two-column ones (138)', () => {
   const widths = (m) => [...new Set(m.phone.places.map((p) => p.w))].sort((a, b) => a - b);
-  assert.deepEqual(widths(pmMap), [89, 137]);
-  assert.ok(widths(engMap).includes(90));
+  assert.deepEqual(widths(pmMap), [92, 138]);
+  assert.deepEqual(widths(engMap), [138]);
 });
 
 test('wide map: every label line fits its place at the app\'s 15-unit label, in both languages', () => {

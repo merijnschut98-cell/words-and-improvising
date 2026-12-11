@@ -79,16 +79,16 @@ import { phoneLayout } from './layout.js';
 
 const PHONE = phoneLayout([
   { field: 'pm.field.portfolio', label: WIDE.zones[0].label, rows: [
-    { cols: 2, h: 54, items: [['pm.portfolio', 'board'], ['pm.consult', 'contract']] }] },
+    { cols: 2, h: 58, items: [['pm.portfolio', 'board'], ['pm.consult', 'contract']] }] },
   { field: 'pm.field.lifecycle', label: WIDE.zones[1].label, rows: [
-    { cols: 3, h: 54, items: [['pm.approach', 'road-stop'], ['pm.intake', 'gate'], ['pm.measure', 'dashboard']] },
+    { cols: 3, h: 58, items: [['pm.approach', 'road-stop'], ['pm.intake', 'gate'], ['pm.measure', 'dashboard']] },
     { cols: 3, h: 54, items: [['pm.analyse', 'board'], ['pm.plan', 'board'], ['pm.run', 'dashboard']] },
-    { cols: 3, h: 54, items: [['pm.land', 'road-stop'], ['pm.close', 'contract'], ['pm.formats', 'whiteboard']] }] },
+    { cols: 3, h: 72, items: [['pm.land', 'road-stop'], ['pm.close', 'contract'], ['pm.formats', 'whiteboard']] }] },
   { field: 'pm.field.people', label: WIDE.zones[2].label, rows: [
-    { cols: 3, h: 65, items: [['pm.stuck', 'road-stop'], ['pm.lead', 'whiteboard'], ['pm.negotiate', 'handshake']] },
-    { cols: 2, h: 54, items: [['pm.outside', 'desk'], ['pm.perform', 'dashboard']] }] },
+    { cols: 3, h: 72, items: [['pm.stuck', 'road-stop'], ['pm.lead', 'whiteboard'], ['pm.negotiate', 'handshake']] },
+    { cols: 2, h: 58, items: [['pm.outside', 'desk'], ['pm.perform', 'dashboard']] }] },
   { field: 'pm.field.it', label: WIDE.zones[3].label, rows: [
-    { cols: 2, h: 54, items: [['pm.agile', 'whiteboard'], ['pm.scaled', 'board']] },
+    { cols: 2, h: 58, items: [['pm.agile', 'whiteboard'], ['pm.scaled', 'board']] },
     { cols: 2, h: 54, items: [['pm.devops', 'server'], ['pm.itproject', 'desk']] }] },
 ]);
 // Each row of the lifecycle is its own stretch of road, ended by an arrow; the

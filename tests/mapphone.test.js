@@ -54,11 +54,11 @@ test('the road runs Approach, Intake, Measure, Analyse, Plan, Run, Land, Close (
   assert.equal(phone.routes.length >= 3, true);
 });
 
-test('labels are big: at least 11 px at 390 and 9 px at 320 (the wide map had 7.6 and 6.0)', () => {
+test('labels are big: at least 12 px at 360 and 390 (the UI phase 5 floor) and 10 px at 320 (the wide map had 7.6 and 6.0)', () => {
   const px = (width) => phone.font * width / phone.view.w;
-  assert.ok(px(CARD[390]) >= 11, `${px(CARD[390])} px at 390`);
-  assert.ok(px(CARD[320]) >= 8.95, `${px(CARD[320])} px at 320`); // 8.97: 9 px as the browser rounds it
-  assert.ok(px(CARD[360]) >= 10, `${px(CARD[360])} px at 360`);
+  assert.ok(px(CARD[390]) >= 12, `${px(CARD[390])} px at 390`);
+  assert.ok(px(CARD[360]) >= 12, `${px(CARD[360])} px at 360`);
+  assert.ok(px(CARD[320]) >= 10, `${px(CARD[320])} px at 320`);
 });
 
 test('rows of three: lifecycle 2+2+3 (3+3+3 once D3 fills the Meten and Analyseren slots), people 3+2, IT 2+2 or 3+1, portfolio 2, never more than three', () => {
@@ -75,10 +75,10 @@ test('rows of three: lifecycle 2+2+3 (3+3+3 once D3 fills the Meten and Analyser
   assert.ok(['2,2', '3,1'].includes(rows('pm.field.it').join()), rows('pm.field.it').join());
 });
 
-test('the phone map is about half as tall as the two-per-row one (924 px at 390): at most 600 px at 390, 475 px at 320', () => {
+test('the phone map stays well under the two-per-row one (924 px at 390): at most 650 px at 390, 510 px at 320', () => {
   const high = (width) => phone.view.h * width / phone.view.w;
-  assert.ok(high(CARD[390]) <= 600, `${high(CARD[390])} px at 390`);
-  assert.ok(high(CARD[320]) <= 475, `${high(CARD[320])} px at 320`);
+  assert.ok(high(CARD[390]) <= 650, `${high(CARD[390])} px at 390`);
+  assert.ok(high(CARD[320]) <= 510, `${high(CARD[320])} px at 320`);
 });
 
 test('the CSS font size of the phone labels is the font of the layout (the wrap is computed from it)', () => {

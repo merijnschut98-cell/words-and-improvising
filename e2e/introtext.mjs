@@ -31,15 +31,20 @@ try {
       await page.evaluate(([s, m]) => window.__app.go('module', { subject: s, moduleId: m }), [subject, id]);
       await page.locator('.module-screen-title').waitFor();
       const film = id === 'eng.machining';
-      if (!film) await page.locator('.module-intro-start').waitFor({ timeout: 5000 });
+      if (!film) await page.locator('.module-intro-start').waitFor({ state: 'attached', timeout: 5000 });
       const m = await page.evaluate(() => ({
         paras: document.querySelectorAll('.module-intro-p').length,
         film: !!document.querySelector('.module-intro:not(.module-intro-text)'),
         over: document.documentElement.scrollWidth - innerWidth,
+        // UI phase 5 (F8): one paragraph open, the rest behind "Read more"; the continue button right under the intro and on the first screen
+        fold: (() => { const d = document.querySelector('.intro-more'); const ps = [...document.querySelectorAll('.module-intro-p')]; return d ? { closed: !d.open, firstShown: ps[0].getBoundingClientRect().height > 0, restHidden: ps.slice(1).every((p) => !p.checkVisibility()) } : null; })(),
+        cont: (() => { const c = document.querySelector('.module-continue'); const t = document.querySelector('.module-screen .topics'); return c ? { bottom: c.getBoundingClientRect().bottom, beforeTopics: !!(c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) } : null; })(),
       }));
       const tag = `${id} ${lang} ${width}`;
       if (film) { if (m.paras) problems.push(`${tag}: text paragraphs on a film module`); if (!m.film) problems.push(`${tag}: kept film not shown`); }
       else if (m.paras !== 3) problems.push(`${tag}: ${m.paras} paragraphs, want 3`);
+      if (!film && !(m.fold && m.fold.closed && m.fold.firstShown && m.fold.restHidden)) problems.push(`${tag}: the intro does not fold after its first paragraph: ${JSON.stringify(m.fold)}`);
+      if (!film && !(m.cont && m.cont.beforeTopics && m.cont.bottom <= 800)) problems.push(`${tag}: the continue button is not up under the intro: ${JSON.stringify(m.cont)}`);
       if (m.over > 0) problems.push(`${tag}: sideways scroll ${m.over}px`);
       if (width === 320 && id === 'eng.flow') await page.screenshot({ path: `${out}/${id}-${lang}-${width}.png` });
     }

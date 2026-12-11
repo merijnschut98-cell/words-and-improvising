@@ -3,7 +3,9 @@
 // can end a field film on the very same picture; `subjectMap` wraps it for the
 // app. Drawn isometric like the guide (azimuth 45°, elevation 30°, three face
 // tones, painter's order). Every fill comes from a CSS class, so both themes
-// come for free. The map shows no progress.
+// come for free. Progress (UI phase 5) is drawn only when `progress` is given:
+// a gauge in each place and a count on each zone; without it the drawing is the
+// one the films use.
 import { MODULES } from '../content/courses/index.js';
 import { pathBox } from '../content/courses/validate.js';
 
@@ -25,7 +27,7 @@ const BAND_UP = 20;
 // The phone layout (map.phone, drawn when the card is narrower than PHONE_BELOW
 // px): fewer places per row and a taller picture, so the labels can be bigger.
 export const PHONE_BELOW = 460;
-const PHONE_GLYPH = 0.56; // average glyph width in em, generous so a line never leaves its place
+const PHONE_GLYPH = 0.58; // average glyph width in em, generous so a line never leaves its place
 const PHONE_LINES = 3;
 
 // A box w × d from z0 to z1, its centre at (ox, oy). Tone set k: t (plain),
@@ -156,9 +158,22 @@ const titleOf = (id, lang) => {
   return m ? (m.title[lang] || m.title.en) : id;
 };
 
+// The gauge of one place: a short bar in its top right corner, clear of the object, the road (which runs at the
+// object's height) and the phase letter of the Projects road (top left); it fills from the left as levels are
+// passed and, full, is marked done. Phone: 24 x 4 units; wide: 40 x 6.
+function gauge(p, { done, total }, phone) {
+  const [gw, gh, gx, gy] = phone ? [24, 4, 8, 6] : [40, 6, 12, 12];
+  const x = p.x + p.w - gx - gw;
+  const y = p.y + gy;
+  const fill = total ? Math.min(gw, Math.round((gw * done) / total)) : 0;
+  return `<g class="map-prog${total && done >= total ? ' is-done' : ''}" aria-hidden="true"><rect class="map-prog-track" x="${x}" y="${y}" width="${gw}" height="${gh}" rx="${gh / 2}"/>`
+    + (fill ? `<rect class="map-prog-fill" x="${x}" y="${y}" width="${fill}" height="${gh}" rx="${gh / 2}"/>` : '') + '</g>';
+}
+
 // The whole map as one SVG string. `next` lights one place; `interactive` adds
 // button semantics for the app (the film kit leaves it off). Pure.
-export function mapSvg(full, { lang = 'en', next = null, theme = null, interactive = false, layout = null } = {}) {
+// `progress` = { places: { moduleId: { done, total, label } }, zones: { fieldId: { done, total } } }.
+export function mapSvg(full, { lang = 'en', next = null, theme = null, interactive = false, layout = null, progress = null } = {}) {
   // layout 'phone' draws map.phone (when the map has one); the default is untouched.
   const phone = layout === 'phone' && full.phone ? full.phone : null;
   const map = phone ? { subject: full.subject, ...phone } : full;
@@ -174,7 +189,9 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
   for (const z of map.zones) {
     const box0 = pathBox(z.path) || [0, 0, 0, 0];
     out.push(`<g class="map-zone z-${slug(z.field)}"><path class="map-zone-area" d="${z.path}"/>`
-      + `<text class="map-zone-label" x="${box0[0] + zdx}" y="${box0[1] + zdy}">${esc(z.label[lang] || z.label.en)}</text></g>`);
+      + `<text class="map-zone-label" x="${box0[0] + zdx}" y="${box0[1] + zdy}">${esc(z.label[lang] || z.label.en)}</text>`
+      + (progress && progress.zones && progress.zones[z.field] ? `<text class="map-zone-count" text-anchor="end" x="${box0[2] - zdx}" y="${box0[1] + zdy}">${progress.zones[z.field].done}/${progress.zones[z.field].total}</text>` : '')
+      + '</g>');
   }
 
   // D2: a labelled band over the places of each phase (and of the toolbox), on the wide map
@@ -221,12 +238,14 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
     const lines = phone ? wrapLabel(title, p.w, phone) : wrap(title, Math.floor((p.w + 4) / LABEL_FONT_W));
     const top = phone ? phone.labelTop : LABEL;
     const step = phone ? phone.lineHeight : LINE;
-    const a11y = interactive ? ` role="button" tabindex="0" aria-label="${esc(title)}"` : '';
+    const prog = progress && progress.places && progress.places[p.module];
+    const a11y = interactive ? ` role="button" tabindex="0" aria-label="${esc(prog && prog.label ? `${title}, ${prog.label}` : title)}"` : '';
     out.push(`<g class="map-place${p.module === next ? ' is-next' : ''}" data-module="${esc(p.module)}"${a11y}>`
       + `<rect class="map-hit" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10"/>`
       + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${scale})">`
       + `<g class="map-plinth">${box(34, 26, 0, 3, 0, 0, 'p')}</g>${(OBJECTS[p.draw] || OBJECTS.desk)().join('')}</g>`
       + `<text class="map-label" text-anchor="middle">${lines.map((l, i) => `<tspan x="${cx}" y="${p.y + top + i * step}">${esc(l)}</tspan>`).join('')}</text>`
+      + (prog ? gauge(p, prog, Boolean(phone)) : '')
       + (letterOf.has(p.module) ? `<g class="map-phase-mark" aria-hidden="true"><circle cx="${p.x + 9}" cy="${p.y + 9}" r="6.5"/><text text-anchor="middle" x="${p.x + 9}" y="${f(p.y + 11.9)}">${esc(letterOf.get(p.module))}</text></g>` : '')
       + '</g>');
   }
@@ -236,7 +255,7 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
 
 // The map for the app: the SVG in a wrapper, each place a button. `onPlace`
 // gets the module id on click, Enter and Space.
-export function subjectMap(app, map, { onPlace, lang, next = null } = {}) {
+export function subjectMap(app, map, { onPlace, lang, next = null, progress = null } = {}) {
   const wrap = document.createElement('div');
   wrap.className = 'subject-map-wrap';
   const language = lang || (app && app.lang) || (app && app.settings && app.settings.lang) || 'en';
@@ -246,7 +265,7 @@ export function subjectMap(app, map, { onPlace, lang, next = null } = {}) {
     const kept = active && wrap.contains(active) && active.closest ? active.closest('.map-place') : null;
     const id = kept && kept.getAttribute('data-module');
     const t = document.createElement('div');
-    t.innerHTML = mapSvg(map, { lang: language, next, interactive: true, layout });
+    t.innerHTML = mapSvg(map, { lang: language, next, interactive: true, layout, progress });
     const old = wrap.querySelector('svg.subject-map');
     if (old) old.replaceWith(t.firstElementChild); else wrap.append(t.firstElementChild);
     if (id) { const again = wrap.querySelector(`.map-place[data-module="${id}"]`); if (again) again.focus(); }

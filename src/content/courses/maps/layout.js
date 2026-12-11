@@ -3,22 +3,21 @@
 // narrower than 460 px (src/ui/subjectmap.js); the films keep the wide map. Zones
 // keep their order; the places of a zone keep theirs, row by row from the left.
 // Rows hold three short titles or two long ones; a title wraps to three lines at
-// most. `font` is the label size in view units: at 390 px (card 324 px) that is
-// 11.4 px, at 320 px (card 254 px) 9.0 px. Objects are drawn at about half size,
-// so a row of 54 units is 45.7 px at 320: the 44 px a tap needs, and a margin.
+// most. `font` is the label size in view units: 12.4 gives 12.2 px at 360 px (card
+// 294 px, the 12 px floor of UI phase 5), 13.4 px at 390 and 10.5 px at 320. Objects
+// are drawn at about half size, so a row of 54 units is 45.7 px at 320: the 44 px a tap needs.
 const PW = 300;
 const COLS = {
-  3: { w: 89, xs: [10, 105, 200] },
-  2: { w: 137, xs: [10, 153] },
-  1: { w: 137, xs: [81] },
+  3: { w: 92, xs: [8, 104, 200] },
+  2: { w: 138, xs: [8, 154] },
+  1: { w: 138, xs: [81] },
 };
 const GAP = 3;
-const HEAD = 16; // the zone's label sits above the first row
+const HEAD = 18; // the zone's label (and its count) sits above the first row
 const rrect = (x, y, w, h, r = 12) => `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} H${x + r} Q${x} ${y + h} ${x} ${y + h - r} V${y + r} Q${x} ${y} ${x + r} ${y} Z`;
 
-// `cols` replaces column sets for one map: Engineering uses three places of 90
-// units (15 characters a line instead of 14), so its long Dutch words fit rows
-// of three; Projects keeps COLS as it is.
+// `cols` replaces column sets for one map (none does now: both use COLS). A row of three holds
+// only titles whose words fit 13 characters; the others go two to a row (19 characters).
 // D2: an item may be { slot: moduleId } instead of [module, draw]: the spot is kept free for a
 // module still to come and reported in `slots` (only when there are any).
 export function phoneLayout(sections, { cols = {} } = {}) {
@@ -42,7 +41,7 @@ export function phoneLayout(sections, { cols = {} } = {}) {
     zones.push({ field: s.field, label: s.label, path: rrect(4, y, PW - 8, h) });
     y += h + 3;
   }
-  const out = { view: { w: PW, h: y }, font: 10.6, lineHeight: 12, labelTop: 36, scale: 0.55, floor: 21, zoneLabel: [10, 12], arrow: 24, zones, places };
+  const out = { view: { w: PW, h: y }, font: 12.4, lineHeight: 14, labelTop: 38, scale: 0.55, floor: 21, zoneLabel: [10, 14], arrow: 24, zones, places };
   if (Object.keys(slots).length) out.slots = slots;
   return out;
 }
