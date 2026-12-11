@@ -89,6 +89,26 @@ const PICTURES = {
       { label: L('contain everything made since the last successful check', 'alles blokkeren (containment) wat sinds de laatste goede check is gemaakt') },
     ],
   },
+
+  // variants: running in batches against running mixed
+  'eng.lines.variants.ways': {
+    kind: 'table',
+    head: [L('In batches', 'In series'), L('mixed', 'gemengd')],
+    rows: [
+      [L('a run of one variant', 'een tijd lang één variant'), L('no switch at all', 'zonder omschakelen')],
+      [L('then a switch to the next', 'dan omschakelen naar de volgende'), L('only works when the stations need no new parts or settings per variant', 'alleen als de stations per variant geen andere onderdelen of instellingen nodig hebben')],
+    ],
+  },
+
+  // variants: four switches against two on the worked example
+  'eng.lines.variants.batches': {
+    kind: 'table',
+    head: [L('4 times per shift', '4 keer per dienst'), L('2 switches per shift', '2 keer omstellen per dienst')],
+    rows: [
+      [L('80 minutes without output', '80 minuten zonder output'), L('the loss is 40 minutes', 'het verlies 40 minuten')],
+      [L('340 machines', '340 machines'), L('the output 380', 'de output 380')],
+    ],
+  },
 };
 
 // One casing rule for every picture: a table's headings and its first column, and each step of a flow, start with a capital.

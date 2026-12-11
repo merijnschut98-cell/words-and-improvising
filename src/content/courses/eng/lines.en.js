@@ -887,8 +887,11 @@ export default {
     {
       id: 'eng.lines.variants',
       gist: 'Changeover runs from the last good product to the first good product at full speed; larger batches cost less changeover time but more stock.',
-      film: 'eng.lines.variants',
       figure: 'eng.lines.mixed',
+      pictures: [
+        { id: 'eng.lines.variants.ways', after: 1, alt: "In batches or mixed: a run of one variant and then a switch, or no switch at all when the stations allow it." },
+        { id: 'eng.lines.variants.batches', after: 'example', alt: "Four switches per shift cost 80 minutes and leave 340 machines, two cost 40 minutes and leave 380." },
+      ],
       title: 'Several products on one line: variants and what they cost',
       pre: [
         {
@@ -958,7 +961,7 @@ export default {
     {
       id: 'eng.lines.linechange',
       gist: 'Automated changeover has a software half, the recipe, and a hardware half, the format parts; SMED moves external work out of the stop.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.linechange',
       figure: 'eng.lines.mixed',
       title: 'Changeover on an automated line: recipes, change parts and SMED',
       pre: [
@@ -1029,7 +1032,7 @@ export default {
     {
       id: 'eng.lines.mixed',
       gist: 'You balance a mixed-model line on the weighted average, but the heaviest variant and the sequence decide whether a station really keeps up.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.mixed',
       figure: 'eng.lines.mixed',
       title: 'Mixed-model lines',
       pre: [
@@ -1103,7 +1106,7 @@ export default {
     {
       id: 'eng.lines.sequencing',
       gist: 'Heijunka levels mix and volume in a small repeating pattern, but only works if switching costs little or no changeover time.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.sequencing',
       figure: 'eng.lines.mixed',
       title: 'Sequencing and heijunka: levelling the work on a line',
       pre: [

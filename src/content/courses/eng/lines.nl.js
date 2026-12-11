@@ -887,8 +887,11 @@ export default {
     {
       id: 'eng.lines.variants',
       gist: 'Omstellen loopt van het laatste goede product tot het eerste goede product op volle snelheid; grotere series kosten minder omsteltijd maar meer voorraad.',
-      film: 'eng.lines.variants',
       figure: 'eng.lines.mixed',
+      pictures: [
+        { id: 'eng.lines.variants.ways', after: 1, alt: "In series of gemengd: een tijd lang één variant en dan omschakelen, of zonder omschakelen als de stations het toelaten." },
+        { id: 'eng.lines.variants.batches', after: 'example', alt: "Vier keer omstellen per dienst kost 80 minuten en laat 340 machines over, twee keer kost 40 minuten en laat 380 over." },
+      ],
       title: 'Meerdere producten op één lijn: varianten en wat ze kosten',
       pre: [
         {
@@ -958,7 +961,7 @@ export default {
     {
       id: 'eng.lines.linechange',
       gist: 'Omstellen op een geautomatiseerde lijn heeft een softwarehelft, het recept, en een hardwarehelft, de formaatdelen; SMED haalt extern werk uit de stilstand.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.linechange',
       figure: 'eng.lines.mixed',
       title: 'Omstellen op een geautomatiseerde lijn: recepten, formaatdelen en SMED',
       pre: [
@@ -1029,7 +1032,7 @@ export default {
     {
       id: 'eng.lines.mixed',
       gist: 'Een mixed-model lijn balanceer je op het gewogen gemiddelde, maar de zwaarste variant en de volgorde bepalen of het station echt bijblijft.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.mixed',
       figure: 'eng.lines.mixed',
       title: 'Mixed-model lijnen',
       pre: [
@@ -1103,7 +1106,7 @@ export default {
     {
       id: 'eng.lines.sequencing',
       gist: 'Heijunka egaliseert mix en volume in een klein herhalend patroon, maar werkt alleen als wisselen weinig of geen omsteltijd kost.',
-      film: 'eng.lines.variants',
+      film: 'eng.lines.sequencing',
       figure: 'eng.lines.mixed',
       title: 'Volgorde en heijunka: het werk op een lijn egaliseren',
       pre: [
