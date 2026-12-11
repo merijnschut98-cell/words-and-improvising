@@ -504,3 +504,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: film split step 6b | sonnet | 61 | 6 min | 238k | pass with fixes: spoken sums and repeats cut (stress 182→162 s, strength 289→246 s), motors film moved to part field, opener frame filled, picture heads |
 | 2026-12-11 | Film split step 7: energy families | sonnet | 163 | 31 min | 320k | 10 own films (incl. 3 gridbasics trims), installations to text; reviewed, merged; render next |
 | 2026-12-11 | Review: film split step 7 | sonnet | 60 | 7 min | 223k | approve with small fixes: 2 spoken number runs, redundancy connector, ATR85 reading, a weakened assert restored |
+| 2026-12-11 | Film split step 6a: eng.maintenance.failure, eng.quality.tolerance, eng.quality.spc | sonnet | 132 | 29 min | 347k | 5 own films, 4 text lessons with pictures; reviewed, merged; render next |
+| 2026-12-11 | Review: film split step 6a | sonnet | 95 | 11 min | 338k | approved with fixes: spoken sums cut, 15 card overlaps fixed; condition film still ~2x the design length |

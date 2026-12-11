@@ -365,7 +365,10 @@ export default {
     {
       id: 'eng.spc.charts',
       gist: 'Pick the control chart by data type, measurement or count, and build subgroups from parts made right after each other from a single stream.',
-      film: 'eng.quality.spc',
+      pictures: [
+        { id: 'eng.spc.charts.choice', after: 1, alt: "Table: which control chart for which data. Subgroups of 2 to 9 give X-bar and R, 10 or more X-bar and S, counts a p, np, c or u chart." },
+        { id: 'eng.spc.charts.cavity', after: 'example', alt: "Three steps: the subgroup mixes four cavities, the range measures the difference between cavities, the fix is a chart per cavity." },
+      ],
       title: 'Choosing the right control chart',
       pre: [
         {
@@ -939,7 +942,7 @@ export default {
     {
       id: 'eng.spc.tampering',
       gist: 'Adjusting on random variation makes a stable process worse; adjust only on a signal, plan for known drift and record a reaction plan.',
-      film: 'eng.quality.spc',
+      film: 'eng.spc.tampering',
       title: 'Over-adjustment and reaction plans',
       pre: [
         {

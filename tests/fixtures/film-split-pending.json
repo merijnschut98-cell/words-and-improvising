@@ -1,18 +1,7 @@
 {
   "about": "Film split ratchet (docs/superpowers/plans/2026-12-11-film-split-design.md, section 4). lessons: lessons that show a film of another id (borrowers); films: lesson film pages that serve more than their own lesson; startScenes: film refs with a start scene #n; staleLessons: pages that list a lesson that no longer shows them (the gridbasics trims). Each list only shrinks: an entry leaves in the commit that splits it, nothing is ever added. When all are empty this file goes.",
-  "lessons": [
-    "eng.maintenance.condition",
-    "eng.maintenance.strategies",
-    "eng.quality.capability",
-    "eng.quality.variation",
-    "eng.spc.charts",
-    "eng.spc.tampering"
-  ],
-  "films": [
-    "eng.maintenance.failure",
-    "eng.quality.spc",
-    "eng.quality.tolerance"
-  ],
+  "lessons": [],
+  "films": [],
   "startScenes": [],
   "staleLessons": []
 }

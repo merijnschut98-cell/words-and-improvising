@@ -5,7 +5,9 @@ export default {
     {
       id: 'eng.maintenance.strategies',
       gist: 'Choose the strategy per asset by what a failure costs; running to failure is fine when failure is cheap, safe and quick to fix.',
-      film: 'eng.maintenance.failure',
+      pictures: [
+        { id: 'eng.maintenance.strategies.four', after: 3, alt: "Table of the four maintenance strategies and when each fits: reactive when failure is cheap and safe, preventive for parts that wear, condition-based over a threshold, predictive for critical assets." },
+      ],
       title: 'Four maintenance strategies',
       pre: [
         {
@@ -77,7 +79,10 @@ export default {
     {
       id: 'eng.maintenance.failure',
       gist: 'Only about 11% of components wear with age; replacing a randomly failing part on schedule does not reduce failures and can raise them.',
-      film: 'eng.maintenance.failure',
+      pictures: [
+        { id: 'eng.maintenance.failure.bathtub', after: 0, alt: "The bathtub curve in age order: infant mortality, random failure, wear-out." },
+        { id: 'eng.maintenance.failure.beta', after: 3, alt: "Table: a Weibull β below, around and above 1 means early failure, random failure or wear-out, each with its own approach." },
+      ],
       title: 'How equipment really fails',
       pre: [
         {
@@ -150,7 +155,7 @@ export default {
     {
       id: 'eng.maintenance.condition',
       gist: 'The P-F interval runs from a measurable developing fault to functional failure; set the inspection interval shorter, usually half, or you miss the window.',
-      film: 'eng.maintenance.failure',
+      film: 'eng.maintenance.condition',
       figure: 'eng.maintenance.pf',
       title: 'Condition monitoring',
       pre: [

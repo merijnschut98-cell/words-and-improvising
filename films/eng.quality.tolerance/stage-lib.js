@@ -1,9 +1,10 @@
-// The stage of the film "Van maat tot spreiding / From dimension to spread": a
-// pure function of (scene, u). Inlined into the page after the anatomy kit
-// (iso-kit functions in scope) and a preamble from build.mjs that defines P
-// (projection), C (world constants and the model's data), CAM (one camera move
-// per scene), W and H. Moves are placed per caption beat (beatStarts), so the
-// video's narration timing (films/_kit/beatwarp.js) keeps them in step.
+// The stage library of the Kwaliteit films of films/eng.quality.tolerance (film split, 11 Dec 2026): the helpers, the
+// charts and the stage function renderOld(si, old, u), a pure function of (scene, u). It opens the function that the own
+// stage of each film closes (films/eng.quality.variation/stage.js, films/eng.quality.capability/stage.js). Inlined into
+// the page after the anatomy kit (iso-kit functions in scope) and a preamble from room.mjs that defines P (projection),
+// C (world constants and the model's data), CAM (one camera move per scene), W and H. Moves are placed per caption beat
+// (beatStarts), so the narration timing (films/_kit/beatwarp.js) keeps them in step. The scenes keep the number of the
+// scene they had in the old film (old 0 to 8); -1 and -2 are the openings of the two films.
 /* global P, C, CAM, W, H, iso, translateAlong, span, beatStarts, ring */
 const STAGE = (() => {
   const svg = document.querySelector('.fp-stage svg');
@@ -238,9 +239,15 @@ const STAGE = (() => {
   function hMean(m, label, top = 76) {
     return line(hx(m), top, hx(m), HB, 'tl-line') + txt(hx(m), 326, label, 22, 'middle', 'tl-big');
   }
-  function hSig(m, s, n, hu, label) {
+  function hSig(m, s, n, hu, label, ghost = 0) {
     const y = HB - curveH(m + s, m, s, n, hu);
-    return bracket(hx(m), hx(m + s), y) + txt(hx(m + s) + 10, y + 8, label, 22, 'start', 'tl-big');
+    let out = bracket(hx(m), hx(m + s), y) + txt(hx(m + s) + 10, y + 8, label, 22, 'start', 'tl-big');
+    if (ghost > 0.01) {
+      // the same parts with a smaller and a larger sigma, to show what sigma does to the width
+      const one = (f) => { const pts = []; for (let i = -40; i <= 40; i++) { const l = m + (i / 10) * s * f; if (l >= -0.5 && l <= 18.5) pts.push([hx(l), HB - curveH(l, m, s * f, n, hu)]); } return `<path class="tl-dash" d="${fmt(pts)}"/>`; };
+      out += op(ghost, one(0.7) + one(1.6) + txt(hx(m) + 4, HB - curveH(m, m, s * 0.7, n, hu) - 8, tr('klein σ', 'small σ'), 21, 'middle', 'tl-mute') + txt(hx(m + 3.1 * s), HB - 20, tr('groot σ', 'large σ'), 21, 'start', 'tl-mute'));
+    }
+    return out;
   }
   // Cp: the tolerance width against six sigma, each bracket labelled above it
   function hCp(m, s, specL, specR, a) {
@@ -256,10 +263,12 @@ const STAGE = (() => {
     out += bracket(hx(m), hx(m + 3 * s), 146) + txt(hx(m) + 4, 134, `3σ ${dec(0.012, 3)}`, 21, 'start', 'tl-big');
     return op(a, out);
   }
-  function hPpm(a) {
+  // the targets: which row is lit (0 = 1,33 and 1,67, 1 = 1,0 and below)
+  function hPpm(a, lit = 0) {
     if (a <= 0.01) return '';
-    const row = (y, c, ppm, hi) => (hi ? rect(330, y - 24, 286, 34, 'tl-accf', 4) : '') + txt(340, y, `Cpk ${c}`, 22, 'start', hi ? 'tl-on' : 'tl-big') + txt(606, y, ppm, 22, 'end', hi ? 'tl-on' : 'tl-txt');
-    return op(a, rect(322, 54, 300, 136, 'tl-panel', 6) + row(88, dec(1.67, 2), '< 1 ppm') + row(126, dec(1.33, 2), '≈ 63 ppm', true) + row(164, dec(1, 1), `≈ ${NL ? '2.700' : '2,700'} ppm`));
+    const row = (y, c, ppm, hi) => (hi ? rect(330, y - 24, 286, 34, 'tl-accf', 4) : '') + txt(340, y, c, 22, 'start', hi ? 'tl-on' : 'tl-big') + txt(606, y, ppm, 22, 'end', hi ? 'tl-on' : 'tl-txt');
+    return op(a, rect(322, 54, 300, 174, 'tl-panel', 6) + row(88, `Cpk ${dec(1.67, 2)}`, '< 1 ppm', lit === 0) + row(126, `Cpk ${dec(1.33, 2)}`, '≈ 63 ppm', lit === 0)
+      + row(164, `Cpk ${dec(1, 1)}`, `≈ ${NL ? '2.700' : '2,700'} ppm`, lit === 1) + row(202, `Cpk < ${dec(1, 1)}`, tr('afkeur', 'scrap'), lit === 1));
   }
 
   // ------------------------------------------------------------ the run chart (s5)
@@ -273,6 +282,11 @@ const STAGE = (() => {
     if (pts.length > 1) out += `<path class="tl-line" style="stroke-width:1.5" d="${fmt(pts)}"/>`;
     out += pts.map(([x, y]) => dot(x, y, 4.2)).join('');
     return out;
+  }
+  function rSys(a) {
+    if (a <= 0.01) return '';
+    const row = (y, t) => `<rect class="tl-accf" x="346" y="${y - 22}" width="250" height="30" rx="5"/>` + txt(358, y, t, 22, 'start', 'tl-on');
+    return op(a, PANEL2() + exTag(620, 44) + row(110, tr('betere machine', 'better machine')) + row(148, tr('andere opspanning', 'other fixture')) + row(186, tr('andere methode', 'other method')) + txt(346, 226, tr('besluit van het management', 'a management decision', 330), 21, 'start', 'tl-mute'));
   }
   function rCom(a, words = a) {
     if (a <= 0.01) return '';
@@ -317,17 +331,113 @@ const STAGE = (() => {
     out += txt(326, 352, tr('per uur: Cp, Cpk', 'per hour: Cp, Cpk'), 22, 'start', 'tl-txt');
     return out;
   }
-  function pTot(a) {
+  function pTot(a, drift = 0) {
     if (a <= 0.01) return '';
     const mm = HOURS.reduce((x, y) => x + y, 0) / HOURS.length;
     const st = Math.sqrt(1 + HOURS.reduce((x, y) => x + (y - mm) ** 2, 0) / HOURS.length);
     const pts = [];
     for (let j = -32; j <= 32; j++) { const v = mm + (j / 10) * st; pts.push([px(v), 300 - (150 / st) * Math.exp(-((j / 10) ** 2) / 2)]); }
-    return op(a, `<path class="tl-accl" d="${fmt(pts)}"/>` + txt(326, 378, tr('alles samen: Ppk', 'all together: Ppk'), 22, 'start', 'tl-on'));
+    const wander = drift > 0.01 ? op(drift, `<path class="tl-accl" d="M${f1(px(HOURS[0]))} 90L${f1(px(HOURS[3]))} 90M${f1(px(HOURS[3]) - 9)} 82L${f1(px(HOURS[3]))} 90L${f1(px(HOURS[3]) - 9)} 98"/>` + txt(326, 78, tr('het proces zwerft', 'the process wanders', 280), 21, 'start', 'tl-on')) : '';
+    return op(a, `<path class="tl-accl" d="${fmt(pts)}"/>` + txt(326, 378, tr('alles samen: Ppk', 'all together: Ppk'), 22, 'start', 'tl-on') + wander);
+  }
+
+  // ------------------------------------------------------------ the cards of the film split (x groups)
+  // 10,00 with a sigma of 0,01: the number line of the rule of three sigma
+  function cRuler() {
+    const x = (v) => 474 + (v - 10) * 4000;
+    let out = PANEL2() + exTag(620, 44) + txt(326, 76, tr('gem. 10,00 · σ 0,01', 'mean 10.00 · σ 0.01', 300), 22, 'start', 'tl-mute');
+    const pts = [];
+    for (let i = -30; i <= 30; i++) { const v = 10 + i / 1000; pts.push([x(v), 230 - 120 * Math.exp(-((i / 10) ** 2) / 2)]); }
+    out += `<rect class="tl-band" x="${f1(x(9.97))}" y="104" width="${f1(x(10.03) - x(9.97))}" height="126"/>`;
+    out += `<path class="tl-line" d="${fmt(pts)}"/>` + line(336, 230, 612, 230);
+    for (let i = -3; i <= 3; i++) {
+      const v = 10 + i / 100;
+      out += line(x(v), 230, x(v), i === 0 ? 246 : 240, 'tl-axis') + (i % 3 === 0 ? txt(x(v), 270, dec(v, 2), i === 0 ? 22 : 21, 'middle', i === 0 ? 'tl-big' : 'tl-mono') : '');
+    }
+    out += bracket(x(9.97), x(10.03), 304) + txt(474, 336, tr('bijna alles hier', 'nearly all of it here', 280), 22, 'middle', 'tl-big');
+    return out;
+  }
+  // real data: a bell, a slope (tool wear) and two bumps (two machines)
+  function cShapes() {
+    let out = PANEL2() + exTag(620, 44);
+    const row = (y0, label, f) => {
+      const pts = [];
+      for (let i = 0; i <= 60; i++) pts.push([340 + i * 4.4, y0 + 96 - 74 * f(i / 60)]);
+      return txt(326, y0 + 4, label, 22, 'start', 'tl-txt') + line(340, y0 + 96, 604, y0 + 96) + `<path class="tl-line" d="${fmt(pts)}"/>`;
+    };
+    const bell = (t) => Math.exp(-(((t - 0.5) / 0.14) ** 2) / 2);
+    out += row(58, tr('een nette klok', 'a neat bell', 260), bell);
+    out += row(168, tr('slijtage: een helling', 'wear: a slope', 280), (t) => Math.min(1, 0.12 + 0.95 * t ** 2.2) * (t > 0.96 ? (1 - t) / 0.04 : 1));
+    out += row(278, tr('twee machines: twee bulten', 'two machines: two bumps', 330), (t) => 0.8 * Math.exp(-(((t - 0.3) / 0.1) ** 2) / 2) + 0.95 * Math.exp(-(((t - 0.68) / 0.1) ** 2) / 2));
+    return out;
+  }
+  // three patterns of a special cause: a jump, a trend, an outlier; and what causes them
+  function cPat() {
+    let out = PANEL2() + exTag(620, 44);
+    const row = (y0, label, ys) => {
+      const pts = ys.map((v, i) => [458 + i * 21, y0 + 66 - v * 56]);
+      return txt(326, y0 + 38, label, 22, 'start', 'tl-txt') + line(448, y0 + 66, 612, y0 + 66, 'tl-grid') + `<path class="tl-line" style="stroke-width:1.5" d="${fmt(pts)}"/>` + pts.map(([px2, py2], i) => dot(px2, py2, 4, ys.accent === i ? 'tl-acc' : 'tl-dot')).join('');
+    };
+    const jump = [0.3, 0.35, 0.28, 0.33, 0.8, 0.84, 0.78, 0.82];
+    const trend = [0.15, 0.25, 0.3, 0.42, 0.5, 0.62, 0.7, 0.82];
+    const out1 = [0.4, 0.45, 0.38, 0.42, 1, 0.4, 0.44, 0.39];
+    trend.accent = -1; jump.accent = 4; out1.accent = 4;
+    out += row(54, tr('sprong', 'jump'), jump) + row(130, tr('trend', 'trend'), trend) + row(206, tr('uitschieter', 'outlier', 140), out1);
+    out += txt(326, 304, tr('gebroken beitel', 'broken tool', 300), 21, 'start', 'tl-mute') + txt(326, 326, tr('nieuwe rol staal', 'new steel coil', 300), 21, 'start', 'tl-mute');
+    out += txt(326, 348, tr('koude machine', 'cold machine', 300), 21, 'start', 'tl-mute') + txt(326, 370, tr('nieuwe operator', 'new operator', 300), 21, 'start', 'tl-mute');
+    return out;
+  }
+  // Deming: more than 90 percent of the problems sit in the system
+  function cDem() {
+    let out = PANEL2() + exTag(620, 44) + txt(326, 80, tr('W. E. Deming', 'W. E. Deming'), 22, 'start', 'tl-mute');
+    out += txt(326, 140, tr('het systeem', 'the system'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" data-top="" x="326" y="152" width="${f1(276 * 0.9)}" height="26" rx="4"/>` + txt(326, 206, tr('meer dan 90%', 'over 90%', 200), 22, 'start', 'tl-big');
+    out += txt(326, 260, tr('de mensen', 'the people'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" x="326" y="272" width="${f1(276 * 0.1)}" height="26" rx="4"/>` + txt(326, 326, tr('minder dan 10%', 'under 10%', 200), 22, 'start', 'tl-big');
+    return out;
+  }
+  // tolerance 0,10 against 6 sigma 0,075: what share of the tolerance the spread uses; sh moves it 0,025 up (Cpk)
+  function cUse(sh, k) {
+    const s = 2000;
+    const X0 = 372;
+    let out = PANEL2() + exTag(620, 44);
+    out += `<rect class="tl-band" x="${X0}" y="92" width="${s * 0.1}" height="40"/>` + line(X0, 78, X0, 148, 'tl-lim') + line(X0 + s * 0.1, 78, X0 + s * 0.1, 148, 'tl-lim');
+    out += txt(X0, 70, 'LSL', 21, 'middle', 'tl-mute') + txt(X0 + s * 0.1, 70, 'USL', 21, 'middle', 'tl-mute');
+    out += bracket(X0, X0 + s * 0.1, 172) + txt(X0 + s * 0.05, 198, `${tr('tolerantie', 'tolerance')} ${dec(0.1, 2)}`, 22, 'middle', 'tl-big');
+    const bx = X0 + s * 0.0125 + sh * k * s * 0.025;
+    const pts = [];
+    for (let i = -30; i <= 30; i++) pts.push([bx + s * 0.0375 + (i / 10) * s * 0.0125, 330 - 96 * Math.exp(-((i / 10) ** 2) / 2)]);
+    out += `<rect class="tl-band" x="${f1(bx)}" y="234" width="${s * 0.075}" height="96"/>`;
+    out += `<path class="tl-line" d="${fmt(pts)}"/>` + line(X0, 330, X0 + s * 0.1, 330) + line(X0, 220, X0, 340, 'tl-lim') + line(X0 + s * 0.1, 220, X0 + s * 0.1, 340, 'tl-lim');
+    out += bracket(bx, bx + s * 0.075, 350) + txt(bx + s * 0.0375, 376, `${tr('6σ', '6σ')} ${dec(0.075, 3)}`, 21, 'middle', 'tl-big');
+    out += txt(326, 226, tr('Cp', 'Cp') + ' ' + dec(1.33, 2), 24, 'start', 'tl-big');
+    if (sh * k > 0.02) out += op(sh * k, txt(618, 226, tr('Cpk', 'Cpk') + ' ' + dec(0.67, 2), 24, 'end', 'tl-on') + `<path class="tl-accl" d="M${f1(X0 + s * 0.1)} 322L${f1(X0 + s * 0.1)} 340"/>`);
+    return out;
+  }
+  // the two fixes: centre it (Cp high, Cpk low) or narrow it (both low)
+  function cFix() {
+    let out = PANEL2() + exTag(620, 44);
+    const lim = (y0) => line(360, y0 - 4, 360, y0 + 76, 'tl-lim') + line(584, y0 - 4, 584, y0 + 76, 'tl-lim') + line(340, y0 + 72, 604, y0 + 72);
+    const curve = (y0, cx, w, cls) => { const pts = []; for (let i = -40; i <= 40; i++) pts.push([cx + (i / 10) * w, y0 + 72 - 54 * Math.exp(-((i / 10) ** 2) / 2)]); return `<path class="${cls}" d="${fmt(pts)}"/>`; };
+    out += txt(326, 76, tr('Cp hoog, Cpk laag', 'Cp high, Cpk low'), 22, 'start', 'tl-txt') + lim(88) + curve(88, 545, 14, 'tl-line');
+    out += `<path class="tl-accl" d="M530 116L478 116M488 108L478 116L488 124"/>` + txt(326, 186, tr('centreren: vaak één offset', 'centre it: often one offset', 300), 21, 'start', 'tl-on');
+    out += txt(326, 222, tr('Cp en Cpk laag', 'Cp and Cpk low'), 22, 'start', 'tl-txt') + lim(234) + curve(234, 472, 36, 'tl-line');
+    out += `<path class="tl-accl" d="M382 262L420 262M410 254L420 262L410 270M562 262L524 262M534 254L524 262L534 270"/>`;
+    out += txt(326, 336, tr('spreiding omlaag:', 'lower the spread:'), 21, 'start', 'tl-on') + txt(326, 358, tr('opspanning, machine,', 'fixture, machine,'), 21, 'start', 'tl-on') + txt(326, 380, tr('methode', 'method'), 21, 'start', 'tl-on');
+    return out;
+  }
+  // how many parts: thirty is shaky, fifty for a machine study, a hundred in 25 subgroups for a process study
+  function cSize() {
+    let out = PANEL2() + exTag(620, 44);
+    const bar = (y, n, label, note, hi) => txt(326, y, label, 22, 'start', 'tl-txt') + `<rect class="fp-meter"${hi ? ' data-top=""' : ''} x="326" y="${y + 8}" width="${f1(n * 2.4)}" height="18" rx="4"/>` + txt(326, y + 48, note, 21, 'start', 'tl-mute');
+    out += bar(80, 30, tr('30 delen', '30 parts'), tr('grote foutmarge', 'a large margin of error', 280), false);
+    out += bar(158, 50, tr('50 delen', '50 parts'), tr('voor een machinestudie', 'for a machine study', 280), false);
+    out += bar(236, 110, tr('100 of meer delen', '100 or more parts'), tr('processtudie', 'process study'), true) + txt(326, 306, tr('in 25 steekproeven', 'in 25 subgroups'), 21, 'start', 'tl-mute');
+    out += txt(326, 346, tr('Hoeveel stuks,', 'How many parts,'), 22, 'start', 'tl-on') + txt(326, 372, tr('over hoeveel dagen?', 'over how many days?'), 22, 'start', 'tl-on');
+    return out;
   }
 
   // ------------------------------------------------------------ the scenes
-  const HUDS = ['dwg', 'out', 'hist', 'run', 'tamp', 'ppk'];
+  const HUDS = ['dwg', 'out', 'hist', 'run', 'tamp', 'ppk', 'xtra'];
+  const XS = ['xA', 'xB', 'xC', 'xD', 'xE', 'xF', 'xG', 'xH'];
   const S4 = C.S4;
   const S7 = C.S7;
   const m4 = C.MID + (C.V.mean - 20) / C.BIN4;
@@ -338,65 +448,75 @@ const STAGE = (() => {
   const HU4 = 15.5;
   const HU7 = 10;
   const lab7 = [dec(30, 3), dec(30.04, 3)];
-  function render(si, u) {
+  // old: the scene's number in the old film (0 to 8); -1 and -2 are the openings of the variation and capability films
+  function renderOld(si, old, u) {
     camera(si, u);
     const { b, p } = beatOf(si, u);
     const clockS = u * C.dur[si];
     const vis = {};
+    const xs = {};
     let gate = C.GATE4;
     let lanes = [];
     let n = 0;
     let fr = 0;
     let shift = 0;
     let chips = false;
-    let crateN = 0;
     let knobA = 0;
     let micro = 0;
 
-    if (si === 0 || si === 1) {
-      vis.dwg = si === 0 ? span(u, 0.04, 0.12) : 1;
-      set(E.dwgIn, dwgIn());
-      const asym = si === 0 && b === 3 ? span(p, 0.05, 0.35) : 0;
-      set(E.dNom, dNom(asym));
-      set(E.dTol, dTol(asym));
-      const cost = si === 1 && b >= 2 ? (b === 2 ? span(p, 0.05, 0.25) : 1) : 0;
-      set(E.dSpec, dSpec(asym, 1 - cost));
-      set(E.dStamp, dStamp());
-      set(E.dCost, dCost(cost));
-    } else if (si === 2) {
-      vis.out = span(u, 0, 0.05);
-      set(E.oLine, oLine());
-      set(E.oOut, oOut(b === 0 ? Math.round(span(p, 0.2, 0.8) * 15) : 15));
-      set(E.oForm, oForm(b >= 2 ? (b === 2 ? span(p, 0.05, 0.25) : 1) : 0));
-      set(E.oCost, oCost(b === 3 ? span(p, 0.03, 0.15) : 0, b === 3 ? span(p, 0.25, 0.7) : 0));
-      crateN = b < 1 ? 0 : b === 1 ? Math.round(span(p, 0.1, 0.8) * 15) : 15;
-    } else if (si === 3) {
+    if (old === -1) {
+      // opening of the variation film: the lathe turns shafts, the bench measures them, the rack takes them
+      lanes = S4;
+      chips = true;
+      const k = span(u, 0.05, 0.95) * 12;
+      n = Math.floor(k);
+      fr = k - n;
+      micro = Math.sin(Math.PI * ((clockS * 1.3) % 1));
+    } else if (old === -2) {
+      // opening of the capability film: the bores are measured and sit in the rack between the two gates
+      lanes = S7;
+      n = S7.length;
+      gate = lerp(C.GATE4, C.GATE7, span(u, 0.1, 0.5));
+    } else if (old === 3) {
+      // variation: spread, mean, sigma, the bell, the ruler of three sigma, real data
       lanes = S4;
       chips = b === 0;
       const k = b === 0 ? span(p, 0.03, 0.97) * S4.length : S4.length;
       n = Math.floor(k);
       fr = k - n;
       micro = b === 0 ? Math.sin(Math.PI * ((clockS * 1.3) % 1)) : 0;
-      vis.hist = b >= 1 ? (b === 1 ? span(p, 0, 0.12) : 1) : 0;
+      vis.hist = b >= 1 && b <= 3 ? (b === 1 ? span(p, 0, 0.12) : 1) : 0;
       if (vis.hist > 0.01) {
         const counts = countsOf(S4);
         set(E.hBase, hBase(counts, 0, C.MID - C.GATE4, C.MID + C.GATE4, lab4, HU4));
         set(E.hMean, hMean(m4, dec(C.V.mean, 3), 104));
-        set(E.hSig, b >= 2 ? op(b === 2 ? span(p, 0.1, 0.3) : 1, hSig(m4, s4, S4.length, HU4, `σ ${dec(C.V.sd, 3)}`)) : '');
+        set(E.hSig, b >= 2 ? op(b === 2 ? span(p, 0.1, 0.3) : 1, hSig(m4, s4, S4.length, HU4, `σ ${dec(C.V.sd, 3)}`, b === 2 ? span(p, 0.55, 0.8) : 0)) : '');
         set(E.hCurve, b >= 3 ? op(span(p, 0.05, 0.25), hCurve(m4, s4, S4.length, HU4, span(p, 0.4, 0.6))) : '');
         set(E.hCp, '');
         set(E.hCpk, '');
         set(E.hPpm, '');
       }
-    } else if (si === 4) {
+      if (b === 4) xs.xA = cRuler();
+      if (b === 5) xs.xB = cShapes();
+      vis.xtra = b >= 4 ? span(p, 0, 0.08) : 0;
+    } else if (old === 4) {
+      // variation: common cause, the system, the patterns of a special cause, Deming, the Monday jump and its fix
       lanes = S4;
       n = S4.length;
-      vis.run = span(u, 0, 0.05);
-      set(E.rBase, rBase(b === 0 ? 2 + span(p, 0.05, 0.6) * 8 : THU.length));
-      set(E.rCom, rCom(b <= 1 ? (b === 0 ? span(p, 0.4, 0.6) : 1) : 0.35, b <= 1 ? (b === 0 ? span(p, 0.4, 0.6) : 1) : b === 2 ? 0.35 * (1 - span(p, 0, 0.15)) : 0));
-      set(E.rJump, b >= 2 ? rJump(b === 2 ? span(p, 0.15, 0.8) : 1, b === 3 ? span(p, 0.3, 0.5) : 0) : '');
-    } else if (si === 5) {
-      // tampering: the knob jumps after every part; the stacks refill wider
+      const onRun = b === 0 || b >= 4;
+      vis.run = onRun ? span(u, 0, 0.05) : 0;
+      if (onRun) {
+        set(E.rBase, rBase(b === 0 ? 2 + span(p, 0.05, 0.6) * 8 : THU.length));
+        const w = b === 0 ? span(p, 0.4, 0.6) : b === 1 ? 1 : 0.35;
+        set(E.rCom, rCom(w, b === 0 ? w : b === 1 ? 0 : 0));
+        set(E.rJump, b >= 4 ? rJump(b === 4 ? span(p, 0.15, 0.8) : 1, b === 5 ? span(p, 0.3, 0.5) : 0) : '');
+        if (b === 1) xs.xH = rSys(1);
+      }
+      if (b === 2) xs.xF = cPat();
+      if (b === 3) xs.xG = cDem();
+      vis.xtra = b === 1 ? 1 : b === 2 || b === 3 ? span(p, 0, 0.08) : 0;
+    } else if (old === 5) {
+      // variation: tampering; the knob jumps after every part; the stacks refill wider
       chips = b <= 1;
       const part = Math.floor(clockS / 0.9);
       knobA = b <= 1 ? clamp(rnd(part + 5) * 2 - 1, -1, 1) * 1.6 : 0;
@@ -408,51 +528,64 @@ const STAGE = (() => {
       }
       vis.tamp = b >= 2 ? (b === 2 ? span(p, 0, 0.12) : 1) : 0;
       if (vis.tamp > 0.01) set(E.tamp, tampSvg(b === 2 ? span(p, 0.15, 0.6) : 1));
-    } else if (si === 6 || si === 7) {
+    } else if (old === 6 || old === 7) {
       lanes = S7;
-      if (si === 6) {
+      const first = old === 6;
+      // capability beats: 6: 0 compare, 1 the usage bar, 2 the bore, 3 Cp, 4 Cp is only the width
+      // 7: 0 Cpk, 1 the shifted bar, 2 Cpk of the bore, 3 the offset, 4 the targets, 5 Cpk 1,0 and below
+      const barBeat = first ? b === 1 : b === 1;
+      if (first) {
         gate = lerp(C.GATE4, C.GATE7, b === 0 ? span(p, 0.1, 0.5) : 1);
-        const k = b === 0 ? span(p, 0.45, 1) * 18 : b === 1 ? 18 + span(p, 0, 0.95) * (S7.length - 18) : S7.length;
+        const k = b === 0 ? span(p, 0.45, 1) * 18 : b === 1 ? 18 : b === 2 ? 18 + span(p, 0, 0.95) * (S7.length - 18) : S7.length;
         n = Math.floor(k);
         fr = k - n;
-        vis.hist = b >= 1 ? (b === 1 ? span(p, 0.5, 0.65) : 1) : 0;
+        vis.hist = b >= 2 ? (b === 2 ? span(p, 0.5, 0.65) : 1) : 0;
       } else {
         gate = C.GATE7;
         n = S7.length;
-        vis.hist = 1;
-        shift = b >= 2 ? -2 * (b === 2 ? span(p, 0.1, 0.45) : 1) : 0;
-        knobA = b === 2 ? -1.2 * span(p, 0.1, 0.45) : b === 3 ? -1.2 : 0;
+        vis.hist = barBeat ? 0 : 1;
+        shift = b >= 3 ? -2 * (b === 3 ? span(p, 0.1, 0.45) : 1) : 0;
+        knobA = b === 3 ? -1.2 * span(p, 0.1, 0.45) : b >= 4 ? -1.2 : 0;
       }
+      if (barBeat) { xs.xC = cUse(first ? 0 : 1, first ? 0 : span(p, 0.1, 0.5)); }
+      vis.xtra = barBeat ? span(p, 0, 0.08) : 0;
       if (vis.hist > 0.01) {
         const counts = countsOf(S7);
         const m = m7 + shift;
-        const moved = si === 7 && shift < -1.99;
+        const moved = !first && shift < -1.99;
         const big = (t) => txt(326, 46, t, 26, 'start', 'tl-big');
-        const title = si === 6 ? (b >= 2 ? big(`Cp ${dec(1.67, 2)}`) : null) : big(`Cpk ${moved ? dec(1.67, 2) : dec(1.17, 2)}`);
+        const title = first ? (b >= 3 ? big(`Cp ${dec(1.67, 2)}`) : null) : big(`Cpk ${moved ? dec(1.67, 2) : dec(1.17, 2)}`);
         set(E.hBase, hBase(counts, shift, C.MID - C.GATE7, C.MID + C.GATE7, lab7, HU7, title));
         set(E.hMean, hMean(m, dec(moved ? 30.02 : C.CAP.mean, 3), 158));
         set(E.hSig, '');
         set(E.hCurve, hCurve(m, s7, S7.length, HU7, 0));
-        if (si === 6) {
-          set(E.hCp, hCp(m, s7, C.MID - C.GATE7, C.MID + C.GATE7, b >= 2 ? (b === 2 ? span(p, 0.1, 0.3) : 1) : 0));
+        if (first) {
+          set(E.hCp, hCp(m, s7, C.MID - C.GATE7, C.MID + C.GATE7, b >= 3 ? (b === 3 ? span(p, 0.1, 0.3) : 1) : 0));
           set(E.hCpk, '');
           set(E.hPpm, '');
         } else {
           set(E.hCp, '');
-          set(E.hCpk, hCpk(m, s7, C.MID + C.GATE7, b === 3 ? 1 - span(p, 0, 0.12) : b === 0 ? span(p, 0.1, 0.3) : 1, moved ? dec(0.02, 3) : dec(0.014, 3)));
-          set(E.hPpm, b === 3 ? hPpm(span(p, 0.08, 0.2)) : '');
+          set(E.hCpk, hCpk(m, s7, C.MID + C.GATE7, b === 0 ? span(p, 0.1, 0.3) : b >= 4 ? 0 : 1, moved ? dec(0.02, 3) : dec(0.014, 3)));
+          set(E.hPpm, b >= 4 ? hPpm(b === 4 ? span(p, 0.08, 0.2) : 1, b === 5 ? 1 : 0) : '');
         }
       }
-    } else if (si === 8) {
+    } else if (old === 8) {
+      // capability: short term against overall, who asks for Ppk, wandering, the two fixes, how many parts
       lanes = S7;
       n = S7.length;
       gate = C.GATE7;
       shift = -2;
       knobA = -1.2;
-      vis.ppk = span(u, 0, 0.05);
-      set(E.pBase, pBase(b === 0 ? 1 + span(p, 0.1, 0.8) * 4 : 5));
-      set(E.pTot, b >= 1 ? pTot(b === 1 ? span(p, 0.1, 0.35) : 1) : '');
+      vis.ppk = b <= 2 ? span(u, 0, 0.05) : 0;
+      if (b <= 2) {
+        set(E.pBase, pBase(b === 0 ? 1 + span(p, 0.1, 0.8) * 4 : 5));
+        set(E.pTot, b >= 1 ? pTot(b === 1 ? span(p, 0.1, 0.35) : 1, b === 2 ? span(p, 0.1, 0.4) : 0) : '');
+      }
+      if (b === 3) xs.xD = cFix();
+      if (b === 4) xs.xE = cSize();
+      vis.xtra = b >= 3 ? span(p, 0, 0.08) : 0;
     }
+    for (const x of XS) set(E[x], xs[x] || '');
 
     // world parts
     const pr = partsSvg(lanes, n, fr);
@@ -463,10 +596,7 @@ const STAGE = (() => {
     set(E.chips, chips ? chipsSvg(clockS) : '');
     set(E.knobMark, knobMark(knobA));
     move(E.spindle, [-2.4 * micro, 0, 0]);
-    set(E.crateIn, crateIn(crateN));
+    set(E.crateIn, '');
     flag(E.lamp0, 'data-lit', true);
     for (const h of HUDS) { const a = Math.min(1, vis[h] || 0); show(E[h], a > 0.01); fade(E[h], a); }
   }
-
-  return { render };
-})();
