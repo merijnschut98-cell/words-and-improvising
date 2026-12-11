@@ -45,6 +45,50 @@ const PICTURES = {
       { label: L('16 seconds against a takt of 14', '16 seconden tegen een takt van 14') },
     ],
   },
+
+  // sensors: what each sensor sees
+  'eng.lines.sensors.table': {
+    kind: 'table',
+    head: [L('Sensor', 'Sensor'), L('Sees', 'Ziet')],
+    rows: [
+      [L('inductive sensor', 'inductieve sensor'), L('only metal', 'alleen metaal')],
+      [L('capacitive sensor', 'capacitieve sensor'), L('plastic, wood or liquid', 'kunststof, hout of vloeistof')],
+      [L('photoelectric sensor', 'foto-elektrische sensor'), L('light', 'licht')],
+      [L('camera', 'camera'), L('presence, position, colour and codes', 'aanwezigheid, positie, kleur en codes')],
+    ],
+  },
+
+  // sensors: proving a sensor with reference parts
+  'eng.lines.sensors.validate': {
+    kind: 'flow',
+    steps: [
+      { label: L('Build reference parts', 'Maak referentiedelen') },
+      { label: L('Run each one many times', 'Laat elk referentiedeel vaak langskomen') },
+      { label: L('every bad part is rejected and every good one accepted', 'elk fout deel wordt afgekeurd en elk goed deel goedgekeurd') },
+      { label: L('the control plan', 'het control plan') },
+    ],
+  },
+
+  // detection: the order of preference
+  'eng.lines.detection.order': {
+    kind: 'flow',
+    steps: [
+      { label: L('make the mistake impossible', 'maak de vergissing onmogelijk') },
+      { label: L('detect it at the station and stop', 'detecteer hem op het station en stop') },
+      { label: L('detect it later', 'detecteer hem later') },
+      { label: L('inspect last', 'met het oog keuren') },
+    ],
+  },
+
+  // detection: the reaction plan when a check fails
+  'eng.lines.detection.reaction': {
+    kind: 'flow',
+    steps: [
+      { label: L('stop', 'stoppen') },
+      { label: L('repair the check and verify it again', 'de check repareren en opnieuw verifiëren') },
+      { label: L('contain everything made since the last successful check', 'alles blokkeren (containment) wat sinds de laatste goede check is gemaakt') },
+    ],
+  },
 };
 
 // One casing rule for every picture: a table's headings and its first column, and each step of a flow, start with a capital.

@@ -592,7 +592,7 @@ export default {
       id: 'eng.lines.errors',
       gist: 'Poka-yoke catches a mistake before it becomes a defect; a stop is stronger than a warning.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.errors',
       title: 'Why people make mistakes, and poka-yoke',
       pre: [
         {
@@ -663,7 +663,7 @@ export default {
       id: 'eng.lines.pokayoke',
       gist: 'Prevention beats detection and detection beats final inspection; a sensor only counts if an interlock in the PLC blocks the next step.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.pokayoke',
       title: 'Error-proofing with sensors and fixtures',
       pre: [
         {
@@ -736,7 +736,10 @@ export default {
       id: 'eng.lines.sensors',
       gist: 'Choose a sensor by what physically separates good from bad, and validate it with reference parts for every failure mode, including the borderline.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.sensors.table', after: 1, alt: "Which sensor sees what: inductive only metal, capacitive also plastic, photoelectric light, camera several features." },
+        { id: 'eng.lines.sensors.validate', after: 'example', alt: "Proving a sensor: build reference parts, run them often, record the rejections, then into the control plan." },
+      ],
       title: 'Choosing and validating sensors for error-proofing',
       pre: [
         {
@@ -808,7 +811,10 @@ export default {
       id: 'eng.lines.detection',
       gist: 'Escapes are defects made times the share that is missed; a red rabbit proves every shift that a check still works.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.detection.order', after: 1, alt: "The order of preference: make it impossible, detect at the station and stop, detect later, inspect last." },
+        { id: 'eng.lines.detection.reaction', after: 3, alt: "The reaction plan: stop, repair and verify the check again, contain everything since the last good check." },
+      ],
       title: 'Error-proofing as a strategy: PFMEA, escapes and daily checks',
       pre: [
         {

@@ -592,7 +592,7 @@ export default {
       id: 'eng.lines.errors',
       gist: 'Poka-yoke vangt een vergissing voordat die een defect wordt; een stop is sterker dan een waarschuwing.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.errors',
       title: 'Waarom mensen zich vergissen, en poka-yoke',
       pre: [
         {
@@ -663,7 +663,7 @@ export default {
       id: 'eng.lines.pokayoke',
       gist: 'Voorkomen gaat boven detecteren en detecteren boven eindcontrole; een sensor telt pas als een interlock in de PLC de volgende stap blokkeert.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      film: 'eng.lines.pokayoke',
       title: 'Foutvrij maken met sensoren en mallen',
       pre: [
         {
@@ -736,7 +736,10 @@ export default {
       id: 'eng.lines.sensors',
       gist: 'Kies een sensor naar wat een goed en fout product fysiek onderscheidt, en valideer hem met referentiedelen voor elke faalwijze, ook het grensgeval.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.sensors.table', after: 1, alt: "Welke sensor wat ziet: inductief alleen metaal, capacitief ook kunststof, foto-elektrisch licht, camera meerdere kenmerken." },
+        { id: 'eng.lines.sensors.validate', after: 'example', alt: "Een sensor bewijzen: referentiedelen maken, vaak laten langskomen, afkeuring vastleggen, dan het control plan in." },
+      ],
       title: 'Sensoren kiezen en valideren voor foutvrij maken',
       pre: [
         {
@@ -808,7 +811,10 @@ export default {
       id: 'eng.lines.detection',
       gist: 'Escapes zijn gemaakte fouten maal het deel dat gemist wordt; een red rabbit bewijst elke dienst dat een check nog werkt.',
       figure: 'eng.lines.pokayoke',
-      film: 'eng.lines.errorproof',
+      pictures: [
+        { id: 'eng.lines.detection.order', after: 1, alt: "De volgorde van voorkeur: onmogelijk maken, op het station detecteren en stoppen, later detecteren, met het oog keuren." },
+        { id: 'eng.lines.detection.reaction', after: 3, alt: "Het reactieplan: stoppen, de check repareren en opnieuw verifiëren, alles sinds de laatste goede check blokkeren." },
+      ],
       title: 'Foutvrij maken als strategie: PFMEA, escapes en dagelijkse checks',
       pre: [
         {
