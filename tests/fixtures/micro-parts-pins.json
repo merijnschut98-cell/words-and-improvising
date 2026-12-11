@@ -476,6 +476,115 @@
       "priority",
       "law",
       "stick"
+    ],
+    "eng.switchgear.devices": [
+      "breaker",
+      "faultlevel",
+      "loadbreak",
+      "disconnector",
+      "capability"
+    ],
+    "eng.switchgear.ratings": [
+      "basics",
+      "faultvalues",
+      "making",
+      "rule",
+      "practice"
+    ],
+    "eng.switchgear.interruption": [
+      "arc",
+      "dc",
+      "life",
+      "practice"
+    ],
+    "eng.switchgear.faultlevel": [
+      "sources",
+      "typetest",
+      "knobs",
+      "retrofit",
+      "practice"
+    ],
+    "eng.switchgear.installations": [
+      "fields",
+      "rmu",
+      "sf6",
+      "arc",
+      "practice"
+    ],
+    "eng.switchgear.automation": [
+      "remote",
+      "indicators",
+      "selfheal",
+      "keystations",
+      "practice"
+    ],
+    "eng.switchgear.substation": [
+      "rails",
+      "couplers",
+      "battery",
+      "tripcircuit",
+      "practice"
+    ],
+    "eng.switchgear.sf6": [
+      "dates",
+      "exceptions",
+      "installed",
+      "mixed",
+      "register"
+    ],
+    "eng.switchgear.protection": [
+      "chain",
+      "overcurrent",
+      "earthfault",
+      "settings",
+      "practice"
+    ],
+    "eng.switchgear.selectivity": [
+      "nearest",
+      "grading",
+      "backup",
+      "fuses"
+    ],
+    "eng.switchgear.shortcircuit": [
+      "ohm",
+      "factor",
+      "impedance",
+      "sources",
+      "customers"
+    ],
+    "eng.switchgear.studies": [
+      "blinding",
+      "island",
+      "ridethrough",
+      "practice"
+    ],
+    "eng.switchgear.safety": [
+      "rules",
+      "why",
+      "standards",
+      "skilled",
+      "practice"
+    ],
+    "eng.switchgear.earthing": [
+      "indicator",
+      "detector",
+      "earthing",
+      "rating",
+      "practice"
+    ],
+    "eng.switchgear.bei": [
+      "sector",
+      "actions",
+      "handover",
+      "repeat",
+      "practice"
+    ],
+    "eng.switchgear.customer": [
+      "station",
+      "protection",
+      "inspection",
+      "old",
+      "practice"
     ]
   }
 }

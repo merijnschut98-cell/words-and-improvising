@@ -17,6 +17,12 @@
     "eng.fluids.pumps#r2": "hydraulic power sum (1,000 x 9.81 x 0.02 x 25 = 4.9 kW), now: what happens to the hydraulic power when the head doubles at the same flow (it doubles: power = density x g x flow x head)",
     "eng.fluids.speed#r0": "0.5 cubed x 40 kW = 5 kW affinity-law sum, now: what happens to the power at half speed (about an eighth, the cube law)",
     "eng.fluids.heat#r1": "7.6 kg per second cooling water sum (320 kW / (4.2 x 10 degrees)), now: what happens to the cooling water flow when the allowed temperature rise is three times as large (it falls to about a third: duty = mass flow x specific heat x rise)",
-    "eng.fluids.steam#r0": "720 kg per hour steam sum (410 kW at 2,050 kJ per kg, 3,600 s per hour), now: what happens to the steam use when the heat duty doubles at the same steam pressure (it doubles: each kg gives up the same latent heat)"
+    "eng.fluids.steam#r0": "720 kg per hour steam sum (410 kW at 2,050 kJ per kg, 3,600 s per hour), now: what happens to the steam use when the heat duty doubles at the same steam pressure (it doubles: each kg gives up the same latent heat)",
+    "eng.switchgear.devices#r0": "17.3 kA fault current sum (300 MVA at 10 kV), now: what a circuit breaker must be built for at its location (the fault level there, a few hundred MVA in a 10 kV network, not the load current)",
+    "eng.switchgear.installations#r0": "35.3 t CO2 sum (1.5 kg SF6 x 23,500), now: why a few kilos of SF6 weigh heavily for the climate (about 23,500 times CO2 per kilo)",
+    "eng.switchgear.automation#r0": "10,500 customer minutes sum (750 x 2 + 150 x 60), now: what remote switching does to the customer minutes of a ring fault (most customers back in minutes instead of one to two hours)",
+    "eng.switchgear.protection#r0": "600 A / 400 = 1.5 A current transformer sum, now: why a 400/1 A current transformer sits between cable and relay (it scales the cable current down to a safe standard value)",
+    "eng.switchgear.selectivity#r0": "0.3 + 0.3 + 0.3 = 0.9 s time-step sum, now: what stacking a time step on each level costs (the relay nearest the source waits longest, where the fault current is highest)",
+    "eng.switchgear.safety#r0": "1000 V low-voltage limit of NEN 3140, now: which standard applies to a 10 kV cable (NEN 3840, because NEN 3140 stops at 1,000 V AC)"
   }
 }
