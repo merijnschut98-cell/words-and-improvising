@@ -1481,6 +1481,33 @@
         ],
         "vtt": "src/content/courses/films/pm.devops.pipeline.en.vtt"
       }
+    },
+    "eng.moulding.tooling": {
+      "poster": "src/content/courses/films/eng.moulding.tooling.jpg",
+      "nl": {
+        "dur": 232.9,
+        "bytes": 4038499,
+        "scenes": [
+          0,
+          53.78,
+          88.68,
+          133.82,
+          199.82
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.tooling.nl.vtt"
+      },
+      "en": {
+        "dur": 237.2,
+        "bytes": 3989312,
+        "scenes": [
+          0,
+          52.47,
+          87.58,
+          134.72,
+          203.97
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.tooling.en.vtt"
+      }
     }
   }
 }

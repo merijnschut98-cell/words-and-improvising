@@ -44,7 +44,7 @@ const SHELL = [
   'src/content/courses/films/pm.agile.flowsteer.html', 'src/content/courses/films/pm.agile.board.html', 'src/content/courses/films/pm.agile.wip.html', 'src/content/courses/films/pm.agile.flowmetrics.html',
   'src/content/courses/films/pm.devops.pipeline.nl.vtt', 'src/content/courses/films/pm.devops.pipeline.en.vtt', 'src/content/courses/films/pm.devops.pipeline.jpg',
   'src/content/courses/films/eng.machining.turncell.html', 'src/content/courses/films/eng.machining.turnfinish.html', 'src/content/courses/films/eng.machining.cutting.html', 'src/content/courses/films/eng.machining.processes.html',
-  'src/content/courses/films/eng.moulding.fillers.html', 'src/content/courses/films/eng.moulding.polymers.html', 'src/content/courses/films/eng.moulding.mouldparts.html', 'src/content/courses/films/eng.moulding.tooling.html', 'src/content/courses/films/eng.moulding.setup.html', 'src/content/courses/films/eng.moulding.warpage.html', 'src/content/courses/films/eng.moulding.screw.html', 'src/content/courses/pictures/eng.moulding.js',
+  'src/content/courses/films/eng.moulding.fillers.html', 'src/content/courses/films/eng.moulding.polymers.html', 'src/content/courses/films/eng.moulding.mouldparts.html', 'src/content/courses/films/eng.moulding.tooling.html', 'src/content/courses/films/eng.moulding.tooling.nl.vtt', 'src/content/courses/films/eng.moulding.tooling.en.vtt', 'src/content/courses/films/eng.moulding.tooling.jpg', 'src/content/courses/films/eng.moulding.setup.html', 'src/content/courses/films/eng.moulding.warpage.html', 'src/content/courses/films/eng.moulding.screw.html', 'src/content/courses/pictures/eng.moulding.js',
 ];
 
 self.addEventListener('install', (e) => {
