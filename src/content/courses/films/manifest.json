@@ -1574,6 +1574,29 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.buffers.en.vtt"
       }
+    },
+    "eng.lines.robotbasics": {
+      "poster": "src/content/courses/films/eng.lines.robotbasics.jpg",
+      "nl": {
+        "dur": 128.6,
+        "bytes": 3445627,
+        "scenes": [
+          0,
+          29.93,
+          79.37
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotbasics.nl.vtt"
+      },
+      "en": {
+        "dur": 137,
+        "bytes": 3555420,
+        "scenes": [
+          0,
+          30.76,
+          82.95
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotbasics.en.vtt"
+      }
     }
   }
 }
