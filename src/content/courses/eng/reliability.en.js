@@ -42,12 +42,10 @@ export default {
           why: 'An overload is one load above the part’s strength; it does not build up over time, so it looks random. The others weaken the part step by step.',
         },
         {
-          q: 'A transformer’s hottest spot runs at 110 °C instead of 98 °C. Using the rule that paper ageing doubles for every 6 °C hotter, how many times faster does the insulation age?',
-          number: 4,
-          tolerance: 0.2,
-          unit: 'times',
-          hint: 'Count how many steps of 6 °C the temperature rose; each step doubles the ageing rate.',
-          why: '110 − 98 = 12 °C, two steps of 6 °C: 2 × 2 = 4 times faster.',
+          q: 'A transformer runs for a long time with its hot spot 12 °C above 98 °C. What follows for the paper insulation?',
+          options: ['The paper insulation ages as fast as at 98 °C, as the oil temperature decides', 'It ages about four times as fast: the rate doubles every 6 °C', 'It ages about twice as fast: the rate doubles once per 12 °C', 'It ages about twelve times as fast: one step for every degree'],
+          answer: 'It ages about four times as fast: the rate doubles every 6 °C',
+          why: 'Paper ageing roughly doubles for every 6 °C above 98 °C. Twelve degrees are two steps of 6 °C, so the rate doubles twice: about four times faster.',
         },
         {
           q: 'Why does the failure mechanism matter when you choose a maintenance task?',
@@ -177,12 +175,10 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A site’s trigger rule says: do an RCFA for any failure that costs more than €10,000. A pump failure caused 5 hours of downtime at €1,800 per hour, plus €2,500 of parts. What did the failure cost in total, in €?',
-          number: 11500,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Multiply the downtime hours by the cost per hour, then add the parts.',
-          why: '5 × €1,800 = €9,000 of downtime + €2,500 of parts = €11,500, so the trigger applies.',
+          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the second failure of that pump this year, and nobody was hurt. By the trigger rules, what applies?',
+          options: ['An RCFA is due: a repeat failure is a trigger by itself', 'No RCFA: it costs less than €10,000', 'No RCFA: it did not stop a bottleneck for more than four hours', 'Wait for a third failure: the trigger needs three in a year'],
+          answer: 'An RCFA is due: a repeat failure is a trigger by itself',
+          why: 'The triggers are a safety event, a cost above the agreed amount, a bottleneck stop over four hours, or any repeat failure. Cost and stop time stay below the limits here, but a repeat failure triggers an RCFA by itself.',
         },
         {
           q: 'In PROACT terms, what kind of root is “the coupling was fitted without alignment”?',
@@ -252,12 +248,10 @@ export default {
       said: 'What engineers say: “Beta 2.3 on five failures? Show me the interval before you show me a replacement interval.”',
       recall: [
         {
-          q: 'Nine pumps all failed; the failure ages are sorted from short to long. Using Bernard’s approximation, what is the median rank of the second failure, in %?',
-          number: 18.1,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'Subtract 0.3 from the order number, add 0.4 to the sample size, divide the two and make it a percentage.',
-          why: '(2 − 0.3) ÷ (9 + 0.4) = 1.7 ÷ 9.4 = 0.181, so 18.1%.',
+          q: 'The failure ages are sorted, given median ranks and plotted on Weibull paper as a straight line. What do you read off that line?',
+          options: ['Eta from the slope, beta from the age at 63.2%', 'Beta from the slope, eta from the age at 63.2%', 'Beta from the slope, the B10 life from the age at 63.2%', 'Beta from the first failure age, eta from the last'],
+          answer: 'Beta from the slope, eta from the age at 63.2%',
+          why: 'On Weibull paper the slope of the line is beta, and the age where the line crosses 63.2% is eta. B10 is read at 10%.',
         },
         {
           q: 'A part has eta = 10,000 hours and beta = 1 (random failure). What is its B10 life, in hours?',
@@ -398,12 +392,10 @@ export default {
       said: 'What engineers say: “If the cause column just says ‘wear’, we haven’t finished. Wear of what, from what?”',
       recall: [
         {
-          q: 'An FMEA line scores severity 7, occurrence 5 and detection 6. The team adds a sensor that lowers detection to 2. What is the new RPN?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Multiply severity by occurrence and by the new detection score.',
-          why: 'RPN = 7 × 5 × 2 = 70, down from 7 × 5 × 6 = 210. Severity stays 7: only a design change lowers it.',
+          q: 'An FMEA scores severity, occurrence and detection, and a low detection score means the mode is easy to catch. The team adds a sensor that catches one failure mode early. What happens to that line?',
+          options: ['The RPN falls, because the severity score falls with it', 'The RPN falls through the detection score; severity stays', 'The RPN stays, as a sensor changes the cause, not the score', 'The RPN rises, since the sensor adds one more part that can fail'],
+          answer: 'The RPN falls through the detection score; severity stays',
+          why: 'A sensor makes the mode easier to detect, so the detection score drops and the RPN with it. What the failure does when it happens, the severity, does not change.',
         },
         {
           q: 'What does an FMECA add to an FMEA?',
@@ -482,12 +474,10 @@ export default {
           why: '0.97 × 0.97 × 0.97 × 0.97 = 0.885, so about 88.5%.',
         },
         {
-          q: 'A standby generator fails at random with an MTBF of 8 years and is tested once a year. Using unavailability ≈ test interval ÷ (2 × MTBF), how much of the time is it unable to start, in %?',
-          number: 6.25,
-          tolerance: 0.2,
-          unit: '%',
-          hint: 'Divide the test interval by twice the MTBF, both in years, then turn the result into a percentage.',
-          why: '1 ÷ (2 × 8) = 1 ÷ 16 = 0.0625, so 6.25% of the time.',
+          q: 'A standby generator is tested once a year. Its test interval is cut to once every six months, and nothing else changes. What happens to its average unavailability?',
+          options: ['It halves: unavailability goes with the test interval', 'It stays the same: the test interval does not matter, the MTBF decides', 'It falls to a quarter: it goes with the interval squared', 'It drops to zero, since failures are then found in time'],
+          answer: 'It halves: unavailability goes with the test interval',
+          why: 'Average unavailability is about the test interval ÷ (2 × MTBF), so halving the interval halves it. Testing more often lowers it, but each test wears the equipment and can leave a setting wrong.',
         },
         {
           q: 'Two pumps are in parallel, so that one can always run. Which of these is the biggest threat to that pair?',
@@ -558,12 +548,10 @@ export default {
           why: '0.005 × €4,000,000 = €20,000 a year.',
         },
         {
-          q: 'An intervention costs €200,000; spread over its life, its equivalent annual cost is 5% of the price. It cuts a risk from €18,000 to €3,000 a year. What is the net benefit per year, in €?',
-          number: 5000,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Work out the risk removed per year, then subtract the yearly cost of the intervention.',
-          why: 'Risk removed: €18,000 − €3,000 = €15,000. Yearly cost: €200,000 × 0.05 = €10,000. Net benefit: €5,000 a year.',
+          q: 'An intervention on a cable section is considered. By the decision rule of monetised risk, which two numbers are compared?',
+          options: ['The risk before the intervention against the price of the intervention', 'The risk removed each year against the yearly cost of the intervention', 'The risk that remains afterwards against the repair cost of one failure', 'The consequence of one failure against the equivalent annual cost'],
+          answer: 'The risk removed each year against the yearly cost of the intervention',
+          why: 'Intervene when the risk removed each year is larger than the yearly cost of the intervention, with the price spread over the life as an equivalent annual cost.',
         },
         {
           q: 'A safety risk on a plant is higher than the company wants. What does the ALARP principle ask the company to do?',
@@ -624,12 +612,10 @@ export default {
       said: 'What engineers say: “The compressor’s fine, it’s running. — Yes, but the machines need six and a half bar and they’re getting six. That’s a failure.”',
       recall: [
         {
-          q: 'A pump can deliver 150 m³/h; the process needs 120 m³/h. How big is the margin, as a percentage of the standard?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Subtract the standard from the capability, then divide by the standard.',
-          why: '(150 − 120) ÷ 120 = 30 ÷ 120 = 0.25, so 25%.',
+          q: 'A new pump can at best deliver 100 m³/h, while the process needs 120 m³/h. What kind of problem is that?',
+          options: ['A maintenance problem: inspect the pump more often', 'A maintenance problem: a better lubrication routine', 'A design or capacity problem: a larger pump is needed', 'An operations problem: run the pump longer per shift'],
+          answer: 'A design or capacity problem: a larger pump is needed',
+          why: 'If capability is below the performance standard from day one, no maintenance can fix it. Maintenance only keeps capability above the standard as the pump wears; this is a design or capacity problem.',
         },
         {
           q: 'A pump still runs but delivers 90 m³/h, where the users need 120 m³/h. What is this?',
@@ -873,12 +859,10 @@ export default {
           why: '840 ÷ 1,200 = 0.70, so 70%. The other 30% are candidates for review.',
         },
         {
-          q: 'A maintenance budget of €5.0 million is cut by 10% a year for three years in a row. What is the budget after the third cut, in € million?',
-          number: 3.645,
-          tolerance: 0.01,
-          unit: '€ million',
-          hint: 'Multiply the starting budget by 0.9 once for each year.',
-          why: '5.0 × 0.9 × 0.9 × 0.9 = 5.0 × 0.729 = €3.645 million, 27% lower, not 30%.',
+          q: 'A packaging group cut its maintenance budget by 10% a year for three years, while breakdowns are rising. Before deciding on the next budget, what is the best thing to check?',
+          options: ['What the unreliability costs now, compared with three years ago', 'Which plant has the lowest maintenance cost per asset', 'Whether the plant managers stayed within their cut budgets', 'Whether the cuts will show up in the next ISO 55001 audit'],
+          answer: 'What the unreliability costs now, compared with three years ago',
+          why: 'A budget is judged on the cost of unreliability, not on maintenance cost alone. Comparing it with three years ago shows whether the cuts saved money or only moved the cost to breakdowns.',
         },
       ],
       situation: {
@@ -936,12 +920,10 @@ export default {
           why: '4 ÷ 500 unit-years = 0.008 per year, so 0.8% a year (MTBF 125 years).',
         },
         {
-          q: 'A motor fails at random with an MTBF of 10 years. What is the chance it runs one year without failing, in %?',
-          number: 90.5,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'Use R = e to the power of minus the time divided by the MTBF.',
-          why: 'R = e^(−1 ÷ 10) = e^(−0.1) = 0.905, so about 90.5%.',
+          q: 'A motor fails at random with an MTBF of 10 years. Which statement about a single year of running is closest?',
+          options: ['About 1 in 10 motors runs the year without failing', 'About 9 in 10 motors run the year without failing', 'About half the motors run the year without failing, as 10 years is the median life', 'About 99 in 100 motors run the year without failing, as 10 years is a long life'],
+          answer: 'About 9 in 10 motors run the year without failing',
+          why: 'For a short time R ≈ 1 − t ÷ MTBF = 1 − 1 ÷ 10, so about 90% run the year without failing. MTBF is not a median life: at t = MTBF only about 37% are still running.',
         },
         {
           q: 'Failures are random (constant failure rate). What share of units is still running at an age equal to the MTBF?',
@@ -1009,12 +991,10 @@ export default {
           why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0.9804, so 98.04%.',
         },
         {
-          q: 'A bottleneck press fails 5 times a year, each time down for 12 hours, at €900 of lost margin per hour. What does that downtime cost per year, in €?',
-          number: 54000,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Multiply the failures per year by the hours down per failure and by the cost per hour.',
-          why: '5 × 12 hours × €900 = €54,000 a year.',
+          q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of its downtime?',
+          options: ['At the full margin per hour, as on a bottleneck', 'At zero, since downtime on that press costs nothing', 'Mostly as overtime to catch up, not as lost margin', 'At the technician’s hourly rate for the repair'],
+          answer: 'Mostly as overtime to catch up, not as lost margin',
+          why: 'The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line. Elsewhere it is mostly overtime to catch up.',
         },
         {
           q: 'What does operational availability count that inherent availability leaves out?',

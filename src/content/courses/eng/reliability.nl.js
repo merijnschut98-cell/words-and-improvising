@@ -42,12 +42,10 @@ export default {
           why: 'Overbelasting is één belasting boven de sterkte van het onderdeel; die bouwt niet op in de tijd en lijkt daardoor willekeurig. De andere verzwakken het onderdeel stap voor stap.',
         },
         {
-          q: 'Het heetste punt van een transformator draait op 110 °C in plaats van 98 °C. Met de regel dat papierveroudering per 6 °C warmer verdubbelt: hoeveel keer sneller veroudert de isolatie?',
-          number: 4,
-          tolerance: 0.2,
-          unit: 'keer',
-          hint: 'Tel hoeveel stappen van 6 °C de temperatuur steeg; elke stap verdubbelt de verouderingssnelheid.',
-          why: '110 − 98 = 12 °C, twee stappen van 6 °C: 2 × 2 = 4 keer sneller.',
+          q: 'Een transformator draait lange tijd met zijn heetste punt 12 °C boven 98 °C. Wat betekent dat voor de papierisolatie?',
+          options: ['Ze veroudert ongeveer even snel als bij 98 °C; de olietemperatuur beslist', 'Ze veroudert ongeveer vier keer zo snel: de snelheid verdubbelt per 6 °C', 'Ze veroudert ongeveer twee keer zo snel: de snelheid verdubbelt per 12 °C', 'Ze veroudert ongeveer twaalf keer zo snel: één stap per graad'],
+          answer: 'Ze veroudert ongeveer vier keer zo snel: de snelheid verdubbelt per 6 °C',
+          why: 'Papierveroudering verdubbelt ruwweg per 6 °C boven 98 °C. Twaalf graden zijn twee stappen van 6 °C, dus de snelheid verdubbelt twee keer: ongeveer vier keer sneller.',
         },
         {
           q: 'Waarom doet het faalmechanisme ertoe als je een onderhoudstaak kiest?',
@@ -177,12 +175,10 @@ export default {
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
-          q: 'De triggerregel van een site zegt: doe een RCFA bij elke storing die meer dan €10.000 kost. Een pompstoring gaf 5 uur stilstand à €1.800 per uur, plus €2.500 aan onderdelen. Wat kostte de storing in totaal, in €?',
-          number: 11500,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Vermenigvuldig de uren stilstand met de kosten per uur en tel de onderdelen erbij op.',
-          why: '5 × €1.800 = €9.000 stilstand + €2.500 onderdelen = €11.500, dus de trigger geldt.',
+          q: 'Een pompstoring legt een niet-knelpuntunit 3 uur stil en kost in totaal €6.000; de kostentrigger van de site is €10.000. Het is de tweede storing van die pomp dit jaar en niemand raakte gewond. Wat geldt volgens de triggerregels?',
+          options: ['Een RCFA is nodig: een herhaalstoring is zelf al een trigger', 'Geen RCFA: het kost minder dan €10.000', 'Geen RCFA: het legde geen knelpunt langer dan vier uur stil', 'Wacht op een derde storing: de trigger vraagt er drie in een jaar'],
+          answer: 'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
+          why: 'De triggers zijn een veiligheidsincident, kosten boven het afgesproken bedrag, een knelpuntstop van meer dan vier uur, of elke herhaalstoring. Kosten en stilstand blijven hier onder de grens, maar een herhaalstoring is zelf al een trigger voor een RCFA.',
         },
         {
           q: 'Wat voor oorzaak is “de koppeling is gemonteerd zonder uit te lijnen” in PROACT-termen?',
@@ -252,12 +248,10 @@ export default {
       said: 'Wat engineers zeggen: “Bèta 2,3 op vijf storingen? Laat me eerst het interval zien, dan pas een vervanginterval.”',
       recall: [
         {
-          q: 'Negen pompen zijn allemaal uitgevallen; de faalleeftijden staan van kort naar lang. Wat is volgens de benadering van Bernard de mediaanrang van de tweede storing, in %?',
-          number: 18.1,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'Trek 0,3 af van het volgnummer, tel 0,4 op bij de steekproefgrootte, deel die twee en maak er een percentage van.',
-          why: '(2 − 0,3) ÷ (9 + 0,4) = 1,7 ÷ 9,4 = 0,181, dus 18,1%.',
+          q: 'De faalleeftijden zijn gesorteerd, van mediaanrangen voorzien en als rechte lijn op Weibull-papier gezet. Wat lees je van die lijn af?',
+          options: ['Èta uit de helling, bèta uit de leeftijd bij 63,2%', 'Bèta uit de helling, èta uit de leeftijd bij 63,2%', 'Bèta uit de helling, de B10-levensduur uit de leeftijd bij 63,2%', 'Bèta uit de eerste faalleeftijd, èta uit de laatste'],
+          answer: 'Bèta uit de helling, èta uit de leeftijd bij 63,2%',
+          why: 'Op Weibull-papier is de helling van de lijn bèta, en de leeftijd waarop de lijn 63,2% kruist is èta. B10 lees je af bij 10%.',
         },
         {
           q: 'Een onderdeel heeft èta = 10.000 uur en bèta = 1 (willekeurige uitval). Wat is de B10-levensduur, in uren?',
@@ -398,12 +392,10 @@ export default {
       said: 'Wat engineers zeggen: “Als er bij oorzaak alleen ‘slijtage’ staat, zijn we nog niet klaar. Slijtage van wat, waardoor?”',
       recall: [
         {
-          q: 'Een FMEA-regel scoort ernst 7, kans op optreden 5 en detectie 6. Het team plaatst een sensor die de detectie verlaagt naar 2. Wat is de nieuwe RPN?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Vermenigvuldig ernst met kans op optreden en met de nieuwe detectiescore.',
-          why: 'RPN = 7 × 5 × 2 = 70, omlaag van 7 × 5 × 6 = 210. De ernst blijft 7: alleen een ontwerpwijziging verlaagt die.',
+          q: 'Een FMEA scoort ernst, kans op optreden en detectie, en een lage detectiescore betekent dat de faalwijze makkelijk te vangen is. Het team plaatst een sensor die één faalwijze vroeg vangt. Wat gebeurt er met die regel?',
+          options: ['De RPN daalt, omdat de ernstscore van de faalwijze mee daalt', 'De RPN daalt via de detectiescore; de ernst blijft gelijk', 'De RPN blijft gelijk, want een sensor verandert de oorzaak, niet de score', 'De RPN stijgt, omdat de sensor een extra onderdeel toevoegt dat kan falen'],
+          answer: 'De RPN daalt via de detectiescore; de ernst blijft gelijk',
+          why: 'Een sensor maakt de faalwijze makkelijker te detecteren, dus de detectiescore daalt en de RPN mee. Wat de storing doet als hij optreedt, de ernst, verandert niet.',
         },
         {
           q: 'Wat voegt een FMECA toe aan een FMEA?',
@@ -482,12 +474,10 @@ export default {
           why: '0,97 × 0,97 × 0,97 × 0,97 = 0,885, dus ongeveer 88,5%.',
         },
         {
-          q: 'Een noodstroomaggregaat faalt willekeurig met een MTBF van 8 jaar en wordt eens per jaar getest. Met onbeschikbaarheid ≈ testinterval ÷ (2 × MTBF): hoeveel van de tijd kan hij niet starten, in %?',
-          number: 6.25,
-          tolerance: 0.2,
-          unit: '%',
-          hint: 'Deel het testinterval door twee keer de MTBF, allebei in jaren, en maak er een percentage van.',
-          why: '1 ÷ (2 × 8) = 1 ÷ 16 = 0,0625, dus 6,25% van de tijd.',
+          q: 'Een noodstroomaggregaat wordt eens per jaar getest. Het testinterval gaat naar eens per half jaar en verder verandert er niets. Wat gebeurt er met zijn gemiddelde onbeschikbaarheid?',
+          options: ['Ze halveert: de onbeschikbaarheid gaat mee met het testinterval', 'Ze blijft gelijk: het testinterval maakt niet uit, de MTBF beslist', 'Ze daalt naar een kwart: ze gaat mee met het interval in het kwadraat', 'Ze daalt naar nul, omdat storingen dan op tijd worden gevonden'],
+          answer: 'Ze halveert: de onbeschikbaarheid gaat mee met het testinterval',
+          why: 'De gemiddelde onbeschikbaarheid is ongeveer het testinterval ÷ (2 × MTBF), dus een half zo lang interval halveert haar. Vaker testen verlaagt haar, maar elke test slijt de installatie en kan een instelling verkeerd achterlaten.',
         },
         {
           q: 'Twee pompen staan parallel, zodat er altijd één kan draaien. Welke van deze is de grootste bedreiging voor dat paar?',
@@ -558,12 +548,10 @@ export default {
           why: '0,005 × €4.000.000 = €20.000 per jaar.',
         },
         {
-          q: 'Een ingreep kost €200.000; over zijn levensduur gespreid zijn de equivalente jaarkosten 5% van de prijs. Hij verlaagt een risico van €18.000 naar €3.000 per jaar. Wat is het netto voordeel per jaar, in €?',
-          number: 5000,
-          tolerance: 100,
-          unit: '€',
-          hint: 'Bereken het risico dat per jaar wegvalt en trek daar de jaarkosten van de ingreep van af.',
-          why: 'Weggenomen risico: €18.000 − €3.000 = €15.000. Jaarkosten: €200.000 × 0,05 = €10.000. Netto voordeel: €5.000 per jaar.',
+          q: 'Een ingreep aan een kabelsectie wordt overwogen. Welke twee getallen vergelijk je volgens de beslisregel van risico in euro’s?',
+          options: ['Het risico vóór de ingreep met de prijs van de ingreep', 'Het risico dat per jaar wegvalt met de jaarkosten van de ingreep', 'Het risico dat overblijft met de reparatiekosten van één storing', 'Het gevolg van één storing met de equivalente jaarkosten'],
+          answer: 'Het risico dat per jaar wegvalt met de jaarkosten van de ingreep',
+          why: 'Grijp in als het risico dat per jaar wegvalt groter is dan de jaarkosten van de ingreep, met de prijs over de levensduur gespreid als equivalente jaarkosten.',
         },
         {
           q: 'Een veiligheidsrisico op een installatie is hoger dan het bedrijf wil. Wat vraagt het ALARP-principe dat het bedrijf doet?',
@@ -624,12 +612,10 @@ export default {
       said: 'Wat engineers zeggen: “De compressor is prima, hij draait. — Ja, maar de machines hebben zesenhalve bar nodig en ze krijgen er zes. Dat is een storing.”',
       recall: [
         {
-          q: 'Een pomp kan 150 m³/h leveren; het proces heeft 120 m³/h nodig. Hoe groot is de marge, als percentage van de eis?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Trek de eis af van de capaciteit en deel door de eis.',
-          why: '(150 − 120) ÷ 120 = 30 ÷ 120 = 0,25, dus 25%.',
+          q: 'Een nieuwe pomp kan op zijn best 100 m³/h leveren, terwijl het proces 120 m³/h nodig heeft. Wat voor probleem is dat?',
+          options: ['Een onderhoudsprobleem: de pomp vaker inspecteren', 'Een onderhoudsprobleem: een betere smeerroute', 'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig', 'Een bedieningsprobleem: de pomp langer laten draaien per dienst'],
+          answer: 'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
+          why: 'Ligt de capaciteit vanaf dag één onder de prestatie-eis, dan kan geen onderhoud dat oplossen. Onderhoud houdt de capaciteit alleen boven de eis terwijl de pomp slijt; dit is een ontwerp- of capaciteitsprobleem.',
         },
         {
           q: 'Een pomp draait nog, maar levert 90 m³/h waar de gebruikers 120 m³/h nodig hebben. Wat is dit?',
@@ -873,12 +859,10 @@ export default {
           why: '840 ÷ 1.200 = 0,70, dus 70%. De andere 30% zijn kandidaten voor een doorlichting.',
         },
         {
-          q: 'Een onderhoudsbudget van €5,0 miljoen wordt drie jaar achter elkaar met 10% per jaar gekort. Wat is het budget na de derde korting, in miljoen euro?',
-          number: 3.645,
-          tolerance: 0.01,
-          unit: 'miljoen €',
-          hint: 'Vermenigvuldig het beginbudget voor elk jaar één keer met 0,9.',
-          why: '5,0 × 0,9 × 0,9 × 0,9 = 5,0 × 0,729 = €3,645 miljoen, 27% lager, niet 30%.',
+          q: 'Een verpakkingsgroep kortte drie jaar lang het onderhoudsbudget met 10% per jaar, terwijl de storingen toenemen. Wat controleer je het best voordat je het volgende budget vaststelt?',
+          options: ['Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden', 'Welke fabriek de laagste onderhoudskosten per asset heeft', 'Of de fabrieksdirecteuren binnen hun gekorte budgetten bleven', 'Of de kortingen in de volgende ISO 55001-audit zichtbaar worden'],
+          answer: 'Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden',
+          why: 'Een budget beoordeel je op de kosten van onbetrouwbaarheid, niet alleen op onderhoudskosten. De vergelijking met drie jaar geleden laat zien of de kortingen geld bespaarden of de kosten alleen naar storingen verschoven.',
         },
       ],
       situation: {
@@ -936,12 +920,10 @@ export default {
           why: '4 ÷ 500 unitjaren = 0,008 per jaar, dus 0,8% per jaar (MTBF 125 jaar).',
         },
         {
-          q: 'Een motor valt willekeurig uit met een MTBF van 10 jaar. Hoe groot is de kans dat hij een jaar zonder storing draait, in %?',
-          number: 90.5,
-          tolerance: 0.3,
-          unit: '%',
-          hint: 'Gebruik R = e tot de macht min de tijd gedeeld door de MTBF.',
-          why: 'R = e^(−1 ÷ 10) = e^(−0,1) = 0,905, dus ongeveer 90,5%.',
+          q: 'Een motor valt willekeurig uit met een MTBF van 10 jaar. Welke uitspraak over één jaar draaien klopt het best?',
+          options: ['Ongeveer 1 op 10 motoren draait het jaar zonder storing', 'Ongeveer 9 op 10 motoren draaien het jaar zonder storing', 'Ongeveer de helft draait het jaar zonder storing, want 10 jaar is de mediane levensduur', 'Ongeveer 99 op 100 draaien het jaar zonder storing, want 10 jaar is lang'],
+          answer: 'Ongeveer 9 op 10 motoren draaien het jaar zonder storing',
+          why: 'Voor een korte tijd is R ≈ 1 − t ÷ MTBF = 1 − 1 ÷ 10, dus ongeveer 90% draait het jaar zonder storing. MTBF is geen mediane levensduur: bij t = MTBF draait nog maar ongeveer 37%.',
         },
         {
           q: 'De uitval is willekeurig (constante faalkans). Welk deel van de units draait nog op een leeftijd gelijk aan de MTBF?',
@@ -1009,12 +991,10 @@ export default {
           why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0,9804, dus 98,04%.',
         },
         {
-          q: 'Een pers op de bottleneck valt 5 keer per jaar uit, elke keer 12 uur stil, à €900 gemiste marge per uur. Wat kost die stilstand per jaar, in €?',
-          number: 54000,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Vermenigvuldig de storingen per jaar met de uren stil per storing en met de kosten per uur.',
-          why: '5 × 12 uur × €900 = €54.000 per jaar.',
+          q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van zijn stilstand?',
+          options: ['Tegen de volle marge per uur, zoals op een bottleneck', 'Tegen nul, want stilstand van die pers kost niets', 'Vooral als overwerk om in te halen, niet als gemiste marge', 'Tegen het uurtarief van de monteur voor de reparatie'],
+          answer: 'Vooral als overwerk om in te halen, niet als gemiste marge',
+          why: 'De kosten per uur zijn alleen gemiste marge waar echt productie verloren gaat, op een bottleneck of een uitverkochte lijn. Elders is het vooral overwerk om in te halen.',
         },
         {
           q: 'Wat telt operationele beschikbaarheid mee dat inherente beschikbaarheid weglaat?',
