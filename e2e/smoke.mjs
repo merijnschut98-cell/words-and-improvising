@@ -3561,8 +3561,12 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   // Speaking home: above the first band; the one filled button stays.
   await p.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await p.locator('.speak-home').waitFor();
-  await greeting('speaking home', '.speak-home');
-  if (await p.locator('.speak-home .guide-greeting[data-line="intro"]').count()) throw new Error('the introduction came twice');
+  // Unslop phase 4: on the speaking home Andon speaks only with the goal line, small, with no bubble and no introduction.
+  if (await p.locator('.speak-home .guide-greeting').count()) throw new Error('speaking home: Andon with nothing to say');
+  await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: { ...a.state.xpDays, [a.today()]: 5 } }); a.go('home'); });
+  await p.locator('.speak-home .guide-greeting .goal-line').waitFor();
+  if (await p.locator('.speak-home .guide-say, .speak-home [data-line="intro"]').count()) throw new Error('speaking home: a bubble or an introduction');
+  await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: {} }); a.go('home'); });
   await onePrimary(p, 'speaking home with Andon');
   await both('andon-home');
   // Projects home: above the map card, and "Your next step" is the first block under him (12 Dec).

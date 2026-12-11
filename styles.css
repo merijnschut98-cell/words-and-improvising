@@ -194,18 +194,8 @@ h1.round-title { margin: 0; }
 .file-btn .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .file-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .import-confirm { margin: 12px 0 0; }
-/* The daily lesson: the speaking home's one secondary card, outlined (only Today is filled). */
-.btn-hero {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%;
-  padding: 16px 16px; text-align: left; border-radius: var(--radius);
-  background: var(--card); color: var(--heading); border-color: var(--border-subtle); box-shadow: var(--shadow-card);
-}
-@media (hover: hover) { .btn-hero:hover:not(:disabled) { border-color: var(--accent); } }
-.btn-hero .hero-title { font-size: var(--text-md); }
 /* One icon per row: 18 px, in the text colour of its row. Petrol is for the next step and the selection. */
 .card-icons .ico, .start-subject .ico, .hero-title .ico, .rw-entry-title .ico { width: 18px; height: 18px; }
-.btn-hero .hero-title .ico { color: var(--muted); }
-.btn-hero .hero-sub { color: var(--muted); opacity: 1; }
 .hero-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; letter-spacing: var(--tracking-tight); display: flex; align-items: center; gap: 4px; }
 .hero-sub { font-weight: 400; opacity: 0.85; font-size: var(--text-base); }
 
@@ -423,7 +413,6 @@ audio { width: 100%; margin-top: 4px; }
 .week-card .focus + .btn { margin-top: 8px; }
 
 /* Live conversation */
-.convo-card { width: 100%; }
 .chat { display: flex; flex-direction: column; gap: 8px; }
 .msg { max-width: 85%; padding: 8px 16px; border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.4; animation: vp-rise var(--motion-base) var(--ease-entrance) both; }
 .msg-partner { align-self: flex-start; background: var(--card); border: 1px solid var(--border-subtle); border-bottom-left-radius: var(--radius-sm); }
@@ -433,11 +422,6 @@ audio { width: 100%; margin-top: 4px; }
 .small-live { min-height: 64px; }
 .mic.recording { background: var(--accent-fill); }
 
-/* Boss round: the navy end of the ramp, as a deliberate second fill. */
-.boss-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; padding: 16px 20px; text-align: left;
-  border-radius: var(--radius-lg); background: var(--secondary-fill); color: var(--bone);
-}
 
 /* Modifiers */
 .modifier-chip { margin: 8px 0 4px; padding: 8px 12px; border-radius: var(--radius-sm); text-align: left; display: flex; flex-direction: column; gap: 4px;
@@ -468,7 +452,6 @@ audio { width: 100%; margin-top: 4px; }
 .freezes { margin-left: 8px; font-size: var(--text-sm); color: var(--accent-dark); }
 .break-card { display: flex; gap: 8px; align-items: flex-start; background: var(--card); }
 .break-card p { margin: 0; flex: 1; }
-.quick-btn { width: 100%; }
 
 /* Quests */
 .quest-card .card-title { margin: 0; }
@@ -553,10 +536,6 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .listen-statement { font-style: italic; }
 
 /* Spaced re-attempts */
-.review-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; padding: 16px 20px; border-radius: var(--radius-lg);
-  border: 0; color: var(--bone); text-align: left; background: var(--accent-fill); font: inherit; cursor: pointer;
-}
 
 /* Adaptive lesson */
 .reason-chip { margin: 8px 0 0; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--tint); color: var(--ink); font-weight: 500; }
@@ -574,9 +553,6 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .rw-event + .rw-event { border-top: 1px solid var(--border-subtle); padding-top: 8px; margin-top: 8px; }
 .rw-event p, .rw-home p { margin: 0; }
 .rw-actions { display: flex; gap: 8px; flex: none; align-items: center; }
-.rw-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; text-align: left; padding: 16px 16px; border-radius: var(--radius); border: 1px solid var(--accent); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
-.rw-card-title { font-weight: 600; color: var(--heading); }
-.rw-invite { width: 100%; }
 .realweek select, .realweek input[type="date"], .text-input { width: 100%; box-sizing: border-box; padding: 12px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--card); color: var(--ink); font: inherit; margin-bottom: 8px; }
 .rw-learned + .rw-learned { border-top: 1px solid var(--border-subtle); padding-top: 8px; }
 .rw-learned p { margin: 4px 0; overflow-wrap: anywhere; }
@@ -645,9 +621,6 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 /* Today: one next thing */
 .today-card { border-color: var(--border-subtle); }
 .today-label { margin: 0; }
-.today-what { font-family: var(--font-display); margin: 8px 0 4px; font-size: var(--text-lg); font-weight: 600; color: var(--heading); letter-spacing: var(--tracking-tight); line-height: 1.25; }
-.today-what .ico { color: var(--muted); }
-.today-go { width: 100%; margin-top: 8px; }
 /* Every disclosure: one chevron, pointing right when closed and down when open. */
 details > summary { cursor: pointer; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
@@ -666,13 +639,40 @@ details[open] > summary::before { transform: rotate(45deg); }
   font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; letter-spacing: var(--tracking-tight);
   color: var(--heading); margin: 0; line-height: var(--leading-snug); text-transform: none;
 }
-.band .programme-card .btn { width: 100%; }
-.band .programme-card .prog-stop { width: auto; }
-.band .rw-entry, .band .lb-entry { margin-top: 0; }
-/* Single cards in a band read as rows: icon left, name and line beside it. */
-.band .convo-card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 4px; align-items: center; padding: 12px 16px; }
-.band .convo-card .drill-icon { grid-row: span 2; }
-.band .programme-card .prog-intro { margin: 4px 0 8px; }
+/* Speaking home cards (unslop phase 4, F1): two card types and a fold. An action card is a title, one line
+   and one button. A row is one tap: icon, label, a line of meta and a chevron. Petrol marks only the next step. */
+.action-card { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.action-title { margin: 0; font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.25; color: var(--heading); }
+.action-line { margin: 0; font-size: var(--text-base); }
+.action-card .btn { width: 100%; }
+.action-card .rw-actions { width: 100%; }
+.action-card .rw-actions .btn-ghost { flex: 1; }
+.action-card .rw-actions .btn-quiet { width: auto; }
+.today-what { font-size: var(--text-lg); }
+.today-what .ico { color: var(--muted); }
+.row-card {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px; align-items: center; column-gap: 12px; width: 100%; min-height: 48px; padding: 12px 16px;
+  text-align: left; border: 1px solid var(--border-subtle); border-radius: var(--radius); background: var(--card); color: var(--heading); box-shadow: var(--shadow-card); font: inherit; cursor: pointer;
+}
+@media (hover: hover) { .row-card:hover:not(:disabled) { border-color: var(--accent); } }
+.row-card:disabled { opacity: 0.5; cursor: default; }
+.row-icon { display: inline-flex; color: var(--muted); }
+.row-icon .ico { width: 18px; height: 18px; }
+.row-text { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.row-label { font-size: var(--text-base); font-weight: 500; line-height: 1.3; color: var(--heading); overflow-wrap: anywhere; }
+.row-meta { font-size: var(--text-sm); line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.row-chev { display: inline-flex; color: var(--muted); }
+.row-chev .ico { width: 16px; height: 16px; }
+/* The modules: one card holding a row per module; a module still to come is one quiet line. */
+.speak-modules { padding: 8px 16px; }
+.speak-modules .topic-module + .topic-module { border-top: 1px solid var(--border-subtle); }
+.speak-modules .module-coming .module-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.speak-modules .module-coming .module-en-line { display: none; }
+.speak-modules .module-coming .module-title { color: var(--muted); flex: 1; }
+.speak-modules .module-link { padding: 8px 0; }
+/* Andon on a subject home: small, beside the goal line, no bubble. */
+.guide-greeting.guide-quiet { flex-wrap: nowrap; gap: 8px; margin: 0; }
+.guide-greeting.guide-quiet .goal-line { flex: 1; margin: 0; }
 /* Quests and the practice drills fold shut under the next round; the summary says what is inside. */
 .speak-fold > .fold-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .speak-fold > .fold-head::before { flex: none; }
@@ -682,22 +682,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .quest-card .quest-reward { flex-basis: 100%; max-width: none; text-align: left; padding-left: 24px; }
 .practice-fold.card { padding: 8px 16px; }
 .practice-fold .drill-groups { margin-top: 4px; }
-.speak-home .review-card {
-  padding: 12px 16px; background: var(--card); color: var(--heading); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card);
-}
-.speak-home .review-card .hero-title { font-size: var(--text-base); }
-.speak-home .review-card .hero-title .ico { color: var(--muted); }
-.speak-home .review-card .hero-sub { color: var(--muted); opacity: 1; }
-.speak-home .btn-hero { padding: 12px 16px; }
-/* The weekly boss round is outlined too: the next round stays the only filled button. */
-.speak-home .boss-card {
-  padding: 12px 16px; border-radius: var(--radius); background: var(--card); color: var(--heading);
-  border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card);
-}
-@media (hover: hover) { .speak-home .boss-card:hover:not(:disabled) { border-color: var(--accent); } }
-.speak-home .boss-card .hero-title { font-size: var(--text-base); }
-.speak-home .boss-card .hero-title .ico { color: var(--muted); }
-.speak-home .boss-card .hero-sub { color: var(--muted); opacity: 1; }
 /* A thin progress bar (decorative; the text beside it carries the number). */
 .pbar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .pbar > i { display: block; width: 100%; height: 100%; transform-origin: left; transform: scaleX(var(--share, 0)); background: var(--accent); border-radius: 2px; }
@@ -1030,7 +1014,6 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .sticky-cta { position: sticky; bottom: 0; z-index: 5; margin: 0 -16px; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); }
 
 /* Terugluisteren: kept recordings and the listen-back exercise */
-.lb-entry { margin-top: 0; }
 .lb-intro { margin: 0 0 4px; }
 .lb-group .lb-item + .lb-item { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
 .lb-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }

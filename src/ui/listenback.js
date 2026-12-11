@@ -1,7 +1,7 @@
 // Terugluisteren: the kept recordings grouped by exercise, and the listen-back
 // exercise (checklist, rating after listening, one point for the next round,
 // before/after on the same prompt). Recordings stay on this device.
-import { h, DRILL_ICON } from './dom.js';
+import { h, DRILL_ICON, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import {
   recordings, groupByDrill, beforeAfter, compareRecordings, listenGap, CHECKS, fixOptions, markTranscript,
@@ -251,8 +251,11 @@ export function renderListenback(app, params, root) {
 // A compact way in from the Spreken home; the count fills in once the store answers.
 export function listenEntry(app) {
   const t = app.t;
-  const sub = h('span', { class: 'muted small' }, app.state.settings.record ? t('lbEntryOn') : t('lbEntryOff'));
+  const row = rowCard({
+    cls: 'lb-entry', icon: 'headphones', label: t('lbTitle'), meta: app.state.settings.record ? t('lbEntryOn') : t('lbEntryOff'),
+    onclick: () => app.go('listenback'),
+  });
+  const sub = row.querySelector('.row-meta');
   recordings().list().then((list) => { if (list.length && sub.isConnected) sub.textContent = t('lbEntryCount', list.length); });
-  return h('button', { class: 'btn btn-ghost rw-entry lb-entry', onclick: () => app.go('listenback') },
-    h('span', { class: 'rw-entry-title' }, ico('headphones'), ' ', t('lbTitle')), sub);
+  return row;
 }

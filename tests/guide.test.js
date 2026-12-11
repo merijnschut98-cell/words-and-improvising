@@ -234,8 +234,10 @@ test('every home shows at most one Andon and one guide line, also with the daily
   for (const subject of ['start', 'speak', 'pm', 'eng']) {
     for (const st of [stOn(), halfDone()]) {
       const c = guideCount(renderHomeOf(subject, st));
-      assert.equal(c.andons, 1, `${subject}: ${c.andons} Andons`);
-      assert.equal(c.lines, 1, `${subject}: ${c.lines} guide lines`);
+      // Speaking (unslop phase 4): Andon is there only with the goal line, and has no bubble.
+      const quiet = subject === 'speak';
+      assert.equal(c.andons, quiet ? (Object.keys(st.xpDays).length ? 1 : 0) : 1, `${subject}: ${c.andons} Andons`);
+      assert.equal(c.lines, quiet ? 0 : 1, `${subject}: ${c.lines} guide lines`);
     }
     const st = halfDone();
     const off = guideCount(renderHomeOf(subject, { ...st, settings: { ...st.settings, guide: false } }));
@@ -251,6 +253,14 @@ test('every home with the goal half done: a separate small goal line (XP today /
   for (const subject of ['start', 'speak', 'pm', 'eng']) {
     const root = renderHomeOf(subject, halfDone());
     const line = root.querySelector('.guide-greeting .goal-line');
+    if (subject === 'speak') {
+      // Speaking: only the goal line, small beside the tower; no bubble to compare with.
+      assert.ok(line, 'speak: goal line');
+      assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
+      assert.equal(root.querySelector('.guide-say'), null);
+      assert.equal(renderHomeOf(subject, stOn()).querySelector('.goal-line'), null);
+      continue;
+    }
     assert.ok(line, `${subject}: goal line`);
     // The clearer wording: what is left to do, not a second "x van y" beside the ring.
     assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
@@ -414,10 +424,11 @@ test('introduction: once per device, a short line, the status light blinks, mark
   assert.equal(markAndonIntroSeen(m), m);
 });
 
-test('introduction: one Andon and one line on a first start, on every home', () => {
-  for (const subject of ['start', 'speak', 'pm', 'eng']) {
+test('introduction: one Andon and one line on a first start, on the start screen and the course homes; the speaking home never introduces him', () => {
+  for (const subject of ['start', 'pm', 'eng']) {
     assert.deepEqual(guideCount(renderHomeOf(subject, stNew())), { andons: 1, lines: 1 }, subject);
   }
+  assert.deepEqual(guideCount(renderHomeOf('speak', stNew())), { andons: 0, lines: 0 }, 'speak');
 });
 
 test('storage keeps ui.andonIntro only as true; css has bubble, name and a blink that reduced motion switches off', async () => {
