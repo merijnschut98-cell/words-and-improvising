@@ -376,7 +376,7 @@ export default {
         },
         {
           q: 'Waarom vertrouwen senior mensen een consultant die scheidt wat hij weet, denkt en niet weet?',
-          options: ['Het toont oordeel over hoe hard elke bewering is', 'Het maakt rapporten langer en vollediger', 'Zo kan hij zich indekken als het anders loopt', 'Het staat in de meeste adviescontracten'],
+          options: ['Het toont oordeel over hoe hard elke bewering is', 'Het maakt rapporten langer en vollediger', 'Zo kan hij zich indekken als het anders loopt', 'Het laat zien dat hij veel ervaring heeft met soortgelijke projecten'],
           answer: 'Het toont oordeel over hoe hard elke bewering is',
           why: 'Over alles even zeker klinken laat zien dat je het verschil niet ziet.',
         },
@@ -451,7 +451,7 @@ export default {
         },
         {
           q: 'Waarom vraag je de klant “Met wie zou jij hierover praten?”',
-          options: ['Zo schuif je het werk stilletjes naar hen door', 'Het is beleefde smalltalk voor de sfeer', 'Het laat zien dat je je vak niet goed kent', 'Zij kennen de weg, en het bouwt eigenaarschap'],
+          options: ['Zo schuif je het werk stilletjes naar hen door', 'Het is een manier om te peilen wat ze van het plan vinden', 'Het geeft je tijd om zelf verder na te denken', 'Zij kennen de weg, en het bouwt eigenaarschap'],
           answer: 'Zij kennen de weg, en het bouwt eigenaarschap',
           why: 'Hun kennis gebruiken is effectief en versterkt de relatie.',
         },

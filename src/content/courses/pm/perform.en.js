@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'A plant director has 46 KPIs (key performance indicators, the numbers a company steers on) on one dashboard and reviews it every month. What is the most likely effect?',
-          options: ['Better control, because nothing important is ever missed', 'Faster decisions, because all the data sits in one place', 'Higher results, because every department feels watched', 'Nobody knows which numbers to act on, so little gets done'],
+          options: ['Better control, because no important number gets missed', 'Nobody knows which numbers to act on, so little gets done', 'Faster decisions, because the numbers sit on one dashboard', 'Higher results, because departments feel watched'],
           answer: 'Nobody knows which numbers to act on, so little gets done',
           why: 'People can steer on a handful of numbers. With 46, attention spreads so thin that most figures are only read, never acted on.',
         },
@@ -34,7 +34,7 @@ export default {
         },
         {
           q: 'What turns a figure into a KPI?',
-          options: ['It is shown on the dashboard', 'Someone acts on it when it moves', 'It is measured every day', 'It comes straight from the ERP system (the company’s central system for orders, stock and finance)'],
+          options: ['It has been on the director’s dashboard for years', 'Someone acts on it when it moves', 'It is measured daily and recorded as a number', 'It comes straight from the ERP system (the central system for orders and stock)'],
           answer: 'Someone acts on it when it moves',
           why: 'A KPI exists to steer. A figure that triggers no action is information, however often it is measured.',
         },
@@ -91,7 +91,7 @@ export default {
       pre: [
         {
           q: 'A grid operator’s board goal is “shorter lead times for new connections” (lead time: the calendar time from the customer’s request to a working connection). A field crew asks what that means for them. What is the most useful answer?',
-          options: ['The numbers in their own work that drive lead time', 'Work faster on every job, so the whole chain speeds up', 'The board goal, repeated clearly in every team meeting', 'A link to the annual report, where the goal is explained'],
+          options: ['Do the jobs faster, so the whole chain speeds up', 'The board goal, repeated clearly at team meetings', 'The numbers in their own work that drive lead time', 'A link to the annual report, where the goal is explained'],
           answer: 'The numbers in their own work that drive lead time',
           why: 'A team can only move what is in its own work. A board goal repeated louder doesn’t tell anyone what to do on Monday.',
         },
@@ -133,7 +133,7 @@ export default {
         },
         {
           q: 'Why is “cut lead time by 20%” a weak target for a single field crew?',
-          options: ['20% is too low to make a field crew change the way it works', 'A slice of the board number, not a driver the crew controls', 'Lead time can’t be measured reliably for a single field crew', 'Field crews should not get targets of their own, only the region'],
+          options: ['20% is too low to make a field crew change the way it works', 'A slice of the board number, not a driver the crew controls', 'Lead time can’t be measured reliably for a single field crew', 'Field crews should not get targets of their own; the region does'],
           answer: 'A slice of the board number, not a driver the crew controls',
           why: 'A crew influences part of the lead time. Its target should be its own driver, such as jobs started on the planned day.',
         },
@@ -205,20 +205,20 @@ export default {
           why: '340 / 400 = 0.85. The 44 re-promised lines stay late against the first confirmed date.',
         },
         {
-          q: 'What does an operational definition make possible?',
-          options: ['Two people measuring the same week get the same number', 'The KPI can be calculated automatically in the ERP system', 'The target can be set before the baseline is measured', 'Each department can use the version that suits its work'],
+          q: 'A KPI figure is disputed in the review every time. What does an operational definition make possible?',
+          options: ['The target can be set before the baseline is measured', 'The KPI can be calculated automatically in the ERP system', 'Two people measuring the same week get the same number', 'Departments can use the version that suits their work'],
           answer: 'Two people measuring the same week get the same number',
           why: 'It fixes what counts, how and from where, so the number no longer depends on who calculates it.',
         },
         {
           q: 'Average order lead time is 10 days, but some customers wait more than 30. What do you add to the board?',
-          options: ['A second average, worked out per customer instead of per order', 'The lead time of the fastest order shipped each week', 'The 90th percentile of lead time, next to the average', 'The same average, recalculated every day instead of weekly'],
+          options: ['The same average, recalculated daily instead of weekly', 'The 90th percentile of lead time, next to the average', 'A second average, worked out per customer instead of per order', 'The lead time of the fastest order shipped in the week'],
           answer: 'The 90th percentile of lead time, next to the average',
           why: 'The average hides the long waits; the 90th percentile shows how long the slow orders take.',
         },
         {
           q: 'From March, planned changeovers count as lost time in OEE. What do you do on the trend chart?',
-          options: ['Nothing; the trend will settle by itself within a few months', 'Start a new chart and remove the old history from the board', 'Keep the old definition so the trend stays comparable for ever', 'Mark a break in the series and show both versions for a while'],
+          options: ['Mark a break in the series and show both versions for a while', 'Nothing; the trend will settle by itself within a few months', 'Start a new chart and remove the old history from the board', 'Leave the old series as it is and explain the new rule at the end of the year'],
           answer: 'Mark a break in the series and show both versions for a while',
           why: 'The drop comes from the definition, not the work. The note keeps people from reading it as worse performance.',
         },
@@ -261,7 +261,7 @@ export default {
       pre: [
         {
           q: 'How does Kaplan and Norton’s strategy map connect the four perspectives of the balanced scorecard?',
-          options: ['As a chain of cause and effect, from learning to finance', 'As four separate lists, each owned by a different director', 'As a ranking that shows which perspective matters most this year', 'As an organisation chart with a perspective for each department'],
+          options: ['As four separate lists, owned by four different directors', 'As a ranking that shows which perspective matters most this year', 'As a table listing the department behind a perspective', 'As a chain of cause and effect, from learning to finance'],
           answer: 'As a chain of cause and effect, from learning to finance',
           why: 'Skills and systems enable better processes, which give customers what they value, which drives financial results.',
         },
@@ -290,21 +290,21 @@ export default {
           why: '31 − 9 = 22; 22 + 2 = 24 measures.',
         },
         {
-          q: 'What did Nørreklit criticise in the balanced scorecard?',
-          options: ['It has too few financial measures for listed companies', 'It does not allow measures outside the four perspectives', 'Its arrows are assumed to be causes, and time lags are ignored', 'It was designed for service firms and fails in plants'],
+          q: 'Nørreklit wrote a well-known critique of the balanced scorecard. Which point did it make?',
+          options: ['It has too few financial measures for listed companies', 'It does not allow measures outside the four perspectives', 'It was designed for service firms and fails in plants', 'Its arrows are assumed to be causes, and time lags are ignored'],
           answer: 'Its arrows are assumed to be causes, and time lags are ignored',
           why: 'Many arrows are logical links, not proven causes, and the effect can take a year to show.',
         },
         {
           q: 'Changeover time on the bottleneck fell by a third over six months, but lead time didn’t move. What is the best first conclusion?',
-          options: ['The changeover data must be wrong, so measure it again', 'Lead time is a weak measure and should leave the map', 'Six months is too short, so just wait another year', 'Check the arrow: batch size may block the effect'],
+          options: ['Lead time is a weak measure and should leave the map', 'Check the arrow: batch size may block the effect', 'The bottleneck data is wrong, so measure changeover time again', 'Six months is too short, so just wait another year'],
           answer: 'Check the arrow: batch size may block the effect',
           why: 'Shorter changeovers only shorten lead time if batches get smaller too. The arrow is a hypothesis to test.',
         },
         {
-          q: 'What is an orphan measure on a strategy map?',
-          options: ['A measure with no arrow to any strategic objective', 'A measure that nobody in the management team owns', 'A strategic objective that has no measure yet', 'A measure that only one department reports on'],
-          answer: 'A measure with no arrow to any strategic objective',
+          q: 'For a measure on the scorecard you can’t draw an arrow to any strategic objective. What do you say about it?',
+          options: ['It is a lagging figure and belongs in the financial perspective', 'It is an orphan measure: keep it in reporting, but off the scorecard', 'It is a figure without an owner: assign an owner first', 'The arrow appears by itself after a year; leave the figure on the scorecard'],
+          answer: 'It is an orphan measure: keep it in reporting, but off the scorecard',
           why: 'It may still be reported, but it doesn’t tell the strategy’s story, so it doesn’t belong on the scorecard.',
         },
       ],
@@ -371,7 +371,7 @@ export default {
         },
         {
           q: 'What is the main limit of SMART?',
-          options: ['It checks the form of a goal, not whether it is the right goal', 'It only works for goals that can be expressed in money or hours', 'It can’t be used for goals that last less than a full year', 'It needs software to track the progress of every single goal'],
+          options: ['It doesn’t work for goals that can’t be expressed in money or hours', 'It can’t be used for goals that last less than a full year', 'It checks the form of a goal, not whether it is the right goal', 'It needs software to track the progress of a goal'],
           answer: 'It checks the form of a goal, not whether it is the right goal',
           why: 'A goal can be perfectly SMART and still push the wrong thing.',
         },
@@ -447,13 +447,13 @@ export default {
       recall: [
         {
           q: 'According to Locke and Latham, a difficult target improves performance only when three things are in place. Which three?',
-          options: ['A bonus, a deadline and a dashboard', 'Acceptance, ability and feedback on progress', 'Approval from HR, the works council and the board', 'A range, a trigger and an owner'],
+          options: ['A big bonus, a tight deadline and a clear goal', 'Acceptance, ability and feedback on progress', 'Approval from HR, the works council and the board for the target', 'A range, a trigger and an owner'],
           answer: 'Acceptance, ability and feedback on progress',
           why: 'Without acceptance people don’t try, without skills they can’t, and without feedback they don’t know where they stand.',
         },
         {
           q: 'Why use a target range instead of a single point?',
-          options: ['So normal variation isn’t read as failure or success', 'Because a range is easier to reach than a single point', 'So the team can pick its own number within it each week', 'Because a single point can’t be measured precisely enough'],
+          options: ['So normal variation isn’t read as failure or success', 'Because a range is easier to reach than a single point', 'So the team can choose its own number inside it from week to week', 'Because a single point can’t be measured precisely enough'],
           answer: 'So normal variation isn’t read as failure or success',
           why: 'Results vary. A range shows when a change is real and worth acting on.',
         },
@@ -467,7 +467,7 @@ export default {
         },
         {
           q: 'A team’s weekly on-time completion ranged from 78% to 86% over the last 10 weeks, with an average of 82%. Nothing in their way of working changes next quarter. Which target for next quarter is the most defensible?',
-          options: ['95%', 'Between 83 and 87%, aiming for 85%', '“Do your best”', 'Exactly 82%, the current average'],
+          options: ['95%', 'Between 83 and 87%, aiming for 85%', '“Do your best”', 'Equal to the current average, 82%'],
           answer: 'Between 83 and 87%, aiming for 85%',
           why: 'It is near the best weeks they already achieved, so it is a stretch people can believe. 95% needs a changed method, 82% asks for no improvement, and “do your best” is not specific.',
         },
@@ -510,7 +510,7 @@ export default {
       pre: [
         {
           q: 'In hoshin kanri, what is catchball?',
-          options: ['A team game played at the annual kick-off to build commitment', 'Scoring each department against its targets every month', 'Splitting the plant’s target equally over all its departments', 'Passing draft targets up and down until both levels agree'],
+          options: ['An annual meeting where management presents the objectives', 'Scoring departments against their targets on a monthly basis', 'Splitting the plant’s target equally over the departments', 'Passing draft targets up and down until both levels agree'],
           answer: 'Passing draft targets up and down until both levels agree',
           why: 'The draft goes down, the level below answers with what it can do and what it needs, and the draft goes up again.',
         },
@@ -539,20 +539,20 @@ export default {
           why: '20% × €2,500,000 = €500,000 requested; 220 + 150 + 80 = €450,000 committed; €50,000 still uncovered.',
         },
         {
-          q: 'What sets a breakthrough objective apart from daily management?',
-          options: ['It is owned by the plant manager rather than by the team leaders', 'It needs a new way of working, not only keeping to standard', 'It is reviewed every day at the tier 1 board rather than every month', 'It is measured in money, while daily management uses quantities'],
+          q: 'What sets a breakthrough objective in the annual plan apart from daily management at the board?',
+          options: ['It is owned by the plant manager rather than by the team leaders', 'It is measured in money, while daily management uses quantities', 'It needs a new way of working, not only keeping to standard', 'It is reviewed daily at the tier 1 board rather than monthly'],
           answer: 'It needs a new way of working, not only keeping to standard',
           why: 'Daily management keeps the normal work at its standard; a breakthrough needs the method itself to change.',
         },
         {
           q: 'A department says in catchball that a target can’t be reached with its current people. What is the best response?',
-          options: ['Keep the target; catchball only informs the level below', 'Lower the target quietly so the department stays motivated', 'Treat it as information: find the means or adjust the target openly', 'Report the department head to the plant manager for resisting the plan'],
+          options: ['Keep the target; catchball is there to inform the level below', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
           answer: 'Treat it as information: find the means or adjust the target openly',
           why: 'Catchball exists to surface exactly this. Either the means change or the target does, visibly.',
         },
         {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
-          options: ['Attention spreads so thin that few of them really change', 'Every department finds an objective it feels responsible for', 'The plant improves faster because more topics are covered', 'The X-matrix becomes the main report for the group board'],
+          options: ['The departments find an objective they feel responsible for', 'Attention spreads so thin that few of them really change', 'The plant improves faster because more topics are covered', 'The X-matrix becomes the main report for the group board'],
           answer: 'Attention spreads so thin that few of them really change',
           why: 'Breakthroughs need people and attention. Fifteen at once usually means none get enough.',
         },
@@ -594,7 +594,7 @@ export default {
       pre: [
         {
           q: 'One of W. Edwards Deming’s 14 points for management is about numerical goals. What does it say?',
-          options: ['Eliminate numerical quotas and goals; substitute leadership', 'Set every numerical goal at least ten percent above last year', 'Link every numerical goal to a bonus for the person who owns it', 'Review numerical goals every day instead of once a month'],
+          options: ['Set any numerical goal at least ten percent above last year', 'Eliminate numerical quotas and goals; substitute leadership', 'Link any numerical goal to a bonus for the person who owns it', 'Review numerical goals daily instead of monthly'],
           answer: 'Eliminate numerical quotas and goals; substitute leadership',
           why: 'Point 11 calls for removing work quotas and management by objective and by numbers, and replacing them with leadership.',
         },
@@ -630,13 +630,13 @@ export default {
         },
         {
           q: 'What did Ordóñez and colleagues argue in “Goals gone wild” (2009)?',
-          options: ['Goals only work when people set them for themselves', 'Specific goals did worse than “do your best” in every study', 'Goal setting has side effects, like narrow focus and cheating', 'Goals should always be linked to individual bonuses'],
+          options: ['Goals belong at team level, not with individuals', 'Specific goals did worse than “do your best” in the studies they discussed', 'Goals should be linked to an individual bonus', 'Goal setting has side effects, like narrow focus and cheating'],
           answer: 'Goal setting has side effects, like narrow focus and cheating',
           why: 'They argued the harm of goals had been underplayed. Locke and Latham disputed how big it is.',
         },
         {
           q: 'When do specific, hard targets most likely help rather than hurt?',
-          options: ['When the most senior manager announces them in person', 'When the result is mostly set by the system around people', 'When each person’s bonus is linked to the target', 'When people control the means and the method is known'],
+          options: ['When the most senior manager announces them in person', 'When the result is mostly set by the system around people', 'When a person’s bonus is linked to the target', 'When people control the means and the method is known'],
           answer: 'When people control the means and the method is known',
           why: 'Then effort can turn into results. If the system sets the result, pressure mostly produces distortion.',
         },
@@ -704,7 +704,7 @@ export default {
         },
         {
           q: 'Which of these is a good commitment at the end of a performance conversation?',
-          options: ['“We’ll all try harder next week and keep a close eye on the planning”', '“Mark checks materials with the warehouse on Thursdays; we review next week”', '“Everyone pays more attention to the planning, starting with tomorrow’s shift”', '“We’ll discuss it again at next month’s review, with the whole team there”'],
+          options: ['“We’ll try harder next week and keep a close eye on the planning”', '“Mark checks materials with the warehouse on Thursdays; we review next week”', '“People pay more attention to the planning, starting with tomorrow’s shift”', '“We’ll discuss it again at next month’s review, with the whole team there”'],
           answer: '“Mark checks materials with the warehouse on Thursdays; we review next week”',
           why: 'It has an owner, a date and a way to check whether it worked. The others have none of these.',
         },
@@ -844,7 +844,7 @@ export default {
       pre: [
         {
           q: 'A plant pays a team bonus for every month without a recordable injury (one serious enough to be registered by law). What is the main risk?',
-          options: ['People take fewer risks, so production slows down', 'The safety officer gets more work at the end of each month', 'Injuries go unreported, so the number flatters safety', 'Teams compete with each other instead of helping'],
+          options: ['People take fewer risks, so production slows down', 'The bonus becomes a fixed part of pay and loses its effect', 'Teams compete instead of helping one another', 'Injuries go unreported, so the number flatters safety'],
           answer: 'Injuries go unreported, so the number flatters safety',
           why: 'The cheapest way to keep the bonus is to keep injuries off the record. The number improves; the risks stay.',
         },
@@ -865,8 +865,8 @@ export default {
       said: 'What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”',
       recall: [
         {
-          q: 'What does Campbell’s law add to Goodhart’s law?',
-          options: ['Numbers should only be reported once a year to stay reliable', 'Social numbers can’t be measured reliably inside a plant', 'A number becomes more reliable once it is linked to pay', 'The pressure also corrupts the work the number was meant to monitor'],
+          q: 'Goodhart’s law says a number loses its meaning under pressure. What does Campbell’s law add to that?',
+          options: ['Numbers should be reported once a year to stay reliable', 'Social numbers can’t be measured reliably inside a plant', 'A number becomes more reliable once it is linked to pay', 'The pressure also corrupts the work the number was meant to monitor'],
           answer: 'The pressure also corrupts the work the number was meant to monitor',
           why: 'Goodhart: the number loses its meaning. Campbell: the work it watches gets distorted too.',
         },
@@ -879,14 +879,14 @@ export default {
           why: '120 − 40 = 80 fewer reports; 80 / 120 = 0.667, a fall of about 66.7%.',
         },
         {
-          q: 'What is informational measurement, in Austin’s terms?',
-          options: ['Measuring to learn about and improve the process', 'Measuring to decide each person’s yearly bonus', 'Measuring only what the regulator asks the plant to report', 'Measuring with automatic sensors instead of by hand'],
-          answer: 'Measuring to learn about and improve the process',
+          q: 'A manager uses a number to learn about the process and improve it, not to reward or punish people. Which use of measurement is this in Austin’s terms?',
+          options: ['Motivational measurement', 'Benchmarking measurement', 'Informational measurement', 'Supervisory measurement'],
+          answer: 'Informational measurement',
           why: 'The other use, motivational measurement, rewards or punishes people with the number.',
         },
         {
           q: 'Which number should stay away from bonuses so that people keep reporting?',
-          options: ['Parts produced per shift on the bottleneck', 'Near misses reported by the teams', 'Energy cost per tonne of product', 'Order lines shipped on time'],
+          options: ['Parts produced per shift by the team', 'Near misses reported by the teams', 'Energy cost per tonne of product for the team', 'Order lines shipped on time'],
           answer: 'Near misses reported by the teams',
           why: 'You want more of these reported. Any penalty or bonus on the count teaches people to stay quiet.',
         },
@@ -958,20 +958,20 @@ export default {
           why: '42 + 6 = 48 contributions; 6 / 48 = 0.125, so 12.5% were questions.',
         },
         {
-          q: 'How did Edmondson define psychological safety?',
-          options: ['A shared belief that the team is safe for interpersonal risk-taking', 'A plant record of a full year without a single lost-time injury on site', 'A guarantee that nobody in the team is ever judged on results', 'An agreement that targets are never raised during the year'],
+          q: 'You want to judge a team’s climate using the idea of psychological safety. How did Edmondson define it?',
+          options: ['A plant record of a full year without a lost-time injury in the team', 'An agreement that nobody in the team is judged on results', 'A shared belief that the team is safe for interpersonal risk-taking', 'An agreement that targets are not raised during the year'],
           answer: 'A shared belief that the team is safe for interpersonal risk-taking',
           why: 'It is about speaking up, admitting mistakes and raising problems, not about lower standards.',
         },
         {
           q: 'When do you give a plant manager feedback on how he ran the review?',
-          options: ['In the meeting itself, so that everyone sees the standard is high', 'At the end of the project, as a section in the final report', 'Privately and soon, about specific behaviour and its effect', 'Only when he asks for it himself, so it isn’t pushy'],
+          options: ['Privately and soon, about specific behaviour and its effect', 'In the meeting itself, so that everyone sees the standard is high', 'At the end of the project, as a section in the final report', 'Not until he asks for it himself, so it isn’t pushy'],
           answer: 'Privately and soon, about specific behaviour and its effect',
           why: 'Private keeps his face; soon keeps the memory fresh; specific makes it usable.',
         },
         {
           q: 'You agree one behaviour with a plant manager for the next review. Which first question at a red number keeps people bringing problems?',
-          options: ['“Who was on that shift?”', '“Why didn’t anyone catch this?”', '“Who will fix this by Friday?”', '“What do we know so far?”'],
+          options: ['“Who was on that shift?”', '“Why didn’t anyone catch this?”', '“Who will fix this red number by Friday?”', '“What do we know so far?”'],
           answer: '“What do we know so far?”',
           why: 'A question about facts invites information. “Who?” and “why didn’t anyone?” teach people to hide the next red.',
         },
@@ -1013,7 +1013,7 @@ export default {
       pre: [
         {
           q: 'What should a passer-by be able to see on a team’s performance board within about a minute?',
-          options: ['Whether the team is on plan today, and what is being done where it isn’t', 'Every KPI the plant reports to the group, for full transparency', 'The team’s ranking against the other teams in the plant this month', 'The full monthly report, printed and pinned up for anyone to read'],
+          options: ['The team’s full set of KPIs, for full transparency on the board', 'The team’s ranking against the other teams in the plant this month', 'Whether the team is on plan today, and what is being done where it isn’t', 'The full monthly report, printed and pinned up for anyone to read'],
           answer: 'Whether the team is on plan today, and what is being done where it isn’t',
           why: 'A board steers when it shows the gap and the action at a glance. Everything else belongs in a report.',
         },
@@ -1053,7 +1053,7 @@ export default {
         },
         {
           q: 'Why do many practitioners want the hour-by-hour chart filled in by hand at the line?',
-          options: ['Handwritten counts are more accurate than machine counts', 'The person writing it sees the miss and can react that hour', 'Auditors require a paper record of every production hour', 'It is cheaper than buying a screen for every line'],
+          options: ['Auditors require a paper record of the hours on the chart', 'A handwritten chart is more accurate than the machine count', 'It is cheaper than buying a screen for the line', 'The person writing it sees the miss and can react that hour'],
           answer: 'The person writing it sees the miss and can react that hour',
           why: 'Writing the number makes the gap personal and immediate, so the reaction comes within the hour.',
         },
@@ -1116,19 +1116,19 @@ export default {
       recall: [
         {
           q: 'Who should chair a new review meeting from the start?',
-          options: ['The consultant, until the meeting runs smoothly on its own', 'A line manager who will own it after the consultant leaves', 'The most senior person who can attend every week', 'Whoever in the team happens to have the most time that week'],
+          options: ['The consultant, until the meeting runs smoothly on its own', 'A line manager who will own it after the consultant leaves', 'The most senior person who can attend weekly', 'Whoever in the team happens to have the most time that week'],
           answer: 'A line manager who will own it after the consultant leaves',
           why: 'Ownership has to be built while you are still there to coach. Handing over at the end is too late.',
         },
         {
           q: 'Which of these numbers fits a monthly review rather than a daily one?',
-          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available tomorrow'],
+          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available for tomorrow’s review'],
           answer: 'Cost per completed connection',
           why: 'Cost per connection moves slowly and needs a month of data to mean something. The others change every day.',
         },
         {
           q: 'What comes first on the agenda of a good review meeting?',
-          options: ['The actions agreed last time', 'The new numbers', 'Announcements from management', 'A round of how everyone is doing'],
+          options: ['The actions agreed last time', 'The new numbers', 'Announcements from management', 'A round on how the team is doing'],
           answer: 'The actions agreed last time',
           why: 'Starting with last time’s actions shows they matter. Skip them and people stop closing them.',
         },
@@ -1208,20 +1208,20 @@ export default {
           why: '3.4 + 3.1 + 3.6 + 2.9 = 13.0; 13.0 / 4 = 3.25%, still above the 3.0% plan.',
         },
         {
-          q: 'What does management by exception mean in a monthly review?',
-          options: ['Briefly discussing every row so nothing is missed', 'Discussing only the rows the plant manager picks', 'Handling exceptions once a quarter instead of monthly', 'Discussing the red rows, and greens that look too good'],
+          q: 'A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?',
+          options: ['Briefly discussing the rows one by one so nothing is missed', 'Discussing the red rows, and greens that look too good', 'Discussing the rows the plant manager picks', 'Handling exceptions once a quarter instead of monthly'],
           answer: 'Discussing the red rows, and greens that look too good',
           why: 'Time goes where action is needed; suspicious greens are checked too.',
         },
         {
           q: 'A problem appears in the monthly review that no tier meeting raised during the month. What does that suggest?',
-          options: ['Escalation between the daily meetings isn’t working', 'The monthly review is doing its job of finding problems', 'The problem was too small for the daily meetings', 'The plant manager should review this KPI every week'],
+          options: ['The monthly review is doing its job of finding problems', 'The problem was too small for the daily meetings', 'Escalation between the daily meetings isn’t working', 'The plant manager should review this KPI weekly'],
           answer: 'Escalation between the daily meetings isn’t working',
           why: 'Problems should travel up within days. Reaching the monthly review first means they got stuck.',
         },
         {
-          q: 'Which is a usable countermeasure for a red scrap row?',
-          options: ['“Monitor scrap closely on line 2 in the coming weeks and report back”', '“Change the die-cleaning standard on line 2; Ana; by 15 May”', '“Raise awareness of scrap among all operators on every shift”', '“Discuss scrap again in next month’s review with the whole team”'],
+          q: 'The monthly review looks at a red scrap row on line 2. Which countermeasure is usable?',
+          options: ['“Change the die-cleaning standard on line 2; Ana; by 15 May”', '“Monitor scrap closely on line 2 in the coming weeks and report back”', '“Raise awareness of scrap among the operators in the shifts”', '“Discuss scrap again in next month’s review with the whole team”'],
           answer: '“Change the die-cleaning standard on line 2; Ana; by 15 May”',
           why: 'It names an action, an owner and a date. The others promise attention, not change.',
         },
@@ -1294,7 +1294,7 @@ export default {
         },
         {
           q: 'Weekly values stay inside the natural process limits, but the average is below target. What does that call for?',
-          options: ['Changing the system: it is stable but not good enough', 'Explaining each week below target in the review', 'Recomputing the limits every week to keep them current', 'Narrowing the target range until more weeks turn green'],
+          options: ['Explaining the weeks below target in the review', 'Recomputing the limits weekly to keep them current', 'Changing the system: it is stable but not good enough', 'Narrowing the target range until more weeks turn green'],
           answer: 'Changing the system: it is stable but not good enough',
           why: 'There is no special cause to find. Only a change in the system moves a stable process.',
         },
@@ -1305,8 +1305,8 @@ export default {
           why: 'A long run on one side is unlikely by chance. The others happen routinely in a stable process.',
         },
         {
-          q: 'What do natural process limits tell you?',
-          options: ['The range of values the customer accepts from the plant', 'The range this process produces by itself', 'The target range the management team has agreed', 'The range the best plant in the group achieves'],
+          q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?',
+          options: ['The range this process produces by itself', 'The range of values the customer accepts from the plant', 'The target range the management team has agreed', 'The range the best plant in the group achieves'],
           answer: 'The range this process produces by itself',
           why: 'They are computed from the process’s own data: its voice, not the customer’s wish or the target.',
         },

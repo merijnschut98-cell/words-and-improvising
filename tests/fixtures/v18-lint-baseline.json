@@ -124,13 +124,7 @@
   "pm.lead": {
     "offtopic": 15
   },
-  "pm.perform": {
-    "absolute": 60,
-    "offtopic": 15,
-    "length": 2,
-    "shortstem": 19,
-    "definition": 9
-  },
+  "pm.perform": {},
   "pm.negotiate": {},
   "pm.outside": {
     "offtopic": 32
