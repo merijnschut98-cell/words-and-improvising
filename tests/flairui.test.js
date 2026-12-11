@@ -37,14 +37,14 @@ test('titleTag: the rank name, nothing at rank 0', () => {
   assert.equal(titleTag(translator('en'), 3).textContent, 'Craftsperson');
 });
 
-test('module end: the medal seal or medalNone, and the check flag once bronze', () => {
-  assert.deepEqual(moduleEndModel(defaultState(), META, TODAY), { tier: null, check: null });
+test('module end: the medal tier (stored or by the rules), no check entry any more', () => {
+  assert.deepEqual(moduleEndModel(defaultState(), META), { tier: null });
   const all = Object.fromEntries(META.lessons.map((id) => [id, { passed: 1 }]));
-  assert.deepEqual(moduleEndModel(engWith({ lessons: all, medals: { 'eng.flow': { tier: 'bronze', ts: 1 } } }), META, TODAY), { tier: 'bronze', check: 'open' });
+  assert.deepEqual(moduleEndModel(engWith({ lessons: all, medals: { 'eng.flow': { tier: 'bronze', ts: 1 } } }), META), { tier: 'bronze' });
   const tried = engWith({ lessons: all, medals: { 'eng.flow': { tier: 'bronze', ts: 1 } }, checks: { 'eng.flow': { last: TODAY, best: 7, total: 10, perfect: null } } });
-  assert.deepEqual(moduleEndModel(tried, META, TODAY), { tier: 'bronze', check: 'tomorrow' });
+  assert.deepEqual(moduleEndModel(tried, META), { tier: 'bronze' });
   const gold = engWith({ lessons: all, medals: { 'eng.flow': { tier: 'gold', ts: 1 } } });
-  assert.equal(moduleEndModel(gold, META, TODAY).tier, 'gold');
+  assert.equal(moduleEndModel(gold, META).tier, 'gold');
 });
 
 test('module row meta shows the seal only when a medal exists', () => {

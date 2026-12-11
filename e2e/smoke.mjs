@@ -5,6 +5,7 @@
 // E2E_PORT=nnnn forces a port. The server closes on exit, failure and SIGINT;
 // the script never kills a process it did not start.
 import { startServer } from './serve.mjs';
+import { microSections } from './micro.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -4073,55 +4074,16 @@ await step('flair: start ring and title, path map with the bronze seal, a perfec
   await mod.locator('.path-end .medal-bronze').waitFor();
   await mod.screenshot({ path: `${out}/flair-02-path-medal-390-dark.png`, animations: 'disabled' });
   await dark(false);
-  // The module check: the guide's intro, ten questions, one pass, all right.
+  // The module check is gone (11 Dec): an old 'check' route (old link, saved route) lands on the module screen.
   await p.evaluate(async () => window.__app.go('check', { subject: 'eng', moduleId: 'eng.flow', from: (await import('/src/core/moduleexit.js')).FROM_MODULE }));
-  await p.locator('.check-intro .guide').waitFor();
-  if (!(await p.locator('.check-intro', { hasText: 'Tien vragen, geen hints' }).count())) throw new Error('no guide line on the check intro');
-  await onePrimary(p, 'check intro');
-  await shotP('flair-03-check-intro-390');
-  const qs = await p.evaluate(async () => {
-    const { checkQuestions } = await import('/src/core/modulecheck.js');
-    const { MODULES } = await import('/src/content/courses/index.js');
-    const mod = await window.__app.openModule('eng', 'eng.flow');
-    return checkQuestions(mod, MODULES.find((m) => m.id === 'eng.flow'), window.__app.today());
-  });
-  if (qs.length !== 10) throw new Error(`check has ${qs.length} questions`);
-  await p.locator('.check-start').click();
-  for (let i = 0; i < qs.length; i++) {
-    await p.locator('.quiz-card .quiz-progress', { hasText: `${i + 1}/10` }).waitFor();
-    if (await p.locator('.quiz-card .quiz-hint-btn, .quiz-card .quiz-back').count()) throw new Error('a hint or back in the check');
-    const q = qs[i];
-    if ('number' in q) { await p.locator('.quiz-card .quiz-num').fill(String(q.number).replace('.', ',')); await p.locator('.quiz-card .btn-primary').click(); }
-    else await optExact(p, '.quiz-card', q.answer).click();
-  }
-  await p.locator('.quiz-review').waitFor();
-  await p.locator('.quiz-review .guide').waitFor();
-  await p.locator('.quiz-review .btn-primary', { hasText: 'Afronden' }).click();
-  await p.locator('.check-done').waitFor();
-  const doneText = await p.locator('.check-done').innerText();
-  if (!/10 van 10 goed/.test(doneText) || !/Foutloos/.test(doneText)) throw new Error(`check result: ${doneText}`);
-  if (/Goud/.test(doneText)) throw new Error('gold without silver');
-  if (!/\+30 XP/.test(doneText)) throw new Error('first finish and first perfect: 30 XP');
-  // The celebration: the guide lit, the ring at the new value, one big moment.
-  if (!(await p.locator('.check-done .guide .g-top.on').count())) throw new Error('guide not lit');
-  if (await p.locator('.check-done .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 30 van 30 XP') throw new Error('ring not at the new value');
-  if (await p.locator('.check-done .celebrate-big').count() !== 1) throw new Error('not one big moment');
-  await shotP('flair-04-celebration-390');
-  await dark(true);
-  await shotP('flair-04-celebration-390-dark');
-  await dark(false);
-  // Reduced motion: the end state is there at once.
-  await p.emulateMedia({ reducedMotion: 'reduce' });
-  const opacity = await p.locator('.check-done .guide .g-top').evaluate((e) => getComputedStyle(e).opacity);
-  if (opacity !== '1') throw new Error(`reduced motion: segment opacity ${opacity}`);
-  await p.screenshot({ path: `${out}/flair-04-celebration-390-reduced.png`, fullPage: true });
-  await p.emulateMedia({ reducedMotion: 'no-preference' });
-  // The check is done for today.
-  // v17 Task 6b: opened from the module screen, the check's primary returns to it.
-  await p.locator('.check-done ~ .btn-primary').click();
   const mod2 = p.locator('.module-screen');
   await mod2.locator('.path-end').waitFor();
+  if (await p.locator('.check-intro, .check-done, .check-start').count()) throw new Error('an old check route opened a check screen');
   if (await mod2.locator('.check-btn, .check-tomorrow').count()) throw new Error('the module screen offers the check again (replaced by the level tests)');
+  // Without a module the old route lands on Today, not on a blank screen.
+  await p.evaluate(() => window.__app.go('check', {}));
+  await p.locator('main').first().waitFor();
+  if (await p.evaluate(() => document.getElementById('app').dataset.screen) !== 'home') throw new Error('an old check route without a module did not land on home');
   // Andon in a review: a miss lights the middle ochre, with one line.
   await p.evaluate(() => window.__app.go('due', { subject: 'eng', questionIds: ['eng.flow.takt#r0', 'eng.flow.takt#r1'] }));
   const dueQs = await p.evaluate(async () => {
@@ -4302,6 +4264,14 @@ await step('offline after first load', async () => {
   await page.locator('.intro-card').waitFor({ timeout: 5000 });
   await ctx.setOffline(false);
 });
+
+// The micro-lesson checks (e2e/micro.mjs, also runnable on its own): each section is one step here.
+for (const sec of microSections) {
+  await step(sec.name, async () => {
+    const errs = await sec.run({ browser, server, out });
+    if (errs.length) throw new Error(errs.join(' / '));
+  });
+}
 
 await browser.close();
 server.stop();

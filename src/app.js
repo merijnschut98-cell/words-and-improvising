@@ -1,4 +1,5 @@
 // App shell: state, persistence, navigation.
+import { legacyRoute } from './core/moduleexit.js';
 import { load, save, defaultState, KEY, needsWelcome, importBackup } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';
 import { buildLesson, makePrompt } from './core/lesson.js';
@@ -35,7 +36,6 @@ import { createSyncer, authReturn } from './core/syncer.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
-import { renderCheck } from './ui/modulecheck.js';
 import { renderTest } from './ui/practicetest.js';
 import { renderSituation } from './ui/situation.js';
 import { renderGlossary } from './ui/glossary.js';
@@ -58,7 +58,6 @@ const SCREENS = {
   friendrate: renderFriendRate,
   lesson: renderLesson,
   due: renderDue,
-  check: renderCheck,
   test: renderTest,
   situation: renderSituation,
   glossary: renderGlossary,
@@ -304,6 +303,7 @@ export const app = {
   },
 
   go(screen, params = {}) {
+    [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
     if (this.updateReady && screen === 'home') {
       // Let the screen being left save first (a lesson's plan), then load the new version.
       if (cleanup) { try { cleanup(); } catch { /* ignore */ } }

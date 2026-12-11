@@ -137,7 +137,7 @@ test('brand: no new hex colours and no pop, bounce or confetti keyframes in the 
   assert.doesNotMatch(css, /@keyframes [\w-]*(pop|bounce|confetti|shake|pulse)/i);
   assert.doesNotMatch(flair, /cubic-bezier|infinite|spring/i, 'no overshoot, no loops');
   assert.doesNotMatch(flair, /animation[^;]*\b\d+(ms|s)\b/, 'durations come from tokens');
-  for (const f of ['src/ui/guide.js', 'src/ui/flairui.js', 'src/ui/pathmap.js', 'src/ui/modulecheck.js']) {
+  for (const f of ['src/ui/guide.js', 'src/ui/flairui.js', 'src/ui/pathmap.js']) {
     assert.doesNotMatch(read(f), /#[0-9a-f]{6}\b/i, `${f}: hex colour`);
   }
 });
