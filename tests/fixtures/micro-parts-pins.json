@@ -585,6 +585,118 @@
       "inspection",
       "old",
       "practice"
+    ],
+    "eng.power.basics": [
+      "kwh",
+      "chain",
+      "phases",
+      "factor",
+      "plate"
+    ],
+    "eng.power.energy": [
+      "profile",
+      "peak",
+      "congestion",
+      "intensity",
+      "order"
+    ],
+    "eng.power.reactive": [
+      "triangle",
+      "causes",
+      "code",
+      "bank",
+      "detune"
+    ],
+    "eng.power.baseline": [
+      "iso",
+      "model",
+      "baseline",
+      "mv",
+      "traps"
+    ],
+    "eng.power.motors": [
+      "field",
+      "slip",
+      "torque",
+      "ie",
+      "wear"
+    ],
+    "eng.power.sizing": [
+      "load",
+      "oversize",
+      "ie",
+      "payback",
+      "system"
+    ],
+    "eng.power.protect": [
+      "failures",
+      "relay",
+      "unbalance",
+      "megger",
+      "starts"
+    ],
+    "eng.power.motorpolicy": [
+      "lcc",
+      "inventory",
+      "policy",
+      "rewind",
+      "standard"
+    ],
+    "eng.power.drives": [
+      "dol",
+      "soft",
+      "vfd",
+      "side",
+      "servo"
+    ],
+    "eng.power.vfd": [
+      "loadtype",
+      "affinity",
+      "throttle",
+      "constant",
+      "mistakes"
+    ],
+    "eng.power.harmonics": [
+      "source",
+      "effects",
+      "ieee",
+      "cable",
+      "measure"
+    ],
+    "eng.power.drivesystem": [
+      "standard",
+      "sizing",
+      "regen",
+      "sto",
+      "emc"
+    ],
+    "eng.power.air": [
+      "cost",
+      "leaks",
+      "pressure",
+      "quality",
+      "misuse"
+    ],
+    "eng.power.hydraulics": [
+      "force",
+      "pump",
+      "accumulator",
+      "dirt",
+      "heat"
+    ],
+    "eng.power.airsystem": [
+      "specific",
+      "unloaded",
+      "receiver",
+      "quality",
+      "heat"
+    ],
+    "eng.power.fluidsafety": [
+      "rules",
+      "stored",
+      "dump",
+      "whip",
+      "choice"
     ]
   }
 }

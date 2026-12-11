@@ -496,3 +496,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: micro split eng.switchgear | sonnet | 41 | 7 min | 211k | merge after small fixes: a check moved to the part that teaches it, 2 examples ahead of their part, 3 level openers; recall kinds mc+match only (mix lives in checks) |
 | 2026-12-11 | UI phase 6: film and match | sonnet | 79 | 34 min | 192k | built; stale smoke film step fixed; reviewed, merged |
 | 2026-12-11 | Review: UI phase 6 | opus | 39 | 15 min | 144k | merge after fix: figure give-up race at 9-10 s and leaked bridge listeners; smoke film step fix confirmed correct |
+| 2026-12-11 | Micro split eng.power | sonnet | 81 | 30 min | 148k | 16 lessons x 5 parts, 9 slots retyped, 4 calc, lesson-calc-pending cleared for power; reviewed, merged |
+| 2026-12-11 | Review: micro split eng.power | sonnet | 44 | 10 min | 240k | merge after fixes: 4 examples/checks ahead of their part, 2 examples repeating a recall question, sync-speed formula moved, 2 order checks, opener |

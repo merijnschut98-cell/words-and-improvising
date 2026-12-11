@@ -29,11 +29,11 @@
     "offtopic": 32
   },
   "eng.power": {
-    "absolute": 18,
-    "offtopic": 16,
-    "echo": 6,
-    "definition": 5,
-    "shortstem": 7
+    "absolute": 15,
+    "offtopic": 15,
+    "echo": 5,
+    "definition": 1,
+    "shortstem": 1
   },
   "eng.improve": {
     "offtopic": 2

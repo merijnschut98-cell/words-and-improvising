@@ -23,6 +23,15 @@
     "eng.switchgear.automation#r0": "10,500 customer minutes sum (750 x 2 + 150 x 60), now: what remote switching does to the customer minutes of a ring fault (most customers back in minutes instead of one to two hours)",
     "eng.switchgear.protection#r0": "600 A / 400 = 1.5 A current transformer sum, now: why a 400/1 A current transformer sits between cable and relay (it scales the cable current down to a safe standard value)",
     "eng.switchgear.selectivity#r0": "0.3 + 0.3 + 0.3 = 0.9 s time-step sum, now: what stacking a time step on each level costs (the relay nearest the source waits longest, where the fault current is highest)",
-    "eng.switchgear.safety#r0": "1000 V low-voltage limit of NEN 3140, now: which standard applies to a 10 kV cable (NEN 3840, because NEN 3140 stops at 1,000 V AC)"
+    "eng.switchgear.safety#r0": "1000 V low-voltage limit of NEN 3140, now: which standard applies to a 10 kV cable (NEN 3840, because NEN 3140 stops at 1,000 V AC)",
+    "eng.power.basics#r1": "27.7 kW three-phase sum (1.732 x 400 x 50 x 0.8), now: what else you need besides voltage and current to find the power of a three-phase load (the power factor and the factor root three)",
+    "eng.power.basics#r2": "85.5% chain efficiency sum (0.95 x 0.90), now: how the efficiency of a whole chain compares with its weakest link (lower, because the efficiencies multiply)",
+    "eng.power.energy#r0": "300 kW x 100 h = 30,000 kWh base load sum, now: where to find the source of a weekend base load (a walk-round outside production hours, before any investment)",
+    "eng.power.motors#r1": "4% slip sum ((1,500 - 1,440) / 1,500), now: what happens to the slip when the load rises (it grows, because more torque needs more rotor current)",
+    "eng.power.motors#r2": "72.4 Nm torque sum (11 kW at 1,450 rpm, power = torque x speed / 9,550), now: what a 10 to 1 gearbox does to speed and torque (speed down about ten times, torque up about ten times, minus losses)",
+    "eng.power.air#r0": "3 m3/min leak flow sum (25% x 12 m3/min), now: what a compressor that keeps running loaded when production is stopped tells you (air escapes through leaks)",
+    "eng.power.air#r1": "14% saving sum (2 bar x 7%), now: what lowering the network pressure from 8 to 6 bar does to the compressor energy (about 14% less, and the leaks shrink too)",
+    "eng.power.hydraulics#r0": "30 kN force sum (150 bar on 2,000 mm2), now: what the cylinder force depends on (oil pressure and piston area)",
+    "eng.power.hydraulics#r1": "50 mm/s speed sum (0.0005 m3/s on 0.01 m2), now: what the piston speed depends on (flow divided by piston area)"
   }
 }

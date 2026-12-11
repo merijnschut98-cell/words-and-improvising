@@ -15,17 +15,53 @@ export default {
           why: 'Energie = vermogen × tijd = 15 kW × 8 uur = 120 kWh.',
         },
       ],
-      teach: [
-        'Vermogen (power) is hoe snel je energie verbruikt, in watt (W) of kilowatt (kW, 1.000 W). Energie is vermogen × tijd, in kWh (kilowattuur). Een motor die 8 uur 15 kW trekt, verbruikt 120 kWh.\n\nDe energierekening rekent in kWh; de netaansluiting en piekkosten gaan over kW. Die twee door elkaar halen is de meest gemaakte fout in energiegesprekken.',
-        'Rendement is nuttige output gedeeld door input. Een motor met 93% rendement zet 93% van zijn elektrische input om in asvermogen; de rest wordt warmte. Verliezen vermenigvuldigen zich in een keten: motor 93%, tandwielkast 95%, pomp 70% geeft 0,93 × 0,95 × 0,70 = 62% van stopcontact tot water.\n\nDe zwakste schakel weegt dus het zwaarst: een slecht gekozen pomp verspilt meer dan een topmotor ooit kan besparen.',
-        'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor. Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
-        'De arbeidsfactor (cos φ) zegt welk deel van de stroom nuttig werk doet; de rest gaat alleen heen en weer om het magnetisch veld van de motor op te bouwen. Een vol belaste motor haalt zo’n 0,8 à 0,9; een licht belaste zakt daar ver onder, met ook een lager rendement.\n\nEen lage arbeidsfactor betekent meer stroom voor hetzelfde werk, dus dikkere kabels en grotere transformatoren. Sommige netcontracten rekenen dat blindvermogen extra af; condensatoren die de veldstroom ter plekke leveren, lossen het op (niveau 3).',
-        'Op het typeplaatje, het metalen plaatje op de behuizing, staat het nominaal vermogen (rated power), en dat is het mechanisch vermogen aan de as, niet de elektrische input, plus spanning, stroom, toerental, arbeidsfactor en rendementsklasse.\n\nIn de praktijk draaien veel motoren ver onder hun nominaal vermogen, vaak op de helft of minder. Een stroomtang (clamp meter) om één kabel geeft in seconden de echte stroom. Noemt iemand “kW”, vraag dan: asvermogen of opgenomen vermogen, nominaal of gemeten?',
+      parts: [
+        {
+          id: 'kwh',
+          title: 'Vermogen en energie',
+          teach: [
+            'Vermogen (power) is hoe snel je energie verbruikt, in watt (W) of kilowatt (kW, 1.000 W). Energie is vermogen × tijd, in kWh (kilowattuur). Een motor die 8 uur 15 kW trekt, verbruikt 120 kWh.\n\nDe energierekening rekent in kWh; de netaansluiting en piekkosten gaan over kW. Die twee door elkaar halen is de meest gemaakte fout in energiegesprekken.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'chain',
+          title: 'Rendement in een keten',
+          teach: [
+            'Rendement is nuttige output gedeeld door input. Een motor met 93% rendement zet 93% van zijn elektrische input om in asvermogen; de rest wordt warmte. Verliezen vermenigvuldigen zich in een keten: motor 93%, tandwielkast 95%, pomp 70% geeft 0,93 × 0,95 × 0,70 = 62% van stopcontact tot water.\n\nDe zwakste schakel weegt dus het zwaarst: een slecht gekozen pomp verspilt meer dan een topmotor ooit kan besparen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een koelwaterpomp moet 11 kW hydraulisch vermogen (het vermogen dat echt in het water gaat) leveren zolang hij draait, 6.000 uur per jaar. De pomp haalt 70% rendement, de motor 92%.\n\nSamen is dat 0,70 × 0,92, zo’n 64%, dus de pomp neemt 17,1 kW elektrisch op: 102.600 kWh per jaar, zo’n €15.400 bij €0,15 per kWh, waarschijnlijk meer dan de pomp heeft gekost.\n\nEen pomp van 80% in plaats van 70% neemt zo’n 15 kW op: ongeveer 13.000 kWh en €2.000 per jaar minder. Rendement is een lopende kostenpost, geen detail op een datasheet.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'phases',
+          title: 'Draaistroom',
+          teach: [
+            'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor (hierna uitgelegd). Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'factor',
+          title: 'De arbeidsfactor',
+          teach: [
+            'De arbeidsfactor (cos φ) zegt welk deel van de stroom nuttig werk doet; de rest gaat alleen heen en weer om het magnetisch veld van de motor op te bouwen. Een vol belaste motor haalt zo’n 0,8 à 0,9; een licht belaste zakt daar ver onder, met ook een lager rendement.\n\nEen lage arbeidsfactor betekent meer stroom voor hetzelfde werk, dus dikkere kabels en grotere transformatoren. Sommige netcontracten rekenen dat blindvermogen extra af; condensatoren die de veldstroom ter plekke leveren, lossen het op (niveau 3).',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'plate',
+          title: 'Het typeplaatje',
+          teach: [
+            'Op het typeplaatje, het metalen plaatje op de behuizing, staat het nominaal vermogen (rated power), en dat is het mechanisch vermogen aan de as, niet de elektrische input, plus spanning, stroom, toerental, arbeidsfactor en rendementsklasse.\n\nIn de praktijk draaien veel motoren ver onder hun nominaal vermogen, vaak op de helft of minder. Een stroomtang (clamp meter) om één kabel geeft in seconden de echte stroom. Noemt iemand “kW”, vraag dan: asvermogen of opgenomen vermogen, nominaal of gemeten?',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een koelwaterpomp moet 11 kW hydraulisch vermogen (het vermogen dat echt in het water gaat) leveren zolang hij draait, 6.000 uur per jaar. De pomp haalt 70% rendement, de motor 92%.\n\nOpgenomen vermogen: 11 / (0,70 × 0,92) = 17,1 kW. Energie per jaar: 17,1 × 6.000 = 102.600 kWh. Bij €0,15 per kWh is dat zo’n €15.400 per jaar, waarschijnlijk meer dan de pomp heeft gekost.\n\nEen pomp met 80% in plaats van 70% zou 11 / (0,80 × 0,92) = 14,9 kW nodig hebben: zo’n 13.000 kWh en €2.000 per jaar minder. Rendement is een lopende kostenpost, geen detail op een datasheet.',
-      },
       said: 'Wat engineers zeggen: “Het is een motor van vijftien kW, maar hij trekt er maar negen. Dat is negen kW, geen vijftien, en met een belabberde cos phi.”',
       recall: [
         {
@@ -37,26 +73,42 @@ export default {
           why: '22 kW × 4.000 uur = 88.000 kWh per jaar.',
         },
         {
-          q: 'Een driefasemotor trekt 50 A bij 400 V met een arbeidsfactor van 0,8. Met P = √3 × U × I × cos φ (√3 ≈ 1,732): welk elektrisch vermogen neemt hij op, in kW?',
-          number: 27.7,
-          tolerance: 0.3,
-          unit: 'kW',
-          hint: 'Vermenigvuldig de vier factoren; de uitkomst is in watt, dus deel door 1.000 voor kW.',
-          why: '1,732 × 400 × 50 × 0,8 = 27.713 W, ongeveer 27,7 kW.',
+          q: 'Een driefasemotor trekt 50 A bij 400 V. Je wilt weten hoeveel kW hij opneemt. Wat heb je daarvoor nog nodig, naast de spanning en de stroom?',
+          options: ['Het toerental en het aantal polen van de motor', 'Het rendement van de motor en de netfrequentie', 'De arbeidsfactor en de factor √3 voor drie fasen', 'Het nominaal vermogen van het typeplaatje en de omgevingstemperatuur'],
+          answer: 'De arbeidsfactor en de factor √3 voor drie fasen',
+          why: 'Het vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor. Zonder arbeidsfactor weet je niet welk deel van de stroom nuttig werk doet.',
         },
         {
-          q: 'Een aandrijfketen heeft een motor met 95% rendement en een tandwielkast met 90%. Wat is het totale rendement van de keten, in procent?',
-          number: 85.5,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Verliezen in een keten vermenigvuldigen zich: vermenigvuldig de twee rendementen als decimalen.',
-          why: '0,95 × 0,90 = 0,855, dus 85,5%.',
+          q: 'Een aandrijfketen heeft een motor van 96%, een tandwielkast van 94% en een pomp van 65% rendement. Hoe verhoudt het rendement van de hele keten zich tot dat van de pomp?',
+          options: ['Het is ongeveer gelijk, want de pomp is de zwakste schakel en bepaalt de keten', 'Het ligt hoger, want motor en tandwielkast maken het verlies van de pomp deels goed', 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich', 'Het ligt midden tussen de drie, ongeveer op het gemiddelde'],
+          answer: 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich',
+          why: 'Rendementen in een keten vermenigvuldigen zich, dus het geheel ligt altijd onder de zwakste schakel: hier zo’n 59% tegen 65% voor de pomp.',
         },
         {
           q: 'Op het typeplaatje van een motor staat 30 kW. Wat betekent dat getal?',
           options: ['Het elektrisch vermogen dat hij altijd opneemt', 'Het nominale mechanische vermogen aan de as', 'Het piekvermogen bij het aanlopen', 'Zijn jaarlijkse energieverbruik in kWh'],
           answer: 'Het nominale mechanische vermogen aan de as',
           why: 'Motoren worden opgegeven in asvermogen; het opgenomen elektrisch vermogen is hoger door de verliezen.',
+        },
+        {
+          q: 'Welke uitspraken over de arbeidsfactor kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een hogere arbeidsfactor betekent dat de motor zelf minder energie verliest', 'Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor verlaagt het toerental van de motor', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
+          answers: ['Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
+          why: 'De arbeidsfactor gaat over de stroom, niet over het rendement of het toerental. Een lage factor betekent meer stroom, dus dikkere kabels en grotere transformatoren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['kW', 'Hoe snel je energie verbruikt'],
+            ['kWh', 'Hoeveel energie je in totaal verbruikt'],
+            ['Rendement', 'Nuttige output gedeeld door input'],
+            ['Typeplaatje', 'Toont het nominale asvermogen van de motor'],
+          ],
+          why: 'Vermogen en energie zijn niet hetzelfde; rendement en typeplaatje vertellen hoeveel van de input echt als asvermogen overblijft.',
         },
       ],
       situation: {
@@ -91,26 +143,59 @@ export default {
           why: 'Een deel van de basislast is nodig (koeling, IT, veiligheid); de rest zijn vaak compressoren, ventilatoren en machines die aan blijven staan.',
         },
       ],
-      teach: [
-        'Begin met het belastingprofiel: het elektriciteitsverbruik per kwartier over een paar weken, uit de meter van de aansluiting of de eigen meters. Drie dingen springen eruit: de basislast, het vermogen als er niks gemaakt wordt; de pieken; en hoe het verbruik met de output meebeweegt.\n\nDe basislast is vaak verrassend hoog, en een deel ervan is te vermijden: compressoren die lekken voeden, afzuiging, verwarming en machines die stationair draaien.',
-        'Energie (kWh) en piekvermogen (kW) worden apart betaald. In Nederland betalen grotere aansluitingen de netbeheerder, het bedrijf dat de lokale kabels beheert, voor het gecontracteerd transportvermogen: het maximale aantal kW dat voor de aansluiting is afgesproken. Daarnaast betalen ze voor de maandpiek, het hoogste kwartier van elke maand.\n\nEén onhandig kwartier, maandagochtend alle grote machines tegelijk aan, kan die kosten voor de hele maand bepalen.',
-        'Netcongestie betekent dat het lokale net vol is: de netbeheerder kan op drukke momenten niet meer vermogen transporteren. In veel Nederlandse regio’s is extra kW soms jarenlang gewoon niet beschikbaar.\n\nGespreid opstarten, een batterij of grote verbruikers om beurten schakelen kan een fabriek binnen haar gecontracteerd vermogen houden. Netbeheerders bieden sommige klanten nu ook flexibele contracten: alleen capaciteit op bepaalde uren, tegen een lager tarief.',
-        'Meet de energie-intensiteit: energie per product, in kWh per ton, per stuk of per m³. Dan wordt energie van overhead een procesgetal waar teams op kunnen sturen.\n\nVergelijk ploegen, producten en lijnen; het verschil tussen de beste en de slechtste runs laat meestal de eerste besparingen zien. Een scherpe vraag: “Waarom gebruikte de nachtploeg 20% meer per ton?”',
-        'De gebruikelijke volgorde: uitzetten wat niet nodig is (stationair draaien, weekenden), lekken en verliezen oplossen (perslucht, stoom), terugschroeven wat te hoog staat (druk, temperatuur, toerental), warmte terugwinnen, en pas dan nieuwe installaties kopen.\n\nWarmte elektrificeren met warmtepompen, die laagwaardige warmte opwaarderen tot een bruikbare temperatuur, of elektrische ketels is hét transitieonderwerp, en experts discussiëren over het tempo: het scheelt CO₂, maar vraagt kW die het net misschien niet heeft. Eerst de vraag verkleinen maakt de nieuwe installatie, en de aansluiting die ze nodig heeft, kleiner.',
+      parts: [
+        {
+          id: 'profile',
+          title: 'Het belastingprofiel',
+          teach: [
+            'Begin met het belastingprofiel: het elektriciteitsverbruik per kwartier over een paar weken, uit de meter van de aansluiting of de eigen meters. Drie dingen springen eruit: de basislast, het vermogen als er niks gemaakt wordt; de pieken; en hoe het verbruik met de output meebeweegt.\n\nDe basislast is vaak verrassend hoog, en een deel ervan is te vermijden: compressoren die lekken voeden, afzuiging, verwarming en machines die stationair draaien.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'peak',
+          title: 'Piekvermogen en kWh',
+          teach: [
+            'Energie (kWh) en piekvermogen (kW) worden apart betaald. In Nederland betalen grotere aansluitingen de netbeheerder, het bedrijf dat de lokale kabels beheert, voor het gecontracteerd transportvermogen: het maximale aantal kW dat voor de aansluiting is afgesproken. Daarnaast betalen ze voor de maandpiek, het hoogste kwartier van elke maand.\n\nEén onhandig kwartier, maandagochtend alle grote machines tegelijk aan, kan die kosten voor de hele maand bepalen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'congestion',
+          title: 'Netcongestie',
+          teach: [
+            'Netcongestie betekent dat het lokale net vol is: de netbeheerder kan op drukke momenten niet meer vermogen transporteren. In veel Nederlandse regio’s is extra kW soms jarenlang gewoon niet beschikbaar.\n\nGespreid opstarten, een batterij of grote verbruikers om beurten schakelen kan een fabriek binnen haar gecontracteerd vermogen houden. Netbeheerders bieden sommige klanten nu ook flexibele contracten: alleen capaciteit op bepaalde uren, tegen een lager tarief.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'intensity',
+          title: 'kWh per product',
+          teach: [
+            'Meet de energie-intensiteit: energie per product, in kWh per ton, per stuk of per m³. Dan wordt energie van overhead een procesgetal waar teams op kunnen sturen.\n\nVergelijk ploegen, producten en lijnen; het verschil tussen de beste en de slechtste runs laat meestal de eerste besparingen zien. Een scherpe vraag: “Waarom gebruikte de nachtploeg 20% meer per ton?”',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'order',
+          title: 'De volgorde van aanpak',
+          teach: [
+            'De gebruikelijke volgorde: uitzetten wat niet nodig is (stationair draaien, weekenden), lekken en verliezen oplossen (perslucht, stoom), terugschroeven wat te hoog staat (druk, temperatuur, toerental), warmte terugwinnen, en pas dan nieuwe installaties kopen.\n\nWarmte elektrificeren met warmtepompen, die laagwaardige warmte opwaarderen tot een bruikbare temperatuur, of elektrische ketels is hét transitieonderwerp, en experts discussiëren over het tempo: het scheelt CO₂, maar vraagt kW die het net misschien niet heeft. Eerst de vraag verkleinen maakt de nieuwe installatie, en de aansluiting die ze nodig heeft, kleiner.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een fabriek trekt 1.200 kW tijdens productie, twee ploegen, vijf dagen per week: 80 uur. De andere 88 uur van de week trekt ze nog 400 kW zonder iets te maken. Dat is zo’n 96.000 kWh in productie-uren tegen 35.200 kWh zonder productie: 27% van alle energie gaat op terwijl er niks gemaakt wordt.\n\nEen nachtelijke ronde vindt compressoren, afzuiging en twee ovens op stand-by. Als de helft van die 400 kW uit kan, scheelt dat bij 50 weken zo’n 880.000 kWh per jaar, ruwweg €132.000 bij €0,15 per kWh, zonder enige investering.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een fabriek trekt 1.200 kW tijdens productie, twee ploegen, vijf dagen per week: 80 uur. De andere 88 uur van de week trekt ze 400 kW zonder iets te maken. Per week: 1.200 × 80 = 96.000 kWh in productie-uren en 400 × 88 = 35.200 kWh zonder productie, dus 27% van alle energie gaat op terwijl er niks gemaakt wordt.\n\nEen nachtelijke ronde vindt compressoren, afzuiging en twee ovens op stand-by. Als de helft van die 400 kW uit kan: 200 × 88 × 50 weken = 880.000 kWh, zo’n €132.000 per jaar bij €0,15, zonder enige investering.',
-      },
       said: 'Wat engineers zeggen: “Voordat we het over een warmtepomp hebben: kijk eens naar zondag. Vierhonderd kW en niemand in het gebouw.”',
       recall: [
         {
-          q: 'Een fabriek trekt 100 uur per week zonder productie een constante basislast van 300 kW. Hoeveel energie kost dat per week, in kWh?',
-          number: 30000,
-          tolerance: 10,
-          unit: 'kWh/week',
-          hint: 'Vermenigvuldig de basislast met de uren zonder productie.',
-          why: '300 kW × 100 uur = 30.000 kWh per week.',
+          q: 'Een fabriek draait in het weekend, als er niets gemaakt wordt, nog op een flinke basislast. Waar vind je het snelst een aanwijzing waar die vandaan komt?',
+          options: ['In het gecontracteerd transportvermogen van de aansluiting', 'In de maandpiek van het hoogste kwartier van vorige maand', 'Bij een ronde buiten productietijd, om te zien wat nog aan staat', 'In de kWh per ton van de afgelopen maand'],
+          answer: 'Bij een ronde buiten productietijd, om te zien wat nog aan staat',
+          why: 'De basislast is vaak vermijdbaar: compressoren die lekken voeden, afzuiging en machines op stand-by. Een ronde buiten productietijd laat dat in een uur zien.',
         },
         {
           q: 'Een lijn verbruikt in één week 45.000 kWh en maakt die week 300 ton product. Wat is het energieverbruik per ton, in kWh per ton?',
@@ -131,6 +216,21 @@ export default {
           options: ['Allereerst nieuwe, zuinige installaties kopen', 'Uitzetten, verliezen oplossen, dan investeren', 'Beginnen met zonnepanelen op het dak', 'Eén keer per jaar meten en jaren vergelijken'],
           answer: 'Uitzetten, verliezen oplossen, dan investeren',
           why: 'Eerst uitzetten, verliezen oplossen, terugschroeven en warmte terugwinnen: de goedkope maatregelen verkleinen de vraag, zodat een latere investering kleiner kan.',
+        },
+        {
+          q: 'Welke uitspraken over piekvermogen en kWh kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Zonnepanelen op het dak verlagen het gecontracteerd transportvermogen vanzelf', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen', 'De netbeheerder rekent kWh af, het vermogen in kW speelt daarbij geen rol', 'Het gecontracteerd transportvermogen past zich aan het verbruik van de maand aan'],
+          answers: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen'],
+          why: 'Energie in kWh en piekvermogen in kW worden apart betaald. Het hoogste kwartier bepaalt de piekkosten, en gespreid opstarten haalt die piek omlaag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een energieonderzoek op volgorde.',
+          kind: 'order',
+          items: ['Het belastingprofiel van een paar weken ophalen', 'De basislast en de pieken benoemen', 'Een nachtronde doen en uitzetten wat niet nodig is', 'Pas daarna kijken of een investering nog nodig is'],
+          why: 'Eerst meten en begrijpen, dan de goedkope maatregelen, en pas daarna investeren in nieuwe installaties.',
         },
       ],
       situation: {
@@ -165,28 +265,61 @@ export default {
           why: 'De stroom schaalt met 1 / arbeidsfactor: 1 / 0,8 = 1,25, dus 25% meer stroom voor hetzelfde nuttige vermogen.',
         },
       ],
-      teach: [
-        'Achter één meter zitten drie soorten vermogen. Werkelijk vermogen (active power), in kW, doet het werk. Blindvermogen, in kvar (kilovoltampère reactief), gaat alleen heen en weer om de magnetische velden van motoren en transformatoren op te bouwen. Schijnbaar vermogen (apparent power), in kVA, is wat kabels en transformatoren moeten dragen.\n\nSamen vormen ze een rechthoekige driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA. Bij 0,8 vraagt 100 kW 125 kVA, waarvan 75 kvar blind.',
-        'Een lage arbeidsfactor komt van licht belaste asynchrone motoren, bijna lege transformatoren, lasapparaten en oudere verlichting. Een gewone frequentieregelaar trekt bij 50 Hz weinig blindstroom, maar zijn pulserende stroom verlaagt de totale arbeidsfactor via harmonischen, vervormde golven (het volgende niveau van het onderwerp aandrijvingen).\n\nWat je ziet: een fabriek waar de kVA op de hoofdmeter flink boven de kW ligt, en een transformator die warm loopt terwijl de kW bescheiden lijken.',
-        'In Nederland verwacht de netcode (sinds 21 februari 2026 de Systeemcode elektriciteit 2026, artikel 2.19) dat een aansluiting haar arbeidsfactor tussen 0,85 inductief en 1,0 houdt, tenzij de aansluitovereenkomst iets anders zegt. Daarbuiten rekent de netbeheerder het extra blindverbruik af per kvarh: het tarievenblad 2025 van Stedin noemde bijvoorbeeld €0,017 per kvarh.\n\nZie dat als voorbeeld en check het blad van je eigen netbeheerder. Vaak zit de grotere kostenpost verborgen: kVA vreet transformator- en kabelcapaciteit, en in een congestiegebied is die ruimte schaars.',
-        'De gebruikelijke oplossing is een condensatorbank (capacitor bank): condensatoren die de blindstroom ter plekke leveren, zodat het net dat niet hoeft te doen. Een automatische bank schakelt trappen bij en af als de belasting verandert; een vaste condensator bij één grote motor is de simpele variant.\n\nBereken hem met de tangens van de hoek (tan φ): benodigde kvar = kW × (tan φ nu − tan φ doel). Compenseer niet te veel: een capacitieve arbeidsfactor valt buiten die band, verhoogt de spanning en kan ook worden afgerekend.',
-        'Condensatoren en frequentieregelaars bijten elkaar. De condensatoren en de transformator vormen een resonantiekring, en als die in de buurt van de 5e harmonische (250 Hz) van veel regelaars ligt, schieten de stromen op: zekeringen springen en condensatoren zwellen op.\n\nEen gesperde condensatorbank (detuned capacitor bank, ook verstemde compensatie) heeft per trap een smoorspoel (reactor) in serie, die hem afstemt onder 250 Hz, vaak op zo’n 189 Hz. De scherpe vraag voordat iemand koopt: welke harmonischen staan er op ons net, en is de bank gesperd?',
+      parts: [
+        {
+          id: 'triangle',
+          title: 'Drie soorten vermogen',
+          teach: [
+            'Achter één meter zitten drie soorten vermogen. Werkelijk vermogen (active power), in kW, doet het werk. Blindvermogen, in kvar (kilovoltampère reactief), gaat alleen heen en weer om de magnetische velden van motoren en transformatoren op te bouwen. Schijnbaar vermogen (apparent power), in kVA, is wat kabels en transformatoren moeten dragen.\n\nSamen vormen ze een rechthoekige driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA. Bij 0,8 vraagt 100 kW 125 kVA, waarvan 75 kvar blind.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'causes',
+          title: 'Waar een lage factor vandaan komt',
+          teach: [
+            'Een lage arbeidsfactor komt van licht belaste asynchrone motoren, bijna lege transformatoren, lasapparaten en oudere verlichting. Een gewone frequentieregelaar trekt bij 50 Hz weinig blindstroom, maar zijn pulserende stroom verlaagt de totale arbeidsfactor via harmonischen, vervormde golven (het volgende niveau van het onderwerp aandrijvingen).\n\nWat je ziet: een fabriek waar de kVA op de hoofdmeter flink boven de kW ligt, en een transformator die warm loopt terwijl de kW bescheiden lijken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'code',
+          title: 'Netcode en capaciteit',
+          teach: [
+            'In Nederland verwacht de netcode (sinds 21 februari 2026 de Systeemcode elektriciteit 2026, artikel 2.19) dat een aansluiting haar arbeidsfactor tussen 0,85 inductief en 1,0 houdt, tenzij de aansluitovereenkomst iets anders zegt. Daarbuiten rekent de netbeheerder het extra blindverbruik af per kvarh: het tarievenblad 2025 van Stedin noemde bijvoorbeeld €0,017 per kvarh.\n\nZie dat als voorbeeld en check het blad van je eigen netbeheerder. Vaak zit de grotere kostenpost verborgen: kVA vreet transformator- en kabelcapaciteit, en in een congestiegebied is die ruimte schaars.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bank',
+          title: 'De condensatorbank',
+          teach: [
+            'De gebruikelijke oplossing is een condensatorbank (capacitor bank): condensatoren die de blindstroom ter plekke leveren, zodat het net dat niet hoeft te doen. Een automatische bank schakelt trappen bij en af als de belasting verandert; een vaste condensator bij één grote motor is de simpele variant.\n\nBereken hem met de tangens van de hoek (tan φ): benodigde kvar = kW × (tan φ nu − tan φ doel). Compenseer niet te veel: een capacitieve arbeidsfactor valt buiten die band, verhoogt de spanning en kan ook worden afgerekend.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'detune',
+          title: 'Condensatoren en regelaars',
+          teach: [
+            'Condensatoren en frequentieregelaars bijten elkaar. De condensatoren en de transformator vormen een resonantiekring, en als die in de buurt van de 5e harmonische (250 Hz) van veel regelaars ligt, schieten de stromen op: zekeringen springen en condensatoren zwellen op.\n\nEen gesperde condensatorbank (detuned capacitor bank, ook verstemde compensatie) heeft per trap een smoorspoel (reactor) in serie, die hem afstemt onder 250 Hz, vaak op zo’n 189 Hz. De scherpe vraag voordat iemand koopt: welke harmonischen staan er op ons net, en is de bank gesperd?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een kunststoffabriek trekt gemiddeld 600 kW bij een arbeidsfactor van 0,78; haar transformator van 1.000 kVA loopt warm en er komt een nieuwe lijn. De netbeheerder rekent blindverbruik af. Het doel is 0,95. De transformator draagt nu zo’n 769 kVA; bij 0,95 zou dat zo’n 632 kVA zijn, dus zo’n 138 kVA ruimte voor de nieuwe lijn. Daarvoor is een bank van zo’n 280 kvar nodig. De helft van de belasting zit op frequentieregelaars.',
+            ask: 'Wat voor bank specificeer je, en wat doe je eerst?',
+            reveal: 'Een gesperde bank van zo’n 300 kvar in automatische trappen: met de helft van de belasting op regelaars is een gewone bank te riskant, want die kan met de harmonischen in resonantie raken.\n\nEerst komt een week netkwaliteitsmetingen, om te zien welke harmonischen er op het net staan. De winst zit niet alleen in de besparing op blindverbruik, maar vooral in de 138 kVA transformatorruimte voor de nieuwe lijn.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kunststoffabriek trekt gemiddeld 600 kW bij een arbeidsfactor van 0,78; haar transformator van 1.000 kVA loopt warm en er komt een nieuwe lijn. De netbeheerder rekent blindverbruik af. Het doel is 0,95. Tan φ is 0,80 bij 0,78 en 0,33 bij 0,95. De helft van de belasting zit op frequentieregelaars.',
-        ask: 'Wat is het schijnbaar vermogen nu en bij 0,95, hoeveel condensatorvermogen is nodig, en wat voor bank specificeer je?',
-        reveal: 'Nu 600 / 0,78 = 769 kVA; bij 0,95 is het 600 / 0,95 = 632 kVA: zo’n 138 kVA transformatorcapaciteit vrij voor de nieuwe lijn.\n\nCondensatorvermogen: 600 × (0,80 − 0,33) = zo’n 284 kvar, dus een bank van ongeveer 300 kvar in automatische trappen.\n\nMet de helft van de belasting op regelaars moet het een gesperde bank zijn, en eerst komt een week netkwaliteitsmetingen.',
-      },
       said: 'Wat elektriciens zeggen: “Zet daar niet zomaar een condensatorbank neer. Met al die regelaars gaat hij resoneren op de vijfde. Gesperd, en eerst meten.”',
       recall: [
         {
-          q: 'Een belasting neemt 80 kW werkelijk vermogen op bij een arbeidsfactor van 0,8. Welk schijnbaar vermogen dragen de kabels en de transformator, in kVA?',
-          number: 100,
-          tolerance: 1,
-          unit: 'kVA',
-          hint: 'De arbeidsfactor is kW / kVA, dus deel het werkelijk vermogen door de arbeidsfactor.',
-          why: '80 / 0,8 = 100 kVA.',
+          q: 'Een transformator van 1.000 kVA loopt warm, terwijl de meter 640 kW toont. Wat verklaart dat het beste?',
+          options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan de kW', 'De kW-meter loopt achter, dus de echte kW zijn hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% belast is'],
+          answer: 'Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan de kW',
+          why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator.',
         },
         {
           q: 'Een fabriek betaalt maar weinig voor blindverbruik. Waarom kan haar lage arbeidsfactor in een congestiegebied toch tellen?',
@@ -195,18 +328,35 @@ export default {
           why: 'Kabels en transformatoren dragen kVA, geen kW; blindstroom neemt ruimte in die het net misschien niet kan uitbreiden.',
         },
         {
-          q: 'Een belasting van 500 kW draait met een arbeidsfactor van 0,75 (tan φ = 0,882). Het doel is 0,95 (tan φ = 0,329). Met kvar = kW × (tan φ nu − tan φ doel): hoeveel condensatorvermogen is nodig, in kvar?',
-          number: 276.5,
-          tolerance: 3,
-          unit: 'kvar',
-          hint: 'Neem eerst het verschil van de twee tan φ-waarden, en vermenigvuldig dan met het werkelijk vermogen.',
-          why: '500 × (0,882 − 0,329) = 500 × 0,553 = 276,5 kvar.',
+          q: 'Een fabriek wil haar arbeidsfactor verbeteren van 0,75 naar 0,95. Waar hangt het benodigde condensatorvermogen vooral van af?',
+          options: ['Van het toerental van de motoren en hun aantal polen', 'Van het aantal motoren en de leeftijd van de transformator', 'Van de netspanning en de lengte van de kabels', 'Van het werkelijk vermogen in kW en het verschil tussen de tan φ nu en die van het doel'],
+          answer: 'Van het werkelijk vermogen in kW en het verschil tussen de tan φ nu en die van het doel',
+          why: 'De benodigde kvar = kW × (tan φ nu − tan φ doel): het werkelijk vermogen en het gevraagde verschil in hoek bepalen de bank.',
         },
         {
           q: 'Een fabriek met veel frequentieregelaars heeft een condensatorbank waarvan steeds de zekeringen springen. Wat is de waarschijnlijkste oorzaak?',
           options: ['De bank is te klein voor de belasting van de fabriek', 'De netfrequentie verloopt in de loop van de dag', 'De motoren zijn overbelast in de nachtploeg', 'Resonantie met harmonischen: niet gesperd'],
           answer: 'Resonantie met harmonischen: niet gesperd',
           why: 'Condensatoren en transformator resoneren rond de 5e of 7e harmonische; een gesperde bank legt die resonantie eronder.',
+        },
+        {
+          q: 'Welke van deze belastingen veroorzaken een lage arbeidsfactor? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een dikkere kabel naar de hoofdverdeler', 'Licht belaste asynchrone motoren', 'Transformatoren die bijna leeg lopen', 'Een hoog rendement van de motoren', 'Lasapparaten', 'Oudere verlichting'],
+          answers: ['Licht belaste asynchrone motoren', 'Transformatoren die bijna leeg lopen', 'Lasapparaten', 'Oudere verlichting'],
+          why: 'Alles waarvan het magnetische veld veel stroom vraagt voor weinig nuttig werk drukt de arbeidsfactor: lichte motoren, lege transformatoren, lasapparaten en oudere verlichting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke eenheid aan wat hij voorstelt.',
+          kind: 'match',
+          pairs: [
+            ['kW', 'Werkelijk vermogen: doet het werk'],
+            ['kvar', 'Blindvermogen: bouwt alleen magnetische velden op'],
+            ['kVA', 'Schijnbaar vermogen: wat kabels en transformatoren dragen'],
+          ],
+          why: 'De drie vormen een driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA.',
         },
       ],
       situation: {
@@ -240,28 +390,61 @@ export default {
           why: 'Energie beweegt mee met de productie; zonder baseline die voor volume corrigeert, zegt die 10% niets over het project.',
         },
       ],
-      teach: [
-        'ISO 50001 is de norm voor een energiemanagementsysteem: dezelfde plan-do-check-act-cirkel als ISO 9001, toegepast op energie. Het begint met een energiebeoordeling (energy review) die het significant energieverbruik (significant energy use) vindt: de paar gebruikers die domineren, zoals compressoren, ovens en koelmachines (chillers).\n\nPer gebruiker legt het indicatoren, een baseline, doelen en actieplannen vast. Het certificaat aan de muur zegt dat de cirkel bestaat; het bewijst niet dat het verbruik daalde.',
-        'De kWh per ton uit de les over energie misleidt als een fabriek een basislast heeft. In een rustige maand wordt de basislast over minder ton verdeeld, dus stijgt de kWh per ton terwijl niemand slechter werkte.\n\nEen EnPI (energieprestatie-indicator) die als model is opgezet, werkt beter: energie = vast deel + helling × productie (de rechte lijn uit Pompen, stroming en warmte), met regressie gefit op bijvoorbeeld 12 maanden. ISO 50006 geeft richtlijnen. Voeg de buitentemperatuur als graaddagen (degree days) toe waar verwarmen of koelen meetelt.',
-        'De energiebaseline is dat model voor een referentieperiode. Voor elke latere maand voorspelt het hoeveel energie de fabriek onder de omstandigheden van die maand zou hebben gebruikt. De besparing is het voorspelde verbruik min het werkelijke: vermeden energie.\n\nDat werkt alleen als het model past. Praktijkmensen kijken hoe goed het de referentiedata verklaart, en velen willen een R² (het deel van de variatie dat het model verklaart) van ruwweg 0,75 of meer voordat ze erop vertrouwen.',
-        'Meten en verifiëren (M&V) is de methode om een besparing aan te tonen. Het IPMVP-protocol kent vier opties: A meet de belangrijkste parameter en schat de rest; B meet alles bij het project, met een eigen tussenmeter (submeter); C gebruikt de hoofdmeter van de locatie; D gebruikt een gekalibreerde simulatie.\n\nOptie C werkt alleen als de besparing boven de normale ruis van de meter uitsteekt, vaak genoemd: meer dan zo’n 10% van het verbruik. Verandert de fabriek, komt er een lijn bij, dan krijgt de baseline een vastgelegde correctie.',
-        'Valkuilen voor experts: twee projecten die dezelfde kWh claimen, een besparing uit de folder van de leverancier in plaats van van een meter, en besparingen die later opgaan aan meer gebruik.\n\nDe Nederlandse energiebesparingsplicht, uitgelegd in Pompen, stroming en warmte, vraagt dezelfde zorg: maatregelen die zich binnen vijf jaar terugverdienen, elke vier jaar gemeld. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland). Een scherpe vraag: “Tegen welke baseline, gecorrigeerd waarvoor, gemeten met welke meter?”',
+      parts: [
+        {
+          id: 'iso',
+          title: 'ISO 50001',
+          teach: [
+            'ISO 50001 is de norm voor een energiemanagementsysteem: dezelfde plan-do-check-act-cirkel als ISO 9001, toegepast op energie. Het begint met een energiebeoordeling (energy review) die het significant energieverbruik (significant energy use) vindt: de paar gebruikers die domineren, zoals compressoren, ovens en koelmachines (chillers).\n\nPer gebruiker legt het indicatoren, een baseline, doelen en actieplannen vast. Het certificaat aan de muur zegt dat de cirkel bestaat; het bewijst niet dat het verbruik daalde.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'model',
+          title: 'Een model, geen kWh per ton',
+          teach: [
+            'De kWh per ton uit de les over energie misleidt als een fabriek een basislast heeft. In een rustige maand wordt de basislast over minder ton verdeeld, dus stijgt de kWh per ton terwijl niemand slechter werkte.\n\nEen EnPI (energieprestatie-indicator) die als model is opgezet, werkt beter: energie = vast deel + helling × productie (de rechte lijn uit Pompen, stroming en warmte), met regressie gefit op bijvoorbeeld 12 maanden. ISO 50006 geeft richtlijnen. Voeg de buitentemperatuur als graaddagen (degree days) toe waar verwarmen of koelen meetelt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'baseline',
+          title: 'De energiebaseline',
+          teach: [
+            'De energiebaseline is dat model voor een referentieperiode. Voor elke latere maand voorspelt het hoeveel energie de fabriek onder de omstandigheden van die maand zou hebben gebruikt. De besparing is het voorspelde verbruik min het werkelijke: vermeden energie.\n\nDat werkt alleen als het model past. Praktijkmensen kijken hoe goed het de referentiedata verklaart, en velen willen een R² (het deel van de variatie dat het model verklaart) van ruwweg 0,75 of meer voordat ze erop vertrouwen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'mv',
+          title: 'Meten en verifiëren',
+          teach: [
+            'Meten en verifiëren (M&V) is de methode om een besparing aan te tonen. Het IPMVP-protocol kent vier opties: A meet de belangrijkste parameter en schat de rest; B meet alles bij het project, met een eigen tussenmeter (submeter); C gebruikt de hoofdmeter van de locatie; D gebruikt een gekalibreerde simulatie.\n\nOptie C werkt alleen als de besparing boven de normale ruis van de meter uitsteekt, vaak genoemd: meer dan zo’n 10% van het verbruik. Verandert de fabriek, komt er een lijn bij, dan krijgt de baseline een vastgelegde correctie.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'traps',
+          title: 'Valkuilen bij besparingen',
+          teach: [
+            'Valkuilen voor experts: twee projecten die dezelfde kWh claimen, een besparing uit de folder van de leverancier in plaats van van een meter, en besparingen die later opgaan aan meer gebruik.\n\nDe Nederlandse energiebesparingsplicht, uitgelegd in Pompen, stroming en warmte, vraagt dezelfde zorg: maatregelen die zich binnen vijf jaar terugverdienen, elke vier jaar gemeld. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland). Een scherpe vraag: “Tegen welke baseline, gecorrigeerd waarvoor, gemeten met welke meter?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een zuivelfabriek heeft warmteterugwinning geplaatst. Haar baseline, gefit op het jaar ervoor, voorspelt voor een maand met 1.400 ton zo’n 276.000 kWh. De fabriek verbruikte 255.000 kWh: een besparing van 21.000 kWh, zo’n 7,6%. Het verbruik per ton was in het referentiejaar zo’n 184 kWh en is nu zo’n 182 kWh, nog geen 1% beter.',
+            ask: 'Wat zegt dit over het project, en welk cijfer gebruik je om het aan te tonen?',
+            reveal: 'De baseline laat een echte besparing van zo’n 7,6% zien. De kWh per ton verbergt het grootste deel ervan, omdat de basislast over minder ton wordt verdeeld.\n\nGebruik dus de besparing volgens de baseline, voorspeld minus werkelijk, en laat zien dat het model de referentiedata goed verklaart.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een zuivelfabriek heeft warmteterugwinning geplaatst. Haar baseline, gefit op het jaar ervoor: energie per maand = 150.000 kWh + 90 kWh × ton. In het referentiejaar was de productie gemiddeld 1.600 ton per maand. In een maand na het project maakte ze 1.400 ton en verbruikte ze 255.000 kWh.',
-        ask: 'Wat voorspelde de baseline voor die maand, wat is de besparing in kWh en procent, en wat had de simpele kWh per ton laten zien?',
-        reveal: 'Voorspeld: 150.000 + 90 × 1.400 = 276.000 kWh. Besparing: 276.000 − 255.000 = 21.000 kWh, zo’n 7,6% van het voorspelde verbruik.\n\nkWh per ton: referentiemaand 150.000 + 90 × 1.600 = 294.000 kWh, / 1.600 = 184 kWh per ton; nu 255.000 / 1.400 = 182 kWh per ton, nog geen 1% beter. De lagere productie verbergt het grootste deel van de echte besparing.',
-      },
       said: 'Wat energiemanagers zeggen: “De kWh per ton ging omhoog, dus de directie denkt dat we gefaald hebben. Zet het tegen de baseline en we hebben acht procent bespaard.”',
       recall: [
         {
-          q: 'De baseline van een fabriek is: energie per maand = 80.000 kWh + 60 kWh × ton. Deze maand maakte ze 2.000 ton. Hoeveel energie voorspelt de baseline, in kWh?',
-          number: 200000,
-          tolerance: 100,
-          unit: 'kWh',
-          hint: 'Vul de productie van de maand in de formule in: het vaste deel plus de helling maal het aantal ton.',
-          why: '80.000 + 60 × 2.000 = 80.000 + 120.000 = 200.000 kWh.',
+          q: 'Een fabriek wil de energiebesparing van een maand bepalen met een baseline. Wat voorspelt de baseline voor die maand?',
+          options: ['Een vast deel plus een helling maal de productie van die maand', 'Het verbruik van dezelfde maand een jaar eerder', 'Het gemiddelde verbruik per ton van het referentiejaar maal de productie', 'De kWh van de maand ervoor, gecorrigeerd voor de buitentemperatuur'],
+          answer: 'Een vast deel plus een helling maal de productie van die maand',
+          why: 'Het model heeft een vast deel (de basislast) en een deel dat met de productie meegroeit. De besparing is dat voorspelde verbruik min het werkelijke.',
         },
         {
           q: 'In een maand met weinig productie steeg de kWh per ton, hoewel niemand de lijn slechter liet draaien. Wat is de waarschijnlijkste reden?',
@@ -276,12 +459,25 @@ export default {
           why: 'Optie B isoleert het project en meet al zijn parameters; A schat een deel, C gebruikt de hoofdmeter, D een model.',
         },
         {
-          q: 'Voor een maand voorspelt de baseline 400.000 kWh. De fabriek verbruikte werkelijk 372.000 kWh. Hoe groot is de besparing, als percentage van het voorspelde verbruik?',
-          number: 7,
-          tolerance: 0.2,
-          unit: '%',
-          hint: 'Trek het werkelijke verbruik af van het voorspelde, en deel door het voorspelde verbruik.',
-          why: '(400.000 − 372.000) / 400.000 = 28.000 / 400.000 = 7%.',
+          q: 'Een leverancier belooft in zijn folder 12% energiebesparing van een nieuw regelsysteem. Wat is de beste reactie?',
+          options: ['De 12% opnemen in het actieplan van de energiebeoordeling', 'Vragen tegen welke baseline, gecorrigeerd waarvoor en met welke meter dat is aangetoond', 'Een hoger percentage eisen, want een folder is meestal te voorzichtig', 'Het systeem plaatsen en de besparing afleiden uit de energierekening van het jaar erna'],
+          answer: 'Vragen tegen welke baseline, gecorrigeerd waarvoor en met welke meter dat is aangetoond',
+          why: 'Een besparing uit een folder is geen meting. Pas als baseline, correctie en meter bekend zijn, kun je haar vertrouwen of nameten.',
+        },
+        {
+          q: 'Wat hoort er bij een energiemanagementsysteem volgens ISO 50001 thuis? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Een garantie dat het verbruik daalt zodra het certificaat er hangt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
+          answers: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
+          why: 'ISO 50001 legt de cirkel vast: beoordelen, meten, doelen stellen en actie nemen. Het certificaat bewijst niet dat het verbruik daalde.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om een besparing aan te tonen op volgorde.',
+          kind: 'order',
+          items: ['Een baseline fitten op een referentieperiode', 'De baseline het verbruik voor de nieuwe maand laten voorspellen', 'Het werkelijke verbruik meten met de gekozen meter', 'De besparing berekenen als voorspeld min werkelijk'],
+          why: 'De baseline voorspelt wat er zonder project zou zijn verbruikt; het verschil met de meting is de vermeden energie.',
         },
       ],
       situation: {
@@ -317,17 +513,54 @@ export default {
           why: 'Een asynchrone motor heeft slip nodig om stroom in zijn rotor op te wekken en koppel te maken.',
         },
       ],
-      teach: [
-        'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
-        'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 6 polen 1.000.\n\nDe rotor draait altijd iets langzamer: de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
-        'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
-        'Rendementsklassen lopen van IE1 tot IE5 (IEC 60034-30-1); de IE-klasse staat op het typeplaatje. EU-verordening 2019/1781 eist voor de meeste nieuwe motoren van 0,75 tot 1.000 kW minstens IE3 (sinds juli 2021), en IE4 voor de meeste motoren van 75 tot 200 kW (sinds juli 2023).\n\nEen hogere klasse levert het meest op bij motoren die veel uren draaien: 1% van 75 kW over 6.000 uur is 4.500 kWh per jaar. Het volgende niveau laat zien wanneer.',
-        'De meeste motorstoringen zitten in lagers en wikkelisolatie. De isolatieklasse geeft de hoogste temperatuur waarvoor de isolatie van de wikkeling gemaakt is: klasse F, de meest gangbare, is 155 °C. Warmte sloopt isolatie: als vuistregel halveert elke 10 °C boven de toegestane temperatuur ruwweg de levensduur van de wikkeling.\n\nLagerproblemen hoor je als gerommel of gejank, warmte voel je aan de behuizing. Experts discussiëren of herwikkelen (rewinding) van een doorgebrande motor loont, of dat een nieuwe IE3 over zijn levensduur goedkoper is. Vraag naar temperatuur, trillingen en starts per uur.',
+      parts: [
+        {
+          id: 'field',
+          title: 'Draaiveld en synchroon toerental',
+          teach: [
+            'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
+            'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 8 polen 750.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'slip',
+          title: 'Slip',
+          teach: [
+            'De rotor draait altijd iets langzamer dan het synchrone toerental: dat verschil is de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
+          ],
+          film: true,
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'torque',
+          title: 'Koppel en vermogen',
+          teach: [
+            'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ie',
+          title: 'Rendementsklassen',
+          teach: [
+            'Rendementsklassen lopen van IE1 tot IE5 (IEC 60034-30-1); de IE-klasse staat op het typeplaatje. EU-verordening 2019/1781 eist voor de meeste nieuwe motoren van 0,75 tot 1.000 kW minstens IE3 (sinds juli 2021), en IE4 voor de meeste motoren van 75 tot 200 kW (sinds juli 2023).\n\nEen hogere klasse levert het meest op bij motoren die veel uren draaien: 1% van 75 kW over 6.000 uur is 4.500 kWh per jaar. Het volgende niveau laat zien wanneer.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ventilatormotor: 4 polen, 50 Hz, 30 kW, typeplaatje 1.470 toeren. Dat geeft een slip van 2% en een nominaal koppel van zo’n 195 Nm.\n\nHet is een oude IE1-motor met zo’n 90% rendement, die 6.000 uur per jaar 25 kW asvermogen levert en daarvoor zo’n 27,8 kW opneemt. Een nieuwe IE3-motor met zo’n 93,6% neemt zo’n 26,7 kW op.\n\nDe besparing is zo’n 1,1 kW: zo’n 6.400 kWh en €960 per jaar bij €0,15. De moeite waard als de oude motor kapotgaat; zelden een reden om een gezonde motor alleen daarvoor te vervangen.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'wear',
+          title: 'Hoe motoren uitvallen',
+          teach: [
+            'De meeste motorstoringen zitten in lagers en wikkelisolatie. De isolatieklasse geeft de hoogste temperatuur waarvoor de isolatie van de wikkeling gemaakt is: klasse F, de meest gangbare, is 155 °C. Warmte sloopt isolatie: als vuistregel halveert elke 10 °C boven de toegestane temperatuur ruwweg de levensduur van de wikkeling.\n\nLagerproblemen hoor je als gerommel of gejank, warmte voel je aan de behuizing. Experts discussiëren of herwikkelen (rewinding) van een doorgebrande motor loont, of dat een nieuwe IE3 over zijn levensduur goedkoper is. Vraag naar temperatuur, trillingen en starts per uur.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ventilatormotor: 4 polen, 50 Hz, 30 kW, typeplaatje 1.470 toeren. Slip = (1.500 − 1.470) / 1.500 = 2%. Nominaal koppel = 30 × 9.550 / 1.470 = 195 Nm.\n\nHet is een oude IE1-motor met zo’n 90% rendement, die 6.000 uur per jaar 25 kW asvermogen levert. Opgenomen vermogen: 25 / 0,90 = 27,8 kW. Een nieuwe IE3-motor met zo’n 93,6%: 25 / 0,936 = 26,7 kW.\n\nBesparing 1,1 kW × 6.000 uur = zo’n 6.400 kWh, €960 per jaar bij €0,15. De moeite waard als de oude motor kapotgaat; zelden een reden om een gezonde motor alleen daarvoor te vervangen.',
-      },
       said: 'Wat engineers zeggen: “Dat is een vierpolige, dus 1.500 synchroon, 1.470 op het plaatje. Draait hij 1.420, dan is hij waarschijnlijk overbelast.”',
       recall: [
         {
@@ -339,26 +572,42 @@ export default {
           why: '120 × 50 / 6 = 1.000 toeren per minuut.',
         },
         {
-          q: 'Een 4-polige motor op 50 Hz (synchroon toerental 1.500) draait 1.440 toeren. Wat is zijn slip, in procent?',
-          number: 4,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Slip is het toerenverschil gedeeld door het synchrone toerental.',
-          why: '(1.500 − 1.440) / 1.500 = 0,04 = 4%.',
+          q: 'Een motor draait bij zwaardere belasting iets langzamer. Wat gebeurt er met zijn slip?',
+          options: ['Die neemt af, omdat de rotor dichter bij het veld komt', 'Die blijft gelijk, want hij hangt van het aantal polen af', 'Die neemt toe, want meer koppel vraagt meer stroom in de rotor', 'Die wordt nul, want de motor loopt dan synchroon met het veld'],
+          answer: 'Die neemt toe, want meer koppel vraagt meer stroom in de rotor',
+          why: 'Meer belasting vraagt meer koppel. Daarvoor moet er meer stroom in de rotor lopen, en dat lukt alleen met een groter verschil tussen rotor en veld: meer slip.',
         },
         {
-          q: 'Een motor levert 11 kW aan de as bij 1.450 toeren. Met vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550: welk koppel levert hij, in Nm?',
-          number: 72.4,
-          tolerance: 1,
-          unit: 'Nm',
-          hint: 'Herschrijf de formule: koppel = vermogen × 9.550 / toerental.',
-          why: 'Koppel = 11 × 9.550 / 1.450 = 72,4 Nm.',
+          q: 'Een tandwielkast van 10 : 1 zit achter een motor die 11 kW aan de as levert. Wat gebeurt er aan de uitgaande as van de kast?',
+          options: ['Het toerental daalt tot ongeveer een tiende en het koppel stijgt ongeveer tien keer', 'Het toerental daalt tot een tiende en het koppel blijft gelijk', 'Het toerental en het koppel dalen allebei tot ongeveer een tiende', 'Het toerental daalt tot een tiende en het vermogen stijgt ongeveer tien keer'],
+          answer: 'Het toerental daalt tot ongeveer een tiende en het koppel stijgt ongeveer tien keer',
+          why: 'Vermogen is koppel maal toerental. Bij gelijk vermogen, min de verliezen van de kast, geeft een tien keer lager toerental ongeveer een tien keer hoger koppel.',
         },
         {
           q: 'Een motor draait continu 10 °C warmer dan zijn isolatieklasse toestaat. Wat gebeurt er volgens de gangbare vuistregel met de levensduur van de wikkelisolatie?',
           options: ['Geen effect', 'Die halveert ruwweg', 'Die verdubbelt ruwweg', 'Die daalt met zo’n 10%'],
           answer: 'Die halveert ruwweg',
           why: 'De veroudering van isolatie verdubbelt ruwweg bij elke 10 °C hogere temperatuur.',
+        },
+        {
+          q: 'Welke uitspraken over rendementsklassen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['IE1 is de zuinigste klasse en IE5 de minst zuinige', 'De IE-klasse staat op het typeplaatje van de motor', 'De IE-klasse bepaalt het toerental van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien', 'Sinds 2021 mogen de meeste nieuwe motoren in de EU nog IE1 zijn'],
+          answers: ['De IE-klasse staat op het typeplaatje van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien'],
+          why: 'De klasse staat op het typeplaatje; hoe hoger het getal, hoe zuiniger. De EU eist voor de meeste nieuwe motoren minstens IE3, en een hogere klasse loont bij veel draaiuren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel of begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Stator', 'Het vaste buitendeel met de wikkelingen'],
+            ['Rotor', 'Het draaiende deel op de as'],
+            ['Synchroon toerental', 'De snelheid van het draaiende veld'],
+            ['Slip', 'Het toerenverschil tussen rotor en veld'],
+          ],
+          why: 'Het veld uit de stator sleept de rotor mee; de rotor loopt altijd iets achter, en dat verschil is de slip.',
         },
       ],
       situation: {
@@ -393,17 +642,52 @@ export default {
           why: 'Belasting = werkelijk asvermogen / nominaal vermogen = 22 / 55 = 40%.',
         },
       ],
-      teach: [
-        'De motorbelasting (motor load) is het werkelijke asvermogen gedeeld door het nominaal vermogen op het typeplaatje. Een vermogensanalyser (power analyser) die kW meet, is het beste. Een stroomtang, de tangvormige meter die je om één kabel sluit, geeft snel de stroom, maar de stroom daalt niet gelijk op met de belasting: ook onbelast trekt een motor zijn magnetiseringsstroom.\n\nDe slip geeft een ruwe check: gemeten slip gedeeld door de slip op het typeplaatje is ruwweg de belasting.',
-        'Overdimensionering (oversizing) komt veel voor. De ontwerper neemt marge, de machinebouwer rondt af naar het volgende bouwformaat, en inkoop koopt de maat die op de plank ligt. Veel motoren draaien op halve belasting of minder.\n\nHet rendement blijft bijna vlak van zo’n 50% tot 100% belasting en zakt onder zo’n 40%; de arbeidsfactor zakt sneller. Een motor onder zo’n 40% belasting is een kandidaat voor een kleinere bij vervanging, geen reden om een werkende motor eruit te slopen.',
-        'De EU-regels uit de les over asynchrone motoren leggen de bodem: IE3 voor de meeste motoren, IE4 voor de meeste van 75 tot 200 kW. Eén klasse hoger dan de regel loont waar de uren hoog zijn.\n\nDe tabellen van IEC 60034-30-1 laten zien dat de winst kleiner wordt met de grootte: voor een 4-polige motor van 37 kW is IE2 92,7%, IE3 93,9% en IE4 95,2%. Een punt of twee klinkt weinig, maar bij een motor die 7.000 uur per jaar draait, zijn het duizenden kWh.',
-        'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als je het toerental niet bijstelt.',
-        'Experts waarschuwen dat de motor vaak het kleinste deel van het verlies is. De machine die hij aandrijft, de smoorklep en de overbrenging tellen zwaarder: versleten V-snaren slippen, en tandriemen of een directe koppeling verliezen minder.\n\nDe gebruikelijke fout is een oefening motor voor motor die het systeem negeert. Een scherpe vraag: “Wat drijft deze motor aan, hoeveel uur draait hij, en op welke belasting?”',
+      parts: [
+        {
+          id: 'load',
+          title: 'De motorbelasting meten',
+          teach: [
+            'De motorbelasting (motor load) is het werkelijke asvermogen gedeeld door het nominaal vermogen op het typeplaatje. Een vermogensanalyser (power analyser) die kW meet, is het beste. Een stroomtang, de tangvormige meter die je om één kabel sluit, geeft snel de stroom, maar de stroom daalt niet gelijk op met de belasting: ook onbelast trekt een motor zijn magnetiseringsstroom.\n\nDe slip geeft een ruwe check: gemeten slip gedeeld door de slip op het typeplaatje is ruwweg de belasting.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'oversize',
+          title: 'Overdimensionering',
+          teach: [
+            'Overdimensionering (oversizing) komt veel voor. De ontwerper neemt marge, de machinebouwer rondt af naar het volgende bouwformaat, en inkoop koopt de maat die op de plank ligt. Veel motoren draaien op halve belasting of minder.\n\nHet rendement blijft bijna vlak van zo’n 50% tot 100% belasting en zakt onder zo’n 40%; de arbeidsfactor zakt sneller. Een motor onder zo’n 40% belasting is een kandidaat voor een kleinere bij vervanging, geen reden om een werkende motor eruit te slopen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'ie',
+          title: 'Een hogere IE-klasse',
+          teach: [
+            'De EU-regels uit de les over asynchrone motoren leggen de bodem: IE3 voor de meeste motoren, IE4 voor de meeste van 75 tot 200 kW. Eén klasse hoger dan de regel loont waar de uren hoog zijn.\n\nDe tabellen van IEC 60034-30-1 laten zien dat de winst kleiner wordt met de grootte: voor een 4-polige motor van 37 kW is IE2 92,7%, IE3 93,9% en IE4 95,2%. Een punt of twee klinkt weinig, maar bij een motor die 7.000 uur per jaar draait, zijn het duizenden kWh.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'payback',
+          title: 'Terugverdientijd',
+          teach: [
+            'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als je het toerental niet bijstelt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een koelwaterpompmotor: 37 kW, 4-polig, gemeten op 30 kW asbelasting, 7.000 uur per jaar. Het is een oude IE2-motor met 92,7% en hij is net kapotgegaan.\n\nOpgenomen vermogen: IE2 zo’n 32,4 kW, IE3 zo’n 31,9 kW en IE4 zo’n 31,5 kW. IE4 tegenover IE3 scheelt zo’n 0,44 kW: ruim 3.000 kWh en ruwweg €460 per jaar bij €0,15.\n\nAls de IE4-motor €900 meer kost dan de IE3, is dat in zo’n 2 jaar terugverdiend. Bij een storing is dat een makkelijke keuze; bij een gezonde motor telt de hele prijs.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'system',
+          title: 'Kijk naar het systeem',
+          teach: [
+            'Experts waarschuwen dat de motor vaak het kleinste deel van het verlies is. De machine die hij aandrijft, de smoorklep en de overbrenging tellen zwaarder: versleten V-snaren slippen, en tandriemen of een directe koppeling verliezen minder.\n\nDe gebruikelijke fout is een oefening motor voor motor die het systeem negeert. Een scherpe vraag: “Wat drijft deze motor aan, hoeveel uur draait hij, en op welke belasting?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een koelwaterpompmotor: 37 kW, 4-polig, gemeten op 30 kW asbelasting, 7.000 uur per jaar. Het is een oude IE2-motor met 92,7% en hij is net kapotgegaan.\n\nOpgenomen vermogen: IE2 30 / 0,927 = 32,4 kW; IE3 30 / 0,939 = 31,9 kW; IE4 30 / 0,952 = 31,5 kW. IE4 tegenover IE3 bespaart 0,44 kW × 7.000 uur = zo’n 3.050 kWh, ruwweg €460 per jaar bij €0,15.\n\nAls de IE4-motor €900 meer kost dan de IE3, is de terugverdientijd 900 / 460 = zo’n 2 jaar. Bij een storing is dat een makkelijke keuze; bij een gezonde motor telt de hele prijs.',
-      },
       said: 'Wat engineers zeggen: “Dat is een vijfenvijftig op een klus van tweeëntwintig kilowatt. Als hij weer stukgaat, zetten we er een zevenendertig in, IE4.”',
       recall: [
         {
@@ -413,12 +697,10 @@ export default {
           why: 'Op 30% belasting is hij flink overgedimensioneerd; rendement en arbeidsfactor zijn slecht onder zo’n 40% belasting.',
         },
         {
-          q: 'Een motor levert 20 kW aan de as. Vervanging verhoogt het rendement van 90% naar 94%. Hoeveel elektrisch vermogen bespaart dat, in kW?',
-          number: 0.95,
-          tolerance: 0.03,
-          unit: 'kW',
-          hint: 'Bereken het opgenomen vermogen bij elk rendement, asvermogen gedeeld door rendement, en trek ze af.',
-          why: '20 / 0,90 = 22,22 kW; 20 / 0,94 = 21,28 kW; het verschil is zo’n 0,95 kW.',
+          q: 'Een IE4-motor bespaart op papier ruim één kW tegenover een IE3-motor. Waar hangt de jaarlijkse besparing dan vooral nog van af?',
+          options: ['Van het toerental op het typeplaatje en de netfrequentie', 'Van het aantal draaiuren en de belasting waarop de motor draait', 'Van de lengte van de kabel naar de motor', 'Van de spanning waarop de motor is aangesloten'],
+          answer: 'Van het aantal draaiuren en de belasting waarop de motor draait',
+          why: 'De bespaarde kW maal de draaiuren geeft de kWh. Een motor die weinig draait of op lage belasting werkt, verdient de meerprijs van een hogere klasse niet terug.',
         },
         {
           q: 'Een nieuwe premium motor op een ventilator bespaarde minder dan de rendementswinst beloofde. Wat is de waarschijnlijkste reden?',
@@ -427,12 +709,38 @@ export default {
           why: 'Het vermogen van een ventilator stijgt met de derde macht van het toerental, dus een paar toeren meer kan een deel van de winst tenietdoen.',
         },
         {
-          q: 'Een IE4-motor kost €1.200 meer dan een IE3 en bespaart 4.000 kWh per jaar. Stroom kost €0,15 per kWh. Wat is de terugverdientijd, in jaren?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'jaar',
-          hint: 'Reken de kWh-besparing eerst om naar euro per jaar, en deel dan de meerprijs door die besparing.',
-          why: '4.000 × €0,15 = €600 per jaar; €1.200 / €600 = 2 jaar.',
+          q: 'Een afdeling wil een werkende motor vervangen door een IE4-motor, terwijl de pomp erachter het debiet smoort met een klep. Wat is de scherpste vraag?',
+          options: ['Welk merk IE4-motor de laagste aanschafprijs heeft in deze maat', 'Hoeveel jaar de oude motor nog meegaat zonder extra onderhoud', 'Of de motor een hogere isolatieklasse nodig heeft bij die belasting', 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort'],
+          answer: 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort',
+          why: 'De motor is vaak het kleinste deel van het verlies: de machine, de smoorklep en de overbrenging tellen zwaarder dan een paar punten rendement.',
+        },
+        {
+          q: 'Koppel elke meting aan wat die je vertelt over de motorbelasting.',
+          kind: 'match',
+          pairs: [
+            ['Vermogensanalyser', 'Meet het werkelijke vermogen in kW, het beste'],
+            ['Stroomtang', 'Geeft snel de stroom, die niet evenredig met de belasting daalt'],
+            ['Gemeten slip gedeeld door typeplaatjeslip', 'Een ruwe schatting van de belasting'],
+            ['Typeplaatje', 'Geeft het nominale asvermogen, geen meting'],
+          ],
+          why: 'Alleen een vermogensanalyser meet de echte belasting; stroom en slip geven een ruwe indruk en het typeplaatje is geen meting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'De terugverdientijd is de extra investering gedeeld door de jaarlijkse ___.',
+          accept: [
+            'kasbesparing',
+          ],
+          choices: [
+            'kasbesparing',
+            'levensduur',
+            'belasting',
+            'spanning',
+          ],
+          why: 'De terugverdientijd zegt hoeveel jaar de besparing nodig heeft om de meerprijs terug te verdienen.',
         },
       ],
       situation: {
@@ -465,31 +773,64 @@ export default {
           why: 'Het relais hoort op de stroom van het typeplaatje te staan; 36% hoger laat het een schadelijke overbelasting doordraaien.',
         },
       ],
-      teach: [
-        'Onderzoeken van IEEE en EPRI leggen ruwweg 40% van de motorstoringen bij de lagers en ruwweg 30 tot 35% bij de statorwikkelingen; rotors en de rest delen het restant.\n\nDe oorzaken achter die cijfers: warmte, vuil en water, uitlijnfouten, slechte smering, een slechte voedingsspanning en te veel starts. Lagers bewaak je met trillingsanalyse, thermografie en ultrasoon, uitgelegd in Onderhoud; hoe isolatie veroudert staat in Betrouwbaarheid en assetstrategie. Deze les gaat over de elektrische kant.',
-        'Het thermisch relais (overload relay) beschermt de motor tegen te veel stroom gedurende te lange tijd. Het staat ingesteld op de nominale stroom van het typeplaatje. De uitschakelklasse (trip class) zegt hoe snel het reageert: klasse 10 schakelt binnen 10 seconden af bij 7,2 keer de ingestelde stroom (IEC 60947-4-1). Zware starts, een grote ventilator of een breker, vragen klasse 20 of 30.\n\nEen motorbeveiligingsschakelaar combineert overbelasting- en kortsluitbeveiliging in één apparaat. Een afschakeling steeds weer resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
-        'Spanningsonbalans (voltage unbalance) is een verschil tussen de drie fasespanningen. Een kleine spanningsonbalans geeft een veel grotere stroomonbalans, vaak genoemd: 6 tot 10 keer, en extra opwarming van ruwweg 2 × (onbalans in %)² procent, een vuistregel van NEMA: 3% onbalans, zo’n 18% meer opwarming.\n\nBoven 1% adviseert NEMA de motor lager te belasten. Eén fase kwijtraken is erger: de motor kan op twee fasen doordraaien en oververhit raken. Elektronische relais en thermistors, temperatuursensoren in de wikkeling, vangen op wat een simpel relais mist.',
-        'Bij de isolatieweerstandsmeting (insulation resistance test) meet je de weerstand van de wikkeling naar het motorhuis met een gelijkspanning, meestal 500 V voor motoren onder 1 kV (IEEE 43). De meter heet vaak gewoon een megger. IEEE 43 adviseert minstens 5 MΩ voor de meeste moderne laagspanningswikkelingen.\n\nDe polarisatie-index (polarization index), de waarde na 10 minuten gedeeld door die na 1 minuut, hoort bij moderne isolatie 2 of meer te zijn. Een dalende trend zegt meer dan één waarde; een vochtige motor na maanden in het magazijn meet laag.',
-        'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom, dus elke start telt als minuten vollast. De fabrikant geeft een maximum aantal starts per uur.\n\nOp een frequentieregelaar bij laag toerental en vol koppel koelt de eigen ventilator van de motor, op de as, veel minder; niveau 4 van het onderwerp aandrijvingen laat de oplossing zien. Een scherpe vraag na elke afschakeling: wat schakelde af, hoe vaak, en is de oorzaak gevonden voor de reset?',
+      parts: [
+        {
+          id: 'failures',
+          title: 'Waar motoren op falen',
+          teach: [
+            'Onderzoeken van IEEE en EPRI leggen ruwweg 40% van de motorstoringen bij de lagers en ruwweg 30 tot 35% bij de statorwikkelingen; rotors en de rest delen het restant.\n\nDe oorzaken achter die cijfers: warmte, vuil en water, uitlijnfouten, slechte smering, een slechte voedingsspanning en te veel starts. Lagers bewaak je met trillingsanalyse, thermografie en ultrasoon, uitgelegd in Onderhoud; hoe isolatie veroudert staat in Betrouwbaarheid en assetstrategie. Deze les gaat over de elektrische kant.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'relay',
+          title: 'Het thermisch relais',
+          teach: [
+            'Het thermisch relais (overload relay) beschermt de motor tegen te veel stroom gedurende te lange tijd. Het staat ingesteld op de nominale stroom van het typeplaatje. De uitschakelklasse (trip class) zegt hoe snel het reageert: klasse 10 schakelt binnen 10 seconden af bij 7,2 keer de ingestelde stroom (IEC 60947-4-1). Zware starts, een grote ventilator of een breker, vragen klasse 20 of 30.\n\nEen motorbeveiligingsschakelaar combineert overbelasting- en kortsluitbeveiliging in één apparaat. Een afschakeling steeds weer resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'unbalance',
+          title: 'Spanningsonbalans',
+          teach: [
+            'Spanningsonbalans (voltage unbalance) is een verschil tussen de drie fasespanningen. Een kleine spanningsonbalans geeft een veel grotere stroomonbalans, vaak genoemd: 6 tot 10 keer, en extra opwarming van ruwweg 2 × (onbalans in %)² procent, een vuistregel van NEMA: 3% onbalans, zo’n 18% meer opwarming.\n\nBoven 1% adviseert NEMA de motor lager te belasten. Eén fase kwijtraken is erger: de motor kan op twee fasen doordraaien en oververhit raken. Elektronische relais en thermistors, temperatuursensoren in de wikkeling, vangen op wat een simpel relais mist.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'megger',
+          title: 'De isolatieweerstand meten',
+          teach: [
+            'Bij de isolatieweerstandsmeting (insulation resistance test) meet je de weerstand van de wikkeling naar het motorhuis met een gelijkspanning, meestal 500 V voor motoren onder 1 kV (IEEE 43). De meter heet vaak gewoon een megger. IEEE 43 adviseert minstens 5 MΩ voor de meeste moderne laagspanningswikkelingen.\n\nDe polarisatie-index (polarization index), de waarde na 10 minuten gedeeld door die na 1 minuut, hoort bij moderne isolatie 2 of meer te zijn. Een dalende trend zegt meer dan één waarde; een vochtige motor na maanden in het magazijn meet laag.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een transportbandmotor van 45 kW schakelt zo’n twee keer per week af. Het thermisch relais staat op 80 A; het typeplaatje zegt 81 A. Gemeten bij vollast: fasespanningen 400, 396 en 389 V, een spanningsonbalans van zo’n 1,5%; fasestromen 78, 84 en 71 A, een stroomonbalans van zo’n 8,6%. Isolatieweerstand 1.000 MΩ, polarisatie-index 2,6.',
+            ask: 'Waar zoek je de oorzaak van de afschakelingen, en wat is in orde?',
+            reveal: 'De stroomonbalans is bijna zes keer de spanningsonbalans. De fase van 84 A zit uur na uur 5% boven de instelling van 80 A, en onbalans verwarmt de wikkeling meer dan de stromen doen vermoeden; veel elektronische relais schakelen ook af op stroomonbalans zelf. Dat verklaart de afschakelingen.\n\nRelaisinstelling en isolatie zijn in orde; zoek een losse klem of een slecht contact op de lage fase, en kijk dan stroomopwaarts naar de voeding.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'starts',
+          title: 'Starts en afschakelingen',
+          teach: [
+            'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom, dus elke start telt als minuten vollast. De fabrikant geeft een maximum aantal starts per uur.\n\nOp een frequentieregelaar bij laag toerental en vol koppel koelt de eigen ventilator van de motor, op de as, veel minder; niveau 4 van het onderwerp aandrijvingen laat de oplossing zien. Een scherpe vraag na elke afschakeling: wat schakelde af, hoe vaak, en is de oorzaak gevonden voor de reset?',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een transportbandmotor van 45 kW schakelt zo’n twee keer per week af. Het thermisch relais staat op 80 A; het typeplaatje zegt 81 A. Gemeten bij vollast: fasespanningen 400, 396 en 389 V; fasestromen 78, 84 en 71 A. Isolatieweerstand 1.000 MΩ, polarisatie-index 2,6.',
-        ask: 'Wat is de spanningsonbalans (grootste afwijking van het gemiddelde, gedeeld door het gemiddelde), wat doet die met de stromen, en waar zoek je?',
-        reveal: 'Gemiddelde spanning 395 V; de grootste afwijking is 6 V (389 V), dus 6 / 395 = 1,5%. De stromen zijn gemiddeld 77,7 A met een grootste afwijking van 6,7 A: 8,6%, bijna zes keer de spanningsonbalans.\n\nDe fase van 84 A zit uur na uur 5% boven de instelling van 80 A, en onbalans verwarmt de wikkeling meer dan de stromen doen vermoeden; veel elektronische relais schakelen ook af op stroomonbalans zelf. Dat verklaart de afschakelingen. Relaisinstelling en isolatie zijn in orde; zoek een losse klem of een slecht contact op de lage fase, en kijk dan stroomopwaarts naar de voeding.',
-      },
       said: 'Wat elektriciens zeggen: “Meggeren is goed, het relais staat goed. Eén fase zit zes volt lager en de stroom is alle kanten op. Check de klemmen.”',
       recall: [
         {
-          q: 'De drie fasespanningen van een motor meten 400, 404 en 390 V. Onbalans is de grootste afwijking van het gemiddelde, gedeeld door het gemiddelde. Wat is de spanningsonbalans, in %?',
-          number: 2,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Neem het gemiddelde van de drie spanningen, zoek de spanning die er het verst van af ligt, en deel dat verschil door het gemiddelde.',
-          why: 'Gemiddelde (400 + 404 + 390) / 3 = 398 V; grootste afwijking 8 V; 8 / 398 = 2,0%.',
+          q: 'Een motor trekt in de drie fasen duidelijk verschillende stromen, terwijl het relais op de stroom van het typeplaatje staat. Wat is de eerste stap?',
+          options: ['De motor een maat zwaarder kiezen zodat hij minder warm wordt', 'Het thermisch relais een uitschakelklasse hoger instellen', 'De lagers smeren en de motor daarna opnieuw starten', 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans'],
+          answer: 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans',
+          why: 'Een kleine spanningsonbalans geeft een veel grotere stroomonbalans en extra opwarming. Zoek eerst of de onbalans in de voeding zit voordat je aan het relais komt.',
         },
         {
-          q: 'Wat betekent uitschakelklasse 10 op een thermisch relais?',
+          q: 'Een thermisch relais staat ingesteld op uitschakelklasse 10. Wat zegt dat over het afschakelgedrag bij een zware overstroom?',
           options: ['Het schakelt af bij 10% boven de instelstroom', 'Het staat tot tien starts per uur toe', 'Het schakelt af na tien minuten op nominale stroom', 'Het schakelt binnen 10 s af bij 7,2 × instelstroom'],
           answer: 'Het schakelt binnen 10 s af bij 7,2 × instelstroom',
           why: 'De uitschakelklasse is de maximale afschakeltijd in seconden bij 7,2 keer de ingestelde stroom (IEC 60947-4-1).',
@@ -501,12 +842,25 @@ export default {
           why: 'Vocht verlaagt de isolatieweerstand; een lage waarde betekent de wikkeling drogen voordat er spanning op komt.',
         },
         {
-          q: 'Een isolatiemeting geeft 400 MΩ na 1 minuut en 1.000 MΩ na 10 minuten. Wat is de polarisatie-index?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '',
-          hint: 'Deel de waarde na 10 minuten door de waarde na 1 minuut.',
-          why: '1.000 / 400 = 2,5, boven het minimum van 2.',
+          q: 'Een motor schakelt af na de derde start binnen een uur. De fabrikant geeft een maximum aantal starts per uur. Wat doe je?',
+          options: ['Het thermisch relais hoger zetten zodat hij niet meer afschakelt', 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast', 'De isolatieweerstand verhogen met een hogere meetspanning', 'De motor een klasse hoger beveiligen en de afschakeling laten'],
+          answer: 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast',
+          why: 'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom. Een hoger relais verstopt het probleem alleen.',
+        },
+        {
+          q: 'Een motorbeheerder zoekt de oorzaak van terugkerende motorstoringen in de fabriek. Welke oorzaken zijn gangbaar? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een te lage netfrequentie op de motor', 'Slechte smering van de lagers', 'Een te dikke voedingskabel naar de motor', 'Een slechte voedingsspanning', 'Te veel starts per uur'],
+          answers: ['Slechte smering van de lagers', 'Een slechte voedingsspanning', 'Te veel starts per uur'],
+          why: 'Storingen zitten vooral in lagers en wikkelingen. De oorzaken zijn warmte, vuil en water, uitlijnfouten, slechte smering, een slechte voeding en te veel starts.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen na een afschakeling van een motor op volgorde.',
+          kind: 'order',
+          items: ['Vaststellen wat afschakelde en hoe vaak', 'De spanningen, stromen en isolatie meten', 'De oorzaak vinden en wegnemen', 'Pas daarna het relais resetten'],
+          why: 'Een afschakeling steeds resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
         },
       ],
       situation: {
@@ -540,34 +894,67 @@ export default {
           why: 'Bij een motor die de meeste uren draait, wordt energie vaak op 90% of meer van de levensduurkosten geschat.',
         },
       ],
-      teach: [
-        'Levensduurkosten (life-cycle cost) zijn alle kosten van een asset over zijn leven (Betrouwbaarheid en assetstrategie laat zien hoe je ze verdisconteert). Bij een motor die het grootste deel van het jaar draait, domineert energie: vaak genoemd 90% of meer.\n\nEen motor van 75 kW op vollast, 95% rendement, 6.000 uur per jaar neemt 75 / 0,95 × 6.000 = zo’n 474.000 kWh op, ruwweg €71.000 per jaar bij €0,15. De motor zelf kost een paar duizend euro.',
-        'Een motorenbestand (motor inventory) is de lijst van de motoren in de fabriek, zeg alle boven 7,5 kW: vermogen, IE-klasse, uren, gemeten belasting, kritikaliteit, leeftijd en reparatiegeschiedenis. Sorteer op kWh per jaar en de paar motoren die ertoe doen, springen eruit.\n\nZonder dat bestand wordt elke storing op vrijdagnacht in haast beslist, en het antwoord is wat op de plank ligt of het snelst te repareren is.',
-        'Een beleid voor repareren of vervangen (repair-or-replace policy) beslist vooraf. Een gangbaar voorbeeld: kleine motoren altijd vervangen, door IE3 of IE4; grotere herwikkelen als de reparatie ruim onder de prijs van een nieuwe motor blijft, een grens die vaak rond de helft ligt, en het energieverlies klein is; anders vervangen, door IE4 waar de uren hoog zijn.\n\nHet beleid legt ook vast wie beslist, en welke motoren eerst een energiecheck krijgen.',
-        'Herwikkelen is de verbrande wikkeling van een motor vervangen door nieuw koper. Volgens goede praktijk gedaan, met IEC 60034-23 en de bevindingen van EASA/AEMT, blijft het rendement dicht bij het origineel. Slechte praktijk, zoals de oude wikkeling uitbranden op een ongecontroleerd hoge temperatuur, kan het blikpakket (core) beschadigen en een procentpunt rendement of meer kosten.\n\nKies dus een herwikkelbedrijf dat het blikpakket test en de verliezen voor en na rapporteert.',
-        'Standaardiseer maten en bevestigingen zodat één reservemotor er meerdere dekt, en houd reserves voor de kritieke; hoeveel is een voorraadvraag voor Betrouwbaarheid en assetstrategie. Grote motoren kunnen weken of maanden levertijd hebben.\n\nExperts waarschuwen dat inkoop vaak alleen op prijs koopt, en dat een goed beleid sterft zonder eigenaar. Een scherpe vraag: “Als vannacht een motor van 90 kW doorbrandt, wie beslist dan over herwikkelen of vervangen, en volgens welke regel?”',
+      parts: [
+        {
+          id: 'lcc',
+          title: 'Levensduurkosten',
+          teach: [
+            'Levensduurkosten (life-cycle cost) zijn alle kosten van een asset over zijn leven (Betrouwbaarheid en assetstrategie laat zien hoe je ze verdisconteert). Bij een motor die het grootste deel van het jaar draait, domineert energie: vaak genoemd 90% of meer.\n\nEen motor van 75 kW op vollast, 95% rendement, 6.000 uur per jaar neemt zo’n 474.000 kWh op, ruwweg €71.000 per jaar bij €0,15. De motor zelf kost een paar duizend euro.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'inventory',
+          title: 'Het motorenbestand',
+          teach: [
+            'Een motorenbestand (motor inventory) is de lijst van de motoren in de fabriek, zeg alle boven 7,5 kW: vermogen, IE-klasse, uren, gemeten belasting, kritikaliteit, leeftijd en reparatiegeschiedenis. Sorteer op kWh per jaar en de paar motoren die ertoe doen, springen eruit.\n\nZonder dat bestand wordt elke storing op vrijdagnacht in haast beslist, en het antwoord is wat op de plank ligt of het snelst te repareren is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'policy',
+          title: 'Repareren of vervangen',
+          teach: [
+            'Een beleid voor repareren of vervangen (repair-or-replace policy) beslist vooraf. Een gangbaar voorbeeld: kleine motoren altijd vervangen, door IE3 of IE4; grotere herwikkelen als de reparatie ruim onder de prijs van een nieuwe motor blijft, een grens die vaak rond de helft ligt, en het energieverlies klein is; anders vervangen, door IE4 waar de uren hoog zijn.\n\nHet beleid legt ook vast wie beslist, en welke motoren eerst een energiecheck krijgen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een ventilatormotor van 90 kW is doorgebrand. Hij draait 7.000 uur per jaar op 75 kW asbelasting. Herwikkelen kost €4.500 en het bedrijf verwacht daarna 94,2% rendement: de motor neemt dan zo’n 79,6 kW op. Een nieuwe IE4-motor kost €9.000 en haalt 96,1%, het IE4-minimum voor zijn grootte: hij neemt zo’n 78,0 kW op. Dat scheelt zo’n 11.000 kWh en ruwweg €1.650 per jaar bij €0,15 per kWh.',
+            ask: 'Is de terugverdientijd van de extra €4.500 aanvaardbaar, en wat doe je met de oude motor?',
+            reveal: 'De extra €4.500 is in zo’n 2,7 jaar terugverdiend, voor een motor die 15 jaar of langer draait. Vervangen dus, en de oude motor herwikkeld als reserve houden als hij kritiek is.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'rewind',
+          title: 'Herwikkelen',
+          teach: [
+            'Herwikkelen is de verbrande wikkeling van een motor vervangen door nieuw koper. Volgens goede praktijk gedaan, met IEC 60034-23 en de bevindingen van EASA/AEMT, blijft het rendement dicht bij het origineel. Slechte praktijk, zoals de oude wikkeling uitbranden op een ongecontroleerd hoge temperatuur, kan het blikpakket (core) beschadigen en een procentpunt rendement of meer kosten.\n\nKies dus een herwikkelbedrijf dat het blikpakket test en de verliezen voor en na rapporteert.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'standard',
+          title: 'Standaardiseren en reserves',
+          teach: [
+            'Standaardiseer maten en bevestigingen zodat één reservemotor er meerdere dekt, en houd reserves voor de kritieke; hoeveel is een voorraadvraag voor Betrouwbaarheid en assetstrategie. Grote motoren kunnen weken of maanden levertijd hebben.\n\nExperts waarschuwen dat inkoop vaak alleen op prijs koopt, en dat een goed beleid sterft zonder eigenaar. Een scherpe vraag: “Als vannacht een motor van 90 kW doorbrandt, wie beslist dan over herwikkelen of vervangen, en volgens welke regel?”',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een ventilatormotor van 90 kW is doorgebrand. Hij draait 7.000 uur per jaar op 75 kW asbelasting. Herwikkelen kost €4.500 en het bedrijf verwacht daarna 94,2% rendement. Een nieuwe IE4-motor kost €9.000 en haalt 96,1%, het IE4-minimum voor zijn grootte. Stroom kost €0,15 per kWh.',
-        ask: 'Hoeveel bespaart de nieuwe motor per jaar tegenover herwikkelen, en wat is de terugverdientijd van de extra €4.500?',
-        reveal: 'Herwikkeld: 75 / 0,942 = 79,6 kW opgenomen. Nieuw: 75 / 0,961 = 78,0 kW. Besparing 1,57 kW × 7.000 uur = zo’n 11.000 kWh, ruwweg €1.650 per jaar.\n\nTerugverdientijd: 4.500 / 1.650 = zo’n 2,7 jaar, voor een motor die 15 jaar of langer draait. Vervangen, en de oude motor herwikkeld als reserve houden als hij kritiek is.',
-      },
       said: 'Wat engineers zeggen: “Herwikkelen is de halve prijs, maar het is een negentig die het hele jaar draait. De IE4 verdient het verschil in minder dan drie jaar terug. Vervangen, en schrijf de regel op zodat we er volgende keer niet over discussiëren.”',
       recall: [
         {
           q: 'Alle vier motoren zijn net kapotgegaan. Welke verdient als eerste een IE4-vervanger?',
-          options: ['Een motor van 4 kW die 1.000 uur per jaar draait', 'Een motor van 90 kW die 7.000 uur per jaar draait', 'Een reservemotor van 90 kW die 200 uur per jaar draait', 'Een motor van 15 kW die 2.000 uur per jaar draait'],
-          answer: 'Een motor van 90 kW die 7.000 uur per jaar draait',
+          options: ['Een motor van 4 kW die 1.000 uur per jaar draait', 'Een motor van 110 kW die 6.500 uur per jaar draait', 'Een reservemotor van 90 kW die 200 uur per jaar draait', 'Een motor van 15 kW die 2.000 uur per jaar draait'],
+          answer: 'Een motor van 110 kW die 6.500 uur per jaar draait',
           why: 'Besparingen schalen met de kWh: veel vermogen en veel uren. De reservemotor is groot maar draait bijna niet.',
         },
         {
-          q: 'Een motor levert 30 kW aan de as bij 93% rendement, 6.000 uur per jaar. Stroom kost €0,15 per kWh. Wat kost zijn stroom per jaar, in euro?',
-          number: 29032,
-          tolerance: 300,
-          unit: '€/jaar',
-          hint: 'Het opgenomen vermogen is asvermogen gedeeld door rendement; maal de uren geeft kWh, maal de prijs geeft euro.',
-          why: '30 / 0,93 = 32,26 kW; × 6.000 uur = 193.548 kWh; × €0,15 = zo’n €29.000 per jaar.',
+          q: 'Een fabriek beslist elke motorstoring pas op het moment van de storing. Waarom is een motorenbestand met een beleid vooraf beter?',
+          options: ['Omdat een doorgebrande motor in de meeste gevallen herwikkeld moet worden', 'Omdat de leverancier bij een storing korting geeft op een nieuwe motor', 'Omdat een herwikkelde motor een hoger rendement heeft dan een nieuwe', 'Omdat een storing op vrijdagnacht anders in haast wordt beslist, en dan wint wat op de plank ligt'],
+          answer: 'Omdat een storing op vrijdagnacht anders in haast wordt beslist, en dan wint wat op de plank ligt',
+          why: 'Zonder bestand en beleid wordt elke storing in haast beslist: het antwoord is wat op de plank ligt of het snelst te repareren is, niet wat over de levensduur het goedkoopst is.',
         },
         {
           q: 'Een herwikkelbedrijf biedt een goedkope reparatie: het verwijdert de oude wikkeling door die op hoge, ongecontroleerde temperatuur uit te branden. Waarom maak je je daar zorgen over?',
@@ -576,12 +963,30 @@ export default {
           why: 'Een oververhit blikpakket krijgt hogere verliezen; de motor draait dan de rest van zijn leven minder zuinig.',
         },
         {
-          q: 'Een nieuwe IE4-motor kost €3.000 meer dan het herwikkelen van de oude en bespaart 1,2 kW, 6.000 uur per jaar, bij €0,15 per kWh. Wat is de terugverdientijd, in jaren?',
-          number: 2.8,
-          tolerance: 0.1,
-          unit: 'jaar',
-          hint: 'Reken de bespaarde kW om naar kWh en euro per jaar, en deel dan de meerprijs door die jaarlijkse besparing.',
-          why: '1,2 × 6.000 = 7.200 kWh × €0,15 = €1.080 per jaar; €3.000 / €1.080 = 2,8 jaar.',
+          q: 'Een grote ventilatormotor met veel draaiuren is doorgebrand en herwikkelen kost bijna de helft van een nieuwe IE4-motor. Wat weeg je volgens een goed beleid mee?',
+          options: ['De reparatieprijs, want die ligt onder de prijs van een nieuwe motor', 'Wat het energieverlies na herwikkelen kost tegenover een nieuwe motor bij zoveel draaiuren', 'Welke leverancier de motor het eerst kan leveren, wat het verbruik ook is', 'Het merk van de oude motor, want een ander merk past niet op de fundering'],
+          answer: 'Wat het energieverlies na herwikkelen kost tegenover een nieuwe motor bij zoveel draaiuren',
+          why: 'Herwikkelen is alleen goedkoop als de reparatie ruim onder de nieuwprijs blijft én het energieverlies klein is. Bij veel draaiuren verdient de zuinigere motor zichzelf vaak terug.',
+        },
+        {
+          q: 'Een fabriek wil minder lang stilstaan bij een motorstoring. Welke maatregelen helpen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Maten en bevestigingen standaardiseren zodat één reservemotor er meerdere dekt', 'De reserves voor kritieke motoren verkopen om voorraadkosten te besparen', 'Reserves aanhouden voor de kritieke motoren', 'Bij inkoop vooral op de laagste prijs sturen', 'Rekening houden met levertijden van weken of maanden bij grote motoren'],
+          answers: ['Maten en bevestigingen standaardiseren zodat één reservemotor er meerdere dekt', 'Reserves aanhouden voor de kritieke motoren', 'Rekening houden met levertijden van weken of maanden bij grote motoren'],
+          why: 'Standaardiseren, reserves voor de kritieke motoren en oog voor levertijden verkorten de stilstand. Alleen op prijs inkopen en reserves verkopen doen het tegendeel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Levensduurkosten', 'Alle kosten over het leven; bij motoren domineert energie'],
+            ['Motorenbestand', 'Lijst met vermogen, uren, belasting en kritikaliteit'],
+            ['Herwikkelen', 'De wikkeling vervangen door nieuw koper'],
+            ['Beleid repareren of vervangen', 'Een beslisregel die vooraf is vastgelegd'],
+          ],
+          why: 'Het bestand laat zien welke motoren ertoe doen, het beleid beslist vooraf, en herwikkelen is een van de keuzes.',
         },
       ],
       situation: {
@@ -616,17 +1021,53 @@ export default {
           why: 'Een stilstaande rotor gedraagt zich bijna als een kortgesloten transformator, tot hij op toeren komt.',
         },
       ],
-      teach: [
-        'Direct inschakelen (DOL): een magneetschakelaar, een elektrisch bediende zware schakelaar, zet de motor meteen op het net. Simpel en goedkoop, maar de aanloopstroom is 6 tot 8 keer de nominale stroom, de stroom op het typeplaatje, en het volle koppel klapt als een ruk op de mechaniek.\n\nPrima voor kleine motoren. Bij grote kan het de spanning in de fabriek laten dippen en snaren, koppelingen en tandwielkasten slijten.',
-        'Een softstarter laat de motorspanning in een paar seconden oplopen; dat beperkt de inschakelstroom (inrush current), de stroompiek bij het inschakelen, en de ruk. Het toerental tijdens bedrijf verandert er niet door, en hij geeft minder aanloopkoppel, dus een machine die zwaar belast moet starten kan blijven hangen.\n\nEen ster-driehoekschakeling is de oudere, goedkopere manier: de motor start met zijn wikkelingen in ster, met zo’n een derde van de stroom en het koppel van direct inschakelen, en schakelt dan om naar driehoek. Geschikt voor motoren die zonder veel belasting starten.',
-        'Een frequentieregelaar (VFD, ook omvormer) verandert de frequentie en daarmee het toerental, traploos. Hij laat de motor ook rustig aanlopen, met vol koppel vanaf een laag toerental en de stroom rond nominaal.\n\nToepassingen: pomp- en ventilatortoerental afstemmen op de vraag, bandsnelheid, procesregeling. Bij een centrifugaalpomp (het gangbare type met een draaiende waaier) of ventilator daalt het vermogen met ruwweg de derde macht van het toerental (de affiniteitswetten, affinity laws): op 80% toerental zo’n half vermogen, al valt de echte besparing lager uit.',
-        'Een frequentieregelaar heeft bijwerkingen. Zijn elektronica trekt stroom in pulsen, en dat zet harmonischen (harmonics), vervormde golven, op de voeding van de fabriek. Het snelle schakelen geeft elektrische storing en kan stroom door de motorlagers jagen, die er putjes van krijgen.\n\nAfgeschermde kabels, filters en goede aarding vangen dat op, als ze in het ontwerp zitten. Een veelgemaakte fout: een regelaar die het hele jaar op 50 Hz, vol toeren, staat, en dus alleen een paar procent verlies toevoegt.',
-        'Een servoregelaar stuurt positie en snelheid precies aan, met een encoder, een sensor op de motoras, die vele keren per seconde de werkelijke positie terugmeldt: robots, pick-and-place, op lengte knippen, verpakkingsmachines. Het gaat om nauwkeurige beweging, niet om energiebesparing.\n\nVraag wat de aandrijving moet doen: alleen aanlopen, op wisselende snelheid draaien, of tot op een tiende millimeter positioneren. Dat antwoord kiest tussen direct inschakelen, softstarter, frequentieregelaar of servo.',
+      parts: [
+        {
+          id: 'dol',
+          title: 'Direct inschakelen',
+          teach: [
+            'Direct inschakelen (DOL): een magneetschakelaar, een elektrisch bediende zware schakelaar, zet de motor meteen op het net. Simpel en goedkoop, maar de aanloopstroom is 6 tot 8 keer de nominale stroom, de stroom op het typeplaatje, en het volle koppel klapt als een ruk op de mechaniek.\n\nPrima voor kleine motoren. Bij grote kan het de spanning in de fabriek laten dippen en snaren, koppelingen en tandwielkasten slijten.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'soft',
+          title: 'Softstarter en ster-driehoek',
+          teach: [
+            'Een softstarter laat de motorspanning in een paar seconden oplopen; dat beperkt de inschakelstroom (inrush current), de stroompiek bij het inschakelen, en de ruk. Het toerental tijdens bedrijf verandert er niet door, en hij geeft minder aanloopkoppel, dus een machine die zwaar belast moet starten kan blijven hangen.\n\nEen ster-driehoekschakeling is de oudere, goedkopere manier: de motor start met zijn wikkelingen in ster, met zo’n een derde van de stroom en het koppel van direct inschakelen, en schakelt dan om naar driehoek. Geschikt voor motoren die zonder veel belasting starten.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'vfd',
+          title: 'De frequentieregelaar',
+          teach: [
+            'Een frequentieregelaar (VFD, ook omvormer) verandert de frequentie en daarmee het toerental, traploos. Hij laat de motor ook rustig aanlopen, met vol koppel vanaf een laag toerental en de stroom rond nominaal.\n\nToepassingen: pomp- en ventilatortoerental afstemmen op de vraag, bandsnelheid, procesregeling. Bij een centrifugaalpomp (het gangbare type met een draaiende waaier) of ventilator daalt het vermogen met ruwweg de derde macht van het toerental (de affiniteitswetten, affinity laws): op 80% toerental zo’n half vermogen, al valt de echte besparing lager uit.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De motor van 90 kW van een breker (crusher), een machine die steen of schroot vergruist, wordt direct ingeschakeld. Zijn nominale stroom is zo’n 160 A bij 400 V, dus bij de start trekt hij een paar seconden ruwweg 1.000 tot 1.300 A. Elke start laat de spanning in de fabriek dippen: lampen knipperen en twee frequentieregelaars elders vallen uit op onderspanning.\n\nEen softstarter zou de aanloopstroom terugbrengen naar zo’n 3 à 4 keer nominaal, maar de breker moet vaak vol materiaal starten, en met het lagere koppel van een softstarter kan hij blijven hangen. Een frequentieregelaar houdt de stroom rond nominaal en geeft vol koppel vanuit stilstand. Hier past het duurdere apparaat.',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'side',
+          title: 'Bijwerkingen van regelaars',
+          teach: [
+            'Een frequentieregelaar heeft bijwerkingen. Zijn elektronica trekt stroom in pulsen, en dat zet harmonischen (harmonics), vervormde golven, op de voeding van de fabriek. Het snelle schakelen geeft elektrische storing en kan stroom door de motorlagers jagen, die er putjes van krijgen.\n\nAfgeschermde kabels, filters en goede aarding vangen dat op, als ze in het ontwerp zitten. Een veelgemaakte fout: een regelaar die het hele jaar op 50 Hz, vol toeren, staat, en dus alleen een paar procent verlies toevoegt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'servo',
+          title: 'Servo en de juiste keuze',
+          teach: [
+            'Een servoregelaar stuurt positie en snelheid precies aan, met een encoder, een sensor op de motoras, die vele keren per seconde de werkelijke positie terugmeldt: robots, pick-and-place, op lengte knippen, verpakkingsmachines. Het gaat om nauwkeurige beweging, niet om energiebesparing.\n\nVraag wat de aandrijving moet doen: alleen aanlopen, op wisselende snelheid draaien, of tot op een tiende millimeter positioneren. Dat antwoord kiest tussen direct inschakelen, softstarter, frequentieregelaar of servo.',
+          ],
+          ask: ['r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De motor van 90 kW van een breker (crusher), een machine die steen of schroot vergruist, wordt direct ingeschakeld. Zijn nominale stroom is zo’n 160 A bij 400 V, dus bij de start trekt hij een paar seconden ruwweg 1.000 tot 1.300 A. Elke start laat de spanning in de fabriek dippen: lampen knipperen en twee frequentieregelaars elders vallen uit op onderspanning.\n\nEen softstarter zou de aanloopstroom terugbrengen naar zo’n 3 à 4 keer nominaal, maar de breker moet vaak vol materiaal starten, en met het lagere koppel van een softstarter kan hij blijven hangen. Een frequentieregelaar houdt de stroom rond nominaal en geeft vol koppel vanuit stilstand. Hier past het duurdere apparaat.',
-      },
       said: 'Wat engineers zeggen: “Elke keer dat die breker direct inschakelt, dipt de hele hal. Een softstarter trekt hem vol niet, daar moet een regelaar op.”',
       recall: [
         {
@@ -654,6 +1095,26 @@ export default {
           options: ['Een softstarter', 'Een servoregelaar', 'Een grotere magneetschakelaar', 'Een grotere motor'],
           answer: 'Een softstarter',
           why: 'Een ventilator start met weinig belasting en heeft geen toerenregeling nodig, dus een softstarter beperkt de aanloopstroom tegen lage kosten.',
+        },
+        {
+          q: 'Welke bijwerkingen kan een frequentieregelaar hebben? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Hij verhoogt de aanloopstroom tot 6 à 8 keer de nominale stroom', 'Zijn elektronica trekt stroom in pulsen en zet harmonischen op de voeding', 'Snel schakelen kan stroom door de motorlagers jagen, die er putjes van krijgen', 'Met een regelaar zijn afgeschermde kabels en filters niet meer nodig', 'Hij bespaart ook bij constant koppel evenveel als bij een ventilator'],
+          answers: ['Zijn elektronica trekt stroom in pulsen en zet harmonischen op de voeding', 'Snel schakelen kan stroom door de motorlagers jagen, die er putjes van krijgen'],
+          why: 'Een regelaar houdt de aanloopstroom juist rond nominaal. De bijwerkingen zijn harmonischen, elektrische storing en lagerstromen, en die vang je op met kabels, filters en aarding.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke startmethode aan wat typisch voor haar is.',
+          kind: 'match',
+          pairs: [
+            ['Direct inschakelen', 'Simpel en goedkoop, maar 6 à 8 keer de nominale stroom'],
+            ['Softstarter', 'Spanning loopt op, met minder aanloopkoppel'],
+            ['Frequentieregelaar', 'Traploos toerental en vol koppel vanaf laag toerental'],
+            ['Servo', 'Precieze positie met een encoder'],
+          ],
+          why: 'De vraag wat de aandrijving moet doen kiest de methode: alleen aanlopen, op wisselende snelheid draaien of nauwkeurig positioneren.',
         },
       ],
       situation: {
@@ -688,30 +1149,63 @@ export default {
           why: 'Het vermogen schaalt met de derde macht van het toerental: 0,8 × 0,8 × 0,8 = 0,51.',
         },
       ],
-      teach: [
-        'Of een frequentieregelaar energie bespaart, hangt af van de belasting. Een belasting met kwadratisch koppel (variable torque load), een centrifugaalpomp of ventilator, vraagt bij laag toerental veel minder koppel, dus het vermogen daalt steil met het toerental.\n\nEen belasting met constant koppel (constant torque load), een transportband, een verdringerpomp, een menger of een schroefcompressor, vraagt bij elk toerental ongeveer hetzelfde koppel; het vermogen daalt alleen evenredig met het toerental. Langzamer draaien bespaart weinig, tenzij het werk zelf kleiner wordt.',
-        'Voor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.\n\nOpvoerhoogte (head) is de druk die de pomp maakt, uitgedrukt in meters vloeistof. Pompen die vloeistof moeten optillen of tegen een vaste druk in moeten, besparen minder; Pompen, stroming en warmte legt die statische opvoerhoogte uit en laat de pompkrommen zien.',
-        'Het alternatief voor een frequentieregelaar is smoren: een afsluiter dichtknijpen, of een klep bij een ventilator, om het debiet te verlagen terwijl de motor op vol toerental blijft. De afsluiter verstookt de extra opvoerhoogte als verlies.\n\nVoor een besparingsschatting heb je een belastingprofiel nodig: hoeveel uur per jaar op welk debiet. Reken zo’n 3% verlies in de regelaar, en bedenk dat de derdemachtswet optimistisch is: bij laag toerental zakken ook de rendementen van motor en pomp.',
-        'Bij een belasting met constant koppel verdient een frequentieregelaar zijn plek op een andere manier: rustig aanlopen, snelheid afgestemd op de lijn, minder mechanische slijtage, minder vastlopers. Dat is echte winst, maar geen energie.\n\nBij perslucht volgt een toerengeregelde compressor de vraag in plaats van in nullast te draaien; niveau 3 van het onderwerp perslucht en hydrauliek behandelt dat. Experts discussiëren over het minimumtoerental: te hoog ingesteld bespaart de regelaar bijna niets; te laag kan een pomp ophouden met leveren.',
-        'De bekende fouten: een regelaar die het hele jaar op 50 Hz staat; een bypass die bij een storing is ingeschakeld en nooit teruggezet; een drukinstelling die “voor de zekerheid” hoog staat; en de oude smoorklep die nog half dicht voor de pomp zit.\n\nDe terugverdientijd bij een ventilator of pomp met wisselend debiet wordt vaak op een paar jaar of minder geschat, maar alleen met een gemeten belastingprofiel. Een scherpe vraag: “Laat me de toerentrend van een normale week zien.”',
+      parts: [
+        {
+          id: 'loadtype',
+          title: 'Kwadratisch of constant koppel',
+          teach: [
+            'Of een frequentieregelaar energie bespaart, hangt af van de belasting. Een belasting met kwadratisch koppel (variable torque load), een centrifugaalpomp of ventilator, vraagt bij laag toerental veel minder koppel, dus het vermogen daalt steil met het toerental.\n\nEen belasting met constant koppel (constant torque load), een transportband, een verdringerpomp, een menger of een schroefcompressor, vraagt bij elk toerental ongeveer hetzelfde koppel; het vermogen daalt alleen evenredig met het toerental. Langzamer draaien bespaart weinig, tenzij het werk zelf kleiner wordt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'affinity',
+          title: 'De affiniteitswetten',
+          teach: [
+            'Voor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.\n\nOpvoerhoogte (head) is de druk die de pomp maakt, uitgedrukt in meters vloeistof. Pompen die vloeistof moeten optillen of tegen een vaste druk in moeten, besparen minder; Pompen, stroming en warmte legt die statische opvoerhoogte uit en laat de pompkrommen zien.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'throttle',
+          title: 'Smoren of regelen',
+          teach: [
+            'Het alternatief voor een frequentieregelaar is smoren: een afsluiter dichtknijpen, of een klep bij een ventilator, om het debiet te verlagen terwijl de motor op vol toerental blijft. De afsluiter verstookt de extra opvoerhoogte als verlies.\n\nVoor een besparingsschatting heb je een belastingprofiel nodig: hoeveel uur per jaar op welk debiet. Reken zo’n 3% verlies in de regelaar, en bedenk dat de derdemachtswet optimistisch is: bij laag toerental zakken ook de rendementen van motor en pomp.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ventilatieventilator trekt 45 kW bij vol debiet. Hij draait 3.000 uur per jaar op vol debiet en 3.000 uur op 70% debiet, ingesteld met een klep. Met de klep neemt hij op 70% nog zo’n 85% van het volle vermogen op: zo’n 38 kW. Met een frequentieregelaar zou hij daar zo’n 16 kW opnemen, inclusief regelaarverlies. Dat scheelt zo’n 67.000 kWh per jaar.\n\nOp vol debiet voegt de regelaar 3% verlies toe: zo’n 4.000 kWh. Netto is de besparing zo’n 63.000 kWh, ruwweg €9.450 per jaar bij €0,15. Een regelaar van €12.000 verdient zich terug in zo’n 1,3 jaar.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'constant',
+          title: 'Constant koppel: andere winst',
+          teach: [
+            'Bij een belasting met constant koppel verdient een frequentieregelaar zijn plek op een andere manier: rustig aanlopen, snelheid afgestemd op de lijn, minder mechanische slijtage, minder vastlopers. Dat is echte winst, maar geen energie.\n\nBij perslucht volgt een toerengeregelde compressor de vraag in plaats van in nullast te draaien; niveau 3 van het onderwerp perslucht en hydrauliek behandelt dat. Experts discussiëren over het minimumtoerental: te hoog ingesteld bespaart de regelaar bijna niets; te laag kan een pomp ophouden met leveren.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mistakes',
+          title: 'De bekende fouten',
+          teach: [
+            'De bekende fouten: een regelaar die het hele jaar op 50 Hz staat; een bypass die bij een storing is ingeschakeld en nooit teruggezet; een drukinstelling die “voor de zekerheid” hoog staat; en de oude smoorklep die nog half dicht voor de pomp zit.\n\nDe terugverdientijd bij een ventilator of pomp met wisselend debiet wordt vaak op een paar jaar of minder geschat, maar alleen met een gemeten belastingprofiel. Een scherpe vraag: “Laat me de toerentrend van een normale week zien.”',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ventilatieventilator trekt 45 kW bij vol debiet. Hij draait 3.000 uur per jaar op vol debiet en 3.000 uur op 70% debiet, ingesteld met een klep. Neem aan dat hij met de klep op 70% debiet nog zo’n 85% van het volle vermogen opneemt (klepkrommen verschillen).\n\nKlep op 70%: 0,85 × 45 = 38,3 kW. Regelaar op 70%: 0,7³ = 0,343, dus 0,343 × 45 = 15,4 kW, plus 3% regelaarverlies = 15,9 kW. Besparing 22,4 kW × 3.000 uur = 67.000 kWh.\n\nOp vol debiet voegt de regelaar 3% verlies toe: 1,35 kW × 3.000 uur = 4.050 kWh. Netto zo’n 63.000 kWh, ruwweg €9.450 per jaar bij €0,15. Een regelaar van €12.000 verdient zich terug in zo’n 1,3 jaar.',
-      },
       said: 'Wat engineers zeggen: “Die ventilator hangt de halve dag op een klep. Zet er een regelaar op en haal die klep eruit. Op de transportband bespaar je er niks mee.”',
       recall: [
         {
-          q: 'Een ventilator trekt 30 kW op vol toerental. Een frequentieregelaar brengt hem naar 60% toerental. Welk vermogen trekt hij volgens de affiniteitswetten, zonder regelaarverlies, in kW?',
-          number: 6.48,
-          tolerance: 0.1,
-          unit: 'kW',
-          hint: 'Het vermogen schaalt met de derde macht van de toerenverhouding: vermenigvuldig de verhouding drie keer met zichzelf, en dan met het volle vermogen.',
-          why: '0,6³ = 0,216; 0,216 × 30 kW = 6,48 kW.',
+          q: 'Een ventilator gaat van vol toerental naar 60% toerental. Wat gebeurt er ongeveer met zijn vermogen volgens de affiniteitswetten?',
+          options: ['Het daalt tot 60%, evenredig met het toerental', 'Het daalt tot ongeveer 36%, met het kwadraat van het toerental', 'Het daalt tot ongeveer 22%, met de derde macht van het toerental', 'Het blijft gelijk, het debiet daalt wel'],
+          answer: 'Het daalt tot ongeveer 22%, met de derde macht van het toerental',
+          why: 'Het vermogen van een ventilator daalt met de derde macht van het toerental: bij 60% toerental blijft ruim een vijfde over.',
         },
         {
           q: 'Bij welke machine bespaart een frequentieregelaar meestal de meeste energie?',
-          options: ['Een transportband die altijd vol belast draait', 'Een schroeftransporteur die vast doseert', 'Een ventilator met een wisselende luchtvraag', 'Een perspomp die op één vast toerental draait'],
+          options: ['Een transportband die continu vol belast draait', 'Een verdringerpomp die vast doseert', 'Een ventilator met een wisselende luchtvraag', 'Een menger die op één vast toerental draait'],
           answer: 'Een ventilator met een wisselende luchtvraag',
           why: 'Een ventilator is een kwadratische belasting: het vermogen daalt met de derde macht van het toerental, en een wisselende vraag betekent uren op laag toerental.',
         },
@@ -722,12 +1216,25 @@ export default {
           why: 'Een regelaar op vol toerental bespaart niets en voegt zijn eigen verlies toe; de toerentrend laat het in minuten zien.',
         },
         {
-          q: 'Een pomp trekt 20 kW op vol toerental. Via een frequentieregelaar draait hij 4.000 uur per jaar op 70% toerental. Hoeveel energie gebruikt hij in die uren volgens de derdemachtswet, zonder verliezen, in kWh?',
-          number: 27440,
-          tolerance: 100,
-          unit: 'kWh/jaar',
-          hint: 'Bereken eerst het vermogen op 70% toerental met de derdemachtswet, en vermenigvuldig dan met de uren.',
-          why: '0,7³ = 0,343; 0,343 × 20 = 6,86 kW; × 4.000 uur = 27.440 kWh.',
+          q: 'Een ventilator draait de helft van het jaar op 70% debiet. Waarom neemt hij met een smoorklep veel meer vermogen op dan met een frequentieregelaar?',
+          options: ['De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental', 'De klep verhoogt het koppel van de motor, waardoor die minder stroom trekt', 'Een frequentieregelaar heeft geen verliezen, een klep wel', 'De klep verlaagt het debiet én de leidingweerstand, de regelaar het debiet maar niet de weerstand'],
+          answer: 'De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental',
+          why: 'Smoren laat de motor op vol toerental draaien en verstookt de extra opvoerhoogte als verlies. Een regelaar verlaagt het toerental, en het vermogen daalt met de derde macht.',
+        },
+        {
+          q: 'Welke van deze belastingen hebben een constant koppel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een centrifugaalpomp', 'Een transportband', 'Een verdringerpomp', 'Een ventilator', 'Een menger', 'Een schroefcompressor'],
+          answers: ['Een transportband', 'Een verdringerpomp', 'Een menger', 'Een schroefcompressor'],
+          why: 'Een transportband, verdringerpomp, menger en schroefcompressor vragen bij elk toerental ongeveer hetzelfde koppel. Een centrifugaalpomp en ventilator hebben een kwadratisch koppel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een besparingsschatting voor een frequentieregelaar op volgorde.',
+          kind: 'order',
+          items: ['Het belastingprofiel meten: uren per debiet', 'Het vermogen per debiet bepalen, met klep en met regelaar', 'Het regelaarverlies van zo’n 3% meetellen', 'De terugverdientijd van de regelaar vaststellen'],
+          why: 'Zonder gemeten belastingprofiel is een besparingsschatting een gok; het regelaarverlies en de terugverdientijd komen daarna.',
         },
       ],
       situation: {
@@ -760,48 +1267,99 @@ export default {
           why: 'Harmonischen zijn componenten op 2, 3, 5, 7 … keer de grondfrequentie; samen vervormen ze de zuivere golf.',
         },
       ],
-      teach: [
-        'Een gewone frequentieregelaar begint met een zespulsgelijkrichter met diodes, die wisselspanning omzet in gelijkspanning. Die trekt stroom in korte pulsen in plaats van een gladde golf. Die stroom bevat harmonischen: de 5e op 250 Hz, de 7e op 350 Hz, dan de 11e en 13e.\n\nTHD (totale harmonische vervorming) vat ze samen in één getal: het harmonische deel als percentage van het 50 Hz-deel. Een zespulsregelaar met smoorspoel trekt meestal stroom met ruwweg 30 tot 45% THD; zonder smoorspoel veel meer.',
-        'Harmonische stromen door de transformator vervormen de spanning voor iedereen die erop zit. Transformatoren en kabels worden warmer, gevoelige besturingen vallen uit, en condensatorbanken kunnen resoneren, zoals de les over de arbeidsfactor liet zien.\n\nSpanningsgrenzen: EN 61000-2-4 legt voor industriële netten (klasse 2) een compatibiliteitsniveau van 8% spannings-THD vast, en IEEE 519 staat bij 1 kV of lager ook 8% toe, met 5% voor één afzonderlijke harmonische.',
-        'IEEE 519 beoordeelt de fabriek op het point of common coupling: waar de fabriek het net van de netbeheerder raakt, niet bij elke regelaar. De stroomgrenzen hangen af van hoe sterk het net daar is; een zwakke aansluiting krijgt de strengste: 5% van de maximale afnamestroom van de fabriek.\n\nOplossingen, oplopend in prijs: een netsmoorspoel (line reactor) of DC-smoorspoel, een spoel die de stroom gladder maakt; 12- of 18-pulsgelijkrichters; passieve of actieve filters; en een active front end (AFE), een ingang van transistors, meestal onder zo’n 5% stroom-THD.',
-        'Snel schakelen geeft nog twee problemen. Met lange motorkabels kunnen de spanningspieken op de motorklemmen bijna verdubbelen, en dat belast de wikkelisolatie.\n\nEn lagerstromen: stromen die via de motorlagers hun weg naar aarde vinden en over de smeerfilm vonken, tot de loopbanen een wasbordpatroon vertonen, fluting genoemd. Oplossingen: een geïsoleerd lager aan de niet-aandrijfzijde, een asaardingsring, symmetrische afgeschermde kabel en goede aarding, zoals IEC TS 60034-25 over motoren op regelaars beschrijft.',
-        'Experts zeggen: meet voordat je filters koopt. Een netkwaliteitsanalyser (power quality analyser) een week op de hoofdverdeler laat de echte spannings-THD zien; harmonischen van veel regelaars doven elkaar deels uit, en filters op typeplaatjesvermogen zijn vaak te groot.\n\nDe gebruikelijke fout: project na project regelaars erbij, tot de spanningsvervorming over de grens gaat en iets ongerelateerds begint uit te vallen. Een scherpe vraag: “Wat is de spannings-THD op onze hoofdverdeler nu, en wat voegt de nieuwe lijn toe?”',
+      parts: [
+        {
+          id: 'source',
+          title: 'Waar harmonischen vandaan komen',
+          teach: [
+            'Een gewone frequentieregelaar begint met een zespulsgelijkrichter met diodes, die wisselspanning omzet in gelijkspanning. Die trekt stroom in korte pulsen in plaats van een gladde golf. Die stroom bevat harmonischen: de 5e op 250 Hz, de 7e op 350 Hz, dan de 11e en 13e.\n\nTHD (totale harmonische vervorming) vat ze samen in één getal: het harmonische deel als percentage van het 50 Hz-deel. Een zespulsregelaar met smoorspoel trekt meestal stroom met ruwweg 30 tot 45% THD; zonder smoorspoel veel meer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'effects',
+          title: 'Wat ze op het net doen',
+          teach: [
+            'Harmonische stromen door de transformator vervormen de spanning voor iedereen die erop zit. Transformatoren en kabels worden warmer, gevoelige besturingen vallen uit, en condensatorbanken kunnen resoneren, zoals de les over de arbeidsfactor liet zien.\n\nSpanningsgrenzen: EN 61000-2-4 legt voor industriële netten (klasse 2) een compatibiliteitsniveau van 8% spannings-THD vast, en IEEE 519 staat bij 1 kV of lager ook 8% toe, met 5% voor één afzonderlijke harmonische.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ieee',
+          title: 'IEEE 519 en de oplossingen',
+          teach: [
+            'IEEE 519 beoordeelt de fabriek op het point of common coupling: waar de fabriek het net van de netbeheerder raakt, niet bij elke regelaar. De stroomgrenzen hangen af van hoe sterk het net daar is; een zwakke aansluiting krijgt de strengste: 5% van de maximale afnamestroom van de fabriek.\n\nOplossingen, oplopend in prijs: een netsmoorspoel (line reactor) of DC-smoorspoel, een spoel die de stroom gladder maakt; 12- of 18-pulsgelijkrichters; passieve of actieve filters; en een active front end (AFE), een ingang van transistors, meestal onder zo’n 5% stroom-THD.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'cable',
+          title: 'Kabelpieken en lagerstromen',
+          teach: [
+            'Snel schakelen geeft nog twee problemen. Met lange motorkabels kunnen de spanningspieken op de motorklemmen bijna verdubbelen, en dat belast de wikkelisolatie.\n\nEn lagerstromen: stromen die via de motorlagers hun weg naar aarde vinden en over de smeerfilm vonken, tot de loopbanen een wasbordpatroon vertonen, fluting genoemd. Oplossingen: een geïsoleerd lager aan de niet-aandrijfzijde, een asaardingsring, symmetrische afgeschermde kabel en goede aarding, zoals IEC TS 60034-25 over motoren op regelaars beschrijft.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Meten voor je filters koopt',
+          teach: [
+            'Experts zeggen: meet voordat je filters koopt. Een netkwaliteitsanalyser (power quality analyser) een week op de hoofdverdeler laat de echte spannings-THD zien; harmonischen van veel regelaars doven elkaar deels uit, en filters op typeplaatjesvermogen zijn vaak te groot.\n\nDe gebruikelijke fout: project na project regelaars erbij, tot de spanningsvervorming over de grens gaat en iets ongerelateerds begint uit te vallen. Een scherpe vraag: “Wat is de spannings-THD op onze hoofdverdeler nu, en wat voegt de nieuwe lijn toe?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een fabriek heeft een transformator van 1.600 kVA die 900 kW aan zespulsregelaars voedt. Een week meten geeft 6,8% spannings-THD op de hoofdverdeler. Een nieuwe lijn voegt 600 kW aan regelaars toe; ruw geschat brengt dat de spannings-THD naar zo’n 11%, boven het compatibiliteitsniveau van 8%. De condensatorbank van 400 kvar is niet gesperd en heeft dit jaar twee keer doorgeslagen zekeringen gehad.',
+            ask: 'Wat specificeer je voor de nieuwe lijn en voor de bank, en wat doe je na de start?',
+            reveal: 'De echte vervorming hangt af van uitdoving en het net, dus dat vraagt een studie, maar de richting is duidelijk.\n\nSpecificeer regelaars met weinig harmonischen (AFE of een actief filter) voor de nieuwe lijn, vervang of sper de condensatorbank (smoorspoelen afgestemd onder de 5e harmonische), en meet opnieuw na de start.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een fabriek heeft een transformator van 1.600 kVA die 900 kW aan zespulsregelaars voedt. Een week meten geeft 6,8% spannings-THD op de hoofdverdeler. Een nieuwe lijn voegt 600 kW aan regelaars toe. De condensatorbank van 400 kvar is niet gesperd en heeft dit jaar twee keer doorgeslagen zekeringen gehad.',
-        ask: 'Welke spannings-THD verwacht je ruwweg na de nieuwe lijn, en wat specificeer je?',
-        reveal: 'Een ruwe lineaire schatting: 6,8% × (900 + 600) / 900 = zo’n 11%, boven het compatibiliteitsniveau van 8%. De echte vervorming hangt af van uitdoving en het net, dus dat vraagt een studie, maar de richting is duidelijk.\n\nSpecificeer regelaars met weinig harmonischen (AFE of een actief filter) voor de nieuwe lijn, vervang of sper de condensatorbank (smoorspoelen afgestemd onder de 5e harmonische), en meet opnieuw na de start.',
-      },
       said: 'Wat elektriciens zeggen: “We zitten nu al op zeven procent THD op de hoofdverdeler. Nog een lijn met zespulsregelaars en we gaan erover. Die moeten een active front end hebben.”',
       recall: [
         {
-          q: 'Een regelaar trekt 100 A op 50 Hz. De harmonische stromen tellen samen op tot 40 A (effectief). Wat is de stroom-THD, in %?',
-          number: 40,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'THD is de harmonische stroom gedeeld door de 50 Hz-stroom, als percentage.',
-          why: '40 / 100 = 0,40, dus 40% stroom-THD.',
+          q: 'Een zespulsregelaar met smoorspoel heeft een stroom-THD van zo’n 40%. Wat betekent dat voor de stroom die hij uit het net trekt?',
+          options: ['De stroom is glad en bijna sinusvormig, want 40% is een laag getal', 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf', 'De regelaar verliest 40% van zijn opgenomen vermogen als warmte', 'De arbeidsfactor van de regelaar is 0,40, dus de stroom doet 40% nuttig werk'],
+          answer: 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf',
+          why: 'THD is het harmonische deel als percentage van de stroom op 50 Hz. Zo’n 40% betekent een sterk vervormde, gepulste stroom, zoals een zespulsgelijkrichter die trekt.',
         },
         {
-          q: 'Waar beoordeelt IEEE 519 de harmonische vervorming van een fabriek?',
-          options: ['Waar de fabriek op het net aansluit', 'Op de ingangsklemmen van elke regelaar', 'Op de klemmen van elke motor', 'Binnen in de tussenkring van de regelaar'],
-          answer: 'Waar de fabriek op het net aansluit',
-          why: 'IEEE 519 legt grenzen op het point of common coupling, waar andere klanten er last van kunnen krijgen.',
+          q: 'Een fabriek met veel regelaars wil weten of ze aan IEEE 519 voldoet. Waar moet de harmonische vervorming dan worden beoordeeld?',
+          options: ['Op de ingangsklemmen van een afzonderlijke regelaar', 'Waar de fabriek op het net van de netbeheerder aansluit', 'Op de klemmen van een afzonderlijke motor', 'Binnen in de tussenkring van een regelaar'],
+          answer: 'Waar de fabriek op het net van de netbeheerder aansluit',
+          why: 'IEEE 519 legt grenzen op het point of common coupling, waar andere klanten er last van kunnen krijgen, niet bij een regelaar of motor.',
         },
         {
-          q: 'Op welke frequentie ligt de 5e harmonische op een net van 50 Hz, in Hz?',
-          number: 250,
-          tolerance: 1,
-          unit: 'Hz',
-          hint: 'Vermenigvuldig de netfrequentie met het rangnummer van de harmonische.',
-          why: '5 × 50 Hz = 250 Hz.',
+          q: 'Een condensatorbank in een fabriek met veel regelaars resoneert rond 250 Hz. Waarom is dat gevaarlijk?',
+          options: ['Dat is de 5e harmonische van veel regelaars, dus de stromen in de bank schieten op', 'Dat is de netfrequentie, dus de bank trekt daar zijn volle vermogen', 'Bij 250 Hz is de arbeidsfactor van de regelaars het laagst', 'Dat is de schakelfrequentie van de regelaars, die de isolatie belast'],
+          answer: 'Dat is de 5e harmonische van veel regelaars, dus de stromen in de bank schieten op',
+          why: 'De 5e harmonische ligt op 5 × 50 = 250 Hz. Valt de resonantie van bank en transformator daar, dan gaan de stromen omhoog: zekeringen springen en condensatoren zwellen op.',
         },
         {
           q: 'De lagers van motoren op frequentieregelaars vertonen een wasbordpatroon (fluting). Welke oplossing pakt de oorzaak aan?',
           options: ['De lagers twee keer zo vaak smeren', 'De schakelfrequentie van de regelaar maximaal zetten', 'Een motor van één bouwgrootte groter nemen', 'Een geïsoleerd lager of aardingsring plaatsen'],
           answer: 'Een geïsoleerd lager of aardingsring plaatsen',
           why: 'Fluting komt van stroom door het lager; isolatie of een aardingsring geeft die stroom een andere weg.',
+        },
+        {
+          q: 'Een fabriek wil de harmonischen onder controle houden. Welke stappen zijn verstandig voordat ze filters koopt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een netkwaliteitsanalyser een week op de hoofdverdeler zetten', 'De spannings-THD op de hoofdverdeler vastleggen', 'Filters kopen op het typeplaatjesvermogen van de regelaars samen', 'Nagaan wat een nieuwe lijn aan harmonischen toevoegt', 'Een condensatorbank plaatsen om de THD te verlagen'],
+          answers: ['Een netkwaliteitsanalyser een week op de hoofdverdeler zetten', 'De spannings-THD op de hoofdverdeler vastleggen', 'Nagaan wat een nieuwe lijn aan harmonischen toevoegt'],
+          why: 'Eerst meten: harmonischen van veel regelaars doven elkaar deels uit, dus filters op typeplaatjesvermogen zijn vaak te groot. Een condensatorbank verlaagt de THD niet en kan juist resoneren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['THD', 'Het harmonische deel als percentage van het 50 Hz-deel'],
+            ['Point of common coupling', 'Waar de fabriek het net van de netbeheerder raakt'],
+            ['Active front end', 'Een ingang van transistors met weinig harmonischen'],
+            ['Fluting', 'Wasbordpatroon in de lagerloopbaan door lagerstroom'],
+          ],
+          why: 'Deze vier begrippen volgen de keten van oorzaak naar oplossing: de vervorming, waar ze wordt beoordeeld, de dure oplossing en een bijwerking in de motor.',
         },
       ],
       situation: {
@@ -836,48 +1394,99 @@ export default {
           why: 'Een standaardmotor koelt zichzelf met een ventilator op zijn eigen as; bij laag toerental en volle stroom krijgt hij te weinig lucht.',
         },
       ],
-      teach: [
-        'IEC 61800 is de normreeks voor toerenregelbare aandrijvingen. Deel 9-2 geeft rendementsklassen voor de regelaar alleen, IE0 tot IE2, en IES-klassen voor motor en regelaar samen, IES0 tot IES2.\n\nDe EU-motorenverordening (EU) 2019/1781 eist sinds juli 2021 dat regelaars van 0,12 tot 1.000 kW aan IE2 voldoen. Vraag leveranciers naar de verliezen op de werkpunten die de machine echt ziet, niet alleen bij vollast.',
-        'Kies een regelaar op koppel en bedrijfsvorm, niet alleen op kW. Wat voor belasting is het, hoeveel overbelasting moet hij aankunnen, vaak zo’n 110% gedurende een minuut bij normal duty en 150% bij heavy duty, over welk toerenbereik, en hoe lang op laag toerental?\n\nEen motor die lang op laag toerental en vol koppel draait, heeft een apart gevoede koelventilator nodig. Bij lange kabels of hoge spanningen specificeer je motorisolatie die geschikt is voor regelaars (IEC TS 60034-25 geeft richtlijnen) of een filter bij de regelaar.',
-        'Als de last de motor aandrijft, een takel die zakt of een zwaar vliegwiel dat afremt, stroomt de energie terug de regelaar in. Een remweerstand (braking resistor) maakt er warmte van. Een terugleverende regelaar (regenerative drive), meestal een active front end, voedt haar terug naar het fabrieksnet.\n\nTerugleveren loont waar vaak en veel wordt geremd: takels, kranen, testbanken, lange dalende transportbanden. Voor een ventilator die één keer per dag uitloopt, is een weerstand prima.',
-        'Safe torque off (STO, IEC 61800-5-2) schakelt het vermogen af dat koppel maakt, zodat de motor de machine niet kan aandrijven. Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061.\n\nSTO is geen scheiding: de regelaar blijft aangesloten en de condensatoren in zijn tussenkring blijven na het uitschakelen minutenlang geladen; het label geeft de wachttijd. Voor werk aan motor of regelaar vergrendel je nog steeds en stel je spanningsloosheid vast, zoals Veilig werken op de vloer en in het station onder NEN 3140 beschrijft.',
-        'De EMC-categorie in IEC 61800-3 zegt waar een regelaar mag worden gebruikt: C1 in woningen, C2 in de industrie met professionele installatie, C3 op industriële netten, C4 voor grote speciale systemen. Een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.\n\nVoor de fabriek: standaardiseer op een paar regelaartypes voor reserves en kennis, en bewaar parameterback-ups. Een scherpe vraag: “Als deze regelaar om drie uur ’s nachts stukgaat, wie heeft dan de parameters en een reserve?”',
+      parts: [
+        {
+          id: 'standard',
+          title: 'Normen en regelaarrendement',
+          teach: [
+            'IEC 61800 is de normreeks voor toerenregelbare aandrijvingen. Deel 9-2 geeft rendementsklassen voor de regelaar alleen, IE0 tot IE2, en IES-klassen voor motor en regelaar samen, IES0 tot IES2.\n\nDe EU-motorenverordening (EU) 2019/1781 eist sinds juli 2021 dat regelaars van 0,12 tot 1.000 kW aan IE2 voldoen. Vraag leveranciers naar de verliezen op de werkpunten die de machine echt ziet, niet alleen bij vollast.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'sizing',
+          title: 'Regelaar kiezen op koppel',
+          teach: [
+            'Kies een regelaar op koppel en bedrijfsvorm, niet alleen op kW. Wat voor belasting is het, hoeveel overbelasting moet hij aankunnen, vaak zo’n 110% gedurende een minuut bij normal duty en 150% bij heavy duty, over welk toerenbereik, en hoe lang op laag toerental?\n\nEen motor die lang op laag toerental en vol koppel draait, heeft een apart gevoede koelventilator nodig. Bij lange kabels of hoge spanningen specificeer je motorisolatie die geschikt is voor regelaars (IEC TS 60034-25 geeft richtlijnen) of een filter bij de regelaar.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'regen',
+          title: 'Remmen en terugleveren',
+          teach: [
+            'Als de last de motor aandrijft, een takel die zakt of een zwaar vliegwiel dat afremt, stroomt de energie terug de regelaar in. Een remweerstand (braking resistor) maakt er warmte van. Een terugleverende regelaar (regenerative drive), meestal een active front end, voedt haar terug naar het fabrieksnet.\n\nTerugleveren loont waar vaak en veel wordt geremd: takels, kranen, testbanken, lange dalende transportbanden. Voor een ventilator die één keer per dag uitloopt, is een weerstand prima.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'sto',
+          title: 'STO is geen scheiding',
+          teach: [
+            'Safe torque off (STO, IEC 61800-5-2) schakelt het vermogen af dat koppel maakt, zodat de motor de machine niet kan aandrijven. Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061.\n\nSTO is geen scheiding: de regelaar blijft aangesloten en de condensatoren in zijn tussenkring blijven na het uitschakelen minutenlang geladen; het label geeft de wachttijd. Voor werk aan motor of regelaar vergrendel je nog steeds en stel je spanningsloosheid vast, zoals Veilig werken op de vloer en in het station onder NEN 3140 beschrijft.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'emc',
+          title: 'EMC-categorie en reserves',
+          teach: [
+            'De EMC-categorie in IEC 61800-3 zegt waar een regelaar mag worden gebruikt: C1 in woningen, C2 in de industrie met professionele installatie, C3 op industriële netten, C4 voor grote speciale systemen. Een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.\n\nVoor de fabriek: standaardiseer op een paar regelaartypes voor reserves en kennis, en bewaar parameterback-ups. Een scherpe vraag: “Als deze regelaar om drie uur ’s nachts stukgaat, wie heeft dan de parameters en een reserve?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een machinebouwer biedt een nieuwe palletiseercel aan met 12 regelaars. Allemaal gekozen voor heavy duty op 150%, ook drie ventilatoren. Een takel van 15 kW laat zo’n 40% van zijn 4.000 draaiuren lasten zakken, met remweerstanden: dat verstookt hooguit zo’n 24.000 kWh per jaar, ruwweg €3.600. STO wordt niet genoemd. Eén motor staat 120 m van zijn regelaar.',
+            ask: 'Waar vraag je naar in de offerte?',
+            reveal: 'Genoeg voor een offerte voor een terugleverende regelaar op de takel; in de praktijk is het minder door verliezen en deellast.\n\nVraag ook: normal duty voor de ventilatoren; hoe de veiligheidsfuncties STO gebruiken en welk niveau volgens ISO 13849 ze halen; een filter of regelaarbestendige isolatie voor de kabel van 120 m; de regelaartypes, reserves en parameterback-ups.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinebouwer biedt een nieuwe palletiseercel aan met 12 regelaars. Allemaal gekozen voor heavy duty op 150%, ook drie ventilatoren. Een takel van 15 kW laat zo’n 40% van zijn 4.000 draaiuren lasten zakken, met remweerstanden. STO wordt niet genoemd. Eén motor staat 120 m van zijn regelaar. Stroom kost €0,15 per kWh.',
-        ask: 'Hoeveel remenergie verstookt de takel per jaar hooguit, en waar vraag je naar in de offerte?',
-        reveal: 'Hooguit 15 kW × 40% × 4.000 uur = 24.000 kWh per jaar, zo’n €3.600, in de praktijk minder door verliezen en deellast. Genoeg voor een offerte voor een terugleverende regelaar op de takel.\n\nVraag ook: normal duty voor de ventilatoren; hoe de veiligheidsfuncties STO gebruiken en welk niveau volgens ISO 13849 ze halen; een filter of regelaarbestendige isolatie voor de kabel van 120 m; de regelaartypes, reserves en parameterback-ups.',
-      },
       said: 'Wat engineers zeggen: “Heavy duty op een ventilator? Dat is gewoon een grotere regelaar voor niks. Steek dat geld in terugleveren op de takel en een uitgangsfilter op die lange kabel.”',
       recall: [
         {
-          q: 'Wat doet STO (safe torque off) op een regelaar?',
+          q: 'Een machinebouwer bouwt STO (safe torque off) in een veiligheidsfunctie van de regelaar. Wat doet STO met de regelaar?',
           options: ['Hij scheidt de motor zodat het werk kan beginnen', 'Hij remt de motor af met vol koppel', 'Hij ontlaadt de condensatoren in de tussenkring', 'Hij schakelt het vermogen af dat koppel maakt'],
           answer: 'Hij schakelt het vermogen af dat koppel maakt',
           why: 'STO laat de regelaar geen koppel meer maken; het is geen scheiding, en de regelaar blijft onder spanning.',
         },
         {
-          q: 'Een takelmotor van 22 kW levert vermogen terug tijdens het zakken, 30% van zijn 5.000 draaiuren. Zo’n 80% van die energie is terug te winnen. Hoeveel energie kan een terugleverende regelaar per jaar terugwinnen, in kWh?',
-          number: 26400,
-          tolerance: 100,
-          unit: 'kWh/jaar',
-          hint: 'Vermenigvuldig het vermogen met de uren waarin hij zakt, en neem dan het deel dat terug te winnen is.',
-          why: '22 kW × (30% × 5.000 uur) = 33.000 kWh; × 80% = 26.400 kWh per jaar.',
+          q: 'Een takelmotor van 22 kW levert vaak en veel vermogen terug tijdens het zakken. Wat is de logische keuze voor die energie?',
+          options: ['Een remweerstand die er warmte van maakt', 'Een terugleverende regelaar die de energie naar het fabrieksnet voert', 'Een grotere motor die het remmen overneemt', 'Een softstarter die de last dempt'],
+          answer: 'Een terugleverende regelaar die de energie naar het fabrieksnet voert',
+          why: 'Waar vaak en veel wordt geremd, zoals bij takels en kranen, loont terugleveren. Een remweerstand is prima voor een ventilator die één keer per dag uitloopt.',
         },
         {
-          q: 'Een machinebouwer kiest elke regelaar voor heavy duty op 150%, ook die van de ventilatoren. Wat vraag je?',
-          options: ['Of de ventilatoren met normal duty toe kunnen', 'Of de regelaars ook op 60 Hz kunnen draaien', 'Of de ventilatormotoren IE5 kunnen worden', 'Of de kabels naar de regelaars dik genoeg zijn'],
-          answer: 'Of de ventilatoren met normal duty toe kunnen',
-          why: 'Ventilatoren starten licht en worden zelden overbelast, dus normal duty volstaat; heavy duty betekent een grotere, duurdere regelaar.',
+          q: 'Een machinebouwer kiest elke regelaar voor heavy duty op 150%, ook die van de koelwaterpompen. Wat vraag je?',
+          options: ['Of de pompen met normal duty toe kunnen', 'Of de regelaars ook op 60 Hz kunnen draaien', 'Of de pompmotoren IE5 kunnen worden', 'Of de kabels naar de regelaars dik genoeg zijn'],
+          answer: 'Of de pompen met normal duty toe kunnen',
+          why: 'Pompen starten licht en worden zelden overbelast, dus normal duty volstaat; heavy duty betekent een grotere, duurdere regelaar.',
         },
         {
-          q: 'Een regelaar neemt 50 kW op uit het net en verliest daarvan 2,5% als warmte. Hij draait 6.000 uur per jaar. Hoeveel energie verliest hij per jaar, in kWh?',
-          number: 7500,
-          tolerance: 50,
-          unit: 'kWh/jaar',
-          hint: 'Het verlies in kW is het verliesaandeel maal het opgenomen vermogen; vermenigvuldig met de draaiuren.',
-          why: '2,5% × 50 kW = 1,25 kW; × 6.000 uur = 7.500 kWh per jaar.',
+          q: 'Een leverancier noemt voor zijn regelaar alleen het rendement bij vollast. Waarom is dat te weinig volgens de rendementsklassen van IEC 61800-9-2?',
+          options: ['De machine werkt zelden op vollast; de verliezen op de echte werkpunten tellen', 'Het rendement bij vollast is bij regelaars van verschillende merken gelijk, dus het zegt niets', 'Een regelaar heeft bij vollast geen verlies, dus de waarde is nul', 'IEC 61800-9-2 kent een rendement voor de motor en regelaar samen, niet voor de regelaar'],
+          answer: 'De machine werkt zelden op vollast; de verliezen op de echte werkpunten tellen',
+          why: 'De norm vraagt verliezen op de werkpunten die de machine echt ziet. Een regelaar die veel op deellast draait, heeft daar een heel ander rendement dan bij vollast.',
+        },
+        {
+          q: 'Koppel elke EMC-categorie aan waar de regelaar mag worden gebruikt.',
+          kind: 'match',
+          pairs: [
+            ['C1', 'In woningen'],
+            ['C2', 'In de industrie met professionele installatie'],
+            ['C3', 'Op industriële netten'],
+            ['C4', 'Voor grote speciale systemen'],
+          ],
+          why: 'De categorie loopt van C1 voor woningen tot C4 voor grote speciale systemen; een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een machinebouwer gebruikt STO in een veiligheidsfunctie. Welke uitspraken over STO kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['STO schakelt het vermogen af dat koppel maakt', 'STO is een scheiding: de regelaar is daarna spanningsloos', 'De condensatoren in de tussenkring blijven na het uitschakelen minutenlang geladen', 'Na STO hoef je niet meer te vergrendelen en spanningsloosheid vast te stellen', 'Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061'],
+          answers: ['STO schakelt het vermogen af dat koppel maakt', 'De condensatoren in de tussenkring blijven na het uitschakelen minutenlang geladen', 'Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061'],
+          why: 'STO neemt het koppel weg maar scheidt niets: de regelaar blijft aangesloten en de tussenkring blijft geladen. Voor werk aan motor of regelaar blijft vergrendelen nodig.',
         },
       ],
       situation: {
@@ -913,34 +1522,66 @@ export default {
           why: 'Het meeste wordt warmte in de compressor; lekken en drukverliezen nemen nog meer weg.',
         },
       ],
-      teach: [
-        'Perslucht (compressed air) is schoon en handig, en daarom zit het overal: cilinders, blaaspistolen, gereedschap, ventielen. Het is ook de duurste manier om energie in een fabriek rond te brengen.\n\nEen compressor perst buitenlucht samen tot zo’n 7 bar boven de atmosferische druk. Het grootste deel van zijn stroom wordt warmte; maar zo’n 10% doet nuttig werk bij de gebruiker. Warmteterugwinning, die warmte gebruiken voor warm water of ruimteverwarming, haalt daar een deel van terug. Blaas nooit perslucht op je huid of kleding.',
-        'Lekken zijn het grote verlies. In fabrieken zonder lekprogramma ontsnapt vaak 20 tot 30% van wat de compressor levert via koppelingen, slangen en ventielen.\n\nEen lektest laat het zien: kijk in het weekend, met de productie stil, hoeveel van de tijd de compressor nog in last draait, dus echt lucht samenperst. Dat deel van zijn levering is vooral lekkage. Ultrasone detectoren horen het sissen dat jij niet hoort; lekken labelen en repareren is een klassieke snelle winst.',
-        'Druk kost energie. De netdruk is de druk die de compressoren in de leidingen houden. Elke bar extra kost ruwweg 7% meer compressorenergie (schattingen lopen van zo’n 6 tot 8%), en elk lek wordt er groter door.\n\nVeel fabrieken draaien op 7 of 8 bar omdat één machine dat nodig heeft. Los die machine lokaal op (een booster, een kleine extra compressor voor die machine; een dikkere aanvoerleiding; een lokaal buffervat) en verlaag het hele net.',
-        'Lucht moet schoon en droog zijn: water en olie beschadigen ventielen en cilinders. Een droger na de compressor haalt het water eruit, anders verzamelt condenswater zich in de leidingen; filters halen olie en stof eruit.\n\nVóór elke machine zit een verzorgingseenheid (FRL: filter, regelaar, olienevelaar): die filtert nog eens, zet de druk die de machine nodig heeft, en voegt een olienevel toe waar componenten erom vragen. Veel moderne componenten draaien zonder olienevelaar.',
-        'Oneigenlijk gebruik is het derde verlies: open blaaspijpjes, koelen met lucht, vacuüm maken met perslucht, terwijl een elektrische ventilator, blower of vacuümpomp een fractie van de energie zou gebruiken.\n\nExperts discussiëren over de beste eerste stap: zuinigere compressoren met toerenregeling, of minder vraag. De vraag verlagen is meestal goedkoper. De scherpe vraag tijdens een rondgang: “Waarvoor is deze lucht, en wat kan dat zonder perslucht?”',
+      parts: [
+        {
+          id: 'cost',
+          title: 'Waarom perslucht duur is',
+          teach: [
+            'Perslucht (compressed air) is schoon en handig, en daarom zit het overal: cilinders, blaaspistolen, gereedschap, ventielen. Het is ook de duurste manier om energie in een fabriek rond te brengen.\n\nEen compressor perst buitenlucht samen tot zo’n 7 bar boven de atmosferische druk. Het grootste deel van zijn stroom wordt warmte; maar zo’n 10% doet nuttig werk bij de gebruiker. Warmteterugwinning, die warmte gebruiken voor warm water of ruimteverwarming, haalt daar een deel van terug. Blaas nooit perslucht op je huid of kleding.',
+          ],
+          film: true,
+          ask: ['r4'],
+        },
+        {
+          id: 'leaks',
+          title: 'Lekken vinden met de weekendtest',
+          teach: [
+            'Lekken zijn het grote verlies. In fabrieken zonder lekprogramma ontsnapt vaak 20 tot 30% van wat de compressor levert via koppelingen, slangen en ventielen.\n\nEen lektest laat het zien: kijk in het weekend, met de productie stil, hoeveel van de tijd de compressor nog in last draait, dus echt lucht samenperst. Dat deel van zijn levering is vooral lekkage. Ultrasone detectoren horen het sissen dat jij niet hoort; lekken labelen en repareren is een klassieke snelle winst.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'pressure',
+          title: 'Druk kost energie',
+          teach: [
+            'Druk kost energie. De netdruk is de druk die de compressoren in de leidingen houden. Elke bar extra kost ruwweg 7% meer compressorenergie (schattingen lopen van zo’n 6 tot 8%), en elk lek wordt er groter door.\n\nVeel fabrieken draaien op 7 of 8 bar omdat één machine dat nodig heeft. Los die machine lokaal op (een booster, een kleine extra compressor voor die machine; een dikkere aanvoerleiding; een lokaal buffervat) en verlaag het hele net.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW levert in last 10 m³ lucht per minuut en draait 40% van de tijd in last. De lekkage is dus zo’n 4 m³ per minuut, en de lekken lopen het hele jaar door, 8.760 uur: 75 kW × 40% × 8.760 uur is zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en het vermogen in nullast tellen we nog niet eens mee. Een ronde lekken zoeken en repareren kost meestal een paar duizend euro.\n\nDe lekken eerst. Ze kosten zo’n €39.000 per jaar en de reparatie een paar duizend euro, dus dat verdient zich snel terug.\n\nZet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
+          },
+          ask: ['r1', 'r3', 'c0'],
+        },
+        {
+          id: 'quality',
+          title: 'Schone en droge lucht',
+          teach: [
+            'Lucht moet schoon en droog zijn: water en olie beschadigen ventielen en cilinders. Een droger na de compressor haalt het water eruit, anders verzamelt condenswater zich in de leidingen; filters halen olie en stof eruit.\n\nVóór elke machine zit een verzorgingseenheid (FRL: filter, regelaar, olienevelaar): die filtert nog eens, zet de druk die de machine nodig heeft, en voegt een olienevel toe waar componenten erom vragen. Veel moderne componenten draaien zonder olienevelaar.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'misuse',
+          title: 'Oneigenlijk gebruik',
+          teach: [
+            'Oneigenlijk gebruik is het derde verlies: open blaaspijpjes, koelen met lucht, vacuüm maken met perslucht, terwijl een elektrische ventilator, blower of vacuümpomp een fractie van de energie zou gebruiken. De juiste koppeling: een blower voor het blaaspijpje, een elektrische ventilator voor het koelen, een vacuümpomp voor het vacuüm.\n\nExperts discussiëren over de beste eerste stap: zuinigere compressoren met toerenregeling, of minder vraag. De vraag verlagen is meestal goedkoper. De scherpe vraag tijdens een rondgang: “Waarvoor is deze lucht, en wat kan dat zonder perslucht?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW, die in last 10 m³ lucht per minuut levert, draait 40% van de tijd in last. De lekkage is dus zo’n 40% × 10 = 4 m³ per minuut.\n\nLekken lopen het hele jaar door. Als we 75 kW nemen als wat hij in last opneemt: 75 kW × 40% × 8.760 uur = zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en dan tellen we het vermogen in nullast, draaien zonder samen te persen, nog niet eens mee.\n\nEen ronde lekken zoeken en repareren kost meestal een paar duizend euro. Zet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
-      },
       said: 'Wat engineers zeggen: “Zaterdag, alles stil, en de compressor zit nog veertig procent van de tijd in last. Dat is onze lekrekening.”',
       recall: [
         {
-          q: 'Weekendtest: de productie ligt stil en niks zou lucht moeten gebruiken. De compressor levert in last 12 m³ per minuut en draait 25% van de tijd in last. Hoe groot is de gemiddelde lekkage, in m³ per minuut?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'm³/min',
-          hint: 'Vermenigvuldig de levering in last met het deel van de tijd dat de compressor in last draait.',
-          why: '25% × 12 = 3 m³ per minuut, en dat lekt allemaal weg.',
+          q: 'De productie ligt stil, maar de compressor draait nog regelmatig in last. Wat vertelt dat je?',
+          options: ['De compressor staat op een te hoge druk afgesteld', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
+          answer: 'Er ontsnapt lucht door lekken, want niemand gebruikt hem',
+          why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
         },
         {
-          q: 'De netdruk gaat van 8 naar 6 bar. Reken met ruwweg 7% compressorenergie per bar. Hoeveel compressorenergie bespaar je ongeveer, in procent?',
-          number: 14,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Vermenigvuldig de drukverlaging in bar met de besparing per bar.',
-          why: '2 bar × 7% per bar = zo’n 14%.',
+          q: 'De netdruk gaat omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met de compressorenergie?',
+          options: ['Het daalt met zo’n 14%, en de lekken worden ook kleiner', 'Het blijft gelijk, want de compressor levert hetzelfde volume', 'Het stijgt, want de compressor moet langer draaien', 'Het daalt een paar procent, maar de lekken blijven even groot'],
+          answer: 'Het daalt met zo’n 14%, en de lekken worden ook kleiner',
+          why: 'Elke bar kost ruwweg 7% compressorenergie; twee bar lager is dus zo’n 14% minder, en bij lagere druk lekt er ook minder weg.',
         },
         {
           q: 'Wat is het duidelijkste teken van een groot lekprobleem?',
@@ -953,6 +1594,36 @@ export default {
           options: ['Het hele net voor de zekerheid op 8 bar houden', 'Die machine lokaal boosten, de rest verlagen', 'Het net naar 9 bar zetten voor wat marge', 'Een tweede compressor zodat 8 bar blijft'],
           answer: 'Die machine lokaal boosten, de rest verlagen',
           why: 'Een booster of dikkere aanvoerleiding voor die ene machine laat het net zakken; één veeleisende gebruiker hoort niet de druk, en de energiekosten, van de hele fabriek te bepalen.',
+        },
+        {
+          q: 'Perslucht is schoon en handig. Waarom kijkt een energiespecialist er toch kritisch naar?',
+          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het vraagt veel meer ruimte dan elektrische aandrijving', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Cilinders slijten er sneller door dan door olie'],
+          answer: 'Het is de duurste manier om energie in een fabriek rond te brengen',
+          why: 'Veel van de energie wordt warmte en lekt weg, daarom is perslucht de duurste utility. Het gemak zit juist in het overal gebruiken.',
+        },
+        {
+          q: 'Condenswater verzamelt zich in de leidingen en tast ventielen en cilinders aan. Wat helpt het meest?',
+          options: ['Een grotere compressor die meer lucht levert', 'Een hogere netdruk zodat het water wegblaast', 'Een filter vóór de compressor op de aanzuigleiding', 'Een droger na de compressor'],
+          answer: 'Een droger na de compressor',
+          why: 'Een droger na de compressor haalt het water eruit; filters halen olie en stof eruit. Meer druk of een grotere compressor lost niets op.',
+        },
+        {
+          q: 'Koppel elk oneigenlijk gebruik van perslucht aan het zuinigere alternatief.',
+          kind: 'match',
+          pairs: [
+            ['Koelen met perslucht', 'Een elektrische ventilator'],
+            ['Een open blaaspijpje', 'Een blower'],
+            ['Vacuüm maken met perslucht', 'Een vacuümpomp'],
+          ],
+          why: 'Ventilator, blower en vacuümpomp gebruiken een fractie van de energie van dezelfde taak met perslucht.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om perslucht zuiniger te maken in de goede volgorde.',
+          kind: 'order',
+          items: ['Doe een weekendtest om de lekkage te meten', 'Zoek en repareer de lekken', 'Zet de netdruk een bar lager'],
+          why: 'Meet eerst wat er weglekt, repareer dat en verlaag dan de druk. Lagere druk op een lekkend net is minder winst.',
         },
       ],
       situation: {
@@ -988,34 +1659,66 @@ export default {
           why: '200 bar = 20 N/mm²; 20 × 7.854 = 157.080 N, ongeveer 157 kN.',
         },
       ],
-      teach: [
-        'Hydrauliek gebruikt olie onder hoge druk, meestal 100 tot 350 bar, om grote krachten te maken in een kleine ruimte: persen, spuitgietmachines, graafmachines, heftafels.\n\nKracht = druk × zuigeroppervlak. 1 bar is 0,1 N/mm², dus 200 bar op een zuiger met een boring van 100 mm, de binnendiameter van de cilinder (oppervlak 7.854 mm²), geeft zo’n 157 kN, het gewicht van 16 ton.',
-        'Een hydraulische pomp (tandwiel-, schoepen- of zuigerpomp) maakt het debiet (flow), de liters per minuut; de belasting maakt de druk. Ventielen sturen de olie. Een stuurventiel kiest waar de olie heen gaat: uit of terug. Een drukbegrenzingsventiel begrenst de druk door boven een ingestelde waarde naar de tank te openen. Smoorventielen bepalen de snelheid.\n\nCilindersnelheid = debiet / zuigeroppervlak. Een versleten pomp of een lekkend ventiel verliest debiet, en de cilinder wordt trager.',
-        'Een accumulator is een vat met een blaas of zuiger met gas erin, dat olie onder druk opslaat: voor snelle bewegingen, of om druk te houden bij een stroomstoring. Hij blijft onder druk als de pomp stilstaat.\n\nEen machine veilig stellen voor onderhoud betekent dus ook de accumulator drukloos maken, en opgeheven lasten ondersteunen of laten zakken. Check dat de manometer op nul staat voordat je iets opendraait.',
-        'Vervuiling is de grootste vijand: de meeste hydraulische storingen zijn terug te voeren op vuil, water of lucht in de olie. Reinheid wordt uitgedrukt volgens ISO 4406 met drie getallen, zoals 18/16/13: het aantal deeltjes per milliliter groter dan 4, 6 en 14 micrometer. Eén stap lager halveert dat aantal ruwweg, dus lager is schoner.\n\nGoede praktijk: filters gekozen op een streefcode, afgesloten ontluchters (breathers, de luchtopeningen op de tank), olieanalyse, en nooit bijvullen uit een open vat.',
-        'Warmte is de tweede vijand. Elk drukverlies over een ventiel wordt warmte. Olie die steeds boven zo’n 60 °C draait, veroudert snel en afdichtingen verharden; een gangbare vuistregel zegt dat de levensduur van olie ruwweg halveert per 10 °C warmer.\n\nLekken zijn een veiligheidsrisico: een speldenprikstraal kan olie onder de huid spuiten, ook bij bescheiden druk. Zo’n injectieletsel lijkt een prikje, maar kan een vinger of hand kosten: altijd een medisch spoedgeval. Voel nooit met je hand naar lekken; gebruik een stuk karton.',
+      parts: [
+        {
+          id: 'force',
+          title: 'De kracht van druk',
+          teach: [
+            'Hydrauliek gebruikt olie onder hoge druk, meestal 100 tot 350 bar, om grote krachten te maken in een kleine ruimte: persen, spuitgietmachines, graafmachines, heftafels.\n\nKracht = druk × zuigeroppervlak. 1 bar is 0,1 N/mm², dus 200 bar op een zuiger met een boring van 100 mm, de binnendiameter van de cilinder (oppervlak 7.854 mm²), geeft zo’n 157 kN, het gewicht van 16 ton.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'pump',
+          title: 'Pomp, ventielen en snelheid',
+          teach: [
+            'Een hydraulische pomp (tandwiel-, schoepen- of zuigerpomp) maakt het debiet (flow), de liters per minuut; de belasting maakt de druk. Ventielen sturen de olie. Een stuurventiel kiest waar de olie heen gaat: uit of terug. Een drukbegrenzingsventiel begrenst de druk door boven een ingestelde waarde naar de tank te openen. Smoorventielen bepalen de snelheid.\n\nCilindersnelheid = debiet / zuigeroppervlak. Een versleten pomp of een lekkend ventiel verliest debiet, en de cilinder wordt trager.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'accumulator',
+          title: 'De accumulator',
+          teach: [
+            'Een accumulator is een vat met een blaas of zuiger met gas erin, dat olie onder druk opslaat: voor snelle bewegingen, of om druk te houden bij een stroomstoring. Hij blijft onder druk als de pomp stilstaat.\n\nEen machine veilig stellen voor onderhoud betekent dus ook de accumulator drukloos maken, en opgeheven lasten ondersteunen of laten zakken. Check dat de manometer op nul staat voordat je iets opendraait.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'dirt',
+          title: 'Vervuiling in de olie',
+          teach: [
+            'Vervuiling is de grootste vijand: de meeste hydraulische storingen zijn terug te voeren op vuil, water of lucht in de olie. Reinheid wordt uitgedrukt volgens ISO 4406 met drie getallen, zoals 18/16/13: het aantal deeltjes per milliliter groter dan 4, 6 en 14 micrometer. Eén stap lager halveert dat aantal ruwweg, dus lager is schoner.\n\nGoede praktijk: filters gekozen op een streefcode, afgesloten ontluchters (breathers, de luchtopeningen op de tank), olieanalyse, en nooit bijvullen uit een open vat.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmte en olieleven',
+          teach: [
+            'Warmte is de tweede vijand. Elk drukverlies over een ventiel wordt warmte. Olie die steeds boven zo’n 60 °C draait, veroudert snel en afdichtingen verharden; een gangbare vuistregel zegt dat de levensduur van olie ruwweg halveert per 10 °C warmer.\n\nLekken zijn een veiligheidsrisico: een speldenprikstraal kan olie onder de huid spuiten, ook bij bescheiden druk. Zo’n injectieletsel lijkt een prikje, maar kan een vinger of hand kosten: altijd een medisch spoedgeval. Voel nooit met je hand naar lekken; gebruik een stuk karton.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een perscilinder met een boring van 125 mm moet snel uitschuiven, gevoed door een pomp van 60 liter per minuut. Dat zuigeroppervlak is zo’n 12.272 mm², oftewel 0,01227 m², en 60 liter per minuut is 0,001 m³ per seconde. De cilinder zou dus zo’n 81 mm/s moeten halen. Gemeten: 60 mm/s, en de olie is 70 °C.\n\nEen kwart van het debiet komt niet bij de cilinder aan. Waarschijnlijke oorzaken: een versleten pomp die inwendig lekt, of een drukbegrenzingsventiel dat te vroeg opent.\n\nAllebei maken ze van het verloren debiet warmte, en dat verklaart de hete olie.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een perscilinder met een boring van 125 mm moet snel uitschuiven, gevoed door een pomp van 60 liter per minuut. Zuigeroppervlak: π / 4 × 125² ≈ 12.272 mm² = 0,01227 m². Debiet: 60 liter per minuut = 0,001 m³ per seconde.\n\nVerwachte snelheid: 0,001 / 0,01227 = 0,081 m/s, zo’n 81 mm/s. Gemeten: 60 mm/s, en de olie is 70 °C. Een kwart van het debiet komt dus niet bij de cilinder aan.\n\nWaarschijnlijke oorzaken: een versleten pomp die inwendig lekt, of een drukbegrenzingsventiel dat te vroeg opent. Allebei maken ze van het verloren debiet warmte, en dat verklaart de hete olie.',
-      },
       said: 'Wat engineers zeggen: “De cilinder is traag en de olie is heet. Dat debiet gaat ergens heen: versleten pomp of een overdrukventiel dat doorlaat.”',
       recall: [
         {
-          q: 'Een cilinder heeft een zuigeroppervlak van 2.000 mm² en werkt op 150 bar. 1 bar = 0,1 N/mm². Welke kracht geeft hij, in kN?',
-          number: 30,
-          tolerance: 0.5,
-          unit: 'kN',
-          hint: 'Reken bar eerst om naar N/mm², vermenigvuldig met het oppervlak, en zet newton om in kN.',
-          why: '150 bar = 15 N/mm²; 15 × 2.000 = 30.000 N = 30 kN.',
+          q: 'Waar hangt de kracht af die een hydraulische cilinder kan leveren?',
+          options: ['Het debiet van de pomp en de viscositeit van de olie', 'De inhoud van de tank en het toerental van de pomp', 'De slaglengte van de cilinder en de olietemperatuur', 'De druk van de olie en het zuigeroppervlak'],
+          answer: 'De druk van de olie en het zuigeroppervlak',
+          why: 'Kracht is druk maal oppervlak: met 150 bar en 2.000 mm² krijg je 30 kN. Het debiet bepaalt de snelheid, niet de kracht.',
         },
         {
-          q: 'Een cilinder heeft een zuigeroppervlak van 0,01 m². De pomp stuurt er 0,0005 m³ per seconde in, het hele debiet. Hoe snel beweegt de zuiger, in mm per seconde?',
-          number: 50,
-          tolerance: 1,
-          unit: 'mm/s',
-          hint: 'Deel het debiet door het oppervlak voor meter per seconde, en reken om naar mm.',
-          why: 'Snelheid = debiet / oppervlak = 0,0005 / 0,01 = 0,05 m/s = 50 mm/s.',
+          q: 'Waar hangt de snelheid van de zuiger van een hydraulische cilinder vooral van af?',
+          options: ['Het debiet dat erin gaat, gedeeld door het zuigeroppervlak', 'De druk waarop het drukbegrenzingsventiel is afgesteld', 'De viscositeit van de olie in de tank', 'Het gewicht van de last op de zuiger'],
+          answer: 'Het debiet dat erin gaat, gedeeld door het zuigeroppervlak',
+          why: 'Snelheid is debiet gedeeld door oppervlak: 0,0005 m³/s op 0,01 m² geeft 50 mm/s. De last bepaalt de druk, niet de snelheid.',
         },
         {
           q: 'Wat bepaalt in een hydraulisch systeem de druk?',
@@ -1028,6 +1731,27 @@ export default {
           options: ['Niks meer, het systeem is nu veilig', 'De accumulator drukloos maken', 'Eerst alle olie uit de tank aftappen', 'Eerst de retourfilters vervangen'],
           answer: 'De accumulator drukloos maken',
           why: 'Een accumulator houdt olie onder druk als de pomp stilstaat en kan delen laten bewegen of olie laten spuiten. Opgeheven lasten moet je ook ondersteunen of laten zakken.',
+        },
+        {
+          q: 'Welke uitspraken over olievervuiling en de reinheidscode ISO 4406 kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een hoger getal in de code betekent schonere olie', 'De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De code geeft de viscositeitsklasse van de olie', 'De meeste storingen komen van vuil, water of lucht in de olie'],
+          answers: ['De code bestaat uit drie getallen, zoals 18/16/13', 'Eén stap lager halveert het aantal deeltjes ruwweg', 'De meeste storingen komen van vuil, water of lucht in de olie'],
+          why: 'De drie getallen tellen deeltjes groter dan 4, 6 en 14 micrometer; lager is schoner. Vervuiling is de grootste vijand van een hydraulisch systeem.',
+        },
+        {
+          q: 'Een hydraulische installatie gaat van olie op 45 °C naar olie op 65 °C. Wat zegt de vuistregel over de levensduur van de olie?',
+          options: ['Hij verdubbelt, want de hydraulische olie wordt dunner', 'Hij blijft gelijk, ook de afdichtingen lijden niet', 'Hij wordt ruwweg een kwart', 'Hij halveert, want de olie wordt 20 °C warmer'],
+          answer: 'Hij wordt ruwweg een kwart',
+          why: 'De levensduur halveert ruwweg per 10 °C warmer; 20 °C erbij betekent twee keer halveren, dus een kwart. Warmte is de tweede vijand na vuil.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen voor veilig onderhoud aan een hydraulische machine in de goede volgorde.',
+          kind: 'order',
+          items: ['Zet de pomp uit en vergrendel hem', 'Laat de accumulator leeglopen en ondersteun verhoogde lasten', 'Stel vast dat de manometer op nul staat', 'Begin met het werk'],
+          why: 'Een accumulator en een opgetilde last houden energie vast nadat de pomp stilstaat. Pas als alles is afgelaten en ondersteund, is het veilig.',
         },
       ],
       situation: {
@@ -1062,28 +1786,61 @@ export default {
           why: 'In last/nullast draait de compressor een groot deel van de tijd in nullast, en trekt dan nog steeds een flink deel van zijn vermogen.',
         },
       ],
-      teach: [
-        'Specifiek vermogen (specific power) is het elektrisch vermogen per hoeveelheid geleverde lucht: kW per m³/min vrije lucht bij een opgegeven druk. Een goede schroefcompressor op zo’n 7 bar heeft ruwweg 6 tot 7 kW per m³/min nodig (Amerikaans DOE-materiaal rekent vaak met zo’n 18 kW per 100 cfm, hetzelfde). Hele systemen zitten vaak flink hoger.\n\nBij 6,5 kW per m³/min kost één kubieke meter 6,5 / 60 = zo’n 0,11 kWh, minder dan €0,02 bij €0,15. Weinig per m³, maar fabrieken gebruiken er miljoenen.',
-        'Nullastbedrijf (unloaded running) is een vasttoerige compressor die draait zonder samen te persen, wachtend tot de druk zakt. Hij trekt dan nog ruwweg 25 tot 35% van zijn vollastvermogen. Een compressor die de helft van zijn uren in nullast draait, verspilt veel.\n\nEen toerengeregelde compressor (VSD compressor), een met een frequentieregelaar, volgt in plaats daarvan de vraag. De gebruikelijke beste opstelling: vasttoerige compressoren vol belast voor de basis, één toerengeregelde compressor die daarbovenop bijregelt, en een masterregeling die ze aanstuurt.',
-        'Een persluchtvat (air receiver) is een opslagtank na de compressoren. Het vangt korte pieken op, laat de compressoren langere, rustigere cycli draaien en houdt de druk stabiel.\n\nDrukverlies is het andere systeemverlies: drogers, filters en dunne leidingen nemen elk een deel. Volgens DOE-richtlijnen hoort het verlies van compressor tot gebruiker ruim onder 10% van de compressordruk te blijven. Meet tegelijk bij de compressor en aan het eind van het net.',
-        'ISO 8573-1 deelt luchtkwaliteit in met drie getallen: vaste deeltjes, water en olie, geschreven als 1.4.1. Waterklasse 4 betekent een drukdauwpunt (pressure dew point) van +3 °C, typisch voor een koeldroger; klasse 2 betekent −40 °C, en daarvoor heb je een adsorptiedroger nodig die een deel van de lucht gebruikt om zichzelf te regenereren.\n\nSpecificeer wat elke gebruiker nodig heeft. De hele fabriek drogen tot −40 °C voor één gevoelige machine kost elk uur van het jaar energie.',
-        'Het grootste deel van wat een compressor opneemt, wordt warmte. Verwarmt de warme lucht van een luchtgekoelde schroefcompressor een ruimte, dan noemt het DOE-factsheet terugwinning van 80 tot 90% van die warmte gangbaar; water verwarmen haalt meestal 50 tot 60%.\n\nISO 11011 beschrijft hoe je een persluchtsysteem beoordeelt. Experts zijn het eens over eerst meten: log vermogen, debiet en druk een of twee weken voor het vraagprofiel. Een scherpe vraag: “Wat is ons specifiek vermogen, en hoeveel uur draait elke compressor in nullast?”',
+      parts: [
+        {
+          id: 'specific',
+          title: 'Specifiek vermogen',
+          teach: [
+            'Specifiek vermogen (specific power) is het elektrisch vermogen per hoeveelheid geleverde lucht: kW per m³/min vrije lucht bij een opgegeven druk. Een goede schroefcompressor op zo’n 7 bar heeft ruwweg 6 tot 7 kW per m³/min nodig (Amerikaans DOE-materiaal rekent vaak met zo’n 18 kW per 100 cfm, hetzelfde). Hele systemen zitten vaak flink hoger.\n\nBij 6,5 kW per m³/min kost één kubieke meter 6,5 / 60 = zo’n 0,11 kWh, minder dan €0,02 bij €0,15. Weinig per m³, maar fabrieken gebruiken er miljoenen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'unloaded',
+          title: 'Nullastbedrijf',
+          teach: [
+            'Nullastbedrijf (unloaded running) is een vasttoerige compressor die draait zonder samen te persen, wachtend tot de druk zakt. Hij trekt dan nog ruwweg 25 tot 35% van zijn vollastvermogen. Een compressor die de helft van zijn uren in nullast draait, verspilt veel.\n\nEen toerengeregelde compressor (VSD compressor), een met een frequentieregelaar, volgt in plaats daarvan de vraag. De gebruikelijke beste opstelling: vasttoerige compressoren vol belast voor de basis, één toerengeregelde compressor die daarbovenop bijregelt, en een masterregeling die ze aanstuurt.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'receiver',
+          title: 'Het persluchtvat',
+          teach: [
+            'Een persluchtvat (air receiver) is een opslagtank na de compressoren. Het vangt korte pieken op, laat de compressoren langere, rustigere cycli draaien en houdt de druk stabiel.\n\nDrukverlies is het andere systeemverlies: drogers, filters en dunne leidingen nemen elk een deel. Volgens DOE-richtlijnen hoort het verlies van compressor tot gebruiker ruim onder 10% van de compressordruk te blijven. Meet tegelijk bij de compressor en aan het eind van het net.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'quality',
+          title: 'Luchtkwaliteit en drogers',
+          teach: [
+            'ISO 8573-1 deelt luchtkwaliteit in met drie getallen: vaste deeltjes, water en olie, geschreven als 1.4.1. Waterklasse 4 betekent een drukdauwpunt (pressure dew point) van +3 °C, typisch voor een koeldroger; klasse 2 betekent −40 °C, en daarvoor heb je een adsorptiedroger nodig die een deel van de lucht gebruikt om zichzelf te regenereren.\n\nSpecificeer wat elke gebruiker nodig heeft. De hele fabriek drogen tot −40 °C voor één gevoelige machine kost elk uur van het jaar energie.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'heat',
+          title: 'Warmteterugwinning',
+          teach: [
+            'Het grootste deel van wat een compressor opneemt, wordt warmte. Verwarmt de warme lucht van een luchtgekoelde schroefcompressor een ruimte, dan noemt het DOE-factsheet terugwinning van 80 tot 90% van die warmte gangbaar; water verwarmen haalt meestal 50 tot 60%.\n\nISO 11011 beschrijft hoe je een persluchtsysteem beoordeelt. Experts zijn het eens over eerst meten: log vermogen, debiet en druk een of twee weken voor het vraagprofiel. Een scherpe vraag: “Wat is ons specifiek vermogen, en hoeveel uur draait elke compressor in nullast?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een compressorruimte heeft twee vasttoerige schroefcompressoren van 90 kW in last/nullast. Twee weken loggen: de vraag is gemiddeld 14 m³ per minuut, en samen trekken ze gemiddeld 140 kW. Dat is 10 kW per m³/min. Een goed geregeld systeem met een toerengeregelde bijregelaar haalt zo’n 7 kW per m³/min, dus 98 kW voor dezelfde lucht. Ze draaien zo’n 8.000 uur per jaar. Dat scheelt 42 kW: zo’n 336.000 kWh, ruwweg €50.000 per jaar bij €0,15 per kWh.',
+            ask: 'Wat doe je eerst: de bijregelaar kiezen of de lekken aanpakken, en waarom?',
+            reveal: 'Los eerst de lekken op. Dan krimpt die 14 m³/min, en de bijregelaar kies je op wat overblijft.\n\nAnders koop je een machine voor lucht die straks niet meer nodig is.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een compressorruimte heeft twee vasttoerige schroefcompressoren van 90 kW in last/nullast. Twee weken loggen: de vraag is gemiddeld 14 m³ per minuut, en samen trekken ze gemiddeld 140 kW. Ze draaien zo’n 8.000 uur per jaar. Een goed geregeld systeem met een toerengeregelde bijregelaar zou zo’n 7 kW per m³/min halen. Stroom kost €0,15 per kWh.',
-        ask: 'Wat is het specifiek vermogen nu, en wat kan de ruimte per jaar besparen bij 7 kW per m³/min?',
-        reveal: 'Nu 140 / 14 = 10 kW per m³/min. Bij 7 kW per m³/min vraagt dezelfde 14 m³/min 98 kW.\n\nBesparing 42 kW × 8.000 uur = 336.000 kWh, zo’n €50.000 per jaar. Los eerst de lekken op, dan krimpt die 14 m³/min, en kies daarna de toerengeregelde bijregelaar op wat overblijft.',
-      },
       said: 'Wat engineers zeggen: “Tien kilowatt per kuub. De halve ruimte draait in nullast. Lekken eruit, dan één toerengeregelde als bijregelaar en een masterregeling.”',
       recall: [
         {
-          q: 'Een compressorruimte trekt gemiddeld 120 kW en levert 16 m³ vrije lucht per minuut. Wat is het specifiek vermogen, in kW per m³/min?',
-          number: 7.5,
-          tolerance: 0.1,
-          unit: 'kW per m³/min',
-          hint: 'Deel het gemiddelde elektrisch vermogen door het gemiddelde geleverde luchtdebiet.',
-          why: '120 / 16 = 7,5 kW per m³/min.',
+          q: 'Een compressorruimte meet als geheel 12 kW per m³/min, terwijl een goede schroefcompressor op 7 bar 6 tot 7 nodig heeft. Wat is de meest waarschijnlijke oorzaak van het gat?',
+          options: ['Nullast, lekken en een slechte regeling kosten veel vermogen', 'Schroefcompressoren halen als hele ruimte nu eenmaal zo’n 12', 'De stroomprijs in de compressorruimte is hoog', 'Het kW per m³/min van een ruimte is niet te vergelijken met dat van een compressor'],
+          answer: 'Nullast, lekken en een slechte regeling kosten veel vermogen',
+          why: 'Een hele ruimte zit vaak flink boven de waarde van de compressor zelf. Het verschil zit in nullast, lekken, druk en regeling; de stroomprijs speelt geen rol in kW per m³/min.',
         },
         {
           q: 'Wat trekt een vasttoerige compressor terwijl hij in nullast draait?',
@@ -1098,12 +1855,31 @@ export default {
           why: 'Een adsorptiedroger gebruikt een deel van de lucht om te regenereren; alles drogen voor één gebruiker verspilt energie. Een lokale droger kan volstaan.',
         },
         {
-          q: 'Een systeem heeft een specifiek vermogen van 6 kW per m³/min. Stroom kost €0,15 per kWh. Wat kost 1.000 m³ perslucht, in euro?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '€',
-          hint: 'Specifiek vermogen gedeeld door 60 geeft kWh per kubieke meter; schaal op naar het volume en vermenigvuldig met de prijs.',
-          why: '6 / 60 = 0,1 kWh per m³; × 1.000 = 100 kWh; × €0,15 = €15.',
+          q: 'Systeem A levert lucht tegen 6 kW per m³/min, systeem B tegen 9. De stroomprijs is gelijk. Wat klopt?',
+          options: ['Systeem B kost per m³ lucht ongeveer 9% meer', 'Systeem B kost per m³ lucht ongeveer de helft meer', 'Beide kosten evenveel, ze leveren dezelfde lucht', 'Systeem A kost meer, want het is zuiniger gebouwd'],
+          answer: 'Systeem B kost per m³ lucht ongeveer de helft meer',
+          why: 'De kosten per m³ volgen het specifiek vermogen: 9 / 6 = 1,5, dus de helft meer voor dezelfde lucht.',
+        },
+        {
+          q: 'Welke uitspraken over een persluchtvat na de compressoren kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het maakt de lucht droog genoeg voor ISO-waterklasse 2', 'Het vangt korte pieken in de vraag op', 'Het vervangt de compressor als die uitvalt', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
+          answers: ['Het vangt korte pieken in de vraag op', 'Het laat de compressoren langere, rustigere cycli draaien', 'Het houdt de druk stabiel'],
+          why: 'Een persluchtvat is een opslagtank na de compressoren. Het droogt de lucht niet en maakt er ook geen lucht bij; het dempt pieken en houdt de druk stabiel.',
+        },
+        {
+          q: 'Een bedrijf wil de warmte van een luchtgekoelde schroefcompressor gebruiken om water te verwarmen. Hoeveel van die warmte haalt dat gangbaar terug?',
+          options: ['Zo’n 10 tot 20%', 'Zo’n 50 tot 60%', 'Zo’n 80 tot 90%', 'Zo’n 100%'],
+          answer: 'Zo’n 50 tot 60%',
+          why: 'Water verwarmen haalt meestal 50 tot 60% terug; de warme lucht zelf voor het verwarmen van een ruimte haalt 80 tot 90%. Het grootste deel van wat een compressor opneemt, wordt warmte.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen voor een compressorruimte in de goede volgorde.',
+          kind: 'order',
+          items: ['Log vraag en vermogen over een paar weken', 'Los de lekken op', 'Kies de toerengeregelde bijregelaar op wat overblijft', 'Kijk of de warmte terug te winnen is'],
+          why: 'Eerst meten wat je hebt, dan de vraag verkleinen, dan pas de machine kiezen. Warmteterugwinning komt als laatste, op de uren die overblijven.',
         },
       ],
       situation: {
@@ -1137,19 +1913,54 @@ export default {
           why: 'De toevoer dichtdraaien maakt leidingen en cilinders niet leeg; ingesloten lucht kan een last vasthouden, of plotseling laten bewegen.',
         },
       ],
-      teach: [
-        'ISO 4413 (hydrauliek) en ISO 4414 (pneumatiek) geven de algemene regels en veiligheidseisen voor vloeistof- en luchtaandrijvingen (fluid power). Machinebouwers gebruiken ze om aan de EU-machineregels te voldoen: de Machinerichtlijn, die vanaf 20 januari 2027 wordt vervangen door de Machineverordening (EU) 2023/1230.\n\nDe kern: geen onverwachte beweging, een manier om elke drukbron te scheiden en af te laten, onderdelen die de hoogste druk aankunnen, en bescherming tegen falende slangen.',
-        'Opgeslagen energie (stored energy) is wat na het scheiden overblijft. Bij hydrauliek en pneumatiek: accumulatoren, die zich volgens ISO 4413 bij uitschakelen automatisch moeten ontladen of veilig worden afgesloten; druk ingesloten in cilinders achter terugslagkleppen of dichte ventielen; lasten die door druk omhoog worden gehouden; veren.\n\nEen lasthoudventiel (load-holding valve) op een cilinder voorkomt dat een opgeheven last valt als een slang knapt. Vergrendelen en nul aantonen gaat zoals in Veilig werken op de vloer en in het station: manometers op nul, lasten geblokkeerd, dan een startpoging.',
-        'Pneumatische machines hebben een afsluit- en ontluchtingsventiel (dump valve) nodig: een vergrendelbaar ventiel dat de toevoer afsluit en de lucht erachter laat ontsnappen. Na een stop bouwt een softstartventiel de druk langzaam op, zodat cilinders die tijdens de stop zijn verschoven bij het herstarten niet naar hun eindstand klappen.\n\nWat je ziet bij een goede machine: één vergrendelbaar ontluchtingsventiel per machine, duidelijk gemarkeerd, met een manometer erachter.',
-        'Een rondslaande slang (hose whip) is het heftige zwiepen van een slang onder druk die knapt of uit zijn koppeling schiet. Slangbreukbeveiligingen, afschermingen en een goede routing beschermen ertegen.\n\nSlangen verouderen ook als ze er goed uitzien. De Duitse DGUV-regel 113-020 adviseert hydraulische slangleidingen na hooguit zes jaar gebruik te vervangen, tenzij de fabrikant iets anders zegt. Controleer op schuren, knikken, bulten en lekken bij de geperste uiteinden; voel nooit met je hand naar lekken.',
-        'De actuator kiezen: pneumatiek is goedkoop in aanschaf en simpel, maar draait op de duurste energie in de fabriek. Elektrische actuatoren kosten meer, maar gebruiken veel minder energie voor frequente, precieze bewegingen. Hydrauliek wint bij zeer grote krachten.\n\nHydraulische aggregaten met een vaste pomp draaien vaak de hele ploeg voor korte stukjes werk; toerengeregelde pompaandrijvingen besparen daar volgens veel praktijkverhalen een derde of meer. Een scherpe vraag: “Wat vraagt deze beweging: kracht, snelheid, posities of vasthouden?”',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Normen voor fluid power',
+          teach: [
+            'ISO 4413 (hydrauliek) en ISO 4414 (pneumatiek) geven de algemene regels en veiligheidseisen voor vloeistof- en luchtaandrijvingen (fluid power). Machinebouwers gebruiken ze om aan de EU-machineregels te voldoen: de Machinerichtlijn, die vanaf 20 januari 2027 wordt vervangen door de Machineverordening (EU) 2023/1230.\n\nDe kern: geen onverwachte beweging, een manier om elke drukbron te scheiden en af te laten, onderdelen die de hoogste druk aankunnen, en bescherming tegen falende slangen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'stored',
+          title: 'Opgeslagen energie',
+          teach: [
+            'Opgeslagen energie (stored energy) is wat na het scheiden overblijft. Bij hydrauliek en pneumatiek: accumulatoren, die zich volgens ISO 4413 bij uitschakelen automatisch moeten ontladen of veilig worden afgesloten; druk ingesloten in cilinders achter terugslagkleppen of dichte ventielen; lasten die door druk omhoog worden gehouden; veren.\n\nEen lasthoudventiel (load-holding valve) op een cilinder voorkomt dat een opgeheven last valt als een slang knapt. Vergrendelen en nul aantonen gaat zoals in Veilig werken op de vloer en in het station: manometers op nul, lasten geblokkeerd, dan een startpoging.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'dump',
+          title: 'Afsluit- en ontluchtingsventiel',
+          teach: [
+            'Pneumatische machines hebben een afsluit- en ontluchtingsventiel (dump valve) nodig: een vergrendelbaar ventiel dat de toevoer afsluit en de lucht erachter laat ontsnappen. Na een stop bouwt een softstartventiel de druk langzaam op, zodat cilinders die tijdens de stop zijn verschoven bij het herstarten niet naar hun eindstand klappen.\n\nWat je ziet bij een goede machine: één vergrendelbaar ontluchtingsventiel per machine, duidelijk gemarkeerd, met een manometer erachter.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'whip',
+          title: 'Rondslaande slangen',
+          teach: [
+            'Een rondslaande slang (hose whip) is het heftige zwiepen van een slang onder druk die knapt of uit zijn koppeling schiet. Slangbreukbeveiligingen, afschermingen en een goede routing beschermen ertegen.\n\nSlangen verouderen ook als ze er goed uitzien. De Duitse DGUV-regel 113-020 adviseert hydraulische slangleidingen na hooguit zes jaar gebruik te vervangen, tenzij de fabrikant iets anders zegt. Controleer op schuren, knikken, bulten en lekken bij de geperste uiteinden; voel nooit met je hand naar lekken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'choice',
+          title: 'De juiste actuator kiezen',
+          teach: [
+            'De actuator kiezen: pneumatiek is goedkoop in aanschaf en simpel, maar draait op de duurste energie in de fabriek. Elektrische actuatoren kosten meer, maar gebruiken veel minder energie voor frequente, precieze bewegingen. Hydrauliek wint bij zeer grote krachten.\n\nHydraulische aggregaten met een vaste pomp draaien vaak de hele ploeg voor korte stukjes werk; toerengeregelde pompaandrijvingen besparen daar volgens veel praktijkverhalen een derde of meer. Een scherpe vraag: “Wat vraagt deze beweging: kracht, snelheid, posities of vasthouden?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 20 cycli per minuut, 4.000 uur per jaar. Hij verbruikt zo’n 26.000 m³ vrije lucht per jaar. Bij 0,11 kWh per m³ en €0,15 per kWh is dat zo’n 2.900 kWh, ruwweg €430 per jaar, nog zonder lekken.',
+            ask: 'Wat betekent dit voor een lijn met 40 van zulke cilinders?',
+            reveal: 'Dat is zo’n €17.000 per jaar aan lucht, nog zonder lekken.\n\nEen elektrische actuator voor de drukste cilinders is het bekijken waard.',
+          },
+          ask: ['r1', 'r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een dubbelwerkende pneumatische cilinder, boring 50 mm en slag 200 mm, werkt op 6 bar overdruk, 20 cycli per minuut, 4.000 uur per jaar. Eén cyclus vult de cilinder twee keer (uit en terug; laat de stang buiten beschouwing). Vrije lucht per vulling is het cilindervolume × (6 + 1,013) / 1,013. Reken met 0,11 kWh per m³ vrije lucht en €0,15 per kWh.',
-        ask: 'Hoeveel vrije lucht gebruikt de cilinder per jaar, en wat kost dat?',
-        reveal: 'Volume: 1.963 mm² × 200 mm = 0,39 liter. Per cyclus: 2 × 0,39 × 6,92 = 5,4 liter vrije lucht. Per uur: 5,4 × 20 × 60 = 6,5 m³; per jaar zo’n 26.000 m³.\n\nEnergie: 26.000 × 0,11 = zo’n 2.900 kWh, ruwweg €430 per jaar voor één cilinder, nog zonder lekken. Een lijn met 40 van die cilinders, of een elektrische actuator voor de drukste, is het bekijken waard.',
-      },
       said: 'Wat engineers zeggen: “Hoofdschakelaar uit is niet genoeg. Lucht eraf, de stempel blokkeren, checken dat de manometer op nul staat, dan pas proberen. En die slang is negen jaar oud.”',
       recall: [
         {
@@ -1159,12 +1970,10 @@ export default {
           why: 'Een opgeheven stempel is opgeslagen energie: hij moet mechanisch geblokkeerd zijn en de druk aantoonbaar weg, voordat iemand eronder reikt.',
         },
         {
-          q: 'Een cilinder heeft een zuigeroppervlak van 1.963 mm² (boring 50 mm) en een slag van 200 mm. Welk volume verplaatst één slag, in liter?',
-          number: 0.39,
-          tolerance: 0.01,
-          unit: 'liter',
-          hint: 'Vermenigvuldig oppervlak met slag voor mm³, en deel door een miljoen voor liters.',
-          why: '1.963 × 200 = 392.600 mm³ = 0,39 liter.',
+          q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
+          options: ['Of elektrische actuatoren het met veel minder energie kunnen', 'Of hydrauliek op 200 bar goedkoper is', 'Of de cilinders een grotere boring kunnen krijgen', 'Of de compressor een hogere druk kan leveren'],
+          answer: 'Of elektrische actuatoren het met veel minder energie kunnen',
+          why: 'Pneumatiek draait op de duurste energie in de fabriek. Voor frequente, precieze bewegingen gebruiken elektrische actuatoren veel minder energie; hydrauliek wint pas bij zeer grote krachten.',
         },
         {
           q: 'Welk onderdeel voorkomt bij een cilinder die een last omhoog houdt, dat de last valt als een slang knapt?',
@@ -1173,12 +1982,36 @@ export default {
           why: 'Een lasthoudventiel zit op de cilinder en opent alleen op een stuursignaal, dus een geknapte slang kan hem niet leeg laten lopen.',
         },
         {
-          q: 'De luchtcilinders van een machine gebruiken 10 m³ vrije lucht per uur, 4.000 uur per jaar. Reken met 0,11 kWh per m³ en €0,15 per kWh. Wat kost die lucht per jaar, in euro?',
-          number: 660,
-          tolerance: 10,
-          unit: '€/jaar',
-          hint: 'Bereken het luchtvolume per jaar, reken dat om naar kWh met de energie per kubieke meter, en dan naar euro.',
-          why: '10 × 4.000 = 40.000 m³; × 0,11 = 4.400 kWh; × €0,15 = €660 per jaar.',
+          q: 'Waarom kost een pneumatische cilinder meer energie dan zijn eigen volume doet vermoeden?',
+          options: ['De zuiger moet bij elke slag de stang zelf ook verplaatsen', 'De cilinder lekt altijd meer dan een hydraulische cilinder', 'Elke vulling bevat lucht op meerdere bar, een veelvoud van het volume in vrije lucht', 'De lucht moet eerst worden gedroogd bij elke slag'],
+          answer: 'Elke vulling bevat lucht op meerdere bar, een veelvoud van het volume in vrije lucht',
+          why: 'Een vulling op 6 bar overdruk is zo’n 7 keer het cilindervolume aan vrije lucht, en die lucht moet de compressor eerst maken.',
+        },
+        {
+          q: 'Koppel elke norm of regel aan waar hij over gaat.',
+          kind: 'match',
+          pairs: [
+            ['ISO 4413', 'Veiligheidseisen voor hydrauliek'],
+            ['ISO 4414', 'Veiligheidseisen voor pneumatiek'],
+            ['Verordening (EU) 2023/1230', 'Vervangt de Machinerichtlijn vanaf 20 januari 2027'],
+          ],
+          why: 'ISO 4413 en 4414 geven de regels voor vloeistof- en luchtaandrijvingen; machinebouwers gebruiken ze voor de EU-machineregels.',
+        },
+        {
+          q: 'Welke uitspraken over het afsluit- en ontluchtingsventiel en het softstartventiel kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het softstartventiel bouwt de druk meteen volledig op', 'Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het laat de lucht achter het ventiel ontsnappen', 'Het softstartventiel beschermt de luchtdroger', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          answers: ['Het afsluit- en ontluchtingsventiel is vergrendelbaar', 'Het laat de lucht achter het ventiel ontsnappen', 'Het softstartventiel voorkomt dat cilinders bij het herstarten naar hun eindstand klappen'],
+          why: 'Het ventiel sluit de toevoer af en laat de lucht erachter ontsnappen. Na de stop bouwt het softstartventiel de druk langzaam op, zodat verschoven cilinders niet klappen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke energie blijft na het scheiden van een hydraulische of pneumatische machine nog over? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De hoeveelheid olie in de tank van de machine', 'Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
+          answers: ['Accumulatoren die nog onder druk staan', 'Druk ingesloten in cilinders achter terugslagkleppen', 'Lasten die door druk omhoog worden gehouden', 'Veren die zijn opgespannen'],
+          why: 'Opgeslagen energie is wat na het scheiden overblijft: accumulatoren, ingesloten druk, lasten omhoog en veren. Het olieniveau is geen energie.',
         },
       ],
       situation: {
