@@ -70,39 +70,6 @@
         "vtt": "src/content/courses/films/eng.moulding.setting.en.vtt"
       }
     },
-    "eng.machining.overview": {
-      "poster": "src/content/courses/films/eng.machining.overview.jpg",
-      "nl": {
-        "dur": 213.1,
-        "bytes": 3693653,
-        "scenes": [
-          0,
-          35.9,
-          72.21,
-          90.26,
-          119.22,
-          136.87,
-          152.8,
-          188.83
-        ],
-        "vtt": "src/content/courses/films/eng.machining.overview.nl.vtt"
-      },
-      "en": {
-        "dur": 237.8,
-        "bytes": 4044947,
-        "scenes": [
-          0,
-          37,
-          75.06,
-          96.17,
-          127.38,
-          147.94,
-          167.56,
-          210.43
-        ],
-        "vtt": "src/content/courses/films/eng.machining.overview.en.vtt"
-      }
-    },
     "eng.machining.milling": {
       "poster": "src/content/courses/films/eng.machining.milling.jpg",
       "nl": {

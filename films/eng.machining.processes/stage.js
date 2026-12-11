@@ -286,8 +286,8 @@ const STAGE = (() => {
       let dz = 0;
       if (si === 0) {
         // the head comes down to the bar while the routing is named, then cuts
-        const b1 = beat(0, 1);
-        const b2 = beat(0, 2);
+        const b1 = beat(0, 2);
+        const b2 = beat(0, 3);
         cut = span(u, b2, 0.93);
         dz = -35 * span(u, b1 + 0.1, b2) - 70 * cut;
       }
@@ -397,7 +397,7 @@ const STAGE = (() => {
         }
       } else if (si === 4) {
         key = 70;
-        const b2 = beat(4, 2);
+        const b2 = beat(4, 1);
         dx = lerp(90, 106, span(u, 0.04, 0.16));
         kind = u < 0.1 ? 'mill' : u < b2 + 0.02 ? 'drill' : 'ream';
         reaming = kind === 'ream';

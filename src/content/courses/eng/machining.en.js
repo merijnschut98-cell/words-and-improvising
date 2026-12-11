@@ -4,7 +4,7 @@ export default {
     {
       id: 'eng.machining.processes',
       gist: 'Turning makes round parts, milling flats and slots, drilling holes; grinding reaches ±0.005 mm or better, but is slow and only used where needed.',
-      film: 'eng.machining.overview',
+      film: 'eng.machining.processes',
       title: 'Turning, milling, drilling, grinding',
       pre: [
         {

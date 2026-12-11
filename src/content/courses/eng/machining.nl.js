@@ -4,7 +4,7 @@ export default {
     {
       id: 'eng.machining.processes',
       gist: 'Draaien maakt ronde delen, frezen vlakken en sleuven, boren gaten; slijpen haalt ±0,005 mm of beter, maar is traag en alleen voor waar het moet.',
-      film: 'eng.machining.overview',
+      film: 'eng.machining.processes',
       title: 'Draaien, frezen, boren, slijpen',
       pre: [
         {

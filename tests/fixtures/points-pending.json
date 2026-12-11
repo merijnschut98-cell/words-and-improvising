@@ -17,7 +17,6 @@
     "eng.lines.variants",
     "eng.machining.drilling",
     "eng.machining.milling",
-    "eng.machining.overview",
     "eng.machining.tooling",
     "eng.machining.turning",
     "eng.maintenance.failure",
