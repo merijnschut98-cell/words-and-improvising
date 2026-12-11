@@ -110,7 +110,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     }, () => {});
   });
   root.append(h('main', { class: 'screen module-screen' },
-    h('button', { class: 'btn btn-ghost small lesson-back', onclick: () => app.setSubject(meta.subject) },
+    h('button', { class: 'btn btn-quiet small lesson-back', onclick: () => app.setSubject(meta.subject) },
       ico('chevron-left'), ' ', t('backToCourse')),
     h('header', { class: 'module-head' },
       model.phase ? h('p', { class: 'module-phase' }, model.phase) : null,

@@ -18,7 +18,7 @@ import { bossAvailable } from '../core/boss.js';
 import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
 import { levelsDone } from '../core/course.js';
-import { courseHome, COURSE_ICON, openPick, pickWhy, placeLabel, modSummary, moduleMeta } from './coursehome.js';
+import { courseHome, openPick, pickWhy, placeLabel, modSummary, moduleMeta } from './coursehome.js';
 import { listenEntry } from './listenback.js';
 
 // The Vantage mark (one image per theme, CSS shows the right one) and the wordmark.
@@ -210,7 +210,7 @@ function drillTile(app, d) {
 
 // A thin progress bar; the share is 0–1. Decorative: the text next to it says it.
 export const progressBar = (share) => h('span', { class: 'pbar', 'aria-hidden': 'true' },
-  h('i', { style: `width:${Math.round(Math.max(0, Math.min(1, share)) * 100)}%` }));
+  h('i', { style: `--share:${Math.round(Math.max(0, Math.min(1, share)) * 100) / 100}` }));
 
 // One drill group that folds open; its open state is remembered in ui.drillGroups.
 function drillGroup(app, g, open) {
@@ -312,12 +312,12 @@ function startCard(app, card) {
   let what;
   let why;
   if (card.subject === 'speak') {
-    what = h('span', { class: 'start-what' }, ico(DRILL_ICON[card.drill]), ' ', t(`drill_${card.drill}`));
+    what = h('span', { class: 'start-what' }, t(`drill_${card.drill}`));
     why = card.reason === 'event' ? t('todayWhy_event', card.eventText) : t(`todayWhy_${card.reason}`);
   } else {
     const meta = card.moduleId ? MODULES.find((m) => m.id === card.moduleId) : null;
     const modTitle = meta ? (meta.title[app.lang] || meta.title.en) : '';
-    what = h('span', { class: 'start-what' }, ico(COURSE_ICON[card.reason]), ' ', modTitle || t(`courseWhat_${card.reason}`, card.count || 0));
+    what = h('span', { class: 'start-what' }, modTitle || t(`courseWhat_${card.reason}`, card.count || 0));
     // a next lesson needs no "Je volgende les ·": the card already shows it; topic · level is enough
     const place = card.reason === 'lesson' && card.topicId && card.lessonId ? placeLabel(t, app.lang, card.lessonId) : '';
     why = place || pickWhy(t, app.lang, card, meta);
@@ -325,7 +325,7 @@ function startCard(app, card) {
     if (card.lessonId && meta) {
       app.openModule(card.subject, meta.id).then((mod) => {
         const l = mod.lessons.find((x) => x.id === card.lessonId);
-        if (l && what.isConnected) what.replaceChildren(ico(COURSE_ICON[card.reason]), ' ', l.title);
+        if (l && what.isConnected) what.replaceChildren(l.title);
       }).catch(() => {});
     }
   }

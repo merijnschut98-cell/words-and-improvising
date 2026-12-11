@@ -178,8 +178,16 @@ h1.round-title { margin: 0; }
 .btn-primary { background: var(--primary); color: var(--on-primary); }
 @media (hover: hover) { .btn-primary:hover:not(:disabled) { background: var(--primary-dark); } }
 .btn-big { width: 100%; font-size: 1.05rem; padding: 15px; }
-.btn-ghost { background: transparent; border-color: var(--border-subtle); color: var(--heading); }
-@media (hover: hover) { .btn-ghost:hover:not(:disabled) { background: var(--tint); } }
+/* Button variants (unslop phase 1): three, no more. Primary is filled and there is one per screen.
+   Secondary is the hairline outline (.btn-ghost, kept as the class name). Quiet is text only, for hint,
+   back, skip and flag, always in a .quiet-row under the primary. Locked things are not buttons. */
+.btn-ghost, .btn-secondary { background: transparent; border-color: var(--border-subtle); color: var(--heading); }
+@media (hover: hover) { .btn-ghost:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { background: var(--tint); } }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--accent-dark); font-weight: 500; min-height: 44px; padding: 8px 12px; }
+.btn-quiet.small { padding: 8px 12px; min-height: 44px; }
+@media (hover: hover) { .btn-quiet:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; } }
+.btn-quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quiet-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--space-3, 12px); }
 .btn-danger { background: transparent; border-color: var(--bad); color: var(--bad); }
 .btn.small { padding: 8px 12px; font-size: 0.9rem; min-height: 44px; }
 .file-btn { position: relative; cursor: pointer; display: inline-flex; align-items: center; }
@@ -194,7 +202,9 @@ h1.round-title { margin: 0; }
 }
 @media (hover: hover) { .btn-hero:hover:not(:disabled) { border-color: var(--accent); } }
 .btn-hero .hero-title { font-size: 1.15rem; }
-.btn-hero .hero-title .ico { color: var(--accent-dark); }
+/* One icon per row: 18 px, in the text colour of its row. Petrol is for the next step and the selection. */
+.card-icons .ico, .start-subject .ico, .hero-title .ico, .rw-entry-title .ico { width: 18px; height: 18px; }
+.btn-hero .hero-title .ico { color: var(--muted); }
 .btn-hero .hero-sub { color: var(--muted); opacity: 1; }
 .hero-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: var(--tracking-tight); display: flex; align-items: center; gap: 4px; }
 .hero-sub { font-weight: 400; opacity: 0.85; font-size: 0.95rem; }
@@ -208,7 +218,7 @@ h1.round-title { margin: 0; }
 .level-badge.big { font-size: 0.85rem; padding: 8px 14px; align-self: center; }
 .level-row .muted { font-family: var(--font-mono); font-size: 0.8rem; }
 .bar { height: 6px; background: var(--line); border-radius: var(--radius-sm); overflow: hidden; }
-.fill { height: 100%; background: var(--accent); border-radius: var(--radius-sm); transition: width var(--motion-slow) var(--ease-entrance); }
+.fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--share, 1)); background: var(--accent); border-radius: var(--radius-sm); transition: transform var(--motion-slow) var(--ease-entrance); }
 
 /* Drill grid */
 /* minmax(0, 1fr): a long drill name ("Spreekstructuren") must not push the grid past 320 px. */
@@ -365,6 +375,7 @@ audio { width: 100%; margin-top: 4px; }
 .spark-line.invert { stroke: var(--heading); }
 .spark-dot { fill: var(--heading); }
 .spark-base { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.spark-empty { margin: 4px 0 12px; }
 .levels { display: flex; flex-direction: column; gap: 8px; }
 .level-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .history { display: flex; flex-direction: column; }
@@ -495,8 +506,8 @@ button.quest-go .muted.small { display: inline-flex; align-items: center; gap: 2
 .welcome-slide h1 { font-size: 1.8rem; margin: 18px 0 8px; }
 .welcome-slide p { font-size: 1.05rem; color: var(--muted); margin: 0; }
 .welcome-dots { display: flex; justify-content: center; gap: 8px; }
-.welcome-dots i { width: 8px; height: 4px; border-radius: 2px; background: var(--line); transition: width var(--motion-base) var(--ease-entrance); }
-.welcome-dots i.on { background: var(--accent); width: 24px; }
+.welcome-dots i { width: 24px; height: 4px; border-radius: 2px; background: var(--line); transform: scaleX(0.34); transition: transform var(--motion-base) var(--ease-entrance); }
+.welcome-dots i.on { background: var(--accent); transform: scaleX(1); }
 
 /* Settings */
 .field-label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 14px 0 6px; }
@@ -634,7 +645,7 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .today-card { border-color: var(--border-subtle); }
 .today-label { margin: 0; }
 .today-what { font-family: var(--font-display); margin: 6px 0 4px; font-size: 1.35rem; font-weight: 600; color: var(--heading); letter-spacing: var(--tracking-tight); line-height: 1.25; }
-.today-what .ico { color: var(--accent-dark); }
+.today-what .ico { color: var(--muted); }
 .today-go { width: 100%; margin-top: 8px; }
 /* Every disclosure: one chevron, pointing right when closed and down when open. */
 details > summary { cursor: pointer; list-style: none; }
@@ -673,7 +684,7 @@ details[open] > summary::before { transform: rotate(45deg); }
   padding: 12px 16px; background: var(--card); color: var(--heading); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card);
 }
 .speak-home .review-card .hero-title { font-size: 1.05rem; }
-.speak-home .review-card .hero-title .ico { color: var(--accent-dark); }
+.speak-home .review-card .hero-title .ico { color: var(--muted); }
 .speak-home .review-card .hero-sub { color: var(--muted); opacity: 1; }
 .speak-home .btn-hero { padding: 12px 16px; }
 /* The weekly boss round is outlined too: the next round stays the only filled button. */
@@ -683,11 +694,11 @@ details[open] > summary::before { transform: rotate(45deg); }
 }
 @media (hover: hover) { .speak-home .boss-card:hover:not(:disabled) { border-color: var(--accent); } }
 .speak-home .boss-card .hero-title { font-size: 1.05rem; }
-.speak-home .boss-card .hero-title .ico { color: var(--accent-dark); }
+.speak-home .boss-card .hero-title .ico { color: var(--muted); }
 .speak-home .boss-card .hero-sub { color: var(--muted); opacity: 1; }
 /* A thin progress bar (decorative; the text beside it carries the number). */
 .pbar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.pbar > i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.pbar > i { display: block; width: 100%; height: 100%; transform-origin: left; transform: scaleX(var(--share, 0)); background: var(--accent); border-radius: 2px; }
 /* Drill groups fold open; the summary names the group and its progress. */
 .drill-groups { display: flex; flex-direction: column; gap: 8px; }
 .drill-group { border: 1px solid var(--border-subtle); border-radius: var(--radius); background: var(--card); }
@@ -731,7 +742,7 @@ details.finder summary::-webkit-details-marker { display: none; }
   border-radius: var(--radius); border-color: var(--accent); background: var(--card); color: var(--heading); font: inherit; cursor: pointer;
 }
 .due-card .hero-title { font-size: 1.15rem; }
-.due-card .hero-title .ico { color: var(--accent-dark); }
+.due-card .hero-title .ico { color: var(--muted); }
 .due-card .hero-sub { color: var(--muted); opacity: 1; }
 .subject-bar { display: flex; gap: 6px; padding: 10px 16px 0; max-width: 560px; margin: 0 auto; width: 100%; }
 .subject-tab {
@@ -757,7 +768,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .module > .module-blurb, .module > .lesson-list, .module > .btn { margin-left: 19px; }
 .module-row::-webkit-details-marker { display: none; }
 .module-row .module-title, .module-row .module-en-line { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.module-row .module-en-line { font-size: 0.8rem; line-height: 1.25; color: var(--muted, inherit); font-style: italic; }
+.module-row .module-en-line { font-size: 0.8rem; line-height: 1.25; color: var(--muted, inherit); }
 .module-title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--heading); }
 /* A title is never cut off: phones get a slightly smaller title (fits one line at 390 px),
    and below 375 px a title or its English line may take a second line, balanced, never a third. */
@@ -806,7 +817,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 button.term { all: unset; cursor: pointer; color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 button.term[aria-expanded="true"] { color: var(--accent-dark); }
 button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
-.term-en { color: var(--accent-dark); font-style: italic; }
+.term-en { color: var(--muted); font-size: 0.875rem; }
 .teach-text .term-def { margin: -0.4em 0 0.8em; padding: 8px 12px; background: var(--tint); border-radius: 6px; }
 /* Quotes and what people say: a hairline box in Fraunces italic, no coloured edge. */
 .said { margin: 12px 0 0; padding: 12px 14px; border: 1px solid var(--border-subtle); background: var(--tint); border-radius: var(--radius-sm); font-family: var(--font-display); font-style: italic; color: var(--heading); }
@@ -840,6 +851,7 @@ button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2
 .xp-line { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 500; color: var(--accent-dark); margin: 6px 0; }
 .load-error .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .lesson > .btn { width: 100%; margin-bottom: 8px; }
+.lesson > .btn-quiet { width: auto; align-self: center; margin-bottom: 0; }
 .lesson > .today-label { margin: 4px 0 -4px; }
 .sit-answer { width: 100%; margin: 8px 0; }
 .mic-btn { margin-bottom: 4px; }
@@ -914,7 +926,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 /* Start screen: one compact today card per subject. */
 .start-title { margin: 6px 0 0; font-size: 1.6rem; }
 .start-meta { margin: -6px 0 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.78rem; }
-.start-meta .ico { color: var(--accent-dark); }
+.start-meta .ico { color: var(--muted); }
 .start-cards { display: flex; flex-direction: column; gap: 12px; }
 .start-card {
   display: grid; gap: 4px; width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--radius);
@@ -928,14 +940,13 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 }
 /* The subject is the title of the card; the next lesson is the line under it. */
 .start-subject { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.2; color: var(--heading); }
-.start-subject .ico { color: var(--accent-dark); }
+.start-subject .ico { color: var(--heading); }
 .start-done { color: var(--good); }
 .start-what { font-size: 1rem; font-weight: 500; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
-.start-what .ico { color: var(--accent-dark); }
 .start-why { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
 .start-card.btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .start-card.btn-primary .start-subject, .start-card.btn-primary .start-why, .start-card.btn-primary .start-done,
-.start-card.btn-primary .start-what, .start-card.btn-primary .start-what .ico, .start-card.btn-primary .start-subject .ico { color: var(--on-primary); }
+.start-card.btn-primary .start-what, .start-card.btn-primary .start-subject .ico { color: var(--on-primary); }
 .start-card.btn-primary .start-why { opacity: 0.85; }
 
 /* Lesson step indicator: Guess · Read · Example · Check. */
@@ -1004,10 +1015,12 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 /* Polish round: first-time-user fixes. Hover styles above sit in @media (hover: hover), so a tap leaves no sticky hover. */
 .rw-entry { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; margin-top: var(--space-2, 8px); }
 .rw-entry-title { display: inline-flex; align-items: center; gap: 4px; }
-.rw-entry-title .ico { color: var(--accent-dark); }
+.rw-entry-title .ico { color: var(--muted); }
 .rw-topic-line { margin: 2px 0 0; display: flex; align-items: center; gap: 4px; }
 .quiz-actions { display: flex; flex-direction: column; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }
-.quiz-actions .btn { width: 100%; }
+.quiz-actions .btn-primary { width: 100%; }
+.quiz-actions .quiet-row { margin-top: 0; }
+.quiz-actions .quiz-flag { margin-left: 0; }
 .quiz-picked { margin: 8px 0 0; }
 .plan-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .plan-saved { color: var(--good); font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; margin-top: 6px; min-height: 1.2em; }
@@ -1139,8 +1152,8 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .test-rows { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .test-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm); font-size: 0.9rem; }
 .test-chip.passed { color: var(--accent-dark); }
-.test-chip.locked { border: 1px dashed var(--line); color: var(--muted); }
-.test-chip.coming { color: var(--muted); border-style: dashed; }
+.test-chip.locked { color: var(--muted); }
+.test-chip.coming { color: var(--muted); }
 .test-extra { margin-top: 12px; }
 .test-extra .test-extra-btn { margin: 8px 0; }
 .test-extra-sets { margin-top: 8px; }

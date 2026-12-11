@@ -104,7 +104,17 @@ function weekCard(app) {
     }, ico('share-2'), ' ', t('share')) : null);
 }
 
-function sparkline(values, { invert = false } = {}) {
+// Only real numbers go on a chart: a round without a pace must not draw NaN.
+export const chartValues = (list) => list.filter((v) => typeof v === 'number' && Number.isFinite(v));
+
+// Fewer than two points: a quiet line, and a sentence under it that says what will appear.
+function chartCard(t, values, opts) {
+  const svg = sparkline(values, opts);
+  return values.length < 2 ? [svg, h('p', { class: 'muted small spark-empty' }, t('chartEmpty'))] : [svg];
+}
+
+function sparkline(rawValues, { invert = false } = {}) {
+  const values = chartValues(rawValues);
   const w = 300;
   const hgt = 70;
   const pad = 6;
@@ -303,10 +313,10 @@ export function renderProgress(app, _params, root) {
       wordsCard(app),
       h('section', { class: 'card' },
         h('h2', { class: 'card-title' }, t('fillersTrend')),
-        sparkline(recent.map((e) => e.metrics.fillerRate), { invert: true }),
+        ...chartCard(t, chartValues(recent.map((e) => e.metrics.fillerRate)), { invert: true }),
         trend,
         h('h2', { class: 'card-title' }, t('paceTrend')),
-        sparkline(recent.map((e) => e.metrics.wpm))),
+        ...chartCard(t, chartValues(recent.map((e) => e.metrics.wpm)))),
       h('section', { class: 'card' },
         h('h2', { class: 'card-title' }, t('drillLevels')),
         h('div', { class: 'levels' }, DRILLS.map((d) => h('div', { class: 'level-line' },
