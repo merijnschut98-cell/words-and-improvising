@@ -62,12 +62,8 @@
     "offtopic": 2
   },
   "eng.spc": {
-    "absolute": 41,
-    "length": 4,
-    "offtopic": 20,
-    "definition": 2,
-    "shortstem": 8,
-    "echo": 1
+    "offtopic": 17,
+    "absolute": 1
   },
   "eng.reliability": {},
   "eng.machining": {
@@ -123,11 +119,7 @@
     "offtopic": 11
   },
   "eng.transformers": {
-    "absolute": 37,
-    "offtopic": 27,
-    "definition": 11,
-    "shortstem": 15,
-    "echo": 1
+    "offtopic": 21
   },
   "eng.switchgear": {
     "absolute": 52,

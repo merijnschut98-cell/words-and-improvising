@@ -125,7 +125,7 @@ export default {
         },
         {
           q: 'Waarom dimensioneren planners een station op een piek per woning na gelijktijdigheid, en niet op de som van alle hoofdzekeringen?',
-          options: ['Omdat woningen nooit meer dan 1 kVA gebruiken', 'Omdat hoofdzekeringen wettelijk te groot zijn', 'Omdat de transformator dagen op 200% kan draaien', 'Omdat woningen niet allemaal tegelijk pieken'],
+          options: ['Omdat een woning niet meer dan 1 kVA gebruikt', 'Omdat hoofdzekeringen wettelijk te groot zijn', 'Omdat de transformator dagen op 200% kan draaien', 'Omdat woningen niet allemaal tegelijk pieken'],
           answer: 'Omdat woningen niet allemaal tegelijk pieken',
           why: 'Het station ziet de gezamenlijke piek, en die ligt ver onder de som van wat elke woning zou kunnen trekken.',
         },
@@ -190,14 +190,14 @@ export default {
           why: 'Nullastverlies loopt het hele jaar, wat de belasting ook is; belastingverlies groeit met de belasting in het kwadraat, dus bij dubbele stroom is het vier keer zo groot.',
         },
         {
-          q: 'Waar staat de A-waarde in verlieskapitalisatie voor?',
+          q: 'Een inkoper vergelijkt twee offertes met verlieskapitalisatie en ziet in de formule een A-waarde staan. Waar staat die A-waarde voor?',
           options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse energierekening van één heel netstation', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
           answer: 'De waarde vandaag van één kW nullastverlies over de levensduur',
           why: 'A prijst een kilowatt die het hele jaar en de hele levensduur verloren gaat, teruggerekend naar vandaag; B doet hetzelfde voor belastingverliezen, bij de gemiddelde belasting.',
         },
         {
           q: 'Welke grens geldt sinds juli 2021 voor de verliezen van een nieuwe distributietransformator van 630 kVA die in de EU verkocht wordt?',
-          options: ['Tier 2 van de Ecodesignverordening', 'Tier 1 van de Ecodesignverordening', 'Geen grens, alleen een energielabel', 'De eigen A- en B-waarden van de netbeheerder'],
+          options: ['Tier 2 van de Ecodesignverordening', 'Tier 1 van de Ecodesignverordening', 'Geen grens, maar wel een verplicht energielabel', 'De eigen A- en B-waarden van de netbeheerder'],
           answer: 'Tier 2 van de Ecodesignverordening',
           why: 'Tier 2 van Verordening 548/2014 (gewijzigd door 2019/1783) geldt vanaf 1 juli 2021: voor 630 kVA hoogstens 540 W nullast- en 4.600 W belastingverlies.',
         },
@@ -269,7 +269,7 @@ export default {
         },
         {
           q: 'Welk probleem kan een regelbare distributietransformator NIET in zijn eentje oplossen?',
-          options: ['Spanningsstijging in de zomer op alle kabels van het station', 'Spanningsdaling in de winter op alle kabels van het station', 'Eén lange kabel te hoog terwijl de andere goed zitten', 'Een dagelijkse slinger tussen zomerpiek en winterdal'],
+          options: ['Spanningsstijging in de zomer op het hele station', 'Spanningsdaling in de winter op het hele station', 'Eén lange kabel te hoog terwijl de andere goed zitten', 'Een dagelijkse slinger tussen zomerpiek en winterdal'],
           answer: 'Eén lange kabel te hoog terwijl de andere goed zitten',
           why: 'Hij schuift de spanning van het hele station omhoog of omlaag; een verschil tussen kabels vraagt kabelwerk of een nieuw station.',
         },
@@ -301,7 +301,7 @@ export default {
       pre: [
         {
           q: 'Wat bepaalt vooral hoe snel een transformator veroudert?',
-          options: ['Het aantal schakelhandelingen dat hij maakte', 'Alleen zijn leeftijd in kalenderjaren', 'De temperatuur van de papierisolatie', 'De kleur van de olie in het peilglas'],
+          options: ['Het aantal schakelhandelingen dat hij maakte', 'Zijn leeftijd in kalenderjaren', 'De temperatuur van de papierisolatie', 'Het aantal jaren sinds het laatste onderhoud'],
           answer: 'De temperatuur van de papierisolatie',
           why: 'Warmte breekt het cellulosepapier rond de wikkelingen af; heter betekent sneller verouderen.',
         },
@@ -335,13 +335,13 @@ export default {
         },
         {
           q: 'Waarom is een piek van een uur op 120% meestal minder schadelijk dan weken op 120%?',
-          options: ['De olie koelt sneller bij korte pieken', 'Een transformator warmt langzaam op, over uren', 'Pieken komen alleen ’s nachts, als het koel is', 'De aftakschakelaar vangt de extra stroom op'],
+          options: ['De olie koelt sneller bij korte pieken', 'Een transformator warmt langzaam op, over uren', 'Pieken vallen vooral ’s nachts, als het koel is', 'De aftakschakelaar vangt de extra stroom op'],
           answer: 'Een transformator warmt langzaam op, over uren',
           why: 'Door zijn thermische traagheid haalt een korte piek de volle temperatuur niet.',
         },
         {
           q: 'Waarom worden netstationtransformatoren zelden op olie bemonsterd?',
-          options: ['Hun olie veroudert nooit, dus het hoeft niet', 'Bemonsteren is verboden door de toezichthouder', 'Er zijn er tienduizenden, meestal hermetisch dicht', 'Het zijn droge transformatoren die helemaal geen olie bevatten'],
+          options: ['Hun olie veroudert niet, dus bemonsteren hoeft niet', 'Bemonsteren is verboden door de toezichthouder', 'Er zijn er tienduizenden, meestal hermetisch dicht', 'Het zijn droge transformatoren zonder olie'],
           answer: 'Er zijn er tienduizenden, meestal hermetisch dicht',
           why: 'Netbeheerders gebruiken daar leeftijd, belasting en storingsdata.',
         },
@@ -372,7 +372,7 @@ export default {
       pre: [
         {
           q: 'Een transformator draait op een koude avond twee uur op 120% van zijn vermogen en de rest van de dag op 60%. Wat zegt de IEC-belastingsgids daarover?',
-          options: ['Dat kan prima, als de hotspot binnen de grenzen blijft', 'Nee: 100% van het vermogen is altijd en overal een harde grens', 'Dat mag elke duur, zolang de olie maar vers is', 'Alleen transformatoren jonger dan tien jaar mogen dat'],
+          options: ['Dat kan prima, als de hotspot binnen de grenzen blijft', 'Nee: 100% van het vermogen is een harde grens, ook kortstondig', 'Dat mag, zolang de olie maar vers is', 'Dat mogen transformatoren jonger dan tien jaar'],
           answer: 'Dat kan prima, als de hotspot binnen de grenzen blijft',
           why: 'IEC 60076-7 staat belasting boven het vermogen toe zolang hotspot, topolie en dagelijkse veroudering binnen de grenzen blijven. Een koude avond helpt.',
         },
@@ -406,13 +406,13 @@ export default {
         },
         {
           q: 'Waarom is een lange zonnepiek op een hete zomermiddag vaak zwaarder voor een station dan een korte winterpiek van dezelfde grootte?',
-          options: ['Zonnestroom is gelijkstroom, die de wikkelingen meer verwarmt', 'Warme lucht, en een piek lang genoeg om de olie op te warmen', 'De aftakschakelaar staat ’s zomers in een heel andere stand', 'Zomerpieken vallen ’s nachts, als niemand kijkt'],
+          options: ['Zonnestroom is gelijkstroom, die de wikkelingen meer verwarmt', 'Warme lucht, en een piek lang genoeg om de olie op te warmen', 'De aftakschakelaar staat ’s zomers in een heel andere stand', 'Zomerlucht bevat meer vocht, wat de isolatie sneller aantast'],
           answer: 'Warme lucht, en een piek lang genoeg om de olie op te warmen',
           why: 'Warme lucht koelt slechter, en een piek van uren laat de olie op volle temperatuur komen; een korte winterpiek in koude lucht niet.',
         },
         {
           q: 'Wat kan er gebeuren boven een hotspot van zo’n 140 °C, ook kortstondig?',
-          options: ['Er ontstaan gasbellen die een doorslag kunnen geven', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'Het Ecodesignlabel vervalt', 'De olie wordt stroperig en stroomt niet meer naar de ribben'],
+          options: ['Er ontstaan gasbellen die een doorslag kunnen geven', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'De nullastverliezen stijgen blijvend', 'De olie wordt stroperig en stroomt niet meer naar de ribben'],
           answer: 'Er ontstaan gasbellen die een doorslag kunnen geven',
           why: 'Bij die temperaturen kan vocht in het papier gasbellen vormen, die de isolatie meteen verzwakken.',
         },
@@ -478,7 +478,7 @@ export default {
           why: '(8 − 2) / 2 = 3 ppm per maand: snel voor acetyleen, en reden om in actie te komen.',
         },
         {
-          q: 'Wat vertelt een furaananalyse van de olie je?',
+          q: 'Bij een transformator van 35 jaar wil de beheerder de restlevensduur schatten uit een olieanalyse. Wat vertelt de furaanuitkomst hem?',
           options: ['Hoe ver het papier is afgebroken', 'Of de regelschakelaar op dit moment vlambogen maakt', 'Hoeveel water de olie nog kan opnemen', 'Het brandpunt van de olie in de tank'],
           answer: 'Hoe ver het papier is afgebroken',
           why: 'Furanen ontstaan alleen als cellulose afbreekt, dus ze zijn een venster op het papier en zijn DP.',
@@ -551,7 +551,7 @@ export default {
           why: '36 / 8.000 = 0,0045, dus 0,45% per jaar.',
         },
         {
-          q: 'Wat maakt van een health-indexscore een faalkans?',
+          q: 'Een health-indexscore van 0 tot 100 zegt op zich weinig over hoe vaak een station faalt. Wat maakt er een faalkans van?',
           options: ['Kalibreren tegen echte storingen', 'Meer invoer met kleinere gewichten', 'De score afronden op hele getallen', 'Goedkeuring van de index door de ACM'],
           answer: 'Kalibreren tegen echte storingen',
           why: 'Alleen een vergelijking met echte storingen laat zien hoe vaak transformatoren met een bepaalde score echt falen.',
@@ -589,7 +589,7 @@ export default {
       pre: [
         {
           q: 'Welk onderdeel veroorzaakt in een MS-kabelnet meestal de meeste interne storingen (graafschade niet meegeteld)?',
-          options: ['De kabel zelf, midden in een kabellengte', 'De koperen geleider binnen in de kabel', 'De moffen die kabellengtes verbinden', 'De kabelmarkeringen in de straat'],
+          options: ['De kabel zelf, midden in een kabellengte', 'De koperen geleider binnen in de kabel', 'De moffen die kabellengtes verbinden', 'De eindsluitingen in de stations'],
           answer: 'De moffen die kabellengtes verbinden',
           why: 'Moffen worden in het veld met de hand gemaakt; vakmanschap, vocht en grondbeweging maken ze het zwakke punt.',
         },
@@ -629,7 +629,7 @@ export default {
         },
         {
           q: 'Waarom zijn overgangsmoffen gevoelig?',
-          options: ['Ze voeren meer stroom dan andere moffen', 'Ze verbinden twee verschillende kabeltypes', 'Ze komen alleen voor in oude LS-netten', 'Ze worden in een fabriek gemaakt, niet ter plaatse'],
+          options: ['Ze voeren meer stroom dan andere moffen', 'Ze verbinden twee verschillende kabeltypes', 'Ze komen vooral voor in oude LS-netten', 'Ze worden in een fabriek gemaakt, niet ter plaatse'],
           answer: 'Ze verbinden twee verschillende kabeltypes',
           why: 'Papierkabel en XLPE aan elkaar maken vraagt andere materialen, extra vakmanschap en zorg.',
         },
@@ -661,7 +661,7 @@ export default {
       pre: [
         {
           q: 'Een MS-kabel valt uit en 2.000 klanten zitten zonder stroom. Wat brengt de meesten van hen meestal als eerste terug?',
-          options: ['Omschakelen, zodat ze van de andere kant gevoed worden', 'Het beschadigde stuk kabel meteen repareren', 'Mobiele aggregaten voor elke straat apart laten neerzetten', 'Wachten tot de storing helemaal vanzelf weer verdwijnt, zonder werk'],
+          options: ['Omschakelen, zodat ze van de andere kant gevoed worden', 'Het beschadigde stuk kabel meteen repareren', 'Mobiele aggregaten bij de getroffen straten neerzetten', 'De fout eerst opsporen met een stootgenerator, daarna pas omschakelen'],
           answer: 'Omschakelen, zodat ze van de andere kant gevoed worden',
           why: 'Omschakelen kost minuten tot een paar uur; de kabel repareren duurt veel langer.',
         },
@@ -701,7 +701,7 @@ export default {
         },
         {
           q: 'Wat is in Nederland verplicht vóór mechanisch graven?',
-          options: ['Een vergunning van TenneT, de landelijke netbeheerder', 'Een telefoontje naar de energieleverancier van de klant vooraf', 'Alle kabels in de buurt uitschakelen', 'Een KLIC-melding voor de kaarten van kabels en leidingen'],
+          options: ['Een vergunning van TenneT, de landelijke netbeheerder', 'Een telefoontje naar de energieleverancier van de klant vooraf', 'Kabels in de buurt vooraf uitschakelen', 'Een KLIC-melding voor de kaarten van kabels en leidingen'],
           answer: 'Een KLIC-melding voor de kaarten van kabels en leidingen',
           why: 'Via de KLIC-melding krijgt de grondroerder de kaarten van ondergrondse kabels en leidingen.',
         },
@@ -733,7 +733,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder wil weten welke oude GPLK-kabelstukken het dichtst bij falen zitten, zonder te graven. Welke meting geeft de meest directe informatie?',
-          options: ['Een visuele controle van het tracé vanaf de straat', 'Het aantal aangesloten klanten per kabelstuk tellen', 'De koperweerstand van de geleider meten', 'Een meting van partiële ontlading op de kabel'],
+          options: ['Een visuele controle van het tracé vanaf de straat', 'De leeftijd van het kabelstuk in de administratie opzoeken', 'De koperweerstand van de geleider meten', 'Een meting van partiële ontlading op de kabel'],
           answer: 'Een meting van partiële ontlading op de kabel',
           why: 'Partiële ontlading laat zwakke plekken in de isolatie zien, vaak lang vóór een doorslag; de andere zeggen weinig over de isolatie.',
         },
@@ -768,14 +768,14 @@ export default {
           why: '1.200 km = 12 × 100 km; 36 / 12 = 3 storingen per 100 km per jaar.',
         },
         {
-          q: 'Wat vertelt een hoge tan delta je vooral over een kabel?',
-          options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'De kabel is langer dan de tekeningen zeggen dat hij is', 'De geleider is van koper in plaats van aluminium'],
+          q: 'Een kabelstuk laat bij een test een hoge tan delta zien. Waar wijst dat vooral op?',
+          options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting is slecht gemonteerd', 'De kabel is recent zwaar overbelast geweest'],
           answer: 'De isolatie als geheel is nat of aangetast',
           why: 'Tan delta meet verliezen over de hele isolatie; losse zwakke plekken vind je met PD.',
         },
         {
           q: 'Waarom kan een offline test op verhoogde spanning omstreden zijn bij oude GPLK-kabel?',
-          options: ['Hij kan een zwakke mof laten falen', 'NEN 3140 staat hem helemaal niet toe', 'Hij werkt alleen op kunststof XLPE-kabel', 'De kabel moet er eerst voor uitgegraven worden'],
+          options: ['Hij kan een zwakke mof laten falen', 'Hij verdrijft vocht en maakt de kabel beter', 'Hij werkt wel op XLPE, maar niet op papier', 'Hij vraagt een langere onderbreking dan de reparatie zelf'],
           answer: 'Hij kan een zwakke mof laten falen',
           why: 'De verhoogde testspanning belast de isolatie; een mof aan het eind van zijn leven kan tijdens de test doorslaan.',
         },
@@ -805,7 +805,7 @@ export default {
       pre: [
         {
           q: 'Twee identieke 10 kV-kabels voeren dezelfde stroom. De ene ligt alleen in vochtige klei, de andere in droog zand naast drie andere belaste kabels. Welke wordt warmer?',
-          options: ['Die alleen in de vochtige klei', 'Allebei even warm: zelfde kabel, zelfde stroom', 'Die in droog zand naast andere kabels', 'Die in klei, omdat klei warmte vasthoudt'],
+          options: ['Die in de vochtige klei, want water maakt een kabel warmer', 'Allebei even warm: zelfde kabel, zelfde stroom', 'Die in droog zand naast andere kabels', 'Die in klei, omdat klei warmte vasthoudt'],
           answer: 'Die in droog zand naast andere kabels',
           why: 'Droog zand geleidt warmte slecht en de buren voegen warmte toe; vochtige grond voert warmte goed af.',
         },
@@ -840,14 +840,14 @@ export default {
           why: '0,5² = 0,25; 0,25 × 70 = 17,5 K.',
         },
         {
-          q: 'Wat is uitdroging rond een kabel?',
+          q: 'Een zwaar belaste kabel ligt in zand. In een lange droge zomer ontstaat uitdroging rond de kabel. Wat is dat?',
           options: ['Vocht dat uit de eigen isolatie van de kabel trekt', 'Warmte die vocht van de kabel weg duwt', 'Water dat wegloopt nadat de sleuf is gedicht', 'Olie die uit een oude GPLK-kabel lekt'],
           answer: 'Warmte die vocht van de kabel weg duwt',
           why: 'De uitgedroogde grond geleidt warmte slechter, dus de kabel wordt nog heter.',
         },
         {
-          q: 'Wat voegt DTS toe aan een kabeltracé?',
-          options: ['Elke meter een temperatuurmeting', 'Een reservegeleider voor storingen', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
+          q: 'Een netbeheerder laat naast een zwaar belast MS-tracé een glasvezel voor DTS meelopen. Wat voegt DTS toe aan het tracé?',
+          options: ['Elke meter een temperatuurmeting', 'Een meting van partiële ontlading langs het tracé', 'Automatisch afschakelen bij oververhitting', 'Een tweede, parallelle kabel als reserve'],
           answer: 'Elke meter een temperatuurmeting',
           why: 'Een glasvezel langs de kabel meet de temperatuur over de hele lengte, zodat je het echte hete punt kent.',
         },
@@ -952,7 +952,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder stapt over van netstations op maat naar een paar standaardtypes. Wat is meestal de grootste winst?',
-          options: ['Sneller ontwerpen, inkopen en bouwen bij volume', 'Elk station past beter bij zijn eigen specifieke locatie', 'Minder klanten hebben nog een aansluiting nodig', 'Transformatoren gaan langer mee doordat ze koeler draaien'],
+          options: ['Sneller ontwerpen, inkopen en bouwen bij volume', 'Het station past beter bij zijn eigen specifieke locatie', 'Minder klanten hebben nog een aansluiting nodig', 'Transformatoren gaan langer mee doordat ze koeler draaien'],
           answer: 'Sneller ontwerpen, inkopen en bouwen bij volume',
           why: 'Standaardontwerpen schrappen ontwerpuren, maken grote bestellingen mogelijk en maken het werk routine.',
         },
@@ -980,13 +980,13 @@ export default {
         },
         {
           q: 'Wat is het grootste nadeel van standaardstations?',
-          options: ['Ze kunnen niet op een MS-ring aangesloten worden', 'Hier en daar zijn ze groter dan nodig', 'Ze vragen meer ontwerpuren voor elk station', 'De ACM, de toezichthouder, staat ze niet toe'],
+          options: ['Ze zijn duurder in onderhoud dan stations op maat', 'Hier en daar zijn ze groter dan nodig', 'Ze vragen meer ontwerpuren per station', 'De ACM, de toezichthouder, staat ze niet toe'],
           answer: 'Hier en daar zijn ze groter dan nodig',
           why: 'Een standaard past de meeste gevallen goed, maar niet elk geval perfect; sommige plekken krijgen meer capaciteit dan ze vandaag nodig hebben.',
         },
         {
           q: 'Waarom stemmen netbeheerders specificaties met elkaar af?',
-          options: ['Omdat de wet één leverancier verplicht stelt', 'Omdat het de nettarieven meteen verlaagt', 'Zodat leveranciers in serie en sneller maken', 'Zodat ze monteurs en busjes kunnen delen'],
+          options: ['Omdat de wet één leverancier verplicht stelt', 'Omdat de toezichthouder gelijke specificaties voorschrijft', 'Zodat leveranciers in serie en sneller maken', 'Zodat ze monteurs en busjes kunnen delen'],
           answer: 'Zodat leveranciers in serie en sneller maken',
           why: 'Gedeelde specificaties geven leveranciers grotere, voorspelbare volumes.',
         },
@@ -1023,7 +1023,7 @@ export default {
       pre: [
         {
           q: 'In 2026 koos Enexis vijf leveranciers uit verschillende landen voor zijn jaarlijkse behoefte van zo’n 2.700 distributietransformatoren. Wat is de belangrijkste reden om meerdere leveranciers te gebruiken in plaats van alleen de goedkoopste?',
-          options: ['De EU verbiedt één leverancier voor netbeheerders', 'Vijf leveranciers geven altijd de laagste prijs', 'Elke leverancier maakt maar één transformatorgrootte', 'Het spreidt het risico van late leveringen'],
+          options: ['De EU verbiedt één leverancier voor netbeheerders', 'Meerdere leveranciers drukken de prijs vanzelf', 'Geen leverancier maakt het hele assortiment transformatoren', 'Het spreidt het risico van late leveringen'],
           answer: 'Het spreidt het risico van late leveringen',
           why: 'Met meerdere fabrieken in meerdere landen legt een probleem bij één leverancier niet alle projecten stil; Enexis noemde leveringszekerheid als reden.',
         },
@@ -1052,14 +1052,14 @@ export default {
           why: '40 × 30 = 1.200 transformatoren in bestelling.',
         },
         {
-          q: 'Wat is een fabrieksacceptatietest (FAT)?',
+          q: 'Een netbeheerder wil vóór de levering zelf zien dat een geproduceerde transformator aan het contract voldoet. Welke test is de fabrieksacceptatietest (FAT)?',
           options: ['Tests in de fabriek, bijgewoond door de koper', 'Een typetest die één keer per ontwerp gebeurt', 'Een veldtest nadat de transformator op locatie staat', 'De controle dat een aanbesteding aan de EU-regels voldoet'],
           answer: 'Tests in de fabriek, bijgewoond door de koper',
           why: 'De koper is bij routinetests, zoals verliezen en verhouding, voordat de transformator de fabriek verlaat.',
         },
         {
           q: 'Welke EU-regels gelden als een Nederlandse netbeheerder transformatoren boven de drempel aanbesteedt?',
-          options: ['De Speciale-sectorenrichtlijn (2014/25/EU)', 'Alleen de Ecodesignverordening voor verliezen', 'Geen: netbeheerders kopen vrij in', 'De Machineverordening voor technische apparatuur'],
+          options: ['De Speciale-sectorenrichtlijn (2014/25/EU)', 'De Ecodesignverordening voor verliezen', 'Geen: netbeheerders kopen vrij in', 'De Machineverordening voor technische apparatuur'],
           answer: 'De Speciale-sectorenrichtlijn (2014/25/EU)',
           why: 'Netbeheerders vallen onder de speciale sectoren; boven de drempel moeten ze volgens die richtlijn aanbesteden. Ecodesign stelt de verliesgrenzen, niet de procedure.',
         },
@@ -1096,7 +1096,7 @@ export default {
       pre: [
         {
           q: 'Veel Nederlandse netstations zijn in de jaren zestig en zeventig gebouwd. Waarom is dat nu een planningsprobleem, los van de leeftijd zelf?',
-          options: ['Ze hebben allemaal precies dezelfde aftakstand', 'Ze staan helemaal niet in het GIS geregistreerd', 'Hun transformatoren bevatten geen olie', 'Veel bereiken in dezelfde jaren hun einde'],
+          options: ['Hun vergunningen lopen in dezelfde jaren af', 'Ze zijn toen met een andere netspanning gebouwd', 'Hun transformatoren bevatten geen olie', 'Veel bereiken in dezelfde jaren hun einde'],
           answer: 'Veel bereiken in dezelfde jaren hun einde',
           why: 'Een bult in de leeftijdsopbouw betekent een bult vervangingen, bovenop de uitbreiding voor de energietransitie.',
         },
@@ -1131,13 +1131,13 @@ export default {
           why: 'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. Netbeheerders werken al met standaardstations en standaardaansluitingen.',
         },
         {
-          q: 'Wat is bundelen in een vervangingsprogramma?',
-          options: ['Transformatoren per tien tegelijk bestellen', 'Vervangen en verzwaren in één en dezelfde klus', 'Alle stations van één leeftijdsgroep tegelijk vervangen', 'Onderbrekingen groeperen zodat klanten één brief krijgen'],
+          q: 'Een netbeheerder wil zijn vervangingsprogramma voor oude stations goedkoper maken door te bundelen. Wat is bundelen in zo’n programma?',
+          options: ['Transformatoren per tien tegelijk bestellen', 'Vervangen en verzwaren in één en dezelfde klus', 'Stations van één leeftijdsgroep in één jaar vervangen', 'Onderbrekingen groeperen zodat klanten één brief krijgen'],
           answer: 'Vervangen en verzwaren in één en dezelfde klus',
           why: 'Waar een straat verzwaard moet worden, gaat het oude station er in dezelfde klus uit voor een groter: één keer graven, één onderbreking.',
         },
         {
-          q: 'Waarom is natuurlijke ester aantrekkelijk voor transformatoren bij gebouwen?',
+          q: 'Bij een transformator in of naast een gebouw kiest een netbeheerder voor natuurlijke ester in plaats van minerale olie. Waarom?',
           options: ['Brandt minder snel en breekt af in de bodem', 'Het is goedkoper dan minerale olie', 'Er is geen stalen tank om de wikkelingen heen nodig', 'Het geleidt warmte slechter dan minerale olie'],
           answer: 'Brandt minder snel en breekt af in de bodem',
           why: 'Het brandpunt ligt boven 300 °C en het breekt af in de bodem, wat brand- en vervuilingsrisico verlaagt.',

@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'An operator measures a borderline part again and again until the reading falls inside the spec. What does that do?',
-          options: ['It improves accuracy, since more readings always give a better answer', 'Nothing changes, as long as the last reading falls inside the spec', 'Bad parts get through on a lucky reading', 'It only costs time, the decision stays the same'],
+          options: ['It improves accuracy, since more readings average the noise away', 'Nothing changes, as long as the last reading falls inside the spec', 'Bad parts get through on a lucky reading', 'It mostly costs time, the decision stays the same'],
           answer: 'Bad parts get through on a lucky reading',
           why: 'Keeping the reading you like turns measurement noise into accepted bad parts.',
         },
@@ -80,7 +80,7 @@ export default {
       pre: [
         {
           q: 'A gauge R&R study (a test of how much a measuring instrument and its users vary) uses 10 parts, all taken from one hour of production. The result: the measurement spread is 35% of the study variation (the spread of the 10 parts), but only 8% of the tolerance. What is the most likely explanation?',
-          options: ['The gauge is worn and needs repair before more use', 'The operators each measured at a different spot', 'The drawing tolerance is far too tight for this gauge', 'The ten parts barely differ, so gauge noise looks big'],
+          options: ['The gauge is worn and needs repair before more use', 'The operators measured at different spots', 'The drawing tolerance is far too tight for this gauge', 'The ten parts barely differ, so gauge noise looks big'],
           answer: 'The ten parts barely differ, so gauge noise looks big',
           why: 'Percent of study variation compares the gauge with the spread of the parts in the study; parts from one hour have little spread.',
         },
@@ -120,7 +120,7 @@ export default {
         },
         {
           q: 'A gauge passes its R&R at 6% of tolerance. What can still be wrong with it?',
-          options: ['Nothing: 6% proves that every single reading is right', 'It can read steadily off the true value (bias)', 'Its repeatability must be poor at the limits', 'Its reproducibility must be poor between shifts'],
+          options: ['Nothing: 6% proves that the readings are right', 'It can read steadily off the true value (bias)', 'Its repeatability must be poor at the limits', 'Its reproducibility must be poor between shifts'],
           answer: 'It can read steadily off the true value (bias)',
           why: 'R&R measures spread only; an offset from the true value needs a bias check against a reference.',
         },
@@ -150,8 +150,8 @@ export default {
       pre: [
         {
           q: 'Trained inspectors check every part (100% visual inspection) for a known defect. What share of the bad parts do studies typically find they catch?',
-          options: ['All of them, that is why it is called 100%', 'About 99%', 'Roughly 80%', 'Less than 20%'],
-          answer: 'Roughly 80%',
+          options: ['About 95%', 'About 99%', 'About 80%', 'About 50%'],
+          answer: 'About 80%',
           why: 'Studies of 100% visual inspection often report around 80% effectiveness, with a wide range, and lower with fatigue, rare defects and fast lines.',
         },
       ],
@@ -178,7 +178,7 @@ export default {
         },
         {
           q: 'An attribute agreement study gives a kappa (agreement corrected for chance, from 0 to 1) of 0.35 between inspectors. What does that mean?',
-          options: ['Excellent agreement between the inspectors', 'Poor: barely more agreement than chance', '35% of all the parts in the study are bad', 'The inspectors work 35% faster than standard'],
+          options: ['Excellent agreement between the inspectors', 'Poor: barely more agreement than chance', '35% of the parts in the study are bad', 'The inspectors work 35% faster than standard'],
           answer: 'Poor: barely more agreement than chance',
           why: 'Kappa corrects for chance; below about 0.4 agreement is poor.',
         },
@@ -192,7 +192,7 @@ export default {
         },
         {
           q: 'Inspectors agree poorly on a cosmetic defect. What is the best first step?',
-          options: ['Add a second inspector to every shift', 'Boundary samples and fixed viewing conditions, then re-study', 'Tighten the defect limit so that fewer doubtful parts pass inspection', 'Replace the inspectors with the most experienced people available'],
+          options: ['Add a second inspector per shift who rechecks the first judgement', 'Boundary samples and fixed viewing conditions, then re-study', 'Tighten the defect limit so that fewer doubtful parts pass inspection', 'Replace the inspectors with the most experienced people available'],
           answer: 'Boundary samples and fixed viewing conditions, then re-study',
           why: 'Poor agreement usually means the standard is unclear; make it judgeable, then measure again.',
         },
@@ -224,7 +224,7 @@ export default {
       pre: [
         {
           q: 'A tensile test (pulling a sample until it breaks) destroys the part. Can you run a classic gauge R&R, where each operator measures the same part three times?',
-          options: ['No: you need a nested study on near-identical samples', 'Yes, as long as each sample carries a number', 'Yes, but only if a single operator does every one of the tests', 'No: destructive tests need no measurement study'],
+          options: ['No: you need a nested study on near-identical samples', 'Yes, as long as the samples are numbered', 'Yes, if one and the same operator runs the tests', 'No: destructive tests need no measurement study'],
           answer: 'No: you need a nested study on near-identical samples',
           why: 'A broken sample cannot be measured again, so each operator tests their own set of samples taken to be alike.',
         },
@@ -260,7 +260,7 @@ export default {
         },
         {
           q: 'Why does a nested gauge study on a destructive test usually look worse than the gauge really is?',
-          options: ['Operators are less careful with parts that are going to break anyway', 'Nested studies always use fewer readings', 'The test machine wears faster when samples break', 'Differences between the samples count as measurement spread'],
+          options: ['Operators are less careful with parts that are going to break anyway', 'Nested studies count the bias twice', 'The test machine wears faster when samples break', 'Differences between the samples count as measurement spread'],
           answer: 'Differences between the samples count as measurement spread',
           why: 'Each sample is measured once, so real sample-to-sample differences cannot be separated from gauge spread.',
         },
@@ -298,7 +298,7 @@ export default {
       pre: [
         {
           q: 'A plant sets its control limits at the average ± 3 × the standard deviation of all last month’s readings. Halfway through the month the process shifted. What happens?',
-          options: ['The limits become too narrow and give false alarms', 'Nothing changes, since three sigma is three sigma however you compute it', 'The chart becomes more sensitive to any further shifts of the mean', 'The limits get too wide and hide the shift'],
+          options: ['The limits become too narrow and give false alarms', 'Nothing changes, since three sigma is three sigma however you compute it', 'The chart becomes more sensitive to later shifts of the mean', 'The limits get too wide and hide the shift'],
           answer: 'The limits get too wide and hide the shift',
           why: 'The overall standard deviation includes the shift itself, so the limits are inflated by the change they should reveal.',
         },
@@ -332,13 +332,13 @@ export default {
         },
         {
           q: 'Why are control limits computed from short-term variation and not from the standard deviation of all the data?',
-          options: ['Short-term variation is easier to compute by hand', 'The customer spec is based on short-term variation', 'The overall figure already contains the shifts you want to find', 'Using all the data would give limits that are much too narrow to use'],
+          options: ['Short-term variation is easier to compute by hand', 'The customer spec is based on short-term variation', 'The overall figure already contains the shifts you want to find', 'Using the overall figure would make the limits much too narrow to use'],
           answer: 'The overall figure already contains the shifts you want to find',
           why: 'Shifts and drift inflate the overall standard deviation, which widens the limits and hides those same changes.',
         },
         {
           q: 'What is Deming’s Mistake 1?',
-          options: ['Reacting to routine noise as if something changed', 'Missing a real change because the limits are wide', 'Drawing spec limits on the control chart', 'Recalculating the limits after every change'],
+          options: ['Reacting to routine noise as if something changed', 'Missing a real change because the limits are wide', 'Drawing spec limits on the control chart', 'Adjusting the limits to follow the latest points'],
           answer: 'Reacting to routine noise as if something changed',
           why: 'Mistake 1 is treating common-cause noise as a special cause; Mistake 2 is missing a real special cause.',
         },
@@ -370,7 +370,7 @@ export default {
       pre: [
         {
           q: 'A chemical plant gets one viscosity result (how thick the liquid is) per batch, one batch per day. Which control chart fits?',
-          options: ['An X-bar and R chart with subgroups of five batches', 'A p chart of the share of off-spec batches each month', 'An I-MR chart (individuals and moving range)', 'A c chart of the number of defects found per batch'],
+          options: ['An X-bar and R chart with subgroups of five batches', 'A p chart of the share of off-spec batches per month', 'An I-MR chart (individuals and moving range)', 'A c chart of the number of defects found per batch'],
           answer: 'An I-MR chart (individuals and moving range)',
           why: 'One value at a time means individuals; there is no natural subgroup of several parts.',
         },
@@ -410,7 +410,7 @@ export default {
         },
         {
           q: 'A subgroup is made of one part from each of two spindles that run slightly different. What happens to the control chart?',
-          options: ['It becomes more sensitive to small shifts', 'The limits get wider and hide real shifts', 'Nothing changes as long as n stays the same', 'The centre line moves to the better spindle'],
+          options: ['It becomes more sensitive to small shifts', 'The limits get wider and hide real shifts', 'Nothing changes as long as the subgroup size stays the same', 'The centre line moves toward the better spindle'],
           answer: 'The limits get wider and hide real shifts',
           why: 'The range now includes the spindle difference, which inflates the limits.',
         },
@@ -482,8 +482,8 @@ export default {
           why: 'Their memory adds up small deviations; for big jumps a Shewhart chart is as fast or faster.',
         },
         {
-          q: 'What is a known weakness of CUSUM and EWMA charts?',
-          options: ['They give far more false alarms on a stable process', 'They only work with attribute data such as counts', 'They react more slowly to a big sudden jump', 'They need subgroups of at least ten parts each'],
+          q: 'A plant switches from a Shewhart chart to CUSUM or EWMA for small shifts. Which weakness must it keep in mind?',
+          options: ['They give far more false alarms on a stable process', 'They do not work with attribute data such as counts', 'They react more slowly to a big sudden jump', 'They need subgroups of at least ten parts per sample'],
           answer: 'They react more slowly to a big sudden jump',
           why: 'Smoothing and slack dampen a single large point, so plants often run a Shewhart chart alongside.',
         },
@@ -548,7 +548,7 @@ export default {
           why: '0.012 / 0.004 = 3.0: right on the upper limit of +3.',
         },
         {
-          q: 'When is a DNOM chart across part numbers not fair?',
+          q: 'A plant puts several part numbers on one DNOM chart. When is that chart across part numbers not fair?',
           options: ['When the part numbers have clearly different spreads', 'When the part numbers have quite different nominal sizes', 'When batches are under about 50 pieces', 'When the parts are made on the same machine'],
           answer: 'When the part numbers have clearly different spreads',
           why: 'DNOM assumes a common spread; with different spreads, use a standardised chart.',
@@ -585,7 +585,7 @@ export default {
       pre: [
         {
           q: 'A capability report on 125 parts shows 0 parts out of spec, but an “expected overall” of 900 ppm (parts per million). Which number tells you more about next month?',
-          options: ['The expected ppm from the fitted spread', 'The 0 parts out of spec, as it is real data', 'Neither, a report on 125 parts means nothing', 'The two together cancel out, so about 450'],
+          options: ['The expected ppm from the fitted spread', 'The 0 parts out of spec, as it is real data', 'Neither, a report on 125 parts means nothing', 'Both equally, as they come from the same 125 parts'],
           answer: 'The expected ppm from the fitted spread',
           why: 'Zero out of 125 is consistent with thousands of ppm; the fitted spread predicts the tails, if the data is stable and the curve fits.',
         },
@@ -613,7 +613,7 @@ export default {
         },
         {
           q: 'The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?',
-          options: ['The process is perfectly centred on the target value of the drawing', 'The gauge has too fine a resolution', 'The tolerance is much wider than needed', 'Parts above the limit were sorted out before measuring'],
+          options: ['The process is perfectly centred on the target value of the drawing', 'The gauge has too fine a resolution', 'The tolerance is much wider than the parts need', 'Parts above the limit were sorted out before measuring'],
           answer: 'Parts above the limit were sorted out before measuring',
           why: 'A natural process tails off; a hard cliff at a limit usually means the data was cut off by sorting.',
         },
@@ -690,13 +690,13 @@ export default {
         },
         {
           q: 'The control chart of a characteristic shows several special-cause signals. The customer asks for a capability study. What do you do first?',
-          options: ['Report Cpk now, since that is what the customer asked for', 'Get it stable first; the index would predict nothing', 'Remove the signal points from the data, then calculate Cpk', 'Report Ppk instead, because it already includes everything'],
+          options: ['Report Cpk now, since that is what the customer asked for', 'Get it stable first; the index would predict nothing', 'Remove the signal points from the data, then calculate Cpk', 'Report Ppk instead, because it already includes the full spread'],
           answer: 'Get it stable first; the index would predict nothing',
           why: 'Without stability there is no single process to describe; next month can differ.',
         },
         {
           q: 'A centred process with normally distributed data has Cpk 1.33. Roughly how many parts per million fall outside the spec?',
-          options: ['About 2,700 ppm', 'About 63 ppm', 'About 0.6 ppm', 'Exactly zero'],
+          options: ['About 2,700 ppm', 'About 63 ppm', 'About 0.6 ppm', 'About 32 ppm'],
           answer: 'About 63 ppm',
           why: 'Cpk 1.33 means 4 sigma to each limit; about 32 ppm per side, 63 in total.',
         },
@@ -728,7 +728,7 @@ export default {
       pre: [
         {
           q: 'Flatness (how far a surface deviates from a perfect plane) has a spec of at most 0.05 mm and can never be below zero. The data is skewed: most parts near zero, a long tail upward. What about the standard Cpk calculation?',
-          options: ['It is exact for any data, whatever its shape', 'It always underestimates the capability of skewed data', 'It can mislead, as it assumes a normal distribution', 'Flatness cannot have a capability index at all'],
+          options: ['It holds for skewed data too, as it works from the mean and σ', 'It underestimates the capability of skewed data, so that is on the safe side', 'It can mislead, as it assumes a normal distribution', 'No capability index exists for flatness'],
           answer: 'It can mislead, as it assumes a normal distribution',
           why: 'Normal-based formulas misjudge the tail, which is exactly where the limit is.',
         },
@@ -757,9 +757,9 @@ export default {
           why: 'Cpu = (0.050 − 0.020) / (3 × 0.005) = 0.030 / 0.015 = 2.0.',
         },
         {
-          q: 'Which characteristic is typically not normally distributed?',
-          options: ['A turned diameter on a stable lathe', 'Flatness', 'The length of a sawn bar on a stable saw', 'Fill weight on a stable filler'],
-          answer: 'Flatness',
+          q: 'A plant monitors four characteristics on stable machines. Which characteristic is typically not normally distributed?',
+          options: ['The diameter of a turned shaft', 'Flatness of a milled surface', 'The length of a sawn bar', 'The fill weight of a bag'],
+          answer: 'Flatness of a milled surface',
           why: 'Flatness is bounded at zero and usually skewed with a tail upward.',
         },
         {
@@ -837,13 +837,13 @@ export default {
         },
         {
           q: 'A bore is machined with planned tool wear. Why does a Cpk from 30 consecutive parts mislead?',
-          options: ['Thirty consecutive parts always overstate the spread', 'Tool wear makes the gauge read too high', 'Cpk cannot be used on bores at all', 'The sample covers only a sliver of one tool life'],
+          options: ['Thirty consecutive parts overestimate the spread', 'Tool wear makes the gauge read too high', 'Cpk cannot be used on bores at all', 'The sample covers only a sliver of one tool life'],
           answer: 'The sample covers only a sliver of one tool life',
           why: 'The drift through the tolerance happens over the whole tool life; 30 parts see almost none of it.',
         },
         {
           q: 'Besides the index value, what must a sound capability requirement state?',
-          options: ['The brand of SPC software to be used', 'The name of the quality engineer who signs the requirement', 'The sample size, period and what happens if missed', 'The colour of the paper charts that hang at the machine'],
+          options: ['The brand of SPC software the supplier must use', 'The price per part at which the requirement was agreed', 'The sample size, period and what happens if missed', 'Whether the chart is kept on paper or in software'],
           answer: 'The sample size, period and what happens if missed',
           why: 'Without sample, period and consequence, any index can be met with a flattering short study.',
         },
@@ -907,7 +907,7 @@ export default {
         },
         {
           q: 'When is an extra check most useful?',
-          options: ['At random moments spread over the shift', 'Halfway through a long, stable run with no changes', 'Right after a tool change or a new material lot', 'Only at the end of each shift'],
+          options: ['At random moments spread over the shift', 'Halfway through a long, stable run with no changes', 'Right after a tool change or a new material lot', 'At the end of the shift, at handover'],
           answer: 'Right after a tool change or a new material lot',
           why: 'Changes are when shifts start; checking then catches them before many parts are made.',
         },
@@ -944,7 +944,7 @@ export default {
       pre: [
         {
           q: 'An operator measures every part and adjusts the machine by the full deviation of that part from nominal (the target value), each time. The process was stable. What happens to the variation?',
-          options: ['It increases', 'It drops to nearly zero', 'It stays the same', 'Only the mean moves'],
+          options: ['It increases', 'It drops to nearly zero', 'It stays the same', 'The mean moves, the spread does not'],
           answer: 'It increases',
           why: 'Correcting for random noise adds a second dose of noise.',
         },
@@ -972,19 +972,19 @@ export default {
         },
         {
           q: 'When should an operator adjust a stable process?',
-          options: ['After every part, so each dimension stays on nominal', 'On a chart signal, or by planned wear compensation', 'Never, under any circumstances, once it is running stable', 'At every shift change, whatever the chart shows'],
+          options: ['As soon as a part deviates from nominal, so the dimension stays on target', 'On a chart signal, or by planned wear compensation', 'When the customer complains about quality', 'At the shift change, however the chart looks'],
           answer: 'On a chart signal, or by planned wear compensation',
           why: 'Signals show real changes; planned compensation handles predictable wear without chasing noise.',
         },
         {
           q: 'A reaction plan must say what to do with the parts made since the last good check. Why?',
-          options: ['Only so that the form on the board is complete', 'They may share the cause, so they are held and checked', 'Because those parts always have to be scrapped', 'Because the customer wants an exact count for the invoice'],
+          options: ['The last part before the signal is the suspect one', 'They may share the cause, so they are held and checked', 'Those parts are bad, so they go straight into the scrap bin', 'Because the customer wants to see a count of the rejects'],
           answer: 'They may share the cause, so they are held and checked',
           why: 'The problem may have started any time after the last good check; those parts are suspect.',
         },
         {
           q: 'An in-process gauge corrects the CNC offset after every single part, based on that one reading. What is the risk?',
-          options: ['None, because automation is always precise', 'It chases noise and adds variation', 'It slows the machine down noticeably', 'It wears the gauge out within weeks'],
+          options: ['No risk, since a gauge in the machine measures better than a person', 'It chases noise and adds variation', 'It costs cycle time, but quality stays the same', 'It wears the gauge out faster through the constant measuring'],
           answer: 'It chases noise and adds variation',
           why: 'Single readings are mostly noise; correcting on them is automated tampering.',
         },
@@ -1056,8 +1056,8 @@ export default {
           why: '12 / 80 = 0.15, so 15%.',
         },
         {
-          q: 'Why keep a process log beside the control chart?',
-          options: ['Because auditors count the number of entries in it', 'To replace the control limits on very busy days', 'To link a signal to the change just before it', 'So that operators can skip some of the measurements'],
+          q: 'A chart shows a signal and nobody knows why. Why keep a process log beside the control chart?',
+          options: ['Because the customer wants to see the log as proof at delivery', 'To recalculate the control limits from the log', 'To link a signal to the change just before it', 'To show which operator caused a signal'],
           answer: 'To link a signal to the change just before it',
           why: 'Most causes are changes; a timed note of each change makes the link fast.',
         },
