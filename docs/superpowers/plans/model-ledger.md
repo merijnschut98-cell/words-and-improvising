@@ -494,3 +494,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Render: 13 eng.lines films | sonnet | 47 | 158 min | 134k | all guards pass (plc sentence split), uploaded, bytes verified; kit id regex allows underscore |
 | 2026-12-11 | Micro split eng.switchgear | sonnet | 56 | 18 min | 93k | 16 lessons in 4-5 parts, 6 num slots retyped, 0 calc; sonnet review running |
 | 2026-12-11 | Review: micro split eng.switchgear | sonnet | 41 | 7 min | 211k | merge after small fixes: a check moved to the part that teaches it, 2 examples ahead of their part, 3 level openers; recall kinds mc+match only (mix lives in checks) |
+| 2026-12-11 | UI phase 6: film and match | sonnet | 79 | 34 min | 192k | built; stale smoke film step fixed; reviewed, merged |
+| 2026-12-11 | Review: UI phase 6 | opus | 39 | 15 min | 144k | merge after fix: figure give-up race at 9-10 s and leaked bridge listeners; smoke film step fix confirmed correct |
