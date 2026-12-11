@@ -424,5 +424,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Lesson question lint: pm.lead, pm.portfolio | sonnet | 27 | 10.1 min | 225k | 310 → 41 findings; 59 questions; merged after review |
 | 2026-12-11 | Review: lint pm.lead, pm.portfolio | sonnet | 27 | 4.6 min | 165k | merge after 8 fixes (defensible distractors, nl/en parity) |
 | 2026-12-11 | Lesson calc items to reasoning: eng.process, eng.fluids | sonnet | 30 | 6.8 min | 197k | 19 lessons within the cap; 7 pinned wait for the micro split; merged after review |
-| 2026-12-11 | Lesson question lint: eng.itbasics, eng.industry40 | sonnet | 30 | 11.7 min | 233k | all findings cleared; 50 questions; review running |
+| 2026-12-11 | Lesson question lint: eng.itbasics, eng.industry40 | sonnet | 30 | 11.7 min | 233k | all findings cleared; 50 questions; merged after review |
 | 2026-12-11 | Review: calc rewrite eng.process, eng.fluids | sonnet | 19 | 5.8 min | 154k | merge after 12 fixes (arithmetic made reasoning, key positions, defensible distractors) |
+| 2026-12-11 | Review: lint eng.itbasics, eng.industry40 | sonnet | ? | ? | ? | merge after 14 fixes (true statements as distractors, giveaways, stem changes) |
