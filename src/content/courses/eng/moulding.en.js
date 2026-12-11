@@ -587,8 +587,11 @@ export default {
     {
       id: 'eng.moulding.materials',
       gist: 'A mould is made for the shrinkage of one plastic; hygroscopic types such as PA and PC must be dried first, and regrind weakens plastic.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.materials.plastics', after: 1, alt: 'Table of the four common plastics PP, ABS, PA and PC and the parts each is used for.' },
+        { id: 'eng.moulding.materials.dryer', after: 'example', alt: 'The dryer example in three steps: 4 times 12 is 48 kilos, the night shift lets it run low, 20 kilos last about 1.7 hours.' },
+      ],
       title: 'Plastics, drying and regrind',
       pre: [
         {
@@ -660,7 +663,7 @@ export default {
     {
       id: 'eng.moulding.polymers',
       gist: 'Amorphous plastics shrink little and evenly; semi-crystalline ones shrink more, depending on mould temperature, so a material change needs a trial.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.polymers',
       figure: 'eng.moulding.dryer',
       title: 'Amorphous and semi-crystalline plastics',
       pre: [
@@ -731,8 +734,11 @@ export default {
     {
       id: 'eng.moulding.drying',
       gist: 'Too much residual moisture (typically PC at most 0.02%) makes PC, PET and PBT brittle without showing; measure the moisture and log the dew point.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.drying.limits', after: 0, alt: 'Table of the residual moisture limits: PC at most 0.02%, PET at most 0.005%, PA from about 0.03 to 0.15%.' },
+        { id: 'eng.moulding.drying.sample', after: 'example', alt: 'The moisture example in three steps: a loss of 0.006 g, 0.03%, above the 0.02% limit.' },
+      ],
       title: 'Drying in detail',
       pre: [
         {
@@ -806,7 +812,7 @@ export default {
     {
       id: 'eng.moulding.fillers',
       gist: 'Glass fibre stiffens plastic but wears the equipment and causes warpage through fibre orientation; compare materials on price per part, not per kilo.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.fillers',
       figure: 'eng.moulding.dryer',
       title: 'Glass fibre, fillers and recyclate',
       pre: [

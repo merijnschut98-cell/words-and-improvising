@@ -4,7 +4,7 @@
 // and the energy example in steps. Defects family: how the pattern of a defect points at its cause, three defects
 // that show their cause in their shape, a defect solved for good and the 2 x 2 DOE. Setting family: the process window, the cushion clue, the three core studies and the viscosity
 // table, the three validation steps and the control limits. Moulds family: the two levels of mould maintenance, internal and external setup, the steps of
-// a new mould and the SPI classes.
+// a new mould and the SPI classes. Materials family: the four common plastics, the dryer example, the residual moisture limits and the moisture example.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -200,6 +200,49 @@ export default {
       [L('Class 103', 'Klasse 103'), L('under 500,000', 'onder de 500.000')],
       [L('Class 104', 'Klasse 104'), L('under 100,000', 'onder de 100.000')],
       [L('Class 105', 'Klasse 105'), L('a prototype mould of about 500 cycles', 'een prototypematrijs van zo’n 500 cycli')],
+    ],
+  },
+
+  // materials: the four common plastics and what they make
+  'eng.moulding.materials.plastics': {
+    kind: 'table',
+    head: [L('plastic', 'kunststof'), L('parts', 'delen')],
+    rows: [
+      [L('PP', 'PP'), L('caps, crates, car interiors', 'doppen, kratten, auto-interieurs')],
+      [L('ABS', 'ABS'), L('housings', 'behuizingen')],
+      [L('PA', 'PA'), L('parts under the bonnet', 'delen onder de motorkap')],
+      [L('PC', 'PC'), L('lenses and covers', 'lenzen en kappen')],
+    ],
+  },
+
+  // materials: the dryer example in steps
+  'eng.moulding.materials.dryer': {
+    kind: 'flow',
+    steps: [
+      { label: L('4 × 12 = 48 kg', '4 × 12 = 48 kg') },
+      { label: L('The night shift lets it run low', 'De nachtdienst laat hem leeg lopen') },
+      { label: L('20 / 12 ≈ 1.7 hours', '20 / 12 ≈ 1,7 uur') },
+    ],
+  },
+
+  // drying: the residual moisture limits
+  'eng.moulding.drying.limits': {
+    kind: 'table',
+    head: [L('plastic', 'kunststof'), L('residual moisture', 'restvocht')],
+    rows: [
+      [L('PC', 'PC'), L('at most 0.02%', 'maximaal 0,02%')],
+      [L('PET', 'PET'), L('at most 0.005%', 'maximaal 0,005%')],
+      [L('PA', 'PA'), L('from about 0.03 to 0.15%', 'van zo’n 0,03 tot 0,15%')],
+    ],
+  },
+
+  // drying: the moisture example in steps
+  'eng.moulding.drying.sample': {
+    kind: 'flow',
+    steps: [
+      { label: L('20.000 − 19.994 = 0.006 g', '20,000 − 19,994 = 0,006 g') },
+      { label: L('0.006 / 20 = 0.03%', '0,006 / 20 = 0,03%') },
+      { label: L('above the 0.02% limit', 'boven de grens van 0,02%') },
     ],
   },
 };

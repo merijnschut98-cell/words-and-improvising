@@ -587,8 +587,11 @@ export default {
     {
       id: 'eng.moulding.materials',
       gist: 'Een matrijs is gemaakt voor de krimp van één kunststof; hygroscopische typen zoals PA en PC moeten eerst gedroogd, en maalgoed maakt kunststof zwakker.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.materials.plastics', after: 1, alt: 'Tabel van de vier veelgebruikte kunststoffen PP, ABS, PA en PC en waarvoor elk wordt gebruikt.' },
+        { id: 'eng.moulding.materials.dryer', after: 'example', alt: 'Het droogvoorbeeld in drie stappen: 4 keer 12 is 48 kilo, de nachtdienst laat hem leeg lopen, 20 kilo is in zo’n 1,7 uur op.' },
+      ],
       title: 'Kunststoffen, drogen en maalgoed',
       pre: [
         {
@@ -660,7 +663,7 @@ export default {
     {
       id: 'eng.moulding.polymers',
       gist: 'Amorfe kunststoffen krimpen weinig en gelijkmatig; semi-kristallijne krimpen meer, afhankelijk van de matrijstemperatuur, dus een materiaalwissel vraagt een proef.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.polymers',
       figure: 'eng.moulding.dryer',
       title: 'Amorfe en semi-kristallijne kunststoffen',
       pre: [
@@ -731,8 +734,11 @@ export default {
     {
       id: 'eng.moulding.drying',
       gist: 'Te veel restvocht (typisch PC maximaal 0,02%) maakt PC, PET en PBT bros zonder dat je het ziet; meet het vocht en log het dauwpunt.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.drying.limits', after: 0, alt: 'Tabel van de grenzen voor restvocht: PC maximaal 0,02%, PET maximaal 0,005%, PA van zo’n 0,03 tot 0,15%.' },
+        { id: 'eng.moulding.drying.sample', after: 'example', alt: 'Het vochtvoorbeeld in drie stappen: 0,006 g verlies, 0,03%, boven de grens van 0,02%.' },
+      ],
       title: 'Drogen tot in detail',
       pre: [
         {
@@ -806,7 +812,7 @@ export default {
     {
       id: 'eng.moulding.fillers',
       gist: 'Glasvezel maakt kunststof stijver maar slijt de apparatuur en geeft kromtrekken door vezeloriëntatie; vergelijk materialen op prijs per stuk, niet per kilo.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.fillers',
       figure: 'eng.moulding.dryer',
       title: 'Glasvezel, vulstoffen en recyclaat',
       pre: [

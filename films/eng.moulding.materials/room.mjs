@@ -1,39 +1,29 @@
-// Dev tool, not shipped. Builds the explainer film "Van korrel tot smelt /
-// From pellet to melt" for the topic Kunststoffen of Spuitgieten (materials L1,
-// polymers L2, drying L3, fillers L4).
+// Dev tool, not shipped. The room of the two materials films (film split, family eng.moulding.materials, 11 Dec 2026: the
+// old film "Van korrel tot smelt" served four lessons and is split; its id retires): the rear of an injection moulding
+// press with the barrel and its heater bands, the feed throat with a drying hopper and a loader, and beside the press a
+// desiccant dryer on castors. Cards in stage space carry what the press cannot show: the molecules, the shrinkage, the
+// glass fibres and the price. The films eng.moulding.polymers and eng.moulding.fillers import it; each composes its own
+// scenes, cameras and stage (stage-lib.js is the shared stage library in this folder). The lessons materials and drying
+// are text lessons now.
 //
-//   node films/eng.moulding.materials/build.mjs            build the page
-//   node films/eng.moulding.materials/build.mjs --audit    build, then report pace, terms and geometry
-//
-// Writes src/content/courses/films/eng.moulding.materials.html: one offline
-// page with the anatomy kit, the stage script and the player inlined.
-// Storyboard: docs/superpowers/plans/2026-11-07-v14-explainer-films.md, §3.3.
-//
-// The drawing is the world of the figure eng.moulding.dryer (its geometry is
-// copied here, with the cues added): the rear of a press with the barrel and
-// its heater bands, the water-cooled feed throat and the drive; on the throat a
-// drying hopper with a sight glass and a loader with a regrind inlet; beside the
-// press a desiccant dryer on castors with two desiccant towers, a return-air
-// filter, a dew-point display and a moisture meter on its lid; the supply and
-// return hoses between them. Cards in stage space carry what the press cannot
-// show: the molecules, the shrinkage, the sums.
-//
-// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it
-// lives somewhere else on your machine.
+// The drawing is the world of the figure eng.moulding.dryer (its geometry is copied here, with the cues added). The
+// model is asserted against the worked examples of the lessons. The kit comes from the anatomy skill; point
+// ANATOMY_SKILL at its folder if it lives somewhere else on your machine.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { shake } from '../_kit/shake.mjs';
 import { defineFilm, auditReport, resolveFilm, allLessons } from '../_kit/build-film.mjs';
 import { beatStarts, wordsOf, minSceneDur } from '../_kit/timeline.mjs';
 
 const SKILL = process.env.ANATOMY_SKILL
   ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
-const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
+export const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 const A = await import(pathToFileURL(join(SKILL, 'kit/audit.mjs')).href);
 const { tubePieces, tubeSvg } = await import(pathToFileURL(join(SKILL, 'kit/tube.mjs')).href);
-const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
-const HERE = dirname(fileURLToPath(import.meta.url));
+export const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
+export const HERE = dirname(fileURLToPath(import.meta.url));
 
 // ---------------------------------------------------------------- the model
 // Asserted against the worked examples of the lessons (the build fails if a
@@ -66,6 +56,10 @@ const BRACKET = { cm3: 50, rho: 1.36, eur: 4.0 };
 const GRAMS = Math.round(BRACKET.cm3 * BRACKET.rho);
 assert(GRAMS === 68, '50 × 1,36 = 68 g');
 assert(near((GRAMS / 1000) * BRACKET.eur, 0.272, 1e-9), '68 g × € 4,00 per kg = € 0,272');
+const BRACKET_PP = { cm3: 50, rho: 1.12, eur: 2.2 };
+assert(Math.round(BRACKET_PP.cm3 * BRACKET_PP.rho) === 56, '50 × 1,12 = 56 g');
+assert(near((56 / 1000) * BRACKET_PP.eur, 0.1232, 1e-9), '56 g × € 2,20 per kg ≈ € 0,123');
+assert((56 / 1000) * BRACKET_PP.eur < 0.5 * (GRAMS / 1000) * BRACKET.eur, 'less than half');
 const GF = { along: 0.3, across: 0.7 };
 assert(GF.along < GF.across, 'less shrinkage along the fibres');
 // lesson values the cards show (hedged as "about" in the script)
@@ -476,9 +470,9 @@ const slot = (cue, key) => `<g data-cue="${cue}">${g(key)}</g>`;
 const world = halos + items + g('wfx');
 // the cards: a base without a cue, then one slot per cue, so a named part of a
 // card turns petrol while it is named
-const CUES = ['hygro', 'splay', 'regrind', 'mb', 'semi', 'amorf', 'tg', 'cryst', 'cavity', 'post', 'crack', 'rest', 'hydro', 'over', 'kf', 'abr', 'fibre', 'aniso', 'recy', 'mfi', 'dew', 'meter', 'desiccant'];
+const CUES = ['amorf', 'tg', 'semi', 'cryst', 'cavity', 'post', 'crack', 'abr', 'fibre', 'aniso', 'recy', 'mfi'];
 const hud = g('base') + CUES.map((c) => slot(c, `c-${c}`)).join('') + g('top');
-const svg = slim(`<svg class="iso-svg fp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="">${g('world', world)}${g('hud', hud)}</svg>`);
+export const svg = slim(`<svg class="iso-svg fp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="">${g('world', world)}${g('hud', hud)}</svg>`);
 
 // ---------------------------------------------------------------- cameras: [cx, cy, w] per beat
 // cam(p, w, s): world point p at stage point s, w wide
@@ -493,241 +487,24 @@ const DRY_L = cam([76, -6, 56], 220, [186, 200]);
 const DEW_L = cam([77, DFACE, 50], 120, [186, 205]);
 const METER_L = cam([84, 4, 61], 110, [186, 210]);
 const BARREL_L = cam([-30, YC, 74], 220, [186, 205]);
-const KEYS = [
-  [WHOLE, PRESS_L, PRESS_L, BOTH_L], // s1 how it works
-  [HOP_L, BOTH_L, DEW_L, HOP_L, GLASS_L], // s2 moisture and the dryer
-  [PRESS_L, LOADER_L, PRESS_L, PRESS_L], // s3 splay, regrind, colour
-  [WHOLE, WHOLE], // s4 two families (full card)
-  [WHOLE, WHOLE, WHOLE, WHOLE], // s5 cooling (full card)
-  [WHOLE, WHOLE, WHOLE, WHOLE], // s6 shrinkage (full card)
-  [HOP_L, HOP_L, DRY_L], // s7 what water does
-  [METER_L, METER_L, DRY_L, DRY_L], // s8 measuring and the dryer
-  [BARREL_L, WHOLE, WHOLE, PRESS_L, PRESS_L], // s9 fillers and recyclate
-];
 
-// ---------------------------------------------------------------- the film
-const MAT = 'eng.moulding.materials';
-const POL = 'eng.moulding.polymers';
-const DRY_ = 'eng.moulding.drying';
-const FIL = 'eng.moulding.fillers';
-const spec = {
-  id: 'eng.moulding.materials',
-  title: { nl: 'Van korrel tot smelt', en: 'From pellet to melt' },
-  lessons: [MAT, POL, DRY_, FIL],
-  scenes: [
-    {
-      // v14b: the Basis "how it works" tour, from the bag to the barrel
-      id: 's1', lesson: MAT, level: 1, still: 0.5, title: { nl: 'Van korrel tot product', en: 'From pellet to part' },
-      beats: [
-        { nl: 'Korrels gaan via de trechter de verwarmde cilinder in en smelten.', en: 'Pellets go through the hopper into the heated barrel and melt.', cues: ['hopper', 'barrel'] },
-        { nl: 'Thermoplasten smelten bij warmte en worden weer vast bij afkoelen.', en: 'Thermoplastics melt when heated and set again when cooled.' },
-        { nl: 'Vier veelgebruikte: PP, ABS, PA (nylon) en PC.', en: 'Four common ones: PP, ABS, PA (nylon) and PC.' },
-        { nl: 'Sommige moeten eerst drogen; daarvoor staat de droger naast de pers.', en: 'Some must be dried first; that is what the dryer beside the press is for.', cues: ['dryer', 'air'] },
-      ],
-    },
-    {
-      id: 's2', lesson: MAT, level: 1, still: 0.5, title: { nl: 'Vocht in de korrel', en: 'Moisture in the pellet' },
-      beats: [
-        { nl: 'Een {t:Hygroscopisch|hygroscopische} kunststof trekt water uit de lucht.', en: 'A {t:Hygroscopic|hygroscopic} plastic absorbs water from the air.', cue: { Hygroscopisch: 'hygro' } },
-        { nl: 'Drogen: meestal {n:2} tot {n:4} uur op {n:80} tot {n:120} °C.', en: 'Drying: typically {n:2} to {n:4} hours at {n:80} to {n:120} °C.', cues: ['air', 'desiccant', 'hopper'] },
-        { nl: 'Het {t:Dauwpunt|dauwpunt} zegt hoe droog de lucht is: −{n:40} °C is heel droog.', en: 'The {t:Dew point|dew point} tells how dry the air is: −{n:40} °C is very dry.', cue: { Dauwpunt: 'dew' } },
-        { nl: '{n:12} kg per uur × {n:4} uur drogen = {n:48} kg in de trechter.', en: '{n:12} kg per hour × {n:4} hours of drying = {n:48} kg in the hopper.', cues: ['hopper'], read: { nl: 'trechter {n:50} kg ≥ {n:48} kg', en: 'hopper {n:50} kg ≥ {n:48} kg' } },
-        { nl: 'Leeggelopen, dan {n:20} kg nat erin: in {n:1.7} uur op, nooit {n:4} uur gedroogd.', en: 'Run empty, then {n:20} kg of wet pellets: used in {n:1.7} hours, never dried {n:4} hours.', cues: ['glass'], read: { nl: '{n:20} / {n:12} ≈ {n:1.7} uur', en: '{n:20} / {n:12} ≈ {n:1.7} h' } },
-      ],
-    },
-    {
-      id: 's3', lesson: MAT, level: 1, still: 0.5, title: { nl: 'Splay, maalgoed en kleur', en: 'Splay, regrind and colour' },
-      beats: [
-        { nl: 'Nat materiaal geeft {t:Splay|splay}: zilverstrepen, en zwakke producten.', en: 'Wet material gives {t:Splay|splay}: silver streaks, and weak parts.', cue: { Splay: 'splay' } },
-        { nl: '{t:Maalgoed|Maalgoed} gaat terug in de trechter; klanten staan vaak {n:10} tot {n:25}% toe.', en: '{t:Regrind|Regrind} goes back into the hopper; customers often allow {n:10} to {n:25}%.', cue: { Maalgoed: 'regrind' } },
-        { nl: 'Kleur komt uit {t:Masterbatch|masterbatch}: een paar procent kleurkorrels.', en: 'Colour comes from {t:Masterbatch|masterbatch}: a few percent of colour pellets.', cue: { Masterbatch: 'mb' } },
-        { nl: 'Een kleurwissel betekent spoelen: plan van licht naar donker.', en: 'A colour change means purging: plan from light to dark.' },
-      ],
-    },
-    {
-      id: 's4', lesson: MAT, level: 1, still: 0.5, title: { nl: 'Twee families', en: 'Two families' },
-      beats: [
-        { nl: 'Amorf stolt als glas; {t:Semi-kristallijn|semi-kristallijn} vormt kleine kristallen.', en: 'Amorphous sets like glass; {t:Semi-crystalline|semi-crystalline} forms tiny crystals.', cue: { 'Semi-kristallijn': 'semi' } },
-        { nl: 'Amorf krimpt zo’n {n:0.5}%, semi-kristallijn vaak {n:1} tot {n:2}%.', en: 'Amorphous shrinks about {n:0.5}%, semi-crystalline often {n:1} to {n:2}%.', cues: ['semi'] },
-      ],
-    },
-    {
-      id: 's5', lesson: POL, level: 2, still: 0.5, title: { nl: 'Kluwen of kristal', en: 'Tangle or crystal' },
-      beats: [
-        { nl: 'In een {t:Amorf|amorfe} kunststof blijven de ketens een kluwen.', en: 'In an {t:Amorphous|amorphous} plastic the chains stay a tangle.', cue: { Amorf: 'amorf' } },
-        { nl: 'Boven de {t:Glasovergangstemperatuur|glasovergangstemperatuur} wordt hij zacht: PC rond {n:145} °C.', en: 'Above the {t:Glass transition temperature|glass transition temperature} it softens: PC at about {n:145} °C.', cue: { Glasovergangstemperatuur: 'tg' } },
-        { nl: 'Semi-kristallijn heeft een scherp smeltpunt: PA6 zo’n {n:220} °C.', en: 'Semi-crystalline has a sharp melting point: PA6 about {n:220} °C.', cues: ['semi'] },
-        { nl: 'De {t:Kristalliniteit|kristalliniteit} groeit in een warmere matrijs.', en: 'The {t:Crystallinity|crystallinity} grows in a warmer mould.', cue: { Kristalliniteit: 'cryst' } },
-      ],
-    },
-    {
-      id: 's6', lesson: POL, level: 2, still: 0.5, title: { nl: 'Krimp en de matrijs', en: 'Shrinkage and the mould' },
-      beats: [
-        { nl: 'PP krimpt zo’n {n:1.5}%: voor {n:100} mm wordt de holte {n:101.5} mm.', en: 'PP shrinks about {n:1.5}%: for {n:100} mm the cavity is {n:101.5} mm.', cues: ['cavity'] },
-        { nl: 'ABS krimpt zo’n {n:0.5}%: uit die holte komt {n:101.0} mm, te lang.', en: 'ABS shrinks about {n:0.5}%: that cavity gives {n:101.0} mm, too long.', cues: ['cavity'] },
-        { nl: '{t:Nakrimp|Nakrimp}: na een te koude matrijs krimpt het product dagen door.', en: '{t:Post-shrinkage|Post-shrinkage}: after a too-cold mould the part shrinks for days.', cue: { Nakrimp: 'post' } },
-        { nl: 'Amorf is maatvast, maar gevoelig voor {t:Spanningsscheuren|spanningsscheuren}.', en: 'Amorphous holds its size, but is prone to {t:Stress cracking|stress cracking}.', cue: { Spanningsscheuren: 'crack' } },
-      ],
-    },
-    {
-      id: 's7', lesson: DRY_, level: 3, still: 0.5, title: { nl: 'Wat water aanricht', en: 'What water does' },
-      beats: [
-        { nl: '{t:Restvocht|Restvocht}, typische grens: PC {n:0.02}%, PET {n:0.005}%.', en: '{t:Residual moisture|Residual moisture}, typical limit: PC {n:0.02}%, PET {n:0.005}%.', cue: { Restvocht: 'rest' } },
-        { nl: '{t:Hydrolyse|Hydrolyse}: water knipt in de hete smelt de ketens door.', en: '{t:Hydrolysis|Hydrolysis}: water cuts the chains in the hot melt.', cue: { Hydrolyse: 'hydro' } },
-        { nl: '{t:Overdrogen|Overdrogen} laat PA vergelen: droog op zo’n {n:80} °C.', en: '{t:Over-drying|Over-drying} yellows PA: dry at about {n:80} °C.', cue: { Overdrogen: 'over' } },
-      ],
-    },
-    {
-      id: 's8', lesson: DRY_, level: 3, still: 0.5, title: { nl: 'Meten en de droger', en: 'Measuring and the dryer' },
-      beats: [
-        { nl: 'De {t:Vochtmeter|vochtmeter} weegt, verwarmt en weegt opnieuw.', en: 'The {t:Moisture analyser|moisture analyser} weighs, heats and weighs again.', cue: { Vochtmeter: 'meter' } },
-        { nl: '{n:20.000} g wordt {n:19.994} g: {n:0.03}%, boven de {n:0.02}%.', en: '{n:20.000} g becomes {n:19.994} g: {n:0.03}%, above the {n:0.02}%.', cues: ['meter'], read: { nl: '{n:0.006} g / {n:20} g = {n:0.03}%', en: '{n:0.006} g / {n:20} g = {n:0.03}%' } },
-        { nl: 'Voor PET is er {t:Karl Fischer-titratie|Karl Fischer-titratie}: die meet alleen water.', en: 'For PET there is {t:Karl Fischer titration|Karl Fischer titration}: it measures only water.', cue: { 'Karl Fischer-titratie': 'kf' }, read: { nl: 'PET ≤ {n:0.005}%', en: 'PET ≤ {n:0.005}%' } },
-        { nl: 'Verzadigd {t:Droogmiddel|droogmiddel}: het dauwpunt kruipt omhoog.', en: 'Saturated {t:Desiccant|desiccant}: the dew point creeps up.', cue: { Droogmiddel: 'desiccant' }, cues: ['dew'], read: { nl: 'dauwpunt −{n:40} → −15 °C', en: 'dew point −{n:40} → −15 °C' } },
-      ],
-    },
-    {
-      id: 's9', lesson: FIL, level: 4, still: 0.5, title: { nl: 'Glasvezel en recyclaat', en: 'Glass fibre and recyclate' },
-      beats: [
-        { nl: 'Glasvezel maakt stijf, maar geeft {t:Abrasie|abrasie}: slijtage van schroef en cilinder.', en: 'Glass fibre adds stiffness, but causes {t:Abrasion|abrasion}: wear of screw and barrel.', cue: { Abrasie: 'abr' }, cues: ['barrel'] },
-        { nl: '{t:Vezeloriëntatie|Vezeloriëntatie}: de vezels gaan in de vloeirichting liggen.', en: '{t:Fibre orientation|Fibre orientation}: the fibres line up with the flow.', cue: { Vezeloriëntatie: 'fibre' } },
-        { nl: '{t:Anisotrope krimp|Anisotrope krimp}: zo’n {n:0.3}% in de lengte, {n:0.7}% dwars.', en: '{t:Anisotropic shrinkage|Anisotropic shrinkage}: about {n:0.3}% along, {n:0.7}% across.', cue: { 'Anisotrope krimp': 'aniso' } },
-        { nl: '{t:Recyclaat|Recyclaat} varieert per batch, ook in {t:Smeltindex|smeltindex}.', en: '{t:Recyclate|Recyclate} varies by batch, also in {t:Melt flow index|melt flow index}.', cue: { Recyclaat: 'recy', Smeltindex: 'mfi' } },
-        { nl: 'Vergelijk per stuk, niet per kilo: {n:50} cm³ × {n:1.36} g/cm³ = {n:68} g.', en: 'Compare per part, not per kilo: {n:50} cm³ × {n:1.36} g/cm³ = {n:68} g.', read: { nl: '{n:68} g × € 4,00/kg ≈ € {n:0.272}', en: '{n:68} g × € 4.00/kg ≈ € {n:0.272}' } },
-      ],
-    },
-  ],
-  skip: [],
-};
+export const FILM_CAMS = { WHOLE, PRESS_L, BOTH_L, LOADER_L, HOP_L, GLASS_L, DRY_L, DEW_L, METER_L, BARREL_L };
+export { P, W, H, at, g, near, assert };
 
-// ---------------------------------------------------------------- the narration (v14b)
-// What the voice says, per scene and beat: a fuller explanation than the
-// caption, so the film replaces the lesson text. Same markers; the build checks
-// its terms and numbers against the lessons. Units are written as said (graden,
-// kilo, procent, millimeter); a term is named while its cue is lit.
-const SAY = [
-  [ // s1 from pellet to part
-    { nl: 'Elk spuitgietproduct begint als korrels. Ze vallen uit de trechter in de verwarmde cilinder en smelten daar.',
-      en: 'Every moulded part starts as pellets. They drop from the hopper into the heated barrel and melt there.' },
-    { nl: 'Het zijn thermoplasten: warm worden ze vloeibaar, koud weer vast, keer op keer, net als kaarsvet.',
-      en: 'They are thermoplastics: hot they turn liquid, cold they set again, over and over, like candle wax.' },
-    { nl: 'Vier zie je overal: PP voor doppen en kratten, ABS voor behuizingen, PA of nylon voor sterke delen, PC voor heldere lenzen.',
-      en: 'Four are everywhere: PP for caps and crates, ABS for housings, PA or nylon for strong parts, PC for clear lenses.' },
-    { nl: 'Sommige korrels moeten eerst drogen; daarvoor staat deze droger naast de pers.',
-      en: 'Some pellets must be dried first; that is what this dryer beside the press is for.' },
-  ],
-  [ // s2 moisture in the pellet
-    { nl: 'Een {t:Hygroscopisch|hygroscopische} kunststof, zoals PA, PC, PET of PBT, neemt water op uit de lucht. PP nauwelijks.',
-      en: 'A {t:Hygroscopic|hygroscopic} plastic, such as PA, PC, PET or PBT, absorbs water from the air. PP hardly does.' },
-    { nl: 'De droger blaast droge, warme lucht door de korrels, meestal {n:2} tot {n:4} uur op {n:80} tot {n:120} graden.',
-      en: 'The dryer blows dry, warm air through the pellets, typically {n:2} to {n:4} hours at {n:80} to {n:120} degrees.' },
-    { nl: 'Het display toont het {t:Dauwpunt|dauwpunt}: de temperatuur waarbij het vocht in de lucht zou condenseren. Min {n:40} graden is heel droog.',
-      en: 'The display shows the {t:Dew point|dew point}: the temperature at which the moisture in the air would condense. Minus {n:40} degrees is very dry.' },
-    { nl: 'De pers verbruikt {n:12} kilo per uur en dit nylon droogt {n:4} uur, dus moet er {n:48} kilo in de trechter. Er past {n:50} in.',
-      en: 'The press uses {n:12} kilos an hour and this nylon dries for {n:4} hours, so the hopper must hold {n:48} kilos. It holds {n:50}.' },
-    { nl: 'Loopt hij ’s nachts leeg en gaat er dan {n:20} kilo natte korrels in, dan zijn die in {n:1.7} uur op. Niets heeft {n:4} uur gedroogd: brosse beugels.',
-      en: 'If it runs empty at night and then {n:20} kilos of wet pellets go in, they are used up in {n:1.7} hours. None of it dried {n:4} hours: brittle brackets.' },
-  ],
-  [ // s3 splay, regrind and colour
-    { nl: 'Nat materiaal geeft soms {t:Splay|splay}: zilverstrepen. Erger zijn producten die er goed uitzien en later breken.',
-      en: 'Wet material sometimes gives {t:Splay|splay}: silver streaks. Worse are parts that look fine and break later.' },
-    { nl: 'Via deze inlaat gaat {t:Maalgoed|maalgoed} terug: vermalen aanspuitingen en afkeur. Elke keer door de cilinder verzwakt de kunststof, dus klanten staan vaak {n:10} tot {n:25} procent toe, soms niets.',
-      en: 'Through this inlet {t:Regrind|regrind} goes back in: ground runners and rejects. Each pass through the barrel weakens the plastic, so customers often allow {n:10} to {n:25} percent, sometimes none.' },
-    { nl: 'De kleur komt meestal uit {t:Masterbatch|masterbatch}: geconcentreerde kleurkorrels, er gaat een paar procent bij.',
-      en: 'The colour usually comes from {t:Masterbatch|masterbatch}: concentrated colour pellets, mixed in at a few percent.' },
-    { nl: 'Een kleurwissel betekent spoelen; zwart naar wit duurt lang, dus plan van licht naar donker.',
-      en: 'A colour change means purging; black to white takes long, so plan from light to dark.' },
-  ],
-  [ // s4 two families
-    { nl: 'ABS en PC zijn amorf: ze stollen als glas. PP en PA zijn {t:Semi-kristallijn|semi-kristallijn}: ze vormen bij afkoelen piepkleine kristallen.',
-      en: 'ABS and PC are amorphous: they set like glass. PP and PA are {t:Semi-crystalline|semi-crystalline}: they form tiny crystals as they cool.' },
-    { nl: 'Amorf krimpt zo’n {n:0.5} procent, semi-kristallijn vaak {n:1} tot {n:2} procent en minder gelijkmatig, dus trekt het makkelijker krom.',
-      en: 'Amorphous shrinks about {n:0.5} percent, semi-crystalline often {n:1} to {n:2} percent and less evenly, so it warps more easily.' },
-  ],
-  [ // s5 tangle or crystal
-    { nl: 'In een {t:Amorf|amorfe} kunststof blijven de ketens bij het afkoelen kriskras verstrengeld, zonder scherp smeltpunt.',
-      en: 'In an {t:Amorphous|amorphous} plastic the chains stay tangled at random as it cools, with no sharp melting point.' },
-    { nl: 'Boven de {t:Glasovergangstemperatuur|glasovergangstemperatuur} wordt hij geleidelijk zacht, als warme toffee. Voor PC ligt die rond {n:145} graden.',
-      en: 'Above the {t:Glass transition temperature|glass transition temperature} it softens gradually, like warm toffee. For PC that is around {n:145} degrees.' },
-    { nl: 'Semi-kristallijn heeft wel een scherp smeltpunt, voor PA6 zo’n {n:220} graden. Daaronder stolt hij snel, dus spuit je hem snel in.',
-      en: 'A semi-crystalline plastic does have a sharp melting point, about {n:220} degrees for PA6. Below it, it sets quickly, so you inject it fast.' },
-    { nl: 'Het deel dat kristalliseert heet de {t:Kristalliniteit|kristalliniteit}. Hoe langzamer het product afkoelt, in een warmere matrijs, hoe meer kristallen.',
-      en: 'The share that crystallises is the {t:Crystallinity|crystallinity}. The more slowly the part cools, in a warmer mould, the more crystals grow.' },
-  ],
-  [ // s6 shrinkage and the mould
-    { nl: 'De holte wordt groter gefreesd, met de krimp erbij. PP krimpt zo’n {n:1.5} procent: voor een product van {n:100} millimeter wordt de holte {n:101.5}.',
-      en: 'The cavity is cut larger, by the shrinkage. PP shrinks about {n:1.5} percent: for a {n:100} millimetre part the cavity is {n:101.5}.' },
-    { nl: 'Spuit je in die holte ABS, dat zo’n {n:0.5} procent krimpt, dan wordt het product {n:101.0} millimeter: een millimeter te lang.',
-      en: 'Mould ABS in that cavity, which shrinks about {n:0.5} percent, and the part comes out at {n:101.0} millimetres: a millimetre too long.' },
-    { nl: 'Uit een te koude matrijs groeien de kristallen nog dagen door. Door die {t:Nakrimp|nakrimp} past het product bij de pers wel, en bij de klant niet.',
-      en: 'From a too-cold mould the crystals keep growing for days. Because of that {t:Post-shrinkage|post-shrinkage}, the part fits at the press but not at the customer.' },
-    { nl: 'Amorf krimpt gelijkmatiger. Zijn zwakke plek zijn {t:Spanningsscheuren|spanningsscheuren}: ingevroren spanning plus een schoonmaakmiddel geeft fijne scheurtjes.',
-      en: 'Amorphous shrinks more evenly. Its weak spot is {t:Stress cracking|stress cracking}: frozen-in stress plus a cleaning agent gives fine cracks.' },
-  ],
-  [ // s7 what water does
-    { nl: 'Elke kunststof heeft een grens voor {t:Restvocht|restvocht}, typisch {n:0.02} procent voor PC en {n:0.005} voor PET. Van een kilo is {n:0.02} procent maar {n:0.2} gram.',
-      en: 'Every plastic has a limit for {t:Residual moisture|residual moisture}, typically {n:0.02} percent for PC and {n:0.005} for PET. Of a kilo, {n:0.02} percent is just {n:0.2} grams.' },
-    { nl: 'In PC, PET en PBT geeft water {t:Hydrolyse|hydrolyse}: in de hete smelt knipt het de ketens door. Het product ziet er goed uit, maar is bros.',
-      en: 'In PC, PET and PBT water causes {t:Hydrolysis|hydrolysis}: in the hot melt it cuts the chains. The part looks fine, but is brittle.' },
-    { nl: 'Ook {t:Overdrogen|overdrogen}, te heet of te lang, schaadt: PA vergeelt. Daarom droogt PA op zo’n {n:80} graden, niet op {n:120}.',
-      en: '{t:Over-drying|Over-drying}, too hot or too long, does harm too: PA turns yellow. That is why PA is dried at about {n:80} degrees, not {n:120}.' },
-  ],
-  [ // s8 measuring and the dryer
-    { nl: 'De {t:Vochtmeter|vochtmeter} weegt een monster, verwarmt het en weegt opnieuw. Het gewichtsverlies is het vocht.',
-      en: 'The {t:Moisture analyser|moisture analyser} weighs a sample, heats it and weighs it again. The weight loss is the moisture.' },
-    { nl: 'Een monster PC van {n:20.000} gram weegt daarna {n:19.994}: {n:0.006} gram minder, {n:0.03} procent. Boven de grens van {n:0.02}, dus de lens mag niet draaien.',
-      en: 'A PC sample of {n:20.000} grams then weighs {n:19.994}: {n:0.006} grams less, {n:0.03} percent. Above the {n:0.02} limit, so the lens must not run.' },
-    { nl: 'Voor de lage grens van PET gebruikt het lab {t:Karl Fischer-titratie|Karl Fischer-titratie}, een chemische test die alleen op water reageert.',
-      en: 'For PET’s low limit, the lab uses {t:Karl Fischer titration|Karl Fischer titration}, a chemical test that reacts only to water.' },
-    { nl: 'Het {t:Droogmiddel|droogmiddel} in de torens haalt het water uit de lucht en wordt om beurten geregenereerd. Raakt het verzadigd, dan kruipt het dauwpunt omhoog, naar min vijftien. Check ook temperatuur, luchtdebiet en droogtijd.',
-      en: 'The {t:Desiccant|desiccant} in the towers takes the water out of the air and is regenerated in turn. Once it is saturated, the dew point creeps up, to minus fifteen. Check temperature, airflow and drying time too.' },
-  ],
-  [ // s9 glass fibre and recyclate
-    { nl: 'Glasvezel maakt een kunststof veel stijver; GF30 bevat er {n:30} procent van. Maar het glas slijpt schroef, cilinder en matrijs: {t:Abrasie|abrasie}.',
-      en: 'Glass fibre makes a plastic much stiffer; GF30 holds {n:30} percent of it. But the glass wears screw, barrel and mould: {t:Abrasion|abrasion}.' },
-    { nl: 'Bij het vullen gaan de vezels vanaf het aanspuitpunt in de stroming liggen: de {t:Vezeloriëntatie|vezeloriëntatie}.',
-      en: 'While the mould fills, the fibres line up with the flow from the gate: the {t:Fibre orientation|fibre orientation}.' },
-    { nl: 'In de vloeirichting krimpt het product veel minder dan dwars, zo’n {n:0.3} tegen {n:0.7} procent. Die {t:Anisotrope krimp|anisotrope krimp} laat het kromtrekken, dus het aanspuitpunt bepaalt hoe.',
-      en: 'Along the flow the part shrinks much less than across it, about {n:0.3} against {n:0.7} percent. That {t:Anisotropic shrinkage|anisotropic shrinkage} makes it warp, so the gate decides how.' },
-    { nl: '{t:Recyclaat|Recyclaat} is kunststof uit afval, opnieuw tot korrels gemaakt. De {t:Smeltindex|smeltindex}, hoe makkelijk de smelt vloeit, verschilt per batch. Vraag dus de spreiding, niet alleen het gemiddelde.',
-      en: '{t:Recyclate|Recyclate} is plastic made from waste, pelletised again. The {t:Melt flow index|melt flow index}, how easily the melt flows, differs per batch. So ask for the spread, not just the average.' },
-    { nl: 'Vergelijk per stuk, niet per kilo, want de dichtheid telt mee. Een beugel van {n:50} kubieke centimeter, dichtheid {n:1.36}, weegt {n:68} gram; bij vier euro per kilo zo’n {n:0.272} euro.',
-      en: 'Compare per part, not per kilo, because density counts. A {n:50} cubic centimetre bracket at a density of {n:1.36} weighs {n:68} grams; at four euros a kilo that is about {n:0.272} euros.' },
-  ],
-];
-spec.scenes.forEach((s, si) => {
-  if (!SAY[si] || SAY[si].length !== s.beats.length) throw new Error(`narration: scene ${si + 1} needs ${s.beats.length} lines`);
-  s.beats.forEach((b, bi) => { b.say = SAY[si][bi]; });
-});
-
-// Scene lengths from the captions (reading pace with some air), then reduced
-// motion: each beat's still sits late in that beat, where the stage has drawn
-// what the beat names.
-const C = { W, H, WIN, PEL, KEYS, DRYER, SHRINK, CAVITY, ABS_PART, SAMPLE, LOSS, MOIST, BRACKET, GRAMS, GF, FACTS, HX, YC, IN_Z, OUT_Z, H_R, GLASS };
-{
-  spec.scenes.forEach((s) => { s.dur = 10; });
-  const pre = resolveFilm(spec, await allLessons());
-  pre.scenes.forEach((s, si) => {
-    const words = Math.max(...['nl', 'en'].map((lang) => wordsOf(s.beats.map((b) => b.text[lang]).join(' '))));
-    spec.scenes[si].dur = Math.ceil(minSceneDur(words) + 2.2 * s.beats.length);
-  });
-  C.dur = spec.scenes.map((s) => s.dur);
-  const again = resolveFilm(spec, await allLessons());
-  again.scenes.forEach((s, si) => {
-    const st = beatStarts(s, 'nl').map((t) => t / s.dur);
-    spec.scenes[si].beats.forEach((b, bi) => {
-      const a = st[bi];
-      const e = bi + 1 < st.length ? st[bi + 1] : 1;
-      b.still = Math.round((a + 0.8 * (e - a)) * 1000) / 1000;
-    });
-  });
+// ---------------------------------------------------------------- page script
+const lean = (src) => src.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('//')).join('\n');
+export function stageScriptOf(ownStage, { keys, dur }) {
+  const LIB = lean(readFileSync(join(HERE, 'stage-lib.js'), 'utf8'));
+  const OWN = lean(readFileSync(ownStage, 'utf8'));
+  const WARP = readFileSync(join(HERE, '../_kit/audio-warp.js'), 'utf8');
+  const C = { W, H, WIN, PEL, KEYS: keys, dur, DRYER, SHRINK, CAVITY, ABS_PART, SAMPLE, LOSS, MOIST, BRACKET, BRACKET_PP, GRAMS, GF, FACTS, HX, YC, IN_Z, OUT_Z, H_R, GLASS };
+  const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C)};\nconst W = ${W}, H = ${H};\n`;
+  const RUNJ = ['timeline.mjs', 'player-runtime.js'].map((f) => readFileSync(join(HERE, '../_kit', f), 'utf8')).join('\n');
+  const kit = shake(kitScript(), `${LIB}\n${OWN}\n${WARP}\n${RUNJ}`);
+  return `${kit.prelude}${kit.body}\n${preamble}${WARP}\n${LIB}\n${OWN}`;
 }
 
-// ---------------------------------------------------------------- page script and styles
-const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C)};\nconst W = ${W}, H = ${H};\n`;
-const stageScript = kitScript() + '\n' + preamble + readFileSync(join(HERE, '../_kit/audio-warp.js'), 'utf8') + '\n' + readFileSync(join(HERE, 'stage.js'), 'utf8');
-
-const css = `
+export const css = `
 .iso{--dr-glass:#06161A;--dr-screen:#06161A;--dr-lcd:#8FC3CF;--dr-seg:#2A4A4A;--dr-pel:#7C9289;--dr-wet:#5C9FAE;--dr-water:#8FC3CF;--dr-yellow:#C9B26A;--dr-mb:#E4DDCC}
 .iso[data-theme="light"]{--dr-glass:#E4DCC9;--dr-screen:#1E3328;--dr-lcd:#BFD6D8;--dr-seg:#C2C3B2;--dr-pel:#7D877A;--dr-wet:#276F81;--dr-water:#276F81;--dr-yellow:#B08F2A;--dr-mb:#1E3328}
 .dr-card{fill:var(--anatomy-face);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linejoin:round}
@@ -767,16 +544,32 @@ const css = `
 .fp-solid{opacity:1}
 `;
 
-const label = {
-  nl: 'De achterkant van een spuitgietpers: de cilinder met verwarmingsbanden, de trechtervoet en daarop een droogtrechter met kijkglas en een laadkop met een inlaat voor maalgoed. Naast de pers een droogmiddeldroger op wielen met twee droogmiddeltorens, een filter, een dauwpuntdisplay en een vochtmeter, en slangen voor droge en vochtige lucht. Daarover kaarten met een vochtige korrel, splay, maalgoed en masterbatch, de moleculen van amorfe en semi-kristallijne kunststoffen, krimp en de holtemaat, restvocht en hydrolyse, de vochtmeting, glasvezels in de stroming, recyclaat en de prijs per stuk.',
-  en: 'The rear of an injection moulding press: the barrel with heater bands, the feed throat and on it a drying hopper with a sight glass and a loader with a regrind inlet. Beside the press a desiccant dryer on castors with two desiccant towers, a filter, a dew-point display and a moisture analyser, and hoses for dry and moist air. Over it cards with a moist pellet, splay, regrind and masterbatch, the molecules of amorphous and semi-crystalline plastics, shrinkage and the cavity size, residual moisture and hydrolysis, the moisture reading, glass fibres in the flow, recyclate and the price per part.',
-};
-
-const { data } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
-
-if (process.argv.includes('--audit')) {
-  console.log(auditReport(data));
-  const bad = [...svg.matchAll(/ d="([^"]*)"/g)].filter(([, d]) => /NaN|undefined|Infinity|object/.test(d));
-  if (bad.length) throw new Error(`${bad.length} static paths with NaN or undefined`);
-  console.log(`static drawing: ${(svg.length / 1024).toFixed(1)} KB, no NaN in any path`);
+// ---------------------------------------------------------------- building a film
+// Scene lengths from the words (the captions are readable, the narration fits at about 2.7 words a second); each
+// beat's reduced-motion still sits late in that beat, where the stage has drawn what the beat names. Then the page.
+const plainWords = (src) => wordsOf(src.replace(/\{[tn]:([^{}|]*)(\|([^{}]*))?\}/g, (m, a, b, c) => c || a));
+export async function buildFilm(spec, { keys, label, stage, audit = false }) {
+  for (const s of spec.scenes) {
+    const cap = Math.max(...['nl', 'en'].map((l) => s.beats.reduce((a, b) => a + plainWords(b[l]), 0)));
+    const nar = s.beats.reduce((a, b) => a + plainWords(b.say.nl), 0);
+    s.dur = Math.ceil(Math.max(minSceneDur(cap + 6), nar / 2.7));
+  }
+  const again = resolveFilm(spec, await allLessons());
+  again.scenes.forEach((s, si) => {
+    const st = beatStarts(s, 'nl').map((t) => t / s.dur);
+    spec.scenes[si].beats.forEach((b, bi) => {
+      const a = st[bi];
+      const e = bi + 1 < st.length ? st[bi + 1] : 1;
+      b.still = Math.round((a + 0.8 * (e - a)) * 1000) / 1000;
+    });
+  });
+  const script = stageScriptOf(stage, { keys, dur: spec.scenes.map((s) => s.dur) });
+  const { data } = await defineFilm(spec, { svg, script, css, kitCss: k.ISO_CSS, label });
+  if (audit) {
+    console.log(auditReport(data));
+    const bad = [...svg.matchAll(/ d="([^"]*)"/g)].filter(([, d]) => /NaN|undefined|Infinity|object/.test(d));
+    if (bad.length) throw new Error(`${bad.length} static paths with NaN or undefined`);
+    console.log(`static drawing: ${(svg.length / 1024).toFixed(1)} KB, no NaN in any path`);
+  }
+  return data;
 }

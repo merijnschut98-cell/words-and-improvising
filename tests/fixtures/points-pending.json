@@ -25,7 +25,6 @@
     "eng.mechanics.heattreat",
     "eng.mechanics.load",
     "eng.mechanics.tensile",
-    "eng.moulding.materials",
     "eng.power.air",
     "eng.power.drives",
     "eng.power.hydraulics",
