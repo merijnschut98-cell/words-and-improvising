@@ -175,7 +175,7 @@ export default {
       said: 'What engineers say: “Keep that bearing, don’t bin it. I want to see the track before anyone says what caused it.”',
       recall: [
         {
-          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all. It is the second failure of that pump this year, and nobody was hurt. By the trigger rules, what applies?',
+          q: 'A pump failure stops a non-bottleneck unit for 3 hours and costs €6,000 in all; the site’s cost trigger is €10,000. It is the second failure of that pump this year, and nobody was hurt. By the trigger rules, what applies?',
           options: ['An RCFA is due: a repeat failure is a trigger by itself', 'No RCFA: it costs less than €10,000', 'No RCFA: it did not stop a bottleneck for more than four hours', 'Wait for a third failure: the trigger needs three in a year'],
           answer: 'An RCFA is due: a repeat failure is a trigger by itself',
           why: 'The triggers are a safety event, a cost above the agreed amount, a bottleneck stop over four hours, or any repeat failure. Cost and stop time stay below the limits here, but a repeat failure triggers an RCFA by itself.',

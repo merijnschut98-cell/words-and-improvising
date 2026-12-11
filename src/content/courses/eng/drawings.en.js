@@ -255,7 +255,7 @@ export default {
           why: '(1,500 + 300) / 360 = 1,800 / 360 = 5 weeks.',
         },
         {
-          q: 'An ECN says effectivity “immediate”, but 3,000 old parts sit in stock, in work in progress and at the supplier. What is the best question to ask?',
+          q: 'An ECN says effectivity “immediate”, but 3,000 old parts are still around. What is the best question to ask?',
           options: ['Which revision letter will the next change to this part get?', 'Who checked stock, work in progress and the supplier’s drawing copy?', 'Which engineer signed the ECR for this change?', 'Is the new part number free in the supplier’s ERP system?'],
           answer: 'Who checked stock, work in progress and the supplier’s drawing copy?',
           why: 'Effectivity is a decision, not a default: the old parts in stock, in progress and at the supplier decide what “immediate” costs and what must be reworked.',
@@ -546,7 +546,7 @@ export default {
         },
         {
           q: 'A spec is 50.00 ±0.05 and the expanded measurement uncertainty U is 0.01. Under ISO 14253-1, which reading proves that a supplier’s part conforms?',
-          options: ['Any reading inside the spec itself: 49.95 to 50.05', 'A reading inside the spec narrowed by U: 49.96 to 50.04', 'A reading inside the spec widened by U: 49.94 to 50.06', 'A reading right on 50.00, the middle of the spec'],
+          options: ['Any reading inside the spec itself: 49.95 to 50.05', 'A reading inside the spec narrowed by U: 49.96 to 50.04', 'A reading inside the spec widened by U: 49.94 to 50.06', 'A reading inside the spec, provided the gauge was calibrated'],
           answer: 'A reading inside the spec narrowed by U: 49.96 to 50.04',
           why: 'The decision rule narrows the spec by the uncertainty at both limits, the guard band: 50.05 − 0.01 = 50.04 and 49.95 + 0.01 = 49.96. A reading in between proves conformity; one just inside the spec does not.',
         },

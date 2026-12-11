@@ -175,7 +175,7 @@ export default {
       said: 'Wat engineers zeggen: “Bewaar dat lager, gooi het niet weg. Ik wil de loopbaan zien voordat iemand zegt wat de oorzaak was.”',
       recall: [
         {
-          q: 'Een pompstoring legt een niet-knelpuntunit 3 uur stil en kost in totaal €6.000. Het is de tweede storing van die pomp dit jaar en niemand raakte gewond. Wat geldt volgens de triggerregels?',
+          q: 'Een pompstoring legt een niet-knelpuntunit 3 uur stil en kost in totaal €6.000; de kostentrigger van de site is €10.000. Het is de tweede storing van die pomp dit jaar en niemand raakte gewond. Wat geldt volgens de triggerregels?',
           options: ['Een RCFA is nodig: een herhaalstoring is zelf al een trigger', 'Geen RCFA: het kost minder dan €10.000', 'Geen RCFA: het legde geen knelpunt langer dan vier uur stil', 'Wacht op een derde storing: de trigger vraagt er drie in een jaar'],
           answer: 'Een RCFA is nodig: een herhaalstoring is zelf al een trigger',
           why: 'De triggers zijn een veiligheidsincident, kosten boven het afgesproken bedrag, een knelpuntstop van meer dan vier uur, of elke herhaalstoring. Kosten en stilstand blijven hier onder de grens, maar een herhaalstoring is zelf al een trigger voor een RCFA.',

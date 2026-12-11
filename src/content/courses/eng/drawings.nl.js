@@ -255,7 +255,7 @@ export default {
           why: '(1.500 + 300) / 360 = 1.800 / 360 = 5 weken.',
         },
         {
-          q: 'Een ECN zegt ingangsmoment “direct”, maar er liggen 3.000 oude delen in voorraad, in onderhanden werk en bij de leverancier. Wat is de beste vraag?',
+          q: 'Een ECN zegt ingangsmoment “direct”, maar er zijn nog 3.000 oude delen. Wat is de beste vraag?',
           options: ['Welke revisieletter krijgt de volgende wijziging van dit deel?', 'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?', 'Welke engineer tekende de ECR voor deze wijziging?', 'Is het nieuwe artikelnummer vrij in het ERP-systeem van de leverancier?'],
           answer: 'Wie heeft voorraad, onderhanden werk en de tekeningkopie van de leverancier gecheckt?',
           why: 'Het ingangsmoment is een besluit, geen standaard: de oude delen in voorraad, onderhanden werk en bij de leverancier bepalen wat “direct” kost en wat nagewerkt moet worden.',
@@ -546,7 +546,7 @@ export default {
         },
         {
           q: 'Een spec is 50,00 ±0,05 en de uitgebreide meetonzekerheid U is 0,01. Welke meting bewijst volgens ISO 14253-1 dat het deel van de leverancier conform is?',
-          options: ['Een meting waar dan ook binnen de spec zelf: 49,95 tot 50,05', 'Een meting binnen de spec versmald met U: 49,96 tot 50,04', 'Een meting binnen de spec verbreed met U: 49,94 tot 50,06', 'Een meting op 50,00, het midden van de spec'],
+          options: ['Een meting waar dan ook binnen de spec zelf: 49,95 tot 50,05', 'Een meting binnen de spec versmald met U: 49,96 tot 50,04', 'Een meting binnen de spec verbreed met U: 49,94 tot 50,06', 'Een meting binnen de spec, mits het meetmiddel gekalibreerd was'],
           answer: 'Een meting binnen de spec versmald met U: 49,96 tot 50,04',
           why: 'De beslisregel versmalt de spec met de onzekerheid aan beide grenzen, de beschermband: 50,05 − 0,01 = 50,04 en 49,95 + 0,01 = 49,96. Een meting daartussen bewijst conformiteit; een meting net binnen de spec niet.',
         },
