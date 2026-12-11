@@ -102,12 +102,10 @@ export default {
       said: 'Wat engineers zeggen: “De helft van de drukval in dat skid zit in de onderdelen. Tel eerst de bochten en kijk naar die klepafsluiter voordat je een grotere pomp koopt.”',
       recall: [
         {
-          q: 'Water (dichtheid 1.000 kg/m³) stroomt met 1,5 m/s door 50 m leiding met een binnenmaat van 0,05 m. De wrijvingsfactor f is 0,025. Wat is volgens Darcy–Weisbach de wrijvingsdrukval, in bar?',
-          number: 0.28,
-          tolerance: 0.01,
-          unit: 'bar',
-          hint: 'Reken eerst ρ × v² / 2 uit, vermenigvuldig dan met f en met L / D; 100.000 Pa is 1 bar.',
-          why: 'ρ × v² / 2 = 1.000 × 1,5² / 2 = 1.125 Pa; L / D = 50 / 0,05 = 1.000; 0,025 × 1.000 × 1.125 = 28.125 Pa = 0,28 bar.',
+          q: 'Water stroomt door een leiding en de snelheid verdubbelt, met dezelfde leiding en dezelfde wrijvingsfactor. Wat gebeurt er met de wrijvingsdrukval?',
+          options: ['Hij verdubbelt', 'Hij wordt vier keer zo groot', 'Hij wordt acht keer zo groot', 'Hij stijgt met de helft'],
+          answer: 'Hij wordt vier keer zo groot',
+          why: 'De drukval bevat v², dus een verdubbelde snelheid maakt hem vier keer zo groot. Een verdubbelde lengte zou hem maar verdubbelen.',
         },
         {
           q: 'Een glucosestroop stroomt laminair door een leiding bij een getal van Reynolds van 800. Wat is de wrijvingsfactor f?',
@@ -185,12 +183,10 @@ export default {
           why: 'Debiet = Kv × √Δp = 25 × √4 = 25 × 2 = 50 m³ per uur.',
         },
         {
-          q: 'Een snel sluitende klep zet water dat met 1,5 m/s stroomt stil in een lange stalen leiding. Neem een dichtheid van 1.000 kg/m³ en een golfsnelheid van 1.200 m/s. Hoe groot is volgens Joukowsky de drukstoot, in bar?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'bar',
-          hint: 'Vermenigvuldig dichtheid, golfsnelheid en snelheidsverandering tot Pa; 100.000 Pa is 1 bar.',
-          why: '1.000 × 1.200 × 1,5 = 1.800.000 Pa = 18 bar.',
+          q: 'Een snel sluitende klep zet water stil in een lange stalen leiding. Wat maakt de drukstoot volgens de vergelijking van Joukowsky groter?',
+          options: ['De klep langzaam in plaats van snel sluiten', 'Van een stalen naar een kunststof leiding overstappen', 'Water stilzetten dat met een hogere snelheid stroomt', 'Een lichtere vloeistof dan water stilzetten'],
+          answer: 'Water stilzetten dat met een hogere snelheid stroomt',
+          why: 'Drukstoot = dichtheid × golfsnelheid × snelheidsverandering, dus een grotere snelheidsverandering geeft een grotere stoot. Kunststof leiding heeft een tragere golf, een lichtere vloeistof een lagere dichtheid, en langzaam sluiten dempt de stoot.',
         },
         {
           q: 'In een drukprofiel geeft een vuilfilter 0,9 bar drukval bij ontwerpdebiet. Het datablad geeft 0,2 bar als het schoon is. Wat concludeer je?',
@@ -260,12 +256,10 @@ export default {
           why: '(50 / 65)⁵ = 0,769⁵ = 0,269, dus zo’n 26,9% van de oude drukval.',
         },
         {
-          q: 'Een leiding heeft 0,8 bar meer wrijvingsdrukval dan nodig bij 50 m³ per uur. Het rendement van net tot water is 60% en hij draait 8.000 uur per jaar. Hoeveel elektriciteit kost die extra drukval, in kWh per jaar?',
-          number: 14815,
-          tolerance: 150,
-          unit: 'kWh',
-          hint: 'Druk in Pa maal debiet in m³ per seconde geeft watt; deel door het rendement en vermenigvuldig met de uren.',
-          why: '80.000 Pa × 50 / 3.600 m³/s = 1.111 W; / 0,6 = 1.852 W; × 8.000 uur = 14.815 kWh per jaar.',
+          q: 'Een leiding heeft 0,8 bar meer wrijvingsdrukval dan nodig bij 50 m³ per uur. Welke twee dingen heb je naast de drukval en het debiet nodig om de jaarlijkse elektriciteitskosten van die extra drukval in te schatten?',
+          options: ['Het rendement van net tot water en de uren per jaar', 'De leidinglengte en de wrijvingsfactor van de leiding', 'Het getal van Reynolds en de ruwheid van de leidingwand', 'De aanschafprijs van de leiding en van de pomp'],
+          answer: 'Het rendement van net tot water en de uren per jaar',
+          why: 'Drukval × debiet geeft hydraulische watt. Delen door het rendement van net tot water (vaak 50 tot 70%) geeft elektrische watt, en vermenigvuldigen met de bedrijfsuren geeft kWh per jaar.',
         },
         {
           q: 'Waarom verschuift een hogere stroomprijs de economische leidingdiameter?',
@@ -553,12 +547,10 @@ export default {
           why: '15 / 25 = 0,60 = 60%.',
         },
         {
-          q: 'Een pomp neemt 30 kW elektriciteit op en levert 150 m³ per uur. Wat is zijn specifiek pompenergieverbruik, in kWh per m³?',
-          number: 0.2,
-          tolerance: 0.005,
-          unit: 'kWh/m³',
-          hint: 'Neem de energie die in één uur verbruikt wordt en deel die door het volume dat in dat uur verpompt wordt.',
-          why: '30 kW × 1 uur = 30 kWh per uur; 30 / 150 = 0,2 kWh per m³.',
+          q: 'Een pomp draait al jaren op 30 kW en 150 m³ per uur. Nu neemt hij nog steeds 30 kW op, maar levert hij maar 120 m³ per uur. Wat laat zijn specifiek pompenergieverbruik (kWh per m³) zien?',
+          options: ['Het is gedaald: de pomp gebruikt minder energie per uur', 'Het is gestegen: dezelfde energie verplaatst nu minder water', 'Het is gelijk gebleven, omdat het opgenomen vermogen gelijk is', 'Het is niet te bepalen: daarvoor heb je eerst het BEP-debiet nodig'],
+          answer: 'Het is gestegen: dezelfde energie verplaatst nu minder water',
+          why: 'Specifiek pompenergieverbruik is de energie van een uur gedeeld door het volume dat in dat uur verpompt wordt. Dezelfde 30 kWh verplaatst nu 120 in plaats van 150 m³, dus het stijgt van 0,20 naar 0,25 kWh per m³: een afwijking om uit te zoeken.',
         },
         {
           q: 'Een waaier wordt 5% kleiner afgedraaid. Met de vuistregels (vermogen schaalt bij kleine stappen met de diameter tot de derde): met hoeveel zakt het vermogen ongeveer?',
@@ -628,12 +620,10 @@ export default {
           why: 'Q = U × A × ΔT = 0,8 × 50 × 60 = 2.400 W = 2,4 kW.',
         },
         {
-          q: 'Een kale stoomleiding van 25 m verliest zo’n 500 W per meter en is 8.000 uur per jaar in bedrijf. Isolatie verlaagt het verlies met 90%. Hoeveel warmte bespaart isolatie, in kWh per jaar?',
-          number: 90000,
-          tolerance: 1000,
-          unit: 'kWh',
-          hint: 'Verlies per meter maal meters geeft watt; maal uren geeft energie; isolatie haalt het grootste deel weg.',
-          why: '25 × 500 W = 12.500 W = 12,5 kW; × 8.000 uur = 100.000 kWh; 90% daarvan is 90.000 kWh per jaar.',
+          q: 'Een kale stoomleiding verliest zo’n 500 W per meter zolang hij heet is, en isolatie verlaagt dat verlies met ongeveer 90%. De leiding draait nu 4.000 uur per jaar in plaats van 8.000. Wat gebeurt er met de jaarlijkse warmtebesparing door isolatie?',
+          options: ['Ze halveert: de besparing is het vermeden vermogen maal de bedrijfsuren', 'Ze blijft gelijk, want het verlies per meter is gelijk', 'Ze daalt met ongeveer 90%, het deel dat isolatie weghaalt', 'Ze stijgt, want een leiding die uit staat koelt en warmt vaker op'],
+          answer: 'Ze halveert: de besparing is het vermeden vermogen maal de bedrijfsuren',
+          why: 'Bespaarde energie = vermeden vermogen × bedrijfsuren. Half zoveel uren geeft de helft van de besparing, wat het verlies per meter ook is.',
         },
         {
           q: 'Welk van deze materialen geleidt warmte het slechtst?',
@@ -769,12 +759,10 @@ export default {
       said: 'Wat engineers zeggen: “U is een vijfde gezakt sinds de laatste reiniging, en het is hetzelfde platenpakket. Koop geen koelmachine, plan een CIP.”',
       recall: [
         {
-          q: 'Een tegenstroomwisselaar heeft een temperatuurverschil van 40 °C aan het ene eind en 10 °C aan het andere. Wat is de LMTD, in °C?',
-          number: 21.6,
-          tolerance: 0.2,
-          unit: '°C',
-          hint: 'Trek de twee eindverschillen van elkaar af en deel door de natuurlijke logaritme van hun verhouding.',
-          why: '(40 − 10) / ln(40 / 10) = 30 / 1,386 = 21,6 °C.',
+          q: 'Een tegenstroomwisselaar heeft een temperatuurverschil van 40 °C aan het ene eind en 10 °C aan het andere. Hoe verhoudt zijn LMTD zich tot het gewone gemiddelde van 25 °C?',
+          options: ['Hoger dan 25 °C: het logaritmisch gemiddelde leunt naar het grote verschil', 'Lager dan 25 °C: het logaritmisch gemiddelde leunt naar het kleine verschil', 'Gelijk aan 25 °C: het logaritmisch gemiddelde is het gewone gemiddelde', 'Gelijk aan 10 °C: het logaritmisch gemiddelde volgt het kleinste verschil'],
+          answer: 'Lager dan 25 °C: het logaritmisch gemiddelde leunt naar het kleine verschil',
+          why: 'LMTD = (40 − 10) / ln(40 / 10) = 30 / 1,386 = 21,6 °C. Hij ligt onder het gewone gemiddelde van 25 °C, net als in het voorbeeld van de les (18,2 tegenover 20).',
         },
         {
           q: 'Een wisselaar moet 500 kW overdragen. Verwacht U = 2.500 W per m² per °C en een LMTD van 20 °C. Hoeveel oppervlak is er nodig, in m²?',
@@ -851,12 +839,10 @@ export default {
           why: '(68 − 5) / (75 − 5) = 63 / 70 = 0,90 = 90%.',
         },
         {
-          q: 'Een pasteur verwarmt 4 kg melk per seconde (cp 3,9 kJ per kg per °C) van 5 °C naar 75 °C met 90% regeneratie. Hoeveel warmte moet de verwarmer nog leveren, in kW?',
-          number: 109.2,
-          tolerance: 1,
-          unit: 'kW',
-          hint: 'Zoek eerst de temperatuur na de regeneratie; de verwarmer levert alleen de rest van de stijging.',
-          why: 'Na de regeneratie: 5 + 0,9 × 70 = 68 °C. Verwarmer: 4 × 3,9 × (75 − 68) = 4 × 3,9 × 7 = 109,2 kW.',
+          q: 'Een pasteur heeft 90% regeneratie, rauwe melk van 5 °C en een pasteurisatietemperatuur van 75 °C. Welk deel van de temperatuurstijging moet de verwarmer nog leveren?',
+          options: ['De eerste 10% van de stijging, van 5 tot 12 °C', 'De laatste 10% van de stijging, van 68 tot 75 °C', '90% van de stijging, van 5 tot 68 °C', 'De hele stijging van 5 tot 75 °C: regeneratie verandert de verwarmerslast niet'],
+          answer: 'De laatste 10% van de stijging, van 68 tot 75 °C',
+          why: '90% regeneratie dekt 90% van de stijging van 70 °C, van 5 tot 68 °C. De verwarmer levert alleen de laatste 10%, van 68 tot 75 °C.',
         },
         {
           q: 'Waarom reinig je een vervuilende verwarmer niet zo zelden mogelijk?',
@@ -988,12 +974,10 @@ export default {
       said: 'Wat engineers zeggen: “Die vacuümpomp draait op leidingwater recht het riool in. Hang hem aan het torencircuit en stop met dubbel betalen.”',
       recall: [
         {
-          q: 'Een koeltoren laat 100 m³ water per uur rondgaan (100.000 kg) en koelt dat 8 °C af. Neem cp 4,2 kJ per kg per °C en 2.400 kJ om 1 kg te verdampen, en neem aan dat alle warmte via verdamping weggaat. Hoeveel water verdampt er, in m³ per uur?',
-          number: 1.4,
-          tolerance: 0.05,
-          unit: 'm³/h',
-          hint: 'Afgevoerde warmte per uur gedeeld door de warmte om één kg te verdampen geeft kg per uur.',
-          why: '100.000 × 4,2 × 8 = 3.360.000 kJ per uur; / 2.400 = 1.400 kg per uur = 1,4 m³ per uur.',
+          q: 'Een koeltoren koelt zijn circulatiewater 12 °C af in plaats van 6 °C, bij hetzelfde debiet. Wat gebeurt er met de verdamping?',
+          options: ['Ze blijft gelijk: ze volgt het debiet, niet de afkoeling', 'Ze verdubbelt: ongeveer 2% van het circulatiewater in plaats van 1%', 'Ze halveert: een groter bereik heeft minder water nodig', 'Ze stijgt een beetje: de meeste warmte gaat met de lucht mee'],
+          answer: 'Ze verdubbelt: ongeveer 2% van het circulatiewater in plaats van 1%',
+          why: 'Een kg verdampen kost ongeveer 2.400 kJ, en een toren verliest ruwweg 1% van zijn water per 6 °C afkoeling. Een dubbel bereik voert dubbel zoveel warmte af, dus verdampt er dubbel zoveel water.',
         },
         {
           q: 'Een koeltoren verdampt 3 m³ per uur en draait op een indikkingsfactor van 4. Hoeveel spui heeft hij nodig, in m³ per uur?',
@@ -1064,12 +1048,10 @@ export default {
       said: 'Wat engineers zeggen: “We lozen de helft van ons condensaat omdat er in één leiding product zou kunnen zitten. Zet op die leiding een geleidbaarheidsmeter en haal de rest naar huis.”',
       recall: [
         {
-          q: 'Een ton stoom maken kost 2.400 MJ warmte. Het ketelrendement is 80% en aardgas bevat 31,65 MJ per m³. Hoeveel gas kost een ton stoom, in m³?',
-          number: 94.8,
-          tolerance: 1,
-          unit: 'm³',
-          hint: 'Deel de warmte per ton door het ketelrendement, en dan door de energie in één m³ gas.',
-          why: '2.400 / 0,80 = 3.000 MJ gas; 3.000 / 31,65 = 94,8 m³.',
+          q: 'Welke drie getallen bepalen de gaskosten van een ton stoom uit een gasgestookte ketel?',
+          options: ['Stoomdruk, leidinglengte en het aantal condenspotten', 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs', 'Condensretour, waterprijs en de gebruikte chemicaliën', 'Ketelgrootte, bedrijfsuren en het aantal ketels'],
+          answer: 'Toegevoegde warmte per kg, ketelrendement en brandstofprijs',
+          why: 'De kosten volgen uit de warmte die het water moet opnemen (warmte in de stoom min warmte in het voedingswater), het ketelrendement en de brandstofprijs: zo’n 2.445 MJ per ton, ofwel 2.780 MJ gas bij 88%.',
         },
         {
           q: 'Een fabriek heeft 400 condenspotten die al vier jaar niemand getest heeft. Met de onderkant van de DOE-marge van 15 tot 30% defect: hoeveel kapotte potten verwacht je minstens?',
@@ -1147,12 +1129,10 @@ export default {
           why: '60.000 × €0,15 = €9.000 per jaar; 18.000 / 9.000 = 2 jaar.',
         },
         {
-          q: 'De energiebaseline van een fabriek is: energie = 120.000 kWh per maand + 300 kWh per ton. Volgende maand maakt ze 1.500 ton. Welk energieverbruik verwacht de baseline, in kWh?',
-          number: 570000,
-          tolerance: 1000,
-          unit: 'kWh',
-          hint: 'Tel het vaste deel op bij het variabele deel: kWh per ton maal tonnen.',
-          why: '120.000 + 300 × 1.500 = 120.000 + 450.000 = 570.000 kWh.',
+          q: 'Een fabriek legt haar energiebaseline vast als energie = vast deel + variabel deel × ton. Een lekcampagne haalt persluchtlekken weg die de hele dag liepen, ongeacht de productie. Welk deel van de baseline moet dalen?',
+          options: ['Het variabele deel, de kWh per ton', 'Het vaste deel, de basislast', 'Het vaste en het variabele deel, met hetzelfde aandeel', 'Geen van beide: de besparing zie je in het totale verbruik'],
+          answer: 'Het vaste deel, de basislast',
+          why: 'Lekken lopen ongeacht de productie, dus ze zitten in het vaste deel, de basislast. Een daling daar is zichtbaar; een daling in het totale verbruik kan door een drukkere maand verborgen raken.',
         },
         {
           q: 'Welke locatie valt onder de Nederlandse energiebesparingsplicht?',
