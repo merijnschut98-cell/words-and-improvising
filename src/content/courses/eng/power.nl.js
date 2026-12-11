@@ -15,17 +15,53 @@ export default {
           why: 'Energie = vermogen × tijd = 15 kW × 8 uur = 120 kWh.',
         },
       ],
-      teach: [
-        'Vermogen (power) is hoe snel je energie verbruikt, in watt (W) of kilowatt (kW, 1.000 W). Energie is vermogen × tijd, in kWh (kilowattuur). Een motor die 8 uur 15 kW trekt, verbruikt 120 kWh.\n\nDe energierekening rekent in kWh; de netaansluiting en piekkosten gaan over kW. Die twee door elkaar halen is de meest gemaakte fout in energiegesprekken.',
-        'Rendement is nuttige output gedeeld door input. Een motor met 93% rendement zet 93% van zijn elektrische input om in asvermogen; de rest wordt warmte. Verliezen vermenigvuldigen zich in een keten: motor 93%, tandwielkast 95%, pomp 70% geeft 0,93 × 0,95 × 0,70 = 62% van stopcontact tot water.\n\nDe zwakste schakel weegt dus het zwaarst: een slecht gekozen pomp verspilt meer dan een topmotor ooit kan besparen.',
-        'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor. Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
-        'De arbeidsfactor (cos φ) zegt welk deel van de stroom nuttig werk doet; de rest gaat alleen heen en weer om het magnetisch veld van de motor op te bouwen. Een vol belaste motor haalt zo’n 0,8 à 0,9; een licht belaste zakt daar ver onder, met ook een lager rendement.\n\nEen lage arbeidsfactor betekent meer stroom voor hetzelfde werk, dus dikkere kabels en grotere transformatoren. Sommige netcontracten rekenen dat blindvermogen extra af; condensatoren die de veldstroom ter plekke leveren, lossen het op (niveau 3).',
-        'Op het typeplaatje, het metalen plaatje op de behuizing, staat het nominaal vermogen (rated power), en dat is het mechanisch vermogen aan de as, niet de elektrische input, plus spanning, stroom, toerental, arbeidsfactor en rendementsklasse.\n\nIn de praktijk draaien veel motoren ver onder hun nominaal vermogen, vaak op de helft of minder. Een stroomtang (clamp meter) om één kabel geeft in seconden de echte stroom. Noemt iemand “kW”, vraag dan: asvermogen of opgenomen vermogen, nominaal of gemeten?',
+      parts: [
+        {
+          id: 'kwh',
+          title: 'Vermogen en energie',
+          teach: [
+            'Vermogen (power) is hoe snel je energie verbruikt, in watt (W) of kilowatt (kW, 1.000 W). Energie is vermogen × tijd, in kWh (kilowattuur). Een motor die 8 uur 15 kW trekt, verbruikt 120 kWh.\n\nDe energierekening rekent in kWh; de netaansluiting en piekkosten gaan over kW. Die twee door elkaar halen is de meest gemaakte fout in energiegesprekken.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'chain',
+          title: 'Rendement in een keten',
+          teach: [
+            'Rendement is nuttige output gedeeld door input. Een motor met 93% rendement zet 93% van zijn elektrische input om in asvermogen; de rest wordt warmte. Verliezen vermenigvuldigen zich in een keten: motor 93%, tandwielkast 95%, pomp 70% geeft 0,93 × 0,95 × 0,70 = 62% van stopcontact tot water.\n\nDe zwakste schakel weegt dus het zwaarst: een slecht gekozen pomp verspilt meer dan een topmotor ooit kan besparen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een koelwaterpomp moet 11 kW hydraulisch vermogen (het vermogen dat echt in het water gaat) leveren zolang hij draait, 6.000 uur per jaar. De pomp haalt 70% rendement, de motor 92%.\n\nSamen is dat 0,70 × 0,92, zo’n 64%, dus de pomp neemt 17,1 kW elektrisch op: 102.600 kWh per jaar, zo’n €15.400 bij €0,15 per kWh, waarschijnlijk meer dan de pomp heeft gekost.\n\nEen pomp van 80% in plaats van 70% neemt zo’n 15 kW op: ongeveer 13.000 kWh en €2.000 per jaar minder. Rendement is een lopende kostenpost, geen detail op een datasheet.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'phases',
+          title: 'Draaistroom',
+          teach: [
+            'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor. Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'factor',
+          title: 'De arbeidsfactor',
+          teach: [
+            'De arbeidsfactor (cos φ) zegt welk deel van de stroom nuttig werk doet; de rest gaat alleen heen en weer om het magnetisch veld van de motor op te bouwen. Een vol belaste motor haalt zo’n 0,8 à 0,9; een licht belaste zakt daar ver onder, met ook een lager rendement.\n\nEen lage arbeidsfactor betekent meer stroom voor hetzelfde werk, dus dikkere kabels en grotere transformatoren. Sommige netcontracten rekenen dat blindvermogen extra af; condensatoren die de veldstroom ter plekke leveren, lossen het op (niveau 3).',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'plate',
+          title: 'Het typeplaatje',
+          teach: [
+            'Op het typeplaatje, het metalen plaatje op de behuizing, staat het nominaal vermogen (rated power), en dat is het mechanisch vermogen aan de as, niet de elektrische input, plus spanning, stroom, toerental, arbeidsfactor en rendementsklasse.\n\nIn de praktijk draaien veel motoren ver onder hun nominaal vermogen, vaak op de helft of minder. Een stroomtang (clamp meter) om één kabel geeft in seconden de echte stroom. Noemt iemand “kW”, vraag dan: asvermogen of opgenomen vermogen, nominaal of gemeten?',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een koelwaterpomp moet 11 kW hydraulisch vermogen (het vermogen dat echt in het water gaat) leveren zolang hij draait, 6.000 uur per jaar. De pomp haalt 70% rendement, de motor 92%.\n\nOpgenomen vermogen: 11 / (0,70 × 0,92) = 17,1 kW. Energie per jaar: 17,1 × 6.000 = 102.600 kWh. Bij €0,15 per kWh is dat zo’n €15.400 per jaar, waarschijnlijk meer dan de pomp heeft gekost.\n\nEen pomp met 80% in plaats van 70% zou 11 / (0,80 × 0,92) = 14,9 kW nodig hebben: zo’n 13.000 kWh en €2.000 per jaar minder. Rendement is een lopende kostenpost, geen detail op een datasheet.',
-      },
       said: 'Wat engineers zeggen: “Het is een motor van vijftien kW, maar hij trekt er maar negen. Dat is negen kW, geen vijftien, en met een belabberde cos phi.”',
       recall: [
         {
@@ -37,26 +73,42 @@ export default {
           why: '22 kW × 4.000 uur = 88.000 kWh per jaar.',
         },
         {
-          q: 'Een driefasemotor trekt 50 A bij 400 V met een arbeidsfactor van 0,8. Met P = √3 × U × I × cos φ (√3 ≈ 1,732): welk elektrisch vermogen neemt hij op, in kW?',
-          number: 27.7,
-          tolerance: 0.3,
-          unit: 'kW',
-          hint: 'Vermenigvuldig de vier factoren; de uitkomst is in watt, dus deel door 1.000 voor kW.',
-          why: '1,732 × 400 × 50 × 0,8 = 27.713 W, ongeveer 27,7 kW.',
+          q: 'Een driefasemotor trekt 50 A bij 400 V. Je wilt weten hoeveel kW hij opneemt. Wat heb je daarvoor nog nodig, naast de spanning en de stroom?',
+          options: ['Het toerental en het aantal polen van de motor', 'Het rendement van de motor en de netfrequentie', 'De arbeidsfactor en de factor √3 voor drie fasen', 'Het nominaal vermogen van het typeplaatje en de omgevingstemperatuur'],
+          answer: 'De arbeidsfactor en de factor √3 voor drie fasen',
+          why: 'Het vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor. Zonder arbeidsfactor weet je niet welk deel van de stroom nuttig werk doet.',
         },
         {
-          q: 'Een aandrijfketen heeft een motor met 95% rendement en een tandwielkast met 90%. Wat is het totale rendement van de keten, in procent?',
-          number: 85.5,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Verliezen in een keten vermenigvuldigen zich: vermenigvuldig de twee rendementen als decimalen.',
-          why: '0,95 × 0,90 = 0,855, dus 85,5%.',
+          q: 'Een aandrijfketen heeft een motor van 96%, een tandwielkast van 94% en een pomp van 65% rendement. Hoe verhoudt het rendement van de hele keten zich tot dat van de pomp?',
+          options: ['Het is ongeveer gelijk, want de pomp is de zwakste schakel en bepaalt de keten', 'Het ligt hoger, want motor en tandwielkast maken het verlies van de pomp deels goed', 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich', 'Het ligt midden tussen de drie, ongeveer op het gemiddelde'],
+          answer: 'Het ligt lager, want de verliezen van de drie onderdelen vermenigvuldigen zich',
+          why: 'Rendementen in een keten vermenigvuldigen zich, dus het geheel ligt altijd onder de zwakste schakel: hier zo’n 59% tegen 65% voor de pomp.',
         },
         {
           q: 'Op het typeplaatje van een motor staat 30 kW. Wat betekent dat getal?',
           options: ['Het elektrisch vermogen dat hij altijd opneemt', 'Het nominale mechanische vermogen aan de as', 'Het piekvermogen bij het aanlopen', 'Zijn jaarlijkse energieverbruik in kWh'],
           answer: 'Het nominale mechanische vermogen aan de as',
           why: 'Motoren worden opgegeven in asvermogen; het opgenomen elektrisch vermogen is hoger door de verliezen.',
+        },
+        {
+          q: 'Welke uitspraken over de arbeidsfactor kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een hogere arbeidsfactor betekent dat de motor zelf minder energie verliest', 'Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor verlaagt het toerental van de motor', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
+          answers: ['Hij zegt welk deel van de stroom nuttig werk doet', 'Een licht belaste motor heeft meestal een lagere arbeidsfactor dan een vol belaste', 'Een lage arbeidsfactor betekent meer stroom voor hetzelfde nuttige werk'],
+          why: 'De arbeidsfactor gaat over de stroom, niet over het rendement of het toerental. Een lage factor betekent meer stroom, dus dikkere kabels en grotere transformatoren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['kW', 'Hoe snel je energie verbruikt'],
+            ['kWh', 'Hoeveel energie je in totaal verbruikt'],
+            ['Rendement', 'Nuttige output gedeeld door input'],
+            ['Typeplaatje', 'Toont het nominale asvermogen van de motor'],
+          ],
+          why: 'Vermogen en energie zijn niet hetzelfde; rendement en typeplaatje vertellen hoeveel van de input echt als asvermogen overblijft.',
         },
       ],
       situation: {
@@ -91,26 +143,59 @@ export default {
           why: 'Een deel van de basislast is nodig (koeling, IT, veiligheid); de rest zijn vaak compressoren, ventilatoren en machines die aan blijven staan.',
         },
       ],
-      teach: [
-        'Begin met het belastingprofiel: het elektriciteitsverbruik per kwartier over een paar weken, uit de meter van de aansluiting of de eigen meters. Drie dingen springen eruit: de basislast, het vermogen als er niks gemaakt wordt; de pieken; en hoe het verbruik met de output meebeweegt.\n\nDe basislast is vaak verrassend hoog, en een deel ervan is te vermijden: compressoren die lekken voeden, afzuiging, verwarming en machines die stationair draaien.',
-        'Energie (kWh) en piekvermogen (kW) worden apart betaald. In Nederland betalen grotere aansluitingen de netbeheerder, het bedrijf dat de lokale kabels beheert, voor het gecontracteerd transportvermogen: het maximale aantal kW dat voor de aansluiting is afgesproken. Daarnaast betalen ze voor de maandpiek, het hoogste kwartier van elke maand.\n\nEén onhandig kwartier, maandagochtend alle grote machines tegelijk aan, kan die kosten voor de hele maand bepalen.',
-        'Netcongestie betekent dat het lokale net vol is: de netbeheerder kan op drukke momenten niet meer vermogen transporteren. In veel Nederlandse regio’s is extra kW soms jarenlang gewoon niet beschikbaar.\n\nGespreid opstarten, een batterij of grote verbruikers om beurten schakelen kan een fabriek binnen haar gecontracteerd vermogen houden. Netbeheerders bieden sommige klanten nu ook flexibele contracten: alleen capaciteit op bepaalde uren, tegen een lager tarief.',
-        'Meet de energie-intensiteit: energie per product, in kWh per ton, per stuk of per m³. Dan wordt energie van overhead een procesgetal waar teams op kunnen sturen.\n\nVergelijk ploegen, producten en lijnen; het verschil tussen de beste en de slechtste runs laat meestal de eerste besparingen zien. Een scherpe vraag: “Waarom gebruikte de nachtploeg 20% meer per ton?”',
-        'De gebruikelijke volgorde: uitzetten wat niet nodig is (stationair draaien, weekenden), lekken en verliezen oplossen (perslucht, stoom), terugschroeven wat te hoog staat (druk, temperatuur, toerental), warmte terugwinnen, en pas dan nieuwe installaties kopen.\n\nWarmte elektrificeren met warmtepompen, die laagwaardige warmte opwaarderen tot een bruikbare temperatuur, of elektrische ketels is hét transitieonderwerp, en experts discussiëren over het tempo: het scheelt CO₂, maar vraagt kW die het net misschien niet heeft. Eerst de vraag verkleinen maakt de nieuwe installatie, en de aansluiting die ze nodig heeft, kleiner.',
+      parts: [
+        {
+          id: 'profile',
+          title: 'Het belastingprofiel',
+          teach: [
+            'Begin met het belastingprofiel: het elektriciteitsverbruik per kwartier over een paar weken, uit de meter van de aansluiting of de eigen meters. Drie dingen springen eruit: de basislast, het vermogen als er niks gemaakt wordt; de pieken; en hoe het verbruik met de output meebeweegt.\n\nDe basislast is vaak verrassend hoog, en een deel ervan is te vermijden: compressoren die lekken voeden, afzuiging, verwarming en machines die stationair draaien.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'peak',
+          title: 'Piekvermogen en kWh',
+          teach: [
+            'Energie (kWh) en piekvermogen (kW) worden apart betaald. In Nederland betalen grotere aansluitingen de netbeheerder, het bedrijf dat de lokale kabels beheert, voor het gecontracteerd transportvermogen: het maximale aantal kW dat voor de aansluiting is afgesproken. Daarnaast betalen ze voor de maandpiek, het hoogste kwartier van elke maand.\n\nEén onhandig kwartier, maandagochtend alle grote machines tegelijk aan, kan die kosten voor de hele maand bepalen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'congestion',
+          title: 'Netcongestie',
+          teach: [
+            'Netcongestie betekent dat het lokale net vol is: de netbeheerder kan op drukke momenten niet meer vermogen transporteren. In veel Nederlandse regio’s is extra kW soms jarenlang gewoon niet beschikbaar.\n\nGespreid opstarten, een batterij of grote verbruikers om beurten schakelen kan een fabriek binnen haar gecontracteerd vermogen houden. Netbeheerders bieden sommige klanten nu ook flexibele contracten: alleen capaciteit op bepaalde uren, tegen een lager tarief.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'intensity',
+          title: 'kWh per product',
+          teach: [
+            'Meet de energie-intensiteit: energie per product, in kWh per ton, per stuk of per m³. Dan wordt energie van overhead een procesgetal waar teams op kunnen sturen.\n\nVergelijk ploegen, producten en lijnen; het verschil tussen de beste en de slechtste runs laat meestal de eerste besparingen zien. Een scherpe vraag: “Waarom gebruikte de nachtploeg 20% meer per ton?”',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'order',
+          title: 'De volgorde van aanpak',
+          teach: [
+            'De gebruikelijke volgorde: uitzetten wat niet nodig is (stationair draaien, weekenden), lekken en verliezen oplossen (perslucht, stoom), terugschroeven wat te hoog staat (druk, temperatuur, toerental), warmte terugwinnen, en pas dan nieuwe installaties kopen.\n\nWarmte elektrificeren met warmtepompen, die laagwaardige warmte opwaarderen tot een bruikbare temperatuur, of elektrische ketels is hét transitieonderwerp, en experts discussiëren over het tempo: het scheelt CO₂, maar vraagt kW die het net misschien niet heeft. Eerst de vraag verkleinen maakt de nieuwe installatie, en de aansluiting die ze nodig heeft, kleiner.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een fabriek trekt 1.200 kW tijdens productie, twee ploegen, vijf dagen per week: 80 uur. De andere 88 uur van de week trekt ze nog 400 kW zonder iets te maken. Dat is zo’n 96.000 kWh in productie-uren tegen 35.200 kWh zonder productie: 27% van alle energie gaat op terwijl er niks gemaakt wordt.\n\nEen nachtelijke ronde vindt compressoren, afzuiging en twee ovens op stand-by. Als de helft van die 400 kW uit kan, scheelt dat zo’n 880.000 kWh per jaar, ruwweg €132.000 bij €0,15 per kWh, zonder enige investering.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een fabriek trekt 1.200 kW tijdens productie, twee ploegen, vijf dagen per week: 80 uur. De andere 88 uur van de week trekt ze 400 kW zonder iets te maken. Per week: 1.200 × 80 = 96.000 kWh in productie-uren en 400 × 88 = 35.200 kWh zonder productie, dus 27% van alle energie gaat op terwijl er niks gemaakt wordt.\n\nEen nachtelijke ronde vindt compressoren, afzuiging en twee ovens op stand-by. Als de helft van die 400 kW uit kan: 200 × 88 × 50 weken = 880.000 kWh, zo’n €132.000 per jaar bij €0,15, zonder enige investering.',
-      },
       said: 'Wat engineers zeggen: “Voordat we het over een warmtepomp hebben: kijk eens naar zondag. Vierhonderd kW en niemand in het gebouw.”',
       recall: [
         {
-          q: 'Een fabriek trekt 100 uur per week zonder productie een constante basislast van 300 kW. Hoeveel energie kost dat per week, in kWh?',
-          number: 30000,
-          tolerance: 10,
-          unit: 'kWh/week',
-          hint: 'Vermenigvuldig de basislast met de uren zonder productie.',
-          why: '300 kW × 100 uur = 30.000 kWh per week.',
+          q: 'Een fabriek draait in het weekend, als er niets gemaakt wordt, nog op een flinke basislast. Waar vind je het snelst een aanwijzing waar die vandaan komt?',
+          options: ['In het gecontracteerd transportvermogen van de aansluiting', 'In de maandpiek van het hoogste kwartier van vorige maand', 'Bij een ronde buiten productietijd, om te zien wat nog aan staat', 'In de kWh per ton van de afgelopen maand'],
+          answer: 'Bij een ronde buiten productietijd, om te zien wat nog aan staat',
+          why: 'De basislast is vaak vermijdbaar: compressoren die lekken voeden, afzuiging en machines op stand-by. Een ronde buiten productietijd laat dat in een uur zien.',
         },
         {
           q: 'Een lijn verbruikt in één week 45.000 kWh en maakt die week 300 ton product. Wat is het energieverbruik per ton, in kWh per ton?',
@@ -131,6 +216,21 @@ export default {
           options: ['Allereerst nieuwe, zuinige installaties kopen', 'Uitzetten, verliezen oplossen, dan investeren', 'Beginnen met zonnepanelen op het dak', 'Eén keer per jaar meten en jaren vergelijken'],
           answer: 'Uitzetten, verliezen oplossen, dan investeren',
           why: 'Eerst uitzetten, verliezen oplossen, terugschroeven en warmte terugwinnen: de goedkope maatregelen verkleinen de vraag, zodat een latere investering kleiner kan.',
+        },
+        {
+          q: 'Welke uitspraken over piekvermogen en kWh kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Zonnepanelen op het dak verlagen het gecontracteerd transportvermogen vanzelf', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen', 'De netbeheerder rekent kWh af, het vermogen in kW speelt daarbij geen rol', 'Het gecontracteerd transportvermogen past zich aan het verbruik van de maand aan'],
+          answers: ['De piekkosten gaan over het hoogste kwartier van de maand, niet over het jaargemiddelde', 'Een onhandig kwartier met veel machines tegelijk kan de kosten van de hele maand bepalen'],
+          why: 'Energie in kWh en piekvermogen in kW worden apart betaald. Het hoogste kwartier bepaalt de piekkosten, en gespreid opstarten haalt die piek omlaag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een energieonderzoek op volgorde.',
+          kind: 'order',
+          items: ['Het belastingprofiel van een paar weken ophalen', 'De basislast en de pieken benoemen', 'Een nachtronde doen en uitzetten wat niet nodig is', 'Pas daarna kijken of een investering nog nodig is'],
+          why: 'Eerst meten en begrijpen, dan de goedkope maatregelen, en pas daarna investeren in nieuwe installaties.',
         },
       ],
       situation: {
@@ -165,28 +265,61 @@ export default {
           why: 'De stroom schaalt met 1 / arbeidsfactor: 1 / 0,8 = 1,25, dus 25% meer stroom voor hetzelfde nuttige vermogen.',
         },
       ],
-      teach: [
-        'Achter één meter zitten drie soorten vermogen. Werkelijk vermogen (active power), in kW, doet het werk. Blindvermogen, in kvar (kilovoltampère reactief), gaat alleen heen en weer om de magnetische velden van motoren en transformatoren op te bouwen. Schijnbaar vermogen (apparent power), in kVA, is wat kabels en transformatoren moeten dragen.\n\nSamen vormen ze een rechthoekige driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA. Bij 0,8 vraagt 100 kW 125 kVA, waarvan 75 kvar blind.',
-        'Een lage arbeidsfactor komt van licht belaste asynchrone motoren, bijna lege transformatoren, lasapparaten en oudere verlichting. Een gewone frequentieregelaar trekt bij 50 Hz weinig blindstroom, maar zijn pulserende stroom verlaagt de totale arbeidsfactor via harmonischen, vervormde golven (het volgende niveau van het onderwerp aandrijvingen).\n\nWat je ziet: een fabriek waar de kVA op de hoofdmeter flink boven de kW ligt, en een transformator die warm loopt terwijl de kW bescheiden lijken.',
-        'In Nederland verwacht de netcode (sinds 21 februari 2026 de Systeemcode elektriciteit 2026, artikel 2.19) dat een aansluiting haar arbeidsfactor tussen 0,85 inductief en 1,0 houdt, tenzij de aansluitovereenkomst iets anders zegt. Daarbuiten rekent de netbeheerder het extra blindverbruik af per kvarh: het tarievenblad 2025 van Stedin noemde bijvoorbeeld €0,017 per kvarh.\n\nZie dat als voorbeeld en check het blad van je eigen netbeheerder. Vaak zit de grotere kostenpost verborgen: kVA vreet transformator- en kabelcapaciteit, en in een congestiegebied is die ruimte schaars.',
-        'De gebruikelijke oplossing is een condensatorbank (capacitor bank): condensatoren die de blindstroom ter plekke leveren, zodat het net dat niet hoeft te doen. Een automatische bank schakelt trappen bij en af als de belasting verandert; een vaste condensator bij één grote motor is de simpele variant.\n\nBereken hem met de tangens van de hoek (tan φ): benodigde kvar = kW × (tan φ nu − tan φ doel). Compenseer niet te veel: een capacitieve arbeidsfactor valt buiten die band, verhoogt de spanning en kan ook worden afgerekend.',
-        'Condensatoren en frequentieregelaars bijten elkaar. De condensatoren en de transformator vormen een resonantiekring, en als die in de buurt van de 5e harmonische (250 Hz) van veel regelaars ligt, schieten de stromen op: zekeringen springen en condensatoren zwellen op.\n\nEen gesperde condensatorbank (detuned capacitor bank, ook verstemde compensatie) heeft per trap een smoorspoel (reactor) in serie, die hem afstemt onder 250 Hz, vaak op zo’n 189 Hz. De scherpe vraag voordat iemand koopt: welke harmonischen staan er op ons net, en is de bank gesperd?',
+      parts: [
+        {
+          id: 'triangle',
+          title: 'Drie soorten vermogen',
+          teach: [
+            'Achter één meter zitten drie soorten vermogen. Werkelijk vermogen (active power), in kW, doet het werk. Blindvermogen, in kvar (kilovoltampère reactief), gaat alleen heen en weer om de magnetische velden van motoren en transformatoren op te bouwen. Schijnbaar vermogen (apparent power), in kVA, is wat kabels en transformatoren moeten dragen.\n\nSamen vormen ze een rechthoekige driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA. Bij 0,8 vraagt 100 kW 125 kVA, waarvan 75 kvar blind.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'causes',
+          title: 'Waar een lage factor vandaan komt',
+          teach: [
+            'Een lage arbeidsfactor komt van licht belaste asynchrone motoren, bijna lege transformatoren, lasapparaten en oudere verlichting. Een gewone frequentieregelaar trekt bij 50 Hz weinig blindstroom, maar zijn pulserende stroom verlaagt de totale arbeidsfactor via harmonischen, vervormde golven (het volgende niveau van het onderwerp aandrijvingen).\n\nWat je ziet: een fabriek waar de kVA op de hoofdmeter flink boven de kW ligt, en een transformator die warm loopt terwijl de kW bescheiden lijken.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'code',
+          title: 'Netcode en capaciteit',
+          teach: [
+            'In Nederland verwacht de netcode (sinds 21 februari 2026 de Systeemcode elektriciteit 2026, artikel 2.19) dat een aansluiting haar arbeidsfactor tussen 0,85 inductief en 1,0 houdt, tenzij de aansluitovereenkomst iets anders zegt. Daarbuiten rekent de netbeheerder het extra blindverbruik af per kvarh: het tarievenblad 2025 van Stedin noemde bijvoorbeeld €0,017 per kvarh.\n\nZie dat als voorbeeld en check het blad van je eigen netbeheerder. Vaak zit de grotere kostenpost verborgen: kVA vreet transformator- en kabelcapaciteit, en in een congestiegebied is die ruimte schaars.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bank',
+          title: 'De condensatorbank',
+          teach: [
+            'De gebruikelijke oplossing is een condensatorbank (capacitor bank): condensatoren die de blindstroom ter plekke leveren, zodat het net dat niet hoeft te doen. Een automatische bank schakelt trappen bij en af als de belasting verandert; een vaste condensator bij één grote motor is de simpele variant.\n\nBereken hem met de tangens van de hoek (tan φ): benodigde kvar = kW × (tan φ nu − tan φ doel). Compenseer niet te veel: een capacitieve arbeidsfactor valt buiten die band, verhoogt de spanning en kan ook worden afgerekend.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'detune',
+          title: 'Condensatoren en regelaars',
+          teach: [
+            'Condensatoren en frequentieregelaars bijten elkaar. De condensatoren en de transformator vormen een resonantiekring, en als die in de buurt van de 5e harmonische (250 Hz) van veel regelaars ligt, schieten de stromen op: zekeringen springen en condensatoren zwellen op.\n\nEen gesperde condensatorbank (detuned capacitor bank, ook verstemde compensatie) heeft per trap een smoorspoel (reactor) in serie, die hem afstemt onder 250 Hz, vaak op zo’n 189 Hz. De scherpe vraag voordat iemand koopt: welke harmonischen staan er op ons net, en is de bank gesperd?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een kunststoffabriek trekt gemiddeld 600 kW bij een arbeidsfactor van 0,78; haar transformator van 1.000 kVA loopt warm en er komt een nieuwe lijn. De netbeheerder rekent blindverbruik af. Het doel is 0,95. De transformator draagt nu zo’n 769 kVA; bij 0,95 zou dat zo’n 632 kVA zijn, dus zo’n 138 kVA ruimte voor de nieuwe lijn. Daarvoor is een bank van zo’n 280 kvar nodig. De helft van de belasting zit op frequentieregelaars.',
+            ask: 'Wat voor bank specificeer je, en wat doe je eerst?',
+            reveal: 'Een gesperde bank van zo’n 300 kvar in automatische trappen: met de helft van de belasting op regelaars is een gewone bank te riskant, want die kan met de harmonischen in resonantie raken.\n\nEerst komt een week netkwaliteitsmetingen, om te zien welke harmonischen er op het net staan. De winst zit niet alleen in de besparing op blindverbruik, maar vooral in de 138 kVA transformatorruimte voor de nieuwe lijn.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kunststoffabriek trekt gemiddeld 600 kW bij een arbeidsfactor van 0,78; haar transformator van 1.000 kVA loopt warm en er komt een nieuwe lijn. De netbeheerder rekent blindverbruik af. Het doel is 0,95. Tan φ is 0,80 bij 0,78 en 0,33 bij 0,95. De helft van de belasting zit op frequentieregelaars.',
-        ask: 'Wat is het schijnbaar vermogen nu en bij 0,95, hoeveel condensatorvermogen is nodig, en wat voor bank specificeer je?',
-        reveal: 'Nu 600 / 0,78 = 769 kVA; bij 0,95 is het 600 / 0,95 = 632 kVA: zo’n 138 kVA transformatorcapaciteit vrij voor de nieuwe lijn.\n\nCondensatorvermogen: 600 × (0,80 − 0,33) = zo’n 284 kvar, dus een bank van ongeveer 300 kvar in automatische trappen.\n\nMet de helft van de belasting op regelaars moet het een gesperde bank zijn, en eerst komt een week netkwaliteitsmetingen.',
-      },
       said: 'Wat elektriciens zeggen: “Zet daar niet zomaar een condensatorbank neer. Met al die regelaars gaat hij resoneren op de vijfde. Gesperd, en eerst meten.”',
       recall: [
         {
-          q: 'Een belasting neemt 80 kW werkelijk vermogen op bij een arbeidsfactor van 0,8. Welk schijnbaar vermogen dragen de kabels en de transformator, in kVA?',
-          number: 100,
-          tolerance: 1,
-          unit: 'kVA',
-          hint: 'De arbeidsfactor is kW / kVA, dus deel het werkelijk vermogen door de arbeidsfactor.',
-          why: '80 / 0,8 = 100 kVA.',
+          q: 'Een transformator van 1.000 kVA loopt warm, terwijl de meter 640 kW toont. Wat verklaart dat het beste?',
+          options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan de kW', 'De kW-meter loopt achter, dus de echte kW zijn hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% belast is'],
+          answer: 'Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan de kW',
+          why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator.',
         },
         {
           q: 'Een fabriek betaalt maar weinig voor blindverbruik. Waarom kan haar lage arbeidsfactor in een congestiegebied toch tellen?',
@@ -195,18 +328,35 @@ export default {
           why: 'Kabels en transformatoren dragen kVA, geen kW; blindstroom neemt ruimte in die het net misschien niet kan uitbreiden.',
         },
         {
-          q: 'Een belasting van 500 kW draait met een arbeidsfactor van 0,75 (tan φ = 0,882). Het doel is 0,95 (tan φ = 0,329). Met kvar = kW × (tan φ nu − tan φ doel): hoeveel condensatorvermogen is nodig, in kvar?',
-          number: 276.5,
-          tolerance: 3,
-          unit: 'kvar',
-          hint: 'Neem eerst het verschil van de twee tan φ-waarden, en vermenigvuldig dan met het werkelijk vermogen.',
-          why: '500 × (0,882 − 0,329) = 500 × 0,553 = 276,5 kvar.',
+          q: 'Een fabriek wil haar arbeidsfactor verbeteren van 0,75 naar 0,95. Waar hangt het benodigde condensatorvermogen vooral van af?',
+          options: ['Van het toerental van de motoren en hun aantal polen', 'Van het aantal motoren en de leeftijd van de transformator', 'Van de netspanning en de lengte van de kabels', 'Van het werkelijk vermogen in kW en het verschil tussen de tan φ nu en die van het doel'],
+          answer: 'Van het werkelijk vermogen in kW en het verschil tussen de tan φ nu en die van het doel',
+          why: 'De benodigde kvar = kW × (tan φ nu − tan φ doel): het werkelijk vermogen en het gevraagde verschil in hoek bepalen de bank.',
         },
         {
           q: 'Een fabriek met veel frequentieregelaars heeft een condensatorbank waarvan steeds de zekeringen springen. Wat is de waarschijnlijkste oorzaak?',
           options: ['De bank is te klein voor de belasting van de fabriek', 'De netfrequentie verloopt in de loop van de dag', 'De motoren zijn overbelast in de nachtploeg', 'Resonantie met harmonischen: niet gesperd'],
           answer: 'Resonantie met harmonischen: niet gesperd',
           why: 'Condensatoren en transformator resoneren rond de 5e of 7e harmonische; een gesperde bank legt die resonantie eronder.',
+        },
+        {
+          q: 'Welke van deze belastingen veroorzaken een lage arbeidsfactor? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een dikkere kabel naar de hoofdverdeler', 'Licht belaste asynchrone motoren', 'Transformatoren die bijna leeg lopen', 'Een hoog rendement van de motoren', 'Lasapparaten', 'Oudere verlichting'],
+          answers: ['Licht belaste asynchrone motoren', 'Transformatoren die bijna leeg lopen', 'Lasapparaten', 'Oudere verlichting'],
+          why: 'Alles waarvan het magnetische veld veel stroom vraagt voor weinig nuttig werk drukt de arbeidsfactor: lichte motoren, lege transformatoren, lasapparaten en oudere verlichting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke eenheid aan wat hij voorstelt.',
+          kind: 'match',
+          pairs: [
+            ['kW', 'Werkelijk vermogen: doet het werk'],
+            ['kvar', 'Blindvermogen: bouwt alleen magnetische velden op'],
+            ['kVA', 'Schijnbaar vermogen: wat kabels en transformatoren dragen'],
+          ],
+          why: 'De drie vormen een driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA.',
         },
       ],
       situation: {
@@ -240,28 +390,61 @@ export default {
           why: 'Energie beweegt mee met de productie; zonder baseline die voor volume corrigeert, zegt die 10% niets over het project.',
         },
       ],
-      teach: [
-        'ISO 50001 is de norm voor een energiemanagementsysteem: dezelfde plan-do-check-act-cirkel als ISO 9001, toegepast op energie. Het begint met een energiebeoordeling (energy review) die het significant energieverbruik (significant energy use) vindt: de paar gebruikers die domineren, zoals compressoren, ovens en koelmachines (chillers).\n\nPer gebruiker legt het indicatoren, een baseline, doelen en actieplannen vast. Het certificaat aan de muur zegt dat de cirkel bestaat; het bewijst niet dat het verbruik daalde.',
-        'De kWh per ton uit de les over energie misleidt als een fabriek een basislast heeft. In een rustige maand wordt de basislast over minder ton verdeeld, dus stijgt de kWh per ton terwijl niemand slechter werkte.\n\nEen EnPI (energieprestatie-indicator) die als model is opgezet, werkt beter: energie = vast deel + helling × productie (de rechte lijn uit Pompen, stroming en warmte), met regressie gefit op bijvoorbeeld 12 maanden. ISO 50006 geeft richtlijnen. Voeg de buitentemperatuur als graaddagen (degree days) toe waar verwarmen of koelen meetelt.',
-        'De energiebaseline is dat model voor een referentieperiode. Voor elke latere maand voorspelt het hoeveel energie de fabriek onder de omstandigheden van die maand zou hebben gebruikt. De besparing is het voorspelde verbruik min het werkelijke: vermeden energie.\n\nDat werkt alleen als het model past. Praktijkmensen kijken hoe goed het de referentiedata verklaart, en velen willen een R² (het deel van de variatie dat het model verklaart) van ruwweg 0,75 of meer voordat ze erop vertrouwen.',
-        'Meten en verifiëren (M&V) is de methode om een besparing aan te tonen. Het IPMVP-protocol kent vier opties: A meet de belangrijkste parameter en schat de rest; B meet alles bij het project, met een eigen tussenmeter (submeter); C gebruikt de hoofdmeter van de locatie; D gebruikt een gekalibreerde simulatie.\n\nOptie C werkt alleen als de besparing boven de normale ruis van de meter uitsteekt, vaak genoemd: meer dan zo’n 10% van het verbruik. Verandert de fabriek, komt er een lijn bij, dan krijgt de baseline een vastgelegde correctie.',
-        'Valkuilen voor experts: twee projecten die dezelfde kWh claimen, een besparing uit de folder van de leverancier in plaats van van een meter, en besparingen die later opgaan aan meer gebruik.\n\nDe Nederlandse energiebesparingsplicht, uitgelegd in Pompen, stroming en warmte, vraagt dezelfde zorg: maatregelen die zich binnen vijf jaar terugverdienen, elke vier jaar gemeld. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland). Een scherpe vraag: “Tegen welke baseline, gecorrigeerd waarvoor, gemeten met welke meter?”',
+      parts: [
+        {
+          id: 'iso',
+          title: 'ISO 50001',
+          teach: [
+            'ISO 50001 is de norm voor een energiemanagementsysteem: dezelfde plan-do-check-act-cirkel als ISO 9001, toegepast op energie. Het begint met een energiebeoordeling (energy review) die het significant energieverbruik (significant energy use) vindt: de paar gebruikers die domineren, zoals compressoren, ovens en koelmachines (chillers).\n\nPer gebruiker legt het indicatoren, een baseline, doelen en actieplannen vast. Het certificaat aan de muur zegt dat de cirkel bestaat; het bewijst niet dat het verbruik daalde.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'model',
+          title: 'Een model, geen kWh per ton',
+          teach: [
+            'De kWh per ton uit de les over energie misleidt als een fabriek een basislast heeft. In een rustige maand wordt de basislast over minder ton verdeeld, dus stijgt de kWh per ton terwijl niemand slechter werkte.\n\nEen EnPI (energieprestatie-indicator) die als model is opgezet, werkt beter: energie = vast deel + helling × productie (de rechte lijn uit Pompen, stroming en warmte), met regressie gefit op bijvoorbeeld 12 maanden. ISO 50006 geeft richtlijnen. Voeg de buitentemperatuur als graaddagen (degree days) toe waar verwarmen of koelen meetelt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'baseline',
+          title: 'De energiebaseline',
+          teach: [
+            'De energiebaseline is dat model voor een referentieperiode. Voor elke latere maand voorspelt het hoeveel energie de fabriek onder de omstandigheden van die maand zou hebben gebruikt. De besparing is het voorspelde verbruik min het werkelijke: vermeden energie.\n\nDat werkt alleen als het model past. Praktijkmensen kijken hoe goed het de referentiedata verklaart, en velen willen een R² (het deel van de variatie dat het model verklaart) van ruwweg 0,75 of meer voordat ze erop vertrouwen.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'mv',
+          title: 'Meten en verifiëren',
+          teach: [
+            'Meten en verifiëren (M&V) is de methode om een besparing aan te tonen. Het IPMVP-protocol kent vier opties: A meet de belangrijkste parameter en schat de rest; B meet alles bij het project, met een eigen tussenmeter (submeter); C gebruikt de hoofdmeter van de locatie; D gebruikt een gekalibreerde simulatie.\n\nOptie C werkt alleen als de besparing boven de normale ruis van de meter uitsteekt, vaak genoemd: meer dan zo’n 10% van het verbruik. Verandert de fabriek, komt er een lijn bij, dan krijgt de baseline een vastgelegde correctie.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'traps',
+          title: 'Valkuilen bij besparingen',
+          teach: [
+            'Valkuilen voor experts: twee projecten die dezelfde kWh claimen, een besparing uit de folder van de leverancier in plaats van van een meter, en besparingen die later opgaan aan meer gebruik.\n\nDe Nederlandse energiebesparingsplicht, uitgelegd in Pompen, stroming en warmte, vraagt dezelfde zorg: maatregelen die zich binnen vijf jaar terugverdienen, elke vier jaar gemeld. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland). Een scherpe vraag: “Tegen welke baseline, gecorrigeerd waarvoor, gemeten met welke meter?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een zuivelfabriek heeft warmteterugwinning geplaatst. Haar baseline, gefit op het jaar ervoor, voorspelt voor een maand met 1.400 ton zo’n 276.000 kWh. De fabriek verbruikte 255.000 kWh: een besparing van 21.000 kWh, zo’n 7,6%. Het verbruik per ton was in het referentiejaar zo’n 184 kWh en is nu zo’n 182 kWh, nog geen 1% beter.',
+            ask: 'Wat zegt dit over het project, en welk cijfer gebruik je om het aan te tonen?',
+            reveal: 'De baseline laat een echte besparing van zo’n 7,6% zien. De kWh per ton verbergt het grootste deel ervan, omdat de basislast over minder ton wordt verdeeld.\n\nGebruik dus de besparing volgens de baseline, voorspeld minus werkelijk, en laat zien dat het model de referentiedata goed verklaart.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een zuivelfabriek heeft warmteterugwinning geplaatst. Haar baseline, gefit op het jaar ervoor: energie per maand = 150.000 kWh + 90 kWh × ton. In het referentiejaar was de productie gemiddeld 1.600 ton per maand. In een maand na het project maakte ze 1.400 ton en verbruikte ze 255.000 kWh.',
-        ask: 'Wat voorspelde de baseline voor die maand, wat is de besparing in kWh en procent, en wat had de simpele kWh per ton laten zien?',
-        reveal: 'Voorspeld: 150.000 + 90 × 1.400 = 276.000 kWh. Besparing: 276.000 − 255.000 = 21.000 kWh, zo’n 7,6% van het voorspelde verbruik.\n\nkWh per ton: referentiemaand 150.000 + 90 × 1.600 = 294.000 kWh, / 1.600 = 184 kWh per ton; nu 255.000 / 1.400 = 182 kWh per ton, nog geen 1% beter. De lagere productie verbergt het grootste deel van de echte besparing.',
-      },
       said: 'Wat energiemanagers zeggen: “De kWh per ton ging omhoog, dus de directie denkt dat we gefaald hebben. Zet het tegen de baseline en we hebben acht procent bespaard.”',
       recall: [
         {
-          q: 'De baseline van een fabriek is: energie per maand = 80.000 kWh + 60 kWh × ton. Deze maand maakte ze 2.000 ton. Hoeveel energie voorspelt de baseline, in kWh?',
-          number: 200000,
-          tolerance: 100,
-          unit: 'kWh',
-          hint: 'Vul de productie van de maand in de formule in: het vaste deel plus de helling maal het aantal ton.',
-          why: '80.000 + 60 × 2.000 = 80.000 + 120.000 = 200.000 kWh.',
+          q: 'Een fabriek wil de energiebesparing van een maand bepalen met een baseline. Wat voorspelt de baseline voor die maand?',
+          options: ['Een vast deel plus een helling maal de productie van die maand', 'Het verbruik van dezelfde maand een jaar eerder', 'Het gemiddelde verbruik per ton van het referentiejaar maal de productie', 'De kWh van de maand ervoor, gecorrigeerd voor de buitentemperatuur'],
+          answer: 'Een vast deel plus een helling maal de productie van die maand',
+          why: 'Het model heeft een vast deel (de basislast) en een deel dat met de productie meegroeit. De besparing is dat voorspelde verbruik min het werkelijke.',
         },
         {
           q: 'In een maand met weinig productie steeg de kWh per ton, hoewel niemand de lijn slechter liet draaien. Wat is de waarschijnlijkste reden?',
@@ -276,12 +459,25 @@ export default {
           why: 'Optie B isoleert het project en meet al zijn parameters; A schat een deel, C gebruikt de hoofdmeter, D een model.',
         },
         {
-          q: 'Voor een maand voorspelt de baseline 400.000 kWh. De fabriek verbruikte werkelijk 372.000 kWh. Hoe groot is de besparing, als percentage van het voorspelde verbruik?',
-          number: 7,
-          tolerance: 0.2,
-          unit: '%',
-          hint: 'Trek het werkelijke verbruik af van het voorspelde, en deel door het voorspelde verbruik.',
-          why: '(400.000 − 372.000) / 400.000 = 28.000 / 400.000 = 7%.',
+          q: 'Een leverancier belooft in zijn folder 12% energiebesparing van een nieuw regelsysteem. Wat is de beste reactie?',
+          options: ['De 12% opnemen in het actieplan van de energiebeoordeling', 'Vragen tegen welke baseline, gecorrigeerd waarvoor en met welke meter dat is aangetoond', 'Een hoger percentage eisen, want een folder is meestal te voorzichtig', 'Het systeem plaatsen en de besparing afleiden uit de energierekening van het jaar erna'],
+          answer: 'Vragen tegen welke baseline, gecorrigeerd waarvoor en met welke meter dat is aangetoond',
+          why: 'Een besparing uit een folder is geen meting. Pas als baseline, correctie en meter bekend zijn, kun je haar vertrouwen of nameten.',
+        },
+        {
+          q: 'Wat hoort er bij een energiemanagementsysteem volgens ISO 50001 thuis? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Een garantie dat het verbruik daalt zodra het certificaat er hangt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
+          answers: ['Een energiebeoordeling die het significant energieverbruik vindt', 'Voor de grote gebruikers indicatoren, een baseline en doelen', 'Actieplannen en een plan-do-check-act-cirkel'],
+          why: 'ISO 50001 legt de cirkel vast: beoordelen, meten, doelen stellen en actie nemen. Het certificaat bewijst niet dat het verbruik daalde.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om een besparing aan te tonen op volgorde.',
+          kind: 'order',
+          items: ['Een baseline fitten op een referentieperiode', 'De baseline het verbruik voor de nieuwe maand laten voorspellen', 'Het werkelijke verbruik meten met de gekozen meter', 'De besparing berekenen als voorspeld min werkelijk'],
+          why: 'De baseline voorspelt wat er zonder project zou zijn verbruikt; het verschil met de meting is de vermeden energie.',
         },
       ],
       situation: {

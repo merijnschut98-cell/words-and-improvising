@@ -476,6 +476,34 @@
       "priority",
       "law",
       "stick"
+    ],
+    "eng.power.basics": [
+      "kwh",
+      "chain",
+      "phases",
+      "factor",
+      "plate"
+    ],
+    "eng.power.energy": [
+      "profile",
+      "peak",
+      "congestion",
+      "intensity",
+      "order"
+    ],
+    "eng.power.reactive": [
+      "triangle",
+      "causes",
+      "code",
+      "bank",
+      "detune"
+    ],
+    "eng.power.baseline": [
+      "iso",
+      "model",
+      "baseline",
+      "mv",
+      "traps"
     ]
   }
 }

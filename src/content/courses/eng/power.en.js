@@ -15,17 +15,53 @@ export default {
           why: 'Energy = power × time = 15 kW × 8 h = 120 kWh.',
         },
       ],
-      teach: [
-        'Power is the rate of using energy, in watts (W) or kilowatts (kW, 1,000 W). Energy is power × time, in kWh (kilowatt-hours). A motor drawing 15 kW for 8 hours uses 120 kWh.\n\nThe energy bill charges kWh; the grid connection and peak charges are about kW. Mixing the two up is the most common error in energy discussions.',
-        'Efficiency is useful output divided by input. A motor at 93% turns 93% of its electrical input into shaft power; the rest becomes heat. Losses multiply along a chain: motor 93%, gearbox 95%, pump 70% gives 0.93 × 0.95 × 0.70 = 62% from the plug to the water.\n\nSo the weakest link dominates: a badly chosen pump wastes more than a premium motor can ever save.',
-        'Industry runs on three-phase alternating current: three wires, each with a voltage that swings back and forth 50 times a second (50 Hz), each a third of a cycle behind the other. In Europe that is 400 V between two phases and 230 V between a phase and neutral, the return wire.\n\nThe electrical power of a three-phase load is √3 × voltage × current × power factor. A motor drawing 30 A at 400 V with a power factor of 0.85 takes about 17.7 kW.',
-        'The power factor (cos φ) says how much of the current does useful work; the rest only flows back and forth to build the motor’s magnetic field. A fully loaded motor reaches about 0.8 to 0.9; a lightly loaded one drops well below that, with lower efficiency too.\n\nLow power factor means more current for the same work, so thicker cables and bigger transformers. Some grid contracts charge extra for it, and capacitors that supply that field current locally are the usual fix; level 3 of this topic goes deeper.',
-        'A motor nameplate, the metal plate on the housing, gives the rated power, which is the mechanical output at the shaft, not the electrical input, plus voltage, current, speed, power factor and efficiency class.\n\nIn practice many motors run well below their rating, often at half or less. A clamp meter around one cable gives the real current in seconds. When someone quotes “kW”, ask: shaft output or electrical input, rated or measured?',
+      parts: [
+        {
+          id: 'kwh',
+          title: 'Power and energy',
+          teach: [
+            'Power is the rate of using energy, in watts (W) or kilowatts (kW, 1,000 W). Energy is power × time, in kWh (kilowatt-hours). A motor drawing 15 kW for 8 hours uses 120 kWh.\n\nThe energy bill charges kWh; the grid connection and peak charges are about kW. Mixing the two up is the most common error in energy discussions.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'chain',
+          title: 'Efficiency in a chain',
+          teach: [
+            'Efficiency is useful output divided by input. A motor at 93% turns 93% of its electrical input into shaft power; the rest becomes heat. Losses multiply along a chain: motor 93%, gearbox 95%, pump 70% gives 0.93 × 0.95 × 0.70 = 62% from the plug to the water.\n\nSo the weakest link dominates: a badly chosen pump wastes more than a premium motor can ever save.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A cooling-water pump must deliver 11 kW of hydraulic power (the power that actually goes into the water) whenever it runs, 6,000 hours a year. The pump is 70% efficient and the motor 92%.\n\nTogether that is 0.70 × 0.92, about 64%, so the pump takes 17.1 kW of electricity: 102,600 kWh a year, about €15,400 at €0.15 per kWh, likely more than the pump cost to buy.\n\nA pump at 80% instead of 70% takes about 15 kW: roughly 13,000 kWh and €2,000 a year less. Efficiency is a running cost, not a spec-sheet detail.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'phases',
+          title: 'Three-phase power',
+          teach: [
+            'Industry runs on three-phase alternating current: three wires, each with a voltage that swings back and forth 50 times a second (50 Hz), each a third of a cycle behind the other. In Europe that is 400 V between two phases and 230 V between a phase and neutral, the return wire.\n\nThe electrical power of a three-phase load is √3 × voltage × current × power factor. A motor drawing 30 A at 400 V with a power factor of 0.85 takes about 17.7 kW.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'factor',
+          title: 'The power factor',
+          teach: [
+            'The power factor (cos φ) says how much of the current does useful work; the rest only flows back and forth to build the motor’s magnetic field. A fully loaded motor reaches about 0.8 to 0.9; a lightly loaded one drops well below that, with lower efficiency too.\n\nLow power factor means more current for the same work, so thicker cables and bigger transformers. Some grid contracts charge extra for it, and capacitors that supply that field current locally are the usual fix; level 3 of this topic goes deeper.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'plate',
+          title: 'The nameplate',
+          teach: [
+            'A motor nameplate, the metal plate on the housing, gives the rated power, which is the mechanical output at the shaft, not the electrical input, plus voltage, current, speed, power factor and efficiency class.\n\nIn practice many motors run well below their rating, often at half or less. A clamp meter around one cable gives the real current in seconds. When someone quotes “kW”, ask: shaft output or electrical input, rated or measured?',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cooling-water pump must deliver 11 kW of hydraulic power (the power that actually goes into the water) whenever it runs, 6,000 hours a year. The pump is 70% efficient and the motor 92%.\n\nElectrical input: 11 / (0.70 × 0.92) = 17.1 kW. Yearly energy: 17.1 × 6,000 = 102,600 kWh. At €0.15 per kWh that is about €15,400 a year, likely more than the pump cost to buy.\n\nA pump at 80% instead of 70% would need 11 / (0.80 × 0.92) = 14.9 kW: about 13,000 kWh and €2,000 a year less. Efficiency is a running cost, not a spec-sheet detail.',
-      },
       said: 'What engineers say: “It’s a fifteen kW motor, but it’s only drawing nine. That’s nine kW, not fifteen, and it’s running at a lousy power factor.”',
       recall: [
         {
@@ -37,26 +73,42 @@ export default {
           why: '22 kW × 4,000 h = 88,000 kWh a year.',
         },
         {
-          q: 'A three-phase motor draws 50 A at 400 V with a power factor of 0.8. Using P = √3 × U × I × cos φ (√3 ≈ 1.732), what electrical power does it take, in kW?',
-          number: 27.7,
-          tolerance: 0.3,
-          unit: 'kW',
-          hint: 'Multiply the four factors; the result is in watts, so divide by 1,000 for kW.',
-          why: '1.732 × 400 × 50 × 0.8 = 27,713 W, about 27.7 kW.',
+          q: 'A three-phase motor draws 50 A at 400 V. You want to know how many kW it takes. What else do you need, besides the voltage and the current?',
+          options: ['The speed and the number of poles of the motor', 'The efficiency of the motor and the grid frequency', 'The power factor and the factor √3 for three phases', 'The rated power on the nameplate and the ambient temperature'],
+          answer: 'The power factor and the factor √3 for three phases',
+          why: 'The power of a three-phase load is √3 × voltage × current × power factor. Without the power factor you do not know how much of the current does useful work.',
         },
         {
-          q: 'A drive chain has a motor at 95% efficiency and a gearbox at 90%. What is the overall efficiency of the chain, in percent?',
-          number: 85.5,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Losses along a chain multiply: multiply the two efficiencies as decimals.',
-          why: '0.95 × 0.90 = 0.855, so 85.5%.',
+          q: 'A drive chain has a motor at 96%, a gearbox at 94% and a pump at 65% efficiency. How does the efficiency of the whole chain compare with that of the pump?',
+          options: ['It is about equal, because the pump is the weakest link and sets the chain', 'It is higher, because the motor and the gearbox partly make up for the pump’s loss', 'It is lower, because the losses of the three parts multiply', 'It sits in the middle of the three, about the average'],
+          answer: 'It is lower, because the losses of the three parts multiply',
+          why: 'Efficiencies in a chain multiply, so the whole always lies below the weakest link: here about 59% against 65% for the pump.',
         },
         {
           q: 'A motor nameplate says 30 kW. What does that number mean?',
           options: ['The electrical input it draws at all times', 'The rated mechanical output at the shaft', 'The peak power at start-up', 'Its yearly energy use in kWh'],
           answer: 'The rated mechanical output at the shaft',
           why: 'Motor ratings are shaft output; the electrical input is higher by the losses.',
+        },
+        {
+          q: 'Which statements about the power factor are right? Choose all that apply.',
+          kind: 'all',
+          options: ['A higher power factor means the motor itself loses less energy', 'It says how much of the current does useful work', 'A lightly loaded motor usually has a lower power factor than a fully loaded one', 'A low power factor lowers the speed of the motor', 'A low power factor means more current for the same useful work'],
+          answers: ['It says how much of the current does useful work', 'A lightly loaded motor usually has a lower power factor than a fully loaded one', 'A low power factor means more current for the same useful work'],
+          why: 'The power factor is about the current, not about efficiency or speed. A low factor means more current, so thicker cables and bigger transformers.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['kW', 'How fast you use energy'],
+            ['kWh', 'How much energy you use in total'],
+            ['Efficiency', 'Useful output divided by input'],
+            ['Nameplate', 'Shows the rated shaft power of the motor'],
+          ],
+          why: 'Power and energy are not the same; efficiency and the nameplate tell how much of the input ends up as shaft power.',
         },
       ],
       situation: {
@@ -91,26 +143,59 @@ export default {
           why: 'Some base load is needed (cooling, IT, safety); the rest is often compressors, fans and machines left on.',
         },
       ],
-      teach: [
-        'Start with the load profile: electricity use per 15 minutes over a few weeks, from the connection’s meter or the plant’s own meters. Three things stand out: the base load, the power drawn when nothing is produced; the peaks; and how use moves with output.\n\nThe base load is often surprisingly high, and part of it is avoidable: compressors feeding leaks, extraction fans, heaters and idling machines.',
-        'Energy (kWh) and peak power (kW) are paid differently. In the Netherlands, larger connections pay the grid operator, the company that runs the local cables, for the contracted transport capacity: the maximum kW agreed for the connection. They also pay for the monthly peak, the highest quarter-hour of each month.\n\nOne careless quarter-hour, every big machine starting at once on Monday morning, can set that charge for the whole month.',
-        'Grid congestion means the local grid is full: the operator cannot transport more power at busy times. In many Dutch regions extra kW may simply not be available for years.\n\nStaggered start-ups, a battery, or switching big loads in turn can keep a plant within its contracted capacity. Grid operators now also offer some customers flexible contracts: capacity only at certain hours, at a lower tariff.',
-        'Measure energy intensity: energy per product, in kWh per tonne, per part or per m³. It turns energy from overhead into a process number that teams can steer.\n\nCompare shifts, products and lines; the spread between the best and worst runs usually shows the first savings. A sharp question: “Why did the night shift use 20% more per tonne?”',
-        'The usual order: switch off what isn’t needed (idling, weekends), fix leaks and losses (compressed air, steam), turn down what runs too high (pressure, temperature, speed), recover heat, and only then buy new equipment.\n\nElectrifying heat with heat pumps, which lift low-temperature heat to a useful temperature, or electric boilers is the big transition topic, and experts argue about the pace: it cuts CO₂ but adds kW the grid may not have. Shrinking the demand first makes the new unit, and the connection it needs, smaller.',
+      parts: [
+        {
+          id: 'profile',
+          title: 'The load profile',
+          teach: [
+            'Start with the load profile: electricity use per 15 minutes over a few weeks, from the connection’s meter or the plant’s own meters. Three things stand out: the base load, the power drawn when nothing is produced; the peaks; and how use moves with output.\n\nThe base load is often surprisingly high, and part of it is avoidable: compressors feeding leaks, extraction fans, heaters and idling machines.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'peak',
+          title: 'Peak power and kWh',
+          teach: [
+            'Energy (kWh) and peak power (kW) are paid differently. In the Netherlands, larger connections pay the grid operator, the company that runs the local cables, for the contracted transport capacity: the maximum kW agreed for the connection. They also pay for the monthly peak, the highest quarter-hour of each month.\n\nOne careless quarter-hour, every big machine starting at once on Monday morning, can set that charge for the whole month.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'congestion',
+          title: 'Grid congestion',
+          teach: [
+            'Grid congestion means the local grid is full: the operator cannot transport more power at busy times. In many Dutch regions extra kW may simply not be available for years.\n\nStaggered start-ups, a battery, or switching big loads in turn can keep a plant within its contracted capacity. Grid operators now also offer some customers flexible contracts: capacity only at certain hours, at a lower tariff.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'intensity',
+          title: 'kWh per product',
+          teach: [
+            'Measure energy intensity: energy per product, in kWh per tonne, per part or per m³. It turns energy from overhead into a process number that teams can steer.\n\nCompare shifts, products and lines; the spread between the best and worst runs usually shows the first savings. A sharp question: “Why did the night shift use 20% more per tonne?”',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'order',
+          title: 'The order of attack',
+          teach: [
+            'The usual order: switch off what isn’t needed (idling, weekends), fix leaks and losses (compressed air, steam), turn down what runs too high (pressure, temperature, speed), recover heat, and only then buy new equipment.\n\nElectrifying heat with heat pumps, which lift low-temperature heat to a useful temperature, or electric boilers is the big transition topic, and experts argue about the pace: it cuts CO₂ but adds kW the grid may not have. Shrinking the demand first makes the new unit, and the connection it needs, smaller.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A plant draws 1,200 kW in production, two shifts five days a week: 80 hours. The other 88 hours of the week it still draws 400 kW with nothing produced. That is about 96,000 kWh in production hours against 35,200 kWh with no production: 27% of all energy is used while nothing is made.\n\nA walk-round at night finds compressors, extraction and two ovens on standby. If half of that 400 kW can be switched off, that saves about 880,000 kWh a year, roughly €132,000 at €0.15 per kWh, before any investment.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plant draws 1,200 kW in production, two shifts five days a week: 80 hours. The other 88 hours of the week it draws 400 kW with nothing produced. Weekly: 1,200 × 80 = 96,000 kWh in production hours and 400 × 88 = 35,200 kWh with no production, so 27% of all energy is used while nothing is made.\n\nA walk-round at night finds compressors, extraction and two ovens on standby. If half of that 400 kW can be switched off: 200 × 88 × 50 weeks = 880,000 kWh, about €132,000 a year at €0.15, before any investment.',
-      },
       said: 'What engineers say: “Before we talk about a heat pump, look at Sunday. Four hundred kW and nobody in the building.”',
       recall: [
         {
-          q: 'A plant draws a steady 300 kW base load during 100 hours a week with no production. How much energy does that use per week, in kWh?',
-          number: 30000,
-          tolerance: 10,
-          unit: 'kWh/week',
-          hint: 'Multiply the base load by the hours without production.',
-          why: '300 kW × 100 h = 30,000 kWh per week.',
+          q: 'A plant still runs on a sizeable base load at the weekend, when nothing is made. Where do you find the quickest clue to where it comes from?',
+          options: ['In the contracted transport capacity of the connection', 'In the monthly peak of last month’s highest quarter-hour', 'On a walk-round outside production hours, to see what is still on', 'In last month’s kWh per tonne'],
+          answer: 'On a walk-round outside production hours, to see what is still on',
+          why: 'Base load is often avoidable: compressors feeding leaks, extraction and machines on standby. A walk-round outside production hours shows it within an hour.',
         },
         {
           q: 'A line uses 45,000 kWh in one week and produces 300 tonnes of product that week. What is its energy use per tonne, in kWh per tonne?',
@@ -131,6 +216,21 @@ export default {
           options: ['Buy new, efficient equipment first of all', 'Switch off and fix losses, then invest', 'Start with solar panels on the roof', 'Measure once a year and compare years'],
           answer: 'Switch off and fix losses, then invest',
           why: 'Switch off, fix losses, turn down and recover heat first: the cheap measures shrink the load, so any later investment can be smaller.',
+        },
+        {
+          q: 'Which statements about peak power and kWh are right? Choose all that apply.',
+          kind: 'all',
+          options: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'Solar panels on the roof lower the contracted transport capacity by themselves', 'One careless quarter-hour with many machines at once can set the charge for the whole month', 'The grid operator bills kWh, and the power in kW plays no part in it', 'The contracted transport capacity adjusts itself to the month’s use'],
+          answers: ['The peak charge is about the highest quarter-hour of the month, not about the yearly average', 'One careless quarter-hour with many machines at once can set the charge for the whole month'],
+          why: 'Energy in kWh and peak power in kW are paid separately. The highest quarter-hour sets the peak charge, and staggered start-ups bring that peak down.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of an energy investigation in order.',
+          kind: 'order',
+          items: ['Collect the load profile of a few weeks', 'Name the base load and the peaks', 'Do a night walk-round and switch off what is not needed', 'Only then check whether an investment is still needed'],
+          why: 'First measure and understand, then the cheap measures, and only then invest in new equipment.',
         },
       ],
       situation: {
@@ -165,28 +265,61 @@ export default {
           why: 'Current scales with 1 / power factor: 1 / 0.8 = 1.25, so 25% more current for the same useful power.',
         },
       ],
-      teach: [
-        'Three kinds of power sit behind one meter. Active power, in kW, does the work. Reactive power, in kvar (kilovolt-ampere reactive), only flows back and forth to build the magnetic fields of motors and transformers. Apparent power, in kVA, is what cables and transformers must carry.\n\nThey form a right-angled triangle: kVA² = kW² + kvar². The power factor is kW / kVA. At 0.8, 100 kW needs 125 kVA, of which 75 kvar is reactive.',
-        'Low power factor comes from lightly loaded induction motors, transformers running almost empty, welding sets and older lighting. A standard VFD draws little reactive current at 50 Hz, but its pulsed current lowers the total power factor through harmonics, distorted waves (the next level of the drives topic).\n\nWhat you see: a plant where the kVA on the main meter is well above the kW, and a transformer that runs warm while the kW look modest.',
-        'In the Netherlands the grid code (since 21 February 2026 the Electricity System Code 2026, a translated name, article 2.19) expects a connection to keep its power factor between 0.85 inductive and 1.0, unless the connection agreement says otherwise. Outside that band, grid operators bill the extra reactive energy per kvarh: Stedin’s 2025 tariff sheet, for example, listed €0.017 per kvarh.\n\nCheck your own operator’s sheet. Often the bigger cost is hidden: kVA eats transformer and cable capacity, and in a congested area that headroom is scarce.',
-        'The usual fix is a capacitor bank: capacitors that supply the reactive current locally, so the grid does not have to. An automatic bank switches steps in and out as the load changes; a fixed capacitor at one large motor is the simple option.\n\nSize it from the tangent of the angle (tan φ): kvar needed = kW × (tan φ now − tan φ target). Don’t overcompensate: a capacitive power factor falls outside that band, raises the voltage and can be billed too.',
-        'Capacitors and drives clash. The capacitors and the transformer form a resonant circuit, and if its frequency sits near the 5th harmonic (250 Hz) of many drives, currents build up: fuses blow and capacitors bulge.\n\nA detuned capacitor bank has a reactor, a coil, in series with each step, tuning it below 250 Hz, often to about 189 Hz. A sharp question before anyone buys: which harmonics are on our supply, and is the bank detuned?',
+      parts: [
+        {
+          id: 'triangle',
+          title: 'Three kinds of power',
+          teach: [
+            'Three kinds of power sit behind one meter. Active power, in kW, does the work. Reactive power, in kvar (kilovolt-ampere reactive), only flows back and forth to build the magnetic fields of motors and transformers. Apparent power, in kVA, is what cables and transformers must carry.\n\nThey form a right-angled triangle: kVA² = kW² + kvar². The power factor is kW / kVA. At 0.8, 100 kW needs 125 kVA, of which 75 kvar is reactive.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'causes',
+          title: 'Where a low factor comes from',
+          teach: [
+            'Low power factor comes from lightly loaded induction motors, transformers running almost empty, welding sets and older lighting. A standard VFD draws little reactive current at 50 Hz, but its pulsed current lowers the total power factor through harmonics, distorted waves (the next level of the drives topic).\n\nWhat you see: a plant where the kVA on the main meter is well above the kW, and a transformer that runs warm while the kW look modest.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'code',
+          title: 'Grid code and capacity',
+          teach: [
+            'In the Netherlands the grid code (since 21 February 2026 the Electricity System Code 2026, a translated name, article 2.19) expects a connection to keep its power factor between 0.85 inductive and 1.0, unless the connection agreement says otherwise. Outside that band, grid operators bill the extra reactive energy per kvarh: Stedin’s 2025 tariff sheet, for example, listed €0.017 per kvarh.\n\nCheck your own operator’s sheet. Often the bigger cost is hidden: kVA eats transformer and cable capacity, and in a congested area that headroom is scarce.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'bank',
+          title: 'The capacitor bank',
+          teach: [
+            'The usual fix is a capacitor bank: capacitors that supply the reactive current locally, so the grid does not have to. An automatic bank switches steps in and out as the load changes; a fixed capacitor at one large motor is the simple option.\n\nSize it from the tangent of the angle (tan φ): kvar needed = kW × (tan φ now − tan φ target). Don’t overcompensate: a capacitive power factor falls outside that band, raises the voltage and can be billed too.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'detune',
+          title: 'Capacitors and drives',
+          teach: [
+            'Capacitors and drives clash. The capacitors and the transformer form a resonant circuit, and if its frequency sits near the 5th harmonic (250 Hz) of many drives, currents build up: fuses blow and capacitors bulge.\n\nA detuned capacitor bank has a reactor, a coil, in series with each step, tuning it below 250 Hz, often to about 189 Hz. A sharp question before anyone buys: which harmonics are on our supply, and is the bank detuned?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A plastics plant draws 600 kW on average at a power factor of 0.78; its 1,000 kVA transformer runs warm and a new line is planned. The grid operator bills reactive energy. The target is 0.95. The transformer now carries about 769 kVA; at 0.95 that would be about 632 kVA, so about 138 kVA of headroom for the new line. That takes a bank of about 280 kvar. Half the load is VFDs.',
+            ask: 'What kind of bank do you specify, and what do you do first?',
+            reveal: 'A detuned bank of about 300 kvar in automatic steps: with half the load on drives a plain bank is too risky, because it can resonate with the harmonics.\n\nFirst comes a week of power-quality measurements, to see which harmonics are on the supply. The gain is not only the saving on reactive charges but mainly the 138 kVA of transformer headroom for the new line.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plastics plant draws 600 kW on average at a power factor of 0.78; its 1,000 kVA transformer runs warm and a new line is planned. The grid operator bills reactive energy. The target is 0.95. Tan φ is 0.80 at 0.78 and 0.33 at 0.95. Half the load is VFDs.',
-        ask: 'What is the apparent power now and at 0.95, how much capacitor power is needed, and what kind of bank do you specify?',
-        reveal: 'Now 600 / 0.78 = 769 kVA; at 0.95, 600 / 0.95 = 632 kVA: about 138 kVA of transformer capacity freed for the new line.\n\nCapacitor power: 600 × (0.80 − 0.33) = about 284 kvar, so a bank of about 300 kvar in automatic steps.\n\nWith half the load on drives it must be a detuned bank, and a week of power quality measurements comes first.',
-      },
       said: 'What electricians say: “Don’t just bolt a cap bank on. With all those drives it’ll resonate on the fifth. Detuned, and measure first.”',
       recall: [
         {
-          q: 'A load takes 80 kW of active power at a power factor of 0.8. What apparent power do the cables and transformer carry, in kVA?',
-          number: 100,
-          tolerance: 1,
-          unit: 'kVA',
-          hint: 'The power factor is kW / kVA, so divide the active power by the power factor.',
-          why: '80 / 0.8 = 100 kVA.',
+          q: 'A 1,000 kVA transformer runs warm while the meter shows 640 kW. What explains it best?',
+          options: ['It carries kVA, and at a low power factor that is much more than the kW', 'The kW meter lags, so the real kW are higher than it shows', 'Reactive power is turned into useful kW in the windings', 'A transformer gets warm by itself once it is loaded above 60%'],
+          answer: 'It carries kVA, and at a low power factor that is much more than the kW',
+          why: 'Cables and transformers carry apparent power in kVA. At a low power factor that is much higher than the kW on the meter, and that heats the transformer.',
         },
         {
           q: 'A plant pays only a small reactive energy charge. Why can its low power factor still matter in a congested grid area?',
@@ -195,18 +328,35 @@ export default {
           why: 'Cables and transformers carry kVA, not kW; reactive current takes headroom the grid may not be able to add.',
         },
         {
-          q: 'A 500 kW load runs at a power factor of 0.75 (tan φ = 0.882). The target is 0.95 (tan φ = 0.329). Using kvar = kW × (tan φ now − tan φ target), how much capacitor power is needed, in kvar?',
-          number: 276.5,
-          tolerance: 3,
-          unit: 'kvar',
-          hint: 'Take the difference of the two tan φ values first, then multiply by the active power.',
-          why: '500 × (0.882 − 0.329) = 500 × 0.553 = 276.5 kvar.',
+          q: 'A plant wants to improve its power factor from 0.75 to 0.95. What does the required capacitor power mainly depend on?',
+          options: ['On the speed of the motors and their number of poles', 'On the number of motors and the age of the transformer', 'On the grid voltage and the length of the cables', 'On the active power in kW and the difference between tan φ now and at the target'],
+          answer: 'On the active power in kW and the difference between tan φ now and at the target',
+          why: 'The kvar needed = kW × (tan φ now − tan φ target): the active power and the required change in angle size the bank.',
         },
         {
           q: 'A plant with many VFDs has a capacitor bank whose fuses keep blowing. What is the most likely cause?',
           options: ['The bank is too small for the plant’s load', 'The grid frequency drifts during the day', 'The motors are overloaded on the night shift', 'Resonance with drive harmonics: no detuning'],
           answer: 'Resonance with drive harmonics: no detuning',
           why: 'Capacitors and the transformer resonate near the 5th or 7th harmonic; a detuned bank moves that resonance below them.',
+        },
+        {
+          q: 'Which of these loads cause a low power factor? Choose all that apply.',
+          kind: 'all',
+          options: ['A thicker cable to the main distribution board', 'Lightly loaded induction motors', 'Transformers running almost empty', 'A high efficiency of the motors', 'Welding sets', 'Older lighting'],
+          answers: ['Lightly loaded induction motors', 'Transformers running almost empty', 'Welding sets', 'Older lighting'],
+          why: 'Anything whose magnetic field takes much current for little useful work pulls the power factor down: light motors, empty transformers, welding sets and older lighting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each unit with what it stands for.',
+          kind: 'match',
+          pairs: [
+            ['kW', 'Active power: does the work'],
+            ['kvar', 'Reactive power: only builds magnetic fields'],
+            ['kVA', 'Apparent power: what cables and transformers carry'],
+          ],
+          why: 'The three form a triangle: kVA² = kW² + kvar². The power factor is kW / kVA.',
         },
       ],
       situation: {
@@ -240,28 +390,61 @@ export default {
           why: 'Energy moves with output; without a baseline that corrects for volume, the 10% says nothing about the project.',
         },
       ],
-      teach: [
-        'ISO 50001 is the standard for an energy management system: the same plan-do-check-act loop as ISO 9001, applied to energy. It starts with an energy review that finds the significant energy uses, the few users that dominate, such as compressors, ovens and chillers (cooling machines).\n\nFor each it sets indicators, a baseline, targets and action plans. The certificate on the wall says the loop exists; it does not prove that energy went down.',
-        'The kWh per tonne from the energy lesson misleads when a plant has a base load. In a slow month the base load is spread over fewer tonnes, so kWh per tonne rises although nobody worked worse.\n\nAn EnPI (energy performance indicator) built as a model does better: energy = fixed part + slope × output (the straight line from Pumps, flow and heat), fitted by regression on, say, 12 months. ISO 50006 gives guidance. Add outdoor temperature as degree days where heating or cooling matters.',
-        'The energy baseline is that model for a reference period. For each later month it predicts the energy the plant would have used under that month’s conditions. The saving is the predicted energy minus the actual: avoided energy.\n\nIt only works if the model fits. Practitioners check how well it explains the reference data, and many want an R² (the share of the variation the model explains) of roughly 0.75 or more before trusting it.',
-        'Measurement and verification (M&V) is the method for proving a saving. The IPMVP protocol gives four options: A measures the key parameter and estimates the rest; B measures everything at the project, with its own submeter; C uses the whole-site meter; D uses a calibrated simulation.\n\nOption C only works when the saving stands out from the meter’s normal noise, often quoted as above about 10% of site use. When the plant changes, add a line, the baseline gets a documented adjustment.',
-        'Expert traps: two projects claiming the same kWh, a saving taken from the supplier’s brochure instead of a meter, and savings eaten by more use later.\n\nThe Dutch energy-saving obligation, explained in Pumps, flow and heat, asks for the same rigour: measures that pay back within five years, reported every four years. A move to seven years from 2027 has been proposed, so check RVO (the Netherlands Enterprise Agency). A sharp question: “Against which baseline, corrected for what, measured by which meter?”',
+      parts: [
+        {
+          id: 'iso',
+          title: 'ISO 50001',
+          teach: [
+            'ISO 50001 is the standard for an energy management system: the same plan-do-check-act loop as ISO 9001, applied to energy. It starts with an energy review that finds the significant energy uses, the few users that dominate, such as compressors, ovens and chillers (cooling machines).\n\nFor each it sets indicators, a baseline, targets and action plans. The certificate on the wall says the loop exists; it does not prove that energy went down.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'model',
+          title: 'A model, not kWh per tonne',
+          teach: [
+            'The kWh per tonne from the energy lesson misleads when a plant has a base load. In a slow month the base load is spread over fewer tonnes, so kWh per tonne rises although nobody worked worse.\n\nAn EnPI (energy performance indicator) built as a model does better: energy = fixed part + slope × output (the straight line from Pumps, flow and heat), fitted by regression on, say, 12 months. ISO 50006 gives guidance. Add outdoor temperature as degree days where heating or cooling matters.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'baseline',
+          title: 'The energy baseline',
+          teach: [
+            'The energy baseline is that model for a reference period. For each later month it predicts the energy the plant would have used under that month’s conditions. The saving is the predicted energy minus the actual: avoided energy.\n\nIt only works if the model fits. Practitioners check how well it explains the reference data, and many want an R² (the share of the variation the model explains) of roughly 0.75 or more before trusting it.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'mv',
+          title: 'Measurement and verification',
+          teach: [
+            'Measurement and verification (M&V) is the method for proving a saving. The IPMVP protocol gives four options: A measures the key parameter and estimates the rest; B measures everything at the project, with its own submeter; C uses the whole-site meter; D uses a calibrated simulation.\n\nOption C only works when the saving stands out from the meter’s normal noise, often quoted as above about 10% of site use. When the plant changes, add a line, the baseline gets a documented adjustment.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'traps',
+          title: 'Traps in claimed savings',
+          teach: [
+            'Expert traps: two projects claiming the same kWh, a saving taken from the supplier’s brochure instead of a meter, and savings eaten by more use later.\n\nThe Dutch energy-saving obligation, explained in Pumps, flow and heat, asks for the same rigour: measures that pay back within five years, reported every four years. A move to seven years from 2027 has been proposed, so check RVO (the Netherlands Enterprise Agency). A sharp question: “Against which baseline, corrected for what, measured by which meter?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A dairy fitted a heat recovery system. Its baseline, fitted on the year before, predicts about 276,000 kWh for a month of 1,400 tonnes. The plant used 255,000 kWh: a saving of 21,000 kWh, about 7.6%. Energy per tonne was about 184 kWh in the reference year and is now about 182 kWh, less than 1% better.',
+            ask: 'What does this say about the project, and which figure do you use to prove it?',
+            reveal: 'The baseline shows a real saving of about 7.6%. Energy per tonne hides most of it, because the base load is spread over fewer tonnes.\n\nSo use the saving according to the baseline, predicted minus actual, and show that the model explains the reference data well.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy fitted a heat recovery system. Its baseline, fitted on the year before: energy per month = 150,000 kWh + 90 kWh × tonnes. In the reference year output averaged 1,600 tonnes a month. In a month after the project it made 1,400 tonnes and used 255,000 kWh.',
-        ask: 'What did the baseline predict for that month, what is the saving in kWh and percent, and what would the simple kWh per tonne have shown?',
-        reveal: 'Predicted: 150,000 + 90 × 1,400 = 276,000 kWh. Saving: 276,000 − 255,000 = 21,000 kWh, about 7.6% of the predicted use.\n\nkWh per tonne: reference month 150,000 + 90 × 1,600 = 294,000 kWh, / 1,600 = 184 kWh per tonne; now 255,000 / 1,400 = 182 kWh per tonne, under 1% better. The lower output hides most of the real saving.',
-      },
       said: 'What energy managers say: “kWh per tonne went up, so the board thinks we failed. Run it against the baseline and we saved eight percent.”',
       recall: [
         {
-          q: 'A plant’s baseline is: energy per month = 80,000 kWh + 60 kWh × tonnes. This month it made 2,000 tonnes. How much energy does the baseline predict, in kWh?',
-          number: 200000,
-          tolerance: 100,
-          unit: 'kWh',
-          hint: 'Put the month’s output into the formula: the fixed part plus the slope times the tonnes.',
-          why: '80,000 + 60 × 2,000 = 80,000 + 120,000 = 200,000 kWh.',
+          q: 'A plant wants to determine the energy saving of a month using a baseline. What does the baseline predict for that month?',
+          options: ['A fixed part plus a slope times that month’s output', 'The use of the same month a year earlier', 'The average use per tonne of the reference year times the output', 'The kWh of the month before, corrected for outdoor temperature'],
+          answer: 'A fixed part plus a slope times that month’s output',
+          why: 'The model has a fixed part (the base load) and a part that grows with output. The saving is that predicted use minus the actual use.',
         },
         {
           q: 'In a month with low output, kWh per tonne rose, though no one ran the line worse. What is the most likely reason?',
@@ -276,12 +459,25 @@ export default {
           why: 'Option B isolates the project and measures all its parameters; A estimates some, C uses the site meter, D a model.',
         },
         {
-          q: 'For a month, the baseline predicts 400,000 kWh. The plant actually used 372,000 kWh. What is the saving, as a percentage of the predicted energy?',
-          number: 7,
-          tolerance: 0.2,
-          unit: '%',
-          hint: 'Subtract the actual energy from the predicted energy, then divide by the predicted energy.',
-          why: '(400,000 − 372,000) / 400,000 = 28,000 / 400,000 = 7%.',
+          q: 'A supplier promises 12% energy savings from a new control system in his brochure. What is the best response?',
+          options: ['Put the 12% in the action plan of the energy review', 'Ask against which baseline, corrected for what and with which meter it was shown', 'Ask for a higher percentage, because a brochure is usually cautious', 'Install the system and derive the saving from the next year’s energy bill'],
+          answer: 'Ask against which baseline, corrected for what and with which meter it was shown',
+          why: 'A saving from a brochure is not a measurement. Only when baseline, correction and meter are known can you trust it or measure it yourself.',
+        },
+        {
+          q: 'Which of these belong in an energy management system under ISO 50001? Choose all that apply.',
+          kind: 'all',
+          options: ['An energy review that finds the significant energy uses', 'A guarantee that energy use falls once the certificate is on the wall', 'For the big users indicators, a baseline and targets', 'Action plans and a plan-do-check-act loop'],
+          answers: ['An energy review that finds the significant energy uses', 'For the big users indicators, a baseline and targets', 'Action plans and a plan-do-check-act loop'],
+          why: 'ISO 50001 sets up the loop: review, measure, set targets and act. The certificate does not prove that energy use went down.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of proving a saving in order.',
+          kind: 'order',
+          items: ['Fit a baseline on a reference period', 'Let the baseline predict the use for the new month', 'Measure the actual use with the chosen meter', 'Work out the saving as predicted minus actual'],
+          why: 'The baseline predicts what would have been used without the project; the difference with the measurement is the avoided energy.',
         },
       ],
       situation: {
