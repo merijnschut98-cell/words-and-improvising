@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'A pump shaft broke after two years of normal running. The fracture surface shows a smooth band with curved lines, like ripples on a beach, and a small rough zone at one edge. What happened?',
-          options: ['One sudden overload, such as a jam in the pump housing', 'A crack grew with each turn, then snapped', 'Rust slowly ate the shaft away from the outside in', 'The steel was too soft when the shaft was first made'],
+          options: ['One sudden overload, such as a jam in the pump housing', 'A crack grew with each turn, then snapped', 'Rust slowly ate the shaft away from the outside in', 'The material of the shaft was chosen too soft'],
           answer: 'A crack grew with each turn, then snapped',
           why: 'That is fatigue: a crack that grows with each load cycle leaves curved lines on the smooth part; the small rough zone is where the last bit of steel tore in one go.',
         },
@@ -51,7 +51,7 @@ export default {
         },
         {
           q: 'Why does the failure mechanism matter when you choose a maintenance task?',
-          options: ['It tells you if failure warns and depends on age', 'It shows which person caused the failure in the first place', 'It sets the price of the spare part you will need to order', 'It decides which technician should do the repair'],
+          options: ['It tells you if failure warns and depends on age', 'It shows which person caused the failure in the first place', 'It decides whether the failure falls under warranty', 'It decides how fast the failure has to be repaired'],
           answer: 'It tells you if failure warns and depends on age',
           why: 'Degradation can be measured and often depends on age; an overload cannot be seen coming. That decides between inspection, planned replacement and redesign.',
         },
@@ -84,7 +84,7 @@ export default {
       pre: [
         {
           q: 'Failure data on a batch of pump seals (the rings that stop liquid leaking out along the shaft) gives a Weibull shape (beta) of 0.7. Beta below 1 means young seals fail more often than old ones. The maintenance lead wants to replace all seals every 6 months to cut failures. What happens?',
-          options: ['Failures drop, because new seals are always more reliable than old ones', 'Failures likely rise, because new seals are in their riskiest phase', 'No change, because a beta below 1 means the failures are pure chance', 'Failures drop, but only if the interval is shorter than 3 months'],
+          options: ['Failures drop, because new seals are more reliable than old ones', 'Failures likely rise, because new seals are in their riskiest phase', 'The same number of failures, because a beta below 1 means the failures are pure chance', 'Failures drop, but not before the interval is shorter than 3 months'],
           answer: 'Failures likely rise, because new seals are in their riskiest phase',
           why: 'Beta below 1 means the failure rate, the chance that a seal still running fails in the next month, falls with age. Every replacement puts a seal back into its early-failure phase.',
         },
@@ -112,19 +112,19 @@ export default {
         },
         {
           q: 'A failure mode has beta = 3.5. What does that tell you?',
-          options: ['Failures are random, so fixed replacement intervals won’t help at all here', 'Most failures happen in the first weeks after the part is installed', 'Wear-out: failures cluster around an age, so planned replacement can work', 'The data set is too small to say anything useful about the pattern'],
+          options: ['Failures are random, so fixed replacement intervals won’t help here', 'Most failures happen in the first weeks after the part is installed', 'Wear-out: failures cluster around an age, so planned replacement can work', 'The data set is too small to say anything useful about the pattern'],
           answer: 'Wear-out: failures cluster around an age, so planned replacement can work',
           why: 'A beta well above 1 means a rising failure rate with a fairly tight age cluster.',
         },
         {
           q: 'A fit on all compressor failures gives beta near 1, but the data mixes valve, seal and motor failures. What do you do?',
-          options: ['Accept it: the compressor simply fails at random', 'Fit a more complex distribution to all the mixed data', 'Collect five more years of data before doing anything', 'Split the data per failure mode, fit each'],
+          options: ['Accept it: the compressor simply fails at random', 'Fit a more complex distribution to the mixed data', 'Collect five more years of data before doing anything', 'Split the data per failure mode, fit each'],
           answer: 'Split the data per failure mode, fit each',
           why: 'Mixed failure modes blur into a misleading beta; each mode has its own pattern and its own task.',
         },
         {
           q: 'Why do you include suspensions (units that were removed or are still running without having failed) in the analysis?',
-          options: ['Without them the life estimate comes out too short', 'They make the statistical fit converge much faster', 'Auditors require every asset to be listed somewhere', 'They show which units are about to fail next'],
+          options: ['Without them the life estimate comes out too short', 'They lower the eta of the part', 'Otherwise the number of units in the CMMS does not match the analysis', 'They show which units are about to fail next'],
           answer: 'Without them the life estimate comes out too short',
           why: 'Ignoring units that survived counts only the failures, which biases the life estimate down.',
         },
@@ -156,7 +156,7 @@ export default {
       pre: [
         {
           q: 'A gearbox bearing failed for the third time this year. Each time the technicians replaced the bearing and closed the work order as “bearing failed”. What is missing?',
-          options: ['A bigger bearing of a stronger, more costly type', 'A faster crew with the spare kept nearby', 'A new supplier for the complete gearbox', 'An analysis of why the bearing keeps failing'],
+          options: ['A bigger bearing of a stronger, more costly type', 'A faster repair of the bearing at the next failure', 'A new supplier for the complete gearbox', 'An analysis of why the bearing keeps failing'],
           answer: 'An analysis of why the bearing keeps failing',
           why: 'Replacing the part fixes the symptom. A repeat failure means the cause is still there, and only an analysis of why it fails will stop the fourth one.',
         },
@@ -186,13 +186,13 @@ export default {
         },
         {
           q: 'In PROACT terms, what kind of root is “the coupling was fitted without alignment”?',
-          options: ['A physical root: the mechanism itself', 'A human root: a decision or an action someone took', 'A latent root: the system behind it', 'No root at all, only the symptom'],
+          options: ['A physical root: the mechanism itself', 'A human root: a decision or an action someone took', 'A latent root: the system behind it', 'No root, just a symptom'],
           answer: 'A human root: a decision or an action someone took',
           why: 'Fitting without alignment is an action someone took. The physical root is the fatigue it caused; the latent root is whatever let it happen, such as no standard or tool.',
         },
         {
           q: 'A motor fed by a frequency inverter has a bearing whose track shows a washboard pattern of fine grooves (fluting). What does that point to?',
-          options: ['Far too much grease packed into the bearing', 'Normal running-in of a new bearing', 'Electric current through the bearing', 'Water that got into the lubricating oil'],
+          options: ['Far too much grease packed into the bearing', 'Normal running-in of a new bearing', 'Electric current through the bearing', 'Water that got into the bearing’s lubricant'],
           answer: 'Electric current through the bearing',
           why: 'Fluting comes from current discharging through the bearing; inverters make it more common. The fix is insulated bearings or a shaft grounding ring, not a new bearing alone.',
         },
@@ -231,7 +231,7 @@ export default {
       pre: [
         {
           q: 'A Weibull fit on six seal failures gives a shape (beta) of 2.4. How sure can you be that the seals wear out, with a failure rate that rises with age?',
-          options: ['Very sure, since 2.4 is already well above 1 on any fit', 'Not very: with six failures, beta’s range is wide', 'Not at all: six failures tell you nothing', 'Fully sure, if the fit’s R² comes out above 0.95'],
+          options: ['Very sure, since 2.4 is already well above 1', 'Not very: with six failures, beta’s range is wide', 'No idea: six failures tell you nothing', 'Fully sure, if the fit’s R² comes out above 0.95'],
           answer: 'Not very: with six failures, beta’s range is wide',
           why: 'Six failures give a rough estimate. The confidence interval on beta can easily reach down towards 1, where failures are random, so wear-out is likely but not proven.',
         },
@@ -275,7 +275,7 @@ export default {
         },
         {
           q: 'A Weibull plot shows two straight lines with a clear kink between them. What do you do?',
-          options: ['Fit a three-parameter Weibull to all of the points', 'Accept the average slope as the beta', 'Collect another year of data before any fit', 'Split the data: two failure modes are mixed'],
+          options: ['Fit a three-parameter Weibull to the points', 'Accept the average slope as the beta', 'Collect another year of data before a fit', 'Split the data: two failure modes are mixed'],
           answer: 'Split the data: two failure modes are mixed',
           why: 'A dog-leg means two populations or two modes, each with its own beta; one fit through both describes neither.',
         },
@@ -335,9 +335,9 @@ export default {
         },
         {
           q: 'Why do many sites take the highest consequence score rather than the sum across categories?',
-          options: ['It is quicker to calculate by hand in a workshop', 'So mild impacts cannot outrank one serious safety risk', 'Because ISO 55000 requires it for certification', 'So that production scores count for more than safety ones'],
+          options: ['So the scores are done faster, with less discussion', 'So mild impacts cannot outrank one serious safety risk', 'Because the risk matrix requires it', 'So that production scores count for more than safety ones'],
           answer: 'So mild impacts cannot outrank one serious safety risk',
-          why: 'Summing lets many small scores beat one severe one; taking the maximum keeps the worst outcome in charge. ISO 55000, the asset management standard, does not prescribe either.',
+          why: 'Summing lets many small scores beat one severe one; taking the maximum keeps the worst outcome in charge.',
         },
         {
           q: 'Two identical machines run in parallel and one can carry full output. What happens to their production criticality?',
@@ -347,7 +347,7 @@ export default {
         },
         {
           q: 'A workshop rates 60% of all assets as class A. What is the main problem?',
-          options: ['It no longer shows where to focus', 'There are too few class C assets for run-to-failure', 'The likelihood scores are too low', 'The site needs more maintenance staff'],
+          options: ['It no longer shows where to focus', 'There are too few class C assets for run-to-failure', 'The likelihood and consequence scores are too low', 'The site needs more maintenance staff'],
           answer: 'It no longer shows where to focus',
           why: 'A ranking only works if it separates; with 60% on top it cannot steer effort.',
         },
@@ -379,7 +379,7 @@ export default {
       pre: [
         {
           q: 'In an equipment FMEA, a table of how each part of a machine can fail and what happens then, the team writes “motor fails” as the only line for a conveyor drive. What is wrong with it?',
-          options: ['Nothing: it is short, clear and easy for everyone to read', 'Motors are never part of an equipment FMEA', 'It names no part, mechanism or cause, so no task follows', 'It should get its scores before it is written down'],
+          options: ['Nothing: the failure mode is there and the cause comes later', 'Motors belong in a process FMEA, not in an equipment FMEA', 'It names no part, mechanism or cause, so no task follows', 'It should get its scores before it is written down'],
           answer: 'It names no part, mechanism or cause, so no task follows',
           why: '“Motor fails” could be a bearing, a winding, a terminal box or a fan. Each has its own cause and its own task, so the line must be split until a task can follow from it.',
         },
@@ -407,13 +407,13 @@ export default {
         },
         {
           q: 'What does an FMECA add to an FMEA?',
-          options: ['A criticality rating for each failure mode', 'A cost estimate for every repair job', 'A list of all spare parts for the asset', 'A weekly schedule for the maintenance crew'],
+          options: ['A criticality rating for each failure mode', 'A cost estimate per repair of the asset', 'A list of all spare parts for the asset', 'A weekly schedule for the maintenance team'],
           answer: 'A criticality rating for each failure mode',
           why: 'The C stands for criticality: each mode is rated so the team can rank them and spend effort where it matters.',
         },
         {
           q: 'How far down should an equipment FMEA break an asset into parts?',
-          options: ['To every single bolt, washer and seal on the asset', 'To the machine as a whole, to keep it short', 'Only to the parts that failed last year', 'To where you would plan a task or stock a part'],
+          options: ['To the individual bolt, washer and seal on the asset', 'To the machine as a whole, to keep it short', 'To the parts that failed last year', 'To where you would plan a task or stock a part'],
           answer: 'To where you would plan a task or stock a part',
           why: 'That level, the maintainable item, is where a failure mode can be linked to a task or a spare; finer is noise, coarser gives no task.',
         },
@@ -490,15 +490,15 @@ export default {
           why: '1 ÷ (2 × 8) = 1 ÷ 16 = 0.0625, so 6.25% of the time.',
         },
         {
-          q: 'Which of these is the biggest threat to a pair of redundant pumps?',
-          options: ['Pumps from two different makers in the pair', 'Running the two pumps in turn each week', 'One shared power feed supplying both of the pumps', 'A spare impeller kept in the store'],
+          q: 'Two pumps are in parallel, so that one can always run. Which of these is the biggest threat to that pair?',
+          options: ['Pumps from two different makers in the pair', 'Running the two pumps in turn, week by week', 'One shared power feed supplying both of the pumps', 'Separate power feeds and cable routes for both pumps'],
           answer: 'One shared power feed supplying both of the pumps',
           why: 'A shared feed is a common cause: one fault stops both. Different makers and alternating duty actually reduce common causes.',
         },
         {
-          q: 'What does the N-1 criterion ask of a grid?',
-          options: ['That only one fault a year is allowed', 'That supply continues when any single component fails', 'That one in N customers may lose supply', 'That each station has one transformer fewer than needed'],
-          answer: 'That supply continues when any single component fails',
+          q: 'A grid operator says its high-voltage grid meets the N-1 criterion. What does that criterion ask of the grid?',
+          options: ['That at most one fault a year occurs', 'That supply continues when one component fails', 'That one in N customers may lose supply', 'That a failed cable is repaired within an hour'],
+          answer: 'That supply continues when one component fails',
           why: 'N-1 means the grid can lose any one component, a cable, a transformer, and still supply everyone.',
         },
       ],
@@ -529,7 +529,7 @@ export default {
       pre: [
         {
           q: 'Asset A has a 1% chance a year of failing, with a €2 million consequence. Asset B has a 20% chance a year, with a €50,000 consequence. Which carries more risk, in euros per year?',
-          options: ['A, at about €20,000 a year', 'B, at about €10,000 a year', 'Both carry exactly the same risk', 'You cannot compare money with chance'],
+          options: ['A, at about €20,000 a year', 'B, at about €10,000 a year', 'The same: chance and consequence cancel out', 'You cannot compare money with chance'],
           answer: 'A, at about €20,000 a year',
           why: 'Risk per year = chance per year × consequence: A is 0.01 × €2,000,000 = €20,000; B is 0.20 × €50,000 = €10,000. The rare big failure carries twice the risk.',
         },
@@ -566,14 +566,14 @@ export default {
           why: 'Risk removed: €18,000 − €3,000 = €15,000. Yearly cost: €200,000 × 0.05 = €10,000. Net benefit: €5,000 a year.',
         },
         {
-          q: 'What does the ALARP principle ask?',
-          options: ['Accept any risk that stays below €1 million a year in value', 'Reduce every single risk all the way down to zero', 'Leave safety risks to the normal business case like any other', 'Reduce a risk until the cost is grossly out of proportion to the gain'],
+          q: 'A safety risk on a plant is higher than the company wants. What does the ALARP principle ask the company to do?',
+          options: ['Accept a risk that stays below €1 million a year in value', 'Reduce a risk to zero, whatever it costs', 'Leave safety risks to the normal business case like any other', 'Reduce a risk until the cost is grossly out of proportion to the gain'],
           answer: 'Reduce a risk until the cost is grossly out of proportion to the gain',
           why: 'ALARP, as low as reasonably practicable, sets the bar at gross disproportion between cost and gain, not at zero risk and not at a plain business case.',
         },
         {
-          q: 'In a risk model, what does a health index mainly feed?',
-          options: ['The consequence in euros of a failure', 'The number of customers on the asset', 'The probability that the asset fails', 'The purchase price of a replacement'],
+          q: 'A transformer gets a health index from oil tests and age. In the risk model, what does that score mainly feed?',
+          options: ['The consequence in euros of a failure', 'The number of customers on the asset', 'The probability that the asset fails', 'The cost of the intervention'],
           answer: 'The probability that the asset fails',
           why: 'The health index scores condition, which drives the probability of failure; the consequence comes from what the asset supplies and where.',
         },
@@ -633,13 +633,13 @@ export default {
         },
         {
           q: 'A pump still runs but delivers 90 m³/h, where the users need 120 m³/h. What is this?',
-          options: ['No failure, because the pump is still running', 'A functional failure: it misses the users’ standard', 'A hidden failure that no operator has noticed yet', 'Normal wear, so nothing to act on yet'],
+          options: ['No failure, because the pump is still running', 'A functional failure: it misses the users’ standard', 'A hidden failure that no operator has noticed yet', 'A failure of a secondary function, not of the primary function'],
           answer: 'A functional failure: it misses the users’ standard',
           why: 'Failure is defined against the users’ standard, not against “running”. Partial loss of function counts.',
         },
         {
           q: 'Which of these is a secondary function of a pump that moves acid?',
-          options: ['Keep the acid in, without leaks', 'Pump 40 m³/h of acid to the reactor', 'Run around the clock in three shifts', 'Have the newest type of impeller'],
+          options: ['Keep the acid in, without leaks', 'Pump 40 m³/h of acid to the reactor', 'Run around the clock in three shifts', 'Have a standby pump that takes over'],
           answer: 'Keep the acid in, without leaks',
           why: 'Containing the liquid is a secondary function; moving 40 m³/h to the reactor is the primary one. Losing containment can matter more than losing flow.',
         },
@@ -727,7 +727,7 @@ export default {
         },
         {
           q: 'A failure has only a repair-cost consequence, and no condition-based or time-based task is worth it. What does RCM say?',
-          options: ['Redesign the asset', 'Run to failure', 'Inspect weekly anyway, to be safe', 'Replace the part every year'],
+          options: ['Redesign the asset', 'Run to failure', 'Inspect weekly anyway, to be safe', 'Plan a yearly replacement of the part'],
           answer: 'Run to failure',
           why: 'When no task is worth doing and the consequence is only cost, running to failure is a valid choice.',
         },
@@ -758,7 +758,7 @@ export default {
       pre: [
         {
           q: 'A plant wants to start a reliability programme: a lasting effort to make machines fail less. What usually stalls it first?',
-          options: ['The lack of a predictive maintenance software platform', 'Too few sensors fitted on the critical machines', 'Poor failure data and breakdowns eating all the time', 'The OEMs refusing to share their machine data'],
+          options: ['The lack of a predictive maintenance software platform', 'Too few sensors fitted on the critical machines', 'Poor failure data and breakdowns eating all the time', 'A shortage of budget for new machines'],
           answer: 'Poor failure data and breakdowns eating all the time',
           why: 'Most programmes die in the reactive trap: no time to prevent, because everyone is busy fixing.',
         },
@@ -788,7 +788,7 @@ export default {
         },
         {
           q: 'Most failure codes in the CMMS (the maintenance software) say “other”. What is the best first step?',
-          options: ['Wait until the data improves before analysing anything at all', 'Rank bad actors from the downtime log; simplify the codes', 'Buy a predictive platform that cleans up the data for you', 'Retrain all technicians on the existing code list'],
+          options: ['Wait until the data improves before analysing anything', 'Rank bad actors from the downtime log; simplify the codes', 'Buy a predictive platform that cleans up the data for you', 'Retrain the technicians on the existing code list'],
           answer: 'Rank bad actors from the downtime log; simplify the codes',
           why: 'Start with the data you have that is good enough, and fix the coding so future data is usable.',
         },
@@ -800,7 +800,7 @@ export default {
         },
         {
           q: 'A PM task cannot be linked to any failure mode. What should happen to it?',
-          options: ['Keep it in the plan, since an extra check never does any harm', 'Delete it, or replace it with a task that has one', 'Double how often it is done, to be on the safe side', 'Hand it to the operators to do from now on'],
+          options: ['Keep it in the plan, since an extra check does no harm', 'Delete it, or replace it with a task that has one', 'Double how often it is done, to be on the safe side', 'Hand it to the operators to do from now on'],
           answer: 'Delete it, or replace it with a task that has one',
           why: 'Tasks that prevent nothing cost time and can introduce failures; that time is better used elsewhere.',
         },
@@ -832,7 +832,7 @@ export default {
       pre: [
         {
           q: 'A company gets certified to ISO 55001. What does the certificate show?',
-          options: ['That every single one of its assets is in good condition', 'That it has a system to get value from assets', 'That its maintenance follows the makers’ manuals', 'That it has a CMMS with all its assets loaded in it'],
+          options: ['That the assets of the company are in good condition', 'That it has a system to get value from assets', 'That its maintenance follows the makers’ manuals', 'That it has a CMMS in which the assets are listed'],
           answer: 'That it has a system to get value from assets',
           why: 'ISO 55001 sets requirements for the management system: objectives, plans, decision criteria, competence and review. It says nothing directly about the condition of any one asset.',
         },
@@ -853,14 +853,14 @@ export default {
       said: 'What engineers say: “We passed the audit. The binders are beautiful. Nobody has opened them since.”',
       recall: [
         {
-          q: 'What is the job of the SAMP, the strategic asset management plan?',
-          options: ['It lists the spare parts for every asset class', 'It schedules next week’s maintenance work', 'It turns company objectives into plans per asset class', 'It is the report written by the ISO audit team'],
+          q: 'You see a SAMP sitting above the asset management plans for pumps and MV cables. What is that document for in the line of sight?',
+          options: ['It lists the spare parts for the asset classes', 'It works out the life cycle cost of replacements', 'It turns company objectives into plans per asset class', 'It is the list of the assets with their status'],
           answer: 'It turns company objectives into plans per asset class',
           why: 'The SAMP is the bridge in the line of sight, from organisational objectives to the plans per asset class.',
         },
         {
           q: 'Which three things does dependability combine, in the classic definition of IEC 60300?',
-          options: ['Cost, quality and delivery time', 'Safety, health and the environment', 'Availability, performance and quality, as in OEE', 'Reliability, maintainability and supportability'],
+          options: ['Cost, quality and delivery time', 'Safety, availability and cost', 'Availability, performance and quality, as in OEE', 'Reliability, maintainability and supportability'],
           answer: 'Reliability, maintainability and supportability',
           why: 'Dependability is how often it fails, how easily it is repaired and whether spares, tools and people are there to repair it.',
         },
@@ -909,7 +909,7 @@ export default {
       pre: [
         {
           q: 'A grid operator has 2,000 distribution transformers and about 10 fail each year. That gives an MTBF of 200 years per transformer. Does a transformer last 200 years?',
-          options: ['Yes, that is the average life of one transformer', 'Yes, as long as each unit is properly maintained', 'No: it means that half of them have failed by 100 years', 'No: it shows how often failures occur now, not a life'],
+          options: ['Yes, that is the average life of one transformer', 'Yes, as long as the units are properly maintained', 'No: it means that half of them have failed by 100 years', 'No: it shows how often failures occur now, not a life'],
           answer: 'No: it shows how often failures occur now, not a life',
           why: 'The MTBF comes from the random failures in today’s fleet. Wear-out at 40 to 60 years is not in those numbers at all.',
         },
@@ -982,7 +982,7 @@ export default {
       pre: [
         {
           q: 'A pump fails about every 2,000 running hours. The repair itself takes 4 hours, but waiting for the technician and the parts adds 20 hours per failure. Which change raises its availability most?',
-          options: ['Keeping the parts on site and a technician on call', 'A faster repair method that saves one hour', 'A new pump with a 10% longer time between failures', 'A monthly visual check of the pump by an operator'],
+          options: ['Keeping the parts on site and a technician on call', 'A faster repair method that saves one hour', 'A new pump with a 10% longer time between failures', 'An extra inspection round past the pump'],
           answer: 'Keeping the parts on site and a technician on call',
           why: 'Twenty of the 24 hours lost per failure are waiting. Cutting the wait to a few hours saves far more than an hour off the repair or 10% more time between failures.',
         },
@@ -1024,7 +1024,7 @@ export default {
         },
         {
           q: 'An asset runs all year round, 8,760 hours. Its availability is 99%. Roughly how long is it down per year?',
-          options: ['About 88 hours a year', 'About 9 hours in a year', 'About 1 hour a week', 'About 3 days per month'],
+          options: ['About 88 hours a year', 'About 9 hours in a year', 'About 1 hour a week', 'About 1 hour a day'],
           answer: 'About 88 hours a year',
           why: '1% of 8,760 hours is 87.6 hours, more than three and a half days.',
         },
@@ -1055,7 +1055,7 @@ export default {
       pre: [
         {
           q: 'An €80,000 spare gearbox has sat on the shelf for six years without being used. Finance calls it waste. Is it?',
-          options: ['Yes: six years without use proves the plant does not need it', 'Yes, unless the OEM’s manual says it must be kept in stock', 'It depends on the downtime it prevents versus its holding cost', 'No: critical spares are never waste, whatever they cost to hold'],
+          options: ['Yes: six years without use proves the plant does not need it', 'Yes, unless the OEM’s manual says it must be kept in stock', 'It depends on the downtime it prevents versus its holding cost', 'No: critical spares are not waste, whatever they cost to hold'],
           answer: 'It depends on the downtime it prevents versus its holding cost',
           why: 'A spare like this is insurance. Judge it on the downtime it saves while you wait for a new one (the lead time), compared with the yearly cost of keeping it (the holding cost), not on how often it is used.',
         },
@@ -1085,19 +1085,19 @@ export default {
         },
         {
           q: 'As a rule of thumb, what does it cost per year to hold a spare?',
-          options: ['About 2 to 5% of its value', 'Nothing, once it is paid for', 'About 50% of its value', 'About 15 to 25% of its value'],
+          options: ['About 2 to 5% of its value', 'About 5 to 10% of its value', 'About 50% of its value', 'About 15 to 25% of its value'],
           answer: 'About 15 to 25% of its value',
           why: 'Capital, space, insurance, ageing and obsolescence add up to roughly 15 to 25% a year.',
         },
         {
-          q: 'Which change most often removes the need for an expensive insurance spare?',
+          q: 'Which change most often removes the need for an expensive insurance spare, such as a spare gearbox?',
           options: ['Raising its reorder point so a new one is ordered sooner', 'Shorter lead time, via a repair shop or a shared pool', 'Moving it to a different warehouse closer to the machine', 'Adding a yearly inspection of the spare to the PM plan'],
           answer: 'Shorter lead time, via a repair shop or a shared pool',
           why: 'Shorter lead time cuts the downtime a failure causes, which is what the spare insures.',
         },
         {
           q: 'A spare motor has sat in the store for four years. What should regular store maintenance include?',
-          options: ['Turning the shaft now and then to protect the bearings', 'Nothing: sealed motors do not age while they sit in storage', 'Running it at full load for one hour every single month', 'Replacing it with a new motor every two years'],
+          options: ['Turning the shaft now and then to protect the bearings', 'Nothing: sealed motors do not age while they sit in storage', 'Keeping the motor outdoors so it can breathe', 'Replacing the bearings yearly, even without use'],
           answer: 'Turning the shaft now and then to protect the bearings',
           why: 'Standing still, especially with vibration nearby, can damage bearings; turning the shaft spreads the grease and moves the load to a fresh spot.',
         },
@@ -1129,7 +1129,7 @@ export default {
       pre: [
         {
           q: 'Over the life of an industrial pump that runs most of the year, which cost is usually the largest?',
-          options: ['The purchase price', 'Energy', 'Spare parts', 'Installation'],
+          options: ['The purchase price', 'Energy', 'Repairs', 'Installation'],
           answer: 'Energy',
           why: 'For pumps, fans and compressors that run a lot, energy usually dwarfs the purchase price (a rule of thumb from pump industry guides; check per case).',
         },
@@ -1170,8 +1170,8 @@ export default {
           why: 'If output can be made up, no sale is lost; the cost is the effort of catching up.',
         },
         {
-          q: 'What does an LCC (life-cycle cost) comparison need above all to be fair?',
-          options: ['The same horizon and all cost types for each option', 'The lowest purchase price as the starting point for all', 'Only the costs that the maintenance budget pays for', 'The running costs that the OEM publishes for it'],
+          q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need above all to be fair?',
+          options: ['The same horizon and all cost types for each option', 'The lowest purchase price as the starting point for all', 'Only the costs that the maintenance budget pays for', 'The costs that the supplier quotes in its offer'],
           answer: 'The same horizon and all cost types for each option',
           why: 'Different horizons or missing cost types tilt the comparison before you start.',
         },

@@ -39,15 +39,6 @@
     "definition": 6,
     "echo": 1
   },
-  "eng.drawings": {
-    "offtopic": 29,
-    "absolute": 28,
-    "length": 5,
-    "echo": 8,
-    "definition": 2,
-    "shortstem": 7,
-    "nobody": 2
-  },
   "eng.safety": {
     "offtopic": 36,
     "definition": 1
@@ -76,13 +67,6 @@
     "definition": 2,
     "shortstem": 8,
     "echo": 1
-  },
-  "eng.reliability": {
-    "offtopic": 27,
-    "absolute": 40,
-    "nobody": 1,
-    "shortstem": 8,
-    "definition": 5
   },
   "eng.machining": {
     "length": 67,
