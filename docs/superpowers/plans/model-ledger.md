@@ -488,4 +488,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | UI phase 3: result moments | sonnet | 76 | 46 min | 212k | reviewed, merged |
 | 2026-12-11 | Review: UI phase 3 | opus | 46 | 36 min | 163k | goal line last, medal on a miss shown quietly, screen-reader score, smoke tightened |
 | 2026-12-11 | UI phase 5: map homes and module screen | sonnet | 85 | 23 min | 268k | reviewed, merged |
-| 2026-12-11 | Review: UI phase 5 | opus | - | - | - | bars placed off the drawings, done colour contrast, 5 smoke steps updated |
+| 2026-12-11 | Review: UI phase 5 | opus | 79 | 47 min | 211k | bars placed off the drawings, done colour contrast, 5 smoke steps updated |
