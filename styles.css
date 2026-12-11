@@ -506,8 +506,9 @@ button.quest-go .muted.small { display: inline-flex; align-items: center; gap: 2
 .welcome-slide h1 { font-size: 1.8rem; margin: 18px 0 8px; }
 .welcome-slide p { font-size: 1.05rem; color: var(--muted); margin: 0; }
 .welcome-dots { display: flex; justify-content: center; gap: 8px; }
-.welcome-dots i { width: 24px; height: 4px; border-radius: 2px; background: var(--line); transform: scaleX(0.34); transition: transform var(--motion-base) var(--ease-entrance); }
-.welcome-dots i.on { background: var(--accent); transform: scaleX(1); }
+/* The current dot is longer; no width animation, and no scaled box (that leaves uneven gaps). */
+.welcome-dots i { width: 8px; height: 4px; border-radius: 2px; background: var(--line); transition: background-color var(--motion-base) var(--ease-standard); }
+.welcome-dots i.on { background: var(--accent); width: 24px; }
 
 /* Settings */
 .field-label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 14px 0 6px; }
@@ -852,6 +853,7 @@ button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2
 .load-error .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .lesson > .btn { width: 100%; margin-bottom: 8px; }
 .lesson > .btn-quiet { width: auto; align-self: center; margin-bottom: 0; }
+.practice-test > .btn-quiet { align-self: center; }
 .lesson > .today-label { margin: 4px 0 -4px; }
 .sit-answer { width: 100%; margin: 8px 0; }
 .mic-btn { margin-bottom: 4px; }

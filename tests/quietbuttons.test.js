@@ -98,3 +98,16 @@ test('the sparkline has an empty line that says what will appear, and ignores no
   const { chartValues } = await import('../src/ui/progress.js');
   assert.deepEqual(chartValues([100, undefined, NaN, null, 120]), [100, 120]);
 });
+
+test('welcome dots keep even gaps: the dot changes length without a width animation or a scaled box', () => {
+  // a scaled 24 px box leaves 16 px of empty layout next to each short dot, so the gaps differ (review, 11 Dec)
+  assert.doesNotMatch(rule('.welcome-dots i'), /scaleX/);
+  assert.doesNotMatch(rule('.welcome-dots i'), /transition:[^;]*\bwidth\b/);
+  assert.match(rule('.welcome-dots i'), /width: 8px/);
+  assert.match(rule('.welcome-dots i.on'), /width: 24px/);
+});
+
+test('a quiet button directly on a screen sits centred under the primary, not stretched full width', () => {
+  assert.match(rule('.lesson > .btn-quiet'), /align-self: center/);
+  assert.match(rule('.practice-test > .btn-quiet'), /align-self: center/);
+});
