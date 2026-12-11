@@ -506,3 +506,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: film split step 7 | sonnet | 60 | 7 min | 223k | approve with small fixes: 2 spoken number runs, redundancy connector, ATR85 reading, a weakened assert restored |
 | 2026-12-11 | Film split step 6a: eng.maintenance.failure, eng.quality.tolerance, eng.quality.spc | sonnet | 132 | 29 min | 347k | 5 own films, 4 text lessons with pictures; reviewed, merged; render next |
 | 2026-12-11 | Review: film split step 6a | sonnet | 95 | 11 min | 338k | approved with fixes: spoken sums cut, 15 card overlaps fixed; condition film still ~2x the design length |
+| 2026-12-12 | Trim film eng.maintenance.condition | sonnet | ? | ? | ? | 237 s to 186 s, all 14 points kept, 2 overlaps fixed; merged |
