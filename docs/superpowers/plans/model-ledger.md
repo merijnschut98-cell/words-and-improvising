@@ -449,3 +449,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Dutch decimal comma in UI numbers (numfmt) | sonnet | 18 | 3.5 min | 113k | shared formatter, i18n args; merged after opus review |
 | 2026-12-11 | Head check (read-only) | haiku | 1 | 0.1 min | 84k | done; not needed |
 | 2026-12-11 | Review: decimal comma (shared i18n) | opus | 36 | 28 min | 145k | approve with fixes (en calib_fair regression, 4 missed nl spots); full smoke all good |
+| 2026-12-11 | Fix practice test intro count (spec.size vs drawn) | sonnet | 31 | 24 min | 120k | draw moved to intro, test added; smoke cut off by time limit; merged after review |
+| 2026-12-11 | Review: practice test intro count | sonnet | 17 | 32 min | 104k | merge after 1 fix (failed intro load needed two taps); full smoke all good |
