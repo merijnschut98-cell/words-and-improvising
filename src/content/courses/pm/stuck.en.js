@@ -376,7 +376,7 @@ export default {
         },
         {
           q: 'Why do senior people trust a consultant who separates what he knows, thinks and doesn’t know?',
-          options: ['It shows judgement about how solid each claim is', 'It makes reports longer and more complete', 'It lets him cover himself if things turn out differently', 'It is required in most consulting contracts'],
+          options: ['It shows judgement about how solid each claim is', 'It makes reports longer and more complete', 'It lets him cover himself if things turn out differently', 'It shows he has plenty of experience with similar projects'],
           answer: 'It shows judgement about how solid each claim is',
           why: 'Sounding equally sure about everything signals you can’t tell the difference.',
         },
@@ -451,7 +451,7 @@ export default {
         },
         {
           q: 'Why ask the client “Who would you talk to about this?”',
-          options: ['It quietly shifts the work over to them', 'It is polite small talk to build rapport', 'It shows you don’t really know your job', 'They know the way, and it builds ownership'],
+          options: ['It quietly shifts the work over to them', 'It is a way to gauge what they think of the plan', 'It gives you time to keep thinking it over yourself', 'They know the way, and it builds ownership'],
           answer: 'They know the way, and it builds ownership',
           why: 'Using their knowledge is effective and strengthens the relationship.',
         },
