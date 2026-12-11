@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:00.830 --> 00:00:02.235
+Een machine werkt als een mens.
+
+2
+00:00:02.931 --> 00:00:04.614
+Met ogen, een brein en handen.
+
+3
+00:00:05.260 --> 00:00:06.607
+De ogen zijn sensoren.
+
+4
+00:00:07.284 --> 00:00:10.512
+Ligt er een onderdeel, is de klem dicht, is de druk bereikt?
+
+5
+00:00:11.472 --> 00:00:12.819
+Het brein is de PLC,
+
+6
+00:00:13.202 --> 00:00:16.906
+een kleine industriële computer in de kast die beslist wat er daarna gebeurt.
+
+7
+00:00:17.908 --> 00:00:19.220
+De handen zijn actuatoren.
+
+8
+00:00:19.899 --> 00:00:21.130
+Ze laten iets bewegen.
+
+9
+00:00:21.808 --> 00:00:25.524
+Denk aan een luchtcilinder, een motor, een ventiel of een grijper.
+
+10
+00:00:26.197 --> 00:00:30.156
+Hier duwt lucht in de cilinder een zuiger naar buiten, en zo de klem dicht.
+
+11
+00:00:31.137 --> 00:00:35.422
+Sensoren zitten op ingangen van de PLC, actuatoren op uitgangen.
+
+12
+00:00:36.107 --> 00:00:37.071
+Samen de I/O.
+
+13
+00:00:37.699 --> 00:00:41.263
+De meeste zijn aan of uit, meestal op 24 volt.
+
+14
+00:00:42.272 --> 00:00:43.793
+Niet elke ingang is aan of uit.
+
+15
+00:00:44.497 --> 00:00:48.734
+Sommige zijn analoog en geven een waarde door, zoals een druk of een temperatuur.
+
+16
+00:00:50.015 --> 00:00:52.988
+De PLC werkt in rondes, de scancyclus (scan cycle).
+
+17
+00:00:53.655 --> 00:00:55.013
+Eerst alle ingangen lezen.
+
+18
+00:00:55.662 --> 00:00:58.030
+Dan het programma van boven naar beneden doorlopen.
+
+19
+00:00:58.693 --> 00:01:00.759
+Dan alle uitgangen schrijven, en opnieuw.
+
+20
+00:01:01.737 --> 00:01:04.628
+Eén ronde duurt meestal een paar tot tientallen milliseconden.
+
+21
+00:01:05.347 --> 00:01:09.085
+Bij 10 milliseconden leest de PLC elke ingang 100 keer per seconde.
+
+22
+00:01:10.066 --> 00:01:12.214
+Het programma staat vaak in een ladderdiagram (ladder diagram),
+
+23
+00:01:12.585 --> 00:01:13.700
+een schema met sporten.
+
+24
+00:01:14.383 --> 00:01:16.844
+Links de voorwaarden, rechts wat er moet gebeuren.
+
+25
+00:01:17.849 --> 00:01:21.599
+Naast ladder bestaat gestructureerde tekst, in het Engels structured text.
+
+26
+00:01:22.282 --> 00:01:23.768
+Een norm legt die talen vast,
+
+27
+00:01:23.989 --> 00:01:26.775
+zodat programma’s van verschillende merken op elkaar lijken.
+
+28
+00:01:27.458 --> 00:01:29.327
+Elk merk heeft wel zijn eigen software.
+
+29
+00:01:30.347 --> 00:01:31.171
+Op deze sport.
+
+30
+00:01:31.909 --> 00:01:33.883
+Ligt er een onderdeel en drukt niemand op stop?
+
+31
+00:01:34.526 --> 00:01:36.279
+Dan gaat de uitgang klem sluiten aan.
+
+32
+00:01:37.565 --> 00:01:40.510
+De operator praat met de machine via de HMI.
+
+33
+00:01:41.124 --> 00:01:44.212
+Dat is het scherm met status, alarmen en recepten.
+
+34
+00:01:45.192 --> 00:01:46.690
+Het programma loopt in stappen.
+
+35
+00:01:47.393 --> 00:01:49.227
+Eerst wachten op een onderdeel en klemmen.
+
+36
+00:01:49.858 --> 00:01:51.190
+Dan checken en persen.
+
+37
+00:01:51.878 --> 00:01:52.853
+Daarna loslaten.
+
+38
+00:01:53.536 --> 00:01:55.231
+Elke stap wacht op zijn voorwaarde.
+
+39
+00:01:56.223 --> 00:01:57.546
+Een interlock werkt net zo.
+
+40
+00:01:58.216 --> 00:02:01.304
+Dat is een regel in de PLC die de volgende stap blokkeert,
+
+41
+00:02:01.536 --> 00:02:03.068
+tot alle checks in orde zijn.
+
+42
+00:02:03.739 --> 00:02:06.804
+Daarom kan een vuile of verschoven sensor een hele lijn stilleggen.
+
+43
+00:02:07.795 --> 00:02:10.280
+Nu valt het station stil en de signaalzuil wordt geel.
+
+44
+00:02:10.964 --> 00:02:12.276
+Op de HMI staat.
+
+45
+00:02:12.966 --> 00:02:14.975
+Stap 3, wacht op klem dicht.
+
+46
+00:02:15.648 --> 00:02:18.783
+In stap 2 zette de PLC de uitgang klem sluiten aan,
+
+47
+00:02:19.178 --> 00:02:22.905
+en stap 3 wacht op de ingang klem dicht, een sensor op de cilinder.
+
+48
+00:02:23.546 --> 00:02:26.065
+De PLC is niet traag, hij wacht.
+
+49
+00:02:27.042 --> 00:02:28.505
+De vraag is bijna altijd.
+
+50
+00:02:29.217 --> 00:02:31.969
+Op welke ingang wacht de PLC, en komt die?
+
+51
+00:02:32.675 --> 00:02:33.557
+Kijk dus naar de klem.
+
+52
+00:02:34.237 --> 00:02:34.678
+Dicht?
+
+53
+00:02:35.374 --> 00:02:36.651
+Dan ligt het aan de sensor.
+
+54
+00:02:37.324 --> 00:02:39.901
+Verschoven, vuil of een kapotte kabel.
+
+55
+00:02:40.562 --> 00:02:40.864
+Open?
+
+56
+00:02:41.605 --> 00:02:42.836
+Dan de lucht of het ventiel.

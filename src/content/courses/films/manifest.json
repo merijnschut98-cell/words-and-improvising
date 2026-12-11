@@ -1766,6 +1766,29 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.sequencing.en.vtt"
       }
+    },
+    "eng.lines.plc": {
+      "poster": "src/content/courses/films/eng.lines.plc.jpg",
+      "nl": {
+        "dur": 164.5,
+        "bytes": 2851710,
+        "scenes": [
+          0,
+          49.59,
+          97.14
+        ],
+        "vtt": "src/content/courses/films/eng.lines.plc.nl.vtt"
+      },
+      "en": {
+        "dur": 175.7,
+        "bytes": 2951039,
+        "scenes": [
+          0,
+          52.96,
+          103.96
+        ],
+        "vtt": "src/content/courses/films/eng.lines.plc.en.vtt"
+      }
     }
   }
 }

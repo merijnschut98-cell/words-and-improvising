@@ -45,7 +45,7 @@ const spec = {
     scene(2, PLC, 1, {
       0: { points: ['t4.1'] },
       1: { points: ['t4.2'], say: {
-        nl: 'Het programma loopt in stappen. Eerst wachten op een onderdeel en klemmen. Dan checken, persen en loslaten. Elke stap wacht op zijn voorwaarde.',
+        nl: 'Het programma loopt in stappen. Eerst wachten op een onderdeel en klemmen. Dan checken en persen. Daarna loslaten. Elke stap wacht op zijn voorwaarde.',
         en: 'The program runs in steps. First wait for a part and clamp. Then check, press and release. Each step waits for its condition.' } },
       2: { points: ['ex.text.1', 'ex.text.2'], say: {
         nl: 'Nu valt het station stil en de signaalzuil wordt geel. Op de HMI staat: stap {n:3}, wacht op klem dicht. In stap 2 zette de PLC de uitgang klem sluiten aan, en stap 3 wacht op de ingang klem dicht, een sensor op de cilinder. De PLC is niet traag, hij wacht.',
