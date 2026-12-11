@@ -4,7 +4,7 @@ export default {
     {
       id: 'eng.machining.processes',
       gist: 'Draaien maakt ronde delen, frezen vlakken en sleuven, boren gaten; slijpen haalt ±0,005 mm of beter, maar is traag en alleen voor waar het moet.',
-      film: 'eng.machining.overview',
+      film: 'eng.machining.processes',
       title: 'Draaien, frezen, boren, slijpen',
       pre: [
         {
@@ -76,7 +76,7 @@ export default {
     {
       id: 'eng.machining.cutting',
       gist: 'Snijsnelheid bepaalt het grootste deel van de warmte en slijtage, dus verhoog eerst voeding en snedediepte en pas daarna de snijsnelheid.',
-      film: 'eng.machining.turning',
+      film: 'eng.machining.cutting',
       figure: 'eng.machining.lathe',
       title: 'Snijsnelheid, voeding en snedediepte',
       pre: [
@@ -150,7 +150,7 @@ export default {
     {
       id: 'eng.machining.turnfinish',
       gist: 'Theoretische ruwheid is voeding² gedeeld door hoekradius; overhang boven zo’n 3 × D vraagt de losse kop, boven zo’n 6 × D ook een bril.',
-      film: 'eng.machining.turning',
+      film: 'eng.machining.turnfinish',
       title: 'Nadraaien: ruwheid, spanen en slanke delen',
       pre: [
         {
@@ -223,7 +223,7 @@ export default {
     {
       id: 'eng.machining.turncell',
       gist: 'Een draaifreescentrum maakt een deel compleet in één machine en wint van twee machines wanneer afkeur door een tweede opspanning, doorlooptijd of onbemande uren meetellen.',
-      film: 'eng.machining.turning',
+      film: 'eng.machining.turncell',
       title: 'Draaifreescentra: alles in één opspanning',
       pre: [
         {

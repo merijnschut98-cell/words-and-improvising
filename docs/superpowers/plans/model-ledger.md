@@ -456,3 +456,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Film split: pm.agile (forecast, flowsteer, board, wip, flowmetrics own films) | sonnet | 93 | 17 min | 133k | merged after review |
 | 2026-12-11 | Review: film split pm.agile | sonnet | 59 | 9 min | 203k | approve after small fixes (unclear antecedents, panel overflow, one point added to wip) |
 | 2026-12-11 | Render: pm.devops.pipeline (nl 180 s, en 189 s) | sonnet | 18 | 18.5 min | 98k | guards passed; uploaded and verified by integrator |
+| 2026-12-11 | Film split: eng.machining part 1 (processes, cutting, turnfinish, turncell) | sonnet | 104 | 19 min | 107k | partial (milling, drilling, tooling left); merged after review |
+| 2026-12-11 | Review: film split eng.machining part 1 | sonnet | ? | ? | ? | approve after fixes (narration matched to scenes, arithmetic removed from readouts, gap-beat cards, card overlap) |
