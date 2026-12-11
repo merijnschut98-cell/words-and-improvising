@@ -692,7 +692,7 @@ export default {
         },
         {
           q: 'Why avoid “why” questions when emotions run high?',
-          options: ['They are too vague; people don’t know what you want to hear', 'They sound like an accusation', 'They are closed questions with a yes or no answer', 'They are too personal for a work setting'],
+          options: ['They are too vague; people don’t know what you want to hear', 'They sound like an accusation', 'They are closed questions with a yes or no answer', 'They distract from what the conversation is about'],
           answer: 'They sound like an accusation',
           why: '“Why did you…” invites a defence; “what made you…” invites an explanation.',
         },

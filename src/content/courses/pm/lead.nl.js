@@ -692,7 +692,7 @@ export default {
         },
         {
           q: 'Waarom vermijd je “waarom”-vragen als de emoties hoog zitten?',
-          options: ['Ze zijn te vaag; mensen weten niet wat je wilt horen', 'Ze klinken als een verwijt', 'Het zijn gesloten vragen met ja of nee als antwoord', 'Ze zijn te persoonlijk voor de werkvloer'],
+          options: ['Ze zijn te vaag; mensen weten niet wat je wilt horen', 'Ze klinken als een verwijt', 'Het zijn gesloten vragen met ja of nee als antwoord', 'Ze leiden af van waar het gesprek over gaat'],
           answer: 'Ze klinken als een verwijt',
           why: '“Waarom deed je…” lokt een verdediging uit; “wat maakte dat je…” lokt een uitleg uit.',
         },

@@ -118,7 +118,7 @@ export default {
         },
         {
           q: 'Wat geeft artikel 29 van de Arbowet werknemers?',
-          options: ['Werk weigeren dat buiten hun functieomschrijving valt', 'Stilleggen bij ernstig, direct gevaar, met loon', 'Extra pauzes bij werk onder hoge werkdruk', 'Het jaarverslag van de werkgever inzien'],
+          options: ['Werk weigeren dat buiten hun functieomschrijving valt', 'Stilleggen bij ernstig, direct gevaar, met loon', 'Extra pauzes bij werk onder hoge werkdruk', 'Een vergoeding voor de tijd die ze aan veiligheidsoverleg besteden'],
           answer: 'Stilleggen bij ernstig, direct gevaar, met loon',
           why: 'Het geldt als het gevaar naar hun redelijk oordeel ernstig en direct is; ze moeten hun leidinggevende meteen inlichten.',
         },
@@ -268,7 +268,7 @@ export default {
         },
         {
           q: 'Welke verandering in een slankere organisatie kan een barrière weghalen die nooit op papier stond?',
-          options: ['De looppaden in een felle kleur verven', 'De ploegoverdracht vastleggen op een magneetbord', 'De chef schrappen die de vergrendelingen controleerde', 'De koffieautomaat dichter bij de productielijn zetten'],
+          options: ['Het materiaal met kanban bij de lijn laten bijvullen', 'De ploegoverdracht vastleggen op een magneetbord', 'De chef schrappen die de vergrendelingen controleerde', 'Het gereedschap op schaduwborden aan de lijn hangen'],
           answer: 'De chef schrappen die de vergrendelingen controleerde',
           why: 'Mensen werken vaak als barrière zonder dat het ergens staat. Veranderingen in bezetting horen in de wijzigingstoets.',
         },
@@ -318,7 +318,7 @@ export default {
       recall: [
         {
           q: 'Waarom is de noodstop indrukken niet genoeg voordat je in een machine grijpt?',
-          options: ['Hij is te traag voor een machine die op volle snelheid draait', 'Hij kan worden teruggezet of falen; opgeslagen energie blijft', 'Hij is pas verplicht op machines die na 2006 zijn gebouwd', 'Bij een kleine machine is de noodstop wel genoeg'],
+          options: ['Hij is te traag voor een machine die op volle snelheid draait', 'Hij kan worden teruggezet of falen; opgeslagen energie blijft', 'Hij geldt niet voor machines met een tweede bedieningspaneel', 'Bij een kleine machine is de noodstop wel genoeg'],
           answer: 'Hij kan worden teruggezet of falen; opgeslagen energie blijft',
           why: 'Scheiden, een persoonlijk slot en opgeslagen energie ontladen maken de machine veilig om aan te werken.',
         },
@@ -438,7 +438,7 @@ export default {
       pre: [
         {
           q: 'Voor welke klus in een fabriek is het meest waarschijnlijk een schriftelijke werkvergunning nodig?',
-          options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Het vloeistofpeil van een machine controleren tijdens de ronde', 'Met een gast in bezoekershesje over de vloer lopen', 'Een werkinstructie bijwerken op de gedeelde schijf'],
+          options: ['Lassen naast een tank waar brandbare vloeistof in zat', 'Het vloeistofpeil van een machine controleren tijdens de ronde', 'Met een gast in bezoekershesje over de vloer lopen', 'Een pallet verplaatsen met de reachtruck op de vaste route'],
           answer: 'Lassen naast een tank waar brandbare vloeistof in zat',
           why: 'Heet werk bij brandbare resten is niet-routinematig en kan brand of een explosie veroorzaken, en daar zijn vergunningen precies voor.',
         },
@@ -603,7 +603,7 @@ export default {
       recall: [
         {
           q: 'Wat doet een beveiligde afscherming?',
-          options: ['Hij sluit ’s nachts de deur van de machinehal af', 'Hij waarschuwt met een zoemer als iemand dichtbij komt', 'Hij stopt de beweging bij openen en blokkeert herstart', 'Hij telt hoe vaak de afscherming per dienst opengaat'],
+          options: ['Hij houdt mensen op afstand, maar de machine blijft doorlopen als hij opengaat', 'Hij waarschuwt met een zoemer als iemand dichtbij komt', 'Hij stopt de beweging bij openen en blokkeert herstart', 'Hij vraagt een code in voordat de machine kan starten'],
           answer: 'Hij stopt de beweging bij openen en blokkeert herstart',
           why: 'De veiligheidsschakelaar werkt op de machine zelf, wat de operator ook doet.',
         },
@@ -652,7 +652,7 @@ export default {
       pre: [
         {
           q: 'Een machine is veilig in productie, met alle afschermingen dicht. Wanneer zijn de risico’s meestal het grootst?',
-          options: ['Tijdens normale productie op volle snelheid', 'Als hij in het weekend uitgeschakeld stilstaat', 'Als de operator pauze heeft', 'Bij instellen, schoonmaken en storingzoeken'],
+          options: ['Tijdens normale productie op volle snelheid', 'Bij de overdracht tussen twee ploegen', 'In de eerste week nadat de machine is geplaatst', 'Bij instellen, schoonmaken en storingzoeken'],
           answer: 'Bij instellen, schoonmaken en storingzoeken',
           why: 'Dan staan afschermingen open, zijn mensen binnen, en staat er soms nog energie op.',
         },
@@ -835,7 +835,7 @@ export default {
         },
         {
           q: 'Een fabriek past een machine aan. Welke wijziging telt het meest waarschijnlijk als substantiële wijziging?',
-          options: ['Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn', 'Een versleten motor vervangen door een identieke van dezelfde maker', 'Een slijtdeel vervangen door een gelijkwaardig deel van een ander merk', 'De opmaak van de gebruiksaanwijzing bijwerken'],
+          options: ['Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn', 'Een versleten motor vervangen door een identieke van dezelfde maker', 'Een slijtdeel vervangen door een gelijkwaardig deel van een ander merk', 'Een extra sensor plaatsen die meetwaarden logt voor de rapportage'],
           answer: 'Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn',
           why: 'Dat geeft een hoger risico dat nieuwe beschermende maatregelen vraagt. Eén-op-één vervangen doet dat niet.',
         },
@@ -1048,8 +1048,8 @@ export default {
           why: 'Dat meet of de barrière tegen dat ernstige risico werkt, voordat iemand gewond raakt.',
         },
         {
-          q: 'Wat voorspelt de wet van Campbell voor een bonus die aan de LTIF hangt?',
-          options: ['De LTIF wordt met de tijd een nauwkeuriger maat', 'Ernstige ongevallen dalen sneller', 'Niks, als de bonus maar klein genoeg is', 'Letsel wordt verzwegen; het werk raakt vervormd'],
+          q: 'Het MT koppelt een bonus voor locatiedirecteuren aan een dalende LTIF. Wat gebeurt er volgens de wet van Campbell het meest waarschijnlijk?',
+          options: ['De LTIF wordt met de tijd een nauwkeuriger maat', 'Ernstige ongevallen dalen sneller', 'Locaties gaan eerlijker melden, omdat de LTIF nu telt', 'Letsel wordt verzwegen; het werk raakt vervormd'],
           answer: 'Letsel wordt verzwegen; het werk raakt vervormd',
           why: 'Hoe meer een cijfer over beloning beslist, hoe meer het wordt vervalst en hoe meer het het werk verbuigt dat het volgt.',
         },

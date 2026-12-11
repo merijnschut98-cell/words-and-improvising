@@ -189,7 +189,7 @@ export default {
         },
         {
           q: 'Why does a fixed naming convention pay off in a group with several sites?',
-          options: ['Otherwise the PLCs can no longer send their data', 'Data from all sites becomes directly comparable', 'That way maintenance no longer needs its own system', 'It makes the ERP faster at booking orders'],
+          options: ['Otherwise maintenance cannot link the machines to a site', 'Data from all sites becomes directly comparable', 'That way maintenance no longer needs its own system', 'It makes buying spare parts cheaper per site'],
           answer: 'Data from all sites becomes directly comparable',
           why: 'With the same layers in the same order you find the same machine in the same place in the path everywhere.',
         },
@@ -889,7 +889,7 @@ export default {
       recall: [
         {
           q: 'What does the A in a RACI table stand for?',
-          options: ['Assistant: helps with the work', 'Absent: need not be involved', 'Adviser: is asked for advice', 'Accountable: the one answerable'],
+          options: ['Assistant: helps with the work', 'Anchor: the contact person for the customer', 'Adviser: is asked for advice', 'Accountable: the one answerable'],
           answer: 'Accountable: the one answerable',
           why: 'Each task has exactly one A. More than one means nobody in practice.',
         },
@@ -972,7 +972,7 @@ export default {
         },
         {
           q: 'An old HMI PC can no longer be patched. Which compensating control fits best?',
-          options: ['Fully restarting the PC once every day', 'Installing a newer virus scanner the builder does not know', 'Asking the operator to be careful with the PC', 'Its own network zone with only the necessary traffic'],
+          options: ['Fully restarting the PC once every day', 'Installing a newer virus scanner the builder does not know', 'Giving the PC a new password every month', 'Its own network zone with only the necessary traffic'],
           answer: 'Its own network zone with only the necessary traffic',
           why: 'Shielding makes the hole hard to reach. An unknown virus scanner can itself disrupt the operating software.',
         },
@@ -1125,8 +1125,8 @@ export default {
         },
         {
           q: 'A plant pays for OT replacements from separate projects. Why does OT need a lifecycle budget?',
-          options: ['Because OT systems have to be replaced after ten years', 'Because replacement otherwise peaks after failures', 'Because the insurer demands a fixed amount per machine', 'Because it pays the licences of the MES and the historian'],
-          answer: 'Because replacement otherwise peaks after failures',
+          options: ['Because OT systems have to be replaced after ten years', 'Because costs otherwise come in peaks, after failures', 'Because the insurer demands a fixed amount per machine', 'Because it pays the licences of the MES and the historian'],
+          answer: 'Because costs otherwise come in peaks, after failures',
           why: 'OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment.',
         },
       ],
