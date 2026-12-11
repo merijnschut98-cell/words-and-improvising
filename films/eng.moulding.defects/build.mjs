@@ -18,7 +18,7 @@ const KEYS = [
   [MOULD, CAVV, END, CAVV], // s1 how the cavity fills
   [CAVV, END, END], // s2 short shot, vents, burn marks
   [CORNER, CORNER, CORNER, CORNER], // s3 flash
-  [CAV_L, CAV_L, CAVV, GATEV], // s4 sink, voids, weld line, splay
+  [CAV_L, CAV_L, CAVV], // s4 sink, voids, weld line
   [WHOLE, PARTV, MOULD], // s5 warpage
 ];
 const spec = {
@@ -73,8 +73,6 @@ const spec = {
           say: { nl: 'De oorzaak is te weinig nadruk, een aanspuitpunt dat te vroeg bevriest, of een ontwerp met dikke ribben en bussen. Binnenin geeft dat vacuümbellen. Die zie je pas op een röntgenfoto of in een doorgezaagd product.', en: 'The cause is too little holding pressure, a gate that freezes too early, or a design with thick ribs and bosses. Inside, that gives voids. You only see them on an X-ray or in a sawn-through part.' } },
         { nl: 'Een {t:Bindnaad|bindnaad}: achter het gat komen twee vloeifronten samen in een dun lijntje.', en: 'A {t:Weld line|weld line}: behind the hole two flow fronts meet in a thin line.', cue: { Bindnaad: 'weld' }, focus: ['weld'],
           say: { nl: 'Achter het gat komen twee vloeifronten weer samen in een {t:Bindnaad|bindnaad}. Dat is een dun lijntje, een zwakke en soms zichtbare plek.', en: 'Behind the hole two flow fronts meet again in a {t:Weld line|weld line}. That is a thin line, a weak and sometimes visible spot.' } },
-        { nl: 'Zilverstrepen vanaf het aanspuitpunt wijzen meestal op nat materiaal.', en: 'Silver streaks fanning out from the gate usually point to wet material.', focus: ['splay'],
-          say: { nl: 'Zilverstrepen vanaf het aanspuitpunt zijn meestal vocht uit nat materiaal. Dan zit de oorzaak in de droger.', en: 'Silver streaks from the gate are usually moisture from wet material. Then the cause is in the dryer.' } },
       ],
     },
     {
@@ -102,7 +100,7 @@ const POINTS = [
 spec.scenes.forEach((s, si) => s.beats.forEach((b, bi) => { if (POINTS[si][bi].length) b.points = POINTS[si][bi]; }));
 
 const label = {
-  nl: 'Een open matrijshelft op de werkbank, met de deellijn naar boven: het verdeelkanaal, het aanspuitpunt en de holte van een plat deksel met een kernpen voor een gat, twee ribben, uitwerppennen en ontluchting. De smelt vult de holte met een zichtbaar vloeifront; short shot, brandplekken, braam, inzakplek, bindnaad en zilverstrepen ontstaan op de plek waar ze in de praktijk ontstaan. Ernaast een meetplaat waarop het product kromtrekt.',
-  en: 'An open mould half on the bench, parting face up: the runner, the gate and the cavity of a flat cover with a core pin for a hole, two ribs, ejector pins and vents. The melt fills the cavity with a visible flow front; short shot, burn marks, flash, sink, weld line and silver streaks form where they form in practice. Beside it a measuring plate where the part warps.',
+  nl: 'Een open matrijshelft op de werkbank, met de deellijn naar boven: het verdeelkanaal, het aanspuitpunt en de holte van een plat deksel met een kernpen voor een gat, twee ribben, uitwerppennen en ontluchting. De smelt vult de holte met een zichtbaar vloeifront; short shot, brandplekken, braam, inzakplek en bindnaad ontstaan op de plek waar ze in de praktijk ontstaan. Ernaast een meetplaat waarop het product kromtrekt.',
+  en: 'An open mould half on the bench, parting face up: the runner, the gate and the cavity of a flat cover with a core pin for a hole, two ribs, ejector pins and vents. The melt fills the cavity with a visible flow front; short shot, burn marks, flash, sink and weld line form where they form in practice. Beside it a measuring plate where the part warps.',
 };
 await buildFilm(spec, { keys: KEYS, label, stage: join(HERE, 'stage.js'), audit: process.argv.includes('--audit') });

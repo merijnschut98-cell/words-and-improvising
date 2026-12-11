@@ -203,7 +203,7 @@ const STAGE = (() => {
     return s;
   }
   const voidBody = (a) => (a > 0.02 ? `<ellipse class="fp-bore" cx="${CX + CWD / 2}" cy="244" rx="${f1(7 * a)}" ry="${f1(14 * a)}"/>${T(CX + CWD - 16, 318, tx('vacuümbel', 'void'), 20, 'end', 'fp-big')}${mark(M([[CX + CWD - 60, 300], [CX + CWD / 2 + 8, 254]]), 'fp-dash')}` : '');
-  function shrinkBody(p) {
+  function shrinkBody(p, kb = 9) {
     let s = card(CX, 76, CWD, 310) + T(CX + CWD / 2, 106, tx('krimp per richting', 'shrinkage per direction'), 20, 'middle', 'fp-small');
     const x = CX + 40;
     const y = 128;
@@ -217,10 +217,40 @@ const STAGE = (() => {
     s += R(x + dl / 2, y + dw / 2, w - dl, h - dw, 'fp-shape', 3);
     s += mark([0, 1, 2, 3, 4].map((i) => M([[x + 20 + dl / 2, y + 16 + i * 14], [x + w - 20 - dl / 2, y + 16 + i * 14]])).join(''), 'fp-dash');
     s += arrow(x - 26, y + h / 2, x - 4, y + h / 2, 7);
-    s += T(CX + CWD / 2, 254, tx(`langs ${num(C.SH.along * 100, 1)}% · dwars ${num(C.SH.across * 100, 1)}%`, `along ${num(C.SH.along * 100, 1)}% · across ${num(C.SH.across * 100, 1)}%`), 19);
-    s += T(CX + CWD / 2, 296, tx(`staal ${num(C.STEEL.L, 1)} → ${num(C.PART.L, 1)} mm`, `steel ${num(C.STEEL.L, 1)} → ${num(C.PART.L, 1)} mm`), 20, 'middle', 'fp-big');
-    s += T(CX + CWD / 2, 334, tx(`staal ${num(C.STEEL.W, 1)} → ${num(C.PART.W, 1)} mm`, `steel ${num(C.STEEL.W, 1)} → ${num(C.PART.W, 1)} mm`), 20, 'middle', 'fp-big');
-    s += T(CX + CWD / 2, 368, tx('verschil 25 × vergroot', 'difference 25 × enlarged'), 19, 'middle', 'fp-small');
+    if (kb >= 1) s += T(CX + CWD / 2, 254, tx(`langs ${num(C.SH.along * 100, 1)}% · dwars ${num(C.SH.across * 100, 1)}%`, `along ${num(C.SH.along * 100, 1)}% · across ${num(C.SH.across * 100, 1)}%`), 19);
+    if (kb >= 2) s += T(CX + CWD / 2, 296, tx(`staal ${num(C.STEEL.L, 1)} → ${num(C.PART.L, 1)} mm`, `steel ${num(C.STEEL.L, 1)} → ${num(C.PART.L, 1)} mm`), 20, 'middle', 'fp-big');
+    if (kb >= 3) s += T(CX + CWD / 2, 334, tx(`staal ${num(C.STEEL.W, 1)} → ${num(C.PART.W, 1)} mm`, `steel ${num(C.STEEL.W, 1)} → ${num(C.PART.W, 1)} mm`), 20, 'middle', 'fp-big');
+    if (kb >= 2) s += T(CX + CWD / 2, 368, tx('verschil 25 × vergroot', 'difference 25 × enlarged'), 19, 'middle', 'fp-small');
+    return s;
+  }
+  // the three sources of uneven shrinkage, one picture per beat: a thick rib, two mould halves, fibres along and across
+  function srcBody(kb, p) {
+    const cx = CX + CWD / 2;
+    const e = span(p, 0.1, 0.7);
+    let s = card(CX, 76, CWD, 310) + T(cx, 106, tx(['', 'dikte', 'temperatuur', 'oriëntatie'][kb] || '', ['', 'thickness', 'temperature', 'orientation'][kb] || ''), 20, 'middle', 'fp-small');
+    if (kb === 1) {
+      const x0 = CX + 30;
+      const w = CWD - 60;
+      const y = 280;
+      s += R(x0, y - 26, w, 26, 'fp-shape', 2) + R(cx - 34, y - 96, 68, 96, 'fp-hot', 2);
+      s += arrow(cx + 34 + 34 * e, y - 50, cx + 34 + 4, y - 50, 8) + arrow(cx - 34 - 34 * e, y - 50, cx - 34 - 4, y - 50, 8);
+      s += T(cx, 146, tx('dik: blijft langer heet', 'thick: stays hot longer'), 19, 'middle', 'fp-big') + T(cx, 170, tx('krimpt meer', 'shrinks more'), 19, 'middle', 'fp-small');
+      s += T(x0 + 40, y + 30, tx('dun', 'thin'), 19, 'middle', 'fp-small') + T(cx, y + 30, tx('dik', 'thick'), 19, 'middle', 'fp-small');
+    } else if (kb === 2) {
+      const bow = 22 * e;
+      s += R(CX + 22, 130, 54, 170, 'fp-shape2', 4) + R(CX + CWD - 76, 130, 54, 170, 'fp-hot', 4);
+      s += mark(`M${f1(cx)} 140Q${f1(cx + 2 * bow)} 215 ${f1(cx)} 290`, 'fp-arrow');
+      s += T(CX + 49, 328, tx('koeler', 'cooler'), 19, 'middle', 'fp-small') + T(CX + CWD - 49, 328, tx('warmer', 'hotter'), 19, 'middle', 'fp-small');
+      s += T(cx, 358, tx('zo’n 10 °C verschil', 'about 10 °C apart'), 19, 'middle', 'fp-big');
+    } else if (kb === 3) {
+      const x0 = CX + 56;
+      const w = CWD - 112;
+      s += R(x0, 176, w, 96, 'fp-shape', 3);
+      s += mark([0, 1, 2, 3].map((i) => M([[x0 + 12, 192 + i * 22], [x0 + w - 12, 192 + i * 22]])).join(''), 'fp-dash');
+      s += arrow(x0 - 26, 224, x0 - 4, 224, 8) + arrow(x0 + w + 26, 224, x0 + w + 4, 224, 8);
+      s += arrow(cx, 134, cx, 172, 8) + arrow(cx, 314, cx, 276, 8);
+      s += T(cx, 338, tx('langs: weinig krimp', 'along: little shrinkage'), 19, 'middle', 'fp-small') + T(cx, 364, tx('dwars: 2 tot 3 × zoveel', 'across: 2 to 3 times as much'), 19, 'middle', 'fp-big');
+    }
     return s;
   }
   // a box in section: the core, the part's walls, the hot inside corners; the walls lean in
@@ -270,7 +300,7 @@ const STAGE = (() => {
     return card(cx - 60, 14, 120, 120) + `<circle class="fp-shape2" cx="${cx}" cy="${cy - 6}" r="30"/>` + mark(M([[cx, cy - 6], [cx + 22 * Math.cos(a), cy - 6 + 22 * Math.sin(a)]]), 'fp-arrow') + T(cx, cy + 50, `${h} h`, 20, 'middle', 'fp-big');
   }
   // ------------------------------------------------------------ what each scene shows
-  const HUD = ['sinkC', 'shrinkC', 'cornerC', 'condC', 'clockC'];
+  const HUD = ['sinkC', 'shrinkC', 'cornerC', 'srcC', 'condC', 'clockC'];
   const hudOnly = (list) => { for (const key of HUD) show(E[key], list.includes(key)); };
   const FILM = JSON.parse(document.getElementById('film-data').textContent);
   const designed = (si) => { const s = FILM.scenes[si]; return beatStarts(s, 'nl').map((t) => t / s.dur); };
@@ -296,7 +326,8 @@ const STAGE = (() => {
     set(E.pack, packSvg(pack));
     set(E.part, partSvg(bow, fibres));
     if (hud.includes('sinkC')) { set(E.sinkBase, sinkBase()); set(E.sinkBody, sinkBody(kb === 0 ? p : 1)); set(E.voidBody, voidBody(kb === 1 ? span(p, 0.2, 0.7) : 0)); }
-    if (hud.includes('shrinkC')) set(E.shrinkBody, shrinkBody(p));
+    if (hud.includes('shrinkC')) set(E.shrinkBody, shrinkBody(p, kb));
+    if (hud.includes('srcC')) set(E.srcBody, srcBody(kb, p));
     if (hud.includes('cornerC')) set(E.cornerBody, cornerBody(p));
     if (hud.includes('condC')) set(E.condBody, condBody(p));
     if (hud.includes('clockC')) set(E.clockBody, clockBody(p));

@@ -247,6 +247,7 @@ const hud = [
   g('sinkC', [g('sinkBase', ''), slot('sink', 'sinkBody'), slot('void', 'voidBody')].join('')),
   g('shrinkC', slot('shrink', 'shrinkBody')),
   g('cornerC', slot('corner', 'cornerBody')),
+  g('srcC', slot('src', 'srcBody')),
   g('condC', slot('cond', 'condBody')),
   g('clockC', slot('clock', 'clockBody')),
 ].join('');
