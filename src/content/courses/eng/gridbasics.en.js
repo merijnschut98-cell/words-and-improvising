@@ -183,7 +183,7 @@ export default {
     {
       id: 'eng.gridbasics.load',
       gist: 'Grid components are rated in kVA; simultaneity is the share of everyone\'s maximum that occurs together, and heat pumps and cars push it up.',
-      film: 'eng.gridbasics.load#5',
+      film: 'eng.gridbasics.load',
       title: 'Capacity, peak load and simultaneity',
       pre: [
         {

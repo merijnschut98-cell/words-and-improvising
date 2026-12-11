@@ -15,7 +15,6 @@
   ],
   "films": [
     "eng.gridbasics.congestion",
-    "eng.gridbasics.load",
     "eng.gridbasics.path",
     "eng.maintenance.failure",
     "eng.mechanics.load",
@@ -25,12 +24,10 @@
     "eng.quality.tolerance"
   ],
   "startScenes": [
-    "eng.gridbasics.congestion#3",
-    "eng.gridbasics.load#5"
+    "eng.gridbasics.congestion#3"
   ],
   "staleLessons": [
     "eng.gridbasics.congestion",
-    "eng.gridbasics.load",
     "eng.gridbasics.path"
   ]
 }

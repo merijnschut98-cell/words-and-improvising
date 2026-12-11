@@ -183,7 +183,7 @@ export default {
     {
       id: 'eng.gridbasics.load',
       gist: 'Netcomponenten hebben een capaciteit in kVA; gelijktijdigheid is het deel van ieders maximum dat tegelijk optreedt, en warmtepompen en auto’s drijven dat omhoog.',
-      film: 'eng.gridbasics.load#5',
+      film: 'eng.gridbasics.load',
       title: 'Capaciteit, piekbelasting en gelijktijdigheid',
       pre: [
         {

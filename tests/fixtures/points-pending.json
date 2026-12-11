@@ -2,7 +2,6 @@
   "about": "Task 17 rollout gate (docs/superpowers/plans/2026-11-15-task17-complete-films.md, section 3): lesson films whose page has no lesson points yet. A film leaves this list when its page gets points (or its id is retired by a split); no film is ever added. When it is empty, this file and the gate in tests/filmcontent.test.js go.",
   "films": [
     "eng.gridbasics.congestion",
-    "eng.gridbasics.load",
     "eng.gridbasics.path",
     "eng.gridops.outage",
     "eng.maintenance.failure",
