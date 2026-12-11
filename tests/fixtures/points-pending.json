@@ -18,7 +18,6 @@
     "eng.quality.spc",
     "eng.quality.tolerance",
     "eng.switchgear.automation",
-    "eng.switchgear.devices",
     "eng.switchgear.protection",
     "eng.transformers.principle",
     "pm.plan.schedule"

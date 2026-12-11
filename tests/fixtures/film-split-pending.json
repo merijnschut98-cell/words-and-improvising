@@ -12,7 +12,6 @@
     "eng.quality.variation",
     "eng.spc.charts",
     "eng.spc.tampering",
-    "eng.switchgear.installations",
     "eng.switchgear.selectivity"
   ],
   "films": [
@@ -25,7 +24,6 @@
     "eng.power.motor",
     "eng.quality.spc",
     "eng.quality.tolerance",
-    "eng.switchgear.devices",
     "eng.switchgear.protection"
   ],
   "startScenes": [

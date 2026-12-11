@@ -525,7 +525,6 @@ export default {
     {
       id: 'eng.switchgear.installations',
       gist: 'SF6 isoleert uitstekend maar is een sterk broeikasgas, dus nieuwe MS-installaties tot 24 kV mogen er vanaf 2026 geen meer gebruiken.',
-      film: 'eng.switchgear.devices',
       title: 'MS-installaties en RMU’s',
       pre: [
         {
@@ -539,15 +538,16 @@ export default {
         {
           id: 'fields',
           title: 'Velden, AIS en GIS',
+          pictures: [{ id: 'eng.switchgear.installations.airgas', alt: "Tabel met luchtgeïsoleerde installaties (AIS), groot met lucht, en gasgeïsoleerde installaties (GIS), veel compacter met een gesloten tank met SF6." }],
           teach: [
             'In een onderstation is de MS-installatie een rij stalen kasten. Elke kast is een veld (panel), één per uitgaande kabel of transformator, met een vermogensschakelaar, meettransformatoren die stroom en spanning terugschalen, en een beveiligingsrelais.\n\nOudere luchtgeïsoleerde installaties (AIS) zijn groot: de lucht tussen de spanningvoerende delen isoleert, dus die hebben afstand nodig. Gasgeïsoleerde installaties (GIS) zetten de spanningvoerende delen in een gesloten tank met SF6, een isolerend gas, en zijn daardoor veel compacter.',
           ],
-          film: true,
           ask: ['r2'],
         },
         {
           id: 'rmu',
           title: 'De RMU in het netstation',
+          pictures: [{ id: 'eng.switchgear.installations.rmu', alt: "Een RMU bestaat uit twee kabelvelden voor de ring en één transformatorveld." }],
           teach: [
             'In een netstation is het MS-deel meestal een RMU, een ring main unit: één compact blok met twee kabelvelden voor de ring en één transformatorveld. Veel RMU’s van de afgelopen decennia zijn met SF6 geïsoleerd.\n\nOudere types staan nog in heel veel Nederlandse netstations, zoals de Magnefix, die met vaste kunsthars geïsoleerd is in plaats van gas. Voor sommige oudere types hebben netbeheerders extra regels over hoe en wanneer ze bediend mogen worden.',
           ],

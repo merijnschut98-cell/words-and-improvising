@@ -12,6 +12,7 @@
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
+    "eng.switchgear.devices",
     "eng.switchgear.protection",
     "eng.transformers.principle"
   ]

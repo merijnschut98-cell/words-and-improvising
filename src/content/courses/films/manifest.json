@@ -330,39 +330,6 @@
         "vtt": "src/content/courses/films/eng.gridbasics.load.en.vtt"
       }
     },
-    "eng.switchgear.devices": {
-      "poster": "src/content/courses/films/eng.switchgear.devices.jpg",
-      "nl": {
-        "dur": 291.1,
-        "bytes": 4448249,
-        "scenes": [
-          0,
-          36.71,
-          66.34,
-          97.97,
-          135.49,
-          179.48,
-          221.68,
-          271.05
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.nl.vtt"
-      },
-      "en": {
-        "dur": 309.5,
-        "bytes": 4656330,
-        "scenes": [
-          0,
-          40.48,
-          72.1,
-          104.43,
-          145.65,
-          192.06,
-          235.25,
-          290.67
-        ],
-        "vtt": "src/content/courses/films/eng.switchgear.devices.en.vtt"
-      }
-    },
     "eng.process.batch": {
       "poster": "src/content/courses/films/eng.process.batch.jpg",
       "nl": {
