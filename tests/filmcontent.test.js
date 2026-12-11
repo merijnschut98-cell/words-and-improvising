@@ -13,7 +13,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { MODULES, FIELDS, loadModule, placeOf } from '../src/content/courses/index.js';
-import { validateModule } from '../src/content/courses/validate.js';
+import { validateModule, filmOwnProblems } from '../src/content/courses/validate.js';
+import { filmPageProblems, filmExistProblems, orphanProblems } from '../films/_kit/filmsplit.mjs';
 import { readFilmData, checkFilm, checkPointsGate, checkPageSize, BYTES_BEFORE, lessonTextOf, moduleTextOf, fieldTextOf, MAX_BYTES, TILE_UNITS } from '../films/_kit/assert.mjs';
 
 const DIR = 'src/content/courses/films';
@@ -92,7 +93,98 @@ test('every film a lesson wires exists, is in the shell, and lists that lesson',
       assert.ok(readFilmData(fs.readFileSync(file, 'utf8')).lessons.includes(l.id), `${id} does not list ${l.id}`);
       assert.equal(l.film, lessons[lang === 'nl' ? 'en' : 'nl'].get(l.id).film, `${l.id}: film differs between nl and en`);
     }
-  }
+  }  // every film anything wires (lessons, module intros, fields): page, shell entries, video or a render-pending entry
+  const wired = new Set([...lessons.nl.values()].filter((l) => l.film).map((l) => l.film.split('#')[0]));
+  for (const m of MODULES) if (m.intro) wired.add(m.intro);
+  for (const f of FIELDS) if (f.film) wired.add(f.film);
+  const errs = filmExistProblems([...wired].sort(), { dir: DIR, sw, manifest: MANIFEST, pending: RENDER_PENDING, exists: fs.existsSync });
+  assert.deepEqual(errs, [], errs.join('\n'));
+  const orphans = orphanProblems(films, Object.keys(MANIFEST.films), wired);
+  assert.deepEqual(orphans, [], orphans.join('\n'));
+});
+
+// Film split (design 2026-12-11-film-split-design.md, section 4): one film = one lesson, with ratchet lists that only
+// shrink (tests/fixtures/film-split-pending.json, tests/fixtures/render-pending.json). Each list is sorted, has no
+// duplicates and names only what still breaks the rule; a split lesson or film must leave its list in the same commit.
+const SPLIT = JSON.parse(fs.readFileSync('tests/fixtures/film-split-pending.json', 'utf8'));
+const RENDER_PENDING = JSON.parse(fs.readFileSync('tests/fixtures/render-pending.json', 'utf8')).films;
+const MANIFEST = JSON.parse(fs.readFileSync(`${DIR}/manifest.json`, 'utf8'));
+const pagesOf = () => new Map(films.map((id) => [id, readFilmData(fs.readFileSync(`${DIR}/${id}.html`, 'utf8'))]));
+const none = { lessons: [], startScenes: [], films: [] };
+
+test('own film rule: a lesson shows the film of its own id, unless it has filmShared with a reason; the ratchet only shrinks', () => {
+  const l = (id, extra = {}) => ({ id, ...extra });
+  const has = (errs, re) => assert.match(errs.join('\n'), re);
+  assert.deepEqual(filmOwnProblems([l('eng.a.b', { film: 'eng.a.b' }), l('eng.a.c'), l('eng.a.d', { film: 'eng.a.b', filmShared: 'one scene each' })], none), []);
+  has(filmOwnProblems([l('eng.a.c', { film: 'eng.a.b' })], none), /eng\.a\.c: shows eng\.a\.b/);              // a new borrower
+  assert.deepEqual(filmOwnProblems([l('eng.a.c', { film: 'eng.a.b' })], { ...none, lessons: ['eng.a.c'] }), []);   // an old one is exempt
+  has(filmOwnProblems([l('eng.a.b', { film: 'eng.a.b' })], { ...none, lessons: ['eng.a.b'] }), /remove eng\.a\.b from tests\/fixtures\/film-split-pending\.json lessons/); // stale
+  has(filmOwnProblems([l('eng.a.b')], { ...none, lessons: ['eng.a.b'] }), /remove eng\.a\.b from .* lessons/);   // listed but has no film
+  has(filmOwnProblems([l('eng.a.b', { filmShared: 'why' })], none), /filmShared without a film/);
+  has(filmOwnProblems([l('eng.a.b', { film: 'eng.a.b', filmShared: 'why' })], none), /shows its own film/);
+  for (const bad of ['', '  ', true, 7]) has(filmOwnProblems([l('eng.a.c', { film: 'eng.a.b', filmShared: bad })], none), /filmShared must be a non-empty reason/);
+});
+
+test('start scene rule: #n on a lesson film needs filmShared; the ratchet only shrinks', () => {
+  const has = (errs, re) => assert.match(errs.join('\n'), re);
+  has(filmOwnProblems([{ id: 'eng.a.b', film: 'eng.a.b#3' }], none), /eng\.a\.b: film eng\.a\.b#3 starts at a scene/);
+  assert.deepEqual(filmOwnProblems([{ id: 'eng.a.b', film: 'eng.a.b#3' }], { ...none, startScenes: ['eng.a.b#3'] }), []);
+  assert.deepEqual(filmOwnProblems([{ id: 'eng.a.c', film: 'eng.a.b#3', filmShared: 'why' }], none), []);
+  has(filmOwnProblems([{ id: 'eng.a.b', film: 'eng.a.b' }], { ...none, startScenes: ['eng.a.b#3'] }), /remove eng\.a\.b#3 from .* startScenes/);
+});
+
+test('one film = one lesson: a page serves exactly its own lesson, unless every lesson that wires it has filmShared; the ratchet only shrinks', () => {
+  const page = (...lessons) => new Map([['eng.a.b', { lessons }]]);
+  const shared = (...ids) => ids.map((id) => ({ id, film: 'eng.a.b', filmShared: 'why' }));
+  const has = (errs, re) => assert.match(errs.join('\n'), re);
+  assert.deepEqual(filmPageProblems(page('eng.a.b'), [{ id: 'eng.a.b', film: 'eng.a.b' }], none), []);
+  has(filmPageProblems(page('eng.a.b', 'eng.a.c'), [{ id: 'eng.a.b', film: 'eng.a.b' }], none), /eng\.a\.b: the page serves eng\.a\.b, eng\.a\.c/);
+  assert.deepEqual(filmPageProblems(page('eng.a.b', 'eng.a.c'), [{ id: 'eng.a.b', film: 'eng.a.b' }], { ...none, films: ['eng.a.b'] }), []);
+  assert.deepEqual(filmPageProblems(page('eng.a.c', 'eng.a.d'), shared('eng.a.c', 'eng.a.d'), none), []);
+  has(filmPageProblems(page('eng.a.c', 'eng.a.d'), [...shared('eng.a.c'), { id: 'eng.a.d', film: 'eng.a.b' }], none), /serves/);
+  has(filmPageProblems(page('eng.a.b'), [{ id: 'eng.a.b', film: 'eng.a.b' }], { ...none, films: ['eng.a.b'] }), /remove eng\.a\.b from .* films/);
+  has(filmPageProblems(new Map(), [], { ...none, films: ['eng.a.b'] }), /remove eng\.a\.b from .* films/);
+  // intro and field films are held to their module and field, not to this rule
+  assert.deepEqual(filmPageProblems(new Map([['eng.a.intro', { module: 'eng.a', lessons: ['eng.a.b', 'eng.a.c'] }]]), [], none), []);
+});
+
+test('film split ratchets: sorted, no duplicates, and exactly today\'s breaches', async () => {
+  const lessons = await allLessons();
+  const nlLessons = [...lessons.nl.values()];
+  for (const key of ['lessons', 'films', 'startScenes']) assert.deepEqual(SPLIT[key], [...new Set(SPLIT[key])].sort(), `film-split-pending.json ${key} is sorted and has no duplicates`);
+  assert.deepEqual(RENDER_PENDING, [...new Set(RENDER_PENDING)].sort(), 'render-pending.json is sorted and has no duplicates');
+  for (const l of nlLessons) assert.equal(l.filmShared, lessons.en.get(l.id).filmShared, `${l.id}: filmShared differs between nl and en`);
+  const errs = [...filmOwnProblems(nlLessons, SPLIT), ...filmPageProblems(pagesOf(), nlLessons, SPLIT)];
+  assert.deepEqual(errs, [], errs.join('\n'));
+  console.log(`# film split: ${SPLIT.lessons.length} borrowing lessons, ${SPLIT.films.length} multi-lesson pages, ${SPLIT.startScenes.length} start scenes left`);
+});
+
+test('every referenced film exists with its page, shell entries and video, or is in render-pending.json exactly while it has no video', () => {
+  const args = { dir: DIR, sw: 'S', manifest: { films: {} }, pending: [], exists: () => true };
+  const has = (errs, re) => assert.match(errs.join('\n'), re);
+  const sw = (...f) => f.map((x) => `'${x}'`).join(',');
+  const vid = { dur: 60, vtt: 'x.nl.vtt' };
+  const manifest = { films: { 'eng.a.b': { poster: `${DIR}/eng.a.b.jpg`, nl: { ...vid, vtt: `${DIR}/eng.a.b.nl.vtt` }, en: { ...vid, vtt: `${DIR}/eng.a.b.en.vtt` } } } };
+  const full = sw(`${DIR}/eng.a.b.html`, `${DIR}/eng.a.b.jpg`, `${DIR}/eng.a.b.nl.vtt`, `${DIR}/eng.a.b.en.vtt`);
+  assert.deepEqual(filmExistProblems(['eng.a.b'], { ...args, sw: full, manifest }), []);
+  has(filmExistProblems(['eng.a.b'], { ...args, sw: full, manifest, exists: () => false }), /eng\.a\.b\.html missing/);
+  has(filmExistProblems(['eng.a.b'], { ...args, sw: sw(`${DIR}/eng.a.b.html`), manifest }), /eng\.a\.b\.jpg missing from sw\.js/);
+  has(filmExistProblems(['eng.a.b'], { ...args, sw: full.replace(`'${DIR}/eng.a.b.en.vtt'`, ''), manifest }), /en\.vtt missing from sw\.js/);
+  has(filmExistProblems(['eng.a.b'], { ...args, sw: full, manifest: { films: { 'eng.a.b': { ...manifest.films['eng.a.b'], en: undefined } } } }), /no en video/);
+  has(filmExistProblems(['eng.a.b'], { ...args, sw: full, manifest, pending: ['eng.a.b'] }), /has a video: remove it from tests\/fixtures\/render-pending\.json/);
+  has(filmExistProblems(['eng.a.b'], { ...args, sw: sw(`${DIR}/eng.a.b.html`) }), /has no video and is not in tests\/fixtures\/render-pending\.json/);
+  assert.deepEqual(filmExistProblems(['eng.a.b'], { ...args, sw: sw(`${DIR}/eng.a.b.html`), pending: ['eng.a.b'] }), []);
+  has(filmExistProblems([], { ...args, pending: ['eng.a.b'] }), /remove eng\.a\.b from tests\/fixtures\/render-pending\.json: no lesson, module or field wires it/);
+});
+
+test('no orphans: every film page and manifest entry is wired by a lesson, a module intro or a field', () => {
+  assert.deepEqual(orphanProblems(['a', 'b'], ['a'], new Set(['a', 'b'])), []);
+  assert.match(orphanProblems(['a', 'b'], ['a', 'c'], new Set(['a'])).join('\n'), /page b is wired by no lesson[\s\S]*manifest entry c is wired by no lesson/);
+});
+
+test('Task 17 gate: a film id that is not already pending cannot join points-pending.json', () => {
+  const pages = new Map([['eng.new.own', { id: 'eng.new.own', lessons: ['eng.new.own'] }]]);
+  assert.match(checkPointsGate(pages, ['eng.new.own'], ['eng.old.film']).join('\n'), /eng\.new\.own is not one of the lesson films of the Task 17 inventory/);
 });
 
 test('every shipped film: its terms, numbers, coverage, language and length still match the lessons', async () => {
