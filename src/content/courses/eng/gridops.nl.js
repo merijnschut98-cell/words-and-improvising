@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Een bakkerij vraagt een aansluiting van 3 × 63 A aan, een zuivelfabriek een aansluiting van 2 MVA op middenspanning. Waar hangt het vooral van af welke regels en termijnen gelden?',
-          options: ['Of de klant een bedrijf of een huishouden is', 'Het jaarverbruik van de klant in kWh', 'De aansluitgrootte: tot of boven 3 × 80 A', 'De energieleverancier die de klant heeft gekozen'],
+          options: ['Of de aansluiting in de stad of op het platteland ligt', 'Het jaarverbruik van de klant in kWh', 'De aansluitgrootte: tot of boven 3 × 80 A', 'De sector waarin de klant actief is'],
           answer: 'De aansluitgrootte: tot of boven 3 × 80 A',
           why: 'Tot en met 3 × 80 A is het kleinverbruik, met eigen termijnen; daarboven is de klant grootverbruiker, met andere termijnen en vaak eerst een capaciteitsvraag.',
         },
@@ -43,13 +43,13 @@ export default {
         },
         {
           q: 'Wat veranderde er op 21 februari 2025 aan de aansluittermijn?',
-          options: ['De termijn werd voor iedereen 26 weken, ook voor kleinverbruik', 'De termijn gold voortaan alleen voor grootverbruik', 'De vaste 18 weken verviel; een redelijke termijn geldt', 'De ACM schafte de offerte voor kleine aansluitingen helemaal af'],
+          options: ['De 18 weken werd 26 weken voor kleinverbruik en 52 voor grootverbruik', 'De termijn bleef 18 weken, maar de ACM mag nu van die termijn afwijken', 'De vaste 18 weken verviel; een redelijke termijn geldt', 'De Energiewet nam de termijn over en maakte er 12 weken van'],
           answer: 'De vaste 18 weken verviel; een redelijke termijn geldt',
           why: 'Volgens het Europese Hof hoort de toezichthouder termijnen vast te stellen; de wettelijke 18 weken verdween, de ACM werkt de invulling uit.',
         },
         {
           q: 'Een grootverbruiker heeft een getekende offerte, maar er is geen transportcapaciteit in zijn gebied. Wat gebeurt er met zijn aansluittermijn?',
-          options: ['Die schuift op tot er transportcapaciteit is', 'De netbeheerder krijgt een boete na 52 weken', 'Die vervalt en de klant moet opnieuw aanvragen', 'Die blijft 26 weken, zoals de code voor eenvoudig werk zegt'],
+          options: ['Die schuift op tot er transportcapaciteit is', 'De netbeheerder krijgt een boete als de aansluittermijn van 52 weken verstrijkt', 'De aansluittermijn vervalt en de klant moet opnieuw aanvragen', 'Die blijft 26 weken, zoals de code voor eenvoudig werk zegt'],
           answer: 'Die schuift op tot er transportcapaciteit is',
           why: 'Zonder transport hoeft de aansluiting niet eerder klaar te zijn dan het transport; de klant staat op de wachtrij.',
         },
@@ -80,7 +80,7 @@ export default {
       pre: [
         {
           q: 'Welk deel van de totale doorlooptijd (kalendertijd van aanvraag tot werkende aansluiting) is bij een gewone verzwaring of nieuwe MS-aansluiting echt werk in het veld?',
-          options: ['Ongeveer een derde van de doorlooptijd', 'Ruwweg de helft, de rest is wachten', 'Meer dan 80%, de rest is papierwerk', 'Meestal minder dan 10%'],
+          options: ['Ongeveer een derde van de doorlooptijd', 'Ruwweg de helft, de rest is wachten', 'Ongeveer een kwart van de doorlooptijd', 'Meestal minder dan 10%'],
           answer: 'Meestal minder dan 10%',
           why: 'Het grootste deel van de doorlooptijd is wachten: op voorbereiding, vergunningen, materiaal en schakelen.',
         },
@@ -120,8 +120,8 @@ export default {
         },
         {
           q: 'Je volgt tien orders. Wat leg je per stap vast?',
-          options: ['Alleen de kosten van de stap', 'Alleen wie eraan werkte en wanneer', 'Alleen de einddatum van elke stap', 'Wachttijd en werktijd'],
-          answer: 'Wachttijd en werktijd',
+          options: ['Kosten en afwijking van de begroting van de stap', 'Wie de stap deed en wanneer die klaar was', 'Einddatum en of de stap op tijd klaar was', 'Wachttijd en werktijd van de order'],
+          answer: 'Wachttijd en werktijd van de order',
           why: 'Doorlooptijd is vooral wachten; dat zie je alleen als je het per stap meet.',
         },
       ],
@@ -151,7 +151,7 @@ export default {
       pre: [
         {
           q: 'Welk deel van het net van een netbeheerder wordt het minst gemeten?',
-          options: ['De HS/MS-onderstations', 'De MS-strengen die uit het onderstation vertrekken', 'Het landelijke 380 kV- en 220 kV-net van TenneT', 'Het LS-net in de straat'],
+          options: ['De HS/MS-onderstations van het net', 'De MS-kabels die uit het onderstation vertrekken', 'De grootverbruikersaansluitingen op het MS-net', 'Het LS-net in de straat'],
           answer: 'Het LS-net in de straat',
           why: 'Onderstations worden gemeten; de meeste laagspanningskabels (LS) en netstations hadden lang geen meting.',
         },
@@ -172,8 +172,8 @@ export default {
       said: 'Wat engineers zeggen: “GIS zegt GPLK, de ploeg vond XLPE en een mof die niemand had geregistreerd. Schakelplan kan opnieuw.”',
       recall: [
         {
-          q: 'Wat is de revisiestap?',
-          options: ['Een tweede controle van het schakelplan door een collega', 'De jaarlijkse inspectie van alle assets in de regio', 'De netbelasting opnieuw doorrekenen', 'De registratie bijwerken met wat er echt is gebouwd'],
+          q: 'Een ploeg heeft een mof vervangen en trof een ander kabeltype aan dan het GIS toonde. Wat moet er aan het eind van de klus gebeuren, zodat de volgende ontwerper niet verrast wordt?',
+          options: ['Het schakelplan door een collega laten controleren', 'De kabel opnemen in de eerstvolgende inspectieronde', 'De netbelasting op deze kabel opnieuw doorrekenen', 'De registratie bijwerken met wat er echt is gebouwd'],
           answer: 'De registratie bijwerken met wat er echt is gebouwd',
           why: 'Zonder revisie maakt elke klus het GIS een beetje meer fout.',
         },
@@ -186,14 +186,14 @@ export default {
           why: '800 × 0,3 = 240 klussen; 240 × 4 = 960 uur.',
         },
         {
-          q: 'Waarom kan een digital twin verkeerde antwoorden over congestie geven?',
-          options: ['De topologie of aansluitingen kloppen niet', 'Hij heeft te veel metingen om door te rekenen', 'Hij gebruikt slimmemeterdata', 'Hij rekent te traag voor de dagelijkse planning'],
-          answer: 'De topologie of aansluitingen kloppen niet',
+          q: 'Een digital twin geeft voor een hele straat een congestieantwoord dat de ploeg in het veld niet herkent. Wat is de meest waarschijnlijke oorzaak?',
+          options: ['De topologie of aansluitingen in het model kloppen niet', 'De metingen in het model zijn een kwartier oud en dus onbruikbaar', 'De rekenmethode is minder nauwkeurig dan handmatig rekenen', 'Het model is te gedetailleerd en rekent daardoor onbetrouwbaar'],
+          answer: 'De topologie of aansluitingen in het model kloppen niet',
           why: 'Hangen huizen in het model aan de verkeerde kabel, dan kloppen de berekende belastingen niet.',
         },
         {
           q: 'Wat is de beste eerste stap om de datakwaliteit voor de planning te verbeteren?',
-          options: ['Alle GIS-data in twee jaar tijd regio voor regio opschonen', 'Een nieuw GIS-systeem kopen en de data overzetten', 'De fouten met het meeste herstelwerk bij de bron oplossen', 'Ploegen alles ter plaatse laten nalopen voordat ze gaan graven'],
+          options: ['De GIS-data in twee jaar tijd regio voor regio opschonen', 'Een nieuw GIS-systeem kopen en de data overzetten', 'De fouten met het meeste herstelwerk bij de bron oplossen', 'Ploegen de data ter plaatse laten nalopen voordat ze gaan graven'],
           answer: 'De fouten met het meeste herstelwerk bij de bron oplossen',
           why: 'Gerichte reparaties plus een goede instroom winnen het van een grote opschoning die weer vervalt.',
         },
@@ -254,19 +254,19 @@ export default {
           why: 'Wet van Little: 900 / 45 = 20 weken.',
         },
         {
-          q: 'Een klant wacht omdat er geen transportcapaciteit is. In welke rij staat hij?',
-          options: ['De werkvoorraad van de ploegen in de regio', 'De wachtrij voor transportcapaciteit', 'De revisieachterstand in de GIS-registratie', 'De rij aanvragen die op een offerte wacht'],
+          q: 'Een klant heeft een getekende offerte en zijn aansluiting is als eenvoudig beoordeeld, maar er is geen transportcapaciteit in het gebied. In welke rij staat hij?',
+          options: ['De werkvoorraad van de ploegen in de regio', 'De wachtrij voor transportcapaciteit', 'De rij klanten met een onvolledige aanvraag', 'De rij aanvragen die op een offerte wacht'],
           answer: 'De wachtrij voor transportcapaciteit',
           why: 'Wie op capaciteit wacht, wacht op verzwaring of congestiemanagement; meer ploegen helpen hem niet direct.',
         },
         {
           q: 'De instroom is al maanden 70 orders per week, de doorstroom 60. Wat gebeurt er met de doorlooptijd?',
-          options: ['Die blijft gelijk, de ploegen houden het bij', 'Die daalt langzaam doordat ploegen leren', 'Die groeit zolang dat zo blijft', 'Die hangt alleen af van de capaciteitswachtrij'],
+          options: ['Die blijft gelijk, de ploegen houden het bij', 'Die daalt langzaam doordat ploegen leren', 'Die groeit zolang dat zo blijft', 'Die hangt af van de capaciteitswachtrij, niet van de voorraad'],
           answer: 'Die groeit zolang dat zo blijft',
           why: 'De voorraad groeit met 10 per week, en volgens Little groeit de doorlooptijd mee.',
         },
         {
-          q: 'Waar baseer je een eerlijke datum voor een klant op?',
+          q: 'Een accountmanager wil een klant een datum geven voor zijn aansluitorder. Waar baseer je een eerlijke datum op?',
           options: ['De gemeten doorlooptijd van vergelijkbare orders', 'De oude wettelijke termijn van 18 weken', 'De datum die de klant zegt nodig te hebben', 'De snelste order van vorig jaar'],
           answer: 'De gemeten doorlooptijd van vergelijkbare orders',
           why: 'Gemeten doorstroom zegt wat je echt haalt; een datum die je zelden haalt, levert alleen faalvraag op.',
@@ -328,19 +328,19 @@ export default {
         },
         {
           q: 'Wat is de belangrijkste prijs van bundelen in één straat?',
-          options: ['Vaker graven in de straat', 'Meer afstemming en een langere aanloop', 'Meer onderbrekingen voor klanten', 'Het botst met de veiligheidsregels'],
+          options: ['Hogere materiaalkosten, omdat het materiaal tegelijk wordt ingekocht', 'Meer afstemming en een langere aanloop', 'Meer onderbrekingen voor klanten', 'Het botst met de veiligheidsregels'],
           answer: 'Meer afstemming en een langere aanloop',
           why: 'Meerdere partijen op één lijn krijgen kost tijd, maar scheelt graven, schakelen en overlast.',
         },
         {
           q: 'Engineers zeggen dat elke situatie anders is, dus standaardontwerpen werken niet. Wat is het beste antwoord?',
-          options: ['Maak van elk ontwerp een standaardontwerp, zonder uitzondering', 'Laat standaarden los in complexe stedelijke gebieden en op het platteland', 'Laat elke regio zijn eigen standaarden kiezen', 'Een standaard voor de 80%, een route voor uitzonderingen'],
+          options: ['Maak van ieder ontwerp een standaardontwerp, ook van uitzonderingen', 'Laat standaarden los in complexe stedelijke gebieden en op het platteland', 'Laat iedere regio zijn eigen standaarden kiezen', 'Een standaard voor de 80%, een route voor uitzonderingen'],
           answer: 'Een standaard voor de 80%, een route voor uitzonderingen',
           why: 'De meeste klussen lijken op elkaar; uitzonderingen krijgen een eigen pad in plaats van de standaard te blokkeren.',
         },
         {
           q: 'Waarom maak je prioriteitsregels expliciet als het werk de capaciteit overstijgt?',
-          options: ['Zodat keuzes niet naar wie het hardst duwt gaan', 'Omdat het de totale hoeveelheid werk in de regio verkleint', 'Zodat monteurs elke week zelf hun klussen kiezen', 'Omdat klanten dan nooit meer klagen bij de netbeheerder'],
+          options: ['Zodat keuzes niet naar wie het hardst duwt gaan', 'Omdat het de totale hoeveelheid werk in de regio verkleint', 'Zodat monteurs zelf hun klussen per week kiezen', 'Omdat klanten dan niet meer klagen bij de netbeheerder'],
           answer: 'Zodat keuzes niet naar wie het hardst duwt gaan',
           why: 'Er wacht hoe dan ook iets; expliciete regels beslissen wat, op een manier die je kunt uitleggen.',
         },
@@ -405,9 +405,9 @@ export default {
           why: '4 × 2 × 5 = 40 momenten per week; 40 / 2 = 20 klussen.',
         },
         {
-          q: 'Waarom bundel je meerdere klussen in één onderbreking?',
-          options: ['NEN 3840 schrijft het voor bij MS-werk', 'Dan hoeven klanten geen bericht', 'Minder schakelacties en onderbrekingen', 'De aannemer wordt dan goedkoper per uur'],
-          answer: 'Minder schakelacties en onderbrekingen',
+          q: 'Een regio heeft tien klussen op dezelfde MS-ring en schakelmonteurs zijn schaars. Waarom bundel je zoveel mogelijk klussen in één onderbreking?',
+          options: ['Omdat de netbeheerder voor een bundel geen schakelplan nodig heeft', 'Omdat klanten bij één onderbreking geen bericht vooraf hoeven te krijgen', 'Omdat er minder schakelacties en minder onderbrekingen nodig zijn', 'Omdat de aannemer dan goedkoper wordt per uur'],
+          answer: 'Omdat er minder schakelacties en minder onderbrekingen nodig zijn',
           why: 'Eén keer uitschakelen dient meerdere klussen, dus de schaarse schakelcapaciteit gaat verder en klanten zitten één keer zonder stroom.',
         },
         {
@@ -473,19 +473,19 @@ export default {
           why: '176 / 220 = 0,8 = 80%.',
         },
         {
-          q: 'Wat betekent een bevroren week?',
-          options: ['De ploegen werken die week niet, want het is hun jaarlijkse verlof', 'Het plan voor die week verandert alleen nog bij echte nood', 'Er mag die week helemaal niet geschakeld worden', 'Klanten mogen in die week helemaal niets aanvragen bij de netbeheerder'],
-          answer: 'Het plan voor die week verandert alleen nog bij echte nood',
+          q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
+          options: ['Ja, binnen de week mag de ploegleider zelf herschikken wat past', 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd', 'Nee, maar klussen mogen van dag wisselen als de uren gelijk blijven', 'Ja, als de klant van de klus daarmee akkoord is'],
+          answer: 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd',
           why: 'Zo kunnen ploegen, schakelmonteurs en klanten op het plan rekenen.',
         },
         {
-          q: 'Waarom is een al aangekondigde onderbreking die verschuift extra duur?',
-          options: ['De netbeheerder krijgt voor elk adres een boete van de toezichthouder ACM', 'Klanten krijgen dan volgens de wet automatisch een storingsvergoeding', 'De vijf veiligheidsregels moeten helemaal opnieuw worden doorlopen', 'Klanten moeten opnieuw bericht krijgen, en het vertrouwen daalt'],
+          q: 'Een aangekondigde geplande onderbreking voor kleine aansluitingen schuift door spoedwerk een week op. Waarom is dat extra duur?',
+          options: ['De netbeheerder krijgt per adres een boete van de toezichthouder ACM', 'Klanten krijgen daardoor volgens de wet automatisch een storingsvergoeding', 'De veiligheidsregels voor het schakelwerk moeten opnieuw worden doorlopen', 'Klanten moeten opnieuw bericht krijgen, en het vertrouwen daalt'],
           answer: 'Klanten moeten opnieuw bericht krijgen, en het vertrouwen daalt',
           why: 'Een nieuwe aankondiging, opnieuw minstens 3 werkdagen vooraf voor kleinverbruikers, en klanten die hun dag al hadden aangepast.',
         },
         {
-          q: 'Storingen blazen elke week geplande klussen op. Wat helpt het meest?',
+          q: 'Storingen blazen bijna elke week geplande klussen op en de aangekondigde onderbrekingen schuiven mee. Wat helpt het meest?',
           options: ['Een vaste reserve of aparte storingsploegen in de planning', 'De weekplanning vullen tot 100% van de uren', 'Storingen pas oppakken als de geplande klussen klaar zijn', 'Geen geplande onderbrekingen meer aankondigen aan klanten'],
           answer: 'Een vaste reserve of aparte storingsploegen in de planning',
           why: 'Spoedwerk komt toch; met een buffer hoeft het geen geplande klus op te blazen.',
@@ -517,7 +517,7 @@ export default {
       pre: [
         {
           q: 'Een monteur heeft een dienst van 8 uur. Wat kost bij veldwerk vaak de meeste tijd naast het echte werk?',
-          options: ['Reizen, wachten en zoeken naar onderdelen', 'Pauzes en koffie op het depot', 'Opleidingen en toolboxmeetings', 'Urenstaten en werkbonnen invullen'],
+          options: ['Reizen, wachten en zoeken naar onderdelen', 'Administratie zoals urenstaten en werkbonnen invullen', 'Veiligheidsroutines zoals de LMRA en toolboxmeetings', 'Overleg en opleiding in het depot'],
           answer: 'Reizen, wachten en zoeken naar onderdelen',
           why: 'Veldwerk is verspreid: rijden tussen klussen, wachten op een vergunning of schakelmoment en ontbrekend materiaal eten de dag op.',
         },
@@ -547,19 +547,19 @@ export default {
         },
         {
           q: 'Uit een multimomentopname blijkt dat monteurs veel tijd kwijt zijn aan rijden tussen klussen. Wat helpt het meest?',
-          options: ['Langere diensten met meer overuren', 'Klussen per gebied bundelen in de planning', 'Een snellere bus met meer ruimte voor gereedschap', 'Minder en kortere pauzes op een dag'],
+          options: ['Langere diensten, zodat er meer uren overblijven', 'Klussen per gebied bundelen in de planning', 'Een snellere bus met meer ruimte voor gereedschap', 'De dagstart schrappen zodat ploegen eerder vertrekken'],
           answer: 'Klussen per gebied bundelen in de planning',
           why: 'Reistijd los je op in de planning, niet in het tempo van de monteur.',
         },
         {
-          q: 'Hoe voer je een multimomentopname het best in?',
-          options: ['Als persoonlijke beoordeling van elke monteur apart', 'In het geheim, zodat de ploeg gewoon doorwerkt', 'Met de ploeg, anoniem, gericht op obstakels', 'Alleen bij de traagste ploegen, daar telt het'],
-          answer: 'Met de ploeg, anoniem, gericht op obstakels',
+          q: 'De regio wil een multimomentopname invoeren, maar monteurs ervaren meten snel als controle. Hoe pak je het aan?',
+          options: ['Als persoonlijke beoordeling per monteur voor het functioneringsgesprek', 'In het geheim, zodat de ploeg zich niet anders gaat gedragen', 'Met de ploeg, anoniem, gericht op obstakels en niet op mensen', 'Eerst bij de traagste ploegen, daar is de winst het grootst'],
+          answer: 'Met de ploeg, anoniem, gericht op obstakels en niet op mensen',
           why: 'Het doel is obstakels vinden; als het voelt als controle, krijg je verzet en geen eerlijke data.',
         },
         {
           q: 'Waarom werkt Lean bij een aannemer met een raamcontract alleen als de netbeheerder meedoet?',
-          options: ['Omdat de aannemer anders geen KLIC-melding mag doen', 'Omdat het raamcontract Lean-methoden verbiedt', 'Omdat de aannemer dan zijn eigen monteurs kwijtraakt', 'Omdat de aannemer afhangt van klussen die gereed worden aangeleverd'],
+          options: ['Omdat de aannemer zijn monteurs via de netbeheerder moet opleiden', 'Omdat het raamcontract geen ruimte laat voor een dagstart of multimomentopname', 'Omdat de aannemer dan zijn eigen monteurs kwijtraakt', 'Omdat de aannemer afhangt van klussen die gereed worden aangeleverd'],
           answer: 'Omdat de aannemer afhangt van klussen die gereed worden aangeleverd',
           why: 'Vergunning, materiaal en schakelmoment komen vaak van de netbeheerder; zonder die gereedheid wacht de aannemer.',
         },
@@ -594,7 +594,7 @@ export default {
       pre: [
         {
           q: 'Een kabelfout in een MS-ring (middenspanning) laat het veld in het onderstation uitschakelen: de grote schakelaar aan het begin van die kabelroute. Wat brengt voor de meeste klanten op die streng de stroom het eerst terug?',
-          options: ['De kabel repareren', 'Een mobiel aggregaat', 'Om het defecte deel heen schakelen', 'Wachten tot de schakelaar zelf weer inschakelt'],
+          options: ['De kabel repareren', 'De fout opsporen met een meetwagen', 'Om het defecte deel heen schakelen', 'Wachten tot de schakelaar zelf weer inschakelt'],
           answer: 'Om het defecte deel heen schakelen',
           why: 'Het defecte deel wordt aan beide kanten vrijgeschakeld en de rest wordt van een andere kant gevoed; de reparatie komt later, vaak de volgende dag.',
         },
@@ -628,8 +628,8 @@ export default {
         },
         {
           q: 'De CAIDI (gemiddelde minuten per onderbreking) gaat van 80 naar 100 minuten, terwijl de SAIFI (onderbrekingen per klant per jaar) gelijk blijft. Wat is er gebeurd?',
-          options: ['Er waren minder storingen', 'Storingen duurden gemiddeld langer', 'De netbeheerder kreeg er klanten bij', 'De SAIDI daalde met een kwart'],
-          answer: 'Storingen duurden gemiddeld langer',
+          options: ['Er waren minder storingen per klant', 'Onderbrekingen duurden gemiddeld langer om te herstellen', 'Meer klanten werden door één onderbreking tegelijk geraakt', 'De SAIDI bleef gelijk omdat de SAIFI gelijk bleef'],
+          answer: 'Onderbrekingen duurden gemiddeld langer om te herstellen',
           why: 'CAIDI is de duur per onderbreking; zelfde frequentie, langere duur, dus SAIDI = SAIFI × CAIDI stijgt ook met 25%.',
         },
         {
@@ -666,7 +666,7 @@ export default {
       pre: [
         {
           q: 'Een huishouden zit 3 uur zonder stroom door een kabelstoring. Krijgt het een vergoeding van de netbeheerder?',
-          options: ['Ja, € 35 voor elk huishouden aan de kabel', 'Nee, de vergoeding begint pas bij 4 uur', 'Ja, € 20 voor elk uur dat het zonder stroom zat', 'Alleen als het zelf een claim indient bij de netbeheerder'],
+          options: ['Ja, € 35 voor ieder huishouden aan de kabel', 'Nee, de vergoeding begint pas bij 4 uur', 'Ja, € 20 voor ieder uur dat het zonder stroom zat', 'Pas na een claim die het huishouden zelf indient'],
           answer: 'Nee, de vergoeding begint pas bij 4 uur',
           why: 'De compensatieregeling begint bij een onderbreking van 4 uur; daaronder is er geen vaste vergoeding.',
         },
@@ -693,14 +693,14 @@ export default {
           why: '30 × 300 = 9.000 en 90 × 60 = 5.400; samen 14.400 klantminuten.',
         },
         {
-          q: 'De meldkamer krijgt tegelijk drie meldingen. Welke gaat voor?',
-          options: ['De storing met de meeste klanten zonder stroom', 'De melding die het eerst binnenkwam', 'Een kapotte kabel die bloot op straat ligt', 'De klant met het grootste aansluitcontract in de regio'],
-          answer: 'Een kapotte kabel die bloot op straat ligt',
+          q: 'De meldkamer krijgt tegelijk drie meldingen: een uitval met 800 klanten in een woonwijk, een uitval met 40 klanten waar een zorginstelling tussen zit, en een bloot liggende kabel bij een speeltuin. Welke gaat voor?',
+          options: ['De uitval met 800 klanten in een woonwijk', 'De uitval met 40 klanten, waaronder een zorginstelling', 'De bloot liggende kabel bij de speeltuin', 'De melding die het eerst binnenkwam'],
+          answer: 'De bloot liggende kabel bij de speeltuin',
           why: 'Gevaar gaat voor alles; daarna tellen het aantal klanten en kwetsbare klanten.',
         },
         {
           q: 'Wat is het verschil tussen opkomsttijd en hersteltijd?',
-          options: ['Opkomsttijd is voor MS-storingen, hersteltijd voor LS', 'Opkomst eindigt als de monteur er is, herstel als de stroom terug is', 'Geen verschil: beide lopen van de eerste melding tot de storing voorbij is', 'Opkomsttijd loopt van de melding tot de reparatie helemaal klaar is'],
+          options: ['Opkomsttijd is voor MS-storingen, hersteltijd voor LS', 'Opkomst eindigt als de monteur er is, herstel als de stroom terug is', 'Beide lopen van de eerste melding tot de storing voorbij is', 'Opkomsttijd loopt van de melding tot de reparatie helemaal klaar is'],
           answer: 'Opkomst eindigt als de monteur er is, herstel als de stroom terug is',
           why: 'De opkomst is één fase; lokaliseren, schakelen en soms repareren komen erna.',
         },
@@ -737,7 +737,7 @@ export default {
       pre: [
         {
           q: 'Een 50 jaar oude GPLK-kabel in het MS-net (het oudere kabeltype, met oliedoordrenkt papier in een loden mantel) heeft geen storingshistorie en goede meetresultaten. Wat doet een risicogestuurde assetmanager meestal?',
-          options: ['Vervangen, hij is over zijn ontwerplevensduur', 'Binnen een jaar vervangen', 'De belasting halveren', 'In bedrijf houden en blijven monitoren'],
+          options: ['Vervangen, hij is over zijn ontwerplevensduur', 'Binnen een jaar vervangen', 'Een tussenmaatregel instellen, zoals op afstand schakelen', 'In bedrijf houden en blijven monitoren'],
           answer: 'In bedrijf houden en blijven monitoren',
           why: 'Leeftijd alleen is een slechte trigger; veel oude GPLK-kabels zijn erg betrouwbaar.',
         },
@@ -766,21 +766,21 @@ export default {
           why: 'Kans × klanten × minuten: 0,05 × 1.200 × 120 = 7.200.',
         },
         {
-          q: 'Waarom kunnen twee identieke transformatoren een heel andere prioriteit krijgen?',
-          options: ['Ze voeden andere klanten, dus het effect verschilt', 'Ze komen van verschillende fabrikanten', 'De toezichthouder kent elke transformator een prioriteit toe', 'Alleen hun leeftijd verschilt, en die bepaalt de prioriteit'],
-          answer: 'Ze voeden andere klanten, dus het effect verschilt',
+          q: 'Twee identieke transformatoren zijn even oud en hebben dezelfde meetresultaten, maar de één krijgt een veel hogere vervangingsprioriteit. Wat verklaart dat het best?',
+          options: ['Ze voeden andere klanten, dus het effect van falen verschilt', 'De één staat dichter bij het onderstation en heeft daardoor een hogere faalkans', 'De toezichthouder bepaalt per transformator welke prioriteit hij krijgt', 'De één is duurder in onderhoud en het onderhoudsbudget bepaalt de rangorde'],
+          answer: 'Ze voeden andere klanten, dus het effect van falen verschilt',
           why: 'Zelfde kans, ander effect, ander risico.',
         },
         {
           q: 'Een bepaald moftype faalt vaak in de hele regio. Hoe pak je dat meestal aan?',
-          options: ['Als losse storing, die je elke keer repareert', 'Als capaciteitsprobleem, op te lossen met een zwaardere kabel', 'Als typeprobleem, voor de hele populatie', 'Als dataprobleem in de registratie'],
-          answer: 'Als typeprobleem, voor de hele populatie',
+          options: ['Als losse storing, die je na iedere uitval opnieuw repareert', 'Als capaciteitsprobleem, op te lossen met een zwaardere kabel', 'Als typeprobleem, met een programma voor de hele populatie', 'Als conditieprobleem, met extra inspecties van de moffen'],
+          answer: 'Als typeprobleem, met een programma voor de hele populatie',
           why: 'Een bekende zwakte in een type pak je aan voor elk exemplaar van dat type, niet één voor één.',
         },
         {
-          q: 'Wat vraagt ISO 55000 vooral van een netbeheerder?',
-          options: ['Elke asset vervangen aan het eind van zijn ontwerplevensduur, hoe hij er ook bij staat', 'Een digital twin gebruiken voor elk afzonderlijk besluit over assets', 'Elke asset in het net minstens één keer per jaar inspecteren, zonder uitzondering', 'Kosten, risico en prestaties afwegen, gekoppeld aan bedrijfsdoelen'],
-          answer: 'Kosten, risico en prestaties afwegen, gekoppeld aan bedrijfsdoelen',
+          q: 'Een netbeheerder wil werken volgens ISO 55000 en vraagt wat dat in de praktijk van zijn assetmanagers vraagt. Wat is de kern?',
+          options: ['Assets vervangen aan het eind van hun ontwerplevensduur, hoe ze er ook bij staan', 'Een digital twin gebruiken bij ieder afzonderlijk besluit over assets', 'Assets jaarlijks inspecteren in de hele regio, zonder uitzondering', 'Kosten, risico en prestaties over de levensduur afwegen, gekoppeld aan doelen'],
+          answer: 'Kosten, risico en prestaties over de levensduur afwegen, gekoppeld aan doelen',
           why: 'Het is een managementsysteem om waarde uit assets te halen, geen vervangingsregel.',
         },
       ],
@@ -811,7 +811,7 @@ export default {
       pre: [
         {
           q: 'Een regio wil zijn uitvalminuten omlaag. Waar kijk je het eerst naar?',
-          options: ['De klantminuten per oorzaak en per streng', 'Het aantal storingen per oorzaak, van hoog naar laag', 'De leeftijd van alle kabels en moffen in de regio', 'Het aantal monteurs met storingsdienst per regio'],
+          options: ['De klantminuten per oorzaak en per streng', 'Het aantal storingen per oorzaak, van hoog naar laag', 'De leeftijd van de kabels en moffen in de regio', 'Het aantal monteurs met storingsdienst in de regio'],
           answer: 'De klantminuten per oorzaak en per streng',
           why: 'Veel kleine storingen kunnen weinig minuten kosten, één lange streng heel veel; de minuten wijzen waar de winst zit.',
         },
@@ -841,7 +841,7 @@ export default {
         },
         {
           q: 'Waarom kijk je naar klantminuten per oorzaak en niet alleen naar het aantal storingen?',
-          options: ['Klantminuten zijn ’s nachts makkelijker te registreren', 'Een oorzaak met weinig storingen kan de meeste minuten kosten', 'De ACM telt alleen klantminuten, geen storingen', 'Storingen worden nooit goed geregistreerd'],
+          options: ['Klantminuten zijn nauwkeuriger geregistreerd dan het aantal storingen', 'Een oorzaak met weinig storingen kan de meeste minuten kosten', 'Het aantal storingen dient voor de monteursplanning, niet voor analyse', 'Graafschade is de grootste oorzaak, dus daar zit de winst'],
           answer: 'Een oorzaak met weinig storingen kan de meeste minuten kosten',
           why: 'Een MS-storing raakt veel meer klanten dan een LS-storing; het aantal alleen zegt niet waar de winst zit.',
         },
@@ -852,8 +852,8 @@ export default {
           why: 'Gemiddelden verbergen klanten die vaak of lang zonder stroom zitten.',
         },
         {
-          q: 'Waarom stijgen de geplande uitvalminuten de komende jaren waarschijnlijk?',
-          options: ['Omdat er meer verzwaring en vervanging nodig is', 'Omdat de ACM anders gaat tellen', 'Omdat er meer graafschade in de straten komt', 'Omdat storingen langer gaan duren'],
+          q: 'In 2025 zijn de geplande uitvalminuten per klant groter dan de ongeplande. Waarom stijgen ze de komende jaren waarschijnlijk verder?',
+          options: ['Omdat er meer verzwaring en vervanging nodig is', 'Omdat de ACM anders gaat tellen', 'Omdat er meer graafschade in de straten komt', 'Omdat aannemers vaker te laat komen bij het werk'],
           answer: 'Omdat er meer verzwaring en vervanging nodig is',
           why: 'Meer werk aan het net betekent meer geplande onderbrekingen, tenzij je bundelt of aggregaten inzet.',
         },
@@ -886,7 +886,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder verwacht morgen tussen 17:00 en 19:00 dat een transformator in een onderstation te zwaar belast wordt. Wat kan hij vandaag nog doen?',
-          options: ['De transformator vóór morgenavond vervangen', 'Flexibiliteit inkopen bij een klant in het gebied', 'Klanten in het gebied afsluiten', 'Niets; het net moet het gewoon aankunnen'],
+          options: ['De transformator vóór morgenavond laten vervangen', 'Flexibiliteit inkopen bij een klant in het gebied', 'De toezichthouder ACM vragen de limiet van de transformator voor morgen te verhogen', 'Afwachten: de beveiliging schakelt de transformator zo nodig uit'],
           answer: 'Flexibiliteit inkopen bij een klant in het gebied',
           why: 'Vervangen kost jaren; voor morgen koopt de netbeheerder flexibiliteit in, bijvoorbeeld via GOPACS of een contract.',
         },
@@ -920,14 +920,14 @@ export default {
         },
         {
           q: 'Wat doet een CSP?',
-          options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het bepaalt de prijs van redispatch voor heel Nederland en België', 'Het bouwt nieuwe onderstations en kabels in opdracht van de netbeheerder', 'Het registreert storingen voor het betrouwbaarheidsrapport van de sector'],
+          options: ['Het bundelt het flexibele vermogen van klanten en biedt het aan', 'Het koppelt een order in het gebied aan een order erbuiten', 'Het keurt de biedingen goed namens de toezichthouder ACM', 'Het voorspelt voor de netbeheerder de belasting per station'],
           answer: 'Het bundelt het flexibele vermogen van klanten en biedt het aan',
           why: 'De meeste bedrijven handelen niet zelf; een CSP doet dat voor ze, ook op GOPACS.',
         },
         {
           q: 'Wat is het voordeel van een capaciteitsbeperkingscontract boven alleen redispatch?',
-          options: ['Het is altijd goedkoper dan een GOPACS-order', 'Er is geen prognose van de belasting voor nodig', 'De netbeheerder weet dat hij kan afroepen', 'Het geldt ook voor huishoudens met een warmtepomp'],
-          answer: 'De netbeheerder weet dat hij kan afroepen',
+          options: ['Het verschuift productie naar buiten het gebied', 'Er is geen prognose van de belasting voor nodig', 'De netbeheerder weet vooraf dat hij kan afroepen', 'Het geldt ook voor huishoudens met een warmtepomp'],
+          answer: 'De netbeheerder weet vooraf dat hij kan afroepen',
           why: 'Met een CBC is de klant verplicht onder de grens te blijven als erom gevraagd wordt; bij redispatch hoop je op biedingen.',
         },
       ],
@@ -985,8 +985,8 @@ export default {
         },
         {
           q: 'Welk bedrijf doet volgens de regels altijd mee aan congestiemanagement, ook buiten congestiegebieden?',
-          options: ['Elk bedrijf met een aansluiting boven 500 kW', 'Elk bedrijf met een batterij achter de meter', 'Een bedrijf met 60 MW of meer gecontracteerd', 'Een bedrijf dat deel is van de vitale infrastructuur'],
-          answer: 'Een bedrijf met 60 MW of meer gecontracteerd',
+          options: ['Een bedrijf met een aansluiting boven 500 kW', 'Een bedrijf met een aansluiting vanaf 1 MW, ook in een gebied zonder congestie', 'Een bedrijf met 60 MW of meer gecontracteerd vermogen', 'Een bedrijf dat deel is van de vitale infrastructuur'],
+          answer: 'Een bedrijf met 60 MW of meer gecontracteerd vermogen',
           why: 'Vanaf 60 MW is deelname altijd verplicht; bedrijven in de vitale infrastructuur zijn juist vrijgesteld.',
         },
         {
@@ -1028,8 +1028,8 @@ export default {
       pre: [
         {
           q: 'Een klant was gevraagd 2 MW minder af te nemen. Hoe weet de netbeheerder achteraf of hij dat deed?',
-          options: ['Hij vergelijkt de meting met een verwacht profiel', 'De klant stuurt achteraf een ondertekende verklaring naar de netbeheerder', 'Hij kijkt naar de maandelijkse energierekening', 'Dat is niet te controleren, dus op vertrouwen'],
-          answer: 'Hij vergelijkt de meting met een verwacht profiel',
+          options: ['Hij vergelijkt de meting met een verwacht profiel zonder afroep', 'De klant levert zelf een rapport aan met zijn eigen meetgegevens', 'Hij kijkt of de klant de afroep op tijd heeft bevestigd', 'Hij vergelijkt de meting met de prognose voor het hele station'],
+          answer: 'Hij vergelijkt de meting met een verwacht profiel zonder afroep',
           why: 'Dat referentieprofiel heet de baseline; geleverd is baseline min meting.',
         },
       ],
@@ -1057,20 +1057,20 @@ export default {
           why: '6 − 4,2 = 1,8 MW geleverd; 1,8 / 2 = 90%.',
         },
         {
-          q: 'Waarom is de baseline een bron van discussie?',
-          options: ['Omdat TenneT hem één keer per jaar voor elke aansluiting vaststelt', 'Omdat het een schatting is die een klant kan beïnvloeden', 'Omdat hij alleen voor huishoudens en kleine bedrijven geldt', 'Omdat hij elk jaar opnieuw door een accountant gemeten moet worden'],
+          q: 'De netbeheerder en een klant twisten over hoeveel flexibiliteit er na een afroep werkelijk is geleverd. Waarom zit die discussie meestal bij de baseline?',
+          options: ['Omdat TenneT hem eenmaal per jaar centraal vaststelt voor het hele land', 'Omdat het een schatting is die een klant kan beïnvloeden', 'Omdat de meter van de klant en die van het station andere waarden geven', 'Omdat hij per kwartier verandert en dat moeilijk te volgen is'],
           answer: 'Omdat het een schatting is die een klant kan beïnvloeden',
           why: 'Wat een klant zonder afroep had gedaan, meet je niet; je schat het, en wie de dagen ervoor meer afneemt, lijkt meer te leveren.',
         },
         {
-          q: 'Wat is inc-dec?',
-          options: ['Een partij wordt betaald om een knelpunt op te lossen dat hij zelf veroorzaakt', 'Een methode om de prognose nauwkeuriger te maken', 'De stap van intraday- naar day-aheadhandel', 'Een soort capaciteitsbeperkingscontract'],
-          answer: 'Een partij wordt betaald om een knelpunt op te lossen dat hij zelf veroorzaakt',
+          q: 'Een partij geeft in een vol gebied eerst veel invoeding op en wordt daarna betaald om die weer terug te nemen. Wat is hier aan de hand?',
+          options: ['Inc-dec: betaald worden voor een knelpunt dat je zelf veroorzaakte', 'Een gewone redispatchbieding: de partij levert flexibiliteit', 'Een baselinefout: de baseline van de partij is te laag vastgesteld', 'Een intraday-aanpassing van de prognose door de desk'],
+          answer: 'Inc-dec: betaald worden voor een knelpunt dat je zelf veroorzaakte',
           why: 'Eerst veel opgeven in een vol gebied, dan geld krijgen om het terug te nemen; regels en toezicht moeten dat voorkomen.',
         },
         {
           q: 'Waarom hoort de congestiedesk in het weekoverleg met de planning van het veldwerk?',
-          options: ['De desk stuurt elke dag de ploegen in het veld aan', 'Schakelmonteurs plaatsen ook biedingen op GOPACS', 'Het planningsteam maakt de dagelijkse prognose voor de desk', 'Gepland werk kan een station tijdelijk zwakker maken'],
+          options: ['De desk stuurt dagelijks de ploegen in het veld aan', 'Het veldwerk bepaalt welke klanten een capaciteitscontract krijgen', 'Het planningsteam maakt de dagelijkse prognose voor de desk', 'Gepland werk kan een station tijdelijk zwakker maken'],
           answer: 'Gepland werk kan een station tijdelijk zwakker maken',
           why: 'Werk aan het net haalt soms capaciteit weg, en dan is er juist meer flexibiliteit nodig op die dagen.',
         },
@@ -1130,15 +1130,15 @@ export default {
           why: '€ 900.000 / 6 MW = € 150.000 per MW per jaar.',
         },
         {
-          q: 'Waarom is flexibiliteit minder zeker bij lange winterpieken?',
-          options: ['Batterijen raken leeg; processen kunnen geen uren schuiven', 'GOPACS is in de wintermaanden gesloten', 'Flexprijzen zijn van november tot maart gereguleerd', 'Er zijn ’s winters minder klanten aangesloten'],
-          answer: 'Batterijen raken leeg; processen kunnen geen uren schuiven',
+          q: 'Een netbeheerder wil een gebied met flexibiliteit uit een koelhuis en batterijen door de winter helpen, met een piek van vier uur per avond. Waarom is dat minder zeker dan bij een korte zomerpiek?',
+          options: ['Batterijen raken leeg en processen kunnen niet uren schuiven', 'Zonnepanelen leveren in de winter niets, dus de prognose klopt niet', 'De spread op GOPACS is in de winter te hoog om te bieden', 'Er zijn ’s winters minder klanten aangesloten'],
+          answer: 'Batterijen raken leeg en processen kunnen niet uren schuiven',
           why: 'Een batterij levert een paar uur; een piek die elke avond vier uur duurt, vraagt meer dan de meeste flex kan.',
         },
         {
-          q: 'Wat voegt het capaciteitssturingscontract toe aan het capaciteitsbeperkingscontract?',
-          options: ['Het geldt ook voor huishoudens en kleine bedrijven met zonnepanelen', 'Het maakt de netbeheerder eigenaar van de batterij', 'Het kan ook vragen om méér gebruik, tegen de congestie in', 'Het vervangt de wachtrij voor transportcapaciteit'],
-          answer: 'Het kan ook vragen om méér gebruik, tegen de congestie in',
+          q: 'Een netbeheerder wil dat een batterij op een zonnige middag juist méér laadt om een invoedingsknelpunt te verlichten. Wat maakt dat mogelijk onder het capaciteitssturingscontract?',
+          options: ['Het contract geldt ook voor huishoudens met zonnepanelen', 'De netbeheerder bedient de batterij op afstand zonder afroep', 'Het contract kan ook om méér gebruik vragen, tegen de congestie in', 'Het contract vervangt de wachtrij voor transportcapaciteit'],
+          answer: 'Het contract kan ook om méér gebruik vragen, tegen de congestie in',
           why: 'Waar het CBC alleen beperkt, kan het CSC ook vragen om juist te laden of af te nemen als dat het knelpunt helpt.',
         },
         {

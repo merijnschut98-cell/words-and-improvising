@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'A bakery requests a 3 × 63 A connection, a dairy plant a 2 MVA connection on medium voltage. What mainly decides which rules and terms apply?',
-          options: ['Whether the customer is a business or a household', 'The customer’s annual use in kWh', 'Connection size: up to or above 3 × 80 A', 'The energy supplier the customer has chosen'],
+          options: ['Whether the connection is in a city or in the countryside', 'The customer’s annual use in kWh', 'Connection size: up to or above 3 × 80 A', 'The sector the customer operates in'],
           answer: 'Connection size: up to or above 3 × 80 A',
           why: 'Up to and including 3 × 80 A is small consumption, with its own terms; above that the customer is a large consumer, with other terms and often a capacity question first.',
         },
@@ -43,13 +43,13 @@ export default {
         },
         {
           q: 'What changed about the connection term on 21 February 2025?',
-          options: ['The term was extended to 26 weeks for everyone', 'From then on the term only applied to large consumption', 'The fixed 18 weeks went; a reasonable term applies', 'The ACM abolished the offer for small connections entirely'],
+          options: ['The 18 weeks became 26 weeks for small and 52 for large consumption', 'The term stayed 18 weeks, but the ACM may now deviate from it', 'The fixed 18 weeks went; a reasonable term applies', 'The Energy Act took over the term and made it 12 weeks'],
           answer: 'The fixed 18 weeks went; a reasonable term applies',
           why: 'According to the European Court the regulator should set terms; the statutory 18 weeks went, and the ACM is working out what replaces it.',
         },
         {
           q: 'A large consumer has a signed offer, but there is no transport capacity in its area. What happens to its connection term?',
-          options: ['It moves until transport capacity is available', 'The operator is fined once 52 weeks have passed', 'It lapses and the customer has to apply again', 'It stays 26 weeks, as the code sets for simple jobs'],
+          options: ['It moves until transport capacity is available', 'The operator is fined once the connection term of 52 weeks has passed', 'The connection term lapses and the customer has to apply again', 'It stays 26 weeks, as the code sets for simple jobs'],
           answer: 'It moves until transport capacity is available',
           why: 'Without transport the connection need not be ready earlier than the transport; the customer is on the queue.',
         },
@@ -80,7 +80,7 @@ export default {
       pre: [
         {
           q: 'For a typical grid reinforcement or new MV connection, what share of the total lead time (calendar time from request to working connection) is actual work in the field?',
-          options: ['About a third of the lead time', 'Roughly half, the rest is waiting', 'Over 80%, the rest is paperwork', 'Usually under 10%'],
+          options: ['About a third of the lead time', 'Roughly half, the rest is waiting', 'About a quarter of the lead time', 'Usually under 10%'],
           answer: 'Usually under 10%',
           why: 'Most of the lead time is waiting: for preparation, permits, materials and switching.',
         },
@@ -120,8 +120,8 @@ export default {
         },
         {
           q: 'Following ten orders, what should you record per step?',
-          options: ['Only the cost of the step', 'Only who worked on it and when', 'Only the end date of each step', 'Waiting time and working time'],
-          answer: 'Waiting time and working time',
+          options: ['Cost and deviation from budget of the step', 'Who did the step and when it was finished', 'End date and whether the step finished on time', 'Waiting time and working time of the order'],
+          answer: 'Waiting time and working time of the order',
           why: 'Lead time is mostly waiting; you only see that if you measure it per step.',
         },
       ],
@@ -151,7 +151,7 @@ export default {
       pre: [
         {
           q: 'Which part of a grid operator’s network is least measured?',
-          options: ['The HV/MV substations', 'The MV feeders leaving the substation', 'The national 380 kV and 220 kV transmission grid', 'The LV network in the street'],
+          options: ['The HV/MV substations of the network', 'The MV cables leaving the substation', 'The large-consumer connections on the MV network', 'The LV network in the street'],
           answer: 'The LV network in the street',
           why: 'Substations are measured; most low-voltage (LV) cables and secondary substations long had no measurement at all.',
         },
@@ -172,9 +172,9 @@ export default {
       said: 'What engineers say: “GIS says paper-insulated, the crew found XLPE and a joint nobody registered. Switching plan’s back to the drawing board.”',
       recall: [
         {
-          q: 'What is the as-built step?',
-          options: ['A second check of the switching plan by a colleague', 'The yearly inspection of every asset in the region', 'Recalculating the load on the network', 'Updating the register with what was really built'],
-          answer: 'Updating the register with what was really built',
+          q: 'A crew replaced a joint and found a different cable type than the GIS showed. What must happen at the end of the job so the next designer is not surprised?',
+          options: ['Have a colleague check the switching plan', 'Add the cable to the next inspection round', 'Recalculate the load on this cable', 'Update the register with what was really built'],
+          answer: 'Update the register with what was really built',
           why: 'Without it, every job makes the GIS a little more wrong.',
         },
         {
@@ -186,14 +186,14 @@ export default {
           why: '800 × 0.3 = 240 jobs; 240 × 4 = 960 hours.',
         },
         {
-          q: 'Why can a digital twin give wrong congestion answers?',
-          options: ['Its topology or connections are incomplete', 'It holds too many measurements to compute', 'It uses smart-meter data', 'It runs too slowly for daily planning'],
-          answer: 'Its topology or connections are incomplete',
+          q: 'A digital twin gives a congestion answer for a whole street that the field crew does not recognise. What is the most likely cause?',
+          options: ['The topology or connections in the model are wrong', 'The measurements in the model are a quarter hour old and so unusable', 'The model’s calculation method is less accurate than calculating by hand', 'The model is too detailed and therefore computes unreliably'],
+          answer: 'The topology or connections in the model are wrong',
           why: 'If houses sit on the wrong cable in the model, the calculated loads are wrong.',
         },
         {
           q: 'What is the best first step to improve data quality for planning?',
-          options: ['Clean up all GIS data region by region over two years', 'Buy a new GIS system and migrate all the old data into it', 'Fix the errors that cause most rework, at the source', 'Ask crews to double-check everything on site'],
+          options: ['Clean up the GIS data region by region over two years', 'Buy a new GIS system and migrate the data into it', 'Fix the errors that cause most rework, at the source', 'Ask crews to check the data on site before they dig'],
           answer: 'Fix the errors that cause most rework, at the source',
           why: 'Targeted fixes plus fixing the inflow beat a big cleanup that decays again.',
         },
@@ -254,19 +254,19 @@ export default {
           why: 'Little’s law: 900 / 45 = 20 weeks.',
         },
         {
-          q: 'A customer is waiting because there is no transport capacity. Which line is it in?',
-          options: ['The crews’ work stock for the region', 'The queue for transport capacity', 'The as-built backlog in the GIS register', 'The line of requests waiting for an offer'],
+          q: 'A customer has a signed offer and the connection was assessed as simple, but there is no transport capacity in the area. Which line is it in?',
+          options: ['The crews’ work stock for the region', 'The queue for transport capacity', 'The line of customers with an incomplete request', 'The line of requests waiting for an offer'],
           answer: 'The queue for transport capacity',
           why: 'Whoever waits for capacity waits for reinforcement or congestion management; more crews do not help directly.',
         },
         {
           q: 'Inflow has been 70 orders a week for months, throughput 60. What happens to the lead time?',
-          options: ['It stays the same, the crews keep pace', 'It slowly falls as crews learn', 'It grows as long as that lasts', 'It depends only on the capacity queue'],
+          options: ['It stays the same, the crews keep pace', 'It slowly falls as crews learn', 'It grows as long as that lasts', 'It depends on the capacity queue, not on the stock'],
           answer: 'It grows as long as that lasts',
           why: 'The stock grows by 10 a week, and by Little’s law the lead time grows with it.',
         },
         {
-          q: 'What do you base an honest date for a customer on?',
+          q: 'An account manager wants to give a customer a date for his connection order. What do you base an honest date on?',
           options: ['The measured lead time of similar orders', 'The old statutory term of 18 weeks', 'The date the customer says it needs', 'Last year’s fastest order'],
           answer: 'The measured lead time of similar orders',
           why: 'Measured throughput says what you really achieve; a date you rarely meet only produces failure demand.',
@@ -328,19 +328,19 @@ export default {
         },
         {
           q: 'What is the main cost of bundling work in one street?',
-          options: ['More digging in the street', 'More coordination and a longer run-up', 'More interruptions for customers', 'It clashes with the safety rules'],
+          options: ['Higher material costs, because the material is bought at once', 'More coordination and a longer run-up', 'More interruptions for customers', 'It clashes with the safety rules'],
           answer: 'More coordination and a longer run-up',
           why: 'Aligning several parties takes time, but saves digging, switching and disruption.',
         },
         {
           q: 'Engineers say every situation is different, so standard designs won’t work. What is the best answer?',
-          options: ['Make every design a standard design, no exceptions', 'Drop standards in complex urban areas', 'Let each region choose and keep its own standards', 'A standard for the 80%, a route for exceptions'],
+          options: ['Turn any design into a standard design, exceptions included', 'Drop standards in complex urban areas and in the countryside', 'Let regions choose their own standards', 'A standard for the 80%, a route for exceptions'],
           answer: 'A standard for the 80%, a route for exceptions',
           why: 'Most jobs are alike; exceptions get their own path instead of blocking the standard.',
         },
         {
           q: 'Why make priority rules explicit when work exceeds capacity?',
-          options: ['So choices don’t go to whoever pushes hardest', 'Because it reduces the total amount of work to do', 'So technicians can choose their own jobs each week', 'Because customers then never complain to the operator'],
+          options: ['So choices don’t go to whoever pushes hardest', 'Because it reduces the total amount of work in the region', 'So technicians choose their own jobs per week', 'Because customers then stop complaining to the operator'],
           answer: 'So choices don’t go to whoever pushes hardest',
           why: 'Something waits anyway; explicit rules decide what, in a way you can explain.',
         },
@@ -405,9 +405,9 @@ export default {
           why: '4 × 2 × 5 = 40 slots a week; 40 / 2 = 20 jobs.',
         },
         {
-          q: 'Why bundle several jobs into one outage?',
-          options: ['NEN 3840 requires it for MV work', 'Then customers need no notice', 'Fewer switching actions and interruptions', 'It makes the contractor cheaper per hour'],
-          answer: 'Fewer switching actions and interruptions',
+          q: 'A region has ten jobs on the same MV ring and switching technicians are scarce. Why bundle as many jobs as possible into one outage?',
+          options: ['Because the operator needs no switching plan for a bundle', 'Because customers need no advance notice for a single outage', 'Because fewer switching actions and fewer interruptions are needed', 'Because the contractor then becomes cheaper per hour'],
+          answer: 'Because fewer switching actions and fewer interruptions are needed',
           why: 'One switch-off serves several jobs, so the scarce switching capacity goes further and customers lose power once.',
         },
         {
@@ -473,20 +473,20 @@ export default {
           why: '176 / 220 = 0.8 = 80%.',
         },
         {
-          q: 'What does a frozen week mean?',
-          options: ['The crews do not work that week, it is their annual leave', 'That week’s plan only changes for a real emergency', 'No switching is allowed at all in that week', 'Customers may not submit any requests during that week'],
-          answer: 'That week’s plan only changes for a real emergency',
+          q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
+          options: ['Yes, within the week the crew leader may rearrange what fits', 'Only for a real emergency; otherwise the plan stays as announced', 'No, but jobs may swap days as long as the hours stay the same', 'Yes, if the customer of the job agrees'],
+          answer: 'Only for a real emergency; otherwise the plan stays as announced',
           why: 'That way crews, switching technicians and customers can rely on the plan.',
         },
         {
-          q: 'Why is an announced interruption that moves extra costly?',
-          options: ['The operator gets a fine from the ACM for every address', 'Customers then get outage compensation under the law', 'The five safety rules must be done again from scratch', 'Customers must be notified again, and trust drops'],
+          q: 'An announced planned interruption for small connections moves a week because of break-in work. Why is that extra costly?',
+          options: ['The operator gets a fine from the regulator ACM per address', 'Customers then automatically get outage compensation under the law', 'The safety rules for the switching work must be done again', 'Customers must be notified again, and trust drops'],
           answer: 'Customers must be notified again, and trust drops',
           why: 'A new notice, again at least 3 working days ahead for small consumers, and customers who had already adjusted their day.',
         },
         {
-          q: 'Faults blow up planned jobs every week. What helps most?',
-          options: ['A fixed reserve or separate fault crews in the plan', 'Loading the schedule to 100% of the hours', 'Handling faults only after the planned jobs are done', 'No longer announcing planned interruptions'],
+          q: 'Faults blow up planned jobs almost every week and the announced interruptions move with them. What helps most?',
+          options: ['A fixed reserve or separate fault crews in the plan', 'Loading the weekly schedule to 100% of the hours', 'Finishing the planned jobs first, then handling faults', 'No longer announcing planned interruptions to customers'],
           answer: 'A fixed reserve or separate fault crews in the plan',
           why: 'Break-in work comes anyway; with a buffer it need not blow up a planned job.',
         },
@@ -517,7 +517,7 @@ export default {
       pre: [
         {
           q: 'A technician has an 8-hour shift. In field work, what often takes the most time besides the real work?',
-          options: ['Travel, waiting and searching for parts', 'Breaks and coffee at the depot', 'Training courses and toolbox meetings', 'Filling in timesheets and job reports'],
+          options: ['Travel, waiting and searching for parts', 'Administration such as filling in timesheets and job reports', 'Safety routines such as the last-minute risk analysis and toolbox meetings', 'Meetings and training at the depot'],
           answer: 'Travel, waiting and searching for parts',
           why: 'Field work is spread out: driving between jobs, waiting for a permit or switching slot and missing material eat up the day.',
         },
@@ -547,19 +547,19 @@ export default {
         },
         {
           q: 'Work sampling shows technicians lose a lot of time driving between jobs. What helps most?',
-          options: ['Longer shifts with more overtime', 'Bundling jobs by area in the planning', 'A faster van with more space for tools', 'Fewer and shorter breaks during the day'],
+          options: ['Longer shifts, so more hours are left over', 'Bundling jobs by area in the planning', 'A faster van with more space for tools', 'Dropping the daily start so crews leave earlier'],
           answer: 'Bundling jobs by area in the planning',
           why: 'Travel time is solved in the planning, not in the technician’s pace.',
         },
         {
-          q: 'How do you best introduce work sampling?',
-          options: ['As a personal assessment of every single technician', 'Secretly, so the crew keeps working as usual', 'With the crew, anonymously, aimed at obstacles', 'Only at the slowest crews, where it matters'],
-          answer: 'With the crew, anonymously, aimed at obstacles',
+          q: 'The region wants to introduce work sampling, but technicians quickly experience measuring as control. How do you go about it?',
+          options: ['As a personal assessment per technician for the performance review', 'Secretly, so the crew does not change its behaviour', 'With the crew, anonymously, aimed at obstacles and not at people', 'First at the slowest crews, where the gain is biggest'],
+          answer: 'With the crew, anonymously, aimed at obstacles and not at people',
           why: 'The aim is to find obstacles; if it feels like control, you get resistance and no honest data.',
         },
         {
           q: 'Why does Lean at a contractor with a framework agreement only work if the operator takes part?',
-          options: ['Because otherwise no KLIC notification is allowed', 'Because the framework agreement forbids Lean methods', 'Because the contractor would lose its own technicians', 'Because the contractor depends on jobs being handed over ready'],
+          options: ['Because the contractor has to train its technicians through the operator', 'Because the framework agreement leaves no room for a daily start or work sampling', 'Because the contractor would lose its own technicians', 'Because the contractor depends on jobs being handed over ready'],
           answer: 'Because the contractor depends on jobs being handed over ready',
           why: 'Permit, material and switching slot often come from the operator; without that readiness the contractor waits.',
         },
@@ -594,7 +594,7 @@ export default {
       pre: [
         {
           q: 'A cable fault on a medium-voltage (MV) ring trips the feeder breaker: the big switch in the substation at the start of that cable route. For most customers on that feeder, what gets the power back first?',
-          options: ['Repairing the cable', 'A mobile generator', 'Switching around the faulty section', 'Waiting for the breaker to reclose itself'],
+          options: ['Repairing the cable', 'Tracing the fault with a measuring van', 'Switching around the faulty section', 'Waiting for the breaker to reclose itself'],
           answer: 'Switching around the faulty section',
           why: 'The faulty section is cut out on both sides and the rest is fed from another side; the repair comes later, often the next day.',
         },
@@ -628,8 +628,8 @@ export default {
         },
         {
           q: 'CAIDI (average minutes per interruption) goes from 80 to 100 minutes while SAIFI (interruptions per customer per year) stays the same. What happened?',
-          options: ['There were fewer outages', 'Outages took longer to restore on average', 'The operator gained customers', 'SAIDI went down by a quarter'],
-          answer: 'Outages took longer to restore on average',
+          options: ['There were fewer outages per customer', 'Interruptions took longer on average to restore', 'More customers were hit by a single interruption at once', 'SAIDI stayed the same because SAIFI stayed the same'],
+          answer: 'Interruptions took longer on average to restore',
           why: 'CAIDI is duration per interruption; same frequency, longer duration, so SAIDI = SAIFI × CAIDI rises by 25% too.',
         },
         {
@@ -666,7 +666,7 @@ export default {
       pre: [
         {
           q: 'A household is without power for 3 hours because of a cable fault. Does it get compensation from the grid operator?',
-          options: ['Yes, € 35 for every household on the cable', 'No, compensation only starts at 4 hours', 'Yes, € 20 for every hour spent without power', 'Only if it files a claim with the operator itself'],
+          options: ['Yes, € 35 per household on the cable', 'No, compensation only starts at 4 hours', 'Yes, € 20 per hour spent without power', 'Only after a claim the household files itself'],
           answer: 'No, compensation only starts at 4 hours',
           why: 'The compensation scheme starts at an interruption of 4 hours; below that there is no fixed payment.',
         },
@@ -693,14 +693,14 @@ export default {
           why: '30 × 300 = 9,000 and 90 × 60 = 5,400; together 14,400 customer minutes.',
         },
         {
-          q: 'Dispatch gets three reports at once. Which goes first?',
-          options: ['The fault with the most customers off', 'The report that came in first, as it always does', 'A broken cable lying exposed in the street', 'The customer with the biggest connection contract'],
-          answer: 'A broken cable lying exposed in the street',
+          q: 'Dispatch gets three reports at once: an outage with 800 customers in a residential area, an outage with 40 customers including a care facility, and a cable lying exposed next to a playground. Which goes first?',
+          options: ['The outage with 800 customers in a residential area', 'The outage with 40 customers, including a care facility', 'The cable lying exposed next to the playground', 'The report that came in first'],
+          answer: 'The cable lying exposed next to the playground',
           why: 'Danger beats everything; after that the number of customers and vulnerable customers count.',
         },
         {
           q: 'What is the difference between response time and restoration time?',
-          options: ['Response time is for MV faults, restoration time for LV', 'Response ends when a technician arrives, restoration when power is back', 'No difference: both run from the first report until the fault is over', 'Response time runs from the report until the repair has been finished'],
+          options: ['Response time is for MV faults, restoration time for LV', 'Response ends when a technician arrives, restoration when power is back', 'Both run from the first report until the fault is over', 'Response time runs from the report until the repair has been finished'],
           answer: 'Response ends when a technician arrives, restoration when power is back',
           why: 'The response is one phase; locating, switching and sometimes repair come after it.',
         },
@@ -737,7 +737,7 @@ export default {
       pre: [
         {
           q: 'A 50-year-old paper-insulated MV cable (the older cable type, with oil-soaked paper inside a lead sheath) has no fault history and good test results. What does a risk-based asset manager usually do?',
-          options: ['Replace it, it is past its design life', 'Replace it within a year', 'Halve its load', 'Keep it in service and keep monitoring'],
+          options: ['Replace it, it is past its design life', 'Replace it within a year', 'Set an interim measure, such as switching remotely', 'Keep it in service and keep monitoring'],
           answer: 'Keep it in service and keep monitoring',
           why: 'Age alone is a poor trigger; many old paper-insulated cables are very reliable.',
         },
@@ -766,21 +766,21 @@ export default {
           why: 'Chance × customers × minutes: 0.05 × 1,200 × 120 = 7,200.',
         },
         {
-          q: 'Why can two identical transformers get very different priorities?',
-          options: ['Different customers behind them, so a different consequence', 'They come from different manufacturers', 'The regulator assigns each transformer its own priority', 'Only their age differs, and age decides the priority'],
-          answer: 'Different customers behind them, so a different consequence',
+          q: 'Two identical transformers are equally old and have the same test results, but one gets a much higher replacement priority. What explains that best?',
+          options: ['They feed different customers, so the consequence of failure differs', 'One is closer to the substation and therefore has a higher failure probability', 'The regulator decides per transformer which priority it gets', 'One costs more to maintain and the maintenance budget decides the ranking'],
+          answer: 'They feed different customers, so the consequence of failure differs',
           why: 'Same likelihood, different consequence, different risk.',
         },
         {
           q: 'A specific cable joint type fails often across the region. How is that usually handled?',
-          options: ['As a one-off fault, repaired each time it fails', 'As a capacity problem, fixed with a heavier cable', 'As a type issue, across the whole population', 'As a data problem in the register'],
-          answer: 'As a type issue, across the whole population',
+          options: ['As a one-off fault, repaired again whenever it fails', 'As a capacity problem, fixed with a heavier cable', 'As a type issue, with a programme for the whole population', 'As a condition problem, with extra inspections of the joints'],
+          answer: 'As a type issue, with a programme for the whole population',
           why: 'A known weakness in a type is handled for every unit of that type, not one by one.',
         },
         {
-          q: 'What does ISO 55000 mainly ask of a grid operator?',
-          options: ['Replace every asset at the end of its design life, whatever its state', 'Use a digital twin for every single decision about its assets', 'Inspect every single asset in the grid at least once a year, without fail', 'Balance cost, risk and performance, linked to company goals'],
-          answer: 'Balance cost, risk and performance, linked to company goals',
+          q: 'A grid operator wants to work to ISO 55000 and asks what that means in practice for its asset managers. What is the core?',
+          options: ['Replace assets at the end of their design life, whatever their state', 'Use a digital twin to back any single decision about assets', 'Inspect assets across the region annually, without exception', 'Balance cost, risk and performance over the lifetime, linked to goals'],
+          answer: 'Balance cost, risk and performance over the lifetime, linked to goals',
           why: 'It is a management system for getting value from assets, not a replacement rule.',
         },
       ],
@@ -811,7 +811,7 @@ export default {
       pre: [
         {
           q: 'A region wants to bring its outage minutes down. What do you look at first?',
-          options: ['The customer minutes per cause and per feeder', 'The number of outages per cause, sorted high to low', 'The age of all the cables and joints in the region', 'The number of technicians on call in each region'],
+          options: ['The customer minutes per cause and per feeder', 'The number of outages per cause, sorted high to low', 'The age of the cables and joints in the region', 'The number of technicians on call in the region'],
           answer: 'The customer minutes per cause and per feeder',
           why: 'Many small outages can cost few minutes, one long feeder very many; the minutes point to where the gain is.',
         },
@@ -841,7 +841,7 @@ export default {
         },
         {
           q: 'Why look at customer minutes per cause and not only at the number of outages?',
-          options: ['Customer minutes are easier to register at night', 'A cause with few outages can cost the most minutes', 'The ACM only counts customer minutes, not outages', 'Outages are never registered properly'],
+          options: ['Customer minutes are registered more accurately than the number of outages', 'A cause with few outages can cost the most minutes', 'The number of outages serves technician planning, not analysis', 'Digging damage is the biggest cause, so that is where the gain is'],
           answer: 'A cause with few outages can cost the most minutes',
           why: 'An MV outage hits far more customers than an LV outage; the count alone does not say where the gain is.',
         },
@@ -852,8 +852,8 @@ export default {
           why: 'Averages hide customers who are often or long without power.',
         },
         {
-          q: 'Why are planned outage minutes likely to rise in the coming years?',
-          options: ['Because more reinforcement and replacement is needed', 'Because the ACM will count differently', 'Because there will be more digging damage in the streets', 'Because faults will last longer'],
+          q: 'In 2025 planned outage minutes per customer are larger than unplanned ones. Why are they likely to rise further in the coming years?',
+          options: ['Because more reinforcement and replacement is needed', 'Because the ACM will count differently', 'Because there will be more digging damage in the streets', 'Because contractors will more often be late on the job'],
           answer: 'Because more reinforcement and replacement is needed',
           why: 'More work on the grid means more planned interruptions, unless you bundle or use generators.',
         },
@@ -886,7 +886,7 @@ export default {
       pre: [
         {
           q: 'An operator expects a transformer in a substation to be overloaded tomorrow between 17:00 and 19:00. What can it still do today?',
-          options: ['Replace the transformer before tomorrow evening', 'Buy flexibility from a customer in the area', 'Disconnect customers in the area', 'Nothing; the grid simply has to cope with it'],
+          options: ['Have the transformer replaced before tomorrow evening', 'Buy flexibility from a customer in the area', 'Ask the regulator ACM to raise the transformer’s limit for tomorrow', 'Wait: the protection trips the transformer if needed'],
           answer: 'Buy flexibility from a customer in the area',
           why: 'Replacing takes years; for tomorrow the operator buys flexibility, for example via GOPACS or a contract.',
         },
@@ -920,14 +920,14 @@ export default {
         },
         {
           q: 'What does a CSP do?',
-          options: ['It pools customers’ flexible capacity and offers it', 'It sets the price of redispatch for the whole country', 'It builds new substations and cables for the operator', 'It registers outages for the yearly reliability report'],
+          options: ['It pools customers’ flexible capacity and offers it', 'It matches an order inside the area with one outside', 'It approves the bids on behalf of the regulator ACM', 'It forecasts the load per substation for the operator'],
           answer: 'It pools customers’ flexible capacity and offers it',
           why: 'Most businesses do not trade themselves; a CSP does it for them, including on GOPACS.',
         },
         {
           q: 'What is the advantage of a capacity-limiting contract over redispatch alone?',
-          options: ['It is always cheaper than a GOPACS order', 'It needs no forecast of tomorrow’s load', 'The operator knows it can call it off', 'It also applies to households with a heat pump'],
-          answer: 'The operator knows it can call it off',
+          options: ['It shifts production to outside the area', 'It needs no forecast of tomorrow’s load', 'The operator knows in advance it can call it off', 'It also applies to households with a heat pump'],
+          answer: 'The operator knows in advance it can call it off',
           why: 'With a CBC the customer must stay below the level when asked; with redispatch you hope for bids.',
         },
       ],
@@ -985,8 +985,8 @@ export default {
         },
         {
           q: 'Which business always takes part in congestion management under the rules, also outside congested areas?',
-          options: ['Every business with a connection above 500 kW', 'Every business with a battery behind the meter', 'A business with 60 MW or more contracted', 'A business that is part of vital infrastructure'],
-          answer: 'A business with 60 MW or more contracted',
+          options: ['A business with a connection above 500 kW', 'A business with a connection from 1 MW, also in an area without congestion', 'A business with 60 MW or more contracted capacity', 'A business that is part of vital infrastructure'],
+          answer: 'A business with 60 MW or more contracted capacity',
           why: 'From 60 MW participation is always mandatory; businesses in vital infrastructure are in fact exempt.',
         },
         {
@@ -1028,8 +1028,8 @@ export default {
       pre: [
         {
           q: 'A customer was asked to take 2 MW less. How does the operator know afterwards whether it did?',
-          options: ['It compares the measurement with an expected profile', 'The customer sends a signed statement to the operator afterwards', 'It checks the customer’s monthly energy bill', 'It cannot be checked, so it relies on trust'],
-          answer: 'It compares the measurement with an expected profile',
+          options: ['It compares the measurement with an expected profile without call-off', 'The customer supplies its own report with its own measurement data', 'It checks whether the customer confirmed the call-off in time', 'It compares the measurement with the forecast for the whole substation'],
+          answer: 'It compares the measurement with an expected profile without call-off',
           why: 'That reference profile is called the baseline; delivered is baseline minus measurement.',
         },
       ],
@@ -1057,20 +1057,20 @@ export default {
           why: '6 − 4.2 = 1.8 MW delivered; 1.8 / 2 = 90%.',
         },
         {
-          q: 'Why is the baseline a source of argument?',
-          options: ['Because TenneT sets it once a year for every connection in the country', 'Because it is an estimate a customer can influence', 'Because it only applies to households and small firms', 'Because it must be measured again every year by an auditor'],
+          q: 'The operator and a customer argue about how much flexibility was really delivered after a call-off. Why does that argument usually centre on the baseline?',
+          options: ['Because TenneT sets it once a year, centrally for the whole country', 'Because it is an estimate a customer can influence', 'Because the customer’s meter and the substation’s meter give different values', 'Because it changes per quarter hour and is hard to follow'],
           answer: 'Because it is an estimate a customer can influence',
           why: 'What a customer would have done without the call-off cannot be measured; you estimate it, and whoever takes more on the days before seems to deliver more.',
         },
         {
-          q: 'What is inc-dec?',
-          options: ['A party gets paid to solve a bottleneck it caused itself', 'A method to make the forecast more accurate', 'The step from intraday to day-ahead trading', 'A type of capacity-limiting contract'],
-          answer: 'A party gets paid to solve a bottleneck it caused itself',
+          q: 'In a full area, a party first declares a lot of feed-in and is then paid to take it back. What is going on here?',
+          options: ['Inc-dec: being paid for a bottleneck you caused yourself', 'An ordinary redispatch bid: the party provides flexibility', 'A baseline error: the party’s baseline was set too low', 'An intraday adjustment of the forecast by the desk'],
+          answer: 'Inc-dec: being paid for a bottleneck you caused yourself',
           why: 'First declare a lot in a full area, then get money to take it back; rules and oversight must prevent that.',
         },
         {
           q: 'Why does the congestion desk belong in the weekly meeting with the field-work planning?',
-          options: ['The desk directs the field crews each day', 'Switching technicians also place bids on GOPACS', 'The planning team makes the daily load forecast for the desk', 'Planned work can make a station weaker for a while'],
+          options: ['The desk directs the field crews daily', 'Field work decides which customers get a capacity contract', 'The planning team makes the daily load forecast for the desk', 'Planned work can make a station weaker for a while'],
           answer: 'Planned work can make a station weaker for a while',
           why: 'Work on the grid sometimes takes capacity away, and then more flexibility is needed on those days.',
         },
@@ -1130,15 +1130,15 @@ export default {
           why: '€ 900,000 / 6 MW = € 150,000 per MW per year.',
         },
         {
-          q: 'Why is flexibility less certain during long winter peaks?',
-          options: ['Batteries run empty; processes can’t shift for hours', 'GOPACS closes during the winter months', 'Flex prices are regulated from November to March', 'Fewer customers are connected in winter'],
-          answer: 'Batteries run empty; processes can’t shift for hours',
+          q: 'An operator wants to help an area through the winter with flexibility from a cold store and batteries, with a four-hour peak every evening. Why is that less certain than for a short summer peak?',
+          options: ['Batteries run empty and processes cannot shift for hours', 'Solar panels deliver nothing in winter, so the forecast is wrong', 'The spread on GOPACS is too high to bid in winter', 'Fewer customers are connected in winter'],
+          answer: 'Batteries run empty and processes cannot shift for hours',
           why: 'A battery delivers a few hours; a peak that lasts four hours every evening asks more than most flex can give.',
         },
         {
-          q: 'What does the capacity steering contract add to the capacity-limiting contract?',
-          options: ['It also applies to households and small businesses with solar panels', 'It makes the operator the owner of the battery', 'It can also ask for more use, against the congestion', 'It replaces the queue for transport capacity'],
-          answer: 'It can also ask for more use, against the congestion',
+          q: 'An operator wants a battery to charge more on a sunny afternoon to relieve a feed-in bottleneck. What makes that possible under the capacity steering contract?',
+          options: ['The contract also applies to households with solar panels', 'The operator operates the battery remotely without a call-off', 'The contract can also ask for more use, against the congestion', 'The contract replaces the queue for transport capacity'],
+          answer: 'The contract can also ask for more use, against the congestion',
           why: 'Where the CBC only limits, the CSC can also ask a customer to charge or take power when that helps the bottleneck.',
         },
         {
