@@ -433,3 +433,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: calc rewrite eng.transformers, eng.spc | sonnet | 9 | 1.8 min | 118k | merge after fixes (key positions spread, a number not in the lesson removed, a silly distractor) |
 | 2026-12-11 | Lesson question lint: pm.itproject, eng.gridops | sonnet | 41 | 12.2 min | 278k | 237 → 22 findings; 87 questions; merged after review |
 | 2026-12-11 | Review: lint pm.itproject, eng.gridops | sonnet | 33 | 6 min | 163k | merge after 10 fixes (defensible distractors, nonsense options, key length) |
+| 2026-12-11 | Lesson question lint: eng.process, eng.fluids | sonnet | 32 | 10.7 min | 259k | 136 → 0 findings; 71 questions; merged after review |
+| 2026-12-11 | Review: lint eng.process, eng.fluids | sonnet | 23 | 5.7 min | 173k | merge after 6 fixes (defensible distractors, odd-one-out key, stem made specific) |
+| 2026-12-11 | Lesson question lint: eng.flow, eng.cost | sonnet | 32 | 8.9 min | 190k | 140 → 0 findings; merged after review |
+| 2026-12-11 | Review: lint eng.flow, eng.cost | sonnet | 18 | 4.8 min | 147k | merge after 6 fixes (stem copied a bank item, defensible distractors, key length, nl/en gap) |
