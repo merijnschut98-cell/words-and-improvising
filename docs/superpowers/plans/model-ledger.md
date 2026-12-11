@@ -492,3 +492,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | UI phase 4: speaking home | sonnet | 73 | 64 min | 225k | reviewed, merged |
 | 2026-12-11 | Review: UI phase 4 | sonnet | 22 | 24 min | 126k | course-today style restored; no other loss |
 | 2026-12-11 | Render: 13 eng.lines films | sonnet | 47 | 158 min | 134k | all guards pass (plc sentence split), uploaded, bytes verified; kit id regex allows underscore |
+| 2026-12-11 | Micro split eng.switchgear | sonnet | 56 | 18 min | 93k | 16 lessons in 4-5 parts, 6 num slots retyped, 0 calc; sonnet review running |
+| 2026-12-11 | Review: micro split eng.switchgear | sonnet | 41 | 7 min | 211k | merge after small fixes: a check moved to the part that teaches it, 2 examples ahead of their part, 3 level openers; recall kinds mc+match only (mix lives in checks) |
