@@ -2,41 +2,6 @@
   "base": "https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films",
   "pattern": "{base}/{id}/{lang}.mp4",
   "films": {
-    "eng.quality.spc": {
-      "poster": "src/content/courses/films/eng.quality.spc.jpg",
-      "nl": {
-        "dur": 302.9,
-        "bytes": 4926967,
-        "scenes": [
-          0,
-          33.56,
-          75.94,
-          122.16,
-          150.03,
-          176.37,
-          205.27,
-          236.5,
-          270.32
-        ],
-        "vtt": "src/content/courses/films/eng.quality.spc.nl.vtt"
-      },
-      "en": {
-        "dur": 334.5,
-        "bytes": 5351768,
-        "scenes": [
-          0,
-          36.54,
-          85.65,
-          138.95,
-          167.57,
-          196.41,
-          228.55,
-          259.77,
-          297.18
-        ],
-        "vtt": "src/content/courses/films/eng.quality.spc.en.vtt"
-      }
-    },
     "eng.mechanics.tensile": {
       "poster": "src/content/courses/films/eng.mechanics.tensile.jpg",
       "nl": {

@@ -8,8 +8,6 @@
     "eng.mechanics.stress",
     "eng.power.basics",
     "eng.power.motors",
-    "eng.spc.charts",
-    "eng.spc.tampering",
     "eng.switchgear.installations",
     "eng.switchgear.selectivity"
   ],
@@ -22,7 +20,6 @@
     "eng.mechanics.load",
     "eng.mechanics.tensile",
     "eng.power.motor",
-    "eng.quality.spc",
     "eng.switchgear.devices",
     "eng.switchgear.protection"
   ],

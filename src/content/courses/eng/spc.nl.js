@@ -365,7 +365,10 @@ export default {
     {
       id: 'eng.spc.charts',
       gist: 'Kies de regelkaart naar de soort data, meetwaarde of telling, en maak subgroepen van stuks vlak na elkaar uit één stroom.',
-      film: 'eng.quality.spc',
+      pictures: [
+        { id: 'eng.spc.charts.choice', after: 1, alt: "Tabel: welke regelkaart bij welke data. Subgroepen van 2 tot 9 geven X-gemiddelde en R, 10 of meer X-gemiddelde en S; tellingen geven een p-, np-, c- of u-kaart." },
+        { id: 'eng.spc.charts.cavity', after: 'example', alt: "Drie stappen: de subgroep mengt vier holtes, de range meet het verschil tussen de holtes, de oplossing is een kaart per holte." },
+      ],
       title: 'De juiste regelkaart kiezen',
       pre: [
         {
@@ -939,7 +942,7 @@ export default {
     {
       id: 'eng.spc.tampering',
       gist: 'Bijstellen op toevallige variatie maakt een stabiel proces slechter; stel alleen bij op een signaal, plan bekend verloop in en leg een reactieplan vast.',
-      film: 'eng.quality.spc',
+      film: 'eng.spc.tampering',
       title: 'Overbijsturen en reactieplannen',
       pre: [
         {
