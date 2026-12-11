@@ -4,7 +4,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v575';
+const CACHE = 'vantage-point-v576';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -49,6 +49,7 @@ const SHELL = [
   'src/content/courses/films/pm.agile.forecast.nl.vtt', 'src/content/courses/films/pm.agile.forecast.en.vtt', 'src/content/courses/films/pm.agile.forecast.jpg', 'src/content/courses/films/pm.agile.flowsteer.nl.vtt', 'src/content/courses/films/pm.agile.flowsteer.en.vtt', 'src/content/courses/films/pm.agile.flowsteer.jpg', 'src/content/courses/films/pm.agile.board.nl.vtt', 'src/content/courses/films/pm.agile.board.en.vtt', 'src/content/courses/films/pm.agile.board.jpg', 'src/content/courses/films/pm.agile.flowmetrics.nl.vtt', 'src/content/courses/films/pm.agile.flowmetrics.en.vtt', 'src/content/courses/films/pm.agile.flowmetrics.jpg',
   'src/content/courses/films/pm.agile.wip.nl.vtt', 'src/content/courses/films/pm.agile.wip.en.vtt', 'src/content/courses/films/pm.agile.wip.jpg',
   'src/content/courses/films/eng.joining.jointdesign.html', 'src/content/courses/films/eng.joining.rivets.html', 'src/content/courses/films/eng.joining.weldcell.html', 'src/content/courses/films/eng.joining.fixturing.html',
+  'src/content/courses/films/eng.moulding.polymers.nl.vtt', 'src/content/courses/films/eng.moulding.polymers.en.vtt', 'src/content/courses/films/eng.moulding.polymers.jpg', 'src/content/courses/films/eng.moulding.mouldparts.nl.vtt', 'src/content/courses/films/eng.moulding.mouldparts.en.vtt', 'src/content/courses/films/eng.moulding.mouldparts.jpg', 'src/content/courses/films/eng.moulding.tooling.nl.vtt', 'src/content/courses/films/eng.moulding.tooling.en.vtt', 'src/content/courses/films/eng.moulding.tooling.jpg',
 ];
 
 self.addEventListener('install', (e) => {

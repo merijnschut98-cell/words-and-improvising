@@ -1441,6 +1441,83 @@
         ],
         "vtt": "src/content/courses/films/pm.agile.wip.en.vtt"
       }
+    },
+    "eng.moulding.tooling": {
+      "poster": "src/content/courses/films/eng.moulding.tooling.jpg",
+      "nl": {
+        "dur": 232.9,
+        "bytes": 4038499,
+        "scenes": [
+          0,
+          53.78,
+          88.68,
+          133.82,
+          199.82
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.tooling.nl.vtt"
+      },
+      "en": {
+        "dur": 237.2,
+        "bytes": 3989312,
+        "scenes": [
+          0,
+          52.47,
+          87.58,
+          134.72,
+          203.97
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.tooling.en.vtt"
+      }
+    },
+    "eng.moulding.mouldparts": {
+      "poster": "src/content/courses/films/eng.moulding.mouldparts.jpg",
+      "nl": {
+        "dur": 169.2,
+        "bytes": 3182076,
+        "scenes": [
+          0,
+          11.51,
+          62.05,
+          122.47
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.mouldparts.nl.vtt"
+      },
+      "en": {
+        "dur": 168.8,
+        "bytes": 3110629,
+        "scenes": [
+          0,
+          12.15,
+          61.97,
+          122.08
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.mouldparts.en.vtt"
+      }
+    },
+    "eng.moulding.polymers": {
+      "poster": "src/content/courses/films/eng.moulding.polymers.jpg",
+      "nl": {
+        "dur": 157.9,
+        "bytes": 3121694,
+        "scenes": [
+          0,
+          10.74,
+          71.25,
+          104.12
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.polymers.nl.vtt"
+      },
+      "en": {
+        "dur": 166.1,
+        "bytes": 3148048,
+        "scenes": [
+          0,
+          11.24,
+          72.91,
+          106.07
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.polymers.en.vtt"
+      }
     }
   }
 }

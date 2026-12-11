@@ -476,3 +476,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Fix and render pm.agile.wip (nl sentence split) | sonnet | 17 | 22 min | 103k | guards pass, uploaded, bytes verified |
 | 2026-12-11 | Film split: eng.joining (bolting, bonding, production: 6 films, 6 text) | sonnet | 194 | 42 min | 355k | reviewed, merged |
 | 2026-12-11 | Review: eng.joining film split | sonnet | 40 | 9 min | 309k | spoken sums cut, gap beats fixed, rivets scene 3 trimmed |
+| 2026-12-11 | Render: eng.moulding tooling, mouldparts, polymers, fillers | sonnet | 6+ | 19 min after resume | 131k | 3 rendered and uploaded; fillers failed nl listen guard |
