@@ -411,3 +411,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Film split pilot eng.joining.spot: room, 2 own films, 2 text lessons (+ review fixes) | sonnet | 130 | 30 min | 190k | merged; L1 ~244 s, L2 ~160 s (kit estimate); render next |
 | 2026-12-11 | Review: film split pilot | opus | 45 | 6.2 min | 211k | merge after fixes: 2 high (L2 numbers on L1 chart; spoken arithmetic), 3 medium; fixed |
 | 2026-12-11 | Render batch: eng.joining.spot, eng.joining.spotwear (nl, en) | sonnet | 23 | 19.7 min | 119k | listen guard PASS x4 (WER 2.6-9.4 %); nl 238 s and 148 s; uploaded, bytes verified |
+| 2026-12-11 | Lesson question lint: eng.safety, eng.ot | sonnet | 29 | 8.3 min | 211k | 308 → 69 findings; ~95 questions; merged after review |
+| 2026-12-11 | Review: lint eng.safety, eng.ot | sonnet | ? | ? | ? | merge after 6 fixes (two defensible answers, echo, parity) |
