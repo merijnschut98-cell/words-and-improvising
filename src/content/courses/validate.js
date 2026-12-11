@@ -144,6 +144,39 @@ function checkLesson(l, meta, lang, errs, tier = meta.level) {
   if ('film' in l && !(typeof l.film === 'string' && /^[a-z]+(\.[a-z0-9]+)+(#[1-9])?$/.test(l.film))) errs.push(`${at}: film must be an id like eng.machining.turning, optionally #1–#9`);
 }
 
+// ---- Film split (design 2026-12-11, section 4): one film = one lesson ----
+export const SPLIT_FILE = 'tests/fixtures/film-split-pending.json';
+// A ratchet list: `listed` are the ids that may still break a rule, `found` maps each id that breaks it today to its
+// message. A new breach fails with its message; a listed id that no longer breaks the rule fails too, so the list only shrinks.
+export function ratchetProblems(file, key, listed, found, nowFine) {
+  const errs = [];
+  for (const [id, msg] of found) if (!listed.includes(id)) errs.push(msg);
+  for (const id of listed) if (!found.has(id)) errs.push(`remove ${id} from ${file} ${key}: ${nowFine}`);
+  return errs;
+}
+
+// The own film rule and the start scene rule on a list of lessons (one language). A lesson's film id, without #n, is
+// the lesson's id unless it has filmShared: '<reason>'; a start scene #n is only for filmShared. pending: { lessons,
+// startScenes } of film-split-pending.json (today's borrowers and start scenes; they only shrink).
+export function filmOwnProblems(lessons, pending) {
+  const errs = [];
+  const borrow = new Map();
+  const starts = new Map();
+  for (const l of lessons) {
+    const shared = 'filmShared' in l;
+    if (shared && !(typeof l.filmShared === 'string' && l.filmShared.trim())) errs.push(`${l.id}: filmShared must be a non-empty reason string`);
+    if (!l.film) { if (shared) errs.push(`${l.id}: filmShared without a film; remove it`); continue; }
+    const [id, scene] = l.film.split('#');
+    if (shared && id === l.id) errs.push(`${l.id}: shows its own film, so remove filmShared`);
+    if (shared) continue;
+    if (id !== l.id) borrow.set(l.id, `${l.id}: shows ${id}, not its own film (id ${l.id}). Give the lesson its own film, make it a text lesson, or add filmShared: '<reason>'`);
+    if (scene) starts.set(l.film, `${l.id}: film ${l.film} starts at a scene; an own film starts at its beginning (only filmShared lessons may use #n)`);
+  }
+  return [...errs,
+    ...ratchetProblems(SPLIT_FILE, 'lessons', pending.lessons, borrow, 'it now shows its own film (or has none)'),
+    ...ratchetProblems(SPLIT_FILE, 'startScenes', pending.startScenes, starts, 'it no longer starts at a scene')];
+}
+
 // ---- Micro lessons (design 2026-12-10, section 5) ----
 const PART_ID = /^[a-z0-9]+$/;
 const MAX_PART_TITLE_WORDS = 6;
@@ -784,6 +817,7 @@ export async function runAll() {
     errs.forEach((e) => problems.push(`${label}: ${e}`));
     console.log(`${label}: ${errs.length} problems`);
   };
+  const nlLessons = [];
   report('fields', checkFields(FIELDS, MODULES));
   for (const subject of SUBJECTS) {
     const map = mapFor(subject);
@@ -806,8 +840,10 @@ export async function runAll() {
     errs.push(...await (await import('./validatebank.js')).bankProblems(m)); // a module without a bank passes
     const calcPending = JSON.parse(fs.readFileSync(new URL('tests/fixtures/lesson-calc-pending.json', root), 'utf8')).lessons;
     for (const [lang, file] of [['en', en], ['nl', nl]]) errs.push(...lessonCalcProblems(file.lessons, m, lang, calcPending));
+    nlLessons.push(...nl.lessons);
     report(`module ${m.id}`, errs);
   }
+  report('film split', filmOwnProblems(nlLessons, JSON.parse(fs.readFileSync(new URL(SPLIT_FILE, root), 'utf8'))));
   for (const subject of SUBJECTS) {
     const openers = (await import(`./openers.${subject}.js`)).default;
     report(`openers ${subject} (${Object.keys(openers).length} topics)`, checkOpeners(MODULES.filter((m) => m.subject === subject), openers));
