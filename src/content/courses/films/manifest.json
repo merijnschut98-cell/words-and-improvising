@@ -1476,6 +1476,33 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.fillers.en.vtt"
       }
+    },
+    "eng.moulding.defects": {
+      "poster": "src/content/courses/films/eng.moulding.defects.jpg",
+      "nl": {
+        "dur": 190.5,
+        "bytes": 3435091,
+        "scenes": [
+          0,
+          38.22,
+          70.61,
+          125.52,
+          155.86
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.defects.nl.vtt"
+      },
+      "en": {
+        "dur": 201.7,
+        "bytes": 3579599,
+        "scenes": [
+          0,
+          42.7,
+          74.61,
+          133.04,
+          165.52
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.defects.en.vtt"
+      }
     }
   }
 }

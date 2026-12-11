@@ -4,7 +4,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v580';
+const CACHE = 'vantage-point-v581';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -53,6 +53,7 @@ const SHELL = [
   'src/content/courses/films/eng.lines.linebasics.html', 'src/content/courses/films/eng.lines.layout.html', 'src/content/courses/films/eng.lines.buffers.html', 'src/content/courses/films/eng.lines.robotbasics.html', 'src/content/courses/films/eng.lines.robotcell.html', 'src/content/courses/films/eng.lines.errors.html', 'src/content/courses/films/eng.lines.pokayoke.html', 'src/content/courses/films/eng.lines.linechange.html', 'src/content/courses/films/eng.lines.mixed.html', 'src/content/courses/films/eng.lines.sequencing.html', 'src/content/courses/films/eng.lines.plc.html', 'src/content/courses/films/eng.lines.oee_auto.html', 'src/content/courses/pictures/eng.lines.js',
   'src/content/courses/films/eng.moulding.machine.nl.vtt', 'src/content/courses/films/eng.moulding.machine.en.vtt', 'src/content/courses/films/eng.moulding.machine.jpg', 'src/content/courses/films/eng.moulding.setup.nl.vtt', 'src/content/courses/films/eng.moulding.setup.en.vtt', 'src/content/courses/films/eng.moulding.setup.jpg', 'src/content/courses/films/eng.moulding.warpage.nl.vtt', 'src/content/courses/films/eng.moulding.warpage.en.vtt', 'src/content/courses/films/eng.moulding.warpage.jpg', 'src/content/courses/films/eng.moulding.screw.nl.vtt', 'src/content/courses/films/eng.moulding.screw.en.vtt', 'src/content/courses/films/eng.moulding.screw.jpg',
   'src/content/courses/films/eng.moulding.fillers.nl.vtt', 'src/content/courses/films/eng.moulding.fillers.en.vtt', 'src/content/courses/films/eng.moulding.fillers.jpg',
+  'src/content/courses/films/eng.moulding.defects.nl.vtt', 'src/content/courses/films/eng.moulding.defects.en.vtt', 'src/content/courses/films/eng.moulding.defects.jpg',
 ];
 
 self.addEventListener('install', (e) => {

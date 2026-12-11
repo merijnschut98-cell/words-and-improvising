@@ -480,6 +480,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Film split: eng.lines (5 families: 13 films, 9 text) | sonnet | 162 | 46 min | 325k | reviewed, merged |
 | 2026-12-11 | Review: eng.lines film split | opus | 135 | 22 min | 96k | note panels drawn, oee_auto beat map fixed, working steps cut |
 | 2026-12-11 | Render: eng.moulding machine, screw, warpage, setup, defects | sonnet | 7+ | 63 min after resume | 123k | 4 rendered and uploaded; defects failed nl listen guard |
-| 2026-12-11 | Fix and render eng.moulding.fillers (and defects, running) | sonnet | 23 | 21 min | 112k | fillers guards pass, uploaded, bytes verified |
+| 2026-12-11 | Fix and render eng.moulding.fillers and defects | sonnet | 31 | 42 min | 119k | both guards pass, uploaded, bytes verified |
 | 2026-12-11 | UI phase 2: type and spacing | sonnet | 14+ | 35 min after resume | 154k | reviewed, merged |
-| 2026-12-11 | Review: UI phase 2 | opus | - | - | - | fold titles sentence case, option padding, test holes closed; smoke same as base |
+| 2026-12-11 | Review: UI phase 2 | opus | 103 | 58 min | 233k | fold titles sentence case, option padding, test holes closed; smoke same as base |
