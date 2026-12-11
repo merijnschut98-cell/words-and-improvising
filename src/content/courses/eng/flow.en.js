@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'A steel bracket gets 4 minutes of actual processing (cutting, bending, welding). How long does it typically spend in the factory, from raw steel to shipping?',
-          options: ['About 4 minutes', 'About an hour', 'Several days', 'Exactly one shift'],
+          options: ['About 4 minutes', 'About an hour', 'Several days', 'About one shift'],
           answer: 'Several days',
           why: 'Most of that time is waiting: in queues and in small stocks between the steps. Processing is often under 1% of the total.',
         },
@@ -112,13 +112,13 @@ export default {
         },
         {
           q: 'A station averages 55 seconds against a 60-second takt, but swings between 45 and 75 seconds. What follows?',
-          options: ['Fine, because the average is 5 seconds under takt, and that is what counts', 'Raise takt to 75 seconds', 'It will often hold the line up; reduce the variation or add a buffer', 'It only matters if it is the first station'],
+          options: ['Fine, because the average is 5 seconds under takt, and that is what counts', 'Lengthen the takt to 75 seconds so that this particular station keeps up', 'It will often hold the line up; reduce the variation or add a buffer', 'That is a matter of the operator paying closer attention'],
           answer: 'It will often hold the line up; reduce the variation or add a buffer',
           why: 'Every slow cycle holds up the stations after it; averages hide that.',
         },
         {
           q: 'Why can’t you simply move any task to any station?',
-          options: ['Precedence: some tasks must happen before others', 'Union rules forbid it', 'Takt prevents it', 'Balance loss always rises when you move a task to another station'],
+          options: ['Precedence: some tasks must happen before others', 'The work content of the product grows when a task is moved', 'The takt of the line does not allow it', 'Balance loss rises as soon as you move a task to another station'],
           answer: 'Precedence: some tasks must happen before others',
           why: 'The assembly order limits which work elements can shift.',
         },
@@ -179,7 +179,7 @@ export default {
         },
         {
           q: 'Why does the RPW method place tasks with a high positional weight first?',
-          options: ['They always have the longest own task time', 'They cost the most money per part', 'Much work hangs behind them; placing them late blocks the rest', 'Then you no longer need the precedence diagram while filling stations'],
+          options: ['They have the longest single task time on the whole line', 'The quality standard says they belong on the first station of the line', 'Much work hangs behind them; placing them late blocks the rest', 'That way the first station stays the least loaded one of the line'],
           answer: 'Much work hangs behind them; placing them late blocks the rest',
           why: 'The weight counts the work waiting on the task. Place such a task late, and all that work can only go late too.',
         },
@@ -258,7 +258,7 @@ export default {
         },
         {
           q: 'A mixed-model line is balanced on the weighted work content, under takt. Yet it gets stuck when five heavy variants come in a row. Why?',
-          options: ['The takt changes with every heavy variant', 'Heavy variants are over takt on some stations; in a row that piles up', 'The average no longer holds once the mix changes', 'Operators work more slowly on heavy variants, and the balance ignores that'],
+          options: ['The takt gets longer as soon as a heavy variant arrives', 'Heavy variants are over takt on some stations; in a row that piles up', 'The average no longer holds once the mix changes', 'Operators work more slowly on heavy variants, and the balance ignores that'],
           answer: 'Heavy variants are over takt on some stations; in a row that piles up',
           why: 'One heavy variant is absorbed by the light one after it. Five in a row are not: the sequence must mix heavy and light.',
         },
@@ -369,7 +369,7 @@ export default {
       pre: [
         {
           q: 'A machine’s utilisation (busy time as a share of available time) goes from 80% to 95%. Roughly what happens to the waiting time in the queue in front of it?',
-          options: ['It rises by about 15%', 'It gets roughly twice as long', 'It gets about 5 times longer', 'No change'],
+          options: ['It rises by about 15%', 'It gets roughly twice as long', 'It gets about 5 times longer', 'The waiting time barely changes'],
           answer: 'It gets about 5 times longer',
           why: 'Queue time grows with u / (1 − u): 4 at 80%, 19 at 95%, almost 5 times as much.',
         },
@@ -409,7 +409,7 @@ export default {
         },
         {
           q: 'Why should non-bottlenecks have spare capacity?',
-          options: ['To catch up after a disruption and keep feeding the bottleneck', 'Running them slowly is cheaper in energy and wear than running fast', 'To keep operators busy', 'Because OEE requires it'],
+          options: ['To catch up after a disruption and keep feeding the bottleneck', 'Running them slowly is cheaper in energy and wear than running fast', 'Because idle time on them lowers the cost per part', 'Because the takt prescribes it for non-bottlenecks'],
           answer: 'To catch up after a disruption and keep feeding the bottleneck',
           why: 'Without spare capacity a non-bottleneck can never recover lost time, and starves the constraint.',
         },
@@ -440,7 +440,7 @@ export default {
       pre: [
         {
           q: 'A plant’s bottleneck stands still for an hour every day during breaks. According to the Theory of Constraints, what is the first step, even before buying another machine?',
-          options: ['Cover the breaks so it keeps running', 'Order a second machine', 'Speed up all the other machines', 'Put more stock at the start of the line'],
+          options: ['Cover the breaks so it keeps running', 'Order a second machine', 'Run the machine before the bottleneck faster', 'Put more stock at the start of the line'],
           answer: 'Cover the breaks so it keeps running',
           why: 'First you get everything out of the bottleneck that needs no investment. That is called exploiting it.',
         },
@@ -462,7 +462,7 @@ export default {
       recall: [
         {
           q: 'In the five focusing steps, which step comes before investing in an extra machine?',
-          options: ['Bring all machines to 100% utilisation', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the whole line', 'Exploit the bottleneck and subordinate the rest to it'],
+          options: ['Push utilisation of the whole line as high as possible', 'Build up a lot more stock at the very start of the line', 'Calculate a new takt for the bottleneck', 'Exploit the bottleneck and subordinate the rest to it'],
           answer: 'Exploit the bottleneck and subordinate the rest to it',
           why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money.',
         },
@@ -474,9 +474,9 @@ export default {
           why: '45 minutes = 0.75 hours; 0.75 × 24 = 18 parts a day.',
         },
         {
-          q: 'In drum-buffer-rope, what is the rope?',
-          options: ['The conveyor that links the stations together', 'The signal that releases work only when the bottleneck has room', 'The stock that sits ready just before the bottleneck, as protection', 'The pace the customer asks for with his orders'],
-          answer: 'The signal that releases work only when the bottleneck has room',
+          q: 'A plant releases new work every morning, however full it already is in front of the bottleneck. That queue keeps growing. What is missing in their drum-buffer-rope?',
+          options: ['A second machine next to the bottleneck', 'A signal that releases work only when the bottleneck has room', 'A bigger stock just before the bottleneck', 'A pace that follows from the customer’s orders'],
+          answer: 'A signal that releases work only when the bottleneck has room',
           why: 'The rope ties release at the start to the pace of the drum. The stock before the bottleneck is the buffer.',
         },
         {
@@ -512,7 +512,7 @@ export default {
       pre: [
         {
           q: 'Product A brings in €50 per part and needs 5 minutes on the bottleneck. Product B brings in €30 and needs 2 minutes. The bottleneck is full. Which product earns most per bottleneck minute?',
-          options: ['A, because €50 is more than €30', 'They earn the same per minute', 'B, with €15 against €10 per minute', 'That depends on each product’s cost price'],
+          options: ['A, because €50 is more than €30', 'They earn the same per minute', 'B, with €15 against €10 per minute', 'That depends on the cost price of the products'],
           answer: 'B, with €15 against €10 per minute',
           why: 'A: €50 / 5 = €10 per minute. B: €30 / 2 = €15 per minute. When the bottleneck is full, money per bottleneck minute is what counts.',
         },
@@ -625,7 +625,7 @@ export default {
         },
         {
           q: 'Which losses fall under performance?',
-          options: ['Small stops and reduced speed', 'Changeovers', 'Start-up rejects', 'A breakdown of 2 hours on the filler'],
+          options: ['Small stops and reduced speed', 'Changeovers', 'Start-up rejects', 'A two-hour stoppage on the filling machine'],
           answer: 'Small stops and reduced speed',
           why: 'Changeovers and breakdowns are availability; rejects are quality.',
         },
@@ -657,7 +657,7 @@ export default {
       pre: [
         {
           q: 'A line has 60 short jams of 1 minute this week and 1 breakdown of 40 minutes. Which costs the most time?',
-          options: ['The 40-minute breakdown', 'The jams together', 'They cost the same', 'You can’t tell without the OEE'],
+          options: ['The 40-minute breakdown', 'The jams together', 'They cost the same', 'You need the OEE of the line first'],
           answer: 'The jams together',
           why: '60 × 1 minute = 60 minutes, more than the single 40-minute breakdown. That is why you sort by minutes, not by feel.',
         },
@@ -727,7 +727,7 @@ export default {
       pre: [
         {
           q: 'Two plants in the same group report 78% and 62% OEE on the same machine. What do you check first?',
-          options: ['Whether they use the same definition', 'Which plant has the best operators', 'Which machine is the newest', 'Whether 78% counts as world class or not'],
+          options: ['Whether they use the same definition', 'Which plant has the best operators', 'Which machine is the newest', 'Whether 78% is a good score'],
           answer: 'Whether they use the same definition',
           why: 'OEE depends on what you count in planned time and which ideal cycle time you use. With different definitions you compare apples with pears.',
         },
@@ -768,7 +768,7 @@ export default {
         },
         {
           q: 'How do you work out the OEE of a line with five machines in a row?',
-          options: ['The average of the five separate OEE figures', 'Good output at the end against the bottleneck’s ideal cycle time', 'The OEE of the first machine, because it feeds all the other machines', 'The lowest OEE of the five machines on the line'],
+          options: ['The average of the five separate OEE figures', 'Good output at the end against the bottleneck’s ideal cycle time', 'The OEE of the first machine, because it feeds the rest of the line', 'The lowest OEE of the five machines on the line'],
           answer: 'Good output at the end against the bottleneck’s ideal cycle time',
           why: 'The line delivers what comes out at the end, and its pace is capped by the bottleneck.',
         },
@@ -834,13 +834,13 @@ export default {
         },
         {
           q: 'On a machine with over 30% spare capacity, OEE rises from 60% to 70%. What does that mainly bring?',
-          options: ['Fewer hours needed: overtime or a shift can go', 'More sales, because more parts come out', 'Nothing, because OEE only counts on the bottleneck', 'Higher quality on every part'],
+          options: ['Fewer hours needed: overtime or a shift can go', 'More sales, because more parts come out', 'Nothing, because an OEE gain on a non-bottleneck makes no difference', 'Higher quality per part'],
           answer: 'Fewer hours needed: overtime or a shift can go',
           why: 'Without extra demand or a bottleneck, no more parts are sold; you make the same in fewer hours.',
         },
         {
-          q: 'Which OEE target is usually the wisest?',
-          options: ['85% on every machine, because that is world class', '100%, otherwise you accept loss', 'An improvement against your own baseline, on the biggest loss branch', 'The sector average, from a recent benchmark report by the industry body'],
+          q: 'A plant wants to set OEE targets for the coming year, for machines with different products and definitions. Which target is usually the wisest?',
+          options: ['85% on the machines of the whole plant, because that is world class', 'As close to 100% as possible on the machines, because loss can be avoided', 'An improvement against your own baseline, on the biggest loss branch', 'The sector average, from a recent benchmark report on the machines'],
           answer: 'An improvement against your own baseline, on the biggest loss branch',
           why: 'Every machine and definition is different. A target against your own starting point, aimed at the biggest loss, yields real parts.',
         },
@@ -870,7 +870,7 @@ export default {
       pre: [
         {
           q: 'A changeover (switching a machine from one product to the next) takes 60 minutes. How much of that can typically be cut just by doing preparation while the machine still runs, with no investment?',
-          options: ['Often 30 to 50%', 'Almost nothing, a few minutes at most', 'About 5%', 'All of it'],
+          options: ['Often 30 to 50%', 'About 70 to 80%', 'About 5%', 'Nearly the entire time'],
           answer: 'Often 30 to 50%',
           why: 'Fetching tools, moulds and paperwork during the stop is common, and easy to move to before the stop.',
         },
@@ -910,7 +910,7 @@ export default {
         },
         {
           q: 'Why does a shorter changeover cut inventory?',
-          options: ['You need fewer operators per changeover and per shift', 'The machine runs faster', 'Scrap disappears', 'You can run smaller batches for the same lost time'],
+          options: ['You need fewer operators per changeover and per shift', 'The machine runs faster', 'Batch quality improves by itself', 'You can run smaller batches for the same lost time'],
           answer: 'You can run smaller batches for the same lost time',
           why: 'Average stock is about half a batch; smaller batches mean less stock and a shorter lead time.',
         },
@@ -942,7 +942,7 @@ export default {
       pre: [
         {
           q: 'From now on two people share the internal changeover work that took one person 30 minutes. What happens to the labour hours for that changeover?',
-          options: ['They halve, because the work is split between two people', 'They double', 'They stay about the same or rise a little', 'They drop to zero'],
+          options: ['They halve, because two people share the work', 'The labour hours double', 'They stay about the same or rise a little', 'The labour hours drop to zero'],
           answer: 'They stay about the same or rise a little',
           why: 'The machine stands still for less time, but the work itself remains. With coordination added it often costs a little more labour.',
         },
@@ -975,7 +975,7 @@ export default {
         },
         {
           q: 'What makes a SMED improvement last?',
-          options: ['A second workshop in a year’s time', 'Keeping the video safe as training for new people', 'A bonus for every fast changeover', 'A standard sheet with an owner and measurement'],
+          options: ['A second workshop in a year’s time', 'Keeping the video safe as training for new people', 'A bonus for fast changeovers', 'A standard sheet with an owner and measurement'],
           answer: 'A standard sheet with an owner and measurement',
           why: 'Without a fixed method, someone who guards it and a measured time, the gain fades.',
         },
@@ -1012,7 +1012,7 @@ export default {
       pre: [
         {
           q: 'The cost of one changeover halves. What happens to the batch size that keeps total cost lowest, according to the classic formula?',
-          options: ['It halves too', 'It drops by about 30%', 'It doubles', 'It doesn’t change at all'],
+          options: ['It halves too', 'It drops by about 30%', 'It doubles', 'The batch size stays the same'],
           answer: 'It drops by about 30%',
           why: 'There is a square root in the formula. Half the setup cost gives √0.5 = 0.71 times the batch: about 30% smaller.',
         },
@@ -1048,7 +1048,7 @@ export default {
         },
         {
           q: 'Through SMED the setup cost drops to a quarter; demand and holding cost stay the same. What does the EOQ do?',
-          options: ['It halves', 'It drops to a quarter', 'It drops by about 30%', 'It stays exactly the same'],
+          options: ['It halves', 'It drops to a quarter', 'It drops by about 30%', 'It stays the same'],
           answer: 'It halves',
           why: 'The EOQ depends on the square root of the setup cost: √0.25 = 0.5, so half the batch.',
         },
@@ -1120,7 +1120,7 @@ export default {
           why: 'Each batch must cover demand until the next turn: 4 × 250 = 1,000 parts.',
         },
         {
-          q: 'Why do you put light before dark in a product wheel?',
+          q: 'A plant plans a product wheel on a line with colourants and cleaning between products. Why do you put light before dark in it?',
           options: ['Dark products sell better when they are ready at the end of the week', 'Light colourant is cheaper in large batches', 'Light to dark needs less cleaning than the other way round', 'The machine runs faster on light colours'],
           answer: 'Light to dark needs less cleaning than the other way round',
           why: 'A trace of light disappears in dark. A trace of dark in white is scrap straight away.',

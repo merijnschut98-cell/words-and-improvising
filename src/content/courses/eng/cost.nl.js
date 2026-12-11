@@ -44,13 +44,13 @@ export default {
         },
         {
           q: 'Waarom kan een overheadopslag op machine-uren misleiden?',
-          options: ['Hij verdeelt overhead naar machine-uren, niet naar de oorzaak', 'Hij laat de materiaalkosten helemaal buiten de kostprijs', 'Hij is niet toegestaan volgens de Nederlandse regels voor de jaarrekening', 'Hij laat elk product tegelijk verlieslatend lijken'],
+          options: ['Hij verdeelt overhead naar machine-uren, niet naar de oorzaak', 'Hij laat de materiaalkosten buiten de kostprijs', 'Hij is voor overhead niet toegestaan in de jaarrekening', 'Hij laat producten met veel handwerk verlieslatend lijken'],
           answer: 'Hij verdeelt overhead naar machine-uren, niet naar de oorzaak',
           why: 'Een product met veel machine-uren veroorzaakt misschien weinig overhead, maar de sleutel belast het zwaar.',
         },
         {
           q: 'Een omstelling gaat van 2 uur naar 30 minuten. De seriegrootte blijft gelijk. Wat gebeurt er met de omstelkosten per stuk?',
-          options: ['Die zakken naar de helft van wat ze waren', 'Die zakken naar een kwart', 'Die blijven per stuk gelijk', 'Die stijgen, want je stelt vaker om'],
+          options: ['Die halveren', 'Die zakken naar een kwart', 'Die blijven per stuk gelijk', 'De omstelkosten stijgen, want je stelt vaker om'],
           answer: 'Die zakken naar een kwart',
           why: '30 minuten is een kwart van 2 uur; zelfde tarief en serie, dus een kwart van de kosten per stuk.',
         },
@@ -126,7 +126,7 @@ export default {
         },
         {
           q: 'Een tarief is bepaald op 4.000 productieve uren per jaar. De machine draait er echt 2.500. Wat is het gevolg?',
-          options: ['Geen: het tarief is een standaard, dus het blijft geldig voor elke offerte', 'De echte kosten per uur zijn hoger, dus offertes op dit tarief zijn te laag', 'De echte kosten per uur zijn lager, dus offertes op dit tarief zijn te hoog', 'Alleen de energiekosten per uur veranderen; de rest van het tarief klopt'],
+          options: ['Geen effect: het tarief is een standaard, dus het blijft geldig voor offertes', 'De echte kosten per uur zijn hoger, dus offertes op dit tarief zijn te laag', 'De echte kosten per uur zijn lager, dus offertes op dit tarief zijn te hoog', 'De energiekosten per uur veranderen; de rest van het tarief klopt'],
           answer: 'De echte kosten per uur zijn hoger, dus offertes op dit tarief zijn te laag',
           why: 'De vaste jaarkosten worden over minder uren verdeeld dan aangenomen.',
         },
@@ -158,7 +158,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek verdeelt al haar overhead over directe arbeidsuren. Ze automatiseert één lijn, en de directe arbeidsuren van de fabriek dalen met een kwart. De overhead blijft gelijk. Wat gebeurt er met het overheadtarief per arbeidsuur?',
-          options: ['Dat stijgt, want dezelfde overhead gaat over minder uren', 'Dat daalt met een kwart, net als de verdwenen arbeidsuren', 'Dat blijft gelijk, want de overhead zelf is helemaal niet veranderd', 'Dat wordt nul, maar alleen op de geautomatiseerde lijn'],
+          options: ['Dat stijgt, want dezelfde overhead gaat over minder uren', 'Dat daalt met een kwart, net als de verdwenen arbeidsuren', 'Dat blijft gelijk, want de overhead zelf is niet veranderd', 'Dat daalt op de geautomatiseerde lijn en blijft elders gelijk'],
           answer: 'Dat stijgt, want dezelfde overhead gaat over minder uren',
           why: 'Dezelfde overhead over driekwart van de uren: het tarief per uur stijgt met een derde. Producten met veel arbeidsuren dragen nu nog meer overhead.',
         },
@@ -194,13 +194,13 @@ export default {
         },
         {
           q: 'Waarom deelt time-driven ABC de kosten van een afdeling door de praktische capaciteit, en niet door de uren die mensen zeggen bezig te zijn?',
-          options: ['Omdat praktische capaciteit de wettelijke norm is voor elke kostprijs', 'Omdat dan de kostprijs van elk product lager uitvalt', 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven', 'Omdat mensen altijd overschatten hoe lang hun taken duren'],
-          answer: 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven',
+          options: ['Omdat praktische capaciteit de wettelijke norm is voor de kostprijs', 'Omdat dan de kostprijs van de producten lager uitvalt', 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven en niet op de producten landen', 'Omdat de uren die mensen noteren niet in het ERP staan'],
+          answer: 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven en niet op de producten landen',
           why: 'Enquêtes naar bezette tijd komen op 100% uit, dus leegloop belandt op de producten. Praktische capaciteit laat zien wat onbenut is, en die kosten rapporteer je apart.',
         },
         {
           q: 'Een fabriek verdeelt alle overhead met één opslag op arbeidsuren. Welke producten lijken dan meestal goedkoper dan ze echt zijn?',
-          options: ['Standaardproducten met hoog volume die in heel grote series lopen', 'Producten met de meeste directe arbeidsuren per stuk', 'Producten die alleen materiaal en geen bewerking nodig hebben', 'Kleine specials met veel omstellingen, orders en wijzigingen'],
+          options: ['Standaardproducten met hoog volume die in heel grote series lopen', 'Producten met de meeste directe arbeidsuren per stuk', 'Producten met een lage verkoopprijs en een lage marge', 'Kleine specials met veel omstellingen, orders en wijzigingen'],
           answer: 'Kleine specials met veel omstellingen, orders en wijzigingen',
           why: 'Specials veroorzaken veel omstel-, inkoop- en engineeringwerk, maar krijgen overhead alleen naar hun arbeidsuren, dus de hardlopers betalen een deel.',
         },
@@ -270,12 +270,12 @@ export default {
         },
         {
           q: 'Waarom vraag je een leverancier om gereedschap los van de stukprijs te offreren?',
-          options: ['Zodat kosten en eigendom van het gereedschap duidelijk zijn', 'Omdat gereedschap gratis is zodra de eerste serie geleverd is', 'Omdat stukprijzen helemaal geen materiaalkosten mogen bevatten', 'Om de offerte langer te maken, zodat inkoop meer regels heeft om over te praten'],
+          options: ['Zodat kosten en eigendom van het gereedschap duidelijk zijn', 'Omdat gereedschap na de eerste serie vanzelf van de klant is', 'Omdat de leverancier gereedschap anders niet mag afschrijven', 'Zodat de leverancier de offerte sneller kan opstellen'],
           answer: 'Zodat kosten en eigendom van het gereedschap duidelijk zijn',
           why: 'Gereedschapskosten die in de stukprijs verstopt zitten, blijf je betalen als het gereedschap allang betaald is, en het eigendom blijft vaag.',
         },
         {
-          q: 'Een contract heeft een materiaalindexclausule. Wat doet die?',
+          q: 'Een leverancier en een klant sluiten een meerjarig contract voor gedraaide onderdelen, met een materiaalindexclausule erin. Wat doet die clausule?',
           options: ['Die zet de materiaalprijs vast voor de hele looptijd van het contract', 'Die laat het materiaaldeel van de prijs meebewegen met een gepubliceerde index', 'Die laat de leverancier de prijs wijzigen zodra de metaalprijzen op de markt stijgen', 'Die haalt het materiaal uit de prijs; je koopt het dan zelf in'],
           answer: 'Die laat het materiaaldeel van de prijs meebewegen met een gepubliceerde index',
           why: 'Het materiaaldeel volgt de markt openlijk, dus geen van beide partijen speculeert; de rest van de prijs blijft zoals afgesproken.',
@@ -308,7 +308,7 @@ export default {
       pre: [
         {
           q: 'De fabriek heeft capaciteit over. Een klant biedt een eenmalige order aan tegen een prijs onder de integrale kostprijs, maar boven het materiaal en de andere variabele kosten. Wat doet de order financieel?',
-          options: ['Die kost geld, want de prijs ligt onder de kostprijs', 'Geen effect op de winst; hij houdt alleen de machines bezig', 'Die verhoogt de kostprijs van alle andere producten', 'Die levert winst op, tenzij hij beter werk wegduwt'],
+          options: ['Die kost geld, want de prijs ligt onder de kostprijs', 'Geen effect op de winst; hij houdt de machines bezig', 'Die verhoogt de kostprijs van de andere producten', 'Die levert winst op, tenzij hij beter werk wegduwt'],
           answer: 'Die levert winst op, tenzij hij beter werk wegduwt',
           why: 'Met vrije capaciteit zijn de vaste kosten er toch al; elke prijs boven de variabele kosten levert winst op, zolang de order geen beter werk wegduwt en andere prijzen niet omlaag trekt.',
         },
@@ -350,7 +350,7 @@ export default {
         },
         {
           q: 'Je beoordeelt een eenmalige extra order op vrije capaciteit. Welke kosten horen bij de variabele kosten per stuk?',
-          options: ['Materiaal, procesenergie en verpakking voor die order', 'Een deel van de huur van de fabriek voor de weken van de order', 'Afschrijving van de machines waarop hij in die nachten draait', 'Het salaris van de plantmanager'],
+          options: ['Materiaal, procesenergie en verpakking voor die order', 'Een deel van de huur van de fabriek voor de weken van de order', 'Afschrijving van de machines waarop hij in die nachten draait', 'Het vaste salaris van de plantmanager'],
           answer: 'Materiaal, procesenergie en verpakking voor die order',
           why: 'Alleen kosten die met de extra stuks meebewegen zijn variabel; huur, afschrijving en salarissen blijven hoe dan ook gelijk.',
         },
@@ -410,19 +410,19 @@ export default {
         },
         {
           q: 'Je eigen capaciteit zit vol. Een onderdeel zelf maken betekent ander werk wegduwen dat een dekkingsbijdrage oplevert. Hoe telt die gemiste dekkingsbijdrage mee?',
-          options: ['Die wordt genegeerd, want hij staat op geen enkele factuur die je krijgt', 'Die komt bij de kosten van zelf maken, als opportuniteitskosten', 'Die komt bij de kosten van kopen, als risico-opslag voor de leverancier', 'Die wordt over alle producten verdeeld'],
+          options: ['Die wordt genegeerd, want hij staat op geen factuur die je krijgt', 'Die komt bij de kosten van zelf maken, als opportuniteitskosten', 'Die komt bij de kosten van kopen, als risico-opslag voor de leverancier', 'Die wordt als vaste last over de andere producten verdeeld'],
           answer: 'Die komt bij de kosten van zelf maken, als opportuniteitskosten',
           why: 'Zelf maken kost je de dekkingsbijdrage die het weggeduwde werk had opgeleverd.',
         },
         {
           q: 'Welke kosten verdwijnen meestal NIET als je een onderdeel gaat kopen in plaats van zelf maken?',
-          options: ['Het ingekochte materiaal voor dat onderdeel', 'Toegerekende overhead voor gebouwen en management', 'De energie die de machines voor dat onderdeel gebruiken', 'De slijtage van het snijgereedschap voor alleen dat onderdeel'],
+          options: ['Het ingekochte materiaal voor dat onderdeel', 'Toegerekende overhead voor gebouwen en management', 'De energie die de machines voor dat onderdeel gebruiken', 'De slijtage van het snijgereedschap voor dat onderdeel'],
           answer: 'Toegerekende overhead voor gebouwen en management',
           why: 'Gebouw en management blijven; hun kosten schuiven door naar de overgebleven producten.',
         },
         {
           q: 'Een bedrijf blijft een onderdeel zelf maken, ook al is kopen iets goedkoper. Welke reden is strategisch gezien goed?',
-          options: ['Het onderdeel is kerntechnologie waarmee het bedrijf zich onderscheidt', 'De machinist vindt het leuk werk en vroeg om het te houden', 'De leverancier zit in het buitenland, dus die is vast riskanter', 'Het kostprijssysteem zegt dat zelf maken duurder is dan kopen, en dat klopt nooit'],
+          options: ['Het onderdeel is kerntechnologie waarmee het bedrijf zich onderscheidt', 'De machinist vindt het leuk werk en vroeg om het te houden', 'De leverancier zit in het buitenland, dus die is vast riskanter', 'Het kostprijssysteem rekent zelf maken duurder dan kopen'],
           answer: 'Het onderdeel is kerntechnologie waarmee het bedrijf zich onderscheidt',
           why: 'Kernkennis en onderscheidend vermogen kunnen een klein kostenverschil ruim waard zijn.',
         },
@@ -490,12 +490,12 @@ export default {
         },
         {
           q: 'De bottleneck zit vol met orders die €15 throughput per bottleneckminuut opleveren. Een nieuwe order vraagt 4 bottleneckminuten per stuk en heeft €30 variabele kosten per stuk. Wat is de prijsondergrens?',
-          options: ['€90: variabele kosten plus de throughput die hij wegduwt', '€30: de variabele kosten zijn genoeg, op elke capaciteit', '€60: alleen de gemiste throughput op de bottleneck', 'De integrale kostprijs plus de standaardopslag van de fabriek'],
+          options: ['€90: variabele kosten plus de throughput die hij wegduwt', '€30: de variabele kosten zijn genoeg, ook op een volle bottleneck', '€60: de gemiste throughput op de bottleneck', 'De integrale kostprijs plus de standaardopslag van de fabriek'],
           answer: '€90: variabele kosten plus de throughput die hij wegduwt',
           why: '4 × €15 = €60 weggeduwde throughput, plus €30 variabele kosten = €90. Daaronder verdient de fabriek minder dan met het werk dat ze al heeft.',
         },
         {
-          q: 'Waar begint target costing?',
+          q: 'Een productteam gaat een nieuw product ontwerpen voor een markt waarin de prijs al ongeveer vastligt. Waar begint target costing?',
           options: ['Bij de kostprijs, met de gebruikelijke opslag erbovenop', 'Bij de laagste offerte die een concurrent heeft gegeven', 'Bij de marktprijs, min de marge die je nodig hebt', 'Bij de variabele kosten, want vaste kosten zijn er toch al'],
           answer: 'Bij de marktprijs, min de marge die je nodig hebt',
           why: 'Prijs min vereiste marge geeft de toegestane kostprijs; ontwerp, proces en leveranciers werken daar dan naartoe.',
@@ -527,7 +527,7 @@ export default {
       pre: [
         {
           q: 'Een product toont verlies op de integrale kostprijs maar heeft een positieve dekkingsbijdrage. Het gebruikt geen bottleneck, en de vaste kosten in de kostprijs blijven als het stopt. Wat doet schrappen?',
-          options: ['Het verhoogt de winst met het verlies dat het product nu toont', 'Geen effect, want het verlies stond alleen op papier', 'Het verlaagt de winst met de dekkingsbijdrage van het product', 'Het verhoogt de winst, want de fabriek wordt simpeler te plannen en te runnen'],
+          options: ['Het verhoogt de winst met het verlies dat het product nu toont', 'Geen effect, want het verlies is een boekhoudkundig getal', 'Het verlaagt de winst met de dekkingsbijdrage van het product', 'Het verhoogt de winst, want de fabriek wordt simpeler te plannen en te runnen'],
           answer: 'Het verlaagt de winst met de dekkingsbijdrage van het product',
           why: 'De vaste kosten blijven en schuiven door naar andere producten; alleen de dekkingsbijdrage verdwijnt, dus de winst van de fabriek daalt.',
         },
@@ -562,14 +562,14 @@ export default {
           why: 'Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek verliest €120.000 − €70.000 = €50.000 winst. De foute conclusie ziet toerekening als besparing.',
         },
         {
-          q: 'Wat laat een walviscurve zien?',
-          options: ['Dat de winst per klant gelijk oploopt met de omzet van elke afzonderlijke klant', 'Dat elke klant ongeveer hetzelfde deel van de winst van de fabriek verdient', 'Dat grote klanten altijd het duurst zijn om per order te bedienen', 'Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven'],
+          q: 'Een verkoopmanager beweert dat elke klant winstgevend is. Er wordt een walviscurve van het klantenbestand getekend. Wat laat zo’n curve doorgaans zien?',
+          options: ['Dat de winst per klant gelijk oploopt met de omzet van de afzonderlijke klanten', 'Dat de klanten ongeveer hetzelfde deel van de winst van de fabriek opleveren', 'Dat grote klanten het duurst zijn om per order te bedienen', 'Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven'],
           answer: 'Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven',
           why: 'De cumulatieve winst klimt met de beste klanten boven 100%, en zakt terug als de verlieslatende erbij komen.',
         },
         {
           q: 'Een klant bestelt in kleine partijen met veel spoedorders, en de ABC-studie laat zien dat hij nauwelijks verdient. Wat is meestal de beste eerste stap?',
-          options: ['Grotere afroepen of een toeslag op spoedorders afspreken', 'De klant niet meer leveren aan het eind van het huidige contract', 'Al zijn prijzen meteen met hetzelfde percentage verhogen', 'Laten zo, want zulke kostenstudies kloppen toch nooit'],
+          options: ['Grotere afroepen of een toeslag op spoedorders afspreken', 'De klant niet meer leveren aan het eind van het huidige contract', 'Zijn prijzen meteen met hetzelfde percentage verhogen', 'Laten zoals het is, want de klant brengt toch omzet binnen'],
           answer: 'Grotere afroepen of een toeslag op spoedorders afspreken',
           why: 'Het bestelpatroon veranderen verlaagt de cost-to-serve en houdt de dekkingsbijdrage; de klant laten gaan of een botte prijsverhoging riskeert die kwijt te raken.',
         },
@@ -600,8 +600,8 @@ export default {
       pre: [
         {
           q: 'Een fabriek koopt een machine van €500.000 met een levensduur van 10 jaar en betaalt bij levering. Hoeveel geld gaat er in het jaar van aankoop van de bank af?',
-          options: ['€500.000', '€50.000, één jaar afschrijving', 'Niks tot de machine in gebruik is', '€250.000, de helft van de prijs'],
-          answer: '€500.000',
+          options: ['€500.000, de hele prijs', '€50.000, één jaar afschrijving', 'Niks tot de machine in gebruik is', '€250.000, de helft in het eerste jaar'],
+          answer: '€500.000, de hele prijs',
           why: 'De hele prijs wordt in één keer betaald. Afschrijving verdeelt de kosten in de winst-en-verliesrekening over tien jaar, maar het geld is op dag één weg.',
         },
       ],
@@ -634,7 +634,7 @@ export default {
         },
         {
           q: 'Welke hiervan is capex?',
-          options: ['De jaarlijkse stroomrekening voor het draaien van de hele lakstraat', 'Een software-abonnement voor de planningstool, elke maand betaald', 'Overwerk om een achterstand in te halen', 'Een nieuwe lasersnijder die 12 jaar meegaat'],
+          options: ['De jaarlijkse stroomrekening voor het draaien van de hele lakstraat', 'Een software-abonnement voor de planningstool, maandelijks betaald', 'Extra loonkosten als lopende kosten in een drukke maand', 'Een nieuwe lasersnijder die 12 jaar meegaat'],
           answer: 'Een nieuwe lasersnijder die 12 jaar meegaat',
           why: 'Capex is een eenmalige uitgave aan een bezitting die jaren meegaat; de rest zijn lopende kosten in de P&L.',
         },
@@ -714,7 +714,7 @@ export default {
         },
         {
           q: 'Een project heeft een positieve NCW bij het vereiste rendement van het bedrijf van 8%. Wat zegt dat?',
-          options: ['De terugverdientijd is korter dan 8 jaar, dus hij is goedgekeurd', 'Het project levert meer op dan het vereiste rendement van 8%', 'Het project heeft bij dat rendement geen enkel risico', 'De besparingen beginnen in jaar één en duren acht jaar'],
+          options: ['De terugverdientijd is korter dan 8 jaar, dus hij is goedgekeurd', 'Het project levert meer op dan het vereiste rendement van 8%', 'Het project is bij dat rendement risicovrij', 'De besparingen beginnen in jaar één en duren acht jaar'],
           answer: 'Het project levert meer op dan het vereiste rendement van 8%',
           why: 'Een positieve NCW bij 8% betekent dat de contante kasstromen bij dat percentage groter zijn dan de investering.',
         },
@@ -746,7 +746,7 @@ export default {
       pre: [
         {
           q: 'Een project heeft een IRR van 14%. Het drempelrendement van het bedrijf is 10%. Wat zegt dat?',
-          options: ['Het project verdient zich binnen 10 jaar terug', 'De NCW bij 14% is duidelijk positief', 'Het project draagt 4% extra risico', 'De NCW bij 10% is positief'],
+          options: ['Het project verdient zich binnen 10 jaar terug', 'De NCW bij 14% is groter dan nul', 'Het project draagt 4% extra risico', 'De NCW bij 10% is positief'],
           answer: 'De NCW bij 10% is positief',
           why: 'Bij de IRR is de NCW nul; bij een lager percentage, zoals 10%, zijn dezelfde kasstromen vandaag meer waard, dus is de NCW positief.',
         },
@@ -782,7 +782,7 @@ export default {
         },
         {
           q: 'Twee projecten sluiten elkaar uit. A: IRR 35%, NCW €80.000. B: IRR 18%, NCW €250.000. Het drempelrendement is 8% en het geld is er. Welk project voegt de meeste waarde toe?',
-          options: ['A, want een hogere IRR betekent altijd het betere project', 'B, want de NCW bij het percentage van het bedrijf is hoger', 'Geen van beide, want hun IRR’s liggen te ver uit elkaar', 'Allebei evenveel, want ze halen allebei het drempelrendement van 8%'],
+          options: ['A, want een hogere IRR betekent een beter project', 'B, want de NCW bij het percentage van het bedrijf is hoger', 'Geen van beide, want hun IRR’s liggen te ver uit elkaar', 'Allebei evenveel, want ze halen allebei het drempelrendement van 8%'],
           answer: 'B, want de NCW bij het percentage van het bedrijf is hoger',
           why: 'Allebei halen ze 8%, maar B voegt €250.000 waarde toe tegen €80.000. De IRR rangschikt percentages, geen euro’s.',
         },
@@ -818,7 +818,7 @@ export default {
       pre: [
         {
           q: 'De laatste vijf capexcases van engineering leverden gemiddeld 65% van de beloofde besparing. Er komt een nieuwe case binnen. Wat doet een verstandige controller?',
-          options: ['Goedkeuren zoals hij is, want elke case is anders', 'Afwijzen tot engineering zijn trackrecord bewijst', 'Hem ook toetsen op zo’n 65% van de beloofde besparing', '35% bij de investering optellen in plaats van besparingen te korten'],
+          options: ['Goedkeuren zoals hij is; de vorige cases zeggen niets over deze', 'Afwijzen tot engineering zijn trackrecord bewijst', 'Hem ook toetsen op zo’n 65% van de beloofde besparing', '35% bij de investering optellen in plaats van besparingen te korten'],
           answer: 'Hem ook toetsen op zo’n 65% van de beloofde besparing',
           why: 'Het trackrecord is het beste bewijs van realisme. Haalt de case bij 65% nog steeds de drempel, dan is hij robuust.',
         },
@@ -853,14 +853,14 @@ export default {
           why: '70% van €80.000 is €56.000 per jaar. Met de annuïteitsfactor voor 8 jaar geeft dat een NCW van ongeveer €72.000: nog steeds positief. De case houdt stand onder de korting, dus je besluit op bewijs, niet op de belofte.',
         },
         {
-          q: 'Waar dient een investeringsevaluatie voor?',
-          options: ['Checken of de beloofde besparingen echt binnenkwamen', 'Uitzoeken wie de schuld krijgt als een case tegenvalt', 'Het afschrijvingsschema van de nieuwe machine opstellen', 'De eindfactuur van de machineleverancier goedkeuren'],
+          q: 'Een commissie keurt jaarlijks tientallen capexcases goed en wil weten hoe betrouwbaar de aanvragers zijn. Waar dient een investeringsevaluatie dan voor?',
+          options: ['Checken of de beloofde besparingen echt binnenkwamen', 'Uitzoeken wie de schuld krijgt als een case tegenvalt', 'De begroting voor de volgende investering opstellen', 'De factuur van de machineleverancier voor de investering goedkeuren'],
           answer: 'Checken of de beloofde besparingen echt binnenkwamen',
           why: 'Eerdere cases zijn de referentieklasse voor de volgende; zonder investeringsevaluaties kan de commissie alleen raden hoe optimistisch een team is.',
         },
         {
-          q: 'Hoe verschilt een scenarioanalyse van een gevoeligheidsanalyse?',
-          options: ['Hij gebruikt een hoger percentage om elk risico in de case af te dekken', 'Hij laat de investering weg en kijkt alleen naar de jaarlijkse besparingen', 'Hij mag alleen bij cases boven de goedkeuringsgrens', 'Hij verandert meerdere aannames samen, zoals in één slecht jaar'],
+          q: 'Een controller toetst een capexcase en overweegt een gevoeligheidsanalyse of een scenarioanalyse. Hoe verschilt een scenarioanalyse van een gevoeligheidsanalyse?',
+          options: ['Hij gebruikt een hoger percentage om het risico in de case af te dekken', 'Hij laat de investering weg en kijkt naar de jaarlijkse besparingen', 'Hij kijkt naar het verleden van de aanvrager, niet naar de case', 'Hij verandert meerdere aannames samen, zoals in één slecht jaar'],
           answer: 'Hij verandert meerdere aannames samen, zoals in één slecht jaar',
           why: 'Een gevoeligheidsanalyse verandert één aanname tegelijk; scenario’s combineren veranderingen die vaak samen optreden.',
         },
@@ -892,7 +892,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek verlaagt haar voorraad gereed product met €400.000. Is dat €400.000 besparing in de winst van dit jaar?',
-          options: ['Ja: €400.000 extra winst, meteen', 'Nee: het maakt één keer geld vrij, geen kostenverlaging', 'Ja, maar verdeeld als kostenverlaging over de komende jaren', 'Deels: 25% ervan telt elk jaar als harde winst'],
+          options: ['Ja: €400.000 extra winst, meteen', 'Nee: het maakt één keer geld vrij, geen kostenverlaging', 'Ja, maar pas over de komende jaren in de winst', 'Deels: 25% ervan telt jaarlijks als harde winst'],
           answer: 'Nee: het maakt één keer geld vrij, geen kostenverlaging',
           why: 'Voorraad is een bezitting op de balans. Afbouwen maakt er één keer kasgeld van; alleen de lagere voorraadkosten tellen later in de winst, en alleen de delen die echt verdwijnen.',
         },
@@ -932,7 +932,7 @@ export default {
         },
         {
           q: 'De voorraad halveert. Welke post van de voorraadkosten wordt het meest direct een harde besparing?',
-          options: ['Vloerruimte in de eigen hal, die nu leeg staat', 'De tijd van het magazijnpersoneel, dat nu minder te doen heeft', 'De verzekeringspremie, die voor de hele locatie vastligt', 'De huur van een overloopmagazijn dat je opzegt'],
+          options: ['Vloerruimte in de eigen hal, die nu leeg staat', 'De loonkosten van het magazijnpersoneel, dat nu minder voorraad hoeft te tellen', 'De verzekeringspremie voor de voorraad, die voor de hele locatie vastligt', 'De huur van een overloopmagazijn dat je opzegt'],
           answer: 'De huur van een overloopmagazijn dat je opzegt',
           why: 'Huur die je niet meer betaalt is geld dat niet meer uitgaat. Eigen vloerruimte en vrijgekomen personeelstijd zijn capaciteit tot je ze gebruikt of schrapt.',
         },
@@ -964,7 +964,7 @@ export default {
       pre: [
         {
           q: 'Een stuk wordt afgekeurd bij een stap die niet de bottleneck is; er is capaciteit over om een nieuw te maken. Welke kosten zijn de juiste prijs voor het afgekeurde stuk?',
-          options: ['De variabele kosten die er al in zitten', 'De integrale kostprijs, inclusief overhead', 'De verkoopprijs, want die betaalt de klant', 'Niks, want de fabriek had capaciteit over'],
+          options: ['De variabele kosten die er al in zitten', 'De integrale kostprijs, inclusief overhead', 'De verkoopprijs van het stuk, want die betaalt de klant', 'Niks, want de fabriek had capaciteit over'],
           answer: 'De variabele kosten die er al in zitten',
           why: 'Het materiaal, de energie en het uitbestede werk erin zijn weg. De vaste kosten en overhead betaal je toch, en de vrije capaciteit maakt het vervangende stuk.',
         },
@@ -998,13 +998,13 @@ export default {
         },
         {
           q: 'Welke hiervan zijn externe faalkosten?',
-          options: ['Een verdachte partij sorteren voordat hij de fabriek verlaat', 'Lassen herstellen die de eigen test niet doorstonden', 'Operators trainen om een fout eerder te zien', 'Een garantieclaim van een klant voor lekkende pompen'],
+          options: ['Een verdachte partij sorteren vóór verzending', 'Lassen herstellen die de eigen test niet doorstonden', 'Operators trainen om een fout eerder te zien', 'Een garantieclaim van een klant voor lekkende pompen'],
           answer: 'Een garantieclaim van een klant voor lekkende pompen',
           why: 'Externe faalkosten ontstaan na levering: claims, retouren, garantie. Sorteren en herstellen zijn interne faalkosten; training is preventie.',
         },
         {
           q: 'Herbewerking gebeurt in normale uren door operators die anders op materiaal zouden wachten. Welke geldbesparing levert stoppen met de herbewerking op?',
-          options: ['De uren maal het volle uurtarief van de lijn', 'De uren maal het loon van de operators, elke week', 'Direct geen: het maakt capaciteit vrij, geen geld', 'Het halve loon, want de tijd is deels productief'],
+          options: ['De uren maal het volle uurtarief van de lijn', 'De uren maal het loon van de operators, per week', 'Direct geen: het maakt capaciteit vrij, geen geld', 'Het halve loon, want de tijd is deels productief'],
           answer: 'Direct geen: het maakt capaciteit vrij, geen geld',
           why: 'Het loon wordt hoe dan ook betaald. Het wordt geld als de vrije tijd overwerk of uitzendkrachten vervangt, of extra verkochte output maakt.',
         },
@@ -1071,14 +1071,14 @@ export default {
           why: '€180.000 / 5.000 = €36 per eenheid; het was €40.',
         },
         {
-          q: 'Waarom hebben Lean-accountants kritiek op standaardkostprijzen met overheadabsorptie?',
-          options: ['Ze negeren materiaal, en dat is het grootste deel van de kosten', 'Ze belonen voorraad maken, die overhead parkeert', 'Ze zijn niet meer toegestaan in de jaarrekening onder IFRS', 'Ze laten elk product winstgevender lijken dan het is'],
+          q: 'Een Lean-accountant bekijkt een fabriek die haar prestaties meet met standaardkostprijzen. Waarom heeft hij kritiek op overheadabsorptie in die standaardkostprijzen?',
+          options: ['Ze negeren materiaal, en dat is het grootste deel van de kosten', 'Ze belonen voorraad maken, die overhead parkeert', 'Ze laten overhead niet meer toe in de jaarrekening onder IFRS', 'Ze verlagen de gerapporteerde winst zodra er voorraad wordt opgebouwd'],
           answer: 'Ze belonen voorraad maken, die overhead parkeert',
           why: 'Meer maken dan je verkoopt schuift overhead naar de voorraad en tilt de winst op, en dat duwt naar grote series en hoge bezetting.',
         },
         {
-          q: 'Wat laat een box score zien dat een standaardkostprijsrapport niet laat zien?',
-          options: ['Operationele, capaciteits- en financiële maten op één pagina', 'De standaardkostprijs van elk afzonderlijk artikelnummer in het ERP', 'De afwijkingen van elke machine tegenover zijn eigen jaarbudget', 'Het overheadtarief voor het budget van volgend jaar'],
+          q: 'Een Lean-team wil weten of zijn werk geld oplevert en vergelijkt een wekelijkse box score met het standaardkostprijsrapport. Wat laat de box score zien dat dat rapport niet laat zien?',
+          options: ['Operationele, capaciteits- en financiële maten op één pagina', 'De standaardkostprijs van de afzonderlijke artikelnummers in het ERP', 'De afwijkingen van de machines tegenover hun jaarbudget', 'Het overheadtarief voor het budget van volgend jaar'],
           answer: 'Operationele, capaciteits- en financiële maten op één pagina',
           why: 'De box score zet flow, vrijgekomen capaciteit en geld naast elkaar voor de waardestroom, zodat Lean-winst elke week zichtbaar is.',
         },
@@ -1109,7 +1109,7 @@ export default {
       pre: [
         {
           q: 'De uitval per stuk daalde na je project, maar de totale uitvalkosten stegen omdat het volume 20% groeide. Heeft het project geld bespaard?',
-          options: ['Nee: de totale uitvalkosten stegen, dus geen besparing', 'Alleen als de uitvalkosten per stuk meer dan 20% daalden', 'Dat weet je pas als het budget van volgend jaar vastligt', 'Ja: lager uitvalpercentage maal werkelijk volume'],
+          options: ['Nee: de totale uitvalkosten stegen, dus geen besparing', 'Pas als de uitvalkosten per stuk meer dan 20% daalden', 'Dat weet je pas als het budget van volgend jaar vastligt', 'Ja: lager uitvalpercentage maal werkelijk volume'],
           answer: 'Ja: lager uitvalpercentage maal werkelijk volume',
           why: 'Zonder project had uitval tegen het oude percentage op het hogere volume meer gekost. Het verschil in percentage, maal het werkelijke volume, is de besparing.',
         },
@@ -1150,7 +1150,7 @@ export default {
           why: 'Je waardeert je verandering in percentage tegen de prijs van nu; de prijsbeweging zelf is het resultaat van inkoop.',
         },
         {
-          q: 'Wat overtuigt een controller het meest dat een besparing echt is?',
+          q: 'Een project claimt een besparing op de kosten van de fabriek. Wat overtuigt een controller het meest dat zo’n besparing echt is?',
           options: ['Een gedetailleerde slide, getekend door het projectteam en de consultant', 'Een besparing berekend met de beste week als jaarbedrag', 'De plantmanager haalt hem uit het budget van volgend jaar', 'Een benchmark die laat zien dat andere fabrieken hetzelfde haalden'],
           answer: 'De plantmanager haalt hem uit het budget van volgend jaar',
           why: 'Een budgetverlaging zet de besparing in de cijfers waarop de fabriek wordt afgerekend; niks anders toont hetzelfde vertrouwen.',

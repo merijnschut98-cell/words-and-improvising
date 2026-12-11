@@ -44,13 +44,13 @@ export default {
         },
         {
           q: 'Why can an overhead surcharge on machine hours mislead?',
-          options: ['It loads overhead by machine hours, not by what causes it', 'It leaves material costs out of the cost price altogether', 'It is not allowed under the Dutch accounting rules', 'It makes every product look unprofitable at the same time'],
+          options: ['It loads overhead by machine hours, not by what causes it', 'It leaves material costs out of the cost price', 'It is not allowed for overhead in the annual accounts', 'It makes products with much handwork look loss-making'],
           answer: 'It loads overhead by machine hours, not by what causes it',
           why: 'A product with many machine hours may cause little overhead, but the key loads it heavily.',
         },
         {
           q: 'A changeover is cut from 2 hours to 30 minutes. The batch size stays the same. What happens to the setup cost per part?',
-          options: ['It drops to half of what it was', 'It drops to a quarter', 'It stays the same per part', 'It rises, as setups get more frequent'],
+          options: ['It halves', 'It drops to a quarter', 'It stays the same per part', 'It rises, as setups get more frequent'],
           answer: 'It drops to a quarter',
           why: '30 minutes is a quarter of 2 hours; same rate and batch size, so a quarter of the cost per part.',
         },
@@ -126,7 +126,7 @@ export default {
         },
         {
           q: 'A rate was set assuming 4,000 productive hours a year. The machine actually runs 2,500. What is the consequence?',
-          options: ['None: the rate is a standard, so it stays valid for every quote', 'The real cost per hour is higher, so quotes based on the rate are too low', 'The real cost per hour is lower, so quotes based on the rate are too high', 'Only the energy cost per hour changes; the rest of the rate stays right'],
+          options: ['No effect: the rate is a standard, so it stays valid for quotes', 'The real cost per hour is higher, so quotes based on the rate are too low', 'The real cost per hour is lower, so quotes based on the rate are too high', 'The energy cost per hour changes; the rest of the rate stays right'],
           answer: 'The real cost per hour is higher, so quotes based on the rate are too low',
           why: 'The fixed yearly costs are spread over fewer hours than assumed.',
         },
@@ -158,7 +158,7 @@ export default {
       pre: [
         {
           q: 'A plant spreads all its overhead over direct labour hours. It automates one line, and the plant’s direct labour hours fall by a quarter. Overhead stays the same. What happens to the overhead rate per labour hour?',
-          options: ['It rises, because the same overhead is spread over fewer hours', 'It falls by a quarter, in step with the labour hours that disappear', 'It stays the same, because the overhead itself did not change at all', 'It drops to zero on the automated line only'],
+          options: ['It rises, because the same overhead is spread over fewer hours', 'It falls by a quarter, in step with the labour hours that disappear', 'It stays the same, because the overhead itself did not change', 'It falls on the automated line and stays the same elsewhere'],
           answer: 'It rises, because the same overhead is spread over fewer hours',
           why: 'The same overhead over three quarters of the hours: the rate per hour rises by a third. Products with many labour hours now carry even more overhead.',
         },
@@ -194,13 +194,13 @@ export default {
         },
         {
           q: 'Why does time-driven ABC divide a department’s cost by its practical capacity, not by the hours people say they were busy?',
-          options: ['Because practical capacity is the legal standard for every cost price', 'Because it makes every product’s cost price come out lower', 'So the cost of unused capacity stays visible and off the products', 'Because people always overestimate how long their tasks take'],
+          options: ['Because practical capacity is the legal standard for cost prices', 'Because it makes the cost prices of the products come out lower', 'So the cost of unused capacity stays visible and off the products', 'Because the hours people record are not in the ERP'],
           answer: 'So the cost of unused capacity stays visible and off the products',
           why: 'Busy-time surveys add up to 100%, so idle time gets loaded onto products. Practical capacity shows what is unused, and that cost is reported apart.',
         },
         {
           q: 'A plant spreads all overhead with one surcharge on labour hours. Which products typically look cheaper than they really are?',
-          options: ['High-volume standard products that run in very large batches', 'Products with the most direct labour hours per part', 'Products that only need material and no machining', 'Low-volume specials with many setups, orders and changes'],
+          options: ['High-volume standard products that run in very large batches', 'Products with the most direct labour hours per part', 'Products with a low selling price and a low margin', 'Low-volume specials with many setups, orders and changes'],
           answer: 'Low-volume specials with many setups, orders and changes',
           why: 'Specials cause much setup, purchasing and engineering work but get overhead only by their labour hours, so the high runners pay part of it.',
         },
@@ -270,12 +270,12 @@ export default {
         },
         {
           q: 'Why ask a supplier to quote tooling separately from the piece price?',
-          options: ['So tool cost and ownership are clear, not hidden in the price', 'Because tooling is free once the first batch has been delivered', 'Because piece prices may not include any material cost at all', 'To make the quote longer, so purchasing has more lines to negotiate'],
+          options: ['So tool cost and ownership are clear, not hidden in the price', 'Because tooling becomes the customer’s property by itself after the first batch', 'Because otherwise the supplier may not depreciate the tooling', 'So the supplier can draw up the quote faster'],
           answer: 'So tool cost and ownership are clear, not hidden in the price',
           why: 'Tool costs hidden in the piece price keep being paid after the tool is paid off, and ownership stays unclear.',
         },
         {
-          q: 'A contract has a material index clause. What does it do?',
+          q: 'A supplier and a customer sign a multi-year contract for turned parts, with a material index clause in it. What does that clause do?',
           options: ['It fixes the material price for the whole term of the contract', 'It moves the material part of the price with a published index', 'It lets the supplier change the price whenever metal prices rise', 'It removes the material from the price; you buy it yourself'],
           answer: 'It moves the material part of the price with a published index',
           why: 'The material share follows the market openly, so neither side speculates; the rest of the price stays as agreed.',
@@ -308,7 +308,7 @@ export default {
       pre: [
         {
           q: 'The plant has spare capacity. A customer offers a one-off order at a price below the full cost price, but above the material and other variable costs. Financially, what does the order do?',
-          options: ['It loses money, because the price is below the cost price', 'It has no effect on profit; it only keeps the machines busy', 'It raises the cost price of all the other products', 'It adds profit, unless it pushes out better work'],
+          options: ['It loses money, because the price is below the cost price', 'It has no effect on profit; it keeps the machines busy', 'It raises the cost price of the other products', 'It adds profit, unless it pushes out better work'],
           answer: 'It adds profit, unless it pushes out better work',
           why: 'With spare capacity, the fixed costs are there anyway; any price above variable cost adds to profit, as long as the order doesn’t displace better work or drag other prices down.',
         },
@@ -350,7 +350,7 @@ export default {
         },
         {
           q: 'You judge a one-off extra order on spare capacity. Which costs belong in its variable cost per unit?',
-          options: ['Material, process energy and packaging for that order', 'A share of the factory rent for the weeks the order runs', 'Depreciation of the machines it runs on during those nights', 'The plant manager’s salary'],
+          options: ['Material, process energy and packaging for that order', 'A share of the factory rent for the weeks the order runs', 'Depreciation of the machines it runs on during those nights', 'The plant manager’s fixed salary'],
           answer: 'Material, process energy and packaging for that order',
           why: 'Only costs that move with the extra units are variable; rent, depreciation and salaries stay the same either way.',
         },
@@ -410,19 +410,19 @@ export default {
         },
         {
           q: 'Your own capacity is full. Making a part in-house means pushing out other work that earns a contribution. How does that lost contribution count?',
-          options: ['It is ignored, because it is not a cost on any invoice you receive', 'It is added to the cost of making, as an opportunity cost', 'It is added to the cost of buying, as a risk premium for the supplier', 'It is spread over all products'],
+          options: ['It is ignored, because it is not a cost on any invoice you receive', 'It is added to the cost of making, as an opportunity cost', 'It is added to the cost of buying, as a risk premium for the supplier', 'It is spread over the other products as a fixed charge'],
           answer: 'It is added to the cost of making, as an opportunity cost',
           why: 'Making the part costs you the contribution the displaced work would have earned.',
         },
         {
           q: 'Which cost typically does NOT disappear when you start buying a part instead of making it?',
-          options: ['The material bought in for that part', 'Allocated overhead for buildings and management', 'The energy the machines use to make that part', 'The wear on the cutting tools used for that part only'],
+          options: ['The material bought in for that part', 'Allocated overhead for buildings and management', 'The energy the machines use to make that part', 'The wear on the cutting tools used for that part'],
           answer: 'Allocated overhead for buildings and management',
           why: 'The building and management stay; their cost moves to the remaining products.',
         },
         {
           q: 'A company keeps making a part in-house even though buying is somewhat cheaper. Which reason is a sound strategic one?',
-          options: ['The part is core technology that sets the company apart', 'The machine operator likes the job and asked to keep it', 'The supplier is located abroad, so it must be riskier', 'The cost price system says making is more expensive than buying'],
+          options: ['The part is core technology that sets the company apart', 'The machine operator likes the job and asked to keep it', 'The supplier is located abroad, so it must be riskier', 'The cost price system calculates making as dearer than buying'],
           answer: 'The part is core technology that sets the company apart',
           why: 'Core know-how and differentiation can outweigh a small cost gap.',
         },
@@ -490,12 +490,12 @@ export default {
         },
         {
           q: 'The bottleneck is full with orders that earn €15 of throughput per bottleneck minute. A new order needs 4 bottleneck minutes per part and has a variable cost of €30 per part. What is its price floor?',
-          options: ['€90: variable cost plus the throughput it pushes out', '€30: the variable cost is enough on any capacity', '€60: the lost throughput on the bottleneck alone', 'The full cost price plus the plant’s standard mark-up'],
+          options: ['€90: variable cost plus the throughput it pushes out', '€30: the variable cost is enough even on a full bottleneck', '€60: the lost throughput on the bottleneck', 'The full cost price plus the plant’s standard mark-up'],
           answer: '€90: variable cost plus the throughput it pushes out',
           why: '4 × €15 = €60 of throughput pushed out, plus €30 variable cost = €90. Below that, the plant earns less than with the work it already has.',
         },
         {
-          q: 'Where does target costing start?',
+          q: 'A product team is going to design a new product for a market where the price is already roughly fixed. Where does target costing start?',
           options: ['From the cost price, with the usual mark-up on top', 'From the lowest quote a competitor has given', 'From the market price, minus the margin you need', 'From the variable cost, since fixed costs are there anyway'],
           answer: 'From the market price, minus the margin you need',
           why: 'Price minus required margin gives the allowable cost; design, process and suppliers then work to reach it.',
@@ -527,7 +527,7 @@ export default {
       pre: [
         {
           q: 'A product shows a loss on its full cost price but has a positive contribution margin. It uses no bottleneck, and the fixed costs in its cost price stay if it stops. What does dropping it do?',
-          options: ['It raises profit by the loss the product shows now', 'It has no effect, as the loss was only on paper', 'It lowers profit by the contribution the product brought in', 'It raises profit, because the plant gets simpler to plan and run'],
+          options: ['It raises profit by the loss the product shows now', 'It has no effect, as the loss is just an accounting number', 'It lowers profit by the contribution the product brought in', 'It raises profit, because the plant gets simpler to plan and run'],
           answer: 'It lowers profit by the contribution the product brought in',
           why: 'The fixed costs stay and move to other products; only the contribution disappears, so plant profit falls.',
         },
@@ -562,14 +562,14 @@ export default {
           why: 'Only costs that disappear with the line count. Allocated overhead stays, so the plant loses €120,000 − €70,000 = €50,000 of profit. The wrong conclusion treats allocation as saving.',
         },
         {
-          q: 'What does a whale curve show?',
-          options: ['That profit per customer grows in line with each single customer’s revenue', 'That every customer earns roughly the same share of the plant’s profit', 'That big customers always cost the most to serve per order', 'That some customers earn over 100% of profit and others lose it back'],
+          q: 'A sales manager claims that every customer is profitable. A whale curve is drawn of the customer base. What does such a curve typically show?',
+          options: ['That profit per customer grows in line with the revenue of the single customers', 'That the customers bring in roughly the same share of the plant’s profit', 'That big customers cost the most to serve per order', 'That some customers earn over 100% of profit and others lose it back'],
           answer: 'That some customers earn over 100% of profit and others lose it back',
           why: 'Cumulative profit climbs above 100% with the best customers, then falls back as the loss-making ones are added.',
         },
         {
           q: 'A customer orders in small lots with many rush orders, and the ABC study shows it barely earns. What is usually the best first move?',
-          options: ['Agree bigger call-offs or a surcharge for rush orders', 'Stop supplying the customer at the end of the current contract', 'Raise all of its prices by the same percentage straight away', 'Leave it, because cost studies like this are never accurate'],
+          options: ['Agree bigger call-offs or a surcharge for rush orders', 'Stop supplying the customer at the end of the current contract', 'Raise its prices by the same percentage straight away', 'Leave it as it is, because the customer brings in revenue anyway'],
           answer: 'Agree bigger call-offs or a surcharge for rush orders',
           why: 'Changing the order pattern lowers cost-to-serve and keeps the contribution; dropping the customer or a blanket price rise risks losing it.',
         },
@@ -600,8 +600,8 @@ export default {
       pre: [
         {
           q: 'A plant buys a €500,000 machine with a 10-year life and pays on delivery. How much cash leaves the bank for it in the year of purchase?',
-          options: ['€500,000', '€50,000, one year of depreciation', 'Nothing until the machine is in use', '€250,000, half of the price'],
-          answer: '€500,000',
+          options: ['€500,000, the full price', '€50,000, one year of depreciation', 'Nothing until the machine is in use', '€250,000, half in the first year'],
+          answer: '€500,000, the full price',
           why: 'The whole price is paid at once. Depreciation spreads the cost in the profit and loss account over ten years, but the cash is gone on day one.',
         },
       ],
@@ -634,7 +634,7 @@ export default {
         },
         {
           q: 'Which of these is capex?',
-          options: ['The yearly electricity bill for running the whole paint line', 'A software subscription paid every month for the planning tool', 'Overtime paid to catch up a backlog', 'A new laser cutter that will run for 12 years'],
+          options: ['The yearly electricity bill for running the whole paint line', 'A software subscription for the planning tool, paid monthly', 'Extra wage costs as a running expense in a busy month', 'A new laser cutter that will run for 12 years'],
           answer: 'A new laser cutter that will run for 12 years',
           why: 'Capex is a one-off spend on an asset used for years; the others are running costs in the P&L.',
         },
@@ -714,7 +714,7 @@ export default {
         },
         {
           q: 'A project has a positive NPV at the company’s required rate of 8%. What does that tell you?',
-          options: ['Payback is shorter than 8 years, so it is approved', 'The project earns more than the 8% required rate', 'The project carries no risk at that rate of return', 'The savings start in year one and last eight years'],
+          options: ['Payback is shorter than 8 years, so it is approved', 'The project earns more than the 8% required rate', 'The project is risk-free at that rate of return', 'The savings start in year one and last eight years'],
           answer: 'The project earns more than the 8% required rate',
           why: 'A positive NPV at 8% means the discounted cash flows exceed the investment at that rate.',
         },
@@ -746,7 +746,7 @@ export default {
       pre: [
         {
           q: 'A project has an IRR of 14%. The company’s hurdle rate is 10%. What does that tell you?',
-          options: ['The project pays back within 10 years', 'The NPV at 14% is clearly positive', 'The project carries 4% of extra risk', 'The NPV at 10% is positive'],
+          options: ['The project pays back within 10 years', 'The NPV at 14% is greater than zero', 'The project carries 4% of extra risk', 'The NPV at 10% is positive'],
           answer: 'The NPV at 10% is positive',
           why: 'At the IRR the NPV is zero; at a lower rate, such as 10%, the same cash flows are worth more today, so the NPV is positive.',
         },
@@ -782,7 +782,7 @@ export default {
         },
         {
           q: 'Two projects exclude each other. A: IRR 35%, NPV €80,000. B: IRR 18%, NPV €250,000. The hurdle rate is 8% and the capital is there. Which adds most value?',
-          options: ['A, because a higher IRR always means the better project', 'B, because its NPV at the company’s rate is higher', 'Neither, because their IRRs are too far apart', 'Both equally, since both of them clear the 8% hurdle rate'],
+          options: ['A, because a higher IRR means a better project', 'B, because its NPV at the company’s rate is higher', 'Neither, because their IRRs are too far apart', 'Both equally, since both of them clear the 8% hurdle rate'],
           answer: 'B, because its NPV at the company’s rate is higher',
           why: 'Both clear 8%, but B adds €250,000 of value against €80,000. IRR ranks rates, not euros.',
         },
@@ -818,7 +818,7 @@ export default {
       pre: [
         {
           q: 'Engineering’s last five capex cases delivered on average 65% of the savings they promised. A new case arrives. What does a sensible controller do?',
-          options: ['Approve it as presented, since every case is different', 'Reject it until engineering proves its track record', 'Test it at about 65% of the promised saving too', 'Add 35% to the investment instead of cutting savings'],
+          options: ['Approve it as presented; past cases say nothing about this one', 'Reject it until engineering proves its track record', 'Test it at about 65% of the promised saving too', 'Add 35% to the investment instead of cutting savings'],
           answer: 'Test it at about 65% of the promised saving too',
           why: 'The track record is the best evidence of realism. If the case still clears the hurdle at 65%, it is robust.',
         },
@@ -853,14 +853,14 @@ export default {
           why: '70% of €80,000 is €56,000 a year. At the 8-year annuity factor that gives an NPV of about €72,000: still positive. The case holds up under the haircut, so it is a decision on evidence, not on the promise.',
         },
         {
-          q: 'What is a post-investment review for?',
-          options: ['Checking whether the promised savings really arrived', 'Finding out who is to blame when a case falls short', 'Writing the depreciation schedule for the new machine', 'Approving the final invoice from the machine supplier'],
+          q: 'A committee approves dozens of capex cases a year and wants to know how reliable the applicants are. What is a post-investment review for?',
+          options: ['Checking whether the promised savings really arrived', 'Finding out who is to blame when a case falls short', 'Drawing up the budget for the next investment', 'Approving the machine supplier’s invoice for the investment'],
           answer: 'Checking whether the promised savings really arrived',
           why: 'Past cases are the reference class for the next ones; without reviews the board can only guess how optimistic a team is.',
         },
         {
-          q: 'How does a scenario analysis differ from a sensitivity analysis?',
-          options: ['It uses a higher discount rate to cover every risk in the case', 'It leaves out the investment and looks at the yearly savings only', 'It is only allowed for cases above the approval limit', 'It moves several assumptions together, like one bad year'],
+          q: 'A controller is testing a capex case and considers a sensitivity analysis or a scenario analysis. How does a scenario analysis differ from a sensitivity analysis?',
+          options: ['It uses a higher discount rate to cover the risk in the case', 'It leaves out the investment and looks at the yearly savings', 'It looks at the applicant’s past instead of the case', 'It moves several assumptions together, like one bad year'],
           answer: 'It moves several assumptions together, like one bad year',
           why: 'Sensitivity moves one assumption at a time; scenarios combine moves that tend to happen together.',
         },
@@ -892,7 +892,7 @@ export default {
       pre: [
         {
           q: 'A plant cuts its finished-goods stock by €400,000. Is that a €400,000 saving in this year’s profit?',
-          options: ['Yes: €400,000 of extra profit, straight away', 'No: it frees cash once; it is not a cost cut', 'Yes, but spread as a cost cut over the next few years', 'Partly: 25% of it counts as hard profit, every year'],
+          options: ['Yes: €400,000 of extra profit, straight away', 'No: it frees cash once; it is not a cost cut', 'Yes, but in profit over the next few years', 'Partly: 25% of it counts as hard profit, yearly'],
           answer: 'No: it frees cash once; it is not a cost cut',
           why: 'Stock is an asset on the balance sheet. Selling it down turns it into cash once; only the holding cost that really goes shows in profit later. Under absorption costing it can even lower profit once (see Value stream costing).',
         },
@@ -926,13 +926,13 @@ export default {
         },
         {
           q: 'A Lean project cuts stock by €500,000. Which description fits?',
-          options: ['A yearly saving of €500,000 in the P&L', 'A yearly saving of 25% of €500,000, all of it hard', 'A one-off cash release, plus a smaller yearly saving', 'No financial effect at all, because stock is not a cost'],
+          options: ['A yearly saving of €500,000 in the P&L', 'A yearly saving of 25% of €500,000, entirely hard', 'A one-off cash release, plus a smaller yearly saving', 'No financial effect, because stock is not a cost'],
           answer: 'A one-off cash release, plus a smaller yearly saving',
           why: 'The stock value turns into cash once; after that, only the holding cost that really leaves the books saves money each year.',
         },
         {
           q: 'Stock halves. Which holding-cost item becomes a hard saving most directly?',
-          options: ['Floor space in the plant’s own hall, now standing empty', 'The time of the warehouse staff, who now have less to do', 'The insurance rate, which is fixed for the whole site', 'The rent of an overflow warehouse that you give up'],
+          options: ['Floor space in the plant’s own hall, now standing empty', 'The wage cost of the warehouse staff, who now have less stock to count', 'The insurance premium on the stock, which is fixed for the whole site', 'The rent of an overflow warehouse that you give up'],
           answer: 'The rent of an overflow warehouse that you give up',
           why: 'Rent you stop paying is money no longer spent. Own floor space and freed staff time are capacity until you use or cut them.',
         },
@@ -964,7 +964,7 @@ export default {
       pre: [
         {
           q: 'A part is scrapped at a step that is not the bottleneck; there is spare capacity to make a new one. Which cost is the right price for the scrapped part?',
-          options: ['The variable cost already put into it', 'Its full cost price, overhead included', 'Its selling price, as the customer pays that', 'Nothing, since the plant had spare capacity'],
+          options: ['The variable cost already put into it', 'Its full cost price, overhead included', 'The selling price of the part, as the customer pays that', 'Nothing, since the plant had spare capacity'],
           answer: 'The variable cost already put into it',
           why: 'The material, energy and outside work in it are lost. The fixed costs and overhead are paid anyway, and the spare capacity makes the replacement.',
         },
@@ -998,13 +998,13 @@ export default {
         },
         {
           q: 'Which of these is an external failure cost?',
-          options: ['Sorting a suspect batch before it leaves the plant', 'Reworking welds that failed the in-house test', 'Training operators to spot a defect earlier', 'A warranty claim from a customer for leaking pumps'],
+          options: ['Sorting a suspect batch before shipment', 'Rework on welds that failed the in-house test', 'Training operators to spot a defect earlier', 'A warranty claim from a customer for leaking pumps'],
           answer: 'A warranty claim from a customer for leaking pumps',
           why: 'External failure is found after delivery: claims, returns, warranty. Sorting and rework are internal failure; training is prevention.',
         },
         {
           q: 'Rework is done in normal hours by operators who would otherwise wait for material. What cash saving does stopping the rework bring?',
-          options: ['The hours times the full hourly rate of the line', 'The hours times the operators’ wage, every week', 'None directly: it frees capacity, not cash', 'Half of the wage, as the time is partly productive'],
+          options: ['The hours times the full hourly rate of the line', 'The hours times the operators’ wage, per week', 'None directly: it frees capacity, not cash', 'Half of the wage, as the time is partly productive'],
           answer: 'None directly: it frees capacity, not cash',
           why: 'The wage is paid either way. It becomes money when the freed time replaces overtime or temps, or makes extra sold output.',
         },
@@ -1071,14 +1071,14 @@ export default {
           why: '€180,000 / 5,000 = €36 per unit; it was €40.',
         },
         {
-          q: 'Why do Lean accountants criticise standard costing with overhead absorption?',
-          options: ['It ignores material, which is most of the cost', 'It rewards building stock, which parks overhead', 'It is not allowed any more for the annual accounts under IFRS', 'It makes every product look more profitable than it is'],
+          q: 'A Lean accountant looks at a plant that measures its performance with standard costs. Why does he criticise overhead absorption in those standard costs?',
+          options: ['It ignores material, which is most of the cost', 'It rewards building stock, which parks overhead', 'It no longer allows overhead in the annual accounts under IFRS', 'It lowers the reported profit whenever stock is built'],
           answer: 'It rewards building stock, which parks overhead',
           why: 'Making more than you sell moves overhead into stock and lifts profit, which pushes for big batches and high utilisation.',
         },
         {
-          q: 'What does a box score show that a standard cost report does not?',
-          options: ['Operational, capacity and financial measures on one page', 'The standard cost price of every single part number in the ERP', 'The variances of each machine against its own yearly budget', 'The overhead rate for next year’s budget'],
+          q: 'A Lean team wants to know whether its work pays off and compares a weekly box score with the standard cost report. What does the box score show that the report does not?',
+          options: ['Operational, capacity and financial measures on one page', 'The standard cost price of the individual part numbers in the ERP', 'The variances of the machines against their yearly budget', 'The overhead rate for next year’s budget'],
           answer: 'Operational, capacity and financial measures on one page',
           why: 'The box score puts flow, freed capacity and money side by side for the value stream, so Lean gains are visible each week.',
         },
@@ -1109,7 +1109,7 @@ export default {
       pre: [
         {
           q: 'Scrap per part fell after your project, but total scrap cost rose because volume grew by 20%. Did the project save money?',
-          options: ['No: total scrap cost went up, so there is no saving', 'Only if the scrap cost per part fell by more than 20%', 'That can’t be known until next year’s budget is set', 'Yes: lower scrap rate times actual volume'],
+          options: ['No: total scrap cost went up, so there is no saving', 'Not until the scrap cost per part fell by more than 20%', 'That can’t be known until next year’s budget is set', 'Yes: lower scrap rate times actual volume'],
           answer: 'Yes: lower scrap rate times actual volume',
           why: 'Without the project, scrap at the old rate on the higher volume would have cost more. The difference in rate, times actual volume, is the saving.',
         },
@@ -1150,7 +1150,7 @@ export default {
           why: 'You value your rate change at today’s price; the price move itself is purchasing’s result.',
         },
         {
-          q: 'What convinces a controller most that a saving is real?',
+          q: 'A project claims a saving on the plant’s costs. What convinces a controller most that such a saving is real?',
           options: ['A detailed slide signed by the project team and the consultant', 'A saving calculated with the best week as the run rate', 'The plant manager agrees to take it out of next year’s budget', 'A benchmark showing that other plants achieved the same savings too'],
           answer: 'The plant manager agrees to take it out of next year’s budget',
           why: 'A budget take-down puts the saving into the numbers the plant is judged on; nothing else shows the same confidence.',
