@@ -15,6 +15,7 @@ class FakeNode {
       this.childNodes.push(node);
     }
   }
+  prepend(...nodes) { const old = this.childNodes; this.childNodes = []; this.append(...nodes); for (const c of old) if (!this.childNodes.includes(c)) this.childNodes.push(c); }
   appendChild(n) { this.append(n); return n; }
   replaceChildren(...nodes) { this.childNodes = []; this.append(...nodes); }
   remove() { if (this.parentNode) this.parentNode.childNodes = this.parentNode.childNodes.filter((c) => c !== this); this.parentNode = null; }

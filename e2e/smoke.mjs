@@ -943,9 +943,9 @@ await step('films: a film lesson shows Raden · Film · Check, plays the video w
   await video.waitFor({ timeout: 5000 });
   const v = await video.evaluate((el) => ({ controls: el.controls, inline: el.hasAttribute('playsinline'), poster: el.getAttribute('poster'), src: el.src, track: el.querySelector('track') && { kind: el.querySelector('track').kind, lang: el.querySelector('track').srclang, src: el.querySelector('track').getAttribute('src') } }));
   if (!v.controls || !v.inline) throw new Error(`video attributes: ${JSON.stringify(v)}`);
-  if (!/\/storage\/v1\/object\/public\/films\/eng\.machining\.turning\/nl\.mp4\?v=\d+$/.test(v.src)) throw new Error(`video src ${v.src}`);
-  if (!v.track || v.track.kind !== 'captions' || v.track.lang !== 'nl' || v.track.src !== 'src/content/courses/films/eng.machining.turning.nl.vtt') throw new Error(`track ${JSON.stringify(v.track)}`);
-  if (v.poster !== 'src/content/courses/films/eng.machining.turning.jpg') throw new Error(`poster ${v.poster}`);
+  if (!/\/storage\/v1\/object\/public\/films\/eng\.machining\.cutting\/nl\.mp4\?v=\d+$/.test(v.src)) throw new Error(`video src ${v.src}`);
+  if (!v.track || v.track.kind !== 'captions' || v.track.lang !== 'nl' || v.track.src !== 'src/content/courses/films/eng.machining.cutting.nl.vtt') throw new Error(`track ${JSON.stringify(v.track)}`);
+  if (v.poster !== 'src/content/courses/films/eng.machining.cutting.jpg') throw new Error(`poster ${v.poster}`);
   if (STUB_MP4.length) await p.waitForFunction(() => document.querySelector('.film-video').readyState >= 1, null, { timeout: 8000 });
   if (await p.locator('.film-card .film-frame').count()) throw new Error('fallback frame while the video plays');
   // one primary; Lees mee is closed, opens, and holds the spoken script with terms
@@ -957,7 +957,7 @@ await step('films: a film lesson shows Raden · Film · Check, plays the video w
   await read.locator('summary').click();
   await read.locator('.read-scene').first().waitFor();
   const script = await read.innerText();
-  if (!/wisselplaat \(carbide insert\)/.test(script) || (await read.locator('.read-scene').count()) !== 8) throw new Error(`read along: ${script.slice(0, 200)}`);
+  if (!/wisselplaat \(carbide insert\)/.test(script) || (await read.locator('.read-scene').count()) !== 5) throw new Error(`read along: ${script.slice(0, 200)}`);
   await p.waitForTimeout(400);
   await shotF('118-lesson-film-step');
   // forward to the check (no Voorbeeld after a film, v16) and back to the film
@@ -980,7 +980,7 @@ await step('films: a film lesson shows Raden · Film · Check, plays the video w
   await open();
   await p.locator('.film-card video.film-video').waitFor({ timeout: 5000 });
   const en = await p.locator('.film-video').evaluate((el) => [el.src, el.querySelector('track').srclang, el.querySelector('track').label]);
-  if (!/\/eng\.machining\.turning\/en\.mp4\?v=\d+$/.test(en[0]) || en[1] !== 'en' || en[2] !== 'English captions') throw new Error(`en video ${en}`);
+  if (!/\/eng\.machining\.cutting\/en\.mp4\?v=\d+$/.test(en[0]) || en[1] !== 'en' || en[2] !== 'English captions') throw new Error(`en video ${en}`);
   await p.locator('details.read-along summary').waitFor({ timeout: 5000 });
   if ((await p.locator('details.read-along summary').innerText()).trim() !== 'Read along') throw new Error('no Read along');
   if ((await stepsOf()) !== 'Guess|Film|Check') throw new Error(`en steps ${await stepsOf()}`);
@@ -1010,7 +1010,7 @@ await step('films: a film lesson shows Raden · Film · Check, plays the video w
   await p.locator('.lesson > .film-next').click();
   if (await p.locator('.film-frame').count()) throw new Error('film frame left open on the next step');
   // no film page either: the lesson's own text, so he is never stuck
-  await cf.route(/films\/eng\.machining\.turning\.html/, (r) => r.fulfill({ status: 404, body: '' }));
+  await cf.route(/films\/eng\.machining\.cutting\.html/, (r) => r.fulfill({ status: 404, body: '' }));
   await open();
   await p.locator('.film-card .teach-text').waitFor({ timeout: 8000 });
   if (!(await p.locator('.film-card .teach-text').innerText()).includes(lesson.teach.at(-1).slice(-25))) throw new Error('text fallback without the lesson text');
