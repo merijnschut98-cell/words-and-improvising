@@ -544,17 +544,52 @@ export default {
           why: 'Heat breaks down the cellulose paper around the windings; hotter means faster ageing.',
         },
       ],
-      teach: [
-        'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate (as in Reliability and asset strategy).',
-        'That is why a cool-running transformer can last 40 to 60 years, while one that runs hot for years can lose decades.\n\nThermal inertia helps: the oil and steel heat up slowly, with a time constant of about three hours, so a one-hour evening peak at 120% does little harm, while weeks at 120% do a lot. Engineers therefore look at the load profile, the load hour by hour over a day and a year, not only at the peak.',
-        'Heat pumps, electric cars and solar panels change that profile. Many secondary substations now run hotter, for longer, than they were designed for: on winter evenings and on sunny summer afternoons.\n\nExperts argue about how far you can push them. Some operators accept regular overloads to buy time until the grid is reinforced; others warn that this eats the remaining life of thousands of units at once, so failures later arrive in a wave.',
-        'For large substation transformers, the oil is a health check. Dissolved gas analysis (DGA) measures the gases dissolved in an oil sample.\n\nHydrogen points to partial discharge: tiny sparks inside the insulation that do not yet bridge it. Acetylene points to arcing, ethylene to overheating, and carbon monoxide to paper breaking down. The trend over time matters more than one value. Large transformers often have an online DGA monitor that samples every few hours.',
-        'Secondary substation transformers are different: there are tens of thousands of them, mostly hermetically sealed (closed airtight, with no opening to take oil from easily), so they are rarely sampled. Operators decide what to replace from age, measured load and failure data. Smart meters and station monitoring now give much better load data than a few years ago.\n\nTypical failure: a replacement list based on age alone. A sharp question: “How many hours a year did this unit run above its rating?”',
+      parts: [
+        {
+          id: 'paper',
+          title: 'Paper, heat and the hot spot',
+          teach: [
+            'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate (as in Reliability and asset strategy).',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'inertia',
+          title: 'Thermal inertia and the load profile',
+          teach: [
+            'That is why a cool-running transformer can last 40 to 60 years, while one that runs hot for years can lose decades.\n\nThermal inertia helps: the oil and steel heat up slowly, with a time constant of about three hours, so a one-hour evening peak at 120% does little harm, while weeks at 120% do a lot. Engineers therefore look at the load profile, the load hour by hour over a day and a year, not only at the peak.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'profile',
+          title: 'New loads, hotter stations',
+          teach: [
+            'Heat pumps, electric cars and solar panels change that profile. Many secondary substations now run hotter, for longer, than they were designed for: on winter evenings and on sunny summer afternoons.\n\nExperts argue about how far you can push them. Some operators accept regular overloads to buy time until the grid is reinforced; others warn that this eats the remaining life of thousands of units at once, so failures later arrive in a wave.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'oil',
+          title: 'The oil as a health check',
+          teach: [
+            'For large substation transformers, the oil is a health check. Dissolved gas analysis (DGA) measures the gases dissolved in an oil sample.\n\nHydrogen points to partial discharge: tiny sparks inside the insulation that do not yet bridge it. Acetylene points to arcing, ethylene to overheating, and carbon monoxide to paper breaking down. The trend over time matters more than one value. Large transformers often have an online DGA monitor that samples every few hours.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 150/10 kV transformer of 40 MVA shows a rising level of acetylene in its quarterly oil samples: from 0 to 3 to 9 ppm (parts per million) in a year. Acetylene means arcing inside.\n\nThe asset manager orders a monthly sample, an online monitor and an inspection of the on-load tap changer: it switches under load, and a leak from its own oil compartment into the main tank is a common source. The next outage window is planned within six weeks. Without DGA, the first sign might have been a failure taking out the whole substation.',
+          },
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'sealed',
+          title: 'Sealed units and what to ask',
+          teach: [
+            'Secondary substation transformers are different: there are tens of thousands of them, mostly hermetically sealed (closed airtight, with no opening to take oil from easily), so they are rarely sampled. Operators decide what to replace from age, measured load and failure data. Smart meters and station monitoring now give much better load data than a few years ago.\n\nTypical failure: a replacement list based on age alone. A sharp question: “How many hours a year did this unit run above its rating?”',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 150/10 kV transformer of 40 MVA shows a rising level of acetylene in its quarterly oil samples: from 0 to 3 to 9 ppm (parts per million) in a year. Acetylene means arcing inside.\n\nThe asset manager orders a monthly sample, an online monitor and an inspection of the on-load tap changer: it switches under load, and a leak from its own oil compartment into the main tank is a common source. The next outage window is planned within six weeks. Without DGA, the first sign might have been a failure taking out the whole substation.',
-      },
       said: 'What engineers say: “The DGA shows acetylene trending up. That’s arcing; we need to get inside before it lets go.”',
       recall: [
         {
@@ -582,6 +617,34 @@ export default {
           options: ['Their oil does not age, so sampling is not needed', 'Sampling them is forbidden by the regulator', 'There are tens of thousands, mostly sealed', 'They are dry-type units that hold no oil'],
           answer: 'There are tens of thousands, mostly sealed',
           why: 'Operators use age, load and failure data instead.',
+        },
+        {
+          q: 'Which of these make a secondary substation run hotter, for longer, than it was designed for? Tick all that apply.',
+          kind: 'all',
+          options: ['Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening', 'The slow warming of the oil and steel', 'A larger transformer fitted in the station'],
+          answers: ['Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening'],
+          why: 'Heat pumps, solar panels and electric cars change the load profile, so stations run hotter for longer on winter evenings and sunny summer afternoons. The slow warming of the oil helps rather than hurts, and a larger transformer would run cooler, not hotter.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Insulation paper', 'Cellulose around the windings that heat slowly breaks down'],
+            ['Hot-spot temperature', 'The temperature at the hottest point of the winding'],
+            ['Thermal inertia', 'Oil and steel heat up slowly, in hours'],
+            ['Load profile', 'The load hour by hour over a day and a year'],
+          ],
+          why: 'The paper is the part that ages, and the hot spot sets the pace. Thermal inertia explains why a short peak does little harm, and the load profile is what engineers look at instead of the peak alone.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A grid operator wants to rank 30,000 sealed secondary substation transformers for replacement. Taking oil samples is not practical. What is the best basis for the ranking?',
+          kind: 'best',
+          options: ['Age, the hours above rating from measured load, and failure data of the same type', 'The age of the unit, since the oldest units fail first', 'The oil colour in the sight glass of the transformer', 'The year the substation was last painted'],
+          answer: 'Age, the hours above rating from measured load, and failure data of the same type',
+          close: 'The age of the unit, since the oldest units fail first',
+          why: 'Sealed units are rarely sampled, so operators decide from age, measured load and failure data. Age alone is the typical failure: it ignores how hot the unit has actually run.',
         },
       ],
       situation: {
@@ -615,26 +678,60 @@ export default {
           why: 'IEC 60076-7 allows loading above the rating as long as the hot spot, the top oil and the daily ageing stay within limits. A cold evening helps.',
         },
       ],
-      teach: [
-        'The nameplate rating is a continuous load at a reference ambient temperature, 20 °C on average for IEC transformers, at which the hot spot reaches 98 °C. Real load is never continuous: it follows the load profile, and the air is often colder.\n\nThe loading guide, IEC 60076-7, lets you go above the rating as long as you keep track of temperature and ageing. A cold winter evening is the easy case: cold air cools well, exactly when the heat-pump peak comes.',
-        'The guide uses the relative ageing rate: 1 at a 98 °C hot spot, doubling every 6 °C hotter and halving every 6 °C cooler. Add up rate × hours over a day and you get the loss of life in “normal hours”.\n\nSo 18 hours at 86 °C (rate 0.25) and 6 hours at 104 °C (rate 2) give 18 × 0.25 + 6 × 2 = 16.5 hours: less than 24. The hot evening is paid for by the cool night.',
-        'There are limits beyond ageing. For distribution transformers the guide gives, for normal cyclic loading, at most 1.5 times rated current, a 120 °C hot spot and a 105 °C top-oil temperature, the temperature of the oil at the top of the tank. For emergency loading, after a fault elsewhere, it allows up to 1.8 times rated current and a 140 °C hot spot, for a limited time.\n\nAbove about 140 °C, gas bubbles can form in the paper and oil and cause a breakdown at once.',
-        'To use this you need data: the load per quarter of an hour, the ambient temperature, ideally the top-oil temperature. Station monitoring and smart meters now give this for many secondary substations. A thermal model, like the one in the figure of How a transformer works, turns load into hot spot and ageing.\n\nExperts argue about margins: how sure are we of the measured load, of the cooling of a kiosk in a hot summer, of the real state of 40-year-old paper?',
-        'Typical failures: judging a station by its peak alone; using the rating at 20 °C on a 32 °C summer day in a sunny kiosk; forgetting that a long solar peak in warm air is harder than a short winter peak.\n\nA sharp question: “How many hours last year was the hot spot above 98 °C, and how much life did that use?”',
+      parts: [
+        {
+          id: 'rating',
+          title: 'Rating and the loading guide',
+          teach: [
+            'The nameplate rating is a continuous load at a reference ambient temperature, 20 °C on average for IEC transformers, at which the hot spot reaches 98 °C. Real load is never continuous: it follows the load profile, and the air is often colder.\n\nThe loading guide, IEC 60076-7, lets you go above the rating as long as you keep track of temperature and ageing. A cold winter evening is the easy case: cold air cools well, exactly when the heat-pump peak comes.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'rate',
+          title: 'The relative ageing rate',
+          teach: [
+            'The guide uses the relative ageing rate: 1 at a 98 °C hot spot, doubling every 6 °C hotter and halving every 6 °C cooler. Add up rate × hours over a day and you get the loss of life in “normal hours”.\n\nA day with a hot evening and a long cool night can use less than 24 normal hours: the hot evening is paid for by the cool night. A day that stays hot for long uses more than 24.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 400 kVA station feeds a street where heat pumps arrived. Monitoring shows 4 hours a day at a 110 °C hot spot on cold evenings and 20 hours at about 80 °C.\n\nAt 110 °C ageing runs about four times as fast as at 98 °C; at 80 °C about an eighth. Together that is roughly 18 normal hours of life for the day, under 24. The hot spot stays under 120 °C, so the planner leaves the unit in and puts the station on the list for a 630 kVA unit in two years.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'limits',
+          title: 'Limits beyond ageing',
+          teach: [
+            'There are limits beyond ageing. For distribution transformers the guide gives, for normal cyclic loading, at most 1.5 times rated current, a 120 °C hot spot and a 105 °C top-oil temperature, the temperature of the oil at the top of the tank. For emergency loading, after a fault elsewhere, it allows up to 1.8 times rated current and a 140 °C hot spot, for a limited time.\n\nAbove about 140 °C, gas bubbles can form in the paper and oil and cause a breakdown at once.',
+          ],
+          ask: ['r1', 'r3', 'r4'],
+        },
+        {
+          id: 'data',
+          title: 'The data you need',
+          teach: [
+            'To use this you need data: the load per quarter of an hour, the ambient temperature, ideally the top-oil temperature. Station monitoring and smart meters now give this for many secondary substations. A thermal model, like the one in the figure of How a transformer works, turns load into hot spot and ageing.\n\nExperts argue about margins: how sure are we of the measured load, of the cooling of a kiosk in a hot summer, of the real state of 40-year-old paper?',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'traps',
+          title: 'Typical failures',
+          teach: [
+            'Typical failures: judging a station by its peak alone; using the rating at 20 °C on a 32 °C summer day in a sunny kiosk; forgetting that a long solar peak in warm air is harder than a short winter peak.\n\nA sharp question: “How many hours last year was the hot spot above 98 °C, and how much life did that use?”',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 400 kVA station feeds a street where heat pumps arrived. Monitoring shows 4 hours a day at a 110 °C hot spot on cold evenings and 20 hours at about 80 °C.\n\nAgeing: 110 °C is 12 °C above 98 °C, so rate 2 × 2 = 4; 80 °C is 18 °C below, so rate 1/8 = 0.125. Day total: 4 × 4 + 20 × 0.125 = 16 + 2.5 = 18.5 normal hours, under 24. The hot spot stays under 120 °C, so the planner leaves the unit in and puts the station on the list for a 630 kVA unit in two years.',
-      },
       said: 'What engineers say: “It peaks at 115%, but only for three hours on cold evenings. On ageing it’s fine; watch it in a summer heatwave.”',
       recall: [
         {
-          q: 'Using the 6 °C rule, a transformer runs 3 hours at a 116 °C hot spot (ageing rate 8) and 21 hours at 80 °C (ageing rate 0.125). How many normal hours of life does that day use?',
-          number: 26.6,
-          tolerance: 0.2,
-          unit: 'h',
-          hint: 'Multiply each period’s hours by its ageing rate, then add the two results.',
-          why: '3 × 8 + 21 × 0.125 = 24 + 2.625 ≈ 26.6 hours: a bit more than one normal day.',
+          q: 'A transformer runs a few hours a day at a hot spot well above 98 °C and the rest of the day well below it. How do you judge that day?',
+          options: ['Add up, per period, the ageing rate times its hours, and compare the total with 24 normal hours', 'Take the highest hot spot of the day and use its ageing rate for the whole day', 'Average the two temperatures and ignore the hours', 'Read the top-oil temperature at noon and use that for the day'],
+          answer: 'Add up, per period, the ageing rate times its hours, and compare the total with 24 normal hours',
+          hint: 'Each period counts for its own hours.',
+          why: 'The guide sums rate × hours per period. A short hot period can be paid for by a long cool one, so the day total can end below or above 24 normal hours.',
         },
         {
           q: 'What is the hot-spot limit in IEC 60076-7 for normal cyclic loading of a distribution transformer?',
@@ -653,6 +750,30 @@ export default {
           options: ['Gas bubbles can form and cause a breakdown', 'The tap changer locks itself in its current position', 'The no-load losses rise permanently', 'The oil turns thick and stops flowing to the fins'],
           answer: 'Gas bubbles can form and cause a breakdown',
           why: 'At these temperatures moisture in the paper can form gas bubbles, which weaken the insulation at once.',
+        },
+        {
+          q: 'Match each value of the loading guide to what it stands for.',
+          kind: 'match',
+          pairs: [
+            ['98 °C hot spot', 'Design value at rated load, ageing rate 1'],
+            ['120 °C hot spot', 'Limit for normal cyclic loading'],
+            ['1.8 times rated current', 'Upper limit for emergency loading'],
+            ['140 °C hot spot', 'Gas bubbles can form and cause a breakdown'],
+          ],
+          why: 'The 98 °C is the design point, 120 °C the normal limit for distribution transformers, 1.8 times rated current the emergency ceiling, and about 140 °C is where bubbles in paper and oil can cause a breakdown at once.',
+        },
+        {
+          q: 'Which statements about transformer rating and loading are true? Tick all that apply.',
+          kind: 'all',
+          options: ['The nameplate rating is a continuous load at a reference ambient temperature', 'A cold winter evening is the easy case for loading above the rating', 'Any load above the rating ruins the transformer at once', 'The loading guide lets you exceed the rating while you keep track of temperature and ageing', 'The rating already includes the extra heat of a long summer peak'],
+          answers: ['The nameplate rating is a continuous load at a reference ambient temperature', 'A cold winter evening is the easy case for loading above the rating', 'The loading guide lets you exceed the rating while you keep track of temperature and ageing'],
+          why: 'The rating is a continuous load at a reference temperature, and real load is lower most of the time and the air is often colder. The guide allows going above it while you track temperature and ageing, so an overload is not a sudden failure.',
+        },
+        {
+          q: 'Which data do you need to turn a load profile into hot spot and ageing?',
+          options: ['The load per quarter of an hour and the ambient temperature, ideally also the top-oil temperature', 'The purchase price and the year of manufacture of the transformer', 'The number of customers on the station and their main fuses', 'The vector group and the short-circuit impedance on the nameplate'],
+          answer: 'The load per quarter of an hour and the ambient temperature, ideally also the top-oil temperature',
+          why: 'A thermal model needs the load per quarter of an hour, the ambient temperature and ideally the top-oil temperature. Station monitoring and smart meters now give this for many stations.',
         },
       ],
       situation: {
@@ -686,19 +807,54 @@ export default {
           why: 'Ethylene points to overheating, carbon monoxide to paper; little acetylene argues against arcing.',
         },
       ],
-      teach: [
-        'The ageing lesson named the gases. A key gas is the gas that points to one kind of fault: hydrogen to partial discharge, methane and ethane to low-temperature overheating, ethylene to hotter overheating, acetylene to arcing, carbon monoxide and carbon dioxide to heated paper.\n\nOne value says little. IEC 60599 and IEEE C57.104 look at three things: levels against typical values for that type of transformer, ratios between gases, and the rate of change, how fast a gas grows between samples.',
-        'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 120, 260 and 20 ppm give 30%, 65% and 5%: mostly ethylene, little acetylene, the zone of hot thermal faults, T3.',
-        'Oil tells you less about the paper, which cannot be sampled without opening the unit. Furan analysis measures furans, compounds that only form when paper breaks down. They correlate with the degree of polymerisation (DP), the length of the cellulose chains: around 1,000 to 1,200 for new paper, around 200 near end of life, when paper turns brittle and can tear under the forces of a short circuit.\n\nMoisture in the paper speeds up ageing several times and lowers its breakdown strength.',
-        'In practice, large transformers are sampled once or twice a year, with online monitors on critical units. The lab report gives levels; the asset engineer reads trends together with the history, the load and recent events, such as a nearby short circuit or a tap-changer service.\n\nA common trap: an on-load tap changer whose own oil leaks into the main tank, so normal switching gases look like an internal arc. Oil analysis for gearboxes and hydraulics is in Maintenance.',
-        'Experts argue about thresholds: the IEEE and IEC values are generic, and operators with large fleets set their own from statistics. Another debate: when does a rising gas justify taking a 150/10 kV transformer out of service, with all the switching and risk that brings?\n\nA sharp question: “Is this a high level or a fast rise? What changed between the last two samples?”',
+      parts: [
+        {
+          id: 'gases',
+          title: 'Key gases and three checks',
+          teach: [
+            'The ageing lesson named the gases. A key gas is the gas that points to one kind of fault: hydrogen to partial discharge, methane and ethane to low-temperature overheating, ethylene to hotter overheating, acetylene to arcing, carbon monoxide and carbon dioxide to heated paper.\n\nOne value says little. IEC 60599 and IEEE C57.104 look at three things: levels against typical values for that type of transformer, ratios between gases, and the rate of change, how fast a gas grows between samples.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'duval',
+          title: 'The Duval triangle',
+          teach: [
+            'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 120, 260 and 20 ppm give 30%, 65% and 5%: mostly ethylene, little acetylene, the zone of hot thermal faults, T3.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'paper',
+          title: 'Furans and the paper',
+          teach: [
+            'Oil tells you less about the paper, which cannot be sampled without opening the unit. Furan analysis measures furans, compounds that only form when paper breaks down. They correlate with the degree of polymerisation (DP), the length of the cellulose chains: around 1,000 to 1,200 for new paper, around 200 near end of life, when paper turns brittle and can tear under the forces of a short circuit.\n\nMoisture in the paper speeds up ageing several times and lowers its breakdown strength.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'practice',
+          title: 'Sampling in practice',
+          teach: [
+            'In practice, large transformers are sampled once or twice a year, with online monitors on critical units. The lab report gives levels; the asset engineer reads trends together with the history, the load and recent events, such as a nearby short circuit or a tap-changer service.\n\nA common trap: an on-load tap changer whose own oil leaks into the main tank, so normal switching gases look like an internal arc. Oil analysis for gearboxes and hydraulics is in Maintenance.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'debate',
+          title: 'Thresholds and sharp questions',
+          teach: [
+            'Experts argue about thresholds: the IEEE and IEC values are generic, and operators with large fleets set their own from statistics. Another debate: when does a rising gas justify taking a 150/10 kV transformer out of service, with all the switching and risk that brings?\n\nA sharp question: “Is this a high level or a fast rise? What changed between the last two samples?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500.',
+            ask: 'What kind of fault does the triangle point to, how urgent is it, and what would you do next?',
+            reveal: 'Shares now: 120, 260 and 20 out of 400 ppm, so 30% methane, 65% ethylene, 5% acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew about 70% in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500.',
-        ask: 'What kind of fault does the triangle point to, how urgent is it, and what would you do next?',
-        reveal: 'Shares now: 120, 260 and 20 out of 400 ppm, so 30% methane, 65% ethylene, 5% acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew about 70% in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
-      },
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
@@ -708,12 +864,11 @@ export default {
           why: 'Mostly ethylene with little acetylene is the zone of hot thermal faults, T3; arcing would show a large share of acetylene.',
         },
         {
-          q: 'Acetylene rises from 2 to 8 ppm over two months. What is the rate of change, in ppm per month?',
-          number: 3,
-          tolerance: 0.2,
-          unit: 'ppm/month',
-          hint: 'Take the rise between the two samples and divide it by the months between them.',
-          why: '(8 − 2) / 2 = 3 ppm per month: a fast rise for acetylene, which calls for action.',
+          q: 'Acetylene in a transformer’s oil rises from 2 to 8 ppm over two months. How do you judge that?',
+          options: ['As a fast rise for acetylene, which calls for action even though the level is still low', 'As normal, because 8 ppm is under the alarm level', 'As a sampling error, because levels cannot rise that fast', 'As ageing paper, because acetylene comes from cellulose'],
+          answer: 'As a fast rise for acetylene, which calls for action even though the level is still low',
+          hint: 'Think about how fast it rises, not only how high it is.',
+          why: 'The rate of change matters as much as the level: a fourfold rise in two months shows an active fault, and acetylene points to arcing.',
         },
         {
           q: 'For a 35-year-old transformer the owner wants to estimate the remaining life from an oil analysis. What does the furan result tell them?',
@@ -726,6 +881,28 @@ export default {
           options: ['Labs often mix up samples of different units', 'Gas levels fall by themselves after sampling', 'A fast rise shows a fault that is active now', 'IEC 60599 forbids using a single sample'],
           answer: 'A fast rise shows a fault that is active now',
           why: 'Normal levels differ per unit and type; a fast rise shows a process that is going on now.',
+        },
+        {
+          q: 'Match each gas in the oil to what it points to.',
+          kind: 'match',
+          pairs: [
+            ['Hydrogen', 'Partial discharge, tiny sparks in the insulation'],
+            ['Methane and ethane', 'Overheating at a low temperature'],
+            ['Ethylene', 'Overheating at a higher temperature'],
+            ['Carbon monoxide and dioxide', 'Heated paper'],
+          ],
+          why: 'Each key gas points to one kind of fault, so the mix of gases tells you what is going on. Acetylene, for arcing, completes the set.',
+        },
+        {
+          q: 'Put the steps in order for a transformer whose gas level is rising.',
+          kind: 'order',
+          items: [
+            'Compare the levels with typical values and the trend between samples',
+            'Plot the gas shares in the Duval triangle to see the fault type',
+            'Check recent events, such as a nearby short circuit or tap-changer service',
+            'Decide on monthly sampling, an online monitor or an inspection',
+          ],
+          why: 'One value says little: you read levels and trend first, then the type of fault, then the history that might explain it, and only then decide what to do.',
         },
       ],
       situation: {
@@ -759,19 +936,54 @@ export default {
           why: '60 / 12,000 = 0.005, so 0.5% a year.',
         },
       ],
-      teach: [
-        'For a fleet of thousands of secondary substation transformers, nobody can test every unit. A health index, the score defined in Reliability and asset strategy, combines what you do know: age, measured loading and loss of life, type and manufacturer, inspection findings such as leaks and rust, and the failure history of the same type.\n\nIt answers one question: which units are most likely to fail soon? The consequence, how many customers or which hospital, is a separate input; together they give risk (see risk in euros in that module).',
-        'A simple index gives each input a score and a weight. Age 8 out of 10, loading 6, condition 3, with weights of 40%, 30% and 30%: 0.4 × 8 + 0.3 × 6 + 0.3 × 3 = 5.9.\n\nThat number means nothing until you calibrate it: check against real failures whether units with high scores did fail more often. Calibration turns a score into a probability of failure per year. Without it, an index is opinion with decimals.',
-        'In Great Britain all distribution operators use CNAIM, a common methodology set by the regulator Ofgem, to compute health, probability of failure and monetised risk per asset. Dutch operators each have their own methods within their asset management system under NTA 8120, the Dutch asset management standard for grid operators.\n\nThe Dutch outage registration Nestor, kept by the grid operators together, gives fleet-wide failure numbers to calibrate against.',
-        'The index drives choices beyond replace or keep. A swap: exchange a heavily loaded unit and a lightly loaded one between two stations, so the old one gets an easy life. Upsizing during reinforcement: where a street needs capacity anyway, replace the oldest units first. Refurbishing: dry or regenerate the oil, replace gaskets.\n\nFor sealed distribution units refurbishing is rare; for large substation transformers it can add years.',
-        'Experts argue about data: many units have no load data from before smart meters, inspection records are free text, and failure causes are coded inconsistently. A detailed index on bad data gives false precision.\n\nTypical failure: a fine dashboard that ranks units by age with extra steps. A sharp question: “If we took age out of the index, would the ranking still predict last year’s failures?”',
+      parts: [
+        {
+          id: 'index',
+          title: 'What a health index does',
+          teach: [
+            'For a fleet of thousands of secondary substation transformers, nobody can test every unit. A health index, the score defined in Reliability and asset strategy, combines what you do know: age, measured loading and loss of life, type and manufacturer, inspection findings such as leaks and rust, and the failure history of the same type.\n\nIt answers one question: which units are most likely to fail soon? The consequence, how many customers or which hospital, is a separate input; together they give risk (see risk in euros in that module).',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'score',
+          title: 'Scoring and calibrating',
+          teach: [
+            'A simple index gives each input a score and a weight. Age 8 out of 10, loading 6 and condition 3, weighted 40%, 30% and 30%, give a score of about 6.\n\nThat number means nothing until you calibrate it: check against real failures whether units with high scores did fail more often. Calibration turns a score into a probability of failure per year. Without it, an index is opinion with decimals.',
+          ],
+          ask: ['r2', 'r1'],
+        },
+        {
+          id: 'methods',
+          title: 'CNAIM, NTA 8120 and Nestor',
+          teach: [
+            'In Great Britain all distribution operators use CNAIM, a common methodology set by the regulator Ofgem, to compute health, probability of failure and monetised risk per asset. Dutch operators each have their own methods within their asset management system under NTA 8120, the Dutch asset management standard for grid operators.\n\nThe Dutch outage registration Nestor, kept by the grid operators together, gives fleet-wide failure numbers to calibrate against.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'choices',
+          title: 'Beyond replace or keep',
+          teach: [
+            'The index drives choices beyond replace or keep. A swap: exchange a heavily loaded unit and a lightly loaded one between two stations, so the old one gets an easy life. Upsizing during reinforcement: where a street needs capacity anyway, replace the oldest units first. Refurbishing: dry or regenerate the oil, replace gaskets.\n\nFor sealed distribution units refurbishing is rare; for large substation transformers it can add years.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'data',
+          title: 'Data debates and failures',
+          teach: [
+            'Experts argue about data: many units have no load data from before smart meters, inspection records are free text, and failure causes are coded inconsistently. A detailed index on bad data gives false precision.\n\nTypical failure: a fine dashboard that ranks units by age with extra steps. A sharp question: “If we took age out of the index, would the ranking still predict last year’s failures?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The budget allows 150 replacements this year from a fleet of 12,000. The index lists 400 units scoring above 7. Of those, 120 sit in streets that need reinforcement within three years anyway; 90 are lightly loaded units of a type with a known gasket problem; the rest are old but lightly loaded, with clean inspection records.',
+            ask: 'How would you fill the 150 places, and what would you check about the index first?',
+            reveal: 'First check calibration: did units above 7 actually fail more over the past five years? If yes, start with the 120 in reinforcement streets, replaced by bigger units, which solves capacity and condition at once. The 90 with the gasket problem may need a cheaper fix: a gasket campaign, not new transformers.\n\nThat leaves 30 places for the highest-risk old units, ranked by consequence, such as units feeding care homes. The old, lightly loaded, clean units can wait: age alone is weak evidence.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The budget allows 150 replacements this year from a fleet of 12,000. The index lists 400 units scoring above 7. Of those, 120 sit in streets that need reinforcement within three years anyway; 90 are lightly loaded units of a type with a known gasket problem; the rest are old but lightly loaded, with clean inspection records.',
-        ask: 'How would you fill the 150 places, and what would you check about the index first?',
-        reveal: 'First check calibration: did units above 7 actually fail more over the past five years? If yes, start with the 120 in reinforcement streets, replaced by bigger units, which solves capacity and condition at once. The 90 with the gasket problem may need a cheaper fix: a gasket campaign, not new transformers.\n\nThat leaves 30 places for the highest-risk old units, ranked by consequence, such as units feeding care homes. The old, lightly loaded, clean units can wait: age alone is weak evidence.',
-      },
       said: 'What engineers say: “The index says replace 400. Half of those are just old. Show me the ones that are old, hot and have a history.”',
       recall: [
         {
@@ -781,12 +993,11 @@ export default {
           why: 'An index that only orders units by age adds nothing. If the ranking still predicts real failures without age, the other inputs carry information.',
         },
         {
-          q: 'A fleet of 8,000 transformers has 36 failures in a year. What is the failure rate, in % per transformer per year?',
-          number: 0.45,
-          tolerance: 0.02,
-          unit: '%',
-          hint: 'Divide the failures by the number of units, then multiply by a hundred for a percentage.',
-          why: '36 / 8,000 = 0.0045, so 0.45% a year.',
+          q: 'A fleet of 8,000 transformers has 36 failures in a year. How do you express the failure rate so it compares with another fleet?',
+          options: ['As a share of the units per year, about half a percent', 'As the number of failures per year, 36', 'As the number of units per failure, 8,000', 'As the share of failures caused by age'],
+          answer: 'As a share of the units per year, about half a percent',
+          hint: 'Compare the failures with the number of units.',
+          why: '36 of 8,000 is about 0.45% a year. A rate per unit and per year compares fleets of different size, a plain count does not.',
         },
         {
           q: 'A health index score from 0 to 100 says little by itself about how often a station fails. What turns it into a probability of failure?',
@@ -799,6 +1010,30 @@ export default {
           options: ['Replacing both units with one larger unit', 'Selling the old unit back to its manufacturer', 'Switching both stations onto one shared ring', 'Exchanging them so the old one runs cooler'],
           answer: 'Exchanging them so the old one runs cooler',
           why: 'The old unit moves to the light load and ages slowly; the younger one takes the heavy load.',
+        },
+        {
+          q: 'Match each name to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Health index', 'Score that ranks which units are most likely to fail soon'],
+            ['CNAIM', 'British method for health, failure probability and monetised risk'],
+            ['NTA 8120', 'Dutch standard for asset management of grid operators'],
+            ['Nestor', 'Outage registration the Dutch operators keep together'],
+          ],
+          why: 'The index ranks units, CNAIM is the common British way to compute it, NTA 8120 frames asset management in the Netherlands, and Nestor gives the fleet-wide failure numbers to calibrate against.',
+        },
+        {
+          q: 'Which of these are ways to use the index beyond replace or keep? Tick all that apply.',
+          kind: 'all',
+          options: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets', 'Ordering a new unit for a score above 5', 'Dropping the load data, because the index already has age'],
+          answers: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets'],
+          why: 'A swap, replacing the oldest units during reinforcement and refurbishing large units are all uses of the index beyond replace or keep. Ordering on a score without calibration, or dropping the load data, would weaken the index.',
+        },
+        {
+          q: 'A very detailed health index is built on patchy data. What is the typical risk?',
+          options: ['False precision: scores with decimals that say more than the data support', 'The ranking puts the youngest units first', 'The index cannot be calibrated against failures', 'The index is rejected by the Dutch asset management standard'],
+          answer: 'False precision: scores with decimals that say more than the data support',
+          why: 'Many units have no load data from before smart meters and failure causes are coded inconsistently, so a detailed index on bad data gives false precision.',
         },
       ],
       situation: {

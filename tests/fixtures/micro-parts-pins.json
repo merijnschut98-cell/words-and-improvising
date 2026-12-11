@@ -170,6 +170,34 @@
       "inverters",
       "remedies",
       "field"
+    ],
+    "eng.transformers.ageing": [
+      "paper",
+      "inertia",
+      "profile",
+      "oil",
+      "sealed"
+    ],
+    "eng.transformers.loading": [
+      "rating",
+      "rate",
+      "limits",
+      "data",
+      "traps"
+    ],
+    "eng.transformers.dga": [
+      "gases",
+      "duval",
+      "paper",
+      "practice",
+      "debate"
+    ],
+    "eng.transformers.health": [
+      "index",
+      "score",
+      "methods",
+      "choices",
+      "data"
     ]
   }
 }

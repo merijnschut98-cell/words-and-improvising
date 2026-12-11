@@ -544,17 +544,52 @@ export default {
           why: 'Warmte breekt het cellulosepapier rond de wikkelingen af; heter betekent sneller verouderen.',
         },
       ],
-      teach: [
-        'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid (zoals in Betrouwbaarheid en assetstrategie).',
-        'Daarom kan een koel draaiende transformator 40 tot 60 jaar meegaan, terwijl een die jarenlang te warm draait tientallen jaren kan verliezen.\n\nThermische traagheid helpt: olie en staal warmen langzaam op, met een tijdconstante van zo’n drie uur. Een avondpiek van een uur op 120% doet dus weinig kwaad, weken op 120% heel veel. Engineers kijken daarom naar het belastingprofiel, de belasting uur voor uur over een dag en een jaar, niet alleen naar de piek.',
-        'Warmtepompen, elektrische auto’s en zonnepanelen veranderen dat profiel. Veel netstations draaien nu warmer en langer dan waar ze voor ontworpen zijn: op winteravonden en op zonnige zomermiddagen.\n\nExperts zijn het oneens over hoe ver je ze kunt belasten. Sommige netbeheerders accepteren regelmatige overbelasting om tijd te kopen tot het net verzwaard is; anderen waarschuwen dat dit de restlevensduur van duizenden transformatoren tegelijk opeet, zodat de storingen later in een golf komen.',
-        'Bij grote transformatoren in onderstations is de olie een gezondheidscheck. Gas-in-olie-analyse, DGA (dissolved gas analysis), meet de gassen die in een oliemonster zijn opgelost.\n\nWaterstof wijst op partiële ontlading: kleine vonkjes in de isolatie die er nog niet doorheen slaan. Acetyleen wijst op vlambogen (arcing), etheen op oververhitting, en koolmonoxide op papier dat afbreekt. De trend in de tijd zegt meer dan één waarde. Grote transformatoren hebben vaak een online DGA-monitor die om de paar uur meet.',
-        'Netstationtransformatoren zijn anders: er zijn er tienduizenden, meestal hermetisch gesloten (luchtdicht dicht, zonder makkelijke plek om olie af te tappen), dus ze worden zelden bemonsterd. Netbeheerders bepalen wat vervangen moet worden aan de hand van leeftijd, gemeten belasting en storingsdata. Slimme meters en netstationmonitoring geven nu veel betere belastingdata dan een paar jaar geleden.\n\nTypische fout: een vervangingslijst alleen op leeftijd. Een scherpe vraag: “Hoeveel uur per jaar draaide deze transformator boven zijn vermogen?”',
+      parts: [
+        {
+          id: 'paper',
+          title: 'Papier, warmte en de hotspot',
+          teach: [
+            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid (zoals in Betrouwbaarheid en assetstrategie).',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'inertia',
+          title: 'Thermische traagheid en het belastingprofiel',
+          teach: [
+            'Daarom kan een koel draaiende transformator 40 tot 60 jaar meegaan, terwijl een die jarenlang te warm draait tientallen jaren kan verliezen.\n\nThermische traagheid helpt: olie en staal warmen langzaam op, met een tijdconstante van zo’n drie uur. Een avondpiek van een uur op 120% doet dus weinig kwaad, weken op 120% heel veel. Engineers kijken daarom naar het belastingprofiel, de belasting uur voor uur over een dag en een jaar, niet alleen naar de piek.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'profile',
+          title: 'Nieuwe belasting, warmere stations',
+          teach: [
+            'Warmtepompen, elektrische auto’s en zonnepanelen veranderen dat profiel. Veel netstations draaien nu warmer en langer dan waar ze voor ontworpen zijn: op winteravonden en op zonnige zomermiddagen.\n\nExperts zijn het oneens over hoe ver je ze kunt belasten. Sommige netbeheerders accepteren regelmatige overbelasting om tijd te kopen tot het net verzwaard is; anderen waarschuwen dat dit de restlevensduur van duizenden transformatoren tegelijk opeet, zodat de storingen later in een golf komen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'oil',
+          title: 'De olie als gezondheidscheck',
+          teach: [
+            'Bij grote transformatoren in onderstations is de olie een gezondheidscheck. Gas-in-olie-analyse, DGA (dissolved gas analysis), meet de gassen die in een oliemonster zijn opgelost.\n\nWaterstof wijst op partiële ontlading: kleine vonkjes in de isolatie die er nog niet doorheen slaan. Acetyleen wijst op vlambogen (arcing), etheen op oververhitting, en koolmonoxide op papier dat afbreekt. De trend in de tijd zegt meer dan één waarde. Grote transformatoren hebben vaak een online DGA-monitor die om de paar uur meet.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een 150/10 kV-transformator van 40 MVA laat in de oliemonsters per kwartaal een stijgend acetyleengehalte zien: van 0 naar 3 naar 9 ppm (deeltjes per miljoen) in een jaar. Acetyleen betekent vlambogen binnenin.\n\nDe assetmanager laat maandelijks bemonsteren, plaatst een online monitor en laat de regelschakelaar inspecteren: die schakelt onder belasting, en een lek van zijn eigen oliecompartiment naar de hoofdtank is een bekende bron. Het eerstvolgende onderhoudsvenster wordt binnen zes weken gepland. Zonder DGA was het eerste signaal misschien een storing geweest die het hele onderstation platlegt.',
+          },
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'sealed',
+          title: 'Gesloten units en wat je vraagt',
+          teach: [
+            'Netstationtransformatoren zijn anders: er zijn er tienduizenden, meestal hermetisch gesloten (luchtdicht dicht, zonder makkelijke plek om olie af te tappen), dus ze worden zelden bemonsterd. Netbeheerders bepalen wat vervangen moet worden aan de hand van leeftijd, gemeten belasting en storingsdata. Slimme meters en netstationmonitoring geven nu veel betere belastingdata dan een paar jaar geleden.\n\nTypische fout: een vervangingslijst alleen op leeftijd. Een scherpe vraag: “Hoeveel uur per jaar draaide deze transformator boven zijn vermogen?”',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een 150/10 kV-transformator van 40 MVA laat in de oliemonsters per kwartaal een stijgend acetyleengehalte zien: van 0 naar 3 naar 9 ppm (deeltjes per miljoen) in een jaar. Acetyleen betekent vlambogen binnenin.\n\nDe assetmanager laat maandelijks bemonsteren, plaatst een online monitor en laat de regelschakelaar inspecteren: die schakelt onder belasting, en een lek van zijn eigen oliecompartiment naar de hoofdtank is een bekende bron. Het eerstvolgende onderhoudsvenster wordt binnen zes weken gepland. Zonder DGA was het eerste signaal misschien een storing geweest die het hele onderstation platlegt.',
-      },
       said: 'Wat engineers zeggen: “De DGA laat acetyleen oplopen. Dat zijn vlambogen; we moeten erin voordat hij het begeeft.”',
       recall: [
         {
@@ -582,6 +617,34 @@ export default {
           options: ['Hun olie veroudert niet, dus bemonsteren hoeft niet', 'Bemonsteren is verboden door de toezichthouder', 'Er zijn er tienduizenden, meestal hermetisch dicht', 'Het zijn droge transformatoren zonder olie'],
           answer: 'Er zijn er tienduizenden, meestal hermetisch dicht',
           why: 'Netbeheerders gebruiken daar leeftijd, belasting en storingsdata.',
+        },
+        {
+          q: 'Welke van deze dingen laten een netstation warmer en langer draaien dan waarvoor het ontworpen is? Kies alles wat past.',
+          kind: 'all',
+          options: ['Warmtepompen op koude winteravonden', 'Zonnepanelen die terugleveren op zonnige zomermiddagen', 'Elektrische auto’s die ’s avonds laden', 'Het langzaam opwarmen van de olie en het staal', 'Een grotere transformator die in het netstation geplaatst wordt'],
+          answers: ['Warmtepompen op koude winteravonden', 'Zonnepanelen die terugleveren op zonnige zomermiddagen', 'Elektrische auto’s die ’s avonds laden'],
+          why: 'Warmtepompen, zonnepanelen en elektrische auto’s veranderen het belastingprofiel, dus stations draaien warmer en langer op winteravonden en zonnige zomermiddagen. Het langzaam opwarmen van de olie helpt juist, en een grotere transformator draait koeler, niet warmer.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Isolatiepapier', 'Cellulose om de wikkelingen die door warmte langzaam afbreekt'],
+            ['Hotspottemperatuur', 'De temperatuur op het heetste punt van de wikkeling'],
+            ['Thermische traagheid', 'Olie en staal warmen langzaam op, in uren'],
+            ['Belastingprofiel', 'De belasting uur voor uur over een dag en een jaar'],
+          ],
+          why: 'Het papier is het deel dat veroudert, en de hotspot bepaalt het tempo. Thermische traagheid verklaart waarom een korte piek weinig schade doet, en het belastingprofiel is waar engineers naar kijken in plaats van alleen naar de piek.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een netbeheerder wil 30.000 gesloten netstationtransformatoren op vervanging rangschikken. Olie bemonsteren is niet praktisch. Wat is de beste basis voor de ranglijst?',
+          kind: 'best',
+          options: ['Leeftijd, de uren boven het vermogen uit gemeten belasting en storingsdata van hetzelfde type', 'De leeftijd van de transformator, want de oudste faalt het eerst', 'De kleur van de olie in het kijkglas', 'Het jaar waarin het station voor het laatst geverfd is'],
+          answer: 'Leeftijd, de uren boven het vermogen uit gemeten belasting en storingsdata van hetzelfde type',
+          close: 'De leeftijd van de transformator, want de oudste faalt het eerst',
+          why: 'Gesloten units worden zelden bemonsterd, dus netbeheerders beslissen op leeftijd, gemeten belasting en storingsdata. Leeftijd alleen is de typische fout: ze negeert hoe heet de transformator echt gedraaid heeft.',
         },
       ],
       situation: {
@@ -615,26 +678,60 @@ export default {
           why: 'IEC 60076-7 staat belasting boven het vermogen toe zolang hotspot, topolie en dagelijkse veroudering binnen de grenzen blijven. Een koude avond helpt.',
         },
       ],
-      teach: [
-        'Het vermogen op het typeplaatje is een continue belasting bij een referentietemperatuur van de omgeving, voor IEC-transformatoren gemiddeld 20 °C, waarbij de hotspot 98 °C haalt. Echte belasting is nooit continu: ze volgt het belastingprofiel, en de lucht is vaak kouder.\n\nDe belastingsgids (loading guide), IEC 60076-7, laat je boven het vermogen gaan zolang je temperatuur en veroudering bijhoudt. Een koude winteravond is het makkelijke geval: koude lucht koelt goed, precies als de warmtepomppiek komt.',
-        'De gids werkt met de relatieve verouderingssnelheid (relative ageing rate): 1 bij een hotspot van 98 °C, verdubbeld per 6 °C warmer en gehalveerd per 6 °C kouder. Tel snelheid × uren op over een dag en je krijgt het levensduurverbruik (loss of life) in “normale uren”.\n\nDus 18 uur op 86 °C (snelheid 0,25) en 6 uur op 104 °C (snelheid 2) geven 18 × 0,25 + 6 × 2 = 16,5 uur: minder dan 24. De hete avond wordt betaald door de koele nacht.',
-        'Er zijn grenzen naast veroudering. Voor distributietransformatoren geeft de gids bij normale cyclische belasting (normal cyclic loading) hoogstens 1,5 keer de nominale stroom, een hotspot van 120 °C en een topolietemperatuur (top-oil temperature), de temperatuur van de olie bovenin de tank, van 105 °C. Bij noodbelasting (emergency loading), na een storing elders, mag het tijdelijk tot 1,8 keer de nominale stroom en een hotspot van 140 °C.\n\nBoven zo’n 140 °C kunnen er gasbellen ontstaan in papier en olie, die meteen een doorslag kunnen geven.',
-        'Daarvoor heb je data nodig: de belasting per kwartier, de omgevingstemperatuur, liefst de topolietemperatuur. Netstationmonitoring en slimme meters leveren dat nu voor veel netstations. Een thermisch model, zoals in de figuur bij Hoe een transformator werkt, rekent belasting om naar hotspot en veroudering.\n\nExperts zijn het oneens over marges: hoe zeker zijn we van de gemeten belasting, van de koeling van een kiosk in een hete zomer, van de echte staat van 40 jaar oud papier?',
-        'Typische fouten: een station alleen op zijn piek beoordelen; het vermogen bij 20 °C gebruiken op een zomerdag van 32 °C in een kiosk in de zon; vergeten dat een lange zonnepiek in warme lucht zwaarder is dan een korte winterpiek.\n\nEen scherpe vraag: “Hoeveel uur zat de hotspot vorig jaar boven 98 °C, en hoeveel levensduur kostte dat?”',
+      parts: [
+        {
+          id: 'rating',
+          title: 'Vermogen en de belastingsgids',
+          teach: [
+            'Het vermogen op het typeplaatje is een continue belasting bij een referentietemperatuur van de omgeving, voor IEC-transformatoren gemiddeld 20 °C, waarbij de hotspot 98 °C haalt. Echte belasting is nooit continu: ze volgt het belastingprofiel, en de lucht is vaak kouder.\n\nDe belastingsgids (loading guide), IEC 60076-7, laat je boven het vermogen gaan zolang je temperatuur en veroudering bijhoudt. Een koude winteravond is het makkelijke geval: koude lucht koelt goed, precies als de warmtepomppiek komt.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'rate',
+          title: 'De relatieve verouderingssnelheid',
+          teach: [
+            'De gids werkt met de relatieve verouderingssnelheid (relative ageing rate): 1 bij een hotspot van 98 °C, verdubbeld per 6 °C warmer en gehalveerd per 6 °C kouder. Tel snelheid × uren op over een dag en je krijgt het levensduurverbruik (loss of life) in “normale uren”.\n\nEen dag met een hete avond en een lange koele nacht kan minder dan 24 normale uren verbruiken: de hete avond wordt betaald door de koele nacht. Een dag die lang heet blijft, verbruikt meer dan 24.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een station van 400 kVA voedt een straat waar warmtepompen zijn gekomen. De monitoring laat op koude avonden 4 uur per dag een hotspot van 110 °C zien en 20 uur rond 80 °C.\n\nBij 110 °C veroudert de transformator ongeveer vier keer zo snel als bij 98 °C; bij 80 °C ongeveer een achtste. Samen is dat zo’n 18 normale uren levensduur voor die dag, onder de 24. De hotspot blijft onder 120 °C, dus de planner laat de transformator staan en zet het station op de lijst voor een transformator van 630 kVA over twee jaar.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'limits',
+          title: 'Grenzen naast veroudering',
+          teach: [
+            'Er zijn grenzen naast veroudering. Voor distributietransformatoren geeft de gids bij normale cyclische belasting (normal cyclic loading) hoogstens 1,5 keer de nominale stroom, een hotspot van 120 °C en een topolietemperatuur (top-oil temperature), de temperatuur van de olie bovenin de tank, van 105 °C. Bij noodbelasting (emergency loading), na een storing elders, mag het tijdelijk tot 1,8 keer de nominale stroom en een hotspot van 140 °C.\n\nBoven zo’n 140 °C kunnen er gasbellen ontstaan in papier en olie, die meteen een doorslag kunnen geven.',
+          ],
+          ask: ['r1', 'r3', 'r4'],
+        },
+        {
+          id: 'data',
+          title: 'De data die je nodig hebt',
+          teach: [
+            'Daarvoor heb je data nodig: de belasting per kwartier, de omgevingstemperatuur, liefst de topolietemperatuur. Netstationmonitoring en slimme meters leveren dat nu voor veel netstations. Een thermisch model, zoals in de figuur bij Hoe een transformator werkt, rekent belasting om naar hotspot en veroudering.\n\nExperts zijn het oneens over marges: hoe zeker zijn we van de gemeten belasting, van de koeling van een kiosk in een hete zomer, van de echte staat van 40 jaar oud papier?',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'traps',
+          title: 'Typische fouten',
+          teach: [
+            'Typische fouten: een station alleen op zijn piek beoordelen; het vermogen bij 20 °C gebruiken op een zomerdag van 32 °C in een kiosk in de zon; vergeten dat een lange zonnepiek in warme lucht zwaarder is dan een korte winterpiek.\n\nEen scherpe vraag: “Hoeveel uur zat de hotspot vorig jaar boven 98 °C, en hoeveel levensduur kostte dat?”',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een station van 400 kVA voedt een straat waar warmtepompen zijn gekomen. De monitoring laat op koude avonden 4 uur per dag een hotspot van 110 °C zien en 20 uur rond 80 °C.\n\nVeroudering: 110 °C is 12 °C boven 98 °C, dus snelheid 2 × 2 = 4; 80 °C is 18 °C eronder, dus snelheid 1/8 = 0,125. Dagtotaal: 4 × 4 + 20 × 0,125 = 16 + 2,5 = 18,5 normale uren, onder de 24. De hotspot blijft onder 120 °C, dus de planner laat de transformator staan en zet het station op de lijst voor een transformator van 630 kVA over twee jaar.',
-      },
       said: 'Wat engineers zeggen: “Hij piekt op 115%, maar alleen drie uur op koude avonden. Qua veroudering prima; let op bij een hittegolf.”',
       recall: [
         {
-          q: 'Met de 6 °C-regel draait een transformator 3 uur op een hotspot van 116 °C (verouderingssnelheid 8) en 21 uur op 80 °C (verouderingssnelheid 0,125). Hoeveel normale uren levensduur verbruikt die dag?',
-          number: 26.6,
-          tolerance: 0.2,
-          unit: 'uur',
-          hint: 'Vermenigvuldig de uren van elke periode met de verouderingssnelheid en tel beide uitkomsten op.',
-          why: '3 × 8 + 21 × 0,125 = 24 + 2,625 ≈ 26,6 uur: iets meer dan één normale dag.',
+          q: 'Een transformator draait een paar uur per dag op een hotspot ruim boven 98 °C en de rest van de dag ruim eronder. Hoe beoordeel je die dag?',
+          options: ['Tel per periode de verouderingssnelheid maal de uren op en vergelijk het totaal met 24 normale uren', 'Neem de hoogste hotspot van de dag en gebruik de verouderingssnelheid daarvan voor de hele dag', 'Neem het gemiddelde van de twee temperaturen en negeer de uren', 'Lees de topolietemperatuur om twaalf uur af en gebruik die voor de dag'],
+          answer: 'Tel per periode de verouderingssnelheid maal de uren op en vergelijk het totaal met 24 normale uren',
+          hint: 'Elke periode telt voor zijn eigen uren.',
+          why: 'De gids telt snelheid × uren per periode op. Een korte hete periode kan betaald worden door een lange koele, dus het dagtotaal kan onder of boven 24 normale uren uitkomen.',
         },
         {
           q: 'Wat is in IEC 60076-7 de hotspotgrens bij normale cyclische belasting van een distributietransformator?',
@@ -653,6 +750,30 @@ export default {
           options: ['Er ontstaan gasbellen die een doorslag kunnen geven', 'De aftakschakelaar blokkeert vast in zijn huidige stand', 'De nullastverliezen stijgen blijvend', 'De olie wordt stroperig en stroomt niet meer naar de ribben'],
           answer: 'Er ontstaan gasbellen die een doorslag kunnen geven',
           why: 'Bij die temperaturen kan vocht in het papier gasbellen vormen, die de isolatie meteen verzwakken.',
+        },
+        {
+          q: 'Koppel elke waarde uit de belastingsgids aan wat ze betekent.',
+          kind: 'match',
+          pairs: [
+            ['Hotspot 98 °C', 'Ontwerpwaarde bij nominale belasting, verouderingssnelheid 1'],
+            ['Hotspot 120 °C', 'Grens bij normale cyclische belasting'],
+            ['1,8 keer de nominale stroom', 'Bovengrens bij noodbelasting'],
+            ['Hotspot 140 °C', 'Er kunnen gasbellen ontstaan die een doorslag geven'],
+          ],
+          why: '98 °C is het ontwerppunt, 120 °C de normale grens voor distributietransformatoren, 1,8 keer de nominale stroom het plafond bij noodbelasting, en rond 140 °C kunnen bellen in papier en olie meteen een doorslag geven.',
+        },
+        {
+          q: 'Welke uitspraken over het vermogen en de belasting van een transformator kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Het vermogen op het typeplaatje is een continue belasting bij een referentietemperatuur', 'Een koude winteravond is het makkelijke geval om boven het vermogen te belasten', 'Een belasting boven het vermogen maakt de transformator meteen kapot', 'De belastingsgids laat je boven het vermogen gaan zolang je temperatuur en veroudering bijhoudt', 'In het vermogen zit de extra warmte van een lange zomerpiek al verwerkt'],
+          answers: ['Het vermogen op het typeplaatje is een continue belasting bij een referentietemperatuur', 'Een koude winteravond is het makkelijke geval om boven het vermogen te belasten', 'De belastingsgids laat je boven het vermogen gaan zolang je temperatuur en veroudering bijhoudt'],
+          why: 'Het vermogen is een continue belasting bij een referentietemperatuur; echte belasting is meestal lager en de lucht vaak kouder. De gids staat toe daarboven te gaan zolang je temperatuur en veroudering bijhoudt, dus overbelasting is geen plotselinge storing.',
+        },
+        {
+          q: 'Welke data heb je nodig om een belastingprofiel om te rekenen naar hotspot en veroudering?',
+          options: ['De belasting per kwartier en de omgevingstemperatuur, liefst ook de topolietemperatuur', 'De aanschafprijs en het bouwjaar van de transformator', 'Het aantal klanten op het station en hun hoofdzekeringen', 'De schakelgroep en de kortsluitspanning op het typeplaatje'],
+          answer: 'De belasting per kwartier en de omgevingstemperatuur, liefst ook de topolietemperatuur',
+          why: 'Een thermisch model heeft de belasting per kwartier, de omgevingstemperatuur en liefst de topolietemperatuur nodig. Netstationmonitoring en slimme meters leveren dat nu voor veel stations.',
         },
       ],
       situation: {
@@ -686,19 +807,54 @@ export default {
           why: 'Etheen wijst op oververhitting, koolmonoxide op papier; weinig acetyleen pleit tegen vlambogen.',
         },
       ],
-      teach: [
-        'De verouderingsles noemde de gassen al. Een sleutelgas (key gas) is het gas dat op één soort fout wijst: waterstof op partiële ontlading, methaan en ethaan op oververhitting bij lage temperatuur, etheen op hetere oververhitting, acetyleen op vlambogen, koolmonoxide en kooldioxide op verhit papier.\n\nEén waarde zegt weinig. IEC 60599 en IEEE C57.104 kijken naar drie dingen: niveaus tegenover typische waarden voor dat type transformator, verhoudingen tussen gassen, en de toenamesnelheid (rate of change), hoe snel een gas groeit tussen monsters.',
-        'De Duvaldriehoek (Duval triangle) is de bekendste verhoudingsmethode. Neem methaan, etheen en acetyleen, druk elk uit als deel van hun som, en zet het punt in een driehoek met zones: PD (partiële ontlading), D1 en D2 (vlambogen met lage en hoge energie), T1, T2 en T3 (oververhitting onder 300 °C, 300 tot 700 °C, boven 700 °C) en DT (een mengvorm).\n\nVoorbeeld: 120, 260 en 20 ppm geven 30%, 65% en 5%: vooral etheen, weinig acetyleen, de zone van hete thermische fouten, T3.',
-        'Over het papier vertelt de olie minder, en papier kun je niet bemonsteren zonder de transformator te openen. Furaananalyse (furan analysis) meet furanen, stoffen die alleen ontstaan als papier afbreekt. Ze hangen samen met de polymerisatiegraad (degree of polymerisation, DP), de lengte van de cellulose­ketens: zo’n 1.000 tot 1.200 voor nieuw papier, rond 200 tegen het einde, als het papier bros wordt en kan scheuren onder de krachten van een kortsluiting.\n\nVocht in het papier versnelt de veroudering een paar keer en verlaagt de doorslagsterkte.',
-        'In de praktijk worden grote transformatoren een of twee keer per jaar bemonsterd, met online monitors op kritieke exemplaren. Het labrapport geeft niveaus; de assetengineer leest trends samen met de historie, de belasting en recente gebeurtenissen, zoals een kortsluiting vlakbij of onderhoud aan de regelschakelaar.\n\nEen bekende valkuil: een regelschakelaar waarvan de eigen olie naar de hoofdtank lekt, zodat normale schakelgassen op een interne vlamboog lijken. Olieanalyse voor tandwielkasten en hydrauliek staat in Onderhoud.',
-        'Experts zijn het oneens over grenswaarden: de IEEE- en IEC-waarden zijn algemeen, en netbeheerders met grote bestanden zetten hun eigen grenzen uit statistiek. Een ander debat: wanneer rechtvaardigt een stijgend gas het uit bedrijf nemen van een 150/10 kV-transformator, met al het schakelwerk en risico dat dat meebrengt?\n\nEen scherpe vraag: “Is dit een hoog niveau of een snelle stijging? Wat veranderde er tussen de laatste twee monsters?”',
+      parts: [
+        {
+          id: 'gases',
+          title: 'Sleutelgassen en drie controles',
+          teach: [
+            'De verouderingsles noemde de gassen al. Een sleutelgas (key gas) is het gas dat op één soort fout wijst: waterstof op partiële ontlading, methaan en ethaan op oververhitting bij lage temperatuur, etheen op hetere oververhitting, acetyleen op vlambogen, koolmonoxide en kooldioxide op verhit papier.\n\nEén waarde zegt weinig. IEC 60599 en IEEE C57.104 kijken naar drie dingen: niveaus tegenover typische waarden voor dat type transformator, verhoudingen tussen gassen, en de toenamesnelheid (rate of change), hoe snel een gas groeit tussen monsters.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'duval',
+          title: 'De Duvaldriehoek',
+          teach: [
+            'De Duvaldriehoek (Duval triangle) is de bekendste verhoudingsmethode. Neem methaan, etheen en acetyleen, druk elk uit als deel van hun som, en zet het punt in een driehoek met zones: PD (partiële ontlading), D1 en D2 (vlambogen met lage en hoge energie), T1, T2 en T3 (oververhitting onder 300 °C, 300 tot 700 °C, boven 700 °C) en DT (een mengvorm).\n\nVoorbeeld: 120, 260 en 20 ppm geven 30%, 65% en 5%: vooral etheen, weinig acetyleen, de zone van hete thermische fouten, T3.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'paper',
+          title: 'Furanen en het papier',
+          teach: [
+            'Over het papier vertelt de olie minder, en papier kun je niet bemonsteren zonder de transformator te openen. Furaananalyse (furan analysis) meet furanen, stoffen die alleen ontstaan als papier afbreekt. Ze hangen samen met de polymerisatiegraad (degree of polymerisation, DP), de lengte van de cellulose­ketens: zo’n 1.000 tot 1.200 voor nieuw papier, rond 200 tegen het einde, als het papier bros wordt en kan scheuren onder de krachten van een kortsluiting.\n\nVocht in het papier versnelt de veroudering een paar keer en verlaagt de doorslagsterkte.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'practice',
+          title: 'Bemonsteren in de praktijk',
+          teach: [
+            'In de praktijk worden grote transformatoren een of twee keer per jaar bemonsterd, met online monitors op kritieke exemplaren. Het labrapport geeft niveaus; de assetengineer leest trends samen met de historie, de belasting en recente gebeurtenissen, zoals een kortsluiting vlakbij of onderhoud aan de regelschakelaar.\n\nEen bekende valkuil: een regelschakelaar waarvan de eigen olie naar de hoofdtank lekt, zodat normale schakelgassen op een interne vlamboog lijken. Olieanalyse voor tandwielkasten en hydrauliek staat in Onderhoud.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'debate',
+          title: 'Grenswaarden en scherpe vragen',
+          teach: [
+            'Experts zijn het oneens over grenswaarden: de IEEE- en IEC-waarden zijn algemeen, en netbeheerders met grote bestanden zetten hun eigen grenzen uit statistiek. Een ander debat: wanneer rechtvaardigt een stijgend gas het uit bedrijf nemen van een 150/10 kV-transformator, met al het schakelwerk en risico dat dat meebrengt?\n\nEen scherpe vraag: “Is dit een hoog niveau of een snelle stijging? Wat veranderde er tussen de laatste twee monsters?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een 150/20 kV-transformator van 63 MVA, 35 jaar oud. De laatste twee monsters, zes maanden uit elkaar: methaan 80 → 120 ppm, etheen 150 → 260 ppm, acetyleen 15 → 20 ppm, koolmonoxide 400 → 450 ppm. De belasting was normaal. Furanen zijn gematigd, passend bij een DP van zo’n 500.',
+            ask: 'Op welk soort fout wijst de driehoek, hoe dringend is het, en wat doe je nu?',
+            reveal: 'Aandelen nu: 120, 260 en 20 van 400 ppm, dus 30% methaan, 65% etheen, 5% acetyleen: de hete thermische zone T3, waarschijnlijk een slecht contact, een hete verbinding of circulerende stroom in de kern, geen vlamboog. Etheen groeide zo’n 70% in zes maanden: een echte trend.\n\nKoolmonoxide bewoog nauwelijks, dus het papier doet nog niet duidelijk mee. Volgende stappen: maandelijks bemonsteren of een online monitor plaatsen, verbindingen en doorvoeringen (bushings) met thermografie controleren, een inspectie plannen in het volgende onderhoudsvenster, en noodbelasting intussen beperken.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een 150/20 kV-transformator van 63 MVA, 35 jaar oud. De laatste twee monsters, zes maanden uit elkaar: methaan 80 → 120 ppm, etheen 150 → 260 ppm, acetyleen 15 → 20 ppm, koolmonoxide 400 → 450 ppm. De belasting was normaal. Furanen zijn gematigd, passend bij een DP van zo’n 500.',
-        ask: 'Op welk soort fout wijst de driehoek, hoe dringend is het, en wat doe je nu?',
-        reveal: 'Aandelen nu: 120, 260 en 20 van 400 ppm, dus 30% methaan, 65% etheen, 5% acetyleen: de hete thermische zone T3, waarschijnlijk een slecht contact, een hete verbinding of circulerende stroom in de kern, geen vlamboog. Etheen groeide zo’n 70% in zes maanden: een echte trend.\n\nKoolmonoxide bewoog nauwelijks, dus het papier doet nog niet duidelijk mee. Volgende stappen: maandelijks bemonsteren of een online monitor plaatsen, verbindingen en doorvoeringen (bushings) met thermografie controleren, een inspectie plannen in het volgende onderhoudsvenster, en noodbelasting intussen beperken.',
-      },
       said: 'Wat engineers zeggen: “Het is T3 in de driehoek: heet metaal, geen vlamboog. Etheen zeventig procent omhoog in zes maanden, dus we bemonsteren nu maandelijks.”',
       recall: [
         {
@@ -708,12 +864,11 @@ export default {
           why: 'Vooral etheen met weinig acetyleen is de zone van hete thermische fouten, T3; bij vlambogen zou het aandeel acetyleen groot zijn.',
         },
         {
-          q: 'Acetyleen stijgt in twee maanden van 2 naar 8 ppm. Wat is de toenamesnelheid, in ppm per maand?',
-          number: 3,
-          tolerance: 0.2,
-          unit: 'ppm/maand',
-          hint: 'Neem de stijging tussen de twee monsters en deel die door het aantal maanden ertussen.',
-          why: '(8 − 2) / 2 = 3 ppm per maand: snel voor acetyleen, en reden om in actie te komen.',
+          q: 'Acetyleen in de olie van een transformator stijgt in twee maanden van 2 naar 8 ppm. Hoe beoordeel je dat?',
+          options: ['Als een snelle stijging voor acetyleen, reden om in actie te komen ook al is het niveau nog laag', 'Als normaal, want 8 ppm ligt onder het alarmniveau', 'Als een bemonsteringsfout, want niveaus kunnen niet zo snel stijgen', 'Als verouderend papier, want acetyleen komt van cellulose'],
+          answer: 'Als een snelle stijging voor acetyleen, reden om in actie te komen ook al is het niveau nog laag',
+          hint: 'Denk aan hoe snel het stijgt, niet alleen hoe hoog het is.',
+          why: 'De toenamesnelheid telt net zo zwaar als het niveau: een verviervoudiging in twee maanden laat een actieve fout zien, en acetyleen wijst op vlambogen.',
         },
         {
           q: 'Bij een transformator van 35 jaar wil de beheerder de restlevensduur schatten uit een olieanalyse. Wat vertelt de furaanuitkomst hem?',
@@ -726,6 +881,28 @@ export default {
           options: ['Labs verwisselen vaak monsters van verschillende transformatoren', 'Gasniveaus dalen vanzelf na het bemonsteren', 'Een snelle stijging wijst op een fout die nu actief is', 'IEC 60599 verbiedt het gebruik van één monster'],
           answer: 'Een snelle stijging wijst op een fout die nu actief is',
           why: 'Normale niveaus verschillen per transformator en type; een snelle stijging laat een proces zien dat nu gaande is.',
+        },
+        {
+          q: 'Koppel elk gas in de olie aan waar het op wijst.',
+          kind: 'match',
+          pairs: [
+            ['Waterstof', 'Partiële ontlading, kleine vonkjes in de isolatie'],
+            ['Methaan en ethaan', 'Oververhitting bij lage temperatuur'],
+            ['Etheen', 'Oververhitting bij hogere temperatuur'],
+            ['Koolmonoxide en kooldioxide', 'Verhit papier'],
+          ],
+          why: 'Elk sleutelgas wijst op één soort fout, dus de mix van gassen vertelt wat er gebeurt. Acetyleen, voor vlambogen, maakt de set compleet.',
+        },
+        {
+          q: 'Zet de stappen op volgorde voor een transformator waarvan het gasniveau stijgt.',
+          kind: 'order',
+          items: [
+            'Vergelijk de niveaus met typische waarden en de trend tussen monsters',
+            'Zet de gasaandelen in de Duvaldriehoek om het type fout te zien',
+            'Controleer recente gebeurtenissen, zoals een kortsluiting vlakbij of onderhoud aan de regelschakelaar',
+            'Beslis over maandelijks bemonsteren, een online monitor of een inspectie',
+          ],
+          why: 'Eén waarde zegt weinig: je leest eerst niveaus en trend, dan het type fout, dan de historie die het kan verklaren, en pas daarna beslis je wat je doet.',
         },
       ],
       situation: {
@@ -759,19 +936,54 @@ export default {
           why: '60 / 12.000 = 0,005, dus 0,5% per jaar.',
         },
       ],
-      teach: [
-        'Bij een bestand van duizenden netstationtransformatoren kan niemand elke transformator testen. Een health index, de score uit Betrouwbaarheid en assetstrategie, combineert wat je wel weet: leeftijd, gemeten belasting en levensduurverbruik, type en fabrikant, inspectiebevindingen zoals lekkage en roest, en de storingshistorie van hetzelfde type.\n\nHij beantwoordt één vraag: welke transformatoren falen waarschijnlijk het eerst? Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze het risico (zie risico in euro’s in die module).',
-        'Een eenvoudige index geeft elke invoer een score en een gewicht. Leeftijd 8 van 10, belasting 6, conditie 3, met gewichten van 40%, 30% en 30%: 0,4 × 8 + 0,3 × 6 + 0,3 × 3 = 5,9.\n\nDat getal betekent niets tot je het kalibreert: kijk aan de hand van echte storingen of transformatoren met een hoge score echt vaker faalden. Kalibratie maakt van een score een faalkans per jaar. Zonder kalibratie is een index een mening met decimalen.',
-        'In Groot-Brittannië gebruiken alle distributienetbeheerders CNAIM, een gezamenlijke methode die de toezichthouder Ofgem vaststelt, om per asset gezondheid, faalkans en risico in geld te berekenen. Nederlandse netbeheerders hebben elk hun eigen methoden binnen hun assetmanagementsysteem onder NTA 8120, de Nederlandse norm voor assetmanagement van netbeheerders.\n\nDe Nederlandse storingsregistratie Nestor, die de netbeheerders samen bijhouden, geeft storingscijfers over het hele bestand om tegen te kalibreren.',
-        'De index stuurt keuzes die verder gaan dan vervangen of laten staan. Omwisselen (swap): een zwaar en een licht belaste transformator tussen twee stations verwisselen, zodat de oude een rustig leven krijgt. Opwaarderen bij verzwaring: waar een straat toch capaciteit nodig heeft, eerst de oudste vervangen. Reviseren (refurbishment), dus opknappen: olie drogen of regenereren, pakkingen (gaskets) vervangen.\n\nBij hermetische distributietransformatoren is reviseren zeldzaam; bij grote onderstationtransformatoren kan het jaren toevoegen.',
-        'Experts zijn het oneens over data: veel transformatoren hebben geen belastingdata van vóór de slimme meter, inspecties staan in vrije tekst, en storingsoorzaken worden wisselend gecodeerd. Een gedetailleerde index op slechte data geeft schijnprecisie.\n\nTypische fout: een mooi dashboard dat op leeftijd rangschikt, met extra stappen. Een scherpe vraag: “Als we leeftijd uit de index halen, voorspelt de rangorde dan nog de storingen van vorig jaar?”',
+      parts: [
+        {
+          id: 'index',
+          title: 'Wat een health index doet',
+          teach: [
+            'Bij een bestand van duizenden netstationtransformatoren kan niemand elke transformator testen. Een health index, de score uit Betrouwbaarheid en assetstrategie, combineert wat je wel weet: leeftijd, gemeten belasting en levensduurverbruik, type en fabrikant, inspectiebevindingen zoals lekkage en roest, en de storingshistorie van hetzelfde type.\n\nHij beantwoordt één vraag: welke transformatoren falen waarschijnlijk het eerst? Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze het risico (zie risico in euro’s in die module).',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'score',
+          title: 'Scoren en kalibreren',
+          teach: [
+            'Een eenvoudige index geeft elke invoer een score en een gewicht. Leeftijd 8 van 10, belasting 6 en conditie 3, gewogen met 40%, 30% en 30%, geven een score van zo’n 6.\n\nDat getal betekent niets tot je het kalibreert: kijk aan de hand van echte storingen of transformatoren met een hoge score echt vaker faalden. Kalibratie maakt van een score een faalkans per jaar. Zonder kalibratie is een index een mening met decimalen.',
+          ],
+          ask: ['r2', 'r1'],
+        },
+        {
+          id: 'methods',
+          title: 'CNAIM, NTA 8120 en Nestor',
+          teach: [
+            'In Groot-Brittannië gebruiken alle distributienetbeheerders CNAIM, een gezamenlijke methode die de toezichthouder Ofgem vaststelt, om per asset gezondheid, faalkans en risico in geld te berekenen. Nederlandse netbeheerders hebben elk hun eigen methoden binnen hun assetmanagementsysteem onder NTA 8120, de Nederlandse norm voor assetmanagement van netbeheerders.\n\nDe Nederlandse storingsregistratie Nestor, die de netbeheerders samen bijhouden, geeft storingscijfers over het hele bestand om tegen te kalibreren.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'choices',
+          title: 'Verder dan vervangen of laten staan',
+          teach: [
+            'De index stuurt keuzes die verder gaan dan vervangen of laten staan. Omwisselen (swap): een zwaar en een licht belaste transformator tussen twee stations verwisselen, zodat de oude een rustig leven krijgt. Opwaarderen bij verzwaring: waar een straat toch capaciteit nodig heeft, eerst de oudste vervangen. Reviseren (refurbishment), dus opknappen: olie drogen of regenereren, pakkingen (gaskets) vervangen.\n\nBij hermetische distributietransformatoren is reviseren zeldzaam; bij grote onderstationtransformatoren kan het jaren toevoegen.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'data',
+          title: 'Discussies over data en fouten',
+          teach: [
+            'Experts zijn het oneens over data: veel transformatoren hebben geen belastingdata van vóór de slimme meter, inspecties staan in vrije tekst, en storingsoorzaken worden wisselend gecodeerd. Een gedetailleerde index op slechte data geeft schijnprecisie.\n\nTypische fout: een mooi dashboard dat op leeftijd rangschikt, met extra stappen. Een scherpe vraag: “Als we leeftijd uit de index halen, voorspelt de rangorde dan nog de storingen van vorig jaar?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Het budget laat dit jaar 150 vervangingen toe uit een bestand van 12.000. De index geeft 400 transformatoren met een score boven 7. Daarvan staan er 120 in straten die binnen drie jaar toch verzwaard moeten worden; 90 zijn licht belaste exemplaren van een type met een bekend pakkingprobleem; de rest is oud maar licht belast, met schone inspecties.',
+            ask: 'Hoe vul je de 150 plekken, en wat controleer je eerst aan de index?',
+            reveal: 'Eerst de kalibratie: faalden transformatoren boven 7 de afgelopen vijf jaar echt vaker? Zo ja, begin met de 120 in verzwaringsstraten, vervangen door grotere, zodat capaciteit en conditie in één keer opgelost zijn. De 90 met het pakkingprobleem vragen misschien een goedkopere oplossing: een pakkingcampagne, geen nieuwe transformatoren.\n\nDan blijven 30 plekken over voor de oude transformatoren met het hoogste risico, gerangschikt op gevolg, zoals die voor zorginstellingen. De oude, licht belaste, schone kunnen wachten: leeftijd alleen is zwak bewijs.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Het budget laat dit jaar 150 vervangingen toe uit een bestand van 12.000. De index geeft 400 transformatoren met een score boven 7. Daarvan staan er 120 in straten die binnen drie jaar toch verzwaard moeten worden; 90 zijn licht belaste exemplaren van een type met een bekend pakkingprobleem; de rest is oud maar licht belast, met schone inspecties.',
-        ask: 'Hoe vul je de 150 plekken, en wat controleer je eerst aan de index?',
-        reveal: 'Eerst de kalibratie: faalden transformatoren boven 7 de afgelopen vijf jaar echt vaker? Zo ja, begin met de 120 in verzwaringsstraten, vervangen door grotere, zodat capaciteit en conditie in één keer opgelost zijn. De 90 met het pakkingprobleem vragen misschien een goedkopere oplossing: een pakkingcampagne, geen nieuwe transformatoren.\n\nDan blijven 30 plekken over voor de oude transformatoren met het hoogste risico, gerangschikt op gevolg, zoals die voor zorginstellingen. De oude, licht belaste, schone kunnen wachten: leeftijd alleen is zwak bewijs.',
-      },
       said: 'Wat engineers zeggen: “De index zegt: vervang er 400. De helft is gewoon oud. Laat me de oude zien die heet draaien en een historie hebben.”',
       recall: [
         {
@@ -781,12 +993,11 @@ export default {
           why: 'Een index die units alleen op leeftijd ordent, voegt niets toe. Voorspelt de ranglijst zonder leeftijd nog echte storingen, dan dragen de andere invoer informatie.',
         },
         {
-          q: 'Een bestand van 8.000 transformatoren heeft 36 storingen in een jaar. Wat is de faalkans, in % per transformator per jaar?',
-          number: 0.45,
-          tolerance: 0.02,
-          unit: '%',
-          hint: 'Deel de storingen door het aantal transformatoren en vermenigvuldig met honderd voor een percentage.',
-          why: '36 / 8.000 = 0,0045, dus 0,45% per jaar.',
+          q: 'Een bestand van 8.000 transformatoren heeft 36 storingen in een jaar. Hoe druk je de faalkans uit zodat ze vergelijkbaar is met een ander bestand?',
+          options: ['Als aandeel van de transformatoren per jaar, ruim een half procent', 'Als aantal storingen per jaar, 36', 'Als aantal transformatoren per storing, 8.000', 'Als aandeel van de storingen dat door leeftijd komt'],
+          answer: 'Als aandeel van de transformatoren per jaar, ruim een half procent',
+          hint: 'Zet de storingen af tegen het aantal transformatoren.',
+          why: '36 van 8.000 is zo’n 0,45% per jaar. Een kans per transformator per jaar maakt bestanden van verschillende grootte vergelijkbaar, een kaal aantal niet.',
         },
         {
           q: 'Een health-indexscore van 0 tot 100 zegt op zich weinig over hoe vaak een station faalt. Wat maakt er een faalkans van?',
@@ -799,6 +1010,30 @@ export default {
           options: ['Beide vervangen door één grotere transformator', 'De oude terugverkopen aan zijn fabrikant', 'Beide stations samen op één gedeelde ring zetten', 'Ze verwisselen zodat de oude koeler draait'],
           answer: 'Ze verwisselen zodat de oude koeler draait',
           why: 'De oude gaat naar de lichte belasting en veroudert langzaam; de jongere neemt de zware belasting over.',
+        },
+        {
+          q: 'Koppel elke naam aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Health index', 'Score die rangschikt welke units het eerst waarschijnlijk falen'],
+            ['CNAIM', 'Britse methode voor conditie, faalkans en gemonetariseerd risico'],
+            ['NTA 8120', 'Nederlandse norm voor assetmanagement van netbeheerders'],
+            ['Nestor', 'Storingsregistratie die de Nederlandse netbeheerders samen bijhouden'],
+          ],
+          why: 'De index rangschikt units, CNAIM is de gezamenlijke Britse manier om hem uit te rekenen, NTA 8120 geeft het kader voor assetmanagement in Nederland, en Nestor levert de storingscijfers van het hele bestand om tegen te kalibreren.',
+        },
+        {
+          q: 'Welke van deze dingen zijn manieren om de index te gebruiken naast vervangen of laten staan? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'Waar een straat toch verzwaard wordt, eerst de oudste transformatoren vervangen', 'Een grote onderstationtransformator reviseren: de olie drogen en pakkingen vernieuwen', 'Bij een score boven 5 een nieuwe transformator bestellen', 'De belastingdata weglaten, omdat de index al leeftijd heeft'],
+          answers: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'Waar een straat toch verzwaard wordt, eerst de oudste transformatoren vervangen', 'Een grote onderstationtransformator reviseren: de olie drogen en pakkingen vernieuwen'],
+          why: 'Omwisselen, de oudste units vervangen bij verzwaring en grote units reviseren zijn gebruiken van de index naast vervangen of laten staan. Bestellen op een score zonder kalibratie, of de belastingdata weglaten, maakt de index zwakker.',
+        },
+        {
+          q: 'Een heel gedetailleerde health index is gebouwd op gebrekkige data. Wat is het typische risico?',
+          options: ['Schijnprecisie: scores met decimalen die meer zeggen dan de data dragen', 'De ranglijst zet de jongste transformatoren vooraan', 'De index kan niet tegen storingen gekalibreerd worden', 'De index wordt afgekeurd door de Nederlandse norm voor assetmanagement'],
+          answer: 'Schijnprecisie: scores met decimalen die meer zeggen dan de data dragen',
+          why: 'Veel transformatoren hebben geen belastingdata van vóór de slimme meter en storingsoorzaken worden wisselend gecodeerd, dus een gedetailleerde index op slechte data geeft schijnprecisie.',
         },
       ],
       situation: {
