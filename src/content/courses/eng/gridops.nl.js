@@ -1378,7 +1378,7 @@ export default {
         {
           q: 'Welke bedrijfswaarden scoort het effect van falen bij assetmanagement? Kies alles wat past.',
           kind: 'all',
-          options: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Milieu en wet- en regelgeving', 'Het aantal jaren dat de asset al in bedrijf is'],
+          options: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Het aantal jaren dat de asset al in bedrijf is', 'Milieu en wet- en regelgeving'],
           answers: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Milieu en wet- en regelgeving'],
           why: 'Het effect wordt gescoord op veiligheid, betrouwbaarheid, geld, milieu, wet- en regelgeving en reputatie. De leeftijd van een asset is een gegeven voor de faalkans, geen bedrijfswaarde.',
         },

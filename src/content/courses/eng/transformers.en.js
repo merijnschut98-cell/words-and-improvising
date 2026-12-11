@@ -106,7 +106,7 @@ export default {
         {
           q: 'Which statements about a 10 kV/400 V distribution transformer are true? Tick all that apply.',
           kind: 'all',
-          options: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'It hums at 100 Hz, twice the grid frequency', 'Its core stops losing energy when nobody uses power', 'Its core is made of copper, not iron'],
+          options: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'Its core stops losing energy when nobody uses power', 'Its core is made of copper, not iron', 'It hums at 100 Hz, twice the grid frequency'],
           answers: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'It hums at 100 Hz, twice the grid frequency'],
           why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core keeps losing energy as long as the transformer is energised, and its rating is in kVA, voltage times current.',
         },
@@ -241,7 +241,7 @@ export default {
         {
           q: 'Which of these point to a station in trouble? Tick all that apply.',
           kind: 'all',
-          options: ['Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small', 'A steady 100 Hz hum from the transformer', 'A grey kiosk with louvres on the street corner'],
+          options: ['A steady 100 Hz hum from the transformer', 'Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small', 'A grey kiosk with louvres on the street corner'],
           answers: ['Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small'],
           why: 'Blocked louvres and a station that is too small are typical failures. The 100 Hz hum and the grey kiosk with louvres are just what a working station looks and sounds like.',
         },
@@ -378,7 +378,7 @@ export default {
         {
           q: 'Which of these are typical mistakes when offers for transformers are compared? Tick all that apply.',
           kind: 'all',
-          options: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much', 'Pricing the no-load loss over the 8,760 hours of a year', 'Testing the ranking at a second energy price'],
+          options: ['Awarding on the purchase price alone', 'Pricing the no-load loss over the 8,760 hours of a year', 'Using an A value nobody has updated since energy was cheap', 'Testing the ranking at a second energy price', 'Setting B as high as A, so load losses count too much'],
           answers: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
           why: 'A price-only award, an old A value and a B as high as A are the typical mistakes. Pricing the no-load loss over the whole year is correct, and testing the ranking at a second energy price is good practice.',
         },
@@ -512,7 +512,7 @@ export default {
         {
           q: 'Which statements about voltage along an LV cable are true? Tick all that apply.',
           kind: 'all',
-          options: ['The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable', 'In summer the far end has the lowest voltage of the street', 'The voltage band is 230 V ±20%', 'Transformers send out about 230 V at no load, with no margin'],
+          options: ['In summer the far end has the lowest voltage of the street', 'The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable', 'The voltage band is 230 V ±20%', 'Transformers send out about 230 V at no load, with no margin'],
           answers: ['The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable'],
           why: 'On a winter evening current flows to the homes and the voltage drops; on a sunny afternoon feed-in raises it. The band is 230 V ±10%, and transformers send out about 240 V at no load to leave room for the drop.',
         },
@@ -642,7 +642,7 @@ export default {
         {
           q: 'Which of these make a secondary substation run hotter, for longer, than it was designed for? Tick all that apply.',
           kind: 'all',
-          options: ['Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening', 'The slow warming of the oil and steel', 'A larger transformer fitted in the station'],
+          options: ['The slow warming of the oil and steel', 'Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening', 'A larger transformer fitted in the station'],
           answers: ['Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening'],
           why: 'Heat pumps, solar panels and electric cars change the load profile, so stations run hotter for longer on winter evenings and sunny summer afternoons. The slow warming of the oil helps rather than hurts, and a larger transformer would run cooler, not hotter.',
         },
@@ -1066,7 +1066,7 @@ export default {
         {
           q: 'Which of these are ways to use the index beyond replace or keep? Tick all that apply.',
           kind: 'all',
-          options: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets', 'Ordering a new unit for a score above 5', 'Dropping the load data, because the index already has age'],
+          options: ['Ordering a new unit for a score above 5', 'Swapping a heavily loaded unit with a lightly loaded one', 'Dropping the load data, because the index already has age', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets'],
           answers: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets'],
           why: 'A swap, replacing the oldest units during reinforcement and refurbishing large units are all uses of the index beyond replace or keep. Ordering on a score without calibration, or dropping the load data, would weaken the index.',
         },
@@ -1205,7 +1205,7 @@ export default {
         {
           q: 'Which of these cause cable failures? Tick all that apply.',
           kind: 'all',
-          options: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable', 'A tent over the trench while the joint is made'],
+          options: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'A tent over the trench while the joint is made', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable'],
           answers: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable'],
           why: 'Digging damage, poorly made joints, overloading and water treeing all cause failures. A tent over the trench is good practice: it keeps the joint dry.',
         },
@@ -1913,7 +1913,7 @@ export default {
         {
           q: 'What does a standard bring? Tick all that apply.',
           kind: 'all',
-          options: ['Less engineering per job', 'Fewer surprises on site', 'Technicians who learn one way of working', 'Spare parts that fit in many places', 'No need for exception rules'],
+          options: ['Less engineering per job', 'Fewer surprises on site', 'No need for exception rules', 'Technicians who learn one way of working', 'Spare parts that fit in many places'],
           answers: ['Less engineering per job', 'Fewer surprises on site', 'Technicians who learn one way of working', 'Spare parts that fit in many places'],
           why: 'The more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working and parts fit. The standard still needs an exception process.',
         },
@@ -2194,7 +2194,7 @@ export default {
         {
           q: 'Which of these are real risks in the debate on speed against quality? Tick all that apply.',
           kind: 'all',
-          options: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid', 'Bundling removes the need for permits', 'A replacement wave smooths itself out over the years', 'Standard designs make training unnecessary'],
+          options: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Bundling removes the need for permits', 'A replacement wave smooths itself out over the years', 'Waiting for firm requests can leave new congestion in the grid', 'Standard designs make training unnecessary'],
           answers: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid'],
           why: 'Building fast with less experienced crews can create tomorrow’s failures, and waiting for firm requests can cause new congestion. Bundling does not remove permits, the wave does not smooth itself, and standards do not replace training.',
         },

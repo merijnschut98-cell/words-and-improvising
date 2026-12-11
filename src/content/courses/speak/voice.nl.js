@@ -313,7 +313,7 @@ export default {
         {
           q: 'Waar past een pauze goed? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Vlak voor je kernpunt', 'Direct na je kernpunt', 'Midden in een woord van je kernpunt', 'Tussen losse woorden van een zin'],
+          options: ['Vlak voor je kernpunt', 'Midden in een woord van je kernpunt', 'Tussen losse woorden van een zin', 'Direct na je kernpunt'],
           answers: ['Vlak voor je kernpunt', 'Direct na je kernpunt'],
           why: 'Een pauze zet het kernpunt apart, en je legt hem aan het einde van zinsstukken. Midden in een woord of tussen losse woorden breekt hij de zin.',
         },
@@ -410,7 +410,7 @@ export default {
         {
           q: 'Je zegt: “Gisteren hebben we de lijn gestopt omdat de sensor afweek en dat kostte twee uur.” Waar zet je een kleine stilte? Kies alle juiste plekken.',
           kind: 'all',
-          options: ['Na “gisteren hebben we de lijn gestopt”', 'Na “omdat de sensor afweek”', 'Tussen “de” en “lijn”', 'Midden in het woord “sensor”'],
+          options: ['Tussen “de” en “lijn”', 'Na “gisteren hebben we de lijn gestopt”', 'Na “omdat de sensor afweek”', 'Midden in het woord “sensor”'],
           answers: ['Na “gisteren hebben we de lijn gestopt”', 'Na “omdat de sensor afweek”'],
           why: 'Een denkgroep eindigt waar een gedachte af is. Tussen een lidwoord en zijn woord of midden in een woord breek je de gedachte.',
         },
@@ -588,18 +588,8 @@ export default {
         {
           q: 'Je spreekt voor een internationaal team in een videogesprek. Wat helpt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Iets trager praten, in korte denkgroepen',
-            'Na een vraag iets langer wachten',
-            'Vragen of het te volgen is',
-            'Sneller praten, want de verbinding kost tijd',
-            'Gezegden en grapjes gebruiken om het levendig te houden',
-          ],
-          answers: [
-            'Iets trager praten, in korte denkgroepen',
-            'Na een vraag iets langer wachten',
-            'Vragen of het te volgen is',
-          ],
+          options: ['Iets trager praten, in korte denkgroepen', 'Na een vraag iets langer wachten', 'Sneller praten, want de verbinding kost tijd', 'Vragen of het te volgen is', 'Gezegden en grapjes gebruiken om het levendig te houden'],
+          answers: ['Iets trager praten, in korte denkgroepen', 'Na een vraag iets langer wachten', 'Vragen of het te volgen is'],
           why: 'Anderstalige luisteraars en vertraging vragen meer tijd per groep. Sneller praten en taalgrappen maken het moeilijker.',
         },
         {

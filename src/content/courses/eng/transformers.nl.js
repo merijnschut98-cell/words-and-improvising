@@ -106,7 +106,7 @@ export default {
         {
           q: 'Welke uitspraken over een distributietransformator van 10 kV/400 V kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['De stroom aan de 400 V-kant is veel groter dan aan de 10 kV-kant', 'Het vermogen dat eruit komt is bijna gelijk aan het vermogen dat erin gaat', 'Hij bromt op 100 Hz, twee keer de netfrequentie', 'De kern verliest geen energie als niemand stroom gebruikt', 'Zijn kern is van koper, niet van ijzer'],
+          options: ['De stroom aan de 400 V-kant is veel groter dan aan de 10 kV-kant', 'Het vermogen dat eruit komt is bijna gelijk aan het vermogen dat erin gaat', 'De kern verliest geen energie als niemand stroom gebruikt', 'Zijn kern is van koper, niet van ijzer', 'Hij bromt op 100 Hz, twee keer de netfrequentie'],
           answers: ['De stroom aan de 400 V-kant is veel groter dan aan de 10 kV-kant', 'Het vermogen dat eruit komt is bijna gelijk aan het vermogen dat erin gaat', 'Hij bromt op 100 Hz, twee keer de netfrequentie'],
           why: 'Het vermogen blijft bijna gelijk, dus de lagere spanning voert de grotere stroom, en de brom zit op twee keer de netfrequentie. De kern is van ijzer en blijft energie verliezen zolang de transformator onder spanning staat, dus de kernverliezen stoppen ook ’s nachts niet.',
         },
@@ -241,7 +241,7 @@ export default {
         {
           q: 'Welke van deze dingen wijzen op een station in problemen? Kies alles wat past.',
           kind: 'all',
-          options: ['Dichtgezette roosters, waardoor de kiosk ’s zomers te heet wordt', 'LS-zekeringen die op koude avonden doorslaan omdat het station te klein is', 'Een gelijkmatige brom van 100 Hz van de transformator', 'Een grijze kiosk met roosters op de straathoek'],
+          options: ['Een gelijkmatige brom van 100 Hz van de transformator', 'Dichtgezette roosters, waardoor de kiosk ’s zomers te heet wordt', 'LS-zekeringen die op koude avonden doorslaan omdat het station te klein is', 'Een grijze kiosk met roosters op de straathoek'],
           answers: ['Dichtgezette roosters, waardoor de kiosk ’s zomers te heet wordt', 'LS-zekeringen die op koude avonden doorslaan omdat het station te klein is'],
           why: 'Dichte roosters en een te klein station zijn typische fouten. De brom van 100 Hz en de grijze kiosk met roosters zijn gewoon hoe een werkend station eruitziet en klinkt.',
         },
@@ -378,7 +378,7 @@ export default {
         {
           q: 'Welke van deze dingen zijn typische fouten bij het vergelijken van transformatoraanbiedingen? Kies alles wat past.',
           kind: 'all',
-          options: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen', 'Het nullastverlies doorrekenen over de 8.760 uur van een jaar', 'De rangorde toetsen bij een tweede energieprijs'],
+          options: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Het nullastverlies doorrekenen over de 8.760 uur van een jaar', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'De rangorde toetsen bij een tweede energieprijs', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
           answers: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
           why: 'Gunnen op prijs alleen, een oude A-waarde en een B even hoog als A zijn de typische fouten. Het nullastverlies over het hele jaar doorrekenen klopt, en de rangorde toetsen bij een tweede energieprijs is goede praktijk.',
         },
@@ -512,7 +512,7 @@ export default {
         {
           q: 'Welke uitspraken over de spanning langs een LS-kabel kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Op een winteravond daalt de spanning naar het eind van de kabel toe', 'Terugleveren door zonnepanelen laat de spanning langs de kabel stijgen', 'In de zomer heeft het verre eind de laagste spanning van de straat', 'De spanningsband is 230 V ±20%', 'Transformatoren sturen zonder belasting zo’n 230 V uit, zonder marge'],
+          options: ['In de zomer heeft het verre eind de laagste spanning van de straat', 'Op een winteravond daalt de spanning naar het eind van de kabel toe', 'Terugleveren door zonnepanelen laat de spanning langs de kabel stijgen', 'De spanningsband is 230 V ±20%', 'Transformatoren sturen zonder belasting zo’n 230 V uit, zonder marge'],
           answers: ['Op een winteravond daalt de spanning naar het eind van de kabel toe', 'Terugleveren door zonnepanelen laat de spanning langs de kabel stijgen'],
           why: 'Op een winteravond loopt er stroom naar de woningen en daalt de spanning; op een zonnige middag laat terugleveren hem stijgen. De band is 230 V ±10%, en transformatoren sturen zonder belasting zo’n 240 V uit om ruimte te laten voor de daling.',
         },
@@ -642,7 +642,7 @@ export default {
         {
           q: 'Welke van deze dingen laten een netstation warmer en langer draaien dan waarvoor het ontworpen is? Kies alles wat past.',
           kind: 'all',
-          options: ['Warmtepompen op koude winteravonden', 'Zonnepanelen die terugleveren op zonnige zomermiddagen', 'Elektrische auto’s die ’s avonds laden', 'Het langzaam opwarmen van de olie en het staal', 'Een grotere transformator die in het netstation geplaatst wordt'],
+          options: ['Het langzaam opwarmen van de olie en het staal', 'Warmtepompen op koude winteravonden', 'Zonnepanelen die terugleveren op zonnige zomermiddagen', 'Elektrische auto’s die ’s avonds laden', 'Een grotere transformator die in het netstation geplaatst wordt'],
           answers: ['Warmtepompen op koude winteravonden', 'Zonnepanelen die terugleveren op zonnige zomermiddagen', 'Elektrische auto’s die ’s avonds laden'],
           why: 'Warmtepompen, zonnepanelen en elektrische auto’s veranderen het belastingprofiel, dus stations draaien warmer en langer op winteravonden en zonnige zomermiddagen. Het langzaam opwarmen van de olie helpt juist, en een grotere transformator draait koeler, niet warmer.',
         },
@@ -1066,7 +1066,7 @@ export default {
         {
           q: 'Welke van deze dingen zijn manieren om de index te gebruiken naast vervangen of laten staan? Kies alles wat past.',
           kind: 'all',
-          options: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'Waar een straat toch verzwaard wordt, eerst de oudste transformatoren vervangen', 'Een grote onderstationtransformator reviseren: de olie drogen en pakkingen vernieuwen', 'Bij een score boven 5 een nieuwe transformator bestellen', 'De belastingdata weglaten, omdat de index al leeftijd heeft'],
+          options: ['Bij een score boven 5 een nieuwe transformator bestellen', 'Een zwaar belaste en een licht belaste transformator verwisselen', 'De belastingdata weglaten, omdat de index al leeftijd heeft', 'Waar een straat toch verzwaard wordt, eerst de oudste transformatoren vervangen', 'Een grote onderstationtransformator reviseren: de olie drogen en pakkingen vernieuwen'],
           answers: ['Een zwaar belaste en een licht belaste transformator verwisselen', 'Waar een straat toch verzwaard wordt, eerst de oudste transformatoren vervangen', 'Een grote onderstationtransformator reviseren: de olie drogen en pakkingen vernieuwen'],
           why: 'Omwisselen, de oudste units vervangen bij verzwaring en grote units reviseren zijn gebruiken van de index naast vervangen of laten staan. Bestellen op een score zonder kalibratie, of de belastingdata weglaten, maakt de index zwakker.',
         },
@@ -1205,7 +1205,7 @@ export default {
         {
           q: 'Welke van deze dingen veroorzaken kabelstoringen? Kies alles wat past.',
           kind: 'all',
-          options: ['Graafschade door grondroerders', 'Een mof gemaakt in een natte sleuf onder tijdsdruk', 'Overbelasting, die de kabel verwarmt en de veroudering versnelt', 'Water treeing in vroege XLPE-kabel', 'Een tentje boven de sleuf terwijl de mof gemaakt wordt'],
+          options: ['Graafschade door grondroerders', 'Een mof gemaakt in een natte sleuf onder tijdsdruk', 'Een tentje boven de sleuf terwijl de mof gemaakt wordt', 'Overbelasting, die de kabel verwarmt en de veroudering versnelt', 'Water treeing in vroege XLPE-kabel'],
           answers: ['Graafschade door grondroerders', 'Een mof gemaakt in een natte sleuf onder tijdsdruk', 'Overbelasting, die de kabel verwarmt en de veroudering versnelt', 'Water treeing in vroege XLPE-kabel'],
           why: 'Graafschade, slecht gemaakte moffen, overbelasting en water treeing veroorzaken storingen. Een tentje boven de sleuf is goede praktijk: het houdt de mof droog.',
         },
@@ -1913,7 +1913,7 @@ export default {
         {
           q: 'Wat levert een standaard op? Kies alles wat past.',
           kind: 'all',
-          options: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen', 'Geen uitzonderingsregels meer nodig'],
+          options: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Geen uitzonderingsregels meer nodig', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen'],
           answers: ['Minder engineering per klus', 'Minder verrassingen op locatie', 'Monteurs die één manier van werken leren', 'Reservedelen die op veel plekken passen'],
           why: 'Hoe meer klussen een standaard volgen, hoe minder engineering elke klus vraagt en hoe minder verrassingen er op locatie zijn. Monteurs leren één manier van werken en onderdelen passen. De standaard heeft nog steeds een uitzonderingsproces nodig.',
         },
@@ -2194,7 +2194,7 @@ export default {
         {
           q: 'Welke van deze dingen zijn echte risico’s in het debat over snelheid tegen kwaliteit? Kies alles wat past.',
           kind: 'all',
-          options: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven', 'Bundelen maakt vergunningen overbodig', 'Een vervangingsgolf vlakt zichzelf met de jaren uit', 'Standaardontwerpen maken opleiden overbodig'],
+          options: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Bundelen maakt vergunningen overbodig', 'Een vervangingsgolf vlakt zichzelf met de jaren uit', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven', 'Standaardontwerpen maken opleiden overbodig'],
           answers: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven'],
           why: 'Snel bouwen met minder ervaren ploegen kan de storingen van morgen veroorzaken, en wachten op vaste aanvragen kan nieuwe congestie geven. Bundelen schrapt geen vergunningen, de golf vlakt zichzelf niet uit, en standaarden vervangen opleiden niet.',
         },

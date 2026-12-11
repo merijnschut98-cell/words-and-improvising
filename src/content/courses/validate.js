@@ -589,6 +589,39 @@ export function checkSelectAllSpread(lessons, lang, errs) {
   if (counts.length >= 2 && new Set(counts).size === 1) errs.push(`${lang}: every select-all question has ${counts[0]} correct answers; vary the number`);
 }
 
+// A select-all item whose right options are the first ones in the list (and that has a wrong one) gives the answer
+// away: the quiz shows the options in written order. Merijn, 11 Dec. selectAllPrefix is true for such an item.
+export function selectAllPrefix(q) {
+  if (!q || kindOf(q) !== 'all' || !Array.isArray(q.options) || !Array.isArray(q.answers)) return false;
+  const k = q.answers.length;
+  if (k < 1 || k >= q.options.length) return false;
+  const head = new Set(q.options.slice(0, k));
+  return q.answers.every((a) => head.has(a));
+}
+export const SELECTALL_FILE = 'tests/fixtures/selectall-order-pending.json';
+// Findings of one module as Map(key -> message): lessons (pre, recall, practice; en and nl) and the bank items
+// (banks: { en: items[], nl: items[] } or null). Keys: <module>:<lesson>:<section><n> and <module>:bank:<item id>.
+export function selectAllOrderFindings(moduleId, files, banks) {
+  const found = new Map();
+  for (const lang of ['en', 'nl']) {
+    for (const l0 of (files && files[lang] && files[lang].lessons) || []) {
+      if (!l0) continue;
+      const l = flatLesson(l0);
+      for (const sec of ['pre', 'recall', 'practice']) (l[sec] || []).forEach((q, i) => {
+        if (selectAllPrefix(q)) found.set(`${moduleId}:${l.id}:${sec}${i}`, `${lang === 'en' && found.has(`${moduleId}:${l.id}:${sec}${i}`) ? 'en and nl' : lang} ${l.id} ${sec} ${i}: the right select-all options are the first ones in the list; spread the wrong options between them`);
+      });
+    }
+    for (const q of (banks && banks[lang]) || []) {
+      if (selectAllPrefix(q)) found.set(`${moduleId}:bank:${q.id}`, `${lang} bank ${q.id}: the right select-all options are the first ones in the list; spread the wrong options between them`);
+    }
+  }
+  return found;
+}
+export function selectAllOrderProblems(moduleId, files, banks, pending = []) {
+  const mine = pending.filter((k) => k.startsWith(`${moduleId}:`));
+  return ratchetProblems(SELECTALL_FILE, 'items', mine, selectAllOrderFindings(moduleId, files, banks), 'it no longer has its right options first');
+}
+
 export function validateModule(en, nl, meta) {
   const errs = [];
   const topical = Array.isArray(meta.topics);
@@ -840,6 +873,12 @@ export async function runAll() {
     errs.push(...await (await import('./validatebank.js')).bankProblems(m)); // a module without a bank passes
     const calcPending = JSON.parse(fs.readFileSync(new URL('tests/fixtures/lesson-calc-pending.json', root), 'utf8')).lessons;
     for (const [lang, file] of [['en', en], ['nl', nl]]) errs.push(...lessonCalcProblems(file.lessons, m, lang, calcPending));
+    {
+      const bdir = new URL('src/content/courses/banks/', root);
+      const bank = async (lang) => (fs.existsSync(new URL(`${m.id}.${lang}.js`, bdir)) ? (await import(new URL(`${m.id}.${lang}.js`, bdir).href)).default.items : []);
+      const saPending = JSON.parse(fs.readFileSync(new URL(SELECTALL_FILE, root), 'utf8')).items;
+      errs.push(...selectAllOrderProblems(m.id, { en, nl }, { en: await bank('en'), nl: await bank('nl') }, saPending));
+    }
     nlLessons.push(...nl.lessons);
     report(`module ${m.id}`, errs);
   }
