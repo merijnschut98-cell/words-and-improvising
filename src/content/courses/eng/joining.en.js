@@ -368,7 +368,7 @@ export default {
     {
       id: 'eng.joining.spotwear',
       gist: 'As the tip face grows, the stepper keeps current density constant by raising the current; after dressing it drops back to the base current.',
-      film: 'eng.joining.spot',
+      film: 'eng.joining.spotwear',
       figure: 'eng.joining.spot',
       title: 'Tips, dressing and the stepper in practice',
       pre: [
@@ -440,8 +440,11 @@ export default {
     {
       id: 'eng.joining.spotquality',
       gist: 'Peel tests and ultrasonic checks verify the nugget; an adaptive control monitors every spot as it is welded, but does not replace inspection.',
-      film: 'eng.joining.spot',
       figure: 'eng.joining.spot',
+      pictures: [
+        { id: 'eng.joining.spotquality.button', after: 0, alt: 'Measuring the button in three steps: measure the largest and smallest diameter, average them and compare with the requirement.' },
+        { id: 'eng.joining.spotquality.checks', after: 1, alt: 'Table with the peel test and ultrasonic: what a good weld shows and what a suspect weld shows.' },
+      ],
       title: 'Checking spot welds: peel test, ultrasonic and adaptive control',
       pre: [
         {
@@ -459,7 +462,7 @@ export default {
       ],
       example: {
         kind: 'faded',
-        text: 'A 1.5 mm sheet is welded to a 2.0 mm sheet. The requirement is 4√t with t the thinnest sheet: 4 × √1.5 = 4.9 mm.\n\nThe morning teardown of gun 12 gives three welds: weld 1, a button of 5.6 and 5.2 mm. Weld 2, a button of 5.1 and 4.5 mm. Weld 3 breaks through the weld plane.',
+        text: 'A 1.5 mm sheet is welded to a 2.0 mm sheet. The requirement is 4√t, sometimes 5√t, with t the thinnest sheet: 4 × √1.5 = 4.9 mm.\n\nThe morning teardown of gun 12 gives three welds: weld 1, a button of 5.6 and 5.2 mm. Weld 2, a button of 5.1 and 4.5 mm. Weld 3 breaks through the weld plane.',
         ask: 'Which welds are good, and what do you do now?',
         reveal: 'Weld 1: average 5.4 mm, good. Weld 2: average 4.8 mm, just under 4.9, reject. Weld 3: interfacial fracture, reject in this steel. So: every body since the last good check of gun 12 goes into quarantine and gets ultrasonic checks. Then check tips, dresser, force and alignment of gun 12 before anyone touches the current.',
       },
@@ -514,8 +517,11 @@ export default {
     {
       id: 'eng.joining.spotlobe',
       gist: 'The weld lobe runs from the current for the minimum nugget up to expulsion; its width is your margin, and galvanised steel makes it narrower.',
-      film: 'eng.joining.spot',
       figure: 'eng.joining.spot',
+      pictures: [
+        { id: 'eng.joining.spotlobe.window', after: 0, alt: 'The weld lobe from bottom to top: the current for the minimum nugget, its width as margin and the current at which expulsion starts.' },
+        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Table with the weld lobe without zinc and on galvanised DP600: 6.9 to 9.1 kA against 7.6 to 9.0 kA.' },
+      ],
       title: 'The weld lobe and difficult materials',
       pre: [
         {
@@ -533,7 +539,7 @@ export default {
       ],
       example: {
         kind: 'faded',
-        text: 'A lobe test on 1.2 mm galvanised DP600 (a dual-phase AHSS) on 1.0 mm sheet, at 300 ms weld time: the nugget reaches minimum size at 7.6 kA, expulsion starts at 9.0 kA. The same stack-up without zinc had a lobe from 6.9 to 9.1 kA.\n\nCommon practice: set the current in the upper part of the lobe, a few hundred amps below expulsion, because tip wear makes the nugget smaller over time.',
+        text: 'A lobe test on 1.2 mm galvanised DP600 (a dual-phase AHSS) on 1.0 mm sheet, at 300 ms weld time: the nugget reaches minimum size at 7.6 kA, expulsion starts at 9.0 kA: a weld lobe of 7.6 to 9.0 kA. The same stack-up without zinc had a lobe from 6.9 to 9.1 kA.\n\nCommon practice: set the current in the upper part of the lobe, a few hundred amps below expulsion, because tip wear makes the nugget smaller over time.',
         ask: 'How wide is the lobe now, how much narrower than without zinc, and where do you set the current?',
         reveal: 'Width: 9.0 − 7.6 = 1.4 kA, against 9.1 − 6.9 = 2.2 kA without zinc: (2.2 − 1.4) / 2.2 = 36% narrower. Set the current at, for example, 8.7 kA: 0.3 kA below expulsion and 1.1 kA above the minimum. That 1.1 kA is all the room there is for wear, so the dresser and the stepper must be tight.',
       },

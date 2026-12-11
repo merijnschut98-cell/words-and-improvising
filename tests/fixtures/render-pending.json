@@ -6,6 +6,8 @@
     "eng.joining.arc",
     "eng.joining.metallurgy",
     "eng.joining.production",
+    "eng.joining.spot",
+    "eng.joining.spotwear",
     "eng.mechanics.load",
     "eng.moulding.cavities",
     "eng.moulding.cooling",
