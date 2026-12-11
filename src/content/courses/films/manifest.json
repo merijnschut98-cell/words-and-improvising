@@ -1531,6 +1531,33 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.screw.en.vtt"
       }
+    },
+    "eng.moulding.warpage": {
+      "poster": "src/content/courses/films/eng.moulding.warpage.jpg",
+      "nl": {
+        "dur": 184.8,
+        "bytes": 3087582,
+        "scenes": [
+          0,
+          9.43,
+          45.43,
+          73.25,
+          149.06
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.warpage.nl.vtt"
+      },
+      "en": {
+        "dur": 199.3,
+        "bytes": 3301518,
+        "scenes": [
+          0,
+          10.36,
+          50.34,
+          80.7,
+          163.28
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.warpage.en.vtt"
+      }
     }
   }
 }
