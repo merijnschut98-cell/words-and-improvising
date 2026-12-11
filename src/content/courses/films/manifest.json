@@ -1624,6 +1624,31 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.robots.en.vtt"
       }
+    },
+    "eng.lines.robotcell": {
+      "poster": "src/content/courses/films/eng.lines.robotcell.jpg",
+      "nl": {
+        "dur": 189.9,
+        "bytes": 4217027,
+        "scenes": [
+          0,
+          9.89,
+          89.24,
+          111.61
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotcell.nl.vtt"
+      },
+      "en": {
+        "dur": 200.4,
+        "bytes": 4422741,
+        "scenes": [
+          0,
+          9.76,
+          92.95,
+          115.01
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotcell.en.vtt"
+      }
     }
   }
 }

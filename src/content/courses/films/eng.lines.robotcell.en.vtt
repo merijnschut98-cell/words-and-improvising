@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:00.832 --> 00:00:02.724
+You design a cell round its cycle.
+
+2
+00:00:03.411 --> 00:00:06.800
+We look at the swapping at the machine, at the feeding of parts,
+
+3
+00:00:06.987 --> 00:00:08.879
+and at the distance to the light curtain.
+
+4
+00:00:10.168 --> 00:00:11.666
+Put every move in a row.
+
+5
+00:00:12.338 --> 00:00:13.487
+Pick, move, place.
+
+6
+00:00:14.266 --> 00:00:15.868
+The gripper open and close.
+
+7
+00:00:16.641 --> 00:00:18.185
+Waiting for the machine door.
+
+8
+00:00:18.876 --> 00:00:21.721
+Usually the machine sets the pace, not the robot.
+
+9
+00:00:22.815 --> 00:00:24.800
+Usually the machine sets the pace.
+
+10
+00:00:25.540 --> 00:00:26.991
+The robot waits for the door.
+
+11
+00:00:27.671 --> 00:00:32.176
+The question is how long the machine stands still while the robot swaps parts.
+
+12
+00:00:33.198 --> 00:00:35.079
+The lathe runs for 40 seconds.
+
+13
+00:00:35.851 --> 00:00:39.055
+The robot opens the door and takes the finished part out.
+
+14
+00:00:39.868 --> 00:00:43.211
+It puts it on the outfeed, picks a raw part and loads it.
+
+15
+00:00:44.048 --> 00:00:48.135
+With a single gripper the lathe stands still for 20 seconds each time.
+
+16
+00:00:48.781 --> 00:00:51.916
+Together 60 seconds, so 60 parts an hour.
+
+17
+00:00:52.955 --> 00:00:57.065
+A double gripper arrives with a raw part in hand and swaps in one visit.
+
+18
+00:00:57.827 --> 00:01:00.381
+The lathe then stands still for 8 seconds.
+
+19
+00:01:01.150 --> 00:01:05.040
+The cycle becomes 48 seconds a part, so 75 an hour,
+
+20
+00:01:05.179 --> 00:01:07.733
+25 percent more from the same lathe.
+
+21
+00:01:08.416 --> 00:01:12.050
+Check that the outfeed and the next raw part fit in the 40 seconds,
+
+22
+00:01:12.213 --> 00:01:13.304
+and check the payload.
+
+23
+00:01:14.321 --> 00:01:16.875
+Feeding parts is often harder than the robot.
+
+24
+00:01:17.661 --> 00:01:20.227
+It has to find each part in a known place.
+
+25
+00:01:20.989 --> 00:01:24.901
+In trays or drawers, on a belt with a stop, or from a bowl feeder.
+
+26
+00:01:25.887 --> 00:01:29.765
+A vibratory bowl feeder shakes small parts up a spiral track,
+
+27
+00:01:29.869 --> 00:01:32.098
+so they come out in one orientation.
+
+28
+00:01:33.384 --> 00:01:35.439
+Loose parts in a box need a camera.
+
+29
+00:01:36.170 --> 00:01:40.129
+A 3D camera looks into the box and tells the robot where to pick.
+
+30
+00:01:40.824 --> 00:01:42.409
+That costs time and money.
+
+31
+00:01:43.401 --> 00:01:45.108
+You design the gripper per product.
+
+32
+00:01:45.883 --> 00:01:48.042
+Look at the finger shape and the grip force,
+
+33
+00:01:48.298 --> 00:01:50.957
+and at a sensor that confirms it holds the part.
+
+34
+00:01:51.743 --> 00:01:54.065
+Ask how many finger sets the range needs.
+
+35
+00:01:55.439 --> 00:01:57.413
+The open front has a light curtain.
+
+36
+00:01:58.143 --> 00:01:59.374
+A row of light beams.
+
+37
+00:02:00.198 --> 00:02:02.799
+When a hand breaks a beam, the robot stops.
+
+38
+00:02:03.858 --> 00:02:04.961
+But not at once.
+
+39
+00:02:05.741 --> 00:02:08.806
+The stopping time runs from beam broken to robot still.
+
+40
+00:02:09.493 --> 00:02:11.385
+It grows with speed and payload,
+
+41
+00:02:11.490 --> 00:02:14.300
+so measure it on the real robot with the real gripper.
+
+42
+00:02:15.326 --> 00:02:17.068
+Meanwhile the hand moves on.
+
+43
+00:02:17.742 --> 00:02:20.122
+So the curtain hangs at a safety distance.
+
+44
+00:02:20.902 --> 00:02:26.637
+By ISO 13855, S equals K times T plus C.
+
+45
+00:02:27.268 --> 00:02:31.262
+K is the approach speed of a hand, 2,000 millimetres a second.
+
+46
+00:02:32.304 --> 00:02:37.598
+C is an allowance for fingers reaching through, 8 times the resolution d minus 14.
+
+47
+00:02:38.277 --> 00:02:40.564
+That rule holds up to 40 millimetres.
+
+48
+00:02:41.344 --> 00:02:45.175
+A curtain of 30 millimetres gives a C of 128.
+
+49
+00:02:45.941 --> 00:02:51.758
+At 0.15 seconds of stopping time, S comes to 428 millimetres.
+
+50
+00:02:52.824 --> 00:02:55.680
+If S comes out above 500 millimetres,
+
+51
+00:02:55.843 --> 00:03:00.510
+you recalculate with K equal to 1,600 millimetres a second.
+
+52
+00:03:01.238 --> 00:03:03.572
+But never under 500 millimetres.
+
+53
+00:03:04.345 --> 00:03:07.085
+A curtain of 14 millimetres has a C of zero.
+
+54
+00:03:08.070 --> 00:03:10.891
+Robot controllers also have safety-rated zones.
+
+55
+00:03:11.668 --> 00:03:16.196
+These are limits for where the arm may go, monitored by certified safety software.
+
+56
+00:03:16.883 --> 00:03:18.671
+That way the cell can be smaller.
