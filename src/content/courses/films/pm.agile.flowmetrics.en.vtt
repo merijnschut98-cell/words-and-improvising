@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:02.380
+A board shows what is running.
+
+2
+00:00:03.085 --> 00:00:05.616
+But how fast does it run, and what goes with what?
+
+3
+00:00:06.391 --> 00:00:07.993
+You measure that with a few numbers.
+
+4
+00:00:09.324 --> 00:00:11.820
+The Kanban Guide names four flow measures.
+
+5
+00:00:12.565 --> 00:00:16.431
+First WIP and throughput, how many items finish per week.
+
+6
+00:00:17.430 --> 00:00:21.261
+Work item age is how long an unfinished item has been under way.
+
+7
+00:00:22.287 --> 00:00:25.410
+And cycle time is start to finish of a completed item,
+
+8
+00:00:25.584 --> 00:00:27.790
+as your Definition of Workflow sets them.
+
+9
+00:00:28.755 --> 00:00:29.869
+A trap in words.
+
+10
+00:00:30.641 --> 00:00:35.529
+In Lean, cycle time is the time per unit at a station, say forty-five seconds.
+
+11
+00:00:36.302 --> 00:00:39.088
+Kanban means what a factory calls throughput time.
+
+12
+00:00:40.035 --> 00:00:44.377
+Many teams mean by lead time the time from the request, waiting included.
+
+13
+00:00:45.116 --> 00:00:46.289
+Agree which you mean.
+
+14
+00:00:47.556 --> 00:00:51.457
+Little's law, proved by John Little in 1961,
+
+15
+00:00:51.539 --> 00:00:55.997
+says average cycle time is average WIP divided by average throughput.
+
+16
+00:00:57.031 --> 00:01:01.488
+Twelve items in progress and three a week done give four weeks on average.
+
+17
+00:01:02.182 --> 00:01:04.632
+It holds for averages, not for one item.
+
+18
+00:01:05.614 --> 00:01:10.060
+Halve the WIP at equal throughput, and the average cycle time halves.
+
+19
+00:01:10.802 --> 00:01:13.031
+That is why WIP limits work.
+
+20
+00:01:14.072 --> 00:01:15.999
+The condition is a stable system.
+
+21
+00:01:16.721 --> 00:01:21.190
+What comes in goes out on average, and WIP stays about level.
+
+22
+00:01:21.875 --> 00:01:23.268
+A growing pile breaks it.
+
+23
+00:01:24.341 --> 00:01:28.532
+Vacanti stresses that it is a relation between averages after the fact,
+
+24
+00:01:28.649 --> 00:01:30.228
+not a forecasting machine.
+
+25
+00:01:31.178 --> 00:01:33.604
+Here Lean and Kanban are most alike.
+
+26
+00:01:34.324 --> 00:01:36.936
+Less work in progress gives shorter lead times.
+
+27
+00:01:38.016 --> 00:01:40.837
+A typical mistake is reporting only the average.
+
+28
+00:01:41.523 --> 00:01:44.785
+Look at the spread, and ask where the clock starts and stops.
+
+29
+00:01:46.160 --> 00:01:48.273
+A furniture maker measures eight weeks.
+
+30
+00:01:49.019 --> 00:01:53.778
+On average twelve items in progress, three a week out and three a week in.
+
+31
+00:01:54.476 --> 00:01:55.335
+That is stable.
+
+32
+00:01:56.359 --> 00:01:59.552
+That gives four weeks, and measured it is four point two.
+
+33
+00:02:00.247 --> 00:02:00.828
+A match.
+
+34
+00:02:01.537 --> 00:02:04.904
+But the plant manager finds it too long for small requests.
+
+35
+00:02:05.962 --> 00:02:09.364
+The WIP limit goes to six, still three a week done.
+
+36
+00:02:10.067 --> 00:02:11.751
+That makes two weeks, half.
+
+37
+00:02:12.762 --> 00:02:17.452
+But make sure throughput stays at three a week, and no work runs past the board.
+
+38
+00:02:18.499 --> 00:02:21.959
+If more than three a week come in, the queue before the board grows.
+
+39
+00:02:22.731 --> 00:02:25.216
+You see that in lead time, not cycle time.
+
+40
+00:02:25.874 --> 00:02:27.778
+Measure again after four weeks.
