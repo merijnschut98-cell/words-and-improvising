@@ -194,7 +194,7 @@ export default {
       recall: [
         {
           q: 'Een planner vergeet steeds de materiaalcheck. De sponsor wil de oorzaak weten. Welke zin beschrijft het verschil tussen symptoom en oorzaak het best?',
-          options: ['Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren', 'Het symptoom is het kleine probleem; de oorzaak is het grote probleem erachter', 'Het symptoom ligt bij de persoon; de oorzaak ligt bij het materiaal', 'Het symptoom is wat de klant merkt; de oorzaak is wat de manager merkt'],
+          options: ['Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren', 'Het symptoom is het kleine probleem; de oorzaak is het grote probleem', 'Het symptoom ligt bij de persoon; de oorzaak ligt bij het materiaal', 'Het symptoom is wat de klant merkt; de oorzaak is wat de manager merkt'],
           answer: 'Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren',
           why: 'Wie alleen het zichtbare aanpakt, ziet het probleem terugkomen.',
         },
@@ -206,7 +206,7 @@ export default {
         },
         {
           q: 'Je vraagt al vier keer “waarom” door bij een vastlopend project. Wanneer stop je met doorvragen naar de oorzaak?',
-          options: ['Bij iets concreets wat iemand kan veranderen', 'Na vijf keer waarom, dat is de vuistregel', 'Als je uitkomt bij de cultuur van het bedrijf', 'Als iemand zegt dat hij het niet weet'],
+          options: ['Bij iets concreets wat iemand kan veranderen', 'Na vijf keer waarom, ook als je nog niets concreets hebt', 'Als je uitkomt bij de cultuur van het bedrijf', 'Als iemand zegt dat hij het niet weet'],
           answer: 'Bij iets concreets wat iemand kan veranderen',
           why: 'Een oorzaak waar niemand iets mee kan, brengt het project niet verder.',
         },
@@ -419,7 +419,7 @@ export default {
       pre: [
         {
           q: 'Wanneer willen senior consultants het liefst dat een junior om hulp vraagt?',
-          options: ['Pas als het project echt in de problemen zit', 'Pas na de maandelijkse review, met de feiten erbij', 'Vroeg, na een of twee eigen pogingen', 'Pas als je het niet meer zelf kunt oplossen'],
+          options: ['Pas als het project echt in de problemen zit', 'Bij de maandelijkse review, met de feiten erbij', 'Vroeg, na een of twee eigen pogingen', 'Als je het echt niet meer zelf kunt oplossen'],
           answer: 'Vroeg, na een of twee eigen pogingen',
           why: 'Hulp in week 2 is goedkoop; hulp in week 8 is een reddingsoperatie.',
         },
@@ -542,7 +542,7 @@ export default {
           why: 'Achteraf beslissen nodigt iedereen uit om het resultaat op zijn eigen manier te lezen.',
         },
         {
-          q: 'Je team wil snel experimenteren. Welk onderdeel mag nooit onderdeel zijn van zo’n experiment?',
+          q: 'Je team wil snel experimenteren. Welk onderdeel hoort nooit in zo’n experiment thuis?',
           options: ['Hoe planners materiaal bevestigen', 'Waar het planbord hangt', 'De volgorde van de agendapunten in het overleg', 'De stappen van een schakelprocedure'],
           answer: 'De stappen van een schakelprocedure',
           why: 'Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan.',
@@ -620,7 +620,7 @@ export default {
           why: 'Oorzaak en gevolg zie je pas achteraf, dus je leert door kleine, veilige proeven.',
         },
         {
-          q: 'Een project loopt al weken vast terwijl het team veel analyseert. Wat is volgens deze les de typische fout?',
+          q: 'Een project zit al weken vast en het team schrijft elke week een nieuw rapport. Wat is volgens deze les de typische fout?',
           options: ['Te snel een expert inschakelen bij een storing', 'Blijven analyseren waar je moet uitproberen', 'Te weinig data verzamelen voor een besluit', 'De bekende werkwijze te strak volgen'],
           answer: 'Blijven analyseren waar je moet uitproberen',
           why: 'Een complex probleem behandelen als gecompliceerd houdt het team in een eindeloze analyse.',
@@ -776,7 +776,7 @@ export default {
         },
         {
           q: 'Welke vraag laat vaak zien dat de echte behoefte kleiner is dan de eis?',
-          options: ['“Wat moet je maandag kunnen laten zien?”', '“Waarom heb je dit niet eerder gezegd?”', '“Wie heeft hier nog meer zicht op?”', '“Wat gebeurt er als het later wordt?”'],
+          options: ['“Wat moet je maandag kunnen laten zien?”', '“Waarom heb je dit niet eerder gezegd?”', '“Wie heeft hier nog meer zicht op?”', '“Wie heeft dit zo bedacht?”'],
           answer: '“Wat moet je maandag kunnen laten zien?”',
           why: 'Achter een eis met een deadline zit vaak iets concreets dat iemand moet zien.',
         },
@@ -934,9 +934,9 @@ export default {
       said: 'Wat je hoort in projecten: “Als het bij mij komt te liggen, wordt het niks. Vraag het hem maar, maar je weet wat hij zegt.”',
       recall: [
         {
-          q: 'Elke afdeling haalt haar eigen KPI, maar de klant krijgt zijn bestelling te laat. Hoe heet dit verschijnsel?',
-          options: ['Een project dat net zijn doel mist', 'Een afdeling met te weinig mensen', 'Suboptimalisatie: elk deel wint, het geheel verliest', 'Een KPI die verkeerd gemeten wordt'],
-          answer: 'Suboptimalisatie: elk deel wint, het geheel verliest',
+          q: 'Elke afdeling haalt haar eigen KPI, maar de klant krijgt zijn bestelling te laat. Wat is hier aan de hand?',
+          options: ['Een project dat net zijn doel mist', 'Een afdeling met te weinig mensen', 'Elk deel wint, het geheel verliest', 'Een bestelling van de klant die kwijt is geraakt'],
+          answer: 'Elk deel wint, het geheel verliest',
           why: 'Elk onderdeel doet het beste voor zijn eigen getal, en het geheel betaalt de rekening.',
         },
         {
@@ -1099,7 +1099,7 @@ export default {
       recall: [
         {
           q: 'Hoe zwaar weegt in het dagboekonderzoek van Amabile en Kramer een tegenslag tegenover een even grote stap vooruit?',
-          options: ['Ongeveer even zwaar', 'Zwaarder', 'Lichter, hij is snel vergeten', 'Zwaarder voor de manager dan voor het team'],
+          options: ['Ongeveer even zwaar', 'Zwaarder', 'Lichter, hij is snel vergeten', 'Dat verschilt per persoon, niet per tegenslag'],
           answer: 'Zwaarder',
           why: 'Een tegenslag weegt zwaarder dan een even groot succes, dus tegenslagen voorkomen is net zo belangrijk als successen boeken.',
         },

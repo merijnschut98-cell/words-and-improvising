@@ -194,7 +194,7 @@ export default {
       recall: [
         {
           q: 'A planner keeps forgetting the material check. The sponsor wants the cause. Which sentence best describes the difference between symptom and cause?',
-          options: ['The symptom is what you see happening; the cause is what lets it happen', 'The symptom is the small problem; the cause is the big problem behind it', 'The symptom sits with the person; the cause sits with the material', 'The symptom is what the client notices; the cause is what the manager notices'],
+          options: ['The symptom is what you see happening; the cause is what lets it happen', 'The symptom is the small problem; the cause is the big problem', 'The symptom sits with the person; the cause sits with the material', 'The symptom is what the client notices; the cause is what the manager notices'],
           answer: 'The symptom is what you see happening; the cause is what lets it happen',
           why: 'If you only tackle what is visible, the problem comes back.',
         },
@@ -206,7 +206,7 @@ export default {
         },
         {
           q: 'You have asked “why” four times on a stalling project. When do you stop digging for the cause?',
-          options: ['At something concrete that someone can change', 'After five whys, that is the rule of thumb', 'When you arrive at the company’s culture', 'When someone says they don’t know'],
+          options: ['At something concrete that someone can change', 'After five whys, even if you have nothing concrete yet', 'When you arrive at the company’s culture', 'When someone says they don’t know'],
           answer: 'At something concrete that someone can change',
           why: 'A cause nobody can act on does not move the project forward.',
         },
@@ -419,7 +419,7 @@ export default {
       pre: [
         {
           q: 'When do senior consultants most want a junior to ask for help?',
-          options: ['Once the project is in serious trouble', 'After the monthly review, with the facts in hand', 'Early, after trying one or two things', 'When you can no longer solve it yourself'],
+          options: ['Once the project is in serious trouble', 'At the monthly review, with the facts in hand', 'Early, after trying one or two things', 'When you can no longer solve it yourself'],
           answer: 'Early, after trying one or two things',
           why: 'Help in week 2 is cheap; help in week 8 is a rescue.',
         },
@@ -542,7 +542,7 @@ export default {
           why: 'Deciding afterwards invites everyone to read the result their own way.',
         },
         {
-          q: 'Your team wants to experiment quickly. Which of these may never be part of such an experiment?',
+          q: 'Your team wants to experiment quickly. Which part never belongs in such an experiment?',
           options: ['How planners confirm material', 'Where the planning board hangs', 'The order of the agenda items in the meeting', 'The steps of a switching procedure'],
           answer: 'The steps of a switching procedure',
           why: 'Safety procedures, such as the steps for switching grid parts off and on safely, are not tested by trial and error.',
@@ -620,7 +620,7 @@ export default {
           why: 'Cause and effect show only in hindsight, so you learn through small, safe trials.',
         },
         {
-          q: 'According to this lesson, what is the typical mistake in a stuck project?',
+          q: 'A project has been stuck for weeks and the team writes a new report every week. According to this lesson, what is the typical mistake?',
           options: ['Calling in an expert too quickly for a breakdown', 'Keep analysing where you should be trying', 'Collecting too little data before a decision', 'Following the known way of working too strictly'],
           answer: 'Keep analysing where you should be trying',
           why: 'Treating a complex problem as complicated keeps the team in endless analysis.',
@@ -776,7 +776,7 @@ export default {
         },
         {
           q: 'Which question often reveals that the real need is smaller than the demand?',
-          options: ['“What do you need to show on Monday?”', '“Why didn’t you tell me earlier?”', '“Who else has a view on this?”', '“What happens if it comes later?”'],
+          options: ['“What do you need to show on Monday?”', '“Why didn’t you tell me earlier?”', '“Who else has a view on this?”', '“Who came up with this?”'],
           answer: '“What do you need to show on Monday?”',
           why: 'Behind a deadline demand there is often a specific thing to show someone.',
         },
@@ -934,9 +934,9 @@ export default {
       said: 'What you hear on projects: “If it lands with me, it won’t work. Ask him by all means, but you know what he’ll say.”',
       recall: [
         {
-          q: 'Every department hits its own KPI, but the client gets the order late. What is this called?',
-          options: ['A project that just misses its goal', 'A department with too few people', 'Local optimisation: each part wins, the whole loses', 'A KPI that is measured wrongly'],
-          answer: 'Local optimisation: each part wins, the whole loses',
+          q: 'Every department hits its own KPI, but the client gets the order late. What is going on here?',
+          options: ['A project that just misses its goal', 'A department with too few people', 'Each part wins, the whole loses', 'A client order that got lost in the system'],
+          answer: 'Each part wins, the whole loses',
           why: 'Each part does what is best for its own number, and the whole pays the bill.',
         },
         {
@@ -1099,7 +1099,7 @@ export default {
       recall: [
         {
           q: 'In Amabile and Kramer’s diary research, how does a setback weigh against a step forward of the same size?',
-          options: ['About the same', 'More heavily', 'Less heavily, it is soon forgotten', 'More heavily for the manager than for the team'],
+          options: ['About the same', 'More heavily', 'Less heavily, it is soon forgotten', 'It differs per person, not per setback'],
           answer: 'More heavily',
           why: 'A setback weighs more than a success of the same size, so preventing setbacks matters as much as creating wins.',
         },

@@ -29,7 +29,7 @@ export default {
       recall: [
         {
           q: 'Waar is de projectleider eigenaar van als de inhoud buiten zijn vak ligt?',
-          options: ['Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt', 'De technische oplossing, want hij staat uiteindelijk voor het resultaat in', 'De planning, terwijl de experts de inhoud leiden', 'De technische reviews, zodat de kwaliteit onafhankelijk getoetst wordt'],
+          options: ['Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt', 'De technische oplossing, want hij staat uiteindelijk voor het resultaat in', 'De planning en de rapportage, terwijl de experts de besluiten nemen', 'De technische reviews, zodat de kwaliteit onafhankelijk getoetst wordt'],
           answer: 'Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt',
           why: 'De expert is eigenaar van hoe het werkt; jij van hoe het werk gebeurt en of het het doel dient.',
         },
@@ -253,7 +253,7 @@ export default {
       title: 'Wat je nooit uit handen geeft',
       pre: [
         {
-          q: 'De automatiseringsleverancier stelt voor de tweede veiligheidstest te schrappen “omdat de eerste goed ging”. Wie hoort dat te beslissen?',
+          q: 'De automatiseringsleverancier stelt voor de tweede veiligheidstest te schrappen “omdat de eerste goed ging”. Wie hoort dat uiteindelijk te beslissen?',
           options: ['De leverancier, want die kent de cel het best', 'Wie voor de projectrisico’s instaat, met advies van de experts', 'De PLC-programmeur, want hij schreef de veiligheidscode', 'De veiligheidskundige, want het is een veiligheidsvraag'],
           answer: 'Wie voor de projectrisico’s instaat, met advies van de experts',
           why: 'Experts adviseren over het risico; het besluit om het te aanvaarden blijft bij wie eindverantwoordelijk is voor het project.',
@@ -780,7 +780,7 @@ export default {
         },
         {
           q: 'Wie hoort de gewichten in een gewogen score vast te stellen?',
-          options: ['De meest senior expert, die weet wat technisch telt', 'De sponsor, want de gewichten zijn een zakelijke keuze', 'De leverancier, die dit soort scores vaker heeft gedaan', 'De projectleider, die het overzicht heeft'],
+          options: ['De meest senior expert, die weet wat technisch telt', 'De sponsor, want de gewichten zijn een zakelijke keuze', 'De leverancier, die dit soort scores vaker heeft gedaan', 'Wie de spreadsheet bouwt, voor de consistentie'],
           answer: 'De sponsor, want de gewichten zijn een zakelijke keuze',
           why: 'Hoe zwaar kosten tegen risico wegen is een zakelijke prioriteit, geen technisch feit.',
         },

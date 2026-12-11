@@ -29,7 +29,7 @@ export default {
       recall: [
         {
           q: 'What does the project leader own when the content is outside his field?',
-          options: ['The process: who decides what, when, and how progress is shown', 'The technical solution, since he answers for the overall result', 'The schedule, while the experts lead the content', 'The technical reviews, so quality is checked independently'],
+          options: ['The process: who decides what, when, and how progress is shown', 'The technical solution, since he answers for the overall result', 'The schedule and the reporting, while the experts make the decisions', 'The technical reviews, so quality is checked independently'],
           answer: 'The process: who decides what, when, and how progress is shown',
           why: 'The expert owns how it works; you own how the work gets done and whether it serves the goal.',
         },
@@ -253,7 +253,7 @@ export default {
       title: 'What you never hand over',
       pre: [
         {
-          q: 'The automation supplier proposes to drop the second safety test “because the first one went fine”. Who should decide that?',
+          q: 'The automation supplier proposes to drop the second safety test “because the first one went fine”. Who should ultimately decide that?',
           options: ['The supplier, because they know the cell best', 'Whoever answers for the project’s risks, with expert advice', 'The PLC programmer, because he wrote the safety code', 'The safety engineer, because it is a safety question'],
           answer: 'Whoever answers for the project’s risks, with expert advice',
           why: 'Experts advise on the risk; the decision to accept it stays with the person accountable for the project.',
@@ -780,7 +780,7 @@ export default {
         },
         {
           q: 'Who should set the weights in a weighted score?',
-          options: ['The most senior expert, who knows what matters technically', 'The sponsor, because the weights are a business choice', 'The supplier, who has done this kind of scoring before', 'The project leader, who has the overview'],
+          options: ['The most senior expert, who knows what matters technically', 'The sponsor, because the weights are a business choice', 'The supplier, who has done this kind of scoring before', 'Whoever builds the spreadsheet, to keep it consistent'],
           answer: 'The sponsor, because the weights are a business choice',
           why: 'How much cost counts against risk is a business priority, not a technical fact.',
         },
