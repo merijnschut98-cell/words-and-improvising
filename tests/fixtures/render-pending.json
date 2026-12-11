@@ -13,8 +13,10 @@
     "eng.moulding.defects",
     "eng.moulding.machine",
     "eng.moulding.materials",
+    "eng.moulding.mouldparts",
     "eng.moulding.screw",
     "eng.moulding.setup",
+    "eng.moulding.tooling",
     "eng.moulding.warpage",
     "eng.switchgear.protection",
     "eng.transformers.principle"

@@ -1477,7 +1477,7 @@ export default {
     {
       id: 'eng.moulding.tooling',
       gist: 'A mould is a big investment: plan preventive maintenance by the shot counter, usually every 50,000 to 100,000 shots, and shorten changes with SMED.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.tooling',
       figure: 'eng.moulding.mould',
       title: 'Moulds, changes and maintenance',
       pre: [
@@ -1550,7 +1550,7 @@ export default {
     {
       id: 'eng.moulding.mouldparts',
       gist: 'The plastic enters the cavity via sprue, runners and gate; every wall in the opening direction needs draft and an undercut usually costs a slide.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.mouldparts',
       figure: 'eng.moulding.mould',
       title: 'Inside a mould',
       pre: [
@@ -1622,8 +1622,11 @@ export default {
     {
       id: 'eng.moulding.mouldcare',
       gist: 'Turn the shot counter into a maintenance calendar; read the mould log for repeat faults, which may be design problems; shorten changes with SMED.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.mouldcare.levels', after: 0, alt: 'A table of the two levels of mould maintenance: short checks in the press and full maintenance in the toolroom.' },
+        { id: 'eng.moulding.mouldcare.setup', after: 3, alt: 'A table of internal setup, only with the press stopped, and external setup, while the previous order runs.' },
+      ],
       title: 'Planning mould maintenance and changes',
       pre: [
         {
@@ -1695,8 +1698,11 @@ export default {
     {
       id: 'eng.moulding.newmould',
       gist: 'A new mould usually takes 10 to 16 weeks to the first trial; costly mistakes arise early, so review the design (DFM) first.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.newmould.steps', after: 0, alt: 'The six steps of a new mould, from design review of the part to release by the customer.' },
+        { id: 'eng.moulding.newmould.spi', after: 2, alt: 'A table of the SPI classes 101 to 105 and the expected life in cycles of each.' },
+      ],
       title: 'A new mould: from design to release',
       pre: [
         {

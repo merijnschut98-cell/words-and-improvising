@@ -1477,7 +1477,7 @@ export default {
     {
       id: 'eng.moulding.tooling',
       gist: 'Een matrijs is een grote investering: plan preventief onderhoud op de shotteller, meestal elke 50.000 tot 100.000 shots, en kort wissels in met SMED.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.tooling',
       figure: 'eng.moulding.mould',
       title: 'Matrijzen, wissels en onderhoud',
       pre: [
@@ -1550,7 +1550,7 @@ export default {
     {
       id: 'eng.moulding.mouldparts',
       gist: 'De kunststof gaat via aanspuitkegel, verdeelkanalen en aanspuitpunt de holte in; wanden in openingsrichting hebben lossingshoek nodig, een ondersnijding kost meestal een schuif.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.mouldparts',
       figure: 'eng.moulding.mould',
       title: 'Binnen in een matrijs',
       pre: [
@@ -1622,8 +1622,11 @@ export default {
     {
       id: 'eng.moulding.mouldcare',
       gist: 'Maak van de shotteller een onderhoudskalender en lees in het matrijslogboek of een terugkerende fout een ontwerpprobleem is; kort wissels in met SMED.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.mouldcare.levels', after: 0, alt: 'Tabel van de twee niveaus van matrijsonderhoud: korte controles in de pers en volledig onderhoud in de gereedschapmakerij.' },
+        { id: 'eng.moulding.mouldcare.setup', after: 3, alt: 'Tabel van intern omstellen, alleen bij stilstand van de pers, en extern omstellen, terwijl de vorige order loopt.' },
+      ],
       title: 'Matrijsonderhoud en wissels plannen',
       pre: [
         {
@@ -1695,8 +1698,11 @@ export default {
     {
       id: 'eng.moulding.newmould',
       gist: 'Een nieuwe matrijs duurt tot de eerste proef meestal 10 tot 16 weken; de dure fouten ontstaan vroeg, dus review het ontwerp (DFM) eerst.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.newmould.steps', after: 0, alt: 'De zes stappen van een nieuwe matrijs, van ontwerpreview van het product tot vrijgave door de klant.' },
+        { id: 'eng.moulding.newmould.spi', after: 2, alt: 'Tabel van de SPI-klassen 101 tot 105 en de verwachte levensduur in cycli van elk.' },
+      ],
       title: 'Een nieuwe matrijs: van ontwerp tot vrijgave',
       pre: [
         {

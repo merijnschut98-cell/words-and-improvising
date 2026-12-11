@@ -3,7 +3,8 @@
 // (tests/picture.test.js). Machine family: the four press checks, press A against press B, the three press types
 // and the energy example in steps. Defects family: how the pattern of a defect points at its cause, three defects
 // that show their cause in their shape, a defect solved for good and the 2 x 2 DOE. Setting family: the process window, the cushion clue, the three core studies and the viscosity
-// table, the three validation steps and the control limits.
+// table, the three validation steps and the control limits. Moulds family: the two levels of mould maintenance, internal and external setup, the steps of
+// a new mould and the SPI classes.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -153,6 +154,52 @@ export default {
     rows: [
       [L('Control limits', 'Regelgrenzen'), L('4.802 to 4.838 g', '4,802 tot 4,838 g')],
       [L('OQ limits', 'OQ-grenzen'), L('4.780 and 4.860 g', '4,780 en 4,860 g')],
+    ],
+  },
+
+  // mouldcare: the two levels of maintenance
+  'eng.moulding.mouldcare.levels': {
+    kind: 'table',
+    head: [L('levels', 'niveaus'), L('maintenance', 'onderhoud')],
+    rows: [
+      [L('short checks in the press', 'korte controles in de pers'), L('every shift or day', 'elke dienst of dag')],
+      [L('full preventive maintenance', 'het volledige preventieve onderhoud'), L('in the toolroom at the shot interval', 'in de gereedschapmakerij op het shotinterval')],
+    ],
+  },
+
+  // mouldcare: internal and external setup
+  'eng.moulding.mouldcare.setup': {
+    kind: 'table',
+    head: [L('setup', 'omstellen'), L('SMED', 'SMED')],
+    rows: [
+      [L('Internal setup', 'Intern omstellen'), L('while the press is stopped', 'als de pers stilstaat')],
+      [L('External setup', 'Extern omstellen'), L('while the previous order still runs', 'terwijl de vorige order nog loopt')],
+    ],
+  },
+
+  // newmould: the steps of a new mould
+  'eng.moulding.newmould.steps': {
+    kind: 'flow',
+    steps: [
+      { label: L('a design review of the part', 'een ontwerpreview van het product') },
+      { label: L('quotes and mould design', 'offertes en matrijsontwerp') },
+      { label: L('steel ordering and machining', 'staal bestellen en bewerken') },
+      { label: L('the first trials', 'de eerste proeven') },
+      { label: L('corrections', 'correcties') },
+      { label: L('release by the customer', 'vrijgave door de klant') },
+    ],
+  },
+
+  // newmould: the SPI classes and their expected life
+  'eng.moulding.newmould.spi': {
+    kind: 'table',
+    head: [L('SPI class', 'SPI-klasse'), L('life', 'levensduur')],
+    rows: [
+      [L('Class 101', 'Klasse 101'), L('a million cycles or more', 'een miljoen cycli of meer')],
+      [L('Class 102', 'Klasse 102'), L('up to a million', 'tot een miljoen')],
+      [L('Class 103', 'Klasse 103'), L('under 500,000', 'onder de 500.000')],
+      [L('Class 104', 'Klasse 104'), L('under 100,000', 'onder de 100.000')],
+      [L('Class 105', 'Klasse 105'), L('a prototype mould of about 500 cycles', 'een prototypematrijs van zo’n 500 cycli')],
     ],
   },
 };
