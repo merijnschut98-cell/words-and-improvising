@@ -455,3 +455,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: film split pm.devops | sonnet | 20 | 2 min | 130k | approve after 1 fix (beat s5.4 now says its claim) |
 | 2026-12-11 | Film split: pm.agile (forecast, flowsteer, board, wip, flowmetrics own films) | sonnet | 93 | 17 min | 133k | merged after review |
 | 2026-12-11 | Review: film split pm.agile | sonnet | 59 | 9 min | 203k | approve after small fixes (unclear antecedents, panel overflow, one point added to wip) |
+| 2026-12-11 | Render: pm.devops.pipeline (nl 180 s, en 189 s) | sonnet | 18 | 18.5 min | 98k | guards passed; uploaded and verified by integrator |
