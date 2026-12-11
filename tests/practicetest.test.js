@@ -789,3 +789,26 @@ test('i18n: the coming strings exist in nl and en', () => {
     assert.notEqual(tEn(k), k, `en ${k}`);
   }
 });
+
+// ---- the intro promises what the test serves ----
+
+test('the intro count is the number of questions the test draws, not spec.size (Basis asks 16, a thin bank serves 6)', async () => {
+  const spec = specOf(REAL, 'pm.plan/level/1');
+  const thin = { items: BIG.items.filter((q) => q.level === 1).slice(0, 6) };
+  const drawn = composeTest(spec, testPool(REAL, [], thin), { attempt: 0 });
+  assert.notEqual(drawn.length, spec.size, 'the draw and the spec differ');
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons), loadBank: async () => thin,
+    openModule: async () => ({ lessons: [] }),
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  await tick(); await tick();
+  const intro = root.querySelector('.test-intro p[aria-live]').textContent;
+  assert.match(intro, new RegExp(`^${drawn.length} vragen`), intro);
+  assert.doesNotMatch(intro, new RegExp(`\\b${spec.size} vragen`));
+  // The questions asked and the result total are the drawn ones.
+  root.querySelector('.test-start').click();
+  await tick(); await tick(); await tick();
+  assert.match(root.textContent, new RegExp(`1/${drawn.length}\\D`));
+});
