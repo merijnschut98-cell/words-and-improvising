@@ -428,4 +428,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: calc rewrite eng.process, eng.fluids | sonnet | 19 | 5.8 min | 154k | merge after 12 fixes (arithmetic made reasoning, key positions, defensible distractors) |
 | 2026-12-11 | Review: lint eng.itbasics, eng.industry40 | sonnet | 30 | 7.6 min | 188k | merge after 14 fixes (true statements as distractors, giveaways, stem changes) |
 | 2026-12-11 | Lesson question lint: eng.drawings, eng.reliability | sonnet | 36 | 12.4 min | 253k | 189 → 0 findings; ~55 questions; merged after review |
-| 2026-12-11 | Review: lint eng.drawings, eng.reliability | sonnet | ? | ? | ? | merge after 4 fixes (defensible distractors, nl grammar) |
+| 2026-12-11 | Review: lint eng.drawings, eng.reliability | sonnet | 24 | 5 min | 162k | merge after 4 fixes (defensible distractors, nl grammar) |
