@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.121
+Een lijn die meerdere varianten door elkaar bouwt,
+
+2
+00:00:03.353 --> 00:00:05.129
+heeft per station een andere werkinhoud.
+
+3
+00:00:05.840 --> 00:00:09.207
+We kijken naar station vijf, en naar wat de volgorde ermee doet.
+
+4
+00:00:10.488 --> 00:00:12.578
+Op een gemengde lijn heeft elke variant per
+
+5
+00:00:12.612 --> 00:00:14.052
+station een andere werkinhoud (work content).
+
+6
+00:00:14.721 --> 00:00:16.326
+De seconden werk aan dat product.
+
+7
+00:00:17.016 --> 00:00:18.096
+Op station 5.
+
+8
+00:00:18.770 --> 00:00:22.660
+Klein 100, middel 120, groot 160 seconden.
+
+9
+00:00:23.649 --> 00:00:25.913
+Balanceren is het werk zo verdelen dat elk
+
+10
+00:00:25.959 --> 00:00:28.618
+station net onder de takt van 120 seconden zit.
+
+11
+00:00:29.307 --> 00:00:31.826
+Op een gemengde lijn doe je dat op het gewogen gemiddelde.
+
+12
+00:00:32.543 --> 00:00:36.757
+Met aandelen van 0,5, 0,3 en 0,2 voor 100,
+
+13
+00:00:37.001 --> 00:00:40.438
+120 en 160 seconden komt het op 118 seconden.
+
+14
+00:00:41.110 --> 00:00:42.225
+Op papier past het.
+
+15
+00:00:43.213 --> 00:00:46.011
+Maar de operator werkt elke cyclus zoals hij komt.
+
+16
+00:00:46.724 --> 00:00:49.151
+Een grote zit 40 seconden boven de takt.
+
+17
+00:00:49.803 --> 00:00:52.439
+Twee achter elkaar zetten hem 80 seconden achter.
+
+18
+00:00:53.378 --> 00:00:54.980
+Een kleine geeft maar 20 terug.
+
+19
+00:00:55.660 --> 00:00:59.174
+De operator schuift het volgende station in en roept om hulp.
+
+20
+00:00:59.822 --> 00:01:00.577
+Wat zou jij nu doen?
+
+21
+00:01:01.899 --> 00:01:04.128
+De volgorde telt net zo zwaar als de mix.
+
+22
+00:01:04.817 --> 00:01:07.278
+Een volgorderegel (sequencing rule) spreidt zware varianten,
+
+23
+00:01:07.499 --> 00:01:09.461
+bijvoorbeeld nooit twee zware achter elkaar.
+
+24
+00:01:10.105 --> 00:01:12.369
+De planner maakt de volgorde met die regels,
+
+25
+00:01:12.578 --> 00:01:15.005
+zodat de lijn elk uur een voorspelbare mix ziet.
+
+26
+00:01:15.708 --> 00:01:19.272
+Na elke grote minstens twee kleine winnen samen 40 seconden terug.
+
+27
+00:01:19.988 --> 00:01:23.948
+Planning wil varianten vaak gegroepeerd bouwen, voor materiaal of testen.
+
+28
+00:01:24.618 --> 00:01:26.418
+Vraag waarom ze groepjes vrijgeven.
+
+29
+00:01:27.387 --> 00:01:30.127
+Een vliegende kracht (floater), een extra operator,
+
+30
+00:01:30.348 --> 00:01:32.589
+springt bij waar een zware cyclus uitloopt.
+
+31
+00:01:33.612 --> 00:01:36.131
+Op termijn gaat variantwerk naar een voormontage (sub-assembly).
+
+32
+00:01:36.851 --> 00:01:40.032
+Een zijstation dat een module bouwt, die in één keer op de lijn gaat.
+
+33
+00:01:41.016 --> 00:01:43.106
+Voor alle varianten is geen plek aan de lijn.
+
+34
+00:01:43.753 --> 00:01:45.889
+Dus kits, of aanvoer in volgorde (sequenced supply).
+
+35
+00:01:46.601 --> 00:01:49.480
+Onderdelen komen in dezelfde volgorde als de producten.
+
+36
+00:01:50.185 --> 00:01:53.517
+Op de vloer zie je bij elk station een scherm met de volgende variant.
+
+37
+00:01:54.237 --> 00:01:57.000
+De scherpe vraag is dan gebalanceerd bij welke mix.

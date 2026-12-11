@@ -1720,6 +1720,29 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.linechange.en.vtt"
       }
+    },
+    "eng.lines.mixed": {
+      "poster": "src/content/courses/films/eng.lines.mixed.jpg",
+      "nl": {
+        "dur": 118.7,
+        "bytes": 2890443,
+        "scenes": [
+          0,
+          10.06,
+          61.47
+        ],
+        "vtt": "src/content/courses/films/eng.lines.mixed.nl.vtt"
+      },
+      "en": {
+        "dur": 130.4,
+        "bytes": 3088415,
+        "scenes": [
+          0,
+          10.77,
+          70.55
+        ],
+        "vtt": "src/content/courses/films/eng.lines.mixed.en.vtt"
+      }
     }
   }
 }
