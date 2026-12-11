@@ -150,7 +150,7 @@ test('celebration shows one big moment and lists the others as quiet lines', () 
   assert.deepEqual(quiet, ['Brons voor Capaciteit en flow', 'Dagdoel gehaald']);
   const medal = wrap(celebration(celebApp(), { xp: 0, medals: [{ subject: 'eng', moduleId: 'eng.flow', tier: 'silver' }], titles: [] }, { mark: mark(), play: () => {} }).nodes);
   assert.ok(medal.querySelector('.celebrate-big .medal-silver.medal-56'));
-  assert.equal(medal.querySelectorAll('.quiet-line').length, 0);
+  assert.deepEqual(medal.querySelectorAll('.quiet-line').map((x) => x.className.includes('result-goal')), [true], 'only the goal line (UI phase 3)');
 });
 
 test('the end state is the rendered default (segments lit, ring at the new value) so reduced motion loses nothing', () => {

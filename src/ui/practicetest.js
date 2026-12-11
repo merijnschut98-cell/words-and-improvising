@@ -71,6 +71,38 @@ function bars(t, rows) {
     h('span', { class: 'mono small test-bar-count' }, t('testBarCount', correct, total)))));
 }
 
+// The result card (UI phase 3, F2): the score leads (one large figure with a thin bar that marks the
+// pass line), then the sentence and the count; Andon follows the result, never the goal: a miss lights
+// the middle segment, a pass celebrates. XP and the daily goal are quiet lines under him.
+export function testResultCard(app, res, { meta, spec, subject }) {
+  const t = app.t;
+  const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss', say: false });
+  const topics = topicsOf(meta) || [];
+  const rows = spec.type === 'topic'
+    ? [1, 2, 3, 4].filter((l) => res.byLevel[l]).map((l) => ({ label: t(`level_${l}`), ...res.byLevel[l] }))
+    : topics.filter((tp) => res.byTopic[tp.id]).map((tp) => ({ label: tp.title[app.lang] || tp.title.en, ...res.byTopic[tp.id] }));
+  const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
+  const pct = Math.max(0, Math.min(100, res.pct));
+  return h('section', { class: `card lesson-done test-done ${res.passed ? 'passed' : 'missed'}${res.passed && c.big ? ' celebrate' : ''}` },
+    h('div', { class: 'result-score', 'aria-hidden': 'true' },
+      h('p', { class: 'result-figure mono' }, `${res.pct}%`),
+      h('div', { class: 'result-bar' },
+        h('i', { style: `--share:${pct / 100}` }),
+        h('b', { class: 'result-mark', style: `left:${PASS_PCT}%` }))),
+    h('h2', { class: 'card-title', tabindex: '-1' }, res.passed ? t('testPassed') : t('testFailed')),
+    // The figure and the bar are hidden from screen readers; focus lands on the heading, and this line
+    // reads the whole score after it ("3 van 12 goed (25%)").
+    h('p', { class: 'result-count muted' }, h('span', { 'aria-hidden': 'true' }, t('testCount', res.correct, res.total)), h('span', { class: 'sr' }, t('testScore', res.correct, res.total, res.pct))),
+    spec.final ? h('p', { class: 'small' }, res.gold ? t('testGoldReached') : t('testGoldNeeds', GOLD_PCT)) : null,
+    res.passed ? null : h('p', { class: 'small muted' }, t('testNeed', PASS_PCT)),
+    res.passed && res.xp ? h('p', { class: 'xp-line xp-rise' }, `+${res.xp} XP`) : null,
+    ...c.nodes.filter((n) => n !== c.goal),
+    h('h3', { class: 'topic-title' }, spec.type === 'topic' ? t('testByLevel') : t('testByTopic')),
+    bars(t, rows),
+    weakId ? h('p', { class: 'small' }, t('testWeakest', topicTitleOf(meta, weakId, app.lang))) : null,
+    c.goal || null); // the goal: one quiet line under the topic bars (F2)
+}
+
 export function renderTest(app, params, root) {
   const { subject, moduleId, testId } = params || {};
   const t = app.t;
@@ -258,25 +290,11 @@ export function renderTest(app, params, root) {
   }
 
   function showDone(res) {
-    const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject });
-    const topics = topicsOf(meta) || [];
-    const rows = spec.type === 'topic'
-      ? [1, 2, 3, 4].filter((l) => res.byLevel[l]).map((l) => ({ label: t(`level_${l}`), ...res.byLevel[l] }))
-      : topics.filter((tp) => res.byTopic[tp.id]).map((tp) => ({ label: tp.title[app.lang] || tp.title.en, ...res.byTopic[tp.id] }));
+    const card = testResultCard(app, res, { meta, spec, subject });
     const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
     const weakSpec = weakId ? specOf(meta, `${meta.id}/topic/${weakId}`) : null;
     const weak = weakSpec ? testStatus(app.state, meta, weakSpec) : null;
-    main.replaceChildren(h('section', { class: `card lesson-done test-done${c.big ? ' celebrate' : ''}` },
-      c.nodes[0],
-      h('h2', { class: 'card-title', tabindex: '-1' }, res.passed ? t('testPassed') : t('testFailed')),
-      h('p', { class: 'check-score' }, t('testScore', res.correct, res.total, res.pct)),
-      spec.final ? h('p', { class: 'small' }, res.gold ? t('testGoldReached') : t('testGoldNeeds', GOLD_PCT)) : null,
-      res.passed ? null : h('p', { class: 'small muted' }, t('testNeed', PASS_PCT)),
-      res.xp ? h('p', { class: 'xp-line xp-rise' }, `+${res.xp} XP`) : null,
-      ...c.nodes.slice(1),
-      h('h3', { class: 'topic-title' }, spec.type === 'topic' ? t('testByLevel') : t('testByTopic')),
-      bars(t, rows),
-      weakId ? h('p', { class: 'small' }, t('testWeakest', topicTitleOf(meta, weakId, app.lang))) : null),
+    main.replaceChildren(card,
     ...(weak && weak.open ? [h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('test', { subject, moduleId, testId: weak.id, from: params.from === FROM_MODULE ? FROM_MODULE : undefined }) }, t('testWeakestBtn'))] : []),
     h('button', { class: `btn ${weak && weak.open ? 'btn-ghost' : 'btn-primary btn-big'}`, onclick: exit }, t('backToCourse')));
     // The result starts at the top (the review card above it was long), and a keyboard or
