@@ -4,7 +4,10 @@ export default {
     {
       id: 'eng.quality.tolerance',
       gist: 'Een tolerantie begrenst een maat tussen LSL en USL; nauwer kost geld, en een fout kost grofweg tien keer meer bij elke stap verder.',
-      film: 'eng.quality.tolerance',
+      pictures: [
+        { id: 'eng.quality.tolerance.limits', after: 0, alt: "Tabel met twee toleranties als grenzen: Ø20 ±0,05 loopt van 19,95 tot 20,05, Ø12 +0,018/0 van 12,000 tot 12,018." },
+        { id: 'eng.quality.tolerance.cost', after: 4, alt: "Drie stappen: dezelfde fout kost €1 bij de machine, €10 bij de assemblage en €100 bij de klant." },
+      ],
       title: 'Nominale maat, tolerantie en specgrenzen',
       pre: [
         {
@@ -301,7 +304,7 @@ export default {
     {
       id: 'eng.quality.variation',
       gist: 'Gewone oorzaken geven stabiele spreiding die je alleen met het systeem verandert; speciale oorzaken zoek je op, en bijsturen op ruis vergroot de spreiding.',
-      film: 'eng.quality.tolerance',
+      film: 'eng.quality.variation',
       title: 'Spreiding: gewone en speciale oorzaken',
       pre: [
         {
@@ -375,7 +378,7 @@ export default {
     {
       id: 'eng.quality.capability',
       gist: 'Cp vergelijkt spreiding met tolerantie, Cpk telt ook het centreren mee; 1,33 is het gangbare minimum voor lopende productie.',
-      film: 'eng.quality.tolerance',
+      film: 'eng.quality.capability',
       figure: 'eng.quality.capability',
       title: 'Procesgeschiktheid: Cp en Cpk',
       pre: [

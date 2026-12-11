@@ -8,8 +8,6 @@
     "eng.mechanics.stress",
     "eng.power.basics",
     "eng.power.motors",
-    "eng.quality.capability",
-    "eng.quality.variation",
     "eng.spc.charts",
     "eng.spc.tampering",
     "eng.switchgear.installations",
@@ -25,7 +23,6 @@
     "eng.mechanics.tensile",
     "eng.power.motor",
     "eng.quality.spc",
-    "eng.quality.tolerance",
     "eng.switchgear.devices",
     "eng.switchgear.protection"
   ],

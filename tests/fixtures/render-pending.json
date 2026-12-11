@@ -10,6 +10,8 @@
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
+    "eng.quality.capability",
+    "eng.quality.variation",
     "eng.switchgear.protection",
     "eng.transformers.principle"
   ]

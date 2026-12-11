@@ -17,7 +17,6 @@
     "eng.power.motor",
     "eng.process.batch",
     "eng.quality.spc",
-    "eng.quality.tolerance",
     "eng.switchgear.automation",
     "eng.switchgear.devices",
     "eng.switchgear.protection",

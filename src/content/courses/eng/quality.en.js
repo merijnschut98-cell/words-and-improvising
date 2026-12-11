@@ -4,7 +4,10 @@ export default {
     {
       id: 'eng.quality.tolerance',
       gist: 'A tolerance bounds a dimension between LSL and USL; tighter costs money, and a defect costs roughly ten times more at each step further on.',
-      film: 'eng.quality.tolerance',
+      pictures: [
+        { id: 'eng.quality.tolerance.limits', after: 0, alt: "Table with two tolerances as limits: Ø20 ±0.05 runs from 19.95 to 20.05, Ø12 +0.018/0 from 12.000 to 12.018." },
+        { id: 'eng.quality.tolerance.cost', after: 4, alt: "Three steps: the same fault costs €1 at the machine, €10 at assembly and €100 at the customer." },
+      ],
       title: 'Nominal, tolerance and spec limits',
       pre: [
         {
@@ -301,7 +304,7 @@ export default {
     {
       id: 'eng.quality.variation',
       gist: 'Common causes give stable variation that only changes with the system; you track down special causes, and adjusting on noise increases variation.',
-      film: 'eng.quality.tolerance',
+      film: 'eng.quality.variation',
       title: 'Variation: common and special cause',
       pre: [
         {
@@ -375,7 +378,7 @@ export default {
     {
       id: 'eng.quality.capability',
       gist: 'Cp compares spread with tolerance, Cpk also counts centring; 1.33 is the usual minimum for running production.',
-      film: 'eng.quality.tolerance',
+      film: 'eng.quality.capability',
       figure: 'eng.quality.capability',
       title: 'Capability: Cp and Cpk',
       pre: [
