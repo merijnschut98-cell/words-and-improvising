@@ -70,9 +70,18 @@ try {
           lines.push(g.querySelectorAll('.map-label tspan').length);
           if (b.x < hx - 1 || b.x + b.width > hx + +hit.getAttribute('width') + 1 || b.y + b.height > hy + +hit.getAttribute('height') + 0.5) spill++;
         }
+        // UI phase 5: a place's progress bar stays inside the place and clear of its object, title, phase letter and road
+        const drawn = [...card.querySelectorAll('.map-obj path, .map-label tspan, .map-road, .map-road-arrow, .map-phase-mark circle, .map-band, .map-zone-label, .map-zone-count')].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+        let gaugeHits = 0;
+        for (const tr of card.querySelectorAll('.map-prog-track')) {
+          const gb = tr.getBoundingClientRect();
+          const pl = tr.closest('.map-place').querySelector('.map-hit').getBoundingClientRect();
+          if (gb.left < pl.left - 0.5 || gb.right > pl.right + 0.5 || gb.bottom > pl.bottom + 0.5) gaugeHits++;
+          else if (drawn.some((r) => r.left < gb.right - 0.5 && r.right > gb.left + 0.5 && r.top < gb.bottom - 0.5 && r.bottom > gb.top + 0.5)) gaugeHits++;
+        }
         const buttons = [...card.querySelectorAll('.map-place')].filter((g) => g.getAttribute('role') === 'button' && g.getAttribute('tabindex') === '0' && g.getAttribute('aria-label')).length;
         return { cl, cr, svgL: svg.left, svgR: svg.right, left, right, lab, place, placeH, zoneLab, spill, maxLines: Math.max(...lines), buttons, places: card.querySelectorAll('.map-place').length,
-          zones: card.querySelectorAll('.map-zone').length, gauges: card.querySelectorAll('.map-prog').length, zoneCounts: card.querySelectorAll('.map-zone-count').length,
+          zones: card.querySelectorAll('.map-zone').length, gaugeHits, gauges: card.querySelectorAll('.map-prog').length, zoneCounts: card.querySelectorAll('.map-zone-count').length,
           listRows: document.querySelectorAll('.course-home details.all-modules').length, zoneFolds: document.querySelectorAll('.course-home details.track-zone').length, phone: el.classList.contains('subject-map-phone'), cardW: cr - cl, h: svg.height, next: card.querySelectorAll('.map-place.is-next').length, over: document.documentElement.scrollWidth - innerWidth };
       });
       const tag = `${subject} ${lang} ${scheme} ${width}`;
@@ -89,6 +98,7 @@ try {
         if (m.spill) problems.push(`${tag}: ${m.spill} labels leave their place`);
         // UI phase 5: progress on the map (a gauge per place, a count per zone) and one list row under it, not the zone folds
         if (!m.gauges || m.zoneCounts !== m.zones) problems.push(`${tag}: ${m.gauges} gauges, ${m.zoneCounts} zone counts for ${m.zones} zones`);
+        if (m.gaugeHits) problems.push(`${tag}: ${m.gaugeHits} progress bars run into a drawing, a title or out of their place`);
         if (m.listRows !== 1 || m.zoneFolds) problems.push(`${tag}: ${m.listRows} "all modules" rows, ${m.zoneFolds} zone folds under the map`);
         if (m.phone && m.maxLines > 3) problems.push(`${tag}: a label has ${m.maxLines} lines`);
         const count = subject === 'eng' ? 26 : 20; // Projects: 18 plus Measure and Analyse (DMAIC)

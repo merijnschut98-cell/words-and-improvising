@@ -158,13 +158,32 @@ const titleOf = (id, lang) => {
   return m ? (m.title[lang] || m.title.en) : id;
 };
 
-// The gauge of one place: a short bar in its top right corner, clear of the object, the road (which runs at the
-// object's height) and the phase letter of the Projects road (top left); it fills from the left as levels are
-// passed and, full, is marked done. Phone: 24 x 4 units; wide: 40 x 6.
-function gauge(p, { done, total }, phone) {
-  const [gw, gh, gx, gy] = phone ? [24, 4, 8, 6] : [40, 6, 12, 12];
-  const x = p.x + p.w - gx - gw;
-  const y = p.y + gy;
+// The gauge of one place: a short bar that fills from the left as levels are passed and, full, is marked done
+// (phone 24 x 4 units, wide 36 x 5). It takes the first spot that is free: on the phone the top right corner, the
+// top left corner or centred under the title; on the wide map (big objects, room under the titles) under the title
+// first, then the corners; last a corner pushed up to the place's edge. Free means inside the place and clear of every face of the object (`parts`,
+// drawn at `cx, cy` and `scale`) and of the phase letter (top left on the phone road). The road runs at the
+// object's height, below the corners and above the title, so no spot meets it.
+const boxesOf = (parts, cx, cy, scale) => parts.flatMap((s) => [...s.matchAll(/d="([^"]+)"/g)].map((m) => {
+  const n = m[1].match(/-?[\d.]+/g).map(Number);
+  const xs = n.filter((_, i) => i % 2 === 0).map((v) => cx + v * scale);
+  const ys = n.filter((_, i) => i % 2 === 1).map((v) => cy + v * scale);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}));
+function gaugeSpot(p, gw, gh, { phone, parts, cx, cy, scale, mark, labelBottom }) {
+  const top = p.y + (phone ? 6 : 8);
+  const under = [f(p.x + (p.w - gw) / 2), labelBottom + (phone ? 4 : 5)];
+  const corners = [[p.x + p.w - 8 - gw, top], [p.x + 8, top]];
+  const spots = [...(phone ? [...corners, under] : [under, ...corners]), [p.x + p.w - 8 - gw, p.y + 3], [p.x + 8, p.y + 3]];
+  const taken = boxesOf(parts, cx, cy, scale);
+  if (mark) taken.push([p.x + 1, p.y + 1, p.x + 17, p.y + 17]);
+  const free = ([x, y]) => x >= p.x + 4 && x + gw <= p.x + p.w - 4 && y + gh <= p.y + p.h - 2
+    && taken.every(([l, t, r, b]) => r < x - 1 || l > x + gw + 1 || b < y - 1 || t > y + gh + 1);
+  return spots.find(free) || spots[0];
+}
+function gauge(p, { done, total }, spotOf, phone) {
+  const [gw, gh] = phone ? [24, 4] : [36, 5];
+  const [x, y] = spotOf(gw, gh);
   const fill = total ? Math.min(gw, Math.round((gw * done) / total)) : 0;
   return `<g class="map-prog${total && done >= total ? ' is-done' : ''}" aria-hidden="true"><rect class="map-prog-track" x="${x}" y="${y}" width="${gw}" height="${gh}" rx="${gh / 2}"/>`
     + (fill ? `<rect class="map-prog-fill" x="${x}" y="${y}" width="${fill}" height="${gh}" rx="${gh / 2}"/>` : '') + '</g>';
@@ -239,13 +258,14 @@ export function mapSvg(full, { lang = 'en', next = null, theme = null, interacti
     const top = phone ? phone.labelTop : LABEL;
     const step = phone ? phone.lineHeight : LINE;
     const prog = progress && progress.places && progress.places[p.module];
+    const parts = [box(34, 26, 0, 3, 0, 0, 'p'), ...(OBJECTS[p.draw] || OBJECTS.desk)()];
     const a11y = interactive ? ` role="button" tabindex="0" aria-label="${esc(prog && prog.label ? `${title}, ${prog.label}` : title)}"` : '';
     out.push(`<g class="map-place${p.module === next ? ' is-next' : ''}" data-module="${esc(p.module)}"${a11y}>`
       + `<rect class="map-hit" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10"/>`
       + `<g class="map-obj${field ? ` z-${slug(field)}` : ''}" transform="translate(${cx} ${p.y + floor}) scale(${scale})">`
-      + `<g class="map-plinth">${box(34, 26, 0, 3, 0, 0, 'p')}</g>${(OBJECTS[p.draw] || OBJECTS.desk)().join('')}</g>`
+      + `<g class="map-plinth">${parts[0]}</g>${parts.slice(1).join('')}</g>`
       + `<text class="map-label" text-anchor="middle">${lines.map((l, i) => `<tspan x="${cx}" y="${p.y + top + i * step}">${esc(l)}</tspan>`).join('')}</text>`
-      + (prog ? gauge(p, prog, Boolean(phone)) : '')
+      + (prog ? gauge(p, prog, (gw, gh) => gaugeSpot(p, gw, gh, { phone: Boolean(phone), parts, cx, cy: p.y + floor, scale, mark: letterOf.has(p.module), labelBottom: p.y + top + (lines.length - 1) * step }), Boolean(phone)) : '')
       + (letterOf.has(p.module) ? `<g class="map-phase-mark" aria-hidden="true"><circle cx="${p.x + 9}" cy="${p.y + 9}" r="6.5"/><text text-anchor="middle" x="${p.x + 9}" y="${f(p.y + 11.9)}">${esc(letterOf.get(p.module))}</text></g>` : '')
       + '</g>');
   }

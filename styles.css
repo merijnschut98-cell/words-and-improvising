@@ -1493,11 +1493,12 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .module-intro-start { color: var(--muted, inherit); }
 
 /* ---- UI phase 5: map homes and the module screen (F6, F8) ----
-   The map shows progress: a short bar in the top right corner of each place and a "done/total" count at the right
-   of each zone's label. Like the phone rules above they start with .subject-map-wrap, so the films do not carry them. */
+   The map shows progress: a short bar in each place (a free corner on the phone, under the title on the wide map, see
+   gaugeSpot in subjectmap.js) and a "done/total" count at the right of each zone's label. A full bar takes --ok-text,
+   not --ok: the amber of --ok reaches only 1.9:1 on the light zone tints, --ok-text 3.6:1 or more in both themes. Like the phone rules above they start with .subject-map-wrap, so the films do not carry them. */
 .subject-map-wrap .map-prog-track { fill: color-mix(in srgb, var(--heading) 22%, transparent); }
 .subject-map-wrap .map-prog-fill { fill: color-mix(in srgb, var(--heading) 75%, var(--card)); }
-.subject-map-wrap .map-prog.is-done .map-prog-fill { fill: var(--ok); }
+.subject-map-wrap .map-prog.is-done .map-prog-fill { fill: var(--ok-text); }
 .subject-map-wrap .map-zone-count { fill: var(--heading); font: 500 14px/1 var(--font-body, system-ui, sans-serif); }
 .subject-map-wrap .subject-map-phone .map-zone-count { font-size: 12.4px; }
 /* "All modules as a list": the one row under the map, and the list it opens, grouped by the map's zones. */

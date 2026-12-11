@@ -71,6 +71,28 @@ test('a finished module shows its gauge full and marked done', () => {
   assert.match(svg, /class="map-prog is-done"/);
 });
 
+test('the gauge finds a free spot: under the title on the wide map, a corner on the phone, under the title where the corners are taken', () => {
+  const progress = mapProgress(defaultState(), 'pm', pmMap, translator('nl'));
+  const spot = (svg, id) => {
+    const g = svg.slice(svg.indexOf(`data-module="${id}"`));
+    const [, y] = g.match(/class="map-prog-track" x="[^"]+" y="([^"]+)"/);
+    const ys = [...g.slice(0, g.indexOf('</text>')).matchAll(/<tspan x="[^"]+" y="([^"]+)"/g)].map((m) => +m[1]);
+    return { y: +y, lastLine: Math.max(...ys) };
+  };
+  const wide = mapSvg(pmMap, { lang: 'nl', progress });
+  for (const id of ['pm.intake', 'pm.plan', 'pm.lead']) { const s = spot(wide, id); assert.ok(s.y > s.lastLine, `${id} wide: under its title`); }
+  const phone = mapSvg(pmMap, { lang: 'nl', progress, layout: 'phone' });
+  const intake = pmMap.phone.places.find((p) => p.module === 'pm.intake');
+  assert.equal(spot(phone, 'pm.intake').y, intake.y + 6, 'phone: the top corner');
+  // Afsluiten: the contract fills the top right corner and the phase letter the top left, so the bar goes under the title
+  const close = spot(phone, 'pm.close');
+  assert.ok(close.y > close.lastLine, 'pm.close phone: under its title');
+});
+
+test('a full gauge takes --ok-text (3:1 on every zone tint), not the lighter --ok', () => {
+  assert.match(CSS, /\.subject-map-wrap \.map-prog\.is-done \.map-prog-fill\s*\{\s*fill:\s*var\(--ok-text\)/);
+});
+
 // ---- 12 px floor ----
 test('the phone labels are 12 px or more at a 360 px phone (card 294) in both maps, and the CSS says the same size', () => {
   for (const m of [pmMap, engMap]) assert.ok(m.phone.font * 294 / m.phone.view.w >= 12, m.subject);
