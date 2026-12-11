@@ -364,6 +364,118 @@
       "contract",
       "reserve",
       "kpi"
+    ],
+    "eng.fluids.flow": [
+      "head",
+      "drop",
+      "speed",
+      "laminar",
+      "fittings"
+    ],
+    "eng.fluids.friction": [
+      "equation",
+      "factor",
+      "rough",
+      "minor",
+      "measure"
+    ],
+    "eng.fluids.valves": [
+      "kv",
+      "authority",
+      "survey",
+      "hammer",
+      "choice"
+    ],
+    "eng.fluids.sizing": [
+      "fifth",
+      "economic",
+      "power",
+      "thick",
+      "retrofit"
+    ],
+    "eng.fluids.pumps": [
+      "centrifugal",
+      "displacement",
+      "curves",
+      "bep",
+      "throttle"
+    ],
+    "eng.fluids.speed": [
+      "laws",
+      "throttle",
+      "static",
+      "extras",
+      "profile"
+    ],
+    "eng.fluids.cavitation": [
+      "boiling",
+      "bubbles",
+      "npsh",
+      "fixes",
+      "margin"
+    ],
+    "eng.fluids.pumpsystem": [
+      "efficiency",
+      "specific",
+      "options",
+      "parallel",
+      "measure"
+    ],
+    "eng.fluids.transfer": [
+      "modes",
+      "conduct",
+      "films",
+      "bare",
+      "insulate"
+    ],
+    "eng.fluids.heat": [
+      "types",
+      "duty",
+      "flow",
+      "approach",
+      "clean"
+    ],
+    "eng.fluids.lmtd": [
+      "lmtd",
+      "uvalues",
+      "fouling",
+      "rating",
+      "traps"
+    ],
+    "eng.fluids.recovery": [
+      "regen",
+      "cost",
+      "cleaning",
+      "sources",
+      "loops"
+    ],
+    "eng.fluids.steam": [
+      "latent",
+      "trap",
+      "fail",
+      "flash",
+      "numbers"
+    ],
+    "eng.fluids.cooling": [
+      "ways",
+      "evaporation",
+      "blowdown",
+      "chiller",
+      "waste"
+    ],
+    "eng.fluids.steamloss": [
+      "price",
+      "boilerhouse",
+      "distribution",
+      "return",
+      "balance"
+    ],
+    "eng.fluids.audit": [
+      "weekend",
+      "baseline",
+      "priority",
+      "law",
+      "stick"
     ]
   }
 }

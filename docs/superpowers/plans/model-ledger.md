@@ -468,3 +468,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: micro split eng.gridops | opus | 49 | 10 min | 245k | pass after small fixes (select-all options spread, recall using example numbers, sums as facts, wording) |
 | 2026-12-11 | Film split: eng.machining part 2 (milling, drilling, tooling: 8 films, 4 text) | sonnet | 169 | 34 min | 250k | reviewed, merged |
 | 2026-12-11 | Review: eng.machining part 2 film split | sonnet | 117 | 14 min | 353k | spoken sums removed, gap beats fixed, table to 2 cols |
+| 2026-12-11 | Micro split: eng.fluids (16 lessons, 4 topics) | sonnet | 61 | 32 min | 113k | reviewed, merged |
+| 2026-12-11 | Review: eng.fluids micro split | sonnet | 39 | 15 min | 268k | 15 select-all reordered, fillers rewritten, 2 teach numbers changed |
+| 2026-12-11 | Render: pm.agile forecast, flowsteer, board, flowmetrics, wip | sonnet | 33 | 61 min | 110k | 4 rendered and uploaded; wip failed nl listen guard |
