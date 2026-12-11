@@ -524,7 +524,7 @@ export default {
       pre: [
         {
           q: 'A Ø20 ±0.05 pin is slightly bent, but every two-point measurement across it is within size. Under ISO 8015 defaults, with no Ⓔ on the drawing, is it good?',
-          options: ['No, a bent pin fails, whatever the standard', 'Not unless a go ring gauge fits over the whole pin', 'Yes: size and form are independent by default', 'Not unless the drawing also quotes ISO 2768-mK'],
+          options: ['No, a bent pin fails, whatever the standard', 'Not unless a go ring gauge fits over the whole pin', 'Yes: size and form are independent by default', 'Not unless the drawing states that the pin is measured on a CMM'],
           answer: 'Yes: size and form are independent by default',
           why: 'ISO’s independency principle checks size locally; under ASME Rule #1 the same pin would fail its envelope.',
         },
@@ -862,7 +862,7 @@ export default {
         },
         {
           q: 'A trip valve on the P&ID is marked FC. What happens when it loses air or signal?',
-          options: ['It stays where it was', 'It opens, because a trip valve must relieve pressure', 'It closes', 'That is revealed by the proof test of the valve'],
+          options: ['It stays where it was', 'It opens, because a trip valve must relieve pressure', 'It closes', 'It opens or closes, depending on the last signal from the DCS'],
           answer: 'It closes',
           why: 'FC means fail closed: on loss of air or signal the spring drives it shut.',
         },
@@ -967,7 +967,7 @@ export default {
       pre: [
         {
           q: 'A controller has only P action (it reacts in proportion to the error), no I. Where does the process value settle after a disturbance?',
-          options: ['At the setpoint, once the disturbance is over', 'Slightly away from the setpoint: an offset', 'It oscillates around the setpoint and does not settle', 'Far from the setpoint: P cannot correct a disturbance'],
+          options: ['At the setpoint, because P keeps correcting until the error is zero', 'Slightly away from the setpoint: an offset', 'It oscillates around the setpoint and does not settle', 'Far from the setpoint: P cannot correct a disturbance'],
           answer: 'Slightly away from the setpoint: an offset',
           why: 'P needs an error to produce output, so a small error always remains.',
         },

@@ -1055,8 +1055,8 @@ export default {
       pre: [
         {
           q: 'Een reservereductor van €80.000 ligt al zes jaar ongebruikt op de plank. Finance noemt het verspilling. Klopt dat?',
-          options: ['Ja: zes jaar zonder gebruik bewijst dat de fabriek hem niet nodig heeft', 'Ja, tenzij de handleiding van de OEM zegt dat hij op voorraad moet', 'Dat hangt af van de voorkomen stilstand tegenover de voorraadkosten', 'Nee: kritieke reservedelen zijn geen verspilling, wat ze ook kosten'],
-          answer: 'Dat hangt af van de voorkomen stilstand tegenover de voorraadkosten',
+          options: ['Ja: zes jaar zonder gebruik bewijst dat de fabriek hem niet nodig heeft', 'Ja, tenzij de handleiding van de OEM zegt dat hij op voorraad moet', 'Dat hangt af van de stilstand die het voorkomt tegenover de voorraadkosten', 'Nee: kritieke reservedelen zijn geen verspilling, wat ze ook kosten'],
+          answer: 'Dat hangt af van de stilstand die het voorkomt tegenover de voorraadkosten',
           why: 'Zo’n reservedeel is een verzekering. Beoordeel het op de stilstand die het bespaart terwijl je op een nieuwe wacht (de levertijd), vergeleken met de jaarlijkse kosten om het aan te houden (de voorraadkosten), niet op hoe vaak het gebruikt wordt.',
         },
       ],

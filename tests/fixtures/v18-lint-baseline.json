@@ -39,6 +39,7 @@
     "definition": 6,
     "echo": 1
   },
+  "eng.drawings": {},
   "eng.safety": {
     "offtopic": 36,
     "definition": 1
@@ -68,6 +69,7 @@
     "shortstem": 8,
     "echo": 1
   },
+  "eng.reliability": {},
   "eng.machining": {
     "length": 67,
     "offtopic": 80,

@@ -524,7 +524,7 @@ export default {
       pre: [
         {
           q: 'Een pen Ø20 ±0,05 is iets krom, maar elke tweepuntsmeting eroverheen valt binnen de maat. Is hij goed volgens de standaardregels van ISO 8015, zonder Ⓔ op de tekening?',
-          options: ['Nee, een kromme pen keurt af, welke norm ook', 'Pas als een gaat-ring over de hele pen past', 'Ja: maat en vorm staan standaard los van elkaar', 'Pas als de tekening ISO 2768-mK noemt'],
+          options: ['Nee, een kromme pen keurt af, welke norm ook', 'Pas als een gaat-ring over de hele pen past', 'Ja: maat en vorm staan standaard los van elkaar', 'Pas als op de tekening staat dat de pen met een CMM gemeten wordt'],
           answer: 'Ja: maat en vorm staan standaard los van elkaar',
           why: 'Het onafhankelijkheidsbeginsel van ISO checkt de maat lokaal; volgens ASME Rule #1 zou dezelfde pen op zijn enveloppe afkeuren.',
         },
@@ -862,7 +862,7 @@ export default {
         },
         {
           q: 'Een beveiligingsklep op de P&ID is gemarkeerd met FC. Wat gebeurt er als hij lucht of signaal verliest?',
-          options: ['Hij blijft staan waar hij stond', 'Hij gaat open, want een beveiligingsklep moet druk afblazen', 'Hij gaat dicht', 'Dat blijkt bij de functietest van de klep'],
+          options: ['Hij blijft staan waar hij stond', 'Hij gaat open, want een beveiligingsklep moet druk afblazen', 'Hij gaat dicht', 'Hij gaat open of dicht, afhankelijk van het laatste signaal van het DCS'],
           answer: 'Hij gaat dicht',
           why: 'FC betekent fail closed: bij verlies van lucht of signaal drukt de veer hem dicht.',
         },
@@ -967,7 +967,7 @@ export default {
       pre: [
         {
           q: 'Een regelaar heeft alleen P-actie (hij reageert evenredig met de afwijking), geen I. Waar komt de proceswaarde na een verstoring tot rust?',
-          options: ['Op het setpoint, zodra de verstoring voorbij is', 'Iets naast het setpoint: een blijvende afwijking', 'Hij slingert rond het setpoint en komt niet tot rust', 'Ver van het setpoint: P kan de verstoring niet bijsturen'],
+          options: ['Op het setpoint, want P blijft corrigeren tot de afwijking nul is', 'Iets naast het setpoint: een blijvende afwijking', 'Hij slingert rond het setpoint en komt niet tot rust', 'Ver van het setpoint: P kan de verstoring niet bijsturen'],
           answer: 'Iets naast het setpoint: een blijvende afwijking',
           why: 'P heeft een afwijking nodig om uitgang te geven, dus er blijft altijd een kleine afwijking over.',
         },
