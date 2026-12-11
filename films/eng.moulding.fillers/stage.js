@@ -24,7 +24,7 @@ function listCard(title, rows, p) {
   rows.forEach((row, i) => {
     const o = span(p, 0.08 + (0.8 * i) / rows.length, 0.2 + (0.8 * i) / rows.length);
     const lines = row.split('\n');
-    c += `<g style="opacity:${o}">${mark(`M${CX + 18} ${f1(y - 6)}l6 6l12 -14`, 'fp-arrow')}${lines.map((l, j) => T(CX + 46, y + j * 24, l, 19, 'start', j ? 'fp-small' : 'fp-big')).join('')}</g>`;
+    c += `<g style="opacity:${o}">${mark(`M${CX + 18} ${f1(y - 6)}l6 6l12 -14`, 'fp-arrow')}${lines.map((l, j) => T(CX + 46, y + j * 24, l, l.length > 20 ? 16 : 19, 'start', j ? 'fp-small' : 'fp-big')).join('')}</g>`;
     y += 28 + lines.length * 22;
   });
   return c;
@@ -38,8 +38,8 @@ function priceCard(p, rho, eur, name, ask) {
   if (ask) return s + T(CM, 250, '?', 60, 'middle', 'fp-big');
   const a = span(p, 0.15, 0.45);
   const b = span(p, 0.45, 0.75);
-  s += `<g style="opacity:${a}">${T(CM, 192, `× ${num(rho, 2)} g/cm³`, 20, 'middle', 'fp-small')}${T(CM, 232, `= ${g} g`, 26, 'middle', 'fp-big')}</g>`;
-  s += `<g style="opacity:${b}">${T(CM, 276, `× € ${num(eur, 2)} / kg`, 20, 'middle', 'fp-small')}${T(CM, 322, `≈ € ${num((g / 1000) * eur, 3)}`, 28, 'middle', 'fp-big')}${T(CM, 356, tx('per stuk', 'per part'), 19, 'middle', 'fp-small')}</g>`;
+  s += `<g style="opacity:${a}">${T(CM, 226, `${g} g`, 28, 'middle', 'fp-big')}</g>`;
+  s += `<g style="opacity:${b}">${T(CM, 286, `€ ${num(eur, 2)} / kg`, 20, 'middle', 'fp-small')}${T(CM, 326, `≈ € ${num((g / 1000) * eur, 3)}`, 28, 'middle', 'fp-big')}${T(CM, 356, tx('per stuk', 'per part'), 19, 'middle', 'fp-small')}</g>`;
   return s;
 }
 function render(si, u) {
@@ -54,7 +54,7 @@ function render(si, u) {
   }
   if (si === 2) {
     const [b, melt, fib, an] = plateCard(kb === 0 ? 1 : 2, kb === 2 ? 1 : p);
-    st.base = b + melt + (kb === 2 ? T(CM + 100, 40, tx('vulsimulatie', 'fill simulation'), 20, 'middle', 'fp-big') : '');
+    st.base = b + melt + (kb === 2 ? T(CX + CW - 14, 40, tx('vulsimulatie', 'fill simulation'), 20, 'end', 'fp-big') : '');
     st.slots = kb === 1 ? { 'c-fibre': fib, 'c-aniso': an } : { 'c-fibre': fib };
     if (kb === 2) st.slots = { 'c-fibre': fib };
   }
