@@ -35,13 +35,13 @@ export default {
         },
         {
           q: 'Which of these is a non-functional requirement?',
-          options: ['The order screen opens within 2 seconds for 50 users at once', 'The system blocks a batch that quality has not yet released for shipping', 'The system shows the planner tomorrow’s orders per line with their materials', 'The system creates a work order automatically for every new customer order'],
+          options: ['The order screen opens within 2 seconds for 50 users at once', 'The system blocks a batch that quality has not yet released for shipping', 'The system shows the planner tomorrow’s orders per line with their materials', 'The system creates a work order automatically as soon as a customer order comes in'],
           answer: 'The order screen opens within 2 seconds for 50 users at once',
           why: 'It says how well the system works (speed under load), not what it does. The other three describe functions.',
         },
         {
           q: 'Which requirement is testable?',
-          options: ['The system must feel intuitive and logical for every operator on the floor', 'The system supports the planner as well as possible in every situation', 'The screens look modern and clear, in the company’s own house style', 'After one hour of training, an operator logs a stop in under 30 seconds'],
+          options: ['The system must feel intuitive and logical to the operators on the floor', 'The system supports the planner as well as possible in his work', 'The screens look modern and clear, in the company’s own house style', 'After one hour of training, an operator logs a stop in under 30 seconds'],
           answer: 'After one hour of training, an operator logs a stop in under 30 seconds',
           why: 'Only this one gives a measurable result under stated conditions, so a test can say pass or fail.',
         },
@@ -90,7 +90,7 @@ export default {
       pre: [
         {
           q: 'In an ERP project, users have labelled 80% of the requirements “essential”. What does that usually mean when the project runs into a setback?',
-          options: ['The project goes faster, because everyone already knows what matters most', 'The vendor has to deliver everything that is essential at its own cost', 'Testing can be shorter, because all requirements are equally important', 'There is nothing left to drop, so the date or the budget gives way'],
+          options: ['The project goes faster, because everyone already knows what matters most', 'The vendor has to deliver what is essential at its own cost', 'Testing can be shorter, because the requirements are equally important', 'There is nothing left to drop, so the date or the budget gives way'],
           answer: 'There is nothing left to drop, so the date or the budget gives way',
           why: 'If almost everything is essential, the scope has no room to absorb a setback. Then time or money absorbs it instead.',
         },
@@ -123,13 +123,13 @@ export default {
         },
         {
           q: 'Why does a Won’t have this time still go on the list?',
-          options: ['Because the vendor bills a fee for every line on the requirements list', 'So it is built automatically in the first sprint after go-live', 'So everyone sees it was discussed and it does not creep back in', 'Because DSDM forbids deleting a requirement once it has been written'],
+          options: ['Because the vendor bills per line on the requirements list', 'So it is built on its own in the first sprint after go-live', 'So everyone sees it was discussed and it does not creep back in', 'Because DSDM prescribes that a written-down requirement is not deleted any more'],
           answer: 'So everyone sees it was discussed and it does not creep back in',
           why: 'Writing it down makes the agreement visible and keeps the discussion from starting again every week.',
         },
         {
           q: 'What does an MVP for an MES go-live look like?',
-          options: ['All screens of the new system, but without any of the reports', 'The whole process thin but complete, from order to shipment', 'Every function for one department, and the other departments later', 'The functions that the partner can build most cheaply and quickly'],
+          options: ['The screens of the new system, but without the reports', 'The whole process thin but complete, from order to shipment', 'The full function set for one department, the other departments later', 'The functions that the partner can build most cheaply and quickly'],
           answer: 'The whole process thin but complete, from order to shipment',
           why: 'People can only work with it if every step of the process is covered, even in a simple form.',
         },
@@ -201,19 +201,19 @@ export default {
           why: '6 × 2 × 1.5 × 5 = 90 person-days, on top of the build cost.',
         },
         {
-          q: 'What is the difference between configuration and customisation?',
-          options: ['Configuration is done by the vendor, customisation by the customer itself', 'Configuration is only for SaaS, customisation only for on-premises systems', 'There is no real difference: both words mean adapting the system', 'Configuration uses supported settings; customisation is own code'],
-          answer: 'Configuration uses supported settings; customisation is own code',
+          q: 'The planners want an extra approval step when closing a work order. The vendor says that can be done with a standard setting. What is that, and what does it mean at updates?',
+          options: ['Customisation: you must have it tested again whenever the vendor updates', 'Configuration: the vendor adapts it for you, so updates cost nothing', 'Customisation: the setting is own code and falls outside the updates', 'Configuration: a supported setting, which survives updates'],
+          answer: 'Configuration: a supported setting, which survives updates',
           why: 'Settings survive updates; own code has to be checked and tested again at every update.',
         },
         {
           q: 'What changes in a fit-to-standard workshop compared with a classic requirements workshop?',
-          options: ['Users write down their wishes in more detail, per screen and per field', 'Users see the standard working and say why it would not fit', 'The vendor decides on its own which requirements are in scope', 'The workshop is for IT only, so users do not need to take part'],
+          options: ['Users write down their wishes in more detail, per screen and per field', 'Users see the standard working and say why it would not fit', 'The vendor decides on its own which requirements are in scope', 'The workshop is about the technology of the package; users watch without taking part'],
           answer: 'Users see the standard working and say why it would not fit',
           why: 'The question turns from “what do you want?” to “why couldn’t you work like this?”',
         },
         {
-          q: 'Which gap is most likely a legitimate reason for customisation?',
+          q: 'After the fit-to-standard workshops a metal company reviews 15 gaps that ask for customisation. Which gap is most likely a legitimate reason for that?',
           options: ['The old system showed the fields on the screen in a different order', 'The planners are used to a different colour scheme on their screens', 'A major automotive customer requires its own label format', 'The standard report has one column more than the planners want'],
           answer: 'A major automotive customer requires its own label format',
           why: 'A demand from a major customer, a legal requirement or a real differentiator can justify customisation. Habit cannot.',
@@ -258,7 +258,7 @@ export default {
       pre: [
         {
           q: 'The old ERP of a grid operator loses support on 31 December, so go-live must be before then. Halfway through, the vendor is four weeks behind. What is usually the most sensible lever?',
-          options: ['Moving go-live to March anyway and paying the old vendor for extra support', 'Adding more consultants to the team so that everything still fits in time', 'Shortening the testing phase by four weeks to win the time back', 'Dropping the lowest-priority part of the scope to a later release'],
+          options: ['Moving go-live to March anyway and paying the old vendor for extra support', 'Adding more consultants to the team so that it still fits in time', 'Shortening the testing phase by four weeks to win the time back', 'Dropping the lowest-priority part of the scope to a later release'],
           answer: 'Dropping the lowest-priority part of the scope to a later release',
           why: 'With a hard date, the scope is the lever. Cutting testing shifts the risk to go-live; more people late in a project rarely helps quickly.',
         },
@@ -286,20 +286,20 @@ export default {
           why: '8 × 5 × 3 = 120 person-days.',
         },
         {
-          q: 'What does DSDM fix and what does it flex?',
-          options: ['It fixes the scope, and lets time and cost move', 'It fixes the cost, and lets time and scope move', 'It fixes time and cost, and flexes the scope', 'It fixes nothing and replans every sprint from zero'],
+          q: 'A sponsor wants to understand the DSDM approach for a project with a hard go-live date. What does DSDM fix and what does it flex?',
+          options: ['It fixes the scope, and lets time and cost move', 'It fixes the cost, and lets time and scope move', 'It fixes time and cost, and flexes the scope', 'It fixes nothing and replans the scope per sprint'],
           answer: 'It fixes time and cost, and flexes the scope',
           why: 'The reverse of the traditional approach. MoSCoW decides what goes when the scope has to flex.',
         },
         {
-          q: 'What can you see quickly with a traceability matrix?',
-          options: ['Which Musts have no test and which requirements serve no outcome', 'Which consultant built which requirement, and how many hours it took', 'How much each requirement adds to the yearly licence or subscription', 'Which users have been trained on which screens before go-live'],
+          q: 'The steering group wants to see quickly where the chain from requirement to test has gaps. What does a traceability matrix give them?',
+          options: ['Which Musts have no test and which requirements serve no outcome', 'Which consultant built which requirement, and how many hours it took', 'How much a requirement adds to the yearly licence or subscription', 'Which users have been trained on which screens before go-live'],
           answer: 'Which Musts have no test and which requirements serve no outcome',
           why: 'It links requirement, process step, test and outcome, so gaps in that chain show up.',
         },
         {
-          q: 'How do you counter Must inflation just before go-live?',
-          options: ['Freeze the list and forbid any change from now until go-live', 'Agree a follow-up release with a date, budget and team', 'Accept every promotion to Must, to avoid conflict with the users', 'Let the partner decide which of the Musts are real and which not'],
+          q: 'Three weeks before go-live, users promote Shoulds to Musts out of fear they will never get them otherwise. How do you counter that Must inflation?',
+          options: ['Freeze the list and forbid any change until go-live', 'Agree a follow-up release with a date, budget and team', 'Accept any promotion to Must, to avoid conflict with the users', 'Let the partner decide which of the Musts are real and which not'],
           answer: 'Agree a follow-up release with a date, budget and team',
           why: 'Users promote Shoulds because they fear they will never get them. A credible next release takes away that fear.',
         },
@@ -341,7 +341,7 @@ export default {
       pre: [
         {
           q: 'A bakery group chooses a SaaS ERP. The subscription is about €137,000 a year. The implementation partner quotes €350,000 to set it up. Which is the usual pattern?',
-          options: ['Setting it up costs about as much as several years of subscription', 'Setting it up costs only a small fraction of one year’s subscription', 'With SaaS there is no set-up at all, so the system works from the first day', 'The software vendor always pays the set-up, as part of the subscription'],
+          options: ['Setting it up costs about as much as several years of subscription', 'Setting it up costs a small fraction of one year’s subscription', 'With SaaS no set-up is needed, so the system works from the first day', 'The software vendor pays the set-up, as part of the subscription'],
           answer: 'Setting it up costs about as much as several years of subscription',
           why: 'Configuring, migrating data, building interfaces, testing and training take months of work. That bill is often in the same order as several years of licences.',
         },
@@ -374,7 +374,7 @@ export default {
         },
         {
           q: 'How does the cost shift when a company moves from an on-premises licence to SaaS?',
-          options: ['From yearly operating costs to a one-off investment up front', 'It does not shift at all; only the total amount changes', 'From a one-off investment to yearly operating costs', 'From the IT budget to the budget of the production department'],
+          options: ['From yearly operating costs to a one-off investment up front', 'Nothing shifts: SaaS is just another name for a licence', 'From a one-off investment to yearly operating costs', 'From the IT budget to the budget of the production department'],
           answer: 'From a one-off investment to yearly operating costs',
           why: 'A licence is a large payment up front (capex); a subscription is paid each year (opex).',
         },
@@ -452,13 +452,13 @@ export default {
         },
         {
           q: 'What makes a scripted demo different from an ordinary vendor demo?',
-          options: ['Each vendor shows your scenarios with your data, on one script', 'It is shorter than a normal demo and only shows the highlights', 'It is recorded on video, so the board can watch it again later', 'It is given by the implementation partner instead of the vendor'],
+          options: ['Each vendor shows your scenarios with your data, on one script', 'It is shorter than a normal demo and shows the highlights', 'It is given in the vendor’s demo environment, with standard sample data', 'It is given by the implementation partner instead of the vendor'],
           answer: 'Each vendor shows your scenarios with your data, on one script',
           why: 'That makes vendors comparable and shows what is really in the standard, instead of a polished tour.',
         },
         {
           q: 'Why do you fix the weights of the scoring matrix before you open the proposals?',
-          options: ['Because procurement law prescribes the same weights for every company', 'So nobody can steer the outcome afterwards by changing them', 'Because the vendors need to know the weights to set their price', 'So the scoring takes less time once the proposals come in'],
+          options: ['Because procurement law prescribes the same weights for any company', 'So nobody can steer the outcome afterwards by changing them', 'Because the vendors need to know the weights to set their price', 'So the scoring takes less time once the proposals come in'],
           answer: 'So nobody can steer the outcome afterwards by changing them',
           why: 'Weights chosen after seeing the scores tend to favour the option someone already wanted.',
         },
@@ -536,20 +536,20 @@ export default {
           why: '5 × 0.5 × 12 = 30 full-time months; × €6,000 = €180,000.',
         },
         {
-          q: 'What is TCO?',
-          options: ['The licence price per user per month, multiplied by the users', 'The cost of the implementation partner, including travel', 'The yearly maintenance fee that the vendor charges for support', 'All costs of a system over its life, usually five years'],
-          answer: 'All costs of a system over its life, usually five years',
+          q: 'A director compares two ERP quotes and looks only at the price of the licence or subscription. Which measure should he use?',
+          options: ['The licence price per user per month, multiplied by the users', 'The cost of the implementation partner, including travel', 'The yearly maintenance fee that the vendor charges for support', 'The TCO: all costs over the lifetime, usually five years'],
+          answer: 'The TCO: all costs over the lifetime, usually five years',
           why: 'Including your own hours, interfaces, training, hosting, upgrades and the cost of leaving.',
         },
         {
-          q: 'Why do you look at price indexation in a SaaS contract?',
-          options: ['Because the yearly increase adds up over five years', 'Because indexation decides who owns the data at the end', 'Because indexation is not allowed in Dutch contracts', 'Because it fixes the number of users for the whole contract'],
+          q: 'Two SaaS quotes have the same subscription price in year one. One names no cap on the yearly price increase. Why is that a risk?',
+          options: ['Because the yearly increase adds up over five years', 'Because indexation decides who owns the data at the end', 'Because indexation is not allowed in Dutch contracts', 'Because a price cap fixes the number of users for the whole contract'],
           answer: 'Because the yearly increase adds up over five years',
           why: 'At 4% a year, a €120,000 subscription costs about €50,000 more over five years. A cap limits that.',
         },
         {
           q: 'When do you count your own employees’ hours in the TCO?',
-          options: ['Never, because they are on the payroll and paid anyway', 'Only when the implementation partner asks you to count them', 'When they need backfill or push other work aside', 'Only for the IT staff, not for people from the business'],
+          options: ['No: they are on the payroll and paid anyway', 'Once the implementation partner asks you to count them', 'When they need backfill or push other work aside', 'Yes for the IT staff, no for the key users from the business'],
           answer: 'When they need backfill or push other work aside',
           why: 'Then the hours cost real money or real capacity, which is almost always so for key users.',
         },
@@ -591,7 +591,7 @@ export default {
       pre: [
         {
           q: 'An implementation partner proposes to be paid 40% at signing, 40% after the design and 20% at go-live. What is the main risk for the client?',
-          options: ['The partner may not be able to start the project on the agreed date', 'The partner will charge VAT twice on the first two payments', 'The amounts are too small to keep the partner interested to the end', 'Most of the money is paid before anything has been proven to work'],
+          options: ['The partner may not be able to start the project on the agreed date', 'At signing the scope is not yet fixed, so the price can still rise', 'The last 20% at go-live is too small to keep the partner involved to the end', 'Most of the money is paid before anything has been proven to work'],
           answer: 'Most of the money is paid before anything has been proven to work',
           why: '80% is paid before testing. If the system then fails in testing, the client has little leverage left.',
         },
@@ -625,15 +625,15 @@ export default {
           why: 'The partner carries the risk, so it defends the scope closely. Changes cost time and money to agree.',
         },
         {
-          q: 'What does an exit clause arrange?',
-          options: ['When the partner may leave the project before it is finished', 'Which employees may leave the company during the project', 'How you get all your data back when the contract ends', 'How the vendor ends support for old versions of the software'],
-          answer: 'How you get all your data back when the contract ends',
+          q: 'After two years a company wants to move from its SaaS ERP to another package, but the vendor delivers the data only in its own format and after months. Which clause should have covered that?',
+          options: ['An SLA: availability and response times of support', 'A data processing agreement: what the vendor may do with personal data', 'An exit clause: format, term, cost and deletion of the data', 'A milestone payment: paying after an accepted result'],
+          answer: 'An exit clause: format, term, cost and deletion of the data',
           why: 'Format, time, cost and when the vendor deletes it. Without it, leaving gets expensive: vendor lock-in.',
         },
         {
-          q: 'When does the GDPR require a data processing agreement with a SaaS vendor?',
-          options: ['Always, for every piece of software that the company buys', 'When the vendor processes personal data on your behalf', 'Only when the data is stored on servers outside the European Union', 'Only for systems with more than 250 users or 1,000 records'],
-          answer: 'When the vendor processes personal data on your behalf',
+          q: 'A company buys a SaaS package. Under what condition does the GDPR require a data processing agreement with the vendor?',
+          options: ['For any software package the company buys, even without personal data', 'When the vendor processes personal data on behalf of the company', 'Once the data is stored on servers outside the European Union', 'For systems with more than 250 users or 1,000 records'],
+          answer: 'When the vendor processes personal data on behalf of the company',
           why: 'Then the vendor is a processor, and the GDPR requires a contract on what it may do with the data and how it protects it.',
         },
       ],
@@ -675,7 +675,7 @@ export default {
       pre: [
         {
           q: 'A dairy group with three plants is introducing a new MES. What is the main advantage of starting at one plant first?',
-          options: ['Less production is at risk at once, and you learn before the rest', 'It is always cheaper than switching all three plants over at once', 'The vendor gives a large discount on the licences for a pilot plant', 'The old system can be switched off sooner at all three of the plants'],
+          options: ['Less production is at risk at once, and you learn before the rest', 'It is cheaper than switching the plants over simultaneously', 'The vendor gives a large discount on the licences for a pilot plant', 'The old system can be switched off sooner at the three plants'],
           answer: 'Less production is at risk at once, and you learn before the rest',
           why: 'A phased start limits the damage of a bad go-live and lets you fix the plan before the bigger plants follow.',
         },
@@ -708,7 +708,7 @@ export default {
         },
         {
           q: 'What is the main drawback of a phased rollout?',
-          options: ['Everything is at risk at the same moment, on the same day', 'Temporary interfaces and a longer project cost extra', 'You cannot learn anything from the first site for the next', 'The users at the later sites get no training at all'],
+          options: ['The whole company is at risk at once, on a single day', 'Temporary interfaces and a longer project cost extra', 'You cannot learn anything from the first site for the next', 'The users at the later sites get no training'],
           answer: 'Temporary interfaces and a longer project cost extra',
           why: 'Old and new systems must talk to each other for a while, and the project takes longer. That is the price of a smaller risk.',
         },
@@ -789,8 +789,8 @@ export default {
           why: 'Master data is fixed information that many orders use. Open orders, stock and invoices are open items on the day of go-live.',
         },
         {
-          q: 'Who should do most of the data cleansing?',
-          options: ['The implementation partner, as part of its quote', 'The software vendor, because it knows the data model', 'The business, the people who own the data', 'An external data agency hired for the project'],
+          q: 'In the trial migration 2,500 items turn out to be duplicate or unused. Who should do most of the cleansing work?',
+          options: ['The implementation partner, as part of its quote', 'The IT department, because it manages the old system', 'The business, the people who own the data', 'The project manager, because it monitors progress'],
           answer: 'The business, the people who own the data',
           why: 'IT can show what is wrong, but only purchasing, engineering and planning know which data is correct.',
         },
@@ -839,7 +839,7 @@ export default {
       pre: [
         {
           q: 'On a go-live weekend, the old system is restored in 10 hours if needed. The first shift starts on Monday at 06:00. Why does the cutover plan name a moment after which you no longer go back?',
-          options: ['After it, a restore would not finish in time and new work would be lost', 'Because the vendor charges a large extra fee for any work after that moment', 'Because Dutch law requires every cutover plan to name such a moment', 'Because the key users and the partner go home at that moment'],
+          options: ['After it, a restore would not finish in time and new work would be lost', 'Because the vendor charges a large extra fee for the work after that moment', 'Because Dutch law prescribes a cutover plan with such a moment', 'Because the key users and the partner go home at that moment'],
           answer: 'After it, a restore would not finish in time and new work would be lost',
           why: 'Going back takes time, and work done in the new system after that point would have to be redone. So you fix the last safe moment to decide in advance.',
         },
@@ -867,21 +867,21 @@ export default {
           why: '7.5 × 1.2 = 9 hours.',
         },
         {
-          q: 'What happens at the freeze?',
-          options: ['The new system is switched off for one final round of testing first', 'The partner stops all configuration and testing work until the go/no-go', 'Nobody enters anything new in the old system from a fixed moment', 'The stock in the old system is written off and counted again'],
-          answer: 'Nobody enters anything new in the old system from a fixed moment',
+          q: 'On Friday at 18:00 the freeze from the cutover plan starts. What does that mean for the planners and the warehouse?',
+          options: ['The new system goes down once more for a final test round', 'The partner stops the configuration and test work until the go/no-go', 'From that moment nothing new goes into the old system', 'The old system goes down completely, so nobody can look into it any more'],
+          answer: 'From that moment nothing new goes into the old system',
           why: 'Then the last data can be counted and moved without it changing underneath you. Weekend production goes on paper.',
         },
         {
-          q: 'Who should decide at a go/no-go?',
+          q: 'The go/no-go is planned for Saturday at 12:00. The partner and the vendor both advise going ahead. Who decides?',
           options: ['The implementation partner, because it knows the system best', 'A named person on the client side, such as the sponsor', 'The software vendor, because it carries the product risk', 'The key users together, by a majority vote in the war room'],
           answer: 'A named person on the client side, such as the sponsor',
           why: 'Against criteria agreed in advance. The partner has an interest in going ahead, so it advises but does not decide.',
         },
         {
-          q: 'What is the rollback point?',
-          options: ['The moment the first shift starts working in the new system', 'The moment the freeze begins and the old system is closed for all new input', 'The moment hypercare ends and application management takes over', 'The last moment you can go back to the old system without losing work'],
-          answer: 'The last moment you can go back to the old system without losing work',
+          q: 'The plan calls Sunday 08:00 the point of no return. What does that mean for a problem that appears after it?',
+          options: ['You restore the old system, even if it costs the first shift on Monday', 'You pause the new system until the vendor has found the cause', 'You start a new go/no-go with the key users, who can then roll back', 'You fix it forward in the new system; restoring would cost more'],
+          answer: 'You fix it forward in the new system; restoring would cost more',
           why: 'After it, problems are fixed forward in the new system, because going back would cost more than fixing.',
         },
       ],
@@ -924,7 +924,7 @@ export default {
       pre: [
         {
           q: 'Four weeks after an ERP go-live, the number of new tickets has fallen by 75%. Is that enough to end hypercare?',
-          options: ['Yes, a drop of 75% in new tickets shows that the system is stable now', 'Yes, as long as the implementation partner also agrees that it is stable', 'Not on its own: check stuck messages and the first month-end close too', 'No, hypercare always has to last at least six months after go-live'],
+          options: ['Yes, a drop of 75% in new tickets shows that the system is stable now', 'Yes, as long as the implementation partner also agrees that it is stable', 'Not on its own: check stuck messages and the first month-end close too', 'No, hypercare has to last at least six months after go-live'],
           answer: 'Not on its own: check stuck messages and the first month-end close too',
           why: 'Fewer tickets can also mean people have found workarounds. The business numbers show whether the work really runs.',
         },
@@ -952,20 +952,20 @@ export default {
           why: '(180 − 45) / 180 = 135 / 180 = 0.75, so 75%.',
         },
         {
-          q: 'What is a war room in hypercare?',
-          options: ['A room or channel where users, partner and IT fix problems together', 'A meeting where the steering group decides on the extra budget', 'The server room or data centre where the new system is running', 'A training room where new users practise on the system before their shift'],
-          answer: 'A room or channel where users, partner and IT fix problems together',
+          q: 'After go-live a problem from the night shift goes through emails and waiting for the partner before it is fixed. What do you set up in hypercare to shorten that?',
+          options: ['A war room: key users, partner and IT together in one room or channel', 'An extra steering group that decides weekly on the extra budget', 'A separate training room where users practise before their shift', 'A service agreement with the partner with a fixed response time of two days'],
+          answer: 'A war room: key users, partner and IT together in one room or channel',
           why: 'So a problem goes from report to fix without emails and waiting.',
         },
         {
-          q: 'Which is the best criterion to end hypercare?',
+          q: 'The project team wants to end hypercare after four weeks and asks what the decision should rest on. Which is the best criterion?',
           options: ['The planned end date in the project plan and the contract has been reached', 'The implementation partner declares in writing that the system is stable', 'The number of new tickets is lower than in the week before', 'No priority-1 tickets for two weeks, first month-end close done'],
           answer: 'No priority-1 tickets for two weeks, first month-end close done',
           why: 'Exit criteria based on what really runs, not a date or a single trend.',
         },
         {
-          q: 'Why do you log every workaround as a ticket?',
-          options: ['Because the partner sends a separate invoice for every logged ticket', 'Because workarounds otherwise quietly become permanent', 'Because the law requires every workaround to be registered', 'Because a higher ticket count looks good in the steering group'],
+          q: 'Planners type a batch number by hand because the scanner cannot read it, and the work runs. Why do you still log that workaround as a ticket?',
+          options: ['Because the partner sends a separate invoice per logged ticket', 'Because workarounds otherwise quietly become permanent', 'Because the law makes registering workarounds mandatory', 'Because a higher ticket count looks good in the steering group'],
           answer: 'Because workarounds otherwise quietly become permanent',
           why: 'A workaround is a problem that has not been fixed. Unlogged, nobody fixes it.',
         },
@@ -1008,7 +1008,7 @@ export default {
       pre: [
         {
           q: 'In an MES project, who should carry out the user acceptance test?',
-          options: ['The implementation partner, because it knows the system best of all', 'An external test agency, so that the test stays fully independent', 'The IT department, because it will maintain the system after go-live', 'The future users, such as planners, shift leaders and quality staff'],
+          options: ['The implementation partner, because it knows the system best', 'An external test agency, so that the test stays fully independent', 'The IT department, because it will maintain the system after go-live', 'The future users, such as planners, shift leaders and quality staff'],
           answer: 'The future users, such as planners, shift leaders and quality staff',
           why: 'Only the people who will do the work can judge whether the system supports it. The partner has already tested its own configuration.',
         },
@@ -1118,19 +1118,19 @@ export default {
         },
         {
           q: 'What is the difference between severity and priority?',
-          options: ['Severity is set by the partner, priority by the software vendor', 'They are the same: two words for one and the same scale', 'Severity is the impact; priority is how fast it must be fixed', 'Severity applies during the UAT, and priority only after go-live'],
+          options: ['Severity is set by the partner, priority by the software vendor', 'They are the same: two words for one and the same scale', 'Severity is the impact; priority is how fast it must be fixed', 'Severity applies during the UAT, and priority is for after go-live'],
           answer: 'Severity is the impact; priority is how fast it must be fixed',
           why: 'Priority usually follows severity, but a date, such as a customer launch, can raise it.',
         },
         {
           q: 'Why run a regression test after a fix?',
-          options: ['To check that the fix itself really works for the defect that was logged', 'To train the users on the changed screens after the fix', 'Because the contract requires two separate test runs for every defect', 'To check that the fix has not broken something that passed earlier'],
+          options: ['To check that the fix itself really works for the defect that was logged', 'To train the users on the changed screens after the fix', 'Because the contract requires two separate test runs per defect', 'To check that the fix has not broken something that passed earlier'],
           answer: 'To check that the fix has not broken something that passed earlier',
           why: 'The retest checks the fix; the regression test checks the rest.',
         },
         {
           q: 'Who should have the last word on the severity of a defect?',
-          options: ['The partner, because it has to fix it', 'The process owner on the client side', 'The tester who found and logged it', 'The software vendor, who knows the standard'],
+          options: ['The partner, because it has to fix it', 'The process owner on the client side', 'The test coordinator, because it leads the triage', 'The software vendor, who knows the standard'],
           answer: 'The process owner on the client side',
           why: 'The process owner knows the impact on the work. If the partner can lower severity alone, the exit criteria lose their force.',
         },
@@ -1202,15 +1202,15 @@ export default {
           why: '150 / 6 = 25 sessions.',
         },
         {
-          q: 'What is role-based training?',
-          options: ['Each person learns only their own role’s tasks and screens', 'Everyone learns every function, in case they have to stand in', 'Only managers are trained, and they pass it on to their teams', 'Training through role-play, with actors playing the customers'],
-          answer: 'Each person learns only their own role’s tasks and screens',
+          q: 'The night shift of a meat processor has to work with the new MES on Monday. How do you best train the operators?',
+          options: ['Only the tasks and screens of their own role, in the training environment', 'Every function of the system, in case they have to stand in', 'First only the managers, who pass it on to their teams', 'One demo session for the whole department in a classroom, with demo data'],
+          answer: 'Only the tasks and screens of their own role, in the training environment',
           why: 'Shorter, more relevant and easier to remember. Backups get extra training for the role they cover.',
         },
         {
-          q: 'What is segregation of duties?',
-          options: ['Every department works in its own separate part of the system', 'Key users and the partner work in separate rooms during testing', 'Training and testing are always done by different people', 'One person may not do two steps that together allow fraud'],
-          answer: 'One person may not do two steps that together allow fraud',
+          q: 'In the new ERP, an employee can both create a supplier and pay that supplier’s invoice. What is the problem here?',
+          options: ['An authorisation problem: the role has too few rights to finish the work', 'A training problem: people should be able to do the tasks of their own role', 'A testing problem: training and testing were done by the same people', 'Segregation of duties: one person may not do both steps that make fraud possible'],
+          answer: 'Segregation of duties: one person may not do both steps that make fraud possible',
           why: 'Such as creating a supplier and paying it. The roles in the system must keep those apart, and auditors check it.',
         },
         {
@@ -1259,7 +1259,7 @@ export default {
       pre: [
         {
           q: 'Eight weeks after an MES go-live, the planners still keep their own Excel planning next to the new system. What is the most useful first reaction?',
-          options: ['Forbid the Excel file and have IT block it on the company network at once', 'Ignore it, because it will stop by itself once people get used to it', 'Ask the vendor to build an export from the system to the planners’ Excel', 'Ask the planners what the Excel file gives them that the system does not'],
+          options: ['Forbid the Excel file and have IT block it on the company network at once', 'Wait: it will stop by itself once people get used to it', 'Ask the vendor to build an export from the system to the planners’ Excel', 'Ask the planners what the Excel file gives them that the system does not'],
           answer: 'Ask the planners what the Excel file gives them that the system does not',
           why: 'A shadow file is usually a signal that something is missing or wrong in the system. Find that first, then remove the file.',
         },
@@ -1287,9 +1287,9 @@ export default {
           why: '33 / 60 = 0.55, so 55%.',
         },
         {
-          q: 'What is a shadow system?',
-          options: ['A list or form kept next to the system because it does not fit yet', 'A backup copy of the new system, kept in a second data centre', 'The old system, kept available in read-only mode for history', 'A copy of the system with practice data, used for training sessions'],
-          answer: 'A list or form kept next to the system because it does not fit yet',
+          q: 'Next to the new MES, the planners still run their own Excel list. What do you call that, and what does it tell you?',
+          options: ['A shadow system: the system lacks something the list provides', 'A test system: the planners are still practising and use the list as a copy', 'A learning phase: the planners are getting used to it and the list will fade out', 'The old system as an archive, kept for the history'],
+          answer: 'A shadow system: the system lacks something the list provides',
           why: 'A signal that something is missing in the system. Find out what it adds, then fix that.',
         },
         {
@@ -1300,7 +1300,7 @@ export default {
         },
         {
           q: 'What is the best way to deal with users who do not use the new system?',
-          options: ['Block the old system on the very first day, whatever their reasons may be', 'Find them in the data, ask why, fix the top reasons, then set an end date', 'Leave it to the line managers to deal with, team by team', 'Give them more and longer classroom training until they start using it'],
+          options: ['Block the old system on the very first day, whatever their reasons may be', 'Find them in the data, ask why, fix the top reasons, then set an end date', 'Enforce use among the team leaders first and let the rest follow', 'Make them take a mandatory e-learning and then close access to the old system'],
           answer: 'Find them in the data, ask why, fix the top reasons, then set an end date',
           why: 'Listening first finds real problems; a date makes sure the old way does end.',
         },

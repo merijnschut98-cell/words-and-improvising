@@ -165,12 +165,12 @@
     "length": 2
   },
   "eng.gridops": {
-    "absolute": 39,
-    "echo": 5,
-    "offtopic": 37,
-    "definition": 9,
-    "shortstem": 24,
-    "nobody": 2
+    "absolute": 0,
+    "echo": 0,
+    "offtopic": 9,
+    "definition": 0,
+    "shortstem": 0,
+    "nobody": 0
   },
   "eng.gridplanning": {
     "absolute": 49,
@@ -220,11 +220,11 @@
     "echo": 1
   },
   "pm.itproject": {
-    "absolute": 52,
-    "offtopic": 17,
-    "definition": 16,
-    "shortstem": 32,
-    "echo": 2,
-    "nobody": 2
+    "absolute": 0,
+    "offtopic": 13,
+    "definition": 0,
+    "shortstem": 0,
+    "echo": 0,
+    "nobody": 0
   }
 }
