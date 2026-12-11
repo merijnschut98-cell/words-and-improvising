@@ -301,7 +301,7 @@ export default {
         {
           q: 'Where does a pause fit well? Pick every correct answer.',
           kind: 'all',
-          options: ['Right before your key point', 'Directly after your key point', 'In the middle of a word', 'Between single words of a sentence'],
+          options: ['Right before your key point', 'In the middle of a word', 'Between single words of a sentence', 'Directly after your key point'],
           answers: ['Right before your key point', 'Directly after your key point'],
           why: 'A pause sets the key point apart, and you place it at the ends of phrases. In the middle of a word or between single words it breaks the sentence.',
         },
@@ -398,7 +398,7 @@ export default {
         {
           q: 'You say: “Yesterday we stopped the line because the sensor drifted and that cost two hours.” Where do you put a small silence? Pick every correct spot.',
           kind: 'all',
-          options: ['After “yesterday we stopped the line”', 'After “because the sensor drifted”', 'Between “the” and “line”', 'In the middle of the word “sensor”'],
+          options: ['Between “the” and “line”', 'After “yesterday we stopped the line”', 'After “because the sensor drifted”', 'In the middle of the word “sensor”'],
           answers: ['After “yesterday we stopped the line”', 'After “because the sensor drifted”'],
           why: 'A thought group ends where a thought is complete. Between an article and its word, or in the middle of a word, you break the thought.',
         },
@@ -576,18 +576,8 @@ export default {
         {
           q: 'You talk to an international team in a video call. What helps? Pick every correct answer.',
           kind: 'all',
-          options: [
-            'Talk a little slower, in short thought groups',
-            'Wait a little longer after a question',
-            'Ask whether it is easy to follow',
-            'Talk faster, because the connection costs time',
-            'Use sayings and jokes to keep it lively',
-          ],
-          answers: [
-            'Talk a little slower, in short thought groups',
-            'Wait a little longer after a question',
-            'Ask whether it is easy to follow',
-          ],
+          options: ['Talk a little slower, in short thought groups', 'Wait a little longer after a question', 'Talk faster, because the connection costs time', 'Ask whether it is easy to follow', 'Use sayings and jokes to keep it lively'],
+          answers: ['Talk a little slower, in short thought groups', 'Wait a little longer after a question', 'Ask whether it is easy to follow'],
           why: 'Listeners in a second language and delay ask for more time per group. Talking faster and language jokes make it harder.',
         },
         {

@@ -111,16 +111,8 @@ export default {
         {
           q: 'Een gezin heeft een bescheiden jaarverbruik, maar de hoofdzekering klapt om 18:00 uur. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog',
-            'De aansluiting laat op één moment maximaal zo’n 17 kVA toe',
-            'Het jaarverbruik bepaalt wat de hoofdzekering kan dragen',
-            'Een bescheiden jaarverbruik sluit een hoge piek uit',
-          ],
-          answers: [
-            'Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog',
-            'De aansluiting laat op één moment maximaal zo’n 17 kVA toe',
-          ],
+          options: ['Het jaarverbruik bepaalt wat de hoofdzekering kan dragen', 'Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog', 'De aansluiting laat op één moment maximaal zo’n 17 kVA toe', 'Een bescheiden jaarverbruik sluit een hoge piek uit'],
+          answers: ['Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog', 'De aansluiting laat op één moment maximaal zo’n 17 kVA toe'],
           why: 'Een zekering reageert op het vermogen op één moment, niet op het jaarverbruik. Een bescheiden jaartotaal kan een hoge piek verbergen.',
         },
       ],
@@ -322,18 +314,8 @@ export default {
         {
           q: 'Een wijk gaat van het gas af. Welke dingen duwen de avondpiek omhoog? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Warmtepompen die op een koude avond bijna allemaal draaien',
-            'Auto’s die na het werk laden op 11 kW per stuk',
-            'Veel huishoudens die om 18:00 uur koken',
-            'Panelen die ’s middags terugleveren',
-            'Slim laden dat auto’s over de nacht spreidt',
-          ],
-          answers: [
-            'Warmtepompen die op een koude avond bijna allemaal draaien',
-            'Auto’s die na het werk laden op 11 kW per stuk',
-            'Veel huishoudens die om 18:00 uur koken',
-          ],
+          options: ['Panelen die ’s middags terugleveren', 'Warmtepompen die op een koude avond bijna allemaal draaien', 'Auto’s die na het werk laden op 11 kW per stuk', 'Veel huishoudens die om 18:00 uur koken', 'Slim laden dat auto’s over de nacht spreidt'],
+          answers: ['Warmtepompen die op een koude avond bijna allemaal draaien', 'Auto’s die na het werk laden op 11 kW per stuk', 'Veel huishoudens die om 18:00 uur koken'],
           why: 'Warmtepompen, laden na het werk en koken vallen in dezelfde avonduren. Panelen geven een piek om twaalf uur, de andere kant op, en slim laden verlaagt de avondpiek.',
         },
       ],
@@ -517,18 +499,8 @@ export default {
         {
           q: 'Op een zonnige middag leveren zonnedaken terug via een lange LS-kabel. Welke dingen duwen de spanning aan het eind verder omhoog? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Meer daken op de kabel die tegelijk terugleveren',
-            'Een transformator een aftakstap hoger gezet',
-            'Een langere kabel naar de laatste woning',
-            'Woningen op de kabel die ’s middags meer eigen stroom gebruiken',
-            'Een extra kabel naast de oude',
-          ],
-          answers: [
-            'Meer daken op de kabel die tegelijk terugleveren',
-            'Een transformator een aftakstap hoger gezet',
-            'Een langere kabel naar de laatste woning',
-          ],
+          options: ['Meer daken op de kabel die tegelijk terugleveren', 'Woningen op de kabel die ’s middags meer eigen stroom gebruiken', 'Een extra kabel naast de oude', 'Een transformator een aftakstap hoger gezet', 'Een langere kabel naar de laatste woning'],
+          answers: ['Meer daken op de kabel die tegelijk terugleveren', 'Een transformator een aftakstap hoger gezet', 'Een langere kabel naar de laatste woning'],
           why: 'Meer teruglevering, een hogere aftakstand en een langere kabel laten het eind stijgen. Woningen die hun eigen stroom gebruiken, leveren minder terug, en een extra kabel verlaagt de weerstand.',
         },
       ],
@@ -714,20 +686,8 @@ export default {
         {
           q: 'Welke dingen kunnen een belastingduurkromme misleidend maken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Een zachte winter die de echte piek verbergt',
-            'Een omschakeling na een storing die een week extra klanten op het station zet',
-            'Ontbrekende kwartieren of een verkeerd ingestelde meter',
-            'Klanten die hun gecontracteerde capaciteit nog niet gebruiken',
-            'De piek die links in de kromme staat',
-            'Het sorteren van de waarden van hoog naar laag',
-          ],
-          answers: [
-            'Een zachte winter die de echte piek verbergt',
-            'Een omschakeling na een storing die een week extra klanten op het station zet',
-            'Ontbrekende kwartieren of een verkeerd ingestelde meter',
-            'Klanten die hun gecontracteerde capaciteit nog niet gebruiken',
-          ],
+          options: ['De piek die links in de kromme staat', 'Een zachte winter die de echte piek verbergt', 'Een omschakeling na een storing die een week extra klanten op het station zet', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Het sorteren van de waarden van hoog naar laag', 'Klanten die hun gecontracteerde capaciteit nog niet gebruiken'],
+          answers: ['Een zachte winter die de echte piek verbergt', 'Een omschakeling na een storing die een week extra klanten op het station zet', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Klanten die hun gecontracteerde capaciteit nog niet gebruiken'],
           why: 'Een zachte winter, omschakelingen, ontbrekende data en nog ongebruikte toegezegde capaciteit laten de gemeten kromme afwijken van de echte. Het sorteren en de piek links zijn gewoon hoe de kromme getekend wordt.',
         },
         {
@@ -898,18 +858,8 @@ export default {
         {
           q: 'Welke uitspraken over het middenspanningsnet in Nederland kloppen? Kies alles wat past.',
           kind: 'all',
-          options: [
-            'Het loopt van de onderstations door steden en dorpen naar de netstations',
-            'Grote klanten zoals fabrieken en kassen kunnen er rechtstreeks op aansluiten',
-            'De regionale netbeheerders beheren het',
-            'Woningen zijn er rechtstreeks op aangesloten',
-            'TenneT beheert het',
-          ],
-          answers: [
-            'Het loopt van de onderstations door steden en dorpen naar de netstations',
-            'Grote klanten zoals fabrieken en kassen kunnen er rechtstreeks op aansluiten',
-            'De regionale netbeheerders beheren het',
-          ],
+          options: ['Woningen zijn er rechtstreeks op aangesloten', 'Het loopt van de onderstations door steden en dorpen naar de netstations', 'Grote klanten zoals fabrieken en kassen kunnen er rechtstreeks op aansluiten', 'TenneT beheert het', 'De regionale netbeheerders beheren het'],
+          answers: ['Het loopt van de onderstations door steden en dorpen naar de netstations', 'Grote klanten zoals fabrieken en kassen kunnen er rechtstreeks op aansluiten', 'De regionale netbeheerders beheren het'],
           why: 'MS brengt stroom van de onderstations naar de netstations en naar grote klanten, en de regionale netbeheerders beheren het. Woningen hangen aan laagspanning, en TenneT beheert 110 kV en hoger.',
         },
       ],
@@ -1035,18 +985,8 @@ export default {
         {
           q: 'Na een storing op een MS-kabel: welke van deze dingen korten de tijd zonder stroom in? Kies alles wat past.',
           kind: 'all',
-          options: [
-            'Een ring met een normaal openpunt dat je kunt omschakelen',
-            'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden',
-            'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging',
-            'Een dikkere LS-kabel in de straten',
-            'Een grotere transformator in de netstations',
-          ],
-          answers: [
-            'Een ring met een normaal openpunt dat je kunt omschakelen',
-            'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden',
-            'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging',
-          ],
+          options: ['Een ring met een normaal openpunt dat je kunt omschakelen', 'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden', 'Een dikkere LS-kabel in de straten', 'Een grotere transformator in de netstations', 'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging'],
+          answers: ['Een ring met een normaal openpunt dat je kunt omschakelen', 'Afstandsbediening van die schakelaar, zodat niemand eerst naar het station hoeft te rijden', 'Kortsluitverklikkers die laten zien langs welk stuk de foutstroom ging'],
           why: 'Herstel draait om snel vinden welk stuk kapot is en daar omheen schakelen. De dikte van de LS-kabel of de grootte van de transformator verandert dat niet.',
         },
       ],
@@ -1181,18 +1121,8 @@ export default {
         {
           q: 'Op een zonnige zondag produceren de Nederlandse zonnepanelen meer dan het land verbruikt, en de onbalansprijs wordt negatief. Welke uitspraken kloppen? Kies alles wat past.',
           kind: 'all',
-          options: [
-            'TenneT roept reserves af om productie terug te regelen',
-            'Een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren',
-            'In een gebied vol zonneparken haalt een batterij die rond het middaguur laadt belasting van de drukke kabel',
-            'De frequentie in heel Europa zakt scherp',
-            'Een batterij die om 18:00 op volle kracht laadt in een gebied met een avondpiek helpt het lokale net',
-          ],
-          answers: [
-            'TenneT roept reserves af om productie terug te regelen',
-            'Een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren',
-            'In een gebied vol zonneparken haalt een batterij die rond het middaguur laadt belasting van de drukke kabel',
-          ],
+          options: ['TenneT roept reserves af om productie terug te regelen', 'Een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren', 'De frequentie in heel Europa zakt scherp', 'In een gebied vol zonneparken haalt een batterij die rond het middaguur laadt belasting van de drukke kabel', 'Een batterij die om 18:00 op volle kracht laadt in een gebied met een avondpiek helpt het lokale net'],
+          answers: ['TenneT roept reserves af om productie terug te regelen', 'Een negatieve prijs betaalt partijen om meer af te nemen of minder te produceren', 'In een gebied vol zonneparken haalt een batterij die rond het middaguur laadt belasting van de drukke kabel'],
           why: 'Een landelijk overschot wordt opgevangen met reserves en een negatieve prijs. De frequentie beweegt nauwelijks, want het overschot verdeelt zich over het hele Europese net. Lokaal telt het moment: laden rond het middaguur ontlast een zonnegebied, laden om 18:00 in een avondpiek maakt het erger.',
         },
       ],
@@ -1346,18 +1276,8 @@ export default {
         {
           q: 'Een elektrische boiler van 200 MW wil aansluiten in een gebied waar het dichtstbijzijnde 380 kV-station acht jaar vol zit. Wat is nog de moeite van onderzoeken waard? Kies alles wat past.',
           kind: 'all',
-          options: [
-            'In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld',
-            'Een hybride opzet: boilers bij veel wind, gas als reserve',
-            'Afspreken wie het gesprek met TenneT voert',
-            'Een langere MS-kabel vanuit het regionale net',
-            'Acht jaar wachten en tot dan niets doen',
-          ],
-          answers: [
-            'In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld',
-            'Een hybride opzet: boilers bij veel wind, gas als reserve',
-            'Afspreken wie het gesprek met TenneT voert',
-          ],
+          options: ['In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een langere MS-kabel vanuit het regionale net', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Acht jaar wachten en tot dan niets doen', 'Afspreken wie het gesprek met TenneT voert'],
+          answers: ['In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Afspreken wie het gesprek met TenneT voert'],
           why: 'De grens zit bij TenneT, dus een MS-kabel helpt niet, en niets doen verspilt de jaren. Fasering, een hybride opzet en een duidelijke trekker maken van de acht jaar een plan in stappen.',
         },
       ],
@@ -1479,18 +1399,8 @@ export default {
         {
           q: 'Een bewoner belt een regionale netbeheerder met vijf verzoeken. Welke daarvan zijn werk van de netbeheerder? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Een nieuw huis heeft een aansluiting nodig',
-            'Een straat zit zonder stroom nadat een graafmachine een kabel raakte',
-            'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt',
-            'De bewoner wil een lagere prijs per kWh',
-            'De bewoner wil een vast contract voor twee jaar',
-          ],
-          answers: [
-            'Een nieuw huis heeft een aansluiting nodig',
-            'Een straat zit zonder stroom nadat een graafmachine een kabel raakte',
-            'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt',
-          ],
+          options: ['Een nieuw huis heeft een aansluiting nodig', 'De bewoner wil een lagere prijs per kWh', 'Een straat zit zonder stroom nadat een graafmachine een kabel raakte', 'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt', 'De bewoner wil een vast contract voor twee jaar'],
+          answers: ['Een nieuw huis heeft een aansluiting nodig', 'Een straat zit zonder stroom nadat een graafmachine een kabel raakte', 'Een oude kabel in de straat moet vervangen worden voordat hij uitvalt'],
           why: 'Aansluiten, storingen verhelpen en het net onderhouden zijn taken van de netbeheerder. De prijs per kWh en het contract horen bij de energieleverancier, die de energie verkoopt en die je zelf kiest.',
         },
         {
@@ -1652,13 +1562,7 @@ export default {
         {
           q: 'Een regionale netbeheerder bedenkt vijf ideeën. Welke kan hij zelf invoeren, zonder wijziging van de code? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Een nieuwe interne checklist om aanvragen sneller te behandelen',
-            'Een interne afspraak over hoe het werk wordt gepland',
-            'Een nieuw soort transportcontract dat de code niet kent',
-            'Een andere volgorde in de wachtrij dan de code en het prioriteringskader geven',
-            'Een andere tariefopbouw dan in de Tarievencode elektriciteit 2026',
-          ],
+          options: ['Een nieuwe interne checklist om aanvragen sneller te behandelen', 'Een nieuw soort transportcontract dat de code niet kent', 'Een andere volgorde in de wachtrij dan de code en het prioriteringskader geven', 'Een andere tariefopbouw dan in de Tarievencode elektriciteit 2026', 'Een interne afspraak over hoe het werk wordt gepland'],
           answers: ['Een nieuwe interne checklist om aanvragen sneller te behandelen', 'Een interne afspraak over hoe het werk wordt gepland'],
           why: 'Interne afspraken en werkwijzen mag de netbeheerder zelf veranderen. Een nieuw soort contract, een andere volgorde in de wachtrij en een andere tariefopbouw staan in de codes, dus daarvoor is een codewijziging nodig.',
         },
@@ -1797,18 +1701,8 @@ export default {
         {
           q: 'In een congestiegebied: bij welke klanten kan de netbeheerder met GOTORK een deel van het GTV terugvragen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte',
-            'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen',
-            'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte',
-            'Een ziekenhuis dat een derde van zijn GTV gebruikt',
-            'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte',
-          ],
-          answers: [
-            'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte',
-            'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen',
-            'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte',
-          ],
+          options: ['Een ziekenhuis dat een derde van zijn GTV gebruikt', 'Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een distributiecentrum dat twaalf maanden ongeveer 80% van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
+          answers: ['Een magazijn dat twaalf maanden hooguit de helft van zijn GTV gebruikte', 'Een fabriek die twaalf maanden 1 MW of meer van zijn GTV liet liggen', 'Een klant die al twintig jaar is aangesloten en twaalf maanden hooguit de helft van zijn GTV gebruikte'],
           why: 'Het criterium is hooguit de helft over twaalf maanden, of 1 MW of meer ongebruikt, en sinds 2026 geldt het ook voor bestaande klanten. Ziekenhuizen zijn onder meer uitgezonderd, en wie zijn GTV echt gebruikt, hoeft niets terug te geven.',
         },
         {
@@ -1940,13 +1834,7 @@ export default {
         {
           q: 'Welke kosten moeten de toegestane inkomsten van een regionale netbeheerder dekken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: [
-            'De bedrijfsvoering',
-            'De afschrijving van het net',
-            'Een redelijk rendement op het geïnvesteerde geld',
-            'De energie die klanten bij hun leverancier kopen',
-            'De winstmarge van de leverancier op de energie',
-          ],
+          options: ['De bedrijfsvoering', 'De energie die klanten bij hun leverancier kopen', 'De winstmarge van de leverancier op de energie', 'De afschrijving van het net', 'Een redelijk rendement op het geïnvesteerde geld'],
           answers: ['De bedrijfsvoering', 'De afschrijving van het net', 'Een redelijk rendement op het geïnvesteerde geld'],
           why: 'De inkomsten dekken de efficiënte kosten: de bedrijfsvoering, de afschrijving van het net en een redelijk rendement, zodat de netbeheerder kan lenen en investeren. Energie koop je bij de leverancier, op een aparte rekening.',
         },
@@ -2158,17 +2046,8 @@ export default {
         {
           q: 'In een landelijk gebied delen een windpark en een nieuw laadplein een onderstation. Vink elke situatie aan die netcongestie is.',
           kind: 'all',
-          options: [
-            'Op een winderige nacht wil het windpark meer invoeden dan de kabel veilig kan dragen',
-            'In de avondpiek wil het laadplein meer vermogen dan het onderstation veilig kan dragen',
-            'Het onderstation is op het drukste moment van het jaar voor zo’n 60% belast',
-            'Een wijk valt een uur zonder stroom na een kabelfout',
-            'De netfrequentie wijkt een paar minuten licht af van 50 Hz',
-          ],
-          answers: [
-            'Op een winderige nacht wil het windpark meer invoeden dan de kabel veilig kan dragen',
-            'In de avondpiek wil het laadplein meer vermogen dan het onderstation veilig kan dragen',
-          ],
+          options: ['Op een winderige nacht wil het windpark meer invoeden dan de kabel veilig kan dragen', 'Het onderstation is op het drukste moment van het jaar voor zo’n 60% belast', 'Een wijk valt een uur zonder stroom na een kabelfout', 'De netfrequentie wijkt een paar minuten licht af van 50 Hz', 'In de avondpiek wil het laadplein meer vermogen dan het onderstation veilig kan dragen'],
+          answers: ['Op een winderige nacht wil het windpark meer invoeden dan de kabel veilig kan dragen', 'In de avondpiek wil het laadplein meer vermogen dan het onderstation veilig kan dragen'],
           why: 'Congestie is een vraag boven wat een deel van het net op piekmomenten veilig kan dragen, aan de invoedingskant (het windpark) of de afnamekant (het laadplein). Een station met 60% belasting heeft ruimte, een stroomstoring na een fout of een afwijkende frequentie is een ander probleem dan vraag boven wat het net kan dragen.',
         },
         {
@@ -2333,18 +2212,8 @@ export default {
         {
           q: 'Op de capaciteitskaart is een stationsgebied rood voor afname en groen voor invoeding. Vink elke uitspraak aan die voor dat gebied waar kan zijn.',
           kind: 'all',
-          options: [
-            'Nieuwe of zwaardere afnameaansluitingen met vast transport zijn daar niet beschikbaar',
-            'De kabels in het gebied zijn vandaag niet overbelast',
-            'Sommige straten in het gebied hebben op hun lokale net nog ruimte',
-            'Een storing bij het station verklaart de rode kleur',
-            'Nieuwe zonneparken worden geweigerd voor invoeding omdat het gebied rood is',
-          ],
-          answers: [
-            'Nieuwe of zwaardere afnameaansluitingen met vast transport zijn daar niet beschikbaar',
-            'De kabels in het gebied zijn vandaag niet overbelast',
-            'Sommige straten in het gebied hebben op hun lokale net nog ruimte',
-          ],
+          options: ['Nieuwe of zwaardere afnameaansluitingen met vast transport zijn daar niet beschikbaar', 'Een storing bij het station verklaart de rode kleur', 'De kabels in het gebied zijn vandaag niet overbelast', 'Sommige straten in het gebied hebben op hun lokale net nog ruimte', 'Nieuwe zonneparken worden geweigerd voor invoeding omdat het gebied rood is'],
+          answers: ['Nieuwe of zwaardere afnameaansluitingen met vast transport zijn daar niet beschikbaar', 'De kabels in het gebied zijn vandaag niet overbelast', 'Sommige straten in het gebied hebben op hun lokale net nog ruimte'],
           why: 'Rood voor afname betekent transportschaarste: een verwacht tekort, dus geen nieuwe vaste afname, ook als de kabels vandaag niet overbelast zijn en sommige straten ruimte hebben. De kaart toont afname en invoeding apart, dus groen voor invoeding is geen weigering, en rood wijst niet op een storing.',
         },
         {
@@ -2479,18 +2348,8 @@ export default {
         {
           q: 'Drie bedrijven op één terrein overwegen een groepstransportovereenkomst met de netbeheerder. Vink elke uitspraak erover aan die klopt.',
           kind: 'all',
-          options: [
-            'Ze sluiten samen één transportcontract met de netbeheerder',
-            'Ze verdelen het gecontracteerde vermogen onderling',
-            'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden',
-            'De groep krijgt de som van haar losse aanvragen',
-            'De bedrijven houden ieder een eigen contract met de netbeheerder',
-          ],
-          answers: [
-            'Ze sluiten samen één transportcontract met de netbeheerder',
-            'Ze verdelen het gecontracteerde vermogen onderling',
-            'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden',
-          ],
+          options: ['Ze sluiten samen één transportcontract met de netbeheerder', 'De groep krijgt de som van haar losse aanvragen', 'Ze verdelen het gecontracteerde vermogen onderling', 'De bedrijven houden ieder een eigen contract met de netbeheerder', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden'],
+          answers: ['Ze sluiten samen één transportcontract met de netbeheerder', 'Ze verdelen het gecontracteerde vermogen onderling', 'Vanaf 1 januari 2027 moeten netbeheerders hem aanbieden'],
           why: 'Een groepstransportovereenkomst is één contract dat de groep onderling verdeelt, en netbeheerders moeten het vanaf 1 januari 2027 aanbieden. Omdat de pieken niet samenvallen, heeft de groep minder nodig dan de som van de losse aanvragen, en houden de bedrijven niet ieder een eigen contract.',
         },
         {
@@ -2634,18 +2493,8 @@ export default {
         {
           q: 'Op een zonnige middag staan in een landelijk gebied veel zonneparken op een net dat voor weinig gebruikers is gebouwd. Vink elke uitspraak aan die waar kan zijn.',
           kind: 'all',
-          options: [
-            'Stroom gaat van de woonwijken omhoog naar het hoogspanningsnet',
-            'Het dunne net op het platteland beperkt hoeveel de parken kunnen invoeden',
-            'Nederland produceert op dat moment meer dan het verbruikt',
-            'Het jaarverbruik van stroom is sinds 2015 sterk gestegen',
-            'Warmtepompen zijn de belangrijkste reden dat de kabels op dat moment vol zitten',
-          ],
-          answers: [
-            'Stroom gaat van de woonwijken omhoog naar het hoogspanningsnet',
-            'Het dunne net op het platteland beperkt hoeveel de parken kunnen invoeden',
-            'Nederland produceert op dat moment meer dan het verbruikt',
-          ],
+          options: ['Stroom gaat van de woonwijken omhoog naar het hoogspanningsnet', 'Het dunne net op het platteland beperkt hoeveel de parken kunnen invoeden', 'Het jaarverbruik van stroom is sinds 2015 sterk gestegen', 'Nederland produceert op dat moment meer dan het verbruikt', 'Warmtepompen zijn de belangrijkste reden dat de kabels op dat moment vol zitten'],
+          answers: ['Stroom gaat van de woonwijken omhoog naar het hoogspanningsnet', 'Het dunne net op het platteland beperkt hoeveel de parken kunnen invoeden', 'Nederland produceert op dat moment meer dan het verbruikt'],
           why: 'Op zonnige middagen kan de opwek het gebruik overtreffen, stroomt het verkeerd om, omhoog naar het hoogspanningsnet, en lopen zonneparken in dunne landelijke netten tegen de grens aan. Het jaarverbruik is sinds 2015 gelijk gebleven, en warmtepompen pieken op koude avonden, niet op zonnige middagen.',
         },
         {

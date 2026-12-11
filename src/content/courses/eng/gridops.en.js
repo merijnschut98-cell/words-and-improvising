@@ -1378,7 +1378,7 @@ export default {
         {
           q: 'Which business values does asset management score the effect of failure on? Select all that apply.',
           kind: 'all',
-          options: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment, laws and regulations', 'The number of years the asset has been in service'],
+          options: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'The number of years the asset has been in service', 'Environment, laws and regulations'],
           answers: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment, laws and regulations'],
           why: 'The effect is scored on safety, reliability, money, environment, laws and regulations and reputation. The age of an asset is an input for the chance of failure, not a business value.',
         },

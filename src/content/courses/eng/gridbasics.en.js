@@ -111,16 +111,8 @@ export default {
         {
           q: 'A family has a modest yearly total but blows a main fuse at 18:00. Which statements fit? Tick all that apply.',
           kind: 'all',
-          options: [
-            'Appliances ran together, so the power at that moment was high',
-            'The connection allows at most about 17 kVA at one moment',
-            'The yearly kWh decides what the main fuse can carry',
-            'A modest yearly total rules out a high peak',
-          ],
-          answers: [
-            'Appliances ran together, so the power at that moment was high',
-            'The connection allows at most about 17 kVA at one moment',
-          ],
+          options: ['The yearly kWh decides what the main fuse can carry', 'Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment', 'A modest yearly total rules out a high peak'],
+          answers: ['Appliances ran together, so the power at that moment was high', 'The connection allows at most about 17 kVA at one moment'],
           why: 'A fuse reacts to the power at one moment, not to the yearly total. A modest total can hide a high peak.',
         },
       ],
@@ -322,18 +314,8 @@ export default {
         {
           q: 'A neighbourhood goes off gas. Which of these push its evening peak up? Tick all that apply.',
           kind: 'all',
-          options: [
-            'Heat pumps that run together on a cold evening',
-            'Cars that charge after work at 11 kW a car',
-            'Many households cooking at 18:00',
-            'Panels that feed back at noon',
-            'Smart charging that spreads cars over the night',
-          ],
-          answers: [
-            'Heat pumps that run together on a cold evening',
-            'Cars that charge after work at 11 kW a car',
-            'Many households cooking at 18:00',
-          ],
+          options: ['Panels that feed back at noon', 'Heat pumps that run together on a cold evening', 'Cars that charge after work at 11 kW a car', 'Many households cooking at 18:00', 'Smart charging that spreads cars over the night'],
+          answers: ['Heat pumps that run together on a cold evening', 'Cars that charge after work at 11 kW a car', 'Many households cooking at 18:00'],
           why: 'Heat pumps, evening charging and cooking all land in the same evening hours. Panels make a peak at noon, in the other direction, and smart charging lowers the evening peak.',
         },
       ],
@@ -517,18 +499,8 @@ export default {
         {
           q: 'On a sunny afternoon, solar roofs feed back along a long LV cable. Which of these push the voltage at the far end higher? Tick all that apply.',
           kind: 'all',
-          options: [
-            'More roofs on the cable feeding back at the same time',
-            'A transformer set one tap step higher',
-            'A longer cable to the last home',
-            'Homes on the cable using more of their own power at noon',
-            'An extra cable next to the old one',
-          ],
-          answers: [
-            'More roofs on the cable feeding back at the same time',
-            'A transformer set one tap step higher',
-            'A longer cable to the last home',
-          ],
+          options: ['More roofs on the cable feeding back at the same time', 'Homes on the cable using more of their own power at noon', 'An extra cable next to the old one', 'A transformer set one tap step higher', 'A longer cable to the last home'],
+          answers: ['More roofs on the cable feeding back at the same time', 'A transformer set one tap step higher', 'A longer cable to the last home'],
           why: 'More feed-in, a higher tap and a longer cable all raise the far end. Homes that use their own power send less back, and an extra cable lowers the resistance.',
         },
       ],
@@ -714,20 +686,8 @@ export default {
         {
           q: 'Which of these can make a load duration curve misleading? Tick all that apply.',
           kind: 'all',
-          options: [
-            'A mild winter that hides the real peak',
-            'Switching after a fault that puts extra customers on the station for a week',
-            'Missing quarter-hours or a wrongly set meter',
-            'Customers who have not yet used their contracted capacity',
-            'The peak sitting on the left of the curve',
-            'Sorting the values from high to low',
-          ],
-          answers: [
-            'A mild winter that hides the real peak',
-            'Switching after a fault that puts extra customers on the station for a week',
-            'Missing quarter-hours or a wrongly set meter',
-            'Customers who have not yet used their contracted capacity',
-          ],
+          options: ['The peak sitting on the left of the curve', 'A mild winter that hides the real peak', 'Switching after a fault that puts extra customers on the station for a week', 'Missing quarter-hours or a wrongly set meter', 'Sorting the values from high to low', 'Customers who have not yet used their contracted capacity'],
+          answers: ['A mild winter that hides the real peak', 'Switching after a fault that puts extra customers on the station for a week', 'Missing quarter-hours or a wrongly set meter', 'Customers who have not yet used their contracted capacity'],
           why: 'A mild winter, switching, missing data and unused promised capacity all make the measured curve differ from the real one. The sorting and the peak on the left are just how the curve is drawn.',
         },
         {
@@ -898,18 +858,8 @@ export default {
         {
           q: 'In the Netherlands, which statements about the medium-voltage grid are true? Tick all that apply.',
           kind: 'all',
-          options: [
-            'It runs from the substations through towns and villages to the street stations',
-            'Large customers such as factories and greenhouses can connect to it directly',
-            'The regional grid operators run it',
-            'Homes connect to it directly',
-            'TenneT runs it',
-          ],
-          answers: [
-            'It runs from the substations through towns and villages to the street stations',
-            'Large customers such as factories and greenhouses can connect to it directly',
-            'The regional grid operators run it',
-          ],
+          options: ['Homes connect to it directly', 'It runs from the substations through towns and villages to the street stations', 'Large customers such as factories and greenhouses can connect to it directly', 'TenneT runs it', 'The regional grid operators run it'],
+          answers: ['It runs from the substations through towns and villages to the street stations', 'Large customers such as factories and greenhouses can connect to it directly', 'The regional grid operators run it'],
           why: 'MV carries power from the substations to the street stations and to large customers, and the regional operators run it. Homes sit on the low-voltage cables, and TenneT runs 110 kV and higher.',
         },
       ],
@@ -1035,18 +985,8 @@ export default {
         {
           q: 'After a fault on an MV cable, which of these shorten the time customers are without power? Tick all that apply.',
           kind: 'all',
-          options: [
-            'A ring with a normally open point that can be switched',
-            'Remote control of that switch, so nobody has to drive to the station first',
-            'Fault indicators that show which section the fault current passed',
-            'A thicker LV cable in the streets',
-            'A larger transformer in the distribution substations',
-          ],
-          answers: [
-            'A ring with a normally open point that can be switched',
-            'Remote control of that switch, so nobody has to drive to the station first',
-            'Fault indicators that show which section the fault current passed',
-          ],
+          options: ['A ring with a normally open point that can be switched', 'Remote control of that switch, so nobody has to drive to the station first', 'A thicker LV cable in the streets', 'A larger transformer in the distribution substations', 'Fault indicators that show which section the fault current passed'],
+          answers: ['A ring with a normally open point that can be switched', 'Remote control of that switch, so nobody has to drive to the station first', 'Fault indicators that show which section the fault current passed'],
           why: 'Restoring supply is about finding the faulty section and switching around it quickly. The size of the LV cable or the transformer does not change that.',
         },
       ],
@@ -1181,18 +1121,8 @@ export default {
         {
           q: 'On a sunny Sunday Dutch solar generates more than the country uses, and the imbalance price turns negative. Which statements are right? Tick all that apply.',
           kind: 'all',
-          options: [
-            'TenneT calls on reserves to turn generation down',
-            'A negative price pays parties to consume more or generate less',
-            'In an area full of solar parks, a battery that charges at midday takes load off the busy cable',
-            'The frequency across Europe drops sharply',
-            'A battery charging at full power at 18:00 in an area with an evening peak helps the local grid',
-          ],
-          answers: [
-            'TenneT calls on reserves to turn generation down',
-            'A negative price pays parties to consume more or generate less',
-            'In an area full of solar parks, a battery that charges at midday takes load off the busy cable',
-          ],
+          options: ['TenneT calls on reserves to turn generation down', 'A negative price pays parties to consume more or generate less', 'The frequency across Europe drops sharply', 'In an area full of solar parks, a battery that charges at midday takes load off the busy cable', 'A battery charging at full power at 18:00 in an area with an evening peak helps the local grid'],
+          answers: ['TenneT calls on reserves to turn generation down', 'A negative price pays parties to consume more or generate less', 'In an area full of solar parks, a battery that charges at midday takes load off the busy cable'],
           why: 'A national surplus is met with reserves and a negative price. The frequency barely moves, because the surplus spreads over the whole European grid. Locally the moment decides: charging at midday relieves a solar area, charging at 18:00 into an evening peak makes it worse.',
         },
       ],
@@ -1346,18 +1276,8 @@ export default {
         {
           q: 'A 200 MW electric boiler wants to connect in an area where the nearest 380 kV station is full for eight years. Which of these can still be worth exploring? Tick all that apply.',
           kind: 'all',
-          options: [
-            'Connecting at the 380 kV station in phases, with a contract that may be curtailed in busy hours',
-            'A hybrid set-up: boilers when there is a lot of wind, gas as back-up',
-            'Agreeing who leads the talks with TenneT',
-            'A longer MV cable from the regional grid alone',
-            'Waiting eight years and doing nothing until then',
-          ],
-          answers: [
-            'Connecting at the 380 kV station in phases, with a contract that may be curtailed in busy hours',
-            'A hybrid set-up: boilers when there is a lot of wind, gas as back-up',
-            'Agreeing who leads the talks with TenneT',
-          ],
+          options: ['Connecting at the 380 kV station in phases, with a contract that may be curtailed in busy hours', 'A longer MV cable from the regional grid alone', 'A hybrid set-up: boilers when there is a lot of wind, gas as back-up', 'Waiting eight years and doing nothing until then', 'Agreeing who leads the talks with TenneT'],
+          answers: ['Connecting at the 380 kV station in phases, with a contract that may be curtailed in busy hours', 'A hybrid set-up: boilers when there is a lot of wind, gas as back-up', 'Agreeing who leads the talks with TenneT'],
           why: 'The limit is at TenneT, so an MV cable does not help, and doing nothing wastes the years. Phasing, a hybrid set-up and clear leadership turn the eight years into a stepwise plan.',
         },
       ],
@@ -1479,18 +1399,8 @@ export default {
         {
           q: 'A resident calls a regional grid operator with five requests. Which of them are the operator’s job? Tick all that apply.',
           kind: 'all',
-          options: [
-            'A new house needs a connection',
-            'A street lost power after a digger hit a cable',
-            'An old cable in the street is due for replacement before it fails',
-            'The resident wants a cheaper price per kWh',
-            'The resident wants a fixed-price contract for two years',
-          ],
-          answers: [
-            'A new house needs a connection',
-            'A street lost power after a digger hit a cable',
-            'An old cable in the street is due for replacement before it fails',
-          ],
+          options: ['A new house needs a connection', 'The resident wants a cheaper price per kWh', 'A street lost power after a digger hit a cable', 'An old cable in the street is due for replacement before it fails', 'The resident wants a fixed-price contract for two years'],
+          answers: ['A new house needs a connection', 'A street lost power after a digger hit a cable', 'An old cable in the street is due for replacement before it fails'],
           why: 'Connecting customers, restoring outages and maintaining the grid are operator tasks. The price per kWh and the contract are for the energy supplier, which sells the energy and which you choose yourself.',
         },
         {
@@ -1647,13 +1557,7 @@ export default {
         {
           q: 'A regional operator brings forward five ideas. Which can it introduce itself, without a change of the code? Tick all that apply.',
           kind: 'all',
-          options: [
-            'A new internal checklist to handle applications faster',
-            'An internal agreement on how the work is planned',
-            'A new kind of transport contract that the code does not know',
-            'A different order in the queue than the code and the prioritisation framework give',
-            'A different tariff structure than the one in the Electricity Tariff Code 2026',
-          ],
+          options: ['A new internal checklist to handle applications faster', 'A new kind of transport contract that the code does not know', 'A different order in the queue than the code and the prioritisation framework give', 'A different tariff structure than the one in the Electricity Tariff Code 2026', 'An internal agreement on how the work is planned'],
           answers: ['A new internal checklist to handle applications faster', 'An internal agreement on how the work is planned'],
           why: 'Internal agreements and ways of working are the operator’s own to change. A new kind of contract, a different queue order and another tariff structure all sit in the codes, so they need a code change.',
         },
@@ -1792,18 +1696,8 @@ export default {
         {
           q: 'In a congested area, with which of these customers can the operator ask for part of the CTC back under use it or lose it? Tick all that apply.',
           kind: 'all',
-          options: [
-            'A warehouse that used at most half of its CTC over twelve months',
-            'A plant that left 1 MW or more of its CTC unused over twelve months',
-            'A customer connected for twenty years that used at most half of its CTC over twelve months',
-            'A hospital that used a third of its CTC',
-            'A distribution centre that used about 80% of its CTC over twelve months',
-          ],
-          answers: [
-            'A warehouse that used at most half of its CTC over twelve months',
-            'A plant that left 1 MW or more of its CTC unused over twelve months',
-            'A customer connected for twenty years that used at most half of its CTC over twelve months',
-          ],
+          options: ['A hospital that used a third of its CTC', 'A warehouse that used at most half of its CTC over twelve months', 'A distribution centre that used about 80% of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
+          answers: ['A warehouse that used at most half of its CTC over twelve months', 'A plant that left 1 MW or more of its CTC unused over twelve months', 'A customer connected for twenty years that used at most half of its CTC over twelve months'],
           why: 'The criterion is at most half over twelve months, or 1 MW or more unused, and since 2026 it also covers existing customers. Hospitals, among others, are exempt, and a customer that really uses its CTC has nothing to give back.',
         },
         {
@@ -1935,13 +1829,7 @@ export default {
         {
           q: 'Which of these does the allowed revenue of a regional grid operator have to cover? Tick all that apply.',
           kind: 'all',
-          options: [
-            'Running the business',
-            'Depreciation of the grid',
-            'A reasonable return on the money invested',
-            'The energy that customers buy from their supplier',
-            'The supplier’s margin on the energy it sells',
-          ],
+          options: ['Running the business', 'The energy that customers buy from their supplier', 'The supplier’s margin on the energy it sells', 'Depreciation of the grid', 'A reasonable return on the money invested'],
           answers: ['Running the business', 'Depreciation of the grid', 'A reasonable return on the money invested'],
           why: 'The revenue covers efficient costs: running the business, depreciation of the grid and a reasonable return, so the operator can borrow and invest. Energy is bought from the supplier and sits on a separate bill.',
         },
@@ -2153,17 +2041,8 @@ export default {
         {
           q: 'In a rural area a wind farm and a new charging hub share a substation. Tick every situation that is grid congestion.',
           kind: 'all',
-          options: [
-            'On a windy night the wind farm wants to feed in more than the cable can safely carry',
-            'In the evening peak the charging hub wants more power than the substation can safely carry',
-            'The substation is loaded to about 60% at its busiest moment of the year',
-            'A neighbourhood loses power for an hour after a cable fault',
-            'The grid frequency drifts a little away from 50 Hz for a few minutes',
-          ],
-          answers: [
-            'On a windy night the wind farm wants to feed in more than the cable can safely carry',
-            'In the evening peak the charging hub wants more power than the substation can safely carry',
-          ],
+          options: ['On a windy night the wind farm wants to feed in more than the cable can safely carry', 'The substation is loaded to about 60% at its busiest moment of the year', 'A neighbourhood loses power for an hour after a cable fault', 'The grid frequency drifts a little away from 50 Hz for a few minutes', 'In the evening peak the charging hub wants more power than the substation can safely carry'],
+          answers: ['On a windy night the wind farm wants to feed in more than the cable can safely carry', 'In the evening peak the charging hub wants more power than the substation can safely carry'],
           why: 'Congestion is demand above what part of the grid can safely carry at peak moments, on the feed-in side (the wind farm) or the consumption side (the hub). A substation at 60% has room, and an outage after a fault or a drifting frequency is a different problem from demand above what the grid can carry.',
         },
         {
@@ -2328,18 +2207,8 @@ export default {
         {
           q: 'On the capacity map a station area is red for offtake and green for feed-in. Tick every statement that can be true for that area.',
           kind: 'all',
-          options: [
-            'New or bigger offtake connections with firm transport are not available there',
-            'The cables in the area are not overloaded today',
-            'Some streets in the area still have room on their local grid',
-            'A fault at the station explains the red colour',
-            'New solar parks are refused feed-in because the area is red',
-          ],
-          answers: [
-            'New or bigger offtake connections with firm transport are not available there',
-            'The cables in the area are not overloaded today',
-            'Some streets in the area still have room on their local grid',
-          ],
+          options: ['New or bigger offtake connections with firm transport are not available there', 'A fault at the station explains the red colour', 'The cables in the area are not overloaded today', 'Some streets in the area still have room on their local grid', 'New solar parks are refused feed-in because the area is red'],
+          answers: ['New or bigger offtake connections with firm transport are not available there', 'The cables in the area are not overloaded today', 'Some streets in the area still have room on their local grid'],
           why: 'Red for offtake means transport scarcity: an expected shortfall, so no new firm offtake, even when cables are not overloaded today and some streets have room. The map shows offtake and feed-in separately, so green for feed-in means no refusal there, and red is no sign of a fault.',
         },
         {
@@ -2474,18 +2343,8 @@ export default {
         {
           q: 'Three companies on one estate are considering a group transport agreement with the operator. Tick every statement about it that is true.',
           kind: 'all',
-          options: [
-            'They sign one transport contract with the grid operator together',
-            'They share the contracted capacity among themselves',
-            'From 1 January 2027 grid operators must offer it',
-            'The group is given the sum of its separate applications',
-            'The companies keep separate contracts of their own with the operator',
-          ],
-          answers: [
-            'They sign one transport contract with the grid operator together',
-            'They share the contracted capacity among themselves',
-            'From 1 January 2027 grid operators must offer it',
-          ],
+          options: ['They sign one transport contract with the grid operator together', 'The group is given the sum of its separate applications', 'They share the contracted capacity among themselves', 'The companies keep separate contracts of their own with the operator', 'From 1 January 2027 grid operators must offer it'],
+          answers: ['They sign one transport contract with the grid operator together', 'They share the contracted capacity among themselves', 'From 1 January 2027 grid operators must offer it'],
           why: 'A group transport agreement is one contract that the group shares among itself, and operators must offer it from 1 January 2027. Because the peaks do not coincide, the group needs less than the sum of the separate applications, and the companies do not keep separate contracts of their own.',
         },
         {
@@ -2629,18 +2488,8 @@ export default {
         {
           q: 'On a sunny afternoon a rural area has many solar parks on a grid that was built for few users. Tick every statement that can be true.',
           kind: 'all',
-          options: [
-            'Power flows from the neighbourhoods up towards the high-voltage grid',
-            'The thin grid in the countryside limits how much the parks can feed in',
-            'The Netherlands generates more than it uses at that moment',
-            'The annual use of electricity has risen sharply since 2015',
-            'Heat pumps are the main reason the cables are full at that moment',
-          ],
-          answers: [
-            'Power flows from the neighbourhoods up towards the high-voltage grid',
-            'The thin grid in the countryside limits how much the parks can feed in',
-            'The Netherlands generates more than it uses at that moment',
-          ],
+          options: ['Power flows from the neighbourhoods up towards the high-voltage grid', 'The thin grid in the countryside limits how much the parks can feed in', 'The annual use of electricity has risen sharply since 2015', 'The Netherlands generates more than it uses at that moment', 'Heat pumps are the main reason the cables are full at that moment'],
+          answers: ['Power flows from the neighbourhoods up towards the high-voltage grid', 'The thin grid in the countryside limits how much the parks can feed in', 'The Netherlands generates more than it uses at that moment'],
           why: 'On sunny afternoons generation can exceed use, power flows the wrong way, up towards the high-voltage grid, and solar parks in thin rural grids hit the limit. Annual use has stayed flat since 2015, and heat pumps peak on cold evenings, not on sunny afternoons.',
         },
         {
