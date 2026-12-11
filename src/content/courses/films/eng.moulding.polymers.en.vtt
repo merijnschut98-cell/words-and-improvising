@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.835 --> 00:00:03.447
+Every plastic belongs to one of two families,
+
+2
+00:00:03.645 --> 00:00:06.617
+and the family tells the setter how the material behaves.
+
+3
+00:00:07.388 --> 00:00:10.314
+How it softens, how it sets and how it shrinks.
+
+4
+00:00:11.678 --> 00:00:14.012
+In an amorphous material such as ABS,
+
+5
+00:00:14.116 --> 00:00:17.971
+PC or acrylic the long molecules stay randomly tangled together.
+
+6
+00:00:19.011 --> 00:00:20.857
+It has no sharp melting point.
+
+7
+00:00:21.623 --> 00:00:24.839
+Above the glass transition temperature it softens gradually,
+
+8
+00:00:25.013 --> 00:00:27.915
+from hard via rubbery to runny, like warm toffee.
+
+9
+00:00:28.522 --> 00:00:32.179
+For PC that is around 145 degrees.
+
+10
+00:00:32.905 --> 00:00:38.083
+That is why PC keeps its shape in boiling water, and ABS softens much earlier.
+
+11
+00:00:39.093 --> 00:00:41.531
+A semi-crystalline plastic such as PP,
+
+12
+00:00:41.601 --> 00:00:45.084
+PA or POM forms tiny ordered crystals as it cools.
+
+13
+00:00:45.846 --> 00:00:50.594
+It has a sharp melting point, about 220 degrees for PA6,
+
+14
+00:00:50.780 --> 00:00:53.102
+and sets quickly once it drops below it.
+
+15
+00:00:53.856 --> 00:00:57.954
+So it has to be injected fast, with a gate that does not freeze too early.
+
+16
+00:00:58.918 --> 00:01:02.401
+The share of the plastic that crystallises is called the crystallinity.
+
+17
+00:01:03.140 --> 00:01:06.461
+It decides stiffness, chemical resistance and shrinkage.
+
+18
+00:01:07.136 --> 00:01:09.702
+And it depends on how slowly the part cools,
+
+19
+00:01:09.853 --> 00:01:12.001
+because a warmer mould gives more crystals.
+
+20
+00:01:13.347 --> 00:01:15.936
+So the mould temperature is tied to the size.
+
+21
+00:01:16.705 --> 00:01:20.292
+A semi-crystalline part from a too-cold mould has too few crystals.
+
+22
+00:01:21.033 --> 00:01:24.504
+They form anyway, days to weeks later at room temperature.
+
+23
+00:01:25.227 --> 00:01:29.395
+Because of that post-shrinkage, parts fit at the press and not at the customer.
+
+24
+00:01:30.406 --> 00:01:33.134
+Amorphous plastics shrink less and more evenly.
+
+25
+00:01:33.845 --> 00:01:37.258
+So they meet tight tolerances more easily and can be clear.
+
+26
+00:01:37.968 --> 00:01:39.744
+Their weak spot is stress cracking.
+
+27
+00:01:40.476 --> 00:01:45.155
+Frozen-in stress plus a chemical, such as a cleaning agent, gives fine cracks.
+
+28
+00:01:46.498 --> 00:01:48.089
+The shrinkage decides the mould.
+
+29
+00:01:48.821 --> 00:01:52.943
+The mouldmaker cuts the cavity larger than the part, by the planned shrinkage.
+
+30
+00:01:53.643 --> 00:01:58.206
+A PP part of 100 millimetres shrinks about 1.5 percent,
+
+31
+00:01:58.299 --> 00:02:04.267
+so the cavity becomes 101.5 millimetres and the part comes out at 100.
+
+32
+00:02:04.992 --> 00:02:08.893
+So a mould is made for one plastic, or a family of similar grades.
+
+33
+00:02:09.946 --> 00:02:15.449
+If the customer wants the same part in ABS, which shrinks about 0.5 percent,
+
+34
+00:02:15.565 --> 00:02:18.897
+the same cavity gives roughly 101.0 millimetres.
+
+35
+00:02:19.639 --> 00:02:21.264
+That is a millimetre too long.
+
+36
+00:02:21.974 --> 00:02:25.945
+With a tolerance of 0.2 millimetres the cavity has to be changed,
+
+37
+00:02:26.095 --> 00:02:27.268
+or there is a new mould.
+
+38
+00:02:28.313 --> 00:02:30.461
+The other way round goes just as wrong.
+
+39
+00:02:31.159 --> 00:02:35.338
+Running PP in a mould for ABS gives parts about 1 percent smaller,
+
+40
+00:02:35.501 --> 00:02:38.241
+on a part of 100 millimetres a millimetre.
+
+41
+00:02:38.948 --> 00:02:42.350
+That is why a material change needs a trial and measurements,
+
+42
+00:02:42.559 --> 00:02:44.370
+never just a new bag in the hopper.
