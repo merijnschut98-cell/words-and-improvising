@@ -879,8 +879,8 @@ export default {
     },
     {
       id: 'eng.joining.bolts',
+      pictures: [{ id: 'eng.joining.bolts.classes', after: 1, alt: 'Tabel met sterkteklasse 8.8 en 10.9 met treksterkte en vloeigrens in MPa.' }],
       gist: 'De sterkteklasse geeft de treksterkte (eerste getal maal 100) en de vloeigrens; een bout bezwijkt in de draad, dus reken je met de spanningsdoorsnede.',
-      film: 'eng.joining.bolting',
       title: 'Bouten en moeren: wat je ziet en wat de cijfers betekenen',
       pre: [
         {
@@ -1022,8 +1022,8 @@ export default {
     },
     {
       id: 'eng.joining.tightening',
+      pictures: [{ id: 'eng.joining.tightening.factors', after: 0, alt: 'Tabel met de aanhaalfactor per methode: moment met geschatte wrijving, moment met gemeten wrijving en moment-hoek.' }],
       gist: 'Hoe indirecter de aandraaimethode, hoe groter de spreiding in voorspanning; de aanhaalfactor is de hoogste gedeeld door de laagste voorspanning.',
-      film: 'eng.joining.bolting',
       title: 'Aandraaimethoden en de spreiding in voorspanning',
       pre: [
         {
@@ -1096,7 +1096,7 @@ export default {
     {
       id: 'eng.joining.jointdesign',
       gist: 'Van een externe trekkracht krijgt de bout alleen het deel Φ; houd Φ laag en de restklemkracht boven nul tegen vermoeiing.',
-      film: 'eng.joining.bolting',
+      film: 'eng.joining.jointdesign',
       title: 'Boutverbindingen ontwerpen: verspanningsdriehoek en vermoeiing',
       pre: [
         {
@@ -1240,8 +1240,8 @@ export default {
     },
     {
       id: 'eng.joining.adhesives',
+      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Tabel met twee breuktypen na een trekproef: cohesieve breuk met lijm op beide delen en adhesieve breuk met één kale kant.' }],
       gist: 'Lijm hecht alleen op een schoon oppervlak, en bij een 2K-lijm moeten de delen binnen de open tijd op elkaar.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
       title: 'Lijmen in productie: voorbehandelen, doseren, uitharden',
       pre: [
@@ -1313,7 +1313,7 @@ export default {
     {
       id: 'eng.joining.rivets',
       gist: 'Bewaak zelfponsende klinknagels en clinchpunten in serie met de kracht-wegcurve, clinchen ook met de bodemdikte; grijp in op een trend voordat de grens raakt.',
-      film: 'eng.joining.bonding',
+      film: 'eng.joining.rivets',
       figure: 'eng.joining.rivet',
       title: 'Klinken en clinchen in serie: procesbewaking',
       pre: [
@@ -1385,8 +1385,8 @@ export default {
     },
     {
       id: 'eng.joining.choosejoint',
+      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'De vier vragen van een manager in een rij: welke materialen raken elkaar, wat moet los, wat kost het per jaar en hoe controleren we het in serie.' }],
       gist: 'Twee verschillende metalen in een natte omgeving geven galvanische corrosie; kies de verbinding ook op demontage en kosten per jaar.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
       title: 'Een verbindingsmethode kiezen: materialen, corrosie, demontage en kosten',
       pre: [
@@ -1459,7 +1459,7 @@ export default {
     {
       id: 'eng.joining.weldcell',
       gist: 'Met twee stations laadt de operator terwijl de robot last, en dat helpt zolang het laden niet langer duurt dan het lassen.',
-      film: 'eng.joining.production',
+      film: 'eng.joining.weldcell',
       figure: 'eng.joining.cell',
       title: 'De lasrobotcel: wat erin staat en waarom',
       pre: [
@@ -1531,7 +1531,7 @@ export default {
     {
       id: 'eng.joining.fixturing',
       gist: 'Een robot last blind, dus de naad moet binnen zo\'n halve draaddiameter liggen; een goede mal is bijna altijd goedkoper dan naadzoeken.',
-      film: 'eng.joining.production',
+      film: 'eng.joining.fixturing',
       figure: 'eng.joining.cell',
       title: 'Lasmallen, hechten en lasvolgorde tegen vervorming',
       pre: [
@@ -1602,8 +1602,8 @@ export default {
     },
     {
       id: 'eng.joining.arcon',
+      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Tabel met de vier delen van de kosten per meter las: arbeid en machine, draad, gas en stroom, met waar ze uit zijn opgebouwd.' }],
       gist: 'De bedrijfsfactor is boogbrandtijd gedeeld door betaalde tijd, en arbeid is bijna altijd de grootste post in de kosten per meter las.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
       title: 'Boogbrandtijd en de kosten van een meter las',
       pre: [
@@ -1676,8 +1676,8 @@ export default {
     },
     {
       id: 'eng.joining.weldsystem',
+      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Tabel met de uitvoeringsklasse en het deel van ISO 3834 dat erbij hoort: EXC1 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.' }],
       gist: 'Een las is achteraf maar gedeeltelijk te controleren, dus eisen normen een beheerst proces, met een lascoördinator en een ISO 3834-niveau per uitvoeringsklasse.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
       title: 'Laskwaliteit als systeem: ISO 3834, EN 1090 en de IWE',
       pre: [

@@ -879,8 +879,8 @@ export default {
     },
     {
       id: 'eng.joining.bolts',
+      pictures: [{ id: 'eng.joining.bolts.classes', after: 1, alt: 'Table of property classes 8.8 and 10.9 with their tensile strength and yield strength in MPa.' }],
       gist: 'The strength class gives tensile strength (first number times 100) and yield strength; a bolt fails in the thread, so you use the stress area.',
-      film: 'eng.joining.bolting',
       title: 'Bolts and nuts: what you see and what the numbers mean',
       pre: [
         {
@@ -1022,8 +1022,8 @@ export default {
     },
     {
       id: 'eng.joining.tightening',
+      pictures: [{ id: 'eng.joining.tightening.factors', after: 0, alt: 'Table of the tightening factor per method: torque with estimated friction, torque with measured friction and torque-angle.' }],
       gist: 'The more indirect the tightening method, the larger the spread in preload; the tightening factor is the highest preload divided by the lowest.',
-      film: 'eng.joining.bolting',
       title: 'Tightening methods and preload scatter',
       pre: [
         {
@@ -1096,7 +1096,7 @@ export default {
     {
       id: 'eng.joining.jointdesign',
       gist: 'The bolt takes only the fraction Φ of an external force; keep Φ low and residual clamp force above zero against fatigue.',
-      film: 'eng.joining.bolting',
+      film: 'eng.joining.jointdesign',
       title: 'Designing bolted joints: joint diagram and fatigue',
       pre: [
         {
@@ -1240,8 +1240,8 @@ export default {
     },
     {
       id: 'eng.joining.adhesives',
+      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Table with two fracture types after a pull test: cohesive failure with adhesive on both parts and adhesive failure with one bare side.' }],
       gist: 'Adhesive only bonds on a clean surface, and with a 2K adhesive the parts must be joined within the open time.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
       title: 'Bonding in production: preparation, dispensing, curing',
       pre: [
@@ -1313,7 +1313,7 @@ export default {
     {
       id: 'eng.joining.rivets',
       gist: 'Monitor self-piercing rivets and clinch joints in series by force-displacement curve, clinching also by bottom thickness; act on a trend before the limit.',
-      film: 'eng.joining.bonding',
+      film: 'eng.joining.rivets',
       figure: 'eng.joining.rivet',
       title: 'Riveting and clinching in series: process monitoring',
       pre: [
@@ -1385,8 +1385,8 @@ export default {
     },
     {
       id: 'eng.joining.choosejoint',
+      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'The four questions of a manager in a row: which materials touch, what must come apart, what does it cost per year and how do we check it in series.' }],
       gist: 'Two different metals in a wet environment cause galvanic corrosion; also choose the joint for disassembly and yearly cost.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
       title: 'Choosing a joining method: materials, corrosion, disassembly and cost',
       pre: [
@@ -1459,7 +1459,7 @@ export default {
     {
       id: 'eng.joining.weldcell',
       gist: 'With two stations the operator loads while the robot welds, and that helps as long as loading takes no longer than welding.',
-      film: 'eng.joining.production',
+      film: 'eng.joining.weldcell',
       figure: 'eng.joining.cell',
       title: 'The robot welding cell: what is in it and why',
       pre: [
@@ -1531,7 +1531,7 @@ export default {
     {
       id: 'eng.joining.fixturing',
       gist: 'A robot welds blind, so the seam must lie within about half a wire diameter; a good fixture is almost always cheaper than seam finding.',
-      film: 'eng.joining.production',
+      film: 'eng.joining.fixturing',
       figure: 'eng.joining.cell',
       title: 'Welding fixtures, tacking and sequence against distortion',
       pre: [
@@ -1602,8 +1602,8 @@ export default {
     },
     {
       id: 'eng.joining.arcon',
+      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Table with the four parts of the cost per metre of weld: labour and machine, wire, gas and power, with what each is built up from.' }],
       gist: 'Duty factor is arc-on time divided by paid time, and labour is almost always the biggest item in the cost per metre of weld.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
       title: 'Arc-on time and the cost of a metre of weld',
       pre: [
@@ -1676,8 +1676,8 @@ export default {
     },
     {
       id: 'eng.joining.weldsystem',
+      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Table with the execution class and the part of ISO 3834 that goes with it: EXC1 part 4, EXC2 part 3, EXC3 and EXC4 part 2.' }],
       gist: 'A weld can only partly be checked afterwards, so standards demand a controlled process: a welding coordinator and an ISO 3834 level per execution class.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
       title: 'Weld quality as a system: ISO 3834, EN 1090 and the IWE',
       pre: [
