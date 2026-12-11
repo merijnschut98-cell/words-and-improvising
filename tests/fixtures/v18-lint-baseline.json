@@ -26,8 +26,7 @@
   },
   "eng.drawings": {},
   "eng.safety": {
-    "offtopic": 36,
-    "definition": 1
+    "offtopic": 32
   },
   "eng.power": {
     "absolute": 18,
@@ -78,8 +77,7 @@
   "eng.cost": {},
   "eng.itbasics": {},
   "eng.ot": {
-    "offtopic": 31,
-    "echo": 1
+    "offtopic": 28
   },
   "eng.cyber": {},
   "eng.industry40": {},
@@ -122,7 +120,7 @@
     "offtopic": 37
   },
   "pm.lead": {
-    "offtopic": 15
+    "offtopic": 14
   },
   "pm.perform": {
     "absolute": 60,

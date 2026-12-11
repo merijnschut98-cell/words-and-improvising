@@ -118,7 +118,7 @@ export default {
         },
         {
           q: 'What does article 29 of the Arbowet, the Dutch Working Conditions Act, give employees?',
-          options: ['Refusing work that falls outside their job description', 'Stopping work in serious, immediate danger, with pay', 'Extra breaks for work under high pressure', 'Reading the employer’s annual report'],
+          options: ['Refusing work that falls outside their job description', 'Stopping work in serious, immediate danger, with pay', 'Extra breaks for work under high pressure', 'Pay for the time they spend in safety meetings'],
           answer: 'Stopping work in serious, immediate danger, with pay',
           why: 'It applies when, in their reasonable judgement, the danger is serious and immediate; they must tell their supervisor right away.',
         },
@@ -268,7 +268,7 @@ export default {
         },
         {
           q: 'Which change in a leaner organisation can remove a barrier that was never written down?',
-          options: ['Painting the walkways a brighter colour', 'Recording the shift handover on a magnetic board', 'Dropping the supervisor who checked lockouts', 'Moving the coffee machine closer to the production line'],
+          options: ['Refilling material at the line with kanban', 'Recording the shift handover on a magnetic board', 'Dropping the supervisor who checked lockouts', 'Hanging the tools on shadow boards at the line'],
           answer: 'Dropping the supervisor who checked lockouts',
           why: 'People often act as barriers without it being on paper. Staffing changes belong in the change screen.',
         },
@@ -318,7 +318,7 @@ export default {
       recall: [
         {
           q: 'Why is pressing the emergency stop not enough before reaching into a machine?',
-          options: ['It is too slow to stop a machine running at full speed', 'It can be reset or fail, and stored energy stays', 'It was not required on machines built before 2006', 'It is enough, as long as the machine is a small one'],
+          options: ['It is too slow to stop a machine running at full speed', 'It can be reset or fail, and stored energy stays', 'It does not apply to machines with a second control panel', 'It is enough, as long as the machine is a small one'],
           answer: 'It can be reset or fail, and stored energy stays',
           why: 'Isolation, a personal lock and releasing stored energy are what make the machine safe to work on.',
         },
@@ -438,7 +438,7 @@ export default {
       pre: [
         {
           q: 'Which job most likely needs a written permit to work at a factory?',
-          options: ['Welding next to a tank that held a flammable liquid', 'Checking the fluid level of a machine on the daily round', 'Walking the floor in a visitor vest with a guest', 'Updating a work instruction on the shared drive'],
+          options: ['Welding next to a tank that held a flammable liquid', 'Checking the fluid level of a machine on the daily round', 'Walking the floor in a visitor vest with a guest', 'Moving a pallet with the reach truck on the fixed route'],
           answer: 'Welding next to a tank that held a flammable liquid',
           why: 'Hot work near flammable residue is non-routine and can cause a fire or explosion, which is exactly what permits are for.',
         },
@@ -603,7 +603,7 @@ export default {
       recall: [
         {
           q: 'What does an interlocked guard do?',
-          options: ['It locks the machine room door at night', 'It warns with a buzzer when someone comes close', 'It stops the motion when opened and blocks restart', 'It counts how often the guard is opened per shift'],
+          options: ['It keeps people away, but the machine keeps running when it opens', 'It warns with a buzzer when someone comes close', 'It stops the motion when opened and blocks restart', 'It asks for a code before the machine can start'],
           answer: 'It stops the motion when opened and blocks restart',
           why: 'The safety switch acts on the machine itself, whatever the operator does.',
         },
@@ -652,7 +652,7 @@ export default {
       pre: [
         {
           q: 'A machine is safe in production, with all guards closed. When are its risks usually highest?',
-          options: ['During normal production at full speed', 'When it stands switched off at the weekend', 'When the operator takes a break', 'During setting, cleaning and fault-finding'],
+          options: ['During normal production at full speed', 'At the handover between two shifts', 'When the line runs a new product for the first time', 'During setting, cleaning and fault-finding'],
           answer: 'During setting, cleaning and fault-finding',
           why: 'Then guards are open, people are inside, and some energy may still be on.',
         },
@@ -835,7 +835,7 @@ export default {
         },
         {
           q: 'A plant adapts a machine. Which change most likely counts as a substantial modification?',
-          options: ['Raising a robot’s speed so new guards are needed', 'Swapping a worn motor for an identical one from the maker', 'Swapping a wear part for an equivalent part from another brand', 'Updating the operator manual’s layout'],
+          options: ['Raising a robot’s speed so new guards are needed', 'Swapping a worn motor for an identical one from the maker', 'Swapping a wear part for an equivalent part from another brand', 'Adding an extra sensor that logs measurements for reporting'],
           answer: 'Raising a robot’s speed so new guards are needed',
           why: 'It creates a higher risk that needs new protective measures. Like-for-like replacement does not.',
         },
@@ -1048,8 +1048,8 @@ export default {
           why: 'It measures whether the barrier against that serious risk works, before anyone gets hurt.',
         },
         {
-          q: 'What does Campbell’s law predict for a bonus tied to LTIF?',
-          options: ['LTIF becomes a more accurate measure over time', 'Serious accidents will drop faster', 'Nothing, as long as the bonus is small enough', 'Injuries get hidden; the work gets distorted'],
+          q: 'Management ties a bonus for site directors to a falling LTIF. What does Campbell’s law make most likely?',
+          options: ['LTIF becomes a more accurate measure over time', 'Serious accidents will drop faster', 'Sites will report more honestly, because LTIF now counts', 'Injuries get hidden; the work gets distorted'],
           answer: 'Injuries get hidden; the work gets distorted',
           why: 'The more a number decides rewards, the more it is corrupted and the more it bends the work it watches.',
         },

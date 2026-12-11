@@ -189,7 +189,7 @@ export default {
         },
         {
           q: 'Waarom loont een vaste naamgevingsconventie in een groep met meerdere sites?',
-          options: ['Anders kunnen de PLC’s hun data niet meer versturen', 'Dan is data van alle sites direct vergelijkbaar', 'Zo hoeft het onderhoud geen eigen systeem meer te hebben', 'Het maakt het ERP sneller bij het boeken van orders'],
+          options: ['Anders kan het onderhoud de machines niet meer aan een locatie koppelen', 'Dan is data van alle sites direct vergelijkbaar', 'Zo hoeft het onderhoud geen eigen systeem meer te hebben', 'Het maakt het inkopen van onderdelen per site goedkoper'],
           answer: 'Dan is data van alle sites direct vergelijkbaar',
           why: 'Met dezelfde lagen in dezelfde volgorde vind je overal dezelfde machine op dezelfde plek in het pad.',
         },
@@ -889,7 +889,7 @@ export default {
       recall: [
         {
           q: 'Wat betekent de A in een RACI-tabel?',
-          options: ['Assistent: helpt bij de uitvoering', 'Afwezig: hoeft niet betrokken te worden', 'Adviseur: wordt om advies gevraagd', 'Accountable: één eindverantwoordelijke'],
+          options: ['Assistent: helpt bij de uitvoering', 'Aanspreekpunt: de contactpersoon voor de klant', 'Adviseur: wordt om advies gevraagd', 'Accountable: één eindverantwoordelijke'],
           answer: 'Accountable: één eindverantwoordelijke',
           why: 'Per taak is er precies één A. Meer dan één betekent in de praktijk niemand.',
         },
@@ -972,7 +972,7 @@ export default {
         },
         {
           q: 'Een oude HMI-pc kan niet meer gepatcht worden. Welke compenserende maatregel past het best?',
-          options: ['De pc elke dag een keer volledig herstarten', 'Een nieuwere virusscanner installeren die de bouwer niet kent', 'De operator vragen voorzichtig te zijn met de pc', 'Een eigen netwerkzone met alleen het nodige verkeer'],
+          options: ['De pc elke dag een keer volledig herstarten', 'Een nieuwere virusscanner installeren die de bouwer niet kent', 'Alleen de wachtwoorden van de gebruikers sterker maken', 'Een eigen netwerkzone met alleen het nodige verkeer'],
           answer: 'Een eigen netwerkzone met alleen het nodige verkeer',
           why: 'Afschermen maakt het lek moeilijk bereikbaar. Een onbekende virusscanner kan de bedieningssoftware zelf verstoren.',
         },
@@ -1125,8 +1125,8 @@ export default {
         },
         {
           q: 'Een fabriek betaalt OT-vervangingen nu uit losse projecten. Waarom is een levenscyclusbudget nodig voor OT?',
-          options: ['Omdat OT-systemen na tien jaar vervangen moeten worden', 'Omdat vervanging anders in pieken komt, na storingen', 'Omdat de verzekeraar een vast bedrag per machine eist', 'Omdat het de licenties van het MES en de historian betaalt'],
-          answer: 'Omdat vervanging anders in pieken komt, na storingen',
+          options: ['Omdat OT-systemen na tien jaar vervangen moeten worden', 'Omdat de kosten anders in pieken komen, na storingen', 'Omdat de verzekeraar een vast bedrag per machine eist', 'Omdat het de licenties van het MES en de historian betaalt'],
+          answer: 'Omdat de kosten anders in pieken komen, na storingen',
           why: 'OT gaat lang mee; zonder jaarlijkse reservering staat er ineens een grote rekening, en meestal op het slechtste moment.',
         },
       ],
