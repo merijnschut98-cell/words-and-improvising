@@ -4,6 +4,7 @@
 // peel button, a table of what a peel test and an ultrasonic check show for a good and a suspect weld, and a grid of the weld lobe by current with and without zinc.
 // Film split of the bolting family (11 Dec 2026): a table of the property classes and a table of the tightening factor per method.
 // Film split of the bonding family (11 Dec 2026): a table of the two fracture types of a pulled lap joint and the four questions a manager asks.
+// Film split of the production family (11 Dec 2026): a table of the four parts of the cost of a metre of weld and a table of the execution class against the ISO 3834 part.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -82,6 +83,29 @@ export default {
       { label: L('what must come apart', 'wat moet los') },
       { label: L('what does it cost per year', 'wat kost het per jaar') },
       { label: L('how do we check it in series', 'hoe controleren we het in serie') },
+    ],
+  },
+
+  // arcon: the four parts of the cost of a metre of weld
+  'eng.joining.arcon.costparts': {
+    kind: 'table',
+    head: [L('Part', 'Deel'), L('per metre of weld', 'per meter las')],
+    rows: [
+      [L('Labour and machine', 'Arbeid en machine'), L('arc time per metre divided by the operating factor, times the hourly rate', 'boogtijd per meter gedeeld door de bedrijfsfactor, maal het uurtarief')],
+      [L('Wire', 'Draad'), L('weld metal per metre divided by the deposition efficiency', 'lasmetaal per meter gedeeld door het neersmeltrendement')],
+      [L('Gas', 'Gas'), L('litres per minute times minutes of arc time', 'liters per minuut maal minuten boogtijd')],
+      [L('Power', 'Stroom'), L('usually the smallest item', 'meestal de kleinste post')],
+    ],
+  },
+
+  // weldsystem: which ISO 3834 part an execution class asks for
+  'eng.joining.weldsystem.classes': {
+    kind: 'table',
+    head: [L('Execution class', 'Uitvoeringsklasse'), L('ISO 3834', 'ISO 3834')],
+    rows: [
+      [L('EXC1', 'EXC1'), L('part 4', 'deel 4')],
+      [L('EXC2', 'EXC2'), L('part 3', 'deel 3')],
+      [L('EXC3 and EXC4', 'EXC3 en EXC4'), L('part 2', 'deel 2')],
     ],
   },
 };

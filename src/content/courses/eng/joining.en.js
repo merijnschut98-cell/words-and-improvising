@@ -1459,8 +1459,8 @@ export default {
     {
       id: 'eng.joining.weldcell',
       gist: 'With two stations the operator loads while the robot welds, and that helps as long as loading takes no longer than welding.',
+      film: 'eng.joining.weldcell',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'The robot welding cell: what is in it and why',
       pre: [
         {
@@ -1531,8 +1531,8 @@ export default {
     {
       id: 'eng.joining.fixturing',
       gist: 'A robot welds blind, so the seam must lie within about half a wire diameter; a good fixture is almost always cheaper than seam finding.',
+      film: 'eng.joining.fixturing',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'Welding fixtures, tacking and sequence against distortion',
       pre: [
         {
@@ -1602,9 +1602,9 @@ export default {
     },
     {
       id: 'eng.joining.arcon',
+      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Table with the four parts of the cost per metre of weld: labour and machine, wire, gas and power, with what each is built up from.' }],
       gist: 'Duty factor is arc-on time divided by paid time, and labour is almost always the biggest item in the cost per metre of weld.',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'Arc-on time and the cost of a metre of weld',
       pre: [
         {
@@ -1676,9 +1676,9 @@ export default {
     },
     {
       id: 'eng.joining.weldsystem',
+      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Table with the execution class and the part of ISO 3834 that goes with it: EXC1 part 4, EXC2 part 3, EXC3 and EXC4 part 2.' }],
       gist: 'A weld can only partly be checked afterwards, so standards demand a controlled process: a welding coordinator and an ISO 3834 level per execution class.',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'Weld quality as a system: ISO 3834, EN 1090 and the IWE',
       pre: [
         {

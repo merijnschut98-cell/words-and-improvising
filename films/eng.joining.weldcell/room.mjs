@@ -1,43 +1,29 @@
-// Dev tool, not shipped. Builds the explainer film "De lasrobotcel / The
-// welding robot cell" for the topic Lassen in productie of Lassen en verbinden
-// (weldcell L1, fixturing L2, arcon L3, weldsystem L4).
-//
-//   node films/eng.joining.production/build.mjs            build the page
-//   node films/eng.joining.production/build.mjs --audit    build, then report pace, terms and geometry
-//
-// Writes src/content/courses/films/eng.joining.production.html: one offline
-// page with the anatomy kit, the stage script and the player inlined.
-// Storyboard: docs/superpowers/plans/2026-11-07-v14-explainer-films.md, section
-// 3. The world is the cell of the figure eng.joining.cell (same layout, same
-// numbers): a six-axis robot on a pedestal, a two-station turntable positioner
-// with a welding screen and a fixture on each half, the power source and wire
-// drum, a torch cleaning station, a fume hood, the fence with a light curtain
-// at the loading side, the controller with its teach pendant outside, and the
-// operator at the loading side. The robot arm, the stations, the screen, the
-// arc and the fumes are drawn per frame by stage.js; the charts (the cycle
-// timeline, seam finding, the beam and its shrinkage, a day of arc time, the
-// cost of a metre, the paper chain) are cards in stage space over it.
-//
-// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it
-// lives somewhere else on your machine.
+// Dev tool, not shipped. The room of the welding-cell films: the cell of the figure eng.joining.cell (same layout, same
+// numbers): a six-axis robot on a pedestal, a two-station turntable positioner with a welding screen and a fixture on
+// each half, the power source and wire drum, a torch cleaning station, a fume hood, the fence with a light curtain at the
+// loading side, the controller with its teach pendant outside, and the operator at the loading side. The robot arm, the
+// stations, the screen, the arc and the fumes are drawn per frame by the stage; the charts (the cycle timeline, seam
+// finding, the beam and its shrinkage) are cards in stage space over it. Film split (11 Dec 2026, plan
+// docs/superpowers/plans/2026-12-11-film-split-design.md): the old family film "De lasrobotcel" is split into one film
+// per lesson, and its page is retired (it had no video). This room keeps the model (asserted against the worked examples
+// of the lessons), the static drawing and the HUD pieces; stage-lib.js keeps the stage library; the films
+// eng.joining.weldcell and eng.joining.fixturing import both and compose their own scenes. The kit comes from the
+// anatomy skill; point ANATOMY_SKILL at its folder if it lives somewhere else on your machine.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { defineFilm, auditReport, resolveFilm, allLessons } from '../_kit/build-film.mjs';
-import { beatStarts, wordsOf, minSceneDur } from '../_kit/timeline.mjs';
 
-const SKILL = process.env.ANATOMY_SKILL
+export const SKILL = process.env.ANATOMY_SKILL
   ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
-const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
+export const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 const A = await import(pathToFileURL(join(SKILL, 'kit/audit.mjs')).href);
-const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
-const HERE = dirname(fileURLToPath(import.meta.url));
+export const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
+export const HERE = dirname(fileURLToPath(import.meta.url));
 
 // ---------------------------------------------------------------- the model
-// Asserted against the worked examples of the lessons (the build fails if a
-// value drifts). The {n:...} numbers in captions and narration are then checked
-// against the Dutch lesson text by defineFilm.
+// Asserted against the worked examples of the lessons (the build fails if a value drifts). The captions' {n:...}
+// numbers are then checked against the Dutch lesson text by defineFilm.
 const assert = (ok, what) => { if (!ok) throw new Error(`model: ${what}`); };
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol;
 // weldcell (example): weld 6 min, load 4 min, table turn 0,3 min
@@ -58,26 +44,6 @@ assert(near(SEAM.tol, 0.6), '1,2 mm wire: ±0,6 mm');
 const BEAM = { len: 2, welds: 6, short: 3, after: 1 };
 BEAM.perWeld = BEAM.short / BEAM.welds;
 assert(near(BEAM.perWeld, 0.5), '3 mm / 6 welds = 0,5 mm per weld');
-// arcon: a5 fillet 196 g/m at 5 kg/h → 2,4 min arc per metre; hand and robot cost
-const COST = { g: 196, rate: 5, hand: { bf: 0.3, eur: 60 }, robot: { bf: 0.7, eur: 90 }, low: 0.4, wire: { price: 2.5, eff: 0.95 } };
-COST.arc = Math.round(((COST.g / 1000) / COST.rate) * 60 * 10) / 10;
-COST.handM = (COST.arc / COST.hand.bf) * (COST.hand.eur / 60);
-COST.robotM = (COST.arc / COST.robot.bf) * (COST.robot.eur / 60);
-COST.lowM = (COST.arc / COST.low) * (COST.robot.eur / 60);
-COST.wireM = ((COST.g / 1000) / COST.wire.eff) * COST.wire.price;
-COST.even = (COST.arc * (COST.robot.eur / 60)) / COST.handM;
-assert(near(COST.arc, 2.4), '196 g at 5 kg/h ≈ 2,4 min');
-assert(near(COST.handM, 8) && near(Math.round(COST.robotM * 100) / 100, 5.14), 'hand € 8,00, robot € 5,14');
-assert(near(COST.lowM, 9) && near(COST.even, 0.45) && near(Math.round(COST.wireM * 100) / 100, 0.52), 'robot at 40 % € 9,00; break-even 45 %; wire € 0,52');
-// arcon (recall): 60 % duty cycle at 300 A is 6 of every 10 minutes
-const DUTY = { pct: 60, amp: 300 };
-assert(near((DUTY.pct / 100) * 10, 6), '60 % of 10 min = 6 min');
-// weldsystem (example): 14 welders, each certificate confirmed every 6 months → 28 a year
-const SYS = { welders: 14, months: 6 };
-SYS.year = SYS.welders * (12 / SYS.months);
-assert(SYS.year === 28, '14 × 2 = 28');
-const EXC = { 1: 4, 2: 3, 3: 2, 4: 2 }; // EN 1090-2: execution class → ISO 3834 part
-
 // ---------------------------------------------------------------- the world (units of 10 mm, z up, +y toward the loading side)
 const W = 640;
 const H = 400;
@@ -389,11 +355,7 @@ const hud = [
   g('cycleC', [g('cycleBase'), cueSlot('one', 'cycleOne'), cueSlot('two', 'cycleTwo'), g('cycleText')].join('')),
   g('seamC', [g('seamBase'), cueSlot('tol', 'seamTol'), cueSlot('touch', 'seamTouch'), cueSlot('track', 'seamTrack')].join('')),
   g('beamC', [g('beamBase'), cueSlot('tack', 'beamTack'), cueSlot('seq', 'beamSeq'), cueSlot('shrink', 'beamShrink'), cueSlot('preset', 'beamPreset')].join('')),
-  g('dayC', [g('dayBase'), cueSlot('arcon', 'dayArc'), cueSlot('bf', 'dayBf')].join('')),
-  g('dutyC', cueSlot('duty', 'dutyBody')),
-  g('dataC', cueSlot('wdata', 'dataBody')),
-  g('costC', [g('costBase'), cueSlot('cost', 'costBars'), cueSlot('eff', 'costWire'), cueSlot('even', 'costEven')].join('')),
-  g('sysC', [g('sysBase'), cueSlot('iso', 'sysIso'), cueSlot('ce', 'sysCe'), cueSlot('nb', 'sysNb'), cueSlot('fpc', 'sysFpc'), cueSlot('iwe', 'sysIwe')].join('')),
+  g('listC', cueSlot('list', 'listBody')),
 ].join('');
 // Page weight (as in the moulding-machine film): the kit's rounded bevels and
 // many-sided cylinders leave runs of points a fraction of a unit apart; drop a
@@ -414,7 +376,6 @@ const slim = (s) => s.replace(/ d="([^"]*)"/g, (m, d) => {
   return ` d="${out.join('')}"`;
 });
 const svg = slim(`<svg class="iso-svg fp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="">${g('world', world)}${g('hud', hud)}</svg>`);
-
 // ---------------------------------------------------------------- cameras: [cx, cy, w] per beat
 const cam = (p, w, s = [W / 2, H / 2]) => { const [x, y] = at(p); const kk = w / W; return [Math.round((x + (W / 2 - s[0]) * kk) * 10) / 10, Math.round((y + (H / 2 - s[1]) * kk) * 10) / 10, w]; };
 const WIDE = cam([-14, -4, 50], 640);
@@ -428,223 +389,8 @@ const FUMEV = cam([40, -50, 90], 420);
 const CURTV = cam([-10, 60, 50], 440);
 const TORCHV = cam([0, 0, 70], 240);
 const ARCV = cam([22, -8, 84], 200);
-const C = { W, H, KS, TC, TR, TZ, PED, SH_Z, LINK, TOOL, HOME, CLEAN, FUME, FIXT, BARS, BAR_H, JOINTS, CLAMPS, CELL, SEAM, BEAM, COST, DUTY, SYS, EXC };
-C.KEYS = [
-  [WIDE, ROBOTV, FEEDV, PENDV], // s1 what is in the cell
-  [STATV, TABLEV, WIDE, WIDE, WIDE], // s2 two stations
-  [CLEANV, FUMEV, CURTV], // s3 clean, extracted, safe
-  [TORCHV, WIDE, WIDE], // s4 finding the seam
-  [WIDE, WIDE, WIDE, WIDE], // s5 taming shrinkage
-  [ARCV, WIDE, WIDE, WIDE], // s6 arc-on time: opens on the arc
-  [ARCV, WIDE, WIDE, WIDE], // s7 a metre of weld: opens on the arc
-  [WIDE, WIDE, WIDE, WIDE], // s8 the system
-];
-
-// ---------------------------------------------------------------- the film
-const WC = 'eng.joining.weldcell';
-const FI = 'eng.joining.fixturing';
-const AO = 'eng.joining.arcon';
-const WS = 'eng.joining.weldsystem';
-const spec = {
-  id: 'eng.joining.production',
-  title: { nl: 'De lasrobotcel', en: 'The welding robot cell' },
-  lessons: [WC, FI, AO, WS],
-  scenes: [
-    {
-      // v14b: the Basis "how it works" opening, scenes 1–3
-      id: 's1', lesson: WC, level: 1, still: 0.5, title: { nl: 'Wat er in de cel staat', en: 'What is in the cell' },
-      beats: [
-        { nl: 'Een lasrobotcel: een afgeschermde ruimte waarin een robot last.', en: 'A robot welding cell: a guarded space in which a robot welds.', cues: ['fence'] },
-        { nl: 'Het hart: een robotarm met zes assen, met een MAG-toorts op de pols.', en: 'At its heart: a six-axis robot arm, with a MAG torch on its wrist.', cues: ['robot', 'torch'] },
-        { nl: 'De stroombron levert de stroom; de draadaanvoer duwt draad van het vat naar de toorts.', en: 'The power source delivers the current; the wire feeder pushes wire from the drum to the torch.', cues: ['feed'] },
-        { nl: 'De robot volgt een programma: punten, met per las de draadsnelheid en lassnelheid.', en: 'The robot follows a program: points, with the wire feed speed and travel speed per weld.', cues: ['pendant', 'prog'] },
-      ],
-    },
-    {
-      id: 's2', lesson: WC, level: 1, still: 0.5, title: { nl: 'Twee stations', en: 'Two stations' },
-      beats: [
-        { nl: 'Het werkstuk zit in een {t:Lasmal|lasmal}: aanslagen en klemmen houden elk deel op zijn plek.', en: 'The workpiece sits in a {t:Welding fixture|welding fixture}: stops and clamps hold every part in place.', cue: { Lasmal: 'fixture' } },
-        { nl: 'De mal staat op een {t:Positioner|positioner}, een draaitafel met twee stations.', en: 'The fixture stands on a {t:Positioner|positioner}, a turntable with two stations.', cue: { Positioner: 'positioner' } },
-        { nl: 'Eén station: de robot wacht tijdens het laden. {n:6} + {n:4} = {n:10} minuten, {n:6} frames per uur.', en: 'One station: the robot waits while loading. {n:6} + {n:4} = {n:10} minutes, {n:6} frames an hour.', cues: ['one'] },
-        { nl: 'Twee stations: laden tijdens het lassen. {n:6} + {n:0.3} = {n:6.3} minuten, {n:9.5} per uur.', en: 'Two stations: loading while welding. {n:6} + {n:0.3} = {n:6.3} minutes, {n:9.5} an hour.', cues: ['two'] },
-        { nl: 'Zo’n {n:59}% meer met dezelfde robot. Duurt laden langer dan lassen, dan wacht de robot.', en: 'About {n:59}% more from the same robot. If loading takes longer than welding, the robot waits.', cues: ['two'] },
-      ],
-    },
-    {
-      id: 's3', lesson: WC, level: 1, still: 0.5, title: { nl: 'Schoon, afgezogen, veilig', en: 'Clean, extracted, safe' },
-      beats: [
-        { nl: 'De {t:Toortsreiniging|toortsreiniging} ruimt spatten uit het mondstuk, spuit anti-spat en knipt de draad.', en: 'The {t:Torch cleaning station|torch cleaning station} clears spatter, sprays anti-spatter and cuts the wire.', cue: { Toortsreiniging: 'clean' } },
-        { nl: '{t:Afzuiging|Afzuiging} boven de cel haalt de lasrook weg; schermen houden het uv-licht binnen.', en: '{t:Fume extraction|Fume extraction} above the cell removes the fumes; screens keep the UV light in.', cue: { Afzuiging: 'fume' } },
-        { nl: 'Een hek, en bij het laden een {t:Lichtscherm|lichtscherm}: straal onderbroken, dan stopt de beweging.', en: 'A fence, and at loading a {t:Light curtain|light curtain}: break a beam and motion stops.', cue: { Lichtscherm: 'curtain' }, cues: ['fence'] },
-      ],
-    },
-    {
-      id: 's4', lesson: FI, level: 2, still: 0.5, title: { nl: 'De naad vinden', en: 'Finding the seam' },
-      beats: [
-        { nl: 'Een robot last blind. Vuistregel: de naad binnen ±{n:0.6} mm bij draad van {n:1.2} mm.', en: 'A robot welds blind. Rule of thumb: the seam within ±{n:0.6} mm with {n:1.2} mm wire.', cues: ['torch', 'tol'] },
-        { nl: '{t:Naadzoeken|Naadzoeken}: vóór het lassen tikt de draad het werkstuk aan, en het programma schuift mee.', en: '{t:Seam finding|Seam finding}: before welding the wire touches the part, and the program shifts.', cue: { Naadzoeken: 'touch' } },
-        { nl: '{t:Naadvolgen|Naadvolgen}: de robot pendelt en leest aan de stroom waar de wanden zitten.', en: '{t:Seam tracking|Seam tracking}: the robot weaves and reads from the current where the walls are.', cue: { Naadvolgen: 'track' } },
-      ],
-    },
-    {
-      id: 's5', lesson: FI, level: 2, still: 0.5, title: { nl: 'Krimp temmen', en: 'Taming shrinkage' },
-      beats: [
-        { nl: '{t:Hechten|Hechten}: korte lasjes zetten de delen vast en houden de spleet gelijk.', en: '{t:Tack welding|Tack welding}: short welds fix the parts and keep the gap even.', cue: { Hechten: 'tack' } },
-        { nl: 'De {t:Lasvolgorde|lasvolgorde}: symmetrisch, van het midden naar de uiteinden.', en: 'The {t:Welding sequence|welding sequence}: symmetrical, from the centre to the ends.', cue: { Lasvolgorde: 'seq' } },
-        { nl: 'Een ligger van {n:2} meter, {n:6} lassen, {n:3} mm te kort: {n:0.5} mm krimp per las.', en: 'A {n:2}-metre beam, {n:6} welds, {n:3} mm short: {n:0.5} mm shrinkage per weld.', cues: ['shrink'] },
-        { nl: '{t:Voorzetten|Voorzetten}: vooraf langer of scheef, zodat de krimp het recht trekt. Nu ±{n:1} mm.', en: '{t:Presetting|Presetting}: longer or angled beforehand, so shrinkage pulls it true. Now ±{n:1} mm.', cue: { Voorzetten: 'preset' } },
-      ],
-    },
-    {
-      id: 's6', lesson: AO, level: 3, still: 0.5, title: { nl: 'Boogbrandtijd', en: 'Arc-on time' },
-      beats: [
-        { nl: 'De {t:Boogbrandtijd|boogbrandtijd}: hoeveel van de dag de boog echt brandt.', en: 'The {t:Arc-on time|arc-on time}: how much of the day the arc really burns.', cue: { Boogbrandtijd: 'arcon' } },
-        { nl: '{t:Bedrijfsfactor|Bedrijfsfactor}: met de hand {n:10} tot {n:30}%; een robotcel volgens leveranciers tot {n:90}%.', en: '{t:Operating factor|Operating factor}: by hand {n:10} to {n:30}%; a robot cell up to {n:90}%, suppliers say.', cue: { Bedrijfsfactor: 'bf' } },
-        { nl: 'Niet de {t:Inschakelduur|inschakelduur}: {n:60}% bij {n:300} A is {n:6} van elke {n:10} minuten lassen.', en: 'Not the {t:Duty cycle|duty cycle}: {n:60}% at {n:300} A is welding {n:6} of every {n:10} minutes.', cue: { Inschakelduur: 'duty' } },
-        { nl: 'Een {t:Lasdatasysteem|lasdatasysteem} telt de boogtijd op per lasser, cel of ploeg.', en: '{t:Weld data monitoring|Weld data monitoring} adds up the arc time per welder, cell or shift.', cue: { Lasdatasysteem: 'wdata' } },
-      ],
-    },
-    {
-      id: 's7', lesson: AO, level: 3, still: 0.5, title: { nl: 'Wat een meter las kost', en: 'What a metre of weld costs' },
-      beats: [
-        { nl: 'Een a5-hoeklas: {n:196} gram per meter. Bij {n:5} kg per uur is dat {n:2.4} minuten boog.', en: 'An a5 fillet weld: {n:196} grams per metre. At {n:5} kg an hour that is {n:2.4} minutes of arc.', cues: ['cost'] },
-        { nl: 'Hand: {n:30}% bij € {n:60} per uur = € {n:8.00}. Robot: {n:70}% bij € {n:90} = € {n:5.14} per meter.', en: 'Hand: {n:30}% at €{n:60} an hour = €{n:8.00}. Robot: {n:70}% at €{n:90} = €{n:5.14} per metre.', cues: ['cost'] },
-        { nl: 'Draad: {n:196} gram, bij {n:95}% {t:Neersmeltrendement|neersmeltrendement}: € {n:0.52}, voor beide.', en: 'Wire: {n:196} grams, at {n:95}% {t:Deposition efficiency|deposition efficiency}: €{n:0.52}, for both.', cue: { Neersmeltrendement: 'eff' } },
-        { nl: 'Onder {n:45}% is de robot duurder: bij {n:40}% kost hij € {n:9.00} per meter.', en: 'Below {n:45}% the robot costs more: at {n:40}% it is €{n:9.00} per metre.', cues: ['even'] },
-      ],
-    },
-    {
-      id: 's8', lesson: WS, level: 4, still: 0.5, title: { nl: 'Laskwaliteit als systeem', en: 'Weld quality as a system' },
-      beats: [
-        { nl: '{t:ISO 3834|ISO 3834} eist een beheerst lasproces, in drie niveaus: deel 2, 3 en 4.', en: '{t:ISO 3834|ISO 3834} demands a controlled welding process, in three levels: parts 2, 3 and 4.', cue: { 'ISO 3834': 'iso' } },
-        { nl: 'EXC1 vraagt deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2. EN 1090-1 regelt de {t:CE-markering|CE-markering}.', en: 'EXC1 asks for part 4, EXC2 part 3, EXC3 and EXC4 part 2. EN 1090-1 governs the {t:CE marking|CE marking}.', cue: { 'CE-markering': 'ce' } },
-        { nl: 'Een {t:Aangewezen instantie|aangewezen instantie} keurt de {t:Fabrieksproductiecontrole|fabrieksproductiecontrole}.', en: 'A {t:Notified body|notified body} certifies the {t:Factory production control|factory production control}.', cue: { 'Aangewezen instantie': 'nb', Fabrieksproductiecontrole: 'fpc' } },
-        { nl: 'Lascoördinator, op topniveau een {t:IWE|IWE}. {n:14} lassers, elke {n:6} maanden bevestigd: {n:28} per jaar.', en: 'Welding coordinator, at the top level an {t:IWE|IWE}. {n:14} welders, confirmed every {n:6} months: {n:28} a year.', cue: { IWE: 'iwe' } },
-      ],
-    },
-  ],
-  skip: [],
-};
-
-// ---------------------------------------------------------------- the narration (v14b)
-// What the voice says, per scene and beat: a fuller explanation than the
-// caption, so the film replaces the lesson text. Same markers; the build checks
-// its terms and numbers against the lessons. Units are written as said, money
-// in words ("acht euro"); the captions assert those numbers.
-const SAY = [
-  [ // s1 what is in the cell
-    { nl: 'Dit is een lasrobotcel: een afgeschermde ruimte waarin een robot last.',
-      en: 'This is a robot welding cell: a guarded space in which a robot welds.' },
-    { nl: 'Het hart is een robotarm met zes assen, met een MAG-toorts op de pols.',
-      en: 'At its heart is a robot arm with six axes, with a MAG torch on its wrist.' },
-    { nl: 'De stroombron levert de lasstroom. Het draadaanvoerapparaat duwt de draad van een haspel of vat naar de toorts.',
-      en: 'The power source delivers the welding current. The wire feeder pushes the wire from a spool or drum to the torch.' },
-    { nl: 'De robot volgt een programma: een reeks punten, met per las de draadsnelheid en lassnelheid. De punten leer je in met de handbediening.',
-      en: 'The robot follows a program: a series of points, with the wire feed speed and travel speed for each weld. You teach the points with the pendant.' },
-  ],
-  [ // s2 two stations
-    { nl: 'Het werkstuk zit in een {t:Lasmal|lasmal}: aanslagen en klemmen houden elk deel op de juiste plek.',
-      en: 'The workpiece sits in a {t:Welding fixture|welding fixture}: stops and clamps hold every part in the right place.' },
-    { nl: 'De mal staat op een {t:Positioner|positioner}: die draait het werkstuk, zodat de robot zoveel mogelijk vlak last. Hier: een draaitafel met twee stations.',
-      en: 'The fixture stands on a {t:Positioner|positioner}: it turns the work, so the robot welds flat where it can. Here: a turntable with two stations.' },
-    { nl: 'De robot last een frame in {n:6} minuten; laden kost {n:4}. Met één station wacht hij tijdens het laden: {n:10} minuten, {n:6} frames per uur.',
-      en: 'The robot welds a frame in {n:6} minutes; loading takes {n:4}. With one station it waits during loading: {n:10} minutes, {n:6} frames an hour.' },
-    { nl: 'Met twee laadt de operator terwijl de robot last, en draait de tafel in {n:0.3} minuut: {n:6.3} minuten, {n:9.5} per uur.',
-      en: 'With two, the operator loads while the robot welds, and the table turns in {n:0.3} minutes: {n:6.3} minutes, {n:9.5} an hour.' },
-    { nl: 'Zo’n {n:59} procent meer, met dezelfde robot. Duurt laden langer dan lassen, dan wacht de robot op de operator.',
-      en: 'About {n:59} percent more, with the same robot. If loading takes longer than welding, the robot waits for the operator.' },
-  ],
-  [ // s3 clean, extracted, safe
-    { nl: 'Om de paar stukken ruimt de {t:Toortsreiniging|toortsreiniging} spatten uit het gasmondstuk, spuit anti-spat en knipt de draad. Anders raakt de gasstroom verstoord: gasbelletjes in de las.',
-      en: 'Every few parts the {t:Torch cleaning station|torch cleaning station} clears spatter from the nozzle, sprays anti-spatter and cuts the wire. Otherwise the gas flow suffers: gas bubbles in the weld.' },
-    { nl: 'Lassen geeft rook en fel uv-licht. {t:Afzuiging|Afzuiging} haalt de rook weg; schermen houden het licht binnen.',
-      en: 'Welding gives off fumes and bright UV light. {t:Fume extraction|Fume extraction} removes the fumes; screens keep the light in.' },
-    { nl: 'Om de cel staat een hek, bij het laadstation een {t:Lichtscherm|lichtscherm}: onzichtbare stralen. Breekt iemand er een, dan stopt de beweging aan die kant. De regels staan in Veilig werken en in Lijnen en automatisering.',
-      en: 'A fence surrounds the cell, and at the loading station stands a {t:Light curtain|light curtain}: invisible beams. Break a beam, and motion on that side stops. The rules are in the Safety and the Lines and automation modules.' },
-  ],
-  [ // s4 finding the seam
-    { nl: 'Een robot last blind: ligt de naad naast zijn punten, dan mist de boog. Vuistregel: binnen een halve draaddiameter, bij {n:1.2} millimeter draad dus plus of min {n:0.6}. De mal legt elk deel vast op zes steunpunten: het drie-twee-een-principe.',
-      en: 'A robot welds blind: if the seam is off its points, the arc misses. Rule of thumb: within half a wire diameter, so with {n:1.2} millimetre wire, plus or minus {n:0.6}. The fixture locates each part on six points: the three-two-one principle.' },
-    { nl: 'Bij {t:Naadzoeken|naadzoeken} tikt de draad, onder spanning, vóór het lassen het werkstuk aan, en het programma schuift mee.',
-      en: 'In {t:Seam finding|seam finding} the live wire touches the workpiece before welding, and the program shifts to match.' },
-    { nl: 'Bij {t:Naadvolgen|naadvolgen} pendelt de robot tijdens het lassen en leest aan de stroom of hij te dicht bij een wand komt. Beide kosten tijd op elk stuk; een goede mal is bijna altijd goedkoper.',
-      en: 'In {t:Seam tracking|seam tracking} the robot weaves while welding, and reads from the current when it nears a wall. Both cost time on every part; a good fixture is almost always cheaper.' },
-  ],
-  [ // s5 taming shrinkage
-    { nl: 'Lasmetaal krimpt bij afkoelen en trekt de delen mee. {t:Hechten|Hechten} zet ze vooraf vast met korte lasjes, die de spleet gelijk houden.',
-      en: 'Weld metal shrinks as it cools and pulls the parts with it. {t:Tack welding|Tack welding} fixes them beforehand with short welds, which keep the gap even.' },
-    { nl: 'Dan de {t:Lasvolgorde|lasvolgorde}: symmetrisch, van het midden naar de uiteinden, in korte stukken, zodat de krimpkrachten elkaar opheffen.',
-      en: 'Then the {t:Welding sequence|welding sequence}: symmetrical, from the centre to the ends, in short runs, so the shrinkage forces cancel out.' },
-    { nl: 'Een ligger van {n:2} meter met {n:6} lassen komt {n:3} millimeter te kort uit de mal: een halve millimeter per las.',
-      en: 'A {n:2} metre beam with {n:6} welds comes out of the fixture {n:3} millimetres short: half a millimetre per weld.' },
-    { nl: 'Dus {t:Voorzetten|voorzetten}: de ligger vooraf {n:3} millimeter langer, of delen scheef, zodat de krimp ze goed trekt. Met een vaste volgorde zitten vijf liggers binnen plus of min {n:1} millimeter. Hard inklemmen houdt ook recht, maar laat de spanning erin.',
-      en: 'So {t:Presetting|presetting}: the beam {n:3} millimetres longer beforehand, or parts at an angle, so shrinkage pulls them right. With a fixed sequence, five beams fall within plus or minus {n:1} millimetre. Hard clamping also keeps it straight, but leaves the stress in.' },
-  ],
-  [ // s6 arc-on time
-    { nl: 'De {t:Boogbrandtijd|boogbrandtijd} is de tijd dat de boog echt brandt. De rest gaat naar pakken, hechten, slijpen, wachten en lopen.',
-      en: '{t:Arc-on time|Arc-on time} is the time the arc is really burning. The rest goes to fetching, tacking, grinding, waiting and walking.' },
-    { nl: 'Gedeeld door de betaalde tijd is dat de {t:Bedrijfsfactor|bedrijfsfactor}: met de hand vaak {n:10} tot {n:30} procent. Voor een robotcel in serie noemen leveranciers tot zo’n {n:90}.',
-      en: 'Divided by paid time, that is the {t:Operating factor|operating factor}: by hand often {n:10} to {n:30} percent. For a robot cell in series, suppliers quote up to about {n:90}.' },
-    { nl: 'Niet te verwarren met de {t:Inschakelduur|inschakelduur} van de stroombron: {n:60} procent bij {n:300} ampère is {n:6} van elke {n:10} minuten lassen, dan afkoelen.',
-      en: 'Do not confuse it with the {t:Duty cycle|duty cycle} of the power source: {n:60} percent at {n:300} amps is welding {n:6} of every {n:10} minutes, then cooling down.' },
-    { nl: 'Een {t:Lasdatasysteem|lasdatasysteem} telt de boogtijd op per lasser, cel of ploeg: om te verbeteren, niet om af te rekenen. Hoger kom je met klaargelegde onderdelen, een positioner en draad uit een vat.',
-      en: '{t:Weld data monitoring|Weld data monitoring} adds up the arc time per welder, cell or shift: to improve, not to judge. Kitted parts, a positioner and wire from a drum raise it.' },
-  ],
-  [ // s7 a metre of weld
-    { nl: 'Een a5-hoeklas vraagt zo’n {n:196} gram lasmetaal per meter. Bij {n:5} kilo per uur is dat {n:2.4} minuten boog, voor hand en robot gelijk.',
-      en: 'An a5 fillet weld needs about {n:196} grams of weld metal per metre. At {n:5} kilos an hour that is {n:2.4} minutes of arc, the same by hand and by robot.' },
-    { nl: 'Met de hand, bij {n:30} procent en zestig euro per uur: acht euro per meter. De robot, bij {n:70} procent en negentig euro: vijf euro veertien. Hij wint door zijn bedrijfsfactor, niet door snelheid.',
-      en: 'By hand, at {n:30} percent and sixty euros an hour: eight euros per metre. The robot, at {n:70} percent and ninety euros: five euros fourteen. It wins on operating factor, not speed.' },
-    { nl: 'Bij een {t:Neersmeltrendement|neersmeltrendement} van {n:95} procent kost de draad tweeënvijftig cent. Gas en stroom nog minder; arbeid is de grote post.',
-      en: 'At a {t:Deposition efficiency|deposition efficiency} of {n:95} percent the wire costs fifty-two cents. Gas and power even less; labour is the big item.' },
-    { nl: 'Haalt de robot maar {n:40} procent, door kleine series en mallen wisselen, dan kost hij negen euro: onder {n:45} procent is hij duurder dan de hand.',
-      en: 'If the robot only reaches {n:40} percent, through small batches and fixture changes, it costs nine euros: below {n:45} percent it costs more than by hand.' },
-  ],
-  [ // s8 the system
-    { nl: 'Een las kun je achteraf maar deels controleren. Daarom eist {t:ISO 3834|ISO 3834} een beheerst lasproces, van personeel tot inspectie, in drie niveaus: deel 2 uitgebreid, 3 standaard, 4 elementair.',
-      en: 'A weld can only partly be checked afterwards. So {t:ISO 3834|ISO 3834} demands a controlled welding process, from people to inspection, in three levels: part 2 comprehensive, 3 standard, 4 elementary.' },
-    { nl: 'In de staalbouw volgt het niveau de uitvoeringsklasse: EXC1 vraagt deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2. EN 1090-1 regelt de {t:CE-markering|CE-markering}.',
-      en: 'In steel construction the level follows the execution class: EXC1 asks for part 4, EXC2 part 3, EXC3 and EXC4 part 2. EN 1090-1 governs the {t:CE marking|CE marking}.' },
-    { nl: 'Een {t:Aangewezen instantie|aangewezen instantie} certificeert de {t:Fabrieksproductiecontrole|fabrieksproductiecontrole} van de staalbouwer. Zonder certificaat geen CE-markering.',
-      en: 'A {t:Notified body|notified body} certifies the fabricator’s {t:Factory production control|factory production control}. No certificate, no CE marking.' },
-    { nl: 'De spil is de lascoördinator, op het hoogste niveau een {t:IWE|IWE}. {n:14} lassers, elk certificaat elke {n:6} maanden bevestigd: {n:28} handtekeningen per jaar.',
-      en: 'The key person is the welding coordinator, at the top level an {t:IWE|IWE}. {n:14} welders, each certificate confirmed every {n:6} months: {n:28} signatures a year.' },
-  ],
-];
-spec.scenes.forEach((s, si) => {
-  if (!SAY[si] || SAY[si].length !== s.beats.length) throw new Error(`narration: scene ${si + 1} needs ${s.beats.length} lines`);
-  s.beats.forEach((b, bi) => { b.say = SAY[si][bi]; });
-});
-
-// Scene lengths from the captions (reading pace with some air), then reduced
-// motion: each beat's still sits late in that beat, where the stage has drawn
-// what the beat names.
-{
-  spec.scenes.forEach((s) => { s.dur = 10; });
-  const pre = resolveFilm(spec, await allLessons());
-  pre.scenes.forEach((s, si) => {
-    const words = Math.max(...['nl', 'en'].map((lang) => wordsOf(s.beats.map((b) => b.text[lang]).join(' '))));
-    spec.scenes[si].dur = Math.ceil(minSceneDur(words) + 2 * s.beats.length);
-  });
-  const again = resolveFilm(spec, await allLessons());
-  again.scenes.forEach((s, si) => {
-    const st = ['nl', 'en'].map((lang) => beatStarts(s, lang).map((t) => t / s.dur));
-    spec.scenes[si].beats.forEach((b, bi) => {
-      const a = Math.max(st[0][bi], st[1][bi]);
-      const e = bi + 1 < st[0].length ? Math.min(st[0][bi + 1], st[1][bi + 1]) : 1;
-      b.still = Math.round((a + 0.8 * (e - a)) * 1000) / 1000;
-    });
-  });
-}
-
-// ---------------------------------------------------------------- page script and styles
-const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C)};\nconst W = ${W}, H = ${H};\n`;
-// The stage script ships without its comment lines and indentation (no
-// template literal in stage.js spans lines, so nothing visible changes).
-const lean = (src) => src.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n');
-const stageScript = kitScript() + '\n' + preamble + readFileSync(join(HERE, '../_kit/audio-warp.js'), 'utf8') + '\n' + lean(readFileSync(join(HERE, 'stage.js'), 'utf8'));
-
-const css = `
+const C = { W, H, KS, TC, TR, TZ, PED, SH_Z, LINK, TOOL, HOME, CLEAN, FUME, FIXT, BARS, BAR_H, JOINTS, CLAMPS, CELL, SEAM, BEAM };
+export const css = `
 :root{--wf-arm:#173339;--wf-arm-top:#1F4048;--wf-arm-dark:#0F262B;--wf-bead:#9FB3A6;--wf-hot:#BFE3EA;--wf-core:#F4FBFC;--wf-mesh:rgba(92,159,174,.05);--wf-curtain:rgba(92,159,174,.10);--wf-hole:#071A1E}
 .iso[data-theme="light"]{--wf-arm:#FDFBF6;--wf-arm-top:#FFFFFF;--wf-arm-dark:#E6DFCD;--wf-bead:#5A6B60;--wf-hot:#276F81;--wf-core:#FFFFFF;--wf-mesh:rgba(39,111,129,.04);--wf-curtain:rgba(39,111,129,.08);--wf-hole:#D5CCB6}
 .fp-svg .fp-label{font-family:var(--fp-sans);font-weight:600}
@@ -696,16 +442,19 @@ const css = `
 [data-cue][data-on] .wf-sig,[data-cue][data-on] .wf-dash{stroke:var(--fp-accent)}
 `;
 
-const label = {
+export const label = {
   nl: 'Een lasrobotcel schuin van boven: een zesassige lasrobot op een sokkel met een MAG-toorts, een draaitafel met twee stations en een lasmal op elke helft, de stroombron en het draadvat, een toortsreiniging, een afzuigkap, het hek met een lichtscherm bij het laadstation, de besturing met handbediening en een operator; daarover kaarten met de cyclus met één en twee stations, naadzoeken en naadvolgen, een ligger met hechtlassen en lasvolgorde, een dag boogbrandtijd, de kosten van een meter las en de keten van ISO 3834 en EN 1090.',
   en: 'A robot welding cell seen from above at an angle: a six-axis welding robot on a pedestal with a MAG torch, a two-station turntable with a welding fixture on each half, the power source and wire drum, a torch cleaning station, a fume hood, the fence with a light curtain at the loading station, the controller with its teach pendant and an operator; over it cards with the cycle for one and two stations, seam finding and seam tracking, a beam with tack welds and a welding sequence, a day of arc-on time, the cost of a metre of weld and the chain of ISO 3834 and EN 1090.',
 };
 
-const { data } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
+export { P, W, H, C, at, g, cueSlot, near, assert, cam, WIDE, ROBOTV, FEEDV, PENDV, STATV, TABLEV, CLEANV, FUMEV, CURTV, TORCHV, ARCV, svg };
 
-if (process.argv.includes('--audit')) {
-  console.log(auditReport(data));
-  const bad = [...svg.matchAll(/ d="([^"]*)"/g)].filter(([, d]) => /NaN|undefined|Infinity|object/.test(d));
-  if (bad.length) throw new Error(`${bad.length} static paths with NaN or undefined`);
-  console.log(`static drawing: ${(svg.length / 1024).toFixed(1)} KB, no NaN in any path`);
+// The page script of a film: the kit, the preamble (what the stage reads), the audio warp, the stage library of this
+// folder and the film's own stage (its render and the closing of the function). The stage ships without its comment
+// lines and indentation (no template literal in the stage spans lines, so nothing visible changes).
+// keys: the camera per beat of every scene (the stage's introCamera); dur: the scene lengths.
+const lean = (src) => src.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n');
+export function stageScriptOf(ownStage, { keys, dur }) {
+  const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify({ ...C, KEYS: keys, dur })};\nconst W = ${W}, H = ${H};\n`;
+  return kitScript() + '\n' + preamble + readFileSync(join(HERE, '../_kit/audio-warp.js'), 'utf8') + '\n' + lean(readFileSync(join(HERE, 'stage-lib.js'), 'utf8')) + '\n' + lean(readFileSync(ownStage, 'utf8'));
 }

@@ -1,14 +1,11 @@
-// The stage of the film "De lasrobotcel / The welding robot cell": a pure
-// function of (scene, u). Inlined into the page after the anatomy kit (iso-kit
-// functions in scope), a preamble from build.mjs that defines P (projection),
-// C (world constants, beat cameras), W and H, and the kit's audio warp.
-//
-// The cell is the world (moved by one camera per beat). Per frame it draws the
-// robot arm (inverse kinematics, as in the figure eng.joining.cell), the two
-// stations on the turntable with their frames, clamps and weld beads, the
-// welding screen, the arc and the fumes. The cards over it (the cycle
-// timeline, seam finding and tracking, the beam, a day of arc time, the cost of
-// a metre of weld, the paper chain) are drawn in stage space.
+// The stage library of the welding-cell films (film split, 11 Dec 2026): a pure function of (scene, u) once a film's own
+// stage.js (appended to this file by the build; the closing of the function is there) adds its render. Inlined into the
+// page after the anatomy kit (iso-kit functions in scope), a preamble from room.mjs that defines P (projection), C
+// (world constants, the camera per beat, the scene lengths), W and H, and the kit's audio warp. Each scene is a row of
+// beats; the beat on screen (and how far through it) comes from the caption beat starts, so a move lands on the line
+// that names it. The cell is the world (moved by one camera per beat); the robot arm, the stations, the screen, the arc
+// and the fumes are drawn per frame; the cards over it (the program, the cycle timeline, seam finding, the beam) are
+// drawn in stage space. Every label a film adds is tr('nl', 'en'[, width]), 22 units, so the label fit measures it.
 /* global P, C, W, H, iso, extrude, solidSvg, towardViewer, span, beatStarts, warpU, introBeat, introCamera */
 const STAGE = (() => {
   const svg = document.querySelector('.fp-stage svg');
@@ -24,7 +21,6 @@ const STAGE = (() => {
   const show = (e, on) => { const want = on ? '' : 'none'; if (e.style.display !== want) e.style.display = want; };
   const set = (e, html) => { if (e.__h !== html) { e.innerHTML = html; e.__h = html; } };
   const num = (v, dec = 0) => { const s = v.toFixed(dec); return EN ? s : s.replace('.', ','); };
-  const eur = (v) => (EN ? `€${v.toFixed(2)}` : `€ ${v.toFixed(2).replace('.', ',')}`);
   const T = (x, y, text, size = 20, anchor = 'middle', cls = 'fp-label') => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;
   const card = (x, y, w, h, r = 12) => `<rect class="fp-hud-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/><rect class="fp-frame" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
   const tag = (x, y, w, text, size = 19, anchor = 'start') => {
@@ -41,7 +37,6 @@ const STAGE = (() => {
   };
   const dbl = (x0, y0, x1, y1, head = 7) => { const mx = (x0 + x1) / 2; const my = (y0 + y1) / 2; return arrow(mx, my, x0, y0, head, 'fp-mark', 1.8) + arrow(mx, my, x1, y1, head, 'fp-mark', 1.8); };
   const pts2 = (pts, closed = false) => 'M' + pts.map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L') + (closed ? 'Z' : '');
-  const poly = (pts, cls) => `<path class="${cls}" d="${pts2(pts, true)}"/>`;
   const line = (pts, cls = 'fp-mark', wid) => `<path class="${cls}"${wid ? ` style="stroke-width:${wid}"` : ''} d="${pts2(pts)}"/>`;
   const rect = (x, y, w, h, cls, r = 0) => `<rect class="${cls}" x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}"${r ? ` rx="${r}"` : ''}/>`;
 
@@ -273,13 +268,6 @@ const STAGE = (() => {
     };
   }
 
-  // the robot welding one seam of the back station, close up (s6 and s7 open on it)
-  function arcClose(p, u) {
-    const wp = 0.38 + 0.12 * p;
-    const w = weldPath(wp, 0);
-    return { ...running(0), tcp: w.tcp, arc: w.arc, u, stations: [{ bars: 5, clamps: true, beads: weldingBeads(wp), hot: 2 }, loadingState(1)] };
-  }
-
   // ------------------------------------------------------------ s1: the program on the pendant
   function progCard(p) {
     let s = card(330, 28, 286, 250);
@@ -320,7 +308,7 @@ const STAGE = (() => {
     let s = T(40, 102, tx('1 station', '1 station'), 20, 'start', 'fp-big');
     s += T(40, 132, 'robot', 19, 'start', 'fp-small') + T(40, 164, 'operator', 19, 'start', 'fp-small');
     s += gantt(112, [[weld, 'wf-on'], [load, 'wf-idle']], g) + gantt(144, [[weld, 'wf-idle'], [load, 'wf-fill']], g);
-    if (g > 0.95) s += T(GX(10) - 4, 102, `= ${C.CELL.one} min · ${num(C.CELL.perOne)}${tx('/uur', '/h')}`, 19, 'end', 'fp-label');
+    if (g > 0.95) s += T(GX(10) - 4, 102, `${C.CELL.one} min · ${num(C.CELL.perOne)}${tx('/uur', '/h')}`, 19, 'end', 'fp-label');
     return s;
   }
   function cycleTwo(g) {
@@ -329,7 +317,7 @@ const STAGE = (() => {
     s += T(40, 244, 'robot', 19, 'start', 'fp-small') + T(40, 276, 'operator', 19, 'start', 'fp-small');
     s += gantt(224, [[weld, 'wf-on'], [turn, 'wf-idle'], [weld * 0.6, 'wf-on']], g) + gantt(256, [[load, 'wf-fill'], [weld - load + turn, 'wf-idle'], [load * 0.6, 'wf-fill']], g);
     if (g > 0.4) s += line([[GX(C.CELL.two), 212], [GX(C.CELL.two), 290]], 'wf-dash');
-    if (g > 0.95) s += T(GX(10) - 4, 214, `= ${num(C.CELL.two, 1)} min · ${num(C.CELL.perTwo, 1)}${tx('/uur', '/h')}`, 19, 'end', 'fp-label');
+    if (g > 0.95) s += T(GX(10) - 4, 214, `${num(C.CELL.two, 1)} min · ${num(C.CELL.perTwo, 1)}${tx('/uur', '/h')}`, 19, 'end', 'fp-label');
     return s;
   }
 
@@ -423,7 +411,7 @@ const STAGE = (() => {
   function beamShrink(p) {
     let s = line([[BX0, 268], [BX0, 300]]) + line([[BX1, 268], [BX1, 300]]);
     s += dbl(BX0, 284, BX1, 284) + tag(320, 270, 120, `${C.BEAM.len} m`, 19, 'middle');
-    if (p > 0.3) s += tag(320, 340, 380, `${C.BEAM.short} mm / ${C.BEAM.welds} = ${num(C.BEAM.perWeld, 1)} mm ${tx('per las', 'per weld')}`, 20, 'middle');
+    if (p > 0.3) s += tag(320, 340, 380, `${num(C.BEAM.perWeld, 1)} mm ${tx('per las', 'per weld')}`, 20, 'middle');
     return s;
   }
   function beamPreset(p) {
@@ -436,230 +424,40 @@ const STAGE = (() => {
     return s;
   }
 
-  // ------------------------------------------------------------ s6: a day of arc time
-  const DX = (h) => 150 + h * 54; // hours → x
-  const HAND = [[0.4, 0.5], [1.2, 0.3], [1.9, 0.4], [3.1, 0.3], [4.2, 0.5], [5.3, 0.3], [6.4, 0.4], [7.2, 0.2]];
-  const ROBO = [[0.1, 1.5], [1.75, 1.4], [3.3, 1.45], [4.95, 1.5], [6.6, 1.25]];
-  function dayBase() {
-    let s = card(24, 24, 592, 352) + T(320, 58, tx('een dag van 8 uur', 'an 8-hour day'), 20, 'middle', 'fp-label');
-    s += T(40, 116, tx('hand', 'hand'), 20, 'start', 'fp-big') + T(40, 206, 'robot', 20, 'start', 'fp-big');
-    s += rect(DX(0), 94, DX(8) - DX(0), 30, 'wf-idle', 4) + rect(DX(0), 184, DX(8) - DX(0), 30, 'wf-idle', 4);
-    for (let h = 0; h <= 8; h += 2) s += line([[DX(h), 236], [DX(h), 244]]) + T(DX(h), 266, `${h}${tx('u', 'h')}`, 19, 'middle', 'fp-small');
-    return s;
-  }
-  function dayArc(p) {
-    let s = '';
-    const lim = 8 * span(p, 0.02, 0.8);
-    for (const [a, d] of HAND) if (a < lim) s += rect(DX(a), 94, DX(Math.min(a + d, lim)) - DX(a), 30, 'wf-on', 3);
-    for (const [a, d] of ROBO) if (a < lim) s += rect(DX(a), 184, DX(Math.min(a + d, lim)) - DX(a), 30, 'wf-on', 3);
-    s += T(DX(8), 150, tx('boog brandt', 'arc burning'), 19, 'end', 'fp-small') + rect(DX(8) - 158, 136, 16, 16, 'wf-on', 3);
-    return s;
-  }
-  function dayBf() {
-    return tag(320, 314, 300, tx('met de hand 10–30%', 'by hand 10–30%'), 20, 'middle')
-      + tag(320, 354, 300, tx('robotcel tot ~90%', 'robot cell up to ~90%'), 20, 'middle');
-  }
-  function dutyCard(p) {
-    let s = card(24, 24, 592, 352) + T(320, 62, tx('inschakelduur van de stroombron', 'duty cycle of the power source'), 20, 'middle', 'fp-label');
-    const cx = 200;
-    const cy = 220;
-    const r = 110;
-    const on = (C.DUTY.pct / 100) * span(p, 0.05, 0.6);
-    const a0 = -Math.PI / 2;
-    const a1 = a0 + on * Math.PI * 2;
-    const large = on > 0.5 ? 1 : 0;
-    s += `<circle class="wf-idle" cx="${cx}" cy="${cy}" r="${r}"/>`;
-    if (on > 0.001) s += `<path class="wf-on" d="M${cx} ${cy}L${f1(cx + r * Math.cos(a0))} ${f1(cy + r * Math.sin(a0))}A${r} ${r} 0 ${large} 1 ${f1(cx + r * Math.cos(a1))} ${f1(cy + r * Math.sin(a1))}Z"/>`;
-    for (let m = 0; m < 10; m++) { const a = a0 + (m / 10) * Math.PI * 2; s += line([[cx + (r - 8) * Math.cos(a), cy + (r - 8) * Math.sin(a)], [cx + r * Math.cos(a), cy + r * Math.sin(a)]]); }
-    s += T(cx, cy + 8, '10 min', 20, 'middle', 'fp-big');
-    if (p > 0.6) {
-      s += T(350, 170, `${C.DUTY.pct}% ${tx('bij', 'at')} ${C.DUTY.amp} A`, 22, 'start', 'fp-big');
-      s += T(350, 210, tx('6 min lassen', '6 min welding'), 19, 'start', 'fp-small') + T(350, 242, tx('4 min afkoelen', '4 min cooling'), 19, 'start', 'fp-small');
-      s += T(350, 300, tx('een eigenschap van de', 'a rating of the'), 19, 'start', 'fp-small') + T(350, 326, tx('stroombron', 'power source'), 19, 'start', 'fp-small');
-    }
-    return s;
-  }
-  function dataCard(p) {
-    let s = card(24, 24, 592, 352) + T(320, 62, tx('boogtijd per ploeg', 'arc time per shift'), 20, 'middle', 'fp-label');
-    // a power source sends its records to the screen
-    s += rect(56, 150, 96, 150, 'wf-bx', 8) + rect(70, 168, 68, 30, 'fp-hud-bg', 4) + T(104, 330, tx('stroombron', 'power source'), 19, 'middle', 'fp-small');
-    for (let i = 0; i < 3; i++) s += `<circle class="fp-ink" cx="${76 + i * 28}" cy="230" r="5"/>`;
-    s += arrow(160, 225, 236, 225, 9, 'fp-mark', 2);
-    s += rect(246, 100, 344, 230, 'wf-bx', 10);
-    const hs = [0.62, 0.78, 0.55];
-    hs.forEach((h, i) => {
-      const g = span(p, 0.1 + i * 0.15, 0.4 + i * 0.15);
-      s += rect(290 + i * 100, 300 - 170 * h * g, 56, 170 * h * g, 'wf-fill', 4) + T(318 + i * 100, 322, `${tx('ploeg', 'shift')} ${i + 1}`, 19, 'middle', 'fp-small');
-    });
-    return s;
+  // a list card (stage space): a title and rows, already in the page language; p: 0..1 how far the rows have come in
+  const cardText = (x, y, text, size, anchor, cls) => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;
+  function listCard(title, rows, p, o = {}) {
+    const x = o.x === undefined ? 300 : o.x;
+    const y = o.y === undefined ? 30 : o.y;
+    const w = o.w || 320;
+    const h = 70 + 34 * rows.length;
+    const lines = rows.map((s, i) => {
+      const a = span(p, i * 0.14, i * 0.14 + 0.12);
+      return a <= 0.001 ? '' : `<g style="opacity:${a.toFixed(2)}">${cardText(x + 16, y + 84 + 34 * i, s, 20, 'start', 'fp-small')}</g>`;
+    }).join('');
+    return `<rect class="fp-card" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>${cardText(x + 16, y + 36, title, 22, 'start', 'fp-label')}${lines}`;
   }
 
-  // ------------------------------------------------------------ s7: the cost of a metre of weld
-  const CY0 = 320; // the bars' base
-  const CK = 26; // px per euro
-  function costBase() {
-    let s = card(24, 24, 592, 352) + T(320, 58, tx(`${num(C.COST.arc, 1)} min boog per meter`, `${num(C.COST.arc, 1)} min of arc per metre`), 20, 'middle', 'fp-label');
-    s += line([[60, CY0], [590, CY0]]);
-    return s;
-  }
-  function bar(x, v, g, label, sub2, cls = 'wf-fill') {
-    const h = v * CK * g;
-    let s = rect(x, CY0 - h, 92, h, cls, 4) + T(x + 46, CY0 + 26, label, 19, 'middle', 'fp-label') + T(x + 46, CY0 + 50, sub2, 19, 'middle', 'fp-small');
-    if (g > 0.95) s += T(x + 46, CY0 - h - 10, eur(v), 20, 'middle', 'fp-big');
-    return s;
-  }
-  function costBars(kb, p) {
-    const { hand, robot } = C.COST;
-    let s = bar(80, C.COST.handM, kb === 0 ? 0 : kb === 1 ? span(p, 0.05, 0.4) : 1, tx('hand', 'hand'), `${Math.round(hand.bf * 100)}% · €${hand.eur}`);
-    s += bar(220, C.COST.robotM, kb === 0 ? 0 : kb === 1 ? span(p, 0.45, 0.8) : 1, 'robot', `${Math.round(robot.bf * 100)}% · €${robot.eur}`);
-    if (kb === 0) s += T(320, 180, `${C.COST.g} g/m · ${C.COST.rate} kg/${tx('u', 'h')}`, 22, 'middle', 'fp-big');
-    return s;
-  }
-  function costWire(on, p) {
-    return on ? bar(360, C.COST.wireM, span(p, 0.1, 0.5), tx('draad', 'wire'), `${Math.round(C.COST.wire.eff * 100)}%`) : '';
-  }
-  function costEven(p) {
-    let s = bar(500, C.COST.lowM, span(p, 0.05, 0.45), 'robot', `${Math.round(C.COST.low * 100)}% · €${C.COST.robot.eur}`);
-    const y = CY0 - C.COST.handM * CK;
-    if (p > 0.5) s += line([[70, y], [600, y]], 'wf-dash') + tag(390, y - 14, 200, tx(`omslag ${Math.round(C.COST.even * 100)}%`, `break-even ${Math.round(C.COST.even * 100)}%`), 19, 'middle');
-    return s;
-  }
 
-  // ------------------------------------------------------------ s8: weld quality as a system
-  function sysBase() {
-    return card(24, 24, 592, 352);
-  }
-  function sysIso(p) {
-    let s = T(110, 62, tx('uitvoeringsklasse', 'execution class'), 19, 'middle', 'fp-small') + T(300, 62, 'ISO 3834', 20, 'middle', 'fp-label');
-    [1, 2, 3, 4].forEach((c, i) => {
-      if (p < 0.05 + i * 0.12) return;
-      const y = 82 + i * 46;
-      s += rect(60, y, 100, 34, 'wf-bx', 6) + T(110, y + 24, `EXC${c}`, 19, 'middle', 'fp-big');
-      s += arrow(166, y + 17, 232, y + 17, 8, 'fp-mark', 1.8);
-      const part = C.EXC[c];
-      s += rect(240, y, 120, 34, 'wf-bx', 6) + T(300, y + 24, `${tx('deel', 'part')} ${part}`, 19, 'middle', 'fp-big');
-    });
-    return s;
-  }
-  function sysCe(p) {
-    const g = span(p, 0.05, 0.5);
-    let s = `<g opacity="${f2(g)}">` + rect(410, 82, 170, 100, 'wf-bx', 10) + T(495, 152, 'CE', 54, 'middle', 'fp-big') + '</g>';
-    if (p > 0.5) s += T(495, 208, 'EN 1090-1', 19, 'middle', 'fp-small');
-    return s;
-  }
-  function sysNb(p) {
-    const g = span(p, 0.05, 0.5);
-    return `<g opacity="${f2(g)}"><circle class="wf-bx" cx="110" cy="318" r="40"/><circle class="wf-dash" cx="110" cy="318" r="30"/>` + line([[96, 318], [106, 330], [126, 304]], 'wf-sig') + '</g>' + (p > 0.4 ? arrow(156, 318, 226, 318, 9, 'fp-mark', 2) : '');
-  }
-  function sysFpc(p) {
-    let s = rect(236, 270, 132, 92, 'wf-bx', 8) + T(302, 352, tx('FPC', 'FPC'), 19, 'middle', 'fp-big');
-    for (let i = 0; i < 3; i++) if (p > 0.1 + i * 0.15) s += line([[252, 290 + i * 16], [258, 296 + i * 16], [268, 284 + i * 16]], 'fp-mark', 2) + line([[276, 290 + i * 16], [352, 290 + i * 16]]);
-    return s;
-  }
-  function sysIwe(p) {
-    let s = `<circle class="wf-bx" cx="430" cy="270" r="18"/>` + `<path class="wf-bx" d="M398 340Q398 296 430 296Q462 296 462 340Z"/>` + T(430, 364, 'IWE', 19, 'middle', 'fp-big');
-    if (p > 0.4) s += T(476, 284, `${C.SYS.welders} × 2`, 22, 'start', 'fp-big') + T(476, 320, `= ${C.SYS.year} ${tx('per jaar', 'a year')}`, 20, 'start', 'fp-label');
-    return s;
-  }
-
-  // ------------------------------------------------------------ what each scene shows
-  const HUD = ['scrim', 'progC', 'cycleC', 'seamC', 'beamC', 'dayC', 'dutyC', 'dataC', 'costC', 'sysC'];
+  // ------------------------------------------------------------ what every scene does at the end of its frame
+  const HUD = ['scrim', 'progC', 'cycleC', 'seamC', 'beamC', 'listC'];
   function hudOnly(list) { for (const key of HUD) show(E[key], list.includes(key)); }
   const FILM = JSON.parse(document.getElementById('film-data').textContent);
   const designed = (si) => { const s = FILM.scenes[si]; return beatStarts(s, 'nl').map((t) => t / s.dur); };
   set(E.cycleBase, cycleBase());
   set(E.seamBase, seamBase());
-  set(E.dayBase, dayBase());
-  set(E.costBase, costBase());
-  set(E.sysBase, sysBase());
 
-  function render(si, u) {
+  const tr = tx;
+  // the camera of scene si at u, and the caption beat u falls in (k) with how far through it (p)
+  function look(si, u) {
     const d = designed(si);
-    const { k: kb, p } = introBeat(u, d);
+    const { k, p } = introBeat(u, d);
     introCamera(E.world, C.KEYS[si], d, u, W, H);
-    let st = running(u);
-    let hud = [];
-
-    if (si === 0) {
-      if (kb === 3) { hud = ['progC']; set(E.progBody, progCard(p)); }
-    }
-    if (si === 1) {
-      if (kb === 1) {
-        // the robot finishes and goes home; the table turns half a turn
-        const th = Math.PI * span(p, 0.3, 0.8);
-        st = { theta: th, tcp: HOME, arc: false, u, stations: [{ bars: 5, clamps: true, beads: allBeads() }, { bars: 5, clamps: true, beads: [] }] };
-      }
-      if (kb >= 2) {
-        hud = ['scrim', 'cycleC'];
-        set(E.cycleOne, cycleOne(kb === 2 ? span(p, 0.05, 0.7) : 1));
-        set(E.cycleTwo, kb >= 3 ? cycleTwo(kb === 3 ? span(p, 0.05, 0.7) : 1) : '');
-        set(E.cycleText, kb === 4 ? tag(320, 316, 260, tx(`+${C.CELL.gain}% output`, `+${C.CELL.gain}% output`), 20, 'middle') : '');
-      }
-    }
-    if (si === 2) {
-      if (kb === 0) {
-        // the robot leaves the weld and dips the torch into the cleaning station
-        const top = [C.CLEAN[0] - 3, C.CLEAN[1], 76];
-        const above = add(top, [0, 0, 12]);
-        const go = span(p, 0.05, 0.4);
-        const dip = span(p, 0.45, 0.6) - span(p, 0.8, 0.95);
-        const tcp = go < 1 ? lerpCyl(HOME, above, go) : lerp(above, top, dip);
-        st = { ...running(0.3), tcp, arc: false, u };
-      }
-      if (kb === 1) st.fumes = 1;
-    }
-    if (si === 3) {
-      if (kb === 0) { const w = weldPath(0.05 + 0.12 * p, 0); st = { ...running(0), tcp: w.tcp, arc: w.arc, u, stations: [{ bars: 5, clamps: true, beads: weldingBeads(0.05 + 0.12 * p), hot: 0 }, loadingState(1)] }; }
-      if (kb >= 1 || p > 0.55) {
-        hud = ['scrim', 'seamC'];
-        set(E.seamTol, kb === 0 ? seamTol(span(p, 0.55, 1)) : '');
-        set(E.seamTouch, kb === 1 ? seamTouch(p) : '');
-        set(E.seamTrack, kb === 2 ? seamTrack(p) : '');
-      }
-    }
-    if (si === 4) {
-      hud = ['scrim', 'beamC'];
-      const shrinkOn = kb === 2;
-      const presetOn = kb === 3;
-      let base = beamBase();
-      if (presetOn) {
-        const g = span(p, 0.05, 0.4);
-        base = beamBase(1 + 0.04 * (1 - g)) + (g < 1 ? '' : '');
-      }
-      if (shrinkOn) base = beamBase(1 - 0.04 * span(p, 0.05, 0.4)) + (p > 0.1 ? beamBase(1, BY, true).replace(/wf-idle/g, 'wf-dash') : '');
-      set(E.beamBase, card(24, 24, 592, 352) + T(320, 62, tx('ligger: 7 delen, 6 stompe lassen', 'beam: 7 pieces, 6 butt welds'), 20, 'middle', 'fp-label') + base);
-      set(E.beamTack, kb <= 1 ? beamTack(kb === 0 ? p : 1) : '');
-      set(E.beamSeq, kb === 1 ? beamSeq(p) : '');
-      set(E.beamShrink, shrinkOn ? beamShrink(p) : '');
-      set(E.beamPreset, presetOn ? beamPreset(p) : '');
-    }
-    if (si === 5) {
-      if (kb === 0) st = { ...arcClose(p, u), fumes: 1 };
-      if (kb === 1 || (kb === 0 && p > 0.5)) { hud = ['scrim', 'dayC']; set(E.dayArc, dayArc(kb === 0 ? span(p, 0.5, 1) : 1)); set(E.dayBf, kb === 1 ? dayBf() : ''); }
-      if (kb === 2) { hud = ['scrim', 'dutyC']; set(E.dutyBody, dutyCard(p)); }
-      if (kb === 3) { hud = ['scrim', 'dataC']; set(E.dataBody, dataCard(p)); }
-    }
-    if (si === 6) {
-      if (kb === 0) st = { ...arcClose(p, u), fumes: 1 };
-      if (kb > 0 || p > 0.5) hud = ['scrim', 'costC'];
-      set(E.costBars, costBars(kb, p));
-      set(E.costWire, costWire(kb >= 2, kb === 2 ? p : 1));
-      set(E.costEven, kb === 3 ? costEven(p) : '');
-    }
-    if (si === 7) {
-      hud = ['scrim', 'sysC'];
-      set(E.sysIso, sysIso(kb === 0 ? p : 1));
-      set(E.sysCe, kb >= 1 ? sysCe(kb === 1 ? p : 1) : '');
-      set(E.sysNb, kb >= 2 ? sysNb(kb === 2 ? p : 1) : '');
-      set(E.sysFpc, kb >= 2 ? sysFpc(kb === 2 ? p : 1) : '');
-      set(E.sysIwe, kb === 3 ? sysIwe(p) : '');
-    }
-
+    return { k, p };
+  }
+  // the cell and the cards that show: st = the cell's state (see running), hud = the cards
+  function draw(st, hud) {
     drawCell(st);
-    hudOnly(hud);
+    hudOnly(hud || []);
   }
 
-  return {
-    render(si, u) { render(si, warpU(si, u, designed(si))); },
-  };
-})();

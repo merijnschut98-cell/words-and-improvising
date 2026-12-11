@@ -1459,8 +1459,8 @@ export default {
     {
       id: 'eng.joining.weldcell',
       gist: 'Met twee stations laadt de operator terwijl de robot last, en dat helpt zolang het laden niet langer duurt dan het lassen.',
+      film: 'eng.joining.weldcell',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'De lasrobotcel: wat erin staat en waarom',
       pre: [
         {
@@ -1531,8 +1531,8 @@ export default {
     {
       id: 'eng.joining.fixturing',
       gist: 'Een robot last blind, dus de naad moet binnen zo\'n halve draaddiameter liggen; een goede mal is bijna altijd goedkoper dan naadzoeken.',
+      film: 'eng.joining.fixturing',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'Lasmallen, hechten en lasvolgorde tegen vervorming',
       pre: [
         {
@@ -1602,9 +1602,9 @@ export default {
     },
     {
       id: 'eng.joining.arcon',
+      pictures: [{ id: 'eng.joining.arcon.costparts', after: 1, alt: 'Tabel met de vier delen van de kosten per meter las: arbeid en machine, draad, gas en stroom, met waar ze uit zijn opgebouwd.' }],
       gist: 'De bedrijfsfactor is boogbrandtijd gedeeld door betaalde tijd, en arbeid is bijna altijd de grootste post in de kosten per meter las.',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'Boogbrandtijd en de kosten van een meter las',
       pre: [
         {
@@ -1676,9 +1676,9 @@ export default {
     },
     {
       id: 'eng.joining.weldsystem',
+      pictures: [{ id: 'eng.joining.weldsystem.classes', after: 1, alt: 'Tabel met de uitvoeringsklasse en het deel van ISO 3834 dat erbij hoort: EXC1 deel 4, EXC2 deel 3, EXC3 en EXC4 deel 2.' }],
       gist: 'Een las is achteraf maar gedeeltelijk te controleren, dus eisen normen een beheerst proces, met een lascoördinator en een ISO 3834-niveau per uitvoeringsklasse.',
       figure: 'eng.joining.cell',
-      film: 'eng.joining.production',
       title: 'Laskwaliteit als systeem: ISO 3834, EN 1090 en de IWE',
       pre: [
         {
