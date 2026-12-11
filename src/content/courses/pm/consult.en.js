@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'A client reads your eight-page proposal (the document that offers your work and its price). Which part most decides whether you win?',
-          options: ['Your method, models and the phases of the approach', 'Your CV, references and similar projects you did', 'Page one: their problem, in their own numbers', 'The price table and the payment terms at the end'],
+          options: ['Your method, models and the phases of the approach', 'Your CV, references and similar projects you did', 'Page one: their problem, in their own numbers', 'The layout and the number of pages of the proposal'],
           answer: 'Page one: their problem, in their own numbers',
           why: 'Nobody buys a method. They buy their own problem solved, and they decide on the first page whether you understood it.',
         },
@@ -36,7 +36,7 @@ export default {
         },
         {
           q: 'Why offer two or three options instead of one?',
-          options: ['It makes the proposal look more substantial', 'It turns a yes-or-no into a choice between yeses', 'Purchasing always requires at least two quotes', 'It hides your real price among several numbers'],
+          options: ['It makes the proposal look more substantial', 'It turns a yes-or-no into a choice between yeses', 'Purchasing departments often prescribe at least two', 'It hides your real price among several numbers'],
           answer: 'It turns a yes-or-no into a choice between yeses',
           why: 'With options, the client compares ways of working with you instead of deciding whether to work with you at all.',
         },
@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'What should a first phase usually look like?',
-          options: ['Short, cheap and ending in a go or no-go', 'The full scope, at a discount to win the work', 'Free of charge, to build goodwill with the sponsor', 'As long as possible, to secure revenue'],
+          options: ['Short, cheap and ending in a go or no-go', 'The full scope, at a discount to win the work', 'Free of charge, to build goodwill with the sponsor', 'As long as possible, so the first phase covers the whole job'],
           answer: 'Short, cheap and ending in a go or no-go',
           why: 'It lowers the risk for both sides and lets you price the rest on real data.',
         },
@@ -119,7 +119,7 @@ export default {
         },
         {
           q: 'When is value-based pricing a good fit?',
-          options: ['When the scope is still unclear and likely to change', 'When you want to avoid carrying any risk yourself', 'When the client is small and has a tight budget', 'When the value is measurable and you control enough'],
+          options: ['When the scope is still unclear and likely to change', 'When you want to carry no risk yourself', 'When the client is small and has a tight budget', 'When the value is measurable and you control enough'],
           answer: 'When the value is measurable and you control enough',
           why: 'If you can’t measure the value or influence it, a value fee becomes a gamble for both sides.',
         },
@@ -131,7 +131,7 @@ export default {
         },
         {
           q: 'If you give a discount, what should you get in return?',
-          options: ['Something of value, such as a reference or less scope', 'Nothing; it is a goodwill gesture to the client, freely given', 'A verbal hint that more work will follow later', 'A thank-you and a better mood in the next meeting or two'],
+          options: ['Something of value, such as a reference or less scope', 'Nothing; it is a goodwill gesture to the client, freely given', 'A verbal hint that more work will follow later', 'A better atmosphere in the project and less pressure on your rate'],
           answer: 'Something of value, such as a reference or less scope',
           why: 'A traded discount keeps your price credible; a free one undermines it.',
         },
@@ -205,19 +205,19 @@ export default {
         },
         {
           q: 'What is the main criticism of value pricing for operations work?',
-          options: ['It always yields lower fees than a day rate', 'Clients refuse to talk about value with consultants', 'It is not allowed under Dutch procurement rules', 'Hard to prove which part of the result is yours'],
+          options: ['It yields lower fees on average than a day rate', 'Clients refuse to talk about value with consultants', 'The fee then depends on the client’s budget rather than on the value', 'Hard to prove which part of the result is yours'],
           answer: 'Hard to prove which part of the result is yours',
           why: 'Other changes move the same number, so the fee becomes a dispute about attribution.',
         },
         {
-          q: 'Why can a large success fee strain your independence?',
-          options: ['Your income then depends on a number you help measure', 'Success fees are illegal for management consultants', 'The client then pays far more than the work is really worth', 'It makes the proposal too long and complex for purchasing'],
+          q: 'Part of your fee depends on the savings measured at the client. Why can that strain your independence?',
+          options: ['Your income then depends on a number you help measure', 'The client then may no longer check the result himself', 'The client then pays far more than the work is really worth', 'It makes the proposal too long and complex for purchasing'],
           answer: 'Your income then depends on a number you help measure',
           why: 'When you gain from a higher savings figure, your analysis of that figure is no longer neutral.',
         },
         {
           q: 'In the value conversation, what do you agree with the client before you name a fee?',
-          options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'Which competitors quoted, and what they asked for it', 'The payment terms, invoice address and PO number'],
+          options: ['Your day rate, the number of days and travel costs', 'The objectives, how they are measured, and their worth', 'What the client paid consultants in the past', 'What worth the client himself attaches to your assignment'],
           answer: 'The objectives, how they are measured, and their worth',
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
         },
@@ -260,7 +260,7 @@ export default {
       pre: [
         {
           q: 'You price every fixed bid with a flat 20% margin on top. What is the weakness?',
-          options: ['It is always too high for purchasing to accept', 'Clients can see it straight away in the price table', 'It is not allowed in public tenders in the Netherlands', 'It ignores which risks this project really has'],
+          options: ['It is usually too high for purchasing to accept', 'Clients can see it straight away in the price table', 'It is not allowed in public tenders in the Netherlands', 'It ignores which risks this project really has'],
           answer: 'It ignores which risks this project really has',
           why: 'A flat margin is too much on a clear job and too little on a risky one.',
         },
@@ -289,20 +289,20 @@ export default {
           why: '0.5 × 6 = 3 and 0.2 × 10 = 2, so 5 expected days; (30 + 5) × €1,200 = €42,000.',
         },
         {
-          q: 'What does a not-to-exceed contract do?',
-          options: ['It fixes the fee whatever the scope turns out to be', 'It lets the consultant bill extra days at a lower rate', 'It bills days worked, up to an agreed maximum', 'It ties the whole fee to the client’s measured savings'],
-          answer: 'It bills days worked, up to an agreed maximum',
+          q: 'The client wants to keep the scope open but cap the costs. How does a not-to-exceed contract work for you then?',
+          options: ['You fix the fee whatever the scope turns out to be', 'Extra days are billed at a lower rate', 'You bill the days worked, up to an agreed maximum', 'The whole fee hangs on the client’s measured savings'],
+          answer: 'You bill the days worked, up to an agreed maximum',
           why: 'The client pays for real effort but knows the ceiling; above it you stop or agree more.',
         },
         {
           q: 'Why does a one-person firm ask for payment per milestone instead of at the end?',
-          options: ['Dutch law forbids invoicing only at the end of a project', 'Months of unpaid work strain cash and put the risk on you', 'Clients prefer more invoices, to spread their budget', 'It lets you raise the price halfway through the project'],
+          options: ['The tax authority requires a sole proprietor to invoice per milestone', 'Months of unpaid work strain cash and put the risk on you', 'Clients prefer more invoices, to spread their budget', 'It lets you raise the price halfway through the project'],
           answer: 'Months of unpaid work strain cash and put the risk on you',
           why: 'Paying per milestone spreads the risk and keeps your cash flow healthy.',
         },
         {
-          q: 'Before you negotiate a fixed bid, what do you decide first?',
-          options: ['Your walk-away price, below which you decline', 'The discount you will give when they push back hard', 'Which competitor you expect to undercut, and by how much', 'How many pages the proposal will have'],
+          q: 'You are preparing a fixed price and you know the client will haggle. What do you decide first?',
+          options: ['Your walk-away price, below which you decline', 'Your first offer, so the client has an anchor', 'What the competitor charges for the same work', 'How the proposal will be presented to the client'],
           answer: 'Your walk-away price, below which you decline',
           why: 'Decided in advance, it keeps you from agreeing to a loss under pressure.',
         },
@@ -346,7 +346,7 @@ export default {
       pre: [
         {
           q: 'What builds a new client’s trust in you fastest in the first months?',
-          options: ['Showing your expertise in every meeting', 'Small promises kept, every time', 'Being available evenings and weekends', 'A strong reference from another client'],
+          options: ['Showing your expertise in every meeting', 'Small promises kept, every time', 'Answering the client’s questions within an hour', 'A strong reference from another client'],
           answer: 'Small promises kept, every time',
           why: 'Clients rarely judge your method early on; they judge whether you are dependable.',
         },
@@ -365,14 +365,14 @@ export default {
       said: 'What you hear in projects: “He’s clever, but I’m never quite sure whose side he’s on.”',
       recall: [
         {
-          q: 'In the trust equation, what does self-orientation do?',
-          options: ['It adds to credibility, so a confident consultant scores higher', 'It divides the other three, so high self-orientation lowers trust', 'It only matters in sales meetings, not once the project is running', 'It measures how much expertise you have in the client’s own field'],
-          answer: 'It divides the other three, so high self-orientation lowers trust',
+          q: 'An adviser scores high on credibility and reliability but lets it show that his own interest comes first. What happens to trust, according to the equation?',
+          options: ['It rises, because self-confidence adds to his credibility', 'It falls, because his own interest divides the other three', 'It stays the same, because this counts mainly in sales meetings', 'It depends mostly on his expertise in the client’s own field'],
+          answer: 'It falls, because his own interest divides the other three',
           why: 'However credible you are, a client who senses you are working for yourself holds back.',
         },
         {
           q: 'The sponsor tells you in confidence that she doubts her plant manager. What builds intimacy?',
-          options: ['Raising it in the steering group to get it solved', 'Mentioning it to the plant manager so he can improve', 'Noting it in the project report so the issue is on record', 'Keeping it to yourself; it only shapes your approach'],
+          options: ['Discussing it with the sponsor herself and inviting her to solve it', 'Mentioning it to the plant manager so he can improve', 'Checking with the plant manager whether she is right', 'Keeping it to yourself; it only shapes your approach'],
           answer: 'Keeping it to yourself; it only shapes your approach',
           why: 'A confidence kept is what makes the next confidence possible.',
         },
@@ -384,7 +384,7 @@ export default {
         },
         {
           q: 'Why can advising less paid work grow an account (a client you work with over several projects)?',
-          options: ['It shows the client’s interest comes before your fee', 'It lowers your day rate, which purchasing likes to see', 'Clients prefer cheap consultants who keep invoices small', 'It lets you avoid the difficult parts of the work'],
+          options: ['It shows the client’s interest comes before your fee', 'It gives the client the feeling that he gets a discount on your next project', 'Clients prefer cheap consultants who keep invoices small', 'It lets you avoid the difficult parts of the work'],
           answer: 'It shows the client’s interest comes before your fee',
           why: 'Low self-orientation is visible and rare, and clients remember it.',
         },
@@ -447,25 +447,25 @@ export default {
       recall: [
         {
           q: 'What is the main risk of the pair-of-hands role?',
-          options: ['You carry all the responsibility for the final result', 'The client has to learn too much at once', 'You become extra capacity with little influence', 'The work becomes much too expensive for the client'],
+          options: ['You take over the client’s decisions', 'The client has to learn too much at once', 'You become extra capacity with little influence', 'The work becomes much too expensive for the client'],
           answer: 'You become extra capacity with little influence',
           why: 'The client keeps control and uses your time; your advice has little weight.',
         },
         {
           q: 'Why does Schein advise starting in the process mode in a first conversation?',
-          options: ['Clients pay more for process consultation', 'The doctor role is not allowed for juniors', 'It is the fastest way to a written proposal', 'You don’t yet know what is really wrong'],
+          options: ['Clients pay more for process consultation', 'The doctor role is not allowed for juniors', 'You get faster access to the client’s management that way', 'You don’t yet know what is really wrong'],
           answer: 'You don’t yet know what is really wrong',
           why: 'Asking first prevents a quick diagnosis of the wrong problem.',
         },
         {
-          q: 'In the collaborative role, who brings what?',
-          options: ['The client brings the business, you the method', 'You bring everything, and the client only decides', 'The client brings everything, and you only write', 'You and the client bring exactly the same expertise'],
+          q: 'A client and you are working together on a change project. In the collaborative role, who brings what?',
+          options: ['The client brings the business, you the method', 'You bring the content, and the client decides without thinking along', 'The client brings the content, and you write down what he says', 'You and the client bring the same expertise, so nobody needs to lead'],
           answer: 'The client brings the business, you the method',
           why: 'Each side brings what it knows best, and decisions are shared.',
         },
         {
-          q: 'What risk comes with the doctor role?',
-          options: ['The client gets too involved in the analysis', 'You are never allowed to give your own opinion', 'A diagnosis the client won’t accept or own', 'The fee is fixed before the work starts'],
+          q: 'After a short analysis you make a diagnosis and advise what the client should do. What risk comes with the doctor role?',
+          options: ['The client gets too involved in the analysis', 'You get no room to give your own opinion', 'A diagnosis the client won’t accept or own', 'The client expects you to arrange the implementation too'],
           answer: 'A diagnosis the client won’t accept or own',
           why: 'A diagnosis handed over without the client’s part in it is easy to reject.',
         },
@@ -508,8 +508,8 @@ export default {
       pre: [
         {
           q: 'The sponsor asks for more data for the third time on a finding the data already supports. What is most likely going on?',
-          options: ['Resistance to what the finding means', 'He has not yet read your earlier analysis', 'The data really is too thin to decide on', 'He wants to raise the project budget'],
-          answer: 'Resistance to what the finding means',
+          options: ['Resistance to what the outcome means for him', 'He has not yet read your earlier analysis', 'The data really is too thin to decide on', 'He finds the way you present the data unclear'],
+          answer: 'Resistance to what the outcome means for him',
           why: 'When answered questions keep returning, the issue is usually emotional, not factual.',
         },
       ],
@@ -529,25 +529,25 @@ export default {
       said: 'What you hear in projects: “Interesting theory. But it won’t work here.”',
       recall: [
         {
-          q: 'What are Block’s three steps for dealing with resistance?',
-          options: ['Explain again, add data, escalate to the sponsor', 'Ignore it, push on, and wait until it passes', 'Ask for help, recontract, then restart the project', 'Identify the form, name it neutrally, be quiet'],
-          answer: 'Identify the form, name it neutrally, be quiet',
+          q: 'The sponsor keeps asking the same question however often you answer. Which three steps does Block give for dealing with resistance?',
+          options: ['Explain again, add extra data, keep asking about the cause', 'Identify the form, name it neutrally, then point out the cause yourself', 'Ask for help, recontract, then restart the project', 'Identify the form, name it neutrally, then be quiet'],
+          answer: 'Identify the form, name it neutrally, then be quiet',
           why: 'You don’t fight resistance with logic; you make it visible and let the client respond.',
         },
         {
-          q: 'How can you tell a genuine objection from resistance?',
-          options: ['A genuine objection always comes from a senior', 'A genuine objection goes away when you answer it', 'Resistance is always loud and openly hostile', 'Resistance only shows at the start of a project'],
+          q: 'A manager keeps raising objections, even after you answer them one by one. How do you tell a genuine objection from resistance?',
+          options: ['A genuine objection usually comes from a senior', 'A genuine objection goes away when you answer it', 'Resistance is usually loud and openly hostile', 'Resistance mostly shows at the start of a project'],
           answer: 'A genuine objection goes away when you answer it',
           why: 'Resistance returns in another form, however good your answer was.',
         },
         {
-          q: 'Which sentence names resistance in neutral language?',
+          q: 'The sponsor asks for the same data for the fourth time. Which sentence names the resistance in neutral language, without blame?',
           options: ['“You’re being defensive because it’s about your own meeting.”', '“With respect, the data is perfectly clear and you know it.”', '“We keep returning to the data. Is something else up?”', '“If you don’t accept this finding, the whole project will fail.”'],
           answer: '“We keep returning to the data. Is something else up?”',
           why: 'It describes what is happening without blaming, and invites the real concern.',
         },
         {
-          q: 'Which form of resistance looks most like agreement?',
+          q: 'Which form of resistance sounds most like agreement, and only shows itself when the follow-up never happens?',
           options: ['Attack: open criticism of your method and your data', 'Moralising about how other people ought to behave', 'A flood of detail about how the process really works', 'Compliance: yes to everything, then nothing changes'],
           answer: 'Compliance: yes to everything, then nothing changes',
           why: 'It sounds like support, so you only notice it when nothing happens.',
@@ -612,25 +612,25 @@ export default {
       recall: [
         {
           q: 'Why does Schein argue for a Level 2 relationship from the first contact?',
-          options: ['Clients then tell you sooner what is really going on', 'It allows you to charge a higher daily rate for the work', 'It replaces the need for a written contract with them', 'It lets you skip the diagnosis phase altogether'],
+          options: ['Clients then tell you sooner what is really going on', 'The client then pays for the relationship rather than for the work', 'The client then becomes dependent on your judgement sooner', 'It lets you skip the diagnosis phase altogether'],
           answer: 'Clients then tell you sooner what is really going on',
           why: 'In a personal, trusting relationship the real problem surfaces earlier.',
         },
         {
-          q: 'What is an adaptive move?',
+          q: 'A change is too messy to plan fully in advance. What is an adaptive move in that situation?',
           options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
           answer: 'A small joint step whose effect you watch together',
           why: 'In a mess you can’t plan everything, so each step also teaches you what the next should be.',
         },
         {
-          q: 'What makes a problem a mess rather than a puzzle?',
+          q: 'Your client calls his problem “complicated”. What makes it a mess rather than a puzzle?',
           options: ['It has one clear root cause that an expert can find and fix', 'It keeps changing, with many causes and no single fix', 'It involves more than three departments at the same time', 'It costs more than the client’s yearly budget'],
           answer: 'It keeps changing, with many causes and no single fix',
           why: 'A puzzle has an answer; a mess has only better and worse next steps.',
         },
         {
-          q: 'What is a risk of a Level 2 relationship for an adviser?',
-          options: ['The client will expect free work for ever', 'Schein says they are only meant for therapists', 'Closeness can make bad news harder to deliver', 'They are forbidden by most codes of conduct'],
+          q: 'You have built a personal Level 2 relationship with a client. What risk does that bring for you as an adviser?',
+          options: ['The client then expects you to keep working for free', 'You may no longer ask the client critical questions', 'Closeness can make bad news harder to deliver', 'According to Schein, that form is meant for therapists, not advisers'],
           answer: 'Closeness can make bad news harder to deliver',
           why: 'Being personal must not cost you your independence.',
         },
@@ -674,7 +674,7 @@ export default {
       pre: [
         {
           q: 'A software vendor offers Vantage 10% of the licence value for every client you refer. What is the problem?',
-          options: ['None, as long as the software really is the best fit', 'Only a problem if the client finds out about the fee', 'Your advice is no longer independent, however it feels', 'It is always illegal for Dutch consultants'],
+          options: ['No problem, as long as the software really is the best fit', 'A problem once the client hears about the fee', 'Your advice is no longer independent, however it feels', 'It is legally forbidden for Dutch consultants'],
           answer: 'Your advice is no longer independent, however it feels',
           why: 'Money from a third party bends advice, and the client can no longer tell whether it has.',
         },
@@ -694,25 +694,25 @@ export default {
       recall: [
         {
           q: 'When should you disclose a link with a vendor you might recommend?',
-          options: ['In writing, before you advise', 'Only if asked', 'After the recommendation is accepted', 'Never, if the advice is sound anyway'],
+          options: ['In writing, before you advise', 'Once the client asks', 'After the client accepts the recommendation', 'Skip it, if the advice is sound anyway'],
           answer: 'In writing, before you advise',
           why: 'Disclosed early, it is a fact the client can weigh; found out later, it is a breach of trust.',
         },
         {
-          q: 'You have bad news for the sponsor. Where do you say it first?',
-          options: ['In the steering group, so everyone hears it', 'In the final report', 'To the sponsor alone, before any group', 'By e-mail, to have it on record'],
-          answer: 'To the sponsor alone, before any group',
+          q: 'You have bad news about progress for the client’s sponsor. Where do you say it first?',
+          options: ['In the steering group, so everyone hears it', 'In the final report, where the facts sit together neatly', 'In private, before any group', 'Through the client’s project manager, who can pass it on'],
+          answer: 'In private, before any group',
           why: 'It gives the sponsor room to react and to decide how to take it further, without losing face.',
         },
         {
           q: 'Which test helps you spot a conflict of interest?',
-          options: ['Is it legal under Dutch law and within the contract terms?', 'Do other consultancies in the market do exactly the same?', 'Has the sponsor agreed to it, either in writing or verbally?', 'Could the client read your reasoning next to your invoice?'],
+          options: ['Is it legal under Dutch law and within the contract terms?', 'Do other consultancies in the market do the same?', 'Has the sponsor agreed to it, either in writing or verbally?', 'Could the client read your reasoning next to your invoice?'],
           answer: 'Could the client read your reasoning next to your invoice?',
           why: 'It exposes any place where your income and your advice point in different directions.',
         },
         {
           q: 'You want to use a former client’s project as a case on your website. What do you do?',
-          options: ['Use it, but leave out all the numbers and names', 'Ask permission and show them the text first', 'Use it if the project is over a year old', 'Mention only the sector'],
+          options: ['Use it, but leave out the numbers and names', 'Ask permission and show them the text first', 'Use it if the project is over a year old', 'Use it as an anonymous example in a proposal, not on your website'],
           answer: 'Ask permission and show them the text first',
           why: 'The story is partly theirs; permission keeps the relationship and the confidentiality intact.',
         },
@@ -755,7 +755,7 @@ export default {
       pre: [
         {
           q: 'An operator’s stop times, linked to his name, are…',
-          options: ['Production data, so no special rules apply', 'Confidential only if he asks for it', 'Owned by the consultant who analyses them', 'Personal data, protected under the GDPR'],
+          options: ['Machine data of the operator, so not sensitive under the GDPR', 'Confidential once he asks for it', 'Owned by the operator, who may release them himself', 'Personal data, protected under the GDPR'],
           answer: 'Personal data, protected under the GDPR',
           why: 'Anything about an identifiable person is personal data, also work data.',
         },
@@ -775,19 +775,19 @@ export default {
       recall: [
         {
           q: 'You process staff data on the client’s behalf. What does the GDPR require between you and the client?',
-          options: ['A non-compete clause in your contract', 'A processor agreement with the client', 'A permit from the data protection authority', 'Written consent from every single employee'],
+          options: ['A non-compete clause in your contract', 'A processor agreement with the client', 'A permit from the data protection authority', 'Written consent from the employees'],
           answer: 'A processor agreement with the client',
           why: 'Article 28 GDPR requires an agreement on what the processor may do with the data and how it is protected.',
         },
         {
           q: 'What does data minimisation mean in practice?',
-          options: ['Ask only for the data your question needs', 'Compress files so they take less storage', 'Delete all data the day the project starts', 'Keep only the data the client finds positive'],
+          options: ['Ask only for the data your question needs', 'Replace names with codes so nobody recognises the people', 'Delete all data the day the project starts', 'Keep only the data the client finds positive'],
           answer: 'Ask only for the data your question needs',
           why: 'Less personal data means less risk and fewer rules to meet.',
         },
         {
           q: 'A client wants a dashboard showing each operator’s performance by name. What do you check first?',
-          options: ['Whether the data refreshes every single minute', 'Whether the operators like dashboards', 'Whether the works council has a consent right', 'Whether IT can host it on its own internal server'],
+          options: ['Whether the data refreshes to the minute', 'Whether the operators like dashboards', 'Whether the works council has a consent right', 'Whether IT can host it on its own internal server'],
           answer: 'Whether the works council has a consent right',
           why: 'A system that can monitor staff performance may need the works council’s consent.',
         },
@@ -837,7 +837,7 @@ export default {
       pre: [
         {
           q: 'What makes an ethical dilemma different from a plain wrong?',
-          options: ['A dilemma is always about money', 'Two legitimate values clash, so no option is clean', 'A dilemma only affects people outside the client organisation', 'A plain wrong is only what the law forbids'],
+          options: ['A dilemma is usually about money', 'Two legitimate values clash, so no option is clean', 'A dilemma mainly affects people outside the client organisation', 'A plain wrong is what the law forbids'],
           answer: 'Two legitimate values clash, so no option is clean',
           why: 'With a plain wrong you know what to do; with a dilemma every option costs something.',
         },
@@ -858,26 +858,26 @@ export default {
       said: 'What you hear in projects: “Between us, who would you keep?”',
       recall: [
         {
-          q: 'What is the first step when you face a dilemma mid-assignment?',
-          options: ['Ask the sponsor which option he prefers', 'Choose the option that keeps the client', 'Name the dilemma in one sentence', 'Look up whether each option is legal'],
-          answer: 'Name the dilemma in one sentence',
+          q: 'Midway through an assignment you must choose between two things that both matter. What is the first step?',
+          options: ['Ask the sponsor which option he prefers', 'Choose the option that keeps the client', 'Say in one sentence which values clash', 'Look up whether the options are legal'],
+          answer: 'Say in one sentence which values clash',
           why: 'Until you can say which values clash, you can’t weigh the options.',
         },
         {
-          q: 'A supplier you may recommend offers you tickets to a sold-out match. What is the best response?',
-          options: ['Decline, and say why given the advice you give', 'Accept; refusing would insult the supplier', 'Accept, but pay for the tickets yourself', 'Accept and mention it in your final report'],
-          answer: 'Decline, and say why given the advice you give',
+          q: 'A vendor you might recommend offers you tickets for a sold-out match. What is the best reaction?',
+          options: ['Decline, and say why given your advice', 'Accept, because refusing would offend the vendor', 'Accept, but pay for the tickets yourself later', 'Accept and tell the vendor it won’t influence your advice'],
+          answer: 'Decline, and say why given your advice',
           why: 'While your advice is open, a gift from an interested party bends it, or looks as if it does.',
         },
         {
           q: 'Why talk to a peer before you decide on a dilemma?',
-          options: ['A peer can take the decision off your hands', 'The code of conduct requires a second signature', 'It spreads the blame if the decision goes wrong', 'Saying it aloud exposes your own blind spots'],
+          options: ['A peer can take the decision off your hands', 'Then the client can no longer challenge your decision later', 'Then the peer shares responsibility for your decision', 'Saying it aloud exposes your own blind spots'],
           answer: 'Saying it aloud exposes your own blind spots',
           why: 'Explaining a case to a peer shows where you are rationalising.',
         },
         {
           q: 'During a line study you see operators bypassing a machine guard. Is this a dilemma?',
-          options: ['Yes; weigh the sponsor’s interest against the operators’', 'No; safety comes first, so you stop it and report it', 'Yes; raise it at the next steering group meeting', 'No; safety is outside your scope, so you leave it'],
+          options: ['Yes; weigh the sponsor’s interest against the operators’', 'No; safety comes first, so you stop it and report it', 'Yes; put the choice to the operators themselves', 'No; that is the client’s business, so you leave it to him'],
           answer: 'No; safety comes first, so you stop it and report it',
           why: 'Safety is not something you trade off; you act at once.',
         },
@@ -940,26 +940,26 @@ export default {
       said: 'What you hear in projects: “If you won’t change it, I’ll find someone who will.”',
       recall: [
         {
-          q: 'Before you withdraw, what usually comes first?',
-          options: ['A public statement explaining your reasons for leaving', 'A formal complaint to the Ooa about the client', 'Stopping all work at once, without any warning to them', 'Raising it alone with the sponsor, then in writing'],
-          answer: 'Raising it alone with the sponsor, then in writing',
+          q: 'You are considering ending an assignment because the client keeps ignoring your advice. What usually comes first, before you withdraw?',
+          options: ['A public statement explaining your reasons for leaving', 'A formal complaint to the Ooa about the client', 'Stopping the work at once, without warning them first', 'Raising it in private first, then in writing'],
+          answer: 'Raising it in private first, then in writing',
           why: 'Most conflicts end once the issue is named clearly and an alternative is offered.',
         },
         {
-          q: 'Is management consultant a protected title in the Netherlands?',
-          options: ['Yes, like lawyer, under a dedicated law', 'Yes, but only for members of the Ooa', 'No; codes such as the Ooa’s are voluntary', 'No, but the Chamber of Commerce must license you'],
+          q: 'A client claims that in the Netherlands you can’t simply call yourself a management consultant. Is it a protected title?',
+          options: ['Yes, like lawyer, under a dedicated law', 'Yes, but it applies to consultants holding the CMC title', 'No; codes such as the Ooa’s are voluntary', 'No, but you must show proof of consultant insurance'],
           answer: 'No; codes such as the Ooa’s are voluntary',
           why: 'Anyone may call himself a consultant; codes and the CMC title are opt-in.',
         },
         {
-          q: 'What protects the client when you walk away?',
-          options: ['Keeping your analysis until the invoice is paid', 'Handing over the work done, so nothing is lost', 'Telling their competitors why you left', 'Finishing the report under your own name'],
+          q: 'You decide to end an assignment halfway. What protects the client most at that moment?',
+          options: ['Keeping your analysis until the client has found a new adviser', 'Handing over the work done, so nothing is lost', 'Telling the client the work is handed over once he has paid', 'Finishing the report under your own name'],
           answer: 'Handing over the work done, so nothing is lost',
           why: 'You leave the assignment, not the client’s interest.',
         },
         {
-          q: 'What does a liability cap in your general terms do?',
-          options: ['It limits what the client can claim from you', 'It caps the number of days you may bill the client', 'It sets the most the client must ever pay you', 'It replaces your professional insurance'],
+          q: 'After the work, a client claims €200,000 in damage because of an error in your analysis. What does a liability cap in your general terms do?',
+          options: ['It limits what the client can claim from you', 'It caps the number of days you may bill the client', 'It sets the most the client must ever pay you', 'It also applies to damage caused by your gross negligence'],
           answer: 'It limits what the client can claim from you',
           why: 'It sets a ceiling on damages, often the fee of the assignment.',
         },
@@ -1003,7 +1003,7 @@ export default {
       pre: [
         {
           q: 'Where does most of an established independent consultant’s new work come from?',
-          options: ['Existing clients and people they refer you to', 'Cold outreach to companies they have not worked for', 'Public tenders published by large organisations', 'LinkedIn posts and other social media content'],
+          options: ['Existing clients and people they refer you to', 'Cold outreach to companies they have not worked for', 'Your own website, where new clients find you themselves', 'LinkedIn posts and other social media content'],
           answer: 'Existing clients and people they refer you to',
           why: 'People hire who they have seen work, or who someone they trust has seen work.',
         },
@@ -1023,19 +1023,19 @@ export default {
       recall: [
         {
           q: 'When is the best moment to raise problems you saw outside your scope?',
-          options: ['In the middle of the project, to grow it', 'Never; raising them always looks like selling', 'At close-out, once; the client decides', 'In a separate sales meeting a few weeks later'],
+          options: ['In the middle of the project, to grow it', 'Better not; raising them quickly looks like selling', 'At close-out, once; the client decides', 'In a separate sales meeting a few weeks later'],
           answer: 'At close-out, once; the client decides',
           why: 'Raised once at the right time, it is advice; pushed repeatedly, it is selling.',
         },
         {
-          q: 'Why make contact at 3 and 6 months after a project ends?',
-          options: ['To send an invoice for the extra support given since', 'To protect the result, and hear the next problem', 'Because most consulting contracts require it at that point', 'To ask for a testimonial for the website while it is fresh'],
-          answer: 'To protect the result, and hear the next problem',
+          q: 'Why do you get in touch 3 and 6 months after a project?',
+          options: ['To send an invoice for the extra support since then', 'To secure the result; the next question often follows', 'Because most consulting contracts prescribe it at that point', 'To remind the client of other projects you could do'],
+          answer: 'To secure the result; the next question often follows',
           why: 'The check-in serves the client first; the next question tends to follow from it.',
         },
         {
           q: 'Your only contact at a client is the sponsor. What is the risk?',
-          options: ['None; the sponsor is the one who decides anyway', 'The project costs more because she is busy', 'The client gets bored with the same face every week', 'The account ends when she leaves or changes role'],
+          options: ['No risk; the sponsor is the one who decides anyway', 'The project costs more because she is busy', 'The client gets bored with the same face', 'The account ends when she leaves or changes role'],
           answer: 'The account ends when she leaves or changes role',
           why: 'A relationship that hangs on one person is only as stable as that person’s job.',
         },
@@ -1119,14 +1119,14 @@ export default {
           why: '6 projects × 3 proposals per win = 18.',
         },
         {
-          q: 'What makes a strong case history?',
-          options: ['A full list of the services the practice offers', 'Before and after in numbers, your part, a client quote', 'A detailed description of your method and its models', 'The client’s logo with a short line of praise'],
-          answer: 'Before and after in numbers, your part, a client quote',
+          q: 'What makes a case study strong?',
+          options: ['A list of the services the practice offers', 'Before and after in numbers, what you did, a client quote', 'A detailed description of the process you ran for the client', 'The client’s logo with a short word of praise underneath'],
+          answer: 'Before and after in numbers, what you did, a client quote',
           why: 'Numbers and a client’s own words are proof; a list of services is a claim.',
         },
         {
           q: 'Why choose a narrow position for a new practice?',
-          options: ['It means fewer clients, so less work', 'It keeps every type of client and problem open to you', 'It lets you charge any price you like', 'It is easier to remember and to recommend'],
+          options: ['It means fewer clients, so less work', 'It keeps any type of client and problem open to you', 'It lets you charge any price you like', 'It is easier to remember and to recommend'],
           answer: 'It is easier to remember and to recommend',
           why: 'Referrals depend on people knowing exactly when to think of you.',
         },
@@ -1191,8 +1191,8 @@ export default {
       said: 'What you hear in projects: “I read your piece on cancelled jobs. That’s exactly us.”',
       recall: [
         {
-          q: 'Where should your thought leadership come from?',
-          options: ['Popular management books, summarised in your words', 'Your own cases, anonymised and with permission', 'Whatever topic is trending on social media', 'A ghostwriter who knows the sector well'],
+          q: 'You want to build thought leadership for your practice. Where should the stories and positions you share come from?',
+          options: ['Popular management books, summarised in your words', 'Your own cases, anonymised and with permission', 'What large firms write in their own publications', 'A well-known model from a large firm, with your name on it'],
           answer: 'Your own cases, anonymised and with permission',
           why: 'Your own cases make the point of view credible and specific.',
         },
@@ -1205,14 +1205,14 @@ export default {
           why: '2 × 12 = 24 days; 24 / 200 = 0.12, so 12%.',
         },
         {
-          q: 'How do you best measure whether it works?',
-          options: ['Conversations: mentions, invitations, calls', 'The number of new followers you gain each month', 'The number of posts you manage to publish every week', 'The average reading time of visitors on your website'],
+          q: 'You write articles about your field for half a year. How do you best measure whether it works for your practice?',
+          options: ['Conversations: mentions, invitations, calls', 'The number of new followers you gain per month', 'The number of likes and comments under your articles', 'The average reading time of visitors on your website'],
           answer: 'Conversations: mentions, invitations, calls',
           why: 'Work comes from conversations; likes and followers rarely turn into assignments.',
         },
         {
           q: 'With three cases behind you, what is a sound claim to write about?',
-          options: ['A general theory of performance management', 'A ranking of the best plants in the country', 'What you saw in those cases, and its limits', 'A guarantee that your method always works everywhere'],
+          options: ['A general theory of performance management', 'A claim about cases you have not yet done', 'What you saw in those cases, and its limits', 'A guarantee that your method works for others too'],
           answer: 'What you saw in those cases, and its limits',
           why: 'Claim no more than your evidence supports; it keeps you credible.',
         },
@@ -1283,20 +1283,20 @@ export default {
           why: '€1,150 − €900 = €250 a day; 40 × €250 = €10,000.',
         },
         {
-          q: 'Why is high client concentration a risk beyond revenue?',
-          options: ['It raises your rate faster than the market', 'It makes your proposals longer and slower', 'It means you can no longer write any cases', 'It makes saying no to that client much harder'],
+          q: 'One client provides 60% of your revenue. Why is such high client concentration more than a revenue risk?',
+          options: ['Other clients drop away because you have no time left for them', 'Your clients notice that you value one client above them', 'You get less insight into what other clients need', 'It makes saying no to that client much harder'],
           answer: 'It makes saying no to that client much harder',
           why: 'When one client pays most of your bills, your independence towards it shrinks.',
         },
         {
           q: 'Which pattern raises the risk of false self-employment for an independent in the Netherlands?',
-          options: ['Working long for one client, under its direction', 'Three clients at once in different sectors', 'Pricing every project at a fixed fee', 'Using your own laptop and your own methods'],
+          options: ['Working long for one client, under its direction', 'Three clients at once in different sectors', 'Pricing a project at a fixed fee', 'Using your own laptop and your own methods'],
           answer: 'Working long for one client, under its direction',
           why: 'Long, directed work embedded in one client looks like employment.',
         },
         {
-          q: 'As a type of work becomes well known, what tends to happen?',
-          options: ['It moves from procedure towards brains, and prices rise', 'It moves from brains towards procedure, and prices fall', 'It stays brains work for as long as clients pay', 'It can then only be done by large firms'],
+          q: 'A type of work becomes better and better known in the market. What usually happens to that work and its prices?',
+          options: ['It moves from procedure towards brains, and prices rise', 'It moves from brains towards procedure, and prices fall', 'It stays brains work for as long as clients pay', 'It then mainly stays with large firms'],
           answer: 'It moves from brains towards procedure, and prices fall',
           why: 'Known work can be repeated by more people, so clients pay for efficiency.',
         },
