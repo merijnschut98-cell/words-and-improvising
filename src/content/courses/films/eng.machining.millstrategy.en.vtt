@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:05.340
+An end mill turns through a steel block, and each tooth takes a bite of chip.
+
+2
+00:00:06.042 --> 00:00:09.839
+How thick that bite is depends on how the tooth enters the material.
+
+3
+00:00:11.103 --> 00:00:12.159
+Watch one tooth.
+
+4
+00:00:12.884 --> 00:00:16.530
+In climb milling it enters the material thick and leaves it thin.
+
+5
+00:00:17.492 --> 00:00:20.186
+In conventional milling it is the other way round.
+
+6
+00:00:20.940 --> 00:00:22.937
+The tooth starts at zero thickness,
+
+7
+00:00:23.169 --> 00:00:26.037
+rubs over the surface for a moment and ends thick.
+
+8
+00:00:26.758 --> 00:00:30.183
+On a modern CNC machine climb is the standard, with less heat,
+
+9
+00:00:30.311 --> 00:00:32.505
+a longer tool life and a better surface.
+
+10
+00:00:33.272 --> 00:00:37.579
+You still choose conventional on an old machine with play in the table drive.
+
+11
+00:00:38.301 --> 00:00:40.286
+Climb can jerk that table forward.
+
+12
+00:00:41.624 --> 00:00:44.457
+If the cutter sits only a small bit in the material,
+
+13
+00:00:44.655 --> 00:00:46.931
+the chip gets thinner than the feed per tooth.
+
+14
+00:00:47.668 --> 00:00:48.794
+That is chip thinning.
+
+15
+00:00:49.476 --> 00:00:52.564
+The maximum chip thickness follows from the feed per tooth,
+
+16
+00:00:52.680 --> 00:00:54.305
+the diameter and the width of cut.
+
+17
+00:00:55.387 --> 00:00:58.928
+With a cutter of 10 millimetres and a width of cut of 1 millimetre,
+
+18
+00:00:59.056 --> 00:01:02.284
+the chip is only 0.6 times the feed per tooth.
+
+19
+00:01:03.003 --> 00:01:06.242
+Simply enter the value from the catalogue and the cutter rubs.
+
+20
+00:01:07.024 --> 00:01:10.809
+So you raise the feed per tooth until the real chip is right again.
+
+21
+00:01:12.100 --> 00:01:15.212
+CAM software, the program that plans the route of the tool,
+
+22
+00:01:15.350 --> 00:01:18.078
+can mill a slot or pocket with small round paths.
+
+23
+00:01:18.822 --> 00:01:20.169
+That is trochoidal milling.
+
+24
+00:01:20.855 --> 00:01:26.056
+The cutter sits only about 5 to 15 percent of its diameter sideways in the material,
+
+25
+00:01:26.161 --> 00:01:28.506
+but cuts along almost its whole length.
+
+26
+00:01:29.220 --> 00:01:32.204
+Suppliers also call it adaptive or dynamic milling.
+
+27
+00:01:33.204 --> 00:01:37.012
+Because each tooth cuts only briefly, heat and force stay low.
+
+28
+00:01:37.693 --> 00:01:41.211
+That way you use the whole cutting edge instead of only the tip.
+
+29
+00:01:41.924 --> 00:01:44.885
+With a much higher table feed and a longer tool life.
+
+30
+00:01:46.226 --> 00:01:48.037
+What does the process engineer weigh up?
+
+31
+00:01:48.783 --> 00:01:53.624
+A full slot in one go loads the cutter all round and easily causes vibration.
+
+32
+00:01:54.284 --> 00:01:56.706
+Trochoidal often gets more volume per minute.
+
+33
+00:01:57.454 --> 00:01:58.998
+But the program gets longer,
+
+34
+00:01:59.137 --> 00:02:02.516
+and the machine has to be able to accelerate fast in the bends.
+
+35
+00:02:03.577 --> 00:02:05.818
+Good questions when choosing a strategy.
+
+36
+00:02:06.561 --> 00:02:08.511
+Is the feed corrected for the width of cut?
+
+37
+00:02:09.283 --> 00:02:11.152
+How much of the cutting length do we use?
+
+38
+00:02:11.942 --> 00:02:14.950
+And what does the metal removal rate, not the table feed,
+
+39
+00:02:15.065 --> 00:02:16.946
+say about the old and the new approach?
+
+40
+00:02:18.243 --> 00:02:21.227
+In the example an end mill of 10 millimetres with 4
+
+41
+00:02:21.262 --> 00:02:24.838
+teeth at 6,000 revolutions mills a pocket in steel,
+
+42
+00:02:25.012 --> 00:02:27.543
+trochoidally, with 1 millimetre width of cut.
+
+43
+00:02:28.312 --> 00:02:31.818
+The catalogue gives 0.05 millimetres per tooth,
+
+44
+00:02:32.004 --> 00:02:36.114
+and that gives a table feed of 1,200 millimetres per minute.
+
+45
+00:02:37.159 --> 00:02:42.244
+But at 1 millimetre width of cut the real chip is 0.6 times the feed per tooth,
+
+46
+00:02:42.476 --> 00:02:45.123
+only 0.03 millimetres thick.
+
+47
+00:02:45.801 --> 00:02:47.635
+The cutter rubs and wears fast.
+
+48
+00:02:48.703 --> 00:02:54.137
+Which feed per tooth and table feed give a real chip of 0.05 millimetres again?
+
+49
+00:02:54.804 --> 00:02:58.995
+The feed per tooth has to go up to 0.083 millimetres.
+
+50
+00:02:59.746 --> 00:03:03.275
+The table feed then becomes 2,000 millimetres per minute,
+
+51
+00:03:03.427 --> 00:03:06.190
+about 67 percent faster than before.
+
+52
+00:03:07.168 --> 00:03:12.021
+That feels scary to the operator, but the cutter now really cuts and lasts longer.
+
+53
+00:03:12.704 --> 00:03:16.371
+Try it on one pocket, look at the chips and the spindle load,
+
+54
+00:03:16.556 --> 00:03:20.527
+and record the new values in the tool library of the CAM software.

@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.832 --> 00:00:03.711
+Een aluminium behuizing heeft kenmerken op vijf kanten.
+
+2
+00:00:04.390 --> 00:00:07.026
+Op een gewone freesmachine span je haar steeds opnieuw op.
+
+3
+00:00:07.687 --> 00:00:08.653
+Kan dat ook in één keer?
+
+4
+00:00:09.930 --> 00:00:13.738
+Een vijfassige machine heeft naast X, Y en Z twee draaiassen.
+
+5
+00:00:14.422 --> 00:00:16.802
+Meestal zit het werkstuk op een draai-kanteltafel (trunnion table).
+
+6
+00:00:17.450 --> 00:00:19.644
+Dat is een tafel die kantelt en ronddraait.
+
+7
+00:00:20.354 --> 00:00:23.512
+Bij grote machines kantelt de spilkop in plaats van de tafel.
+
+8
+00:00:24.500 --> 00:00:27.147
+Zo bereikt de frees vijf kanten van een blok in één opspanning.
+
+9
+00:00:27.833 --> 00:00:30.805
+Alleen de onderkant, waar het op vastzit, blijft over.
+
+10
+00:00:32.076 --> 00:00:33.702
+Bij 3+2-bewerking (3+2 machining)
+
+11
+00:00:33.771 --> 00:00:37.440
+kantelt de machine het werkstuk naar een vaste hoek en zet hij de draaiassen vast.
+
+12
+00:00:38.083 --> 00:00:40.487
+Dan freest hij gewoon met X, Y en Z.
+
+13
+00:00:41.189 --> 00:00:42.478
+Daarna komt de volgende hoek.
+
+14
+00:00:43.180 --> 00:00:45.281
+Het programmeren lijkt op drieassig werk,
+
+15
+00:00:45.525 --> 00:00:47.801
+en de vastgezette assen houden de machine stijf.
+
+16
+00:00:48.789 --> 00:00:51.796
+Dit doen de meeste toeleveranciers met een vijfassige machine,
+
+17
+00:00:52.028 --> 00:00:54.071
+bij blokken, behuizingen en mallen.
+
+18
+00:00:54.738 --> 00:00:57.617
+De winst zit in minder opspanningen en kortere gereedschappen.
+
+19
+00:00:58.308 --> 00:00:59.968
+Je kantelt het werkstuk naar de frees toe,
+
+20
+00:01:00.375 --> 00:01:03.904
+in plaats van een lange frees met een grote uitsteeklengte diep in te steken.
+
+21
+00:01:05.159 --> 00:01:08.410
+Bij simultaan vijfassig (simultaneous 5-axis) bewegen alle vijf de assen tegelijk.
+
+22
+00:01:09.122 --> 00:01:11.897
+Zo blijft de frees steeds schuin op een gekromd oppervlak staan.
+
+23
+00:01:12.583 --> 00:01:15.938
+Dat is nodig voor vrije vormen, zoals de schoepen van een pompwaaier.
+
+24
+00:01:16.546 --> 00:01:18.517
+Dat is het draaiende schoepenwiel in een pomp.
+
+25
+00:01:19.177 --> 00:01:22.080
+Ook turbinebladen en sommige matrijzen vragen erom.
+
+26
+00:01:23.088 --> 00:01:25.131
+Het vraagt duurdere CAM-software,
+
+27
+00:01:25.422 --> 00:01:26.687
+ervaren programmeurs,
+
+28
+00:01:26.920 --> 00:01:30.403
+een simulatie die botsingen vooraf vindt en een nauwkeurige machine.
+
+29
+00:01:31.071 --> 00:01:33.683
+Voor een blok met een paar schuine gaten is het overkill.
+
+30
+00:01:34.962 --> 00:01:36.193
+Wanneer betaalt het zich terug?
+
+31
+00:01:36.901 --> 00:01:39.374
+Elke opspanning die wegvalt scheelt ombouwtijd,
+
+32
+00:01:39.641 --> 00:01:42.079
+handelingen per stuk en een kans op positiefouten
+
+33
+00:01:42.126 --> 00:01:44.099
+tussen kenmerken op verschillende kanten.
+
+34
+00:01:44.811 --> 00:01:48.050
+Daar staan een duurdere machine en duurder programmeerwerk tegenover.
+
+35
+00:01:48.719 --> 00:01:51.935
+En vaak een kleiner werkbereik dan een even grote drieassige machine.
+
+36
+00:01:52.936 --> 00:01:53.795
+Goede vragen.
+
+37
+00:01:54.453 --> 00:01:56.763
+Hoeveel opspanningen hebben onze werkstukken gemiddeld?
+
+38
+00:01:57.419 --> 00:01:59.775
+Hoeveel afkeur zit er op maten tussen twee kanten?
+
+39
+00:02:00.477 --> 00:02:04.135
+En gebruiken we de machine simultaan, of eigenlijk alleen 3+2?
+
+40
+00:02:05.394 --> 00:02:08.749
+In het voorbeeld heeft een aluminium behuizing kenmerken op vijf kanten.
+
+41
+00:02:09.451 --> 00:02:12.702
+Drieassig kost hij 4 opspanningen, vijfassig 1.
+
+42
+00:02:13.381 --> 00:02:16.354
+Series van 50 stuks, 40 series per jaar.
+
+43
+00:02:17.016 --> 00:02:19.768
+Elke extra opspanning kost 30 minuten ombouwen
+
+44
+00:02:19.814 --> 00:02:22.206
+per serie en 3 minuten omspannen per stuk.
+
+45
+00:02:23.136 --> 00:02:27.873
+Per serie scheelt dat 90 minuten ombouwen en 450 minuten omspannen.
+
+46
+00:02:28.820 --> 00:02:30.120
+Hoeveel uur per jaar scheelt dat?
+
+47
+00:02:30.832 --> 00:02:31.958
+En wat wil je nog meer weten?
+
+48
+00:02:32.924 --> 00:02:34.317
+Dat is 9 uur per serie.
+
+49
+00:02:35.014 --> 00:02:38.102
+Bij 40 series is dat 360 uur per jaar,
+
+50
+00:02:38.381 --> 00:02:40.993
+ongeveer een vijfde van wat één ploeg in een jaar draait.
+
+51
+00:02:41.957 --> 00:02:44.604
+Vraag ook naar de afkeur op maten tussen twee kanten,
+
+52
+00:02:44.871 --> 00:02:47.135
+die bij één opspanning grotendeels verdwijnt,
+
+53
+00:02:47.367 --> 00:02:49.817
+en of de machine de vrijgekomen uren kan vullen.
+
+54
+00:02:50.470 --> 00:02:53.326
+Zet dat naast het verschil in machineprijs en uurtarief.

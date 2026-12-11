@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.835 --> 00:00:02.820
+An ordinary lathe only turns.
+
+2
+00:00:03.573 --> 00:00:07.021
+For a flat or a cross hole the part then goes to a milling machine.
+
+3
+00:00:07.658 --> 00:00:09.539
+That costs a second set-up.
+
+4
+00:00:10.846 --> 00:00:14.933
+A turn-mill centre is a CNC lathe that can also mill and drill.
+
+5
+00:00:15.582 --> 00:00:18.519
+The workpiece turns in the main spindle as always.
+
+6
+00:00:19.287 --> 00:00:23.549
+But the turret, the rotating disc of tools, also holds driven tools.
+
+7
+00:00:24.319 --> 00:00:27.512
+Those are cutters and drills with a small motor of their own.
+
+8
+00:00:28.441 --> 00:00:30.517
+Two extra axes make that possible.
+
+9
+00:00:31.200 --> 00:00:34.439
+The C-axis stops the main spindle at a controlled angle,
+
+10
+00:00:34.578 --> 00:00:36.331
+or lets it turn along slowly.
+
+11
+00:00:37.034 --> 00:00:40.900
+That is how you drill six holes exactly 60 degrees apart.
+
+12
+00:00:41.660 --> 00:00:44.528
+The Y-axis moves the tool above or below the centre.
+
+13
+00:00:45.234 --> 00:00:47.666
+That way you can mill a flat or keyway straight.
+
+14
+00:00:48.734 --> 00:00:52.914
+That way one machine makes a shaft with a flat, a keyway and cross holes.
+
+15
+00:00:53.679 --> 00:00:55.618
+Or a flange with a bolt hole pattern.
+
+16
+00:00:56.354 --> 00:00:57.875
+That is complete machining.
+
+17
+00:00:58.603 --> 00:01:01.320
+It goes from bar to finished part in one machine.
+
+18
+00:01:02.296 --> 00:01:05.674
+Many machines also have a second spindle, the sub-spindle.
+
+19
+00:01:06.374 --> 00:01:07.790
+It takes the workpiece over.
+
+20
+00:01:08.529 --> 00:01:12.116
+That way the back gets finished too without anyone turning it over.
+
+21
+00:01:13.149 --> 00:01:14.751
+It can also run unmanned.
+
+22
+00:01:15.514 --> 00:01:18.161
+A bar feeder keeps pushing a bar of about 3
+
+23
+00:01:18.219 --> 00:01:20.390
+metres a little further into the spindle.
+
+24
+00:01:21.038 --> 00:01:24.962
+The machine makes a part, cuts it loose from the bar and starts the next one.
+
+25
+00:01:25.652 --> 00:01:29.217
+That is how it keeps running after the last shift, into the night.
+
+26
+00:01:30.578 --> 00:01:33.538
+Unmanned running only works if three things are right.
+
+27
+00:01:34.296 --> 00:01:36.734
+The chips break short, so nothing jams.
+
+28
+00:01:37.505 --> 00:01:40.314
+The tool life is monitored, with sister tools ready,
+
+29
+00:01:40.500 --> 00:01:42.358
+which are identical spare tools.
+
+30
+00:01:43.141 --> 00:01:46.844
+And the size stays stable, or the machine measures it itself.
+
+31
+00:01:47.816 --> 00:01:50.510
+When does one complete machine beat two simple ones?
+
+32
+00:01:51.284 --> 00:01:55.324
+The hourly rate is much higher and programming and set-up are more complicated.
+
+33
+00:01:56.055 --> 00:02:01.198
+It wins if the second set-up causes position scrap between turning and milling work,
+
+34
+00:02:01.349 --> 00:02:05.505
+if lead time counts, or if unmanned hours bring the cost per hour down.
+
+35
+00:02:06.477 --> 00:02:08.102
+So ask good questions.
+
+36
+00:02:08.908 --> 00:02:10.893
+How many hours a week does it run unmanned?
+
+37
+00:02:11.635 --> 00:02:14.572
+What does the second set-up cost now in waiting and scrap?
+
+38
+00:02:15.315 --> 00:02:17.649
+And how much capacity goes into changeovers?
+
+39
+00:02:18.738 --> 00:02:23.069
+In the example a flange of 80 millimetres now goes over two machines.
+
+40
+00:02:23.815 --> 00:02:26.810
+Four minutes on a lathe at 70 euros an hour,
+
+41
+00:02:26.961 --> 00:02:30.398
+three minutes on a milling machine at 80 euros an hour.
+
+42
+00:02:31.115 --> 00:02:33.727
+Together 8.67 euros per part.
+
+43
+00:02:34.539 --> 00:02:39.694
+The turn-mill centre does it in 6.0 minutes, manned at 120 euros an hour.
+
+44
+00:02:40.434 --> 00:02:44.440
+That is 12.00 euros per part, so more expensive.
+
+45
+00:02:45.471 --> 00:02:47.920
+At which hourly rate does the turn-mill centre cost
+
+46
+00:02:47.944 --> 00:02:50.277
+the same per part as the two machines together,
+
+47
+00:02:50.463 --> 00:02:51.984
+8.67 euros?
+
+48
+00:02:52.742 --> 00:02:55.586
+At 86.70 euros an hour.
+
+49
+00:02:56.309 --> 00:03:00.605
+Manned, at 120 euros, it loses on machine cost.
+
+50
+00:03:01.337 --> 00:03:03.171
+What does that say about unmanned hours?
+
+51
+00:03:04.235 --> 00:03:08.762
+It wins when a good share of the hours is unmanned, with no operator in the rate.
+
+52
+00:03:09.516 --> 00:03:11.919
+Or when the second set-up really costs money,
+
+53
+00:03:12.024 --> 00:03:14.032
+through scrap on the position of the holes,
+
+54
+00:03:14.265 --> 00:03:17.725
+extra changeovers and days of waiting between the machines.
+
+55
+00:03:18.454 --> 00:03:21.798
+Count those in before you approve or reject the investment.

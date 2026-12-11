@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.835 --> 00:00:03.412
+An end mill cuts a pocket in a steel block.
+
+2
+00:00:04.157 --> 00:00:07.941
+The spindle turns, and the table slides the block past the cutter.
+
+3
+00:00:08.664 --> 00:00:10.196
+How fast should each of them go?
+
+4
+00:00:11.510 --> 00:00:12.926
+In milling the tool turns.
+
+5
+00:00:13.697 --> 00:00:16.123
+That is why the spindle speed follows from the
+
+6
+00:00:16.170 --> 00:00:18.654
+cutting speed and the diameter of the cutter,
+
+7
+00:00:18.817 --> 00:00:19.873
+just as in turning.
+
+8
+00:00:20.836 --> 00:00:23.599
+Take an end mill of 12 millimetres in steel.
+
+9
+00:00:24.321 --> 00:00:27.584
+A cutting speed of 150 metres per minute is
+
+10
+00:00:27.618 --> 00:00:30.173
+a common start value for carbide in steel.
+
+11
+00:00:30.872 --> 00:00:35.679
+Then the spindle turns at 3,980 revolutions per minute.
+
+12
+00:00:36.409 --> 00:00:39.776
+The real cutting speed comes from the tool supplier’s catalogue,
+
+13
+00:00:39.903 --> 00:00:41.424
+per material and per cutter.
+
+14
+00:00:42.755 --> 00:00:45.402
+Each cutting edge advances a little per revolution.
+
+15
+00:00:46.068 --> 00:00:49.377
+That is the feed per tooth, the thickness of the bite it takes.
+
+16
+00:00:50.143 --> 00:00:53.545
+Usually that is a few hundredths to a tenth of a millimetre.
+
+17
+00:00:54.265 --> 00:00:56.007
+Here 0.05.
+
+18
+00:00:57.076 --> 00:01:01.627
+The table feed is the speed at which cutter and workpiece move past each other,
+
+19
+00:01:01.766 --> 00:01:03.055
+in millimetres per minute.
+
+20
+00:01:03.777 --> 00:01:08.328
+It follows from the feed per tooth, the number of teeth and the spindle speed.
+
+21
+00:01:09.024 --> 00:01:12.507
+Here that is 597 millimetres per minute.
+
+22
+00:01:13.237 --> 00:01:15.304
+That number is the F in the program.
+
+23
+00:01:16.591 --> 00:01:19.180
+How much the cutter takes sits in two sizes.
+
+24
+00:01:19.984 --> 00:01:23.258
+The depth of cut is how deep it cuts along the length of the cutter,
+
+25
+00:01:23.339 --> 00:01:24.570
+here 10 millimetres.
+
+26
+00:01:25.366 --> 00:01:30.231
+The width of cut is how far it sits sideways in the material, here 3 millimetres.
+
+27
+00:01:31.273 --> 00:01:35.766
+The metal removal rate is the amount of metal per minute, in cubic centimetres.
+
+28
+00:01:36.547 --> 00:01:41.458
+It follows from the depth, the width and the table feed of 597.
+
+29
+00:01:42.127 --> 00:01:45.564
+Here 17.9 cubic centimetres come off a minute.
+
+30
+00:01:46.331 --> 00:01:48.827
+With that number you compare two approaches fairly.
+
+31
+00:01:50.108 --> 00:01:52.894
+This is where it often goes wrong on the shop floor.
+
+32
+00:01:53.562 --> 00:01:56.476
+Whoever raises the spindle speed and leaves the F
+
+33
+00:01:56.557 --> 00:01:59.135
+in the program alone lowers the feed per tooth.
+
+34
+00:01:59.837 --> 00:02:02.264
+The cutting edge then rubs instead of cutting.
+
+35
+00:02:02.971 --> 00:02:05.676
+That causes heat, wear and sometimes chatter.
+
+36
+00:02:06.387 --> 00:02:11.078
+The other way round, a feed per tooth that is too large can break the cutting edge.
+
+37
+00:02:12.078 --> 00:02:17.128
+That is why engineers think in feed per tooth and cutting speed, not in F and S.
+
+38
+00:02:17.882 --> 00:02:21.237
+A good question when someone says a cutter does not last long.
+
+39
+00:02:21.926 --> 00:02:25.409
+Which feed per tooth does the catalogue give, and which do you really run?
+
+40
+00:02:26.665 --> 00:02:29.510
+In the example we rough a pocket of 60 by 40
+
+41
+00:02:29.556 --> 00:02:32.238
+millimetres and 10 millimetres deep in steel,
+
+42
+00:02:32.424 --> 00:02:35.199
+with an end mill of 12 millimetres with 3 teeth.
+
+43
+00:02:35.913 --> 00:02:41.985
+The catalogue gives 150 metres per minute and 0.05 millimetres per tooth.
+
+44
+00:02:42.961 --> 00:02:46.929
+That gives 3,980 revolutions per minute and
+
+45
+00:02:46.952 --> 00:02:50.714
+a table feed of 597 millimetres per minute.
+
+46
+00:02:51.444 --> 00:02:55.008
+At the full 10 millimetres of depth and 3 millimetres of width,
+
+47
+00:02:55.089 --> 00:02:59.605
+a quarter of the cutter, 17.9 cubic centimetres come off a minute.
+
+48
+00:03:00.665 --> 00:03:03.289
+The pocket is 24 cubic centimetres.
+
+49
+00:03:04.071 --> 00:03:08.645
+That is at least 1.3 minutes of cutting, plus the cutter running in and out.

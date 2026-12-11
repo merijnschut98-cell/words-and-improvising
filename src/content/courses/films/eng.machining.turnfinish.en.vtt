@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.825 --> 00:00:02.427
+The shaft has been rough turned.
+
+2
+00:00:03.179 --> 00:00:05.675
+Now comes the last cut, the finishing pass.
+
+3
+00:00:06.461 --> 00:00:10.502
+What counts there is not how much metal comes off, but what is left on the surface.
+
+4
+00:00:11.869 --> 00:00:14.435
+When finishing, the insert leaves a fine track,
+
+5
+00:00:14.598 --> 00:00:16.688
+like the groove in a gramophone record.
+
+6
+00:00:17.415 --> 00:00:20.608
+The distance between two grooves is the feed per revolution.
+
+7
+00:00:21.585 --> 00:00:23.431
+The tip of the insert is rounded.
+
+8
+00:00:24.190 --> 00:00:29.739
+That is the nose radius, usually 0.4, 0.8 or 1.2 millimetres.
+
+9
+00:00:30.510 --> 00:00:33.551
+Larger makes the grooves shallower, so the surface smoother.
+
+10
+00:00:34.269 --> 00:00:35.674
+More feed makes them deeper.
+
+11
+00:00:36.716 --> 00:00:41.360
+You give roughness as Ra, the average deviation of the surface from its centre line,
+
+12
+00:00:41.522 --> 00:00:42.520
+in micrometres.
+
+13
+00:00:43.294 --> 00:00:45.860
+A micrometre is a thousandth of a millimetre.
+
+14
+00:00:46.860 --> 00:00:47.777
+The rule of thumb.
+
+15
+00:00:48.451 --> 00:00:52.758
+The roughness follows from the feed squared, divided by the nose radius.
+
+16
+00:00:53.492 --> 00:00:59.738
+At a feed of 0.2 and a radius of 0.8 that is about 1.56 micrometres.
+
+17
+00:01:00.779 --> 00:01:04.319
+Because of the square, Ra becomes a quarter when you halve the feed.
+
+18
+00:01:05.036 --> 00:01:06.615
+That is the theoretical value.
+
+19
+00:01:07.308 --> 00:01:11.616
+In practice you measure up to twice as high, because of wear and vibration.
+
+20
+00:01:12.602 --> 00:01:15.295
+In the example a shaft of 40 millimetres in
+
+21
+00:01:15.365 --> 00:01:19.208
+C45 has to reach an Ra of 1.6 micrometres.
+
+22
+00:01:19.977 --> 00:01:26.200
+With a radius of 0.8 and a feed of 0.25, theory gives 2.4 micrometres.
+
+23
+00:01:26.965 --> 00:01:27.987
+That is too rough.
+
+24
+00:01:28.688 --> 00:01:30.220
+The team aims at half.
+
+25
+00:01:31.301 --> 00:01:35.585
+Which feed gives 0.8 micrometres in theory with this nose radius?
+
+26
+00:01:36.359 --> 00:01:40.666
+About 0.14, good for 0.77 micrometres.
+
+27
+00:01:41.411 --> 00:01:44.348
+Finishing therefore takes 1.8 times as long.
+
+28
+00:01:45.064 --> 00:01:49.685
+An alternative is a radius of 1.2 with a feed of 0.18.
+
+29
+00:01:50.448 --> 00:01:55.022
+That pushes harder against the workpiece, and on a slender shaft it causes chatter.
+
+30
+00:01:56.341 --> 00:01:59.511
+On top of the insert is a small shape, the chip breaker.
+
+31
+00:02:00.238 --> 00:02:02.734
+It curls the chip over until it breaks.
+
+32
+00:02:03.522 --> 00:02:07.330
+Every chip breaker works inside a window of feed and depth of cut.
+
+33
+00:02:08.105 --> 00:02:10.485
+The catalogue draws that as a small area.
+
+34
+00:02:11.506 --> 00:02:15.905
+When finishing, with little feed and depth of cut, you are often below that window.
+
+35
+00:02:16.574 --> 00:02:20.788
+Then you get long strings that wind round the workpiece and scratch the surface.
+
+36
+00:02:21.547 --> 00:02:24.659
+Suppliers advise an insert with a finishing chip breaker,
+
+37
+00:02:24.740 --> 00:02:28.351
+a little more depth of cut or feed, or a smaller nose radius.
+
+38
+00:02:29.734 --> 00:02:32.090
+A shaft that sticks far out of the chuck bends
+
+39
+00:02:32.148 --> 00:02:34.598
+away under the tool or starts to vibrate.
+
+40
+00:02:35.388 --> 00:02:37.431
+The measure that counts is the slenderness.
+
+41
+00:02:38.187 --> 00:02:43.121
+That is the overhang, how far the part sticks out free, divided by the diameter.
+
+42
+00:02:43.814 --> 00:02:45.927
+Here that is 8 times the diameter.
+
+43
+00:02:46.941 --> 00:02:48.938
+A rule of thumb from machine builders.
+
+44
+00:02:49.709 --> 00:02:53.018
+Up to about 3 times the diameter the chuck manages alone.
+
+45
+00:02:53.686 --> 00:02:56.798
+Above that the tailstock supports the free end with a centre.
+
+46
+00:02:57.838 --> 00:03:01.205
+Above about 6 times the diameter a steady rest is added.
+
+47
+00:03:01.946 --> 00:03:04.013
+That is a support with rollers halfway.
+
+48
+00:03:04.738 --> 00:03:06.422
+So this shaft needs both.

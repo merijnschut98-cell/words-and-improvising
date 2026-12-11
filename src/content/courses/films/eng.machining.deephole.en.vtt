@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.400
+With deep holes one number decides everything.
+
+2
+00:00:04.096 --> 00:00:07.881
+That is the depth divided by the diameter, L divided by D.
+
+3
+00:00:08.520 --> 00:00:13.001
+A hole of 6 millimetres and 90 millimetres deep is fifteen times D.
+
+4
+00:00:14.252 --> 00:00:18.478
+Up to three to five times D an ordinary twist drill goes through in one go.
+
+5
+00:00:19.165 --> 00:00:23.402
+Above that every chip flute fills up, the chips jam and the tip gets hot.
+
+6
+00:00:24.183 --> 00:00:26.134
+The drill breaks or runs off line.
+
+7
+00:00:26.837 --> 00:00:31.295
+Above ten times D suppliers speak of deep drilling, with their own techniques.
+
+8
+00:00:32.644 --> 00:00:37.009
+With peck drilling the drill goes in a little way and pulls back to clear the chips.
+
+9
+00:00:37.785 --> 00:00:39.167
+Then it goes on again.
+
+10
+00:00:39.854 --> 00:00:45.125
+In G-code, the language of the CNC program, that is the drilling cycle G83.
+
+11
+00:00:45.788 --> 00:00:49.608
+It works with ordinary drills, but every retraction costs time.
+
+12
+00:00:50.856 --> 00:00:54.025
+With through-spindle coolant a carbide drill with coolant channels
+
+13
+00:00:54.072 --> 00:00:57.044
+gets coolant at high pressure through the spindle and the drill.
+
+14
+00:00:57.720 --> 00:01:01.331
+The fluid cools the tip and flushes the chips out along the flutes.
+
+15
+00:01:02.091 --> 00:01:04.018
+Often it can be done without pecking.
+
+16
+00:01:05.352 --> 00:01:09.241
+Such drills reach some 12 to 30 times D according to suppliers,
+
+17
+00:01:09.415 --> 00:01:11.749
+with a short drill first for a pilot hole.
+
+18
+00:01:12.396 --> 00:01:15.868
+Deeper still, or extremely straight, it becomes a gun drill.
+
+19
+00:01:16.524 --> 00:01:18.869
+That has one cutting edge and a hollow shank.
+
+20
+00:01:19.566 --> 00:01:22.202
+The coolant goes through the shank at high pressure and
+
+21
+00:01:22.236 --> 00:01:24.976
+takes the chips along through a groove on the outside.
+
+22
+00:01:26.002 --> 00:01:28.603
+So deep drilling is about chip evacuation.
+
+23
+00:01:29.287 --> 00:01:31.319
+Getting the chips out before they jam.
+
+24
+00:01:32.014 --> 00:01:33.895
+The cut itself is not the problem.
+
+25
+00:01:35.136 --> 00:01:37.388
+This is what the process engineer weighs up.
+
+26
+00:01:38.080 --> 00:01:41.874
+Pecking with a cheap drill on a machine without coolant through the spindle.
+
+27
+00:01:42.570 --> 00:01:45.902
+Or an expensive carbide drill that drills through in one go,
+
+28
+00:01:45.983 --> 00:01:48.584
+but asks for a machine with high-pressure coolant.
+
+29
+00:01:49.342 --> 00:01:51.397
+For a few pieces pecking often wins.
+
+30
+00:01:52.139 --> 00:01:54.542
+For series usually coolant through the spindle.
+
+31
+00:01:55.536 --> 00:01:57.010
+Also look in the chip bin.
+
+32
+00:01:57.670 --> 00:02:00.061
+Long strings or chips discoloured blue mean
+
+33
+00:02:00.119 --> 00:02:02.720
+that the evacuation or the cooling falls short.
+
+34
+00:02:04.125 --> 00:02:06.864
+In the example a hydraulic block gets one hole per
+
+35
+00:02:06.911 --> 00:02:09.837
+piece of 6 millimetres and 90 millimetres deep,
+
+36
+00:02:09.918 --> 00:02:11.195
+fifteen times D.
+
+37
+00:02:11.862 --> 00:02:13.812
+There are 10,000 pieces a year.
+
+38
+00:02:14.511 --> 00:02:18.493
+Option A is an HSS drill that pecks in steps of 6 millimetres,
+
+39
+00:02:18.772 --> 00:02:21.442
+at an assumed 100 millimetres per minute.
+
+40
+00:02:22.203 --> 00:02:26.371
+That takes 54 seconds of cutting and some 30 seconds of retracting,
+
+41
+00:02:26.533 --> 00:02:28.507
+84 seconds in all per hole.
+
+42
+00:02:29.496 --> 00:02:32.782
+Option B is a carbide drill with coolant through the spindle,
+
+43
+00:02:32.990 --> 00:02:36.519
+at an assumed 400 millimetres per minute and without pecking.
+
+44
+00:02:37.227 --> 00:02:40.048
+We leave the short pilot hole out of consideration.
+
+45
+00:02:40.758 --> 00:02:44.148
+How long does that take per hole, and how many hours does it save a year?
+
+46
+00:02:45.163 --> 00:02:48.402
+Option B takes 13.5 seconds per hole.
+
+47
+00:02:49.066 --> 00:02:52.688
+The difference with option A is 70.5 seconds per hole.
+
+48
+00:02:53.365 --> 00:02:57.742
+Over 10,000 pieces that saves 196 hours a year.
+
+49
+00:02:58.735 --> 00:03:00.558
+Against that stand a dearer drill,
+
+50
+00:03:00.732 --> 00:03:04.865
+a machine with coolant through the spindle or a conversion, and the pilot hole.
+
+51
+00:03:05.542 --> 00:03:09.954
+At 196 hours a year that usually pays back quickly.
+
+52
+00:03:10.651 --> 00:03:13.461
+Do ask whether the machine really delivers that pressure,
+
+53
+00:03:13.658 --> 00:03:15.597
+and whether the coolant is well filtered.

@@ -1503,6 +1503,354 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.defects.en.vtt"
       }
+    },
+    "eng.machining.cutting": {
+      "poster": "src/content/courses/films/eng.machining.cutting.jpg",
+      "nl": {
+        "dur": 210.4,
+        "bytes": 5318182,
+        "scenes": [
+          0,
+          39.45,
+          66.18,
+          122.53,
+          177.09
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cutting.nl.vtt"
+      },
+      "en": {
+        "dur": 230.8,
+        "bytes": 5662321,
+        "scenes": [
+          0,
+          44.24,
+          76.24,
+          139.43,
+          197.01
+        ],
+        "vtt": "src/content/courses/films/eng.machining.cutting.en.vtt"
+      }
+    },
+    "eng.machining.processes": {
+      "poster": "src/content/courses/films/eng.machining.processes.jpg",
+      "nl": {
+        "dur": 263.5,
+        "bytes": 5029331,
+        "scenes": [
+          0,
+          44.1,
+          94.43,
+          112,
+          158.82,
+          186.53,
+          202.88,
+          240.33
+        ],
+        "vtt": "src/content/courses/films/eng.machining.processes.nl.vtt"
+      },
+      "en": {
+        "dur": 274.1,
+        "bytes": 5190238,
+        "scenes": [
+          0,
+          42.48,
+          92.43,
+          112.42,
+          158.98,
+          188.48,
+          207.54,
+          249.6
+        ],
+        "vtt": "src/content/courses/films/eng.machining.processes.en.vtt"
+      }
+    },
+    "eng.machining.turncell": {
+      "poster": "src/content/courses/films/eng.machining.turncell.jpg",
+      "nl": {
+        "dur": 184,
+        "bytes": 3333158,
+        "scenes": [
+          0,
+          9.11,
+          81.02
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turncell.nl.vtt"
+      },
+      "en": {
+        "dur": 203.6,
+        "bytes": 3632557,
+        "scenes": [
+          0,
+          10.41,
+          90.14
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turncell.en.vtt"
+      }
+    },
+    "eng.machining.turnfinish": {
+      "poster": "src/content/courses/films/eng.machining.turnfinish.jpg",
+      "nl": {
+        "dur": 173.8,
+        "bytes": 3878850,
+        "scenes": [
+          0,
+          10.65,
+          107.8,
+          139.34
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turnfinish.nl.vtt"
+      },
+      "en": {
+        "dur": 188.1,
+        "bytes": 4115273,
+        "scenes": [
+          0,
+          11.44,
+          115.91,
+          149.3
+        ],
+        "vtt": "src/content/courses/films/eng.machining.turnfinish.en.vtt"
+      }
+    },
+    "eng.machining.mill": {
+      "poster": "src/content/courses/films/eng.machining.mill.jpg",
+      "nl": {
+        "dur": 177.7,
+        "bytes": 4074052,
+        "scenes": [
+          0,
+          28.91,
+          60.89,
+          93.06,
+          126.75,
+          160.26
+        ],
+        "vtt": "src/content/courses/films/eng.machining.mill.nl.vtt"
+      },
+      "en": {
+        "dur": 189.2,
+        "bytes": 4268977,
+        "scenes": [
+          0,
+          29.44,
+          63.7,
+          97.08,
+          133.59,
+          169.36
+        ],
+        "vtt": "src/content/courses/films/eng.machining.mill.en.vtt"
+      }
+    },
+    "eng.machining.millfeeds": {
+      "poster": "src/content/courses/films/eng.machining.millfeeds.jpg",
+      "nl": {
+        "dur": 173.2,
+        "bytes": 3406457,
+        "scenes": [
+          0,
+          9.65,
+          38.74,
+          68.74,
+          100.75,
+          132.92
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millfeeds.nl.vtt"
+      },
+      "en": {
+        "dur": 190.4,
+        "bytes": 3654478,
+        "scenes": [
+          0,
+          11.07,
+          42.32,
+          76.16,
+          109.68,
+          146.23
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millfeeds.en.vtt"
+      }
+    },
+    "eng.machining.millstrategy": {
+      "poster": "src/content/courses/films/eng.machining.millstrategy.jpg",
+      "nl": {
+        "dur": 184,
+        "bytes": 4474001,
+        "scenes": [
+          0,
+          9.4,
+          38.37,
+          66.85,
+          99.44,
+          127.2
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millstrategy.nl.vtt"
+      },
+      "en": {
+        "dur": 202.2,
+        "bytes": 4787426,
+        "scenes": [
+          0,
+          10.67,
+          41.19,
+          71.66,
+          105.79,
+          137.81
+        ],
+        "vtt": "src/content/courses/films/eng.machining.millstrategy.en.vtt"
+      }
+    },
+    "eng.machining.fiveaxis": {
+      "poster": "src/content/courses/films/eng.machining.fiveaxis.jpg",
+      "nl": {
+        "dur": 175,
+        "bytes": 3530806,
+        "scenes": [
+          0,
+          9.5,
+          31.65,
+          64.74,
+          94.53,
+          124.96
+        ],
+        "vtt": "src/content/courses/films/eng.machining.fiveaxis.nl.vtt"
+      },
+      "en": {
+        "dur": 191.7,
+        "bytes": 3759136,
+        "scenes": [
+          0,
+          10.7,
+          35.3,
+          70.71,
+          104.12,
+          137.44
+        ],
+        "vtt": "src/content/courses/films/eng.machining.fiveaxis.en.vtt"
+      }
+    },
+    "eng.machining.drill": {
+      "poster": "src/content/courses/films/eng.machining.drill.jpg",
+      "nl": {
+        "dur": 156.5,
+        "bytes": 2918938,
+        "scenes": [
+          0,
+          38.14,
+          69.68,
+          86.54,
+          113.11
+        ],
+        "vtt": "src/content/courses/films/eng.machining.drill.nl.vtt"
+      },
+      "en": {
+        "dur": 170.3,
+        "bytes": 3062673,
+        "scenes": [
+          0,
+          39.71,
+          76.38,
+          94.44,
+          121.88
+        ],
+        "vtt": "src/content/courses/films/eng.machining.drill.en.vtt"
+      }
+    },
+    "eng.machining.holes": {
+      "poster": "src/content/courses/films/eng.machining.holes.jpg",
+      "nl": {
+        "dur": 173.1,
+        "bytes": 2959018,
+        "scenes": [
+          0,
+          9.03,
+          21.61,
+          51.23,
+          81.36,
+          107.14,
+          126.05
+        ],
+        "vtt": "src/content/courses/films/eng.machining.holes.nl.vtt"
+      },
+      "en": {
+        "dur": 191.9,
+        "bytes": 3190801,
+        "scenes": [
+          0,
+          8.99,
+          24.35,
+          58.78,
+          93.68,
+          122.61,
+          142.69
+        ],
+        "vtt": "src/content/courses/films/eng.machining.holes.en.vtt"
+      }
+    },
+    "eng.machining.deephole": {
+      "poster": "src/content/courses/films/eng.machining.deephole.jpg",
+      "nl": {
+        "dur": 178.3,
+        "bytes": 3714818,
+        "scenes": [
+          0,
+          12.3,
+          29.71,
+          46.45,
+          59.89,
+          87.82,
+          112.26
+        ],
+        "vtt": "src/content/courses/films/eng.machining.deephole.nl.vtt"
+      },
+      "en": {
+        "dur": 197.3,
+        "bytes": 4023220,
+        "scenes": [
+          0,
+          13.82,
+          32.21,
+          50.43,
+          64.92,
+          94.72,
+          123.69
+        ],
+        "vtt": "src/content/courses/films/eng.machining.deephole.en.vtt"
+      }
+    },
+    "eng.machining.tools": {
+      "poster": "src/content/courses/films/eng.machining.tools.jpg",
+      "nl": {
+        "dur": 201.7,
+        "bytes": 3990030,
+        "scenes": [
+          0,
+          26.49,
+          42.77,
+          68.79,
+          87.78,
+          99.86,
+          118.6,
+          136.43,
+          166.5
+        ],
+        "vtt": "src/content/courses/films/eng.machining.tools.nl.vtt"
+      },
+      "en": {
+        "dur": 215.9,
+        "bytes": 4158604,
+        "scenes": [
+          0,
+          27.88,
+          45.34,
+          72.94,
+          93.38,
+          105.99,
+          125.41,
+          144.51,
+          176.22
+        ],
+        "vtt": "src/content/courses/films/eng.machining.tools.en.vtt"
+      }
     }
   }
 }
