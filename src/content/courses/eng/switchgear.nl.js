@@ -1199,7 +1199,7 @@ export default {
     {
       id: 'eng.switchgear.selectivity',
       gist: 'Selectiviteit betekent dat alleen de beveiliging het dichtst bij de fout afschakelt, zodat zo min mogelijk klanten zonder stroom komen.',
-      film: 'eng.switchgear.protection',
+      film: 'eng.switchgear.selectivity',
       figure: 'eng.switchgear.selectivity',
       title: 'Selectiviteit',
       pre: [

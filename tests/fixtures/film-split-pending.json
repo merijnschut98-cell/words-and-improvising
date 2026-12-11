@@ -11,8 +11,7 @@
     "eng.quality.capability",
     "eng.quality.variation",
     "eng.spc.charts",
-    "eng.spc.tampering",
-    "eng.switchgear.selectivity"
+    "eng.spc.tampering"
   ],
   "films": [
     "eng.gridbasics.congestion",
@@ -23,8 +22,7 @@
     "eng.mechanics.tensile",
     "eng.power.motor",
     "eng.quality.spc",
-    "eng.quality.tolerance",
-    "eng.switchgear.protection"
+    "eng.quality.tolerance"
   ],
   "startScenes": [
     "eng.gridbasics.congestion#3",

@@ -1199,7 +1199,7 @@ export default {
     {
       id: 'eng.switchgear.selectivity',
       gist: 'Selectivity means only the protection closest to the fault trips, so as few customers as possible lose power.',
-      film: 'eng.switchgear.protection',
+      film: 'eng.switchgear.selectivity',
       figure: 'eng.switchgear.selectivity',
       title: 'Selectivity',
       pre: [
