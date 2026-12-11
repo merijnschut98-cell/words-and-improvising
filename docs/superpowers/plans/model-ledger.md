@@ -452,4 +452,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Fix practice test intro count (spec.size vs drawn) | sonnet | 31 | 24 min | 120k | draw moved to intro, test added; smoke cut off by time limit; merged after review |
 | 2026-12-11 | Review: practice test intro count | sonnet | 17 | 32 min | 104k | merge after 1 fix (failed intro load needed two taps); full smoke all good |
 | 2026-12-11 | Film split: pm.devops.pipeline (own film) + fourkeys (text, 2 pictures) | sonnet | 50 | 6 min | 261k | merged after review |
-| 2026-12-11 | Review: film split pm.devops | sonnet | ? | ? | ? | approve after 1 fix (beat s5.4 now says its claim) |
+| 2026-12-11 | Review: film split pm.devops | sonnet | 20 | 2 min | 130k | approve after 1 fix (beat s5.4 now says its claim) |
+| 2026-12-11 | Film split: pm.agile (forecast, flowsteer, board, wip, flowmetrics own films) | sonnet | 93 | 17 min | 133k | merged after review |
+| 2026-12-11 | Review: film split pm.agile | sonnet | 59 | 9 min | 203k | approve after small fixes (unclear antecedents, panel overflow, one point added to wip) |

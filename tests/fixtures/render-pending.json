@@ -13,6 +13,11 @@
     "eng.moulding.materials",
     "eng.switchgear.protection",
     "eng.transformers.principle",
+    "pm.agile.board",
+    "pm.agile.flowmetrics",
+    "pm.agile.flowsteer",
+    "pm.agile.forecast",
+    "pm.agile.wip",
     "pm.devops.pipeline"
   ]
 }

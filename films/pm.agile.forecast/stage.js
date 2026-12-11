@@ -1,74 +1,10 @@
-// The stage of the film "Voorspellen en sturen op flow / Forecasting and
-// steering on flow": a pure function of (scene, u). Inlined into the page after
-// the anatomy kit and a preamble from build.mjs that defines C (the panel's
-// blocks, the strip's parts, the board's note grid, the week cells, the two
-// examples' data), CAM (one camera move per scene), W and H. Moves are placed
-// per Dutch caption beat (beatStarts), so the video's narration timing
-// (films/_kit/beatwarp.js) keeps them in step. The panel at the top right gets
-// one card per scene, each block in its own cue group (o[key] goes into data-k
-// "p_<key>"), all text at 22 units (a video film); a card that needs more room
-// turns a page within its scene. The strip along the bottom carries the
-// scene's chart: the cone, the range of weeks, the histogram of runs, the
-// steps of NoEstimates and Goodhart, the throughput bars and the share of runs
-// done, the sorted cycle times, the ages, the cumulative flow diagram and the
-// utilisation curve. The board in the room gets its notes (open, under way,
-// done; one item ages in test), the week strip its marks.
-/* global C, CAM, W, H, span, beatStarts */
-const STAGE = (() => {
-  const svg = document.querySelector('.fp-stage svg');
-  const E = {};
-  svg.querySelectorAll('[data-k]').forEach((el) => { E[el.getAttribute('data-k')] = el; });
-  const D = JSON.parse(document.getElementById('film-data').textContent);
-  const NL = document.documentElement.getAttribute('lang') !== 'en';
-  const tr = (nl, en) => (NL ? nl : en);
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const f1 = (v) => (Math.round(v * 10) / 10).toString();
-  const set = (e, html) => { if (e.__h !== html) { e.innerHTML = html; e.__h = html; } };
-  const move = (e, t) => { if (e.__t !== t) { e.setAttribute('transform', t); e.__t = t; } };
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const txt = (x, y, t, cls = 'pm-txt', anchor = 'start') => `<text class="${cls}" x="${f1(x)}" y="${f1(y)}" font-size="22" text-anchor="${anchor}">${esc(t)}</text>`;
-  const rect = (x, y, w, h, cls, r = 6) => `<rect class="${cls}" x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}" rx="${r}"/>`;
-  const path = (d, cls) => `<path class="${cls}" d="${d}"/>`;
-  const op = (a, body) => (a <= 0.01 || !body ? '' : a >= 0.999 ? body : `<g style="opacity:${a.toFixed(2)}">${body}</g>`);
-  const X0 = 340;
-  const X1 = 620;
-  const CW = X1 - X0;
-  const card = (y, h, cls = 'pm-card') => rect(X0 - 6, y, CW + 12, h, cls, 8);
-  // lines of [text, class] from y down, 26 apart
-  const lines = (y, list, x = X0) => list.map(([t, cls], i) => (t ? txt(x, y + i * 26, t, cls || 'pm-txt') : '')).join('');
-  // a card from y with a first line in bold (accent when hot) and more lines below
-  const box = (y, head, rest, hot = false) => {
-    const more = rest.map((t) => (Array.isArray(t) ? t : [t])).filter(([t]) => t);
-    return card(y, 20 + 26 * (more.length + 1), hot ? 'pm-hot' : 'pm-card') + lines(y + 28, [[head, hot ? 'pm-on' : 'pm-big'], ...more], X0 + 4);
-  };
-  // b at or after beat k: 1; before: 0; in beat k: the eased progress from a to c
-  const at = (b, p, k, a = 0.05, c = 0.3) => (b > k ? 1 : b < k ? 0 : span(p, a, c));
-  // a page of the card that shows from beat k0 and gives way at beat k1 (-1: never)
-  const page = (b, p, k0, k1) => (b < k0 ? 0 : b === k0 && k0 > 0 ? span(p, 0.02, 0.2) : b < k1 || k1 < 0 ? 1 : b === k1 ? 1 - span(p, 0, 0.12) : 0);
-  const DIA = tr('schema', 'diagram');
-  const EX = tr('voorbeeld', 'example');
-
-  function beatOf(si, u) {
-    const sc = D.scenes[si];
-    const fr = beatStarts(sc, 'nl').map((x) => x / sc.dur);
-    let b = 0;
-    for (let i = 0; i < fr.length; i++) if (u >= fr[i] - 1e-9) b = i;
-    const a0 = fr[b];
-    const a1 = b + 1 < fr.length ? fr[b + 1] : 1;
-    return { b, p: clamp((u - a0) / Math.max(1e-6, a1 - a0), 0, 1) };
-  }
-  function camera(si, u) {
-    const c = CAM[si];
-    const kk = span(u, 0, 1);
-    const cx = lerp(c.from[0], c.to[0], kk);
-    const cy = lerp(c.from[1], c.to[1], kk);
-    const s = lerp(c.from[2], c.to[2], kk);
-    move(E.world, `translate(${f1(cx)} ${f1(cy)}) scale(${s.toFixed(4)}) translate(${f1(-cx)} ${f1(-cy)})`);
-  }
-
-  // ---------------------------------------------------------------- the cards
-  // Each returns { head: [title, tag], <cue>: svg }.
+// The stage of the film "Voorspellen zonder schijnzekerheid / Forecasting without false certainty" (lesson
+// pm.agile.forecast): the cards of its five scenes and the charts along the bottom, appended to stage-lib.js (which
+// opens the function and holds the helpers). A pure function of (scene, u). The panel carries one card per scene
+// (the cone, a probability and a throughput range, the simulation, NoEstimates and Goodhart's law, the go-live
+// date); the strip the chart of the scene: the cone and its narrowing, the probability over the end date, the range
+// of weeks, the histogram of runs, the steps of NoEstimates and Goodhart, the throughput bars and the share of runs
+// done. The board in the room gets its notes, the week strip its marks.
   // s1: the cone; the range at the initial idea; how it narrows
   function s1(b, p) {
     const o = { head: [tr('de kegel', 'the cone'), DIA] };
@@ -130,70 +66,9 @@ const STAGE = (() => {
     if (b >= 6) o.add = op(page(b, p, 6, -1), box(54, tr('zeg erbij', 'add'), [tr('10 weken historie: weinig,', '10 weeks history: little,'), [tr('spreiding wellicht groter', 'spread probably wider'), 'pm-mute'], tr('geldt voor 48 items:', 'holds for 48 items:'), tr('groeit de lijst, schuift', 'list grows, date moves'), tr('de datum; elke week bij,', 'update every week, see'), tr('verschuiving vroeg zien', 'a shift early')], true));
     return o;
   }
-  // s6: the SLE; the percentile; more than an average
-  function s6(b, p) {
-    const o = { head: ['SLE', DIA] };
-    o.sle = box(54, 'service level expectation', [[tr('Kanban Guide:', 'Kanban Guide:'), 'pm-mute'], tr('een tijd met een kans,', 'a time with a chance,'), tr('85% binnen 8 dagen', '85% within 8 days')], b === 0);
-    if (b >= 1) o.pct = op(at(b, p, 1), lines(198, [[tr('percentiel: de waarde', 'percentile: the value'), b === 1 ? 'pm-on' : 'pm-big'], [tr('waar een deel van de', 'below which a share of'), ''], [tr('metingen onder valt', 'the measurements falls'), '']]));
-    if (b >= 2) o.avg = op(at(b, p, 2), lines(276, [[tr('zegt meer dan gemiddelde', 'tells more than average'), 'pm-on']]));
-    return o;
-  }
-  // s7: work item age; the control chart; the CFD; growing WIP; conservation of flow
-  function s7(b, p) {
-    const o = { head: [tr('sturen op flow', 'steering on flow'), DIA] };
-    const A = page(b, p, 0, 2);
-    o.age = op(A, box(54, 'work item age', [[tr('leeftijd: items onderweg', 'age of items under way'), 'pm-mute'], tr('7 van 8 dagen: nu', '7 of 8 days: discuss now,'), tr('bespreken, niet te laat', 'not when it is late')], b === 0));
-    if (b >= 1) o.ctrl = op(A * at(b, p, 1), lines(194, [[tr('vroeg signaal, zoals', 'early signal, like a'), 'pm-big'], [tr('een regelkaart: ingrijpen', 'control chart: step in'), ''], [tr('vóór buiten specificatie', 'before out of spec'), '']]));
-    const B = page(b, p, 2, -1);
-    if (b >= 2) o.cfd = op(B, box(54, tr('cumulatief', 'cumulative flow'), [[tr('stroomdiagram', 'diagram'), 'pm-big'], [tr('per dag, banden per stap', 'per day, a band a step'), 'pm-mute'], tr('dikker = bottleneck', 'thicker = bottleneck')], b === 2));
-    if (b >= 3) o.grow = op(B * at(b, p, 3) * (b === 4 ? 1 - span(p, 0, 0.15) : 1), lines(206, [[tr('in en klaar uit elkaar:', 'in and done apart:'), b === 3 ? 'pm-on' : 'pm-big'], [tr('onderhanden werk groeit', 'work in progress grows'), 'pm-mute']]));
-    if (b >= 4) o.cons = op(at(b, p, 4, 0.1, 0.3), lines(200, [[tr('behoud van flow: wat', 'conservation of flow:'), 'pm-on'], [tr('begint, komt gemiddeld', 'what starts, finishes'), ''], [tr('ook af; voorwaarde voor', 'on average; a condition'), ''], [tr('de wet van Little', 'for Little’s law'), '']]));
-    return o;
-  }
-  // s8: utilisation and the queueing factor; Reinertsen; 100 %; for you; the experts
-  function s8(b, p) {
-    const o = { head: [tr('bezettingsgraad', 'utilisation'), DIA] };
-    const A = page(b, p, 0, 3);
-    o.util = op(A, box(54, tr('bezettingsgraad', 'utilisation'), [[tr('deel van de tijd bezig', 'share of time busy'), 'pm-mute'], tr('wachttijd ~ b / (1 − b)', 'waiting ~ u / (1 − u)'), tr('80% → 4, 90% → 9', '80% → 4, 90% → 9'), tr('95% → 19', '95% → 19')], b === 0));
-    if (b >= 1) o.rein = op(A * at(b, p, 1), lines(222, [[tr('één model; de vorm geldt', 'one model; the shape'), 'pm-mute'], [tr('breed (Reinertsen)', 'holds widely (Reinertsen)'), 'pm-big']]));
-    if (b >= 2) o.full = op(A * at(b, p, 2), lines(274, [[tr('100%: geen ruimte', '100%: no room'), 'pm-on']]));
-    const B = page(b, p, 3, -1);
-    if (b >= 3) o.lean = op(B, box(54, tr('voor jou', 'for you'), [tr('reden voor buffers en', 'reason for buffers and'), tr('heijunka: gelijkmatig', 'heijunka: level'), tr('plannen; kenniswerk', 'scheduling; knowledge'), [tr('varieert veel meer', 'work varies far more'), 'pm-mute']], b === 3));
-    if (b >= 4) o.exp = op(B * at(b, p, 4), lines(228, [[tr('vraag: onze SLE? hoeveel', 'ask: our SLE? how many'), 'pm-big'], [tr('items boven de helft?', 'items past half of it?'), 'pm-big'], [tr('welke band groeit?', 'which band is growing?'), 'pm-on']]));
-    return o;
-  }
-  // s9: twenty cycle times; the 85th percentile; the 9-day item; the tail
-  function s9(b, p) {
-    const o = { head: [tr('SLE afspreken', 'agreeing an SLE'), EX] };
-    const A = page(b, p, 0, 2);
-    o.sort = op(A, lines(70, [[tr('sorteermachines:', 'sorting machines:'), b === 0 ? 'pm-on' : 'pm-big'], [tr('20 cycle times, gemiddeld', '20 cycle times, average'), ''], [tr('160 / 20 = 8 dagen', '160 / 20 = 8 days'), ''], [tr('maar waar kan de klant', 'what can the customer'), 'pm-mute'], [tr('op rekenen?', 'count on?'), 'pm-mute']]));
-    if (b >= 1) o.p85 = op(A * at(b, p, 1), lines(212, [[tr('85% van 20 = 17; 17e: 11', '85% of 20 = 17; 17th: 11'), 'pm-big'], [tr('SLE: 85% binnen 11 dagen', 'SLE: 85% in 11 days'), 'pm-on']]));
-    const B = page(b, p, 2, -1);
-    if (b >= 2) o.nine = op(B, box(54, tr('9 dagen in testen', '9 days in testing'), [tr('op de machine: bijna 11', 'on the machine: near 11'), tr('vandaag in het overleg:', 'today, team meeting:'), [tr('wat houdt het op? hulp?', 'what holds it? help?'), 'pm-mute']], b === 2));
-    if (b >= 3) o.tail = op(B * at(b, p, 3), lines(192, [[tr('staart: 14, 18, 25 dagen', 'tail: 14, 18, 25 days'), 'pm-big'], [tr('gemeen? bijv. wachten op', 'shared? e.g. waiting for'), ''], [tr('een machine om te testen', 'a machine to test on'), ''], [tr('vaak de echte verbetering', 'often the real gain'), 'pm-on']]));
-    return o;
-  }
-  const CARDS = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
+  const CARDS = [s1, s2, s3, s4, s5];
 
   // ---------------------------------------------------------------- the strip
-  const BASE = 386;
-  // a row of labels laid out by their length (about 13 units a lower-case
-  // character at 22 units, bold; 16 a capital), centred in the strip, arrows
-  // between them, each in a box
-  const wOf = (t) => [...t].reduce((a, ch) => a + (/[A-Z%]/.test(ch) ? 16 : /[ ?.,:]/.test(ch) ? 7 : 13), 0);
-  const row = (items, hot = -1) => {
-    const gap = 46;
-    const ws = items.map((t) => wOf(t) + 20);
-    let x = 320 - (ws.reduce((a, v) => a + v, 0) + gap * (items.length - 1)) / 2;
-    return items.map((t, i) => {
-      const w = ws[i];
-      let out = '';
-      if (i > 0) out += path(`M${f1(x - 32)} 345h18M${f1(x - 19)} 340l5 5l-5 5`, 'pm-line');
-      out += rect(x, 326, w, 38, i === hot ? 'pm-barhot' : 'pm-blk', 5) + txt(x + w / 2, 352, t, 'pm-big', 'middle');
-      x += w + gap;
-      return out;
-    }).join('');
-  };
   // s1: the cone, 4× above and 0.25× below at the left, 1× at the right
   const CONE = { x0: 112, x1: 580, mid: 345, half: 41 };
   const coneH = (x) => CONE.half * Math.pow(1 - (x - CONE.x0) / (CONE.x1 - CONE.x0), 1.3);
@@ -247,7 +122,7 @@ const STAGE = (() => {
   const hx = (i) => 130 + i * 38;
   function histSvg(g) {
     return HB.map((v, i) => rect(hx(i), BASE - 5 * v * g, 32, 5 * v * g, 'pm-bar', 2)).join('') + path(`M110 ${BASE}H520`, 'pm-line')
-      + txt(16, 352, 'runs', 'pm-mute');
+      + txt(16, 352, tr('runs', 'runs'), 'pm-mute');
   }
   // the weeks by which 50 and 85 % of the runs are done (the bins' running share)
   const share = (q) => { const all = HB.reduce((a, v) => a + v, 0); let acc = 0; for (let i = 0; i < HB.length; i++) { acc += HB[i]; if (acc / all >= q) return i; } return HB.length - 1; };
@@ -263,52 +138,9 @@ const STAGE = (() => {
     const full = 480;
     const out = CUM.map(([wk, pc, lab], i) => {
       const y = 300 + i * 30;
-      return txt(16, y + 21, tr(`≤ ${wk} wk`, `≤ ${wk} wk`), 'pm-big') + rect(x0, y, full * (pc / 100), 25, i === hot ? 'pm-barhot' : 'pm-bar', 3) + txt(x0 + full * (pc / 100) - 8, y + 21, lab || tr('vrijwel alle', 'practically all'), i === hot ? 'pm-on' : 'pm-big', 'end');
+      return txt(16, y + 21, wk === 10 ? tr('≤ 10 wk', '≤ 10 wk') : wk === 11 ? tr('≤ 11 wk', '≤ 11 wk') : tr('≤ 12 wk', '≤ 12 wk'), 'pm-big') + rect(x0, y, full * (pc / 100), 25, i === hot ? 'pm-barhot' : 'pm-bar', 3) + txt(x0 + full * (pc / 100) - 8, y + 21, lab || tr('vrijwel alle', 'practically all'), i === hot ? 'pm-on' : 'pm-big', 'end');
     }).join('');
     return out + (line ? path(`M${f1(x0 + full * 0.85)} 298V356`, 'pm-mark') : '');
-  }
-  // s6 and s9: the twenty cycle times from short to long
-  const bx = (i) => 54 + i * 27.5;
-  const bh = (v) => v * 2.7;
-  const BB = 366;
-  function barsSvg(labels, hot) {
-    return C.CT.map((v, i) => rect(bx(i), BB - bh(v), 20, bh(v), hot(i) ? 'pm-barhot' : 'pm-bar', 2)
-      + (labels ? txt(bx(i) + 10, 391, String(v), hot(i) ? 'pm-on' : 'pm-mute', 'middle') : '')).join('') + path(`M44 ${BB}H608`, 'pm-line');
-  }
-  const p85x = bx(16) + 24;
-  const p85 = (lab) => path(`M${f1(p85x)} 298V${BB}`, 'pm-mark') + txt(p85x - 6, 320, lab, 'pm-on', 'end');
-  // s7: the ages of the items under way against the 8 days of the SLE
-  const AGES = [2, 5, 3, 7, 1, 4];
-  function ageSvg(hotAge) {
-    const lim = BASE - 8 * 9;
-    return AGES.map((v, i) => { const x = 150 + i * 62; const hot = v === 7 && hotAge; return rect(x, BASE - 9 * v, 36, 9 * v, hot ? 'pm-barhot' : 'pm-bar', 2) + (hot ? txt(x + 44, BASE - 9 * v + 20, '7', 'pm-on') : ''); }).join('')
-      + path(`M140 ${BASE}H530`, 'pm-line') + path(`M140 ${lim}H530`, 'pm-over') + txt(16, lim + 8, tr('SLE: 8 d', 'SLE: 8 d'), 'pm-on') + txt(16, BASE - 6, tr('leeftijd', 'age'), 'pm-mute');
-  }
-  // the cumulative flow diagram: arrived, started and done per day, the middle band growing
-  const DAYS = 12;
-  const cx = (d) => 140 + d * 38;
-  const cy = (n) => BASE - n * 2.2;
-  const ARR = (d, k) => 4 + d * 3;
-  const STA = (d, k) => 2 + d * 2.8;
-  const DON = (d, k) => (k ? d * 2.75 : d * (2.4 - d * 0.1));
-  function cfdSvg(k, edge) {
-    const line = (f) => Array.from({ length: DAYS }, (_, d) => `${f1(cx(d))} ${f1(cy(f(d, k)))}`);
-    const band = (f, g, cls) => path(`M${line(f).join('L')}L${line(g).reverse().join('L')}Z`, cls);
-    return band(ARR, STA, 'pm-band3') + band(STA, DON, 'pm-band') + path(`M${line(DON).join('L')}L${f1(cx(DAYS - 1))} ${BASE}L${cx(0)} ${BASE}Z`, 'pm-band2')
-      + (edge ? path(`M${line(ARR).join('L')}`, 'pm-curve') + path(`M${line(DON).join('L')}`, 'pm-curve') : '')
-      + txt(16, 322, tr('in', 'in'), 'pm-mute') + txt(16, BASE - 6, tr('klaar', 'done'), 'pm-mute');
-  }
-  // s8: waiting against utilisation, u / (1 − u), with 80, 90 and 95 %
-  const ux = (u) => 70 + ((u - 0.5) / 0.5) * 520;
-  const uy = (f) => 364 - f * 2.8;
-  function curveSvg() {
-    const pts = [];
-    for (let u = 0.5; u <= 0.955; u += 0.015) pts.push(`${f1(ux(u))} ${f1(uy(u / (1 - u)))}`);
-    const dot = (u, f, lab, dx) => `<circle class="pm-dot" cx="${f1(ux(u))}" cy="${f1(uy(f))}" r="5"/>` + txt(ux(u) + dx, uy(f) + 8, lab, 'pm-on', dx < 0 ? 'end' : 'start');
-    return path(`M${ux(0.5)} 364H${ux(1)}`, 'pm-line') + path(`M${pts.join('L')}`, 'pm-curve')
-      + dot(0.8, 4, '4', -10) + dot(0.9, 9, '9', -10) + dot(0.95, 19, '19', -10)
-      + txt(ux(0.8), 390, '80%', 'pm-big', 'middle') + txt(ux(0.9), 390, '90%', 'pm-big', 'middle') + txt(ux(0.95) + 8, 390, '95%', 'pm-big', 'start')
-      + txt(16, 322, tr('wacht', 'wait'), 'pm-mute');
   }
   function strip(si, b, p) {
     const L = {};
@@ -333,43 +165,16 @@ const STAGE = (() => {
       if (b < 2 || b === 4) L.sTp = op(b === 0 ? span(p, 0.1, 0.4) : 1, tpSvg(b === 4));
       else L.sCum = op(b === 2 ? span(p, 0, 0.25) : 1, cumSvg(b === 5 || b === 6 ? 1 : b === 3 ? 0 : -1, b >= 5));
     }
-    if (si === 5) {
-      L.sSort = op(b === 0 ? span(p, 0.1, 0.5) : 1, barsSvg(false, (i) => b >= 1 && i <= 16));
-      if (b >= 1) L.sPct = op(at(b, p, 1, 0.3, 0.6), p85('85%') + (b >= 2 ? path(`M44 ${f1(BB - bh(8))}H608`, 'pm-over') + txt(48, f1(BB - bh(8) - 6), tr('gem.', 'avg'), 'pm-mute') : ''));
-    }
-    if (si === 6) {
-      if (b < 2) L.sAge = op(b === 0 ? span(p, 0.05, 0.3) : 1, ageSvg(true));
-      else if (b < 4) L.sCfd = op(b === 2 ? span(p, 0, 0.25) : 1, cfdSvg(false, false));
-      if (b === 3) L.sGrow = op(span(p, 0.1, 0.4), cfdSvg(false, true));
-      if (b === 4) L.sCons = op(span(p, 0, 0.3), cfdSvg(true, true));
-    }
-    if (si === 7) {
-      if (b < 3) L.sCurve = op(b === 0 ? span(p, 0.05, 0.4) : 1, curveSvg());
-      else if (b === 3) L.sLean = op(span(p, 0, 0.25), row([tr('buffers', 'buffers'), 'heijunka']));
-      else L.sLean = op(span(p, 0, 0.25), row([tr('plan < 100%', 'plan < 100%'), tr('kleiner werk', 'smaller work')]));
-    }
-    if (si === 8) {
-      L.sBars = barsSvg(true, (i) => (b === 1 && i === 16) || (b === 3 && i >= 17));
-      if (b >= 1 && b < 3) L.sP17 = op(at(b, p, 1, 0.3, 0.6), p85(tr('85%: 11', '85%: 11')));
-      if (b === 2) L.sNine = op(span(p, 0.1, 0.4), path(`M44 ${f1(BB - bh(11))}H608`, 'pm-over') + path(`M44 ${f1(BB - bh(9))}H${f1(bx(14) + 20)}`, 'pm-mark') + txt(48, f1(BB - bh(11) - 6), tr('SLE 11 · nu 9', 'SLE 11 · now 9'), 'pm-on'));
-    }
     return L;
   }
 
   // ---------------------------------------------------------------- the board's notes and the weeks
-  const N = C.NOTES;
-  const note = (c, r, cls) => { const u = N.u0 + c * N.du; const v = N.v0 + r * N.dv; return `<rect class="${cls}" x="${f1(u)}" y="${f1(v)}" width="${N.w}" height="${N.h}" rx=".6"/>`; };
-  const col = (c, n, cls) => { let s = ''; for (let r = 0; r < n; r++) s += note(c, r, typeof cls === 'function' ? cls(r) : cls); return s; };
-  function notes(si, b, p) {
+  function notes(si) {
     if (si === 0) return col(0, 8, 'pm-note');
     if (si <= 3) return col(0, 6, 'pm-note') + col(1, 2, 'pm-note') + col(2, 1, 'pm-note') + col(3, 3, 'pm-note');
-    if (si === 4) return col(0, 8, 'pm-note') + col(3, 6, 'pm-note');
-    // flow: to do, under way, test, done; one item ages in test (s7, s9)
-    const ageing = (si === 6 && b <= 1) || (si === 8 && b === 2);
-    return col(0, 3, 'pm-note') + col(1, 3, 'pm-note') + col(2, 2, (r) => (r === 0 && ageing ? (si === 8 ? 'pm-hotnote' : 'pm-old') : 'pm-note')) + col(3, 4, 'pm-note');
+    return col(0, 8, 'pm-note') + col(3, 6, 'pm-note');
   }
   function weeks(si, b) {
-    const cell = (i, cls) => { const [a, bb, c, d] = C.CELLS[i]; return `<rect class="${cls}" x="${f1(a)}" y="${f1(bb)}" width="${f1(c - a)}" height="${f1(d - bb)}"/>`; };
     let s = '';
     if (si === 1 && b >= 2) for (let i = 0; i < 8; i++) s += cell(i, 'pm-wk');
     if (si === 4 && b >= 1) {
@@ -387,7 +192,7 @@ const STAGE = (() => {
     for (const c of C.CUES) set(E[`p_${c}`], o[c] || '');
     const L = strip(si, b, p);
     for (const k of C.SPARTS) set(E[k], L[k] || '');
-    set(E.notesIn, notes(si, b, p));
+    set(E.notesIn, notes(si));
     set(E.cMarks, weeks(si, b));
   }
 

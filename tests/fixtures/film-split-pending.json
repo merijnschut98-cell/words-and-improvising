@@ -76,11 +76,7 @@
     "eng.spc.charts",
     "eng.spc.tampering",
     "eng.switchgear.installations",
-    "eng.switchgear.selectivity",
-    "pm.agile.board",
-    "pm.agile.flowmetrics",
-    "pm.agile.flowsteer",
-    "pm.agile.wip"
+    "eng.switchgear.selectivity"
   ],
   "films": [
     "eng.gridbasics.congestion",
@@ -113,9 +109,7 @@
     "eng.quality.spc",
     "eng.quality.tolerance",
     "eng.switchgear.devices",
-    "eng.switchgear.protection",
-    "pm.agile.forecast",
-    "pm.agile.kanban"
+    "eng.switchgear.protection"
   ],
   "startScenes": [
     "eng.gridbasics.congestion#3",

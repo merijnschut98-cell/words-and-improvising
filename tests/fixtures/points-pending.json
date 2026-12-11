@@ -41,8 +41,6 @@
     "eng.switchgear.devices",
     "eng.switchgear.protection",
     "eng.transformers.principle",
-    "pm.agile.forecast",
-    "pm.agile.kanban",
     "pm.plan.schedule"
   ]
 }
