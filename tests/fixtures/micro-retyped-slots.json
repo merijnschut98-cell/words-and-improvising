@@ -32,6 +32,10 @@
     "eng.power.air#r0": "3 m3/min leak flow sum (25% x 12 m3/min), now: what a compressor that keeps running loaded when production is stopped tells you (air escapes through leaks)",
     "eng.power.air#r1": "14% saving sum (2 bar x 7%), now: what lowering the network pressure from 8 to 6 bar does to the compressor energy (about 14% less, and the leaks shrink too)",
     "eng.power.hydraulics#r0": "30 kN force sum (150 bar on 2,000 mm2), now: what the cylinder force depends on (oil pressure and piston area)",
-    "eng.power.hydraulics#r1": "50 mm/s speed sum (0.0005 m3/s on 0.01 m2), now: what the piston speed depends on (flow divided by piston area)"
+    "eng.power.hydraulics#r1": "50 mm/s speed sum (0.0005 m3/s on 0.01 m2), now: what the piston speed depends on (flow divided by piston area)",
+    "eng.gridplanning.loadflow#r1": "173 A current sum (3 MVA / (1.73 x 10 kV)), now: how much of a common MV cable's rating a 3 MVA connection at 10 kV takes (a good half of 250 to 300 A)",
+    "eng.gridplanning.storage#r1": "200 kWh energy sum (50 kW x 4 hours), now: what a four-hour evening peak asks of a battery (enough MWh, not only enough MW)",
+    "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
+    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)"
   }
 }

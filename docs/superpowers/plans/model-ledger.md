@@ -498,3 +498,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: UI phase 6 | opus | 39 | 15 min | 144k | merge after fix: figure give-up race at 9-10 s and leaked bridge listeners; smoke film step fix confirmed correct |
 | 2026-12-11 | Micro split eng.power | sonnet | 81 | 30 min | 148k | 16 lessons x 5 parts, 9 slots retyped, 4 calc, lesson-calc-pending cleared for power; reviewed, merged |
 | 2026-12-11 | Review: micro split eng.power | sonnet | 44 | 10 min | 240k | merge after fixes: 4 examples/checks ahead of their part, 2 examples repeating a recall question, sync-speed formula moved, 2 order checks, opener |
+| 2026-12-11 | Micro split eng.gridplanning | sonnet | 76 | 20 min | 113k | 16 lessons x 5 parts, 4 slots retyped, 4 num, 11 lessons cleared from lesson-calc-pending; reviewed, merged |
+| 2026-12-11 | Review: micro split eng.gridplanning | sonnet | 36 | 6 min | 252k | merge after fixes: 2 asks ahead of their part, 3 order checks with swappable steps, key spread, 2 openers; lint unchanged (script counts bank too) |
