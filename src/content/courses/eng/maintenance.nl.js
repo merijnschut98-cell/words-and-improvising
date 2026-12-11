@@ -5,7 +5,9 @@ export default {
     {
       id: 'eng.maintenance.strategies',
       gist: 'Kies per asset de strategie naar wat de storing kost; laten stukgaan is prima als uitval goedkoop, veilig en snel te verhelpen is.',
-      film: 'eng.maintenance.failure',
+      pictures: [
+        { id: 'eng.maintenance.strategies.four', after: 3, alt: "Tabel met de vier onderhoudsstrategieën en wanneer elke past: correctief als uitval goedkoop en veilig is, preventief bij slijtage, toestandsafhankelijk bij een grenswaarde, predictief bij kritische assets." },
+      ],
       title: 'Vier onderhoudsstrategieën',
       pre: [
         {
@@ -77,7 +79,10 @@ export default {
     {
       id: 'eng.maintenance.failure',
       gist: 'Slechts zo\'n 11% van de componenten slijt met de leeftijd; wat willekeurig faalt op schema vervangen vermindert de storingen niet en kan ze verhogen.',
-      film: 'eng.maintenance.failure',
+      pictures: [
+        { id: 'eng.maintenance.failure.bathtub', after: 0, alt: "De badkuipkromme in leeftijdsvolgorde: vroege uitval, willekeurig falen, slijtage." },
+        { id: 'eng.maintenance.failure.beta', after: 3, alt: "Tabel: Weibull β onder, rond en boven 1 betekent vroege uitval, willekeurig falen of slijtage, elk met een eigen aanpak." },
+      ],
       title: 'Hoe machines echt falen',
       pre: [
         {
@@ -150,7 +155,7 @@ export default {
     {
       id: 'eng.maintenance.condition',
       gist: 'Het P-F-interval loopt van meetbare beginnende storing tot functioneel falen; houd je inspectie-interval korter, meestal de helft ervan, anders mis je het venster.',
-      film: 'eng.maintenance.failure',
+      film: 'eng.maintenance.condition',
       figure: 'eng.maintenance.pf',
       title: 'Conditiemonitoring',
       pre: [

@@ -3,8 +3,6 @@
   "lessons": [
     "eng.gridplanning.redundancy",
     "eng.gridplanning.storage",
-    "eng.maintenance.condition",
-    "eng.maintenance.strategies",
     "eng.mechanics.forces",
     "eng.mechanics.strength",
     "eng.mechanics.stress",
@@ -23,7 +21,6 @@
     "eng.gridbasics.path",
     "eng.gridplanning.flex",
     "eng.gridplanning.loadflow",
-    "eng.maintenance.failure",
     "eng.mechanics.load",
     "eng.mechanics.tensile",
     "eng.power.motor",

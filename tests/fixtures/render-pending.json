@@ -5,6 +5,7 @@
     "eng.gridplanning.flex",
     "eng.joining.arc",
     "eng.joining.metallurgy",
+    "eng.maintenance.condition",
     "eng.mechanics.load",
     "eng.moulding.cavities",
     "eng.moulding.cooling",

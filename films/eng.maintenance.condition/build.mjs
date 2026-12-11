@@ -1,34 +1,30 @@
-// Dev tool, not shipped. Builds the explainer film "Hoe machines falen / How
-// machines fail" for the topic Onderhoudsstrategieën of Onderhoud: strategies
-// (level 1), failure (level 2) and condition (level 3).
+// Dev tool, not shipped. Builds the lesson film "Conditiemonitoring / Condition monitoring" for the lesson
+// eng.maintenance.condition (level 3 of the topic Onderhoudsstrategieën of Onderhoud). Film split (11 Dec 2026): the old
+// film "Hoe machines falen" (id eng.maintenance.failure) served three lessons and is retired; strategies and failure became
+// text lessons. This film carries every point of the condition lesson: a short opening, the P-F window and the half rule,
+// the five ways to look and their order, then vibration (spectrum and the ISO limits), thermography and oil, ultrasound
+// and its cost, and the worked example of the monthly route.
 //
-//   node films/eng.maintenance.failure/build.mjs            build the page
-//   node films/eng.maintenance.failure/build.mjs --audit    build, then report pace, terms and geometry
+//   node films/eng.maintenance.condition/build.mjs            build the page
+//   node films/eng.maintenance.condition/build.mjs --audit    build, then report pace, terms and geometry
 //
-// Writes src/content/courses/films/eng.maintenance.failure.html: one offline
-// page with the anatomy kit, the stage script and the player inlined.
-// Storyboard: docs/superpowers/plans/2026-11-07-v14-explainer-films.md, 3.5.
+// Writes src/content/courses/films/eng.maintenance.condition.html: one offline page with the anatomy kit, the stage
+// script and the player inlined.
 //
-// The drawing is the world of the figure eng.maintenance.pf (same parts, same
-// camera): a pump set on a grouted plinth (a centrifugal pump with its volute,
-// discharge flange and bearing frame with an oil sight glass, a coupling guard,
-// an electric motor with fins, terminal box and fan cowl, a measuring stud on
-// the drive-end bearing) and a condition panel on a pedestal whose screen
-// draws the bearing's vibration curve from new to failure. The film follows
-// that one bearing: it breaks down (run to failure), is swapped on a calendar,
-// is measured against a limit, and its trend is forecast into a planned stop.
-// Cards in stage space carry the four strategies as four timelines of the same
-// bearing, the two assets of the stamping plant, the bathtub curve, the servo
-// bearings' year, the Weibull shapes, the P-F curve with the five methods and
-// the pump's monthly trend; every card is labelled "voorbeeld".
+// The drawing is the world of the figure eng.maintenance.pf (same parts, same camera): a pump set on a grouted plinth
+// (a centrifugal pump with its volute, discharge flange and bearing frame with an oil sight glass, a coupling guard, an
+// electric motor with fins, terminal box and fan cowl, a measuring stud on the drive-end bearing) and a condition panel
+// on a pedestal whose screen draws the bearing's vibration curve from new to failure. Cards in stage space carry the
+// P-F curve with the five methods, the vibration spectrum with the ISO limits, the three phases of a cabinet seen by a
+// thermal camera, an oil sample, the ultrasound band with a leak, and the monthly trend of a pump; every card is
+// labelled "voorbeeld".
 //
-// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it
-// lives somewhere else on your machine.
+// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it lives somewhere else on your machine.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { defineFilm, auditReport, resolveFilm, allLessons } from '../_kit/build-film.mjs';
-import { beatStarts } from '../_kit/timeline.mjs';
+import { beatStarts, wordsOf, minSceneDur } from '../_kit/timeline.mjs';
 
 const SKILL = process.env.ANATOMY_SKILL
   ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
@@ -38,46 +34,20 @@ const A = await import(pathToFileURL(join(SKILL, 'kit/audit.mjs')).href);
 const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
 const HERE = dirname(fileURLToPath(import.meta.url));
 
+
 // ---------------------------------------------------------------- the model
-// Asserted against the worked examples of the lessons (the build fails if a
-// value drifts); the {n:...} numbers are then checked against the Dutch lesson
-// text by defineFilm. Sources as in the lessons: Nowlan and Heap, Reliability-
-// Centered Maintenance (United Airlines, 1978) for the age patterns; the
-// Weibull shape factor as the reliability module uses it (below 1 falling,
-// about 1 constant, above 1 rising failure rate); ISO 10816-3 / 20816-3 for
-// 2,8 and 4,5 mm/s RMS (group 2, rigid base); the P-F interval and the
-// half-interval rule of thumb as in Moubray, RCM II.
+// Asserted against the worked example of the lesson (the build fails if a value drifts); the {n:...} numbers are then
+// checked against the Dutch lesson text by defineFilm. Sources as in the lesson: ISO 10816-3 / 20816-3 for 2,8 and
+// 4,5 mm/s RMS (group 2, rigid base); the P-F interval and the half-interval rule of thumb as in Moubray, RCM II.
 const assert = (ok, what) => { if (!ok) throw new Error(`model: ${what}`); };
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
-// strategies: the bottleneck gearbox €60.000 and 10 weeks; conveyor motors €400, 15 min; 85 % planned
-const GEARBOX = 60000;
-const LEAD_WK = 10;
-const CONVEYOR = 400;
-const SWAP_MIN = 15;
-const PLANNED = 85;
-assert(GEARBOX / CONVEYOR === 150 && LEAD_WK * 7 * 24 * 60 > 1000 * SWAP_MIN, 'the two assets sit far apart in cost and downtime');
-// failure: 11 % wear with age, 89 % not, 68 % early
-const WEAR = 11;
-const EARLY = 68;
-assert(WEAR + 89 === 100 && EARLY < 89, 'Nowlan and Heap: 11 + 89, 68 early');
-// failure: 24 servo axes × €750 = €18.000 a year; 6 failures before, 9 after, 5 of those within two weeks
-const AXES = 24;
-const BEARING = 750;
-const PER_YEAR = AXES * BEARING;
-const BEFORE = 6;
-const AFTER = 9;
-const SOON = 5;
-const NEXT = 3;
-assert(PER_YEAR === 18000, '24 × 750 = 18.000');
-assert(AFTER > BEFORE && SOON <= AFTER && SOON / AFTER > 0.5, 'more failures, most soon after a swap');
-assert(NEXT < BEFORE, 'next year fewer than before');
-// condition: P-F 8 weeks → inspect every 4; vibration sees 10 weeks, a route every 12 → 83 %
+// P-F 8 weeks → inspect every 4; vibration sees 10 weeks, a route every 12 → 83 %
 const PF_RULE = 8;
 assert(PF_RULE / 2 === 4, 'half the P-F interval');
 const TECH = [['us', 12], ['vib', 10], ['oil', 6], ['ir', 4], ['hand', 1]];
 assert(TECH.every(([, w], i) => i === 0 || w < TECH[i - 1][1]), 'the methods in the order they see the defect');
 assert(Math.round((10 / 12) * 100) === 83, '10 / 12 = 83 %');
-// condition: monthly trend 1,8 1,9 2,6 3,4 mm/s; about 0,8 a month; (4,5 − 3,4) / 0,8 = 1,4 months ≈ six weeks
+// the monthly trend 1,8 1,9 2,6 3,4 mm/s; about 0,8 a month; (4,5 − 3,4) / 0,8 = 1,4 months ≈ six weeks
 const TREND = [1.8, 1.9, 2.6, 3.4];
 const WARN = 2.8;
 const ACT = 4.5;
@@ -85,6 +55,8 @@ const RATE = 0.8;
 assert(near((TREND[3] - TREND[1]) / 2, RATE, 0.051), 'about 0,8 a month (1,5 in two months)');
 const MONTHS = (ACT - TREND[3]) / RATE;
 assert(near(MONTHS, 1.4, 0.03) && near(MONTHS * 4.35, 6, 0.1), '1,4 months, about six weeks');
+// ultrasound: one leak of 3 mm at 7 bar costs about 4 kW, 8.760 hours at 6 to 14 cents: €2.000 to €5.000 a year
+assert(4 * 8760 * 0.06 > 2000 && 4 * 8760 * 0.14 < 5000, '4 kW round the clock is €2.000 to €5.000');
 // the figure's bearing curve: defect from week 15, measurable (P) at 25, functional failure (F) at 35
 const WEEKS = 40;
 const F_WK = 35;
@@ -392,21 +364,21 @@ const world = [
   // markers for the two small cued parts: at the chart scenes' camera the pump set is about 60 px wide at
   // 390 px, so a lit stud or sight glass alone is a dot; stage.js keeps each ring a fixed size on screen
   ...[['stud', STUD_TOP], ['sight', at([-31, 8.65, ZC])]].map(([c, [x, y]]) => `<g data-cue="${c}"><circle class="mf-mark" data-k="mk-${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="0"/></g>`),
-  `<g data-k="wisps">${[0, 1, 2, 3].map(() => `<circle class="mf-wisp" cx="${STUD_TOP[0].toFixed(1)}" cy="${STUD_TOP[1].toFixed(1)}" r="0" style="opacity:0"/>`).join('')}</g>`,
 ].join('');
+
 
 // ---------------------------------------------------------------- cards (stage space, over the camera)
 const g = (key, body, extra = '') => `<g data-k="${key}"${extra}>${body}</g>`;
 const cue = (name, body) => `<g data-cue="${name}">${body}</g>`;
 const hud = [
-  g('strat', g('stBase', '') + ['rRun', 'rPrev', 'rCbm', 'rPdm'].map((c) => cue(c, g(c, ''))).join('')),
-  g('choice', cue('choice', g('chIn', '')) + g('chBar', '')),
-  g('tub', g('tbBase', '') + ['zInf', 'zRnd', 'zWear'].map((c) => cue(c, g(c, ''))).join('') + cue('tubC', g('tbCurve', '')) + g('tbBar', '')),
-  g('mif', g('mfBase', '') + cue('mifC', g('mfSoon', ''))),
-  g('weib', g('wbBase', '') + cue('weibC', g('wbIn', '')) + g('wbBars', '')),
   g('pf', g('pfBase', '') + g('pfIn', '') + cue('pfBr', g('pfBrIn', '')) + ['mUs', 'mVib', 'mOil', 'mIr', 'mHand'].map((c) => cue(c, g(c, ''))).join('')),
-  g('trend', g('trIn', '')),
+  g('vib', g('vbBase', '') + cue('spec', g('vbPeaks', '')) + cue('gauge', g('vbGauge', ''))),
+  g('heat', g('htBase', '') + cue('therm', g('htPhases', '')) + cue('load', g('htLoad', '')) + cue('hot', g('htHot', '')) + g('htList', '')),
+  g('oil', g('olBase', '') + cue('oilS', g('olSample', '')) + cue('oilG', g('olGear', ''))),
+  g('ultra', g('ulBase', '') + cue('band', g('ulBand', '')) + cue('finds', g('ulFinds', '')) + cue('leak', g('ulLeak', '')) + cue('alarm', g('ulAlarm', ''))),
+  cue('trend', g('trend', g('trIn', ''))),
 ].join('');
+
 
 // Static paths written with relative line-tos (the helper from the measuring
 // film): the same points, about a third fewer bytes. Only M, L and Z paths at
@@ -458,206 +430,138 @@ const compact = (html) => html.replace(/ d="([MLZ\d.\s-]+)"/g, (m, d) => {
 });
 const svg = compact(`<svg class="iso-svg fp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="">${g('world', world)}${g('hud', hud)}</svg>`);
 
+const C = {
+  ZC, STUD, COWL_X, PLOT, WIN, FACE_Y, WEEKS, F_WK, P_WK, PF, T0, V0, DRIFT, V_F, TAU, AMP, ACT, WARN, RATE, TREND, TECH, MONTHS, KS,
+};
+
+
 // ---------------------------------------------------------------- cameras (one move per scene)
 // cam(p, w, sx): world point p lands at stage x sx (default the centre) in a view w wide
 const cam = (p, w, sx = W / 2) => { const [x, y] = at(p); return [Math.round((x + (W / 2 - sx) * (w / W)) * 10) / 10, Math.round(y * 10) / 10, w]; };
 const SIDE = (w0, w1) => ({ from: cam([-4, -10, 26], w0, 104), to: cam([-4, -10, 26], w1, 104) });
 const CAM = [
-  { from: cam([-4, -12, 28], 640), to: cam([-4, -10, 26], 1900, 104), a: 0.27, b: 0.4 },
-  SIDE(1950, 1850),
-  SIDE(1950, 1880),
-  SIDE(1880, 1820),
-  SIDE(1880, 1820),
+  { from: cam([-4, -12, 28], 640), to: cam([-4, -10, 26], 1900, 104), a: 0.7, b: 0.95 },
   SIDE(1950, 1850),
   SIDE(1850, 1700),
+  SIDE(1950, 1850),
+  SIDE(1900, 1820),
+  SIDE(1900, 1820),
   SIDE(1900, 1820),
 ];
 
 // ---------------------------------------------------------------- the film
-const STR = 'eng.maintenance.strategies';
-const FAIL = 'eng.maintenance.failure';
 const COND = 'eng.maintenance.condition';
-const DUR = [34, 30, 30, 30, 30, 30, 30, 30];
-const C = {
-  ZC, STUD, COWL_X, PLOT, WIN, FACE_Y, WEEKS, F_WK, P_WK, PF, T0, V0, DRIFT, V_F, TAU, AMP, ACT, WARN, RATE, TREND, TECH,
-  BEFORE, AFTER, SOON, NEXT, EARLY, WEAR, PLANNED, MONTHS, KS, dur: DUR,
-};
 const spec = {
-  id: 'eng.maintenance.failure',
-  title: { nl: 'Hoe machines falen', en: 'How machines fail' },
-  lessons: [STR, FAIL, COND],
+  id: COND,
+  title: { nl: 'Conditiemonitoring', en: 'Condition monitoring' },
+  lessons: [COND],
+  checkScope: { scenes: ['s1', 's2', 's3', 's4', 's5', 's6', 's7'], stageFns: ['spectrumSvg', 'gaugeSvg', 'phasesSvg', 'loadSvg', 'hotSvg', 'listSvg', 'sampleSvg', 'gearSvg', 'bandSvg', 'findsSvg', 'leakSvg', 'alarmSvg', 'pfBase', 'pfBracket', 'pfCurve', 'methRow', 'trendSvg', 'PANEL', 'exTag'] },
   scenes: [
     {
-      id: 's1', lesson: STR, level: 1, dur: DUR[0], still: 0.9, title: { nl: 'Eén lager, vier strategieën', en: 'One bearing, four strategies' },
+      id: 's1', lesson: COND, level: 3, still: 0.9, title: { nl: 'Een lager op een pomp', en: 'A bearing on a pump' },
       beats: [
-        { nl: 'Een pompset: pomp, koppeling, motor. In de motor draait de as op lagers, en elk lager gaat ooit stuk.', en: 'A pump set: pump, coupling, motor. In the motor the shaft runs on bearings, and every bearing fails one day.', cues: ['motor'] },
-        { nl: '{t:Correctief onderhoud|Correctief onderhoud}: laten draaien tot hij stuk gaat, dan repareren.', en: '{t:Reactive maintenance|Reactive maintenance}: run it until it breaks, then repair.', cue: { 'Correctief onderhoud': 'rRun' }, cues: ['motor'] },
-        { nl: '{t:Preventief onderhoud|Preventief onderhoud}: vervangen met een vast interval, hoe goed het lager ook is.', en: '{t:Preventive maintenance|Preventive maintenance}: replace at a fixed interval, however good the bearing still is.', cue: { 'Preventief onderhoud': 'rPrev' } },
-        { nl: '{t:Toestandsafhankelijk onderhoud|Toestandsafhankelijk onderhoud}: meten, en ingrijpen boven een grens.', en: '{t:Condition-based maintenance|Condition-based maintenance}: measure, and act above a limit.', cue: { 'Toestandsafhankelijk onderhoud': 'rCbm' }, cues: ['stud'] },
-        { nl: '{t:Predictief onderhoud|Predictief onderhoud}: uit de trend voorspellen wanneer, en in een stop plannen.', en: '{t:Predictive maintenance|Predictive maintenance}: forecast when from the trend, and plan it into a stop.', cue: { 'Predictief onderhoud': 'rPdm' }, cues: ['panel'] },
+        { nl: 'Een pomp draait op lagers. Een lager faalt niet ineens: het defect groeit.', en: 'A pump runs on bearings. A bearing does not fail at once: the defect grows.', focus: ['motor', 'panel'],
+          say: { nl: 'Een pomp draait op lagers. Een lager gaat niet ineens stuk. Het defect begint klein en groeit. Hoe vroeg je het ziet, hangt af van hoe je kijkt.', en: 'A pump runs on bearings. A bearing does not fail all at once. The defect starts small and grows. How early you see it depends on how you look.' } },
       ],
     },
     {
-      id: 's2', lesson: STR, level: 1, dur: DUR[1], still: 0.9, title: { nl: 'Kies per machine', en: 'Choose per machine' },
+      id: 's2', lesson: COND, level: 3, still: 0.9, title: { nl: 'Het venster tussen P en F', en: 'The window between P and F' },
       beats: [
-        { nl: 'De tandwielkast van de bottleneckpers: €{n:60000} nieuw, {n:10} weken levertijd.', en: 'The bottleneck press gearbox: €{n:60000} new, {n:10} weeks delivery.', cues: ['choice'] },
-        { nl: 'Stukdraaien legt de fabriek wekenlang stil. Een trillingsronde ziet lagerschade maanden vooraf.', en: 'Running it to failure stops the plant for weeks. A vibration route spots bearing damage months early.', cues: ['choice', 'stud'] },
-        { nl: 'Een bandmotor van €{n:400}, reserve op de plank, {n:15} minuten wisselen: laat hem draaien.', en: 'A conveyor motor at €{n:400}, a spare on the shelf, {n:15} minutes to swap: let it run.', cues: ['choice'] },
-        { nl: '{t:RCM|RCM}: per asset en faalwijze kiezen op wat de storing kost. Goede fabrieken plannen {n:85}% of meer van de uren.', en: '{t:RCM|RCM}: choose per asset and failure mode by what the failure costs. Good plants plan {n:85}% or more of the hours.', cue: { RCM: 'choice' } },
+        { nl: 'Een lagerdefect begint klein. Bij P is het meetbaar, bij F doet de pomp zijn werk niet meer.', en: 'A bearing defect starts small. At P it is measurable, at F the pump no longer does its job.', focus: ['panel'], points: ['t1.1'],
+          say: { nl: 'Een lagerdefect begint als een putje in de loopbaan. Bij punt P wordt het meetbaar. Bij punt F doet de pomp zijn werk niet meer. Dat heet functioneel falen.', en: 'A bearing defect starts as a pit in the raceway. At point P it becomes measurable. At point F the pump no longer does its job. That is called functional failure.' } },
+        { nl: 'Het {t:P-F-interval|P-F-interval}: de tijd tussen P en F, je venster om in te grijpen.', en: 'The {t:P-F interval|P-F interval}: the time between P and F, your window to act.', cue: { 'P-F-interval': 'pfBr' }, focus: ['pfBr'], points: ['t1.1'],
+          say: { nl: 'De tijd tussen P en F is het {t:P-F-interval|P-F-interval}. Dat is je venster om het defect te zien en de reparatie te plannen. Het is het kernidee van conditiemonitoring.', en: 'The time between P and F is the {t:P-F interval|P-F interval}. That is your window to see the defect and plan the repair. It is the core idea of condition monitoring.' } },
+        { nl: 'Meet vaker dan dat venster, als vuistregel op de helft: bij {n:8} weken elke {n:4} weken.', en: 'Measure more often than that window, as a rule of thumb at half: at {n:8} weeks, every {n:4} weeks.', focus: ['pfBr'], points: ['t1.2'],
+          say: { nl: 'Je inspectie-interval moet korter zijn dan het venster, als vuistregel de helft ervan. Bij een venster van {n:8} weken meet je minstens elke {n:4} weken. Anders mis je het venster.', en: 'Your inspection interval must be shorter than the window, as a rule of thumb half of it. With a window of {n:8} weeks you measure at least every {n:4} weeks. Otherwise you miss the window.' } },
+        { nl: 'Venster {n:10} weken, ronde om de {n:12}: {n:83}% op tijd. Eén lager op de zes valt uit.', en: 'Window {n:10} weeks, route every {n:12}: {n:83}% in time. One bearing in six still fails.', focus: ['pfBr'], points: ['t2.2'],
+          say: { nl: 'Neem een venster van {n:10} weken en een ronde om de {n:12} weken. Dan valt een meting maar in {n:83} procent van de keren binnen het venster. Eén lager op de zes valt dan nog steeds uit.', en: 'Take a window of {n:10} weeks and a route every {n:12} weeks. Then a measurement falls inside the window only {n:83} percent of the time. One bearing in six still fails.' } },
       ],
     },
     {
-      id: 's3', lesson: FAIL, level: 2, dur: DUR[2], still: 0.92, title: { nl: 'De badkuipkromme', en: 'The bathtub curve' },
+      id: 's3', lesson: COND, level: 3, still: 0.92, title: { nl: 'Vijf manieren om te kijken', en: 'Five ways to look' },
       beats: [
-        { nl: 'Het schoolboekbeeld: de {t:Badkuipkromme|badkuipkromme}, de faalkans tegen de leeftijd.', en: 'The textbook picture: the {t:Bathtub curve|bathtub curve}, failure rate against age.', cue: { Badkuipkromme: 'tubC' } },
-        { nl: '{t:Vroege uitval|Vroege uitval}: veel storingen kort na montage, door montagefouten of slechte delen.', en: '{t:Infant mortality|Infant mortality}: many failures soon after fitting, from fitting errors or bad parts.', cue: { 'Vroege uitval': 'zInf' } },
-        { nl: 'Dan lang {t:Willekeurig falen|willekeurig falen}, en aan het eind {t:Slijtage|slijtage}.', en: 'Then a long stretch of {t:Random failure|random failure}, and at the end {t:Wear-out|wear-out}.', cue: { 'Willekeurig falen': 'zRnd', Slijtage: 'zWear' } },
-        { nl: 'Maar slechts {n:11}% sleet met de leeftijd; {n:68}% faalde juist vroeg (Nowlan en Heap, 1978).', en: 'Yet only {n:11}% wore out with age; {n:68}% failed early (Nowlan and Heap, 1978).', cues: [] },
+        { nl: '{t:Ultrasoon|Ultrasoon} hoort een slecht gesmeerd lager het eerst: {n:12} weken voor F.', en: '{t:Ultrasound|Ultrasound} hears a dry bearing first: {n:12} weeks before F.', cue: { Ultrasoon: 'mUs' }, focus: ['mUs'], points: ['t2.1'],
+          say: { nl: 'Elke methode ziet hetzelfde defect op een eigen moment. {t:Ultrasoon|Ultrasoon} luistert boven ons gehoor en hoort een slecht gesmeerd lager het eerst, zo’n {n:12} weken voor F.', en: 'Each method sees the same defect at its own moment. {t:Ultrasound|Ultrasound} listens above our hearing and hears a dry bearing first, about {n:12} weeks before F.' } },
+        { nl: '{t:Trillingsanalyse|Trillingsanalyse} op het lagerhuis ziet het {n:10} weken vooraf.', en: '{t:Vibration analysis|Vibration analysis} on the bearing housing sees it {n:10} weeks ahead.', cue: { Trillingsanalyse: 'stud' }, focus: ['mVib', 'stud'], points: ['t2.1'],
+          say: { nl: '{t:Trillingsanalyse|Trillingsanalyse} op het lagerhuis ziet het zo’n {n:10} weken vooraf.', en: '{t:Vibration analysis|Vibration analysis} on the bearing housing sees it about {n:10} weeks ahead.' } },
+        { nl: '{t:Olieanalyse|Olieanalyse}: slijtagemetalen in een oliemonster, {n:6} weken voor F.', en: '{t:Oil analysis|Oil analysis}: wear metals in an oil sample, {n:6} weeks before F.', cue: { Olieanalyse: 'sight' }, focus: ['mOil', 'sight'], points: ['t2.1'],
+          say: { nl: 'Bij {t:Olieanalyse|olieanalyse} zoekt een lab slijtagemetalen in een oliemonster, zo’n {n:6} weken voor F.', en: 'In {t:Oil analysis|oil analysis} a lab looks for wear metals in an oil sample, about {n:6} weeks before F.' } },
+        { nl: '{t:Thermografie|Thermografie} {n:4} weken vooraf, een hand op het lagerhuis {n:1} week.', en: '{t:Thermography|Thermography} {n:4} weeks ahead, a hand on the housing {n:1} week.', cue: { Thermografie: 'mIr' }, focus: ['mIr', 'mHand'], points: ['t2.1', 't2.2'],
+          say: { nl: '{t:Thermografie|Thermografie} ziet het pas als het lager warm wordt, zo’n {n:4} weken vooraf. Een hand op het lagerhuis voelt het pas {n:1} week voor F. Het P-F-interval hangt dus af van de methode.', en: '{t:Thermography|Thermography} only sees it once the bearing runs warm, about {n:4} weeks ahead. A hand on the housing feels it only {n:1} week before F. So the P-F interval depends on the method.' } },
       ],
     },
     {
-      id: 's4', lesson: FAIL, level: 2, dur: DUR[3], still: 0.9, title: { nl: 'Onderhoud dat storingen maakt', en: 'Maintenance that makes failures' },
+      id: 's4', lesson: COND, level: 3, still: 0.9, title: { nl: 'Trilling en grenzen', en: 'Vibration and limits' },
       beats: [
-        { nl: 'Elke {n:12} maanden nieuwe lagers in alle {n:24} servo-assen.', en: 'Every {n:12} months, new bearings in all {n:24} servo axes.', cues: ['motor'], read: { nl: '{n:24} × €{n:750} = €{n:18000}', en: '{n:24} × €{n:750} = €{n:18000}' } },
-        { nl: 'Vóór dat programma {n:6} lagerstoringen per jaar. Erna {n:9}.', en: 'Before the programme, {n:6} bearing failures a year. After it, {n:9}.', cues: [] },
-        { nl: '{n:5} daarvan binnen twee weken na een wissel: {t:Storing door onderhoud|storing door onderhoud}.', en: '{n:5} of them within two weeks after a swap: {t:Maintenance-induced failure|maintenance-induced failure}.', cue: { 'Storing door onderhoud': 'mifC' } },
-        { nl: 'Elke ingreep geeft kans op een fout: vuil, een slechte afdichting, een koppeling uit lijn.', en: 'Every intervention risks a fault: dirt, a bad seal, a misaligned coupling.', cues: ['guard'] },
+        { nl: 'Bij trillingsanalyse staat een sensor op het lagerhuis. Een spectrum splitst de trilling naar frequentie.', en: 'In vibration analysis a sensor sits on the bearing housing. A spectrum splits the vibration by frequency.', focus: ['stud', 'spec'], points: ['t3.1'],
+          say: { nl: 'Bij trillingsanalyse zit een sensor op het lagerhuis. Een spectrum splitst de trilling uit naar frequentie.', en: 'In vibration analysis a sensor sits on the bearing housing. A spectrum splits the vibration out by frequency.' } },
+        { nl: 'Onbalans, uitlijnfouten, losheid, lagerschade, tandwielslijtage: elk op een eigen frequentie.', en: 'Unbalance, misalignment, looseness, bearing damage, gear wear: each at a frequency of its own.', focus: ['spec'], points: ['t3.1'],
+          say: { nl: 'Zo vind je onbalans en uitlijnfouten. Ook losheid, lagerschade en slijtage van tandwielen zie je. Elke fout heeft zijn eigen frequentie in het spectrum.', en: 'This is how you find unbalance and misalignment. You also see looseness, bearing damage and gear wear. Each fault has its own frequency in the spectrum.' } },
+        { nl: 'Niveaus in mm/s RMS, een soort gemiddelde trillingssnelheid.', en: 'Levels in mm/s RMS, a kind of average vibration velocity.', focus: ['gauge'], points: ['t3.1'],
+          say: { nl: 'De niveaus staan in millimeter per seconde RMS. Dat is een soort gemiddelde trillingssnelheid.', en: 'The levels are in millimetres per second RMS. That is a kind of average vibration velocity.' } },
+        { nl: 'ISO 10816-3, {n:15} tot {n:300} kW, stijve fundatie: {n:2.8} is waarschuwing, {n:4.5} actiegrens.', en: 'ISO 10816-3, {n:15} to {n:300} kW, rigid base: {n:2.8} is a warning, {n:4.5} the action limit.', focus: ['gauge'], points: ['t3.2'],
+          say: { nl: 'Voor een middelgrote machine van {n:15} tot {n:300} kilowatt op een stijve fundatie zet ISO 10816-3 de grens voor langdurig draaien op {n:2.8}. Dat is een waarschuwing. Bij {n:4.5} wordt schade waarschijnlijk, dat is de actiegrens.', en: 'For a medium-sized machine of {n:15} to {n:300} kilowatts on a rigid base, ISO 10816-3 sets the limit for long-term running at {n:2.8}. That is a warning. At {n:4.5} damage becomes likely, that is the action limit.' } },
       ],
     },
     {
-      id: 's5', lesson: FAIL, level: 2, dur: DUR[4], still: 0.9, title: { nl: 'Wat de bèta zegt', en: 'What beta says' },
+      id: 's5', lesson: COND, level: 3, still: 0.9, title: { nl: 'Warmte en olie', en: 'Heat and oil' },
       beats: [
-        { nl: '{t:Weibull β|Weibull β}: de vormfactor uit een fit op de leeftijden waarop onderdelen faalden.', en: '{t:Weibull β|Weibull β}: the shape factor from a fit on the ages at which parts failed.', cue: { 'Weibull β': 'weibC' } },
-        { nl: 'β onder {n:1}: vroege uitval. Rond {n:1}: willekeurig. Boven {n:1}, zeker boven {n:3}: slijtage.', en: 'β below {n:1}: early failure. Around {n:1}: random. Above {n:1}, especially above {n:3}: wear-out.', cues: ['weibC'] },
-        { nl: 'De servolagers: β = {n:1.0}. Willekeurig falen, dus vast vervangen helpt niet.', en: 'The servo bearings: β = {n:1.0}. Random failure, so fixed replacement does not help.', cues: ['weibC'] },
-        { nl: 'Stoppen met wisselen, {n:6} assen op trillingsmeting, monteurs trainen: volgend jaar {n:3} storingen.', en: 'Stop the swaps, put {n:6} axes on vibration checks, train the fitters: next year {n:3} failures.', cues: ['stud'] },
+        { nl: '{t:Thermografie|Thermografie}: een warmtebeeldcamera laat hotspots zien in elektrische kasten.', en: '{t:Thermography|Thermography}: a thermal camera shows hotspots in electrical cabinets.', cue: { Thermografie: 'therm' }, focus: ['therm'], points: ['t4.1'],
+          say: { nl: 'Bij {t:Thermografie|thermografie} laat een warmtebeeldcamera hotspots zien. Denk aan losse elektrische verbindingen, overbelaste kabels, ongelijk belaste fasen en verstopte koelers.', en: 'In {t:Thermography|thermography} a thermal camera shows hotspots. Think of loose electrical connections, overloaded cables, unevenly loaded phases and blocked coolers.' } },
+        { nl: 'Scan kasten onder belasting: minstens {n:40}% van de normale stroom.', en: 'Scan cabinets under load: at least {n:40}% of the normal current.', focus: ['load'], points: ['t4.1'],
+          say: { nl: 'Kasten scan je onder belasting, minstens {n:40} procent van de normale stroom. Een losse verbinding wordt pas warm als er stroom loopt.', en: 'You scan cabinets under load, at least {n:40} percent of the normal current. A loose connection only gets warm when current flows.' } },
+        { nl: 'Meer dan {n:15} °C warmer dan dezelfde verbinding op de andere fasen: snel actie.', en: 'More than {n:15} °C warmer than the same connection on the other phases: act soon.', focus: ['hot'], points: ['t4.1'],
+          say: { nl: 'Is een verbinding meer dan {n:15} graden warmer dan dezelfde verbinding op de andere fasen, dan vraagt dat snel actie.', en: 'If a connection is more than {n:15} degrees warmer than the same connection on the other phases, that calls for quick action.' } },
+        { nl: '{t:Olieanalyse|Olieanalyse}: een lab test een oliemonster op slijtagemetalen, deeltjes, water en viscositeit.', en: '{t:Oil analysis|Oil analysis}: a lab tests an oil sample for wear metals, particles, water and viscosity.', cue: { Olieanalyse: 'oilS' }, focus: ['oilS'], points: ['t4.2'],
+          say: { nl: 'Bij {t:Olieanalyse|olieanalyse} test een lab een monster uit een tandwielkast of hydraulisch aggregaat. Het zoekt slijtagemetalen zoals ijzer en koper, deeltjes, water en de viscositeit.', en: 'In {t:Oil analysis|oil analysis} a lab tests a sample from a gearbox or hydraulic unit. It looks for wear metals such as iron and copper, particles, water and the viscosity.' } },
+        { nl: 'Bij langzame tandwielkasten ziet olie slijtage vaak eerder dan trillingsmeting.', en: 'On slow gearboxes oil often sees wear earlier than vibration measurement.', focus: ['oilG'], points: ['t4.2'],
+          say: { nl: 'Bij langzame tandwielkasten ziet de olie slijtage vaak eerder dan een trillingsmeting.', en: 'On slow gearboxes the oil often sees wear earlier than a vibration measurement.' } },
       ],
     },
     {
-      id: 's6', lesson: COND, level: 3, dur: DUR[5], still: 0.9, title: { nl: 'Het venster tussen P en F', en: 'The window between P and F' },
+      id: 's6', lesson: COND, level: 3, still: 0.9, title: { nl: 'Ultrasoon luisteren', en: 'Listening with ultrasound' },
       beats: [
-        { nl: 'Een lagerdefect begint klein. Bij P wordt het meetbaar, bij F faalt de pomp.', en: 'A bearing defect starts small. At P it becomes measurable, at F the pump fails.', cues: ['panel'] },
-        { nl: 'Het {t:P-F-interval|P-F-interval}: de tijd tussen P en F, je venster om in te grijpen.', en: 'The {t:P-F interval|P-F interval}: the time between P and F, your window to act.', cue: { 'P-F-interval': 'pfBr' } },
-        { nl: 'Meet vaker dan dat venster, als vuistregel op de helft: bij {n:8} weken elke {n:4} weken.', en: 'Measure more often than that window, as a rule of thumb at half: at {n:8} weeks, every {n:4} weeks.', cues: ['pfBr'] },
-        { nl: 'Een ronde om de {n:12} weken bij een venster van {n:10}: {n:83}% op tijd, één lager op de zes valt uit.', en: 'A route every {n:12} weeks with a window of {n:10}: {n:83}% in time, one bearing in six breaks down.', cues: ['pfBr'] },
+        { nl: '{t:Ultrasoon|Ultrasoon}: een detector luistert op {n:20} tot {n:100} kHz, ver boven ons gehoor.', en: '{t:Ultrasound|Ultrasound}: a detector listens at {n:20} to {n:100} kHz, far above our hearing.', cue: { Ultrasoon: 'band' }, focus: ['band'], points: ['t5.1'],
+          say: { nl: 'Een {t:Ultrasoon|ultrasoon} detector luistert op {n:20} tot {n:100} kilohertz, ver boven het menselijk gehoor.', en: 'An {t:Ultrasound|ultrasound} detector listens at {n:20} to {n:100} kilohertz, far above human hearing.' } },
+        { nl: 'Het vindt persluchtlekken, te weinig gesmeerde lagers en partiële ontladingen.', en: 'It finds compressed-air leaks, poorly lubricated bearings and partial discharges.', focus: ['finds'], points: ['t5.1'],
+          say: { nl: 'Zo vind je persluchtlekken, lagers die te weinig smering hebben en partiële ontladingen. Dat zijn kleine vonkjes in de isolatie van middenspanningsinstallaties.', en: 'This finds compressed-air leaks, bearings with too little lubrication and partial discharges. Those are small sparks in the insulation of medium-voltage installations.' } },
+        { nl: 'Eén lek van {n:3} mm op {n:7} bar kost zo’n {n:4} kW compressorvermogen.', en: 'One leak of {n:3} mm at {n:7} bar costs about {n:4} kW of compressor power.', focus: ['leak'], points: ['t5.2'],
+          say: { nl: 'Eén lek van {n:3} millimeter op {n:7} bar kost zo’n {n:4} kilowatt compressorvermogen.', en: 'One leak of {n:3} millimetres at {n:7} bar costs about {n:4} kilowatts of compressor power.' } },
+        { nl: '€{n:2000} tot €{n:5000} per jaar als het dag en nacht lekt, bij {n:6} tot {n:14} cent per kWh.', en: '€{n:2000} to €{n:5000} a year if it leaks day and night, at {n:6} to {n:14} cents per kWh.', focus: ['leak'], points: ['t5.2'],
+          say: { nl: 'Dat is €{n:2000} tot €{n:5000} per jaar als het dag en nacht lekt, bij {n:6} tot {n:14} cent per kilowattuur.', en: 'That is €{n:2000} to €{n:5000} a year if it leaks day and night, at {n:6} to {n:14} cents per kilowatt hour.' } },
+        { nl: 'Scherpe vraag: wie leest de metingen, en hoeveel alarmen werden vorige maand een werkorder?', en: 'A sharp question: who reads the measurements, and how many alarms became a work order last month?', focus: ['alarm'], points: ['t5.2'],
+          say: { nl: 'Een scherpe vraag over elk meetsysteem. Wie leest de metingen, en hoeveel alarmen leidden vorige maand tot een werkorder?', en: 'A sharp question for any monitoring system. Who reads the measurements, and how many alarms led to a work order last month?' } },
       ],
     },
     {
-      id: 's7', lesson: COND, level: 3, dur: DUR[6], still: 0.92, title: { nl: 'Vijf manieren om te kijken', en: 'Five ways to look' },
+      id: 's7', lesson: COND, level: 3, still: 0.92, title: { nl: 'Plan het nu', en: 'Plan it now' },
       beats: [
-        { nl: '{t:Ultrasoon|Ultrasoon} hoort een slecht gesmeerd of beschadigd lager het eerst: {n:12} weken voor F.', en: '{t:Ultrasound|Ultrasound} hears a dry or damaged bearing first: {n:12} weeks before F.', cue: { Ultrasoon: 'mUs' }, cues: ['stud'] },
-        { nl: '{t:Trillingsanalyse|Trillingsanalyse} op het lagerhuis ziet het {n:10} weken vooraf.', en: '{t:Vibration analysis|Vibration analysis} on the bearing housing sees it {n:10} weeks ahead.', cue: { Trillingsanalyse: 'stud' }, cues: ['mVib'] },
-        { nl: '{t:Olieanalyse|Olieanalyse}: slijtagemetalen in een oliemonster, {n:6} weken voor F.', en: '{t:Oil analysis|Oil analysis}: wear metals in an oil sample, {n:6} weeks before F.', cue: { Olieanalyse: 'sight' }, cues: ['mOil'] },
-        { nl: '{t:Thermografie|Thermografie} ziet de warmte pas {n:4} weken vooraf; een hand op het lagerhuis {n:1} week.', en: '{t:Thermography|Thermography} sees the heat only {n:4} weeks ahead; a hand on the housing {n:1} week.', cue: { Thermografie: 'mIr' }, cues: ['motor', 'mHand'] },
-      ],
-    },
-    {
-      id: 's8', lesson: COND, level: 3, dur: DUR[7], still: 0.92, title: { nl: 'Plan het nu', en: 'Plan it now' },
-      beats: [
-        { nl: 'Maandelijkse trillingsronde: {n:1.8}, {n:1.9}, {n:2.6}, {n:3.4} mm/s, en een lagerfrequentie in het spectrum.', en: 'Monthly vibration route: {n:1.8}, {n:1.9}, {n:2.6}, {n:3.4} mm/s, and a bearing frequency in the spectrum.', cues: ['stud'] },
-        { nl: 'Zo’n {n:0.8} per maand erbij. De actiegrens ligt op {n:4.5}.', en: 'About {n:0.8} more each month. The action level is {n:4.5}.', cues: [], read: { nl: '({n:4.5} − {n:3.4}) / {n:0.8} = {n:1.4} maand', en: '({n:4.5} − {n:3.4}) / {n:0.8} = {n:1.4} months' } },
-        { nl: 'Over zo’n zes weken door de grens. Een lager kost €{n:350}; de geplande stop is half mei.', en: 'Through the limit in about six weeks. A bearing costs €{n:350}; the planned stop is mid-May.', cues: [] },
-        { nl: 'Bestel het nu en plan vier uur in de stop. Geen pomp die op vrijdagnacht stilvalt.', en: 'Order it now and book four hours in the stop. No pump seizing on a Friday night.', cues: ['guard'] },
+        { nl: 'Maandelijkse trillingsronde: {n:1.8}, {n:1.9}, {n:2.6}, {n:3.4} mm/s, en een lagerfrequentie in het spectrum.', en: 'Monthly vibration route: {n:1.8}, {n:1.9}, {n:2.6}, {n:3.4} mm/s, and a bearing frequency in the spectrum.', focus: ['stud'], points: ['ex.text.1'],
+          say: { nl: 'De maandelijkse ronde op een koelwaterpomp van de bottleneck meet {n:1.8} millimeter per seconde, dan {n:1.9}, {n:2.6} en in april {n:3.4}. In het spectrum verschijnt een lagerfrequentie.', en: 'The monthly route on a cooling-water pump on the bottleneck measures {n:1.8} millimetres per second, then {n:1.9}, {n:2.6} and in April {n:3.4}. A bearing frequency shows in the spectrum.' } },
+        { nl: 'Hoe snel stijgt het, en wanneer gaat het door de actiegrens van {n:4.5}?', en: 'How fast does it rise, and when does it pass the action limit of {n:4.5}?', focus: ['trend'], points: ['ex.text.1', 'ex.ask'],
+          say: { nl: 'De actiegrens ligt op {n:4.5}. Hoe snel stijgt het niveau, wanneer gaat het door die grens, en wat doe je nu?', en: 'The action limit is {n:4.5}. How fast does the level rise, when does it pass that limit, and what do you do now?' } },
+        { nl: 'Van februari tot april {n:1.5} in twee maanden: zo’n {n:0.8} per maand.', en: 'From February to April {n:1.5} in two months: about {n:0.8} a month.', focus: ['trend'], points: ['ex.reveal.1'],
+          say: { nl: 'Van februari tot april steeg het {n:1.5} in twee maanden. Dat is zo’n {n:0.8} per maand.', en: 'From February to April it rose {n:1.5} in two months. That is about {n:0.8} a month.' } },
+        { nl: 'Over {n:1.4} maand, ongeveer zes weken, door de grens. Een lager kost €{n:350}; de stop is half mei.', en: 'In {n:1.4} months, about six weeks, through the limit. A bearing costs €{n:350}; the stop is mid-May.', read: { nl: '({n:4.5} − {n:3.4}) / {n:0.8} = {n:1.4} maand', en: '({n:4.5} − {n:3.4}) / {n:0.8} = {n:1.4} months' }, focus: ['trend'], points: ['ex.text.1', 'ex.reveal.1'],
+          say: { nl: 'Het niveau gaat over ongeveer zes weken door de grens. Een nieuw lager kost €{n:350} met een week levertijd. De volgende geplande stop is half mei.', en: 'The level passes the limit in about six weeks. A new bearing costs €{n:350} with a week of delivery time. The next planned stop is in mid-May.' } },
+        { nl: 'Bestel het lager nu en reserveer vier uur in de stop. Geen pomp die vrijdagnacht vastloopt.', en: 'Order the bearing now and book four hours in the stop. No pump seizing on a Friday night.', focus: ['guard'], points: ['ex.reveal.2'],
+          say: { nl: 'De planner bestelt het lager nu en reserveert vier uur in de stop van half mei. Zo voorkom je dat de pomp op vrijdagnacht vastloopt en de lijn het grootste deel van het weekend stilstaat.', en: 'The planner orders the bearing now and books four hours in the stop in mid-May. That way the pump does not seize on a Friday night and the line does not stand still for most of the weekend.' } },
+        { nl: 'Versnelt de trend, meet deze pomp dan elke twee weken.', en: 'If the trend speeds up, measure this pump every two weeks.', focus: ['trend'], points: ['ex.reveal.2'],
+          say: { nl: 'Versnelt de trend, dan meet je deze pomp elke twee weken.', en: 'If the trend speeds up, you measure this pump every two weeks.' } },
       ],
     },
   ],
   skip: [],
 };
 
-// ---------------------------------------------------------------- the narration (v14b)
-// What the voice says, per scene and beat: the film replaces the lesson text,
-// so this explains fully. No "/" or "&" in the spoken text: mm/s is said as
-// "millimeter per seconde", β as "bèta", the euro amounts as "... euro".
-// English loanwords in the Dutch voice were checked with espeak-ng phonemes
-// (Piper's own bridge): "bèta" is said through a Dutch spoken form in
-// films/_kit/timeline.mjs (SAY); "bottleneckpers" (read as bot-le-nek) and
-// "vastloopt" (stressed on loopt) are kept out of the Dutch narration.
-const SAY = [
-  [ // s1 one bearing, four strategies
-    { nl: 'Een pompset: pomp, koppeling en elektromotor. In de motor draait de as op lagers, en elk lager gaat ooit stuk. Wanneer grijp je in? Er zijn vier strategieën.',
-      en: 'A pump set: pump, coupling and electric motor. Inside the motor the shaft runs on bearings, and every bearing fails one day. When do you step in? There are four strategies.' },
-    { nl: 'Bij {t:Correctief onderhoud|correctief onderhoud} draait hij tot hij stuk gaat, en dan repareer je. Prima als dat goedkoop en veilig is. Als standaard is het duur: volgens de vuistregel kost een ongeplande reparatie drie tot vijf keer een geplande.',
-      en: 'With {t:Reactive maintenance|reactive maintenance} you run it until it breaks, and then you repair it. Fine when that is cheap and safe. As a default it is expensive: by the rule of thumb, an unplanned repair costs three to five times a planned one.' },
-    { nl: 'Bij {t:Preventief onderhoud|preventief onderhoud} vervang je met een vast interval, hoe goed het onderdeel ook is. Dat werkt voor onderdelen die duidelijk slijten.',
-      en: 'With {t:Preventive maintenance|preventive maintenance} you replace at a fixed interval, however good the part still is. That works for parts that clearly wear out.' },
-    { nl: 'Bij {t:Toestandsafhankelijk onderhoud|toestandsafhankelijk onderhoud} meet je de conditie, zoals de trilling op het lagerhuis, en grijp je in boven een afgesproken grens.',
-      en: 'With {t:Condition-based maintenance|condition-based maintenance} you measure the condition, such as the vibration on the bearing housing, and act above an agreed limit.' },
-    { nl: '{t:Predictief onderhoud|Predictief onderhoud} gaat verder: uit de trend voorspel je wanneer de grens bereikt wordt, en plan je de reparatie in een stop waarin de lijn toch stilstaat.',
-      en: '{t:Predictive maintenance|Predictive maintenance} goes further: from the trend you forecast when the limit will be reached, and you plan the repair into a stop when the line is down anyway.' },
-  ],
-  [ // s2 choose per machine
-    { nl: 'Welke strategie past, hangt af van wat de storing kost. Neem de tandwielkast van de pers die het tempo van een stansbedrijf bepaalt: {n:60000} euro nieuw, {n:10} weken levertijd.',
-      en: 'Which strategy fits depends on what the failure costs. Take the gearbox of the bottleneck press in a stamping plant: {n:60000} euros new, and {n:10} weeks delivery.' },
-    { nl: 'Stukdraaien legt de fabriek wekenlang stil; een maandelijkse trillingsronde ziet lagerschade maanden vooraf. Dus: toestandsafhankelijk.',
-      en: 'Running it to failure would stop the plant for weeks. A monthly vibration route spots bearing damage months ahead. So: condition-based.' },
-    { nl: 'De bandmotoren op de inpaklijn kosten {n:400} euro, liggen op voorraad en zijn in {n:15} minuten gewisseld. Die laat je stukdraaien.',
-      en: 'The conveyor motors on the packing line cost {n:400} euros, are in stock and are swapped in {n:15} minutes. Those you run to failure.' },
-    { nl: 'Zo kiezen, per asset en faalwijze, op de gevolgen, heet {t:RCM|RCM}. Goede fabrieken plannen {n:85} procent of meer van hun onderhoudsuren.',
-      en: 'Choosing like this, per asset and per failure mode, by the consequences, is called {t:RCM|RCM}. Good plants do {n:85} percent or more of their maintenance hours as planned work.' },
-  ],
-  [ // s3 the bathtub curve
-    { nl: 'Hoe falen onderdelen eigenlijk? Het schoolboek toont de {t:Badkuipkromme|badkuipkromme}: de faalkans tegen de leeftijd.',
-      en: 'How do parts actually fail? The textbook shows the {t:Bathtub curve|bathtub curve}: the failure rate plotted against age.' },
-    { nl: 'Eerst {t:Vroege uitval|vroege uitval}, ook wel kindersterfte: storingen kort na montage, door montagefouten of slechte onderdelen.',
-      en: 'First {t:Infant mortality|infant mortality}: failures soon after fitting, from fitting errors or bad parts.' },
-    { nl: 'Dan een lange vlakke periode met {t:Willekeurig falen|willekeurig falen}, een gelijke kans op elke leeftijd. En aan het eind {t:Slijtage|slijtage}.',
-      en: 'Then a long flat period of {t:Random failure|random failure}, the same chance at any age. And at the end {t:Wear-out|wear-out}.' },
-    { nl: 'Maar in een bekende luchtvaartstudie sleet maar {n:11} procent van de onderdelen met de leeftijd; {n:68} procent faalde juist vroeg. Slijten doet vooral wat schuurt, snijdt of last draagt.',
-      en: 'But in a well-known airline study only {n:11} percent of the parts wore out with age; {n:68} percent failed early. What wears is mostly what rubs, cuts or carries load.' },
-  ],
-  [ // s4 maintenance that makes failures
-    { nl: 'Een verpakkingsbedrijf vervangt elke {n:12} maanden de lagers in alle {n:24} servo-assen. Dat kost {n:18000} euro per jaar.',
-      en: 'Every {n:12} months, a packaging plant replaces the bearings in all {n:24} servo axes. That costs {n:18000} euros a year.' },
-    { nl: 'Vóór dat programma waren er {n:6} lagerstoringen per jaar. Erna niet minder maar meer: {n:9}.',
-      en: 'Before the programme there were {n:6} bearing failures a year, after it not fewer but more: {n:9}.' },
-    { nl: 'En {n:5} daarvan kwamen binnen twee weken na een wissel: {t:Storing door onderhoud|storing door onderhoud}. Het werk zelf veroorzaakt de storing.',
-      en: 'And {n:5} of those came within two weeks after a swap: {t:Maintenance-induced failure|maintenance-induced failure}. The work itself causes the failure.' },
-    { nl: 'Wie een machine openmaakt, kan vuil binnenlaten of een afdichting slecht monteren. Je ziet dan een cluster storingen vlak na het onderhoud.',
-      en: 'Opening a machine can let dirt in or leave a seal badly fitted. You then see a cluster of failures just after the maintenance.' },
-  ],
-  [ // s5 what beta says
-    { nl: 'Het patroon toets je met een Weibull-analyse van de faalleeftijden. De uitkomst is de {t:Weibull β|Weibull-bèta}, de vormfactor.',
-      en: 'You test the pattern with a Weibull analysis of the failure ages. The output is the {t:Weibull β|Weibull beta}, the shape factor.' },
-    { nl: 'Bèta onder {n:1}: vroege uitval, pak de montage aan. Rond {n:1}: willekeurig. Boven {n:1}, en zeker boven {n:3}: slijtage; dan heeft vervangen op tijd zin.',
-      en: 'Beta below {n:1}: early failure, fix the fitting. Around {n:1}: random. Above {n:1}, and especially above {n:3}: wear-out, and then replacing on time makes sense.' },
-    { nl: 'Voor de servolagers geeft de fit bèta {n:1.0}: willekeurig falen, geen slijtage. Jaarlijks wisselen kon dus nooit helpen.',
-      en: 'For the servo bearings the fit gives beta {n:1.0}: random failure, not wear-out. So the yearly swap could never help.' },
-    { nl: 'Het bedrijf stopt de wissel, meet de {n:6} kritische assen maandelijks op trilling en traint de monteurs. Volgend jaar: {n:3} storingen.',
-      en: 'The plant stops the swap, checks the {n:6} critical axes for vibration every month and trains the fitters. Next year: {n:3} failures.' },
-  ],
-  [ // s6 the window between P and F
-    { nl: 'Een lagerdefect begint als een putje in de loopbaan. Bij punt P wordt het meetbaar; bij punt F doet de pomp zijn werk niet meer.',
-      en: 'A bearing defect starts as a pit in the raceway. At point P it becomes measurable; at point F the pump no longer does its job.' },
-    { nl: 'De tijd daartussen is het {t:P-F-interval|P-F-interval}: je venster om het defect te zien en de reparatie te plannen.',
-      en: 'The time in between is the {t:P-F interval|P-F interval}: your window to see the defect and plan the repair.' },
-    { nl: 'Meet daarom als vuistregel op de helft van het venster: bij {n:8} weken minstens elke {n:4} weken.',
-      en: 'So, as a rule of thumb, measure at half the window: at {n:8} weeks, at least every {n:4} weeks.' },
-    { nl: 'Met een venster van {n:10} weken en een ronde om de {n:12} weken ben je maar {n:83} procent van de keren op tijd.',
-      en: 'With a window of {n:10} weeks and a route every {n:12} weeks, you are in time only {n:83} percent of the time.' },
-  ],
-  [ // s7 five ways to look
-    { nl: 'Elke methode ziet het defect op een eigen moment. {t:Ultrasoon|Ultrasoon} luistert boven ons gehoor en hoort een droog lager het eerst: zo’n {n:12} weken voor F.',
-      en: 'Each method sees the defect at its own moment. {t:Ultrasound|Ultrasound} listens far above our hearing and hears a dry bearing first: about {n:12} weeks before F.' },
-    { nl: '{t:Trillingsanalyse|Trillingsanalyse} op het lagerhuis ziet het zo’n {n:10} weken vooraf; elke fout heeft een eigen frequentie.',
-      en: '{t:Vibration analysis|Vibration analysis} on the bearing housing sees it about {n:10} weeks ahead; each fault has its own frequency.' },
-    { nl: 'Bij {t:Olieanalyse|olieanalyse} zoekt een lab slijtagemetalen in een oliemonster: zo’n {n:6} weken voor F.',
-      en: 'In {t:Oil analysis|oil analysis} a lab looks for wear metals in an oil sample: about {n:6} weeks before F.' },
-    { nl: '{t:Thermografie|Thermografie} ziet het pas als het lager warm wordt, zo’n {n:4} weken vooraf; een hand op het lagerhuis {n:1} week. Het P-F-interval hangt dus af van de methode.',
-      en: '{t:Thermography|Thermography} only sees it once the bearing runs warm, about {n:4} weeks ahead; a hand on the housing {n:1} week. So the P-F interval depends on the method.' },
-  ],
-  [ // s8 plan it now
-    { nl: 'De maandelijkse ronde op een koelwaterpomp meet {n:1.8} millimeter per seconde, dan {n:1.9}, {n:2.6} en in april {n:3.4}. In het spectrum verschijnt een lagerfrequentie.',
-      en: 'The monthly route on a cooling-water pump measures {n:1.8} millimetres per second, then {n:1.9}, {n:2.6} and in April {n:3.4}. A bearing frequency shows in the spectrum.' },
-    { nl: 'Dat is zo’n {n:0.8} per maand erbij. De actiegrens ligt op {n:4.5}.',
-      en: 'That is about {n:0.8} more each month. The action level is {n:4.5}.' },
-    { nl: 'Het verschil met de grens, gedeeld door {n:0.8}, is {n:1.4} maand: zo’n zes weken. Een nieuw lager kost {n:350} euro; de volgende geplande stop is half mei.',
-      en: 'The gap to the limit, divided by {n:0.8}, is {n:1.4} months: about six weeks. A new bearing costs {n:350} euros; the next planned stop is in mid-May.' },
-    { nl: 'Dus bestelt de planner het lager nu en reserveert vier uur in die stop. Geen pomp die op vrijdagnacht stilvalt.',
-      en: 'So the planner orders the bearing now and books four hours in that stop. No pump seizing on a Friday night.' },
-  ],
-];
-// Each beat's still (reduced motion) sits late in its own share of the scene,
-// where the stage has finished that beat's move.
+// the scene lengths follow the spoken lines (never shorter than the captions need)
+const plainWords = (src) => wordsOf(src.replace(/\{[tn]:([^{}|]*)(\|([^{}]*))?\}/g, (m, a, b, c) => c || a));
+for (const s of spec.scenes) {
+  const cap = Math.max(...['nl', 'en'].map((l) => s.beats.reduce((a, b) => a + plainWords(b[l]), 0)));
+  const nar = s.beats.reduce((a, b) => a + plainWords(b.say.nl), 0);
+  s.dur = Math.ceil(Math.max(minSceneDur(cap + 6), nar / 2.7));
+}
+// Each beat's still (reduced motion) sits late in its own share of the scene, where the stage has finished that beat's move.
 {
   const resolved = resolveFilm(spec, await allLessons());
   resolved.scenes.forEach((rs, si) => {
@@ -669,16 +573,15 @@ const SAY = [
     });
   });
 }
-spec.scenes.forEach((s, si) => {
-  if (!SAY[si] || SAY[si].length !== s.beats.length) throw new Error(`narration: scene ${si + 1} needs ${s.beats.length} lines`);
-  s.beats.forEach((b, bi) => { b.say = SAY[si][bi]; });
-});
+const DUR = spec.scenes.map((s) => s.dur);
+C.dur = DUR;
 
 // ---------------------------------------------------------------- page script and styles
 const lean = (src) => src.replace(/^[ \t]*\/\/.*\n/gm, '').replace(/^[ \t]+/gm, '');
 const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C)};\nconst CAM = ${JSON.stringify(CAM)};\nconst W = ${W}, H = ${H};\n`;
 const stageScript = kitScript() + '\n' + preamble + lean(readFileSync(join(HERE, 'stage.js'), 'utf8'))
   + '\n;\n' + readFileSync(join(HERE, '../_kit/beatwarp.js'), 'utf8');
+
 
 const css = `
 .mf-glass{fill:var(--anatomy-shade-0);stroke:none}
@@ -687,7 +590,6 @@ const css = `
 .mf-card{fill:var(--anatomy-face);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linejoin:round}
 .mf-tag .mf-card{fill:var(--fp-accent);stroke:var(--anatomy-hi)}
 .mf-ping{fill:none;stroke:var(--fp-accent);stroke-width:1.2px;opacity:0}
-.mf-wisp{fill:var(--anatomy-muted);filter:blur(2.2px)}
 .mf-mark{fill:none;stroke:var(--fp-accent);stroke-width:2px;opacity:0}
 [data-cue][data-on] .mf-mark{opacity:1}
 .mf-scr{fill:none;stroke:var(--fp-accent);stroke-width:.7px;stroke-linejoin:round;stroke-linecap:round}
@@ -719,9 +621,10 @@ const css = `
 [data-cue][data-on] .mf-dot{fill:var(--fp-accent)}
 `;
 
+
 const label = {
-  nl: 'Een pompset op een gegoten fundatie: een centrifugaalpomp met slakkenhuis, persflens en lagerbok met oliepeilglas, een koppelingskap en een elektromotor met koelribben, klemmenkast en ventilatorkap, met een meetnippel op het lager aan de aandrijfzijde. Daarachter een conditiepaneel op een voet; het scherm tekent de trilling van het lager van nieuw tot storing. Kaarten, elk gemarkeerd als voorbeeld, tonen de vier strategieën als vier tijdlijnen van hetzelfde lager, de tandwielkast en de bandmotor van een stansbedrijf, de badkuipkromme, een jaar met de servolagers, drie Weibull-vormen, de P-F-kromme met vijf meetmethoden en de maandtrend van een koelwaterpomp.',
-  en: 'A pump set on a grouted plinth: a centrifugal pump with its volute, discharge flange and bearing frame with an oil sight glass, a coupling guard and an electric motor with cooling fins, terminal box and fan cowl, with a measuring stud on the drive-end bearing. Behind it a condition panel on a pedestal; its screen draws the bearing\'s vibration from new to failure. Cards, each marked as an example, show the four strategies as four timelines of the same bearing, the gearbox and the conveyor motor of a stamping plant, the bathtub curve, a year of the servo bearings, three Weibull shapes, the P-F curve with five measuring methods and the monthly trend of a cooling-water pump.',
+  nl: 'Een pompset op een gegoten fundatie: een centrifugaalpomp met slakkenhuis, persflens en lagerbok met oliepeilglas, een koppelingskap en een elektromotor met koelribben, klemmenkast en ventilatorkap, met een meetnippel op het lager aan de aandrijfzijde. Daarachter een conditiepaneel op een voet; het scherm tekent de trilling van het lager van nieuw tot storing. Kaarten, elk gemarkeerd als voorbeeld, tonen de P-F-kromme met vijf meetmethoden, het trillingsspectrum met de ISO-grenzen, de drie fasen van een kast in een warmtebeeld, een oliemonster, de ultrasoonband met een persluchtlek en de maandtrend van een koelwaterpomp.',
+  en: 'A pump set on a grouted plinth: a centrifugal pump with its volute, discharge flange and bearing frame with an oil sight glass, a coupling guard and an electric motor with cooling fins, terminal box and fan cowl, with a measuring stud on the drive-end bearing. Behind it a condition panel on a pedestal; its screen draws the bearing\'s vibration from new to failure. Cards, each marked as an example, show the P-F curve with five measuring methods, the vibration spectrum with the ISO limits, the three phases of a cabinet in a thermal image, an oil sample, the ultrasound band with a compressed-air leak and the monthly trend of a cooling-water pump.',
 };
 
 const { data } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
