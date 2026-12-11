@@ -406,3 +406,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Remove the old module check; micro.mjs in smoke (+ review fixes) | sonnet | 36 | 25.3 min | 166k | merged; smoke ok except the known Spreken height step |
 | 2026-12-11 | Review: module check removal | opus | 23 | 2.6 min | 136k | merge; 1 medium (celebration e2e), 2 low; fixed |
 | 2026-12-11 | Review: film split step 0 (validator ratchets) | opus | 14 | 2.6 min | 120k | merge after fixes: 2 medium, 3 low |
+| 2026-12-11 | Film split step 0: validator ratchets (+ review fixes) | sonnet | 24 | 5.1 min | 157k | merged; 84 lessons, 35 films, 2 start scenes, 3 stale lessons on ratchets; 12 render-pending |
