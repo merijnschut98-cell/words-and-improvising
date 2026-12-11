@@ -473,7 +473,7 @@ export default {
           why: '176 / 220 = 0,8 = 80%.',
         },
         {
-          q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Wat is het antwoord?',
+          q: 'Een ploegleider ziet een betere volgorde voor de klussen van volgende week, maar dat is een bevroren week. Mag de ploegleider het plan wijzigen?',
           options: ['Ja, binnen de week mag de ploegleider zelf herschikken wat past', 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd', 'Nee, maar klussen mogen van dag wisselen als de uren gelijk blijven', 'Ja, als de klant van de klus daarmee akkoord is'],
           answer: 'Alleen bij echte nood; anders blijft het plan zoals aangekondigd',
           why: 'Zo kunnen ploegen, schakelmonteurs en klanten op het plan rekenen.',
@@ -886,7 +886,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder verwacht morgen tussen 17:00 en 19:00 dat een transformator in een onderstation te zwaar belast wordt. Wat kan hij vandaag nog doen?',
-          options: ['De transformator vóór morgenavond laten vervangen', 'Flexibiliteit inkopen bij een klant in het gebied', 'Een nieuw capaciteitsbeperkingscontract sluiten dat morgen ingaat', 'Afwachten: de beveiliging schakelt de transformator zo nodig uit'],
+          options: ['De transformator vóór morgenavond laten vervangen', 'Flexibiliteit inkopen bij een klant in het gebied', 'De toezichthouder ACM vragen de limiet van de transformator voor morgen te verhogen', 'Afwachten: de beveiliging schakelt de transformator zo nodig uit'],
           answer: 'Flexibiliteit inkopen bij een klant in het gebied',
           why: 'Vervangen kost jaren; voor morgen koopt de netbeheerder flexibiliteit in, bijvoorbeeld via GOPACS of een contract.',
         },
@@ -985,7 +985,7 @@ export default {
         },
         {
           q: 'Welk bedrijf doet volgens de regels altijd mee aan congestiemanagement, ook buiten congestiegebieden?',
-          options: ['Een bedrijf met een aansluiting boven 500 kW', 'Een bedrijf met een aansluiting vanaf 1 MW in een congestiegebied', 'Een bedrijf met 60 MW of meer gecontracteerd vermogen', 'Een bedrijf dat deel is van de vitale infrastructuur'],
+          options: ['Een bedrijf met een aansluiting boven 500 kW', 'Een bedrijf met een aansluiting vanaf 1 MW, ook in een gebied zonder congestie', 'Een bedrijf met 60 MW of meer gecontracteerd vermogen', 'Een bedrijf dat deel is van de vitale infrastructuur'],
           answer: 'Een bedrijf met 60 MW of meer gecontracteerd vermogen',
           why: 'Vanaf 60 MW is deelname altijd verplicht; bedrijven in de vitale infrastructuur zijn juist vrijgesteld.',
         },

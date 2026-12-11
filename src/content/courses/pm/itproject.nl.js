@@ -202,7 +202,7 @@ export default {
         },
         {
           q: 'De planners willen een extra goedkeuringsstap bij het afsluiten van een werkorder. De leverancier zegt dat dat met een standaardinstelling kan. Wat is dat, en wat betekent het bij updates?',
-          options: ['Maatwerk: je moet bij iedere update opnieuw laten testen', 'Configuratie: de leverancier past het voor je aan, dus updates kosten niets', 'Maatwerk: de instelling is eigen code en valt buiten de updates', 'Configuratie: een ondersteunde instelling, die updates overleeft'],
+          options: ['Maatwerk: je moet bij iedere update opnieuw laten testen', 'Configuratie: een instelling die je zelf aanbrengt en na updates opnieuw moet doen', 'Maatwerk: een wijziging in de standaardcode van de leverancier, die buiten de updates valt', 'Configuratie: een ondersteunde instelling, die updates overleeft'],
           answer: 'Configuratie: een ondersteunde instelling, die updates overleeft',
           why: 'Instellingen overleven updates; eigen code moet bij elke update opnieuw gecontroleerd en getest worden.',
         },
@@ -543,8 +543,8 @@ export default {
         },
         {
           q: 'Twee SaaS-offertes hebben in jaar één dezelfde abonnementsprijs. Eén noemt geen plafond op de jaarlijkse prijsverhoging. Waarom is dat een risico?',
-          options: ['Omdat de jaarlijkse verhoging over vijf jaar optelt', 'Omdat indexatie bepaalt wie aan het eind eigenaar is van de data', 'Omdat indexatie in Nederlandse contracten niet is toegestaan', 'Omdat een plafond het aantal gebruikers voor het hele contract vastlegt'],
-          answer: 'Omdat de jaarlijkse verhoging over vijf jaar optelt',
+          options: ['Omdat elke stijging over vijf jaar op de vorige stapelt', 'Omdat de leverancier zonder plafond functies uit het pakket mag halen', 'Omdat indexatie in Nederlandse contracten niet is toegestaan', 'Omdat zonder plafond het aantal gebruikers niet meer vastligt'],
+          answer: 'Omdat elke stijging over vijf jaar op de vorige stapelt',
           why: 'Bij 4% per jaar kost een abonnement van € 120.000 over vijf jaar zo’n € 50.000 meer. Een plafond beperkt dat.',
         },
         {
@@ -1209,8 +1209,8 @@ export default {
         },
         {
           q: 'Een medewerker kan in het nieuwe ERP zowel een leverancier aanmaken als de factuur van die leverancier betalen. Wat is hier het probleem?',
-          options: ['Een autorisatieprobleem: de rol heeft te weinig rechten om het werk af te maken', 'Een trainingsprobleem: iedereen moet de taken van zijn eigen rol kunnen', 'Een testprobleem: training en testen zijn door dezelfde mensen gedaan', 'Functiescheiding: één persoon mag niet beide stappen doen die fraude mogelijk maken'],
-          answer: 'Functiescheiding: één persoon mag niet beide stappen doen die fraude mogelijk maken',
+          options: ['Een autorisatieprobleem: de rol heeft te weinig rechten om het werk af te maken', 'Een trainingsprobleem: iedereen moet de taken van zijn eigen rol kunnen', 'Een testprobleem: training en testen zijn door dezelfde mensen gedaan', 'Functiescheiding: één persoon mag niet beide stappen doen'],
+          answer: 'Functiescheiding: één persoon mag niet beide stappen doen',
           why: 'Zoals een leverancier aanmaken en die betalen. De rollen in het systeem moeten die gescheiden houden, en accountants controleren het.',
         },
         {
@@ -1287,7 +1287,7 @@ export default {
           why: '33 / 60 = 0,55, dus 55%.',
         },
         {
-          q: 'Bij de planners draait naast het nieuwe MES nog een eigen Excel-lijst. Hoe benoem je dat, en wat zegt het je?',
+          q: 'Maanden na de go-live draait bij de planners naast het nieuwe MES nog een eigen Excel-lijst. Hoe benoem je dat, en wat zegt het je?',
           options: ['Een schaduwsysteem: het systeem mist iets wat de lijst wel geeft', 'Een testsysteem: de planners oefenen nog en gebruiken de lijst als kopie', 'Een leerfase: de planners wennen en de lijst verdwijnt vanzelf', 'Het oude systeem als archief, bewaard voor de historie'],
           answer: 'Een schaduwsysteem: het systeem mist iets wat de lijst wel geeft',
           why: 'Een signaal dat er iets ontbreekt in het systeem. Zoek uit wat het toevoegt, en los dat op.',

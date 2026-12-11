@@ -473,7 +473,7 @@ export default {
           why: '176 / 220 = 0.8 = 80%.',
         },
         {
-          q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. What is the answer?',
+          q: 'A crew leader sees a better order for next week’s jobs, but it is a frozen week. May the crew leader change the plan?',
           options: ['Yes, within the week the crew leader may rearrange what fits', 'Only for a real emergency; otherwise the plan stays as announced', 'No, but jobs may swap days as long as the hours stay the same', 'Yes, if the customer of the job agrees'],
           answer: 'Only for a real emergency; otherwise the plan stays as announced',
           why: 'That way crews, switching technicians and customers can rely on the plan.',
@@ -886,7 +886,7 @@ export default {
       pre: [
         {
           q: 'An operator expects a transformer in a substation to be overloaded tomorrow between 17:00 and 19:00. What can it still do today?',
-          options: ['Have the transformer replaced before tomorrow evening', 'Buy flexibility from a customer in the area', 'Sign a new capacity-limiting contract that starts tomorrow', 'Wait: the protection trips the transformer if needed'],
+          options: ['Have the transformer replaced before tomorrow evening', 'Buy flexibility from a customer in the area', 'Ask the regulator ACM to raise the transformer’s limit for tomorrow', 'Wait: the protection trips the transformer if needed'],
           answer: 'Buy flexibility from a customer in the area',
           why: 'Replacing takes years; for tomorrow the operator buys flexibility, for example via GOPACS or a contract.',
         },
@@ -985,7 +985,7 @@ export default {
         },
         {
           q: 'Which business always takes part in congestion management under the rules, also outside congested areas?',
-          options: ['A business with a connection above 500 kW', 'A business with a connection from 1 MW in a congested area', 'A business with 60 MW or more contracted capacity', 'A business that is part of vital infrastructure'],
+          options: ['A business with a connection above 500 kW', 'A business with a connection from 1 MW, also in an area without congestion', 'A business with 60 MW or more contracted capacity', 'A business that is part of vital infrastructure'],
           answer: 'A business with 60 MW or more contracted capacity',
           why: 'From 60 MW participation is always mandatory; businesses in vital infrastructure are in fact exempt.',
         },

@@ -202,7 +202,7 @@ export default {
         },
         {
           q: 'The planners want an extra approval step when closing a work order. The vendor says that can be done with a standard setting. What is that, and what does it mean at updates?',
-          options: ['Customisation: you must have it tested again whenever the vendor updates', 'Configuration: the vendor adapts it for you, so updates cost nothing', 'Customisation: the setting is own code and falls outside the updates', 'Configuration: a supported setting, which survives updates'],
+          options: ['Customisation: you must have it tested again whenever the vendor updates', 'Configuration: a setting you apply yourself, which you must redo after updates', 'Customisation: a change to the vendor’s standard code, which falls outside the updates', 'Configuration: a supported setting, which survives updates'],
           answer: 'Configuration: a supported setting, which survives updates',
           why: 'Settings survive updates; own code has to be checked and tested again at every update.',
         },
@@ -543,8 +543,8 @@ export default {
         },
         {
           q: 'Two SaaS quotes have the same subscription price in year one. One names no cap on the yearly price increase. Why is that a risk?',
-          options: ['Because the yearly increase adds up over five years', 'Because indexation decides who owns the data at the end', 'Because indexation is not allowed in Dutch contracts', 'Because a price cap fixes the number of users for the whole contract'],
-          answer: 'Because the yearly increase adds up over five years',
+          options: ['Because every rise stacks on the previous one over five years', 'Because without a cap the vendor may remove functions from the package', 'Because indexation is not allowed in Dutch contracts', 'Because without a cap the number of users is no longer fixed'],
+          answer: 'Because every rise stacks on the previous one over five years',
           why: 'At 4% a year, a €120,000 subscription costs about €50,000 more over five years. A cap limits that.',
         },
         {
@@ -1209,8 +1209,8 @@ export default {
         },
         {
           q: 'In the new ERP, an employee can both create a supplier and pay that supplier’s invoice. What is the problem here?',
-          options: ['An authorisation problem: the role has too few rights to finish the work', 'A training problem: people should be able to do the tasks of their own role', 'A testing problem: training and testing were done by the same people', 'Segregation of duties: one person may not do both steps that make fraud possible'],
-          answer: 'Segregation of duties: one person may not do both steps that make fraud possible',
+          options: ['An authorisation problem: the role has too few rights to finish the work', 'A training problem: people should be able to do the tasks of their own role', 'A testing problem: training and testing were done by the same people', 'Segregation of duties: one person may not do both steps'],
+          answer: 'Segregation of duties: one person may not do both steps',
           why: 'Such as creating a supplier and paying it. The roles in the system must keep those apart, and auditors check it.',
         },
         {
@@ -1287,7 +1287,7 @@ export default {
           why: '33 / 60 = 0.55, so 55%.',
         },
         {
-          q: 'Next to the new MES, the planners still run their own Excel list. What do you call that, and what does it tell you?',
+          q: 'Months after go-live the planners still run their own Excel list next to the new MES. What do you call that, and what does it tell you?',
           options: ['A shadow system: the system lacks something the list provides', 'A test system: the planners are still practising and use the list as a copy', 'A learning phase: the planners are getting used to it and the list will fade out', 'The old system as an archive, kept for the history'],
           answer: 'A shadow system: the system lacks something the list provides',
           why: 'A signal that something is missing in the system. Find out what it adds, then fix that.',
