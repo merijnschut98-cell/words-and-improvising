@@ -504,6 +504,34 @@
       "baseline",
       "mv",
       "traps"
+    ],
+    "eng.power.motors": [
+      "field",
+      "slip",
+      "torque",
+      "ie",
+      "wear"
+    ],
+    "eng.power.sizing": [
+      "load",
+      "oversize",
+      "ie",
+      "payback",
+      "system"
+    ],
+    "eng.power.protect": [
+      "failures",
+      "relay",
+      "unbalance",
+      "megger",
+      "starts"
+    ],
+    "eng.power.motorpolicy": [
+      "lcc",
+      "inventory",
+      "policy",
+      "rewind",
+      "standard"
     ]
   }
 }

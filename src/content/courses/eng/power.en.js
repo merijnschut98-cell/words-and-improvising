@@ -513,17 +513,53 @@ export default {
           why: 'An induction motor needs slip to induce current in its rotor and make torque.',
         },
       ],
-      teach: [
-        'The three-phase induction motor (also called asynchronous or squirrel-cage motor) drives most pumps, fans, conveyors and compressors: robust, cheap, little maintenance. The stator, the fixed outer part with copper windings, makes a rotating magnetic field.\n\nThe rotor, the turning part inside on the shaft, is dragged along by that field. Its speed is set by the grid frequency and the number of poles: the magnetic poles the windings form, 2, 4, 6 or more.',
-        'Synchronous speed, the speed of the rotating field, = 120 × frequency / number of poles. At 50 Hz: 2 poles give 3,000 rpm, 4 poles 1,500, 6 poles 1,000.\n\nThe rotor always runs a little slower: the slip, typically 1 to 5%. Without slip the field would not cut through the rotor, and no current and no torque would be made. A 4-pole motor turns at about 1,450 to 1,480 rpm; more load means a little more slip.',
-        'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nA motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
-        'Efficiency classes run from IE1 to IE5 (IEC 60034-30-1); the IE class is on the nameplate. EU Regulation 2019/1781 requires at least IE3 for most new motors from 0.75 to 1,000 kW (since July 2021), and IE4 for most 75 to 200 kW motors (since July 2023).\n\nA higher class pays most on motors that run many hours: 1% of 75 kW over 6,000 hours is 4,500 kWh a year. The next level shows when.',
-        'Most motor failures are bearings and winding insulation. The insulation class gives the highest temperature the winding insulation is made for: class F, the most common, is 155 °C. Heat kills insulation: as a rule of thumb, every 10 °C above its rating roughly halves winding life.\n\nYou hear bearing trouble as a rumble or whine and feel heat on the housing. Experts argue whether rewinding a burnt-out motor pays, or a new IE3 is cheaper over its life. Ask about temperature, vibration and starts per hour.',
+      parts: [
+        {
+          id: 'field',
+          title: 'Stator, rotor and rotating field',
+          teach: [
+            'The three-phase induction motor (also called asynchronous or squirrel-cage motor) drives most pumps, fans, conveyors and compressors: robust, cheap, little maintenance. The stator, the fixed outer part with copper windings, makes a rotating magnetic field.\n\nThe rotor, the turning part inside on the shaft, is dragged along by that field. Its speed is set by the grid frequency and the number of poles: the magnetic poles the windings form, 2, 4, 6 or more.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'slip',
+          title: 'Synchronous speed and slip',
+          teach: [
+            'Synchronous speed, the speed of the rotating field, = 120 × frequency / number of poles. At 50 Hz: 2 poles give 3,000 rpm, 4 poles 1,500, 6 poles 1,000.\n\nThe rotor always runs a little slower: the slip, typically 1 to 5%. Without slip the field would not cut through the rotor, and no current and no torque would be made. A 4-pole motor turns at about 1,450 to 1,480 rpm; more load means a little more slip.',
+          ],
+          film: true,
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'torque',
+          title: 'Torque and power',
+          teach: [
+            'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nA motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ie',
+          title: 'Efficiency classes',
+          teach: [
+            'Efficiency classes run from IE1 to IE5 (IEC 60034-30-1); the IE class is on the nameplate. EU Regulation 2019/1781 requires at least IE3 for most new motors from 0.75 to 1,000 kW (since July 2021), and IE4 for most 75 to 200 kW motors (since July 2023).\n\nA higher class pays most on motors that run many hours: 1% of 75 kW over 6,000 hours is 4,500 kWh a year. The next level shows when.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A fan motor: 4 poles, 50 Hz, 30 kW, nameplate 1,470 rpm. That gives a slip of 2% and a rated torque of about 195 Nm.\n\nIt is an old IE1 motor at about 90% efficiency, running 6,000 hours a year at 25 kW shaft output and taking about 27.8 kW for it. A new IE3 motor at about 93.6% takes about 26.7 kW.\n\nThe saving is about 1.1 kW: about 6,400 kWh and €960 a year at €0.15. Worth doing when the old motor fails; rarely worth replacing a healthy one for that alone.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'wear',
+          title: 'How motors fail',
+          teach: [
+            'Most motor failures are bearings and winding insulation. The insulation class gives the highest temperature the winding insulation is made for: class F, the most common, is 155 °C. Heat kills insulation: as a rule of thumb, every 10 °C above its rating roughly halves winding life.\n\nYou hear bearing trouble as a rumble or whine and feel heat on the housing. Experts argue whether rewinding a burnt-out motor pays, or a new IE3 is cheaper over its life. Ask about temperature, vibration and starts per hour.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A fan motor: 4 poles, 50 Hz, 30 kW, nameplate 1,470 rpm. Slip = (1,500 − 1,470) / 1,500 = 2%. Rated torque = 30 × 9,550 / 1,470 = 195 Nm.\n\nIt is an old IE1 motor at about 90% efficiency, running 6,000 hours a year at 25 kW shaft output. Electrical input: 25 / 0.90 = 27.8 kW. A new IE3 motor at about 93.6%: 25 / 0.936 = 26.7 kW.\n\nSaving 1.1 kW × 6,000 h = about 6,400 kWh, €960 a year at €0.15. Worth doing when the old motor fails; rarely worth replacing a healthy one for that alone.',
-      },
       said: 'What engineers say: “That’s a four-pole, so 1,500 synchronous, 1,470 on the plate. If it’s turning 1,420 it’s probably overloaded.”',
       recall: [
         {
@@ -535,26 +571,42 @@ export default {
           why: '120 × 50 / 6 = 1,000 rpm.',
         },
         {
-          q: 'A 4-pole motor on 50 Hz (synchronous speed 1,500 rpm) runs at 1,440 rpm. What is its slip, in percent?',
-          number: 4,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Slip is the speed difference divided by the synchronous speed.',
-          why: '(1,500 − 1,440) / 1,500 = 0.04 = 4%.',
+          q: 'A motor runs a little slower under a heavier load. What happens to its slip?',
+          options: ['It falls, because the rotor gets closer to the field', 'It stays the same, because it depends on the number of poles', 'It rises, because more torque needs more current in the rotor', 'It becomes zero, because the motor then runs in step with the field'],
+          answer: 'It rises, because more torque needs more current in the rotor',
+          why: 'More load needs more torque. That takes more current in the rotor, which only comes with a bigger difference between rotor and field: more slip.',
         },
         {
-          q: 'A motor delivers 11 kW at its shaft at 1,450 rpm. Using power (kW) = torque (Nm) × speed (rpm) / 9,550, what torque does it deliver, in Nm?',
-          number: 72.4,
-          tolerance: 1,
-          unit: 'Nm',
-          hint: 'Rearrange the formula: torque = power × 9,550 / speed.',
-          why: 'Torque = 11 × 9,550 / 1,450 = 72.4 Nm.',
+          q: 'A 10 : 1 gearbox sits behind a motor that delivers 11 kW at its shaft. What happens at the output shaft of the gearbox?',
+          options: ['The speed falls to about a tenth and the torque rises about ten times', 'The speed falls to a tenth and the torque stays the same', 'Both the speed and the torque fall to about a tenth', 'The speed falls to a tenth and the power rises about ten times'],
+          answer: 'The speed falls to about a tenth and the torque rises about ten times',
+          why: 'Power is torque times speed. At the same power, minus the losses of the gearbox, a ten times lower speed gives about ten times the torque.',
         },
         {
           q: 'A motor runs 10 °C hotter than its insulation rating allows, continuously. Using the common rule of thumb, what happens to the life of its winding insulation?',
           options: ['No effect', 'It roughly halves', 'It roughly doubles', 'It drops by about 10%'],
           answer: 'It roughly halves',
           why: 'Insulation ageing roughly doubles with every 10 °C rise in temperature.',
+        },
+        {
+          q: 'Which statements about efficiency classes are right? Choose all that apply.',
+          kind: 'all',
+          options: ['IE1 is the most efficient class and IE5 the least efficient', 'The IE class is on the nameplate of the motor', 'The IE class sets the speed of the motor', 'A higher class pays most on motors that run many hours', 'Since 2021 most new motors in the EU may still be IE1'],
+          answers: ['The IE class is on the nameplate of the motor', 'A higher class pays most on motors that run many hours'],
+          why: 'The class is on the nameplate; the higher the number, the more efficient. The EU requires at least IE3 for most new motors, and a higher class pays at many running hours.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part or term with what it is.',
+          kind: 'match',
+          pairs: [
+            ['Stator', 'The fixed outer part with the windings'],
+            ['Rotor', 'The turning part on the shaft'],
+            ['Synchronous speed', 'The speed of the rotating field'],
+            ['Slip', 'The speed difference between rotor and field'],
+          ],
+          why: 'The field from the stator drags the rotor along; the rotor always lags a little, and that difference is the slip.',
         },
       ],
       situation: {
@@ -589,17 +641,52 @@ export default {
           why: 'Load = actual shaft output / rated output = 22 / 55 = 40%.',
         },
       ],
-      teach: [
-        'Motor load is the actual shaft output divided by the rated output on the nameplate. A power analyser that measures kW is best. A clamp meter, the tong-shaped meter you close around one cable, gives a quick current, but current does not fall in step with load: even unloaded a motor draws its magnetising current.\n\nThe slip gives a rough check: measured slip divided by the nameplate slip is roughly the load.',
-        'Oversizing is common. The designer adds a margin, the machine builder rounds up to the next frame, and purchasing buys the size on the shelf. Many motors run at half load or less.\n\nEfficiency stays almost flat from about 50% to 100% load and drops below about 40%; the power factor falls faster. A motor below about 40% load is a candidate for a smaller one when it is replaced, not a reason to rip out a working motor.',
-        'The EU rules from the induction motor lesson set the floor: IE3 for most motors, IE4 for most 75 to 200 kW. Going one class higher than the rule pays where hours are high.\n\nThe IEC 60034-30-1 tables show the gain shrinking with size: for a 37 kW 4-pole motor, IE2 is 92.7%, IE3 93.9% and IE4 95.2%. A point or two sounds small, but on a motor running 7,000 hours a year it is thousands of kWh.',
-        'Payback time is the extra investment divided by the yearly cash saving. The kW saved = shaft power × (1 / old efficiency − 1 / new efficiency).\n\nAt failure only the price difference between the classes counts, which makes the better motor easy to justify. One catch: a premium motor slips less and so turns slightly faster. On a fan or centrifugal pump that extra speed raises the power drawn, which can eat the saving unless the speed is trimmed.',
-        'Experts warn that the motor is often the smallest part of the loss. The machine it drives, the throttle valve and the transmission matter more: worn V-belts slip, and toothed belts or a direct coupling lose less.\n\nThe usual failure is a motor-by-motor exercise that ignores the system. A sharp question: “What does this motor drive, how many hours does it run, and at what load?”',
+      parts: [
+        {
+          id: 'load',
+          title: 'Measuring the motor load',
+          teach: [
+            'Motor load is the actual shaft output divided by the rated output on the nameplate. A power analyser that measures kW is best. A clamp meter, the tong-shaped meter you close around one cable, gives a quick current, but current does not fall in step with load: even unloaded a motor draws its magnetising current.\n\nThe slip gives a rough check: measured slip divided by the nameplate slip is roughly the load.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'oversize',
+          title: 'Oversizing',
+          teach: [
+            'Oversizing is common. The designer adds a margin, the machine builder rounds up to the next frame, and purchasing buys the size on the shelf. Many motors run at half load or less.\n\nEfficiency stays almost flat from about 50% to 100% load and drops below about 40%; the power factor falls faster. A motor below about 40% load is a candidate for a smaller one when it is replaced, not a reason to rip out a working motor.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'ie',
+          title: 'A higher IE class',
+          teach: [
+            'The EU rules from the induction motor lesson set the floor: IE3 for most motors, IE4 for most 75 to 200 kW. Going one class higher than the rule pays where hours are high.\n\nThe IEC 60034-30-1 tables show the gain shrinking with size: for a 37 kW 4-pole motor, IE2 is 92.7%, IE3 93.9% and IE4 95.2%. A point or two sounds small, but on a motor running 7,000 hours a year it is thousands of kWh.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'payback',
+          title: 'Payback time',
+          teach: [
+            'Payback time is the extra investment divided by the yearly cash saving. The kW saved = shaft power × (1 / old efficiency − 1 / new efficiency).\n\nAt failure only the price difference between the classes counts, which makes the better motor easy to justify. One catch: a premium motor slips less and so turns slightly faster. On a fan or centrifugal pump that extra speed raises the power drawn, which can eat the saving unless the speed is trimmed.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A cooling-water pump motor: 37 kW, 4-pole, measured at 30 kW shaft load, 7,000 hours a year. It is an old IE2 motor at 92.7% and it has just failed.\n\nElectrical input: IE2 about 32.4 kW, IE3 about 31.9 kW and IE4 about 31.5 kW. IE4 against IE3 saves about 0.44 kW: over 3,000 kWh and roughly €460 a year at €0.15.\n\nIf the IE4 motor costs €900 more than the IE3, that is paid back in about 2 years. At a failure that is an easy choice; for a healthy motor the whole price would count.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'system',
+          title: 'Look at the system',
+          teach: [
+            'Experts warn that the motor is often the smallest part of the loss. The machine it drives, the throttle valve and the transmission matter more: worn V-belts slip, and toothed belts or a direct coupling lose less.\n\nThe usual failure is a motor-by-motor exercise that ignores the system. A sharp question: “What does this motor drive, how many hours does it run, and at what load?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cooling-water pump motor: 37 kW, 4-pole, measured at 30 kW shaft load, 7,000 hours a year. It is an old IE2 motor at 92.7% and it has just failed.\n\nElectrical input: IE2 30 / 0.927 = 32.4 kW; IE3 30 / 0.939 = 31.9 kW; IE4 30 / 0.952 = 31.5 kW. IE4 against IE3 saves 0.44 kW × 7,000 h = about 3,050 kWh, roughly €460 a year at €0.15.\n\nIf the IE4 motor costs €900 more than the IE3, the payback time is 900 / 460 = about 2 years. At a failure that is an easy choice; for a healthy motor the whole price would count.',
-      },
       said: 'What engineers say: “It’s a fifty-five on a twenty-two kilowatt job. Next time it fails we put a thirty-seven in, IE4.”',
       recall: [
         {
@@ -609,12 +696,10 @@ export default {
           why: 'At 30% load it is far oversized; efficiency and power factor are poor below about 40% load.',
         },
         {
-          q: 'A motor delivers 20 kW at its shaft. Replacing it raises the efficiency from 90% to 94%. How much electrical power does that save, in kW?',
-          number: 0.95,
-          tolerance: 0.03,
-          unit: 'kW',
-          hint: 'Work out the electrical input at each efficiency, shaft power divided by efficiency, and subtract.',
-          why: '20 / 0.90 = 22.22 kW; 20 / 0.94 = 21.28 kW; the difference is about 0.95 kW.',
+          q: 'An IE4 motor saves a little over one kW on paper against an IE3 motor. What does the yearly saving then still mainly depend on?',
+          options: ['On the speed on the nameplate and the grid frequency', 'On the number of running hours and the load the motor runs at', 'On the length of the cable to the motor', 'On the voltage the motor is connected to'],
+          answer: 'On the number of running hours and the load the motor runs at',
+          why: 'The saved kW times the running hours gives the kWh. A motor that runs little, or at a low load, does not earn back the extra price of a higher class.',
         },
         {
           q: 'A new premium motor on a fan saved less than the efficiency gain promised. What is the most likely reason?',
@@ -623,12 +708,38 @@ export default {
           why: 'Fan power rises with the cube of speed, so a few rpm more can cancel part of the efficiency gain.',
         },
         {
-          q: 'An IE4 motor costs €1,200 more than an IE3 one and saves 4,000 kWh a year. Electricity costs €0.15 per kWh. What is the payback time, in years?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'years',
-          hint: 'Turn the kWh saving into euros per year first, then divide the extra price by that saving.',
-          why: '4,000 × €0.15 = €600 a year; €1,200 / €600 = 2 years.',
+          q: 'A department wants to replace a working motor by an IE4 motor, while the pump behind it throttles the flow with a valve. What is the sharpest question?',
+          options: ['Which brand of IE4 motor has the lowest purchase price in this size', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load', 'What the motor drives, how many hours it runs and what the system throttles away'],
+          answer: 'What the motor drives, how many hours it runs and what the system throttles away',
+          why: 'The motor is often the smallest part of the loss: the machine, the throttle valve and the transmission weigh more than a few points of efficiency.',
+        },
+        {
+          q: 'Match each measurement with what it tells you about the motor load.',
+          kind: 'match',
+          pairs: [
+            ['Power analyser', 'Measures the real power in kW, the best option'],
+            ['Clamp meter', 'Gives the current quickly, which does not fall in step with the load'],
+            ['Measured slip divided by nameplate slip', 'A rough estimate of the load'],
+            ['Nameplate', 'Gives the rated shaft power, not a measurement'],
+          ],
+          why: 'Only a power analyser measures the real load; current and slip give a rough idea and the nameplate is no measurement.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Fill in the missing word.',
+          kind: 'gap',
+          text: 'Payback time is the extra investment divided by the yearly cash ___.',
+          accept: [
+            'saving',
+          ],
+          choices: [
+            'saving',
+            'life',
+            'load',
+            'voltage',
+          ],
+          why: 'Payback time says how many years the saving needs to earn back the extra price.',
         },
       ],
       situation: {
@@ -661,31 +772,64 @@ export default {
           why: 'The relay is set to the nameplate current; set 36% higher, it lets a damaging overload run on.',
         },
       ],
-      teach: [
-        'Surveys by IEEE and EPRI put bearings behind roughly 40% of motor failures and stator windings behind roughly 30 to 35%; rotors and the rest share the remainder.\n\nThe causes behind those numbers: heat, dirt and water, misalignment, bad lubrication, poor supply voltage and too many starts. Bearings are watched with vibration analysis, thermography and ultrasound, explained in Maintenance; how insulation ages is in Reliability and asset strategy. This lesson covers the electrical side.',
-        'The overload relay protects the motor against too much current for too long. It is set to the rated current on the nameplate. Its trip class says how fast it acts: class 10 trips within 10 seconds at 7.2 times the set current (IEC 60947-4-1). Heavy starts, a big fan or a crusher, need class 20 or 30.\n\nA motor protective circuit breaker combines overload and short-circuit protection in one device. Resetting a trip again and again without finding the cause only hides the problem.',
-        'Voltage unbalance is a difference between the three phase voltages. A small voltage unbalance causes a much larger current unbalance, often quoted as 6 to 10 times, and extra heating of roughly 2 × (unbalance in %)² percent, a NEMA rule of thumb: 3% unbalance, about 18% more heating.\n\nAbove 1% NEMA advises derating. Losing one phase is worse: the motor may keep running on two and overheat. Electronic relays and thermistors, temperature sensors in the winding, catch what a simple relay misses.',
-        'The insulation resistance test measures the resistance from the winding to the motor frame with a DC test voltage, typically 500 V for motors under 1 kV (IEEE 43). The meter is often just called a megger. IEEE 43 recommends at least 5 MΩ for most modern low-voltage windings.\n\nThe polarization index, the 10-minute reading divided by the 1-minute reading, should be 2 or more for modern insulation. A falling trend matters more than one value; a damp motor after months in store reads low.',
-        'Starts heat a motor: during a direct start it draws 6 to 8 times rated current, so each start counts like minutes of full load. The maker gives a maximum number of starts per hour.\n\nOn a VFD at low speed with full torque, the motor’s own fan, on the shaft, cools far less; level 4 of the drives topic shows the fix. A sharp question after any trip: what tripped, how often, and was the cause found before the reset?',
+      parts: [
+        {
+          id: 'failures',
+          title: 'What motors fail on',
+          teach: [
+            'Surveys by IEEE and EPRI put bearings behind roughly 40% of motor failures and stator windings behind roughly 30 to 35%; rotors and the rest share the remainder.\n\nThe causes behind those numbers: heat, dirt and water, misalignment, bad lubrication, poor supply voltage and too many starts. Bearings are watched with vibration analysis, thermography and ultrasound, explained in Maintenance; how insulation ages is in Reliability and asset strategy. This lesson covers the electrical side.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'relay',
+          title: 'The overload relay',
+          teach: [
+            'The overload relay protects the motor against too much current for too long. It is set to the rated current on the nameplate. Its trip class says how fast it acts: class 10 trips within 10 seconds at 7.2 times the set current (IEC 60947-4-1). Heavy starts, a big fan or a crusher, need class 20 or 30.\n\nA motor protective circuit breaker combines overload and short-circuit protection in one device. Resetting a trip again and again without finding the cause only hides the problem.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'unbalance',
+          title: 'Voltage unbalance',
+          teach: [
+            'Voltage unbalance is a difference between the three phase voltages. A small voltage unbalance causes a much larger current unbalance, often quoted as 6 to 10 times, and extra heating of roughly 2 × (unbalance in %)² percent, a NEMA rule of thumb: 3% unbalance, about 18% more heating.\n\nAbove 1% NEMA advises derating. Losing one phase is worse: the motor may keep running on two and overheat. Electronic relays and thermistors, temperature sensors in the winding, catch what a simple relay misses.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 45 kW conveyor motor trips about twice a week. The overload relay is set to 80 A; the nameplate says 81 A. Measured at full load: phase voltages 400, 396 and 389 V, a voltage unbalance of about 1.5%; phase currents 78, 84 and 71 A, a current unbalance of about 8.6%. Insulation resistance 1,000 MΩ, polarization index 2.6.',
+            ask: 'Where do you look for the cause of the trips, and what is fine?',
+            reveal: 'The current unbalance is almost six times the voltage unbalance. The 84 A phase runs 5% above the 80 A setting hour after hour, and unbalance heats the winding more than the currents suggest; many electronic relays also trip on current unbalance itself. That explains the trips.\n\nThe relay setting and insulation are fine; look for a loose terminal or a weak contact on the low phase, then upstream at the supply.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'megger',
+          title: 'Testing insulation resistance',
+          teach: [
+            'The insulation resistance test measures the resistance from the winding to the motor frame with a DC test voltage, typically 500 V for motors under 1 kV (IEEE 43). The meter is often just called a megger. IEEE 43 recommends at least 5 MΩ for most modern low-voltage windings.\n\nThe polarization index, the 10-minute reading divided by the 1-minute reading, should be 2 or more for modern insulation. A falling trend matters more than one value; a damp motor after months in store reads low.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'starts',
+          title: 'Starts and trips',
+          teach: [
+            'Starts heat a motor: during a direct start it draws 6 to 8 times rated current, so each start counts like minutes of full load. The maker gives a maximum number of starts per hour.\n\nOn a VFD at low speed with full torque, the motor’s own fan, on the shaft, cools far less; level 4 of the drives topic shows the fix. A sharp question after any trip: what tripped, how often, and was the cause found before the reset?',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 45 kW conveyor motor trips about twice a week. The overload relay is set to 80 A; the nameplate says 81 A. Measured at full load: phase voltages 400, 396 and 389 V; phase currents 78, 84 and 71 A. Insulation resistance 1,000 MΩ, polarization index 2.6.',
-        ask: 'What is the voltage unbalance (largest deviation from the average, divided by the average), what does it do to the currents, and where do you look?',
-        reveal: 'Average voltage 395 V; the largest deviation is 6 V (389 V), so 6 / 395 = 1.5%. The currents average 77.7 A with a largest deviation of 6.7 A: 8.6%, almost six times the voltage unbalance.\n\nThe 84 A phase runs 5% above the 80 A setting hour after hour, and unbalance heats the winding more than the currents suggest; many electronic relays also trip on current unbalance itself. That explains the trips. The relay setting and insulation are fine; look for a loose terminal or a weak contact on the low phase, then upstream at the supply.',
-      },
       said: 'What electricians say: “Megger’s fine, relay’s set right. One phase is six volts down and the current’s all over the place. Check the terminals.”',
       recall: [
         {
-          q: 'A motor’s three phase voltages measure 400, 404 and 390 V. Unbalance is the largest deviation from the average, divided by the average. What is the voltage unbalance, in %?',
-          number: 2,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Average the three voltages, find the one furthest from that average, then divide that gap by the average.',
-          why: 'Average (400 + 404 + 390) / 3 = 398 V; largest deviation 8 V; 8 / 398 = 2.0%.',
+          q: 'A motor draws clearly different currents in its three phases, while the relay is set to the nameplate current. What is the first step?',
+          options: ['Measure the insulation resistance of the windings with a megger', 'Set the overload relay one trip class higher', 'Grease the bearings and then restart the motor', 'Measure the three phase voltages: a small unbalance there gives much more current unbalance'],
+          answer: 'Measure the three phase voltages: a small unbalance there gives much more current unbalance',
+          why: 'A small voltage unbalance gives a much larger current unbalance and extra heating. First check whether the unbalance is in the supply before touching the relay.',
         },
         {
-          q: 'What does trip class 10 on an overload relay mean?',
+          q: 'An overload relay is set to trip class 10. What does that say about how it trips on a heavy overcurrent?',
           options: ['It trips at 10% above the set current', 'It allows up to ten starts per hour', 'It trips after ten minutes at rated current', 'It trips within 10 s at 7.2 × set current'],
           answer: 'It trips within 10 s at 7.2 × set current',
           why: 'The trip class is the maximum trip time in seconds at 7.2 times the set current (IEC 60947-4-1).',
@@ -697,12 +841,25 @@ export default {
           why: 'Moisture lowers insulation resistance; a low reading means drying the winding before it is energised.',
         },
         {
-          q: 'An insulation test reads 400 MΩ after 1 minute and 1,000 MΩ after 10 minutes. What is the polarization index?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '',
-          hint: 'Divide the 10-minute reading by the 1-minute reading.',
-          why: '1,000 / 400 = 2.5, above the minimum of 2.',
+          q: 'A motor trips after its third start within an hour. The maker gives a maximum number of starts per hour. What do you do?',
+          options: ['Set the overload relay higher so that it no longer trips', 'Bring the number of starts per hour down: each start counts like minutes of full load', 'Raise the insulation resistance with a higher test voltage', 'Protect the motor one class higher and leave the trip'],
+          answer: 'Bring the number of starts per hour down: each start counts like minutes of full load',
+          why: 'Starts heat a motor: on a direct start it draws 6 to 8 times rated current. A higher relay setting only hides the problem.',
+        },
+        {
+          q: 'A motor maintainer looks for the cause of recurring motor failures in the plant. Which causes are common? Choose all that apply.',
+          kind: 'all',
+          options: ['A grid frequency that is too low at the motor', 'Poor lubrication of the bearings', 'A supply cable that is too thick to the motor', 'A poor supply voltage', 'Too many starts per hour'],
+          answers: ['Poor lubrication of the bearings', 'A poor supply voltage', 'Too many starts per hour'],
+          why: 'Failures sit mostly in bearings and windings. The causes are heat, dirt and water, misalignment, poor lubrication, a poor supply and too many starts.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps after a motor trip in order.',
+          kind: 'order',
+          items: ['Establish what tripped and how often', 'Measure the voltages, currents and insulation', 'Find and remove the cause', 'Only then reset the relay'],
+          why: 'Resetting a trip again and again without finding the cause only hides the problem.',
         },
       ],
       situation: {
@@ -736,19 +893,54 @@ export default {
           why: 'For a motor that runs most hours, energy is often quoted at 90% or more of its life-cycle cost.',
         },
       ],
-      teach: [
-        'Life-cycle cost is all costs of an asset over its life (Reliability and asset strategy shows how to discount them). For a motor that runs most of the year, energy dominates: often quoted at 90% or more.\n\nA 75 kW motor at full load, 95% efficient, 6,000 hours a year draws 75 / 0.95 × 6,000 = about 474,000 kWh, roughly €71,000 a year at €0.15. The motor itself costs a few thousand euros.',
-        'A motor inventory is the list of the plant’s motors, say all above 7.5 kW: power, IE class, hours, measured load, criticality, age and repair history. Sort it by kWh per year and the few motors that matter stand out.\n\nWithout it, every failure is decided in a hurry on a Friday night, and the answer is whatever is on the shelf or quickest to repair.',
-        'A repair-or-replace policy decides in advance. A typical one: small motors are always replaced, with IE3 or IE4; larger ones are rewound when the repair costs well under the price of a new motor, a threshold often set around half, and the energy loss is small; otherwise replace, with IE4 where hours are high.\n\nThe policy also names who decides, and which motors get an energy check before the choice.',
-        'Rewinding means replacing the burnt winding of a motor with new copper. Done to good practice, following IEC 60034-23 and the EASA/AEMT findings, it keeps the efficiency close to the original. Poor practice, such as burning out the old winding at an uncontrolled high temperature, can damage the steel core and cost a point of efficiency or more.\n\nSo pick a rewind shop that tests the core and reports the losses before and after.',
-        'Standardise sizes and mountings so one spare covers several motors, and hold spares for the critical ones; how many is a stocking question for Reliability and asset strategy. Large motors can take weeks or months to arrive.\n\nExperts warn that purchasing often buys on price alone, and that a good policy dies without an owner. A sharp question: “When a 90 kW motor burns out tonight, who decides rewind or replace, and on what rule?”',
+      parts: [
+        {
+          id: 'lcc',
+          title: 'Life-cycle cost',
+          teach: [
+            'Life-cycle cost is all costs of an asset over its life (Reliability and asset strategy shows how to discount them). For a motor that runs most of the year, energy dominates: often quoted at 90% or more.\n\nA 75 kW motor at full load, 95% efficient, 6,000 hours a year draws about 474,000 kWh, roughly €71,000 a year at €0.15. The motor itself costs a few thousand euros.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'inventory',
+          title: 'The motor inventory',
+          teach: [
+            'A motor inventory is the list of the plant’s motors, say all above 7.5 kW: power, IE class, hours, measured load, criticality, age and repair history. Sort it by kWh per year and the few motors that matter stand out.\n\nWithout it, every failure is decided in a hurry on a Friday night, and the answer is whatever is on the shelf or quickest to repair.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'policy',
+          title: 'Repair or replace',
+          teach: [
+            'A repair-or-replace policy decides in advance. A typical one: small motors are always replaced, with IE3 or IE4; larger ones are rewound when the repair costs well under the price of a new motor, a threshold often set around half, and the energy loss is small; otherwise replace, with IE4 where hours are high.\n\nThe policy also names who decides, and which motors get an energy check before the choice.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 90 kW fan motor has burnt out. It runs 7,000 hours a year at 75 kW shaft load. A rewind costs €4,500 and the shop expects 94.2% efficiency afterwards: the motor then takes about 79.6 kW. A new IE4 motor costs €9,000 and is 96.1% efficient, the IE4 minimum for its size: it takes about 78.0 kW. That is a difference of about 11,000 kWh and roughly €1,650 a year at €0.15 per kWh.',
+            ask: 'Is the payback time of the extra €4,500 acceptable, and what do you do with the old motor?',
+            reveal: 'The extra €4,500 pays back in about 2.7 years, on a motor that will run 15 years or more. So replace, and keep the old motor as a rewound spare if it is critical.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'rewind',
+          title: 'Rewinding',
+          teach: [
+            'Rewinding means replacing the burnt winding of a motor with new copper. Done to good practice, following IEC 60034-23 and the EASA/AEMT findings, it keeps the efficiency close to the original. Poor practice, such as burning out the old winding at an uncontrolled high temperature, can damage the steel core and cost a point of efficiency or more.\n\nSo pick a rewind shop that tests the core and reports the losses before and after.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'standard',
+          title: 'Standardising and spares',
+          teach: [
+            'Standardise sizes and mountings so one spare covers several motors, and hold spares for the critical ones; how many is a stocking question for Reliability and asset strategy. Large motors can take weeks or months to arrive.\n\nExperts warn that purchasing often buys on price alone, and that a good policy dies without an owner. A sharp question: “When a 90 kW motor burns out tonight, who decides rewind or replace, and on what rule?”',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 90 kW fan motor has burnt out. It runs 7,000 hours a year at 75 kW shaft load. A rewind costs €4,500 and the shop expects 94.2% efficiency afterwards. A new IE4 motor costs €9,000 and is 96.1% efficient, the IE4 minimum for its size. Electricity costs €0.15 per kWh.',
-        ask: 'How much does the new motor save per year against the rewind, and what is the payback time of the extra €4,500?',
-        reveal: 'Rewound: 75 / 0.942 = 79.6 kW input. New: 75 / 0.961 = 78.0 kW. Saving 1.57 kW × 7,000 h = about 11,000 kWh, roughly €1,650 a year.\n\nPayback: 4,500 / 1,650 = about 2.7 years, on a motor that will run 15 years or more. Replace, and keep the old motor as a rewound spare if it is critical.',
-      },
       said: 'What engineers say: “Rewind’s half the price, but it’s a ninety running all year. The IE4 pays the difference back in under three years. Replace it, and write the rule down so we don’t argue next time.”',
       recall: [
         {
@@ -758,12 +950,10 @@ export default {
           why: 'Savings scale with kWh: high power and many hours. The standby motor is big but barely runs.',
         },
         {
-          q: 'A motor delivers 30 kW at its shaft at 93% efficiency, 6,000 hours a year. Electricity costs €0.15 per kWh. What does its electricity cost per year, in euros?',
-          number: 29032,
-          tolerance: 300,
-          unit: '€/year',
-          hint: 'Electrical input is shaft power divided by efficiency; times the hours gives kWh, times the price gives euros.',
-          why: '30 / 0.93 = 32.26 kW; × 6,000 h = 193,548 kWh; × €0.15 = about €29,000 a year.',
+          q: 'A plant decides every motor failure only at the moment it happens. Why is an inventory with a policy in advance better?',
+          options: ['Because a burnt-out motor has to be rewound in most cases', 'Because the supplier gives a discount on a new motor at a failure', 'Because a rewound motor has a higher efficiency than a new one', 'Because a failure on a Friday night is otherwise decided in a hurry, and then what is on the shelf wins'],
+          answer: 'Because a failure on a Friday night is otherwise decided in a hurry, and then what is on the shelf wins',
+          why: 'Without an inventory and policy every failure is decided in a hurry: the answer is what is on the shelf or quickest to repair, not what is cheapest over the life.',
         },
         {
           q: 'A rewind shop offers a cheap repair: it strips the old winding by burning it out at a high, uncontrolled temperature. Why should you care?',
@@ -772,12 +962,30 @@ export default {
           why: 'Overheating the steel core raises its losses; the motor then runs less efficiently for the rest of its life.',
         },
         {
-          q: 'A new IE4 motor costs €3,000 more than rewinding the old one and saves 1.2 kW, 6,000 hours a year, at €0.15 per kWh. What is the payback time, in years?',
-          number: 2.8,
-          tolerance: 0.1,
-          unit: 'years',
-          hint: 'Turn the saved kW into kWh and euros per year, then divide the extra price by that yearly saving.',
-          why: '1.2 × 6,000 = 7,200 kWh × €0.15 = €1,080 a year; €3,000 / €1,080 = 2.8 years.',
+          q: 'A large fan motor with many running hours has burnt out and a rewind costs almost half of a new IE4 motor. What do you weigh according to a good policy?',
+          options: ['The repair price, because it is below the price of a new motor', 'What the energy loss after a rewind costs against a new motor at so many running hours', 'Which supplier can deliver the motor first, whatever the energy use', 'The brand of the old motor, because another brand does not fit the foundation'],
+          answer: 'What the energy loss after a rewind costs against a new motor at so many running hours',
+          why: 'A rewind is only cheap when the repair stays well below the new price and the energy loss is small. At many running hours the more efficient motor often pays for itself.',
+        },
+        {
+          q: 'A plant wants shorter downtime at a motor failure. Which measures help? Choose all that apply.',
+          kind: 'all',
+          options: ['Standardise sizes and mountings so that one spare motor covers several', 'Sell the spares for critical motors to save stock costs', 'Hold spares for the critical motors', 'Steer mainly on the lowest price when buying', 'Allow for lead times of weeks or months on large motors'],
+          answers: ['Standardise sizes and mountings so that one spare motor covers several', 'Hold spares for the critical motors', 'Allow for lead times of weeks or months on large motors'],
+          why: 'Standardising, spares for the critical motors and attention to lead times shorten the downtime. Buying on price alone and selling spares do the opposite.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it is.',
+          kind: 'match',
+          pairs: [
+            ['Life-cycle cost', 'All costs over the life; for motors energy dominates'],
+            ['Motor inventory', 'List with power, hours, load and criticality'],
+            ['Rewinding', 'Replacing the winding with new copper'],
+            ['Repair-or-replace policy', 'A decision rule set in advance'],
+          ],
+          why: 'The inventory shows which motors matter, the policy decides in advance, and rewinding is one of the choices.',
         },
       ],
       situation: {

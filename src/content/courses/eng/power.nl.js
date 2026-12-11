@@ -513,17 +513,53 @@ export default {
           why: 'Een asynchrone motor heeft slip nodig om stroom in zijn rotor op te wekken en koppel te maken.',
         },
       ],
-      teach: [
-        'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
-        'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 6 polen 1.000.\n\nDe rotor draait altijd iets langzamer: de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
-        'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
-        'Rendementsklassen lopen van IE1 tot IE5 (IEC 60034-30-1); de IE-klasse staat op het typeplaatje. EU-verordening 2019/1781 eist voor de meeste nieuwe motoren van 0,75 tot 1.000 kW minstens IE3 (sinds juli 2021), en IE4 voor de meeste motoren van 75 tot 200 kW (sinds juli 2023).\n\nEen hogere klasse levert het meest op bij motoren die veel uren draaien: 1% van 75 kW over 6.000 uur is 4.500 kWh per jaar. Het volgende niveau laat zien wanneer.',
-        'De meeste motorstoringen zitten in lagers en wikkelisolatie. De isolatieklasse geeft de hoogste temperatuur waarvoor de isolatie van de wikkeling gemaakt is: klasse F, de meest gangbare, is 155 °C. Warmte sloopt isolatie: als vuistregel halveert elke 10 °C boven de toegestane temperatuur ruwweg de levensduur van de wikkeling.\n\nLagerproblemen hoor je als gerommel of gejank, warmte voel je aan de behuizing. Experts discussiëren of herwikkelen (rewinding) van een doorgebrande motor loont, of dat een nieuwe IE3 over zijn levensduur goedkoper is. Vraag naar temperatuur, trillingen en starts per uur.',
+      parts: [
+        {
+          id: 'field',
+          title: 'Stator, rotor en draaiveld',
+          teach: [
+            'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'slip',
+          title: 'Synchroon toerental en slip',
+          teach: [
+            'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 6 polen 1.000.\n\nDe rotor draait altijd iets langzamer: de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
+          ],
+          film: true,
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'torque',
+          title: 'Koppel en vermogen',
+          teach: [
+            'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ie',
+          title: 'Rendementsklassen',
+          teach: [
+            'Rendementsklassen lopen van IE1 tot IE5 (IEC 60034-30-1); de IE-klasse staat op het typeplaatje. EU-verordening 2019/1781 eist voor de meeste nieuwe motoren van 0,75 tot 1.000 kW minstens IE3 (sinds juli 2021), en IE4 voor de meeste motoren van 75 tot 200 kW (sinds juli 2023).\n\nEen hogere klasse levert het meest op bij motoren die veel uren draaien: 1% van 75 kW over 6.000 uur is 4.500 kWh per jaar. Het volgende niveau laat zien wanneer.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ventilatormotor: 4 polen, 50 Hz, 30 kW, typeplaatje 1.470 toeren. Dat geeft een slip van 2% en een nominaal koppel van zo’n 195 Nm.\n\nHet is een oude IE1-motor met zo’n 90% rendement, die 6.000 uur per jaar 25 kW asvermogen levert en daarvoor zo’n 27,8 kW opneemt. Een nieuwe IE3-motor met zo’n 93,6% neemt zo’n 26,7 kW op.\n\nDe besparing is zo’n 1,1 kW: zo’n 6.400 kWh en €960 per jaar bij €0,15. De moeite waard als de oude motor kapotgaat; zelden een reden om een gezonde motor alleen daarvoor te vervangen.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'wear',
+          title: 'Hoe motoren uitvallen',
+          teach: [
+            'De meeste motorstoringen zitten in lagers en wikkelisolatie. De isolatieklasse geeft de hoogste temperatuur waarvoor de isolatie van de wikkeling gemaakt is: klasse F, de meest gangbare, is 155 °C. Warmte sloopt isolatie: als vuistregel halveert elke 10 °C boven de toegestane temperatuur ruwweg de levensduur van de wikkeling.\n\nLagerproblemen hoor je als gerommel of gejank, warmte voel je aan de behuizing. Experts discussiëren of herwikkelen (rewinding) van een doorgebrande motor loont, of dat een nieuwe IE3 over zijn levensduur goedkoper is. Vraag naar temperatuur, trillingen en starts per uur.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ventilatormotor: 4 polen, 50 Hz, 30 kW, typeplaatje 1.470 toeren. Slip = (1.500 − 1.470) / 1.500 = 2%. Nominaal koppel = 30 × 9.550 / 1.470 = 195 Nm.\n\nHet is een oude IE1-motor met zo’n 90% rendement, die 6.000 uur per jaar 25 kW asvermogen levert. Opgenomen vermogen: 25 / 0,90 = 27,8 kW. Een nieuwe IE3-motor met zo’n 93,6%: 25 / 0,936 = 26,7 kW.\n\nBesparing 1,1 kW × 6.000 uur = zo’n 6.400 kWh, €960 per jaar bij €0,15. De moeite waard als de oude motor kapotgaat; zelden een reden om een gezonde motor alleen daarvoor te vervangen.',
-      },
       said: 'Wat engineers zeggen: “Dat is een vierpolige, dus 1.500 synchroon, 1.470 op het plaatje. Draait hij 1.420, dan is hij waarschijnlijk overbelast.”',
       recall: [
         {
@@ -535,26 +571,42 @@ export default {
           why: '120 × 50 / 6 = 1.000 toeren per minuut.',
         },
         {
-          q: 'Een 4-polige motor op 50 Hz (synchroon toerental 1.500) draait 1.440 toeren. Wat is zijn slip, in procent?',
-          number: 4,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Slip is het toerenverschil gedeeld door het synchrone toerental.',
-          why: '(1.500 − 1.440) / 1.500 = 0,04 = 4%.',
+          q: 'Een motor draait bij zwaardere belasting iets langzamer. Wat gebeurt er met zijn slip?',
+          options: ['Die neemt af, omdat de rotor dichter bij het veld komt', 'Die blijft gelijk, want hij hangt van het aantal polen af', 'Die neemt toe, want meer koppel vraagt meer stroom in de rotor', 'Die wordt nul, want de motor loopt dan synchroon met het veld'],
+          answer: 'Die neemt toe, want meer koppel vraagt meer stroom in de rotor',
+          why: 'Meer belasting vraagt meer koppel. Daarvoor moet er meer stroom in de rotor lopen, en dat lukt alleen met een groter verschil tussen rotor en veld: meer slip.',
         },
         {
-          q: 'Een motor levert 11 kW aan de as bij 1.450 toeren. Met vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550: welk koppel levert hij, in Nm?',
-          number: 72.4,
-          tolerance: 1,
-          unit: 'Nm',
-          hint: 'Herschrijf de formule: koppel = vermogen × 9.550 / toerental.',
-          why: 'Koppel = 11 × 9.550 / 1.450 = 72,4 Nm.',
+          q: 'Een tandwielkast van 10 : 1 zit achter een motor die 11 kW aan de as levert. Wat gebeurt er aan de uitgaande as van de kast?',
+          options: ['Het toerental daalt tot ongeveer een tiende en het koppel stijgt ongeveer tien keer', 'Het toerental daalt tot een tiende en het koppel blijft gelijk', 'Het toerental en het koppel dalen allebei tot ongeveer een tiende', 'Het toerental daalt tot een tiende en het vermogen stijgt ongeveer tien keer'],
+          answer: 'Het toerental daalt tot ongeveer een tiende en het koppel stijgt ongeveer tien keer',
+          why: 'Vermogen is koppel maal toerental. Bij gelijk vermogen, min de verliezen van de kast, geeft een tien keer lager toerental ongeveer een tien keer hoger koppel.',
         },
         {
           q: 'Een motor draait continu 10 °C warmer dan zijn isolatieklasse toestaat. Wat gebeurt er volgens de gangbare vuistregel met de levensduur van de wikkelisolatie?',
           options: ['Geen effect', 'Die halveert ruwweg', 'Die verdubbelt ruwweg', 'Die daalt met zo’n 10%'],
           answer: 'Die halveert ruwweg',
           why: 'De veroudering van isolatie verdubbelt ruwweg bij elke 10 °C hogere temperatuur.',
+        },
+        {
+          q: 'Welke uitspraken over rendementsklassen kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['IE1 is de zuinigste klasse en IE5 de minst zuinige', 'De IE-klasse staat op het typeplaatje van de motor', 'De IE-klasse bepaalt het toerental van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien', 'Sinds 2021 mogen de meeste nieuwe motoren in de EU nog IE1 zijn'],
+          answers: ['De IE-klasse staat op het typeplaatje van de motor', 'Een hogere klasse levert het meest op bij motoren die veel uren draaien'],
+          why: 'De klasse staat op het typeplaatje; hoe hoger het getal, hoe zuiniger. De EU eist voor de meeste nieuwe motoren minstens IE3, en een hogere klasse loont bij veel draaiuren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel of begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Stator', 'Het vaste buitendeel met de wikkelingen'],
+            ['Rotor', 'Het draaiende deel op de as'],
+            ['Synchroon toerental', 'De snelheid van het draaiende veld'],
+            ['Slip', 'Het toerenverschil tussen rotor en veld'],
+          ],
+          why: 'Het veld uit de stator sleept de rotor mee; de rotor loopt altijd iets achter, en dat verschil is de slip.',
         },
       ],
       situation: {
@@ -589,17 +641,52 @@ export default {
           why: 'Belasting = werkelijk asvermogen / nominaal vermogen = 22 / 55 = 40%.',
         },
       ],
-      teach: [
-        'De motorbelasting (motor load) is het werkelijke asvermogen gedeeld door het nominaal vermogen op het typeplaatje. Een vermogensanalyser (power analyser) die kW meet, is het beste. Een stroomtang, de tangvormige meter die je om één kabel sluit, geeft snel de stroom, maar de stroom daalt niet gelijk op met de belasting: ook onbelast trekt een motor zijn magnetiseringsstroom.\n\nDe slip geeft een ruwe check: gemeten slip gedeeld door de slip op het typeplaatje is ruwweg de belasting.',
-        'Overdimensionering (oversizing) komt veel voor. De ontwerper neemt marge, de machinebouwer rondt af naar het volgende bouwformaat, en inkoop koopt de maat die op de plank ligt. Veel motoren draaien op halve belasting of minder.\n\nHet rendement blijft bijna vlak van zo’n 50% tot 100% belasting en zakt onder zo’n 40%; de arbeidsfactor zakt sneller. Een motor onder zo’n 40% belasting is een kandidaat voor een kleinere bij vervanging, geen reden om een werkende motor eruit te slopen.',
-        'De EU-regels uit de les over asynchrone motoren leggen de bodem: IE3 voor de meeste motoren, IE4 voor de meeste van 75 tot 200 kW. Eén klasse hoger dan de regel loont waar de uren hoog zijn.\n\nDe tabellen van IEC 60034-30-1 laten zien dat de winst kleiner wordt met de grootte: voor een 4-polige motor van 37 kW is IE2 92,7%, IE3 93,9% en IE4 95,2%. Een punt of twee klinkt weinig, maar bij een motor die 7.000 uur per jaar draait, zijn het duizenden kWh.',
-        'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als je het toerental niet bijstelt.',
-        'Experts waarschuwen dat de motor vaak het kleinste deel van het verlies is. De machine die hij aandrijft, de smoorklep en de overbrenging tellen zwaarder: versleten V-snaren slippen, en tandriemen of een directe koppeling verliezen minder.\n\nDe gebruikelijke fout is een oefening motor voor motor die het systeem negeert. Een scherpe vraag: “Wat drijft deze motor aan, hoeveel uur draait hij, en op welke belasting?”',
+      parts: [
+        {
+          id: 'load',
+          title: 'De motorbelasting meten',
+          teach: [
+            'De motorbelasting (motor load) is het werkelijke asvermogen gedeeld door het nominaal vermogen op het typeplaatje. Een vermogensanalyser (power analyser) die kW meet, is het beste. Een stroomtang, de tangvormige meter die je om één kabel sluit, geeft snel de stroom, maar de stroom daalt niet gelijk op met de belasting: ook onbelast trekt een motor zijn magnetiseringsstroom.\n\nDe slip geeft een ruwe check: gemeten slip gedeeld door de slip op het typeplaatje is ruwweg de belasting.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'oversize',
+          title: 'Overdimensionering',
+          teach: [
+            'Overdimensionering (oversizing) komt veel voor. De ontwerper neemt marge, de machinebouwer rondt af naar het volgende bouwformaat, en inkoop koopt de maat die op de plank ligt. Veel motoren draaien op halve belasting of minder.\n\nHet rendement blijft bijna vlak van zo’n 50% tot 100% belasting en zakt onder zo’n 40%; de arbeidsfactor zakt sneller. Een motor onder zo’n 40% belasting is een kandidaat voor een kleinere bij vervanging, geen reden om een werkende motor eruit te slopen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'ie',
+          title: 'Een hogere IE-klasse',
+          teach: [
+            'De EU-regels uit de les over asynchrone motoren leggen de bodem: IE3 voor de meeste motoren, IE4 voor de meeste van 75 tot 200 kW. Eén klasse hoger dan de regel loont waar de uren hoog zijn.\n\nDe tabellen van IEC 60034-30-1 laten zien dat de winst kleiner wordt met de grootte: voor een 4-polige motor van 37 kW is IE2 92,7%, IE3 93,9% en IE4 95,2%. Een punt of twee klinkt weinig, maar bij een motor die 7.000 uur per jaar draait, zijn het duizenden kWh.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'payback',
+          title: 'Terugverdientijd',
+          teach: [
+            'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als je het toerental niet bijstelt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een koelwaterpompmotor: 37 kW, 4-polig, gemeten op 30 kW asbelasting, 7.000 uur per jaar. Het is een oude IE2-motor met 92,7% en hij is net kapotgegaan.\n\nOpgenomen vermogen: IE2 zo’n 32,4 kW, IE3 zo’n 31,9 kW en IE4 zo’n 31,5 kW. IE4 tegenover IE3 scheelt zo’n 0,44 kW: ruim 3.000 kWh en ruwweg €460 per jaar bij €0,15.\n\nAls de IE4-motor €900 meer kost dan de IE3, is dat in zo’n 2 jaar terugverdiend. Bij een storing is dat een makkelijke keuze; bij een gezonde motor telt de hele prijs.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'system',
+          title: 'Kijk naar het systeem',
+          teach: [
+            'Experts waarschuwen dat de motor vaak het kleinste deel van het verlies is. De machine die hij aandrijft, de smoorklep en de overbrenging tellen zwaarder: versleten V-snaren slippen, en tandriemen of een directe koppeling verliezen minder.\n\nDe gebruikelijke fout is een oefening motor voor motor die het systeem negeert. Een scherpe vraag: “Wat drijft deze motor aan, hoeveel uur draait hij, en op welke belasting?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een koelwaterpompmotor: 37 kW, 4-polig, gemeten op 30 kW asbelasting, 7.000 uur per jaar. Het is een oude IE2-motor met 92,7% en hij is net kapotgegaan.\n\nOpgenomen vermogen: IE2 30 / 0,927 = 32,4 kW; IE3 30 / 0,939 = 31,9 kW; IE4 30 / 0,952 = 31,5 kW. IE4 tegenover IE3 bespaart 0,44 kW × 7.000 uur = zo’n 3.050 kWh, ruwweg €460 per jaar bij €0,15.\n\nAls de IE4-motor €900 meer kost dan de IE3, is de terugverdientijd 900 / 460 = zo’n 2 jaar. Bij een storing is dat een makkelijke keuze; bij een gezonde motor telt de hele prijs.',
-      },
       said: 'Wat engineers zeggen: “Dat is een vijfenvijftig op een klus van tweeëntwintig kilowatt. Als hij weer stukgaat, zetten we er een zevenendertig in, IE4.”',
       recall: [
         {
@@ -609,12 +696,10 @@ export default {
           why: 'Op 30% belasting is hij flink overgedimensioneerd; rendement en arbeidsfactor zijn slecht onder zo’n 40% belasting.',
         },
         {
-          q: 'Een motor levert 20 kW aan de as. Vervanging verhoogt het rendement van 90% naar 94%. Hoeveel elektrisch vermogen bespaart dat, in kW?',
-          number: 0.95,
-          tolerance: 0.03,
-          unit: 'kW',
-          hint: 'Bereken het opgenomen vermogen bij elk rendement, asvermogen gedeeld door rendement, en trek ze af.',
-          why: '20 / 0,90 = 22,22 kW; 20 / 0,94 = 21,28 kW; het verschil is zo’n 0,95 kW.',
+          q: 'Een IE4-motor bespaart op papier ruim één kW tegenover een IE3-motor. Waar hangt de jaarlijkse besparing dan vooral nog van af?',
+          options: ['Van het toerental op het typeplaatje en de netfrequentie', 'Van het aantal draaiuren en de belasting waarop de motor draait', 'Van de lengte van de kabel naar de motor', 'Van de spanning waarop de motor is aangesloten'],
+          answer: 'Van het aantal draaiuren en de belasting waarop de motor draait',
+          why: 'De bespaarde kW maal de draaiuren geeft de kWh. Een motor die weinig draait of op lage belasting werkt, verdient de meerprijs van een hogere klasse niet terug.',
         },
         {
           q: 'Een nieuwe premium motor op een ventilator bespaarde minder dan de rendementswinst beloofde. Wat is de waarschijnlijkste reden?',
@@ -623,12 +708,38 @@ export default {
           why: 'Het vermogen van een ventilator stijgt met de derde macht van het toerental, dus een paar toeren meer kan een deel van de winst tenietdoen.',
         },
         {
-          q: 'Een IE4-motor kost €1.200 meer dan een IE3 en bespaart 4.000 kWh per jaar. Stroom kost €0,15 per kWh. Wat is de terugverdientijd, in jaren?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'jaar',
-          hint: 'Reken de kWh-besparing eerst om naar euro per jaar, en deel dan de meerprijs door die besparing.',
-          why: '4.000 × €0,15 = €600 per jaar; €1.200 / €600 = 2 jaar.',
+          q: 'Een afdeling wil een werkende motor vervangen door een IE4-motor, terwijl de pomp erachter het debiet smoort met een klep. Wat is de scherpste vraag?',
+          options: ['Welk merk IE4-motor de laagste aanschafprijs heeft in deze maat', 'Hoeveel jaar de oude motor nog meegaat zonder extra onderhoud', 'Of de motor een hogere isolatieklasse nodig heeft bij die belasting', 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort'],
+          answer: 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort',
+          why: 'De motor is vaak het kleinste deel van het verlies: de machine, de smoorklep en de overbrenging tellen zwaarder dan een paar punten rendement.',
+        },
+        {
+          q: 'Koppel elke meting aan wat die je vertelt over de motorbelasting.',
+          kind: 'match',
+          pairs: [
+            ['Vermogensanalyser', 'Meet het werkelijke vermogen in kW, het beste'],
+            ['Stroomtang', 'Geeft snel de stroom, die niet evenredig met de belasting daalt'],
+            ['Gemeten slip gedeeld door typeplaatjeslip', 'Een ruwe schatting van de belasting'],
+            ['Typeplaatje', 'Geeft het nominale asvermogen, geen meting'],
+          ],
+          why: 'Alleen een vermogensanalyser meet de echte belasting; stroom en slip geven een ruwe indruk en het typeplaatje is geen meting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'De terugverdientijd is de extra investering gedeeld door de jaarlijkse ___.',
+          accept: [
+            'kasbesparing',
+          ],
+          choices: [
+            'kasbesparing',
+            'levensduur',
+            'belasting',
+            'spanning',
+          ],
+          why: 'De terugverdientijd zegt hoeveel jaar de besparing nodig heeft om de meerprijs terug te verdienen.',
         },
       ],
       situation: {
@@ -661,31 +772,64 @@ export default {
           why: 'Het relais hoort op de stroom van het typeplaatje te staan; 36% hoger laat het een schadelijke overbelasting doordraaien.',
         },
       ],
-      teach: [
-        'Onderzoeken van IEEE en EPRI leggen ruwweg 40% van de motorstoringen bij de lagers en ruwweg 30 tot 35% bij de statorwikkelingen; rotors en de rest delen het restant.\n\nDe oorzaken achter die cijfers: warmte, vuil en water, uitlijnfouten, slechte smering, een slechte voedingsspanning en te veel starts. Lagers bewaak je met trillingsanalyse, thermografie en ultrasoon, uitgelegd in Onderhoud; hoe isolatie veroudert staat in Betrouwbaarheid en assetstrategie. Deze les gaat over de elektrische kant.',
-        'Het thermisch relais (overload relay) beschermt de motor tegen te veel stroom gedurende te lange tijd. Het staat ingesteld op de nominale stroom van het typeplaatje. De uitschakelklasse (trip class) zegt hoe snel het reageert: klasse 10 schakelt binnen 10 seconden af bij 7,2 keer de ingestelde stroom (IEC 60947-4-1). Zware starts, een grote ventilator of een breker, vragen klasse 20 of 30.\n\nEen motorbeveiligingsschakelaar combineert overbelasting- en kortsluitbeveiliging in één apparaat. Een afschakeling steeds weer resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
-        'Spanningsonbalans (voltage unbalance) is een verschil tussen de drie fasespanningen. Een kleine spanningsonbalans geeft een veel grotere stroomonbalans, vaak genoemd: 6 tot 10 keer, en extra opwarming van ruwweg 2 × (onbalans in %)² procent, een vuistregel van NEMA: 3% onbalans, zo’n 18% meer opwarming.\n\nBoven 1% adviseert NEMA de motor lager te belasten. Eén fase kwijtraken is erger: de motor kan op twee fasen doordraaien en oververhit raken. Elektronische relais en thermistors, temperatuursensoren in de wikkeling, vangen op wat een simpel relais mist.',
-        'Bij de isolatieweerstandsmeting (insulation resistance test) meet je de weerstand van de wikkeling naar het motorhuis met een gelijkspanning, meestal 500 V voor motoren onder 1 kV (IEEE 43). De meter heet vaak gewoon een megger. IEEE 43 adviseert minstens 5 MΩ voor de meeste moderne laagspanningswikkelingen.\n\nDe polarisatie-index (polarization index), de waarde na 10 minuten gedeeld door die na 1 minuut, hoort bij moderne isolatie 2 of meer te zijn. Een dalende trend zegt meer dan één waarde; een vochtige motor na maanden in het magazijn meet laag.',
-        'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom, dus elke start telt als minuten vollast. De fabrikant geeft een maximum aantal starts per uur.\n\nOp een frequentieregelaar bij laag toerental en vol koppel koelt de eigen ventilator van de motor, op de as, veel minder; niveau 4 van het onderwerp aandrijvingen laat de oplossing zien. Een scherpe vraag na elke afschakeling: wat schakelde af, hoe vaak, en is de oorzaak gevonden voor de reset?',
+      parts: [
+        {
+          id: 'failures',
+          title: 'Waar motoren op falen',
+          teach: [
+            'Onderzoeken van IEEE en EPRI leggen ruwweg 40% van de motorstoringen bij de lagers en ruwweg 30 tot 35% bij de statorwikkelingen; rotors en de rest delen het restant.\n\nDe oorzaken achter die cijfers: warmte, vuil en water, uitlijnfouten, slechte smering, een slechte voedingsspanning en te veel starts. Lagers bewaak je met trillingsanalyse, thermografie en ultrasoon, uitgelegd in Onderhoud; hoe isolatie veroudert staat in Betrouwbaarheid en assetstrategie. Deze les gaat over de elektrische kant.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'relay',
+          title: 'Het thermisch relais',
+          teach: [
+            'Het thermisch relais (overload relay) beschermt de motor tegen te veel stroom gedurende te lange tijd. Het staat ingesteld op de nominale stroom van het typeplaatje. De uitschakelklasse (trip class) zegt hoe snel het reageert: klasse 10 schakelt binnen 10 seconden af bij 7,2 keer de ingestelde stroom (IEC 60947-4-1). Zware starts, een grote ventilator of een breker, vragen klasse 20 of 30.\n\nEen motorbeveiligingsschakelaar combineert overbelasting- en kortsluitbeveiliging in één apparaat. Een afschakeling steeds weer resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'unbalance',
+          title: 'Spanningsonbalans',
+          teach: [
+            'Spanningsonbalans (voltage unbalance) is een verschil tussen de drie fasespanningen. Een kleine spanningsonbalans geeft een veel grotere stroomonbalans, vaak genoemd: 6 tot 10 keer, en extra opwarming van ruwweg 2 × (onbalans in %)² procent, een vuistregel van NEMA: 3% onbalans, zo’n 18% meer opwarming.\n\nBoven 1% adviseert NEMA de motor lager te belasten. Eén fase kwijtraken is erger: de motor kan op twee fasen doordraaien en oververhit raken. Elektronische relais en thermistors, temperatuursensoren in de wikkeling, vangen op wat een simpel relais mist.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een transportbandmotor van 45 kW schakelt zo’n twee keer per week af. Het thermisch relais staat op 80 A; het typeplaatje zegt 81 A. Gemeten bij vollast: fasespanningen 400, 396 en 389 V, een spanningsonbalans van zo’n 1,5%; fasestromen 78, 84 en 71 A, een stroomonbalans van zo’n 8,6%. Isolatieweerstand 1.000 MΩ, polarisatie-index 2,6.',
+            ask: 'Waar zoek je de oorzaak van de afschakelingen, en wat is in orde?',
+            reveal: 'De stroomonbalans is bijna zes keer de spanningsonbalans. De fase van 84 A zit uur na uur 5% boven de instelling van 80 A, en onbalans verwarmt de wikkeling meer dan de stromen doen vermoeden; veel elektronische relais schakelen ook af op stroomonbalans zelf. Dat verklaart de afschakelingen.\n\nRelaisinstelling en isolatie zijn in orde; zoek een losse klem of een slecht contact op de lage fase, en kijk dan stroomopwaarts naar de voeding.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'megger',
+          title: 'De isolatieweerstand meten',
+          teach: [
+            'Bij de isolatieweerstandsmeting (insulation resistance test) meet je de weerstand van de wikkeling naar het motorhuis met een gelijkspanning, meestal 500 V voor motoren onder 1 kV (IEEE 43). De meter heet vaak gewoon een megger. IEEE 43 adviseert minstens 5 MΩ voor de meeste moderne laagspanningswikkelingen.\n\nDe polarisatie-index (polarization index), de waarde na 10 minuten gedeeld door die na 1 minuut, hoort bij moderne isolatie 2 of meer te zijn. Een dalende trend zegt meer dan één waarde; een vochtige motor na maanden in het magazijn meet laag.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'starts',
+          title: 'Starts en afschakelingen',
+          teach: [
+            'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom, dus elke start telt als minuten vollast. De fabrikant geeft een maximum aantal starts per uur.\n\nOp een frequentieregelaar bij laag toerental en vol koppel koelt de eigen ventilator van de motor, op de as, veel minder; niveau 4 van het onderwerp aandrijvingen laat de oplossing zien. Een scherpe vraag na elke afschakeling: wat schakelde af, hoe vaak, en is de oorzaak gevonden voor de reset?',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een transportbandmotor van 45 kW schakelt zo’n twee keer per week af. Het thermisch relais staat op 80 A; het typeplaatje zegt 81 A. Gemeten bij vollast: fasespanningen 400, 396 en 389 V; fasestromen 78, 84 en 71 A. Isolatieweerstand 1.000 MΩ, polarisatie-index 2,6.',
-        ask: 'Wat is de spanningsonbalans (grootste afwijking van het gemiddelde, gedeeld door het gemiddelde), wat doet die met de stromen, en waar zoek je?',
-        reveal: 'Gemiddelde spanning 395 V; de grootste afwijking is 6 V (389 V), dus 6 / 395 = 1,5%. De stromen zijn gemiddeld 77,7 A met een grootste afwijking van 6,7 A: 8,6%, bijna zes keer de spanningsonbalans.\n\nDe fase van 84 A zit uur na uur 5% boven de instelling van 80 A, en onbalans verwarmt de wikkeling meer dan de stromen doen vermoeden; veel elektronische relais schakelen ook af op stroomonbalans zelf. Dat verklaart de afschakelingen. Relaisinstelling en isolatie zijn in orde; zoek een losse klem of een slecht contact op de lage fase, en kijk dan stroomopwaarts naar de voeding.',
-      },
       said: 'Wat elektriciens zeggen: “Meggeren is goed, het relais staat goed. Eén fase zit zes volt lager en de stroom is alle kanten op. Check de klemmen.”',
       recall: [
         {
-          q: 'De drie fasespanningen van een motor meten 400, 404 en 390 V. Onbalans is de grootste afwijking van het gemiddelde, gedeeld door het gemiddelde. Wat is de spanningsonbalans, in %?',
-          number: 2,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Neem het gemiddelde van de drie spanningen, zoek de spanning die er het verst van af ligt, en deel dat verschil door het gemiddelde.',
-          why: 'Gemiddelde (400 + 404 + 390) / 3 = 398 V; grootste afwijking 8 V; 8 / 398 = 2,0%.',
+          q: 'Een motor trekt in de drie fasen duidelijk verschillende stromen, terwijl het relais op de stroom van het typeplaatje staat. Wat is de eerste stap?',
+          options: ['De isolatieweerstand van de wikkelingen met een megger meten', 'Het thermisch relais een uitschakelklasse hoger instellen', 'De lagers smeren en de motor daarna opnieuw starten', 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans'],
+          answer: 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans',
+          why: 'Een kleine spanningsonbalans geeft een veel grotere stroomonbalans en extra opwarming. Zoek eerst of de onbalans in de voeding zit voordat je aan het relais komt.',
         },
         {
-          q: 'Wat betekent uitschakelklasse 10 op een thermisch relais?',
+          q: 'Een thermisch relais staat ingesteld op uitschakelklasse 10. Wat zegt dat over het afschakelgedrag bij een zware overstroom?',
           options: ['Het schakelt af bij 10% boven de instelstroom', 'Het staat tot tien starts per uur toe', 'Het schakelt af na tien minuten op nominale stroom', 'Het schakelt binnen 10 s af bij 7,2 × instelstroom'],
           answer: 'Het schakelt binnen 10 s af bij 7,2 × instelstroom',
           why: 'De uitschakelklasse is de maximale afschakeltijd in seconden bij 7,2 keer de ingestelde stroom (IEC 60947-4-1).',
@@ -697,12 +841,25 @@ export default {
           why: 'Vocht verlaagt de isolatieweerstand; een lage waarde betekent de wikkeling drogen voordat er spanning op komt.',
         },
         {
-          q: 'Een isolatiemeting geeft 400 MΩ na 1 minuut en 1.000 MΩ na 10 minuten. Wat is de polarisatie-index?',
-          number: 2.5,
-          tolerance: 0.05,
-          unit: '',
-          hint: 'Deel de waarde na 10 minuten door de waarde na 1 minuut.',
-          why: '1.000 / 400 = 2,5, boven het minimum van 2.',
+          q: 'Een motor schakelt af na de derde start binnen een uur. De fabrikant geeft een maximum aantal starts per uur. Wat doe je?',
+          options: ['Het thermisch relais hoger zetten zodat hij niet meer afschakelt', 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast', 'De isolatieweerstand verhogen met een hogere meetspanning', 'De motor een klasse hoger beveiligen en de afschakeling laten'],
+          answer: 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast',
+          why: 'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom. Een hoger relais verstopt het probleem alleen.',
+        },
+        {
+          q: 'Een motorbeheerder zoekt de oorzaak van terugkerende motorstoringen in de fabriek. Welke oorzaken zijn gangbaar? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een te lage netfrequentie op de motor', 'Slechte smering van de lagers', 'Een te dikke voedingskabel naar de motor', 'Een slechte voedingsspanning', 'Te veel starts per uur'],
+          answers: ['Slechte smering van de lagers', 'Een slechte voedingsspanning', 'Te veel starts per uur'],
+          why: 'Storingen zitten vooral in lagers en wikkelingen. De oorzaken zijn warmte, vuil en water, uitlijnfouten, slechte smering, een slechte voeding en te veel starts.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen na een afschakeling van een motor op volgorde.',
+          kind: 'order',
+          items: ['Vaststellen wat afschakelde en hoe vaak', 'De spanningen, stromen en isolatie meten', 'De oorzaak vinden en wegnemen', 'Pas daarna het relais resetten'],
+          why: 'Een afschakeling steeds resetten zonder de oorzaak te vinden, verstopt het probleem alleen.',
         },
       ],
       situation: {
@@ -736,19 +893,54 @@ export default {
           why: 'Bij een motor die de meeste uren draait, wordt energie vaak op 90% of meer van de levensduurkosten geschat.',
         },
       ],
-      teach: [
-        'Levensduurkosten (life-cycle cost) zijn alle kosten van een asset over zijn leven (Betrouwbaarheid en assetstrategie laat zien hoe je ze verdisconteert). Bij een motor die het grootste deel van het jaar draait, domineert energie: vaak genoemd 90% of meer.\n\nEen motor van 75 kW op vollast, 95% rendement, 6.000 uur per jaar neemt 75 / 0,95 × 6.000 = zo’n 474.000 kWh op, ruwweg €71.000 per jaar bij €0,15. De motor zelf kost een paar duizend euro.',
-        'Een motorenbestand (motor inventory) is de lijst van de motoren in de fabriek, zeg alle boven 7,5 kW: vermogen, IE-klasse, uren, gemeten belasting, kritikaliteit, leeftijd en reparatiegeschiedenis. Sorteer op kWh per jaar en de paar motoren die ertoe doen, springen eruit.\n\nZonder dat bestand wordt elke storing op vrijdagnacht in haast beslist, en het antwoord is wat op de plank ligt of het snelst te repareren is.',
-        'Een beleid voor repareren of vervangen (repair-or-replace policy) beslist vooraf. Een gangbaar voorbeeld: kleine motoren altijd vervangen, door IE3 of IE4; grotere herwikkelen als de reparatie ruim onder de prijs van een nieuwe motor blijft, een grens die vaak rond de helft ligt, en het energieverlies klein is; anders vervangen, door IE4 waar de uren hoog zijn.\n\nHet beleid legt ook vast wie beslist, en welke motoren eerst een energiecheck krijgen.',
-        'Herwikkelen is de verbrande wikkeling van een motor vervangen door nieuw koper. Volgens goede praktijk gedaan, met IEC 60034-23 en de bevindingen van EASA/AEMT, blijft het rendement dicht bij het origineel. Slechte praktijk, zoals de oude wikkeling uitbranden op een ongecontroleerd hoge temperatuur, kan het blikpakket (core) beschadigen en een procentpunt rendement of meer kosten.\n\nKies dus een herwikkelbedrijf dat het blikpakket test en de verliezen voor en na rapporteert.',
-        'Standaardiseer maten en bevestigingen zodat één reservemotor er meerdere dekt, en houd reserves voor de kritieke; hoeveel is een voorraadvraag voor Betrouwbaarheid en assetstrategie. Grote motoren kunnen weken of maanden levertijd hebben.\n\nExperts waarschuwen dat inkoop vaak alleen op prijs koopt, en dat een goed beleid sterft zonder eigenaar. Een scherpe vraag: “Als vannacht een motor van 90 kW doorbrandt, wie beslist dan over herwikkelen of vervangen, en volgens welke regel?”',
+      parts: [
+        {
+          id: 'lcc',
+          title: 'Levensduurkosten',
+          teach: [
+            'Levensduurkosten (life-cycle cost) zijn alle kosten van een asset over zijn leven (Betrouwbaarheid en assetstrategie laat zien hoe je ze verdisconteert). Bij een motor die het grootste deel van het jaar draait, domineert energie: vaak genoemd 90% of meer.\n\nEen motor van 75 kW op vollast, 95% rendement, 6.000 uur per jaar neemt zo’n 474.000 kWh op, ruwweg €71.000 per jaar bij €0,15. De motor zelf kost een paar duizend euro.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'inventory',
+          title: 'Het motorenbestand',
+          teach: [
+            'Een motorenbestand (motor inventory) is de lijst van de motoren in de fabriek, zeg alle boven 7,5 kW: vermogen, IE-klasse, uren, gemeten belasting, kritikaliteit, leeftijd en reparatiegeschiedenis. Sorteer op kWh per jaar en de paar motoren die ertoe doen, springen eruit.\n\nZonder dat bestand wordt elke storing op vrijdagnacht in haast beslist, en het antwoord is wat op de plank ligt of het snelst te repareren is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'policy',
+          title: 'Repareren of vervangen',
+          teach: [
+            'Een beleid voor repareren of vervangen (repair-or-replace policy) beslist vooraf. Een gangbaar voorbeeld: kleine motoren altijd vervangen, door IE3 of IE4; grotere herwikkelen als de reparatie ruim onder de prijs van een nieuwe motor blijft, een grens die vaak rond de helft ligt, en het energieverlies klein is; anders vervangen, door IE4 waar de uren hoog zijn.\n\nHet beleid legt ook vast wie beslist, en welke motoren eerst een energiecheck krijgen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een ventilatormotor van 90 kW is doorgebrand. Hij draait 7.000 uur per jaar op 75 kW asbelasting. Herwikkelen kost €4.500 en het bedrijf verwacht daarna 94,2% rendement: de motor neemt dan zo’n 79,6 kW op. Een nieuwe IE4-motor kost €9.000 en haalt 96,1%, het IE4-minimum voor zijn grootte: hij neemt zo’n 78,0 kW op. Dat scheelt zo’n 11.000 kWh en ruwweg €1.650 per jaar bij €0,15 per kWh.',
+            ask: 'Is de terugverdientijd van de extra €4.500 aanvaardbaar, en wat doe je met de oude motor?',
+            reveal: 'De extra €4.500 is in zo’n 2,7 jaar terugverdiend, voor een motor die 15 jaar of langer draait. Vervangen dus, en de oude motor herwikkeld als reserve houden als hij kritiek is.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'rewind',
+          title: 'Herwikkelen',
+          teach: [
+            'Herwikkelen is de verbrande wikkeling van een motor vervangen door nieuw koper. Volgens goede praktijk gedaan, met IEC 60034-23 en de bevindingen van EASA/AEMT, blijft het rendement dicht bij het origineel. Slechte praktijk, zoals de oude wikkeling uitbranden op een ongecontroleerd hoge temperatuur, kan het blikpakket (core) beschadigen en een procentpunt rendement of meer kosten.\n\nKies dus een herwikkelbedrijf dat het blikpakket test en de verliezen voor en na rapporteert.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'standard',
+          title: 'Standaardiseren en reserves',
+          teach: [
+            'Standaardiseer maten en bevestigingen zodat één reservemotor er meerdere dekt, en houd reserves voor de kritieke; hoeveel is een voorraadvraag voor Betrouwbaarheid en assetstrategie. Grote motoren kunnen weken of maanden levertijd hebben.\n\nExperts waarschuwen dat inkoop vaak alleen op prijs koopt, en dat een goed beleid sterft zonder eigenaar. Een scherpe vraag: “Als vannacht een motor van 90 kW doorbrandt, wie beslist dan over herwikkelen of vervangen, en volgens welke regel?”',
+          ],
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een ventilatormotor van 90 kW is doorgebrand. Hij draait 7.000 uur per jaar op 75 kW asbelasting. Herwikkelen kost €4.500 en het bedrijf verwacht daarna 94,2% rendement. Een nieuwe IE4-motor kost €9.000 en haalt 96,1%, het IE4-minimum voor zijn grootte. Stroom kost €0,15 per kWh.',
-        ask: 'Hoeveel bespaart de nieuwe motor per jaar tegenover herwikkelen, en wat is de terugverdientijd van de extra €4.500?',
-        reveal: 'Herwikkeld: 75 / 0,942 = 79,6 kW opgenomen. Nieuw: 75 / 0,961 = 78,0 kW. Besparing 1,57 kW × 7.000 uur = zo’n 11.000 kWh, ruwweg €1.650 per jaar.\n\nTerugverdientijd: 4.500 / 1.650 = zo’n 2,7 jaar, voor een motor die 15 jaar of langer draait. Vervangen, en de oude motor herwikkeld als reserve houden als hij kritiek is.',
-      },
       said: 'Wat engineers zeggen: “Herwikkelen is de halve prijs, maar het is een negentig die het hele jaar draait. De IE4 verdient het verschil in minder dan drie jaar terug. Vervangen, en schrijf de regel op zodat we er volgende keer niet over discussiëren.”',
       recall: [
         {
@@ -758,12 +950,10 @@ export default {
           why: 'Besparingen schalen met de kWh: veel vermogen en veel uren. De reservemotor is groot maar draait bijna niet.',
         },
         {
-          q: 'Een motor levert 30 kW aan de as bij 93% rendement, 6.000 uur per jaar. Stroom kost €0,15 per kWh. Wat kost zijn stroom per jaar, in euro?',
-          number: 29032,
-          tolerance: 300,
-          unit: '€/jaar',
-          hint: 'Het opgenomen vermogen is asvermogen gedeeld door rendement; maal de uren geeft kWh, maal de prijs geeft euro.',
-          why: '30 / 0,93 = 32,26 kW; × 6.000 uur = 193.548 kWh; × €0,15 = zo’n €29.000 per jaar.',
+          q: 'Een fabriek beslist elke motorstoring pas op het moment van de storing. Waarom is een motorenbestand met een beleid vooraf beter?',
+          options: ['Omdat een doorgebrande motor in de meeste gevallen herwikkeld moet worden', 'Omdat de leverancier bij een storing korting geeft op een nieuwe motor', 'Omdat een herwikkelde motor een hoger rendement heeft dan een nieuwe', 'Omdat een storing op vrijdagnacht anders in haast wordt beslist, en dan wint wat op de plank ligt'],
+          answer: 'Omdat een storing op vrijdagnacht anders in haast wordt beslist, en dan wint wat op de plank ligt',
+          why: 'Zonder bestand en beleid wordt elke storing in haast beslist: het antwoord is wat op de plank ligt of het snelst te repareren is, niet wat over de levensduur het goedkoopst is.',
         },
         {
           q: 'Een herwikkelbedrijf biedt een goedkope reparatie: het verwijdert de oude wikkeling door die op hoge, ongecontroleerde temperatuur uit te branden. Waarom maak je je daar zorgen over?',
@@ -772,12 +962,30 @@ export default {
           why: 'Een oververhit blikpakket krijgt hogere verliezen; de motor draait dan de rest van zijn leven minder zuinig.',
         },
         {
-          q: 'Een nieuwe IE4-motor kost €3.000 meer dan het herwikkelen van de oude en bespaart 1,2 kW, 6.000 uur per jaar, bij €0,15 per kWh. Wat is de terugverdientijd, in jaren?',
-          number: 2.8,
-          tolerance: 0.1,
-          unit: 'jaar',
-          hint: 'Reken de bespaarde kW om naar kWh en euro per jaar, en deel dan de meerprijs door die jaarlijkse besparing.',
-          why: '1,2 × 6.000 = 7.200 kWh × €0,15 = €1.080 per jaar; €3.000 / €1.080 = 2,8 jaar.',
+          q: 'Een grote ventilatormotor met veel draaiuren is doorgebrand en herwikkelen kost bijna de helft van een nieuwe IE4-motor. Wat weeg je volgens een goed beleid mee?',
+          options: ['De reparatieprijs, want die ligt onder de prijs van een nieuwe motor', 'Wat het energieverlies na herwikkelen kost tegenover een nieuwe motor bij zoveel draaiuren', 'Welke leverancier de motor het eerst kan leveren, wat het verbruik ook is', 'Het merk van de oude motor, want een ander merk past niet op de fundering'],
+          answer: 'Wat het energieverlies na herwikkelen kost tegenover een nieuwe motor bij zoveel draaiuren',
+          why: 'Herwikkelen is alleen goedkoop als de reparatie ruim onder de nieuwprijs blijft én het energieverlies klein is. Bij veel draaiuren verdient de zuinigere motor zichzelf vaak terug.',
+        },
+        {
+          q: 'Een fabriek wil minder lang stilstaan bij een motorstoring. Welke maatregelen helpen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Maten en bevestigingen standaardiseren zodat één reservemotor er meerdere dekt', 'De reserves voor kritieke motoren verkopen om voorraadkosten te besparen', 'Reserves aanhouden voor de kritieke motoren', 'Bij inkoop vooral op de laagste prijs sturen', 'Rekening houden met levertijden van weken of maanden bij grote motoren'],
+          answers: ['Maten en bevestigingen standaardiseren zodat één reservemotor er meerdere dekt', 'Reserves aanhouden voor de kritieke motoren', 'Rekening houden met levertijden van weken of maanden bij grote motoren'],
+          why: 'Standaardiseren, reserves voor de kritieke motoren en oog voor levertijden verkorten de stilstand. Alleen op prijs inkopen en reserves verkopen doen het tegendeel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Levensduurkosten', 'Alle kosten over het leven; bij motoren domineert energie'],
+            ['Motorenbestand', 'Lijst met vermogen, uren, belasting en kritikaliteit'],
+            ['Herwikkelen', 'De wikkeling vervangen door nieuw koper'],
+            ['Beleid repareren of vervangen', 'Een beslisregel die vooraf is vastgelegd'],
+          ],
+          why: 'Het bestand laat zien welke motoren ertoe doen, het beleid beslist vooraf, en herwikkelen is een van de keuzes.',
         },
       ],
       situation: {

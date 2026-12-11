@@ -20,6 +20,8 @@
     "eng.fluids.steam#r0": "720 kg per hour steam sum (410 kW at 2,050 kJ per kg, 3,600 s per hour), now: what happens to the steam use when the heat duty doubles at the same steam pressure (it doubles: each kg gives up the same latent heat)",
     "eng.power.basics#r1": "27.7 kW three-phase sum (1.732 x 400 x 50 x 0.8), now: what else you need besides voltage and current to find the power of a three-phase load (the power factor and the factor root three)",
     "eng.power.basics#r2": "85.5% chain efficiency sum (0.95 x 0.90), now: how the efficiency of a whole chain compares with its weakest link (lower, because the efficiencies multiply)",
-    "eng.power.energy#r0": "300 kW x 100 h = 30,000 kWh base load sum, now: where to find the source of a weekend base load (a walk-round outside production hours, before any investment)"
+    "eng.power.energy#r0": "300 kW x 100 h = 30,000 kWh base load sum, now: where to find the source of a weekend base load (a walk-round outside production hours, before any investment)",
+    "eng.power.motors#r1": "4% slip sum ((1,500 - 1,440) / 1,500), now: what happens to the slip when the load rises (it grows, because more torque needs more rotor current)",
+    "eng.power.motors#r2": "72.4 Nm torque sum (11 kW at 1,450 rpm, power = torque x speed / 9,550), now: what a 10 to 1 gearbox does to speed and torque (speed down about ten times, torque up about ten times, minus losses)"
   }
 }

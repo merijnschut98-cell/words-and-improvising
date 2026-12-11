@@ -32,8 +32,8 @@
     "absolute": 18,
     "offtopic": 16,
     "echo": 6,
-    "definition": 5,
-    "shortstem": 7
+    "definition": 3,
+    "shortstem": 5
   },
   "eng.improve": {
     "offtopic": 2
