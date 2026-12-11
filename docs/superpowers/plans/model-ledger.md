@@ -442,3 +442,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Unslop UI/UX audit and plan (plan only, no code) | opus | 71 | 10.1 min | 208k | light slop; 6 phases, 7 decisions for Merijn; plan merged |
 | 2026-12-11 | Lesson calc items to reasoning: eng.drawings, eng.reliability | sonnet | 29 | 6.5 min | 196k | 18 lessons cleared; reliability.rcm pinned; merged after review |
 | 2026-12-11 | Review: calc rewrite eng.drawings, eng.reliability | sonnet | 15 | 2.3 min | 139k | merge after 3 fixes (missing trigger figure, key echoing stem, a distractor that also proved conformity) |
+| 2026-12-11 | Lesson question lint: pm.perform (+ pm.outside, pm.stuck leftovers) | sonnet | 36 | 8.5 min | 213k | pm.perform 105 → 0; outside/stuck leftovers false positives; merged after review |
+| 2026-12-11 | Review: lint pm.perform, pm.stuck | sonnet | ? | ? | ? | merge after 4 distractor fixes and 2 nl/en mismatches |
