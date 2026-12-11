@@ -24,6 +24,27 @@ const PICTURES = {
       [L('fixed stops', 'vaste stops'), L('they cluster', 'ze komen in clusters')],
     ],
   },
+
+  // vision: the collaborative modes the film showed in two of its beats
+  'eng.lines.vision.modes': {
+    kind: 'table',
+    head: [L('Collaborative', 'Collaboratief'), L('when', 'als')],
+    rows: [
+      [L('a monitored stop', 'een bewaakte stop'), L('when someone enters', 'als iemand binnenkomt')],
+      [L('speed and separation monitoring', 'snelheids- en afstandsbewaking'), L('a scanner slows the robot as people come closer', 'een scanner de robot afremt als mensen dichterbij komen')],
+      [L('power and force limiting', 'kracht- en vermogensbegrenzing'), L('contact is allowed but kept below limits per body region', 'contact mag maar onder grenzen per lichaamsdeel')],
+    ],
+  },
+
+  // vision: the cobot at half speed against the takt
+  'eng.lines.vision.takt': {
+    kind: 'flow',
+    steps: [
+      { label: L('at half speed the motion takes 12 seconds', 'op halve snelheid duurt de beweging 12 seconden') },
+      { label: L('12 + 4 = 16 seconds', '12 + 4 = 16 seconden') },
+      { label: L('16 seconds against a takt of 14', '16 seconden tegen een takt van 14') },
+    ],
+  },
 };
 
 // One casing rule for every picture: a table's headings and its first column, and each step of a flow, start with a capital.

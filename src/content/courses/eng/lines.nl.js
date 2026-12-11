@@ -297,7 +297,7 @@ export default {
     {
       id: 'eng.lines.robotbasics',
       gist: 'Een robotarm heeft meestal zes assen; het gereedschap op de pols bepaalt de klus, en elke ingeleerde positie is een positie van de TCP.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotbasics',
       figure: 'eng.lines.robotcell',
       title: 'Wat een robot is: assen, grijper en teach pendant',
       pre: [
@@ -441,7 +441,7 @@ export default {
     {
       id: 'eng.lines.robotcell',
       gist: 'De machine bepaalt meestal het tempo van een robotcel, en de veiligheidsafstand van een lichtscherm hangt af van de gemeten stoptijd.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotcell',
       figure: 'eng.lines.robotcell',
       title: 'Een robotcel ontwerpen: cyclus, aanvoer en veiligheidsafstand',
       pre: [
@@ -515,8 +515,11 @@ export default {
     {
       id: 'eng.lines.vision',
       gist: 'Geloof een bin-picking-demo pas met pakpercentage en cyclus op je eigen onderdelen, en reken de cyclus van een cobot op de toegestane snelheid.',
-      film: 'eng.lines.robots',
       figure: 'eng.lines.robotcell',
+      pictures: [
+        { id: 'eng.lines.vision.modes', after: 2, alt: "De collaboratieve manieren: bewaakte stop, snelheids- en afstandsbewaking en kracht- en vermogensbegrenzing." },
+        { id: 'eng.lines.vision.takt', after: 'example', alt: "De cobot op halve snelheid: een beweging van 12 seconden plus 4 is 16 seconden, tegen een takt van 14." },
+      ],
       title: 'Vision, offline programmeren en wanneer een cobot past',
       pre: [
         {

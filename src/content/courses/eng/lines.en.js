@@ -297,7 +297,7 @@ export default {
     {
       id: 'eng.lines.robotbasics',
       gist: 'A robot arm usually has six axes; the tool on the wrist decides the job, and every taught position is a position of the TCP.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotbasics',
       figure: 'eng.lines.robotcell',
       title: 'What a robot is: axes, gripper and teach pendant',
       pre: [
@@ -441,7 +441,7 @@ export default {
     {
       id: 'eng.lines.robotcell',
       gist: 'The machine usually sets the pace of a robot cell, and the safety distance of a light curtain depends on the measured stopping time.',
-      film: 'eng.lines.robots',
+      film: 'eng.lines.robotcell',
       figure: 'eng.lines.robotcell',
       title: 'Designing a robot cell: cycle, feeding and safety distance',
       pre: [
@@ -515,8 +515,11 @@ export default {
     {
       id: 'eng.lines.vision',
       gist: 'Believe a bin-picking demo only with pick rate and cycle on your own parts, and work out a cobot\'s cycle at its permitted speed.',
-      film: 'eng.lines.robots',
       figure: 'eng.lines.robotcell',
+      pictures: [
+        { id: 'eng.lines.vision.modes', after: 2, alt: "The collaborative modes: a monitored stop, speed and separation monitoring, and power and force limiting." },
+        { id: 'eng.lines.vision.takt', after: 'example', alt: "The cobot at half speed: a 12-second motion plus 4 seconds is 16 seconds, against a takt of 14." },
+      ],
       title: 'Vision, offline programming and when a cobot fits',
       pre: [
         {

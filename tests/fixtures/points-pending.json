@@ -12,7 +12,6 @@
     "eng.joining.production",
     "eng.lines.control",
     "eng.lines.errorproof",
-    "eng.lines.robots",
     "eng.lines.variants",
     "eng.machining.drilling",
     "eng.machining.milling",
