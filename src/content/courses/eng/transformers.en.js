@@ -112,12 +112,10 @@ export default {
           why: '1,000,000 / (1.73 × 400) ≈ 1,443 A, more than twice that of a 400 kVA unit.',
         },
         {
-          q: 'A 400 kVA transformer has a rated LV current of about 577 A and a short-circuit impedance of 4%. Ignoring the cables and the MV grid, roughly what is the fault current at its LV terminals, in kA?',
-          number: 14.4,
-          tolerance: 0.5,
-          unit: 'kA',
-          hint: 'Divide the rated current by the short-circuit impedance written as a fraction, then turn amperes into kA.',
-          why: '577 / 0.04 ≈ 14,400 A ≈ 14.4 kA.',
+          q: 'The 400 kVA transformer of a station is replaced by a 630 kVA unit, both at 4% short-circuit impedance. What happens to the fault current at its LV terminals?',
+          options: ['It stays the same, because uk has not changed', 'It falls, since a larger unit has more impedance', 'It rises, roughly in proportion to the rating', 'It rises on the MV side; the LV rack is unaffected'],
+          answer: 'It rises, roughly in proportion to the rating',
+          why: 'The fault current is about the rated current divided by uk. At the same 4%, the 630 kVA unit has the higher rated current: about 23 kA at its terminals instead of roughly 14 kA, and the LV rack must interrupt it.',
         },
         {
           q: 'What does the “n” in vector group Dyn5 tell you?',
@@ -186,12 +184,10 @@ export default {
           why: '0.387 × 8,760 ≈ 3,390 kWh, whatever the load.',
         },
         {
-          q: 'A transformer has 4.6 kW of load losses at rated load. What are its load losses at 60% load, in kW?',
-          number: 1.66,
-          tolerance: 0.05,
-          unit: 'kW',
-          hint: 'Load losses scale with the load squared: square the load fraction first.',
-          why: '0.6² = 0.36; 0.36 × 4.6 ≈ 1.66 kW.',
+          q: 'The load current of a transformer doubles. What happens to its losses?',
+          options: ['No-load losses and load losses both double', 'No-load losses double while load losses stay the same', 'No-load losses stay the same, load losses quadruple', 'Both stay the same, the winding just gets a bit warmer'],
+          answer: 'No-load losses stay the same, load losses quadruple',
+          why: 'No-load losses run all year whatever the load; load losses grow with the load squared, so at double the current they are four times as large.',
         },
         {
           q: 'What does the A value in loss capitalisation stand for?',
@@ -260,12 +256,10 @@ export default {
           why: '120 × 0.03 = 3.6 V on each phase.',
         },
         {
-          q: 'An on-load tap changer has 4 steps of 2.5% above and below its middle position. By how many volts can it shift the 230 V phase voltage at most, up or down from the middle?',
-          number: 23,
-          tolerance: 0.5,
-          unit: 'V',
-          hint: 'Multiply the number of steps by the step size, then take that share of 230 V.',
-          why: '4 × 2.5% = 10%; 10% of 230 V = 23 V.',
+          q: 'To stop the summer voltage rise, the off-load tap changer of a station is set one step lower. What is the risk?',
+          options: ['On winter evenings the cable end may fall below 207 V', 'On sunny afternoons the voltage rises even higher', 'The no-load losses of the transformer go up by one step', 'The phase shift of the vector group changes by 30°'],
+          answer: 'On winter evenings the cable end may fall below 207 V',
+          why: 'The tap setting stays fixed all year: lower it for the summer and the winter evening, with its large drop along the cable, can fall below 207 V.',
         },
         {
           q: 'Why does reactive power from inverters help less against voltage rise on LV cables than on MV lines?',
@@ -470,12 +464,10 @@ export default {
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
-          q: 'In a sample, methane is 40 ppm, ethylene 50 ppm and acetylene 10 ppm. What share of these three gases is ethylene, the value you plot in the Duval triangle, in %?',
-          number: 50,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Add the three gases first, then divide ethylene by that sum and multiply by a hundred.',
-          why: '40 + 50 + 10 = 100 ppm; 50 / 100 = 50%.',
+          q: 'A point in the Duval triangle has methane 30%, ethylene 65% and acetylene 5% of their sum. Which fault zone is that?',
+          options: ['Partial discharge, zone PD', 'Overheating above 700 °C, zone T3', 'High-energy arcing, zone D2', 'Low-temperature overheating, zone T1'],
+          answer: 'Overheating above 700 °C, zone T3',
+          why: 'Mostly ethylene with little acetylene is the zone of hot thermal faults, T3; arcing would show a large share of acetylene.',
         },
         {
           q: 'Acetylene rises from 2 to 8 ppm over two months. What is the rate of change, in ppm per month?',
@@ -545,12 +537,10 @@ export default {
       said: 'What engineers say: “The index says replace 400. Half of those are just old. Show me the ones that are old, hot and have a history.”',
       recall: [
         {
-          q: 'A health index weighs age 50%, loading 30% and condition 20%. A unit scores 6 on age, 9 on loading and 4 on condition. What is its index score?',
-          number: 6.5,
-          tolerance: 0.1,
-          unit: '',
-          hint: 'Multiply each score by its weight as a fraction, then add the three products.',
-          why: '0.5 × 6 + 0.3 × 9 + 0.2 × 4 = 3 + 2.7 + 0.8 = 6.5.',
+          q: 'How do you find out if a health index adds anything beyond age?',
+          options: ['Add more inputs until the scores are spread evenly over the scale', 'Take age out and see whether the ranking still predicts last year’s failures', 'Ask the manufacturer to confirm the score of the transformers in the fleet', 'Check that the weights of the inputs add up to 100% in the sheet'],
+          answer: 'Take age out and see whether the ranking still predicts last year’s failures',
+          why: 'An index that only orders units by age adds nothing. If the ranking still predicts real failures without age, the other inputs carry information.',
         },
         {
           q: 'A fleet of 8,000 transformers has 36 failures in a year. What is the failure rate, in % per transformer per year?',
@@ -764,12 +754,10 @@ export default {
       said: 'What engineers say: “The monitor puts the PD at 660 metres. There’s a 2008 joint at 650. That’s our candidate; we cut it out before it goes.”',
       recall: [
         {
-          q: 'A 2,000 m cable has PD sensors at both ends. A pulse reaches end A 5 microseconds before end B; the pulse speed is 160 m per microsecond. How far from end A is the source, in metres?',
-          number: 600,
-          tolerance: 10,
-          unit: 'm',
-          hint: 'Use (cable length − speed × time difference) ÷ 2, measured from the end the pulse reached first.',
-          why: '(2,000 − 160 × 5) / 2 = (2,000 − 800) / 2 = 600 m from A.',
+          q: 'On a cable with PD sensors at both ends, a discharge pulse reaches end A earlier than end B. What does that tell you?',
+          options: ['The source is nearer end B, the last end to hear it', 'The source is halfway and the gap is a measurement error', 'The source is nearer end A, the more so the bigger the gap', 'The pulse is a switching transient, not a discharge'],
+          answer: 'The source is nearer end A, the more so the bigger the gap',
+          why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. The source lies (L − v × Δt) / 2 from end A, so a bigger gap Δt puts it closer to A.',
         },
         {
           q: 'An operator has 1,200 km of one MV cable type and records 36 faults on it in a year. What is the fault rate, in faults per 100 km per year?',
@@ -838,12 +826,10 @@ export default {
       said: 'What engineers say: “The table says 300 amps, but that stretch by the heat pipe is the real limit. Get a fibre in, or replace those 120 metres.”',
       recall: [
         {
-          q: 'A cable is rated 400 A at a soil thermal resistivity of 1.0 K·m/W. Assume the soil dominates the thermal resistance. Roughly what is its rating in soil of 2.0 K·m/W, in amperes?',
-          number: 283,
-          tolerance: 5,
-          unit: 'A',
-          hint: 'The rating scales with the square root of old resistivity divided by new resistivity.',
-          why: '400 × √(1 / 2) ≈ 400 × 0.707 ≈ 283 A.',
+          q: 'Which of these does NOT lower the current rating of a cable route?',
+          options: ['A district heating pipe laid next to the route', 'The soil around the cable drying out', 'A stretch laid deeper than the rest of the route', 'Moist soil with a low thermal resistivity'],
+          answer: 'Moist soil with a low thermal resistivity',
+          why: 'Moist soil, about 1 K·m/W, carries heat away better than dry sand at 2.5 or more. A heat pipe, drying out and a deeper stretch all lower the rating.',
         },
         {
           q: 'At rated current a cable’s conductor runs 70 K above the soil temperature. Roughly how many kelvin above the soil does it run at half of rated current?',
@@ -1139,12 +1125,10 @@ export default {
           why: '30,000 / 60 = 500 a year. A hump in the age profile means more in some years.',
         },
         {
-          q: 'A crew builds 3 stations a week over 46 working weeks. How many crews does a programme of 1,380 stations a year need?',
-          number: 10,
-          tolerance: 0.2,
-          unit: 'crews',
-          hint: 'Work out one crew’s stations per year first, then divide the programme by that.',
-          why: 'One crew: 3 × 46 = 138 stations a year; 1,380 / 138 = 10 crews.',
+          q: 'What usually limits a replacement and build-out programme the most?',
+          options: ['The lack of standard designs for stations and connections', 'The speed at which transformers wear out in the field', 'Crews, engineers, permits and switching slots', 'Customers who prefer to wait for a larger unit'],
+          answer: 'Crews, engineers, permits and switching slots',
+          why: 'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. Operators already work with standard stations and connections.',
         },
         {
           q: 'What is bundling in a replacement programme?',

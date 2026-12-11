@@ -253,12 +253,10 @@ export default {
           why: '0.2 × 0.050 = 0.010; 6 × 0.001 = 0.006; 0.010 / 0.006 = 1.67.',
         },
         {
-          q: 'A gauge R&R gives 40% of the total variation (a ratio of standard deviations). What share of the variance comes from the parts, the intraclass correlation, in %?',
-          number: 84,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Square the ratio to get the gauge’s share of the variance; the rest belongs to the parts.',
-          why: '0.40² = 0.16, so the gauge holds 16% of the variance and the parts 100 − 16 = 84%.',
+          q: 'A gauge R&R study reports 30% GRR, a ratio of standard deviations. What does that say about the variance?',
+          options: ['The gauge holds 30% of the variance and the parts hold 70%', 'The parts hold 30% of the variance and the gauge holds 70%', 'The gauge holds only 9% of the variance, the parts hold 91%', 'The gauge makes 30% of the parts fail the spec'],
+          answer: 'The gauge holds only 9% of the variance, the parts hold 91%',
+          why: 'Standard deviations don’t add, variances do: 0.3² = 0.09, so the gauge holds 9% of the variance and the parts 91%.',
         },
         {
           q: 'Why does a nested gauge study on a destructive test usually look worse than the gauge really is?',
@@ -319,12 +317,10 @@ export default {
       said: 'What engineers say: “Those limits are from the whole year, shift included. No wonder the chart never says anything.”',
       recall: [
         {
-          q: 'An I-MR chart of a tightening torque has an average of 24.0 Nm and an average moving range of 0.9 Nm. What is the lower natural process limit, in Nm?',
-          number: 21.61,
-          tolerance: 0.02,
-          unit: 'Nm',
-          hint: 'Multiply the average moving range by the individuals-chart factor, then subtract that from the average.',
-          why: '2.66 × 0.9 = 2.394; 24.0 − 2.394 = 21.606 ≈ 21.61 Nm.',
+          q: 'On an I-MR chart of a tightening torque, a reading falls below the lower natural process limit while the part is still inside the spec. How do you read that point?',
+          options: ['As noise: the part is inside the spec, so nothing needs doing', 'As a signal: the process did something, so look for the cause', 'As proof that the spec limits should be moved to the control limits', 'As scrap: the part has to be sorted out and rejected'],
+          answer: 'As a signal: the process did something, so look for the cause',
+          why: 'Control limits show what the process does by itself, whatever the spec says; a point outside them is a signal worth a search for the cause.',
         },
         {
           q: 'Same chart: average moving range 0.9 Nm. What is the upper limit of the moving range chart, in Nm?',
@@ -474,12 +470,10 @@ export default {
           why: '51.3 − (50.0 + 0.5) = 0.8; 0.8 + 1.2 = 2.0.',
         },
         {
-          q: 'EWMA with λ = 0.2: the previous EWMA value is 10.00 and the new reading is 10.50. What is the new EWMA value?',
-          number: 10.1,
-          tolerance: 0.005,
-          unit: '',
-          hint: 'Weight the new reading by λ and the previous EWMA value by one minus λ, then add the two.',
-          why: '0.2 × 10.50 + 0.8 × 10.00 = 2.10 + 8.00 = 10.10.',
+          q: 'An EWMA chart changes its smoothing constant λ from 0.2 to 0.05. What happens?',
+          options: ['Each new reading counts more, and old readings fade sooner', 'Each new reading counts less, and old readings stay in longer', 'Each reading counts the same, as in a plain average of all readings', 'The chart stops using earlier readings and plots single points'],
+          answer: 'Each new reading counts less, and old readings stay in longer',
+          why: 'λ sets how much each new value counts: at 0.05 a new reading adds little and older ones fade slowly, so the chart is smoother.',
         },
         {
           q: 'When is a CUSUM or EWMA chart clearly better than a Shewhart chart?',
@@ -540,12 +534,10 @@ export default {
       said: 'What engineers say: “We don’t chart the part, we chart the machine. Thirty part numbers, one DNOM chart.”',
       recall: [
         {
-          q: 'On a DNOM chart, a part with tolerance 35.000 +0.030/0 mm uses its mid-tolerance as target. A reading is 35.022 mm. What deviation do you plot, in mm?',
-          number: 0.007,
-          tolerance: 0.0005,
-          unit: 'mm',
-          hint: 'Find the middle of the tolerance band first, then subtract it from the reading.',
-          why: 'Mid-tolerance is 35.015 mm; 35.022 − 35.015 = 0.007 mm.',
+          q: 'A part is 35.000 +0.030/0 mm. Why is the middle of the tolerance used as the target on a DNOM chart, and not 35.000?',
+          options: ['It makes the spread of the process look smaller than it is', 'With 35.000 as target, nearly all deviations look high', 'It lets part numbers with different spreads share one chart', 'It removes the need to mark each part-number change'],
+          answer: 'With 35.000 as target, nearly all deviations look high',
+          why: 'The parts are made around the middle of the band, 35.015; against 35.000 almost every deviation would read high.',
         },
         {
           q: 'On a standardised chart, a reading lies 0.012 mm above its target and that part number’s σ is 0.004 mm. What z value do you plot?',
@@ -830,12 +822,10 @@ export default {
       said: 'What engineers say: “Cpk on 48 dimensions from 30 parts? Let’s agree which ones matter and judge them on Ppk over real production.”',
       recall: [
         {
-          q: 'USL − LSL = 0.080 mm, σ = 0.009 mm, and the mean sits 0.012 mm off target. Using Cpm = (USL − LSL) / (6 × √(σ² + (mean − target)²)), what is Cpm?',
-          number: 0.89,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'Combine sigma and the distance to target as the root of their summed squares, then divide the tolerance by six times that.',
-          why: '0.009² + 0.012² = 0.000081 + 0.000144 = 0.000225; √ = 0.015; 6 × 0.015 = 0.090; 0.080 / 0.090 = 0.89.',
+          q: 'A process has Cp 1.25 but Cpm 1.0: its mean sits 0.006 mm off target, and every part is inside the spec. What does the gap say?',
+          options: ['The process was sampled too briefly for Cp to be trusted', 'Being off target costs capability even inside the spec', 'Cpm counts the parts outside the spec twice', 'Cp has been worked out with the wrong tolerance width'],
+          answer: 'Being off target costs capability even inside the spec',
+          why: 'Cpm adds the distance to the target to σ, so an off-centre mean lowers it even when every part is inside the spec.',
         },
         {
           q: 'A supplier quotes “five sigma”, using the usual 1.5σ shift convention. What long-term Ppk does that roughly mean?',

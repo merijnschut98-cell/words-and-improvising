@@ -253,12 +253,10 @@ export default {
           why: '0,2 × 0,050 = 0,010; 6 × 0,001 = 0,006; 0,010 / 0,006 = 1,67.',
         },
         {
-          q: 'Een gauge R&R geeft 40% van de totale variatie (een verhouding van standaardafwijkingen). Welk deel van de variantie komt van de onderdelen, de intraclass-correlatie, in %?',
-          number: 84,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Kwadrateer de verhouding voor het aandeel van het meetmiddel in de variantie; de rest hoort bij de onderdelen.',
-          why: '0,40² = 0,16, dus het meetmiddel heeft 16% van de variantie en de onderdelen 100 − 16 = 84%.',
+          q: 'Een gauge R&R-studie geeft 30% GRR, een verhouding van standaardafwijkingen. Wat zegt dat over de variantie?',
+          options: ['Het meetmiddel heeft 30% van de variantie en de onderdelen hebben 70%', 'De onderdelen hebben 30% van de variantie en het meetmiddel heeft 70%', 'Het meetmiddel heeft maar 9% van de variantie, de onderdelen 91%', 'Het meetmiddel laat 30% van de onderdelen afkeuren op de spec'],
+          answer: 'Het meetmiddel heeft maar 9% van de variantie, de onderdelen 91%',
+          why: 'Standaardafwijkingen tel je niet op, varianties wel: 0,3² = 0,09, dus het meetmiddel heeft 9% van de variantie en de onderdelen 91%.',
         },
         {
           q: 'Waarom ziet een geneste meetstudie op een destructieve proef er meestal slechter uit dan het meetmiddel echt is?',
@@ -319,12 +317,10 @@ export default {
       said: 'Wat engineers zeggen: “Die grenzen komen uit het hele jaar, verschuiving en al. Geen wonder dat de kaart nooit iets zegt.”',
       recall: [
         {
-          q: 'Een I-MR-kaart van een aanhaalmoment heeft een gemiddelde van 24,0 Nm en een gemiddeld bewegend bereik van 0,9 Nm. Wat is de onderste natuurlijke procesgrens, in Nm?',
-          number: 21.61,
-          tolerance: 0.02,
-          unit: 'Nm',
-          hint: 'Vermenigvuldig het gemiddelde bewegend bereik met de factor van de kaart met individuele waarden, en trek dat af van het gemiddelde.',
-          why: '2,66 × 0,9 = 2,394; 24,0 − 2,394 = 21,606 ≈ 21,61 Nm.',
+          q: 'Op een I-MR-kaart van een aanhaalmoment valt een meting onder de onderste natuurlijke procesgrens, terwijl het onderdeel nog binnen de spec zit. Hoe lees je dat punt?',
+          options: ['Als ruis: het onderdeel zit binnen de spec, dus er hoeft niets te gebeuren', 'Als signaal: het proces heeft iets gedaan, dus zoek de oorzaak', 'Als bewijs dat de specgrenzen naar de regelgrenzen moeten worden verplaatst', 'Als afkeur: het onderdeel moet worden uitgesorteerd en afgekeurd'],
+          answer: 'Als signaal: het proces heeft iets gedaan, dus zoek de oorzaak',
+          why: 'Regelgrenzen laten zien wat het proces uit zichzelf doet, wat de spec ook zegt; een punt erbuiten is een signaal dat om een zoektocht naar de oorzaak vraagt.',
         },
         {
           q: 'Dezelfde kaart: gemiddeld bewegend bereik 0,9 Nm. Wat is de bovengrens van de kaart van het bewegend bereik, in Nm?',
@@ -474,12 +470,10 @@ export default {
           why: '51,3 − (50,0 + 0,5) = 0,8; 0,8 + 1,2 = 2,0.',
         },
         {
-          q: 'EWMA met λ = 0,2: de vorige EWMA-waarde is 10,00 en de nieuwe meting 10,50. Wat is de nieuwe EWMA-waarde?',
-          number: 10.1,
-          tolerance: 0.005,
-          unit: '',
-          hint: 'Weeg de nieuwe meting met λ en de vorige EWMA-waarde met één min λ, en tel die twee op.',
-          why: '0,2 × 10,50 + 0,8 × 10,00 = 2,10 + 8,00 = 10,10.',
+          q: 'Bij een EWMA-kaart gaat de wegingsfactor λ van 0,2 naar 0,05. Wat gebeurt er?',
+          options: ['Elke nieuwe meting telt zwaarder en oude metingen vervagen sneller', 'Elke nieuwe meting telt minder en oude metingen blijven langer meetellen', 'Elke meting telt even zwaar, zoals in een gewoon gemiddelde van alle metingen', 'De kaart gebruikt eerdere metingen niet meer en zet losse punten uit'],
+          answer: 'Elke nieuwe meting telt minder en oude metingen blijven langer meetellen',
+          why: 'λ bepaalt hoeveel elke nieuwe waarde telt: bij 0,05 voegt een nieuwe meting weinig toe en vervagen oudere langzaam, dus de kaart loopt vloeiender.',
         },
         {
           q: 'Wanneer is een CUSUM- of EWMA-kaart duidelijk beter dan een Shewhart-kaart?',
@@ -540,12 +534,10 @@ export default {
       said: 'Wat engineers zeggen: “We volgen niet het artikel, we volgen de machine. Dertig artikelnummers, één DNOM-kaart.”',
       recall: [
         {
-          q: 'Op een DNOM-kaart gebruikt een artikel met tolerantie 35,000 +0,030/0 mm het midden van de tolerantie als doel. Een meting is 35,022 mm. Welke afwijking zet je uit, in mm?',
-          number: 0.007,
-          tolerance: 0.0005,
-          unit: 'mm',
-          hint: 'Zoek eerst het midden van de tolerantieband, en trek dat af van de meting.',
-          why: 'Het midden van de tolerantie is 35,015 mm; 35,022 − 35,015 = 0,007 mm.',
+          q: 'Een onderdeel is 35,000 +0,030/0 mm. Waarom gebruik je op een DNOM-kaart het midden van de tolerantie als doel en niet 35,000?',
+          options: ['Zo lijkt de spreiding van het proces kleiner dan ze is', 'Met 35,000 als doel lijken bijna alle afwijkingen te hoog', 'Zo kunnen artikelen met verschillende spreidingen één kaart delen', 'Zo hoef je de wissels van artikel niet meer op de kaart te markeren'],
+          answer: 'Met 35,000 als doel lijken bijna alle afwijkingen te hoog',
+          why: 'De onderdelen worden rond het midden van de band gemaakt, 35,015; tegen 35,000 zou bijna elke afwijking hoog uitkomen.',
         },
         {
           q: 'Op een gestandaardiseerde kaart ligt een meting 0,012 mm boven het doel, en de σ van dat artikel is 0,004 mm. Welke z-waarde zet je uit?',
@@ -830,12 +822,10 @@ export default {
       said: 'Wat engineers zeggen: “Cpk op 48 maten uit 30 stuks? Laten we afspreken welke ertoe doen, en die beoordelen op Ppk over echte productie.”',
       recall: [
         {
-          q: 'USL − LSL = 0,080 mm, σ = 0,009 mm, en het gemiddelde zit 0,012 mm naast het doel. Met Cpm = (USL − LSL) / (6 × √(σ² + (gemiddelde − doel)²)): wat is de Cpm?',
-          number: 0.89,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'Combineer sigma en de afstand tot het doel als wortel uit de som van de kwadraten, en deel de tolerantie door zes keer dat getal.',
-          why: '0,009² + 0,012² = 0,000081 + 0,000144 = 0,000225; √ = 0,015; 6 × 0,015 = 0,090; 0,080 / 0,090 = 0,89.',
+          q: 'Een proces heeft Cp 1,25 maar Cpm 1,0: het gemiddelde zit 0,006 mm naast het doel en elk onderdeel zit binnen de spec. Wat zegt het verschil?',
+          options: ['Het proces is te kort bemonsterd om Cp te vertrouwen', 'Naast het doel zitten kost geschiktheid, ook binnen de spec', 'Cpm telt de onderdelen buiten de spec dubbel', 'Cp is met de verkeerde tolerantie uitgerekend'],
+          answer: 'Naast het doel zitten kost geschiktheid, ook binnen de spec',
+          why: 'Cpm telt de afstand tot het doel bij σ op, dus een gemiddelde naast het midden verlaagt hem, ook als elk onderdeel binnen de spec zit.',
         },
         {
           q: 'Een leverancier noemt “five sigma”, met de gangbare afspraak van 1,5σ verschuiving. Welke Ppk op lange termijn betekent dat ruwweg?',

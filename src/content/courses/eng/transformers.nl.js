@@ -112,12 +112,10 @@ export default {
           why: '1.000.000 / (1,73 × 400) ≈ 1.443 A, ruim twee keer zoveel als bij 400 kVA.',
         },
         {
-          q: 'Een transformator van 400 kVA heeft een nominale LS-stroom van zo’n 577 A en een kortsluitspanning van 4%. Hoe groot is de kortsluitstroom op zijn LS-klemmen ongeveer, in kA, zonder kabels en MS-net mee te rekenen?',
-          number: 14.4,
-          tolerance: 0.5,
-          unit: 'kA',
-          hint: 'Deel de nominale stroom door de kortsluitspanning als breuk, en reken ampère om naar kA.',
-          why: '577 / 0,04 ≈ 14.400 A ≈ 14,4 kA.',
+          q: 'De transformator van 400 kVA van een station wordt vervangen door een van 630 kVA, beide met 4% kortsluitspanning. Wat gebeurt er met de kortsluitstroom op de LS-klemmen?',
+          options: ['Hij blijft gelijk, want de kortsluitspanning is niet veranderd', 'Hij daalt, want een grotere transformator heeft meer impedantie', 'Hij stijgt, ruwweg evenredig met het vermogen', 'Hij stijgt aan de MS-kant; het LS-rek merkt er niets van'],
+          answer: 'Hij stijgt, ruwweg evenredig met het vermogen',
+          why: 'De kortsluitstroom is ongeveer de nominale stroom gedeeld door uk. Bij dezelfde 4% heeft de transformator van 630 kVA de hogere nominale stroom: zo’n 23 kA op de klemmen tegen ruim 14 kA, en het LS-rek moet dat kunnen onderbreken.',
         },
         {
           q: 'Wat vertelt de “n” in schakelgroep Dyn5?',
@@ -186,12 +184,10 @@ export default {
           why: '0,387 × 8.760 ≈ 3.390 kWh, wat de belasting ook is.',
         },
         {
-          q: 'Een transformator heeft 4,6 kW belastingverlies bij nominale belasting. Hoe groot zijn de belastingverliezen bij 60% belasting, in kW?',
-          number: 1.66,
-          tolerance: 0.05,
-          unit: 'kW',
-          hint: 'Belastingverliezen schalen met het kwadraat van de belasting: kwadrateer eerst het belastingsdeel.',
-          why: '0,6² = 0,36; 0,36 × 4,6 ≈ 1,66 kW.',
+          q: 'De belastingstroom van een transformator verdubbelt. Wat gebeurt er met de verliezen?',
+          options: ['Nullastverlies en belastingverlies verdubbelen allebei', 'Nullastverlies verdubbelt, belastingverlies blijft gelijk', 'Nullast blijft gelijk, belastingverlies wordt viermaal zo groot', 'Beide blijven gelijk, de wikkeling wordt wat warmer'],
+          answer: 'Nullast blijft gelijk, belastingverlies wordt viermaal zo groot',
+          why: 'Nullastverlies loopt het hele jaar, wat de belasting ook is; belastingverlies groeit met de belasting in het kwadraat, dus bij dubbele stroom is het vier keer zo groot.',
         },
         {
           q: 'Waar staat de A-waarde in verlieskapitalisatie voor?',
@@ -260,12 +256,10 @@ export default {
           why: '120 × 0,03 = 3,6 V op elke fase.',
         },
         {
-          q: 'Een regelschakelaar heeft 4 stappen van 2,5% boven en onder de middenstand. Met hoeveel volt kan hij de fasespanning van 230 V hoogstens verschuiven, omhoog of omlaag vanaf het midden?',
-          number: 23,
-          tolerance: 0.5,
-          unit: 'V',
-          hint: 'Vermenigvuldig het aantal stappen met de stapgrootte en neem dat deel van 230 V.',
-          why: '4 × 2,5% = 10%; 10% van 230 V = 23 V.',
+          q: 'Om de zomerse spanningsstijging te stoppen, wordt de aftakschakelaar van een station een stap lager gezet. Wat is het risico?',
+          options: ['Op winteravonden kan het kabeleind onder 207 V zakken', 'Op zonnige middagen stijgt de spanning nog verder', 'Het nullastverlies van de transformator gaat een stap omhoog', 'De faseverschuiving van de schakelgroep verandert met 30°'],
+          answer: 'Op winteravonden kan het kabeleind onder 207 V zakken',
+          why: 'De stand staat het hele jaar vast: zet je hem lager voor de zomer, dan kan de winteravond, met zijn grote daling langs de kabel, onder 207 V komen.',
         },
         {
           q: 'Waarom helpt blindvermogen van omvormers op LS-kabels minder tegen spanningsstijging dan op MS-lijnen?',
@@ -470,12 +464,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is T3 in de driehoek: heet metaal, geen vlamboog. Etheen zeventig procent omhoog in zes maanden, dus we bemonsteren nu maandelijks.”',
       recall: [
         {
-          q: 'In een monster is methaan 40 ppm, etheen 50 ppm en acetyleen 10 ppm. Welk deel van deze drie gassen is etheen, de waarde die je in de Duvaldriehoek zet, in %?',
-          number: 50,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Tel eerst de drie gassen op, deel etheen door die som en vermenigvuldig met honderd.',
-          why: '40 + 50 + 10 = 100 ppm; 50 / 100 = 50%.',
+          q: 'Een punt in de Duvaldriehoek heeft methaan 30%, etheen 65% en acetyleen 5% van hun som. Welke foutzone is dat?',
+          options: ['Partiële ontlading, zone PD', 'Oververhitting boven 700 °C, zone T3', 'Vlambogen met hoge energie, zone D2', 'Oververhitting bij lage temperatuur, zone T1'],
+          answer: 'Oververhitting boven 700 °C, zone T3',
+          why: 'Vooral etheen met weinig acetyleen is de zone van hete thermische fouten, T3; bij vlambogen zou het aandeel acetyleen groot zijn.',
         },
         {
           q: 'Acetyleen stijgt in twee maanden van 2 naar 8 ppm. Wat is de toenamesnelheid, in ppm per maand?',
@@ -545,12 +537,10 @@ export default {
       said: 'Wat engineers zeggen: “De index zegt: vervang er 400. De helft is gewoon oud. Laat me de oude zien die heet draaien en een historie hebben.”',
       recall: [
         {
-          q: 'Een health index weegt leeftijd 50%, belasting 30% en conditie 20%. Een transformator scoort 6 op leeftijd, 9 op belasting en 4 op conditie. Wat is zijn indexscore?',
-          number: 6.5,
-          tolerance: 0.1,
-          unit: '',
-          hint: 'Vermenigvuldig elke score met zijn gewicht als breuk en tel de drie uitkomsten op.',
-          why: '0,5 × 6 + 0,3 × 9 + 0,2 × 4 = 3 + 2,7 + 0,8 = 6,5.',
+          q: 'Hoe achterhaal je of een health index meer toevoegt dan alleen de ouderdom?',
+          options: ['Meer invoer toevoegen tot de scores gelijkmatig over de schaal verdeeld zijn', 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt', 'De fabrikant vragen de score van de transformatoren in het park te bevestigen', 'Nagaan of de gewichten van de invoer in het rekenblad samen 100% zijn'],
+          answer: 'Leeftijd weglaten en kijken of de ranglijst de storingen van vorig jaar nog voorspelt',
+          why: 'Een index die units alleen op leeftijd ordent, voegt niets toe. Voorspelt de ranglijst zonder leeftijd nog echte storingen, dan dragen de andere invoer informatie.',
         },
         {
           q: 'Een bestand van 8.000 transformatoren heeft 36 storingen in een jaar. Wat is de faalkans, in % per transformator per jaar?',
@@ -764,12 +754,10 @@ export default {
       said: 'Wat engineers zeggen: “De monitor zet de PD op 660 meter. Op 650 zit een mof uit 2008. Dat is onze kandidaat; die halen we eruit voordat hij gaat.”',
       recall: [
         {
-          q: 'Een kabel van 2.000 m heeft PD-sensoren aan beide einden. Een puls komt 5 microseconden eerder aan bij eind A dan bij eind B; de pulssnelheid is 160 m per microseconde. Hoe ver van eind A zit de bron, in meter?',
-          number: 600,
-          tolerance: 10,
-          unit: 'm',
-          hint: 'Gebruik (kabellengte − snelheid × tijdsverschil) ÷ 2, gemeten vanaf het eind waar de puls eerst aankwam.',
-          why: '(2.000 − 160 × 5) / 2 = (2.000 − 800) / 2 = 600 m van A.',
+          q: 'Bij een kabel met PD-sensoren aan beide uiteinden bereikt een ontladingspuls eind A eerder dan eind B. Wat zegt dat?',
+          options: ['De bron zit dichter bij eind B, het eind dat hem het laatst hoort', 'De bron zit in het midden en het verschil is een meetfout', 'De bron zit dichter bij eind A, sterker bij een groter verschil', 'De puls is een schakelverschijnsel in het net, geen ontlading'],
+          answer: 'De bron zit dichter bij eind A, sterker bij een groter verschil',
+          why: 'Een ontlading stuurt een puls twee kanten op, en het eind dat hem het eerst hoort zit het dichtstbij. De bron ligt (L − v × Δt) / 2 van eind A, dus een groter verschil Δt zet hem dichter bij A.',
         },
         {
           q: 'Een netbeheerder heeft 1.200 km van één MS-kabeltype en registreert er in een jaar 36 storingen op. Wat is de storingsfrequentie, in storingen per 100 km per jaar?',
@@ -838,12 +826,10 @@ export default {
       said: 'Wat engineers zeggen: “De tabel zegt 300 ampère, maar dat stuk bij de warmteleiding is de echte grens. Leg er een glasvezel bij, of vervang die 120 meter.”',
       recall: [
         {
-          q: 'Een kabel heeft een belastbaarheid van 400 A bij een thermische bodemweerstand van 1,0 K·m/W. Neem aan dat de grond de thermische weerstand bepaalt. Wat is ongeveer zijn belastbaarheid in grond van 2,0 K·m/W, in ampère?',
-          number: 283,
-          tolerance: 5,
-          unit: 'A',
-          hint: 'De belastbaarheid schaalt met de wortel uit oude bodemweerstand gedeeld door nieuwe.',
-          why: '400 × √(1 / 2) ≈ 400 × 0,707 ≈ 283 A.',
+          q: 'Welke van deze dingen verlaagt de belastbaarheid van een kabeltracé NIET?',
+          options: ['Een stadsverwarmingsleiding naast het tracé', 'De grond rond de kabel die uitdroogt', 'Een stuk dat dieper ligt dan de rest van het tracé', 'Vochtige grond met een lage thermische bodemweerstand'],
+          answer: 'Vochtige grond met een lage thermische bodemweerstand',
+          why: 'Vochtige grond, zo’n 1 K·m/W, voert warmte beter af dan droog zand met 2,5 of meer. Een warmteleiding, uitdroging en een dieper stuk verlagen de belastbaarheid wel.',
         },
         {
           q: 'Bij nominale stroom zit de geleider van een kabel 70 K boven de grondtemperatuur. Hoeveel kelvin boven de grond zit hij ongeveer bij de halve nominale stroom?',
@@ -1139,12 +1125,10 @@ export default {
           why: '30.000 / 60 = 500 per jaar. Een bult in de leeftijdsopbouw betekent in sommige jaren meer.',
         },
         {
-          q: 'Een ploeg bouwt 3 stations per week over 46 werkweken. Hoeveel ploegen vraagt een programma van 1.380 stations per jaar?',
-          number: 10,
-          tolerance: 0.2,
-          unit: 'ploegen',
-          hint: 'Reken eerst uit hoeveel stations één ploeg per jaar doet, en deel het programma daardoor.',
-          why: 'Eén ploeg: 3 × 46 = 138 stations per jaar; 1.380 / 138 = 10 ploegen.',
+          q: 'Wat remt een programma voor vervanging en uitbreiding van netten in de praktijk meestal het sterkst?',
+          options: ['Het ontbreken van standaardontwerpen voor stations en aansluitingen', 'De snelheid waarmee transformatoren in het veld slijten', 'Ploegen, engineers, vergunningen en schakelmomenten', 'Klanten die liever op een grotere transformator wachten'],
+          answer: 'Ploegen, engineers, vergunningen en schakelmomenten',
+          why: 'Capaciteit is de echte grens: ploegen, engineers, vergunningen en schakelmomenten, niet alleen geld. Netbeheerders werken al met standaardstations en standaardaansluitingen.',
         },
         {
           q: 'Wat is bundelen in een vervangingsprogramma?',
