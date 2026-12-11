@@ -7,7 +7,6 @@
     "eng.gridops.outage",
     "eng.gridplanning.flex",
     "eng.gridplanning.loadflow",
-    "eng.joining.bonding",
     "eng.joining.production",
     "eng.lines.control",
     "eng.lines.design",

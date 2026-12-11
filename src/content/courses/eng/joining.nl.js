@@ -1240,9 +1240,9 @@ export default {
     },
     {
       id: 'eng.joining.adhesives',
+      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Tabel met twee breuktypen na een trekproef: cohesieve breuk met lijm op beide delen en adhesieve breuk met één kale kant.' }],
       gist: 'Lijm hecht alleen op een schoon oppervlak, en bij een 2K-lijm moeten de delen binnen de open tijd op elkaar.',
       figure: 'eng.joining.rivet',
-      film: 'eng.joining.bonding',
       title: 'Lijmen in productie: voorbehandelen, doseren, uitharden',
       pre: [
         {
@@ -1313,8 +1313,8 @@ export default {
     {
       id: 'eng.joining.rivets',
       gist: 'Bewaak zelfponsende klinknagels en clinchpunten in serie met de kracht-wegcurve, clinchen ook met de bodemdikte; grijp in op een trend voordat de grens raakt.',
+      film: 'eng.joining.rivets',
       figure: 'eng.joining.rivet',
-      film: 'eng.joining.bonding',
       title: 'Klinken en clinchen in serie: procesbewaking',
       pre: [
         {
@@ -1385,9 +1385,9 @@ export default {
     },
     {
       id: 'eng.joining.choosejoint',
+      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'De vier vragen van een manager in een rij: welke materialen raken elkaar, wat moet los, wat kost het per jaar en hoe controleren we het in serie.' }],
       gist: 'Twee verschillende metalen in een natte omgeving geven galvanische corrosie; kies de verbinding ook op demontage en kosten per jaar.',
       figure: 'eng.joining.rivet',
-      film: 'eng.joining.bonding',
       title: 'Een verbindingsmethode kiezen: materialen, corrosie, demontage en kosten',
       pre: [
         {

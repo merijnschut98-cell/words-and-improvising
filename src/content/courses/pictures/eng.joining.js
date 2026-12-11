@@ -3,6 +3,7 @@
 // text of the lesson that shows it (tests/picture.test.js). Three static structures: the three steps of reading a
 // peel button, a table of what a peel test and an ultrasonic check show for a good and a suspect weld, and a grid of the weld lobe by current with and without zinc.
 // Film split of the bolting family (11 Dec 2026): a table of the property classes and a table of the tightening factor per method.
+// Film split of the bonding family (11 Dec 2026): a table of the two fracture types of a pulled lap joint and the four questions a manager asks.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -60,6 +61,27 @@ export default {
       [[L('Torque control', 'Aandraaien op moment'), L('estimated friction', 'geschatte wrijving')], L('1.6 to 2.0', '1,6 tot 2,0')],
       [[L('Torque control', 'Aandraaien op moment'), L('measured friction', 'gemeten wrijving')], L('1.4 to 1.6', '1,4 tot 1,6')],
       [L('Torque-angle', 'Moment-hoek'), L('1.2 to 1.4', '1,2 tot 1,4')],
+    ],
+  },
+
+  // adhesives: what the fracture surface of a pulled lap joint says
+  'eng.joining.adhesives.fracture': {
+    kind: 'table',
+    head: [L('Failure', 'Breuk'), L('Fracture surface', 'Breukvlak'), L('Means', 'Betekent')],
+    rows: [
+      [L('Cohesive failure', 'Cohesieve breuk'), L('adhesive on both parts', 'lijm op beide delen'), L('adhesion was good', 'de hechting was goed')],
+      [L('Adhesive failure', 'Adhesieve breuk'), L('one bare side', 'één kale kant'), L('adhesion failed', 'de hechting faalde')],
+    ],
+  },
+
+  // choosejoint: the four questions of a manager
+  'eng.joining.choosejoint.questions': {
+    kind: 'flow',
+    steps: [
+      { label: L('which materials touch', 'welke materialen raken elkaar') },
+      { label: L('what must come apart', 'wat moet los') },
+      { label: L('what does it cost per year', 'wat kost het per jaar') },
+      { label: L('how do we check it in series', 'hoe controleren we het in serie') },
     ],
   },
 };

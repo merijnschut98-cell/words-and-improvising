@@ -1240,9 +1240,9 @@ export default {
     },
     {
       id: 'eng.joining.adhesives',
+      pictures: [{ id: 'eng.joining.adhesives.fracture', after: 3, alt: 'Table with two fracture types after a pull test: cohesive failure with adhesive on both parts and adhesive failure with one bare side.' }],
       gist: 'Adhesive only bonds on a clean surface, and with a 2K adhesive the parts must be joined within the open time.',
       figure: 'eng.joining.rivet',
-      film: 'eng.joining.bonding',
       title: 'Bonding in production: preparation, dispensing, curing',
       pre: [
         {
@@ -1313,8 +1313,8 @@ export default {
     {
       id: 'eng.joining.rivets',
       gist: 'Monitor self-piercing rivets and clinch joints in series by force-displacement curve, clinching also by bottom thickness; act on a trend before the limit.',
+      film: 'eng.joining.rivets',
       figure: 'eng.joining.rivet',
-      film: 'eng.joining.bonding',
       title: 'Riveting and clinching in series: process monitoring',
       pre: [
         {
@@ -1385,9 +1385,9 @@ export default {
     },
     {
       id: 'eng.joining.choosejoint',
+      pictures: [{ id: 'eng.joining.choosejoint.questions', after: 3, alt: 'The four questions of a manager in a row: which materials touch, what must come apart, what does it cost per year and how do we check it in series.' }],
       gist: 'Two different metals in a wet environment cause galvanic corrosion; also choose the joint for disassembly and yearly cost.',
       figure: 'eng.joining.rivet',
-      film: 'eng.joining.bonding',
       title: 'Choosing a joining method: materials, corrosion, disassembly and cost',
       pre: [
         {
