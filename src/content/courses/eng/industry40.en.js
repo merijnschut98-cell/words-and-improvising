@@ -108,19 +108,19 @@ export default {
         },
         {
           q: 'What does OPC UA add compared with a plain list of values?',
-          options: ['Faster sampling than any other industrial protocol', 'A free MES that comes with every new machine', 'Automatic cleaning of bad, missing and duplicate values', 'A model with names, units and structure, plus security'],
+          options: ['A higher sampling rate than other industrial protocols', 'A built-in historian that stores the values for years', 'Automatic cleaning of bad, missing and duplicate values', 'A model with names, units and structure, plus security'],
           answer: 'A model with names, units and structure, plus security',
           why: 'OPC UA describes what each value means and secures the connection, which plain register reads do not.',
         },
         {
           q: 'You want to see vibration up to 1 kHz on a gearbox. What sampling rate do you need?',
-          options: ['About 1 sample per second', 'At least 2 kHz, in practice about 2.56 kHz', 'Exactly 1 kHz, the same frequency as the signal', 'About 100 samples per second, so 100 Hz, is enough'],
+          options: ['About 1 sample per second', 'At least 2 kHz, in practice about 2.56 kHz', 'The same as the signal: 1 kHz', 'About 100 samples per second, so 100 Hz, is enough'],
           answer: 'At least 2 kHz, in practice about 2.56 kHz',
           why: 'You must sample at more than twice the highest frequency; analysers use a factor of 2.56.',
         },
         {
           q: 'A part counter jumps from 65,535 to 0 in the data. What is the most likely cause?',
-          options: ['A crash of the machine’s controller, which clears its memory', 'A batch of scrap that was written off', 'A counter rollover the cleaning step must handle', 'A shift change that resets the counter'],
+          options: ['A crash of the machine’s controller, which clears its memory', 'A network error that sends the counter value empty', 'A counter rollover the cleaning step must handle', 'A shift change that resets the counter'],
           answer: 'A counter rollover the cleaning step must handle',
           why: '65,535 is the maximum of a 16-bit counter; it rolls over to 0 and the data must stitch it together.',
         },
@@ -151,7 +151,7 @@ export default {
       pre: [
         {
           q: 'Operators register stops by hand on an MES terminal. Which stops go missing most often?',
-          options: ['Long breakdowns that need maintenance', 'Planned changeovers between products', 'Stops at the start of a shift', 'Short stops of a few minutes'],
+          options: ['Long stops that need maintenance', 'Planned stops for changeovers between products', 'Stops at the start of a shift', 'Short stops of a few minutes'],
           answer: 'Short stops of a few minutes',
           why: 'Short stops are frequent and feel unimportant, so people skip them, even though together they can cost hours a shift.',
         },
@@ -180,20 +180,20 @@ export default {
           why: '10,000 × 2.0 s = 20,000 s of ideal time; 7 hours = 25,200 s; 20,000 ÷ 25,200 ≈ 79.4%.',
         },
         {
-          q: 'Why does tight traceability matter in a recall?',
-          options: ['It speeds up the root-cause analysis of the defect', 'It limits the recall to the lots with bad material', 'It lets you skip notifying the customers and authorities', 'It moves the liability for the recall to the supplier'],
+          q: 'A supplier reports that one lot of raw material was bad. Why does tight traceability help in the recall?',
+          options: ['It speeds up finding the cause of the bad lot', 'It limits the recall to the lots with bad material', 'It lets you skip notifying the customers and authorities', 'It moves the liability for the recall to the supplier'],
           answer: 'It limits the recall to the lots with bad material',
           why: 'Knowing exactly which lots used which material keeps the recall small and specific.',
         },
         {
           q: 'In the MES, 35% of downtime is booked as “other”. What is the most likely problem?',
-          options: ['Operators are deliberately hiding their stops', 'The machines send the wrong states to the MES system', 'The reason list does not fit what really happens', 'The MES licence limits the number of reason codes'],
+          options: ['Operators are deliberately hiding their stops', 'The machines send the wrong states to the MES system', 'The reason list does not fit what really happens', 'The MES supplier limits the number of downtime reasons in the list'],
           answer: 'The reason list does not fit what really happens',
           why: 'When people cannot find their reason quickly, they pick “other”; fix the list together with operators.',
         },
         {
           q: 'Where should the ideal cycle time in the MES come from?',
-          options: ['The nameplate or best demonstrated machine rate', 'The standard cycle time used in the cost price', 'The average cycle time measured over last year', 'The planner’s estimate, agreed with the line leader'],
+          options: ['The nameplate or best demonstrated machine rate', 'The standard cycle time used in the cost price', 'The average cycle time measured over last year', 'The planner’s cycle time, agreed with the line leader'],
           answer: 'The nameplate or best demonstrated machine rate',
           why: 'Any slower ideal hides speed loss inside a flattering performance rate.',
         },
@@ -224,7 +224,7 @@ export default {
       pre: [
         {
           q: 'A plant’s analysts spend two days every month correcting MES data in Excel before the monthly report. What is the main weakness of this approach?',
-          options: ['Excel cannot handle the data volumes that an MES produces', 'The analysts are not allowed to change data from the MES', 'The monthly report then always reaches managers two days late', 'The same errors return because nothing changes at the source'],
+          options: ['Excel cannot handle the data volumes that an MES produces', 'The analysts are not allowed to change data from the MES', 'The monthly report then reaches managers two days late', 'The same errors return because nothing changes at the source'],
           answer: 'The same errors return because nothing changes at the source',
           why: 'Correcting downstream hides the cause. The errors are made again next month, and every new report needs the same corrections.',
         },
@@ -253,8 +253,8 @@ export default {
           why: '0.96 × 0.94 × 0.90 ≈ 0.812, so about 81.2%: weaker than any single check.',
         },
         {
-          q: 'What does a data quality scorecard show?',
-          options: ['The number of support tickets raised about the MES this month', 'Pass rates of the quality rules, next to the report', 'A list of every Power BI report and who has opened it', 'How many users opened each report in the past month'],
+          q: 'A manager doubts whether he can trust a Power BI report. What does the data quality scorecard show him?',
+          options: ['The number of support tickets raised about the MES this month', 'Pass rates of the quality rules, next to the report', 'A list of the Power BI reports and who has opened them', 'How often the report was refreshed in the past month'],
           answer: 'Pass rates of the quality rules, next to the report',
           why: 'Users see how far to trust a report, and owners see which rule needs work.',
         },
@@ -266,7 +266,7 @@ export default {
         },
         {
           q: 'A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?',
-          options: ['A freshness check: has the value changed lately?', 'A range check: is the value between its limits?', 'A format check: is the value stored as a number?', 'A uniqueness check: is each row recorded once?'],
+          options: ['A freshness check: has the value changed lately?', 'A range check: is the value between its limits?', 'A format check: is the value stored as a number?', 'A uniqueness check: is no row recorded twice?'],
           answer: 'A freshness check: has the value changed lately?',
           why: 'A frozen value is valid and in range; only a check on change over time spots it.',
         },
@@ -297,7 +297,7 @@ export default {
       pre: [
         {
           q: 'A plant dashboard has 24 tiles with gauges, 3D pie charts and the company logo. The plant manager looks at it for a few seconds each morning. What does he most likely take away?',
-          options: ['Little: the key numbers drown in the rest', 'Everything, because all the numbers are shown', 'Only the trends, because gauges show history', 'The exact OEE per line, compared with last month'],
+          options: ['Little: the key numbers drown in the rest', 'A lot, because the tiles give a complete picture of the plant', 'The trends, because gauges show history', 'The exact OEE per line, compared with last month'],
           answer: 'Little: the key numbers drown in the rest',
           why: 'In a few seconds nobody reads 24 tiles. Without a clear focus, the numbers that matter disappear.',
         },
@@ -337,7 +337,7 @@ export default {
         },
         {
           q: 'According to Few, what is a dashboard mainly for?',
-          options: ['Exploring data in depth to find new causes of losses', 'Monitoring the key numbers at a glance', 'Storing every KPI the plant has ever defined', 'Replacing the daily meeting on the shop floor'],
+          options: ['Exploring data in depth to find new causes of losses', 'Monitoring the key numbers at a glance', 'Storing the plant’s KPIs so they can be found again later', 'Replacing the daily meeting on the shop floor'],
           answer: 'Monitoring the key numbers at a glance',
           why: 'Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports.',
         },
@@ -369,7 +369,7 @@ export default {
       pre: [
         {
           q: 'Line A ran 10 planned hours at 90% OEE, line B 90 planned hours at 60% OEE. A Power BI card averages the two percentages and shows 75%. What is wrong?',
-          options: ['Nothing: the average of the two lines is 75%', 'Line B ran far longer, so it should weigh more', 'OEE must never be combined across different lines', 'Power BI rounds percentages to the nearest five'],
+          options: ['Nothing: the average of the two lines is 75%', 'Line B ran far longer, so it should weigh more', 'OEE per line cannot be combined into one number for the plant', 'The OEE should have been shown as the median of the two lines'],
           answer: 'Line B ran far longer, so it should weigh more',
           why: 'Weighted by planned time the plant OEE is (9 + 54) ÷ 100 = 63%, not 75%.',
         },
@@ -397,13 +397,13 @@ export default {
         },
         {
           q: 'What is the difference between a measure and a calculated column in Power BI?',
-          options: ['A measure follows the filter; a column is fixed per row', 'A measure is stored on disk; a column is calculated on screen', 'A measure works only in Excel; a column only in Power BI', 'A measure needs a Premium licence; a column works with Pro'],
+          options: ['A measure follows the filter; a column is fixed per row', 'A measure is stored on disk; a column is calculated on screen', 'A measure is for text; a column is for numbers', 'A measure needs a Premium licence; a column works with Pro'],
           answer: 'A measure follows the filter; a column is fixed per row',
           why: 'A measure is calculated for whatever you filter on; a calculated column is fixed per row when the data load.',
         },
         {
           q: 'A Pro workspace refreshes at 06:00. At 15:00 the production manager calls the report “live”. What do you tell him?',
-          options: ['It is live, because Power BI streams all data', 'It shows yesterday, because Pro refreshes once a day', 'It is live only for the lines with a gateway', 'It shows the 06:00 state, the last refresh'],
+          options: ['It is live, because Power BI streams the data', 'It shows yesterday, because Pro refreshes once a day', 'It is live for the lines with a gateway', 'It shows the 06:00 state, the last refresh'],
           answer: 'It shows the 06:00 state, the last refresh',
           why: 'A scheduled refresh copies the data at set times; between refreshes the report does not change.',
         },
@@ -470,8 +470,8 @@ export default {
           why: '3,360 ÷ 7 = 480 parts an hour. Breaks are left out, so the target per hour is honest.',
         },
         {
-          q: 'What belongs on a tier-1 screen at the line?',
-          options: ['A monthly Pareto of losses for the whole plant', 'OEE trends per week for the past half year', 'Plan versus actual for this hour, and the gap', 'A drill-down from plant level to each machine'],
+          q: 'A team designs a tier-1 screen that will hang at the line. Which overview belongs on it?',
+          options: ['A monthly Pareto of losses for the whole plant', 'OEE trends per week for the past half year', 'Plan versus actual for this hour, and the gap', 'A drill-down from plant level to the individual machines'],
           answer: 'Plan versus actual for this hour, and the gap',
           why: 'Tier 1 acts within the shift, so it needs this hour, not trends or the whole plant.',
         },
@@ -482,9 +482,9 @@ export default {
           why: 'Roughly 1 in 12 men has a red-green colour vision deficiency; add a symbol or text.',
         },
         {
-          q: 'What is an andon?',
-          options: ['A board that shows the plan for each shift', 'A signal for help when something is wrong', 'A Japanese name for a management report', 'A meeting held at the line at the start of each shift'],
-          answer: 'A signal for help when something is wrong',
+          q: 'Above the line hangs a lamp with which an operator shows he needs help. Which tool is that?',
+          options: ['A performance board that shows the plan per shift', 'An andon: a signal to call for help', 'A Pareto: the biggest causes of loss in a row', 'A short meeting at the line when the shift starts'],
+          answer: 'An andon: a signal to call for help',
           why: 'An andon, often a light or a sound, calls for help at once when there is a problem.',
         },
       ],
@@ -514,7 +514,7 @@ export default {
       pre: [
         {
           q: 'A maintenance team receives about 300 automatic e-mail alerts a week from the data platform. After a month, what usually happens?',
-          options: ['Every alert is handled within the hour', 'The team asks for more types of alerts to be added', 'People filter them into a folder and stop reading', 'The number of breakdowns drops sharply'],
+          options: ['The alerts are handled within the hour', 'The team asks for more types of alerts to be added', 'People filter them into a folder and stop reading', 'The number of breakdowns in the plant drops sharply'],
           answer: 'People filter them into a folder and stop reading',
           why: 'Too many alerts teach people to ignore them, including the one that matters.',
         },
@@ -543,14 +543,14 @@ export default {
           why: '3 × 7 = 21 shifts; 1,260 ÷ 21 = 60 alerts a shift, far too many to read.',
         },
         {
-          q: 'What makes an alert actionable?',
-          options: ['It is sent to as many people on the list as possible', 'It uses red text and a loud sound', 'It shows a KPI compared with its target for the shift', 'Someone can and must do something about it now'],
+          q: 'A system sends a message to the maintenance team. When is that an alert that really calls for action?',
+          options: ['It goes to as many people on the list as possible at once', 'It is marked red and sounds loud on the line screen', 'It shows a KPI compared with its target', 'Someone can and must do something about it now'],
           answer: 'Someone can and must do something about it now',
           why: 'An alert nobody can act on is information; it belongs on a dashboard.',
         },
         {
-          q: 'Where should an alert threshold usually come from?',
-          options: ['The yearly target for the KPI concerned', 'The process’s own normal variation', 'The best value ever recorded on the line', 'The value the supplier advises in the manual'],
+          q: 'The team is setting the threshold for a new alert. Where should that value usually come from?',
+          options: ['The target management has set for the threshold', 'The process’s own normal variation', 'The best value ever recorded on the line', 'The value the supplier advises in the manual'],
           answer: 'The process’s own normal variation',
           why: 'Normal variation shows when something has really changed; a target only says where you want to be.',
         },
@@ -615,7 +615,7 @@ export default {
         },
         {
           q: 'Where are time-stamped process values, such as temperatures every second, usually stored?',
-          options: ['In a historian fed by SCADA', 'In the ERP system', 'In the PLC’s memory, for years', 'In the MES order record'],
+          options: ['In a historian fed by SCADA', 'In the ERP system', 'In the PLC itself, where the values stay stored', 'In the MES order record'],
           answer: 'In a historian fed by SCADA',
           why: 'A historian is built to store large volumes of time-series data from the control layer.',
         },
@@ -627,7 +627,7 @@ export default {
         },
         {
           q: 'A data project wants to read signals directly from a machine’s PLC. Who must be involved first?',
-          options: ['Only the IT helpdesk, which manages the network', 'The controls engineer or OEM, and OT security', 'The ERP key user who books the production orders', 'Nobody, because reading data cannot affect a machine'],
+          options: ['The IT helpdesk, which manages the network of the machines', 'The controls engineer or OEM, and OT security', 'The ERP key user, who has the machines set up in the system', 'The supplier of the data platform, who knows the signals'],
           answer: 'The controls engineer or OEM, and OT security',
           why: 'They own the PLC and the network; a careless connection can load the PLC or open a security hole.',
         },
@@ -659,7 +659,7 @@ export default {
       pre: [
         {
           q: 'A plant manager says the Power BI report is “live”. The MES exports once a night and Power BI refreshes at 06:00. What does the report really show at 14:00?',
-          options: ['Everything up to a few minutes ago', 'The data up to last night’s export', 'Only what happened since 06:00 today', 'The data of the previous whole week'],
+          options: ['The data in the report as of a few minutes ago', 'The data up to last night’s export', 'The data that came in since the 06:00 refresh', 'The data of the previous whole week'],
           answer: 'The data up to last night’s export',
           why: 'Data are only as fresh as the export at the start of the chain: a nightly export means last night’s state, whatever time the report refreshes.',
         },
@@ -687,7 +687,7 @@ export default {
         },
         {
           q: 'What is the main advantage of ELT over ETL?',
-          options: ['It needs no storage, because data stay in the source', 'It only works with servers inside the plant itself', 'It cleans all data before they are stored anywhere', 'Raw data stay, so you can redo a transformation'],
+          options: ['It needs no storage, because data stay in the source', 'It does not need to transform the data before reports use them', 'It cleans the data before they are stored anywhere', 'Raw data stay, so you can redo a transformation'],
           answer: 'Raw data stay, so you can redo a transformation',
           why: 'Loading raw data first keeps the original, so a changed definition can be applied to the whole history.',
         },
@@ -699,7 +699,7 @@ export default {
         },
         {
           q: 'What does data lineage tell you?',
-          options: ['Where a number came from and what was done to it', 'Who is allowed to see which report in Power BI', 'How long the data platform takes to refresh', 'How many rows each table in the data warehouse holds'],
+          options: ['Where a number came from and what was done to it', 'Who is allowed to see which report in Power BI', 'How long the data platform takes to refresh', 'How many rows the tables in the data warehouse hold'],
           answer: 'Where a number came from and what was done to it',
           why: 'Lineage traces a number from source to screen, so you can find where it went wrong.',
         },
@@ -731,7 +731,7 @@ export default {
       pre: [
         {
           q: 'After an MES update, a field was renamed and the OEE report showed zero for three days. Nobody felt responsible. What was missing?',
-          options: ['An agreement on the interface and its owner', 'A faster refresh schedule in Power BI for the OEE page', 'A second MES running alongside as a backup system', 'More filters and drill-downs on the OEE report itself'],
+          options: ['An agreement on the interface and its owner', 'A faster refresh of the OEE report', 'A second MES running alongside as a backup for the OEE report', 'More filters and drill-downs on the OEE report itself'],
           answer: 'An agreement on the interface and its owner',
           why: 'Without an owner and agreed rules for changes, any update can silently break the reports that depend on it.',
         },
@@ -766,8 +766,8 @@ export default {
           why: 'The owner is accountable, the custodian runs the systems, the steward does the daily care.',
         },
         {
-          q: 'What does a data contract fix between the producer and the users of data?',
-          options: ['The price that users pay the IT department for each report', 'Fields, meaning, freshness and how changes are announced', 'The Power BI licences and access rights each user is given', 'The servers on which the data are stored'],
+          q: 'The producer and the users of a dataset agree a data contract. What do they write down in it?',
+          options: ['The price users pay the IT department per report', 'Fields, meaning, freshness and how changes are announced', 'The Power BI licences and access rights of the users', 'The servers on which the data are stored'],
           answer: 'Fields, meaning, freshness and how changes are announced',
           why: 'It is the written specification of an interface, so changes no longer break reports silently.',
         },
@@ -840,14 +840,14 @@ export default {
           why: 'Freed capacity on a non-bottleneck is not money until a cost goes away or a sale is added.',
         },
         {
-          q: 'What makes a pilot useful for a scale-up decision?',
-          options: ['Choosing the easiest machine so it surely succeeds', 'Leaving the end date open so it can grow', 'A baseline and success criteria agreed up front', 'Using a separate test network that won’t be used later'],
+          q: 'After three months management must decide whether a pilot is scaled up. What makes the pilot usable for that?',
+          options: ['Choosing the easiest machine so the pilot surely succeeds', 'Leaving the end date open so the pilot can grow', 'A baseline and success criteria agreed up front', 'Using a separate test network that won’t be used later'],
           answer: 'A baseline and success criteria agreed up front',
           why: 'Without a baseline and agreed criteria, every pilot can be called a success and nothing gets decided.',
         },
         {
-          q: 'Which is sound OT security practice for a machine-data project?',
-          options: ['Segment the network and send data out through a DMZ', 'Give each PLC a 4G router for remote access', 'Put PLCs on the office network so IT can manage them', 'Turn off PLC passwords to simplify integration'],
+          q: 'A machine-data project wants to get data from the PLCs into the cloud. Which OT security approach is sound?',
+          options: ['Segment the network and send data out through a DMZ', 'Give the PLCs a 4G router for remote access', 'Put PLCs on the office network so IT can manage them', 'Turn off PLC passwords to simplify integration'],
           answer: 'Segment the network and send data out through a DMZ',
           why: 'Zones and a DMZ keep control systems apart from the office network and the internet.',
         },
@@ -919,7 +919,7 @@ export default {
         },
         {
           q: 'Under the EU AI Act, which plant use is most likely high-risk?',
-          options: ['Predicting scrap from machine settings', 'AI ranking operators on performance', 'Detecting anomalies in compressor vibration', 'Forecasting the plant’s energy use for next week'],
+          options: ['Predicting scrap from machine settings', 'AI ranking operators on performance', 'Flagging unusual machine behaviour from sensor data', 'Forecasting the plant’s energy use for next week'],
           answer: 'AI ranking operators on performance',
           why: 'AI used to evaluate or monitor workers is listed as high-risk; process and machine uses mostly are not.',
         },
@@ -979,18 +979,18 @@ export default {
         },
         {
           q: 'Why does anomaly detection suit plants where failures are rare?',
-          options: ['It needs a large set of past failures to learn from', 'It learns what normal looks like, not failures', 'It replaces all the separate sensors with one camera', 'It only works on brand-new machines'],
+          options: ['It needs a large set of past failures to learn from', 'It learns what normal looks like, not failures', 'It gives the cause of the failure too, so the technician knows what to do', 'It works once the machine has a digital twin'],
           answer: 'It learns what normal looks like, not failures',
           why: 'Normal data are plentiful; failure data are not. Anomaly detection only needs the first.',
         },
         {
           q: 'A model flags a bearing fault three days ahead. The spare bearing takes two weeks to arrive. What does that tell you?',
-          options: ['The model is perfect and needs no change', 'The bearing should be replaced at once', 'The sensor should sample far more slowly to save data', 'It warns too late to plan the repair'],
+          options: ['The model is perfect and needs no change', 'The bearing fault must be repaired right now', 'The model must be retrained more often on new bearing data', 'It warns too late to plan the repair'],
           answer: 'It warns too late to plan the repair',
           why: 'Warning time must exceed the time to get parts and plan the job; otherwise keep a spare or warn earlier.',
         },
         {
-          q: 'Which strategy services a machine when a measured condition crosses a limit?',
+          q: 'Which maintenance strategy acts when vibration passes a set limit?',
           options: ['Condition-based maintenance', 'Preventive maintenance at fixed intervals', 'Reactive maintenance after a breakdown', 'Run-to-failure maintenance'],
           answer: 'Condition-based maintenance',
           why: 'Condition-based maintenance acts on a measured condition, such as vibration over a limit.',
@@ -1053,21 +1053,21 @@ export default {
           why: '20,000 × 99.5% = 19,900 good parts × 1% = 199, against 98 real defects caught.',
         },
         {
-          q: 'Which inspection task suits rule-based vision better than AI?',
-          options: ['Checking that a bore diameter is within tolerance', 'Spotting irregular scratches on brushed steel', 'Judging whether the look of a wood grain is right', 'Finding unusual stains on woven textile rolls'],
+          q: 'A plant wants to automate an inspection task. Which task suits rule-based vision better than AI?',
+          options: ['Checking that a bore diameter is within tolerance', 'Spotting irregular scratches on brushed steel', 'Inspection of whether the wood grain looks attractive enough', 'Finding stains and other unusual defects on woven textile rolls'],
           answer: 'Checking that a bore diameter is within tolerance',
           why: 'Measurable features with clear limits are what fixed rules do precisely and explainably.',
         },
         {
-          q: 'Why is “accuracy” a weak measure for an inspection system?',
-          options: ['It is hard to calculate without special software', 'Suppliers are not allowed to publish it in Europe', 'It ignores the speed of the line and the cycle time', 'With rare defects, passing everything scores high'],
+          q: 'A supplier quotes 99% accuracy for his inspection system. Why is that a weak measure?',
+          options: ['It is hard to calculate without special software', 'It says nothing about the cost per inspected part', 'It says nothing about how fast the system judges a part', 'With rare defects, passing everything scores high'],
           answer: 'With rare defects, passing everything scores high',
           why: 'With low defect rates, accuracy hides how many defects escape; you need escape and false-reject rates separately.',
         },
         {
-          q: 'What does running a vision system in shadow mode mean?',
-          options: ['Testing it only at night, when the line runs slowly', 'It judges real parts; nobody acts on its verdict', 'Running it with the lights off to test the camera', 'Using it only on parts that inspectors already rejected'],
-          answer: 'It judges real parts; nobody acts on its verdict',
+          q: 'A supplier proposes running the vision system in shadow mode on the line first. What happens to its verdicts?',
+          options: ['It is tested at night, when the line runs slowly', 'It judges real parts, but nobody acts on the result', 'It judges photos of old parts on a separate test computer', 'It judges the parts that inspectors have already rejected'],
+          answer: 'It judges real parts, but nobody acts on the result',
           why: 'Shadow mode compares the system with the existing inspection on real production without risking escapes.',
         },
       ],
@@ -1128,20 +1128,20 @@ export default {
         },
         {
           q: 'When does a discrete-event simulation add most over a spreadsheet?',
-          options: ['When the line has one machine running at a fixed rate', 'When the board needs a convincing picture of the new line', 'When breakdowns, buffers and other variation drive output', 'When there are no data at all about the current line'],
+          options: ['When the line has one machine running at a fixed rate', 'When the board needs a convincing picture of the new line', 'When breakdowns, buffers and other variation drive output', 'When there are no data about the current line'],
           answer: 'When breakdowns, buffers and other variation drive output',
           why: 'Spreadsheets use averages; DES captures blocking, starving and queues caused by variability.',
         },
         {
           q: 'How do you know a simulation model can be trusted for a new scenario?',
-          options: ['Fed with today’s data, it matches today’s output', 'It has a detailed 3D animation of every machine', 'It was built in a well-known simulation package', 'The supplier has already used it at other plants'],
+          options: ['Fed with today’s data, it matches today’s output', 'It has a detailed 3D animation of the machines', 'It was built in a well-known simulation package', 'The supplier has already used it at other plants'],
           answer: 'Fed with today’s data, it matches today’s output',
           why: 'Validation against current reality, within a few percent, is the basis for trusting what-if scenarios.',
         },
         {
-          q: 'What is virtual commissioning?',
-          options: ['Signing off a finished project remotely, by video', 'Simulating the energy use of the whole factory', 'Training operators with VR glasses before start-up', 'Testing PLC code on a simulated machine first'],
-          answer: 'Testing PLC code on a simulated machine first',
+          q: 'A line builder says he uses virtual commissioning for the new line. What does his team do before the machines are there?',
+          options: ['Have the customer sign off the handover of the new line remotely, by video', 'Simulate the energy use of the new line', 'Train operators with VR glasses on the new machines', 'Test the PLC code on a simulated machine'],
+          answer: 'Test the PLC code on a simulated machine',
           why: 'It finds logic errors before the real machine is ready and shortens start-up on site.',
         },
       ],
