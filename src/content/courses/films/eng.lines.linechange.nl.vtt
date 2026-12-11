@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.824 --> 00:00:04.052
+Een omstelling heeft twee helften, software en hardware.
+
+2
+00:00:04.776 --> 00:00:06.634
+Eerst kijken we wat er in elke helft zit.
+
+3
+00:00:07.331 --> 00:00:10.129
+Daarna halen we met SMED minuten uit een gefilmde omstelling.
+
+4
+00:00:11.427 --> 00:00:14.248
+Op een geautomatiseerde lijn heeft omstellen twee helften.
+
+5
+00:00:14.922 --> 00:00:16.605
+De softwarehelft is het recept (recipe).
+
+6
+00:00:17.306 --> 00:00:20.882
+Een opgeslagen set instellingen per variant in de PLC,
+
+7
+00:00:21.207 --> 00:00:24.516
+zoals snelheden, posities en robotprogramma’s.
+
+8
+00:00:25.510 --> 00:00:27.704
+Een verkeerd recept is een klassieke fout.
+
+9
+00:00:28.401 --> 00:00:31.630
+Dus scant de operator de order, en laadt de machine het juiste.
+
+10
+00:00:32.600 --> 00:00:34.365
+De hardwarehelft is het formaatdeel (change part).
+
+11
+00:00:35.049 --> 00:00:38.672
+Een onderdeel dat per variant verschilt, zoals deze grijpervingers.
+
+12
+00:00:39.663 --> 00:00:42.449
+Goede formaatdelen zijn gemerkt en zitten op paspennen,
+
+13
+00:00:42.717 --> 00:00:44.470
+zodat ze zonder bijstellen goed zitten.
+
+14
+00:00:45.181 --> 00:00:47.642
+Ze gebruiken snelspanners in plaats van bouten.
+
+15
+00:00:48.329 --> 00:00:49.444
+Ze staan klaar op een kar.
+
+16
+00:00:50.713 --> 00:00:52.849
+Film een omstelling van 50 minuten.
+
+17
+00:00:53.557 --> 00:00:57.260
+15 minuten zoeken, 20 minuten 6 formaatdelen wisselen,
+
+18
+00:00:57.597 --> 00:00:59.873
+en 15 minuten bijstellen en proefdraaien.
+
+19
+00:01:00.805 --> 00:01:03.162
+Met SMED splits je intern werk (internal work) van extern werk (external work).
+
+20
+00:01:03.860 --> 00:01:06.089
+Intern werk kan alleen als de lijn stilstaat.
+
+21
+00:01:06.783 --> 00:01:08.536
+Extern werk kan terwijl hij nog draait.
+
+22
+00:01:09.519 --> 00:01:11.539
+Haal het externe werk uit de stilstand.
+
+23
+00:01:12.239 --> 00:01:15.896
+Zoeken is extern werk, dus zet de delen vóór de stop klaar op de kar.
+
+24
+00:01:16.580 --> 00:01:19.831
+Zonder het zoeken blijft er 35 van de 50 minuten over.
+
+25
+00:01:20.513 --> 00:01:21.500
+De rest stroomlijn je.
+
+26
+00:01:22.479 --> 00:01:27.298
+Paspennen en snelspanners brengen wisselen naar 10 minuten, en bijstellen naar 5.
+
+27
+00:01:27.976 --> 00:01:28.940
+Samen 15.
+
+28
+00:01:29.637 --> 00:01:32.505
+Bij twee omstellingen per dienst wint de lijn 70 minuten.
+
+29
+00:01:33.780 --> 00:01:36.845
+Automatisering kan formaatdelen helemaal overbodig maken.
+
+30
+00:01:37.509 --> 00:01:41.712
+Een servo-as, een as met een motor die naar een positie uit het recept rijdt,
+
+31
+00:01:41.956 --> 00:01:44.325
+zet zelf een geleiderbreedte of een grijperslag.
+
+32
+00:01:45.040 --> 00:01:47.904
+Dat kost vooraf meer en loont als er vaak omgesteld wordt.
+
+33
+00:01:48.618 --> 00:01:51.950
+Omstellen is dan een recept laden plus een check op het eerste product,
+
+34
+00:01:52.206 --> 00:01:53.866
+een paar minuten in plaats van een uur.

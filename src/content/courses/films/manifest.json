@@ -1695,6 +1695,31 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.pokayoke.en.vtt"
       }
+    },
+    "eng.lines.linechange": {
+      "poster": "src/content/courses/films/eng.lines.linechange.jpg",
+      "nl": {
+        "dur": 115.5,
+        "bytes": 2780921,
+        "scenes": [
+          0,
+          10.99,
+          50.29,
+          93.36
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linechange.nl.vtt"
+      },
+      "en": {
+        "dur": 122.6,
+        "bytes": 2912041,
+        "scenes": [
+          0,
+          11.47,
+          50.07,
+          98.56
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linechange.en.vtt"
+      }
     }
   }
 }
