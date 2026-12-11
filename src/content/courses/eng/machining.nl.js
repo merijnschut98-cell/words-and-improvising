@@ -582,7 +582,7 @@ export default {
     {
       id: 'eng.machining.drill',
       gist: 'Een spiraalboor maakt goedkope maar onnauwkeurige gaten, een paar honderdsten te groot; lees op de tekening welk gat het moet zijn.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.drill',
       figure: 'eng.machining.drill',
       title: 'Boren: de basis',
       pre: [
@@ -654,7 +654,7 @@ export default {
     {
       id: 'eng.machining.holes',
       gist: 'Een passend gat krijgt een ISO 286-code zoals H7 (bij Ø10: 0 tot +0,015 mm); boor iets te klein en ruim of kotter op maat.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.holes',
       figure: 'eng.machining.drill',
       title: 'Gaten op maat: ruimen, tappen, kotteren',
       pre: [
@@ -726,7 +726,7 @@ export default {
     {
       id: 'eng.machining.deephole',
       gist: 'Boven zo’n 3 tot 5 × D draait diep boren om spaanafvoer; onder meer pikken, koeling door de spil en een kanonboor lossen dat op.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.deephole',
       figure: 'eng.machining.drill',
       title: 'Diep boren: spanen eruit krijgen',
       pre: [
@@ -798,8 +798,11 @@ export default {
     {
       id: 'eng.machining.holequality',
       gist: 'Een gat met de goede maat kan op de verkeerde plek zitten; positie is een diameter, dus check of de CMM diameter of straal rapporteert.',
-      film: 'eng.machining.drilling',
       figure: 'eng.machining.drill',
+      pictures: [
+        { id: 'eng.machining.holequality.position', after: 1, alt: 'Dezelfde verschuiving als afstand en als positie: 0,03 en 0,04 mm is een afstand van 0,05 mm en positie 0,10; een afstand van 0,06 mm is positie 0,12.' },
+        { id: 'eng.machining.holequality.causes', after: 2, alt: 'Oorzaken van een verschoven positie: een boor die wegloopt, een grote uitsteeklengte, een mal die niet goed positioneert, een verkeerde offset en een machine die opwarmt.' },
+      ],
       title: 'Gatkwaliteit: positie en haaksheid',
       pre: [
         {

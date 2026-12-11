@@ -1,4 +1,4 @@
-// The stage of the film "Boren / Drilling": a pure function of (scene, u).
+// The stage library of the drilling films: a pure function of (scene, u), shared by the lesson films of this family.
 // Inlined into the page after the anatomy kit (iso-kit functions in scope, the
 // lathe module as G) and a preamble from build.mjs that defines P (projection),
 // C (world constants), CAM (one camera move per scene), W and H.
@@ -623,7 +623,7 @@ const STAGE = (() => {
     fade(E.mag, magOn);
   }
 
-  function render(si, u) {
+  function renderScene(si, u) {
     if (si !== shown) {
       shown = si;
       for (const k of ALL) show(E[k], VIS[si].includes(k));
@@ -633,5 +633,30 @@ const STAGE = (() => {
     else renderMeasure(si, u);
   }
 
-  return { render };
-})();
+  // ------------------------------------------------------------ the film's own cards (film split): language, beats and a HUD card
+  // Each film draws its cards in its own stage.js with cardSvg; every label there is tr('nl', 'en', width) so the label fit measures it.
+  const EN = document.documentElement.getAttribute('lang') === 'en';
+  const tr = (nl, en) => (EN ? en : nl);
+  const FILM = JSON.parse(document.getElementById('film-data').textContent);
+  const FR = FILM.scenes.map((sc) => beatStarts(sc, 'nl').map((x) => x / sc.dur));
+  // which caption beat u falls in, and how far through it (0..1)
+  function beat(i, u) {
+    const fr = FR[i];
+    let k = 0;
+    for (let j = 0; j < fr.length; j++) if (u >= fr[j] - 1e-9) k = j;
+    const end = k + 1 < fr.length ? fr[k + 1] : 1;
+    return { k, p: end > fr[k] ? clamp((u - fr[k]) / (end - fr[k]), 0, 1) : 1 };
+  }
+  const cardText = (x, y, text, size, anchor, cls) => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;
+  // a card at the right of the stage: a title and rows (strings already in the page language); p: 0..1 how far the rows have come in
+  function cardSvg(title, rows, p, o = {}) {
+    const x = o.x === undefined ? 288 : o.x;
+    const y = o.y === undefined ? 44 : o.y;
+    const w = o.w || 340;
+    const h = 52 + 30 * rows.length;
+    const lines = rows.map((s, i) => {
+      const a = span(p, i * 0.12, i * 0.12 + 0.1);
+      return a <= 0.001 ? '' : `<g style="opacity:${a.toFixed(2)}">${cardText(x + 16, y + 74 + 30 * i, s, 20, 'start', 'fp-small')}</g>`;
+    }).join('');
+    return `<rect class="fp-card" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>${cardText(x + 16, y + 34, title, 22, 'start', 'fp-label')}${lines}`;
+  }

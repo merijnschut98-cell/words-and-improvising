@@ -582,7 +582,7 @@ export default {
     {
       id: 'eng.machining.drill',
       gist: 'A twist drill makes cheap but imprecise holes, a few hundredths oversize; read the drawing for what kind of hole is wanted.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.drill',
       figure: 'eng.machining.drill',
       title: 'Drilling: the basics',
       pre: [
@@ -654,7 +654,7 @@ export default {
     {
       id: 'eng.machining.holes',
       gist: 'A fitted hole gets an ISO 286 code such as H7 (at Ø10: 0 to +0.015 mm); drill slightly undersize, then ream or bore.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.holes',
       figure: 'eng.machining.drill',
       title: 'Holes to size: reaming, tapping, boring',
       pre: [
@@ -726,7 +726,7 @@ export default {
     {
       id: 'eng.machining.deephole',
       gist: 'Beyond about 3 to 5 × D, deep drilling is about chip evacuation; among others, peck drilling, through-spindle coolant and a gun drill solve it.',
-      film: 'eng.machining.drilling',
+      film: 'eng.machining.deephole',
       figure: 'eng.machining.drill',
       title: 'Deep-hole drilling: getting the chips out',
       pre: [
@@ -798,8 +798,11 @@ export default {
     {
       id: 'eng.machining.holequality',
       gist: 'A hole of the right size can sit in the wrong place; position is a diameter, so check whether the CMM reports diameter or radius.',
-      film: 'eng.machining.drilling',
       figure: 'eng.machining.drill',
+      pictures: [
+        { id: 'eng.machining.holequality.position', after: 1, alt: 'The same shift as distance and position: 0.03 and 0.04 mm is a distance of 0.05 mm and position 0.10; a distance of 0.06 mm is position 0.12.' },
+        { id: 'eng.machining.holequality.causes', after: 2, alt: 'Causes of a shifted position: a drill that wanders, a big overhang, a fixture that does not locate well, a wrong offset and a machine warming up.' },
+      ],
       title: 'Hole quality: position and perpendicularity',
       pre: [
         {

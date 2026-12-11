@@ -37,39 +37,6 @@
         "vtt": "src/content/courses/films/eng.moulding.setting.en.vtt"
       }
     },
-    "eng.machining.drilling": {
-      "poster": "src/content/courses/films/eng.machining.drilling.jpg",
-      "nl": {
-        "dur": 233,
-        "bytes": 4590412,
-        "scenes": [
-          0,
-          39.86,
-          58.32,
-          88.49,
-          118.88,
-          162.91,
-          176.88,
-          212.75
-        ],
-        "vtt": "src/content/courses/films/eng.machining.drilling.nl.vtt"
-      },
-      "en": {
-        "dur": 269.9,
-        "bytes": 5195489,
-        "scenes": [
-          0,
-          46.75,
-          67.39,
-          103.37,
-          137.1,
-          186.28,
-          200.91,
-          244.56
-        ],
-        "vtt": "src/content/courses/films/eng.machining.drilling.en.vtt"
-      }
-    },
     "eng.machining.tooling": {
       "poster": "src/content/courses/films/eng.machining.tooling.jpg",
       "nl": {
