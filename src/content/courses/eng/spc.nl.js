@@ -696,7 +696,7 @@ export default {
         },
         {
           q: 'Een gecentreerd proces met normaal verdeelde data heeft Cpk 1,33. Hoeveel onderdelen per miljoen vallen er ongeveer buiten spec?',
-          options: ['Zo’n 2.700 ppm', 'Zo’n 63 ppm', 'Zo’n 0,6 ppm', 'Zo’n 32 ppm'],
+          options: ['Zo’n 2.700 ppm', 'Zo’n 63 ppm', 'Zo’n 0,6 ppm', 'Zo’n 630 ppm'],
           answer: 'Zo’n 63 ppm',
           why: 'Cpk 1,33 betekent 4 sigma tot elke grens; zo’n 32 ppm per kant, 63 in totaal.',
         },

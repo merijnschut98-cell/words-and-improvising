@@ -769,7 +769,7 @@ export default {
         },
         {
           q: 'Een kabelstuk laat bij een test een hoge tan delta zien. Waar wijst dat vooral op?',
-          options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting is slecht gemonteerd', 'De kabel is recent zwaar overbelast geweest'],
+          options: ['Er zit één slechte mof op een bekende plek', 'De isolatie als geheel is nat of aangetast', 'Een eindsluiting is slecht gemonteerd', 'Het kabelstuk is overbelast en wordt te warm'],
           answer: 'De isolatie als geheel is nat of aangetast',
           why: 'Tan delta meet verliezen over de hele isolatie; losse zwakke plekken vind je met PD.',
         },

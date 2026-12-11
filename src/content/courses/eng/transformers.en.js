@@ -769,7 +769,7 @@ export default {
         },
         {
           q: 'A cable section shows a high tan delta in a test. What does that mainly point to?',
-          options: ['There is one bad joint at a known spot', 'The insulation as a whole is wet or degraded', 'A termination was fitted badly', 'The cable was heavily overloaded recently'],
+          options: ['There is one bad joint at a known spot', 'The insulation as a whole is wet or degraded', 'A termination was fitted badly', 'The cable section is overloaded and runs too hot'],
           answer: 'The insulation as a whole is wet or degraded',
           why: 'Tan delta measures losses over the whole insulation; single weak spots are found with PD.',
         },

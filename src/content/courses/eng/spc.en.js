@@ -696,7 +696,7 @@ export default {
         },
         {
           q: 'A centred process with normally distributed data has Cpk 1.33. Roughly how many parts per million fall outside the spec?',
-          options: ['About 2,700 ppm', 'About 63 ppm', 'About 0.6 ppm', 'About 32 ppm'],
+          options: ['About 2,700 ppm', 'About 63 ppm', 'About 0.6 ppm', 'About 630 ppm'],
           answer: 'About 63 ppm',
           why: 'Cpk 1.33 means 4 sigma to each limit; about 32 ppm per side, 63 in total.',
         },
