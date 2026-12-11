@@ -438,4 +438,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Lesson question lint: eng.flow, eng.cost | sonnet | 32 | 8.9 min | 190k | 140 → 0 findings; merged after review |
 | 2026-12-11 | Review: lint eng.flow, eng.cost | sonnet | 18 | 4.8 min | 147k | merge after 6 fixes (stem copied a bank item, defensible distractors, key length, nl/en gap) |
 | 2026-12-11 | Lesson question lint: eng.transformers, eng.spc | sonnet | 30 | 9.4 min | 195k | 167 → 39 findings (offtopic heuristics left); ~61 questions; merged after review |
-| 2026-12-11 | Review: lint eng.transformers, eng.spc | sonnet | ? | ? | ? | merge after 2 fixes (one-sided ppm figure as near-key, a defensible tan delta distractor) |
+| 2026-12-11 | Review: lint eng.transformers, eng.spc | sonnet | 13 | 2.7 min | 120k | merge after 2 fixes (one-sided ppm figure as near-key, a defensible tan delta distractor) |
+| 2026-12-11 | Unslop UI/UX audit and plan (plan only, no code) | opus | 71 | 10.1 min | 208k | light slop; 6 phases, 7 decisions for Merijn; plan merged |
