@@ -77,7 +77,7 @@ export default {
     {
       id: 'eng.moulding.screw',
       gist: 'The screw melts mainly through friction and meters one shot; too long a residence time in the barrel degrades heat-sensitive plastics.',
-      film: 'eng.moulding.machine',
+      film: 'eng.moulding.screw',
       figure: 'eng.moulding.screw',
       title: 'The screw: melting and dosing',
       pre: [
@@ -148,8 +148,11 @@ export default {
     {
       id: 'eng.moulding.clamp',
       gist: 'A press must pass four checks: clamp force, shot volume, mould fit and opening stroke; a bigger press is not safer.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.clamp.checks', after: 0, alt: 'A table of the four checks before a mould goes on a press, each with its rule of thumb.' },
+        { id: 'eng.moulding.clamp.presses', after: 'example', alt: 'A table of press A against press B: clamp force, maximum shot volume and barrel utilisation.' },
+      ],
       title: 'Choosing the right press',
       pre: [
         {
@@ -222,8 +225,11 @@ export default {
     {
       id: 'eng.moulding.electric',
       gist: 'All-electric presses use less energy per kg than hydraulic ones, but studies differ; measure kWh per kg on your own parts and weigh price too.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.electric.types', after: 0, alt: 'A table of the hydraulic, all-electric and hybrid press and how each drives its movements.' },
+        { id: 'eng.moulding.electric.payback', after: 'example', alt: 'The energy example in three steps: kWh saved, euros per year and the payback in years.' },
+      ],
       title: 'Hydraulic, electric and special presses',
       pre: [
         {

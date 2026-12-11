@@ -77,7 +77,7 @@ export default {
     {
       id: 'eng.moulding.screw',
       gist: 'De schroef smelt vooral door wrijving en doseert één shot; te lange verblijftijd in de cilinder laat warmtegevoelige kunststoffen degraderen.',
-      film: 'eng.moulding.machine',
+      film: 'eng.moulding.screw',
       figure: 'eng.moulding.screw',
       title: 'De schroef: smelten en doseren',
       pre: [
@@ -148,8 +148,11 @@ export default {
     {
       id: 'eng.moulding.clamp',
       gist: 'Een pers moet vier checks halen: sluitkracht, shotvolume, inbouw en openingsslag; een grotere pers is niet veiliger.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.clamp.checks', after: 0, alt: 'Tabel met de vier checks voordat een matrijs op een pers gaat, elk met zijn vuistregel.' },
+        { id: 'eng.moulding.clamp.presses', after: 'example', alt: 'Tabel van pers A tegenover pers B: sluitkracht, maximaal shotvolume en cilinderbenutting.' },
+      ],
       title: 'De juiste pers kiezen',
       pre: [
         {
@@ -222,8 +225,11 @@ export default {
     {
       id: 'eng.moulding.electric',
       gist: 'Elektrische persen verbruiken minder kWh per kg dan hydraulische, maar studies verschillen; meet het op je eigen producten en weeg ook de prijs mee.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.electric.types', after: 0, alt: 'Tabel van de hydraulische, volelektrische en hybride pers en hoe elk zijn bewegingen aandrijft.' },
+        { id: 'eng.moulding.electric.payback', after: 'example', alt: 'Het energievoorbeeld in drie stappen: bespaarde kWh, euro per jaar en de terugverdientijd in jaren.' },
+      ],
       title: 'Hydraulisch, elektrisch en speciale persen',
       pre: [
         {

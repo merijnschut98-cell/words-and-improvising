@@ -10,7 +10,9 @@
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
+    "eng.moulding.machine",
     "eng.moulding.materials",
+    "eng.moulding.screw",
     "eng.switchgear.protection",
     "eng.transformers.principle"
   ]

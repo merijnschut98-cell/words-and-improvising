@@ -270,39 +270,6 @@
         "vtt": "src/content/courses/films/eng.joining.bonding.en.vtt"
       }
     },
-    "eng.moulding.machine": {
-      "poster": "src/content/courses/films/eng.moulding.machine.jpg",
-      "nl": {
-        "dur": 337.8,
-        "bytes": 5889371,
-        "scenes": [
-          0,
-          39.73,
-          72.92,
-          125.47,
-          159.4,
-          198.51,
-          269.03,
-          317.35
-        ],
-        "vtt": "src/content/courses/films/eng.moulding.machine.nl.vtt"
-      },
-      "en": {
-        "dur": 358.7,
-        "bytes": 6241241,
-        "scenes": [
-          0,
-          44.41,
-          79.47,
-          134.58,
-          169.11,
-          213.34,
-          284.59,
-          336.23
-        ],
-        "vtt": "src/content/courses/films/eng.moulding.machine.en.vtt"
-      }
-    },
     "eng.lines.design": {
       "poster": "src/content/courses/films/eng.lines.design.jpg",
       "nl": {
