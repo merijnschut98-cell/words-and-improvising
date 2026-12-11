@@ -101,41 +101,6 @@
         "vtt": "src/content/courses/films/eng.machining.tooling.en.vtt"
       }
     },
-    "eng.joining.bolting": {
-      "poster": "src/content/courses/films/eng.joining.bolting.jpg",
-      "nl": {
-        "dur": 339.9,
-        "bytes": 4733955,
-        "scenes": [
-          0,
-          26.73,
-          67.56,
-          102.46,
-          130.94,
-          155,
-          204.25,
-          250.74,
-          277.34
-        ],
-        "vtt": "src/content/courses/films/eng.joining.bolting.nl.vtt"
-      },
-      "en": {
-        "dur": 355.9,
-        "bytes": 4914082,
-        "scenes": [
-          0,
-          27.16,
-          73.91,
-          112.34,
-          143.65,
-          167.83,
-          215.26,
-          265.3,
-          291.37
-        ],
-        "vtt": "src/content/courses/films/eng.joining.bolting.en.vtt"
-      }
-    },
     "eng.joining.bonding": {
       "poster": "src/content/courses/films/eng.joining.bonding.jpg",
       "nl": {

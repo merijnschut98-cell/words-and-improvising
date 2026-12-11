@@ -879,8 +879,8 @@ export default {
     },
     {
       id: 'eng.joining.bolts',
+      pictures: [{ id: 'eng.joining.bolts.classes', after: 1, alt: 'Tabel met sterkteklasse 8.8 en 10.9 met treksterkte en vloeigrens in MPa.' }],
       gist: 'De sterkteklasse geeft de treksterkte (eerste getal maal 100) en de vloeigrens; een bout bezwijkt in de draad, dus reken je met de spanningsdoorsnede.',
-      film: 'eng.joining.bolting',
       title: 'Bouten en moeren: wat je ziet en wat de cijfers betekenen',
       pre: [
         {
@@ -1022,8 +1022,8 @@ export default {
     },
     {
       id: 'eng.joining.tightening',
+      pictures: [{ id: 'eng.joining.tightening.factors', after: 0, alt: 'Tabel met de aanhaalfactor per methode: moment met geschatte wrijving, moment met gemeten wrijving en moment-hoek.' }],
       gist: 'Hoe indirecter de aandraaimethode, hoe groter de spreiding in voorspanning; de aanhaalfactor is de hoogste gedeeld door de laagste voorspanning.',
-      film: 'eng.joining.bolting',
       title: 'Aandraaimethoden en de spreiding in voorspanning',
       pre: [
         {
@@ -1096,7 +1096,7 @@ export default {
     {
       id: 'eng.joining.jointdesign',
       gist: 'Van een externe trekkracht krijgt de bout alleen het deel Φ; houd Φ laag en de restklemkracht boven nul tegen vermoeiing.',
-      film: 'eng.joining.bolting',
+      film: 'eng.joining.jointdesign',
       title: 'Boutverbindingen ontwerpen: verspanningsdriehoek en vermoeiing',
       pre: [
         {
@@ -1241,8 +1241,8 @@ export default {
     {
       id: 'eng.joining.adhesives',
       gist: 'Lijm hecht alleen op een schoon oppervlak, en bij een 2K-lijm moeten de delen binnen de open tijd op elkaar.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
+      film: 'eng.joining.bonding',
       title: 'Lijmen in productie: voorbehandelen, doseren, uitharden',
       pre: [
         {
@@ -1313,8 +1313,8 @@ export default {
     {
       id: 'eng.joining.rivets',
       gist: 'Bewaak zelfponsende klinknagels en clinchpunten in serie met de kracht-wegcurve, clinchen ook met de bodemdikte; grijp in op een trend voordat de grens raakt.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
+      film: 'eng.joining.bonding',
       title: 'Klinken en clinchen in serie: procesbewaking',
       pre: [
         {
@@ -1386,8 +1386,8 @@ export default {
     {
       id: 'eng.joining.choosejoint',
       gist: 'Twee verschillende metalen in een natte omgeving geven galvanische corrosie; kies de verbinding ook op demontage en kosten per jaar.',
-      film: 'eng.joining.bonding',
       figure: 'eng.joining.rivet',
+      film: 'eng.joining.bonding',
       title: 'Een verbindingsmethode kiezen: materialen, corrosie, demontage en kosten',
       pre: [
         {
@@ -1459,8 +1459,8 @@ export default {
     {
       id: 'eng.joining.weldcell',
       gist: 'Met twee stations laadt de operator terwijl de robot last, en dat helpt zolang het laden niet langer duurt dan het lassen.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
+      film: 'eng.joining.production',
       title: 'De lasrobotcel: wat erin staat en waarom',
       pre: [
         {
@@ -1531,8 +1531,8 @@ export default {
     {
       id: 'eng.joining.fixturing',
       gist: 'Een robot last blind, dus de naad moet binnen zo\'n halve draaddiameter liggen; een goede mal is bijna altijd goedkoper dan naadzoeken.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
+      film: 'eng.joining.production',
       title: 'Lasmallen, hechten en lasvolgorde tegen vervorming',
       pre: [
         {
@@ -1603,8 +1603,8 @@ export default {
     {
       id: 'eng.joining.arcon',
       gist: 'De bedrijfsfactor is boogbrandtijd gedeeld door betaalde tijd, en arbeid is bijna altijd de grootste post in de kosten per meter las.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
+      film: 'eng.joining.production',
       title: 'Boogbrandtijd en de kosten van een meter las',
       pre: [
         {
@@ -1677,8 +1677,8 @@ export default {
     {
       id: 'eng.joining.weldsystem',
       gist: 'Een las is achteraf maar gedeeltelijk te controleren, dus eisen normen een beheerst proces, met een lascoördinator en een ISO 3834-niveau per uitvoeringsklasse.',
-      film: 'eng.joining.production',
       figure: 'eng.joining.cell',
+      film: 'eng.joining.production',
       title: 'Laskwaliteit als systeem: ISO 3834, EN 1090 en de IWE',
       pre: [
         {

@@ -4,6 +4,8 @@
     "eng.gridbasics.path",
     "eng.gridplanning.flex",
     "eng.joining.arc",
+    "eng.joining.bolting",
+    "eng.joining.jointdesign",
     "eng.joining.metallurgy",
     "eng.joining.production",
     "eng.machining.cutting",
