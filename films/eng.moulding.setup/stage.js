@@ -244,127 +244,24 @@ const STAGE = (() => {
       + (sec > 0 ? mark(arc, ' style="stroke-width:5"') : '')
       + hudText(cx, cy + 8, `${num(sec, 0)} s`, 21) + hudText(cx, cy - r - 8 < 112 ? 200 : cy - r - 8, which, 15, 'middle', 'fp-label');
   }
-  // the process window over melt temperature (x) and holding pressure (y)
-  const WX = (T) => lerp(444, 612, (T - 200) / 70);
-  const WY = (p) => lerp(206, 34, (p - 200) / 500);
-  const pShort = (T) => 400 - 8 * (T - 220);
-  const pFlash = (T) => 400 + 10 * (250 - T);
-  const winPoly = (() => {
-    const lo = [];
-    const hi = [];
-    for (let T = 200; T <= 270; T += 2) {
-      const a = Math.max(200, pShort(T));
-      const b = Math.min(700, pFlash(T));
-      if (b > a) { lo.push([WX(T), WY(a)]); hi.unshift([WX(T), WY(b)]); }
+
+  // the typical fault of three settings, one by one; then the same three settings linked: they influence each other
+  function faultsSvg(n, link) {
+    const rows = EN
+      ? [['switching too late', 'flash'], ['holding too short', 'sink marks'], ['cooling too short', 'warpage']]
+      : [['te laat omschakelen', 'braam'], ['nadruk te kort', 'inzakplek'], ['koeltijd te kort', 'kromtrekken']];
+    const names = EN ? ['switch-over', 'holding', 'cooling'] : ['omschakelpunt', 'nadruk', 'koeltijd'];
+    let s = panel(424, 34, 630, 206);
+    for (let i = 0; i < 3; i++) {
+      const y = 70 + i * 50;
+      if (link) {
+        s += hudText(527, y + 8, names[i], 20, 'middle', 'fp-num');
+        if (i < 2) s += mark(M([[527, y + 16], [527, y + 34]])) + mark(arrowHead([527, y + 22], [527, y + 14], 7, true)) + mark(arrowHead([527, y + 28], [527, y + 36], 7, true));
+      } else if (i < n) {
+        s += hudText(436, y, rows[i][0], 17, 'start', 'fp-label') + hudText(436, y + 24, '→ ' + rows[i][1], 20, 'start', 'fp-num');
+      }
     }
-    return M([...lo, ...hi]) + 'Z';
-  })();
-  function axes(x0, y0, x1, y1, xl, yl) {
-    return mark(M([[x0, y0], [x0, y1], [x1, y1]])) + mark(arrowHead([x1 - 10, y1], [x1 + 2, y1], 8, true)) + mark(arrowHead([x0, y0 + 10], [x0, y0 - 2], 8, true))
-      + hudText(x1 + 2, y1 - 10, xl, 20, 'end', 'fp-label') + hudText(x0 - 10, y0 + 8, yl, 20, 'end', 'fp-label');
-  }
-  function winSvg(pt) {
-    const x = WX(pt[0]);
-    const y = WY(pt[1]);
-    const bx = WX(pt[0] + 5) - x;
-    const by = WY(pt[1] - 25) - y;
-    return panel(402, 10, 630, 238) + axes(444, 30, 616, 210, 'T', 'p')
-      + `<path class="fp-good" d="${winPoly}"/>`
-      + `<rect class="fp-faintline fp-dash" fill="none" x="${f1(x - bx)}" y="${f1(y - by)}" width="${f1(2 * bx)}" height="${f1(2 * by)}"/>`
-      + `<circle class="fp-dot" cx="${f1(x)}" cy="${f1(y)}" r="5.5"/>`;
-  }
-  function decSvg(f) {
-    const x0 = 420;
-    const x1 = 614;
-    const xs = lerp(x0, x1, C.FULL);
-    const xf = lerp(x0, x1, f);
-    return panel(402, 246, 630, 322) + `<rect class="fp-faintline" fill="none" x="${x0}" y="270" width="${x1 - x0}" height="18" rx="3"/>`
-      + `<rect class="fp-meter" x="${x0}" y="270" width="${f1(Math.max(0, Math.min(xf, xs) - x0))}" height="18" rx="3"/>`
-      + (f > C.FULL ? `<rect class="fp-bar2" x="${f1(xs)}" y="270" width="${f1(xf - xs)}" height="18"/>` : '')
-      + mark(M([[xs, 264], [xs, 294]])) + hudText(x0, 263, 'v', 18, 'start', 'fp-label') + hudText(x1, 263, 'p', 18, 'end', 'fp-label')
-      + hudText(xs, 314, `${Math.round(C.FULL * 100)}%`, 17, 'middle');
-  }
-  // three studies on one screen
-  const VX = (v) => lerp(446, 612, v / 140);
-  const VY = (e) => lerp(210, 40, (e - 700) / 700);
-  function viscSvg(grow) {
-    const pts = C.VISC.map(([v, e]) => [VX(v), VY(e)]);
-    const n = Math.max(1, Math.ceil(grow * 3));
-    return panel(402, 10, 630, 252) + axes(446, 30, 616, 210, 'v', 'η')
-      + `<rect class="fp-good" x="${f1(VX(80))}" y="34" width="${f1(VX(140) - VX(80))}" height="176" style="stroke:none"/>`
-      + mark(M(pts.slice(0, n)), ' style="stroke-width:2"')
-      + pts.slice(0, n).map(([x, y]) => `<circle class="fp-dot" cx="${f1(x)}" cy="${f1(y)}" r="5"/>`).join('')
-      + [40, 80, 120].map((v) => hudText(VX(v), 236, String(v), 17)).join('');
-  }
-  function ratioSvg() {
-    return panel(402, 10, 630, 252)
-      + '<circle class="fp-faintline" cx="478" cy="118" r="60" style="fill:var(--anatomy-shade-2)"/>'
-      + '<circle class="fp-faintline" cx="588" cy="118" r="19" style="fill:var(--anatomy-shade-2)"/>'
-      + mark(M([[548, 118], [562, 118]])) + mark(arrowHead([548, 118], [564, 118], 8, true))
-      + hudText(478, 126, '150', 21) + hudText(588, 168, num(1500), 20)
-      + hudText(536, 100, '×10', 22) + hudText(516, 226, 'bar', 18, 'middle', 'fp-label');
-  }
-  const BY = (p) => lerp(214, 44, p / 2000);
-  function barsSvg(grow) {
-    let out = panel(402, 10, 630, 252) + mark(M([[422, 214], [622, 214]]));
-    C.DROP.forEach((p, i) => {
-      const h = (214 - BY(p)) * clamp(grow * 5 - i, 0, 1);
-      out += `<rect class="fp-meter" x="${430 + i * 34}" y="${f1(214 - h)}" width="24" height="${f1(h)}" rx="2"/>` + hudText(442 + i * 34, 238, String(i + 1), 18);
-    });
-    const tot = C.DROP.reduce((a, b) => a + b, 0);
-    const th = (214 - BY(tot)) * clamp(grow * 5 - 4, 0, 1);
-    out += `<rect class="fp-bar2" x="580" y="${f1(214 - th)}" width="30" height="${f1(th)}" rx="2"/>` + hudText(595, 238, 'Σ', 18, 'middle', 'fp-label');
-    out += mark(M([[572, BY(2000)], [620, BY(2000)]]), ' style="stroke-width:2"') + hudText(568, BY(2000) + 6, num(2000), 17, 'end');
-    // the lesson gives only the total; the split over the sections is an example
-    out += hudText(422, 38, EN ? 'example' : 'voorbeeld', 17, 'start', 'fp-label');
-    return out;
-  }
-  const limitSvg = () => mark(M([[422, BY(1600)], [620, BY(1600)]]), ' stroke-dasharray="6 5"') + hudText(568, BY(1600) - 6, '80%', 17, 'end');
-  const GX = (t) => lerp(446, 612, t / 6);
-  const GY = (w) => lerp(210, 40, (w - 20) / 0.6);
-  function gfsSvg(grow) {
-    const n = Math.max(1, Math.ceil(grow * 5));
-    const pts = C.GATE.slice(0, n).map(([t, w]) => [GX(t), GY(w)]);
-    return panel(402, 10, 630, 252) + axes(446, 30, 616, 210, 't', 'g')
-      + `<rect class="fp-good" x="${f1(GX(3.5))}" y="34" width="${f1(GX(4) - GX(3.5))}" height="176"/>`
-      + (n >= 3 ? mark(M([[GX(3), 36], [GX(3), 210]]), ' stroke-dasharray="5 4" style="opacity:.7"') : '')
-      + mark(M(pts), ' style="stroke-width:2"')
-      + pts.map(([x, y]) => `<circle class="fp-dot" cx="${f1(x)}" cy="${f1(y)}" r="5"/>`).join('')
-      + [1, 2, 3, 4, 5].map((t) => hudText(GX(t), 236, String(t), 17)).join('');
-  }
-  // validation: the three cards, then the control chart of part weight
-  function cardsSvg(checks) {
-    let out = panel(372, 10, 630, 96);
-    ['IQ', 'OQ', 'PQ'].forEach((_, i) => {
-      const x = 436 + i * 64;
-      out += `<rect class="fp-faintline" x="${x}" y="20" width="56" height="66" rx="5" style="fill:var(--anatomy-shade-2)"/>`;
-      const c = clamp(checks * 3 - i, 0, 1);
-      if (c > 0) out += `<path class="fp-mark" style="opacity:${c.toFixed(2)};stroke-width:2.4" d="M${x + 16} ${72}l7 7l14 -14"/>`;
-    });
-    return out;
-  }
-  const cardsIq = ['IQ', 'OQ', 'PQ'].map((t, i) => hudText(464 + i * 64, 56, t, 22, 'middle', 'fp-label')).join('');
-  const SX = (i) => lerp(424, 556, i / 39);
-  const SY = (w) => lerp(282, 118, (w - 4.77) / 0.1);
-  function spcSvg(n, shownW) {
-    const { mean, sd, oqLo, oqHi } = C.SPC;
-    const lines = [[oqHi, 'fp-faintline', ''], [mean + 3 * sd, 'fp-mark', ' stroke-dasharray="6 5"'], [mean, 'fp-faintline', ''], [mean - 3 * sd, 'fp-mark', ' stroke-dasharray="6 5"'], [oqLo, 'fp-faintline', '']];
-    let out = panel(402, 104, 630, 300);
-    out += lines.map(([w, cls, extra]) => `<path class="${cls}" d="M420 ${f1(SY(w))}L560 ${f1(SY(w))}"${extra}/>` + hudText(566, SY(w) + 6, num(w, 3), 17, 'start')).join('');
-    const pts = C.NOISE.slice(0, n).map((z, i) => [SX(i), SY(mean + z * sd)]);
-    if (pts.length > 1) out += `<path class="fp-faintline" d="${M(pts)}" style="stroke:var(--anatomy-mid)"/>`;
-    out += pts.map(([x, y]) => `<circle class="fp-dot" cx="${f1(x)}" cy="${f1(y)}" r="3"/>`).join('');
-    if (shownW) out += hudText(420, 296, `${num(shownW, 3)} g`, 18, 'start');
-    return out;
-  }
-  function revalSvg(a) {
-    const cx = 402;
-    const cy = 53;
-    const r = 18;
-    const end = -0.4 + a * 5.2;
-    const pts = [];
-    for (let i = 0; i <= 24; i++) { const t = -0.4 + (end + 0.4) * (i / 24); pts.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]); }
-    return mark(M(pts), ' style="stroke-width:2.4"') + mark(arrowHead(pts[pts.length - 2], pts[pts.length - 1], 8, true));
+    return s;
   }
 
   // ------------------------------------------------------------ what each scene shows
@@ -375,9 +272,9 @@ const STAGE = (() => {
     ['ruler'],
     ['ruler', 'clock'],
     ['ruler', 'back', 'cushion'],
-    ['win', 'dec'],
-    ['ratioMark', 'drop', 'visc', 'ratioHud', 'bars', 'gfs'],
-    ['scale', 'lid', 'cards', 'spc', 'reval'],
+    [],
+    [],
+    ['scale', 'lid'],
   ];
   let shown = -1;
   const B = (si, i) => C.BEATS[si][i] ?? 1;
@@ -426,18 +323,26 @@ const STAGE = (() => {
       skin = 0.4;
     } else if (si === 3) {
       open = 0;
-      const hold = span(u, 0.02, 0.5);
+      const bc = B(si, 2);
+      const bd = B(si, 3);
+      const hold = span(u, 0.02, bc - 0.02);
       s = lerp(11, C.CUSHION.nominal, hold);
       F = lerp(0.985, 1, span(u, 0.02, 0.3));
-      packing = span(u, 0.02, 0.08) * (1 - span(u, 0.44, 0.52));
-      skin = 0.4 + 0.6 * span(u, 0, 0.9);
-      gateF = span(u, B(si, 1) + 0.05, 0.5);
+      packing = span(u, 0.02, 0.08) * (1 - span(u, bc - 0.08, bc - 0.02));
+      skin = 0.4 + 0.6 * span(u, 0, bc);
+      gateF = span(u, B(si, 1) + 0.05, bc - 0.02);
       lensOn = [[49, 0, 1], 15, 530, 288, 84, span(u, 0.02, 0.06) * (1 - span(u, B(si, 2) - 0.02, B(si, 2) + 0.02))];
-      solid = span(u, 0.52, 1);
-      const cool = u > 0.52;
+      solid = span(u, bc, bd);
+      const cool = u > bc;
       set(E.clock, cool
-        ? clockSvg(span(u, 0.52, 0.98) * C.CARD.tc, C.CARD.tc, EN ? 'cool' : 'koel')
+        ? clockSvg(span(u, bc, bd - 0.02) * C.CARD.tc, C.CARD.tc, EN ? 'cool' : 'koel')
         : clockSvg(hold * C.CARD.th, C.CARD.th, EN ? 'hold' : 'nadruk'));
+      show(E.ruler, u < bd);
+      if (u >= bd) {
+        const b5 = B(si, 4);
+        const n = 1 + (u > bd + (b5 - bd) / 3 ? 1 : 0) + (u > bd + (2 * (b5 - bd)) / 3 ? 1 : 0);
+        set(E.clock, faultsSvg(n, u >= b5));
+      }
     } else if (si === 4) {
       F = 1;
       solid = 1;
@@ -482,86 +387,15 @@ const STAGE = (() => {
         const lp = sp(C.BORE.x1 + 5, z - 3);
         set(E.cushion, mark(M([sp(xt, -36), sp(xt, z - 5)])) + mark(M([sp(C.BORE.x1, -36), sp(C.BORE.x1, z - 5)])) + mark(M([a, b])) + label(lp[0], lp[1], `${num(s, 0)} mm`, 18, 'start', false, 'fp-num'));
       } else set(E.cushion, '');
-    } else if (si === 5) {
-      const b1 = B(si, 1);
-      const pt = [lerp(223, 235, span(u, 0.25, 0.5)), lerp(388, 420, span(u, 0.25, 0.5))];
-      set(E.win, winSvg(pt));
-      // the shot replayed: speed to 97 %, then the rest on pressure
-      const k = span(u, b1, b1 + (1 - b1) * 0.55);
-      s = lerp(60, 12, k);
-      open = k > 0 ? 0 : 1;
-      F = C.FULL * k + (1 - C.FULL) * span(u, b1 + (1 - b1) * 0.6, b1 + (1 - b1) * 0.9);
-      if (F > C.FULL) s = lerp(12, C.CUSHION.nominal, (F - C.FULL) / (1 - C.FULL));
-      skin = 0.4 * k;
-      packing = span(u, b1 + (1 - b1) * 0.58, b1 + (1 - b1) * 0.62) * (1 - span(u, 0.95, 1));
-      set(E.dec, decSvg(F));
-    } else if (si === 6) {
-      s = C.CUSHION.nominal;
-      open = 0;
-      F = 1;
-      solid = 0.3;
-      gateF = 0;
-      // beats: viscosity, ratio, pressure drop, limit, gate freeze (two captions)
-      const bb = C.BEATS[6];
-      const b = [bb[0], bb[1], bb[2], bb[4]];
-      // reduced motion shows one still per scene while the captions run on:
-      // the chart then follows the cue of the caption being shown
-      const still = document.querySelector('.fp').dataset.motion === 'reduce';
-      let bi = u < b[1] ? 0 : u < b[2] ? 1 : u < b[3] ? 2 : 3;
-      if (still) { const on = [E.visc, E.ratioHud, E.bars, E.gfs].findIndex((e) => e.hasAttribute('data-on')); bi = on < 0 ? 0 : on; }
-      const full = (g) => (still ? 1 : g);
-      if (still) camera(si, bi <= 1 ? 0 : 1);
-      show(E.visc, bi === 0);
-      show(E.ratioHud, bi === 1);
-      show(E.bars, bi === 2);
-      show(E.gfs, bi === 3);
-      show(E.ratioMark, bi === 1);
-      show(E.drop, bi === 2);
-      if (bi === 0) set(E.visc, viscSvg(full(span(u, 0.03, b[1] * 0.8))));
-      if (bi === 1) {
-        set(E.ratioHud, ratioSvg());
-        const pf = C.TIP0 - s - 250;
-        set(E.ratioMark, mark(poly(rect(pf - 16, pf + 2, -C.CYL.bore - 1, C.CYL.bore + 1)), ' style="stroke-width:2.2"')
-          + mark(poly([[C.TIP0 - s + 2, -C.BORE.r - 1], [C.BORE.x1, -C.BORE.r - 1], [C.BORE.x1, C.BORE.r + 1], [C.TIP0 - s + 2, C.BORE.r + 1]]), ' style="stroke-width:2.2"'));
-      }
-      if (bi === 2) {
-        const g = full(span(u, b[2], b[2] + (b[3] - b[2]) * 0.6));
-        set(E.barsBody, barsSvg(g));
-        set(E.barsLimit, limitSvg());
-        // the four sections of the flow path, numbered as the bars
-        const segs = [[-40, C.NOZ.x1, 0, -26], [C.SPRUE.x0 + 2, C.SPRUE.x1, 0, -26], [C.GATEN.x0, C.GATEN.x1, 0, 26], [C.CAV.x0, C.CAV.x1, 50, 0]];
-        set(E.drop, segs.map(([x0, x1, z, dz], i) => {
-          const zc = i === 3 ? 50 : 0;
-          const box = i === 3 ? rect(x0 - 2, x1 + 2, -C.CAV.h - 2, C.CAV.h + 2) : rect(x0, x1, zc - 7, zc + 7);
-          const lp = sp((x0 + x1) / 2 + (i === 3 ? 22 : 0), zc + dz + (i === 3 ? 0 : 0));
-          const r = 12 * camW / W;
-          return `<g style="opacity:${clamp(g * 5 - i, 0, 1).toFixed(2)}">${mark(poly(box), ' style="stroke-width:1.8"')}<circle class="fp-hud-bg" cx="${f1(lp[0])}" cy="${f1(lp[1])}" r="${f1(r)}"/>${label(lp[0], lp[1] + 7 * camW / W, String(i + 1), 18)}</g>`;
-        }).join(''));
-      }
-      if (bi === 3) {
-        const g = full(span(u, b[3], b[3] + (1 - b[3]) * 0.7));
-        set(E.gfs, gfsSvg(g));
-        // the weight levels off from about 3 s: that is when the gate is shut
-        gateF = clamp((g * 5 - 1.6) / 1.4, 0, 1);
-        lensOn = [[49, 0, 1], 15, 104, 300, 82, still ? 1 : span(u, b[3], b[3] + 0.03)];
-      }
     } else if (si === 7) {
+      // only used by the opening: the lid drops from the open mould onto the scale
       s = 60;
       F = 1;
       solid = 1;
       gateF = 1;
-      const b = C.BEATS[7];
-      // the lid drops from the open mould onto the scale
       const drop = span(u, 0.02, 0.14);
       move(E.lid, [0, 0, 70 * (1 - drop)]);
       fade(E.lid, span(u, 0, 0.05));
-      set(E.cardsBody, cardsSvg(span(u, 0.08, b[1] * 0.95)));
-      set(E.cardsIq, cardsIq);
-      const n = Math.round(lerp(1, C.NOISE.length, span(u, b[1], b[2] + (1 - b[2]) * 0.3)));
-      const wNow = Math.round((C.SPC.mean + C.NOISE[n - 1] * C.SPC.sd) * 1000) / 1000;
-      set(E.spc, spcSvg(n, wNow));
-      set(E.reval, revalSvg(span(u, b[2] + 0.02, b[2] + (1 - b[2]) * 0.6)));
-      fade(E.reval, span(u, b[2], b[2] + 0.04));
     }
 
     // the moving parts of the injection unit

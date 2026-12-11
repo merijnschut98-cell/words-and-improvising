@@ -1,13 +1,15 @@
-// Dev tool, not shipped. Builds the explainer film "Binnen in de matrijs /
-// Inside the mould" for the topic Procesinstelling of Spuitgieten (setup L1,
-// process L2, scientific L3, validation L4).
+// Dev tool, not shipped. Builds the lesson film "Binnen in de matrijs / Inside the mould" for the lesson
+// eng.moulding.setup (level 1 of the topic Procesinstelling of Spuitgieten). Film split (11 Dec 2026): the old film
+// (id eng.moulding.setting) served four lessons (setup, process, scientific, validation) and is retired; this film
+// carries every point of the setup lesson (the tour of the press, the five groups of settings, the worked example,
+// and beats on too cold or too hot, the cooling time, the typical faults and why the sheet is fixed). process,
+// scientific and validation became text lessons.
 //
-//   node films/eng.moulding.setting/build.mjs            build the page
-//   node films/eng.moulding.setting/build.mjs --audit    build, then report pace, terms and geometry
+//   node films/eng.moulding.setup/build.mjs            build the page
+//   node films/eng.moulding.setup/build.mjs --audit    build, then report pace, terms and geometry
 //
-// Writes src/content/courses/films/eng.moulding.setting.html: one offline page
-// with the anatomy kit, the stage script and the player inlined. Storyboard:
-// docs/superpowers/plans/2026-11-07-v14-explainer-films.md, section 3.3.
+// Writes src/content/courses/films/eng.moulding.setup.html: one offline page with the anatomy kit, the stage script and
+// the player inlined.
 //
 // The drawing: an inline injection unit and a closed two-plate mould between
 // the platens, all cut open along the screw axis (the plane y = 0), so the
@@ -21,7 +23,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { defineFilm, auditReport, allLessons, resolveFilm } from '../_kit/build-film.mjs';
-import { beatStarts } from '../_kit/timeline.mjs';
+import { beatStarts, wordsOf, minSceneDur } from '../_kit/timeline.mjs';
 
 const SKILL = process.env.ANATOMY_SKILL
   ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
@@ -380,184 +382,95 @@ const hud = [
 const svg = `<svg class="iso-svg fp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="">${defs}${g('world', `<g id="fm-w">${world}</g>`)}${g('hud', hud)}${g('lens', '')}</svg>`;
 
 // ---------------------------------------------------------------- the film
+const ID = 'eng.moulding.setup';
+const L1 = ID;
 const spec = {
-  id: 'eng.moulding.setting',
+  id: ID,
   title: { nl: 'Binnen in de matrijs', en: 'Inside the mould' },
-  lessons: ['eng.moulding.setup', 'eng.moulding.process', 'eng.moulding.scientific', 'eng.moulding.validation'],
+  lessons: [L1],
+  checkScope: { scenes: ['s0', 's1', 's2', 's3', 's4'], stageFns: [] },
   scenes: [
     {
-      // v14b: the Basis "how it works" tour of the press, before the terms
-      id: 's0', lesson: 'eng.moulding.setup', level: 1, dur: 34, still: 0.5, title: { nl: 'Hoe spuitgieten werkt', en: 'How injection moulding works' },
+      // the Basis "how it works" tour of the press, before the terms
+      id: 's0', lesson: L1, level: 1, still: 0.5, title: { nl: 'Hoe spuitgieten werkt', en: 'How injection moulding works' },
       beats: [
-        { nl: 'Een spuitgietpers maakt kunststof producten: van korrels tot een klaar product in seconden.', en: 'An injection moulding press makes plastic parts: from pellets to a finished part in seconds.', still: 0.08 },
-        { nl: 'Korrels vallen uit de trechter in de hete cilinder; de draaiende schroef smelt en mengt ze.', en: 'Pellets drop from the hopper into the hot barrel; the turning screw melts and mixes them.', cues: ['hopper', 'screw'], still: 0.3 },
-        { nl: 'Dan schiet de schroef naar voren en spuit de smelt via de spuitmond in de matrijs.', en: 'Then the screw shoots forward and injects the melt through the nozzle into the mould.', cues: ['screw'], still: 0.55 },
-        { nl: 'De holte in de matrijs geeft het product zijn vorm; water in het staal koelt het af.', en: 'The cavity in the mould gives the part its shape; water in the steel cools it down.', cues: ['mould', 'cool'], still: 0.75 },
-        { nl: 'Is het product stijf, dan valt het uit de matrijs: hier op een weegschaal.', en: 'Once the part is stiff, it drops out of the mould: here onto a scale.', cues: ['mould'], still: 0.97 },
+        { nl: 'Een spuitgietpers maakt kunststof producten: van korrels tot een klaar product in seconden.', en: 'An injection moulding press makes plastic parts: from pellets to a finished part in seconds.', focus: null, still: 0.08,
+          say: { nl: 'Hoe werkt spuitgieten? Dit is een spuitgietpers, opengewerkt. Links de spuiteenheid, rechts de matrijs.', en: 'How does injection moulding work? This is an injection moulding press, cut open. On the left the injection unit, on the right the mould.' } },
+        { nl: 'Korrels vallen uit de trechter in de hete cilinder; de draaiende schroef smelt en mengt ze.', en: 'Pellets drop from the hopper into the hot barrel; the turning screw melts and mixes them.', focus: ['hopper', 'screw'], still: 0.3,
+          say: { nl: 'Korrels vallen uit de trechter in een verwarmde cilinder. Daarin draait een schroef, die ze naar voren voert. Door de warmte en het kneden smelten ze.', en: 'Pellets drop from the hopper into a heated barrel. Inside it a screw turns and carries them forward. The heat and the kneading melt them.' } },
+        { nl: 'Dan schiet de schroef naar voren en spuit de smelt via de spuitmond in de matrijs.', en: 'Then the screw shoots forward and injects the melt through the nozzle into the mould.', focus: ['screw'], still: 0.55,
+          say: { nl: 'Ligt er genoeg smelt voor de schroef, dan schiet hij als een zuiger naar voren. Zo spuit hij de smelt in de matrijs.', en: 'Once there is enough melt in front of the screw, it shoots forward like a piston. That injects the melt into the mould.' } },
+        { nl: 'De holte in de matrijs geeft het product zijn vorm; water in het staal koelt het af.', en: 'The cavity in the mould gives the part its shape; water in the steel cools it down.', focus: ['mould', 'cool'], still: 0.75,
+          say: { nl: 'De holte in de matrijs heeft de vorm van het product. Water in het staal koelt de kunststof tot hij stijf is.', en: 'The cavity in the mould has the shape of the part. Water in the steel cools the plastic until it is stiff.' } },
+        { nl: 'Is het product stijf, dan valt het uit de matrijs: hier op een weegschaal.', en: 'Once the part is stiff, it drops out of the mould: here onto a scale.', focus: ['mould'], still: 0.97,
+          say: { nl: 'Dan gaat de matrijs open en valt het product eruit, hier op een weegschaal. Hoe heet, hoe snel en met hoeveel druk, dat staat op één kaart.', en: 'Then the mould opens and the part drops out, here onto a scale. How hot, how fast and with how much pressure, it is all on one sheet.' } },
       ],
     },
     {
-      id: 's1', lesson: 'eng.moulding.setup', level: 1, dur: DUR[0], still: 0.6, title: { nl: 'De instelkaart', en: 'The setting sheet' },
+      id: 's1', lesson: L1, level: 1, still: 0.6, title: { nl: 'De instelkaart', en: 'The setting sheet' },
       beats: [
-        { nl: 'De {t:Instelkaart|instelkaart} legt de goedgekeurde instellingen vast voor één matrijs op één pers.', en: 'The {t:Setting sheet|setting sheet} holds the approved settings for one mould on one press.', cue: { Instelkaart: 'sheet' } },
-        { nl: 'Verwarmingszones op de cilinder houden de {t:Smelttemperatuur|smelttemperatuur} op {n:230} °C; de matrijs is {n:40} °C.', en: 'Heater zones on the barrel hold the {t:Melt temperature|melt temperature} at {n:230} °C; the mould is at {n:40} °C.', cue: { Smelttemperatuur: 'heat' } },
+        { nl: 'Vijf groepen instellingen bepalen het product; de {t:Instelkaart|instelkaart} legt ze vast.', en: 'Five groups of settings determine the part; the {t:Setting sheet|setting sheet} records them.', cue: { Instelkaart: 'sheet' }, focus: ['sheet'], points: ['t1.1', 't1.2'],
+          say: { nl: 'Het scherm van een spuitgietmachine toont honderden waarden. Maar vijf groepen instellingen bepalen het product. Dat zijn de temperaturen en de inspuitsnelheid. Dan het omschakelpunt, de nadruk met de nadruktijd en de koeltijd. De insteller, de technicus die de pers opbouwt en bijstelt, voert ze in vanaf de {t:Instelkaart|instelkaart}. Dat is de goedgekeurde lijst voor één matrijs op één pers, en het startpunt van elke run.', en: 'The screen of a moulding machine shows hundreds of values. But five groups of settings determine the part. Those are the temperatures and the injection speed. Then the switchover point, the holding pressure with the holding time, and the cooling time. The setter, the technician who builds up and adjusts the press, enters them from the {t:Setting sheet|setting sheet}. That is the approved list for one mould on one press, and the starting point of every run.' } },
+        { nl: 'Verwarmingszones houden de {t:Smelttemperatuur|smelttemperatuur} op {n:230} °C; de matrijs is {n:40} °C.', en: 'Heater zones hold the {t:Melt temperature|melt temperature} at {n:230} °C; the mould is at {n:40} °C.', cue: { Smelttemperatuur: 'heat' }, focus: ['heat'], points: ['t2.1', 'ex.text.1'],
+          say: { nl: 'De {t:Smelttemperatuur|smelttemperatuur} is hoe heet de kunststof de cilinder verlaat. Verwarmingszones langs de cilinder stellen die in, voor PP rond {n:230} graden. De matrijstemperatuur is hoe warm water het staal houdt, vaak {n:20} tot {n:80} graden. Hier is dat {n:40}.', en: 'The {t:Melt temperature|melt temperature} is how hot the plastic leaves the barrel. Heater zones along the barrel set it, for PP around {n:230} degrees. The mould temperature is how warm water keeps the steel, often {n:20} to {n:80} degrees. Here it is {n:40}.' } },
+        { nl: 'Te koud: de kunststof stolt voor de holte vol is. Te heet: hij breekt af en moet langer koelen.', en: 'Too cold: the plastic freezes before the cavity is full. Too hot: it degrades and needs longer cooling.', focus: ['heat'], points: ['t2.2'],
+          say: { nl: 'Is de kunststof te koud, dan stolt hij voordat de holte vol is. Is hij te heet, dan breekt hij af, geeft hij sneller braam en moet hij langer koelen.', en: 'If the plastic is too cold, it freezes before the cavity is full. If it is too hot, it degrades, flashes sooner and needs longer cooling.' } },
       ],
     },
     {
-      id: 's2', lesson: 'eng.moulding.setup', level: 1, dur: DUR[1], still: 0.62, title: { nl: 'Inspuiten', en: 'Injection' },
+      id: 's2', lesson: L1, level: 1, still: 0.62, title: { nl: 'Inspuiten', en: 'Injection' },
       beats: [
-        { nl: 'De schroef schiet naar voren met de {t:Inspuitsnelheid|inspuitsnelheid}: hier {n:80} mm/s.', en: 'The screw shoots forward at the {t:Injection speed|injection speed}: here {n:80} mm/s.', cue: { Inspuitsnelheid: 'speed' } },
-        { nl: 'Het vloeifront loopt vanaf het aanspuitpunt door de holte; tegen het koelere staal stolt een huidje.', en: 'The flow front runs from the gate through the cavity; against the cooler steel a skin freezes.', cues: ['front'] },
-        { nl: 'Van {n:60} naar {n:12} mm: {n:48} mm op snelheid, {n:0.6} s vullen.', en: 'From {n:60} to {n:12} mm: {n:48} mm on speed, {n:0.6} s of filling.', cues: ['speed'], read: { nl: '({n:60} − {n:12}) / {n:80} = {n:0.6} s', en: '({n:60} − {n:12}) / {n:80} = {n:0.6} s' } },
+        { nl: 'De {t:Inspuitsnelheid|inspuitsnelheid}: hoe snel de schroef naar voren duwt, hier {n:80} mm/s.', en: 'The {t:Injection speed|injection speed}: how fast the screw pushes forward, here {n:80} mm/s.', cue: { Inspuitsnelheid: 'speed' }, focus: ['speed'], points: ['t3.1', 'ex.text.1'],
+          say: { nl: 'De {t:Inspuitsnelheid|inspuitsnelheid} is hoe snel de schroef naar voren duwt terwijl hij de matrijs vult. Hier is dat {n:80} millimeter per seconde. Een gewoon product vullen duurt zo’n één à twee seconden. Snel vullen houdt de kunststof heet, zodat hij verder vloeit. Te snel geeft brandplekken of jetting.', en: 'The {t:Injection speed|injection speed} is how fast the screw pushes forward while it fills the mould. Here that is {n:80} millimetres per second. Filling an ordinary part takes about one or two seconds. Filling fast keeps the plastic hot, so it flows further. Too fast gives burn marks or jetting.' } },
+        { nl: 'Het vloeifront loopt vanaf het aanspuitpunt door de holte; tegen het koelere staal stolt een huidje.', en: 'The flow front runs from the gate through the cavity; against the cooler steel a skin freezes.', focus: ['front'],
+          say: { nl: 'Het vloeifront loopt vanaf het aanspuitpunt, de smalle ingang, door de holte. Tegen het koelere staal stolt een dun huidje.', en: 'The flow front runs from the gate, the narrow entrance, through the cavity. Against the cooler steel a thin skin freezes.' } },
+        { nl: 'Van {n:60} naar {n:12} mm: {n:48} mm op snelheid, {n:0.6} s vullen.', en: 'From {n:60} to {n:12} mm: {n:48} mm on speed, {n:0.6} s of filling.', focus: ['speed'], points: ['ex.text.2'], read: { nl: '{n:48} mm op {n:80} mm/s: {n:0.6} s', en: '{n:48} mm at {n:80} mm/s: {n:0.6} s' },
+          say: { nl: 'De schroef begint op zijn doseerslag van {n:60} millimeter en schakelt over op {n:12}. Dat zijn {n:48} millimeter op snelheid. Bij die snelheid kost vullen {n:0.6} seconde.', en: 'The screw starts at its dosing stroke of {n:60} millimetres and switches over at {n:12}. That is {n:48} millimetres on speed. At that speed filling takes {n:0.6} seconds.' } },
       ],
     },
     {
-      id: 's3', lesson: 'eng.moulding.setup', level: 1, dur: DUR[2], still: 0.5, title: { nl: 'Omschakelen', en: 'Switchover' },
+      id: 's3', lesson: L1, level: 1, still: 0.5, title: { nl: 'Omschakelen', en: 'Switchover' },
       beats: [
-        { nl: 'Op {n:12} mm ligt het {t:Omschakelpunt|omschakelpunt}: de machine gaat van snelheid over op druk.', en: 'At {n:12} mm lies the {t:Switchover point|switchover point}: the machine changes from speed to pressure.', cue: { Omschakelpunt: 'switch' } },
-        { nl: 'De holte is dan zo’n {n:95} tot {n:98}% vol; te laat omschakelen geeft braam.', en: 'The cavity is then about {n:95} to {n:98}% full; switching too late gives flash.', cues: ['front'] },
+        { nl: 'Op {n:12} mm ligt het {t:Omschakelpunt|omschakelpunt}: de machine gaat van snelheid over op druk.', en: 'At {n:12} mm lies the {t:Switchover point|switchover point}: the machine changes from speed to pressure.', cue: { Omschakelpunt: 'switch' }, focus: ['switch'], points: ['t3.2', 'ex.text.1'],
+          say: { nl: 'Het {t:Omschakelpunt|omschakelpunt} is de schroefpositie waarop de machine stopt met vullen op snelheid en overschakelt op druk. Hier is dat op {n:12} millimeter.', en: 'The {t:Switchover point|switchover point} is the screw position at which the machine stops filling on speed and switches to pressure. Here that is at {n:12} millimetres.' } },
+        { nl: 'De holte is dan zo’n {n:95} tot {n:98}% vol; te laat omschakelen geeft braam.', en: 'The cavity is then about {n:95} to {n:98}% full; switching too late gives flash.', focus: ['front'], points: ['t3.2'],
+          say: { nl: 'Het staat zo dat het product dan zo’n {n:95} tot {n:98} procent vol is. Schakel je te laat om, dan wordt de holte overvol gespoten en dat geeft braam, een dun vliesje op de deellijn.', en: 'It is set so that the part is then about {n:95} to {n:98} percent full. Switch over too late and the cavity is overfilled, which gives flash, a thin film of plastic on the parting line.' } },
       ],
     },
     {
-      id: 's4', lesson: 'eng.moulding.setup', level: 1, dur: DUR[3], still: 0.5, title: { nl: 'Nadruk en koelen', en: 'Holding and cooling' },
+      id: 's4', lesson: L1, level: 1, still: 0.5, title: { nl: 'Nadruk en koelen', en: 'Holding and cooling' },
       beats: [
-        { nl: 'Nu perst de nadruk er kunststof bij, terwijl het product krimpt.', en: 'Now the holding pressure packs in more plastic while the part shrinks.', cues: ['front'], read: { nl: 'nadruk {n:400} bar · {n:4} s', en: 'holding {n:400} bar · {n:4} s' } },
-        { nl: 'De {t:Nadruktijd|nadruktijd} loopt tot het aanspuitpunt bevriest: daarna kan er niets meer bij.', en: 'The {t:Holding time|holding time} lasts until the gate freezes: after that nothing more can get in.', cue: { Nadruktijd: 'gate' } },
-        { nl: 'Dan {n:10} s koelen, en openen en uitwerpen: een cyclus van {n:18.6} s.', en: 'Then {n:10} s of cooling, then opening and ejecting: a cycle of {n:18.6} s.', cues: ['cool'], read: { nl: '{n:0.6} + {n:4} + {n:10} + {n:4} = {n:18.6} s', en: '{n:0.6} + {n:4} + {n:10} + {n:4} = {n:18.6} s' } },
-      ],
-    },
-    {
-      id: 's5', lesson: 'eng.moulding.process', level: 2, dur: DUR[4], still: 0.25, title: { nl: 'Doseren en het restkussen', en: 'Dosing and the cushion' },
-      beats: [
-        { nl: 'Bij het koelen draait de schroef en schuift terug, tegen de {t:Stuwdruk|stuwdruk} in: dat mengt de smelt.', en: 'During cooling the screw turns and moves back against the {t:Back pressure|back pressure}: that mixes the melt.', cue: { Stuwdruk: 'back' } },
-        { nl: 'Op de schroefpunt zit de {t:Terugslagring|terugslagring}, een ventielringetje: bij het inspuiten sluit hij.', en: 'On the screw tip sits the {t:Check ring|check ring}, a valve ring: during injection it closes.', cue: { Terugslagring: 'ring' } },
-        { nl: 'Vóór de schroef blijft een {t:Restkussen|restkussen}. Lekt de ring, dan schommelt dat van {n:2} tot {n:8} mm.', en: 'In front of the screw a {t:Cushion|cushion} remains. If the ring leaks, it wanders from {n:2} to {n:8} mm.', cue: { Restkussen: 'cushion' } },
-      ],
-    },
-    {
-      id: 's6', lesson: 'eng.moulding.process', level: 2, dur: DUR[5], still: 0.8, title: { nl: 'Het procesvenster', en: 'The process window' },
-      beats: [
-        { nl: 'Het {t:Procesvenster|procesvenster}: het gebied waarin elk product goed is. Zit in het midden, niet op de rand.', en: 'The {t:Process window|process window} is the area where every part is good. Sit in the middle, not on the edge.', cue: { Procesvenster: 'window' } },
-        { nl: '{t:Scientific moulding|Scientific moulding} vult zo’n {n:95} tot {n:98}% op snelheid en perst de rest na op druk.', en: '{t:Scientific moulding|Scientific moulding} fills about {n:95} to {n:98}% on speed and packs the rest on pressure.', cue: { 'Scientific moulding': 'decouple' } },
-      ],
-    },
-    {
-      id: 's7', lesson: 'eng.moulding.scientific', level: 3, dur: DUR[6], still: 0.93, title: { nl: 'Drie studies', en: 'Three studies' },
-      beats: [
-        { nl: 'De {t:Viscositeitscurve|viscositeitscurve} daalt steil en loopt dan vlak: kies daar de snelheid.', en: 'The {t:Viscosity curve|viscosity curve} falls steeply, then runs flat: choose the speed there.', cue: { Viscositeitscurve: 'visc' }, read: { nl: '{n:1280} · {n:880} · {n:825} bar·s', en: '{n:1280} · {n:880} · {n:825} bar·s' } },
-        { nl: 'De {t:Drukverhouding|drukverhouding} rekent oliedruk om naar kunststofdruk: vaak zo’n {n:10}.', en: 'The {t:Intensification ratio|intensification ratio} converts oil pressure to plastic pressure: often about {n:10}.', cue: { Drukverhouding: 'ratio' } },
-        { nl: 'Een {t:Drukvalstudie|drukvalstudie} meet de druk per deel.', en: 'A {t:Pressure drop study|pressure drop study} measures the pressure per section.', cue: { Drukvalstudie: 'drop' }, read: { nl: '{n:1500} / {n:2000} bar = {n:75}%', en: '{n:1500} / {n:2000} bar = {n:75}%' } },
-        { nl: '{n:75}% is onder de {n:80}%-regel: niet {t:Drukbegrensd|drukbegrensd}.', en: '{n:75}% is under the {n:80}% rule: not {t:Pressure-limited|pressure-limited}.', cue: { Drukbegrensd: 'limit' }, cues: ['drop'] },
-        { nl: 'De {t:Gate-freeze-studie|gate-freeze-studie} weegt bij langere nadruktijd.', en: 'The {t:Gate freeze study|gate freeze study} weighs at longer holding times.', cue: { 'Gate-freeze-studie': 'gfs' } },
-        { nl: 'Loopt het gewicht vlak, dan is het aanspuitpunt dicht.', en: 'Once the weight levels off, the gate is shut.', cues: ['gfs'] },
-      ],
-    },
-    {
-      id: 's8', lesson: 'eng.moulding.validation', level: 4, dur: DUR[7], still: 0.9, title: { nl: 'Valideren en bewaken', en: 'Validating and monitoring' },
-      beats: [
-        { nl: '{t:Validatie|Validatie} bewijst het venster in drie stappen, {t:IQ/OQ/PQ|IQ/OQ/PQ}: installatie, randen, productie.', en: '{t:Validation|Validation} proves the window in three steps, {t:IQ/OQ/PQ|IQ/OQ/PQ}: installation, edges, production.', cue: { Validatie: 'cards', 'IQ/OQ/PQ': 'iq' } },
-        { nl: 'Daarna bewaakt het {t:Productgewicht|productgewicht} het proces: regelgrenzen {n:4.802} tot {n:4.838} g.', en: 'After that the {t:Part weight|part weight} watches the process: control limits {n:4.802} to {n:4.838} g.', cue: { Productgewicht: 'weight' }, read: { nl: '{n:125} stuks · {n:4.820} g · σ {n:0.006}', en: '{n:125} shots · {n:4.820} g · σ {n:0.006}' } },
-        { nl: 'Verhuist de matrijs naar een andere pers, dan volgt {t:Hervalidatie|hervalidatie}.', en: 'If the mould moves to another press, {t:Revalidation|revalidation} follows.', cue: { Hervalidatie: 'reval' } },
+        { nl: 'Nu perst de nadruk er kunststof bij, terwijl het product krimpt.', en: 'Now the holding pressure packs in more plastic while the part shrinks.', focus: ['front'], points: ['t4.1', 'ex.text.1'], read: { nl: 'nadruk {n:400} bar · {n:4} s', en: 'holding {n:400} bar · {n:4} s' },
+          say: { nl: 'Nu neemt de nadruk het over, hier {n:400} bar. De schroef blijft duwen en perst er kunststof bij, want het product krimpt terwijl het afkoelt.', en: 'Now the holding pressure takes over, here {n:400} bar. The screw keeps pushing and packs in more plastic, because the part shrinks as it cools.' } },
+        { nl: 'De {t:Nadruktijd|nadruktijd} loopt tot het aanspuitpunt bevriest: daarna kan er niets meer bij.', en: 'The {t:Holding time|holding time} lasts until the gate freezes: after that nothing more can get in.', cue: { Nadruktijd: 'gate' }, focus: ['gate'], points: ['t4.1', 'ex.text.1'],
+          say: { nl: 'De {t:Nadruktijd|nadruktijd} is hoe lang de schroef blijft duwen, hier {n:4} seconden. Dat duurt tot het aanspuitpunt, de smalle ingang van de holte, bevroren is. Daarna kan er niets meer bij.', en: 'The {t:Holding time|holding time} is how long the screw keeps pushing, here {n:4} seconds. That lasts until the gate, the narrow entrance of the cavity, has frozen. After that nothing more can get in.' } },
+        { nl: 'Dan {n:10} s koelen, en openen en uitwerpen: een cyclus van {n:18.6} s.', en: 'Then {n:10} s of cooling, then opening and ejecting: a cycle of {n:18.6} s.', focus: ['cool'], points: ['t4.2', 'ex.text.1', 'ex.text.3'], read: { nl: 'vullen, nadruk, koelen, openen: {n:18.6} s', en: 'fill, hold, cool, open: {n:18.6} s' },
+          say: { nl: 'Daarna komt de koeltijd, hier {n:10} seconden. De gesloten matrijs houdt het product vast tot het stijf genoeg is om uit te werpen. Dat is meestal de langste stap van de cyclus. Met zo’n {n:4} seconden openen, uitwerpen en sluiten is de cyclus {n:18.6} seconden.', en: 'Then comes the cooling time, here {n:10} seconds. The closed mould holds the part until it is stiff enough to eject. That is usually the longest step of the cycle. With about {n:4} seconds to open, eject and close, the cycle is {n:18.6} seconds.' } },
+        { nl: 'Te laat omschakelen geeft braam, te weinig nadruk inzakplekken, te korte koeltijd kromtrekken.', en: 'Switching late gives flash, too little holding sink marks, too short cooling warpage.', focus: null, points: ['t5.1'], read: { nl: 'elke instelling heeft zijn typische fout', en: 'each setting has its typical fault' },
+          say: { nl: 'Elke instelling heeft typische fouten. Te laat omschakelen en de holte wordt overvol gespoten, dat geeft braam. Te weinig nadruk of een te korte nadruktijd en dikke delen zakken in. Te korte koeltijd en producten trekken krom.', en: 'Every setting has typical defects. Switch over too late and the cavity is overfilled, which gives flash. Too little holding pressure or too short a holding time and thick sections sink. Too short a cooling time and parts warp.' } },
+        { nl: 'Daarom ligt de instelkaart vast: de instellingen beïnvloeden elkaar.', en: 'That is why the setting sheet is fixed: the settings influence each other.', focus: null, points: ['t5.2'], read: { nl: 'instelkaart vast: alles hangt samen', en: 'sheet fixed: it all interacts' },
+          say: { nl: 'Daarom ligt de instelkaart vast. De instellingen beïnvloeden elkaar, en snel aan één ervan draaien verschuift de andere.', en: 'That is why the setting sheet is fixed. The settings influence each other, and quickly turning one of them shifts the others.' } },
       ],
     },
   ],
   skip: [],
 };
 
-// ---------------------------------------------------------------- the narration (v14b)
-// What the voice says, per scene and beat: a fuller explanation than the
-// caption on screen, so the film replaces the lesson text. Same markers
-// ({t:Term|shown}, {n:number}); the build checks its terms and numbers against
-// the lessons like the captions'. A term is named while its cue is lit.
-// films/_kit/narrate.mjs turns each line into speech with Piper.
-const SAY = [
-  [ // s0 how injection moulding works
-    { nl: 'Hoe werkt spuitgieten? Dit is een spuitgietpers, opengewerkt. Links de spuiteenheid, rechts de matrijs.',
-      en: 'How does injection moulding work? This is an injection moulding press, cut open. On the left the injection unit, on the right the mould.' },
-    { nl: 'Korrels vallen uit de trechter in een verwarmde cilinder. Daarin draait een schroef, die ze naar voren voert. Door de warmte en het kneden smelten ze.',
-      en: 'Pellets drop from the hopper into a heated barrel. Inside it a screw turns and carries them forward. The heat and the kneading melt them.' },
-    { nl: 'Ligt er genoeg smelt voor de schroef, dan schiet hij als een zuiger naar voren. Zo spuit hij de smelt in de matrijs.',
-      en: 'Once there is enough melt in front of the screw, it shoots forward like a piston. That injects the melt into the mould.' },
-    { nl: 'De holte in de matrijs heeft de vorm van het product. Water in het staal koelt de kunststof tot hij stijf is.',
-      en: 'The cavity in the mould has the shape of the part. Water in the steel cools the plastic until it is stiff.' },
-    { nl: 'Dan gaat de matrijs open en valt het product eruit, hier op een weegschaal. Hoe heet, hoe snel en met hoeveel druk: dat staat op één kaart.',
-      en: 'Then the mould opens and the part drops out, here onto a scale. How hot, how fast and with how much pressure: it is all on one sheet.' },
-  ],
-  [ // s1 the setting sheet
-    { nl: 'Dat is de {t:Instelkaart|instelkaart}: de goedgekeurde instellingen voor één matrijs op één pers. De insteller begint altijd vanaf deze kaart.',
-      en: 'That is the {t:Setting sheet|setting sheet}: the approved settings for one mould on one press. The setter always starts from this sheet.' },
-    { nl: 'Verwarmingszones houden de {t:Smelttemperatuur|smelttemperatuur} vast: voor PP zo’n {n:230} graden. De matrijs is {n:40} graden. Te koud, en de kunststof stolt te vroeg. Te heet, en hij moet langer koelen.',
-      en: 'Heater zones hold the {t:Melt temperature|melt temperature}: for PP about {n:230} degrees. The mould is at {n:40} degrees. Too cold, and the plastic freezes too early. Too hot, and it needs longer cooling.' },
-  ],
-  [ // s2 injection
-    { nl: 'De schroef duwt naar voren met de {t:Inspuitsnelheid|inspuitsnelheid}: hier {n:80} millimeter per seconde. Snel vullen houdt de kunststof heet, zodat hij ver vloeit. Te snel geeft brandplekken.',
-      en: 'The screw pushes forward at the {t:Injection speed|injection speed}: here {n:80} millimetres per second. Filling fast keeps the plastic hot, so it flows far. Too fast gives burn marks.' },
-    { nl: 'Het vloeifront loopt vanaf het aanspuitpunt, de smalle ingang, door de holte. Tegen het koelere staal stolt een dun huidje.',
-      en: 'The flow front runs from the gate, the narrow entrance, through the cavity. Against the cooler steel a thin skin freezes.' },
-    { nl: 'Van {n:60} naar {n:12} millimeter is {n:48} millimeter op snelheid: bij {n:80} millimeter per seconde {n:0.6} seconde vullen.',
-      en: 'From {n:60} to {n:12} millimetres is {n:48} millimetres on speed: at {n:80} millimetres per second, {n:0.6} seconds of filling.' },
-  ],
-  [ // s3 switchover
-    { nl: 'Op {n:12} millimeter ligt het {t:Omschakelpunt|omschakelpunt}: de machine gaat van snelheid over op druk.',
-      en: 'At {n:12} millimetres lies the {t:Switchover point|switchover point}: the machine changes from speed to pressure.' },
-    { nl: 'De holte is dan zo’n {n:95} tot {n:98} procent vol. Te laat omschakelen geeft braam: een dun vliesje op de deellijn.',
-      en: 'The cavity is then about {n:95} to {n:98} percent full. Switching too late gives flash: a thin film of plastic on the parting line.' },
-  ],
-  [ // s4 holding and cooling
-    { nl: 'Nu neemt de nadruk het over, hier {n:400} bar. De schroef blijft duwen en perst er kunststof bij, want het product krimpt terwijl het afkoelt.',
-      en: 'Now the holding pressure takes over, here {n:400} bar. The screw keeps pushing and packs in more plastic, because the part shrinks as it cools.' },
-    { nl: 'De {t:Nadruktijd|nadruktijd} loopt tot het aanspuitpunt bevroren is: hier {n:4} seconden. Daarna kan er niets meer bij.',
-      en: 'The {t:Holding time|holding time} lasts until the gate has frozen: here {n:4} seconds. After that nothing more can get in.' },
-    { nl: 'Dan {n:10} seconden koelen, en zo’n {n:4} seconden openen, uitwerpen en sluiten: een cyclus van {n:18.6} seconden.',
-      en: 'Then {n:10} seconds of cooling, and about {n:4} seconds to open, eject and close: a cycle of {n:18.6} seconds.' },
-  ],
-  [ // s5 dosing and the cushion
-    { nl: 'Tijdens het koelen doseert de schroef: hij draait en schuift terug, tegen de {t:Stuwdruk|stuwdruk} in. Dat mengt de smelt.',
-      en: 'During cooling the screw doses: it turns and moves back against the {t:Back pressure|back pressure}. That mixes the melt.' },
-    { nl: 'Op de schroefpunt zit de {t:Terugslagring|terugslagring}, een ventielringetje. Bij het inspuiten sluit hij, zodat de smelt niet terug langs de schroef stroomt.',
-      en: 'On the screw tip sits the {t:Check ring|check ring}, a small valve ring. During injection it closes, so the melt cannot flow back past the screw.' },
-    { nl: 'Vóór de schroef blijft een {t:Restkussen|restkussen} over: een paar millimeter smelt. Springt dat van {n:2} tot {n:8} millimeter, dan lekt de ring.',
-      en: 'In front of the screw a {t:Cushion|cushion} remains: a few millimetres of melt. If it jumps from {n:2} to {n:8} millimetres, the ring is leaking.' },
-  ],
-  [ // s6 the process window
-    { nl: 'Het {t:Procesvenster|procesvenster} is het gebied waarin elk product goed is. Zit in het midden, niet op de rand: dan vangt het proces schommelingen op.',
-      en: 'The {t:Process window|process window} is the area where every part is good. Sit in the middle, not on the edge: then the process absorbs swings.' },
-    { nl: '{t:Scientific moulding|Scientific moulding} stelt het proces in met metingen, in plaats van met proberen.',
-      en: '{t:Scientific moulding|Scientific moulding} sets the process with measurements, instead of trial and error.' },
-  ],
-  [ // s7 three studies
-    { nl: 'De {t:Viscositeitscurve|viscositeitscurve} laat zien hoe stroperig de smelt is bij elke snelheid. Eerst daalt hij {n:31} procent, daarna nog maar {n:6}. Kies de snelheid waar hij vlak loopt: daar maken schommelingen weinig uit.',
-      en: 'The {t:Viscosity curve|viscosity curve} shows how thick the melt is at each speed. First it falls {n:31} percent, then only {n:6}. Choose the speed where it runs flat: there, swings matter little.' },
-    { nl: 'De {t:Drukverhouding|drukverhouding} rekent oliedruk om naar kunststofdruk: vaak zo’n {n:10}.',
-      en: 'The {t:Intensification ratio|intensification ratio} converts oil pressure into plastic pressure: often about {n:10}.' },
-    { nl: 'Een {t:Drukvalstudie|drukvalstudie} meet de druk per stuk van de vloeiweg: spuitmond, verdeelkanaal, aanspuitpunt en product. Samen {n:1500} van de {n:2000} bar.',
-      en: 'A {t:Pressure drop study|pressure drop study} measures the pressure per stretch of the flow path: nozzle, runner, gate and part. Together {n:1500} of the {n:2000} bar.' },
-    { nl: 'Dat is {n:75} procent, onder de vuistregel van {n:80} procent. Dus niet {t:Drukbegrensd|drukbegrensd}: de pers haalt de ingestelde snelheid nog.',
-      en: 'That is {n:75} percent, under the rule of thumb of {n:80} percent. So not {t:Pressure-limited|pressure-limited}: the press can still reach the set speed.' },
-    { nl: 'De {t:Gate-freeze-studie|gate-freeze-studie} weegt producten bij steeds langere nadruktijd.',
-      en: 'The {t:Gate freeze study|gate freeze study} weighs parts at ever longer holding times.' },
-    { nl: 'Loopt het gewicht vlak, dan is het aanspuitpunt dicht. Zet de nadruktijd er net boven, vaak een halve tot een hele seconde.',
-      en: 'Once the weight levels off, the gate is shut. Set the holding time just above that, often by half a second to a second.' },
-  ],
-  [ // s8 validating and monitoring
-    { nl: '{t:Validatie|Validatie} bewijst in drie stappen dat het proces steeds goede producten maakt. De stappen heten {t:IQ/OQ/PQ|IQ/OQ/PQ} en toetsen de installatie, de randen van het venster en de productie.',
-      en: '{t:Validation|Validation} proves that the process always makes good parts, in three steps, {t:IQ/OQ/PQ|IQ/OQ/PQ}: installation, the edges of the window, and production.' },
-    { nl: 'Daarna bewaakt het {t:Productgewicht|productgewicht} het proces: verandert het vullen, dan verandert het gewicht. De regelgrenzen liggen drie standaardafwijkingen rond het gemiddelde: hier {n:4.802} tot {n:4.838} gram. Valt een product erbuiten, dan is er iets veranderd, nog voor producten slecht worden.',
-      en: 'After that the {t:Part weight|part weight} watches the process: if the filling changes, the weight changes. The control limits lie three standard deviations either side of the average: here {n:4.802} to {n:4.838} grams. If a part falls outside, something has changed, before parts go bad.' },
-    { nl: 'Gaat de matrijs naar een andere pers, of komt er een nieuwe materiaalleverancier, dan volgt {t:Hervalidatie|hervalidatie}.',
-      en: 'If the mould moves to another press, or a new material supplier comes in, {t:Revalidation|revalidation} follows.' },
-  ],
-];
-spec.scenes.forEach((s, si) => {
-  if (!SAY[si] || SAY[si].length !== s.beats.length) throw new Error(`narration: scene ${si + 1} needs ${s.beats.length} lines`);
-  s.beats.forEach((b, bi) => { b.say = SAY[si][bi]; });
-});
+// Scene lengths from the words (the captions are readable, the narration fits at about 2.7 words a second).
+const plainWords = (src) => wordsOf(src.replace(/\{[tn]:([^{}|]*)(\|([^{}]*))?\}/g, (m, a, b, c) => c || a));
+for (const s of spec.scenes) {
+  const cap = Math.max(...['nl', 'en'].map((l) => s.beats.reduce((a, b) => a + plainWords(b[l]), 0)));
+  const nar = s.beats.reduce((a, b) => a + plainWords(b.say.nl), 0);
+  s.dur = Math.ceil(Math.max(minSceneDur(cap + 6), nar / 2.7));
+}
+// the stage keeps the scenes of the old film that are not on show here (dosing, the intro borrows it): their old lengths
+DUR.splice(0, 4, ...spec.scenes.slice(1).map((s) => s.dur));
 
 // beat starts as fractions of each scene (Dutch word shares), so the stage can
 // time its moves to the caption that names them
 const lessons = await allLessons();
 const pre = resolveFilm(spec, lessons);
-const BEATS = pre.scenes.slice(1).map((s) => beatStarts(s, 'nl').map((t) => Math.round((t / s.dur) * 1000) / 1000));
+const BEATS = [...pre.scenes.slice(1).map((s) => beatStarts(s, 'nl').map((t) => Math.round((t / s.dur) * 1000) / 1000)), [0, 0.365, 0.654], [0, 0.543], [0, 0.226, 0.419, 0.581, 0.71, 0.855], [0, 0.334, 0.695]];
 
 // ---------------------------------------------------------------- cameras (one move per scene)
 const cam = (p, w) => { const [x, y] = at(p); return [Math.round(x * 10) / 10, Math.round(y * 10) / 10, w]; };

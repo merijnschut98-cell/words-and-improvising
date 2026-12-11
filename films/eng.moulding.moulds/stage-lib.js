@@ -266,9 +266,13 @@ const STAGE = (() => {
     s += R(x0, 180, (xs(C.SMED.after) - x0) * g, 26, 'fp-meter', 3) + T(x0, 230, `SMED: ${C.SMED.after} min`, 20, 'start', 'fp-big');
     if (kb >= 4) {
       s += mark(M([[CX + 14, 254], [CX + CWD - 14, 254]]), 'fp-dash');
-      s += T(MID, 288, `${C.SMED.changes} × 1 ${tx('uur', 'h')} = ${C.SMED_H} ${tx('uur', 'h')}`, 21, 'middle', 'fp-big');
-      s += T(MID, 322, tx('per week vrij', 'freed a week'), 20, 'middle', 'fp-small');
-      s += T(MID, 362, `× €${C.SMED.rate} = €${num(C.SMED_H * C.SMED.rate)}`, 21, 'middle', 'fp-big');
+      if (kb >= 5) {
+        s += T(MID, 284, tx('investering', 'investment'), 19, 'middle', 'fp-small') + T(MID, 314, `€ ${num(55000)}`, 24, 'middle', 'fp-big');
+        s += T(MID, 346, tx('terugverdiend in', 'paid back in'), 19, 'middle', 'fp-small') + T(MID, 372, `${num(23)} ${tx('weken', 'weeks')}`, 24, 'middle', 'fp-big');
+      } else {
+        s += T(MID, 292, `${C.SMED_H} ${tx('uur per week vrij', 'h a week freed')}`, 22, 'middle', 'fp-big');
+        s += T(MID, 336, `€ ${num(C.SMED_H * C.SMED.rate)} ${tx('per week', 'a week')}`, 22, 'middle', 'fp-big');
+      }
     } else {
       s += T(MID, 290, tx('voorwarmen', 'pre-heat'), 19, 'middle', 'fp-small') + T(MID, 320, tx('standaard opspanplaten', 'standard clamp plates'), 19, 'middle', 'fp-small') + T(MID, 350, tx('snelkoppelingen', 'quick couplings'), 19, 'middle', 'fp-small');
     }
@@ -285,226 +289,42 @@ const STAGE = (() => {
     if (g > 0.33) s += R(xs(C.SHOT.part) + 2, y, (xs(2 * C.SHOT.part) - xs(C.SHOT.part) - 2) * Math.min(1, (g - 0.33) * 3), 34, 'fp-meter2', 3);
     if (g > 0.66) s += R(xs(2 * C.SHOT.part) + 2, y, (xs(total) - xs(2 * C.SHOT.part) - 2) * Math.min(1, (g - 0.66) * 3), 34, 'fp-meter', 3);
     s += T((x0 + xs(C.SHOT.part)) / 2, y + 62, String(C.SHOT.part), 21) + T((xs(C.SHOT.part) + xs(2 * C.SHOT.part)) / 2, y + 62, String(C.SHOT.part), 21) + T((xs(2 * C.SHOT.part) + xs(total)) / 2, y + 62, String(C.SHOT.runner), 21, 'middle', 'fp-big');
-    s += T(MID, y + 106, `= ${total} g`, 26, 'middle', 'fp-big');
+    s += T(MID, y + 106, `${total} g`, 26, 'middle', 'fp-big');
     s += mark(M([[CX + 14, y + 128], [CX + CWD - 14, y + 128]]), 'fp-dash');
-    s += T(MID, y + 164, `${C.SHOT.runner} / ${total} = ${C.RUNNER_PCT} %`, 21, 'middle', 'fp-big');
+    s += T(MID, y + 164, `${C.RUNNER_PCT} % ${tx('aanspuitmateriaal', 'runner material')}`, 21, 'middle', 'fp-big');
     s += T(MID, y + 198, tx('maalgoed tot 15 %: past', 'regrind up to 15 %: fits'), 19, 'middle', 'fp-small');
     s += T(MID, y + 228, tx('tot 10 %: deels afval', 'up to 10 %: part waste'), 19, 'middle', 'fp-small');
     return s;
   }
-  function planCard(p) {
-    const x0 = CX + 20;
-    const x1 = CX + CWD - 20;
-    const per = C.WEEK;
-    const xs = (shots) => lerp(x0, x1, shots / (3 * per));
-    let s = card(CX, 14, CWD, 372) + T(MID, 44, tx('shots per week', 'shots a week'), 20, 'middle', 'fp-small');
-    s += T(MID, 82, `${C.CARE.hours} × 3.600 / ${C.CARE.cycle}`.replace('3.600', EN ? '3,600' : '3.600'), 20, 'middle');
-    s += T(MID, 118, `= ${num(per)}`, 25, 'middle', 'fp-big');
-    const g = span(p, 0.1, 0.8);
-    const y = 160;
-    for (let w = 0; w < 3; w++) {
-      const f = clamp(g * 3 - w, 0, 1);
-      if (f > 0) s += R(xs(w * per) + 1.5, y, (xs((w + f) * per) - xs(w * per)) - 3, 34, w === 2 ? 'fp-meter2' : 'fp-meter', 3);
-      s += T((xs(w * per) + xs((w + 1) * per)) / 2, y + 62, `${tx('wk', 'wk')} ${w + 1}`, 19, 'middle', 'fp-small');
-    }
-    const xp = xs(C.CARE.pm);
-    s += mark(M([[xp, y - 14], [xp, y + 44]]), 'fp-arrow');
-    s += T(MID, y + 110, tx(`onderhoud elke ${num(C.CARE.pm)}`, `service every ${num(C.CARE.pm)}`), 20, 'middle', 'fp-small');
-    s += T(MID, y + 150, tx(`= elke ${num(C.CARE.pm / per, 1)} weken`, `= every ${num(C.CARE.pm / per, 1)} weeks`), 22, 'middle', 'fp-big');
-    s += T(MID, y + 192, tx('plan bij een orderwissel', 'plan at an order change'), 19, 'middle', 'fp-small');
-    return s;
-  }
-  function wearCard() {
-    let s = card(CX, 14, CWD, 372) + T(MID, 44, tx('op voorraad', 'on stock'), 20, 'middle', 'fp-small');
-    const rows = [tx('uitwerppennen', 'ejector pins'), tx('slijtplaten', 'wear plates'), tx('afdichtingen', 'seals'), tx('verwarmingen', 'heaters'), tx('voelers', 'sensors')];
-    rows.forEach((r, i) => {
-      const y = 88 + i * 60;
-      const x = CX + 22;
-      if (i === 0) s += R(x, y - 3, 40, 6, 'fp-shape2', 2) + R(x + 36, y - 7, 6, 14, 'fp-shape2', 1);
-      if (i === 1) s += R(x, y - 6, 42, 12, 'fp-shape2', 2) + mark(M([[x + 8, y - 6], [x + 14, y + 6]]) + M([[x + 22, y - 6], [x + 28, y + 6]]), 'fp-hatchc');
-      if (i === 2) s += `<circle class="fp-shape2" cx="${x + 21}" cy="${y}" r="10"/><circle class="fp-shape" cx="${x + 21}" cy="${y}" r="5"/>`;
-      if (i === 3) s += mark(`M${x} ${y}q5 -10 10 0t10 0t10 0t10 0`, 'fp-arrow');
-      if (i === 4) s += R(x + 6, y - 9, 8, 18, 'fp-shape2', 2) + mark(M([[x + 14, y], [x + 42, y]]), 'fp-hatchc');
-      s += T(CX + 76, y + 7, r, 19, 'start', 'fp-small');
-    });
-    return s;
-  }
-  function logCard(p) {
-    let s = card(CX, 14, CWD, 372) + T(MID, 44, tx('matrijslogboek', 'mould logbook'), 20, 'middle', 'fp-big');
-    s += T(CX + 18, 80, 'shots', 19, 'start', 'fp-small') + T(CX + 118, 80, tx('reparatie', 'repair'), 19, 'start', 'fp-small');
-    s += mark(M([[CX + 12, 90], [CX + CWD - 12, 90]]), 'fp-dash');
-    const rows = [[18400, tx('pen holte 2', 'pin cav 2'), false], [31200, tx('schuif 1', 'slide 1'), true], [52700, tx('afdichting', 'seal'), false], [61500, tx('schuif 1', 'slide 1'), true], [92300, tx('schuif 1', 'slide 1'), true]];
-    rows.forEach(([shots, what, hit], i) => {
-      if (p < 0.08 + i * 0.12) return;
-      const y = 124 + i * 44;
-      if (hit && p > 0.75) s += R(CX + 10, y - 26, CWD - 20, 36, 'fp-band2', 4);
-      s += T(CX + 18, y, num(shots), 19, 'start', hit ? 'fp-big' : 'fp-small') + T(CX + 118, y, what, 19, 'start', hit ? 'fp-big' : 'fp-small');
-    });
-    if (p > 0.8) s += T(MID, 362, tx(`elke ${num(C.CARE.slide)}: ontwerp`, `every ${num(C.CARE.slide)}: design`), 20, 'middle', 'fp-big');
-    return s;
-  }
-  function lastCard() {
-    let s = card(CX, 14, CWD, 372) + T(MID, 44, tx('laatste shot', 'last-shot sample'), 20, 'middle', 'fp-big');
-    // a tray with the last two parts and the runner, a tag with the shot count
-    s += R(CX + 20, 70, CWD - 40, 150, 'fp-shape', 8);
-    s += runnerIcon(CX + 40, 92, CWD - 80, false);
-    // flash on cavity 2: a ragged edge, circled
-    const fx = CX + CWD - 64;
-    s += mark(`M${fx} 164l4 6l3 -4l4 7l3 -5l4 6`, 'fp-arrow');
-    s += `<circle class="fp-dash" cx="${fx + 11}" cy="168" r="18"/>`;
-    s += T(MID, 254, tx('braam op holte 2', 'flash on cavity 2'), 20, 'middle', 'fp-big');
-    s += T(MID, 292, tx('gaat mee met de matrijs', 'goes with the mould'), 19, 'middle', 'fp-small');
-    s += T(MID, 326, tx('repareren op de bank,', 'repair on the bench,'), 19, 'middle', 'fp-small');
-    s += T(MID, 356, tx('niet bij het opstarten', 'not during start-up'), 19, 'middle', 'fp-small');
-    return s;
-  }
-  // the change, before and after: internal work with the press stopped, external work while it runs
-  function setCard(kb, p) {
-    const xm = (m) => lerp(40, 600, (m + 104) / 204);
-    const x0 = xm(0);
-    let base = card(16, 168, 608, 218);
-    base += T(36, 196, tx('voor', 'before'), 19, 'start', 'fp-small');
-    base += T(36, 264, tx('na', 'after'), 19, 'start', 'fp-small');
-    // the stop starts at the last good part
-    base += mark(M([[x0, 178], [x0, 352]]), 'fp-dash');
-    base += T(x0 - 8, 225, tx('laatste goede', 'last good part'), 19, 'end', 'fp-small');
-    set(E.setBase, base);
-    const g = kb >= 2 ? 1 : span(p, 0.05, 0.6);
-    let int = R(x0, 204, xm(90) - x0, 30, 'fp-meter', 3) + T(xm(45), 225, tx('90 min intern', '90 min internal'), 19, 'middle', 'fp-big fp-inv');
-    if (kb >= 1) int += R(x0, 272, xm(30) - x0, 30, 'fp-meter', 3) + T(xm(30) + 8, 293, '30 min', 19, 'start', 'fp-big');
-    set(E.setInt, int);
-    let ext = '';
-    if (kb >= 1) {
-      const blocks = [[tx('drogen', 'drying'), -98, -68], [tx('slangen', 'hoses'), -65, -36], [tx('voorwarmen', 'pre-heat'), -33, -2]];
-      blocks.forEach(([name, a, b], i) => {
-        if (g < 0.15 + i * 0.2) return;
-        ext += R(xm(a), 272, xm(b) - xm(a), 30, 'fp-meter2', 3) + T((xm(a) + xm(b)) / 2, i === 1 ? 346 : 322, name, 19, 'middle', 'fp-small');
-      });
-      ext += T(xm(-52), 374, tx('extern: de pers draait', 'external: press running'), 19, 'middle', 'fp-small');
-    }
-    if (kb >= 2) {
-      const xe = xm(30);
-      ext += mark(M([[xe, 266], [xe, 352]]), 'fp-dash') + T(xe + 8, 350, tx('eerste goede', 'first good part'), 19, 'start', 'fp-small');
-    }
-    set(E.setExt, ext);
-  }
-  // the road of a new mould, one step per beat
-  function roadCard(kb, p) {
-    const steps = [['dfm', 'DFM'], ['sim', tx('vulsimulatie', 'fill simulation')], ['spi', tx('staal, SPI-klasse', 'steel, SPI class')], ['t0', 'T0 · T1'], ['ppap', 'PPAP']];
-    set(E.roadBase, card(CX, 14, CWD, 372) + mark(M([[CX + 34, 60], [CX + 34, 308]]), 'fp-dash'));
-    const keys = { dfm: 'rdDfm', sim: 'rdSim', spi: 'rdSpi', t0: 'rdT0', ppap: 'rdPpap' };
-    steps.forEach(([cue, name], i) => {
-      const y = 60 + i * 62;
-      let s = '';
-      if (i <= kb) {
-        s += `<circle class="${i === kb ? 'fp-shape' : 'fp-shape2'}" cx="${CX + 34}" cy="${y}" r="11"/>`;
-        s += T(CX + 58, y + 7, name, 20, 'start', i === kb ? 'fp-big' : 'fp-small');
-        if (i === kb && cue === 'ppap') {
-          s += T(CX + 58, y + 32, tx(`${C.NEW.ppap} op rij, op tempo`, `${C.NEW.ppap} in a row, at rate`), 19, 'start', 'fp-small');
-          const n = Math.round(span(p, 0.1, 0.8) * 30);
-          for (let j = 0; j < n; j++) s += R(CX + 58 + (j % 15) * 11, y + 42 + Math.floor(j / 15) * 12, 8, 8, 'fp-meter', 2);
-        }
-        if (i === kb && cue === 'dfm') s += T(CX + 58, y + 34, tx('wanden, ribben', 'walls, ribs, draft'), 19, 'start', 'fp-small');
-        if (i === kb && cue === 't0') s += T(CX + 58, y + 34, tx('werkt hij? meten', 'works? measure'), 19, 'start', 'fp-small');
-      } else s += `<circle class="fp-shape" cx="${CX + 34}" cy="${y}" r="6"/>` + T(CX + 58, y + 7, name, 19, 'start', 'fp-small');
-      set(E[keys[cue]], s);
-    });
-  }
-  function spiCard(p) {
+  // who pays and who keeps the mould; then the contract and the logbook of each mould
+  function ownCard(kb, p) {
     let s = card(CX, 64, CWD, 322);
-    s += T(MID, 94, tx('levensduur (cycli)', 'life (cycles)'), 19, 'middle', 'fp-small');
-    const rows = [['101', '≥ 1M', 1], ['102', '≤ 1M', 0.8], ['103', '< 500k', 0.5], ['104', '< 100k', 0.18], ['105', '~500', 0.04]];
-    const x0 = CX + 136;
-    const x1 = CX + CWD - 18;
-    rows.forEach(([cls, life, f], i) => {
-      const y = 112 + i * 34;
-      const on = cls === '101' || cls === '103';
-      s += T(CX + 16, y + 18, cls, 19, 'start', on ? 'fp-big' : 'fp-small');
-      s += T(CX + 62, y + 18, life, 19, 'start', 'fp-small');
-      s += R(x0, y + 4, (x1 - x0) * f * span(p, 0.05, 0.4), 18, on ? 'fp-meter' : 'fp-meter2', 3);
-    });
-    // the job: 750.000 shots
-    const xj = x0 + (x1 - x0) * 0.75;
-    s += mark(M([[xj, 106], [xj, 282]]), 'fp-arrow') + T(CX + CWD - 12, 302, tx('750k nodig', '750k needed'), 19, 'end', 'fp-small');
-    if (p > 0.45) {
-      s += T(MID, 326, `A · 103: 2 × €${num(C.NEW.A.price)}`, 19, 'middle', 'fp-small') + T(MID, 346, `= €${num((2 * C.NEW.A.price) / C.NEW.parts, 3)} ${tx('per stuk', 'a part')}`, 19, 'middle', 'fp-big');
-      s += T(MID, 370, `B · 101: €${num(C.NEW.B.price / C.NEW.parts, 3)} ${tx('per stuk', 'a part')}`, 19, 'middle', 'fp-big');
+    if (kb === 0) {
+      s += T(MID, 96, tx('de matrijs', 'the mould'), 20, 'middle', 'fp-small');
+      s += R(CX + 20, 116, CWD - 40, 74, 'fp-shape', 6) + T(MID, 148, tx('klant', 'customer'), 21, 'middle', 'fp-big') + T(MID, 174, tx('betaalt en is eigenaar', 'pays and owns'), 19, 'middle', 'fp-small');
+      s += R(CX + 20, 206, CWD - 40, 74, 'fp-shape2', 6) + T(MID, 238, tx('spuitgieter', 'moulder'), 21, 'middle', 'fp-big') + T(MID, 264, tx('bewaart en onderhoudt', 'stores and maintains'), 17, 'middle', 'fp-small');
+      s += T(MID, 318, tx('wie betaalt een', 'who pays a'), 19, 'middle', 'fp-small') + T(MID, 346, tx('versleten deellijn?', 'worn parting line?'), 21, 'middle', 'fp-big');
+    } else {
+      s += T(MID, 96, tx('logboek per matrijs', 'logbook per mould'), 20, 'middle', 'fp-small');
+      [tx('shots', 'shots'), tx('reparaties', 'repairs'), tx('reservedelen', 'spare parts')].forEach((it, i) => {
+        const y = 140 + i * 44;
+        if (p > 0.1 + i * 0.15) s += tick(CX + 18, y - 6);
+        s += T(CX + 48, y + 2, it, 20, 'start', 'fp-small');
+      });
+      s += T(MID, 312, tx('waar staat de matrijs', 'where is this mould'), 19, 'middle', 'fp-small') + T(MID, 340, tx('in zijn levensduur?', 'in its life?'), 21, 'middle', 'fp-big');
     }
     return s;
   }
-
   // ------------------------------------------------------------ what each scene shows
-  const HUD = ['chC', 'tlC', 'pmC', 'cntC', 'smC', 'shC', 'planC', 'wearC', 'logC', 'lastC', 'setC', 'roadC', 'spiC'];
+  const HUD = ['chC', 'tlC', 'pmC', 'cntC', 'smC', 'shC', 'owC'];
   const hudOnly = (list) => { for (const key of HUD) show(E[key], list.includes(key)); };
   const FILM = JSON.parse(document.getElementById('film-data').textContent);
   const designed = (si) => { const s = FILM.scenes[si]; return beatStarts(s, 'nl').map((t) => t / s.dur); };
 
-  function render(si, u) {
-    const d = designed(si);
-    const { k: kb, p } = introBeat(u, d);
-    camW = introCamera(E.world, C.KEYS[si], d, u, W, H).w;
-    let open = 0;
-    let ej = 0;
-    let drop = 0;
-    let runDrop = -1; // -1: the runner falls with the parts
-    let F = 1;
-    let solid = 1;
-    let hot = false;
-    let vent = false;
-    let draft = false;
-    let undercut = false;
-    let water = false;
-    let sim = 0;
-    let snap = false;
-    let count = 0;
-    let hud = [];
-
-    if (si === 0) {
-      F = 0; solid = 0;
-      if (kb === 1) F = lerp(0, 0.14, span(p, 0.1, 0.8));
-      if (kb === 2) F = lerp(0.14, 0.38, span(p, 0.05, 0.75));
-      if (kb === 3) { F = lerp(0.38, 1, span(p, 0.02, 0.7)); solid = 0.5 * span(p, 0.5, 1); vent = true; }
-      if (kb === 4) { F = 1; solid = 0.5 + 0.5 * span(p, 0, 0.2); open = span(p, 0.2, 0.55); ej = span(p, 0.62, 0.8); }
-    }
-    if (si === 1) {
-      if (kb === 0) { open = span(p, 0.1, 0.35); ej = span(p, 0.4, 0.55); drop = span(p, 0.6, 0.95); hud = ['chC']; }
-      if (kb >= 1) { hot = true; F = kb === 1 ? span(p, 0.2, 0.8) : 1; solid = kb === 1 ? 0 : 0.6; hud = ['chC']; }
-    }
-    if (si === 2) {
-      if (kb === 0) { hud = ['tlC']; F = span(p, 0.55, 0.85); solid = 0; }
-      if (kb === 1 || kb === 2) {
-        hud = kb === 1 ? ['cntC'] : ['cntC', 'pmC'];
-        const cyc = kb === 1 ? (p * 2.5) % 1 : 0.9;
-        open = kb === 1 ? span(cyc, 0.55, 0.7) - span(cyc, 0.85, 0.98) : 0;
-        count = kb === 1 ? 49820 + Math.floor(p * 2.5) * 2 : 50000;
-        F = 1;
-      }
-      if (kb >= 3) hud = ['smC'];
-    }
-    if (si === 3) {
-      if (kb === 1) { open = span(p, 0.05, 0.35); ej = span(p, 0.4, 0.6); snap = open > 0.25; drop = span(p, 0.62, 0.95); runDrop = span(p, 0.7, 1); }
-      if (kb === 2) hud = ['shC'];
-      if (kb === 3) water = true;
-    }
-    if (si === 4) {
-      if (kb === 0) { open = span(p, 0.05, 0.35); ej = span(p, 0.45, 0.7); }
-      if (kb === 1) { open = 1; ej = 1; drop = 1; draft = true; }
-      if (kb === 2) { undercut = true; }
-      if (kb === 3) { open = span(p, 0.05, 0.6); ej = span(p, 0.72, 0.92); }
-    }
-    if (si === 5) {
-      if (kb === 0) { hud = ['planC']; }
-      if (kb === 1) hud = ['wearC'];
-      if (kb === 2) hud = ['logC'];
-      if (kb === 3) { hud = ['lastC']; open = span(p, 0.05, 0.3); ej = span(p, 0.35, 0.5); }
-    }
-    if (si === 6) hud = ['setC'];
-    if (si === 7) {
-      hud = kb === 2 ? ['spiC'] : ['roadC'];
-      if (kb === 1) { F = span(p, 0.05, 0.85); solid = 0; sim = span(p, 0.2, 0.9); }
-      if (kb === 3) { F = span(p, 0.1, 0.6); solid = span(p, 0.6, 0.9); }
-    }
-
+  // One frame of the mould: st carries what is on show (open, ej, drop, runDrop, F fill, solid, hot, vent, draft,
+  // undercut, water, snap, tunnel, count, hud, and the card progress cp, chK, smK) and kb, p the beat and how far through it.
+  function paint(kb, p, st) {
+    const { open = 0, ej = 0, drop = 0, runDrop = -1, F = 1, solid = 1, hot = false, vent = false, draft = false, undercut = false, water = false, snap = false, tunnel = false, count = 0, hud = [], cp = p, chK = kb, smK = kb } = st;
     const off = OPEN * open;
     const lift = PIN_TAN * Math.min(off, PIN_A.b[0] - SLIDE.x0);
     move(E.mov, [off, 0, 0]);
@@ -514,12 +334,11 @@ const STAGE = (() => {
     const m = melt(F, hot);
     set(E.sprM, meltSvg(m.spr, solid));
     set(E.runM, meltSvg(m.run, solid));
-    const ring = si === 3 && kb === 0 ? [1, -1].map((s) => { const [cx, cy] = sp(-1.5, s * 47); return `<circle class="fp-dash" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1((9 * camW) / W * 3)}"/>`; }).join('') : '';
+    const ring = tunnel ? [1, -1].map((s) => { const [cx, cy] = sp(-1.5, s * 47); return `<circle class="fp-dash" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1((9 * camW) / W * 3)}"/>`; }).join('') : '';
     set(E.gateM, meltSvg(m.gate, solid) + ring);
     set(E.partM, meltSvg(partD(m.part), solid));
     const ejx = off - EJ_STROKE * ej;
     move(E.meltAll, [ejx, 0, 0]);
-    // after ejection the parts (and the runner, a moment later when it snapped off) fall into the tote
     const rd = runDrop < 0 ? drop : runDrop;
     move(E.partFall, [snap ? -2 : 0, 0, -260 * drop * drop]);
     fade(E.partFall, 1 - span(drop, 0.5, 1));
@@ -532,28 +351,16 @@ const STAGE = (() => {
     set(E.draft, draft ? draftSvg() : '');
     move(E.draft, [off, 0, 0]);
     set(E.undercut, undercut ? undercutSvg() : '');
-    set(E.edge, si === 3 && kb === 0 ? tunnelLabel() : '');
-    set(E.fillC, simSvg(sim));
+    set(E.edge, tunnel ? tunnelLabel() : '');
+    set(E.fillC, simSvg(0));
     set(E.flow, water ? waterSvg() : '');
     move(E.flow, [off, 0, 0]);
-
-    if (hud.includes('chC')) chCard(kb);
-    if (hud.includes('tlC')) set(E.tlBody, tlCard(p));
+    if (hud.includes('chC')) chCard(chK);
+    if (hud.includes('tlC')) set(E.tlBody, tlCard(cp));
     if (hud.includes('cntC')) set(E.cntBody, cntCard(count));
-    if (hud.includes('pmC')) set(E.pmBody, pmCard(p));
-    if (hud.includes('smC')) set(E.smBody, smCard(kb, p));
-    if (hud.includes('shC')) set(E.shBody, shCard(p));
-    if (hud.includes('planC')) set(E.planBody, planCard(p));
-    if (hud.includes('wearC')) set(E.wearBody, wearCard());
-    if (hud.includes('logC')) set(E.logBody, logCard(p));
-    if (hud.includes('lastC')) set(E.lastBody, lastCard());
-    if (hud.includes('setC')) setCard(kb, p);
-    if (hud.includes('roadC')) roadCard(kb, p);
-    if (hud.includes('spiC')) set(E.spiBody, spiCard(p));
+    if (hud.includes('pmC')) set(E.pmBody, pmCard(cp));
+    if (hud.includes('smC')) set(E.smBody, smCard(smK, cp));
+    if (hud.includes('owC')) set(E.owBody, ownCard(kb, cp));
+    if (hud.includes('shC')) set(E.shBody, shCard(cp));
     hudOnly(hud);
   }
-
-  return {
-    render(si, u) { render(si, warpU(si, u, designed(si))); },
-  };
-})();

@@ -77,7 +77,7 @@ export default {
     {
       id: 'eng.moulding.screw',
       gist: 'The screw melts mainly through friction and meters one shot; too long a residence time in the barrel degrades heat-sensitive plastics.',
-      film: 'eng.moulding.machine',
+      film: 'eng.moulding.screw',
       figure: 'eng.moulding.screw',
       title: 'The screw: melting and dosing',
       pre: [
@@ -148,8 +148,11 @@ export default {
     {
       id: 'eng.moulding.clamp',
       gist: 'A press must pass four checks: clamp force, shot volume, mould fit and opening stroke; a bigger press is not safer.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.clamp.checks', after: 0, alt: 'A table of the four checks before a mould goes on a press, each with its rule of thumb.' },
+        { id: 'eng.moulding.clamp.presses', after: 'example', alt: 'A table of press A against press B: clamp force, maximum shot volume and barrel utilisation.' },
+      ],
       title: 'Choosing the right press',
       pre: [
         {
@@ -222,8 +225,11 @@ export default {
     {
       id: 'eng.moulding.electric',
       gist: 'All-electric presses use less energy per kg than hydraulic ones, but studies differ; measure kWh per kg on your own parts and weigh price too.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.electric.types', after: 0, alt: 'A table of the hydraulic, all-electric and hybrid press and how each drives its movements.' },
+        { id: 'eng.moulding.electric.payback', after: 'example', alt: 'The energy example in three steps: kWh saved, euros per year and the payback in years.' },
+      ],
       title: 'Hydraulic, electric and special presses',
       pre: [
         {
@@ -581,8 +587,11 @@ export default {
     {
       id: 'eng.moulding.materials',
       gist: 'A mould is made for the shrinkage of one plastic; hygroscopic types such as PA and PC must be dried first, and regrind weakens plastic.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.materials.plastics', after: 1, alt: 'Table of the four common plastics PP, ABS, PA and PC and the parts each is used for.' },
+        { id: 'eng.moulding.materials.dryer', after: 'example', alt: 'The dryer example in three steps: 4 times 12 is 48 kilos, the night shift lets it run low, 20 kilos last about 1.7 hours.' },
+      ],
       title: 'Plastics, drying and regrind',
       pre: [
         {
@@ -654,7 +663,7 @@ export default {
     {
       id: 'eng.moulding.polymers',
       gist: 'Amorphous plastics shrink little and evenly; semi-crystalline ones shrink more, depending on mould temperature, so a material change needs a trial.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.polymers',
       figure: 'eng.moulding.dryer',
       title: 'Amorphous and semi-crystalline plastics',
       pre: [
@@ -725,8 +734,11 @@ export default {
     {
       id: 'eng.moulding.drying',
       gist: 'Too much residual moisture (typically PC at most 0.02%) makes PC, PET and PBT brittle without showing; measure the moisture and log the dew point.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.drying.limits', after: 0, alt: 'Table of the residual moisture limits: PC at most 0.02%, PET at most 0.005%, PA from about 0.03 to 0.15%.' },
+        { id: 'eng.moulding.drying.sample', after: 'example', alt: 'The moisture example in three steps: a loss of 0.006 g, 0.03%, above the 0.02% limit.' },
+      ],
       title: 'Drying in detail',
       pre: [
         {
@@ -800,7 +812,7 @@ export default {
     {
       id: 'eng.moulding.fillers',
       gist: 'Glass fibre stiffens plastic but wears the equipment and causes warpage through fibre orientation; compare materials on price per part, not per kilo.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.fillers',
       figure: 'eng.moulding.dryer',
       title: 'Glass fibre, fillers and recyclate',
       pre: [
@@ -947,8 +959,11 @@ export default {
     {
       id: 'eng.moulding.diagnose',
       gist: 'Find the cause with four questions: which cavity, where on the part, every shot or occasionally, since when; then change one thing at a time.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.diagnose.pattern', after: 0, alt: 'A table: one cavity points at the mould, all cavities at the process or the material, now and then at something unstable.' },
+        { id: 'eng.moulding.diagnose.shape', after: 2, alt: 'A table of three defects that show their cause in their shape: jetting, sink and burn marks.' },
+      ],
       title: 'Finding the cause of a defect',
       pre: [
         {
@@ -1018,7 +1033,7 @@ export default {
     {
       id: 'eng.moulding.warpage',
       gist: 'Warpage is uneven shrinkage from thickness, temperature difference and fibre orientation; the process fixes it only partly, a steel change lasts but costs.',
-      film: 'eng.moulding.defects',
+      film: 'eng.moulding.warpage',
       figure: 'eng.moulding.part',
       title: 'Warpage and dimensional drift',
       pre: [
@@ -1090,8 +1105,11 @@ export default {
     {
       id: 'eng.moulding.defectdata',
       gist: 'Solving a defect for good needs a root cause proven by data, a known process window and monitoring; a DOE and cavity pressure sensor help.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.defectdata.solved', after: 0, alt: 'Three steps of a defect solved for good: proven root cause, known process window, monitoring.' },
+        { id: 'eng.moulding.defectdata.doe', after: 'example', alt: 'A grid of the sink depth in micrometres for low and high pressure against short and long time.' },
+      ],
       title: 'Solving defects for good',
       pre: [
         {
@@ -1165,7 +1183,7 @@ export default {
     {
       id: 'eng.moulding.setup',
       gist: 'Five groups of settings shape the part: temperatures, injection speed, switchover point, hold pressure and time, cooling time; they interact, so the sheet stays fixed.',
-      film: 'eng.moulding.setting',
+      film: 'eng.moulding.setup',
       figure: 'eng.moulding.window',
       title: 'The five settings',
       pre: [
@@ -1237,8 +1255,11 @@ export default {
     {
       id: 'eng.moulding.process',
       gist: 'The process window is the range where every part is good; set up in its middle and find what has changed before you start tweaking.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.process.window', after: 1, alt: 'A table: a wide process window is robust, a narrow one gives scrap with small variations.' },
+        { id: 'eng.moulding.process.cushion', after: 4, alt: 'Two steps: the cushion jumps around, so the check ring leaks.' },
+      ],
       title: 'The process window',
       pre: [
         {
@@ -1309,8 +1330,11 @@ export default {
     {
       id: 'eng.moulding.scientific',
       gist: 'Scientific moulding backs settings with studies; the three core ones: viscosity curve for speed, pressure-drop study for pressure reserve, gate-freeze study for hold time.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.scientific.studies', after: 0, alt: 'A table of the three core studies and what each one sets.' },
+        { id: 'eng.moulding.scientific.viscosity', after: 'example', alt: 'A table of the relative viscosity at 40, 80 and 120 millimetres per second.' },
+      ],
       title: 'Scientific moulding: three studies',
       pre: [
         {
@@ -1383,8 +1407,11 @@ export default {
     {
       id: 'eng.moulding.validation',
       gist: 'Validation proves with recorded evidence that a process keeps making good parts: IQ, OQ and PQ first, then monitoring and revalidation after changes.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.validation.steps', after: 1, alt: 'The three validation steps in order: IQ, OQ and PQ.' },
+        { id: 'eng.moulding.validation.limits', after: 'example', alt: 'A table of the control limits and the OQ limits of the part weight of a medical cap.' },
+      ],
       title: 'Validating and monitoring a process',
       pre: [
         {
@@ -1456,7 +1483,7 @@ export default {
     {
       id: 'eng.moulding.tooling',
       gist: 'A mould is a big investment: plan preventive maintenance by the shot counter, usually every 50,000 to 100,000 shots, and shorten changes with SMED.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.tooling',
       figure: 'eng.moulding.mould',
       title: 'Moulds, changes and maintenance',
       pre: [
@@ -1529,7 +1556,7 @@ export default {
     {
       id: 'eng.moulding.mouldparts',
       gist: 'The plastic enters the cavity via sprue, runners and gate; every wall in the opening direction needs draft and an undercut usually costs a slide.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.mouldparts',
       figure: 'eng.moulding.mould',
       title: 'Inside a mould',
       pre: [
@@ -1601,8 +1628,11 @@ export default {
     {
       id: 'eng.moulding.mouldcare',
       gist: 'Turn the shot counter into a maintenance calendar; read the mould log for repeat faults, which may be design problems; shorten changes with SMED.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.mouldcare.levels', after: 0, alt: 'A table of the two levels of mould maintenance: short checks in the press and full maintenance in the toolroom.' },
+        { id: 'eng.moulding.mouldcare.setup', after: 3, alt: 'A table of internal setup, only with the press stopped, and external setup, while the previous order runs.' },
+      ],
       title: 'Planning mould maintenance and changes',
       pre: [
         {
@@ -1674,8 +1704,11 @@ export default {
     {
       id: 'eng.moulding.newmould',
       gist: 'A new mould usually takes 10 to 16 weeks to the first trial; costly mistakes arise early, so review the design (DFM) first.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.newmould.steps', after: 0, alt: 'The six steps of a new mould, from design review of the part to release by the customer.' },
+        { id: 'eng.moulding.newmould.spi', after: 2, alt: 'A table of the SPI classes 101 to 105 and the expected life in cycles of each.' },
+      ],
       title: 'A new mould: from design to release',
       pre: [
         {

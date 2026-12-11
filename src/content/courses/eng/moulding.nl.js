@@ -77,7 +77,7 @@ export default {
     {
       id: 'eng.moulding.screw',
       gist: 'De schroef smelt vooral door wrijving en doseert één shot; te lange verblijftijd in de cilinder laat warmtegevoelige kunststoffen degraderen.',
-      film: 'eng.moulding.machine',
+      film: 'eng.moulding.screw',
       figure: 'eng.moulding.screw',
       title: 'De schroef: smelten en doseren',
       pre: [
@@ -148,8 +148,11 @@ export default {
     {
       id: 'eng.moulding.clamp',
       gist: 'Een pers moet vier checks halen: sluitkracht, shotvolume, inbouw en openingsslag; een grotere pers is niet veiliger.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.clamp.checks', after: 0, alt: 'Tabel met de vier checks voordat een matrijs op een pers gaat, elk met zijn vuistregel.' },
+        { id: 'eng.moulding.clamp.presses', after: 'example', alt: 'Tabel van pers A tegenover pers B: sluitkracht, maximaal shotvolume en cilinderbenutting.' },
+      ],
       title: 'De juiste pers kiezen',
       pre: [
         {
@@ -222,8 +225,11 @@ export default {
     {
       id: 'eng.moulding.electric',
       gist: 'Elektrische persen verbruiken minder kWh per kg dan hydraulische, maar studies verschillen; meet het op je eigen producten en weeg ook de prijs mee.',
-      film: 'eng.moulding.machine',
       figure: 'eng.moulding.screw',
+      pictures: [
+        { id: 'eng.moulding.electric.types', after: 0, alt: 'Tabel van de hydraulische, volelektrische en hybride pers en hoe elk zijn bewegingen aandrijft.' },
+        { id: 'eng.moulding.electric.payback', after: 'example', alt: 'Het energievoorbeeld in drie stappen: bespaarde kWh, euro per jaar en de terugverdientijd in jaren.' },
+      ],
       title: 'Hydraulisch, elektrisch en speciale persen',
       pre: [
         {
@@ -581,8 +587,11 @@ export default {
     {
       id: 'eng.moulding.materials',
       gist: 'Een matrijs is gemaakt voor de krimp van één kunststof; hygroscopische typen zoals PA en PC moeten eerst gedroogd, en maalgoed maakt kunststof zwakker.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.materials.plastics', after: 1, alt: 'Tabel van de vier veelgebruikte kunststoffen PP, ABS, PA en PC en waarvoor elk wordt gebruikt.' },
+        { id: 'eng.moulding.materials.dryer', after: 'example', alt: 'Het droogvoorbeeld in drie stappen: 4 keer 12 is 48 kilo, de nachtdienst laat hem leeg lopen, 20 kilo is in zo’n 1,7 uur op.' },
+      ],
       title: 'Kunststoffen, drogen en maalgoed',
       pre: [
         {
@@ -654,7 +663,7 @@ export default {
     {
       id: 'eng.moulding.polymers',
       gist: 'Amorfe kunststoffen krimpen weinig en gelijkmatig; semi-kristallijne krimpen meer, afhankelijk van de matrijstemperatuur, dus een materiaalwissel vraagt een proef.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.polymers',
       figure: 'eng.moulding.dryer',
       title: 'Amorfe en semi-kristallijne kunststoffen',
       pre: [
@@ -725,8 +734,11 @@ export default {
     {
       id: 'eng.moulding.drying',
       gist: 'Te veel restvocht (typisch PC maximaal 0,02%) maakt PC, PET en PBT bros zonder dat je het ziet; meet het vocht en log het dauwpunt.',
-      film: 'eng.moulding.materials',
       figure: 'eng.moulding.dryer',
+      pictures: [
+        { id: 'eng.moulding.drying.limits', after: 0, alt: 'Tabel van de grenzen voor restvocht: PC maximaal 0,02%, PET maximaal 0,005%, PA van zo’n 0,03 tot 0,15%.' },
+        { id: 'eng.moulding.drying.sample', after: 'example', alt: 'Het vochtvoorbeeld in drie stappen: 0,006 g verlies, 0,03%, boven de grens van 0,02%.' },
+      ],
       title: 'Drogen tot in detail',
       pre: [
         {
@@ -800,7 +812,7 @@ export default {
     {
       id: 'eng.moulding.fillers',
       gist: 'Glasvezel maakt kunststof stijver maar slijt de apparatuur en geeft kromtrekken door vezeloriëntatie; vergelijk materialen op prijs per stuk, niet per kilo.',
-      film: 'eng.moulding.materials',
+      film: 'eng.moulding.fillers',
       figure: 'eng.moulding.dryer',
       title: 'Glasvezel, vulstoffen en recyclaat',
       pre: [
@@ -947,8 +959,11 @@ export default {
     {
       id: 'eng.moulding.diagnose',
       gist: 'Zoek de oorzaak met vier vragen: welke holte, waar op het product, elk shot of af en toe, sinds wanneer; verander dan één ding tegelijk.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.diagnose.pattern', after: 0, alt: 'Tabel: één holte wijst naar de matrijs, alle holtes naar het proces of het materiaal, af en toe naar iets instabiels.' },
+        { id: 'eng.moulding.diagnose.shape', after: 2, alt: 'Tabel van drie fouten die hun oorzaak in hun vorm laten zien: jetting, inzakplek en brandplekken.' },
+      ],
       title: 'De oorzaak van een fout vinden',
       pre: [
         {
@@ -1018,7 +1033,7 @@ export default {
     {
       id: 'eng.moulding.warpage',
       gist: 'Kromtrekken is ongelijke krimp door dikte, temperatuurverschil en vezeloriëntatie; het proces lost het maar beperkt op, een staalwijziging is blijvend maar duur.',
-      film: 'eng.moulding.defects',
+      film: 'eng.moulding.warpage',
       figure: 'eng.moulding.part',
       title: 'Kromtrekken en maatverloop',
       pre: [
@@ -1090,8 +1105,11 @@ export default {
     {
       id: 'eng.moulding.defectdata',
       gist: 'Een fout blijvend oplossen vraagt een grondoorzaak die met data is bewezen, een bekend procesvenster en bewaking; een DOE en holtedruksensor helpen daarbij.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.defectdata.solved', after: 0, alt: 'Drie stappen van een blijvend opgeloste fout: bewezen grondoorzaak, bekend procesvenster, bewaking.' },
+        { id: 'eng.moulding.defectdata.doe', after: 'example', alt: 'Raster van de diepte van de inzakplek in micrometer voor lage en hoge druk tegen korte en lange tijd.' },
+      ],
       title: 'Fouten blijvend oplossen',
       pre: [
         {
@@ -1165,7 +1183,7 @@ export default {
     {
       id: 'eng.moulding.setup',
       gist: 'Vijf groepen instellingen bepalen het product: temperaturen, inspuitsnelheid, omschakelpunt, nadruk en nadruktijd, en koeltijd; ze beïnvloeden elkaar, dus de instelkaart ligt vast.',
-      film: 'eng.moulding.setting',
+      film: 'eng.moulding.setup',
       figure: 'eng.moulding.window',
       title: 'De vijf instellingen',
       pre: [
@@ -1237,8 +1255,11 @@ export default {
     {
       id: 'eng.moulding.process',
       gist: 'Het procesvenster is het bereik waarin elk product goed is; stel in het midden in en zoek eerst wat er veranderd is.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.process.window', after: 1, alt: 'Tabel: een breed procesvenster is robuust, een smal venster geeft afkeur bij kleine schommelingen.' },
+        { id: 'eng.moulding.process.cushion', after: 4, alt: 'Twee stappen: het restkussen springt heen en weer, dus de terugslagring lekt.' },
+      ],
       title: 'Het procesvenster',
       pre: [
         {
@@ -1309,8 +1330,11 @@ export default {
     {
       id: 'eng.moulding.scientific',
       gist: 'Scientific moulding onderbouwt instellingen met studies; de drie kernstudies zijn een viscositeitscurve voor de snelheid, een drukvalstudie voor de drukreserve, een gate-freeze-studie voor de nadruktijd.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.scientific.studies', after: 0, alt: 'Tabel van de drie kernstudies en wat elke studie instelt.' },
+        { id: 'eng.moulding.scientific.viscosity', after: 'example', alt: 'Tabel van de relatieve viscositeit bij 40, 80 en 120 millimeter per seconde.' },
+      ],
       title: 'Scientific moulding: drie studies',
       pre: [
         {
@@ -1383,8 +1407,11 @@ export default {
     {
       id: 'eng.moulding.validation',
       gist: 'Validatie bewijst met vastgelegd bewijs dat een proces steeds goede producten maakt: IQ, OQ en PQ vooraf, daarna bewaking en hervalidatie bij wijzigingen.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.validation.steps', after: 1, alt: 'De drie validatiestappen op volgorde: IQ, OQ en PQ.' },
+        { id: 'eng.moulding.validation.limits', after: 'example', alt: 'Tabel van de regelgrenzen en de OQ-grenzen van het productgewicht van een medische dop.' },
+      ],
       title: 'Een proces valideren en bewaken',
       pre: [
         {
@@ -1456,7 +1483,7 @@ export default {
     {
       id: 'eng.moulding.tooling',
       gist: 'Een matrijs is een grote investering: plan preventief onderhoud op de shotteller, meestal elke 50.000 tot 100.000 shots, en kort wissels in met SMED.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.tooling',
       figure: 'eng.moulding.mould',
       title: 'Matrijzen, wissels en onderhoud',
       pre: [
@@ -1529,7 +1556,7 @@ export default {
     {
       id: 'eng.moulding.mouldparts',
       gist: 'De kunststof gaat via aanspuitkegel, verdeelkanalen en aanspuitpunt de holte in; wanden in openingsrichting hebben lossingshoek nodig, een ondersnijding kost meestal een schuif.',
-      film: 'eng.moulding.moulds',
+      film: 'eng.moulding.mouldparts',
       figure: 'eng.moulding.mould',
       title: 'Binnen in een matrijs',
       pre: [
@@ -1601,8 +1628,11 @@ export default {
     {
       id: 'eng.moulding.mouldcare',
       gist: 'Maak van de shotteller een onderhoudskalender en lees in het matrijslogboek of een terugkerende fout een ontwerpprobleem is; kort wissels in met SMED.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.mouldcare.levels', after: 0, alt: 'Tabel van de twee niveaus van matrijsonderhoud: korte controles in de pers en volledig onderhoud in de gereedschapmakerij.' },
+        { id: 'eng.moulding.mouldcare.setup', after: 3, alt: 'Tabel van intern omstellen, alleen bij stilstand van de pers, en extern omstellen, terwijl de vorige order loopt.' },
+      ],
       title: 'Matrijsonderhoud en wissels plannen',
       pre: [
         {
@@ -1674,8 +1704,11 @@ export default {
     {
       id: 'eng.moulding.newmould',
       gist: 'Een nieuwe matrijs duurt tot de eerste proef meestal 10 tot 16 weken; de dure fouten ontstaan vroeg, dus review het ontwerp (DFM) eerst.',
-      film: 'eng.moulding.moulds',
       figure: 'eng.moulding.mould',
+      pictures: [
+        { id: 'eng.moulding.newmould.steps', after: 0, alt: 'De zes stappen van een nieuwe matrijs, van ontwerpreview van het product tot vrijgave door de klant.' },
+        { id: 'eng.moulding.newmould.spi', after: 2, alt: 'Tabel van de SPI-klassen 101 tot 105 en de verwachte levensduur in cycli van elk.' },
+      ],
       title: 'Een nieuwe matrijs: van ontwerp tot vrijgave',
       pre: [
         {
