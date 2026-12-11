@@ -9,7 +9,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt van een setje projecten een programma, en niet gewoon een lijstje projecten?',
-          options: ['Ze delen één budget, in één keer goedgekeurd door de directie', 'Ze hebben één sponsor die ze allemaal aftekent', 'Samen leveren ze een uitkomst die geen van hen alleen haalt', 'Ze lopen in dezelfde periode met hetzelfde team'],
+          options: ['Ze delen één budget, in één keer goedgekeurd door de directie', 'Ze hebben één sponsor die ze allemaal aftekent', 'Samen leveren ze een uitkomst die geen van hen alleen haalt', 'Ze lijken inhoudelijk op elkaar en gebruiken dezelfde methode'],
           answer: 'Samen leveren ze een uitkomst die geen van hen alleen haalt',
           why: 'Een gedeeld budget of een gedeelde sponsor is administratie. Een programma bestaat omdat het doel de projecten samen nodig heeft.',
         },
@@ -29,13 +29,13 @@ export default {
       recall: [
         {
           q: 'De programmaraad besteedt 40 minuten aan het testplan van één project. Wat gaat er mis?',
-          options: ['De raad is te klein om alle projecten goed te volgen', 'De raad doet projectwerk dat in de stuurgroep van dat project hoort', 'Het testplan had eerst langs finance en kwaliteit gemoeten, vóór de raad', 'Niks, want dit niveau van detail laat betrokkenheid zien'],
+          options: ['De raad is te klein om de projecten goed te volgen', 'De raad doet projectwerk dat in de stuurgroep van dat project hoort', 'Het testplan had eerst langs finance en kwaliteit gemoeten, vóór de raad', 'Niks, want dit niveau van detail laat betrokkenheid zien'],
           answer: 'De raad doet projectwerk dat in de stuurgroep van dat project hoort',
           why: 'De raad beslist over de naden tussen projecten; projectdetail drukt dat weg.',
         },
         {
           q: 'Waar gaan programma’s meestal mis?',
-          options: ['Binnen het grootste project van het programma', 'In het oorspronkelijke budget dat is goedgekeurd', 'Op de naden tussen projecten', 'Bij de kick-off, als de doelen worden gezet'],
+          options: ['Binnen het grootste project van het programma', 'Bij de teams die te weinig mensen krijgen toegewezen', 'Op de naden tussen projecten', 'Bij de kick-off, als de doelen worden gezet'],
           answer: 'Op de naden tussen projecten',
           why: 'Elk project stuurt zichzelf; wat er tussen de projecten heen en weer gaat, stuurt niemand, tenzij het programma dat doet.',
         },
@@ -49,7 +49,7 @@ export default {
         },
         {
           q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
-          options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Alleen de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Het budget van beide projecten en wie het goedkeurde', 'De namen van beide teams en hun projectleiders'],
+          options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',
           why: 'Zonder eigenaar en gevolg is een afhankelijkheid alleen een observatie.',
         },
@@ -92,7 +92,7 @@ export default {
       pre: [
         {
           q: 'Wie is in MSP, de Britse programmamethode, eindverantwoordelijk voor de baten van een programma?',
-          options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, elk voor zijn eigen deel ervan', 'Het programmabureau, dat alle rapportages en cijfers verzamelt'],
+          options: ['De Senior Responsible Owner, een senior manager uit de business', 'De programmamanager, die het dagelijkse werk en de planning draait', 'De projectmanagers samen, per project voor zijn eigen deel ervan', 'Het programmabureau, dat de rapportages en cijfers verzamelt'],
           answer: 'De Senior Responsible Owner, een senior manager uit de business',
           why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
         },
@@ -126,13 +126,13 @@ export default {
         },
         {
           q: 'Wat is een tranche in MSP?',
-          options: ['Een deel van het budget dat finance elk kwartaal vrijgeeft', 'Een vast team specialisten dat alle projecten in het programma delen', 'Een fase van één project met een eigen faseplan en toleranties', 'Een blok projecten dat eindigt in een bruikbare stap en een review'],
+          options: ['Een deel van het budget dat finance per kwartaal vrijgeeft', 'Een vast team specialisten dat de projecten in het programma delen', 'Een fase van één project met een eigen faseplan en toleranties', 'Een blok projecten dat eindigt in een bruikbare stap en een review'],
           answer: 'Een blok projecten dat eindigt in een bruikbare stap en een review',
           why: 'Elke tranche levert iets wat de business kan gebruiken, en daarna beslist de raad of je doorgaat.',
         },
         {
           q: 'Wat beschrijft het doelbedrijfsmodel (vroeger de blauwdruk)?',
-          options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van alle projecten in het programma', 'Het budget per tranche en de managers die elk deel goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
+          options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van de projecten in het programma', 'Het budget per tranche en de managers die de onderdelen goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
           answer: 'Hoe de business straks werkt: processen, mensen, systemen, data',
           why: 'Het is het gedetailleerde beeld van de toekomst; het gat met vandaag bepaalt het programma.',
         },
@@ -176,8 +176,8 @@ export default {
       pre: [
         {
           q: 'Drie projecten moeten allemaal klaar zijn voordat een nieuwe lijn kan opstarten. Elk heeft 80% kans om op tijd te zijn, los van de andere. Hoe groot is de kans dat de opstartdatum gehaald wordt?',
-          options: ['80%, hetzelfde als elk project op zich', 'Zo’n 90%, omdat de teams elkaar kunnen helpen', 'Zo’n 70%, iets minder dan elk project', 'Zo’n 50%'],
-          answer: 'Zo’n 50%',
+          options: ['80%, hetzelfde als een project op zich', 'Zo’n 90%, omdat de teams elkaar kunnen helpen', 'Zo’n 70%, iets minder dan één project', 'Zo’n 50%, omdat drie projecten op tijd moeten zijn'],
+          answer: 'Zo’n 50%, omdat drie projecten op tijd moeten zijn',
           why: '0,8 × 0,8 × 0,8 = 0,51. Als paden samenkomen, maakt één laat pad het samenkomstpunt laat.',
         },
       ],
@@ -212,13 +212,13 @@ export default {
         },
         {
           q: 'Twee paden naar een mijlpaal hebben dezelfde engineer in dezelfde weken nodig. Wat betekent dat voor je planning?',
-          options: ['Niks, zolang elk pad een eigen buffer van twee weken heeft', 'Het is eigenlijk één wachtrij, dus plan ze na elkaar of zoek een tweede engineer', 'De mijlpaal wordt juist waarschijnlijker, omdat één persoon beide paden in de gaten houdt', 'De paden moeten samen één project worden, dat scheelt rapportage'],
+          options: ['Niks, zolang beide paden een buffer van twee weken hebben', 'Het is eigenlijk één wachtrij, dus plan ze na elkaar of zoek een tweede engineer', 'De mijlpaal wordt juist waarschijnlijker, omdat één persoon beide paden in de gaten houdt', 'De paden moeten samen één project worden, dat scheelt rapportage'],
           answer: 'Het is eigenlijk één wachtrij, dus plan ze na elkaar of zoek een tweede engineer',
           why: 'Eén persoon kan niet twee dingen in dezelfde week doen; de paden zijn niet onafhankelijk.',
         },
         {
           q: 'Wat hoort in de schriftelijke afspraak over een koppelvlak tussen twee projecten?',
-          options: ['De namen van de projectleiders aan beide kanten en hun vervangers', 'Het budget dat elk project reserveert voor problemen met de koppeling', 'De volledige programmaplanning met elke mijlpaal van beide projecten', 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt'],
+          options: ['De namen van de projectleiders aan beide kanten en hun vervangers', 'Het budget dat de projecten reserveren voor problemen met de koppeling', 'De volledige programmaplanning met de mijlpalen van beide projecten', 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt'],
           answer: 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt',
           why: 'Een koppelvlak gaat mis op details: inhoud, formaat en testen. De afspraak legt die vast.',
         },
@@ -261,7 +261,7 @@ export default {
       pre: [
         {
           q: 'In een fabriek landen vijf verbeterprojecten en een ERP-livegang allemaal in hetzelfde kwartaal op de vloer. Wat is het meest waarschijnlijke resultaat?',
-          options: ['Alles gaat live en de baten komen gewoon eerder binnen', 'Ploegleiders trekken het niet, en een paar veranderingen beklijven niet', 'De projecten delen trainingen en besparen daardoor geld', 'Alleen de ERP schuift een paar weken op, en de verbeterprojecten gaan prima'],
+          options: ['Het gaat samen live en de baten komen gewoon eerder binnen', 'Ploegleiders trekken het niet, en een paar veranderingen beklijven niet', 'De projecten delen trainingen en besparen daardoor geld', 'De ERP schuift een paar weken op, en de verbeterprojecten gaan prima'],
           answer: 'Ploegleiders trekken het niet, en een paar veranderingen beklijven niet',
           why: 'Elk plan ziet er op zich goed uit, maar dezelfde mensen dragen ze allemaal terwijl ze ook nog produceren.',
         },
@@ -282,13 +282,13 @@ export default {
       said: 'Wat je hoort op de vloer: “Welk project was dit ook alweer?”',
       recall: [
         {
-          q: 'Wat is veranderverzadiging?',
-          options: ['Meer verandering op één groep dan die naast de productie kan opnemen', 'Meer projecten in het portfolio dan het capexbudget van dit jaar kan betalen', 'Het punt waarop een project al zijn output heeft opgeleverd', 'Medewerkers die uit principe tegen elke verandering zijn, welke ook'],
+          q: 'Vier projecten landen in één kwartaal bij dezelfde ploegleiders. Welke omschrijving past bij veranderverzadiging?',
+          options: ['Meer verandering op één groep dan die naast de productie kan opnemen', 'Meer projecten in het portfolio dan het capexbudget van dit jaar kan betalen', 'Het punt waarop een project zijn baten volledig heeft gerealiseerd', 'Medewerkers die uit principe tegen verandering zijn'],
           answer: 'Meer verandering op één groep dan die naast de productie kan opnemen',
           why: 'Verzadiging gaat over wat één groep kan opnemen, niet over budget of houding.',
         },
         {
-          q: 'Wat beslist een tranche-review?',
+          q: 'Een tranche is klaar en de gebruikers werken er een maand mee. Wat beslist de tranche-review dan?',
           options: ['Doorgaan, aanpassen, pauzeren of stoppen, op grond van gebruik en baten', 'Welke leverancier het contract krijgt voor de volgende tranche van het werk', 'Hoe het resterende budget over de verschillende projectteams verdeeld wordt', 'Wie een bonus krijgt voor het op tijd en binnen budget leveren van de tranche'],
           answer: 'Doorgaan, aanpassen, pauzeren of stoppen, op grond van gebruik en baten',
           why: 'De review maakt van het einde van een tranche een echt besluit over de rest van het programma.',
@@ -302,8 +302,8 @@ export default {
           hint: 'Tel de scores van de veranderingen in dat kwartaal op en vergelijk met de grens.',
         },
         {
-          q: 'Wanneer sluit je volgens MSP een programma af?',
-          options: ['Pas als elk project uit het oorspronkelijke plan zijn output heeft geleverd', 'Als het budget op is, wat er op dat moment ook bereikt is', 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is', 'Nooit: het blijft de paraplu voor alle toekomstige veranderingen'],
+          q: 'Een programma loopt al twee jaar en een deel van de visie is bereikt. Wanneer sluit je het volgens MSP af?',
+          options: ['Pas als de projecten uit het oorspronkelijke plan hun output hebben geleverd', 'Als het budget op is, wat er op dat moment ook bereikt is', 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is', 'Niet echt: het blijft de paraplu voor toekomstige veranderingen'],
           answer: 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is',
           why: 'Een programma is tijdelijk; het stopt als het doel bereikt is of de kosten niet meer waard is.',
         },
@@ -376,7 +376,7 @@ export default {
         },
         {
           q: 'Waarom rangschik je op waarde per schaarse dag en niet op totale waarde?',
-          options: ['Het laat zien wat elke dag van je bottleneckmensen oplevert', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Finance vraagt erom in het jaarlijkse begrotingsformat', 'Dan doet het risico van elk project er niet meer toe'],
+          options: ['Het laat zien wat elke dag van je bottleneckmensen oplevert', 'Het bevoordeelt de grootste projecten, die de strategie dragen', 'Het laat zien welke afdeling het grootste deel van het budget krijgt', 'Dan doet het risico van elk project er niet meer toe'],
           answer: 'Het laat zien wat elke dag van je bottleneckmensen oplevert',
           why: 'De schaarse mensen zijn de beperking, dus hun dagen zijn de munteenheid.',
         },
@@ -388,7 +388,7 @@ export default {
         },
         {
           q: 'Waarom leveren twaalf projecten op halve snelheid minder op dan zes op volle snelheid?',
-          options: ['De budgetten worden in te kleine stukjes verdeeld', 'De sponsors verliezen hun interesse in de tragere projecten', 'Schakelen en wachten eten de tijd op', 'Dat is niet zo; de totale output is hetzelfde'],
+          options: ['De budgetten worden in te kleine stukjes verdeeld', 'De projectmanagers raken overbelast door extra rapportages', 'Schakelen en wachten eten de tijd op', 'Dat is niet zo; de totale output is hetzelfde'],
           answer: 'Schakelen en wachten eten de tijd op',
           why: 'Elk project wacht op mensen die elders bezig zijn, dus alles duurt langer.',
         },
@@ -459,7 +459,7 @@ export default {
         },
         {
           q: 'Wat zet je in een capaciteitsmatrix?',
-          options: ['De totale headcount van elke afdeling die bij de projecten hoort', 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid', 'Het budget per project en hoeveel daarvan tot nu toe al is uitgegeven', 'De uren die iedereen vorig jaar per maand op projecten boekte'],
+          options: ['De totale headcount van de afdelingen die bij de projecten horen', 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid', 'Het budget per project en hoeveel daarvan tot nu toe al is uitgegeven', 'De uren die per persoon vorig jaar per maand op projecten geboekt zijn'],
           answer: 'De schaarse mensen, hun dagen per project en hun echte beschikbaarheid',
           why: 'Conflicten zitten bij een paar mensen met een naam, niet in de totalen.',
         },
@@ -471,7 +471,7 @@ export default {
         },
         {
           q: 'Waarom draai je minder projecten tegelijk met dezelfde experts?',
-          options: ['Het staat netter in het maandelijkse portfoliorapport', 'De meeste managers vinden een korte lijst gewoon prettiger', 'Het scheelt alleen vergaderingen, verder niks', 'Minder schakelen en wachten, dus elk is eerder klaar'],
+          options: ['Dan hoeven de experts minder reistijd tussen locaties te maken', 'De meeste managers vinden een korte lijst gewoon prettiger', 'Het scheelt vooral vergaderingen, en de doorlooptijd blijft hetzelfde', 'Minder schakelen en wachten, dus elk is eerder klaar'],
           answer: 'Minder schakelen en wachten, dus elk is eerder klaar',
           why: 'Gerichte blokken tijd verkorten de doorlooptijd van elk project.',
         },
@@ -514,8 +514,8 @@ export default {
       pre: [
         {
           q: 'Twee capexprojecten hebben elk 3 maanden van hetzelfde engineeringteam nodig. Project A bespaart € 40k per maand zodra het live is, project B € 10k per maand. Welke volgorde kost het minst?',
-          options: ['B eerst, omdat dat het kleinere en veiligere project is', 'Maakt niet uit, want de totale besparing is uiteindelijk gelijk', 'A eerst, dan B', 'Allebei op halve snelheid, zodat ze allebei eerder verdienen'],
-          answer: 'A eerst, dan B',
+          options: ['B eerst, omdat dat het kleinere en veiligere project is', 'Maakt niet uit, want de totale besparing is uiteindelijk gelijk', 'A eerst, want wachten kost bij A het meest per maand', 'Allebei op halve snelheid, zodat ze allebei eerder verdienen'],
+          answer: 'A eerst, want wachten kost bij A het meest per maand',
           why: 'Wat wacht, mist 3 maanden zijn maandbesparing: B laten wachten kost € 30k, A laten wachten € 120k.',
         },
       ],
@@ -543,19 +543,19 @@ export default {
           hint: 'Deel de maandbesparing, in duizenden, door het aantal maanden dat het team nodig heeft.',
         },
         {
-          q: 'Hoe ziet een urgentieprofiel met een vaste datum eruit?',
-          options: ['Kosten van vertraging die elke maand ongeveer gelijk blijven', 'Kosten van vertraging die nu het hoogst zijn en dan snel wegzakken', 'Een waarde die langzaam groeit naarmate je langer wacht', 'Weinig kosten tot een deadline, dan ineens hoge kosten'],
+          q: 'Een fabriek moet een nieuw systeem draaien voor een wettelijke termijn. Hoe ziet het urgentieprofiel van die vaste datum eruit?',
+          options: ['Kosten van vertraging die per maand ongeveer gelijk blijven', 'Kosten van vertraging die nu het hoogst zijn en dan snel wegzakken', 'Een waarde die langzaam groeit naarmate je langer wacht', 'Weinig kosten tot een deadline, dan ineens hoge kosten'],
           answer: 'Weinig kosten tot een deadline, dan ineens hoge kosten',
           why: 'Vóór de deadline is wachten goedkoop; erna staat de hele waarde of een boete op het spel.',
         },
         {
           q: 'Eén team, twee projecten. A: € 20k per maand, 2 maanden. B: € 20k per maand, 4 maanden. Welke volgorde kost in totaal de minste vertraging, en waarom?',
-          options: ['B eerst, omdat het grotere project meer waarde draagt', 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor', 'Maakt niet uit, omdat de bedragen per maand precies aan elkaar gelijk zijn', 'Allebei tegelijk op halve snelheid, zodat geen van beide wacht'],
+          options: ['B eerst, omdat het grotere project meer waarde draagt', 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor', 'Maakt niet uit, omdat de bedragen per maand gelijk zijn', 'Allebei tegelijk op halve snelheid, zodat geen van beide wacht'],
           answer: 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor',
           why: 'A eerst: B wacht 2 maanden, € 40k. B eerst: A wacht 4 maanden, € 80k.',
         },
         {
-          q: 'Waar is CD3 niet voor bedoeld?',
+          q: 'Je team bespreekt hoe je CD3 gaat gebruiken. Waar is CD3 niet voor bedoeld?',
           options: ['Beslissen of een project het doen waard is', 'Een wachtrij met klaar werk voor één team ordenen', 'Projecten met besparingen in euro’s vergelijken', 'De prijs van wachten zichtbaar maken in een overleg'],
           answer: 'Beslissen of een project het doen waard is',
           why: 'CD3 ordent werk dat al de moeite waard is; óf je het doet is een vraag voor de businesscase.',
@@ -599,7 +599,7 @@ export default {
       pre: [
         {
           q: 'De lijst van een fabriek telt 22 lopende projecten. Zeven bewegen al zes maanden niet, maar niemand heeft ze gestopt. Wat kosten ze?',
-          options: ['Aandacht en tijd, en ze verbergen hoe vol het portfolio is', 'Helemaal niks, want er werkt op dit moment niemand meer aan', 'Alleen het budget dat er eerder al aan is uitgegeven', 'Ze besparen geld, want ze staan officieel in de wacht'],
+          options: ['Aandacht en tijd, en ze verbergen hoe vol het portfolio is', 'Niks, want er werkt op dit moment niemand meer aan', 'Het budget dat er eerder al aan is uitgegeven', 'Ze besparen geld, want ze staan officieel in de wacht'],
           answer: 'Aandacht en tijd, en ze verbergen hoe vol het portfolio is',
           why: 'Stilstaande projecten kosten nog steeds overlegtijd, rapportage en aandacht, en laten de lijst lijken op werk dat gaat gebeuren.',
         },
@@ -621,12 +621,12 @@ export default {
       recall: [
         {
           q: 'Waarom haal je verplichte projecten er bovenaf voordat je de rest rangschikt?',
-          options: ['Ze hebben altijd de hoogste waarde per schaarse dag van allemaal', 'Finance boekt ze toch al in een apart budget, buiten de capex', 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit', 'De directie ziet ze liever niet in de rangorde naast de rest'],
+          options: ['Ze hebben de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt ze toch al in een apart budget, buiten de capex', 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit', 'De directie ziet ze liever niet in de rangorde naast de rest'],
           answer: 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit',
           why: 'Rangschikken heeft dan geen zin; wat telt is hun scope beperken tot wat echt nodig is.',
         },
         {
-          q: 'Wat zijn strategische potjes?',
+          q: 'Je wilt voorkomen dat kleine, veilige projecten het strategische werk verdringen. Hoe werken strategische potjes?',
           options: ['Groepen projecten met één gezamenlijke sponsor en één budgetregel', 'Capaciteit vooraf verdeeld over soorten werk, rangschikken per soort', 'De drie grootste projecten die samen de strategie dragen', 'Reserves voor spoedprojecten die in de loop van het jaar nog opkomen'],
           answer: 'Capaciteit vooraf verdeeld over soorten werk, rangschikken per soort',
           why: 'Potjes beschermen strategisch werk tegen verdringing door kleine, veilige projecten.',
@@ -640,8 +640,8 @@ export default {
           hint: 'Haal eerst de verplichte projecten eraf en neem dan het verbeteraandeel van wat overblijft.',
         },
         {
-          q: 'Welke vraag ontmaskert een zombieproject het best bij een portfolioreview?',
-          options: ['Hoeveel hebben we er tot nu toe in totaal aan uitgegeven?', 'Wie is dit project ooit begonnen, en in welk jaar was dat?', 'Staat het dit jaar nog steeds op de slide met de strategie?', 'Waren we nog niet begonnen, zouden we het vandaag starten?'],
+          q: 'Je zit bij een portfolioreview en een project sleept al jaren voort. Welke vraag ontmaskert een zombieproject het best?',
+          options: ['Hoeveel hebben we er tot nu toe in totaal aan uitgegeven?', 'Wie sponsort het nu, en hoe vaak komt de stuurgroep nog bijeen?', 'Staat het dit jaar nog op de slide met de strategie?', 'Waren we nog niet begonnen, zouden we het vandaag starten?'],
           answer: 'Waren we nog niet begonnen, zouden we het vandaag starten?',
           why: 'Die vraag negeert geld dat al weg is en toetst of het project nu zijn plek verdient.',
         },
@@ -712,19 +712,19 @@ export default {
         },
         {
           q: 'Wat maakt notulen van een stuurgroep bruikbaar?',
-          options: ['Een besluitenlijst: wat, wie, wanneer', 'Een volledig verslag van de hele discussie', 'De presentielijst met alle afmeldingen', 'Alle slides als bijlage erbij'],
+          options: ['Een besluitenlijst: wat, wie, wanneer', 'Een woordelijk verslag van de discussie, in volgorde van sprekers', 'Een overzicht van wie welke slides presenteerde', 'De slides als bijlage erbij'],
           answer: 'Een besluitenlijst: wat, wie, wanneer',
           why: 'Besluiten met eigenaren en datums kun je opvolgen; discussies niet.',
         },
         {
           q: 'Wanneer moet een projectleider escaleren?',
-          options: ['Pas als de tolerantie echt overschreden is, met de cijfers erbij', 'Telkens als de sponsor vraagt hoe het met het project gaat', 'Als een tolerantie overschreden is of binnen twee weken wordt, met opties', 'Alleen in het maandelijkse overleg, zodat de hele groep alles tegelijk ziet'],
+          options: ['Pas als de tolerantie echt overschreden is, met de cijfers erbij', 'Telkens als de sponsor vraagt hoe het met het project gaat', 'Als een tolerantie overschreden is of binnen twee weken wordt, met opties', 'Pas in het maandelijkse overleg, zodat de hele groep het tegelijk ziet'],
           answer: 'Als een tolerantie overschreden is of binnen twee weken wordt, met opties',
           why: 'Vroeg escaleren met opties laat ruimte om te handelen; laat escaleren meldt alleen schade.',
         },
         {
           q: 'Eén lid van de stuurgroep legt zich nooit ergens op vast. Wat is de meest waarschijnlijke reden?',
-          options: ['Hij is niet geïnteresseerd', 'Het overleg duurt te lang', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
+          options: ['Hij is niet geïnteresseerd', 'De stukken komen te laat en zijn te onduidelijk', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
           answer: 'Hij mist mandaat van zijn eigen baas',
           why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten; los het mandaat op, niet de persoon.',
         },
@@ -768,7 +768,7 @@ export default {
       pre: [
         {
           q: 'Een capexproject komt bij zijn goedkeuringsgate. De businesscase klopt, maar één offerte van een leverancier ontbreekt nog. Wat past het best?',
-          options: ['Stoppen, omdat niet aan elk gatecriterium is voldaan', 'Doorgaan, want die offerte komt er toch wel', 'Alle projecten in de wacht zetten tot de begrotingsronde van het najaar', 'Voorwaardelijke go: verder zodra de offerte er vóór een vaste datum is'],
+          options: ['Stoppen, omdat een gatecriterium nog niet helemaal is gehaald', 'Doorgaan, want die offerte komt er toch wel', 'Het project terugsturen naar de ontwerpfase voor een nieuwe businesscase', 'Voorwaardelijke go: verder zodra de offerte er vóór een vaste datum is'],
           answer: 'Voorwaardelijke go: verder zodra de offerte er vóór een vaste datum is',
           why: 'De case is gezond en één punt staat open, dus je keurt goed met een voorwaarde en een datum, in plaats van te stoppen of het te negeren.',
         },
@@ -808,7 +808,7 @@ export default {
         },
         {
           q: 'Waarom moeten poortwachters de mensen zijn die over het geld en de mensen gaan?',
-          options: ['Ze kennen de technische details beter dan wie ook', 'Alleen dan maakt een go de middelen ook echt vrij', 'De methode schrijft voor dat de hoogste mensen erbij zijn', 'Ze schrijven de businesscases toch zelf'],
+          options: ['Ze kennen de technische details beter dan wie ook', 'Alleen dan maakt een go de middelen ook echt vrij', 'De methode schrijft voor dat de hoogste mensen erbij zijn', 'Zij zijn eindverantwoordelijk voor de technische kwaliteit van het project'],
           answer: 'Alleen dan maakt een go de middelen ook echt vrij',
           why: 'Een go van mensen die geen middelen kunnen toezeggen, is een besluit waar niks op volgt.',
         },
@@ -852,8 +852,8 @@ export default {
       pre: [
         {
           q: 'Je hebt 20 minuten op de agenda van het MT (managementteam). Wanneer zeg je welk besluit je nodig hebt?',
-          options: ['Aan het eind, na het bewijs', 'Alleen als ze erom vragen', 'In de eerste minuut', 'Achteraf in een mail'],
-          answer: 'In de eerste minuut',
+          options: ['Aan het eind, na het bewijs, zodat de conclusie logisch volgt', 'Pas als iemand erom vraagt, om niet te sturen', 'In de eerste minuut, voordat je het bewijs laat zien', 'In het midden, zodra je de kern van het bewijs hebt laten zien'],
+          answer: 'In de eerste minuut, voordat je het bewijs laat zien',
           why: 'Een directie luistert anders zodra ze weet waarover ze moet beslissen.',
         },
       ],
@@ -873,8 +873,8 @@ export default {
       said: 'Wat je hoort in projecten: “Waar vraag je ons nu precies over te beslissen?”',
       recall: [
         {
-          q: 'Wat staat er bovenaan een directiestuk?',
-          options: ['De achtergrond van het project', 'Het besluit dat je nodig hebt', 'Je methode en aanpak', 'Het team dat erbij betrokken was'],
+          q: 'Je schrijft een stuk voor het MT dat maar één pagina mag zijn. Wat zet je bovenaan?',
+          options: ['De achtergrond van het project', 'Het besluit dat je nodig hebt', 'Je methode en aanpak', 'Een samenvatting van de voortgang'],
           answer: 'Het besluit dat je nodig hebt',
           why: 'Lezers haken af na de eerste alinea; daar moet de vraag in staan.',
         },
@@ -887,8 +887,8 @@ export default {
           hint: 'Zie het slot als grofweg een kwart praten en driekwart discussie.',
         },
         {
-          q: 'Waarom sorteer je een directiestuk vooraf voor met sleutelfiguren?',
-          options: ['Zodat je het in het overleg helemaal niet hoeft te presenteren', 'Omdat de wet het voor elk directiebesluit voorschrijft', 'Zodat het directiestuk zelf korter en veel minder gedetailleerd kan zijn', 'Besluiten vallen grotendeels vóór het overleg; voorkom verrassingen'],
+          q: 'Je loopt een directiestuk langs enkele directieleden voordat het op de agenda staat. Waarom doe je dat?',
+          options: ['Zodat je het in het overleg niet hoeft te presenteren', 'Om hun handtekening te verzamelen, zodat het stuk formeel is goedgekeurd', 'Zodat het directiestuk zelf korter en veel minder gedetailleerd kan zijn', 'Besluiten vallen grotendeels vóór het overleg; voorkom verrassingen'],
           answer: 'Besluiten vallen grotendeels vóór het overleg; voorkom verrassingen',
           why: 'Verraste directieleden gaan in de verdediging; voorbereide leden beslissen.',
         },
@@ -937,7 +937,7 @@ export default {
       pre: [
         {
           q: 'Een ERP-programma van € 6 miljoen meldt al negen maanden groen. Wie kan de directie het best vertellen of dat groen echt is?',
-          options: ['De programmamanager, die de details het best kent', 'De ERP-leverancier, wiens consultants elke dag op locatie zijn', 'Iemand die los staat van het programma, zoals een reviewer', 'De afdeling finance, die alle facturen controleert'],
+          options: ['De programmamanager, die de details van het programma het best kent', 'De ERP-leverancier, wiens consultants dagelijks op locatie zijn', 'Iemand die los staat van het programma, zoals een reviewer', 'De afdeling finance, die de facturen van het programma controleert'],
           answer: 'Iemand die los staat van het programma, zoals een reviewer',
           why: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst; een onafhankelijke blik toetst of het groen klopt.',
         },
@@ -965,13 +965,13 @@ export default {
         },
         {
           q: 'Wat is het belangrijkste doel van een Gateway-review of gezondheidscheck?',
-          options: ['De stuurgroep voor één belangrijk overleg vervangen', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'Het projectteam trainen in de projectmethode van het bedrijf'],
+          options: ['De stuurgroep voor één belangrijk overleg vervangen', 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit', 'De facturen en uren van de leverancier tegen het contract controleren', 'De maandelijkse voortgangsrapportage van het programma opstellen'],
           answer: 'Beslissers een onafhankelijke blik geven vóór een sleutelbesluit',
           why: 'Het toetst gereedheid en vertrouwen van buitenaf, op het moment dat het ertoe doet.',
         },
         {
           q: 'Waarom is de eigen groene status van een programmamanager niet genoeg zekerheid?',
-          options: ['Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst', 'Programmamanagers mogen zelf niet over de status rapporteren', 'Groene statussen in grote programma’s kloppen in de praktijk eigenlijk nooit', 'De directie accepteert alleen rapportages van het financeteam'],
+          options: ['Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst', 'Programmamanagers mogen zelf niet over de status rapporteren', 'De programmamanager mag de status pas groen maken na goedkeuring van de stuurgroep', 'De directie wil de status in een vast format van het financeteam'],
           answer: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst',
           why: 'Daar gaat onafhankelijkheid om: wie rapporteert, hoort niet de enige rechter te zijn.',
         },
@@ -1024,7 +1024,7 @@ export default {
       pre: [
         {
           q: 'Wanneer gaan de meeste baten van een project verloren?',
-          options: ['Tijdens het ontwerp', 'In het jaar nadat het project is afgesloten', 'Tijdens de pilot', 'Als de business case (de onderbouwing van kosten en baten) geschreven wordt'],
+          options: ['Tijdens het ontwerp, als de scope wordt aangepast', 'In het jaar nadat het project is afgesloten', 'Tijdens de pilot, als de eerste tegenvallers opduiken', 'Bij het schrijven van de businesscase (kosten en baten op papier)'],
           answer: 'In het jaar nadat het project is afgesloten',
           why: 'Het team vertrekt, de aandacht gaat ergens anders heen, en de oude manier sluipt terug terwijl niemand naar het getal kijkt.',
         },
@@ -1044,7 +1044,7 @@ export default {
       recall: [
         {
           q: 'Wie hoort eigenaar te zijn van de baten van een project?',
-          options: ['De projectleider die de verandering opleverde', 'De consultant die de oplossing ontwierp', 'De lijnmanager op wiens KPI of budget het landt', 'De afdeling finance die het resultaat elke maand boekt'],
+          options: ['De projectleider die de verandering opleverde', 'De consultant die de oplossing ontwierp', 'De lijnmanager op wiens KPI of budget het landt', 'De afdeling finance die het resultaat maandelijks boekt'],
           answer: 'De lijnmanager op wiens KPI of budget het landt',
           why: 'De baten ontstaan in de lijn nadat het project klaar is, dus moet de lijn er eigenaar van zijn.',
         },
@@ -1064,7 +1064,7 @@ export default {
         },
         {
           q: 'De afzeggingen daalden terwijl er tegelijk een andere verandering liep. Hoe rapporteer je dat?',
-          options: ['Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%', 'De hele daling claimen, want het project deed toch het meeste werk', 'Helemaal niks claimen, voor de zekerheid', 'Finance laten bepalen wat je over het resultaat zegt'],
+          options: ['Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%', 'De hele daling claimen, want het project deed toch het meeste werk', 'Niets claimen, voor de zekerheid', 'Finance laten bepalen wat je over het resultaat zegt'],
           answer: 'Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%',
           why: 'Een onderbouwde bandbreedte is geloofwaardig; een volledige claim wordt uit elkaar getrokken.',
         },
@@ -1108,7 +1108,7 @@ export default {
       pre: [
         {
           q: 'Een ERP-systeem met een planningsmodule gaat live. Waarom daalt de voorraad daar niet vanzelf door?',
-          options: ['Omdat ERP-systemen nooit effect hebben op de voorraad', 'Omdat finance de winst pas na een heel jaar boekt', 'Omdat voorraad afhangt van leveranciers, niet van de fabriek', 'Omdat planners ook anders moeten gaan plannen en bestellen'],
+          options: ['Omdat ERP-systemen de voorraad pas na twee jaar beïnvloeden', 'Omdat finance de winst pas na een heel jaar boekt', 'Omdat voorraad afhangt van leveranciers, niet van de fabriek', 'Omdat planners ook anders moeten gaan plannen en bestellen'],
           answer: 'Omdat planners ook anders moeten gaan plannen en bestellen',
           why: 'Een systeem is een middel; de baten komen pas als mensen er anders mee gaan werken.',
         },
@@ -1142,7 +1142,7 @@ export default {
         },
         {
           q: 'Je vindt op de kaart een middel zonder lijn naar een baat. Wat zegt dat?',
-          options: ['Het is het belangrijkste middel, omdat het alles ondersteunt', 'Het heeft meer budget nodig zodat het later een baat haalt', 'Het is misschien te schrappen, of er ontbreekt een verband', 'Het moet naar de kolom met doelen op de kaart'],
+          options: ['Het is het belangrijkste middel, omdat andere middelen erop leunen', 'Het heeft meer budget nodig zodat het later een baat haalt', 'Het is misschien te schrappen, of er ontbreekt een verband', 'Het moet naar de kolom met doelen op de kaart'],
           answer: 'Het is misschien te schrappen, of er ontbreekt een verband',
           why: 'Elk middel hoort via een bedrijfsverandering een baat te voeden; zo niet, vraag dan waarom het er is.',
         },
@@ -1220,8 +1220,8 @@ export default {
           hint: 'Reken de volle baat per kwartaal uit, neem per kwartaal het percentage en tel de vier op.',
         },
         {
-          q: 'Wat is een voorlopende indicator voor de baten van een ERP-planningsmodule?',
-          options: ['De voorraadwaarde aan het eind van het boekjaar', 'De leverbetrouwbaarheid naar klanten, gemeten over het hele jaar', 'De jaarlijkse afboeking van incourante voorraad', 'Het aandeel orders dat elke week in het systeem gepland wordt'],
+          q: 'Je wilt na de livegang van een ERP-planningsmodule vroeg zien of de baten komen. Welke indicator is voorlopend?',
+          options: ['De voorraadwaarde aan het eind van het boekjaar', 'De leverbetrouwbaarheid naar klanten, gemeten over het hele jaar', 'De daling van de totale voorraadkosten over het jaar', 'Het aandeel orders dat elke week in het systeem gepland wordt'],
           answer: 'Het aandeel orders dat elke week in het systeem gepland wordt',
           why: 'Die beweegt vroeg en laat zien of de bedrijfsverandering plaatsvindt; de andere zijn eindresultaten.',
         },
@@ -1233,7 +1233,7 @@ export default {
         },
         {
           q: 'Hoe voorkom je dubbeltelling als twee projecten aan dezelfde persen werken?',
-          options: ['Het grootste van de twee projecten de hele besparing laten claimen', 'Beide claims rapporteren en de directie achteraf laten kiezen', 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel', 'Alleen het project tellen dat toevallig als eerste klaar was'],
+          options: ['Het grootste van de twee projecten de hele besparing laten claimen', 'Beide claims rapporteren en de directie achteraf laten kiezen', 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel', 'Het project tellen dat als eerste klaar was'],
           answer: 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel',
           why: 'Vooraf het thuis van een baat vastleggen voorkomt achteraf ruzie en opgeblazen totalen.',
         },
@@ -1298,12 +1298,12 @@ export default {
       recall: [
         {
           q: 'Een manager blaast de baten bewust op om capex te winnen van andere afdelingen. Hoe heet dit?',
-          options: ['Strategisch mooier voorstellen', 'Optimisme', 'Ankeren op de cijfers van vorig jaar', 'Scope creep'],
+          options: ['Strategisch mooier voorstellen', 'Optimismebias', 'Ankeren op de cijfers van vorig jaar', 'Sunk-costdenken'],
           answer: 'Strategisch mooier voorstellen',
           why: 'Bewust opblazen om goedkeuring te krijgen; optimisme is de eerlijke variant.',
         },
         {
-          q: 'Waar laat een referentieklasseprognose je naar kijken?',
+          q: 'Je schat de doorlooptijd van een nieuw capexproject. Waar laat een referentieklasseprognose je dan naar kijken?',
           options: ['Het gedetailleerde plan van dit ene project, taak voor taak', 'Het oordeel van de meest ervaren engineer op locatie', 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte', 'De referentieklanten die de leverancier aandraagt'],
           answer: 'Hoe een groep vergelijkbare eerdere projecten echt uitpakte',
           why: 'Het vervangt de binnenblik op dit project door het trackrecord van vergelijkbare projecten.',
@@ -1318,7 +1318,7 @@ export default {
         },
         {
           q: 'Waarom houd je 12 tot 18 maanden na de opstart een evaluatie na de investering?',
-          options: ['Om te beslissen over de bonus van de projectmanager', 'Om de kostenplaats van het project formeel te sluiten', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
+          options: ['Om te beslissen over de bonus van de projectmanager', 'Om de leverancier te beoordelen voor de volgende aanbesteding', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
           answer: 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases',
           why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt.',
         },
