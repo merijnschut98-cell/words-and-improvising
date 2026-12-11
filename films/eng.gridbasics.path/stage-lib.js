@@ -286,8 +286,22 @@ const STAGE = (() => {
       + txt(420, 366, tr('kan het op afstand?', 'can we switch it remotely?'), 20, 'middle', 'mf-on'));
   }
 
+  // ------------------------------------------------------------ s7 (end): how many homes one transformer feeds
+  function hmBase() { return PANEL() + tag(tr('schatting', 'estimate'), 620, 380); }
+  function hmIn(a1, a2) {
+    const total = 300;
+    const shown = Math.round(total * a1);
+    let dots = '';
+    for (let i = 0; i < shown; i++) dots += rect(232 + (i % 30) * 13, 130 + Math.floor(i / 30) * 13, 9, 9, a2 > 0.5 ? 'mf-accf' : 'mf-tile', 2);
+    let out = op(a1, trafo(252, 76, 14) + txt(280, 70, '630 kVA', 22, 'start', 'mf-on') + txt(620, 70, tr('2 kVA per woning', '2 kVA per home'), 20, 'end', 'mf-txt'));
+    out += dots;
+    out += op(a1, txt(232, 300, tr('ruwweg 300 woningen', 'roughly 300 homes'), 22, 'start', 'mf-on'));
+    out += op(a2, txt(232, 340, tr('warmtepompen en auto’s verhogen de piek', 'heat pumps and cars raise the peak'), 20, 'start', 'mf-txt') + txt(232, 366, tr('netstation vaak een knelpunt', 'distribution substation often a bottleneck'), 20, 'start', 'mf-on'));
+    return out;
+  }
+
   // ------------------------------------------------------------ the scenes
-  const HUDS = ['loss', 'ladder', 'mvlv', 'dso', 'bound', 'ring', 'kiosk', 'room', 'house', 'field'];
+  const HUDS = ['loss', 'ladder', 'mvlv', 'dso', 'bound', 'ring', 'kiosk', 'room', 'homes', 'house', 'field'];
   set(E.lsBase, lsBase());
   set(E.laBase, laBase());
   set(E.mvBase, mvBase());
@@ -295,6 +309,7 @@ const STAGE = (() => {
   set(E.boBase, boBase());
   set(E.riBase, riBase());
   set(E.ksBase, ksBase());
+  set(E.hmBase, hmBase());
   set(E.hoBase, hoBase());
   set(E.fiBase, fiBase());
   function render(sid, si, u, map) {
@@ -354,13 +369,23 @@ const STAGE = (() => {
       set(E.riNet, riNet(b === 0 ? span(p, 0.05, 0.5) : 1, fed, fault, iso, nopC));
       set(E.riTxt, riTxt(b === 0 ? span(p, 0.5, 0.8) : 1, on(b, 2, p, 0.05, 0.3) * (1 - on(b, 3, p, 0, 0.2))));
     } else if (sid === 6) {
-      const room = on(b, 4, p, 0, 0.15);
-      vis.kiosk = on(b, 1, p, 0, 0.12) * (1 - room);
+      // beats 5 and 6 are the capacity of the transformer: homes per transformer, then the pressure of heat pumps and cars
+      const gap = b >= 5 ? (b === 5 ? span(p, 0, 0.12) : 1) : 0;
+      const room = on(b, 4, p, 0, 0.15) * (1 - gap);
+      vis.kiosk = b >= 5 ? 0 : on(b, 1, p, 0, 0.12) * (1 - room);
       vis.room = room;
+      vis.homes = gap;
       feed = 1;
       flow = 1;
       set(E.ksParts, ksParts(on(b, 1, p, 0.05, 0.3), on(b, 2, p, 0.05, 0.3), on(b, 3, p, 0.05, 0.3)));
       set(E.ksRoom, ksRoom(1));
+      set(E.hmIn, b >= 5 ? hmIn(b === 5 ? span(p, 0.1, 0.8) : 1, on(b, 6, p, 0.05, 0.3)) : '');
+    } else if (sid === 9) {
+      // the opening: the whole journey alive, the current running in the line, the trenches and the cables
+      hv = 1;
+      trench = 1;
+      feed = 1;
+      flow = 1;
     } else if (sid === 7) {
       vis.house = span(u, 0, 0.04);
       feed = 1;

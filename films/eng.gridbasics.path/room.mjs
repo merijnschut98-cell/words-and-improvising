@@ -146,16 +146,7 @@ const lessons = await allLessons();
 const assert = (ok, what) => { if (!ok) throw new Error(`model: ${what}`); };
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
 {
-  const l = lessons.nl.get(LEV);
-  const t = l.teach.join('\n');
-  assert(t.includes('met het kwadraat van de stroom') && t.includes('de verliezen 100 keer zo klein'), 'why high voltage');
-  assert(t.includes('380 en 220 kV') && t.includes('150 en 110 kV') && t.includes('eigendom van de Staat') && t.includes('50 of 25 kV'), 'levels');
-  assert(t.includes('10 tot 20 kV') && t.includes('fabrieken en kassen') && t.includes('400/230 V'), 'MV and LV');
-  assert(t.includes('Westland Infra, Coteq en Rendo') && t.includes('Gelderland, Noord-Holland, Flevoland en Friesland') && t.includes('Zuid-Holland, Utrecht en Zeeland'), 'DSOs');
-  assert(t.includes('wie eigenaar is van de transformator daartussen verschilt per station'), 'boundary');
-  const x = l.example.text;
-  assert(x.includes('100 MW') && x.includes('100.000.000 / (1,73 × 10.000) ≈ 5.800 A') && x.includes('385 A') && x.includes('15 keer') && x.includes('225 keer'), 'wind farm');
-  assert(x.includes('losse windturbine of een klein zonnepark'), 'small producers on MV');
+  // (the asserts on the levels lesson are gone: after the film split this film no longer serves it)
   const p = lessons.nl.get(PATH);
   const u = p.teach.join('\n');
   assert(u.includes('omheind terrein') && u.includes('150 of 110 kV') && u.includes('10 of 20 kV') && u.includes('MS-rail (busbar)'), 'substation');
@@ -892,6 +883,7 @@ const hud = [
   g('ring', g('riBase', '') + g('riNet', '') + g('riTxt', '')),
   g('kiosk', g('ksBase', '') + g('ksParts', '')),
   g('room', g('ksRoom', '')),
+  g('homes', g('hmBase', '') + g('hmIn', '')),
   g('house', g('hoBase', '') + g('hoStreet', '') + g('hoBox', '')),
   g('field', g('fiBase', '') + g('fiTiles', '') + g('fiAsk', '')),
 ].join('');

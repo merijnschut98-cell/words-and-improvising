@@ -15,7 +15,6 @@
   ],
   "films": [
     "eng.gridbasics.congestion",
-    "eng.gridbasics.path",
     "eng.maintenance.failure",
     "eng.mechanics.load",
     "eng.mechanics.tensile",
@@ -27,7 +26,6 @@
     "eng.gridbasics.congestion#3"
   ],
   "staleLessons": [
-    "eng.gridbasics.congestion",
-    "eng.gridbasics.path"
+    "eng.gridbasics.congestion"
   ]
 }
