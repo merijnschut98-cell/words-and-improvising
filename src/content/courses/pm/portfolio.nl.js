@@ -289,8 +289,8 @@ export default {
         },
         {
           q: 'Een tranche is klaar en de gebruikers werken er een maand mee. Wat beslist de tranche-review dan?',
-          options: ['Doorgaan, aanpassen, pauzeren of stoppen, op grond van gebruik en baten', 'Welke leverancier het contract krijgt voor de volgende tranche van het werk', 'Hoe het resterende budget over de verschillende projectteams verdeeld wordt', 'Wie een bonus krijgt voor het op tijd en binnen budget leveren van de tranche'],
-          answer: 'Doorgaan, aanpassen, pauzeren of stoppen, op grond van gebruik en baten',
+          options: ['Doorgaan, aanpassen, pauzeren of stoppen, op grond van vermogens, gebruik en baten', 'Welke leverancier het contract krijgt voor de volgende tranche van het werk', 'Hoe het resterende budget over de verschillende projectteams verdeeld wordt', 'Wie een bonus krijgt voor het op tijd en binnen budget leveren van de tranche'],
+          answer: 'Doorgaan, aanpassen, pauzeren of stoppen, op grond van vermogens, gebruik en baten',
           why: 'De review maakt van het einde van een tranche een echt besluit over de rest van het programma.',
         },
         {
@@ -971,7 +971,7 @@ export default {
         },
         {
           q: 'Waarom is de eigen groene status van een programmamanager niet genoeg zekerheid?',
-          options: ['Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst', 'Programmamanagers mogen zelf niet over de status rapporteren', 'De programmamanager mag de status pas groen maken na goedkeuring van de stuurgroep', 'De directie wil de status in een vast format van het financeteam'],
+          options: ['Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst', 'Programmamanagers mogen zelf niet over de status rapporteren', 'Programmamanagers kennen de details niet goed genoeg om het programma te beoordelen', 'De directie wil de status in een vast format van het financeteam'],
           answer: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst',
           why: 'Daar gaat onafhankelijkheid om: wie rapporteert, hoort niet de enige rechter te zijn.',
         },

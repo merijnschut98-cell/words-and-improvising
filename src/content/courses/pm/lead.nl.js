@@ -206,7 +206,7 @@ export default {
         },
         {
           q: 'Waarom praat je vóór een groepsoverleg één-op-één met de belangrijkste mensen?',
-          options: ['Om tijd te besparen, zodat het groepsoverleg zelf kort en formeel kan blijven', 'Om hun steun vast te leggen, zodat het overleg een formaliteit wordt en niemand nog vragen stelt', 'Om het besluit erdoor te krijgen voordat ze in het openbaar, waar hun collega’s bij zijn, bezwaar kunnen maken', 'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden'],
+          options: ['Om tijd te besparen, zodat het groepsoverleg zelf kort en formeel kan blijven', 'Omdat de belangrijkste mensen meer zeggen als de sponsor er niet bij is', 'Om het besluit erdoor te krijgen voordat ze in het openbaar, waar hun collega’s bij zijn, bezwaar kunnen maken', 'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden'],
           answer: 'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
           why: 'Eén-op-één kunnen ze vragen stellen en meedenken; in een groep gaan ze verdedigen.',
         },
@@ -376,7 +376,7 @@ export default {
         },
         {
           q: 'Een senior manager gaat tegen je feedback in: “Zo ging het niet.” Wat doe je?',
-          options: ['De feiten nog stelliger herhalen, zodat hij er niet omheen kan', 'Het laten vallen en sorry zeggen dat je erover begon', 'Escaleren naar de sponsor, die het kan beoordelen', 'Vragen wat hij zag, en naar zijn versie luisteren'],
+          options: ['De feiten nog stelliger herhalen, zodat hij er niet omheen kan', 'De feedback laten vallen en het over de toekomst hebben', 'Escaleren naar de sponsor, die het kan beoordelen', 'Vragen wat hij zag, en naar zijn versie luisteren'],
           answer: 'Vragen wat hij zag, en naar zijn versie luisteren',
           why: 'De feiten opnieuw bevechten maakt er een wedstrijd van; zijn kijk kan je informatie geven die je miste.',
         },
@@ -534,7 +534,7 @@ export default {
         },
         {
           q: 'Iemands opmerking heeft je project geschaad. Waar praat je over, en waar vraag je naar?',
-          options: ['Je benoemt zijn bedoeling, je vraagt naar de feiten', 'Je praat over jouw impact, je vraagt naar zijn bedoeling', 'Je praat over allebei, zodat er niks onbesproken blijft tussen jullie', 'Je vermijdt allebei en houdt het bij de planning'],
+          options: ['Je benoemt zijn bedoeling, je vraagt naar de feiten', 'Je praat over jouw impact, je vraagt naar zijn bedoeling', 'Je praat over allebei, zodat er niks onbesproken blijft tussen jullie', 'Je praat over geen van beide en vraagt nergens naar, om de vrede te bewaren'],
           answer: 'Je praat over jouw impact, je vraagt naar zijn bedoeling',
           why: 'De impact op jou ken je; zijn bedoeling ken je niet, dus die vraag je.',
         },
@@ -869,7 +869,7 @@ export default {
         },
         {
           q: '“Heb je erover nagedacht het rek te verplaatsen?” Waarom is dit een coachfout?',
-          options: ['Hij is te lang om in een korte cyclus te stellen', 'Het is een gesloten vraag, en die werken niet in een coachcyclus', 'Hij noemt de doeltoestand niet', 'Het is een antwoord vermomd als vraag'],
+          options: ['Hij is te lang om in een korte cyclus te stellen', 'Het gaat over de gevoelens van de leerling, niet over het proces', 'Hij noemt de doeltoestand niet', 'Het is een antwoord vermomd als vraag'],
           answer: 'Het is een antwoord vermomd als vraag',
           why: 'De leerling hoort de oplossing van de coach en stopt met zelf nadenken.',
         },

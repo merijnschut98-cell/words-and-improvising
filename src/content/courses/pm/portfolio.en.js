@@ -768,7 +768,7 @@ export default {
       pre: [
         {
           q: 'A capex project reaches its approval gate. The business case holds, but one quote from a supplier is still missing. What fits best?',
-          options: ['Kill, because a gate criterion has not been fully met', 'Go, because the quote will surely come in anyway', 'Send the project back to the design phase for a new business case', 'A conditional go: continue once the quote is in by a set date'],
+          options: ['Kill, because a gate criterion has not been fully met', 'Go, because the quote will come in anyway', 'Send the project back to the design phase for a new business case', 'A conditional go: continue once the quote is in by a set date'],
           answer: 'A conditional go: continue once the quote is in by a set date',
           why: 'The case is sound and one item is open, so you approve with a condition and a date rather than stopping or ignoring it.',
         },
@@ -971,7 +971,7 @@ export default {
         },
         {
           q: 'Why is a programme manager’s own green status not enough assurance?',
-          options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'The programme manager can turn the status green after the steering group approves', 'The board wants the status in a fixed format from the finance team'],
+          options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'Programme managers do not know the details well enough to judge the programme', 'The board wants the status in a fixed format from the finance team'],
           answer: 'Whoever does the work and reports on it has a stake in the outcome',
           why: 'Independence is the point: the reporter should not be the only judge.',
         },

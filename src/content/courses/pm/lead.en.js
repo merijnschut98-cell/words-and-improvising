@@ -206,7 +206,7 @@ export default {
         },
         {
           q: 'Why do you talk to key people one-on-one before a group meeting?',
-          options: ['To save time, so the group meeting itself can be short and formal', 'To lock in their support, so the meeting becomes a formality and nobody asks questions', 'To get the decision through before they can raise objections in public, in front of their peers', 'People rarely change position in public, and nobody likes surprises in front of peers'],
+          options: ['To save time, so the group meeting itself can be short and formal', 'Because key people say more when the sponsor is not in the group', 'To get the decision through before they can raise objections in public, in front of their peers', 'People rarely change position in public, and nobody likes surprises in front of peers'],
           answer: 'People rarely change position in public, and nobody likes surprises in front of peers',
           why: 'In a one-on-one they can ask questions and shape it; in a group they defend.',
         },
@@ -869,7 +869,7 @@ export default {
         },
         {
           q: '“Have you thought about moving the rack?” Why is this a coach mistake?',
-          options: ['It is too long to ask during a short cycle', 'It is a closed question, and those do not work in a coaching cycle', 'It doesn’t mention the target condition', 'It is an answer disguised as a question'],
+          options: ['It is too long to ask during a short cycle', 'It is about the learner’s feelings, not about the process', 'It doesn’t mention the target condition', 'It is an answer disguised as a question'],
           answer: 'It is an answer disguised as a question',
           why: 'The learner hears the coach’s solution and stops thinking for himself.',
         },
