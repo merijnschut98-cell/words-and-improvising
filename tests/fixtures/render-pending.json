@@ -42,10 +42,6 @@
     "eng.moulding.cycle",
     "eng.moulding.defects",
     "eng.moulding.fillers",
-    "eng.moulding.machine",
-    "eng.moulding.screw",
-    "eng.moulding.setup",
-    "eng.moulding.warpage",
     "eng.switchgear.protection",
     "eng.transformers.principle"
   ]

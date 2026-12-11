@@ -1345,6 +1345,110 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.polymers.en.vtt"
       }
+    },
+    "eng.moulding.machine": {
+      "poster": "src/content/courses/films/eng.moulding.machine.jpg",
+      "nl": {
+        "dur": 196.5,
+        "bytes": 4185820,
+        "scenes": [
+          0,
+          51.97,
+          88.18,
+          159.39
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.machine.nl.vtt"
+      },
+      "en": {
+        "dur": 208.4,
+        "bytes": 4325805,
+        "scenes": [
+          0,
+          55.95,
+          93.14,
+          168.8
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.machine.en.vtt"
+      }
+    },
+    "eng.moulding.screw": {
+      "poster": "src/content/courses/films/eng.moulding.screw.jpg",
+      "nl": {
+        "dur": 147.6,
+        "bytes": 3173133,
+        "scenes": [
+          0,
+          15.41,
+          46.19,
+          91.54
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.screw.nl.vtt"
+      },
+      "en": {
+        "dur": 156.1,
+        "bytes": 3296467,
+        "scenes": [
+          0,
+          16.45,
+          47.8,
+          94.75
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.screw.en.vtt"
+      }
+    },
+    "eng.moulding.warpage": {
+      "poster": "src/content/courses/films/eng.moulding.warpage.jpg",
+      "nl": {
+        "dur": 184.8,
+        "bytes": 3087582,
+        "scenes": [
+          0,
+          9.43,
+          45.43,
+          73.25,
+          149.06
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.warpage.nl.vtt"
+      },
+      "en": {
+        "dur": 199.3,
+        "bytes": 3301518,
+        "scenes": [
+          0,
+          10.36,
+          50.34,
+          80.7,
+          163.28
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.warpage.en.vtt"
+      }
+    },
+    "eng.moulding.setup": {
+      "poster": "src/content/courses/films/eng.moulding.setup.jpg",
+      "nl": {
+        "dur": 214,
+        "bytes": 4588980,
+        "scenes": [
+          0,
+          41.36,
+          93.41,
+          131.56,
+          152.49
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.setup.nl.vtt"
+      },
+      "en": {
+        "dur": 229.6,
+        "bytes": 4810592,
+        "scenes": [
+          0,
+          44.57,
+          99.86,
+          141.4,
+          164.25
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.setup.en.vtt"
+      }
     }
   }
 }
