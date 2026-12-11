@@ -320,7 +320,7 @@ export function renderFeedback(app, params, root) {
     rows.map((r) => h('div', { class: 'week-row' },
       h('span', {}, t(LABEL[r.key])),
       h('b', { class: r.better === true ? 'good' : r.better === false ? 'bad' : '' },
-        `${r.before} → ${r.now} `, r.better === true ? ico('check') : null)))) : null;
+        `${t.num(r.before)} → ${t.num(r.now)} `, r.better === true ? ico('check') : null)))) : null;
 
   function onNext() {
     app.nextAfterRound(commit());
@@ -351,12 +351,12 @@ export function renderFeedback(app, params, root) {
     h('section', { class: 'stats' },
       chip(metrics.words, t('m_words')),
       chip(metrics.wpm, t('m_wpm')),
-      chip(metrics.fillerRate, t('m_fillers'), fillerTone),
+      chip(t.num(metrics.fillerRate), t('m_fillers'), fillerTone),
       chip(Math.round(durationS), t('m_time'))),
     prompt.drill === 'pause' && metrics.pauses != null
       ? h('section', { class: 'stats two' },
         chip(metrics.pauses, t('pausesLabel'), metrics.pauses >= 3 ? 'good' : 'ok'),
-        chip(pauseRatio(metrics.pauses, metrics.fillerCount) ?? '–', t('pauseRatio'),
+        chip(t.num(pauseRatio(metrics.pauses, metrics.fillerCount)) ?? '–', t('pauseRatio'),
           (pauseRatio(metrics.pauses, metrics.fillerCount) ?? 0) >= 0.75 ? 'good' : 'ok'))
       : null,
     shadowCard,

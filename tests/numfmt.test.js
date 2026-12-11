@@ -39,3 +39,22 @@ test('calibration and gap lines use the decimal comma in nl', () => {
   assert.match(nl('friendsCalib', 3, 4.5, 3.5, 2), /4,5.*3,5/);
   assert.match(translator('en')('calib_harsh', -1.5, 8), /1\.5/);
 });
+
+test('English templates keep the decimal point', () => {
+  const en = translator('en');
+  assert.match(en('calib_fair', 0.5, 8), /within 0\.5 of/);
+  assert.match(en('calib_fair', -0.5, 8), /within 0\.5 of/);
+  assert.match(en('friendsCalib', 3, 4.5, 3.5, 2), /4\.5.*3\.5/);
+  assert.match(en('lbGap_generous', 4, 2.5, 1.5), /1\.5 too high/);
+});
+
+test('translator leaves integers, negatives and missing values usable', () => {
+  const nl = translator('nl');
+  assert.match(nl('voice_fact_phrases', 1, 2.5), /^1 zinsstuk,/);
+  assert.match(nl('voice_fact_volume', 6.5, -3.5), /werd je zachter/);
+  assert.match(nl('voice_fact_volume', 6.5, -1.5), /bleef je gelijk/);
+  assert.match(nl('voice_fact_volume', 6.5, null), /6,5 dB$/);
+  assert.equal(nl.num(-1.5), '-1,5');
+  assert.equal(nl.num(undefined), undefined);
+  assert.ok(Number.isNaN(nl.num(NaN)));
+});

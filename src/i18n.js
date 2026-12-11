@@ -484,7 +484,7 @@ const STRINGS = {
     skillsLocal: 'Estimated without the coach: fluency from fillers, vocabulary from word variety. Clarity and structure (dimmed) come from your own ratings only.',
     calibTitle: 'How well do you judge yourself?',
     calib_harsh: (g, n) => `You rate yourself ${Math.abs(g)} lower than the coach (last ${n} rounds). You’re harder on yourself than you need to be.`,
-    calib_fair: (g, n) => `Your self-rating is within ${d(Math.abs(g) || 0)} of the coach (last ${n} rounds). You read yourself well.`,
+    calib_fair: (g, n) => `Your self-rating is within ${Math.abs(g) || 0} of the coach (last ${n} rounds). You read yourself well.`,
     calib_generous: (g, n) => `You rate yourself ${g} higher than the coach (last ${n} rounds). Listen back to a recording before you rate.`,
     calibLocal_harsh: 'Your fillers went down, but your self-rating didn’t go up. You improved more than you give yourself credit for.',
     calibLocal_fair: 'Your self-rating moves with your filler count. You read yourself well.',

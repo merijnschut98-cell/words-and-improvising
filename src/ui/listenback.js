@@ -209,7 +209,7 @@ export function renderListenback(app, params, root) {
         h('h2', { class: 'card-title' }, t('lbCompareTitle')),
         rows.filter((x) => LABEL[x.key]).map((x) => h('div', { class: 'week-row' },
           h('span', {}, t(LABEL[x.key])),
-          h('b', { class: x.better === true ? 'good' : x.better === false ? 'bad' : '' }, `${x.before} → ${x.now} `, x.better === true ? ico('check') : null))),
+          h('b', { class: x.better === true ? 'good' : x.better === false ? 'bad' : '' }, `${t.num(x.before)} → ${t.num(x.now)} `, x.better === true ? ico('check') : null))),
         h('div', { class: 'lb-cols' }, col(pair[0], t('lbOld')), col(pair[1], t('lbNew'))),
         h('p', { class: 'muted small' }, h('mark', {}, t('lbFillerLegend'))));
     })() : null;
