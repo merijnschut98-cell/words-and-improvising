@@ -16,14 +16,6 @@
     "nobody": 2,
     "echo": 2
   },
-  "eng.process": {
-    "absolute": 36,
-    "length": 1,
-    "offtopic": 21,
-    "echo": 5,
-    "shortstem": 13,
-    "definition": 4
-  },
   "eng.mechanics": {
     "absolute": 36,
     "offtopic": 27,
@@ -51,13 +43,6 @@
   "eng.safety": {
     "offtopic": 36,
     "definition": 1
-  },
-  "eng.fluids": {
-    "absolute": 50,
-    "shortstem": 9,
-    "length": 6,
-    "offtopic": 12,
-    "echo": 2
   },
   "eng.power": {
     "absolute": 18,
