@@ -1503,6 +1503,29 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.defects.en.vtt"
       }
+    },
+    "eng.lines.linebasics": {
+      "poster": "src/content/courses/films/eng.lines.linebasics.jpg",
+      "nl": {
+        "dur": 145.8,
+        "bytes": 2891544,
+        "scenes": [
+          0,
+          44.33,
+          84.18
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linebasics.nl.vtt"
+      },
+      "en": {
+        "dur": 154,
+        "bytes": 2987801,
+        "scenes": [
+          0,
+          46.8,
+          89.94
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linebasics.en.vtt"
+      }
     }
   }
 }

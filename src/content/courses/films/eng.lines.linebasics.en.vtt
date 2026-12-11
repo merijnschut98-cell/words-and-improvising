@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.804 --> 00:00:03.091
+This is an assembly line for water pumps.
+
+2
+00:00:03.869 --> 00:00:07.968
+A row of stations, workplaces where one fixed part of the work is done,
+
+3
+00:00:08.153 --> 00:00:10.382
+like fitting a seal or tightening screws.
+
+4
+00:00:11.417 --> 00:00:13.170
+Transport moves the product on.
+
+5
+00:00:13.816 --> 00:00:16.162
+That can be by hand or over a roller track.
+
+6
+00:00:16.876 --> 00:00:19.257
+Or on a conveyor, a moving belt or chain.
+
+7
+00:00:19.954 --> 00:00:23.739
+Pallets are flat carriers that ride over the belt and hold the product.
+
+8
+00:00:24.807 --> 00:00:26.432
+Each station adds something.
+
+9
+00:00:27.160 --> 00:00:31.235
+First the pump housing, then the impeller and the cover with six screws.
+
+10
+00:00:31.976 --> 00:00:33.183
+Finally the test.
+
+11
+00:00:33.932 --> 00:00:35.476
+At the end the pump is done.
+
+12
+00:00:36.453 --> 00:00:40.098
+When you walk along a line, follow one product from start to end.
+
+13
+00:00:40.803 --> 00:00:43.543
+Count the stations and ask at each what is added,
+
+14
+00:00:43.787 --> 00:00:45.830
+and whether a person or a machine does it.
+
+15
+00:00:47.226 --> 00:00:49.920
+A manual station is a person with hand tools,
+
+16
+00:00:50.163 --> 00:00:51.986
+like here at the housing and the cover.
+
+17
+00:00:52.971 --> 00:00:57.395
+Semi-automatic means the person loads and starts, and a machine does the work.
+
+18
+00:00:58.121 --> 00:00:59.897
+That is a press or a screw unit.
+
+19
+00:01:00.682 --> 00:01:03.004
+This press pushes the impeller into place.
+
+20
+00:01:04.025 --> 00:01:08.041
+Fully automatic means a robot or machine does it all, like this test.
+
+21
+00:01:08.818 --> 00:01:10.397
+You recognise it by the guarding.
+
+22
+00:01:11.127 --> 00:01:12.044
+That is fences,
+
+23
+00:01:12.230 --> 00:01:15.794
+or a light curtain that stops the machine when someone reaches through.
+
+24
+00:01:16.757 --> 00:01:19.857
+The stack light also gives an automatic station away.
+
+25
+00:01:20.565 --> 00:01:22.498
+That is the lamp column on the machine.
+
+26
+00:01:23.152 --> 00:01:26.704
+Usually green means running, yellow waiting and red a fault.
+
+27
+00:01:27.504 --> 00:01:28.978
+That can differ per plant.
+
+28
+00:01:30.343 --> 00:01:33.640
+The cycle time is the time a station needs for one product.
+
+29
+00:01:34.400 --> 00:01:36.397
+You measure it with a stopwatch over ten
+
+30
+00:01:36.443 --> 00:01:38.812
+products and take the value you usually see.
+
+31
+00:01:39.448 --> 00:01:43.221
+Here 50, 55, 65 and 45 seconds.
+
+32
+00:01:44.298 --> 00:01:47.317
+The station with the longest cycle time is the bottleneck.
+
+33
+00:01:47.995 --> 00:01:50.607
+The whole line cannot go faster than that station.
+
+34
+00:01:51.312 --> 00:01:57.070
+With stations of 30, 40 and 35 seconds, a product comes out every 40 seconds.
+
+35
+00:01:58.128 --> 00:01:59.405
+Takt is the other side.
+
+36
+00:02:00.135 --> 00:02:03.246
+It is the time you have per product to meet customer demand.
+
+37
+00:02:04.007 --> 00:02:08.790
+960 products in 480 minutes gives 30 seconds.
+
+38
+00:02:09.532 --> 00:02:15.059
+Here the customer wants 420 pumps in a shift of 7 hours, so 60 seconds.
+
+39
+00:02:15.827 --> 00:02:20.157
+Every cycle time must stay at or under takt, or the line falls behind.
+
+40
+00:02:21.163 --> 00:02:24.681
+The cover station, at 65 seconds, is above takt.
+
+41
+00:02:25.443 --> 00:02:29.773
+The line makes 387 pumps per shift, 33 short.
+
+42
+00:02:30.537 --> 00:02:32.232
+So that is where you look first.
