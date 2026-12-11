@@ -140,7 +140,7 @@ const SAY = [
       en: 'The starting number is about the people in the step, or a few fewer, then adjust. Too loose changes nothing, too tight leaves people waiting.' },
     { nl: 'Lean kent dit als een supermarkt of een vaste buffer. De limiet maakt de bottleneck zichtbaar, want daar hoopt het werk zich op.',
       en: 'Lean knows this as a supermarket or a fixed buffer. The limit makes the bottleneck visible, because work piles up there.' },
-    { nl: 'Typische fouten zijn limieten oprekken bij drukte, limieten per persoon in plaats van per stap, en geen afspraak als een kolom vol zit.',
+    { nl: 'Typische fouten zijn limieten oprekken bij drukte en limieten per persoon in plaats van per stap. Ook is er geen afspraak als een kolom vol zit.',
       en: 'Typical mistakes are stretching limits when busy and limits per person instead of per step. Also no rule for a full column.' },
     { nl: 'Sommigen kiezen één limiet voor het hele systeem. Vraag een team wat het doet als de volgende kolom vol zit.',
       en: 'Some use one limit for the whole system. Ask a team what it does when the next column is full.' },

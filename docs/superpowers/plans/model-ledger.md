@@ -473,3 +473,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Render: pm.agile forecast, flowsteer, board, flowmetrics, wip | sonnet | 33 | 61 min | 110k | 4 rendered and uploaded; wip failed nl listen guard |
 | 2026-12-11 | Select-all order rule (validator, ratchet) and lesson fixes in 4 modules | sonnet | 55 | 11 min | 140k | reviewed, merged; 79 bank items on the ratchet |
 | 2026-12-11 | Review: select-all order rule | opus | 22 | 7 min | 140k | approved; message language and stale-key test fixed |
+| 2026-12-11 | Fix and render pm.agile.wip (nl sentence split) | sonnet | 17 | 22 min | 103k | guards pass, uploaded, bytes verified |

@@ -1484,6 +1484,31 @@
         ],
         "vtt": "src/content/courses/films/pm.agile.flowmetrics.en.vtt"
       }
+    },
+    "pm.agile.wip": {
+      "poster": "src/content/courses/films/pm.agile.wip.jpg",
+      "nl": {
+        "dur": 116,
+        "bytes": 2983668,
+        "scenes": [
+          0,
+          8.32,
+          41.01,
+          89.4
+        ],
+        "vtt": "src/content/courses/films/pm.agile.wip.nl.vtt"
+      },
+      "en": {
+        "dur": 123.9,
+        "bytes": 3104934,
+        "scenes": [
+          0,
+          9.94,
+          46.48,
+          94.58
+        ],
+        "vtt": "src/content/courses/films/pm.agile.wip.en.vtt"
+      }
     }
   }
 }

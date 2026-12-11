@@ -4,7 +4,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v572';
+const CACHE = 'vantage-point-v573';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -47,6 +47,7 @@ const SHELL = [
   'src/content/courses/films/eng.moulding.fillers.html', 'src/content/courses/films/eng.moulding.polymers.html', 'src/content/courses/films/eng.moulding.mouldparts.html', 'src/content/courses/films/eng.moulding.tooling.html', 'src/content/courses/films/eng.moulding.setup.html', 'src/content/courses/films/eng.moulding.warpage.html', 'src/content/courses/films/eng.moulding.screw.html', 'src/content/courses/pictures/eng.moulding.js',
   'src/content/courses/films/eng.machining.tools.html', 'src/content/courses/films/eng.machining.deephole.html', 'src/content/courses/films/eng.machining.holes.html', 'src/content/courses/films/eng.machining.drill.html', 'src/content/courses/films/eng.machining.fiveaxis.html', 'src/content/courses/films/eng.machining.millstrategy.html', 'src/content/courses/films/eng.machining.millfeeds.html', 'src/content/courses/films/eng.machining.mill.html', 'src/content/courses/pictures/eng.machining.js',
   'src/content/courses/films/pm.agile.forecast.nl.vtt', 'src/content/courses/films/pm.agile.forecast.en.vtt', 'src/content/courses/films/pm.agile.forecast.jpg', 'src/content/courses/films/pm.agile.flowsteer.nl.vtt', 'src/content/courses/films/pm.agile.flowsteer.en.vtt', 'src/content/courses/films/pm.agile.flowsteer.jpg', 'src/content/courses/films/pm.agile.board.nl.vtt', 'src/content/courses/films/pm.agile.board.en.vtt', 'src/content/courses/films/pm.agile.board.jpg', 'src/content/courses/films/pm.agile.flowmetrics.nl.vtt', 'src/content/courses/films/pm.agile.flowmetrics.en.vtt', 'src/content/courses/films/pm.agile.flowmetrics.jpg',
+  'src/content/courses/films/pm.agile.wip.nl.vtt', 'src/content/courses/films/pm.agile.wip.en.vtt', 'src/content/courses/films/pm.agile.wip.jpg',
 ];
 
 self.addEventListener('install', (e) => {

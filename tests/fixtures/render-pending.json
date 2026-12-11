@@ -32,7 +32,6 @@
     "eng.moulding.tooling",
     "eng.moulding.warpage",
     "eng.switchgear.protection",
-    "eng.transformers.principle",
-    "pm.agile.wip"
+    "eng.transformers.principle"
   ]
 }
