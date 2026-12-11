@@ -820,9 +820,11 @@ export default {
       said: 'Wat engineers zeggen: “De brief naar de klanten is al weg, maar het schakelmoment is eruit. Dan bellen we alle 80 adressen opnieuw.”',
       recall: [
         {
-          q: 'Een manager ziet dat de schedule compliance van een regio hoog is. Wat mag hij daar met zekerheid uit afleiden?',
+          q: 'Een manager ziet dat de schedule compliance van een regio hoog is. Wat is de beste conclusie die hij daaruit kan trekken?',
+          kind: 'best',
           options: ['Dat de planning klopte met wat er kon, en niet per se dat de ploegen harder werkten', 'Dat de ploegen harder werkten dan in andere regio’s', 'Dat er weinig spoedwerk en geen storingen waren', 'Dat de klanten tevreden zijn over de planning'],
           answer: 'Dat de planning klopte met wat er kon, en niet per se dat de ploegen harder werkten',
+          close: 'Dat er weinig spoedwerk en geen storingen waren',
           why: 'Schedule compliance zegt hoeveel van de ingeplande klussen volgens plan zijn gedaan. Een hoog getal laat zien dat de planning klopte met wat kon, niet dat iedereen hard werkte.',
         },
         {
@@ -946,9 +948,11 @@ export default {
       said: 'Wat engineers zeggen: “We stonden er om half acht, maar de schakelmonteur kwam om tien uur. Twee uur koffie voor vier man.”',
       recall: [
         {
-          q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat levert dat de netbeheerder op?',
+          q: 'Een ploeg verhoogt zijn wrench time zonder dat er monteurs bij komen. Wat is de beste omschrijving van wat dat de netbeheerder oplevert?',
+          kind: 'best',
           options: ['Minder werk, omdat monteurs dan sneller moeten doorwerken', 'Hetzelfde werk, maar met meer controle op de monteurs', 'Meer werk met dezelfde mensen, zodat er minder extra monteurs nodig zijn', 'Meer werk, maar pas na het werven van extra monteurs'],
           answer: 'Meer werk met dezelfde mensen, zodat er minder extra monteurs nodig zijn',
+          close: 'Meer werk, maar pas na het werven van extra monteurs',
           why: 'Wrench time is het deel van de dienst dat een monteur echt handwerk doet. Wie dat deel laat stijgen, krijgt meer werk uit dezelfde mensen: winst die sneller komt dan werven.',
         },
         {
@@ -1242,9 +1246,11 @@ export default {
           why: 'Een storing komt binnen uit het net zelf via SCADA, van klanten via het storingsnummer en steeds vaker uit slimme meters en sensoren. Een jaaroverzicht komt veel te laat.',
         },
         {
-          q: 'Een storing duurt langer dan de verwachte hersteltijd op de storingskaart, en die tijd is al drie keer verschoven. Wat had de meldkamer beter kunnen doen?',
+          q: 'Een storing duurt langer dan de verwachte hersteltijd op de storingskaart, en die tijd is al drie keer verschoven. Wat had de meldkamer het beste kunnen doen?',
+          kind: 'best',
           options: ['De storing van de kaart halen tot de oorzaak bekend is', 'De hersteltijd aanpassen telkens als de monteur iets meldt', 'Een eerlijke, ruime schatting noemen in plaats van een optimistische tijd', 'De klanten bellen zodra de monteur vertrekt'],
           answer: 'Een eerlijke, ruime schatting noemen in plaats van een optimistische tijd',
+          close: 'De hersteltijd aanpassen telkens als de monteur iets meldt',
           why: 'Een te optimistische tijd die verschuift doet meer kwaad dan een eerlijke ruime schatting. Meten hoe vaak de verwachte hersteltijd binnen een halfuur klopte, laat zien hoe de meldkamer ervoor staat.',
         },
       ],
@@ -1344,9 +1350,11 @@ export default {
       said: 'Wat engineers zeggen: “Het gaat niet om leeftijd. Dat type schakelinstallatie heeft een bekende faalwijze, dus de hele populatie zit in het vervangingsprogramma.”',
       recall: [
         {
-          q: 'Een assetmanager kiest tussen twee kabels. De ene faalt vaak, maar treft weinig klanten. De andere faalt zelden, maar voedt een ziekenhuis. Wat moet hij vergelijken?',
+          q: 'Een assetmanager kiest tussen twee kabels. De ene faalt vaak, maar treft weinig klanten. De andere faalt zelden, maar voedt een ziekenhuis. Wat is de beste basis om ze te vergelijken?',
+          kind: 'best',
           options: ['De faalkans per jaar van beide kabels', 'De leeftijd van beide kabels', 'De faalkans maal het effect van falen, op meerdere bedrijfswaarden', 'De aanschafprijs van een vervangende kabel'],
           answer: 'De faalkans maal het effect van falen, op meerdere bedrijfswaarden',
+          close: 'De faalkans per jaar van beide kabels',
           why: 'Risico is faalkans maal effect. Een kabel die zelden faalt maar een ziekenhuis voedt, kan een hoger risico hebben dan een kabel die vaak faalt bij weinig klanten.',
         },
         {
@@ -1556,26 +1564,59 @@ export default {
           why: 'Vervangen kost jaren; voor morgen koopt de netbeheerder flexibiliteit in, bijvoorbeeld via GOPACS of een contract.',
         },
       ],
-      teach: [
-        'Congestiemanagement betekent afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. De module Het elektriciteitsnet legt uit waarom het net vol zit, Netplanning en de energietransitie welke contractvormen er zijn. Deze les gaat over het dagelijkse werk.\n\nBij veel netbeheerders zit daarvoor een team naast het bedrijfsvoeringscentrum. Het voorspelt elke dag de belasting voor morgen, per station en per kwartier, en grijpt in waar die boven de grens komt.',
-        'Het eerste middel is redispatch: productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten. Dat gaat via GOPACS, het gezamenlijke platform van TenneT en de regionale netbeheerders, sinds 2019.\n\nDe netbeheerder zet een vraag uit. Een partij binnen het gebied biedt aan om minder af te nemen of minder in te voeden, via een handelsplatform dat op GOPACS is aangesloten, zoals ETPA of EPEX SPOT. GOPACS koppelt dat aan een tegengestelde order buiten het gebied, zodat de landelijke balans gelijk blijft.',
-        'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; sinds mei 2026 heeft het capaciteitssturingscontract (CSC) het grotendeels vervangen. Dat is zekerder dan hopen op biedingen.',
-        'Wat als de biedingen te duur zijn? Dan mag de netbeheerder, volgens de regels in de Systeemcode, overstappen op een gereguleerde vergoeding in plaats van de marktprijs. Netbeheer Nederland noemt dat niet-marktgebaseerd congestiemanagement.\n\nEen typische fout in de praktijk: een prognose die alleen op vorig jaar leunt, terwijl er sinds dit voorjaar een laadplein en drie warmtepompen bij zijn gekomen. Vraag het team: “Hoe vaak klopte de prognose van gisteren voor vandaag?”',
-        'De dagelijkse cyclus: prognose voor morgen, beslissen of er een tekort is, flexibiliteit inkopen of afroepen, de belasting in de gaten houden, en achteraf controleren of de klant echt leverde en afrekenen.\n\nDat is werk met deadlines: biedingen moeten op tijd binnen zijn, en een afroep onder een contract moet vóór een afgesproken tijdstip. Een team dat dit soepel doet, kan meer klanten op hetzelfde net toelaten.',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat congestiemanagement is',
+          teach: [
+            'Congestiemanagement betekent afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. De module Het elektriciteitsnet legt uit waarom het net vol zit, Netplanning en de energietransitie welke contractvormen er zijn. Deze les gaat over het dagelijkse werk.\n\nBij veel netbeheerders zit daarvoor een team naast het bedrijfsvoeringscentrum. Het voorspelt elke dag de belasting voor morgen, per station en per kwartier, en grijpt in waar die boven de grens komt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'redispatch',
+          title: 'Redispatch via GOPACS',
+          teach: [
+            'Het eerste middel is redispatch: productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten. Dat gaat via GOPACS, het gezamenlijke platform van TenneT en de regionale netbeheerders, sinds 2019.\n\nDe netbeheerder zet een vraag uit. Een partij binnen het gebied biedt aan om minder af te nemen of minder in te voeden, via een handelsplatform dat op GOPACS is aangesloten, zoals ETPA of EPEX SPOT. GOPACS koppelt dat aan een tegengestelde order buiten het gebied, zodat de landelijke balans gelijk blijft.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'contract',
+          title: 'CSP en capaciteitscontract',
+          teach: [
+            'De netbeheerder betaalt het prijsverschil tussen die twee orders, de spread. De meeste bedrijven doen niet zelf mee, maar via een CSP (congestion service provider): een partij die het flexibele vermogen van klanten bundelt en aanbiedt.\n\nHet tweede middel is een contract. Met het capaciteitsbeperkingscontract (CBC) krijgt een klant betaald om onder een afgesproken grens te blijven als de netbeheerder erom vraagt, op vaste momenten of een dag vooraf afgeroepen; sinds mei 2026 heeft het capaciteitssturingscontract (CSC) het grotendeels vervangen. Dat is zekerder dan hopen op biedingen.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'regulated',
+          title: 'Gereguleerde vergoeding en prognose',
+          teach: [
+            'Wat als de biedingen te duur zijn? Dan mag de netbeheerder, volgens de regels in de Systeemcode, overstappen op een gereguleerde vergoeding in plaats van de marktprijs. Netbeheer Nederland noemt dat niet-marktgebaseerd congestiemanagement.\n\nEen typische fout in de praktijk: een prognose die alleen op vorig jaar leunt, terwijl er sinds dit voorjaar een laadplein en drie warmtepompen bij zijn gekomen. Vraag het team: “Hoe vaak klopte de prognose van gisteren voor vandaag?”',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cycle',
+          title: 'De dagelijkse cyclus',
+          teach: [
+            'De dagelijkse cyclus: prognose voor morgen, beslissen of er een tekort is, flexibiliteit inkopen of afroepen, de belasting in de gaten houden, en achteraf controleren of de klant echt leverde en afrekenen.\n\nDat is werk met deadlines: biedingen moeten op tijd binnen zijn, en een afroep onder een contract moet vóór een afgesproken tijdstip. Een team dat dit soepel doet, kan meer klanten op hetzelfde net toelaten.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een onderstation bij een bedrijventerrein van Liander mag 40 MW dragen. De prognose voor morgen: 43 MW tussen 17:00 en 19:00, door koude en een nieuw laadplein. Tekort: 3 MW, 2 uur lang.\n\nHet team zet een vraag uit op GOPACS. Een koelhuis in het gebied biedt via zijn CSP aan om 3 MW minder af te nemen; buiten het gebied neemt een partij 3 MW meer af, zodat de landelijke balans gelijk blijft. Het prijsverschil is € 80 per MWh.\n\nDat is 6 MWh aan redispatch en kost de netbeheerder € 480. Morgen om 19:15 kijkt het team of het koelhuis echt minderde.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een onderstation bij een bedrijventerrein van Liander mag 40 MW dragen. De prognose voor morgen: 43 MW tussen 17:00 en 19:00, door koude en een nieuw laadplein. Tekort: 3 MW, 2 uur lang.\n\nHet team zet een vraag uit op GOPACS. Een koelhuis in het gebied biedt via zijn CSP aan om 3 MW minder af te nemen; buiten het gebied neemt een partij 3 MW meer af, zodat de landelijke balans gelijk blijft. Het prijsverschil is € 80 per MWh.\n\nKosten voor de netbeheerder: 3 MW × 2 uur = 6 MWh, × € 80 = € 480. Morgen om 19:15 kijkt het team of het koelhuis echt minderde.',
-      },
       said: 'Wat engineers zeggen: “De prognose zegt 43 op een trafo van 40. We hebben drie megawatt nodig van vijf tot zeven, de vraag staat op GOPACS.”',
       recall: [
         {
-          q: 'Een netbeheerder koopt 2 MW redispatch in voor 3 uur. Het prijsverschil tussen de twee orders is € 50 per MWh. Wat kost dat de netbeheerder, in euro?',
-          number: 300,
-          tolerance: 5,
-          unit: '€',
-          hint: 'Vermogen maal uren geeft de energie in MWh; vermenigvuldig met het prijsverschil per MWh.',
-          why: '2 MW × 3 uur = 6 MWh; 6 × € 50 = € 300.',
+          q: 'De biedingen voor redispatch in een gebied zijn te duur. Wat mag de netbeheerder dan volgens de regels in de Systeemcode doen?',
+          options: ['De biedingen weigeren en de klant op de wachtrij zetten', 'Overstappen op een gereguleerde vergoeding in plaats van de marktprijs', 'De transformator binnen een week laten vervangen', 'Het GOPACS-platform voor dat gebied sluiten'],
+          answer: 'Overstappen op een gereguleerde vergoeding in plaats van de marktprijs',
+          why: 'Zijn de biedingen te duur, dan mag de netbeheerder een gereguleerde vergoeding gebruiken in plaats van de marktprijs. Netbeheer Nederland noemt dat niet-marktgebaseerd congestiemanagement.',
         },
         {
           q: 'Waarom koppelt GOPACS een order binnen het congestiegebied aan een tegengestelde order erbuiten?',
@@ -1594,6 +1635,37 @@ export default {
           options: ['Het verschuift productie naar buiten het gebied', 'Er is geen prognose van de belasting voor nodig', 'De netbeheerder weet vooraf dat hij kan afroepen', 'Het geldt ook voor huishoudens met een warmtepomp'],
           answer: 'De netbeheerder weet vooraf dat hij kan afroepen',
           why: 'Met een CBC is de klant verplicht onder de grens te blijven als erom gevraagd wordt; bij redispatch hoop je op biedingen.',
+        },
+        {
+          q: 'Welke omschrijving past bij congestiemanagement?',
+          options: ['Een transformator zwaarder maken zodat het net minder vol zit', 'Klanten van het net afkoppelen als het te druk wordt', 'Een nieuw onderstation bouwen zodat de piek past', 'Afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit'],
+          answer: 'Afname of invoeding op piekmomenten sturen met contracten of betaalde flexibiliteit',
+          why: 'Congestiemanagement stuurt afname of invoeding op piekmomenten met contracten of betaalde flexibiliteit, zodat er meer klanten op een vol net passen. Verzwaren is wat het overbrugt.',
+        },
+        {
+          q: 'Zet de dagelijkse cyclus van het congestieteam op volgorde.',
+          kind: 'order',
+          items: [
+            'Prognose voor morgen maken',
+            'Beslissen of er een tekort is',
+            'Flexibiliteit inkopen of afroepen',
+            'De belasting in de gaten houden',
+            'Achteraf controleren of de klant leverde en afrekenen',
+          ],
+          why: 'Het team begint met de prognose, beslist over een tekort, koopt flexibiliteit in of roept af, houdt de belasting in de gaten en controleert achteraf de levering.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk middel aan hoe het werkt.',
+          kind: 'match',
+          pairs: [
+            ['Redispatch', 'Productie of verbruik verschuiven van binnen naar buiten het congestiegebied'],
+            ['Capaciteitsbeperkingscontract', 'Een klant blijft op afroep onder een afgesproken grens'],
+            ['CSP', 'Bundelt flexibel vermogen van klanten en biedt het aan'],
+            ['Gereguleerde vergoeding', 'Een vaste vergoeding in plaats van de marktprijs als de biedingen te duur zijn'],
+          ],
+          why: 'Redispatch verschuift vermogen over de grens van het gebied, een contract verplicht de klant op afroep onder een grens te blijven, een CSP bundelt het aanbod en een gereguleerde vergoeding vervangt een te dure marktprijs.',
         },
       ],
       situation: {
@@ -1627,26 +1699,59 @@ export default {
           why: 'De code vraagt eerst een congestieonderzoek; pas als congestiemanagement het niet oplost, volgt de wachtrij.',
         },
       ],
-      teach: [
-        'Als de vraag naar transport groter wordt dan het net kan dragen, spreekt de netbeheerder eerst van transportschaarste: de verwachte piek, inclusief toegezegde capaciteit en groei, is groter dan wat het net kan dragen.\n\nVoordat er een wachtrij komt, doet hij een congestieonderzoek (congestion study): kan congestiemanagement het tekort oplossen, en hoeveel ruimte maakt dat vrij? Hij kondigt het onderzoek aan en vraagt klanten in het gebied om hun flexibel vermogen.',
-        'Flexibel vermogen is vermogen dat een klant op afroep kan verschuiven of verlagen: een koelhuis dat een uur later koelt, een batterij, een fabriek met een gasketel als reserve. Volgens Netbeheer Nederland worden klanten met een aansluiting boven 500 kW gevraagd om aan te bieden; ze bepalen zelf hoeveel en tegen welke prijs.\n\nPas als er te weinig vrijwillig aanbod is, volgt verplichte deelname.',
-        'Verplichte deelname: in een congestiegebied kan de netbeheerder klanten met een aansluiting vanaf 1 MW verplichten om mee te doen; hij legt zelf de ondergrens vast. Bedrijven met 60 MW of meer gecontracteerd vermogen doen altijd mee, ook buiten congestiegebieden. Bedrijven in de vitale infrastructuur zijn vrijgesteld.\n\nOok verplicht bepaalt de klant zelf zijn prijs. In principe biedt hij al zijn gecontracteerd vermogen aan; een afnemer die dat niet kan, legt schriftelijk uit waarom. Producenten krijgen drie maanden voor een aanbod, afnemers zes.',
-        'De uitkomst. Is congestiemanagement mogelijk, dan maakt het capaciteit vrij die de netbeheerder via de wachtrij uitgeeft, volgens de regels voor maatschappelijk prioriteren. Is het niet mogelijk, dan staat in het rapport waarom, en wanneer de verzwaring klaar is.\n\nZijn de prijzen van het aanbod onredelijk hoog, dan krijgen klanten een gereguleerde vergoeding: een vaste, wettelijk bepaalde prijs in plaats van hun eigen bod.',
-        'Waar experts over discussiëren: hoe betrouwbaar is aangeboden flexibiliteit? Een bedrijf dat op papier 2 MW kan minderen, doet dat misschien niet op een koude dinsdag in januari met een volle orderportefeuille.\n\nEen goed onderzoek kijkt daarom niet alleen naar het totaal aangeboden, maar naar wat er op het piekmoment zeker is. Vraag het team: “Hoeveel van het aangeboden vermogen hebben we vorige winter echt zien leveren?”',
+      parts: [
+        {
+          id: 'shortage',
+          title: 'Transportschaarste en het onderzoek',
+          teach: [
+            'Als de vraag naar transport groter wordt dan het net kan dragen, spreekt de netbeheerder eerst van transportschaarste: de verwachte piek, inclusief toegezegde capaciteit en groei, is groter dan wat het net kan dragen.\n\nVoordat er een wachtrij komt, doet hij een congestieonderzoek (congestion study): kan congestiemanagement het tekort oplossen, en hoeveel ruimte maakt dat vrij? Hij kondigt het onderzoek aan en vraagt klanten in het gebied om hun flexibel vermogen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'voluntary',
+          title: 'Vrijwillig flexibel vermogen',
+          teach: [
+            'Flexibel vermogen is vermogen dat een klant op afroep kan verschuiven of verlagen: een koelhuis dat een uur later koelt, een batterij, een fabriek met een gasketel als reserve. Volgens Netbeheer Nederland worden klanten met een aansluiting boven 500 kW gevraagd om aan te bieden; ze bepalen zelf hoeveel en tegen welke prijs.\n\nPas als er te weinig vrijwillig aanbod is, volgt verplichte deelname.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mandatory',
+          title: 'Verplichte deelname',
+          teach: [
+            'Verplichte deelname: in een congestiegebied kan de netbeheerder klanten met een aansluiting vanaf 1 MW verplichten om mee te doen; hij legt zelf de ondergrens vast. Bedrijven met 60 MW of meer gecontracteerd vermogen doen altijd mee, ook buiten congestiegebieden. Bedrijven in de vitale infrastructuur zijn vrijgesteld.\n\nOok verplicht bepaalt de klant zelf zijn prijs. In principe biedt hij al zijn gecontracteerd vermogen aan; een afnemer die dat niet kan, legt schriftelijk uit waarom. Producenten krijgen drie maanden voor een aanbod, afnemers zes.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'outcome',
+          title: 'De uitkomst van het onderzoek',
+          teach: [
+            'De uitkomst. Is congestiemanagement mogelijk, dan maakt het capaciteit vrij die de netbeheerder via de wachtrij uitgeeft, volgens de regels voor maatschappelijk prioriteren. Is het niet mogelijk, dan staat in het rapport waarom, en wanneer de verzwaring klaar is.\n\nZijn de prijzen van het aanbod onredelijk hoog, dan krijgen klanten een gereguleerde vergoeding: een vaste, wettelijk bepaalde prijs in plaats van hun eigen bod.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'reliable',
+          title: 'Hoe betrouwbaar is flex',
+          teach: [
+            'Waar experts over discussiëren: hoe betrouwbaar is aangeboden flexibiliteit? Een bedrijf dat op papier 2 MW kan minderen, doet dat misschien niet op een koude dinsdag in januari met een volle orderportefeuille.\n\nEen goed onderzoek kijkt daarom niet alleen naar het totaal aangeboden, maar naar wat er op het piekmoment zeker is. Vraag het team: “Hoeveel van het aangeboden vermogen hebben we vorige winter echt zien leveren?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een onderstation van Enexis mag 50 MW dragen. Met bestaande klanten en toegezegde capaciteit verwacht Enexis een winterpiek van 56 MW: 6 MW tekort, op zo’n 200 uur per jaar. Op de wachtrij staat 9 MW aan nieuwe aanvragen.\n\nIn het congestieonderzoek bieden vier bedrijven samen 10 MW flexibel vermogen aan dat op het piekmoment zeker beschikbaar is. Daarvan is 6 MW nodig om het bestaande tekort te dekken. Er blijft 4 MW over.\n\nDie 4 MW gaat naar de wachtrij, in de volgorde van de prioriteringsregels. De andere 5 MW blijft wachten op de verzwaring of op meer flexibel vermogen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een onderstation van Enexis mag 50 MW dragen. Met bestaande klanten en toegezegde capaciteit verwacht Enexis een winterpiek van 56 MW: 6 MW tekort, op zo’n 200 uur per jaar. Op de wachtrij staat 9 MW aan nieuwe aanvragen.\n\nIn het congestieonderzoek bieden vier bedrijven samen 10 MW flexibel vermogen aan dat op het piekmoment zeker beschikbaar is. Daarvan is 6 MW nodig om het bestaande tekort te dekken. Er blijft 10 − 6 = 4 MW over.\n\nDie 4 MW gaat naar de wachtrij, in de volgorde van de prioriteringsregels. De andere 5 MW blijft wachten op de verzwaring of op meer flexibel vermogen.',
-      },
       said: 'Wat engineers zeggen: “Het onderzoek leverde tien megawatt op, zes gaan op aan het gat dat er al was. Vier kunnen we vrijgeven.”',
       recall: [
         {
-          q: 'Bij een station is al 3 MW tekort op het piekmoment. In het congestieonderzoek komt 8 MW zeker flexibel vermogen boven. Hoeveel MW kan de netbeheerder vrijgeven aan de wachtrij?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'MW',
-          hint: 'Haal eerst het bestaande tekort van het flexibele vermogen af.',
-          why: '8 − 3 = 5 MW: eerst het bestaande gat dekken, de rest is ruimte voor nieuwe klanten.',
+          q: 'Een station heeft nu ruimte, maar er is veel capaciteit toegezegd aan klanten die nog moeten bouwen. Waarom kan er toch transportschaarste zijn?',
+          options: ['Omdat de netbeheerder de huidige belasting telt, zonder groei', 'Omdat toegezegde capaciteit en groei meetellen in de verwachte piek', 'Omdat toegezegde capaciteit pas bij de bouw in de belasting verschijnt', 'Omdat de ACM de grens van het station voor de piek verlaagt'],
+          answer: 'Omdat toegezegde capaciteit en groei meetellen in de verwachte piek',
+          why: 'Transportschaarste ontstaat als de verwachte piek, inclusief toegezegde capaciteit en groei, groter is dan wat het net kan dragen. Alleen kijken naar de belasting van nu mist dat.',
         },
         {
           q: 'Welk bedrijf doet volgens de regels altijd mee aan congestiemanagement, ook buiten congestiegebieden?',
@@ -1665,6 +1770,32 @@ export default {
           options: ['Als ze verplicht deelnemen', 'Als ze een aansluiting onder 1 MW hebben', 'Als hun aanbod na de deadline uit de aankondiging binnenkomt', 'Als de aangeboden prijzen onredelijk hoog zijn'],
           answer: 'Als de aangeboden prijzen onredelijk hoog zijn',
           why: 'Dan werkt de markt niet meer, en zet de netbeheerder een vaste vergoeding in.',
+        },
+        {
+          q: 'Welke vormen van flexibel vermogen kan een klant op afroep verschuiven of verlagen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een koelhuis dat een uur later koelt', 'Een batterij die op afroep laadt of ontlaadt', 'Een fabriek met een gasketel als reserve', 'Een transformator die de netbeheerder zwaarder maakt'],
+          answers: ['Een koelhuis dat een uur later koelt', 'Een batterij die op afroep laadt of ontlaadt', 'Een fabriek met een gasketel als reserve'],
+          why: 'Flexibel vermogen is vermogen dat een klant op afroep kan verschuiven of verlagen, zoals een koelhuis, een batterij of een fabriek met een reserveketel. Een zwaardere transformator is verzwaren, geen flexibiliteit.',
+        },
+        {
+          q: 'Waarom kijkt een goed congestieonderzoek naar wat er op het piekmoment zeker is, en niet naar het totaal aangeboden vermogen?',
+          options: ['Omdat het totaal aangeboden vermogen wettelijk niet openbaar mag zijn', 'Omdat een bedrijf dat op papier 2 MW kan minderen dat op een koude, drukke dag misschien niet doet', 'Omdat de gereguleerde vergoeding voor het zekere deel geldt', 'Omdat het piekmoment bepaalt hoeveel de klant per megawatt krijgt'],
+          answer: 'Omdat een bedrijf dat op papier 2 MW kan minderen dat op een koude, drukke dag misschien niet doet',
+          why: 'Aangeboden flexibiliteit is niet gelijk aan geleverde flexibiliteit. Daarom telt wat er op het piekmoment zeker is, en kijk je hoeveel er vorige winter echt werd geleverd.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van het congestieonderzoek op volgorde.',
+          kind: 'order',
+          items: [
+            'Het onderzoek wordt aangekondigd en klanten worden om flexibel vermogen gevraagd',
+            'Klanten met een aansluiting boven 500 kW bieden vrijwillig aan',
+            'Bij te weinig aanbod volgt verplichte deelname',
+            'Het rapport zegt of congestiemanagement ruimte vrijmaakt, en tot wanneer',
+          ],
+          why: 'Eerst kondigt de netbeheerder het onderzoek aan en bieden klanten vrijwillig aan. Pas bij te weinig aanbod volgt verplichte deelname, en het rapport zegt wat er uitkomt.',
         },
       ],
       situation: {
@@ -1698,28 +1829,61 @@ export default {
           why: 'Dat referentieprofiel heet de baseline; geleverd is baseline min meting.',
         },
       ],
-      teach: [
-        'De prognose (forecast) is het begin van alles: de verwachte belasting per station per kwartier voor morgen, uit gemeten kwartierwaarden, het weer, de dag van de week en wat klanten hebben opgegeven.\n\nTe laag, en het station raakt overbelast; te hoog, en je betaalt voor flexibiliteit die niet nodig was. Een goede desk meet elke dag hoe ver de prognose ernaast zat, per station, en leert ervan.',
-        'Dan de inzet. Via GOPACS zet het team een vraag uit voor een periode, een gebied en een richting. Voor klanten met een capaciteitscontract (CBC of CSC) volgt een afroep (call-off): het verzoek om voor een bepaalde periode onder de afgesproken grens te blijven, vóór een afgesproken tijdstip.\n\nIntraday kan de desk bijsturen als de prognose verschuift. Tijdens de piek kijkt het bedrijfsvoeringscentrum mee naar de echte belasting.',
-        'Achteraf de controle. De baseline is wat de klant zonder afroep zou hebben afgenomen of ingevoed. Geleverd is baseline min meting; de leveringsgraad (delivery rate) is geleverd gedeeld door besteld.\n\nEen baseline is een schatting, en daar zit de discussie. Een klant die op de dagen vóór een afroep extra afneemt, krijgt een hogere baseline en lijkt meer te leveren dan hij deed. Netbeheerders gebruiken daarom vaste regels en kijken naar patronen.',
-        'Inc-dec is het risico dat een partij zijn plan zo inricht dat hij betaald wordt om een knelpunt op te lossen dat hij zelf veroorzaakt: eerst veel invoeding opgeven in een vol gebied, dan geld krijgen om die weer terug te nemen. Experts en toezichthouders letten erop; voorkomen doe je met regels voor biedingen en met toezicht op opvallende patronen.\n\nEen ander risico is te weten komen dat je flexibiliteit er niet is op de dag zelf.',
-        'Congestiemanagement en het werk in het veld raken elkaar. Een geplande onderbreking voor een verzwaring kan een station tijdelijk minder sterk maken, en dan is er juist meer flexibiliteit nodig. Een goede desk zit dus in het weekoverleg met de planning.\n\nKPI’s die ertoe doen: hoe ver de prognose ernaast zat, de leveringsgraad, de kosten per vermeden overbelasting, en hoe vaak het station toch boven de grens kwam. Vraag: “Hoe vaak kwam het station vorige maand boven de grens, ondanks inzet?”',
+      parts: [
+        {
+          id: 'forecast',
+          title: 'De prognose',
+          teach: [
+            'De prognose (forecast) is het begin van alles: de verwachte belasting per station per kwartier voor morgen, uit gemeten kwartierwaarden, het weer, de dag van de week en wat klanten hebben opgegeven.\n\nTe laag, en het station raakt overbelast; te hoog, en je betaalt voor flexibiliteit die niet nodig was. Een goede desk meet elke dag hoe ver de prognose ernaast zat, per station, en leert ervan.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'deploy',
+          title: 'Inzet: vraag en afroep',
+          teach: [
+            'Dan de inzet. Via GOPACS zet het team een vraag uit voor een periode, een gebied en een richting. Voor klanten met een capaciteitscontract (CBC of CSC) volgt een afroep (call-off): het verzoek om voor een bepaalde periode onder de afgesproken grens te blijven, vóór een afgesproken tijdstip.\n\nIntraday kan de desk bijsturen als de prognose verschuift. Tijdens de piek kijkt het bedrijfsvoeringscentrum mee naar de echte belasting.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'baseline',
+          title: 'Baseline en leveringsgraad',
+          teach: [
+            'Achteraf de controle. De baseline is wat de klant zonder afroep zou hebben afgenomen of ingevoed. Geleverd is baseline min meting; de leveringsgraad (delivery rate) is geleverd gedeeld door besteld.\n\nEen baseline is een schatting, en daar zit de discussie. Een klant die op de dagen vóór een afroep extra afneemt, krijgt een hogere baseline en lijkt meer te leveren dan hij deed. Netbeheerders gebruiken daarom vaste regels en kijken naar patronen.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'incdec',
+          title: 'Het inc-dec-risico',
+          teach: [
+            'Inc-dec is het risico dat een partij zijn plan zo inricht dat hij betaald wordt om een knelpunt op te lossen dat hij zelf veroorzaakt: eerst veel invoeding opgeven in een vol gebied, dan geld krijgen om die weer terug te nemen. Experts en toezichthouders letten erop; voorkomen doe je met regels voor biedingen en met toezicht op opvallende patronen.\n\nEen ander risico is te weten komen dat je flexibiliteit er niet is op de dag zelf.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'link',
+          title: 'Veldwerk en KPI’s',
+          teach: [
+            'Congestiemanagement en het werk in het veld raken elkaar. Een geplande onderbreking voor een verzwaring kan een station tijdelijk minder sterk maken, en dan is er juist meer flexibiliteit nodig. Een goede desk zit dus in het weekoverleg met de planning.\n\nKPI’s die ertoe doen: hoe ver de prognose ernaast zat, de leveringsgraad, de kosten per vermeden overbelasting, en hoe vaak het station toch boven de grens kwam. Vraag: “Hoe vaak kwam het station vorige maand boven de grens, ondanks inzet?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Gisteren riep de desk van Stedin een klant met een capaciteitssturingscontract af: 4 MW minder van 17:00 tot 19:00. De baseline van de klant voor die uren was 10 MW. Gemeten: gemiddeld 7 MW.\n\nIntussen bleek de prognose voor het station 1,5 MW te laag, en de transformator kwam even op 102% van zijn grens.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Er werd 3 MW geleverd van de 4 besteld, een leveringsgraad van 75%. Met de prognose 1,5 MW te laag zat de desk samen 2,5 MW tekort in de piek: vandaar de 102%.\n\nTwee sporen. Met de klant: waarom 1 MW minder, en klopt de baseline? Is dit vaker zo, reken dan met een veiligheidsmarge op zijn levering. Voor de prognose: welke nieuwe klanten of welk weer zaten er niet in? Leg beide vast, en kijk over een maand of de leveringsgraad en de prognosefout verbeteren.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Gisteren riep de desk van Stedin een klant met een capaciteitssturingscontract af: 4 MW minder van 17:00 tot 19:00. De baseline van de klant voor die uren was 10 MW. Gemeten: gemiddeld 7 MW.\n\nIntussen bleek de prognose voor het station 1,5 MW te laag, en de transformator kwam even op 102% van zijn grens.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Geleverd: 10 − 7 = 3 MW van de 4 besteld, een leveringsgraad van 75%. Met de prognose 1,5 MW te laag zat de desk 1 + 1,5 = 2,5 MW tekort in de piek: vandaar de 102%.\n\nTwee sporen. Met de klant: waarom 1 MW minder, en klopt de baseline? Is dit vaker zo, reken dan met een veiligheidsmarge op zijn levering. Voor de prognose: welke nieuwe klanten of welk weer zaten er niet in? Leg beide vast, en kijk over een maand of de leveringsgraad en de prognosefout verbeteren.',
-      },
       said: 'Wat engineers zeggen: “Hij zou vier megawatt minderen, het werden er drie. En onze prognose zat ook nog anderhalf te laag.”',
       recall: [
         {
-          q: 'Een klant had een baseline van 6 MW en werd gevraagd 2 MW te minderen. Gemeten werd 4,2 MW. Wat is de leveringsgraad, in procent?',
-          number: 90,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Geleverd is baseline min meting; deel dat door wat er besteld was.',
-          why: '6 − 4,2 = 1,8 MW geleverd; 1,8 / 2 = 90%.',
+          q: 'Een klant moest volgens de afroep een deel van zijn gebruik laten vallen en leverde maar driekwart daarvan. Wat vertelt zijn leveringsgraad de desk?',
+          options: ['Hoeveel de klant per megawatt aan de afroep heeft verdiend', 'Hoeveel van de bestelde flexibiliteit echt is geleverd, en dus hoeveel marge je op zijn levering nodig hebt', 'Hoeveel flexibiliteit de klant maximaal kan aanbieden in het gebied', 'Hoe nauwkeurig de prognose voor het station was'],
+          answer: 'Hoeveel van de bestelde flexibiliteit echt is geleverd, en dus hoeveel marge je op zijn levering nodig hebt',
+          why: 'De leveringsgraad is geleverd gedeeld door besteld. Een klant die maar driekwart levert, vraagt om een veiligheidsmarge op zijn levering.',
         },
         {
           q: 'De netbeheerder en een klant twisten over hoeveel flexibiliteit er na een afroep werkelijk is geleverd. Waarom zit die discussie meestal bij de baseline?',
@@ -1738,6 +1902,32 @@ export default {
           options: ['De desk stuurt dagelijks de ploegen in het veld aan', 'Het veldwerk bepaalt welke klanten een capaciteitscontract krijgen', 'Het planningsteam maakt de dagelijkse prognose voor de desk', 'Gepland werk kan een station tijdelijk zwakker maken'],
           answer: 'Gepland werk kan een station tijdelijk zwakker maken',
           why: 'Werk aan het net haalt soms capaciteit weg, en dan is er juist meer flexibiliteit nodig op die dagen.',
+        },
+        {
+          q: 'De prognose van de congestiedesk voor morgen blijkt achteraf te laag te zijn geweest. Wat is daarvan het gevolg?',
+          options: ['De desk betaalt voor flexibiliteit die niet nodig was', 'De baseline van de klanten wordt daardoor automatisch hoger', 'Het station raakt overbelast, want er is te weinig flexibiliteit ingekocht', 'De leveringsgraad van de klanten daalt'],
+          answer: 'Het station raakt overbelast, want er is te weinig flexibiliteit ingekocht',
+          why: 'Een prognose die te laag zit, laat het station overbelast raken omdat er te weinig flexibiliteit is ingekocht. Een prognose die te hoog zit, kost juist geld voor flexibiliteit die niet nodig was.',
+        },
+        {
+          q: 'De prognose laat voor morgen een tekort zien op een station. Welke middelen heeft de desk dan om in te grijpen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een vraag uitzetten op GOPACS voor een periode, een gebied en een richting', 'Een afroep onder een capaciteitscontract (CBC of CSC)', 'Intraday bijsturen als de prognose verschuift', 'De wachtrij voor nieuwe klanten tijdelijk sluiten'],
+          answers: ['Een vraag uitzetten op GOPACS voor een periode, een gebied en een richting', 'Een afroep onder een capaciteitscontract (CBC of CSC)', 'Intraday bijsturen als de prognose verschuift'],
+          why: 'Via GOPACS zet de desk een vraag uit, onder een capaciteitscontract volgt een afroep, en intraday kan ze bijsturen. De wachtrij sluiten lost een tekort van morgen niet op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Baseline', 'Wat de klant zonder afroep zou hebben afgenomen of ingevoed'],
+            ['Leveringsgraad', 'Geleverde flexibiliteit gedeeld door bestelde flexibiliteit'],
+            ['Afroep', 'Het verzoek om voor een periode onder de afgesproken grens te blijven'],
+            ['Inc-dec', 'Betaald worden voor een knelpunt dat je zelf veroorzaakte'],
+          ],
+          why: 'De baseline is de maat om levering te meten, de leveringsgraad deelt geleverd door besteld, een afroep is het verzoek zelf en inc-dec is betaald worden voor een knelpunt dat je zelf veroorzaakte.',
         },
       ],
       situation: {
@@ -1771,28 +1961,61 @@ export default {
           why: 'Kosten alleen zeggen niets; het gaat om wat je ervoor terugkrijgt: klanten die jaren eerder aan de slag kunnen.',
         },
       ],
-      teach: [
-        'Congestiemanagement is een brug, geen eindpunt. De overbruggingsperiode is de tijd tot de verzwaring klaar is; zolang zorgt flexibiliteit ervoor dat klanten niet hoeven te wachten.\n\nDe winst is vrijgespeelde capaciteit: het vermogen dat de netbeheerder dankzij congestiemanagement aan klanten op de wachtrij kan geven. Een fabriek die drie jaar eerder kan elektrificeren, een woonwijk die eerder wordt aangesloten. Dat is wat je afzet tegen de kosten.',
-        'Hoe betrouwbaar is de brug? Flexibiliteit werkt het best bij korte pieken: een paar uur op een zomermiddag met veel zon. Lange winterpieken, uren per avond en dagen achter elkaar, zijn moeilijker: een batterij is na twee uur leeg, en een koelhuis kan niet de hele week later koelen.\n\nDaarom zijn netbeheerders voorzichtig met wat ze uitgeven. Vaak krijgen nieuwe klanten non-firm capaciteit: capaciteit die de netbeheerder mag terugregelen, bijvoorbeeld als de reserve nodig is.',
-        'De contracten worden slimmer. In december 2025 nam de ACM het capaciteitssturingscontract (CSC) op in de code: de netbeheerder mag een klant niet alleen vragen minder te gebruiken, maar ook méér in de richting tegengesteld aan de congestie, bijvoorbeeld een batterij die juist laadt als er veel zon wordt ingevoed. Sinds mei 2026 heeft het het CBC grotendeels vervangen; de voorwaarden veranderen nog, dus check de actuele code.\n\nDe ACM zet druk: in juni 2026 maakte ze bindende afspraken met zeven netbeheerders, TenneT inbegrepen, om het net beter te benutten.',
-        'Een grens die experts noemen: als je te veel capaciteit op flexibiliteit uitgeeft, stapel je risico. Valt op een koude avond een kabel uit en is de reserve al verkocht (N-1, zie Netplanning en de energietransitie), dan heb je geen buffer meer.\n\nDe afweging gaat dus over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid van de flexibiliteit op het piekmoment, en hoeveel reserve het net overhoudt.',
-        'KPI’s voor een congestieprogramma: vrijgespeelde MW naar de wachtrij, kosten per vrijgespeelde MW per jaar, leveringsgraad, en hoe vaak het station boven de grens kwam. Euro’s uitgegeven zonder MW vrijgespeeld is het verkeerde doel.\n\nEen fout die je ziet: congestiemanagement als excuus om een verzwaring uit te stellen, tot de flexibiliteit op een winteravond tekortschiet. Vraag: “Wanneer is de verzwaring klaar, en wat doen we als de flex het eerder niet meer haalt?”',
+      parts: [
+        {
+          id: 'bridge',
+          title: 'Een brug tot de verzwaring',
+          teach: [
+            'Congestiemanagement is een brug, geen eindpunt. De overbruggingsperiode is de tijd tot de verzwaring klaar is; zolang zorgt flexibiliteit ervoor dat klanten niet hoeven te wachten.\n\nDe winst is vrijgespeelde capaciteit: het vermogen dat de netbeheerder dankzij congestiemanagement aan klanten op de wachtrij kan geven. Een fabriek die drie jaar eerder kan elektrificeren, een woonwijk die eerder wordt aangesloten. Dat is wat je afzet tegen de kosten.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'reliable',
+          title: 'Hoe betrouwbaar is de brug',
+          teach: [
+            'Hoe betrouwbaar is de brug? Flexibiliteit werkt het best bij korte pieken: een paar uur op een zomermiddag met veel zon. Lange winterpieken, uren per avond en dagen achter elkaar, zijn moeilijker: een batterij is na twee uur leeg, en een koelhuis kan niet de hele week later koelen.\n\nDaarom zijn netbeheerders voorzichtig met wat ze uitgeven. Vaak krijgen nieuwe klanten non-firm capaciteit: capaciteit die de netbeheerder mag terugregelen, bijvoorbeeld als de reserve nodig is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'contract',
+          title: 'Slimmere contracten: het CSC',
+          teach: [
+            'De contracten worden slimmer. In december 2025 nam de ACM het capaciteitssturingscontract (CSC) op in de code: de netbeheerder mag een klant niet alleen vragen minder te gebruiken, maar ook méér in de richting tegengesteld aan de congestie, bijvoorbeeld een batterij die juist laadt als er veel zon wordt ingevoed. Sinds mei 2026 heeft het het CBC grotendeels vervangen; de voorwaarden veranderen nog, dus check de actuele code.\n\nDe ACM zet druk: in juni 2026 maakte ze bindende afspraken met zeven netbeheerders, TenneT inbegrepen, om het net beter te benutten.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'reserve',
+          title: 'Niet te veel op flex uitgeven',
+          teach: [
+            'Een grens die experts noemen: als je te veel capaciteit op flexibiliteit uitgeeft, stapel je risico. Valt op een koude avond een kabel uit en is de reserve al verkocht (N-1, zie Netplanning en de energietransitie), dan heb je geen buffer meer.\n\nDe afweging gaat dus over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid van de flexibiliteit op het piekmoment, en hoeveel reserve het net overhoudt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'kpi',
+          title: 'Welke KPI’s tellen',
+          teach: [
+            'KPI’s voor een congestieprogramma: vrijgespeelde MW naar de wachtrij, kosten per vrijgespeelde MW per jaar, leveringsgraad, en hoe vaak het station boven de grens kwam. Euro’s uitgegeven zonder MW vrijgespeeld is het verkeerde doel.\n\nEen fout die je ziet: congestiemanagement als excuus om een verzwaring uit te stellen, tot de flexibiliteit op een winteravond tekortschiet. Vraag: “Wanneer is de verzwaring klaar, en wat doen we als de flex het eerder niet meer haalt?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'In een gebied van Liander kost congestiemanagement € 1,2 miljoen per jaar. Het speelt 12 MW vrij, die naar de wachtrij gaan: een bedrijventerrein en een nieuwe wijk. De verzwaring is over vier jaar klaar.\n\nDe flexibiliteit komt vooral uit batterijen en een koelhuis. De piek in dit gebied is een winteravond van 17:00 tot 21:00.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'De kosten per vrijgespeelde MW zijn € 100.000 per jaar, over vier jaar € 4,8 miljoen. Zet dat af tegen wat het terrein en de wijk opleveren als ze vier jaar eerder kunnen starten; voor veel bedrijven is dat meer waard.\n\nMaar kijk naar de zekerheid: een piek van vier uur is lang voor batterijen. Hoeveel van de 12 MW is er op een koude avond zeker? Geef het deel dat onzeker is non-firm uit, houd de N-1-reserve buiten de verkoop, en zorg dat de verzwaring niet schuift omdat “de flex het toch oplost”.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'In een gebied van Liander kost congestiemanagement € 1,2 miljoen per jaar. Het speelt 12 MW vrij, die naar de wachtrij gaan: een bedrijventerrein en een nieuwe wijk. De verzwaring is over vier jaar klaar.\n\nDe flexibiliteit komt vooral uit batterijen en een koelhuis. De piek in dit gebied is een winteravond van 17:00 tot 21:00.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Kosten per vrijgespeelde MW: € 1.200.000 / 12 = € 100.000 per MW per jaar, over vier jaar € 4,8 miljoen. Zet dat af tegen wat het terrein en de wijk opleveren als ze vier jaar eerder kunnen starten; voor veel bedrijven is dat meer waard.\n\nMaar kijk naar de zekerheid: een piek van vier uur is lang voor batterijen. Hoeveel van de 12 MW is er op een koude avond zeker? Geef het deel dat onzeker is non-firm uit, houd de N-1-reserve buiten de verkoop, en zorg dat de verzwaring niet schuift omdat “de flex het toch oplost”.',
-      },
       said: 'Wat engineers zeggen: “Die flex is goud waard in de zomer. Maar een winteravond van vier uur trekken die batterijen niet; dat deel geven we non-firm uit.”',
       recall: [
         {
-          q: 'Congestiemanagement kost in een gebied € 900.000 per jaar en speelt 6 MW vrij. Wat zijn de kosten per vrijgespeelde MW per jaar, in euro?',
-          number: 150000,
-          tolerance: 1000,
-          unit: '€ per MW per jaar',
-          hint: 'Deel de jaarlijkse kosten door het aantal vrijgespeelde megawatts.',
-          why: '€ 900.000 / 6 MW = € 150.000 per MW per jaar.',
+          q: 'Een directeur wil een verzwaring uitstellen omdat congestiemanagement zo goed werkt. Wat is daarvan het risico op termijn?',
+          options: ['De vrijgespeelde capaciteit verdwijnt, omdat flexibiliteit na een jaar niet meer mag', 'De flexibiliteit haalt de pieken op een gegeven moment niet meer, en klanten wachten alsnog', 'De netbeheerder mag geen nieuwe klanten meer op de wachtrij zetten', 'De kosten per vrijgespeelde MW dalen, waardoor het contract vervalt'],
+          answer: 'De flexibiliteit haalt de pieken op een gegeven moment niet meer, en klanten wachten alsnog',
+          why: 'Congestiemanagement is een brug, geen eindpunt. Wordt het een excuus om de verzwaring uit te stellen, dan haalt de flexibiliteit op een zware winteravond de piek niet meer en wachten de klanten alsnog.',
         },
         {
           q: 'Een netbeheerder wil een gebied met flexibiliteit uit een koelhuis en batterijen door de winter helpen, met een piek van vier uur per avond. Waarom is dat minder zeker dan bij een korte zomerpiek?',
@@ -1811,6 +2034,26 @@ export default {
           options: ['Het totaal aan euro’s dat dit jaar aan flexibiliteit is uitgegeven', 'Het aantal afroepen dat dit jaar naar klanten is verstuurd', 'Het aantal CSP’s dat actief is in het gebied en daaromheen', 'Vrijgespeelde MW naar de wachtrij, met de kosten per MW'],
           answer: 'Vrijgespeelde MW naar de wachtrij, met de kosten per MW',
           why: 'Het doel is klanten eerder aansluiten; uitgaven zonder vrijgespeelde MW leveren niets op.',
+        },
+        {
+          q: 'Welke dingen weegt de afweging over congestiemanagement tegelijk? Kies alles wat past.',
+          kind: 'all',
+          options: ['De kosten per vrijgespeelde MW', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt', 'De naam van de CSP die de flexibiliteit levert'],
+          answers: ['De kosten per vrijgespeelde MW', 'De zekerheid van de flexibiliteit op het piekmoment', 'Hoeveel reserve het net overhoudt'],
+          why: 'De afweging gaat over drie dingen tegelijk: de kosten per vrijgespeelde MW, de zekerheid op het piekmoment en de reserve die het net overhoudt, bijvoorbeeld voor een N-1-storing.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Overbruggingsperiode', 'De tijd tot de verzwaring klaar is'],
+            ['Vrijgespeelde capaciteit', 'Vermogen dat dankzij congestiemanagement naar de wachtrij kan'],
+            ['Non-firm', 'Capaciteit die de netbeheerder mag terugregelen'],
+            ['CSC', 'Contract dat ook kan vragen om méér gebruik, tegen de congestie in'],
+          ],
+          why: 'De overbruggingsperiode loopt tot de verzwaring klaar is, de vrijgespeelde capaciteit gaat naar de wachtrij, non-firm mag worden teruggeregeld en het CSC kan ook om méér gebruik vragen.',
         },
       ],
       situation: {

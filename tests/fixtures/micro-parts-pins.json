@@ -336,6 +336,34 @@
       "repeat",
       "planned",
       "review"
+    ],
+    "eng.gridops.cmbasics": [
+      "what",
+      "redispatch",
+      "contract",
+      "regulated",
+      "cycle"
+    ],
+    "eng.gridops.cmstudy": [
+      "shortage",
+      "voluntary",
+      "mandatory",
+      "outcome",
+      "reliable"
+    ],
+    "eng.gridops.cmdesk": [
+      "forecast",
+      "deploy",
+      "baseline",
+      "incdec",
+      "link"
+    ],
+    "eng.gridops.cmvalue": [
+      "bridge",
+      "reliable",
+      "contract",
+      "reserve",
+      "kpi"
     ]
   }
 }

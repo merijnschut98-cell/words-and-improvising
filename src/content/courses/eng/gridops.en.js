@@ -820,9 +820,11 @@ export default {
       said: 'What engineers say: “The letter to the customers has gone, but the switching slot is out. Now we call all 80 addresses again.”',
       recall: [
         {
-          q: 'A manager sees that the schedule compliance of a region is high. What can he safely conclude from that?',
+          q: 'A manager sees that the schedule compliance of a region is high. What is the best conclusion he can draw from that?',
+          kind: 'best',
           options: ['That the plan matched what was possible, not necessarily that the crews worked harder', 'That the crews worked harder than in other regions', 'That there was little break-in work and no faults', 'That the customers are satisfied with the planning'],
           answer: 'That the plan matched what was possible, not necessarily that the crews worked harder',
+          close: 'That there was little break-in work and no faults',
           why: 'Schedule compliance says how many of the scheduled jobs were done as planned. A high figure shows that the plan matched what was possible, not that everyone worked hard.',
         },
         {
@@ -946,9 +948,11 @@ export default {
       said: 'What engineers say: “We were there at half seven, but the switching technician came at ten. Two hours of coffee for four men.”',
       recall: [
         {
-          q: 'A crew raises its wrench time without any technicians being added. What does that deliver for the grid operator?',
+          q: 'A crew raises its wrench time without any technicians being added. What is the best description of what that delivers for the grid operator?',
+          kind: 'best',
           options: ['Less work, because technicians then have to work faster', 'The same work, but with more control over the technicians', 'More work with the same people, so fewer extra technicians are needed', 'More work, but after recruiting extra technicians first'],
           answer: 'More work with the same people, so fewer extra technicians are needed',
+          close: 'More work, but after recruiting extra technicians first',
           why: 'Wrench time is the share of the shift in which a technician does real hands-on work. Raising that share gets more work out of the same people: a gain that comes faster than recruiting.',
         },
         {
@@ -1242,9 +1246,11 @@ export default {
           why: 'An outage comes in from the grid itself through SCADA, from customers through the fault number and increasingly from smart meters and sensors. A yearly overview comes far too late.',
         },
         {
-          q: 'An outage lasts longer than the expected restoration time on the outage map, and that time has already moved three times. What could the control room have done better?',
+          q: 'An outage lasts longer than the expected restoration time on the outage map, and that time has already moved three times. What could the control room best have done?',
+          kind: 'best',
           options: ['Take the outage off the map until the cause is known', 'Adjust the restoration time whenever the technician reports in', 'Give an honest, generous estimate instead of an optimistic time', 'Call the customers as soon as the technician sets off'],
           answer: 'Give an honest, generous estimate instead of an optimistic time',
+          close: 'Adjust the restoration time whenever the technician reports in',
           why: 'An overly optimistic time that keeps moving does more harm than an honest generous estimate. Measuring how often the expected restoration time was right within half an hour shows how the control room is doing.',
         },
       ],
@@ -1344,9 +1350,11 @@ export default {
       said: 'What engineers say: “It’s not about age. That switchgear type has a known failure mode, so the whole population is in the replacement programme.”',
       recall: [
         {
-          q: 'An asset manager chooses between two cables. One fails often but affects few customers. The other fails rarely but feeds a hospital. What should he compare?',
+          q: 'An asset manager chooses between two cables. One fails often but affects few customers. The other fails rarely but feeds a hospital. What is the best basis to compare them?',
+          kind: 'best',
           options: ['The chance of failure per year of both cables', 'The age of both cables', 'The chance of failure times the effect of failing, on several business values', 'The purchase price of a replacement cable'],
           answer: 'The chance of failure times the effect of failing, on several business values',
+          close: 'The chance of failure per year of both cables',
           why: 'Risk is chance times effect. A cable that rarely fails but feeds a hospital can carry a higher risk than a cable that often fails with few customers.',
         },
         {
@@ -1556,26 +1564,59 @@ export default {
           why: 'Replacing takes years; for tomorrow the operator buys flexibility, for example via GOPACS or a contract.',
         },
       ],
-      teach: [
-        'Congestion management means steering offtake or feed-in at peak moments with contracts or paid flexibility, so more customers fit on a full grid. The module The electricity grid explains why the grid is full, Grid planning and the transition which contract types exist. This lesson is about the daily work.\n\nAt many operators a team sits next to the control room for this. Every day it forecasts tomorrow’s load, per station and per quarter hour, and steps in wherever it goes over the limit.',
-        'The first tool is redispatch: moving production or demand from inside a congested area to outside it. It runs through GOPACS, the joint platform of TenneT and the regional operators, since 2019.\n\nThe operator puts out a request. A party inside the area offers to take or feed in less, via a trading platform connected to GOPACS, such as ETPA or EPEX SPOT. GOPACS pairs that with an opposite order outside the area, so the national balance stays the same.',
-        'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; since May 2026 the capacity steering contract (CSC) has largely replaced it. That is surer than hoping for bids.',
-        'What if the bids are too expensive? Then, under the rules in the Electricity System Code, the operator may switch to a regulated fee instead of the market price. Netbeheer Nederland calls that non-market congestion management.\n\nA typical failure in practice: a forecast that leans only on last year, while a charging hub and three heat pumps have been added since spring. Ask the team: “How often was yesterday’s forecast right for today?”',
-        'The daily cycle: forecast for tomorrow, decide whether there is a shortfall, buy or call off flexibility, watch the load, and afterwards check whether the customer really delivered and settle.\n\nIt is work with deadlines: bids must be in on time, and a contract call-off must go out before an agreed time. A team that runs this smoothly can admit more customers to the same grid.',
+      parts: [
+        {
+          id: 'what',
+          title: 'What congestion management is',
+          teach: [
+            'Congestion management means steering offtake or feed-in at peak moments with contracts or paid flexibility, so more customers fit on a full grid. The module The electricity grid explains why the grid is full, Grid planning and the transition which contract types exist. This lesson is about the daily work.\n\nAt many operators a team sits next to the control room for this. Every day it forecasts tomorrow’s load, per station and per quarter hour, and steps in wherever it goes over the limit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'redispatch',
+          title: 'Redispatch through GOPACS',
+          teach: [
+            'The first tool is redispatch: moving production or demand from inside a congested area to outside it. It runs through GOPACS, the joint platform of TenneT and the regional operators, since 2019.\n\nThe operator puts out a request. A party inside the area offers to take or feed in less, via a trading platform connected to GOPACS, such as ETPA or EPEX SPOT. GOPACS pairs that with an opposite order outside the area, so the national balance stays the same.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'contract',
+          title: 'CSP and capacity contract',
+          teach: [
+            'The operator pays the price difference between those two orders, the spread. Most businesses do not take part themselves but through a CSP (congestion service provider): a party that pools customers’ flexible capacity and offers it.\n\nThe second tool is a contract. With the capacity-limiting contract (CBC) a customer is paid to stay below an agreed level when the operator asks, at fixed times or called off a day ahead; since May 2026 the capacity steering contract (CSC) has largely replaced it. That is surer than hoping for bids.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'regulated',
+          title: 'Regulated payment and the forecast',
+          teach: [
+            'What if the bids are too expensive? Then, under the rules in the Electricity System Code, the operator may switch to a regulated fee instead of the market price. Netbeheer Nederland calls that non-market congestion management.\n\nA typical failure in practice: a forecast that leans only on last year, while a charging hub and three heat pumps have been added since spring. Ask the team: “How often was yesterday’s forecast right for today?”',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'cycle',
+          title: 'The daily cycle',
+          teach: [
+            'The daily cycle: forecast for tomorrow, decide whether there is a shortfall, buy or call off flexibility, watch the load, and afterwards check whether the customer really delivered and settle.\n\nIt is work with deadlines: bids must be in on time, and a contract call-off must go out before an agreed time. A team that runs this smoothly can admit more customers to the same grid.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A substation at a Liander business park may carry 40 MW. Tomorrow’s forecast: 43 MW between 17:00 and 19:00, from cold weather and a new charging hub. Shortfall: 3 MW, for 2 hours.\n\nThe team puts a request on GOPACS. A cold store in the area offers through its CSP to take 3 MW less; outside the area a party takes 3 MW more, so the national balance stays the same. The price difference is € 80 per MWh.\n\nThat is 6 MWh of redispatch and costs the operator € 480. Tomorrow at 19:15 the team checks whether the cold store really reduced.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A substation at a Liander business park may carry 40 MW. Tomorrow’s forecast: 43 MW between 17:00 and 19:00, from cold weather and a new charging hub. Shortfall: 3 MW, for 2 hours.\n\nThe team puts a request on GOPACS. A cold store in the area offers through its CSP to take 3 MW less; outside the area a party takes 3 MW more, so the national balance stays the same. The price difference is € 80 per MWh.\n\nCost to the operator: 3 MW × 2 hours = 6 MWh, × € 80 = € 480. Tomorrow at 19:15 the team checks whether the cold store really reduced.',
-      },
       said: 'What engineers say: “The forecast says 43 on a 40 transformer. We need three megawatts from five to seven, the request is on GOPACS.”',
       recall: [
         {
-          q: 'An operator buys 2 MW of redispatch for 3 hours. The price difference between the two orders is € 50 per MWh. What does that cost the operator, in euros?',
-          number: 300,
-          tolerance: 5,
-          unit: '€',
-          hint: 'Power times hours gives the energy in MWh; multiply by the price difference per MWh.',
-          why: '2 MW × 3 hours = 6 MWh; 6 × € 50 = € 300.',
+          q: 'The bids for redispatch in an area are too expensive. What may the grid operator do according to the rules in the System Code?',
+          options: ['Refuse the bids and put the customer in the queue', 'Switch to a regulated payment instead of the market price', 'Have the transformer replaced within a week', 'Close the GOPACS platform for that area'],
+          answer: 'Switch to a regulated payment instead of the market price',
+          why: 'If the bids are too expensive, the operator may use a regulated payment instead of the market price. Netbeheer Nederland calls this non-market-based congestion management.',
         },
         {
           q: 'Why does GOPACS pair an order inside the congested area with an opposite order outside it?',
@@ -1594,6 +1635,37 @@ export default {
           options: ['It shifts production to outside the area', 'It needs no forecast of tomorrow’s load', 'The operator knows in advance it can call it off', 'It also applies to households with a heat pump'],
           answer: 'The operator knows in advance it can call it off',
           why: 'With a CBC the customer must stay below the level when asked; with redispatch you hope for bids.',
+        },
+        {
+          q: 'Which description fits congestion management?',
+          options: ['Making a transformer heavier so the grid is less full', 'Disconnecting customers from the grid when it gets too busy', 'Building a new substation so the peak fits', 'Steering consumption or feed-in at peak moments with contracts or paid flexibility'],
+          answer: 'Steering consumption or feed-in at peak moments with contracts or paid flexibility',
+          why: 'Congestion management steers consumption or feed-in at peak moments with contracts or paid flexibility, so more customers fit on a full grid. Reinforcing is what it bridges.',
+        },
+        {
+          q: 'Put the daily cycle of the congestion team in order.',
+          kind: 'order',
+          items: [
+            'Make the forecast for tomorrow',
+            'Decide whether there is a shortfall',
+            'Buy or call off flexibility',
+            'Watch the load',
+            'Afterwards check whether the customer delivered and settle',
+          ],
+          why: 'The team starts with the forecast, decides on a shortfall, buys or calls off flexibility, watches the load and afterwards checks the delivery.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each means to how it works.',
+          kind: 'match',
+          pairs: [
+            ['Redispatch', 'Shifting generation or consumption from inside to outside the congestion area'],
+            ['Capacity limitation contract', 'A customer stays below an agreed limit when called'],
+            ['CSP', 'Pools customers’ flexible capacity and offers it'],
+            ['Regulated payment', 'A fixed payment instead of the market price when the bids are too expensive'],
+          ],
+          why: 'Redispatch shifts power across the border of the area, a contract obliges the customer to stay below a limit when called, a CSP pools the offer and a regulated payment replaces an overly expensive market price.',
         },
       ],
       situation: {
@@ -1627,26 +1699,59 @@ export default {
           why: 'The code asks for a congestion study first; only if congestion management cannot solve it does the queue follow.',
         },
       ],
-      teach: [
-        'When demand for transport grows beyond what the grid can carry, the operator first speaks of transport scarcity: the expected peak, including promised capacity and growth, is larger than what the grid can carry.\n\nBefore there is a queue, it runs a congestion study: can congestion management solve the shortfall, and how much room does that free up? It announces the study and asks customers in the area for their flexible capacity.',
-        'Flexible capacity is capacity a customer can shift or reduce on request: a cold store that cools an hour later, a battery, a plant with a gas boiler as back-up. According to Netbeheer Nederland, customers with a connection above 500 kW are asked to offer; they decide how much and at what price.\n\nOnly if there is too little voluntary supply does mandatory participation follow.',
-        'Mandatory participation: in a congested area the operator can oblige customers with a connection from 1 MW to take part; it sets the lower bound itself. Businesses with 60 MW or more of contracted capacity always take part, also outside congested areas. Businesses in vital infrastructure are exempt.\n\nEven when obliged, the customer sets its own price. In principle it offers all its contracted capacity; a consumer that cannot must explain in writing why. Producers get three months to make an offer, consumers six.',
-        'The outcome. If congestion management is possible, it frees capacity that the operator hands out through the queue, under the rules for social prioritisation. If not, the report says why, and when the reinforcement will be ready.\n\nIf the prices offered are unreasonably high, customers get a regulated fee: a fixed price set by the rules instead of their own bid.',
-        'What experts argue about: how reliable is offered flexibility? A business that can cut 2 MW on paper may not do so on a cold Tuesday in January with a full order book.\n\nA good study therefore looks not just at the total offered, but at what is certain at the peak moment. Ask the team: “How much of the offered capacity did we actually see delivered last winter?”',
+      parts: [
+        {
+          id: 'shortage',
+          title: 'Transport scarcity and the study',
+          teach: [
+            'When demand for transport grows beyond what the grid can carry, the operator first speaks of transport scarcity: the expected peak, including promised capacity and growth, is larger than what the grid can carry.\n\nBefore there is a queue, it runs a congestion study: can congestion management solve the shortfall, and how much room does that free up? It announces the study and asks customers in the area for their flexible capacity.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'voluntary',
+          title: 'Voluntary flexible capacity',
+          teach: [
+            'Flexible capacity is capacity a customer can shift or reduce on request: a cold store that cools an hour later, a battery, a plant with a gas boiler as back-up. According to Netbeheer Nederland, customers with a connection above 500 kW are asked to offer; they decide how much and at what price.\n\nOnly if there is too little voluntary supply does mandatory participation follow.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mandatory',
+          title: 'Mandatory participation',
+          teach: [
+            'Mandatory participation: in a congested area the operator can oblige customers with a connection from 1 MW to take part; it sets the lower bound itself. Businesses with 60 MW or more of contracted capacity always take part, also outside congested areas. Businesses in vital infrastructure are exempt.\n\nEven when obliged, the customer sets its own price. In principle it offers all its contracted capacity; a consumer that cannot must explain in writing why. Producers get three months to make an offer, consumers six.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'outcome',
+          title: 'The outcome of the study',
+          teach: [
+            'The outcome. If congestion management is possible, it frees capacity that the operator hands out through the queue, under the rules for social prioritisation. If not, the report says why, and when the reinforcement will be ready.\n\nIf the prices offered are unreasonably high, customers get a regulated fee: a fixed price set by the rules instead of their own bid.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'reliable',
+          title: 'How reliable flex is',
+          teach: [
+            'What experts argue about: how reliable is offered flexibility? A business that can cut 2 MW on paper may not do so on a cold Tuesday in January with a full order book.\n\nA good study therefore looks not just at the total offered, but at what is certain at the peak moment. Ask the team: “How much of the offered capacity did we actually see delivered last winter?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An Enexis substation may carry 50 MW. With existing customers and promised capacity, Enexis expects a winter peak of 56 MW: 6 MW short, on about 200 hours a year. The queue holds 9 MW of new requests.\n\nIn the congestion study four businesses together offer 10 MW of flexible capacity that is certain at the peak moment. Of that, 6 MW is needed to cover the existing shortfall. That leaves 4 MW.\n\nThose 4 MW go to the queue, in the order set by the prioritisation rules. The other 5 MW keep waiting for the reinforcement or for more flexible capacity.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An Enexis substation may carry 50 MW. With existing customers and promised capacity, Enexis expects a winter peak of 56 MW: 6 MW short, on about 200 hours a year. The queue holds 9 MW of new requests.\n\nIn the congestion study four businesses together offer 10 MW of flexible capacity that is certain at the peak moment. Of that, 6 MW is needed to cover the existing shortfall. That leaves 10 − 6 = 4 MW.\n\nThose 4 MW go to the queue, in the order set by the prioritisation rules. The other 5 MW keep waiting for the reinforcement or for more flexible capacity.',
-      },
       said: 'What engineers say: “The study brought in ten megawatts, six go on the gap we already had. Four we can release.”',
       recall: [
         {
-          q: 'A station is already 3 MW short at the peak. The congestion study turns up 8 MW of certain flexible capacity. How many MW can the operator release to the queue?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'MW',
-          hint: 'First take the existing shortfall off the flexible capacity.',
-          why: '8 − 3 = 5 MW: first cover the existing gap, the rest is room for new customers.',
+          q: 'A station has room now, but a lot of capacity has been promised to customers who have yet to build. Why can there still be transport scarcity?',
+          options: ['Because the grid operator counts the present load, without growth', 'Because promised capacity and growth count in the expected peak', 'Because promised capacity shows up in the load at construction', 'Because the ACM lowers the station’s limit for the peak'],
+          answer: 'Because promised capacity and growth count in the expected peak',
+          why: 'Transport scarcity arises when the expected peak, including promised capacity and growth, is larger than what the grid can carry. Looking at today’s load alone misses that.',
         },
         {
           q: 'Which business always takes part in congestion management under the rules, also outside congested areas?',
@@ -1665,6 +1770,32 @@ export default {
           options: ['When they take part on a mandatory basis', 'When they have a connection under 1 MW', 'When their offer arrives after the deadline in the announcement', 'When the prices offered are unreasonably high'],
           answer: 'When the prices offered are unreasonably high',
           why: 'Then the market no longer works, and the operator uses a fixed fee.',
+        },
+        {
+          q: 'Which forms of flexible capacity can a customer shift or reduce on call? Select all that apply.',
+          kind: 'all',
+          options: ['A cold store that cools an hour later', 'A battery that charges or discharges on call', 'A factory with a gas boiler as backup', 'A transformer that the grid operator makes heavier'],
+          answers: ['A cold store that cools an hour later', 'A battery that charges or discharges on call', 'A factory with a gas boiler as backup'],
+          why: 'Flexible capacity is capacity a customer can shift or reduce on call, such as a cold store, a battery or a factory with a backup boiler. A heavier transformer is reinforcement, not flexibility.',
+        },
+        {
+          q: 'Why does a good congestion study look at what is certain at the peak moment, and not at the total capacity offered?',
+          options: ['Because the total capacity offered may not legally be made public', 'Because a business that can reduce 2 MW on paper may not do so on a cold, busy day', 'Because the regulated payment applies to the certain part', 'Because the peak moment decides how much the customer gets per megawatt'],
+          answer: 'Because a business that can reduce 2 MW on paper may not do so on a cold, busy day',
+          why: 'Offered flexibility is not the same as delivered flexibility. That is why what is certain at the peak moment counts, and you check how much was really delivered last winter.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of the congestion study in order.',
+          kind: 'order',
+          items: [
+            'The study is announced and customers are asked for flexible capacity',
+            'Customers with a connection above 500 kW offer voluntarily',
+            'If the offer is too small, mandatory participation follows',
+            'The report says whether congestion management frees up room, and until when',
+          ],
+          why: 'First the operator announces the study and customers offer voluntarily. Only if the offer is too small does mandatory participation follow, and the report says what comes out.',
         },
       ],
       situation: {
@@ -1698,28 +1829,61 @@ export default {
           why: 'That reference profile is called the baseline; delivered is baseline minus measurement.',
         },
       ],
-      teach: [
-        'The forecast is the start of everything: the expected load per station per quarter hour for tomorrow, from measured quarter-hour values, the weather, the day of the week and what customers have reported.\n\nToo low, and the station is overloaded; too high, and you pay for flexibility you did not need. A good desk measures every day how far off the forecast was, per station, and learns from it.',
-        'Then the action. Via GOPACS the team puts out a request for a period, an area and a direction. For customers with a capacity contract (CBC or CSC) a call-off follows: the request to stay below the agreed level for a given period, sent before an agreed time.\n\nIntraday the desk can adjust if the forecast shifts. During the peak the control room watches the real load.',
-        'Afterwards the check. The baseline is what the customer would have taken or fed in without the call-off. Delivered is baseline minus measurement; the delivery rate is delivered divided by ordered.\n\nA baseline is an estimate, and that is where the argument lies. A customer who takes extra on the days before a call-off gets a higher baseline and seems to deliver more than it did. Operators therefore use fixed rules and look at patterns.',
-        'Inc-dec is the risk that a party arranges its plan so that it gets paid to solve a bottleneck it caused itself: first declare a lot of feed-in in a full area, then get money to take it back. Experts and regulators watch for it; you prevent it with rules for bids and by watching for odd patterns.\n\nAnother risk is finding out on the day itself that your flexibility is not there.',
-        'Congestion management and field work touch each other. A planned interruption for a reinforcement can make a station temporarily weaker, and then more flexibility is needed just then. A good desk therefore sits in the weekly meeting with the planning.\n\nKPIs that matter: how far off the forecast was, the delivery rate, the cost per avoided overload, and how often the station still went over the limit. Ask: “How often did the station go over the limit last month, despite action?”',
+      parts: [
+        {
+          id: 'forecast',
+          title: 'The forecast',
+          teach: [
+            'The forecast is the start of everything: the expected load per station per quarter hour for tomorrow, from measured quarter-hour values, the weather, the day of the week and what customers have reported.\n\nToo low, and the station is overloaded; too high, and you pay for flexibility you did not need. A good desk measures every day how far off the forecast was, per station, and learns from it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'deploy',
+          title: 'Deployment: request and call-off',
+          teach: [
+            'Then the action. Via GOPACS the team puts out a request for a period, an area and a direction. For customers with a capacity contract (CBC or CSC) a call-off follows: the request to stay below the agreed level for a given period, sent before an agreed time.\n\nIntraday the desk can adjust if the forecast shifts. During the peak the control room watches the real load.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'baseline',
+          title: 'Baseline and delivery rate',
+          teach: [
+            'Afterwards the check. The baseline is what the customer would have taken or fed in without the call-off. Delivered is baseline minus measurement; the delivery rate is delivered divided by ordered.\n\nA baseline is an estimate, and that is where the argument lies. A customer who takes extra on the days before a call-off gets a higher baseline and seems to deliver more than it did. Operators therefore use fixed rules and look at patterns.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'incdec',
+          title: 'The inc-dec risk',
+          teach: [
+            'Inc-dec is the risk that a party arranges its plan so that it gets paid to solve a bottleneck it caused itself: first declare a lot of feed-in in a full area, then get money to take it back. Experts and regulators watch for it; you prevent it with rules for bids and by watching for odd patterns.\n\nAnother risk is finding out on the day itself that your flexibility is not there.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'link',
+          title: 'Field work and KPIs',
+          teach: [
+            'Congestion management and field work touch each other. A planned interruption for a reinforcement can make a station temporarily weaker, and then more flexibility is needed just then. A good desk therefore sits in the weekly meeting with the planning.\n\nKPIs that matter: how far off the forecast was, the delivery rate, the cost per avoided overload, and how often the station still went over the limit. Ask: “How often did the station go over the limit last month, despite action?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Yesterday the Stedin desk called off a customer with a capacity steering contract: 4 MW less from 17:00 to 19:00. The customer’s baseline for those hours was 10 MW. Measured: 7 MW on average.\n\nMeanwhile the station’s forecast turned out 1.5 MW too low, and the transformer briefly reached 102% of its limit.',
+            ask: 'What would you do next?',
+            reveal: 'Delivered: 3 MW of the 4 ordered, a delivery rate of 75%. With the forecast 1.5 MW too low, the desk was 2.5 MW short in total in the peak: hence the 102%.\n\nTwo tracks. With the customer: why 1 MW less, and is the baseline right? If this happens more often, apply a safety margin to its delivery. For the forecast: which new customers or what weather were missing from it? Record both, and check in a month whether the delivery rate and the forecast error improve.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Yesterday the Stedin desk called off a customer with a capacity steering contract: 4 MW less from 17:00 to 19:00. The customer’s baseline for those hours was 10 MW. Measured: 7 MW on average.\n\nMeanwhile the station’s forecast turned out 1.5 MW too low, and the transformer briefly reached 102% of its limit.',
-        ask: 'What would you do next?',
-        reveal: 'Delivered: 10 − 7 = 3 MW of the 4 ordered, a delivery rate of 75%. With the forecast 1.5 MW too low, the desk was 1 + 1.5 = 2.5 MW short in the peak: hence the 102%.\n\nTwo tracks. With the customer: why 1 MW less, and is the baseline right? If this happens more often, apply a safety margin to its delivery. For the forecast: which new customers or what weather were missing from it? Record both, and check in a month whether the delivery rate and the forecast error improve.',
-      },
       said: 'What engineers say: “He was going to cut four megawatts, it was three. And our forecast was one and a half too low as well.”',
       recall: [
         {
-          q: 'A customer had a baseline of 6 MW and was asked to cut 2 MW. 4.2 MW was measured. What is the delivery rate, in percent?',
-          number: 90,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Delivered is baseline minus measurement; divide that by what was ordered.',
-          why: '6 − 4.2 = 1.8 MW delivered; 1.8 / 2 = 90%.',
+          q: 'A customer had to drop part of his consumption under the call-off and delivered only three quarters of it. What does his delivery rate tell the desk?',
+          options: ['How much the customer earned per megawatt from the call-off', 'How much of the ordered flexibility was really delivered, and so how much margin you need on his delivery', 'The most flexibility the customer can offer in the area', 'How accurate the forecast for the station was'],
+          answer: 'How much of the ordered flexibility was really delivered, and so how much margin you need on his delivery',
+          why: 'The delivery rate is delivered divided by ordered. A customer who delivers only three quarters needs a safety margin on his delivery.',
         },
         {
           q: 'The operator and a customer argue about how much flexibility was really delivered after a call-off. Why does that argument usually centre on the baseline?',
@@ -1738,6 +1902,32 @@ export default {
           options: ['The desk directs the field crews daily', 'Field work decides which customers get a capacity contract', 'The planning team makes the daily load forecast for the desk', 'Planned work can make a station weaker for a while'],
           answer: 'Planned work can make a station weaker for a while',
           why: 'Work on the grid sometimes takes capacity away, and then more flexibility is needed on those days.',
+        },
+        {
+          q: 'The congestion desk’s forecast for tomorrow turns out afterwards to have been too low. What is the consequence?',
+          options: ['The desk pays for flexibility that was not needed', 'The customers’ baselines automatically become higher', 'The station gets overloaded, because too little flexibility was bought', 'The customers’ delivery rate drops'],
+          answer: 'The station gets overloaded, because too little flexibility was bought',
+          why: 'A forecast that is too low lets the station get overloaded because too little flexibility was bought. A forecast that is too high costs money for flexibility that was not needed.',
+        },
+        {
+          q: 'The forecast shows a shortfall at a station for tomorrow. Which means does the desk have to step in? Select all that apply.',
+          kind: 'all',
+          options: ['Put a request on GOPACS for a period, an area and a direction', 'A call-off under a capacity contract (CBC or CSC)', 'Adjusting intraday when the forecast shifts', 'Temporarily closing the queue for new customers'],
+          answers: ['Put a request on GOPACS for a period, an area and a direction', 'A call-off under a capacity contract (CBC or CSC)', 'Adjusting intraday when the forecast shifts'],
+          why: 'Through GOPACS the desk puts out a request, under a capacity contract a call-off follows, and intraday it can adjust. Closing the queue does not solve tomorrow’s shortfall.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each concept to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Baseline', 'What the customer would have consumed or fed in without a call-off'],
+            ['Delivery rate', 'Delivered flexibility divided by ordered flexibility'],
+            ['Call-off', 'The request to stay below the agreed limit for a period'],
+            ['Inc-dec', 'Being paid to solve a bottleneck you caused yourself'],
+          ],
+          why: 'The baseline is the yardstick for delivery, the delivery rate divides delivered by ordered, a call-off is the request itself and inc-dec is being paid for a bottleneck you caused yourself.',
         },
       ],
       situation: {
@@ -1771,28 +1961,61 @@ export default {
           why: 'Cost alone says nothing; it is about what you get back: customers who can start years earlier.',
         },
       ],
-      teach: [
-        'Congestion management is a bridge, not an end point. The bridging period is the time until the reinforcement is ready; meanwhile flexibility means customers need not wait.\n\nThe gain is released capacity: the capacity the operator can give to customers on the queue thanks to congestion management. A factory that can electrify three years earlier, a housing estate connected sooner. That is what you weigh against the cost.',
-        'How reliable is the bridge? Flexibility works best for short peaks: a few hours on a sunny summer afternoon. Long winter peaks, hours every evening and days in a row, are harder: a battery is empty after two hours, and a cold store cannot cool later all week.\n\nThat is why operators are careful with what they hand out. New customers often get non-firm capacity: capacity the operator may curtail, for example when the reserve is needed.',
-        'In December 2025 the ACM added the capacity steering contract (CSC) to the code: the operator may ask a customer not only to use less, but also to use more in the direction opposite to the congestion, such as a battery that charges when a lot of solar is fed in. Since May 2026 it has largely replaced the CBC; conditions change, so check the current code.\n\nIn June 2026 the ACM made binding agreements with seven operators, TenneT included, to use the grid better.',
-        'A limit experts name: if you hand out too much capacity on flexibility, you stack risk. If a cable fails on a cold evening and the reserve has already been sold (N-1, see Grid planning and the transition), you have no buffer left.\n\nSo the trade-off is about three things at once: the cost per released MW, the certainty of the flexibility at the peak moment, and how much reserve the grid keeps.',
-        'KPIs for a congestion programme: MW released to the queue, cost per released MW per year, delivery rate, and how often the station went over the limit. Euros spent without MW released is the wrong goal.\n\nA failure you see: congestion management as an excuse to delay a reinforcement, until the flexibility falls short on a winter evening. Ask: “When is the reinforcement ready, and what do we do if the flex stops coping before then?”',
+      parts: [
+        {
+          id: 'bridge',
+          title: 'A bridge until the reinforcement',
+          teach: [
+            'Congestion management is a bridge, not an end point. The bridging period is the time until the reinforcement is ready; meanwhile flexibility means customers need not wait.\n\nThe gain is released capacity: the capacity the operator can give to customers on the queue thanks to congestion management. A factory that can electrify three years earlier, a housing estate connected sooner. That is what you weigh against the cost.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'reliable',
+          title: 'How reliable the bridge is',
+          teach: [
+            'How reliable is the bridge? Flexibility works best for short peaks: a few hours on a sunny summer afternoon. Long winter peaks, hours every evening and days in a row, are harder: a battery is empty after two hours, and a cold store cannot cool later all week.\n\nThat is why operators are careful with what they hand out. New customers often get non-firm capacity: capacity the operator may curtail, for example when the reserve is needed.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'contract',
+          title: 'Smarter contracts: the CSC',
+          teach: [
+            'In December 2025 the ACM added the capacity steering contract (CSC) to the code: the operator may ask a customer not only to use less, but also to use more in the direction opposite to the congestion, such as a battery that charges when a lot of solar is fed in. Since May 2026 it has largely replaced the CBC; conditions change, so check the current code.\n\nIn June 2026 the ACM made binding agreements with seven operators, TenneT included, to use the grid better.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'reserve',
+          title: 'Not too much on flex',
+          teach: [
+            'A limit experts name: if you hand out too much capacity on flexibility, you stack risk. If a cable fails on a cold evening and the reserve has already been sold (N-1, see Grid planning and the transition), you have no buffer left.\n\nSo the trade-off is about three things at once: the cost per released MW, the certainty of the flexibility at the peak moment, and how much reserve the grid keeps.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'kpi',
+          title: 'Which KPIs count',
+          teach: [
+            'KPIs for a congestion programme: MW released to the queue, cost per released MW per year, delivery rate, and how often the station went over the limit. Euros spent without MW released is the wrong goal.\n\nA failure you see: congestion management as an excuse to delay a reinforcement, until the flexibility falls short on a winter evening. Ask: “When is the reinforcement ready, and what do we do if the flex stops coping before then?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'In a Liander area congestion management costs € 1.2 million a year. It releases 12 MW, which go to the queue: a business park and a new housing estate. The reinforcement is ready in four years.\n\nThe flexibility comes mainly from batteries and a cold store. The peak in this area is a winter evening from 17:00 to 21:00.',
+            ask: 'What would you do next?',
+            reveal: 'The cost per released MW is € 100,000 per year, € 4.8 million over four years. Weigh that against what the park and the estate bring if they can start four years earlier; for many businesses that is worth more.\n\nBut look at certainty: a four-hour peak is long for batteries. How much of the 12 MW is certain on a cold evening? Hand out the uncertain part as non-firm, keep the N-1 reserve out of the sale, and make sure the reinforcement does not slip because “the flex solves it anyway”.',
+          },
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'In a Liander area congestion management costs € 1.2 million a year. It releases 12 MW, which go to the queue: a business park and a new housing estate. The reinforcement is ready in four years.\n\nThe flexibility comes mainly from batteries and a cold store. The peak in this area is a winter evening from 17:00 to 21:00.',
-        ask: 'What would you do next?',
-        reveal: 'Cost per released MW: € 1,200,000 / 12 = € 100,000 per MW per year, € 4.8 million over four years. Weigh that against what the park and the estate bring if they can start four years earlier; for many businesses that is worth more.\n\nBut look at certainty: a four-hour peak is long for batteries. How much of the 12 MW is certain on a cold evening? Hand out the uncertain part as non-firm, keep the N-1 reserve out of the sale, and make sure the reinforcement does not slip because “the flex solves it anyway”.',
-      },
       said: 'What engineers say: “That flex is gold in summer. But those batteries won’t last a four-hour winter evening; that part we hand out non-firm.”',
       recall: [
         {
-          q: 'Congestion management in an area costs € 900,000 a year and releases 6 MW. What is the cost per released MW per year, in euros?',
-          number: 150000,
-          tolerance: 1000,
-          unit: '€ per MW per year',
-          hint: 'Divide the yearly cost by the number of megawatts released.',
-          why: '€ 900,000 / 6 MW = € 150,000 per MW per year.',
+          q: 'A director wants to postpone a reinforcement because congestion management works so well. What is the risk in the longer run?',
+          options: ['The released capacity disappears, because flexibility is no longer allowed after a year', 'At some point the flexibility no longer covers the peaks, and customers wait after all', 'The grid operator may no longer put new customers in the queue', 'The cost per released MW falls, so the contract lapses'],
+          answer: 'At some point the flexibility no longer covers the peaks, and customers wait after all',
+          why: 'Congestion management is a bridge, not a destination. If it becomes an excuse to postpone the reinforcement, the flexibility no longer covers the peak on a heavy winter evening and customers wait after all.',
         },
         {
           q: 'An operator wants to help an area through the winter with flexibility from a cold store and batteries, with a four-hour peak every evening. Why is that less certain than for a short summer peak?',
@@ -1811,6 +2034,26 @@ export default {
           options: ['The total euros spent on flexibility during this year', 'The number of call-offs sent to customers this year', 'The number of CSPs active in and around the area', 'MW released to the queue, with the cost per MW'],
           answer: 'MW released to the queue, with the cost per MW',
           why: 'The goal is connecting customers sooner; spending without MW released brings nothing.',
+        },
+        {
+          q: 'Which things does the trade-off on congestion management weigh at the same time? Select all that apply.',
+          kind: 'all',
+          options: ['The cost per released MW', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps', 'The name of the CSP that supplies the flexibility'],
+          answers: ['The cost per released MW', 'The certainty of the flexibility at the peak moment', 'How much reserve the grid keeps'],
+          why: 'The trade-off covers three things at once: the cost per released MW, the certainty at the peak moment and the reserve the grid keeps, for example for an N-1 outage.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each concept to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Bridging period', 'The time until the reinforcement is ready'],
+            ['Released capacity', 'Capacity that can go to the queue thanks to congestion management'],
+            ['Non-firm', 'Capacity the grid operator may curtail'],
+            ['CSC', 'Contract that can also ask for more use, against the congestion'],
+          ],
+          why: 'The bridging period runs until the reinforcement is ready, the released capacity goes to the queue, non-firm may be curtailed and the CSC can also ask for more use.',
         },
       ],
       situation: {
