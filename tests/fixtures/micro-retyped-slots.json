@@ -7,6 +7,11 @@
     "eng.gridbasics.congestion#r0": "150 / 8,760 = 1.7% sum (share of the year a station is overloaded), now: how to describe a station that is over its limit for 150 hours (under 2% of the year, room in most other hours)",
     "eng.transformers.principle#r0": "577 A full-load current sum (400 kVA / (1.73 x 400 V)), now: how the currents on the two sides of a 10 kV to 400 V transformer compare (the LV side carries about 25 times the current)",
     "eng.transformers.cables#r0": "3 km route on 500 m drums, joints between the lengths sum (6 lengths, 5 joints), now: what drums of a few hundred metres mean for the work (one joint between each pair of lengths, plus a termination at each end)",
-    "eng.transformers.faults#r0": "160 m per microsecond x 10 microseconds / 2 = 800 m reflectometer sum, now: why the distance to the fault is half of speed times echo time (the pulse goes there and back)"
+    "eng.transformers.faults#r0": "160 m per microsecond x 10 microseconds / 2 = 800 m reflectometer sum, now: why the distance to the fault is half of speed times echo time (the pulse goes there and back)",
+    "eng.gridops.chain#r0": "parallel steps sum (4 + max(10, 12) + 2 = 18 weeks), now: what sets the time of a stretch when permit and materials run in parallel (the longest of the two)",
+    "eng.gridops.data#r1": "800 jobs x 30% x 4 extra hours = 960 hours sum, now: what a registration error does to a job (design and switching plan are redone, the job slips by days)",
+    "eng.gridops.workload#r0": "80 technicians x 1,200 hours / 120,000 hours = 80% coverage sum, now: what starting all projects at once does when the hours fall short (little gets finished)",
+    "eng.gridops.switching#r1": "4 technicians x 2 slots x 5 days / 2 slots per job = 20 jobs sum, now: what happens when a switching step is done but not reported back (the control room picture no longer matches the grid)",
+    "eng.gridops.assets#r0": "0.05 chance x 1,200 customers x 120 minutes = 7,200 customer minutes sum, now: what to compare for two assets (chance of failure times the effect on several business values)"
   }
 }

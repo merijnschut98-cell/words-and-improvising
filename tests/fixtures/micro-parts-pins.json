@@ -254,6 +254,116 @@
       "capacity",
       "materials",
       "speed"
+    ],
+    "eng.gridops.request": [
+      "size",
+      "offer",
+      "term",
+      "large",
+      "capacity"
+    ],
+    "eng.gridops.chain": [
+      "chain",
+      "wait",
+      "ready",
+      "commission"
+    ],
+    "eng.gridops.data": [
+      "kinds",
+      "errors",
+      "asbuilt",
+      "twin",
+      "clean"
+    ],
+    "eng.gridops.promise": [
+      "queues",
+      "little",
+      "date",
+      "failure",
+      "sequence"
+    ],
+    "eng.gridops.workload": [
+      "scale",
+      "priority",
+      "bundling",
+      "standard"
+    ],
+    "eng.gridops.switching": [
+      "script",
+      "rules",
+      "roles",
+      "approval",
+      "bottleneck"
+    ],
+    "eng.gridops.crews": [
+      "layers",
+      "notice",
+      "breakin",
+      "compliance",
+      "traps"
+    ],
+    "eng.gridops.fieldlean": [
+      "wrench",
+      "sampling",
+      "waste",
+      "contractors",
+      "start"
+    ],
+    "eng.gridops.outage": [
+      "detect",
+      "lv",
+      "ring",
+      "restore",
+      "numbers"
+    ],
+    "eng.gridops.control": [
+      "incoming",
+      "triage",
+      "phases",
+      "message",
+      "compensation"
+    ],
+    "eng.gridops.assets": [
+      "risk",
+      "matrix",
+      "standard",
+      "effect",
+      "replace"
+    ],
+    "eng.gridops.learn": [
+      "register",
+      "pareto",
+      "repeat",
+      "planned",
+      "review"
+    ],
+    "eng.gridops.cmbasics": [
+      "what",
+      "redispatch",
+      "contract",
+      "regulated",
+      "cycle"
+    ],
+    "eng.gridops.cmstudy": [
+      "shortage",
+      "voluntary",
+      "mandatory",
+      "outcome",
+      "reliable"
+    ],
+    "eng.gridops.cmdesk": [
+      "forecast",
+      "deploy",
+      "baseline",
+      "incdec",
+      "link"
+    ],
+    "eng.gridops.cmvalue": [
+      "bridge",
+      "reliable",
+      "contract",
+      "reserve",
+      "kpi"
     ]
   }
 }
