@@ -218,7 +218,7 @@ export default {
         },
         {
           q: 'Vanaf maart tellen geplande omstellingen als verloren tijd in de OEE. Wat doe je op de trendgrafiek?',
-          options: ['Een breuk in de reeks markeren en een tijd beide versies tonen', 'Niks; de trend trekt binnen een paar maanden vanzelf bij', 'Een nieuwe grafiek beginnen en de oude historie van het bord halen', 'De oude definitie houden zodat de trend vergelijkbaar blijft met eerdere jaren'],
+          options: ['Een breuk in de reeks markeren en een tijd beide versies tonen', 'Niks; de trend trekt binnen een paar maanden vanzelf bij', 'Een nieuwe grafiek beginnen en de oude historie van het bord halen', 'De oude reeks laten staan en de nieuwe regel aan het eind van het jaar uitleggen'],
           answer: 'Een breuk in de reeks markeren en een tijd beide versies tonen',
           why: 'De daling komt door de definitie, niet door het werk. De notitie voorkomt dat mensen het lezen als slechter presteren.',
         },
@@ -630,7 +630,7 @@ export default {
         },
         {
           q: 'Wat betoogden Ordóñez en collega’s in “Goals gone wild” (2009)?',
-          options: ['Doelen werken pas als mensen ze voor zichzelf zetten', 'Specifieke doelen deden het in de besproken studies slechter dan “doe je best”', 'Doelen moeten gekoppeld zijn aan een individuele bonus', 'Doelen stellen heeft bijwerkingen, zoals een smalle blik en valsspelen'],
+          options: ['Doelen horen op teamniveau en niet bij individuen', 'Specifieke doelen deden het in de besproken studies slechter dan “doe je best”', 'Doelen moeten gekoppeld zijn aan een individuele bonus', 'Doelen stellen heeft bijwerkingen, zoals een smalle blik en valsspelen'],
           answer: 'Doelen stellen heeft bijwerkingen, zoals een smalle blik en valsspelen',
           why: 'Ze vonden dat de schade van doelen was onderschat. Locke en Latham betwistten hoe groot die is.',
         },
@@ -886,7 +886,7 @@ export default {
         },
         {
           q: 'Welk cijfer houd je weg van bonussen, zodat mensen blijven melden?',
-          options: ['Gemaakte stuks per dienst in de fabriek', 'Bijna-ongevallen gemeld door de teams', 'Energiekosten per ton product van het team', 'Orderregels op tijd verzonden door het team'],
+          options: ['Gemaakte stuks per dienst door het team', 'Bijna-ongevallen gemeld door de teams', 'Energiekosten per ton product van het team', 'Orderregels op tijd verzonden door het team'],
           answer: 'Bijna-ongevallen gemeld door de teams',
           why: 'Daarvan wil je er juist meer gemeld zien. Elke straf of bonus op het aantal leert mensen hun mond te houden.',
         },

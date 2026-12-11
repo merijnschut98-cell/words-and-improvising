@@ -34,7 +34,7 @@ export default {
         },
         {
           q: 'What turns a figure into a KPI?',
-          options: ['It has been on the director’s dashboard for years', 'Someone acts on it when it moves', 'It is measured daily and stored for the dashboard', 'It comes straight from the ERP system, the central order file'],
+          options: ['It has been on the director’s dashboard for years', 'Someone acts on it when it moves', 'It is measured daily and recorded as a number', 'It comes straight from the ERP system (the central system for orders and stock)'],
           answer: 'Someone acts on it when it moves',
           why: 'A KPI exists to steer. A figure that triggers no action is information, however often it is measured.',
         },
@@ -218,7 +218,7 @@ export default {
         },
         {
           q: 'From March, planned changeovers count as lost time in OEE. What do you do on the trend chart?',
-          options: ['Mark a break in the series and show both versions for a while', 'Nothing; the trend will settle by itself within a few months', 'Start a new chart and remove the old history from the board', 'Keep the old definition so the trend stays comparable with earlier years'],
+          options: ['Mark a break in the series and show both versions for a while', 'Nothing; the trend will settle by itself within a few months', 'Start a new chart and remove the old history from the board', 'Leave the old series as it is and explain the new rule at the end of the year'],
           answer: 'Mark a break in the series and show both versions for a while',
           why: 'The drop comes from the definition, not the work. The note keeps people from reading it as worse performance.',
         },
@@ -630,7 +630,7 @@ export default {
         },
         {
           q: 'What did Ordóñez and colleagues argue in “Goals gone wild” (2009)?',
-          options: ['Goals work when people set them for themselves', 'Specific goals did worse than “do your best” in the studies they discussed', 'Goals should be linked to an individual bonus', 'Goal setting has side effects, like narrow focus and cheating'],
+          options: ['Goals belong at team level, not with individuals', 'Specific goals did worse than “do your best” in the studies they discussed', 'Goals should be linked to an individual bonus', 'Goal setting has side effects, like narrow focus and cheating'],
           answer: 'Goal setting has side effects, like narrow focus and cheating',
           why: 'They argued the harm of goals had been underplayed. Locke and Latham disputed how big it is.',
         },
