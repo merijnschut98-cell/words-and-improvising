@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.827 --> 00:00:03.021
+Fillers change the properties of a plastic.
+
+2
+00:00:03.734 --> 00:00:08.285
+Glass fibre is the best known, and it makes the material stronger and stiffer.
+
+3
+00:00:09.002 --> 00:00:10.163
+But that has a price.
+
+4
+00:00:11.551 --> 00:00:16.172
+Short glass fibres make plastics like PA and PP much stiffer and stronger.
+
+5
+00:00:16.870 --> 00:00:18.786
+So they can replace metal brackets.
+
+6
+00:00:19.534 --> 00:00:24.968
+Often that is 15 to 50 percent of the weight, and GF30 means 30 percent glass.
+
+7
+00:00:25.697 --> 00:00:30.492
+Talc and other mineral fillers make PP cheaply stiffer and more stable in size.
+
+8
+00:00:31.510 --> 00:00:32.752
+The price is abrasion.
+
+9
+00:00:33.458 --> 00:00:37.243
+Glass fibre grinds screws, barrels and moulds like sandpaper.
+
+10
+00:00:37.940 --> 00:00:42.700
+Moulders run these grades on hardened barrels and plan mould maintenance more often.
+
+11
+00:00:43.953 --> 00:00:45.671
+Fibres line up with the flow.
+
+12
+00:00:46.356 --> 00:00:48.469
+You see that fibre orientation here.
+
+13
+00:00:49.154 --> 00:00:52.126
+From the gate on, the fibres lie in the flow direction.
+
+14
+00:00:53.116 --> 00:00:57.168
+So a glass-filled part shrinks much less in the flow direction than across it.
+
+15
+00:00:57.951 --> 00:01:00.819
+For a PA6 grade with glass fibre that is about
+
+16
+00:01:00.865 --> 00:01:04.743
+0.3 percent along and 0.7 percent across.
+
+17
+00:01:05.509 --> 00:01:08.226
+This anisotropic shrinkage, different per direction,
+
+18
+00:01:08.400 --> 00:01:11.361
+is the main cause of warpage in glass-filled parts.
+
+19
+00:01:12.425 --> 00:01:15.537
+So the position of the gate decides how the part warps.
+
+20
+00:01:16.333 --> 00:01:20.257
+A fill simulation, a computer model of how the plastic fills the mould,
+
+21
+00:01:20.397 --> 00:01:23.358
+shows the fibre orientation before the steel is cut.
+
+22
+00:01:24.743 --> 00:01:28.598
+Recyclate is plastic from used products or from production waste,
+
+23
+00:01:28.679 --> 00:01:30.815
+cleaned and made into pellets again.
+
+24
+00:01:31.459 --> 00:01:33.886
+Customers increasingly ask for a share of it.
+
+25
+00:01:34.925 --> 00:01:39.209
+The melt flow index is a standard test for how easily the melt flows.
+
+26
+00:01:39.998 --> 00:01:43.643
+It can differ per batch, as can colour, smell and contamination.
+
+27
+00:01:44.355 --> 00:01:47.989
+A process set up on new material can drift out of its window.
+
+28
+00:01:48.710 --> 00:01:53.017
+So specify the spread of the melt flow index per batch, not just the average.
+
+29
+00:01:54.283 --> 00:01:57.625
+Choosing a material is a decision about cost and risk.
+
+30
+00:01:58.290 --> 00:02:00.693
+Compare the price per part and not per kilo.
+
+31
+00:02:01.374 --> 00:02:04.161
+That is volume, times density, times price.
+
+32
+00:02:04.911 --> 00:02:08.800
+A grade that is cheaper per kilo but heavier can still cost more per part.
+
+33
+00:02:09.905 --> 00:02:13.423
+An expert also weighs stiffness at temperature and warpage.
+
+34
+00:02:14.101 --> 00:02:18.037
+Added to that come mould wear, security of supply and recyclability.
+
+35
+00:02:18.743 --> 00:02:21.030
+Glass-filled grades are harder to recycle.
+
+36
+00:02:21.720 --> 00:02:24.309
+A credible question is what happens to product and
+
+37
+00:02:24.344 --> 00:02:27.398
+process if this grade is not available for three months.
+
+38
+00:02:28.465 --> 00:02:33.388
+A bracket of 50 cubic centimetres can be made in PA66 or in PP,
+
+39
+00:02:33.469 --> 00:02:35.663
+both with 30 percent glass fibre.
+
+40
+00:02:36.336 --> 00:02:42.474
+PA66 costs 4.00 euros per kilo at a density of 1.36.
+
+41
+00:02:43.186 --> 00:02:47.469
+PP costs 2.20 euros per kilo at 1.12.
+
+42
+00:02:48.167 --> 00:02:51.662
+The densities come from data sheets and the prices are assumptions.
+
+43
+00:02:52.723 --> 00:02:56.160
+The PA66 bracket weighs 68 grams.
+
+44
+00:02:56.941 --> 00:03:02.746
+At 4.00 euros per kilo that is about 0.272 euros per part.
+
+45
+00:03:03.809 --> 00:03:06.050
+And what does the same bracket cost in PP?
+
+46
+00:03:06.700 --> 00:03:09.301
+And what must the engineers check before they switch?
+
+47
+00:03:10.274 --> 00:03:14.709
+The PP bracket weighs 56 grams and at 2.20 euros
+
+48
+00:03:14.767 --> 00:03:18.622
+per kilo costs about 0.123 euros per part.
+
+49
+00:03:19.382 --> 00:03:20.648
+That is less than half.
+
+50
+00:03:21.658 --> 00:03:25.211
+Before switching they check stiffness and creep at the use temperature,
+
+51
+00:03:25.385 --> 00:03:27.881
+because PP softens much sooner than PA.
+
+52
+00:03:28.614 --> 00:03:31.760
+Then the warpage, the cavity size for the other shrinkage,
+
+53
+00:03:31.934 --> 00:03:33.385
+and release by the customer.
