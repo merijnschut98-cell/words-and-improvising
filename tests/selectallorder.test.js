@@ -44,4 +44,14 @@ test('all real lessons are spread; only banks are on the pending list', async ()
     errs.push(...selectAllOrderProblems(m.id, files, banks, pending));
   }
   assert.deepEqual(errs, []);
+  // A listed key of a module that is gone or not live would never be checked: it must not stay on the list.
+  const live = new Set(MODULES.filter((m) => !m.coming).map((m) => m.id));
+  assert.deepEqual(pending.filter((k) => !live.has(k.split(':')[0])), []);
+});
+
+test('a finding in both languages says so once', () => {
+  const lesson = { id: 'm.x', recall: [all(['a', 'b', 'c'], ['a'])] };
+  const f = selectAllOrderFindings('m', { en: { lessons: [lesson] }, nl: { lessons: [lesson] } }, { en: [{ ...all(['a', 'b'], ['a']), id: 'b1' }], nl: [{ ...all(['a', 'b'], ['a']), id: 'b1' }] });
+  assert.match(f.get('m:m.x:recall0'), /^en and nl /);
+  assert.match(f.get('m:bank:b1'), /^en and nl /);
 });

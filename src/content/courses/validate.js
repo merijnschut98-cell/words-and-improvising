@@ -608,11 +608,13 @@ export function selectAllOrderFindings(moduleId, files, banks) {
       if (!l0) continue;
       const l = flatLesson(l0);
       for (const sec of ['pre', 'recall', 'practice']) (l[sec] || []).forEach((q, i) => {
-        if (selectAllPrefix(q)) found.set(`${moduleId}:${l.id}:${sec}${i}`, `${lang === 'en' && found.has(`${moduleId}:${l.id}:${sec}${i}`) ? 'en and nl' : lang} ${l.id} ${sec} ${i}: the right select-all options are the first ones in the list; spread the wrong options between them`);
+        const key = `${moduleId}:${l.id}:${sec}${i}`;
+        if (selectAllPrefix(q)) found.set(key, `${found.has(key) ? 'en and nl' : lang} ${l.id} ${sec} ${i}: the right select-all options are the first ones in the list; spread the wrong options between them`);
       });
     }
     for (const q of (banks && banks[lang]) || []) {
-      if (selectAllPrefix(q)) found.set(`${moduleId}:bank:${q.id}`, `${lang} bank ${q.id}: the right select-all options are the first ones in the list; spread the wrong options between them`);
+      const key = `${moduleId}:bank:${q.id}`;
+      if (selectAllPrefix(q)) found.set(key, `${found.has(key) ? 'en and nl' : lang} bank ${q.id}: the right select-all options are the first ones in the list; spread the wrong options between them`);
     }
   }
   return found;
