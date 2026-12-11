@@ -1478,6 +1478,31 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.bolting.en.vtt"
       }
+    },
+    "eng.joining.jointdesign": {
+      "poster": "src/content/courses/films/eng.joining.jointdesign.jpg",
+      "nl": {
+        "dur": 145.3,
+        "bytes": 2018659,
+        "scenes": [
+          0,
+          42.23,
+          74.56,
+          109.43
+        ],
+        "vtt": "src/content/courses/films/eng.joining.jointdesign.nl.vtt"
+      },
+      "en": {
+        "dur": 156.4,
+        "bytes": 2106690,
+        "scenes": [
+          0,
+          45.6,
+          81.42,
+          118.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.jointdesign.en.vtt"
+      }
     }
   }
 }

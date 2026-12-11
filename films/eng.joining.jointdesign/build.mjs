@@ -63,7 +63,7 @@ const spec = {
         { nl: 'Een sterkere klasse verdraagt nauwelijks meer amplitude.', en: 'A stronger class hardly takes a higher amplitude.', focus: ['list'], points: ['t3.1'],
           say: { nl: 'Die grens stijgt nauwelijks met de sterkteklasse, dus een sterkere bout helpt hier niet.', en: 'That limit hardly rises with the property class, so a stronger bolt does not help here.' } },
         { nl: 'Een lange, slanke bout met grote {t:Klemlengte|klemlengte}: lagere Φ, minder amplitude, minder zetting.', en: 'A long, slim bolt with a large {t:Clamp length|clamp length}: lower Φ, less amplitude, less settling.', cue: { Klemlengte: 'grip' }, focus: ['grip'], points: ['t3.2'],
-          say: { nl: 'Daarom is een lage krachtfactor goud waard. Een lange slanke bout met een grote {t:Klemlengte|klemlengte} rekt makkelijk mee, krijgt minder wisselende kracht en verliest minder voorspanning door zetting.', en: 'That is why a low load factor is worth gold. A long slim bolt with a large {t:Clamp length|clamp length} stretches easily, takes less of the alternating force and loses less preload to settling.' } },
+          say: { nl: 'Daarom is een lage krachtfactor goud waard. Een lange slanke bout met een grote {t:Klemlengte|klemlengte} rekt makkelijk mee. Zo krijgt hij minder wisselende kracht en verliest minder voorspanning door zetting.', en: 'That is why a low load factor is worth gold. A long slim bolt with a large {t:Clamp length|clamp length} stretches easily, takes less of the alternating force and loses less preload to settling.' } },
       ],
     },
     {
