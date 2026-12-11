@@ -181,7 +181,7 @@ export default {
         },
         {
           q: 'Een leverancier meldt dat één partij grondstof fout was. Waarom helpt goede traceerbaarheid bij de recall?',
-          options: ['Het versnelt het vinden van de oorzaak van de foute partij', 'Je beperkt de recall tot partijen met fout materiaal', 'Je hoeft klanten en autoriteiten dan niet te informeren', 'De aansprakelijkheid voor de recall gaat naar de leverancier'],
+          options: ['Je ontdekt sneller wat er bij de leverancier is misgegaan', 'Je beperkt de recall tot partijen met fout materiaal', 'Je hoeft klanten en autoriteiten dan niet te informeren', 'De aansprakelijkheid voor de recall gaat naar de leverancier'],
           answer: 'Je beperkt de recall tot partijen met fout materiaal',
           why: 'Als je precies weet welke partijen welk materiaal kregen, blijft de recall klein en gericht.',
         },
@@ -369,7 +369,7 @@ export default {
       pre: [
         {
           q: 'Lijn A draaide 10 geplande uren op 90% OEE, lijn B 90 geplande uren op 60% OEE. Een kaart in Power BI middelt de twee percentages en toont 75%. Wat is er mis?',
-          options: ['Niets: het gemiddelde van de twee lijnen is 75%', 'Lijn B draaide veel langer, dus die moet zwaarder wegen', 'OEE per lijn mag je niet combineren tot één getal voor de fabriek', 'De OEE had als mediaan van de twee lijnen getoond moeten worden'],
+          options: ['Niets: het gemiddelde van de twee lijnen is 75%', 'Lijn B draaide veel langer, dus die moet zwaarder wegen', 'OEE per lijn mag je niet combineren tot één getal voor de fabriek', 'Lijn A heeft de hoogste OEE, dus die moet zwaarder wegen'],
           answer: 'Lijn B draaide veel langer, dus die moet zwaarder wegen',
           why: 'Gewogen naar geplande tijd is de OEE van de fabriek (9 + 54) ÷ 100 = 63%, geen 75%.',
         },
@@ -550,7 +550,7 @@ export default {
         },
         {
           q: 'Het team stelt de drempel voor een nieuwe alert in. Waar hoort die waarde meestal vandaan te komen?',
-          options: ['Het doel dat de directie voor de drempel heeft vastgesteld', 'De normale variatie van het proces zelf', 'De beste waarde die ooit op de lijn is gehaald', 'De waarde die de leverancier in de handleiding adviseert'],
+          options: ['Het doel dat de directie voor de bewaakte KPI heeft vastgesteld', 'De normale variatie van het proces zelf', 'De beste waarde die ooit op de lijn is gehaald', 'De waarde die de leverancier in de handleiding adviseert'],
           answer: 'De normale variatie van het proces zelf',
           why: 'Normale variatie laat zien wanneer er echt iets veranderd is; een doel zegt alleen waar je wilt zijn.',
         },
@@ -627,7 +627,7 @@ export default {
         },
         {
           q: 'Een dataproject wil signalen direct uit de PLC van een machine lezen. Wie moet er eerst bij?',
-          options: ['De IT-helpdesk, die het netwerk van de machines beheert', 'De besturingsengineer of OEM, en OT-security', 'De key user van het ERP, die de machines in het systeem heeft staan', 'De leverancier van het dataplatform, want die kent de signalen'],
+          options: ['De IT-helpdesk van kantoor, die laptops en e-mail beheert', 'De besturingsengineer of OEM, en OT-security', 'De key user van het ERP, die de machines in het systeem heeft staan', 'De leverancier van het dataplatform, want die kent de signalen'],
           answer: 'De besturingsengineer of OEM, en OT-security',
           why: 'Zij zijn eigenaar van de PLC en het netwerk; een onzorgvuldige koppeling kan de PLC belasten of een beveiligingsgat openen.',
         },
@@ -687,7 +687,7 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van ELT boven ETL?',
-          options: ['Het heeft geen opslag nodig, want data blijven in de bron', 'Het hoeft de data niet te transformeren voordat rapporten ze gebruiken', 'Het schoont de data op voordat ze ergens worden opgeslagen', 'Ruwe data blijven, dus je kunt een transformatie overdoen'],
+          options: ['Het heeft geen opslag nodig, want data blijven in de bron', 'Het slaat minder data op dan ETL, dus het is goedkoper', 'Het schoont de data op voordat ze ergens worden opgeslagen', 'Ruwe data blijven, dus je kunt een transformatie overdoen'],
           answer: 'Ruwe data blijven, dus je kunt een transformatie overdoen',
           why: 'Door eerst ruw te laden houd je het origineel, zodat een gewijzigde definitie op de hele historie kan.',
         },
@@ -1060,7 +1060,7 @@ export default {
         },
         {
           q: 'Een leverancier noemt 99% nauwkeurigheid voor zijn inspectiesysteem. Waarom is dat een zwakke maat?',
-          options: ['Hij is lastig te berekenen zonder speciale software', 'Hij zegt niets over de kosten per geïnspecteerd deel', 'Hij zegt niets over hoe snel het systeem een deel beoordeelt', 'Bij zeldzame fouten scoort alles goedkeuren al hoog'],
+          options: ['Hij is lastig te berekenen zonder speciale software', 'Hij telt onterecht afgekeurde delen niet mee, alleen gemiste fouten', 'Hij telt de afgekeurde delen mee, niet de goedgekeurde', 'Bij zeldzame fouten scoort alles goedkeuren al hoog'],
           answer: 'Bij zeldzame fouten scoort alles goedkeuren al hoog',
           why: 'Bij lage foutpercentages verstopt nauwkeurigheid hoeveel fouten erdoor glippen; je hebt escape en onterechte afkeur apart nodig.',
         },

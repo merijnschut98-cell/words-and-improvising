@@ -117,8 +117,8 @@ export default {
         },
         {
           q: 'Er is een productie-VLAN, maar de firewall tussen kantoor en productie heeft een regel “alles naar alles”. Wat betekent dat?',
-          options: ['Het verkeer wordt daardoor streng gecontroleerd door de firewall', 'Het productie-VLAN krijgt daardoor voorrang op het kantoorverkeer', 'De scheiding bestaat alleen op papier', 'Het verkeer tussen kantoor en productie wordt daardoor versleuteld'],
-          answer: 'De scheiding bestaat alleen op papier',
+          options: ['Het verkeer wordt daardoor streng gecontroleerd door de firewall', 'Het productie-VLAN krijgt daardoor voorrang op het kantoorverkeer', 'De scheiding bestaat daardoor alleen op papier', 'Het verkeer tussen kantoor en productie wordt daardoor versleuteld'],
+          answer: 'De scheiding bestaat daardoor alleen op papier',
           why: 'Een VLAN zonder strenge regels ertussen houdt niets tegen: al het verkeer mag de grens over.',
         },
       ],
@@ -539,7 +539,7 @@ export default {
         },
         {
           q: 'Een sensor stuurt tijdens een korte netwerkstoring metingen naar de server. Wat doet store-and-forward dan met die metingen?',
-          options: ['De machine stopt tot de verbinding met de server terug is', 'De data worden bij de bron samengevoegd tot één gemiddelde per uur', 'De data wordt lokaal bewaard en later doorgestuurd', 'Het systeem schakelt automatisch over naar een tweede datacenter'],
+          options: ['De machine stopt tot de verbinding met de server terug is', 'De data wordt bij de bron samengevoegd tot één gemiddelde per uur', 'De data wordt lokaal bewaard en later doorgestuurd', 'Het systeem schakelt automatisch over naar een tweede datacenter'],
           answer: 'De data wordt lokaal bewaard en later doorgestuurd',
           why: 'Zo raak je bij een korte storing geen data kwijt. Overschakelen naar een reservesysteem heet failover.',
         },
@@ -608,7 +608,7 @@ export default {
         },
         {
           q: 'In de tabel met stilstanden staat machinenummer M-0317. Wat is die kolom?',
-          options: ['Een primaire sleutel van de tabel met stilstanden', 'Een tekstveld waarin de operator de machine zelf intypt', 'Een vreemde sleutel naar de tabel met machines', 'Een kolom die de database zelf uitrekent uit andere kolommen'],
+          options: ['Een primaire sleutel van de tabel met stilstanden', 'Een vrij tekstveld zonder koppeling met een andere tabel', 'Een vreemde sleutel naar de tabel met machines', 'Een kolom die de database zelf uitrekent uit andere kolommen'],
           answer: 'Een vreemde sleutel naar de tabel met machines',
           why: 'De kolom verwijst naar de primaire sleutel van een andere tabel.',
         },
@@ -687,13 +687,13 @@ export default {
         },
         {
           q: 'Na een JOIN met de tabel met machines ontbreken stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?',
-          options: ['De database is vol en gooit de oudste rijen weg', 'De machine staat niet in de tabel met machines: geen match', 'JOIN toont standaard maximaal 1.000 rijen', 'Het filter in de query laat de stilstanden van die machine buiten het resultaat'],
+          options: ['De database is vol en gooit de oudste rijen weg', 'De machine staat niet in de tabel met machines: geen match', 'JOIN toont standaard maximaal 1.000 rijen', 'De stilstanden van die machine zijn bij de JOIN samengevoegd tot één rij'],
           answer: 'De machine staat niet in de tabel met machines: geen match',
           why: 'Een gewone JOIN toont alleen rijen met een match in beide tabellen.',
         },
         {
           q: 'Waarom krijgen analisten vaak alleen leesrechten op een kopie, en niet op de productiedatabase van het MES?',
-          options: ['Analisten mogen volgens de privacywet geen productiedata zien', 'Een kopie wordt sneller ververst dan de productiedatabase', 'Zware query’s kunnen het MES vertragen terwijl de lijn draait', 'De MES-leverancier staat in het contract geen directe databasetoegang toe'],
+          options: ['Analisten mogen volgens de privacywet geen productiedata zien', 'Een kopie wordt sneller ververst dan de productiedatabase', 'Zware query’s kunnen het MES vertragen terwijl de lijn draait', 'De productiedatabase van het MES is voor analisten te ingewikkeld om te lezen'],
           answer: 'Zware query’s kunnen het MES vertragen terwijl de lijn draait',
           why: 'Rapporten draaien op een kopie, zodat de lijn er geen last van heeft.',
         },
@@ -724,7 +724,7 @@ export default {
       pre: [
         {
           q: 'Het MES toont een OEE van 72% voor gisteren, het Power BI-rapport van de controller 65%. Wat is de meest voorkomende oorzaak?',
-          options: ['Een van de twee systemen rekent gewoon fout', 'Power BI rondt percentages naar beneden af', 'De data van gisteren zijn in een van beide systemen nog niet volledig geladen', 'Ze gebruiken andere definities en periodes'],
+          options: ['Een van de twee systemen rekent gewoon fout', 'Power BI rondt percentages naar beneden af', 'Het MES schat de OEE uit een steekproef, Power BI rekent met de ruwe data', 'Ze gebruiken andere definities en periodes'],
           answer: 'Ze gebruiken andere definities en periodes',
           why: 'Meestal rekenen beide goed, maar meten ze iets anders: andere geplande tijd, andere dienstgrens, ander verversmoment.',
         },
@@ -760,7 +760,7 @@ export default {
         },
         {
           q: 'Het MES-scherm en een datawarehouse-rapport verschillen ’s middags. Het datawarehouse wordt om 03:00 ververst. Wat is een logische verklaring?',
-          options: ['Het MES telt aantallen minder nauwkeurig dan het datawarehouse', 'Het datawarehouse toont de stand van vannacht, het MES van nu', 'Het datawarehouse telt de afkeur niet mee in de aantallen', 'De twee systemen gebruiken een andere tijdzone, daardoor schuift de data'],
+          options: ['Het MES telt aantallen minder nauwkeurig dan het datawarehouse', 'Het datawarehouse toont de stand van vannacht, het MES van nu', 'Het datawarehouse telt de afkeur niet mee in de aantallen', 'Het MES slaat de aantallen ’s nachts op, het datawarehouse meteen'],
           answer: 'Het datawarehouse toont de stand van vannacht, het MES van nu',
           why: 'Het verversmoment bepaalt hoe oud de cijfers zijn. Vergelijk altijd hetzelfde moment.',
         },

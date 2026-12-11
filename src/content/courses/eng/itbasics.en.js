@@ -117,8 +117,8 @@ export default {
         },
         {
           q: 'There is a production VLAN, but the firewall between office and production has a rule “any to any”. What does that mean?',
-          options: ['The traffic is strictly checked by the firewall because of it', 'The production VLAN gets priority over the office traffic because of it', 'The separation exists only on paper', 'The traffic between office and production is encrypted because of it'],
-          answer: 'The separation exists only on paper',
+          options: ['The traffic is strictly checked by the firewall because of it', 'The production VLAN gets priority over the office traffic because of it', 'The separation exists only on paper because of it', 'The traffic between office and production is encrypted because of it'],
+          answer: 'The separation exists only on paper because of it',
           why: 'A VLAN without strict rules in between stops nothing: all traffic may cross the border.',
         },
       ],
@@ -539,7 +539,7 @@ export default {
         },
         {
           q: 'A sensor sends readings to the server during a short network outage. What does store-and-forward do with those readings?',
-          options: ['The machine stops until the connection to the server is back', 'The data are averaged at the source into one value per hour', 'The data is kept locally and sent on later', 'The system switches automatically to a second data centre'],
+          options: ['The machine stops until the connection to the server is back', 'The data is averaged at the source into one value per hour', 'The data is kept locally and sent on later', 'The system switches automatically to a second data centre'],
           answer: 'The data is kept locally and sent on later',
           why: 'That way a short outage loses no data. Switching to a standby system is failover.',
         },
@@ -608,7 +608,7 @@ export default {
         },
         {
           q: 'The downtime table holds machine number M-0317. What is that column?',
-          options: ['A primary key of the downtime table', 'A text field in which the operator types the machine himself', 'A foreign key to the machine table', 'A column the database calculates itself from other columns'],
+          options: ['A primary key of the downtime table', 'A free text field with no link to another table', 'A foreign key to the machine table', 'A column the database calculates itself from other columns'],
           answer: 'A foreign key to the machine table',
           why: 'The column points to the primary key of another table.',
         },
@@ -687,13 +687,13 @@ export default {
         },
         {
           q: 'After a JOIN with the machine table, one machine’s stops are missing. What is the most likely cause?',
-          options: ['The database is full and drops the oldest rows', 'The machine isn’t in the machine table: no match', 'By default JOIN shows at most 1,000 rows', 'The filter in the query leaves that machine’s stops out of the result'],
+          options: ['The database is full and drops the oldest rows', 'The machine isn’t in the machine table: no match', 'By default JOIN shows at most 1,000 rows', 'That machine’s stops were merged into a single row by the JOIN'],
           answer: 'The machine isn’t in the machine table: no match',
           why: 'A plain JOIN only shows rows with a match in both tables.',
         },
         {
           q: 'Why do analysts often get read-only access to a copy, not to the MES production database?',
-          options: ['Privacy law forbids analysts from seeing production data', 'A copy is refreshed faster than the production database', 'Heavy queries can slow the MES while the line runs on it', 'The MES supplier’s contract does not allow direct database access'],
+          options: ['Privacy law forbids analysts from seeing production data', 'A copy is refreshed faster than the production database', 'Heavy queries can slow the MES while the line runs on it', 'The MES production database is too complicated for analysts to read'],
           answer: 'Heavy queries can slow the MES while the line runs on it',
           why: 'Reports run on a copy, so the line isn’t affected.',
         },
@@ -724,7 +724,7 @@ export default {
       pre: [
         {
           q: 'The MES shows an OEE of 72% for yesterday, the controller’s Power BI report 65%. What is the most common cause?',
-          options: ['One of the two systems simply calculates wrongly', 'Power BI rounds percentages down', 'Yesterday’s data were not fully loaded yet in one of the two systems', 'They use different definitions and periods'],
+          options: ['One of the two systems simply calculates wrongly', 'Power BI rounds percentages down', 'The MES estimates OEE from a sample, Power BI uses the raw data', 'They use different definitions and periods'],
           answer: 'They use different definitions and periods',
           why: 'Usually both calculate correctly but measure something different: other planned time, another shift boundary, another refresh time.',
         },
@@ -760,7 +760,7 @@ export default {
         },
         {
           q: 'The MES screen and a data-warehouse report differ in the afternoon. The data warehouse refreshes at 03:00. What is a logical explanation?',
-          options: ['The MES counts quantities less accurately than the data warehouse', 'The data warehouse shows last night’s state, the MES shows now', 'The data warehouse leaves the scrap out of the quantities', 'The two systems use a different time zone, so the data shifts'],
+          options: ['The MES counts quantities less accurately than the data warehouse', 'The data warehouse shows last night’s state, the MES shows now', 'The data warehouse leaves the scrap out of the quantities', 'The MES stores the quantities at night, the data warehouse right away'],
           answer: 'The data warehouse shows last night’s state, the MES shows now',
           why: 'The refresh time decides how old the numbers are. Always compare the same moment.',
         },

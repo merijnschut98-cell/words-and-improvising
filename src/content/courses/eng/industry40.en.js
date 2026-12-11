@@ -181,7 +181,7 @@ export default {
         },
         {
           q: 'A supplier reports that one lot of raw material was bad. Why does tight traceability help in the recall?',
-          options: ['It speeds up finding the cause of the bad lot', 'It limits the recall to the lots with bad material', 'It lets you skip notifying the customers and authorities', 'It moves the liability for the recall to the supplier'],
+          options: ['You find out faster what went wrong at the supplier', 'It limits the recall to the lots with bad material', 'It lets you skip notifying the customers and authorities', 'It moves the liability for the recall to the supplier'],
           answer: 'It limits the recall to the lots with bad material',
           why: 'Knowing exactly which lots used which material keeps the recall small and specific.',
         },
@@ -369,7 +369,7 @@ export default {
       pre: [
         {
           q: 'Line A ran 10 planned hours at 90% OEE, line B 90 planned hours at 60% OEE. A Power BI card averages the two percentages and shows 75%. What is wrong?',
-          options: ['Nothing: the average of the two lines is 75%', 'Line B ran far longer, so it should weigh more', 'OEE per line cannot be combined into one number for the plant', 'The OEE should have been shown as the median of the two lines'],
+          options: ['Nothing: the average of the two lines is 75%', 'Line B ran far longer, so it should weigh more', 'OEE per line cannot be combined into one number for the plant', 'Line A has the highest OEE, so it should weigh more'],
           answer: 'Line B ran far longer, so it should weigh more',
           why: 'Weighted by planned time the plant OEE is (9 + 54) ÷ 100 = 63%, not 75%.',
         },
@@ -550,7 +550,7 @@ export default {
         },
         {
           q: 'The team is setting the threshold for a new alert. Where should that value usually come from?',
-          options: ['The target management has set for the threshold', 'The process’s own normal variation', 'The best value ever recorded on the line', 'The value the supplier advises in the manual'],
+          options: ['The target management has set for the monitored KPI', 'The process’s own normal variation', 'The best value ever recorded on the line', 'The value the supplier advises in the manual'],
           answer: 'The process’s own normal variation',
           why: 'Normal variation shows when something has really changed; a target only says where you want to be.',
         },
@@ -627,7 +627,7 @@ export default {
         },
         {
           q: 'A data project wants to read signals directly from a machine’s PLC. Who must be involved first?',
-          options: ['The IT helpdesk, which manages the network of the machines', 'The controls engineer or OEM, and OT security', 'The ERP key user, who has the machines set up in the system', 'The supplier of the data platform, who knows the signals'],
+          options: ['The office IT helpdesk, which manages laptops and e-mail', 'The controls engineer or OEM, and OT security', 'The ERP key user, who has the machines set up in the system', 'The supplier of the data platform, who knows the signals'],
           answer: 'The controls engineer or OEM, and OT security',
           why: 'They own the PLC and the network; a careless connection can load the PLC or open a security hole.',
         },
@@ -687,7 +687,7 @@ export default {
         },
         {
           q: 'What is the main advantage of ELT over ETL?',
-          options: ['It needs no storage, because data stay in the source', 'It does not need to transform the data before reports use them', 'It cleans the data before they are stored anywhere', 'Raw data stay, so you can redo a transformation'],
+          options: ['It needs no storage, because data stay in the source', 'It stores less data than ETL, so it is cheaper', 'It cleans the data before they are stored anywhere', 'Raw data stay, so you can redo a transformation'],
           answer: 'Raw data stay, so you can redo a transformation',
           why: 'Loading raw data first keeps the original, so a changed definition can be applied to the whole history.',
         },
@@ -1054,13 +1054,13 @@ export default {
         },
         {
           q: 'A plant wants to automate an inspection task. Which task suits rule-based vision better than AI?',
-          options: ['Checking that a bore diameter is within tolerance', 'Spotting irregular scratches on brushed steel', 'Inspection of whether the wood grain looks attractive enough', 'Finding stains and other unusual defects on woven textile rolls'],
+          options: ['Checking that a bore diameter is within tolerance', 'Spotting irregular scratches on brushed steel', 'Inspection of whether the look of a wood grain is right', 'Finding stains and other unusual defects on woven textile rolls'],
           answer: 'Checking that a bore diameter is within tolerance',
           why: 'Measurable features with clear limits are what fixed rules do precisely and explainably.',
         },
         {
           q: 'A supplier quotes 99% accuracy for his inspection system. Why is that a weak measure?',
-          options: ['It is hard to calculate without special software', 'It says nothing about the cost per inspected part', 'It says nothing about how fast the system judges a part', 'With rare defects, passing everything scores high'],
+          options: ['It is hard to calculate without special software', 'It ignores wrongly rejected parts and counts missed defects', 'It counts the rejected parts, not the approved ones', 'With rare defects, passing everything scores high'],
           answer: 'With rare defects, passing everything scores high',
           why: 'With low defect rates, accuracy hides how many defects escape; you need escape and false-reject rates separately.',
         },
