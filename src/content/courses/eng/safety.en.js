@@ -892,7 +892,7 @@ export default {
         },
         {
           q: 'Why are low minor-injury numbers no proof that serious accidents won’t happen?',
-          options: ['Because minor injuries are often not recorded', 'Because serious ones have other causes', 'Because injury figures are often reported too late', 'Because serious accidents cannot be prevented'],
+          options: ['Because minor injuries count per department, serious ones per site', 'Because serious ones have other causes', 'Because injury figures are not reviewed until a year later', 'Because serious accidents cannot be prevented'],
           answer: 'Because serious ones have other causes',
           why: 'Texas City had good personal injury figures. Serious risks need their own attention.',
         },

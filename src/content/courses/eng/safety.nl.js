@@ -256,8 +256,8 @@ export default {
         },
         {
           q: 'Waarom zijn tijdelijke wijzigingen in een fabriek extra riskant, vergeleken met blijvende?',
-          options: ['Ze slaan de beoordeling over en blijven dan', 'Ze zijn meestal groter dan blijvende wijzigingen', 'De wet verbiedt tijdelijke wijzigingen', 'Ze worden strenger gecontroleerd dan blijvende wijzigingen'],
-          answer: 'Ze slaan de beoordeling over en blijven dan',
+          options: ['Ze slaan vaak de beoordeling over en blijven dan', 'Ze zijn meestal groter dan blijvende wijzigingen', 'De wet verbiedt tijdelijke wijzigingen', 'Ze worden strenger gecontroleerd dan blijvende wijzigingen'],
+          answer: 'Ze slaan vaak de beoordeling over en blijven dan',
           why: 'De tijdelijke bypassleiding van Flixborough is het klassieke voorbeeld. Een einddatum en een eigenaar houden “tijdelijk” eerlijk.',
         },
         {
@@ -892,7 +892,7 @@ export default {
         },
         {
           q: 'Waarom bewijzen lage cijfers voor licht letsel niet dat er geen ernstige ongevallen gaan gebeuren?',
-          options: ['Omdat licht letsel vaak helemaal niet wordt geregistreerd', 'Omdat ernstige vaak andere oorzaken hebben', 'Omdat letselcijfers vaak te laat worden doorgegeven', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
+          options: ['Omdat licht letsel per afdeling telt, ernstig letsel per site', 'Omdat ernstige vaak andere oorzaken hebben', 'Omdat letselcijfers pas na een jaar worden bekeken', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
           answer: 'Omdat ernstige vaak andere oorzaken hebben',
           why: 'Texas City had goede cijfers voor persoonlijk letsel. Ernstige risico’s vragen hun eigen aandacht.',
         },

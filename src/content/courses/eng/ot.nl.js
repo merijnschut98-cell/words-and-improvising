@@ -907,7 +907,7 @@ export default {
         },
         {
           q: 'Welk apparaat is een typisch grijs gebied tussen IT en OT?',
-          options: ['De laptop van de controller op de financiële afdeling', 'De printer van het planningskantoor op het fabrieksnetwerk', 'De telefooncentrale bij de receptie', 'De Windows-pc met bedieningssoftware op de lijn'],
+          options: ['De laptop van de controller op de financiële afdeling', 'De printer van het planningskantoor op het kantoornetwerk', 'De telefooncentrale bij de receptie', 'De Windows-pc met bedieningssoftware op de lijn'],
           answer: 'De Windows-pc met bedieningssoftware op de lijn',
           why: 'IT kent Windows, OT kent de machine, de bouwer kent de software. Zonder afspraak doet niemand het onderhoud.',
         },
@@ -1040,8 +1040,8 @@ export default {
         },
         {
           q: 'Een team wil na een storing zien wat er in een PLC-programma is veranderd. Wat is de referentieversie waarmee ze vergelijken?',
-          options: ['De laatst goedgekeurde versie, om mee te vergelijken', 'De allereerste versie die de machinebouwer ooit leverde', 'De versie die de operator op zijn HMI-scherm te zien krijgt', 'De versie die het minst geheugen gebruikt'],
-          answer: 'De laatst goedgekeurde versie, om mee te vergelijken',
+          options: ['De laatst goedgekeurde versie in het archief', 'De allereerste versie die de machinebouwer ooit leverde', 'De versie die de operator op zijn HMI-scherm te zien krijgt', 'De versie die het minst geheugen gebruikt'],
+          answer: 'De laatst goedgekeurde versie in het archief',
           why: 'Wijkt de PLC af van de referentieversie, dan is er iets veranderd zonder het vast te leggen.',
         },
         {
@@ -1125,7 +1125,7 @@ export default {
         },
         {
           q: 'Een fabriek betaalt OT-vervangingen nu uit losse projecten. Waarom is een levenscyclusbudget nodig voor OT?',
-          options: ['Omdat vervanging van OT-systemen in een vast ritme moet', 'Omdat vervanging anders in pieken komt, na storingen', 'Omdat de verzekeraar een vast bedrag per machine eist', 'Omdat het de licenties van het MES en de historian betaalt'],
+          options: ['Omdat OT-systemen na tien jaar vervangen moeten worden', 'Omdat vervanging anders in pieken komt, na storingen', 'Omdat de verzekeraar een vast bedrag per machine eist', 'Omdat het de licenties van het MES en de historian betaalt'],
           answer: 'Omdat vervanging anders in pieken komt, na storingen',
           why: 'OT gaat lang mee; zonder jaarlijkse reservering staat er ineens een grote rekening, en meestal op het slechtste moment.',
         },

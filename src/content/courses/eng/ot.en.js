@@ -907,7 +907,7 @@ export default {
         },
         {
           q: 'Which device is a typical grey area between IT and OT?',
-          options: ['The controller’s laptop in the finance department', 'The printer of the planning office on the plant network', 'The telephone exchange at reception', 'The line’s Windows PC with machine software'],
+          options: ['The controller’s laptop in the finance department', 'The printer of the planning office on the office network', 'The telephone exchange at reception', 'The line’s Windows PC with machine software'],
           answer: 'The line’s Windows PC with machine software',
           why: 'IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it.',
         },
@@ -1040,8 +1040,8 @@ export default {
         },
         {
           q: 'A team wants to see what changed in a PLC program after a failure. What is the baseline version they compare against?',
-          options: ['The last approved version, to compare against', 'The very first version the machine builder ever supplied', 'The version the operator gets to see on his HMI screen', 'The version that uses the least memory'],
-          answer: 'The last approved version, to compare against',
+          options: ['The last approved version in the archive', 'The very first version the machine builder ever supplied', 'The version the operator gets to see on his HMI screen', 'The version that uses the least memory'],
+          answer: 'The last approved version in the archive',
           why: 'If the PLC differs from the baseline, something has changed without being recorded.',
         },
         {
@@ -1125,7 +1125,7 @@ export default {
         },
         {
           q: 'A plant pays for OT replacements from separate projects. Why does OT need a lifecycle budget?',
-          options: ['Because OT replacement must follow a fixed rhythm', 'Because replacement otherwise peaks after failures', 'Because the insurer demands a fixed amount per machine', 'Because it pays the licences of the MES and the historian'],
+          options: ['Because OT systems have to be replaced after ten years', 'Because replacement otherwise peaks after failures', 'Because the insurer demands a fixed amount per machine', 'Because it pays the licences of the MES and the historian'],
           answer: 'Because replacement otherwise peaks after failures',
           why: 'OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment.',
         },
