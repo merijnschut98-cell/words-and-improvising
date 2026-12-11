@@ -178,10 +178,9 @@ const STAGE = (() => {
     s += one(x0);
     s += T(x0 + (wcm * sc) / 2, y0 + dcm * sc + 26, `${C.HOUSING.w} cm`, 20) + T(x0 + wcm * sc + 8, y0 + (dcm * sc) / 2 + 7, `${C.HOUSING.d}`, 20, 'start');
     if (kb >= 3) s += one(x0 + wcm * sc + 50);
-    s += T(CX + CWD / 2, 270, `${num(C.AREA)} cm²${kb >= 3 ? ' × 2' : ''}`, 23, 'middle', 'fp-big');
+    s += T(CX + CWD / 2, 270, `${num(C.AREA * (kb >= 3 ? C.HOUSING.cav : 1))} cm²`, 23, 'middle', 'fp-big');
     if (kb >= 2) {
-      s += T(CX + CWD / 2, 308, `× ${num(C.HOUSING.p, 1)} t/cm²`, 21);
-      s += T(CX + CWD / 2, 354, `= ${num(C.AREA * (kb >= 3 ? C.HOUSING.cav : 1) * C.HOUSING.p)} t`, 26, 'middle', 'fp-big');
+      s += T(CX + CWD / 2, 354, `≈ ${num(C.AREA * (kb >= 3 ? C.HOUSING.cav : 1) * C.HOUSING.p)} t`, 26, 'middle', 'fp-big');
     }
     return s;
   }
@@ -203,7 +202,7 @@ const STAGE = (() => {
     const x0 = CX + 18;
     const x1 = CX + CWD - 18;
     const y = 180;
-    let s = card(CX, 140, CWD, 246) + T(CX + CWD / 2, 168, `${num(C.SCREW.barrel)} g ÷ ${kb >= 2 ? C.SCREW.small : C.SCREW.shot} g = ${n}`, 21, 'middle', 'fp-big');
+    let s = card(CX, 140, CWD, 246) + T(CX + CWD / 2, 168, tx(`${n} shots in de cilinder`, `${n} shots in the barrel`), 21, 'middle', 'fp-big');
     // the barrel holding n shots; the oldest shot (front) leaves as the clock runs
     s += R(x0, y, x1 - x0, 34, 'fp-shape', 8);
     const w = (x1 - x0 - 8) / n;
@@ -214,7 +213,7 @@ const STAGE = (() => {
     }
     // the pellet's clock
     const sec = Math.round(clamp(p / 0.7, 0, 1) * total);
-    s += T(CX + CWD / 2, 262, `${n} × ${C.SCREW.cycle} s`, 21);
+    s += T(CX + CWD / 2, 262, tx(`${C.SCREW.cycle} s per cyclus`, `${C.SCREW.cycle} s per cycle`), 21);
     s += T(CX + CWD / 2, 310, `${num(sec)} s`, 34, 'middle', 'fp-big');
     if (kb >= 2) {
       const lim = C.SCREW.limitMin * 60;

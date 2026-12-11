@@ -18,7 +18,7 @@ import { buildFilm, FILM_CAMS } from '../eng.moulding.machine/room.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ID = 'eng.moulding.screw';
 const L2 = 'eng.moulding.screw';
-const { INJ, SCREWV, SCREW_L } = FILM_CAMS;
+const { INJ, SCREWV, SCREW_L, TIP_L } = FILM_CAMS;
 
 const spec = {
   id: ID,
@@ -68,9 +68,9 @@ const spec = {
       beats: [
         { nl: '{t:Verblijftijd|Verblijftijd}: hoe lang de kunststof heet in de cilinder zit, ruwweg shots × cyclustijd.', en: '{t:Residence time|Residence time}: how long the plastic sits hot in the barrel, roughly shots × cycle time.', cue: { Verblijftijd: 'res' }, focus: ['res'], points: ['t4.1'],
           say: { nl: 'De {t:Verblijftijd|verblijftijd} is hoe lang de kunststof heet in de cilinder zit voordat hij wordt ingespoten. Grofweg is dat het aantal shots in de cilinder keer de cyclustijd.', en: 'The {t:Residence time|residence time} is how long the plastic sits hot in the barrel before it is injected. Roughly, it is the number of shots in the barrel times the cycle time.' } },
-        { nl: '{n:600} g ÷ {n:150} g = {n:4} shots; × {n:30} s = {n:120} s heet.', en: '{n:600} g ÷ {n:150} g = {n:4} shots; × {n:30} s = {n:120} s hot.', focus: ['res'], points: ['ex.text.1'],
-          say: { nl: 'In deze cilinder past {n:600} gram. Een shot is {n:150} gram, dus er zitten {n:4} shots in. Bij een cyclus van {n:30} seconden zit een korrel zo’n {n:120} seconden heet.', en: 'This barrel holds {n:600} grams. A shot is {n:150} grams, so there are {n:4} shots in it. At a cycle of {n:30} seconds a pellet sits hot for about {n:120} seconds.' } },
-        { nl: 'Een product van {n:60} g: {n:10} shots, {n:300} s heet. Het datablad zegt {n:4} minuten: te lang.', en: 'A {n:60} g part: {n:10} shots, {n:300} s hot. The data sheet says {n:4} minutes: too long.', focus: ['res'], points: ['ex.text.2'],
+        { nl: 'Cilinder {n:600} g, shot {n:150} g: {n:4} shots, per cyclus {n:30} s, dus {n:120} s heet.', en: 'Barrel {n:600} g, shot {n:150} g: {n:4} shots, {n:30} s a cycle, so {n:120} s hot.', focus: ['res'], points: ['ex.text.1'],
+          say: { nl: 'In deze cilinder past {n:600} gram en een shot is {n:150} gram, dus er zitten {n:4} shots in. Bij {n:30} seconden per cyclus zit een korrel zo’n {n:120} seconden heet.', en: 'This barrel holds {n:600} grams and a shot is {n:150} grams, so there are {n:4} shots in it. At {n:30} seconds a cycle a pellet sits hot for about {n:120} seconds.' } },
+        { nl: 'Een product van {n:60} g: {n:10} shots, dus {n:300} s heet. Het datablad zegt {n:4} minuten: te lang.', en: 'A {n:60} g part: {n:10} shots, {n:300} s hot. The data sheet says {n:4} minutes: too long.', focus: ['res'], points: ['ex.text.2'],
           say: { nl: 'Een klein product van {n:60} gram geeft {n:10} shots en {n:300} seconden. Staat het maximum in het datablad op {n:4} minuten, dan hoort dat product op een kleinere pers.', en: 'A small product of {n:60} grams gives {n:10} shots and {n:300} seconds. If the data sheet says {n:4} minutes at most, that product belongs on a smaller press.' } },
         { nl: 'Te lang heet: warmtegevoelige kunststoffen als PC en PVC degraderen. Zwarte puntjes, vergeling, bros.', en: 'Too long hot: heat-sensitive plastics like PC and PVC degrade. Black specks, yellowing, brittle.', focus: ['deg'], points: ['t4.2'],
           say: { nl: 'Zit de kunststof te lang heet, dan degraderen warmtegevoelige kunststoffen zoals vlamvertraagd PC of PVC. Je ziet zwarte puntjes, vergeling en brosse producten. Dat gebeurt bij een klein shot in een grote cilinder, of als de pers op volle temperatuur stilstaat.', en: 'If the plastic sits hot too long, heat-sensitive plastics like flame-retardant PC or PVC degrade. You see black specks, yellowing and brittle products. That happens with a small shot in a big barrel, or when the press stands idle at full temperature.' } },
@@ -86,7 +86,7 @@ const spec = {
 const KEYS = [
   [INJ, SCREWV], // s1 melting and injecting
   [SCREWV, SCREWV, SCREWV, SCREWV], // s2 the zones
-  [SCREW_L, SCREW_L, SCREW_L, SCREW_L, SCREW_L], // s3 dosing
+  [SCREW_L, SCREW_L, TIP_L, TIP_L, SCREW_L], // s3 dosing: the check ring and the cushion in close-up
   [SCREW_L, SCREW_L, SCREW_L, SCREW_L, SCREW_L], // s4 residence time
 ];
 

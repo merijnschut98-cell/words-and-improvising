@@ -402,11 +402,12 @@ const MOULD = cam([60, 0, 0], 300);
 const MOULD_L = cam([70, 0, 0], 330, [190, 200]);
 const SCREWV = cam([-190, 0, 0], 270, [320, 262]);
 const SCREW_L = cam([-180, 0, 0], 300, [210, 230]);
+const TIP_L = cam([-100, 0, 0], 210, [210, 230]);
 const PRESS_L = cam([60, -40, 0], 640, [210, 210]);
 const MID_L = cam([-60, -40, 0], 620, [230, 220]);
 const FULL_L = cam([60, -40, -30], 820, [220, 215]);
 
-export const FILM_CAMS = { WHOLE, INJ, CLAMPV, MOULD, MOULD_L, SCREWV, SCREW_L, PRESS_L, MID_L, FULL_L };
+export const FILM_CAMS = { WHOLE, INJ, CLAMPV, MOULD, MOULD_L, SCREWV, SCREW_L, TIP_L, PRESS_L, MID_L, FULL_L };
 export { P, W, H, at, g, near, assert, TIP0, STROKE, BORE, CYL, NOZ, SPRUE, GATEN, CAV, PL, OPEN, MPL, RPL, CCYL, PISTON, PINS, ZONES, LD, AREA, HOUSING, SCREW, cam };
 export { svg };
 
