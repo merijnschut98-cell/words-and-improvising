@@ -789,3 +789,63 @@ test('i18n: the coming strings exist in nl and en', () => {
     assert.notEqual(tEn(k), k, `en ${k}`);
   }
 });
+
+// ---- the intro promises what the test serves ----
+
+test('the intro count is the number of questions the test draws, not spec.size (Basis asks 16, a thin bank serves 6)', async () => {
+  const spec = specOf(REAL, 'pm.plan/level/1');
+  const thin = { items: BIG.items.filter((q) => q.level === 1).slice(0, 6) };
+  const drawn = composeTest(spec, testPool(REAL, [], thin), { attempt: 0 });
+  assert.notEqual(drawn.length, spec.size, 'the draw and the spec differ');
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons), loadBank: async () => thin,
+    openModule: async () => ({ lessons: [] }),
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  await tick(); await tick();
+  const intro = root.querySelector('.test-intro p[aria-live]').textContent;
+  assert.match(intro, new RegExp(`^${drawn.length} vragen`), intro);
+  assert.doesNotMatch(intro, new RegExp(`\\b${spec.size} vragen`));
+  // The questions asked and the result total are the drawn ones.
+  root.querySelector('.test-start').click();
+  await tick(); await tick(); await tick();
+  assert.match(root.textContent, new RegExp(`1/${drawn.length}\\D`));
+});
+
+test('the intro: a failed load leaves the line empty, and one tap on Start retries with a raised counter and starts the test', async () => {
+  const loads = [];
+  let fail = true;
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: async () => ({ lessons: [] }),
+    loadBank: async (id, lang, attempt) => { loads.push(attempt || 0); if (fail) throw new Error('offline'); return BIG; },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  await tick(); await tick();
+  assert.equal(root.querySelector('.test-intro p[aria-live]').textContent, '', 'no count promised without a draw');
+  fail = false;
+  root.querySelector('.test-start').click();
+  await tick(); await tick(); await tick();
+  assert.deepEqual(loads, [0, 1], 'one retry, asking for a fresh copy');
+  assert.doesNotMatch(root.textContent, /verbinding/);
+  assert.match(root.textContent, /1\/\d+\D/);
+});
+
+test('the intro: Start before the draw resolves reuses that one draw (a single load)', async () => {
+  let loads = 0, release;
+  const gate = new Promise((r) => { release = r; });
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: async () => ({ lessons: [] }),
+    loadBank: async () => { loads += 1; await gate; return BIG; },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  root.querySelector('.test-start').click();
+  release();
+  await tick(); await tick(); await tick();
+  assert.equal(loads, 1);
+  assert.match(root.textContent, /1\/\d+\D/);
+});

@@ -103,15 +103,34 @@ export function renderTest(app, params, root) {
   }
 
   const rec = testRecord(app.state, subject, testId);
+  let bankFails = 0;
   const note = h('div', { 'aria-live': 'polite' });
   const start = h('button', { class: 'btn btn-primary btn-big test-start', onclick: () => begin() }, ico('play'), ' ', t('testStart'));
-  const intro = spec.type === 'topic' ? t('testIntroTopic', spec.size)
-    : spec.final ? t('testIntroFinal', spec.size) : t('testIntroLevel', spec.size, t(`level_${spec.level}`));
+  // The intro promises the number of questions the draw gives, which a thin bank keeps under spec.size, so
+  // the line is filled once the bank is in; begin() then serves exactly that draw.
+  const introText = (n) => (spec.type === 'topic' ? t('testIntroTopic', n)
+    : spec.final ? t('testIntroFinal', n) : t('testIntroLevel', n, t(`level_${spec.level}`)));
+  const intro = h('p', { 'aria-live': 'polite' });
+  let drawn = null;
+  const draw = () => Promise.all([
+    app.openModule(subject, moduleId),
+    (app.loadBank || loadBank)(moduleId, app.lang, bankFails),
+  ]).then(([mod, bank]) => {
+    drawn = composeTest(spec, testPool(meta, mod.lessons, bank), { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
+    intro.textContent = introText(drawn.length);
+    return drawn;
+  });
+  // begin() takes this first draw. If it fails before Start is tapped, it counts as a failure (the next load
+  // asks for a fresh copy) and is dropped, so the tap retries at once; a draw begin() already took is
+  // handled by begin() itself.
+  let pending = draw();
+  const first = pending;
+  first.catch(() => { if (pending === first) { pending = null; bankFails += 1; } });
   main.replaceChildren(
     h('section', { class: 'card test-intro' },
       h('h1', { class: 'card-title' }, title),
       guideOn(app.state) ? h('div', { class: 'guide-line' }, guide(app.state, { mood: 'idle', size: 32 }), h('p', { class: 'small' }, t('guideTest'))) : null,
-      h('p', {}, intro),
+      intro,
       h('p', { class: 'small muted' }, spec.final ? t('testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
       rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null),
     // replaceChildren is the DOM's own: a null child would print "null", so drop the absent AI box.
@@ -204,16 +223,12 @@ export function renderTest(app, params, root) {
   }
 
   // A module with a bank must load it: a failed load shows the error and a retry, never a test without it.
-  let bankFails = 0;
   function begin() {
     start.disabled = true;
     note.replaceChildren();
-    return Promise.all([
-      app.openModule(subject, moduleId),
-      hasBank(moduleId) ? (app.loadBank || loadBank)(moduleId, app.lang, bankFails) : null,
-    ]).then(([mod, bank]) => {
-      const pool = testPool(meta, mod.lessons, bank);
-      const questions = composeTest(spec, pool, { attempt: rec ? rec.attempts : 0, lastIds: rec ? rec.items : [] });
+    const load = pending || draw();
+    pending = null;
+    return load.then((questions) => {
       if (questions.length < MIN_ITEMS) {
         // Not a failed load: the bank simply has too few questions for this test yet. Say so, and do not
         // count it as a bank failure (that counter only asks the loader for a fresh copy).
