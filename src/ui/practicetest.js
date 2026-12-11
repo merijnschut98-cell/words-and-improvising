@@ -120,9 +120,12 @@ export function renderTest(app, params, root) {
     intro.textContent = introText(drawn.length);
     return drawn;
   });
-  // begin() takes this first draw, so a failed first load counts as its failure and the retry counter is not skipped.
+  // begin() takes this first draw. If it fails before Start is tapped, it counts as a failure (the next load
+  // asks for a fresh copy) and is dropped, so the tap retries at once; a draw begin() already took is
+  // handled by begin() itself.
   let pending = draw();
-  pending.catch(() => {});
+  const first = pending;
+  first.catch(() => { if (pending === first) { pending = null; bankFails += 1; } });
   main.replaceChildren(
     h('section', { class: 'card test-intro' },
       h('h1', { class: 'card-title' }, title),
@@ -223,9 +226,9 @@ export function renderTest(app, params, root) {
   function begin() {
     start.disabled = true;
     note.replaceChildren();
-    const first = pending || draw();
+    const load = pending || draw();
     pending = null;
-    return first.then((questions) => {
+    return load.then((questions) => {
       if (questions.length < MIN_ITEMS) {
         // Not a failed load: the bank simply has too few questions for this test yet. Say so, and do not
         // count it as a bank failure (that counter only asks the loader for a fresh copy).

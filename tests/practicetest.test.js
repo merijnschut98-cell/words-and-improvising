@@ -812,3 +812,40 @@ test('the intro count is the number of questions the test draws, not spec.size (
   await tick(); await tick(); await tick();
   assert.match(root.textContent, new RegExp(`1/${drawn.length}\\D`));
 });
+
+test('the intro: a failed load leaves the line empty, and one tap on Start retries with a raised counter and starts the test', async () => {
+  const loads = [];
+  let fail = true;
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: async () => ({ lessons: [] }),
+    loadBank: async (id, lang, attempt) => { loads.push(attempt || 0); if (fail) throw new Error('offline'); return BIG; },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  await tick(); await tick();
+  assert.equal(root.querySelector('.test-intro p[aria-live]').textContent, '', 'no count promised without a draw');
+  fail = false;
+  root.querySelector('.test-start').click();
+  await tick(); await tick(); await tick();
+  assert.deepEqual(loads, [0, 1], 'one retry, asking for a fresh copy');
+  assert.doesNotMatch(root.textContent, /verbinding/);
+  assert.match(root.textContent, /1\/\d+\D/);
+});
+
+test('the intro: Start before the draw resolves reuses that one draw (a single load)', async () => {
+  let loads = 0, release;
+  const gate = new Promise((r) => { release = r; });
+  const { app } = fakeApp({
+    state: REALPASSED(REAL.lessons),
+    openModule: async () => ({ lessons: [] }),
+    loadBank: async () => { loads += 1; await gate; return BIG; },
+  });
+  const root = document.createElement('div');
+  renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+  root.querySelector('.test-start').click();
+  release();
+  await tick(); await tick(); await tick();
+  assert.equal(loads, 1);
+  assert.match(root.textContent, /1\/\d+\D/);
+});
