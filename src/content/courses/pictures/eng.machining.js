@@ -9,7 +9,7 @@ export default {
     kind: 'table',
     head: [L('Hole', 'Gat'), L('Distance', 'Afstand'), L('Position', 'Positie')],
     rows: [
-      [L('0.03 and 0.04 mm', '0,03 en 0,04 mm'), L('0.05 mm', '0,05 mm'), L('0.10', '0,10')],
+      [L('0.03 and 0.04', '0,03 en 0,04'), L('0.05 mm', '0,05 mm'), L('0.10', '0,10')],
       [L('0.06 mm', '0,06 mm'), L('0.06 mm', '0,06 mm'), L('0.12', '0,12')],
     ],
   },
@@ -44,14 +44,14 @@ export default {
   // toolbasics: the ISO material groups and their colours
   'eng.machining.toolbasics.groups': {
     kind: 'table',
-    head: [L('Material group', 'Materiaalgroep'), L('Colour', 'Kleur'), L('Material', 'Materiaal')],
+    head: [L('Material group', 'Materiaalgroep'), L('Material', 'Materiaal')],
     rows: [
-      [L('P', 'P'), L('blue', 'blauw'), L('steel', 'staal')],
-      [L('M', 'M'), L('yellow', 'geel'), L('stainless steel', 'roestvast staal')],
-      [L('K', 'K'), L('red', 'rood'), L('cast iron', 'gietijzer')],
-      [L('N', 'N'), L('green', 'groen'), L('aluminium and other non-ferrous metals', 'aluminium en andere non-ferrometalen')],
-      [L('S', 'S'), L('brown', 'bruin'), L('heat-resistant alloys and titanium', 'hittebestendige legeringen en titaan')],
-      [L('H', 'H'), L('grey', 'grijs'), L('hardened steel', 'gehard staal')],
+      [L('P, blue', 'P, blauw'), L('steel', 'staal')],
+      [L('M, yellow', 'M, geel'), L('stainless steel', 'roestvast staal')],
+      [L('K, red', 'K, rood'), L('cast iron', 'gietijzer')],
+      [L('N, green', 'N, groen'), L('aluminium and other non-ferrous metals', 'aluminium en andere non-ferrometalen')],
+      [L('S, brown', 'S, bruin'), L('heat-resistant alloys and titanium', 'hittebestendige legeringen en titaan')],
+      [L('H, grey', 'H, grijs'), L('hardened steel', 'gehard staal')],
     ],
   },
 

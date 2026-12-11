@@ -17,12 +17,9 @@
       return cardSvg(tr('de echte spaan', 'the real chip', 308), [tr('hex = 0,6 × fz', 'hex = 0.6 × fz', 308), tr('maar 0,03 mm dik', 'only 0.03 mm thick', 308), tr('de frees schraapt', 'the cutter rubs', 308), tr('en slijt snel', 'and wears fast', 308)], p);
     }
     if (i === 5 && k === 2) {
-      return cardSvg(tr('de vraag', 'the question', 308), [tr('welke fz?', 'which fz?', 308), tr('welke tafelvoeding?', 'which table feed?', 308), tr('spaan weer 0,05 mm', 'chip 0.05 mm again', 308)], p);
+      return cardSvg(tr('het antwoord', 'the answer', 308), [tr('spaan weer 0,05 mm', 'chip 0.05 mm again', 308), tr('fz 0,083 mm', 'fz 0.083 mm', 308), tr('tafelvoeding 2.000 mm/min', 'table feed 2,000 mm/min', 308), tr('zo’n 67% sneller', 'about 67% faster', 308)], p);
     }
     if (i === 5 && k === 3) {
-      return cardSvg(tr('het antwoord', 'the answer', 308), [tr('fz 0,083 mm', 'fz 0.083 mm', 308), tr('tafelvoeding 2.000 mm/min', 'table feed 2,000 mm/min', 308), tr('zo’n 67% sneller', 'about 67% faster', 308)], p);
-    }
-    if (i === 5 && k === 4) {
       return cardSvg(tr('daarna', 'then', 308), [tr('probeer op één kamer', 'try it on one pocket', 308), tr('kijk: spanen, spilbelasting', 'look: chips, spindle load', 308), tr('leg vast in de CAM-set', 'record in the CAM set', 308)], p);
     }
     return '';

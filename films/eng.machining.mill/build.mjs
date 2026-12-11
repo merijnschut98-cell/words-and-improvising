@@ -24,7 +24,7 @@ const spec = {
   id: ID,
   title: { nl: 'Het bewerkingscentrum', en: 'The machining centre' },
   lessons: [L1],
-  checkScope: { scenes: ['s1', 's2', 's3', 's4', 's5', 's6'], stageFns: ['cardsOf'] },
+  checkScope: { scenes: ['s1', 's2', 's3', 's4', 's5', 's6'], stageFns: ['cardsOf', 'horizSvg'] },
   scenes: [
     {
       id: 's1', lesson: L1, level: 1, still: 0.85, title: { nl: 'Het bewerkingscentrum', en: 'The machining centre' },

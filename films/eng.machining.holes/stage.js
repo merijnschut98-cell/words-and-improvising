@@ -8,7 +8,7 @@
       return cardSvg(tr('twee passingen', 'two fits', 308), [tr('H7/g6: spelingspassing', 'H7/g6: clearance fit', 308), tr('de pen schuift erin', 'the pin slides in', 308), tr('H7/p6: perspassing', 'H7/p6: interference fit', 308), tr('de pen wordt erin geperst', 'the pin is pressed in', 308)], p);
     }
     if (i === 3 && k === 1) {
-      return cardSvg(tr('gaat/gaat-niet-kaliber', 'go/no-go gauge', 308), [tr('ene pen erin, andere niet', 'one pin in, the other not', 308), tr('geen getal aflezen', 'no number to read', 308), tr('snel, moeilijk fout', 'quick, hard to get wrong', 308)], p);
+      return cardSvg(tr('gaat/gaat-niet-kaliber', 'go/no-go gauge', 308), [tr('één pen erin, één niet', 'one pin in, the other not', 308), tr('geen getal aflezen', 'no number to read', 308), tr('snel, moeilijk fout', 'quick, hard to get wrong', 308)], p);
     }
     if (i === 6 && k === 0) {
       return cardSvg(tr('plaat in staal', 'steel plate', 308), [tr('2 paspengaten Ø10 H7', '2 dowel holes Ø10 H7', 308), tr('4 draadgaten M8', '4 threaded holes M8', 308)], p);
