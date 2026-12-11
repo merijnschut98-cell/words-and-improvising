@@ -1449,6 +1449,35 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.setup.en.vtt"
       }
+    },
+    "eng.joining.bolting": {
+      "poster": "src/content/courses/films/eng.joining.bolting.jpg",
+      "nl": {
+        "dur": 184.4,
+        "bytes": 3183215,
+        "scenes": [
+          0,
+          16.31,
+          51.06,
+          82.29,
+          107.56,
+          149.11
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bolting.nl.vtt"
+      },
+      "en": {
+        "dur": 193.4,
+        "bytes": 3267616,
+        "scenes": [
+          0,
+          17.3,
+          53.88,
+          86.7,
+          111.3,
+          156.33
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bolting.en.vtt"
+      }
     }
   }
 }
