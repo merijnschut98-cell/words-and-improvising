@@ -187,8 +187,8 @@ test('styles: narrow screens shrink the title a little, and below 375 px let it 
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const small = css.match(/@media \(max-width: 479px\) \{[^@]*?\.module-row \.module-title \{([^}]*)\}/);
   assert.ok(small, 'a phone rule for the row title');
-  const size = small[1].match(/font-size:\s*([\d.]+)rem/);
-  assert.ok(size && Number(size[1]) >= 0.875 && Number(size[1]) < 1.05, `title size ${size && size[1]}rem: smaller than 1.05, not below 0.875`);
+  // The phone title sits one step below the desktop one on the type scale: --text-sm (14 px), not below it.
+  assert.match(small[1], /font-size:\s*var\(--text-sm\)/, 'phone title one step smaller (14 px), not below');
   const narrow = css.match(/@media \(max-width: 374px\) \{([\s\S]*?)\n\}/);
   assert.ok(narrow, 'a rule below 375 px');
   assert.match(narrow[1], /white-space:\s*normal/);
