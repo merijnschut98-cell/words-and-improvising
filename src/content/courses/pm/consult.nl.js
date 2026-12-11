@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Een klant leest je offerte (proposal: het stuk waarin je je werk en je prijs aanbiedt) van acht pagina’s. Welk deel bepaalt het meest of je hem wint?',
-          options: ['Je aanpak, je modellen en de fases', 'Je cv, referenties en vergelijkbare projecten', 'Pagina één: hun probleem, in hun eigen getallen', 'De prijstabel en de betaaltermijnen achterin'],
+          options: ['Je aanpak, je modellen en de fases', 'Je cv, referenties en vergelijkbare projecten', 'Pagina één: hun probleem, in hun eigen getallen', 'De lay-out en het aantal pagina’s van de offerte'],
           answer: 'Pagina één: hun probleem, in hun eigen getallen',
           why: 'Niemand koopt een methode. Ze kopen hun eigen probleem opgelost, en op pagina één beslissen ze of je het begrepen hebt.',
         },
@@ -36,7 +36,7 @@ export default {
         },
         {
           q: 'Waarom bied je twee of drie opties in plaats van één?',
-          options: ['Dan oogt de offerte steviger en completer', 'Het maakt van ja-of-nee een keuze tussen ja’s', 'Inkoopafdelingen eisen er altijd minstens twee', 'Zo verstop je je echte prijs tussen meer getallen'],
+          options: ['Dan oogt de offerte steviger en completer', 'Het maakt van ja-of-nee een keuze tussen ja’s', 'Inkoopafdelingen schrijven er vaak minstens twee voor', 'Zo verstop je je echte prijs tussen meer getallen'],
           answer: 'Het maakt van ja-of-nee een keuze tussen ja’s',
           why: 'Met opties vergelijkt de klant manieren om met je te werken, in plaats van te beslissen óf hij met je werkt.',
         },
@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'Hoe ziet een eerste fase er meestal uit?',
-          options: ['Kort, goedkoop en met een go/no-go aan het eind', 'De volledige scope, met korting om het werk te winnen', 'Gratis, om goodwill te kweken bij de sponsor', 'Zo lang mogelijk, om omzet vast te leggen'],
+          options: ['Kort, goedkoop en met een go/no-go aan het eind', 'De volledige scope, met korting om het werk te winnen', 'Gratis, om goodwill te kweken bij de sponsor', 'Zo lang mogelijk, zodat de eerste fase de hele opdracht dekt'],
           answer: 'Kort, goedkoop en met een go/no-go aan het eind',
           why: 'Het verlaagt het risico voor beide kanten en je prijst de rest op echte data.',
         },
@@ -119,7 +119,7 @@ export default {
         },
         {
           q: 'Wanneer past een waardegebaseerde prijs goed?',
-          options: ['Als de scope nog vaag is en waarschijnlijk verandert', 'Als je zelf geen enkel risico wilt dragen', 'Als de klant klein is en een krap budget heeft', 'Als de waarde meetbaar is en jij er genoeg invloed op hebt'],
+          options: ['Als de scope nog vaag is en waarschijnlijk verandert', 'Als je zelf geen risico wilt dragen', 'Als de klant klein is en een krap budget heeft', 'Als de waarde meetbaar is en jij er genoeg invloed op hebt'],
           answer: 'Als de waarde meetbaar is en jij er genoeg invloed op hebt',
           why: 'Kun je de waarde niet meten of beïnvloeden, dan wordt een waardefee een gok voor beide kanten.',
         },
@@ -131,7 +131,7 @@ export default {
         },
         {
           q: 'Als je korting geeft, wat moet je er dan voor terugkrijgen?',
-          options: ['Iets van waarde, zoals een referentie of minder scope', 'Niks; het is een gebaar van goodwill naar de klant', 'Een mondelinge hint dat er later meer werk komt', 'Een bedankje en een betere sfeer in het volgende overleg'],
+          options: ['Iets van waarde, zoals een referentie of minder scope', 'Niks; het is een gebaar van goodwill naar de klant', 'Een mondelinge hint dat er later meer werk komt', 'Een betere sfeer in het project en minder druk op je tarief'],
           answer: 'Iets van waarde, zoals een referentie of minder scope',
           why: 'Geruilde korting houdt je prijs geloofwaardig; gratis korting holt hem uit.',
         },
@@ -205,19 +205,19 @@ export default {
         },
         {
           q: 'Wat is de belangrijkste kritiek op prijzen op waarde bij operationeel werk?',
-          options: ['Het levert altijd minder op dan een vast dagtarief', 'Klanten weigeren met adviseurs over waarde te praten', 'Het mag niet volgens de Nederlandse inkoopregels', 'Lastig te bewijzen welk deel van het resultaat van jou is'],
+          options: ['Het levert gemiddeld minder op dan een vast dagtarief', 'Klanten weigeren met adviseurs over waarde te praten', 'De fee hangt dan af van het budget van de klant in plaats van de waarde', 'Lastig te bewijzen welk deel van het resultaat van jou is'],
           answer: 'Lastig te bewijzen welk deel van het resultaat van jou is',
           why: 'Andere veranderingen bewegen hetzelfde getal, dus de fee wordt een discussie over toerekening.',
         },
         {
-          q: 'Waarom kan een grote succesfee je onafhankelijkheid onder druk zetten?',
-          options: ['Je inkomen hangt dan af van een getal dat je zelf helpt meten', 'Succesfees zijn verboden voor organisatieadviseurs', 'De klant betaalt dan meer dan het werk eigenlijk waard is', 'De offerte wordt er te lang van voor inkoop'],
+          q: 'Een deel van je fee hangt af van de gemeten besparing bij de klant. Waarom kan dat je onafhankelijkheid onder druk zetten?',
+          options: ['Je inkomen hangt dan af van een getal dat je zelf helpt meten', 'De klant mag het resultaat dan niet meer zelf controleren', 'De klant betaalt dan meer dan het werk eigenlijk waard is', 'De offerte wordt er te lang van voor inkoop'],
           answer: 'Je inkomen hangt dan af van een getal dat je zelf helpt meten',
           why: 'Als je verdient aan een hoger besparingscijfer, is je analyse van dat cijfer niet meer neutraal.',
         },
         {
           q: 'Wat spreek je in het waardegesprek met de klant af voordat je een fee noemt?',
-          options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Welke concurrenten offreerden, en wat zij ervoor vroegen', 'De betaaltermijn, het factuuradres en het inkoopnummer'],
+          options: ['Je dagtarief, het aantal dagen en de reiskosten', 'De doelen, hoe ze gemeten worden, en wat ze waard zijn', 'Wat de klant in het verleden aan adviseurs betaalde', 'Welke waarde de klant zelf aan je opdracht hecht'],
           answer: 'De doelen, hoe ze gemeten worden, en wat ze waard zijn',
           why: 'De fee is verankerd in een afgesproken waarde; zonder dat is het gewoon een hoge prijs.',
         },
@@ -260,7 +260,7 @@ export default {
       pre: [
         {
           q: 'Je prijst elke vaste offerte met een vaste opslag van 20% erbovenop. Wat is de zwakte?',
-          options: ['Het is voor inkoop altijd te hoog om te accepteren', 'Klanten zien het meteen in de prijstabel staan', 'Het mag niet bij openbare aanbestedingen in Nederland', 'Het negeert welke risico’s dit project echt heeft'],
+          options: ['Het is voor inkoop meestal te hoog om te accepteren', 'Klanten zien het meteen in de prijstabel staan', 'Het mag niet bij openbare aanbestedingen in Nederland', 'Het negeert welke risico’s dit project echt heeft'],
           answer: 'Het negeert welke risico’s dit project echt heeft',
           why: 'Een vaste opslag is te veel bij een helder klusje en te weinig bij een riskant project.',
         },
@@ -289,20 +289,20 @@ export default {
           why: '0,5 × 6 = 3 en 0,2 × 10 = 2, dus 5 verwachte dagen; (30 + 5) × € 1.200 = € 42.000.',
         },
         {
-          q: 'Wat doet nacalculatie met plafond?',
-          options: ['Het legt de fee vast, hoe de scope ook uitpakt', 'Extra dagen gaan tegen een lager tarief', 'Je rekent de gewerkte dagen, tot een afgesproken maximum', 'De hele fee hangt aan de gemeten besparing van de klant'],
+          q: 'De klant wil de scope openhouden maar wel een grens aan de kosten. Hoe werkt nacalculatie met plafond dan voor jou?',
+          options: ['Je legt de fee vast, hoe de scope ook uitpakt', 'Extra dagen gaan tegen een lager tarief', 'Je rekent de gewerkte dagen, tot een afgesproken maximum', 'De hele fee hangt aan de gemeten besparing van de klant'],
           answer: 'Je rekent de gewerkte dagen, tot een afgesproken maximum',
           why: 'De klant betaalt de echte inzet maar kent het plafond; daarboven stop je of spreek je opnieuw af.',
         },
         {
           q: 'Waarom vraagt een eenmanszaak om betaling per mijlpaal in plaats van aan het eind?',
-          options: ['De Nederlandse wet verbiedt alleen aan het eind factureren', 'Maanden onbetaald werk knijpen je kas af; jij draagt het risico', 'Klanten willen liever meer kleine facturen, dat spreidt hun budget', 'Dan kun je halverwege het project de prijs verhogen'],
+          options: ['De Belastingdienst eist dat een eenmanszaak per mijlpaal factureert', 'Maanden onbetaald werk knijpen je kas af; jij draagt het risico', 'Klanten willen liever meer kleine facturen, dat spreidt hun budget', 'Dan kun je halverwege het project de prijs verhogen'],
           answer: 'Maanden onbetaald werk knijpen je kas af; jij draagt het risico',
           why: 'Betalen per mijlpaal spreidt het risico en houdt je kas gezond.',
         },
         {
-          q: 'Wat bepaal je als eerste, voordat je over een vaste prijs onderhandelt?',
-          options: ['Je ondergrens, waaronder je nee zegt', 'De korting die je geeft als ze aandringen', 'Welke concurrent je denkt te onderbieden', 'Hoeveel pagina’s de offerte wordt'],
+          q: 'Je bereidt een vaste prijs voor en je weet dat de klant gaat afdingen. Wat bepaal je als eerste?',
+          options: ['Je ondergrens, waaronder je nee zegt', 'Hoeveel korting je geeft als de klant aandringt', 'Wat de concurrent voor hetzelfde werk vraagt', 'Hoe de offerte aan de klant gepresenteerd wordt'],
           answer: 'Je ondergrens, waaronder je nee zegt',
           why: 'Vooraf bepaald, voorkomt hij dat je onder druk instemt met verlies.',
         },
@@ -346,7 +346,7 @@ export default {
       pre: [
         {
           q: 'Wat bouwt in de eerste maanden het snelst vertrouwen op bij een nieuwe klant?',
-          options: ['In elk overleg je expertise laten zien', 'Kleine beloftes die je elke keer nakomt', 'Ook ’s avonds en in het weekend bereikbaar zijn', 'Een sterke referentie van een andere klant'],
+          options: ['In elk overleg je expertise laten zien', 'Kleine beloftes die je elke keer nakomt', 'Vragen van de klant binnen een uur beantwoorden', 'Een sterke referentie van een andere klant'],
           answer: 'Kleine beloftes die je elke keer nakomt',
           why: 'In het begin beoordelen klanten zelden je methode; ze beoordelen of ze op je kunnen bouwen.',
         },
@@ -365,14 +365,14 @@ export default {
       said: 'Wat je hoort in projecten: “Slimme vent, maar ik weet nooit helemaal aan wiens kant hij staat.”',
       recall: [
         {
-          q: 'Wat doet zelfgerichtheid in de vertrouwensformule?',
-          options: ['Het telt op bij geloofwaardigheid, dus zelfvertrouwen scoort hoger', 'Het deelt de andere drie, dus veel zelfgerichtheid verlaagt het vertrouwen', 'Het telt alleen in verkoopgesprekken, niet tijdens het project', 'Het meet je expertise in het eigen vakgebied van de klant'],
-          answer: 'Het deelt de andere drie, dus veel zelfgerichtheid verlaagt het vertrouwen',
+          q: 'Een adviseur scoort hoog op geloofwaardigheid en betrouwbaarheid, maar laat merken dat zijn eigen belang voorgaat. Wat gebeurt er met het vertrouwen volgens de formule?',
+          options: ['Het stijgt, want zelfvertrouwen telt op bij zijn geloofwaardigheid', 'Het daalt, omdat zijn eigen belang de andere drie deelt', 'Het blijft gelijk, want dit telt vooral in verkoopgesprekken', 'Het hangt vooral af van zijn expertise in het vak van de klant'],
+          answer: 'Het daalt, omdat zijn eigen belang de andere drie deelt',
           why: 'Hoe geloofwaardig je ook bent, een klant die voelt dat je voor jezelf werkt, houdt zich in.',
         },
         {
           q: 'De sponsor vertelt je in vertrouwen dat ze twijfelt aan haar plantmanager. Wat bouwt intimiteit op?',
-          options: ['Het in de stuurgroep aankaarten zodat het opgelost wordt', 'Het tegen de plantmanager zeggen zodat hij kan verbeteren', 'Het in het projectrapport noteren zodat het vastligt', 'Het voor je houden; het stuurt alleen je eigen aanpak'],
+          options: ['Het aan de baas van de sponsor doorgeven, zodat die kan ingrijpen', 'Het tegen de plantmanager zeggen zodat hij kan verbeteren', 'Het bij de plantmanager navragen, zodat je weet of ze gelijk heeft', 'Het voor je houden; het stuurt alleen je eigen aanpak'],
           answer: 'Het voor je houden; het stuurt alleen je eigen aanpak',
           why: 'Een vertrouwen dat je bewaart, maakt het volgende vertrouwen mogelijk.',
         },
@@ -384,7 +384,7 @@ export default {
         },
         {
           q: 'Waarom kan minder betaald werk adviseren een klantrelatie (een klant met wie je over meerdere projecten werkt) laten groeien?',
-          options: ['Het klantbelang gaat dan zichtbaar vóór je fee', 'Het verlaagt je dagtarief, en dat ziet inkoop graag', 'Klanten willen goedkope adviseurs met kleine facturen', 'Zo ontloop je de lastige delen van het werk'],
+          options: ['Het klantbelang gaat dan zichtbaar vóór je fee', 'Het geeft de klant het gevoel dat hij korting krijgt op je volgende project', 'Klanten willen goedkope adviseurs met kleine facturen', 'Zo ontloop je de lastige delen van het werk'],
           answer: 'Het klantbelang gaat dan zichtbaar vóór je fee',
           why: 'Lage zelfgerichtheid is zichtbaar en zeldzaam, en klanten onthouden het.',
         },
@@ -447,25 +447,25 @@ export default {
       recall: [
         {
           q: 'Wat is het grootste risico van de rol van extra handen?',
-          options: ['Je draagt alle verantwoordelijkheid voor het resultaat', 'De klant moet te veel tegelijk leren', 'Je wordt extra capaciteit met weinig invloed', 'Het werk wordt te duur voor de klant'],
+          options: ['Je neemt de beslissingen van de klant over', 'De klant moet te veel tegelijk leren', 'Je wordt extra capaciteit met weinig invloed', 'Het werk wordt te duur voor de klant'],
           answer: 'Je wordt extra capaciteit met weinig invloed',
           why: 'De klant houdt de regie en gebruikt je tijd; je advies weegt weinig.',
         },
         {
           q: 'Waarom raadt Schein aan in een eerste gesprek als procesadviseur te beginnen?',
-          options: ['Klanten betalen meer voor procesadvies', 'De doktersrol is niet toegestaan voor juniors', 'Het is de snelste weg naar een offerte', 'Je weet nog niet wat er echt mis is'],
+          options: ['Klanten betalen meer voor procesadvies', 'De doktersrol is niet toegestaan voor juniors', 'Je krijgt dan sneller toegang tot de directie van de klant', 'Je weet nog niet wat er echt mis is'],
           answer: 'Je weet nog niet wat er echt mis is',
           why: 'Eerst vragen voorkomt een snelle diagnose van het verkeerde probleem.',
         },
         {
-          q: 'Wie brengt wat in de samenwerkingsrol?',
-          options: ['De klant brengt het bedrijf, jij de methode', 'Jij brengt alles, en de klant beslist alleen', 'De klant brengt alles, en jij schrijft alleen', 'Jij en de klant brengen precies dezelfde kennis'],
+          q: 'Een klant en jij werken samen aan een veranderproject. Wie brengt in de samenwerkingsrol wat in?',
+          options: ['De klant brengt het bedrijf, jij de methode', 'Jij brengt de inhoud, en de klant beslist zonder mee te denken', 'De klant brengt de inhoud, en jij schrijft op wat hij zegt', 'Jij en de klant brengen dezelfde kennis in, dus niemand hoeft te leiden'],
           answer: 'De klant brengt het bedrijf, jij de methode',
           why: 'Elke kant brengt in wat hij het best kent, en besluiten worden gedeeld.',
         },
         {
-          q: 'Welk risico hoort bij de doktersrol?',
-          options: ['De klant bemoeit zich veel te veel met de analyse', 'Je mag nooit je eigen mening geven', 'Een diagnose die de klant niet accepteert', 'De fee ligt vast voordat het werk begint'],
+          q: 'Je stelt na een korte analyse een diagnose en adviseert wat de klant moet doen. Welk risico hoort bij de doktersrol?',
+          options: ['De klant bemoeit zich te veel met de analyse', 'Je krijgt geen ruimte om je eigen mening te geven', 'Een diagnose die de klant niet accepteert', 'De klant verwacht dat jij ook de uitvoering regelt'],
           answer: 'Een diagnose die de klant niet accepteert',
           why: 'Een diagnose die wordt overhandigd zonder dat de klant eraan meedeed, is makkelijk af te wijzen.',
         },
@@ -508,8 +508,8 @@ export default {
       pre: [
         {
           q: 'De sponsor vraagt voor de derde keer om meer data over een bevinding die de data al ondersteunt. Wat speelt er waarschijnlijk?',
-          options: ['Weerstand tegen wat de bevinding betekent', 'Hij heeft je eerdere analyse nog niet gelezen', 'De data is echt te mager om op te besluiten', 'Hij wil het projectbudget verhogen'],
-          answer: 'Weerstand tegen wat de bevinding betekent',
+          options: ['Weerstand tegen wat de uitkomst voor hem betekent', 'Hij heeft je eerdere analyse nog niet gelezen', 'De data is echt te mager om op te besluiten', 'Hij vindt de manier waarop je de data presenteert onduidelijk'],
+          answer: 'Weerstand tegen wat de uitkomst voor hem betekent',
           why: 'Als beantwoorde vragen steeds terugkomen, is het probleem meestal emotioneel, niet feitelijk.',
         },
       ],
@@ -529,25 +529,25 @@ export default {
       said: 'Wat je hoort in projecten: “Interessante theorie. Maar hier werkt dat niet.”',
       recall: [
         {
-          q: 'Wat zijn de drie stappen van Block bij weerstand?',
-          options: ['Opnieuw uitleggen, data toevoegen, escaleren naar de sponsor', 'Negeren, doorzetten en wachten tot het overwaait', 'Hulp vragen, opnieuw contracteren, het project herstarten', 'De vorm herkennen, neutraal benoemen, dan zwijgen'],
+          q: 'De sponsor stelt steeds opnieuw dezelfde vraag, hoe vaak je ook antwoordt. Welke drie stappen van Block volg je bij weerstand?',
+          options: ['Opnieuw uitleggen, extra data toevoegen, doorvragen naar de oorzaak', 'De vorm herkennen, neutraal benoemen, dan de oorzaak zelf aanwijzen', 'Hulp vragen, opnieuw contracteren, het project herstarten', 'De vorm herkennen, neutraal benoemen, dan zwijgen'],
           answer: 'De vorm herkennen, neutraal benoemen, dan zwijgen',
           why: 'Weerstand bestrijd je niet met logica; je maakt hem zichtbaar en laat de klant reageren.',
         },
         {
-          q: 'Hoe onderscheid je een echt bezwaar van weerstand?',
-          options: ['Een echt bezwaar komt altijd van een senior', 'Een echt bezwaar verdwijnt als je het beantwoordt', 'Weerstand is altijd luid en openlijk vijandig', 'Weerstand komt alleen aan het begin van een project'],
+          q: 'Een manager blijft bezwaren maken, ook nadat je ze één voor één hebt beantwoord. Waaraan merk je het verschil tussen een echt bezwaar en weerstand?',
+          options: ['Een echt bezwaar komt meestal van iemand die senior is', 'Een echt bezwaar verdwijnt als je het beantwoordt', 'Weerstand is meestal luid en openlijk vijandig', 'Weerstand komt vooral aan het begin van een project'],
           answer: 'Een echt bezwaar verdwijnt als je het beantwoordt',
           why: 'Weerstand komt terug in een andere vorm, hoe goed je antwoord ook was.',
         },
         {
-          q: 'Welke zin benoemt weerstand in neutrale taal?',
+          q: 'De sponsor vraagt voor de vierde keer om dezelfde data. Welke zin benoemt de weerstand in neutrale taal, zonder verwijt?',
           options: ['“Je bent defensief omdat het over je eigen overleg gaat.”', '“Met alle respect, de data is glashelder en dat weet je.”', '“We gaan steeds terug naar de data. Zit je iets dwars?”', '“Als je deze bevinding niet accepteert, mislukt het hele project.”'],
           answer: '“We gaan steeds terug naar de data. Zit je iets dwars?”',
           why: 'Het beschrijft wat er gebeurt zonder verwijt, en nodigt uit tot de echte zorg.',
         },
         {
-          q: 'Welke vorm van weerstand lijkt het meest op instemming?',
+          q: 'Welke vorm van weerstand lijkt het meest op steun, zodat je hem pas merkt als er na het overleg niets gebeurt?',
           options: ['Aanval: openlijke kritiek op je methode en je data', 'Moraliseren over hoe anderen zich horen te gedragen', 'Een stroom details over hoe het proces echt werkt', 'Meegaandheid: overal ja op, en er verandert niks'],
           answer: 'Meegaandheid: overal ja op, en er verandert niks',
           why: 'Het klinkt als steun, dus je merkt het pas als er niets gebeurt.',
@@ -612,25 +612,25 @@ export default {
       recall: [
         {
           q: 'Waarom pleit Schein voor een relatie op niveau 2 vanaf het eerste contact?',
-          options: ['Klanten vertellen je dan eerder wat er echt speelt', 'Dan kun je een hoger dagtarief vragen voor het werk', 'Dan heb je geen schriftelijk contract meer met ze nodig', 'Dan kun je de diagnose helemaal overslaan'],
+          options: ['Klanten vertellen je dan eerder wat er echt speelt', 'De klant betaalt dan voor de relatie in plaats van voor het werk', 'Dan wordt de klant sneller afhankelijk van jouw oordeel', 'Dan kun je de diagnose helemaal overslaan'],
           answer: 'Klanten vertellen je dan eerder wat er echt speelt',
           why: 'In een persoonlijke relatie met vertrouwen komt het echte probleem eerder boven.',
         },
         {
-          q: 'Wat is een adaptieve stap?',
+          q: 'Een verandering is te rommelig om vooraf helemaal uit te plannen. Wat is in die situatie een adaptieve stap?',
           options: ['Een volledig veranderplan, aangepast aan het budget van de klant', 'Een plotselinge wissel van adviseur halverwege', 'Je slides aanpassen aan de huisstijl van de klant', 'Een kleine stap samen, waarvan je samen het effect bekijkt'],
           answer: 'Een kleine stap samen, waarvan je samen het effect bekijkt',
           why: 'In een warboel kun je niet alles plannen, dus elke stap leert je ook wat de volgende moet zijn.',
         },
         {
-          q: 'Wat maakt een probleem een warboel in plaats van een puzzel?',
+          q: 'Je klant noemt zijn probleem “ingewikkeld”. Welk kenmerk maakt het een warboel in plaats van een puzzel?',
           options: ['Het heeft één duidelijke oorzaak die experts kunnen vinden', 'Steeds anders, veel oorzaken, geen pasklare oplossing', 'Er zijn meer dan drie afdelingen tegelijk bij betrokken', 'Het kost meer dan het jaarbudget van de klant'],
           answer: 'Steeds anders, veel oorzaken, geen pasklare oplossing',
           why: 'Een puzzel heeft een antwoord; een warboel heeft alleen betere en slechtere volgende stappen.',
         },
         {
-          q: 'Wat is een risico van een relatie op niveau 2 voor een adviseur?',
-          options: ['De klant verwacht voor altijd gratis werk', 'Volgens Schein zijn ze alleen bedoeld voor therapeuten', 'Nabijheid kan slecht nieuws brengen lastiger maken', 'De meeste gedragscodes verbieden ze'],
+          q: 'Je hebt met een klant een persoonlijke relatie op niveau 2 opgebouwd. Welk risico loop je daardoor als adviseur?',
+          options: ['De klant verwacht daarna dat je gratis blijft werken', 'Je mag de klant dan geen kritische vragen meer stellen', 'Nabijheid kan slecht nieuws brengen lastiger maken', 'Volgens Schein is die vorm bedoeld voor therapeuten, niet voor adviseurs'],
           answer: 'Nabijheid kan slecht nieuws brengen lastiger maken',
           why: 'Persoonlijk zijn mag je je onafhankelijkheid niet kosten.',
         },
@@ -674,7 +674,7 @@ export default {
       pre: [
         {
           q: 'Een softwareleverancier biedt Vantage 10% van de licentiewaarde voor elke klant die je doorverwijst. Wat is het probleem?',
-          options: ['Geen, zolang de software echt het best past bij de klant', 'Alleen een probleem als de klant van de fee hoort', 'Je advies is niet meer onafhankelijk, ook al voelt het zo', 'Het is voor adviseurs in Nederland altijd verboden'],
+          options: ['Geen, zolang de software echt het best past bij de klant', 'Een probleem zodra de klant van de fee hoort', 'Je advies is niet meer onafhankelijk, ook al voelt het zo', 'Het is voor adviseurs in Nederland wettelijk verboden'],
           answer: 'Je advies is niet meer onafhankelijk, ook al voelt het zo',
           why: 'Geld van een derde buigt advies, en de klant kan niet meer zien of dat gebeurd is.',
         },
@@ -694,25 +694,25 @@ export default {
       recall: [
         {
           q: 'Wanneer meld je een band met een leverancier die je misschien gaat aanraden?',
-          options: ['Schriftelijk, vóór je adviseert', 'Alleen als ernaar gevraagd wordt', 'Nadat het advies is overgenomen', 'Nooit, als het advies toch klopt'],
+          options: ['Schriftelijk, vóór je adviseert', 'Pas als de klant ernaar vraagt', 'Nadat het advies is overgenomen', 'Niet, als het advies toch klopt'],
           answer: 'Schriftelijk, vóór je adviseert',
           why: 'Vooraf gemeld is het een feit dat de klant kan meewegen; later ontdekt is het vertrouwensbreuk.',
         },
         {
-          q: 'Je hebt slecht nieuws voor de sponsor. Waar zeg je het als eerste?',
-          options: ['In de stuurgroep, zodat iedereen het tegelijk hoort', 'In het eindrapport, waar alles netjes bij elkaar staat', 'Tegen de sponsor alleen, vóór welke groep dan ook', 'Per mail, zodat het zwart op wit vastligt'],
-          answer: 'Tegen de sponsor alleen, vóór welke groep dan ook',
+          q: 'Je hebt slecht nieuws over de voortgang voor de sponsor van de klant. Waar zeg je het als eerste?',
+          options: ['In de stuurgroep, zodat iedereen het tegelijk hoort', 'In het eindrapport, waar de feiten netjes bij elkaar staan', 'Onder vier ogen, vóór welke groep dan ook', 'Via de projectmanager van de klant, die het kan doorvertellen'],
+          answer: 'Onder vier ogen, vóór welke groep dan ook',
           why: 'Zo heeft de sponsor ruimte om te reageren en te bepalen hoe hij het verder brengt, zonder gezichtsverlies.',
         },
         {
           q: 'Welke test helpt je belangenverstrengeling te herkennen?',
-          options: ['Is het legaal volgens de Nederlandse wet en het contract?', 'Doen andere adviesbureaus in de markt precies hetzelfde?', 'Is de sponsor akkoord, schriftelijk of mondeling?', 'Kan de klant je redenering naast je factuur leggen?'],
+          options: ['Is het legaal volgens de Nederlandse wet en het contract?', 'Doen andere adviesbureaus in de markt hetzelfde?', 'Is de sponsor akkoord, schriftelijk of mondeling?', 'Kan de klant je redenering naast je factuur leggen?'],
           answer: 'Kan de klant je redenering naast je factuur leggen?',
           why: 'Het legt elke plek bloot waar je inkomen en je advies verschillende kanten op wijzen.',
         },
         {
           q: 'Je wilt het project van een oud-klant als case op je website zetten. Wat doe je?',
-          options: ['Gebruiken, maar zonder de getallen en de namen', 'Toestemming vragen en eerst de tekst laten zien', 'Gebruiken als het project een jaar oud is', 'Alleen de sector noemen'],
+          options: ['Gebruiken, maar zonder de getallen en de namen', 'Toestemming vragen en eerst de tekst laten zien', 'Gebruiken als het project een jaar oud is', 'Het als anoniem voorbeeld in een offerte gebruiken, niet op je website'],
           answer: 'Toestemming vragen en eerst de tekst laten zien',
           why: 'Het verhaal is deels van hen; met toestemming blijven de relatie en de vertrouwelijkheid heel.',
         },
@@ -755,7 +755,7 @@ export default {
       pre: [
         {
           q: 'De stoptijden van een operator, gekoppeld aan zijn naam, zijn…',
-          options: ['Productiedata, dus er gelden geen bijzondere regels', 'Alleen vertrouwelijk als hij erom vraagt', 'Eigendom van de adviseur die ze analyseert', 'Persoonsgegevens, die onder de AVG vallen'],
+          options: ['Machinedata van de operator, dus niet gevoelig voor de AVG', 'Vertrouwelijk zodra hij erom vraagt', 'Eigendom van de operator, die ze zelf mag vrijgeven', 'Persoonsgegevens, die onder de AVG vallen'],
           answer: 'Persoonsgegevens, die onder de AVG vallen',
           why: 'Alles over een herkenbaar persoon is een persoonsgegeven, ook werkdata.',
         },
@@ -775,19 +775,19 @@ export default {
       recall: [
         {
           q: 'Je verwerkt personeelsgegevens in opdracht van de klant. Wat eist de AVG tussen jou en de klant?',
-          options: ['Een concurrentiebeding in je contract', 'Een verwerkersovereenkomst met de klant', 'Een vergunning van de Autoriteit Persoonsgegevens', 'Schriftelijke toestemming van elke medewerker'],
+          options: ['Een concurrentiebeding in je contract', 'Een verwerkersovereenkomst met de klant', 'Een vergunning van de Autoriteit Persoonsgegevens', 'Schriftelijke toestemming van de medewerkers'],
           answer: 'Een verwerkersovereenkomst met de klant',
           why: 'Artikel 28 AVG eist een overeenkomst over wat de verwerker met de data mag en hoe ze beschermd worden.',
         },
         {
           q: 'Wat betekent dataminimalisatie in de praktijk?',
-          options: ['Alleen de data vragen die je vraag nodig heeft', 'Bestanden comprimeren zodat ze minder ruimte innemen', 'Alle data wissen op de dag dat het project start', 'Alleen de data bewaren die de klant positief vindt'],
+          options: ['Alleen de data vragen die je vraag nodig heeft', 'Namen vervangen door codes zodat niemand de personen herkent', 'Alle data wissen op de dag dat het project start', 'Alleen de data bewaren die de klant positief vindt'],
           answer: 'Alleen de data vragen die je vraag nodig heeft',
           why: 'Minder persoonsgegevens betekent minder risico en minder regels om aan te voldoen.',
         },
         {
           q: 'Een klant wil een dashboard met de prestaties van elke operator op naam. Wat check je als eerste?',
-          options: ['Of de data elke minuut ververst', 'Of de operators dashboards leuk vinden', 'Of de OR er instemmingsrecht op heeft', 'Of IT het op een eigen server kan draaien'],
+          options: ['Of de data op de minuut ververst wordt', 'Of de operators dashboards leuk vinden', 'Of de OR er instemmingsrecht op heeft', 'Of IT het op een eigen server kan draaien'],
           answer: 'Of de OR er instemmingsrecht op heeft',
           why: 'Een systeem dat prestaties van medewerkers kan volgen, kan instemming van de OR vragen.',
         },
@@ -837,7 +837,7 @@ export default {
       pre: [
         {
           q: 'Wat maakt een ethisch dilemma anders dan iets wat gewoon fout is?',
-          options: ['Een dilemma gaat altijd over geld', 'Twee legitieme waarden botsen, dus geen optie is schoon', 'Een dilemma raakt alleen mensen buiten het bedrijf', 'Gewoon fout is alleen wat de wet verbiedt'],
+          options: ['Een dilemma gaat meestal over geld', 'Twee legitieme waarden botsen, dus geen optie is schoon', 'Een dilemma raakt vooral mensen buiten het bedrijf', 'Gewoon fout is wat de wet verbiedt'],
           answer: 'Twee legitieme waarden botsen, dus geen optie is schoon',
           why: 'Bij iets wat gewoon fout is, weet je wat je moet doen; bij een dilemma kost elke optie iets.',
         },
@@ -858,26 +858,26 @@ export default {
       said: 'Wat je hoort in projecten: “Onder ons, wie zou jij houden?”',
       recall: [
         {
-          q: 'Wat is de eerste stap als je midden in een opdracht voor een dilemma staat?',
-          options: ['De sponsor vragen welke optie hij wil', 'De optie kiezen die de klant behoudt', 'Het dilemma in één zin benoemen', 'Opzoeken of elke optie legaal is'],
-          answer: 'Het dilemma in één zin benoemen',
+          q: 'Midden in een opdracht moet je kiezen tussen twee dingen die allebei belangrijk zijn. Wat is de eerste stap?',
+          options: ['De sponsor vragen welke optie hij wil', 'De optie kiezen die de klant behoudt', 'In één zin zeggen welke waarden botsen', 'Opzoeken of de opties legaal zijn'],
+          answer: 'In één zin zeggen welke waarden botsen',
           why: 'Zolang je niet kunt zeggen welke waarden botsen, kun je de opties niet wegen.',
         },
         {
           q: 'Een leverancier die je misschien aanraadt, biedt je kaartjes voor een uitverkochte wedstrijd. Wat is de beste reactie?',
-          options: ['Afslaan, en zeggen waarom gezien je advies', 'Aannemen, want weigeren beledigt de leverancier', 'Aannemen, maar de kaartjes later zelf betalen', 'Aannemen en het in je eindrapport vermelden'],
+          options: ['Afslaan, en zeggen waarom gezien je advies', 'Aannemen, want weigeren beledigt de leverancier', 'Aannemen, maar de kaartjes later zelf betalen', 'Aannemen en de leverancier laten weten dat het je advies niet beïnvloedt'],
           answer: 'Afslaan, en zeggen waarom gezien je advies',
           why: 'Zolang je advies loopt, buigt een cadeau van een belanghebbende het, of lijkt het dat te doen.',
         },
         {
           q: 'Waarom praat je met een vakgenoot voordat je over een dilemma beslist?',
-          options: ['Een vakgenoot kan het besluit van je overnemen', 'De gedragscode eist een tweede handtekening', 'Dan deel je de schuld als het misgaat', 'Hardop uitleggen toont je blinde vlekken'],
+          options: ['Een vakgenoot kan het besluit van je overnemen', 'Dan kan de klant je besluit later niet meer aanvechten', 'Dan draagt de vakgenoot de verantwoordelijkheid voor je besluit mee', 'Hardop uitleggen toont je blinde vlekken'],
           answer: 'Hardop uitleggen toont je blinde vlekken',
           why: 'Een casus aan een vakgenoot uitleggen laat zien waar je jezelf iets wijsmaakt.',
         },
         {
           q: 'Tijdens een lijnstudie zie je operators een machinebeveiliging omzeilen. Is dit een dilemma?',
-          options: ['Ja; weeg het belang van de sponsor af tegen dat van de operators', 'Nee; veiligheid gaat voor, dus je grijpt in en meldt het', 'Ja; breng het in bij het volgende stuurgroepoverleg', 'Nee; veiligheid valt buiten je scope, dus je laat het'],
+          options: ['Ja; weeg het belang van de sponsor af tegen dat van de operators', 'Nee; veiligheid gaat voor, dus je grijpt in en meldt het', 'Ja; leg de keuze voor aan de operators zelf', 'Nee; het is een zaak van de klant, dus je laat het aan hem over'],
           answer: 'Nee; veiligheid gaat voor, dus je grijpt in en meldt het',
           why: 'Veiligheid ruil je niet af; je handelt meteen.',
         },
@@ -940,26 +940,26 @@ export default {
       said: 'Wat je hoort in projecten: “Als jij het niet aanpast, zoek ik iemand die het wel doet.”',
       recall: [
         {
-          q: 'Wat komt er meestal eerst, voordat je terugtreedt?',
-          options: ['Een publieke verklaring met je redenen voor het vertrek', 'Een formele klacht bij de Ooa over de klant', 'Meteen stoppen met al het werk, zonder enige waarschuwing', 'Het eerst onder vier ogen inbrengen, dan op papier'],
+          q: 'Je overweegt een opdracht te beëindigen omdat de klant je advies blijft negeren. Wat komt er meestal eerst, voordat je terugtreedt?',
+          options: ['Een publieke verklaring met je redenen voor het vertrek', 'Een formele klacht bij de Ooa over de klant', 'Meteen stoppen met het werk, zonder waarschuwing vooraf', 'Het eerst onder vier ogen inbrengen, dan op papier'],
           answer: 'Het eerst onder vier ogen inbrengen, dan op papier',
           why: 'De meeste conflicten eindigen zodra het probleem helder benoemd is en er een alternatief ligt.',
         },
         {
-          q: 'Is organisatieadviseur in Nederland een beschermde titel?',
-          options: ['Ja, net als advocaat, via een eigen wet', 'Ja, maar alleen voor leden van de Ooa', 'Nee; codes zoals die van de Ooa zijn vrijwillig', 'Nee, maar de Kamer van Koophandel moet je een vergunning geven'],
+          q: 'Een klant beweert dat je je in Nederland niet zomaar organisatieadviseur mag noemen. Is dat een beschermde titel?',
+          options: ['Ja, net als advocaat, via een eigen wet', 'Ja, maar het geldt voor adviseurs die de CMC-titel dragen', 'Nee; codes zoals die van de Ooa zijn vrijwillig', 'Nee, maar je moet een verzekering voor adviseurs kunnen laten zien'],
           answer: 'Nee; codes zoals die van de Ooa zijn vrijwillig',
           why: 'Iedereen mag zich adviseur noemen; codes en de CMC-titel zijn een eigen keuze.',
         },
         {
-          q: 'Wat beschermt de klant als jij terugtreedt?',
-          options: ['Je analyse vasthouden tot de factuur betaald is', 'Het gedane werk overdragen, zodat niets verloren gaat', 'Hun concurrenten vertellen waarom je wegging', 'Het rapport onder je eigen naam afmaken'],
+          q: 'Je besluit een opdracht halverwege te beëindigen. Wat beschermt de klant op dat moment het meest?',
+          options: ['Je analyse bewaren tot de klant een nieuwe adviseur heeft gevonden', 'Het gedane werk overdragen, zodat niets verloren gaat', 'Een brief waarin je uitlegt wat de klant fout deed', 'Het rapport onder je eigen naam afmaken'],
           answer: 'Het gedane werk overdragen, zodat niets verloren gaat',
           why: 'Je verlaat de opdracht, niet het belang van de klant.',
         },
         {
-          q: 'Wat doet een aansprakelijkheidsbeperking in je algemene voorwaarden?',
-          options: ['Het begrenst wat de klant van je kan claimen', 'Het begrenst het aantal dagen dat je mag factureren', 'Het legt vast hoeveel de klant je maximaal betaalt', 'Het vervangt je beroepsverzekering'],
+          q: 'Een klant claimt na afloop €200.000 schade door een fout in je analyse. Wat doet een aansprakelijkheidsbeperking in je algemene voorwaarden?',
+          options: ['Het begrenst wat de klant van je kan claimen', 'Het begrenst het aantal dagen dat je mag factureren', 'Het legt vast hoeveel de klant je maximaal betaalt', 'Het geldt ook voor schade door grove nalatigheid van jou'],
           answer: 'Het begrenst wat de klant van je kan claimen',
           why: 'Het legt een plafond op schadeclaims, vaak het honorarium van de opdracht.',
         },
@@ -1003,7 +1003,7 @@ export default {
       pre: [
         {
           q: 'Waar komt het meeste nieuwe werk van een gevestigde zelfstandige adviseur vandaan?',
-          options: ['Bestaande klanten en wie zij naar je doorverwijzen', 'Koude acquisitie bij bedrijven waar je nooit werkte', 'Openbare aanbestedingen van grote organisaties', 'LinkedIn-posts en andere berichten op sociale media'],
+          options: ['Bestaande klanten en wie zij naar je doorverwijzen', 'Koude acquisitie bij bedrijven waar je niet eerder werkte', 'Je eigen website, waar nieuwe klanten je zelf vinden', 'LinkedIn-posts en andere berichten op sociale media'],
           answer: 'Bestaande klanten en wie zij naar je doorverwijzen',
           why: 'Mensen huren in wie ze hebben zien werken, of wie iemand die ze vertrouwen heeft zien werken.',
         },
@@ -1023,25 +1023,25 @@ export default {
       recall: [
         {
           q: 'Wat is het beste moment om problemen in te brengen die je buiten je scope zag?',
-          options: ['Midden in het project, om het te laten groeien', 'Nooit; het inbrengen lijkt altijd op verkopen', 'Bij de afsluiting, één keer; de klant beslist', 'In een apart verkoopgesprek, een paar weken na afloop'],
+          options: ['Midden in het project, om het te laten groeien', 'Liever niet; het inbrengen lijkt al snel op verkopen', 'Bij de afsluiting, één keer; de klant beslist', 'In een apart verkoopgesprek, een paar weken na afloop'],
           answer: 'Bij de afsluiting, één keer; de klant beslist',
           why: 'Eén keer op het goede moment is het advies; steeds opnieuw pushen is verkopen.',
         },
         {
           q: 'Waarom neem je 3 en 6 maanden na een project contact op?',
-          options: ['Om een factuur te sturen voor de extra ondersteuning sindsdien', 'Om het resultaat te borgen; dan komt vaak de volgende vraag', 'Omdat de meeste adviescontracten het op dat moment voorschrijven', 'Om om een testimonial voor de website te vragen nu het vers is'],
+          options: ['Om een factuur te sturen voor de extra ondersteuning sindsdien', 'Om het resultaat te borgen; dan komt vaak de volgende vraag', 'Omdat de meeste adviescontracten het op dat moment voorschrijven', 'Om de klant te herinneren aan de extra projecten die je kunt doen'],
           answer: 'Om het resultaat te borgen; dan komt vaak de volgende vraag',
           why: 'Het contact dient eerst de klant; de volgende vraag volgt daar vaak uit.',
         },
         {
           q: 'Je enige contact bij een klant is de sponsor. Wat is het risico?',
-          options: ['Geen; de sponsor is toch degene die beslist', 'Het project wordt duurder omdat zij het druk heeft', 'De klant raakt elke week uitgekeken op hetzelfde gezicht', 'De klantrelatie stopt als zij vertrekt of wisselt'],
+          options: ['Geen risico; de sponsor is toch degene die beslist', 'Het project wordt duurder omdat zij het druk heeft', 'De klant raakt uitgekeken op hetzelfde gezicht', 'De klantrelatie stopt als zij vertrekt of wisselt'],
           answer: 'De klantrelatie stopt als zij vertrekt of wisselt',
           why: 'Een relatie die aan één persoon hangt, is maar zo stabiel als die persoon zijn baan.',
         },
         {
           q: 'Wat is een aangrenzend probleem?',
-          options: ['Een probleem naast wat je oploste, gezien tijdens het werk', 'Een probleem dat je zag bij de naaste concurrent van de klant', 'Elke nieuwe verkoopkans die je bij de klant ziet', 'Een probleem dat de klant al zelf heeft opgelost'],
+          options: ['Een probleem naast wat je oploste, gezien tijdens het werk', 'Een probleem dat je zag bij de naaste concurrent van de klant', 'Een nieuwe verkoopkans die je bij de klant ziet', 'Een probleem dat de klant al zelf heeft opgelost'],
           answer: 'Een probleem naast wat je oploste, gezien tijdens het werk',
           why: 'Je hebt er bewijs voor en context die de klant vertrouwt, dus inbrengen is advies, geen pitch.',
         },
@@ -1120,13 +1120,13 @@ export default {
         },
         {
           q: 'Wat maakt een case sterk?',
-          options: ['Een volledige lijst van alle diensten die de praktijk biedt', 'Voor en na in getallen, wat je deed, een klantquote', 'Een uitgebreide beschrijving van je methode en modellen', 'Het logo van de klant met een korte lofzin eronder'],
+          options: ['Een lijst van de diensten die de praktijk biedt', 'Voor en na in getallen, wat je deed, een klantquote', 'Een uitgebreide beschrijving van het proces dat je voor de klant doorliep', 'Het logo van de klant met een korte lofzin eronder'],
           answer: 'Voor en na in getallen, wat je deed, een klantquote',
           why: 'Getallen en de eigen woorden van een klant zijn bewijs; een lijst diensten is een bewering.',
         },
         {
           q: 'Waarom kies je als nieuwe praktijk een smalle positie?',
-          options: ['Dan heb je minder klanten, dus ook minder werk te doen', 'Dan houd je elk soort klant en elk soort probleem open', 'Dan kun je voortaan elke prijs vragen die je maar wilt', 'Je bent makkelijker te onthouden en door te vertellen'],
+          options: ['Dan heb je minder klanten, dus ook minder werk te doen', 'Dan houd je ieder soort klant en ieder soort probleem open', 'Dan kun je voortaan de prijs vragen die je maar wilt', 'Je bent makkelijker te onthouden en door te vertellen'],
           answer: 'Je bent makkelijker te onthouden en door te vertellen',
           why: 'Doorverwijzingen hangen ervan af dat mensen precies weten wanneer ze aan je moeten denken.',
         },
@@ -1191,8 +1191,8 @@ export default {
       said: 'Wat je hoort in projecten: “Ik las je stuk over afgezegde klussen. Dat zijn wij precies.”',
       recall: [
         {
-          q: 'Waar moet je thought leadership vandaan komen?',
-          options: ['Populaire managementboeken, samengevat in je eigen woorden', 'Je eigen cases, geanonimiseerd en met toestemming', 'Wat er deze week trending is op sociale media', 'Een ghostwriter die de sector goed kent'],
+          q: 'Je wilt thought leadership opbouwen voor je praktijk. Waar moeten de verhalen en standpunten die je deelt vandaan komen?',
+          options: ['Populaire managementboeken, samengevat in je eigen woorden', 'Je eigen cases, geanonimiseerd en met toestemming', 'Wat grote bureaus in hun eigen publicaties schrijven', 'Een bekend model van een groot bureau, met jouw naam erop'],
           answer: 'Je eigen cases, geanonimiseerd en met toestemming',
           why: 'Je eigen cases maken het standpunt geloofwaardig en specifiek.',
         },
@@ -1205,14 +1205,14 @@ export default {
           why: '2 × 12 = 24 dagen; 24 / 200 = 0,12, dus 12%.',
         },
         {
-          q: 'Hoe meet je het best of het werkt?',
-          options: ['Gesprekken: wie het noemt, uitnodigingen, telefoontjes', 'Het aantal nieuwe volgers dat je per maand wint', 'Het aantal posts dat je elke week weet te publiceren', 'De gemiddelde leestijd op je eigen website'],
+          q: 'Je schrijft een half jaar artikelen over je vakgebied. Hoe meet je het best of het werkt voor je praktijk?',
+          options: ['Gesprekken: wie het noemt, uitnodigingen, telefoontjes', 'Het aantal nieuwe volgers dat je per maand wint', 'Het aantal likes en reacties onder je artikelen', 'De gemiddelde leestijd op je eigen website'],
           answer: 'Gesprekken: wie het noemt, uitnodigingen, telefoontjes',
           why: 'Werk komt uit gesprekken; likes en volgers worden zelden opdrachten.',
         },
         {
           q: 'Je hebt drie cases achter de rug. Over welke bewering kun je verantwoord schrijven?',
-          options: ['Een algemene theorie van prestatiemanagement', 'Een ranglijst van de beste fabrieken van het land', 'Wat je in die cases zag, met de grenzen', 'Een garantie dat je methode altijd werkt'],
+          options: ['Een algemene theorie van prestatiemanagement', 'Een uitspraak over cases die je nog niet hebt gedaan', 'Wat je in die cases zag, met de grenzen', 'Een garantie dat je methode ook bij anderen werkt'],
           answer: 'Wat je in die cases zag, met de grenzen',
           why: 'Beweer niet meer dan je bewijs draagt; zo blijf je geloofwaardig.',
         },
@@ -1283,20 +1283,20 @@ export default {
           why: '€ 1.150 − € 900 = € 250 per dag; 40 × € 250 = € 10.000.',
         },
         {
-          q: 'Waarom is een hoge klantconcentratie meer dan een omzetrisico?',
-          options: ['Je dagtarief stijgt dan sneller dan de markt', 'Je offertes worden er langer en trager van', 'Je kunt dan helemaal geen cases meer schrijven', 'Nee zeggen tegen die klant wordt lastiger'],
+          q: 'Een klant levert 60% van je omzet. Waarom is zo’n hoge klantconcentratie meer dan een omzetrisico?',
+          options: ['Andere klanten haken af omdat je geen tijd meer voor ze hebt', 'Je klanten merken dat je één klant belangrijker vindt dan hen', 'Je krijgt minder zicht op wat andere klanten nodig hebben', 'Nee zeggen tegen die klant wordt lastiger'],
           answer: 'Nee zeggen tegen die klant wordt lastiger',
           why: 'Als één klant de meeste rekeningen betaalt, krimpt je onafhankelijkheid tegenover hem.',
         },
         {
           q: 'Welk patroon vergroot voor een zelfstandige in Nederland het risico op schijnzelfstandigheid?',
-          options: ['Lang voor één klant werken, onder diens leiding', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Elk project tegen een vaste prijs doen', 'Je eigen laptop en je eigen methodes gebruiken'],
+          options: ['Lang voor één klant werken, onder diens leiding', 'Drie klanten tegelijk hebben in verschillende sectoren', 'Ieder project tegen een vaste prijs doen', 'Je eigen laptop en je eigen methodes gebruiken'],
           answer: 'Lang voor één klant werken, onder diens leiding',
           why: 'Lang werk onder leiding, ingebed bij één klant, lijkt op een dienstverband.',
         },
         {
-          q: 'Wat gebeurt er meestal als een soort werk bekender wordt?',
-          options: ['Het schuift van procedure- naar denkwerk, en prijzen stijgen', 'Het schuift van denkwerk naar procedurewerk, en de prijzen dalen', 'Het blijft denkwerk zolang klanten ervoor betalen', 'Alleen grote bureaus kunnen het dan nog doen'],
+          q: 'Een soort werk wordt steeds bekender in de markt. Wat gebeurt er met dat werk en de prijzen, meestal?',
+          options: ['Het schuift van procedure- naar denkwerk, en prijzen stijgen', 'Het schuift van denkwerk naar procedurewerk, en de prijzen dalen', 'Het blijft denkwerk zolang klanten ervoor betalen', 'Het kan dan vooral nog door grote bureaus gedaan worden'],
           answer: 'Het schuift van denkwerk naar procedurewerk, en de prijzen dalen',
           why: 'Bekend werk kan door meer mensen herhaald worden, dus klanten betalen voor efficiëntie.',
         },

@@ -199,14 +199,7 @@
     "shortstem": 19,
     "definition": 9
   },
-  "pm.negotiate": {
-    "absolute": 49,
-    "offtopic": 35,
-    "echo": 2,
-    "definition": 25,
-    "shortstem": 36,
-    "nobody": 2
-  },
+  "pm.negotiate": {},
   "pm.outside": {
     "offtopic": 32
   },
@@ -219,12 +212,7 @@
     "echo": 1
   },
   "pm.consult": {
-    "offtopic": 51,
-    "absolute": 59,
-    "shortstem": 30,
-    "definition": 10,
-    "nobody": 4,
-    "echo": 8
+    "offtopic": 1
   },
   "pm.agile": {
     "offtopic": 44,

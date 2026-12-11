@@ -28,14 +28,14 @@ export default {
       recall: [
         {
           q: 'Which of these is an interest rather than a position?',
-          options: ['“The price must drop 10% before we sign anything”', '“We need the final report on our desk by Friday”', 'Having a saving to show the board before the budget round', '“We won’t accept a second phase under any conditions”'],
-          answer: 'Having a saving to show the board before the budget round',
+          options: ['“The price must come down 10% before we sign anything”', '“We need the final report on our desk by Friday”', 'Being able to show a saving to the board before the budget round', '“The price of a second phase must come down as well”'],
+          answer: 'Being able to show a saving to the board before the budget round',
           why: 'It is the reason behind a demand. The other three are demands, which can only be accepted or refused.',
         },
         {
-          q: 'Which question is most likely to uncover an interest?',
-          options: ['“Is that your final offer?”', '“What would that give you?”', '“Can you go any lower?”', '“Do you agree?”'],
-          answer: '“What would that give you?”',
+          q: 'A buyer says: “I want the lead time cut from eight weeks to six.” Which reply is most likely to bring out the interest behind it?',
+          options: ['“Six weeks isn’t feasible. Can you live with eight?”', '“What happens on your side if it isn’t six weeks?”', '“Why would I promise six weeks if I can do eight?”', '“If I get to seven weeks, will you agree?”'],
+          answer: '“What happens on your side if it isn’t six weeks?”',
           why: 'It asks for the reason behind the demand. The others only test the position.',
         },
         {
@@ -46,7 +46,7 @@ export default {
         },
         {
           q: 'A client and you disagree on how many days a site analysis should take. Which is a fair standard to settle it?',
-          options: ['Whoever has the higher position in the project decides', 'Splitting the difference between both estimates evenly', 'The actual days spent on three similar analyses last year', 'The number of days the client happened to mention first'],
+          options: ['Whoever has the higher position in the project decides', 'Splitting the difference between both estimates in two', 'The actual days spent on three similar analyses last year', 'The number of days the client has in his budget'],
           answer: 'The actual days spent on three similar analyses last year',
           why: 'Past data is a standard both sides can check, independent of who pushes hardest.',
         },
@@ -88,9 +88,9 @@ export default {
       title: 'Your alternative and theirs',
       pre: [
         {
-          q: 'What is your BATNA in a negotiation?',
-          options: ['Your opening offer, the first number you put on the table', 'What you will actually do if this negotiation ends without agreement', 'The lowest price you will accept from the other side in this deal', 'The other side’s budget, as far as you have been able to find it out'],
-          answer: 'What you will actually do if this negotiation ends without agreement',
+          q: 'Your colleague asks: “What is your BATNA for this meeting?” What does he mean?',
+          options: ['Your opening offer, the first number you put on the table', 'What you will actually do if you can’t reach a deal', 'The lowest price you will accept in this deal from the other party', 'The other party’s budget, as far as you have been able to find out'],
+          answer: 'What you will actually do if you can’t reach a deal',
           why: 'Best Alternative To a Negotiated Agreement. It sets how strong you are, because it decides when walking away is better.',
         },
       ],
@@ -123,13 +123,13 @@ export default {
         },
         {
           q: 'You have a firm offer to work the same days for another client at €1,000 a day. Client A offers €950 a day. Assume the two jobs are equal in every other way: travel, how interesting the work is, relationship. What should you do?',
-          options: ['Accept: in the end any deal is better than no deal at all', 'Turn it down or negotiate up: it is below your alternative', 'Accept now and ask the client for a higher rate next year', 'Split the difference at €975 so both sides give a little'],
-          answer: 'Turn it down or negotiate up: it is below your alternative',
+          options: ['Accept: a deal is ultimately better than leaving with nothing', 'Turn it down or negotiate upward: it is below your alternative', 'Accept now and ask the client for a higher rate next year', 'Split the difference at €975, so both sides give a little'],
+          answer: 'Turn it down or negotiate upward: it is below your alternative',
           why: 'With everything else equal, €950 leaves you worse off than your €1,000 alternative. Your BATNA sets your walk-away point.',
         },
         {
           q: 'Your alternative is weak. What is the best thing to do before the negotiation?',
-          options: ['Hide the weakness and act as confident as you can', 'Bluff about a better offer that you say you already have', 'Improve it, for example by getting a second real option', 'Accept the first offer they make, so you avoid all risk'],
+          options: ['Keep your alternative quiet and open with a very high offer', 'Bluff about a better offer that you say you already have', 'Improve it, for example by getting a second real option', 'Accept the first offer they make, so you are not left empty-handed'],
           answer: 'Improve it, for example by getting a second real option',
           why: 'Your strength comes from what you can actually do without a deal. A bluff can be called; a real option can’t.',
         },
@@ -193,26 +193,26 @@ export default {
       said: 'What you hear in projects: “Let’s fill in their side of the sheet before we argue about ours.”',
       recall: [
         {
-          q: 'What is the difference between your target point and your walk-away point?',
-          options: ['The target is the number you open with; the walk-away point is the last number you say out loud', 'The target is set by your own manager; the walk-away point is set by the client’s purchasing department', 'They are the same number, written in two places on the preparation sheet so you don’t forget it', 'The target is what you aim for; the walk-away point is the worst deal you still accept'],
-          answer: 'The target is what you aim for; the walk-away point is the worst deal you still accept',
-          why: 'You aim for the target and refuse anything below the walk-away point. Your opening offer is a third number again.',
+          q: 'You are filling in your preparation sheet for a rate negotiation. Which number goes on the line for your walk-away point?',
+          options: ['The number you open with, so you have room to give', 'The highest rate you think the client will still accept', 'The average of what you and the client expect', 'The worst deal that is still better than walking away'],
+          answer: 'The worst deal that is still better than walking away',
+          why: 'The walk-away point follows from your alternative. You aim for the target and refuse anything below the walk-away point. Your opening offer is a third number again.',
         },
         {
-          q: 'Why rank the issues for both sides before a negotiation?',
-          options: ['Where the rankings differ you can trade; where they match, a hard talk is coming', 'So you can open with the issue that matters least to you and keep the rest back for later', 'Because most purchasing departments ask suppliers for a ranked issue list', 'So you know which issues to drop when the other side ranks them low'],
+          q: 'Before a negotiation you rank the issues for both sides. What does that give you?',
+          options: ['Where the rankings differ you can trade; where they match, a hard talk is coming', 'You can open with the issue that matters least to you and keep the rest back for later', 'You can show the list to purchasing, which often asks suppliers for a ranked list', 'You know which issues to drop when the other side ranks them low'],
           answer: 'Where the rankings differ you can trade; where they match, a hard talk is coming',
           why: 'Different priorities let each side give what is cheap for it. Shared priorities mean dividing something both want.',
         },
         {
-          q: 'What is the fixed-pie belief?',
-          options: ['The belief that a deal must be closed in a single meeting', 'The belief that every issue is worth the same amount to both sides', 'The belief that whatever one side gains, the other side loses', 'The belief that the first offer fixes the final price of the deal'],
-          answer: 'The belief that whatever one side gains, the other side loses',
+          q: '“Every euro they win costs us a euro,” says your colleague about the lead time and the price. What is the flaw in that?',
+          options: ['He assumes a deal has to be closed in one meeting', 'He assumes both issues weigh the same for both sides', 'He assumes a fixed pie, while trading can leave both sides better off', 'He assumes the first offer already fixes the final price'],
+          answer: 'He assumes a fixed pie, while trading can leave both sides better off',
           why: 'It makes people miss trades across issues that would leave both sides better off.',
         },
         {
-          q: 'Which question fits investigative negotiation?',
-          options: ['“Is this really the best price you can give us on this job?”', '“Why should we accept less than we got from you last year?”', '“Can you confirm that you have the budget for this?”', '“What will you need to report to your manager after this?”'],
+          q: 'You are negotiating a renewal with purchasing. Which question fits investigative negotiation, rather than testing a position?',
+          options: ['“Is this really the best price you can give us on this job?”', '“How long will this price stay open for us?”', '“Can you confirm that you have the budget for this?”', '“What will you need to report to your manager after this?”'],
           answer: '“What will you need to report to your manager after this?”',
           why: 'It uncovers a constraint on their side that you can help solve. The others test their position.',
         },
@@ -275,15 +275,15 @@ export default {
       said: 'What you hear in projects: “They need us more than they let on. What does it cost them if we’re gone?”',
       recall: [
         {
-          q: 'What is a value proposition in a negotiation?',
-          options: ['What you offer that the other side can’t easily get elsewhere, in their terms', 'The lowest price at which your firm can still deliver the work well', 'A written list of every service your firm has provided to other clients so far', 'The discount you offer at the very end, to close the deal a little faster than planned'],
-          answer: 'What you offer that the other side can’t easily get elsewhere, in their terms',
+          q: 'A client says: “You are 15% more expensive than the competition.” What is your value proposition in this talk?',
+          options: ['What you offer that he can’t easily get elsewhere, in his own terms', 'The lowest price at which your firm can still deliver the work well', 'A list of the services your firm provides to other clients', 'The discount you give at the very end to close the deal'],
+          answer: 'What you offer that he can’t easily get elsewhere, in his own terms',
           why: 'It moves the comparison from price alone to what replacing you would cost them.',
         },
         {
-          q: 'Which of these is ethical leverage?',
-          options: ['Claiming a competing offer that you don’t actually have', 'Threatening to tell their director about an earlier mistake', 'Keeping a known risk quiet until the contract is signed', 'Timing your proposal to land just before their deadline'],
-          answer: 'Timing your proposal to land just before their deadline',
+          q: 'You know the client has a deadline with his board next week. Which way of using that is ethical leverage?',
+          options: ['Mentioning a competing offer that you don’t really have', 'Hinting that you will tell his board about the delay', 'Letting the client believe his board has already approved your proposal', 'Letting your proposal arrive just before their deadline'],
+          answer: 'Letting your proposal arrive just before their deadline',
           why: 'It uses a real fact about their situation. The others rely on a lie, a threat or hiding something.',
         },
         {
@@ -293,9 +293,9 @@ export default {
           why: 'An unasked discount signals a poor alternative and gets nothing back. The other moves build your position.',
         },
         {
-          q: 'What is a coalition in a negotiation?',
-          options: ['A contract that binds both sides to each other for several years', 'A meeting in which both sides bring their own managers along', 'A group of parties who join up to negotiate together', 'An agreement to split every remaining difference exactly evenly'],
-          answer: 'A group of parties who join up to negotiate together',
+          q: 'Three small suppliers are being pressed by the same large client, each on their own. What strengthens their position most?',
+          options: ['Making separate deals one by one, so the client can’t compare them', 'Signing a multi-year contract that ties the three to the client', 'Forming a coalition and negotiating together as one group', 'Bringing their own managers to the meeting with the client'],
+          answer: 'Forming a coalition and negotiating together as one group',
           why: 'Together they carry more weight than each one alone.',
         },
       ],
@@ -355,14 +355,14 @@ export default {
       said: 'What you hear in projects: “Where does that number come from? Ours is based on the last three jobs.”',
       recall: [
         {
-          q: 'What is anchoring?',
-          options: ['Refusing to move away from your first offer, whatever happens', 'The first number mentioned pulls later estimates towards it', 'Agreeing on a fixed price in the contract for the whole project', 'Linking a price in the contract to a published price index'],
-          answer: 'The first number mentioned pulls later estimates towards it',
+          q: 'The client is first to name a day rate of €700, far below your expectation. What does that number often do to the conversation?',
+          options: ['It changes nothing as long as you have a clear number of your own in mind', 'It pulls later estimates toward itself, even if it was arbitrary', 'It gives you the right to name the last number', 'It makes the talk shorter, because both sides agree quickly'],
+          answer: 'It pulls later estimates toward itself, even if it was arbitrary',
           why: 'Even an arbitrary first number shifts what people see as reasonable.',
         },
         {
           q: 'What makes a good first offer?',
-          options: ['As extreme as possible, so there is plenty of room to give', 'Ambitious and backed by a reason you can explain', 'Exactly the number you expect to end up at, no more', 'Just below what you think the other side’s budget is'],
+          options: ['As extreme as possible, so there is plenty of room to give', 'Ambitious and backed by a reason you can explain', 'The number where you expect to end up, no more', 'Just under what you think the other side’s budget is'],
           answer: 'Ambitious and backed by a reason you can explain',
           why: 'Ambition leaves room; the reason keeps your credibility. An extreme offer without a basis can end the talk.',
         },
@@ -419,8 +419,8 @@ export default {
       pre: [
         {
           q: 'A client asks you to lower your fee. Which reply trades rather than gives?',
-          options: ['“If you can confirm the start date this week, I can look at the rate.”', '“Fine, I’ll take 5% off the total to keep things moving.”', '“Let me see what I can do and I’ll come back to you on that.”', '“I’m afraid we never change our rates, for any of our clients, whatever the project.”'],
-          answer: '“If you can confirm the start date this week, I can look at the rate.”',
+          options: ['“If you confirm the start date this week, I can look at the fee.”', '“Fine, I’ll take 5% off the total so we can move on.”', '“I’ll see what I can do and get back to you.”', '“Sorry, we don’t lower our rates, not even for regular clients.”'],
+          answer: '“If you confirm the start date this week, I can look at the fee.”',
           why: 'It ties your step to one of theirs. The second gives for nothing, the third is heard as yes, and the fourth closes the talk.',
         },
       ],
@@ -439,8 +439,8 @@ export default {
       recall: [
         {
           q: 'What makes a concession conditional?',
-          options: ['It is only valid until the end of this particular meeting with the client', 'It is written into the contract as an option for later', 'It is approved by your own manager before you offer it', 'It is phrased as “if you…, then I…”, so you get something back'],
-          answer: 'It is phrased as “if you…, then I…”, so you get something back',
+          options: ['It is valid until the end of this particular meeting', 'It stays open as an offer for later, as long as the client doesn’t object', 'Your own manager approves it before you offer it', 'It is phrased as “if you…, then I…”'],
+          answer: 'It is phrased as “if you…, then I…”',
           why: 'The condition ties your step to one of theirs, so nothing is given for free.',
         },
         {
@@ -452,8 +452,8 @@ export default {
           why: '2 + 1 + 0.5 = 3.5 days of concessions; 24 − 3.5 = 20.5 days.',
         },
         {
-          q: 'What do concessions that get smaller each time signal?',
-          options: ['That you are getting close to your limit', 'That you are slowly losing interest in the deal', 'That there is still a lot of room left', 'That you want to end the talk quickly'],
+          q: 'You concede in three rounds: first €500, then €300, then €100. What does the other side read from that?',
+          options: ['That you are getting close to your limit', 'That you are slowly losing interest in the deal', 'That there is still a lot of room left', 'That your manager is narrowing your room'],
           answer: 'That you are getting close to your limit',
           why: 'Shrinking steps suggest little room is left. Equal or growing steps suggest the opposite.',
         },
@@ -522,15 +522,15 @@ export default {
       said: 'What you hear in projects: “Here are two ways we could do this. Which fits you better?”',
       recall: [
         {
-          q: 'What is logrolling?',
-          options: ['Trading across issues: each side gives way on what matters less to it', 'Rolling an old contract over into a new one without any changes', 'Making every concession smaller than the one that came before', 'Settling the issues one at a time, from the easiest to the hardest'],
-          answer: 'Trading across issues: each side gives way on what matters less to it',
+          q: 'A quick start matters a lot to you, the fee to the client. How do you trade rather than simply give in?',
+          options: ['You give something on the fee and ask for a faster start in return', 'You give way on both issues first and then ask what you get in return', 'You make your next concession smaller than the last, so the end comes into sight', 'You agree the fee now and leave the start date open for later'],
+          answer: 'You give something on the fee and ask for a faster start in return',
           why: 'Because the sides value issues differently, both can end up with their top priority.',
         },
         {
-          q: 'What is a MESO?',
-          options: ['A first offer that sits just below what you think their budget is', 'A meeting in which every open issue is settled in one single round', 'A deal that splits each open issue exactly in the middle for both', 'Two or three packages worth the same to you, offered at once'],
-          answer: 'Two or three packages worth the same to you, offered at once',
+          q: 'You want to learn what the client values most without asking him directly. What do you do, following the MESO idea?',
+          options: ['Offer one strong package and scale it back step by step when he objects', 'Discuss the open issues in one round and then submit a single proposal', 'Make an extreme offer first and follow it with three smaller options', 'Offer two or three packages that are worth the same to you'],
+          answer: 'Offer two or three packages that are worth the same to you',
           why: 'Multiple equivalent simultaneous offers. The other side’s choice shows what it values.',
         },
         {
@@ -542,8 +542,8 @@ export default {
           why: 'A = 40 + 20 + 10 = 70 points. B needs 70 − 30 − 25 = 15 points from the start date.',
         },
         {
-          q: 'Why can revealing your priorities too freely hurt you?',
-          options: ['It makes your first offer sound less precise to them', 'It makes the whole deal take a lot longer to close', 'A hard counterpart can use them to claim more', 'It means you can no longer offer packages afterwards'],
+          q: 'Why can it hurt you to share your priorities too freely?',
+          options: ['The client sees you as less professional once you name your preferences aloud', 'The deal takes a lot longer to close because of it', 'A hard counterpart can use them to claim more', 'You can no longer offer packages to the other side afterwards'],
           answer: 'A hard counterpart can use them to claim more',
           why: 'If they know what you care about most, they can make you pay for it. Share enough to trade, not everything.',
         },
@@ -608,25 +608,25 @@ export default {
       recall: [
         {
           q: 'Fisher and Ury give three steps against a hard tactic. Which order is right?',
-          options: ['Ignore it, concede a little, then move on', 'Match it, raise the stakes, then offer a compromise', 'Leave the room, cool down, then come back later with a new offer', 'Recognise it, raise it openly, then question whether it is fair'],
-          answer: 'Recognise it, raise it openly, then question whether it is fair',
+          options: ['Recognise it, ignore it, then wait for him to stop by himself', 'Recognise it, name it openly, then play the same tactic back', 'Name it, leave the room, then come back with a new offer', 'Recognise it, name it openly, then ask whether it is fair'],
+          answer: 'Recognise it, name it openly, then ask whether it is fair',
           why: 'Once a tactic is named and its fairness questioned, it usually loses its force.',
         },
         {
-          q: 'What does “go to the balcony” mean?',
-          options: ['Step back in your mind so you don’t react on reflex', 'Take the talk up to a more senior level, straight away', 'Ask for a break so that you can call your own manager', 'Move the meeting to a more neutral room or location'],
-          answer: 'Step back in your mind so you don’t react on reflex',
+          q: 'Midway through, the client suddenly raises his demand and you feel yourself getting angry. What do you do when you “go to the balcony”?',
+          options: ['You step back in your mind, so you don’t react on impulse', 'You lift the talk straight up to a higher level in the organisation', 'You ask for a break to phone your manager for advice', 'You say openly that you are getting angry, so the other side backs off'],
+          answer: 'You step back in your mind, so you don’t react on impulse',
           why: 'Ury’s image for watching the talk from above. A break can help, but the point is the distance.',
         },
         {
           q: 'Which of these is a calibrated question in Chris Voss’s sense?',
-          options: ['“Is this really your final offer on the table?”', '“How am I supposed to do that in 10 days?”', '“Can you go a little higher on this one for us?”', '“Do you agree that this is fair?”'],
+          options: ['“Is this really your final offer on the table?”', '“How am I supposed to do that in 10 days?”', '“Could you meet us halfway on this point?”', '“Do you agree that this is fair?”'],
           answer: '“How am I supposed to do that in 10 days?”',
           why: 'An open how or what question that asks them to solve your problem. The others can be answered with yes or no.',
         },
         {
           q: 'What is the main caveat when you use Voss’s tools with a client?',
-          options: ['They only work when both sides speak English as their first language', 'Most purchasing departments ban them explicitly in their supplier codes of conduct', 'They need a second negotiator in the room to play the opposite role', 'They come from one-off hostage talks; with a repeat client, tricks cost trust'],
+          options: ['They work mainly when both sides speak English as their first language', 'They begin to work once the client already knows Voss’s techniques', 'They take much more preparation time than an ordinary talk', 'They come from one-off hostage talks; with a repeat client, tricks cost trust'],
           answer: 'They come from one-off hostage talks; with a repeat client, tricks cost trust',
           why: 'The evidence is mostly stories from crisis talks. In a repeated relationship, how you negotiate shapes the next deal.',
         },
@@ -698,8 +698,8 @@ export default {
         },
         {
           q: 'Why keep a change log during a project?',
-          options: ['To bill the client for every hour and every small request', 'To keep the talk on facts: what was asked, the effort, what was decided', 'Because auditors and quality managers require one on every project', 'To build a record that proves the client is being difficult'],
-          answer: 'To keep the talk on facts: what was asked, the effort, what was decided',
+          options: ['To bill the client for even the smallest request', 'So the talk is about facts: what was asked, how much work, what was decided', 'Because auditors and quality managers demand one on any project', 'To build a file that proves the client is difficult'],
+          answer: 'So the talk is about facts: what was asked, how much work, what was decided',
           why: 'A log shows how small requests add up, without it turning personal.',
         },
         {
@@ -709,9 +709,9 @@ export default {
           why: 'It keeps the relationship and makes the trade visible. The client owns the priority.',
         },
         {
-          q: 'What should you do before agreeing to extra days with a client?',
-          options: ['Check with your own manager', 'Ask the client to put it in writing first', 'Nothing: a client request is always fine', 'Start the work to show goodwill'],
-          answer: 'Check with your own manager',
+          q: 'A client asks in passing for two extra days of analysis at no extra cost. What do you do before you agree?',
+          options: ['First check with your own manager about the effect on the firm', 'Refuse the request, because extra work falls outside the agreement', 'See whether the relationship with the client is good enough, then agree', 'Schedule the days already and settle the cost with the client later'],
+          answer: 'First check with your own manager about the effect on the firm',
           why: 'Extra days cost your firm money or time, and the decision to give them may not be yours to make.',
         },
       ],
@@ -754,8 +754,8 @@ export default {
       pre: [
         {
           q: 'Purchasing says: “Your fee is 10% too high.” What is usually the best first step?',
-          options: ['Ask what they compare it with, and what the budget is', 'Offer 5% off straight away to show you are flexible', 'Explain in detail how you built up every day of the fee', 'Say that the price is not open for discussion'],
-          answer: 'Ask what they compare it with, and what the budget is',
+          options: ['Ask what they are comparing it with, and what the budget is', 'Offer 5% off straight away to show that you are flexible', 'Explain at length how you built up the day rate', 'Say that the price is not up for discussion'],
+          answer: 'Ask what they are comparing it with, and what the budget is',
           why: 'You first need to know which problem you are solving: a budget cap, a cheaper quote for less work, or a buyer with a savings target.',
         },
       ],
@@ -782,13 +782,13 @@ export default {
         },
         {
           q: 'What does rate integrity mean?',
-          options: ['Your rate is checked every year by an independent auditor of your choice', 'Your rate rises automatically with inflation every January, for every client you have', 'Your rate is set by the client’s purchasing rules for all of its suppliers', 'Your day rate stays the same across clients and talks, so it stays believable'],
+          options: ['Your rate is checked yearly by an independent auditor of your choice', 'Your rate rises automatically with inflation in January, for your whole client base', 'Your rate is set by the client’s purchasing rules for its suppliers', 'Your day rate stays the same across clients and talks, so it stays believable'],
           answer: 'Your day rate stays the same across clients and talks, so it stays believable',
           why: 'If your rate moves with every push, every client learns to push. Moving the scope keeps the rate credible.',
         },
         {
           q: 'Purchasing says your fee is too high. Which question is most useful first?',
-          options: ['“Too high compared with what?”', '“Would a small discount help?”', '“Which other firms did you ask?”', '“Could you sign today if we did?”'],
+          options: ['“Too high compared with what?”', '“Would a small discount help?”', '“Which other firms did you ask?”', '“What rate would you accept, then?”'],
           answer: '“Too high compared with what?”',
           why: 'It tells you what the comparison is: a budget, another quote, or a target. The others give ground or pressure before you know.',
         },
@@ -857,26 +857,26 @@ export default {
       said: 'What you hear in projects: “Let’s write down what we each need, so we both know what happens if it slips.”',
       recall: [
         {
-          q: 'What is an assumption in a proposal?',
-          options: ['A guess about what the analysis will probably find in the end, written up front', 'A promise from the client to pay your invoices on time', 'A list of the methods the team plans to use in each phase', 'A written condition your price depends on, such as data in week 1'],
-          answer: 'A written condition your price depends on, such as data in week 1',
+          q: 'Your quote assumes “client data in week 1”. What is that in your proposal?',
+          options: ['A guess at what the analysis will probably deliver, written down in advance', 'A promise from the client to pay your invoices on time', 'A list of the methods the team wants to use per phase', 'A written condition your price depends on'],
+          answer: 'A written condition your price depends on',
           why: 'If the condition fails, the written assumption is the basis for a change request.',
         },
         {
-          q: 'What do acceptance criteria settle?',
-          options: ['When a deliverable counts as done', 'How much each phase of the work costs', 'Who is allowed to sign the contract', 'Which methods the team will use'],
-          answer: 'When a deliverable counts as done',
+          q: 'A client keeps sending comments on your report and won’t approve it. What could you have settled in advance with acceptance criteria?',
+          options: ['When a delivery counts as finished', 'How much the phases of the work cost', 'Who may sign the contract on the client’s behalf', 'How often the team may adjust course along the way'],
+          answer: 'When a delivery counts as finished',
           why: 'Without them, rounds of comments can go on forever.',
         },
         {
-          q: 'When is the best moment to negotiate terms such as dependencies and acceptance?',
-          options: ['After the first problem shows up', 'Early, when goodwill is highest', 'At the final invoice, with the facts', 'Only if the client asks for them'],
-          answer: 'Early, when goodwill is highest',
+          q: 'You know the client’s data is a risk to the plan. When is the best moment to agree on dependencies and acceptance?',
+          options: ['After the first problem appears, so it is concrete', 'Early, when goodwill is at its highest', 'At delivery, when both sides can see the result', 'Not before the client brings it up himself'],
+          answer: 'Early, when goodwill is at its highest',
           why: 'Agreed early, they read as protection for both sides. Raised after a problem, they read as a claim.',
         },
         {
-          q: 'Which of these is a client dependency?',
-          options: ['Your team’s method for mapping the process', 'The number of slides in the final report', 'The day rate stated in your proposal', 'Two shift leads joining each workshop'],
+          q: 'You are planning a six-week improvement project. Which of these should the proposal name as a client dependency?',
+          options: ['Your team’s method for mapping the process', 'The day rate stated in your proposal', 'The number of workshops your team wants to give itself', 'Two shift leads joining each workshop'],
           answer: 'Two shift leads joining each workshop',
           why: 'It is something the client must supply for the plan to hold. The others are on your side.',
         },
@@ -939,26 +939,26 @@ export default {
       said: 'What you hear in projects: “I’d rather tell you now than surprise you at the end.”',
       recall: [
         {
-          q: 'When is the best moment to reopen a deal because an assumption failed?',
-          options: ['As soon as you see it, while there are still options', 'At the end of the project, when the full overrun is known', 'At the next steering committee, in front of everyone', 'Only if the client brings the subject up first'],
-          answer: 'As soon as you see it, while there are still options',
+          q: 'Halfway through the project it turns out the client’s data is not coming, an assumption in your proposal. When is the best moment to reopen the deal?',
+          options: ['As soon as you see it, while options are still open', 'At the end of the project, when the whole overrun is known', 'Once you can back up the size of the overrun well', 'Not before the client brings it up himself'],
+          answer: 'As soon as you see it, while options are still open',
           why: 'Early there is room to choose. Late, only the bill is left to argue about.',
         },
         {
-          q: 'Why separate the cause from the solution?',
-          options: ['Because only the cause can be invoiced', 'Because the solution is your manager’s job', 'Because mixing them turns the talk into a fight about blame', 'Because the client owns the cause and you own the solution to it'],
-          answer: 'Because mixing them turns the talk into a fight about blame',
+          q: 'A project runs over and the client wants to know who caused it. Why do you separate the cause from the solution?',
+          options: ['Because the cause can be invoiced and the solution can’t', 'Because the solution is your manager’s job', 'Because otherwise the talk turns into a fight about blame', 'Because the client owns the cause and you own the solution'],
+          answer: 'Because otherwise the talk turns into a fight about blame',
           why: 'Agreeing on the facts first lets both sides look forward together.',
         },
         {
-          q: 'What does the shadow of the future mean?',
-          options: ['A risk that only shows up late in a project, when it is hard to fix', 'The forecast of a project’s final cost, made halfway through', 'A clause that covers costs that arise after the contract has ended', 'People cooperate more when they expect to meet again'],
-          answer: 'People cooperate more when they expect to meet again',
-          why: 'Axelrod’s point: a long relationship makes fairness pay. Each renegotiation is one round of it.',
+          q: 'You know you will keep seeing this client for years. Why is he more likely to renegotiate honestly with you than a one-off client?',
+          options: ['A regular client has fewer options and so has to give in more often', 'With a regular client the contract more often says who bears the costs', 'A long relationship makes a broken agreement legally heavier', 'Both expect to meet again, so honesty pays off in the long run'],
+          answer: 'Both expect to meet again, so honesty pays off in the long run',
+          why: 'This is the shadow of the future, Axelrod’s point: a long relationship makes honesty pay. Every renegotiation is one round of it.',
         },
         {
           q: 'An overrun has two causes: the client’s late data (6 days) and your own underestimate (2 days). Which proposal is fairest?',
-          options: ['The client pays the 6 days; you carry the 2 days and say so', 'The client pays all 8 days, because data was the bigger cause', 'You carry all 8 days quietly to protect the relationship', 'You split the 8 days evenly, so each side carries 4'],
+          options: ['The client pays the 6 days; you carry the 2 days and say so', 'The client pays the full 8 days, because the data was the biggest cause', 'You quietly carry the 8 days to protect the relationship', 'You split the 8 days evenly, so you both carry 4'],
           answer: 'The client pays the 6 days; you carry the 2 days and say so',
           why: 'Each side carries what it caused, and naming your own part builds trust.',
         },
@@ -1037,8 +1037,8 @@ export default {
           why: 'The cost of the request becomes visible, and the right person decides.',
         },
         {
-          q: 'Which of these should never be part of a trade?',
-          options: ['A deadline', 'The order of tasks', 'Safety and integrity', 'The level of detail in a report'],
+          q: 'You are trading time against work with a client. Which of these must you never trade?',
+          options: ['A later date for part of the work', 'A different order for the work', 'Safety and integrity', 'Less detail in part of the work'],
           answer: 'Safety and integrity',
           why: 'Deadlines, order and detail can move. Safety and integrity are not up for negotiation.',
         },
@@ -1079,7 +1079,7 @@ export default {
       pre: [
         {
           q: 'Which email line sounds assertive rather than passive or aggressive?',
-          options: ['“Sorry to bother you, but would it maybe be possible to move the deadline a bit?”', '“Your deadline is unrealistic, and frankly you should have known that from the start.”', '“I just wanted to check whether Friday is still really necessary, if that’s okay?”', '“Friday won’t work for the full analysis. Key findings Friday, the rest Tuesday.”'],
+          options: ['“Sorry to bother you, but would it maybe be possible to move the deadline a bit?”', '“Friday for the full analysis is unrealistic, and you should have told me sooner.”', '“I just wanted to check whether Friday is still really necessary, if that’s okay?”', '“Friday won’t work for the full analysis. Key findings Friday, the rest Tuesday.”'],
           answer: '“Friday won’t work for the full analysis. Key findings Friday, the rest Tuesday.”',
           why: 'It states the position, gives an option and doesn’t apologise or attack. The first and third hedge; the second blames.',
         },
@@ -1110,8 +1110,8 @@ export default {
           why: 'Ames and Wazlawek found people often overestimate how hard they pushed, partly because counterparts show displeasure on purpose.',
         },
         {
-          q: 'Which two axes does the Thomas–Kilmann model use?',
-          options: ['Assertiveness and cooperativeness', 'Power and interest in the project', 'Urgency and importance of the issue', 'Facts and feelings in the conversation'],
+          q: 'The Thomas–Kilmann conflict model places five styles on two axes. Which two axes are they?',
+          options: ['Assertiveness and cooperativeness', 'Power and importance in the project', 'Urgency and cooperativeness', 'Style and pace of the conversation'],
           answer: 'Assertiveness and cooperativeness',
           why: 'The five modes are placed on how much you pursue your own goals and how much the other’s.',
         },
@@ -1160,7 +1160,7 @@ export default {
       pre: [
         {
           q: 'In a meeting, the client’s director names a cause for a problem that your data clearly contradicts. What is usually best?',
-          options: ['Stay silent in the meeting and send him an email with the data afterwards', 'Contradict him firmly, straight away, so that everyone in the room hears it', 'Ask a question that brings in the data: “Can I add one thing from the data?”', 'Agree with him now and quietly change the analysis afterwards'],
+          options: ['Stay silent in the meeting and send him an email with the data afterwards', 'Contradict him firmly, straight away, so that everyone in the room hears it', 'Ask a question that brings in the data: “Can I add one thing from the data?”', 'Agree with him now and bring in the data at a later meeting'],
           answer: 'Ask a question that brings in the data: “Can I add one thing from the data?”',
           why: 'It gets the facts on the table without a public contest. Silence lets a wrong decision go ahead; a firm contradiction makes him defend.',
         },
@@ -1181,14 +1181,14 @@ export default {
       said: 'What you hear in projects: “Can I add one thing from the data before we decide?”',
       recall: [
         {
-          q: 'What three things do you prepare and keep apart when you disagree with someone senior?',
-          options: ['Fact, view, request', 'Problem, blame, solution', 'Opinion, emotion, demand', 'Background, history, conclusion'],
+          q: 'Which three things do you prepare and keep apart when you disagree with someone senior?',
+          options: ['Fact, view, request', 'View, emotion, request', 'Fact, blame, request', 'Fact, opinion, conclusion'],
           answer: 'Fact, view, request',
           why: 'Keeping them apart lets the other person accept the fact even if they doubt your view, and the request gives a next step.',
         },
         {
           q: 'A senior manager decides against your advice. It is not about safety or integrity. What do you do?',
-          options: ['Keep raising it in every meeting until he changes his mind', 'Go to his boss and explain why the decision is wrong', 'Accept the decision, commit to it, and note what you advised', 'Quietly carry on and do it your own way anyway'],
+          options: ['Raise it again in any meeting until he changes his mind', 'Go to his boss and explain why the decision is wrong', 'Accept the decision, commit to it, and note what you advised', 'Carry on quietly and do it your own way anyway'],
           answer: 'Accept the decision, commit to it, and note what you advised',
           why: 'He has the right to decide. Committing keeps trust; writing down your advice keeps you honest.',
         },
@@ -1265,26 +1265,26 @@ export default {
       said: 'What you hear in projects: “We see this differently. Let’s put both options on one page and let the sponsor decide.”',
       recall: [
         {
-          q: 'What is the broken record technique?',
-          options: ['Repeating your strongest argument a little louder each time', 'Writing down every objection so you can answer it later', 'Calmly repeating the same short line instead of new arguments', 'Restating the other side’s view word for word, to show respect for it'],
-          answer: 'Calmly repeating the same short line instead of new arguments',
+          q: 'The client presses for a discount for the third time and you have already explained why that is not possible. What does the broken record technique do here?',
+          options: ['You repeat your strongest argument a little louder the next time', 'You write down the objections so you can answer them later', 'You calmly repeat the same short sentence instead of new arguments', 'You repeat the other side’s view word for word, out of respect'],
+          answer: 'You calmly repeat the same short sentence instead of new arguments',
           why: 'New arguments give the other side more to push against. One calm line holds the ground.',
         },
         {
-          q: 'What is joint escalation?',
-          options: ['Both sides take it up together, with one shared description', 'Both managers are copied on every email about the issue from now on', 'You escalate first, and the other side escalates in reply on the same day', 'The sponsor and you decide together, without the other side being present'],
-          answer: 'Both sides take it up together, with one shared description',
+          q: 'You and the client’s manager can’t agree and the issue has to go to the sponsor. How do you handle a joint escalation?',
+          options: ['You present it together, with one shared description of both options', 'You put it to your own sponsor first, and the other side follows the same day', 'You put both managers in cc from now on on any email about this issue', 'The sponsor and you decide together, without the other side present'],
+          answer: 'You present it together, with one shared description of both options',
           why: 'Neither side loses face, and the decider sees both options fairly.',
         },
         {
-          q: 'What does building a golden bridge mean?',
-          options: ['Offering the other side a bonus if they agree quickly and quietly', 'Linking two separate deals so that both of them close together on the same day', 'Agreeing on a neutral outside person to settle the dispute', 'Making it easy for the other side to say yes without losing face'],
-          answer: 'Making it easy for the other side to say yes without losing face',
+          q: 'The client’s manager actually wants to agree but can’t simply backtrack in front of his team. What is a golden bridge for him?',
+          options: ['A bonus for his team if he agrees quickly and quietly', 'Linking two separate deals so they close on the same day', 'A colleague from another department who settles the dispute for you', 'A way out that lets him say yes and keep his dignity'],
+          answer: 'A way out that lets him say yes and keep his dignity',
           why: 'Ury’s image, after Sun Tzu: people agree more easily when they can do so with their dignity intact.',
         },
         {
           q: 'When do most experts accept going over someone’s head without telling them first?',
-          options: ['When you are sure that your option is better', 'For safety, integrity or a legal breach', 'When the other person is more senior than you', 'When the deadline is less than a week away'],
+          options: ['When you are sure that your option is better', 'For safety, integrity or a legal breach', 'When the other person is more senior than you', 'When you have already tried twice to settle it with him'],
           answer: 'For safety, integrity or a legal breach',
           why: 'Those can’t wait for agreement. Everything else goes up openly, after telling the person.',
         },
