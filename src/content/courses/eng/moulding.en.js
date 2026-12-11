@@ -1177,7 +1177,7 @@ export default {
     {
       id: 'eng.moulding.setup',
       gist: 'Five groups of settings shape the part: temperatures, injection speed, switchover point, hold pressure and time, cooling time; they interact, so the sheet stays fixed.',
-      film: 'eng.moulding.setting',
+      film: 'eng.moulding.setup',
       figure: 'eng.moulding.window',
       title: 'The five settings',
       pre: [
@@ -1249,8 +1249,11 @@ export default {
     {
       id: 'eng.moulding.process',
       gist: 'The process window is the range where every part is good; set up in its middle and find what has changed before you start tweaking.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.process.window', after: 1, alt: 'A table: a wide process window is robust, a narrow one gives scrap with small variations.' },
+        { id: 'eng.moulding.process.cushion', after: 4, alt: 'Two steps: the cushion jumps around, so the check ring leaks.' },
+      ],
       title: 'The process window',
       pre: [
         {
@@ -1321,8 +1324,11 @@ export default {
     {
       id: 'eng.moulding.scientific',
       gist: 'Scientific moulding backs settings with studies; the three core ones: viscosity curve for speed, pressure-drop study for pressure reserve, gate-freeze study for hold time.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.scientific.studies', after: 0, alt: 'A table of the three core studies and what each one sets.' },
+        { id: 'eng.moulding.scientific.viscosity', after: 'example', alt: 'A table of the relative viscosity at 40, 80 and 120 millimetres per second.' },
+      ],
       title: 'Scientific moulding: three studies',
       pre: [
         {
@@ -1395,8 +1401,11 @@ export default {
     {
       id: 'eng.moulding.validation',
       gist: 'Validation proves with recorded evidence that a process keeps making good parts: IQ, OQ and PQ first, then monitoring and revalidation after changes.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.validation.steps', after: 1, alt: 'The three validation steps in order: IQ, OQ and PQ.' },
+        { id: 'eng.moulding.validation.limits', after: 'example', alt: 'A table of the control limits and the OQ limits of the part weight of a medical cap.' },
+      ],
       title: 'Validating and monitoring a process',
       pre: [
         {

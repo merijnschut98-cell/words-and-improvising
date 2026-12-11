@@ -35,41 +35,6 @@
         "vtt": "src/content/courses/films/eng.machining.turning.en.vtt"
       }
     },
-    "eng.moulding.setting": {
-      "poster": "src/content/courses/films/eng.moulding.setting.jpg",
-      "nl": {
-        "dur": 264.5,
-        "bytes": 5158461,
-        "scenes": [
-          0,
-          42.38,
-          65.42,
-          93.88,
-          108.92,
-          134.29,
-          159.17,
-          173.77,
-          225.75
-        ],
-        "vtt": "src/content/courses/films/eng.moulding.setting.nl.vtt"
-      },
-      "en": {
-        "dur": 287.1,
-        "bytes": 5529379,
-        "scenes": [
-          0,
-          47.44,
-          71.95,
-          103.87,
-          120.63,
-          147.85,
-          175.35,
-          190.96,
-          246.54
-        ],
-        "vtt": "src/content/courses/films/eng.moulding.setting.en.vtt"
-      }
-    },
     "eng.machining.overview": {
       "poster": "src/content/courses/films/eng.machining.overview.jpg",
       "nl": {

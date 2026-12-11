@@ -426,17 +426,19 @@ const STAGE = (() => {
       skin = 0.4;
     } else if (si === 3) {
       open = 0;
-      const hold = span(u, 0.02, 0.5);
+      const bc = B(si, 2);
+      const bd = B(si, 3);
+      const hold = span(u, 0.02, bc - 0.02);
       s = lerp(11, C.CUSHION.nominal, hold);
       F = lerp(0.985, 1, span(u, 0.02, 0.3));
-      packing = span(u, 0.02, 0.08) * (1 - span(u, 0.44, 0.52));
-      skin = 0.4 + 0.6 * span(u, 0, 0.9);
-      gateF = span(u, B(si, 1) + 0.05, 0.5);
+      packing = span(u, 0.02, 0.08) * (1 - span(u, bc - 0.08, bc - 0.02));
+      skin = 0.4 + 0.6 * span(u, 0, bc);
+      gateF = span(u, B(si, 1) + 0.05, bc - 0.02);
       lensOn = [[49, 0, 1], 15, 530, 288, 84, span(u, 0.02, 0.06) * (1 - span(u, B(si, 2) - 0.02, B(si, 2) + 0.02))];
-      solid = span(u, 0.52, 1);
-      const cool = u > 0.52;
+      solid = span(u, bc, bd);
+      const cool = u > bc;
       set(E.clock, cool
-        ? clockSvg(span(u, 0.52, 0.98) * C.CARD.tc, C.CARD.tc, EN ? 'cool' : 'koel')
+        ? clockSvg(span(u, bc, bd - 0.02) * C.CARD.tc, C.CARD.tc, EN ? 'cool' : 'koel')
         : clockSvg(hold * C.CARD.th, C.CARD.th, EN ? 'hold' : 'nadruk'));
     } else if (si === 4) {
       F = 1;

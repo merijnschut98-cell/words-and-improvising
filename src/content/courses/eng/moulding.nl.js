@@ -1177,7 +1177,7 @@ export default {
     {
       id: 'eng.moulding.setup',
       gist: 'Vijf groepen instellingen bepalen het product: temperaturen, inspuitsnelheid, omschakelpunt, nadruk en nadruktijd, en koeltijd; ze beïnvloeden elkaar, dus de instelkaart ligt vast.',
-      film: 'eng.moulding.setting',
+      film: 'eng.moulding.setup',
       figure: 'eng.moulding.window',
       title: 'De vijf instellingen',
       pre: [
@@ -1249,8 +1249,11 @@ export default {
     {
       id: 'eng.moulding.process',
       gist: 'Het procesvenster is het bereik waarin elk product goed is; stel in het midden in en zoek eerst wat er veranderd is.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.process.window', after: 1, alt: 'Tabel: een breed procesvenster is robuust, een smal venster geeft afkeur bij kleine schommelingen.' },
+        { id: 'eng.moulding.process.cushion', after: 4, alt: 'Twee stappen: het restkussen springt heen en weer, dus de terugslagring lekt.' },
+      ],
       title: 'Het procesvenster',
       pre: [
         {
@@ -1321,8 +1324,11 @@ export default {
     {
       id: 'eng.moulding.scientific',
       gist: 'Scientific moulding onderbouwt instellingen met studies; de drie kernstudies zijn een viscositeitscurve voor de snelheid, een drukvalstudie voor de drukreserve, een gate-freeze-studie voor de nadruktijd.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.scientific.studies', after: 0, alt: 'Tabel van de drie kernstudies en wat elke studie instelt.' },
+        { id: 'eng.moulding.scientific.viscosity', after: 'example', alt: 'Tabel van de relatieve viscositeit bij 40, 80 en 120 millimeter per seconde.' },
+      ],
       title: 'Scientific moulding: drie studies',
       pre: [
         {
@@ -1395,8 +1401,11 @@ export default {
     {
       id: 'eng.moulding.validation',
       gist: 'Validatie bewijst met vastgelegd bewijs dat een proces steeds goede producten maakt: IQ, OQ en PQ vooraf, daarna bewaking en hervalidatie bij wijzigingen.',
-      film: 'eng.moulding.setting',
       figure: 'eng.moulding.window',
+      pictures: [
+        { id: 'eng.moulding.validation.steps', after: 1, alt: 'De drie validatiestappen op volgorde: IQ, OQ en PQ.' },
+        { id: 'eng.moulding.validation.limits', after: 'example', alt: 'Tabel van de regelgrenzen en de OQ-grenzen van het productgewicht van een medische dop.' },
+      ],
       title: 'Een proces valideren en bewaken',
       pre: [
         {

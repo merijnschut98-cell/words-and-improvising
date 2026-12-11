@@ -2,7 +2,8 @@
 // Plain data, drawn by src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson that shows it
 // (tests/picture.test.js). Machine family: the four press checks, press A against press B, the three press types
 // and the energy example in steps. Defects family: how the pattern of a defect points at its cause, three defects
-// that show their cause in their shape, a defect solved for good and the 2 x 2 DOE.
+// that show their cause in their shape, a defect solved for good and the 2 x 2 DOE. Setting family: the process window, the cushion clue, the three core studies and the viscosity
+// table, the three validation steps and the control limits.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -92,5 +93,66 @@ export default {
       [L('30 µm', '30 µm'), L('10 µm', '10 µm')],
     ],
     tone: [[3, 1], [2, 0]],
+  },
+
+  // process: a wide and a narrow process window
+  'eng.moulding.process.window': {
+    kind: 'table',
+    head: [L('window', 'venster'), L('means', 'betekent')],
+    rows: [
+      [L('A wide window', 'breed venster'), L('robust', 'robuust')],
+      [L('A narrow window', 'smal venster'), L('small variations give scrap', 'kleine schommelingen al afkeur geven')],
+    ],
+  },
+
+  // process: the clue of a leaking check ring
+  'eng.moulding.process.cushion': {
+    kind: 'flow',
+    steps: [
+      { label: L('If the cushion jumps around', 'Springt het restkussen heen en weer'), note: L('the few millimetres of melt left in front of the screw', 'de paar millimeter smelt die na het inspuiten vóór de schroef overblijft') },
+      { label: L('the check ring leaks', 'lekt de terugslagring') },
+    ],
+  },
+
+  // scientific: the three core studies and what each one sets
+  'eng.moulding.scientific.studies': {
+    kind: 'table',
+    head: [L('study', 'studie'), L('for', 'voor')],
+    rows: [
+      [L('viscosity curve', 'viscositeitscurve'), L('injection speed', 'inspuitsnelheid')],
+      [L('pressure drop study', 'drukvalstudie'), L('the pressure reserve', 'de drukreserve')],
+      [L('gate freeze study', 'gate-freeze-studie'), L('holding time', 'nadruktijd')],
+    ],
+  },
+
+  // scientific: the viscosity curve of the example
+  'eng.moulding.scientific.viscosity': {
+    kind: 'table',
+    head: [L('speed', 'snelheid'), L('Relative viscosity', 'relatieve viscositeit')],
+    rows: [
+      [L('40 mm/s', '40 mm/s'), L('1,280 bar·s', '1.280 bar·s')],
+      [L('80 mm/s', '80 mm/s'), L('880 bar·s', '880 bar·s')],
+      [L('120 mm/s', '120 mm/s'), L('825 bar·s', '825 bar·s')],
+    ],
+  },
+
+  // validation: the three steps
+  'eng.moulding.validation.steps': {
+    kind: 'flow',
+    steps: [
+      { label: L('IQ, installation qualification', 'IQ, installatiekwalificatie') },
+      { label: L('OQ, operational qualification', 'OQ, operationele kwalificatie') },
+      { label: L('PQ, performance qualification', 'PQ, prestatiekwalificatie') },
+    ],
+  },
+
+  // validation: control limits against the OQ limits
+  'eng.moulding.validation.limits': {
+    kind: 'table',
+    head: [L('limits', 'grenzen'), L('weight', 'gewicht')],
+    rows: [
+      [L('Control limits', 'Regelgrenzen'), L('4.802 to 4.838 g', '4,802 tot 4,838 g')],
+      [L('OQ limits', 'OQ-grenzen'), L('4.780 and 4.860 g', '4,780 en 4,860 g')],
+    ],
   },
 };

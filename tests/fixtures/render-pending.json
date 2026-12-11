@@ -14,6 +14,7 @@
     "eng.moulding.machine",
     "eng.moulding.materials",
     "eng.moulding.screw",
+    "eng.moulding.setup",
     "eng.moulding.warpage",
     "eng.switchgear.protection",
     "eng.transformers.principle"
