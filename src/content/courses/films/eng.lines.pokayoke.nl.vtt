@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.825 --> 00:00:03.043
+Op dit station gaan acht schroeven in een behuizing.
+
+2
+00:00:03.743 --> 00:00:05.181
+Hoe zorg je dat er geen vergeten wordt?
+
+3
+00:00:05.883 --> 00:00:07.625
+Eerst de sensoren die meekijken,
+
+4
+00:00:07.903 --> 00:00:10.422
+dan de interlock die pas na de achtste schroef loslaat.
+
+5
+00:00:11.705 --> 00:00:13.574
+Foutvrij maken kent twee niveaus.
+
+6
+00:00:14.247 --> 00:00:16.070
+Voorkomen maakt de fout onmogelijk,
+
+7
+00:00:16.326 --> 00:00:19.043
+met een mal (fixture) met een pen of een stekker die maar op één manier past.
+
+8
+00:00:19.727 --> 00:00:22.537
+Detecteren ziet de fout meteen en stopt het proces.
+
+9
+00:00:23.210 --> 00:00:27.692
+Voorkomen gaat boven detecteren, en detecteren boven controleren aan het eind.
+
+10
+00:00:28.667 --> 00:00:30.991
+Kan dat niet, detecteer de fout dan en stop.
+
+11
+00:00:31.651 --> 00:00:34.588
+Een inductieve sensor (inductive sensor) ziet metaal op een paar millimeter,
+
+12
+00:00:34.902 --> 00:00:35.901
+zonder aanraken.
+
+13
+00:00:36.584 --> 00:00:37.292
+Hier de beugel.
+
+14
+00:00:38.329 --> 00:00:40.790
+Een foto-elektrische sensor (photoelectric sensor) werkt met licht.
+
+15
+00:00:41.470 --> 00:00:43.397
+De behuizing in de mal onderbreekt de straal.
+
+16
+00:00:44.402 --> 00:00:49.441
+Een visioncamera controleert aanwezigheid, positie, kleur of een etiket.
+
+17
+00:00:50.157 --> 00:00:53.129
+Een momentgestuurde schroefmachine controleert elke schroef,
+
+18
+00:00:53.396 --> 00:00:55.405
+het aanhaalmoment en de hoek die hij draaide.
+
+19
+00:00:56.408 --> 00:00:57.929
+Ze melden het aan de PLC.
+
+20
+00:00:58.584 --> 00:01:01.405
+De kleine industriële computer die de machine aanstuurt.
+
+21
+00:01:02.708 --> 00:01:06.280
+Eerst draaiden operators de 8 schroeven met een gewone handschroevendraaier.
+
+22
+00:01:06.905 --> 00:01:10.249
+Bij ongeveer één op de 2.000 behuizingen miste er een,
+
+23
+00:01:10.504 --> 00:01:13.139
+en de eindcontrole ving zo’n 85 procent.
+
+24
+00:01:13.853 --> 00:01:18.451
+Nu meet de schroefmachine van elke schroef moment en hoek, en de PLC telt mee.
+
+25
+00:01:19.449 --> 00:01:21.574
+De interlock is een regel in de PLC.
+
+26
+00:01:22.265 --> 00:01:25.016
+De volgende stap mag pas als alle checks OK zijn.
+
+27
+00:01:25.693 --> 00:01:28.967
+De pers gaat pas omlaag als beide productsensoren het bevestigen,
+
+28
+00:01:29.280 --> 00:01:32.275
+en hier laat de klem de behuizing pas los bij acht keer OK.
+
+29
+00:01:32.950 --> 00:01:36.735
+Zonder interlock is een sensor gewoon een lampje dat mensen leren negeren.
+
+30
+00:01:37.684 --> 00:01:38.857
+Een extra controleur?
+
+31
+00:01:39.563 --> 00:01:42.291
+Met het oog vang je meestal 80 tot 90 procent.
+
+32
+00:01:42.983 --> 00:01:48.614
+Van 400 ppm fout, bij 85 procent gevangen, komt nog 60 ppm bij de klant.
+
+33
+00:01:49.654 --> 00:01:51.721
+De klant heeft dit kwartaal drie keer geklaagd,
+
+34
+00:01:51.953 --> 00:01:54.588
+en de kwaliteitsmanager wil een tweede controleur erbij.
+
+35
+00:01:55.283 --> 00:01:58.104
+Die vangt een deel van wat de eerste mist, maar niet alles,
+
+36
+00:01:58.406 --> 00:01:59.753
+en kost elke dienst geld.
+
+37
+00:02:00.461 --> 00:02:02.713
+Ga naar de bron, de schroefmachine die telt,
+
+38
+00:02:03.003 --> 00:02:05.545
+met de interlock die pas bij acht keer OK loslaat.
+
+39
+00:02:06.242 --> 00:02:08.251
+Laat de schroefvolgorde op een scherm zien,
+
+40
+00:02:08.506 --> 00:02:11.478
+en volg de eerste weken het overbruggen en de valse alarmen.
+
+41
+00:02:12.448 --> 00:02:13.876
+Let ook op valse afkeur (false reject).
+
+42
+00:02:14.527 --> 00:02:16.280
+Een goed product dat de check afkeurt.
+
+43
+00:02:16.941 --> 00:02:20.106
+Te ruim laat fouten door, te streng geeft valse afkeur.
+
+44
+00:02:21.026 --> 00:02:25.682
+Keurt een camera 3 procent goede producten af, dan worden operators boos,
+
+45
+00:02:26.019 --> 00:02:28.411
+en al snel vindt iemand de overbruggingssleutel.
+
+46
+00:02:29.343 --> 00:02:31.862
+Kijk op de vloer naar een weggebogen sensorhouder,
+
+47
+00:02:32.188 --> 00:02:35.671
+tape over een sensor of een overbruggingssleutel op het paneel.
+
+48
+00:02:36.296 --> 00:02:38.383
+Dat zijn tekenen dat een check wordt ontweken.
+
+49
+00:02:39.352 --> 00:02:42.429
+Engineers discussiëren over hoe streng je een check afstelt.
+
+50
+00:02:43.123 --> 00:02:47.105
+Vraag dus hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft.
+
+51
+00:02:47.780 --> 00:02:48.871
+Dan weet je of hij echt werkt.
