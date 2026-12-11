@@ -434,7 +434,7 @@ export default {
             ask: 'What happens to the fault level, and what do you ask?',
             reveal: 'With a strong HV grid behind it, one transformer limits the fault level to about 333 MVA, roughly 19.2 kA: just under the 20 kA rating. With the coupler closed both feed the fault: about 667 MVA, roughly 38.5 kA, almost double the rating. These are upper bounds, because the HV grid adds some impedance, but the margin is gone.\n\nAsk: can the load be shared another way, by moving feeders between halves? If closing is needed, which lever: a fault current limiter in the coupler, or new 31.5 kA switchgear? And who signs off the fault level check before the coupler is closed?',
           },
-          ask: ['r1', 'c0'],
+          ask: ['r1'],
         },
         {
           id: 'retrofit',
@@ -442,7 +442,7 @@ export default {
           teach: [
             'At the expensive end: replace the switchgear. Sometimes a retrofit is possible: a new breaker truck, the removable part with the interrupter, in the old housing, if a type test covers that combination.\n\nWho pays is a real question. A new customer whose generator raises the fault level may have to pay the measures; the old customer next door whose own board becomes too light is responsible for their own installation. The grid operator informs; the owner decides.',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c0'],
         },
         {
           id: 'practice',
@@ -952,7 +952,7 @@ export default {
             kind: 'faded',
             text: 'A project at Enexis builds a new 20 kV ring for a business park in 2027. The supplier of the SF6-free 24 kV RMU quotes 40 weeks delivery. In the warehouse stand 12 SF6 RMUs left over from an older framework contract. The project lead proposes to use those to keep the date.',
             ask: 'May that, and what do you ask?',
-            reveal: 'Possibly, but only if those units were ordered before 11 March 2024 and that can be proven, for example with the order and delivery papers; otherwise putting them into service is banned since 2026. If they qualify, putting them into service must still be reported to the ILT.\n\nAsk: when exactly were they ordered, and under which contract? Does using them add a fifth type to the region’s mixed fleet, with its own training? What do 12 extra SF6 units mean for the leak and recovery register over 40 years? And is the 40-week delivery the real limit, or can the job be phased?',
+            reveal: 'Possibly, but only if those units were ordered before 11 March 2024 and that can be proven, for example with the order and delivery papers; otherwise putting them into service is banned since 2026. If they qualify, putting them into service must still be reported to the ILT.\n\nAsk: when exactly were they ordered, and under which contract? Does using them add another type to the region’s installed base, with its own training? What do 12 extra SF6 units mean for leaks and gas recovery over 40 years? And is the 40-week delivery the real limit, or can the job be phased?',
           },
           ask: ['r4'],
         },
@@ -1478,7 +1478,7 @@ export default {
             kind: 'faded',
             text: 'At Liander, a 10 kV feeder with a 12 MW solar park has tripped four times in two months without any fault on it. Each time, at the same moment, there was a cable fault on another feeder of the same substation. The relay on the park’s feeder is a non-directional overcurrent relay from 2004.',
             ask: 'What is probably going on, and what do you ask?',
-            reveal: 'Likely sympathetic tripping: during the fault on the other feeder, the park fed current backwards through its own feeder to the busbar and on into the fault, and the non-directional relay tripped. The park and its customers lost supply for a fault elsewhere.\n\nAsk: do the relay records show the current direction and size at those moments? Was a protection study done when the park connected, and did it look at faults on the neighbouring feeders? The usual fix is a directional relay or element on this feeder. And while at it: is the substation relay still blinded for far-end faults, and does the park’s loss-of-mains protection match its fault ride-through duty?',
+            reveal: 'Likely sympathetic tripping: during the fault on the other feeder, the park fed current backwards through its own feeder to the busbar and on into the fault, and the non-directional relay tripped. The park and its customers lost supply for a fault elsewhere.\n\nAsk: do the relay records show the current direction and size at those moments? Was a protection study done when the park connected, and did it look at faults on the neighbouring feeders? The usual fix is a directional relay or element on this feeder. And while at it: is the substation relay still blinded for far-end faults?',
           },
           ask: ['r1', 'r2', 'c0'],
         },

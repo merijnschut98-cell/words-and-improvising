@@ -434,7 +434,7 @@ export default {
             ask: 'Wat gebeurt er met het kortsluitvermogen, en wat vraag je?',
             reveal: 'Met een sterk HS-net erachter beperkt één transformator het kortsluitvermogen tot zo’n 333 MVA, ruwweg 19,2 kA: net onder de waarde van 20 kA. Met de koppeling dicht voeden ze allebei de fout: zo’n 667 MVA, ruwweg 38,5 kA, bijna het dubbele van de waarde. Dat zijn bovengrenzen, want het HS-net voegt wat impedantie toe, maar de marge is weg.\n\nVraag: kan de belasting anders verdeeld worden, door velden tussen de helften te verplaatsen? Moet de koppeling toch dicht, welke knop dan: een kortsluitstroombegrenzer in de koppeling, of een nieuwe installatie van 31,5 kA? En wie tekent de kortsluitcontrole af voordat de koppeling dichtgaat?',
           },
-          ask: ['r1', 'c0'],
+          ask: ['r1'],
         },
         {
           id: 'retrofit',
@@ -442,7 +442,7 @@ export default {
           teach: [
             'Aan de dure kant: de installatie vervangen. Soms kan een retrofit: een nieuwe schakelwagen (breaker truck), het uitrijdbare deel met de schakelbuis, in de oude kast, als een typekeuring die combinatie dekt.\n\nWie betaalt is een echte vraag. Een nieuwe klant wiens generator het kortsluitvermogen verhoogt, moet misschien de maatregelen betalen; de oude buurman wiens eigen installatie te licht wordt, is verantwoordelijk voor zijn eigen installatie. De netbeheerder informeert; de eigenaar besluit.',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c0'],
         },
         {
           id: 'practice',
@@ -952,7 +952,7 @@ export default {
             kind: 'faded',
             text: 'Een project bij Enexis bouwt in 2027 een nieuwe 20 kV-ring voor een bedrijventerrein. De leverancier van de SF6-vrije RMU van 24 kV noemt 40 weken levertijd. In het magazijn staan 12 SF6-RMU’s over van een ouder raamcontract. De projectleider stelt voor die te gebruiken om de datum te halen.',
             ask: 'Mag dat, en wat vraag je?',
-            reveal: 'Misschien, maar alleen als die RMU’s vóór 11 maart 2024 besteld zijn en dat aantoonbaar is, bijvoorbeeld met de bestel- en leverpapieren; anders is in bedrijf nemen sinds 2026 verboden. Vallen ze eronder, dan moet het in bedrijf nemen nog steeds gemeld worden bij de ILT.\n\nVraag: wanneer precies zijn ze besteld, en onder welk contract? Komt er zo een vijfde type bij in het gemengde installatiebestand van de regio, met eigen training? Wat betekenen 12 extra SF6-installaties voor het lek- en terugwinregister over 40 jaar? En is die levertijd van 40 weken echt de grens, of kan de klus gefaseerd?',
+            reveal: 'Misschien, maar alleen als die RMU’s vóór 11 maart 2024 besteld zijn en dat aantoonbaar is, bijvoorbeeld met de bestel- en leverpapieren; anders is in bedrijf nemen sinds 2026 verboden. Vallen ze eronder, dan moet het in bedrijf nemen nog steeds gemeld worden bij de ILT.\n\nVraag: wanneer precies zijn ze besteld, en onder welk contract? Komt er zo nog een type bij in het installatiebestand van de regio, met eigen training? Wat betekenen 12 extra SF6-installaties voor de lekken en de terugwinning over 40 jaar? En is die levertijd van 40 weken echt de grens, of kan de klus gefaseerd?',
           },
           ask: ['r4'],
         },
@@ -1478,7 +1478,7 @@ export default {
             kind: 'faded',
             text: 'Bij Liander is een 10 kV-streng met een zonnepark van 12 MW in twee maanden vier keer uitgeschakeld zonder fout op die streng. Elke keer was er op hetzelfde moment een kabelfout op een andere streng van hetzelfde onderstation. Het relais op de streng van het park is een niet-richtingsgevoelig overstroomrelais uit 2004.',
             ask: 'Wat is er waarschijnlijk aan de hand, en wat vraag je?',
-            reveal: 'Waarschijnlijk onterecht afschakelen: tijdens de fout op de andere streng voedde het park stroom achteruit door zijn eigen streng naar de rail en verder de fout in, en het niet-richtingsgevoelige relais schakelde af. Het park en zijn klanten verloren hun voeding door een fout elders.\n\nVraag: laten de relaisregistraties richting en grootte van de stroom op die momenten zien? Is er een beveiligingsstudie gedaan toen het park aansloot, en keek die naar fouten op de strengen ernaast? De gebruikelijke oplossing is een richtingsgevoelig relais of element op deze streng. En meteen: is het relais in het onderstation nog verblind voor fouten aan het eind, en past de netontkoppelbeveiliging van het park bij zijn fault ride-through-plicht?',
+            reveal: 'Waarschijnlijk onterecht afschakelen: tijdens de fout op de andere streng voedde het park stroom achteruit door zijn eigen streng naar de rail en verder de fout in, en het niet-richtingsgevoelige relais schakelde af. Het park en zijn klanten verloren hun voeding door een fout elders.\n\nVraag: laten de relaisregistraties richting en grootte van de stroom op die momenten zien? Is er een beveiligingsstudie gedaan toen het park aansloot, en keek die naar fouten op de strengen ernaast? De gebruikelijke oplossing is een richtingsgevoelig relais of element op deze streng. En meteen: is het relais in het onderstation nog verblind voor fouten aan het eind?',
           },
           ask: ['r1', 'r2', 'c0'],
         },

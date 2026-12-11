@@ -1425,16 +1425,16 @@ export default {
   },
   'eng.switchgear/stations': {
     2: {
-      nl: 'Zodra je Werkkennis bereikt, kijk je naar automatisering van de distributie. Je ziet hoe een storing in een ring sneller wordt opgelost. Na afloop kun je beantwoorden hoeveel klanten snel terug zijn en hoe storingsindicatoren een fout helpen vinden.',
-      en: 'When you reach Working knowledge, you look at distribution automation. You see how a fault in a ring gets solved faster. After this you can answer how many customers are back quickly and how fault indicators help find a fault.',
+      nl: 'Zodra je Werkkennis bereikt, kijk je naar automatisering van de distributie. Je ziet hoe een storing in een ring sneller wordt opgelost. Na afloop kun je beantwoorden wat afstandsbediening met de klantminuten van een ring doet en hoe storingsindicatoren een fout helpen vinden.',
+      en: 'When you reach Working knowledge, you look at distribution automation. You see how a fault in a ring gets solved faster. After this you can answer what remote operation does to the customer minutes of a ring and how fault indicators help find a fault.',
     },
     3: {
       nl: 'Bij Gevorderd kijk je in het station. Je let op rails, koppelingen en de batterij die alles aanhoudt. Daarna kun je uitleggen hoe lang een gelijkstroomsysteem moet blijven draaien en wat een gesloten koppeling doet.',
       en: 'With Advanced you look inside the station. You watch busbars, couplers and the battery that holds everything up. Afterwards you can explain how long a DC system must keep running and what a closed coupler does.',
     },
     4: {
-      nl: 'Vanaf Expert beheert een senior het afbouwen van SF6. Het gaat om een groot bestand met een klein lek per jaar en om wat de regels vragen. Als je klaar bent, kun je een uitfaseringsplan beoordelen op tempo en kosten.',
-      en: 'Once you open Expert, a senior manages the phase-out of SF6. It is about a large stock with a small leak per year and what the rules require. When you are done, you can judge a phase-out plan on pace and cost.',
+      nl: 'Vanaf Expert beheert een senior het afbouwen van SF6. Het gaat om een groot, gemengd bestand en om wat de regels vragen. Als je klaar bent, kun je een uitfaseringsplan beoordelen op volgorde en een betrouwbaar register.',
+      en: 'Once you open Expert, a senior manages the phase-out of SF6. It is about a large, mixed stock and what the rules require. When you are done, you can judge a phase-out plan on order and a reliable register.',
     },
   },
   'eng.switchgear/protection': {
@@ -1443,8 +1443,8 @@ export default {
       en: 'At Working knowledge you coordinate protections with each other. You let the relay closest to the fault act first and keep a margin. By the end you can answer how late a relay higher up the grid may trip and why a larger fuse is no solution.',
     },
     3: {
-      nl: 'Met Gevorderd bereken je kortsluitstroom. Je gebruikt de impedantie van een transformator en bepaalt waar de maximale en minimale stroom voor dienen. Aan het eind kun je uitleggen hoe groot een kortsluitstroom ongeveer is.',
-      en: 'From Advanced on, you calculate short-circuit current. You use the impedance of a transformer and determine what the maximum and minimum current are used for. Once you finish, you can explain roughly how large a fault current is.',
+      nl: 'Met Gevorderd bereken je kortsluitstroom. Je gebruikt de impedantie van een transformator en bepaalt waar de maximale en minimale stroom voor dienen. Aan het eind kun je uitleggen wat een kortsluitstroom groot of klein maakt.',
+      en: 'From Advanced on, you calculate short-circuit current. You use the impedance of a transformer and determine what the maximum and minimum current are used for. Once you finish, you can explain what makes a fault current large or small.',
     },
     4: {
       nl: 'Nu je Expert opent, beschermt een senior een net vol zonneparken. Het gaat om wat omvormers aan stroom leveren en om beveiliging die een fout niet meer ziet. Dan kun je beoordelen of een beveiligingsplan nog werkt met veel opwek.',
