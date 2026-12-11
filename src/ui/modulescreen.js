@@ -1,6 +1,6 @@
 // The module screen (v17): the home of one module. The big picture first (the
 // intro film, or the blurb when there is none), then the topics with their
-// level paths, the medal and module check, and one button that continues.
+// level paths, the medal, and one button that continues.
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { metaOf, fieldOf, SUBJECTS, isComing } from '../content/courses/index.js';

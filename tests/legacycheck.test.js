@@ -30,6 +30,7 @@ test('the app no longer has a check screen file or entry', () => {
   assert.equal(fs.existsSync('src/core/modulecheck.js'), false);
   assert.doesNotMatch(fs.readFileSync('src/ui/flairui.js', 'utf8'), /checkEntry|check-btn/);
   assert.doesNotMatch(fs.readFileSync('src/app.js', 'utf8'), /renderCheck/);
+  assert.match(fs.readFileSync('src/app.js', 'utf8'), /\[screen, params\] = legacyRoute\(screen, params\)/, 'app.go resolves old routes first');
 });
 
 const meta = MODULES.find((m) => m.id === 'eng.flow');

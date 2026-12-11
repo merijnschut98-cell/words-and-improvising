@@ -4007,7 +4007,7 @@ await step('listen back: ask once, rounds kept, Terugluisteren plays at 1.25x, c
   });
 });
 
-// ---- v16 flair: goal ring, path map, medals, the module check, Andon ----
+// ---- v16 flair: goal ring, path map, medals, the old check route, Andon ----
 async function flairContext(seed = {}) {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
   await c.route(FILM_URL, fulfillStub);
@@ -4034,7 +4034,7 @@ async function flairContext(seed = {}) {
   return { c, p, shotP, dark };
 }
 
-await step('flair: start ring and title, path map with the bronze seal, a perfect module check (no gold without silver), Andon in a review, the goal setting', async () => {
+await step('flair: start ring and title, path map with the bronze seal, an old check route lands on the module screen, Andon in a review, the goal setting', async () => {
   const flowIds = await page.evaluate(async () => (await import('/src/content/courses/index.js')).MODULES.find((m) => m.id === 'eng.flow').lessons);
   const lessons = Object.fromEntries(flowIds.map((id, i) => [id, { read: 1000 + i, passed: 1000 + i }]));
   const { c, p, shotP, dark } = await flairContext({ ui: { subject: 'start' }, courses: { eng: { lessons, sessions: [] } } });
@@ -4144,7 +4144,8 @@ async function answerAnyKind(p) {
 await step('practice tests: module screen rows, one pass without hints, score and record, the screen shows the result', async () => {
   const ids = await (async () => { const c = await browser.newContext(); const pg = await c.newPage(); await pg.goto(BASE); const r = await pg.evaluate(async () => (await import('./src/content/courses/index.js')).MODULES.find((m) => m.id === 'pm.plan').lessons); await c.close(); return r; })();
   const lessons = Object.fromEntries(ids.map((id) => [id, { passed: 1, read: 1 }]));
-  const { c, p, shotP } = await topicContext({ ui: { subject: 'pm' }, courses: { pm: { lessons, sessions: [] }, eng: { lessons: {}, sessions: [] } } });
+  // One XP short of the daily goal, so passing the test is the big moment (the goal reached).
+  const { c, p, shotP } = await topicContext({ ui: { subject: 'pm' }, xp: 29, xpDays: { [dayKey(new Date())]: 29 }, courses: { pm: { lessons, sessions: [] }, eng: { lessons: {}, sessions: [] } } });
   await p.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.plan' }));
   const ms = p.locator('.module-screen');
   await ms.waitFor();
@@ -4164,6 +4165,20 @@ await step('practice tests: module screen rows, one pass without hints, score an
   await p.locator('.quiz-review .btn-primary').click();
   await p.locator('.test-done').waitFor();
   await shotP('tests-done-nl');
+  // The celebration (it was checked on the removed module check screen): the guide lit, the ring at the new value, one big moment.
+  if (!(await p.locator('.test-done .guide .g-top.on').count())) throw new Error('guide not lit on the done card');
+  if (await p.locator('.test-done .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 30 van 30 XP') throw new Error('ring not at the new value');
+  if (await p.locator('.test-done .celebrate-big').count() !== 1) throw new Error('not one big moment');
+  await shotP('flair-04-celebration-390');
+  await p.emulateMedia({ colorScheme: 'dark' });
+  await shotP('flair-04-celebration-390-dark');
+  await p.emulateMedia({ colorScheme: 'light' });
+  // Reduced motion: the end state is there at once.
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  const opacity = await p.locator('.test-done .guide .g-top').evaluate((e) => getComputedStyle(e).opacity);
+  if (opacity !== '1') throw new Error(`reduced motion: segment opacity ${opacity}`);
+  await p.screenshot({ path: `${out}/flair-04-celebration-390-reduced.png`, fullPage: true });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const rec = saved.courses.pm.tests['pm.plan/level/1'];
   if (!rec || rec.attempts !== 1 || rec.items.length < 4 || rec.items.some((id) => /#b\d+$/.test(id) && (saved.courseReviews || {})[`nl|${id}`])) throw new Error(`test record: ${JSON.stringify(rec)}`);
