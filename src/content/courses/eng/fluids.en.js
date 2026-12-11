@@ -102,12 +102,10 @@ export default {
       said: 'What engineers say: “Half the pressure drop in that skid is fittings. Before you buy a bigger pump, count the elbows and look at that globe valve.”',
       recall: [
         {
-          q: 'Water (density 1,000 kg/m³) flows at 1.5 m/s through 50 m of pipe with a 0.05 m bore. The friction factor f is 0.025. Using Darcy–Weisbach, what is the friction pressure drop, in bar?',
-          number: 0.28,
-          tolerance: 0.01,
-          unit: 'bar',
-          hint: 'Work out ρ × v² / 2 first, then multiply by f and by L / D; 100,000 Pa is 1 bar.',
-          why: 'ρ × v² / 2 = 1,000 × 1.5² / 2 = 1,125 Pa; L / D = 50 / 0.05 = 1,000; 0.025 × 1,000 × 1,125 = 28,125 Pa = 0.28 bar.',
+          q: 'Water flows through a pipe and the velocity doubles, with the same pipe and the same friction factor. What happens to the friction pressure drop?',
+          options: ['It doubles', 'It becomes four times larger', 'It becomes eight times larger', 'It rises by half'],
+          answer: 'It becomes four times larger',
+          why: 'The pressure drop contains v², so a doubled velocity makes it four times larger. Doubling the length would only double it.',
         },
         {
           q: 'A glucose syrup flows laminar through a pipe at a Reynolds number of 800. What is the friction factor f?',
@@ -185,12 +183,10 @@ export default {
           why: 'Flow = Kv × √Δp = 25 × √4 = 25 × 2 = 50 m³ per hour.',
         },
         {
-          q: 'A quick-closing valve stops water flowing at 1.5 m/s in a long steel line. Take density 1,000 kg/m³ and a wave speed of 1,200 m/s. Using Joukowsky, how large is the pressure surge, in bar?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'bar',
-          hint: 'Multiply density, wave speed and the change in velocity to get Pa; 100,000 Pa is 1 bar.',
-          why: '1,000 × 1,200 × 1.5 = 1,800,000 Pa = 18 bar.',
+          q: 'A quick-closing valve stops water in a long steel line. According to the Joukowsky equation, what makes the pressure surge larger?',
+          options: ['Closing the valve slowly instead of quickly', 'Switching from steel to plastic pipe', 'Stopping water that flows at a higher velocity', 'Stopping a lighter liquid than water'],
+          answer: 'Stopping water that flows at a higher velocity',
+          why: 'Surge = density × wave speed × change in velocity, so a larger velocity change gives a larger surge. Plastic pipe has a slower wave, a lighter liquid a lower density, and slow closing damps the surge.',
         },
         {
           q: 'In a pressure survey, a strainer shows 0.9 bar drop at design flow. Its datasheet gives 0.2 bar when clean. What do you conclude?',
@@ -260,12 +256,10 @@ export default {
           why: '(50 / 65)⁵ = 0.769⁵ = 0.269, so about 26.9% of the old drop.',
         },
         {
-          q: 'A line has 0.8 bar more friction drop than needed at 50 m³ per hour. The grid-to-water efficiency is 60% and it runs 8,000 hours a year. How much electricity does that extra drop cost, in kWh per year?',
-          number: 14815,
-          tolerance: 150,
-          unit: 'kWh',
-          hint: 'Pressure in Pa times flow in m³ per second gives watts; divide by the efficiency, then multiply by the hours.',
-          why: '80,000 Pa × 50 / 3,600 m³/s = 1,111 W; / 0.6 = 1,852 W; × 8,000 h = 14,815 kWh a year.',
+          q: 'A line has 0.8 bar more friction drop than needed at 50 m³ per hour. Besides the pressure drop and the flow, which two things do you need to estimate the yearly electricity cost of that extra drop?',
+          options: ['The efficiency from grid to water and the hours per year', 'The pipe length and the friction factor of the line', 'The Reynolds number and the roughness of the pipe wall', 'The purchase price of the pipe and of the pump'],
+          answer: 'The efficiency from grid to water and the hours per year',
+          why: 'Pressure drop × flow gives hydraulic watts. Dividing by the efficiency from grid to water (often 50 to 70%) gives electric watts, and multiplying by the running hours gives kWh a year.',
         },
         {
           q: 'Why does a rise in electricity prices shift the economic pipe diameter?',
@@ -553,12 +547,10 @@ export default {
           why: '15 / 25 = 0.60 = 60%.',
         },
         {
-          q: 'A pump draws 30 kW of electricity and delivers 150 m³ per hour. What is its specific pumping energy, in kWh per m³?',
-          number: 0.2,
-          tolerance: 0.005,
-          unit: 'kWh/m³',
-          hint: 'Take the energy used in one hour and divide it by the volume pumped in that hour.',
-          why: '30 kW × 1 hour = 30 kWh per hour; 30 / 150 = 0.2 kWh per m³.',
+          q: 'A pump has run for years at 30 kW and 150 m³ per hour. Now it still draws 30 kW but delivers only 120 m³ per hour. What does its specific pumping energy (kWh per m³) show?',
+          options: ['It has fallen: the pump uses less energy per hour', 'It has risen: the same energy now moves less water', 'It is unchanged, because the power drawn is the same', 'It has fallen: the lower flow means less friction in the system'],
+          answer: 'It has risen: the same energy now moves less water',
+          why: 'Specific pumping energy is the energy of an hour divided by the volume pumped in it. The same 30 kWh now moves 120 instead of 150 m³, so it rises from 0.20 to 0.25 kWh per m³: a drift worth investigating.',
         },
         {
           q: 'An impeller is trimmed 5% in diameter. Using the rules of thumb (power scales with diameter cubed for small trims), by about how much does power fall?',
@@ -628,12 +620,10 @@ export default {
           why: 'Q = U × A × ΔT = 0.8 × 50 × 60 = 2,400 W = 2.4 kW.',
         },
         {
-          q: 'A bare steam line of 25 m loses about 500 W per metre and runs 8,000 hours a year. Insulation cuts the loss by 90%. How much heat does insulation save, in kWh per year?',
-          number: 90000,
-          tolerance: 1000,
-          unit: 'kWh',
-          hint: 'Loss per metre times metres gives watts; times hours gives energy; insulation removes most of it.',
-          why: '25 × 500 W = 12,500 W = 12.5 kW; × 8,000 h = 100,000 kWh; 90% of that is 90,000 kWh a year.',
+          q: 'A bare steam line loses about 500 W per metre while it is hot, and insulation cuts that loss by about 90%. The line now runs 4,000 hours a year instead of 8,000. What happens to the yearly heat saving from insulating it?',
+          options: ['It halves: the saving is the avoided power times the running hours', 'It stays the same, since the loss per metre is the same', 'It falls by about 90%, the share that insulation removes', 'It rises, since a line that is off cools and heats up more often'],
+          answer: 'It halves: the saving is the avoided power times the running hours',
+          why: 'Energy saved = avoided power × running hours. Half the hours gives half the saving, whatever the loss per metre.',
         },
         {
           q: 'Which of these materials conducts heat worst?',
@@ -769,12 +759,10 @@ export default {
       said: 'What engineers say: “U is down a fifth since the last clean, and it’s the same plate pack. Don’t buy a chiller, plan a CIP.”',
       recall: [
         {
-          q: 'A counterflow exchanger has a temperature gap of 40 °C at one end and 10 °C at the other. What is the LMTD, in °C?',
-          number: 21.6,
-          tolerance: 0.2,
-          unit: '°C',
-          hint: 'Subtract the two end gaps, then divide by the natural log of their ratio.',
-          why: '(40 − 10) / ln(40 / 10) = 30 / 1.386 = 21.6 °C.',
+          q: 'A counterflow exchanger has a temperature gap of 40 °C at one end and 10 °C at the other. How does its LMTD compare with the simple average of 25 °C?',
+          options: ['Higher than 25 °C: the log mean leans toward the large gap', 'Lower than 25 °C: the log mean leans toward the small gap', 'Equal to 25 °C: the log mean is the simple average', 'Equal to 10 °C: the log mean follows the smallest gap'],
+          answer: 'Lower than 25 °C: the log mean leans toward the small gap',
+          why: 'LMTD = (40 − 10) / ln(40 / 10) = 30 / 1.386 = 21.6 °C. It lies below the simple average of 25 °C, as in the lesson’s example of 18.2 against 20.',
         },
         {
           q: 'An exchanger must transfer 500 kW. Expect U = 2,500 W per m² per °C and an LMTD of 20 °C. What area is needed, in m²?',
@@ -851,12 +839,10 @@ export default {
           why: '(68 − 5) / (75 − 5) = 63 / 70 = 0.90 = 90%.',
         },
         {
-          q: 'A pasteuriser heats 4 kg per second of milk (cp 3.9 kJ per kg per °C) from 5 °C to 75 °C with 90% regeneration. How much heat must the heater still supply, in kW?',
-          number: 109.2,
-          tolerance: 1,
-          unit: 'kW',
-          hint: 'Find the temperature after regeneration first; the heater supplies only the rest of the rise.',
-          why: 'After regeneration: 5 + 0.9 × 70 = 68 °C. Heater: 4 × 3.9 × (75 − 68) = 4 × 3.9 × 7 = 109.2 kW.',
+          q: 'A pasteuriser has 90% regeneration, raw milk at 5 °C and a pasteurisation temperature of 75 °C. Which part of the temperature rise does the heater still have to supply?',
+          options: ['The first 10% of the rise, from 5 to 12 °C', 'The last 10% of the rise, from 68 to 75 °C', '90% of the rise, from 5 to 68 °C', 'The full rise from 5 to 75 °C: regeneration does not change the heater load'],
+          answer: 'The last 10% of the rise, from 68 to 75 °C',
+          why: '90% regeneration covers 90% of the 70 °C rise, from 5 to 68 °C. The heater only supplies the last 10%, from 68 to 75 °C.',
         },
         {
           q: 'Why not clean a fouling heater as rarely as possible?',
@@ -988,12 +974,10 @@ export default {
       said: 'What engineers say: “That vacuum pump runs on tap water straight to the drain. Put it on the tower loop and stop paying twice.”',
       recall: [
         {
-          q: 'A cooling tower circulates 100 m³ of water per hour (100,000 kg) and cools it by 8 °C. Take cp 4.2 kJ per kg per °C and 2,400 kJ to evaporate 1 kg, and assume all the heat leaves by evaporation. How much water evaporates, in m³ per hour?',
-          number: 1.4,
-          tolerance: 0.05,
-          unit: 'm³/h',
-          hint: 'Heat removed per hour divided by the heat it takes to evaporate one kg gives kg per hour.',
-          why: '100,000 × 4.2 × 8 = 3,360,000 kJ per hour; / 2,400 = 1,400 kg per hour = 1.4 m³ per hour.',
+          q: 'A cooling tower cools its circulating water by 12 °C instead of 6 °C, at the same flow. What happens to the evaporation?',
+          options: ['It stays the same: it follows the flow, not the cooling', 'It doubles: twice the cooling, twice the heat to evaporate', 'It halves: a bigger range needs less water', 'It rises a little: most of the heat leaves with the air'],
+          answer: 'It doubles: twice the cooling, twice the heat to evaporate',
+          why: 'Evaporating 1 kg takes about 2,400 kJ, and a tower loses roughly 1% of its water per 6 °C of cooling. Twice the range removes twice the heat, so twice the water evaporates.',
         },
         {
           q: 'A cooling tower evaporates 3 m³ per hour and runs at 4 cycles of concentration. How much blowdown does it need, in m³ per hour?',
@@ -1064,12 +1048,10 @@ export default {
       said: 'What engineers say: “We drain half our condensate because one line might carry product. Put a conductivity probe on that line and bring the rest home.”',
       recall: [
         {
-          q: 'Making a tonne of steam takes 2,400 MJ of heat. Boiler efficiency is 80%, and natural gas holds 31.65 MJ per m³. How much gas does a tonne of steam need, in m³?',
-          number: 94.8,
-          tolerance: 1,
-          unit: 'm³',
-          hint: 'Divide the heat per tonne by the boiler efficiency, then by the energy in one m³ of gas.',
-          why: '2,400 / 0.80 = 3,000 MJ of gas; 3,000 / 31.65 = 94.8 m³.',
+          q: 'Which three numbers decide the gas cost of a tonne of steam from a gas-fired boiler?',
+          options: ['Steam pressure, pipe length and the number of traps', 'Heat added per kg, boiler efficiency and fuel price', 'Water price, chemicals used and discharge cost', 'Boiler size, running hours and the number of boilers'],
+          answer: 'Heat added per kg, boiler efficiency and fuel price',
+          why: 'The cost follows from the heat the water must gain (heat in the steam minus heat in the feed water), the boiler efficiency and the fuel price: about 2,445 MJ per tonne, or 2,780 MJ of gas at 88%.',
         },
         {
           q: 'A plant has 400 steam traps that nobody has tested for four years. Using the lower end of the DOE range of 15 to 30% failed, how many failed traps would you expect at least?',
@@ -1147,12 +1129,10 @@ export default {
           why: '60,000 × €0.15 = €9,000 a year; 18,000 / 9,000 = 2 years.',
         },
         {
-          q: 'A plant’s energy baseline is: energy = 120,000 kWh a month + 300 kWh per tonne. Next month it makes 1,500 tonnes. What energy use does the baseline expect, in kWh?',
-          number: 570000,
-          tolerance: 1000,
-          unit: 'kWh',
-          hint: 'Add the fixed part to the variable part: kWh per tonne times tonnes.',
-          why: '120,000 + 300 × 1,500 = 120,000 + 450,000 = 570,000 kWh.',
+          q: 'A plant fits its energy baseline as energy = fixed part + variable part × tonnes. A leak campaign removes compressed air leaks that ran all day, whatever the output. Which part of the baseline should drop?',
+          options: ['The variable part, the kWh per tonne', 'The fixed part, the base load', 'Both parts, by the same share', 'Neither: the saving shows in the total energy'],
+          answer: 'The fixed part, the base load',
+          why: 'Leaks run whatever the output, so they sit in the fixed part, the base load. A drop there is visible; a drop in total energy can be hidden by a busier month.',
         },
         {
           q: 'Which site falls under the Dutch energy-saving obligation?',
