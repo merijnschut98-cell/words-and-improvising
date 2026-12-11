@@ -1134,41 +1134,6 @@
         "vtt": "src/content/courses/films/pm.agile.kanban.en.vtt"
       }
     },
-    "pm.devops.pipeline": {
-      "poster": "src/content/courses/films/pm.devops.pipeline.jpg",
-      "nl": {
-        "dur": 330.8,
-        "bytes": 6067668,
-        "scenes": [
-          0,
-          27.74,
-          50.16,
-          81.77,
-          134,
-          172.74,
-          218.11,
-          259.22,
-          291.63
-        ],
-        "vtt": "src/content/courses/films/pm.devops.pipeline.nl.vtt"
-      },
-      "en": {
-        "dur": 334.6,
-        "bytes": 6125416,
-        "scenes": [
-          0,
-          29.26,
-          51.11,
-          84.24,
-          137.32,
-          176.58,
-          222.33,
-          262.82,
-          294.89
-        ],
-        "vtt": "src/content/courses/films/pm.devops.pipeline.en.vtt"
-      }
-    },
     "pm.agile.forecast": {
       "poster": "src/content/courses/films/pm.agile.forecast.jpg",
       "nl": {

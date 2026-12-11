@@ -80,8 +80,7 @@
     "pm.agile.board",
     "pm.agile.flowmetrics",
     "pm.agile.flowsteer",
-    "pm.agile.wip",
-    "pm.devops.fourkeys"
+    "pm.agile.wip"
   ],
   "films": [
     "eng.gridbasics.congestion",
@@ -116,8 +115,7 @@
     "eng.switchgear.devices",
     "eng.switchgear.protection",
     "pm.agile.forecast",
-    "pm.agile.kanban",
-    "pm.devops.pipeline"
+    "pm.agile.kanban"
   ],
   "startScenes": [
     "eng.gridbasics.congestion#3",

@@ -14,8 +14,7 @@
 // affine, so a step along x is a fixed screen vector). The whiteboard carries
 // shapes only, each layer its own cue group: the two camps and the wall (s1),
 // the version line with its commits (s2 to s5), one big batch against small
-// ones (s4, s8), the example's minutes (s5), four dials for the DORA metrics
-// and eight deployments (s6 to s9). The panel at the right gets one card per
+// ones (s4), the example's minutes (s5). The panel at the right gets one card per
 // scene, each block in its own cue group (o[key] goes into data-k "p_<key>"),
 // all text at 22 units (a video film); a card that needs more room turns a
 // page within its scene.
@@ -138,58 +137,7 @@ const STAGE = (() => {
     return o;
   }
 
-  // s6: DORA, its source; deployment frequency, production, change lead time
-  function s6(b, p) {
-    const o = { head: ['DORA', DIA] };
-    const A = page(b, p, 0, 2);
-    o.dora = op(A, box(54, 'DORA', ['DevOps Research', 'and Assessment', [tr('sinds 2014 elk jaar', 'since 2014, a yearly'), 'pm-mute'], [tr('enquête onder', 'survey of thousands'), 'pm-mute'], [tr('duizenden IT’ers', 'of IT professionals'), 'pm-mute']], b === 0));
-    if (b >= 1) o.book = op(A * at(b, p, 1), lines(254, [[tr('Accelerate, 2018:', 'Accelerate, 2018:'), 'pm-big'], ['Forsgren, Humble, Kim', ''], [tr('eind 2018: Google Cloud', 'late 2018: Google Cloud'), 'pm-mute'], [tr('State of DevOps-rapport', 'State of DevOps report'), 'pm-mute']]));
-    const B = page(b, p, 2, -1);
-    if (b >= 2) o.freq = op(B, box(54, tr('snelheid', 'speed'), [[tr('deployfrequentie', 'deployment frequency'), 'pm-big'], tr('hoe vaak in productie', 'how often to production'), [tr('bv. 3× per dag', 'e.g. 3× a day'), 'pm-mute'], [tr('of 1× per maand', 'or once a month'), 'pm-mute']], b === 2));
-    if (b >= 3) o.prodterm = op(at(b, p, 3), lines(232, [[tr('productie:', 'production:'), b === 3 ? 'pm-on' : 'pm-big'], [tr('de echte systemen', 'the real systems'), '']]));
-    if (b >= 4) o.lead = op(at(b, p, 4), box(272, tr('doorlooptijd', 'change lead time'), [tr('commit → productie', 'commit → production'), [tr('in handen van het team', 'in the team’s own hands'), 'pm-mute']], b === 4));
-    return o;
-  }
-
-  // s7: change fail rate, rolling back; recovery time and MTTR; the four keys
-  function s7(b, p) {
-    const o = { head: [tr('stabiliteit', 'stability'), DIA] };
-    const A = page(b, p, 0, 2);
-    o.fail = op(A, box(54, tr('stabiliteit', 'stability'), [[tr('faalpercentage', 'change fail rate'), 'pm-big'], tr('deploys die direct', 'deployments that need'), tr('ingrijpen vragen', 'immediate action')], b === 0));
-    if (b >= 1) o.roll = op(A * at(b, p, 1), lines(212, [[tr('← terugdraaien', '← roll back'), 'pm-on'], [tr('of een spoedreparatie', 'or an urgent fix'), '']]));
-    const B = page(b, p, 2, -1);
-    if (b >= 2) o.rec = op(B, box(54, tr('hersteltijd', 'recovery time'), [tr('na een mislukte deploy', 'after a failed deploy')], b === 2));
-    if (b >= 3) o.mttr = op(at(b, p, 3), lines(160, [[tr('tot 2023: MTTR', 'until 2023: MTTR'), 'pm-big'], ['mean time to restore', 'pm-mute'], [tr('nu: alleen door een', 'now: only failures'), ''], [tr('eigen wijziging', 'from your own change'), '']]));
-    if (b >= 4) o.keys = op(at(b, p, 4), box(270, tr('vier sleutels', 'the four keys'), [tr('top: alle vier goed', 'best: all four good'), [tr('snel én stabiel', 'fast and stable'), 'pm-on']], b === 4));
-    return o;
-  }
-
-  // s8: the Lean view of two metrics; "once a quarter"; the sharp question
-  function s8(b, p) {
-    const o = { head: [tr('in de praktijk', 'in practice'), DIA] };
-    const A = page(b, p, 0, 1);
-    o.leanv = op(A, box(54, tr('Lean-blik', 'Lean view'), [tr('doorlooptijd: als in', 'lead time: as in a'), tr('een waardestroom', 'value stream'), tr('faalpercentage: als', 'fail rate: like first'), tr('first pass yield,', 'pass yield,'), [tr('maar omgekeerd', 'but reversed'), 'pm-mute']], true));
-    const B = page(b, p, 1, -1);
-    if (b >= 1) o.quarter = op(B, box(54, tr('“1× per kwartaal”', '“once a quarter”'), [tr('DORA: vaak andersom', 'DORA: often reversed'), tr('grote deploys gaan', 'big, rare ones fail'), tr('vaker mis, herstel', 'more and take longer'), tr('duurt langer', 'to recover')], b === 1));
-    if (b >= 2) o.ask2 = op(at(b, p, 2), lines(236, [[tr('vraag:', 'ask:'), 'pm-mute'], [tr('hoe vaak in productie?', 'how often deployed?'), ''], [tr('hoe vaak ingrijpen?', 'how often step in?'), ''], [tr('niemand weet het?', 'nobody knows?'), 'pm-big'], [tr('→ nog niet gemeten', '→ not measured yet'), 'pm-on']]));
-    return o;
-  }
-
-  // s9: the confectionery plant's four numbers over four weeks
-  function s9(b, p) {
-    const o = { head: [tr('snoepfabriek', 'confectionery'), EX] };
-    const A = page(b, p, 0, 3);
-    const two = (y, name, val, hot) => lines(y, [[name, hot ? 'pm-on' : 'pm-big'], [val, '']]);
-    o.candy = op(A, lines(80, [[tr('ERP–MES-koppelingen', 'ERP–MES links'), b === 0 ? 'pm-on' : 'pm-big'], [tr('cijfers over 4 weken', 'numbers for 4 weeks'), 'pm-mute']]));
-    if (b >= 1) o.e1 = op(A * at(b, p, 1), two(150, tr('deployfrequentie', 'deployment frequency'), tr('8 / 4 = 2 per week', '8 / 4 = 2 a week'), b === 1));
-    if (b >= 2) o.e2 = op(A * at(b, p, 2), two(220, tr('doorlooptijd', 'change lead time'), tr('6 werkdagen', '6 working days'), b === 2) + txt(X0, 272, tr('wacht op testmoment', 'waits for a test slot'), 'pm-mute'));
-    const B = page(b, p, 3, -1);
-    if (b >= 3) o.e3 = op(B, two(80, tr('faalpercentage', 'change fail rate'), tr('2 / 8 = 25%', '2 / 8 = 25%'), b === 3)
-      + op(at(b, p, 3, 0.45, 0.65), two(150, tr('hersteltijd', 'recovery time'), tr('1 uur en 3 uur', '1 hour and 3 hours'), b === 3)));
-    if (b >= 4) o.e4 = op(at(b, p, 4), card(212, 98, 'pm-hot') + lines(240, [[tr('1 op de 4 gaat mis', '1 in 4 goes wrong'), 'pm-badt'], [tr('daar ligt de eerste', 'that is the first'), 'pm-on'], [tr('verbetering', 'improvement'), 'pm-on']], X0 + 4));
-    return o;
-  }
-  const CARDS = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
+  const CARDS = [s1, s2, s3, s4, s5];
 
   // ---------------------------------------------------------------- the belt
   // Lamp states: 0 idle, 1 running, 2 passed, 3 failed. The parcel's x in world
@@ -236,18 +184,6 @@ const STAGE = (() => {
       else if (b === 2) s = { x: lerp(ST[0], ST[1], span(p, 0.05, 0.3)), lamps: [2, 1, 0, 0, 0], show: 1, bad: false };
       else if (b === 3) s = { x: p < 0.45 ? lerp(ST[1], ST[2], span(p, 0.05, 0.25)) : lerp(ST[2], ST[3], span(p, 0.45, 0.65)), lamps: [2, 2, p < 0.45 ? 1 : 2, p < 0.45 ? 0 : 2, 0], show: 1, bad: false };
       else s = { x: ST[3], lamps: [2, 2, 2, 2, 0], show: 1, bad: false };
-    } else if (si === 5) {
-      if (b === 2) {
-        // deployments: two parcels' worth of trips to production in one beat
-        const q = (span(p, 0.05, 0.95) * 2) % 1;
-        s = { x: lerp(C.PX0, ST[4], q), lamps: allOk, show: 1, bad: false };
-      } else if (b === 4) s = { ...ride(p, 0, 4, 0.08, 0.9), show: 1, bad: false };
-      else s = { x: ST[4], lamps: allOk, show: 1, bad: false };
-    } else if (si === 6) {
-      if (b === 0) s = { x: lerp(ST[3], ST[4], span(p, 0.05, 0.3)), lamps: [2, 2, 2, 2, p > 0.35 ? 3 : 1], show: 1, bad: p > 0.35 };
-      else if (b === 1) s = { x: lerp(ST[4], ST[2], span(p, 0.15, 0.6)), lamps: [2, 2, 2, 2, p > 0.6 ? 2 : 3], show: 1, bad: p < 0.6 };
-      else if (b === 2) s = { x: ST[4], lamps: [2, 2, 2, 2, p < 0.5 ? 3 : 2], show: 1, bad: p < 0.5 };
-      else s = { x: ST[4], lamps: allOk, show: 1, bad: false };
     } else s = { x: ST[4], lamps: allOk, show: 1, bad: false };
     return s;
   }
@@ -257,16 +193,6 @@ const STAGE = (() => {
   const A = C.AREA;
   const UC = (A.u0 + A.u1) / 2;
   const VM = (A.v0 + A.v1) / 2;
-  const dial = (i, val, hot, show = 1) => {
-    const cx = A.u0 + 18 + i * 36;
-    const cy = A.v0 + 26;
-    const r = 13;
-    const ang = Math.PI * (1 - clamp(val, 0, 1));
-    const arc = `M${f1(cx - r)} ${f1(cy)}A${r} ${r} 0 0 1 ${f1(cx + r)} ${f1(cy)}`;
-    return op(show, path(arc, 'pm-loop') + path(`M${f1(cx - r)} ${f1(cy)}H${f1(cx + r)}`, 'pm-bdash')
-      + path(`M${f1(cx)} ${f1(cy)}l${f1(Math.cos(ang) * (r - 2))} ${f1(-Math.sin(ang) * (r - 2))}`, hot ? 'pm-redp' : 'pm-needle')
-      + `<circle class="pm-blk" cx="${f1(cx)}" cy="${f1(cy)}" r="1.6"/>`);
-  };
   function board(si, b, p) {
     const L = {};
     // s1: the two camps, the wall and the parcel over it; then one loop
@@ -295,12 +221,12 @@ const STAGE = (() => {
       if (n === 7 || newA > 0) s += op(newA, `<circle class="pm-blk" cx="${f1(A.u0 + 4 + 6 * 18)}" cy="${f1(vy)}" r="4"/>`);
       L.bGit = si === 1 ? op(b >= 1 ? 1 : span(p, 0.6, 0.9), s) : s;
     } else L.bGit = '';
-    // s4 b3 and s8 b2: one big batch against small ones
-    const batchA = si === 3 ? at(b, p, 2) * (b <= 2 ? 1 : 0.5) : si === 7 ? at(b, p, 1) : 0;
+    // s4 b3: one big batch against small ones
+    const batchA = si === 3 ? at(b, p, 2) * (b <= 2 ? 1 : 0.5) : 0;
     if (batchA > 0) {
       const y1 = A.v0 + 30;
       const y2 = A.v0 + 50;
-      let s = rect(A.u0 + 4, y1, 96, 12, si === 7 && b >= 1 ? 'pm-red' : 'pm-note', 1);
+      let s = rect(A.u0 + 4, y1, 96, 12, 'pm-note', 1);
       for (let i = 0; i < 8; i++) s += rect(A.u0 + 4 + i * 12, y2, 9, 12, 'pm-note', 0.8);
       L.bBatch = op(batchA, s);
     } else L.bBatch = '';
@@ -316,38 +242,9 @@ const STAGE = (() => {
       s += op(at(b, p, 4), path(`M${f1(u(0))} ${f1(vy - 6)}V${f1(vy - 10)}H${f1(u(15))}V${f1(vy - 6)}`, 'pm-loop'));
       L.bTime = s;
     } else L.bTime = '';
-    // s6 to s9: four dials (deployment frequency, lead time, fail rate, recovery)
-    // and, in s9, the eight deployments with the two that were rolled back
-    const M = { mFreq: '', mLead: '', mFail: '', mRec: '' };
-    if (si >= 5) {
-      let v = [0.5, 0.5, 0.5, 0.5];
-      let show = [1, 1, 1, 1];
-      const hot = [false, false, false, false];
-      if (si === 5) {
-        show = [b >= 2 ? 1 : 0.35, b >= 2 ? 1 : 0.35, 0.35, 0.35];
-        v = [b === 2 ? lerp(0.2, 0.8, span(p, 0.1, 0.8)) : b > 2 ? 0.8 : 0.5, b === 4 ? lerp(0.3, 0.7, span(p, 0.1, 0.8)) : 0.5, 0.5, 0.5];
-        if (b >= 4) show[1] = 1;
-      } else if (si === 6) {
-        show = [1, 1, 1, b >= 2 ? 1 : 0.6];
-        v = [0.8, 0.7, b === 0 ? lerp(0.6, 0.3, span(p, 0.2, 0.6)) : b < 4 ? 0.3 : lerp(0.3, 0.85, span(p, 0.1, 0.6)), b === 2 ? lerp(0.3, 0.75, span(p, 0.2, 0.7)) : b > 2 ? 0.75 : 0.5];
-        if (b === 4) v = [lerp(0.8, 0.9, span(p, 0.1, 0.6)), lerp(0.7, 0.88, span(p, 0.1, 0.6)), v[2], lerp(0.75, 0.9, span(p, 0.1, 0.6))];
-      } else if (si === 7) v = [0.85, 0.8, 0.8, 0.8];
-      else {
-        v = [b >= 1 ? 0.6 : 0.5, b >= 2 ? 0.3 : 0.5, b >= 3 ? 0.25 : 0.5, b >= 3 ? 0.6 : 0.5];
-        hot[2] = b >= 3;
-      }
-      ['mFreq', 'mLead', 'mFail', 'mRec'].forEach((k, i) => { M[k] = dial(i, v[i], hot[i], show[i]); });
-    }
-    Object.assign(L, M);
-    if (si === 8) {
-      const red = [2, 6];
-      let s = '';
-      for (let i = 0; i < 8; i++) s += op(at(b, p, 1, 0.05 + i * 0.06, 0.12 + i * 0.06), rect(A.u0 + 4 + i * 17, A.v1 - 18, 12, 12, b >= 3 && red.includes(i) ? 'pm-red' : 'pm-note', 1));
-      L.bDeploys = s;
-    } else L.bDeploys = '';
     return L;
   }
-  const LAYERS = ['bWall', 'bGit', 'bBatch', 'bTime', 'mFreq', 'mLead', 'mFail', 'mRec', 'bDeploys'];
+  const LAYERS = ['bWall', 'bGit', 'bBatch', 'bTime'];
 
   function render(si, u) {
     camera(si, u);

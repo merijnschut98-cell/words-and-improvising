@@ -339,7 +339,10 @@ export default {
     {
       id: 'pm.devops.fourkeys',
       gist: 'DORA measures four keys: deployment frequency and lead time for speed, change fail rate and recovery time for stability, and the best teams have both.',
-      film: 'pm.devops.pipeline',
+      pictures: [
+        { id: 'pm.devops.fourkeys.keys', after: 3, alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.' },
+        { id: 'pm.devops.fourkeys.plant', after: 'example', alt: 'The four numbers of a confectionery plant: 2 deployments a week, 6 working days lead time, 25% fail rate and recovery after 1 and 3 hours.' },
+      ],
       title: 'DORA: the four key metrics',
       pre: [
         {

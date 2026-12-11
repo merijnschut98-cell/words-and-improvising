@@ -339,7 +339,10 @@ export default {
     {
       id: 'pm.devops.fourkeys',
       gist: 'DORA meet vier sleutels: deployfrequentie en doorlooptijd voor snelheid, faalpercentage en hersteltijd voor stabiliteit, en bij de beste teams gaan ze samen.',
-      film: 'pm.devops.pipeline',
+      pictures: [
+        { id: 'pm.devops.fourkeys.keys', after: 3, alt: 'De vier sleutels in twee groepen: snelheid met deployfrequentie en doorlooptijd van een wijziging, stabiliteit met faalpercentage en hersteltijd na een mislukte deploy.' },
+        { id: 'pm.devops.fourkeys.plant', after: 'example', alt: 'Vier cijfers van een snoepfabriek: 2 deploys per week, 6 werkdagen doorlooptijd, 25% faalpercentage en herstel na 1 en 3 uur.' },
+      ],
       title: 'DORA: de vier sleutelmetingen',
       pre: [
         {

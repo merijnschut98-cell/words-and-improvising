@@ -1,8 +1,9 @@
 // Dev tool, not shipped. Builds the explainer film "Een commit door de
-// pipeline / A commit through the pipeline" for the Projects course:
-// pm.devops.pipeline (level 1 of the topic CI/CD-pipeline en testautomatisering)
-// and pm.devops.fourkeys (level 1 of the topic DORA-metingen), both in DevOps
-// en levering.
+// pipeline / A commit through the pipeline" for the Projects course: the own
+// film of pm.devops.pipeline (level 1 of the topic CI/CD-pipeline en
+// testautomatisering) in DevOps en levering. Since the film split (11 Dec, plan
+// docs/superpowers/plans/2026-12-11-film-split-design.md) it serves this one
+// lesson; pm.devops.fourkeys (DORA) is a text lesson with a picture.
 //
 //   node films/pm.devops.pipeline/build.mjs            build the page
 //   node films/pm.devops.pipeline/build.mjs --audit    build, then report pace, terms and word counts
@@ -12,23 +13,12 @@
 // will be rendered to video (Merijn, 2026-11-12: render every reviewed pm
 // film), so all stage and card text is 22 units (films/_kit/build-film.mjs).
 // Storyboard: docs/superpowers/plans/2026-11-07-v14-explainer-films.md, 3.9
-// (pm.devops.pipeline, P1, 120 s: CI/CD and test automation, DORA metrics; "a
-// change from commit to production in minutes; a red test, a rollback; the four
-// DORA meters"; provisional storyboard: commit, build, unit tests, integration
-// tests, deploy to staging, deploy to production, a failing test stops a bad
-// change, a rollback, the four DORA meters move). Storyboard drift: the plan's
-// 120 s are about 290 s in nine scenes, because a lesson with a film no longer
-// shows its worked example (v16 notes), so the film carries the teach text and
-// the example of both lessons: the pipeline (s1 to s5) and the four DORA
-// metrics (s6 to s9). The storyboard's beats are there: commit to the test
-// environment and production in minutes (s2 b1, s3, s5), the red test that
-// stops a bad change (s3 b5, s4 b2), a rollback (s7 b2, as the fourkeys lesson
-// names it: "terugdraaien"; s9 b4), the four meters moving (s6, s7, s9). Unit
-// and integration tests are pm.devops.tests (level 2: its own terms, the test
-// pyramid, flaky tests) and are not served, so the film says "automatische
-// tests" as pm.devops.pipeline does; staging is the lesson's "testomgeving".
-// The rollback lesson (pm.devops.rollback, level 4 of release management, with
-// roll forward, expand-contract and flag debt) is not served either.
+// (a change from commit to production in minutes; a red test stops a bad
+// change). The film carries the teach text and the worked example of the
+// lesson (s1 to s5): a lesson with a film no longer shows its worked example
+// (v16 notes). Unit and integration tests are pm.devops.tests (level 2) and are
+// not served, so the film says "automatische tests"; staging is the lesson's
+// "testomgeving". The rollback lesson (level 4) is not served either.
 //
 // Checklist (lesson point: scene and beat; "card" = on the card only, not
 // spoken, on screen at least 4 s; every card stays up for the rest of its page):
@@ -70,58 +60,14 @@
 //     b3); 09:12 the artefact, version 4.7.1, stored; 09:15 on the test
 //     environment, quality prints a test label (s5 b4); total 15 minutes from
 //     commit to test environment, without one manual step (s5 b5)
-//   fourkeys teach 1: DORA, DevOps Research and Assessment, a research
-//     programme surveying thousands of IT professionals yearly since 2014 (s6
-//     b1); Nicole Forsgren, Jez Humble and Gene Kim summed up the first years in
-//     Accelerate (2018); since late 2018 part of Google Cloud; the yearly State
-//     of DevOps report, best known for a few metrics of how well a team
-//     delivers software (s6 b2; the report's name also on the card)
-//   fourkeys teach 2: two metrics about speed: deployment frequency, how often a
-//     team puts a new version into production; three times a day, or once a
-//     month (s6 b3); production, the real systems users use (s6 b4); change
-//     lead time, from a commit, a saved change in version control, until it runs
-//     in production: the part of the chain the team controls (s6 b5)
-//   fourkeys teach 3: two metrics about stability: change fail rate, the share
-//     of deployments needing immediate intervention (s7 b1), for example
-//     rolling back or an urgent fix (s7 b2); failed deployment recovery time,
-//     how long to recover when a deployment goes wrong (s7 b3); until 2023 MTTR
-//     (mean time to restore); DORA narrowed it to failures from the team's own
-//     change, not a power cut in the data centre (s7 b4)
-//   fourkeys teach 4: together often called the four keys; the best teams score
-//     well on all four; speed and stability not a trade-off but together,
-//     because small changes are easier to test and recover (s7 b5); for a Lean
-//     consultant lead time resembles lead time in a value stream, change fail
-//     rate first pass yield, the share right first time, but reversed (s8 b1)
-//   fourkeys teach 5: "we deploy only once a quarter, then less goes wrong";
-//     DORA shows the reverse: rare big deployments fail more often and recover
-//     slower (s8 b2); the sharp question: how often do you put something into
-//     production, how often must you step in straight afterwards; nobody knows,
-//     then nothing is measured yet (s8 b3)
-//   fourkeys example: a confectionery plant's IT team builds links between ERP
-//     and MES; you collect the numbers for the last 4 weeks (s9 b1); 8
-//     deployments in 4 weeks, 8 / 4 = 2 per week (s9 b2); a typical change in
-//     production 6 working days after the commit, mostly waiting for a weekly
-//     test slot (s9 b3); 2 of the 8 rolled back at once, 2 / 8 = 25 %; the two
-//     recovered after 1 and 3 hours (s9 b4); conclusion: fairly often, but one
-//     in four goes wrong; that is where the first improvement lies (s9 b5)
 //   Not in the film: the lessons' pre and recall questions, their "said"
 //   lines, situations and sayIt (practice, not teach text).
 //
-// Facts checked (2026-11-13), credited only as the lessons do: Patrick Debois
+// Facts checked (2026-11-13), credited only as the lesson does: Patrick Debois
 // organised the first DevOpsDays in Ghent in October 2009, where the word
 // DevOps took hold. Jidoka is one of the two pillars of the Toyota Production
-// System (stop at an abnormality). DORA: the State of DevOps research led by
-// Nicole Forsgren with Jez Humble and Gene Kim from 2014; their book Accelerate
-// (IT Revolution, 2018) sums up the 2014 to 2017 surveys; Google Cloud acquired
-// DORA in December 2018. The four key metrics: deployment frequency, lead time
-// for changes, change failure rate (DORA now writes "change fail rate") and
-// time to restore service, which Accelerate called mean time to restore (MTTR);
-// the 2023 report renamed and narrowed it to failed deployment recovery time,
-// recovery from a failure caused by a change (dora.dev, "A history of DORA's
-// software delivery metrics"). The film follows the lessons' names (the newer
-// ones) and states nothing about the 2024 change (a fifth metric), which the
-// lesson does not name. The dairy and the confectionery numbers are the
-// lessons' own illustrations.
+// System (stop at an abnormality). The dairy numbers are the lesson's own
+// illustration.
 //
 // The drawing is the shared pm world (films/_pm/world.mjs, read-only here): a
 // project room with a whiteboard on the back wall that carries shapes only (no
@@ -138,7 +84,7 @@
 //
 // Focus (strictFocus): every beat names the block it explains. Each block of
 // the panel is its own cue group (CUES below), and so are the people, the
-// belt, the parcel, each station and each layer of the board (each dial too).
+// belt, the parcel, each station and each layer of the board.
 //
 // The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it
 // lives somewhere else on your machine.
@@ -166,7 +112,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // fails if one drifts); the {n:...} numbers are then checked against the Dutch
 // lesson text by defineFilm.
 const PL = 'pm.devops.pipeline';
-const FK = 'pm.devops.fourkeys';
 const lessons = await allLessons();
 const FAILS = [];
 const assert = (ok, what) => { if (!ok) FAILS.push(what); };
@@ -188,34 +133,12 @@ says(PL, ['Vroeger waren er in IT twee kampen', 'Ontwikkelaars (development) bou
   '09:00 De ontwikkelaar doet een commit met de uitleg “datum op etiket groter”', '09:01 De pipeline start: de build duurt 3 minuten',
   '09:04 De automatische tests draaien 8 minuten en controleren onder andere dat de datum nog in het juiste formaat staat', '09:12 Het artefact, versie 4.7.1, wordt bewaard',
   '09:15 Het staat op de testomgeving; de kwaliteitsafdeling print een proefetiket', 'Totaal: 15 minuten van commit tot testomgeving, zonder één handmatige stap']);
-says(FK, ['DORA staat voor DevOps Research and Assessment: een onderzoeksprogramma dat sinds 2014 jaarlijks duizenden IT-professionals ondervraagt',
-  'Nicole Forsgren, Jez Humble en Gene Kim vatten de eerste jaren samen in het boek Accelerate (2018)', 'Sinds eind 2018 hoort DORA bij Google Cloud',
-  'De jaarlijkse uitkomst heet het State of DevOps-rapport', 'een paar metingen die laten zien hoe goed een team software levert',
-  'Twee metingen gaan over snelheid', 'hoe vaak een team een nieuwe versie in productie zet, de echte systemen die gebruikers gebruiken', 'drie keer per dag, of één keer per maand',
-  'hoe lang het duurt van een commit, een opgeslagen wijziging in versiebeheer, tot die wijziging in productie draait. Dat is het deel van de keten dat het team zelf in de hand heeft',
-  'Twee metingen gaan over stabiliteit', 'het aandeel van de deploys dat direct ingrijpen nodig heeft, bijvoorbeeld terugdraaien of een spoedreparatie',
-  'hoe lang het duurt om te herstellen als een deploy misgaat', 'Tot 2023 heette die meting MTTR (mean time to restore); DORA beperkte hem toen tot storingen door een eigen wijziging, niet door bijvoorbeeld een stroomstoring in het datacenter',
-  'Samen heten ze vaak de vier sleutels (four keys)', 'de beste teams scoren op alle vier goed', 'Snelheid en stabiliteit zijn geen ruil, maar gaan samen, omdat kleine wijzigingen makkelijker te testen en te herstellen zijn',
-  'de doorlooptijd lijkt op doorlooptijd in een waardestroom, en het faalpercentage op first pass yield, het deel dat in één keer goed is, maar dan omgekeerd',
-  '“Wij deployen maar één keer per kwartaal, want dan gaat er minder mis.”', 'zeldzame, grote deploys gaan vaker mis en herstellen duurt langer',
-  '“Hoe vaak zetten jullie iets in productie, en hoe vaak moet je daarna direct ingrijpen?” Weet niemand het antwoord, dan wordt er nog niet gemeten',
-  'Het IT-team van een snoepfabriek bouwt koppelingen tussen ERP en MES', 'cijfers over de afgelopen 4 weken', '8 deploys in 4 weken, dus 8 / 4 = 2 per week',
-  'een typische wijziging staat 6 werkdagen na de commit in productie, vooral omdat hij wacht op een wekelijks testmoment',
-  '2 van de 8 deploys moesten direct worden teruggedraaid. 2 / 8 = 25%', 'de twee mislukte deploys waren na 1 uur en na 3 uur hersteld',
-  'het team levert redelijk vaak, maar één op de vier deploys gaat mis. Daar ligt de eerste verbetering']);
 says(PL, ['Patrick Debois organised the first DevOpsDays in Ghent, Belgium', 'Stopping at a fault is jidoka', 'Total: 15 minutes from commit to test environment, without a single manual step'], 'en');
-says(FK, ['Nicole Forsgren, Jez Humble and Gene Kim summed up the first years in the book Accelerate (2018)', 'Until 2023 this metric was called MTTR (mean time to restore)',
-  'change fail rate resembles first pass yield, the share that is right first time, but reversed', '2 / 8 = 25%'], 'en');
 assert(lessons.nl.get(PL).terms.map((t) => t.term).join() === 'DevOps,Pipeline,Versiebeheer,Commit,Build,Artefact', 'the six terms of pipeline');
-assert(lessons.nl.get(FK).terms.map((t) => t.term).join() === 'DORA,Deployfrequentie,Doorlooptijd van een wijziging,Faalpercentage van wijzigingen,Hersteltijd na een mislukte deploy,Productie', 'the six terms of fourkeys');
-for (const id of [PL, FK]) for (const lang of ['nl', 'en']) assert(!lessons[lang].get(id).film || lessons[lang].get(id).film === 'pm.devops.pipeline', `no other film is wired to ${id}`);
 // the dairy label: commit at 09:00, start 09:01, build 3, tests 8, stored 09:12, test environment 09:15
 const MIN = { start: 1, build: 1 + 3, tests: 1 + 3 + 8, env: 15 };
 assert(MIN.build === 4 && MIN.tests === 12, 'build ends 09:04, tests end 09:12');
 assert(MIN.env - 0 === 15, '15 minutes from commit to test environment');
-// the confectionery plant: four weeks
-assert(8 / 4 === 2, '8 deployments in 4 weeks: 2 a week');
-assert(2 / 8 === 0.25, '2 of 8 rolled back: 25 percent');
 if (FAILS.length) throw new Error(`model:\n  ${FAILS.join('\n  ')}`);
 
 // ---------------------------------------------------------------- the world
@@ -231,12 +154,11 @@ const cueG = (name, body) => `<g data-cue="${name}">${body}</g>`;
 const r1 = (v) => Math.round(v * 10) / 10;
 
 // the whiteboard: each layer its own cue group, drawn by stage.js in the board's
-// face plane (u = x, v = -z); the four dials sit inside one group, bMeters
+// face plane (u = x, v = -z); 
 const BOARD = w.board({ x0: 40, x1: 200, z0: 112, z1: 208 });
 const BA = BOARD.area;
-const DIALS = ['mFreq', 'mLead', 'mFail', 'mRec'];
-const LAYERS = ['bWall', 'bGit', 'bBatch', 'bTime', 'bDeploys'];
-const boardLayers = `<g transform="${BOARD.face}">${LAYERS.map((c) => cueG(c, g(c, ''))).join('')}${cueG('bMeters', DIALS.map((c) => cueG(c, g(c, ''))).join(''))}</g>`;
+const LAYERS = ['bWall', 'bGit', 'bBatch', 'bTime'];
+const boardLayers = `<g transform="${BOARD.face}">${LAYERS.map((c) => cueG(c, g(c, ''))).join('')}</g>`;
 const AREA = { u0: r1(BA.x0 + 6), u1: r1(BA.x1 - 6), v0: r1(-BA.z1 + 6), v1: r1(-BA.z0 - 6) };
 
 // the conveyor: a long table, a belt in front, five stations behind it
@@ -291,7 +213,7 @@ const world = [
   cueG('parcel', g('parcel', parcel, ' class="pm-parcel"')),
   w.cup(236, 166, TZ),
 ].join('');
-for (const r of ['jij', 'dev', 'ops', 'board', 'belt', 'parcel', 'bMeters', ...STATIONS, ...LAYERS, ...DIALS]) assert(world.includes(`data-cue="${r}"`), `${r} is a cue group`);
+for (const r of ['jij', 'dev', 'ops', 'board', 'belt', 'parcel', ...STATIONS, ...LAYERS]) assert(world.includes(`data-cue="${r}"`), `${r} is a cue group`);
 if (FAILS.length) throw new Error(`model:\n  ${FAILS.join('\n  ')}`);
 
 // ---------------------------------------------------------------- the panel (stage space)
@@ -303,11 +225,7 @@ const CUES = ['camps', 'wall', 'devops', 'origin',
   'pipe', 'vc', 'commit',
   'build', 'tests', 'art', 'install', 'red',
   'std', 'jidoka', 'batch', 'cicd', 'notsw', 'ask',
-  'dairy', 't1', 't2', 't3', 't4',
-  'dora', 'book', 'freq', 'prodterm', 'lead',
-  'fail', 'roll', 'rec', 'mttr', 'keys',
-  'leanv', 'quarter', 'ask2',
-  'candy', 'e1', 'e2', 'e3', 'e4'];
+  'dairy', 't1', 't2', 't3', 't4'];
 const hud = g('panel', `<rect class="pm-panel" x="${PX}" y="12" width="${PW}" height="376" rx="10"/>`
   + g('pHead', '') + CUES.map((c) => cueG(c, g(`p_${c}`, ''))).join(''));
 // Static paths with relative line-tos (the helper of pm.land.handover and
@@ -370,10 +288,6 @@ const CAM = [
   { from: TCAM(1.38), to: TCAM(1.5) },
   { from: [160, 205, 1.05], to: TCAM(1.3) },
   { from: TCAM(1.42), to: TCAM(1.3) },
-  { from: TCAM(1.15), to: BCAM(1.2) },
-  { from: TCAM(1.3), to: BCAM(1.2) },
-  { from: BCAM(1.15), to: [160, 205, 1] },
-  { from: [160, 205, 1.05], to: BCAM(1.2) },
 ];
 
 // ---------------------------------------------------------------- the film
@@ -382,67 +296,43 @@ const sc = (id, lesson, level, title, beats) => ({ id, lesson, level, still: 0.9
 const spec = {
   id: 'pm.devops.pipeline',
   title: { nl: 'Een commit door de pipeline', en: 'A commit through the pipeline' },
-  lessons: [PL, FK],
+  lessons: [PL],
   strictFocus: true,
+  // the film is the lesson's own and new in this shape: every scene and the whole stage get the narration guard and the label fit
+  checkScope: { scenes: ['s1', 's2', 's3', 's4', 's5'], stageFns: ['s1', 's2', 's3', 's4', 's5', 'board', 'render'] },
   scenes: [
     sc('s1', PL, 1, { nl: 'Twee kampen, één team', en: 'Two camps, one team' }, [
-      { nl: 'Vroeger twee kampen: ontwikkelaars bouwen, beheerders houden alles draaiend.', en: 'There used to be two camps: developers build, operators keep things running.', focus: ['camps', 'dev', 'ops'] },
-      { nl: 'De een wil veranderen, de ander rust. Code werd over de muur gegooid.', en: 'One wants change, the other calm. Code was thrown over the wall.', focus: ['wall', 'bWall'] },
-      { nl: '{t:DevOps|DevOps}: één team bouwt én draait, en automatiseert wat vaak terugkomt.', en: '{t:DevOps|DevOps}: one team builds and runs, and automates what recurs.', cue: { DevOps: 'devops' }, focus: ['devops', 'bWall'] },
-      { nl: 'Het woord ontstond rond 2009: Patrick Debois organiseerde de eerste DevOpsDays in Gent.', en: 'The word appeared around 2009: Patrick Debois organised the first DevOpsDays in Ghent.', focus: 'origin' },
+      { nl: 'Vroeger twee kampen: ontwikkelaars bouwen, beheerders houden alles draaiend.', en: 'There used to be two camps: developers build, operators keep things running.', focus: ['camps', 'dev', 'ops'], points: ['t1.1'] },
+      { nl: 'De een wil veranderen, de ander rust. Code werd over de muur gegooid.', en: 'One wants change, the other calm. Code was thrown over the wall.', focus: ['wall', 'bWall'], points: ['t1.1'] },
+      { nl: '{t:DevOps|DevOps}: één team bouwt én draait, en automatiseert wat vaak terugkomt.', en: '{t:DevOps|DevOps}: one team builds and runs, and automates what recurs.', cue: { DevOps: 'devops' }, focus: ['devops', 'bWall'], points: ['t1.1'] },
+      { nl: 'Het woord ontstond rond 2009: Patrick Debois organiseerde de eerste DevOpsDays in Gent.', en: 'The word appeared around 2009: Patrick Debois organised the first DevOpsDays in Ghent.', focus: 'origin', points: ['t1.2'] },
     ]),
     sc('s2', PL, 1, { nl: 'De lopende band', en: 'The conveyor' }, [
-      { nl: 'Het hart: de {t:Pipeline|pipeline}, een automatische lopende band van ontwikkelaar tot gebruiker.', en: 'The heart: the {t:Pipeline|pipeline}, an automated conveyor from developer to user.', cue: { Pipeline: 'pipe' }, focus: ['pipe', 'belt'] },
-      { nl: '{t:Versiebeheer|Versiebeheer}, meestal Git: elke versie bewaard, en wie wat veranderde.', en: '{t:Version control|Version control}, usually Git: every version kept, and who changed what.', cue: { Versiebeheer: 'vc' }, focus: ['vc', 'bGit'] },
-      { nl: 'Een {t:Commit|commit}: een pakketje veranderingen met een korte uitleg.', en: 'A {t:Commit|commit}: a small package of changes with a short explanation.', cue: { Commit: 'commit' }, focus: ['commit', 'parcel', 'dev'] },
+      { nl: 'Het hart: de {t:Pipeline|pipeline}, een automatische lopende band van ontwikkelaar tot gebruiker.', en: 'The heart: the {t:Pipeline|pipeline}, an automated conveyor from developer to user.', cue: { Pipeline: 'pipe' }, focus: ['pipe', 'belt'], points: ['t2.1'] },
+      { nl: '{t:Versiebeheer|Versiebeheer}, meestal Git: elke versie bewaard, en wie wat veranderde.', en: '{t:Version control|Version control}, usually Git: every version kept, and who changed what.', cue: { Versiebeheer: 'vc' }, focus: ['vc', 'bGit'], points: ['t2.2'] },
+      { nl: 'Een {t:Commit|commit}: een pakketje veranderingen met een korte uitleg.', en: 'A {t:Commit|commit}: a small package of changes with a short explanation.', cue: { Commit: 'commit' }, focus: ['commit', 'parcel', 'dev'], points: ['t2.2'] },
     ]),
     sc('s3', PL, 1, { nl: 'Vier stappen, en stop bij rood', en: 'Four steps, and stop at red' }, [
-      { nl: 'Na een commit start de band vanzelf. Stap 1, de {t:Build|build}: code wordt iets wat draait.', en: 'After a commit the conveyor starts itself. Step 1, the {t:Build|build}: code becomes something that runs.', cue: { Build: 'build' }, focus: ['build', 'stBuild', 'parcel'] },
-      { nl: 'Stap 2: automatische tests controleren of alles nog werkt.', en: 'Step 2: automated tests check that everything still works.', focus: ['tests', 'stTest'] },
-      { nl: 'Stap 3: het {t:Artefact|artefact}, een vast pakket dat niet meer verandert.', en: 'Step 3: the {t:Artefact|artefact}, a fixed package that no longer changes.', cue: { Artefact: 'art' }, focus: ['art', 'stArt'] },
-      { nl: 'Stap 4: installeren op een testomgeving, later op de echte systemen.', en: 'Step 4: install on a test environment, later on the real systems.', focus: ['install', 'stEnv', 'stProd'] },
-      { nl: 'Faalt een stap, zoals een rode test, dan stopt de band en krijgt het team direct een melding.', en: 'If a step fails, like a red test, the conveyor stops and the team is told at once.', focus: ['red', 'stTest', 'dev'] },
+      { nl: 'Na een commit start de band vanzelf. Stap 1, de {t:Build|build}: code wordt iets wat draait.', en: 'After a commit the conveyor starts itself. Step 1, the {t:Build|build}: code becomes something that runs.', cue: { Build: 'build' }, focus: ['build', 'stBuild', 'parcel'], points: ['t3.1'] },
+      { nl: 'Stap 2: automatische tests controleren of alles nog werkt.', en: 'Step 2: automated tests check that everything still works.', focus: ['tests', 'stTest'], points: ['t3.1'] },
+      { nl: 'Stap 3: het {t:Artefact|artefact}, een vast pakket dat niet meer verandert.', en: 'Step 3: the {t:Artefact|artefact}, a fixed package that no longer changes.', cue: { Artefact: 'art' }, focus: ['art', 'stArt'], points: ['t3.2'] },
+      { nl: 'Stap 4: installeren op een testomgeving, later op de echte systemen.', en: 'Step 4: install on a test environment, later on the real systems.', focus: ['install', 'stEnv', 'stProd'], points: ['t3.2'] },
+      { nl: 'Faalt een stap, zoals een rode test, dan stopt de band en krijgt het team direct een melding.', en: 'If a step fails, like a red test, the conveyor stops and the team is told at once.', focus: ['red', 'stTest', 'dev'], points: ['t3.2'] },
     ]),
     sc('s4', PL, 1, { nl: 'Lean-blik, en de fabriek', en: 'The Lean view, and the factory' }, [
-      { nl: 'Een pipeline werkt als standaardwerk voor software: dezelfde route, een voorspelbare uitkomst.', en: 'A pipeline works like standard work for software: the same route, a predictable outcome.', focus: ['std', 'belt'] },
-      { nl: 'Stoppen bij een fout is jidoka: de machine stopt, je geeft geen fouten door.', en: 'Stopping at a fault is jidoka: the machine stops, faults are not passed on.', focus: ['jidoka', 'stTest'] },
-      { nl: 'Kleine commits lijken op kleine series: minder tussenvoorraad, sneller zien wat fout gaat.', en: 'Small commits are like small batches: less work in between, faults seen sooner.', focus: ['batch', 'bBatch'] },
-      { nl: 'In offertes heet dit vaak CI/CD: continuous integration en continuous delivery.', en: 'In proposals this is often called CI/CD: continuous integration and continuous delivery.', focus: ['cicd', 'belt'] },
-      { nl: '“Wij zijn geen softwarebedrijf.” Maar MES, etiketsoftware en ERP-koppelingen veranderen steeds.', en: '“We are not a software company.” But the MES, label software and ERP links keep changing.', focus: ['notsw', 'stProd', 'ops'] },
-      { nl: 'Vraag: hoe komt een wijziging nu op de vloer, en welke stappen gaan met de hand?', en: 'Ask: how does a change reach the floor today, and which steps are manual?', focus: ['ask', 'jij'] },
+      { nl: 'Een pipeline werkt als standaardwerk voor software: dezelfde route, een voorspelbare uitkomst.', en: 'A pipeline works like standard work for software: the same route, a predictable outcome.', focus: ['std', 'belt'], points: ['t4.1'] },
+      { nl: 'Stoppen bij een fout is jidoka: de machine stopt, je geeft geen fouten door.', en: 'Stopping at a fault is jidoka: the machine stops, faults are not passed on.', focus: ['jidoka', 'stTest'], points: ['t4.1'] },
+      { nl: 'Kleine commits lijken op kleine series: minder tussenvoorraad, sneller zien wat fout gaat.', en: 'Small commits are like small batches: less work in between, faults seen sooner.', focus: ['batch', 'bBatch'], points: ['t4.1'] },
+      { nl: 'In offertes heet dit vaak CI/CD: continuous integration en continuous delivery.', en: 'In proposals this is often called CI/CD: continuous integration and continuous delivery.', focus: ['cicd', 'belt'], points: ['t4.2'] },
+      { nl: '“Wij zijn geen softwarebedrijf.” Maar MES, etiketsoftware en ERP-koppelingen veranderen steeds.', en: '“We are not a software company.” But the MES, label software and ERP links keep changing.', focus: ['notsw', 'stProd', 'ops'], points: ['t5.1'] },
+      { nl: 'Vraag: hoe komt een wijziging nu op de vloer, en welke stappen gaan met de hand?', en: 'Ask: how does a change reach the floor today, and which steps are manual?', focus: ['ask', 'jij'], points: ['t5.2'] },
     ]),
     sc('s5', PL, 1, { nl: 'Voorbeeld: het etiket', en: 'Example: the label' }, [
-      { nl: 'Een zuivelfabriek: de houdbaarheidsdatum op het etiket moet groter.', en: 'A dairy plant: the best-before date on the label must be larger.', focus: ['dairy', 'dev'] },
-      { nl: '09:00 commit: “datum op etiket groter”. 09:01 de build, {n:3} minuten.', en: '09:00 commit: “larger date on label”. 09:01 the build, {n:3} minutes.', focus: ['t1', 'stBuild', 'parcel'] },
-      { nl: '09:04 de tests, {n:8} minuten: staat de datum nog in het juiste formaat?', en: '09:04 the tests, {n:8} minutes: is the date still in the right format?', focus: ['t2', 'stTest'] },
-      { nl: '09:12 het artefact, versie 4.7.1, bewaard. 09:15 op de testomgeving: een proefetiket.', en: '09:12 the artefact, version 4.7.1, stored. 09:15 on the test environment: a test label.', focus: ['t3', 'stArt', 'stEnv'] },
-      { nl: 'Totaal: {n:15} minuten van commit tot testomgeving, zonder één handmatige stap.', en: 'Total: {n:15} minutes from commit to test environment, without a single manual step.', focus: ['t4', 'bTime'] },
-    ]),
-    sc('s6', FK, 1, { nl: 'DORA en snelheid', en: 'DORA and speed' }, [
-      { nl: '{t:DORA|DORA}: DevOps Research and Assessment. Sinds 2014 elk jaar een grote enquête.', en: '{t:DORA|DORA}: DevOps Research and Assessment. Since 2014 a large survey every year.', cue: { DORA: 'dora' }, focus: ['dora', 'bMeters'] },
-      { nl: 'Forsgren, Humble en Kim: het boek Accelerate, 2018. Sinds eind 2018 hoort DORA bij Google Cloud.', en: 'Forsgren, Humble and Kim: the book Accelerate, 2018. Since late 2018 DORA has been part of Google Cloud.', focus: 'book' },
-      { nl: 'Snelheid: de {t:Deployfrequentie|deployfrequentie}, hoe vaak een nieuwe versie live gaat.', en: 'Speed: {t:Deployment frequency|deployment frequency}, how often a new version goes live.', cue: { Deployfrequentie: 'freq' }, focus: ['freq', 'mFreq', 'parcel'] },
-      { nl: 'Live betekent in {t:Productie|productie}: de echte systemen die gebruikers gebruiken.', en: 'Live means in {t:Production|production}: the real systems that users use.', cue: { Productie: 'stProd' }, focus: 'prodterm' },
-      { nl: '{t:Doorlooptijd van een wijziging|Doorlooptijd van een wijziging}: van commit tot in productie.', en: '{t:Change lead time|Change lead time}: from commit until it runs in production.', cue: { 'Doorlooptijd van een wijziging': 'lead' }, focus: ['lead', 'mLead', 'belt'] },
-    ]),
-    sc('s7', FK, 1, { nl: 'Stabiliteit, en de vier samen', en: 'Stability, and all four together' }, [
-      { nl: 'Stabiliteit: het {t:Faalpercentage van wijzigingen|faalpercentage van wijzigingen}.', en: 'Stability: the {t:Change fail rate|change fail rate}, the share of deployments that need intervention.', cue: { 'Faalpercentage van wijzigingen': 'fail' }, focus: ['fail', 'mFail', 'stProd'] },
-      { nl: 'Dat zijn deploys die direct ingrijpen vragen: terugdraaien, of een spoedreparatie.', en: 'That means action at once: a rollback, or an urgent fix.', focus: ['roll', 'parcel', 'stProd'] },
-      { nl: 'De {t:Hersteltijd na een mislukte deploy|hersteltijd na een mislukte deploy}: hoe lang herstellen duurt.', en: 'The {t:Failed deployment recovery time|failed deployment recovery time}: how long recovery takes.', cue: { 'Hersteltijd na een mislukte deploy': 'rec' }, focus: ['rec', 'mRec', 'stProd'] },
-      { nl: 'Tot 2023 heette die MTTR; nu telt alleen een storing door een eigen wijziging.', en: 'Until 2023 it was called MTTR; now only a failure from the team’s own change counts.', focus: ['mttr', 'mRec'] },
-      { nl: 'De vier sleutels: de beste teams scoren op alle vier goed. Snel en stabiel gaan samen.', en: 'The four keys: the best teams score well on all four. Fast and stable go together.', focus: ['keys', 'bMeters'] },
-    ]),
-    sc('s8', FK, 1, { nl: 'Lean-blik en de praktijk', en: 'The Lean view and practice' }, [
-      { nl: 'Doorlooptijd als in een waardestroom; het faalpercentage als first pass yield, omgekeerd.', en: 'Lead time as in a value stream; the fail rate as first pass yield, reversed.', focus: ['leanv', 'mLead', 'mFail'] },
-      { nl: '“Eén keer per kwartaal, dan gaat er minder mis.” DORA: vaak juist andersom.', en: '“Once a quarter, then less goes wrong.” DORA: often the other way round.', focus: ['quarter', 'bBatch'] },
-      { nl: 'Vraag: hoe vaak gaat er iets in productie, en hoe vaak moet je direct ingrijpen?', en: 'Ask: how often does something go into production, and how often must you step in?', focus: ['ask2', 'jij'] },
-    ]),
-    sc('s9', FK, 1, { nl: 'Voorbeeld: de snoepfabriek', en: 'Example: the confectionery plant' }, [
-      { nl: 'Een snoepfabriek: het IT-team bouwt koppelingen tussen ERP en MES. Cijfers over {n:4} weken.', en: 'A confectionery plant: the IT team builds ERP and MES links. Numbers for {n:4} weeks.', focus: ['candy', 'bDeploys'] },
-      { nl: 'Deployfrequentie: {n:8} deploys in {n:4} weken, dus {n:2} per week.', en: 'Deployment frequency: {n:8} deployments in {n:4} weeks, so {n:2} a week.', focus: ['e1', 'mFreq', 'bDeploys'] },
-      { nl: 'Doorlooptijd: {n:6} werkdagen na de commit, vooral wachten op een wekelijks testmoment.', en: 'Lead time: {n:6} working days after the commit, mostly waiting for a weekly test slot.', focus: ['e2', 'mLead'] },
-      { nl: '{n:2} van de {n:8} deploys teruggedraaid: {n:25}%. Hersteld na {n:1} en na {n:3} uur.', en: '{n:2} of the {n:8} deployments rolled back: {n:25}%. Recovered after {n:1} and {n:3} hours.', focus: ['e3', 'mFail', 'mRec', 'bDeploys'] },
-      { nl: 'Conclusie: redelijk vaak geleverd, maar één op de vier deploys gaat mis. Daar eerst verbeteren.', en: 'Conclusion: fairly frequent, but one in four deployments goes wrong. Improve that first.', focus: ['e4', 'mFail'] },
+      { nl: 'Een zuivelfabriek: de houdbaarheidsdatum op het etiket moet groter.', en: 'A dairy plant: the best-before date on the label must be larger.', focus: ['dairy', 'dev'], points: ['ex.text.1'] },
+      { nl: '09:00 commit: “datum op etiket groter”. 09:01 de build, {n:3} minuten.', en: '09:00 commit: “larger date on label”. 09:01 the build, {n:3} minutes.', focus: ['t1', 'stBuild', 'parcel'], points: ['ex.text.2'] },
+      { nl: '09:04 de tests, {n:8} minuten: staat de datum nog in het juiste formaat?', en: '09:04 the tests, {n:8} minutes: is the date still in the right format?', focus: ['t2', 'stTest'], points: ['ex.text.2'] },
+      { nl: '09:12 het artefact, versie 4.7.1, bewaard. 09:15 op de testomgeving: een proefetiket.', en: '09:12 the artefact, version 4.7.1, stored. 09:15 on the test environment: a test label.', focus: ['t3', 'stArt', 'stEnv'], points: ['ex.text.2'] },
+      { nl: 'Totaal: {n:15} minuten van commit tot testomgeving, zonder één handmatige stap.', en: 'Total: {n:15} minutes from commit to test environment, without a single manual step.', focus: ['t4', 'bTime'], points: ['ex.text.3'] },
     ]),
   ],
   skip: [],
@@ -476,104 +366,60 @@ const spec = {
 // other films say it). Years, times and numbers in words.
 const SAY = [
   [ // s1 two camps, the wall, DevOps, 2009
-    { nl: 'Vroeger had IT twee kampen: ontwikkelaars bouwden software, beheerders hielden de systemen draaiend.',
-      en: 'IT used to have two camps: developers built software, operators kept the systems running.' },
+    { nl: 'Vroeger had IT twee kampen. Ontwikkelaars bouwden software, en beheerders hielden de systemen draaiend.',
+      en: 'IT used to have two camps. Developers built software, and operators kept the systems running.' },
     { nl: 'De een wilde snel veranderen, de ander wilde rust. Code werd over de muur gegooid.',
       en: 'One side wanted fast change, the other calm. Code was thrown over the wall.' },
-    { nl: '{t:DevOps|DevOps} haalt die muur weg: één team bouwt en draait, en automatiseert alles wat vaak terugkomt.',
-      en: '{t:DevOps|DevOps} removes that wall: one team builds and runs, and automates everything that recurs.' },
+    { nl: '{t:DevOps|DevOps} haalt die muur weg. Het is één team dat bouwt en draait, en alles automatiseert wat vaak terugkomt.',
+      en: '{t:DevOps|DevOps} removes that wall. It is one team that builds and runs, and automates what recurs.' },
     { nl: 'Het woord ontstond rond tweeduizend negen, toen Patrick Debois in Gent de eerste DevOpsDays organiseerde.',
       en: 'The word appeared around two thousand and nine, when Patrick Debois organised the first DevOpsDays in Ghent.' },
   ],
   [ // s2 the pipeline, version control, a commit
-    { nl: 'Het hart van DevOps is de {t:Pipeline|pipeline}, een automatische lopende band: elke wijziging dezelfde stappen, van ontwikkelaar tot gebruiker.',
-      en: 'The heart of DevOps is the {t:Pipeline|pipeline}: an automated conveyor, the same steps for every change, from developer to user.' },
-    { nl: 'Het begint bij {t:Versiebeheer|versiebeheer}, meestal Git: het bewaart elke versie van de code en laat zien wie wat veranderde.',
-      en: 'It starts with {t:Version control|version control}, usually Git: every version of the code kept, and who changed what.' },
-    { nl: 'Een wijziging opslaan heet een {t:Commit|commit}: een pakketje veranderingen met een korte uitleg.',
-      en: 'Saving a change is a {t:Commit|commit}: a small package of changes with a short explanation.' },
+    { nl: 'Het hart van DevOps is de {t:Pipeline|pipeline}, een automatische lopende band. Elke wijziging doorloopt dezelfde stappen, van ontwikkelaar tot gebruiker.',
+      en: 'The heart of DevOps is the {t:Pipeline|pipeline}, an automated conveyor. Every change goes through the same steps, from developer to user.' },
+    { nl: 'Het begint bij {t:Versiebeheer|versiebeheer}, meestal Git. Dat bewaart elke versie van de code en laat zien wie wat veranderde.',
+      en: 'It starts with {t:Version control|version control}, usually Git. It keeps every version of the code and shows who changed what.' },
+    { nl: 'Een wijziging opslaan heet een {t:Commit|commit}, een pakketje veranderingen met een korte uitleg.',
+      en: 'Saving a change is a {t:Commit|commit}, a small package of changes with a short explanation.' },
   ],
   [ // s3 the four steps, the red test
-    { nl: 'Na een commit start de pipeline vanzelf. Stap één, de {t:Build|build}: de code wordt iets wat een computer kan draaien.',
-      en: 'After a commit the pipeline starts itself. Step one, the {t:Build|build}: the code becomes something a computer can run.' },
-    { nl: 'Stap twee: automatische tests controleren of alles nog werkt.',
-      en: 'Step two: automated tests check that everything still works.' },
-    { nl: 'Stap drie: het resultaat wordt bewaard als {t:Artefact|artefact}, een vast pakket dat niet meer verandert.',
-      en: 'Step three: the result is stored as an {t:Artefact|artefact}, a fixed package that no longer changes.' },
-    { nl: 'Stap vier: installeren op een testomgeving, en later op de echte systemen.',
-      en: 'Step four: installing on a test environment, and later on the real systems.' },
+    { nl: 'Na een commit start de pipeline vanzelf. Stap één is de {t:Build|build}. De code wordt iets wat een computer kan draaien.',
+      en: 'After a commit the pipeline starts itself. Step one is the {t:Build|build}. The code becomes something a computer can run.' },
+    { nl: 'Stap twee. Automatische tests controleren of alles nog werkt.',
+      en: 'Step two. Automated tests check that everything still works.' },
+    { nl: 'Stap drie. Het resultaat wordt bewaard als {t:Artefact|artefact}, een vast pakket dat niet meer verandert.',
+      en: 'Step three. The result is stored as an {t:Artefact|artefact}, a fixed package that no longer changes.' },
+    { nl: 'Stap vier. Het artefact wordt geïnstalleerd op een testomgeving, en later op de echte systemen.',
+      en: 'Step four. The artefact is installed on a test environment, and later on the real systems.' },
     { nl: 'Faalt een stap, zoals een rode test, dan stopt de band en krijgt het team direct een melding.',
       en: 'If a step fails, like a red test, the conveyor stops and the team is told at once.' },
   ],
   [ // s4 the Lean view; CI/CD; the factory
-    { nl: 'Voor een Lean-consultant bekend: een pipeline werkt als standaardwerk voor software: dezelfde route, een voorspelbare uitkomst.',
-      en: 'For a Lean consultant, familiar: a pipeline works like standard work for software, the same route, a predictable outcome.' },
-    { nl: 'Stoppen bij een fout is jidoka. Dat is de Toyota-gedachte dat een machine stopt zodra er iets misgaat: geen fouten doorgeven.',
-      en: 'Stopping at a fault is jidoka. That is the Toyota idea that a machine stops as soon as something goes wrong: no faults passed on.' },
-    { nl: 'Kleine commits lijken op kleine series: minder tussenvoorraad, sneller zien wat fout gaat.',
-      en: 'Small commits are like small batches: less work in between, faults seen sooner.' },
-    { nl: 'In offertes heet dit vaak CI/CD: continuous integration en continuous delivery. Die komen later.',
-      en: 'In proposals this is often called CI/CD: continuous integration and continuous delivery. Both come later.' },
-    { nl: 'In fabrieken hoor je: wij zijn geen softwarebedrijf, DevOps is niets voor ons. Maar het MES, de software voor etiketten en de koppelingen met het ERP veranderen steeds vaker.',
-      en: 'Factories say: we are no software company, DevOps is not for us. Yet the MES, label software and ERP links change ever more often.' },
-    { nl: 'Vraag: hoe komt een wijziging nu op de vloer, en welke stappen gaan met de hand? Elke handmatige stap geeft fouten en wachttijd.',
-      en: 'Ask: how does a change reach the floor today, and which steps are manual? Each manual step means errors and waiting.' },
+    { nl: 'Voor een Lean-consultant is dit een bekend beeld. Een pipeline werkt als standaardwerk voor software, met dezelfde route en een voorspelbare uitkomst.',
+      en: 'For a Lean consultant this is a familiar picture. A pipeline works like standard work for software, with the same route and a predictable outcome.' },
+    { nl: 'Stoppen bij een fout is jidoka, de Toyota-gedachte dat een machine stopt zodra er iets misgaat. Zo geef je geen fouten door.',
+      en: 'Stopping at a fault is jidoka, the Toyota idea that a machine stops as soon as something goes wrong. That way you pass on no faults.' },
+    { nl: 'Kleine commits lijken op kleine series. Er is minder tussenvoorraad, en je ziet sneller wat er fout gaat.',
+      en: 'Small commits are like small batches. There is less work in between, and you see sooner what goes wrong.' },
+    { nl: 'In offertes heet dit vaak CI/CD, continuous integration en continuous delivery. Die komen in de volgende lessen.',
+      en: 'In proposals this is often called CI/CD, continuous integration and continuous delivery. Those come in the next lessons.' },
+    { nl: 'In fabrieken hoor je dat DevOps niets voor hen is, want ze zijn geen softwarebedrijf. Maar het MES houdt orders en productie op de vloer bij, en ook de software voor etiketten en de koppelingen met het ERP veranderen steeds.',
+      en: 'In factories you hear that DevOps is not for them, because they are no software company. But the MES tracks orders and production on the floor, and the label software and the links with the ERP keep changing too.' },
+    { nl: 'De scherpe vraag is hoe een wijziging nu op de vloer komt, en welke stappen met de hand gaan. Elke handmatige stap geeft fouten en wachttijd.',
+      en: 'The sharp question is how a change reaches the floor today, and which steps are done by hand. Every manual step brings errors and waiting.' },
   ],
   [ // s5 the dairy label
-    { nl: 'Een voorbeeld: een zuivelfabriek laat de leverancier de houdbaarheidsdatum op het etiket groter maken.',
-      en: 'An example: a dairy plant has its supplier make the best-before date on the label larger.' },
-    { nl: 'Om negen uur de commit: datum op etiket groter. Een minuut later start de pipeline; de build duurt drie minuten.',
-      en: 'At nine o\'clock the commit: larger date on label. A minute later the pipeline starts; the build takes three minutes.' },
-    { nl: 'Om vier over negen de tests, acht minuten; ze controleren onder meer of de datum nog in het juiste formaat staat.',
-      en: 'At four past nine the tests, eight minutes, checking among other things that the date format is still right.' },
-    { nl: 'Om twaalf over negen is artefact vier punt zeven punt één bewaard. Kwart over negen staat het op de testomgeving, en kwaliteit print een proefetiket.',
-      en: 'At twelve past nine artefact four point seven point one is stored; at quarter past it is on the test environment; quality prints a test label.' },
-    { nl: 'Totaal: vijftien minuten van commit tot testomgeving, zonder één handmatige stap.',
-      en: 'Total: fifteen minutes from commit to test environment, without a single manual step.' },
-  ],
-  [ // s6 DORA; deployment frequency, production, change lead time
-    { nl: 'Hoe goed levert een team? Dat meet {t:DORA|DORA}, DevOps Research and Assessment: sinds tweeduizend veertien elk jaar duizenden IT-professionals ondervraagd.',
-      en: 'How well does a team deliver? {t:DORA|DORA} measures it: DevOps Research and Assessment, surveying thousands of IT professionals yearly since twenty fourteen.' },
-    { nl: 'Nicole Forsgren, Jez Humble en Gene Kim vatten de eerste jaren samen in het boek Accelerate, tweeduizend achttien; eind dat jaar ging DORA naar Google Cloud. Het State of DevOps-rapport is bekend om een paar metingen.',
-      en: 'Nicole Forsgren, Jez Humble and Gene Kim summed up the first years in the book Accelerate, twenty eighteen; late that year DORA joined Google Cloud. The State of DevOps report is known for a few metrics.' },
-    { nl: 'Twee gaan over snelheid. De {t:Deployfrequentie|deployfrequentie}: hoe vaak een nieuwe versie in productie gaat, van drie keer per dag tot één keer per maand.',
-      en: 'Two are about speed. {t:Deployment frequency|Deployment frequency}: how often a new version goes live, from three times a day to once a month.' },
-    { nl: '{t:Productie|Productie}: dat zijn de echte systemen die gebruikers gebruiken.',
-      en: 'Live means in {t:Production|production}: the real systems that users use.' },
-    { nl: 'De {t:Doorlooptijd van een wijziging|doorlooptijd van een wijziging}: van commit tot productie, het deel van de keten dat het team in de hand heeft.',
-      en: '{t:Change lead time|Change lead time}: from commit to production, the part of the chain the team controls.' },
-  ],
-  [ // s7 change fail rate, rollback; recovery time, MTTR; the four keys
-    { nl: 'Twee gaan over stabiliteit. Het {t:Faalpercentage van wijzigingen|faalpercentage van wijzigingen}: het aandeel deploys dat direct ingrijpen vraagt.',
-      en: 'Two are about stability. {t:Change fail rate|Change fail rate}: the share of deployments that need immediate intervention.' },
-    { nl: 'Ingrijpen is bijvoorbeeld terugdraaien, of een spoedreparatie.',
-      en: 'For example a rollback, or an urgent fix.' },
-    { nl: 'De {t:Hersteltijd na een mislukte deploy|hersteltijd na een mislukte deploy} is hoe lang herstellen duurt als een deploy misgaat.',
-      en: '{t:Failed deployment recovery time|Failed deployment recovery time}: how long recovery takes when a deployment goes wrong.' },
-    { nl: 'Tot tweeduizend drieëntwintig heette die MTTR, mean time to restore. Nu telt alleen een storing door een eigen wijziging, geen stroomstoring in het datacenter.',
-      en: 'Until twenty twenty-three it was called MTTR, mean time to restore. Now only a failure from the team\'s own change counts, not a power cut in the data centre.' },
-    { nl: 'Samen heten ze de vier sleutels, four keys. De beste teams scoren op alle vier goed: snelheid en stabiliteit gaan samen, want kleine wijzigingen test en herstel je makkelijker.',
-      en: 'Together, the four keys. The best teams score well on all four: speed and stability go together, as small changes are easier to test and recover.' },
-  ],
-  [ // s8 the Lean view, once a quarter, the question
-    { nl: 'Voor een Lean-consultant: de doorlooptijd lijkt op die in een waardestroom, het faalpercentage op first pass yield, het deel dat in één keer goed is, maar omgekeerd.',
-      en: 'The Lean view: lead time is like lead time in a value stream, change fail rate like first pass yield, the share right first time, but reversed.' },
-    { nl: 'Je hoort: wij deployen één keer per kwartaal, dan gaat er minder mis. DORA laat vaak het omgekeerde zien: zeldzame, grote deploys gaan vaker mis en herstellen langzamer.',
-      en: 'You hear: we deploy once a quarter, so less goes wrong. DORA often shows the reverse: rare, big deployments fail more often and recover more slowly.' },
-    { nl: 'Vraag een IT-team. Hoe vaak zetten jullie iets in productie, en hoe vaak moet je direct ingrijpen? Weet niemand het, dan wordt er nog niet gemeten.',
-      en: 'Ask an IT team. How often do you deploy to production, and how often must you step in straight after? If nobody knows, nothing is measured yet.' },
-  ],
-  [ // s9 the confectionery plant
-    { nl: 'Een voorbeeld: het IT-team van een snoepfabriek koppelt ERP en MES; jij verzamelt vier weken cijfers.',
-      en: 'An example: a confectionery plant\'s IT team builds ERP and MES links; you collect four weeks of numbers.' },
-    { nl: 'De deployfrequentie: acht deploys in vier weken, dus twee per week.',
-      en: 'Deployment frequency: eight deployments in four weeks, so two a week.' },
-    { nl: 'De doorlooptijd: zes werkdagen van commit tot productie, vooral door wachten op een wekelijks testmoment.',
-      en: 'Change lead time: six working days from commit to production, mainly waiting for a weekly test slot.' },
-    { nl: 'Het faalpercentage: twee van de acht deploys direct teruggedraaid, vijfentwintig procent. Hersteld na een uur en na drie uur.',
-      en: 'Change fail rate: two of the eight rolled back at once, twenty-five percent. Recovered after one and after three hours.' },
-    { nl: 'De conclusie is dat het team redelijk vaak levert, maar één op de vier deploys gaat mis. Daar ligt de eerste verbetering.',
-      en: 'The conclusion is that delivery is fairly frequent, but one in four goes wrong. That is where to improve first.' },
+    { nl: 'In een voorbeeld laat een zuivelfabriek de leverancier de software voor de etiketten aanpassen, zodat de houdbaarheidsdatum groter wordt.',
+      en: 'In an example, a dairy plant has its supplier change the label software, so that the best-before date gets larger.' },
+    { nl: 'Om negen uur doet de ontwikkelaar een commit met de uitleg datum op etiket groter. Een minuut later start de pipeline, en de build duurt drie minuten.',
+      en: 'At nine o\'clock the developer makes a commit with the note larger date on label. A minute later the pipeline starts, and the build takes three minutes.' },
+    { nl: 'De automatische tests duren acht minuten en controleren onder meer of de datum nog in het juiste formaat staat.',
+      en: 'The automated tests take eight minutes and check among other things that the date is still in the right format.' },
+    { nl: 'Artefact vier punt zeven punt één wordt bewaard. Om kwart over negen staat het op de testomgeving, waar de kwaliteitsafdeling een proefetiket print.',
+      en: 'Artefact four point seven point one is stored. At quarter past nine it is on the test environment, where the quality department prints a test label.' },
+    { nl: 'In totaal duurt het vijftien minuten van commit tot testomgeving, zonder één handmatige stap.',
+      en: 'In total it takes fifteen minutes from commit to test environment, without a single manual step.' },
   ],
 ];
 spec.scenes.forEach((s, si) => {
