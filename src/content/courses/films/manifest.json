@@ -1726,6 +1726,33 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.spot.en.vtt"
       }
+    },
+    "pm.devops.pipeline": {
+      "poster": "src/content/courses/films/pm.devops.pipeline.jpg",
+      "nl": {
+        "dur": 180.4,
+        "bytes": 3821119,
+        "scenes": [
+          0,
+          27.64,
+          49.96,
+          82.97,
+          139.01
+        ],
+        "vtt": "src/content/courses/films/pm.devops.pipeline.nl.vtt"
+      },
+      "en": {
+        "dur": 189.2,
+        "bytes": 3872861,
+        "scenes": [
+          0,
+          28.83,
+          51.53,
+          86.5,
+          145.95
+        ],
+        "vtt": "src/content/courses/films/pm.devops.pipeline.en.vtt"
+      }
     }
   }
 }
