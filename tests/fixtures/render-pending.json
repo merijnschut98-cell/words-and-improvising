@@ -5,6 +5,7 @@
     "eng.gridplanning.flex",
     "eng.gridplanning.loadflow",
     "eng.gridplanning.redundancy",
+    "eng.gridplanning.storage",
     "eng.joining.arc",
     "eng.joining.metallurgy",
     "eng.mechanics.load",

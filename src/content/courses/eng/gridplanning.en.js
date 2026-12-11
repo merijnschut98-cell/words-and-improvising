@@ -1921,7 +1921,7 @@ export default {
     {
       id: 'eng.gridplanning.storage',
       gist: 'A battery shifts energy in time: MW is power, MWh is energy, and it helps mostly when it is steered at the local bottleneck.',
-      film: 'eng.gridplanning.flex',
+      film: 'eng.gridplanning.storage',
       title: 'Batteries on the grid',
       pre: [
         {

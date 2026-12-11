@@ -1,7 +1,6 @@
 {
   "about": "Film split ratchet (docs/superpowers/plans/2026-12-11-film-split-design.md, section 4). lessons: lessons that show a film of another id (borrowers); films: lesson film pages that serve more than their own lesson; startScenes: film refs with a start scene #n; staleLessons: pages that list a lesson that no longer shows them (the gridbasics trims). Each list only shrinks: an entry leaves in the commit that splits it, nothing is ever added. When all are empty this file goes.",
   "lessons": [
-    "eng.gridplanning.storage",
     "eng.maintenance.condition",
     "eng.maintenance.strategies",
     "eng.mechanics.forces",
@@ -20,7 +19,6 @@
     "eng.gridbasics.congestion",
     "eng.gridbasics.load",
     "eng.gridbasics.path",
-    "eng.gridplanning.flex",
     "eng.maintenance.failure",
     "eng.mechanics.load",
     "eng.mechanics.tensile",

@@ -1921,7 +1921,7 @@ export default {
     {
       id: 'eng.gridplanning.storage',
       gist: 'Een batterij verschuift energie in de tijd: MW is vermogen, MWh is energie, en hij helpt vooral als hij op het lokale knelpunt stuurt.',
-      film: 'eng.gridplanning.flex',
+      film: 'eng.gridplanning.storage',
       title: 'Batterijen in het net',
       pre: [
         {
