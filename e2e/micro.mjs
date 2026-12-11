@@ -3,24 +3,12 @@
 // Checks: no horizontal scroll, part bar segments fit and are tappable, the finish moment shows with
 // its two buttons and does not move on by itself, a reload resumes at the next part, reduced motion
 // shows the end state at once.
-// Run: node e2e/micro.mjs [outDir]
+// Run: node e2e/micro.mjs [outDir]. e2e/smoke.mjs runs the same sections as steps (microSections).
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
-
-const require = createRequire(import.meta.url);
-let playwright;
-try { playwright = require('playwright'); } catch {
-  playwright = require(`${execSync('npm root -g').toString().trim()}/playwright`);
-}
-const { chromium } = playwright;
-const out = process.argv[2] || 'e2e/out';
-fs.mkdirSync(out, { recursive: true });
-const server = await startServer();
-const browser = await chromium.launch();
-const errors = [];
-const check = (ok, msg) => { if (!ok) errors.push(msg); };
+import { fileURLToPath } from 'node:url';
 
 const SKIP_WELCOME = `try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' } })); } catch {}`;
 
@@ -37,7 +25,7 @@ async function openSample(page) {
   await page.locator('.part-bar').waitFor();
 }
 
-async function noOverflow(page, where) {
+async function noOverflow(page, where, check) {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   check(o.sw <= o.cw, `${where}: horizontal scroll (${o.sw} > ${o.cw})`);
 }
@@ -72,24 +60,26 @@ async function playPart(page) {
   throw new Error('part did not finish');
 }
 
-for (const width of [320, 360, 390]) {
+const widthSection = (width) => async ({ browser, server, out }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(msg); };
   const ctx = await browser.newContext({ viewport: { width, height: 700 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
   await ctx.addInitScript(SKIP_WELCOME);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`[${width}] ${e.message}`));
   await page.goto(server.base);
   await openSample(page);
-  await noOverflow(page, `${width} first screen`);
+  await noOverflow(page, `${width} first screen`, check);
   const segs = await page.locator('.part-bar li').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, right: r.right }; }));
   check(segs.length === 4, `${width}: ${segs.length} segments`);
   check(segs.every((s) => s.h >= 24 && s.right <= width - 8), `${width}: segments ${JSON.stringify(segs)}`);
   await page.screenshot({ path: `${out}/micro-${width}-start.png`, fullPage: true });
   try {
     await playPart(page);
-  } catch (e) { errors.push(`${width}: ${e.message}`); await page.screenshot({ path: `${out}/micro-${width}-FAIL.png`, fullPage: true }); await ctx.close(); continue; }
+  } catch (e) { errors.push(`${width}: ${e.message}`); await page.screenshot({ path: `${out}/micro-${width}-FAIL.png`, fullPage: true }); await ctx.close(); return errors; }
   await page.locator('.part-finish').waitFor();
   check(!/(?<![A-Za-z])(null|undefined|NaN)/.test(await page.locator('.part-finish').innerText()), `${width}: stray null/undefined/NaN on the finish moment`);
-  await noOverflow(page, `${width} finish moment`);
+  await noOverflow(page, `${width} finish moment`, check);
   check(await page.locator('.part-next-btn').count() === 1 && await page.locator('.part-later-btn').count() === 1, `${width}: finish buttons`);
   const box = await page.locator('.part-next-btn').boundingBox();
   check(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= width, `${width}: next button ${JSON.stringify(box)}`);
@@ -104,10 +94,12 @@ for (const width of [320, 360, 390]) {
   check(/2 van 4|2\/4|2 of 4/.test(lab), `${width}: after reload the label says part 2, got "${lab}"`);
   check(await page.locator('.part-bar .part-done').count() === 1, `${width}: one done segment after reload`);
   await ctx.close();
-}
+  return errors;
+};
 
-// Reduced motion: the finish moment is settled from the first frame.
-{
+const reducedSection = async ({ browser, server, out }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(msg); };
   const ctx = await browser.newContext({ viewport: { width: 360, height: 700 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await ctx.addInitScript(SKIP_WELCOME);
   const page = await ctx.newPage();
@@ -117,9 +109,32 @@ for (const width of [320, 360, 390]) {
   await playPart(page);
   check(await page.locator('.part-finish.settled').count() === 1, 'reduced motion: settled at once');
   await ctx.close();
-}
+  return errors;
+};
 
-await browser.close();
-server.stop();
-if (errors.length) { console.log('FAIL\n' + errors.join('\n')); process.exit(1); }
-console.log('ok   micro lessons at 320, 360 and 390 px; reload resumes; reduced motion');
+// Each section returns its list of errors; smoke.mjs turns every section into one step.
+export const microSections = [
+  ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
+  { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
+];
+
+// Run on its own: node e2e/micro.mjs [outDir]
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const require = createRequire(import.meta.url);
+  let playwright;
+  try { playwright = require('playwright'); } catch { playwright = require(`${execSync('npm root -g').toString().trim()}/playwright`); }
+  const out = process.argv[2] || 'e2e/out';
+  fs.mkdirSync(out, { recursive: true });
+  const server = await startServer();
+  const browser = await playwright.chromium.launch();
+  const errors = [];
+  for (const s of microSections) {
+    const e = await s.run({ browser, server, out });
+    console.log(e.length ? 'FAIL' : 'ok  ', s.name);
+    errors.push(...e);
+  }
+  await browser.close();
+  server.stop();
+  if (errors.length) { console.log('\n' + errors.join('\n')); process.exit(1); }
+  console.log('ok   micro lessons at 320, 360 and 390 px; reload resumes; reduced motion');
+}

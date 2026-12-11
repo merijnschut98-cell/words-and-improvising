@@ -172,9 +172,9 @@ function topicModuleRow(app, meta) {
 
 // Under the last topic: the module's medal (an empty ring before bronze).
 // The level tests join it (v18 T2): the Expert test is the module's final test and
-// replaces the module check (the check screen stays for old links and records).
+// replaces the module check (old links go to the module screen, old records still count).
 export function moduleEnd(app, meta) {
-  const end = moduleEndModel(app.state, meta, app.today());
+  const end = moduleEndModel(app.state, meta);
   const note = goldNote(app.t, meta, end.tier);
   return h('div', { class: 'path-end' }, medalSeal(app.t, end.tier, 24), note ? h('p', { class: 'muted small gold-note' }, note) : null);
 }

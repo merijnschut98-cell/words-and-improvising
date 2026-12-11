@@ -15,7 +15,7 @@ const correct = (q) => answerText(q);
 const KIND_LABEL = { best: 'kindBest', all: 'kindAll', gap: 'kindGap', order: 'kindOrder', match: 'kindMatch' };
 
 // termsOf(question): the terms of the question's lesson, for the hint.
-// onePass (the module check, v16): one pass, no hint, no back, no retry
+// onePass (level and topic tests): one pass, no hint, no back, no retry
 // passes; the review ends the quiz.
 // skippable (due sessions, v18): an "Overslaan" under each first-pass question; it is not an answer.
 // onScore (onePass only, v18 T2): called once, with the first-try results, as soon as the

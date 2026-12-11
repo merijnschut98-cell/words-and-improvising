@@ -1,4 +1,4 @@
-// Task 6b, the wiring: every exit of the lesson, check and situation screens
+// Task 6b, the wiring: every exit of the lesson and situation screens
 // that the fake DOM can reach goes back to the module screen when the screen was
 // opened from it, and home (as before) when it was not.
 import { test } from 'node:test';
@@ -11,7 +11,6 @@ import { MODULES } from '../src/content/courses/index.js';
 installFakeDom();
 const { renderLesson } = await import('../src/ui/lesson.js');
 const { renderSituation } = await import('../src/ui/situation.js');
-const { renderCheck } = await import('../src/ui/modulecheck.js');
 const { renderModule } = await import('../src/ui/modulescreen.js');
 
 const offline = () => Promise.reject(new Error('offline'));
@@ -85,21 +84,6 @@ test('situation: close returns to the module; retry keeps the origin; without fr
   assert.deepEqual(b.calls, [['home', undefined], ['situation', plain]]);
 });
 
-test('check (locked): close and back return to the module; without from both go home', () => {
-  const a = fakeApp();
-  const root = document.createElement('div');
-  renderCheck(a.app, { subject: 'eng', moduleId: 'eng.flow', from: 'module' }, root);
-  close(root).click();
-  ghost(root).click();
-  assert.deepEqual(a.calls, [MOD, MOD]);
-  const b = fakeApp();
-  const root2 = document.createElement('div');
-  renderCheck(b.app, { subject: 'eng', moduleId: 'eng.flow' }, root2);
-  close(root2).click();
-  ghost(root2).click();
-  assert.deepEqual(b.calls, [['home', undefined], ['home', undefined]]);
-});
-
 test('module screen: continue, every path stop, the topic test stop and the level tests pass from: module', () => {
   const meta = MODULES.find((m) => m.id === 'pm.intake');
   const base = defaultState();
@@ -122,5 +106,5 @@ test('module screen: continue, every path stop, the topic test stop and the leve
   }
   assert.deepEqual(calls.at(-1), ['test', { subject: 'pm', moduleId: 'pm.intake', testId: 'pm.intake/level/4', from: 'module' }]);
   assert.ok(calls.some(([s, p]) => s === 'test' && /\/topic\//.test(p.testId)), 'the topic test stop under the flag');
-  assert.equal(root.querySelector('.check-btn'), null, 'the old module check entry is replaced by the final test');
+  assert.equal(root.querySelector('.check-btn'), null, 'no module check entry: the final test replaced it');
 });

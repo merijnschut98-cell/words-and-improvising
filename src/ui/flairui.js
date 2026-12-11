@@ -5,7 +5,6 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS } from '../core/flair.js';
 import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
-import { checkOf } from '../core/modulecheck.js';
 import { celebrationOf } from '../core/flair.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
 import { guide, guideLine, guideSvg, guideOn, guideFigure, statusModel, andonIntroSeen, markAndonIntroSeen } from './guide.js';
@@ -42,13 +41,11 @@ export function titleTag(t, rank) {
 }
 
 // The end of a module's path: its medal (stored, or what the rules give
-// now) and the module check: open, tried today ('tomorrow'), or null before bronze.
-export function moduleEndModel(state, meta, today) {
+// now); the module check is gone (the Expert test is the final test), old records only feed the medal.
+export function moduleEndModel(state, meta) {
   const stored = storedMedal(state, meta.subject, meta.id);
   const tier = stored || medalFor(state, meta);
-  if (!tier) return { tier: null, check: null };
-  const c = checkOf(state, meta.subject, meta.id);
-  return { tier, check: c && c.last === today ? 'tomorrow' : 'open' };
+  return { tier };
 }
 
 // Gold stays tied to the final test (Merijn, 10 Dec). A module without a practice-test bank has
@@ -62,14 +59,6 @@ export function goldNote(t, meta, tier) {
 export function metaSeal(t, state, meta) {
   const tier = storedMedal(state, meta.subject, meta.id);
   return tier ? medalSeal(t, tier, 24) : null;
-}
-
-// The way into the module check, quiet (never the primary): a flag button
-// once bronze is earned, a plain line after today's attempt.
-export function checkEntry(t, end, onOpen) {
-  if (!end || !end.check) return null;
-  if (end.check === 'tomorrow') return h('p', { class: 'muted small check-tomorrow' }, t('checkTomorrow'));
-  return h('button', { class: 'btn btn-ghost small check-btn', onclick: onOpen }, ico('flag'), ' ', t('checkTitle'));
 }
 
 // ---- The daily goal ring ----

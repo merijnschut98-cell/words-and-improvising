@@ -1,4 +1,4 @@
-// Where a lesson, a module check or a situation goes when it ends or is closed.
+// Where a lesson, a level test or a situation goes when it ends or is closed.
 // Opened from the module screen (it passes from: 'module'), the learner returns
 // there; opened from anywhere else it goes home, as before. The origin is carried
 // in the params, never inferred. Pure.
@@ -22,3 +22,12 @@ export const originOf = (params) => (params && params.from === FROM_MODULE ? { f
 
 // The params for opening another screen from one that was itself opened with `params`.
 export const nextParams = (params, extra) => ({ ...extra, ...originOf(params) });
+
+// Old links and saved routes: the module check screen is gone (11 Dec), the Expert level test is
+// the final test. A 'check' route lands on its module screen, or home without a known module.
+// Every other route passes through. Returns [screen, params].
+export function legacyRoute(screen, params) {
+  if (screen !== 'check') return [screen, params || {}];
+  const meta = MODULES.find((m) => m.id === (params && params.moduleId));
+  return meta ? ['module', { subject: meta.subject, moduleId: meta.id }] : ['home', {}];
+}
