@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.835 --> 00:00:04.968
+Dit is een lasrobotcel, een afgeschermde ruimte waarin een robot last.
+
+2
+00:00:05.931 --> 00:00:10.099
+Het hart is een robotarm met zes assen, met een MAG-toorts op de pols.
+
+3
+00:00:11.101 --> 00:00:13.818
+Erachter staan de stroombron en het draadaanvoerapparaat.
+
+4
+00:00:14.508 --> 00:00:17.457
+De stroombron levert de lasstroom en het draadaanvoerapparaat
+
+5
+00:00:17.515 --> 00:00:19.767
+duwt de draad van een haspel of vat naar de toorts.
+
+6
+00:00:20.741 --> 00:00:22.088
+De robot volgt een programma.
+
+7
+00:00:22.751 --> 00:00:23.875
+Dat is een reeks punten,
+
+8
+00:00:24.142 --> 00:00:27.312
+met per las de instellingen zoals draadsnelheid en lassnelheid.
+
+9
+00:00:28.597 --> 00:00:30.176
+Het werkstuk zit in een lasmal (welding fixture),
+
+10
+00:00:30.466 --> 00:00:34.471
+een opspanmal met aanslagen en klemmen die alle delen op de juiste plek houdt.
+
+11
+00:00:35.453 --> 00:00:39.052
+De mal staat vaak op een positioner, een draai- of kanteltafel.
+
+12
+00:00:39.700 --> 00:00:43.067
+Die draait het werkstuk zo dat de robot zoveel mogelijk vlak kan lassen,
+
+13
+00:00:43.404 --> 00:00:45.331
+de makkelijkste en snelste positie.
+
+14
+00:00:46.300 --> 00:00:49.644
+Veel cellen hebben twee stations, een draaitafel met twee kanten.
+
+15
+00:00:50.317 --> 00:00:53.823
+De operator laadt de ene kant terwijl de robot op de andere last.
+
+16
+00:00:54.823 --> 00:00:57.052
+Neem een cel die frames last voor bedbodems.
+
+17
+00:00:57.729 --> 00:01:02.489
+De robot last 6 minuten per frame, de operator heeft 4 minuten nodig om te laden,
+
+18
+00:01:02.721 --> 00:01:05.194
+en het draaien van de tafel kost 0,3 minuut.
+
+19
+00:01:06.197 --> 00:01:08.496
+Met één station wacht de robot tijdens het laden.
+
+20
+00:01:09.151 --> 00:01:12.321
+Dat is 10 minuten per frame, dus 6 frames per uur.
+
+21
+00:01:13.255 --> 00:01:16.367
+Met twee stations laadt de operator terwijl de robot last.
+
+22
+00:01:17.056 --> 00:01:21.038
+Dat is 6,3 minuten per frame, en 9,5 frames per uur.
+
+23
+00:01:21.994 --> 00:01:25.566
+Dat is zo’n 59 procent meer output met dezelfde robot.
+
+24
+00:01:26.323 --> 00:01:27.960
+Duurt het laden langer dan het lassen,
+
+25
+00:01:28.204 --> 00:01:31.545
+dan wacht de robot op de operator en helpt een tweede station niet meer.
+
+26
+00:01:32.780 --> 00:01:34.777
+Naast de robot staat een toortsreiniging (torch cleaning station).
+
+27
+00:01:35.484 --> 00:01:38.363
+Daar laat de robot de spatten uit het gasmondstuk ruimen,
+
+28
+00:01:38.723 --> 00:01:41.382
+anti-spat erop spuiten en de draad op lengte knippen.
+
+29
+00:01:42.046 --> 00:01:45.703
+Zonder die reiniging raakt de gasstroom verstoord en krijg je porositeit,
+
+30
+00:01:45.935 --> 00:01:47.270
+gasbelletjes in de las.
+
+31
+00:01:48.261 --> 00:01:50.037
+Lassen geeft rook en fel uv-licht.
+
+32
+00:01:50.715 --> 00:01:53.908
+Afzuiging (fume extraction) boven de cel of aan de toorts haalt de lasrook weg,
+
+33
+00:01:54.256 --> 00:01:56.845
+en lasgordijnen of dichte panelen houden het licht binnen.
+
+34
+00:01:57.805 --> 00:01:58.769
+Dan de veiligheid.
+
+35
+00:01:59.464 --> 00:02:03.063
+Een hek rond de cel, en deuren met een schakelaar die de robot stopt.
+
+36
+00:02:03.756 --> 00:02:05.544
+Bij het laadstation staat een lichtscherm (light curtain),
+
+37
+00:02:05.753 --> 00:02:07.796
+een gordijn van onzichtbare lichtstralen.
+
+38
+00:02:08.485 --> 00:02:11.527
+Breekt iemand een straal, dan stopt de beweging aan die kant.
+
+39
+00:02:12.539 --> 00:02:14.048
+Een consultant meet hier drie dingen.
+
+40
+00:02:14.742 --> 00:02:16.913
+Hoeveel van de cyclustijd brandt de boog echt?
+
+41
+00:02:17.626 --> 00:02:18.735
+Hoe lang laadt de operator?
+
+42
+00:02:19.468 --> 00:02:22.150
+En wacht de robot op de mens, of de mens op de robot?

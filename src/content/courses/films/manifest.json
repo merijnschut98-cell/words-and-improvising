@@ -1851,6 +1851,154 @@
         ],
         "vtt": "src/content/courses/films/eng.machining.tools.en.vtt"
       }
+    },
+    "eng.joining.bolting": {
+      "poster": "src/content/courses/films/eng.joining.bolting.jpg",
+      "nl": {
+        "dur": 184.4,
+        "bytes": 3183215,
+        "scenes": [
+          0,
+          16.31,
+          51.06,
+          82.29,
+          107.56,
+          149.11
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bolting.nl.vtt"
+      },
+      "en": {
+        "dur": 193.4,
+        "bytes": 3267616,
+        "scenes": [
+          0,
+          17.3,
+          53.88,
+          86.7,
+          111.3,
+          156.33
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bolting.en.vtt"
+      }
+    },
+    "eng.joining.jointdesign": {
+      "poster": "src/content/courses/films/eng.joining.jointdesign.jpg",
+      "nl": {
+        "dur": 145.3,
+        "bytes": 2018659,
+        "scenes": [
+          0,
+          42.23,
+          74.56,
+          109.43
+        ],
+        "vtt": "src/content/courses/films/eng.joining.jointdesign.nl.vtt"
+      },
+      "en": {
+        "dur": 156.4,
+        "bytes": 2106690,
+        "scenes": [
+          0,
+          45.6,
+          81.42,
+          118.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.jointdesign.en.vtt"
+      }
+    },
+    "eng.joining.bonding": {
+      "poster": "src/content/courses/films/eng.joining.bonding.jpg",
+      "nl": {
+        "dur": 181.4,
+        "bytes": 2654799,
+        "scenes": [
+          0,
+          53.71,
+          81.69,
+          135.29
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bonding.nl.vtt"
+      },
+      "en": {
+        "dur": 186.5,
+        "bytes": 2701771,
+        "scenes": [
+          0,
+          59.48,
+          88.09,
+          140.92
+        ],
+        "vtt": "src/content/courses/films/eng.joining.bonding.en.vtt"
+      }
+    },
+    "eng.joining.rivets": {
+      "poster": "src/content/courses/films/eng.joining.rivets.jpg",
+      "nl": {
+        "dur": 149.6,
+        "bytes": 1968581,
+        "scenes": [
+          0,
+          36.21,
+          69.22
+        ],
+        "vtt": "src/content/courses/films/eng.joining.rivets.nl.vtt"
+      },
+      "en": {
+        "dur": 158.9,
+        "bytes": 2042569,
+        "scenes": [
+          0,
+          39.86,
+          72.84
+        ],
+        "vtt": "src/content/courses/films/eng.joining.rivets.en.vtt"
+      }
+    },
+    "eng.joining.weldcell": {
+      "poster": "src/content/courses/films/eng.joining.weldcell.jpg",
+      "nl": {
+        "dur": 143.8,
+        "bytes": 3270956,
+        "scenes": [
+          0,
+          28.19,
+          92.34
+        ],
+        "vtt": "src/content/courses/films/eng.joining.weldcell.nl.vtt"
+      },
+      "en": {
+        "dur": 158.3,
+        "bytes": 3512344,
+        "scenes": [
+          0,
+          30.95,
+          101.61
+        ],
+        "vtt": "src/content/courses/films/eng.joining.weldcell.en.vtt"
+      }
+    },
+    "eng.joining.fixturing": {
+      "poster": "src/content/courses/films/eng.joining.fixturing.jpg",
+      "nl": {
+        "dur": 150.5,
+        "bytes": 2230045,
+        "scenes": [
+          0,
+          40.68,
+          67.74
+        ],
+        "vtt": "src/content/courses/films/eng.joining.fixturing.nl.vtt"
+      },
+      "en": {
+        "dur": 169.1,
+        "bytes": 2435595,
+        "scenes": [
+          0,
+          45.71,
+          76.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.fixturing.en.vtt"
+      }
     }
   }
 }

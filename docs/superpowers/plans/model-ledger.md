@@ -484,3 +484,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | UI phase 2: type and spacing | sonnet | 14+ | 35 min after resume | 154k | reviewed, merged |
 | 2026-12-11 | Review: UI phase 2 | opus | 103 | 58 min | 233k | fold titles sentence case, option padding, test holes closed; smoke same as base |
 | 2026-12-11 | Render: 12 eng.machining films | sonnet | 26 | 112 min (incl. limit break) | 138k | all guards pass, uploaded, bytes verified; 2 narration lines reworded |
+| 2026-12-11 | Render: 6 eng.joining films | sonnet | 40 | 92 min | 121k | all guards pass (2 nl sentences split), uploaded, bytes verified |

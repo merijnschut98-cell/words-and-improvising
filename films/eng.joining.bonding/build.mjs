@@ -44,7 +44,7 @@ const spec = {
       id: 's2', lesson: BO, level: 1, still: 0.9, title: { nl: 'Afschuiven of afpellen', en: 'Shear or peel' },
       beats: [
         { nl: 'Epoxy, polyurethaan en acrylaat: de families van dragende lijm.', en: 'Epoxy, polyurethane and acrylic: the families of structural adhesive.', focus: ['fam'], points: ['t1.1'],
-          say: { nl: 'Epoxy is stijf en sterk, polyurethaan taaier en buigzamer, en acrylaat hardt snel uit.', en: 'Epoxy is stiff and strong, polyurethane tougher and more flexible, and acrylic cures fast.' } },
+          say: { nl: 'Epoxy is stijf en sterk. Polyurethaan is taaier en buigzamer. Acrylaat hardt snel uit.', en: 'Epoxy is stiff and strong, polyurethane tougher and more flexible, and acrylic cures fast.' } },
         { nl: 'Bij {t:Afschuiving|afschuiving} schuiven de delen langs elkaar: het hele lijmvlak draagt.', en: 'In {t:Shear|shear} the parts slide along each other: the whole bond area carries.', cue: { Afschuiving: 'shear' }, focus: ['shear'], points: ['t2.1'],
           say: { nl: 'Lijm is sterk op {t:Afschuiving|afschuiving}. De delen schuiven langs elkaar en het hele lijmvlak draagt mee.', en: 'Adhesive is strong in {t:Shear|shear}. The parts slide along each other and the whole bond area carries the load.' } },
         { nl: 'Bij {t:Afpellen|afpellen} trek je één rand open, als een sticker: een dun lijntje draagt alles.', en: 'In {t:Peel|peel} you pull one edge open, like a sticker: a thin line carries it all.', cue: { Afpellen: 'peel' }, focus: ['peel'], points: ['t2.1'],
