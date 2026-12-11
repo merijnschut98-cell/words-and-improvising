@@ -2835,7 +2835,9 @@ await step('hint: the sure/guess control is gone; one hint per question; correct
 });
 
 await step('layout: each home at 390 px in light and dark, one primary, bands, tracks and the Spreken height', async () => {
-  const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' } });
+  // The weekend boss card (Fri-Sun, one per week) adds about 100 px, so the Spreken height is measured with this week's
+  // boss round done (the same on every weekday) and, separately, with the card showing when the day allows it.
+  const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' }, history: [{ drill: 'boss', ts: Date.now() }] });
   const ready = { start: '.start-card', speak: '.band-today .today-go', eng: '.course-eng .track', pm: '.course-pm .track' };
   for (const sub of ['start', 'speak', 'eng', 'pm']) {
     const redraw = async () => { await p.evaluate((x) => window.__app.setSubject(x), sub); await p.locator(ready[sub]).first().waitFor(); };
@@ -2853,6 +2855,15 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   if (await p.locator('details.drill-group[open]').count()) throw new Error('groups open by default');
   const tall = await p.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
   if (tall > 2.6) throw new Error(`Spreken home is ${tall.toFixed(2)} screens tall`);
+  // Fri-Sun with the boss card still open: that one extra card may add at most 0.2 screen.
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); s.history = []; localStorage.setItem('spraakwater:v1', JSON.stringify(s)); });
+  await p.reload();
+  await p.locator('.band-today .today-go').waitFor();
+  const tallBoss = await p.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
+  if (tallBoss > 2.8) throw new Error(`Spreken home with the boss card is ${tallBoss.toFixed(2)} screens tall`);
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); s.history = [{ drill: 'boss', ts: Date.now() }]; localStorage.setItem('spraakwater:v1', JSON.stringify(s)); });
+  await p.reload();
+  await p.locator('.band-today .today-go').waitFor();
   // The next round is on top, then the lesson; the quests fold comes last in Vandaag. Terugluisteren is in the last band.
   const order = await p.locator('.band-today > *').evaluateAll((els) => els.map((e) => e.className));
   if (!order[1].includes('today-card') || !order[2].includes('btn-hero') || !order[order.length - 1].includes('quest-card')) throw new Error(`Vandaag order: ${order.join(' | ')}`);
