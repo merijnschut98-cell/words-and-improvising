@@ -403,3 +403,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-10 | Review eng.moulding bank | sonnet | 56 | 18.2 min | 103k | 15 rewritten, ~20 reworded, length cues fixed in ~35 items, kinds rebalanced; merged |
 | 2026-12-10 | Fix stale smoke e2e steps | sonnet | 115 | 42 min | 199k | 5 stale steps fixed (test only), smoke 114 ok; check-screen decision parked; merged |
 | 2026-12-11 | Design: split shared films per lesson | opus | 64 | 13.4 min | 259k | design doc, pilot eng.joining.spot, 7 open questions; merged |
+| 2026-12-11 | Remove the old module check; micro.mjs in smoke (+ review fixes) | sonnet | 36 | 25.3 min | 166k | merged; smoke ok except the known Spreken height step |
+| 2026-12-11 | Review: module check removal | opus | 23 | 2.6 min | 136k | merge; 1 medium (celebration e2e), 2 low; fixed |
+| 2026-12-11 | Review: film split step 0 (validator ratchets) | opus | 14 | 2.6 min | 120k | merge after fixes: 2 medium, 3 low |
