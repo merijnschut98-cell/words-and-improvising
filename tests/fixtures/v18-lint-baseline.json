@@ -184,13 +184,7 @@
     "offtopic": 37
   },
   "pm.lead": {
-    "absolute": 39,
-    "offtopic": 37,
-    "echo": 5,
-    "definition": 13,
-    "shortstem": 31,
-    "nobody": 3,
-    "length": 1
+    "offtopic": 15
   },
   "pm.perform": {
     "absolute": 60,
@@ -204,12 +198,7 @@
     "offtopic": 32
   },
   "pm.portfolio": {
-    "offtopic": 34,
-    "absolute": 53,
-    "length": 5,
-    "definition": 9,
-    "shortstem": 19,
-    "echo": 1
+    "offtopic": 26
   },
   "pm.consult": {
     "offtopic": 1
