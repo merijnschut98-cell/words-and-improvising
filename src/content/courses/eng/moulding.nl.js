@@ -953,8 +953,11 @@ export default {
     {
       id: 'eng.moulding.diagnose',
       gist: 'Zoek de oorzaak met vier vragen: welke holte, waar op het product, elk shot of af en toe, sinds wanneer; verander dan één ding tegelijk.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.diagnose.pattern', after: 0, alt: 'Tabel: één holte wijst naar de matrijs, alle holtes naar het proces of het materiaal, af en toe naar iets instabiels.' },
+        { id: 'eng.moulding.diagnose.shape', after: 2, alt: 'Tabel van drie fouten die hun oorzaak in hun vorm laten zien: jetting, inzakplek en brandplekken.' },
+      ],
       title: 'De oorzaak van een fout vinden',
       pre: [
         {
@@ -1024,7 +1027,7 @@ export default {
     {
       id: 'eng.moulding.warpage',
       gist: 'Kromtrekken is ongelijke krimp door dikte, temperatuurverschil en vezeloriëntatie; het proces lost het maar beperkt op, een staalwijziging is blijvend maar duur.',
-      film: 'eng.moulding.defects',
+      film: 'eng.moulding.warpage',
       figure: 'eng.moulding.part',
       title: 'Kromtrekken en maatverloop',
       pre: [
@@ -1096,8 +1099,11 @@ export default {
     {
       id: 'eng.moulding.defectdata',
       gist: 'Een fout blijvend oplossen vraagt een grondoorzaak die met data is bewezen, een bekend procesvenster en bewaking; een DOE en holtedruksensor helpen daarbij.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.defectdata.solved', after: 0, alt: 'Drie stappen van een blijvend opgeloste fout: bewezen grondoorzaak, bekend procesvenster, bewaking.' },
+        { id: 'eng.moulding.defectdata.doe', after: 'example', alt: 'Raster van de diepte van de inzakplek in micrometer voor lage en hoge druk tegen korte en lange tijd.' },
+      ],
       title: 'Fouten blijvend oplossen',
       pre: [
         {

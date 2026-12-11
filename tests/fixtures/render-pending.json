@@ -10,9 +10,11 @@
     "eng.moulding.cavities",
     "eng.moulding.cooling",
     "eng.moulding.cycle",
+    "eng.moulding.defects",
     "eng.moulding.machine",
     "eng.moulding.materials",
     "eng.moulding.screw",
+    "eng.moulding.warpage",
     "eng.switchgear.protection",
     "eng.transformers.principle"
   ]

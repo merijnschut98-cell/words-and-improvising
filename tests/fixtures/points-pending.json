@@ -25,7 +25,6 @@
     "eng.mechanics.heattreat",
     "eng.mechanics.load",
     "eng.mechanics.tensile",
-    "eng.moulding.defects",
     "eng.moulding.materials",
     "eng.moulding.moulds",
     "eng.moulding.setting",

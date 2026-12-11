@@ -953,8 +953,11 @@ export default {
     {
       id: 'eng.moulding.diagnose',
       gist: 'Find the cause with four questions: which cavity, where on the part, every shot or occasionally, since when; then change one thing at a time.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.diagnose.pattern', after: 0, alt: 'A table: one cavity points at the mould, all cavities at the process or the material, now and then at something unstable.' },
+        { id: 'eng.moulding.diagnose.shape', after: 2, alt: 'A table of three defects that show their cause in their shape: jetting, sink and burn marks.' },
+      ],
       title: 'Finding the cause of a defect',
       pre: [
         {
@@ -1024,7 +1027,7 @@ export default {
     {
       id: 'eng.moulding.warpage',
       gist: 'Warpage is uneven shrinkage from thickness, temperature difference and fibre orientation; the process fixes it only partly, a steel change lasts but costs.',
-      film: 'eng.moulding.defects',
+      film: 'eng.moulding.warpage',
       figure: 'eng.moulding.part',
       title: 'Warpage and dimensional drift',
       pre: [
@@ -1096,8 +1099,11 @@ export default {
     {
       id: 'eng.moulding.defectdata',
       gist: 'Solving a defect for good needs a root cause proven by data, a known process window and monitoring; a DOE and cavity pressure sensor help.',
-      film: 'eng.moulding.defects',
       figure: 'eng.moulding.part',
+      pictures: [
+        { id: 'eng.moulding.defectdata.solved', after: 0, alt: 'Three steps of a defect solved for good: proven root cause, known process window, monitoring.' },
+        { id: 'eng.moulding.defectdata.doe', after: 'example', alt: 'A grid of the sink depth in micrometres for low and high pressure against short and long time.' },
+      ],
       title: 'Solving defects for good',
       pre: [
         {
