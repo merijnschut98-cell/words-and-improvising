@@ -165,7 +165,7 @@ export function renderLesson(app, params, root) {
     const jump = (i) => { finished = false; p = i; block = 0; if (phases[i] === 'pre') pre = 0; draw(); };
     const goBack = () => { const b = lessonBack({ p, block, pre }, phases, lesson); if (b) { ({ p, block, pre } = b); draw(); } };
     const backBtn = () => (lessonBack({ p, block, pre }, phases, lesson)
-      ? h('button', { class: 'btn btn-ghost lesson-back', onclick: goBack }, ico('chevron-left'), ' ', t('lessonBack'))
+      ? h('button', { class: 'btn btn-quiet lesson-back', onclick: goBack }, ico('chevron-left'), ' ', t('lessonBack'))
       : null);
     const dots = (n, i) => h('div', { class: 'dots', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, k) => h('i', { class: k <= i ? 'on' : '' })));
     // Every step starts with the indicator; the rest of the screen follows it.
@@ -189,7 +189,7 @@ export function renderLesson(app, params, root) {
     };
     const partBackBtn = () => {
       const go = partBack();
-      return go ? h('button', { class: 'btn btn-ghost lesson-back', onclick: go }, ico('chevron-left'), ' ', t('lessonBack')) : null;
+      return go ? h('button', { class: 'btn btn-quiet lesson-back', onclick: go }, ico('chevron-left'), ' ', t('lessonBack')) : null;
     };
     // The global index of each part's first teach block (flatLesson put the blocks in order).
     const starts = (() => { let n = 0; return (parts || []).map((x) => { const at = n; n += (x.teach || []).length; return at; }); })();

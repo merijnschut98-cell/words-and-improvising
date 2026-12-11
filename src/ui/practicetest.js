@@ -85,7 +85,7 @@ export function renderTest(app, params, root) {
       h('div', { class: 'round-title' }, ico('notebook-pen'), ' ', t('testTitle')), h('div', {})),
     main);
   const title = spec.type === 'topic' ? topicTitleOf(meta, spec.topicId, app.lang) : `${meta.title[app.lang] || meta.title.en} · ${testLabel(t, meta, spec, app.lang)}`;
-  const back = () => h('button', { class: 'btn btn-ghost', onclick: exit }, t('backToCourse'));
+  const back = () => h('button', { class: 'btn btn-quiet', onclick: exit }, t('backToCourse'));
 
   // No bank, no test (Merijn, 6 Dec): the lessons' own questions are never a test.
   if (!hasBank(moduleId)) {

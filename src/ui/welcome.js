@@ -38,7 +38,7 @@ export function renderWelcome(app, _params, root) {
               onclick: () => { app.updateSettings({ lang: v }); show(); },
             }, label)))
           : h('span', {}),
-        h('button', { class: 'btn btn-ghost small welcome-skip', onclick: () => done() }, t('skip'))),
+        h('button', { class: 'btn btn-quiet small welcome-skip', onclick: () => done() }, t('skip'))),
       h('section', { class: 'welcome-slide' },
         // The first slide shows the Vantage mark; the others a quiet icon.
         s.icon ? h('div', { class: 'welcome-icon' }, ico(s.icon)) : brandLockup(),

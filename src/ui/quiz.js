@@ -47,12 +47,15 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
 
   // Ghost button: the question goes to the end; skipped again it stays due, unanswered, unpenalised.
   const skipBtn = () => (skippable && !onePass && st.pass === 1
-    ? h('button', { class: 'btn btn-ghost small quiz-skip', onclick: () => { st = skipQuiz(st, questions); draw(); } }, t('quizSkip'))
+    ? h('button', { class: 'btn btn-quiet small quiz-skip', onclick: () => { st = skipQuiz(st, questions); draw(); } }, t('quizSkip'))
     : null);
 
   const flagBtn = (q, inReview = false) => (flag && flag.canFlag(q) && !flag.isFlagged(q)
-    ? h('button', { class: 'btn btn-ghost small quiz-flag', onclick: () => { flag.onFlag(q); if (inReview) draw(); else answer(null); } }, t('testFlag'))
+    ? h('button', { class: 'btn btn-quiet small quiz-flag', onclick: () => { flag.onFlag(q); if (inReview) draw(); else answer(null); } }, t('testFlag'))
     : null);
+
+  // Hint, back, skip and flag are quiet text buttons in one row under the one primary button.
+  const quietRow = (...btns) => h('div', { class: 'quiet-row' }, ...btns.filter(Boolean));
 
   // The hint's lines; a struck option is also struck in the list itself.
   const hintLines = (hint) => {
@@ -88,7 +91,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     };
     if ((st.hints || {})[q.id]) { show(); return { panel, btn: null }; }
     const btn = hint ? h('button', {
-      class: 'btn btn-ghost small quiz-hint-btn',
+      class: 'btn btn-quiet small quiz-hint-btn',
       onclick: () => { st = hintQuiz(st, questions); show(); btn.remove(); },
     }, t('hintBtn')) : null;
     return { panel, btn };
@@ -99,8 +102,8 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     // Within a pass: take back the last answer. Before the first: back out of
     // the quiz (in a lesson, to the example).
     const backBtn = onePass ? null : st.i > 0
-      ? h('button', { class: 'btn btn-ghost small quiz-back', onclick: back }, ico('chevron-left'), ' ', t('quizBack'))
-      : (onBack && st.pass === 1 ? h('button', { class: 'btn btn-ghost small lesson-back', onclick: onBack }, ico('chevron-left'), ' ', t('lessonBack')) : null);
+      ? h('button', { class: 'btn btn-quiet small quiz-back', onclick: back }, ico('chevron-left'), ' ', t('quizBack'))
+      : (onBack && st.pass === 1 ? h('button', { class: 'btn btn-quiet small lesson-back', onclick: onBack }, ico('chevron-left'), ' ', t('lessonBack')) : null);
     const skip = skipBtn();
     const progress = h('p', { class: 'quiz-progress muted small' }, `${st.pass > 1 ? `${t('quizAgain')} · ` : ''}${st.i + 1}/${st.order.length}`);
     // Back on a question he already answered: show what he picked.
@@ -124,7 +127,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
         hp.panel,
         h('div', { class: 'quiz-num-row' }, input, q.unit ? h('span', { class: 'quiz-unit' }, q.unit) : null),
         picked,
-        h('div', { class: 'quiz-actions' }, h('button', { class: 'btn btn-primary', onclick: submit }, t('quizNext')), hp.btn, backBtn, skip, flagBtn(q)));
+        h('div', { class: 'quiz-actions' }, h('button', { class: 'btn btn-primary', onclick: submit }, t('quizNext')), quietRow(hp.btn, backBtn, skip, flagBtn(q))));
     }
     const kind = kindOf(q);
     if (hasBody(kind)) {
@@ -135,7 +138,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
         h('p', { class: 'quiz-kind muted small' }, t(KIND_LABEL[kind])),
         hp.panel,
         body.el,
-        hp.btn || backBtn || skip || flagBtn(q) ? h('div', { class: 'quiz-actions' }, hp.btn, backBtn, skip, flagBtn(q)) : null);
+        hp.btn || backBtn || skip || flagBtn(q) ? h('div', { class: 'quiz-actions' }, quietRow(hp.btn, backBtn, skip, flagBtn(q))) : null);
     }
     const mark = prev != null ? prev : hasGuess ? String(q.guess) : null;
     const opts = h('div', { class: 'quiz-opts' }, q.options.map((o) => h('button', {
@@ -149,7 +152,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       hp.panel,
       opts,
       picked,
-      hp.btn || backBtn || skip || flagBtn(q) ? h('div', { class: 'quiz-actions' }, hp.btn, backBtn, skip, flagBtn(q)) : null);
+      hp.btn || backBtn || skip || flagBtn(q) ? h('div', { class: 'quiz-actions' }, quietRow(hp.btn, backBtn, skip, flagBtn(q))) : null);
   }
 
   // Guess at the start → answer now → the right answer, each marked, so he
