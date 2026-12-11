@@ -23,6 +23,10 @@
     "eng.switchgear.automation#r0": "10,500 customer minutes sum (750 x 2 + 150 x 60), now: what remote switching does to the customer minutes of a ring fault (most customers back in minutes instead of one to two hours)",
     "eng.switchgear.protection#r0": "600 A / 400 = 1.5 A current transformer sum, now: why a 400/1 A current transformer sits between cable and relay (it scales the cable current down to a safe standard value)",
     "eng.switchgear.selectivity#r0": "0.3 + 0.3 + 0.3 = 0.9 s time-step sum, now: what stacking a time step on each level costs (the relay nearest the source waits longest, where the fault current is highest)",
-    "eng.switchgear.safety#r0": "1000 V low-voltage limit of NEN 3140, now: which standard applies to a 10 kV cable (NEN 3840, because NEN 3140 stops at 1,000 V AC)"
+    "eng.switchgear.safety#r0": "1000 V low-voltage limit of NEN 3140, now: which standard applies to a 10 kV cable (NEN 3840, because NEN 3140 stops at 1,000 V AC)",
+    "eng.gridplanning.loadflow#r1": "173 A current sum (3 MVA / (1.73 x 10 kV)), now: how much of a common MV cable's rating a 3 MVA connection at 10 kV takes (a good half of 250 to 300 A)",
+    "eng.gridplanning.storage#r1": "200 kWh energy sum (50 kW x 4 hours), now: what a four-hour evening peak asks of a battery (enough MWh, not only enough MW)",
+    "eng.gridplanning.investment#r0": "2033 minus 8 years = 2025 start-year sum, now: how the latest start year follows (count back from the ready date with the lead time)",
+    "eng.gridplanning.execution#r0": "8 x 3 x 45 = 1,080 jobs sum, now: what sets how many jobs a preparation team finishes per year (people, jobs per week and working weeks, less rework)"
   }
 }

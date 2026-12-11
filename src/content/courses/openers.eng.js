@@ -1523,8 +1523,8 @@ export default {
   },
   'eng.gridplanning/load': {
     2: {
-      nl: 'Op Werkkennis lees je een belastingberekening. Je rekent hoe zwaar een kabel belast is en welke stroom bij een aansluiting hoort. Straks kun je beantwoorden hoeveel procent een kabel op de piek draagt.',
-      en: 'At Working knowledge you read a load calculation. You work out how heavily a cable is loaded and which current goes with a connection. By the end you can answer what percentage a cable carries at peak.',
+      nl: 'Op Werkkennis lees je een belastingberekening. Je ziet hoe zwaar een kabel belast is en hoe een piek bij een aansluiting hoort. Straks kun je uitleggen hoeveel van de kabel op de piek in gebruik is.',
+      en: 'At Working knowledge you read a load calculation. You see how heavily a cable is loaded and how a peak belongs to a connection. By the end you can explain how much of the cable is in use at peak.',
     },
     3: {
       nl: 'Met Gevorderd maak je een prognose per station. Je gaat van scenario naar knelpunt en weegt toezeggingen met een realisatiefactor. Aan het eind kun je uitleggen hoe je uit een piek en beloofde aansluitingen een verwachting bouwt.',
@@ -1537,8 +1537,8 @@ export default {
   },
   'eng.gridplanning/design': {
     2: {
-      nl: 'Bij Werkkennis ontwerp je een ring met reserve. Je rekent uit hoeveel twee voeders samen mogen dragen als er één uitvalt. Daarna kun je beantwoorden wat de gezamenlijke piek hoogstens mag zijn.',
-      en: 'With Working knowledge you design a ring with reserve. You work out how much two feeders may carry together if one drops out. Afterwards you can answer what the combined peak may be at most.',
+      nl: 'Bij Werkkennis ontwerp je een ring met reserve. Je ziet hoeveel twee voeders samen mogen dragen als er één uitvalt. Daarna kun je uitleggen waarom de gezamenlijke piek een grens heeft.',
+      en: 'With Working knowledge you design a ring with reserve. You see how much two feeders may carry together if one drops out. Afterwards you can explain why the combined peak has a limit.',
     },
     3: {
       nl: 'Vanaf Gevorderd toets je een ontwerp aan N-1. Je bepaalt welke capaciteit overblijft als één onderdeel uitvalt en wat N-1 niet garandeert. Als je klaar bent, kun je uitleggen wat de vaste capaciteit van een station is.',
@@ -1551,8 +1551,8 @@ export default {
   },
   'eng.gridplanning/invest': {
     2: {
-      nl: 'Met Werkkennis plan je investeringen over de tijd. Je telt terug van de datum waarop iets klaar moet zijn en ziet waarom je bouwt voordat de vraag er is. Aan het eind kun je beantwoorden wanneer een project moet starten.',
-      en: 'From Working knowledge on, you plan investments over time. You count back from the date something must be ready and see why you build before demand arrives. Once you finish, you can answer when a project must start.',
+      nl: 'Met Werkkennis plan je investeringen over de tijd. Je werkt terug vanaf de datum waarop iets klaar moet zijn en ziet waarom je bouwt voordat de vraag er is. Aan het eind kun je uitleggen waarom een project al jaren eerder start.',
+      en: 'From Working knowledge on, you plan investments over time. You work back from the date something must be ready and see why you build before demand arrives. Once you finish, you can explain why a project starts years ahead.',
     },
     3: {
       nl: 'Nu je Gevorderd opent, kies je wat je eerst doet. Je weegt risico, netto contante waarde en schaarse mensen. Dan kun je uitleggen hoe je met beperkte capaciteit toch een volgorde kiest.',
@@ -1565,16 +1565,16 @@ export default {
   },
   'eng.gridplanning/flex': {
     2: {
-      nl: 'Vanaf Werkkennis ga je flexibiliteit gebruiken. Je rekent wat een aansluiting op een deel van het piekvermogen oplevert. Als je klaar bent, kun je beantwoorden hoeveel een zonnepark werkelijk mag leveren en waarvoor GOPACS dient.',
-      en: 'Once you open Working knowledge, you start using flexibility. You work out what a connection at part of the peak power gives. When you are done, you can answer how much a solar farm may really deliver and what GOPACS is for.',
+      nl: 'Vanaf Werkkennis ga je flexibiliteit gebruiken. Je ziet wat een aansluiting oplevert die maar een deel van het piekvermogen mag gebruiken. Als je klaar bent, kun je uitleggen wat een zonnepark werkelijk mag leveren en waarvoor GOPACS dient.',
+      en: 'Once you open Working knowledge, you start using flexibility. You see what a connection gives that may use only part of the peak power. When you are done, you can explain what a solar farm may really deliver and what GOPACS is for.',
     },
     3: {
-      nl: 'Zodra je Gevorderd bereikt, zet je batterijen in. Je rekent hoe lang een batterij vol vermogen levert en wanneer hij een knelpunt oplost. Na afloop kun je uitleggen hoeveel uur een batterij volhoudt.',
-      en: 'When you reach Advanced, you put batteries to work. You work out how long a battery delivers full power and when it resolves a bottleneck. After this you can explain how many hours a battery lasts.',
+      nl: 'Zodra je Gevorderd bereikt, zet je batterijen in. Je ziet hoe lang een batterij vol vermogen levert en wanneer hij een knelpunt oplost. Na afloop kun je uitleggen waarom de duur van een overbelasting telt.',
+      en: 'When you reach Advanced, you put batteries to work. You see how long a battery delivers full power and when it resolves a bottleneck. After this you can explain why the duration of an overload matters.',
     },
     4: {
-      nl: 'Bij Expert weegt een senior de waarde van uitstel. Het gaat om wat een jaar later bouwen scheelt en om een contract voor flex dat iets minder zeker is. Daarna kun je beoordelen of flex of bouwen goedkoper uitpakt.',
-      en: 'With Expert a senior weighs the value of deferral. It is about what building a year later saves and a flex contract that is a little less certain. Afterwards you can judge whether flex or building works out cheaper.',
+      nl: 'Bij Expert weegt een senior de waarde van uitstel. Het gaat om wat een jaar later bouwen oplevert en om een contract voor flex dat iets minder zeker is. Daarna kun je beoordelen of flex of bouwen goedkoper uitpakt.',
+      en: 'With Expert a senior weighs the value of deferral. It is about what building a year later yields and a flex contract that is a little less certain. Afterwards you can judge whether flex or building works out cheaper.',
     },
   },
 };

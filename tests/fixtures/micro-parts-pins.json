@@ -585,6 +585,118 @@
       "inspection",
       "old",
       "practice"
+    ],
+    "eng.gridplanning.demand": [
+      "factor",
+      "group",
+      "categories",
+      "levels",
+      "pitfalls"
+    ],
+    "eng.gridplanning.loadflow": [
+      "question",
+      "rating",
+      "voltage",
+      "feeder",
+      "moments"
+    ],
+    "eng.gridplanning.forecast": [
+      "layers",
+      "scenarios",
+      "promises",
+      "exceedance",
+      "pitfalls"
+    ],
+    "eng.gridplanning.timeseries": [
+      "series",
+      "draws",
+      "hosting",
+      "value",
+      "risk"
+    ],
+    "eng.gridplanning.criteria": [
+      "checks",
+      "structure",
+      "voltage",
+      "shortcircuit",
+      "pitfalls"
+    ],
+    "eng.gridplanning.structures": [
+      "ring",
+      "reserve",
+      "openpoint",
+      "restoration",
+      "pitfall"
+    ],
+    "eng.gridplanning.redundancy": [
+      "n1",
+      "firm",
+      "levels",
+      "nonfirm",
+      "pitfalls"
+    ],
+    "eng.gridplanning.riskdesign": [
+      "risk",
+      "voll",
+      "sum",
+      "limits",
+      "debate"
+    ],
+    "eng.gridplanning.plan": [
+      "plan",
+      "review",
+      "april",
+      "money",
+      "pitfall"
+    ],
+    "eng.gridplanning.investment": [
+      "scenarios",
+      "bottlenecks",
+      "queue",
+      "leadtime",
+      "noregret"
+    ],
+    "eng.gridplanning.prioritise": [
+      "criteria",
+      "npv",
+      "bundling",
+      "scarcity",
+      "pitfalls"
+    ],
+    "eng.gridplanning.execution": [
+      "chain",
+      "standard",
+      "contractors",
+      "permits",
+      "rework"
+    ],
+    "eng.gridplanning.alternatives": [
+      "why",
+      "clipping",
+      "rights",
+      "groups",
+      "limits"
+    ],
+    "eng.gridplanning.flex": [
+      "hours",
+      "market",
+      "curtail",
+      "contracts",
+      "limits"
+    ],
+    "eng.gridplanning.storage": [
+      "units",
+      "helps",
+      "worse",
+      "contracts",
+      "control"
+    ],
+    "eng.gridplanning.deferral": [
+      "value",
+      "cost",
+      "risk",
+      "regulation",
+      "start"
     ]
   }
 }
