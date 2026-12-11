@@ -117,8 +117,8 @@ const OLD_SAY = [
   [ // s5 the worked example
     B('Een voorbeeld. De maximale belasting is {n:300} ampère, de kleinste foutstroom aan het eind {n:2000} ampère, en de stroomtransformator is {n:400} op {n:1}.',
       'An example. The maximum load is {n:300} amps, the smallest fault current at the end {n:2000} amps, and the current transformer is {n:400} to {n:1}.'),
-    B('Trap één staat op {n:450} ampère, {n:1.5} keer de maximale belasting, met {n:0.5} seconde vertraging. Aan de relaiskant van de stroomtransformator is dat {n:1.125} ampère.',
-      'Stage one is set at {n:450} amps, {n:1.5} times the maximum load, with a {n:0.5} second delay. On the relay side of the current transformer that is {n:1.125} amps.'),
+    B('Trap één staat op {n:450} ampère, {n:1.5} keer de maximale belasting, met {n:0.5} seconde vertraging.',
+      'Stage one is set at {n:450} amps, {n:1.5} times the maximum load, with a {n:0.5} second delay.'),
     B('Trap twee staat op {n:4000} ampère, zonder vertraging.',
       'Stage two is set at {n:4000} amps, with no delay.'),
     B('Een fout aan het eind van {n:2000} ampère schakelt af op trap één, na {n:0.5} seconde. Een fout vlak bij het onderstation van {n:12000} ampère schakelt direct af op trap twee.',

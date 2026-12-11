@@ -177,7 +177,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   const e = `${r.example.text}\n${r.example.reveal}`;
   assert(e.includes('twee trafo’s van 40 MVA') && e.includes('46 MVA') && e.includes('2 MVA per jaar') && e.includes('6 jaar'), 'redundancy example');
   assert(e.includes('koelhuis van 3 MVA') && e.includes('batterij van 4 MVA'), 'requests');
-  assert(e.includes('6 MVA boven N-1') && e.includes('46 MVA, 115%') && e.includes('34 MVA aan trafocapaciteit') && e.includes('52 MVA'), 'redundancy answer');
+  assert(e.includes('6 MVA boven N-1') && e.includes('46 MVA, 115%') && e.includes('34 MVA aan trafocapaciteit') && e.includes('piek al 52 MVA'), 'redundancy answer');
 }
 // loadflow: I = S / (√3 × U); 2,5 MVA at 10 kV ≈ 144 A; 210 + 144 = 354 A = 118 % of 300 A
 const RATE = 300;

@@ -51,7 +51,9 @@ const spec = {
       1: { points: ['ex.text.2', 'ex.ask'] },
       2: { points: ['ex.text.1', 'ex.reveal.1'] },
       3: { points: ['ex.reveal.1'] },
-      4: { points: ['ex.text.2'] },
+      4: { points: ['ex.text.2'], say: {
+        nl: 'De piek groeit zo’n {n:20} per jaar. Over {n:2} jaar is de overbelasting {n:300} kilowattuur, de hele batterij. Over {n:3} jaar is het {n:360}, en dat is te veel.',
+        en: 'The peak grows about {n:20} a year. In {n:2} years the overload is {n:300} kilowatt hours, the whole battery. In {n:3} years it is {n:360}, and that is too much.' } },
       5: { points: ['ex.reveal.2'] },
     }, [], null, 's4'),
   ],

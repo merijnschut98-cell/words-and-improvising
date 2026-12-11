@@ -48,8 +48,8 @@ const spec = {
     }, [], null, 's2'),
     scene(6, RED, 3, {
       0: { points: ['t2.1'], say: {
-        nl: 'Twee trafo’s van {n:40} megavoltampère geven een {t:Vaste capaciteit|vaste capaciteit} van zo’n {n:40}, geen {n:80}. Dat is wat er overblijft als het grootste component eruit ligt.',
-        en: 'Two {n:40} megavolt ampere transformers give a {t:Firm capacity|firm capacity} of about {n:40}, not {n:80}. That is what is left with the largest component out.' } },
+        nl: 'Zo’n reserve kost capaciteit. Twee trafo’s van {n:40} megavoltampère geven een {t:Vaste capaciteit|vaste capaciteit} van zo’n {n:40}, geen {n:80}. Dat is wat er overblijft als het grootste component eruit ligt.',
+        en: 'Such a reserve costs capacity. Two {n:40} megavolt ampere transformers give a {t:Firm capacity|firm capacity} of about {n:40}, not {n:80}. That is what is left with the largest component out.' } },
       1: { points: ['t2.1', 't2.2'], say: {
         nl: 'Het grootste deel van het jaar staat de helft stil als reserve. Voor een paar kabels geldt hetzelfde, dus het station is half leeg en vol tegelijk.',
         en: 'For most of the year half of it sits idle as reserve. A pair of cables works the same way, so the station is half empty and full at once.' } },
