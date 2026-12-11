@@ -9,8 +9,10 @@ import { MODULES, isComing } from '../content/courses/index.js';
 import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
-import { startHead, subjectTitle, guideGreeting } from './flairui.js';
-import { h, DRILL_ICON, enableOnFail } from './dom.js';
+import { startHead, subjectTitle, guideGreeting, goalLine, dueFor } from './flairui.js';
+import { guide, guideOn, statusModel } from './guide.js';
+import { goalProgress } from '../core/flair.js';
+import { h, DRILL_ICON, enableOnFail, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { levelFromXp, isStreakAlive, daysPractised } from '../core/progress.js';
 import { currentQuests, questTarget } from '../core/quests.js';
@@ -101,25 +103,23 @@ function questRow(app, q) {
 // Learn → Practise → Own, as a small label on each drill.
 export const masteryBadge = (t, m) => h('span', { class: `mastery m-${m}` }, t(`mastery_${m}`));
 
-// My real week: the next event to rehearse, a reflection that is due, or an invitation.
+// My real week: the next event to rehearse (an action card), a reflection that is due, or an invitation (rows).
 function realWeekCard(app) {
   const t = app.t;
   const today = app.today();
   const due = needsReflection(app.state.events, today)[0];
   const next = upcoming(app.state.events, today)[0];
   const open = () => app.go('realweek');
-  if (due) {
-    return h('button', { class: 'btn rw-card', onclick: open },
-      h('span', { class: 'rw-card-title' }, ico('notebook-pen'), ' ', t('rwReflectNow')), h('span', { class: 'muted small' }, due.text));
-  }
+  if (due) return rowCard({ cls: 'rw-card', icon: 'notebook-pen', label: t('rwReflectNow'), meta: due.text, onclick: open });
   if (next) {
-    return h('div', { class: 'card rw-home' },
-      h('div', {}, h('p', { class: 'muted small' }, ico('calendar'), ` ${t('rwComing')} · `, ico(EVENT_ICON[next.type]), ` ${fmtDay(app, next.date)}`), h('p', { class: 'rw-text' }, next.text)),
+    return h('div', { class: 'card action-card rw-home' },
+      h('h3', { class: 'action-title rw-text' }, next.text),
+      h('p', { class: 'action-line muted' }, ico('calendar'), ` ${t('rwComing')} · `, ico(EVENT_ICON[next.type]), ` ${fmtDay(app, next.date)}`),
       h('div', { class: 'rw-actions' },
         h('button', { class: 'btn btn-ghost small', onclick: (ev) => { ev.currentTarget.disabled = true; startRehearsal(app, next); } }, ico('mic'), ' ', t('rwRehearse')),
-        h('button', { class: 'btn btn-ghost small', onclick: open }, t('rwAll'))));
+        h('button', { class: 'btn btn-quiet small', onclick: open }, t('rwAll'))));
   }
-  return h('button', { class: 'btn btn-ghost rw-invite', onclick: open }, ico('calendar'), ' ', t('rwInvite'));
+  return rowCard({ cls: 'rw-invite', icon: 'calendar', label: t('rwTitle'), meta: t('rwEntry'), onclick: open });
 }
 
 // "One next thing": the single round recommended now, and why.
@@ -135,10 +135,10 @@ function todayCard(app) {
     app.go('round', { prompt: pick.prompt });
   };
   const week = programmeWeek(app.state, app.today());
-  return h('section', { class: 'card today-card' },
+  return h('section', { class: 'card action-card today-card' },
     h('p', { class: 'today-label' }, week ? `${t('todayNext')} · ${t('progWeek', week, t(`progTheme_${PROGRAMME[week - 1].id}`))}` : t('todayNext')),
-    h('p', { class: 'today-what' }, ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)),
-    h('p', { class: 'muted small' }, why),
+    h('h3', { class: 'action-title today-what' }, ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)),
+    h('p', { class: 'action-line muted' }, why),
     nudgeLine(app),
     h('button', { class: 'btn btn-primary today-go', onclick: go }, ico('play'), ' ', pick.reason === 'event' ? t('todayRehearse') : t('todayGo')));
 }
@@ -161,7 +161,8 @@ function situationFinder(app) {
       }, ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)))))));
 }
 
-// The optional 4-week programme: start, status with this week's drills, stop.
+// The optional 4-week programme, an action card: a line and one button. The week's drills are the
+// next-round card's business (it picks from them), so they are not listed again here.
 function programmeCard(app) {
   const t = app.t;
   const s = app.state;
@@ -169,9 +170,9 @@ function programmeCard(app) {
   const week = programmeWeek(s, today);
   if (!week) {
     const finished = !!(s.programme && s.programme.start);
-    return h('section', { class: 'card programme-card' },
-      h('h3', { class: 'card-title' }, t('progTitle')),
-      h('p', { class: 'prog-intro' }, finished ? t('progDone') : t('progShort')),
+    return h('section', { class: 'card action-card programme-card' },
+      h('h3', { class: 'action-title' }, t('progTitle')),
+      h('p', { class: 'action-line muted' }, finished ? t('progDone') : t('progShort')),
       h('button', {
         class: 'btn btn-ghost',
         onclick: () => {
@@ -187,13 +188,11 @@ function programmeCard(app) {
       }, finished ? t('progRestart') : t('progStart')));
   }
   const theme = PROGRAMME[week - 1];
-  return h('section', { class: 'card programme-card' },
-    h('h3', { class: 'card-title' }, t('progTitle')),
-    h('p', {}, h('b', {}, t('progWeek', week, t(`progTheme_${theme.id}`)))),
+  return h('section', { class: 'card action-card programme-card' },
+    h('h3', { class: 'action-title' }, t('progTitle')),
+    h('p', { class: 'action-line muted' }, t('progWeek', week, t(`progTheme_${theme.id}`))),
     baselineDue(s, today) && s.programme.baseline.lang !== app.lang ? h('p', { class: 'note' }, t('progOtherLang')) : null,
-    h('div', { class: 'finder-drills' }, theme.drills.map((d) => h('button', { class: 'btn btn-ghost small', onclick: () => app.startDrill(d) },
-      ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)))),
-    h('button', { class: 'btn btn-ghost small prog-stop', onclick: () => { app.setState(stopProgramme(app.state)); app.go('home'); } }, t('progStop')));
+    h('button', { class: 'btn btn-ghost prog-stop', onclick: () => { app.setState(stopProgramme(app.state)); app.go('home'); } }, t('progStop')));
 }
 
 // A drill tile: icon, name, mastery and level pips.
@@ -243,7 +242,7 @@ function speakModules(app) {
         type: 'button', class: 'module-row module-link',
         onclick: () => app.go('module', { subject: 'speak', moduleId: meta.id }),
       }, ...moduleMeta(app, meta, t('moduleLevels', ...((m) => [m.done, m.total])(levelsDone(app.state, meta))))))));
-  return h('section', { class: 'card speak-modules' }, h('h2', { class: 'card-title' }, t('speakModules')), h('p', { class: 'muted small' }, t('speakModulesSub')), rows);
+  return h('section', { class: 'card row-group speak-modules', 'aria-label': t('speakModules') }, rows);
 }
 
 // The speaking home below the header: four bands (speakLayout), one primary button; quests and practice fold shut.
@@ -258,43 +257,36 @@ function speakBands(app) {
   const ITEMS = {
     next: () => todayCard(app),
     quests: (o) => questCard(app, o),
-    lesson: () => h('button', { class: 'btn btn-hero', onclick: () => app.startLesson() },
-      h('span', { class: 'hero-title' }, ico('layers'), ' ', doneToday ? t('lessonDone') : t('todayLesson')),
-      h('span', { class: 'hero-sub' }, weak ? `${t('lessonSub')} · ${t('lessonFocus', t(`drill_${weak}`))}` : t('lessonSub'))),
-    reviews: () => (dueCount ? h('button', { class: 'btn review-card', onclick: () => app.startReviews() },
-      h('span', { class: 'hero-title' }, ico('repeat'), ' ', t('reviewTitle')),
-      h('span', { class: 'hero-sub' }, t('reviewSub', Math.min(3, dueCount)))) : null),
-    quick: () => h('button', { class: 'btn btn-ghost quick-btn', onclick: () => app.startQuick() }, ico('timer'), ' ', t('quickRound')),
+    lesson: () => rowCard({
+      cls: 'btn-hero', icon: 'layers', label: doneToday ? t('lessonDone') : t('todayLesson'),
+      meta: weak ? `${t('lessonSub')} · ${t('lessonFocus', t(`drill_${weak}`))}` : t('lessonSub'), onclick: () => app.startLesson(),
+    }),
+    reviews: () => (dueCount ? rowCard({ cls: 'review-card', icon: 'repeat', label: t('reviewTitle'), meta: t('reviewSub', Math.min(3, dueCount)), onclick: () => app.startReviews() }) : null),
+    quick: () => rowCard({ cls: 'quick-btn', icon: 'timer', label: t('quickRound'), onclick: () => app.startQuick() }),
     modules: () => speakModules(app),
     allDrills: (o) => speakFold(app, 'practice', 'card practice-fold', o,
       [h('h2', { class: 'card-title' }, t('speakPractice')),
         h('span', { class: 'muted small' }, t('speakPracticeCount', DRILL_GROUPS.reduce((n, g) => n + g.drills.length, 0)))],
       h('div', { class: 'drill-groups fold-body' }, DRILL_GROUPS.map((g) => drillGroup(app, g, open.includes(g.id))))),
-    boss: () => (bossAvailable(s, new Date()) ? h('button', {
-      class: 'btn boss-card',
+    boss: () => (bossAvailable(s, new Date()) ? rowCard({
+      cls: 'boss-card', icon: 'crown', label: t('bossTitle'), meta: t('bossSub'),
       onclick: () => { app.session = null; app.go('round', { prompt: makePrompt('boss', app.content, Math.random, s.seen) }); },
-    }, h('span', { class: 'hero-title' }, ico('crown'), ' ', t('bossTitle')), h('span', { class: 'hero-sub' }, t('bossSub'))) : null),
+    }) : null),
     programme: () => programmeCard(app),
-    targeted: () => h('button', {
-      class: 'drill convo-card target-card',
+    targeted: () => rowCard({
+      cls: 'convo-card target-card', icon: 'crosshair', label: t('targetTitle'), meta: s.settings.apiKey ? t('targetSubAI') : t('targetSub'),
       onclick: async (e) => {
         const btn = e.currentTarget;
         btn.disabled = true;
-        btn.querySelector('.muted').textContent = t('targetLoading');
+        btn.querySelector('.row-meta').textContent = t('targetLoading');
         await app.startTargeted();
       },
-    },
-    h('span', { class: 'drill-icon' }, ico('crosshair')),
-    h('span', { class: 'drill-name' }, t('targetTitle')),
-    h('span', { class: 'muted small' }, s.settings.apiKey ? t('targetSubAI') : t('targetSub'))),
+    }),
     realweek: () => realWeekCard(app),
-    conversation: () => h('button', {
-      class: 'drill convo-card',
+    conversation: () => rowCard({
+      cls: 'convo-card', icon: 'message-circle', label: t('convoTitle'), meta: s.settings.apiKey ? t('convoSub') : t('convoNeedsKey'),
       onclick: () => app.go(s.settings.apiKey ? 'conversation' : 'settings'),
-    },
-    h('span', { class: 'drill-icon' }, ico('message-circle')),
-    h('span', { class: 'drill-name' }, t('convoTitle')),
-    h('span', { class: 'muted small' }, s.settings.apiKey ? t('convoSub') : t('convoNeedsKey'))),
+    }),
     finder: () => situationFinder(app),
     listen: () => listenEntry(app),
   };
@@ -430,6 +422,17 @@ function subjectHeader(app) {
       s.freezes ? h('span', { class: 'freezes', title: t('freezesTitle') }, ico('snowflake'), ` ${s.freezes}`) : null));
 }
 
+// Andon on a subject home speaks only when he has something to say: the daily-goal line, small
+// beside the tower. No introduction here (that is the start screen's), no day line, no bubble.
+export function speakGreeting(app) {
+  if (!guideOn(app.state)) return null;
+  const line = goalLine(app);
+  if (!line) return null;
+  const status = statusModel({ due: dueFor(app, 'speak'), goalDone: goalProgress(app.state, app.today()).done });
+  return h('div', { class: 'guide-greeting guide-quiet', 'data-subject': 'speak', 'data-line': 'goal', 'data-status': status.status },
+    guide(app.state, { mood: 'idle', size: 32, status }), line);
+}
+
 export function renderHome(app, _params, root) {
   const t = app.t;
   const s = app.state;
@@ -453,7 +456,7 @@ export function renderHome(app, _params, root) {
     h('main', { class: 'screen home speak-home' },
       h('h1', { class: 'sr' }, t('subject_speak')),
       breakCard(app, showBreak),
-      guideGreeting(app, { subject: 'speak', goal: true }),
+      speakGreeting(app),
       h('div', { class: 'bands' }, ...speakBands(app)),
       navigator.onLine ? null : h('p', { class: 'note' }, t('offline'))),
     navBar(app, 'home'),

@@ -1,3 +1,5 @@
+import { ico } from './icons.js';
+
 // Minimal hyperscript helper: h('div', {class: 'x', onclick}, child, ...)
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -45,4 +47,23 @@ export function aiErrorText(t, res) {
   const table = t('coachErr');
   const base = table[res.error] || table.unknown;
   return res.detail && ['request', 'permission', 'unknown'].includes(res.error) ? `${base} ${res.detail}` : base;
+}
+
+// The two card types of a home screen (unslop phase 4). A row is one tap: icon,
+// label, an optional line of meta and a chevron. An action card is a title, one
+// line and one button. `cls` keeps the old class names the tests and e2e use.
+export function rowCard({ cls = '', icon, label, meta = null, onclick, ...attrs }) {
+  return h('button', { type: 'button', class: `row-card ${cls}`.trim(), onclick, ...attrs },
+    h('span', { class: 'row-icon', 'aria-hidden': 'true' }, icon ? ico(icon) : null),
+    h('span', { class: 'row-text' },
+      h('span', { class: 'row-label' }, label),
+      meta ? h('span', { class: 'row-meta' }, meta) : null),
+    h('span', { class: 'row-chev', 'aria-hidden': 'true' }, ico('chevron-right')));
+}
+
+export function actionCard({ cls = '', tag = 'section', title, line = null, ...attrs }, ...rest) {
+  return h(tag, { class: `card action-card ${cls}`.trim(), ...attrs },
+    h('h3', { class: 'action-title' }, title),
+    h('p', { class: 'action-line muted' }, line),
+    ...rest);
 }
