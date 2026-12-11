@@ -415,3 +415,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: lint eng.safety, eng.ot | sonnet | 21 | 3.9 min | 170k | merge after 6 fixes (two defensible answers, echo, parity) |
 | 2026-12-11 | Lesson question lint: eng.cyber, eng.improve | sonnet | 28 | 10 min | 225k | 272 → 2 findings; ~107 questions; merged after review |
 | 2026-12-11 | Review: lint eng.cyber, eng.improve | sonnet | 27 | 4.4 min | 170k | merge after 8 fixes (second defensible answers, forced distractors, catchball stem) |
+| 2026-12-11 | Lesson question lint: pm.stuck, pm.outside | sonnet | 35 | 10 min | 201k | 286 → 69 findings; ~95 questions; merged after review |
+| 2026-12-11 | Review: lint pm.stuck, pm.outside | sonnet | 29 | 6.8 min | 179k | merge after 15 fixes (defensible distractors, nl/en stem mismatch, giveaways) |
