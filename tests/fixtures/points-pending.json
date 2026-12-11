@@ -16,7 +16,6 @@
     "eng.lines.robots",
     "eng.lines.variants",
     "eng.machining.drilling",
-    "eng.machining.milling",
     "eng.machining.tooling",
     "eng.maintenance.failure",
     "eng.mechanics.fatigue",

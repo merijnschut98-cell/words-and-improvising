@@ -297,7 +297,7 @@ export default {
     {
       id: 'eng.machining.mill',
       gist: 'A machining centre changes its own tools, and a round cutter leaves an inside corner with at least the radius of the cutter.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.mill',
       figure: 'eng.machining.mill',
       title: 'Milling: the machining centre',
       pre: [
@@ -368,7 +368,7 @@ export default {
     {
       id: 'eng.machining.millfeeds',
       gist: 'In milling, think in cutting speed and feed per tooth, not S and F: raise the speed and leave F alone, and the cutter rubs.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millfeeds',
       figure: 'eng.machining.mill',
       title: 'Cutting data in milling',
       pre: [
@@ -439,7 +439,7 @@ export default {
     {
       id: 'eng.machining.millstrategy',
       gist: 'Climb milling is standard on modern CNC machines; at small width of cut, correct feed per tooth for chip thinning; trochoidal milling often removes more.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millstrategy',
       figure: 'eng.machining.mill',
       title: 'Milling strategy: climb, chip thinning, trochoidal',
       pre: [
@@ -511,7 +511,7 @@ export default {
     {
       id: 'eng.machining.fiveaxis',
       gist: 'A five-axis machine saves setups; most suppliers use 3+2, and simultaneous motion is needed for free-form shapes such as impellers and turbine blades.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.fiveaxis',
       figure: 'eng.machining.fiveaxis',
       title: 'Five-axis milling: 3+2 or simultaneous',
       pre: [

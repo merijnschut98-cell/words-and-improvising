@@ -297,7 +297,7 @@ export default {
     {
       id: 'eng.machining.mill',
       gist: 'Een bewerkingscentrum wisselt zelf gereedschap, en een ronde frees laat een binnenhoek achter met minstens de straal van de frees.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.mill',
       figure: 'eng.machining.mill',
       title: 'Frezen: het bewerkingscentrum',
       pre: [
@@ -368,7 +368,7 @@ export default {
     {
       id: 'eng.machining.millfeeds',
       gist: 'Reken bij frezen in snijsnelheid en voeding per tand, niet in S en F: toerental omhoog met F gelijk laat de frees schrapen.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millfeeds',
       figure: 'eng.machining.mill',
       title: 'Snijwaarden bij frezen',
       pre: [
@@ -439,7 +439,7 @@ export default {
     {
       id: 'eng.machining.millstrategy',
       gist: 'Meelopend frezen is standaard op moderne CNC-machines; bij kleine snedebreedte corrigeer je de voeding per tand voor spaanverdunning, en trochoïdaal frezen haalt vaak meer volume.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.millstrategy',
       figure: 'eng.machining.mill',
       title: 'Freesstrategie: meelopend, spaanverdunning, trochoïdaal',
       pre: [
@@ -511,7 +511,7 @@ export default {
     {
       id: 'eng.machining.fiveaxis',
       gist: 'Een vijfassige machine bespaart opspanningen; 3+2 doen de meeste toeleveranciers, simultaan bewegen is nodig voor vrije vormen zoals pompwaaiers en turbinebladen.',
-      film: 'eng.machining.milling',
+      film: 'eng.machining.fiveaxis',
       figure: 'eng.machining.fiveaxis',
       title: 'Vijfassig frezen: 3+2 of simultaan',
       pre: [
