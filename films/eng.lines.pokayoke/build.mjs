@@ -64,23 +64,25 @@ const spec = {
         en: 'The {t:Interlock|interlock} is a rule in the PLC. The next step is allowed only when every check is OK. The press goes down only when both product sensors confirm, and here the clamp releases the housing only at eight OKs. Without an interlock a sensor is just a lamp that people learn to ignore.' } },
       2: { points: ['t4.1'] },
       3: { points: ['t5.1'] },
-      4: { points: ['t5.1', 't5.2'] },
+      4: { points: ['t5.1'], say: {
+        nl: 'Keurt een camera {n:3} procent goede producten af, dan worden operators boos, en al snel vindt iemand de overbruggingssleutel.',
+        en: 'If a camera rejects {n:3} percent good products, operators get angry, and soon someone finds the bypass key.' } },
     }, [
       { at: 3, beat: {
-        nl: 'Een tweede controleur vangt nog niet alles: ga naar de bron.', en: 'A second inspector still does not catch everything: go to the source.', focus: null, points: ['ex.text.2', 'ex.text.3', 'ex.text.4'],
+        nl: 'Een tweede controleur vangt nog niet alles: ga naar de bron.', en: 'A second inspector still does not catch everything: go to the source.', focus: ['clamp'], points: ['ex.text.2', 'ex.text.3', 'ex.text.4'],
         say: {
-          nl: 'De klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij. Die vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld. Ga naar de bron. Een momentgestuurde schroefmachine die de schroeven telt, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle acht OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke de volgende is.',
-          en: 'The customer has complained three times this quarter, and the quality manager wants a second inspector. That one catches part of what the first misses, but still not everything, and costs money every shift. Go to the source. A torque nutrunner that counts the screws, with an interlock in the PLC, so the housing moves on only when all eight are OK. Show the screw order on a screen, so the operator sees which is next.' } } },
+          nl: 'De klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij. Die vangt een deel van wat de eerste mist, maar niet alles, en kost elke dienst geld. Ga naar de bron, de schroefmachine die telt, met de interlock die pas bij acht keer OK loslaat. Laat de schroefvolgorde op een scherm zien, en volg de eerste weken het overbruggen en de valse alarmen.',
+          en: 'The customer has complained three times this quarter, and the quality manager wants a second inspector. That one catches part of what the first misses, but not everything, and costs money every shift. Go to the source, the nutrunner that counts, with the interlock that releases only at eight OKs. Show the screw order on a screen, and follow the bypassing and the false alarms in the first weeks.' } } },
       { at: 7, beat: {
-        nl: 'Tekenen van een omzeilde check: een weggebogen houder, tape, een sleutel.', en: 'Signs of a bypassed check: a bent holder, tape, a key.', focus: null, points: ['t4.2'],
+        nl: 'Tekenen van een omzeilde check: een weggebogen houder, tape, een sleutel.', en: 'Signs of a bypassed check: a bent holder, tape, a key.', focus: ['key'], points: ['t4.2'],
         say: {
           nl: 'Kijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel op het paneel. Dat zijn tekenen dat een check wordt ontweken.',
           en: 'On the floor, look for a bent sensor holder, tape over a sensor or a bypass key on the panel. Those are signs that a check is being avoided.' } } },
       { at: 8, beat: {
         nl: 'Vraag: hoe vaak overbrugd, hoe vaak vals alarm?', en: 'Ask: how often bypassed, how often a false alarm?', focus: null, points: ['t5.2'],
         say: {
-          nl: 'Engineers discussiëren over hoe streng je een check afstelt. Te ruim laat fouten door, te streng geeft valse afkeur. Vraag hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft. Dan weet je of hij echt werkt.',
-          en: 'Engineers argue about how strict to set a check. Too loose lets errors through, too strict gives false rejects. Ask how often each check is bypassed and how often it gives a false alarm. Then you know whether it really works.' } } },
+          nl: 'Engineers discussiëren over hoe streng je een check afstelt. Vraag dus hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft. Dan weet je of hij echt werkt.',
+          en: 'Engineers argue about how strict to set a check. So ask how often each check is bypassed and how often it gives a false alarm. Then you know whether it really works.' } } },
     ], null, 's3', { nl: 'Interlock en controleren', en: 'Interlock and inspecting' }),
   ],
   skip: [],

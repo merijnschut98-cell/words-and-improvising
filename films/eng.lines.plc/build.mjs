@@ -41,7 +41,7 @@ const spec = {
       3: { points: ['t3.2'] },
     }, [noteBeat(3, 'Ladder, structured text, IEC 61131-3: elk merk eigen software.', 'Ladder, structured text, IEC 61131-3: every brand its own software.', {
       nl: 'Naast ladder bestaat gestructureerde tekst, in het Engels structured text. Een norm legt die talen vast, zodat programma’s van verschillende merken op elkaar lijken. Elk merk heeft wel zijn eigen software.',
-      en: 'Besides ladder there is structured text. A standard fixes those languages, so programs of different brands look alike. Each brand does have its own software.' }, ['t3.2'])]),
+      en: 'Besides ladder there is structured text. A standard fixes those languages, so programs of different brands look alike. Each brand does have its own software.' }, ['t3.2'], ['ladder'])]),
     scene(2, PLC, 1, {
       0: { points: ['t4.1'] },
       1: { points: ['t4.2'], say: {
@@ -55,12 +55,12 @@ const spec = {
         en: 'The question is almost always: which input is the PLC waiting for, and does it come? So look at the clamp. Closed? Then it is the sensor: shifted, dirty or a broken cable. Open? Then the air or the valve.' } },
     }, [noteBeat(2, 'Een interlock blokkeert de volgende stap tot alle checks OK zijn.', 'An interlock blocks the next step until all checks are OK.', {
       nl: 'Een interlock werkt net zo. Dat is een regel in de PLC die de volgende stap blokkeert, tot alle checks in orde zijn. Daarom kan een vuile of verschoven sensor een hele lijn stilleggen.',
-      en: 'An interlock works the same way. It is a rule in the PLC that blocks the next step until all checks are fine. That is why a dirty or shifted sensor can stop a whole line.' }, ['t4.2'])]),
+      en: 'An interlock works the same way. It is a rule in the PLC that blocks the next step until all checks are fine. That is why a dirty or shifted sensor can stop a whole line.' }, ['t4.2'], ['hmi2'])]),
   ],
   skip: [],
 };
 const label = {
-  nl: 'Een persstation: een besturingskast zonder deur met een voeding, de PLC, een ingangskaart en een uitgangskaart met lampjes, een veiligheidsrelais en een signaalzuil; een werkbank met een mal en een onderdeel, een aanwezigheidssensor, een klemcilinder met een sensor, een pers en twee ventielen; een bedienpaneel met een HMI-scherm, een noodstop, een startknop en een resetknop. Kaarten tonen de scancyclus, een ladderdiagram, het HMI-scherm met de stappen van het programma en tekstpanelen met wat de voice noemt.',
-  en: 'A press station: a control cabinet with its door off holding a power supply, the PLC, an input card and an output card with lamps, a safety relay and a signal tower; a bench with a fixture and a part, a presence sensor, a clamp cylinder with a sensor, a press and two valves; an operator panel with an HMI screen, an emergency stop, a start button and a reset button. Cards show the scan cycle, a ladder diagram, the HMI screen with the steps of the program and text panels with what the voice names.',
+  nl: 'Een persstation: een besturingskast zonder deur met een voeding, de PLC, een ingangskaart en een uitgangskaart met lampjes, een veiligheidsrelais en een signaalzuil; een werkbank met een mal en een onderdeel, een aanwezigheidssensor, een klemcilinder met een sensor, een pers en twee ventielen; een bedienpaneel met een HMI-scherm, een noodstop, een startknop en een resetknop. Kaarten tonen een digitaal en een analoog signaal, de scancyclus, een ladderdiagram en dezelfde regel als gestructureerde tekst, en het HMI-scherm met de stappen van het programma en de interlock.',
+  en: 'A press station: a control cabinet with its door off holding a power supply, the PLC, an input card and an output card with lamps, a safety relay and a signal tower; a bench with a fixture and a part, a presence sensor, a clamp cylinder with a sensor, a press and two valves; an operator panel with an HMI screen, an emergency stop, a start button and a reset button. Cards show a digital and an analog signal, the scan cycle, a ladder diagram and the same rule as structured text, and the HMI screen with the steps of the program and the interlock.',
 };
 await buildFilm(spec, { cams: CAMS, label, stage: join(HERE, 'stage.js'), audit: process.argv.includes('--audit') });

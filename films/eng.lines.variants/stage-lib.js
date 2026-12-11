@@ -270,6 +270,19 @@ const STAGE = (() => {
     }
     return s;
   }
+  // the sequencing film's opening: blocks of one variant, or a small pattern that repeats (the question, not the answer)
+  function openCard(p) {
+    let s = panel(8, 250, 624, 144);
+    const row = (y, name, letters, a) => {
+      if (a <= 0.01) return '';
+      let g = T(24, y + 24, name, 20, 'start', 'vr-mute');
+      letters.forEach((v, i) => { g += R(150 + i * 40, y, 34, 34, 'vr-tile', 4) + T(167 + i * 40, y + 24, v, 22, 'middle', 'vr-big'); });
+      return `<g opacity="${clamp(a, 0, 1).toFixed(2)}">${g}${T(150 + letters.length * 40 + 8, y + 24, '…', 22, 'start', 'vr-mute')}</g>`;
+    };
+    s += row(270, tx('blokken', 'blocks'), ['A', 'A', 'A', 'B', 'B', 'C'], span(p, 0.05, 0.25));
+    s += row(332, tx('patroon', 'pattern'), C.HJ.pattern.slice(0, 6), span(p, 0.4, 0.6));
+    return s;
+  }
   // s8: the build order coming to the line, the last six frozen; a rush order bounces off
   function queueCard(t, rush, cross) {
     const P6 = C.HJ.pattern;
@@ -376,8 +389,9 @@ const STAGE = (() => {
       seq = SEQ7;
       c = 6 + t / TP;
       vis.dayc = span(u, 0, 0.04);
-      set(E.dayIn, dayCard(b === 0 ? span(p, 0.1, 0.7) : 1, b >= 1 ? (b === 1 ? span(p, 0.2, 0.5) : 1) : 0, b === 3 ? span(p, 0.1, 0.7) : 0));
-      cards = b < 2 ? 0 : b === 2 ? span(p, 0.1, 0.9) * 6 : 6;
+      if (b === 'open') set(E.dayIn, openCard(p));
+      else set(E.dayIn, dayCard(b === 0 ? span(p, 0.1, 0.7) : 1, b >= 1 ? (b === 1 ? span(p, 0.2, 0.5) : 1) : 0, b === 3 ? span(p, 0.1, 0.7) : 0));
+      cards = b === 'open' || b < 2 ? 0 : b === 2 ? span(p, 0.1, 0.9) * 6 : 6;
     } else if (sid === 7) {
       seq = SEQ7;
       c = 4 + t / TP;

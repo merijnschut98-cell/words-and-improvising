@@ -41,22 +41,22 @@ const spec = {
       0: { points: ['t2.2'] },
       1: { points: ['t4.1'] },
       2: { points: ['t3.1', 't3.2'], say: {
-        nl: 'Poka-yoke heeft twee sterktes. Een waarschuwing meldt de vergissing met een lampje of een zoemer, en de operator moet reageren. Gaat de hand in de verkeerde bak, dan blijft de klem dicht. Een stop is sterker, want een zoemer mis je in een lawaaiige hal of negeer je na het honderdste valse alarm.',
-        en: 'Poka-yoke has two strengths. A warning reports the mistake with a lamp or a buzzer, and the operator has to react. If the hand goes into the wrong bin, the clamp stays shut. A stop is stronger, because you miss a buzzer in a noisy hall or ignore it after the hundredth false alarm.' } },
+        nl: 'Poka-yoke heeft twee sterktes. Een waarschuwing meldt de vergissing met een lampje of een zoemer, en de operator moet reageren. Een stop zet het proces stil, hier blijft de klem dicht. Een stop is sterker, want een zoemer mis je in een lawaaiige hal of negeer je na het honderdste valse alarm. Waarschuw alleen waar een stop niet kan of de gevolgen klein zijn.',
+        en: 'Poka-yoke has two strengths. A warning reports the mistake with a lamp or a buzzer, and the operator has to react. A stop halts the process, here the clamp stays shut. A stop is stronger, because you miss a buzzer in a noisy hall or ignore it after the hundredth false alarm. Warn only where a stop is not possible or the consequences are small.' } },
       3: { points: ['t4.1'], focus: ['fixture'], nl: 'De mal heeft een pen: de behuizing past er maar op één manier in.', en: 'The fixture has a pin: the housing fits only one way round.', cue: undefined, say: {
-        nl: 'Nog beter is de fout onmogelijk maken. De mal zet de behuizing op zijn plek. Zijn pen past alleen in de schuine hoek, dus verkeerd om kan niet. Zo zijn er meer voorbeelden. Een stekker die maar op één manier past.',
-        en: 'Better still is making the error impossible. The fixture puts the housing in place. Its pin fits only the chamfered corner, so the wrong way round is impossible. There are more examples. A plug that fits only one way.' } },
+        nl: 'Nog beter is de fout onmogelijk maken. De pen van de mal past alleen in de schuine hoek van de behuizing, dus verkeerd om kan niet. Net als een stekker die maar op één manier past.',
+        en: 'Better still is making the error impossible. The pin of the fixture fits only the chamfered corner of the housing, so the wrong way round is impossible. Just like a plug that fits only one way.' } },
     }, [
       { at: 4, beat: {
         nl: 'Thuis: een auto die alleen start met de rem ingetrapt.', en: 'At home: a car that starts only with the brake pressed.', focus: null, points: ['t4.2'],
         say: {
-          nl: 'Thuis kom je het ook tegen. Een auto die alleen start als je de rem intrapt. Of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
-          en: 'You meet it at home too. A car that starts only when you press the brake. Or a diesel nozzle that is too wide for the filler opening of a petrol car.' } } },
+          nl: 'Thuis ook. Een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
+          en: 'At home too. A car that starts only when you press the brake, or a diesel nozzle too wide for the filler opening of a petrol car.' } } },
       { at: 5, beat: {
-        nl: 'Optie 1: een bord. Optie 2: pick-to-light met een stop.', en: 'Option 1: a sign. Option 2: pick-to-light with a stop.', focus: null, points: ['ex.text.2', 'ex.text.3'],
+        nl: 'Optie 1: een bord. Optie 2: pick-to-light met een stop.', en: 'Option 1: a sign. Option 2: pick-to-light with a stop.', focus: ['ptl'], points: ['ex.text.2', 'ex.text.3'],
         say: {
-          nl: 'Terug naar de kachels. Optie 1 is een bord boven de bakken. Beter dan niks, maar mensen lezen borden na een tijdje niet meer. Optie 2 is pick-to-light met een stop. Het systeem weet welke versie eraan komt, laat de goede bak oplichten, checkt of de hand daarin ging en houdt de pallet anders tegen. Dat pakt de oorzaak aan, de verwarring tussen twee onderdelen die op elkaar lijken.',
-          en: 'Back to the heaters. Option 1 is a sign above the bins. Better than nothing, but people stop reading signs after a while. Option 2 is pick-to-light with a stop. The system knows which version is coming, lights the right bin, checks that the hand went in it and otherwise holds the pallet. That tackles the cause, the confusion between two parts that look alike.' } } },
+          nl: 'Voor de kachels is optie 1 een bord boven de bakken. Beter dan niks, maar mensen lezen borden na een tijdje niet meer. Optie 2 is pick-to-light met een stop. Het systeem weet welke versie eraan komt, laat de goede bak oplichten, checkt of de hand daarin ging en houdt de pallet anders tegen. Dat pakt de oorzaak aan, twee onderdelen die op elkaar lijken.',
+          en: 'For the heaters, option 1 is a sign above the bins. Better than nothing, but people stop reading signs after a while. Option 2 is pick-to-light with a stop. The system knows which version is coming, lights the right bin, checks that the hand went in it and otherwise holds the pallet. That tackles the cause, two parts that look alike.' } } },
     ], null, 's3', undefined),
   ],
   skip: [],

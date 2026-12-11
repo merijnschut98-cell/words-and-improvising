@@ -40,7 +40,7 @@ const OLD_SCENES = [
       beats: [
         { nl: 'De {t:Flens|flens}: de ronde montageplaat aan het eind van de pols.', en: 'The {t:Flange|flange}: the round mounting plate at the end of the wrist.', cue: { Flens: 'flange' } },
         { nl: 'Wat erop zit heet {t:End-of-arm tooling|end-of-arm tooling}: hier een grijper.', en: 'What is bolted on is the {t:End-of-arm tooling|end-of-arm tooling}: here a gripper.', cue: { 'End-of-arm tooling': 'eoat' } },
-        { nl: '{t:Payload|Payload} is alles aan de flens: {n:4} kg grijper + {n:6} kg product = {n:10} kg.', en: '{t:Payload|Payload} is all that hangs on the flange: a {n:4} kg gripper + a {n:6} kg part = {n:10} kg.', cue: { Payload: 'payload' } },
+        { nl: '{t:Payload|Payload} is alles aan de flens: grijper en product samen {n:10} kg.', en: '{t:Payload|Payload} is all that hangs on the flange: gripper and part together {n:10} kg.', cue: { Payload: 'payload' } },
         { nl: 'Op een robot van {n:10} kg is dat {n:100}%, en het gewicht zit {n:150} mm uit de flens: te veel.', en: 'On a {n:10} kg robot that is {n:100}%, and the weight sits {n:150} mm off the flange: too much.', cues: ['payload'] },
       ],
     },
@@ -57,7 +57,7 @@ const OLD_SCENES = [
       id: 's6', lesson: RC, level: 3, still: 0.5, title: { nl: 'De cel rond zijn cyclus', en: 'The cell round its cycle' },
       beats: [
         { nl: 'Meestal bepaalt de machine het tempo: de robot wacht op de deur.', en: 'Usually the machine sets the pace: the robot waits for the door.', cues: ['machine'] },
-        { nl: 'Enkele grijper: {n:40} s draaien + {n:20} s stil = {n:60} s, dus {n:60} per uur.', en: 'Single gripper: {n:40} s machining + {n:20} s stopped = {n:60} s, so {n:60} an hour.', cues: ['one'] },
+        { nl: 'Enkele grijper: {n:20} s stil per wissel, {n:60} per uur.', en: 'Single gripper: {n:20} s stopped per change, {n:60} an hour.', cues: ['one'] },
         { nl: 'Een {t:Dubbele grijper|dubbele grijper} wisselt in één bezoek: {n:48} s, {n:75} per uur.', en: 'A {t:Double gripper|double gripper} swaps in one visit: {n:48} s, {n:75} an hour.', cue: { 'Dubbele grijper': 'double' }, cues: ['two'] },
         { nl: 'Een {t:Trilpot|trilpot} schudt kleine onderdelen in één stand, op een bekende plek.', en: 'A {t:Vibratory bowl feeder|vibratory bowl feeder} shakes small parts into one orientation, in a known place.', cue: { Trilpot: 'bowl' } },
       ],

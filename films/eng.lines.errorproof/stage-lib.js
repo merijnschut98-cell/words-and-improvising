@@ -383,13 +383,22 @@ const STAGE = (() => {
     home: [['auto start met de rem in', 'car starts with the brake on'], ['dieselpistool te breed', 'diesel nozzle too wide']],
     options: [['optie 1: een bord', 'option 1: a sign'], ['optie 2: pick-to-light', 'option 2: pick-to-light'], ['met een stop', 'with a stop']],
   };
+  // A note panel with a picture: the station runs that scene's beat ([sid, beat, progress], 'run' plays it along the
+  // voice) and the panel sits at the bottom left, clear of the bins and the cabinet the voice names.
+  const NOTE_PIC = { options: [2, 2, 'run'], second: [4, 1, 'run'], floor: [4, 4, 0.8] };
   // map: per beat of the film the scene's own beat (a number), or the name of a note panel for a beat of its own
   function render(sid, si, u, map) {
     camera(si, u);
-    const { b: bRaw, p } = beatOf(si, u);
+    const { b: bRaw, p: pBeat } = beatOf(si, u);
     let b = map ? map[bRaw] : bRaw;
+    let p = pBeat;
     let note = null;
-    if (typeof b === 'string') { note = b; b = 0; sid = -1; }
+    let notePic = null;
+    if (typeof b === 'string') {
+      note = b;
+      notePic = NOTE_PIC[note] || null;
+      if (notePic) { [sid, b] = notePic; p = notePic[2] === 'run' ? clamp01((pBeat - 0.3) / 0.65) : notePic[2]; } else { b = 0; sid = -1; }
+    }
     let house = FULL();
     let hand = null;
     const ptl = [0, 0];
@@ -412,16 +421,11 @@ const STAGE = (() => {
     let panelA = '';
     let ppm = '';
     let esc = '';
-    let graph = '';
-    let pf = '';
-    let ap = '';
-    let plan = '';
-    let clock = '';
 
     if (sid === -1) {
       house = FULL();
       const rows = NOTES[note].map(([nl, en], i) => ({ t: tr(nl, en), c: i === 0 ? 'ep-acc' : 'ep-txt' }));
-      const n = Math.min(rows.length, 1 + Math.floor(ph(p, 0.05, 0.85) * rows.length));
+      const n = Math.min(rows.length, 1 + Math.floor(ph(pBeat, 0.05, 0.85) * rows.length));
       panelA = panel(12, 12, 340, rows.slice(0, n), 1);
     } else if (sid === 0) {
       if (b === 0) { house = EMPTY({ z: C.FZ + 70 * (1 - ph(p, 0.1, 0.6)) }); clampC = ph(p, 0.65, 0.9); } else if (b === 1) {
@@ -545,6 +549,13 @@ const STAGE = (() => {
       }
     }
 
+    if (notePic) {
+      const rows = NOTES[note].map(([nl, en], i) => ({ t: tr(nl, en), c: i === 0 ? 'ep-acc' : 'ep-txt' }));
+      const n = Math.min(rows.length, 1 + Math.floor(ph(pBeat, 0.05, 0.85) * rows.length));
+      panelA += panel(12, H - 12 - (20 + rows.length * 28), 340, rows.slice(0, n), 1);
+      ppm = '';
+      esc = '';
+    }
     // ---- write the frame
     if (house && house.x > 90) { trayPart = house; house = null; }
     set(E.house, house ? houseSvg(house) : '');
@@ -575,11 +586,6 @@ const STAGE = (() => {
     set(E.panelA, panelA);
     set(E.ppm, ppm);
     set(E.esc, esc);
-    set(E.graph, graph);
-    set(E.pfmea, pf);
-    set(E.apCell, ap);
-    set(E.plan, plan);
-    set(E.clock, clock);
     set(E.pressMark, '');
   }
 

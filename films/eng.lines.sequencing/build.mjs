@@ -20,8 +20,8 @@ const opening = {
   beats: [{
     nl: 'Blokken per variant, of een klein patroon dat zich herhaalt?', en: 'Blocks per variant, or a small pattern that repeats?', focus: ['pattern'],
     say: {
-      nl: 'Bouw je eerst alle A, dan alle B, dan alle C? Of een klein patroon dat zich herhaalt? We rekenen het patroon uit, en kijken wat een vaste volgorde van de lijn vraagt.',
-      en: 'Do you build all the A first, then all the B, then all the C? Or a small pattern that repeats? We work out the pattern, and look at what a fixed sequence asks of the line.' },
+      nl: 'Bouw je eerst alle A, dan alle B, dan alle C? Of een klein patroon dat zich herhaalt? We zoeken het patroon voor een lasstation, en kijken wat een vaste volgorde van de lijn vraagt.',
+      en: 'Do you build all the A first, then all the B, then all the C? Or a small pattern that repeats? We look for the pattern for a welding station, and look at what a fixed sequence asks of the line.' },
   }],
 };
 const spec = {
@@ -37,9 +37,9 @@ const spec = {
         nl: 'Een lijn last frames voor e-bikes in één dienst van {n:420} minuten. De dagvraag is {n:180} A, {n:120} B en {n:60} C, dus de takt is {n:70} seconden. Op het lasstation kost A {n:60} seconden, B {n:70} en C {n:100}. Het gewogen gemiddelde is precies {n:70}. Maar planning bouwt ’s ochtends A, dan B, en aan het eind alle C-frames. De verhouding is {n:3} staat tot {n:2} staat tot {n:1}.',
         en: 'A line welds frames for e-bikes in one shift of {n:420} minutes. Day demand is {n:180} A, {n:120} B and {n:60} C, so the takt is {n:70} seconds. At the welding station A takes {n:60} seconds, B {n:70} and C {n:100}. The weighted average is exactly {n:70}. But planning builds A in the morning, then B, and all the C frames at the end. The ratio is {n:3} to {n:2} to {n:1}.' } },
       2: { points: ['t2.2', 'ex.reveal.1', 'ex.ask'], say: {
-        nl: 'Welk patroon stel je voor? A B A C A B, {n:60} keer per dag. Een {t:Heijunka box|heijunka box} legt het vast met kanbankaarten, een vakje per tijdsblok. Een ronde bevat {n:420} seconden laswerk, precies zes keer {n:70}, dus elke ronde eindigt in balans. C kost {n:100} en loopt {n:30} seconden uit, en de A-frames ervoor winnen er elk {n:10} terug.',
-        en: 'Which pattern do you propose? A B A C A B, {n:60} times a day. A {t:Heijunka box|heijunka box} fixes it with kanban cards, a slot per time interval. A round holds {n:420} seconds of welding, exactly six times {n:70}, so every round ends in balance. C takes {n:100} and runs {n:30} seconds over, and the A frames before it win back {n:10} each.' } },
-      3: { points: ['ex.reveal.2', 't1.2'], read: { nl: '{n:1800} s', en: '{n:1800} s' }, say: {
+        nl: 'Welk patroon stel je voor? A B A C A B, {n:60} keer per dag. Een {t:Heijunka box|heijunka box} legt het vast met kanbankaarten, een vakje per tijdsblok. Een ronde van zes frames bevat {n:420} seconden laswerk, precies zes takten, dus elke ronde eindigt in balans. C kost {n:100} en loopt {n:30} seconden uit, en de A-frames ervoor winnen er elk {n:10} terug.',
+        en: 'Which pattern do you propose? A B A C A B, {n:60} times a day. A {t:Heijunka box|heijunka box} fixes it with kanban cards, a slot per time interval. A round of six frames holds {n:420} seconds of welding, exactly six takts, so every round ends in balance. C takes {n:100} and runs {n:30} seconds over, and the A frames before it win back {n:10} each.' } },
+      3: { points: ['ex.reveal.2', 't1.2'], read: { nl: '{n:30} min', en: '{n:30} min' }, say: {
         nl: 'Alle C in een blok van {n:60} zet de lasser {n:30} minuten achter, de dagelijkse overuren. Met het patroon blijft dat hooguit {n:30} seconden. De winst is een rustige mix van zwaar en licht werk, een gelijkmatige vraag voor leveranciers en weinig voorraad per variant. De prijs is veel meer wissels, dus het werkt alleen als wisselen weinig kost.',
         en: 'All C in a block of {n:60} puts the welder {n:30} minutes behind, the daily overtime. With the pattern it stays at most {n:30} seconds. The gain is a calm mix of heavy and light work, an even demand for suppliers and little stock per variant. The price is many more changes, so it works only when switching costs little.' } },
     }, [], null, 's2'),

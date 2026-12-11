@@ -28,11 +28,12 @@ const PICTURES = {
   // vision: the collaborative modes the film showed in two of its beats
   'eng.lines.vision.modes': {
     kind: 'table',
-    head: [L('Collaborative', 'Collaboratief'), L('when', 'als')],
+    // the long Dutch terms sit in the wide column, so they are never broken at 360 px
+    head: [L('when', 'als'), L('Collaborative', 'Collaboratief')],
     rows: [
-      [L('a monitored stop', 'een bewaakte stop'), L('when someone enters', 'als iemand binnenkomt')],
-      [L('speed and separation monitoring', 'snelheids- en afstandsbewaking'), L('a scanner slows the robot as people come closer', 'een scanner de robot afremt als mensen dichterbij komen')],
-      [L('power and force limiting', 'kracht- en vermogensbegrenzing'), L('contact is allowed but kept below limits per body region', 'contact mag maar onder grenzen per lichaamsdeel')],
+      [L('when someone enters', 'als iemand binnenkomt'), L('a monitored stop', 'een bewaakte stop')],
+      [L('a scanner slows the robot as people come closer', 'een scanner de robot afremt als mensen dichterbij komen'), L('speed and separation monitoring', 'snelheids- en afstandsbewaking')],
+      [L('contact is allowed but kept below limits per body region', 'contact mag maar onder grenzen per lichaamsdeel'), L('power and force limiting', 'kracht- en vermogensbegrenzing')],
     ],
   },
 

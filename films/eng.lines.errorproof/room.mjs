@@ -308,7 +308,7 @@ const world = [
   cue('refs', refPlate),
   cue('nut', g('nutArm', '')),
 ].join('');
-const hud = [g('panelA', ''), cue('ppm', g('ppm', '')), cue('esc', g('esc', '')), cue('force', g('graph', '')), cue('pfmea', g('pfmea', '')), cue('ap', g('apCell', '')), cue('plan', g('plan', '')), g('clock', '')].join('');
+const hud = [g('panelA', ''), cue('ppm', g('ppm', '')), cue('esc', g('esc', ''))].join('');
 // Static paths written with relative line-tos (as in eng.machining.workholding):
 // the same points to 0,1, about a third fewer bytes, proved exact per path.
 function compactPath(d) {

@@ -40,8 +40,8 @@ const spec = {
         nl: 'Met {t:SMED} splits je {t:Intern werk|intern werk} van {t:Extern werk|extern werk}. Intern werk kan alleen als de lijn stilstaat. Extern werk kan terwijl hij nog draait.',
         en: 'With {t:SMED} you split {t:Internal work|internal work} from {t:External work|external work}. Internal work needs the line stopped. External work can happen while it still runs.' } },
       2: { points: ['t3.2', 'ex.text.2'], say: {
-        nl: 'Haal het externe werk uit de stilstand. Zoeken is extern werk, dus zet de delen vóór de stop klaar op de kar. Van de {n:50} minuten gaan de {n:15} minuten zoeken eraf, en er blijven er {n:35} over. De rest stroomlijn je.',
-        en: 'Take the external work out of the stop. Searching is external work, so set the parts out on the cart before the stop. Of the {n:50} minutes the {n:15} minutes of searching go, and {n:35} are left. The rest you streamline.' } },
+        nl: 'Haal het externe werk uit de stilstand. Zoeken is extern werk, dus zet de delen vóór de stop klaar op de kar. Zonder het zoeken blijft er {n:35} van de {n:50} minuten over. De rest stroomlijn je.',
+        en: 'Take the external work out of the stop. Searching is external work, so set the parts out on the cart before the stop. Without the searching, {n:35} of the {n:50} minutes are left. The rest you streamline.' } },
       3: { points: ['ex.text.3', 'ex.text.4'], read: { nl: '{n:70} min per dienst', en: '{n:70} min a shift' } },
     }, [], null, 's3'),
     scene(5, LCH, 2, {

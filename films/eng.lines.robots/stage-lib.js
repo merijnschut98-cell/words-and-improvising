@@ -278,8 +278,8 @@ const STAGE = (() => {
     s += Rr(x0, y, (xs(LOAD.gripper) - x0) * Math.min(1, g * 2), 30, 'fp-meter2', 3);
     if (g > 0.5) s += Rr(xs(LOAD.gripper) + 2, y, (xs(LOAD.sum) - xs(LOAD.gripper) - 2) * Math.min(1, (g - 0.5) * 2), 30, 'fp-meter', 3);
     s += mark(M([[xs(LOAD.robot), y - 8], [xs(LOAD.robot), y + 38]]), 'rb-thick');
-    s += T(MID, y + 58, tx(`grijper ${LOAD.gripper} + product ${LOAD.part}`, `gripper ${LOAD.gripper} + part ${LOAD.part}`), 20, 'middle', 'fp-small');
-    s += T(MID, y + 92, `= ${LOAD.sum} kg · ${LOAD.pct}%`, 22, 'middle', 'fp-big');
+    s += T(MID, y + 58, tx(`grijper ${LOAD.gripper}, product ${LOAD.part}`, `gripper ${LOAD.gripper}, part ${LOAD.part}`), 20, 'middle', 'fp-small');
+    s += T(MID, y + 92, tx(`samen ${LOAD.sum} kg · ${LOAD.pct}%`, `together ${LOAD.sum} kg · ${LOAD.pct}%`), 22, 'middle', 'fp-big');
     if (kb >= 3) {
       // the diagram: allowed kg against the load's distance from the flange
       const cx0 = CX + 44; const cx1 = CX + CWD - 18; const cy0 = 356; const cy1 = 200;

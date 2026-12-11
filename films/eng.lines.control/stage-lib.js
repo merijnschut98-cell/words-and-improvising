@@ -338,37 +338,121 @@ const STAGE = (() => {
   // ------------------------------------------------------------ the pictures
   const HUDS = ['scan', 'ladder', 'hmiz', 'oee', 'tags', 'states', 'note'];
   const RUN = { leds: { psu: 1, run: 1, k0a: 1, k0b: 1, k0p: 1 }, tower: 0, k12: true };
-  // a note panel of its own: what a beat names that the picture itself does not show, row by row (text only)
-  const NOTES = {
-    analog: [['digitaal: aan of uit, 24 volt', 'digital: on or off, 24 volts'], ['onderdeel aanwezig, ja of nee', 'part present, yes or no'], ['analoog: een waarde', 'analog: a value'], ['een druk of een temperatuur', 'a pressure or a temperature']],
-    langs: [['ladderdiagram: sporten', 'ladder diagram: rungs'], ['gestructureerde tekst', 'structured text'], ['norm IEC 61131-3', 'standard IEC 61131-3'], ['elk merk eigen software', 'every brand its own software']],
-    interlock: [['een interlock is een regel', 'an interlock is a rule'], ['hij blokkeert de volgende stap', 'it blocks the next step'], ['tot alle checks OK zijn', 'until all checks are OK']],
-    micro: [['onderdeel vast in de toevoer', 'part stuck in the feeder'], ['sensor leest verkeerd', 'sensor misreads'], ['operator drukt op reset', 'operator presses reset'], ['10 tot 20% van de output', '10 to 20% of the output']],
-    wait: [['starved: wacht op iets ervoor', 'starved: waits for something before it'], ['blocked: kan niet kwijt, erna', 'blocked: cannot pass on, after it']],
-    count: [['tel stops per uur', 'count stops per hour'], ['niet alleen uren stilstand', 'not only hours of downtime']],
-    find: [['zoek hem in de statusdata', 'find it in the status data'], ['verbeterkracht en buffer daar', 'improvement and buffer there'], ['kijk na elke verbetering opnieuw', 'look again after every improvement']],
-    next: [['log een week de stopredenen', 'log the stop reasons for a week'], ['los de top twee op', 'fix the top two'], ['grotere buffer voor de etiketteerder?', 'bigger buffer before the labeller?']],
-    series: [['4 machines van 90%: 66%', '4 machines of 90%: 66%'], ['5 machines van 95%: 77%', '5 machines of 95%: 77%'], ['buffers winnen een deel terug', 'buffers win some back']],
-    measure: [['meet bij de bottleneck', 'measure at the bottleneck'], ['of aan het eind van de lijn', 'or at the end of the line'], ['tegen zijn ideale cyclus', 'against its ideal cycle']],
-    robot: [['cyclus 36 s: 100 per uur op papier', 'cycle 36 s: 100 an hour on paper'], ['echt: 75 per uur', 'real: 75 an hour'], ['mens, 45 s per product: 80 per uur', 'person, 45 s a product: 80 an hour']],
-    ask: [['hoeveel stops per uur?', 'how many stops an hour?'], ['hoe lang duurt elke stop?', 'how long does each stop last?']],
+  // ------------------------------------------------------------ the film's own beats
+  // A beat of the film's own shows a picture of its scene (pic: the picture's beat, p: its progress, held), draws what
+  // the voice names over it (draw, a function of the beat's progress) and hides the HUD cards it would cover (hide).
+  const noteRows = (x, y, w, list, p) => {
+    const n = Math.min(list.length, 1 + Math.floor(span(p, 0.05, 0.85) * list.length));
+    let out = rect(x, y, w, 22 + n * 38);
+    list.slice(0, n).forEach(([nl, en], i) => { out += txt(x + 16, y + 34 + i * 38, tr(nl, en), 20, 'start', i === 0 ? 'lc-on' : 'lc-txt'); });
+    return out;
   };
-  function noteSvg(rows, p, left) {
-    const n = Math.min(rows.length, 1 + Math.floor(span(p, 0.05, 0.85) * rows.length));
-    const x = left ? 12 : 288;
-    const w = left ? 480 : 340;
-    let out = rect(x, 12, w, 22 + n * 38);
-    rows.slice(0, n).forEach(([nl, en], i) => { out += txt(x + 16, 46 + i * 38, tr(nl, en), 20, 'start', i === 0 ? 'lc-big' : 'lc-txt'); });
+  const fadeIn = (a, body) => (a <= 0.01 ? '' : `<g style="opacity:${Math.min(1, a).toFixed(2)}">${body}</g>`);
+  // digital against analog: a square wave and a smooth value
+  function analogSvg(p) {
+    let out = rect(392, 12, 236, 200);
+    out += txt(408, 42, tr('digitaal', 'digital'), 21, 'start', 'lc-on') + txt(612, 42, tr('aan / uit', 'on / off'), 20, 'end', 'lc-mute');
+    const sq = [[408, 92], [440, 92], [440, 58], [500, 58], [500, 92], [540, 92], [540, 58], [612, 58]];
+    out += `<path class="lc-accl" d="M${sq.map(([x, y]) => `${x} ${y}`).join('L')}"/>`;
+    let an = txt(408, 138, tr('analoog', 'analog'), 21, 'start', 'lc-on') + txt(612, 138, tr('een waarde', 'a value'), 20, 'end', 'lc-mute');
+    const pts = [];
+    for (let x = 408; x <= 612; x += 6) pts.push([x, 176 - 18 * Math.sin((x - 408) / 34) - 6 * Math.sin((x - 408) / 11)]);
+    an += `<path class="lc-accl" d="M${pts.map(([x, y]) => `${x} ${f1(y)}`).join('L')}"/>`;
+    return out + fadeIn(span(p, 0.3, 0.45), an);
+  }
+  // the same rung as structured text, the other language of the standard
+  function stTextSvg(p) {
+    let out = rect(316, 62, 312, 168);
+    out += txt(332, 92, tr('gestructureerde tekst', 'structured text'), 21, 'start', 'lc-big');
+    out += fadeIn(span(p, 0.1, 0.25), txt(332, 130, tr('klem_sluiten :=', 'close_clamp :='), 20, 'start', 'lc-mono') + txt(348, 162, tr('onderdeel AND NOT stop;', 'part AND NOT stop;'), 20, 'start', 'lc-mono'));
+    out += fadeIn(span(p, 0.45, 0.6), txt(332, 208, tr('norm IEC 61131-3', 'standard IEC 61131-3'), 20, 'start', 'lc-mute'));
     return out;
   }
+  // the interlock: a bar under step 3 that step 4 cannot pass until every check is OK
+  function interlockSvg(p) {
+    const a = span(p, 0.1, 0.3);
+    return fadeIn(a, `<rect class="lc-acc" x="364" y="211" width="256" height="4"/>` + rect(352, 320, 280, 44) + txt(366, 349, tr('interlock: alle checks OK?', 'interlock: all checks OK?'), 20, 'start', 'lc-txt'));
+  }
+  // starved and blocked: the two keys of the chart and the blocked share of filler and capper
+  function waitSvg(p) {
+    const box = (x, y, w, h) => `<rect class="lc-accl" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="4"/>`;
+    const seg = (r, run, v) => box(196 + 4.2 * run, 228 + r * 44, 4.2 * v, 40);
+    return fadeIn(span(p, 0.05, 0.2), box(262, 358, 112, 30)) + fadeIn(span(p, 0.45, 0.6), box(383, 358, 112, 30) + seg(0, C.STATES.filler.run, C.STATES.filler.blocked) + seg(1, C.STATES.capper.run, C.STATES.capper.blocked));
+  }
+  // an hour of machine data: many short stops, little downtime in all
+  function hourSvg(p) {
+    let out = rect(12, 216, 620, 180) + txt(26, 248, tr('een uur machinedata', 'an hour of machine data'), 21, 'start', 'lc-txt');
+    out += rect(40, 270, 560, 36, 'lc-panel', 4);
+    const STOPS = [22, 61, 88, 120, 151, 166, 210, 247, 262, 301, 338, 371, 395, 430, 452, 489, 521, 546];
+    const n = Math.floor(span(p, 0.05, 0.6) * STOPS.length + 1e-6);
+    STOPS.slice(0, n).forEach((x) => { out += `<rect class="lc-s1" x="${40 + x}" y="272" width="5" height="32"/>`; });
+    out += txt(40, 330, '0', 20, 'start', 'lc-mute') + txt(600, 330, tr('60 min', '60 min'), 20, 'end', 'lc-mute');
+    out += fadeIn(span(p, 0.6, 0.75), txt(26, 372, tr('tel de stops per uur, niet alleen de uren stilstand', 'count stops per hour, not only hours of downtime'), 20, 'start', 'lc-txt'));
+    return out;
+  }
+  // a bigger buffer before the labeller, on the conveyor between 3 and 4
+  function bufferSvg(p) {
+    const [x, y] = toStage([(C.MACH[2] + C.MACH[3]) / 2, 0, C.BELT_Z + 6]);
+    const mark = `<ellipse class="lc-accl" style="stroke-dasharray:6 5" cx="${f1(x)}" cy="${f1(y)}" rx="34" ry="18"/>` + rect(x - 150, y + 6, 100, 30, 'lc-row', 6) + txt(x - 100, y + 28, tr('buffer?', 'buffer?'), 20, 'middle', 'lc-txt');
+    return noteRows(12, 270, 480, [['log een week de stopredenen', 'log the stop reasons for a week'], ['los de top twee op', 'fix the top two']], span(p, 0, 0.5)) + fadeIn(span(p, 0.6, 0.7), mark);
+  }
+  // machines in series without buffers: the availabilities multiply
+  function seriesSvg(p) {
+    let out = rect(12, 216, 620, 180);
+    const row = (y, n, each, res, a) => {
+      let g = '';
+      for (let i = 0; i < n; i++) g += (i ? line(26 + i * 76 - 12, y + 16, 26 + i * 76, y + 16, 'lc-line') : '') + rect(26 + i * 76, y, 64, 32, 'lc-card', 4) + txt(58 + i * 76, y + 23, each, 20, 'middle', 'lc-txt');
+      g += txt(26 + n * 76 + 8, y + 24, '→', 21, 'start', 'lc-mute') + txt(26 + n * 76 + 40, y + 26, res, 24, 'start', 'lc-big');
+      return fadeIn(a, g);
+    };
+    out += row(234, 4, '90%', tr('lijn 66%', 'line 66%'), span(p, 0.05, 0.2));
+    out += row(290, 5, '95%', tr('lijn 77%', 'line 77%'), span(p, 0.35, 0.5));
+    out += fadeIn(span(p, 0.7, 0.8), txt(26, 370, tr('buffers winnen een deel terug', 'buffers win a part back'), 20, 'start', 'lc-mute'));
+    return out;
+  }
+  // where to measure: at the bottleneck, or at the end of the line
+  function measureSvg(p) {
+    const pin = (i, label, a, left) => {
+      const [x, y] = toStage([C.MACH[i] + 16, -56, 100]);
+      const x0 = left ? x - 148 : x + 20;
+      return fadeIn(a, rect(x0, y - 38, 128, 30, 'lc-row', 6) + txt(x0 + 64, y - 16, label, 20, 'middle', 'lc-txt'));
+    };
+    return pin(3, tr('meet hier', 'measure here'), span(p, 0.05, 0.15)) + pin(5, tr('of hier', 'or here'), span(p, 0.3, 0.4), true)
+      + fadeIn(span(p, 0.55, 0.65), rect(12, 330, 480, 54) + txt(28, 364, tr('tegen zijn ideale cyclus', 'against its ideal cycle'), 20, 'start', 'lc-txt'));
+  }
+  // a robot station against a person, products an hour
+  function robotBarsSvg(p) {
+    let out = rect(12, 216, 620, 180) + txt(26, 246, tr('producten per uur', 'products an hour'), 21, 'start', 'lc-txt') + txt(616, 246, EXAMPLE, 20, 'end', 'lc-mute');
+    const bars = [[tr('robot, op papier', 'robot, on paper'), 100, 'lc-s2', 0.05], [tr('robot, echt', 'robot, real'), 75, 'lc-s1', 0.35], [tr('mens, 45 s', 'person, 45 s'), 80, 'lc-s0', 0.65]];
+    bars.forEach(([name, v, cls, a0], i) => {
+      const y = 266 + i * 42;
+      const w = 3.2 * v * span(p, a0, a0 + 0.15);
+      out += fadeIn(span(p, a0, a0 + 0.05), txt(26, y + 24, name, 20, 'start', 'lc-txt') + `<rect class="${cls}" x="200" y="${y}" width="${f1(w)}" height="32"/>` + txt(208 + w, y + 24, String(v), 21, 'start', 'lc-big'));
+    });
+    return out;
+  }
+  const NOTES = {
+    analog: { pic: 3, draw: analogSvg },
+    langs: { pic: 2, p: 1, draw: stTextSvg },
+    interlock: { pic: 1, p: 1, draw: interlockSvg },
+    micro: { pic: 2, hide: ['oee'], draw: (p) => noteRows(12, 222, 316, [['onderdeel vast in de toevoer', 'part stuck in the feeder'], ['sensor leest verkeerd', 'sensor misreads'], ['operator drukt op reset', 'operator presses reset'], ['10 tot 20% van de output', '10 to 20% of the output']], p) },
+    wait: { pic: 0, p: 1, draw: waitSvg },
+    count: { pic: 1, hide: ['states'], draw: hourSvg },
+    next: { pic: 2, hide: ['states'], legend: 2, draw: bufferSvg },
+    series: { pic: 0, hide: ['states'], draw: seriesSvg },
+    measure: { pic: 0, hide: ['states'], legend: 2, draw: measureSvg },
+    robot: { pic: 0, hide: ['states'], draw: robotBarsSvg },
+    ask: { pic: 0, hide: ['states'], draw: (p) => noteRows(12, 270, 480, [['hoeveel stops per uur?', 'how many stops an hour?'], ['hoe lang duurt elke stop?', 'how long does each stop last?']], p) },
+  };
   // sid: the picture (the old scene number minus one), si: the scene of this film, map: per beat of the film the
   // picture's own beat (a number) or the name of a note panel for a beat of its own
   function render(sid, si, u, map) {
     camera(si, u);
-    const { b: bRaw, p } = beatOf(si, u);
+    const { b: bRaw, p: pBeat } = beatOf(si, u);
     let b = map ? map[bRaw] : bRaw;
-    let note = null;
-    if (typeof b === 'string') { note = b; b = sid >= 5 ? 4 : 0; }
+    const note = typeof b === 'string' ? NOTES[b] : null;
+    if (note) b = note.pic;
+    const p = note && note.p !== undefined ? note.p : pBeat;
     const clockS = u * C.dur[si];
     const vis = {};
     const st = { ...RUN, leds: { ...RUN.leds }, jaw: 0, ram: 0, hmi: 1 };
@@ -434,7 +518,7 @@ const STAGE = (() => {
         if (vis.oee > 0.01) set(E.oee, oeeSvg(b === 1 ? lerp(92, 58, span(p, 0.4, 0.8)) : 58));
       } else {
         vis.tags = 1;
-        set(E.tags, tagsSvg(1, note ? 0 : b >= 2 ? 2 : 0, !running));
+        set(E.tags, tagsSvg(1, note ? note.legend || 0 : b >= 2 ? 2 : 0, !running));
         vis.states = span(u, 0, 0.03);
         set(E.states, statesSvg(b === 0 ? span(p, 0.1, 0.9) : 1, b >= 2));
       }
@@ -442,11 +526,10 @@ const STAGE = (() => {
       if (!running) { lamps[4] = 0; lamps[5] = 0; }
     }
     if (note) {
-      // a beat of the film's own: the picture of its scene stays as it was, a note panel names the point
+      // a beat of the film's own: the picture of its scene, and over it what the voice names
       vis.note = 1;
-      set(E.note, noteSvg(NOTES[note], p, sid >= 5));
-      vis.scan = 0; vis.ladder = 0; vis.hmiz = 0; vis.states = 0;
-      if (sid >= 5) vis.oee = 0;
+      set(E.note, note.draw(pBeat));
+      for (const h of note.hide || []) vis[h] = 0;
     }
 
     renderStation(st);

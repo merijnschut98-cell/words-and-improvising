@@ -119,5 +119,5 @@ export function scene(i, lesson, level, patch = {}, extra = [], keep = null, id 
   return { id: id || `s${i + 1}`, lesson, level, still: s.still ?? 0.5, title: title || s.title, beats: kept };
 }
 
-// A beat of the film's own: a note panel (stage-lib NOTES) names what the beat says; the picture stays as it was.
+// A beat of the film's own: the stage draws what it says over a picture of its scene (stage-lib NOTES).
 export const noteBeat = (at, nl, en, say, points = [], focus = null) => ({ at, beat: { nl, en, focus, say: { nl: spoken(say.nl), en: spoken(say.en) }, points } });
