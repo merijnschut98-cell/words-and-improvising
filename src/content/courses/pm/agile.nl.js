@@ -994,7 +994,7 @@ export default {
     {
       id: 'pm.agile.board',
       gist: 'Een kanbanbord maakt het werk zichtbaar zoals het echt loopt, op basis van pull; geblokkeerde kaarten laten zien waar het systeem hapert.',
-      film: 'pm.agile.kanban',
+      film: 'pm.agile.board',
       title: 'Kanban: het werk zichtbaar maken',
       pre: [
         {
@@ -1076,7 +1076,7 @@ export default {
     {
       id: 'pm.agile.wip',
       gist: 'Een WIP-limiet beperkt wat tegelijk onderhanden is: zit een kolom vol, maak dan eerst iets af, zodat de bottleneck zichtbaar wordt.',
-      film: 'pm.agile.kanban',
+      film: 'pm.agile.wip',
       title: 'WIP-limieten: minder beginnen, meer afmaken',
       pre: [
         {
@@ -1158,7 +1158,7 @@ export default {
     {
       id: 'pm.agile.flowmetrics',
       gist: 'De wet van Little: gemiddelde cycle time is gemiddelde WIP gedeeld door gemiddelde throughput, dus minder onderhanden werk geeft kortere doorlooptijden.',
-      film: 'pm.agile.kanban',
+      film: 'pm.agile.flowmetrics',
       title: 'Cycle time, throughput en de wet van Little',
       pre: [
         {
@@ -1243,7 +1243,7 @@ export default {
     {
       id: 'pm.agile.flowsteer',
       gist: 'Stuur op een verwachting met een kans (SLE) en op work item age, en plan niet op volle bezetting, want de wachttijd loopt dan op.',
-      film: 'pm.agile.forecast',
+      film: 'pm.agile.flowsteer',
       title: 'Sturen op flow: verwachtingen, veroudering en bezetting',
       pre: [
         {

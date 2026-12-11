@@ -77,10 +77,6 @@
     "eng.spc.tampering",
     "eng.switchgear.installations",
     "eng.switchgear.selectivity",
-    "pm.agile.board",
-    "pm.agile.flowmetrics",
-    "pm.agile.flowsteer",
-    "pm.agile.wip",
     "pm.devops.fourkeys"
   ],
   "films": [
@@ -115,8 +111,6 @@
     "eng.quality.tolerance",
     "eng.switchgear.devices",
     "eng.switchgear.protection",
-    "pm.agile.forecast",
-    "pm.agile.kanban",
     "pm.devops.pipeline"
   ],
   "startScenes": [

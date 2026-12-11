@@ -994,7 +994,7 @@ export default {
     {
       id: 'pm.agile.board',
       gist: 'A kanban board shows the work as it really runs, based on pull; blocked cards show where the system stalls.',
-      film: 'pm.agile.kanban',
+      film: 'pm.agile.board',
       title: 'Kanban: making the work visible',
       pre: [
         {
@@ -1076,7 +1076,7 @@ export default {
     {
       id: 'pm.agile.wip',
       gist: 'A WIP limit caps what is in progress at once: when a column is full, finish something first, so the bottleneck becomes visible.',
-      film: 'pm.agile.kanban',
+      film: 'pm.agile.wip',
       title: 'WIP limits: start less, finish more',
       pre: [
         {
@@ -1158,7 +1158,7 @@ export default {
     {
       id: 'pm.agile.flowmetrics',
       gist: 'Little\'s law: average cycle time is average WIP divided by average throughput, so less work in progress gives shorter lead times.',
-      film: 'pm.agile.kanban',
+      film: 'pm.agile.flowmetrics',
       title: 'Cycle time, throughput and Little’s law',
       pre: [
         {
@@ -1243,7 +1243,7 @@ export default {
     {
       id: 'pm.agile.flowsteer',
       gist: 'Steer on an expectation with a probability (SLE) and on work item age, and do not plan for full utilisation, because waiting time then climbs.',
-      film: 'pm.agile.forecast',
+      film: 'pm.agile.flowsteer',
       title: 'Steering on flow: expectations, ageing and utilisation',
       pre: [
         {
