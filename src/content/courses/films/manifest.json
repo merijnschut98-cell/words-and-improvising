@@ -1551,6 +1551,29 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.rivets.en.vtt"
       }
+    },
+    "eng.joining.weldcell": {
+      "poster": "src/content/courses/films/eng.joining.weldcell.jpg",
+      "nl": {
+        "dur": 143.8,
+        "bytes": 3270956,
+        "scenes": [
+          0,
+          28.19,
+          92.34
+        ],
+        "vtt": "src/content/courses/films/eng.joining.weldcell.nl.vtt"
+      },
+      "en": {
+        "dur": 158.3,
+        "bytes": 3512344,
+        "scenes": [
+          0,
+          30.95,
+          101.61
+        ],
+        "vtt": "src/content/courses/films/eng.joining.weldcell.en.vtt"
+      }
     }
   }
 }
