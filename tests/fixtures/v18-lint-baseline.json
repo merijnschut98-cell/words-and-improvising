@@ -198,13 +198,7 @@
     "length": 1
   },
   "pm.stuck": {
-    "offtopic": 48,
-    "absolute": 39,
-    "nobody": 2,
-    "definition": 11,
-    "shortstem": 31,
-    "echo": 4,
-    "length": 2
+    "offtopic": 38
   },
   "pm.lead": {
     "absolute": 39,
@@ -231,12 +225,7 @@
     "nobody": 2
   },
   "pm.outside": {
-    "absolute": 40,
-    "offtopic": 43,
-    "definition": 21,
-    "shortstem": 40,
-    "echo": 3,
-    "nobody": 2
+    "offtopic": 32
   },
   "pm.portfolio": {
     "offtopic": 34,

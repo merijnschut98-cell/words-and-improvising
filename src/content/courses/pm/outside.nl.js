@@ -29,7 +29,7 @@ export default {
       recall: [
         {
           q: 'Waar is de projectleider eigenaar van als de inhoud buiten zijn vak ligt?',
-          options: ['Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt', 'De technische oplossing, want hij staat uiteindelijk voor het resultaat in', 'Alleen de planning; de experts leiden de inhoud', 'De codereview, zodat de kwaliteit onafhankelijk getoetst wordt'],
+          options: ['Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt', 'De technische oplossing, want hij staat uiteindelijk voor het resultaat in', 'De planning, terwijl de experts de inhoud leiden', 'De technische reviews, zodat de kwaliteit onafhankelijk getoetst wordt'],
           answer: 'Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt',
           why: 'De expert is eigenaar van hoe het werkt; jij van hoe het werk gebeurt en of het het doel dient.',
         },
@@ -47,7 +47,7 @@ export default {
         },
         {
           q: 'Wat is een klassieke fout van een projectleider buiten zijn vak?',
-          options: ['De experts te veel basisvragen stellen', 'Het doel opschrijven voordat de planning en het budget klaar zijn', 'Elke week overleggen met alle eigenaren', 'Een halve expert willen worden en de discussies verliezen'],
+          options: ['De experts basisvragen stellen die ze moeilijk vinden', 'Het doel opschrijven voordat de planning en het budget klaar zijn', 'De eigenaren wekelijks om voortgang vragen', 'Een halve expert willen worden en de discussies verliezen'],
           answer: 'Een halve expert willen worden en de discussies verliezen',
           why: 'Je verspeelt geloofwaardigheid op terrein dat je niet kunt houden, en laat ondertussen de planning en de mensen liggen.',
         },
@@ -128,7 +128,7 @@ export default {
         },
         {
           q: 'Wat is valse bescheidenheid?',
-          options: ['Vragen blijven stellen zonder te leren, zodat experts zich herhalen', 'Zo weinig vragen stellen dat de experts denken dat je alles allang weet', 'Een fout pas toegeven als iemand anders hem heeft aangewezen', '“Ik weet het niet” zeggen om geen standpunt in te nemen'],
+          options: ['Vragen blijven stellen zonder te leren, zodat experts zich herhalen', 'Zo weinig vragen stellen dat experts denken dat je het allang weet', 'Een fout pas toegeven als iemand anders hem heeft aangewezen', '“Ik weet het niet” zeggen om geen standpunt in te nemen'],
           answer: 'Vragen blijven stellen zonder te leren, zodat experts zich herhalen',
           why: 'Echte bescheidenheid leert; steeds hetzelfde vragen kost hun tijd en jou geloofwaardigheid.',
         },
@@ -198,14 +198,14 @@ export default {
           why: 'Hoe meer je op jezelf gericht lijkt, hoe meer het geloofwaardigheid, betrouwbaarheid en nabijheid tenietdoet.',
         },
         {
-          q: 'Wat betekent geloofwaardigheid voor een projectleider buiten zijn vak?',
-          options: ['Nooit een gat toegeven, zodat de experts hun vertrouwen in hem blijven houden', 'De technische inhoud bijna net zo goed kennen als de experts', 'De hoogste functie in de kamer hebben', 'Planning, risico’s en besluiten het best kennen, en eerlijk over gaten'],
-          answer: 'Planning, risico’s en besluiten het best kennen, en eerlijk over gaten',
+          q: 'Een projectleider zonder technische achtergrond wil geloofwaardig zijn bij een team van experts. Waar bouwt hij die geloofwaardigheid op?',
+          options: ['Een gat liever niet toegeven, zodat de experts hun vertrouwen houden', 'De technische inhoud bijna net zo goed kennen als de experts', 'Duidelijk laten merken dat de sponsor achter hem staat', 'Planning, risico’s en besluiten het best kennen, en eerlijk zijn over gaten'],
+          answer: 'Planning, risico’s en besluiten het best kennen, en eerlijk zijn over gaten',
           why: 'Op inhoud kun je niet concurreren, dus je leidt op het proces en op eerlijkheid.',
         },
         {
-          q: 'Wat is het probleem met geleend gezag (“de sponsor wil dit”)?',
-          options: ['Het is in strijd met de projectafspraken', 'Het vertraagt besluiten, want de sponsor moet het bevestigen', 'Het werkt één keer en verzwakt je elke keer daarna', 'Experts weten niet wie de sponsor is'],
+          q: 'Je zegt tegen een expert steeds “de sponsor wil dit”. Wat is het probleem met dat geleende gezag?',
+          options: ['Het kost de sponsor te veel tijd', 'Het vertraagt besluiten, want de sponsor moet het bevestigen', 'Het werkt één keer en verzwakt je elke keer daarna', 'Experts weten niet wie de sponsor is'],
           answer: 'Het werkt één keer en verzwakt je elke keer daarna',
           why: 'Mensen leren dat je geen eigen redenen hebt, alleen het gewicht van een ander.',
         },
@@ -254,7 +254,7 @@ export default {
       pre: [
         {
           q: 'De automatiseringsleverancier stelt voor de tweede veiligheidstest te schrappen “omdat de eerste goed ging”. Wie hoort dat te beslissen?',
-          options: ['De leverancier, want die kent de cel het best', 'Wie voor de projectrisico’s instaat, met advies van de experts', 'De PLC-programmeur, want hij schreef de veiligheidscode', 'Alleen de veiligheidskundige, want het is puur een veiligheidsvraag'],
+          options: ['De leverancier, want die kent de cel het best', 'Wie voor de projectrisico’s instaat, met advies van de experts', 'De PLC-programmeur, want hij schreef de veiligheidscode', 'De veiligheidskundige, want het is een veiligheidsvraag'],
           answer: 'Wie voor de projectrisico’s instaat, met advies van de experts',
           why: 'Experts adviseren over het risico; het besluit om het te aanvaarden blijft bij wie eindverantwoordelijk is voor het project.',
         },
@@ -275,20 +275,20 @@ export default {
       said: 'Wat je hoort in projecten: “Maak je daar niet druk om, dat is een technisch detail.” Soms klopt dat. Soms is het je grootste risico.',
       recall: [
         {
-          q: 'Welke drie dingen geeft de projectleider nooit uit handen?',
+          q: 'Een projectleider legt veel werk bij experts neer. Welke drie dingen geeft hij nooit uit handen?',
           options: ['Het budget, de tools en de overleggen', 'Het ontwerp, de code en de testen', 'Het doel, de risico’s en de besluiten', 'Het team, de leverancier en de klant'],
           answer: 'Het doel, de risico’s en de besluiten',
           why: 'Geef je die weg, dan rapporteer je over het project in plaats van het te leiden.',
         },
         {
-          q: 'Hoeveel mensen zijn in een RACI Accountable voor een taak?',
-          options: ['Precies één', 'Minstens twee, voor de zekerheid', 'Zoveel als nodig', 'Niemand; verantwoordelijkheid is gedeeld'],
+          q: 'Je maakt een RACI voor een oplevering. Hoeveel mensen zijn daarin Accountable voor een taak?',
+          options: ['Precies één', 'Twee: de uitvoerder en zijn manager', 'Zoveel als nodig', 'Niemand; verantwoordelijkheid is gedeeld'],
           answer: 'Precies één',
           why: 'Eén A betekent dat duidelijk is wie voor het resultaat instaat.',
         },
         {
-          q: 'Waarom is “de leverancier regelt de risico’s” gevaarlijk?',
-          options: ['Leveranciers weten zelden genoeg van de risico’s van de klant', 'Het is meestal in strijd met het contract', 'Risico’s in IT-projecten zijn meestal te klein om mee te tellen', 'Dan worden de risico’s beheerst tegen de doelen van de leverancier'],
+          q: 'Een leverancier zegt dat hij de risico’s zelf regelt. Waarom is “de leverancier regelt de risico’s” gevaarlijk?',
+          options: ['Leveranciers weten zelden genoeg van de risico’s van de klant', 'De klant verliest daardoor het recht op garantie', 'Risico’s in IT-projecten zijn meestal te klein om mee te tellen', 'Dan worden de risico’s beheerst tegen de doelen van de leverancier'],
           answer: 'Dan worden de risico’s beheerst tegen de doelen van de leverancier',
           why: 'Het doel van de leverancier, zoals binnen budget blijven, is niet altijd het doel van de klant.',
         },
@@ -445,7 +445,7 @@ export default {
         },
         {
           q: 'Hoeveel meer redenen bedachten mensen ongeveer in het onderzoek uit 1989 dat Klein aanhaalt, als ze zich voorstelden dat de gebeurtenis al had plaatsgevonden?',
-          options: ['Ongeveer 80% meer', 'Ongeveer 30% meer', 'Helemaal niet meer', 'Ongeveer 5% meer'],
+          options: ['Ongeveer 80% meer', 'Ongeveer 30% meer', 'Nauwelijks meer', 'Ongeveer 5% meer'],
           answer: 'Ongeveer 30% meer',
           why: 'Mitchell, Russo en Pennington (1989), aangehaald door Klein (2007). Klein noemt het een 30% beter vermogen om redenen te vinden; het onderzoek telde hoeveel redenen mensen gaven, niet hoe goed ze waren.',
         },
@@ -521,9 +521,9 @@ export default {
       said: 'Wat je hoort in projecten: “Drie weken, als er niks misgaat.” Er gaat altijd iets mis.',
       recall: [
         {
-          q: 'Wat is de planningsdrogreden?',
-          options: ['Een plan maken voordat het budget is goedgekeurd', 'Je eigen taak onderschatten, ook als je weet dat vergelijkbare uitliepen', 'Zo ver vooruit plannen dat het plan al achterhaald is voordat je goed en wel begint', 'Risico’s overschatten, zodat plannen te veel buffer krijgen'],
-          answer: 'Je eigen taak onderschatten, ook als je weet dat vergelijkbare uitliepen',
+          q: 'Een expert schat zijn eigen taak op vier weken, terwijl vergelijkbare taken steeds uitliepen. Welke denkfout is dit?',
+          options: ['Budgetbias: eerst plannen en pas later het geld regelen', 'De planningsdrogreden: je eigen taak te rooskleurig inschatten', 'Horizonfout: zo ver vooruit plannen dat het plan veroudert', 'Voorzichtigheid: risico’s zo groot inschatten dat er te veel buffer komt'],
+          answer: 'De planningsdrogreden: je eigen taak te rooskleurig inschatten',
           why: 'Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor.',
         },
         {
@@ -534,8 +534,8 @@ export default {
           why: '(4 + 4 × 6 + 14) ÷ 6 = 42 ÷ 6 = 7 weken.',
         },
         {
-          q: 'Wat is een referentieklasse?',
-          options: ['Een training waarin experts leren schatten', 'De schatting van de meest senior expert, als maatstaf', 'Een groep vergelijkbare eerdere projecten als maatstaf', 'De contractprijs, als bovengrens'],
+          q: 'Je wilt de schatting van een expert toetsen zonder de techniek te kennen. Wat gebruik je als referentieklasse?',
+          options: ['Een training waarin experts leren schatten', 'De schatting van de meest senior expert, als maatstaf', 'Een groep vergelijkbare eerdere projecten als maatstaf', 'Het budget van dit project, als maatstaf'],
           answer: 'Een groep vergelijkbare eerdere projecten als maatstaf',
           why: 'Eerdere uitkomsten van vergelijkbaar werk zijn een betere toets dan alleen redeneren vanuit het plan.',
         },
@@ -584,7 +584,7 @@ export default {
       pre: [
         {
           q: 'De netengineer zegt: “Het kortsluitvermogen op het aansluitpunt is te hoog voor die schakelinstallatie.” Wat is het beste antwoord voor een projectleider?',
-          options: ['“Oké, genoteerd. Laten we doorgaan en het volgend overleg weer oppakken.”', '“Laten we dat buiten dit overleg houden; kunnen jij en de installateur het deze week samen oplossen?”', '“Kun je me de berekening sturen, dan loop ik die in het weekend door?”', '“Dus die schakelinstallatie kan een storing daar niet aan? Wat betekent dat voor kosten en datum?”'],
+          options: ['“Oké, genoteerd. Laten we doorgaan en het volgend overleg weer oppakken.”', '“Laten we dat buiten dit overleg houden; kunnen jij en de installateur de schakelinstallatie deze week oplossen?”', '“Kun je me de berekening sturen, dan loop ik die in het weekend door?”', '“Dus die schakelinstallatie kan een storing daar niet aan? Wat betekent dat voor kosten en datum?”'],
           answer: '“Dus die schakelinstallatie kan een storing daar niet aan? Wat betekent dat voor kosten en datum?”',
           why: 'Parafraseren in gewone woorden checkt of je het begreep, en de vervolgvraag maakt van jargon een gevolg voor het project. (Kortsluitvermogen: hoeveel stroom er bij een kortsluiting gaat lopen; de schakelinstallatie moet die veilig kunnen afschakelen.)',
         },
@@ -605,25 +605,25 @@ export default {
       said: 'Wat je hoort in projecten: “Dus wat je zegt is…” De vijf nuttigste woorden die een projectleider heeft.',
       recall: [
         {
-          q: 'Waar staan de letters van MORE PIES voor?',
+          q: 'Je wilt in een gesprek met een expert actief luisteren met MORE PIES. Welke lijst hoort bij de letters?',
           options: ['Mood, Open vragen, Reflecteren, Empathie, Positiviteit, Interesse, Evaluatie, Samenvatten', 'Mood, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience, Silence', 'Motivatie, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Evaluatie, Silence', 'Mood, Observeren, Reflecteren, Erkennen, Parafraseren, Interesse, Experience, Samenvatten'],
           answer: 'Mood, Open vragen, Reflecteren, Empathie, Parafraseren, Inquiry, Experience, Silence',
           why: 'Een checklist voor actief luisteren; parafraseren en doorvragen (Inquiry) doen het meeste vertaalwerk.',
         },
         {
-          q: 'Welke drie vragen maken van jargon een gevolg voor het project?',
+          q: 'Een expert gebruikt jargon dat je niet volgt. Welke drie vragen maken er een gevolg voor het project van?',
           options: ['Wie is eigenaar, wat is er nodig, waar zit het vast?', 'Waarom, waarom en nog eens waarom, tot de grondoorzaak?', 'Zit het in de scope, is het getest, is het afgetekend?', 'Wat betekent het voor de datum, de kosten en het risico?'],
           answer: 'Wat betekent het voor de datum, de kosten en het risico?',
           why: 'Dat zijn de termen waarin de sponsor beslist.',
         },
         {
-          q: 'Wat is terugvertellen, gebruikt door een projectleider?',
+          q: 'Je wilt zeker weten dat je een expert goed begrepen hebt voordat je het aan de sponsor vertelt. Wat doe je bij terugvertellen?',
           options: ['Het verslag van het overleg ter controle en goedkeuring naar de expert sturen', 'De expert de basis van projectmanagement uitleggen', 'Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren', 'De expert de wijziging aan de operators laten uitleggen'],
           answer: 'Zijn punt vertellen zoals aan de sponsor, zodat hij het kan verbeteren',
           why: 'Zo krijg je een gewone zin waar de expert achter staat, zodat je hem hogerop niet verkeerd citeert.',
         },
         {
-          q: 'Wat is een klassieke fout bij het vertalen van jargon?',
+          q: 'Je vertaalt het jargon van een expert voor de sponsor. Wat is daarbij een klassieke fout?',
           options: ['Zo los vertalen dat de betekenis verschuift: “dus eigenlijk is het prima?”', 'De expert je parafrase laten verbeteren waar de sponsor bij is', 'Na de parafrase stil blijven tot de expert het gat invult', 'De expert vragen om de ene zin die de sponsor echt moet onthouden van het verhaal'],
           answer: 'Zo los vertalen dat de betekenis verschuift: “dus eigenlijk is het prima?”',
           why: 'Een losse vertaling lokt een beleefd ja uit en het risico verdwijnt.',
@@ -688,25 +688,25 @@ export default {
       recall: [
         {
           q: 'Wat controleer je als je de methode niet kunt beoordelen?',
-          options: ['Het cv van de expert en de referenties van zijn vorige drie projecten', 'Niets meer; bij een goede expert is vertrouwen genoeg', 'De resultaten, en dat een tweede bevoegde persoon ze controleerde', 'Elke stap van het werk, voor zover je die kunt volgen'],
+          options: ['Het cv van de expert en de referenties van zijn vorige drie projecten', 'Niets meer; bij een goede expert is vertrouwen genoeg', 'De resultaten, en dat een tweede bevoegde persoon ze controleerde', 'Het werk zelf, stap voor stap, voor zover je het kunt volgen'],
           answer: 'De resultaten, en dat een tweede bevoegde persoon ze controleerde',
           why: 'Je controleert uitkomsten en zorgt dat de vier-ogencontrole er is, zonder zelf het tweede paar ogen te zijn.',
         },
         {
           q: 'Wat is het vier-ogenprincipe?',
-          options: ['Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon', 'Elk kritisch onderdeel wordt bij twee leveranciers gekocht', 'Elk project heeft twee leiders die de rol delen', 'Elke expert werkt samen met een junior die over zijn schouder meekijkt'],
+          options: ['Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon', 'Kritische onderdelen worden bij twee leveranciers gekocht', 'Het project heeft twee leiders die de rol delen', 'Experts werken samen met een junior die over hun schouder meekijkt'],
           answer: 'Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon',
           why: 'Een tweede bevoegde controle vangt wat de eerste persoon in zijn eigen werk niet ziet.',
         },
         {
           q: 'Welke punten krijgen bij risicogestuurd controleren een volledige controle?',
-          options: ['Alle punten even zwaar, zodat niemand zich aangewezen voelt', 'De nieuwste punten, omdat die nog niet getest zijn', 'Wat de expert het belangrijkst vindt', 'Veiligheid, geld en alles wat je niet terug kunt draaien'],
+          options: ['De punten even zwaar, zodat niemand zich aangewezen voelt', 'De nieuwste punten, omdat die nog niet getest zijn', 'Wat de expert het belangrijkst vindt', 'Veiligheid, geld en alles wat je niet terug kunt draaien'],
           answer: 'Veiligheid, geld en alles wat je niet terug kunt draaien',
           why: 'Controleer het hardst waar een fout het meest pijn doet; neem een steekproef van de routine.',
         },
         {
           q: 'Wanneer spreek je de controles met experts af?',
-          options: ['Na het eerste probleem', 'Bij de start, als routine', 'Nooit, gewoon doen', 'Bij livegang'],
+          options: ['Na het eerste probleem', 'Bij de start, als routine', 'Pas als de expert erom vraagt', 'Bij livegang'],
           answer: 'Bij de start, als routine',
           why: 'Vooraf afgesproken is het normaal; na problemen ingevoerd voelt het als verdenking.',
         },
@@ -768,25 +768,25 @@ export default {
       recall: [
         {
           q: 'Wat zet je als eerste op tafel als experts het oneens zijn?',
-          options: ['De opties, zodat iedereen ziet wat er ligt', 'Het budget, want dat begrenst elke optie', 'De besliscriteria', 'Het trackrecord van elke expert'],
+          options: ['De opties, zodat iedereen ziet wat er ligt', 'Het budget, want dat begrenst de opties', 'De besliscriteria', 'Het trackrecord van de experts'],
           answer: 'De besliscriteria',
           why: 'Afgesproken criteria maken van de ruzie een vergelijking die je kunt volgen.',
         },
         {
           q: 'Waar zitten de meeste meningsverschillen tussen experts?',
-          options: ['In oordelen en aannames', 'In feiten die je kunt controleren', 'In wat er in eerdere overleggen gezegd is', 'In de tekst van het contract'],
+          options: ['In oordelen en aannames', 'In feiten die je kunt controleren', 'In de cijfers van de planning', 'In de tekst van het contract'],
           answer: 'In oordelen en aannames',
           why: 'Feiten kun je controleren; experts verschillen in wat ze betekenen en wat er gaat gebeuren.',
         },
         {
           q: 'Wie hoort de gewichten in een gewogen score vast te stellen?',
-          options: ['De meest senior expert, die weet wat technisch telt', 'De sponsor, want de gewichten zijn een zakelijke keuze', 'De leverancier, die dit soort scores vaker heeft gedaan', 'Wie de spreadsheet bouwt, voor de consistentie'],
+          options: ['De meest senior expert, die weet wat technisch telt', 'De sponsor, want de gewichten zijn een zakelijke keuze', 'De leverancier, die dit soort scores vaker heeft gedaan', 'De projectleider, die het overzicht heeft'],
           answer: 'De sponsor, want de gewichten zijn een zakelijke keuze',
           why: 'Hoe zwaar kosten tegen risico wegen is een zakelijke prioriteit, geen technisch feit.',
         },
         {
           q: 'Hoe geef je een expert voor een second opinion zijn opdracht?',
-          options: ['Zeg naar welke kant jij neigt, dat scheelt tijd', 'Geef alleen de goedkoopste optie, dan blijft het gericht', 'Met de vraag en de criteria, niet wie wat zei', 'Stuur de hele mailwisseling door, zodat hij alle standpunten ziet'],
+          options: ['Zeg naar welke kant jij neigt, dat scheelt tijd', 'Geef de goedkoopste optie, dan blijft het gericht', 'Met de vraag en de criteria, niet wie wat zei', 'Stuur de hele mailwisseling door, zodat hij de standpunten ziet'],
           answer: 'Met de vraag en de criteria, niet wie wat zei',
           why: 'Een onafhankelijke kijk helpt alleen als hij niet gestuurd is.',
         },
@@ -849,26 +849,26 @@ export default {
       said: 'Wat je hoort in projecten: “Ik zit op vier projecten. Ik kom deze week aan de jouwe toe.” Vertaling: misschien.',
       recall: [
         {
-          q: 'Wat is contextwisseling?',
-          options: ['Halverwege een project van leverancier wisselen', 'De scope veranderen nadat de planning met de sponsor is afgesproken', 'Overstappen van servers op locatie naar de cloud', 'Wisselen tussen taken en tijd verliezen om er weer in te komen'],
+          q: 'Een expert springt de hele dag tussen drie projecten. Wat wordt met contextwisseling bedoeld?',
+          options: ['Halverwege een project van leverancier wisselen', 'De scope veranderen nadat de planning met de sponsor is afgesproken', 'Een expert die van het ene team naar het andere wordt overgeplaatst', 'Wisselen tussen taken en tijd verliezen om er weer in te komen'],
           answer: 'Wisselen tussen taken en tijd verliezen om er weer in te komen',
           why: 'Elke wissel kost tijd om weer op snelheid te komen.',
         },
         {
-          q: 'Hoe vraag je om de tijd van een expert?',
-          options: ['Als percentage van zijn week', 'In blokken: vaste dagen of halve dagen', 'Alleen als er een probleem speelt', 'Elke week opnieuw via de sponsor, zodat het voorrang krijgt'],
+          q: 'Je hebt een expert twee dagdelen per week nodig. Hoe vraag je om zijn tijd?',
+          options: ['Als percentage van zijn week', 'In blokken: vaste dagen of halve dagen', 'Pas als er een probleem speelt', 'Week na week opnieuw via de sponsor, zodat het voorrang krijgt'],
           answer: 'In blokken: vaste dagen of halve dagen',
           why: 'Blokken verminderen het wisselen en zijn makkelijker te beschermen dan een percentage.',
         },
         {
-          q: 'Welke drie drijfveren noemt Daniel Pink voor kenniswerk?',
+          q: 'Je wilt een team van kenniswerkers motiveren. Welke drie drijfveren noemt Daniel Pink voor kenniswerk?',
           options: ['Geld, status en zekerheid', 'Regels, beloningen en deadlines', 'Feedback, doelen en bonussen', 'Autonomie, meesterschap en zingeving'],
           answer: 'Autonomie, meesterschap en zingeving',
           why: 'Uit Drive (2009), voortbouwend op de zelfdeterminatietheorie van Deci en Ryan.',
         },
         {
-          q: 'Waarin geef je een expert autonomie?',
-          options: ['In de scope, zodat hij zich eigenaar voelt', 'In de deadline, zodat hij zijn eigen werk helemaal zelf kan plannen', 'In het hoe, terwijl je stevig bent over het wat en wanneer', 'In alles, want hij is de expert'],
+          q: 'Een expert wil weten waar hij vrij in is. Waarin geef je een expert autonomie?',
+          options: ['In de scope, zodat hij zich eigenaar voelt', 'In de deadline, zodat hij zijn eigen werk helemaal zelf kan plannen', 'In het hoe, terwijl je stevig bent over het wat en wanneer', 'In het hele project, want hij is de expert'],
           answer: 'In het hoe, terwijl je stevig bent over het wat en wanneer',
           why: 'De methode is hun vak; het doel en de timing zijn van het project.',
         },
@@ -932,14 +932,14 @@ export default {
       said: 'Wat je hoort in projecten: “Het is eigenlijk klaar, alleen nog wat kleine dingen.” Vraag om de lijst.',
       recall: [
         {
-          q: 'Waar waarschuwt de negentig-negentigregel voor?',
+          q: 'Het project is “bijna klaar”, en dat duurt al weken. Waar waarschuwt de negentig-negentigregel voor?',
           options: ['Dat ongeveer 90% van de grote projecten over budget gaat', 'Dat de laatste 10% net zo lang kan duren als de eerste 90%', 'Dat 90% van de bugs meestal in 10% van de code zit', 'Dat 90% van de waarde uit de eerste 10% van het werk komt'],
           answer: 'Dat de laatste 10% net zo lang kan duren als de eerste 90%',
           why: 'Toegeschreven aan Tom Cargill, bekend gemaakt door Jon Bentley (1985): “bijna klaar” kan lang duren.',
         },
         {
-          q: 'Wat is een watermeloenstatus?',
-          options: ['Een project dat rood is maar langzaam groen wordt', 'Een statusrapport dat niemand tot het eind leest', 'Groen gemeld, terwijl het team weet dat het rood is', 'Een project waarvan de vraag met het seizoen meebeweegt'],
+          q: 'Je leest in een rapport van een leverancier het woord “watermeloenstatus”. Wat bedoelt de schrijver daarmee?',
+          options: ['Een project dat rood is maar langzaam groen wordt', 'Een status die aan het eind van de maand wordt bijgewerkt', 'Groen gemeld, terwijl het team weet dat het rood is', 'Een project waarvan de vraag met het seizoen meebeweegt'],
           answer: 'Groen gemeld, terwijl het team weet dat het rood is',
           why: 'Van buiten groen, van binnen rood.',
         },
@@ -950,8 +950,8 @@ export default {
           why: 'Werkende resultaten kun je in een live demo niet faken; dat ze na maanden ontbreken zegt veel.',
         },
         {
-          q: 'Je ziet één rode vlag. Wat is de juiste reactie?',
-          options: ['Het meteen naar de sponsor escaleren, voordat het groeit', 'Alvast naar een andere leverancier zoeken', 'Negeren tot je er drie hebt gezien', 'Gerichte vragen stellen en om bewijs vragen'],
+          q: 'Je ziet in een project één rode vlag, bijvoorbeeld een demo die steeds wordt uitgesteld. Wat is de juiste reactie?',
+          options: ['Het meteen naar de sponsor escaleren, voordat het groeit', 'Alvast naar een andere leverancier zoeken', 'Afwachten tot je er drie hebt gezien', 'Gerichte vragen stellen en om bewijs vragen'],
           answer: 'Gerichte vragen stellen en om bewijs vragen',
           why: 'Eén vlag is een reden om te vragen, geen bewijs; vragen en bewijs laten zien of er een probleem is.',
         },
@@ -994,7 +994,7 @@ export default {
       pre: [
         {
           q: 'Welke voortgangsmelding geeft je de meeste grip als je het werk niet kunt beoordelen?',
-          options: ['“We zitten op 70% gereed, iets voor op wat we gepland hadden.”', '“Vier van de zes mijlpalen zijn af met testrapport; de vijfde staat voor vrijdag.”', '“Het team heeft hard gewerkt en deze maand extra uren gemaakt.”', '“We hebben 70% van het budget uitgegeven, precies volgens de planning voor deze maand.”'],
+          options: ['“We zitten op 70% gereed, iets voor op wat we gepland hadden.”', '“Vier van de zes mijlpalen zijn af met testrapport; de vijfde staat voor vrijdag.”', '“Het team heeft hard gewerkt en deze maand extra uren gemaakt.”', '“We hebben 70% van het budget uitgegeven, netjes volgens de planning voor deze maand.”'],
           answer: '“Vier van de zes mijlpalen zijn af met testrapport; de vijfde staat voor vrijdag.”',
           why: 'Afgeronde mijlpalen met bewijs zijn controleerbaar; percentages en inspanning niet.',
         },
@@ -1014,7 +1014,7 @@ export default {
       recall: [
         {
           q: 'Waarom is percentage gereed buiten je vak een zwakke maat?',
-          options: ['Het is te precies voor een schatting', 'Sponsors snappen geen percentages', 'Leveranciers rekenen het allemaal anders uit, dus je kunt niet vergelijken', 'Het is een mening en blijft vaak rond de 90% hangen'],
+          options: ['Het is te grof om er een besluit op te baseren', 'Een percentage zegt niets over de kosten', 'Leveranciers rekenen het allemaal anders uit, dus je kunt niet vergelijken', 'Het is een mening en blijft vaak rond de 90% hangen'],
           answer: 'Het is een mening en blijft vaak rond de 90% hangen',
           why: 'Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst.',
         },
@@ -1026,7 +1026,7 @@ export default {
         },
         {
           q: 'Wat is het verschil tussen FAT en SAT?',
-          options: ['FAT is bij de leverancier voor verzending; SAT na installatie op locatie', 'FAT test de software; SAT test de hardware en bekabeling', 'FAT is de formele contracttest; SAT een informele check door de operators', 'FAT is optioneel bij standaardmachines; SAT is altijd verplicht'],
+          options: ['FAT is bij de leverancier voor verzending; SAT na installatie op locatie', 'FAT test de software; SAT test de hardware en bekabeling', 'FAT is de formele contracttest; SAT een informele check door de operators', 'FAT is een test van het ontwerp; SAT is een test van de bouw'],
           answer: 'FAT is bij de leverancier voor verzending; SAT na installatie op locatie',
           why: 'Fabrieksacceptatietest en locatieacceptatietest.',
         },
@@ -1076,7 +1076,7 @@ export default {
       pre: [
         {
           q: 'Het team is het oneens of de datamigratie deze week moet starten of over twee weken, na meer testresultaten. De migratie kan zo nodig opnieuw gedraaid worden. Wat voor besluit is dit?',
-          options: ['Een onomkeerbaar besluit; wacht tot alle testresultaten er zijn', 'Een omkeerbaar besluit; beslis vrij snel met wat je hebt', 'Een technisch besluit; laat het aan de migratiespecialist', 'Een strategisch besluit; leg het voor aan de directie'],
+          options: ['Een onomkeerbaar besluit; wacht op de testresultaten', 'Een omkeerbaar besluit; beslis vrij snel met wat je hebt', 'Een technisch besluit; laat het aan de migratiespecialist', 'Een strategisch besluit; leg het voor aan de directie'],
           answer: 'Een omkeerbaar besluit; beslis vrij snel met wat je hebt',
           why: 'Als een besluit goedkoop terug te draaien is, kost wachten op zekerheid meestal meer dan er een beetje naast zitten.',
         },
@@ -1096,7 +1096,7 @@ export default {
       recall: [
         {
           q: 'Wat is een eenrichtingsdeurbesluit?',
-          options: ['Een besluit dat maar één persoon mag nemen', 'Een besluit dat in één en hetzelfde overleg genomen moet worden', 'Een onomkeerbaar besluit, moeilijk of duur om terug te draaien', 'Een ja-of-neebesluit zonder tussenweg'],
+          options: ['Een besluit dat één persoon moet nemen', 'Een besluit dat in één en hetzelfde overleg genomen moet worden', 'Een onomkeerbaar besluit, moeilijk of duur om terug te draaien', 'Een ja-of-neebesluit zonder tussenweg'],
           answer: 'Een onomkeerbaar besluit, moeilijk of duur om terug te draaien',
           why: 'De term van Bezos: eenmaal erdoor kun je niet terug, dus wees zorgvuldiger.',
         },
@@ -1108,7 +1108,7 @@ export default {
         },
         {
           q: 'Hoe escaleer je?',
-          options: ['Laat, als je zeker weet dat er echt een probleem is', 'Alleen met de expert erbij om het uit te leggen', 'Per mail aan alle betrokkenen, zodat niemand verrast is', 'Vroeg, met opties en een advies'],
+          options: ['Laat, als je zeker weet dat er een echt probleem is', 'Met de expert erbij om het uit te leggen', 'Per mail aan de betrokkenen, zodat niemand verrast is', 'Vroeg, met opties en een advies'],
           answer: 'Vroeg, met opties en een advies',
           why: 'Vroeg houdt opties open; een advies spaart de denktijd van de sponsor.',
         },
@@ -1157,7 +1157,7 @@ export default {
       pre: [
         {
           q: 'Je moet de fabrieksdirecteur vertellen dat het inschakelen vier weken opschuift. Hoe begin je?',
-          options: ['Met de technische achtergrond, zodat hij precies snapt waarom het uitloopt', 'Met hoe de vertraging ontstond en wiens deel het veroorzaakte', 'Met een excuus, zodat hij ziet dat je het serieus neemt', 'Met de conclusie: de nieuwe datum, wat het voor hem betekent, je plan'],
+          options: ['Met de technische achtergrond, zodat hij goed snapt waarom het uitloopt', 'Met hoe de vertraging ontstond en wiens deel het veroorzaakte', 'Met een excuus, zodat hij ziet dat je het serieus neemt', 'Met de conclusie: de nieuwe datum, wat het voor hem betekent, je plan'],
           answer: 'Met de conclusie: de nieuwe datum, wat het voor hem betekent, je plan',
           why: 'Senior mensen willen eerst de kern; de achtergrond komt als ze erom vragen.',
         },
@@ -1178,26 +1178,26 @@ export default {
       said: 'Wat je hoort in projecten: “Kun je me gewoon vertellen wat het voor mij betekent?”',
       recall: [
         {
-          q: 'Wat zegt het piramideprincipe?',
+          q: 'Je schrijft een update voor een senior manager. Wat zegt het piramideprincipe daarover?',
           options: ['Begin met de achtergrond en bouw op naar de conclusie', 'Vertel senior mensen het pas als laatste, als al het detail rond is', 'Eerst de conclusie, dan de belangrijkste redenen, dan het detail', 'Gebruik hooguit drie slides, één idee per slide'],
           answer: 'Eerst de conclusie, dan de belangrijkste redenen, dan het detail',
           why: 'Barbara Minto: senior lezers beslissen op de eerste regels of ze verder lezen.',
         },
         {
-          q: 'Wat suggereren de 7 Rules of Power van Pfeffer over het aankondigen van een besluit?',
+          q: 'Je moet een besluit aankondigen dat niet iedereen leuk vindt. Wat suggereren de 7 Rules of Power van Pfeffer daarover?',
           options: ['Kondig het helder en zeker aan, zonder te veel uitleg', 'Bied eerst excuses aan, om mensen mee te houden', 'Laat de expert het aankondigen, dan heeft het meer gezag', 'Wacht met aankondigen tot iedereen het eens is'],
           answer: 'Kondig het helder en zeker aan, zonder te veel uitleg',
           why: 'Mensen leiden competentie deels af uit hoe zeker je overkomt.',
         },
         {
-          q: 'Waarbij maak je een voorbehoud?',
-          options: ['Bij de feiten, niet bij de voorspelling', 'Bij de voorspelling, niet bij de feiten', 'Bij alles, voor de zekerheid', 'Nergens, nooit'],
+          q: 'Je meldt een stand van zaken aan de sponsor. Waarbij maak je een voorbehoud?',
+          options: ['Bij de feiten, niet bij de voorspelling', 'Bij de voorspelling, niet bij de feiten', 'Bij de conclusie, niet bij de details', 'Bij beide, voor de zekerheid'],
           answer: 'Bij de voorspelling, niet bij de feiten',
           why: '“De kabel is getest” is een feit; “we verwachten week 42” is een voorspelling met eerlijke onzekerheid.',
         },
         {
-          q: 'Wat is een klassieke communicatiefout buiten je vak?',
-          options: ['Elk bericht openen met de conclusie', 'Operators vertellen wat er op hun dienst verandert', 'De mail van de expert doorsturen met “zie hieronder”', 'Afsluiten met wat je van de lezer nodig hebt'],
+          q: 'Je geeft een uitleg van een expert door aan mensen buiten het vak. Wat is een klassieke communicatiefout?',
+          options: ['Het bericht openen met de conclusie', 'Operators vertellen wat er op hun dienst verandert', 'De mail van de expert doorsturen met “zie hieronder”', 'Afsluiten met wat je van de lezer nodig hebt'],
           answer: 'De mail van de expert doorsturen met “zie hieronder”',
           why: 'Dan leg je het vertaalwerk bij mensen die het niet kunnen doen.',
         },
@@ -1266,8 +1266,8 @@ export default {
           why: 'Dag 31–60 is voor het systeem snappen: een mentaal model, verbeterd door een expert. Eerst de woorden (dag 1–30); bijdragen komt als laatste (dag 61–90).',
         },
         {
-          q: 'Wat hoort er in een regel van je begrippenlijst?',
-          options: ['Alleen de term, zodat de lijst kort blijft', 'De term, een betekenis in één regel en een voorbeeld', 'De volledige definitie uit de technische norm', 'De term en de naam van de expert die hem gebruikt'],
+          q: 'Je bouwt een begrippenlijst op in een nieuw vakgebied. Wat hoort er in een regel van je lijst?',
+          options: ['De term, zodat de lijst kort blijft', 'De term, een betekenis in één regel en een voorbeeld', 'De volledige definitie uit de technische norm', 'De term en de naam van de expert die hem gebruikt'],
           answer: 'De term, een betekenis in één regel en een voorbeeld',
           why: 'Kort genoeg om bij te houden, concreet genoeg om te onthouden.',
         },
@@ -1278,7 +1278,7 @@ export default {
           why: 'Een tekening verbeteren is snel voor hen en heel leerzaam voor jou.',
         },
         {
-          q: 'Wat is een klassieke fout bij het leren van een nieuw vak?',
+          q: 'Je begint aan een project in een vak dat je niet kent. Wat is een klassieke fout bij het leren daarvan?',
           options: ['Experts in de eerste week basisvragen stellen', 'Het systeem tekenen voordat je het helemaal snapt', 'Wekenlang theorie lezen voordat je met iemand praat', 'Een begrippenlijst bijhouden die nog niet af is'],
           answer: 'Wekenlang theorie lezen voordat je met iemand praat',
           why: 'Wat belangrijk is voor het project, leer je van de mensen erin.',

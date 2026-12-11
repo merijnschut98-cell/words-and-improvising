@@ -46,7 +46,7 @@ export default {
         },
         {
           q: 'Wat is een bruikbaar vroeg signaal dat jij zelf vastzit?',
-          options: ['Al twee weken “op het punt” staan het te doen', 'De klant is vriendelijk en ontspannen', 'Je werkt weer gewoon je normale uren', 'De stuurgroep komt volgende week weer bij elkaar'],
+          options: ['Al twee weken “op het punt” staan het te doen', 'Je agenda zit vol met overleg over het project', 'Het team stelt vragen die je nog niet kunt beantwoorden', 'Een teamlid is het niet eens met je aanpak'],
           answer: 'Al twee weken “op het punt” staan het te doen',
           why: 'Steeds uitstellen betekent meestal dat iets je tegenhoudt wat je nog niet benoemd hebt.',
         },
@@ -129,7 +129,7 @@ export default {
         },
         {
           q: 'Een team haalt week na week een PPC van 90%, maar de mijlpalen schuiven. Wat is een waarschijnlijke verklaring?',
-          options: ['Het team zegt vooral makkelijke dingen toe', 'Zo’n hoge PPC laat mijlpalen altijd schuiven', 'De PPC wordt verkeerd uitgerekend', 'Het team rapporteert bewust te hoog'],
+          options: ['Het team zegt vooral makkelijke dingen toe', 'De mijlpalen zijn door de sponsor te ambitieus gezet', 'De PPC wordt verkeerd uitgerekend', 'Het team rapporteert bewust te hoog'],
           answer: 'Het team zegt vooral makkelijke dingen toe',
           why: 'PPC meet of beloftes worden nagekomen, niet of het werk het project verder brengt.',
         },
@@ -172,7 +172,7 @@ export default {
       pre: [
         {
           q: 'Een planner vergeet steeds de materiaalcheck. Wat is in de lijn van Deming de beste eerste vraag?',
-          options: ['“Wie moet hier persoonlijk op aangesproken worden?”', '“Wat in het systeem maakt dat dit steeds gebeurt?”', '“Moet deze planner extra training krijgen?”', '“Hoe vaak ging het deze maand precies mis?”'],
+          options: ['“Wie moet hier persoonlijk op aangesproken worden?”', '“Wat in het systeem maakt dat dit steeds gebeurt?”', '“Moet deze planner extra training krijgen?”', '“Hoe vaak ging het deze maand mis, en wanneer?”'],
           answer: '“Wat in het systeem maakt dat dit steeds gebeurt?”',
           why: 'Deming schatte dat de meeste problemen uit het systeem komen, niet uit de persoon. Training of aanspreken kan later nog.',
         },
@@ -193,9 +193,9 @@ export default {
       said: 'Wat je hoort in projecten: “Het ligt aan de mentaliteit hier. Daar kun je als project niks aan doen.”',
       recall: [
         {
-          q: 'Wat is het verschil tussen een symptoom en een oorzaak?',
-          options: ['Een symptoom zie je; een oorzaak maakt het', 'Een symptoom is klein; een oorzaak is groot', 'Een symptoom komt van mensen; een oorzaak van machines', 'Geen verschil, het zijn twee woorden voor hetzelfde'],
-          answer: 'Een symptoom zie je; een oorzaak maakt het',
+          q: 'Een planner vergeet steeds de materiaalcheck. De sponsor wil de oorzaak weten. Welke zin beschrijft het verschil tussen symptoom en oorzaak het best?',
+          options: ['Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren', 'Het symptoom is het kleine probleem; de oorzaak is het grote probleem erachter', 'Het symptoom ligt bij de persoon; de oorzaak ligt bij het materiaal', 'Het symptoom is wat de klant merkt; de oorzaak is wat de manager merkt'],
+          answer: 'Het symptoom is wat je ziet gebeuren; de oorzaak is wat het laat gebeuren',
           why: 'Wie alleen het zichtbare aanpakt, ziet het probleem terugkomen.',
         },
         {
@@ -205,15 +205,15 @@ export default {
           why: 'Een beoordelingsregel is een structuur: hij maakt het patroon van uitlopende projectacties.',
         },
         {
-          q: 'Wanneer stop je met doorvragen naar de oorzaak?',
-          options: ['Bij iets concreets wat iemand kan veranderen', 'Na precies vijf keer waarom', 'Als je uitkomt bij de cultuur van het bedrijf', 'Als iemand zegt dat hij het niet weet'],
+          q: 'Je vraagt al vier keer “waarom” door bij een vastlopend project. Wanneer stop je met doorvragen naar de oorzaak?',
+          options: ['Bij iets concreets wat iemand kan veranderen', 'Na vijf keer waarom, dat is de vuistregel', 'Als je uitkomt bij de cultuur van het bedrijf', 'Als iemand zegt dat hij het niet weet'],
           answer: 'Bij iets concreets wat iemand kan veranderen',
           why: 'Een oorzaak waar niemand iets mee kan, brengt het project niet verder.',
         },
         {
-          q: 'Hoe gebruik je Demings schatting dat ongeveer 94% bij het systeem hoort het best?',
-          options: ['Als bewijs dat je mensen nooit mag aanspreken', 'Als meetwaarde die je in elk project herhaalt', 'Als argument dat het management faalt', 'Eerst het systeem onderzoeken, dan pas een persoon'],
-          answer: 'Eerst het systeem onderzoeken, dan pas een persoon',
+          q: 'De sponsor roept dat 94% van de problemen aan het systeem ligt. Hoe gebruik je Demings schatting daarvan het best?',
+          options: ['Als bewijs dat het systeem schuldig is en mensen niet', 'Als vaste meetwaarde voor al je projecten', 'Als argument dat het management faalt', 'Als volgorde: eerst het systeem onderzoeken, dan pas een persoon'],
+          answer: 'Als volgorde: eerst het systeem onderzoeken, dan pas een persoon',
           why: 'Het is een schatting uit ervaring die de volgorde van je onderzoek bepaalt, geen meting en geen vrijbrief.',
         },
       ],
@@ -276,27 +276,27 @@ export default {
       said: 'Wat je hoort in projecten: “Kom jij eens even kijken wat er mis is? Maar niet te veel ophef, hè.”',
       recall: [
         {
-          q: 'Waarom ziet de projectleider het reviewrapport als eerste?',
-          options: ['Omdat zij het rapport moet goedkeuren', 'Zodat zij de oordelen nog kan aanpassen', 'Omdat de sponsor het anders niet leest', 'Zodat het niet als een afrekening voelt'],
-          answer: 'Zodat het niet als een afrekening voelt',
+          q: 'De projectleider mag het reviewrapport als eerste zien, voordat de sponsor het krijgt. Wat is daarvoor de beste reden?',
+          options: ['Zij moet het rapport goedkeuren voordat het naar buiten gaat', 'Zij kan dan de oordelen nog aanpassen als ze het er niet mee eens is', 'De sponsor leest het anders niet goed', 'Het voelt dan niet als een afrekening, en feitelijke fouten komen eruit'],
+          answer: 'Het voelt dan niet als een afrekening, en feitelijke fouten komen eruit',
           why: 'Wie weet dat hij niet verrast wordt, geeft eerlijker antwoorden; feitelijke fouten mag zij eruit halen, het oordeel blijft van jou.',
         },
         {
-          q: 'Hoeveel mensen interview je bij een projectreview vaak?',
-          options: ['Alleen de sponsor en de projectleider', 'Twee of drie mensen uit het team', 'Acht tot twaalf, verspreid over alle lagen', 'Iedereen die met het project te maken heeft'],
+          q: 'Je doet een projectreview bij een project met veertig mensen. Hoeveel mensen interview je ongeveer?',
+          options: ['De sponsor en de projectleider', 'Twee of drie mensen uit het team', 'Acht tot twaalf, verspreid over alle lagen', 'Een dertigtal, om niemand te vergeten'],
           answer: 'Acht tot twaalf, verspreid over alle lagen',
           why: 'Genoeg om patronen te zien, en van sponsor tot gebruiker, zodat je niet één laag hoort.',
         },
         {
-          q: 'Waarom geef je een slagingskans in plaats van alleen een kleur voor de huidige status?',
-          options: ['Het kijkt naar het doel, niet naar vandaag', 'Het is verplicht in elk reviewrapport', 'De projectleider accepteert het makkelijker', 'Dan zijn aanbevelingen niet meer nodig'],
+          q: 'Je geeft in het reviewrapport een slagingskans en niet alleen een kleur voor de huidige status. Waarom?',
+          options: ['Het kijkt naar het doel, niet naar vandaag', 'Het is gebruikelijk in een reviewrapport', 'De projectleider accepteert het makkelijker', 'Dan zijn aanbevelingen minder nodig'],
           answer: 'Het kijkt naar het doel, niet naar vandaag',
           why: 'Een statuskleur zegt hoe het er nu voor staat; een slagingskans beoordeelt of het doel gehaald wordt.',
         },
         {
-          q: 'Waarom beperk je een review tot drie tot vijf aanbevelingen?',
-          options: ['Omdat het rapport op één pagina moet', 'Omdat de Britse overheid het zo voorschrijft', 'Omdat een lange lijst meestal niet wordt uitgevoerd', 'Omdat meer aanbevelingen de projectleider schaden'],
-          answer: 'Omdat een lange lijst meestal niet wordt uitgevoerd',
+          q: 'Je review levert twintig bevindingen op. Waarom beperk je de aanbevelingen tot drie tot vijf?',
+          options: ['Het rapport moet op één pagina passen', 'De opdrachtgever wil dat zo', 'Een lange lijst wordt meestal niet uitgevoerd', 'Meer aanbevelingen laten de projectleider er slecht uitzien'],
+          answer: 'Een lange lijst wordt meestal niet uitgevoerd',
           why: 'Een korte lijst met eigenaar en datum wordt opgepakt; een lange lijst verdwijnt in een la.',
         },
       ],
@@ -358,25 +358,25 @@ export default {
       recall: [
         {
           q: 'Wat zijn de twee regels als je belooft terug te komen met een antwoord?',
-          options: ['Vaag blijven over de timing, en dan meer leveren', 'Een concreet moment noemen, en je eraan houden', 'Altijd binnen een uur antwoorden, en je manager in de cc zetten', 'Alleen schriftelijk beloven, nooit telefonisch'],
+          options: ['Vaag blijven over de timing, zodat je ruimte houdt', 'Een concreet moment noemen, en je eraan houden', 'Binnen een uur antwoorden, en je manager in de cc zetten', 'Het schriftelijk beloven, en niet telefonisch'],
           answer: 'Een concreet moment noemen, en je eraan houden',
           why: 'Een nagekomen belofte bouwt vertrouwen; een vage klinkt als ontwijken.',
         },
         {
           q: 'Wat staat er in een tussenbericht?',
-          options: ['Een volledige analyse van de oorzaak', 'Excuses en een belofte dat het niet meer gebeurt', 'Wat we weten, wat we nu doen, wanneer je meer hoort', 'Alleen geruststelling'],
+          options: ['Een volledige analyse van de oorzaak, met bewijs', 'Excuses en een belofte dat het niet meer gebeurt', 'Wat we weten, wat we nu doen, wanneer je meer hoort', 'Een geruststelling dat het onder controle is'],
           answer: 'Wat we weten, wat we nu doen, wanneer je meer hoort',
           why: 'Het geeft feiten en een volgend moment, zonder te gokken naar oorzaken.',
         },
         {
           q: 'Een klant wil nu één getal, maar jij hebt alleen een bandbreedte. Wat is het beste?',
-          options: ['Het midden noemen alsof het helemaal zeker is', 'Weigeren een getal te geven tot je het zeker weet', 'Het hoogste getal noemen, zodat hij in elk geval voorlopig tevreden is', 'De bandbreedte, waar die van afhangt, en wanneer die kleiner wordt'],
+          options: ['Het midden noemen en doen alsof het zeker is', 'Een getal pas geven als je het zeker weet', 'Het hoogste getal noemen, zodat hij voorlopig tevreden is', 'De bandbreedte, waar die van afhangt, en wanneer die kleiner wordt'],
           answer: 'De bandbreedte, waar die van afhangt, en wanneer die kleiner wordt',
           why: 'Eerlijk over de onzekerheid, en toch bruikbaar voor zijn besluit.',
         },
         {
           q: 'Waarom vertrouwen senior mensen een consultant die scheidt wat hij weet, denkt en niet weet?',
-          options: ['Het toont oordeel over hoe hard elke bewering is', 'Het maakt rapporten langer en vollediger', 'Zo hoeft hij nergens een standpunt in te nemen', 'Het staat in de meeste adviescontracten'],
+          options: ['Het toont oordeel over hoe hard elke bewering is', 'Het maakt rapporten langer en vollediger', 'Zo kan hij zich indekken als het anders loopt', 'Het staat in de meeste adviescontracten'],
           answer: 'Het toont oordeel over hoe hard elke bewering is',
           why: 'Over alles even zeker klinken laat zien dat je het verschil niet ziet.',
         },
@@ -419,7 +419,7 @@ export default {
       pre: [
         {
           q: 'Wanneer willen senior consultants het liefst dat een junior om hulp vraagt?',
-          options: ['Alleen als het project echt in de problemen zit', 'Nooit, junioren moeten het zelf oplossen', 'Vroeg, na een of twee eigen pogingen', 'Bij de maandelijkse review'],
+          options: ['Pas als het project echt in de problemen zit', 'Pas na de maandelijkse review, met de feiten erbij', 'Vroeg, na een of twee eigen pogingen', 'Pas als je het niet meer zelf kunt oplossen'],
           answer: 'Vroeg, na een of twee eigen pogingen',
           why: 'Hulp in week 2 is goedkoop; hulp in week 8 is een reddingsoperatie.',
         },
@@ -439,7 +439,7 @@ export default {
       recall: [
         {
           q: 'Wat is de beste manier om een drukke senior om hulp te vragen?',
-          options: ['“Heb je deze of volgende week een keer tijd om te praten?”', '“Vast op X; A en B geprobeerd; vraag C. Kwartier voor donderdag?”', 'Een lange mail met alle achtergrond en de hele geschiedenis', '“Kun jij dit stuk voor een tijdje van me overnemen?”'],
+          options: ['“Heb je deze of volgende week een keer tijd om te praten?”', '“Vast op X; A en B geprobeerd; vraag C. Kwartier voor donderdag?”', 'Een uitgebreide mail met de achtergrond en de geschiedenis erbij', '“Kun jij dit stuk voor een tijdje van me overnemen?”'],
           answer: '“Vast op X; A en B geprobeerd; vraag C. Kwartier voor donderdag?”',
           why: 'Het is kort, laat je eigen inspanning zien, en maakt helpen makkelijk.',
         },
@@ -501,7 +501,7 @@ export default {
       pre: [
         {
           q: 'Je weet niet zeker of een nieuwe planningsregel helpt. Welke aanpak is meestal het best?',
-          options: ['Meer data analyseren tot je het helemaal zeker weet', 'Het meteen overal invoeren en kijken wat er gebeurt', 'De meest senior persoon voor iedereen laten beslissen', 'Klein uitproberen met een duidelijke meting, dan beslissen'],
+          options: ['Meer data analyseren tot je het zeker weet', 'Het overal invoeren en kijken wat er gebeurt', 'De meest senior persoon voor iedereen laten beslissen', 'Klein uitproberen met een duidelijke meting, dan beslissen'],
           answer: 'Klein uitproberen met een duidelijke meting, dan beslissen',
           why: 'Een kleine test beantwoordt de vraag sneller en overtuigender dan nog meer discussie.',
         },
@@ -530,20 +530,20 @@ export default {
           why: '40 × 6 = 240 minuten; 240 / 60 = 4 uur.',
         },
         {
-          q: 'Welk besluit verdient de traagste, meest zorgvuldige analyse?',
+          q: 'Je krijgt vier voorstellen voor verandering. Welk besluit verdient de traagste, meest zorgvuldige analyse?',
           options: ['Een nieuwe agenda voor het weekoverleg', 'Een proef met een planningsregel bij twee planners', 'Het ploegencontract van 200 operators wijzigen', 'Een bord naar een andere muur verhangen'],
           answer: 'Het ploegencontract van 200 operators wijzigen',
           why: 'Het is moeilijk terug te draaien en raakt veel mensen; omkeerbare veranderingen kun je testen.',
         },
         {
-          q: 'Wanneer spreek je af welke uitkomst doorgaan of stoppen betekent?',
-          options: ['Voordat het experiment begint', 'Nadat je de resultaten ziet', 'Alleen als het resultaat tegenvalt', 'Nooit, je beslist per geval'],
+          q: 'Je start een experiment met een nieuwe planningsregel. Wanneer spreek je af welke uitkomst doorgaan of stoppen betekent?',
+          options: ['Voordat het experiment begint', 'Zodra het experiment de eerste resultaten geeft', 'Pas als het resultaat tegenvalt', 'Aan het eind, samen met het team'],
           answer: 'Voordat het experiment begint',
           why: 'Achteraf beslissen nodigt iedereen uit om het resultaat op zijn eigen manier te lezen.',
         },
         {
-          q: 'Wat mag nooit onderdeel zijn van een snel experiment?',
-          options: ['De volgorde van agendapunten', 'Hoe planners materiaal bevestigen', 'Waar het planbord hangt', 'De stappen van een schakelprocedure'],
+          q: 'Je team wil snel experimenteren. Welk onderdeel mag nooit onderdeel zijn van zo’n experiment?',
+          options: ['Hoe planners materiaal bevestigen', 'Waar het planbord hangt', 'De volgorde van de agendapunten in het overleg', 'De stappen van een schakelprocedure'],
           answer: 'De stappen van een schakelprocedure',
           why: 'Veiligheidsprocedures, zoals de stappen om netdelen veilig uit en in te schakelen, test je niet met vallen en opstaan.',
         },
@@ -614,13 +614,13 @@ export default {
           why: 'Daar is een antwoord, maar je hebt kennis of analyse nodig om het te vinden.',
         },
         {
-          q: 'Welke aanpak past bij een complex probleem?',
+          q: 'Een probleem heeft oorzaken die je pas achteraf ziet. Welke aanpak past daarbij?',
           options: ['Herkennen, ordenen, de bekende werkwijze toepassen', 'Onderzoeken, analyseren, dan pas handelen', 'Eerst handelen om de situatie te stabiliseren', 'Aftasten met kleine proeven, waarnemen, reageren'],
           answer: 'Aftasten met kleine proeven, waarnemen, reageren',
           why: 'Oorzaak en gevolg zie je pas achteraf, dus je leert door kleine, veilige proeven.',
         },
         {
-          q: 'Wat is volgens deze les de typische fout in een vastgelopen project?',
+          q: 'Een project loopt al weken vast terwijl het team veel analyseert. Wat is volgens deze les de typische fout?',
           options: ['Te snel een expert inschakelen bij een storing', 'Blijven analyseren waar je moet uitproberen', 'Te weinig data verzamelen voor een besluit', 'De bekende werkwijze te strak volgen'],
           answer: 'Blijven analyseren waar je moet uitproberen',
           why: 'Een complex probleem behandelen als gecompliceerd houdt het team in een eindeloze analyse.',
@@ -690,13 +690,13 @@ export default {
       recall: [
         {
           q: '“Ik snap niet waarom dit nodig is.” Welk niveau van weerstand is dit volgens Maurer?',
-          options: ['Niveau 1: er ontbreekt informatie', 'Niveau 2: een emotionele reactie', 'Niveau 3: geen vertrouwen in jou', 'Geen weerstand, alleen een vraag'],
+          options: ['Niveau 1: er ontbreekt informatie', 'Niveau 2: een emotionele reactie', 'Niveau 3: geen vertrouwen in jou', 'Het is een gewone vraag, en geen weerstand'],
           answer: 'Niveau 1: er ontbreekt informatie',
           why: 'Niet snappen wijst op ontbrekende informatie; uitleg en cijfers helpen dan.',
         },
         {
           q: 'Een manager vreest dat het project zijn afdeling slecht laat lijken. Wat helpt het minst?',
-          options: ['Luisteren naar wat hij precies vreest', 'Afspreken hoe de cijfers gebracht worden', 'Nog een presentatie met de voordelen geven', 'Hem de cijfers als eerste laten zien'],
+          options: ['Luisteren naar wat hij echt vreest', 'Afspreken hoe de cijfers gebracht worden', 'Nog een presentatie met de voordelen geven', 'Hem de cijfers als eerste laten zien'],
           answer: 'Nog een presentatie met de voordelen geven',
           why: 'Dit is niveau 2, angst. Meer uitleg voelt dan als druk.',
         },
@@ -708,7 +708,7 @@ export default {
         },
         {
           q: 'Het gesprek levert niks op. Wat doe je voordat je escaleert naar de sponsor?',
-          options: ['Het hem eerst zelf zeggen', 'Zijn mensen direct benaderen', 'Wachten tot het vanzelf goedkomt', 'Het in het teamoverleg aankaarten'],
+          options: ['Het hem eerst zelf zeggen', 'Zijn mensen direct benaderen', 'Eerst een paar weken aankijken of het beter wordt', 'Het in het teamoverleg aankaarten'],
           answer: 'Het hem eerst zelf zeggen',
           why: 'Escaleren zonder het hem te zeggen beschadigt het vertrouwen voorgoed.',
         },
@@ -776,13 +776,13 @@ export default {
         },
         {
           q: 'Welke vraag laat vaak zien dat de echte behoefte kleiner is dan de eis?',
-          options: ['“Wat moet je maandag kunnen laten zien?”', '“Waarom heb je dit niet eerder gezegd?”', '“Wie weet hier nog meer van?”', '“Is dit echt nodig?”'],
+          options: ['“Wat moet je maandag kunnen laten zien?”', '“Waarom heb je dit niet eerder gezegd?”', '“Wie heeft hier nog meer zicht op?”', '“Wat gebeurt er als het later wordt?”'],
           answer: '“Wat moet je maandag kunnen laten zien?”',
           why: 'Achter een eis met een deadline zit vaak iets concreets dat iemand moet zien.',
         },
         {
           q: 'Waar horen afwegingen tussen tijd, scope en risico?',
-          options: ['In een gesprek met de boosste manager', 'Alleen bij het projectteam', 'Bij de consultant alleen', 'In de stuurgroep, met de sponsor'],
+          options: ['In een gesprek met de boosste manager', 'Binnen het projectteam, waar de kennis zit', 'Bij de consultant, die het overzicht heeft', 'In de stuurgroep, met de sponsor'],
           answer: 'In de stuurgroep, met de sponsor',
           why: 'Dat zijn besluiten voor de sponsor, genomen met het hele beeld.',
         },
@@ -852,7 +852,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ja, ja, prima, doen we. Stuur me de details maar even.”',
       recall: [
         {
-          q: 'Wat maakt een toezegging specifiek?',
+          q: 'Een manager zegt in het overleg “ja, dat regel ik”. Wat maakt van die toezegging een specifieke toezegging?',
           options: ['Dat hij letterlijk in de notulen staat', 'Dat iedereen in de kamer instemde', 'Dat de sponsor erbij aanwezig was', 'Wie, wat, voor wanneer, en hoe je het ziet'],
           answer: 'Wie, wat, voor wanneer, en hoe je het ziet',
           why: 'Met naam, datum en een zichtbaar resultaat kan een vage ja zich niet meer verstoppen.',
@@ -865,13 +865,13 @@ export default {
         },
         {
           q: 'Een toezegging blijft liggen, ook na een gesprek onder vier ogen. Hoe breng je het in de stuurgroep?',
-          options: ['Als beschuldiging, zodat iedereen ziet wie het tegenhoudt', 'Niet, je lost het altijd buiten de stuurgroep op', 'Als feit met het gevolg, en de vraag of het besluit blijft', 'Via een collega van die persoon, om hem te sparen'],
+          options: ['Als beschuldiging, zodat iedereen ziet wie het tegenhoudt', 'Niet, je lost het buiten de stuurgroep op', 'Als feit met het gevolg, en de vraag of het besluit blijft', 'Via een collega van die persoon, om hem te sparen'],
           answer: 'Als feit met het gevolg, en de vraag of het besluit blijft',
           why: 'Zo gaat het over het besluit, niet over de persoon, en kan de stuurgroep kiezen.',
         },
         {
-          q: 'Wat is volgens deze les de grens in politiek gedrag?',
-          options: ['Geen geruchten of coalities achter iemands rug', 'Nooit gesprekken vooraf voeren met stuurgroepleden', 'Nooit iets naar de stuurgroep terugbrengen', 'Alles uitsluitend schriftelijk afspreken'],
+          q: 'Een collega vindt dat politiek gedrag per definitie vies is. Waar ligt volgens deze les de grens?',
+          options: ['Geen geruchten of coalities achter iemands rug', 'Geen gesprekken vooraf met stuurgroepleden', 'Niets terugbrengen naar de stuurgroep', 'Afspraken vooral op papier vastleggen'],
           answer: 'Geen geruchten of coalities achter iemands rug',
           why: 'Gesprekken vooraf zijn open werk; spelletjes achter iemands rug kosten je je geloofwaardigheid.',
         },
@@ -934,26 +934,26 @@ export default {
       said: 'Wat je hoort in projecten: “Als het bij mij komt te liggen, wordt het niks. Vraag het hem maar, maar je weet wat hij zegt.”',
       recall: [
         {
-          q: 'Wat is suboptimalisatie?',
-          options: ['Een project dat net zijn doel mist', 'Een afdeling met te weinig mensen', 'Elk deel wint, het geheel verliest', 'Een KPI die verkeerd gemeten wordt'],
-          answer: 'Elk deel wint, het geheel verliest',
+          q: 'Elke afdeling haalt haar eigen KPI, maar de klant krijgt zijn bestelling te laat. Hoe heet dit verschijnsel?',
+          options: ['Een project dat net zijn doel mist', 'Een afdeling met te weinig mensen', 'Suboptimalisatie: elk deel wint, het geheel verliest', 'Een KPI die verkeerd gemeten wordt'],
+          answer: 'Suboptimalisatie: elk deel wint, het geheel verliest',
           why: 'Elk onderdeel doet het beste voor zijn eigen getal, en het geheel betaalt de rekening.',
         },
         {
           q: 'Waarom keuren beide hoofden het A4 goed voordat het naar boven gaat?',
-          options: ['Omdat de baas het anders niet leest', 'Omdat dat in de projectopdracht staat', 'Zodat jij nergens verantwoordelijk voor bent', 'Zo escaleer je een keuze, geen persoon'],
+          options: ['Omdat de baas het anders niet leest', 'Omdat dat in de projectopdracht staat', 'Zodat jij niet degene bent die beslist', 'Zo escaleer je een keuze, geen persoon'],
           answer: 'Zo escaleer je een keuze, geen persoon',
           why: 'Niemand voelt zich verraden, en de baas ziet beide kanten eerlijk.',
         },
         {
-          q: 'Bij wie leg je een gezamenlijke escalatie neer?',
+          q: 'Twee afdelingshoofden komen er niet uit en je gaat escaleren. Bij wie leg je een gezamenlijke escalatie neer?',
           options: ['Bij de sponsor van je project, wie dat ook is', 'Bij de directeur met de meeste invloed', 'Bij je eigen partner bij het bureau', 'Bij de eerste persoon boven hen allebei'],
           answer: 'Bij de eerste persoon boven hen allebei',
           why: 'Alleen wie boven beide afdelingen staat, kan tussen hun doelen kiezen.',
         },
         {
-          q: 'Wat is vaak de structurele oplossing als afdelingen blijven botsen?',
-          options: ['Een KPI aanpassen of een gedeeld doel invoeren', 'Een van de twee hoofden laten vervangen', 'Het project kleiner en eenvoudiger maken', 'Elke week een extra overleg met beide hoofden'],
+          q: 'Twee afdelingen botsen steeds opnieuw over hetzelfde project. Wat is vaak de structurele oplossing?',
+          options: ['Een KPI aanpassen of een gedeeld doel invoeren', 'Een van de twee hoofden laten vervangen', 'Het project kleiner en eenvoudiger maken', 'Wekelijks extra overleg met beide hoofden'],
           answer: 'Een KPI aanpassen of een gedeeld doel invoeren',
           why: 'Zolang de getallen botsen, blijven de mensen botsen.',
         },
@@ -1031,13 +1031,13 @@ export default {
         },
         {
           q: 'Wat is rugdekking door de sponsor?',
-          options: ['Het budget van het project flink verhogen', 'De planning van het team wekelijks controleren', 'Het project beschermen en laten zien dat het telt', 'De projectleider elk jaar formeel beoordelen'],
+          options: ['Het budget van het project verhogen', 'De planning van het team wekelijks controleren', 'Het project beschermen en laten zien dat het telt', 'De projectleider formeel beoordelen op resultaat'],
           answer: 'Het project beschermen en laten zien dat het telt',
           why: 'Rugdekking is bescherming tegen tegenwerking, plus zichtbaar belang.',
         },
         {
           q: 'Hoe sterk is Prosci’s bevinding over sponsoring?',
-          options: ['Bewezen in gecontroleerde experimenten', 'Consistent in enquêtes van een adviesbureau', 'Een mening zonder enig onderzoek', 'Een eis uit een Europese norm'],
+          options: ['Bewezen in gecontroleerde experimenten', 'Consistent in enquêtes van een adviesbureau', 'Een ervaring van een paar sponsors, zonder onderzoek', 'Een eis uit een branchenorm'],
           answer: 'Consistent in enquêtes van een adviesbureau',
           why: 'Het beeld is steeds hetzelfde, maar het zijn enquêtes van een commercieel bureau, geen experimenten.',
         },
@@ -1079,7 +1079,7 @@ export default {
       pre: [
         {
           q: 'Een team zit al weken vast en is moe. Wat geeft volgens het onderzoek van Teresa Amabile de meeste energie terug?',
-          options: ['Een teamuitje na de volgende mijlpaal', 'Merken dat je vooruitgaat, ook in kleine stappen', 'Een bonus als het eindresultaat gehaald wordt', 'Een nieuwe, ervaren projectleider'],
+          options: ['Een teamuitje na de volgende mijlpaal', 'Merken dat je vooruitgaat, ook in kleine stappen', 'Een bonus bij het halen van het eindresultaat', 'Een nieuwe, ervaren projectleider'],
           answer: 'Merken dat je vooruitgaat, ook in kleine stappen',
           why: 'In haar dagboekonderzoek was vooruitgang in betekenisvol werk de sterkste factor voor een goede werkdag.',
         },
@@ -1099,7 +1099,7 @@ export default {
       recall: [
         {
           q: 'Hoe zwaar weegt in het dagboekonderzoek van Amabile en Kramer een tegenslag tegenover een even grote stap vooruit?',
-          options: ['Ongeveer even zwaar', 'Zwaarder', 'Lichter, hij is snel vergeten', 'Alleen voor de manager'],
+          options: ['Ongeveer even zwaar', 'Zwaarder', 'Lichter, hij is snel vergeten', 'Zwaarder voor de manager dan voor het team'],
           answer: 'Zwaarder',
           why: 'Een tegenslag weegt zwaarder dan een even groot succes, dus tegenslagen voorkomen is net zo belangrijk als successen boeken.',
         },
@@ -1162,7 +1162,7 @@ export default {
       pre: [
         {
           q: 'Welke uitkomst van een herstartgesprek, een eerlijk gesprek met de sponsor over een vastgelopen project, kan een succes zijn?',
-          options: ['Het project stoppen', 'Het oorspronkelijke plan ongewijzigd laten', 'Afspreken harder te werken', 'Het besluit doorschuiven naar volgend kwartaal'],
+          options: ['Het project stoppen', 'Het project met het oorspronkelijke plan voortzetten', 'Afspreken harder te werken', 'Het besluit een kwartaal uitstellen'],
           answer: 'Het project stoppen',
           why: 'Een project stoppen dat niet kan leveren maakt mensen en geld vrij; doorgaan verspilt allebei.',
         },
@@ -1183,20 +1183,20 @@ export default {
       said: 'Wat je hoort in projecten: “We lopen wat achter, maar als iedereen de laatste weken even doorpakt, halen we het nog.”',
       recall: [
         {
-          q: 'Waarom benoem je je eigen aandeel in de eerlijke analyse?',
-          options: ['Je bureau eist het altijd in zijn methode', 'Het maakt de rest van de analyse geloofwaardig', 'Het beschermt de klant tegen elke schuld', 'Het maakt het gesprek een stuk korter'],
+          q: 'In een herstartgesprek benoem je ook je eigen aandeel in de eerlijke analyse. Waarom?',
+          options: ['Je bureau schrijft dat voor in zijn methode', 'Het maakt de rest van de analyse geloofwaardig', 'Het beschermt de klant tegen schuldvragen', 'Het maakt het gesprek een stuk korter'],
           answer: 'Het maakt de rest van de analyse geloofwaardig',
           why: 'Als jij je eigen fouten noemt, vertrouwt de sponsor je kijk op de rest.',
         },
         {
-          q: 'Met wie praat je voor de sponsor?',
-          options: ['Met het hele projectteam', 'Met de baas van de sponsor', 'Met je eigen manager', 'Met niemand, de sponsor moet het als eerste horen'],
+          q: 'Je moet de sponsor vertellen dat het project niet te redden is zoals het loopt. Met wie praat je daarvóór?',
+          options: ['Met een paar sleutelpersonen uit het projectteam', 'Met de baas van de sponsor', 'Met je eigen manager', 'Met niemand, de sponsor moet het als eerste horen'],
           answer: 'Met je eigen manager',
           why: 'Je bureau mag niet verrast worden, en je manager kan je helpen voorbereiden.',
         },
         {
           q: 'Wat staat er in een goede nieuwe afspraak na een herstart?',
-          options: ['Nieuw doel, scope, datum, rollen, toezeggingen sponsor, ijkmoment', 'Alleen een nieuwe einddatum, verder blijft het plan gelijk', 'Een excuusbrief aan de sponsor, getekend door je partner', 'Een belofte van het team om de laatste weken harder te werken'],
+          options: ['Nieuw doel, scope, datum, rollen, toezeggingen sponsor, ijkmoment', 'Een nieuwe einddatum, met de rest van het plan gelijk', 'Een excuusbrief aan de sponsor, getekend door je partner', 'Een belofte van het team om de laatste weken harder te werken'],
           answer: 'Nieuw doel, scope, datum, rollen, toezeggingen sponsor, ijkmoment',
           why: 'Een herstart werkt alleen als de voorwaarden veranderen, niet alleen de datums.',
         },
@@ -1274,13 +1274,13 @@ export default {
           why: '60% × 40 = hooguit 24 werkdagen; 30 − 24 = 6 dagen aan must haves schuiven door naar should have.',
         },
         {
-          q: 'Wat staat er in een goed herstelplan?',
-          options: ['Een nieuwe visie voor de komende twee jaar', 'Een volledige lijst van alles wat misging', 'Een paar weken werk met wekelijkse mijlpalen', 'Een nieuwe einddatum met dezelfde aanpak'],
+          q: 'Het project is vastgelopen en je schrijft een herstelplan. Wat staat er in een goed herstelplan?',
+          options: ['Een nieuwe visie voor de komende twee jaar', 'Een lijst met wat er misging', 'Een paar weken werk met wekelijkse mijlpalen', 'Een nieuwe einddatum met dezelfde aanpak'],
           answer: 'Een paar weken werk met wekelijkse mijlpalen',
           why: 'Kort en concreet: wat er in vier tot zes weken af moet, wie het doet en hoe je het elke week ziet.',
         },
         {
-          q: 'Wat betekent het als alle wensen “must have” zijn?',
+          q: 'Een sponsor zet bij elke wens “must have”. Wat zegt dat volgens MoSCoW over de planning?',
           options: ['Dat er niet gekozen is', 'Dat het team ambitieus is', 'Dat het project goed is voorbereid', 'Dat er meer budget nodig is'],
           answer: 'Dat er niet gekozen is',
           why: 'MoSCoW werkt alleen als een groot deel geen must is; dat is de ruimte voor tegenvallers.',
