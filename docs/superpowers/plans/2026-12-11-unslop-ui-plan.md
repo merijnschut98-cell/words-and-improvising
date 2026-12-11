@@ -181,3 +181,7 @@ Order: 1 and 2 first (they make every later screen cheaper to review). 3 to 6 ca
 `unslop-shots/`: a03-welcome-choice-360-light, b-home-start-390-light, b-home-speak-390-light, b-home-pm-390-light, b-home-eng-360-dark, c-module-eng-flow-390-light, d03-lesson-teach-390-light, d05-lesson-quiz-390-light, e02-micro-finish-390-light, f02-film-video-390-light, g02-test-intro-390-light, g03-test-question-360-light, g05-test-done-celebration-390-light, h01-progress-390-light, h03-progress-empty-390-light.
 
 The audit method is unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+
+## Merijn's decisions (11 Dec)
+
+D1 b (all 6 phases), D2 a, D3 a, D4 a, D5 a, D6 a, D7 a. Build starts only when Merijn says so.

@@ -123,3 +123,4 @@ Smoke (10 Dec night): the known smoke failures were stale steps after practice t
 Merijn 11 Dec: the old module check is gone (merged 11 Dec; old check routes land on the module screen; old check records and medals stay); e2e/micro.mjs runs inside the smoke run.
 Merijn 11 Dec: Spreken home may be about 2.7 screens Fri–Sun because of the weekend boss card (accepted); the smoke step checks 2.6 on other days and at most 2.8 with the card.
 Merijn 11 Dec (afternoon): the Puntlassen film-split pilot is approved (own films carry all points of their lesson) and so is the eng.gridbasics micro pilot. Film families start in parallel: pm.agile, pm.devops, eng.machining, eng.moulding; micro split of the rest of Energie en het net starts with eng.transformers. Unslop UI plan: decisions D1–D7 put to Merijn.
+Unslop UI decisions (Merijn 11 Dec): D1 b (all 6 phases), D2–D7 a. Build waits for his go.
