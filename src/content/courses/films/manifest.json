@@ -1574,6 +1574,29 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.weldcell.en.vtt"
       }
+    },
+    "eng.joining.fixturing": {
+      "poster": "src/content/courses/films/eng.joining.fixturing.jpg",
+      "nl": {
+        "dur": 150.5,
+        "bytes": 2230045,
+        "scenes": [
+          0,
+          40.68,
+          67.74
+        ],
+        "vtt": "src/content/courses/films/eng.joining.fixturing.nl.vtt"
+      },
+      "en": {
+        "dur": 169.1,
+        "bytes": 2435595,
+        "scenes": [
+          0,
+          45.71,
+          76.58
+        ],
+        "vtt": "src/content/courses/films/eng.joining.fixturing.en.vtt"
+      }
     }
   }
 }

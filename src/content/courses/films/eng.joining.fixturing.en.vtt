@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.829 --> 00:00:05.357
+A beam of 2 metres, built from seven parts with 6 butt welds between them.
+
+2
+00:00:05.984 --> 00:00:09.316
+The first pieces from the fixture are 3 mm short.
+
+3
+00:00:10.096 --> 00:00:11.570
+Why, and what do you do about it?
+
+4
+00:00:12.330 --> 00:00:13.886
+First we look at the fixture.
+
+5
+00:00:14.920 --> 00:00:16.360
+A robot welds blind.
+
+6
+00:00:17.121 --> 00:00:21.753
+It goes to the programmed points, and if the seam lies beside it, the arc misses.
+
+7
+00:00:22.513 --> 00:00:29.781
+A rule of thumb is half a wire diameter, so with 1.2 mm wire that is ±0.6 mm.
+
+8
+00:00:30.842 --> 00:00:35.056
+So robot welding comes down to the fixture and to parts of the right size.
+
+9
+00:00:35.786 --> 00:00:39.373
+The welding fixture has stops that put each part in one place,
+
+10
+00:00:39.570 --> 00:00:44.852
+by the 3-2-1 principle of six support points, and clamps that hold it there.
+
+11
+00:00:46.147 --> 00:00:49.526
+What the fixture does not catch, the robot catches with sensors.
+
+12
+00:00:50.283 --> 00:00:54.509
+In seam finding the wire touches the workpiece at a few points before welding.
+
+13
+00:00:55.210 --> 00:00:58.461
+The wire is under voltage and the program shifts along.
+
+14
+00:00:59.460 --> 00:01:03.907
+In seam tracking, during welding, the robot weaves a little back and forth.
+
+15
+00:01:04.587 --> 00:01:08.395
+From the current it reads whether it is too close to one wall or the other.
+
+16
+00:01:09.405 --> 00:01:11.588
+Both cost cycle time on every part.
+
+17
+00:01:12.399 --> 00:01:15.708
+A good fixture and good parts are almost always cheaper.
+
+18
+00:01:17.017 --> 00:01:17.946
+Welding distorts,
+
+19
+00:01:18.062 --> 00:01:21.731
+because the weld metal shrinks as it cools and pulls the parts along.
+
+20
+00:01:22.416 --> 00:01:25.748
+Tack welding fixes the parts beforehand with short welds.
+
+21
+00:01:26.507 --> 00:01:29.595
+They keep the gap even and resist part of the shrinkage.
+
+22
+00:01:30.556 --> 00:01:32.750
+The welding sequence is the second knob.
+
+23
+00:01:33.501 --> 00:01:37.345
+Weld symmetrically around the centre, from the centre to the free ends,
+
+24
+00:01:37.530 --> 00:01:38.528
+in short pieces.
+
+25
+00:01:39.309 --> 00:01:43.303
+In back-step welding you lay short pieces against the direction of travel.
+
+26
+00:01:43.968 --> 00:01:47.741
+That way the shrinkage forces cancel each other as much as possible.
+
+27
+00:01:48.728 --> 00:01:52.293
+Each weld shrinks across the seam, so along the length of the beam.
+
+28
+00:01:52.935 --> 00:01:57.927
+The process engineer sees that this is 0.5 mm of shrinkage per weld,
+
+29
+00:01:58.078 --> 00:01:59.785
+together those 3 mm.
+
+30
+00:02:00.811 --> 00:02:03.075
+The fix is to adjust the fixture and the saw
+
+31
+00:02:03.122 --> 00:02:06.500
+lengths so the beam is 3 mm longer before welding.
+
+32
+00:02:07.203 --> 00:02:10.605
+And to fix the welding sequence, from the centre to the ends,
+
+33
+00:02:10.733 --> 00:02:13.020
+so the shrinkage is the same every time.
+
+34
+00:02:13.958 --> 00:02:15.456
+Presetting is the third knob.
+
+35
+00:02:16.173 --> 00:02:20.515
+You set the parts beforehand angled or longer, so the shrinkage pulls them true.
+
+36
+00:02:21.172 --> 00:02:23.250
+How much, you decide with test pieces.
+
+37
+00:02:24.037 --> 00:02:28.750
+After the adjustment he measures five beams, all within ±1 mm.
+
+38
+00:02:29.831 --> 00:02:31.421
+Clamping hard has a price.
+
+39
+00:02:32.138 --> 00:02:33.624
+The workpiece stays straight,
+
+40
+00:02:33.752 --> 00:02:37.711
+but the stress stays in and can crack or distort later when machining.
+
+41
+00:02:38.709 --> 00:02:42.587
+With distortion you therefore ask what the measurement of the first pieces says.
+
+42
+00:02:43.372 --> 00:02:47.354
+And whether the sequence is fixed in the robot program and the welding method.

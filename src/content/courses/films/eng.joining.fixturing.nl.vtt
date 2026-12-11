@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.831 --> 00:00:05.428
+Een ligger van 2 meter, opgebouwd uit zeven delen met 6 stompe lassen ertussen.
+
+2
+00:00:06.108 --> 00:00:08.697
+De eerste stukken uit de mal zijn 3 mm te kort.
+
+3
+00:00:09.406 --> 00:00:10.950
+Waarom, en wat doe je eraan?
+
+4
+00:00:11.641 --> 00:00:12.674
+Eerst kijken we naar de mal.
+
+5
+00:00:13.671 --> 00:00:14.727
+Een robot last blind.
+
+6
+00:00:15.436 --> 00:00:19.627
+Hij gaat naar de geprogrammeerde punten, en ligt de naad ernaast, dan mist de boog.
+
+7
+00:00:20.339 --> 00:00:26.933
+Een vuistregel is een halve draaddiameter, bij draad van 1,2 mm dus ±0,6 mm.
+
+8
+00:00:27.889 --> 00:00:31.186
+Daarom draait robotlassen om de mal en om maatvaste onderdelen.
+
+9
+00:00:31.844 --> 00:00:34.697
+De lasmal heeft aanslagen die elk deel op één plek leggen,
+
+10
+00:00:35.045 --> 00:00:39.840
+volgens het 3-2-1-principe van zes steunpunten, en klemmen die het daar houden.
+
+11
+00:00:41.102 --> 00:00:43.679
+Wat de mal niet vangt, vangt de robot met sensoren.
+
+12
+00:00:44.345 --> 00:00:44.995
+Bij naadzoeken (seam finding)
+
+13
+00:00:45.053 --> 00:00:47.816
+tikt de draad het werkstuk vóór het lassen op een paar punten aan.
+
+14
+00:00:48.481 --> 00:00:51.000
+De draad staat onder spanning en het programma schuift mee.
+
+15
+00:00:51.986 --> 00:00:54.087
+Bij naadvolgen (seam tracking), tijdens het lassen,
+
+16
+00:00:54.471 --> 00:00:56.406
+pendelt de robot een beetje heen en weer.
+
+17
+00:00:57.030 --> 00:01:00.014
+Aan de stroom leest hij of hij te dicht bij de ene of de andere wand zit.
+
+18
+00:01:01.003 --> 00:01:03.058
+Beide kosten cyclustijd op elk stuk.
+
+19
+00:01:03.757 --> 00:01:06.869
+Een goede mal en goede onderdelen zijn bijna altijd goedkoper.
+
+20
+00:01:08.169 --> 00:01:11.942
+Lassen vervormt, want het lasmetaal krimpt bij afkoelen en trekt de delen mee.
+
+21
+00:01:12.569 --> 00:01:15.251
+Hechten (tack welding) zet de delen vooraf vast met korte lasjes.
+
+22
+00:01:15.922 --> 00:01:18.685
+Die houden de spleet gelijk en weerstaan een deel van de krimp.
+
+23
+00:01:19.636 --> 00:01:21.470
+De lasvolgorde (welding sequence) is de tweede knop.
+
+24
+00:01:22.131 --> 00:01:25.405
+Last symmetrisch om het midden, van het midden naar de vrije uiteinden,
+
+25
+00:01:25.672 --> 00:01:26.578
+in korte stukken.
+
+26
+00:01:27.267 --> 00:01:30.460
+Bij terugstaplassen leg je korte stukken tegen de looprichting in.
+
+27
+00:01:31.167 --> 00:01:33.942
+Zo heffen de krimpkrachten elkaar zoveel mogelijk op.
+
+28
+00:01:34.923 --> 00:01:38.069
+Elke las krimpt dwars op de naad, dus in de lengte van de ligger.
+
+29
+00:01:38.765 --> 00:01:44.118
+De procesengineer ziet dat dat 0,5 mm krimp per las is, samen die 3 mm.
+
+30
+00:01:45.111 --> 00:01:47.979
+De oplossing is de mal en de zaaglengtes zo aanpassen
+
+31
+00:01:48.049 --> 00:01:50.626
+dat de ligger vóór het lassen 3 mm langer is.
+
+32
+00:01:51.305 --> 00:01:54.672
+En de lasvolgorde vastleggen, van het midden naar de uiteinden,
+
+33
+00:01:55.009 --> 00:01:56.832
+zodat de krimp elke keer gelijk is.
+
+34
+00:01:57.782 --> 00:01:59.239
+Voorzetten (presetting) is de derde knop.
+
+35
+00:01:59.940 --> 00:02:03.644
+Je zet de delen vooraf scheef of langer, zodat de krimp ze recht trekt.
+
+36
+00:02:04.297 --> 00:02:06.317
+Hoeveel, bepaal je met proefstukken.
+
+37
+00:02:07.003 --> 00:02:11.346
+Na de aanpassing meet hij vijf liggers, allemaal binnen ±1 mm.
+
+38
+00:02:12.315 --> 00:02:13.952
+Veel inklemmen heeft een prijs.
+
+39
+00:02:14.604 --> 00:02:15.962
+Het werkstuk blijft recht,
+
+40
+00:02:16.206 --> 00:02:19.921
+maar de spanning blijft erin en kan later scheuren of vervormen bij het verspanen.
+
+41
+00:02:20.872 --> 00:02:24.111
+Bij vervorming vraag je dus wat de meting van de eerste stukken zegt.
+
+42
+00:02:24.804 --> 00:02:28.775
+En of de volgorde is vastgelegd in het robotprogramma en de lasmethode.

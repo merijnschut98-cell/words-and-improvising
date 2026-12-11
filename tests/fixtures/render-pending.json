@@ -4,7 +4,6 @@
     "eng.gridbasics.path",
     "eng.gridplanning.flex",
     "eng.joining.arc",
-    "eng.joining.fixturing",
     "eng.joining.metallurgy",
     "eng.lines.buffers",
     "eng.lines.errors",
