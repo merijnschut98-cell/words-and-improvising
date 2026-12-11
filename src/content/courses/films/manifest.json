@@ -2,39 +2,6 @@
   "base": "https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films",
   "pattern": "{base}/{id}/{lang}.mp4",
   "films": {
-    "eng.machining.turning": {
-      "poster": "src/content/courses/films/eng.machining.turning.jpg",
-      "nl": {
-        "dur": 227.1,
-        "bytes": 5271737,
-        "scenes": [
-          0,
-          21.73,
-          48.93,
-          76.68,
-          104.75,
-          141.62,
-          159.36,
-          187.42
-        ],
-        "vtt": "src/content/courses/films/eng.machining.turning.nl.vtt"
-      },
-      "en": {
-        "dur": 259.1,
-        "bytes": 5856733,
-        "scenes": [
-          0,
-          25.24,
-          59.73,
-          90.64,
-          120.59,
-          162.82,
-          182.38,
-          214.23
-        ],
-        "vtt": "src/content/courses/films/eng.machining.turning.en.vtt"
-      }
-    },
     "eng.moulding.setting": {
       "poster": "src/content/courses/films/eng.moulding.setting.jpg",
       "nl": {

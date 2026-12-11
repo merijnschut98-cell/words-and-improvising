@@ -76,7 +76,7 @@ export default {
     {
       id: 'eng.machining.cutting',
       gist: 'Cutting speed drives most of the heat and tool wear, so engineers raise feed and depth of cut first and cutting speed last.',
-      film: 'eng.machining.turning',
+      film: 'eng.machining.cutting',
       figure: 'eng.machining.lathe',
       title: 'Cutting speed, feed and depth of cut',
       pre: [
@@ -150,7 +150,7 @@ export default {
     {
       id: 'eng.machining.turnfinish',
       gist: 'Theoretical roughness follows feed² over nose radius; overhang beyond about 3 × D needs a tailstock, beyond about 6 × D also a steady rest.',
-      film: 'eng.machining.turning',
+      film: 'eng.machining.turnfinish',
       title: 'Finish turning: roughness, chips and slender parts',
       pre: [
         {
@@ -223,7 +223,7 @@ export default {
     {
       id: 'eng.machining.turncell',
       gist: 'A turn-mill centre makes a part complete in one machine and beats two machines when second-setup scrap, lead time or unmanned hours matter.',
-      film: 'eng.machining.turning',
+      film: 'eng.machining.turncell',
       title: 'Turn-mill centres: everything in one setup',
       pre: [
         {

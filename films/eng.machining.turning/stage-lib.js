@@ -7,7 +7,7 @@ const STAGE = (() => {
   const svg = document.querySelector('.fp-stage svg');
   const el = (k) => svg.querySelector(`[data-k="${k}"]`);
   const E = {};
-  ['world', 'tcol', 'feeder', 'pusher', 'car', 'restB', 'jawsB', 'shaft', 'step', 'marks', 'feedmark', 'part', 'holes', 'jawsF', 'restF', 'tail', 'turret', 'turretBack', 'turretSpin', 'live', 'slide', 'insert', 'wear', 'breaker', 'vc', 'chips', 'dimL', 'dimD', 'carc', 'yarr', 'dial', 'needle', 'clock', 'hand', 'mag', 'magProfile', 'magNose', 'magMid', 'magLead', 'ld', 'face', 'catcher'].forEach((k) => { E[k] = el(k); });
+  ['world', 'card', 'tcol', 'feeder', 'pusher', 'car', 'restB', 'jawsB', 'shaft', 'step', 'marks', 'feedmark', 'part', 'holes', 'jawsF', 'restF', 'tail', 'turret', 'turretBack', 'turretSpin', 'live', 'slide', 'insert', 'wear', 'breaker', 'vc', 'chips', 'dimL', 'dimD', 'carc', 'yarr', 'dial', 'needle', 'clock', 'hand', 'mag', 'magProfile', 'magNose', 'magMid', 'magLead', 'ld', 'face', 'catcher'].forEach((k) => { E[k] = el(k); });
   const X = [1, 0, 0];
   const Y = [0, 1, 0];
   const Z = [0, 0, 1];
@@ -183,6 +183,9 @@ const STAGE = (() => {
   // world point → stage (HUD) coordinates under the current camera
   const toHud = (p, cam) => { const [x, y] = at(p); return [(x - cam.cx) * cam.s + W / 2, (y - cam.cy) * cam.s + H / 2]; };
 
+  // when the magnifier of scene 5 changes its radius and its feed (shares of the scene); a film sets its own from its beats
+  let MAG_AT = { r: [0.36, 0.46, 0.5, 0.58], f: [0.6, 0.72] };
+
   // ------------------------------------------------------------ render
   let shown = -1;
   const ALL = ['tcol', 'feeder', 'car', 'restB', 'restF', 'tail', 'turret', 'slide', 'vc', 'chips', 'dimL', 'dimD', 'carc', 'yarr', 'dial', 'clock', 'mag', 'ld', 'feedmark', 'step', 'part', 'holes', 'face', 'catcher', 'breaker'];
@@ -197,7 +200,7 @@ const STAGE = (() => {
     ['tcol', 'feeder', 'turret', 'carc', 'yarr', 'part', 'holes', 'catcher'],
   ];
 
-  function render(si, u) {
+  function renderScene(si, u) {
     if (si !== shown) {
       shown = si;
       for (const k of ALL) show(E[k], VIS[si].includes(k));
@@ -291,8 +294,8 @@ const STAGE = (() => {
       rc = R - 1;
       cutX = tip[0];
       theta = spinAt(si, u, () => 1167);
-      const r = lerp(0.8, 1.2, span(u, 0.36, 0.46)) - 0.4 * span(u, 0.5, 0.58);
-      const f = lerp(0.25, 0.14, span(u, 0.6, 0.72));
+      const r = lerp(0.8, 1.2, span(u, MAG_AT.r[0], MAG_AT.r[1])) - 0.4 * span(u, MAG_AT.r[2], MAG_AT.r[3]);
+      const f = lerp(0.25, 0.14, span(u, MAG_AT.f[0], MAG_AT.f[1]));
       magnifier(r, f, cam, tipAt());
     } else if (si === 5) {
       // close on the insert: the chip breaker curls the chip into a 6; too light a cut makes strings
@@ -496,5 +499,30 @@ const STAGE = (() => {
     set(E.live, live);
   }
 
-  return { render };
-})();
+  // ------------------------------------------------------------ the film's own cards (film split): language, beats and a HUD card
+  // Each film draws its cards in its own stage.js with cardSvg; every label there is tr('nl', 'en', width) so the label fit measures it.
+  const EN = document.documentElement.getAttribute('lang') === 'en';
+  const tr = (nl, en) => (EN ? en : nl);
+  const FILM = JSON.parse(document.getElementById('film-data').textContent);
+  const FR = FILM.scenes.map((sc) => beatStarts(sc, 'nl').map((x) => x / sc.dur));
+  // which caption beat u falls in, and how far through it (0..1)
+  function beat(i, u) {
+    const fr = FR[i];
+    let k = 0;
+    for (let j = 0; j < fr.length; j++) if (u >= fr[j] - 1e-9) k = j;
+    const end = k + 1 < fr.length ? fr[k + 1] : 1;
+    return { k, p: end > fr[k] ? clamp((u - fr[k]) / (end - fr[k]), 0, 1) : 1 };
+  }
+  const cardText = (x, y, text, size, anchor, cls) => `<text class="fp-ink ${cls}" x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}">${text}</text>`;
+  // a card at the right of the stage: a title and rows (strings already in the page language); p: 0..1 how far the rows have come in
+  function cardSvg(title, rows, p, o = {}) {
+    const x = o.x === undefined ? 288 : o.x;
+    const y = o.y === undefined ? 24 : o.y;
+    const w = o.w || 340;
+    const h = 52 + 30 * rows.length;
+    const lines = rows.map((s, i) => {
+      const a = span(p, i * 0.12, i * 0.12 + 0.1);
+      return a <= 0.001 ? '' : `<g style="opacity:${a.toFixed(2)}">${cardText(x + 16, y + 74 + 30 * i, s, 20, 'start', 'fp-small')}</g>`;
+    }).join('');
+    return `<rect class="fp-card" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>${cardText(x + 16, y + 34, title, 22, 'start', 'fp-label')}${lines}`;
+  }

@@ -18,7 +18,6 @@
     "eng.machining.drilling",
     "eng.machining.milling",
     "eng.machining.tooling",
-    "eng.machining.turning",
     "eng.maintenance.failure",
     "eng.mechanics.fatigue",
     "eng.mechanics.heattreat",
