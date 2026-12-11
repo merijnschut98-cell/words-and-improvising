@@ -22,7 +22,7 @@
     const lp = s.loupe;
 
     if (si === 0) {
-      // the five framings of the first beats; the weld in beat 4, the cooling water in beat 5
+      // the five framings of the first beats; the weld in beat 4
       s.gx = WELDS[0];
       if (k === 3) {
         const c = cycle(span(p, 0.05, 0.95));
@@ -30,10 +30,6 @@
         s.cur = c.cur;
         s.currentOn = c.cur > 0;
         if (c.done) s.done.push(0);
-      } else if (k === 4) {
-        s.done.push(0);
-        s.open = span(p, 0, 0.2);
-        s.flow = true;
       }
     } else if (si === 1) {
       // two welds along the joint while the body-in-white fills with its welds
@@ -82,30 +78,32 @@
       Object.assign(lp, { on: true, ...LOUPE, nug: C.NUG[0], grow: 1, hot: 0, clock: clockS, tag: `${DIA}${num(C.NUG[0], 1)} mm` });
       set(E.rule, ruleSvg(k, span(u, 0, 0.06)));
     } else if (si === 5) {
-      // the tip mushrooms over 500 welds (beats 1 and 2), the lens drops under its minimum (3), the gun goes to the dresser (4), the stepper (5), check the dresser (6)
+      // the tip mushrooms over 500 welds (beat 1), the gun goes to the dresser (2), the stepper (3), then the example back at the weld:
+      // the dresser jams and the lens shrinks (4), it drops under its minimum (5), and the check on the dresser (6)
       let wear = 0;
       s.cutter = true;
-      if (k <= 2) {
-        s.gx = WELDS[5];
-        const c = cycle((p * (k === 2 ? 2 : 5)) % 1);
-        s.open = c.open;
-        s.cur = c.cur;
-        wear = k === 0 ? span(p, 0.05, 0.95) * 0.5 : k === 1 ? 0.5 + span(p, 0.05, 0.95) * 0.5 : 1;
-        const count = Math.round(wear * 500);
-        Object.assign(lp, { on: true, ...LOUPE, wear, nug: lerp(C.NUG[0], C.NUG[1], wear), grow: 1, hot: 0, face: k <= 1, clock: clockS, label: k <= 1 ? `${count} ${tr('punten', 'welds')}` : '' });
-        if (k === 2) Object.assign(lp, { min: 4.4, tag: `${DIA}${num(C.NUG[1], 1)} mm` });
+      if (k === 0 || k >= 3) {
+        const back = k === 3 ? span(p, 0, 0.2) : 1;
+        s.gx = lerp(DRESS_X, WELDS[5], back);
+        const c = cycle((p * (k === 0 ? 5 : 2)) % 1);
+        s.open = back < 1 ? 1 : k === 5 ? 1 : c.open;
+        s.cur = back < 1 || k === 5 ? 0 : c.cur;
+        wear = k === 0 ? span(p, 0.05, 0.95) : k === 3 ? 0.85 + span(p, 0.05, 0.95) * 0.15 : 1;
+        const count = Math.round((k === 0 ? wear : 1) * 500);
+        Object.assign(lp, { on: k <= 4, ...LOUPE, wear, nug: lerp(C.NUG[0], C.NUG[1], wear), grow: 1, hot: 0, face: k <= 3, clock: clockS, label: k <= 3 ? `${count} ${tr('punten', 'welds')}` : '' });
+        if (k === 4) Object.assign(lp, { min: 4.4, tag: `${DIA}${num(C.NUG[1], 1)} mm` });
       } else {
         // over to the dresser, close on the cutter, spin, open
-        const m = k === 3 ? span(p, 0, 0.35) : 1;
+        const m = k === 1 ? span(p, 0, 0.35) : 1;
         s.gx = lerp(WELDS[5], DRESS_X, m);
         s.gz = -3 * Math.sin(Math.PI * m);
-        const dc = k === 3 ? span(p, 0.4, 0.95) : 1;
-        s.open = k === 3 ? (dc < 0.15 ? 1 - span(dc, 0, 0.15) : dc > 0.85 ? span(dc, 0.85, 1) : 0) : 1;
-        s.cutSpin = k === 3 && dc > 0.15 && dc < 0.85 ? clockS * 9 : 0;
-        wear = k === 3 ? 1 - span(dc, 0.2, 0.8) : 0;
-        Object.assign(lp, { on: k === 3 && m > 0.95, ...LOUPE, wear, cutter: true, grow: 0, clock: clockS, label: tr('frezen', 'dressing') });
+        const dc = k === 1 ? span(p, 0.4, 0.95) : 1;
+        s.open = k === 1 ? (dc < 0.15 ? 1 - span(dc, 0, 0.15) : dc > 0.85 ? span(dc, 0.85, 1) : 0) : 1;
+        s.cutSpin = k === 1 && dc > 0.15 && dc < 0.85 ? clockS * 9 : 0;
+        wear = k === 1 ? 1 - span(dc, 0.2, 0.8) : 0;
+        Object.assign(lp, { on: k === 1 && m > 0.95, ...LOUPE, wear, cutter: true, grow: 0, clock: clockS, label: tr('frezen', 'dressing') });
       }
-      set(E.stepper, stepperSvg(STEPPER, k === 4 ? span(p, 0.05, 0.9) : 1, k >= 4 ? (k === 4 ? span(p, 0, 0.08) : 1) : 0));
+      set(E.stepper, stepperSvg(STEPPER, k === 2 ? span(p, 0.05, 0.9) : 1, k === 2 ? span(p, 0, 0.08) : k === 5 ? 1 : 0, 0, '', { cycle: 200, labels: false }));
     }
     drawWorld(si, u, clockS, s);
   }

@@ -1,8 +1,7 @@
 // Pictures of the Joining module (film split pilot, 11 Dec 2026): the two spot-welding lessons that lost their
 // film and became text lessons. Plain data, drawn by src/ui/picture.js; every label is { nl, en } and occurs in the
-// text of the lesson that shows it (tests/picture.test.js). Four static structures: the three steps of reading a
-// peel button, a table of what a peel test and an ultrasonic check show for a good and a suspect weld, the weld lobe
-// from its minimum to expulsion, and a table of the lobe with and without zinc.
+// text of the lesson that shows it (tests/picture.test.js). Three static structures: the three steps of reading a
+// peel button, a table of what a peel test and an ultrasonic check show for a good and a suspect weld, and a grid of the weld lobe by current with and without zinc.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -10,9 +9,9 @@ export default {
   'eng.joining.spotquality.button': {
     kind: 'flow',
     steps: [
-      { label: L('Measure the largest and smallest diameter', 'Je meet de grootste en de kleinste diameter'), note: L('at right angles', 'haaks op elkaar') },
-      { label: L('average them', 'neemt het gemiddelde') },
-      { label: L('The requirement is 4√t', 'De eis is 4√t') },
+      { label: L('Measure the largest and smallest diameter', 'Meet de grootste en de kleinste diameter'), note: L('at right angles', 'haaks op elkaar') },
+      { label: L('Take the average', 'Neem het gemiddelde') },
+      { label: L('Compare it with the requirement', 'Vergelijk dat met de eis') },
     ],
   },
 
@@ -21,27 +20,24 @@ export default {
     kind: 'table',
     head: [L('Check', 'Controle'), L('Good weld', 'Goed punt'), L('Suspect', 'Verdacht')],
     rows: [
-      [L('Peel test', 'Peeltest'), L('a button out of the sheet', 'knoop uit de plaat'), L('interfacial fracture', 'grensvlakbreuk')],
+      [L('Peel test', 'Peeltest'), L('a button out of the sheet', 'knoop uit de plaat'), L('breaks through the weld plane', 'breekt door het lasvlak')],
       [L('Ultrasonic', 'Ultrasoon'), L('echoes at the spacing of the whole stack', 'echo’s op de afstand van het hele pakket'), L('echoes at the spacing of the top sheet', 'echo’s op de afstand van de bovenste plaat')],
     ],
   },
 
-  // spotlobe: the lobe from its bottom to its top
-  'eng.joining.spotlobe.window': {
-    kind: 'flow',
-    steps: [
-      { label: L('the current at which the nugget just reaches minimum size', 'de stroom waarbij de lens net de minimummaat haalt'), note: L('at the bottom', 'onderkant') },
-      { label: L('its width in kA is your margin', 'de breedte in kA is je marge'), note: L('the weld lobe', 'het lasvenster') },
-      { label: L('the current at which expulsion starts', 'de stroom waarbij uitspatten begint'), note: L('at the top', 'bovenkant') },
-    ],
-  },
-
-  // spotlobe: zinc narrows the lobe
+  // spotlobe: the lobe by current, without and with zinc (tone 0 too small, 1 inside the lobe, 3 expulsion)
   'eng.joining.spotlobe.zinc': {
-    kind: 'table',
-    head: [L('Stack-up', 'Plaatcombinatie'), L('Without zinc', 'Zonder zinklaag'), L('Galvanised DP600', 'Verzinkt DP600')],
-    rows: [
-      [L('Weld lobe', 'Lasvenster'), L('6.9 to 9.1 kA', '6,9 tot 9,1 kA'), L('7.6 to 9.0 kA', '7,6 tot 9,0 kA')],
+    kind: 'grid',
+    cols: [L('Without zinc', 'Zonder zinklaag'), L('Galvanised DP600', 'Verzinkt DP600')],
+    rows: [L('6.9', '6,9'), L('7.6', '7,6'), L('8.7 kA', '8,7 kA'), L('9.0', '9,0'), L('9.1', '9,1')],
+    cells: [
+      [L('weld lobe', 'lasvenster'), L('too small', 'te klein')],
+      [L('weld lobe', 'lasvenster'), L('weld lobe', 'lasvenster')],
+      [L('weld lobe', 'lasvenster'), L('weld lobe', 'lasvenster')],
+      [L('weld lobe', 'lasvenster'), L('expulsion', 'uitspatten')],
+      [L('expulsion', 'uitspatten'), L('expulsion', 'uitspatten')],
     ],
+    tone: [[1, 0], [1, 1], [1, 1], [1, 3], [3, 3]],
+    yTitle: L('kA', 'kA'),
   },
 };

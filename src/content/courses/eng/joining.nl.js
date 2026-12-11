@@ -455,7 +455,7 @@ export default {
         },
       ],
       teach: [
-        'Bij de peeltest trek je twee gelaste stroken uit elkaar, of je sloopt een heel onderdeel. Een goed punt trekt een knoop uit de plaat: een rond propje lasmetaal. Je meet de grootste en de kleinste diameter, haaks op elkaar, en neemt het gemiddelde.\n\nDe beiteltest drijft een wig naast het punt tussen de platen. Destructief tot het punt breekt, of niet-destructief tot een vaste spleet, zodat het onderdeel bruikbaar blijft. Breekt het punt door het lasvlak, dan heet dat grensvlakbreuk: in zacht staal een afkeur.',
+        'Bij de peeltest trek je twee gelaste stroken uit elkaar, of je sloopt een heel onderdeel. Een goed punt trekt een knoop uit de plaat: een rond propje lasmetaal. Meet de grootste en de kleinste diameter, haaks op elkaar. Neem het gemiddelde en vergelijk dat met de eis.\n\nDe beiteltest drijft een wig naast het punt tussen de platen. Destructief tot het punt breekt, of niet-destructief tot een vaste spleet, zodat het onderdeel bruikbaar blijft. Breekt het punt door het lasvlak, dan heet dat grensvlakbreuk: in zacht staal een afkeur.',
         'Slopen is duur, dus fabrieken meten de meeste punten ultrasoon. Een kleine taster met een waterkussentje staat op het punt. Bij een goede laslens loopt het geluid door beide platen en zie je echo’s op de afstand van het hele pakket. Bij een plakpunt, platen die alleen aan elkaar kleven zonder echte lens, kaatst het geluid terug op het grensvlak, met echo’s op de afstand van de bovenste plaat.\n\nDe operator moet getraind zijn, en zijn metingen worden geregeld vergeleken met gesloopte delen.',
         'Een adaptieve regeling meet elk punt terwijl het gelast wordt: de dynamische weerstand (hoe de elektrische weerstand verandert als het metaal smelt), uit spanning en stroom, of hoe ver de kappen uit elkaar gaan als de lens uitzet. Wijkt dat af, dan past de besturing stroom of tijd binnen hetzelfde punt aan en logt het resultaat.\n\nDat vervangt de controle niet, maar verandert het plan: minder slopen, en de data laten per tang zien waar het verloopt.',
         'De proces-engineer beslist over het controleplan. Welke punten zijn kritisch, bijvoorbeeld bij gordels en stoelen? Hoe vaak meten we per tang? En wat gebeurt er bij een te klein punt: alles sinds de laatste goede meting in quarantaine, vaker meten, de oorzaak zoeken in kappen, kracht of pasvorm (fit-up: hoe goed de platen op elkaar aansluiten).\n\nHoe je bepaalt of een proces stabiel genoeg is om minder te meten, staat in de module Kwaliteit (procesgeschiktheid).',
@@ -519,8 +519,7 @@ export default {
       gist: 'Het lasvenster loopt van de stroom voor de minimale lens tot uitspatten; de breedte is je marge, en verzinkt staal maakt het smaller.',
       figure: 'eng.joining.spot',
       pictures: [
-        { id: 'eng.joining.spotlobe.window', after: 0, alt: 'Het lasvenster van onder naar boven: de stroom voor de minimale lens, de breedte als marge en de stroom waarbij uitspatten begint.' },
-        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Tabel met het lasvenster zonder zinklaag en op verzinkt DP600: van 6,9 tot 9,1 kA tegen van 7,6 tot 9,0 kA.' },
+        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Raster van het lasvenster per stroom, zonder zinklaag en op verzinkt DP600: van 6,9 tot 9,1 kA tegen van 7,6 tot 9,0 kA.' },
       ],
       title: 'Het lasvenster en lastige materialen',
       pre: [
@@ -539,7 +538,7 @@ export default {
       ],
       example: {
         kind: 'faded',
-        text: 'Een venstertest op 1,2 mm verzinkt DP600 (een dual-phase AHSS) op 1,0 mm plaat, bij 300 ms lastijd: de lens haalt de minimummaat bij 7,6 kA, uitspatten begint bij 9,0 kA: een lasvenster van 7,6 tot 9,0 kA. Dezelfde combinatie zonder zinklaag had een venster van 6,9 tot 9,1 kA.\n\nGangbare praktijk: zet de stroom in het bovenste deel van het venster, een paar honderd ampère onder uitspatten, omdat kapslijtage de lens in de loop van de tijd kleiner maakt.',
+        text: 'Een venstertest op 1,2 mm verzinkt DP600 (een dual-phase AHSS) op 1,0 mm plaat, bij 300 ms lastijd: de lens haalt de minimummaat bij 7,6 kA, uitspatten begint bij 9,0 kA: een lasvenster van 7,6 tot 9,0 kA. Dezelfde combinatie zonder zinklaag had een venster van 6,9 tot 9,1 kA. Onder het venster is de lens te klein, erboven begint uitspatten.\n\nGangbare praktijk: zet de stroom in het bovenste deel van het venster, een paar honderd ampère onder uitspatten, omdat kapslijtage de lens in de loop van de tijd kleiner maakt.',
         ask: 'Hoe breed is het venster nu, hoeveel smaller dan zonder zink, en waar zet je de stroom?',
         reveal: 'Breedte: 9,0 − 7,6 = 1,4 kA, tegen 9,1 − 6,9 = 2,2 kA zonder zink: (2,2 − 1,4) / 2,2 = 36% smaller. Zet de stroom bijvoorbeeld op 8,7 kA: 0,3 kA onder uitspatten en 1,1 kA boven het minimum. Die 1,1 kA is alle ruimte voor slijtage, dus de frees en de stepper moeten strak staan.',
       },

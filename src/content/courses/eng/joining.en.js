@@ -455,7 +455,7 @@ export default {
         },
       ],
       teach: [
-        'In a peel test you pull two welded strips apart, or tear down a whole part. A good weld pulls a button out of the sheet: a round plug of metal. Measure the largest and smallest diameter, at right angles, and average them.\n\nThe chisel test drives a wedge between the sheets next to the weld. Either until the weld breaks, or only up to a set gap so the part stays usable. If the weld breaks through the weld plane, that is interfacial fracture: in mild steel a reject.',
+        'In a peel test you pull two welded strips apart, or tear down a whole part. A good weld pulls a button out of the sheet. Measure the largest and smallest diameter, at right angles. Take the average and compare it with the requirement.\n\nThe chisel test drives a wedge between the sheets next to the weld, until it breaks or only to a set gap, so the part stays usable. If the weld breaks through the weld plane, that is interfacial fracture: in mild steel a reject.',
         'Tearing down is expensive, so plants check most welds ultrasonically. A small probe with a water cushion sits on the weld. With a good nugget the sound passes through both sheets and you see echoes at the spacing of the whole stack. With a stick weld, sheets stuck together without a real nugget, the sound bounces back at the interface, with echoes at the spacing of the top sheet.\n\nThe operator needs training, and his readings are compared with torn-down parts regularly.',
         'Adaptive control measures every weld while it is being made: the dynamic resistance (how the electrical resistance changes as the metal melts), from voltage and current, or how far the tips move apart as the nugget expands. If that deviates, the controller adjusts current or time within the same weld and logs the result.\n\nThat does not replace checking, but it changes the plan: fewer teardowns, and the data show per gun where things drift.',
         'The process engineer decides the control plan. Which welds are critical, for example at seat belts and seats? How often do we check per gun? And what happens with an undersized weld: everything since the last good check goes into quarantine, check more often, look for the cause in tips, force or fit-up (how well the sheets lie against each other).\n\nHow you decide whether a process is stable enough to check less is in the Quality basics module (process capability).',
@@ -519,8 +519,7 @@ export default {
       gist: 'The weld lobe runs from the current for the minimum nugget up to expulsion; its width is your margin, and galvanised steel makes it narrower.',
       figure: 'eng.joining.spot',
       pictures: [
-        { id: 'eng.joining.spotlobe.window', after: 0, alt: 'The weld lobe from bottom to top: the current for the minimum nugget, its width as margin and the current at which expulsion starts.' },
-        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Table with the weld lobe without zinc and on galvanised DP600: 6.9 to 9.1 kA against 7.6 to 9.0 kA.' },
+        { id: 'eng.joining.spotlobe.zinc', after: 'example', alt: 'Grid of the weld lobe by current, without zinc and on galvanised DP600: 6.9 to 9.1 kA against 7.6 to 9.0 kA.' },
       ],
       title: 'The weld lobe and difficult materials',
       pre: [
@@ -539,7 +538,7 @@ export default {
       ],
       example: {
         kind: 'faded',
-        text: 'A lobe test on 1.2 mm galvanised DP600 (a dual-phase AHSS) on 1.0 mm sheet, at 300 ms weld time: the nugget reaches minimum size at 7.6 kA, expulsion starts at 9.0 kA: a weld lobe of 7.6 to 9.0 kA. The same stack-up without zinc had a lobe from 6.9 to 9.1 kA.\n\nCommon practice: set the current in the upper part of the lobe, a few hundred amps below expulsion, because tip wear makes the nugget smaller over time.',
+        text: 'A lobe test on 1.2 mm galvanised DP600 (a dual-phase AHSS) on 1.0 mm sheet, at 300 ms weld time: the nugget reaches minimum size at 7.6 kA, expulsion starts at 9.0 kA: a weld lobe of 7.6 to 9.0 kA. The same stack-up without zinc had a lobe from 6.9 to 9.1 kA. Below the lobe the nugget is too small, above it expulsion starts.\n\nCommon practice: set the current in the upper part of the lobe, a few hundred amps below expulsion, because tip wear makes the nugget smaller over time.',
         ask: 'How wide is the lobe now, how much narrower than without zinc, and where do you set the current?',
         reveal: 'Width: 9.0 − 7.6 = 1.4 kA, against 9.1 − 6.9 = 2.2 kA without zinc: (2.2 − 1.4) / 2.2 = 36% narrower. Set the current at, for example, 8.7 kA: 0.3 kA below expulsion and 1.1 kA above the minimum. That 1.1 kA is all the room there is for wear, so the dresser and the stepper must be tight.',
       },

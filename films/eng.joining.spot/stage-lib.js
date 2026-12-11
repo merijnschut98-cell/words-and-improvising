@@ -64,7 +64,7 @@ const STAGE = (() => {
     if (E.world.__t !== t) { E.world.setAttribute('transform', t); E.world.__t = t; }
     camNow = { cx, cy, s };
   }
-  // a scene's camera: one move from c.from to c.to over u in a..b; an `intro` scene frames each beat in turn (C.INTRO)
+  // a scene's camera: one move from c.from to c.to over u in a..b, and optionally c.back: a second move to c.back.to over c.back.a..b; an `intro` scene frames each beat in turn (C.INTRO)
   function camera(si, u) {
     const c = CAM[si];
     if (c.intro) {
@@ -76,7 +76,9 @@ const STAGE = (() => {
       return;
     }
     const kk = span(u, c.a ?? 0, c.b ?? 1);
-    applyCam(lerp(c.from[0], c.to[0], kk), lerp(c.from[1], c.to[1], kk), lerp(c.from[2], c.to[2], kk));
+    const m = [0, 1, 2].map((i) => lerp(c.from[i], c.to[i], kk));
+    if (c.back) { const k2 = span(u, c.back.a, c.back.b); for (let i = 0; i < 3; i++) m[i] = lerp(m[i], c.back.to[i], k2); }
+    applyCam(m[0], m[1], m[2]);
   }
   const toHud = (p) => { const [x, y] = at(p); return [(x - camNow.cx) * camNow.s + W / 2, (y - camNow.cy) * camNow.s + H / 2]; };
 
@@ -270,60 +272,40 @@ const STAGE = (() => {
       + txt(x + 73, yb + 26, tr('stroom', 'current', 120), 22, 'middle', 'fp-small') + txt(x + 213, yb + 26, tr('warmte', 'heat', 120), 22, 'middle', 'fp-small'));
   }
   // the stepper: current in steps against welds since dressing; it drops back when the tips are dressed.
-  // box: the card; p: how much of the 750 welds is drawn; extra: a dashed line at a current beyond the chart (kA);
-  // sub: a line under the title (the tip face of the beat)
-  function stepperSvg(box, p, o, extra, sub) {
+  // box: the card; p: how much of the three cycles is drawn; extra: a dashed line at a current beyond the chart (kA);
+  // sub: a line under the title (the tip face of the beat);
+  // opt: { base kA at the start of a cycle (default 9), cycle welds per cycle (250), labels: kA numbers on the axis (true) }
+  function stepperSvg(box, p, o, extra, sub, opt = {}) {
     const { x, y, w, h } = box;
-    const x0 = x + 72;
+    const base = opt.base || 9;
+    const cyc = opt.cycle || 250;
+    const labels = opt.labels !== false;
+    const x0 = x + (labels ? 72 : 28);
     const x1 = x + w - 16;
     const y0 = y + (sub ? 84 : 52);
     const yb = y + h - 38;
-    const top = extra ? 15 : 11;
-    const I = (kA) => lerp(yb - 6, y0 + 6, (kA - 8.6) / (top - 8.6));
-    const N = (n) => lerp(x0, x1, n / 750);
+    const lo = base * 0.9556;
+    const top = base * (extra ? 1.667 : 1.222);
+    const I = (kA) => lerp(yb - 6, y0 + 6, (kA - lo) / (top - lo));
+    const N = (n) => lerp(x0, x1, n / (3 * cyc));
     const pts = [];
     for (let c = 0; c < 3; c++) {
       for (let s = 0; s < 5; s++) {
-        const n0 = c * 250 + s * 50;
-        const kA = 9 * Math.pow(1 + (0.5 / 6) * (s / 4), 2);
-        pts.push([N(n0), I(kA)], [N(n0 + 50), I(kA)]);
+        const n0 = c * cyc + s * (cyc / 5);
+        const kA = base * Math.pow(1 + (0.5 / 6) * (s / 4), 2);
+        pts.push([N(n0), I(kA)], [N(n0 + cyc / 5), I(kA)]);
       }
     }
     const shown = pts.filter(([px]) => px <= lerp(x0, x1, p) + 0.01);
     if (shown.length && shown[shown.length - 1][0] < lerp(x0, x1, p)) shown.push([lerp(x0, x1, p), shown[shown.length - 1][1]]);
     const ex = extra ? mark(line(x0, I(extra), x1, I(extra)), ' style="stroke-dasharray:5 4"') + txt(x1, I(extra) - 8, `${num(extra, 1)} ${KA}`, 22, 'end', 'fp-small') : '';
-    return fadeG(o, rect(x, y, w, h) + `<path class="fp-grid" d="${line(x0, I(9), x1, I(9))}${line(x0, I(10.6), x1, I(10.6))}${line(x0, yb, x1, yb)}${line(x0, y0, x0, yb)}"/>`
-      + txt(x0 - 8, I(9) + 8, num(9, 1), 22, 'end', 'fp-small') + txt(x0 - 8, I(10.6) + 8, num(10.6, 1), 22, 'end', 'fp-small')
-      + txt(x + 14, y + 30, KA, 22, 'start', 'fp-small') + txt(x1, y + 30, tr('punten sinds frezen', 'welds since dressing', 250), 22, 'end', 'fp-small')
-      + [250, 500].map((n) => txt(N(n), yb + 28, String(n), 22, 'middle', 'fp-small')).join('')
+    const top2 = base * 1.178;
+    return fadeG(o, rect(x, y, w, h) + `<path class="fp-grid" d="${line(x0, I(base), x1, I(base))}${labels ? line(x0, I(top2), x1, I(top2)) : ''}${line(x0, yb, x1, yb)}${line(x0, y0, x0, yb)}"/>`
+      + (labels ? txt(x0 - 8, I(base) + 8, num(base, 1), 22, 'end', 'fp-small') + txt(x0 - 8, I(top2) + 8, num(top2, 1), 22, 'end', 'fp-small') + txt(x + 14, y + 30, KA, 22, 'start', 'fp-small') : '')
+      + txt(x1, y + 30, tr('punten sinds frezen', 'welds since dressing', 250), 22, 'end', 'fp-small')
+      + [cyc, 2 * cyc].map((n) => txt(N(n), yb + 28, String(n), 22, 'middle', 'fp-small')).join('')
       + (sub ? txt(x + 14, y + 62, sub, 22, 'start', 'fp-label') : '')
       + (shown.length > 1 ? `<path class="fp-trace" d="${pth(shown)}"/>` : '') + ex);
-  }
-  // the weld counter of the control: welds since the last dressing, out of 200
-  function counterSvg(n, o) {
-    const x = 366;
-    const y = 22;
-    const label = n >= 200 ? tr('FREZEN', 'DRESS', 130) : `${String(n).padStart(3, '0')} / 200`;
-    return fadeG(o, rect(x, y, 256, 100, 'fp-card') + rect(x + 14, y + 44, 228, 44, 'fp-disp', 4)
-      + txt(x + 14, y + 30, tr('puntenteller', 'weld counter', 228), 22, 'start', 'fp-small')
-      + txt(x + 128, y + 76, label, 28, 'middle', 'fp-mono'));
-  }
-  // the tip imprint on carbon paper: a good one is round and true to size, a bad one oval and off-centre
-  function imprintSvg(p, o) {
-    const x = 380;
-    const y = 26;
-    const w = 244;
-    const h = 196;
-    const good = span(p, 0.05, 0.35);
-    const bad = span(p, 0.45, 0.75);
-    const ring = (cx, cy, rx, ry) => `<ellipse class="fp-print" cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx)}" ry="${f1(ry)}"/>`;
-    const ref = (cx, cy) => `<circle class="fp-zone2" cx="${cx}" cy="${cy}" r="26"/>${mark(line(cx - 32, cy, cx + 32, cy) + line(cx, cy - 32, cx, cy + 32), ' style="opacity:.5"')}`;
-    return fadeG(o, `<path class="fp-paper" d="M${x} ${y}h${w}v${h - 14}l-14 14h-${w - 14}z"/>`
-      + ref(x + 64, y + 90) + ref(x + 180, y + 90)
-      + fadeG(good, ring(x + 64, y + 90, 26, 26)) + fadeG(bad, ring(x + 188, y + 94, 30, 21))
-      + fadeG(good, txt(x + 64, y + 148, tr('rond', 'round', 110), 22, 'middle', 'fp-small') + txt(x + 64, y + 176, tr('op maat', 'true size', 112), 22, 'middle', 'fp-small'))
-      + fadeG(bad, txt(x + 180, y + 148, tr('ovaal', 'oval', 110), 22, 'middle', 'fp-small') + txt(x + 180, y + 176, tr('scheef', 'skewed', 112), 22, 'middle', 'fp-small'))
-      + txt(x + 14, y + 28, tr('kapafdruk', 'tip imprint', 200), 22, 'start', 'fp-small'));
   }
   // the lens rule: the minimum lens is 4 × √t, t the thinnest sheet; k picks what the beat shows
   function ruleSvg(k, o) {
@@ -340,17 +322,6 @@ const STAGE = (() => {
     const head = k === 0 ? `4 × ${ROOT}t` : k === 1 ? tr('lens minstens', 'lens at least', 280) : tr('lens meten', 'measure the lens', 280);
     return fadeG(o, rect(x, y, w, h) + txt(x + 16, y + 32, head, 26, 'start', 'fp-label') + rows.map(([body, vis], i) => row(k === 0 ? 0 : i % 3, body, vis)).join(''));
   }
-  // the order of a good setter: tips, dresser, water, alignment, force, and only then the current
-  function checkSvg(p, o) {
-    const x = 322;
-    const y = 24;
-    const w = 312;
-    const h = 232;
-    const items = [tr('kappen', 'tips', 280), tr('frees', 'dresser', 280), tr('koelwater', 'cooling water', 280), tr('uitlijning', 'alignment', 280), tr('tangkracht', 'gun force', 280), tr('dan de stroom', 'then the current', 280)];
-    const rows = items.map((s, i) => fadeG(span(p, i * 0.14, i * 0.14 + 0.08), txt(x + 16, y + 68 + 28 * i, `${i + 1}  ${s}`, 22, 'start', i === 5 ? 'fp-label' : 'fp-small'))).join('');
-    return fadeG(o, rect(x, y, w, h) + txt(x + 16, y + 32, tr('eerst controleren', 'check first', 280), 22, 'start', 'fp-label') + rows);
-  }
-
   // ------------------------------------------------------------ the gun, the loupe and the world, from one state
   // s: { gx, gz, open, cur, spat, flow, currentOn, capOff, capO, cutSpin, done: [weld indices], loupe: { on, ... } }
   function drawWorld(si, u, clockS, s) {
