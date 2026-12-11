@@ -266,9 +266,13 @@ const STAGE = (() => {
     s += R(x0, 180, (xs(C.SMED.after) - x0) * g, 26, 'fp-meter', 3) + T(x0, 230, `SMED: ${C.SMED.after} min`, 20, 'start', 'fp-big');
     if (kb >= 4) {
       s += mark(M([[CX + 14, 254], [CX + CWD - 14, 254]]), 'fp-dash');
-      s += T(MID, 288, `${C.SMED.changes} × 1 ${tx('uur', 'h')} = ${C.SMED_H} ${tx('uur', 'h')}`, 21, 'middle', 'fp-big');
-      s += T(MID, 322, tx('per week vrij', 'freed a week'), 20, 'middle', 'fp-small');
-      s += T(MID, 362, `× €${C.SMED.rate} = €${num(C.SMED_H * C.SMED.rate)}`, 21, 'middle', 'fp-big');
+      if (kb >= 5) {
+        s += T(MID, 284, tx('investering', 'investment'), 19, 'middle', 'fp-small') + T(MID, 314, `€ ${num(55000)}`, 24, 'middle', 'fp-big');
+        s += T(MID, 346, tx('terugverdiend in', 'paid back in'), 19, 'middle', 'fp-small') + T(MID, 372, `${num(23)} ${tx('weken', 'weeks')}`, 24, 'middle', 'fp-big');
+      } else {
+        s += T(MID, 292, `${C.SMED_H} ${tx('uur per week vrij', 'h a week freed')}`, 22, 'middle', 'fp-big');
+        s += T(MID, 336, `€ ${num(C.SMED_H * C.SMED.rate)} ${tx('per week', 'a week')}`, 22, 'middle', 'fp-big');
+      }
     } else {
       s += T(MID, 290, tx('voorwarmen', 'pre-heat'), 19, 'middle', 'fp-small') + T(MID, 320, tx('standaard opspanplaten', 'standard clamp plates'), 19, 'middle', 'fp-small') + T(MID, 350, tx('snelkoppelingen', 'quick couplings'), 19, 'middle', 'fp-small');
     }
@@ -285,15 +289,34 @@ const STAGE = (() => {
     if (g > 0.33) s += R(xs(C.SHOT.part) + 2, y, (xs(2 * C.SHOT.part) - xs(C.SHOT.part) - 2) * Math.min(1, (g - 0.33) * 3), 34, 'fp-meter2', 3);
     if (g > 0.66) s += R(xs(2 * C.SHOT.part) + 2, y, (xs(total) - xs(2 * C.SHOT.part) - 2) * Math.min(1, (g - 0.66) * 3), 34, 'fp-meter', 3);
     s += T((x0 + xs(C.SHOT.part)) / 2, y + 62, String(C.SHOT.part), 21) + T((xs(C.SHOT.part) + xs(2 * C.SHOT.part)) / 2, y + 62, String(C.SHOT.part), 21) + T((xs(2 * C.SHOT.part) + xs(total)) / 2, y + 62, String(C.SHOT.runner), 21, 'middle', 'fp-big');
-    s += T(MID, y + 106, `= ${total} g`, 26, 'middle', 'fp-big');
+    s += T(MID, y + 106, `${total} g`, 26, 'middle', 'fp-big');
     s += mark(M([[CX + 14, y + 128], [CX + CWD - 14, y + 128]]), 'fp-dash');
-    s += T(MID, y + 164, `${C.SHOT.runner} / ${total} = ${C.RUNNER_PCT} %`, 21, 'middle', 'fp-big');
+    s += T(MID, y + 164, `${C.RUNNER_PCT} % ${tx('aanspuitmateriaal', 'runner material')}`, 21, 'middle', 'fp-big');
     s += T(MID, y + 198, tx('maalgoed tot 15 %: past', 'regrind up to 15 %: fits'), 19, 'middle', 'fp-small');
     s += T(MID, y + 228, tx('tot 10 %: deels afval', 'up to 10 %: part waste'), 19, 'middle', 'fp-small');
     return s;
   }
+  // who pays and who keeps the mould; then the contract and the logbook of each mould
+  function ownCard(kb, p) {
+    let s = card(CX, 64, CWD, 322);
+    if (kb === 0) {
+      s += T(MID, 96, tx('de matrijs', 'the mould'), 20, 'middle', 'fp-small');
+      s += R(CX + 20, 116, CWD - 40, 74, 'fp-shape', 6) + T(MID, 148, tx('klant', 'customer'), 21, 'middle', 'fp-big') + T(MID, 174, tx('betaalt en is eigenaar', 'pays and owns'), 19, 'middle', 'fp-small');
+      s += R(CX + 20, 206, CWD - 40, 74, 'fp-shape2', 6) + T(MID, 238, tx('spuitgieter', 'moulder'), 21, 'middle', 'fp-big') + T(MID, 264, tx('bewaart en onderhoudt', 'stores and maintains'), 17, 'middle', 'fp-small');
+      s += T(MID, 318, tx('wie betaalt een', 'who pays a'), 19, 'middle', 'fp-small') + T(MID, 346, tx('versleten deellijn?', 'worn parting line?'), 21, 'middle', 'fp-big');
+    } else {
+      s += T(MID, 96, tx('logboek per matrijs', 'logbook per mould'), 20, 'middle', 'fp-small');
+      [tx('shots', 'shots'), tx('reparaties', 'repairs'), tx('reservedelen', 'spare parts')].forEach((it, i) => {
+        const y = 140 + i * 44;
+        if (p > 0.1 + i * 0.15) s += tick(CX + 18, y - 6);
+        s += T(CX + 48, y + 2, it, 20, 'start', 'fp-small');
+      });
+      s += T(MID, 312, tx('waar staat de matrijs', 'where is this mould'), 19, 'middle', 'fp-small') + T(MID, 340, tx('in zijn levensduur?', 'in its life?'), 21, 'middle', 'fp-big');
+    }
+    return s;
+  }
   // ------------------------------------------------------------ what each scene shows
-  const HUD = ['chC', 'tlC', 'pmC', 'cntC', 'smC', 'shC'];
+  const HUD = ['chC', 'tlC', 'pmC', 'cntC', 'smC', 'shC', 'owC'];
   const hudOnly = (list) => { for (const key of HUD) show(E[key], list.includes(key)); };
   const FILM = JSON.parse(document.getElementById('film-data').textContent);
   const designed = (si) => { const s = FILM.scenes[si]; return beatStarts(s, 'nl').map((t) => t / s.dur); };
@@ -337,6 +360,7 @@ const STAGE = (() => {
     if (hud.includes('cntC')) set(E.cntBody, cntCard(count));
     if (hud.includes('pmC')) set(E.pmBody, pmCard(cp));
     if (hud.includes('smC')) set(E.smBody, smCard(smK, cp));
+    if (hud.includes('owC')) set(E.owBody, ownCard(kb, cp));
     if (hud.includes('shC')) set(E.shBody, shCard(cp));
     hudOnly(hud);
   }

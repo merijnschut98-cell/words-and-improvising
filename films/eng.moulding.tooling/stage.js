@@ -30,8 +30,10 @@ function render(si, u) {
   if (si === 3) {
     if (kb === 0) st.open = span(p, 0.1, 0.8);
     if (kb === 1) { st.hud = ['smC']; st.smK = 3; }
-    if (kb >= 2) { st.hud = ['smC']; st.smK = 4; }
+    if (kb === 2) { st.hud = ['smC']; st.smK = 4; }
+    if (kb >= 3) { st.hud = ['smC']; st.smK = 5; }
   }
+  if (si === 4) st.hud = ['owC'];
   paint(kb, p, st);
 }
 return { render(si, u) { render(si, warpU(si, u, designed(si))); } };

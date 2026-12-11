@@ -347,6 +347,7 @@ const hud = [
   g('pmC', slot('pm', 'pmBody')),
   g('cntC', slot('counter', 'cntBody')),
   g('smC', slot('smed', 'smBody')),
+  g('owC', slot('own', 'owBody')),
   g('shC', slot('shot', 'shBody')),
 ].join('');
 // Page weight: drop a line point within 0.2 units of the last one kept, only in plain M/L/Z paths.
