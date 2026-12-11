@@ -551,7 +551,7 @@ export default {
         },
         {
           q: 'Een project heeft de spreiding van het eiwitgehalte van een product gehalveerd. Een half jaar later ziet finance geen winst. Wat is de waarschijnlijkste reden?',
-          options: ['Niemand heeft het setpoint dichter naar de grens geschoven', 'De winst van minder spreiding verschijnt pas na een volledig jaar in de cijfers', 'Het lab meet het eiwit nu minder vaak', 'De spreiding is bij de meter gehalveerd, maar niet in het product zelf'],
+          options: ['Niemand heeft het setpoint dichter naar de grens geschoven', 'Minder spreiding verlaagt het gemiddelde eiwitgehalte, en dat heft de winst op', 'Het lab meet het eiwit nu minder vaak', 'De spreiding is bij de meter gehalveerd, maar niet in het product zelf'],
           answer: 'Niemand heeft het setpoint dichter naar de grens geschoven',
           why: 'Minder variatie schept ruimte; het geld komt pas als het streefpunt die ruimte in schuift.',
         },
@@ -615,8 +615,8 @@ export default {
           why: 'Opbrengst = goede output / input = 1.700 / 2.000 = 85%.',
         },
         {
-          q: 'Over een week sluit de massabalans van een mengtank niet: 1,5% van de input mist. Wat is de juiste eerste stap?',
-          options: ['De 1,5% boeken als normaal procesverlies en door naar het volgende onderwerp', 'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren', 'De tank vervangen, want zo’n gat wijst op een lek in de wand van de opslagtank', 'De nachtdienst om uitleg vragen, want verliezen ontstaan meestal ’s nachts'],
+          q: 'Over een week sluit de massabalans van een mengtank niet: 6% van de input mist. Wat is de juiste eerste stap?',
+          options: ['De 6% boeken als normaal procesverlies en door naar het volgende onderwerp', 'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren', 'De tank vervangen, want zo’n gat wijst op een lek in de wand van de opslagtank', 'De nachtdienst om uitleg vragen, want verliezen ontstaan meestal ’s nachts'],
           answer: 'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren',
           why: 'De meeste gaten komen uit meten, voorraadverschillen of vergeten stromen; pas daarna is het echt verlies.',
         },

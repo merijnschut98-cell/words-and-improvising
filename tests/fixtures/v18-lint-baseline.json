@@ -115,6 +115,8 @@
   },
   "eng.cyber": {},
   "eng.industry40": {},
+  "eng.process": {},
+  "eng.fluids": {},
   "eng.gridbasics": {
     "absolute": 28,
     "definition": 8,

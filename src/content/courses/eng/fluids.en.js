@@ -320,7 +320,7 @@ export default {
       recall: [
         {
           q: 'A gear pump, a positive displacement pump, is running and someone closes the discharge valve. What protects the pump and pipe?',
-          options: ['The pump curve printed by the maker', 'A pressure relief valve', 'A speed control on the pump motor', 'Nothing: the flow simply stops'],
+          options: ['The pump curve printed by the maker', 'A pressure relief valve', 'A strainer on the suction side of the pump', 'Nothing: the flow simply stops'],
           answer: 'A pressure relief valve',
           why: 'A positive displacement pump keeps pushing volume, so pressure climbs until a relief valve opens or something breaks. A check valve only stops backflow.',
         },
@@ -413,7 +413,7 @@ export default {
           why: 'With high static head, speed can drop only a little before flow stops, so the cube law gains are small.',
         },
         {
-          q: 'What do you need to estimate the yearly savings of a VFD on a pump?',
+          q: 'What is the key input to estimate the yearly savings of a VFD on a pump?',
           options: ['The motor’s nameplate power and the electricity price', 'A load profile: hours a year at each flow', 'The purchase price of the pump itself', 'The design head and the design flow of the pump'],
           answer: 'A load profile: hours a year at each flow',
           why: 'Savings depend on how long the pump runs at reduced flow; at full flow a VFD saves nothing.',
@@ -664,8 +664,8 @@ export default {
       pre: [
         {
           q: 'In a counterflow heat exchanger, hot and cold streams move in opposite directions. Can the cold stream leave hotter than the hot stream leaves?',
-          options: ['No, the cold stream stays below the outlet temperature of the hot stream', 'Yes, but it needs steam as the heating medium', 'Yes, but it needs both flows to be equal', 'Yes, in counterflow it can'],
-          answer: 'Yes, in counterflow it can',
+          options: ['No, heat flows from hot to cold, so the cold outlet stays below the hot outlet', 'No, that happens in parallel flow, where both streams enter at the same end', 'No, unless steam is the heating medium', 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters'],
+          answer: 'Yes: in counterflow the cold stream leaves at the end where the hot stream enters',
           why: 'The cold stream leaves at the end where the hot stream enters, so it can approach the hot inlet temperature.',
         },
       ],

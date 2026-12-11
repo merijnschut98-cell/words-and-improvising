@@ -551,7 +551,7 @@ export default {
         },
         {
           q: 'A project halved the spread of a product’s protein content. Six months later finance sees no gain. What is the most likely reason?',
-          options: ['Nobody moved the setpoint closer to the limit', 'The gain from less spread shows in the figures after a full year', 'The lab measures protein less often now', 'The spread was halved at the meter, but not in the product itself'],
+          options: ['Nobody moved the setpoint closer to the limit', 'A smaller spread lowers the average protein content, which cancels the gain', 'The lab measures protein less often now', 'The spread was halved at the meter, but not in the product itself'],
           answer: 'Nobody moved the setpoint closer to the limit',
           why: 'Less variation creates room; the money comes only when the target moves into that room.',
         },
@@ -615,8 +615,8 @@ export default {
           why: 'Yield = good output / input = 1,700 / 2,000 = 85%.',
         },
         {
-          q: 'Over a week, the mass balance of a mixing tank does not close: 1.5% of the input is missing. What is the right first step?',
-          options: ['Book the 1.5% as normal process loss and move on to the next topic', 'Check the meters, the stock change and small streams such as rinse water', 'Replace the tank, because a gap like this points to a leak in the wall', 'Ask the night shift to explain the gap, since losses usually happen at night'],
+          q: 'Over a week, the mass balance of a mixing tank does not close: 6% of the input is missing. What is the right first step?',
+          options: ['Book the 6% as normal process loss and move on to the next topic', 'Check the meters, the stock change and small streams such as rinse water', 'Replace the tank, because a gap like this points to a leak in the wall', 'Ask the night shift to explain the gap, since losses usually happen at night'],
           answer: 'Check the meters, the stock change and small streams such as rinse water',
           why: 'Most gaps come from measurement, stock changes or forgotten streams; only then is it a real loss.',
         },

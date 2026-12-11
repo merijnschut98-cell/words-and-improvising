@@ -320,7 +320,7 @@ export default {
       recall: [
         {
           q: 'Een tandwielpomp, een verdringerpomp, draait en iemand draait de persafsluiter dicht. Wat beschermt pomp en leiding?',
-          options: ['De pompkarakteristiek van de fabrikant', 'Een overdrukventiel', 'Een toerenregeling op de motor van de pomp', 'Niks: het debiet stopt gewoon'],
+          options: ['De pompkarakteristiek van de fabrikant', 'Een overdrukventiel', 'Een vuilfilter aan de zuigzijde van de pomp', 'Niks: het debiet stopt gewoon'],
           answer: 'Een overdrukventiel',
           why: 'Een verdringerpomp blijft volume duwen, dus de druk loopt op tot een overdrukventiel opent of er iets breekt. Een terugslagklep houdt alleen terugstroming tegen.',
         },
@@ -413,7 +413,7 @@ export default {
           why: 'Bij veel statische opvoerhoogte kan het toerental maar een beetje omlaag voordat het debiet stopt, dus de winst volgens de derdemachtswet blijft klein.',
         },
         {
-          q: 'Wat heb je nodig om de jaarlijkse besparing van een frequentieregelaar op een pomp te schatten?',
+          q: 'Wat is de belangrijkste invoer om de jaarlijkse besparing van een frequentieregelaar op een pomp te schatten?',
           options: ['Het vermogen op het typeplaatje van de motor en de energieprijs', 'Een belastingprofiel: uren per jaar per debiet', 'De aanschafprijs van de pomp zelf', 'De ontwerpopvoerhoogte en het ontwerpdebiet van de pomp'],
           answer: 'Een belastingprofiel: uren per jaar per debiet',
           why: 'De besparing hangt af van hoe lang de pomp op lager debiet draait; op vol debiet bespaart een regelaar niks.',
@@ -664,8 +664,8 @@ export default {
       pre: [
         {
           q: 'In een tegenstroomwarmtewisselaar stromen de warme en de koude stroom in tegengestelde richting. Kan de koude stroom er warmer uitkomen dan de warme stroom eruit komt?',
-          options: ['Nee, de koude stroom blijft onder de uitlaattemperatuur van de warme stroom', 'Ja, maar dan moet stoom het verwarmingsmedium zijn', 'Ja, maar dan moeten beide debieten aan elkaar gelijk zijn', 'Ja, bij tegenstroom kan dat'],
-          answer: 'Ja, bij tegenstroom kan dat',
+          options: ['Nee, warmte stroomt van warm naar koud, dus de koude uitlaat blijft onder de warme uitlaat', 'Nee, dat gebeurt bij meestroom, waar beide stromen aan hetzelfde einde binnenkomen', 'Nee, tenzij stoom het verwarmingsmedium is', 'Ja: bij tegenstroom verlaat de koude stroom de wisselaar aan het einde waar de warme stroom binnenkomt'],
+          answer: 'Ja: bij tegenstroom verlaat de koude stroom de wisselaar aan het einde waar de warme stroom binnenkomt',
           why: 'De koude stroom gaat eruit aan de kant waar de warme stroom binnenkomt, dus hij kan de inlaattemperatuur van de warme kant benaderen.',
         },
       ],
@@ -1063,7 +1063,7 @@ export default {
         },
         {
           q: 'Maar 30% van het condensaat komt terug bij het ketelhuis; de rest wordt geloosd omdat er product in zou kunnen zitten. Wat is de scherpe volgende stap?',
-          options: ['Het condensaat terugsturen en het risico op product accepteren', 'De ketelzijdige druk verhogen om de verloren warmte te compenseren', 'De schone stromen terugsturen en alleen de riskante bewaken', 'Een grotere waterbehandeling kopen voor het suppletiewater'],
+          options: ['Het condensaat terugsturen en het risico op product accepteren', 'De keteldruk verhogen om de verloren warmte te compenseren', 'De schone stromen terugsturen en alleen de riskante bewaken', 'Een grotere waterbehandeling kopen voor het suppletiewater'],
           answer: 'De schone stromen terugsturen en alleen de riskante bewaken',
           why: 'Het meeste condensaat is schoon; een geleidbaarheids- of troebelheidsmeter voert alleen het vervuilde deel af.',
         },
