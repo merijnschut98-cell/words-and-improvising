@@ -4,7 +4,7 @@ import { exitTarget, nextParams, FROM_MODULE } from '../core/moduleexit.js';
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { renderQuiz } from './quiz.js';
-import { celebration } from './flairui.js';
+import { celebration, ledByResult } from './flairui.js';
 import { applyLesson, applyPart, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
@@ -501,10 +501,9 @@ export function renderLesson(app, params, root) {
       const xp = res.xp;
       const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject });
       show(h('section', { class: `card lesson-done${c.big ? ' celebrate' : ''}` },
-        c.nodes[0],
-        h('h2', { class: 'card-title' }, t('lessonPassed')),
-        xp ? h('p', { class: 'xp-line xp-rise' }, res.bonusXp ? t('lessonBonusLine', res.partXp, res.bonusXp) : `+${xp} XP`) : h('p', { class: 'muted' }, t('lessonRetake')),
-        ...c.nodes.slice(1),
+        ...ledByResult(c, [
+          h('h2', { class: 'card-title' }, t('lessonPassed')),
+          xp ? h('p', { class: 'xp-line xp-rise' }, res.bonusXp ? t('lessonBonusLine', res.partXp, res.bonusXp) : `+${xp} XP`) : h('p', { class: 'muted' }, t('lessonRetake'))]),
         h('p', { class: 'muted small' }, t('lessonComesBack'))),
       planCard(),
       guessCard(),

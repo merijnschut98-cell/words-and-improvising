@@ -1067,7 +1067,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .part-xp { margin: 4px 0; }
 .part-title { margin: 4px 0; }
 .part-next { margin: 4px 0 12px; }
-.part-goal { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 500; color: var(--heading); }
+.part-goal { margin: 0 0 8px; }
 .part-actions { margin-top: 8px; }
 .part-finish.animating .part-ring { animation: part-rise 300ms cubic-bezier(0.2, 0.9, 0.3, 1.3) 250ms both; }
 .part-finish.animating .ring-arc.grow { animation: vp-draw 250ms var(--ease-entrance) both; }
@@ -1084,6 +1084,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .guide { display: inline-flex; flex: none; line-height: 0; }
 .guide-svg { height: 100%; width: auto; overflow: visible; }
 .guide-32 { height: 32px; }
+.guide-48 { height: 48px; }
 .guide-64 { height: 64px; }
 .guide-svg path, .guide-svg ellipse { stroke: var(--heading); stroke-width: 0.35; stroke-linejoin: round; }
 .guide-svg .g-halo { fill: var(--line); stroke: none; opacity: 0.6; }
@@ -1230,8 +1231,21 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .celebrate-medal { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .celebrate-medal .medal { flex-direction: column; }
 .celebrate-medal .medal-word { animation: vp-fade var(--motion-slow) var(--ease-entrance) var(--motion-slow) both; }
-.celebrate-medal .celebrate-name, .celebrate-goal { margin: 0; font-weight: 500; color: var(--heading); }
+.celebrate-medal .celebrate-name { margin: 0; font-weight: 500; color: var(--heading); }
 .quiet-line { margin: 4px 0; color: var(--muted); }
+.result-goal, .part-goal { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.result-xp { margin: 4px 0; }
+.result-andon { margin: 16px 0 4px; }
+/* The test result: the score leads, one figure with a thin bar that marks the pass line. */
+.result-score { margin: 4px 0 8px; }
+.result-figure { margin: 0; font-size: var(--text-2xl); font-weight: 500; line-height: 1.1; color: var(--heading); }
+.result-bar { position: relative; height: 4px; border-radius: 2px; background: var(--line); margin: 8px auto 0; max-width: 240px; }
+.result-bar > i { display: block; width: 100%; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: left; transform: scaleX(var(--share, 0)); }
+.result-bar .result-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--heading); }
+.result-count { margin: 0 0 4px; }
+/* A result is a sentence, not a label (F5): the headline of a done card is Fraunces in sentence case. */
+.lesson-done > .card-title:not(.topic-title), .part-finish > .part-title { font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--heading); margin: 4px 0; }
+.test-done.missed .card-title { margin-top: 4px; }
 .guide-say { margin: 8px 0 0; }
 .review-head { display: flex; align-items: center; gap: 8px; }
 .review-head .card-title { margin: 0; }

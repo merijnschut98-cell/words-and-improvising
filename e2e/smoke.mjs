@@ -4176,17 +4176,24 @@ await step('practice tests: module screen rows, one pass without hints, score an
   await p.locator('.quiz-review .btn-primary').click();
   await p.locator('.test-done').waitFor();
   await shotP('tests-done-nl');
-  // The celebration (it was checked on the removed module check screen): the guide lit, the ring at the new value, one big moment.
-  if (!(await p.locator('.test-done .guide .g-top.on').count())) throw new Error('guide not lit on the done card');
-  if (await p.locator('.test-done .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 30 van 30 XP') throw new Error('ring not at the new value');
-  if (await p.locator('.test-done .celebrate-big').count() !== 1) throw new Error('not one big moment');
+  // UI phase 3: the score leads and Andon follows the result (random answers usually miss: a miss lights the middle
+  // segment, ochre, and celebrates nothing; a pass celebrates). The goal is one quiet line with the small ring.
+  const passed = await p.locator('.test-done.passed').count();
+  if ((await p.locator('.test-done').first().evaluate((e) => e.firstElementChild.className)) !== 'result-score') throw new Error('the score does not lead the result');
+  if (!(await p.locator('.test-done .result-figure', { hasText: '%' }).count())) throw new Error('no score figure');
+  if (await p.locator('.test-done .celebrate-big').count()) throw new Error('a big moment on a test result');
+  if (passed) {
+    if (!(await p.locator('.test-done .guide .g-top.on').count())) throw new Error('guide not lit on a pass');
+  } else if (!(await p.locator('.test-done .guide .g-mid.warn').count()) || (await p.locator('.test-done .guide .g-top.on').count())) throw new Error('Andon does not show the miss');
+  if ((await p.locator('.test-done .result-goal .goal-ring').count()) !== 1 || (await p.locator('.test-done .goal-ring').count()) !== 1) throw new Error('the goal is not one quiet line with the small ring');
+  if (await p.locator('.test-done .result-goal .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 30 van 30 XP') throw new Error('ring not at the new value');
   await shotP('flair-04-celebration-390');
   await p.emulateMedia({ colorScheme: 'dark' });
   await shotP('flair-04-celebration-390-dark');
   await p.emulateMedia({ colorScheme: 'light' });
   // Reduced motion: the end state is there at once.
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  const opacity = await p.locator('.test-done .guide .g-top').evaluate((e) => getComputedStyle(e).opacity);
+  const opacity = await p.locator('.test-done .guide .g-seg.on, .test-done .guide .g-seg.warn').first().evaluate((e) => getComputedStyle(e).opacity);
   if (opacity !== '1') throw new Error(`reduced motion: segment opacity ${opacity}`);
   await p.screenshot({ path: `${out}/flair-04-celebration-390-reduced.png`, fullPage: true });
   await p.emulateMedia({ reducedMotion: 'no-preference' });
