@@ -206,8 +206,8 @@ export default {
         },
         {
           q: '“Elke euro die zij binnenhalen, kost ons een euro,” zegt je collega over de levertijd en de prijs. Welke denkfout zit daarin?',
-          options: ['Hij gaat ervan uit dat een deal in één gesprek rond moet komen', 'Hij gaat ervan uit dat beide punten voor beide kanten evenveel wegen', 'Hij gaat uit van een vaste taart, terwijl ruilen tussen punten beide kanten beter kan maken', 'Hij gaat ervan uit dat het eerste bod de uiteindelijke prijs al vastlegt'],
-          answer: 'Hij gaat uit van een vaste taart, terwijl ruilen tussen punten beide kanten beter kan maken',
+          options: ['Hij gaat ervan uit dat een deal in één gesprek rond moet komen', 'Hij gaat ervan uit dat beide punten voor beide kanten evenveel wegen', 'Hij denkt in een vaste taart, terwijl ruilen beide kanten beter kan maken', 'Hij gaat ervan uit dat het eerste bod de uiteindelijke prijs al vastlegt'],
+          answer: 'Hij denkt in een vaste taart, terwijl ruilen beide kanten beter kan maken',
           why: 'Daardoor missen mensen ruilen tussen punten waar beide kanten beter van worden.',
         },
         {
@@ -710,7 +710,7 @@ export default {
         },
         {
           q: 'Een klant vraagt in het voorbijgaan om twee extra dagen analyse, zonder extra kosten. Wat doe je voordat je toezegt?',
-          options: ['Eerst afstemmen met je eigen manager over de gevolgen voor het bureau', 'De klant vragen of de dagen later uit de planning gehaald mogen worden', 'Kijken of de relatie met de klant goed genoeg is en dan toezeggen', 'De dagen alvast inplannen en de kosten later met de klant verrekenen'],
+          options: ['Eerst afstemmen met je eigen manager over de gevolgen voor het bureau', 'Het verzoek weigeren, want extra werk valt buiten de afspraak', 'Kijken of de relatie met de klant goed genoeg is en dan toezeggen', 'De dagen alvast inplannen en de kosten later met de klant verrekenen'],
           answer: 'Eerst afstemmen met je eigen manager over de gevolgen voor het bureau',
           why: 'Extra dagen kosten je bureau geld of tijd, en het besluit om ze te geven is misschien niet aan jou.',
         },

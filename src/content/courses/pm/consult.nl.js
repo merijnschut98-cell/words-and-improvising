@@ -302,7 +302,7 @@ export default {
         },
         {
           q: 'Je bereidt een vaste prijs voor en je weet dat de klant gaat afdingen. Wat bepaal je als eerste?',
-          options: ['Je ondergrens, waaronder je nee zegt', 'Je eerste bod, zodat de klant een anker heeft', 'Wat de concurrent voor hetzelfde werk vraagt', 'Hoe de offerte aan de klant gepresenteerd wordt'],
+          options: ['Je ondergrens, waaronder je nee zegt', 'Hoeveel korting je geeft als de klant aandringt', 'Wat de concurrent voor hetzelfde werk vraagt', 'Hoe de offerte aan de klant gepresenteerd wordt'],
           answer: 'Je ondergrens, waaronder je nee zegt',
           why: 'Vooraf bepaald, voorkomt hij dat je onder druk instemt met verlies.',
         },
@@ -372,7 +372,7 @@ export default {
         },
         {
           q: 'De sponsor vertelt je in vertrouwen dat ze twijfelt aan haar plantmanager. Wat bouwt intimiteit op?',
-          options: ['Het met de sponsor zelf bespreken en haar uitnodigen het op te lossen', 'Het tegen de plantmanager zeggen zodat hij kan verbeteren', 'Het bij de plantmanager navragen, zodat je weet of ze gelijk heeft', 'Het voor je houden; het stuurt alleen je eigen aanpak'],
+          options: ['Het aan de baas van de sponsor doorgeven, zodat die kan ingrijpen', 'Het tegen de plantmanager zeggen zodat hij kan verbeteren', 'Het bij de plantmanager navragen, zodat je weet of ze gelijk heeft', 'Het voor je houden; het stuurt alleen je eigen aanpak'],
           answer: 'Het voor je houden; het stuurt alleen je eigen aanpak',
           why: 'Een vertrouwen dat je bewaart, maakt het volgende vertrouwen mogelijk.',
         },
@@ -699,7 +699,7 @@ export default {
           why: 'Vooraf gemeld is het een feit dat de klant kan meewegen; later ontdekt is het vertrouwensbreuk.',
         },
         {
-          q: 'Je hebt slecht nieuws over de voortgang voor de opdrachtgever. Waar zeg je het als eerste?',
+          q: 'Je hebt slecht nieuws over de voortgang voor de sponsor van de klant. Waar zeg je het als eerste?',
           options: ['In de stuurgroep, zodat iedereen het tegelijk hoort', 'In het eindrapport, waar de feiten netjes bij elkaar staan', 'Onder vier ogen, vóór welke groep dan ook', 'Via de projectmanager van de klant, die het kan doorvertellen'],
           answer: 'Onder vier ogen, vóór welke groep dan ook',
           why: 'Zo heeft de sponsor ruimte om te reageren en te bepalen hoe hij het verder brengt, zonder gezichtsverlies.',
@@ -953,7 +953,7 @@ export default {
         },
         {
           q: 'Je besluit een opdracht halverwege te beëindigen. Wat beschermt de klant op dat moment het meest?',
-          options: ['Je analyse bewaren tot de klant een nieuwe adviseur heeft gevonden', 'Het gedane werk overdragen, zodat niets verloren gaat', 'De klant laten weten dat het werk wordt overgedragen zodra hij betaald heeft', 'Het rapport onder je eigen naam afmaken'],
+          options: ['Je analyse bewaren tot de klant een nieuwe adviseur heeft gevonden', 'Het gedane werk overdragen, zodat niets verloren gaat', 'Een brief waarin je uitlegt wat de klant fout deed', 'Het rapport onder je eigen naam afmaken'],
           answer: 'Het gedane werk overdragen, zodat niets verloren gaat',
           why: 'Je verlaat de opdracht, niet het belang van de klant.',
         },

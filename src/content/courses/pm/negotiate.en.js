@@ -206,8 +206,8 @@ export default {
         },
         {
           q: '“Every euro they win costs us a euro,” says your colleague about the lead time and the price. What is the flaw in that?',
-          options: ['He assumes a deal has to be closed in one meeting', 'He assumes both issues weigh the same for both sides', 'He assumes a fixed pie, when trading between issues can leave both sides better off', 'He assumes the first offer already fixes the final price'],
-          answer: 'He assumes a fixed pie, when trading between issues can leave both sides better off',
+          options: ['He assumes a deal has to be closed in one meeting', 'He assumes both issues weigh the same for both sides', 'He assumes a fixed pie, while trading can leave both sides better off', 'He assumes the first offer already fixes the final price'],
+          answer: 'He assumes a fixed pie, while trading can leave both sides better off',
           why: 'It makes people miss trades across issues that would leave both sides better off.',
         },
         {
@@ -710,7 +710,7 @@ export default {
         },
         {
           q: 'A client asks in passing for two extra days of analysis at no extra cost. What do you do before you agree?',
-          options: ['First check with your own manager about the effect on the firm', 'Ask the client whether the days may be taken out of the plan later', 'See whether the relationship with the client is good enough, then agree', 'Schedule the days already and settle the cost with the client later'],
+          options: ['First check with your own manager about the effect on the firm', 'Refuse the request, because extra work falls outside the agreement', 'See whether the relationship with the client is good enough, then agree', 'Schedule the days already and settle the cost with the client later'],
           answer: 'First check with your own manager about the effect on the firm',
           why: 'Extra days cost your firm money or time, and the decision to give them may not be yours to make.',
         },

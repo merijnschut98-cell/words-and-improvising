@@ -302,7 +302,7 @@ export default {
         },
         {
           q: 'You are preparing a fixed price and you know the client will haggle. What do you decide first?',
-          options: ['Your walk-away price, below which you decline', 'Your first offer, so the client has an anchor', 'What the competitor charges for the same work', 'How the proposal will be presented to the client'],
+          options: ['Your walk-away price, below which you decline', 'How much discount you give when the client pushes', 'What the competitor charges for the same work', 'How the proposal will be presented to the client'],
           answer: 'Your walk-away price, below which you decline',
           why: 'Decided in advance, it keeps you from agreeing to a loss under pressure.',
         },
@@ -372,7 +372,7 @@ export default {
         },
         {
           q: 'The sponsor tells you in confidence that she doubts her plant manager. What builds intimacy?',
-          options: ['Discussing it with the sponsor herself and inviting her to solve it', 'Mentioning it to the plant manager so he can improve', 'Checking with the plant manager whether she is right', 'Keeping it to yourself; it only shapes your approach'],
+          options: ['Passing it on to her manager so he can step in', 'Mentioning it to the plant manager so he can improve', 'Checking with the plant manager whether she is right', 'Keeping it to yourself; it only shapes your approach'],
           answer: 'Keeping it to yourself; it only shapes your approach',
           why: 'A confidence kept is what makes the next confidence possible.',
         },
@@ -953,7 +953,7 @@ export default {
         },
         {
           q: 'You decide to end an assignment halfway. What protects the client most at that moment?',
-          options: ['Keeping your analysis until the client has found a new adviser', 'Handing over the work done, so nothing is lost', 'Telling the client the work is handed over once he has paid', 'Finishing the report under your own name'],
+          options: ['Keeping your analysis until the client has found a new adviser', 'Handing over the work done, so nothing is lost', 'A letter explaining what the client did wrong', 'Finishing the report under your own name'],
           answer: 'Handing over the work done, so nothing is lost',
           why: 'You leave the assignment, not the client’s interest.',
         },
