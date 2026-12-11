@@ -10,6 +10,7 @@
     "eng.transformers.faults#r0": "160 m per microsecond x 10 microseconds / 2 = 800 m reflectometer sum, now: why the distance to the fault is half of speed times echo time (the pulse goes there and back)",
     "eng.fluids.flow#r0": "12 to 18 m3 per hour friction drop sum (0.5 bar x 1.5 squared = 1.125 bar), now: what the drop does when the flow rises by half (roughly with the square, so about 1.1 bar)",
     "eng.fluids.pumps#r2": "hydraulic power sum (1,000 x 9.81 x 0.02 x 25 = 4.9 kW), now: what happens to the hydraulic power when the head doubles at the same flow (it doubles: power = density x g x flow x head)",
-    "eng.fluids.speed#r0": "0.5 cubed x 40 kW = 5 kW affinity-law sum, now: what happens to the power at half speed (about an eighth, the cube law)"
+    "eng.fluids.speed#r0": "0.5 cubed x 40 kW = 5 kW affinity-law sum, now: what happens to the power at half speed (about an eighth, the cube law)",
+    "eng.fluids.heat#r1": "7.6 kg per second cooling water sum (320 kW / (4.2 x 10 degrees)), now: what happens to the cooling water flow when the allowed temperature rise is three times as large (it falls to about a third: duty = mass flow x specific heat x rise)"
   }
 }

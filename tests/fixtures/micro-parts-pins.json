@@ -310,6 +310,34 @@
       "options",
       "parallel",
       "measure"
+    ],
+    "eng.fluids.transfer": [
+      "modes",
+      "conduct",
+      "films",
+      "bare",
+      "insulate"
+    ],
+    "eng.fluids.heat": [
+      "types",
+      "duty",
+      "flow",
+      "approach",
+      "clean"
+    ],
+    "eng.fluids.lmtd": [
+      "lmtd",
+      "uvalues",
+      "fouling",
+      "rating",
+      "traps"
+    ],
+    "eng.fluids.recovery": [
+      "regen",
+      "cost",
+      "cleaning",
+      "sources",
+      "loops"
     ]
   }
 }

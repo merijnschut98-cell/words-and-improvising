@@ -1078,26 +1078,59 @@ export default {
           why: 'Warmtestroom = U × oppervlak × temperatuurverschil: een groter verschil drijft meer warmte. Isolatie en stilstaande lucht remmen hem af.',
         },
       ],
-      teach: [
-        'Warmte stroomt op drie manieren van warm naar koud. Geleiding (conduction): door een vaste stof of een stilstaande laag, van molecuul naar molecuul. Convectie (convection): een stromende vloeistof of gas voert de warmte mee. Straling (radiation): hete oppervlakken stralen warmte uit, zichtbaar of niet.\n\nVoor wanden en leidingen combineren engineers ze: warmtestroom Q = U × A × ΔT. A is het oppervlak, ΔT het temperatuurverschil en U de U-waarde, in W per m² per °C: hoe makkelijk warmte erdoor gaat.',
-        'De warmtegeleidingscoëfficiënt (λ, thermal conductivity) zegt hoe goed een materiaal warmte geleidt, in W per meter per °C. Koper zo’n 400, koolstofstaal zo’n 50, rvs zo’n 16, water 0,6, minerale wol zo’n 0,04.\n\nIsolatie werkt omdat ze stilstaande lucht vasthoudt in vezels of schuim. 50 mm minerale wol houdt de warmte ongeveer zo goed tegen als een stalen wand van zo’n 60 m dik zou doen.',
-        'Op elk oppervlak kleeft een dun laagje vloeistof of gas dat de warmte tegenhoudt. Stilstaande lucht buiten een leiding voert slecht af, zo’n 10 W per m² per °C inclusief straling; turbulent water binnenin voert duizenden af.\n\nEngineers tellen de weerstanden op als schakels in een ketting: 1 / U = de som van alle laag- en wandweerstanden. Het zwakste laagje bepaalt U, dus verbeter eerst die kant.',
-        'Kale hete oppervlakken zijn verspilling die je kunt zien. Een tipblad (tip sheet) over stoom van het Amerikaanse DOE schat het verlies van een kale stoomleiding van 2 inch (zo’n DN50) op ongeveer 10 bar(g) op ruwweg 500 W per meter, het hele jaar door, en zegt dat isolatie zulke verliezen meestal met 90% verlaagt. Het DOE adviseert elk oppervlak boven zo’n 50 °C te isoleren.\n\nEen kale DN100-afsluiter van 150 °C verliest ruwweg 0,7 kW. Afsluiters en flenzen worden vaak gestript voor onderhoud en nooit meer ingepakt.',
-        'Experts discussiëren over isolatiedikte: dikker bespaart warmte maar kost meer en neemt ruimte; gratis software zoals 3E Plus zoekt het optimum. Natte isolatie isoleert slecht, en water onder de beplating veroorzaakt corrosie onder isolatie (corrosion under insulation).\n\nIsolatie beschermt mensen ook tegen brandwonden. Scherpe vraag op een rondgang: “Welke hete afsluiters en flenzen zijn bij onderhoud opengemaakt en nooit opnieuw geïsoleerd?”',
+      parts: [
+        {
+          id: 'modes',
+          title: 'Drie manieren van warmtetransport',
+          teach: [
+            'Warmte stroomt op drie manieren van warm naar koud. Geleiding (conduction): door een vaste stof of een stilstaande laag, van molecuul naar molecuul. Convectie (convection): een stromende vloeistof of gas voert de warmte mee. Straling (radiation): hete oppervlakken stralen warmte uit, zichtbaar of niet.\n\nVoor wanden en leidingen combineren engineers ze: warmtestroom Q = U × A × ΔT. A is het oppervlak, ΔT het temperatuurverschil en U de U-waarde, in W per m² per °C: hoe makkelijk warmte erdoor gaat.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'conduct',
+          title: 'Geleiding en isolatie',
+          teach: [
+            'De warmtegeleidingscoëfficiënt (λ, thermal conductivity) zegt hoe goed een materiaal warmte geleidt, in W per meter per °C. Koper zo’n 400, koolstofstaal zo’n 50, rvs zo’n 16, water 0,6, minerale wol zo’n 0,04.\n\nIsolatie werkt omdat ze stilstaande lucht vasthoudt in vezels of schuim. 50 mm minerale wol houdt de warmte ongeveer zo goed tegen als een stalen wand van zo’n 60 m dik zou doen.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'films',
+          title: 'Laagjes en weerstanden',
+          teach: [
+            'Op elk oppervlak kleeft een dun laagje vloeistof of gas dat de warmte tegenhoudt. Stilstaande lucht buiten een leiding voert slecht af, zo’n 10 W per m² per °C inclusief straling; turbulent water binnenin voert duizenden af.\n\nEngineers tellen de weerstanden op als schakels in een ketting: 1 / U = de som van alle laag- en wandweerstanden. Het zwakste laagje bepaalt U, dus verbeter eerst die kant.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bare',
+          title: 'Kale leidingen en afsluiters',
+          teach: [
+            'Kale hete oppervlakken zijn verspilling die je kunt zien. Een tipblad (tip sheet) over stoom van het Amerikaanse DOE schat het verlies van een kale stoomleiding van 2 inch (zo’n DN50) op ongeveer 10 bar(g) op ruwweg 500 W per meter, het hele jaar door, en zegt dat isolatie zulke verliezen meestal met 90% verlaagt. Het DOE adviseert elk oppervlak boven zo’n 50 °C te isoleren.\n\nEen kale DN100-afsluiter van 150 °C verliest ruwweg 0,7 kW. Afsluiters en flenzen worden vaak gestript voor onderhoud en nooit meer ingepakt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Op een rondgang door een voedingsfabriek tel je 40 m kale DN50-stoomleiding op zo’n 10 bar(g) en 6 kale afsluiters. Met zo’n 530 W per meter en zo’n 0,9 kW per afsluiter met zijn flenzen verlies je samen zo’n 27 kW.\n\nOver 8.000 uur is dat zo’n 213.000 kWh warmte. Bij een ketelrendement van 85% is dat ruwweg 250.000 kWh gas, en bij €0,045 per kWh gas zo’n €11.300 per jaar.\n\nIsolatie die 90% bespaart, is zo’n €10.100 per jaar waard. Afneembare isolatiekussens voor de afsluiters en nieuwe isolatie op de leiding verdienen zich vaak binnen een jaar of zo terug.',
+          },
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'insulate',
+          title: 'Isolatiedikte en onderhoud',
+          teach: [
+            'Experts discussiëren over isolatiedikte: dikker bespaart warmte maar kost meer en neemt ruimte; gratis software zoals 3E Plus zoekt het optimum. Natte isolatie isoleert slecht, en water onder de beplating veroorzaakt corrosie onder isolatie (corrosion under insulation).\n\nIsolatie beschermt mensen ook tegen brandwonden. Scherpe vraag op een rondgang: “Welke hete afsluiters en flenzen zijn bij onderhoud opengemaakt en nooit opnieuw geïsoleerd?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Op een rondgang door een voedingsfabriek tel je 40 m kale DN50-stoomleiding op zo’n 10 bar(g) en 6 kale afsluiters. Met zo’n 530 W per meter en zo’n 0,9 kW per afsluiter met zijn flenzen: 40 × 0,53 = 21,2 kW plus 6 × 0,9 = 5,4 kW, dus 26,6 kW verlies.\n\nOver 8.000 uur: 26,6 × 8.000 = 212.800 kWh warmte. Bij een ketelrendement van 85% is dat 250.400 kWh gas; bij €0,045 per kWh gas zo’n €11.300 per jaar.\n\nIsolatie die 90% bespaart, is zo’n €10.100 per jaar waard. Afneembare isolatiekussens voor de afsluiters en nieuwe isolatie op de leiding verdienen zich vaak binnen een jaar of zo terug.',
-      },
       said: 'Wat engineers zeggen: “Elke kale afsluiter op die stoomverdeler is een kachel die het hele jaar aanstaat. Zet er kussens op.”',
       recall: [
         {
-          q: 'Een geïsoleerde heetwatertank heeft een U-waarde van 0,8 W per m² per °C, een oppervlak van 50 m², en is 60 °C warmer dan de hal. Hoeveel warmte verliest hij, in kW?',
-          number: 2.4,
-          tolerance: 0.05,
-          unit: 'kW',
-          hint: 'Vermenigvuldig de U-waarde met het oppervlak en het temperatuurverschil, en reken watt om naar kW.',
-          why: 'Q = U × A × ΔT = 0,8 × 50 × 60 = 2.400 W = 2,4 kW.',
+          q: 'Een heetwatertank verliest warmte via zijn wand. Het temperatuurverschil met de hal verdubbelt, de rest blijft gelijk. Wat gebeurt er met het warmteverlies?',
+          options: ['Het warmteverlies blijft gelijk, want de isolatie verandert niet', 'Het warmteverlies wordt vier keer zo groot', 'Het warmteverlies verdubbelt', 'Het warmteverlies halveert'],
+          answer: 'Het warmteverlies verdubbelt',
+          why: 'Q = U × A × ΔT: het warmteverlies is evenredig met het temperatuurverschil. Dubbel verschil geeft dubbel verlies; het kwadraat hoort bij de stroming in leidingen, niet bij warmte.',
         },
         {
           q: 'Een kale stoomleiding verliest zo’n 500 W per meter zolang hij heet is, en isolatie verlaagt dat verlies met ongeveer 90%. De leiding draait nu 4.000 uur per jaar in plaats van 8.000. Wat gebeurt er met de jaarlijkse warmtebesparing door isolatie?',
@@ -1116,6 +1149,32 @@ export default {
           options: ['Aan de heetwaterkant, door meer water te laten stromen', 'In de buiswand, door over te stappen op koperen buizen', 'Aan de sauskant, waar het traagste laagje het meest remt', 'Nergens: U wordt bepaald door het materiaal van de wand'],
           answer: 'Aan de sauskant, waar het traagste laagje het meest remt',
           why: 'De weerstanden tellen op en de grootste, het trage sauslaagje, beperkt U; betere menging aan die kant helpt het meest.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Geleiding', 'Warmte die door een vaste stof of stilstaande laag gaat, van molecuul naar molecuul'],
+            ['Convectie', 'Een stromende vloeistof of gas voert de warmte mee'],
+            ['Straling', 'Een heet oppervlak straalt warmte uit, ook zonder aanraking'],
+            ['U-waarde', 'Hoe makkelijk warmte door een wand gaat, in W per m² per °C'],
+          ],
+          why: 'Geleiding, convectie en straling zijn de drie manieren; de U-waarde vat ze voor een wand samen in één getal.',
+        },
+        {
+          q: 'Welke uitspraken over isolatie kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen'],
+          answers: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
+          why: 'Isolatie werkt doordat ze stilstaande lucht vasthoudt in vezels of schuim, en ze beschermt mensen ook tegen brandwonden. De andere drie zijn de dingen die je op een rondgang tegenkomt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om het warmteverlies van kale leidingen op een rondgang te schatten in de goede volgorde.',
+          kind: 'order',
+          items: ['Tel de meters kale leiding en het aantal kale afsluiters', 'Neem een verlies van zo’n 500 W per meter en ruwweg 0,7 tot 0,9 kW per afsluiter', 'Vermenigvuldig met de bedrijfsuren voor de kWh warmte per jaar', 'Reken het om naar gas en euro’s en stel isolatie voor'],
+          why: 'Tellen en schatten kost tien minuten en geeft een bedrag waarmee je de isolatie kunt verdedigen.',
         },
       ],
       situation: {
@@ -1149,17 +1208,52 @@ export default {
           why: 'De koude stroom gaat eruit aan de kant waar de warme stroom binnenkomt, dus hij kan de inlaattemperatuur van de warme kant benaderen.',
         },
       ],
-      teach: [
-        'Een warmtewisselaar brengt warmte van een warme stroom naar een koude via een wand, zonder dat ze mengen.\n\nEen platenwarmtewisselaar is een pakket dunne, geprofileerde platen met rubberen pakkingen: compact, efficiënt, makkelijk open te maken en te reinigen; veel in voeding en installatietechniek, maar beperkt in druk en gevoelig voor deeltjes. Een pijpenbundelwarmtewisselaar heeft een bundel buizen in een grote mantel: hij kan hoge druk, hoge temperatuur en vuile stromen aan; veel in chemie en raffinaderijen.',
-        'De warmtelast is de warmte die per seconde wordt overgedragen, in kW. Die volgt uit elk van beide stromen: Q = m × cp × ΔT (massadebiet × soortelijke warmte × temperatuurverschil). In stationaire toestand geeft de warme kant af wat de koude kant opneemt, min kleine verliezen.\n\nWat een wisselaar kán overdragen is Q = U × A × ΔT gemiddeld: U is hoe goed warmte door de wand en de vloeistoflaagjes erop gaat, A het oppervlak, en ΔT gemiddeld het gemiddelde temperatuurverschil tussen de stromen.',
-        'Bij tegenstroom, met de stromen in tegengestelde richting, houd je over de hele lengte een temperatuurverschil. Dat geeft de meeste warmteoverdracht per oppervlak, en de koude stroom kan er warmer uitkomen dan de warme stroom eruit komt.\n\nBij meestroom (parallel flow), beide stromen dezelfde kant op, kan de koude uitlaat nooit boven de warme uitlaat komen.',
-        'De naderingstemperatuur (approach) is het kleinste temperatuurverschil tussen de twee stromen. Een krappe nadering van 2 tot 5 °C wint veel warmte terug maar vraagt veel oppervlak.\n\nHaalt een wisselaar zijn temperatuur niet meer, vraag dan wat er veranderd is: hoger debiet, vervuiling (fouling) op de wand (aanslag die U verlaagt), een warmer koelmedium, of lucht of condensaat (gecondenseerde stoom) dat een deel van het oppervlak blokkeert.',
-        'Experts discussiëren over reinigen: op een vast schema, of zodra U een afgesproken stuk is gezakt? Te vroeg kost productietijd, te laat kost energie.\n\nKlassieke valkuil in de voeding: een gaatje in een plaat laat rauw product in gepasteuriseerd product lekken. Daarom houd je de gepasteuriseerde kant op hogere druk: een lek stroomt dan de veilige kant op. Scherpe vraag: “Wat is U nu, vergeleken met U vlak na reinigen?”',
+      parts: [
+        {
+          id: 'types',
+          title: 'Platen- en pijpenbundelwisselaars',
+          teach: [
+            'Een warmtewisselaar brengt warmte van een warme stroom naar een koude via een wand, zonder dat ze mengen.\n\nEen platenwarmtewisselaar is een pakket dunne, geprofileerde platen met rubberen pakkingen: compact, efficiënt, makkelijk open te maken en te reinigen; veel in voeding en installatietechniek, maar beperkt in druk en gevoelig voor deeltjes. Een pijpenbundelwarmtewisselaar heeft een bundel buizen in een grote mantel: hij kan hoge druk, hoge temperatuur en vuile stromen aan; veel in chemie en raffinaderijen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'duty',
+          title: 'De warmtelast',
+          teach: [
+            'De warmtelast is de warmte die per seconde wordt overgedragen, in kW. Die volgt uit elk van beide stromen: Q = m × cp × ΔT (massadebiet × soortelijke warmte × temperatuurverschil). In stationaire toestand geeft de warme kant af wat de koude kant opneemt, min kleine verliezen.\n\nWat een wisselaar kán overdragen is Q = U × A × ΔT gemiddeld: U is hoe goed warmte door de wand en de vloeistoflaagjes erop gaat, A het oppervlak, en ΔT gemiddeld het gemiddelde temperatuurverschil tussen de stromen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een productkoeler: 5.000 kg per uur, cp 3,8 kJ per kg per °C, gekoeld van 70 naar 30 °C. De warmtelast is zo’n 211 kW. Het koelwater komt binnen op 15 °C en mag eruit op 25 °C: daarvoor is zo’n 18 m³ per uur nodig.\n\nIn de zomer komt het water binnen op 20 °C. Om op 25 °C eruit te blijven mag het maar 5 °C opwarmen, dus is er twee keer zoveel water nodig, zo’n 36 m³ per uur, en door het kleinere temperatuurverschil is het oppervlak misschien helemaal niet genoeg. Daarom hebben koelers het in juli moeilijk.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'flow',
+          title: 'Tegenstroom en meestroom',
+          teach: [
+            'Bij tegenstroom, met de stromen in tegengestelde richting, houd je over de hele lengte een temperatuurverschil. Dat geeft de meeste warmteoverdracht per oppervlak, en de koude stroom kan er warmer uitkomen dan de warme stroom eruit komt.\n\nBij meestroom (parallel flow), beide stromen dezelfde kant op, kan de koude uitlaat nooit boven de warme uitlaat komen.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'approach',
+          title: 'De nadering en waarom het stokt',
+          teach: [
+            'De naderingstemperatuur (approach) is het kleinste temperatuurverschil tussen de twee stromen. Een krappe nadering van 2 tot 5 °C wint veel warmte terug maar vraagt veel oppervlak.\n\nHaalt een wisselaar zijn temperatuur niet meer, vraag dan wat er veranderd is: hoger debiet, vervuiling (fouling) op de wand (aanslag die U verlaagt), een warmer koelmedium, of lucht of condensaat (gecondenseerde stoom) dat een deel van het oppervlak blokkeert.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'clean',
+          title: 'Reinigen en een lekveilige kant',
+          teach: [
+            'Experts discussiëren over reinigen: op een vast schema, of zodra U een afgesproken stuk is gezakt? Te vroeg kost productietijd, te laat kost energie.\n\nKlassieke valkuil in de voeding: een gaatje in een plaat laat rauw product in gepasteuriseerd product lekken. Daarom houd je de gepasteuriseerde kant op hogere druk: een lek stroomt dan de veilige kant op. Scherpe vraag: “Wat is U nu, vergeleken met U vlak na reinigen?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een productkoeler: 5.000 kg per uur, cp 3,8 kJ per kg per °C, gekoeld van 70 naar 30 °C. Warmtelast: 5.000 × 3,8 × 40 = 760.000 kJ per uur; gedeeld door 3.600 is dat 211 kW. Het koelwater komt binnen op 15 °C en mag eruit op 25 °C, 10 °C opwarming met cp 4,2: waterdebiet = 760.000 / (4,2 × 10) = 18.100 kg per uur, zo’n 18 m³ per uur.\n\nIn de zomer komt het water binnen op 20 °C. Om op 25 °C eruit te blijven mag het maar 5 °C opwarmen, dus is er twee keer zoveel water nodig, 36 m³ per uur, en door het kleinere temperatuurverschil is het oppervlak misschien helemaal niet genoeg. Daarom hebben koelers het in juli moeilijk.',
-      },
       said: 'Wat engineers zeggen: “Zelfde debieten, zelfde ingangstemperaturen, vier graden warmer eruit dan vorige maand. Dat is hoogstwaarschijnlijk vervuiling. Plan een reiniging in.”',
       recall: [
         {
@@ -1171,12 +1265,10 @@ export default {
           why: '2 kg/s × 4,0 kJ per kg per °C × 40 °C = 320 kJ per seconde = 320 kW.',
         },
         {
-          q: 'Een koeler moet 320 kW afvoeren. Het koelwater (cp 4,2 kJ per kg per °C) mag 10 °C opwarmen. Verwaarloos verliezen. Hoeveel kg koelwater per seconde is er nodig?',
-          number: 7.6,
-          tolerance: 0.1,
-          unit: 'kg/s',
-          hint: 'Deel de warmte in kJ per seconde door de soortelijke warmte maal de toegestane opwarming.',
-          why: '320 kJ/s / (4,2 kJ per kg per °C × 10 °C) = 7,6 kg per seconde.',
+          q: 'Een koeler moet een vaste warmtelast afvoeren. Het koelwater mag nu 15 °C opwarmen in plaats van 5 °C. Wat gebeurt er met het benodigde waterdebiet?',
+          options: ['Het waterdebiet wordt ongeveer drie keer zo groot', 'Het waterdebiet zakt tot ongeveer een derde', 'Het waterdebiet zakt tot ongeveer de helft', 'Het waterdebiet blijft gelijk, want de warmtelast is gelijk'],
+          answer: 'Het waterdebiet zakt tot ongeveer een derde',
+          why: 'De warmtelast is massadebiet × soortelijke warmte × temperatuurstijging. Bij dezelfde warmtelast en een drie keer zo grote stijging is een derde van het water genoeg.',
         },
         {
           q: 'Bij welke stromingsrichting draagt een wisselaar de meeste warmte over per m² oppervlak?',
@@ -1189,6 +1281,34 @@ export default {
           options: ['Vervuiling op de platen, waardoor U daalt', 'Een hoger productdebiet dan vorige maand', 'Kouder koelwater bij de ingang', 'Er is sindsdien een grotere wisselaar bij'],
           answer: 'Vervuiling op de platen, waardoor U daalt',
           why: 'Bij gelijke debieten en ingangstemperaturen kan alleen U of het werkzame oppervlak gedaald zijn; vervuiling verlaagt U.',
+        },
+        {
+          q: 'Welke uitspraken over een platenwarmtewisselaar en een pijpenbundelwarmtewisselaar kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes', 'Een platenwisselaar heeft een bundel buizen in een grote mantel', 'Een pijpenbundelwisselaar is compact en makkelijk te reinigen'],
+          answers: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes'],
+          why: 'De platenwisselaar is een pakket dunne platen met pakkingen: compact, maar beperkt in druk. De pijpenbundelwisselaar met zijn buizen in een mantel is robuuster en hoort bij chemie en raffinaderijen.',
+        },
+        {
+          q: 'Een wisselaar haalt zijn temperatuur niet meer. Wat is de beste eerste vraag?',
+          kind: 'best',
+          options: ['Kunnen we meteen een grotere wisselaar bestellen?', 'Hoeveel platen of buizen zitten er volgens de tekening in?', 'Is het koelmedium kouder dan waarvoor hij ontworpen is?', 'Wat is U nu, vergeleken met U vlak na reinigen?'],
+          answer: 'Wat is U nu, vergeleken met U vlak na reinigen?',
+          close: 'Kunnen we meteen een grotere wisselaar bestellen?',
+          why: 'U vertelt of de wand vervuild is. Zakt U, dan kost reinigen minder dan een nieuwe wisselaar; zakt U niet, zoek dan bij het debiet, het koelmedium of lucht of condensaat die oppervlak blokkeren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Warmtelast', 'De warmte die per seconde wordt overgedragen, in kW'],
+            ['Naderingstemperatuur', 'Het kleinste temperatuurverschil tussen de twee stromen'],
+            ['Vervuiling', 'Aanslag op de wand die U verlaagt'],
+            ['Condensaat', 'Gecondenseerde stoom'],
+          ],
+          why: 'Warmtelast en nadering beschrijven wat de wisselaar doet; vervuiling en condensaat zijn de redenen waarom hij dat niet meer haalt.',
         },
       ],
       situation: {
@@ -1223,34 +1343,68 @@ export default {
           why: 'Het temperatuurverschil verandert langs een kromme; het logaritmisch gemiddelde is het echte gemiddelde voor tegenstroom of meestroom, en ligt onder het gewone gemiddelde als de eindverschillen uiteenlopen.',
         },
       ],
-      teach: [
-        'De rekenformule is Q = U × A × LMTD. De LMTD, het logaritmisch gemiddeld temperatuurverschil, is het echte gemiddelde verschil: (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2), met ΔT1 en ΔT2 de verschillen aan de twee uiteinden.\n\nBij tegenstroom koppelt het ene eind warm-in aan koud-uit, het andere warm-uit aan koud-in. Verschillen van 30 en 10 °C geven 20 / ln 3 = 18,2 °C, niet het gewone gemiddelde van 20.',
-        'Typische U-waarden, als grove ordegrootte: een platenwisselaar water-water zo’n 3.000 tot 7.000 W per m² per °C; pijpenbundel water-water zo’n 800 tot 1.500; alles met een gaskant veel lager.\n\nEen krappe naderingstemperatuur verkleint de LMTD, dus het oppervlak moet groeien. Dragen beide stromen ongeveer evenveel warmte per graad, dan verdubbelt een halvering van de nadering ruwweg het oppervlak. Dat is de afweging energie tegen oppervlak achter ΔTmin bij pinch-analyse (Procestechniek: de basis).',
-        'Vervuiling (fouling) voegt een weerstand toe, de vervuilingsweerstand (fouling resistance): 1 / U vuil = 1 / U schoon + vervuilingsweerstand, in m² °C per W. Ontwerpers geven extra oppervlak als vervuilingsmarge (fouling margin), vaak 10 tot 25%, uit tabellen zoals die van TEMA, de Amerikaanse vereniging van pijpenbundelbouwers.\n\nVervuiling gaat sneller bij lage snelheid en hoge wandtemperatuur; melkeiwit bijvoorbeeld brandt aan op hete platen.',
-        'Een controleberekening (rating) gaat na wat een bestaande wisselaar levert: U = Q / (A × LMTD), uitgerekend uit de eigen debieten en temperaturen van de fabriek. Zet die dagelijks in een trend en je ziet de vervuiling groeien en het effect van elke reiniging.\n\nWaarom koelers het in de zomer moeilijk hebben: warmer koelwater verkleint de LMTD, en verder verandert er niks. Minder debiet aan één kant verlaagt ook de warmteoverdracht van dat laagje, dus U zakt mee.',
-        'Experts kennen de valkuilen. Temperatuursensoren zitten vaak 0,5 °C ernaast; bij een nadering van 2 °C laat dat alleen al de berekende U een kwart schommelen. Meergangs- en kruisstroomwisselaars hebben een correctiefactor onder 1 op de LMTD nodig.\n\nAls de uitlaattemperaturen onbekend zijn, gebruiken engineers de effectiviteitsmethode (effectiveness method). Scherpe vraag: “Laat me U over de afgelopen zes maanden zien, uit onze eigen temperaturen.”',
+      parts: [
+        {
+          id: 'lmtd',
+          title: 'Het logaritmisch gemiddelde',
+          teach: [
+            'De rekenformule is Q = U × A × LMTD. De LMTD, het logaritmisch gemiddeld temperatuurverschil, is het echte gemiddelde verschil: (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2), met ΔT1 en ΔT2 de verschillen aan de twee uiteinden.\n\nBij tegenstroom koppelt het ene eind warm-in aan koud-uit, het andere warm-uit aan koud-in. Verschillen van 30 en 10 °C geven een LMTD van zo’n 18,2 °C, niet het gewone gemiddelde van 20.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'uvalues',
+          title: 'U-waarden en de nadering',
+          teach: [
+            'Typische U-waarden, als grove ordegrootte: een platenwisselaar water-water zo’n 3.000 tot 7.000 W per m² per °C; pijpenbundel water-water zo’n 800 tot 1.500; alles met een gaskant veel lager.\n\nEen krappe naderingstemperatuur verkleint de LMTD, dus het oppervlak moet groeien. Dragen beide stromen ongeveer evenveel warmte per graad, dan verdubbelt een halvering van de nadering ruwweg het oppervlak. Dat is de afweging energie tegen oppervlak achter ΔTmin bij pinch-analyse (Procestechniek: de basis).',
+          ],
+          ask: ['r3', 'r1'],
+        },
+        {
+          id: 'fouling',
+          title: 'Vervuilingsweerstand en marge',
+          teach: [
+            'Vervuiling (fouling) voegt een weerstand toe, de vervuilingsweerstand (fouling resistance): 1 / U vuil = 1 / U schoon + vervuilingsweerstand, in m² °C per W. Ontwerpers geven extra oppervlak als vervuilingsmarge (fouling margin), vaak 10 tot 25%, uit tabellen zoals die van TEMA, de Amerikaanse vereniging van pijpenbundelbouwers.\n\nVervuiling gaat sneller bij lage snelheid en hoge wandtemperatuur; melkeiwit bijvoorbeeld brandt aan op hete platen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rating',
+          title: 'Een controleberekening uit eigen data',
+          teach: [
+            'Een controleberekening (rating) gaat na wat een bestaande wisselaar levert: U = Q / (A × LMTD), uitgerekend uit de eigen debieten en temperaturen van de fabriek. Zet die dagelijks in een trend en je ziet de vervuiling groeien en het effect van elke reiniging.\n\nWaarom koelers het in de zomer moeilijk hebben: warmer koelwater verkleint de LMTD, en verder verandert er niks. Minder debiet aan één kant verlaagt ook de warmteoverdracht van dat laagje, dus U zakt mee.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De platenkoeler van een zuivelfabriek koelt 5 kg per seconde product (cp 3,9 kJ per kg per °C) van 60 naar 20 °C, in tegenstroom met koelwater van 12 naar 32 °C. De warmtelast is 780 kW en het oppervlak 12 m². Vlak na reinigen was U 5.000 W per m² per °C. De eindverschillen zijn 28 en 8 °C: een LMTD van zo’n 16 °C. Uit de huidige data volgt een U van zo’n 4.070 W per m² per °C.',
+            ask: 'Wat zegt dit over de koeler, en wat doe je?',
+            reveal: 'U zit zo’n 19% onder de schone 5.000: een vervuilingsweerstand van zo’n 0,000046 m² °C per W verklaart dat. Zet U in een trend: zakt hij verder, plan de reiniging dan rond de productie, niet pas als het product buiten spec gaat.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'traps',
+          title: 'Valkuilen in de data',
+          teach: [
+            'Experts kennen de valkuilen. Temperatuursensoren zitten vaak 0,5 °C ernaast; bij een nadering van 2 °C laat dat alleen al de berekende U een kwart schommelen. Meergangs- en kruisstroomwisselaars hebben een correctiefactor onder 1 op de LMTD nodig.\n\nAls de uitlaattemperaturen onbekend zijn, gebruiken engineers de effectiviteitsmethode (effectiveness method). Scherpe vraag: “Laat me U over de afgelopen zes maanden zien, uit onze eigen temperaturen.”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De platenkoeler van een zuivelfabriek koelt 5 kg per seconde product (cp 3,9 kJ per kg per °C) van 60 naar 20 °C, in tegenstroom met koelwater van 12 naar 32 °C. Warmtelast: 5 × 3,9 × 40 = 780 kW. Het oppervlak is 12 m². Vlak na reinigen was U 5.000 W per m² per °C.',
-        ask: 'Wat is de LMTD, wat is U nu, en hoeveel onder schoon zit hij?',
-        reveal: 'Eindverschillen: 60 − 32 = 28 °C en 20 − 12 = 8 °C. LMTD = (28 − 8) / ln(28 / 8) = 20 / 1,253 = 16,0 °C.\n\nU = 780.000 / (12 × 16,0) = zo’n 4.070 W per m² per °C, ruwweg 19% onder de schone 5.000. Een vervuilingsweerstand van zo’n 0,000046 m² °C per W verklaart dat. Zet het in een trend: zakt hij verder, plan de reiniging dan rond de productie, niet pas als het product buiten spec gaat.',
-      },
       said: 'Wat engineers zeggen: “U is een vijfde gezakt sinds de laatste reiniging, en het is hetzelfde platenpakket. Koop geen koelmachine, plan een CIP.”',
       recall: [
         {
           q: 'Een tegenstroomwisselaar heeft een temperatuurverschil van 40 °C aan het ene eind en 10 °C aan het andere. Hoe verhoudt zijn LMTD zich tot het gewone gemiddelde van 25 °C?',
           options: ['Hoger dan 25 °C: het logaritmisch gemiddelde leunt naar het grote verschil', 'Lager dan 25 °C: het logaritmisch gemiddelde leunt naar het kleine verschil', 'Gelijk aan 25 °C: het logaritmisch gemiddelde is het gewone gemiddelde', 'Gelijk aan 10 °C: het logaritmisch gemiddelde volgt het kleinste verschil'],
           answer: 'Lager dan 25 °C: het logaritmisch gemiddelde leunt naar het kleine verschil',
-          why: 'LMTD = (40 − 10) / ln(40 / 10) = 30 / 1,386 = 21,6 °C. Hij ligt onder het gewone gemiddelde van 25 °C, net als in het voorbeeld van de les (18,2 tegenover 20).',
+          why: 'De LMTD is hier zo’n 21,6 °C. Hij ligt onder het gewone gemiddelde van 25 °C, net als in het voorbeeld van de les (18,2 tegenover 20).',
         },
         {
-          q: 'Een wisselaar moet 500 kW overdragen. Verwacht U = 2.500 W per m² per °C en een LMTD van 20 °C. Hoeveel oppervlak is er nodig, in m²?',
-          number: 10,
-          tolerance: 0.1,
-          unit: 'm²',
-          hint: 'Herschrijf Q = U × A × LMTD naar het oppervlak, met Q in watt.',
-          why: 'A = Q / (U × LMTD) = 500.000 / (2.500 × 20) = 10 m².',
+          q: 'Welke veranderingen vergroten het benodigde oppervlak van een warmtewisselaar bij dezelfde warmtelast? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een lagere U door vervuiling op de wand', 'Een krappere naderingstemperatuur', 'Kouder koelwater, waardoor de LMTD groter wordt', 'Een hogere U door minder vervuiling', 'De vervuilingsmarge uit het ontwerp schrappen'],
+          answers: ['Een lagere U door vervuiling op de wand', 'Een krappere naderingstemperatuur'],
+          why: 'Q = U × A × LMTD: bij dezelfde warmtelast vraagt een lagere U of een kleinere LMTD een groter oppervlak. Kouder water, een hogere U en het schrappen van de marge verkleinen het benodigde oppervlak.',
         },
         {
           q: 'De U uit fabrieksdata is in drie maanden van 4.000 naar 3.000 W per m² per °C gezakt, bij dezelfde debieten. Wat is de beste reactie?',
@@ -1263,6 +1417,33 @@ export default {
           options: ['Het gemiddelde verschil dat de warmte drijft is kleiner', 'Krappe naderingen vragen platen van roestvast staal', 'Het koelwater moet dan vier keer zo snel stromen', 'U is bij een krappe nadering veel lager'],
           answer: 'Het gemiddelde verschil dat de warmte drijft is kleiner',
           why: 'Q = U × A × LMTD: een kleinere LMTD vraagt een groter A voor dezelfde warmtelast.',
+        },
+        {
+          q: 'Koppel elke grootheid of term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['U', 'Warmteoverdrachtscoëfficiënt in W per m² per °C'],
+            ['LMTD', 'Logaritmisch gemiddeld temperatuurverschil tussen de stromen'],
+            ['Vervuilingsweerstand', 'Extra weerstand door aanslag, in m² °C per W'],
+            ['TEMA', 'Amerikaanse vereniging van pijpenbundelbouwers met tabellen voor de vervuilingsmarge'],
+          ],
+          why: 'U en LMTD staan in Q = U × A × LMTD; de vervuilingsweerstand en de TEMA-tabellen bepalen hoeveel oppervlak een ontwerper extra meegeeft.',
+        },
+        {
+          q: 'Een controleberekening geeft bij een nadering van 2 °C een U die van dag tot dag sterk schommelt. Wat is de beste verklaring?',
+          kind: 'best',
+          options: ['De vervuiling wisselt sterk van dag tot dag, dus U schommelt mee met het product', 'Een correctiefactor boven 1 op de LMTD, die van dag tot dag met de stroming verandert', 'Sensoren die 0,5 °C ernaast zitten: bij zo’n krappe nadering laat dat U sterk schommelen', 'De U van een wisselaar is van nature niet constant, dus schommelen is normaal'],
+          answer: 'Sensoren die 0,5 °C ernaast zitten: bij zo’n krappe nadering laat dat U sterk schommelen',
+          close: 'De vervuiling wisselt sterk van dag tot dag, dus U schommelt mee met het product',
+          why: 'Bij een nadering van 2 °C is een fout van 0,5 °C een kwart van het verschil, en dat werkt rechtstreeks door in de berekende U. Vervuiling verandert langzaam, over weken, niet van dag tot dag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een controleberekening van een bestaande wisselaar in de goede volgorde.',
+          kind: 'order',
+          items: ['Meet debieten en temperaturen aan beide kanten', 'Reken de warmtelast uit het debiet en de temperatuurverandering van één stroom', 'Reken de LMTD uit de vier temperaturen', 'Deel de warmtelast door oppervlak en LMTD voor U en zet die in een trend'],
+          why: 'Je rekent met je eigen debieten en temperaturen, dus je ziet de vervuiling groeien en het effect van elke reiniging.',
         },
       ],
       situation: {
@@ -1295,28 +1476,66 @@ export default {
           why: 'Meer regeneratie betekent dat de ingaande melk warmer bij de verwarmer komt en de uitgaande melk kouder bij de koeler; de prijs is plaatoppervlak, drukval en product in de installatie.',
         },
       ],
-      teach: [
-        'Een pasteur wint warmte terug in zijn regeneratiesectie: de hete gepasteuriseerde melk warmt de koude rauwe melk voor. Regeneratierendement = temperatuurwinst in de regeneratie / totale stijging van rauw naar pasteurisatietemperatuur.\n\nHet Dairy Processing Handbook van Tetra Pak gebruikt 90 tot 94% in zijn ontwerpvoorbeeld voor een melkpasteur. Elk extra procent bespaart twee keer: minder verwarmen aan de warme kant en minder koelen aan de koude kant.',
-        'Meer regeneratie is niet gratis. Meer platen betekent meer oppervlak, meer drukval, dus een sterkere boosterpomp, en meer product dat in de installatie staat.\n\nDe veiligheidsregel uit de les over warmtewisselaars blijft gelden: de gepasteuriseerde kant moet op de hogere druk blijven, zodat een gaatje de veilige kant op lekt. Daarom worden platenpakketten regelmatig op druk getest.',
-        'Vervuiling maakt reinigen een kostenafweging. Tussen twee reinigingen zakt U, dus stijgt het verbruik van stoom en ijswater, of zakt de doorzet; een reiniging kost stilstand, water en chemicaliën.\n\nHet reinigingsinterval dat het minst kost, ligt waar de gemiddelde kosten per productie-uur, energieverlies plus reinigen, het laagst zijn. Fabrieken die “elke vrijdag” reinigen, weten zelden waar dat punt ligt.',
-        'Verder dan één machine: koppel hete stromen die gekoeld moeten worden aan koude stromen die verwarmd moeten worden, zoals pinch-analyse doet in Procestechniek: de basis. In batchfabrieken past de timing zelden, dus overbrugt warmteopslag, zoals een buffertank met heet water, het gat.\n\nAndere bronnen: rookgas van de ketel via een economiser, een warmtewisselaar die het ketelvoedingswater voorverwarmt en meestal een paar procent brandstof bespaart; compressorwarmte (module Motoren, aandrijvingen en perslucht); warmtepompen voor warmte op lage temperatuur.',
-        'Experts discussiëren over complexiteit: elke terugwinlus voegt pompen, regelingen en een afhankelijkheid tussen twee processtappen toe. Stopt de ene, dan moet de andere nog steeds op stoom of koelwater kunnen draaien.\n\nTypische fout: een terugwinwisselaar die jaren geleden is dichtgeslibd en nu gebypasst wordt, terwijl iedereen denkt dat hij werkt. Scherpe vraag: “Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?”',
+      parts: [
+        {
+          id: 'regen',
+          title: 'Regeneratie in de pasteur',
+          teach: [
+            'Een pasteur wint warmte terug in zijn regeneratiesectie: de hete gepasteuriseerde melk warmt de koude rauwe melk voor. Regeneratierendement = temperatuurwinst in de regeneratie / totale stijging van rauw naar pasteurisatietemperatuur.\n\nHet Dairy Processing Handbook van Tetra Pak gebruikt 90 tot 94% in zijn ontwerpvoorbeeld voor een melkpasteur. Elk extra procent bespaart twee keer: minder verwarmen aan de warme kant en minder koelen aan de koude kant.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'cost',
+          title: 'Wat extra platen kosten',
+          teach: [
+            'Meer regeneratie is niet gratis. Meer platen betekent meer oppervlak, meer drukval, dus een sterkere boosterpomp, en meer product dat in de installatie staat.\n\nDe veiligheidsregel uit de les over warmtewisselaars blijft gelden: de gepasteuriseerde kant moet op de hogere druk blijven, zodat een gaatje de veilige kant op lekt. Daarom worden platenpakketten regelmatig op druk getest.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cleaning',
+          title: 'Het goedkoopste reinigingsinterval',
+          teach: [
+            'Vervuiling maakt reinigen een kostenafweging. Tussen twee reinigingen zakt U, dus stijgt het verbruik van stoom en ijswater, of zakt de doorzet; een reiniging kost stilstand, water en chemicaliën.\n\nHet reinigingsinterval dat het minst kost, ligt waar de gemiddelde kosten per productie-uur, energieverlies plus reinigen, het laagst zijn. Fabrieken die “elke vrijdag” reinigen, weten zelden waar dat punt ligt.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'sources',
+          title: 'Andere bronnen van restwarmte',
+          teach: [
+            'Verder dan één machine: koppel hete stromen die gekoeld moeten worden aan koude stromen die verwarmd moeten worden, zoals pinch-analyse doet in Procestechniek: de basis. In batchfabrieken past de timing zelden, dus overbrugt warmteopslag, zoals een buffertank met heet water, het gat.\n\nAndere bronnen: rookgas van de ketel via een economiser, een warmtewisselaar die het ketelvoedingswater voorverwarmt en meestal een paar procent brandstof bespaart; compressorwarmte (module Motoren, aandrijvingen en perslucht); warmtepompen voor warmte op lage temperatuur.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'loops',
+          title: 'Complexiteit van terugwinlussen',
+          teach: [
+            'Experts discussiëren over complexiteit: elke terugwinlus voegt pompen, regelingen en een afhankelijkheid tussen twee processtappen toe. Stopt de ene, dan moet de andere nog steeds op stoom of koelwater kunnen draaien.\n\nTypische fout: een terugwinwisselaar die jaren geleden is dichtgeslibd en nu gebypasst wordt, terwijl iedereen denkt dat hij werkt. Scherpe vraag: “Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een zuivelfabriek pasteuriseert 5,7 kg melk per seconde (cp 3,9 kJ per kg per °C) van 4 °C rauw naar 74 °C, 4.000 uur per jaar. De regeneratie is 85%; de leverancier biedt 93%. Warmte kost zo’n €0,05 per kWh; koeling komt van ijswater uit een koelmachine met een COP van 3 (3 kWh koude per kWh stroom) bij €0,15 per kWh. Bij 85% moet de verwarmer zo’n 233 kW leveren, bij 93% nog zo’n 109 kW: zo’n 124 kW minder, en de koeler spaart even veel.',
+            ask: 'Wat is de extra regeneratie per jaar waard, en wat zet je ertegenover?',
+            reveal: 'Dat is zo’n €25.000 per jaar aan warmte en nog eens zo’n €25.000 aan koeling: samen zo’n €50.000 per jaar, vóór de kosten van extra platen en pompenergie.\n\nZet daar de extra drukval, het productvolume in de installatie en de reinigingsfrequentie tegenover voordat je 93% bestelt.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een zuivelfabriek pasteuriseert 5,7 kg melk per seconde (cp 3,9 kJ per kg per °C) van 4 °C rauw naar 74 °C, 4.000 uur per jaar. De regeneratie is 85%; de leverancier biedt 93%. Warmte kost zo’n €0,05 per kWh; koeling komt van ijswater uit een koelmachine met een COP van 3 (3 kWh koude per kWh stroom) bij €0,15 per kWh.',
-        ask: 'Hoeveel kW verwarmen en koelen bespaart 93%, en wat is dat per jaar waard?',
-        reveal: 'Bij 85% verlaat de melk de regeneratie op 4 + 0,85 × 70 = 63,5 °C; bij 93% op 69,1 °C. Verwarmer: 5,7 × 3,9 × (74 − 63,5) = 233 kW, tegen 109 kW: zo’n 124 kW minder.\n\nDe uitgaande melk verlaat de regeneratie 5,6 °C kouder (14,5 tegen 8,9 °C), dus ook de koeler bespaart zo’n 124 kW. Warmte: 124 × 4.000 × €0,05 = zo’n €24.900. Koeling: 124 / 3 × 4.000 × €0,15 = zo’n €24.900. Samen zo’n €50.000 per jaar, vóór de kosten van platen en pompenergie.',
-      },
       said: 'Wat engineers zeggen: “Elk procent regeneratie betaalt zich twee keer uit: één keer bij de verwarmer, één keer bij de koelmachine.”',
       recall: [
         {
-          q: 'Rauwe melk komt binnen op 5 °C en wordt gepasteuriseerd op 75 °C. Na de regeneratiesectie is hij 68 °C. Wat is het regeneratierendement, in %?',
-          number: 90,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de temperatuurwinst in de regeneratie door de totale stijging van rauw naar pasteurisatietemperatuur.',
-          why: '(68 − 5) / (75 − 5) = 63 / 70 = 0,90 = 90%.',
+          q: 'Koppel elke bron of maatregel aan wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Regeneratie', 'Hete gepasteuriseerde melk verwarmt de koude rauwe melk voor'],
+            ['Economiser', 'Rookgas verwarmt het ketelvoedingswater voor'],
+            ['Warmteopslag', 'Een buffertank bewaart heet water tot het nodig is'],
+            ['Warmtepomp', 'Haalt warmte op lage temperatuur naar een hogere temperatuur'],
+          ],
+          why: 'Alle vier winnen warmte terug die anders verloren zou gaan. Opslag is nodig wanneer de warme en de koude stroom niet tegelijk beschikbaar zijn.',
         },
         {
           q: 'Een pasteur heeft 90% regeneratie, rauwe melk van 5 °C en een pasteurisatietemperatuur van 75 °C. Welk deel van de temperatuurstijging moet de verwarmer nog leveren?',
@@ -1335,6 +1554,29 @@ export default {
           options: ['Een grotere stoomketel voor de ochtend', 'Een snellere pomp op de afvalwaterleiding', 'Warmteopslag, bijvoorbeeld een buffertank', 'Het afvalwater door het product mengen'],
           answer: 'Warmteopslag, bijvoorbeeld een buffertank',
           why: 'Opslag bewaart de warmte tot de koude stroom haar nodig heeft; zonder opslag komen de stromen elkaar nooit tegen.',
+        },
+        {
+          q: 'Welke uitspraken over extra regeneratie in een melkpasteur met een platenwisselaar kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Meer platen betekent meer oppervlak en meer drukval', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt', 'Meer regeneratie verkleint het product dat in de installatie staat', 'Met genoeg platen komt het rendement boven 100%'],
+          answers: ['Meer platen betekent meer oppervlak en meer drukval', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt'],
+          why: 'Extra regeneratie bespaart op twee kanten, maar kost platen, drukval en meer product in de installatie, en de veiligheidsregel over de druk blijft gelden. Een rendement boven 100% bestaat niet.',
+        },
+        {
+          q: 'Een fabriek heeft vier terugwinlussen. Wat is de beste eerste vraag bij een rondgang?',
+          kind: 'best',
+          options: ['Hoeveel platen zitten er per wisselaar, volgens de tekening?', 'Kunnen de lussen nog een wisselaar extra krijgen, zodat er meer terugkomt?', 'Welke lus heeft op papier het laagste regeneratierendement?', 'Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?'],
+          answer: 'Welke terugwinwisselaars zijn echt in bedrijf, en welke temperatuur halen ze vandaag?',
+          close: 'Welke lus heeft op papier het laagste regeneratierendement?',
+          why: 'Een typische fout is een terugwinwisselaar die jaren geleden dichtsloeg en nu gebypasst wordt, terwijl iedereen denkt dat hij werkt. Metingen van vandaag vertellen meer dan tekeningen en ontwerpwaarden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om het goedkoopste reinigingsinterval te vinden in de goede volgorde.',
+          kind: 'order',
+          items: ['Meet hoe U en het verbruik van stoom en ijswater tussen twee reinigingen veranderen', 'Reken de energie- en doorzetkosten per productie-uur uit voor elk interval', 'Tel de kosten van een reiniging erbij: stilstand, water en chemicaliën', 'Kies het interval met de laagste gemiddelde kosten per productie-uur'],
+          why: 'Het goedkoopste interval weegt het groeiende verlies tussen reinigingen af tegen wat elke reiniging kost; een vaste dag in de week weet daar niets van.',
         },
       ],
       situation: {

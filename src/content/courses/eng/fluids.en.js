@@ -1078,26 +1078,59 @@ export default {
           why: 'Heat flow = U × area × temperature difference: a bigger difference drives more heat. Insulation and still air slow it down.',
         },
       ],
-      teach: [
-        'Heat flows from hot to cold in three ways. Conduction: through a solid or a still layer, from molecule to molecule. Convection: a moving liquid or gas carries the heat away. Radiation: hot surfaces glow heat, visible or not.\n\nFor walls and pipes engineers combine them: heat flow Q = U × A × ΔT. A is the area, ΔT the temperature difference and U the U-value, in W per m² per °C: how easily heat passes.',
-        'Thermal conductivity tells how well a material conducts heat, in W per metre per °C. Copper about 400, carbon steel about 50, stainless steel about 16, water 0.6, mineral wool about 0.04.\n\nInsulation works because it traps still air in fibres or foam. 50 mm of mineral wool holds back heat about as well as a steel wall some 60 m thick would.',
-        'At every surface a thin film of liquid or gas clings to the wall and resists heat. Still air outside a pipe is a poor carrier, around 10 W per m² per °C including radiation; turbulent water inside carries thousands.\n\nEngineers add the resistances like links in a chain: 1 / U = the sum of all the film and wall resistances. The weakest film sets U, so improve that side first.',
-        'Bare hot surfaces are energy waste you can see. A DOE steam tip sheet puts the loss of a bare 2-inch (about DN50) steam line at about 10 bar(g) at roughly 500 W per metre, all year, and says insulation typically cuts such losses by 90%. DOE advises insulating any surface above about 50 °C.\n\nA bare DN100 valve at 150 °C loses roughly 0.7 kW. Valves and flanges are often stripped for maintenance and never re-covered.',
-        'Experts argue about insulation thickness: more saves heat but costs more and takes space; free software such as 3E Plus finds the optimum. Wet insulation insulates badly, and water trapped under cladding causes corrosion under insulation.\n\nInsulation also protects people from burns. A sharp question on a walk: “Which hot valves and flanges were opened in maintenance and never re-insulated?”',
+      parts: [
+        {
+          id: 'modes',
+          title: 'Three ways heat moves',
+          teach: [
+            'Heat flows from hot to cold in three ways. Conduction: through a solid or a still layer, from molecule to molecule. Convection: a moving liquid or gas carries the heat away. Radiation: hot surfaces glow heat, visible or not.\n\nFor walls and pipes engineers combine them: heat flow Q = U × A × ΔT. A is the area, ΔT the temperature difference and U the U-value, in W per m² per °C: how easily heat passes.',
+          ],
+          ask: ['r0', 'r4'],
+        },
+        {
+          id: 'conduct',
+          title: 'Conduction and insulation',
+          teach: [
+            'Thermal conductivity tells how well a material conducts heat, in W per metre per °C. Copper about 400, carbon steel about 50, stainless steel about 16, water 0.6, mineral wool about 0.04.\n\nInsulation works because it traps still air in fibres or foam. 50 mm of mineral wool holds back heat about as well as a steel wall some 60 m thick would.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'films',
+          title: 'Films and resistances',
+          teach: [
+            'At every surface a thin film of liquid or gas clings to the wall and resists heat. Still air outside a pipe is a poor carrier, around 10 W per m² per °C including radiation; turbulent water inside carries thousands.\n\nEngineers add the resistances like links in a chain: 1 / U = the sum of all the film and wall resistances. The weakest film sets U, so improve that side first.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'bare',
+          title: 'Bare pipes and valves',
+          teach: [
+            'Bare hot surfaces are energy waste you can see. A DOE steam tip sheet puts the loss of a bare 2-inch (about DN50) steam line at about 10 bar(g) at roughly 500 W per metre, all year, and says insulation typically cuts such losses by 90%. DOE advises insulating any surface above about 50 °C.\n\nA bare DN100 valve at 150 °C loses roughly 0.7 kW. Valves and flanges are often stripped for maintenance and never re-covered.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'On a walk through a food plant you count 40 m of bare DN50 steam line at about 10 bar(g) and 6 bare valves. Using about 530 W per metre and about 0.9 kW per valve with its flanges, you lose about 27 kW in all.\n\nOver 8,000 hours that is about 213,000 kWh of heat. With a boiler efficiency of 85% that is roughly 250,000 kWh of gas, and at €0.045 per kWh of gas about €11,300 a year.\n\nInsulation saving 90% is worth about €10,100 a year. Removable jackets for the valves and new lagging for the pipe often pay back within a year or so.',
+          },
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'insulate',
+          title: 'Insulation thickness and upkeep',
+          teach: [
+            'Experts argue about insulation thickness: more saves heat but costs more and takes space; free software such as 3E Plus finds the optimum. Wet insulation insulates badly, and water trapped under cladding causes corrosion under insulation.\n\nInsulation also protects people from burns. A sharp question on a walk: “Which hot valves and flanges were opened in maintenance and never re-insulated?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'On a walk through a food plant you count 40 m of bare DN50 steam line at about 10 bar(g) and 6 bare valves. Using about 530 W per metre and about 0.9 kW per valve with its flanges: 40 × 0.53 = 21.2 kW plus 6 × 0.9 = 5.4 kW, so 26.6 kW lost.\n\nOver 8,000 hours: 26.6 × 8,000 = 212,800 kWh of heat. With a boiler efficiency of 85% that is 250,400 kWh of gas; at €0.045 per kWh of gas, about €11,300 a year.\n\nInsulation saving 90% is worth about €10,100 a year. Removable jackets for the valves and new lagging for the pipe often pay back within a year or so.',
-      },
       said: 'What engineers say: “Every bare valve on that steam header is a small heater running all year. Put jackets on them.”',
       recall: [
         {
-          q: 'An insulated hot water tank has a U-value of 0.8 W per m² per °C, a surface of 50 m², and is 60 °C warmer than the hall. How much heat does it lose, in kW?',
-          number: 2.4,
-          tolerance: 0.05,
-          unit: 'kW',
-          hint: 'Multiply the U-value by the area and the temperature difference, then turn watts into kW.',
-          why: 'Q = U × A × ΔT = 0.8 × 50 × 60 = 2,400 W = 2.4 kW.',
+          q: 'A hot water tank loses heat through its wall. The temperature difference with the hall doubles, everything else stays the same. What happens to the heat loss?',
+          options: ['The heat loss stays the same, as the insulation is unchanged', 'The heat loss becomes four times larger', 'The heat loss doubles', 'The heat loss halves'],
+          answer: 'The heat loss doubles',
+          why: 'Q = U × A × ΔT: the heat loss is proportional to the temperature difference. Twice the difference gives twice the loss; the square belongs to flow in pipes, not to heat.',
         },
         {
           q: 'A bare steam line loses about 500 W per metre while it is hot, and insulation cuts that loss by about 90%. The line now runs 4,000 hours a year instead of 8,000. What happens to the yearly heat saving from insulating it?',
@@ -1116,6 +1149,32 @@ export default {
           options: ['On the hot water side, by raising the flow of water', 'In the tube wall, by switching to copper tubes', 'On the sauce side, whose film resists most', 'Nowhere: U is set by the material of the wall'],
           answer: 'On the sauce side, whose film resists most',
           why: 'The resistances add up and the largest one, the slow sauce film, limits U; better mixing on that side helps most.',
+        },
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Conduction', 'Heat passing through a solid or still layer, molecule to molecule'],
+            ['Convection', 'A moving liquid or gas carries the heat away'],
+            ['Radiation', 'A hot surface glows heat, even without contact'],
+            ['U-value', 'How easily heat passes through a wall, in W per m² per °C'],
+          ],
+          why: 'Conduction, convection and radiation are the three ways; the U-value sums them up for a wall in one number.',
+        },
+        {
+          q: 'Which statements about insulation are right? Choose all that apply.',
+          kind: 'all',
+          options: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again', 'Insulation works by reflecting radiation, not by trapping air', 'Insulation is meant to save heat, not to protect people from burns'],
+          answers: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
+          why: 'Insulation works by trapping still air in fibres or foam, and it also protects people from burns. The other three are what you meet on a walk through a plant.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for estimating the heat loss of bare pipes on a walk in the right order.',
+          kind: 'order',
+          items: ['Count the metres of bare pipe and the number of bare valves', 'Take a loss of about 500 W per metre and roughly 0.7 to 0.9 kW per valve', 'Multiply by the running hours for the kWh of heat a year', 'Convert it to gas and euros and propose insulation'],
+          why: 'Counting and estimating takes ten minutes and gives a figure you can defend the insulation with.',
         },
       ],
       situation: {
@@ -1149,17 +1208,52 @@ export default {
           why: 'The cold stream leaves at the end where the hot stream enters, so it can approach the hot inlet temperature.',
         },
       ],
-      teach: [
-        'A heat exchanger moves heat from a hot stream to a cold one through a wall, without mixing them.\n\nA plate heat exchanger is a stack of thin corrugated plates with rubber gaskets: compact, efficient, easy to open and clean; common in food and building services, but limited in pressure and sensitive to particles. A shell and tube exchanger has a bundle of tubes inside a large shell: it handles high pressures, high temperatures and dirty streams; common in chemicals and refineries.',
-        'The heat duty is the heat moved per second, in kW. It follows from either stream: Q = m × cp × ΔT (mass flow × specific heat × temperature change). At steady state the hot side gives what the cold side takes, minus small losses.\n\nWhat an exchanger can transfer is Q = U × A × ΔT mean: U is how well heat passes through the wall and the liquid films on it, A the area, and ΔT mean the average temperature difference between the streams.',
-        'Counterflow, with the streams in opposite directions, keeps a temperature difference along the whole length. It transfers the most heat for a given area, and the cold stream can leave hotter than the hot stream leaves.\n\nIn parallel flow, both streams in the same direction, the cold outlet can never get above the hot outlet.',
-        'The approach is the smallest temperature gap between the two streams. A tight approach of 2 to 5 °C recovers a lot of heat but needs a large area.\n\nIf an exchanger stops reaching its temperature, ask what changed: higher flow, fouling on the wall (deposits that lower U), a warmer cooling medium, or air or condensate (condensed steam) blocking part of the area.',
-        'Experts argue about cleaning: clean on a fixed schedule, or when U has dropped by an agreed share? Too early wastes production time, too late wastes energy.\n\nA classic failure in food: a pinhole in a plate lets raw product leak into pasteurised product. So the pasteurised side is kept at higher pressure: a leak then flows the safe way. A sharp question: “What is U now, compared with U just after cleaning?”',
+      parts: [
+        {
+          id: 'types',
+          title: 'Plate and shell-and-tube exchangers',
+          teach: [
+            'A heat exchanger moves heat from a hot stream to a cold one through a wall, without mixing them.\n\nA plate heat exchanger is a stack of thin corrugated plates with rubber gaskets: compact, efficient, easy to open and clean; common in food and building services, but limited in pressure and sensitive to particles. A shell and tube exchanger has a bundle of tubes inside a large shell: it handles high pressures, high temperatures and dirty streams; common in chemicals and refineries.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'duty',
+          title: 'The heat duty',
+          teach: [
+            'The heat duty is the heat moved per second, in kW. It follows from either stream: Q = m × cp × ΔT (mass flow × specific heat × temperature change). At steady state the hot side gives what the cold side takes, minus small losses.\n\nWhat an exchanger can transfer is Q = U × A × ΔT mean: U is how well heat passes through the wall and the liquid films on it, A the area, and ΔT mean the average temperature difference between the streams.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A product cooler: 5,000 kg per hour, cp 3.8 kJ per kg per °C, cooled from 70 to 30 °C. The heat duty is about 211 kW. Cooling water enters at 15 °C and may leave at 25 °C: that takes about 18 m³ per hour.\n\nIn summer the water comes in at 20 °C. To stay at 25 °C out, the water may only rise 5 °C, so it needs twice the flow, about 36 m³ per hour, and the smaller temperature difference means the area may not be enough at all. That’s why coolers struggle in July.',
+          },
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'flow',
+          title: 'Counterflow and parallel flow',
+          teach: [
+            'Counterflow, with the streams in opposite directions, keeps a temperature difference along the whole length. It transfers the most heat for a given area, and the cold stream can leave hotter than the hot stream leaves.\n\nIn parallel flow, both streams in the same direction, the cold outlet can never get above the hot outlet.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'approach',
+          title: 'The approach and what goes wrong',
+          teach: [
+            'The approach is the smallest temperature gap between the two streams. A tight approach of 2 to 5 °C recovers a lot of heat but needs a large area.\n\nIf an exchanger stops reaching its temperature, ask what changed: higher flow, fouling on the wall (deposits that lower U), a warmer cooling medium, or air or condensate (condensed steam) blocking part of the area.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'clean',
+          title: 'Cleaning and leak safety',
+          teach: [
+            'Experts argue about cleaning: clean on a fixed schedule, or when U has dropped by an agreed share? Too early wastes production time, too late wastes energy.\n\nA classic failure in food: a pinhole in a plate lets raw product leak into pasteurised product. So the pasteurised side is kept at higher pressure: a leak then flows the safe way. A sharp question: “What is U now, compared with U just after cleaning?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A product cooler: 5,000 kg per hour, cp 3.8 kJ per kg per °C, cooled from 70 to 30 °C. Heat duty: 5,000 × 3.8 × 40 = 760,000 kJ per hour; divided by 3,600 that is 211 kW. Cooling water enters at 15 °C and may leave at 25 °C, a 10 °C rise with cp 4.2: water flow = 760,000 / (4.2 × 10) = 18,100 kg per hour, about 18 m³ per hour.\n\nIn summer the water comes in at 20 °C. To stay at 25 °C out, the water may only rise 5 °C, so it needs twice the flow, 36 m³ per hour, and the smaller temperature difference means the area may not be enough at all. That’s why coolers struggle in July.',
-      },
       said: 'What engineers say: “Same flows, same inlet temperatures, four degrees warmer out than last month. That’s most likely fouling. Schedule a clean.”',
       recall: [
         {
@@ -1171,12 +1265,10 @@ export default {
           why: '2 kg/s × 4.0 kJ per kg per °C × 40 °C = 320 kJ per second = 320 kW.',
         },
         {
-          q: 'A cooler must remove 320 kW. The cooling water (cp 4.2 kJ per kg per °C) may warm up by 10 °C. Ignore losses. How many kg of cooling water per second are needed?',
-          number: 7.6,
-          tolerance: 0.1,
-          unit: 'kg/s',
-          hint: 'Divide the heat in kJ per second by the specific heat times the allowed temperature rise.',
-          why: '320 kJ/s / (4.2 kJ per kg per °C × 10 °C) = 7.6 kg per second.',
+          q: 'A cooler must remove a fixed heat duty. The cooling water may now warm up by 15 °C instead of 5 °C. What happens to the cooling water flow needed?',
+          options: ['The water flow becomes about three times larger', 'The water flow falls to about a third', 'The water flow falls to about half', 'The water flow stays the same, because the heat duty is the same'],
+          answer: 'The water flow falls to about a third',
+          why: 'The heat duty is mass flow × specific heat × temperature rise. At the same duty and a rise three times as large, a third of the water is enough.',
         },
         {
           q: 'Which flow arrangement transfers the most heat per m² of exchanger area?',
@@ -1189,6 +1281,34 @@ export default {
           options: ['Fouling on the plates, which lowers U', 'A higher product flow than last month', 'Colder cooling water at the inlet', 'A bigger exchanger was fitted in between'],
           answer: 'Fouling on the plates, which lowers U',
           why: 'With flows and inlet temperatures unchanged, only U or the effective area can have dropped; fouling lowers U.',
+        },
+        {
+          q: 'Which statements about a plate and a shell-and-tube heat exchanger are right? Choose all that apply.',
+          kind: 'all',
+          options: ['A plate exchanger is compact and easy to open and clean', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles', 'A plate exchanger has a bundle of tubes inside a large shell', 'A shell-and-tube exchanger is compact and easy to clean'],
+          answers: ['A plate exchanger is compact and easy to open and clean', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles'],
+          why: 'The plate exchanger is a stack of thin plates with gaskets: compact, but limited in pressure. The shell-and-tube exchanger, with its tubes in a shell, is sturdier and common in chemicals and refineries.',
+        },
+        {
+          q: 'A heat exchanger no longer reaches its temperature. What is the best first question?',
+          kind: 'best',
+          options: ['Can we order a larger exchanger right away?', 'How many plates or tubes does the drawing say it has?', 'Is the cooling medium colder than the exchanger was designed for?', 'What is U now, compared with U just after cleaning?'],
+          answer: 'What is U now, compared with U just after cleaning?',
+          close: 'Can we order a larger exchanger right away?',
+          why: 'U tells you whether the wall is fouled. If U has dropped, cleaning costs less than a new exchanger; if not, look at the flow, the cooling medium, or air or condensate blocking area.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Heat duty', 'The heat transferred per second, in kW'],
+            ['Approach', 'The smallest temperature gap between the two streams'],
+            ['Fouling', 'Deposits on the wall that lower U'],
+            ['Condensate', 'Condensed steam'],
+          ],
+          why: 'Heat duty and approach describe what the exchanger does; fouling and condensate are reasons why it stops doing it.',
         },
       ],
       situation: {
@@ -1223,34 +1343,68 @@ export default {
           why: 'The temperature gap changes along a curve; the log mean is the true average for a counterflow or parallel-flow exchanger, and it is below the simple average when the end gaps differ.',
         },
       ],
-      teach: [
-        'The rating formula is Q = U × A × LMTD. The LMTD, log mean temperature difference, is the true average gap: (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2), with ΔT1 and ΔT2 the gaps at the two ends.\n\nIn counterflow one end pairs hot in with cold out, the other hot out with cold in. Gaps of 30 and 10 °C give 20 / ln 3 = 18.2 °C, not the simple average of 20.',
-        'Typical U values, as rough orders of size: a plate exchanger water to water about 3,000 to 7,000 W per m² per °C; shell and tube water to water about 800 to 1,500; anything with a gas side far lower.\n\nA tight approach shrinks the LMTD, so the area must grow. When both streams carry similar heat per degree, halving the approach roughly doubles the area. That is the energy-versus-area trade-off behind ΔTmin in pinch analysis (Process engineering basics).',
-        'Fouling adds a resistance: 1 / U dirty = 1 / U clean + fouling resistance, in m² °C per W. Designers add extra area as a fouling margin, often 10 to 25%, from tables such as those of TEMA, the US association of shell and tube makers.\n\nFouling is faster at low velocity and high wall temperature; milk protein, for example, burns on hot plates.',
-        'Rating means checking what a given exchanger delivers: U = Q / (A × LMTD), calculated from the plant’s own flows and temperatures. Trend it daily and you see fouling grow and the effect of each clean.\n\nWhy coolers struggle in summer: warmer cooling water shrinks the LMTD, and nothing else changes. Lower flow on one side also lowers its film coefficient, so U drops too.',
-        'Experts know the traps. Temperature sensors are often off by 0.5 °C; with a 2 °C approach that alone swings the calculated U by a quarter. Multi-pass and crossflow designs need a correction factor below 1 on the LMTD.\n\nWhen outlet temperatures are unknown, engineers use the effectiveness method instead. A sharp question: “Show me U over the last six months, from the plant’s own temperatures.”',
+      parts: [
+        {
+          id: 'lmtd',
+          title: 'The log mean',
+          teach: [
+            'The rating formula is Q = U × A × LMTD. The LMTD, log mean temperature difference, is the true average gap: (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2), with ΔT1 and ΔT2 the gaps at the two ends.\n\nIn counterflow one end pairs hot in with cold out, the other hot out with cold in. Gaps of 30 and 10 °C give an LMTD of about 18.2 °C, not the simple average of 20.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'uvalues',
+          title: 'U values and the approach',
+          teach: [
+            'Typical U values, as rough orders of size: a plate exchanger water to water about 3,000 to 7,000 W per m² per °C; shell and tube water to water about 800 to 1,500; anything with a gas side far lower.\n\nA tight approach shrinks the LMTD, so the area must grow. When both streams carry similar heat per degree, halving the approach roughly doubles the area. That is the energy-versus-area trade-off behind ΔTmin in pinch analysis (Process engineering basics).',
+          ],
+          ask: ['r3', 'r1'],
+        },
+        {
+          id: 'fouling',
+          title: 'Fouling resistance and margin',
+          teach: [
+            'Fouling adds a resistance: 1 / U dirty = 1 / U clean + fouling resistance, in m² °C per W. Designers add extra area as a fouling margin, often 10 to 25%, from tables such as those of TEMA, the US association of shell and tube makers.\n\nFouling is faster at low velocity and high wall temperature; milk protein, for example, burns on hot plates.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'rating',
+          title: 'Rating from the plant’s own data',
+          teach: [
+            'Rating means checking what a given exchanger delivers: U = Q / (A × LMTD), calculated from the plant’s own flows and temperatures. Trend it daily and you see fouling grow and the effect of each clean.\n\nWhy coolers struggle in summer: warmer cooling water shrinks the LMTD, and nothing else changes. Lower flow on one side also lowers its film coefficient, so U drops too.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A dairy’s plate cooler cools 5 kg per second of product (cp 3.9 kJ per kg per °C) from 60 to 20 °C, in counterflow with cooling water from 12 to 32 °C. The heat duty is 780 kW and the area 12 m². Just after cleaning, U was 5,000 W per m² per °C. The end gaps are 28 and 8 °C: an LMTD of about 16 °C. The current data give a U of about 4,070 W per m² per °C.',
+            ask: 'What does this say about the cooler, and what do you do?',
+            reveal: 'U is about 19% below the clean 5,000: a fouling resistance of about 0.000046 m² °C per W explains it. Put U in a trend: if it keeps falling, plan the clean around production rather than when the product goes out of spec.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'traps',
+          title: 'Traps in the data',
+          teach: [
+            'Experts know the traps. Temperature sensors are often off by 0.5 °C; with a 2 °C approach that alone swings the calculated U by a quarter. Multi-pass and crossflow designs need a correction factor below 1 on the LMTD.\n\nWhen outlet temperatures are unknown, engineers use the effectiveness method instead. A sharp question: “Show me U over the last six months, from the plant’s own temperatures.”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy’s plate cooler cools 5 kg per second of product (cp 3.9 kJ per kg per °C) from 60 to 20 °C, in counterflow with cooling water from 12 to 32 °C. Heat duty: 5 × 3.9 × 40 = 780 kW. The area is 12 m². Just after cleaning, U was 5,000 W per m² per °C.',
-        ask: 'What is the LMTD, what is U now, and how far below clean is it?',
-        reveal: 'End gaps: 60 − 32 = 28 °C and 20 − 12 = 8 °C. LMTD = (28 − 8) / ln(28 / 8) = 20 / 1.253 = 16.0 °C.\n\nU = 780,000 / (12 × 16.0) = about 4,070 W per m² per °C, roughly 19% below the clean 5,000. A fouling resistance of about 0.000046 m² °C per W explains it. Trend it: if it keeps sliding, plan the clean around production, not when the product goes out of spec.',
-      },
       said: 'What engineers say: “U is down a fifth since the last clean, and it’s the same plate pack. Don’t buy a chiller, plan a CIP.”',
       recall: [
         {
           q: 'A counterflow exchanger has a temperature gap of 40 °C at one end and 10 °C at the other. How does its LMTD compare with the simple average of 25 °C?',
           options: ['Higher than 25 °C: the log mean leans toward the large gap', 'Lower than 25 °C: the log mean leans toward the small gap', 'Equal to 25 °C: the log mean is the simple average', 'Equal to 10 °C: the log mean follows the smallest gap'],
           answer: 'Lower than 25 °C: the log mean leans toward the small gap',
-          why: 'LMTD = (40 − 10) / ln(40 / 10) = 30 / 1.386 = 21.6 °C. It lies below the simple average of 25 °C, as in the lesson’s example of 18.2 against 20.',
+          why: 'The LMTD here is about 21.6 °C. It lies below the simple average of 25 °C, as in the lesson’s example of 18.2 against 20.',
         },
         {
-          q: 'An exchanger must transfer 500 kW. Expect U = 2,500 W per m² per °C and an LMTD of 20 °C. What area is needed, in m²?',
-          number: 10,
-          tolerance: 0.1,
-          unit: 'm²',
-          hint: 'Rearrange Q = U × A × LMTD for the area, with Q in watts.',
-          why: 'A = Q / (U × LMTD) = 500,000 / (2,500 × 20) = 10 m².',
+          q: 'Which changes increase the area a heat exchanger needs at the same heat duty? Choose all that apply.',
+          kind: 'all',
+          options: ['A lower U from fouling on the wall', 'A tighter approach temperature', 'Colder cooling water, which makes the LMTD larger', 'A higher U because the wall is cleaner', 'Dropping the fouling margin from the design'],
+          answers: ['A lower U from fouling on the wall', 'A tighter approach temperature'],
+          why: 'Q = U × A × LMTD: at the same duty a lower U or a smaller LMTD needs more area. Colder water, a higher U and dropping the margin all reduce the area needed.',
         },
         {
           q: 'U calculated from plant data has slid from 4,000 to 3,000 W per m² per °C over three months, with the same flows. What is the best response?',
@@ -1263,6 +1417,33 @@ export default {
           options: ['The mean gap that drives the heat is smaller', 'Tight approaches need stainless steel plates', 'The cooling water must flow four times as fast', 'U is far lower at a tight approach'],
           answer: 'The mean gap that drives the heat is smaller',
           why: 'Q = U × A × LMTD: a smaller LMTD needs a larger A for the same duty.',
+        },
+        {
+          q: 'Match each quantity or term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['U', 'Heat transfer coefficient in W per m² per °C'],
+            ['LMTD', 'Log mean temperature difference between the streams'],
+            ['Fouling resistance', 'Extra resistance from deposits, in m² °C per W'],
+            ['TEMA', 'US association of shell and tube makers with tables for the fouling margin'],
+          ],
+          why: 'U and LMTD sit in Q = U × A × LMTD; the fouling resistance and the TEMA tables decide how much extra area a designer adds.',
+        },
+        {
+          q: 'A rating calculation at a 2 °C approach gives a U that swings strongly from day to day. What is the best explanation?',
+          kind: 'best',
+          options: ['Fouling varies strongly from day to day, so U swings with the product', 'A correction factor above 1 on the LMTD, which changes with the flow from day to day', 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly', 'The U of an exchanger is not constant by nature, so swinging is normal'],
+          answer: 'Sensors that are 0.5 °C off: at such a tight approach that makes U swing strongly',
+          close: 'Fouling varies strongly from day to day, so U swings with the product',
+          why: 'At a 2 °C approach an error of 0.5 °C is a quarter of the gap, and it feeds straight into the calculated U. Fouling changes slowly, over weeks, not from day to day.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for rating an existing heat exchanger in the right order.',
+          kind: 'order',
+          items: ['Measure the flows and temperatures on both sides', 'Work out the heat duty from the flow and temperature change of one stream', 'Work out the LMTD from the four temperatures', 'Divide the duty by area and LMTD for U and put it in a trend'],
+          why: 'You calculate with your own flows and temperatures, so you see fouling grow and the effect of each clean.',
         },
       ],
       situation: {
@@ -1295,28 +1476,66 @@ export default {
           why: 'More regeneration means the incoming milk arrives hotter at the heater and the outgoing milk arrives colder at the cooler; the price is plate area, pressure drop and hold-up.',
         },
       ],
-      teach: [
-        'A pasteuriser recovers heat in its regeneration section: hot pasteurised milk preheats the cold raw milk. Regeneration efficiency = temperature gained in regeneration / total rise from raw to pasteurisation temperature.\n\nThe Tetra Pak Dairy Processing Handbook uses 90 to 94% in its design example for a milk pasteuriser. Each extra point saves twice: less heating at the hot end and less cooling at the cold end.',
-        'More regeneration is not free. More plates mean more area, more pressure drop, so a stronger booster pump, and more product held up inside.\n\nThe safety rule from the heat exchanger lesson still holds: the pasteurised side must stay at the higher pressure, so a pinhole leaks the safe way. Plate packs are pressure-tested regularly for that reason.',
-        'Fouling makes cleaning a cost balance. Between cleans U falls, so steam and ice water use rise, or throughput drops; a clean costs downtime, water and chemicals.\n\nThe cleaning interval that costs least is where the average cost per production hour, energy loss plus cleaning, is lowest. Plants that clean “every Friday” rarely know where that point is.',
-        'Beyond one machine: match hot streams that need cooling with cold streams that need heating, as pinch analysis does in Process engineering basics. In batch plants the timing rarely fits, so thermal storage, such as a hot water buffer tank, bridges the gap.\n\nOther sources: boiler flue gas through an economiser, a heat exchanger that preheats the boiler feed water, typically saving a few percent of fuel; compressor heat (module Motors, drives and fluid power); heat pumps for low-temperature heat.',
-        'Experts argue about complexity: every recovery loop adds pumps, controls and a dependency between two process steps. When one stops, the other must still run on steam or cooling water.\n\nTypical failure: a recovery exchanger that fouled years ago, now bypassed, while everyone thinks it works. A sharp question: “Which recovery exchangers are actually in service, and what temperature do they reach today?”',
+      parts: [
+        {
+          id: 'regen',
+          title: 'Regeneration in the pasteuriser',
+          teach: [
+            'A pasteuriser recovers heat in its regeneration section: hot pasteurised milk preheats the cold raw milk. Regeneration efficiency = temperature gained in regeneration / total rise from raw to pasteurisation temperature.\n\nThe Tetra Pak Dairy Processing Handbook uses 90 to 94% in its design example for a milk pasteuriser. Each extra point saves twice: less heating at the hot end and less cooling at the cold end.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'cost',
+          title: 'What extra plates cost',
+          teach: [
+            'More regeneration is not free. More plates mean more area, more pressure drop, so a stronger booster pump, and more product held up inside.\n\nThe safety rule from the heat exchanger lesson still holds: the pasteurised side must stay at the higher pressure, so a pinhole leaks the safe way. Plate packs are pressure-tested regularly for that reason.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cleaning',
+          title: 'The cheapest cleaning interval',
+          teach: [
+            'Fouling makes cleaning a cost balance. Between cleans U falls, so steam and ice water use rise, or throughput drops; a clean costs downtime, water and chemicals.\n\nThe cleaning interval that costs least is where the average cost per production hour, energy loss plus cleaning, is lowest. Plants that clean “every Friday” rarely know where that point is.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'sources',
+          title: 'Other sources of waste heat',
+          teach: [
+            'Beyond one machine: match hot streams that need cooling with cold streams that need heating, as pinch analysis does in Process engineering basics. In batch plants the timing rarely fits, so thermal storage, such as a hot water buffer tank, bridges the gap.\n\nOther sources: boiler flue gas through an economiser, a heat exchanger that preheats the boiler feed water, typically saving a few percent of fuel; compressor heat (module Motors, drives and fluid power); heat pumps for low-temperature heat.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'loops',
+          title: 'Complexity of recovery loops',
+          teach: [
+            'Experts argue about complexity: every recovery loop adds pumps, controls and a dependency between two process steps. When one stops, the other must still run on steam or cooling water.\n\nTypical failure: a recovery exchanger that fouled years ago, now bypassed, while everyone thinks it works. A sharp question: “Which recovery exchangers are actually in service, and what temperature do they reach today?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A dairy pasteurises 5.7 kg per second of milk (cp 3.9 kJ per kg per °C) from 4 °C raw to 74 °C, 4,000 hours a year. Regeneration is 85%; the supplier offers 93%. Heat costs about €0.05 per kWh; cooling comes from ice water made by a chiller with a COP of 3 (3 kWh of cold per kWh of electricity) at €0.15 per kWh. At 85% the heater has to supply about 233 kW, at 93% about 109 kW: about 124 kW less, and the cooler saves the same.',
+            ask: 'What is the extra regeneration worth a year, and what do you set against it?',
+            reveal: 'That is about €25,000 a year in heat and another €25,000 in cooling: about €50,000 a year in all, before the cost of extra plates and pumping energy.\n\nSet the extra pressure drop, the product held up inside and the cleaning frequency against it before you order 93%.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy pasteurises 5.7 kg per second of milk (cp 3.9 kJ per kg per °C) from 4 °C raw to 74 °C, 4,000 hours a year. Regeneration is 85%; the supplier offers 93%. Heat costs about €0.05 per kWh; cooling comes from ice water made by a chiller with a COP of 3 (3 kWh of cold per kWh of electricity) at €0.15 per kWh.',
-        ask: 'How many kW of heating and of cooling does 93% save, and what is that worth per year?',
-        reveal: 'At 85% the milk leaves regeneration at 4 + 0.85 × 70 = 63.5 °C; at 93% at 69.1 °C. Heater: 5.7 × 3.9 × (74 − 63.5) = 233 kW, against 109 kW: about 124 kW less.\n\nThe outgoing milk leaves regeneration 5.6 °C colder (14.5 against 8.9 °C), so the cooler also saves about 124 kW. Heat: 124 × 4,000 × €0.05 = about €24,900. Cooling: 124 / 3 × 4,000 × €0.15 = about €24,900. Together about €50,000 a year, before the cost of plates and pumping.',
-      },
       said: 'What engineers say: “Every point of regeneration pays twice: once at the heater, once at the chiller.”',
       recall: [
         {
-          q: 'Raw milk enters at 5 °C and is pasteurised at 75 °C. After the regeneration section it is at 68 °C. What is the regeneration efficiency, in %?',
-          number: 90,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the temperature gained in regeneration by the total rise from raw to pasteurisation temperature.',
-          why: '(68 − 5) / (75 − 5) = 63 / 70 = 0.90 = 90%.',
+          q: 'Match each source or measure with what it does.',
+          kind: 'match',
+          pairs: [
+            ['Regeneration', 'Hot pasteurised milk preheats the cold raw milk'],
+            ['Economiser', 'Flue gas preheats the boiler feed water'],
+            ['Thermal storage', 'A buffer tank keeps hot water until it is needed'],
+            ['Heat pump', 'Lifts heat at a low temperature to a higher one'],
+          ],
+          why: 'All four recover heat that would otherwise be lost. Storage is needed when the hot and cold streams are not available at the same time.',
         },
         {
           q: 'A pasteuriser has 90% regeneration, raw milk at 5 °C and a pasteurisation temperature of 75 °C. Which part of the temperature rise does the heater still have to supply?',
@@ -1335,6 +1554,29 @@ export default {
           options: ['A bigger steam boiler for the mornings', 'A faster pump on the waste water line', 'Thermal storage, such as a buffer tank', 'Mixing the waste water in the product'],
           answer: 'Thermal storage, such as a buffer tank',
           why: 'Storage holds the heat until the cold stream needs it; without it the streams never meet.',
+        },
+        {
+          q: 'Which statements about extra regeneration in a milk pasteuriser with a plate exchanger are right? Choose all that apply.',
+          kind: 'all',
+          options: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way', 'More regeneration reduces the product held up in the plant', 'With enough plates the efficiency goes above 100%'],
+          answers: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
+          why: 'Extra regeneration saves on two sides, but costs plates, pressure drop and more product held up in the plant, and the pressure safety rule still holds. An efficiency above 100% does not exist.',
+        },
+        {
+          q: 'A plant has four heat recovery loops. What is the best first question on a walk?',
+          kind: 'best',
+          options: ['How many plates does an exchanger have, according to the drawing?', 'Can the recovery loops get one more exchanger, so more comes back?', 'Which recovery loop has the lowest regeneration efficiency on paper?', 'Which recovery exchangers are actually in service, and what temperature do they reach today?'],
+          answer: 'Which recovery exchangers are actually in service, and what temperature do they reach today?',
+          close: 'Which recovery loop has the lowest regeneration efficiency on paper?',
+          why: 'A typical failure is a recovery exchanger that fouled years ago and is now bypassed, while everyone thinks it works. Today’s measurements tell more than drawings and design values.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps for finding the cheapest cleaning interval in the right order.',
+          kind: 'order',
+          items: ['Measure how U and the steam and ice water use change between two cleans', 'Work out the energy and throughput cost per production hour for each interval', 'Add the cost of a clean: downtime, water and chemicals', 'Pick the interval with the lowest average cost per production hour'],
+          why: 'The cheapest interval balances the growing loss between cleans against what each clean costs; a fixed day of the week knows nothing about that.',
         },
       ],
       situation: {
