@@ -14,7 +14,6 @@
     "eng.spc.tampering"
   ],
   "films": [
-    "eng.gridbasics.congestion",
     "eng.maintenance.failure",
     "eng.mechanics.load",
     "eng.mechanics.tensile",
@@ -22,10 +21,6 @@
     "eng.quality.spc",
     "eng.quality.tolerance"
   ],
-  "startScenes": [
-    "eng.gridbasics.congestion#3"
-  ],
-  "staleLessons": [
-    "eng.gridbasics.congestion"
-  ]
+  "startScenes": [],
+  "staleLessons": []
 }

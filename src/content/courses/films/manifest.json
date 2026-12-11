@@ -328,41 +328,6 @@
         "vtt": "src/content/courses/films/eng.process.batch.en.vtt"
       }
     },
-    "eng.gridbasics.congestion": {
-      "poster": "src/content/courses/films/eng.gridbasics.congestion.jpg",
-      "nl": {
-        "dur": 338.6,
-        "bytes": 5764954,
-        "scenes": [
-          0,
-          31.31,
-          68.69,
-          108.38,
-          131.04,
-          171.05,
-          208.75,
-          236.85,
-          288.67
-        ],
-        "vtt": "src/content/courses/films/eng.gridbasics.congestion.nl.vtt"
-      },
-      "en": {
-        "dur": 359.4,
-        "bytes": 6826382,
-        "scenes": [
-          0,
-          33.7,
-          74.51,
-          116.92,
-          142.13,
-          183.37,
-          222.79,
-          251.57,
-          305.89
-        ],
-        "vtt": "src/content/courses/films/eng.gridbasics.congestion.en.vtt"
-      }
-    },
     "eng.gridops.outage": {
       "poster": "src/content/courses/films/eng.gridops.outage.jpg",
       "nl": {

@@ -137,16 +137,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   assert(x.includes('30 MVA') && x.includes('29 MVA') && x.includes('6 MVA extra') && x.includes('zo’n 7 jaar'), 'the full substation');
   assert(x.includes('180 uur per jaar boven de 24 MVA') && x.includes('zo’n 2%'), '180 hours');
   assert(x.includes('4 MVA koeling') && x.includes('Twee van de drie kunnen binnen een jaar aansluiten'), 'the shift');
-  const r = lessons.nl.get(ROLES);
-  const u = r.teach.join('\n');
-  assert(u.includes('vijf kerntaken') && u.includes('Elke twee jaar publiceert hij een investeringsplan'), 'tasks, plan');
-  assert(u.includes('Eneco of Vattenfall'), 'suppliers');
-  assert(u.includes('in 2025') && u.includes('(23,4, Netbeheer Nederland)') && u.includes('zo’n 27 minuten bovenop (27,2)'), 'outage minutes 2025');
-  assert(u.includes('1 januari 2026') && u.includes('Elektriciteitswet 1998'), 'Energiewet');
-  assert(u.includes('Stedin') && u.includes('duizenden monteurs'), 'owners, technicians');
-  const e = r.example.text;
-  assert(e.includes('2,8 miljoen klanten') && e.includes('70 miljoen klantminuten') && e.includes('= 25 minuten'), 'outage example');
-  assert(e.includes('3.000 × 90 = 270.000'), 'one big fault');
+  // (the asserts on the roles lesson are gone: after the film split this film no longer serves it)
 }
 // congestion: 3 × 230 V × 80 A ≈ 55 kVA
 assert(near((3 * 230 * 80) / 1000, 55, 0.5), '3 × 80 A ≈ 55 kVA');
