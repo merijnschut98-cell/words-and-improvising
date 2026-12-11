@@ -440,3 +440,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Lesson question lint: eng.transformers, eng.spc | sonnet | 30 | 9.4 min | 195k | 167 → 39 findings (offtopic heuristics left); ~61 questions; merged after review |
 | 2026-12-11 | Review: lint eng.transformers, eng.spc | sonnet | 13 | 2.7 min | 120k | merge after 2 fixes (one-sided ppm figure as near-key, a defensible tan delta distractor) |
 | 2026-12-11 | Unslop UI/UX audit and plan (plan only, no code) | opus | 71 | 10.1 min | 208k | light slop; 6 phases, 7 decisions for Merijn; plan merged |
+| 2026-12-11 | Lesson calc items to reasoning: eng.drawings, eng.reliability | sonnet | 29 | 6.5 min | 196k | 18 lessons cleared; reliability.rcm pinned; review running |
