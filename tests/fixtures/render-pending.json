@@ -13,7 +13,6 @@
     "eng.joining.weldcell",
     "eng.lines.oee_auto",
     "eng.lines.plc",
-    "eng.lines.sequencing",
     "eng.machining.cutting",
     "eng.machining.deephole",
     "eng.machining.drill",

@@ -1743,6 +1743,29 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.mixed.en.vtt"
       }
+    },
+    "eng.lines.sequencing": {
+      "poster": "src/content/courses/films/eng.lines.sequencing.jpg",
+      "nl": {
+        "dur": 139.3,
+        "bytes": 3528867,
+        "scenes": [
+          0,
+          12.24,
+          94.87
+        ],
+        "vtt": "src/content/courses/films/eng.lines.sequencing.nl.vtt"
+      },
+      "en": {
+        "dur": 145,
+        "bytes": 3643017,
+        "scenes": [
+          0,
+          13.09,
+          99.15
+        ],
+        "vtt": "src/content/courses/films/eng.lines.sequencing.en.vtt"
+      }
     }
   }
 }

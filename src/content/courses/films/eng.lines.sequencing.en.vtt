@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.811 --> 00:00:04.063
+Do you build all the A first, then all the B, then all the C?
+
+2
+00:00:04.699 --> 00:00:06.232
+Or a small pattern that repeats?
+
+3
+00:00:06.988 --> 00:00:09.310
+We look for the pattern for a welding station,
+
+4
+00:00:09.461 --> 00:00:12.282
+and look at what a fixed sequence asks of the line.
+
+5
+00:00:13.527 --> 00:00:14.781
+Heijunka is levelling.
+
+6
+00:00:15.478 --> 00:00:20.030
+Building the mix and volume evenly over the day, in a small repeating pattern,
+
+7
+00:00:20.204 --> 00:00:21.527
+instead of big blocks.
+
+8
+00:00:22.640 --> 00:00:27.214
+A line welds frames for e-bikes in one shift of 420 minutes.
+
+9
+00:00:27.931 --> 00:00:34.885
+Day demand is 180 A, 120 B and 60 C, so the takt is 70 seconds.
+
+10
+00:00:35.671 --> 00:00:40.362
+At the welding station A takes 60 seconds, B 70 and C 100.
+
+11
+00:00:41.068 --> 00:00:43.425
+The weighted average is exactly 70.
+
+12
+00:00:44.149 --> 00:00:48.852
+But planning builds A in the morning, then B, and all the C frames at the end.
+
+13
+00:00:49.570 --> 00:00:51.544
+The ratio is 3 to 2 to 1.
+
+14
+00:00:52.528 --> 00:00:53.794
+Which pattern do you propose?
+
+15
+00:00:54.588 --> 00:00:56.968
+A B A C A B, 60 times a day.
+
+16
+00:00:57.729 --> 00:01:02.013
+A heijunka box fixes it with kanban cards, a slot per time interval.
+
+17
+00:01:02.736 --> 00:01:08.216
+A round of six frames holds 420 seconds of welding, exactly six takts,
+
+18
+00:01:08.309 --> 00:01:10.283
+so every round ends in balance.
+
+19
+00:01:11.096 --> 00:01:17.191
+C takes 100 and runs 30 seconds over, and the A frames before it win back 10 each.
+
+20
+00:01:18.213 --> 00:01:22.927
+All C in a block of 60 puts the welder 30 minutes behind, the daily overtime.
+
+21
+00:01:23.578 --> 00:01:26.341
+With the pattern it stays at most 30 seconds.
+
+22
+00:01:27.118 --> 00:01:29.661
+The gain is a calm mix of heavy and light work,
+
+23
+00:01:29.754 --> 00:01:33.074
+an even demand for suppliers and little stock per variant.
+
+24
+00:01:33.851 --> 00:01:38.286
+The price is many more changes, so it works only when switching costs little.
+
+25
+00:01:39.581 --> 00:01:42.263
+Once the order is fixed, suppliers deliver in it.
+
+26
+00:01:43.019 --> 00:01:44.888
+That needs a frozen sequence.
+
+27
+00:01:45.639 --> 00:01:49.982
+The last stretch before the line, often several hours, that no longer changes.
+
+28
+00:01:51.027 --> 00:01:54.614
+A rush order pushed in breaks the supply and gives missing parts.
+
+29
+00:01:55.360 --> 00:01:56.776
+Levelling has limits too.
+
+30
+00:01:57.478 --> 00:02:01.379
+Where switching really costs time, like a colour change in a paint shop,
+
+31
+00:02:01.472 --> 00:02:03.991
+plants group variants in small blocks.
+
+32
+00:02:05.060 --> 00:02:08.961
+Flexible automation handles every variant without a changeover.
+
+33
+00:02:09.686 --> 00:02:13.389
+Servo axes that follow the recipe, grippers that fit everything.
+
+34
+00:02:14.384 --> 00:02:19.388
+It costs more up front, but then every station builds every variant in any order.
+
+35
+00:02:20.111 --> 00:02:21.179
+So ask first.
+
+36
+00:02:21.947 --> 00:02:23.340
+What does switching cost here?
