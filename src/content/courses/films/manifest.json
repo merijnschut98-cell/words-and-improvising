@@ -1558,6 +1558,33 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.polymers.en.vtt"
       }
+    },
+    "eng.moulding.fillers": {
+      "poster": "src/content/courses/films/eng.moulding.fillers.jpg",
+      "nl": {
+        "dur": 210.2,
+        "bytes": 3170660,
+        "scenes": [
+          0,
+          11.17,
+          43.94,
+          85.24,
+          114.42
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.fillers.nl.vtt"
+      },
+      "en": {
+        "dur": 215.1,
+        "bytes": 3181555,
+        "scenes": [
+          0,
+          11.12,
+          43.53,
+          84.31,
+          113.88
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.fillers.en.vtt"
+      }
     }
   }
 }
