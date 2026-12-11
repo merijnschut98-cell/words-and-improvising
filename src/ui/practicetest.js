@@ -76,7 +76,7 @@ function bars(t, rows) {
 // the middle segment, a pass celebrates. XP and the daily goal are quiet lines under him.
 export function testResultCard(app, res, { meta, spec, subject }) {
   const t = app.t;
-  const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss' });
+  const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss', say: false });
   const topics = topicsOf(meta) || [];
   const rows = spec.type === 'topic'
     ? [1, 2, 3, 4].filter((l) => res.byLevel[l]).map((l) => ({ label: t(`level_${l}`), ...res.byLevel[l] }))
@@ -84,20 +84,23 @@ export function testResultCard(app, res, { meta, spec, subject }) {
   const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
   const pct = Math.max(0, Math.min(100, res.pct));
   return h('section', { class: `card lesson-done test-done ${res.passed ? 'passed' : 'missed'}${res.passed && c.big ? ' celebrate' : ''}` },
-    h('div', { class: 'result-score' },
+    h('div', { class: 'result-score', 'aria-hidden': 'true' },
       h('p', { class: 'result-figure mono' }, `${res.pct}%`),
-      h('div', { class: 'result-bar', role: 'img', 'aria-label': t('testScore', res.correct, res.total, res.pct) },
+      h('div', { class: 'result-bar' },
         h('i', { style: `--share:${pct / 100}` }),
         h('b', { class: 'result-mark', style: `left:${PASS_PCT}%` }))),
     h('h2', { class: 'card-title', tabindex: '-1' }, res.passed ? t('testPassed') : t('testFailed')),
-    h('p', { class: 'result-count muted' }, t('testCount', res.correct, res.total)),
+    // The figure and the bar are hidden from screen readers; focus lands on the heading, and this line
+    // reads the whole score after it ("3 van 12 goed (25%)").
+    h('p', { class: 'result-count muted' }, h('span', { 'aria-hidden': 'true' }, t('testCount', res.correct, res.total)), h('span', { class: 'sr' }, t('testScore', res.correct, res.total, res.pct))),
     spec.final ? h('p', { class: 'small' }, res.gold ? t('testGoldReached') : t('testGoldNeeds', GOLD_PCT)) : null,
     res.passed ? null : h('p', { class: 'small muted' }, t('testNeed', PASS_PCT)),
     res.passed && res.xp ? h('p', { class: 'xp-line xp-rise' }, `+${res.xp} XP`) : null,
-    ...c.nodes,
+    ...c.nodes.filter((n) => n !== c.goal),
     h('h3', { class: 'topic-title' }, spec.type === 'topic' ? t('testByLevel') : t('testByTopic')),
     bars(t, rows),
-    weakId ? h('p', { class: 'small' }, t('testWeakest', topicTitleOf(meta, weakId, app.lang))) : null);
+    weakId ? h('p', { class: 'small' }, t('testWeakest', topicTitleOf(meta, weakId, app.lang))) : null,
+    c.goal || null); // the goal: one quiet line under the topic bars (F2)
 }
 
 export function renderTest(app, params, root) {

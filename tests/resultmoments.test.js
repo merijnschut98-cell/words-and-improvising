@@ -60,6 +60,18 @@ test('a miss: Andon lights the middle segment only, no celebration, no big momen
   assert.equal(el.querySelector('.result-xp').textContent, '+20 XP');
 });
 
+test('a miss still tells a medal or title earned on the way, as a quiet line, without a big moment or sound', () => {
+  const plays = [];
+  const res = { ...miss, medals: [{ subject: 'pm', moduleId: 'pm.plan', tier: 'bronze' }], titles: [{ subject: 'pm', rank: 2 }] };
+  const c = celebration(app({ settings: { cheer: true } }), res, { mark: mark(), play: (n) => plays.push(n), outcome: 'miss' });
+  const el = wrap(c.nodes);
+  assert.equal(el.querySelectorAll('.celebrate-big').length, 0);
+  assert.deepEqual(plays, []);
+  const lines = el.querySelectorAll('.quiet-line').filter((x) => !x.className.includes('result-')).map((x) => x.textContent);
+  assert.equal(lines.length, 2, 'title and medal as quiet lines');
+  assert.match(c.summary, /Brons/);
+});
+
 test('a miss with the guide off: no figure and no mark (the score card says it)', () => {
   const el = wrap(celebration(app({ settings: { guide: false } }), miss, { mark: mark(), play: () => {}, outcome: 'miss' }).nodes);
   assert.equal(el.querySelector('.guide'), null);
@@ -81,11 +93,14 @@ test('the test result card: the score leads, then the sentence, the count, and o
     assert.ok(kids[0].querySelector('.result-bar'), 'the bar');
     assert.match(kids[0].querySelector('.result-bar .result-mark').getAttribute('style'), /left:80%/, 'the 80% pass mark');
     assert.equal(kids[1].textContent, word, 'the sentence is next');
-    assert.match(kids[2].textContent, /^\d+ van 12 goed$/);
+    assert.match(kids[2].querySelector('[aria-hidden="true"]').textContent, /^\d+ van 12 goed$/);
+    assert.equal(kids[2].querySelector('.sr').textContent, `${res.correct} van 12 goed (${res.pct}%)`, 'the score as text after the focused heading');
+    assert.equal(kids[0].getAttribute('aria-hidden'), 'true', 'figure and bar are visual; the count line carries the score');
     const order = (sel) => kids.findIndex((k) => k.matches?.(sel) || k.querySelector?.(sel));
     assert.ok(order('.guide') > order('.result-score'), 'Andon after the score');
     assert.ok(order('.result-goal') > order('.guide'), 'the goal line after Andon');
-    assert.ok(order('.test-bars') > order('.result-goal'), 'the topic bars after the goal');
+    assert.ok(order('.result-goal') > order('.test-bars'), 'the goal line under the topic bars (F2)');
+    assert.ok(kids[kids.length - 1].classList.contains('result-goal'), 'the goal line closes the card');
   }
 });
 
@@ -101,6 +116,7 @@ test('the test result card: Andon follows pass or miss, never the goal', () => {
   assert.match(p.querySelector('.guide').innerHTML, /s-celebrate/);
   assert.ok(p.classList.contains('celebrate'));
   assert.doesNotMatch(p.textContent, /Je haalt het vanaf/);
+  assert.equal(p.querySelector('.guide-say'), null, 'no lesson done line ("Les binnen") on a test');
   assert.equal(p.querySelectorAll('.goal-ring').length, 1);
 });
 

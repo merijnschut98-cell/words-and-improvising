@@ -203,23 +203,24 @@ export function ledByResult(c, lead) {
 }
 
 // outcome 'miss' (a failed test): Andon shows the miss (middle segment, ochre), nothing is celebrated,
-// no sound; XP and the goal are quiet lines. 'pass' (default): the guide lights all segments; only a
+// no sound; XP and the goal are quiet lines. say: false drops the lesson's done line (a test is not a lesson). 'pass' (default): the guide lights all segments; only a
 // title or a medal is a big moment, the goal is never one.
-export function celebration(app, result, { mark = null, play = playCue, subject = null, gained = null, outcome = 'pass' } = {}) {
+export function celebration(app, result, { mark = null, play = playCue, subject = null, gained = null, outcome = 'pass', say = true } = {}) {
   const t = app.t;
   const c = celebrationOf(result);
   const miss = outcome === 'miss';
   if (!c.big && !miss) return { nodes: [mark], big: null, summary: '', after: false };
   const today = app.today();
   const all = [c.big, ...c.quiet].filter(Boolean);
-  const rest = miss ? [] : all.filter((x) => x.kind !== 'goal');
+  // On a miss a title or medal earned on the way (stored by awardFlair) is still told, as a quiet line.
+  const rest = all.filter((x) => x.kind !== 'goal' && !(miss && x.kind === 'lesson'));
   const big = miss ? null : (rest[0] || c.big);
-  const quiet = miss ? [] : rest.slice(1).filter((x) => x.kind !== 'lesson').map((x) => h('p', { class: 'quiet-line small' }, itemText(t, app.lang, x)));
+  const quiet = (miss ? rest : rest.slice(1)).filter((x) => x.kind !== 'lesson').map((x) => h('p', { class: 'quiet-line small' }, itemText(t, app.lang, x)));
   const goalLine = goalQuiet(app, result, gained);
   // One guide line at most: on a plain lesson, a done line from the pool.
-  const line = !miss && big.kind === 'lesson' && guide(app.state) ? h('p', { class: 'guide-say small muted' }, guideLine(t, 'guideDone', today)) : null;
+  const line = say && !miss && big.kind === 'lesson' && guide(app.state) ? h('p', { class: 'guide-say small muted' }, guideLine(t, 'guideDone', today)) : null;
   const parts = miss
-    ? [...(result.xp > 0 ? [`+${result.xp} XP`] : []), ...(result.goalReached ? [t('goalReached')] : [])]
+    ? [...(result.xp > 0 ? [`+${result.xp} XP`] : []), ...rest.map((x) => itemText(t, app.lang, x)), ...(result.goalReached ? [t('goalReached')] : [])]
     : [
       ...(result.xp > 0 ? [t('lessonDoneShort'), `+${result.xp} XP`] : []),
       ...all.filter((x) => x.kind !== 'lesson').map((x) => itemText(t, app.lang, x)),
@@ -236,6 +237,7 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
     big,
     summary,
     after: true,
+    goal: goalLine,
     nodes: [
       figure ? h('div', { class: `celebrate-head${miss ? ' result-andon' : ''}` }, figure) : null,
       miss ? null : bigNode(t, app.lang, big, subject),

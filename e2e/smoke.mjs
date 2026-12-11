@@ -4181,7 +4181,11 @@ await step('practice tests: module screen rows, one pass without hints, score an
   const passed = await p.locator('.test-done.passed').count();
   if ((await p.locator('.test-done').first().evaluate((e) => e.firstElementChild.className)) !== 'result-score') throw new Error('the score does not lead the result');
   if (!(await p.locator('.test-done .result-figure', { hasText: '%' }).count())) throw new Error('no score figure');
-  if (await p.locator('.test-done .celebrate-big').count()) throw new Error('a big moment on a test result');
+  // A miss celebrates nothing; a pass has at most one big moment (a title or a medal, never the goal).
+  if ((await p.locator('.test-done .celebrate-big').count()) > (passed ? 1 : 0)) throw new Error('a big moment on a missed test, or more than one');
+  if (await p.locator('.test-done .celebrate-goal').count()) throw new Error('the goal is a big moment');
+  if (!(await p.locator('.test-done .result-count .sr', { hasText: '%' }).count())) throw new Error('the score has no text after the heading');
+  if (!(await p.locator('.test-done > .result-goal:last-child').count())) throw new Error('the goal line is not under the topic bars');
   if (passed) {
     if (!(await p.locator('.test-done .guide .g-top.on').count())) throw new Error('guide not lit on a pass');
   } else if (!(await p.locator('.test-done .guide .g-mid.warn').count()) || (await p.locator('.test-done .guide .g-top.on').count())) throw new Error('Andon does not show the miss');
