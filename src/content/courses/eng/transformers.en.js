@@ -13,29 +13,64 @@ export default {
           q: 'A distribution transformer of 630 kVA steps 10 kV down to 400 V (three-phase). Roughly what current flows on the 400 V side at full load?',
           options: ['About 63 A', 'About 36 A', 'About 1,575 A', 'About 900 A'],
           answer: 'About 900 A',
-          why: 'Three-phase current = power / (1.73 × voltage): 630,000 / (1.73 × 400) ≈ 909 A. On the 10 kV side it is only about 36 A.',
+          why: 'In three phase you divide the power by 1.73 × the voltage: at 400 V, 630 kVA gives about 900 A. On the 10 kV side, 25 times the voltage, it is 25 times less: about 36 A.',
         },
       ],
-      teach: [
-        'A transformer changes one AC voltage into another. It has two coils of wire, the windings, of copper or aluminium, around an iron core. Alternating current in the first winding makes a changing magnetic field in the core, which induces a voltage in the second winding.\n\nThe turns ratio, the number of turns on one winding divided by the number on the other, sets the voltage ratio. Power stays almost the same, so on a 10 kV/400 V transformer voltage goes down 25 times and current up 25 times.',
-        'Transformers are rated in kVA, kilovolt-ampere: voltage times current. A secondary substation, the small station that steps the 10 kV medium-voltage (MV) grid down to 400 V low voltage (LV) for a few streets, typically has 250, 400 or 630 kVA. A substation transformer from 150 kV to 10 or 20 kV is usually several tens of MVA.\n\nFor three-phase: current = power / (1.73 × voltage). So 400 kVA at 400 V is about 577 A; at 10 kV about 23 A.',
-        'Losses are small but never stop. No-load losses are lost in the iron core as soon as the transformer is energised, day and night, even when nobody uses power. Load losses are lost in the windings and grow with the load squared: at half load, a quarter.\n\nA new 630 kVA unit may lose at most 0.54 kW at no load and 4.6 kW at full load, about 99% efficient. Across thousands of stations that adds up, so EU ecodesign rules cap these losses (see the losses lesson).',
-        'Most distribution transformers hold mineral oil, which insulates and carries heat away. Cooling class ONAN means oil natural, air natural: warm oil rises, cools in the fins and sinks again, without pumps or fans.\n\nOn site you hear a steady 100 Hz hum, twice the grid frequency. Nameplate code Dyn5 means: 10 kV coils in delta (each between two phases), 400 V coils in star (each from a phase to a shared neutral, so 230 V). So the turns ratio per coil is 10,000 / 230 ≈ 43, not 25.',
-        'A tap changer switches between taps, extra connection points on the winding, to change the ratio in steps of usually 2.5%, often over five positions. On a secondary substation transformer it may only be moved with the transformer switched off. Substation transformers have an on-load tap changer that regulates the MV voltage automatically, under load.\n\nTypical failures: a tap left in the wrong position for years, overheating from overload, moisture in the oil. A sharp question: “What tap position is it on, and when was that last checked?”',
+      parts: [
+        {
+          id: 'ratio',
+          title: 'Windings and the turns ratio',
+          film: true,
+          teach: [
+            'A transformer changes one AC voltage into another. It has two coils of wire, the windings, of copper or aluminium, around an iron core. Alternating current in the first winding makes a changing magnetic field in the core, which induces a voltage in the second winding.\n\nThe turns ratio, the number of turns on one winding divided by the number on the other, sets the voltage ratio. Power stays almost the same, so on a 10 kV/400 V transformer voltage goes down 25 times and current up 25 times.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'rating',
+          title: 'Why kVA, and what current',
+          teach: [
+            'Transformers are rated in kVA, kilovolt-ampere: voltage times current. A secondary substation, the small station that steps the 10 kV medium-voltage (MV) grid down to 400 V low voltage (LV) for a few streets, has 250, 400 or 630 kVA. A substation transformer from 150 kV to 10 or 20 kV is several tens of MVA.\n\nPower stays the same, so low voltage means large current: 400 kVA is about 577 A at 400 V but only 23 A at 10 kV. Hence thick LV cables.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'losses',
+          title: 'Losses that never stop',
+          teach: [
+            'Losses are small but never stop. No-load losses are lost in the iron core as soon as the transformer is energised, day and night, even when nobody uses power. Load losses are lost in the windings and grow with the load squared: at half load, a quarter.\n\nA new 630 kVA unit may lose at most 0.54 kW at no load and 4.6 kW at full load, about 99% efficient. Across thousands of stations that adds up, so EU ecodesign rules cap these losses (see the losses lesson).',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'nameplate',
+          title: 'Oil, cooling and the nameplate',
+          teach: [
+            'Most distribution transformers hold mineral oil, which insulates and carries heat away. Cooling class ONAN means oil natural, air natural: warm oil rises, cools in the fins and sinks again, without pumps or fans.\n\nOn site you hear a steady 100 Hz hum, twice the grid frequency. Nameplate code Dyn5 means: 10 kV coils in delta (each between two phases), 400 V coils in star (each from a phase to a shared neutral, so 230 V). So the turns ratio per coil is 10,000 / 230 ≈ 43, not 25.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'taps',
+          title: 'The tap changer',
+          teach: [
+            'A tap changer switches between taps, extra connection points on the winding, to change the ratio in steps of usually 2.5%, often over five positions. On a secondary substation transformer it may only be moved with the transformer switched off. Substation transformers have an on-load tap changer that regulates the MV voltage automatically, under load.\n\nTypical failures: a tap left in the wrong position for years, overheating from overload, moisture in the oil. A sharp question: “What tap position is it on, and when was that last checked?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 400 kVA secondary substation in a street full of solar panels. On sunny days, the voltage at the end of the LV cables reaches 252 V, close to the 253 V limit (230 V + 10%), and inverters, the boxes that turn solar DC into AC, start dropping out. The tap changer is in the middle position.\n\nThe engineer moves it one step, 2.5%: the LV voltage drops by about 6 V (2.5% of 230 V), to around 246 V at the end of the cables. To do this, the transformer must be switched off for a few minutes, so all customers on the station get a planned short outage and a letter in advance.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 400 kVA secondary substation in a street full of solar panels. On sunny days, the voltage at the end of the LV cables reaches 252 V, close to the 253 V limit (230 V + 10%), and inverters, the boxes that turn solar DC into AC, start dropping out. The tap changer is in the middle position.\n\nThe engineer moves it one step, 2.5%: the LV voltage drops by about 6 V (2.5% of 230 V), to around 246 V at the end of the cables. To do this, the transformer must be switched off for a few minutes, so all customers on the station get a planned short outage and a letter in advance.',
-      },
       said: 'What engineers say: “Put that transformer one tap lower. With all those panels it’s running high in the summer.”',
       recall: [
         {
-          q: 'A 400 kVA three-phase transformer at 400 V. What is the full-load current on the LV side, in amperes?',
-          number: 577,
-          tolerance: 10,
-          unit: 'A',
-          hint: 'Divide the power in VA by 1.73 times the voltage in volts.',
-          why: '400,000 / (1.73 × 400) ≈ 577 A.',
+          q: 'A transformer steps 10 kV down to 400 V and runs at full load. How do the currents on its two sides compare?',
+          options: ['The 400 V side carries about 25 times the current of the 10 kV side', 'Both sides carry the same current, the voltage differs', 'The 10 kV side carries about 25 times the current of the 400 V side', 'The 400 V side carries about 625 times the current, because the ratio is squared'],
+          answer: 'The 400 V side carries about 25 times the current of the 10 kV side',
+          hint: 'Power stays almost the same, so a lower voltage means a proportionally higher current.',
+          why: 'Power stays almost the same, so a voltage 25 times lower means a current about 25 times higher: roughly 577 A at 400 V for a 400 kVA unit, against about 23 A at 10 kV.',
         },
         {
           q: 'A transformer steps 20 kV down to 400 V. Assume both windings are connected the same way, so the turns ratio equals the voltage ratio. How many times more turns does the 20 kV winding have than the 400 V winding?',
@@ -56,6 +91,34 @@ export default {
           options: ['Unchanged, like the no-load losses', 'Half, in step with the load', 'A quarter of the full-load value', 'Twice as high, from extra heat'],
           answer: 'A quarter of the full-load value',
           why: 'Load losses scale with load squared: 0.5² = 0.25. The no-load losses stay the same.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Dyn5', 'MV side in delta, LV side in star with a neutral'],
+            ['No-load losses', 'Lost in the core as long as the transformer is energised'],
+            ['Load losses', 'Lost in the windings, growing with the load squared'],
+            ['Tap changer', 'Steps the turns ratio, usually 2.5% at a time'],
+          ],
+          why: 'Dyn5 says how the coils are connected. The no-load losses run all year, the load losses follow the load squared, and the tap changer corrects the voltage in small steps.',
+        },
+        {
+          q: 'Which statements about a 10 kV/400 V distribution transformer are true? Tick all that apply.',
+          kind: 'all',
+          options: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'It hums at 100 Hz, twice the grid frequency', 'Its core stops losing energy when nobody uses power', 'Its core is made of copper, not iron'],
+          answers: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'It hums at 100 Hz, twice the grid frequency'],
+          why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core keeps losing energy as long as the transformer is energised, and its rating is in kVA, voltage times current.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Customers at the end of a long LV cable report low voltage on winter evenings. The station’s off-load tap is in the middle position. What is the best first step?',
+          kind: 'best',
+          options: ['Measure the winter voltage at the far end, then plan one tap step up with notice to the customers on the station', 'Move the tap one step now: it is a two-minute job and customers will not notice', 'Replace the transformer by the next larger size, so the voltage rises', 'Ask the customers to use less power on winter evenings'],
+          answer: 'Measure the winter voltage at the far end, then plan one tap step up with notice to the customers on the station',
+          close: 'Move the tap one step now: it is a two-minute job and customers will not notice',
+          why: 'An off-load tap can only be moved with the transformer switched off, so every customer on the station gets a short planned outage. Measure first, so the step up does not cause a summer problem, and plan the work with notice.',
         },
       ],
       situation: {
@@ -90,26 +153,61 @@ export default {
           why: '180 × 3 = 540 kVA. A 400 kVA unit would run at 135%; 630 kVA runs at about 86% and leaves some room. 1,000 kVA is more than needed.',
         },
       ],
-      teach: [
-        'A secondary substation is the small building or kiosk where the 10 kV MV ring is stepped down to 400 V for a few streets. Inside are three parts: the MV switchgear, usually a ring main unit with two ring panels and a transformer panel (see Switchgear and protection); the transformer; and the LV rack, the frame with a fuse for each outgoing street cable.\n\nDutch operators have tens of thousands of them, mostly 400 or 630 kVA, and more and more 1,000 kVA.',
-        'Sizing starts from the evening peak, not from the sum of all main fuses: homes do not peak together (simultaneity, see The electricity grid). Planners use a peak per home after that correction, say 1.5 to 2 kVA for a home with a gas boiler, more with a heat pump or electric car.\n\n150 homes at 2 kVA need 300 kVA: 400 kVA fits. With heat pumps the same street at 3.5 kVA needs 525 kVA. That is why standard stations get 630 kVA where 400 would do.',
-        'The nameplate shows the short-circuit impedance, uk: the voltage, as a share of rated voltage, that drives full-load current through the transformer with its LV side shorted. Typical values are 4% up to 630 kVA and 6% for larger units. It limits the fault current on the LV side to roughly rated current divided by uk.\n\nA 630 kVA unit at 4% gives about 909 / 0.04 ≈ 23 kA at its terminals, before any cable resistance. The LV rack and fuses must be able to interrupt that.',
-        'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match.\n\nOn site you see a grey kiosk, louvres for airflow and often a box that measures the load: station monitoring.',
-        'Typical failures: a kiosk too hot in summer because the louvres are blocked, an LV fuse that blows on a cold evening because the station is too small, water in the cable basement. Experts argue whether to go to bigger units everywhere, or to more, smaller stations closer to the homes: shorter LV cables mean less voltage drop.\n\nA sharp question: “What was this station’s peak last winter, as a share of its rating?”',
+      parts: [
+        {
+          id: 'kiosk',
+          title: 'What is inside the kiosk',
+          teach: [
+            'A secondary substation is the small building or kiosk where the 10 kV MV ring is stepped down to 400 V for a few streets. Inside are three parts: the MV switchgear, usually a ring main unit with two ring panels and a transformer panel (see Switchgear and protection); the transformer; and the LV rack, the frame with a fuse for each outgoing street cable.\n\nDutch operators have tens of thousands of them, mostly 400 or 630 kVA, and more and more 1,000 kVA.',
+            'On site you see a grey kiosk with louvres that let air through to cool it, and often a box that measures the load: station monitoring.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sizing',
+          title: 'Sizing on the evening peak',
+          teach: [
+            'Sizing starts from the evening peak, not from the sum of all main fuses: homes do not peak together (simultaneity, see The electricity grid). Planners use a peak per home after that correction, say 1.5 to 2 kVA for a home with a gas boiler, more with a heat pump or electric car.\n\n150 homes at 2 kVA need 300 kVA: 400 kVA fits. With heat pumps the same street at 3.5 kVA needs 525 kVA. That is why standard stations get 630 kVA where 400 would do.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A new street of 220 homes with heat pumps and charging points is planned. The planner uses about 2.5 kVA per home after simultaneity: 220 × 2.5 = 550 kVA. A 400 kVA unit would run at about 138% on cold evenings; a 630 kVA unit at about 87%, so the standard 630 kVA station is chosen.\n\nRated LV current is about 909 A, spread over six street cables. With uk = 4%, the fault current at the LV rack is about 23 kA, so the rack and fuses are checked for that.',
+          },
+          ask: ['r3', 'r0', 'c0'],
+        },
+        {
+          id: 'impedance',
+          title: 'Short-circuit impedance',
+          teach: [
+            'The nameplate shows the short-circuit impedance, uk: the voltage, as a share of rated voltage, that drives full-load current through the transformer with its LV side shorted. Typical values are 4% up to 630 kVA and 6% above. It limits the LV fault current to roughly rated current divided by uk: at 4%, about 25 times rated current.\n\nA 630 kVA unit at 4% gives some 23 kA at its terminals, before any cable resistance. The LV rack and fuses must be able to interrupt that.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'vector',
+          title: 'Vector group and parallel running',
+          teach: [
+            'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'trouble',
+          title: 'Typical trouble and sharp questions',
+          teach: [
+            'Typical failures: a kiosk too hot in summer because the louvres are blocked, an LV fuse that blows on a cold evening because the station is too small, water in the cable basement. Experts argue whether to go to bigger units everywhere, or to more, smaller stations closer to the homes: shorter LV cables mean less voltage drop.\n\nA sharp question: “What was this station’s peak last winter, as a share of its rating?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A new street of 220 homes with heat pumps and charging points is planned. The planner uses about 2.5 kVA per home after simultaneity: 220 × 2.5 = 550 kVA. A 400 kVA unit would run at about 138% on cold evenings; a 630 kVA unit at about 87%, so the standard 630 kVA station is chosen.\n\nRated LV current is 630,000 / (1.73 × 400) ≈ 909 A, spread over six street cables. With uk = 4%, the fault current at the LV rack is about 909 / 0.04 ≈ 23 kA, so the rack and fuses are checked for that.',
-      },
       said: 'What engineers say: “Put a 630 in, Dyn5, four percent. The LV rack takes six cables.”',
       recall: [
         {
-          q: 'A 1,000 kVA transformer at 400 V, three-phase. What is its full-load current on the LV side, in amperes?',
-          number: 1443,
-          tolerance: 15,
-          unit: 'A',
-          hint: 'Divide the power in VA by 1.73 times the voltage in volts.',
-          why: '1,000,000 / (1.73 × 400) ≈ 1,443 A, more than twice that of a 400 kVA unit.',
+          q: 'A station gets a 1,000 kVA transformer instead of a 400 kVA one, both at 400 V. What changes for the LV rack?',
+          options: ['Its rated LV current is about two and a half times higher, so cables and fuses must carry more', 'Nothing, because the rack is chosen on the MV side', 'The LV voltage is two and a half times higher', 'The rack carries less current, since the power is shared by more street cables'],
+          answer: 'Its rated LV current is about two and a half times higher, so cables and fuses must carry more',
+          hint: 'Same voltage, more power: the current rises in step with the power.',
+          why: 'At the same voltage the current follows the power: 1,000 kVA gives about 1,440 A on the LV side, more than twice that of a 400 kVA unit (about 577 A).',
         },
         {
           q: 'The 400 kVA transformer of a station is replaced by a 630 kVA unit, both at 4% short-circuit impedance. What happens to the fault current at its LV terminals?',
@@ -128,6 +226,37 @@ export default {
           options: ['Because a home does not use more than 1 kVA', 'Because the main fuses are oversized by law', 'Because the transformer can run at 200% for days', 'Because homes do not all peak at the same moment'],
           answer: 'Because homes do not all peak at the same moment',
           why: 'The station sees the combined peak, which is far below the sum of what each home could draw.',
+        },
+        {
+          q: 'Match each part of a secondary substation to its job.',
+          kind: 'match',
+          pairs: [
+            ['Ring main unit', 'Switches the MV ring and feeds the transformer'],
+            ['Transformer', 'Steps 10 kV down to 400 V'],
+            ['LV rack', 'Holds a fuse for each outgoing street cable'],
+            ['Louvres', 'Let air through to cool the kiosk'],
+          ],
+          why: 'A secondary substation is three parts in a kiosk: MV switchgear, transformer and LV rack. The louvres keep the kiosk from overheating, which is why blocked ones are a typical failure.',
+        },
+        {
+          q: 'Which of these point to a station in trouble? Tick all that apply.',
+          kind: 'all',
+          options: ['Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small', 'A steady 100 Hz hum from the transformer', 'A grey kiosk with louvres on the street corner'],
+          answers: ['Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small'],
+          why: 'Blocked louvres and a station that is too small are typical failures. The 100 Hz hum and the grey kiosk with louvres are just what a working station looks and sounds like.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of sizing a new station in order.',
+          kind: 'order',
+          items: [
+            'Estimate the peak per home after simultaneity',
+            'Multiply by the number of homes',
+            'Compare the result with the standard sizes of 400 and 630 kVA',
+            'Pick the size that leaves room, then check the fault current at the LV rack',
+          ],
+          why: 'You size on the combined evening peak, not on the sum of the main fuses. Then you pick a standard unit with some spare room and check that the LV rack can handle the fault current of that size.',
         },
       ],
       situation: {
@@ -160,28 +289,62 @@ export default {
           why: 'At 25% load the load losses are 0.25² = 6% of their full-load value: about 0.3 kW for a Tier 2 unit, against 0.54 kW of no-load losses all year.',
         },
       ],
-      teach: [
-        'How a transformer works showed two kinds of loss. No-load losses run 8,760 hours a year whatever the load. Load losses grow with the load squared. Many secondary substation transformers average only 20 to 35% of their rating, so over a year their no-load losses often equal or exceed their load losses.\n\nEfficiency peaks where the two are equal: at a load of √(P0 / Pk), with P0 the no-load and Pk the full-load losses. For a Tier 2 630 kVA unit that is √(0.54 / 4.6) ≈ 34%.',
-        'Because Europe has millions of these units, the EU caps their losses. The Ecodesign Regulation for transformers, (EU) 548/2014, amended by 2019/1783, set limits in two steps: Tier 1 from July 2015 and Tier 2 from July 2021.\n\nFor a 630 kVA distribution transformer up to 24 kV, Tier 2 allows at most 540 W no-load and 4,600 W load losses; Tier 1 allowed 600 W and 6,500 W. The amendment added exceptions, for example where a Tier 2 unit would not fit an existing station at reasonable cost.',
-        'Buyers go beyond the legal limit by putting a price on each kilowatt of loss: loss capitalisation. Offers are compared on total cost = price + A × P0 + B × Pk, with A and B in euros per kW. A is the value today of a kilowatt lost all year for the whole life. B is smaller, because load losses only run in full at full load: roughly A times the average load squared.\n\nPresent value and discount rate are explained in Cost engineering.',
-        'With A at about €10,000 to €14,000 per kW (energy at €0.06 to €0.08 per kWh over 40 years at 4%), saving 300 W of no-load loss is worth €3,000 to €4,000: often more than the extra price of a better core.\n\nAn amorphous core, made of a thin glassy metal ribbon instead of grain-oriented steel, can cut no-load losses by more than half. It costs more, is heavier and somewhat noisier. Experts disagree on how far below Tier 2 it pays to go.',
-        'Typical failures: an award on purchase price alone, an A value nobody has updated since energy was cheap, or B set as high as A, which overvalues load losses. The grid operator buys the energy for its own grid losses, and that cost ends up in the regulated tariffs.\n\nA sharp question: “Which A and B do we use, what energy price and average load are they based on, and when did we last check them?”',
+      parts: [
+        {
+          id: 'balance',
+          title: 'No-load against load losses',
+          teach: [
+            'How a transformer works showed two kinds of loss. No-load losses run 8,760 hours a year whatever the load. Load losses grow with the load squared. Many secondary substation transformers average only 20 to 35% of their rating, so over a year their no-load losses often equal or exceed their load losses.\n\nEfficiency peaks where the two are equal. For a Tier 2 630 kVA unit that is at roughly a third of its rating.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ecodesign',
+          title: 'The Ecodesign limits',
+          teach: [
+            'Because Europe has millions of these units, the EU caps their losses. The Ecodesign Regulation for transformers, (EU) 548/2014, amended by 2019/1783, set limits in two steps: Tier 1 from July 2015 and Tier 2 from July 2021.\n\nFor a 630 kVA distribution transformer up to 24 kV, Tier 2 allows at most 540 W no-load and 4,600 W load losses; Tier 1 allowed 600 W and 6,500 W. The amendment added exceptions, for example where a Tier 2 unit would not fit an existing station at reasonable cost.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'capital',
+          title: 'Putting a price on losses',
+          teach: [
+            'Buyers go beyond the legal limit by putting a price on each kilowatt of loss: loss capitalisation. Offers are compared on total cost = price + A × P0 + B × Pk, with A and B in euros per kW. A is the value today of a kilowatt lost all year for the whole life. B is smaller, because load losses only run in full at full load: roughly A times the average load squared.\n\nPresent value and discount rate are explained in Cost engineering.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'amorphous',
+          title: 'What a saved kilowatt is worth',
+          teach: [
+            'With A at about €10,000 to €14,000 per kW (energy at €0.06 to €0.08 per kWh over 40 years at 4%), saving 300 W of no-load loss is worth €3,000 to €4,000: often more than the extra price of a better core.\n\nAn amorphous core, made of a thin glassy metal ribbon instead of grain-oriented steel, can cut no-load losses by more than half. It costs more, is heavier and somewhat noisier. Experts disagree on how far below Tier 2 it pays to go.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Two offers for a 630 kVA unit, both meeting Tier 2, both with 4.6 kW of load losses. Offer X: €14,000, no-load loss 0.54 kW (grain-oriented steel core). Offer Y: €16,500, no-load loss 0.25 kW (amorphous core). The operator uses A = €12,000 per kW and B = €2,000 per kW: then X comes to a total cost of about €29,700 and Y to about €28,700. If the energy price halves, and with it A and B, X comes to about €21,800 and Y to about €22,600.',
+            ask: 'Which offer do you pick, and what does that switch tell you about how to back the choice?',
+            reveal: 'Today Y wins by about €1,000: the extra €2,500 for the amorphous core is paid back by the lower no-load loss, which counts every hour of the year.\n\nAt half the energy price X wins. So the choice hangs on the energy price over the lifetime: record which price A and B are based on, and test the ranking both ways before you award.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'tenders',
+          title: 'Where tenders go wrong',
+          teach: [
+            'Typical failures: an award on purchase price alone, an A value nobody has updated since energy was cheap, or B set as high as A, which overvalues load losses. The grid operator buys the energy for its own grid losses, and that cost ends up in the regulated tariffs.\n\nA sharp question: “Which A and B do we use, what energy price and average load are they based on, and when did we last check them?”',
+          ],
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Two offers for a 630 kVA unit, both meeting Tier 2, both with 4.6 kW of load losses. Offer X: €14,000, no-load loss 0.54 kW (grain-oriented steel core). Offer Y: €16,500, no-load loss 0.25 kW (amorphous core). The operator uses A = €12,000 per kW and B = €2,000 per kW.',
-        ask: 'Which offer has the lower total cost, and does that change if energy prices halve, halving A and B?',
-        reveal: 'Total cost = price + A × P0 + B × Pk. X: 14,000 + 12,000 × 0.54 + 2,000 × 4.6 = 14,000 + 6,480 + 9,200 = €29,680. Y: 16,500 + 3,000 + 9,200 = €28,700. Y wins by about €1,000.\n\nWith A = €6,000 and B = €1,000: X = 14,000 + 3,240 + 4,600 = €21,840; Y = 16,500 + 1,500 + 4,600 = €22,600. Now X wins. The choice hangs on the energy price, so test the ranking both ways.',
-      },
       said: 'What engineers say: “On price alone the steel core wins. Put the losses in at our A and B and the amorphous one comes out cheaper.”',
       recall: [
         {
-          q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. How much energy does it lose in its core over one year of 8,760 hours, in kWh?',
-          number: 3390,
-          tolerance: 20,
-          unit: 'kWh',
-          hint: 'No-load losses run all year: multiply the loss in kW by the hours in a year.',
-          why: '0.387 × 8,760 ≈ 3,390 kWh, whatever the load.',
+          q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. Which statement about its yearly core loss is right?',
+          options: ['It is several thousand kWh, because the core loses energy 8,760 hours a year', 'It is a few hundred kWh, because the core loses mostly at the evening peak', 'It is zero in a station that carries no load', 'It halves in summer, when the load is lower'],
+          answer: 'It is several thousand kWh, because the core loses energy 8,760 hours a year',
+          hint: 'The core loses energy as long as the transformer is energised.',
+          why: 'No-load losses run 8,760 hours a year, whatever the load: 0.387 kW gives about 3,390 kWh a year.',
         },
         {
           q: 'The load current of a transformer doubles. What happens to its losses?',
@@ -200,6 +363,34 @@ export default {
           options: ['Tier 2 of the Ecodesign Regulation', 'Tier 1 of the Ecodesign Regulation', 'No limit, but a mandatory efficiency label', 'The operator’s own A and B values'],
           answer: 'Tier 2 of the Ecodesign Regulation',
           why: 'Tier 2 of Regulation 548/2014 (amended by 2019/1783) applies from 1 July 2021: for 630 kVA at most 540 W no-load and 4,600 W load losses.',
+        },
+        {
+          q: 'Put the steps of comparing two transformer offers in order.',
+          kind: 'order',
+          items: [
+            'Check that both offers meet the Tier 2 limits',
+            'Price the no-load loss with A and the load loss with B',
+            'Add both to the purchase price to get the total cost',
+            'Test the ranking again at a lower energy price',
+          ],
+          why: 'Tier 2 is the floor. The comparison is the price plus the capitalised losses, and because A and B depend on the energy price you test the ranking both ways.',
+        },
+        {
+          q: 'Which of these are typical mistakes when offers for transformers are compared? Tick all that apply.',
+          kind: 'all',
+          options: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much', 'Pricing the no-load loss over the 8,760 hours of a year', 'Testing the ranking at a second energy price'],
+          answers: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
+          why: 'A price-only award, an old A value and a B as high as A are the typical mistakes. Pricing the no-load loss over the whole year is correct, and testing the ranking at a second energy price is good practice.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A buyer wants to lower the A value because the energy price has dropped for a while this year. What is the best answer?',
+          kind: 'best',
+          options: ['Drop A and award on purchase price, because the energy price moves anyway', 'Lower A, because the losses cost less now and a lower A cuts the total cost', 'Base A on the expected price over the lifetime and test the choice at a high and a low price', 'Set B equal to A, so the swing in the energy price averages out'],
+          answer: 'Base A on the expected price over the lifetime and test the choice at a high and a low price',
+          close: 'Lower A, because the losses cost less now and a lower A cuts the total cost',
+          why: 'A is today’s value of a kilowatt lost for forty years, so one cheap year says little about it. Whoever moves A with this year’s price buys transformers that lose too much for decades. Test the ranking at a high and a low price.',
         },
       ],
       situation: {
@@ -232,28 +423,62 @@ export default {
           why: 'Current flowing from the homes back to the station raises the voltage along the cable by current × resistance; the far end gets the highest voltage.',
         },
       ],
-      teach: [
-        'Customers must get a voltage within the voltage band: 230 V ±10%, so 207 to 253 V (EN 50160; the basics are in The electricity grid). Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers are set to send out a bit more than 230 V, often about 240 V at no load.',
-        'An off-load tap changer moves that setting in 2.5% steps, about 6 V. When winter drop and summer rise are both large, one fixed setting may no longer fit: lower it for summer and the winter evening falls below 207 V.\n\nA regulated distribution transformer has an on-load tap changer of its own, often with electronic or vacuum switching, and adjusts the LV voltage automatically, several times a day. It costs more and adds parts that can fail. Dutch operators have run pilots and first series.',
-        'Inverters can help. With Q(U) control, an inverter absorbs reactive power, the part of AC current that swings back and forth without delivering energy, when the voltage gets high. That lowers the voltage through the reactance of the grid.\n\nThe catch: LV cables are mostly resistance, so reactive power helps much less there than on MV lines, and it adds current and losses. Many inverters simply switch off when the voltage stays above 253 V, which the customer sees as lost yield.',
-        'The options compete: a heavier or extra LV cable, a new station closer to the homes (shorter cables), a regulated transformer, inverter settings, or batteries. Each fixes a different part. Cable work lowers the resistance; a new station halves the distance; a regulated transformer moves the whole level but cannot fix a big difference between two cables on the same station.\n\nExperts argue whether regulated transformers are a cheap bridge or a costly detour before cable work that comes anyway.',
-        'Typical failures: a complaint about tripping inverters answered with a tap change that later causes low voltage in winter; measurements only at the station, not at the far end; one phase full of panels while the others are not.\n\nA sharp question: “What are the highest and lowest voltages at the far end, measured over a whole year, and on which phase?”',
+      parts: [
+        {
+          id: 'band',
+          title: 'The band and the voltage rise',
+          teach: [
+            'Customers must get a voltage within the voltage band: 230 V ±10%, so 207 to 253 V (EN 50160; the basics are in The electricity grid). Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers are set to send out a bit more than 230 V, often about 240 V at no load.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'taps',
+          title: 'Tap steps and regulated units',
+          teach: [
+            'An off-load tap changer moves that setting in 2.5% steps, about 6 V. When winter drop and summer rise are both large, one fixed setting may no longer fit: lower it for summer and the winter evening falls below 207 V.\n\nA regulated distribution transformer has an on-load tap changer of its own, often with electronic or vacuum switching, and adjusts the LV voltage automatically, several times a day. It costs more and adds parts that can fail. Dutch operators have run pilots and first series.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'inverters',
+          title: 'What inverters can do',
+          teach: [
+            'Inverters can help. With Q(U) control, an inverter absorbs reactive power, the part of AC current that swings back and forth without delivering energy, when the voltage gets high. That lowers the voltage through the reactance of the grid.\n\nThe catch: LV cables are mostly resistance, so reactive power helps much less there than on MV lines, and it adds current and losses. Many inverters simply switch off when the voltage stays above 253 V, which the customer sees as lost yield.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'remedies',
+          title: 'Competing remedies',
+          teach: [
+            'The options compete: a heavier or extra LV cable, a new station closer to the homes (shorter cables), a regulated transformer, inverter settings, or batteries. Each fixes a different part. Cable work lowers the resistance; a new station halves the distance; a regulated transformer moves the whole level but cannot fix a big difference between two cables on the same station.\n\nExperts argue whether regulated transformers are a cheap bridge or a costly detour before cable work that comes anyway.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'field',
+          title: 'Measure before you change a tap',
+          teach: [
+            'Typical failures: a complaint about tripping inverters answered with a tap change that later causes low voltage in winter; measurements only at the station, not at the far end; one phase full of panels while the others are not.\n\nA sharp question: “What are the highest and lowest voltages at the far end, measured over a whole year, and on which phase?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 630 kVA station feeds six LV cables. The transformer sends out 240 V with the tap in the middle. On a winter evening the longest cable drops 20 V towards its end; on a sunny June afternoon it rises 14 V. The band is 207 to 253 V; one tap step is about 6 V. The operator expects the winter drop on that cable to grow to 30 V once heat pumps arrive.',
+            ask: 'Does one tap step down solve the summer problem now, and does it still work after the heat pumps arrive?',
+            reveal: 'Now: in summer the end of the cable reaches 254 V, just above 253 V. One step down gives about 248 V in summer and 214 V in winter: both inside the band, so yes, for now.\n\nWith heat pumps the winter value falls to about 204 V, below 207 V, while stepping back up brings the summer problem back. The fixed tap is stuck between the two limits. Real options: a heavier cable or an extra station for that long cable, or a regulated transformer if the other cables show the same pattern.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 630 kVA station feeds six LV cables. The transformer sends out 240 V with the tap in the middle. On a winter evening the longest cable drops 20 V towards its end; on a sunny June afternoon it rises 14 V. The band is 207 to 253 V; one tap step is about 6 V. The operator expects the winter drop on that cable to grow to 30 V once heat pumps arrive.',
-        ask: 'Does one tap step down solve the summer problem now, and does it still work after the heat pumps arrive?',
-        reveal: 'Now: summer 240 + 14 = 254 V, just above 253 V. One step down: 234 + 14 = 248 V in summer and 234 − 20 = 214 V in winter. Both inside the band, so yes, for now.\n\nWith heat pumps: 234 − 30 = 204 V in winter, below 207 V, while stepping back up brings the summer problem back. The fixed tap is stuck between the two limits. Real options: a heavier cable or an extra station for that long cable, or a regulated transformer if the other cables show the same pattern.',
-      },
       said: 'What engineers say: “There’s no tap position left that works in both January and June. That cable needs work, or the station needs a regulated transformer.”',
       recall: [
         {
-          q: 'An LV cable section has a resistance of 0.03 Ω per conductor. Solar panels push 120 A back through it, balanced over the phases so the neutral carries no current. Roughly how much does the voltage rise over that section, in volts?',
-          number: 3.6,
-          tolerance: 0.2,
-          unit: 'V',
-          hint: 'The voltage change over a conductor is the current times its resistance.',
-          why: '120 × 0.03 = 3.6 V on each phase.',
+          q: 'Which two things set how much the voltage changes over a stretch of LV cable?',
+          options: ['The current and the resistance of the stretch', 'The transformer rating and the number of taps', 'The age of the cable and the type of insulation', 'The number of homes and the type of inverter'],
+          answer: 'The current and the resistance of the stretch',
+          hint: 'Think of current times resistance.',
+          why: 'The voltage change along a conductor is current times resistance: more current, or a longer and thinner cable, gives a bigger drop or rise.',
         },
         {
           q: 'To stop the summer voltage rise, the off-load tap changer of a station is set one step lower. What is the risk?',
@@ -272,6 +497,40 @@ export default {
           options: ['A summer voltage rise on the whole station', 'A winter voltage drop on the whole station', 'One long cable too high while the others are fine', 'A daily swing between summer rise and winter drop'],
           answer: 'One long cable too high while the others are fine',
           why: 'It moves the voltage of the whole station up or down; a difference between cables needs cable work or a new station.',
+        },
+        {
+          q: 'Match each remedy to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Heavier or extra LV cable', 'Lowers the resistance of the route'],
+            ['New station closer to the homes', 'Halves the distance, so shorter cables'],
+            ['Regulated transformer', 'Moves the voltage of the whole station automatically'],
+            ['Q(U) inverter setting', 'Absorbs reactive power when the voltage rises'],
+          ],
+          why: 'Each remedy fixes a different part: cable work lowers the resistance, a new station shortens the distance, a regulated transformer moves the whole level, and Q(U) control lets the inverters help.',
+        },
+        {
+          q: 'Which statements about voltage along an LV cable are true? Tick all that apply.',
+          kind: 'all',
+          options: ['The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable', 'In summer the far end has the lowest voltage of the street', 'The voltage band is 230 V ±20%', 'Transformers send out about 230 V at no load, with no margin'],
+          answers: ['The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable'],
+          why: 'On a winter evening current flows to the homes and the voltage drops; on a sunny afternoon feed-in raises it. The band is 230 V ±10%, and transformers send out about 240 V at no load to leave room for the drop.',
+        },
+        {
+          q: 'Inverters trip on one street. Which measurement helps most before anyone changes a tap?',
+          options: ['The voltage at the far end of the cables over a whole year, per phase', 'The voltage at the station busbar on one sunny afternoon', 'The nameplate rating of the inverters', 'The yearly energy use of the street'],
+          answer: 'The voltage at the far end of the cables over a whole year, per phase',
+          why: 'The tap setting holds all year, so you need the highest and lowest voltage at the far end over a whole year, and on which phase, before you move it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A colleague proposes putting all inverters on a long LV cable full of solar panels on Q(U) control instead of reinforcing the cable. What is the best reply?',
+          kind: 'best',
+          options: ['It damps part of the rise, but on LV cables reactive power helps little; check before dropping the reinforcement', 'Do it now and see after one summer whether the voltage stayed in the band', 'Don’t: inverters are not allowed to absorb reactive power at low voltage', 'Set the station’s tap changer two steps lower instead'],
+          answer: 'It damps part of the rise, but on LV cables reactive power helps little; check before dropping the reinforcement',
+          close: 'Do it now and see after one summer whether the voltage stayed in the band',
+          why: 'Q(U) helps a little, but LV cables are mostly resistance, so reactive power lowers the voltage there only a little and adds current and losses. Waiting a summer is possible, but without the numbers you do not know whether it is enough. Two tap steps lower pushes the winter evening below the band.',
         },
       ],
       situation: {
@@ -306,17 +565,52 @@ export default {
           why: 'Heat breaks down the cellulose paper around the windings; hotter means faster ageing.',
         },
       ],
-      teach: [
-        'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate (as in Reliability and asset strategy).',
-        'That is why a cool-running transformer can last 40 to 60 years, while one that runs hot for years can lose decades.\n\nThermal inertia helps: the oil and steel heat up slowly, with a time constant of about three hours, so a one-hour evening peak at 120% does little harm, while weeks at 120% do a lot. Engineers therefore look at the load profile, the load hour by hour over a day and a year, not only at the peak.',
-        'Heat pumps, electric cars and solar panels change that profile. Many secondary substations now run hotter, for longer, than they were designed for: on winter evenings and on sunny summer afternoons.\n\nExperts argue about how far you can push them. Some operators accept regular overloads to buy time until the grid is reinforced; others warn that this eats the remaining life of thousands of units at once, so failures later arrive in a wave.',
-        'For large substation transformers, the oil is a health check. Dissolved gas analysis (DGA) measures the gases dissolved in an oil sample.\n\nHydrogen points to partial discharge: tiny sparks inside the insulation that do not yet bridge it. Acetylene points to arcing, ethylene to overheating, and carbon monoxide to paper breaking down. The trend over time matters more than one value. Large transformers often have an online DGA monitor that samples every few hours.',
-        'Secondary substation transformers are different: there are tens of thousands of them, mostly hermetically sealed (closed airtight, with no opening to take oil from easily), so they are rarely sampled. Operators decide what to replace from age, measured load and failure data. Smart meters and station monitoring now give much better load data than a few years ago.\n\nTypical failure: a replacement list based on age alone. A sharp question: “How many hours a year did this unit run above its rating?”',
+      parts: [
+        {
+          id: 'paper',
+          title: 'Paper, heat and the hot spot',
+          teach: [
+            'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate (as in Reliability and asset strategy).',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'inertia',
+          title: 'Thermal inertia and the load profile',
+          teach: [
+            'That is why a cool-running transformer can last 40 to 60 years, while one that runs hot for years can lose decades.\n\nThermal inertia helps: the oil and steel heat up slowly, with a time constant of about three hours, so a one-hour evening peak at 120% does little harm, while weeks at 120% do a lot. Engineers therefore look at the load profile, the load hour by hour over a day and a year, not only at the peak.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'profile',
+          title: 'New loads, hotter stations',
+          teach: [
+            'Heat pumps, electric cars and solar panels change that profile. Many secondary substations now run hotter, for longer, than they were designed for: on winter evenings and on sunny summer afternoons.\n\nExperts argue about how far you can push them. Some operators accept regular overloads to buy time until the grid is reinforced; others warn that this eats the remaining life of thousands of units at once, so failures later arrive in a wave.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'oil',
+          title: 'The oil as a health check',
+          teach: [
+            'For large substation transformers, the oil is a health check. Dissolved gas analysis (DGA) measures the gases dissolved in an oil sample.\n\nHydrogen points to partial discharge: tiny sparks inside the insulation that do not yet bridge it. Acetylene points to arcing, ethylene to overheating, and carbon monoxide to paper breaking down. The trend over time matters more than one value. Large transformers often have an online DGA monitor that samples every few hours.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 150/10 kV transformer of 40 MVA shows a rising level of acetylene in its quarterly oil samples: from 0 to 3 to 9 ppm (parts per million) in a year. Acetylene means arcing inside.\n\nThe asset manager orders a monthly sample, an online monitor and an inspection of the on-load tap changer: it switches under load, and a leak from its own oil compartment into the main tank is a common source. The next outage window is planned within six weeks. Without DGA, the first sign might have been a failure taking out the whole substation.',
+          },
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'sealed',
+          title: 'Sealed units and what to ask',
+          teach: [
+            'Secondary substation transformers are different: there are tens of thousands of them, mostly hermetically sealed (closed airtight, with no opening to take oil from easily), so they are rarely sampled. Operators decide what to replace from age, measured load and failure data. Smart meters and station monitoring now give much better load data than a few years ago.\n\nTypical failure: a replacement list based on age alone. A sharp question: “How many hours a year did this unit run above its rating?”',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 150/10 kV transformer of 40 MVA shows a rising level of acetylene in its quarterly oil samples: from 0 to 3 to 9 ppm (parts per million) in a year. Acetylene means arcing inside.\n\nThe asset manager orders a monthly sample, an online monitor and an inspection of the on-load tap changer: it switches under load, and a leak from its own oil compartment into the main tank is a common source. The next outage window is planned within six weeks. Without DGA, the first sign might have been a failure taking out the whole substation.',
-      },
       said: 'What engineers say: “The DGA shows acetylene trending up. That’s arcing; we need to get inside before it lets go.”',
       recall: [
         {
@@ -344,6 +638,34 @@ export default {
           options: ['Their oil does not age, so sampling is not needed', 'Sampling them is forbidden by the regulator', 'There are tens of thousands, mostly sealed', 'They are dry-type units that hold no oil'],
           answer: 'There are tens of thousands, mostly sealed',
           why: 'Operators use age, load and failure data instead.',
+        },
+        {
+          q: 'Which of these make a secondary substation run hotter, for longer, than it was designed for? Tick all that apply.',
+          kind: 'all',
+          options: ['Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening', 'The slow warming of the oil and steel', 'A larger transformer fitted in the station'],
+          answers: ['Heat pumps on cold winter evenings', 'Solar panels feeding in on sunny summer afternoons', 'Electric cars charging in the evening'],
+          why: 'Heat pumps, solar panels and electric cars change the load profile, so stations run hotter for longer on winter evenings and sunny summer afternoons. The slow warming of the oil helps rather than hurts, and a larger transformer would run cooler, not hotter.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Insulation paper', 'Cellulose around the windings that heat slowly breaks down'],
+            ['Hot-spot temperature', 'The temperature at the hottest point of the winding'],
+            ['Thermal inertia', 'Oil and steel heat up slowly, in hours'],
+            ['Load profile', 'The load hour by hour over a day and a year'],
+          ],
+          why: 'The paper is the part that ages, and the hot spot sets the pace. Thermal inertia explains why a short peak does little harm, and the load profile is what engineers look at instead of the peak alone.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A grid operator wants to rank 30,000 sealed secondary substation transformers for replacement. Taking oil samples is not practical. What is the best basis for the ranking?',
+          kind: 'best',
+          options: ['Age, the hours above rating from measured load, and failure data of the same type', 'The age of the unit, since the oldest units fail first', 'The oil colour in the sight glass of the transformer', 'The year the substation was last painted'],
+          answer: 'Age, the hours above rating from measured load, and failure data of the same type',
+          close: 'The age of the unit, since the oldest units fail first',
+          why: 'Sealed units are rarely sampled, so operators decide from age, measured load and failure data. Age alone is the typical failure: it ignores how hot the unit has actually run.',
         },
       ],
       situation: {
@@ -377,26 +699,60 @@ export default {
           why: 'IEC 60076-7 allows loading above the rating as long as the hot spot, the top oil and the daily ageing stay within limits. A cold evening helps.',
         },
       ],
-      teach: [
-        'The nameplate rating is a continuous load at a reference ambient temperature, 20 °C on average for IEC transformers, at which the hot spot reaches 98 °C. Real load is never continuous: it follows the load profile, and the air is often colder.\n\nThe loading guide, IEC 60076-7, lets you go above the rating as long as you keep track of temperature and ageing. A cold winter evening is the easy case: cold air cools well, exactly when the heat-pump peak comes.',
-        'The guide uses the relative ageing rate: 1 at a 98 °C hot spot, doubling every 6 °C hotter and halving every 6 °C cooler. Add up rate × hours over a day and you get the loss of life in “normal hours”.\n\nSo 18 hours at 86 °C (rate 0.25) and 6 hours at 104 °C (rate 2) give 18 × 0.25 + 6 × 2 = 16.5 hours: less than 24. The hot evening is paid for by the cool night.',
-        'There are limits beyond ageing. For distribution transformers the guide gives, for normal cyclic loading, at most 1.5 times rated current, a 120 °C hot spot and a 105 °C top-oil temperature, the temperature of the oil at the top of the tank. For emergency loading, after a fault elsewhere, it allows up to 1.8 times rated current and a 140 °C hot spot, for a limited time.\n\nAbove about 140 °C, gas bubbles can form in the paper and oil and cause a breakdown at once.',
-        'To use this you need data: the load per quarter of an hour, the ambient temperature, ideally the top-oil temperature. Station monitoring and smart meters now give this for many secondary substations. A thermal model, like the one in the figure of How a transformer works, turns load into hot spot and ageing.\n\nExperts argue about margins: how sure are we of the measured load, of the cooling of a kiosk in a hot summer, of the real state of 40-year-old paper?',
-        'Typical failures: judging a station by its peak alone; using the rating at 20 °C on a 32 °C summer day in a sunny kiosk; forgetting that a long solar peak in warm air is harder than a short winter peak.\n\nA sharp question: “How many hours last year was the hot spot above 98 °C, and how much life did that use?”',
+      parts: [
+        {
+          id: 'rating',
+          title: 'Rating and the loading guide',
+          teach: [
+            'The nameplate rating is a continuous load at a reference ambient temperature, 20 °C on average for IEC transformers, at which the hot spot reaches 98 °C. Real load is never continuous: it follows the load profile, and the air is often colder.\n\nThe loading guide, IEC 60076-7, lets you go above the rating as long as you keep track of temperature and ageing. A cold winter evening is the easy case: cold air cools well, exactly when the heat-pump peak comes.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'rate',
+          title: 'The relative ageing rate',
+          teach: [
+            'The guide uses the relative ageing rate: 1 at a 98 °C hot spot, doubling every 6 °C hotter and halving every 6 °C cooler. Add up rate × hours over a day and you get the loss of life in “normal hours”.\n\nA day with a hot evening and a long cool night can use less than 24 normal hours: the hot evening is paid for by the cool night. A day that stays hot for long uses more than 24.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 400 kVA station feeds a street where heat pumps arrived. Monitoring shows 4 hours a day at a 110 °C hot spot on cold evenings and 20 hours at about 80 °C.\n\nAt 110 °C ageing runs about four times as fast as at 98 °C; at 80 °C about an eighth. Together that is roughly 18 normal hours of life for the day, under 24. The hot spot stays under 120 °C, so the planner leaves the unit in and puts the station on the list for a 630 kVA unit in two years.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'limits',
+          title: 'Limits beyond ageing',
+          teach: [
+            'There are limits beyond ageing. For distribution transformers the guide gives, for normal cyclic loading, at most 1.5 times rated current, a 120 °C hot spot and a 105 °C top-oil temperature, the temperature of the oil at the top of the tank. For emergency loading, after a fault elsewhere, it allows up to 1.8 times rated current and a 140 °C hot spot, for a limited time.\n\nAbove about 140 °C, gas bubbles can form in the paper and oil and cause a breakdown at once.',
+          ],
+          ask: ['r1', 'r3', 'r4'],
+        },
+        {
+          id: 'data',
+          title: 'The data you need',
+          teach: [
+            'To use this you need data: the load per quarter of an hour, the ambient temperature, ideally the top-oil temperature. Station monitoring and smart meters now give this for many secondary substations. A thermal model, like the one in the figure of How a transformer works, turns load into hot spot and ageing.\n\nExperts argue about margins: how sure are we of the measured load, of the cooling of a kiosk in a hot summer, of the real state of 40-year-old paper?',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'traps',
+          title: 'Typical failures',
+          teach: [
+            'Typical failures: judging a station by its peak alone; using the rating at 20 °C on a 32 °C summer day in a sunny kiosk; forgetting that a long solar peak in warm air is harder than a short winter peak.\n\nA sharp question: “How many hours last year was the hot spot above 98 °C, and how much life did that use?”',
+          ],
+          ask: ['r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 400 kVA station feeds a street where heat pumps arrived. Monitoring shows 4 hours a day at a 110 °C hot spot on cold evenings and 20 hours at about 80 °C.\n\nAgeing: 110 °C is 12 °C above 98 °C, so rate 2 × 2 = 4; 80 °C is 18 °C below, so rate 1/8 = 0.125. Day total: 4 × 4 + 20 × 0.125 = 16 + 2.5 = 18.5 normal hours, under 24. The hot spot stays under 120 °C, so the planner leaves the unit in and puts the station on the list for a 630 kVA unit in two years.',
-      },
       said: 'What engineers say: “It peaks at 115%, but only for three hours on cold evenings. On ageing it’s fine; watch it in a summer heatwave.”',
       recall: [
         {
-          q: 'Using the 6 °C rule, a transformer runs 3 hours at a 116 °C hot spot (ageing rate 8) and 21 hours at 80 °C (ageing rate 0.125). How many normal hours of life does that day use?',
-          number: 26.6,
-          tolerance: 0.2,
-          unit: 'h',
-          hint: 'Multiply each period’s hours by its ageing rate, then add the two results.',
-          why: '3 × 8 + 21 × 0.125 = 24 + 2.625 ≈ 26.6 hours: a bit more than one normal day.',
+          q: 'A transformer runs a few hours a day at a hot spot well above 98 °C and the rest of the day well below it. How do you judge that day?',
+          options: ['Add up, per period, the ageing rate times its hours, and compare the total with 24 normal hours', 'Take the highest hot spot of the day and use its ageing rate for the whole day', 'Average the two temperatures and ignore the hours', 'Read the top-oil temperature at noon and use that for the day'],
+          answer: 'Add up, per period, the ageing rate times its hours, and compare the total with 24 normal hours',
+          hint: 'Each period counts for its own hours.',
+          why: 'The guide sums rate × hours per period. A short hot period can be paid for by a long cool one, so the day total can end below or above 24 normal hours.',
         },
         {
           q: 'What is the hot-spot limit in IEC 60076-7 for normal cyclic loading of a distribution transformer?',
@@ -415,6 +771,40 @@ export default {
           options: ['Gas bubbles can form and cause a breakdown', 'The tap changer locks itself in its current position', 'The no-load losses rise permanently', 'The oil turns thick and stops flowing to the fins'],
           answer: 'Gas bubbles can form and cause a breakdown',
           why: 'At these temperatures moisture in the paper can form gas bubbles, which weaken the insulation at once.',
+        },
+        {
+          q: 'Match each value of the loading guide to what it stands for.',
+          kind: 'match',
+          pairs: [
+            ['98 °C hot spot', 'Design value at rated load, ageing rate 1'],
+            ['120 °C hot spot', 'Limit for normal cyclic loading'],
+            ['1.8 times rated current', 'Upper limit for emergency loading'],
+            ['140 °C hot spot', 'Gas bubbles can form and cause a breakdown'],
+          ],
+          why: 'The 98 °C is the design point, 120 °C the normal limit for distribution transformers, 1.8 times rated current the emergency ceiling, and about 140 °C is where bubbles in paper and oil can cause a breakdown at once.',
+        },
+        {
+          q: 'Which statements about transformer rating and loading are true? Tick all that apply.',
+          kind: 'all',
+          options: ['The nameplate rating is a continuous load at a reference ambient temperature', 'A cold winter evening is the easy case for loading above the rating', 'Any load above the rating ruins the transformer at once', 'The loading guide lets you exceed the rating while you keep track of temperature and ageing', 'The rating already includes the extra heat of a long summer peak'],
+          answers: ['The nameplate rating is a continuous load at a reference ambient temperature', 'A cold winter evening is the easy case for loading above the rating', 'The loading guide lets you exceed the rating while you keep track of temperature and ageing'],
+          why: 'The rating is a continuous load at a reference temperature, and real load is lower most of the time and the air is often colder. The guide allows going above it while you track temperature and ageing, so an overload is not a sudden failure.',
+        },
+        {
+          q: 'Which data do you need to turn a load profile into hot spot and ageing?',
+          options: ['The load per quarter of an hour and the ambient temperature, ideally also the top-oil temperature', 'The purchase price and the year of manufacture of the transformer', 'The number of customers on the station and their main fuses', 'The vector group and the short-circuit impedance on the nameplate'],
+          answer: 'The load per quarter of an hour and the ambient temperature, ideally also the top-oil temperature',
+          why: 'A thermal model needs the load per quarter of an hour, the ambient temperature and ideally the top-oil temperature. Station monitoring and smart meters now give this for many stations.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A planner wants to replace at once a 400 kVA station that peaks at 125% on cold evenings. What is the best first question?',
+          kind: 'best',
+          options: ['How old is the transformer, and when was it last inspected?', 'Which 630 kVA transformer can be delivered fastest?', 'Can the tap changer go one step up, so the current drops?', 'How long does that peak last, and what does the hotspot do then, measured over a whole year?'],
+          answer: 'How long does that peak last, and what does the hotspot do then, measured over a whole year?',
+          close: 'How old is the transformer, and when was it last inspected?',
+          why: 'A short peak on a cold evening can sit well within the loading guide; what matters is how long it lasts and what the hotspot and ageing do. Age counts, but does not say whether this peak does harm. A tap step changes the voltage, not the load.',
         },
       ],
       situation: {
@@ -448,19 +838,54 @@ export default {
           why: 'Ethylene points to overheating, carbon monoxide to paper; little acetylene argues against arcing.',
         },
       ],
-      teach: [
-        'The ageing lesson named the gases. A key gas is the gas that points to one kind of fault: hydrogen to partial discharge, methane and ethane to low-temperature overheating, ethylene to hotter overheating, acetylene to arcing, carbon monoxide and carbon dioxide to heated paper.\n\nOne value says little. IEC 60599 and IEEE C57.104 look at three things: levels against typical values for that type of transformer, ratios between gases, and the rate of change, how fast a gas grows between samples.',
-        'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 120, 260 and 20 ppm give 30%, 65% and 5%: mostly ethylene, little acetylene, the zone of hot thermal faults, T3.',
-        'Oil tells you less about the paper, which cannot be sampled without opening the unit. Furan analysis measures furans, compounds that only form when paper breaks down. They correlate with the degree of polymerisation (DP), the length of the cellulose chains: around 1,000 to 1,200 for new paper, around 200 near end of life, when paper turns brittle and can tear under the forces of a short circuit.\n\nMoisture in the paper speeds up ageing several times and lowers its breakdown strength.',
-        'In practice, large transformers are sampled once or twice a year, with online monitors on critical units. The lab report gives levels; the asset engineer reads trends together with the history, the load and recent events, such as a nearby short circuit or a tap-changer service.\n\nA common trap: an on-load tap changer whose own oil leaks into the main tank, so normal switching gases look like an internal arc. Oil analysis for gearboxes and hydraulics is in Maintenance.',
-        'Experts argue about thresholds: the IEEE and IEC values are generic, and operators with large fleets set their own from statistics. Another debate: when does a rising gas justify taking a 150/10 kV transformer out of service, with all the switching and risk that brings?\n\nA sharp question: “Is this a high level or a fast rise? What changed between the last two samples?”',
+      parts: [
+        {
+          id: 'gases',
+          title: 'Key gases and three checks',
+          teach: [
+            'The ageing lesson named the gases. A key gas is the gas that points to one kind of fault: hydrogen to partial discharge, methane and ethane to low-temperature overheating, ethylene to hotter overheating, acetylene to arcing, carbon monoxide and carbon dioxide to heated paper.\n\nOne value says little. IEC 60599 and IEEE C57.104 look at three things: levels against typical values for that type of transformer, ratios between gases, and the rate of change, how fast a gas grows between samples.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'duval',
+          title: 'The Duval triangle',
+          teach: [
+            'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 300, 190 and 10 ppm give 60%, 38% and 2%: little acetylene, a moderate share of ethylene: zone T2, overheating from 300 to 700 °C.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'paper',
+          title: 'Furans and the paper',
+          teach: [
+            'Oil tells you less about the paper, which cannot be sampled without opening the unit. Furan analysis measures furans, compounds that only form when paper breaks down. They correlate with the degree of polymerisation (DP), the length of the cellulose chains: around 1,000 to 1,200 for new paper, around 200 near end of life, when paper turns brittle and can tear under the forces of a short circuit.\n\nMoisture in the paper speeds up ageing several times and lowers its breakdown strength.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'practice',
+          title: 'Sampling in practice',
+          teach: [
+            'In practice, large transformers are sampled once or twice a year, with online monitors on critical units. The lab report gives levels; the asset engineer reads trends together with the history, the load and recent events, such as a nearby short circuit or a tap-changer service.\n\nA common trap: an on-load tap changer whose own oil leaks into the main tank, so normal switching gases look like an internal arc. Oil analysis for gearboxes and hydraulics is in Maintenance.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'debate',
+          title: 'Thresholds and sharp questions',
+          teach: [
+            'Experts argue about thresholds: the IEEE and IEC values are generic, and operators with large fleets set their own from statistics. Another debate: when does a rising gas justify taking a 150/10 kV transformer out of service, with all the switching and risk that brings?\n\nA sharp question: “Is this a high level or a fast rise? What changed between the last two samples?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500. In the Duval triangle the latest sample is 30% methane, 65% ethylene and 5% acetylene.',
+            ask: 'What kind of fault does the triangle point to, how urgent is it, and what would you do next?',
+            reveal: 'Mostly ethylene and little acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew from 150 to 260 ppm in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500.',
-        ask: 'What kind of fault does the triangle point to, how urgent is it, and what would you do next?',
-        reveal: 'Shares now: 120, 260 and 20 out of 400 ppm, so 30% methane, 65% ethylene, 5% acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew about 70% in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
-      },
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
@@ -470,12 +895,11 @@ export default {
           why: 'Mostly ethylene with little acetylene is the zone of hot thermal faults, T3; arcing would show a large share of acetylene.',
         },
         {
-          q: 'Acetylene rises from 2 to 8 ppm over two months. What is the rate of change, in ppm per month?',
-          number: 3,
-          tolerance: 0.2,
-          unit: 'ppm/month',
-          hint: 'Take the rise between the two samples and divide it by the months between them.',
-          why: '(8 − 2) / 2 = 3 ppm per month: a fast rise for acetylene, which calls for action.',
+          q: 'Acetylene in a transformer’s oil rises from 2 to 8 ppm over two months. How do you judge that?',
+          options: ['As a fast rise for acetylene, which calls for action even though the level is still low', 'As normal, because 8 ppm is under the alarm level', 'As a sampling error, because levels cannot rise that fast', 'As ageing paper, because acetylene comes from cellulose'],
+          answer: 'As a fast rise for acetylene, which calls for action even though the level is still low',
+          hint: 'Think about how fast it rises, not only how high it is.',
+          why: 'The rate of change matters as much as the level: a fourfold rise in two months shows an active fault, and acetylene points to arcing.',
         },
         {
           q: 'For a 35-year-old transformer the owner wants to estimate the remaining life from an oil analysis. What does the furan result tell them?',
@@ -488,6 +912,38 @@ export default {
           options: ['Labs often mix up samples of different units', 'Gas levels fall by themselves after sampling', 'A fast rise shows a fault that is active now', 'IEC 60599 forbids using a single sample'],
           answer: 'A fast rise shows a fault that is active now',
           why: 'Normal levels differ per unit and type; a fast rise shows a process that is going on now.',
+        },
+        {
+          q: 'Match each gas in the oil to what it points to.',
+          kind: 'match',
+          pairs: [
+            ['Hydrogen', 'Partial discharge, tiny sparks in the insulation'],
+            ['Methane and ethane', 'Overheating at a low temperature'],
+            ['Ethylene', 'Overheating at a higher temperature'],
+            ['Carbon monoxide and dioxide', 'Heated paper'],
+          ],
+          why: 'Each key gas points to one kind of fault, so the mix of gases tells you what is going on. Acetylene, for arcing, completes the set.',
+        },
+        {
+          q: 'Put the steps in order for a transformer whose gas level is rising.',
+          kind: 'order',
+          items: [
+            'Compare the levels with typical values and the trend between samples',
+            'Plot the gas shares in the Duval triangle to see the fault type',
+            'Check recent events, such as a nearby short circuit or tap-changer service',
+            'Decide on monthly sampling, an online monitor or an inspection',
+          ],
+          why: 'One value says little: you read levels and trend first, then the type of fault, then the history that might explain it, and only then decide what to do.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A 40-year-old transformer has clean gas values, but the furan analysis points to a DP of about 250. What is the best conclusion for the asset manager?',
+          kind: 'best',
+          options: ['Keep sampling once a year: without rising gases nothing is wrong yet', 'The paper is nearly worn out: plan replacement and limit heavy loading, because a short circuit can tear the brittle paper', 'Dry the oil, and the paper will recover by itself', 'Rely on the Duval triangle, because furans say little about remaining life'],
+          answer: 'The paper is nearly worn out: plan replacement and limit heavy loading, because a short circuit can tear the brittle paper',
+          close: 'Keep sampling once a year: without rising gases nothing is wrong yet',
+          why: 'A DP around 250 is close to the end, around 200, where paper turns brittle. Gases speak about active faults, not about how far the paper has broken down. Drying the oil slows ageing, but does not make the chains in the paper long again.',
         },
       ],
       situation: {
@@ -521,19 +977,54 @@ export default {
           why: '60 / 12,000 = 0.005, so 0.5% a year.',
         },
       ],
-      teach: [
-        'For a fleet of thousands of secondary substation transformers, nobody can test every unit. A health index, the score defined in Reliability and asset strategy, combines what you do know: age, measured loading and loss of life, type and manufacturer, inspection findings such as leaks and rust, and the failure history of the same type.\n\nIt answers one question: which units are most likely to fail soon? The consequence, how many customers or which hospital, is a separate input; together they give risk (see risk in euros in that module).',
-        'A simple index gives each input a score and a weight. Age 8 out of 10, loading 6, condition 3, with weights of 40%, 30% and 30%: 0.4 × 8 + 0.3 × 6 + 0.3 × 3 = 5.9.\n\nThat number means nothing until you calibrate it: check against real failures whether units with high scores did fail more often. Calibration turns a score into a probability of failure per year. Without it, an index is opinion with decimals.',
-        'In Great Britain all distribution operators use CNAIM, a common methodology set by the regulator Ofgem, to compute health, probability of failure and monetised risk per asset. Dutch operators each have their own methods within their asset management system under NTA 8120, the Dutch asset management standard for grid operators.\n\nThe Dutch outage registration Nestor, kept by the grid operators together, gives fleet-wide failure numbers to calibrate against.',
-        'The index drives choices beyond replace or keep. A swap: exchange a heavily loaded unit and a lightly loaded one between two stations, so the old one gets an easy life. Upsizing during reinforcement: where a street needs capacity anyway, replace the oldest units first. Refurbishing: dry or regenerate the oil, replace gaskets.\n\nFor sealed distribution units refurbishing is rare; for large substation transformers it can add years.',
-        'Experts argue about data: many units have no load data from before smart meters, inspection records are free text, and failure causes are coded inconsistently. A detailed index on bad data gives false precision.\n\nTypical failure: a fine dashboard that ranks units by age with extra steps. A sharp question: “If we took age out of the index, would the ranking still predict last year’s failures?”',
+      parts: [
+        {
+          id: 'index',
+          title: 'What a health index does',
+          teach: [
+            'For a fleet of thousands of secondary substation transformers, nobody can test every unit. A health index, the score defined in Reliability and asset strategy, combines what you do know: age, measured loading and loss of life, type and manufacturer, inspection findings such as leaks and rust, and the failure history of the same type.\n\nIt answers one question: which units are most likely to fail soon? The consequence, how many customers or which hospital, is a separate input; together they give risk (see risk in euros in that module).',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'score',
+          title: 'Scoring and calibrating',
+          teach: [
+            'A simple index gives each input a score and a weight. Age 8 out of 10, loading 6 and condition 3, weighted 40%, 30% and 30%, give a score of about 6.\n\nThat number means nothing until you calibrate it: check against real failures whether units with high scores did fail more often. Calibration turns a score into a probability of failure per year. Without it, an index is opinion with decimals.',
+          ],
+          ask: ['r2', 'r1'],
+        },
+        {
+          id: 'methods',
+          title: 'CNAIM, NTA 8120 and Nestor',
+          teach: [
+            'In Great Britain all distribution operators use CNAIM, a common methodology set by the regulator Ofgem, to compute health, probability of failure and monetised risk per asset. Dutch operators each have their own methods within their asset management system under NTA 8120, the Dutch asset management standard for grid operators.\n\nThe Dutch outage registration Nestor, kept by the grid operators together, gives fleet-wide failure numbers to calibrate against.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'choices',
+          title: 'Beyond replace or keep',
+          teach: [
+            'The index drives choices beyond replace or keep. A swap: exchange a heavily loaded unit and a lightly loaded one between two stations, so the old one gets an easy life. Upsizing during reinforcement: where a street needs capacity anyway, replace the oldest units first. Refurbishing: dry or regenerate the oil, replace gaskets.\n\nFor sealed distribution units refurbishing is rare; for large substation transformers it can add years.',
+          ],
+          ask: ['r3', 'r5'],
+        },
+        {
+          id: 'data',
+          title: 'Data debates and failures',
+          teach: [
+            'Experts argue about data: many units have no load data from before smart meters, inspection records are free text, and failure causes are coded inconsistently. A detailed index on bad data gives false precision.\n\nTypical failure: a fine dashboard that ranks units by age with extra steps. A sharp question: “If we took age out of the index, would the ranking still predict last year’s failures?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The budget allows 150 replacements this year from a fleet of 12,000. The index lists 400 units scoring above 7. Of those, 120 sit in streets that need reinforcement within three years anyway; 90 are lightly loaded units of a type with a known gasket problem; the rest are old but lightly loaded, with clean inspection records.',
+            ask: 'How would you fill the 150 places, and what would you check about the index first?',
+            reveal: 'First check calibration: did units above 7 actually fail more over the past five years? If yes, start with the 120 in reinforcement streets, replaced by bigger units, which solves capacity and condition at once. The 90 with the gasket problem may need a cheaper fix: a gasket campaign, not new transformers.\n\nThat leaves 30 places for the highest-risk old units, ranked by consequence, such as units feeding care homes. The old, lightly loaded, clean units can wait: age alone is weak evidence.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The budget allows 150 replacements this year from a fleet of 12,000. The index lists 400 units scoring above 7. Of those, 120 sit in streets that need reinforcement within three years anyway; 90 are lightly loaded units of a type with a known gasket problem; the rest are old but lightly loaded, with clean inspection records.',
-        ask: 'How would you fill the 150 places, and what would you check about the index first?',
-        reveal: 'First check calibration: did units above 7 actually fail more over the past five years? If yes, start with the 120 in reinforcement streets, replaced by bigger units, which solves capacity and condition at once. The 90 with the gasket problem may need a cheaper fix: a gasket campaign, not new transformers.\n\nThat leaves 30 places for the highest-risk old units, ranked by consequence, such as units feeding care homes. The old, lightly loaded, clean units can wait: age alone is weak evidence.',
-      },
       said: 'What engineers say: “The index says replace 400. Half of those are just old. Show me the ones that are old, hot and have a history.”',
       recall: [
         {
@@ -543,12 +1034,11 @@ export default {
           why: 'An index that only orders units by age adds nothing. If the ranking still predicts real failures without age, the other inputs carry information.',
         },
         {
-          q: 'A fleet of 8,000 transformers has 36 failures in a year. What is the failure rate, in % per transformer per year?',
-          number: 0.45,
-          tolerance: 0.02,
-          unit: '%',
-          hint: 'Divide the failures by the number of units, then multiply by a hundred for a percentage.',
-          why: '36 / 8,000 = 0.0045, so 0.45% a year.',
+          q: 'A fleet of 8,000 transformers has 36 failures in a year. How do you express the failure rate so it compares with another fleet?',
+          options: ['As a share of the units per year, about half a percent', 'As the number of failures per year, 36', 'As the number of units per failure, 8,000', 'As the share of failures caused by age'],
+          answer: 'As a share of the units per year, about half a percent',
+          hint: 'Compare the failures with the number of units.',
+          why: '36 of 8,000 is about 0.45% a year. A rate per unit and per year compares fleets of different size, a plain count does not.',
         },
         {
           q: 'A health index score from 0 to 100 says little by itself about how often a station fails. What turns it into a probability of failure?',
@@ -561,6 +1051,40 @@ export default {
           options: ['Replacing both units with one larger unit', 'Selling the old unit back to its manufacturer', 'Switching both stations onto one shared ring', 'Exchanging them so the old one runs cooler'],
           answer: 'Exchanging them so the old one runs cooler',
           why: 'The old unit moves to the light load and ages slowly; the younger one takes the heavy load.',
+        },
+        {
+          q: 'Match each name to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Health index', 'Score that ranks which units are most likely to fail soon'],
+            ['CNAIM', 'British method for health, failure probability and monetised risk'],
+            ['NTA 8120', 'Dutch standard for asset management of grid operators'],
+            ['Nestor', 'Outage registration the Dutch operators keep together'],
+          ],
+          why: 'The index ranks units, CNAIM is the common British way to compute it, NTA 8120 frames asset management in the Netherlands, and Nestor gives the fleet-wide failure numbers to calibrate against.',
+        },
+        {
+          q: 'Which of these are ways to use the index beyond replace or keep? Tick all that apply.',
+          kind: 'all',
+          options: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets', 'Ordering a new unit for a score above 5', 'Dropping the load data, because the index already has age'],
+          answers: ['Swapping a heavily loaded unit with a lightly loaded one', 'Replacing the oldest units first where a street needs reinforcement anyway', 'Refurbishing a large substation transformer: drying the oil and renewing gaskets'],
+          why: 'A swap, replacing the oldest units during reinforcement and refurbishing large units are all uses of the index beyond replace or keep. Ordering on a score without calibration, or dropping the load data, would weaken the index.',
+        },
+        {
+          q: 'A very detailed health index is built on patchy data. What is the typical risk?',
+          options: ['False precision: scores with decimals that say more than the data support', 'The ranking puts the youngest units first', 'The index cannot be calibrated against failures', 'The index is rejected by the Dutch asset management standard'],
+          answer: 'False precision: scores with decimals that say more than the data support',
+          why: 'Many units have no load data from before smart meters and failure causes are coded inconsistently, so a detailed index on bad data gives false precision.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A grid operator wants to calibrate its health index, but sees only a few failures a year per transformer type. What is the best source to add?',
+          kind: 'best',
+          options: ['Adopt the British CNAIM method, along with its British weights', 'Give age more weight, so no failures are needed', 'Ask the manufacturer for a failure probability per type', 'The shared failure figures from Nestor, across the whole Dutch fleet'],
+          answer: 'The shared failure figures from Nestor, across the whole Dutch fleet',
+          close: 'Adopt the British CNAIM method, along with its British weights',
+          why: 'Nestor pools the failures of all Dutch grid operators, so there are enough cases to calibrate against. CNAIM is a sound method, but weights from another country and grid do not replace your own calibration. Giving age more weight turns the index into an age list.',
         },
       ],
       situation: {
@@ -594,26 +1118,60 @@ export default {
           why: 'Joints are made by hand in the field; workmanship, moisture and ground movement make them the weak spot.',
         },
       ],
-      teach: [
-        'In the Netherlands almost all MV and LV power runs through underground cables. Two MV cable families dominate. The older one is PILC: paper-insulated, lead-covered cable, with oil-soaked paper around the conductors, a lead sheath against moisture and steel armour against damage. Much of it has been in the ground for 40 to 60 years and still works well.\n\nSince the 1980s and 1990s, new cables are mostly XLPE: cross-linked polyethylene, a tough plastic insulation that is lighter, dry and easier to work with.',
-        'LV cables went the same way: old networks have paper-insulated cables, newer ones plastic insulation with aluminium conductors.\n\nCable comes on drums of a few hundred metres up to about a kilometre, so a longer route needs joints, hand-made connections that link one cable length to the next. At each end, a termination connects the cable to the switchgear (the switches in the station) or transformer and controls the electric field where the cable’s insulation stops.',
-        'Joints are the weak spot. They are made by hand, in a trench, often in the rain. Poor workmanship, moisture and ground settlement that pulls on the cable all lead to failures, sometimes years later.\n\nA transition joint, between old paper cable and new XLPE, is especially sensitive, because oil-soaked paper and dry plastic need different materials. A good MV joint takes a trained jointer several hours.',
-        'Other causes: digging damage is the most common external cause. Overloading heats a cable and speeds up ageing. Early XLPE cables can suffer from water treeing: tiny tree-shaped channels that grow in the insulation where moisture gets in, until it breaks down.\n\nOn site you see a tent over the trench, a jointer heating shrink sleeves, plastic tubes that shrink tight around the joint, with a torch, and often a test van that checks the cable before it goes back into service.',
-        'Experts argue about replacement: replace old PILC routes before they fail, or run them until the failure data say otherwise? Some operators measure partial discharge, tiny sparks inside the insulation, on cables to decide (more in Testing cables before they fail).\n\nTypical failure: a joint made in a wet trench under time pressure. A sharp question: “Who made the joints that failed, under what conditions, and do we record that?”',
+      parts: [
+        {
+          id: 'families',
+          title: 'PILC and XLPE cables',
+          teach: [
+            'In the Netherlands almost all MV and LV power runs through underground cables. Two MV cable families dominate. The older one is PILC: paper-insulated, lead-covered cable, with oil-soaked paper around the conductors, a lead sheath against moisture and steel armour against damage. Much of it has been in the ground for 40 to 60 years and still works well.\n\nSince the 1980s and 1990s, new cables are mostly XLPE: cross-linked polyethylene, a tough plastic insulation that is lighter, dry and easier to work with.',
+          ],
+          ask: ['r4', 'r1'],
+        },
+        {
+          id: 'joints',
+          title: 'Drums, joints and terminations',
+          teach: [
+            'LV cables went the same way: old networks have paper-insulated cables, newer ones plastic insulation with aluminium conductors.\n\nCable comes on drums of a few hundred metres up to about a kilometre, so a longer route needs joints, hand-made connections that link one cable length to the next. At each end, a termination connects the cable to the switchgear (the switches in the station) or transformer and controls the electric field where the cable’s insulation stops.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A new 10 kV connection needs a 2.4 km cable route. The cable comes on drums of 600 m, so it needs 4 lengths and 3 joints, plus a termination at each end. At the old end, the new XLPE cable meets an existing PILC cable, so one of those joints is a transition joint.\n\nThe work preparer plans a jointer with a valid certificate for transition joints, and a dry, covered trench, because a moist transition joint is a classic failure a few years later.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'weak',
+          title: 'Why joints are the weak spot',
+          teach: [
+            'Joints are the weak spot. They are made by hand, in a trench, often in the rain. Poor workmanship, moisture and ground settlement that pulls on the cable all lead to failures, sometimes years later.\n\nA transition joint, between old paper cable and new XLPE, is especially sensitive, because oil-soaked paper and dry plastic need different materials. A good MV joint takes a trained jointer several hours.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'causes',
+          title: 'Other causes of failure',
+          teach: [
+            'Other causes: digging damage is the most common external cause. Overloading heats a cable and speeds up ageing. Early XLPE cables can suffer from water treeing: tiny tree-shaped channels that grow in the insulation where moisture gets in, until it breaks down.\n\nOn site you see a tent over the trench, a jointer heating shrink sleeves, plastic tubes that shrink tight around the joint, with a torch, and often a test van that checks the cable before it goes back into service.',
+          ],
+          ask: ['r5', 'r2'],
+        },
+        {
+          id: 'debate',
+          title: 'Replace early or run on',
+          teach: [
+            'Experts argue about replacement: replace old PILC routes before they fail, or run them until the failure data say otherwise? Some operators measure partial discharge, tiny sparks inside the insulation, on cables to decide (more in Testing cables before they fail).\n\nTypical failure: a joint made in a wet trench under time pressure. A sharp question: “Who made the joints that failed, under what conditions, and do we record that?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A new 10 kV connection needs a 2.4 km cable route. The cable comes on drums of 600 m, so it needs 4 lengths and 3 joints, plus a termination at each end. At the old end, the new XLPE cable meets an existing PILC cable, so one of those joints is a transition joint.\n\nThe work preparer plans a jointer with a valid certificate for transition joints, and a dry, covered trench, because a moist transition joint is a classic failure a few years later.',
-      },
       said: 'What engineers say: “It’s PILC to XLPE there, so you need a transition joint. Make sure someone qualified does it.”',
       recall: [
         {
-          q: 'A cable route is 3 km and the cable comes on drums of 500 m. How many joints are needed between the lengths (not counting the terminations at the ends)?',
-          number: 5,
-          tolerance: 0.5,
-          unit: 'joints',
-          hint: 'Divide the route by the drum length to get the number of lengths; joints sit only between lengths.',
-          why: '3,000 / 500 = 6 lengths, so 5 joints between them.',
+          q: 'A long cable route comes on drums of a few hundred metres. What does that mean for the work?',
+          options: ['One joint between each pair of lengths, plus a termination at each end', 'One joint per drum, and none at the ends', 'No joints, because the cable is laid in one piece', 'A transition joint wherever a new drum starts'],
+          answer: 'One joint between each pair of lengths, plus a termination at each end',
+          hint: 'Count the places where one length ends and the next begins.',
+          why: 'Joints sit only between lengths, so a route of N lengths has N − 1 joints, plus a termination at each end. The joints are where most failures start.',
         },
         {
           q: 'What is PILC cable?',
@@ -632,6 +1190,40 @@ export default {
           options: ['They carry more current than other joints', 'They join two different cable types', 'They are used mostly in old LV networks', 'They are made in a factory, not on site'],
           answer: 'They join two different cable types',
           why: 'Joining paper-insulated and XLPE cable needs different materials, extra skill and care.',
+        },
+        {
+          q: 'Match each cable term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['PILC', 'Old MV cable: oil-soaked paper, lead sheath, steel armour'],
+            ['XLPE', 'Newer cable with dry, tough plastic insulation'],
+            ['Joint', 'Hand-made link between two cable lengths'],
+            ['Termination', 'Connects the cable end to switchgear or a transformer'],
+          ],
+          why: 'PILC is the older paper-and-lead cable, XLPE the newer plastic one. A joint links two lengths in the trench, and a termination ends the cable at the equipment.',
+        },
+        {
+          q: 'Which of these cause cable failures? Tick all that apply.',
+          kind: 'all',
+          options: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable', 'A tent over the trench while the joint is made'],
+          answers: ['Digging damage by excavators', 'A joint made in a wet trench under time pressure', 'Overloading, which heats the cable and speeds up ageing', 'Water treeing in early XLPE cable'],
+          why: 'Digging damage, poorly made joints, overloading and water treeing all cause failures. A tent over the trench is good practice: it keeps the joint dry.',
+        },
+        {
+          q: 'A joint failed a few years after it was made. Which question gets you furthest?',
+          options: ['Who made it, under what conditions, and do we record that?', 'Which supplier delivered the joint kit?', 'How many customers lost power when the joint failed?', 'How long did the cable lie in the ground before the joint failed?'],
+          answer: 'Who made it, under what conditions, and do we record that?',
+          why: 'Joints are made by hand, often in the rain, so the useful question is who made the joints that failed and under what conditions, and whether that is recorded.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A contractor wants to finish an MV joint in the rain because the crew is booked elsewhere tomorrow. What is the best response from the work planner?',
+          kind: 'best',
+          options: ['Carry on, but test the joint extra long afterwards', 'Stop, and cover the trench and make it dry first, even if that costs a day', 'Carry on: a joint is watertight once the heat-shrink sleeves are on', 'Let another fitter finish it, so the crew can leave on time'],
+          answer: 'Stop, and cover the trench and make it dry first, even if that costs a day',
+          close: 'Carry on, but test the joint extra long afterwards',
+          why: 'Moisture in a joint often causes a fault only years later, and a test afterwards usually does not catch it. A day’s delay is cheaper than a fault with a hole, two joints and hours of outage. The heat-shrink sleeves seal the moisture in.',
         },
       ],
       situation: {
@@ -666,26 +1258,60 @@ export default {
           why: 'Switching takes minutes to an hour or two; repairing the cable takes much longer.',
         },
       ],
-      teach: [
-        'The MV grid is laid out in rings. Each feeder, an outgoing MV cable from the substation, runs past a string of secondary substations, often 10 to 20, and back. Somewhere in the ring sits a normally open point: a switch left open, so each half is fed from one side only.\n\nWhen a cable fails, the circuit breaker at the substation, the switch that can interrupt a short circuit, switches off the feeder, and everyone on that half loses power. The control room sees it immediately.',
-        'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side. Most customers are back within one to two hours, faster where switching is remote.',
-        'Then the exact spot. First pre-location: a reflectometer sends a pulse into the cable and times the echo that bounces back from the fault. In a typical MV cable the pulse travels about 160 m per microsecond; the echo time covers the way there and back, so you halve it.\n\nThen pinpointing: a surge generator, nicknamed a “thumper”, sends high-voltage pulses that make the fault flash over, spark across, with a bang. A technician walks the route with a ground microphone to find it.',
-        'Repair: dig a hole, cut out the damaged piece, put in a new piece of cable with two joints, test it and switch back. That is often a full working day or more, depending on location, permits and depth.\n\nMeanwhile the ring runs without its backup, so a second fault means a longer outage. LV faults are different: often a fuse in the station, a safety link that melts on overcurrent, blows, or an LV cable burns through.',
-        'Digging damage is a big share of all faults. Before mechanical digging, Dutch law requires a KLIC notification: the excavator requests maps of all cables and pipes in the area from the national land registry. Still, cables are hit daily, because maps are inaccurate or nobody digs a trial hole by hand first.\n\nA sharp question after an outage: “How many of those minutes went to finding the fault, and how many to driving?”',
+      parts: [
+        {
+          id: 'rings',
+          title: 'Rings and the open point',
+          teach: [
+            'The MV grid is laid out in rings. Each feeder, an outgoing MV cable from the substation, runs past a string of secondary substations, often 10 to 20, and back. Somewhere in the ring sits a normally open point: a switch left open, so each half is fed from one side only.\n\nWhen a cable fails, the circuit breaker at the substation, the switch that can interrupt a short circuit, switches off the feeder, and everyone on that half loses power. The control room sees it immediately.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'switch',
+          title: 'Find the section, restore supply',
+          teach: [
+            'Technicians drive to the stations and read fault indicators, small devices that show whether fault current passed them. The fault lies between the last indicator that saw it and the first that did not.\n\nThey open the switches on both sides of that section and close the normally open point, so the healthy part is fed from the other side. Most customers are back within one to two hours, faster where switching is remote.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5 and close the open point: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'locate',
+          title: 'Locating the exact spot',
+          teach: [
+            'Then the exact spot. First pre-location: a reflectometer sends a pulse into the cable and times the echo that bounces back from the fault. In a typical MV cable the pulse travels about 160 m per microsecond; the echo time covers the way there and back, so you halve it.\n\nThen pinpointing: a surge generator, nicknamed a “thumper”, sends high-voltage pulses that make the fault flash over, spark across, with a bang. A technician walks the route with a ground microphone to find it.',
+          ],
+          ask: ['r0', 'r1', 'r5'],
+        },
+        {
+          id: 'repair',
+          title: 'Repair and the risk after it',
+          teach: [
+            'Repair: dig a hole, cut out the damaged piece, put in a new piece of cable with two joints, test it and switch back. That is often a full working day or more, depending on location, permits and depth.\n\nMeanwhile the ring runs without its backup, so a second fault means a longer outage. LV faults are different: often a fuse in the station, a safety link that melts on overcurrent, blows, or an LV cable burns through.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'digging',
+          title: 'Digging damage and KLIC',
+          teach: [
+            'Digging damage is a big share of all faults. Before mechanical digging, Dutch law requires a KLIC notification: the excavator requests maps of all cables and pipes in the area from the national land registry. Still, cables are hit daily, because maps are inaccurate or nobody digs a trial hole by hand first.\n\nA sharp question after an outage: “How many of those minutes went to finding the fault, and how many to driving?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At 14:10, a 10 kV feeder trips: 1,800 customers off. At 14:40, technicians reach stations 4 and 5; fault indicators show fault current passed station 4 but not station 5. They open the switches between 4 and 5 and close the open point: everyone is back by 15:30.\n\nThe reflectometer shows the fault 320 m from station 4. The surge generator pinpoints it under a newly paved driveway: digging damage from last week. A crew repairs it the next day with two joints; the ring is complete again by 17:00.',
-      },
       said: 'What engineers say: “Customers are back on, the faulty section is switched out. We’ll thump it tomorrow and get it fixed.”',
       recall: [
         {
-          q: 'A reflectometer pulse travels at about 160 m per microsecond. The echo returns after 10 microseconds. How far away is the fault, in metres?',
-          number: 800,
-          tolerance: 20,
-          unit: 'm',
-          hint: 'Multiply the speed by the echo time, then halve it: the pulse travels there and back.',
-          why: 'The pulse goes there and back: 160 × 10 / 2 = 800 m.',
+          q: 'A reflectometer sends a pulse into a faulty cable and times the echo. Why is the distance to the fault not simply the speed times the echo time?',
+          options: ['The pulse goes to the fault and back, so the distance is half of that', 'The pulse slows down in the joints, so the time overstates the distance', 'The echo comes from the far end of the cable, not from the fault', 'The pulse runs faster in the second half of the cable'],
+          answer: 'The pulse goes to the fault and back, so the distance is half of that',
+          hint: 'Think of the way the pulse has travelled when the echo arrives.',
+          why: 'The echo time covers the way there and back, so you halve it: an echo after 10 microseconds at about 160 m per microsecond puts the fault some 800 m away.',
         },
         {
           q: 'What does a surge generator do in fault location?',
@@ -704,6 +1330,45 @@ export default {
           options: ['A permit from TenneT, the national transmission operator', 'A phone call to the customer’s energy supplier', 'Switching off the cables in the area beforehand', 'A KLIC notification to get cable and pipe maps'],
           answer: 'A KLIC notification to get cable and pipe maps',
           why: 'The KLIC notification gives the excavator the maps of underground cables and pipes.',
+        },
+        {
+          q: 'Put the steps of an MV cable fault in order, from the trip to the repair.',
+          kind: 'order',
+          items: [
+            'The breaker trips the feeder and the control room sees it',
+            'Technicians read fault indicators and find the faulty section',
+            'They open the switches around the section and close the normally open point',
+            'A reflectometer and a surge generator find the exact spot',
+            'The damaged piece is cut out, jointed and tested',
+          ],
+          why: 'First the feeder trips, then you find the section and restore most customers from the other side, and only then you find the exact spot and repair it.',
+        },
+        {
+          q: 'Match each device to its job in a cable fault.',
+          kind: 'match',
+          pairs: [
+            ['Circuit breaker at the substation', 'Interrupts the short circuit and trips the feeder'],
+            ['Fault indicator', 'Shows whether fault current passed it'],
+            ['Reflectometer', 'Times an echo to estimate how far the fault is'],
+            ['Ground microphone', 'Listens for the bang at the exact spot'],
+          ],
+          why: 'The breaker clears the fault, indicators narrow down the section, the reflectometer estimates the distance, and the microphone finds the exact spot after the surge generator makes the fault flash over.',
+        },
+        {
+          q: 'What is the normally open point in an MV ring for?',
+          options: ['After a fault the healthy part can be fed from the other side', 'The ring carries twice the current in normal operation', 'The fault indicators can be tested monthly', 'Customers on the ring get a higher voltage'],
+          answer: 'After a fault the healthy part can be fed from the other side',
+          why: 'The ring is built as a loop but run open, so each half is fed from one side. After a fault, closing the open point feeds the healthy part from the other side.',
+        },
+      ],
+      practice: [
+        {
+          q: 'After a fault, an MV ring has run without a backup for three days because the repair is waiting for a permit. What is the best step for operations?',
+          kind: 'best',
+          options: ['Wait: the customers have power again, so there is no hurry', 'Close the ring again through the damaged section, so there is a backup again', 'Give the repair priority and postpone planned work on that ring, with a plan ready for a second fault', 'Send the customers on that ring a letter about possible outages'],
+          answer: 'Give the repair priority and postpone planned work on that ring, with a plan ready for a second fault',
+          close: 'Wait: the customers have power again, so there is no hurry',
+          why: 'Without a backup a second fault means a long outage, so the repair deserves priority and extra switching on that ring is better postponed. Customers have power again, but the risk is higher than normal. Switching in a damaged section can cause a new short circuit at once.',
         },
       ],
       situation: {
@@ -738,34 +1403,68 @@ export default {
           why: 'Partial discharge shows weak spots in the insulation, often long before a breakdown; the others say little about insulation condition.',
         },
       ],
-      teach: [
-        'Cable faults are expensive: hours of outage, a dig, two joints. So operators try to find the weak spots first. The main signal is partial discharge (PD), the tiny sparks inside insulation from the ageing lesson: they reveal voids, moisture or a badly made joint, often months to years before a breakdown.\n\nOffline tests disconnect the cable and energise it from a test van. A VLF test uses a very low frequency, 0.1 Hz, so a small test set can energise a long cable; damped AC is an alternative.',
-        'Tan delta, measured during such a test, shows the dielectric losses of the whole insulation: a high or rising value points to moisture or water treeing spread along the cable, rather than one bad spot. PD testing finds and locates single weak spots; tan delta judges the cable as a whole.\n\nOffline tests need an outage and a crew, and a test at raised voltage can push a weak joint over the edge. Experts disagree on how hard to test old PILC.',
-        'Online PD monitoring listens while the cable is in service. Smart Cable Guard, developed by KEMA (now DNV) and used by Dutch grid operators, puts a sensor at each end of a cable circuit. A discharge sends a pulse both ways; from the difference in arrival time the system calculates where it started.\n\nIf the pulse reaches end A first, by a time difference Δt, the source lies (L − v × Δt) / 2 from end A; L is the cable length, v about 160 m per microsecond.',
-        'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
-        'Typical failures: PD measured once and filed, without a trend; a warning location that nobody digs up to check; replacing whole routes when one joint type is the problem.\n\nA sharp question: “Of the PD warnings we followed up last year, how many showed real damage when we dug?”',
+      parts: [
+        {
+          id: 'pd',
+          title: 'Partial discharge and offline tests',
+          teach: [
+            'Cable faults are expensive: hours of outage, a dig, two joints. So operators try to find the weak spots first. The main signal is partial discharge (PD), the tiny sparks inside insulation from the ageing lesson: they reveal voids, moisture or a badly made joint, often months to years before a breakdown.\n\nOffline tests disconnect the cable and energise it from a test van. A VLF test uses a very low frequency, 0.1 Hz, so a small test set can energise a long cable; damped AC is an alternative.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'tandelta',
+          title: 'Tan delta: the whole insulation',
+          teach: [
+            'Tan delta, measured during such a test, shows the dielectric losses of the whole insulation: a high or rising value points to moisture or water treeing spread along the cable, rather than one bad spot. PD testing finds and locates single weak spots; tan delta judges the cable as a whole.\n\nOffline tests need an outage and a crew, and a test at raised voltage can push a weak joint over the edge. Experts disagree on how hard to test old PILC.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'online',
+          title: 'Online PD monitoring',
+          teach: [
+            'Online PD monitoring listens while the cable is in service. Smart Cable Guard, developed by KEMA (now DNV) and used by Dutch grid operators, puts a sensor at each end of a cable circuit. A discharge sends a pulse both ways; from the difference in arrival time the system calculates where it started.\n\nIf the pulse reaches end A first, by a time difference Δt, the source lies (L − v × Δt) / 2 from end A; L is the cable length, v about 160 m per microsecond.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Smart Cable Guard on a 1,800 m 10 kV cable between stations A and B starts reporting PD clusters, growing over three weeks. Pulses reach A 3 microseconds before B, and the system places the source about 660 m from A. The GIS map shows a joint 650 m from A, made in 2008, of a type with five earlier failures in the region.',
+            ask: 'What do you make of this report, and what do you do?',
+            reveal: 'The source lies roughly 10 m from the 2008 joint, within the accuracy of the system. A growing PD cluster at a joint of a type with a failure history is a strong signal.\n\nPlan a dig and a joint replacement within weeks, with the section switched to the other side of the ring, and find where else this joint type sits for a campaign.',
+          },
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'rates',
+          title: 'Fault rates and joint types',
+          teach: [
+            'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'traps',
+          title: 'Typical failures',
+          teach: [
+            'Typical failures: PD measured once and filed, without a trend; a warning location that nobody digs up to check; replacing whole routes when one joint type is the problem.\n\nA sharp question: “Of the PD warnings we followed up last year, how many showed real damage when we dug?”',
+          ],
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Smart Cable Guard on a 1,800 m 10 kV cable between stations A and B starts reporting PD clusters, growing over three weeks. Pulses reach A 3 microseconds before B; the pulse speed is about 160 m per microsecond. The GIS map shows a joint 650 m from A, made in 2008, of a type with five earlier failures in the region.',
-        ask: 'Where is the discharge, what do you make of it, and what do you do?',
-        reveal: 'Location: (1,800 − 160 × 3) / 2 = (1,800 − 480) / 2 = 660 m from A, about 10 m from the 2008 joint, within the accuracy of the system. A growing PD cluster at a joint of a type with a failure history is a strong signal.\n\nPlan a dig and a joint replacement within weeks, with the section switched to the other side of the ring, and find where else this joint type sits for a campaign.',
-      },
       said: 'What engineers say: “The monitor puts the PD at 660 metres. There’s a 2008 joint at 650. That’s our candidate; we cut it out before it goes.”',
       recall: [
         {
           q: 'On a cable with PD sensors at both ends, a discharge pulse reaches end A earlier than end B. What does that tell you?',
           options: ['The source is nearer end B, the last end to hear it', 'The source is nearer end A, the more so the bigger the gap', 'The source is halfway and the gap is a measurement error', 'The pulse is a switching transient, not a discharge'],
           answer: 'The source is nearer end A, the more so the bigger the gap',
-          why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. The source lies (L − v × Δt) / 2 from end A, so a bigger gap Δt puts it closer to A.',
+          why: 'A discharge sends a pulse both ways, and the end that hears it first is the nearest. A bigger time difference puts the source closer to end A.',
         },
         {
-          q: 'An operator has 1,200 km of one MV cable type and records 36 faults on it in a year. What is the fault rate, in faults per 100 km per year?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'per 100 km',
-          hint: 'Express the length in units of 100 km, then divide the faults by that.',
-          why: '1,200 km = 12 × 100 km; 36 / 12 = 3 faults per 100 km per year.',
+          q: 'Why do operators count cable faults per 100 km per year, split by cable type, joint type and age?',
+          options: ['So that cable types and fleets of different length compare fairly', 'Because the cable drums are 100 km long', 'Because the regulator ACM fixes the unit for cable faults at 100 km', 'So that a fault is counted against the nearest station'],
+          answer: 'So that cable types and fleets of different length compare fairly',
+          hint: 'Think of comparing a short and a long network.',
+          why: 'A rate per length and per year compares fleets of different size. Split by type, joint type and age it shows which joint types fail again and again, so you can run a campaign.',
         },
         {
           q: 'A cable section shows a high tan delta in a test. What does that mainly point to?',
@@ -778,6 +1477,44 @@ export default {
           options: ['It can make a weak joint fail', 'It drives out moisture and makes the cable better', 'It works on XLPE, but not on paper cable', 'It needs a longer outage than the repair itself'],
           answer: 'It can make a weak joint fail',
           why: 'The raised test voltage stresses the insulation; a joint near its end may break down during the test.',
+        },
+        {
+          q: 'Match each test to what it tells you.',
+          kind: 'match',
+          pairs: [
+            ['Partial discharge test', 'Finds and locates single weak spots'],
+            ['Tan delta', 'Judges the insulation as a whole'],
+            ['VLF test', 'Energises a long cable offline with a small test set'],
+            ['Online PD monitoring', 'Listens while the cable is in service'],
+          ],
+          why: 'PD finds single weak spots and tan delta judges the whole insulation. VLF is the way to energise a long cable offline, and online monitoring listens during service.',
+        },
+        {
+          q: 'Put the steps in order after an online monitor reports a growing PD cluster.',
+          kind: 'order',
+          items: [
+            'Locate the source from the arrival times at both ends',
+            'Check the map for a joint at that spot and its type history',
+            'Switch the section to the other side of the ring',
+            'Dig and replace the joint within weeks',
+          ],
+          why: 'You first locate the source, then see what sits there and whether that type has failed before, and then you plan the switching and the dig before it breaks down.',
+        },
+        {
+          q: 'An operator measures partial discharge on its old cables once a year. Which of these is a typical mistake in such a programme?',
+          options: ['Measuring PD once and filing it, without a trend', 'Testing cables while they are in service', 'Digging up a cable after a warning, to check it', 'Treating a joint type that fails again and again as a campaign'],
+          answer: 'Measuring PD once and filing it, without a trend',
+          why: 'PD measured once and filed says little: the trend and the follow-up matter. Digging after a warning, and a campaign for a bad joint type, are the right moves.',
+        },
+      ],
+      practice: [
+        {
+          q: 'The failure figures show that one joint type from 2005 to 2009 fails three times as often as the rest. What is the best approach?',
+          kind: 'best',
+          options: ['Replace joints of that type whenever one fails', 'Find where that joint type lies and tackle it as a campaign, in the order PD measurements give', 'Replace the cables from those years, starting with the oldest', 'Wait until the failure rate of the whole network rises'],
+          answer: 'Find where that joint type lies and tackle it as a campaign, in the order PD measurements give',
+          close: 'Replace joints of that type whenever one fails',
+          why: 'A joint type that keeps coming back is a type problem, so you find every one and tackle them in one campaign, in order of risk. Waiting for one to fail costs an outage and an emergency job each time. Replacing whole cables is costly when the joint is the problem.',
         },
       ],
       situation: {
@@ -810,19 +1547,54 @@ export default {
           why: 'Dry sand conducts heat badly and the neighbours add heat; moist soil carries heat away well.',
         },
       ],
-      teach: [
-        'A cable’s current rating is the current it can carry continuously without its conductor getting too hot: 90 °C for XLPE, lower for PILC, roughly 65 °C depending on design. The heat made in the conductor, I²R, must flow through the insulation and the soil to the surface.\n\nSo the rating is not a property of the cable alone. It depends on depth, soil, neighbouring cables and the load pattern. IEC 60287 gives the calculation; operators use tables based on it.',
-        'Temperature rise grows with the square of the current. If a cable reaches 90 °C at its rating with the soil at 15 °C, the rise is 75 K; at 80% current the rise is 0.64 × 75 = 48 K, so the conductor sits at 63 °C.\n\nThe soil is usually the biggest thermal resistance. Its soil thermal resistivity, how badly the ground conducts heat, is often taken as about 1 K·m/W for moist ground, while dry sand can reach 2.5 or more.',
-        'Hot cables push moisture away from themselves: drying out. The soil around the cable gets drier, conducts heat worse, and the cable gets hotter still. That is why designs assume a worse soil value close to the cable.\n\nIf the soil dominates, the rating scales roughly with the square root of 1 / thermal resistivity: going from 1.0 to 1.5 K·m/W cuts it by about 18%. Each crossing with another cable or a heat pipe, or a stretch laid deeper, gets a derating factor.',
-        'A cable also heats and cools slowly, like a transformer, so short peaks are fine. Dynamic rating uses real load and temperature to allow more than the fixed table rating most of the time. DTS, distributed temperature sensing, sends laser light through an optical fibre laid with the cable and measures the temperature every metre along it.\n\nExperts argue: dynamic rating buys capacity cheaply where congestion bites, but needs monitoring, trust in models and a control room that acts when limits come close.',
-        'Typical failures: a cable that was fine for 30 years fails after a district heating pipe is laid beside it; a crossing nobody modelled; a route under new asphalt where the soil dries out. The weakest metre sets the rating of the whole route.\n\nA sharp question: “Where on this route is the hot spot, and is that based on measurement or on assumption?”',
+      parts: [
+        {
+          id: 'rating',
+          title: 'Rating is more than the cable',
+          teach: [
+            'A cable’s current rating is the current it can carry continuously without its conductor getting too hot: 90 °C for XLPE, lower for PILC, roughly 65 °C depending on design. The heat made in the conductor, I²R, must flow through the insulation and the soil to the surface.\n\nSo the rating is not a property of the cable alone. It depends on depth, soil, neighbouring cables and the load pattern. IEC 60287 gives the calculation; operators use tables based on it.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'square',
+          title: 'Temperature rise and soil',
+          teach: [
+            'Temperature rise grows with the square of the current. If a cable reaches 90 °C at its rating with the soil at 15 °C, the rise is 75 K; at 80% of the current the rise is only 64% of that, about 48 K.\n\nThe soil is usually the biggest thermal resistance. Its soil thermal resistivity, how badly the ground conducts heat, is often taken as about 1 K·m/W for moist ground, while dry sand can reach 2.5 or more.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'drying',
+          title: 'Drying out and derating',
+          teach: [
+            'Hot cables push moisture away from themselves: drying out. The soil around the cable gets drier, conducts heat worse, and the cable gets hotter still. That is why designs assume a worse soil value close to the cable.\n\nIf the soil dominates, the rating scales roughly with the square root of 1 / thermal resistivity: going from 1.0 to 1.5 K·m/W cuts it by about 18%. Each crossing with another cable or a heat pipe, or a stretch laid deeper, gets a derating factor.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 10 kV XLPE cable is rated 300 A in the standard table, which assumes soil at 1.0 K·m/W. For 120 m it runs through a dry sandy embankment next to a district heating pipe; a soil survey finds about 1.5 K·m/W there, and the heat pipe brings a derating factor of 0.9. On that stretch the drier soil brings the table value down to about 245 A, and the heat pipe on top of that to about 220 A. A customer asks for 30 A more on this feeder, which already peaks at 230 A.',
+            ask: 'Can the 30 A be connected, and what do you propose?',
+            reveal: 'The weakest 120 m sets the route rating at about 220 A, while the feeder already peaks at 230 A: it may already run too hot at peak.\n\nSo no extra 30 A without action. Options: better backfill or a new piece of cable on that stretch, a DTS fibre to check whether the assumptions are too pessimistic, or a non-firm offer to the customer.',
+          },
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'dynamic',
+          title: 'Dynamic rating and DTS',
+          teach: [
+            'A cable also heats and cools slowly, like a transformer, so short peaks are fine. Dynamic rating uses real load and temperature to allow more than the fixed table rating most of the time. DTS, distributed temperature sensing, sends laser light through an optical fibre laid with the cable and measures the temperature every metre along it.\n\nExperts argue: dynamic rating buys capacity cheaply where congestion bites, but needs monitoring, trust in models and a control room that acts when limits come close.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'weak',
+          title: 'The weakest metre',
+          teach: [
+            'Typical failures: a cable that was fine for 30 years fails after a district heating pipe is laid beside it; a crossing nobody modelled; a route under new asphalt where the soil dries out. The weakest metre sets the rating of the whole route.\n\nA sharp question: “Where on this route is the hot spot, and is that based on measurement or on assumption?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 10 kV XLPE cable is rated 300 A in the standard table, which assumes soil at 1.0 K·m/W. For 120 m it runs through a dry sandy embankment next to a district heating pipe; a soil survey finds about 1.5 K·m/W there, and the heat pipe brings a derating factor of 0.9. A customer asks for 30 A more on this feeder, which already peaks at 230 A.',
-        ask: 'What is the realistic rating of this route, and can the 30 A be connected?',
-        reveal: 'Soil: 300 × √(1 / 1.5) ≈ 245 A, assuming the soil dominates. Heat pipe: 245 × 0.9 ≈ 220 A. The weakest 120 m sets the route rating at about 220 A, while the feeder already peaks at 230 A: it may already run too hot at peak.\n\nSo no extra 30 A without action. Options: better backfill or a new piece of cable on that stretch, a DTS fibre to check whether the assumptions are too pessimistic, or a non-firm offer to the customer.',
-      },
       said: 'What engineers say: “The table says 300 amps, but that stretch by the heat pipe is the real limit. Get a fibre in, or replace those 120 metres.”',
       recall: [
         {
@@ -832,12 +1604,11 @@ export default {
           why: 'Moist soil, about 1 K·m/W, carries heat away better than dry sand at 2.5 or more. A heat pipe, drying out and a deeper stretch all lower the rating.',
         },
         {
-          q: 'At rated current a cable’s conductor runs 70 K above the soil temperature. Roughly how many kelvin above the soil does it run at half of rated current?',
-          number: 17.5,
-          tolerance: 0.5,
-          unit: 'K',
-          hint: 'The temperature rise grows with the square of the current: square the current fraction first.',
-          why: '0.5² = 0.25; 0.25 × 70 = 17.5 K.',
+          q: 'A cable runs at 70% of its rated current. How does its temperature rise above the soil compare with the rise at full rated current?',
+          options: ['About half of it, because the rise follows the square of the current', 'About 70% of it, because the rise follows the current', 'About 30% of it, because the soil takes up the rest', 'The same, because the soil sets the temperature'],
+          answer: 'About half of it, because the rise follows the square of the current',
+          hint: 'The rise follows the square of the current.',
+          why: 'The temperature rise grows with the square of the current, and 0.7 squared is about 0.5, so 70% of the current gives about half the rise.',
         },
         {
           q: 'A heavily loaded cable lies in sand. In a long dry summer drying out occurs around the cable. What is that?',
@@ -850,6 +1621,35 @@ export default {
           options: ['A temperature reading every metre', 'A partial-discharge measurement along the route', 'Automatic switching when it overheats', 'A second, parallel cable for backup'],
           answer: 'A temperature reading every metre',
           why: 'An optical fibre along the cable measures temperature along its whole length, so the real hot spot is known.',
+        },
+        {
+          q: 'Match each factor to its effect on a cable’s rating.',
+          kind: 'match',
+          pairs: [
+            ['Dry sandy soil', 'Conducts heat badly, so a lower rating'],
+            ['Moist soil', 'Carries heat away, so a higher rating'],
+            ['Heat pipe or cable alongside', 'Needs a derating factor'],
+            ['DTS fibre', 'Shows the temperature every metre'],
+          ],
+          why: 'Soil and neighbours decide how well the heat leaves the cable. A DTS fibre does not change the rating itself, but it shows the real temperature so you can check the assumptions.',
+        },
+        {
+          q: 'Complete the sentence.',
+          kind: 'gap',
+          text: 'The ___ metre sets the rating of the whole route.',
+          accept: ['weakest'],
+          choices: ['weakest', 'deepest', 'newest', 'longest'],
+          why: 'The hottest stretch limits the route: one dry stretch, a crossing or a heat pipe lowers the rating of the whole route.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A customer asks whether a “300 A” cable can carry 300 A on his new route too. What is the best answer?',
+          kind: 'best',
+          options: ['Yes, as long as the conductor stays below 90 °C', 'Yes, the rating belongs to the cable and is the same everywhere', 'No, in practice a cable carries at most half its table value', 'That depends on how it lies: depth, soil and nearby cables set the rating'],
+          answer: 'That depends on how it lies: depth, soil and nearby cables set the rating',
+          close: 'Yes, as long as the conductor stays below 90 °C',
+          why: 'The 300 A holds for the table’s assumptions. On the real route, depth, soil and nearby cables decide how well the heat gets away, and so at which current the conductor reaches 90 °C. The 90 °C limit is right, but does not yet say which current goes with it.',
         },
       ],
       situation: {
@@ -885,17 +1685,52 @@ export default {
           why: 'The work in the street often takes days; permits, coordination and materials can take months.',
         },
       ],
-      teach: [
-        'A new connection goes through five steps. Request: the customer applies, for small connections usually online. Capacity check: the operator checks whether the grid has room; in congested areas, where the grid is full, the request may wait in a queue.\n\nDesign: the route, the cable, and whether a new secondary substation or an MV connection is needed. Work preparation: permits, digging maps, materials, crew planning. Execution: digging, laying cable, joints, connecting, the meter and putting it into service.',
-        'Size decides the route. Small consumption, connections up to 3 × 80 A (three phases of 80 A, about 55 kVA), goes on the LV cable in the street. Larger ones get a heavy LV cable straight from the secondary substation.\n\nAbove roughly a few hundred kVA, the customer usually gets an MV connection with an MV room: a space in or next to the customer’s building with the operator’s MV switchgear. That takes much more design and coordination.',
-        'The work itself is short, often one or two days on site. The lead time, the calendar time from request to a working connection, is mostly waiting: for the capacity check, a digging permit from the municipality, materials, or a free crew. Rework, when the design does not match the street, adds weeks.\n\nWork preparation is where much of that lead time sits. One missing permit or a transformer that is not in stock stops the job (see Buying transformers for delivery times).',
-        'The connection term is the time the operator has to deliver. The fixed term of 18 weeks was dropped in February 2025; the Energy Act, which replaced the Electricity Act 1998 on 1 January 2026, only asks for a “reasonable term”, and congestion can justify more.\n\nLarge connections have ACM terms since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code): 26 weeks for simple jobs, 52 for medium ones, plus a capped regional wait; complex ones get a custom term.',
-        'That makes work preparation a natural target for improvement: standard packages, permits requested during design, and a site check before the crew arrives.\n\nTypical failures: a design made from old maps, a permit requested only when everything else is ready, a crew that finds the route blocked. A sharp question: “Of all the weeks this connection took, in how many was anyone actually working on it?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'Five steps to a connection',
+          teach: [
+            'A new connection goes through five steps. Request: the customer applies, for small connections usually online. Capacity check: the operator checks whether the grid has room; in congested areas, where the grid is full, the request may wait in a queue.\n\nDesign: the route, the cable, and whether a new secondary substation or an MV connection is needed. Work preparation: permits, digging maps, materials, crew planning. Execution: digging, laying cable, joints, connecting, the meter and putting it into service.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'size',
+          title: 'Size decides the route',
+          teach: [
+            'Size decides the route. Small consumption, connections up to 3 × 80 A (three phases of 80 A, about 55 kVA), goes on the LV cable in the street. Larger ones get a heavy LV cable straight from the secondary substation.\n\nAbove roughly a few hundred kVA, the customer usually gets an MV connection with an MV room: a space in or next to the customer’s building with the operator’s MV switchgear. That takes much more design and coordination.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'wait',
+          title: 'Where the lead time goes',
+          teach: [
+            'The work itself is short, often one or two days on site. The lead time, the calendar time from request to a working connection, is mostly waiting: for the capacity check, a digging permit from the municipality, materials, or a free crew. Rework, when the design does not match the street, adds weeks.\n\nWork preparation is where much of that lead time sits. One missing permit or a transformer that is not in stock stops the job (see Buying transformers for delivery times).',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A supermarket requests a connection of 3 × 250 A. Request handling: 2 weeks. Capacity check: 1 week, there is room in the secondary substation.\n\nDesign: 3 weeks, a new LV cable of 180 m from the station. Work preparation: 8 weeks, mainly the municipal permit to dig under a cycle path.\n\nExecution: planned 4 weeks out, 2 days on site. Total: 2 + 1 + 3 + 8 + 4 = 18 weeks, for 2 days of work in the street. Requesting the permit during design would have saved up to 3 weeks.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'terms',
+          title: 'Connection terms',
+          teach: [
+            'The connection term is the time the operator has to deliver. The fixed term of 18 weeks was dropped in February 2025; the Energy Act, which replaced the Electricity Act 1998 on 1 January 2026, only asks for a “reasonable term”, and congestion can justify more.\n\nLarge connections have ACM terms since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code): 26 weeks for simple jobs, 52 for medium ones, plus a capped regional wait; complex ones get a custom term.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'improve',
+          title: 'What to improve first',
+          teach: [
+            'That makes work preparation a natural target for improvement: standard packages, permits requested during design, and a site check before the crew arrives.\n\nTypical failures: a design made from old maps, a permit requested only when everything else is ready, a crew that finds the route blocked. A sharp question: “Of all the weeks this connection took, in how many was anyone actually working on it?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A supermarket requests a connection of 3 × 250 A. Request handling: 2 weeks. Capacity check: 1 week, there is room in the secondary substation.\n\nDesign: 3 weeks, a new LV cable of 180 m from the station. Work preparation: 8 weeks, mainly the municipal permit to dig under a cycle path.\n\nExecution: planned 4 weeks out, 2 days on site. Total: 2 + 1 + 3 + 8 + 4 = 18 weeks, for 2 days of work in the street. Requesting the permit during design would have saved up to 3 weeks.',
-      },
       said: 'What engineers say: “The crew is there two days. It’s the eighteen weeks around it we need to talk about.”',
       recall: [
         {
@@ -923,6 +1758,39 @@ export default {
           options: ['Requesting permits earlier, in parallel with design', 'Hiring more field crews to dig and lay the cable faster', 'Using a thicker cable than the design asks for', 'Asking the customer to accept a later date'],
           answer: 'Requesting permits earlier, in parallel with design',
           why: 'Waiting for permits is often the longest step; doing it in parallel removes weeks.',
+        },
+        {
+          q: 'Put the five steps of a new connection in order.',
+          kind: 'order',
+          items: [
+            'Request',
+            'Capacity check',
+            'Design',
+            'Work preparation',
+            'Execution',
+          ],
+          why: 'The customer requests, the operator checks capacity, designs the route, prepares the work with permits and materials, and then the crew executes it.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Connection term', 'The time the operator has to deliver'],
+            ['Lead time', 'Calendar time from request to a working connection'],
+            ['26 weeks', 'ACM term for a simple large connection'],
+            ['52 weeks', 'ACM term for a medium large connection'],
+          ],
+          why: 'The term is what the operator has, the lead time what the customer sees. Large connections have ACM terms of 26 weeks for simple jobs and 52 for medium ones, plus a capped regional wait.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A customer with a small business connection says the grid operator must legally deliver within 18 weeks. What is the best answer?',
+          kind: 'best',
+          options: ['That still holds for small connections; large connections now have ACM terms', 'That fixed term was dropped in 2025; the law now asks for a reasonable term, and with congestion it may take longer', 'That is right: 18 weeks applies to small and large connections', 'The grid operator no longer has any term to meet'],
+          answer: 'That fixed term was dropped in 2025; the law now asks for a reasonable term, and with congestion it may take longer',
+          close: 'That still holds for small connections; large connections now have ACM terms',
+          why: 'The fixed legal term of 18 weeks was dropped in February 2025. For small connections the law now asks for a reasonable term; large connections have the ACM terms of 26 and 52 weeks. So there is still a term, just not a fixed one.',
         },
       ],
       situation: {
@@ -957,17 +1825,52 @@ export default {
           why: 'Standard designs remove design hours, allow bulk orders and make the work routine.',
         },
       ],
-      teach: [
-        'With more work than people, Dutch grid operators such as Enexis, Liander and Stedin standardise. A standard secondary substation is a prefab kiosk, a small concrete or steel housing, with fixed MV switchgear, a transformer of 400 or 630 kVA and a standard LV rack, the frame with the fuses for the street cables.\n\nInstead of designing each station, the designer picks a type from a catalogue.',
-        'Connections are standardised too: a fixed set of sizes for small connections (3 × 25 A, 3 × 35 A, up to 3 × 80 A) and standard designs for MV customer connections.\n\nThe more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working, and spare parts fit everywhere.',
-        'Purchasing changes with it. Operators sign framework agreements: multi-year contracts with fixed specifications and prices, under which they order volumes as needed.\n\nOperators also align specifications with each other, so suppliers can switch to series production: making the same product in large runs. That shortens delivery times and cuts errors. Since about 2021, transformer delivery times have often stretched to a year or more, so predictable volumes matter.',
-        'The cost is oversizing: a standard is sometimes larger or more expensive than a custom design for one location, for example 630 kVA where 400 would do today. Across hundreds of jobs that is usually worth it, and the spare capacity often gets used once heat pumps and cars arrive.\n\nExperts argue about how few types are enough: too few and you oversize everywhere, too many and the standard stops being one.',
-        'The hard part is discipline. Every exception (“this case is special”) brings back design hours and stock problems. A good standard has an exception process: a fixed way to request, approve and record a deviation, with its reason.\n\nA sharp question: “What share of last year’s jobs used the standard without changes?”',
+      parts: [
+        {
+          id: 'catalogue',
+          title: 'A catalogue instead of a design',
+          teach: [
+            'With more work than people, Dutch grid operators such as Enexis, Liander and Stedin standardise. A standard secondary substation is a prefab kiosk, a small concrete or steel housing, with fixed MV switchgear, a transformer of 400 or 630 kVA and a standard LV rack, the frame with the fuses for the street cables.\n\nInstead of designing each station, the designer picks a type from a catalogue.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'sizes',
+          title: 'Standard connections',
+          teach: [
+            'Connections are standardised too: a fixed set of sizes for small connections (3 × 25 A, 3 × 35 A, up to 3 × 80 A) and standard designs for MV customer connections.\n\nThe more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working, and spare parts fit everywhere.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'buying',
+          title: 'Framework agreements and series',
+          teach: [
+            'Purchasing changes with it. Operators sign framework agreements: multi-year contracts with fixed specifications and prices, under which they order volumes as needed.\n\nOperators also align specifications with each other, so suppliers can switch to series production: making the same product in large runs. That shortens delivery times and cuts errors. Since about 2021, transformer delivery times have often stretched to a year or more, so predictable volumes matter.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'cost',
+          title: 'The price of a standard',
+          teach: [
+            'The cost is oversizing: a standard is sometimes larger or more expensive than a custom design for one location, for example 630 kVA where 400 would do today. Across hundreds of jobs that is usually worth it, and the spare capacity often gets used once heat pumps and cars arrive.\n\nExperts argue about how few types are enough: too few and you oversize everywhere, too many and the standard stops being one.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An operator builds 300 new secondary substations a year. A custom design takes about 40 engineering hours; with a standard type it takes about 8 hours to choose and adapt. The saving is about 9,600 hours a year, roughly six full-time designers.\n\nStandard transformers ordered in yearly volumes also arrive faster. The trade-off: in some places a 630 kVA standard station is placed where 400 kVA would have done, which also leaves room for future heat pumps and cars.',
+          },
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'discipline',
+          title: 'Discipline and exceptions',
+          teach: [
+            'The hard part is discipline. Every exception (“this case is special”) brings back design hours and stock problems. A good standard has an exception process: a fixed way to request, approve and record a deviation, with its reason.\n\nA sharp question: “What share of last year’s jobs used the standard without changes?”',
+          ],
+          ask: ['r3', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An operator builds 300 new secondary substations a year. A custom design takes about 40 engineering hours; with a standard type it takes about 8 hours to choose and adapt. Saving: 300 × 32 = 9,600 hours a year, about six full-time designers at roughly 1,600 productive hours each.\n\nStandard transformers ordered in yearly volumes also arrive faster. The trade-off: in some places a 630 kVA standard station is placed where 400 kVA would have done, which also leaves room for future heat pumps and cars.',
-      },
       said: 'What engineers say: “Just put a standard 630 in. It’s faster to build, and in five years you’ll need it anyway.”',
       recall: [
         {
@@ -995,6 +1898,40 @@ export default {
           options: ['Too few types in the catalogue to choose from', 'Suppliers that change their product without notice', 'Bad weather that delays building on site', 'Many exceptions with no clear process'],
           answer: 'Many exceptions with no clear process',
           why: 'Each exception brings back custom design and stock problems.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Prefab kiosk', 'Small concrete or steel housing built as a standard type'],
+            ['Framework agreement', 'Multi-year contract with fixed specifications and prices'],
+            ['Series production', 'Making the same product in large runs'],
+            ['Exception process', 'Fixed way to request, approve and record a deviation'],
+          ],
+          why: 'A standard works through a catalogue of prefab kiosks, framework agreements that give suppliers predictable volumes for series production, and an exception process that keeps deviations under control.',
+        },
+        {
+          q: 'What does a standard bring? Tick all that apply.',
+          kind: 'all',
+          options: ['Less engineering per job', 'Fewer surprises on site', 'Technicians who learn one way of working', 'Spare parts that fit in many places', 'No need for exception rules'],
+          answers: ['Less engineering per job', 'Fewer surprises on site', 'Technicians who learn one way of working', 'Spare parts that fit in many places'],
+          why: 'The more jobs follow a standard, the less engineering each one needs and the fewer surprises there are on site. Technicians learn one way of working and parts fit. The standard still needs an exception process.',
+        },
+        {
+          q: 'A designer starts on a new secondary substation. What does a standard change for that designer?',
+          options: ['They pick a type from a catalogue instead of designing the station', 'They design the station but use a standard cable', 'They order the transformer first and design afterwards', 'They copy the nearest existing station on the map'],
+          answer: 'They pick a type from a catalogue instead of designing the station',
+          why: 'With a standard the designer picks a prefab type from a catalogue, so each station takes hours to choose and adapt instead of a full design.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A project lead asks for a smaller station than the standard for a cramped city-centre site. What is the best response?',
+          kind: 'best',
+          options: ['Approve it: city centres are special, so the standard does not apply there', 'Refuse: a standard allows no deviations', 'Have the deviation requested through the exception process, with the reason, so it is approved and recorded', 'Let the fitters work out a fitting solution on site'],
+          answer: 'Have the deviation requested through the exception process, with the reason, so it is approved and recorded',
+          close: 'Approve it: city centres are special, so the standard does not apply there',
+          why: 'A cramped site can be a real exception, but it goes through the process: request, approve and record it with the reason. That keeps visible how often the standard does not fit. Without a process every city centre becomes a custom design.',
         },
       ],
       situation: {
@@ -1028,28 +1965,62 @@ export default {
           why: 'With several factories in several countries, one supplier’s problem does not stop all projects; Enexis named delivery reliability as a reason.',
         },
       ],
-      teach: [
-        'Grid operators buy distribution transformers by the thousand; Enexis alone expects to add about 2,700 a year. The process starts with a technical specification: ratings, voltages, losses, noise, tank, oil, tests and documents, often aligned between Dutch operators so suppliers can build in series.\n\nGrid operators count as utilities, so purchases above the EU threshold go through a European tender under the Utilities Directive (2014/25/EU), which the Dutch Public Procurement Act 2012 puts into national law.',
-        'Award criteria go beyond price. In its 2026 tender Enexis weighed energy losses, sustainability and material use, the supply chain, control and traceability, and total cost of ownership. Of 17 parties that registered, it chose five suppliers in several countries: multi-sourcing, to spread the risk of late or failed deliveries.\n\nThe losses are priced with A and B values as in the losses lesson; materials and recyclability are a newer criterion.',
-        'Before delivery, each unit passes routine tests in the factory under IEC 60076-1: winding resistance, ratio and vector group, short-circuit impedance and load losses, no-load losses and current, and dielectric tests. In a factory acceptance test (FAT) the buyer witnesses such tests, for a first unit or a sample. Type tests, such as the temperature-rise test, are done once per design.\n\nMeasured losses above the guaranteed values can bring a penalty, or rejection if Ecodesign limits are missed.',
-        'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the lead time of a spare part in Reliability and asset strategy: the longer it is, the more units sit in the pipeline and the earlier you must order.',
-        'Price clauses matter too: copper and electrical steel prices move, so contracts often index them (see material index clauses in Cost engineering). Experts argue between one large contract for low prices and several smaller ones for resilience.\n\nTypical failures: a specification that differs slightly per region, killing series production; no capacity reserved at the supplier; a FAT skipped under time pressure. A sharp question: “How many units are on order now, and what are their confirmed delivery dates?”',
+      parts: [
+        {
+          id: 'spec',
+          title: 'Specification and EU tender',
+          teach: [
+            'Grid operators buy distribution transformers by the thousand; Enexis alone expects to add about 2,700 a year. The process starts with a technical specification: ratings, voltages, losses, noise, tank, oil, tests and documents, often aligned between Dutch operators so suppliers can build in series.\n\nGrid operators count as utilities, so purchases above the EU threshold go through a European tender under the Utilities Directive (2014/25/EU), which the Dutch Public Procurement Act 2012 puts into national law.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'criteria',
+          title: 'Award criteria and multi-sourcing',
+          teach: [
+            'Award criteria go beyond price. In its 2026 tender Enexis weighed energy losses, sustainability and material use, the supply chain, control and traceability, and total cost of ownership. Of 17 parties that registered, it chose five suppliers in several countries: multi-sourcing, to spread the risk of late or failed deliveries.\n\nThe losses are priced with A and B values as in the losses lesson; materials and recyclability are a newer criterion.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'fat',
+          title: 'Factory tests and the FAT',
+          teach: [
+            'Before delivery, each unit passes routine tests in the factory under IEC 60076-1: winding resistance, ratio and vector group, short-circuit impedance and load losses, no-load losses and current, and dielectric tests. In a factory acceptance test (FAT) the buyer witnesses such tests, for a first unit or a sample. Type tests, such as the temperature-rise test, are done once per design.\n\nMeasured losses above the guaranteed values can bring a penalty, or rejection if Ecodesign limits are missed.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'delivery',
+          title: 'Delivery times',
+          teach: [
+            'The delivery time, from order to unit on site, rose sharply after 2021: at the 2023–2024 peak often a year or more for distribution transformers, and two to four years for large power transformers. Electrical steel, copper and test-bay capacity were the bottlenecks. Figures move every year, so ask suppliers, not old reports.\n\nIt works like the lead time of a spare part in Reliability and asset strategy: the longer it is, the more units sit in the pipeline and the earlier you must order.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A grid operator installs about 50 distribution transformers a week. The confirmed delivery time is 52 weeks. One of its four suppliers, which normally delivers a quarter of the volume, announces that its factory will deliver nothing for 10 weeks after a fire. The warehouse holds 300 units. To keep up, about 2,600 units are always on order, 52 weeks of use; the gap from the fire is about 125 units.',
+            ask: 'Is the stock enough, and what can the operator do?',
+            reveal: 'The 300 in stock cover the gap of about 125 but leave little for faults. Options: extra call-offs from the other three suppliers under their framework agreements, delaying non-urgent replacements in favour of new connections, and pooling units across regions. Afterwards, check whether four suppliers and 300 units are enough buffer.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'prices',
+          title: 'Price clauses and failures',
+          teach: [
+            'Price clauses matter too: copper and electrical steel prices move, so contracts often index them (see material index clauses in Cost engineering). Experts argue between one large contract for low prices and several smaller ones for resilience.\n\nTypical failures: a specification that differs slightly per region, killing series production; no capacity reserved at the supplier; a FAT skipped under time pressure. A sharp question: “How many units are on order now, and what are their confirmed delivery dates?”',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator installs about 50 distribution transformers a week. The confirmed delivery time is 52 weeks. One of its four suppliers, which normally delivers a quarter of the volume, announces that its factory will deliver nothing for 10 weeks after a fire. The warehouse holds 300 units.',
-        ask: 'How many units should be on order at any time, how big is the gap, and what can the operator do?',
-        reveal: 'Pipeline: 50 × 52 = 2,600 units on order to keep the flow going. The gap: a quarter of 50 is 12.5 units a week for 10 weeks, about 125 units.\n\nThe 300 in stock cover the gap but leave little for faults. Options: extra call-offs from the other three suppliers under their framework agreements, delaying non-urgent replacements in favour of new connections, and pooling units across regions. Afterwards, check whether four suppliers and 300 units are enough buffer.',
-      },
       said: 'What engineers say: “The design’s ready, the crew’s booked, and the transformer is 40 weeks out. We should have called it off last spring.”',
       recall: [
         {
-          q: 'A grid operator installs 40 transformers a week and the delivery time is 30 weeks. Ignoring stock, how many transformers must be on order at any moment to keep up?',
-          number: 1200,
-          tolerance: 10,
-          unit: 'units',
-          hint: 'Units in the pipeline equal the weekly use times the delivery time in weeks.',
-          why: '40 × 30 = 1,200 units on order.',
+          q: 'Delivery times rise from 30 to 52 weeks while the weekly use stays the same. What happens to the number of units that must be on order?',
+          options: ['It rises in step with the delivery time: more weeks of use are on order', 'It stays the same, because the use per week is unchanged', 'It falls, because suppliers plan better with a long delivery time', 'It rises with the square of the delivery time'],
+          answer: 'It rises in step with the delivery time: more weeks of use are on order',
+          hint: 'The pipeline holds as many weeks of use as the delivery time.',
+          why: 'Units in the pipeline equal the weekly use times the delivery time, so a longer delivery time means proportionally more units on order, and ordering earlier.',
         },
         {
           q: 'A grid operator wants to see for itself, before delivery, that a produced transformer meets the contract. Which test is the factory acceptance test (FAT)?',
@@ -1068,6 +2039,39 @@ export default {
           options: ['The law requires a fixed price for metals', 'They move a lot over a multi-year contract', 'It makes the transformers more efficient in use', 'The supplier then has to deliver faster'],
           answer: 'They move a lot over a multi-year contract',
           why: 'An index clause shares the price risk, so suppliers need not add a large margin for it.',
+        },
+        {
+          q: 'Put the stages of buying distribution transformers in order.',
+          kind: 'order',
+          items: [
+            'Technical specification, aligned between operators',
+            'European tender and award on several criteria',
+            'Framework agreement and orders in volumes',
+            'Factory acceptance test, watched by the buyer',
+            'Delivery to site',
+          ],
+          why: 'The specification comes first and is aligned so suppliers can build in series. The tender awards on more than price, the framework agreement sets the orders, and the factory tests come before the unit leaves.',
+        },
+        {
+          q: 'Match each test to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Routine test', 'Done on each unit in the factory, such as losses and ratio'],
+            ['Type test', 'Done once per design, such as the temperature-rise test'],
+            ['FAT', 'Routine tests that the buyer witnesses, for a first unit or a sample'],
+            ['Losses above the guarantee', 'Can bring a penalty, or rejection above the Ecodesign limits'],
+          ],
+          why: 'Routine tests run on each unit, type tests once per design, and in a FAT the buyer is present. Measured losses above the guaranteed values have consequences in the contract.',
+        },
+      ],
+      practice: [
+        {
+          q: 'In a tender, one supplier is 8% cheaper than the rest and can deliver the whole volume. What is the best choice?',
+          kind: 'best',
+          options: ['Award to several suppliers, even at a slightly higher price, so one late factory does not stop all the work', 'Award to the cheapest, with a firm penalty clause for late delivery', 'Award to the cheapest supplier, since 8% on thousands of transformers saves millions', 'Re-tender until the suppliers’ prices are closer together'],
+          answer: 'Award to several suppliers, even at a slightly higher price, so one late factory does not stop all the work',
+          close: 'Award to the cheapest, with a firm penalty clause for late delivery',
+          why: 'With delivery times of a year or more, one fire or strike at a single supplier can hold up hundreds of connections. A penalty clause gives money back, not transformers. Multi-sourcing costs a little more and spreads that risk.',
         },
       ],
       situation: {
@@ -1101,28 +2105,62 @@ export default {
           why: 'A hump in the age profile means a hump in replacements, on top of the build-out for the energy transition.',
         },
       ],
-      teach: [
-        'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ joint infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',
-        'Replacing by age alone would mean thousands of units in the same few years. Health index and loading data (see the condition topic) spread the work by risk. The biggest lever is bundling: where a street needs reinforcement anyway, replace the oldest station with a bigger standard one, so one job solves both.\n\nIt works the other way too: a transformer removed for upsizing that is still healthy can be reused elsewhere, which can save up to a year of delivery time.',
-        'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. The regulator ACM has warned that operators will not manage to carry out all planned investments on time.\n\nOperators answer with standard stations and connections, framework agreements, prefab and modular builds, training their own technicians, and digital planning. Social prioritisation, the rules on which connection requests go first, is covered in Grid operations and assets.',
-        'Material choices change too. Natural ester, a transformer liquid made from vegetable oils, is biodegradable and has a fire point above 300 °C, so it is safer near buildings, and paper in ester ages more slowly. It costs more and behaves differently in the cold.\n\nRefurbishment of a large substation transformer, drying, new gaskets and oil treatment, can add a decade or more where the paper is still good (check its DP); for sealed distribution units it rarely pays.',
-        'Experts argue about speed versus quality: building fast with less experienced crews may create the joint and station failures of 2040. Another debate: build ahead of demand, or wait for firm requests and risk new congestion.\n\nA sharp question: “What share of next year’s replacements is bundled with reinforcement, and what does that number say about our planning?”',
+      parts: [
+        {
+          id: 'waves',
+          title: 'Two waves at once',
+          teach: [
+            'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ joint infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'bundling',
+          title: 'Bundling and reuse',
+          teach: [
+            'Replacing by age alone would mean thousands of units in the same few years. Health index and loading data (see the condition topic) spread the work by risk. The biggest lever is bundling: where a street needs reinforcement anyway, replace the oldest station with a bigger standard one, so one job solves both.\n\nIt works the other way too: a transformer removed for upsizing that is still healthy can be reused elsewhere, which can save up to a year of delivery time.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An operator has 40,000 secondary substations. It plans to replace about 600 a year on condition, and must build about 1,800 new or upsized stations a year for reinforcement and new connections. One crew builds or replaces about three stations a week, over 46 working weeks. Together that is about 2,400 jobs a year; one crew does about 138, so the plan needs roughly 18 crews. A study shows that 30% of the stations due for replacement sit in streets that also need reinforcement within five years.',
+            ask: 'What does bundling bring, and what is the harder question behind this plan?',
+            reveal: 'Bundling: 30% of the 600 replacements, about 180, can be done as part of reinforcement jobs. That removes about 180 jobs, a little over one crew, and gives those streets a bigger station once instead of twice. The harder question is whether 18 crews exist at all, so standard designs and training count as much as the budget.',
+          },
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'capacity',
+          title: 'Capacity is the real limit',
+          teach: [
+            'Capacity is the real limit: crews, engineers, permits and switching slots, not only money. The regulator ACM has warned that operators will not manage to carry out all planned investments on time.\n\nOperators answer with standard stations and connections, framework agreements, prefab and modular builds, training their own technicians, and digital planning. Social prioritisation, the rules on which connection requests go first, is covered in Grid operations and assets.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'materials',
+          title: 'Ester and refurbishment',
+          teach: [
+            'Material choices change too. Natural ester, a transformer liquid made from vegetable oils, is biodegradable and has a fire point above 300 °C, so it is safer near buildings, and paper in ester ages more slowly. It costs more and behaves differently in the cold.\n\nRefurbishment of a large substation transformer, drying, new gaskets and oil treatment, can add a decade or more where the paper is still good (check its DP); for sealed distribution units it rarely pays.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'speed',
+          title: 'Speed against quality',
+          teach: [
+            'Experts argue about speed versus quality: building fast with less experienced crews may create the joint and station failures of 2040. Another debate: build ahead of demand, or wait for firm requests and risk new congestion.\n\nA sharp question: “What share of next year’s replacements is bundled with reinforcement, and what does that number say about our planning?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An operator has 40,000 secondary substations. It plans to replace about 600 a year on condition, and must build about 1,800 new or upsized stations a year for reinforcement and new connections. One crew builds or replaces about three stations a week, over 46 working weeks. A study shows that 30% of the stations due for replacement sit in streets that also need reinforcement within five years.',
-        ask: 'How many crews does the plan need, and how much can bundling save?',
-        reveal: 'Total: 600 + 1,800 = 2,400 stations a year. One crew: 3 × 46 = 138 a year, so 2,400 / 138 ≈ 17.4, roughly 18 crews.\n\nBundling: 30% of 600 = 180 replacements can be done as part of reinforcement jobs. That removes about 180 jobs, 1.3 crews, and gives those streets a bigger station once instead of twice. The harder question is whether 18 crews exist at all, so standard designs and training count as much as the budget.',
-      },
       said: 'What engineers say: “Don’t replace that 1972 station like for like. The street needs reinforcing in three years; put the 630 in now.”',
       recall: [
         {
-          q: 'An operator has 30,000 secondary substations and assumes an average life of 60 years. In a steady state, how many must it replace each year?',
-          number: 500,
-          tolerance: 5,
-          unit: 'stations',
-          hint: 'Divide the fleet size by the average life in years.',
-          why: '30,000 / 60 = 500 a year. A hump in the age profile means more in some years.',
+          q: 'An operator has thousands of secondary substations built in the 1960s and 1970s. Why is replacing the fleet size divided by the average life each year not enough?',
+          options: ['The age profile has a hump, so many units come due in the same few years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'New stations wear out sooner, so the average lifetime is falling'],
+          answer: 'The age profile has a hump, so many units come due in the same few years',
+          hint: 'Look at how many assets were installed in each year.',
+          why: 'In a steady state you replace the fleet size divided by the average life each year, but the age profile has a big hump from the 1960s and 1970s, so far more units come due in some years than the average.',
         },
         {
           q: 'What usually limits a replacement and build-out programme the most?',
@@ -1141,6 +2179,34 @@ export default {
           options: ['It burns less easily and is biodegradable', 'It is cheaper than mineral oil', 'It needs no steel tank around the windings', 'It conducts heat less than mineral oil'],
           answer: 'It burns less easily and is biodegradable',
           why: 'Its fire point is above 300 °C and it breaks down in soil, which lowers fire and pollution risk.',
+        },
+        {
+          q: 'Match each measure to how it helps the build-out.',
+          kind: 'match',
+          pairs: [
+            ['Standard stations and connections', 'Less engineering per job'],
+            ['Framework agreements', 'Predictable volumes for suppliers'],
+            ['Prefab and modular builds', 'Less work in the street'],
+            ['Training own technicians', 'More crews to do the work'],
+          ],
+          why: 'Capacity is the real limit, so each measure attacks one part of it: less engineering, steadier supply, less work on site and more crews.',
+        },
+        {
+          q: 'Which of these are real risks in the debate on speed against quality? Tick all that apply.',
+          kind: 'all',
+          options: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid', 'Bundling removes the need for permits', 'A replacement wave smooths itself out over the years', 'Standard designs make training unnecessary'],
+          answers: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid'],
+          why: 'Building fast with less experienced crews can create tomorrow’s failures, and waiting for firm requests can cause new congestion. Bundling does not remove permits, the wave does not smooth itself, and standards do not replace training.',
+        },
+      ],
+      practice: [
+        {
+          q: 'When a street is reinforced, a 400 kVA transformer from 2015 comes out for a 630 kVA one. What is the best use for the old one?',
+          kind: 'best',
+          options: ['Keep it in the warehouse as a spare for transformer faults', 'Send it for recycling: it is already ten years old', 'Sell the transformer back to the manufacturer at the new price', 'Have it checked and placed again elsewhere, where 400 kVA is enough'],
+          answer: 'Have it checked and placed again elsewhere, where 400 kVA is enough',
+          close: 'Keep it in the warehouse as a spare for transformer faults',
+          why: 'A healthy ten-year-old transformer has decades to go, and placing it again can save up to a year of delivery time. Keeping a few as fault spares is fine too, but a whole wave of outgoing units belongs back at work. Recycling throws lifetime away.',
         },
       ],
       situation: {

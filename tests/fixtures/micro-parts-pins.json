@@ -142,6 +142,118 @@
       "plan",
       "dilemma",
       "workload"
+    ],
+    "eng.transformers.principle": [
+      "ratio",
+      "rating",
+      "losses",
+      "nameplate",
+      "taps"
+    ],
+    "eng.transformers.station": [
+      "kiosk",
+      "sizing",
+      "impedance",
+      "vector",
+      "trouble"
+    ],
+    "eng.transformers.losses": [
+      "balance",
+      "ecodesign",
+      "capital",
+      "amorphous",
+      "tenders"
+    ],
+    "eng.transformers.voltage": [
+      "band",
+      "taps",
+      "inverters",
+      "remedies",
+      "field"
+    ],
+    "eng.transformers.ageing": [
+      "paper",
+      "inertia",
+      "profile",
+      "oil",
+      "sealed"
+    ],
+    "eng.transformers.loading": [
+      "rating",
+      "rate",
+      "limits",
+      "data",
+      "traps"
+    ],
+    "eng.transformers.dga": [
+      "gases",
+      "duval",
+      "paper",
+      "practice",
+      "debate"
+    ],
+    "eng.transformers.health": [
+      "index",
+      "score",
+      "methods",
+      "choices",
+      "data"
+    ],
+    "eng.transformers.cables": [
+      "families",
+      "joints",
+      "weak",
+      "causes",
+      "debate"
+    ],
+    "eng.transformers.faults": [
+      "rings",
+      "switch",
+      "locate",
+      "repair",
+      "digging"
+    ],
+    "eng.transformers.diagnostics": [
+      "pd",
+      "tandelta",
+      "online",
+      "rates",
+      "traps"
+    ],
+    "eng.transformers.rating": [
+      "rating",
+      "square",
+      "drying",
+      "dynamic",
+      "weak"
+    ],
+    "eng.transformers.connections": [
+      "steps",
+      "size",
+      "wait",
+      "terms",
+      "improve"
+    ],
+    "eng.transformers.standard": [
+      "catalogue",
+      "sizes",
+      "buying",
+      "cost",
+      "discipline"
+    ],
+    "eng.transformers.procurement": [
+      "spec",
+      "criteria",
+      "fat",
+      "delivery",
+      "prices"
+    ],
+    "eng.transformers.wave": [
+      "waves",
+      "bundling",
+      "capacity",
+      "materials",
+      "speed"
     ]
   }
 }
