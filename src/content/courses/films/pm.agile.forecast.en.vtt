@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.813 --> 00:00:04.876
+The cone of uncertainty is a model from Barry Boehm in nineteen eighty-one,
+
+2
+00:00:05.085 --> 00:00:07.233
+later worked out by Steve McConnell.
+
+3
+00:00:07.897 --> 00:00:10.649
+The earlier in a project, the wider the range.
+
+4
+00:00:11.635 --> 00:00:16.465
+At the initial idea it lands at zero point two five to four times the estimate.
+
+5
+00:00:17.257 --> 00:00:20.195
+Largely expert judgement, not hard measurement.
+
+6
+00:00:21.262 --> 00:00:25.697
+The cone only narrows if you really remove uncertainty, say with working pieces.
+
+7
+00:00:26.437 --> 00:00:27.888
+Time alone doesn't help.
+
+8
+00:00:29.209 --> 00:00:32.669
+A probabilistic forecast gives not a date but a probability,
+
+9
+00:00:32.761 --> 00:00:36.755
+say an eighty-five percent chance it is done before the first of March.
+
+10
+00:00:37.747 --> 00:00:41.567
+That's more honest, and the sponsor chooses how much certainty he wants.
+
+11
+00:00:42.637 --> 00:00:45.528
+The basis is historical data, often the throughput,
+
+12
+00:00:45.655 --> 00:00:47.861
+the items the team finishes per week.
+
+13
+00:00:48.817 --> 00:00:53.217
+Four to eight a week with sixty open gives seven and a half to fifteen weeks.
+
+14
+00:00:54.593 --> 00:00:57.263
+A Monte Carlo simulation draws random weeks
+
+15
+00:00:57.309 --> 00:00:59.655
+from the real history thousands of times,
+
+16
+00:00:59.840 --> 00:01:01.639
+until sixty items are done.
+
+17
+00:01:02.610 --> 00:01:04.711
+That gives thousands of end dates.
+
+18
+00:01:05.486 --> 00:01:09.410
+You read off when fifty percent of runs are done, and when eighty-five.
+
+19
+00:01:10.446 --> 00:01:14.486
+Daniel Vacanti and Troy Magennis made this popular in agile teams.
+
+20
+00:01:15.287 --> 00:01:18.526
+It only works if the way of working stays roughly the same.
+
+21
+00:01:19.804 --> 00:01:22.532
+NoEstimates took off around twenty twelve.
+
+22
+00:01:23.237 --> 00:01:27.881
+Stop estimating each item, cut work small and forecast by counting items.
+
+23
+00:01:28.999 --> 00:01:32.087
+Critics say you need a size for investment decisions.
+
+24
+00:01:33.151 --> 00:01:35.206
+A recurring problem is Goodhart's law.
+
+25
+00:01:35.896 --> 00:01:39.135
+When a measure becomes a target, it ceases to be a good measure.
+
+26
+00:01:40.145 --> 00:01:44.569
+Make velocity or points a target, and people serve the measure instead of the work.
+
+27
+00:01:45.604 --> 00:01:47.311
+You know ranges from estimating.
+
+28
+00:01:47.976 --> 00:01:52.225
+The difference is that here the data comes from the team itself, not from a feeling.
+
+29
+00:01:53.212 --> 00:01:57.682
+In the steering committee, ask what data the date rests on and how certain it is.
+
+30
+00:01:58.460 --> 00:02:00.515
+And what does twenty percent more backlog do?
+
+31
+00:02:01.811 --> 00:02:05.445
+A team at a packaging-film maker replaces the labelling system.
+
+32
+00:02:06.137 --> 00:02:10.619
+Forty-eight small items are open, and the steering committee wants a go-live date.
+
+33
+00:02:11.695 --> 00:02:15.897
+In ten weeks the team finished fifty items, five a week on average.
+
+34
+00:02:16.856 --> 00:02:19.608
+Ten thousand runs give three in four done within
+
+35
+00:02:19.631 --> 00:02:22.266
+ten weeks and ninety-eight percent within eleven.
+
+36
+00:02:22.920 --> 00:02:24.685
+Practically all within twelve.
+
+37
+00:02:25.677 --> 00:02:26.768
+Which date do you advise?
+
+38
+00:02:27.538 --> 00:02:28.711
+First a quick check.
+
+39
+00:02:29.402 --> 00:02:33.663
+At five a week on average, forty-eight items are about ten weeks of work,
+
+40
+00:02:33.779 --> 00:02:34.998
+matching the simulation.
+
+41
+00:02:36.013 --> 00:02:39.867
+In the slowest week only three get done, which gives sixteen weeks.
+
+42
+00:02:40.633 --> 00:02:42.804
+But every week that slow is unlikely.
+
+43
+00:02:43.818 --> 00:02:46.906
+Within ten weeks is only about seventy-five percent.
+
+44
+00:02:47.640 --> 00:02:51.889
+For eighty-five percent certainty, advise eleven weeks as the commitment.
+
+45
+00:02:52.946 --> 00:02:57.149
+Add that ten weeks is little history, so the spread is probably wider.
+
+46
+00:02:57.883 --> 00:02:59.787
+If the list grows, the date moves.
+
+47
+00:03:00.566 --> 00:03:01.855
+We update it weekly.

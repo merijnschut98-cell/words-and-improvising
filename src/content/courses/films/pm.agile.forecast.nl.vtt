@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.812 --> 00:00:02.136
+De onzekerheidskegel (cone of uncertainty)
+
+2
+00:00:02.182 --> 00:00:05.166
+is een model van Barry Boehm uit negentienhonderdeenentachtig,
+
+3
+00:00:05.479 --> 00:00:07.499
+later uitgewerkt door Steve McConnell.
+
+4
+00:00:08.144 --> 00:00:11.037
+Hoe vroeger in een project, hoe breder de bandbreedte.
+
+5
+00:00:12.041 --> 00:00:13.933
+Bij het eerste idee ligt het tussen nul komma
+
+6
+00:00:13.968 --> 00:00:16.058
+vijfentwintig en vier keer de schatting.
+
+7
+00:00:16.741 --> 00:00:19.760
+Grotendeels ervaringsoordeel, geen harde meting.
+
+8
+00:00:20.747 --> 00:00:25.252
+De kegel smalt alleen als je echt onzekerheid wegneemt, zoals met werkende stukken.
+
+9
+00:00:25.920 --> 00:00:26.914
+Tijd alleen helpt niet.
+
+10
+00:00:28.204 --> 00:00:29.736
+Een probabilistische voorspelling (probabilistic forecast)
+
+11
+00:00:29.771 --> 00:00:31.234
+geeft geen datum maar een kans,
+
+12
+00:00:31.455 --> 00:00:34.706
+zoals vijfentachtig procent kans dat het voor één maart af is.
+
+13
+00:00:35.653 --> 00:00:39.411
+Dat is eerlijker, en de opdrachtgever kiest zelf hoeveel zekerheid hij wil.
+
+14
+00:00:40.355 --> 00:00:43.509
+De basis is historische data, vaak de throughput,
+
+15
+00:00:43.846 --> 00:00:45.715
+de items die het team per week afmaakt.
+
+16
+00:00:46.683 --> 00:00:50.398
+Vier tot acht per week bij zestig open geeft zevenenhalf tot vijftien weken.
+
+17
+00:00:51.661 --> 00:00:53.054
+Een Monte Carlo-simulatie (Monte Carlo simulation)
+
+18
+00:00:53.101 --> 00:00:56.096
+trekt duizenden keren willekeurig weken uit de echte historie,
+
+19
+00:00:56.421 --> 00:00:57.965
+tot zestig items af zijn.
+
+20
+00:00:58.937 --> 00:01:00.864
+Zo ontstaan duizenden einddata.
+
+21
+00:01:01.561 --> 00:01:06.124
+Je leest af wanneer vijftig procent van de runs klaar is, en wanneer vijfentachtig.
+
+22
+00:01:07.164 --> 00:01:11.262
+Daniel Vacanti en Troy Magennis maakten dit populair in agile teams.
+
+23
+00:01:11.933 --> 00:01:14.952
+Het werkt alleen als de manier van werken ongeveer gelijk blijft.
+
+24
+00:01:16.266 --> 00:01:18.693
+NoEstimates kwam rond tweeduizend twaalf op gang.
+
+25
+00:01:19.384 --> 00:01:23.645
+Stop met schatten per item, knip werk klein en voorspel met het aantal items.
+
+26
+00:01:24.622 --> 00:01:28.719
+Critici zeggen dat je voor investeringsbeslissingen wel een grootte moet weten.
+
+27
+00:01:29.690 --> 00:01:32.012
+Een terugkerend probleem is de wet van Goodhart (Goodhart’s law).
+
+28
+00:01:32.718 --> 00:01:35.678
+Zodra een maat een doel wordt, is het geen goede maat meer.
+
+29
+00:01:36.622 --> 00:01:38.468
+Maak je velocity of punten een doel,
+
+30
+00:01:38.735 --> 00:01:40.790
+dan bedienen mensen de maat in plaats van het werk.
+
+31
+00:01:41.748 --> 00:01:43.385
+Bandbreedten ken je al van schatten.
+
+32
+00:01:44.057 --> 00:01:47.982
+Het verschil is dat de data hier van het team zelf komt, niet van gevoel.
+
+33
+00:01:48.940 --> 00:01:52.899
+Vraag in de stuurgroep op welke data de datum rust en hoe zeker hij is.
+
+34
+00:01:53.567 --> 00:01:55.169
+En wat doet twintig procent meer backlog?
+
+35
+00:01:56.474 --> 00:01:59.887
+Een team bij een maker van verpakkingsfolie vervangt het labelsysteem.
+
+36
+00:02:00.576 --> 00:02:05.011
+Nog achtenveertig kleine items staan open, en de stuurgroep wil een livegangdatum.
+
+37
+00:02:06.006 --> 00:02:09.454
+In tien weken maakte het team vijftig items af, gemiddeld vijf per week.
+
+38
+00:02:10.430 --> 00:02:13.112
+Tienduizend runs geven drie op de vier klaar binnen
+
+39
+00:02:13.170 --> 00:02:15.805
+tien weken en achtennegentig procent binnen elf.
+
+40
+00:02:16.464 --> 00:02:17.846
+Vrijwel alle binnen twaalf.
+
+41
+00:02:18.820 --> 00:02:20.132
+Welke datum adviseer je?
+
+42
+00:02:20.837 --> 00:02:22.068
+Eerst een snelle controle.
+
+43
+00:02:22.777 --> 00:02:26.156
+Bij gemiddeld vijf per week zijn achtenveertig items rond tien weken werk,
+
+44
+00:02:26.365 --> 00:02:27.456
+zoals de simulatie.
+
+45
+00:02:28.474 --> 00:02:31.631
+In de traagste week komen er maar drie af, dat geeft zestien weken.
+
+46
+00:02:32.311 --> 00:02:34.436
+Maar alle weken zo traag is onwaarschijnlijk.
+
+47
+00:02:35.450 --> 00:02:38.155
+Binnen tien weken is maar zo'n vijfenzeventig procent.
+
+48
+00:02:38.906 --> 00:02:42.888
+Voor vijfentachtig procent zekerheid adviseer je elf weken als toezegging.
+
+49
+00:02:43.917 --> 00:02:46.146
+Zeg erbij dat tien weken historie weinig is,
+
+50
+00:02:46.459 --> 00:02:48.293
+dus de spreiding is waarschijnlijk groter.
+
+51
+00:02:48.958 --> 00:02:51.037
+Groeit de lijst, dan schuift de datum.
+
+52
+00:02:51.733 --> 00:02:52.894
+Die werken we elke week bij.

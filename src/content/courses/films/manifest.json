@@ -1382,6 +1382,108 @@
         ],
         "vtt": "src/content/courses/films/pm.devops.pipeline.en.vtt"
       }
+    },
+    "pm.agile.forecast": {
+      "poster": "src/content/courses/films/pm.agile.forecast.jpg",
+      "nl": {
+        "dur": 174.6,
+        "bytes": 3874887,
+        "scenes": [
+          0,
+          27.77,
+          51.23,
+          75.83,
+          116.04
+        ],
+        "vtt": "src/content/courses/films/pm.agile.forecast.nl.vtt"
+      },
+      "en": {
+        "dur": 183.6,
+        "bytes": 3963842,
+        "scenes": [
+          0,
+          28.77,
+          54.16,
+          79.37,
+          121.38
+        ],
+        "vtt": "src/content/courses/films/pm.agile.forecast.en.vtt"
+      }
+    },
+    "pm.agile.flowsteer": {
+      "poster": "src/content/courses/films/pm.agile.flowsteer.jpg",
+      "nl": {
+        "dur": 146.3,
+        "bytes": 3231914,
+        "scenes": [
+          0,
+          8.15,
+          31.48,
+          65.55,
+          108.56
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowsteer.nl.vtt"
+      },
+      "en": {
+        "dur": 154.6,
+        "bytes": 3345830,
+        "scenes": [
+          0,
+          8.81,
+          32.84,
+          69.74,
+          114.38
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowsteer.en.vtt"
+      }
+    },
+    "pm.agile.board": {
+      "poster": "src/content/courses/films/pm.agile.board.jpg",
+      "nl": {
+        "dur": 112.8,
+        "bytes": 2737755,
+        "scenes": [
+          0,
+          30.74,
+          69.39
+        ],
+        "vtt": "src/content/courses/films/pm.agile.board.nl.vtt"
+      },
+      "en": {
+        "dur": 116.9,
+        "bytes": 2781046,
+        "scenes": [
+          0,
+          31.4,
+          70.18
+        ],
+        "vtt": "src/content/courses/films/pm.agile.board.en.vtt"
+      }
+    },
+    "pm.agile.flowmetrics": {
+      "poster": "src/content/courses/films/pm.agile.flowmetrics.jpg",
+      "nl": {
+        "dur": 134.9,
+        "bytes": 3337010,
+        "scenes": [
+          0,
+          8.04,
+          43.28,
+          96.91
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowmetrics.nl.vtt"
+      },
+      "en": {
+        "dur": 149.5,
+        "bytes": 3590720,
+        "scenes": [
+          0,
+          8.91,
+          47.12,
+          105.72
+        ],
+        "vtt": "src/content/courses/films/pm.agile.flowmetrics.en.vtt"
+      }
     }
   }
 }
