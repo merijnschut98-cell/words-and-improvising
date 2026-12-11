@@ -1506,6 +1506,31 @@
         ],
         "vtt": "src/content/courses/films/eng.moulding.machine.en.vtt"
       }
+    },
+    "eng.moulding.screw": {
+      "poster": "src/content/courses/films/eng.moulding.screw.jpg",
+      "nl": {
+        "dur": 147.6,
+        "bytes": 3173133,
+        "scenes": [
+          0,
+          15.41,
+          46.19,
+          91.54
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.screw.nl.vtt"
+      },
+      "en": {
+        "dur": 156.1,
+        "bytes": 3296467,
+        "scenes": [
+          0,
+          16.45,
+          47.8,
+          94.75
+        ],
+        "vtt": "src/content/courses/films/eng.moulding.screw.en.vtt"
+      }
     }
   }
 }
