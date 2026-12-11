@@ -459,8 +459,8 @@ export default {
   },
   'eng.power/electric': {
     2: {
-      nl: 'Met Werkkennis ga je met energie van de fabriek rekenen. Je kijkt naar basislast, pieken en kWh per product. Aan het eind kun je beantwoorden hoeveel een machine in stilstand verbruikt en wat de energie per ton van een lijn is.',
-      en: 'From Working knowledge on, you start calculating with the plant’s energy. You look at base load, peaks and kWh per product. Once you finish, you can answer how much a machine uses while idle and what the energy per tonne of a line is.',
+      nl: 'Met Werkkennis ga je met energie van de fabriek rekenen. Je kijkt naar basislast, pieken en kWh per product. Aan het eind kun je beantwoorden waar je begint als een fabriek in het weekend nog veel verbruikt en wat de energie per ton van een lijn is.',
+      en: 'From Working knowledge on, you start calculating with the plant’s energy. You look at base load, peaks and kWh per product. Once you finish, you can answer where to start when a plant still uses a lot at the weekend and what the energy per tonne of a line is.',
     },
     3: {
       nl: 'Nu je Gevorderd opent, gaat het om blind- en schijnbaar vermogen. Je beslist wat een slechte arbeidsfactor je kost, ook als de rekening het niet laat zien. Dan kun je uitleggen wat de kabels moeten dragen en waarom compensatie soms toch loont.',

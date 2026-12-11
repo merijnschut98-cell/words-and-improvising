@@ -41,7 +41,7 @@ export default {
           id: 'phases',
           title: 'Three-phase power',
           teach: [
-            'Industry runs on three-phase alternating current: three wires, each with a voltage that swings back and forth 50 times a second (50 Hz), each a third of a cycle behind the other. In Europe that is 400 V between two phases and 230 V between a phase and neutral, the return wire.\n\nThe electrical power of a three-phase load is √3 × voltage × current × power factor. A motor drawing 30 A at 400 V with a power factor of 0.85 takes about 17.7 kW.',
+            'Industry runs on three-phase alternating current: three wires, each with a voltage that swings back and forth 50 times a second (50 Hz), each a third of a cycle behind the other. In Europe that is 400 V between two phases and 230 V between a phase and neutral, the return wire.\n\nThe electrical power of a three-phase load is √3 × voltage × current × power factor (explained next). A motor drawing 30 A at 400 V with a power factor of 0.85 takes about 17.7 kW.',
           ],
           ask: ['r1'],
         },
@@ -184,7 +184,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A plant draws 1,200 kW in production, two shifts five days a week: 80 hours. The other 88 hours of the week it still draws 400 kW with nothing produced. That is about 96,000 kWh in production hours against 35,200 kWh with no production: 27% of all energy is used while nothing is made.\n\nA walk-round at night finds compressors, extraction and two ovens on standby. If half of that 400 kW can be switched off, that saves about 880,000 kWh a year, roughly €132,000 at €0.15 per kWh, before any investment.',
+            text: 'A plant draws 1,200 kW in production, two shifts five days a week: 80 hours. The other 88 hours of the week it still draws 400 kW with nothing produced. That is about 96,000 kWh in production hours against 35,200 kWh with no production: 27% of all energy is used while nothing is made.\n\nA walk-round at night finds compressors, extraction and two ovens on standby. If half of that 400 kW can be switched off, that saves about 880,000 kWh a year over 50 weeks, roughly €132,000 at €0.15 per kWh, before any investment.',
           },
           ask: ['r3', 'c0'],
         },
@@ -516,17 +516,18 @@ export default {
       parts: [
         {
           id: 'field',
-          title: 'Stator, rotor and rotating field',
+          title: 'Rotating field and synchronous speed',
           teach: [
             'The three-phase induction motor (also called asynchronous or squirrel-cage motor) drives most pumps, fans, conveyors and compressors: robust, cheap, little maintenance. The stator, the fixed outer part with copper windings, makes a rotating magnetic field.\n\nThe rotor, the turning part inside on the shaft, is dragged along by that field. Its speed is set by the grid frequency and the number of poles: the magnetic poles the windings form, 2, 4, 6 or more.',
+            'Synchronous speed, the speed of the rotating field, = 120 × frequency / number of poles. At 50 Hz: 2 poles give 3,000 rpm, 4 poles 1,500, 8 poles 750.',
           ],
           ask: ['r0'],
         },
         {
           id: 'slip',
-          title: 'Synchronous speed and slip',
+          title: 'Slip',
           teach: [
-            'Synchronous speed, the speed of the rotating field, = 120 × frequency / number of poles. At 50 Hz: 2 poles give 3,000 rpm, 4 poles 1,500, 6 poles 1,000.\n\nThe rotor always runs a little slower: the slip, typically 1 to 5%. Without slip the field would not cut through the rotor, and no current and no torque would be made. A 4-pole motor turns at about 1,450 to 1,480 rpm; more load means a little more slip.',
+            'The rotor always runs a little slower than the synchronous speed: that difference is the slip, typically 1 to 5%. Without slip the field would not cut through the rotor, and no current and no torque would be made. A 4-pole motor turns at about 1,450 to 1,480 rpm; more load means a little more slip.',
           ],
           film: true,
           ask: ['r1', 'c0'],
@@ -795,12 +796,6 @@ export default {
           teach: [
             'Voltage unbalance is a difference between the three phase voltages. A small voltage unbalance causes a much larger current unbalance, often quoted as 6 to 10 times, and extra heating of roughly 2 × (unbalance in %)² percent, a NEMA rule of thumb: 3% unbalance, about 18% more heating.\n\nAbove 1% NEMA advises derating. Losing one phase is worse: the motor may keep running on two and overheat. Electronic relays and thermistors, temperature sensors in the winding, catch what a simple relay misses.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'A 45 kW conveyor motor trips about twice a week. The overload relay is set to 80 A; the nameplate says 81 A. Measured at full load: phase voltages 400, 396 and 389 V, a voltage unbalance of about 1.5%; phase currents 78, 84 and 71 A, a current unbalance of about 8.6%. Insulation resistance 1,000 MΩ, polarization index 2.6.',
-            ask: 'Where do you look for the cause of the trips, and what is fine?',
-            reveal: 'The current unbalance is almost six times the voltage unbalance. The 84 A phase runs 5% above the 80 A setting hour after hour, and unbalance heats the winding more than the currents suggest; many electronic relays also trip on current unbalance itself. That explains the trips.\n\nThe relay setting and insulation are fine; look for a loose terminal or a weak contact on the low phase, then upstream at the supply.',
-          },
           ask: ['r0'],
         },
         {
@@ -809,6 +804,12 @@ export default {
           teach: [
             'The insulation resistance test measures the resistance from the winding to the motor frame with a DC test voltage, typically 500 V for motors under 1 kV (IEEE 43). The meter is often just called a megger. IEEE 43 recommends at least 5 MΩ for most modern low-voltage windings.\n\nThe polarization index, the 10-minute reading divided by the 1-minute reading, should be 2 or more for modern insulation. A falling trend matters more than one value; a damp motor after months in store reads low.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'A 45 kW conveyor motor trips about twice a week. The overload relay is set to 80 A; the nameplate says 81 A. Measured at full load: phase voltages 400, 396 and 389 V, a voltage unbalance of about 1.5%; phase currents 78, 84 and 71 A, a current unbalance of about 8.6%. Insulation resistance 1,000 MΩ, polarization index 2.6.',
+            ask: 'Where do you look for the cause of the trips, and what is fine?',
+            reveal: 'The current unbalance is almost six times the voltage unbalance. The 84 A phase runs 5% above the 80 A setting hour after hour, and unbalance heats the winding more than the currents suggest; many electronic relays also trip on current unbalance itself. That explains the trips.\n\nThe relay setting and insulation are fine; look for a loose terminal or a weak contact on the low phase, then upstream at the supply.',
+          },
           ask: ['r2'],
         },
         {
@@ -824,7 +825,7 @@ export default {
       recall: [
         {
           q: 'A motor draws clearly different currents in its three phases, while the relay is set to the nameplate current. What is the first step?',
-          options: ['Measure the insulation resistance of the windings with a megger', 'Set the overload relay one trip class higher', 'Grease the bearings and then restart the motor', 'Measure the three phase voltages: a small unbalance there gives much more current unbalance'],
+          options: ['Choose a motor one frame size larger so it runs cooler', 'Set the overload relay one trip class higher', 'Grease the bearings and then restart the motor', 'Measure the three phase voltages: a small unbalance there gives much more current unbalance'],
           answer: 'Measure the three phase voltages: a small unbalance there gives much more current unbalance',
           why: 'A small voltage unbalance gives a much larger current unbalance and extra heating. First check whether the unbalance is in the supply before touching the relay.',
         },
@@ -945,8 +946,8 @@ export default {
       recall: [
         {
           q: 'All four motors have just failed. Which one deserves an IE4 replacement first?',
-          options: ['A 4 kW motor running 1,000 hours a year', 'A 90 kW motor running 7,000 hours a year', 'A 90 kW standby motor that runs 200 hours a year', 'A 15 kW motor running 2,000 hours a year'],
-          answer: 'A 90 kW motor running 7,000 hours a year',
+          options: ['A 4 kW motor running 1,000 hours a year', 'A 110 kW motor running 6,500 hours a year', 'A 90 kW standby motor that runs 200 hours a year', 'A 15 kW motor running 2,000 hours a year'],
+          answer: 'A 110 kW motor running 6,500 hours a year',
           why: 'Savings scale with kWh: high power and many hours. The standby motor is big but barely runs.',
         },
         {
@@ -1036,10 +1037,6 @@ export default {
           teach: [
             'A soft starter ramps up the motor voltage over a few seconds, cutting the inrush current, the surge at switch-on, and the jolt. It does not change the running speed, and it gives less starting torque, so a machine that must start under heavy load may stall.\n\nA star-delta starter is the older, cheaper way: it starts the motor with its windings in star, at about a third of the DOL current and torque, then switches to delta for running. It suits motors that start without much load.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'The 90 kW motor of a crusher, a machine that breaks up stone or scrap, starts direct on line. Its rated current is about 160 A at 400 V, so the start draws roughly 1,000 to 1,300 A for a few seconds. Each start dips the voltage in the plant: lights flicker and two VFDs elsewhere trip, switch themselves off, on undervoltage.\n\nA soft starter would cut the inrush to about 3 to 4 times rated, but the crusher often has to start full of material, and a soft starter’s reduced torque may stall it. A VFD limits the current to about rated while giving full torque from standstill. The more expensive device is the one that fits here.',
-          },
           ask: ['r3'],
         },
         {
@@ -1048,6 +1045,10 @@ export default {
           teach: [
             'A variable frequency drive (VFD, also called inverter or frequency converter) changes the frequency, and so the speed, smoothly. It also starts the motor gently, with full torque from low speed and the current kept near rated.\n\nUses: matching pump and fan speed to demand, conveyor speed, process control. On a centrifugal pump (the common type with a spinning impeller) or fan, power falls with roughly the cube of speed (the affinity laws): at 80% speed about half the power, though real savings are smaller.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'The 90 kW motor of a crusher, a machine that breaks up stone or scrap, starts direct on line. Its rated current is about 160 A at 400 V, so the start draws roughly 1,000 to 1,300 A for a few seconds. Each start dips the voltage in the plant: lights flicker and two VFDs elsewhere trip, switch themselves off, on undervoltage.\n\nA soft starter would cut the inrush to about 3 to 4 times rated, but the crusher often has to start full of material, and a soft starter’s reduced torque may stall it. A VFD limits the current to about rated while giving full torque from standstill. The more expensive device is the one that fits here.',
+          },
           ask: ['r1'],
         },
         {
@@ -1456,10 +1457,10 @@ export default {
           why: 'Where braking is frequent and large, as with hoists and cranes, regeneration pays. A resistor is fine for a fan that coasts down once a day.',
         },
         {
-          q: 'A machine builder sizes every drive for heavy duty at 150%, the fans included. What do you ask?',
-          options: ['Whether the fans could do with normal duty', 'Whether the drives can run at 60 Hz as well', 'Whether the fan motors could be IE5 instead', 'Whether the drive cables have enough copper'],
-          answer: 'Whether the fans could do with normal duty',
-          why: 'Fans start light and rarely overload, so normal duty is enough; heavy duty means a larger, dearer drive.',
+          q: 'A machine builder sizes every drive for heavy duty at 150%, the cooling water pumps included. What do you ask?',
+          options: ['Whether the pumps could do with normal duty', 'Whether the drives can run at 60 Hz as well', 'Whether the pump motors could be IE5 instead', 'Whether the drive cables have enough copper'],
+          answer: 'Whether the pumps could do with normal duty',
+          why: 'Pumps start light and rarely overload, so normal duty is enough; heavy duty means a larger, dearer drive.',
         },
         {
           q: 'A supplier quotes only the efficiency at full load for his drive. Why is that not enough according to the efficiency classes of IEC 61800-9-2?',
@@ -1537,10 +1538,6 @@ export default {
           teach: [
             'Leaks are the big loss. In plants without a leak programme, often 20 to 30% of the compressor output escapes through couplings, hoses and valves.\n\nA leak test shows it: at a weekend, with production stopped, check how much of the time the compressor still runs loaded, actually compressing. That share of its output is mostly leaks. Ultrasonic detectors hear the hiss you can’t; tagging and fixing leaks is a classic quick win.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'A weekend test: production stopped, nothing should use air. The 75 kW compressor delivers 10 m³ of air per minute when loaded and runs loaded 40% of the time. So leaks are about 4 m³ per minute, and they run all year, 8,760 hours: 75 kW × 40% × 8,760 hours is about 263,000 kWh, roughly €39,000 a year at €0.15 per kWh, and we have not even counted the power it draws running unloaded. A leak survey and repair round typically costs a few thousand euros.\n\nThe leaks first. They cost about €39,000 a year and the repair a few thousand euros, so it pays back quickly.\n\nThen lower the pressure by 1 bar and save roughly another 7%.',
-          },
           ask: ['r0', 'r2'],
         },
         {
@@ -1549,6 +1546,10 @@ export default {
           teach: [
             'Pressure costs energy. The network pressure is the pressure the compressors keep in the pipes. Each extra bar costs roughly 7% more compressor energy (estimates run from about 6 to 8%), and it makes every leak bigger.\n\nMany plants run at 7 or 8 bar because one machine needs it. Solve that machine locally (a booster, a small extra compressor for that machine; a bigger supply line; a local tank) and lower the whole network.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'A weekend test: production stopped, nothing should use air. The 75 kW compressor delivers 10 m³ of air per minute when loaded and runs loaded 40% of the time. So leaks are about 4 m³ per minute, and they run all year, 8,760 hours: 75 kW × 40% × 8,760 hours is about 263,000 kWh, roughly €39,000 a year at €0.15 per kWh, and we have not even counted the power it draws running unloaded. A leak survey and repair round typically costs a few thousand euros.\n\nThe leaks first. They cost about €39,000 a year and the repair a few thousand euros, so it pays back quickly.\n\nThen lower the pressure by 1 bar and save roughly another 7%.',
+          },
           ask: ['r1', 'r3', 'c0'],
         },
         {
@@ -1563,7 +1564,7 @@ export default {
           id: 'misuse',
           title: 'Misuse of air',
           teach: [
-            'Inappropriate use is the third loss: open blow-offs, cooling with air, making vacuum with air, where an electric fan, blower or vacuum pump would use a fraction of the energy.\n\nExperts argue about the best first step: more efficient compressors with variable speed, or less demand. Cutting demand is usually cheaper. The sharp question on a walk: “What is this air used for, and what could do it without compressed air?”',
+            'Inappropriate use is the third loss: open blow-offs, cooling with air, making vacuum with air, where an electric fan, blower or vacuum pump would use a fraction of the energy. Match them: a blower for the blow-off, a fan for the cooling, a vacuum pump for the vacuum.\n\nExperts argue about the best first step: more efficient compressors with variable speed, or less demand. Cutting demand is usually cheaper. The sharp question on a walk: “What is this air used for, and what could do it without compressed air?”',
           ],
           ask: ['r6'],
         },
@@ -1596,7 +1597,7 @@ export default {
         },
         {
           q: 'Compressed air is clean and handy. Why does an energy specialist still look at it critically?',
-          options: ['The air is too dirty for cylinders and tools', 'It is the most expensive way to deliver energy in a plant', 'It needs much more room than electric drives', 'Cylinders wear faster on it than on oil'],
+          options: ['The air is too dirty for cylinders and tools', 'It needs much more room than electric drives', 'It is the most expensive way to deliver energy in a plant', 'Cylinders wear faster on it than on oil'],
           answer: 'It is the most expensive way to deliver energy in a plant',
           why: 'Much of the energy turns into heat and leaks away, which is why compressed air is the most expensive utility. The convenience is exactly why it is used everywhere.',
         },
@@ -1621,8 +1622,8 @@ export default {
         {
           q: 'Put the steps to make compressed air more efficient in the right order.',
           kind: 'order',
-          items: ['Run a weekend test to measure the leakage', 'Find and repair the leaks', 'Lower the network pressure by a bar', 'Replace misuse with a blower or fan'],
-          why: 'First measure what leaks away, repair it, then lower the pressure and tackle the misuse. Lower pressure on a leaking network gains less.',
+          items: ['Run a weekend test to measure the leakage', 'Find and repair the leaks', 'Lower the network pressure by a bar'],
+          why: 'First measure what leaks away, repair it, then lower the pressure. Lower pressure on a leaking network gains less.',
         },
       ],
       situation: {
@@ -1749,7 +1750,7 @@ export default {
         {
           q: 'Put the steps for safe maintenance on a hydraulic machine in the right order.',
           kind: 'order',
-          items: ['Switch off the pump and lock it out', 'Bleed off the accumulator pressure', 'Support or lower raised loads', 'Verify there is no pressure left and start the work'],
+          items: ['Switch off the pump and lock it out', 'Bleed off the accumulator and support raised loads', 'Verify that the pressure gauge reads zero', 'Start the work'],
           why: 'An accumulator and a raised load hold energy after the pump has stopped. Only when everything is released and supported is it safe.',
         },
       ],
@@ -1792,7 +1793,7 @@ export default {
           teach: [
             'Specific power is the electrical power per unit of air delivered: kW per m³/min of free air at a stated pressure. A good screw compressor at about 7 bar needs roughly 6 to 7 kW per m³/min (US DOE material often assumes about 18 kW per 100 cfm, the same thing). Whole systems are often far worse.\n\nAt 6.5 kW per m³/min one cubic metre costs 6.5 / 60 = about 0.11 kWh, under €0.02 at €0.15. Small per m³, but plants use millions.',
           ],
-          ask: ['r0', 'r3'],
+          ask: ['r3'],
         },
         {
           id: 'unloaded',
@@ -1800,7 +1801,7 @@ export default {
           teach: [
             'Unloaded running is a fixed-speed compressor turning without compressing, waiting for the pressure to drop. It still draws roughly 25 to 35% of its full-load power. A compressor that runs half its hours unloaded wastes a lot.\n\nA VSD compressor, one with a variable speed drive, follows the demand instead. The usual best setup: fixed-speed units running fully loaded for the base, one VSD compressor trimming on top, and a master controller that sequences them.',
           ],
-          ask: ['r1'],
+          ask: ['r0', 'r1'],
         },
         {
           id: 'receiver',
@@ -1816,7 +1817,7 @@ export default {
           teach: [
             'ISO 8573-1 classes air quality with three numbers: solid particles, water and oil, written like 1.4.1. Water class 4 means a pressure dew point of +3 °C, typical of a refrigeration dryer; class 2 means −40 °C, which needs a desiccant dryer that uses part of the air to regenerate itself.\n\nSpecify what each user needs. Drying the whole plant to −40 °C for one sensitive machine costs energy every hour of the year.',
           ],
-          ask: ['r2', 'c0'],
+          ask: ['r2'],
         },
         {
           id: 'heat',
@@ -1830,7 +1831,7 @@ export default {
             ask: 'What do you do first: choose the trim compressor or tackle the leaks, and why?',
             reveal: 'Fix the leaks first. Then that 14 m³/min shrinks, and you size the trim compressor on what is left.\n\nOtherwise you buy a machine for air that is no longer needed.',
           },
-          ask: ['r5'],
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'What engineers say: “Ten kilowatts per cube. Half that room is running unloaded. Fix the leaks, then one VSD on trim and a controller.”',

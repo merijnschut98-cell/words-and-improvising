@@ -41,7 +41,7 @@ export default {
           id: 'phases',
           title: 'Draaistroom',
           teach: [
-            'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor. Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
+            'De industrie draait op draaistroom: drie draden, elk met een spanning die 50 keer per seconde heen en weer slingert (50 Hz), steeds een derde periode na de vorige. In Europa is dat 400 V tussen twee fasen en 230 V tussen een fase en de nul, de retourdraad.\n\nHet elektrisch vermogen van een driefasige belasting is √3 × spanning × stroom × arbeidsfactor (hierna uitgelegd). Een motor die 30 A trekt bij 400 V met een arbeidsfactor van 0,85 neemt zo’n 17,7 kW op.',
           ],
           ask: ['r1'],
         },
@@ -184,7 +184,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een fabriek trekt 1.200 kW tijdens productie, twee ploegen, vijf dagen per week: 80 uur. De andere 88 uur van de week trekt ze nog 400 kW zonder iets te maken. Dat is zo’n 96.000 kWh in productie-uren tegen 35.200 kWh zonder productie: 27% van alle energie gaat op terwijl er niks gemaakt wordt.\n\nEen nachtelijke ronde vindt compressoren, afzuiging en twee ovens op stand-by. Als de helft van die 400 kW uit kan, scheelt dat zo’n 880.000 kWh per jaar, ruwweg €132.000 bij €0,15 per kWh, zonder enige investering.',
+            text: 'Een fabriek trekt 1.200 kW tijdens productie, twee ploegen, vijf dagen per week: 80 uur. De andere 88 uur van de week trekt ze nog 400 kW zonder iets te maken. Dat is zo’n 96.000 kWh in productie-uren tegen 35.200 kWh zonder productie: 27% van alle energie gaat op terwijl er niks gemaakt wordt.\n\nEen nachtelijke ronde vindt compressoren, afzuiging en twee ovens op stand-by. Als de helft van die 400 kW uit kan, scheelt dat bij 50 weken zo’n 880.000 kWh per jaar, ruwweg €132.000 bij €0,15 per kWh, zonder enige investering.',
           },
           ask: ['r3', 'c0'],
         },
@@ -516,17 +516,18 @@ export default {
       parts: [
         {
           id: 'field',
-          title: 'Stator, rotor en draaiveld',
+          title: 'Draaiveld en synchroon toerental',
           teach: [
             'De driefasige asynchrone motor (ook kooiankermotor of inductiemotor) drijft de meeste pompen, ventilatoren, transportbanden en compressoren aan: robuust, goedkoop, weinig onderhoud. De stator, het vaste buitendeel met koperen wikkelingen, maakt een draaiend magnetisch veld.\n\nDe rotor, het draaiende deel binnenin op de as, wordt door dat veld meegesleept. Het toerental hangt af van de netfrequentie en het aantal polen: de magnetische polen die de wikkelingen vormen, 2, 4, 6 of meer.',
+            'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 8 polen 750.',
           ],
           ask: ['r0'],
         },
         {
           id: 'slip',
-          title: 'Synchroon toerental en slip',
+          title: 'Slip',
           teach: [
-            'Synchroon toerental, de snelheid van het draaiende veld, = 120 × frequentie / aantal polen. Bij 50 Hz: 2 polen geven 3.000 toeren per minuut, 4 polen 1.500, 6 polen 1.000.\n\nDe rotor draait altijd iets langzamer: de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
+            'De rotor draait altijd iets langzamer dan het synchrone toerental: dat verschil is de slip, meestal 1 tot 5%. Zonder slip zou het veld niet door de rotor snijden, en ontstaat er geen stroom en geen koppel. Een 4-polige motor draait zo’n 1.450 tot 1.480 toeren; meer belasting geeft iets meer slip.',
           ],
           film: true,
           ask: ['r1', 'c0'],
@@ -795,12 +796,6 @@ export default {
           teach: [
             'Spanningsonbalans (voltage unbalance) is een verschil tussen de drie fasespanningen. Een kleine spanningsonbalans geeft een veel grotere stroomonbalans, vaak genoemd: 6 tot 10 keer, en extra opwarming van ruwweg 2 × (onbalans in %)² procent, een vuistregel van NEMA: 3% onbalans, zo’n 18% meer opwarming.\n\nBoven 1% adviseert NEMA de motor lager te belasten. Eén fase kwijtraken is erger: de motor kan op twee fasen doordraaien en oververhit raken. Elektronische relais en thermistors, temperatuursensoren in de wikkeling, vangen op wat een simpel relais mist.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'Een transportbandmotor van 45 kW schakelt zo’n twee keer per week af. Het thermisch relais staat op 80 A; het typeplaatje zegt 81 A. Gemeten bij vollast: fasespanningen 400, 396 en 389 V, een spanningsonbalans van zo’n 1,5%; fasestromen 78, 84 en 71 A, een stroomonbalans van zo’n 8,6%. Isolatieweerstand 1.000 MΩ, polarisatie-index 2,6.',
-            ask: 'Waar zoek je de oorzaak van de afschakelingen, en wat is in orde?',
-            reveal: 'De stroomonbalans is bijna zes keer de spanningsonbalans. De fase van 84 A zit uur na uur 5% boven de instelling van 80 A, en onbalans verwarmt de wikkeling meer dan de stromen doen vermoeden; veel elektronische relais schakelen ook af op stroomonbalans zelf. Dat verklaart de afschakelingen.\n\nRelaisinstelling en isolatie zijn in orde; zoek een losse klem of een slecht contact op de lage fase, en kijk dan stroomopwaarts naar de voeding.',
-          },
           ask: ['r0'],
         },
         {
@@ -809,6 +804,12 @@ export default {
           teach: [
             'Bij de isolatieweerstandsmeting (insulation resistance test) meet je de weerstand van de wikkeling naar het motorhuis met een gelijkspanning, meestal 500 V voor motoren onder 1 kV (IEEE 43). De meter heet vaak gewoon een megger. IEEE 43 adviseert minstens 5 MΩ voor de meeste moderne laagspanningswikkelingen.\n\nDe polarisatie-index (polarization index), de waarde na 10 minuten gedeeld door die na 1 minuut, hoort bij moderne isolatie 2 of meer te zijn. Een dalende trend zegt meer dan één waarde; een vochtige motor na maanden in het magazijn meet laag.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'Een transportbandmotor van 45 kW schakelt zo’n twee keer per week af. Het thermisch relais staat op 80 A; het typeplaatje zegt 81 A. Gemeten bij vollast: fasespanningen 400, 396 en 389 V, een spanningsonbalans van zo’n 1,5%; fasestromen 78, 84 en 71 A, een stroomonbalans van zo’n 8,6%. Isolatieweerstand 1.000 MΩ, polarisatie-index 2,6.',
+            ask: 'Waar zoek je de oorzaak van de afschakelingen, en wat is in orde?',
+            reveal: 'De stroomonbalans is bijna zes keer de spanningsonbalans. De fase van 84 A zit uur na uur 5% boven de instelling van 80 A, en onbalans verwarmt de wikkeling meer dan de stromen doen vermoeden; veel elektronische relais schakelen ook af op stroomonbalans zelf. Dat verklaart de afschakelingen.\n\nRelaisinstelling en isolatie zijn in orde; zoek een losse klem of een slecht contact op de lage fase, en kijk dan stroomopwaarts naar de voeding.',
+          },
           ask: ['r2'],
         },
         {
@@ -824,7 +825,7 @@ export default {
       recall: [
         {
           q: 'Een motor trekt in de drie fasen duidelijk verschillende stromen, terwijl het relais op de stroom van het typeplaatje staat. Wat is de eerste stap?',
-          options: ['De isolatieweerstand van de wikkelingen met een megger meten', 'Het thermisch relais een uitschakelklasse hoger instellen', 'De lagers smeren en de motor daarna opnieuw starten', 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans'],
+          options: ['De motor een maat zwaarder kiezen zodat hij minder warm wordt', 'Het thermisch relais een uitschakelklasse hoger instellen', 'De lagers smeren en de motor daarna opnieuw starten', 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans'],
           answer: 'De drie fasespanningen meten: een kleine onbalans daar geeft veel meer stroomonbalans',
           why: 'Een kleine spanningsonbalans geeft een veel grotere stroomonbalans en extra opwarming. Zoek eerst of de onbalans in de voeding zit voordat je aan het relais komt.',
         },
@@ -945,8 +946,8 @@ export default {
       recall: [
         {
           q: 'Alle vier motoren zijn net kapotgegaan. Welke verdient als eerste een IE4-vervanger?',
-          options: ['Een motor van 4 kW die 1.000 uur per jaar draait', 'Een motor van 90 kW die 7.000 uur per jaar draait', 'Een reservemotor van 90 kW die 200 uur per jaar draait', 'Een motor van 15 kW die 2.000 uur per jaar draait'],
-          answer: 'Een motor van 90 kW die 7.000 uur per jaar draait',
+          options: ['Een motor van 4 kW die 1.000 uur per jaar draait', 'Een motor van 110 kW die 6.500 uur per jaar draait', 'Een reservemotor van 90 kW die 200 uur per jaar draait', 'Een motor van 15 kW die 2.000 uur per jaar draait'],
+          answer: 'Een motor van 110 kW die 6.500 uur per jaar draait',
           why: 'Besparingen schalen met de kWh: veel vermogen en veel uren. De reservemotor is groot maar draait bijna niet.',
         },
         {
@@ -1036,10 +1037,6 @@ export default {
           teach: [
             'Een softstarter laat de motorspanning in een paar seconden oplopen; dat beperkt de inschakelstroom (inrush current), de stroompiek bij het inschakelen, en de ruk. Het toerental tijdens bedrijf verandert er niet door, en hij geeft minder aanloopkoppel, dus een machine die zwaar belast moet starten kan blijven hangen.\n\nEen ster-driehoekschakeling is de oudere, goedkopere manier: de motor start met zijn wikkelingen in ster, met zo’n een derde van de stroom en het koppel van direct inschakelen, en schakelt dan om naar driehoek. Geschikt voor motoren die zonder veel belasting starten.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'De motor van 90 kW van een breker (crusher), een machine die steen of schroot vergruist, wordt direct ingeschakeld. Zijn nominale stroom is zo’n 160 A bij 400 V, dus bij de start trekt hij een paar seconden ruwweg 1.000 tot 1.300 A. Elke start laat de spanning in de fabriek dippen: lampen knipperen en twee frequentieregelaars elders vallen uit op onderspanning.\n\nEen softstarter zou de aanloopstroom terugbrengen naar zo’n 3 à 4 keer nominaal, maar de breker moet vaak vol materiaal starten, en met het lagere koppel van een softstarter kan hij blijven hangen. Een frequentieregelaar houdt de stroom rond nominaal en geeft vol koppel vanuit stilstand. Hier past het duurdere apparaat.',
-          },
           ask: ['r3'],
         },
         {
@@ -1048,6 +1045,10 @@ export default {
           teach: [
             'Een frequentieregelaar (VFD, ook omvormer) verandert de frequentie en daarmee het toerental, traploos. Hij laat de motor ook rustig aanlopen, met vol koppel vanaf een laag toerental en de stroom rond nominaal.\n\nToepassingen: pomp- en ventilatortoerental afstemmen op de vraag, bandsnelheid, procesregeling. Bij een centrifugaalpomp (het gangbare type met een draaiende waaier) of ventilator daalt het vermogen met ruwweg de derde macht van het toerental (de affiniteitswetten, affinity laws): op 80% toerental zo’n half vermogen, al valt de echte besparing lager uit.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'De motor van 90 kW van een breker (crusher), een machine die steen of schroot vergruist, wordt direct ingeschakeld. Zijn nominale stroom is zo’n 160 A bij 400 V, dus bij de start trekt hij een paar seconden ruwweg 1.000 tot 1.300 A. Elke start laat de spanning in de fabriek dippen: lampen knipperen en twee frequentieregelaars elders vallen uit op onderspanning.\n\nEen softstarter zou de aanloopstroom terugbrengen naar zo’n 3 à 4 keer nominaal, maar de breker moet vaak vol materiaal starten, en met het lagere koppel van een softstarter kan hij blijven hangen. Een frequentieregelaar houdt de stroom rond nominaal en geeft vol koppel vanuit stilstand. Hier past het duurdere apparaat.',
+          },
           ask: ['r1'],
         },
         {
@@ -1456,10 +1457,10 @@ export default {
           why: 'Waar vaak en veel wordt geremd, zoals bij takels en kranen, loont terugleveren. Een remweerstand is prima voor een ventilator die één keer per dag uitloopt.',
         },
         {
-          q: 'Een machinebouwer kiest elke regelaar voor heavy duty op 150%, ook die van de ventilatoren. Wat vraag je?',
-          options: ['Of de ventilatoren met normal duty toe kunnen', 'Of de regelaars ook op 60 Hz kunnen draaien', 'Of de ventilatormotoren IE5 kunnen worden', 'Of de kabels naar de regelaars dik genoeg zijn'],
-          answer: 'Of de ventilatoren met normal duty toe kunnen',
-          why: 'Ventilatoren starten licht en worden zelden overbelast, dus normal duty volstaat; heavy duty betekent een grotere, duurdere regelaar.',
+          q: 'Een machinebouwer kiest elke regelaar voor heavy duty op 150%, ook die van de koelwaterpompen. Wat vraag je?',
+          options: ['Of de pompen met normal duty toe kunnen', 'Of de regelaars ook op 60 Hz kunnen draaien', 'Of de pompmotoren IE5 kunnen worden', 'Of de kabels naar de regelaars dik genoeg zijn'],
+          answer: 'Of de pompen met normal duty toe kunnen',
+          why: 'Pompen starten licht en worden zelden overbelast, dus normal duty volstaat; heavy duty betekent een grotere, duurdere regelaar.',
         },
         {
           q: 'Een leverancier noemt voor zijn regelaar alleen het rendement bij vollast. Waarom is dat te weinig volgens de rendementsklassen van IEC 61800-9-2?',
@@ -1537,10 +1538,6 @@ export default {
           teach: [
             'Lekken zijn het grote verlies. In fabrieken zonder lekprogramma ontsnapt vaak 20 tot 30% van wat de compressor levert via koppelingen, slangen en ventielen.\n\nEen lektest laat het zien: kijk in het weekend, met de productie stil, hoeveel van de tijd de compressor nog in last draait, dus echt lucht samenperst. Dat deel van zijn levering is vooral lekkage. Ultrasone detectoren horen het sissen dat jij niet hoort; lekken labelen en repareren is een klassieke snelle winst.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW levert in last 10 m³ lucht per minuut en draait 40% van de tijd in last. De lekkage is dus zo’n 4 m³ per minuut, en de lekken lopen het hele jaar door, 8.760 uur: 75 kW × 40% × 8.760 uur is zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en het vermogen in nullast tellen we nog niet eens mee. Een ronde lekken zoeken en repareren kost meestal een paar duizend euro.\n\nDe lekken eerst. Ze kosten zo’n €39.000 per jaar en de reparatie een paar duizend euro, dus dat verdient zich snel terug.\n\nZet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
-          },
           ask: ['r0', 'r2'],
         },
         {
@@ -1549,6 +1546,10 @@ export default {
           teach: [
             'Druk kost energie. De netdruk is de druk die de compressoren in de leidingen houden. Elke bar extra kost ruwweg 7% meer compressorenergie (schattingen lopen van zo’n 6 tot 8%), en elk lek wordt er groter door.\n\nVeel fabrieken draaien op 7 of 8 bar omdat één machine dat nodig heeft. Los die machine lokaal op (een booster, een kleine extra compressor voor die machine; een dikkere aanvoerleiding; een lokaal buffervat) en verlaag het hele net.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'Een weekendtest: de productie ligt stil, niks zou lucht moeten gebruiken. De compressor van 75 kW levert in last 10 m³ lucht per minuut en draait 40% van de tijd in last. De lekkage is dus zo’n 4 m³ per minuut, en de lekken lopen het hele jaar door, 8.760 uur: 75 kW × 40% × 8.760 uur is zo’n 263.000 kWh, ruwweg €39.000 per jaar bij €0,15 per kWh, en het vermogen in nullast tellen we nog niet eens mee. Een ronde lekken zoeken en repareren kost meestal een paar duizend euro.\n\nDe lekken eerst. Ze kosten zo’n €39.000 per jaar en de reparatie een paar duizend euro, dus dat verdient zich snel terug.\n\nZet daarna de druk 1 bar lager en bespaar nog eens ruwweg 7%.',
+          },
           ask: ['r1', 'r3', 'c0'],
         },
         {
@@ -1563,7 +1564,7 @@ export default {
           id: 'misuse',
           title: 'Oneigenlijk gebruik',
           teach: [
-            'Oneigenlijk gebruik is het derde verlies: open blaaspijpjes, koelen met lucht, vacuüm maken met perslucht, terwijl een elektrische ventilator, blower of vacuümpomp een fractie van de energie zou gebruiken.\n\nExperts discussiëren over de beste eerste stap: zuinigere compressoren met toerenregeling, of minder vraag. De vraag verlagen is meestal goedkoper. De scherpe vraag tijdens een rondgang: “Waarvoor is deze lucht, en wat kan dat zonder perslucht?”',
+            'Oneigenlijk gebruik is het derde verlies: open blaaspijpjes, koelen met lucht, vacuüm maken met perslucht, terwijl een elektrische ventilator, blower of vacuümpomp een fractie van de energie zou gebruiken. De juiste koppeling: een blower voor het blaaspijpje, een elektrische ventilator voor het koelen, een vacuümpomp voor het vacuüm.\n\nExperts discussiëren over de beste eerste stap: zuinigere compressoren met toerenregeling, of minder vraag. De vraag verlagen is meestal goedkoper. De scherpe vraag tijdens een rondgang: “Waarvoor is deze lucht, en wat kan dat zonder perslucht?”',
           ],
           ask: ['r6'],
         },
@@ -1596,7 +1597,7 @@ export default {
         },
         {
           q: 'Perslucht is schoon en handig. Waarom kijkt een energiespecialist er toch kritisch naar?',
-          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Het vraagt veel meer ruimte dan elektrische aandrijving', 'Cilinders slijten er sneller door dan door olie'],
+          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het vraagt veel meer ruimte dan elektrische aandrijving', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Cilinders slijten er sneller door dan door olie'],
           answer: 'Het is de duurste manier om energie in een fabriek rond te brengen',
           why: 'Veel van de energie wordt warmte en lekt weg, daarom is perslucht de duurste utility. Het gemak zit juist in het overal gebruiken.',
         },
@@ -1621,8 +1622,8 @@ export default {
         {
           q: 'Zet de stappen om perslucht zuiniger te maken in de goede volgorde.',
           kind: 'order',
-          items: ['Doe een weekendtest om de lekkage te meten', 'Zoek en repareer de lekken', 'Zet de netdruk een bar lager', 'Vervang oneigenlijk gebruik door een blower of ventilator'],
-          why: 'Meet eerst wat er weglekt, repareer dat, verlaag dan de druk en pak daarna het oneigenlijk gebruik aan. Lagere druk op een lekkend net is minder winst.',
+          items: ['Doe een weekendtest om de lekkage te meten', 'Zoek en repareer de lekken', 'Zet de netdruk een bar lager'],
+          why: 'Meet eerst wat er weglekt, repareer dat en verlaag dan de druk. Lagere druk op een lekkend net is minder winst.',
         },
       ],
       situation: {
@@ -1749,7 +1750,7 @@ export default {
         {
           q: 'Zet de stappen voor veilig onderhoud aan een hydraulische machine in de goede volgorde.',
           kind: 'order',
-          items: ['Zet de pomp uit en vergrendel hem', 'Laat de druk van de accumulator af', 'Ondersteun of laat verhoogde lasten zakken', 'Stel vast dat er geen druk meer staat en begin met het werk'],
+          items: ['Zet de pomp uit en vergrendel hem', 'Laat de accumulator leeglopen en ondersteun verhoogde lasten', 'Stel vast dat de manometer op nul staat', 'Begin met het werk'],
           why: 'Een accumulator en een opgetilde last houden energie vast nadat de pomp stilstaat. Pas als alles is afgelaten en ondersteund, is het veilig.',
         },
       ],
@@ -1792,7 +1793,7 @@ export default {
           teach: [
             'Specifiek vermogen (specific power) is het elektrisch vermogen per hoeveelheid geleverde lucht: kW per m³/min vrije lucht bij een opgegeven druk. Een goede schroefcompressor op zo’n 7 bar heeft ruwweg 6 tot 7 kW per m³/min nodig (Amerikaans DOE-materiaal rekent vaak met zo’n 18 kW per 100 cfm, hetzelfde). Hele systemen zitten vaak flink hoger.\n\nBij 6,5 kW per m³/min kost één kubieke meter 6,5 / 60 = zo’n 0,11 kWh, minder dan €0,02 bij €0,15. Weinig per m³, maar fabrieken gebruiken er miljoenen.',
           ],
-          ask: ['r0', 'r3'],
+          ask: ['r3'],
         },
         {
           id: 'unloaded',
@@ -1800,7 +1801,7 @@ export default {
           teach: [
             'Nullastbedrijf (unloaded running) is een vasttoerige compressor die draait zonder samen te persen, wachtend tot de druk zakt. Hij trekt dan nog ruwweg 25 tot 35% van zijn vollastvermogen. Een compressor die de helft van zijn uren in nullast draait, verspilt veel.\n\nEen toerengeregelde compressor (VSD compressor), een met een frequentieregelaar, volgt in plaats daarvan de vraag. De gebruikelijke beste opstelling: vasttoerige compressoren vol belast voor de basis, één toerengeregelde compressor die daarbovenop bijregelt, en een masterregeling die ze aanstuurt.',
           ],
-          ask: ['r1'],
+          ask: ['r0', 'r1'],
         },
         {
           id: 'receiver',
@@ -1816,7 +1817,7 @@ export default {
           teach: [
             'ISO 8573-1 deelt luchtkwaliteit in met drie getallen: vaste deeltjes, water en olie, geschreven als 1.4.1. Waterklasse 4 betekent een drukdauwpunt (pressure dew point) van +3 °C, typisch voor een koeldroger; klasse 2 betekent −40 °C, en daarvoor heb je een adsorptiedroger nodig die een deel van de lucht gebruikt om zichzelf te regenereren.\n\nSpecificeer wat elke gebruiker nodig heeft. De hele fabriek drogen tot −40 °C voor één gevoelige machine kost elk uur van het jaar energie.',
           ],
-          ask: ['r2', 'c0'],
+          ask: ['r2'],
         },
         {
           id: 'heat',
@@ -1830,7 +1831,7 @@ export default {
             ask: 'Wat doe je eerst: de bijregelaar kiezen of de lekken aanpakken, en waarom?',
             reveal: 'Los eerst de lekken op. Dan krimpt die 14 m³/min, en de bijregelaar kies je op wat overblijft.\n\nAnders koop je een machine voor lucht die straks niet meer nodig is.',
           },
-          ask: ['r5'],
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Tien kilowatt per kuub. De halve ruimte draait in nullast. Lekken eruit, dan één toerengeregelde als bijregelaar en een masterregeling.”',
@@ -1857,7 +1858,7 @@ export default {
           q: 'Systeem A levert lucht tegen 6 kW per m³/min, systeem B tegen 9. De stroomprijs is gelijk. Wat klopt?',
           options: ['Systeem B kost per m³ lucht ongeveer 9% meer', 'Systeem B kost per m³ lucht ongeveer de helft meer', 'Beide kosten evenveel, ze leveren dezelfde lucht', 'Systeem A kost meer, want het is zuiniger gebouwd'],
           answer: 'Systeem B kost per m³ lucht ongeveer de helft meer',
-          why: 'De kosten per m³ volgen het specifiek vermogen: 9 / 6 = 1,5, dus ruim de helft meer voor dezelfde lucht.',
+          why: 'De kosten per m³ volgen het specifiek vermogen: 9 / 6 = 1,5, dus de helft meer voor dezelfde lucht.',
         },
         {
           q: 'Welke uitspraken over een persluchtvat na de compressoren kloppen? Kies alle juiste antwoorden.',
