@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.838 --> 00:00:02.510
+A machine works like a person.
+
+2
+00:00:03.249 --> 00:00:05.339
+With eyes, a brain and hands.
+
+3
+00:00:06.099 --> 00:00:07.446
+The eyes are sensors.
+
+4
+00:00:08.228 --> 00:00:11.432
+Is there a part, is the clamp closed, is the pressure reached?
+
+5
+00:00:12.446 --> 00:00:16.010
+The brain is the PLC, the programmable logic controller.
+
+6
+00:00:16.719 --> 00:00:21.026
+A small industrial computer in the cabinet that decides what happens next.
+
+7
+00:00:22.080 --> 00:00:23.543
+The hands are actuators.
+
+8
+00:00:24.344 --> 00:00:25.633
+They make something move.
+
+9
+00:00:26.359 --> 00:00:29.459
+Think of an air cylinder, a motor, a valve or a gripper.
+
+10
+00:00:30.181 --> 00:00:34.001
+Here air in the cylinder pushes a piston out, and so the clamp shut.
+
+11
+00:00:35.051 --> 00:00:38.928
+Sensors sit on inputs of the PLC, actuators on outputs.
+
+12
+00:00:39.765 --> 00:00:40.845
+Together the I/O.
+
+13
+00:00:41.532 --> 00:00:44.644
+Most are on or off, usually at 24 volts.
+
+14
+00:00:45.696 --> 00:00:47.588
+Not every input is on or off.
+
+15
+00:00:48.279 --> 00:00:52.064
+Some are analog and pass on a value, like a pressure or a temperature.
+
+16
+00:00:53.390 --> 00:00:56.292
+The PLC works in rounds, the scan cycle.
+
+17
+00:00:57.011 --> 00:00:58.683
+First read all the inputs.
+
+18
+00:00:59.431 --> 00:01:01.590
+Then run the program from top to bottom.
+
+19
+00:01:02.304 --> 00:01:04.568
+Then write all the outputs, and again.
+
+20
+00:01:05.537 --> 00:01:09.124
+One round usually takes a few to a few tens of milliseconds.
+
+21
+00:01:09.914 --> 00:01:14.953
+At 10 milliseconds, the PLC reads every input 100 times a second.
+
+22
+00:01:15.981 --> 00:01:20.125
+The program is often written as a ladder diagram, a drawing with rungs.
+
+23
+00:01:20.873 --> 00:01:23.776
+The conditions on the left, what should happen on the right.
+
+24
+00:01:24.829 --> 00:01:27.012
+Besides ladder there is structured text.
+
+25
+00:01:27.789 --> 00:01:32.200
+A standard fixes those languages, so programs of different brands look alike.
+
+26
+00:01:32.912 --> 00:01:35.071
+Each brand does have its own software.
+
+27
+00:01:36.077 --> 00:01:36.808
+On this rung.
+
+28
+00:01:37.512 --> 00:01:39.985
+Is there a part, and is nobody pressing stop?
+
+29
+00:01:40.727 --> 00:01:43.130
+Then the output close clamp switches on.
+
+30
+00:01:44.386 --> 00:01:48.948
+The operator talks to the machine through the HMI, the human-machine interface.
+
+31
+00:01:49.696 --> 00:01:52.704
+The screen with the status, alarms and recipes.
+
+32
+00:01:53.754 --> 00:01:55.379
+The program runs in steps.
+
+33
+00:01:56.152 --> 00:01:58.184
+First wait for a part and clamp.
+
+34
+00:01:58.932 --> 00:02:00.755
+Then check, press and release.
+
+35
+00:02:01.514 --> 00:02:03.418
+Each step waits for its condition.
+
+36
+00:02:04.437 --> 00:02:06.236
+An interlock works the same way.
+
+37
+00:02:06.960 --> 00:02:11.511
+It is a rule in the PLC that blocks the next step until all checks are fine.
+
+38
+00:02:12.189 --> 00:02:15.533
+That is why a dirty or shifted sensor can stop a whole line.
+
+39
+00:02:16.498 --> 00:02:19.667
+Now the station stops and the signal tower turns yellow.
+
+40
+00:02:20.349 --> 00:02:21.417
+The HMI says.
+
+41
+00:02:22.203 --> 00:02:24.583
+Step 3, waiting for clamp closed.
+
+42
+00:02:25.331 --> 00:02:28.675
+In step 2 the PLC switched on the output close clamp,
+
+43
+00:02:28.802 --> 00:02:33.249
+and step 3 waits for the input clamp closed, a sensor on the cylinder.
+
+44
+00:02:33.918 --> 00:02:36.438
+The PLC is not slow, it is waiting.
+
+45
+00:02:37.475 --> 00:02:39.507
+The question is almost always.
+
+46
+00:02:40.280 --> 00:02:43.054
+Which input is the PLC waiting for, and does it come?
+
+47
+00:02:43.744 --> 00:02:44.917
+So look at the clamp.
+
+48
+00:02:45.658 --> 00:02:46.099
+Closed?
+
+49
+00:02:46.813 --> 00:02:47.962
+Then it is the sensor.
+
+50
+00:02:48.734 --> 00:02:50.777
+Shifted, dirty or a broken cable.
+
+51
+00:02:51.456 --> 00:02:51.827
+Open?
+
+52
+00:02:52.504 --> 00:02:53.967
+Then the air or the valve.

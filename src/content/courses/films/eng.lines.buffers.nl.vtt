@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.814 --> 00:00:02.416
+Dit is een lijn voor tandwielkasten.
+
+2
+00:00:03.116 --> 00:00:06.704
+Pers B, station B, doet 30 seconden per product.
+
+3
+00:00:07.387 --> 00:00:12.275
+Zijn stops duren meestal minder dan 3 minuten en komen ongeveer elke 20 minuten.
+
+4
+00:00:12.973 --> 00:00:16.885
+Lektester C erna is de bottleneck, op 36 seconden.
+
+5
+00:00:18.133 --> 00:00:19.209
+Pers B valt stil.
+
+6
+00:00:19.889 --> 00:00:24.417
+Een buffer ontkoppelt twee stations, elk kan even doorwerken als de ander stilstaat.
+
+7
+00:00:25.139 --> 00:00:26.962
+C werkt door uit de buffer ervoor.
+
+8
+00:00:27.616 --> 00:00:31.609
+Voor een stop van 3 minuten, bij 36 seconden per product voor C,
+
+9
+00:00:31.946 --> 00:00:35.139
+moet die buffer 5 producten bevatten en vol zijn als B stopt.
+
+10
+00:00:36.154 --> 00:00:40.681
+Station A heeft een product af, maar kan het niet kwijt, omdat de plek erna vol is.
+
+11
+00:00:41.354 --> 00:00:42.143
+Dan is A blocked.
+
+12
+00:00:42.840 --> 00:00:45.835
+Zo raken de stations voor een stilstaand station al snel blocked.
+
+13
+00:00:46.824 --> 00:00:49.785
+Duurt de stop langer dan 3 minuten, dan is de buffer leeg.
+
+14
+00:00:50.508 --> 00:00:53.155
+C is klaar om te werken, maar er komt niks aan.
+
+15
+00:00:53.791 --> 00:00:56.608
+Dan is C starved, en het station erna raakt het ook.
+
+16
+00:00:57.551 --> 00:00:59.884
+De grootte van een buffer volgt uit de stop die je wilt
+
+17
+00:00:59.942 --> 00:01:03.158
+overbruggen en uit de cyclustijd van het station dat doorwerkt.
+
+18
+00:01:03.863 --> 00:01:08.391
+Een stop van 4 minuten bij een cyclus van 30 seconden vraagt plek voor 8 producten.
+
+19
+00:01:09.371 --> 00:01:10.903
+Reken niet op de langste storing.
+
+20
+00:01:11.568 --> 00:01:14.621
+Gebruikelijk is een stopduur waar de meeste stops onder blijven,
+
+21
+00:01:14.912 --> 00:01:18.534
+zeg 80 tot 90 procent ervan, uit de machinedata.
+
+22
+00:01:19.237 --> 00:01:24.043
+Een storing van twee uur vraagt om een reparatie, niet om een buffer van 240 stuks.
+
+23
+00:01:25.340 --> 00:01:27.523
+Een buffer werkt alleen als hij weer vol kan lopen.
+
+24
+00:01:28.222 --> 00:01:31.380
+Na een stop moet het station ervoor sneller draaien dan het station erna,
+
+25
+00:01:31.670 --> 00:01:33.063
+anders herstelt de buffer nooit.
+
+26
+00:01:33.754 --> 00:01:36.389
+Dat verschil in output is de overcapaciteit (spare capacity).
+
+27
+00:01:37.390 --> 00:01:38.133
+Een voorbeeld.
+
+28
+00:01:38.877 --> 00:01:42.511
+Stroomopwaarts op 25 seconden maakt 144 per uur,
+
+29
+00:01:42.720 --> 00:01:45.355
+stroomafwaarts op 30 seconden 120 per uur.
+
+30
+00:01:46.018 --> 00:01:49.466
+Die 24 per uur overcapaciteit vult de buffer weer,
+
+31
+00:01:49.884 --> 00:01:51.846
+en 12 plekken zijn na een half uur vol.
+
+32
+00:01:52.527 --> 00:01:55.244
+Een tweede stop binnen dat half uur wordt niet helemaal opgevangen.
+
+33
+00:01:56.210 --> 00:01:57.510
+Terug naar de tandwielkasten.
+
+34
+00:01:58.181 --> 00:02:00.435
+Hoe lang duurt het voordat die buffer na een stop weer vol is,
+
+35
+00:02:00.725 --> 00:02:01.712
+en is dat snel genoeg?
+
+36
+00:02:02.427 --> 00:02:04.992
+B maakt 120 per uur, C 100.
+
+37
+00:02:05.730 --> 00:02:10.072
+Met die 20 per uur overcapaciteit zijn de 5 plekken na 15 minuten weer vol.
+
+38
+00:02:11.032 --> 00:02:15.212
+Een stop elke 20 minuten laat zo’n 17 minuten draaien tussen de stops.
+
+39
+00:02:15.924 --> 00:02:19.396
+De buffer is dus net op tijd weer vol, met zo’n 2 minuten over.
+
+40
+00:02:20.055 --> 00:02:23.863
+Komen de stops elke 10 minuten, dan helpt een grotere buffer weinig,
+
+41
+00:02:24.107 --> 00:02:25.187
+want die raakt nooit vol.
+
+42
+00:02:25.807 --> 00:02:27.026
+Pak dan de stops bij B aan.
+
+43
+00:02:28.014 --> 00:02:29.465
+Bescherm eerst de bottleneck.
+
+44
+00:02:30.210 --> 00:02:33.264
+Elke minuut dat die stilstaat, is verloren voor de hele lijn.
+
+45
+00:02:33.904 --> 00:02:36.645
+Houd de buffer ervoor dus vol, dan wordt hij niet starved.
+
+46
+00:02:37.321 --> 00:02:40.119
+Houd de buffer erna bijna leeg, dan wordt hij niet blocked.
+
+47
+00:02:40.809 --> 00:02:44.501
+Een stop van de bottleneck zelf is verloren, wat je ook aan buffers hebt.
+
+48
+00:02:45.515 --> 00:02:48.069
+De eerste plekken van een buffer leveren het meest op.
+
+49
+00:02:48.733 --> 00:02:50.834
+Elke extra plek geeft minder output,
+
+50
+00:02:51.148 --> 00:02:54.039
+maar evenveel vloerruimte en evenveel onderhanden werk (WIP).
+
+51
+00:02:54.691 --> 00:02:58.382
+Dat zijn alle producten die in de lijn zitten, in stations en buffers.

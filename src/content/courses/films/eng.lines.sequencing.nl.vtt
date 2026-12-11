@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.838 --> 00:00:03.659
+Bouw je eerst alle A, dan alle B, dan alle C?
+
+2
+00:00:04.286 --> 00:00:05.911
+Of een klein patroon dat zich herhaalt?
+
+3
+00:00:06.620 --> 00:00:08.524
+We zoeken het patroon voor een lasstation,
+
+4
+00:00:08.791 --> 00:00:11.380
+en kijken wat een vaste volgorde van de lijn vraagt.
+
+5
+00:00:12.657 --> 00:00:14.387
+Heijunka is egaliseren.
+
+6
+00:00:15.068 --> 00:00:17.692
+Mix en volume gelijkmatig over de dag bouwen,
+
+7
+00:00:17.947 --> 00:00:21.209
+in een klein patroon dat zich herhaalt, in plaats van grote blokken.
+
+8
+00:00:22.186 --> 00:00:26.029
+Een lijn last frames voor e-bikes in één dienst van 420 minuten.
+
+9
+00:00:26.716 --> 00:00:32.172
+De dagvraag is 180 A, 120 B en 60 C, dus de takt is 70 seconden.
+
+10
+00:00:32.835 --> 00:00:36.945
+Op het lasstation kost A 60 seconden, B 70 en C 100.
+
+11
+00:00:37.669 --> 00:00:39.956
+Het gewogen gemiddelde is precies 70.
+
+12
+00:00:40.662 --> 00:00:44.807
+Maar planning bouwt ’s ochtends A, dan B, en aan het eind alle C-frames.
+
+13
+00:00:45.468 --> 00:00:48.057
+De verhouding is 3 staat tot 2 staat tot 1.
+
+14
+00:00:49.046 --> 00:00:50.184
+Welk patroon stel je voor?
+
+15
+00:00:50.859 --> 00:00:54.389
+A B A C A B, 60 keer per dag.
+
+16
+00:00:55.090 --> 00:00:59.269
+Een heijunka box legt het vast met kanbankaarten, een vakje per tijdsblok.
+
+17
+00:00:59.936 --> 00:01:05.103
+Een ronde van zes frames bevat 420 seconden laswerk, precies zes takten,
+
+18
+00:01:05.358 --> 00:01:07.146
+dus elke ronde eindigt in balans.
+
+19
+00:01:07.836 --> 00:01:12.817
+C kost 100 en loopt 30 seconden uit, en de A-frames ervoor winnen er elk 10 terug.
+
+20
+00:01:13.804 --> 00:01:18.820
+Alle C in een blok van 60 zet de lasser 30 minuten achter, de dagelijkse overuren.
+
+21
+00:01:19.509 --> 00:01:21.854
+Met het patroon blijft dat hooguit 30 seconden.
+
+22
+00:01:22.545 --> 00:01:25.331
+De winst is een rustige mix van zwaar en licht werk,
+
+23
+00:01:25.587 --> 00:01:29.476
+een gelijkmatige vraag voor leveranciers en weinig voorraad per variant.
+
+24
+00:01:30.193 --> 00:01:34.013
+De prijs is veel meer wissels, dus het werkt alleen als wisselen weinig kost.
+
+25
+00:01:35.303 --> 00:01:38.530
+Ligt de volgorde vast, dan leveren leveranciers erin.
+
+26
+00:01:39.199 --> 00:01:40.801
+Dat vraagt een bevroren volgorde (frozen sequence).
+
+27
+00:01:41.495 --> 00:01:45.373
+Het laatste stuk vóór de lijn, vaak een aantal uren, dat niet meer verandert.
+
+28
+00:01:46.381 --> 00:01:50.990
+Een spoedorder die je erin duwt, breekt de aanvoer en geeft ontbrekende onderdelen.
+
+29
+00:01:51.648 --> 00:01:53.215
+Egaliseren heeft ook grenzen.
+
+30
+00:01:53.898 --> 00:01:57.358
+Waar wisselen echt tijd kost, zoals een kleurwissel in een spuiterij,
+
+31
+00:01:57.578 --> 00:01:59.923
+groeperen fabrieken varianten in kleine blokken.
+
+32
+00:02:00.911 --> 00:02:02.456
+Flexibele automatisering (flexible automation)
+
+33
+00:02:02.479 --> 00:02:04.557
+kan elke variant aan zonder om te stellen.
+
+34
+00:02:05.266 --> 00:02:08.889
+Servo-assen die het recept volgen, grijpers die op alles passen.
+
+35
+00:02:09.866 --> 00:02:14.139
+Het kost vooraf meer, maar dan bouwt elk station elke variant in elke volgorde.
+
+36
+00:02:14.852 --> 00:02:15.966
+Vraag dus eerst.
+
+37
+00:02:16.654 --> 00:02:17.618
+Wat kost wisselen hier?

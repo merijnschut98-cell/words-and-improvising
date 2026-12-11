@@ -1999,6 +1999,319 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.fixturing.en.vtt"
       }
+    },
+    "eng.lines.linebasics": {
+      "poster": "src/content/courses/films/eng.lines.linebasics.jpg",
+      "nl": {
+        "dur": 145.8,
+        "bytes": 2891544,
+        "scenes": [
+          0,
+          44.33,
+          84.18
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linebasics.nl.vtt"
+      },
+      "en": {
+        "dur": 154,
+        "bytes": 2987801,
+        "scenes": [
+          0,
+          46.8,
+          89.94
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linebasics.en.vtt"
+      }
+    },
+    "eng.lines.layout": {
+      "poster": "src/content/courses/films/eng.lines.layout.jpg",
+      "nl": {
+        "dur": 195.3,
+        "bytes": 3874181,
+        "scenes": [
+          0,
+          12.57,
+          57.16,
+          162.64
+        ],
+        "vtt": "src/content/courses/films/eng.lines.layout.nl.vtt"
+      },
+      "en": {
+        "dur": 209.4,
+        "bytes": 4068620,
+        "scenes": [
+          0,
+          13.57,
+          59.36,
+          173.54
+        ],
+        "vtt": "src/content/courses/films/eng.lines.layout.en.vtt"
+      }
+    },
+    "eng.lines.buffers": {
+      "poster": "src/content/courses/films/eng.lines.buffers.jpg",
+      "nl": {
+        "dur": 180,
+        "bytes": 3397694,
+        "scenes": [
+          0,
+          17.73,
+          84.91
+        ],
+        "vtt": "src/content/courses/films/eng.lines.buffers.nl.vtt"
+      },
+      "en": {
+        "dur": 193.6,
+        "bytes": 3585207,
+        "scenes": [
+          0,
+          17.61,
+          89.36
+        ],
+        "vtt": "src/content/courses/films/eng.lines.buffers.en.vtt"
+      }
+    },
+    "eng.lines.robotbasics": {
+      "poster": "src/content/courses/films/eng.lines.robotbasics.jpg",
+      "nl": {
+        "dur": 128.6,
+        "bytes": 3445627,
+        "scenes": [
+          0,
+          29.93,
+          79.37
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotbasics.nl.vtt"
+      },
+      "en": {
+        "dur": 137,
+        "bytes": 3555420,
+        "scenes": [
+          0,
+          30.76,
+          82.95
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotbasics.en.vtt"
+      }
+    },
+    "eng.lines.robots": {
+      "poster": "src/content/courses/films/eng.lines.robots.jpg",
+      "nl": {
+        "dur": 190.5,
+        "bytes": 4228405,
+        "scenes": [
+          0,
+          10.17,
+          58.04,
+          105.04,
+          152.17
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robots.nl.vtt"
+      },
+      "en": {
+        "dur": 200.6,
+        "bytes": 4343404,
+        "scenes": [
+          0,
+          10.95,
+          60.9,
+          112.59,
+          161.7
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robots.en.vtt"
+      }
+    },
+    "eng.lines.robotcell": {
+      "poster": "src/content/courses/films/eng.lines.robotcell.jpg",
+      "nl": {
+        "dur": 189.9,
+        "bytes": 4217027,
+        "scenes": [
+          0,
+          9.89,
+          89.24,
+          111.61
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotcell.nl.vtt"
+      },
+      "en": {
+        "dur": 200.4,
+        "bytes": 4422741,
+        "scenes": [
+          0,
+          9.76,
+          92.95,
+          115.01
+        ],
+        "vtt": "src/content/courses/films/eng.lines.robotcell.en.vtt"
+      }
+    },
+    "eng.lines.errors": {
+      "poster": "src/content/courses/films/eng.lines.errors.jpg",
+      "nl": {
+        "dur": 148.7,
+        "bytes": 3307567,
+        "scenes": [
+          0,
+          23.42,
+          68.88
+        ],
+        "vtt": "src/content/courses/films/eng.lines.errors.nl.vtt"
+      },
+      "en": {
+        "dur": 157.8,
+        "bytes": 3452657,
+        "scenes": [
+          0,
+          24.91,
+          73.34
+        ],
+        "vtt": "src/content/courses/films/eng.lines.errors.en.vtt"
+      }
+    },
+    "eng.lines.pokayoke": {
+      "poster": "src/content/courses/films/eng.lines.pokayoke.jpg",
+      "nl": {
+        "dur": 170.6,
+        "bytes": 3901621,
+        "scenes": [
+          0,
+          11.28,
+          62.28
+        ],
+        "vtt": "src/content/courses/films/eng.lines.pokayoke.nl.vtt"
+      },
+      "en": {
+        "dur": 177.1,
+        "bytes": 3975607,
+        "scenes": [
+          0,
+          12.61,
+          62.15
+        ],
+        "vtt": "src/content/courses/films/eng.lines.pokayoke.en.vtt"
+      }
+    },
+    "eng.lines.linechange": {
+      "poster": "src/content/courses/films/eng.lines.linechange.jpg",
+      "nl": {
+        "dur": 115.5,
+        "bytes": 2780921,
+        "scenes": [
+          0,
+          10.99,
+          50.29,
+          93.36
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linechange.nl.vtt"
+      },
+      "en": {
+        "dur": 122.6,
+        "bytes": 2912041,
+        "scenes": [
+          0,
+          11.47,
+          50.07,
+          98.56
+        ],
+        "vtt": "src/content/courses/films/eng.lines.linechange.en.vtt"
+      }
+    },
+    "eng.lines.mixed": {
+      "poster": "src/content/courses/films/eng.lines.mixed.jpg",
+      "nl": {
+        "dur": 118.7,
+        "bytes": 2890443,
+        "scenes": [
+          0,
+          10.06,
+          61.47
+        ],
+        "vtt": "src/content/courses/films/eng.lines.mixed.nl.vtt"
+      },
+      "en": {
+        "dur": 130.4,
+        "bytes": 3088415,
+        "scenes": [
+          0,
+          10.77,
+          70.55
+        ],
+        "vtt": "src/content/courses/films/eng.lines.mixed.en.vtt"
+      }
+    },
+    "eng.lines.sequencing": {
+      "poster": "src/content/courses/films/eng.lines.sequencing.jpg",
+      "nl": {
+        "dur": 139.3,
+        "bytes": 3528867,
+        "scenes": [
+          0,
+          12.24,
+          94.87
+        ],
+        "vtt": "src/content/courses/films/eng.lines.sequencing.nl.vtt"
+      },
+      "en": {
+        "dur": 145,
+        "bytes": 3643017,
+        "scenes": [
+          0,
+          13.09,
+          99.15
+        ],
+        "vtt": "src/content/courses/films/eng.lines.sequencing.en.vtt"
+      }
+    },
+    "eng.lines.plc": {
+      "poster": "src/content/courses/films/eng.lines.plc.jpg",
+      "nl": {
+        "dur": 164.5,
+        "bytes": 2851710,
+        "scenes": [
+          0,
+          49.59,
+          97.14
+        ],
+        "vtt": "src/content/courses/films/eng.lines.plc.nl.vtt"
+      },
+      "en": {
+        "dur": 175.7,
+        "bytes": 2951039,
+        "scenes": [
+          0,
+          52.96,
+          103.96
+        ],
+        "vtt": "src/content/courses/films/eng.lines.plc.en.vtt"
+      }
+    },
+    "eng.lines.oee_auto": {
+      "poster": "src/content/courses/films/eng.lines.oee_auto.jpg",
+      "nl": {
+        "dur": 196.6,
+        "bytes": 4647210,
+        "scenes": [
+          0,
+          10.35,
+          58.8,
+          118.22,
+          142.72
+        ],
+        "vtt": "src/content/courses/films/eng.lines.oee_auto.nl.vtt"
+      },
+      "en": {
+        "dur": 204.9,
+        "bytes": 4765725,
+        "scenes": [
+          0,
+          11.65,
+          60.46,
+          122.53,
+          149.22
+        ],
+        "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
+      }
     }
   }
 }

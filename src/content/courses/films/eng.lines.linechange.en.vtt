@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:03.854
+A changeover has two halves, software and hardware.
+
+2
+00:00:04.533 --> 00:00:06.774
+First we look at what is in each half.
+
+3
+00:00:07.472 --> 00:00:10.583
+Then we take minutes out of a filmed changeover with SMED.
+
+4
+00:00:11.901 --> 00:00:14.780
+On an automated line a changeover has two halves.
+
+5
+00:00:15.527 --> 00:00:17.338
+The software half is the recipe.
+
+6
+00:00:17.980 --> 00:00:21.858
+A stored set of settings per variant in the PLC, such as speeds,
+
+7
+00:00:21.985 --> 00:00:24.063
+positions and robot programs.
+
+8
+00:00:25.154 --> 00:00:27.197
+A wrong recipe is a classic mistake.
+
+9
+00:00:27.879 --> 00:00:31.524
+So the operator scans the order, and the machine loads the right one.
+
+10
+00:00:32.520 --> 00:00:34.540
+The hardware half is the change parts.
+
+11
+00:00:35.273 --> 00:00:38.512
+Parts that differ per variant, such as these grip fingers.
+
+12
+00:00:39.552 --> 00:00:42.687
+Good change parts are marked and sit on locating pins,
+
+13
+00:00:42.814 --> 00:00:44.323
+so they fit without adjusting.
+
+14
+00:00:45.023 --> 00:00:47.217
+They use quick clamps instead of bolts.
+
+15
+00:00:47.984 --> 00:00:49.110
+They wait on a cart.
+
+16
+00:00:50.489 --> 00:00:52.602
+Film a changeover of 50 minutes.
+
+17
+00:00:53.321 --> 00:00:57.372
+15 minutes searching, 20 minutes swapping 6 change parts,
+
+18
+00:00:57.570 --> 00:01:00.124
+and 15 minutes adjusting and running trials.
+
+19
+00:01:01.184 --> 00:01:04.179
+With SMED you split internal work from external work.
+
+20
+00:01:04.933 --> 00:01:07.046
+Internal work needs the line stopped.
+
+21
+00:01:07.847 --> 00:01:10.691
+External work can happen while it still runs.
+
+22
+00:01:11.737 --> 00:01:14.059
+Take the external work out of the stop.
+
+23
+00:01:14.777 --> 00:01:19.247
+Searching is external work, so set the parts out on the cart before the stop.
+
+24
+00:01:19.968 --> 00:01:23.427
+Without the searching, 35 of the 50 minutes are left.
+
+25
+00:01:24.170 --> 00:01:25.343
+The rest you streamline.
+
+26
+00:01:26.327 --> 00:01:30.216
+Locating pins and quick clamps bring swapping down to 10 minutes,
+
+27
+00:01:30.390 --> 00:01:31.632
+and adjusting to 5.
+
+28
+00:01:32.382 --> 00:01:33.578
+15 in all.
+
+29
+00:01:34.219 --> 00:01:37.632
+With two changeovers a shift, the line gains 70 minutes.
+
+30
+00:01:38.986 --> 00:01:41.656
+Automation can make change parts unnecessary.
+
+31
+00:01:42.399 --> 00:01:47.112
+A servo axis, an axis with a motor that drives to a position from the recipe,
+
+32
+00:01:47.263 --> 00:01:49.759
+sets a guide width or a gripper stroke itself.
+
+33
+00:01:50.403 --> 00:01:54.276
+That costs more up front and pays off when changeovers are frequent.
+
+34
+00:01:55.053 --> 00:01:59.058
+A changeover is then loading a recipe plus a check on the first product,
+
+35
+00:01:59.221 --> 00:02:00.916
+a few minutes instead of an hour.

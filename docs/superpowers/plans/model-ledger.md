@@ -491,3 +491,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: UI phase 5 | opus | 79 | 47 min | 211k | bars placed off the drawings, done colour contrast, 5 smoke steps updated |
 | 2026-12-11 | UI phase 4: speaking home | sonnet | 73 | 64 min | 225k | reviewed, merged |
 | 2026-12-11 | Review: UI phase 4 | sonnet | 22 | 24 min | 126k | course-today style restored; no other loss |
+| 2026-12-11 | Render: 13 eng.lines films | sonnet | 47 | 158 min | 134k | all guards pass (plc sentence split), uploaded, bytes verified; kit id regex allows underscore |

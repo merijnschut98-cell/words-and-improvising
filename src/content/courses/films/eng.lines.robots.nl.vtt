@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:00.831 --> 00:00:03.025
+Een robot kiezen is meer dan naar het bereik kijken.
+
+2
+00:00:03.710 --> 00:00:04.708
+Welk type past?
+
+3
+00:00:05.395 --> 00:00:06.231
+Wat mag hij dragen?
+
+4
+00:00:06.888 --> 00:00:09.324
+Hoe snel is hij echt, en hoe schermen we hem af?
+
+5
+00:00:10.606 --> 00:00:15.877
+Deze knikarmrobot heeft zes assen, als een mensenarm met schouder, elleboog en pols.
+
+6
+00:00:16.536 --> 00:00:20.832
+Hij reikt meestal 0,7 tot 3 meter en tilt van een paar kilo tot meer dan een ton.
+
+7
+00:00:21.808 --> 00:00:25.973
+Typische klussen zijn lassen en palletiseren, dozen op een pallet stapelen.
+
+8
+00:00:26.646 --> 00:00:29.804
+Ook machinebelading, een machine vullen en leeghalen.
+
+9
+00:00:30.769 --> 00:00:31.791
+Een SCARA-robot (SCARA robot)
+
+10
+00:00:31.826 --> 00:00:35.018
+heeft vier assen en zwaait heel snel in een horizontaal vlak.
+
+11
+00:00:35.688 --> 00:00:38.606
+Kleine onderdelen oppakken en neerzetten, of schroeven.
+
+12
+00:00:39.596 --> 00:00:43.718
+Een deltarobot hangt boven een band aan drie dunne armen en pakt lichte producten,
+
+13
+00:00:44.008 --> 00:00:45.935
+zoals koekjes, razendsnel.
+
+14
+00:00:46.923 --> 00:00:49.303
+Een cobot is gemaakt om naast mensen te werken.
+
+15
+00:00:49.941 --> 00:00:52.785
+Hij begrenst kracht en snelheid en stopt bij aanraking.
+
+16
+00:00:53.489 --> 00:00:57.111
+De meeste tillen 3 tot 20 kilo, een paar ongeveer 30.
+
+17
+00:00:58.477 --> 00:01:00.207
+Aan het eind van de pols zit de flens (flange).
+
+18
+00:01:00.912 --> 00:01:02.305
+Een ronde montageplaat.
+
+19
+00:01:03.300 --> 00:01:05.530
+Wat erop zit, heet end-of-arm tooling.
+
+20
+00:01:06.181 --> 00:01:06.911
+Hier een grijper.
+
+21
+00:01:07.894 --> 00:01:12.329
+De payload is wat de robot aan zijn flens mag dragen, inclusief de grijper,
+
+22
+00:01:12.735 --> 00:01:14.558
+en geldt voor gewicht dicht bij de flens.
+
+23
+00:01:15.240 --> 00:01:18.560
+Een team wil gietstukken van 6 kilo uit een machine laten halen,
+
+24
+00:01:18.758 --> 00:01:21.661
+en de integrator stelt een robot van 10 kilo voor.
+
+25
+00:01:22.365 --> 00:01:24.606
+Met een grijper van 4 kilo is dat 10 kilo.
+
+26
+00:01:25.629 --> 00:01:28.230
+Op een robot van 10 kilo is dat 100 procent,
+
+27
+00:01:28.439 --> 00:01:32.433
+en door de vorm van het gietstuk zit het gewicht 150 millimeter uit de flens.
+
+28
+00:01:33.096 --> 00:01:37.044
+Het payloaddiagram in de datasheet, het technische blad van de fabrikant,
+
+29
+00:01:37.381 --> 00:01:38.217
+laat dan minder toe.
+
+30
+00:01:38.889 --> 00:01:40.259
+Vraag dat diagram op,
+
+31
+00:01:40.631 --> 00:01:44.195
+en kijk naar een robot uit de 20 kilo klasse of een lichtere grijper.
+
+32
+00:01:45.472 --> 00:01:47.620
+Snelheden in de datasheet zijn topwaarden.
+
+33
+00:01:48.277 --> 00:01:53.375
+Volgens de datasheet duurt de beweging 4 seconden, en de doelcyclus is 12 seconden.
+
+34
+00:01:54.049 --> 00:01:55.024
+Dat lijkt ruim genoeg.
+
+35
+00:01:56.031 --> 00:01:58.864
+Een echte cyclus heeft ook optrekken en afremmen,
+
+36
+00:01:59.271 --> 00:02:01.906
+een langzame laatste nadering om precies te plaatsen,
+
+37
+00:02:02.220 --> 00:02:06.887
+en 0,2 tot 0,5 seconde voor elke keer dat de grijper opent of sluit.
+
+38
+00:02:07.548 --> 00:02:09.603
+Dan nog wachten op de machinedeur of de band.
+
+39
+00:02:10.330 --> 00:02:12.768
+Samen is dat vaak 7 tot 9 seconden.
+
+40
+00:02:13.766 --> 00:02:14.776
+Op de vloer hoor je het.
+
+41
+00:02:15.476 --> 00:02:19.377
+Een snelle zwiep, een pauze tijdens het plaatsen, de klik van de grijper.
+
+42
+00:02:20.039 --> 00:02:24.172
+Zegt een engineer dat de robot op de deur wacht, dan bepaalt de machine het tempo,
+
+43
+00:02:24.451 --> 00:02:25.252
+niet de robot.
+
+44
+00:02:26.020 --> 00:02:28.296
+Leg de echte cyclus naast de doelcyclus,
+
+45
+00:02:28.655 --> 00:02:31.314
+en naast de machinecyclus die de robot moet bijhouden.
+
+46
+00:02:32.593 --> 00:02:35.101
+Industriële robots werken achter afscherming.
+
+47
+00:02:35.816 --> 00:02:39.530
+Een hek met beveiligde deuren, waar een open deur de robot stil zet.
+
+48
+00:02:40.243 --> 00:02:41.079
+Een lichtscherm.
+
+49
+00:02:41.768 --> 00:02:45.228
+Of een laserscanner (area scanner) die afremt of stopt als iemand een zone in loopt.
+
+50
+00:02:46.259 --> 00:02:48.755
+Elke cel heeft een risicobeoordeling nodig,
+
+51
+00:02:49.022 --> 00:02:51.541
+een schriftelijke check van hoe hij iemand kan verwonden.
+
+52
+00:02:52.215 --> 00:02:53.515
+Ook een CE-markering,
+
+53
+00:02:53.724 --> 00:02:56.801
+de Europese verklaring dat hij aan de veiligheidsregels voldoet.
+
+54
+00:02:57.504 --> 00:03:00.572
+Collaboratief gaat over de toepassing, niet de robot.
+
+55
+00:03:01.335 --> 00:03:03.146
+Een cobot met een mes is niet veilig.
+
+56
+00:03:03.836 --> 00:03:08.790
+De normen zijn ISO 10218 deel 1 voor de robot en deel 2 voor de cel.
