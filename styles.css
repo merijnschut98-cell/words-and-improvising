@@ -661,9 +661,10 @@ details[open] > summary::before { transform: rotate(45deg); }
 .band { display: flex; flex-direction: column; gap: 8px; }
 .band + .band { margin-top: 8px; }
 .bands { display: contents; } /* wraps the bands; no box of its own, the desktop layout makes it two columns */
-.band-title {
+/* Section headings and fold titles: Fraunces in sentence case, not an uppercase mono eyebrow (unslop F5, D3 a). */
+.band-title, .track-head .card-title, .speak-fold > .fold-head .card-title {
   font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; letter-spacing: var(--tracking-tight);
-  color: var(--heading); margin: 0; line-height: var(--leading-snug);
+  color: var(--heading); margin: 0; line-height: var(--leading-snug); text-transform: none;
 }
 .band .programme-card .btn { width: 100%; }
 .band .programme-card .prog-stop { width: auto; }
@@ -769,7 +770,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .module > .module-blurb, .module > .lesson-list, .module > .btn { margin-left: 20px; }
 .module-row::-webkit-details-marker { display: none; }
 .module-row .module-title, .module-row .module-en-line { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.module-row .module-en-line { font-size: var(--text-sm); line-height: 1.25; color: var(--muted, inherit); }
+.module-row .module-en-line { font-size: var(--text-xs); line-height: 1.25; color: var(--muted, inherit); }
 .module-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-base); color: var(--heading); }
 /* A title is never cut off: phones get a slightly smaller title (fits one line at 390 px),
    and below 375 px a title or its English line may take a second line, balanced, never a third. */
@@ -828,7 +829,7 @@ button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2
 .quiz-q { font-weight: 500; font-size: var(--text-md); line-height: var(--leading-snug); margin: 8px 0 8px; color: var(--heading); }
 .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
 .opt {
-  min-height: 48px; padding: 8px 16px; text-align: left; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; cursor: pointer;
+  min-height: 48px; padding: 12px; text-align: left; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); font: inherit; cursor: pointer;
   transition: border-color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
 }
 .opt:active { border-color: var(--accent); background: var(--tint); }
@@ -982,11 +983,11 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .quiz-hint { margin: 0 0 12px; padding: 8px 12px; background: var(--tint); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
 .quiz-hint p { margin: 0 0 4px; }
 .quiz-hint p:last-child { margin-bottom: 0; }
-.quiz-hint .hint-title { font-family: var(--font-mono); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); }
+.quiz-hint .hint-title { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); }
 .quiz-hint .hint-step { font-family: var(--font-mono); font-size: var(--text-base); color: var(--heading); overflow-wrap: anywhere; }
 .opt.struck, .opt.struck:disabled { text-decoration: line-through; color: var(--muted); opacity: 0.6; cursor: default; border-color: var(--border-subtle); background: var(--card); }
 .hint-mark { margin: 0 0 4px; color: var(--accent-dark); font-weight: 600; }
-.mono-line { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted); margin: 8px 0 0; }
+.mono-line { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); margin: 8px 0 0; }
 .step-current { color: var(--heading); font-weight: 600; border-bottom-color: var(--primary); }
 
 /* Settings groups. */
