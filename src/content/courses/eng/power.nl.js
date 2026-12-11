@@ -1020,17 +1020,53 @@ export default {
           why: 'Een stilstaande rotor gedraagt zich bijna als een kortgesloten transformator, tot hij op toeren komt.',
         },
       ],
-      teach: [
-        'Direct inschakelen (DOL): een magneetschakelaar, een elektrisch bediende zware schakelaar, zet de motor meteen op het net. Simpel en goedkoop, maar de aanloopstroom is 6 tot 8 keer de nominale stroom, de stroom op het typeplaatje, en het volle koppel klapt als een ruk op de mechaniek.\n\nPrima voor kleine motoren. Bij grote kan het de spanning in de fabriek laten dippen en snaren, koppelingen en tandwielkasten slijten.',
-        'Een softstarter laat de motorspanning in een paar seconden oplopen; dat beperkt de inschakelstroom (inrush current), de stroompiek bij het inschakelen, en de ruk. Het toerental tijdens bedrijf verandert er niet door, en hij geeft minder aanloopkoppel, dus een machine die zwaar belast moet starten kan blijven hangen.\n\nEen ster-driehoekschakeling is de oudere, goedkopere manier: de motor start met zijn wikkelingen in ster, met zo’n een derde van de stroom en het koppel van direct inschakelen, en schakelt dan om naar driehoek. Geschikt voor motoren die zonder veel belasting starten.',
-        'Een frequentieregelaar (VFD, ook omvormer) verandert de frequentie en daarmee het toerental, traploos. Hij laat de motor ook rustig aanlopen, met vol koppel vanaf een laag toerental en de stroom rond nominaal.\n\nToepassingen: pomp- en ventilatortoerental afstemmen op de vraag, bandsnelheid, procesregeling. Bij een centrifugaalpomp (het gangbare type met een draaiende waaier) of ventilator daalt het vermogen met ruwweg de derde macht van het toerental (de affiniteitswetten, affinity laws): op 80% toerental zo’n half vermogen, al valt de echte besparing lager uit.',
-        'Een frequentieregelaar heeft bijwerkingen. Zijn elektronica trekt stroom in pulsen, en dat zet harmonischen (harmonics), vervormde golven, op de voeding van de fabriek. Het snelle schakelen geeft elektrische storing en kan stroom door de motorlagers jagen, die er putjes van krijgen.\n\nAfgeschermde kabels, filters en goede aarding vangen dat op, als ze in het ontwerp zitten. Een veelgemaakte fout: een regelaar die het hele jaar op 50 Hz, vol toeren, staat, en dus alleen een paar procent verlies toevoegt.',
-        'Een servoregelaar stuurt positie en snelheid precies aan, met een encoder, een sensor op de motoras, die vele keren per seconde de werkelijke positie terugmeldt: robots, pick-and-place, op lengte knippen, verpakkingsmachines. Het gaat om nauwkeurige beweging, niet om energiebesparing.\n\nVraag wat de aandrijving moet doen: alleen aanlopen, op wisselende snelheid draaien, of tot op een tiende millimeter positioneren. Dat antwoord kiest tussen direct inschakelen, softstarter, frequentieregelaar of servo.',
+      parts: [
+        {
+          id: 'dol',
+          title: 'Direct inschakelen',
+          teach: [
+            'Direct inschakelen (DOL): een magneetschakelaar, een elektrisch bediende zware schakelaar, zet de motor meteen op het net. Simpel en goedkoop, maar de aanloopstroom is 6 tot 8 keer de nominale stroom, de stroom op het typeplaatje, en het volle koppel klapt als een ruk op de mechaniek.\n\nPrima voor kleine motoren. Bij grote kan het de spanning in de fabriek laten dippen en snaren, koppelingen en tandwielkasten slijten.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'soft',
+          title: 'Softstarter en ster-driehoek',
+          teach: [
+            'Een softstarter laat de motorspanning in een paar seconden oplopen; dat beperkt de inschakelstroom (inrush current), de stroompiek bij het inschakelen, en de ruk. Het toerental tijdens bedrijf verandert er niet door, en hij geeft minder aanloopkoppel, dus een machine die zwaar belast moet starten kan blijven hangen.\n\nEen ster-driehoekschakeling is de oudere, goedkopere manier: de motor start met zijn wikkelingen in ster, met zo’n een derde van de stroom en het koppel van direct inschakelen, en schakelt dan om naar driehoek. Geschikt voor motoren die zonder veel belasting starten.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De motor van 90 kW van een breker (crusher), een machine die steen of schroot vergruist, wordt direct ingeschakeld. Zijn nominale stroom is zo’n 160 A bij 400 V, dus bij de start trekt hij een paar seconden ruwweg 1.000 tot 1.300 A. Elke start laat de spanning in de fabriek dippen: lampen knipperen en twee frequentieregelaars elders vallen uit op onderspanning.\n\nEen softstarter zou de aanloopstroom terugbrengen naar zo’n 3 à 4 keer nominaal, maar de breker moet vaak vol materiaal starten, en met het lagere koppel van een softstarter kan hij blijven hangen. Een frequentieregelaar houdt de stroom rond nominaal en geeft vol koppel vanuit stilstand. Hier past het duurdere apparaat.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'vfd',
+          title: 'De frequentieregelaar',
+          teach: [
+            'Een frequentieregelaar (VFD, ook omvormer) verandert de frequentie en daarmee het toerental, traploos. Hij laat de motor ook rustig aanlopen, met vol koppel vanaf een laag toerental en de stroom rond nominaal.\n\nToepassingen: pomp- en ventilatortoerental afstemmen op de vraag, bandsnelheid, procesregeling. Bij een centrifugaalpomp (het gangbare type met een draaiende waaier) of ventilator daalt het vermogen met ruwweg de derde macht van het toerental (de affiniteitswetten, affinity laws): op 80% toerental zo’n half vermogen, al valt de echte besparing lager uit.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'side',
+          title: 'Bijwerkingen van regelaars',
+          teach: [
+            'Een frequentieregelaar heeft bijwerkingen. Zijn elektronica trekt stroom in pulsen, en dat zet harmonischen (harmonics), vervormde golven, op de voeding van de fabriek. Het snelle schakelen geeft elektrische storing en kan stroom door de motorlagers jagen, die er putjes van krijgen.\n\nAfgeschermde kabels, filters en goede aarding vangen dat op, als ze in het ontwerp zitten. Een veelgemaakte fout: een regelaar die het hele jaar op 50 Hz, vol toeren, staat, en dus alleen een paar procent verlies toevoegt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'servo',
+          title: 'Servo en de juiste keuze',
+          teach: [
+            'Een servoregelaar stuurt positie en snelheid precies aan, met een encoder, een sensor op de motoras, die vele keren per seconde de werkelijke positie terugmeldt: robots, pick-and-place, op lengte knippen, verpakkingsmachines. Het gaat om nauwkeurige beweging, niet om energiebesparing.\n\nVraag wat de aandrijving moet doen: alleen aanlopen, op wisselende snelheid draaien, of tot op een tiende millimeter positioneren. Dat antwoord kiest tussen direct inschakelen, softstarter, frequentieregelaar of servo.',
+          ],
+          ask: ['r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De motor van 90 kW van een breker (crusher), een machine die steen of schroot vergruist, wordt direct ingeschakeld. Zijn nominale stroom is zo’n 160 A bij 400 V, dus bij de start trekt hij een paar seconden ruwweg 1.000 tot 1.300 A. Elke start laat de spanning in de fabriek dippen: lampen knipperen en twee frequentieregelaars elders vallen uit op onderspanning.\n\nEen softstarter zou de aanloopstroom terugbrengen naar zo’n 3 à 4 keer nominaal, maar de breker moet vaak vol materiaal starten, en met het lagere koppel van een softstarter kan hij blijven hangen. Een frequentieregelaar houdt de stroom rond nominaal en geeft vol koppel vanuit stilstand. Hier past het duurdere apparaat.',
-      },
       said: 'Wat engineers zeggen: “Elke keer dat die breker direct inschakelt, dipt de hele hal. Een softstarter trekt hem vol niet, daar moet een regelaar op.”',
       recall: [
         {
@@ -1058,6 +1094,26 @@ export default {
           options: ['Een softstarter', 'Een servoregelaar', 'Een grotere magneetschakelaar', 'Een grotere motor'],
           answer: 'Een softstarter',
           why: 'Een ventilator start met weinig belasting en heeft geen toerenregeling nodig, dus een softstarter beperkt de aanloopstroom tegen lage kosten.',
+        },
+        {
+          q: 'Welke bijwerkingen kan een frequentieregelaar hebben? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Hij verhoogt de aanloopstroom tot 6 à 8 keer de nominale stroom', 'Zijn elektronica trekt stroom in pulsen en zet harmonischen op de voeding', 'Snel schakelen kan stroom door de motorlagers jagen, die er putjes van krijgen', 'Met een regelaar zijn afgeschermde kabels en filters niet meer nodig', 'Hij bespaart ook bij constant koppel evenveel als bij een ventilator'],
+          answers: ['Zijn elektronica trekt stroom in pulsen en zet harmonischen op de voeding', 'Snel schakelen kan stroom door de motorlagers jagen, die er putjes van krijgen'],
+          why: 'Een regelaar houdt de aanloopstroom juist rond nominaal. De bijwerkingen zijn harmonischen, elektrische storing en lagerstromen, en die vang je op met kabels, filters en aarding.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke startmethode aan wat typisch voor haar is.',
+          kind: 'match',
+          pairs: [
+            ['Direct inschakelen', 'Simpel en goedkoop, maar 6 à 8 keer de nominale stroom'],
+            ['Softstarter', 'Spanning loopt op, met minder aanloopkoppel'],
+            ['Frequentieregelaar', 'Traploos toerental en vol koppel vanaf laag toerental'],
+            ['Servo', 'Precieze positie met een encoder'],
+          ],
+          why: 'De vraag wat de aandrijving moet doen kiest de methode: alleen aanlopen, op wisselende snelheid draaien of nauwkeurig positioneren.',
         },
       ],
       situation: {
@@ -1092,30 +1148,63 @@ export default {
           why: 'Het vermogen schaalt met de derde macht van het toerental: 0,8 × 0,8 × 0,8 = 0,51.',
         },
       ],
-      teach: [
-        'Of een frequentieregelaar energie bespaart, hangt af van de belasting. Een belasting met kwadratisch koppel (variable torque load), een centrifugaalpomp of ventilator, vraagt bij laag toerental veel minder koppel, dus het vermogen daalt steil met het toerental.\n\nEen belasting met constant koppel (constant torque load), een transportband, een verdringerpomp, een menger of een schroefcompressor, vraagt bij elk toerental ongeveer hetzelfde koppel; het vermogen daalt alleen evenredig met het toerental. Langzamer draaien bespaart weinig, tenzij het werk zelf kleiner wordt.',
-        'Voor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.\n\nOpvoerhoogte (head) is de druk die de pomp maakt, uitgedrukt in meters vloeistof. Pompen die vloeistof moeten optillen of tegen een vaste druk in moeten, besparen minder; Pompen, stroming en warmte legt die statische opvoerhoogte uit en laat de pompkrommen zien.',
-        'Het alternatief voor een frequentieregelaar is smoren: een afsluiter dichtknijpen, of een klep bij een ventilator, om het debiet te verlagen terwijl de motor op vol toerental blijft. De afsluiter verstookt de extra opvoerhoogte als verlies.\n\nVoor een besparingsschatting heb je een belastingprofiel nodig: hoeveel uur per jaar op welk debiet. Reken zo’n 3% verlies in de regelaar, en bedenk dat de derdemachtswet optimistisch is: bij laag toerental zakken ook de rendementen van motor en pomp.',
-        'Bij een belasting met constant koppel verdient een frequentieregelaar zijn plek op een andere manier: rustig aanlopen, snelheid afgestemd op de lijn, minder mechanische slijtage, minder vastlopers. Dat is echte winst, maar geen energie.\n\nBij perslucht volgt een toerengeregelde compressor de vraag in plaats van in nullast te draaien; niveau 3 van het onderwerp perslucht en hydrauliek behandelt dat. Experts discussiëren over het minimumtoerental: te hoog ingesteld bespaart de regelaar bijna niets; te laag kan een pomp ophouden met leveren.',
-        'De bekende fouten: een regelaar die het hele jaar op 50 Hz staat; een bypass die bij een storing is ingeschakeld en nooit teruggezet; een drukinstelling die “voor de zekerheid” hoog staat; en de oude smoorklep die nog half dicht voor de pomp zit.\n\nDe terugverdientijd bij een ventilator of pomp met wisselend debiet wordt vaak op een paar jaar of minder geschat, maar alleen met een gemeten belastingprofiel. Een scherpe vraag: “Laat me de toerentrend van een normale week zien.”',
+      parts: [
+        {
+          id: 'loadtype',
+          title: 'Kwadratisch of constant koppel',
+          teach: [
+            'Of een frequentieregelaar energie bespaart, hangt af van de belasting. Een belasting met kwadratisch koppel (variable torque load), een centrifugaalpomp of ventilator, vraagt bij laag toerental veel minder koppel, dus het vermogen daalt steil met het toerental.\n\nEen belasting met constant koppel (constant torque load), een transportband, een verdringerpomp, een menger of een schroefcompressor, vraagt bij elk toerental ongeveer hetzelfde koppel; het vermogen daalt alleen evenredig met het toerental. Langzamer draaien bespaart weinig, tenzij het werk zelf kleiner wordt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'affinity',
+          title: 'De affiniteitswetten',
+          teach: [
+            'Voor een centrifugaalpomp of ventilator zeggen de affiniteitswetten: het debiet schaalt met het toerental, de opvoerhoogte met het toerental in het kwadraat, en het vermogen met het toerental tot de derde. Op 80% toerental krijg je 80% debiet, 64% opvoerhoogte en zo’n 51% vermogen.\n\nOpvoerhoogte (head) is de druk die de pomp maakt, uitgedrukt in meters vloeistof. Pompen die vloeistof moeten optillen of tegen een vaste druk in moeten, besparen minder; Pompen, stroming en warmte legt die statische opvoerhoogte uit en laat de pompkrommen zien.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'throttle',
+          title: 'Smoren of regelen',
+          teach: [
+            'Het alternatief voor een frequentieregelaar is smoren: een afsluiter dichtknijpen, of een klep bij een ventilator, om het debiet te verlagen terwijl de motor op vol toerental blijft. De afsluiter verstookt de extra opvoerhoogte als verlies.\n\nVoor een besparingsschatting heb je een belastingprofiel nodig: hoeveel uur per jaar op welk debiet. Reken zo’n 3% verlies in de regelaar, en bedenk dat de derdemachtswet optimistisch is: bij laag toerental zakken ook de rendementen van motor en pomp.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ventilatieventilator trekt 45 kW bij vol debiet. Hij draait 3.000 uur per jaar op vol debiet en 3.000 uur op 70% debiet, ingesteld met een klep. Met de klep neemt hij op 70% nog zo’n 85% van het volle vermogen op: zo’n 38 kW. Met een frequentieregelaar zou hij daar zo’n 16 kW opnemen, inclusief regelaarverlies. Dat scheelt zo’n 67.000 kWh per jaar.\n\nOp vol debiet voegt de regelaar 3% verlies toe: zo’n 4.000 kWh. Netto is de besparing zo’n 63.000 kWh, ruwweg €9.450 per jaar bij €0,15. Een regelaar van €12.000 verdient zich terug in zo’n 1,3 jaar.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'constant',
+          title: 'Constant koppel: andere winst',
+          teach: [
+            'Bij een belasting met constant koppel verdient een frequentieregelaar zijn plek op een andere manier: rustig aanlopen, snelheid afgestemd op de lijn, minder mechanische slijtage, minder vastlopers. Dat is echte winst, maar geen energie.\n\nBij perslucht volgt een toerengeregelde compressor de vraag in plaats van in nullast te draaien; niveau 3 van het onderwerp perslucht en hydrauliek behandelt dat. Experts discussiëren over het minimumtoerental: te hoog ingesteld bespaart de regelaar bijna niets; te laag kan een pomp ophouden met leveren.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mistakes',
+          title: 'De bekende fouten',
+          teach: [
+            'De bekende fouten: een regelaar die het hele jaar op 50 Hz staat; een bypass die bij een storing is ingeschakeld en nooit teruggezet; een drukinstelling die “voor de zekerheid” hoog staat; en de oude smoorklep die nog half dicht voor de pomp zit.\n\nDe terugverdientijd bij een ventilator of pomp met wisselend debiet wordt vaak op een paar jaar of minder geschat, maar alleen met een gemeten belastingprofiel. Een scherpe vraag: “Laat me de toerentrend van een normale week zien.”',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ventilatieventilator trekt 45 kW bij vol debiet. Hij draait 3.000 uur per jaar op vol debiet en 3.000 uur op 70% debiet, ingesteld met een klep. Neem aan dat hij met de klep op 70% debiet nog zo’n 85% van het volle vermogen opneemt (klepkrommen verschillen).\n\nKlep op 70%: 0,85 × 45 = 38,3 kW. Regelaar op 70%: 0,7³ = 0,343, dus 0,343 × 45 = 15,4 kW, plus 3% regelaarverlies = 15,9 kW. Besparing 22,4 kW × 3.000 uur = 67.000 kWh.\n\nOp vol debiet voegt de regelaar 3% verlies toe: 1,35 kW × 3.000 uur = 4.050 kWh. Netto zo’n 63.000 kWh, ruwweg €9.450 per jaar bij €0,15. Een regelaar van €12.000 verdient zich terug in zo’n 1,3 jaar.',
-      },
       said: 'Wat engineers zeggen: “Die ventilator hangt de halve dag op een klep. Zet er een regelaar op en haal die klep eruit. Op de transportband bespaar je er niks mee.”',
       recall: [
         {
-          q: 'Een ventilator trekt 30 kW op vol toerental. Een frequentieregelaar brengt hem naar 60% toerental. Welk vermogen trekt hij volgens de affiniteitswetten, zonder regelaarverlies, in kW?',
-          number: 6.48,
-          tolerance: 0.1,
-          unit: 'kW',
-          hint: 'Het vermogen schaalt met de derde macht van de toerenverhouding: vermenigvuldig de verhouding drie keer met zichzelf, en dan met het volle vermogen.',
-          why: '0,6³ = 0,216; 0,216 × 30 kW = 6,48 kW.',
+          q: 'Een ventilator gaat van vol toerental naar 60% toerental. Wat gebeurt er ongeveer met zijn vermogen volgens de affiniteitswetten?',
+          options: ['Het daalt tot 60%, evenredig met het toerental', 'Het daalt tot ongeveer 36%, met het kwadraat van het toerental', 'Het daalt tot ongeveer 22%, met de derde macht van het toerental', 'Het blijft gelijk, het debiet daalt wel'],
+          answer: 'Het daalt tot ongeveer 22%, met de derde macht van het toerental',
+          why: 'Het vermogen van een ventilator daalt met de derde macht van het toerental: bij 60% toerental blijft ruim een vijfde over.',
         },
         {
           q: 'Bij welke machine bespaart een frequentieregelaar meestal de meeste energie?',
-          options: ['Een transportband die altijd vol belast draait', 'Een schroeftransporteur die vast doseert', 'Een ventilator met een wisselende luchtvraag', 'Een perspomp die op één vast toerental draait'],
+          options: ['Een transportband die continu vol belast draait', 'Een verdringerpomp die vast doseert', 'Een ventilator met een wisselende luchtvraag', 'Een menger die op één vast toerental draait'],
           answer: 'Een ventilator met een wisselende luchtvraag',
           why: 'Een ventilator is een kwadratische belasting: het vermogen daalt met de derde macht van het toerental, en een wisselende vraag betekent uren op laag toerental.',
         },
@@ -1126,12 +1215,25 @@ export default {
           why: 'Een regelaar op vol toerental bespaart niets en voegt zijn eigen verlies toe; de toerentrend laat het in minuten zien.',
         },
         {
-          q: 'Een pomp trekt 20 kW op vol toerental. Via een frequentieregelaar draait hij 4.000 uur per jaar op 70% toerental. Hoeveel energie gebruikt hij in die uren volgens de derdemachtswet, zonder verliezen, in kWh?',
-          number: 27440,
-          tolerance: 100,
-          unit: 'kWh/jaar',
-          hint: 'Bereken eerst het vermogen op 70% toerental met de derdemachtswet, en vermenigvuldig dan met de uren.',
-          why: '0,7³ = 0,343; 0,343 × 20 = 6,86 kW; × 4.000 uur = 27.440 kWh.',
+          q: 'Een ventilator draait de helft van het jaar op 70% debiet. Waarom neemt hij met een smoorklep veel meer vermogen op dan met een frequentieregelaar?',
+          options: ['De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental', 'De klep verhoogt het koppel van de motor, waardoor die minder stroom trekt', 'Een frequentieregelaar heeft geen verliezen, een klep wel', 'De klep verlaagt het debiet én de leidingweerstand, de regelaar het debiet maar niet de weerstand'],
+          answer: 'De klep houdt de motor op 50 Hz en verstookt de overtollige druk; de regelaar verlaagt het toerental',
+          why: 'Smoren laat de motor op vol toerental draaien en verstookt de extra opvoerhoogte als verlies. Een regelaar verlaagt het toerental, en het vermogen daalt met de derde macht.',
+        },
+        {
+          q: 'Welke van deze belastingen hebben een constant koppel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een centrifugaalpomp', 'Een transportband', 'Een verdringerpomp', 'Een ventilator', 'Een menger', 'Een schroefcompressor'],
+          answers: ['Een transportband', 'Een verdringerpomp', 'Een menger', 'Een schroefcompressor'],
+          why: 'Een transportband, verdringerpomp, menger en schroefcompressor vragen bij elk toerental ongeveer hetzelfde koppel. Een centrifugaalpomp en ventilator hebben een kwadratisch koppel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een besparingsschatting voor een frequentieregelaar op volgorde.',
+          kind: 'order',
+          items: ['Het belastingprofiel meten: uren per debiet', 'Het vermogen per debiet bepalen, met klep en met regelaar', 'Het regelaarverlies van zo’n 3% meetellen', 'De terugverdientijd van de regelaar vaststellen'],
+          why: 'Zonder gemeten belastingprofiel is een besparingsschatting een gok; het regelaarverlies en de terugverdientijd komen daarna.',
         },
       ],
       situation: {
@@ -1164,48 +1266,99 @@ export default {
           why: 'Harmonischen zijn componenten op 2, 3, 5, 7 … keer de grondfrequentie; samen vervormen ze de zuivere golf.',
         },
       ],
-      teach: [
-        'Een gewone frequentieregelaar begint met een zespulsgelijkrichter met diodes, die wisselspanning omzet in gelijkspanning. Die trekt stroom in korte pulsen in plaats van een gladde golf. Die stroom bevat harmonischen: de 5e op 250 Hz, de 7e op 350 Hz, dan de 11e en 13e.\n\nTHD (totale harmonische vervorming) vat ze samen in één getal: het harmonische deel als percentage van het 50 Hz-deel. Een zespulsregelaar met smoorspoel trekt meestal stroom met ruwweg 30 tot 45% THD; zonder smoorspoel veel meer.',
-        'Harmonische stromen door de transformator vervormen de spanning voor iedereen die erop zit. Transformatoren en kabels worden warmer, gevoelige besturingen vallen uit, en condensatorbanken kunnen resoneren, zoals de les over de arbeidsfactor liet zien.\n\nSpanningsgrenzen: EN 61000-2-4 legt voor industriële netten (klasse 2) een compatibiliteitsniveau van 8% spannings-THD vast, en IEEE 519 staat bij 1 kV of lager ook 8% toe, met 5% voor één afzonderlijke harmonische.',
-        'IEEE 519 beoordeelt de fabriek op het point of common coupling: waar de fabriek het net van de netbeheerder raakt, niet bij elke regelaar. De stroomgrenzen hangen af van hoe sterk het net daar is; een zwakke aansluiting krijgt de strengste: 5% van de maximale afnamestroom van de fabriek.\n\nOplossingen, oplopend in prijs: een netsmoorspoel (line reactor) of DC-smoorspoel, een spoel die de stroom gladder maakt; 12- of 18-pulsgelijkrichters; passieve of actieve filters; en een active front end (AFE), een ingang van transistors, meestal onder zo’n 5% stroom-THD.',
-        'Snel schakelen geeft nog twee problemen. Met lange motorkabels kunnen de spanningspieken op de motorklemmen bijna verdubbelen, en dat belast de wikkelisolatie.\n\nEn lagerstromen: stromen die via de motorlagers hun weg naar aarde vinden en over de smeerfilm vonken, tot de loopbanen een wasbordpatroon vertonen, fluting genoemd. Oplossingen: een geïsoleerd lager aan de niet-aandrijfzijde, een asaardingsring, symmetrische afgeschermde kabel en goede aarding, zoals IEC TS 60034-25 over motoren op regelaars beschrijft.',
-        'Experts zeggen: meet voordat je filters koopt. Een netkwaliteitsanalyser (power quality analyser) een week op de hoofdverdeler laat de echte spannings-THD zien; harmonischen van veel regelaars doven elkaar deels uit, en filters op typeplaatjesvermogen zijn vaak te groot.\n\nDe gebruikelijke fout: project na project regelaars erbij, tot de spanningsvervorming over de grens gaat en iets ongerelateerds begint uit te vallen. Een scherpe vraag: “Wat is de spannings-THD op onze hoofdverdeler nu, en wat voegt de nieuwe lijn toe?”',
+      parts: [
+        {
+          id: 'source',
+          title: 'Waar harmonischen vandaan komen',
+          teach: [
+            'Een gewone frequentieregelaar begint met een zespulsgelijkrichter met diodes, die wisselspanning omzet in gelijkspanning. Die trekt stroom in korte pulsen in plaats van een gladde golf. Die stroom bevat harmonischen: de 5e op 250 Hz, de 7e op 350 Hz, dan de 11e en 13e.\n\nTHD (totale harmonische vervorming) vat ze samen in één getal: het harmonische deel als percentage van het 50 Hz-deel. Een zespulsregelaar met smoorspoel trekt meestal stroom met ruwweg 30 tot 45% THD; zonder smoorspoel veel meer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'effects',
+          title: 'Wat ze op het net doen',
+          teach: [
+            'Harmonische stromen door de transformator vervormen de spanning voor iedereen die erop zit. Transformatoren en kabels worden warmer, gevoelige besturingen vallen uit, en condensatorbanken kunnen resoneren, zoals de les over de arbeidsfactor liet zien.\n\nSpanningsgrenzen: EN 61000-2-4 legt voor industriële netten (klasse 2) een compatibiliteitsniveau van 8% spannings-THD vast, en IEEE 519 staat bij 1 kV of lager ook 8% toe, met 5% voor één afzonderlijke harmonische.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ieee',
+          title: 'IEEE 519 en de oplossingen',
+          teach: [
+            'IEEE 519 beoordeelt de fabriek op het point of common coupling: waar de fabriek het net van de netbeheerder raakt, niet bij elke regelaar. De stroomgrenzen hangen af van hoe sterk het net daar is; een zwakke aansluiting krijgt de strengste: 5% van de maximale afnamestroom van de fabriek.\n\nOplossingen, oplopend in prijs: een netsmoorspoel (line reactor) of DC-smoorspoel, een spoel die de stroom gladder maakt; 12- of 18-pulsgelijkrichters; passieve of actieve filters; en een active front end (AFE), een ingang van transistors, meestal onder zo’n 5% stroom-THD.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'cable',
+          title: 'Kabelpieken en lagerstromen',
+          teach: [
+            'Snel schakelen geeft nog twee problemen. Met lange motorkabels kunnen de spanningspieken op de motorklemmen bijna verdubbelen, en dat belast de wikkelisolatie.\n\nEn lagerstromen: stromen die via de motorlagers hun weg naar aarde vinden en over de smeerfilm vonken, tot de loopbanen een wasbordpatroon vertonen, fluting genoemd. Oplossingen: een geïsoleerd lager aan de niet-aandrijfzijde, een asaardingsring, symmetrische afgeschermde kabel en goede aarding, zoals IEC TS 60034-25 over motoren op regelaars beschrijft.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Meten voor je filters koopt',
+          teach: [
+            'Experts zeggen: meet voordat je filters koopt. Een netkwaliteitsanalyser (power quality analyser) een week op de hoofdverdeler laat de echte spannings-THD zien; harmonischen van veel regelaars doven elkaar deels uit, en filters op typeplaatjesvermogen zijn vaak te groot.\n\nDe gebruikelijke fout: project na project regelaars erbij, tot de spanningsvervorming over de grens gaat en iets ongerelateerds begint uit te vallen. Een scherpe vraag: “Wat is de spannings-THD op onze hoofdverdeler nu, en wat voegt de nieuwe lijn toe?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een fabriek heeft een transformator van 1.600 kVA die 900 kW aan zespulsregelaars voedt. Een week meten geeft 6,8% spannings-THD op de hoofdverdeler. Een nieuwe lijn voegt 600 kW aan regelaars toe; ruw geschat brengt dat de spannings-THD naar zo’n 11%, boven het compatibiliteitsniveau van 8%. De condensatorbank van 400 kvar is niet gesperd en heeft dit jaar twee keer doorgeslagen zekeringen gehad.',
+            ask: 'Wat specificeer je voor de nieuwe lijn en voor de bank, en wat doe je na de start?',
+            reveal: 'De echte vervorming hangt af van uitdoving en het net, dus dat vraagt een studie, maar de richting is duidelijk.\n\nSpecificeer regelaars met weinig harmonischen (AFE of een actief filter) voor de nieuwe lijn, vervang of sper de condensatorbank (smoorspoelen afgestemd onder de 5e harmonische), en meet opnieuw na de start.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een fabriek heeft een transformator van 1.600 kVA die 900 kW aan zespulsregelaars voedt. Een week meten geeft 6,8% spannings-THD op de hoofdverdeler. Een nieuwe lijn voegt 600 kW aan regelaars toe. De condensatorbank van 400 kvar is niet gesperd en heeft dit jaar twee keer doorgeslagen zekeringen gehad.',
-        ask: 'Welke spannings-THD verwacht je ruwweg na de nieuwe lijn, en wat specificeer je?',
-        reveal: 'Een ruwe lineaire schatting: 6,8% × (900 + 600) / 900 = zo’n 11%, boven het compatibiliteitsniveau van 8%. De echte vervorming hangt af van uitdoving en het net, dus dat vraagt een studie, maar de richting is duidelijk.\n\nSpecificeer regelaars met weinig harmonischen (AFE of een actief filter) voor de nieuwe lijn, vervang of sper de condensatorbank (smoorspoelen afgestemd onder de 5e harmonische), en meet opnieuw na de start.',
-      },
       said: 'Wat elektriciens zeggen: “We zitten nu al op zeven procent THD op de hoofdverdeler. Nog een lijn met zespulsregelaars en we gaan erover. Die moeten een active front end hebben.”',
       recall: [
         {
-          q: 'Een regelaar trekt 100 A op 50 Hz. De harmonische stromen tellen samen op tot 40 A (effectief). Wat is de stroom-THD, in %?',
-          number: 40,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'THD is de harmonische stroom gedeeld door de 50 Hz-stroom, als percentage.',
-          why: '40 / 100 = 0,40, dus 40% stroom-THD.',
+          q: 'Een zespulsregelaar met smoorspoel heeft een stroom-THD van zo’n 40%. Wat betekent dat voor de stroom die hij uit het net trekt?',
+          options: ['De stroom is glad en bijna sinusvormig, want 40% is een laag getal', 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf', 'De regelaar verliest 40% van zijn opgenomen vermogen als warmte', 'De arbeidsfactor van de regelaar is 0,40, dus de stroom doet 40% nuttig werk'],
+          answer: 'De harmonische stroom is ruwweg 40% van de stroom op 50 Hz: een gepulste golf',
+          why: 'THD is het harmonische deel als percentage van de stroom op 50 Hz. Zo’n 40% betekent een sterk vervormde, gepulste stroom, zoals een zespulsgelijkrichter die trekt.',
         },
         {
-          q: 'Waar beoordeelt IEEE 519 de harmonische vervorming van een fabriek?',
-          options: ['Waar de fabriek op het net aansluit', 'Op de ingangsklemmen van elke regelaar', 'Op de klemmen van elke motor', 'Binnen in de tussenkring van de regelaar'],
-          answer: 'Waar de fabriek op het net aansluit',
-          why: 'IEEE 519 legt grenzen op het point of common coupling, waar andere klanten er last van kunnen krijgen.',
+          q: 'Een fabriek met veel regelaars wil weten of ze aan IEEE 519 voldoet. Waar moet de harmonische vervorming dan worden beoordeeld?',
+          options: ['Op de ingangsklemmen van een afzonderlijke regelaar', 'Waar de fabriek op het net van de netbeheerder aansluit', 'Op de klemmen van een afzonderlijke motor', 'Binnen in de tussenkring van een regelaar'],
+          answer: 'Waar de fabriek op het net van de netbeheerder aansluit',
+          why: 'IEEE 519 legt grenzen op het point of common coupling, waar andere klanten er last van kunnen krijgen, niet bij een regelaar of motor.',
         },
         {
-          q: 'Op welke frequentie ligt de 5e harmonische op een net van 50 Hz, in Hz?',
-          number: 250,
-          tolerance: 1,
-          unit: 'Hz',
-          hint: 'Vermenigvuldig de netfrequentie met het rangnummer van de harmonische.',
-          why: '5 × 50 Hz = 250 Hz.',
+          q: 'Een condensatorbank in een fabriek met veel regelaars resoneert rond 250 Hz. Waarom is dat gevaarlijk?',
+          options: ['Dat is de 5e harmonische van veel regelaars, dus de stromen in de bank schieten op', 'Dat is de netfrequentie, dus de bank trekt daar zijn volle vermogen', 'Bij 250 Hz is de arbeidsfactor van de regelaars het laagst', 'Dat is de schakelfrequentie van de regelaars, die de isolatie belast'],
+          answer: 'Dat is de 5e harmonische van veel regelaars, dus de stromen in de bank schieten op',
+          why: 'De 5e harmonische ligt op 5 × 50 = 250 Hz. Valt de resonantie van bank en transformator daar, dan gaan de stromen omhoog: zekeringen springen en condensatoren zwellen op.',
         },
         {
           q: 'De lagers van motoren op frequentieregelaars vertonen een wasbordpatroon (fluting). Welke oplossing pakt de oorzaak aan?',
           options: ['De lagers twee keer zo vaak smeren', 'De schakelfrequentie van de regelaar maximaal zetten', 'Een motor van één bouwgrootte groter nemen', 'Een geïsoleerd lager of aardingsring plaatsen'],
           answer: 'Een geïsoleerd lager of aardingsring plaatsen',
           why: 'Fluting komt van stroom door het lager; isolatie of een aardingsring geeft die stroom een andere weg.',
+        },
+        {
+          q: 'Een fabriek wil de harmonischen onder controle houden. Welke stappen zijn verstandig voordat ze filters koopt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een netkwaliteitsanalyser een week op de hoofdverdeler zetten', 'De spannings-THD op de hoofdverdeler vastleggen', 'Filters kopen op het typeplaatjesvermogen van de regelaars samen', 'Nagaan wat een nieuwe lijn aan harmonischen toevoegt', 'Een condensatorbank plaatsen om de THD te verlagen'],
+          answers: ['Een netkwaliteitsanalyser een week op de hoofdverdeler zetten', 'De spannings-THD op de hoofdverdeler vastleggen', 'Nagaan wat een nieuwe lijn aan harmonischen toevoegt'],
+          why: 'Eerst meten: harmonischen van veel regelaars doven elkaar deels uit, dus filters op typeplaatjesvermogen zijn vaak te groot. Een condensatorbank verlaagt de THD niet en kan juist resoneren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['THD', 'Het harmonische deel als percentage van het 50 Hz-deel'],
+            ['Point of common coupling', 'Waar de fabriek het net van de netbeheerder raakt'],
+            ['Active front end', 'Een ingang van transistors met weinig harmonischen'],
+            ['Fluting', 'Wasbordpatroon in de lagerloopbaan door lagerstroom'],
+          ],
+          why: 'Deze vier begrippen volgen de keten van oorzaak naar oplossing: de vervorming, waar ze wordt beoordeeld, de dure oplossing en een bijwerking in de motor.',
         },
       ],
       situation: {
@@ -1240,34 +1393,67 @@ export default {
           why: 'Een standaardmotor koelt zichzelf met een ventilator op zijn eigen as; bij laag toerental en volle stroom krijgt hij te weinig lucht.',
         },
       ],
-      teach: [
-        'IEC 61800 is de normreeks voor toerenregelbare aandrijvingen. Deel 9-2 geeft rendementsklassen voor de regelaar alleen, IE0 tot IE2, en IES-klassen voor motor en regelaar samen, IES0 tot IES2.\n\nDe EU-motorenverordening (EU) 2019/1781 eist sinds juli 2021 dat regelaars van 0,12 tot 1.000 kW aan IE2 voldoen. Vraag leveranciers naar de verliezen op de werkpunten die de machine echt ziet, niet alleen bij vollast.',
-        'Kies een regelaar op koppel en bedrijfsvorm, niet alleen op kW. Wat voor belasting is het, hoeveel overbelasting moet hij aankunnen, vaak zo’n 110% gedurende een minuut bij normal duty en 150% bij heavy duty, over welk toerenbereik, en hoe lang op laag toerental?\n\nEen motor die lang op laag toerental en vol koppel draait, heeft een apart gevoede koelventilator nodig. Bij lange kabels of hoge spanningen specificeer je motorisolatie die geschikt is voor regelaars (IEC TS 60034-25 geeft richtlijnen) of een filter bij de regelaar.',
-        'Als de last de motor aandrijft, een takel die zakt of een zwaar vliegwiel dat afremt, stroomt de energie terug de regelaar in. Een remweerstand (braking resistor) maakt er warmte van. Een terugleverende regelaar (regenerative drive), meestal een active front end, voedt haar terug naar het fabrieksnet.\n\nTerugleveren loont waar vaak en veel wordt geremd: takels, kranen, testbanken, lange dalende transportbanden. Voor een ventilator die één keer per dag uitloopt, is een weerstand prima.',
-        'Safe torque off (STO, IEC 61800-5-2) schakelt het vermogen af dat koppel maakt, zodat de motor de machine niet kan aandrijven. Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061.\n\nSTO is geen scheiding: de regelaar blijft aangesloten en de condensatoren in zijn tussenkring blijven na het uitschakelen minutenlang geladen; het label geeft de wachttijd. Voor werk aan motor of regelaar vergrendel je nog steeds en stel je spanningsloosheid vast, zoals Veilig werken op de vloer en in het station onder NEN 3140 beschrijft.',
-        'De EMC-categorie in IEC 61800-3 zegt waar een regelaar mag worden gebruikt: C1 in woningen, C2 in de industrie met professionele installatie, C3 op industriële netten, C4 voor grote speciale systemen. Een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.\n\nVoor de fabriek: standaardiseer op een paar regelaartypes voor reserves en kennis, en bewaar parameterback-ups. Een scherpe vraag: “Als deze regelaar om drie uur ’s nachts stukgaat, wie heeft dan de parameters en een reserve?”',
+      parts: [
+        {
+          id: 'standard',
+          title: 'Normen en regelaarrendement',
+          teach: [
+            'IEC 61800 is de normreeks voor toerenregelbare aandrijvingen. Deel 9-2 geeft rendementsklassen voor de regelaar alleen, IE0 tot IE2, en IES-klassen voor motor en regelaar samen, IES0 tot IES2.\n\nDe EU-motorenverordening (EU) 2019/1781 eist sinds juli 2021 dat regelaars van 0,12 tot 1.000 kW aan IE2 voldoen. Vraag leveranciers naar de verliezen op de werkpunten die de machine echt ziet, niet alleen bij vollast.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'sizing',
+          title: 'Regelaar kiezen op koppel',
+          teach: [
+            'Kies een regelaar op koppel en bedrijfsvorm, niet alleen op kW. Wat voor belasting is het, hoeveel overbelasting moet hij aankunnen, vaak zo’n 110% gedurende een minuut bij normal duty en 150% bij heavy duty, over welk toerenbereik, en hoe lang op laag toerental?\n\nEen motor die lang op laag toerental en vol koppel draait, heeft een apart gevoede koelventilator nodig. Bij lange kabels of hoge spanningen specificeer je motorisolatie die geschikt is voor regelaars (IEC TS 60034-25 geeft richtlijnen) of een filter bij de regelaar.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'regen',
+          title: 'Remmen en terugleveren',
+          teach: [
+            'Als de last de motor aandrijft, een takel die zakt of een zwaar vliegwiel dat afremt, stroomt de energie terug de regelaar in. Een remweerstand (braking resistor) maakt er warmte van. Een terugleverende regelaar (regenerative drive), meestal een active front end, voedt haar terug naar het fabrieksnet.\n\nTerugleveren loont waar vaak en veel wordt geremd: takels, kranen, testbanken, lange dalende transportbanden. Voor een ventilator die één keer per dag uitloopt, is een weerstand prima.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'sto',
+          title: 'STO is geen scheiding',
+          teach: [
+            'Safe torque off (STO, IEC 61800-5-2) schakelt het vermogen af dat koppel maakt, zodat de motor de machine niet kan aandrijven. Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061.\n\nSTO is geen scheiding: de regelaar blijft aangesloten en de condensatoren in zijn tussenkring blijven na het uitschakelen minutenlang geladen; het label geeft de wachttijd. Voor werk aan motor of regelaar vergrendel je nog steeds en stel je spanningsloosheid vast, zoals Veilig werken op de vloer en in het station onder NEN 3140 beschrijft.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'emc',
+          title: 'EMC-categorie en reserves',
+          teach: [
+            'De EMC-categorie in IEC 61800-3 zegt waar een regelaar mag worden gebruikt: C1 in woningen, C2 in de industrie met professionele installatie, C3 op industriële netten, C4 voor grote speciale systemen. Een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.\n\nVoor de fabriek: standaardiseer op een paar regelaartypes voor reserves en kennis, en bewaar parameterback-ups. Een scherpe vraag: “Als deze regelaar om drie uur ’s nachts stukgaat, wie heeft dan de parameters en een reserve?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een machinebouwer biedt een nieuwe palletiseercel aan met 12 regelaars. Allemaal gekozen voor heavy duty op 150%, ook drie ventilatoren. Een takel van 15 kW laat zo’n 40% van zijn 4.000 draaiuren lasten zakken, met remweerstanden: dat verstookt hooguit zo’n 24.000 kWh per jaar, ruwweg €3.600. STO wordt niet genoemd. Eén motor staat 120 m van zijn regelaar.',
+            ask: 'Waar vraag je naar in de offerte?',
+            reveal: 'Genoeg voor een offerte voor een terugleverende regelaar op de takel; in de praktijk is het minder door verliezen en deellast.\n\nVraag ook: normal duty voor de ventilatoren; hoe de veiligheidsfuncties STO gebruiken en welk niveau volgens ISO 13849 ze halen; een filter of regelaarbestendige isolatie voor de kabel van 120 m; de regelaartypes, reserves en parameterback-ups.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een machinebouwer biedt een nieuwe palletiseercel aan met 12 regelaars. Allemaal gekozen voor heavy duty op 150%, ook drie ventilatoren. Een takel van 15 kW laat zo’n 40% van zijn 4.000 draaiuren lasten zakken, met remweerstanden. STO wordt niet genoemd. Eén motor staat 120 m van zijn regelaar. Stroom kost €0,15 per kWh.',
-        ask: 'Hoeveel remenergie verstookt de takel per jaar hooguit, en waar vraag je naar in de offerte?',
-        reveal: 'Hooguit 15 kW × 40% × 4.000 uur = 24.000 kWh per jaar, zo’n €3.600, in de praktijk minder door verliezen en deellast. Genoeg voor een offerte voor een terugleverende regelaar op de takel.\n\nVraag ook: normal duty voor de ventilatoren; hoe de veiligheidsfuncties STO gebruiken en welk niveau volgens ISO 13849 ze halen; een filter of regelaarbestendige isolatie voor de kabel van 120 m; de regelaartypes, reserves en parameterback-ups.',
-      },
       said: 'Wat engineers zeggen: “Heavy duty op een ventilator? Dat is gewoon een grotere regelaar voor niks. Steek dat geld in terugleveren op de takel en een uitgangsfilter op die lange kabel.”',
       recall: [
         {
-          q: 'Wat doet STO (safe torque off) op een regelaar?',
+          q: 'Een machinebouwer bouwt STO (safe torque off) in een veiligheidsfunctie van de regelaar. Wat doet STO met de regelaar?',
           options: ['Hij scheidt de motor zodat het werk kan beginnen', 'Hij remt de motor af met vol koppel', 'Hij ontlaadt de condensatoren in de tussenkring', 'Hij schakelt het vermogen af dat koppel maakt'],
           answer: 'Hij schakelt het vermogen af dat koppel maakt',
           why: 'STO laat de regelaar geen koppel meer maken; het is geen scheiding, en de regelaar blijft onder spanning.',
         },
         {
-          q: 'Een takelmotor van 22 kW levert vermogen terug tijdens het zakken, 30% van zijn 5.000 draaiuren. Zo’n 80% van die energie is terug te winnen. Hoeveel energie kan een terugleverende regelaar per jaar terugwinnen, in kWh?',
-          number: 26400,
-          tolerance: 100,
-          unit: 'kWh/jaar',
-          hint: 'Vermenigvuldig het vermogen met de uren waarin hij zakt, en neem dan het deel dat terug te winnen is.',
-          why: '22 kW × (30% × 5.000 uur) = 33.000 kWh; × 80% = 26.400 kWh per jaar.',
+          q: 'Een takelmotor van 22 kW levert vaak en veel vermogen terug tijdens het zakken. Wat is de logische keuze voor die energie?',
+          options: ['Een remweerstand die er warmte van maakt', 'Een terugleverende regelaar die de energie naar het fabrieksnet voert', 'Een grotere motor die het remmen overneemt', 'Een softstarter die de last dempt'],
+          answer: 'Een terugleverende regelaar die de energie naar het fabrieksnet voert',
+          why: 'Waar vaak en veel wordt geremd, zoals bij takels en kranen, loont terugleveren. Een remweerstand is prima voor een ventilator die één keer per dag uitloopt.',
         },
         {
           q: 'Een machinebouwer kiest elke regelaar voor heavy duty op 150%, ook die van de ventilatoren. Wat vraag je?',
@@ -1276,12 +1462,30 @@ export default {
           why: 'Ventilatoren starten licht en worden zelden overbelast, dus normal duty volstaat; heavy duty betekent een grotere, duurdere regelaar.',
         },
         {
-          q: 'Een regelaar neemt 50 kW op uit het net en verliest daarvan 2,5% als warmte. Hij draait 6.000 uur per jaar. Hoeveel energie verliest hij per jaar, in kWh?',
-          number: 7500,
-          tolerance: 50,
-          unit: 'kWh/jaar',
-          hint: 'Het verlies in kW is het verliesaandeel maal het opgenomen vermogen; vermenigvuldig met de draaiuren.',
-          why: '2,5% × 50 kW = 1,25 kW; × 6.000 uur = 7.500 kWh per jaar.',
+          q: 'Een leverancier noemt voor zijn regelaar alleen het rendement bij vollast. Waarom is dat te weinig volgens de rendementsklassen van IEC 61800-9-2?',
+          options: ['De machine werkt zelden op vollast; de verliezen op de echte werkpunten tellen', 'Het rendement bij vollast is bij regelaars van verschillende merken gelijk, dus het zegt niets', 'Een regelaar heeft bij vollast geen verlies, dus de waarde is nul', 'IEC 61800-9-2 kent een rendement voor de motor en regelaar samen, niet voor de regelaar'],
+          answer: 'De machine werkt zelden op vollast; de verliezen op de echte werkpunten tellen',
+          why: 'De norm vraagt verliezen op de werkpunten die de machine echt ziet. Een regelaar die veel op deellast draait, heeft daar een heel ander rendement dan bij vollast.',
+        },
+        {
+          q: 'Koppel elke EMC-categorie aan waar de regelaar mag worden gebruikt.',
+          kind: 'match',
+          pairs: [
+            ['C1', 'In woningen'],
+            ['C2', 'In de industrie met professionele installatie'],
+            ['C3', 'Op industriële netten'],
+            ['C4', 'Voor grote speciale systemen'],
+          ],
+          why: 'De categorie loopt van C1 voor woningen tot C4 voor grote speciale systemen; een C3-regelaar op een voeding die met kantoren wordt gedeeld, kan problemen geven.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een machinebouwer gebruikt STO in een veiligheidsfunctie. Welke uitspraken over STO kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['STO schakelt het vermogen af dat koppel maakt', 'STO is een scheiding: de regelaar is daarna spanningsloos', 'De condensatoren in de tussenkring blijven na het uitschakelen minutenlang geladen', 'Na STO hoef je niet meer te vergrendelen en spanningsloosheid vast te stellen', 'Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061'],
+          answers: ['STO schakelt het vermogen af dat koppel maakt', 'De condensatoren in de tussenkring blijven na het uitschakelen minutenlang geladen', 'Machinebouwers gebruiken het in veiligheidsfuncties volgens ISO 13849 of IEC 62061'],
+          why: 'STO neemt het koppel weg maar scheidt niets: de regelaar blijft aangesloten en de tussenkring blijft geladen. Voor werk aan motor of regelaar blijft vergrendelen nodig.',
         },
       ],
       situation: {

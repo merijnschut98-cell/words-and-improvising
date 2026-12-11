@@ -1020,17 +1020,53 @@ export default {
           why: 'A standing rotor acts almost like a short-circuited transformer until it speeds up.',
         },
       ],
-      teach: [
-        'Direct on line (DOL): a contactor, an electrically operated heavy-duty switch, connects the motor straight to the grid. Simple and cheap, but the starting current is 6 to 8 times the rated current, the current on the nameplate, and the full torque hits the mechanics as a jolt.\n\nFine for small motors. For big ones it can dip the plant voltage and wear belts, couplings and gearboxes.',
-        'A soft starter ramps up the motor voltage over a few seconds, cutting the inrush current, the surge at switch-on, and the jolt. It does not change the running speed, and it gives less starting torque, so a machine that must start under heavy load may stall.\n\nA star-delta starter is the older, cheaper way: it starts the motor with its windings in star, at about a third of the DOL current and torque, then switches to delta for running. It suits motors that start without much load.',
-        'A variable frequency drive (VFD, also called inverter or frequency converter) changes the frequency, and so the speed, smoothly. It also starts the motor gently, with full torque from low speed and the current kept near rated.\n\nUses: matching pump and fan speed to demand, conveyor speed, process control. On a centrifugal pump (the common type with a spinning impeller) or fan, power falls with roughly the cube of speed (the affinity laws): at 80% speed about half the power, though real savings are smaller.',
-        'A VFD has side effects. Its electronics draw current in pulses, which puts harmonics, distorted waves, on the plant supply. Its fast switching creates electrical noise and can push current through the motor bearings, pitting them.\n\nShielded cables, filters and good earthing handle this, if they are designed in. A common failure: a VFD fitted but left at 50 Hz, full speed, all year, so it only adds a few percent of losses.',
-        'A servo drive controls position and speed precisely, with an encoder, a sensor on the motor shaft, feeding back the actual position many times a second: robots, pick-and-place, cut-to-length, packaging machines. It is about motion accuracy, not energy saving.\n\nAsk what the drive must do: just start, run at variable speed, or position to a tenth of a millimetre. That answer picks DOL, soft starter, VFD or servo.',
+      parts: [
+        {
+          id: 'dol',
+          title: 'Direct on line',
+          teach: [
+            'Direct on line (DOL): a contactor, an electrically operated heavy-duty switch, connects the motor straight to the grid. Simple and cheap, but the starting current is 6 to 8 times the rated current, the current on the nameplate, and the full torque hits the mechanics as a jolt.\n\nFine for small motors. For big ones it can dip the plant voltage and wear belts, couplings and gearboxes.',
+          ],
+          film: true,
+          ask: ['r0'],
+        },
+        {
+          id: 'soft',
+          title: 'Soft starter and star-delta',
+          teach: [
+            'A soft starter ramps up the motor voltage over a few seconds, cutting the inrush current, the surge at switch-on, and the jolt. It does not change the running speed, and it gives less starting torque, so a machine that must start under heavy load may stall.\n\nA star-delta starter is the older, cheaper way: it starts the motor with its windings in star, at about a third of the DOL current and torque, then switches to delta for running. It suits motors that start without much load.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'The 90 kW motor of a crusher, a machine that breaks up stone or scrap, starts direct on line. Its rated current is about 160 A at 400 V, so the start draws roughly 1,000 to 1,300 A for a few seconds. Each start dips the voltage in the plant: lights flicker and two VFDs elsewhere trip, switch themselves off, on undervoltage.\n\nA soft starter would cut the inrush to about 3 to 4 times rated, but the crusher often has to start full of material, and a soft starter’s reduced torque may stall it. A VFD limits the current to about rated while giving full torque from standstill. The more expensive device is the one that fits here.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'vfd',
+          title: 'The VFD',
+          teach: [
+            'A variable frequency drive (VFD, also called inverter or frequency converter) changes the frequency, and so the speed, smoothly. It also starts the motor gently, with full torque from low speed and the current kept near rated.\n\nUses: matching pump and fan speed to demand, conveyor speed, process control. On a centrifugal pump (the common type with a spinning impeller) or fan, power falls with roughly the cube of speed (the affinity laws): at 80% speed about half the power, though real savings are smaller.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'side',
+          title: 'Side effects of drives',
+          teach: [
+            'A VFD has side effects. Its electronics draw current in pulses, which puts harmonics, distorted waves, on the plant supply. Its fast switching creates electrical noise and can push current through the motor bearings, pitting them.\n\nShielded cables, filters and good earthing handle this, if they are designed in. A common failure: a VFD fitted but left at 50 Hz, full speed, all year, so it only adds a few percent of losses.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'servo',
+          title: 'Servo and the right choice',
+          teach: [
+            'A servo drive controls position and speed precisely, with an encoder, a sensor on the motor shaft, feeding back the actual position many times a second: robots, pick-and-place, cut-to-length, packaging machines. It is about motion accuracy, not energy saving.\n\nAsk what the drive must do: just start, run at variable speed, or position to a tenth of a millimetre. That answer picks DOL, soft starter, VFD or servo.',
+          ],
+          ask: ['r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The 90 kW motor of a crusher, a machine that breaks up stone or scrap, starts direct on line. Its rated current is about 160 A at 400 V, so the start draws roughly 1,000 to 1,300 A for a few seconds. Each start dips the voltage in the plant: lights flicker and two VFDs elsewhere trip, switch themselves off, on undervoltage.\n\nA soft starter would cut the inrush to about 3 to 4 times rated, but the crusher often has to start full of material, and a soft starter’s reduced torque may stall it. A VFD limits the current to about rated while giving full torque from standstill. The more expensive device is the one that fits here.',
-      },
       said: 'What engineers say: “Every time that crusher starts DOL the whole hall dips. Soft starter won’t pull it loaded; it needs a drive.”',
       recall: [
         {
@@ -1058,6 +1094,26 @@ export default {
           options: ['A soft starter', 'A servo drive', 'A bigger contactor', 'A larger motor'],
           answer: 'A soft starter',
           why: 'A fan starts with little load and needs no speed control, so a soft starter limits the inrush at low cost.',
+        },
+        {
+          q: 'Which side effects can a VFD have? Choose all that apply.',
+          kind: 'all',
+          options: ['It raises the starting current to 6 to 8 times the rated current', 'Its electronics draw current in pulses and put harmonics on the supply', 'Fast switching can drive current through the motor bearings, which then get pitted', 'With a VFD, screened cables and filters are no longer needed', 'It saves as much on a constant torque load as on a fan'],
+          answers: ['Its electronics draw current in pulses and put harmonics on the supply', 'Fast switching can drive current through the motor bearings, which then get pitted'],
+          why: 'A VFD keeps the starting current around rated. The side effects are harmonics, electrical noise and bearing currents, and you catch those with cables, filters and earthing.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each starting method with what is typical of it.',
+          kind: 'match',
+          pairs: [
+            ['Direct on line', 'Simple and cheap, but 6 to 8 times the rated current'],
+            ['Soft starter', 'Voltage ramps up, with less starting torque'],
+            ['VFD', 'Stepless speed and full torque from low speed'],
+            ['Servo', 'Precise position with an encoder'],
+          ],
+          why: 'What the drive has to do picks the method: only start, run at varying speed, or position accurately.',
         },
       ],
       situation: {
@@ -1092,32 +1148,65 @@ export default {
           why: 'Power scales with speed cubed: 0.8 × 0.8 × 0.8 = 0.51.',
         },
       ],
-      teach: [
-        'Whether a VFD saves energy depends on the load. A variable torque load, a centrifugal pump or fan, needs much less torque at low speed, so its power falls steeply with speed.\n\nA constant torque load, a conveyor, a positive displacement pump, a mixer or a screw compressor, needs about the same torque at every speed; its power falls only in proportion to speed. Slowing it saves little unless the work itself shrinks.',
-        'For a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.\n\nHead is the pressure the pump makes, expressed as metres of liquid. Pumps that must lift liquid or push against a fixed pressure save less; Pumps, flow and heat explains this static head and shows the pump curves.',
-        'The alternative to a VFD is throttling: closing a valve, or a damper on a fan, to cut the flow while the motor keeps full speed. The valve burns the extra head as loss.\n\nA savings estimate needs a load profile: how many hours a year at each flow. Count drive losses of about 3%, and remember that the cube law is optimistic: at low speed motor and pump efficiencies drop too.',
-        'On constant torque loads a VFD earns its place differently: gentle starts, speed matched to the line, less mechanical wear, fewer jams. Those are real gains, but not energy.\n\nOn compressed air, a variable-speed compressor follows the demand instead of running unloaded; level 3 of the fluid power topic covers that. Experts argue over minimum speeds: set too high, the drive saves almost nothing; set too low, a pump can stop delivering.',
-        'The common failures: a drive left at 50 Hz all year; a bypass switched on during a fault and never switched back; a pressure setpoint set high “to be safe”; and the old throttle valve still half closed in front of the pump.\n\nPayback time on a fan or pump with varying flow is often quoted at a few years or less, but only with a measured load profile. A sharp question: “Show me the speed trend for a normal week.”',
+      parts: [
+        {
+          id: 'loadtype',
+          title: 'Variable or constant torque',
+          teach: [
+            'Whether a VFD saves energy depends on the load. A variable torque load, a centrifugal pump or fan, needs much less torque at low speed, so its power falls steeply with speed.\n\nA constant torque load, a conveyor, a positive displacement pump, a mixer or a screw compressor, needs about the same torque at every speed; its power falls only in proportion to speed. Slowing it saves little unless the work itself shrinks.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'affinity',
+          title: 'The affinity laws',
+          teach: [
+            'For a centrifugal pump or fan, the affinity laws say: flow scales with speed, head with speed squared, and power with speed cubed. At 80% speed you get 80% flow, 64% head and about 51% power.\n\nHead is the pressure the pump makes, expressed as metres of liquid. Pumps that must lift liquid or push against a fixed pressure save less; Pumps, flow and heat explains this static head and shows the pump curves.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'throttle',
+          title: 'Throttling or speed control',
+          teach: [
+            'The alternative to a VFD is throttling: closing a valve, or a damper on a fan, to cut the flow while the motor keeps full speed. The valve burns the extra head as loss.\n\nA savings estimate needs a load profile: how many hours a year at each flow. Count drive losses of about 3%, and remember that the cube law is optimistic: at low speed motor and pump efficiencies drop too.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A ventilation fan draws 45 kW at full flow. It runs 3,000 hours a year at full flow and 3,000 hours at 70% flow, set with a damper. With the damper it still takes about 85% of full power at 70% flow: about 38 kW. With a VFD it would take about 16 kW there, including drive losses. That is a difference of about 67,000 kWh a year.\n\nAt full flow the drive adds 3% losses: about 4,000 kWh. The net saving is about 63,000 kWh, roughly €9,450 a year at €0.15. A €12,000 drive pays back in about 1.3 years.',
+          },
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'constant',
+          title: 'Constant torque: other gains',
+          teach: [
+            'On constant torque loads a VFD earns its place differently: gentle starts, speed matched to the line, less mechanical wear, fewer jams. Those are real gains, but not energy.\n\nOn compressed air, a variable-speed compressor follows the demand instead of running unloaded; level 3 of the fluid power topic covers that. Experts argue over minimum speeds: set too high, the drive saves almost nothing; set too low, a pump can stop delivering.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'mistakes',
+          title: 'The usual mistakes',
+          teach: [
+            'The common failures: a drive left at 50 Hz all year; a bypass switched on during a fault and never switched back; a pressure setpoint set high “to be safe”; and the old throttle valve still half closed in front of the pump.\n\nPayback time on a fan or pump with varying flow is often quoted at a few years or less, but only with a measured load profile. A sharp question: “Show me the speed trend for a normal week.”',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A ventilation fan draws 45 kW at full flow. It runs 3,000 hours a year at full flow and 3,000 hours at 70% flow, set by a damper. Assume the damper at 70% flow still takes about 85% of full power (damper curves vary).\n\nDamper at 70%: 0.85 × 45 = 38.3 kW. VFD at 70%: 0.7³ = 0.343, so 0.343 × 45 = 15.4 kW, plus 3% drive losses = 15.9 kW. Saving 22.4 kW × 3,000 h = 67,000 kWh.\n\nAt full flow the drive adds 3% losses: 1.35 kW × 3,000 h = 4,050 kWh. Net about 63,000 kWh, roughly €9,450 a year at €0.15. A €12,000 drive pays back in about 1.3 years.',
-      },
       said: 'What engineers say: “That fan’s on a damper half the day. Put a drive on it and take the damper out. On the conveyor a drive won’t save you a thing.”',
       recall: [
         {
-          q: 'A fan draws 30 kW at full speed. A VFD slows it to 60% speed. Using the affinity laws and ignoring drive losses, what power does it draw, in kW?',
-          number: 6.48,
-          tolerance: 0.1,
-          unit: 'kW',
-          hint: 'Power scales with the cube of the speed ratio: multiply the ratio by itself three times, then by the full power.',
-          why: '0.6³ = 0.216; 0.216 × 30 kW = 6.48 kW.',
+          q: 'A fan goes from full speed to 60% speed. Roughly what happens to its power, according to the affinity laws?',
+          options: ['It falls to 60%, in proportion to the speed', 'It falls to about 36%, with the square of the speed', 'It falls to about 22%, with the cube of the speed', 'It stays the same, although the flow does fall'],
+          answer: 'It falls to about 22%, with the cube of the speed',
+          why: 'The power of a fan falls with the cube of the speed: at 60% speed a little over a fifth is left.',
         },
         {
           q: 'On which machine does a VFD usually save the most energy?',
-          options: ['A conveyor that always runs fully loaded', 'A screw conveyor feeding at one fixed rate', 'A fan whose airflow need varies all day', 'A press pump running at one fixed speed'],
-          answer: 'A fan whose airflow need varies all day',
-          why: 'A fan is a variable torque load: power falls with the cube of speed, and varying demand means hours at low speed.',
+          options: ['A conveyor that runs fully loaded continuously', 'A positive displacement pump that doses at a fixed rate', 'A fan with a varying air demand', 'A mixer that runs at one fixed speed'],
+          answer: 'A fan with a varying air demand',
+          why: 'A fan is a variable torque load: power falls with the cube of the speed, and a varying demand means hours at low speed.',
         },
         {
           q: 'A VFD was fitted to a pump two years ago, but the energy bill did not move. What do you check first?',
@@ -1126,12 +1215,25 @@ export default {
           why: 'A drive left at full speed saves nothing and adds its own losses; the speed trend shows it in minutes.',
         },
         {
-          q: 'A pump draws 20 kW at full speed. Through a VFD it runs 4,000 hours a year at 70% speed. Using the cube law and ignoring losses, how much energy does it use in those hours, in kWh?',
-          number: 27440,
-          tolerance: 100,
-          unit: 'kWh/year',
-          hint: 'Find the power at 70% speed with the cube law first, then multiply by the hours.',
-          why: '0.7³ = 0.343; 0.343 × 20 = 6.86 kW; × 4,000 h = 27,440 kWh.',
+          q: 'A fan runs half of the year at 70% flow. Why does it take much more power with a damper than with a VFD?',
+          options: ['The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed', 'The damper raises the torque of the motor, so that it draws less current', 'A VFD has no losses, a damper does', 'The damper lowers the flow and the pipe resistance, the VFD the flow but not the resistance'],
+          answer: 'The damper keeps the motor at 50 Hz and burns off the surplus pressure; the VFD lowers the speed',
+          why: 'Throttling leaves the motor at full speed and burns off the extra head as a loss. A VFD lowers the speed, and the power falls with the cube.',
+        },
+        {
+          q: 'Which of these loads have a constant torque? Choose all that apply.',
+          kind: 'all',
+          options: ['A centrifugal pump', 'A conveyor', 'A positive displacement pump', 'A fan', 'A mixer', 'A screw compressor'],
+          answers: ['A conveyor', 'A positive displacement pump', 'A mixer', 'A screw compressor'],
+          why: 'A conveyor, positive displacement pump, mixer and screw compressor need about the same torque at any speed. A centrifugal pump and a fan have a variable torque.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a savings estimate for a VFD in order.',
+          kind: 'order',
+          items: ['Measure the load profile: hours per flow', 'Determine the power per flow, with damper and with VFD', 'Count the drive loss of about 3%', 'Establish the payback time of the drive'],
+          why: 'Without a measured load profile a savings estimate is a guess; the drive loss and the payback time come after that.',
         },
       ],
       situation: {
@@ -1164,48 +1266,99 @@ export default {
           why: 'Harmonics are components at 2, 3, 5, 7 … times the base frequency; together they distort the clean wave.',
         },
       ],
-      teach: [
-        'A standard drive starts with a six-pulse diode rectifier, which turns AC into DC. It draws current in short pulses instead of a smooth wave. That current contains harmonics: the 5th at 250 Hz, the 7th at 350 Hz, then the 11th and 13th.\n\nTHD (total harmonic distortion) puts them in one number: the harmonic part as a percentage of the 50 Hz part. A six-pulse drive with a choke typically draws current at roughly 30 to 45% THD; without one, far more.',
-        'Harmonic currents flowing through the transformer distort the voltage for every user on it. Transformers and cables run hotter, sensitive controls trip, and capacitor banks can resonate, as the power factor lesson showed.\n\nVoltage limits: EN 61000-2-4 sets a compatibility level of 8% voltage THD for industrial networks (class 2), and IEEE 519 also allows 8% at 1 kV or below, with 5% for any single harmonic.',
-        'IEEE 519 judges the plant at the point of common coupling (PCC): where the plant meets the grid operator’s network, not at each drive. Its current limits depend on how strong the grid is there; a weak connection gets the tightest: 5% of the plant’s maximum demand current.\n\nCures in rising price: a line reactor or DC choke, a coil that smooths the current; 12- or 18-pulse rectifiers; passive or active filters; and an active front end (AFE), a drive input built from transistors, typically under about 5% current THD.',
-        'Fast switching causes two more problems. With long motor cables the voltage peaks at the motor terminals can almost double, stressing the winding insulation.\n\nAnd bearing currents: currents that find their way to earth through the motor bearings, sparking across the grease film until the races show a washboard pattern called fluting. Fixes: an insulated bearing at the non-drive end, a shaft grounding ring, symmetrical shielded cable and correct earthing, as IEC TS 60034-25 on drive-fed motors describes.',
-        'Experts say measure before you buy filters. A power quality analyser at the main switchboard for a week shows the real voltage THD; harmonics from many drives partly cancel, and filters sized on nameplate power are often too big.\n\nThe usual failure: drives added one project at a time until the voltage distortion crosses the limit and something unrelated starts to trip. A sharp question: “What is the voltage THD at our main board now, and what will the new line add?”',
+      parts: [
+        {
+          id: 'source',
+          title: 'Where harmonics come from',
+          teach: [
+            'A standard drive starts with a six-pulse diode rectifier, which turns AC into DC. It draws current in short pulses instead of a smooth wave. That current contains harmonics: the 5th at 250 Hz, the 7th at 350 Hz, then the 11th and 13th.\n\nTHD (total harmonic distortion) puts them in one number: the harmonic part as a percentage of the 50 Hz part. A six-pulse drive with a choke typically draws current at roughly 30 to 45% THD; without one, far more.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'effects',
+          title: 'What they do on the grid',
+          teach: [
+            'Harmonic currents flowing through the transformer distort the voltage for every user on it. Transformers and cables run hotter, sensitive controls trip, and capacitor banks can resonate, as the power factor lesson showed.\n\nVoltage limits: EN 61000-2-4 sets a compatibility level of 8% voltage THD for industrial networks (class 2), and IEEE 519 also allows 8% at 1 kV or below, with 5% for any single harmonic.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ieee',
+          title: 'IEEE 519 and the fixes',
+          teach: [
+            'IEEE 519 judges the plant at the point of common coupling (PCC): where the plant meets the grid operator’s network, not at each drive. Its current limits depend on how strong the grid is there; a weak connection gets the tightest: 5% of the plant’s maximum demand current.\n\nCures in rising price: a line reactor or DC choke, a coil that smooths the current; 12- or 18-pulse rectifiers; passive or active filters; and an active front end (AFE), a drive input built from transistors, typically under about 5% current THD.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'cable',
+          title: 'Cable spikes and bearing currents',
+          teach: [
+            'Fast switching causes two more problems. With long motor cables the voltage peaks at the motor terminals can almost double, stressing the winding insulation.\n\nAnd bearing currents: currents that find their way to earth through the motor bearings, sparking across the grease film until the races show a washboard pattern called fluting. Fixes: an insulated bearing at the non-drive end, a shaft grounding ring, symmetrical shielded cable and correct earthing, as IEC TS 60034-25 on drive-fed motors describes.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Measure before you buy filters',
+          teach: [
+            'Experts say measure before you buy filters. A power quality analyser at the main switchboard for a week shows the real voltage THD; harmonics from many drives partly cancel, and filters sized on nameplate power are often too big.\n\nThe usual failure: drives added one project at a time until the voltage distortion crosses the limit and something unrelated starts to trip. A sharp question: “What is the voltage THD at our main board now, and what will the new line add?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A plant has a 1,600 kVA transformer feeding 900 kW of six-pulse drives. A week of measurements shows 6.8% voltage THD at the main switchboard. A new line will add 600 kW of drives; a rough estimate puts the voltage THD at about 11%, above the 8% compatibility level. The 400 kvar capacitor bank is not detuned and has blown fuses twice this year.',
+            ask: 'What do you specify for the new line and for the bank, and what do you do after start-up?',
+            reveal: 'Real distortion depends on cancellation and the grid, so it needs a study, but the direction is clear.\n\nSpecify low-harmonic drives (AFE or an active filter) for the new line, replace or detune the capacitor bank (reactors tuned below the 5th harmonic), and measure again after start-up.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plant has a 1,600 kVA transformer feeding 900 kW of six-pulse drives. A week of measurements shows 6.8% voltage THD at the main switchboard. A new line will add 600 kW of drives. The 400 kvar capacitor bank is not detuned and has blown fuses twice this year.',
-        ask: 'Roughly what voltage THD would you expect after the new line, and what do you specify?',
-        reveal: 'A rough linear estimate: 6.8% × (900 + 600) / 900 = about 11%, above the 8% compatibility level. Real distortion depends on cancellation and the grid, so it needs a study, but the direction is clear.\n\nSpecify low-harmonic drives (AFE or an active filter) for the new line, replace or detune the capacitor bank (reactors tuned below the 5th harmonic), and measure again after start-up.',
-      },
       said: 'What electricians say: “We’re at seven percent THD on the main board already. Another line of six-pulse drives and we’re over. Those need an active front end.”',
       recall: [
         {
-          q: 'A drive draws 100 A at 50 Hz. The harmonic currents together add up to 40 A (rms). What is the current THD, in %?',
-          number: 40,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'THD is the harmonic current divided by the 50 Hz current, written as a percentage.',
-          why: '40 / 100 = 0.40, so 40% current THD.',
+          q: 'A six-pulse drive with a reactor has a current THD of about 40%. What does that mean for the current it draws from the grid?',
+          options: ['The current is smooth and almost sinusoidal, because 40% is a low figure', 'The harmonic current is roughly 40% of the current at 50 Hz: a pulsed wave', 'The drive loses 40% of its input power as heat', 'The power factor of the drive is 0.40, so 40% of the current does useful work'],
+          answer: 'The harmonic current is roughly 40% of the current at 50 Hz: a pulsed wave',
+          why: 'THD is the harmonic part as a percentage of the current at 50 Hz. About 40% means a strongly distorted, pulsed current, as a six-pulse rectifier draws.',
         },
         {
-          q: 'Where does IEEE 519 judge a plant’s harmonic distortion?',
-          options: ['Where the plant meets the grid operator', 'At the input terminals of every single drive', 'At the terminals of each motor', 'Inside the DC link of each drive'],
-          answer: 'Where the plant meets the grid operator',
-          why: 'IEEE 519 sets limits at the point of common coupling, where other customers can be affected.',
+          q: 'A plant with many drives wants to know whether it meets IEEE 519. Where must the harmonic distortion then be judged?',
+          options: ['At the input terminals of an individual drive', 'Where the plant connects to the grid operator’s network', 'At the terminals of an individual motor', 'Inside the DC link of a drive'],
+          answer: 'Where the plant connects to the grid operator’s network',
+          why: 'IEEE 519 sets limits at the point of common coupling, where other customers can be affected, not at a drive or a motor.',
         },
         {
-          q: 'On a 50 Hz grid, at what frequency does the 5th harmonic sit, in Hz?',
-          number: 250,
-          tolerance: 1,
-          unit: 'Hz',
-          hint: 'Multiply the grid frequency by the harmonic number.',
-          why: '5 × 50 Hz = 250 Hz.',
+          q: 'A capacitor bank in a plant with many drives resonates around 250 Hz. Why is that dangerous?',
+          options: ['That is the 5th harmonic of many drives, so the currents in the bank shoot up', 'That is the grid frequency, so the bank draws its full power there', 'At 250 Hz the power factor of the drives is at its lowest', 'That is the switching frequency of the drives, which stresses the insulation'],
+          answer: 'That is the 5th harmonic of many drives, so the currents in the bank shoot up',
+          why: 'The 5th harmonic sits at 5 × 50 = 250 Hz. If the resonance of bank and transformer falls there, currents rise: fuses blow and capacitors bulge.',
         },
         {
           q: 'The bearings of VFD-fed motors show a washboard pattern (fluting). Which fix targets the cause?',
           options: ['Grease the bearings twice as often', 'Raise the drive’s switching frequency to maximum', 'Fit a motor one frame size bigger', 'Fit an insulated bearing or grounding ring'],
           answer: 'Fit an insulated bearing or grounding ring',
           why: 'Fluting comes from current passing through the bearing; insulation or a grounding ring gives it another path.',
+        },
+        {
+          q: 'A plant wants to keep its harmonics under control. Which steps are sensible before it buys filters? Choose all that apply.',
+          kind: 'all',
+          options: ['Put a power quality analyser on the main switchboard for a week', 'Record the voltage THD at the main switchboard', 'Buy filters on the combined nameplate power of the drives', 'Check what a new line adds in harmonics', 'Install a capacitor bank to bring the THD down'],
+          answers: ['Put a power quality analyser on the main switchboard for a week', 'Record the voltage THD at the main switchboard', 'Check what a new line adds in harmonics'],
+          why: 'Measure first: harmonics from many drives partly cancel, so filters sized on nameplate power are often too big. A capacitor bank does not lower the THD and can even resonate.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it is.',
+          kind: 'match',
+          pairs: [
+            ['THD', 'The harmonic part as a percentage of the 50 Hz part'],
+            ['Point of common coupling', 'Where the plant meets the grid operator’s network'],
+            ['Active front end', 'An input of transistors with few harmonics'],
+            ['Fluting', 'Washboard pattern in the bearing race caused by bearing current'],
+          ],
+          why: 'These four terms follow the chain from cause to fix: the distortion, where it is judged, the costly fix and a side effect in the motor.',
         },
       ],
       situation: {
@@ -1240,34 +1393,67 @@ export default {
           why: 'A standard motor cools itself with a fan on its own shaft; at low speed and full current it gets too little air.',
         },
       ],
-      teach: [
-        'IEC 61800 is the standard family for adjustable speed drives. Part 9-2 gives efficiency classes for the drive alone, IE0 to IE2, and IES classes for the motor and drive together, IES0 to IES2.\n\nThe EU motor regulation (EU) 2019/1781 has required drives from 0.12 to 1,000 kW to meet IE2 since July 2021. Ask suppliers for losses at the operating points the machine will really see, not only at full load.',
-        'Size a drive on torque and duty, not on kW alone. What load type is it, how much overload must it carry, often about 110% for a minute in normal duty and 150% in heavy duty, over what speed range, and for how long at low speed?\n\nA motor running long at low speed and full torque needs a separately powered cooling fan. With long cables or high voltages, specify motor insulation suited to drives (IEC TS 60034-25 gives guidance) or a filter at the drive.',
-        'When the load drives the motor, a hoist lowering or a heavy flywheel slowing down, the energy flows back into the drive. A braking resistor turns it into heat. A regenerative drive, usually an active front end, feeds it back to the plant supply.\n\nRegeneration pays where braking is frequent and large: hoists, cranes, test benches, long downhill conveyors. For a fan that coasts down once a day, a resistor is fine.',
-        'Safe torque off (STO, IEC 61800-5-2) cuts the power that makes torque, so the motor cannot drive the machine. Machine builders use it in safety functions rated to ISO 13849 or IEC 62061.\n\nSTO is not isolation: the drive stays connected and its DC link capacitors stay charged for minutes after switch-off; the label gives the waiting time. For work on the motor or drive you still lock out and prove dead, as Safety on the floor and in the substation describes under NEN 3140.',
-        'The EMC category in IEC 61800-3 says where a drive may be used: C1 in homes, C2 in industry with professional installation, C3 on industrial networks, C4 for large special systems. A C3 drive on a supply shared with offices can cause trouble.\n\nFor the plant: standardise on a few drive models for spares and skills, and keep parameter backups. A sharp question: “When this drive dies at 3 a.m., who has the parameters and a spare?”',
+      parts: [
+        {
+          id: 'standard',
+          title: 'Standards and drive efficiency',
+          teach: [
+            'IEC 61800 is the standard family for adjustable speed drives. Part 9-2 gives efficiency classes for the drive alone, IE0 to IE2, and IES classes for the motor and drive together, IES0 to IES2.\n\nThe EU motor regulation (EU) 2019/1781 has required drives from 0.12 to 1,000 kW to meet IE2 since July 2021. Ask suppliers for losses at the operating points the machine will really see, not only at full load.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'sizing',
+          title: 'Choosing a drive on torque',
+          teach: [
+            'Size a drive on torque and duty, not on kW alone. What load type is it, how much overload must it carry, often about 110% for a minute in normal duty and 150% in heavy duty, over what speed range, and for how long at low speed?\n\nA motor running long at low speed and full torque needs a separately powered cooling fan. With long cables or high voltages, specify motor insulation suited to drives (IEC TS 60034-25 gives guidance) or a filter at the drive.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'regen',
+          title: 'Braking and regeneration',
+          teach: [
+            'When the load drives the motor, a hoist lowering or a heavy flywheel slowing down, the energy flows back into the drive. A braking resistor turns it into heat. A regenerative drive, usually an active front end, feeds it back to the plant supply.\n\nRegeneration pays where braking is frequent and large: hoists, cranes, test benches, long downhill conveyors. For a fan that coasts down once a day, a resistor is fine.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'sto',
+          title: 'STO is not isolation',
+          teach: [
+            'Safe torque off (STO, IEC 61800-5-2) cuts the power that makes torque, so the motor cannot drive the machine. Machine builders use it in safety functions rated to ISO 13849 or IEC 62061.\n\nSTO is not isolation: the drive stays connected and its DC link capacitors stay charged for minutes after switch-off; the label gives the waiting time. For work on the motor or drive you still lock out and prove dead, as Safety on the floor and in the substation describes under NEN 3140.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'emc',
+          title: 'EMC category and spares',
+          teach: [
+            'The EMC category in IEC 61800-3 says where a drive may be used: C1 in homes, C2 in industry with professional installation, C3 on industrial networks, C4 for large special systems. A C3 drive on a supply shared with offices can cause trouble.\n\nFor the plant: standardise on a few drive models for spares and skills, and keep parameter backups. A sharp question: “When this drive dies at 3 a.m., who has the parameters and a spare?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machine builder quotes a new palletising cell with 12 drives. All are sized for heavy duty at 150%, including three fans. A 15 kW hoist lowers loads about 40% of its 4,000 running hours, with braking resistors specified: that burns at most about 24,000 kWh a year, roughly €3,600. STO is not mentioned. One motor sits 120 m from its drive.',
+            ask: 'What do you ask about in the quote?',
+            reveal: 'Enough for a quote for a regenerative drive on the hoist; in practice it is less because of losses and partial loads.\n\nAsk also: normal duty for the fans; how the safety functions use STO and which ISO 13849 level they reach; a filter or inverter-rated insulation for the 120 m cable; the drive models, spares and parameter backups.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A machine builder quotes a new palletising cell with 12 drives. All are sized for heavy duty at 150%, including three fans. A 15 kW hoist lowers loads about 40% of its 4,000 running hours, with braking resistors specified. STO is not mentioned. One motor sits 120 m from its drive. Electricity costs €0.15 per kWh.',
-        ask: 'How much braking energy does the hoist burn each year at most, and what do you ask about in the quote?',
-        reveal: 'At most 15 kW × 40% × 4,000 h = 24,000 kWh a year, about €3,600, less in practice because of losses and partial loads. Worth a quote for a regenerative drive on the hoist.\n\nAsk also: normal duty for the fans; how the safety functions use STO and which ISO 13849 level they reach; a filter or inverter-rated insulation for the 120 m cable; the drive models, spares and parameter backups.',
-      },
       said: 'What engineers say: “Heavy duty on a fan? That’s just a bigger drive for nothing. Put the money in a regen unit on the hoist and an output filter on that long run.”',
       recall: [
         {
-          q: 'What does STO (safe torque off) on a drive do?',
-          options: ['It isolates the motor so work can start', 'It brakes the motor with full torque', 'It discharges the DC link capacitors', 'It cuts the power that makes torque'],
-          answer: 'It cuts the power that makes torque',
-          why: 'STO stops the drive producing torque; it is not isolation, and the drive stays live.',
+          q: 'A machine builder builds STO (safe torque off) into a safety function of the drive. What does STO do to the drive?',
+          options: ['It isolates the motor so that work can start', 'It brakes the motor with full torque', 'It discharges the capacitors in the DC link', 'It switches off the power that makes torque'],
+          answer: 'It switches off the power that makes torque',
+          why: 'STO stops the drive from making torque; it is not isolation, and the drive stays live.',
         },
         {
-          q: 'A 22 kW hoist motor feeds back power while lowering, 30% of its 5,000 running hours. About 80% of that energy can be recovered. How much energy can a regenerative drive recover per year, in kWh?',
-          number: 26400,
-          tolerance: 100,
-          unit: 'kWh/year',
-          hint: 'Multiply the power by the hours spent lowering, then take the share that can be recovered.',
-          why: '22 kW × (30% × 5,000 h) = 33,000 kWh; × 80% = 26,400 kWh a year.',
+          q: 'A hoist motor of 22 kW often feeds back a lot of power while lowering. What is the logical choice for that energy?',
+          options: ['A braking resistor that turns it into heat', 'A regenerative drive that feeds the energy back to the plant network', 'A bigger motor that takes over the braking', 'A soft starter that cushions the load'],
+          answer: 'A regenerative drive that feeds the energy back to the plant network',
+          why: 'Where braking is frequent and large, as with hoists and cranes, regeneration pays. A resistor is fine for a fan that coasts down once a day.',
         },
         {
           q: 'A machine builder sizes every drive for heavy duty at 150%, the fans included. What do you ask?',
@@ -1276,12 +1462,30 @@ export default {
           why: 'Fans start light and rarely overload, so normal duty is enough; heavy duty means a larger, dearer drive.',
         },
         {
-          q: 'A drive takes 50 kW from the supply and loses 2.5% of that as heat. It runs 6,000 hours a year. How much energy does it lose per year, in kWh?',
-          number: 7500,
-          tolerance: 50,
-          unit: 'kWh/year',
-          hint: 'The losses in kW are the loss share times the input power; multiply by the running hours.',
-          why: '2.5% × 50 kW = 1.25 kW; × 6,000 h = 7,500 kWh a year.',
+          q: 'A supplier quotes only the efficiency at full load for his drive. Why is that not enough according to the efficiency classes of IEC 61800-9-2?',
+          options: ['The machine rarely runs at full load; the losses at the real operating points count', 'The efficiency at full load is equal for drives of different brands, so it says nothing', 'A drive has no loss at full load, so the value is zero', 'IEC 61800-9-2 knows an efficiency for motor and drive together, not for the drive'],
+          answer: 'The machine rarely runs at full load; the losses at the real operating points count',
+          why: 'The standard asks for losses at the operating points the machine really sees. A drive that often runs at partial load has a very different efficiency there than at full load.',
+        },
+        {
+          q: 'Match each EMC category with where the drive may be used.',
+          kind: 'match',
+          pairs: [
+            ['C1', 'In homes'],
+            ['C2', 'In industry with professional installation'],
+            ['C3', 'On industrial networks'],
+            ['C4', 'For large special systems'],
+          ],
+          why: 'The category runs from C1 for homes to C4 for large special systems; a C3 drive on a supply shared with offices can cause problems.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A machine builder uses STO in a safety function. Which statements about STO are right? Choose all that apply.',
+          kind: 'all',
+          options: ['STO switches off the power that makes torque', 'STO is isolation: the drive is dead afterwards', 'The capacitors in the DC link stay charged for minutes after switching off', 'After STO you no longer have to lock out and verify the absence of voltage', 'Machine builders use it in safety functions under ISO 13849 or IEC 62061'],
+          answers: ['STO switches off the power that makes torque', 'The capacitors in the DC link stay charged for minutes after switching off', 'Machine builders use it in safety functions under ISO 13849 or IEC 62061'],
+          why: 'STO removes the torque but isolates nothing: the drive stays connected and the DC link stays charged. For work on the motor or drive, lock-out is still needed.',
         },
       ],
       situation: {

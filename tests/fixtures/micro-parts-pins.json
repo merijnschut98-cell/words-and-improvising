@@ -532,6 +532,34 @@
       "policy",
       "rewind",
       "standard"
+    ],
+    "eng.power.drives": [
+      "dol",
+      "soft",
+      "vfd",
+      "side",
+      "servo"
+    ],
+    "eng.power.vfd": [
+      "loadtype",
+      "affinity",
+      "throttle",
+      "constant",
+      "mistakes"
+    ],
+    "eng.power.harmonics": [
+      "source",
+      "effects",
+      "ieee",
+      "cable",
+      "measure"
+    ],
+    "eng.power.drivesystem": [
+      "standard",
+      "sizing",
+      "regen",
+      "sto",
+      "emc"
     ]
   }
 }
