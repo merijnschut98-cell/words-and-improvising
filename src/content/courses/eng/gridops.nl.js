@@ -1025,17 +1025,53 @@ export default {
           why: 'Het defecte deel wordt aan beide kanten vrijgeschakeld en de rest wordt van een andere kant gevoed; de reparatie komt later, vaak de volgende dag.',
         },
       ],
-      teach: [
-        'Detectie. Een storing in het middenspanningsnet (MS, internationaal MV: meestal kabels van 10 of 20 kV) zie je als een beveiligingsuitschakeling in het HS/MS-onderstation, waar hoogspanning naar MS gaat. De vermogensschakelaar (circuit breaker) van het veld (feeder), de grote schakelaar aan het begin van één uitgaande kabelroute, valt eruit.\n\nHet bedrijfsvoeringscentrum, dat het net dag en nacht bewaakt en schakelt, ziet het binnen seconden in SCADA, het systeem voor bewaken en bedienen op afstand.',
-        'Het laagspanningsnet in de straat (LS, 400/230 V) wordt nauwelijks gemeten. LS-storingen merk je vaak pas als klanten het landelijke storingsnummer bellen, of steeds vaker via slimme meters en sensoren in stations.\n\nElke minuut voordat je het weet, telt mee in de storingsduur. Experts discussiëren hoe ver je met sensoren moet gaan: goedkoop voor één station, duur voor tienduizenden. Vraag: “Hoe horen we nu van een LS-storing, en hoe lang duurt dat?”',
-        'MS-netten zijn als ring gebouwd maar worden open bedreven: één schakelaar in de ring, het normaal openpunt, staat open. Dat houdt kortsluitstromen en beveiliging eenvoudig, met een reserveroute achter de hand.\n\nValt een stuk uit, dan lezen het bedrijfsvoeringscentrum en de storingsmonteur de kortsluitverklikkers: kleine indicatoren in elk MS-station die laten zien of er kortsluitstroom langs kwam. De fout zit tussen het laatste station dat aansprak en het eerste dat niet aansprak. De monteur opent de schakelaars aan beide kanten van dat kabelstuk.',
-        'Herstellen door te schakelen. Met het defecte deel vrijgeschakeld schakelt het bedrijfsvoeringscentrum het veld weer in en sluit het normaal openpunt, na te controleren dat de andere kant de extra belasting aankan.\n\nDe meeste klanten zijn binnen één tot twee uur terug; met op afstand bedienbare stations is dat minuten. Alleen klanten die binnen het vrijgeschakelde deel zijn aangesloten, wachten op de reparatie: een meetwagen zoekt de fout, de ploeg graaft, maakt één of twee moffen en test. Dat kost vaak een dag, en zolang heeft de ring geen reserve.',
-        'De cijfers. SAIFI is het aantal onderbrekingen per klant per jaar. CAIDI is de gemiddelde duur van één onderbreking voor de getroffen klanten. SAIDI = SAIFI × CAIDI: de gemiddelde uitvalminuten per klant per jaar.\n\nIn 2025 was de Nederlandse SAIDI voor onvoorziene onderbrekingen 23,4 minuten: 0,316 onderbrekingen van gemiddeld 73,9 minuten (Netbeheer Nederland); gepland werk kwam daar met 27,2 minuten bovenop. Een valkuil: één lange streng op het platteland kan de SAIDI van een hele regio bepalen.',
+      parts: [
+        {
+          id: 'detect',
+          title: 'Een MS-storing opsporen',
+          film: true,
+          teach: [
+            'Detectie. Een storing in het middenspanningsnet (MS, internationaal MV: meestal kabels van 10 of 20 kV) zie je als een beveiligingsuitschakeling in het HS/MS-onderstation, waar hoogspanning naar MS gaat. De vermogensschakelaar (circuit breaker) van het veld (feeder), de grote schakelaar aan het begin van één uitgaande kabelroute, valt eruit.\n\nHet bedrijfsvoeringscentrum, dat het net dag en nacht bewaakt en schakelt, ziet het binnen seconden in SCADA, het systeem voor bewaken en bedienen op afstand.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lv',
+          title: 'Laagspanning: je merkt het laat',
+          teach: [
+            'Het laagspanningsnet in de straat (LS, 400/230 V) wordt nauwelijks gemeten. LS-storingen merk je vaak pas als klanten het landelijke storingsnummer bellen, of steeds vaker via slimme meters en sensoren in stations.\n\nElke minuut voordat je het weet, telt mee in de storingsduur. Experts discussiëren hoe ver je met sensoren moet gaan: goedkoop voor één station, duur voor tienduizenden. Vraag: “Hoe horen we nu van een LS-storing, en hoe lang duurt dat?”',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'ring',
+          title: 'De open ring en de verklikkers',
+          teach: [
+            'MS-netten zijn als ring gebouwd maar worden open bedreven: één schakelaar in de ring, het normaal openpunt, staat open. Dat houdt kortsluitstromen en beveiliging eenvoudig, met een reserveroute achter de hand.\n\nValt een stuk uit, dan lezen het bedrijfsvoeringscentrum en de storingsmonteur de kortsluitverklikkers: kleine indicatoren in elk MS-station die laten zien of er kortsluitstroom langs kwam. De fout zit tussen het laatste station dat aansprak en het eerste dat niet aansprak. De monteur opent de schakelaars aan beide kanten van dat kabelstuk.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'restore',
+          title: 'Herstellen door te schakelen',
+          teach: [
+            'Herstellen door te schakelen. Met het defecte deel vrijgeschakeld schakelt het bedrijfsvoeringscentrum het veld weer in en sluit het normaal openpunt, na te controleren dat de andere kant de extra belasting aankan.\n\nDe meeste klanten zijn binnen één tot twee uur terug; met op afstand bedienbare stations is dat minuten. Alleen klanten die binnen het vrijgeschakelde deel zijn aangesloten, wachten op de reparatie: een meetwagen zoekt de fout, de ploeg graaft, maakt één of twee moffen en test. Dat kost vaak een dag, en zolang heeft de ring geen reserve.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Om 07:40 valt een veld in een onderstation uit. De ring erachter heeft 12 MS-stations (netstations, waar MS naar LS gaat) en 1.800 klanten. Kortsluitverklikkers zijn aangesproken in station 1 tot en met 5, niet in station 6. Station 12 heeft een normaal openpunt naar een naburige ring. De storingsmonteur is om 08:15 ter plaatse.\n\nDe foutstroom ging langs station 5 maar niet langs 6, dus de fout zit in de kabel tussen 5 en 6. De monteur opent in station 5 de schakelaar richting 6, en in station 6 die richting 5. Het veld gaat weer in: station 1 tot en met 5 zijn terug. Dan het normaal openpunt in station 12 dicht, na de controle dat de naburige ring de ochtendbelasting aankan: ook 6 tot en met 12 zijn terug.\n\nZaten alle 1.800 gemiddeld 50 minuten zonder stroom, dan is dat 90.000 klantminuten. Niemand wacht op de reparatie, want de fout zit in een kabel tussen stations.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'numbers',
+          title: 'SAIFI, CAIDI en SAIDI',
+          teach: [
+            'De cijfers. SAIFI is het aantal onderbrekingen per klant per jaar. CAIDI is de gemiddelde duur van één onderbreking voor de getroffen klanten. SAIDI = SAIFI × CAIDI: de gemiddelde uitvalminuten per klant per jaar.\n\nIn 2025 was de Nederlandse SAIDI voor onvoorziene onderbrekingen 23,4 minuten: 0,316 onderbrekingen van gemiddeld 73,9 minuten (Netbeheer Nederland); gepland werk kwam daar met 27,2 minuten bovenop. Een valkuil: één lange streng op het platteland kan de SAIDI van een hele regio bepalen.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Om 07:40 valt een veld in een onderstation uit. De ring erachter heeft 12 MS-stations (netstations, waar MS naar LS gaat) en 1.800 klanten. Kortsluitverklikkers zijn aangesproken in station 1 tot en met 5, niet in station 6. Station 12 heeft een normaal openpunt naar een naburige ring. De storingsmonteur is om 08:15 ter plaatse.\n\nDe foutstroom ging langs station 5 maar niet langs 6, dus de fout zit in de kabel tussen 5 en 6. De monteur opent in station 5 de schakelaar richting 6, en in station 6 die richting 5. Het veld gaat weer in: station 1 tot en met 5 zijn terug. Dan het normaal openpunt in station 12 dicht, na de controle dat de naburige ring de ochtendbelasting aankan: ook 6 tot en met 12 zijn terug.\n\nZaten alle 1.800 gemiddeld 50 minuten zonder stroom, dan is dat 90.000 klantminuten. Niemand wacht op de reparatie, want de fout zit in een kabel tussen stations.',
-      },
       said: 'Wat engineers zeggen: “Het stuk is vrijgeschakeld en het openpunt is dicht, iedereen is terug. De ploeg graaft morgen, tot die tijd heeft die ring geen reserve.”',
       recall: [
         {
@@ -1063,6 +1099,35 @@ export default {
           options: ['Alle klanten op de streng', 'Klanten op de naburige ring', 'Niemand, als het schakelen klaar is', 'Alleen klanten binnen het vrijgeschakelde deel'],
           answer: 'Alleen klanten binnen het vrijgeschakelde deel',
           why: 'Alles buiten de twee open schakelaars kan van de ene of de andere kant gevoed worden.',
+        },
+        {
+          q: 'Zet de gebeurtenissen van een MS-kabelfout op volgorde, van eerst naar laatst.',
+          kind: 'order',
+          items: [
+            'Een kabelfout in de MS-ring',
+            'De beveiliging in het onderstation spreekt aan',
+            'De vermogensschakelaar van het veld valt eruit',
+            'Het bedrijfsvoeringscentrum ziet de uitschakeling in SCADA',
+          ],
+          why: 'De fout laat de beveiliging aanspreken, de vermogensschakelaar van het veld valt uit en het bedrijfsvoeringscentrum ziet dat binnen seconden in SCADA.',
+        },
+        {
+          q: 'Hoe hoort een netbeheerder meestal van een storing op het laagspanningsnet in een straat?',
+          options: ['Via SCADA, dat de LS-kabels in de straat meet', 'Via klanten die het storingsnummer bellen, en steeds vaker via slimme meters en sensoren', 'Via de beveiliging in het onderstation, die de straat bewaakt', 'Via een ploeg die de wijk dagelijks controleert'],
+          answer: 'Via klanten die het storingsnummer bellen, en steeds vaker via slimme meters en sensoren',
+          why: 'Het LS-net wordt nauwelijks gemeten. Vaak komt de melding van klanten die bellen, en steeds vaker van slimme meters en sensoren in netstations.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke maat aan wat hij meet.',
+          kind: 'match',
+          pairs: [
+            ['SAIFI', 'Het aantal onderbrekingen per klant per jaar'],
+            ['CAIDI', 'De gemiddelde duur van één onderbreking voor de getroffen klanten'],
+            ['SAIDI', 'De gemiddelde uitvalminuten per klant per jaar'],
+          ],
+          why: 'SAIFI telt hoe vaak, CAIDI meet hoe lang één onderbreking duurt en SAIDI zijn product: de gemiddelde uitvalminuten per klant per jaar.',
         },
       ],
       situation: {
@@ -1097,26 +1162,59 @@ export default {
           why: 'De compensatieregeling begint bij een onderbreking van 4 uur; daaronder is er geen vaste vergoeding.',
         },
       ],
-      teach: [
-        'Een storing komt op drie manieren binnen. Uit het net zelf: SCADA meldt een uitschakeling in een onderstation of een op afstand bewaakt station. Van klanten: het landelijke storingsnummer 0800-9009, gratis en dag en nacht bereikbaar, schakelt door naar de netbeheerder in die regio. En steeds vaker uit slimme meters en sensoren die melden dat een straat zonder spanning zit.\n\nDe meldkamer (dispatch), die meldingen aanneemt en monteurs op pad stuurt, legt ze naast elkaar: tien bellers uit één straat zijn één storing.',
-        'Dan triage: wat eerst? Gevaar gaat voor alles: een kapotte kabel die bloot ligt, brand, gaslucht. Daarna de grootte: hoeveel klanten, en zitten er kwetsbare klanten tussen, zoals een zorginstelling.\n\nDe storingsdienst (fault service) is de groep monteurs die dag en nacht oproepbaar is. De opkomsttijd (response time) is de tijd van melding tot een monteur ter plaatse; die hangt af van afstand, verkeer en hoeveel storingen er tegelijk lopen.',
-        'Een storing heeft fasen: melding, opkomst, lokaliseren, schakelen, repareren. De hersteltijd (restoration time) loopt van het begin van de onderbreking tot de klant weer stroom heeft; voor de meeste klanten eindigt die bij het schakelen, voor een paar pas na de reparatie.\n\nKlantminuten tellen alles op: aantal klanten zonder stroom maal minuten zonder stroom, per groep. Wie de fasen apart meet, ziet waar de minuten zitten: in reizen, zoeken of wachten op materiaal.',
-        'Communicatie telt mee in hoe klanten een storing beleven. Netbeheerders zetten storingen op een kaart op hun website, met een verwachte hersteltijd. Een te optimistische tijd die drie keer verschuift, doet meer kwaad dan een eerlijke ruime schatting.\n\nVraag in de meldkamer: “Hoe vaak klopte de verwachte hersteltijd binnen een halfuur?” Dat getal zegt veel over hoe goed de meldkamer de storingen in de hand heeft.',
-        'De compensatieregeling: bij een onderbreking van 4 tot 8 uur krijgt een kleine aansluiting (tot 3 × 25 A) € 35, plus € 20 voor elke volgende 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Alleen volle periodes van 4 uur tellen. De netbeheerder betaalt binnen 6 maanden, ongevraagd; gepland werk en sommige uitzonderlijke situaties tellen niet (ACM).\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
+      parts: [
+        {
+          id: 'incoming',
+          title: 'Hoe een storing binnenkomt',
+          teach: [
+            'Een storing komt op drie manieren binnen. Uit het net zelf: SCADA meldt een uitschakeling in een onderstation of een op afstand bewaakt station. Van klanten: het landelijke storingsnummer 0800-9009, gratis en dag en nacht bereikbaar, schakelt door naar de netbeheerder in die regio. En steeds vaker uit slimme meters en sensoren die melden dat een straat zonder spanning zit.\n\nDe meldkamer (dispatch), die meldingen aanneemt en monteurs op pad stuurt, legt ze naast elkaar: tien bellers uit één straat zijn één storing.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'triage',
+          title: 'Triage: wat eerst',
+          teach: [
+            'Dan triage: wat eerst? Gevaar gaat voor alles: een kapotte kabel die bloot ligt, brand, gaslucht. Daarna de grootte: hoeveel klanten, en zitten er kwetsbare klanten tussen, zoals een zorginstelling.\n\nDe storingsdienst (fault service) is de groep monteurs die dag en nacht oproepbaar is. De opkomsttijd (response time) is de tijd van melding tot een monteur ter plaatse; die hangt af van afstand, verkeer en hoeveel storingen er tegelijk lopen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'phases',
+          title: 'Fasen en klantminuten',
+          teach: [
+            'Een storing heeft fasen: melding, opkomst, lokaliseren, schakelen, repareren. De hersteltijd (restoration time) loopt van het begin van de onderbreking tot de klant weer stroom heeft; voor de meeste klanten eindigt die bij het schakelen, voor een paar pas na de reparatie.\n\nKlantminuten tellen alles op: aantal klanten zonder stroom maal minuten zonder stroom, per groep. Wie de fasen apart meet, ziet waar de minuten zitten: in reizen, zoeken of wachten op materiaal.',
+          ],
+          ask: ['r2', 'r0', 'c0'],
+        },
+        {
+          id: 'message',
+          title: 'Eerlijk communiceren',
+          teach: [
+            'Communicatie telt mee in hoe klanten een storing beleven. Netbeheerders zetten storingen op een kaart op hun website, met een verwachte hersteltijd. Een te optimistische tijd die drie keer verschuift, doet meer kwaad dan een eerlijke ruime schatting.\n\nVraag in de meldkamer: “Hoe vaak klopte de verwachte hersteltijd binnen een halfuur?” Dat getal zegt veel over hoe goed de meldkamer de storingen in de hand heeft.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'compensation',
+          title: 'De compensatieregeling',
+          teach: [
+            'De compensatieregeling: bij een onderbreking van 4 tot 8 uur krijgt een kleine aansluiting (tot 3 × 25 A) € 35, plus € 20 voor elke volgende 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Alleen volle periodes van 4 uur tellen. De netbeheerder betaalt binnen 6 maanden, ongevraagd; gepland werk en sommige uitzonderlijke situaties tellen niet (ACM).\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Om 19:10 valt een LS-kabel uit in een straat in Amersfoort: 60 huishoudens zonder stroom, allemaal 3 × 25 A. Om 19:25 komen de eerste telefoontjes binnen via 0800-9009; slimme meters bevestigen het. De storingsmonteur is om 20:05 ter plaatse, 40 minuten na de melding.\n\nOm 21:25 heeft hij 40 huishoudens via een andere LS-kabel uit hetzelfde netstation teruggeschakeld: 135 minuten zonder stroom. De andere 20 zitten aan het kapotte stuk en zijn om 01:40 terug, na de reparatie: 390 minuten, 6,5 uur.\n\nSamen is dat 13.200 klantminuten. De 20 huishoudens van 6,5 uur vallen in de klasse van 4 tot 8 uur, met € 35 per huishouden: € 700 aan compensatie.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Om 19:10 valt een LS-kabel uit in een straat in Amersfoort: 60 huishoudens zonder stroom, allemaal 3 × 25 A. Om 19:25 komen de eerste telefoontjes binnen via 0800-9009; slimme meters bevestigen het. De storingsmonteur is om 20:05 ter plaatse, 40 minuten na de melding.\n\nOm 21:25 heeft hij 40 huishoudens via een andere LS-kabel uit hetzelfde netstation teruggeschakeld: 135 minuten zonder stroom. De andere 20 zitten aan het kapotte stuk en zijn om 01:40 terug, na de reparatie: 390 minuten, 6,5 uur.\n\nKlantminuten: 40 × 135 = 5.400 en 20 × 390 = 7.800, samen 13.200. De 20 huishoudens van 6,5 uur vallen in de klasse van 4 tot 8 uur: 20 × € 35 = € 700 aan compensatie.',
-      },
       said: 'Wat engineers zeggen: “Veertig zijn terug via de andere kabel. De laatste twintig worden een nachtje; dat gaat over de vier uur, dus die krijgen compensatie.”',
       recall: [
         {
-          q: 'Bij een storing zitten 30 klanten 300 minuten zonder stroom en 90 klanten 60 minuten. Hoeveel klantminuten is dat samen?',
-          number: 14400,
-          tolerance: 50,
-          unit: 'klantminuten',
-          hint: 'Vermenigvuldig per groep het aantal klanten met hun minuten zonder stroom, en tel de groepen op.',
-          why: '30 × 300 = 9.000 en 90 × 60 = 5.400; samen 14.400 klantminuten.',
+          q: 'Waarom zeggen klantminuten meer over een storing dan het aantal getroffen klanten alleen?',
+          options: ['Ze wegen het aantal klanten en de duur zonder stroom samen', 'Ze tellen klanten met een zorginstelling zwaarder mee', 'Ze laten zien hoe snel de monteur ter plaatse was', 'Ze zijn de basis voor de vaste vergoeding per klant'],
+          answer: 'Ze wegen het aantal klanten en de duur zonder stroom samen',
+          why: 'Klantminuten zijn het aantal klanten zonder stroom maal de minuten zonder stroom. Zo telt een korte storing voor veel klanten even mee als een lange voor weinig.',
         },
         {
           q: 'De meldkamer krijgt tegelijk drie meldingen: een uitval met 800 klanten in een woonwijk, een uitval met 40 klanten waar een zorginstelling tussen zit, en een bloot liggende kabel bij een speeltuin. Welke gaat voor?',
@@ -1135,6 +1233,33 @@ export default {
           options: ['€ 35', '€ 75', '€ 195', '€ 55'],
           answer: '€ 55',
           why: '€ 35 voor de eerste 4 tot 8 uur, plus € 20 voor de volle periode van 8 tot 12 uur; het 13e uur is geen volle periode van 4 uur. Samen € 55.',
+        },
+        {
+          q: 'Op welke manieren komt een storing bij de netbeheerder binnen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een uitschakeling die SCADA meldt', 'Telefoontjes naar het landelijke storingsnummer 0800-9009', 'Meldingen van slimme meters en sensoren', 'Een jaaroverzicht van de storingen van vorig jaar'],
+          answers: ['Een uitschakeling die SCADA meldt', 'Telefoontjes naar het landelijke storingsnummer 0800-9009', 'Meldingen van slimme meters en sensoren'],
+          why: 'Een storing komt binnen uit het net zelf via SCADA, van klanten via het storingsnummer en steeds vaker uit slimme meters en sensoren. Een jaaroverzicht komt veel te laat.',
+        },
+        {
+          q: 'Een storing duurt langer dan de verwachte hersteltijd op de storingskaart, en die tijd is al drie keer verschoven. Wat had de meldkamer beter kunnen doen?',
+          options: ['De storing van de kaart halen tot de oorzaak bekend is', 'De hersteltijd aanpassen telkens als de monteur iets meldt', 'Een eerlijke, ruime schatting noemen in plaats van een optimistische tijd', 'De klanten bellen zodra de monteur vertrekt'],
+          answer: 'Een eerlijke, ruime schatting noemen in plaats van een optimistische tijd',
+          why: 'Een te optimistische tijd die verschuift doet meer kwaad dan een eerlijke ruime schatting. Meten hoe vaak de verwachte hersteltijd binnen een halfuur klopte, laat zien hoe de meldkamer ervoor staat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de fasen van een storing op volgorde, van eerst naar laatst.',
+          kind: 'order',
+          items: [
+            'Melding',
+            'Opkomst van de monteur',
+            'Lokaliseren van de fout',
+            'Schakelen',
+            'Repareren',
+          ],
+          why: 'Een storing loopt van melding via opkomst, lokaliseren en schakelen naar repareren. De meeste klanten hebben na het schakelen weer stroom; een paar wachten op de reparatie.',
         },
       ],
       situation: {
@@ -1168,28 +1293,61 @@ export default {
           why: 'Leeftijd alleen is een slechte trigger; veel oude GPLK-kabels zijn erg betrouwbaar.',
         },
       ],
-      teach: [
-        'Assetmanagement is beslissen wat je inspecteert, repareert en vervangt, over alle kabels, stations en transformatoren. De kern is risico = faalkans × effect.\n\nDe faalkans is de kans op falen per jaar, uit storingsstatistieken per assettype, leeftijd en conditie. Het effect is wat er gebeurt als het faalt, gescoord op meerdere bedrijfswaarden: veiligheid, betrouwbaarheid (klantminuten), geld, milieu, wet- en regelgeving en reputatie.',
-        'Een risicomatrix maakt daar een score van: kansklassen op de ene as, effectklassen op de andere, ingevuld per bedrijfswaarde. Het bedrijf bepaalt welke cellen acceptabel zijn en welke actie vragen.\n\nExperts discussiëren over de wisselkoers tussen waarden: hoeveel klantminuten wegen even zwaar als één veiligheidsincident? Een goede assetmanager legt die keuze op tafel in plaats van haar te verstoppen in de kleuren van de matrix. De module Betrouwbaarheid en assetstrategie werkt de matrix en kritikaliteit uit.',
-        'ISO 55000 in één idee: haal de meeste waarde uit je assets over hun hele levensduur door kosten, risico en prestaties af te wegen, met een duidelijke lijn van bedrijfsdoelen naar elke beslissing over een kabel of transformator.\n\nHet is geen techniek maar een managementsysteem: beleid, strategie, plannen, en leren van elke storing. Nederlandse netbeheerders werken volgens NTA 8120, de Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten, die op dezelfde ideeën bouwt.',
-        'Het effect verschilt vaak meer dan de kans. Een 10/0,4 kV-transformator die 150 huizen voedt en een MS-kabel die een ziekenhuis en 3.000 klanten voedt, kunnen dezelfde faalkans hebben en een heel andere prioriteit.\n\nSommige problemen zijn een typeprobleem: een moftype, een model schakelinstallatie (de kast met schakelaars in een station) of een kabelpartij met een bekende zwakte. Dat krijgt een programma voor de hele populatie, met intussen een tussenmaatregel, zoals alleen op afstand schakelen zodat niemand ervoor staat.',
-        'Vervangingsbeslissingen vergelijken opties: doorgaan met meer inspectie, reviseren, nu vervangen, of later vervangen samen met ander werk in die straat.\n\nDe vraag waarmee je serieus genomen wordt: “Wordt deze vervanging gedreven door conditie, door een typeprobleem, of door capaciteit?” Met de energietransitie wordt veel vervanging gedreven doordat assets te klein zijn, niet te oud. Dat verandert waarmee je ze vervangt.',
+      parts: [
+        {
+          id: 'risk',
+          title: 'Risico is kans maal effect',
+          teach: [
+            'Assetmanagement is beslissen wat je inspecteert, repareert en vervangt, over alle kabels, stations en transformatoren. De kern is risico = faalkans × effect.\n\nDe faalkans is de kans op falen per jaar, uit storingsstatistieken per assettype, leeftijd en conditie. Het effect is wat er gebeurt als het faalt, gescoord op meerdere bedrijfswaarden: veiligheid, betrouwbaarheid (klantminuten), geld, milieu, wet- en regelgeving en reputatie.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'matrix',
+          title: 'De risicomatrix en de afweging',
+          teach: [
+            'Een risicomatrix maakt daar een score van: kansklassen op de ene as, effectklassen op de andere, ingevuld per bedrijfswaarde. Het bedrijf bepaalt welke cellen acceptabel zijn en welke actie vragen.\n\nExperts discussiëren over de wisselkoers tussen waarden: hoeveel klantminuten wegen even zwaar als één veiligheidsincident? Een goede assetmanager legt die keuze op tafel in plaats van haar te verstoppen in de kleuren van de matrix. De module Betrouwbaarheid en assetstrategie werkt de matrix en kritikaliteit uit.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'standard',
+          title: 'ISO 55000 en NTA 8120',
+          teach: [
+            'ISO 55000 in één idee: haal de meeste waarde uit je assets over hun hele levensduur door kosten, risico en prestaties af te wegen, met een duidelijke lijn van bedrijfsdoelen naar elke beslissing over een kabel of transformator.\n\nHet is geen techniek maar een managementsysteem: beleid, strategie, plannen, en leren van elke storing. Nederlandse netbeheerders werken volgens NTA 8120, de Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten, die op dezelfde ideeën bouwt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'effect',
+          title: 'Effect en typeproblemen',
+          teach: [
+            'Het effect verschilt vaak meer dan de kans. Een 10/0,4 kV-transformator die 150 huizen voedt en een MS-kabel die een ziekenhuis en 3.000 klanten voedt, kunnen dezelfde faalkans hebben en een heel andere prioriteit.\n\nSommige problemen zijn een typeprobleem: een moftype, een model schakelinstallatie (de kast met schakelaars in een station) of een kabelpartij met een bekende zwakte. Dat krijgt een programma voor de hele populatie, met intussen een tussenmaatregel, zoals alleen op afstand schakelen zodat niemand ervoor staat.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'replace',
+          title: 'Vervangen: de afweging',
+          teach: [
+            'Vervangingsbeslissingen vergelijken opties: doorgaan met meer inspectie, reviseren, nu vervangen, of later vervangen samen met ander werk in die straat.\n\nDe vraag waarmee je serieus genomen wordt: “Wordt deze vervanging gedreven door conditie, door een typeprobleem, of door capaciteit?” Met de energietransitie wordt veel vervanging gedreven doordat assets te klein zijn, niet te oud. Dat verandert waarmee je ze vervangt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Er is dit jaar budget voor één vervanging.\n\nKandidaat A: een type MS-schakelinstallatie (de kast met schakelaars in een station) met een bekende faalwijze, faalkans 1 op 50 per jaar; als hij faalt kan hij in brand vliegen, en zitten 2.000 klanten 3 uur zonder stroom. Kandidaat B: een LS-kabel met een kans van 1 op 5 per jaar; als die faalt, zitten 40 klanten 4 uur zonder stroom.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Vergelijk de verwachte klantminuten per jaar, kans maal klanten maal minuten: A komt op zo’n 7.200, B op zo’n 1.900.\n\nA is alleen op betrouwbaarheid al hoger, en heeft ook een veiligheidseffect, dat in bijna elke risicomatrix het zwaarst weegt. Dus A eerst.\n\nOmdat het een typeprobleem is: vraag hoeveel van hetzelfde type er nog in het net zitten, en welke tussenmaatregelen daarvoor gelden, zoals alleen op afstand schakelen. Voor B: blijven monitoren en proberen te bundelen met ander werk in die straat.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Er is dit jaar budget voor één vervanging.\n\nKandidaat A: een type MS-schakelinstallatie (de kast met schakelaars in een station) met een bekende faalwijze, faalkans 1 op 50 per jaar; als hij faalt kan hij in brand vliegen, en zitten 2.000 klanten 3 uur zonder stroom. Kandidaat B: een LS-kabel met een kans van 1 op 5 per jaar; als die faalt, zitten 40 klanten 4 uur zonder stroom.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Vergelijk de verwachte klantminuten per jaar: kans × klanten × minuten. A: 0,02 × 2.000 × 180 = 7.200. B: 0,2 × 40 × 240 = 1.920.\n\nA is alleen op betrouwbaarheid al hoger, en heeft ook een veiligheidseffect, dat in bijna elke risicomatrix het zwaarst weegt. Dus A eerst.\n\nOmdat het een typeprobleem is: vraag hoeveel van hetzelfde type er nog in het net zitten, en welke tussenmaatregelen daarvoor gelden, zoals alleen op afstand schakelen. Voor B: blijven monitoren en proberen te bundelen met ander werk in die straat.',
-      },
       said: 'Wat engineers zeggen: “Het gaat niet om leeftijd. Dat type schakelinstallatie heeft een bekende faalwijze, dus de hele populatie zit in het vervangingsprogramma.”',
       recall: [
         {
-          q: 'Een asset heeft een faalkans van 0,05 per jaar. Bij falen zitten 1.200 klanten 120 minuten zonder stroom. Wat is het verwachte aantal klantminuten per jaar?',
-          number: 7200,
-          tolerance: 50,
-          unit: 'klantmin',
-          hint: 'Vermenigvuldig de faalkans per jaar met het aantal klanten en met de minuten zonder stroom.',
-          why: 'Kans × klanten × minuten: 0,05 × 1.200 × 120 = 7.200.',
+          q: 'Een assetmanager kiest tussen twee kabels. De ene faalt vaak, maar treft weinig klanten. De andere faalt zelden, maar voedt een ziekenhuis. Wat moet hij vergelijken?',
+          options: ['De faalkans per jaar van beide kabels', 'De leeftijd van beide kabels', 'De faalkans maal het effect van falen, op meerdere bedrijfswaarden', 'De aanschafprijs van een vervangende kabel'],
+          answer: 'De faalkans maal het effect van falen, op meerdere bedrijfswaarden',
+          why: 'Risico is faalkans maal effect. Een kabel die zelden faalt maar een ziekenhuis voedt, kan een hoger risico hebben dan een kabel die vaak faalt bij weinig klanten.',
         },
         {
           q: 'Twee identieke transformatoren zijn even oud en hebben dezelfde meetresultaten, maar de één krijgt een veel hogere vervangingsprioriteit. Wat verklaart dat het best?',
@@ -1208,6 +1366,31 @@ export default {
           options: ['Assets vervangen aan het eind van hun ontwerplevensduur, hoe ze er ook bij staan', 'Een digital twin gebruiken bij ieder afzonderlijk besluit over assets', 'Assets jaarlijks inspecteren in de hele regio, zonder uitzondering', 'Kosten, risico en prestaties over de levensduur afwegen, gekoppeld aan doelen'],
           answer: 'Kosten, risico en prestaties over de levensduur afwegen, gekoppeld aan doelen',
           why: 'Het is een managementsysteem om waarde uit assets te halen, geen vervangingsregel.',
+        },
+        {
+          q: 'Welke bedrijfswaarden scoort het effect van falen bij assetmanagement? Kies alles wat past.',
+          kind: 'all',
+          options: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Milieu en wet- en regelgeving', 'Het aantal jaren dat de asset al in bedrijf is'],
+          answers: ['Veiligheid van mensen en omgeving', 'Betrouwbaarheid, in klantminuten', 'Milieu en wet- en regelgeving'],
+          why: 'Het effect wordt gescoord op veiligheid, betrouwbaarheid, geld, milieu, wet- en regelgeving en reputatie. De leeftijd van een asset is een gegeven voor de faalkans, geen bedrijfswaarde.',
+        },
+        {
+          q: 'De energietransitie maakt dat veel kabels en stations te klein worden in plaats van te oud. Wat verandert dat aan de vervangingsbeslissing?',
+          options: ['Je vervangt ze pas als ze 50 jaar oud zijn', 'Capaciteit wordt de drijfveer, en je vervangt ze door een zwaardere variant', 'Je laat ze staan tot ze falen, want ze zijn niet oud', 'Je vervangt ze zonder risicoafweging, omdat het toch moet'],
+          answer: 'Capaciteit wordt de drijfveer, en je vervangt ze door een zwaardere variant',
+          why: 'Met de energietransitie wordt veel vervanging gedreven doordat assets te klein zijn, niet te oud. Dat verandert waarmee je ze vervangt en wanneer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke drijfveer van vervanging aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Conditie', 'Inspecteren of vervangen op grond van metingen en storingen'],
+            ['Typeprobleem', 'Een programma voor de hele populatie, met een tussenmaatregel'],
+            ['Capaciteit', 'Vervangen door een zwaardere asset, samen met het verzwaringswerk'],
+          ],
+          why: 'Bij conditie kijk je naar metingen en storingen, een typeprobleem krijgt een programma voor de hele populatie en bij capaciteit combineer je vervanging met verzwaring.',
         },
       ],
       situation: {
@@ -1242,28 +1425,61 @@ export default {
           why: 'Veel kleine storingen kunnen weinig minuten kosten, één lange streng heel veel; de minuten wijzen waar de winst zit.',
         },
       ],
-      teach: [
-        'Elke onderbreking wordt geregistreerd: oorzaak, getroffen asset, aantal klanten, duur. Die storingsregistratie (outage registration) voedt het jaarlijkse rapport van Netbeheer Nederland over de betrouwbaarheid van de netten, en vooral de eigen analyses.\n\nDe kwaliteit hangt af van wat de monteur ’s nachts invult. “Oorzaak onbekend” bij een derde van de storingen maakt elke analyse blind. Vraag: “Hoeveel storingen hebben een bekende oorzaak?”',
-        'Maak twee pareto’s: storingen per oorzaak, en klantminuten per oorzaak en per streng. Die geven vaak een ander beeld. Graafschade, een graafmachine die een kabel raakt, is de grootste externe oorzaak en komt vaak voor, maar raakt meestal één LS-kabel. Een mof die faalt in een MS-ring kost veel meer minuten.\n\nGraafschade voorkom je samen met aannemers en gemeenten: de KLIC-melding is verplicht onder de WIBON, de wet over informatie van kabels en leidingen, maar handgraven bij kabels gebeurt niet altijd.',
-        'Een herhaalstoring is dezelfde faalwijze op dezelfde asset die terugkomt, een teken dat de grondoorzaak niet is opgelost. Zie je meerdere storingen in moffen van één type, dan is het een typeprobleem voor het assetmanagement, niet langer een reparatie.\n\nGemiddelden verbergen de slechtst bediende klanten: klanten die vaak of lang zonder stroom zitten, meestal aan één lange streng. Een regio met een prima SAIDI kan een dorp hebben dat vier keer per jaar uitvalt.',
-        'Geplande uitvalminuten zijn inmiddels groter dan ongeplande: in 2025 27,2 tegen 23,4 minuten per klant, in 2024 nog 23,3 tegen 23,9 (Netbeheer Nederland). Met meer verzwaring en vervanging stijgt het geplande deel vanzelf.\n\nTegenmiddelen: bundelen in één onderbreking, een aggregaat inzetten zodat klanten stroom houden tijdens het werk, en waar het kan schakelen zonder onderbreking. Het is een afweging tussen kosten, werk dat sneller af is, en minuten voor klanten.',
-        'Na een grote storing helpt een lerende evaluatie (learning review): wat gebeurde er, wat wisten mensen op dat moment, wat werkte en wat niet? Zonder schuld te zoeken, anders hoor je de helft niet; de module Veilig werken op de vloer en in het station behandelt die cultuur.\n\nDe uitkomst hoort in de planning: meer op afstand bedienbare stations op de strengen met de meeste minuten (zie Schakelinstallaties en beveiliging), een programma voor een moftype, afspraken met een gemeente over graafwerk.',
+      parts: [
+        {
+          id: 'register',
+          title: 'De storingsregistratie',
+          teach: [
+            'Elke onderbreking wordt geregistreerd: oorzaak, getroffen asset, aantal klanten, duur. Die storingsregistratie (outage registration) voedt het jaarlijkse rapport van Netbeheer Nederland over de betrouwbaarheid van de netten, en vooral de eigen analyses.\n\nDe kwaliteit hangt af van wat de monteur ’s nachts invult. “Oorzaak onbekend” bij een derde van de storingen maakt elke analyse blind. Vraag: “Hoeveel storingen hebben een bekende oorzaak?”',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'pareto',
+          title: 'Twee pareto’s: aantallen en minuten',
+          teach: [
+            'Maak twee pareto’s: storingen per oorzaak, en klantminuten per oorzaak en per streng. Die geven vaak een ander beeld. Graafschade, een graafmachine die een kabel raakt, is de grootste externe oorzaak en komt vaak voor, maar raakt meestal één LS-kabel. Een mof die faalt in een MS-ring kost veel meer minuten.\n\nGraafschade voorkom je samen met aannemers en gemeenten: de KLIC-melding is verplicht onder de WIBON, de wet over informatie van kabels en leidingen, maar handgraven bij kabels gebeurt niet altijd.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'repeat',
+          title: 'Herhaalstoringen en slechtst bediende klanten',
+          teach: [
+            'Een herhaalstoring is dezelfde faalwijze op dezelfde asset die terugkomt, een teken dat de grondoorzaak niet is opgelost. Zie je meerdere storingen in moffen van één type, dan is het een typeprobleem voor het assetmanagement, niet langer een reparatie.\n\nGemiddelden verbergen de slechtst bediende klanten: klanten die vaak of lang zonder stroom zitten, meestal aan één lange streng. Een regio met een prima SAIDI kan een dorp hebben dat vier keer per jaar uitvalt.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'planned',
+          title: 'Gepland en ongepland',
+          teach: [
+            'Geplande uitvalminuten zijn inmiddels groter dan ongeplande: in 2025 27,2 tegen 23,4 minuten per klant, in 2024 nog 23,3 tegen 23,9 (Netbeheer Nederland). Met meer verzwaring en vervanging stijgt het geplande deel vanzelf.\n\nTegenmiddelen: bundelen in één onderbreking, een aggregaat inzetten zodat klanten stroom houden tijdens het werk, en waar het kan schakelen zonder onderbreking. Het is een afweging tussen kosten, werk dat sneller af is, en minuten voor klanten.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'review',
+          title: 'De lerende evaluatie',
+          teach: [
+            'Na een grote storing helpt een lerende evaluatie (learning review): wat gebeurde er, wat wisten mensen op dat moment, wat werkte en wat niet? Zonder schuld te zoeken, anders hoor je de helft niet; de module Veilig werken op de vloer en in het station behandelt die cultuur.\n\nDe uitkomst hoort in de planning: meer op afstand bedienbare stations op de strengen met de meeste minuten (zie Schakelinstallaties en beveiliging), een programma voor een moftype, afspraken met een gemeente over graafwerk.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een regio had vorig jaar 400 MS-storingen, samen 2,4 miljoen klantminuten. Per oorzaak: graafschade 140 storingen (20% van de klantminuten), moffen 120 storingen (45% van de klantminuten), veroudering van kabel 60 storingen (15%), overig en onbekend 80 storingen (20%).\n\nHet regioteam wil een campagne tegen graafschade, “want dat is de grootste oorzaak”.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Graafschade is 35% van de storingen, maar 20% van de minuten: zo’n 480.000 klantminuten. Moffen zijn 30% van de storingen en 45% van de minuten: zo’n 1.080.000. Op minuten wint de mof.\n\nVolgende vraag: zijn het moffen van één type of uit één periode? Dan is het een typeprobleem voor het assetmanagement. Kijk ook welke strengen de meeste minuten maken; daar helpen op afstand bedienbare stations het snelst. De campagne tegen graafschade kan door, maar is niet de grootste hefboom. En die 80 “overig en onbekend”: verbeter de registratie.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een regio had vorig jaar 400 MS-storingen, samen 2,4 miljoen klantminuten. Per oorzaak: graafschade 140 storingen (20% van de klantminuten), moffen 120 storingen (45% van de klantminuten), veroudering van kabel 60 storingen (15%), overig en onbekend 80 storingen (20%).\n\nHet regioteam wil een campagne tegen graafschade, “want dat is de grootste oorzaak”.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Graafschade is 140 / 400 = 35% van de storingen, maar 20% van de minuten: 480.000 klantminuten. Moffen zijn 30% van de storingen en 45% van de minuten: 1.080.000. Op minuten wint de mof.\n\nVolgende vraag: zijn het moffen van één type of uit één periode? Dan is het een typeprobleem voor het assetmanagement. Kijk ook welke strengen de meeste minuten maken; daar helpen op afstand bedienbare stations het snelst. De campagne tegen graafschade kan door, maar is niet de grootste hefboom. En die 80 “overig en onbekend”: verbeter de registratie.',
-      },
       said: 'Wat engineers zeggen: “Graafschade halen we vaak, maar dat is één straat. Die moffen leggen een hele ring plat.”',
       recall: [
         {
-          q: 'Een regio had 400 storingen, waarvan 140 door graafschade. Welk percentage van de storingen is dat?',
-          number: 35,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel het aantal storingen door graafschade door het totaal, en vermenigvuldig met honderd.',
-          why: '140 / 400 = 0,35 = 35%.',
+          q: 'Bij een groot deel van de storingen in een regio staat als oorzaak “onbekend” geregistreerd. Wat is daarvan het belangrijkste gevolg voor de analyse?',
+          options: ['De klantminuten per oorzaak worden te hoog berekend', 'De storingen tellen niet mee in het jaarrapport', 'Je ziet niet waar de minuten vandaan komen, dus de analyse wordt blind', 'De monteurs krijgen de schuld van de onbekende storingen'],
+          answer: 'Je ziet niet waar de minuten vandaan komen, dus de analyse wordt blind',
+          why: 'Wat de monteur ’s nachts invult, bepaalt de kwaliteit van elke analyse. Is de oorzaak vaak onbekend, dan kun je niet zien waar de winst zit.',
         },
         {
           q: 'Waarom kijk je naar klantminuten per oorzaak en niet alleen naar het aantal storingen?',
@@ -1282,6 +1498,29 @@ export default {
           options: ['Omdat er meer verzwaring en vervanging nodig is', 'Omdat de ACM anders gaat tellen', 'Omdat er meer graafschade in de straten komt', 'Omdat aannemers vaker te laat komen bij het werk'],
           answer: 'Omdat er meer verzwaring en vervanging nodig is',
           why: 'Meer werk aan het net betekent meer geplande onderbrekingen, tenzij je bundelt of aggregaten inzet.',
+        },
+        {
+          q: 'Zet de stappen van een lerende evaluatie na een grote storing op volgorde.',
+          kind: 'order',
+          items: [
+            'Reconstrueer de tijdlijn met de betrokkenen',
+            'Vraag wat mensen op elk moment wisten',
+            'Zoek wat werkte en wat niet, zonder schuld te zoeken',
+            'Vertaal de les naar planning of assets',
+          ],
+          why: 'Je begint met de tijdlijn en wat mensen wisten, zoekt zonder schuld wat werkte en wat niet, en vertaalt de les naar planning of assets.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Herhaalstoring', 'Dezelfde faalwijze op dezelfde asset die terugkomt'],
+            ['Typeprobleem', 'Meerdere storingen in moffen of installaties van één type'],
+            ['Slechtst bediende klanten', 'Klanten die vaak of lang zonder stroom zitten, meestal aan één lange streng'],
+          ],
+          why: 'Een herhaalstoring laat zien dat de grondoorzaak niet is opgelost. Meerdere storingen in één type maken er een typeprobleem van, en een goede SAIDI kan slechtst bediende klanten verbergen.',
         },
       ],
       situation: {

@@ -308,6 +308,34 @@
       "waste",
       "contractors",
       "start"
+    ],
+    "eng.gridops.outage": [
+      "detect",
+      "lv",
+      "ring",
+      "restore",
+      "numbers"
+    ],
+    "eng.gridops.control": [
+      "incoming",
+      "triage",
+      "phases",
+      "message",
+      "compensation"
+    ],
+    "eng.gridops.assets": [
+      "risk",
+      "matrix",
+      "standard",
+      "effect",
+      "replace"
+    ],
+    "eng.gridops.learn": [
+      "register",
+      "pareto",
+      "repeat",
+      "planned",
+      "review"
     ]
   }
 }

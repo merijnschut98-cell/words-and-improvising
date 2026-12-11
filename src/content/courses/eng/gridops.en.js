@@ -1025,17 +1025,53 @@ export default {
           why: 'The faulty section is cut out on both sides and the rest is fed from another side; the repair comes later, often the next day.',
         },
       ],
-      teach: [
-        'Detection. A fault on the medium-voltage (MV) grid, in the Netherlands mostly 10 or 20 kV cables, shows up as a protection trip in the HV/MV substation, where high voltage (HV) is stepped down to MV. The feeder breaker, the big switch at the start of one outgoing cable route, opens.\n\nThe control room, the team that watches and switches the grid around the clock, sees it within seconds in SCADA, its remote monitoring and control system.',
-        'The low-voltage grid in the street (LV, 400/230 V) is barely measured. LV faults are often first noticed when customers call the national outage number, or increasingly through smart-meter and station sensor data.\n\nEvery minute before you know counts in the outage time. Experts argue how far to go with sensors: cheap for one station, expensive across tens of thousands. Ask: “How do we find out about an LV fault today, and how long does that take?”',
-        'MV grids are built as rings but run open: one switch in the ring, the normally open point, stays open. That keeps fault currents and protection simple, while leaving a backup route.\n\nWhen a section fails, the control room and the fault technician read the fault indicators: small devices in each MV station that flag whether fault current passed through. The fault lies between the last station that flagged and the first that did not. The technician opens the switches on both sides of that cable section.',
-        'Restore by switching. With the faulty section isolated, the control room recloses the feeder breaker and closes the normally open point, after checking the other side can carry the extra load.\n\nMost customers are back within one to two hours; remote-controlled stations cut that to minutes. Only customers connected inside the isolated section wait for the repair: a measurement van pinpoints the fault, the crew digs, makes one or two joints and tests. That often takes a day, and meanwhile the ring has no backup.',
-        'The numbers. SAIFI is interruptions per customer per year. CAIDI is the average duration of one interruption for the customers affected. SAIDI = SAIFI × CAIDI: average outage minutes per customer per year.\n\nIn 2025 the Dutch SAIDI for unplanned interruptions was 23.4 minutes: 0.316 interruptions of 73.9 minutes on average (Netbeheer Nederland); planned work added 27.2 minutes on top. A pitfall: one long rural feeder can drive a whole region’s SAIDI.',
+      parts: [
+        {
+          id: 'detect',
+          title: 'Detecting an MV fault',
+          film: true,
+          teach: [
+            'Detection. A fault on the medium-voltage (MV) grid, in the Netherlands mostly 10 or 20 kV cables, shows up as a protection trip in the HV/MV substation, where high voltage (HV) is stepped down to MV. The feeder breaker, the big switch at the start of one outgoing cable route, opens.\n\nThe control room, the team that watches and switches the grid around the clock, sees it within seconds in SCADA, its remote monitoring and control system.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lv',
+          title: 'Low voltage: you notice late',
+          teach: [
+            'The low-voltage grid in the street (LV, 400/230 V) is barely measured. LV faults are often first noticed when customers call the national outage number, or increasingly through smart-meter and station sensor data.\n\nEvery minute before you know counts in the outage time. Experts argue how far to go with sensors: cheap for one station, expensive across tens of thousands. Ask: “How do we find out about an LV fault today, and how long does that take?”',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'ring',
+          title: 'The open ring and the indicators',
+          teach: [
+            'MV grids are built as rings but run open: one switch in the ring, the normally open point, stays open. That keeps fault currents and protection simple, while leaving a backup route.\n\nWhen a section fails, the control room and the fault technician read the fault indicators: small devices in each MV station that flag whether fault current passed through. The fault lies between the last station that flagged and the first that did not. The technician opens the switches on both sides of that cable section.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'restore',
+          title: 'Restoring by switching',
+          teach: [
+            'Restore by switching. With the faulty section isolated, the control room recloses the feeder breaker and closes the normally open point, after checking the other side can carry the extra load.\n\nMost customers are back within one to two hours; remote-controlled stations cut that to minutes. Only customers connected inside the isolated section wait for the repair: a measurement van pinpoints the fault, the crew digs, makes one or two joints and tests. That often takes a day, and meanwhile the ring has no backup.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At 07:40 a feeder breaker trips at a substation. The ring behind it has 12 MV stations (secondary substations, where MV is stepped down to LV) and 1,800 customers. Fault indicators have triggered in stations 1 to 5, not in station 6. Station 12 has a normally open point to a neighbouring ring. The fault technician is on site at 08:15.\n\nThe fault current passed station 5 but not 6, so the fault is in the cable between 5 and 6. The technician opens the switch in station 5 towards 6, and in station 6 towards 5. The feeder breaker recloses: stations 1 to 5 are back. Then the normally open point in station 12 closes, after checking the neighbouring ring can carry the morning load: stations 6 to 12 are back too.\n\nIf all 1,800 were out for an average of 50 minutes, that is 90,000 customer minutes. Nobody waits for the repair, because the fault is in a cable between stations.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'numbers',
+          title: 'SAIFI, CAIDI and SAIDI',
+          teach: [
+            'The numbers. SAIFI is interruptions per customer per year. CAIDI is the average duration of one interruption for the customers affected. SAIDI = SAIFI × CAIDI: average outage minutes per customer per year.\n\nIn 2025 the Dutch SAIDI for unplanned interruptions was 23.4 minutes: 0.316 interruptions of 73.9 minutes on average (Netbeheer Nederland); planned work added 27.2 minutes on top. A pitfall: one long rural feeder can drive a whole region’s SAIDI.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At 07:40 a feeder breaker trips at a substation. The ring behind it has 12 MV stations (secondary substations, where MV is stepped down to LV) and 1,800 customers. Fault indicators have triggered in stations 1 to 5, not in station 6. Station 12 has a normally open point to a neighbouring ring. The fault technician is on site at 08:15.\n\nThe fault current passed station 5 but not 6, so the fault is in the cable between 5 and 6. The technician opens the switch in station 5 towards 6, and in station 6 towards 5. The feeder breaker recloses: stations 1 to 5 are back. Then the normally open point in station 12 closes, after checking the neighbouring ring can carry the morning load: stations 6 to 12 are back too.\n\nIf all 1,800 were out for an average of 50 minutes, that is 90,000 customer minutes. Nobody waits for the repair, because the fault is in a cable between stations.',
-      },
       said: 'What engineers say: “Section’s isolated and we’ve closed the open point, everyone’s back on. The crew digs tomorrow, until then that ring has no backup.”',
       recall: [
         {
@@ -1063,6 +1099,35 @@ export default {
           options: ['All customers on the feeder, until the repair', 'Customers on the neighbouring ring', 'Nobody, once the switching is done', 'Only those connected inside the isolated section'],
           answer: 'Only those connected inside the isolated section',
           why: 'Everything outside the two open switches can be fed from one side or the other.',
+        },
+        {
+          q: 'Put the events of an MV cable fault in order, first to last.',
+          kind: 'order',
+          items: [
+            'A cable fault in the MV ring',
+            'The protection in the substation operates',
+            'The circuit breaker of the feeder trips',
+            'The control room sees the trip in SCADA',
+          ],
+          why: 'The fault makes the protection operate, the feeder breaker trips and the control room sees it within seconds in SCADA.',
+        },
+        {
+          q: 'How does a grid operator usually hear about an outage on the low-voltage network in a street?',
+          options: ['Through SCADA, which measures the LV cables in the street', 'Through customers calling the fault number, and increasingly through smart meters and sensors', 'Through the protection in the substation, which watches the street', 'Through a crew that checks the district daily'],
+          answer: 'Through customers calling the fault number, and increasingly through smart meters and sensors',
+          why: 'The LV network is barely measured. The report often comes from customers calling, and increasingly from smart meters and sensors in secondary substations.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each measure to what it measures.',
+          kind: 'match',
+          pairs: [
+            ['SAIFI', 'The number of interruptions per customer per year'],
+            ['CAIDI', 'The average duration of one interruption for the affected customers'],
+            ['SAIDI', 'The average outage minutes per customer per year'],
+          ],
+          why: 'SAIFI counts how often, CAIDI measures how long one interruption lasts and SAIDI is their product: the average outage minutes per customer per year.',
         },
       ],
       situation: {
@@ -1097,26 +1162,59 @@ export default {
           why: 'The compensation scheme starts at an interruption of 4 hours; below that there is no fixed payment.',
         },
       ],
-      teach: [
-        'A fault comes in three ways. From the grid itself: SCADA reports a trip in a substation or a remotely monitored station. From customers: the national outage number 0800-9009, free and open day and night, routes the call to the operator for that region. And more and more from smart meters and sensors that report a street without voltage.\n\nDispatch, the desk that takes in reports and sends out technicians, puts them side by side: ten callers from one street are one fault.',
-        'Then triage: what first? Danger beats everything: a broken cable lying exposed, fire, a smell of gas. Next comes size: how many customers, and are there vulnerable customers among them, such as a care home.\n\nThe fault service is the group of technicians on call day and night. Response time is the time from report to a technician on site; it depends on distance, traffic and how many faults are running at once.',
-        'A fault has phases: report, response, locating, switching, repair. Restoration time runs from the start of the interruption until the customer has power again; for most customers it ends at switching, for a few only after the repair.\n\nCustomer minutes add everything up: number of customers without power times minutes without power, per group. Measuring the phases separately shows where the minutes go: travel, searching or waiting for material.',
-        'Communication counts in how customers experience an outage. Operators put outages on a map on their website, with an expected restoration time. An over-optimistic time that moves three times does more harm than an honest, generous estimate.\n\nAsk in the control room: “How often was the expected restoration time right to within half an hour?” That number says a lot about how well dispatch has the faults in hand.',
-        'The compensation scheme: for an interruption of 4 to 8 hours a small connection (up to 3 × 25 A) gets € 35, plus € 20 for each further 4 hours. Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours. Only full 4-hour periods count. The operator pays within 6 months, unasked; planned work and some exceptional situations are excluded (ACM).\n\nSo the difference between 3 h 50 and 4 h 10 is money too.',
+      parts: [
+        {
+          id: 'incoming',
+          title: 'How an outage comes in',
+          teach: [
+            'A fault comes in three ways. From the grid itself: SCADA reports a trip in a substation or a remotely monitored station. From customers: the national outage number 0800-9009, free and open day and night, routes the call to the operator for that region. And more and more from smart meters and sensors that report a street without voltage.\n\nDispatch, the desk that takes in reports and sends out technicians, puts them side by side: ten callers from one street are one fault.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'triage',
+          title: 'Triage: what first',
+          teach: [
+            'Then triage: what first? Danger beats everything: a broken cable lying exposed, fire, a smell of gas. Next comes size: how many customers, and are there vulnerable customers among them, such as a care home.\n\nThe fault service is the group of technicians on call day and night. Response time is the time from report to a technician on site; it depends on distance, traffic and how many faults are running at once.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'phases',
+          title: 'Phases and customer minutes',
+          teach: [
+            'A fault has phases: report, response, locating, switching, repair. Restoration time runs from the start of the interruption until the customer has power again; for most customers it ends at switching, for a few only after the repair.\n\nCustomer minutes add everything up: number of customers without power times minutes without power, per group. Measuring the phases separately shows where the minutes go: travel, searching or waiting for material.',
+          ],
+          ask: ['r2', 'r0', 'c0'],
+        },
+        {
+          id: 'message',
+          title: 'Communicating honestly',
+          teach: [
+            'Communication counts in how customers experience an outage. Operators put outages on a map on their website, with an expected restoration time. An over-optimistic time that moves three times does more harm than an honest, generous estimate.\n\nAsk in the control room: “How often was the expected restoration time right to within half an hour?” That number says a lot about how well dispatch has the faults in hand.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'compensation',
+          title: 'The compensation scheme',
+          teach: [
+            'The compensation scheme: for an interruption of 4 to 8 hours a small connection (up to 3 × 25 A) gets € 35, plus € 20 for each further 4 hours. Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours. Only full 4-hour periods count. The operator pays within 6 months, unasked; planned work and some exceptional situations are excluded (ACM).\n\nSo the difference between 3 h 50 and 4 h 10 is money too.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At 19:10 an LV cable fails in a street in Amersfoort: 60 households without power, all 3 × 25 A. At 19:25 the first calls come in via 0800-9009; smart meters confirm it. The fault technician is on site at 20:05, 40 minutes after the report.\n\nBy 21:25 he has switched 40 households back via another LV cable from the same secondary substation: 135 minutes without power. The other 20 are on the broken section and are back at 01:40, after the repair: 390 minutes, 6.5 hours.\n\nTogether that is 13,200 customer minutes. The 20 households at 6.5 hours fall in the 4 to 8 hour band, with € 35 per household: € 700 in compensation.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At 19:10 an LV cable fails in a street in Amersfoort: 60 households without power, all 3 × 25 A. At 19:25 the first calls come in via 0800-9009; smart meters confirm it. The fault technician is on site at 20:05, 40 minutes after the report.\n\nBy 21:25 he has switched 40 households back via another LV cable from the same secondary substation: 135 minutes without power. The other 20 are on the broken section and are back at 01:40, after the repair: 390 minutes, 6.5 hours.\n\nCustomer minutes: 40 × 135 = 5,400 and 20 × 390 = 7,800, together 13,200. The 20 households at 6.5 hours fall in the 4 to 8 hour band: 20 × € 35 = € 700 in compensation.',
-      },
       said: 'What engineers say: “Forty are back via the other cable. The last twenty will be a long night; that goes past four hours, so they get compensation.”',
       recall: [
         {
-          q: 'In an outage, 30 customers are without power for 300 minutes and 90 customers for 60 minutes. How many customer minutes is that in total?',
-          number: 14400,
-          tolerance: 50,
-          unit: 'customer minutes',
-          hint: 'For each group multiply the number of customers by their minutes without power, and add the groups.',
-          why: '30 × 300 = 9,000 and 90 × 60 = 5,400; together 14,400 customer minutes.',
+          q: 'Why do customer minutes say more about an outage than the number of affected customers alone?',
+          options: ['They weigh the number of customers and the duration without power together', 'They count customers with a care institution more heavily', 'They show how quickly the technician was on site', 'They are the basis for the fixed compensation per customer'],
+          answer: 'They weigh the number of customers and the duration without power together',
+          why: 'Customer minutes are the number of customers without power times the minutes without power. A short outage for many customers then counts as much as a long one for few.',
         },
         {
           q: 'Dispatch gets three reports at once: an outage with 800 customers in a residential area, an outage with 40 customers including a care facility, and a cable lying exposed next to a playground. Which goes first?',
@@ -1135,6 +1233,33 @@ export default {
           options: ['€ 35', '€ 75', '€ 195', '€ 55'],
           answer: '€ 55',
           why: '€ 35 for the first 4 to 8 hours, plus € 20 for the full period from 8 to 12 hours; the 13th hour is not a full 4-hour period. Together € 55.',
+        },
+        {
+          q: 'In which ways does an outage reach the grid operator? Select all that apply.',
+          kind: 'all',
+          options: ['A trip that SCADA reports', 'Calls to the national fault number 0800-9009', 'Reports from smart meters and sensors', 'A yearly overview of last year’s outages'],
+          answers: ['A trip that SCADA reports', 'Calls to the national fault number 0800-9009', 'Reports from smart meters and sensors'],
+          why: 'An outage comes in from the grid itself through SCADA, from customers through the fault number and increasingly from smart meters and sensors. A yearly overview comes far too late.',
+        },
+        {
+          q: 'An outage lasts longer than the expected restoration time on the outage map, and that time has already moved three times. What could the control room have done better?',
+          options: ['Take the outage off the map until the cause is known', 'Adjust the restoration time whenever the technician reports in', 'Give an honest, generous estimate instead of an optimistic time', 'Call the customers as soon as the technician sets off'],
+          answer: 'Give an honest, generous estimate instead of an optimistic time',
+          why: 'An overly optimistic time that keeps moving does more harm than an honest generous estimate. Measuring how often the expected restoration time was right within half an hour shows how the control room is doing.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the phases of an outage in order, first to last.',
+          kind: 'order',
+          items: [
+            'Report',
+            'Technician arrives',
+            'Locating the fault',
+            'Switching',
+            'Repairing',
+          ],
+          why: 'An outage runs from report through arrival, locating and switching to repair. Most customers have power again after switching; a few wait for the repair.',
         },
       ],
       situation: {
@@ -1168,28 +1293,61 @@ export default {
           why: 'Age alone is a poor trigger; many old paper-insulated cables are very reliable.',
         },
       ],
-      teach: [
-        'Asset management means deciding what to inspect, repair and replace across all cables, stations and transformers. Its core is risk = likelihood × consequence.\n\nLikelihood is the chance of failure per year, from failure statistics per asset type, age and condition. Consequence is what happens if it fails, scored on several company values: safety, reliability (customer minutes lost), money, environment, compliance and reputation.',
-        'A risk matrix turns this into a score: likelihood classes on one axis, consequence classes on the other, filled in per value. The company decides which cells are acceptable and which need action.\n\nExperts argue about the exchange rate between values: how many customer minutes weigh as much as one safety incident? A good asset manager puts that choice on the table instead of hiding it in the matrix colours. The module Reliability and asset strategy works out the matrix and criticality.',
-        'ISO 55000 in one idea: get the most value from your assets over their whole life by balancing cost, risk and performance, with a clear line from company goals down to each decision about a cable or transformer.\n\nIt is not a technique but a management system: policy, strategy, plans, and learning from every failure. Dutch grid operators work to NTA 8120, the Dutch asset-management standard for electricity and gas grids, which builds on the same ideas.',
-        'Consequence often varies more than likelihood. A 10/0.4 kV transformer feeding 150 houses and an MV cable feeding a hospital and 3,000 customers can have the same failure rate and very different priorities.\n\nSome problems are a type issue: a joint type, a model of switchgear (the cabinet of switches in a station) or a cable batch with a known weakness. It gets a programme across the whole population, with an interim measure meanwhile, such as switching it only remotely so nobody stands in front of it.',
-        'Replacement decisions compare options: keep running with more inspection, refurbish, replace now, or replace later together with other work in that street.\n\nThe question that gets you taken seriously: “Is this replacement driven by condition, by a type issue, or by capacity?” With the energy transition, much replacement is driven by assets being too small, not too old. That changes what you replace them with.',
+      parts: [
+        {
+          id: 'risk',
+          title: 'Risk is chance times effect',
+          teach: [
+            'Asset management means deciding what to inspect, repair and replace across all cables, stations and transformers. Its core is risk = likelihood × consequence.\n\nLikelihood is the chance of failure per year, from failure statistics per asset type, age and condition. Consequence is what happens if it fails, scored on several company values: safety, reliability (customer minutes lost), money, environment, compliance and reputation.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'matrix',
+          title: 'The risk matrix and the trade-off',
+          teach: [
+            'A risk matrix turns this into a score: likelihood classes on one axis, consequence classes on the other, filled in per value. The company decides which cells are acceptable and which need action.\n\nExperts argue about the exchange rate between values: how many customer minutes weigh as much as one safety incident? A good asset manager puts that choice on the table instead of hiding it in the matrix colours. The module Reliability and asset strategy works out the matrix and criticality.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'standard',
+          title: 'ISO 55000 and NTA 8120',
+          teach: [
+            'ISO 55000 in one idea: get the most value from your assets over their whole life by balancing cost, risk and performance, with a clear line from company goals down to each decision about a cable or transformer.\n\nIt is not a technique but a management system: policy, strategy, plans, and learning from every failure. Dutch grid operators work to NTA 8120, the Dutch asset-management standard for electricity and gas grids, which builds on the same ideas.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'effect',
+          title: 'Effect and type problems',
+          teach: [
+            'Consequence often varies more than likelihood. A 10/0.4 kV transformer feeding 150 houses and an MV cable feeding a hospital and 3,000 customers can have the same failure rate and very different priorities.\n\nSome problems are a type issue: a joint type, a model of switchgear (the cabinet of switches in a station) or a cable batch with a known weakness. It gets a programme across the whole population, with an interim measure meanwhile, such as switching it only remotely so nobody stands in front of it.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'replace',
+          title: 'Replacing: the trade-off',
+          teach: [
+            'Replacement decisions compare options: keep running with more inspection, refurbish, replace now, or replace later together with other work in that street.\n\nThe question that gets you taken seriously: “Is this replacement driven by condition, by a type issue, or by capacity?” With the energy transition, much replacement is driven by assets being too small, not too old. That changes what you replace them with.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'There is budget for one replacement this year.\n\nCandidate A: a type of MV switchgear (the cabinet of switches in a station) with a known failure mode, chance of failure 1 in 50 per year; if it fails it can catch fire, and 2,000 customers are out for 3 hours. Candidate B: an LV cable with a chance of 1 in 5 per year; if it fails 40 customers are out for 4 hours.',
+            ask: 'What would you do next?',
+            reveal: 'Compare expected customer minutes per year, chance times customers times minutes: A comes to about 7,200, B to about 1,900.\n\nA is higher on reliability alone, and it also carries a safety consequence, which weighs heaviest in almost every risk matrix. So A goes first.\n\nBecause it is a type issue, ask how many of the same type are still in the grid, and what interim measures apply to them, such as switching only remotely. For B: keep monitoring and try to bundle it with other work in that street.',
+          },
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'There is budget for one replacement this year.\n\nCandidate A: a type of MV switchgear (the cabinet of switches in a station) with a known failure mode, chance of failure 1 in 50 per year; if it fails it can catch fire, and 2,000 customers are out for 3 hours. Candidate B: an LV cable with a chance of 1 in 5 per year; if it fails 40 customers are out for 4 hours.',
-        ask: 'What would you do next?',
-        reveal: 'Compare expected customer minutes per year: chance × customers × minutes. A: 0.02 × 2,000 × 180 = 7,200. B: 0.2 × 40 × 240 = 1,920.\n\nA is higher on reliability alone, and it also carries a safety consequence, which weighs heaviest in almost every risk matrix. So A goes first.\n\nBecause it is a type issue, ask how many of the same type are still in the grid, and what interim measures apply to them, such as switching only remotely. For B: keep monitoring and try to bundle it with other work in that street.',
-      },
       said: 'What engineers say: “It’s not about age. That switchgear type has a known failure mode, so the whole population is in the replacement programme.”',
       recall: [
         {
-          q: 'An asset has a 0.05 chance of failure per year. A failure puts 1,200 customers out for 120 minutes. What is the expected number of customer minutes per year?',
-          number: 7200,
-          tolerance: 50,
-          unit: 'customer min',
-          hint: 'Multiply the yearly chance of failure by the number of customers and by the minutes without power.',
-          why: 'Chance × customers × minutes: 0.05 × 1,200 × 120 = 7,200.',
+          q: 'An asset manager chooses between two cables. One fails often but affects few customers. The other fails rarely but feeds a hospital. What should he compare?',
+          options: ['The chance of failure per year of both cables', 'The age of both cables', 'The chance of failure times the effect of failing, on several business values', 'The purchase price of a replacement cable'],
+          answer: 'The chance of failure times the effect of failing, on several business values',
+          why: 'Risk is chance times effect. A cable that rarely fails but feeds a hospital can carry a higher risk than a cable that often fails with few customers.',
         },
         {
           q: 'Two identical transformers are equally old and have the same test results, but one gets a much higher replacement priority. What explains that best?',
@@ -1208,6 +1366,31 @@ export default {
           options: ['Replace assets at the end of their design life, whatever their state', 'Use a digital twin to back any single decision about assets', 'Inspect assets across the region annually, without exception', 'Balance cost, risk and performance over the lifetime, linked to goals'],
           answer: 'Balance cost, risk and performance over the lifetime, linked to goals',
           why: 'It is a management system for getting value from assets, not a replacement rule.',
+        },
+        {
+          q: 'Which business values does asset management score the effect of failure on? Select all that apply.',
+          kind: 'all',
+          options: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment and laws and regulations', 'The number of years the asset has been in service'],
+          answers: ['Safety of people and surroundings', 'Reliability, in customer minutes', 'Environment and laws and regulations'],
+          why: 'The effect is scored on safety, reliability, money, environment, laws and regulations and reputation. The age of an asset is an input for the chance of failure, not a business value.',
+        },
+        {
+          q: 'The energy transition makes many cables and stations too small rather than too old. What does that change about the replacement decision?',
+          options: ['You replace them once they are 50 years old', 'Capacity becomes the driver, and you replace them with a heavier version', 'You leave them until they fail, because they are not old', 'You replace them without a risk trade-off, because it has to be done anyway'],
+          answer: 'Capacity becomes the driver, and you replace them with a heavier version',
+          why: 'With the energy transition much replacement is driven by assets being too small, not too old. That changes what you replace them with and when.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each driver of replacement to what you do with it.',
+          kind: 'match',
+          pairs: [
+            ['Condition', 'Inspect or replace on the basis of measurements and outages'],
+            ['Type problem', 'A programme for the whole population, with an interim measure'],
+            ['Capacity', 'Replace with a heavier asset, together with the reinforcement work'],
+          ],
+          why: 'With condition you look at measurements and outages, a type problem gets a programme for the whole population and with capacity you combine replacement with reinforcement.',
         },
       ],
       situation: {
@@ -1242,28 +1425,61 @@ export default {
           why: 'Many small outages can cost few minutes, one long feeder very many; the minutes point to where the gain is.',
         },
       ],
-      teach: [
-        'Every interruption is registered: cause, asset affected, number of customers, duration. That outage registration feeds Netbeheer Nederland’s yearly report on the reliability of the grids, and above all the operator’s own analyses.\n\nThe quality depends on what the technician fills in at night. “Cause unknown” for a third of the outages blinds every analysis. Ask: “How many outages have a known cause?”',
-        'Make two Paretos: outages per cause, and customer minutes per cause and per feeder. They often tell different stories. Digging damage, an excavator hitting a cable, is the biggest external cause and is frequent, but usually hits one LV cable. A joint failing in an MV ring costs far more minutes.\n\nYou prevent digging damage together with contractors and municipalities: the KLIC notification is mandatory under the WIBON, the Dutch law on information about cables and pipes, but hand-digging near cables does not always happen.',
-        'A repeat failure is the same failure mode on the same asset happening again, a signal that the root cause was not fixed. If you see several failures in joints of one type, it is a type issue for asset management, no longer a repair.\n\nAverages hide the worst-served customers: customers who are often or long without power, usually on one long feeder. A region with a fine SAIDI can have a village that goes dark four times a year.',
-        'Planned outage minutes are now larger than unplanned ones: in 2025 27.2 against 23.4 minutes per customer, in 2024 still 23.3 against 23.9 (Netbeheer Nederland). With more reinforcement and replacement, the planned share rises by itself.\n\nRemedies: bundling into one interruption, using a generator so customers keep power during the work, and switching without interruption where possible. It is a trade-off between cost, work finished sooner, and minutes for customers.',
-        'After a major outage a learning review helps: what happened, what did people know at that moment, what worked and what did not? Without seeking blame, or you hear only half; the module Safety on the floor and in the substation covers that culture.\n\nThe outcome belongs in the planning: more remote-controlled stations on the feeders with the most minutes (see Switchgear and protection), a programme for a joint type, agreements with a municipality about digging.',
+      parts: [
+        {
+          id: 'register',
+          title: 'The outage registration',
+          teach: [
+            'Every interruption is registered: cause, asset affected, number of customers, duration. That outage registration feeds Netbeheer Nederland’s yearly report on the reliability of the grids, and above all the operator’s own analyses.\n\nThe quality depends on what the technician fills in at night. “Cause unknown” for a third of the outages blinds every analysis. Ask: “How many outages have a known cause?”',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'pareto',
+          title: 'Two Paretos: counts and minutes',
+          teach: [
+            'Make two Paretos: outages per cause, and customer minutes per cause and per feeder. They often tell different stories. Digging damage, an excavator hitting a cable, is the biggest external cause and is frequent, but usually hits one LV cable. A joint failing in an MV ring costs far more minutes.\n\nYou prevent digging damage together with contractors and municipalities: the KLIC notification is mandatory under the WIBON, the Dutch law on information about cables and pipes, but hand-digging near cables does not always happen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'repeat',
+          title: 'Repeat outages and worst-served customers',
+          teach: [
+            'A repeat failure is the same failure mode on the same asset happening again, a signal that the root cause was not fixed. If you see several failures in joints of one type, it is a type issue for asset management, no longer a repair.\n\nAverages hide the worst-served customers: customers who are often or long without power, usually on one long feeder. A region with a fine SAIDI can have a village that goes dark four times a year.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'planned',
+          title: 'Planned and unplanned',
+          teach: [
+            'Planned outage minutes are now larger than unplanned ones: in 2025 27.2 against 23.4 minutes per customer, in 2024 still 23.3 against 23.9 (Netbeheer Nederland). With more reinforcement and replacement, the planned share rises by itself.\n\nRemedies: bundling into one interruption, using a generator so customers keep power during the work, and switching without interruption where possible. It is a trade-off between cost, work finished sooner, and minutes for customers.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'review',
+          title: 'The learning review',
+          teach: [
+            'After a major outage a learning review helps: what happened, what did people know at that moment, what worked and what did not? Without seeking blame, or you hear only half; the module Safety on the floor and in the substation covers that culture.\n\nThe outcome belongs in the planning: more remote-controlled stations on the feeders with the most minutes (see Switchgear and protection), a programme for a joint type, agreements with a municipality about digging.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A region had 400 MV outages last year, together 2.4 million customer minutes. By cause: digging damage 140 outages (20% of the customer minutes), joints 120 outages (45% of the customer minutes), cable ageing 60 outages (15%), other and unknown 80 outages (20%).\n\nThe regional team wants a campaign against digging damage, “because it’s the biggest cause”.',
+            ask: 'What would you do next?',
+            reveal: 'Digging damage is 35% of the outages, but 20% of the minutes: about 480,000 customer minutes. Joints are 30% of the outages and 45% of the minutes: about 1,080,000. On minutes, the joint wins.\n\nNext question: are they joints of one type or from one period? Then it is a type issue for asset management. Also look at which feeders make the most minutes; remote-controlled stations help fastest there. The digging campaign can go ahead, but it is not the biggest lever. And those 80 “other and unknown”: improve the registration.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A region had 400 MV outages last year, together 2.4 million customer minutes. By cause: digging damage 140 outages (20% of the customer minutes), joints 120 outages (45% of the customer minutes), cable ageing 60 outages (15%), other and unknown 80 outages (20%).\n\nThe regional team wants a campaign against digging damage, “because it’s the biggest cause”.',
-        ask: 'What would you do next?',
-        reveal: 'Digging damage is 140 / 400 = 35% of the outages, but 20% of the minutes: 480,000 customer minutes. Joints are 30% of the outages and 45% of the minutes: 1,080,000. On minutes, the joint wins.\n\nNext question: are they joints of one type or from one period? Then it is a type issue for asset management. Also look at which feeders make the most minutes; remote-controlled stations help fastest there. The digging campaign can go ahead, but it is not the biggest lever. And those 80 “other and unknown”: improve the registration.',
-      },
       said: 'What engineers say: “Digging damage we get a lot, but that’s one street. Those joints take down a whole ring.”',
       recall: [
         {
-          q: 'A region had 400 outages, 140 of them from digging damage. What percentage of the outages is that?',
-          number: 35,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the number of digging-damage outages by the total, and multiply by a hundred.',
-          why: '140 / 400 = 0.35 = 35%.',
+          q: 'For a large share of the outages in a region the cause is registered as “unknown”. What is the main consequence for the analysis?',
+          options: ['The customer minutes per cause are calculated too high', 'The outages do not count in the annual report', 'You cannot see where the minutes come from, so the analysis goes blind', 'The technicians get the blame for the unknown outages'],
+          answer: 'You cannot see where the minutes come from, so the analysis goes blind',
+          why: 'What the technician fills in at night decides the quality of every analysis. When the cause is often unknown, you cannot see where the gain is.',
         },
         {
           q: 'Why look at customer minutes per cause and not only at the number of outages?',
@@ -1282,6 +1498,29 @@ export default {
           options: ['Because more reinforcement and replacement is needed', 'Because the ACM will count differently', 'Because there will be more digging damage in the streets', 'Because contractors will more often be late on the job'],
           answer: 'Because more reinforcement and replacement is needed',
           why: 'More work on the grid means more planned interruptions, unless you bundle or use generators.',
+        },
+        {
+          q: 'Put the steps of a learning review after a major outage in order.',
+          kind: 'order',
+          items: [
+            'Reconstruct the timeline with the people involved',
+            'Ask what people knew at each moment',
+            'Look for what worked and what did not, without seeking blame',
+            'Translate the lesson into planning or assets',
+          ],
+          why: 'You start with the timeline and what people knew, look without blame for what worked and what did not, and translate the lesson into planning or assets.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Repeat outage', 'The same failure mode on the same asset coming back'],
+            ['Type problem', 'Several outages in joints or installations of one type'],
+            ['Worst-served customers', 'Customers who are without power often or long, usually on one long feeder'],
+          ],
+          why: 'A repeat outage shows that the root cause was not fixed. Several outages in one type make it a type problem, and a good SAIDI can hide the worst-served customers.',
         },
       ],
       situation: {
