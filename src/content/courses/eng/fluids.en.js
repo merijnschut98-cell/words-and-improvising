@@ -91,7 +91,7 @@ export default {
         {
           q: 'Which statements about pipe size and velocity are right? Choose all that apply.',
           kind: 'all',
-          options: ['For water-like liquids designers often aim for 1 to 3 m/s', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle', 'DN50 means an inside diameter of 50 mm, whatever the wall thickness', 'The faster the flow, the less friction there is'],
+          options: ['For water-like liquids designers often aim for 1 to 3 m/s', 'DN50 means an inside diameter of 50 mm, whatever the wall thickness', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle', 'The faster the flow, the less friction there is'],
           answers: ['For water-like liquids designers often aim for 1 to 3 m/s', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle'],
           why: 'Both too fast and too slow have a price, which is why 1 to 3 m/s is the usual design velocity. DN is a nominal size: the real bore depends on the wall thickness. More velocity gives more friction, not less.',
         },
@@ -222,7 +222,7 @@ export default {
         {
           q: 'Which statements about wall roughness and old pipes are right? Choose all that apply.',
           kind: 'all',
-          options: ['Rust and scale make the wall rougher', 'Scale also narrows the pipe', 'New stainless steel is rougher than new carbon steel', 'At the same flow an old pipe has the same drop as a new one', 'Roughness mainly determines the friction in laminar flow'],
+          options: ['New stainless steel is rougher than new carbon steel', 'Rust and scale make the wall rougher', 'At the same flow an old pipe has the same drop as a new one', 'Scale also narrows the pipe', 'Roughness mainly determines the friction in laminar flow'],
           answers: ['Rust and scale make the wall rougher', 'Scale also narrows the pipe'],
           why: 'Rust and scale raise the roughness and shrink the bore, and both raise the pressure drop. New drawn stainless is smoother than new carbon steel, and roughness matters mainly in turbulent flow.',
         },
@@ -300,7 +300,7 @@ export default {
           id: 'survey',
           title: 'The pressure survey',
           teach: [
-            'A pressure survey shows where the pressure goes. Measure, at the real flow, the pressure at pump suction and discharge and before and after each exchanger, strainer and valve. Compare each drop with its datasheet.\n\nYou quickly find the surprise: a strainer losing 0.9 bar where 0.2 is normal, a control valve burning 3 bar, a heat exchanger fouled shut.',
+            'A pressure survey shows where the pressure goes. Measure, at the real flow, the pressure at pump suction and discharge and before and after each exchanger, strainer and valve. Compare each drop with its datasheet.\n\nYou quickly find the surprise: a strainer losing 1.2 bar where 0.3 is normal, a control valve burning 3 bar, a heat exchanger fouled shut.',
           ],
           example: {
             kind: 'faded',
@@ -315,6 +315,7 @@ export default {
           title: 'Pressure surges and water hammer',
           teach: [
             'A pressure surge, water hammer in a liquid line, follows a fast valve closure. The Joukowsky equation gives its size: rise = density × wave speed × change in velocity. In water-filled steel pipe the pressure wave travels at roughly 1,000 to 1,400 m/s; in plastic pipe much slower.\n\nStopping water at 1 m/s with a wave speed of 1,200 m/s gives a surge of about 12 bar. That bursts gaskets and shakes pipe supports loose.',
+            'Against surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -322,7 +323,7 @@ export default {
           id: 'choice',
           title: 'Valve or speed control',
           teach: [
-            'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less. Many plants combine them: the drive sets the pressure, the valve trims.\n\nAgainst surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines. A sharp question: “What is this valve’s position and pressure drop at normal flow?”',
+            'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less. Many plants combine them: the drive sets the pressure, the valve trims.\n\nA sharp question: “What is this valve’s position and pressure drop at normal flow?”',
           ],
           ask: ['r5', 'c0'],
         },
@@ -343,20 +344,20 @@ export default {
         },
         {
           q: 'In a pressure survey, a strainer shows 0.9 bar drop at design flow. Its datasheet gives 0.2 bar when clean. What do you conclude?',
-          options: ['It is clogged: clean it and add a pressure-difference check', 'The datasheet is wrong; strainers in practice lose about 1 bar of pressure', 'The pump is too small for this circuit and must be replaced first', 'The flow is too low for this strainer to work as it is designed to'],
+          options: ['It is clogged: clean it and add a pressure-difference check', 'The datasheet is wrong; strainers in practice lose about 1 bar of pressure', 'The pump is too small for this circuit and must be replaced first', 'The strainer is fine: a higher drop just means it catches more dirt'],
           answer: 'It is clogged: clean it and add a pressure-difference check',
           why: 'More than four times the clean drop at the same flow means debris; a pressure-difference gauge across it tells operators when to clean.',
         },
         {
           q: 'An operator wants a valve on a long liquid line to close in one second. Why do engineers make such valves close slowly instead?',
-          options: ['To keep the valve seat from wearing out within the first year', 'Because fast-acting valves cost far more to buy', 'To give the flow meter in the line enough time to settle down', 'To avoid a surge that bursts gaskets and loosens supports'],
+          options: ['To spare the valve seat, which wears faster when it slams shut', 'Because fast-acting valves cost far more to buy', 'To give the flow meter in the line enough time to settle down', 'To avoid a surge that bursts gaskets and loosens supports'],
           answer: 'To avoid a surge that bursts gaskets and loosens supports',
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar.',
         },
         {
           q: 'Which statements about control valves in a cooling water circuit with a centrifugal pump are right? Choose all that apply.',
           kind: 'all',
-          options: ['A valve that sits below 50% open for most of the year is often chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat', 'Valve authority tells how fast the valve closes', 'A valve that lives at 85% open has been chosen too large', 'The Kv value is the highest pressure the valve can take'],
+          options: ['A valve that sits below 50% open for most of the year is often chosen too large', 'Valve authority tells how fast the valve closes', 'A valve that lives at 85% open has been chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat', 'The Kv value is the highest pressure the valve can take'],
           answers: ['A valve that sits below 50% open for most of the year is often chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat'],
           why: 'The DOE sourcebook notes that many control valves normally run less than half open: a sign of oversizing. The drop across the valve is pump energy burned. Valve authority is the share of the circuit drop the valve takes, Kv is a flow rating, and a valve that is almost fully open is more likely too small than too large.',
         },
@@ -490,7 +491,7 @@ export default {
         {
           q: 'Which statements about relieving a line that is too tight are right? Choose all that apply.',
           kind: 'all',
-          options: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck', 'Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A smaller line costs less pumping energy'],
+          options: ['Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'A smaller line costs less pumping energy', 'First measure the drop per section, so you tackle the real bottleneck'],
           answers: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck'],
           why: 'Two equal lines each carry half the flow, so the drop falls to about a quarter. A larger line does the same but needs a stop. A smaller line costs more pumping energy, not less.',
         },
@@ -597,7 +598,7 @@ export default {
       recall: [
         {
           q: 'A gear pump, a positive displacement pump, is running and someone closes the discharge valve. What protects the pump and pipe?',
-          options: ['The pump curve printed by the maker', 'A pressure relief valve', 'A strainer on the suction side of the pump', 'Nothing: the flow simply stops'],
+          options: ['A check valve in the discharge line', 'A pressure relief valve', 'A strainer on the suction side of the pump', 'Nothing: the flow simply stops'],
           answer: 'A pressure relief valve',
           why: 'A positive displacement pump keeps pushing volume, so pressure climbs until a relief valve opens or something breaks. A check valve only stops backflow.',
         },
@@ -615,14 +616,14 @@ export default {
         },
         {
           q: 'A centrifugal pump runs at 40% of its best-efficiency flow, all year. What is the likely consequence?',
-          options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'It delivers its highest head and so lasts longer than any pump', 'No noticeable consequence for the pump'],
+          options: ['It runs at its most efficient point', 'More vibration, heating, and seal and bearing wear', 'Less wear, because it pumps far less than it was built for', 'No noticeable consequence for the pump'],
           answer: 'More vibration, heating, and seal and bearing wear',
           why: 'Far left of BEP, flow inside the pump becomes unstable and loads the shaft, seals and bearings.',
         },
         {
           q: 'Which statements about a centrifugal pump are right? Choose all that apply.',
           kind: 'all',
-          options: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'It is simple and suits thin liquids and large flows', 'Its flow barely changes with pressure', 'Against a closed valve it needs a relief valve'],
+          options: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'Its flow barely changes with pressure', 'It is simple and suits thin liquids and large flows', 'Against a closed valve it needs a relief valve'],
           answers: ['Its flow drops as the pressure against it rises', 'Against a closed valve it just churns and heats the trapped liquid', 'It is simple and suits thin liquids and large flows'],
           why: 'A centrifugal pump flings the liquid outward, so its flow drops as the pressure against it rises, and against a closed valve the pressure does not climb further. A fixed flow and a relief valve belong to the positive displacement pump.',
         },
@@ -742,7 +743,7 @@ export default {
         },
         {
           q: 'Where does a VFD on a pump usually save the least energy?',
-          options: ['On a closed circulation loop with no height difference', 'On a pump that mostly lifts water against a large fixed height', 'On a ventilation fan that runs at part load most of the day long', 'On a circulation pump with a lot of friction and a control valve almost closed'],
+          options: ['On a closed circulation loop with no height difference', 'On a pump that mostly lifts water against a large fixed height', 'On a ventilation fan that runs at part load for most of the day', 'On a circulation pump with a lot of friction and a control valve almost closed'],
           answer: 'On a pump that mostly lifts water against a large fixed height',
           why: 'With high static head, speed can drop only a little before flow stops, so the cube law gains are small.',
         },
@@ -890,7 +891,7 @@ export default {
         {
           q: 'Which symptoms go with cavitation in a centrifugal pump whose impeller is pitted? Choose all that apply.',
           kind: 'all',
-          options: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge', 'Rising head as the bubbles grow', 'A pump churning against a closed valve'],
+          options: ['Rising head as the bubbles grow', 'A crackling noise as if gravel is going through', 'A pump churning against a closed valve', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
           answers: ['A crackling noise as if gravel is going through', 'Vibration and falling flow', 'Pitting of the impeller, which looks like a sponge'],
           why: 'The vapour bubbles collapse further along the impeller: that gives noise, vibration, falling flow and head, and in the end pits in the metal. The head does not rise, and churning against a closed valve is a different thing.',
         },
@@ -1040,7 +1041,7 @@ export default {
         {
           q: 'Which signs say a pump system deserves attention? Choose all that apply.',
           kind: 'all',
-          options: ['The pump runs 30% or more away from its BEP flow', 'The delivered hydraulic power is over a fifth above the demand', 'The specific pumping energy rises month after month', 'Two parallel pumps both run close to their BEP', 'The specific energy has stayed the same for years', 'The valve after the pump is fully open'],
+          options: ['The pump runs 30% or more away from its BEP flow', 'Two parallel pumps both run close to their BEP', 'The delivered hydraulic power is over a fifth above the demand', 'The specific energy has stayed the same for years', 'The valve after the pump is fully open', 'The specific pumping energy rises month after month'],
           answers: ['The pump runs 30% or more away from its BEP flow', 'The delivered hydraulic power is over a fifth above the demand', 'The specific pumping energy rises month after month'],
           why: 'The DOE sourcebook names a pump running 30% or more from its BEP and an imbalance above 20% as warning signs, and a rising specific energy shows drift over months. The other three point to a healthy system.',
         },
@@ -1164,7 +1165,7 @@ export default {
         {
           q: 'Which statements about insulation are right? Choose all that apply.',
           kind: 'all',
-          options: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again', 'Insulation works by reflecting radiation, not by trapping air', 'Insulation is meant to save heat, not to protect people from burns'],
+          options: ['The DOE advises insulating surfaces above about 50 °C', 'Insulation works by reflecting radiation, not by trapping air', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Insulation is meant to save heat, not to protect people from burns', 'Valves and flanges are often stripped in maintenance and not covered up again'],
           answers: ['The DOE advises insulating surfaces above about 50 °C', 'Wet insulation insulates badly and causes corrosion under the cladding', 'Valves and flanges are often stripped in maintenance and not covered up again'],
           why: 'Insulation works by trapping still air in fibres or foam, and it also protects people from burns. The other three are what you meet on a walk through a plant.',
         },
@@ -1285,7 +1286,7 @@ export default {
         {
           q: 'Which statements about a plate and a shell-and-tube heat exchanger are right? Choose all that apply.',
           kind: 'all',
-          options: ['A plate exchanger is compact and easy to open and clean', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles', 'A plate exchanger has a bundle of tubes inside a large shell', 'A shell-and-tube exchanger is compact and easy to clean'],
+          options: ['A plate exchanger is compact and easy to open and clean', 'A plate exchanger has a bundle of tubes inside a large shell', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles', 'A shell-and-tube exchanger is compact and easy to clean'],
           answers: ['A plate exchanger is compact and easy to open and clean', 'A shell-and-tube exchanger handles high pressure and dirty streams', 'A plate exchanger is limited in pressure and sensitive to particles'],
           why: 'The plate exchanger is a stack of thin plates with gaskets: compact, but limited in pressure. The shell-and-tube exchanger, with its tubes in a shell, is sturdier and common in chemicals and refineries.',
         },
@@ -1402,7 +1403,7 @@ export default {
         {
           q: 'Which changes increase the area a heat exchanger needs at the same heat duty? Choose all that apply.',
           kind: 'all',
-          options: ['A lower U from fouling on the wall', 'A tighter approach temperature', 'Colder cooling water, which makes the LMTD larger', 'A higher U because the wall is cleaner', 'Dropping the fouling margin from the design'],
+          options: ['Colder cooling water, which makes the LMTD larger', 'A higher U because the wall is cleaner', 'A lower U from fouling on the wall', 'Dropping the fouling margin from the design', 'A tighter approach temperature'],
           answers: ['A lower U from fouling on the wall', 'A tighter approach temperature'],
           why: 'Q = U × A × LMTD: at the same duty a lower U or a smaller LMTD needs more area. Colder water, a higher U and dropping the margin all reduce the area needed.',
         },
@@ -1471,7 +1472,7 @@ export default {
       pre: [
         {
           q: 'A milk pasteuriser’s regeneration runs at 85%. The supplier offers extra plates to reach 93%. What does that mainly buy?',
-          options: ['Less heating and cooling, for more area and pressure drop', 'A shorter cleaning time between two production runs in a day', 'A higher pasteurisation temperature for the same milk', 'Less product held in the plant that is lost when it is cleaned'],
+          options: ['Less heating and cooling, for more area and pressure drop', 'A shorter cleaning time between production runs', 'A higher pasteurisation temperature for the same milk', 'Less product held in the plant that is lost when it is cleaned'],
           answer: 'Less heating and cooling, for more area and pressure drop',
           why: 'More regeneration means the incoming milk arrives hotter at the heater and the outgoing milk arrives colder at the cooler; the price is plate area, pressure drop and hold-up.',
         },
@@ -1558,7 +1559,7 @@ export default {
         {
           q: 'Which statements about extra regeneration in a milk pasteuriser with a plate exchanger are right? Choose all that apply.',
           kind: 'all',
-          options: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way', 'More regeneration reduces the product held up in the plant', 'With enough plates the efficiency goes above 100%'],
+          options: ['More plates mean more area and more pressure drop', 'More regeneration reduces the product held up in the plant', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'With enough plates the efficiency goes above 100%', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
           answers: ['More plates mean more area and more pressure drop', 'A stronger booster pump may be needed', 'An extra point of regeneration saves on both heating and cooling', 'The pasteurised side stays at the higher pressure, so a pinhole leaks the safe way'],
           why: 'Extra regeneration saves on two sides, but costs plates, pressure drop and more product held up in the plant, and the pressure safety rule still holds. An efficiency above 100% does not exist.',
         },
@@ -1686,7 +1687,7 @@ export default {
         {
           q: 'Which statements about flash steam are right? Choose all that apply.',
           kind: 'all',
-          options: ['It forms when hot condensate drops to a lower pressure and partly boils', 'A vent on a condensate tank often shows some', 'Flash steam means a steam trap is stuck open', 'Flash steam is clear for a few centimetres from the outlet', 'Flash steam forms with steam above 20 bar, not below'],
+          options: ['Flash steam means a steam trap is stuck open', 'It forms when hot condensate drops to a lower pressure and partly boils', 'Flash steam is clear for a few centimetres from the outlet', 'Flash steam forms with steam above 20 bar, not below', 'A vent on a condensate tank often shows some'],
           answers: ['It forms when hot condensate drops to a lower pressure and partly boils', 'A vent on a condensate tank often shows some'],
           why: 'From 7 bar(g) to the open air about 13% of the condensate boils off. Experts tell them apart by the look: live steam from a failed trap is clear at first, flash steam is white from the start, lazy and wet.',
         },
@@ -1782,7 +1783,7 @@ export default {
           id: 'waste',
           title: 'Waste in cooling water',
           teach: [
-            'Typical waste a Lean eye spots: tap water cooling a vacuum pump once and then going to the drain; chilled water at 6 °C used where 30 °C tower water would do; chillers running in winter when outside air could cool for free; tower fans at full speed all year.\n\nExperts argue about cycles: more saves water, but scale and corrosion need better treatment. A sharp question: “What temperature does this user really need, and where does its cold come from?”',
+            'Typical waste a Lean eye spots: tap water cooling a vacuum pump once and then going to the drain; chilled water at 7 °C used where 28 °C tower water would do; chillers running in winter when outside air could cool for free; tower fans at full speed all year.\n\nExperts argue about cycles: more saves water, but scale and corrosion need better treatment. A sharp question: “What temperature does this user really need, and where does its cold come from?”',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1827,7 +1828,7 @@ export default {
         {
           q: 'Which statements about chillers, cooling towers and Legionella are right? Choose all that apply.',
           kind: 'all',
-          options: ['A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature', 'Legionella grows mainly in cold water', 'A chiller makes cold without using electricity'],
+          options: ['Legionella grows mainly in cold water', 'A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A chiller makes cold without using electricity', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
           answers: ['A chiller’s COP is the cold delivered per unit of electricity', 'A degree warmer chilled water typically saves a few percent', 'A wet cooling tower needs a Legionella risk analysis, a management plan and a logbook', 'A dry cooler cannot cool below the air temperature'],
           why: 'Legionella grows in warm water and spreads in the spray, and a chiller only makes cold with electricity. The other four are as the lesson has them.',
         },
@@ -1951,7 +1952,7 @@ export default {
         {
           q: 'Which statements about steam distribution and condensate handling are right? Choose all that apply.',
           kind: 'all',
-          options: ['Dead legs are unused branches that are still kept hot', 'Hot condensate from high pressure can feed a flash vessel, where the flash steam is put to use', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed traps, bare pipes and bare valves are distribution losses', 'Bare pipes lose heat when the steam is wet, not when it is dry'],
+          options: ['Dead legs are unused branches that are still kept hot', 'Hot condensate from high pressure can feed a flash vessel, where the flash steam is put to use', 'Bare pipes lose heat when the steam is wet, not when it is dry', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed traps, bare pipes and bare valves are distribution losses'],
           answers: ['Dead legs are unused branches that are still kept hot', 'Hot condensate from high pressure can feed a flash vessel, where the flash steam is put to use', 'Traps are tested more often at high pressure than at low pressure', 'Leaks, failed traps, bare pipes and bare valves are distribution losses'],
           why: 'The DOE advises testing weekly to monthly at high pressure and at least yearly at low pressure. Bare pipes lose heat as long as they are hot, also with dry steam.',
         },
@@ -2039,6 +2040,7 @@ export default {
           title: 'The energy-saving obligation',
           teach: [
             'In the Netherlands the energy-saving obligation applies to sites using 50,000 kWh of electricity or 25,000 m³ of natural gas (or equivalent) a year or more. They must take all measures with a payback time of five years or less, calculated with a legally fixed method and prices. A move to seven years from 2027 has been proposed, so check RVO (the Netherlands Enterprise Agency).\n\nThey report every four years, using RVO’s recognised measures list of accepted measures per sector.',
+            'Sites from 10 million kWh or 170,000 m³ of gas a year may also have a separate research duty: an energy audit of their processes.',
           ],
           ask: ['r2'],
         },
@@ -2046,7 +2048,7 @@ export default {
           id: 'stick',
           title: 'Making savings stick',
           teach: [
-            'Sites from 10 million kWh or 170,000 m³ of gas a year may also have a separate research duty: an energy audit of their processes.\n\nExperts know savings fade: a fixed leak returns, a valve gets closed again. Savings stick with an owner, a daily or weekly kWh per tonne on the board, and a check in the routine.\n\nAvoid double counting between projects that claim the same kWh. A sharp question: “Who looks at this utility’s number every week, and what do they do when it rises?”',
+            'Experts know savings fade: a fixed leak returns, a valve gets closed again. Savings stick with an owner, a daily or weekly kWh per tonne on the board, and a check in the routine.\n\nAvoid double counting between projects that claim the same kWh. A sharp question: “Who looks at this utility’s number every week, and what do they do when it rises?”',
           ],
           ask: ['r5'],
         },
@@ -2080,7 +2082,7 @@ export default {
         {
           q: 'A plant reads its consumption on a Saturday with production stopped. Which findings point to waste that the weekend test makes visible? Choose all that apply.',
           kind: 'all',
-          options: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running', 'The consumption per tonne of product at full production', 'The payback time of a measure'],
+          options: ['The consumption per tonne of product at full production', 'Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'The payback time of a measure', 'Chillers and tower fans still running'],
           answers: ['Air compressors still loading because of leaks', 'Steam still flowing, for example through leaks or failed traps', 'Chillers and tower fans still running'],
           why: 'The weekend test shows the base load: what runs while nothing is made. The consumption per tonne and the payback time need production or a calculation, and come later.',
         },

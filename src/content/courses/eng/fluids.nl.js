@@ -91,7 +91,7 @@ export default {
         {
           q: 'Welke uitspraken over leidingmaat en snelheid kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken', 'DN50 betekent een binnenmaat van 50 mm, welke wanddikte ook', 'Hoe sneller de stroming, hoe minder wrijving er is'],
+          options: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'DN50 betekent een binnenmaat van 50 mm, welke wanddikte ook', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken', 'Hoe sneller de stroming, hoe minder wrijving er is'],
           answers: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken'],
           why: 'Zowel te snel als te langzaam heeft een prijs, en daarom is 1 tot 3 m/s de gangbare ontwerpsnelheid. DN is een nominale maat: de echte binnenmaat hangt af van de wanddikte. Meer snelheid geeft juist meer wrijving.',
         },
@@ -222,7 +222,7 @@ export default {
         {
           q: 'Welke uitspraken over wandruwheid en oude leidingen kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Roest en aanslag maken de wand ruwer', 'Aanslag maakt de leiding ook nauwer', 'Nieuw rvs is ruwer dan nieuw koolstofstaal', 'Bij hetzelfde debiet heeft een oude leiding dezelfde drukval als een nieuwe', 'Ruwheid bepaalt vooral de wrijving bij laminaire stroming'],
+          options: ['Nieuw rvs is ruwer dan nieuw koolstofstaal', 'Roest en aanslag maken de wand ruwer', 'Bij hetzelfde debiet heeft een oude leiding dezelfde drukval als een nieuwe', 'Aanslag maakt de leiding ook nauwer', 'Ruwheid bepaalt vooral de wrijving bij laminaire stroming'],
           answers: ['Roest en aanslag maken de wand ruwer', 'Aanslag maakt de leiding ook nauwer'],
           why: 'Roest en aanslag verhogen de ruwheid en verkleinen de binnenmaat, en allebei verhogen ze de drukval. Nieuw getrokken rvs is juist gladder dan nieuw koolstofstaal, en ruwheid telt vooral bij turbulente stroming.',
         },
@@ -300,7 +300,7 @@ export default {
           id: 'survey',
           title: 'Het drukprofiel',
           teach: [
-            'Een drukprofiel (pressure survey) laat zien waar de druk blijft. Meet bij het echte debiet de druk aan de zuig- en perskant van de pomp en vóór en na elke wisselaar, elk vuilfilter en elke klep. Vergelijk elke drukval met het datablad.\n\nJe vindt snel de verrassing: een vuilfilter dat 0,9 bar verliest waar 0,2 normaal is, een regelklep die 3 bar verstookt, een warmtewisselaar die dichtgeslibd is.',
+            'Een drukprofiel (pressure survey) laat zien waar de druk blijft. Meet bij het echte debiet de druk aan de zuig- en perskant van de pomp en vóór en na elke wisselaar, elk vuilfilter en elke klep. Vergelijk elke drukval met het datablad.\n\nJe vindt snel de verrassing: een vuilfilter dat 1,2 bar verliest waar 0,3 normaal is, een regelklep die 3 bar verstookt, een warmtewisselaar die dichtgeslibd is.',
           ],
           example: {
             kind: 'faded',
@@ -315,6 +315,7 @@ export default {
           title: 'Drukstoten en waterslag',
           teach: [
             'Een drukstoot, waterslag in een vloeistofleiding, volgt op een klep die snel dichtgaat. De vergelijking van Joukowsky geeft de grootte: stijging = dichtheid × golfsnelheid × snelheidsverandering. In een stalen leiding vol water loopt de drukgolf met ruwweg 1.000 tot 1.400 m/s; in kunststof leiding veel langzamer.\n\nWater van 1 m/s stilzetten bij een golfsnelheid van 1.200 m/s geeft een stoot van zo’n 12 bar. Dat blaast pakkingen eruit en schudt leidingsteunen los.',
+            'Tegen drukstoten: kleppen langzaam sluiten, ruim langer dan de tijd die de golf nodig heeft om de leiding op en neer te lopen, en windketels (surge vessels) op lange leidingen.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -322,7 +323,7 @@ export default {
           id: 'choice',
           title: 'Klep of toerenregeling',
           teach: [
-            'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder. Veel fabrieken combineren ze: de frequentieregelaar zet de druk, de klep regelt fijn bij.\n\nTegen drukstoten: kleppen langzaam sluiten, ruim langer dan de tijd die de golf nodig heeft om de leiding op en neer te lopen, en windketels (surge vessels) op lange leidingen. Scherpe vraag: “Wat zijn de stand en de drukval van deze klep bij normaal debiet?”',
+            'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder. Veel fabrieken combineren ze: de frequentieregelaar zet de druk, de klep regelt fijn bij.\n\nScherpe vraag: “Wat zijn de stand en de drukval van deze klep bij normaal debiet?”',
           ],
           ask: ['r5', 'c0'],
         },
@@ -343,20 +344,20 @@ export default {
         },
         {
           q: 'In een drukprofiel geeft een vuilfilter 0,9 bar drukval bij ontwerpdebiet. Het datablad geeft 0,2 bar als het schoon is. Wat concludeer je?',
-          options: ['Het filter zit dicht: reinig het en bewaak voortaan het drukverschil', 'Het datablad klopt niet; vuilfilters verliezen in de praktijk zo’n 1 bar aan druk', 'De pomp is te klein voor dit circuit en moet eerst vervangen worden', 'Het debiet is te laag om dit filter te laten werken zoals bedoeld'],
+          options: ['Het filter zit dicht: reinig het en bewaak voortaan het drukverschil', 'Het datablad klopt niet; vuilfilters verliezen in de praktijk zo’n 1 bar aan druk', 'De pomp is te klein voor dit circuit en moet eerst vervangen worden', 'Het filter werkt prima: meer drukval betekent dat het meer vuil vangt'],
           answer: 'Het filter zit dicht: reinig het en bewaak voortaan het drukverschil',
           why: 'Meer dan vier keer de schone drukval bij hetzelfde debiet betekent vuil; een drukverschilmeter erover vertelt operators wanneer ze moeten reinigen.',
         },
         {
           q: 'Een operator wil een klep in een lange vloeistofleiding in een seconde laten dichtgaan. Waarom laten engineers zulke kleppen juist langzaam sluiten?',
-          options: ['Om te voorkomen dat de klepzitting al in het eerste jaar slijt', 'Omdat snelle kleppen veel duurder zijn in aanschaf', 'Om de debietmeter in de leiding genoeg tijd te geven om te stabiliseren', 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt'],
+          options: ['Om de zitting van de klep te sparen, die sneller slijt als hij dichtklapt', 'Omdat snelle kleppen veel duurder zijn in aanschaf', 'Om de debietmeter in de leiding genoeg tijd te geven om te stabiliseren', 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt'],
           answer: 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt',
           why: 'Snel sluiten zet de vloeistof plotseling stil; de drukstoot volgens Joukowsky kan tientallen bar halen.',
         },
         {
           q: 'Welke uitspraken over regelkleppen in een koelwatercircuit met een centrifugaalpomp kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat', 'Klepautoriteit zegt hoe snel de klep dichtgaat', 'Een klep die op 85% open leeft, is te groot gekozen', 'De Kv-waarde is de hoogste druk die de klep aankan'],
+          options: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Klepautoriteit zegt hoe snel de klep dichtgaat', 'Een klep die op 85% open leeft, is te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat', 'De Kv-waarde is de hoogste druk die de klep aankan'],
           answers: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat'],
           why: 'Volgens het DOE-handboek staan veel regelkleppen normaal minder dan de helft open: een teken van overdimensionering. De drukval over de klep is verstookte pompenergie. Klepautoriteit is het deel van de drukval in het circuit dat de klep neemt, Kv is een debietmaat, en een klep die bijna helemaal open staat is eerder te klein dan te groot.',
         },
@@ -490,7 +491,7 @@ export default {
         {
           q: 'Welke uitspraken over het ontknellen van een te krappe leiding kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt', 'Twee gelijke parallelle leidingen verlagen de drukval niet, want het totale debiet blijft gelijk', 'Een dunnere leiding kost minder pompenergie'],
+          options: ['Twee gelijke parallelle leidingen verlagen de drukval niet, want het totale debiet blijft gelijk', 'Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Een dunnere leiding kost minder pompenergie', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt'],
           answers: ['Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt'],
           why: 'Twee gelijke leidingen dragen elk de helft van het debiet, dus de drukval zakt naar zo’n een kwart. Een dikkere leiding doet hetzelfde, maar vraagt stilstand. Een dunnere leiding kost juist meer pompenergie.',
         },
@@ -597,7 +598,7 @@ export default {
       recall: [
         {
           q: 'Een tandwielpomp, een verdringerpomp, draait en iemand draait de persafsluiter dicht. Wat beschermt pomp en leiding?',
-          options: ['De pompkarakteristiek van de fabrikant', 'Een overdrukventiel', 'Een vuilfilter aan de zuigzijde van de pomp', 'Niks: het debiet stopt gewoon'],
+          options: ['Een terugslagklep in de persleiding van de pomp', 'Een overdrukventiel', 'Een vuilfilter aan de zuigzijde van de pomp', 'Niks: het debiet stopt gewoon'],
           answer: 'Een overdrukventiel',
           why: 'Een verdringerpomp blijft volume duwen, dus de druk loopt op tot een overdrukventiel opent of er iets breekt. Een terugslagklep houdt alleen terugstroming tegen.',
         },
@@ -615,14 +616,14 @@ export default {
         },
         {
           q: 'Een centrifugaalpomp draait het hele jaar op 40% van zijn BEP-debiet. Wat is het waarschijnlijke gevolg?',
-          options: ['Hij draait op zijn zuinigste punt', 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers', 'Hij levert zijn hoogste opvoerhoogte en gaat daardoor het langst mee', 'Geen merkbaar gevolg voor de pomp'],
+          options: ['Hij draait op zijn zuinigste punt', 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers', 'Minder slijtage, want hij pompt veel minder dan waarvoor hij gebouwd is', 'Geen merkbaar gevolg voor de pomp'],
           answer: 'Meer trillingen, opwarming en slijtage van afdichtingen en lagers',
           why: 'Ver links van het BEP wordt de stroming in de pomp onrustig en belast die as, afdichtingen en lagers.',
         },
         {
           q: 'Welke uitspraken over een centrifugaalpomp kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten', 'Zijn debiet verandert nauwelijks met de druk', 'Tegen een dichte afsluiter heeft hij een overdrukventiel nodig'],
+          options: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Zijn debiet verandert nauwelijks met de druk', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten', 'Tegen een dichte afsluiter heeft hij een overdrukventiel nodig'],
           answers: ['Zijn debiet zakt als de tegendruk stijgt', 'Tegen een dichte afsluiter roert hij slechts rond en warmt de ingesloten vloeistof op', 'Hij is eenvoudig en geschikt voor dunne vloeistoffen en grote debieten'],
           why: 'Een centrifugaalpomp slingert de vloeistof naar buiten, dus het debiet zakt als de tegendruk stijgt, en tegen een dichte afsluiter loopt de druk niet verder op. Een vast debiet en een overdrukventiel horen bij de verdringerpomp.',
         },
@@ -862,7 +863,7 @@ export default {
       said: 'Wat engineers zeggen: “Heet condensaat met anderhalve meter vloeistof boven de pomp. Natuurlijk caviteert die. Zet die tank hoger.”',
       recall: [
         {
-          q: 'Een pomp zuigt uit een open tank en begint te cavitateren. Welke verandering verlaagt de beschikbare NPSH nog verder?',
+          q: 'Een pomp zuigt uit een open tank en begint te caviteren. Welke verandering verlaagt de beschikbare NPSH nog verder?',
           options: ['Een hoger vloeistofniveau in de zuigtank', 'Hetere vloeistof in de zuigtank', 'Een wijdere, kortere zuigleiding vanaf de tank', 'De pomp op een lager toerental laten draaien'],
           answer: 'Hetere vloeistof in de zuigtank',
           why: 'Hetere vloeistof heeft een hogere dampspanning, en die gaat er bij NPSHa af.',
@@ -890,7 +891,7 @@ export default {
         {
           q: 'Welke verschijnselen horen bij cavitatie in een centrifugaalpomp waarvan de waaier is aangevreten? Kies alles wat past.',
           kind: 'all',
-          options: ['Een knetterend geluid alsof er grind doorheen gaat', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet', 'Een stijgende opvoerhoogte naarmate de bellen groeien', 'Een pomp die tegen een dichte afsluiter rondroert'],
+          options: ['Een stijgende opvoerhoogte naarmate de bellen groeien', 'Een knetterend geluid alsof er grind doorheen gaat', 'Een pomp die tegen een dichte afsluiter rondroert', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet'],
           answers: ['Een knetterend geluid alsof er grind doorheen gaat', 'Trillingen en een dalend debiet', 'Putjes in de waaier, die er sponsachtig uitziet'],
           why: 'De dampbellen imploderen verderop in de waaier: dat geeft geluid, trillingen, dalend debiet en dalende opvoerhoogte, en uiteindelijk putjes in het metaal. De opvoerhoogte stijgt niet, en rondroeren tegen een dichte afsluiter is een ander verschijnsel.',
         },
@@ -1040,7 +1041,7 @@ export default {
         {
           q: 'Welke signalen zeggen dat een pompsysteem aandacht verdient? Kies alles wat past.',
           kind: 'all',
-          options: ['De pomp draait 30% of meer van zijn BEP-debiet af', 'Het geleverde hydraulisch vermogen ligt ruim een vijfde boven de vraag', 'Het specifiek pompenergieverbruik stijgt maand na maand', 'Twee parallelle pompen draaien allebei dicht bij hun BEP', 'Het specifiek verbruik is al jaren gelijk', 'De klep achter de pomp staat vol open'],
+          options: ['De pomp draait 30% of meer van zijn BEP-debiet af', 'Twee parallelle pompen draaien allebei dicht bij hun BEP', 'Het geleverde hydraulisch vermogen ligt ruim een vijfde boven de vraag', 'Het specifiek verbruik is al jaren gelijk', 'De klep achter de pomp staat vol open', 'Het specifiek pompenergieverbruik stijgt maand na maand'],
           answers: ['De pomp draait 30% of meer van zijn BEP-debiet af', 'Het geleverde hydraulisch vermogen ligt ruim een vijfde boven de vraag', 'Het specifiek pompenergieverbruik stijgt maand na maand'],
           why: 'Het DOE-handboek noemt een pomp die 30% of meer van zijn BEP af draait en een onbalans boven 20% als alarmsignalen, en een stijgend specifiek verbruik laat afwijkingen over maanden zien. De andere drie wijzen juist op een gezond systeem.',
         },
@@ -1164,7 +1165,7 @@ export default {
         {
           q: 'Welke uitspraken over isolatie kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen'],
+          options: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
           answers: ['Het DOE adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
           why: 'Isolatie werkt doordat ze stilstaande lucht vasthoudt in vezels of schuim, en ze beschermt mensen ook tegen brandwonden. De andere drie zijn de dingen die je op een rondgang tegenkomt.',
         },
@@ -1285,7 +1286,7 @@ export default {
         {
           q: 'Welke uitspraken over een platenwarmtewisselaar en een pijpenbundelwarmtewisselaar kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes', 'Een platenwisselaar heeft een bundel buizen in een grote mantel', 'Een pijpenbundelwisselaar is compact en makkelijk te reinigen'],
+          options: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een platenwisselaar heeft een bundel buizen in een grote mantel', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes', 'Een pijpenbundelwisselaar is compact en makkelijk te reinigen'],
           answers: ['Een platenwisselaar is compact en makkelijk te openen en te reinigen', 'Een pijpenbundelwisselaar kan hoge druk en vuile stromen aan', 'Een platenwisselaar is beperkt in druk en gevoelig voor deeltjes'],
           why: 'De platenwisselaar is een pakket dunne platen met pakkingen: compact, maar beperkt in druk. De pijpenbundelwisselaar met zijn buizen in een mantel is robuuster en hoort bij chemie en raffinaderijen.',
         },
@@ -1402,7 +1403,7 @@ export default {
         {
           q: 'Welke veranderingen vergroten het benodigde oppervlak van een warmtewisselaar bij dezelfde warmtelast? Kies alles wat past.',
           kind: 'all',
-          options: ['Een lagere U door vervuiling op de wand', 'Een krappere naderingstemperatuur', 'Kouder koelwater, waardoor de LMTD groter wordt', 'Een hogere U door minder vervuiling', 'De vervuilingsmarge uit het ontwerp schrappen'],
+          options: ['Kouder koelwater, waardoor de LMTD groter wordt', 'Een hogere U door minder vervuiling', 'Een lagere U door vervuiling op de wand', 'De vervuilingsmarge uit het ontwerp schrappen', 'Een krappere naderingstemperatuur'],
           answers: ['Een lagere U door vervuiling op de wand', 'Een krappere naderingstemperatuur'],
           why: 'Q = U × A × LMTD: bij dezelfde warmtelast vraagt een lagere U of een kleinere LMTD een groter oppervlak. Kouder water, een hogere U en het schrappen van de marge verkleinen het benodigde oppervlak.',
         },
@@ -1471,7 +1472,7 @@ export default {
       pre: [
         {
           q: 'De regeneratie van een melkpasteur draait op 85%. De leverancier biedt extra platen om 93% te halen. Wat koop je daar vooral mee?',
-          options: ['Minder verwarmen en koelen, voor meer oppervlak en drukval', 'Een kortere reinigingstijd tussen twee productieruns op een dag', 'Een hogere pasteurisatietemperatuur voor dezelfde melk', 'Minder product in de installatie dat bij de reiniging verloren gaat'],
+          options: ['Minder verwarmen en koelen, voor meer oppervlak en drukval', 'Een kortere reinigingstijd tussen productieruns', 'Een hogere pasteurisatietemperatuur voor dezelfde melk', 'Minder product in de installatie dat bij de reiniging verloren gaat'],
           answer: 'Minder verwarmen en koelen, voor meer oppervlak en drukval',
           why: 'Meer regeneratie betekent dat de ingaande melk warmer bij de verwarmer komt en de uitgaande melk kouder bij de koeler; de prijs is plaatoppervlak, drukval en product in de installatie.',
         },
@@ -1558,7 +1559,7 @@ export default {
         {
           q: 'Welke uitspraken over extra regeneratie in een melkpasteur met een platenwisselaar kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Meer platen betekent meer oppervlak en meer drukval', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt', 'Meer regeneratie verkleint het product dat in de installatie staat', 'Met genoeg platen komt het rendement boven 100%'],
+          options: ['Meer platen betekent meer oppervlak en meer drukval', 'Meer regeneratie verkleint het product dat in de installatie staat', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'Met genoeg platen komt het rendement boven 100%', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt'],
           answers: ['Meer platen betekent meer oppervlak en meer drukval', 'Een sterkere boosterpomp kan nodig zijn', 'Een extra procent regeneratie bespaart zowel verwarming als koeling', 'De gepasteuriseerde kant blijft op hogere druk, zodat een gaatje de veilige kant op lekt'],
           why: 'Extra regeneratie bespaart op twee kanten, maar kost platen, drukval en meer product in de installatie, en de veiligheidsregel over de druk blijft gelden. Een rendement boven 100% bestaat niet.',
         },
@@ -1686,7 +1687,7 @@ export default {
         {
           q: 'Welke uitspraken over flashstoom kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Een ontluchting op een condensaattank laat vaak wat zien', 'Flashstoom betekent dat een condenspot openstaat', 'Flashstoom is helder tot een paar centimeter van de uitlaat', 'Flashstoom ontstaat bij stoom boven 20 bar'],
+          options: ['Flashstoom betekent dat een condenspot openstaat', 'Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Flashstoom is helder tot een paar centimeter van de uitlaat', 'Flashstoom ontstaat bij stoom boven 20 bar', 'Een ontluchting op een condensaattank laat vaak wat zien'],
           answers: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Een ontluchting op een condensaattank laat vaak wat zien'],
           why: 'Van 7 bar(g) naar de buitenlucht kookt zo’n 13% van het condensaat op. Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is eerst helder, flashstoom is meteen wit, lui en nat.',
         },
@@ -1782,7 +1783,7 @@ export default {
           id: 'waste',
           title: 'Verspilling in koelwater',
           teach: [
-            'Typische verspilling die een Lean-oog ziet: leidingwater dat een vacuümpomp één keer koelt en dan het riool in gaat; ijswater van 6 °C waar torenwater van 30 °C zou volstaan; koelmachines die in de winter draaien terwijl buitenlucht gratis kan koelen (free cooling); torenventilatoren het hele jaar op vol toeren.\n\nExperts discussiëren over de indikking: hoger spaart water, maar kalkaanslag en corrosie vragen betere behandeling. Scherpe vraag: “Welke temperatuur heeft deze gebruiker echt nodig, en waar komt zijn koude vandaan?”',
+            'Typische verspilling die een Lean-oog ziet: leidingwater dat een vacuümpomp één keer koelt en dan het riool in gaat; ijswater van 7 °C waar torenwater van 28 °C zou volstaan; koelmachines die in de winter draaien terwijl buitenlucht gratis kan koelen (free cooling); torenventilatoren het hele jaar op vol toeren.\n\nExperts discussiëren over de indikking: hoger spaart water, maar kalkaanslag en corrosie vragen betere behandeling. Scherpe vraag: “Welke temperatuur heeft deze gebruiker echt nodig, en waar komt zijn koude vandaan?”',
           ],
           ask: ['r3', 'c0'],
         },
@@ -1827,7 +1828,7 @@ export default {
         {
           q: 'Welke uitspraken over koelmachines, koeltorens en legionella kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur', 'Legionella groeit vooral in koud water', 'Een koelmachine maakt koude zonder elektriciteit te gebruiken'],
+          options: ['Legionella groeit vooral in koud water', 'De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een koelmachine maakt koude zonder elektriciteit te gebruiken', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur'],
           answers: ['De COP van een koelmachine is de geleverde koude per eenheid elektriciteit', 'Een graad warmer ijswater bespaart meestal een paar procent', 'Een natte koeltoren vraagt een legionella-risicoanalyse, een beheersplan en een logboek', 'Een droge koeler koelt niet onder de luchttemperatuur'],
           why: 'Legionella groeit juist in warm water en verspreidt zich met de nevel, en een koelmachine maakt koude alleen met elektriciteit. De andere vier staan zo in de les.',
         },
@@ -1951,7 +1952,7 @@ export default {
         {
           q: 'Welke uitspraken over de stoomdistributie en de condensaatafvoer kloppen? Kies alles wat past.',
           kind: 'all',
-          options: ['Dode einden zijn ongebruikte aftakkingen die toch warm gehouden worden', 'Heet condensaat van hoge druk kan naar een flashvat, waar de flashstoom nuttig gebruikt wordt', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte potten, kale leidingen en kale afsluiters horen bij de distributieverliezen', 'Kale leidingen verliezen pas warmte als de stoom nat is'],
+          options: ['Dode einden zijn ongebruikte aftakkingen die toch warm gehouden worden', 'Heet condensaat van hoge druk kan naar een flashvat, waar de flashstoom nuttig gebruikt wordt', 'Kale leidingen verliezen pas warmte als de stoom nat is', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte potten, kale leidingen en kale afsluiters horen bij de distributieverliezen'],
           answers: ['Dode einden zijn ongebruikte aftakkingen die toch warm gehouden worden', 'Heet condensaat van hoge druk kan naar een flashvat, waar de flashstoom nuttig gebruikt wordt', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte potten, kale leidingen en kale afsluiters horen bij de distributieverliezen'],
           why: 'Het DOE adviseert wekelijks tot maandelijks testen bij hoge druk en minstens jaarlijks bij lage druk. Kale leidingen verliezen warmte zolang ze heet zijn, ook bij droge stoom.',
         },
@@ -2039,6 +2040,7 @@ export default {
           title: 'De energiebesparingsplicht',
           teach: [
             'In Nederland geldt de energiebesparingsplicht voor locaties die per jaar 50.000 kWh elektriciteit of 25.000 m³ aardgas (of het equivalent) of meer gebruiken. Zij moeten alle maatregelen nemen met een terugverdientijd van vijf jaar of minder, berekend met een wettelijk vastgelegde methode en prijzen. Een verruiming naar zeven jaar vanaf 2027 is voorgesteld, dus check RVO (Rijksdienst voor Ondernemend Nederland).\n\nZe rapporteren elke vier jaar, met de Erkende maatregelenlijst van RVO met geaccepteerde maatregelen per sector.',
+            'Locaties vanaf 10 miljoen kWh of 170.000 m³ gas per jaar hebben mogelijk ook een aparte onderzoeksplicht: een energieonderzoek naar hun processen.',
           ],
           ask: ['r2'],
         },
@@ -2046,7 +2048,7 @@ export default {
           id: 'stick',
           title: 'Besparingen laten blijven',
           teach: [
-            'Locaties vanaf 10 miljoen kWh of 170.000 m³ gas per jaar hebben mogelijk ook een aparte onderzoeksplicht: een energieonderzoek naar hun processen.\n\nExperts weten dat besparingen wegzakken: een gedicht lek komt terug, een klep gaat weer dicht. Besparingen blijven met een eigenaar, een dagelijkse of wekelijkse kWh per ton op het bord, en een controle in de routine.\n\nVoorkom dubbeltellingen tussen projecten die dezelfde kWh claimen. Scherpe vraag: “Wie kijkt elke week naar het getal van deze utility, en wat doet die als het stijgt?”',
+            'Experts weten dat besparingen wegzakken: een gedicht lek komt terug, een klep gaat weer dicht. Besparingen blijven met een eigenaar, een dagelijkse of wekelijkse kWh per ton op het bord, en een controle in de routine.\n\nVoorkom dubbeltellingen tussen projecten die dezelfde kWh claimen. Scherpe vraag: “Wie kijkt elke week naar het getal van deze utility, en wat doet die als het stijgt?”',
           ],
           ask: ['r5'],
         },
@@ -2080,12 +2082,12 @@ export default {
         {
           q: 'Een fabriek meet op zaterdag, met de productie stil, haar verbruik. Welke bevindingen wijzen op verspilling die de weekendtest zichtbaar maakt? Kies alles wat past.',
           kind: 'all',
-          options: ['Persluchtcompressoren die nog laden door lekken', 'Stoom die nog stroomt, bijvoorbeeld door lekken of kapotte potten', 'Koelmachines en torenventilatoren die nog draaien', 'Het verbruik per ton product bij volle productie', 'De terugverdientijd van een maatregel'],
+          options: ['Het verbruik per ton product bij volle productie', 'Persluchtcompressoren die nog laden door lekken', 'Stoom die nog stroomt, bijvoorbeeld door lekken of kapotte potten', 'De terugverdientijd van een maatregel', 'Koelmachines en torenventilatoren die nog draaien'],
           answers: ['Persluchtcompressoren die nog laden door lekken', 'Stoom die nog stroomt, bijvoorbeeld door lekken of kapotte potten', 'Koelmachines en torenventilatoren die nog draaien'],
           why: 'De weekendtest laat de basislast zien: wat draait terwijl er niets gemaakt wordt. Het verbruik per ton en de terugverdientijd vragen productie of een berekening, en volgen later.',
         },
         {
-          q: 'Een lekkage-campagne bespaarde vorig jaar veel perslucht, maar dit jaar loopt het verbruik weer op. Wat is de beste eerste vraag?',
+          q: 'Een lekcampagne bespaarde vorig jaar veel perslucht, maar dit jaar loopt het verbruik weer op. Wat is de beste eerste vraag?',
           kind: 'best',
           options: ['Moeten we een nieuwe lekdetectiecampagne starten?', 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?', 'Welke maatregel heeft de langste terugverdientijd?', 'Hoeveel kost de volgende compressor?'],
           answer: 'Wie kijkt wekelijks naar dit getal, en wat doet die als het stijgt?',
