@@ -1528,6 +1528,29 @@
         ],
         "vtt": "src/content/courses/films/eng.joining.bonding.en.vtt"
       }
+    },
+    "eng.joining.rivets": {
+      "poster": "src/content/courses/films/eng.joining.rivets.jpg",
+      "nl": {
+        "dur": 149.6,
+        "bytes": 1968581,
+        "scenes": [
+          0,
+          36.21,
+          69.22
+        ],
+        "vtt": "src/content/courses/films/eng.joining.rivets.nl.vtt"
+      },
+      "en": {
+        "dur": 158.9,
+        "bytes": 2042569,
+        "scenes": [
+          0,
+          39.86,
+          72.84
+        ],
+        "vtt": "src/content/courses/films/eng.joining.rivets.en.vtt"
+      }
     }
   }
 }

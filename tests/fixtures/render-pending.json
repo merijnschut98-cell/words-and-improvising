@@ -6,7 +6,6 @@
     "eng.joining.arc",
     "eng.joining.fixturing",
     "eng.joining.metallurgy",
-    "eng.joining.rivets",
     "eng.joining.weldcell",
     "eng.lines.buffers",
     "eng.lines.errors",
