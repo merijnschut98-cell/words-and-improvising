@@ -1355,12 +1355,12 @@ export default {
   },
   'eng.transformers/transformer': {
     2: {
-      nl: 'Op Werkkennis kijk je in een transformatorstation. Je rekent met stroom aan de laagspanningskant en met belasting als percentage. Straks kun je beantwoorden welke stroom bij het vermogen hoort en wanneer een transformator vol zit.',
-      en: 'At Working knowledge you look inside a transformer station. You calculate with current on the low-voltage side and with load as a percentage. By the end you can answer which current goes with the power and when a transformer is full.',
+      nl: 'Op Werkkennis kijk je in een transformatorstation. Je ziet wat erin staat, waarom een grotere transformator een grotere kortsluitstroom geeft en hoe je op de avondpiek dimensioneert. Straks kun je uitleggen welke stroom bij het vermogen hoort en wanneer een transformator vol zit.',
+      en: 'At Working knowledge you look inside a transformer station. You see what is in it, why a bigger transformer gives a bigger fault current and how you size on the evening peak. By the end you can explain which current goes with the power and when a transformer is full.',
     },
     3: {
-      nl: 'Met Gevorderd reken je met verliezen. Je weegt wat nullast en belast verlies per jaar kosten en wat een zuinige keuze oplevert. Aan het eind kun je uitleggen wat een kilowatt verlies waard is over de levensduur.',
-      en: 'From Advanced on, you calculate with losses. You weigh what no-load and load losses cost per year and what a thrifty choice returns. Once you finish, you can explain what a kilowatt of loss is worth over the lifetime.',
+      nl: 'Met Gevorderd weeg je verliezen. Je ziet wat nullast en belast verlies per jaar kosten en wat een zuinige keuze oplevert. Aan het eind kun je uitleggen wat een kilowatt verlies waard is over de levensduur.',
+      en: 'From Advanced on, you weigh losses. You see what no-load and load losses cost per year and what a thrifty choice returns. Once you finish, you can explain what a kilowatt of loss is worth over the lifetime.',
     },
     4: {
       nl: 'Nu je Expert opent, houdt een senior de spanning binnen de band. Het gaat om zonnepanelen die spanning laten stijgen en om een regelaar onder belasting. Dan kun je beoordelen of een transformator de spanning nog aankan.',

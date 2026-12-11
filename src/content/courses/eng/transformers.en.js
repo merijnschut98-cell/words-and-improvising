@@ -16,26 +16,61 @@ export default {
           why: 'Three-phase current = power / (1.73 × voltage): 630,000 / (1.73 × 400) ≈ 909 A. On the 10 kV side it is only about 36 A.',
         },
       ],
-      teach: [
-        'A transformer changes one AC voltage into another. It has two coils of wire, the windings, of copper or aluminium, around an iron core. Alternating current in the first winding makes a changing magnetic field in the core, which induces a voltage in the second winding.\n\nThe turns ratio, the number of turns on one winding divided by the number on the other, sets the voltage ratio. Power stays almost the same, so on a 10 kV/400 V transformer voltage goes down 25 times and current up 25 times.',
-        'Transformers are rated in kVA, kilovolt-ampere: voltage times current. A secondary substation, the small station that steps the 10 kV medium-voltage (MV) grid down to 400 V low voltage (LV) for a few streets, typically has 250, 400 or 630 kVA. A substation transformer from 150 kV to 10 or 20 kV is usually several tens of MVA.\n\nFor three-phase: current = power / (1.73 × voltage). So 400 kVA at 400 V is about 577 A; at 10 kV about 23 A.',
-        'Losses are small but never stop. No-load losses are lost in the iron core as soon as the transformer is energised, day and night, even when nobody uses power. Load losses are lost in the windings and grow with the load squared: at half load, a quarter.\n\nA new 630 kVA unit may lose at most 0.54 kW at no load and 4.6 kW at full load, about 99% efficient. Across thousands of stations that adds up, so EU ecodesign rules cap these losses (see the losses lesson).',
-        'Most distribution transformers hold mineral oil, which insulates and carries heat away. Cooling class ONAN means oil natural, air natural: warm oil rises, cools in the fins and sinks again, without pumps or fans.\n\nOn site you hear a steady 100 Hz hum, twice the grid frequency. Nameplate code Dyn5 means: 10 kV coils in delta (each between two phases), 400 V coils in star (each from a phase to a shared neutral, so 230 V). So the turns ratio per coil is 10,000 / 230 ≈ 43, not 25.',
-        'A tap changer switches between taps, extra connection points on the winding, to change the ratio in steps of usually 2.5%, often over five positions. On a secondary substation transformer it may only be moved with the transformer switched off. Substation transformers have an on-load tap changer that regulates the MV voltage automatically, under load.\n\nTypical failures: a tap left in the wrong position for years, overheating from overload, moisture in the oil. A sharp question: “What tap position is it on, and when was that last checked?”',
+      parts: [
+        {
+          id: 'ratio',
+          title: 'Windings and the turns ratio',
+          film: true,
+          teach: [
+            'A transformer changes one AC voltage into another. It has two coils of wire, the windings, of copper or aluminium, around an iron core. Alternating current in the first winding makes a changing magnetic field in the core, which induces a voltage in the second winding.\n\nThe turns ratio, the number of turns on one winding divided by the number on the other, sets the voltage ratio. Power stays almost the same, so on a 10 kV/400 V transformer voltage goes down 25 times and current up 25 times.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'rating',
+          title: 'Why kVA, and what current',
+          teach: [
+            'Transformers are rated in kVA, kilovolt-ampere: voltage times current. A secondary substation, the small station that steps the 10 kV medium-voltage (MV) grid down to 400 V low voltage (LV) for a few streets, has 250, 400 or 630 kVA. A substation transformer from 150 kV to 10 or 20 kV is several tens of MVA.\n\nPower stays the same, so low voltage means large current: 400 kVA is about 577 A at 400 V but only 23 A at 10 kV. Hence thick LV cables.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'losses',
+          title: 'Losses that never stop',
+          teach: [
+            'Losses are small but never stop. No-load losses are lost in the iron core as soon as the transformer is energised, day and night, even when nobody uses power. Load losses are lost in the windings and grow with the load squared: at half load, a quarter.\n\nA new 630 kVA unit may lose at most 0.54 kW at no load and 4.6 kW at full load, about 99% efficient. Across thousands of stations that adds up, so EU ecodesign rules cap these losses (see the losses lesson).',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'nameplate',
+          title: 'Oil, cooling and the nameplate',
+          teach: [
+            'Most distribution transformers hold mineral oil, which insulates and carries heat away. Cooling class ONAN means oil natural, air natural: warm oil rises, cools in the fins and sinks again, without pumps or fans.\n\nOn site you hear a steady 100 Hz hum, twice the grid frequency. Nameplate code Dyn5 means: 10 kV coils in delta (each between two phases), 400 V coils in star (each from a phase to a shared neutral, so 230 V). So the turns ratio per coil is 10,000 / 230 ≈ 43, not 25.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'taps',
+          title: 'The tap changer',
+          teach: [
+            'A tap changer switches between taps, extra connection points on the winding, to change the ratio in steps of usually 2.5%, often over five positions. On a secondary substation transformer it may only be moved with the transformer switched off. Substation transformers have an on-load tap changer that regulates the MV voltage automatically, under load.\n\nTypical failures: a tap left in the wrong position for years, overheating from overload, moisture in the oil. A sharp question: “What tap position is it on, and when was that last checked?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A 400 kVA secondary substation in a street full of solar panels. On sunny days, the voltage at the end of the LV cables reaches 252 V, close to the 253 V limit (230 V + 10%), and inverters, the boxes that turn solar DC into AC, start dropping out. The tap changer is in the middle position.\n\nThe engineer moves it one step, 2.5%: the LV voltage drops by about 6 V (2.5% of 230 V), to around 246 V at the end of the cables. To do this, the transformer must be switched off for a few minutes, so all customers on the station get a planned short outage and a letter in advance.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A 400 kVA secondary substation in a street full of solar panels. On sunny days, the voltage at the end of the LV cables reaches 252 V, close to the 253 V limit (230 V + 10%), and inverters, the boxes that turn solar DC into AC, start dropping out. The tap changer is in the middle position.\n\nThe engineer moves it one step, 2.5%: the LV voltage drops by about 6 V (2.5% of 230 V), to around 246 V at the end of the cables. To do this, the transformer must be switched off for a few minutes, so all customers on the station get a planned short outage and a letter in advance.',
-      },
       said: 'What engineers say: “Put that transformer one tap lower. With all those panels it’s running high in the summer.”',
       recall: [
         {
-          q: 'A 400 kVA three-phase transformer at 400 V. What is the full-load current on the LV side, in amperes?',
-          number: 577,
-          tolerance: 10,
-          unit: 'A',
-          hint: 'Divide the power in VA by 1.73 times the voltage in volts.',
-          why: '400,000 / (1.73 × 400) ≈ 577 A.',
+          q: 'A transformer steps 10 kV down to 400 V and runs at full load. How do the currents on its two sides compare?',
+          options: ['The 400 V side carries about 25 times the current of the 10 kV side', 'Both sides carry the same current, the voltage differs', 'The 10 kV side carries about 25 times the current of the 400 V side', 'The 400 V side carries about 625 times the current, because the ratio is squared'],
+          answer: 'The 400 V side carries about 25 times the current of the 10 kV side',
+          hint: 'Power stays almost the same, so a lower voltage means a proportionally higher current.',
+          why: 'Power stays almost the same, so a voltage 25 times lower means a current about 25 times higher: roughly 577 A at 400 V for a 400 kVA unit, against about 23 A at 10 kV.',
         },
         {
           q: 'A transformer steps 20 kV down to 400 V. Assume both windings are connected the same way, so the turns ratio equals the voltage ratio. How many times more turns does the 20 kV winding have than the 400 V winding?',
@@ -56,6 +91,34 @@ export default {
           options: ['Unchanged, like the no-load losses', 'Half, in step with the load', 'A quarter of the full-load value', 'Twice as high, from extra heat'],
           answer: 'A quarter of the full-load value',
           why: 'Load losses scale with load squared: 0.5² = 0.25. The no-load losses stay the same.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Dyn5', 'MV side in delta, LV side in star with a neutral'],
+            ['No-load losses', 'Lost in the core as long as the transformer is energised'],
+            ['Load losses', 'Lost in the windings, growing with the load squared'],
+            ['Tap changer', 'Steps the turns ratio, usually 2.5% at a time'],
+          ],
+          why: 'Dyn5 says how the coils are connected. The no-load losses run all year, the load losses follow the load squared, and the tap changer corrects the voltage in small steps.',
+        },
+        {
+          q: 'Which statements about a 10 kV/400 V distribution transformer are true? Tick all that apply.',
+          kind: 'all',
+          options: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'It hums at 100 Hz, twice the grid frequency', 'Its core stops losing energy when nobody uses power', 'Its core is made of copper, not iron'],
+          answers: ['The current on the 400 V side is much larger than on the 10 kV side', 'The power it delivers is almost the same as the power it takes in', 'It hums at 100 Hz, twice the grid frequency'],
+          why: 'Power stays almost the same, so the lower voltage carries the larger current, and the hum sits at twice the grid frequency. The core keeps losing energy as long as the transformer is energised, and its rating is in kVA, voltage times current.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Customers at the end of a long LV cable report low voltage on winter evenings. The station’s off-load tap is in the middle position. What is the best first step?',
+          kind: 'best',
+          options: ['Measure the winter voltage at the far end, then plan one tap step up with notice to the customers on the station', 'Move the tap one step now: it is a two-minute job and customers will not notice', 'Replace the transformer by the next larger size, so the voltage rises', 'Ask the customers to use less power on winter evenings'],
+          answer: 'Measure the winter voltage at the far end, then plan one tap step up with notice to the customers on the station',
+          close: 'Move the tap one step now: it is a two-minute job and customers will not notice',
+          why: 'An off-load tap can only be moved with the transformer switched off, so every customer on the station gets a short planned outage. Measure first, so the step up does not cause a summer problem, and plan the work with notice.',
         },
       ],
       situation: {
@@ -90,26 +153,60 @@ export default {
           why: '180 × 3 = 540 kVA. A 400 kVA unit would run at 135%; 630 kVA runs at about 86% and leaves some room. 1,000 kVA is more than needed.',
         },
       ],
-      teach: [
-        'A secondary substation is the small building or kiosk where the 10 kV MV ring is stepped down to 400 V for a few streets. Inside are three parts: the MV switchgear, usually a ring main unit with two ring panels and a transformer panel (see Switchgear and protection); the transformer; and the LV rack, the frame with a fuse for each outgoing street cable.\n\nDutch operators have tens of thousands of them, mostly 400 or 630 kVA, and more and more 1,000 kVA.',
-        'Sizing starts from the evening peak, not from the sum of all main fuses: homes do not peak together (simultaneity, see The electricity grid). Planners use a peak per home after that correction, say 1.5 to 2 kVA for a home with a gas boiler, more with a heat pump or electric car.\n\n150 homes at 2 kVA need 300 kVA: 400 kVA fits. With heat pumps the same street at 3.5 kVA needs 525 kVA. That is why standard stations get 630 kVA where 400 would do.',
-        'The nameplate shows the short-circuit impedance, uk: the voltage, as a share of rated voltage, that drives full-load current through the transformer with its LV side shorted. Typical values are 4% up to 630 kVA and 6% for larger units. It limits the fault current on the LV side to roughly rated current divided by uk.\n\nA 630 kVA unit at 4% gives about 909 / 0.04 ≈ 23 kA at its terminals, before any cable resistance. The LV rack and fuses must be able to interrupt that.',
-        'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match.\n\nOn site you see a grey kiosk, louvres for airflow and often a box that measures the load: station monitoring.',
-        'Typical failures: a kiosk too hot in summer because the louvres are blocked, an LV fuse that blows on a cold evening because the station is too small, water in the cable basement. Experts argue whether to go to bigger units everywhere, or to more, smaller stations closer to the homes: shorter LV cables mean less voltage drop.\n\nA sharp question: “What was this station’s peak last winter, as a share of its rating?”',
+      parts: [
+        {
+          id: 'kiosk',
+          title: 'What is inside the kiosk',
+          teach: [
+            'A secondary substation is the small building or kiosk where the 10 kV MV ring is stepped down to 400 V for a few streets. Inside are three parts: the MV switchgear, usually a ring main unit with two ring panels and a transformer panel (see Switchgear and protection); the transformer; and the LV rack, the frame with a fuse for each outgoing street cable.\n\nDutch operators have tens of thousands of them, mostly 400 or 630 kVA, and more and more 1,000 kVA.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sizing',
+          title: 'Sizing on the evening peak',
+          teach: [
+            'Sizing starts from the evening peak, not from the sum of all main fuses: homes do not peak together (simultaneity, see The electricity grid). Planners use a peak per home after that correction, say 1.5 to 2 kVA for a home with a gas boiler, more with a heat pump or electric car.\n\n150 homes at 2 kVA need 300 kVA: 400 kVA fits. With heat pumps the same street at 3.5 kVA needs 525 kVA. That is why standard stations get 630 kVA where 400 would do.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A new street of 220 homes with heat pumps and charging points is planned. The planner uses about 2.5 kVA per home after simultaneity: 220 × 2.5 = 550 kVA. A 400 kVA unit would run at about 138% on cold evenings; a 630 kVA unit at about 87%, so the standard 630 kVA station is chosen.\n\nRated LV current is about 909 A, spread over six street cables. With uk = 4%, the fault current at the LV rack is about 23 kA, so the rack and fuses are checked for that.',
+          },
+          ask: ['r3', 'r0', 'c0'],
+        },
+        {
+          id: 'impedance',
+          title: 'Short-circuit impedance',
+          teach: [
+            'The nameplate shows the short-circuit impedance, uk: the voltage, as a share of rated voltage, that drives full-load current through the transformer with its LV side shorted. Typical values are 4% up to 630 kVA and 6% above. It limits the LV fault current to roughly rated current divided by uk: at 4%, about 25 times rated current.\n\nA 630 kVA unit at 4% gives some 23 kA at its terminals, before any cable resistance. The LV rack and fuses must be able to interrupt that.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'vector',
+          title: 'Vector group and parallel running',
+          teach: [
+            'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match.\n\nOn site you see a grey kiosk, louvres for airflow and often a box that measures the load: station monitoring.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'trouble',
+          title: 'Typical trouble and sharp questions',
+          teach: [
+            'Typical failures: a kiosk too hot in summer because the louvres are blocked, an LV fuse that blows on a cold evening because the station is too small, water in the cable basement. Experts argue whether to go to bigger units everywhere, or to more, smaller stations closer to the homes: shorter LV cables mean less voltage drop.\n\nA sharp question: “What was this station’s peak last winter, as a share of its rating?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A new street of 220 homes with heat pumps and charging points is planned. The planner uses about 2.5 kVA per home after simultaneity: 220 × 2.5 = 550 kVA. A 400 kVA unit would run at about 138% on cold evenings; a 630 kVA unit at about 87%, so the standard 630 kVA station is chosen.\n\nRated LV current is 630,000 / (1.73 × 400) ≈ 909 A, spread over six street cables. With uk = 4%, the fault current at the LV rack is about 909 / 0.04 ≈ 23 kA, so the rack and fuses are checked for that.',
-      },
       said: 'What engineers say: “Put a 630 in, Dyn5, four percent. The LV rack takes six cables.”',
       recall: [
         {
-          q: 'A 1,000 kVA transformer at 400 V, three-phase. What is its full-load current on the LV side, in amperes?',
-          number: 1443,
-          tolerance: 15,
-          unit: 'A',
-          hint: 'Divide the power in VA by 1.73 times the voltage in volts.',
-          why: '1,000,000 / (1.73 × 400) ≈ 1,443 A, more than twice that of a 400 kVA unit.',
+          q: 'A station gets a 1,000 kVA transformer instead of a 400 kVA one, both at 400 V. What changes for the LV rack?',
+          options: ['Its rated LV current is about two and a half times higher, so cables and fuses must carry more', 'Nothing, because the rack is chosen on the MV side', 'The LV voltage is two and a half times higher', 'The rack carries less current, since the power is shared by more street cables'],
+          answer: 'Its rated LV current is about two and a half times higher, so cables and fuses must carry more',
+          hint: 'Same voltage, more power: the current rises in step with the power.',
+          why: 'At the same voltage the current follows the power: 1,000 kVA gives about 1,440 A on the LV side, more than twice that of a 400 kVA unit (about 577 A).',
         },
         {
           q: 'The 400 kVA transformer of a station is replaced by a 630 kVA unit, both at 4% short-circuit impedance. What happens to the fault current at its LV terminals?',
@@ -128,6 +225,37 @@ export default {
           options: ['Because a home does not use more than 1 kVA', 'Because the main fuses are oversized by law', 'Because the transformer can run at 200% for days', 'Because homes do not all peak at the same moment'],
           answer: 'Because homes do not all peak at the same moment',
           why: 'The station sees the combined peak, which is far below the sum of what each home could draw.',
+        },
+        {
+          q: 'Match each part of a secondary substation to its job.',
+          kind: 'match',
+          pairs: [
+            ['Ring main unit', 'Switches the MV ring and feeds the transformer'],
+            ['Transformer', 'Steps 10 kV down to 400 V'],
+            ['LV rack', 'Holds a fuse for each outgoing street cable'],
+            ['Louvres', 'Let air through to cool the kiosk'],
+          ],
+          why: 'A secondary substation is three parts in a kiosk: MV switchgear, transformer and LV rack. The louvres keep the kiosk from overheating, which is why blocked ones are a typical failure.',
+        },
+        {
+          q: 'Which of these point to a station in trouble? Tick all that apply.',
+          kind: 'all',
+          options: ['Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small', 'A steady 100 Hz hum from the transformer', 'A grey kiosk with louvres on the street corner'],
+          answers: ['Louvres that are blocked, so the kiosk overheats in summer', 'LV fuses that blow on cold evenings because the station is too small'],
+          why: 'Blocked louvres and a station that is too small are typical failures. The 100 Hz hum and the grey kiosk with louvres are just what a working station looks and sounds like.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of sizing a new station in order.',
+          kind: 'order',
+          items: [
+            'Estimate the peak per home after simultaneity',
+            'Multiply by the number of homes',
+            'Compare the result with the standard sizes of 400 and 630 kVA',
+            'Pick the size that leaves room, then check the fault current at the LV rack',
+          ],
+          why: 'You size on the combined evening peak, not on the sum of the main fuses. Then you pick a standard unit with some spare room and check that the LV rack can handle the fault current of that size.',
         },
       ],
       situation: {
@@ -160,28 +288,62 @@ export default {
           why: 'At 25% load the load losses are 0.25² = 6% of their full-load value: about 0.3 kW for a Tier 2 unit, against 0.54 kW of no-load losses all year.',
         },
       ],
-      teach: [
-        'How a transformer works showed two kinds of loss. No-load losses run 8,760 hours a year whatever the load. Load losses grow with the load squared. Many secondary substation transformers average only 20 to 35% of their rating, so over a year their no-load losses often equal or exceed their load losses.\n\nEfficiency peaks where the two are equal: at a load of √(P0 / Pk), with P0 the no-load and Pk the full-load losses. For a Tier 2 630 kVA unit that is √(0.54 / 4.6) ≈ 34%.',
-        'Because Europe has millions of these units, the EU caps their losses. The Ecodesign Regulation for transformers, (EU) 548/2014, amended by 2019/1783, set limits in two steps: Tier 1 from July 2015 and Tier 2 from July 2021.\n\nFor a 630 kVA distribution transformer up to 24 kV, Tier 2 allows at most 540 W no-load and 4,600 W load losses; Tier 1 allowed 600 W and 6,500 W. The amendment added exceptions, for example where a Tier 2 unit would not fit an existing station at reasonable cost.',
-        'Buyers go beyond the legal limit by putting a price on each kilowatt of loss: loss capitalisation. Offers are compared on total cost = price + A × P0 + B × Pk, with A and B in euros per kW. A is the value today of a kilowatt lost all year for the whole life. B is smaller, because load losses only run in full at full load: roughly A times the average load squared.\n\nPresent value and discount rate are explained in Cost engineering.',
-        'With A at about €10,000 to €14,000 per kW (energy at €0.06 to €0.08 per kWh over 40 years at 4%), saving 300 W of no-load loss is worth €3,000 to €4,000: often more than the extra price of a better core.\n\nAn amorphous core, made of a thin glassy metal ribbon instead of grain-oriented steel, can cut no-load losses by more than half. It costs more, is heavier and somewhat noisier. Experts disagree on how far below Tier 2 it pays to go.',
-        'Typical failures: an award on purchase price alone, an A value nobody has updated since energy was cheap, or B set as high as A, which overvalues load losses. The grid operator buys the energy for its own grid losses, and that cost ends up in the regulated tariffs.\n\nA sharp question: “Which A and B do we use, what energy price and average load are they based on, and when did we last check them?”',
+      parts: [
+        {
+          id: 'balance',
+          title: 'No-load against load losses',
+          teach: [
+            'How a transformer works showed two kinds of loss. No-load losses run 8,760 hours a year whatever the load. Load losses grow with the load squared. Many secondary substation transformers average only 20 to 35% of their rating, so over a year their no-load losses often equal or exceed their load losses.\n\nEfficiency peaks where the two are equal. For a Tier 2 630 kVA unit that is at roughly a third of its rating.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ecodesign',
+          title: 'The Ecodesign limits',
+          teach: [
+            'Because Europe has millions of these units, the EU caps their losses. The Ecodesign Regulation for transformers, (EU) 548/2014, amended by 2019/1783, set limits in two steps: Tier 1 from July 2015 and Tier 2 from July 2021.\n\nFor a 630 kVA distribution transformer up to 24 kV, Tier 2 allows at most 540 W no-load and 4,600 W load losses; Tier 1 allowed 600 W and 6,500 W. The amendment added exceptions, for example where a Tier 2 unit would not fit an existing station at reasonable cost.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'capital',
+          title: 'Putting a price on losses',
+          teach: [
+            'Buyers go beyond the legal limit by putting a price on each kilowatt of loss: loss capitalisation. Offers are compared on total cost = price + A × P0 + B × Pk, with A and B in euros per kW. A is the value today of a kilowatt lost all year for the whole life. B is smaller, because load losses only run in full at full load: roughly A times the average load squared.\n\nPresent value and discount rate are explained in Cost engineering.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'amorphous',
+          title: 'What a saved kilowatt is worth',
+          teach: [
+            'With A at about €10,000 to €14,000 per kW (energy at €0.06 to €0.08 per kWh over 40 years at 4%), saving 300 W of no-load loss is worth €3,000 to €4,000: often more than the extra price of a better core.\n\nAn amorphous core, made of a thin glassy metal ribbon instead of grain-oriented steel, can cut no-load losses by more than half. It costs more, is heavier and somewhat noisier. Experts disagree on how far below Tier 2 it pays to go.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Two offers for a 630 kVA unit, both meeting Tier 2, both with 4.6 kW of load losses. Offer X: €14,000, no-load loss 0.54 kW (grain-oriented steel core). Offer Y: €16,500, no-load loss 0.25 kW (amorphous core). The operator uses A = €12,000 per kW and B = €2,000 per kW.',
+            ask: 'Which offer has the lower total cost, and does that change if energy prices halve, halving A and B?',
+            reveal: 'Total cost = price + A × P0 + B × Pk. With these values X comes to about €29,700 and Y to about €28,700, so Y wins by about €1,000: the extra €2,500 for the amorphous core is paid back by the lower no-load loss.\n\nWith A = €6,000 and B = €1,000, X comes to about €21,800 and Y to about €22,600. Now X wins. The choice hangs on the energy price, so test the ranking both ways.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'tenders',
+          title: 'Where tenders go wrong',
+          teach: [
+            'Typical failures: an award on purchase price alone, an A value nobody has updated since energy was cheap, or B set as high as A, which overvalues load losses. The grid operator buys the energy for its own grid losses, and that cost ends up in the regulated tariffs.\n\nA sharp question: “Which A and B do we use, what energy price and average load are they based on, and when did we last check them?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Two offers for a 630 kVA unit, both meeting Tier 2, both with 4.6 kW of load losses. Offer X: €14,000, no-load loss 0.54 kW (grain-oriented steel core). Offer Y: €16,500, no-load loss 0.25 kW (amorphous core). The operator uses A = €12,000 per kW and B = €2,000 per kW.',
-        ask: 'Which offer has the lower total cost, and does that change if energy prices halve, halving A and B?',
-        reveal: 'Total cost = price + A × P0 + B × Pk. X: 14,000 + 12,000 × 0.54 + 2,000 × 4.6 = 14,000 + 6,480 + 9,200 = €29,680. Y: 16,500 + 3,000 + 9,200 = €28,700. Y wins by about €1,000.\n\nWith A = €6,000 and B = €1,000: X = 14,000 + 3,240 + 4,600 = €21,840; Y = 16,500 + 1,500 + 4,600 = €22,600. Now X wins. The choice hangs on the energy price, so test the ranking both ways.',
-      },
       said: 'What engineers say: “On price alone the steel core wins. Put the losses in at our A and B and the amorphous one comes out cheaper.”',
       recall: [
         {
-          q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. How much energy does it lose in its core over one year of 8,760 hours, in kWh?',
-          number: 3390,
-          tolerance: 20,
-          unit: 'kWh',
-          hint: 'No-load losses run all year: multiply the loss in kW by the hours in a year.',
-          why: '0.387 × 8,760 ≈ 3,390 kWh, whatever the load.',
+          q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. Which statement about its yearly core loss is right?',
+          options: ['It is several thousand kWh, because the core loses energy 8,760 hours a year', 'It is a few hundred kWh, about one hour of the loss', 'It is zero in a station that carries no load', 'It halves in summer, when the load is lower'],
+          answer: 'It is several thousand kWh, because the core loses energy 8,760 hours a year',
+          hint: 'The core loses energy as long as the transformer is energised.',
+          why: 'No-load losses run 8,760 hours a year, whatever the load: 0.387 kW gives about 3,390 kWh a year.',
         },
         {
           q: 'The load current of a transformer doubles. What happens to its losses?',
@@ -200,6 +362,24 @@ export default {
           options: ['Tier 2 of the Ecodesign Regulation', 'Tier 1 of the Ecodesign Regulation', 'No limit, but a mandatory efficiency label', 'The operator’s own A and B values'],
           answer: 'Tier 2 of the Ecodesign Regulation',
           why: 'Tier 2 of Regulation 548/2014 (amended by 2019/1783) applies from 1 July 2021: for 630 kVA at most 540 W no-load and 4,600 W load losses.',
+        },
+        {
+          q: 'Put the steps of comparing two transformer offers in order.',
+          kind: 'order',
+          items: [
+            'Check that both offers meet the Tier 2 limits',
+            'Price the no-load loss with A and the load loss with B',
+            'Add both to the purchase price to get the total cost',
+            'Test the ranking again at a lower energy price',
+          ],
+          why: 'Tier 2 is the floor. The comparison is the price plus the capitalised losses, and because A and B depend on the energy price you test the ranking both ways.',
+        },
+        {
+          q: 'Which of these are typical mistakes when offers for transformers are compared? Tick all that apply.',
+          kind: 'all',
+          options: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much', 'Pricing the no-load loss over the 8,760 hours of a year', 'Testing the ranking at a second energy price'],
+          answers: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
+          why: 'A price-only award, an old A value and a B as high as A are the typical mistakes. Pricing the no-load loss over the whole year is correct, and testing the ranking at a second energy price is good practice.',
         },
       ],
       situation: {
@@ -232,28 +412,62 @@ export default {
           why: 'Current flowing from the homes back to the station raises the voltage along the cable by current × resistance; the far end gets the highest voltage.',
         },
       ],
-      teach: [
-        'Customers must get a voltage within the voltage band: 230 V ±10%, so 207 to 253 V (EN 50160; the basics are in The electricity grid). Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers are set to send out a bit more than 230 V, often about 240 V at no load.',
-        'An off-load tap changer moves that setting in 2.5% steps, about 6 V. When winter drop and summer rise are both large, one fixed setting may no longer fit: lower it for summer and the winter evening falls below 207 V.\n\nA regulated distribution transformer has an on-load tap changer of its own, often with electronic or vacuum switching, and adjusts the LV voltage automatically, several times a day. It costs more and adds parts that can fail. Dutch operators have run pilots and first series.',
-        'Inverters can help. With Q(U) control, an inverter absorbs reactive power, the part of AC current that swings back and forth without delivering energy, when the voltage gets high. That lowers the voltage through the reactance of the grid.\n\nThe catch: LV cables are mostly resistance, so reactive power helps much less there than on MV lines, and it adds current and losses. Many inverters simply switch off when the voltage stays above 253 V, which the customer sees as lost yield.',
-        'The options compete: a heavier or extra LV cable, a new station closer to the homes (shorter cables), a regulated transformer, inverter settings, or batteries. Each fixes a different part. Cable work lowers the resistance; a new station halves the distance; a regulated transformer moves the whole level but cannot fix a big difference between two cables on the same station.\n\nExperts argue whether regulated transformers are a cheap bridge or a costly detour before cable work that comes anyway.',
-        'Typical failures: a complaint about tripping inverters answered with a tap change that later causes low voltage in winter; measurements only at the station, not at the far end; one phase full of panels while the others are not.\n\nA sharp question: “What are the highest and lowest voltages at the far end, measured over a whole year, and on which phase?”',
+      parts: [
+        {
+          id: 'band',
+          title: 'The band and the voltage rise',
+          teach: [
+            'Customers must get a voltage within the voltage band: 230 V ±10%, so 207 to 253 V (EN 50160; the basics are in The electricity grid). Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers are set to send out a bit more than 230 V, often about 240 V at no load.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'taps',
+          title: 'Tap steps and regulated units',
+          teach: [
+            'An off-load tap changer moves that setting in 2.5% steps, about 6 V. When winter drop and summer rise are both large, one fixed setting may no longer fit: lower it for summer and the winter evening falls below 207 V.\n\nA regulated distribution transformer has an on-load tap changer of its own, often with electronic or vacuum switching, and adjusts the LV voltage automatically, several times a day. It costs more and adds parts that can fail. Dutch operators have run pilots and first series.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'inverters',
+          title: 'What inverters can do',
+          teach: [
+            'Inverters can help. With Q(U) control, an inverter absorbs reactive power, the part of AC current that swings back and forth without delivering energy, when the voltage gets high. That lowers the voltage through the reactance of the grid.\n\nThe catch: LV cables are mostly resistance, so reactive power helps much less there than on MV lines, and it adds current and losses. Many inverters simply switch off when the voltage stays above 253 V, which the customer sees as lost yield.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'remedies',
+          title: 'Competing remedies',
+          teach: [
+            'The options compete: a heavier or extra LV cable, a new station closer to the homes (shorter cables), a regulated transformer, inverter settings, or batteries. Each fixes a different part. Cable work lowers the resistance; a new station halves the distance; a regulated transformer moves the whole level but cannot fix a big difference between two cables on the same station.\n\nExperts argue whether regulated transformers are a cheap bridge or a costly detour before cable work that comes anyway.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'field',
+          title: 'Measure before you change a tap',
+          teach: [
+            'Typical failures: a complaint about tripping inverters answered with a tap change that later causes low voltage in winter; measurements only at the station, not at the far end; one phase full of panels while the others are not.\n\nA sharp question: “What are the highest and lowest voltages at the far end, measured over a whole year, and on which phase?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A 630 kVA station feeds six LV cables. The transformer sends out 240 V with the tap in the middle. On a winter evening the longest cable drops 20 V towards its end; on a sunny June afternoon it rises 14 V. The band is 207 to 253 V; one tap step is about 6 V. The operator expects the winter drop on that cable to grow to 30 V once heat pumps arrive.',
+            ask: 'Does one tap step down solve the summer problem now, and does it still work after the heat pumps arrive?',
+            reveal: 'Now: in summer the end of the cable reaches 254 V, just above 253 V. One step down gives about 248 V in summer and 214 V in winter: both inside the band, so yes, for now.\n\nWith heat pumps the winter value falls to about 204 V, below 207 V, while stepping back up brings the summer problem back. The fixed tap is stuck between the two limits. Real options: a heavier cable or an extra station for that long cable, or a regulated transformer if the other cables show the same pattern.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 630 kVA station feeds six LV cables. The transformer sends out 240 V with the tap in the middle. On a winter evening the longest cable drops 20 V towards its end; on a sunny June afternoon it rises 14 V. The band is 207 to 253 V; one tap step is about 6 V. The operator expects the winter drop on that cable to grow to 30 V once heat pumps arrive.',
-        ask: 'Does one tap step down solve the summer problem now, and does it still work after the heat pumps arrive?',
-        reveal: 'Now: summer 240 + 14 = 254 V, just above 253 V. One step down: 234 + 14 = 248 V in summer and 234 − 20 = 214 V in winter. Both inside the band, so yes, for now.\n\nWith heat pumps: 234 − 30 = 204 V in winter, below 207 V, while stepping back up brings the summer problem back. The fixed tap is stuck between the two limits. Real options: a heavier cable or an extra station for that long cable, or a regulated transformer if the other cables show the same pattern.',
-      },
       said: 'What engineers say: “There’s no tap position left that works in both January and June. That cable needs work, or the station needs a regulated transformer.”',
       recall: [
         {
-          q: 'An LV cable section has a resistance of 0.03 Ω per conductor. Solar panels push 120 A back through it, balanced over the phases so the neutral carries no current. Roughly how much does the voltage rise over that section, in volts?',
-          number: 3.6,
-          tolerance: 0.2,
-          unit: 'V',
-          hint: 'The voltage change over a conductor is the current times its resistance.',
-          why: '120 × 0.03 = 3.6 V on each phase.',
+          q: 'Which two things set how much the voltage changes over a stretch of LV cable?',
+          options: ['The current and the resistance of the stretch', 'The transformer rating and the number of taps', 'The age of the cable and the type of insulation', 'The number of homes and the type of inverter'],
+          answer: 'The current and the resistance of the stretch',
+          hint: 'Think of current times resistance.',
+          why: 'The voltage change along a conductor is current times resistance: more current, or a longer and thinner cable, gives a bigger drop or rise.',
         },
         {
           q: 'To stop the summer voltage rise, the off-load tap changer of a station is set one step lower. What is the risk?',
@@ -272,6 +486,30 @@ export default {
           options: ['A summer voltage rise on the whole station', 'A winter voltage drop on the whole station', 'One long cable too high while the others are fine', 'A daily swing between summer rise and winter drop'],
           answer: 'One long cable too high while the others are fine',
           why: 'It moves the voltage of the whole station up or down; a difference between cables needs cable work or a new station.',
+        },
+        {
+          q: 'Match each remedy to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Heavier or extra LV cable', 'Lowers the resistance of the route'],
+            ['New station closer to the homes', 'Halves the distance, so shorter cables'],
+            ['Regulated transformer', 'Moves the voltage of the whole station automatically'],
+            ['Q(U) inverter setting', 'Absorbs reactive power when the voltage rises'],
+          ],
+          why: 'Each remedy fixes a different part: cable work lowers the resistance, a new station shortens the distance, a regulated transformer moves the whole level, and Q(U) control lets the inverters help.',
+        },
+        {
+          q: 'Which statements about voltage along an LV cable are true? Tick all that apply.',
+          kind: 'all',
+          options: ['The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable', 'In summer the far end has the lowest voltage of the street', 'The voltage band is 230 V ±20%', 'Transformers send out about 230 V at no load, with no margin'],
+          answers: ['The voltage drops towards the end of the cable on a winter evening', 'Feed-in from solar panels raises the voltage along the cable'],
+          why: 'On a winter evening current flows to the homes and the voltage drops; on a sunny afternoon feed-in raises it. The band is 230 V ±10%, and transformers send out about 240 V at no load to leave room for the drop.',
+        },
+        {
+          q: 'Inverters trip on one street. Which measurement helps most before anyone changes a tap?',
+          options: ['The voltage at the far end of the cables over a whole year, per phase', 'The voltage at the station busbar on one sunny afternoon', 'The nameplate rating of the inverters', 'The yearly energy use of the street'],
+          answer: 'The voltage at the far end of the cables over a whole year, per phase',
+          why: 'The tap setting holds all year, so you need the highest and lowest voltage at the far end over a whole year, and on which phase, before you move it.',
         },
       ],
       situation: {

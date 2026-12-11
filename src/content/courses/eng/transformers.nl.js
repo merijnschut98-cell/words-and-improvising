@@ -16,26 +16,61 @@ export default {
           why: 'Driefasige stroom = vermogen / (1,73 × spanning): 630.000 / (1,73 × 400) ≈ 909 A. Aan de 10 kV-kant is het maar zo’n 36 A.',
         },
       ],
-      teach: [
-        'Een transformator zet de ene wisselspanning om in een andere. Hij heeft twee spoelen van draad, de wikkelingen (windings), van koper of aluminium, om een ijzeren kern. Wisselstroom in de eerste wikkeling maakt een wisselend magnetisch veld in de kern, dat een spanning opwekt in de tweede wikkeling.\n\nDe wikkelverhouding, het aantal windingen van de ene wikkeling gedeeld door dat van de andere, bepaalt de spanningsverhouding. Het vermogen blijft bijna gelijk, dus bij een 10 kV/400 V-transformator gaat de spanning 25 keer omlaag en de stroom 25 keer omhoog.',
-        'Het vermogen van een transformator staat in kVA, kilovoltampère: spanning maal stroom. Een netstation (secondary substation), het kleine station dat het middenspanningsnet (MS, 10 kV) omzet naar 400 V laagspanning (LS) voor een paar straten, heeft meestal 250, 400 of 630 kVA. Een transformator in een onderstation van 150 kV naar 10 of 20 kV is meestal tientallen MVA.\n\nBij driefasig: stroom = vermogen / (1,73 × spanning). Dus 400 kVA op 400 V is zo’n 577 A; op 10 kV zo’n 23 A.',
-        'De verliezen zijn klein, maar stoppen nooit. Nullastverliezen gaan verloren in de ijzeren kern zodra de transformator onder spanning staat, dag en nacht, ook als niemand stroom gebruikt. Belastingverliezen gaan verloren in de wikkelingen en groeien met het kwadraat van de belasting: bij halve last een kwart.\n\nEen nieuwe 630 kVA-transformator mag hoogstens 0,54 kW verliezen bij nullast en 4,6 kW bij vollast: een rendement (efficiency) van zo’n 99%. Over duizenden stations telt dat op, dus Europese ecodesign-regels begrenzen die verliezen (zie de les over verliezen).',
-        'De meeste distributietransformatoren bevatten minerale olie, die isoleert en warmte afvoert. Koelklasse ONAN betekent oil natural, air natural: warme olie stijgt op, koelt af in de koelribben (fins) en zakt weer, zonder pompen of ventilatoren.\n\nTer plaatse hoor je een brom van 100 Hz, twee keer de netfrequentie. Code Dyn5 op het typeplaatje betekent: 10 kV-spoelen in driehoek (elk tussen twee fasen), 400 V-spoelen in ster (elk van een fase naar een gezamenlijke nul, dus 230 V). Zo is de wikkelverhouding per spoel 10.000 / 230 ≈ 43, niet 25.',
-        'Een aftakschakelaar (tap changer) schakelt tussen aftakkingen, extra aansluitpunten op de wikkeling, om de verhouding te veranderen in stappen van meestal 2,5%, vaak over vijf standen. Bij een netstationtransformator mag dat alleen spanningsloos. Transformatoren in onderstations hebben een regelschakelaar die de MS-spanning automatisch regelt, onder belasting.\n\nTypische fouten: een aftakking die jaren verkeerd staat, oververhitting door overbelasting, vocht in de olie. Een scherpe vraag: “Op welke stand staat hij, en wanneer is dat voor het laatst gecontroleerd?”',
+      parts: [
+        {
+          id: 'ratio',
+          title: 'Wikkelingen en wikkelverhouding',
+          film: true,
+          teach: [
+            'Een transformator zet de ene wisselspanning om in een andere. Hij heeft twee spoelen van draad, de wikkelingen (windings), van koper of aluminium, om een ijzeren kern. Wisselstroom in de eerste wikkeling maakt een wisselend magnetisch veld in de kern, dat een spanning opwekt in de tweede wikkeling.\n\nDe wikkelverhouding, het aantal windingen van de ene wikkeling gedeeld door dat van de andere, bepaalt de spanningsverhouding. Het vermogen blijft bijna gelijk, dus bij een 10 kV/400 V-transformator gaat de spanning 25 keer omlaag en de stroom 25 keer omhoog.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'rating',
+          title: 'Waarom kVA, en welke stroom',
+          teach: [
+            'Het vermogen van een transformator staat in kVA, kilovoltampère: spanning maal stroom. Een netstation (secondary substation), het kleine station dat het middenspanningsnet (MS, 10 kV) omzet naar 400 V laagspanning (LS) voor een paar straten, heeft meestal 250, 400 of 630 kVA. Een transformator van 150 kV naar 10 of 20 kV is tientallen MVA.\n\nHet vermogen blijft gelijk, dus lage spanning betekent grote stroom: 400 kVA is zo’n 577 A op 400 V maar 23 A op 10 kV. Daarom dikke LS-kabels.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'losses',
+          title: 'Verliezen die nooit stoppen',
+          teach: [
+            'De verliezen zijn klein, maar stoppen nooit. Nullastverliezen gaan verloren in de ijzeren kern zodra de transformator onder spanning staat, dag en nacht, ook als niemand stroom gebruikt. Belastingverliezen gaan verloren in de wikkelingen en groeien met het kwadraat van de belasting: bij halve last een kwart.\n\nEen nieuwe 630 kVA-transformator mag hoogstens 0,54 kW verliezen bij nullast en 4,6 kW bij vollast: een rendement (efficiency) van zo’n 99%. Over duizenden stations telt dat op, dus Europese ecodesign-regels begrenzen die verliezen (zie de les over verliezen).',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'nameplate',
+          title: 'Olie, koeling en typeplaatje',
+          teach: [
+            'De meeste distributietransformatoren bevatten minerale olie, die isoleert en warmte afvoert. Koelklasse ONAN betekent oil natural, air natural: warme olie stijgt op, koelt af in de koelribben (fins) en zakt weer, zonder pompen of ventilatoren.\n\nTer plaatse hoor je een brom van 100 Hz, twee keer de netfrequentie. Code Dyn5 op het typeplaatje betekent: 10 kV-spoelen in driehoek (elk tussen twee fasen), 400 V-spoelen in ster (elk van een fase naar een gezamenlijke nul, dus 230 V). Zo is de wikkelverhouding per spoel 10.000 / 230 ≈ 43, niet 25.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'taps',
+          title: 'De aftakschakelaar',
+          teach: [
+            'Een aftakschakelaar (tap changer) schakelt tussen aftakkingen, extra aansluitpunten op de wikkeling, om de verhouding te veranderen in stappen van meestal 2,5%, vaak over vijf standen. Bij een netstationtransformator mag dat alleen spanningsloos. Transformatoren in onderstations hebben een regelschakelaar die de MS-spanning automatisch regelt, onder belasting.\n\nTypische fouten: een aftakking die jaren verkeerd staat, oververhitting door overbelasting, vocht in de olie. Een scherpe vraag: “Op welke stand staat hij, en wanneer is dat voor het laatst gecontroleerd?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een netstation van 400 kVA in een straat vol zonnepanelen. Op zonnige dagen loopt de spanning aan het eind van de LS-kabels op tot 252 V, vlak bij de grens van 253 V (230 V + 10%), en vallen omvormers uit, de kastjes die de gelijkstroom van de panelen omzetten in wisselstroom. De aftakschakelaar staat in de middenstand.\n\nDe netbeheerder zet hem één stap, 2,5%, lager: de LS-spanning daalt zo’n 6 V (2,5% van 230 V), naar rond de 246 V aan het eind van de kabels. Daarvoor moet de transformator een paar minuten spanningsloos, dus alle klanten op het station krijgen een geplande korte onderbreking en vooraf een brief.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een netstation van 400 kVA in een straat vol zonnepanelen. Op zonnige dagen loopt de spanning aan het eind van de LS-kabels op tot 252 V, vlak bij de grens van 253 V (230 V + 10%), en vallen omvormers uit, de kastjes die de gelijkstroom van de panelen omzetten in wisselstroom. De aftakschakelaar staat in de middenstand.\n\nDe netbeheerder zet hem één stap, 2,5%, lager: de LS-spanning daalt zo’n 6 V (2,5% van 230 V), naar rond de 246 V aan het eind van de kabels. Daarvoor moet de transformator een paar minuten spanningsloos, dus alle klanten op het station krijgen een geplande korte onderbreking en vooraf een brief.',
-      },
       said: 'Wat engineers zeggen: “Zet die trafo één aftakking lager. Met al die panelen zit hij ’s zomers te hoog.”',
       recall: [
         {
-          q: 'Een driefasige transformator van 400 kVA op 400 V. Wat is de stroom bij vollast aan de LS-kant, in ampère?',
-          number: 577,
-          tolerance: 10,
-          unit: 'A',
-          hint: 'Deel het vermogen in VA door 1,73 maal de spanning in volt.',
-          why: '400.000 / (1,73 × 400) ≈ 577 A.',
+          q: 'Een transformator zet 10 kV om naar 400 V en draait op vollast. Hoe verhouden de stromen aan beide kanten zich?',
+          options: ['De 400 V-kant voert zo’n 25 keer de stroom van de 10 kV-kant', 'Beide kanten voeren dezelfde stroom, de spanning verschilt', 'De 10 kV-kant voert zo’n 25 keer de stroom van de 400 V-kant', 'De 400 V-kant voert zo’n 625 keer de stroom, omdat de verhouding gekwadrateerd wordt'],
+          answer: 'De 400 V-kant voert zo’n 25 keer de stroom van de 10 kV-kant',
+          hint: 'Het vermogen blijft bijna gelijk, dus een lagere spanning betekent evenredig meer stroom.',
+          why: 'Het vermogen blijft bijna gelijk, dus een spanning die 25 keer lager is geeft een stroom die zo’n 25 keer hoger is: ruwweg 577 A op 400 V voor een transformator van 400 kVA, tegen ongeveer 23 A op 10 kV.',
         },
         {
           q: 'Een transformator zet 20 kV om naar 400 V. Neem aan dat beide wikkelingen op dezelfde manier geschakeld zijn, zodat de wikkelverhouding gelijk is aan de spanningsverhouding. Hoeveel keer meer windingen heeft de 20 kV-wikkeling dan de 400 V-wikkeling?',
@@ -56,6 +91,34 @@ export default {
           options: ['Gelijk, net als de nullastverliezen', 'De helft, in de pas met de last', 'Een kwart van de waarde bij vollast', 'Twee keer zo hoog, door extra warmte'],
           answer: 'Een kwart van de waarde bij vollast',
           why: 'Belastingverliezen schalen met het kwadraat van de belasting: 0,5² = 0,25. De nullastverliezen blijven gelijk.',
+        },
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Dyn5', 'MS-kant in driehoek, LS-kant in ster met nul'],
+            ['Nullastverliezen', 'Verloren in de kern zolang de transformator onder spanning staat'],
+            ['Belastingverliezen', 'Verloren in de wikkelingen, groeiend met het kwadraat van de last'],
+            ['Aftakschakelaar', 'Stapt de wikkelverhouding bij, meestal 2,5% per stap'],
+          ],
+          why: 'Dyn5 zegt hoe de wikkelingen geschakeld zijn. De nullastverliezen lopen het hele jaar, de belastingverliezen volgen het kwadraat van de last en de aftakschakelaar corrigeert de spanning in kleine stappen.',
+        },
+        {
+          q: 'Welke uitspraken over een distributietransformator van 10 kV/400 V kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['De stroom aan de 400 V-kant is veel groter dan aan de 10 kV-kant', 'Het vermogen dat eruit komt is bijna gelijk aan het vermogen dat erin gaat', 'Hij bromt op 100 Hz, twee keer de netfrequentie', 'De kern verliest geen energie als niemand stroom gebruikt', 'Zijn kern is van koper, niet van ijzer'],
+          answers: ['De stroom aan de 400 V-kant is veel groter dan aan de 10 kV-kant', 'Het vermogen dat eruit komt is bijna gelijk aan het vermogen dat erin gaat', 'Hij bromt op 100 Hz, twee keer de netfrequentie'],
+          why: 'Het vermogen blijft bijna gelijk, dus de lagere spanning voert de grotere stroom, en de brom zit op twee keer de netfrequentie. De kern is van ijzer en blijft energie verliezen zolang de transformator onder spanning staat, dus de kernverliezen stoppen ook ’s nachts niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Klanten aan het eind van een lange LS-kabel melden op winteravonden een te lage spanning. De aftakschakelaar van het station staat in de middenstand. Wat is de beste eerste stap?',
+          kind: 'best',
+          options: ['De winterspanning aan het verre eind meten en daarna één stap hoger plannen, met bericht aan de klanten van het station', 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet', 'De transformator vervangen door de volgende maat groter, zodat de spanning stijgt', 'De klanten vragen op winteravonden minder stroom te gebruiken'],
+          answer: 'De winterspanning aan het verre eind meten en daarna één stap hoger plannen, met bericht aan de klanten van het station',
+          close: 'De aftakking nu één stap verzetten: het is een klus van twee minuten en klanten merken het niet',
+          why: 'Een aftakking zonder belasting (off-load) kan alleen verzet worden als de transformator uit staat, dus elke klant van het station krijgt een korte geplande onderbreking. Meet eerst, zodat de stap omhoog geen zomerprobleem veroorzaakt, en plan het werk met bericht vooraf.',
         },
       ],
       situation: {
@@ -90,26 +153,60 @@ export default {
           why: '180 × 3 = 540 kVA. Een 400 kVA-transformator zou op 135% draaien; 630 kVA draait op zo’n 86% en houdt wat ruimte over. 1.000 kVA is meer dan nodig.',
         },
       ],
-      teach: [
-        'Een netstation is het kleine gebouwtje of de kiosk waar de 10 kV-MS-ring wordt omgezet naar 400 V voor een paar straten. Erin zitten drie delen: de MS-installatie, meestal een RMU (ring main unit) met twee ringvelden en een transformatorveld (zie Schakelinstallaties en beveiliging); de transformator; en het LS-rek, het frame met een zekering voor elke uitgaande straatkabel.\n\nNederlandse netbeheerders hebben er tienduizenden, meestal van 400 of 630 kVA, en steeds vaker 1.000 kVA.',
-        'Dimensioneren begint bij de avondpiek, niet bij de som van alle hoofdzekeringen: woningen pieken niet tegelijk (gelijktijdigheid, zie Het elektriciteitsnet). Planners rekenen met een piek per woning na die correctie, zeg 1,5 tot 2 kVA voor een woning met cv-ketel, meer met een warmtepomp of elektrische auto.\n\n150 woningen van 2 kVA vragen 300 kVA: 400 kVA past. Met warmtepompen vraagt dezelfde straat bij 3,5 kVA al 525 kVA. Daarom krijgen standaardstations 630 kVA waar 400 zou volstaan.',
-        'Op het typeplaatje staat de kortsluitspanning, uk (short-circuit impedance): de spanning, als deel van de nominale spanning, die vollaststroom door de transformator drijft als de LS-kant kortgesloten is. Gangbaar is 4% tot 630 kVA en 6% daarboven. Ze begrenst de kortsluitstroom aan de LS-kant op ruwweg nominale stroom gedeeld door uk.\n\nEen 630 kVA-transformator met 4% geeft zo’n 909 / 0,04 ≈ 23 kA op zijn klemmen, nog zonder kabelweerstand. Het LS-rek en de zekeringen moeten dat kunnen afschakelen.',
-        'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn.\n\nTer plaatse zie je een grijze kiosk, ventilatieroosters (louvres) en vaak een kastje dat de belasting meet: netstationmonitoring.',
-        'Typische fouten: een kiosk die ’s zomers te heet wordt omdat de roosters dichtzitten, een LS-zekering die op een koude avond doorslaat omdat het station te klein is, water in de kabelkelder. Experts zijn het oneens of je overal naar grotere transformatoren gaat, of naar meer, kleinere stations dicht bij de woningen: kortere LS-kabels geven minder spanningsval.\n\nEen scherpe vraag: “Wat was de piek van dit station afgelopen winter, als deel van zijn vermogen?”',
+      parts: [
+        {
+          id: 'kiosk',
+          title: 'Wat er in de kiosk zit',
+          teach: [
+            'Een netstation is het kleine gebouwtje of de kiosk waar de 10 kV-MS-ring wordt omgezet naar 400 V voor een paar straten. Erin zitten drie delen: de MS-installatie, meestal een RMU (ring main unit) met twee ringvelden en een transformatorveld (zie Schakelinstallaties en beveiliging); de transformator; en het LS-rek, het frame met een zekering voor elke uitgaande straatkabel.\n\nNederlandse netbeheerders hebben er tienduizenden, meestal van 400 of 630 kVA, en steeds vaker 1.000 kVA.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sizing',
+          title: 'Dimensioneren op de avondpiek',
+          teach: [
+            'Dimensioneren begint bij de avondpiek, niet bij de som van alle hoofdzekeringen: woningen pieken niet tegelijk (gelijktijdigheid, zie Het elektriciteitsnet). Planners rekenen met een piek per woning na die correctie, zeg 1,5 tot 2 kVA voor een woning met cv-ketel, meer met een warmtepomp of elektrische auto.\n\n150 woningen van 2 kVA vragen 300 kVA: 400 kVA past. Met warmtepompen vraagt dezelfde straat bij 3,5 kVA al 525 kVA. Daarom krijgen standaardstations 630 kVA waar 400 zou volstaan.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Er komt een nieuwe straat van 220 woningen met warmtepompen en laadpalen. De planner rekent met zo’n 2,5 kVA per woning na gelijktijdigheid: 220 × 2,5 = 550 kVA. Een 400 kVA-transformator zou op koude avonden op zo’n 138% draaien; een 630 kVA-transformator op zo’n 87%, dus het wordt het standaardstation van 630 kVA.\n\nDe nominale LS-stroom is zo’n 909 A, verdeeld over zes straatkabels. Met uk = 4% is de kortsluitstroom bij het LS-rek zo’n 23 kA, dus rek en zekeringen worden daarop gecontroleerd.',
+          },
+          ask: ['r3', 'r0', 'c0'],
+        },
+        {
+          id: 'impedance',
+          title: 'Kortsluitspanning',
+          teach: [
+            'Op het typeplaatje staat de kortsluitspanning, uk (short-circuit impedance): de spanning, als deel van de nominale spanning, die vollaststroom door de transformator drijft als de LS-kant kortgesloten is. Gangbaar is 4% tot 630 kVA en 6% daarboven. Ze begrenst de kortsluitstroom aan de LS-kant op ruwweg de nominale stroom gedeeld door uk, dus bij 4% zo’n 25 keer de nominale stroom.\n\nEen 630 kVA-transformator met 4% geeft zo’n 23 kA op zijn klemmen, nog zonder kabelweerstand. Het LS-rek en de zekeringen moeten dat kunnen afschakelen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'vector',
+          title: 'Schakelgroep en parallel draaien',
+          teach: [
+            'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn.\n\nTer plaatse zie je een grijze kiosk, ventilatieroosters (louvres) en vaak een kastje dat de belasting meet: netstationmonitoring.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'trouble',
+          title: 'Typische fouten en scherpe vragen',
+          teach: [
+            'Typische fouten: een kiosk die ’s zomers te heet wordt omdat de roosters dichtzitten, een LS-zekering die op een koude avond doorslaat omdat het station te klein is, water in de kabelkelder. Experts zijn het oneens of je overal naar grotere transformatoren gaat, of naar meer, kleinere stations dicht bij de woningen: kortere LS-kabels geven minder spanningsval.\n\nEen scherpe vraag: “Wat was de piek van dit station afgelopen winter, als deel van zijn vermogen?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Er komt een nieuwe straat van 220 woningen met warmtepompen en laadpalen. De planner rekent met zo’n 2,5 kVA per woning na gelijktijdigheid: 220 × 2,5 = 550 kVA. Een 400 kVA-transformator zou op koude avonden op zo’n 138% draaien; een 630 kVA-transformator op zo’n 87%, dus het wordt het standaardstation van 630 kVA.\n\nDe nominale LS-stroom is 630.000 / (1,73 × 400) ≈ 909 A, verdeeld over zes straatkabels. Met uk = 4% is de kortsluitstroom bij het LS-rek zo’n 909 / 0,04 ≈ 23 kA, dus rek en zekeringen worden daarop gecontroleerd.',
-      },
       said: 'Wat engineers zeggen: “Zet er een 630 in, Dyn5, vier procent. Het LS-rek neemt zes kabels.”',
       recall: [
         {
-          q: 'Een driefasige transformator van 1.000 kVA op 400 V. Wat is de stroom bij vollast aan de LS-kant, in ampère?',
-          number: 1443,
-          tolerance: 15,
-          unit: 'A',
-          hint: 'Deel het vermogen in VA door 1,73 maal de spanning in volt.',
-          why: '1.000.000 / (1,73 × 400) ≈ 1.443 A, ruim twee keer zoveel als bij 400 kVA.',
+          q: 'Een station krijgt een transformator van 1.000 kVA in plaats van 400 kVA, allebei op 400 V. Wat verandert er voor het LS-rek?',
+          options: ['De nominale LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen', 'Niets, want het rek wordt gekozen aan de MS-kant', 'De LS-spanning is tweeënhalf keer zo hoog', 'Het rek voert minder stroom, omdat het vermogen over meer straatkabels wordt verdeeld'],
+          answer: 'De nominale LS-stroom is zo’n tweeënhalf keer zo hoog, dus kabels en zekeringen moeten meer aankunnen',
+          hint: 'Zelfde spanning, meer vermogen: de stroom stijgt evenredig met het vermogen.',
+          why: 'Bij dezelfde spanning volgt de stroom het vermogen: 1.000 kVA geeft zo’n 1.440 A aan de LS-kant, ruim twee keer zoveel als een transformator van 400 kVA (zo’n 577 A).',
         },
         {
           q: 'De transformator van 400 kVA van een station wordt vervangen door een van 630 kVA, beide met 4% kortsluitspanning. Wat gebeurt er met de kortsluitstroom op de LS-klemmen?',
@@ -128,6 +225,37 @@ export default {
           options: ['Omdat een woning niet meer dan 1 kVA gebruikt', 'Omdat hoofdzekeringen wettelijk te groot zijn', 'Omdat de transformator dagen op 200% kan draaien', 'Omdat woningen niet allemaal tegelijk pieken'],
           answer: 'Omdat woningen niet allemaal tegelijk pieken',
           why: 'Het station ziet de gezamenlijke piek, en die ligt ver onder de som van wat elke woning zou kunnen trekken.',
+        },
+        {
+          q: 'Koppel elk deel van een netstation aan zijn taak.',
+          kind: 'match',
+          pairs: [
+            ['RMU (ring main unit)', 'Schakelt de MS-ring en voedt de transformator'],
+            ['Transformator', 'Zet 10 kV om naar 400 V'],
+            ['LS-rek', 'Heeft een zekering voor elke uitgaande straatkabel'],
+            ['Roosters', 'Laten lucht door om de kiosk te koelen'],
+          ],
+          why: 'Een netstation is drie delen in een kiosk: MS-installatie, transformator en LS-rek. De roosters houden de kiosk koel, daarom zijn dichtgezette roosters een typische fout.',
+        },
+        {
+          q: 'Welke van deze dingen wijzen op een station in problemen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Dichtgezette roosters, waardoor de kiosk ’s zomers te heet wordt', 'LS-zekeringen die op koude avonden doorslaan omdat het station te klein is', 'Een gelijkmatige brom van 100 Hz van de transformator', 'Een grijze kiosk met roosters op de straathoek'],
+          answers: ['Dichtgezette roosters, waardoor de kiosk ’s zomers te heet wordt', 'LS-zekeringen die op koude avonden doorslaan omdat het station te klein is'],
+          why: 'Dichte roosters en een te klein station zijn typische fouten. De brom van 100 Hz en de grijze kiosk met roosters zijn gewoon hoe een werkend station eruitziet en klinkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van het dimensioneren van een nieuw station op volgorde.',
+          kind: 'order',
+          items: [
+            'Schat de piek per woning na gelijktijdigheid',
+            'Vermenigvuldig met het aantal woningen',
+            'Vergelijk de uitkomst met de standaardmaten van 400 en 630 kVA',
+            'Kies de maat die ruimte laat en controleer daarna de kortsluitstroom bij het LS-rek',
+          ],
+          why: 'Je dimensioneert op de gezamenlijke avondpiek, niet op de som van de hoofdzekeringen. Daarna kies je een standaardtransformator met wat reserve en controleer je of het LS-rek de kortsluitstroom van die maat aankan.',
         },
       ],
       situation: {
@@ -160,28 +288,62 @@ export default {
           why: 'Bij 25% last zijn de belastingverliezen 0,25² = 6% van hun waarde bij vollast: zo’n 0,3 kW bij een Tier 2-transformator, tegen het hele jaar 0,54 kW nullastverlies.',
         },
       ],
-      teach: [
-        'Hoe een transformator werkt liet twee soorten verlies zien. Nullastverliezen lopen 8.760 uur per jaar, wat de belasting ook is. Belastingverliezen groeien met het kwadraat van de belasting. Veel netstationtransformatoren draaien gemiddeld maar op 20 tot 35% van hun vermogen, dus over een jaar zijn de nullastverliezen vaak even groot als de belastingverliezen, of groter.\n\nHet rendement is maximaal waar beide gelijk zijn: bij een belasting van √(P0 / Pk). Voor een Tier 2-transformator van 630 kVA is dat √(0,54 / 4,6) ≈ 34%.',
-        'Omdat Europa miljoenen van deze transformatoren heeft, begrenst de EU hun verliezen. De Ecodesignverordening voor transformatoren, (EU) 548/2014, gewijzigd door 2019/1783, legde grenzen vast in twee stappen: Tier 1 vanaf juli 2015 en Tier 2 vanaf juli 2021.\n\nVoor een distributietransformator van 630 kVA tot 24 kV staat Tier 2 hoogstens 540 W nullast- en 4.600 W belastingverlies toe; Tier 1 stond 600 W en 6.500 W toe. De wijziging gaf uitzonderingen, bijvoorbeeld als een Tier 2-transformator niet redelijk in een bestaand station past.',
-        'Inkopers gaan verder dan de wettelijke grens door elke kilowatt verlies een prijs te geven: verlieskapitalisatie (loss capitalisation). Aanbiedingen worden vergeleken op totale kosten = prijs + A × P0 + B × Pk, met A en B in euro per kW. A is de waarde vandaag van een kilowatt die het hele jaar, de hele levensduur verloren gaat. B is kleiner, omdat belastingverliezen alleen bij vollast volledig optreden: ruwweg A maal de gemiddelde belasting in het kwadraat.\n\nContante waarde en discontovoet staan in Kostprijs en investeringen.',
-        'Met A rond €10.000 tot €14.000 per kW (energie van €0,06 tot €0,08 per kWh over 40 jaar tegen 4%) is 300 W minder nullastverlies €3.000 tot €4.000 waard: vaak meer dan de meerprijs van een betere kern.\n\nEen amorfe kern (amorphous core), van een dun glasachtig metaallint in plaats van korrelgeoriënteerd staal (grain-oriented steel), kan het nullastverlies meer dan halveren. Hij is duurder, zwaarder en iets luidruchtiger. Experts zijn het oneens over hoe ver onder Tier 2 het loont.',
-        'Typische fouten: gunnen op aanschafprijs alleen, een A-waarde die niemand heeft bijgewerkt sinds energie goedkoop was, of B even hoog als A, waardoor belastingverliezen te zwaar tellen. De netbeheerder koopt de energie voor zijn eigen netverliezen in, en die kosten komen in de gereguleerde tarieven terecht.\n\nEen scherpe vraag: “Welke A en B gebruiken we, op welke energieprijs en gemiddelde belasting zijn ze gebaseerd, en wanneer hebben we ze voor het laatst gecontroleerd?”',
+      parts: [
+        {
+          id: 'balance',
+          title: 'Nullast tegen belastingverlies',
+          teach: [
+            'Hoe een transformator werkt liet twee soorten verlies zien. Nullastverliezen lopen 8.760 uur per jaar, wat de belasting ook is. Belastingverliezen groeien met het kwadraat van de belasting. Veel netstationtransformatoren draaien gemiddeld maar op 20 tot 35% van hun vermogen, dus over een jaar zijn de nullastverliezen vaak even groot als de belastingverliezen, of groter.\n\nHet rendement is maximaal waar beide gelijk zijn. Voor een Tier 2-transformator van 630 kVA is dat bij ruwweg een derde van zijn vermogen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'ecodesign',
+          title: 'De Ecodesign-grenzen',
+          teach: [
+            'Omdat Europa miljoenen van deze transformatoren heeft, begrenst de EU hun verliezen. De Ecodesignverordening voor transformatoren, (EU) 548/2014, gewijzigd door 2019/1783, legde grenzen vast in twee stappen: Tier 1 vanaf juli 2015 en Tier 2 vanaf juli 2021.\n\nVoor een distributietransformator van 630 kVA tot 24 kV staat Tier 2 hoogstens 540 W nullast- en 4.600 W belastingverlies toe; Tier 1 stond 600 W en 6.500 W toe. De wijziging gaf uitzonderingen, bijvoorbeeld als een Tier 2-transformator niet redelijk in een bestaand station past.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'capital',
+          title: 'Een prijs op verliezen zetten',
+          teach: [
+            'Inkopers gaan verder dan de wettelijke grens door elke kilowatt verlies een prijs te geven: verlieskapitalisatie (loss capitalisation). Aanbiedingen worden vergeleken op totale kosten = prijs + A × P0 + B × Pk, met A en B in euro per kW. A is de waarde vandaag van een kilowatt die het hele jaar, de hele levensduur verloren gaat. B is kleiner, omdat belastingverliezen alleen bij vollast volledig optreden: ruwweg A maal de gemiddelde belasting in het kwadraat.\n\nContante waarde en discontovoet staan in Kostprijs en investeringen.',
+          ],
+          ask: ['r2', 'r4'],
+        },
+        {
+          id: 'amorphous',
+          title: 'Wat een bespaarde kilowatt waard is',
+          teach: [
+            'Met A rond €10.000 tot €14.000 per kW (energie van €0,06 tot €0,08 per kWh over 40 jaar tegen 4%) is 300 W minder nullastverlies €3.000 tot €4.000 waard: vaak meer dan de meerprijs van een betere kern.\n\nEen amorfe kern (amorphous core), van een dun glasachtig metaallint in plaats van korrelgeoriënteerd staal (grain-oriented steel), kan het nullastverlies meer dan halveren. Hij is duurder, zwaarder en iets luidruchtiger. Experts zijn het oneens over hoe ver onder Tier 2 het loont.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Twee aanbiedingen voor een 630 kVA-transformator, allebei volgens Tier 2, allebei met 4,6 kW belastingverlies. Aanbieding X: €14.000, nullastverlies 0,54 kW (kern van korrelgeoriënteerd staal). Aanbieding Y: €16.500, nullastverlies 0,25 kW (amorfe kern). De netbeheerder rekent met A = €12.000 per kW en B = €2.000 per kW.',
+            ask: 'Welke aanbieding heeft de laagste totale kosten, en verandert dat als de energieprijs halveert, zodat A en B ook halveren?',
+            reveal: 'Totale kosten = prijs + A × P0 + B × Pk. Met deze waarden komt X op zo’n €29.700 en Y op zo’n €28.700, dus Y wint met zo’n €1.000: de €2.500 meerprijs van de amorfe kern wordt terugverdiend door het lagere nullastverlies.\n\nMet A = €6.000 en B = €1.000 komt X op zo’n €21.800 en Y op zo’n €22.600. Nu wint X. De keuze hangt aan de energieprijs, dus toets de rangorde beide kanten op.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'tenders',
+          title: 'Waar aanbestedingen misgaan',
+          teach: [
+            'Typische fouten: gunnen op aanschafprijs alleen, een A-waarde die niemand heeft bijgewerkt sinds energie goedkoop was, of B even hoog als A, waardoor belastingverliezen te zwaar tellen. De netbeheerder koopt de energie voor zijn eigen netverliezen in, en die kosten komen in de gereguleerde tarieven terecht.\n\nEen scherpe vraag: “Welke A en B gebruiken we, op welke energieprijs en gemiddelde belasting zijn ze gebaseerd, en wanneer hebben we ze voor het laatst gecontroleerd?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Twee aanbiedingen voor een 630 kVA-transformator, allebei volgens Tier 2, allebei met 4,6 kW belastingverlies. Aanbieding X: €14.000, nullastverlies 0,54 kW (kern van korrelgeoriënteerd staal). Aanbieding Y: €16.500, nullastverlies 0,25 kW (amorfe kern). De netbeheerder rekent met A = €12.000 per kW en B = €2.000 per kW.',
-        ask: 'Welke aanbieding heeft de laagste totale kosten, en verandert dat als de energieprijs halveert, zodat A en B ook halveren?',
-        reveal: 'Totale kosten = prijs + A × P0 + B × Pk. X: 14.000 + 12.000 × 0,54 + 2.000 × 4,6 = 14.000 + 6.480 + 9.200 = €29.680. Y: 16.500 + 3.000 + 9.200 = €28.700. Y wint met zo’n €1.000.\n\nMet A = €6.000 en B = €1.000: X = 14.000 + 3.240 + 4.600 = €21.840; Y = 16.500 + 1.500 + 4.600 = €22.600. Nu wint X. De keuze hangt aan de energieprijs, dus toets de rangorde beide kanten op.',
-      },
       said: 'Wat engineers zeggen: “Op prijs wint de staalkern. Reken de verliezen mee met onze A en B en de amorfe komt goedkoper uit.”',
       recall: [
         {
-          q: 'Een Tier 2-transformator van 400 kVA heeft 0,387 kW nullastverlies. Hoeveel energie verliest hij in zijn kern in een jaar van 8.760 uur, in kWh?',
-          number: 3390,
-          tolerance: 20,
-          unit: 'kWh',
-          hint: 'Nullastverliezen lopen het hele jaar: vermenigvuldig het verlies in kW met de uren in een jaar.',
-          why: '0,387 × 8.760 ≈ 3.390 kWh, wat de belasting ook is.',
+          q: 'Een Tier 2-transformator van 400 kVA heeft 0,387 kW nullastverlies. Welke uitspraak over zijn kernverlies in een jaar klopt?',
+          options: ['Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest', 'Het is een paar honderd kWh, ongeveer één uur van het verlies', 'Het is nul in een station zonder belasting', 'Het halveert in de zomer, als de belasting lager is'],
+          answer: 'Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest',
+          hint: 'De kern verliest energie zolang de transformator onder spanning staat.',
+          why: 'Nullastverlies loopt 8.760 uur per jaar, wat de belasting ook is: 0,387 kW geeft zo’n 3.390 kWh per jaar.',
         },
         {
           q: 'De belastingstroom van een transformator verdubbelt. Wat gebeurt er met de verliezen?',
@@ -200,6 +362,24 @@ export default {
           options: ['Tier 2 van de Ecodesignverordening', 'Tier 1 van de Ecodesignverordening', 'Geen grens, maar wel een verplicht energielabel', 'De eigen A- en B-waarden van de netbeheerder'],
           answer: 'Tier 2 van de Ecodesignverordening',
           why: 'Tier 2 van Verordening 548/2014 (gewijzigd door 2019/1783) geldt vanaf 1 juli 2021: voor 630 kVA hoogstens 540 W nullast- en 4.600 W belastingverlies.',
+        },
+        {
+          q: 'Zet de stappen van het vergelijken van twee transformatoraanbiedingen op volgorde.',
+          kind: 'order',
+          items: [
+            'Controleer dat beide aanbiedingen aan de Tier 2-grenzen voldoen',
+            'Reken het nullastverlies door met A en het belastingverlies met B',
+            'Tel beide op bij de aanschafprijs voor de totale kosten',
+            'Toets de rangorde opnieuw bij een lagere energieprijs',
+          ],
+          why: 'Tier 2 is de ondergrens. De vergelijking is de prijs plus de gekapitaliseerde verliezen, en omdat A en B van de energieprijs afhangen toets je de rangorde beide kanten op.',
+        },
+        {
+          q: 'Welke van deze dingen zijn typische fouten bij het vergelijken van transformatoraanbiedingen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen', 'Het nullastverlies doorrekenen over de 8.760 uur van een jaar', 'De rangorde toetsen bij een tweede energieprijs'],
+          answers: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
+          why: 'Gunnen op prijs alleen, een oude A-waarde en een B even hoog als A zijn de typische fouten. Het nullastverlies over het hele jaar doorrekenen klopt, en de rangorde toetsen bij een tweede energieprijs is goede praktijk.',
         },
       ],
       situation: {
@@ -232,28 +412,62 @@ export default {
           why: 'Stroom die van de woningen terug naar het station loopt, verhoogt de spanning langs de kabel met stroom × weerstand; het verre eind krijgt de hoogste spanning.',
         },
       ],
-      teach: [
-        'Klanten moeten een spanning krijgen binnen de spanningsband: 230 V ±10%, dus 207 tot 253 V (EN 50160; de basis staat in Het elektriciteitsnet). Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom staan distributietransformatoren zo ingesteld dat ze iets meer dan 230 V uitsturen, vaak zo’n 240 V bij nullast.',
-        'Een aftakschakelaar verschuift die instelling in stappen van 2,5%, zo’n 6 V. Als de daling in de winter en de stijging in de zomer allebei groot zijn, past één vaste stand soms niet meer: zet je hem lager voor de zomer, dan zakt de winteravond onder 207 V.\n\nEen regelbare distributietransformator (regulated distribution transformer) heeft een eigen regelschakelaar, vaak met elektronische of vacuümschakeling, en past de LS-spanning automatisch aan, meerdere keren per dag. Hij is duurder en heeft meer onderdelen die stuk kunnen. Nederlandse netbeheerders draaiden pilots en eerste series.',
-        'Omvormers kunnen helpen. Met Q(U)-regeling neemt een omvormer blindvermogen op, het deel van de wisselstroom dat heen en weer pendelt zonder energie te leveren, als de spanning hoog wordt. Dat verlaagt de spanning via de reactantie (reactance) van het net.\n\nHet addertje: LS-kabels zijn vooral weerstand, dus blindvermogen helpt daar veel minder dan op MS-lijnen, en het geeft extra stroom en verliezen. Veel omvormers schakelen gewoon af als de spanning boven 253 V blijft, en de klant ziet dat als gemiste opbrengst.',
-        'De oplossingen concurreren: een zwaardere of extra LS-kabel, een nieuw station dichter bij de woningen (kortere kabels), een regelbare transformator, omvormerinstellingen of batterijen. Elk lost een ander deel op. Kabelwerk verlaagt de weerstand; een nieuw station halveert de afstand; een regelbare transformator verschuift het hele niveau, maar lost geen groot verschil op tussen twee kabels op hetzelfde station.\n\nExperts zijn het oneens of regelbare transformatoren een goedkope brug zijn of een dure omweg vóór kabelwerk dat toch komt.',
-        'Typische fouten: een klacht over uitvallende omvormers beantwoord met een aftakwissel die in de winter te lage spanning geeft; alleen meten in het station, niet aan het verre eind; één fase vol panelen terwijl de andere leeg zijn.\n\nEen scherpe vraag: “Wat zijn de hoogste en laagste spanning aan het verre eind, gemeten over een heel jaar, en op welke fase?”',
+      parts: [
+        {
+          id: 'band',
+          title: 'De band en de spanningsstijging',
+          teach: [
+            'Klanten moeten een spanning krijgen binnen de spanningsband: 230 V ±10%, dus 207 tot 253 V (EN 50160; de basis staat in Het elektriciteitsnet). Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom staan distributietransformatoren zo ingesteld dat ze iets meer dan 230 V uitsturen, vaak zo’n 240 V bij nullast.',
+          ],
+          ask: ['r0', 'r5'],
+        },
+        {
+          id: 'taps',
+          title: 'Aftakstappen en regelbare units',
+          teach: [
+            'Een aftakschakelaar verschuift die instelling in stappen van 2,5%, zo’n 6 V. Als de daling in de winter en de stijging in de zomer allebei groot zijn, past één vaste stand soms niet meer: zet je hem lager voor de zomer, dan zakt de winteravond onder 207 V.\n\nEen regelbare distributietransformator (regulated distribution transformer) heeft een eigen regelschakelaar, vaak met elektronische of vacuümschakeling, en past de LS-spanning automatisch aan, meerdere keren per dag. Hij is duurder en heeft meer onderdelen die stuk kunnen. Nederlandse netbeheerders draaiden pilots en eerste series.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'inverters',
+          title: 'Wat omvormers kunnen doen',
+          teach: [
+            'Omvormers kunnen helpen. Met Q(U)-regeling neemt een omvormer blindvermogen op, het deel van de wisselstroom dat heen en weer pendelt zonder energie te leveren, als de spanning hoog wordt. Dat verlaagt de spanning via de reactantie (reactance) van het net.\n\nHet addertje: LS-kabels zijn vooral weerstand, dus blindvermogen helpt daar veel minder dan op MS-lijnen, en het geeft extra stroom en verliezen. Veel omvormers schakelen gewoon af als de spanning boven 253 V blijft, en de klant ziet dat als gemiste opbrengst.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'remedies',
+          title: 'Concurrerende oplossingen',
+          teach: [
+            'De oplossingen concurreren: een zwaardere of extra LS-kabel, een nieuw station dichter bij de woningen (kortere kabels), een regelbare transformator, omvormerinstellingen of batterijen. Elk lost een ander deel op. Kabelwerk verlaagt de weerstand; een nieuw station halveert de afstand; een regelbare transformator verschuift het hele niveau, maar lost geen groot verschil op tussen twee kabels op hetzelfde station.\n\nExperts zijn het oneens of regelbare transformatoren een goedkope brug zijn of een dure omweg vóór kabelwerk dat toch komt.',
+          ],
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'field',
+          title: 'Meet voordat je een aftakking verzet',
+          teach: [
+            'Typische fouten: een klacht over uitvallende omvormers beantwoord met een aftakwissel die in de winter te lage spanning geeft; alleen meten in het station, niet aan het verre eind; één fase vol panelen terwijl de andere leeg zijn.\n\nEen scherpe vraag: “Wat zijn de hoogste en laagste spanning aan het verre eind, gemeten over een heel jaar, en op welke fase?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een station van 630 kVA voedt zes LS-kabels. De transformator stuurt 240 V uit, met de aftakking in de middenstand. Op een winteravond daalt de langste kabel 20 V naar zijn eind toe; op een zonnige junimiddag stijgt hij 14 V. De band is 207 tot 253 V; één aftakstap is zo’n 6 V. De netbeheerder verwacht dat de winterdaling op die kabel groeit naar 30 V zodra er warmtepompen komen.',
+            ask: 'Lost één stap lager het zomerprobleem nu op, en werkt het nog als de warmtepompen er zijn?',
+            reveal: 'Nu: in de zomer komt het kabeleinde op 254 V, net boven 253 V. Eén stap lager geeft zo’n 248 V in de zomer en 214 V in de winter: allebei binnen de band, dus ja, voorlopig.\n\nMet warmtepompen zakt de winterwaarde naar zo’n 204 V, onder 207 V, terwijl terugzetten het zomerprobleem terugbrengt. De vaste aftakking zit klem tussen beide grenzen. Echte opties: een zwaardere kabel of extra station voor die lange kabel, of een regelbare transformator als de andere kabels hetzelfde patroon hebben.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een station van 630 kVA voedt zes LS-kabels. De transformator stuurt 240 V uit, met de aftakking in de middenstand. Op een winteravond daalt de langste kabel 20 V naar zijn eind toe; op een zonnige junimiddag stijgt hij 14 V. De band is 207 tot 253 V; één aftakstap is zo’n 6 V. De netbeheerder verwacht dat de winterdaling op die kabel groeit naar 30 V zodra er warmtepompen komen.',
-        ask: 'Lost één stap lager het zomerprobleem nu op, en werkt het nog als de warmtepompen er zijn?',
-        reveal: 'Nu: zomer 240 + 14 = 254 V, net boven 253 V. Eén stap lager: 234 + 14 = 248 V in de zomer en 234 − 20 = 214 V in de winter. Allebei binnen de band, dus ja, voorlopig.\n\nMet warmtepompen: 234 − 30 = 204 V in de winter, onder 207 V, terwijl terugzetten het zomerprobleem terugbrengt. De vaste aftakking zit klem tussen beide grenzen. Echte opties: een zwaardere kabel of extra station voor die lange kabel, of een regelbare transformator als de andere kabels hetzelfde patroon hebben.',
-      },
       said: 'Wat engineers zeggen: “Er is geen aftakking meer die in januari én juni werkt. Die kabel moet aangepakt worden, of het station krijgt een regelbare trafo.”',
       recall: [
         {
-          q: 'Een stuk LS-kabel heeft een weerstand van 0,03 Ω per geleider. Zonnepanelen duwen er 120 A doorheen terug, gelijk verdeeld over de fasen zodat de nul geen stroom voert. Hoeveel stijgt de spanning ongeveer over dat stuk, in volt?',
-          number: 3.6,
-          tolerance: 0.2,
-          unit: 'V',
-          hint: 'De spanningsverandering over een geleider is de stroom maal zijn weerstand.',
-          why: '120 × 0,03 = 3,6 V op elke fase.',
+          q: 'Welke twee dingen bepalen hoeveel de spanning verandert over een stuk LS-kabel?',
+          options: ['De stroom en de weerstand van dat stuk', 'Het vermogen van de transformator en het aantal aftakkingen', 'De leeftijd van de kabel en het type isolatie', 'Het aantal woningen en het type omvormer'],
+          answer: 'De stroom en de weerstand van dat stuk',
+          hint: 'Denk aan stroom maal weerstand.',
+          why: 'De spanningsverandering langs een geleider is stroom maal weerstand: meer stroom, of een langere en dunnere kabel, geeft een grotere daling of stijging.',
         },
         {
           q: 'Om de zomerse spanningsstijging te stoppen, wordt de aftakschakelaar van een station een stap lager gezet. Wat is het risico?',
@@ -272,6 +486,30 @@ export default {
           options: ['Spanningsstijging in de zomer op het hele station', 'Spanningsdaling in de winter op het hele station', 'Eén lange kabel te hoog terwijl de andere goed zitten', 'Een dagelijkse slinger tussen zomerpiek en winterdal'],
           answer: 'Eén lange kabel te hoog terwijl de andere goed zitten',
           why: 'Hij schuift de spanning van het hele station omhoog of omlaag; een verschil tussen kabels vraagt kabelwerk of een nieuw station.',
+        },
+        {
+          q: 'Koppel elke oplossing aan wat ze doet.',
+          kind: 'match',
+          pairs: [
+            ['Zwaardere of extra LS-kabel', 'Verlaagt de weerstand van het tracé'],
+            ['Nieuw station dichter bij de woningen', 'Halveert de afstand, dus kortere kabels'],
+            ['Regelbare transformator', 'Verschuift de spanning van het hele station automatisch'],
+            ['Q(U)-instelling van de omvormer', 'Neemt blindvermogen op als de spanning stijgt'],
+          ],
+          why: 'Elke oplossing lost een ander deel op: kabelwerk verlaagt de weerstand, een nieuw station verkort de afstand, een regelbare transformator verschuift het hele niveau, en Q(U)-regeling laat de omvormers meehelpen.',
+        },
+        {
+          q: 'Welke uitspraken over de spanning langs een LS-kabel kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Op een winteravond daalt de spanning naar het eind van de kabel toe', 'Terugleveren door zonnepanelen laat de spanning langs de kabel stijgen', 'In de zomer heeft het verre eind de laagste spanning van de straat', 'De spanningsband is 230 V ±20%', 'Transformatoren sturen zonder belasting zo’n 230 V uit, zonder marge'],
+          answers: ['Op een winteravond daalt de spanning naar het eind van de kabel toe', 'Terugleveren door zonnepanelen laat de spanning langs de kabel stijgen'],
+          why: 'Op een winteravond loopt er stroom naar de woningen en daalt de spanning; op een zonnige middag laat terugleveren hem stijgen. De band is 230 V ±10%, en transformatoren sturen zonder belasting zo’n 240 V uit om ruimte te laten voor de daling.',
+        },
+        {
+          q: 'Op één straat vallen omvormers uit. Welke meting helpt het meest voordat iemand een aftakking verzet?',
+          options: ['De spanning aan het verre eind van de kabels over een heel jaar, per fase', 'De spanning op de rail van het station op één zonnige middag', 'Het vermogen op het typeplaatje van de omvormers', 'Het jaarverbruik van de straat'],
+          answer: 'De spanning aan het verre eind van de kabels over een heel jaar, per fase',
+          why: 'De aftakking geldt het hele jaar, dus je hebt de hoogste en laagste spanning aan het verre eind over een heel jaar nodig, en op welke fase, voordat je hem verzet.',
         },
       ],
       situation: {
