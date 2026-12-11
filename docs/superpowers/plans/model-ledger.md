@@ -471,3 +471,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Micro split: eng.fluids (16 lessons, 4 topics) | sonnet | 61 | 32 min | 113k | reviewed, merged |
 | 2026-12-11 | Review: eng.fluids micro split | sonnet | 39 | 15 min | 268k | 15 select-all reordered, fillers rewritten, 2 teach numbers changed |
 | 2026-12-11 | Render: pm.agile forecast, flowsteer, board, flowmetrics, wip | sonnet | 33 | 61 min | 110k | 4 rendered and uploaded; wip failed nl listen guard |
+| 2026-12-11 | Select-all order rule (validator, ratchet) and lesson fixes in 4 modules | sonnet | 55 | 11 min | 140k | reviewed, merged; 79 bank items on the ratchet |
+| 2026-12-11 | Review: select-all order rule | opus | 22 | 7 min | 140k | approved; message language and stale-key test fixed |
