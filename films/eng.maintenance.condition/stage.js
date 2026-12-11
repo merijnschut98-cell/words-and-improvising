@@ -104,7 +104,7 @@ const STAGE = (() => {
     FAULTS.slice(0, n).forEach(([pf, ph], i) => {
       const a = i === n - 1 ? grow : 1;
       const top = VY1 - (VY1 - VY0) * (0.03 + ph + (i === 0 ? 0.12 : 0));
-      if (a > 0.3) out += txt(vx(pf), top - 8 - [0, 1, 2, 0, 1][i] * 21, names[i], 19, 'middle', 'mf-big');
+      if (a > 0.3) out += txt(vx(pf), i === 1 ? 128 : i === 2 ? 152 : top - 8 - (i === 4 ? 21 : 0), names[i], 19, 'middle', 'mf-big');
     });
     return out;
   }
@@ -248,8 +248,8 @@ const STAGE = (() => {
     if (a <= 0.01) return '';
     const x0 = 250;
     let out = txt(x0, 296, tr('wie leest ze?', 'who reads them?'), 21, 'start', 'mf-txt');
-    out += txt(x0, 330, tr('alarmen', 'alarms'), 20, 'start', 'mf-mute') + `<rect class="mf-tile" x="${x0 + 110}" y="314" width="${f1(240 * a)}" height="22" rx="4"/>`;
-    out += txt(x0, 364, tr('werkorders', 'work orders'), 20, 'start', 'mf-mute') + `<rect class="mf-accf" x="${x0 + 110}" y="348" width="${f1(70 * a)}" height="22" rx="4"/>` + txt(x0 + 196, 366, '?', 26, 'start', 'mf-big');
+    out += txt(x0, 330, tr('alarmen', 'alarms'), 20, 'start', 'mf-mute') + `<rect class="mf-tile" x="${x0 + 126}" y="314" width="${f1(224 * a)}" height="22" rx="4"/>`;
+    out += txt(x0, 364, tr('werkorders', 'work orders'), 20, 'start', 'mf-mute') + `<rect class="mf-accf" x="${x0 + 126}" y="348" width="${f1(70 * a)}" height="22" rx="4"/>` + txt(x0 + 196, 366, '?', 26, 'start', 'mf-big');
     return out;
   }
 
@@ -375,8 +375,8 @@ const STAGE = (() => {
       vis.pf = span(u, 0, 0.04);
       wk = b === 0 ? 4 + 31 * span(p, 0.05, 0.95) : 35;
       let marks = '';
-      if (b === 2) marks = inspections(C.PF / 2, 40 * span(p, 0.1, 0.9)) + txt(612, 372, tr(`venster ${C.PF} wk: meten om de ${C.PF / 2} wk`, `${C.PF} wk window: measure every ${C.PF / 2} wk`), 20, 'end', 'mf-mute');
-      if (b === 3) marks = inspections(12, 40 * span(p, 0.1, 0.9)) + txt(612, 372, tr(`venster ${C.PF} wk, ronde om de 12 wk`, `${C.PF} wk window, route every 12 wk`), 20, 'end', 'mf-mute');
+      if (b === 2 && p < 0.5) marks = inspections(C.PF / 2, 40 * span(p, 0.05, 0.45)) + txt(612, 372, tr('meten op de helft van het venster', 'measure at half the window'), 20, 'end', 'mf-mute');
+      if (b === 2 && p >= 0.5) marks = inspections(12, 40 * span(p, 0.52, 0.95)) + txt(612, 372, tr(`venster ${C.PF} wk, ronde om de 12 wk`, `${C.PF} wk window, route every 12 wk`), 20, 'end', 'mf-mute');
       set(E.pfIn, pfCurve(wk, marks) + bearing(300, 296, wk <= C.P_WK ? 0 : 0.2 + 0.8 * (wk - C.P_WK) / C.PF));
       set(E.pfBrIn, pfBracket(b >= 1 ? (b === 1 ? span(p, 0.05, 0.3) : 1) : 0));
       METH.forEach(([key]) => set(E[key], ''));
@@ -387,50 +387,52 @@ const STAGE = (() => {
       set(E.pfIn, pfCurve(35, '') + bearing(300, 296, 1));
       set(E.pfBrIn, '');
       [0, 1, 2, 3, 4].forEach((i) => {
-        const beat = i <= 2 ? i : 3;
-        const a = b > beat ? 1 : b === beat ? span(p, i === 4 ? 0.55 : 0.05, i === 4 ? 0.75 : 0.3) : 0;
+        const beat = i <= 2 ? 0 : 1;
+        const t0 = [0.15, 0.4, 0.65, 0.1, 0.6][i];
+        const a = b > beat ? 1 : b === beat ? span(p, t0, t0 + 0.2) : 0;
         set(E[METH[i][0]], methRow(i, a));
       });
       running = true;
-      if (b <= 1) ping = clockS % 2.4;
+      if (b === 0) ping = clockS % 2.4;
     } else if (si === 3) {
       vis.vib = span(u, 0, 0.04);
       wk = 35;
       running = true;
-      ping = b <= 1 ? clockS % 2.4 : -1;
-      const n = b === 0 ? 0 : b === 1 ? Math.min(5, Math.floor(span(p, 0.05, 0.95) * 5) + 1) : 5;
-      const grow = b === 1 ? clamp(span(p, 0.05, 0.95) * 5 - (n - 1), 0, 1) : 1;
+      ping = b === 0 ? clockS % 2.4 : -1;
+      const q = b === 0 ? span(p, 0.15, 0.95) : 1;
+      const n = q <= 0 ? 0 : Math.min(5, Math.floor(q * 5) + 1);
+      const grow = b === 0 && n > 0 ? clamp(q * 5 - (n - 1), 0, 1) : 1;
       set(E.vbPeaks, spectrumSvg(n, grow));
-      set(E.vbGauge, b >= 2 ? gaugeSvg(b === 2 ? 0 : b === 3 ? (p < 0.45 ? 1 : 2) : 2) : '');
+      set(E.vbGauge, b >= 1 ? gaugeSvg(p < 0.3 ? 0 : p < 0.65 ? 1 : 2) : '');
     } else if (si === 4) {
       wk = 35;
       running = true;
-      vis.heat = b <= 2 ? span(u, 0, 0.04) : 0;
-      vis.oil = b >= 3 ? (b === 3 ? span(p, 0, 0.12) : 1) : 0;
-      if (b <= 2) {
+      vis.heat = b <= 1 ? span(u, 0, 0.04) : 0;
+      vis.oil = b >= 2 ? span(p, 0, 0.08) : 0;
+      if (b <= 1) {
         set(E.htPhases, phasesSvg(b === 0 ? span(p, 0.1, 0.6) : 1));
         set(E.htList, b === 0 ? listSvg(Math.round(span(p, 0.5, 0.95) * 4)) : '');
-        set(E.htLoad, b === 1 ? loadSvg(span(p, 0.08, 0.3)) : b === 2 ? loadSvg(0.35) : '');
-        set(E.htHot, b === 2 ? hotSvg(span(p, 0.1, 0.4)) : '');
+        set(E.htLoad, b === 1 ? loadSvg(span(p, 0.05, 0.2)) : '');
+        set(E.htHot, b === 1 ? hotSvg(span(p, 0.5, 0.7)) : '');
       } else {
-        set(E.olSample, sampleSvg(b === 3 ? Math.round(span(p, 0.25, 0.95) * 4) : 4));
-        set(E.olGear, b === 4 ? gearSvg(span(p, 0.1, 0.8)) : '');
+        set(E.olSample, sampleSvg(Math.round(span(p, 0.1, 0.5) * 4)));
+        set(E.olGear, gearSvg(span(p, 0.55, 0.95)));
       }
     } else if (si === 5) {
       vis.ultra = span(u, 0, 0.04);
       wk = 35;
       running = true;
-      set(E.ulBand, bandSvg(b === 0 ? span(p, 0.2, 0.7) : 1));
-      set(E.ulFinds, b >= 1 ? findsSvg(b === 1 ? Math.round(span(p, 0.15, 0.85) * 3) : 3) : '');
-      set(E.ulLeak, b === 2 ? leakSvg(span(p, 0.1, 0.5), 0) : b === 3 ? leakSvg(1, span(p, 0.1, 0.5)) : '');
-      set(E.ulAlarm, b === 4 ? alarmSvg(span(p, 0.1, 0.5)) : '');
+      set(E.ulBand, bandSvg(b === 0 ? span(p, 0.1, 0.4) : 1));
+      set(E.ulFinds, b === 0 ? findsSvg(Math.round(span(p, 0.45, 0.9) * 3)) : '');
+      set(E.ulLeak, b === 1 ? leakSvg(span(p, 0.05, 0.35), span(p, 0.5, 0.9)) : '');
+      set(E.ulAlarm, b === 2 ? alarmSvg(span(p, 0.1, 0.5)) : '');
     } else if (si === 6) {
       vis.trend = span(u, 0, 0.04);
       wk = 35;
       const n = b === 0 ? 0.5 + span(p, 0.05, 0.9) * 3.5 : 4;
-      set(E.trIn, trendSvg(n, b === 2 ? span(p, 0.2, 0.8) : b >= 3 ? 1 : 0, b >= 4 ? (b === 4 ? span(p, 0.4, 0.7) : 1) : 0, b === 5 ? span(p, 0.1, 0.5) : 0));
+      set(E.trIn, trendSvg(n, b === 2 ? span(p, 0.2, 0.7) : b >= 3 ? 1 : 0, b === 3 ? span(p, 0.05, 0.3) : 0, b === 3 ? span(p, 0.55, 0.9) : 0));
       if (b === 0) ping = clockS % 2.4;
-      tag = b === 4;
+      tag = b === 3 && p < 0.55;
     }
 
     // world parts
