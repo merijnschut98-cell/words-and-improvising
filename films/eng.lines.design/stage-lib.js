@@ -1,8 +1,7 @@
-// The stage of the film "Een lijn lezen / Reading a line": a pure function of
-// (scene, u). Inlined into the page after the anatomy kit (iso-kit functions in
-// scope), a preamble from build.mjs that defines P (projection), C (world
-// constants, the model, the scenarios, the beat cameras), W, H and lineSim, and
-// the kit's audio warp.
+// The stage library of the line-design films (linebasics, layout, buffers): a pure function of (scene, u) once a
+// film's stage.js has closed it. Inlined into the page after the anatomy kit (iso-kit functions in scope), a
+// preamble from room.mjs that defines P (projection), C (world constants, the model, this film's scenarios, the
+// beat cameras and scene lengths), W, H and lineSim, and the kit's audio warp.
 //
 // The products on the belt come from the line model: each scene runs its
 // scenario from a running start up to the model time of the frame (cached, so
@@ -293,114 +292,28 @@ const STAGE = (() => {
     return card(CX, CY, CW, 104) + T(CX + CW / 2, CY + 34, tx('onderhanden werk', 'WIP'), 20, 'middle', 'fp-small') + T(CX + CW / 2, CY + 84, String(n), 40, 'middle', 'fp-big');
   }
 
-  // s8: the simulation screen: four stations over eight hours, stops as blocks
-  const SX0 = CX + 40;
-  const SX1 = CX + CW - 16;
-  const SH = 8 * 60;
-  const sx = (min) => lerp(SX0, SX1, min / SH);
-  const rowY = (i) => CY + 66 + i * 38;
-  // stops in minutes [start, length], spread (30 s to 20 min, clustered) and fixed (3 min every 2 h)
-  const SPREAD = [
-    [[34, 1], [52, 6], [58, 2], [190, 0.5], [301, 20], [420, 3]],
-    [[20, 2], [96, 12], [150, 3], [262, 1], [268, 4], [395, 2]],
-    [[70, 0.5], [128, 3], [240, 20], [330, 1], [338, 2], [450, 6]],
-    [[12, 3], [110, 1], [176, 2], [205, 9], [360, 0.5], [440, 3]],
-  ];
-  const FIXED = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((n) => [30 * i + 15 + n * 120, 3]));
-  function simBase(kb) {
-    let s = card(CX, CY, CW, CH) + title(tx('voorbeeldsimulatie', 'example simulation'));
-    s += [0, 1, 2, 3].map((i) => T(SX0 - 12, rowY(i) + 7, String(i + 1), 20, 'end', 'fp-small fp-mute') + mark(`M${f1(SX0)} ${rowY(i)}L${f1(SX1)} ${rowY(i)}`, 'fp-curve2')).join('');
-    if (kb !== 1 && kb !== 2) s += [0, 4, 8].map((h) => T(sx(h * 60), CY + CH - 14, `${h} ${tx('u', 'h')}`, 20, h === 8 ? 'end' : h === 0 ? 'start' : 'middle', 'fp-small fp-mute')).join('');
-    return s;
-  }
-  function simRows(stops, until) {
-    let s = '';
-    stops.forEach((row, i) => row.forEach(([a, len]) => {
-      if (a > until) return;
-      const w = Math.max(4, sx(Math.min(a + len, until)) - sx(a));
-      s += Rr(sx(a), rowY(i) - 10, w, 20, 'fp-meter', 2);
-    }));
-    if (until < SH) s += mark(`M${f1(sx(until))} ${rowY(0) - 20}L${f1(sx(until))} ${rowY(3) + 18}`, 'fp-arrow');
-    return s;
-  }
-  // MTBF on row 2: from the end of one stop to the start of the next; MTTR: one long stop on row 3.
-  // Their names sit in the card's bottom strip, lit with the bracket.
-  const simMtbf = () => { const a = SPREAD[1][1]; const b = SPREAD[1][2]; const x0 = sx(a[0] + a[1]); const x1 = sx(b[0]); return bracket(x0, x1, rowY(1) - 18) + T((x0 + x1) / 2, CY + CH - 14, 'MTBF', 20, 'middle', 'fp-label'); };
-  const simMttr = () => { const a = SPREAD[2][2]; const x0 = sx(a[0]) - 2; const x1 = sx(a[0] + a[1]) + 2; return bracket(x0, x1, rowY(2) - 18) + T((x0 + x1) / 2, CY + CH - 14, 'MTTR', 20, 'middle', 'fp-label'); };
-
-  // s9: Little's law as three readouts, then output and lead time against buffer places
-  function littleBody(kb) {
-    let s = card(CX, CY, CW, CH) + title(tx('wet van Little', 'Little’s law'));
-    if (kb === 2) return s;
-    const lead = kb >= 1 ? String(Math.round(C.LEAD_H * 60)) : '?';
-    const rows = [[tx('in de lijn', 'in the line'), String(C.SIM.wip), ''], [tx('output', 'throughput'), `= ${C.SIM.out}`, tx(' /u', ' /h')], [tx('doorlooptijd', 'lead time'), `× ${lead}`, ' min']];
-    rows.forEach(([name, v, unit], i) => {
-      const y = CY + 64 + i * 62;
-      s += T(CX + CW / 2, y, name, 20, 'middle', 'fp-small fp-mute') + T(CX + CW / 2, y + 34, v + (unit ? `<tspan font-size="20">${unit}</tspan>` : ''), 32, 'middle', 'fp-big');
-    });
-    return s;
-  }
-  function littleCurve(p) {
-    const x0 = CX + 26;
-    const x1 = CX + CW - 18;
-    const y0 = CY + CH - 50;
-    const y1 = CY + 60;
-    const xb = (b) => lerp(x0, x1, b / 6);
-    const out = (b) => 1 - 0.55 * Math.exp(-b / 1.1);
-    const lead = (b) => 0.06 + 0.085 * b;
-    const n = ease(p / 0.7) * 6;
-    const curve = (f) => { const pts = []; for (let b = 0; b <= n + 1e-6; b += 0.25) pts.push([xb(b), lerp(y0, y1, f(b))]); return pts.length > 1 ? M(pts) : ''; };
-    let s = mark(M([[x0, y1 - 10], [x0, y0], [x1 + 6, y0]]));
-    s += mark(curve(out), 'fp-curve') + mark(curve(lead), 'fp-dash');
-    s += [0, 6].map((b) => T(xb(b), y0 + 26, String(b), 20, b === 6 ? 'end' : 'middle', 'fp-small fp-mute')).join('');
-    s += T((x0 + x1) / 2, y0 + 26, tx('plekken', 'places'), 20, 'middle', 'fp-small fp-mute');
-    if (n > 2.5) s += T(xb(2.4), lerp(y0, y1, out(2.4)) - 12, 'output', 20, 'middle', 'fp-label');
-    if (n > 5.5) s += T(x1, lerp(y0, y1, lead(6)) - 12, tx('doorlooptijd', 'lead time'), 20, 'end', 'fp-small');
-    return s;
-  }
-
   // ------------------------------------------------------------ what each scene shows
-  const HUD = ['cycC', 'cellC', 'levelC', 'wipC', 'simC', 'littleC'];
+  const HUD = ['cycC', 'cellC', 'levelC', 'wipC'];
   const hudOnly = (list) => { for (const key of HUD) show(E[key], list.includes(key)); };
 
-  function render(si, u) {
+  // one frame: the line from its scenario, the station tags and the cards a scene shows (names: station tags or null;
+  // hud: the cards)
+  function frame(si, u, names, hud) {
     const d = designed(si);
     const { k: kb, p } = introBeat(u, d);
     const camr = introCamera(E.world, C.KEYS[si], d, u, W, H);
     const cues = FILM.scenes[si].beats[kb].cues || [];
-    const { m, list } = drawLine(si, kb, p, cues);
-    let hud = [];
-    let names = null;
-    if (si <= 2) names = NAMES.l1;
-    if (si === 4) names = NAMES.num;
-    if (si === 5 || si === 6) names = NAMES.abc;
-    if (si === 2) hud = ['cycC'];
-    if (si === 3 && kb === 2) hud = ['cellC'];
-    if (si === 6 && kb <= 1) hud = ['levelC'];
-    if (si === 6 && kb === 2) hud = ['wipC'];
-    if (si === 7) hud = ['simC'];
-    if (si === 8) hud = ['littleC'];
+    const { list } = drawLine(si, kb, p, cues);
+    if (typeof names === 'function') names = names(kb);
     const maxX = W - 20;
     const chip = FILM.scenes[si].beats.some((b, k) => k <= kb && b.read);
     set(E.tags, tagsSvg(names, camr, maxX, hud.length > 0, chip));
-
+    return { kb, p, list };
+  }
+  function cards(hud, kb, p, list) {
     if (hud.includes('cycC')) { set(E.cycBase, cycBase()); set(E.cycBars, cycBars(kb, p)); set(E.cycBn, cycBn(kb)); set(E.cycTakt, cycTakt(kb, p)); }
     if (hud.includes('cellC')) set(E.cellBody, cellBody(p));
     if (hud.includes('levelC')) { set(E.levelBase, levelBase(kb)); const r = levelParts(kb, p); set(E.levelUp, r.up); set(E.levelRest, r.rest); }
     if (hud.includes('wipC')) set(E.wipBody, wipBody(list.filter((q) => q.role !== 'out').length));
-    if (hud.includes('simC')) {
-      set(E.simBase, simBase(kb));
-      const until = kb === 0 ? lerp(0, SH, ease(p / 0.85)) : SH;
-      set(E.simRows, simRows(kb === 3 ? FIXED : SPREAD, until));
-      set(E.simMtbf, kb === 1 ? simMtbf() : '');
-      set(E.simMttr, kb === 2 ? simMttr() : '');
-    }
-    if (hud.includes('littleC')) { set(E.littleBody, littleBody(kb)); set(E.littleCurve, kb === 2 ? littleCurve(p) : ''); }
     hudOnly(hud);
-    void m;
   }
-
-  return {
-    render(si, u) { render(si, warpU(si, u, designed(si))); },
-  };
-})();

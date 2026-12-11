@@ -5,7 +5,7 @@ export default {
       id: 'eng.lines.linebasics',
       gist: 'Het station met de langste cyclustijd bepaalt de output van de lijn, en elke cyclustijd moet op of onder de takt blijven.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.linebasics',
       title: 'Een lijn lezen: stations, cyclustijd en transport',
       pre: [
         {
@@ -78,7 +78,7 @@ export default {
       id: 'eng.lines.layout',
       gist: 'Een buffer vangt stops op maar kost ruimte en voorraad en verstopt problemen; inspecteer vooral vóór een dure of onomkeerbare stap.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.layout',
       title: 'Lijntypes, buffers en inspectie',
       pre: [
         {
@@ -149,7 +149,7 @@ export default {
       id: 'eng.lines.buffers',
       gist: 'Een buffer heeft stopduur gedeeld door cyclustijd aan plekken nodig, genoeg voor de meeste stops, en werkt alleen als hij weer kan vollopen.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.buffers',
       title: 'Buffers dimensioneren: blocked, starved en bijvullen',
       pre: [
         {
@@ -222,7 +222,10 @@ export default {
       id: 'eng.lines.simulation',
       gist: 'Onderhanden werk is output maal doorlooptijd (wet van Little); simuleer een gekoppelde lijn bij dure beslissingen en valideer het model eerst.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      pictures: [
+        { id: 'eng.lines.simulation.little', after: 2, alt: "De wet van Little als snelle check op het voorbeeld: onderhanden werk is output maal doorlooptijd, 40 gedeeld door 112 is 0,36 uur, dicht bij de geplande 20 minuten." },
+        { id: 'eng.lines.simulation.stops', after: 'example', alt: "Tabel: het model stopt precies 3 minuten per 2 uur, echte stops duren 30 seconden tot 20 minuten en komen in clusters." },
+      ],
       title: 'Lijnsimulatie, de wet van Little en opstarten',
       pre: [
         {

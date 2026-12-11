@@ -1,40 +1,30 @@
-// Dev tool, not shipped. Builds the explainer film "Een lijn lezen / Reading a
-// line" for the topic Lijnontwerp of Lijnen en automatisering (linebasics L1,
-// layout L2, buffers L3, simulation L4).
+// Dev tool, not shipped. The room of the three line-design films (film split, family eng.lines.design, 11 Dec 2026:
+// the old film "Een lijn lezen" served four lessons and is split; its id retires): four portal stations over one
+// belt conveyor, each with a pneumatic cylinder and a stack light, a supply pallet behind station 1 and a tote at
+// the end, operators behind the manual stations, a light curtain in front of the automatic test, footprints on the
+// floor and belt zones that light up. The films eng.lines.linebasics, eng.lines.layout and eng.lines.buffers import
+// it; each composes its own scenes, scenarios, cameras and stage (stage-lib.js is the shared stage library in this
+// folder). The lesson simulation is a text lesson now.
 //
-//   node films/eng.lines.design/build.mjs            build the page
-//   node films/eng.lines.design/build.mjs --audit    build, then report pace, terms and geometry
+// The products on the belt are moved by the same discrete line simulation as the figure eng.lines.buffer (lineSim
+// below, also run here to assert each scenario's story), so blocked and starved happen because the model says so.
+// Cards in stage space carry the cycle-time chart, the cell, the buffer level and the WIP counter.
 //
-// Writes src/content/courses/films/eng.lines.design.html: one offline page with
-// the anatomy kit, the stage script and the player inlined. Storyboard:
-// docs/superpowers/plans/2026-11-07-v14-explainer-films.md, section 3.4.
-//
-// The drawing is the world of the figure eng.lines.buffer (same parts, same
-// camera): four portal stations over one belt conveyor, each with a pneumatic
-// cylinder and a stack light, a supply pallet behind station 1 and a tote at
-// the end. The film adds operators behind the manual stations, a light curtain
-// in front of the automatic test, footprints on the floor and belt zones that
-// light up. The products on the belt are moved by the same discrete line
-// simulation as the figure (lineSim below, also run here to assert each
-// scene's story), so blocked and starved happen because the model says so.
-// Cards in stage space carry the cycle-time chart, the cell, the buffer level,
-// the simulation screen and Little's law.
-//
-// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it
-// lives somewhere else on your machine.
+// The kit comes from the anatomy skill; point ANATOMY_SKILL at its folder if it lives somewhere else on your machine.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { shake } from '../_kit/shake.mjs';
 import { defineFilm, auditReport, resolveFilm, allLessons } from '../_kit/build-film.mjs';
 import { beatStarts, wordsOf, minSceneDur } from '../_kit/timeline.mjs';
 
 const SKILL = process.env.ANATOMY_SKILL
   ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
-const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
+export const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 const A = await import(pathToFileURL(join(SKILL, 'kit/audit.mjs')).href);
-const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
-const HERE = dirname(fileURLToPath(import.meta.url));
+export const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);
+export const HERE = dirname(fileURLToPath(import.meta.url));
 
 // ---------------------------------------------------------------- the model
 // Asserted against the worked examples of the lessons (the build fails if a
@@ -71,10 +61,6 @@ const REFILL = PER_B - PER_C;
 const FILL_MIN = (PLACES3 / REFILL) * 60;
 assert(PLACES3 === 5 && PER_B === 120 && PER_C === 100 && REFILL === 20, '5 places, 120 and 100 an hour');
 assert(FILL_MIN === 15 && 5 / 20 === 0.25 && 20 - STOP3 / 60 === 17, '15 min refill, 17 min running');
-// simulation: 112 an hour against 105, about 40 products in the line → 0,36 h ≈ 21 min
-const SIM = { out: 112, target: 105, wip: 40, fixed: [3, 2] };
-const LEAD_H = SIM.wip / SIM.out;
-assert(near(LEAD_H, 0.36, 0.005) && Math.round(LEAD_H * 60) === 21, 'Little: 40 / 112 = 0,36 h ≈ 21 min');
 
 // The line model, the same as the figure's: a station takes a product from the
 // buffer before it, works its cycle, and puts it in the buffer after it if a
@@ -141,8 +127,6 @@ const SC = [
   ],
   [{ b0: 0, b1: 2, cyc: CYC3, cap: [2, PLACES3, 2], init: [1, PLACES3, 0], stops: [[], [[12, 230]], [], []], T: [0, 70, 150, 250] }],
   [{ b0: 0, b1: 3, cyc: CYC3, cap: [2, PLACES3, 2], init: [2, 0, 0], stops: [], T: [0, 220, 520, 640, 760] }],
-  [{ b0: 0, b1: 4, cyc: [30, 32, 30, 31], cap: [4, 4, 4], init: [2, 2, 2], stops: [[], [[150, 230]], [], [[380, 410]]], T: [0, 100, 200, 300, 400, 500] }],
-  [{ b0: 0, b1: 2, cyc: [30, 32, 30, 31], cap: [4, 4, 4], init: [3, 4, 3], stops: [], T: [0, 100, 200, 300] }],
 ];
 // The story each scene tells, checked on the model.
 {
@@ -429,7 +413,7 @@ const foot = (i, cue) => `<g${cueA(cue)}><path class="fp-foot" d="${k.planOutlin
 const gap = (j) => `<path class="fp-zone" d="${k.planOutline({ x: ST[j] + 10, y: BELT.y + 0.6, w: ST[j + 1] - ST[j] - 20, d: BELT.d - 1.2, r: 0.6 }, BT + 0.05, P, 2)}"/>`;
 const zone = (j, cue, q = MAXCAP) => `<path class="fp-zone" d="${k.planOutline({ x: ST[j + 1] - SLOT0 - PITCH * (q - 0.5), y: BELT.y + 0.6, w: PITCH * q, d: BELT.d - 1.2, r: 0.6 }, BT + 0.05, P, 2)}"/>`;
 const marks = [
-  foot(2, 'bn'), foot(0, 'fA'), foot(2, 'fC'),
+  foot(2, 'bn'), foot(0, 'fA'), foot(2, 'fC'), foot(0, 'insR'), foot(1, 'insC'), foot(2, 'insD'), foot(3, 'insE'),
   `<g${cueA('linked')}>${[0, 1, 2].map(gap).join('')}</g>`,
   `<g${cueA('buffer')}>${zone(1, 'buffer')}${zone(2, 'buffer')}</g>`,
   `<g${cueA('bufC')}>${zone(1, 'bufC', PLACES3)}</g>`,
@@ -460,8 +444,6 @@ const hud = [
   g('cellC', slot('cell', 'cellBody')),
   g('levelC', [g('levelBase', ''), slot('spare', 'levelUp'), g('levelRest', '')].join('')),
   g('wipC', slot('wip', 'wipBody')),
-  g('simC', [g('simBase', ''), slot('sim', 'simRows'), slot('mtbf', 'simMtbf'), slot('mttr', 'simMttr')].join('')),
-  g('littleC', [slot('little', 'littleBody'), g('littleCurve', '')].join('')),
 ].join('');
 // Page weight: drop a line point within 0.45 units of the last one kept (plain M/L/Z paths only).
 const slim = (s) => s.replace(/ d="([^"]*)"/g, (m, d) => {
@@ -497,245 +479,34 @@ const LEFT_N = cam([10, -6, 26], 760, [250, 236]);
 const FIRST = cam([ST[0] + 30, -8, 28], 460);
 const BC = cam([ST[2] - 26, -6, 28], 400);
 const LINK = cam([ST[2] - 10, -6, 30], 470);
-const KEYS = [
-  [WHOLE, WHOLE, MID, START], // s1 along the line
-  [OPV, PRESS, TEST, STACK], // s2 person or machine
-  [LEFT, LEFT, LEFT, LEFT], // s3 time every station
-  [WHOLE, WHOLE, LEFT], // s4 paced, unpaced or cell
-  [MID, LINK, WHOLE, BC], // s5 hard-linked
-  [BC, FIRST, BC], // s6 blocked and starved
-  [LEFT, LEFT, LEFT_N, BC], // s7 refilling
-  [LEFT, LEFT, LEFT, LEFT, LEFT], // s8 simulating
-  [LEFT, LEFT, LEFT], // s9 Little's law
-];
+// ---------------------------------------------------------------- scenarios of the line model, by the old scene
+// (the films pick the ones they show; the story asserts above run on all of them)
+export const SCENARIOS = { s1: SC[0], s2: SC[1], s3: SC[2], s4: SC[3], s5: SC[4], s6: SC[5], s7: SC[6] };
 
-// ---------------------------------------------------------------- the film
-const LB = 'eng.lines.linebasics';
-const LA = 'eng.lines.layout';
-const BU = 'eng.lines.buffers';
-const SI = 'eng.lines.simulation';
-const spec = {
-  id: 'eng.lines.design',
-  title: { nl: 'Een lijn lezen', en: 'Reading a line' },
-  lessons: [LB, LA, BU, SI],
-  scenes: [
-    {
-      // v14b: the Basis "how it works": a walk along the line
-      id: 's1', lesson: LB, level: 1, still: 0.5, title: { nl: 'Langs de lijn', en: 'Along the line' },
-      beats: [
-        { nl: 'Een assemblagelijn: een rij {t:Station|stations}, elk met één vast deel van het werk.', en: 'An assembly line: a row of {t:Station|stations}, each doing one fixed part of the work.', cue: { Station: 'station' } },
-        { nl: 'Een {t:Transportband|transportband} brengt het product van station naar station.', en: 'A {t:Conveyor|conveyor} carries the product from station to station.', cue: { Transportband: 'belt' } },
-        { nl: 'Bij elk station komt er iets bij: huis, waaier, deksel, test. Aan het eind is de pomp af.', en: 'Each station adds something: housing, impeller, cover, test. At the end the pump is done.' },
-        { nl: 'Volg één product en vraag bij elk station: wat komt erbij, en doet een mens of een machine dat?', en: 'Follow one product and ask at each station: what is added, and does a person or a machine do it?' },
-      ],
-    },
-    {
-      id: 's2', lesson: LB, level: 1, still: 0.5, title: { nl: 'Mens of machine', en: 'Person or machine' },
-      beats: [
-        { nl: 'Handmatig: een mens met handgereedschap, zoals hier bij het huis en het deksel.', en: 'Manual: a person with hand tools, like here at the housing and the cover.', cues: ['op'] },
-        { nl: 'Halfautomatisch: de mens legt in, een pers doet het werk.', en: 'Semi-automatic: the person loads, a press does the work.', cues: ['ram1', 'op1'] },
-        { nl: 'Volautomatisch: de machine doet alles, achter een lichtscherm dat stopt als iemand erdoor reikt.', en: 'Fully automatic: the machine does it all, behind a light curtain that stops if someone reaches in.', cues: ['guard'] },
-        { nl: 'De {t:Signaalzuil|signaalzuil}: meestal groen draait, geel wacht, rood storing.', en: 'The {t:Stack light|stack light}: usually green running, yellow waiting, red fault.', cue: { Signaalzuil: 'stack' } },
-      ],
-    },
-    {
-      id: 's3', lesson: LB, level: 1, still: 0.5, title: { nl: 'Klok elk station', en: 'Time every station' },
-      beats: [
-        { nl: 'Klok de {t:Cyclustijd|cyclustijd} van elk station: {n:50}, {n:55}, {n:65} en {n:45} seconden.', en: 'Time the {t:Cycle time|cycle time} of each station: {n:50}, {n:55}, {n:65} and {n:45} seconds.', cue: { Cyclustijd: 'cyc' } },
-        { nl: 'Het traagste station is de {t:Bottleneck|bottleneck}: de lijn gaat niet sneller dan {n:65} seconden.', en: 'The slowest station is the {t:Bottleneck|bottleneck}: the line cannot beat {n:65} seconds.', cue: { Bottleneck: 'bn' } },
-        { nl: 'De {t:Takt|takt} is de tijd per product voor de klant: {n:25200} / {n:420} = {n:60} seconden.', en: '{t:Takt|Takt} is the time per product for the customer: {n:25200} / {n:420} = {n:60} seconds.', cue: { Takt: 'takt' }, read: { nl: '{n:7} uur = {n:25200} s', en: '{n:7} hours = {n:25200} s' } },
-        { nl: '{n:65} is boven de takt: {n:387} pompen per dienst, {n:33} te weinig. Daar kijk je eerst.', en: '{n:65} is above takt: {n:387} pumps per shift, {n:33} short. That is where you look first.', cues: ['bn'], read: { nl: '{n:25200} / {n:65} = {n:387} per dienst', en: '{n:25200} / {n:65} = {n:387} per shift' } },
-      ],
-    },
-    {
-      id: 's4', lesson: LA, level: 2, still: 0.5, title: { nl: 'Getakt, vrij of cel', en: 'Paced, unpaced or cell' },
-      beats: [
-        { nl: 'Een {t:Getakte lijn|getakte lijn} schuift alles tegelijk door, op de takt. Elk station moet op tijd klaar zijn.', en: 'A {t:Paced line|paced line} moves everything on together, on the takt. Every station must finish in time.', cue: { 'Getakte lijn': 'belt' } },
-        { nl: 'In een vrije lijn geeft elk station door als het klaar is, met kleine wachtrijen ertussen.', en: 'In an unpaced line each station passes on when it is done, with small queues in between.' },
-        { nl: 'Een {t:Cel|cel}: machines in een U, met een paar operators die met het werk meelopen.', en: 'A {t:Cell|cell}: machines in a U, with a few operators who walk with the work.', cue: { Cel: 'cell' } },
-      ],
-    },
-    {
-      id: 's5', lesson: LA, level: 2, still: 0.5, title: { nl: 'Star gekoppeld', en: 'Hard-linked' },
-      beats: [
-        { nl: 'Vier stations van {n:40} seconden, ertussen plek voor {n:1}. De pers in station 3 loopt {n:4} minuten vast.', en: 'Four stations of {n:40} seconds, room for {n:1} between them. The press in station 3 jams for {n:4} minutes.', cues: ['ram2'] },
-        { nl: '{t:Star gekoppeld|Star gekoppeld}: één stop legt alles stil. Station 1, 2 en 4 wachten.', en: '{t:Hard-linked|Hard-linked}: one stop stops everything. Stations 1, 2 and 4 wait.', cue: { 'Star gekoppeld': 'linked' }, cues: ['stack'] },
-        { nl: 'Zonder buffers vermenigvuldigen de beschikbaarheden: acht stations van {n:95}% geven zo’n {n:66}%.', en: 'Without buffers, availabilities multiply: eight stations at {n:95}% give about {n:66}%.', read: { nl: '{n:95}% × … × {n:95}% (acht keer) ≈ {n:66}%', en: '{n:95}% × … × {n:95}% (eight times) ≈ {n:66}%' } },
-        { nl: 'Een {t:Buffer|buffer} vangt de stop op: {n:240} / {n:40} = {n:6} plekken ervoor en erna.', en: 'A {t:Buffer|buffer} absorbs the stop: {n:240} / {n:40} = {n:6} places before and after.', cue: { Buffer: 'buffer' } },
-      ],
-    },
-    {
-      id: 's6', lesson: BU, level: 3, still: 0.5, title: { nl: 'Blocked en starved', en: 'Blocked and starved' },
-      beats: [
-        { nl: 'Pers B ({n:30} s) valt stil. Bottleneck C ({n:36} s) werkt door uit de buffer van {n:5} plekken.', en: 'Press B ({n:30} s) stops. Bottleneck C ({n:36} s) works on from the buffer of {n:5} places.', cues: ['bufC'], read: { nl: '{n:180} / {n:36} = {n:5} plekken', en: '{n:180} / {n:36} = {n:5} places' } },
-        { nl: 'Station A raakt {t:Blocked|blocked}: het heeft een product af, maar de plek erna is vol.', en: 'Station A gets {t:Blocked|blocked}: it has a product done, but the place after it is full.', cue: { Blocked: 'fA' } },
-        { nl: 'Duurt de stop langer dan {n:3} minuten, dan is de buffer leeg en staat C {t:Starved|starved}.', en: 'If the stop lasts longer than {n:3} minutes, the buffer is empty and C is {t:Starved|starved}.', cue: { Starved: 'fC' } },
-      ],
-    },
-    {
-      id: 's7', lesson: BU, level: 3, still: 0.5, title: { nl: 'Weer vol lopen', en: 'Filling up again' },
-      beats: [
-        { nl: 'B maakt {n:120} per uur, C {n:100}: die {t:Overcapaciteit|overcapaciteit} vult de buffer weer.', en: 'B makes {n:120} an hour, C {n:100}: that {t:Spare capacity|spare capacity} refills the buffer.', cue: { Overcapaciteit: 'spare' } },
-        { nl: '{n:20} per uur: {n:5} plekken in {n:15} minuten. Met een stop elke {n:20} minuten net op tijd.', en: '{n:20} an hour: {n:5} places in {n:15} minutes. With a stop every {n:20} minutes, just in time.', cues: ['spare'], read: { nl: '{n:5} / {n:20} = {n:0.25} uur = {n:15} min', en: '{n:5} / {n:20} = {n:0.25} hour = {n:15} min' } },
-        { nl: 'Alle producten in stations en buffers samen: het {t:Onderhanden werk|onderhanden werk}.', en: 'All products in stations and buffers together: the {t:WIP|WIP}.', cue: { 'Onderhanden werk': 'wip' } },
-        { nl: 'Bescherm de bottleneck: de buffer ervoor vol, de buffer erna bijna leeg.', en: 'Protect the bottleneck: the buffer before it full, the buffer after it nearly empty.', cues: ['fC'] },
-      ],
-    },
-    {
-      id: 's8', lesson: SI, level: 4, still: 0.5, title: { nl: 'Simuleren', en: 'Simulating' },
-      beats: [
-        { nl: 'Een {t:Discrete-eventsimulatie|discrete-eventsimulatie} speelt elk product en elke stop af in de tijd.', en: 'A {t:Discrete-event simulation|discrete-event simulation} plays every product and every stop in time.', cue: { 'Discrete-eventsimulatie': 'sim' } },
-        { nl: '{t:MTBF|MTBF}: de gemiddelde draaitijd tussen twee stops.', en: '{t:MTBF|MTBF}: the average running time between two stops.', cue: { MTBF: 'mtbf' } },
-        { nl: '{t:MTTR|MTTR}: hoe lang een stop gemiddeld duurt. Het model is zo goed als die stopdata.', en: '{t:MTTR|MTTR}: how long a stop lasts on average. The model is as good as that stop data.', cue: { MTTR: 'mttr' } },
-        { nl: 'Het model belooft {n:112} per uur tegen {n:105}, met stops van precies {n:3} minuten per {n:2} uur.', en: 'The model promises {n:112} an hour against {n:105}, with stops of exactly {n:3} minutes every {n:2} hours.', cues: ['sim'] },
-        { nl: 'Echte stops duren {n:30} seconden tot {n:20} minuten. Vraag om echte stopdata en een validatie.', en: 'Real stops last {n:30} seconds to {n:20} minutes. Ask for real stop data and a validation.', cues: ['sim'] },
-      ],
-    },
-    {
-      id: 's9', lesson: SI, level: 4, still: 0.5, title: { nl: 'De wet van Little', en: 'Little’s law' },
-      beats: [
-        { nl: '{t:Wet van Little|Wet van Little}: onderhanden werk = output × doorlooptijd.', en: '{t:Little’s law|Little’s law}: WIP = throughput × lead time.', cue: { 'Wet van Little': 'little' } },
-        { nl: '{n:40} producten in de lijn bij {n:112} per uur: {n:0.36} uur, zo’n {n:21} minuten in de lijn.', en: '{n:40} products in the line at {n:112} an hour: {n:0.36} hour, about {n:21} minutes in the line.', cues: ['little', 'wip'], read: { nl: '{n:40} / {n:112} = {n:0.36} uur ≈ {n:21} min', en: '{n:40} / {n:112} = {n:0.36} hour ≈ {n:21} min' } },
-        { nl: 'Na de eerste plekken geven grotere buffers vaak weinig output erbij, maar veel meer doorlooptijd.', en: 'After the first few places, bigger buffers often add little output but much more lead time.' },
-      ],
-    },
-  ],
-  skip: [],
-};
+export const FILM_CAMS = { WHOLE, START, MID, END, OPV, PRESS, TEST, STACK, LEFT, LEFT_N, FIRST, BC, LINK };
+export { P, W, H, ST, at, g, near, assert, lineSim, DT, PLACES2, PLACES3 };
+export { svg };
 
-// ---------------------------------------------------------------- the narration (v14b)
-// What the voice says, per scene and beat: a fuller explanation than the
-// caption, so the film replaces the lesson text. Same markers; the build checks
-// its terms and numbers against the lessons. Units are written as said
-// (seconden, minuten, procent); a number the voice would read badly (25.200)
-// is written as words. A term is named while its cue is lit.
-const SAY = [
-  [ // s1 along the line
-    { nl: 'Dit is een assemblagelijn voor waterpompen: een rij {t:Station|stations}, werkplekken waar telkens één vast deel van het werk gebeurt.',
-      en: 'This is an assembly line for water pumps: a row of {t:Station|stations}, workplaces where one fixed part of the work is done.' },
-    { nl: 'Een {t:Transportband|transportband}, een bewegende band of ketting, brengt het product van station naar station.',
-      en: 'A {t:Conveyor|conveyor}, a moving belt or chain, carries the product from station to station.' },
-    { nl: 'Bij elk station komt er iets bij: het pomphuis, de waaier, het deksel met zes schroeven, en tot slot de test: dan is de pomp af.',
-      en: 'Each station adds something: the pump housing, the impeller, the cover with six screws, and finally the test: then the pump is done.' },
-    { nl: 'Volg één product en tel de stations. Vraag bij elk: wat komt hier bij, en doet een mens dat of een machine?',
-      en: 'Follow one product and count the stations. Ask at each one: what is added here, and does a person or a machine do it?' },
-  ],
-  [ // s2 person or machine
-    { nl: 'Een handmatig station is een mens met handgereedschap, zoals hier bij het huis en het deksel.',
-      en: 'A manual station is a person with hand tools, like here at the housing and the cover.' },
-    { nl: 'Halfautomatisch: de mens legt in en start, en een machine doet het werk. Deze pers drukt de waaier op zijn plek.',
-      en: 'Semi-automatic: the person loads and starts, and a machine does the work. This press pushes the impeller into place.' },
-    { nl: 'Volautomatisch doet de machine alles, zoals deze test, achter afscherming: een lichtscherm stopt de machine als iemand erdoor reikt.',
-      en: 'Fully automatic, the machine does it all, like this test, behind guarding: a light curtain stops the machine when someone reaches through.' },
-    { nl: 'En aan de {t:Signaalzuil|signaalzuil}, de lampenpaal op de machine: meestal groen draait, geel wacht, rood storing. Dat verschilt soms per fabriek.',
-      en: 'And by the {t:Stack light|stack light}, the lamp column on the machine: usually green running, yellow waiting, red a fault. That can differ per plant.' },
-  ],
-  [ // s3 time every station
-    { nl: 'De {t:Cyclustijd|cyclustijd} is hoe lang een station over één product doet. Met de stopwatch: {n:50}, {n:55}, {n:65} en {n:45} seconden.',
-      en: 'The {t:Cycle time|cycle time} is how long a station takes for one product. With a stopwatch: {n:50}, {n:55}, {n:65} and {n:45} seconds.' },
-    { nl: 'Het langzaamste station is de {t:Bottleneck|bottleneck}: de hele lijn kan niet sneller. Ervoor hopen de producten zich op.',
-      en: 'The slowest station is the {t:Bottleneck|bottleneck}: the whole line cannot go faster. Products pile up in front of it.' },
-    { nl: 'De {t:Takt|takt} is de tijd per product voor de klantvraag. Zeven uur is vijfentwintigduizend tweehonderd seconden, gedeeld door {n:420} pompen: {n:60} seconden.',
-      en: '{t:Takt|Takt} is the time per product to meet demand. Seven hours is twenty-five thousand two hundred seconds, divided by {n:420} pumps: {n:60} seconds.' },
-    { nl: 'Het dekselstation zit met {n:65} seconden boven de takt: {n:387} pompen per dienst, {n:33} te weinig. Daar kijk je eerst.',
-      en: 'The cover station, at {n:65} seconds, is above takt: {n:387} pumps per shift, {n:33} short. That is where you look first.' },
-  ],
-  [ // s4 paced, unpaced or cell
-    { nl: 'In een {t:Getakte lijn|getakte lijn} schuift de band alles tegelijk door, op de takt: elk station moet op tijd klaar zijn.',
-      en: 'In a {t:Paced line|paced line} the belt moves everything on together, on the takt: every station must finish in time.' },
-    { nl: 'In een vrije lijn geeft elk station door als het klaar is, meestal op pallets over een doorlopende band, met kleine wachtrijen ertussen.',
-      en: 'In an unpaced line each station passes on when it is done, usually on pallets over a belt that keeps running, with small queues in between.' },
-    { nl: 'Een {t:Cel|cel} is een compacte groep machines, vaak in een U, met een paar operators die met het werk meelopen. Cellen passen bij veel varianten, getakte lijnen bij grote, stabiele aantallen.',
-      en: 'A {t:Cell|cell} is a compact group of machines, often in a U, with a few operators who walk with the work. Cells suit many variants, paced lines high, stable volumes.' },
-  ],
-  [ // s5 hard-linked
-    { nl: 'Vier stations van zo’n {n:40} seconden, met plek voor {n:1} product ertussen. Station 3, een inperspers, loopt soms {n:4} minuten vast.',
-      en: 'Four stations of about {n:40} seconds, with room for {n:1} product between them. Station 3, a press-fit unit, sometimes jams for {n:4} minutes.' },
-    { nl: 'Zonder buffers is de lijn {t:Star gekoppeld|star gekoppeld}: station 1 en 2 raken hun product niet kwijt, station 4 krijgt niks. Station 1 en 2 sneller maken helpt dus niet.',
-      en: 'Without buffers the line is {t:Hard-linked|hard-linked}: stations 1 and 2 cannot pass their product on, station 4 gets nothing. So faster stations 1 and 2 do not help.' },
-    { nl: 'Dan vermenigvuldigen de beschikbaarheden zich: acht stations die elk {n:95} procent van de tijd kunnen draaien, geven samen zo’n {n:66} procent.',
-      en: 'Then the availabilities multiply: eight stations that can each run {n:95} percent of the time give about {n:66} percent together.' },
-    { nl: 'Een {t:Buffer|buffer} is een kleine wachtrij tussen twee stations. Reken hem op de stop: {n:240} seconden gedeeld door {n:40} is {n:6} plekken. Buffers vangen stops op, ze halen ze niet weg.',
-      en: 'A {t:Buffer|buffer} is a small queue between two stations. Size it on the stop: {n:240} seconds divided by {n:40} is {n:6} places. Buffers absorb stops, they do not remove them.' },
-  ],
-  [ // s6 blocked and starved
-    { nl: 'Nu stations A tot D. Pers B doet {n:30} seconden, lektester C {n:36}: C is de bottleneck, met een buffer van {n:5} plekken ervoor. B valt stil, en C werkt door uit de buffer.',
-      en: 'Now stations A to D. Press B takes {n:30} seconds, leak tester C {n:36}: C is the bottleneck, with a buffer of {n:5} places in front. B stops, and C works on from the buffer.' },
-    { nl: 'Station A heeft een product af, maar de plek erna is vol: A is {t:Blocked|blocked}.',
-      en: 'Station A has finished a product, but the place after it is full: A is {t:Blocked|blocked}.' },
-    { nl: 'Duurt de stop langer dan {n:3} minuten, dan is de buffer leeg. C kan werken, maar er komt niks aan: C is {t:Starved|starved}.',
-      en: 'If the stop lasts longer than {n:3} minutes, the buffer is empty. C could work, but nothing arrives: C is {t:Starved|starved}.' },
-  ],
-  [ // s7 filling up again
-    { nl: 'Een buffer werkt alleen als hij weer vol kan lopen. B maakt {n:120} per uur, C {n:100}: dat verschil is de {t:Overcapaciteit|overcapaciteit}.',
-      en: 'A buffer only works if it can fill up again. B makes {n:120} an hour, C {n:100}: that difference is the {t:Spare capacity|spare capacity}.' },
-    { nl: 'De buffer loopt vol met {n:20} per uur: {n:5} plekken kosten {n:15} minuten. Met een stop elke {n:20} minuten draait B zo’n {n:17} minuten ertussen, net genoeg. Stops elke tien minuten? Pak dan de stops aan.',
-      en: 'The buffer refills at {n:20} an hour: {n:5} places take {n:15} minutes. With a stop every {n:20} minutes, B runs about {n:17} minutes in between, just enough. Stops every ten minutes? Then attack the stops.' },
-    { nl: 'Alle producten in de stations en buffers samen zijn het {t:Onderhanden werk|onderhanden werk}.',
-      en: 'All products in the stations and buffers together are the {t:WIP|WIP}, the work in progress.' },
-    { nl: 'Bescherm dus eerst de bottleneck: de buffer ervoor vol, tegen starved, de buffer erna bijna leeg, tegen blocked.',
-      en: 'So protect the bottleneck first: the buffer before it full, against starved, the buffer after it nearly empty, against blocked.' },
-  ],
-  [ // s8 simulating
-    { nl: 'Een {t:Discrete-eventsimulatie|discrete-eventsimulatie} speelt elk product, elke stop en elke reparatie af in de tijd, met de echte spreiding.',
-      en: 'A {t:Discrete-event simulation|discrete-event simulation} plays every product, stop and repair in time, with the real spread.' },
-    { nl: '{t:MTBF|MTBF} is de gemiddelde draaitijd tussen twee stops.',
-      en: '{t:MTBF|MTBF} is the average running time between two stops.' },
-    { nl: '{t:MTTR|MTTR} is de gemiddelde duur van een stop. Komen die stopdata uit machinedata, of zijn ze een gok van de leverancier?',
-      en: '{t:MTTR|MTTR} is the average length of a stop. Does that stop data come from machine data, or is it a guess by the supplier?' },
-    { nl: 'Een integrator belooft {n:112} per uur tegen een doel van {n:105}. Maar in zijn model stopt elk station precies {n:3} minuten per {n:2} uur.',
-      en: 'An integrator promises {n:112} an hour against a target of {n:105}. But in his model every station stops for exactly {n:3} minutes every {n:2} hours.' },
-    { nl: 'Echte stops duren {n:30} seconden tot {n:20} minuten, en vaste stops laten buffers mooier lijken. Vraag om echte stopdata, en toets het model aan een bestaande lijn.',
-      en: 'Real stops last {n:30} seconds to {n:20} minutes, and fixed stops flatter the buffers. Ask for real stop data, and validate the model on an existing line.' },
-  ],
-  [ // s9 Little's law
-    { nl: 'De snelle check is de {t:Wet van Little|wet van Little}: onderhanden werk is output maal doorlooptijd.',
-      en: 'The quick check is {t:Little’s law|Little’s law}: WIP equals throughput times lead time.' },
-    { nl: 'In het model zitten zo’n {n:40} producten, bij {n:112} per uur: {n:0.36} uur, zo’n {n:21} minuten in de lijn. Dicht bij de geplande {n:20}.',
-      en: 'The model holds about {n:40} products, at {n:112} an hour: {n:0.36} hour, about {n:21} minutes in the line. Close to the planned {n:20}.' },
-    { nl: 'Na de eerste plekken geven grotere buffers vaak iets meer output, maar veel meer doorlooptijd. Vraag dus: waar vlakt de output af?',
-      en: 'After the first few places, bigger buffers often give a little more output but much more lead time. So ask: where does the output level off?' },
-  ],
-];
-spec.scenes.forEach((s, si) => {
-  if (!SAY[si] || SAY[si].length !== s.beats.length) throw new Error(`narration: scene ${si + 1} needs ${s.beats.length} lines`);
-  s.beats.forEach((b, bi) => { b.say = SAY[si][bi]; });
-  const segs = SC[si];
-  if (segs[0].b0 !== 0 || segs[segs.length - 1].b1 !== s.beats.length - 1) throw new Error(`scenario: scene ${si + 1} does not cover its beats`);
-  segs.forEach((seg) => { if (seg.T.length !== seg.b1 - seg.b0 + 2) throw new Error(`scenario: scene ${si + 1} T length`); });
-  if (KEYS[si].length !== s.beats.length) throw new Error(`camera: scene ${si + 1} needs ${s.beats.length} keys`);
-});
-
-// Scene lengths from the captions (reading pace with some air), then reduced
-// motion: each beat's still sits late in that beat.
-const C = {
-  W, H, ST, SLOT0, PITCH, MAXCAP, BT, PART_H, STROKE, TOTE_X: TOTE.x + TOTE.w / 2, TOTE_H, BELT_END: BED.x + BED.w, OP_Y, CURT, KEYS, SC, DT,
-  CYC1, TAKT, BN1, OUT1, CYC3, PLACES3, PER_B, PER_C, FILL_MIN, SIM, LEAD_H,
-};
-{
-  spec.scenes.forEach((s) => { s.dur = 10; });
-  const pre = resolveFilm(spec, await allLessons());
-  pre.scenes.forEach((s, si) => {
-    const words = Math.max(...['nl', 'en'].map((lang) => wordsOf(s.beats.map((b) => b.text[lang]).join(' '))));
-    spec.scenes[si].dur = Math.ceil(minSceneDur(words) + 1.6 * s.beats.length);
-  });
-  C.dur = spec.scenes.map((s) => s.dur);
-  const again = resolveFilm(spec, await allLessons());
-  again.scenes.forEach((s, si) => {
-    const st = beatStarts(s, 'nl').map((t) => t / s.dur);
-    spec.scenes[si].beats.forEach((b, bi) => {
-      const a = st[bi];
-      const e = bi + 1 < st.length ? st[bi + 1] : 1;
-      b.still = Math.round((a + 0.8 * (e - a)) * 1000) / 1000;
-    });
-  });
+// ---------------------------------------------------------------- page script
+// The page script of a film: the anatomy kit (tree-shaken to what the scripts name), the preamble (what the stage
+// reads: P, C with this film's cameras per beat, scenarios and scene lengths), the audio warp, the stage library of
+// this folder and the film's own stage (its scenes and the closing of the function).
+const lean = (src) => src.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('//')).join('\n');
+export function stageScriptOf(ownStage, { keys, sc, dur }) {
+  const LIB = lean(readFileSync(join(HERE, 'stage-lib.js'), 'utf8'));
+  const OWN = lean(readFileSync(ownStage, 'utf8'));
+  const WARP = readFileSync(join(HERE, '../_kit/audio-warp.js'), 'utf8');
+  const C = {
+    W, H, ST, SLOT0, PITCH, MAXCAP, BT, PART_H, STROKE, TOTE_X: TOTE.x + TOTE.w / 2, TOTE_H, BELT_END: BED.x + BED.w, OP_Y, CURT, KEYS: keys, SC: sc, DT,
+    CYC1, TAKT, BN1, OUT1, CYC3, PLACES3, PER_B, PER_C, FILL_MIN, dur,
+  };
+  const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C)};\nconst W = ${W}, H = ${H};\n${lineSim.toString()}\n`;
+  const RUNJ = ['timeline.mjs', 'player-runtime.js'].map((f) => readFileSync(join(HERE, '../_kit', f), 'utf8')).join('\n');
+  const kit = shake(kitScript(), `${LIB}\n${OWN}\n${WARP}\n${RUNJ}`);
+  return `${kit.prelude}${kit.body}\n${preamble}${WARP}\n${LIB}\n${OWN}`;
 }
 
-// ---------------------------------------------------------------- page script and styles
-const preamble = `const P = ${JSON.stringify(P)};\nconst C = ${JSON.stringify(C)};\nconst W = ${W}, H = ${H};\n${lineSim.toString()}\n`;
-const stageScript = kitScript() + '\n' + preamble + readFileSync(join(HERE, '../_kit/audio-warp.js'), 'utf8') + '\n' + readFileSync(join(HERE, 'stage.js'), 'utf8');
-
-const css = `
+export const css = `
 .iso{--fp-run:#7FB08C;--fp-wait:#D2B064;--fp-fault:#D9776A}
 .iso[data-theme="light"]{--fp-run:#3E7F52;--fp-wait:#A87A12;--fp-fault:#B04A3A}
 .fp-svg .fp-label{font-family:var(--fp-sans);font-weight:600}
@@ -780,16 +551,36 @@ const css = `
 [data-cue][data-on] .fp-dot{fill:var(--fp-accent)}
 `;
 
-const label = {
-  nl: 'Een assemblagelijn met vier stations boven één transportband. Elk station is een portaal met een pneumatische cilinder en een signaalzuil. Achter de handmatige stations staan operators, voor de automatische test staat een lichtscherm. Pompen gaan van station naar station en krijgen er telkens iets bij: huis, waaier, deksel, testlabel. Kaarten tonen de cyclustijden naast de takt, een cel in U-vorm, het vullen van een buffer, een simulatiescherm met stops en de wet van Little.',
-  en: 'An assembly line with four stations over one belt conveyor. Each station is a portal with a pneumatic cylinder and a stack light. Operators stand behind the manual stations, and a light curtain guards the automatic test. Pumps travel from station to station and gain a part at each: housing, impeller, cover, test label. Cards show the cycle times next to the takt, a U-shaped cell, a buffer filling up, a simulation screen with stops, and Little’s law.',
-};
-
-const { data } = await defineFilm(spec, { svg, script: stageScript, css, kitCss: k.ISO_CSS, label });
-
-if (process.argv.includes('--audit')) {
-  console.log(auditReport(data));
-  const bad = [...svg.matchAll(/ d="([^"]*)"/g)].filter(([, d]) => /NaN|undefined|Infinity|object/.test(d));
-  if (bad.length) throw new Error(`${bad.length} static paths with NaN or undefined`);
-  console.log(`static drawing: ${(svg.length / 1024).toFixed(1)} KB, no NaN in any path`);
+const plainWords = (src) => wordsOf(src.replace(/\{[tn]:([^{}|]*)(\|([^{}]*))?\}/g, (m, a, b, c) => c || a));
+// Builds a film of this room: the scene lengths follow the spoken lines (never shorter than the captions need), the
+// reduced-motion stills sit late in each beat, then the page is written. keys: one camera list per scene (one entry
+// per beat); sc: one scenario per scene (see SCENARIOS).
+export async function buildFilm(spec, { keys, sc, label, stage, audit = false }) {
+  spec.scenes.forEach((s, si) => {
+    if (keys[si].length !== s.beats.length) throw new Error(`camera: scene ${si + 1} needs ${s.beats.length} keys`);
+    const segs = sc[si];
+    if (segs[0].b0 !== 0 || segs[segs.length - 1].b1 !== s.beats.length - 1) throw new Error(`scenario: scene ${si + 1} does not cover its beats`);
+    segs.forEach((seg) => { if (seg.T.length !== seg.b1 - seg.b0 + 2) throw new Error(`scenario: scene ${si + 1} T length`); });
+    const cap = Math.max(...['nl', 'en'].map((l) => s.beats.reduce((a, b) => a + plainWords(b[l]), 0)));
+    const nar = s.beats.reduce((a, b) => a + plainWords(b.say.nl), 0);
+    s.dur = Math.ceil(Math.max(minSceneDur(cap + 6), nar / 2.7));
+  });
+  const again = resolveFilm(spec, await allLessons());
+  again.scenes.forEach((s, si) => {
+    const st = beatStarts(s, 'nl').map((t) => t / s.dur);
+    spec.scenes[si].beats.forEach((b, bi) => {
+      const a = st[bi];
+      const e = bi + 1 < st.length ? st[bi + 1] : 1;
+      b.still = Math.round((a + 0.8 * (e - a)) * 1000) / 1000;
+    });
+  });
+  const script = stageScriptOf(stage, { keys, sc, dur: spec.scenes.map((s) => s.dur) });
+  const { data } = await defineFilm(spec, { svg, script, css, kitCss: k.ISO_CSS, label });
+  if (audit) {
+    console.log(auditReport(data));
+    const bad = [...svg.matchAll(/ d="([^"]*)"/g)].filter(([, d]) => /NaN|undefined|Infinity|object/.test(d));
+    if (bad.length) throw new Error(`${bad.length} static paths with NaN or undefined`);
+    console.log(`static drawing: ${(svg.length / 1024).toFixed(1)} KB, no NaN in any path`);
+  }
+  return data;
 }

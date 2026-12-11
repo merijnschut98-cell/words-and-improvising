@@ -5,7 +5,7 @@ export default {
       id: 'eng.lines.linebasics',
       gist: 'The station with the longest cycle time sets the output of the line, and every cycle time must stay at or below takt.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.linebasics',
       title: 'Reading a line: stations, cycle time and transport',
       pre: [
         {
@@ -78,7 +78,7 @@ export default {
       id: 'eng.lines.layout',
       gist: 'A buffer absorbs stops but costs space and stock and hides problems; inspect above all before a costly or irreversible step.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.layout',
       title: 'Line types, buffers and inspection',
       pre: [
         {
@@ -149,7 +149,7 @@ export default {
       id: 'eng.lines.buffers',
       gist: 'A buffer needs stop duration divided by cycle time in slots, enough for most stops, and only works if it can refill after a stop.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      film: 'eng.lines.buffers',
       title: 'Sizing buffers: blocking, starving and refilling',
       pre: [
         {
@@ -222,7 +222,10 @@ export default {
       id: 'eng.lines.simulation',
       gist: 'Work in progress equals output times lead time (Little\'s law); simulate a coupled line for costly decisions and validate the model first.',
       figure: 'eng.lines.buffer',
-      film: 'eng.lines.design',
+      pictures: [
+        { id: 'eng.lines.simulation.little', after: 2, alt: "Little’s law as the quick check on the example: WIP is throughput times lead time, 40 over 112 is 0.36 hour, close to the planned 20 minutes." },
+        { id: 'eng.lines.simulation.stops', after: 'example', alt: "Table: the model stops exactly 3 minutes every 2 hours, real stops last 30 seconds to 20 minutes and they cluster." },
+      ],
       title: 'Line simulation, Little’s law and ramp-up',
       pre: [
         {
