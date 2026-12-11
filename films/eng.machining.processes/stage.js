@@ -243,7 +243,7 @@ const STAGE = (() => {
   }
 
   // ------------------------------------------------------------ render
-  const MOVING = ['sawChips', 'lChips', 'lDim', 'mChips', 'sparks', 'fPart', 'mSpie', 'lShaft', 'lJawsB', 'lJawsF', 'mShaft', 'mKey', 'mHole', 'gShaft'];
+  const MOVING = ['sawChips', 'lChips', 'lDim', 'mChips', 'sparks', 'fPart', 'mSpie', 'lShaft', 'lJawsB', 'lJawsF', 'mShaft', 'mKey', 'mHole', 'gShaft', 'axes'];
   let shown = -1;
   function render(si, u) {
     if (si !== shown) { shown = si; route(si); }
@@ -394,6 +394,19 @@ const STAGE = (() => {
         if (run > 0.01 && run < 0.99) {
           vis.add('mChips');
           set(E.mChips, chipsSvg([SX - 4, 6, 18], clockS, 5, 2.2, [-30, 40, 40]));
+        }
+        // the last beat names the three axes: X along the table, Y toward the front, Z up
+        const ax = span(u, beat(3, 4), beat(3, 4) + 0.06);
+        if (ax > 0.01) {
+          vis.add('axes');
+          const o = [SX + 200, 110, -60];
+          const arrows = [['X', [150, 0, 0]], ['Y', [0, 150, 0]], ['Z', [0, 0, 150]]].map(([name, d]) => {
+            const a = at(o);
+            const b = at([o[0] + d[0] * ax, o[1] + d[1] * ax, o[2] + d[2] * ax]);
+            const l = at([o[0] + d[0] * 1.3, o[1] + d[1] * 1.3, o[2] + d[2] * 1.3]);
+            return mark(pathOf([a, b])) + mark(arrowHead(a, b, 8)) + `<g style="opacity:${ax.toFixed(2)}">${label(l[0], l[1] + 6, name, 30)}</g>`;
+          }).join('');
+          set(E.axes, arrows);
         }
       } else if (si === 4) {
         key = 70;

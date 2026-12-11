@@ -400,6 +400,7 @@ const world = [
   g('millCol', mill.col),
   g('millTable', [mill.table, g('mShaft', ''), g('mKey', '', ' data-cue="key"'), g('mHole', ''), g('mSpie', '', ' data-cue="key"'), mill.tableF].join('')),
   g('mChips', ''),
+  g('axes', ''),
   g('millHead', mill.head + g('mTool', '', ' data-cue="mill"') + g('mReamer', '', ' data-cue="reamer"'), ' data-cue="mill"'),
   g('millPanel', mill.panel),
   // the furnace
@@ -459,19 +460,19 @@ const spec = {
         say: { nl: 'Verspanen is een onderdeel maken door materiaal weg te snijden, in kleine krulletjes: de spanen. Je begint met een staaf, plaat of gietstuk dat te groot is, en snijdt weg tot de vorm van de tekening overblijft.',
           en: 'Machining is making a part by cutting material away, in small curls called chips. You start with a bar, plate or casting that is too big, and cut until the shape on the drawing is left.' } },
       { nl: 'Het omgekeerde van gieten: precies en flexibel, maar elke gram eraf kost machinetijd en wordt schroot.', en: 'The opposite of casting: precise, but every gram that comes off costs machine time and is scrap.', cues: ['bar'], focus: ['bar'], points: ['t1.2'],
-        say: { nl: 'Het is het omgekeerde van gieten of spuitgieten, waar je materiaal in een vorm duwt. Verspanen is nauwkeurig en flexibel. Maar elke gram die eraf gaat kost machinetijd, en wordt schroot.',
-          en: 'It is the opposite of casting or injection moulding, where you push material into a mould. Machining is precise and flexible. But every gram that comes off costs machine time, and becomes scrap.' } },
+        say: { nl: 'Het is het omgekeerde van gieten, waar je materiaal in een vorm duwt. Verspanen is nauwkeurig en flexibel, maar elke gram die eraf gaat kost machinetijd en wordt schroot.',
+          en: 'It is the opposite of casting, where you push material into a mould. Machining is precise and flexible, but every gram that comes off costs machine time and becomes scrap.' } },
       { nl: 'Deze as begint als stalen staaf van Ø{n:55} mm. De routing noemt zijn machines, op volgorde.', en: 'This shaft starts as a Ø{n:55} mm steel bar. The route lists its machines, in order.', cues: ['bar'], points: ['ex.text.1'],
-        say: { nl: 'Volg deze as van een tandwielkast. Hij begint als een stalen staaf van {n:55} millimeter dik. De routing, de lijst met stappen en machines, zegt waar hij langsgaat, en in welke volgorde.',
-          en: 'Follow this gearbox shaft. It starts as a steel bar, {n:55} millimetres thick. The routing, the list of steps and machines, says where it goes, and in which order.' } },
+        say: { nl: 'Volg deze as van een tandwielkast, een stalen staaf van {n:55} millimeter dik. De routing, de lijst met stappen en machines, zegt waar hij langsgaat, in volgorde.',
+          en: 'Follow this gearbox shaft, a steel bar {n:55} millimetres thick. The routing, the list of steps and machines, says where it goes, in order.' } },
       { nl: 'Stap 1: zagen. Het draaiende zaagblad zakt door de geklemde staaf.', en: 'Step 1: sawing. The spinning blade comes down through the clamped bar.', cues: ['blade'], read: { nl: '1 zagen · {n:1} min', en: '1 saw · {n:1} min' }, points: ['ex.text.1'],
         say: { nl: 'Stap één: zagen. Het zaagblad zakt door de geklemde staaf. In {n:1} minuut heeft hij de goede lengte.',
           en: 'Step one: sawing. The blade comes down through the clamped bar. In {n:1} minute it has the right length.' } },
     ]),
     scene(2, 0.8, { nl: 'Draaien', en: 'Turning' }, [
       { nl: 'Stap 2: de CNC-draaibank. De klauwplaat klemt de as.', en: 'Step 2: the CNC lathe. The chuck grips the shaft.', cues: ['turn'], points: ['ex.text.1'],
-        say: { nl: 'Stap twee: de CNC-draaibank, een draaibank die een computer bestuurt. De klauwplaat klemt de as, en laat hem snel draaien.',
-          en: 'Step two: the CNC lathe, a lathe controlled by a computer. The chuck grips the shaft, and spins it fast.' } },
+        say: { nl: 'Stap twee: de CNC-draaibank, een draaibank die een computer bestuurt. De klauwplaat klemt de as en laat hem draaien.',
+          en: 'Step two: the CNC lathe, a lathe controlled by a computer. The chuck grips the shaft and spins it.' } },
       { nl: 'Bij {t:Draaien|draaien} draait het werkstuk en schuift een stilstaande beitel erlangs.', en: 'In {t:Turning|turning} the part spins and a fixed tool moves along it.', cue: { Draaien: 'turn' }, points: ['t2.1'],
         say: { nl: 'Dat is {t:Draaien|draaien}: het werkstuk draait, en een stilstaande beitel, het snijgereedschap, schuift erlangs.',
           en: 'That is {t:Turning|turning}: the part spins, and a fixed cutting tool moves along it.' } },
@@ -479,11 +480,11 @@ const spec = {
         say: { nl: 'Zo maak je alles wat rond is: assen, bussen, flenzen, schroefdraad, groeven en boringen. Hier draait de beitel de as naar {n:50} millimeter, met kragen waar de diameter verspringt. Dat kost {n:6} minuten.',
           en: 'That is how you make everything round: shafts, bushes, flanges, threads, grooves and bores. Here the tool turns the shaft to {n:50} millimetres, with shoulders where the diameter steps. That takes {n:6} minutes.' } },
       { nl: 'De lagerzitting van Ø{n:35} houdt {n:0.2} mm extra, voor het slijpen later.', en: 'The Ø{n:35} bearing seat keeps {n:0.2} mm extra, for grinding later.', cues: ['turn'], points: ['ex.text.1'],
-        say: { nl: 'Op de lagerzitting van {n:35} millimeter blijft bewust {n:0.2} millimeter extra staan. Die gaat er pas bij het slijpen af.',
-          en: 'On the {n:35} millimetre bearing seat, {n:0.2} millimetres is left on on purpose. That only comes off in grinding.' } },
+        say: { nl: 'Op de lagerzitting van {n:35} millimeter blijft bewust {n:0.2} millimeter staan, voor het slijpen.',
+          en: 'On the {n:35} millimetre bearing seat, {n:0.2} millimetres is left on purpose, for grinding.' } },
       { nl: 'Veel draaibanken hebben aangedreven gereedschap: een frees of boor met eigen motor.', en: 'Many lathes have driven tools: a cutter or drill with its own motor.', focus: null, points: ['t2.2'],
-        say: { nl: 'Op de vloer hoor je een gelijkmatig gesis en zie je spanen wegvliegen. Veel moderne draaibanken hebben ook aangedreven gereedschap. Dat zijn kleine frezen en boren met een eigen motor. Zo maak je een vlak of een dwarsgat zonder naar een andere machine te gaan. Een dwarsgat loopt dwars door het werkstuk.',
-          en: 'On the floor you hear an even hiss and see chips fly off. Many modern lathes also have driven tools. Those are small cutters and drills with their own motor. That way you make a flat or a cross hole without moving to another machine. A cross hole runs straight through the part.' } },
+        say: { nl: 'Veel moderne draaibanken hebben ook aangedreven gereedschap. Dat zijn kleine frezen en boren met een eigen motor. Zo maak je een vlak of een dwarsgat zonder naar een andere machine te gaan. Een dwarsgat loopt dwars door het werkstuk.',
+          en: 'Many modern lathes also have driven tools. Those are small cutters and drills with their own motor. That way you make a flat or a cross hole without moving to another machine. A cross hole runs straight through the part.' } },
     ]),
     scene(3, 0.8, { nl: 'Tolerantie', en: 'Tolerance' }, [
       { nl: 'De {t:Tolerantie|tolerantie} zegt hoeveel een maat van de tekening mag afwijken.', en: 'The {t:Tolerance|tolerance} says how far a size may deviate from the drawing.', cue: { Tolerantie: 'tol' }, read: { nl: 'Ø{n:50} ±{n:0.02} mm', en: 'Ø{n:50} ±{n:0.02} mm' }, points: ['t5.1'],
@@ -495,8 +496,8 @@ const spec = {
     ]),
     scene(4, 0.75, { nl: 'Frezen', en: 'Milling' }, [
       { nl: 'Stap 3: het bewerkingscentrum, voor wat niet rond is. Bij {t:Frezen|frezen} draait de frees.', en: 'Step 3: the machining centre, for what is not round. In {t:Milling|milling} the cutter spins.', cue: { Frezen: 'mill' }, points: ['t3.1'],
-        say: { nl: 'Stap drie: het bewerkingscentrum, voor wat niet rond is. Hier is het andersom: bij {t:Frezen|frezen} draait het gereedschap, de frees.',
-          en: 'Step three: the machining centre, for what is not round. Here it is the other way round. In {t:Milling|milling} the tool spins: the cutter.' } },
+        say: { nl: 'Stap drie: het bewerkingscentrum, voor wat niet rond is. Hier is het andersom. Bij {t:Frezen|frezen} draait de frees.',
+          en: 'Step three: the machining centre, for what is not round. Here it is the other way round. In {t:Milling|milling} the cutter spins.' } },
       { nl: 'De tafel schuift de vastgeklemde as onder de frees door.', en: 'The table moves the clamped shaft under the cutter.', cues: ['mill'], points: ['t3.1'],
         say: { nl: 'Het werkstuk zit vast op de tafel, en schuift onder de frees door. Zo maak je vlakken, kamers, sleuven en contouren: uitsparingen en gebogen omtrekken.',
           en: 'The part is clamped on the table, and moves under the cutter. That is how you make flat faces, pockets, slots and contours: recesses and curved outlines.' } },
@@ -507,8 +508,8 @@ const spec = {
         say: { nl: 'Daarin komt een spie, een stalen blokje. Zo draait een tandwiel of poelie met de as mee.',
           en: 'A key, a small steel block, sits in it. That way a gear or pulley turns with the shaft.' } },
       { nl: 'Drie assen: X links-rechts, Y voor-achter, Z op-neer. Vijfassig kantelt het werkstuk ook.', en: 'Three axes: X left-right, Y front-back, Z up-down. Five-axis also tilts the part.', focus: null, points: ['t3.2'],
-        say: { nl: 'Een gewone freesmachine beweegt in drie richtingen. Die heten de assen. Links en rechts is X. Voor en achter is Y. Op en neer is Z. Vijfassige machines kantelen ook het werkstuk of de gereedschapskop. Dat is nodig voor vormen als pompwaaiers.',
-          en: 'A normal milling machine moves in three directions. Those are called the axes. Left and right is X. Front and back is Y. Up and down is Z. Five-axis machines also tilt the part or the tool head. That is needed for shapes like pump impellers.' } },
+        say: { nl: 'Een gewone freesmachine beweegt in drie richtingen, de assen. Links en rechts is X, voor en achter is Y, op en neer is Z. Vijfassige machines kantelen ook het werkstuk of de kop, voor vormen als pompwaaiers.',
+          en: 'A normal milling machine moves in three directions, the axes. Left and right is X, front and back is Y, up and down is Z. Five-axis machines also tilt the part or the head, for shapes like pump impellers.' } },
     ]),
     scene(5, 0.8, { nl: 'Boren en ruimen', en: 'Drilling and reaming' }, [
       { nl: 'Boren gebeurt meestal op dezelfde machine, met een draaiende boor. Een geboord gat wordt wat te groot.', en: 'Drilling is mostly done on the same machine, with a spinning drill. A drilled hole comes out a bit big.', cues: ['mill'], points: ['t4.1'],
@@ -523,16 +524,16 @@ const spec = {
     ]),
     scene(6, 0.55, { nl: 'Harden', en: 'Hardening' }, [
       { nl: 'Stap 4: {n:3} dagen naar een harderij. Die verhit het staal en koelt het snel af.', en: 'Step 4: {n:3} days at an outside heat treater. It heats the steel and cools it fast.', read: { nl: '4 harden (extern) · {n:3} dagen', en: '4 hardening (outside) · {n:3} days' }, focus: null, points: ['ex.text.2'],
-        say: { nl: 'Stap vier: {n:3} dagen naar een externe harderij. Die verhit het staal, en koelt het dan heel snel af, zodat het hard wordt.',
-          en: 'Step four: {n:3} days at an outside heat treater. It heats the steel, and then cools it very fast, so that it becomes hard.' } },
+        say: { nl: 'Stap vier: {n:3} dagen naar een externe harderij. Die verhit het staal en koelt het snel af, zodat het hard wordt.',
+          en: 'Step four: {n:3} days at an outside heat treater. It heats the steel and cools it fast, so that it becomes hard.' } },
       { nl: 'Hard staal slijt minder, maar trekt bij harden iets krom. Daarom komt de eindmaat pas daarna.', en: 'Hard steel wears less, but hardening warps it slightly. So the final size comes after.', focus: null, points: ['t5.1'],
-        say: { nl: 'Hard staal slijt veel minder, en dat wil je onder een lager. Maar bij het harden trekt de as een beetje krom. Daarom komt de eindmaat pas daarna.',
+        say: { nl: 'Hard staal slijt veel minder, dat wil je onder een lager. Maar bij het harden trekt de as een beetje krom. Daarom komt de eindmaat pas daarna.',
           en: 'Hard steel wears much less, and that is what you want under a bearing. But hardening warps the shaft slightly. So the final size comes after.' } },
     ]),
     scene(7, 0.7, { nl: 'Slijpen', en: 'Grinding' }, [
       { nl: 'Stap 5: de rondslijpmachine. De as draait tussen centers, tegen een snelle slijpschijf.', en: 'Step 5: the cylindrical grinder. The shaft turns between centres, against a fast wheel.', cues: ['grind'], points: ['ex.text.2'],
-        say: { nl: 'Stap vijf: de rondslijpmachine. De as draait tussen twee centers, tegen een snel draaiende slijpschijf.',
-          en: 'Step five: the cylindrical grinder. The shaft turns between two centres, against a fast-spinning wheel.' } },
+        say: { nl: 'Stap vijf: de rondslijpmachine. De as draait tussen twee centers tegen een slijpschijf.',
+          en: 'Step five: the cylindrical grinder. The shaft turns between two centres against a grinding wheel.' } },
       { nl: 'Bij {t:Slijpen|slijpen} halen harde korrels piepkleine beetjes weg, als schuurpapier.', en: 'In {t:Grinding|grinding} hard grains take off tiny amounts, like fine sandpaper.', cue: { Slijpen: 'grind' }, read: { nl: '5 slijpen · {n:4} min', en: '5 grind · {n:4} min' }, points: ['t5.1', 'ex.text.2'],
         say: { nl: 'Bij {t:Slijpen|slijpen} halen harde korrels piepkleine beetjes weg, als fijn schuurpapier. Dat werkt ook op gehard staal, waar gewoon gereedschap snel op slijt.',
           en: 'In {t:Grinding|grinding} hard grains take off tiny amounts, like fine sandpaper. That works on hardened steel too, where ordinary tools soon wear out.' } },
@@ -540,8 +541,8 @@ const spec = {
         say: { nl: 'Zo gaat die laatste {n:0.2} millimeter eraf. Slijpen haalt {n:0.005} millimeter of beter: vier keer nauwer dan draaien.',
           en: 'That is how the last {n:0.2} millimetres comes off. Grinding holds {n:0.005} millimetres or better: four times tighter than turning.' } },
       { nl: 'De lagerzitting (k6) staat maar {n:16} µm toe: te krap voor draaien op hard staal.', en: 'The seat (k6) allows only {n:16} µm: too tight for turning hard steel.', cues: ['grind'], read: { nl: 'Ø{n:35} k6 · {n:16} µm', en: 'Ø{n:35} k6 · {n:16} µm' }, points: ['t5.2', 'ex.text.2'],
-        say: { nl: 'De lagerzitting is een standaard maatklasse, k6, en staat maar {n:16} micrometer toe: {n:0.016} millimeter. Slijpen is wel traag en vraagt een eigen machine, dus je slijpt alleen waar de tekening het eist, zoals lagerzittingen.',
-          en: 'The bearing seat is a standard size class, k6, and allows only {n:16} micrometres: {n:0.016} millimetres. But grinding is slow and needs its own machine, so you grind only where the drawing demands it, such as bearing seats.' } },
+        say: { nl: 'De lagerzitting is een standaard maatklasse, k6, en staat maar {n:16} micrometer toe. Slijpen is traag en vraagt een eigen machine, dus je slijpt alleen waar de tekening het eist, zoals lagerzittingen.',
+          en: 'The bearing seat is a standard size class, k6, and allows only {n:16} micrometres. Grinding is slow and needs its own machine, so you grind only where the drawing demands it, such as bearing seats.' } },
     ]),
     scene(8, 0.6, { nl: 'Elke vorm zijn machine', en: 'Each shape its machine' }, [
       { nl: 'Elke vorm heeft zijn machine: rond van de draaibank,', en: 'Each shape has its machine: round from the lathe,', cues: ['f-turn'],
@@ -551,17 +552,21 @@ const spec = {
       { nl: 'de lagerzitting van de slijpmachine.', en: 'the seat from the grinder.', cues: ['f-seat'],
         say: { nl: 'en de lagerzitting van de slijpmachine.', en: 'and the bearing seat from the grinder.' } },
       { nl: 'Bewerkingstijd {n:14} minuten. Doorlooptijd, van start tot klaar: zo’n {n:6} dagen, vooral harden en wachten.', en: 'Cutting time {n:14} minutes. Lead time, start to finish: about {n:6} days, mostly hardening and waiting.', focus: null, points: ['ex.text.3'],
-        say: { nl: 'Al het snijden samen kost {n:14} minuten. Maar de doorlooptijd, de kalendertijd van start tot klaar, is zo’n {n:6} dagen: vooral harden, transport en wachten. In de routing zie je waar de tijd echt zit.',
-          en: 'All the cutting together takes {n:14} minutes. But the lead time, the calendar time from start to finish, is about {n:6} days: mostly hardening, transport and waiting. The routing shows where the time really goes.' } },
+        say: { nl: 'Al het snijden samen kost {n:14} minuten. Maar de doorlooptijd, de kalendertijd van start tot klaar, is zo’n {n:6} dagen: vooral harden, transport en wachten.',
+          en: 'All the cutting together takes {n:14} minutes. But the lead time, the calendar time from start to finish, is about {n:6} days: mostly hardening, transport and waiting.' } },
     ]),
   ],
   skip: [],
 };
 // Each scene lasts what its captions need (the kit's reading pace) plus a breath.
 const lessons = await allLessons();
+// The narration is longer than the captions, so a scene also lasts what its spoken lines need (about 2.6 words a second):
+// the HTML film then runs as long as the voice, and the picture does not hurry through a scene the voice is still on.
+const plainWords = (src) => wordsOf(src.replace(/\{[tn]:([^{}|]*)(\|([^{}]*))?\}/g, (m, a, b, c) => c || a));
 for (const [i, s] of resolveFilm(spec, lessons).scenes.entries()) {
   const words = Math.max(...['nl', 'en'].map((lang) => wordsOf(s.beats.map((b) => b.text[lang]).join(' '))));
-  spec.scenes[i].dur = Math.ceil(minSceneDur(words) + 0.3);
+  const nar = spec.scenes[i].beats.reduce((a, b) => a + plainWords(b.say.nl), 0);
+  spec.scenes[i].dur = Math.ceil(Math.max(minSceneDur(words) + 0.3, nar / 2.6 + 1));
 }
 const DUR = spec.scenes.map((s) => s.dur);
 
