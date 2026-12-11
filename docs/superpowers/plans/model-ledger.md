@@ -500,3 +500,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Review: micro split eng.power | sonnet | 44 | 10 min | 240k | merge after fixes: 4 examples/checks ahead of their part, 2 examples repeating a recall question, sync-speed formula moved, 2 order checks, opener |
 | 2026-12-11 | Micro split eng.gridplanning | sonnet | 76 | 20 min | 113k | 16 lessons x 5 parts, 4 slots retyped, 4 num, 11 lessons cleared from lesson-calc-pending; reviewed, merged |
 | 2026-12-11 | Review: micro split eng.gridplanning | sonnet | 36 | 6 min | 252k | merge after fixes: 2 asks ahead of their part, 3 order checks with swappable steps, key spread, 2 openers; lint unchanged (script counts bank too) |
+| 2026-12-11 | Film split step 6b: eng.power.motor, eng.mechanics | sonnet | 139 | 22 min | 254k | 3 own films, 2 text lessons with pictures; reviewed, merged; render next |
+| 2026-12-11 | Review: film split step 6b | sonnet | 61 | 6 min | 238k | pass with fixes: spoken sums and repeats cut (stress 182→162 s, strength 289→246 s), motors film moved to part field, opener frame filled, picture heads |
