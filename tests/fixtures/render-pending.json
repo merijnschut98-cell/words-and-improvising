@@ -12,7 +12,6 @@
     "eng.moulding.cycle",
     "eng.moulding.materials",
     "eng.switchgear.protection",
-    "eng.transformers.principle",
-    "pm.agile.wip"
+    "eng.transformers.principle"
   ]
 }
