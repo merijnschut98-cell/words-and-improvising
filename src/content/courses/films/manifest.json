@@ -1707,6 +1707,60 @@
         ],
         "vtt": "src/content/courses/films/eng.machining.cam.en.vtt"
       }
+    },
+    "eng.joining.spotwear": {
+      "poster": "src/content/courses/films/eng.joining.spotwear.jpg",
+      "nl": {
+        "dur": 147.8,
+        "bytes": 2782496,
+        "scenes": [
+          0,
+          10.57,
+          40.34,
+          89.78
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spotwear.nl.vtt"
+      },
+      "en": {
+        "dur": 161.3,
+        "bytes": 2995510,
+        "scenes": [
+          0,
+          11.26,
+          45.62,
+          99.71
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spotwear.en.vtt"
+      }
+    },
+    "eng.joining.spot": {
+      "poster": "src/content/courses/films/eng.joining.spot.jpg",
+      "nl": {
+        "dur": 238.2,
+        "bytes": 5106317,
+        "scenes": [
+          0,
+          42.67,
+          70.02,
+          110.15,
+          131.48,
+          170.78
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spot.nl.vtt"
+      },
+      "en": {
+        "dur": 260.3,
+        "bytes": 5529541,
+        "scenes": [
+          0,
+          46.13,
+          75.26,
+          120.17,
+          142.64,
+          184.27
+        ],
+        "vtt": "src/content/courses/films/eng.joining.spot.en.vtt"
+      }
     }
   }
 }

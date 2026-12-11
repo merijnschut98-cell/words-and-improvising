@@ -1,0 +1,273 @@
+WEBVTT
+
+1
+00:00:00.813 --> 00:00:02.856
+Two or three steel sheets overlap.
+
+2
+00:00:03.575 --> 00:00:07.082
+Spot welding joins them at single points, like stitches.
+
+3
+00:00:08.148 --> 00:00:10.458
+A weld gun is a heavy gun on a robot.
+
+4
+00:00:11.252 --> 00:00:14.991
+It squeezes the sheets between two copper electrodes, the tips.
+
+5
+00:00:15.777 --> 00:00:18.842
+The electrode force is about 2 to 4 kilonewtons.
+
+6
+00:00:19.627 --> 00:00:22.947
+One kilonewton is roughly the weight of 100 kilos.
+
+7
+00:00:23.989 --> 00:00:28.192
+The transformer on the gun makes a huge current of 8 to 12 kiloamps,
+
+8
+00:00:28.307 --> 00:00:30.826
+so 8,000 to 12,000 amps.
+
+9
+00:00:31.615 --> 00:00:35.946
+It flows for only 200 to 400 milliseconds, at a few volts.
+
+10
+00:00:36.968 --> 00:00:39.964
+The current runs from tip to tip, through both sheets.
+
+11
+00:00:40.694 --> 00:00:43.910
+The metal resists the current and gets hot where the sheets touch,
+
+12
+00:00:44.049 --> 00:00:45.222
+and there the steel melts.
+
+13
+00:00:46.570 --> 00:00:52.386
+A body-in-white, the bare car body before painting, has 4,000 to 5,000 spot welds.
+
+14
+00:00:53.111 --> 00:00:57.627
+On the floor you see showers of sparks, and at every weld you hear a sharp clack.
+
+15
+00:00:58.619 --> 00:01:01.615
+Spot welding is fast, less than a second a weld.
+
+16
+00:01:02.376 --> 00:01:04.768
+It is cheap and it needs no skilled welder.
+
+17
+00:01:05.773 --> 00:01:10.928
+But it only works on overlapping sheet, usually 0.6 to 3 millimetres thick.
+
+18
+00:01:11.626 --> 00:01:14.354
+And from outside you cannot see if a weld is good.
+
+19
+00:01:15.694 --> 00:01:16.797
+Now slowed down.
+
+20
+00:01:17.487 --> 00:01:19.948
+A weld depends on three main settings,
+
+21
+00:01:20.146 --> 00:01:23.188
+the current, the weld time and the electrode force.
+
+22
+00:01:23.931 --> 00:01:29.202
+The gun squeezes first, then 9.5 kiloamps flow for 300 milliseconds,
+
+23
+00:01:29.387 --> 00:01:31.012
+and then it holds on a moment.
+
+24
+00:01:32.060 --> 00:01:36.506
+Between the sheets a lens of molten steel grows, which freezes into the weld.
+
+25
+00:01:37.347 --> 00:01:40.192
+That is the nugget, 4 to 7 millimetres across.
+
+26
+00:01:40.961 --> 00:01:43.411
+There is no filler material and no gas.
+
+27
+00:01:44.472 --> 00:01:47.154
+In the example the gun welds two galvanised
+
+28
+00:01:47.212 --> 00:01:50.196
+sheets of 1.2 millimetres with 3 kilonewtons.
+
+29
+00:01:50.943 --> 00:01:53.277
+The tip face is 6 millimetres across.
+
+30
+00:01:54.103 --> 00:01:59.246
+The current per square millimetre is the current density, here well over 300 amps.
+
+31
+00:02:00.583 --> 00:02:01.953
+The current counts twice.
+
+32
+00:02:02.682 --> 00:02:06.093
+Ten percent more current gives about 21 percent more heat.
+
+33
+00:02:07.108 --> 00:02:08.757
+Too much heat gives expulsion.
+
+34
+00:02:09.465 --> 00:02:14.434
+Molten metal sprays out as sparks, with deep dents and a weaker joint as the result.
+
+35
+00:02:15.477 --> 00:02:17.909
+Too little heat gives a small nugget or none.
+
+36
+00:02:18.555 --> 00:02:21.759
+That is a stick weld, which looks fine but holds nothing.
+
+37
+00:02:23.063 --> 00:02:25.269
+The nugget diameter is the quality measure.
+
+38
+00:02:25.976 --> 00:02:28.193
+A common rule of thumb is that the nugget must
+
+39
+00:02:28.263 --> 00:02:30.771
+be at least four times the square root of t.
+
+40
+00:02:31.429 --> 00:02:34.645
+There t is the thickness of the thinnest sheet in millimetres.
+
+41
+00:02:35.688 --> 00:02:38.312
+For 1 millimetre sheet that is 4 millimetres.
+
+42
+00:02:39.057 --> 00:02:42.753
+For 2 millimetre sheet it is about 5.7 millimetres.
+
+43
+00:02:43.495 --> 00:02:47.582
+Carmakers differ, because some demand five times the square root of t.
+
+44
+00:02:48.234 --> 00:02:49.871
+So look in the specification.
+
+45
+00:02:50.905 --> 00:02:53.982
+You only know the size by breaking test pieces apart,
+
+46
+00:02:54.121 --> 00:02:57.871
+with the chisel test or the peel test, or by measuring with ultrasound.
+
+47
+00:02:58.633 --> 00:03:01.245
+So ask how often we check the nuggets per robot,
+
+48
+00:03:01.477 --> 00:03:03.462
+and what happens when one is too small.
+
+49
+00:03:04.696 --> 00:03:05.799
+The copper tips wear.
+
+50
+00:03:06.488 --> 00:03:08.844
+They mushroom out, get flatter and wider,
+
+51
+00:03:08.995 --> 00:03:11.665
+and the same current spreads over a larger area.
+
+52
+00:03:12.664 --> 00:03:16.124
+So every few hundred welds the gun swings to the tip dresser.
+
+53
+00:03:16.853 --> 00:03:19.140
+It cuts the copper tips back into shape.
+
+54
+00:03:19.879 --> 00:03:21.388
+That is called tip dressing.
+
+55
+00:03:22.169 --> 00:03:25.931
+On galvanised steel it often happens every 200 welds,
+
+56
+00:03:26.081 --> 00:03:27.555
+because zinc attacks the copper.
+
+57
+00:03:28.542 --> 00:03:30.632
+The second countermeasure is the stepper.
+
+58
+00:03:31.362 --> 00:03:35.716
+It is a control function that raises the current as the number of welds goes up.
+
+59
+00:03:36.443 --> 00:03:39.868
+That keeps the current density the same until the next dressing.
+
+60
+00:03:40.915 --> 00:03:44.317
+In the example the tip dresser jams and nobody notices.
+
+61
+00:03:45.082 --> 00:03:49.831
+After 500 welds the tip face is 7.5 millimetres across.
+
+62
+00:03:50.551 --> 00:03:54.905
+The current density falls by well over a third, to 215.
+
+63
+00:03:55.864 --> 00:04:00.276
+The nugget shrinks from 5.5 to about 3.8 millimetres.
+
+64
+00:04:01.020 --> 00:04:04.550
+That is under the minimum of the factory, 4.4 millimetres.
+
+65
+00:04:05.303 --> 00:04:09.737
+The daily chisel test catches it, but two shifts of car bodies must be re-checked.
+
+66
+00:04:10.814 --> 00:04:11.963
+Are the welds too small?
+
+67
+00:04:12.647 --> 00:04:16.281
+First check that the dresser really cuts, and only then the current.
+
+68
+00:04:17.020 --> 00:04:18.634
+Do not just turn the current up.
