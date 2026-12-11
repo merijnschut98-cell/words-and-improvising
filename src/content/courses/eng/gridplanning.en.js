@@ -258,9 +258,8 @@ export default {
             'Determine the extra current of the request',
             'Add it to the feeder’s peak',
             'Compare the result with the feeder’s rating',
-            'Check the voltage at the end of the feeder',
           ],
-          why: 'First the extra current, then the feeder’s new peak, then the check against the rating and then the voltage at the end.',
+          why: 'First the extra current, then the feeder’s new peak, and then the check against the rating. The voltage at the end is checked alongside.',
         },
       ],
       situation: {
@@ -318,7 +317,7 @@ export default {
           teach: [
             'Not everything promised arrives. Planners therefore use a realisation factor: the share of promised capacity that is expected to be really used, often somewhere between half and three quarters (rule of thumb; each operator picks its own value). Use it or lose it, from The electricity grid, takes unused capacity back.\n\nOne large request, such as a data centre or an electrolyser, doesn’t count as a growth percentage but as a separate step in the year it connects.',
           ],
-          ask: ['r3', 'c0'],
+          ask: ['r3'],
         },
         {
           id: 'exceedance',
@@ -326,7 +325,7 @@ export default {
           teach: [
             'The output per asset and per scenario is the year of exceedance: the first year the forecast goes above the limit. That becomes a bottleneck in the investment plan.\n\nThe distance between the low and the high scenario shows how uncertain that year is. If they are far apart, no-regret steps, explained in the lesson on investment planning, are extra valuable.',
           ],
-          ask: ['r1'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'pitfalls',
@@ -663,7 +662,7 @@ export default {
         {
           q: 'In the example the cable is at 81% of its rating, but the voltage at the end comes just over budget. What is the best solution?',
           kind: 'best',
-          options: ['Split the homes over two cables or lay a thicker cable', 'Leave the cable: it stays below its rating', 'Raise the voltage budget of the LV cable to 10%', 'Fit a heavier transformer in the distribution substation'],
+          options: ['Leave the cable: it stays below its rating', 'Split the homes over two cables or lay a thicker cable', 'Raise the voltage budget of the LV cable to 10%', 'Fit a heavier transformer in the distribution substation'],
           answer: 'Split the homes over two cables or lay a thicker cable',
           close: 'Fit a heavier transformer in the distribution substation',
           why: 'Voltage is decisive. Fewer homes per cable or a thicker cable lowers the drop; a heavier transformer does not help the voltage at the end of the cable.',
@@ -783,7 +782,7 @@ export default {
         },
         {
           q: 'All new connections in an area end up on the same half of an MV ring. What happens unnoticed to the switching reserve?',
-          options: ['It grows along, because the other half is now less loaded', 'It disappears, and nobody notices until the first fault in winter', 'It stays the same, because the sum of the ring does not change', 'It is restored by remote-controlled switches in the feeder'],
+          options: ['It disappears, and nobody notices until the first fault in winter', 'It grows along, because the other half is now less loaded', 'It stays the same, because the sum of the ring does not change', 'It is restored by remote-controlled switches in the feeder'],
           answer: 'It disappears, and nobody notices until the first fault in winter',
           why: 'Every new connection raises the sum, and the sum sets the reserve. A feeder can stay below its limit while its neighbour can no longer take it over.',
         },
@@ -1047,8 +1046,7 @@ export default {
           q: 'Put the steps of a risk-based weighing in order.',
           kind: 'order',
           items: [
-            'Determine the chance of failure per year',
-            'Estimate the energy not served if it goes wrong',
+            'Estimate the chance of failure per year and the energy not served if it goes wrong',
             'Put the value per MWh on it to get a risk per year',
             'Put that risk next to the annual cost of the measure',
           ],
@@ -1191,7 +1189,7 @@ export default {
         },
         {
           q: 'An investment plan promises more than the organisation can build. Which question helps prevent that?',
-          options: ['How many investments the plan contains', 'Which investments from the previous plan were not done in time, and why', 'Whether the plan is also public for municipalities', 'How many municipalities have read the plan'],
+          options: ['How many investments the plan contains', 'Whether the plan is also public for municipalities', 'How many municipalities have read the plan', 'Which investments from the previous plan were not done in time, and why'],
           answer: 'Which investments from the previous plan were not done in time, and why',
           why: 'A plan without a look back repeats the mistake. The question about what did not succeed shows what the organisation can really build.',
         },
@@ -1522,7 +1520,7 @@ export default {
           teach: [
             'A plan moves as fast as the narrowest step of the chain: design, work preparation, permits, materials, switching, crews, commissioning. Work preparation turns a design into a complete, buildable job: drawings, materials, permits, switching plan. The chain of a single connection is in Grid operations and assets.\n\nDutch grid operators have been short of field technicians and work planners for years. Doubling the budget does nothing if the work planners can only prepare so many jobs a week.',
           ],
-          ask: ['r0', 'r5'],
+          ask: ['r5'],
         },
         {
           id: 'standard',
@@ -1530,7 +1528,7 @@ export default {
           teach: [
             'Standardisation is one design for many jobs: a standard MV station, a standard substation layout, a standard materials kit. It saves design time, allows bulk purchasing, lets materials move to another job when one stalls, and makes crews faster because they know the work.\n\nEvery non-standard design costs preparation hours and rework: redoing part of a job because something was wrong or changed. Grid operators increasingly share standards.',
           ],
-          ask: ['r1'],
+          ask: ['r0', 'r1'],
         },
         {
           id: 'contractors',
@@ -2031,10 +2029,9 @@ export default {
           items: [
             'Determine the overloaded power and the length of the peak window',
             'Check whether the battery’s power and energy fit',
-            'Agree that the battery charges outside the peak window and does not trade in it',
             'See how many years of peak growth the battery stays sufficient for',
           ],
-          why: 'First you know how large and how long the overload is, then you check the battery, then you make the agreement with the owner, and finally you see how long the solution lasts.',
+          why: 'First you know how large and how long the overload is, then you check whether the battery fits, and finally you see how long the solution lasts.',
         },
       ],
       situation: {
@@ -2158,7 +2155,7 @@ export default {
         },
         {
           q: 'How does the cost-based regulation of 2027 to 2031 treat flex contracts compared with investments?',
-          options: ['Flex contracts earn a lower return than reinforcements', 'The grid operator gets efficient costs back, whether they are investments or flex contracts', 'Investments in cables qualify for compensation, flex contracts do not', 'Flex contracts must be paid from the grid operator’s profit'],
+          options: ['Flex contracts earn a lower return than reinforcements', 'Investments in cables qualify for compensation, flex contracts do not', 'The grid operator gets efficient costs back, whether they are investments or flex contracts', 'Flex contracts must be paid from the grid operator’s profit'],
           answer: 'The grid operator gets efficient costs back, whether they are investments or flex contracts',
           why: 'Under cost-based regulation grid operators get efficient costs back, whether they are investments or flex contracts.',
         },
@@ -2167,7 +2164,7 @@ export default {
         {
           q: 'Flex costs more in year 3 than the deferral yields, and a reinforcement needs preparation. What is the best plan?',
           kind: 'best',
-          options: ['Start the reinforcement in year 3, when the flex becomes too expensive', 'Start preparation now, so the reinforcement stands in year 3, and set up a safety net', 'Extend the flex until the reinforcement is no longer needed', 'Scrap the reinforcement, because flex started cheaper'],
+          options: ['Start the reinforcement in year 3, when the flex becomes too expensive', 'Extend the flex until the reinforcement is no longer needed', 'Scrap the reinforcement, because flex started cheaper', 'Start preparation now, so the reinforcement stands in year 3, and set up a safety net'],
           answer: 'Start preparation now, so the reinforcement stands in year 3, and set up a safety net',
           close: 'Start the reinforcement in year 3, when the flex becomes too expensive',
           why: 'Building takes long, so preparation must start before the break-even year. A safety net covers the risk that the flex does not come.',

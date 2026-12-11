@@ -258,9 +258,8 @@ export default {
             'De extra stroom van de aanvraag bepalen',
             'Die optellen bij de piek van de streng',
             'Het resultaat naast de belastbaarheid van de streng leggen',
-            'De spanning aan het eind van de streng toetsen',
           ],
-          why: 'Eerst de extra stroom, dan de nieuwe piek van de streng, dan de toets op de belastbaarheid en daarna de spanning aan het eind.',
+          why: 'Eerst de extra stroom, dan de nieuwe piek van de streng, en dan de toets op de belastbaarheid. De spanning aan het eind toets je daarnaast apart.',
         },
       ],
       situation: {
@@ -318,7 +317,7 @@ export default {
           teach: [
             'Niet alles wat is toegezegd, komt ook. Planners rekenen daarom met een realisatiefactor (realisation factor): het deel van de toegezegde capaciteit dat naar verwachting echt gebruikt wordt, vaak ergens tussen de helft en driekwart (vuistregel; elke netbeheerder kiest zijn eigen waarde). GOTORK, uit Het elektriciteitsnet, haalt ongebruikte capaciteit terug.\n\nEén grote aanvraag, zoals een datacenter of een elektrolyser, telt niet als groeipercentage maar als aparte stap in het jaar dat hij aansluit.',
           ],
-          ask: ['r3', 'c0'],
+          ask: ['r3'],
         },
         {
           id: 'exceedance',
@@ -326,7 +325,7 @@ export default {
           teach: [
             'De uitkomst per asset en per scenario is het jaar van overschrijding (year of exceedance): het eerste jaar waarin de prognose boven de grens komt. Dat wordt een knelpunt in het investeringsplan.\n\nDe afstand tussen het lage en het hoge scenario laat zien hoe onzeker dat jaar is. Liggen ze ver uit elkaar, dan zijn no-regretstappen, uitgelegd in de les over investeringsplanning, extra waardevol.',
           ],
-          ask: ['r1'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'pitfalls',
@@ -663,7 +662,7 @@ export default {
         {
           q: 'In het voorbeeld zit de kabel op 81% van zijn belastbaarheid, maar de spanning aan het eind komt net boven het budget. Wat is de beste oplossing?',
           kind: 'best',
-          options: ['De woningen over twee kabels verdelen of een dikkere kabel leggen', 'De kabel laten liggen: hij blijft onder zijn belastbaarheid', 'Het spanningsbudget van de LS-kabel verhogen tot 10%', 'Een zwaardere trafo in het netstation plaatsen'],
+          options: ['De kabel laten liggen: hij blijft onder zijn belastbaarheid', 'De woningen over twee kabels verdelen of een dikkere kabel leggen', 'Het spanningsbudget van de LS-kabel verhogen tot 10%', 'Een zwaardere trafo in het netstation plaatsen'],
           answer: 'De woningen over twee kabels verdelen of een dikkere kabel leggen',
           close: 'Een zwaardere trafo in het netstation plaatsen',
           why: 'De spanning is maatgevend. Minder woningen per kabel of een dikkere kabel verlaagt de daling; een zwaardere trafo helpt de spanning aan het eind van de kabel niet.',
@@ -783,7 +782,7 @@ export default {
         },
         {
           q: 'Alle nieuwe aansluitingen in een gebied komen op dezelfde helft van een MS-ring. Wat gebeurt er ongemerkt met de omschakelreserve?',
-          options: ['Ze groeit mee, omdat de andere helft nu minder belast is', 'Ze verdwijnt, en dat merkt niemand tot de eerste storing in de winter', 'Ze blijft gelijk, want de som van de ring verandert niet', 'Ze wordt hersteld door afstandsbediende schakelaars in de streng'],
+          options: ['Ze verdwijnt, en dat merkt niemand tot de eerste storing in de winter', 'Ze groeit mee, omdat de andere helft nu minder belast is', 'Ze blijft gelijk, want de som van de ring verandert niet', 'Ze wordt hersteld door afstandsbediende schakelaars in de streng'],
           answer: 'Ze verdwijnt, en dat merkt niemand tot de eerste storing in de winter',
           why: 'Elke nieuwe aansluiting verhoogt de som, en de som bepaalt de reserve. Een streng kan onder zijn grens blijven terwijl de buurstreng hem niet meer kan opvangen.',
         },
@@ -1047,8 +1046,7 @@ export default {
           q: 'Zet de stappen van een risicogestuurde afweging in volgorde.',
           kind: 'order',
           items: [
-            'De kans op falen per jaar bepalen',
-            'De niet-geleverde energie als het misgaat schatten',
+            'De kans op falen per jaar en de niet-geleverde energie als het misgaat schatten',
             'Daar de waarde per MWh op zetten tot een risico per jaar',
             'Dat risico naast de jaarkosten van de maatregel leggen',
           ],
@@ -1191,7 +1189,7 @@ export default {
         },
         {
           q: 'Een investeringsplan belooft meer dan de organisatie kan bouwen. Welke vraag helpt dat te voorkomen?',
-          options: ['Hoeveel investeringen het plan bevat in totaal', 'Welke investeringen uit het vorige plan niet op tijd gelukt zijn, en waarom', 'Of het plan ook in het openbaar staat voor gemeenten', 'Hoeveel gemeenten het plan hebben gelezen'],
+          options: ['Hoeveel investeringen het plan bevat in totaal', 'Of het plan ook in het openbaar staat voor gemeenten', 'Hoeveel gemeenten het plan hebben gelezen', 'Welke investeringen uit het vorige plan niet op tijd gelukt zijn, en waarom'],
           answer: 'Welke investeringen uit het vorige plan niet op tijd gelukt zijn, en waarom',
           why: 'Een plan zonder terugblik herhaalt de fout. De vraag naar wat niet gelukt is, laat zien wat de organisatie echt kan bouwen.',
         },
@@ -1522,7 +1520,7 @@ export default {
           teach: [
             'Een plan gaat zo snel als de smalste stap van de keten: ontwerp, werkvoorbereiding, vergunningen, materiaal, schakelen, ploegen, inbedrijfname (commissioning). Werkvoorbereiding maakt van een ontwerp een complete, bouwbare klus: tekeningen, materiaal, vergunningen, schakelplan. De keten van één aansluiting staat in Netbedrijf en assetmanagement.\n\nNederlandse netbeheerders komen al jaren monteurs en werkvoorbereiders tekort. Het budget verdubbelen helpt niks als de werkvoorbereiders maar zoveel klussen per week kunnen voorbereiden.',
           ],
-          ask: ['r0', 'r5'],
+          ask: ['r5'],
         },
         {
           id: 'standard',
@@ -1530,7 +1528,7 @@ export default {
           teach: [
             'Standaardiseren is één ontwerp voor veel klussen: een standaard MS-station, een standaard indeling van een onderstation, een standaard materiaalpakket. Het scheelt ontwerptijd, maakt inkoop in grote aantallen mogelijk, laat materiaal naar een andere klus gaan als er een stilvalt, en maakt ploegen sneller omdat ze het werk kennen.\n\nElk afwijkend ontwerp kost voorbereidingsuren en herstelwerk: een deel van een klus opnieuw doen omdat er iets fout was of veranderde. Netbeheerders delen steeds vaker standaarden.',
           ],
-          ask: ['r1'],
+          ask: ['r0', 'r1'],
         },
         {
           id: 'contractors',
@@ -2031,10 +2029,9 @@ export default {
           items: [
             'Het overbelaste vermogen en de duur van het piekvenster bepalen',
             'Toetsen of vermogen en energie van de batterij passen',
-            'Afspreken dat de batterij buiten het piekvenster laadt en erin niet handelt',
             'Kijken hoeveel jaar de groei van de piek de batterij nog toereikend laat',
           ],
-          why: 'Eerst weet je hoe groot en hoe lang de overbelasting is, dan toets je de batterij, dan maak je de afspraak met de eigenaar, en tot slot kijk je hoe lang de oplossing meegaat.',
+          why: 'Eerst weet je hoe groot en hoe lang de overbelasting is, dan toets je of de batterij past, en tot slot kijk je hoe lang de oplossing meegaat.',
         },
       ],
       situation: {
@@ -2158,7 +2155,7 @@ export default {
         },
         {
           q: 'Hoe behandelt de kostengebaseerde regulering van 2027 tot 2031 flexcontracten ten opzichte van investeringen?',
-          options: ['Flexcontracten krijgen een lager rendement dan verzwaringen', 'Efficiënte kosten krijgt de netbeheerder terug, of het nu investeringen of flexcontracten zijn', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
+          options: ['Flexcontracten krijgen een lager rendement dan verzwaringen', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'Efficiënte kosten krijgt de netbeheerder terug, of het nu investeringen of flexcontracten zijn', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
           answer: 'Efficiënte kosten krijgt de netbeheerder terug, of het nu investeringen of flexcontracten zijn',
           why: 'Onder kostengebaseerde regulering krijgen netbeheerders efficiënte kosten terug, of het nu investeringen of flexcontracten zijn.',
         },
@@ -2167,7 +2164,7 @@ export default {
         {
           q: 'Flex kost in jaar 3 meer dan het uitstel oplevert, en een verzwaring heeft voorbereiding nodig. Wat is de beste planning?',
           kind: 'best',
-          options: ['De verzwaring pas starten in jaar 3, als de flex te duur wordt', 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, en een vangnet vastleggen', 'De flex verlengen tot de verzwaring niet meer nodig is', 'De verzwaring schrappen, omdat flex goedkoper begon'],
+          options: ['De verzwaring pas starten in jaar 3, als de flex te duur wordt', 'De flex verlengen tot de verzwaring niet meer nodig is', 'De verzwaring schrappen, omdat flex goedkoper begon', 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, en een vangnet vastleggen'],
           answer: 'Nu de voorbereiding starten, zodat de verzwaring in jaar 3 staat, en een vangnet vastleggen',
           close: 'De verzwaring pas starten in jaar 3, als de flex te duur wordt',
           why: 'Bouwen duurt lang, dus de voorbereiding moet voor het omslagjaar beginnen. Een vangnet dekt het risico dat de flex niet komt.',

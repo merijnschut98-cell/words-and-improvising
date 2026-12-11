@@ -1523,21 +1523,21 @@ export default {
   },
   'eng.gridplanning/load': {
     2: {
-      nl: 'Op Werkkennis lees je een belastingberekening. Je ziet hoe zwaar een kabel belast is en hoe een piek bij een aansluiting hoort. Straks kun je uitleggen hoeveel van de kabel op de piek in gebruik is.',
-      en: 'At Working knowledge you read a load calculation. You see how heavily a cable is loaded and how a peak belongs to a connection. By the end you can explain how much of the cable is in use at peak.',
+      nl: 'Op Werkkennis lees je een belastingberekening. Je ziet hoe zwaar een kabel belast is en welke stroom een nieuwe aansluiting vraagt. Straks kun je uitleggen waarom een streng vol kan zijn terwijl het station ruimte heeft.',
+      en: 'At Working knowledge you read a load calculation. You see how heavily a cable is loaded and what current a new connection asks for. By the end you can explain why a feeder can be full while the station has room.',
     },
     3: {
       nl: 'Met Gevorderd maak je een prognose per station. Je gaat van scenario naar knelpunt en weegt toezeggingen met een realisatiefactor. Aan het eind kun je uitleggen hoe je uit een piek en beloofde aansluitingen een verwachting bouwt.',
       en: 'From Advanced on, you make a forecast per station. You go from scenario to bottleneck and weigh promises with a realisation factor. Once you finish, you can explain how to build an expectation from a peak and promised connections.',
     },
     4: {
-      nl: 'Nu je Expert opent, werkt een senior met tijdreeksen en ruimte voor opwek. Het gaat om kansberekening over veel trekkingen en om hoeveel invoeding een voeder aankan. Dan kun je de ruimte op een voeder onderbouwen met kansen.',
+      nl: 'Nu je Expert opent, werkt een senior met tijdreeksen en ruimte voor opwek. Het gaat om kansberekening over veel trekkingen en om hoeveel invoeding een streng aankan. Dan kun je de ruimte op een streng onderbouwen met kansen.',
       en: 'As you step into Expert, a senior works with time series and room for generation. It is about probability over many draws and how much feed-in a feeder can take. Then you can back up the room on a feeder with probabilities.',
     },
   },
   'eng.gridplanning/design': {
     2: {
-      nl: 'Bij Werkkennis ontwerp je een ring met reserve. Je ziet hoeveel twee voeders samen mogen dragen als er één uitvalt. Daarna kun je uitleggen waarom de gezamenlijke piek een grens heeft.',
+      nl: 'Bij Werkkennis ontwerp je een ring met reserve. Je ziet hoeveel twee strengen samen mogen dragen als er één uitvalt. Daarna kun je uitleggen waarom de gezamenlijke piek een grens heeft.',
       en: 'With Working knowledge you design a ring with reserve. You see how much two feeders may carry together if one drops out. Afterwards you can explain why the combined peak has a limit.',
     },
     3: {
