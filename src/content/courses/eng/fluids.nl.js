@@ -14,26 +14,59 @@ export default {
           why: 'Bij turbulente stroming groeit de wrijvingsdrukval ongeveer met de snelheid in het kwadraat: 2 × 2 = 4.',
         },
       ],
-      teach: [
-        'Vloeistof stroomt van hoge naar lage druk. Een pomp maakt de druk; leidingen, bochten, afsluiters (valves), filters en warmtewisselaars (die warmte van de ene vloeistof aan de andere geven) verbruiken die door wrijving.\n\nPompmensen praten in opvoerhoogte: de hoogte in meters tot waar de pomp de vloeistof zou kunnen opstuwen. 10 m water is ongeveer 1 bar. Een centrifugaalpomp, een pomp met een draaiend wiel erin, geeft met elke dunne vloeistof dezelfde opvoerhoogte; de druk die dat oplevert schaalt met de dichtheid (density), de massa per m³.',
-        'De drukval is de druk die tussen twee punten verloren gaat aan wrijving. Bij turbulente stroming, de wervelende stroming in de meeste procesleidingen, groeit die ongeveer met de snelheid in het kwadraat. Verdubbel het debiet (flow) in dezelfde leiding en de drukval wordt ongeveer vier keer zo groot.\n\nDaarom lukt meer door een bestaande leiding duwen vaak niet: de pomp kan die extra druk niet leveren. Eén maat grotere leiding verlaagt de snelheid, en de drukval zakt flink.',
-        'Snelheid = debiet / doorsnede van de leiding, het oppervlak van de binnencirkel. Gangbare ontwerpsnelheden voor waterachtige vloeistoffen zijn 1 tot 3 m/s. Daarboven nemen erosie (de vloeistof slijt de leiding weg), geluid en drukval toe; daaronder kunnen vaste deeltjes bezinken.\n\nLeidingmaat wordt gegeven als DN, de nominale diameter in mm: DN50 is ongeveer 50 mm inwendig. De echte binnenmaat hangt af van de wanddikte, dus vraag ernaar als het krap wordt.',
-        'Langzame, dikke stroming is laminair: lagen schuiven netjes langs elkaar, het snelst in het midden. De meeste stroming van dunne vloeistoffen is turbulent.\n\nHet getal van Reynolds zegt welke: dichtheid × snelheid × diameter / viscositeit (hoe dik de vloeistof is). Onder ongeveer 2.300 laminair, boven ongeveer 4.000 turbulent. Water met 1,4 m/s in een buis van 50 mm geeft zo’n 70.000; een dikke siroop in dezelfde buis kan onder de 100 zakken. Turbulentie mengt goed en draagt warmte goed over; laminaire stroming warmt traag op.',
-        'In de praktijk geeft elke bocht, afsluiter en filter zijn eigen drukval; engineers tellen elk als een stuk rechte leiding dat evenveel verliest. Een verstopt vuilfilter (strainer), een grof filter dat vuil opvangt, kan een paar keer zoveel druk kosten als een schoon.\n\nExperts discussiëren over leidingmaat: een dikkere leiding kost meer bij aanschaf, een dunnere kost twintig jaar pompenergie. Scherpe vraag als een leiding niet levert: “Wat is nu de druk vóór en na elk filter en elke afsluiter?”',
+      parts: [
+        {
+          id: 'head',
+          title: 'Druk en opvoerhoogte',
+          teach: [
+            'Vloeistof stroomt van hoge naar lage druk. Een pomp maakt de druk; leidingen, bochten, afsluiters (valves), filters en warmtewisselaars (die warmte van de ene vloeistof aan de andere geven) verbruiken die door wrijving.\n\nPompmensen praten in opvoerhoogte: de hoogte in meters tot waar de pomp de vloeistof zou kunnen opstuwen. 10 m water is ongeveer 1 bar. Een centrifugaalpomp, een pomp met een draaiend wiel erin, geeft met elke dunne vloeistof dezelfde opvoerhoogte; de druk die dat oplevert schaalt met de dichtheid (density), de massa per m³.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'drop',
+          title: 'Drukval en debiet',
+          teach: [
+            'De drukval is de druk die tussen twee punten verloren gaat aan wrijving. Bij turbulente stroming, de wervelende stroming in de meeste procesleidingen, groeit die ongeveer met de snelheid in het kwadraat. Verdubbel het debiet (flow) in dezelfde leiding en de drukval wordt ongeveer vier keer zo groot.\n\nDaarom lukt meer door een bestaande leiding duwen vaak niet: de pomp kan die extra druk niet leveren. Eén maat grotere leiding verlaagt de snelheid, en de drukval zakt flink.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'speed',
+          title: 'Snelheid en leidingmaat',
+          teach: [
+            'Snelheid = debiet / doorsnede van de leiding, het oppervlak van de binnencirkel. Gangbare ontwerpsnelheden voor waterachtige vloeistoffen zijn 1 tot 3 m/s. Daarboven nemen erosie (de vloeistof slijt de leiding weg), geluid en drukval toe; daaronder kunnen vaste deeltjes bezinken.\n\nLeidingmaat wordt gegeven als DN, de nominale diameter in mm: DN50 is ongeveer 50 mm inwendig. De echte binnenmaat hangt af van de wanddikte, dus vraag ernaar als het krap wordt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'laminar',
+          title: 'Laminair of turbulent',
+          teach: [
+            'Langzame, dikke stroming is laminair: lagen schuiven netjes langs elkaar, het snelst in het midden. De meeste stroming van dunne vloeistoffen is turbulent.\n\nHet getal van Reynolds zegt welke: dichtheid × snelheid × diameter / viscositeit (hoe dik de vloeistof is). Onder ongeveer 2.300 laminair, boven ongeveer 4.000 turbulent. Water met 1,4 m/s in een buis van 50 mm geeft zo’n 70.000; een dikke siroop in dezelfde buis kan onder de 100 zakken. Turbulentie mengt goed en draagt warmte goed over; laminaire stroming warmt traag op.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'fittings',
+          title: 'Bochten, filters en leidingkeuze',
+          teach: [
+            'In de praktijk geeft elke bocht, afsluiter en filter zijn eigen drukval; engineers tellen elk als een stuk rechte leiding dat evenveel verliest. Een verstopt vuilfilter (strainer), een grof filter dat vuil opvangt, kan een paar keer zoveel druk kosten als een schoon.\n\nExperts discussiëren over leidingmaat: een dikkere leiding kost meer bij aanschaf, een dunnere kost twintig jaar pompenergie. Scherpe vraag als een leiding niet levert: “Wat is nu de druk vóór en na elk filter en elke afsluiter?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een koelwatercircuit pompt 10 m³ per uur door een DN50-leiding. De snelheid is dan zo’n 1,4 m/s en de wrijvingsdrukval 0,8 bar.\n\nEen nieuwe machine vraagt het dubbele debiet, 20 m³ per uur. De snelheid wordt 2,8 m/s en de drukval ongeveer vier keer zo groot, zo’n 3,2 bar. De pomp kan bij dat debiet maar 2 bar leveren, dus dat gaat niet. Met een DN80-leiding zakt de snelheid naar zo’n 1,1 m/s en de drukval naar zo’n 0,3 bar: de leiding was het probleem, niet de pomp.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een koelwatercircuit pompt 10 m³ per uur door een DN50-leiding. Doorsnede: 3,14 / 4 × 0,05² = 0,00196 m²; debiet 10 / 3.600 = 0,00278 m³ per seconde; snelheid 0,00278 / 0,00196 = 1,4 m/s. De wrijvingsdrukval is 0,8 bar.\n\nEen nieuwe machine vraagt het dubbele debiet, 20 m³ per uur: snelheid 2,8 m/s en een drukval van ongeveer 4 × 0,8 = 3,2 bar. De pomp kan bij dat debiet maar 2 bar leveren, dus dat gaat niet. Met een DN80-leiding zakt de snelheid naar 1,1 m/s en de drukval naar zo’n 0,3 bar: de leiding was het probleem, niet de pomp.',
-      },
       said: 'Wat engineers zeggen: “Verdubbel het debiet in die leiding en je hebt vier keer de druk nodig. Dat trekt de pomp niet, dus we gaan een maat groter.”',
       recall: [
         {
-          q: 'Een leiding heeft een wrijvingsdrukval van 0,5 bar bij 12 m³ per uur, turbulente stroming. Het debiet gaat naar 18 m³ per uur in dezelfde leiding. Neem aan dat de drukval met het debiet in het kwadraat groeit. Wat is de nieuwe drukval, in bar?',
-          number: 1.125,
-          tolerance: 0.05,
-          unit: 'bar',
-          hint: 'Deel het nieuwe debiet door het oude, kwadrateer die verhouding en vermenigvuldig de oude drukval ermee.',
-          why: '18 / 12 = 1,5; 1,5² = 2,25; 0,5 bar × 2,25 = 1,125 bar.',
+          q: 'Een leiding heeft een wrijvingsdrukval van 0,5 bar bij 12 m³ per uur, turbulente stroming. Het debiet gaat naar 18 m³ per uur in dezelfde leiding. Wat gebeurt er ongeveer met de drukval?',
+          options: ['Hij stijgt evenredig met het debiet, naar zo’n 0,75 bar', 'Hij stijgt met het kwadraat van het debiet, naar zo’n 1,1 bar', 'Hij blijft ongeveer gelijk, want de leiding is niet veranderd', 'Hij wordt ongeveer drie keer zo groot, naar zo’n 1,5 bar'],
+          answer: 'Hij stijgt met het kwadraat van het debiet, naar zo’n 1,1 bar',
+          why: 'Bij turbulente stroming groeit de drukval ongeveer met het debiet in het kwadraat: anderhalf keer zoveel debiet geeft ongeveer 2,25 keer zoveel drukval, dus zo’n 1,1 bar.',
         },
         {
           q: 'Een pomp levert 30 m opvoerhoogte met water. Reken met 10 m water ≈ 1 bar. Hoeveel druk voegt hij toe, in bar?',
@@ -54,6 +87,32 @@ export default {
           options: ['Hij stroomt laminair, met weinig menging bij de wand', 'Een dikke saus heeft een lagere soortelijke warmte, dus hij warmt trager op', 'De stroming is te snel, waardoor de saus te kort in de buis blijft', 'De buiswand geleidt de warmte te slecht naar de saus'],
           answer: 'Hij stroomt laminair, met weinig menging bij de wand',
           why: 'Laminaire stroming heeft een trage laag langs de wand en weinig menging, dus de warmte komt er langzaam in.',
+        },
+        {
+          q: 'Welke uitspraken over leidingmaat en snelheid kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken', 'DN50 betekent een binnenmaat van 50 mm, welke wanddikte ook', 'Hoe sneller de stroming, hoe minder wrijving er is'],
+          answers: ['Voor waterachtige vloeistoffen mikken ontwerpers vaak op 1 tot 3 m/s', 'Een te hoge snelheid geeft meer erosie, geluid en drukval', 'Bij een te lage snelheid kunnen vaste deeltjes bezinken'],
+          why: 'Zowel te snel als te langzaam heeft een prijs, en daarom is 1 tot 3 m/s de gangbare ontwerpsnelheid. DN is een nominale maat: de echte binnenmaat hangt af van de wanddikte. Meer snelheid geeft juist meer wrijving.',
+        },
+        {
+          q: 'Een leiding levert niet het verwachte debiet. Zet de stappen van de aanpak in de goede volgorde.',
+          kind: 'order',
+          items: ['Meet bij het echte debiet de druk vóór en na elk filter en elke afsluiter', 'Vergelijk elke drukval met het datablad of de verwachting', 'Zoek het onderdeel met de grootste afwijking, bijvoorbeeld een verstopt filter', 'Pas dat onderdeel aan voordat je een grotere pomp of leiding bestelt'],
+          why: 'Eerst meten, dan vergelijken, dan het echte knelpunt vinden en pas daarna oplossen. Een verstopt filter of een dichtgeknepen afsluiter is veel goedkoper te verhelpen dan een grotere pomp.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Opvoerhoogte', 'Pompdruk uitgedrukt in meters vloeistofkolom'],
+            ['DN', 'Nominale leidingdiameter in mm'],
+            ['Laminair', 'Rustige stroming in lagen, met weinig menging'],
+            ['Turbulent', 'Wervelende stroming die goed mengt en warmte goed overdraagt'],
+          ],
+          why: 'Opvoerhoogte en DN zijn maten voor pomp en leiding; laminair en turbulent zijn de twee soorten stroming.',
         },
       ],
       situation: {
@@ -88,17 +147,52 @@ export default {
           why: 'Corrosie en afzettingen verhogen de wandruwheid en verkleinen de binnendiameter; allebei verhogen ze de wrijvingsdrukval, dus het werkpunt schuift naar minder debiet.',
         },
       ],
-      teach: [
-        'Engineers rekenen leidingwrijving uit met de Darcy–Weisbach-vergelijking: drukval = f × (L / D) × ρ × v² / 2. L is de leidinglengte, D de binnendiameter, ρ (rho) de dichtheid en v de snelheid.\n\nHet laatste stuk, ρ × v² / 2, is de snelheidshoogte (velocity head) uitgedrukt als druk: voor water met 2 m/s is dat 1.000 × 2² / 2 = 2.000 Pa, 0,02 bar. Twee keer zo lang verdubbelt de drukval; twee keer zo snel maakt hem vier keer zo groot.',
-        'f is de wrijvingsfactor (friction factor), een getal zonder eenheid. Hij hangt af van het getal van Reynolds uit de vorige les, en de ruwheid van de wand vergeleken met de diameter.\n\nBij laminaire stroming is hij gewoon 64 / getal van Reynolds. Bij turbulente stroming lezen engineers hem af uit het Moody-diagram (Moody chart), in 1944 gepubliceerd door Lewis Moody: een grafiek van f tegen het getal van Reynolds, met één lijn per relatieve ruwheid. Voor gewone stalen leidingen met turbulent water is f meestal 0,015 tot 0,03.',
-        'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand. Nieuw getrokken rvs, zoals in voedingsfabrieken, zit rond 0,0015 mm; nieuw koolstofstaal rond 0,045 mm. Roest en aanslag (scale) maken oude leidingen veel ruwer en ook nauwer.\n\nDat is het klassieke sluipende verlies: dezelfde pomp levert elk jaar een beetje minder, en niemand merkt het tot er een nieuwe gebruiker bijkomt.',
-        'Bochten, T-stukken, afsluiters en vuilfilters geven een lokale weerstand (minor loss): K × ρ × v² / 2, met K een getal per onderdeel uit tabellen. Een open schuifafsluiter (gate valve) heeft een K van zo’n 0,2; een bocht van 90° ruwweg 0,2 tot 1,5, afhankelijk van type en maat; een volledig open klepafsluiter (globe valve), waar de stroming door een zitting draait, zo’n 5 tot 10.\n\nIn een compacte installatie met veel onderdelen kunnen de lokale weerstanden net zo groot zijn als de rechte leiding.',
-        'Experts weten dat deze getallen schattingen zijn. Leerboeken stromingsleer rekenen wrijvingsfactoren uit het Moody-diagram nauwkeurig tot ruwweg 15%, en de echte ruwheid na tien jaar is gokwerk.\n\nEen berekende drukval is dus een begin, geen feit. Levert een leiding niet, dan wint een gemeten drukval van elke berekening. Scherpe vraag: “Is die drukval berekend, of heeft iemand hem bij dit debiet gemeten?”',
+      parts: [
+        {
+          id: 'equation',
+          title: 'De Darcy–Weisbach-vergelijking',
+          teach: [
+            'Engineers rekenen leidingwrijving uit met de Darcy–Weisbach-vergelijking: drukval = f × (L / D) × ρ × v² / 2. L is de leidinglengte, D de binnendiameter, ρ (rho) de dichtheid en v de snelheid.\n\nHet laatste stuk, ρ × v² / 2, is de snelheidshoogte (velocity head) uitgedrukt als druk: voor water met 2 m/s is dat 2.000 Pa, 0,02 bar. Twee keer zo lang verdubbelt de drukval; twee keer zo snel maakt hem vier keer zo groot.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'factor',
+          title: 'De wrijvingsfactor en het Moody-diagram',
+          teach: [
+            'f is de wrijvingsfactor (friction factor), een getal zonder eenheid. Hij hangt af van het getal van Reynolds uit de vorige les, en de ruwheid van de wand vergeleken met de diameter.\n\nBij laminaire stroming is hij gewoon 64 / getal van Reynolds. Bij turbulente stroming lezen engineers hem af uit het Moody-diagram (Moody chart), in 1944 gepubliceerd door Lewis Moody: een grafiek van f tegen het getal van Reynolds, met één lijn per relatieve ruwheid. Voor gewone stalen leidingen met turbulent water is f meestal 0,015 tot 0,03.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'rough',
+          title: 'Ruwheid, roest en aanslag',
+          teach: [
+            'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand. Nieuw getrokken rvs, zoals in voedingsfabrieken, zit rond 0,0015 mm; nieuw koolstofstaal rond 0,045 mm. Roest en aanslag (scale) maken oude leidingen veel ruwer en ook nauwer.\n\nDat is het klassieke sluipende verlies: dezelfde pomp levert elk jaar een beetje minder, en niemand merkt het tot er een nieuwe gebruiker bijkomt.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'minor',
+          title: 'Bochten, afsluiters en filters',
+          teach: [
+            'Bochten, T-stukken, afsluiters en vuilfilters geven een lokale weerstand (minor loss): K × ρ × v² / 2, met K een getal per onderdeel uit tabellen. Een open schuifafsluiter (gate valve) heeft een K van zo’n 0,2; een bocht van 90° ruwweg 0,2 tot 1,5, afhankelijk van type en maat; een volledig open klepafsluiter (globe valve), waar de stroming door een zitting draait, zo’n 5 tot 10.\n\nIn een compacte installatie met veel onderdelen kunnen de lokale weerstanden net zo groot zijn als de rechte leiding.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een zuivelfabriek pompt spoelwater met 2 m/s door 100 m rvs-leiding met een binnenmaat van 80 mm. Het getal van Reynolds is zo’n 160.000, dus turbulent; voor glad rvs geeft het Moody-diagram zo’n 0,017, hier afgerond naar f ≈ 0,02 voor lassen en wat veroudering.\n\nDe rechte leiding verliest dan zo’n 0,5 bar. Tien bochten met K = 0,5 kosten samen zo’n 0,1 bar en één open klepafsluiter met K = 8 nog eens 0,16 bar.\n\nSamen zo’n 0,76 bar, en een derde daarvan zit in de onderdelen. De klepafsluiter vervangen door een afsluiter met weinig weerstand scheelt bij elke run 0,16 bar.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Schatting of meting',
+          teach: [
+            'Experts weten dat deze getallen schattingen zijn. Leerboeken stromingsleer rekenen wrijvingsfactoren uit het Moody-diagram nauwkeurig tot ruwweg 15%, en de echte ruwheid na tien jaar is gokwerk.\n\nEen berekende drukval is dus een begin, geen feit. Levert een leiding niet, dan wint een gemeten drukval van elke berekening. Scherpe vraag: “Is die drukval berekend, of heeft iemand hem bij dit debiet gemeten?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een zuivelfabriek pompt spoelwater met 2 m/s door 100 m rvs-leiding met een binnenmaat van 80 mm. Getal van Reynolds: 1.000 × 2 × 0,08 / 0,001 = 160.000, dus turbulent; voor glad rvs geeft het Moody-diagram zo’n 0,017, hier afgerond naar f ≈ 0,02 voor lassen en wat veroudering.\n\nSnelheidshoogte: 1.000 × 2² / 2 = 2.000 Pa. Rechte leiding: 0,02 × (100 / 0,08) × 2.000 = 50.000 Pa, 0,5 bar. Tien bochten met K = 0,5: 10 × 0,5 × 2.000 = 10.000 Pa. Eén open klepafsluiter met K = 8: 16.000 Pa.\n\nSamen zo’n 0,76 bar, en een derde daarvan zit in de onderdelen. De klepafsluiter vervangen door een afsluiter met weinig weerstand scheelt bij elke run 0,16 bar.',
-      },
       said: 'Wat engineers zeggen: “De helft van de drukval in dat skid zit in de onderdelen. Tel eerst de bochten en kijk naar die klepafsluiter voordat je een grotere pomp koopt.”',
       recall: [
         {
@@ -108,12 +202,10 @@ export default {
           why: 'De drukval bevat v², dus een verdubbelde snelheid maakt hem vier keer zo groot. Een verdubbelde lengte zou hem maar verdubbelen.',
         },
         {
-          q: 'Een glucosestroop stroomt laminair door een leiding bij een getal van Reynolds van 800. Wat is de wrijvingsfactor f?',
-          number: 0.08,
-          tolerance: 0.002,
-          unit: '',
-          hint: 'Bij laminaire stroming volgt de wrijvingsfactor alleen uit het getal van Reynolds, met één simpele deling.',
-          why: 'Bij laminaire stroming is f = 64 / getal van Reynolds = 64 / 800 = 0,08.',
+          q: 'Een glucosestroop stroomt laminair door een leiding. Waar hangt de wrijvingsfactor f dan van af?',
+          options: ['Alleen van het getal van Reynolds: f = 64 / Re', 'Vooral van de ruwheid van de wand, zoals bij turbulente stroming', 'Van het pomptoerental en de leidinglengte', 'Van het materiaal van de pomp en het aantal bochten'],
+          answer: 'Alleen van het getal van Reynolds: f = 64 / Re',
+          why: 'Bij laminaire stroming is f gewoon 64 gedeeld door het getal van Reynolds; de wandruwheid doet dan nauwelijks mee. Pas bij turbulente stroming lees je f af uit het Moody-diagram.',
         },
         {
           q: 'Welke twee dingen heb je nodig om in het Moody-diagram de wrijvingsfactor bij turbulente stroming af te lezen?',
@@ -126,6 +218,34 @@ export default {
           options: ['De schuifafsluiter, want zijn schuif hangt half in de stroming', 'Ze verliezen allebei evenveel druk als ze helemaal open staan', 'De klepafsluiter, want de stroming moet door zijn zitting draaien', 'Geen van beide verliest druk als hij helemaal open staat'],
           answer: 'De klepafsluiter, want de stroming moet door zijn zitting draaien',
           why: 'Een open schuifafsluiter laat een bijna rechte doorgang (K zo’n 0,2); een klepafsluiter dwingt de stroming omhoog en om een zitting heen (K zo’n 5 tot 10).',
+        },
+        {
+          q: 'Welke uitspraken over wandruwheid en oude leidingen kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Roest en aanslag maken de wand ruwer', 'Aanslag maakt de leiding ook nauwer', 'Nieuw rvs is ruwer dan nieuw koolstofstaal', 'Bij hetzelfde debiet heeft een oude leiding dezelfde drukval als een nieuwe', 'Ruwheid bepaalt vooral de wrijving bij laminaire stroming'],
+          answers: ['Roest en aanslag maken de wand ruwer', 'Aanslag maakt de leiding ook nauwer'],
+          why: 'Roest en aanslag verhogen de ruwheid en verkleinen de binnenmaat, en allebei verhogen ze de drukval. Nieuw getrokken rvs is juist gladder dan nieuw koolstofstaal, en ruwheid telt vooral bij turbulente stroming.',
+        },
+        {
+          q: 'Een berekening geeft 0,5 bar drukval voor een leiding; een meting bij hetzelfde debiet geeft 0,9 bar. Wat is de beste reactie?',
+          kind: 'best',
+          options: ['De berekening aanhouden: het Moody-diagram is nauwkeurig genoeg', 'De meting vertrouwen en uitzoeken waar het extra verlies zit, bijvoorbeeld in aanslag of een filter', 'Het gemiddelde van beide nemen, 0,7 bar, als drukval', 'Een grotere pomp bestellen voor het verschil'],
+          answer: 'De meting vertrouwen en uitzoeken waar het extra verlies zit, bijvoorbeeld in aanslag of een filter',
+          close: 'Het gemiddelde van beide nemen, 0,7 bar, als drukval',
+          why: 'Een gemeten drukval wint van elke berekening: de wrijvingsfactoren zijn schattingen en de echte ruwheid na jaren is gokwerk. Een verschil van bijna het dubbele wijst op een verlies dat je kunt vinden en verhelpen, voordat je geld uitgeeft aan een pomp.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk symbool aan wat het betekent in de wrijvingsformules.',
+          kind: 'match',
+          pairs: [
+            ['f', 'Wrijvingsfactor, een getal zonder eenheid'],
+            ['L / D', 'Leidinglengte gedeeld door binnendiameter'],
+            ['ρ × v² / 2', 'Snelheidshoogte, uitgedrukt als druk'],
+            ['K', 'Getal per onderdeel voor de lokale weerstand'],
+          ],
+          why: 'Samen vormen ze de vergelijkingen voor de rechte leiding en voor bochten, afsluiters en filters.',
         },
       ],
       situation: {
@@ -159,28 +279,61 @@ export default {
           why: 'Een klep die nauwelijks opengaat, smoort druk weg die de pomp voor niks maakt, en regelt slecht vlak bij zijn zitting.',
         },
       ],
-      teach: [
-        'Een regelklep verandert het debiet door drukval toe te voegen. Het is het gebruikelijke eindorgaan (final element) van een regelkring (zie Procestechniek: de basis).\n\nDe maat van een klep is de Kv-waarde: het debiet water in m³ per uur door de open klep bij 1 bar drukval. Voor water geldt: debiet = Kv × √(drukval in bar); deel bij andere vloeistoffen de drukval eerst door de relatieve dichtheid. Amerikanen gebruiken Cv, in US gallons per minuut bij 1 psi: Cv ≈ 1,16 × Kv.',
-        'Klepautoriteit (valve authority) is het deel van de drukval in het circuit dat de klep voor zijn rekening neemt. Te weinig, en de klep verandert het debiet nauwelijks tot hij bijna dicht is; ontwerpers mikken vaak op ruwweg 0,3 tot 0,5.\n\nMaar elke bar in een klep is verstookte pompenergie. Een handboek (sourcebook) van het Amerikaanse DOE en het Hydraulic Institute noemt dat veel regelkleppen normaal minder dan 50% open staan: een teken van overdimensionering. Een klep die onder 20% of boven 80% open leeft, is het bekijken waard.',
-        'Een drukprofiel (pressure survey) laat zien waar de druk blijft. Meet bij het echte debiet de druk aan de zuig- en perskant van de pomp en vóór en na elke wisselaar, elk vuilfilter en elke klep. Vergelijk elke drukval met het datablad.\n\nJe vindt snel de verrassing: een vuilfilter dat 0,9 bar verliest waar 0,2 normaal is, een regelklep die 3 bar verstookt, een warmtewisselaar die dichtgeslibd is.',
-        'Een drukstoot, waterslag in een vloeistofleiding, volgt op een klep die snel dichtgaat. De vergelijking van Joukowsky geeft de grootte: stijging = dichtheid × golfsnelheid × snelheidsverandering. In een stalen leiding vol water loopt de drukgolf met ruwweg 1.000 tot 1.400 m/s; in kunststof leiding veel langzamer.\n\nWater van 1 m/s stilzetten bij een golfsnelheid van 1.200 m/s geeft 1.000 × 1.200 × 1 = 1,2 miljoen Pa, 12 bar. Dat blaast pakkingen eruit en schudt leidingsteunen los.',
-        'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder. Veel fabrieken combineren ze: de frequentieregelaar zet de druk, de klep regelt fijn bij.\n\nTegen drukstoten: kleppen langzaam sluiten, ruim langer dan de tijd die de golf nodig heeft om de leiding op en neer te lopen, en windketels (surge vessels) op lange leidingen. Scherpe vraag: “Wat zijn de stand en de drukval van deze klep bij normaal debiet?”',
+      parts: [
+        {
+          id: 'kv',
+          title: 'Kv: de maat van een klep',
+          teach: [
+            'Een regelklep verandert het debiet door drukval toe te voegen. Het is het gebruikelijke eindorgaan (final element) van een regelkring (zie Procestechniek: de basis).\n\nDe maat van een klep is de Kv-waarde: het debiet water in m³ per uur door de open klep bij 1 bar drukval. Voor water geldt: debiet = Kv × √(drukval in bar); deel bij andere vloeistoffen de drukval eerst door de relatieve dichtheid. Amerikanen gebruiken Cv, in US gallons per minuut bij 1 psi: Cv ≈ 1,16 × Kv.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'authority',
+          title: 'Klepautoriteit en overdimensionering',
+          teach: [
+            'Klepautoriteit (valve authority) is het deel van de drukval in het circuit dat de klep voor zijn rekening neemt. Te weinig, en de klep verandert het debiet nauwelijks tot hij bijna dicht is; ontwerpers mikken vaak op ruwweg 0,3 tot 0,5.\n\nMaar elke bar in een klep is verstookte pompenergie. Een handboek (sourcebook) van het Amerikaanse DOE en het Hydraulic Institute noemt dat veel regelkleppen normaal minder dan 50% open staan: een teken van overdimensionering. Een klep die onder 20% of boven 80% open leeft, is het bekijken waard.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'survey',
+          title: 'Het drukprofiel',
+          teach: [
+            'Een drukprofiel (pressure survey) laat zien waar de druk blijft. Meet bij het echte debiet de druk aan de zuig- en perskant van de pomp en vóór en na elke wisselaar, elk vuilfilter en elke klep. Vergelijk elke drukval met het datablad.\n\nJe vindt snel de verrassing: een vuilfilter dat 0,9 bar verliest waar 0,2 normaal is, een regelklep die 3 bar verstookt, een warmtewisselaar die dichtgeslibd is.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een drukprofiel op de koelwateraanvoer naar een chemische reactor, bij het normale debiet van 20 m³ per uur: pers van de pomp 5,2 bar, na de warmtewisselaar 4,6 bar, vóór de regelklep 4,4 bar, na de klep 1,4 bar, retour naar de koeltoren 1,0 bar. De klep heeft een nominale Kv van 40. Bij dit debiet werkt hij met een Kv van zo’n 11,5, ongeveer 29% van zijn nominale waarde, en hij neemt 3,0 van de 4,2 bar drukval in het circuit: zo’n 71%.',
+            ask: 'Wat zegt dit over de klep, en wat stel je voor?',
+            reveal: 'De klep is veel groter dan deze taak vraagt en leeft op bijna een derde van zijn bereik, terwijl hij het grootste deel van de pompdruk verstookt. Zo’n 2 bar daarvan is overbodig: dat is zo’n 1,1 kW hydraulisch vermogen dat het hele jaar verloren gaat, nog vóór pomp- en motorverliezen.\n\nDraai de waaier af of zet er een toerenregeling op, zodat de klep zo’n 1 bar neemt en nog steeds regelt.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'hammer',
+          title: 'Drukstoten en waterslag',
+          teach: [
+            'Een drukstoot, waterslag in een vloeistofleiding, volgt op een klep die snel dichtgaat. De vergelijking van Joukowsky geeft de grootte: stijging = dichtheid × golfsnelheid × snelheidsverandering. In een stalen leiding vol water loopt de drukgolf met ruwweg 1.000 tot 1.400 m/s; in kunststof leiding veel langzamer.\n\nWater van 1 m/s stilzetten bij een golfsnelheid van 1.200 m/s geeft een stoot van zo’n 12 bar. Dat blaast pakkingen eruit en schudt leidingsteunen los.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'choice',
+          title: 'Klep of toerenregeling',
+          teach: [
+            'Experts discussiëren over het eindorgaan: een klep regelt snel en fijn; een toerenregeling (volgend onderwerp) verspilt minder. Veel fabrieken combineren ze: de frequentieregelaar zet de druk, de klep regelt fijn bij.\n\nTegen drukstoten: kleppen langzaam sluiten, ruim langer dan de tijd die de golf nodig heeft om de leiding op en neer te lopen, en windketels (surge vessels) op lange leidingen. Scherpe vraag: “Wat zijn de stand en de drukval van deze klep bij normaal debiet?”',
+          ],
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een drukprofiel op de koelwateraanvoer naar een chemische reactor, bij het normale debiet van 20 m³ per uur: pers van de pomp 5,2 bar, na de warmtewisselaar 4,6 bar, vóór de regelklep 4,4 bar, na de klep 1,4 bar, retour naar de koeltoren 1,0 bar. De klep heeft een nominale Kv van 40.',
-        ask: 'Met welke Kv werkt de klep nu, welk deel van de drukval in het circuit neemt hij, en wat zegt dat?',
-        reveal: 'Werkende Kv = 20 / √3,0 = 11,5, zo’n 29% van zijn nominale Kv: de klep is veel groter dan deze taak vraagt. Hij neemt 3,0 van de 4,2 bar drukval in het circuit: zo’n 71%.\n\nZo’n 2 bar daarvan is overbodig: 200.000 Pa × 20 / 3.600 m³ per seconde = 1,1 kW hydraulisch vermogen dat het hele jaar verstookt wordt, nog vóór pomp- en motorverliezen. Draai de waaier af of zet er een toerenregeling op, zodat de klep zo’n 1 bar neemt en nog steeds regelt.',
-      },
       said: 'Wat engineers zeggen: “Die klep staat op vijftien procent en pakt drie bar. We betalen de pomp om tegen de klep te vechten.”',
       recall: [
         {
-          q: 'Een regelklep met een Kv van 25 staat volledig open in een waterleiding, met 4 bar erover. Welk debiet gaat erdoor, in m³ per uur?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'm³/h',
-          hint: 'Voor water is het debiet de Kv maal de wortel uit de drukval in bar.',
-          why: 'Debiet = Kv × √Δp = 25 × √4 = 25 × 2 = 50 m³ per uur.',
+          q: 'De drukval over een open regelklep in een waterleiding wordt vier keer zo groot. Wat gebeurt er met het debiet door de klep?',
+          options: ['Het debiet verdubbelt', 'Het debiet wordt vier keer zo groot', 'Het debiet blijft gelijk', 'Het debiet halveert'],
+          answer: 'Het debiet verdubbelt',
+          why: 'Voor water geldt debiet = Kv × √(drukval): vier keer zoveel drukval geeft √4 = 2 keer zoveel debiet.',
         },
         {
           q: 'Een snel sluitende klep zet water stil in een lange stalen leiding. Wat maakt de drukstoot volgens de vergelijking van Joukowsky groter?',
@@ -199,6 +352,34 @@ export default {
           options: ['Om te voorkomen dat de klepzitting al in het eerste jaar slijt', 'Omdat snelle kleppen veel duurder zijn in aanschaf', 'Om de debietmeter in de leiding genoeg tijd te geven om te stabiliseren', 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt'],
           answer: 'Om een drukstoot te voorkomen die pakkingen en steunen sloopt',
           why: 'Snel sluiten zet de vloeistof plotseling stil; de drukstoot volgens Joukowsky kan tientallen bar halen.',
+        },
+        {
+          q: 'Welke uitspraken over regelkleppen in een koelwatercircuit met een centrifugaalpomp kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat', 'Klepautoriteit zegt hoe snel de klep dichtgaat', 'Een klep die op 85% open leeft, is te groot gekozen', 'De Kv-waarde is de hoogste druk die de klep aankan'],
+          answers: ['Een klep die bijna het hele jaar onder 50% open staat, is vaak te groot gekozen', 'Een bar drukval in een klep is pompenergie die als warmte verloren gaat'],
+          why: 'Volgens het DOE-handboek staan veel regelkleppen normaal minder dan de helft open: een teken van overdimensionering. De drukval over de klep is verstookte pompenergie. Klepautoriteit is het deel van de drukval in het circuit dat de klep neemt, Kv is een debietmaat, en een klep die bijna helemaal open staat is eerder te klein dan te groot.',
+        },
+        {
+          q: 'Een regelklep staat vrijwel het hele jaar op 20% open, terwijl de pomp op vol toerental draait. Wat is de beste eerste vraag?',
+          kind: 'best',
+          options: ['Hoeveel druk verstookt die klep, en kan een lager pomptoerental dat werk doen?', 'Kan de klep langzamer sluiten, zodat er geen drukstoot komt?', 'Kan de pomp een maat groter, zodat de klep meer te regelen heeft?', 'Welke Kv staat op het typeplaatje, en past er een grotere klep?'],
+          answer: 'Hoeveel druk verstookt die klep, en kan een lager pomptoerental dat werk doen?',
+          close: 'Kan de klep langzamer sluiten, zodat er geen drukstoot komt?',
+          why: 'Een klep die vrijwel altijd bijna dicht staat, verstookt veel pompenergie. Een toerenregeling zet de druk waar die nodig is en laat de klep alleen fijn bijregelen. Een grotere pomp of klep maakt het verlies groter, en het sluitgedrag van de klep gaat over drukstoten, een ander probleem.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Kv', 'Debiet water in m³ per uur door de open klep bij 1 bar drukval'],
+            ['Klepautoriteit', 'Het deel van de drukval in het circuit dat de klep neemt'],
+            ['Drukstoot', 'Plotselinge drukstijging als een klep snel dichtgaat'],
+            ['Windketel', 'Vat op een lange leiding dat een drukstoot opvangt'],
+          ],
+          why: 'Kv en klepautoriteit gaan over het regelen van het debiet; drukstoot en windketel over wat er gebeurt als een klep snel sluit.',
         },
       ],
       situation: {
@@ -232,28 +413,61 @@ export default {
           why: 'Bij hetzelfde debiet schaalt de drukval met 1 / D⁵: 1 / 2⁵ = 1 / 32.',
         },
       ],
-      teach: [
-        'Bij hetzelfde debiet schaalt de snelheid met 1 / D², en Darcy–Weisbach deelt v² nog een keer door D. De wrijvingsdrukval schaalt dus met ongeveer 1 / D⁵.\n\nEén maat groter, van 80 naar 100 mm binnenmaat: (80 / 100)⁵ = 0,33, de drukval zakt met twee derde. In een rekenvoorbeeld uit het pomphandboek van het DOE en het Hydraulic Institute ging een leiding van 6 naar 8 inch, en de jaarlijkse pompkosten voor wrijving werden zo’n vier keer kleiner.',
-        'Leidingmaat is dus een economische keuze. Een dikkere leiding kost meer aan aanschaf, ondersteuning en isolatie; een dunnere kost elk uur pompenergie, tientallen jaren lang. De economische leidingdiameter (economic pipe diameter) is waar die twee samen het laagst zijn: de laagste levensduurkosten.\n\nDe gebruikelijke ontwerpsnelheden van 1 tot 3 m/s zijn een vuistregel voor die optelsom. Wordt energie duurder, dan schuift het optimum naar dikkere leidingen en lagere snelheden.',
-        'Wrijvingsvermogen is het vermogen dat een leiding kost: drukval in Pa × debiet in m³ per seconde geeft watt hydraulisch vermogen. Deel door het rendement van net tot water, vaak maar 50 tot 70%, en je hebt het elektrisch vermogen.\n\nVoorbeeld: 0,5 bar extra bij 100 m³ per uur is 50.000 × 0,0278 = 1,4 kW hydraulisch, zo’n 2,1 kW elektrisch bij 65%, zo’n 17.000 kWh per jaar bij 8.000 uur.',
-        'Dikke voedingsproducten breken de simpele regels. Yoghurt, sauzen en chocolade zijn vaak afschuifverdunnend (shear-thinning): ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat.\n\nVoor het dimensioneren heb je reologiedata (rheology data) nodig, metingen van hoe de dikte met de afschuiving verandert, en meestal verdringerpompen.',
-        'Experts in bestaande fabrieken discussiëren over het ontknellen van een leiding. Vervangen door een dikkere legt de productie stil; een parallelle leiding ernaast verdeelt het debiet, en twee gelijke leidingen dragen elk de helft, dus de drukval zakt naar zo’n kwart.\n\nTypische fout: een project kiest de goedkoopste leiding en geeft de productie een pomprekening mee. Scherpe vraag: “Wat kost deze leiding per jaar aan pompenergie, vergeleken met één maat groter?”',
+      parts: [
+        {
+          id: 'fifth',
+          title: 'Eén maat groter: de vijfde macht',
+          teach: [
+            'Bij hetzelfde debiet schaalt de snelheid met 1 / D², en Darcy–Weisbach deelt v² nog een keer door D. De wrijvingsdrukval schaalt dus met ongeveer 1 / D⁵.\n\nEén maat groter, van 80 naar 100 mm binnenmaat: de drukval zakt met twee derde. In een rekenvoorbeeld uit het pomphandboek van het DOE en het Hydraulic Institute ging een leiding van 6 naar 8 inch, en de jaarlijkse pompkosten voor wrijving werden zo’n vier keer kleiner.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'economic',
+          title: 'De economische leidingdiameter',
+          teach: [
+            'Leidingmaat is dus een economische keuze. Een dikkere leiding kost meer aan aanschaf, ondersteuning en isolatie; een dunnere kost elk uur pompenergie, tientallen jaren lang. De economische leidingdiameter (economic pipe diameter) is waar die twee samen het laagst zijn: de laagste levensduurkosten.\n\nDe gebruikelijke ontwerpsnelheden van 1 tot 3 m/s zijn een vuistregel voor die optelsom. Wordt energie duurder, dan schuift het optimum naar dikkere leidingen en lagere snelheden.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'power',
+          title: 'Wat een leiding aan energie kost',
+          teach: [
+            'Wrijvingsvermogen is het vermogen dat een leiding kost: drukval in Pa × debiet in m³ per seconde geeft watt hydraulisch vermogen. Deel door het rendement van net tot water, vaak maar 50 tot 70%, en je hebt het elektrisch vermogen.\n\nVoorbeeld: 0,5 bar extra bij 100 m³ per uur is zo’n 1,4 kW hydraulisch, zo’n 2,1 kW elektrisch bij 65%, zo’n 17.000 kWh per jaar bij 8.000 uur.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'thick',
+          title: 'Dikke voedingsproducten',
+          teach: [
+            'Dikke voedingsproducten breken de simpele regels. Yoghurt, sauzen en chocolade zijn vaak afschuifverdunnend (shear-thinning): ze worden dunner naarmate ze sneller geschoven worden, dus de viscositeit is niet één getal. Ze stromen meestal laminair, waar de wrijving ruwweg evenredig met de snelheid stijgt, niet met het kwadraat.\n\nVoor het dimensioneren heb je reologiedata (rheology data) nodig, metingen van hoe de dikte met de afschuiving verandert, en meestal verdringerpompen.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'retrofit',
+          title: 'Een bestaande leiding ontknellen',
+          teach: [
+            'Experts in bestaande fabrieken discussiëren over het ontknellen van een leiding. Vervangen door een dikkere legt de productie stil; een parallelle leiding ernaast verdeelt het debiet, en twee gelijke leidingen dragen elk de helft, dus de drukval zakt naar zo’n kwart.\n\nTypische fout: een project kiest de goedkoopste leiding en geeft de productie een pomprekening mee. Scherpe vraag: “Wat kost deze leiding per jaar aan pompenergie, vergeleken met één maat groter?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een zuivelfabriek plant een nieuwe weileiding van 300 m voor 60 m³ per uur, 6.000 uur per jaar. Met f = 0,02: een binnenmaat van 80 mm geeft 3,3 m/s en 4,1 bar wrijvingsdrukval; 100 mm geeft 2,1 m/s en 1,35 bar. De grotere rvs-leiding kost geïnstalleerd zo’n €18.000 meer. Het rendement van net tot water is 65%; stroom kost €0,15 per kWh. Het drukverschil van zo’n 2,8 bar kost bij dat rendement ruwweg 7 kW elektrisch: zo’n 42.600 kWh en €6.400 per jaar.',
+            ask: 'Welke leiding kies je, en wat controleer je nog voor je besluit?',
+            reveal: 'De grotere leiding: de meerprijs verdient zich in zo’n 2,8 jaar terug en de leiding gaat tientallen jaren mee. De kleine leiding zit met 3,3 m/s bovendien boven het gebruikelijke snelheidsbereik.\n\nControleer nog de pompkarakteristiek, want de kleinere leiding vraagt ook een grotere pomp, en toets de stroomprijs: bij goedkopere stroom duurt de terugverdientijd langer.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een zuivelfabriek plant een nieuwe weileiding van 300 m voor 60 m³ per uur, 6.000 uur per jaar. Met f = 0,02: een binnenmaat van 80 mm geeft 3,3 m/s en 4,1 bar wrijvingsdrukval; 100 mm geeft 2,1 m/s en 1,35 bar. De grotere rvs-leiding kost geïnstalleerd zo’n €18.000 meer. Het rendement van net tot water is 65%; stroom kost €0,15 per kWh.',
-        ask: 'Hoeveel elektriciteit en geld bespaart de grotere leiding per jaar, en wat is de terugverdientijd?',
-        reveal: 'Verschil 2,77 bar = 277.000 Pa × 60 / 3.600 m³ per seconde = 4,6 kW hydraulisch; / 0,65 = 7,1 kW elektrisch. × 6.000 uur = zo’n 42.600 kWh, ruwweg €6.400 per jaar.\n\nTerugverdientijd: 18.000 / 6.400 = zo’n 2,8 jaar, en 3,3 m/s ligt sowieso boven het gebruikelijke snelheidsbereik. Check de pompkarakteristiek: de kleinere leiding vraagt ook een grotere pomp.',
-      },
       said: 'Wat engineers zeggen: “De dunne leiding is goedkoper op de inkooporder en daarna elke maand duurder. Laat me het getal over twintig jaar zien.”',
       recall: [
         {
-          q: 'Bij hetzelfde debiet gaat de binnendiameter van een leiding van 50 naar 65 mm. De wrijvingsdrukval schaalt met 1 / D⁵. Wat is de nieuwe drukval als percentage van de oude?',
-          number: 26.9,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de oude diameter door de nieuwe en neem die verhouding tot de vijfde macht.',
-          why: '(50 / 65)⁵ = 0,769⁵ = 0,269, dus zo’n 26,9% van de oude drukval.',
+          q: 'Bij hetzelfde debiet gaat de binnenmaat van een leiding van 50 naar 65 mm. Wat gebeurt er ongeveer met de wrijvingsdrukval?',
+          options: ['Hij zakt tot ruwweg een kwart', 'Hij zakt tot ongeveer driekwart, evenredig met de diameter', 'Hij halveert, want de snelheid zakt met de diameter', 'Hij blijft gelijk: het debiet bepaalt de drukval, niet de leidingmaat'],
+          answer: 'Hij zakt tot ruwweg een kwart',
+          why: 'De drukval schaalt met ongeveer 1 / D⁵. Een leiding die 30% wijder is, houdt daarom nog maar zo’n een kwart van de drukval over: de snelheid zakt met het kwadraat van de diameter en de formule deelt nog eens door D.',
         },
         {
           q: 'Een leiding heeft 0,8 bar meer wrijvingsdrukval dan nodig bij 50 m³ per uur. Welke twee dingen heb je naast de drukval en het debiet nodig om de jaarlijkse elektriciteitskosten van die extra drukval in te schatten?',
@@ -272,6 +486,34 @@ export default {
           options: ['Die stijgt zo’n 44%', 'Die verdubbelt ongeveer', 'Die blijft gelijk', 'Die stijgt zo’n 20%'],
           answer: 'Die stijgt zo’n 20%',
           why: 'Bij laminaire stroming stijgt de wrijvingsdrukval ruwweg evenredig met de snelheid: 20% meer debiet, zo’n 20% meer drukval. De 44% (1,2²) geldt voor turbulente stroming.',
+        },
+        {
+          q: 'Welke uitspraken over het ontknellen van een te krappe leiding kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: ['Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt', 'Twee gelijke parallelle leidingen verlagen de drukval niet, want het totale debiet blijft gelijk', 'Een dunnere leiding kost minder pompenergie'],
+          answers: ['Een parallelle leiding naast de bestaande verdeelt het debiet en verlaagt de drukval', 'Vervangen door een dikkere leiding verlaagt de drukval, maar legt de productie stil', 'Eerst de drukval per leidingdeel meten, zodat je het echte knelpunt aanpakt'],
+          why: 'Twee gelijke leidingen dragen elk de helft van het debiet, dus de drukval zakt naar zo’n een kwart. Een dikkere leiding doet hetzelfde, maar vraagt stilstand. Een dunnere leiding kost juist meer pompenergie.',
+        },
+        {
+          q: 'Een project kiest tussen een goedkopere dunne en een duurdere dikke leiding. Wat is de beste vraag?',
+          kind: 'best',
+          options: ['Wat kost elke variant over de levensduur, pompenergie meegerekend?', 'Welke variant is het goedkoopst in aanschaf?', 'Welke variant houdt de snelheid tussen 1 en 3 m/s?', 'Welke variant vraagt de minste ondersteuning?'],
+          answer: 'Wat kost elke variant over de levensduur, pompenergie meegerekend?',
+          close: 'Welke variant houdt de snelheid tussen 1 en 3 m/s?',
+          why: 'De economische diameter is waar aanschaf en pompenergie samen het laagst zijn. De ontwerpsnelheid is een vuistregel voor die optelsom, en de aanschafprijs alleen is de typische fout: het project kiest de goedkoopste leiding en geeft de productie een pomprekening mee.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Economische diameter', 'De diameter met de laagste levensduurkosten'],
+            ['Afschuifverdunnend', 'Dunner worden naarmate het sneller geschoven wordt'],
+            ['Reologiedata', 'Metingen van hoe de dikte met de afschuiving verandert'],
+            ['Wrijvingsvermogen', 'Drukval maal debiet: het vermogen dat een leiding kost'],
+          ],
+          why: 'De eerste en de laatste term horen bij de keuze van de leidingmaat; de middelste twee bij dikke voedingsproducten.',
         },
       ],
       situation: {

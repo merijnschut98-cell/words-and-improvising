@@ -254,6 +254,34 @@
       "capacity",
       "materials",
       "speed"
+    ],
+    "eng.fluids.flow": [
+      "head",
+      "drop",
+      "speed",
+      "laminar",
+      "fittings"
+    ],
+    "eng.fluids.friction": [
+      "equation",
+      "factor",
+      "rough",
+      "minor",
+      "measure"
+    ],
+    "eng.fluids.valves": [
+      "kv",
+      "authority",
+      "survey",
+      "hammer",
+      "choice"
+    ],
+    "eng.fluids.sizing": [
+      "fifth",
+      "economic",
+      "power",
+      "thick",
+      "retrofit"
     ]
   }
 }

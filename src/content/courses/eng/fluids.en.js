@@ -14,26 +14,59 @@ export default {
           why: 'In turbulent flow the friction pressure drop rises roughly with the velocity squared: 2 × 2 = 4.',
         },
       ],
-      teach: [
-        'Liquids flow from high to low pressure. A pump makes the pressure; pipes, bends, valves, filters and heat exchangers (units that pass heat from one liquid to another) use it up through friction.\n\nPump people talk in head: the height in metres to which the pump could lift the liquid. 10 m of water is about 1 bar. A centrifugal pump, one with a spinning wheel inside, gives the same head with any thin liquid; the pressure that head gives scales with density, the mass per m³.',
-        'The pressure drop is the pressure lost to friction between two points. In turbulent flow, the swirling flow found in most process pipes, it rises roughly with the velocity squared. Double the flow in the same pipe and the drop roughly quadruples.\n\nThat is why pushing more through an existing line often fails: the pump can’t deliver the extra pressure. One pipe size larger lowers the velocity, and the drop falls sharply.',
-        'Velocity = flow / pipe cross-section, the area of the inside circle. Typical design velocities for water-like liquids are 1 to 3 m/s. Above that, erosion (the liquid wearing the pipe away), noise and pressure drop climb; below it, solids may settle.\n\nPipe size is given as DN, the nominal diameter in mm: DN50 is roughly 50 mm inside. The real bore depends on the wall thickness, so ask for it when the numbers get tight.',
-        'Slow, thick flow is laminar: layers slide smoothly past each other, fastest in the centre. Most flows of thin liquids are turbulent.\n\nThe Reynolds number tells which: density × velocity × diameter / viscosity (how thick the liquid is). Below about 2,300 the flow is laminar, above about 4,000 turbulent. Water at 1.4 m/s in a 50 mm pipe gives about 70,000; a thick syrup in the same pipe can drop below 100. Turbulence mixes and transfers heat well; laminar flow heats up slowly.',
-        'In practice every bend, valve and filter adds its own pressure drop; engineers count each as a length of straight pipe that loses the same. A clogged strainer, a coarse filter that catches debris, can lose several times the pressure of a clean one.\n\nExperts argue over pipe size: a bigger pipe costs more to buy, a smaller one costs pumping energy for twenty years. A sharp question when a line won’t deliver: “What is the pressure before and after each filter and valve, right now?”',
+      parts: [
+        {
+          id: 'head',
+          title: 'Pressure and head',
+          teach: [
+            'Liquids flow from high to low pressure. A pump makes the pressure; pipes, bends, valves, filters and heat exchangers (units that pass heat from one liquid to another) use it up through friction.\n\nPump people talk in head: the height in metres to which the pump could lift the liquid. 10 m of water is about 1 bar. A centrifugal pump, one with a spinning wheel inside, gives the same head with any thin liquid; the pressure that head gives scales with density, the mass per m³.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'drop',
+          title: 'Pressure drop and flow',
+          teach: [
+            'The pressure drop is the pressure lost to friction between two points. In turbulent flow, the swirling flow found in most process pipes, it rises roughly with the velocity squared. Double the flow in the same pipe and the drop roughly quadruples.\n\nThat is why pushing more through an existing line often fails: the pump can’t deliver the extra pressure. One pipe size larger lowers the velocity, and the drop falls sharply.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'speed',
+          title: 'Velocity and pipe size',
+          teach: [
+            'Velocity = flow / pipe cross-section, the area of the inside circle. Typical design velocities for water-like liquids are 1 to 3 m/s. Above that, erosion (the liquid wearing the pipe away), noise and pressure drop climb; below it, solids may settle.\n\nPipe size is given as DN, the nominal diameter in mm: DN50 is roughly 50 mm inside. The real bore depends on the wall thickness, so ask for it when the numbers get tight.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'laminar',
+          title: 'Laminar or turbulent',
+          teach: [
+            'Slow, thick flow is laminar: layers slide smoothly past each other, fastest in the centre. Most flows of thin liquids are turbulent.\n\nThe Reynolds number tells which: density × velocity × diameter / viscosity (how thick the liquid is). Below about 2,300 the flow is laminar, above about 4,000 turbulent. Water at 1.4 m/s in a 50 mm pipe gives about 70,000; a thick syrup in the same pipe can drop below 100. Turbulence mixes and transfers heat well; laminar flow heats up slowly.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'fittings',
+          title: 'Fittings, filters and pipe choice',
+          teach: [
+            'In practice every bend, valve and filter adds its own pressure drop; engineers count each as a length of straight pipe that loses the same. A clogged strainer, a coarse filter that catches debris, can lose several times the pressure of a clean one.\n\nExperts argue over pipe size: a bigger pipe costs more to buy, a smaller one costs pumping energy for twenty years. A sharp question when a line won’t deliver: “What is the pressure before and after each filter and valve, right now?”',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A cooling water circuit pumps 10 m³ per hour through a DN50 line. The velocity is about 1.4 m/s and the friction drop is 0.8 bar.\n\nA new machine needs double the flow, 20 m³ per hour. The velocity becomes 2.8 m/s and the drop roughly four times larger, about 3.2 bar. The pump can only add 2 bar at that flow, so it won’t work. With a DN80 line the velocity falls to about 1.1 m/s and the drop to roughly 0.3 bar: the pipe, not the pump, was the problem.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cooling water circuit runs 10 m³ per hour through a DN50 line. Cross-section: 3.14 / 4 × 0.05² = 0.00196 m²; flow 10 / 3,600 = 0.00278 m³ per second; velocity 0.00278 / 0.00196 = 1.4 m/s. The friction drop is 0.8 bar.\n\nA new machine needs the flow doubled to 20 m³ per hour: velocity 2.8 m/s and a drop of about 4 × 0.8 = 3.2 bar. The pump can only add 2 bar at that flow, so it won’t work. Changing the line to DN80 brings the velocity down to 1.1 m/s and the drop to roughly 0.3 bar: the pipe, not the pump, was the problem.',
-      },
       said: 'What engineers say: “Double the flow in that line and you need four times the pressure. The pump won’t make it, so we upsize the pipe.”',
       recall: [
         {
-          q: 'A pipe has a friction pressure drop of 0.5 bar at 12 m³ per hour, turbulent flow. The flow is raised to 18 m³ per hour in the same pipe. Assume the drop rises with flow squared. What is the new drop, in bar?',
-          number: 1.125,
-          tolerance: 0.05,
-          unit: 'bar',
-          hint: 'Divide the new flow by the old one, square that ratio, and multiply the old drop by it.',
-          why: '18 / 12 = 1.5; 1.5² = 2.25; 0.5 bar × 2.25 = 1.125 bar.',
+          q: 'A pipe has a friction pressure drop of 0.5 bar at 12 m³ per hour, turbulent flow. The flow is raised to 18 m³ per hour in the same pipe. Roughly what happens to the drop?',
+          options: ['It rises in proportion to the flow, to about 0.75 bar', 'It rises with the square of the flow, to about 1.1 bar', 'It stays about the same, because the pipe has not changed', 'It becomes about three times larger, to about 1.5 bar'],
+          answer: 'It rises with the square of the flow, to about 1.1 bar',
+          why: 'In turbulent flow the drop grows roughly with the flow squared: one and a half times the flow gives about 2.25 times the drop, so about 1.1 bar.',
         },
         {
           q: 'A pump delivers 30 m of head pumping water. Using 10 m of water ≈ 1 bar, how much pressure does it add, in bar?',
@@ -54,6 +87,32 @@ export default {
           options: ['It flows laminar, with little mixing near the wall', 'A thick sauce has a lower specific heat, so it warms up more slowly', 'The flow is too fast, so the sauce spends too little time in the tube', 'The tube wall conducts the heat to the sauce too poorly'],
           answer: 'It flows laminar, with little mixing near the wall',
           why: 'Laminar flow has a slow layer at the wall and little mixing, so heat moves in slowly.',
+        },
+        {
+          q: 'Which statements about pipe size and velocity are right? Choose all that apply.',
+          kind: 'all',
+          options: ['For water-like liquids designers often aim for 1 to 3 m/s', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle', 'DN50 means an inside diameter of 50 mm, whatever the wall thickness', 'The faster the flow, the less friction there is'],
+          answers: ['For water-like liquids designers often aim for 1 to 3 m/s', 'Too high a velocity gives more erosion, noise and pressure drop', 'At too low a velocity solids can settle'],
+          why: 'Both too fast and too slow have a price, which is why 1 to 3 m/s is the usual design velocity. DN is a nominal size: the real bore depends on the wall thickness. More velocity gives more friction, not less.',
+        },
+        {
+          q: 'A line does not deliver the flow you expect. Put the steps of the approach in the right order.',
+          kind: 'order',
+          items: ['At the real flow, measure the pressure before and after each filter and valve', 'Compare each drop with the datasheet or the expectation', 'Find the part with the biggest deviation, for example a clogged filter', 'Fix that part before you order a bigger pump or line'],
+          why: 'First measure, then compare, then find the real bottleneck and only then fix it. A clogged filter or a throttled valve is far cheaper to fix than a bigger pump.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Head', 'Pump pressure expressed in metres of liquid'],
+            ['DN', 'Nominal pipe diameter in mm'],
+            ['Laminar', 'Calm flow in layers, with little mixing'],
+            ['Turbulent', 'Swirling flow that mixes and transfers heat well'],
+          ],
+          why: 'Head and DN are measures for pump and pipe; laminar and turbulent are the two kinds of flow.',
         },
       ],
       situation: {
@@ -88,17 +147,52 @@ export default {
           why: 'Corrosion and deposits raise the wall roughness and shrink the inside diameter; both raise the friction pressure drop, so the duty point moves to less flow.',
         },
       ],
-      teach: [
-        'Engineers calculate pipe friction with the Darcy–Weisbach equation: pressure drop = f × (L / D) × ρ × v² / 2. L is the pipe length, D the inside diameter, ρ (rho) the density and v the velocity.\n\nThe last part, ρ × v² / 2, is the velocity head expressed as pressure: for water at 2 m/s it is 1,000 × 2² / 2 = 2,000 Pa, 0.02 bar. Twice the length doubles the drop; twice the velocity makes it four times larger.',
-        'f is the friction factor, a number without units. It depends on two things: the Reynolds number from the previous lesson, and the roughness of the wall compared with the diameter.\n\nIn laminar flow it is simply 64 / Reynolds number. In turbulent flow engineers read it from the Moody chart, published by Lewis Moody in 1944: a graph of f against the Reynolds number, with one curve for each relative roughness. For commercial steel pipes in turbulent water flow, f is typically 0.015 to 0.03.',
-        'Roughness is the height of the bumps on the inside wall. New drawn stainless steel, as in food plants, is about 0.0015 mm; new commercial carbon steel about 0.045 mm. Rust and scale make old pipes far rougher and also narrow the bore.\n\nThat is the classic slow loss: the same pump delivers a bit less every year, and nobody notices until a new user is added.',
-        'Bends, tees, valves and strainers add a minor loss: K × ρ × v² / 2, with K a number per fitting from tables. An open gate valve has K of about 0.2; a 90° elbow roughly 0.2 to 1.5, depending on its type and size; a fully open globe valve, where the flow turns through a seat, around 5 to 10.\n\nIn a compact plant with many fittings, the minor losses can be as large as the straight pipe.',
-        'Experts know these numbers are estimates. Fluid mechanics textbooks treat friction factors from the Moody chart as good to roughly 15%, and real roughness after ten years is a guess.\n\nSo a calculated pressure drop is a starting point, not a fact. When a line underperforms, a measured drop beats any calculation. A sharp question: “Is that pressure drop calculated, or did someone measure it at this flow?”',
+      parts: [
+        {
+          id: 'equation',
+          title: 'The Darcy–Weisbach equation',
+          teach: [
+            'Engineers calculate pipe friction with the Darcy–Weisbach equation: pressure drop = f × (L / D) × ρ × v² / 2. L is the pipe length, D the inside diameter, ρ (rho) the density and v the velocity.\n\nThe last part, ρ × v² / 2, is the velocity head expressed as pressure: for water at 2 m/s it is 2,000 Pa, 0.02 bar. Twice the length doubles the drop; twice the velocity makes it four times larger.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'factor',
+          title: 'Friction factor and the Moody chart',
+          teach: [
+            'f is the friction factor, a number without units. It depends on two things: the Reynolds number from the previous lesson, and the roughness of the wall compared with the diameter.\n\nIn laminar flow it is simply 64 / Reynolds number. In turbulent flow engineers read it from the Moody chart, published by Lewis Moody in 1944: a graph of f against the Reynolds number, with one curve for each relative roughness. For commercial steel pipes in turbulent water flow, f is typically 0.015 to 0.03.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'rough',
+          title: 'Roughness, rust and scale',
+          teach: [
+            'Roughness is the height of the bumps on the inside wall. New drawn stainless steel, as in food plants, is about 0.0015 mm; new commercial carbon steel about 0.045 mm. Rust and scale make old pipes far rougher and also narrow the bore.\n\nThat is the classic slow loss: the same pump delivers a bit less every year, and nobody notices until a new user is added.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'minor',
+          title: 'Bends, valves and strainers',
+          teach: [
+            'Bends, tees, valves and strainers add a minor loss: K × ρ × v² / 2, with K a number per fitting from tables. An open gate valve has K of about 0.2; a 90° elbow roughly 0.2 to 1.5, depending on its type and size; a fully open globe valve, where the flow turns through a seat, around 5 to 10.\n\nIn a compact plant with many fittings, the minor losses can be as large as the straight pipe.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A dairy pumps cleaning water at 2 m/s through 100 m of stainless pipe with an 80 mm bore. The Reynolds number is about 160,000, so turbulent; for smooth stainless the Moody chart gives about 0.017, rounded up here to f ≈ 0.02 for welds and some ageing.\n\nThe straight pipe then loses about 0.5 bar. Ten elbows at K = 0.5 add about 0.1 bar together and one open globe valve at K = 8 another 0.16 bar.\n\nIn total about 0.76 bar, and a third of it is in the fittings. Swapping the globe valve for a low-loss valve saves 0.16 bar on every run.',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Estimate or measurement',
+          teach: [
+            'Experts know these numbers are estimates. Fluid mechanics textbooks treat friction factors from the Moody chart as good to roughly 15%, and real roughness after ten years is a guess.\n\nSo a calculated pressure drop is a starting point, not a fact. When a line underperforms, a measured drop beats any calculation. A sharp question: “Is that pressure drop calculated, or did someone measure it at this flow?”',
+          ],
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A dairy pumps cleaning water at 2 m/s through 100 m of stainless pipe with an 80 mm bore. Reynolds number: 1,000 × 2 × 0.08 / 0.001 = 160,000, so turbulent; for smooth stainless the Moody chart gives about 0.017, rounded up here to f ≈ 0.02 for welds and some ageing.\n\nVelocity head: 1,000 × 2² / 2 = 2,000 Pa. Straight pipe: 0.02 × (100 / 0.08) × 2,000 = 50,000 Pa, 0.5 bar. Ten elbows at K = 0.5: 10 × 0.5 × 2,000 = 10,000 Pa. One open globe valve at K = 8: 16,000 Pa.\n\nTotal about 0.76 bar, and a third of it is in the fittings. Swapping the globe valve for a low-loss valve saves 0.16 bar on every run.',
-      },
       said: 'What engineers say: “Half the pressure drop in that skid is fittings. Before you buy a bigger pump, count the elbows and look at that globe valve.”',
       recall: [
         {
@@ -108,12 +202,10 @@ export default {
           why: 'The pressure drop contains v², so a doubled velocity makes it four times larger. Doubling the length would only double it.',
         },
         {
-          q: 'A glucose syrup flows laminar through a pipe at a Reynolds number of 800. What is the friction factor f?',
-          number: 0.08,
-          tolerance: 0.002,
-          unit: '',
-          hint: 'In laminar flow the friction factor follows from the Reynolds number alone, with one simple division.',
-          why: 'In laminar flow f = 64 / Reynolds number = 64 / 800 = 0.08.',
+          q: 'A glucose syrup flows laminar through a pipe. What does the friction factor f depend on then?',
+          options: ['Only on the Reynolds number: f = 64 / Re', 'Mostly on the roughness of the wall, as in turbulent flow', 'On the pump speed and the pipe length', 'On the pump material and the number of bends'],
+          answer: 'Only on the Reynolds number: f = 64 / Re',
+          why: 'In laminar flow f is simply 64 divided by the Reynolds number; wall roughness hardly matters then. Only in turbulent flow do you read f off the Moody chart.',
         },
         {
           q: 'On a Moody chart, which two things do you need to read off the friction factor for turbulent flow?',
@@ -126,6 +218,34 @@ export default {
           options: ['The gate valve, because its gate hangs partly in the flow', 'Both lose the same pressure when they are fully open', 'The globe valve, because the flow has to turn through its seat', 'Neither loses any pressure when it is fully open'],
           answer: 'The globe valve, because the flow has to turn through its seat',
           why: 'An open gate valve leaves a nearly straight bore (K about 0.2); a globe valve forces the flow up and around through a seat (K around 5 to 10).',
+        },
+        {
+          q: 'Which statements about wall roughness and old pipes are right? Choose all that apply.',
+          kind: 'all',
+          options: ['Rust and scale make the wall rougher', 'Scale also narrows the pipe', 'New stainless steel is rougher than new carbon steel', 'At the same flow an old pipe has the same drop as a new one', 'Roughness mainly determines the friction in laminar flow'],
+          answers: ['Rust and scale make the wall rougher', 'Scale also narrows the pipe'],
+          why: 'Rust and scale raise the roughness and shrink the bore, and both raise the pressure drop. New drawn stainless is smoother than new carbon steel, and roughness matters mainly in turbulent flow.',
+        },
+        {
+          q: 'A calculation gives 0.5 bar pressure drop for a line; a measurement at the same flow gives 0.9 bar. What is the best response?',
+          kind: 'best',
+          options: ['Stay with the calculation: the Moody chart is accurate enough', 'Trust the measurement and find where the extra loss sits, for example in scale or a strainer', 'Take the average of the two, 0.7 bar, as the pressure drop', 'Order a bigger pump to cover the difference'],
+          answer: 'Trust the measurement and find where the extra loss sits, for example in scale or a strainer',
+          close: 'Take the average of the two, 0.7 bar, as the pressure drop',
+          why: 'A measured drop beats any calculation: friction factors are estimates and the real roughness after years is a guess. A gap of nearly double points to a loss you can find and fix before you spend money on a pump.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each symbol with what it means in the friction formulas.',
+          kind: 'match',
+          pairs: [
+            ['f', 'Friction factor, a number without units'],
+            ['L / D', 'Pipe length divided by inside diameter'],
+            ['ρ × v² / 2', 'Velocity head, expressed as pressure'],
+            ['K', 'Number per fitting for the minor loss'],
+          ],
+          why: 'Together they make up the equations for straight pipe and for bends, valves and strainers.',
         },
       ],
       situation: {
@@ -159,28 +279,61 @@ export default {
           why: 'A valve that barely opens is throttling away pressure the pump makes for nothing, and it controls poorly near its seat.',
         },
       ],
-      teach: [
-        'A control valve changes flow by adding pressure drop. It is the usual final element of a control loop (see Process engineering basics).\n\nValve size is given as the Kv value: the flow of water in m³ per hour through the open valve at a drop of 1 bar. For water, flow = Kv × √(pressure drop in bar); for other liquids divide the drop by the relative density first. Americans use Cv, in US gallons per minute at 1 psi: Cv ≈ 1.16 × Kv.',
-        'Valve authority is the share of the circuit’s pressure drop that the valve takes. Too little and the valve hardly changes the flow until it is almost shut; designers often aim for roughly 0.3 to 0.5.\n\nBut every bar in a valve is pump energy burned. A DOE and Hydraulic Institute sourcebook notes that many control valves normally run less than 50% open: a sign of oversizing. A valve that lives below 20% or above 80% open is worth a look.',
-        'A pressure survey shows where the pressure goes. Measure, at the real flow, the pressure at pump suction and discharge and before and after each exchanger, strainer and valve. Compare each drop with its datasheet.\n\nYou quickly find the surprise: a strainer losing 0.9 bar where 0.2 is normal, a control valve burning 3 bar, a heat exchanger fouled shut.',
-        'A pressure surge, water hammer in a liquid line, follows a fast valve closure. The Joukowsky equation gives its size: rise = density × wave speed × change in velocity. In water-filled steel pipe the pressure wave travels at roughly 1,000 to 1,400 m/s; in plastic pipe much slower.\n\nStopping water at 1 m/s with a wave speed of 1,200 m/s gives 1,000 × 1,200 × 1 = 1.2 million Pa, 12 bar. That bursts gaskets and shakes pipe supports loose.',
-        'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less. Many plants combine them: the drive sets the pressure, the valve trims.\n\nAgainst surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines. A sharp question: “What is this valve’s position and pressure drop at normal flow?”',
+      parts: [
+        {
+          id: 'kv',
+          title: 'Kv: the size of a valve',
+          teach: [
+            'A control valve changes flow by adding pressure drop. It is the usual final element of a control loop (see Process engineering basics).\n\nValve size is given as the Kv value: the flow of water in m³ per hour through the open valve at a drop of 1 bar. For water, flow = Kv × √(pressure drop in bar); for other liquids divide the drop by the relative density first. Americans use Cv, in US gallons per minute at 1 psi: Cv ≈ 1.16 × Kv.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'authority',
+          title: 'Valve authority and oversizing',
+          teach: [
+            'Valve authority is the share of the circuit’s pressure drop that the valve takes. Too little and the valve hardly changes the flow until it is almost shut; designers often aim for roughly 0.3 to 0.5.\n\nBut every bar in a valve is pump energy burned. A DOE and Hydraulic Institute sourcebook notes that many control valves normally run less than 50% open: a sign of oversizing. A valve that lives below 20% or above 80% open is worth a look.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'survey',
+          title: 'The pressure survey',
+          teach: [
+            'A pressure survey shows where the pressure goes. Measure, at the real flow, the pressure at pump suction and discharge and before and after each exchanger, strainer and valve. Compare each drop with its datasheet.\n\nYou quickly find the surprise: a strainer losing 0.9 bar where 0.2 is normal, a control valve burning 3 bar, a heat exchanger fouled shut.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A pressure survey on the cooling water supply to a chemical reactor, at the normal flow of 20 m³ per hour: pump discharge 5.2 bar, after the heat exchanger 4.6 bar, before the control valve 4.4 bar, after the valve 1.4 bar, return to the tower 1.0 bar. The valve has a rated Kv of 40. At this flow it works at a Kv of about 11.5, roughly 29% of its rating, and it takes 3.0 of the 4.2 bar circuit drop: about 71%.',
+            ask: 'What does this say about the valve, and what do you propose?',
+            reveal: 'The valve is far larger than this duty needs and lives at under a third of its range, while it burns most of the pump pressure. About 2 bar of that is unnecessary: roughly 1.1 kW of hydraulic power lost all year, before pump and motor losses.\n\nTrim the impeller or add a speed drive, so the valve takes about 1 bar and still controls.',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'hammer',
+          title: 'Pressure surges and water hammer',
+          teach: [
+            'A pressure surge, water hammer in a liquid line, follows a fast valve closure. The Joukowsky equation gives its size: rise = density × wave speed × change in velocity. In water-filled steel pipe the pressure wave travels at roughly 1,000 to 1,400 m/s; in plastic pipe much slower.\n\nStopping water at 1 m/s with a wave speed of 1,200 m/s gives a surge of about 12 bar. That bursts gaskets and shakes pipe supports loose.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'choice',
+          title: 'Valve or speed control',
+          teach: [
+            'Experts argue about the final element: a valve gives fast, fine control; a speed drive (next topic) wastes less. Many plants combine them: the drive sets the pressure, the valve trims.\n\nAgainst surges: close valves slowly, well beyond the time the wave needs to run up and down the line, and fit surge vessels on long lines. A sharp question: “What is this valve’s position and pressure drop at normal flow?”',
+          ],
+          ask: ['r5', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A pressure survey on the cooling water supply to a chemical reactor, at the normal flow of 20 m³ per hour: pump discharge 5.2 bar, after the heat exchanger 4.6 bar, before the control valve 4.4 bar, after the valve 1.4 bar, return to the tower 1.0 bar. The valve has a rated Kv of 40.',
-        ask: 'What Kv is the valve working at, what share of the circuit drop does it take, and what does that suggest?',
-        reveal: 'Working Kv = 20 / √3.0 = 11.5, about 29% of its rated Kv: the valve is far larger than this duty needs. It takes 3.0 of the 4.2 bar circuit drop: about 71%.\n\nAbout 2 bar of that is surplus: 200,000 Pa × 20 / 3,600 m³ per second = 1.1 kW of hydraulic power burned all year, before pump and motor losses. Trim the impeller or fit a speed drive so the valve takes about 1 bar and still controls.',
-      },
       said: 'What engineers say: “That valve sits at fifteen percent and drops three bar. We’re paying the pump to fight the valve.”',
       recall: [
         {
-          q: 'A control valve with a Kv of 25 is fully open on a water line, with 4 bar across it. What flow passes, in m³ per hour?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'm³/h',
-          hint: 'For water, flow equals Kv times the square root of the pressure drop in bar.',
-          why: 'Flow = Kv × √Δp = 25 × √4 = 25 × 2 = 50 m³ per hour.',
+          q: 'The pressure drop across an open control valve in a water line becomes four times larger. What happens to the flow through the valve?',
+          options: ['The flow doubles', 'The flow becomes four times larger', 'The flow stays the same', 'The flow halves'],
+          answer: 'The flow doubles',
+          why: 'For water, flow = Kv × √(pressure drop): four times the drop gives √4 = 2 times the flow.',
         },
         {
           q: 'A quick-closing valve stops water in a long steel line. According to the Joukowsky equation, what makes the pressure surge larger?',
@@ -199,6 +352,34 @@ export default {
           options: ['To keep the valve seat from wearing out within the first year', 'Because fast-acting valves cost far more to buy', 'To give the flow meter in the line enough time to settle down', 'To avoid a surge that bursts gaskets and loosens supports'],
           answer: 'To avoid a surge that bursts gaskets and loosens supports',
           why: 'A fast closure stops the liquid suddenly; the Joukowsky surge can reach tens of bar.',
+        },
+        {
+          q: 'Which statements about control valves in a cooling water circuit with a centrifugal pump are right? Choose all that apply.',
+          kind: 'all',
+          options: ['A valve that sits below 50% open for most of the year is often chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat', 'Valve authority tells how fast the valve closes', 'A valve that lives at 85% open has been chosen too large', 'The Kv value is the highest pressure the valve can take'],
+          answers: ['A valve that sits below 50% open for most of the year is often chosen too large', 'A bar of pressure drop in a valve is pump energy lost as heat'],
+          why: 'The DOE sourcebook notes that many control valves normally run less than half open: a sign of oversizing. The drop across the valve is pump energy burned. Valve authority is the share of the circuit drop the valve takes, Kv is a flow rating, and a valve that is almost fully open is more likely too small than too large.',
+        },
+        {
+          q: 'A control valve sits at 20% open almost all year, while the pump runs at full speed. What is the best first question?',
+          kind: 'best',
+          options: ['How much pressure does that valve burn, and could a lower pump speed do that work?', 'Could the valve close more slowly, so there is no pressure surge?', 'Could the pump go one size up, so the valve has more to control?', 'What Kv is on the nameplate, and would a larger valve fit?'],
+          answer: 'How much pressure does that valve burn, and could a lower pump speed do that work?',
+          close: 'Could the valve close more slowly, so there is no pressure surge?',
+          why: 'A valve that almost always sits nearly shut burns a lot of pump energy. A speed drive sets the pressure where it is needed and leaves the valve only to trim. A bigger pump or valve makes the loss larger, and how the valve closes is about surges, a different problem.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Kv', 'Flow of water in m³ per hour through the open valve at a drop of 1 bar'],
+            ['Valve authority', 'The share of the circuit pressure drop that the valve takes'],
+            ['Pressure surge', 'Sudden pressure rise when a valve closes quickly'],
+            ['Surge vessel', 'Vessel on a long line that absorbs a pressure surge'],
+          ],
+          why: 'Kv and valve authority are about controlling the flow; surge and surge vessel are about what happens when a valve closes quickly.',
         },
       ],
       situation: {
@@ -232,28 +413,61 @@ export default {
           why: 'At the same flow the drop scales with 1 / D⁵: 1 / 2⁵ = 1 / 32.',
         },
       ],
-      teach: [
-        'At the same flow the velocity scales with 1 / D², and Darcy–Weisbach divides v² by D once more. So the friction drop scales with about 1 / D⁵.\n\nOne size up, from an 80 to a 100 mm bore: (80 / 100)⁵ = 0.33, the drop falls by two-thirds. In a worked example in the DOE and Hydraulic Institute pumping sourcebook, going from a 6-inch to an 8-inch pipe cut the yearly friction pumping cost by about four times.',
-        'So pipe size is an economic choice. A bigger pipe costs more to buy, support and insulate; a smaller one costs pumping energy every hour for decades. The economic pipe diameter is where the two together are lowest: the lowest life-cycle cost.\n\nThe usual 1 to 3 m/s design velocities are a stand-in for that sum. When energy gets dearer, the optimum moves to bigger pipes and lower velocities.',
-        'Friction power is the power a pipe takes: pressure drop in Pa × flow in m³ per second gives watts of hydraulic power. Divide by the efficiency from grid to water, often only 50 to 70%, to get electricity.\n\nExample: 0.5 bar extra at 100 m³ per hour is 50,000 × 0.0278 = 1.4 kW hydraulic, about 2.1 kW electric at 65%, some 17,000 kWh a year at 8,000 hours.',
-        'Thick food products break the simple rules. Yoghurt, sauces and chocolate are often shear-thinning: they get thinner the faster they are sheared, so viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.\n\nSizing them needs rheology data, measurements of how thickness changes with shear, and usually positive displacement pumps.',
-        'Experts in existing plants debate how to debottleneck a line. Replacing it with a bigger one stops production; a parallel line next to it splits the flow, and two equal lines each carry half, so the drop falls to about a quarter.\n\nTypical failure: a project picks the cheapest pipe and hands operations a pumping bill. A sharp question: “What does this line cost in pumping energy per year, compared with one size larger?”',
+      parts: [
+        {
+          id: 'fifth',
+          title: 'One size up: the fifth power',
+          teach: [
+            'At the same flow the velocity scales with 1 / D², and Darcy–Weisbach divides v² by D once more. So the friction drop scales with about 1 / D⁵.\n\nOne size up, from an 80 to a 100 mm bore: the drop falls by two-thirds. In a worked example in the DOE and Hydraulic Institute pumping sourcebook, going from a 6-inch to an 8-inch pipe cut the yearly friction pumping cost by about four times.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'economic',
+          title: 'The economic pipe diameter',
+          teach: [
+            'So pipe size is an economic choice. A bigger pipe costs more to buy, support and insulate; a smaller one costs pumping energy every hour for decades. The economic pipe diameter is where the two together are lowest: the lowest life-cycle cost.\n\nThe usual 1 to 3 m/s design velocities are a stand-in for that sum. When energy gets dearer, the optimum moves to bigger pipes and lower velocities.',
+          ],
+          ask: ['r2', 'r5'],
+        },
+        {
+          id: 'power',
+          title: 'What a pipe costs in energy',
+          teach: [
+            'Friction power is the power a pipe takes: pressure drop in Pa × flow in m³ per second gives watts of hydraulic power. Divide by the efficiency from grid to water, often only 50 to 70%, to get electricity.\n\nExample: 0.5 bar extra at 100 m³ per hour is about 1.4 kW hydraulic, about 2.1 kW electric at 65%, some 17,000 kWh a year at 8,000 hours.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'thick',
+          title: 'Thick food products',
+          teach: [
+            'Thick food products break the simple rules. Yoghurt, sauces and chocolate are often shear-thinning: they get thinner the faster they are sheared, so viscosity is not one number. They mostly flow laminar, where friction rises roughly in proportion to velocity, not with its square.\n\nSizing them needs rheology data, measurements of how thickness changes with shear, and usually positive displacement pumps.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'retrofit',
+          title: 'Relieving an existing line',
+          teach: [
+            'Experts in existing plants debate how to debottleneck a line. Replacing it with a bigger one stops production; a parallel line next to it splits the flow, and two equal lines each carry half, so the drop falls to about a quarter.\n\nTypical failure: a project picks the cheapest pipe and hands operations a pumping bill. A sharp question: “What does this line cost in pumping energy per year, compared with one size larger?”',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A dairy plans a new 300 m whey line for 60 m³ per hour, running 6,000 hours a year. With f = 0.02: an 80 mm bore gives 3.3 m/s and a friction drop of 4.1 bar; a 100 mm bore gives 2.1 m/s and 1.35 bar. The larger stainless line costs about €18,000 more installed. Grid-to-water efficiency is 65%; power costs €0.15 per kWh. The pressure difference of about 2.8 bar costs roughly 7 kW of electricity at that efficiency: about 42,600 kWh and €6,400 a year.',
+            ask: 'Which line do you choose, and what do you check before you decide?',
+            reveal: 'The larger line: the extra cost pays back in about 2.8 years and the line lasts decades. The small line also sits at 3.3 m/s, above the usual velocity range.\n\nStill check the pump curve, because the smaller line also needs a bigger pump, and test the power price: with cheaper power the payback takes longer.',
+          },
+          ask: ['r4', 'c0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy plans a new 300 m whey line for 60 m³ per hour, running 6,000 hours a year. With f = 0.02: an 80 mm bore gives 3.3 m/s and a friction drop of 4.1 bar; a 100 mm bore gives 2.1 m/s and 1.35 bar. The larger stainless line costs about €18,000 more installed. Grid-to-water efficiency is 65%; power costs €0.15 per kWh.',
-        ask: 'How much electricity and money does the larger line save each year, and what is the payback time?',
-        reveal: 'Difference 2.77 bar = 277,000 Pa × 60 / 3,600 m³ per second = 4.6 kW hydraulic; / 0.65 = 7.1 kW electric. × 6,000 hours = about 42,600 kWh, roughly €6,400 a year.\n\nPayback: 18,000 / 6,400 = about 2.8 years, and 3.3 m/s is above the usual velocity range anyway. Check the pump curve: the smaller line would also need a bigger pump.',
-      },
       said: 'What engineers say: “The small pipe is cheaper on the purchase order and dearer every month after. Show me the twenty-year number.”',
       recall: [
         {
-          q: 'At the same flow, a line’s inside diameter goes from 50 to 65 mm. The friction drop scales with 1 / D⁵. What is the new drop as a percentage of the old one?',
-          number: 26.9,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the old diameter by the new one and raise that ratio to the fifth power.',
-          why: '(50 / 65)⁵ = 0.769⁵ = 0.269, so about 26.9% of the old drop.',
+          q: 'At the same flow, a line’s inside diameter goes from 50 to 65 mm. Roughly what happens to the friction pressure drop?',
+          options: ['It falls to roughly a quarter', 'It falls to about three-quarters, in proportion to the diameter', 'It halves, because the velocity falls with the diameter', 'It stays the same: the flow sets the pressure drop, not the pipe size'],
+          answer: 'It falls to roughly a quarter',
+          why: 'The drop scales with about 1 / D⁵. A pipe that is 30% wider keeps only about a quarter of the drop: the velocity falls with the diameter squared and the formula divides by D once more.',
         },
         {
           q: 'A line has 0.8 bar more friction drop than needed at 50 m³ per hour. Besides the pressure drop and the flow, which two things do you need to estimate the yearly electricity cost of that extra drop?',
@@ -272,6 +486,34 @@ export default {
           options: ['It rises by about 44%', 'It roughly doubles', 'It stays the same', 'It rises by about 20%'],
           answer: 'It rises by about 20%',
           why: 'In laminar flow the friction drop rises roughly in proportion to velocity: 20% more flow, about 20% more drop. The 44% (1.2²) applies to turbulent flow.',
+        },
+        {
+          q: 'Which statements about relieving a line that is too tight are right? Choose all that apply.',
+          kind: 'all',
+          options: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck', 'Two equal parallel lines do not lower the drop, because the total flow stays the same', 'A smaller line costs less pumping energy'],
+          answers: ['A parallel line next to the existing one splits the flow and lowers the drop', 'Replacing it with a larger line lowers the drop but stops production', 'First measure the drop per section, so you tackle the real bottleneck'],
+          why: 'Two equal lines each carry half the flow, so the drop falls to about a quarter. A larger line does the same but needs a stop. A smaller line costs more pumping energy, not less.',
+        },
+        {
+          q: 'A project is choosing between a cheaper thin line and a dearer thick one. What is the best question?',
+          kind: 'best',
+          options: ['What does each option cost over its lifetime, pumping energy included?', 'Which option is cheapest to buy?', 'Which option keeps the velocity between 1 and 3 m/s?', 'Which option needs the least support?'],
+          answer: 'What does each option cost over its lifetime, pumping energy included?',
+          close: 'Which option keeps the velocity between 1 and 3 m/s?',
+          why: 'The economic diameter is where purchase and pumping energy together are lowest. The design velocity is a rule of thumb for that sum, and the purchase price alone is the typical mistake: the project picks the cheapest pipe and hands operations a pumping bill.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Economic diameter', 'The diameter with the lowest life-cycle cost'],
+            ['Shear-thinning', 'Getting thinner the faster it is sheared'],
+            ['Rheology data', 'Measurements of how thickness changes with shear'],
+            ['Friction power', 'Pressure drop times flow: the power a pipe takes'],
+          ],
+          why: 'The first and last terms belong to choosing the pipe size; the middle two to thick food products.',
         },
       ],
       situation: {
