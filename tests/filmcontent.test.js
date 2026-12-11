@@ -155,7 +155,7 @@ test('one film = one lesson: a page serves exactly its own lesson, unless every 
 });
 
 // Lower these numbers when entries leave the lists (as READING_ENTRIES); a list may never grow. render-pending may.
-const SPLIT_MAX = { lessons: 13, films: 12, startScenes: 2, staleLessons: 3 };
+const SPLIT_MAX = { lessons: 10, films: 10, startScenes: 2, staleLessons: 3 };
 test('film split ratchets: sorted, no duplicates, never longer than the pinned maximum, and exactly today\'s breaches', async () => {
   const lessons = await allLessons();
   const nlLessons = [...lessons.nl.values()];

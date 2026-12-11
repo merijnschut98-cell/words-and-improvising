@@ -10,8 +10,6 @@
     "eng.maintenance.failure",
     "eng.mechanics.fatigue",
     "eng.mechanics.heattreat",
-    "eng.mechanics.load",
-    "eng.mechanics.tensile",
     "eng.power.air",
     "eng.power.drives",
     "eng.power.hydraulics",

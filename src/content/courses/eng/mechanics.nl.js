@@ -5,7 +5,10 @@ export default {
     {
       id: 'eng.mechanics.forces',
       gist: 'Gewicht is massa × 9,81 m/s² en een moment is kracht × arm; dynamische en stootbelastingen kunnen een veelvoud van het statische gewicht zijn.',
-      film: 'eng.mechanics.load',
+      pictures: [
+        { id: 'eng.mechanics.forces.loads', after: 3, alt: 'Tabel met drie soorten belasting en een voorbeeld van elk: statisch, dynamisch en stoot.' },
+        { id: 'eng.mechanics.forces.moment', after: 'example', alt: 'Stroomschema van het voorbeeld: gewicht 490 N, moment bij de muur 196 Nm, en bij 0,8 m uit de muur 392 Nm.' },
+      ],
       title: 'Kracht, gewicht en moment',
       pre: [
         {
@@ -82,7 +85,7 @@ export default {
     {
       id: 'eng.mechanics.stress',
       gist: 'Spanning (F / A, in MPa) bepaalt of een onderdeel bezwijkt; stijfheid is iets anders dan sterkte, want sterker staal heeft bijna dezelfde E.',
-      film: 'eng.mechanics.load',
+      film: 'eng.mechanics.stress',
       title: 'Spanning, rek en stijfheid',
       pre: [
         {
@@ -310,7 +313,7 @@ export default {
     {
       id: 'eng.mechanics.strength',
       gist: 'De veiligheidsfactor is de vloeigrens gedeeld door de werkspanning; vraag altijd: veiligheidsfactor tegen wat, en op welke belasting?',
-      film: 'eng.mechanics.tensile',
+      film: 'eng.mechanics.strength',
       title: 'Vloeigrens, treksterkte en veiligheidsfactor',
       pre: [
         {

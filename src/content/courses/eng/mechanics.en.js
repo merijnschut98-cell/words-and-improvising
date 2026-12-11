@@ -5,7 +5,10 @@ export default {
     {
       id: 'eng.mechanics.forces',
       gist: 'Weight is mass × 9.81 m/s² and a moment is force × arm; dynamic and impact loads can be a multiple of the static weight.',
-      film: 'eng.mechanics.load',
+      pictures: [
+        { id: 'eng.mechanics.forces.loads', after: 3, alt: 'Table of three kinds of load with an example of each: static, dynamic and impact.' },
+        { id: 'eng.mechanics.forces.moment', after: 'example', alt: 'Flow of the worked example: weight 490 N, moment at the wall 196 Nm, and 392 Nm with the motor out at 0.8 m.' },
+      ],
       title: 'Force, weight and torque',
       pre: [
         {
@@ -82,7 +85,7 @@ export default {
     {
       id: 'eng.mechanics.stress',
       gist: 'Stress (F / A, in MPa) decides whether a part fails; stiffness is not strength, because stronger steel has nearly the same E.',
-      film: 'eng.mechanics.load',
+      film: 'eng.mechanics.stress',
       title: 'Stress, strain and stiffness',
       pre: [
         {
@@ -310,7 +313,7 @@ export default {
     {
       id: 'eng.mechanics.strength',
       gist: 'The safety factor is yield strength divided by working stress; always ask: safety factor against what, and on which load?',
-      film: 'eng.mechanics.tensile',
+      film: 'eng.mechanics.strength',
       title: 'Yield, tensile strength and safety factor',
       pre: [
         {

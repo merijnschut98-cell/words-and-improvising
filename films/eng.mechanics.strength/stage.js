@@ -223,7 +223,7 @@ const STAGE = (() => {
         + txt(X0, 266, `8 × 10 = ${C.B88.pct}%`, 22, 'start', 'mt-big')
         + txt(X0, 296, `→ ${C.B88.re} MPa`, 22, 'start', 'mt-on'));
     }
-    if (drawer > 0.01) out += op(drawer, rect(222, 318, 392, 52, 'mt-accf', 6) + txt(418, 352, tr('uit de la: welke klasse?', 'from the drawer: which class?'), 22, 'middle', 'mt-on'));
+    if (drawer > 0.01) out += op(drawer, rect(222, 318, 392, 52, 'mt-accf', 6) + txt(418, 352, tr('uit de la: welke klasse?', 'from the drawer: which class?', 420), 22, 'middle', 'mt-on'));
     return out;
   }
 
@@ -253,7 +253,7 @@ const STAGE = (() => {
     out += `<path class="mt-line" d="M${PV[0]} ${PV[1]}L${f1(hx)} ${f1(hy)}"/>`;
     const head = [[-22, -18], [22, -18], [22, 18], [-22, 18]].map(([u, v]) => [hx + u * Math.cos(q) + v * Math.sin(q), hy - u * Math.sin(q) + v * Math.cos(q)]);
     out += `<path class="mt-solid" d="${fmt(head)}Z"/>` + dot(PV[0], PV[1], 6);
-    if (req > 0.01) out += op(req, txt(224, 296, `≥ ${C.KV} J`, 30, 'start', 'mt-on') + txt(224, 328, tr(`bij −${-C.KV_T} °C`, `at −${-C.KV_T} °C`), 22, 'start', 'mt-txt'));
+    if (req > 0.01) out += op(req, txt(224, 296, tr('≥ 27 J', '≥ 27 J'), 30, 'start', 'mt-on') + txt(224, 328, tr('bij −20 °C', 'at −20 °C'), 22, 'start', 'mt-txt'));
     return out;
   }
   // the start and end heights: what the bar absorbed is the height the hammer lost
@@ -283,7 +283,7 @@ const STAGE = (() => {
     const lx = 336;
     const ly = yA(356);
     out += `<path class="mt-solid" d="M${lx} ${f1(ly - 40)}H${lx + 40}V${f1(ly)}H${lx}Z"/>`;
-    out += `<path class="mt-accl" d="M${lx + 20} ${f1(ly - 92)}V${f1(ly - 50)}M${lx + 12} ${f1(ly - 60)}L${lx + 20} ${f1(ly - 50)}L${lx + 28} ${f1(ly - 60)}"/>` + txt(lx + 34, ly - 74, 'F', 24, 'start', 'mt-on');
+    out += `<path class="mt-accl" d="M${lx + 20} ${f1(ly - 92)}V${f1(ly - 50)}M${lx + 12} ${f1(ly - 60)}L${lx + 20} ${f1(ly - 50)}L${lx + 28} ${f1(ly - 60)}"/>` + txt(lx + 34, ly - 74, tr('F', 'F'), 24, 'start', 'mt-on');
     // the stress scale
     out += line(MX, my(400), MX, MY0) + txt(MX - 8, MY0 + 8, '0', 22, 'end', 'mt-mute') + txt(MX - 8, my(400) + 6, 'MPa', 22, 'end', 'mt-mute');
     return out;
@@ -394,8 +394,8 @@ const STAGE = (() => {
           else if (p < 0.5) theta = -120 * Math.cos((Math.PI / 2) * ((p - 0.12) / 0.38));
           else { theta = 60 * Math.sin((Math.PI / 2) * clamp((p - 0.5) / 0.35, 0, 1)); broken = true; mark = theta; }
         } else { theta = 60; broken = true; mark = 60; }
-        const hs = b === 3 || p > 0.88 ? heights(-120, 60) : '';
-        set(E.chIn, charpySvg(theta, broken, mark, b === 3 ? span(p, 0.15, 0.4) : 0) + op(b === 3 ? 1 : span(p, 0.88, 0.98), hs));
+        const hs = b >= 3 || p > 0.88 ? heights(-120, 60) : '';
+        set(E.chIn, charpySvg(theta, broken, mark, b === 3 ? span(p, 0.15, 0.4) : b > 3 ? 1 : 0) + op(b >= 3 ? 1 : span(p, 0.88, 0.98), hs));
       }
     } else if (si === 5) {
       vis.cons = span(u, 0, 0.04);
@@ -413,10 +413,10 @@ const STAGE = (() => {
         thick = p < 0.6 ? 12 : lerp(12, 22, span(p, 0.6, 0.85));
         ratio = p < 0.6 ? `${C.S355} / ${C.DOUBLE} = ${dec(C.SF2, 2)}` : `${C.S235} / ${C.WORK} = ${dec(C.SF1, 2)}`;
       }
-      if (b === 3) { thick = 22; ratio = ''; s355 = 1; }
+      if (b >= 3) { thick = 22; ratio = ''; s355 = 1; }
       set(E.csIn, consoleSvg(droop, thick));
       set(E.csSf, sfSvg(work, s355, ratio));
-      set(E.csChips, chipsSvg(b === 3 ? span(p, 0.1, 0.35) : 0));
+      set(E.csChips, chipsSvg(b === 3 ? span(p, 0.1, 0.35) : b > 3 ? 1 : 0));
     }
 
     if (vis.curve > 0.01) {
