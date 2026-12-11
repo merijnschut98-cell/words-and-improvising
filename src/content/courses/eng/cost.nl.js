@@ -194,8 +194,8 @@ export default {
         },
         {
           q: 'Waarom deelt time-driven ABC de kosten van een afdeling door de praktische capaciteit, en niet door de uren die mensen zeggen bezig te zijn?',
-          options: ['Omdat praktische capaciteit de wettelijke norm is voor de kostprijs', 'Omdat dan de kostprijs van de producten lager uitvalt', 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven', 'Omdat de uren die mensen noteren niet in het ERP staan'],
-          answer: 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven',
+          options: ['Omdat praktische capaciteit de wettelijke norm is voor de kostprijs', 'Omdat dan de kostprijs van de producten lager uitvalt', 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven en niet op de producten landen', 'Omdat de uren die mensen noteren niet in het ERP staan'],
+          answer: 'Zodat de kosten van onbenutte capaciteit zichtbaar blijven en niet op de producten landen',
           why: 'Enquêtes naar bezette tijd komen op 100% uit, dus leegloop belandt op de producten. Praktische capaciteit laat zien wat onbenut is, en die kosten rapporteer je apart.',
         },
         {
@@ -562,7 +562,7 @@ export default {
           why: 'Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek verliest €120.000 − €70.000 = €50.000 winst. De foute conclusie ziet toerekening als besparing.',
         },
         {
-          q: 'Een fabriek rangschikt haar klanten van meest naar minst winstgevend en tekent de cumulatieve winst uit. Wat zegt de vorm van zo’n walviscurve?',
+          q: 'Een verkoopmanager beweert dat elke klant winstgevend is. Er wordt een walviscurve van het klantenbestand getekend. Wat laat zo’n curve doorgaans zien?',
           options: ['Dat de winst per klant gelijk oploopt met de omzet van de afzonderlijke klanten', 'Dat de klanten ongeveer hetzelfde deel van de winst van de fabriek opleveren', 'Dat grote klanten het duurst zijn om per order te bedienen', 'Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven'],
           answer: 'Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven',
           why: 'De cumulatieve winst klimt met de beste klanten boven 100%, en zakt terug als de verlieslatende erbij komen.',
@@ -1072,7 +1072,7 @@ export default {
         },
         {
           q: 'Een Lean-accountant bekijkt een fabriek die haar prestaties meet met standaardkostprijzen. Waarom heeft hij kritiek op overheadabsorptie in die standaardkostprijzen?',
-          options: ['Ze negeren materiaal, en dat is het grootste deel van de kosten', 'Ze belonen voorraad maken, die overhead parkeert', 'Ze laten overhead niet meer toe in de jaarrekening onder IFRS', 'Ze laten producten winstgevender lijken dan ze zijn'],
+          options: ['Ze negeren materiaal, en dat is het grootste deel van de kosten', 'Ze belonen voorraad maken, die overhead parkeert', 'Ze laten overhead niet meer toe in de jaarrekening onder IFRS', 'Ze verlagen de gerapporteerde winst zodra er voorraad wordt opgebouwd'],
           answer: 'Ze belonen voorraad maken, die overhead parkeert',
           why: 'Meer maken dan je verkoopt schuift overhead naar de voorraad en tilt de winst op, en dat duwt naar grote series en hoge bezetting.',
         },

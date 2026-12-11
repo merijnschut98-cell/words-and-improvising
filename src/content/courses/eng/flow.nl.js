@@ -112,7 +112,7 @@ export default {
         },
         {
           q: 'Een station doet gemiddeld 55 seconden bij een takt van 60, maar schommelt tussen 45 en 75 seconden. Wat volgt daaruit?',
-          options: ['Prima, want het gemiddelde zit 5 seconden onder de takt, en dat telt', 'Verleng de takt naar 75 seconden zodat hij hem haalt', 'Hij houdt de lijn vaak op; verklein de spreiding of zet een buffer', 'Dat is een kwestie van beter opletten door de operator'],
+          options: ['Prima, want het gemiddelde zit 5 seconden onder de takt, en dat telt', 'Verleng de takt naar 75 seconden zodat dit specifieke station hem haalt', 'Hij houdt de lijn vaak op; verklein de spreiding of zet een buffer', 'Dat is een kwestie van beter opletten door de operator'],
           answer: 'Hij houdt de lijn vaak op; verklein de spreiding of zet een buffer',
           why: 'Elke trage cyclus houdt de stations erna op; een gemiddelde verbergt dat.',
         },
@@ -179,7 +179,7 @@ export default {
         },
         {
           q: 'Waarom plaats je bij de RPW-methode taken met een hoog positioneel gewicht als eerste?',
-          options: ['Ze hebben de langste taaktijd van de hele lijn', 'Ze horen volgens de kwaliteitsnorm op het eerste station', 'Er hangt veel werk achter; laat plaatsen blokkeert de rest', 'Zo blijft het eerste station het minst belast'],
+          options: ['Ze hebben de langste enkele taaktijd van de hele lijn', 'Ze horen volgens de kwaliteitsnorm op het eerste station van de lijn', 'Er hangt veel werk achter; laat plaatsen blokkeert de rest', 'Zo blijft het eerste station het minst belaste station van de lijn'],
           answer: 'Er hangt veel werk achter; laat plaatsen blokkeert de rest',
           why: 'Het gewicht telt het werk dat op de taak wacht. Plaats je zo’n taak laat, dan kan al dat werk ook pas laat.',
         },
@@ -409,7 +409,7 @@ export default {
         },
         {
           q: 'Waarom moeten niet-bottlenecks reservecapaciteit hebben?',
-          options: ['Om na een verstoring in te halen en de bottleneck te blijven voeden', 'Langzaam draaien is goedkoper in energie en slijtage dan snel draaien', 'Zodat ze de bottleneck kunnen vervangen als die uitvalt', 'Omdat de takt dat voor niet-bottlenecks voorschrijft'],
+          options: ['Om na een verstoring in te halen en de bottleneck te blijven voeden', 'Langzaam draaien is goedkoper in energie en slijtage dan snel draaien', 'Omdat stilstand op die machines de kostprijs per stuk verlaagt', 'Omdat de takt dat voor niet-bottlenecks voorschrijft'],
           answer: 'Om na een verstoring in te halen en de bottleneck te blijven voeden',
           why: 'Zonder reserve haalt een niet-bottleneck verloren tijd nooit in, en valt de bottleneck droog.',
         },

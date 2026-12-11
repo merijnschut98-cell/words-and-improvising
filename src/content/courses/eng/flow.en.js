@@ -112,7 +112,7 @@ export default {
         },
         {
           q: 'A station averages 55 seconds against a 60-second takt, but swings between 45 and 75 seconds. What follows?',
-          options: ['Fine, because the average is 5 seconds under takt, and that is what counts', 'Lengthen the takt to 75 seconds so it keeps up', 'It will often hold the line up; reduce the variation or add a buffer', 'That is a matter of the operator paying closer attention'],
+          options: ['Fine, because the average is 5 seconds under takt, and that is what counts', 'Lengthen the takt to 75 seconds so that this particular station keeps up', 'It will often hold the line up; reduce the variation or add a buffer', 'That is a matter of the operator paying closer attention'],
           answer: 'It will often hold the line up; reduce the variation or add a buffer',
           why: 'Every slow cycle holds up the stations after it; averages hide that.',
         },
@@ -179,7 +179,7 @@ export default {
         },
         {
           q: 'Why does the RPW method place tasks with a high positional weight first?',
-          options: ['They have the longest task time on the whole line', 'The quality standard puts them on the first station', 'Much work hangs behind them; placing them late blocks the rest', 'That keeps the first station the least loaded'],
+          options: ['They have the longest single task time on the whole line', 'The quality standard says they belong on the first station of the line', 'Much work hangs behind them; placing them late blocks the rest', 'That way the first station stays the least loaded one of the line'],
           answer: 'Much work hangs behind them; placing them late blocks the rest',
           why: 'The weight counts the work waiting on the task. Place such a task late, and all that work can only go late too.',
         },
@@ -409,7 +409,7 @@ export default {
         },
         {
           q: 'Why should non-bottlenecks have spare capacity?',
-          options: ['To catch up after a disruption and keep feeding the bottleneck', 'Running them slowly is cheaper in energy and wear than running fast', 'So they can take over from the bottleneck when it breaks down', 'Because the takt prescribes it for non-bottlenecks'],
+          options: ['To catch up after a disruption and keep feeding the bottleneck', 'Running them slowly is cheaper in energy and wear than running fast', 'Because idle time on them lowers the cost per part', 'Because the takt prescribes it for non-bottlenecks'],
           answer: 'To catch up after a disruption and keep feeding the bottleneck',
           why: 'Without spare capacity a non-bottleneck can never recover lost time, and starves the constraint.',
         },

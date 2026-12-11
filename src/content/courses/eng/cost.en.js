@@ -562,7 +562,7 @@ export default {
           why: 'Only costs that disappear with the line count. Allocated overhead stays, so the plant loses €120,000 − €70,000 = €50,000 of profit. The wrong conclusion treats allocation as saving.',
         },
         {
-          q: 'A plant ranks its customers from most to least profitable and plots the cumulative profit. What does the shape of such a whale curve tell you?',
+          q: 'A sales manager claims that every customer is profitable. A whale curve is drawn of the customer base. What does such a curve typically show?',
           options: ['That profit per customer grows in line with the revenue of the single customers', 'That the customers bring in roughly the same share of the plant’s profit', 'That big customers cost the most to serve per order', 'That some customers earn over 100% of profit and others lose it back'],
           answer: 'That some customers earn over 100% of profit and others lose it back',
           why: 'Cumulative profit climbs above 100% with the best customers, then falls back as the loss-making ones are added.',
@@ -1072,7 +1072,7 @@ export default {
         },
         {
           q: 'A Lean accountant looks at a plant that measures its performance with standard costs. Why does he criticise overhead absorption in those standard costs?',
-          options: ['It ignores material, which is most of the cost', 'It rewards building stock, which parks overhead', 'It no longer allows overhead in the annual accounts under IFRS', 'It makes products look more profitable than they are'],
+          options: ['It ignores material, which is most of the cost', 'It rewards building stock, which parks overhead', 'It no longer allows overhead in the annual accounts under IFRS', 'It lowers the reported profit whenever stock is built'],
           answer: 'It rewards building stock, which parks overhead',
           why: 'Making more than you sell moves overhead into stock and lifts profit, which pushes for big batches and high utilisation.',
         },
