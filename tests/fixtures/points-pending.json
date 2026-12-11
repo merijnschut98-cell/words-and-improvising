@@ -15,7 +15,6 @@
     "eng.power.air",
     "eng.power.drives",
     "eng.power.hydraulics",
-    "eng.power.motor",
     "eng.process.batch",
     "eng.quality.spc",
     "eng.quality.tolerance",
