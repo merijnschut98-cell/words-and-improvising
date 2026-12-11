@@ -13,7 +13,7 @@ export default {
           q: 'Een distributietransformator van 630 kVA zet 10 kV om naar 400 V (driefasig). Hoeveel stroom loopt er ongeveer aan de 400 V-kant bij vollast?',
           options: ['Zo’n 63 A', 'Zo’n 36 A', 'Zo’n 1.575 A', 'Zo’n 900 A'],
           answer: 'Zo’n 900 A',
-          why: 'Driefasige stroom = vermogen / (1,73 × spanning): 630.000 / (1,73 × 400) ≈ 909 A. Aan de 10 kV-kant is het maar zo’n 36 A.',
+          why: 'Driefasig deel je het vermogen door 1,73 × de spanning: bij 400 V geeft 630 kVA zo’n 900 A. Aan de 10 kV-kant, 25 keer hogere spanning, is het 25 keer minder: zo’n 36 A.',
         },
       ],
       parts: [
@@ -159,6 +159,7 @@ export default {
           title: 'Wat er in de kiosk zit',
           teach: [
             'Een netstation is het kleine gebouwtje of de kiosk waar de 10 kV-MS-ring wordt omgezet naar 400 V voor een paar straten. Erin zitten drie delen: de MS-installatie, meestal een RMU (ring main unit) met twee ringvelden en een transformatorveld (zie Schakelinstallaties en beveiliging); de transformator; en het LS-rek, het frame met een zekering voor elke uitgaande straatkabel.\n\nNederlandse netbeheerders hebben er tienduizenden, meestal van 400 of 630 kVA, en steeds vaker 1.000 kVA.',
+            'Ter plaatse zie je een grijze kiosk met ventilatieroosters (louvres), die lucht doorlaten om de kiosk te koelen, en vaak een kastje dat de belasting meet: netstationmonitoring.',
           ],
           ask: ['r4'],
         },
@@ -186,7 +187,7 @@ export default {
           id: 'vector',
           title: 'Schakelgroep en parallel draaien',
           teach: [
-            'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn.\n\nTer plaatse zie je een grijze kiosk, ventilatieroosters (louvres) en vaak een kastje dat de belasting meet: netstationmonitoring.',
+            'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn.',
           ],
           ask: ['r2'],
         },
@@ -321,9 +322,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Twee aanbiedingen voor een 630 kVA-transformator, allebei volgens Tier 2, allebei met 4,6 kW belastingverlies. Aanbieding X: €14.000, nullastverlies 0,54 kW (kern van korrelgeoriënteerd staal). Aanbieding Y: €16.500, nullastverlies 0,25 kW (amorfe kern). De netbeheerder rekent met A = €12.000 per kW en B = €2.000 per kW.',
-            ask: 'Welke aanbieding heeft de laagste totale kosten, en verandert dat als de energieprijs halveert, zodat A en B ook halveren?',
-            reveal: 'Totale kosten = prijs + A × P0 + B × Pk. Met deze waarden komt X op zo’n €29.700 en Y op zo’n €28.700, dus Y wint met zo’n €1.000: de €2.500 meerprijs van de amorfe kern wordt terugverdiend door het lagere nullastverlies.\n\nMet A = €6.000 en B = €1.000 komt X op zo’n €21.800 en Y op zo’n €22.600. Nu wint X. De keuze hangt aan de energieprijs, dus toets de rangorde beide kanten op.',
+            text: 'Twee aanbiedingen voor een 630 kVA-transformator, allebei volgens Tier 2, allebei met 4,6 kW belastingverlies. Aanbieding X: €14.000, nullastverlies 0,54 kW (kern van korrelgeoriënteerd staal). Aanbieding Y: €16.500, nullastverlies 0,25 kW (amorfe kern). De netbeheerder rekent met A = €12.000 per kW en B = €2.000 per kW: dan komt X op totale kosten van zo’n €29.700 en Y op zo’n €28.700. Halveert de energieprijs, en dus A en B, dan komt X op zo’n €21.800 en Y op zo’n €22.600.',
+            ask: 'Welke aanbieding kies je, en wat zegt die omslag over hoe je de keuze onderbouwt?',
+            reveal: 'Nu wint Y met zo’n €1.000: de €2.500 meerprijs van de amorfe kern wordt terugverdiend door het lagere nullastverlies, dat elk uur van het jaar telt.\n\nBij de halve energieprijs wint X. De keuze hangt dus aan de energieprijs over de levensduur: leg vast op welke prijs A en B gebaseerd zijn, en toets de rangorde beide kanten op voordat je gunt.',
           },
           ask: ['r0'],
         },
@@ -333,14 +334,14 @@ export default {
           teach: [
             'Typische fouten: gunnen op aanschafprijs alleen, een A-waarde die niemand heeft bijgewerkt sinds energie goedkoop was, of B even hoog als A, waardoor belastingverliezen te zwaar tellen. De netbeheerder koopt de energie voor zijn eigen netverliezen in, en die kosten komen in de gereguleerde tarieven terecht.\n\nEen scherpe vraag: “Welke A en B gebruiken we, op welke energieprijs en gemiddelde belasting zijn ze gebaseerd, en wanneer hebben we ze voor het laatst gecontroleerd?”',
           ],
-          ask: ['r5'],
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Op prijs wint de staalkern. Reken de verliezen mee met onze A en B en de amorfe komt goedkoper uit.”',
       recall: [
         {
           q: 'Een Tier 2-transformator van 400 kVA heeft 0,387 kW nullastverlies. Welke uitspraak over zijn kernverlies in een jaar klopt?',
-          options: ['Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest', 'Het is een paar honderd kWh, ongeveer één uur van het verlies', 'Het is nul in een station zonder belasting', 'Het halveert in de zomer, als de belasting lager is'],
+          options: ['Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest', 'Het is een paar honderd kWh, omdat de kern vooral bij de avondpiek verliest', 'Het is nul in een station zonder belasting', 'Het halveert in de zomer, als de belasting lager is'],
           answer: 'Het is enkele duizenden kWh, omdat de kern 8.760 uur per jaar verliest',
           hint: 'De kern verliest energie zolang de transformator onder spanning staat.',
           why: 'Nullastverlies loopt 8.760 uur per jaar, wat de belasting ook is: 0,387 kW geeft zo’n 3.390 kWh per jaar.',
@@ -380,6 +381,16 @@ export default {
           options: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen', 'Het nullastverlies doorrekenen over de 8.760 uur van een jaar', 'De rangorde toetsen bij een tweede energieprijs'],
           answers: ['Gunnen op de aanschafprijs, zonder naar de verliezen te kijken', 'Een A-waarde gebruiken die niemand heeft bijgewerkt sinds energie goedkoop was', 'B even hoog zetten als A, waardoor belastingverliezen te zwaar tellen'],
           why: 'Gunnen op prijs alleen, een oude A-waarde en een B even hoog als A zijn de typische fouten. Het nullastverlies over het hele jaar doorrekenen klopt, en de rangorde toetsen bij een tweede energieprijs is goede praktijk.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een inkoper wil de A-waarde verlagen omdat de energieprijs dit jaar tijdelijk is gedaald. Wat is het beste antwoord?',
+          kind: 'best',
+          options: ['Laat A weg en gun op de aanschafprijs, want de energieprijs schommelt toch', 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten', 'Baseer A op de verwachte prijs over de levensduur en toets de keuze bij een hoge en een lage prijs', 'Zet B gelijk aan A, zodat de schommeling in de energieprijs uitmiddelt'],
+          answer: 'Baseer A op de verwachte prijs over de levensduur en toets de keuze bij een hoge en een lage prijs',
+          close: 'Verlaag A, want de verliezen kosten nu minder en een lagere A drukt de totale kosten',
+          why: 'A is de waarde vandaag van een kilowatt die veertig jaar lang verloren gaat, dus één goedkoop jaar zegt er weinig over. Wie A meebeweegt met de prijs van dit jaar, koopt transformatoren die tientallen jaren te veel verliezen. Toets de rangorde bij een hoge en een lage prijs.',
         },
       ],
       situation: {
@@ -435,7 +446,7 @@ export default {
           teach: [
             'Omvormers kunnen helpen. Met Q(U)-regeling neemt een omvormer blindvermogen op, het deel van de wisselstroom dat heen en weer pendelt zonder energie te leveren, als de spanning hoog wordt. Dat verlaagt de spanning via de reactantie (reactance) van het net.\n\nHet addertje: LS-kabels zijn vooral weerstand, dus blindvermogen helpt daar veel minder dan op MS-lijnen, en het geeft extra stroom en verliezen. Veel omvormers schakelen gewoon af als de spanning boven 253 V blijft, en de klant ziet dat als gemiste opbrengst.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'remedies',
@@ -510,6 +521,16 @@ export default {
           options: ['De spanning aan het verre eind van de kabels over een heel jaar, per fase', 'De spanning op de rail van het station op één zonnige middag', 'Het vermogen op het typeplaatje van de omvormers', 'Het jaarverbruik van de straat'],
           answer: 'De spanning aan het verre eind van de kabels over een heel jaar, per fase',
           why: 'De aftakking geldt het hele jaar, dus je hebt de hoogste en laagste spanning aan het verre eind over een heel jaar nodig, en op welke fase, voordat je hem verzet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een collega stelt voor om op een lange LS-kabel vol zonnepanelen alle omvormers op Q(U)-regeling te zetten in plaats van de kabel te verzwaren. Wat is de beste reactie?',
+          kind: 'best',
+          options: ['Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken het na voor je de verzwaring schrapt', 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef', 'Niet doen: omvormers mogen op laagspanning geen blindvermogen opnemen', 'Zet liever de aftakschakelaar van het station twee stappen lager'],
+          answer: 'Het dempt een deel, maar op LS-kabels helpt blindvermogen weinig; reken het na voor je de verzwaring schrapt',
+          close: 'Doe het meteen en kijk na één zomer of de spanning binnen de band bleef',
+          why: 'Q(U) helpt wat, maar LS-kabels zijn vooral weerstand, dus blindvermogen verlaagt de spanning daar maar beperkt en geeft extra stroom en verliezen. Een zomer afwachten kan, maar zonder berekening weet je niet of het genoeg is. Twee aftakstappen lager brengt de winteravond onder de band.',
         },
       ],
       situation: {
@@ -721,7 +742,7 @@ export default {
           teach: [
             'Typische fouten: een station alleen op zijn piek beoordelen; het vermogen bij 20 °C gebruiken op een zomerdag van 32 °C in een kiosk in de zon; vergeten dat een lange zonnepiek in warme lucht zwaarder is dan een korte winterpiek.\n\nEen scherpe vraag: “Hoeveel uur zat de hotspot vorig jaar boven 98 °C, en hoeveel levensduur kostte dat?”',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Hij piekt op 115%, maar alleen drie uur op koude avonden. Qua veroudering prima; let op bij een hittegolf.”',
@@ -776,6 +797,16 @@ export default {
           why: 'Een thermisch model heeft de belasting per kwartier, de omgevingstemperatuur en liefst de topolietemperatuur nodig. Netstationmonitoring en slimme meters leveren dat nu voor veel stations.',
         },
       ],
+      practice: [
+        {
+          q: 'Een planner wil een station van 400 kVA dat op koude avonden 125% piekt meteen vervangen. Wat is de beste eerste vraag?',
+          kind: 'best',
+          options: ['Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?', 'Welke transformator van 630 kVA is het snelst leverbaar?', 'Mag de aftakschakelaar een stap hoger, zodat de stroom daalt?', 'Hoe lang duurt die piek, en wat doet de hotspot dan, gemeten over een heel jaar?'],
+          answer: 'Hoe lang duurt die piek, en wat doet de hotspot dan, gemeten over een heel jaar?',
+          close: 'Hoe oud is de transformator, en wanneer is hij voor het laatst geïnspecteerd?',
+          why: 'Een korte piek op een koude avond kan de belastingsgids prima doorstaan; het gaat om hoe lang hij duurt en wat de hotspot en de veroudering doen. De leeftijd telt mee, maar zegt niet of deze piek kwaad doet. Een aftakstap verandert de spanning, niet de belasting.',
+        },
+      ],
       situation: {
         scene: 'Je bent bij een regionale netbeheerder. Een planner zegt dat 300 netstations in een regio “overbelast” zijn omdat hun winterpiek boven 100% van het vermogen komt, en wil ze binnen drie jaar allemaal vervangen.',
         ask: 'Wat vraag je?',
@@ -820,7 +851,7 @@ export default {
           id: 'duval',
           title: 'De Duvaldriehoek',
           teach: [
-            'De Duvaldriehoek (Duval triangle) is de bekendste verhoudingsmethode. Neem methaan, etheen en acetyleen, druk elk uit als deel van hun som, en zet het punt in een driehoek met zones: PD (partiële ontlading), D1 en D2 (vlambogen met lage en hoge energie), T1, T2 en T3 (oververhitting onder 300 °C, 300 tot 700 °C, boven 700 °C) en DT (een mengvorm).\n\nVoorbeeld: 120, 260 en 20 ppm geven 30%, 65% en 5%: vooral etheen, weinig acetyleen, de zone van hete thermische fouten, T3.',
+            'De Duvaldriehoek (Duval triangle) is de bekendste verhoudingsmethode. Neem methaan, etheen en acetyleen, druk elk uit als deel van hun som, en zet het punt in een driehoek met zones: PD (partiële ontlading), D1 en D2 (vlambogen met lage en hoge energie), T1, T2 en T3 (oververhitting onder 300 °C, 300 tot 700 °C, boven 700 °C) en DT (een mengvorm).\n\nVoorbeeld: 300, 190 en 10 ppm geven 60%, 38% en 2%: weinig acetyleen, een middelgroot aandeel etheen: zone T2, oververhitting van 300 tot 700 °C.',
           ],
           ask: ['r0'],
         },
@@ -830,7 +861,7 @@ export default {
           teach: [
             'Over het papier vertelt de olie minder, en papier kun je niet bemonsteren zonder de transformator te openen. Furaananalyse (furan analysis) meet furanen, stoffen die alleen ontstaan als papier afbreekt. Ze hangen samen met de polymerisatiegraad (degree of polymerisation, DP), de lengte van de cellulose­ketens: zo’n 1.000 tot 1.200 voor nieuw papier, rond 200 tegen het einde, als het papier bros wordt en kan scheuren onder de krachten van een kortsluiting.\n\nVocht in het papier versnelt de veroudering een paar keer en verlaagt de doorslagsterkte.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'practice',
@@ -848,9 +879,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een 150/20 kV-transformator van 63 MVA, 35 jaar oud. De laatste twee monsters, zes maanden uit elkaar: methaan 80 → 120 ppm, etheen 150 → 260 ppm, acetyleen 15 → 20 ppm, koolmonoxide 400 → 450 ppm. De belasting was normaal. Furanen zijn gematigd, passend bij een DP van zo’n 500.',
+            text: 'Een 150/20 kV-transformator van 63 MVA, 35 jaar oud. De laatste twee monsters, zes maanden uit elkaar: methaan 80 → 120 ppm, etheen 150 → 260 ppm, acetyleen 15 → 20 ppm, koolmonoxide 400 → 450 ppm. De belasting was normaal. Furanen zijn gematigd, passend bij een DP van zo’n 500. In de Duvaldriehoek is het laatste monster 30% methaan, 65% etheen en 5% acetyleen.',
             ask: 'Op welk soort fout wijst de driehoek, hoe dringend is het, en wat doe je nu?',
-            reveal: 'Aandelen nu: 120, 260 en 20 van 400 ppm, dus 30% methaan, 65% etheen, 5% acetyleen: de hete thermische zone T3, waarschijnlijk een slecht contact, een hete verbinding of circulerende stroom in de kern, geen vlamboog. Etheen groeide zo’n 70% in zes maanden: een echte trend.\n\nKoolmonoxide bewoog nauwelijks, dus het papier doet nog niet duidelijk mee. Volgende stappen: maandelijks bemonsteren of een online monitor plaatsen, verbindingen en doorvoeringen (bushings) met thermografie controleren, een inspectie plannen in het volgende onderhoudsvenster, en noodbelasting intussen beperken.',
+            reveal: 'Vooral etheen en weinig acetyleen: de hete thermische zone T3, waarschijnlijk een slecht contact, een hete verbinding of circulerende stroom in de kern, geen vlamboog. Etheen groeide van 150 naar 260 ppm in zes maanden: een echte trend.\n\nKoolmonoxide bewoog nauwelijks, dus het papier doet nog niet duidelijk mee. Volgende stappen: maandelijks bemonsteren of een online monitor plaatsen, verbindingen en doorvoeringen (bushings) met thermografie controleren, een inspectie plannen in het volgende onderhoudsvenster, en noodbelasting intussen beperken.',
           },
           ask: ['r1'],
         },
@@ -903,6 +934,16 @@ export default {
             'Beslis over maandelijks bemonsteren, een online monitor of een inspectie',
           ],
           why: 'Eén waarde zegt weinig: je leest eerst niveaus en trend, dan het type fout, dan de historie die het kan verklaren, en pas daarna beslis je wat je doet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een transformator van 40 jaar heeft schone gaswaarden, maar de furaananalyse wijst op een DP van zo’n 250. Wat is de beste conclusie voor de beheerder?',
+          kind: 'best',
+          options: ['Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand', 'Het papier is bijna op: plan vervanging en beperk zware belasting, want een kortsluiting kan het brosse papier laten scheuren', 'Droog de olie, dan herstelt het papier zich vanzelf', 'Vertrouw op de Duvaldriehoek, want furanen zeggen weinig over de restlevensduur'],
+          answer: 'Het papier is bijna op: plan vervanging en beperk zware belasting, want een kortsluiting kan het brosse papier laten scheuren',
+          close: 'Blijf jaarlijks bemonsteren: zonder stijgende gassen is er nog niets aan de hand',
+          why: 'Een DP rond 250 ligt dicht bij het einde, rond 200, waar papier bros wordt. Gassen zeggen iets over actieve fouten, niet over hoe ver het papier is afgebroken. Olie drogen remt de veroudering, maar maakt de ketens in het papier niet weer lang.',
         },
       ],
       situation: {
@@ -959,7 +1000,7 @@ export default {
           teach: [
             'In Groot-Brittannië gebruiken alle distributienetbeheerders CNAIM, een gezamenlijke methode die de toezichthouder Ofgem vaststelt, om per asset gezondheid, faalkans en risico in geld te berekenen. Nederlandse netbeheerders hebben elk hun eigen methoden binnen hun assetmanagementsysteem onder NTA 8120, de Nederlandse norm voor assetmanagement van netbeheerders.\n\nDe Nederlandse storingsregistratie Nestor, die de netbeheerders samen bijhouden, geeft storingscijfers over het hele bestand om tegen te kalibreren.',
           ],
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
         {
           id: 'choices',
@@ -994,8 +1035,8 @@ export default {
         },
         {
           q: 'Een bestand van 8.000 transformatoren heeft 36 storingen in een jaar. Hoe druk je de faalkans uit zodat ze vergelijkbaar is met een ander bestand?',
-          options: ['Als aandeel van de transformatoren per jaar, ruim een half procent', 'Als aantal storingen per jaar, 36', 'Als aantal transformatoren per storing, 8.000', 'Als aandeel van de storingen dat door leeftijd komt'],
-          answer: 'Als aandeel van de transformatoren per jaar, ruim een half procent',
+          options: ['Als aandeel van de transformatoren per jaar, bijna een half procent', 'Als aantal storingen per jaar, 36', 'Als aantal transformatoren per storing, 8.000', 'Als aandeel van de storingen dat door leeftijd komt'],
+          answer: 'Als aandeel van de transformatoren per jaar, bijna een half procent',
           hint: 'Zet de storingen af tegen het aantal transformatoren.',
           why: '36 van 8.000 is zo’n 0,45% per jaar. Een kans per transformator per jaar maakt bestanden van verschillende grootte vergelijkbaar, een kaal aantal niet.',
         },
@@ -1034,6 +1075,16 @@ export default {
           options: ['Schijnprecisie: scores met decimalen die meer zeggen dan de data dragen', 'De ranglijst zet de jongste transformatoren vooraan', 'De index kan niet tegen storingen gekalibreerd worden', 'De index wordt afgekeurd door de Nederlandse norm voor assetmanagement'],
           answer: 'Schijnprecisie: scores met decimalen die meer zeggen dan de data dragen',
           why: 'Veel transformatoren hebben geen belastingdata van vóór de slimme meter en storingsoorzaken worden wisselend gecodeerd, dus een gedetailleerde index op slechte data geeft schijnprecisie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een netbeheerder wil zijn health index kalibreren, maar ziet per transformatortype maar een paar storingen per jaar. Wat is de beste bron om erbij te nemen?',
+          kind: 'best',
+          options: ['De Britse CNAIM-methode overnemen, met de Britse gewichten erbij', 'De leeftijd zwaarder laten wegen, zodat er geen storingen nodig zijn', 'De fabrikant om een faalkans per type vragen', 'De gezamenlijke storingscijfers uit Nestor, over het hele Nederlandse bestand'],
+          answer: 'De gezamenlijke storingscijfers uit Nestor, over het hele Nederlandse bestand',
+          close: 'De Britse CNAIM-methode overnemen, met de Britse gewichten erbij',
+          why: 'Nestor bundelt de storingen van alle Nederlandse netbeheerders, dus er zijn genoeg gevallen om tegen te kalibreren. CNAIM is een goede methode, maar gewichten uit een ander land en net vervangen de eigen kalibratie niet. Leeftijd zwaarder laten wegen maakt van de index een leeftijdslijst.',
         },
       ],
       situation: {
@@ -1094,7 +1145,7 @@ export default {
           teach: [
             'Moffen zijn het zwakke punt. Ze worden met de hand gemaakt, in een sleuf, vaak in de regen. Slordig werk, vocht en verzakking van de grond die aan de kabel trekt geven allemaal storingen, soms jaren later.\n\nEen overgangsmof, tussen oude papierkabel en nieuwe XLPE, is extra gevoelig, omdat in olie gedrenkt papier en droge kunststof andere materialen vragen. Een goede MS-mof is uren werk voor een opgeleide monteur.',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c0'],
         },
         {
           id: 'causes',
@@ -1165,6 +1216,16 @@ export default {
           why: 'Moffen worden met de hand gemaakt, vaak in de regen, dus de nuttige vraag is wie de gefaalde moffen maakte, onder welke omstandigheden, en of dat vastgelegd is.',
         },
       ],
+      practice: [
+        {
+          q: 'Een aannemer wil een MS-mof in de regen afmaken, omdat de ploeg morgen elders ingepland staat. Wat is de beste reactie van de werkvoorbereider?',
+          kind: 'best',
+          options: ['Doorwerken, maar de mof na afloop extra lang laten testen', 'Stoppen en de sleuf eerst overdekken en droog maken, ook als dat een dag kost', 'Doorwerken: een mof is waterdicht zodra de krimpkousen zitten', 'Een andere monteur laten afmaken, zodat de ploeg op tijd weg kan'],
+          answer: 'Stoppen en de sleuf eerst overdekken en droog maken, ook als dat een dag kost',
+          close: 'Doorwerken, maar de mof na afloop extra lang laten testen',
+          why: 'Vocht in een mof geeft vaak pas jaren later een storing, en een test na afloop vangt dat meestal niet. Een dag uitstel is goedkoper dan een storing met een gat, twee moffen en uren onderbreking. De krimpkousen sluiten het vocht juist in.',
+        },
+      ],
       situation: {
         scene: 'Je bent bij een regionale netbeheerder. De storingsdata laten zien dat MS-moffen van de afgelopen drie jaar vaker falen dan oudere. Een manager wil van moffenleverancier wisselen.',
         ask: 'Wat vraag je voordat er gewisseld wordt?',
@@ -1232,7 +1293,7 @@ export default {
           teach: [
             'Herstel: een gat graven, het beschadigde stuk eruit, een nieuw stuk kabel met twee moffen erin, testen en terugschakelen. Dat is vaak een volle werkdag of meer, afhankelijk van de plek, vergunningen en diepte.\n\nIn de tussentijd draait de ring zonder reserve, dus een tweede storing geeft een langere onderbreking. LS-storingen zijn anders: vaak slaat een zekering (fuse) in het station door, een smeltveiligheid die bij te veel stroom doorbrandt, of brandt een LS-kabel door.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'digging',
@@ -1300,6 +1361,16 @@ export default {
           why: 'De ring is als lus gebouwd maar wordt open bedreven, dus elke helft wordt van één kant gevoed. Na een storing voedt het sluiten van het openpunt het gezonde deel van de andere kant.',
         },
       ],
+      practice: [
+        {
+          q: 'Een MS-ring draait na een storing al drie dagen zonder reserve, omdat de reparatie wacht op een vergunning. Wat is de beste stap voor de bedrijfsvoering?',
+          kind: 'best',
+          options: ['Wachten: de klanten hebben weer stroom, dus er is geen haast', 'De ring weer sluiten via het beschadigde stuk, zodat er weer reserve is', 'De reparatie voorrang geven en gepland werk op die ring uitstellen, met een plan klaar voor een tweede storing', 'De klanten op die ring een brief sturen over mogelijke onderbrekingen'],
+          answer: 'De reparatie voorrang geven en gepland werk op die ring uitstellen, met een plan klaar voor een tweede storing',
+          close: 'Wachten: de klanten hebben weer stroom, dus er is geen haast',
+          why: 'Zonder reserve geeft een tweede storing een lange onderbreking, dus de reparatie verdient voorrang en extra schakelwerk op die ring kan beter wachten. Klanten hebben weer stroom, maar het risico is hoger dan normaal. Een beschadigd stuk inschakelen kan meteen een nieuwe kortsluiting geven.',
+        },
+      ],
       situation: {
         scene: 'Je bent bij een regionale netbeheerder in een project over storingsduur. In de ene regio duurt het gemiddeld 95 minuten om klanten terug te schakelen; in een andere 40 minuten. De manager van de trage regio zegt: “Ons gebied is groter.”',
         ask: 'Wat vraag je?',
@@ -1357,9 +1428,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Smart Cable Guard op een 10 kV-kabel van 1.800 m tussen station A en B meldt PD-clusters die drie weken lang groeien. Pulsen komen 3 microseconden eerder bij A aan dan bij B; de pulssnelheid is zo’n 160 m per microseconde. De GIS-kaart toont een mof op 650 m van A, gemaakt in 2008, van een type met vijf eerdere storingen in de regio.',
-            ask: 'Waar zit de ontlading, wat maak je ervan, en wat doe je?',
-            reveal: 'Plek: zo’n 660 m van A, ongeveer 10 m van de mof uit 2008, binnen de nauwkeurigheid van het systeem. Een groeiend PD-cluster bij een mof van een type met storingshistorie is een sterk signaal.\n\nPlan binnen weken een graafklus en een nieuwe mof, met het stuk omgeschakeld naar de andere kant van de ring, en zoek uit waar dit moftype nog meer ligt voor een campagne.',
+            text: 'Smart Cable Guard op een 10 kV-kabel van 1.800 m tussen station A en B meldt PD-clusters die drie weken lang groeien. Pulsen komen 3 microseconden eerder bij A aan dan bij B, en het systeem plaatst de bron op zo’n 660 m van A. De GIS-kaart toont een mof op 650 m van A, gemaakt in 2008, van een type met vijf eerdere storingen in de regio.',
+            ask: 'Wat maak je van deze melding, en wat doe je?',
+            reveal: 'De bron ligt zo’n 10 m van de mof uit 2008, binnen de nauwkeurigheid van het systeem. Een groeiend PD-cluster bij een mof van een type met storingshistorie is een sterk signaal.\n\nPlan binnen weken een graafklus en een nieuwe mof, met het stuk omgeschakeld naar de andere kant van de ring, en zoek uit waar dit moftype nog meer ligt voor een campagne.',
           },
           ask: ['r0', 'r5'],
         },
@@ -1369,7 +1440,7 @@ export default {
           teach: [
             'Metingen en de storingsregistratie samen geven de storingsfrequentie: storingen per 100 km kabel per jaar, per kabeltype, moftype en leeftijd. Moffen domineren meestal. Sommige moftypes uit bepaalde jaren duiken steeds weer op: een typeprobleem, dat je als campagne aanpakt, niet één voor één.\n\nTer plaatse zie je een meetwagen bij het station, kabels losgekoppeld van de RMU, en een telefoontje naar het bedrijfsvoeringscentrum voordat de testspanning erop gaat.',
           ],
-          ask: ['r1'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'traps',
@@ -1436,6 +1507,16 @@ export default {
           why: 'PD die eenmaal gemeten en opgeborgen wordt zegt weinig: de trend en de opvolging tellen. Graven na een waarschuwing en een campagne voor een slecht moftype zijn juist de goede zetten.',
         },
       ],
+      practice: [
+        {
+          q: 'De storingscijfers laten zien dat één moftype uit 2005 tot 2009 drie keer zo vaak faalt als de rest. Wat is de beste aanpak?',
+          kind: 'best',
+          options: ['De moffen van dat type vervangen zodra er een faalt', 'Uitzoeken waar dat moftype ligt en het als campagne aanpakken, op volgorde van PD-metingen', 'De kabels uit die jaren vervangen, te beginnen bij de oudste', 'Wachten tot de storingsfrequentie van het hele net stijgt'],
+          answer: 'Uitzoeken waar dat moftype ligt en het als campagne aanpakken, op volgorde van PD-metingen',
+          close: 'De moffen van dat type vervangen zodra er een faalt',
+          why: 'Een moftype dat steeds terugkomt is een typeprobleem, dus je zoekt alle exemplaren op en pakt ze in één campagne aan, op volgorde van risico. Wachten tot er een faalt kost elke keer een onderbreking en een spoedklus. Hele kabels vervangen is duur terwijl de mof het probleem is.',
+        },
+      ],
       situation: {
         scene: 'Je bent bij een regionale netbeheerder. Een leverancier van kabeldiagnose biedt aan alle 3.000 km oude GPLK-kabel in de regio in vijf jaar te testen, voor €15 miljoen. De assetmanager vraagt of dat het waard is.',
         ask: 'Wat vraag je?',
@@ -1473,7 +1554,7 @@ export default {
           teach: [
             'De stroombelastbaarheid (current rating) van een kabel is de stroom die hij continu kan voeren zonder dat de geleider te heet wordt: 90 °C voor XLPE, lager voor GPLK, ruwweg 65 °C afhankelijk van de uitvoering. De warmte uit de geleider, I²R, moet via de isolatie en de grond naar het oppervlak.\n\nDe belastbaarheid is dus geen eigenschap van de kabel alleen. Ze hangt af van diepte, grond, naburige kabels en het belastingpatroon. IEC 60287 geeft de berekening; netbeheerders gebruiken tabellen die daarop gebaseerd zijn.',
           ],
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'square',
@@ -1491,9 +1572,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een 10 kV-XLPE-kabel heeft in de standaardtabel een belastbaarheid van 300 A, uitgaande van grond met 1,0 K·m/W. Over 120 m loopt hij door een droog zanddijkje naast een stadsverwarmingsleiding; bodemonderzoek vindt daar zo’n 1,5 K·m/W, en de warmteleiding geeft een reductiefactor van 0,9. Een klant vraagt 30 A extra op deze streng, die al piekt op 230 A.',
-            ask: 'Wat is de realistische belastbaarheid van dit tracé, en kan die 30 A erbij?',
-            reveal: 'Drogere grond brengt de belastbaarheid terug naar zo’n 245 A, en de warmteleiding naar zo’n 220 A. Die zwakste 120 m bepalen de belastbaarheid op zo’n 220 A, terwijl de streng al op 230 A piekt: hij wordt bij de piek misschien al te warm.\n\nDus geen 30 A extra zonder maatregel. Opties: betere aanvulgrond of een nieuw stuk kabel op dat traject, een DTS-glasvezel om te kijken of de aannames te somber zijn, of een non-firm aanbod aan de klant.',
+            text: 'Een 10 kV-XLPE-kabel heeft in de standaardtabel een belastbaarheid van 300 A, uitgaande van grond met 1,0 K·m/W. Over 120 m loopt hij door een droog zanddijkje naast een stadsverwarmingsleiding; bodemonderzoek vindt daar zo’n 1,5 K·m/W, en de warmteleiding geeft een reductiefactor van 0,9. Op dat stuk brengt de drogere grond de tabelwaarde terug naar zo’n 245 A, en de warmteleiding daarbovenop naar zo’n 220 A. Een klant vraagt 30 A extra op deze streng, die al piekt op 230 A.',
+            ask: 'Kan die 30 A erbij, en wat stel je voor?',
+            reveal: 'Die zwakste 120 m bepalen de belastbaarheid op zo’n 220 A, terwijl de streng al op 230 A piekt: hij wordt bij de piek misschien al te warm.\n\nDus geen 30 A extra zonder maatregel. Opties: betere aanvulgrond of een nieuw stuk kabel op dat traject, een DTS-glasvezel om te kijken of de aannames te somber zijn, of een non-firm aanbod aan de klant.',
           },
           ask: ['r2', 'r4'],
         },
@@ -1559,6 +1640,16 @@ export default {
           accept: ['zwakste'],
           choices: ['zwakste', 'diepste', 'nieuwste', 'langste'],
           why: 'Het heetste stuk begrenst het tracé: één droog stuk, een kruising of een warmteleiding verlaagt de belastbaarheid van het hele tracé.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een klant vraagt of een kabel “van 300 A” op zijn nieuwe tracé ook 300 A kan voeren. Wat is het beste antwoord?',
+          kind: 'best',
+          options: ['Ja, zolang de geleider niet boven 90 °C komt', 'Ja, de belastbaarheid hoort bij de kabel en is overal gelijk', 'Nee, een kabel voert in de praktijk hooguit de helft van zijn tabelwaarde', 'Dat hangt af van de ligging: diepte, grond en naburige kabels bepalen de belastbaarheid'],
+          answer: 'Dat hangt af van de ligging: diepte, grond en naburige kabels bepalen de belastbaarheid',
+          close: 'Ja, zolang de geleider niet boven 90 °C komt',
+          why: 'De 300 A geldt voor de aannames van de tabel. Op het echte tracé bepalen diepte, grond en naburige kabels hoe goed de warmte weg kan, en dus bij welke stroom de geleider 90 °C haalt. De grens van 90 °C klopt, maar zegt nog niet welke stroom daarbij hoort.',
         },
       ],
       situation: {
@@ -1629,7 +1720,7 @@ export default {
           teach: [
             'De aansluittermijn is de tijd die de netbeheerder heeft om te leveren. De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt; ook de Energiewet, die op 1 januari 2026 de Elektriciteitswet 1998 verving, vraagt alleen een “redelijke termijn”, en bij congestie mag het langer duren.\n\nVoor grote aansluitingen gelden sinds 1 januari 2025 termijnen van de ACM, nu in de Systeemcode elektriciteit (tot 21 februari 2026 de Netcode): 26 weken voor eenvoudige klussen, 52 voor middelzware, plus een begrensde regionale wachttijd; complexe krijgen maatwerk.',
           ],
-          ask: ['r5'],
+          ask: ['r5', 'c0'],
         },
         {
           id: 'improve',
@@ -1690,6 +1781,16 @@ export default {
             ['52 weken', 'ACM-termijn voor een middelzware grote aansluiting'],
           ],
           why: 'De termijn is wat de netbeheerder heeft, de doorlooptijd wat de klant ziet. Grote aansluitingen hebben ACM-termijnen van 26 weken voor eenvoudige klussen en 52 voor middelzware, plus een begrensde regionale wachttijd.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een klant met een kleine zakelijke aansluiting zegt dat de netbeheerder wettelijk binnen 18 weken moet leveren. Wat is het beste antwoord?',
+          kind: 'best',
+          options: ['Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen', 'Die vaste termijn is in 2025 geschrapt; de wet vraagt nu een redelijke termijn, en bij congestie mag het langer duren', 'Dat klopt: 18 weken geldt voor kleine en grote aansluitingen', 'Er geldt helemaal geen termijn meer voor de netbeheerder'],
+          answer: 'Die vaste termijn is in 2025 geschrapt; de wet vraagt nu een redelijke termijn, en bij congestie mag het langer duren',
+          close: 'Dat geldt nog voor kleine aansluitingen; grote aansluitingen hebben nu ACM-termijnen',
+          why: 'De vaste wettelijke termijn van 18 weken is in februari 2025 geschrapt. Voor kleine aansluitingen vraagt de wet nu een redelijke termijn; grote aansluitingen hebben de ACM-termijnen van 26 en 52 weken. Een termijn is er dus nog wel, alleen geen vaste.',
         },
       ],
       situation: {
@@ -1767,7 +1868,7 @@ export default {
           teach: [
             'Het lastige is discipline. Elke uitzondering (“dit geval is bijzonder”) brengt ontwerpuren en voorraadproblemen terug. Een goede standaard heeft een uitzonderingsproces: een vaste manier om een afwijking aan te vragen, goed te keuren en vast te leggen, met de reden erbij.\n\nEen scherpe vraag: “Welk deel van de klussen van vorig jaar volgde de standaard zonder aanpassingen?”',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Zet er gewoon een standaard 630 neer. Bouwt sneller, en over vijf jaar heb je hem toch nodig.”',
@@ -1823,6 +1924,16 @@ export default {
           why: 'Met een standaard kiest de ontwerper een prefab type uit een catalogus, dus elk station kost uren om te kiezen en aan te passen in plaats van een volledig ontwerp.',
         },
       ],
+      practice: [
+        {
+          q: 'Een projectleider vraagt voor een krappe binnenstadslocatie een kleiner station dan de standaard. Wat is de beste reactie?',
+          kind: 'best',
+          options: ['Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet', 'Weigeren: een standaard staat geen afwijkingen toe', 'De afwijking laten aanvragen via het uitzonderingsproces, met de reden, zodat ze wordt goedgekeurd en vastgelegd', 'De monteurs ter plaatse een passende oplossing laten bedenken'],
+          answer: 'De afwijking laten aanvragen via het uitzonderingsproces, met de reden, zodat ze wordt goedgekeurd en vastgelegd',
+          close: 'Goedkeuren: binnensteden zijn bijzonder, dus daar geldt de standaard niet',
+          why: 'Een krappe locatie kan een echte uitzondering zijn, maar die loopt via het proces: aanvragen, goedkeuren en vastleggen met de reden. Zo blijft zichtbaar hoe vaak de standaard niet past. Zonder proces wordt elke binnenstad een ontwerp op maat.',
+        },
+      ],
       situation: {
         scene: 'Je bent bij een regionale netbeheerder in een project om MS-klantaansluitingen te standaardiseren. Ontwerpers zeggen: “Elke klant is anders, een standaard werkt niet.”',
         ask: 'Hoe reageer je?',
@@ -1869,7 +1980,7 @@ export default {
           teach: [
             'De gunningscriteria gaan verder dan prijs. In zijn aanbesteding van 2026 woog Enexis energieverliezen, duurzaamheid en materiaalgebruik, de leveringsketen (supply chain), beheersing en traceerbaarheid, en total cost of ownership. Van 17 partijen die zich meldden, koos het vijf leveranciers in verschillende landen: multi-sourcing, om het risico van late of mislukte leveringen te spreiden.\n\nDe verliezen worden geprijsd met A- en B-waarden zoals in de les over verliezen; materialen en recyclebaarheid zijn een nieuwer criterium.',
           ],
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
         {
           id: 'fat',
@@ -1887,9 +1998,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een netbeheerder plaatst zo’n 50 distributietransformatoren per week. De bevestigde levertijd is 52 weken. Eén van zijn vier leveranciers, die normaal een kwart van het volume levert, meldt dat zijn fabriek na een brand 10 weken niets levert. Het magazijn heeft 300 transformatoren.',
-            ask: 'Hoeveel transformatoren moeten er steeds in bestelling staan, hoe groot is het gat, en wat kan de netbeheerder doen?',
-            reveal: 'Pijplijn: bij 50 per week en een levertijd van 52 weken moeten er zo’n 2.600 transformatoren in bestelling staan om de stroom gaande te houden. Het gat: een kwart van het weekvolume, 10 weken lang, is zo’n 125 stuks.\n\nDe 300 op voorraad dekken het gat, maar laten weinig over voor storingen. Opties: extra afroepen bij de andere drie leveranciers onder hun raamovereenkomsten, niet-dringende vervangingen uitstellen ten gunste van nieuwe aansluitingen, en transformatoren tussen regio’s poolen. Toets daarna of vier leveranciers en 300 stuks genoeg buffer zijn.',
+            text: 'Een netbeheerder plaatst zo’n 50 distributietransformatoren per week. De bevestigde levertijd is 52 weken. Eén van zijn vier leveranciers, die normaal een kwart van het volume levert, meldt dat zijn fabriek na een brand 10 weken niets levert. Het magazijn heeft 300 transformatoren. Om bij te blijven staan er steeds zo’n 2.600 in bestelling, 52 weken verbruik; het gat door de brand is zo’n 125 stuks.',
+            ask: 'Is de voorraad genoeg, en wat kan de netbeheerder doen?',
+            reveal: 'De 300 op voorraad dekken het gat van zo’n 125, maar laten weinig over voor storingen. Opties: extra afroepen bij de andere drie leveranciers onder hun raamovereenkomsten, niet-dringende vervangingen uitstellen ten gunste van nieuwe aansluitingen, en transformatoren tussen regio’s poolen. Toets daarna of vier leveranciers en 300 stuks genoeg buffer zijn.',
           },
           ask: ['r0'],
         },
@@ -1953,6 +2064,16 @@ export default {
           why: 'Routinetests gebeuren bij elke transformator, typetests één keer per ontwerp, en bij een FAT is de koper erbij. Gemeten verliezen boven de gegarandeerde waarden hebben gevolgen in het contract.',
         },
       ],
+      practice: [
+        {
+          q: 'Bij een aanbesteding is één leverancier 8% goedkoper dan de rest en kan hij het hele volume leveren. Wat is de beste keuze?',
+          kind: 'best',
+          options: ['Gunnen aan meerdere leveranciers, ook als dat iets duurder is, zodat één late fabriek niet al het werk stillegt', 'Gunnen aan de goedkoopste, met een stevige boeteclausule voor late levering', 'Gunnen aan de goedkoopste leverancier, want 8% op duizenden transformatoren scheelt miljoenen', 'Opnieuw aanbesteden tot de prijzen van de leveranciers dichter bij elkaar liggen'],
+          answer: 'Gunnen aan meerdere leveranciers, ook als dat iets duurder is, zodat één late fabriek niet al het werk stillegt',
+          close: 'Gunnen aan de goedkoopste, met een stevige boeteclausule voor late levering',
+          why: 'Met levertijden van een jaar of meer kan één brand of staking bij een enkele leverancier honderden aansluitingen ophouden. Een boeteclausule geeft geld terug, maar geen transformatoren. Multi-sourcing kost iets meer en spreidt dat risico.',
+        },
+      ],
       situation: {
         scene: 'Je zit in een stuurgroep bij een regionale netbeheerder. Aansluitprojecten lopen vast omdat transformatoren te laat komen. Een manager stelt voor alle bestellingen naar de ene leverancier te verplaatsen die nu de kortste levertijd opgeeft.',
         ask: 'Wat zeg je?',
@@ -2001,11 +2122,11 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een netbeheerder heeft 40.000 netstations. Hij wil er zo’n 600 per jaar op conditie vervangen, en moet zo’n 1.800 nieuwe of opgewaardeerde stations per jaar bouwen voor verzwaring en nieuwe aansluitingen. Eén ploeg bouwt of vervangt zo’n drie stations per week, over 46 werkweken. Uit een studie blijkt dat 30% van de te vervangen stations in straten staat die binnen vijf jaar ook verzwaard moeten worden.',
-            ask: 'Hoeveel ploegen vraagt het plan, en hoeveel scheelt bundelen?',
-            reveal: 'Totaal: zo’n 2.400 stations per jaar, 600 vervangingen en 1.800 nieuwe of opgewaardeerde. Eén ploeg doet er zo’n 138 per jaar, dus het plan vraagt ruwweg 18 ploegen.\n\nBundelen: 30% van de 600 vervangingen, zo’n 180, kan mee in verzwaringsklussen. Dat schrapt zo’n 180 klussen, 1,3 ploeg, en die straten krijgen één keer een groter station in plaats van twee keer werk. De moeilijkere vraag is of die 18 ploegen er wel zijn, dus standaardontwerpen en opleiden tellen net zo zwaar als het budget.',
+            text: 'Een netbeheerder heeft 40.000 netstations. Hij wil er zo’n 600 per jaar op conditie vervangen, en moet zo’n 1.800 nieuwe of opgewaardeerde stations per jaar bouwen voor verzwaring en nieuwe aansluitingen. Eén ploeg bouwt of vervangt zo’n drie stations per week, over 46 werkweken. Samen zijn dat zo’n 2.400 klussen per jaar; één ploeg doet er zo’n 138, dus het plan vraagt ruwweg 18 ploegen. Uit een studie blijkt dat 30% van de te vervangen stations in straten staat die binnen vijf jaar ook verzwaard moeten worden.',
+            ask: 'Wat levert bundelen op, en wat is de moeilijkere vraag achter dit plan?',
+            reveal: 'Bundelen: 30% van de 600 vervangingen, zo’n 180, kan mee in verzwaringsklussen. Dat schrapt zo’n 180 klussen, ruim één ploeg, en die straten krijgen één keer een groter station in plaats van twee keer werk. De moeilijkere vraag is of die 18 ploegen er wel zijn, dus standaardontwerpen en opleiden tellen net zo zwaar als het budget.',
           },
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'capacity',
@@ -2036,7 +2157,7 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder heeft duizenden netstations uit de jaren zestig en zeventig. Waarom is elk jaar het aantal stations gedeeld door de gemiddelde levensduur vervangen niet genoeg?',
-          options: ['De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De wet dwingt vervanging van een station af na 50 jaar', 'Een gelijkmatig tempo werkt als het net niet groeit'],
+          options: ['De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt', 'Stations uit de jaren zestig en zeventig gaan langer mee dan nieuwere', 'De wet dwingt vervanging van een station af na 50 jaar', 'Nieuwe stations gaan korter mee, dus de gemiddelde levensduur daalt'],
           answer: 'De leeftijdsopbouw heeft een bult, dus veel stations komen in dezelfde paar jaar aan de beurt',
           hint: 'Kijk naar hoeveel assets er per jaar geplaatst zijn.',
           why: 'In een evenwichtssituatie vervang je per jaar het aantal stations gedeeld door de gemiddelde levensduur, maar de leeftijdsopbouw heeft een grote bult uit de jaren zestig en zeventig, dus in sommige jaren komen veel meer stations aan de beurt dan het gemiddelde.',
@@ -2076,6 +2197,16 @@ export default {
           options: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven', 'Bundelen maakt vergunningen overbodig', 'Een vervangingsgolf vlakt zichzelf met de jaren uit', 'Standaardontwerpen maken opleiden overbodig'],
           answers: ['Snel bouwen met minder ervaren ploegen kan de mof- en stationsstoringen van 2040 opleveren', 'Wachten op vaste aanvragen kan nieuwe congestie in het net geven'],
           why: 'Snel bouwen met minder ervaren ploegen kan de storingen van morgen veroorzaken, en wachten op vaste aanvragen kan nieuwe congestie geven. Bundelen schrapt geen vergunningen, de golf vlakt zichzelf niet uit, en standaarden vervangen opleiden niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Bij het verzwaren van een straat gaat een transformator van 400 kVA uit 2015 eruit voor een van 630 kVA. Wat is de beste bestemming voor de oude?',
+          kind: 'best',
+          options: ['Als reserve in het magazijn leggen, voor storingen aan transformatoren', 'Afvoeren voor recycling: hij is al tien jaar oud', 'De transformator terugverkopen aan de fabrikant voor de nieuwprijs', 'Laten keuren en elders opnieuw plaatsen, waar 400 kVA genoeg is'],
+          answer: 'Laten keuren en elders opnieuw plaatsen, waar 400 kVA genoeg is',
+          close: 'Als reserve in het magazijn leggen, voor storingen aan transformatoren',
+          why: 'Een gezonde transformator van tien jaar heeft nog decennia te gaan, en opnieuw plaatsen kan tot een jaar levertijd schelen. Een paar als storingsreserve houden kan ook, maar een hele golf aan uitgaande transformatoren hoort weer aan het werk. Afvoeren gooit levensduur weg.',
         },
       ],
       situation: {

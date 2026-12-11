@@ -13,7 +13,7 @@ export default {
           q: 'A distribution transformer of 630 kVA steps 10 kV down to 400 V (three-phase). Roughly what current flows on the 400 V side at full load?',
           options: ['About 63 A', 'About 36 A', 'About 1,575 A', 'About 900 A'],
           answer: 'About 900 A',
-          why: 'Three-phase current = power / (1.73 × voltage): 630,000 / (1.73 × 400) ≈ 909 A. On the 10 kV side it is only about 36 A.',
+          why: 'In three phase you divide the power by 1.73 × the voltage: at 400 V, 630 kVA gives about 900 A. On the 10 kV side, 25 times the voltage, it is 25 times less: about 36 A.',
         },
       ],
       parts: [
@@ -159,6 +159,7 @@ export default {
           title: 'What is inside the kiosk',
           teach: [
             'A secondary substation is the small building or kiosk where the 10 kV MV ring is stepped down to 400 V for a few streets. Inside are three parts: the MV switchgear, usually a ring main unit with two ring panels and a transformer panel (see Switchgear and protection); the transformer; and the LV rack, the frame with a fuse for each outgoing street cable.\n\nDutch operators have tens of thousands of them, mostly 400 or 630 kVA, and more and more 1,000 kVA.',
+            'On site you see a grey kiosk with louvres that let air through to cool it, and often a box that measures the load: station monitoring.',
           ],
           ask: ['r4'],
         },
@@ -186,7 +187,7 @@ export default {
           id: 'vector',
           title: 'Vector group and parallel running',
           teach: [
-            'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match.\n\nOn site you see a grey kiosk, louvres for airflow and often a box that measures the load: station monitoring.',
+            'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match.',
           ],
           ask: ['r2'],
         },
@@ -321,9 +322,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Two offers for a 630 kVA unit, both meeting Tier 2, both with 4.6 kW of load losses. Offer X: €14,000, no-load loss 0.54 kW (grain-oriented steel core). Offer Y: €16,500, no-load loss 0.25 kW (amorphous core). The operator uses A = €12,000 per kW and B = €2,000 per kW.',
-            ask: 'Which offer has the lower total cost, and does that change if energy prices halve, halving A and B?',
-            reveal: 'Total cost = price + A × P0 + B × Pk. With these values X comes to about €29,700 and Y to about €28,700, so Y wins by about €1,000: the extra €2,500 for the amorphous core is paid back by the lower no-load loss.\n\nWith A = €6,000 and B = €1,000, X comes to about €21,800 and Y to about €22,600. Now X wins. The choice hangs on the energy price, so test the ranking both ways.',
+            text: 'Two offers for a 630 kVA unit, both meeting Tier 2, both with 4.6 kW of load losses. Offer X: €14,000, no-load loss 0.54 kW (grain-oriented steel core). Offer Y: €16,500, no-load loss 0.25 kW (amorphous core). The operator uses A = €12,000 per kW and B = €2,000 per kW: then X comes to a total cost of about €29,700 and Y to about €28,700. If the energy price halves, and with it A and B, X comes to about €21,800 and Y to about €22,600.',
+            ask: 'Which offer do you pick, and what does that switch tell you about how to back the choice?',
+            reveal: 'Today Y wins by about €1,000: the extra €2,500 for the amorphous core is paid back by the lower no-load loss, which counts every hour of the year.\n\nAt half the energy price X wins. So the choice hangs on the energy price over the lifetime: record which price A and B are based on, and test the ranking both ways before you award.',
           },
           ask: ['r0'],
         },
@@ -333,14 +334,14 @@ export default {
           teach: [
             'Typical failures: an award on purchase price alone, an A value nobody has updated since energy was cheap, or B set as high as A, which overvalues load losses. The grid operator buys the energy for its own grid losses, and that cost ends up in the regulated tariffs.\n\nA sharp question: “Which A and B do we use, what energy price and average load are they based on, and when did we last check them?”',
           ],
-          ask: ['r5'],
+          ask: ['r5', 'c0'],
         },
       ],
       said: 'What engineers say: “On price alone the steel core wins. Put the losses in at our A and B and the amorphous one comes out cheaper.”',
       recall: [
         {
           q: 'A Tier 2 400 kVA transformer has no-load losses of 0.387 kW. Which statement about its yearly core loss is right?',
-          options: ['It is several thousand kWh, because the core loses energy 8,760 hours a year', 'It is a few hundred kWh, about one hour of the loss', 'It is zero in a station that carries no load', 'It halves in summer, when the load is lower'],
+          options: ['It is several thousand kWh, because the core loses energy 8,760 hours a year', 'It is a few hundred kWh, because the core loses mostly at the evening peak', 'It is zero in a station that carries no load', 'It halves in summer, when the load is lower'],
           answer: 'It is several thousand kWh, because the core loses energy 8,760 hours a year',
           hint: 'The core loses energy as long as the transformer is energised.',
           why: 'No-load losses run 8,760 hours a year, whatever the load: 0.387 kW gives about 3,390 kWh a year.',
@@ -380,6 +381,16 @@ export default {
           options: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much', 'Pricing the no-load loss over the 8,760 hours of a year', 'Testing the ranking at a second energy price'],
           answers: ['Awarding on the purchase price alone', 'Using an A value nobody has updated since energy was cheap', 'Setting B as high as A, so load losses count too much'],
           why: 'A price-only award, an old A value and a B as high as A are the typical mistakes. Pricing the no-load loss over the whole year is correct, and testing the ranking at a second energy price is good practice.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A buyer wants to lower the A value because the energy price has dropped for a while this year. What is the best answer?',
+          kind: 'best',
+          options: ['Drop A and award on purchase price, because the energy price moves anyway', 'Lower A, because the losses cost less now and a lower A cuts the total cost', 'Base A on the expected price over the lifetime and test the choice at a high and a low price', 'Set B equal to A, so the swing in the energy price averages out'],
+          answer: 'Base A on the expected price over the lifetime and test the choice at a high and a low price',
+          close: 'Lower A, because the losses cost less now and a lower A cuts the total cost',
+          why: 'A is today’s value of a kilowatt lost for forty years, so one cheap year says little about it. Whoever moves A with this year’s price buys transformers that lose too much for decades. Test the ranking at a high and a low price.',
         },
       ],
       situation: {
@@ -435,7 +446,7 @@ export default {
           teach: [
             'Inverters can help. With Q(U) control, an inverter absorbs reactive power, the part of AC current that swings back and forth without delivering energy, when the voltage gets high. That lowers the voltage through the reactance of the grid.\n\nThe catch: LV cables are mostly resistance, so reactive power helps much less there than on MV lines, and it adds current and losses. Many inverters simply switch off when the voltage stays above 253 V, which the customer sees as lost yield.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'remedies',
@@ -510,6 +521,16 @@ export default {
           options: ['The voltage at the far end of the cables over a whole year, per phase', 'The voltage at the station busbar on one sunny afternoon', 'The nameplate rating of the inverters', 'The yearly energy use of the street'],
           answer: 'The voltage at the far end of the cables over a whole year, per phase',
           why: 'The tap setting holds all year, so you need the highest and lowest voltage at the far end over a whole year, and on which phase, before you move it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A colleague proposes putting all inverters on a long LV cable full of solar panels on Q(U) control instead of reinforcing the cable. What is the best reply?',
+          kind: 'best',
+          options: ['It damps part of the rise, but on LV cables reactive power helps little; check before dropping the reinforcement', 'Do it now and see after one summer whether the voltage stayed in the band', 'Don’t: inverters are not allowed to absorb reactive power at low voltage', 'Set the station’s tap changer two steps lower instead'],
+          answer: 'It damps part of the rise, but on LV cables reactive power helps little; check before dropping the reinforcement',
+          close: 'Do it now and see after one summer whether the voltage stayed in the band',
+          why: 'Q(U) helps a little, but LV cables are mostly resistance, so reactive power lowers the voltage there only a little and adds current and losses. Waiting a summer is possible, but without the numbers you do not know whether it is enough. Two tap steps lower pushes the winter evening below the band.',
         },
       ],
       situation: {
@@ -721,7 +742,7 @@ export default {
           teach: [
             'Typical failures: judging a station by its peak alone; using the rating at 20 °C on a 32 °C summer day in a sunny kiosk; forgetting that a long solar peak in warm air is harder than a short winter peak.\n\nA sharp question: “How many hours last year was the hot spot above 98 °C, and how much life did that use?”',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
       ],
       said: 'What engineers say: “It peaks at 115%, but only for three hours on cold evenings. On ageing it’s fine; watch it in a summer heatwave.”',
@@ -776,6 +797,16 @@ export default {
           why: 'A thermal model needs the load per quarter of an hour, the ambient temperature and ideally the top-oil temperature. Station monitoring and smart meters now give this for many stations.',
         },
       ],
+      practice: [
+        {
+          q: 'A planner wants to replace at once a 400 kVA station that peaks at 125% on cold evenings. What is the best first question?',
+          kind: 'best',
+          options: ['How old is the transformer, and when was it last inspected?', 'Which 630 kVA transformer can be delivered fastest?', 'Can the tap changer go one step up, so the current drops?', 'How long does that peak last, and what does the hotspot do then, measured over a whole year?'],
+          answer: 'How long does that peak last, and what does the hotspot do then, measured over a whole year?',
+          close: 'How old is the transformer, and when was it last inspected?',
+          why: 'A short peak on a cold evening can sit well within the loading guide; what matters is how long it lasts and what the hotspot and ageing do. Age counts, but does not say whether this peak does harm. A tap step changes the voltage, not the load.',
+        },
+      ],
       situation: {
         scene: 'You’re at a regional grid operator. A planner says 300 secondary substations in a region “are overloaded” because their winter peak exceeds 100% of rating, and wants them all replaced within three years.',
         ask: 'What do you ask?',
@@ -820,7 +851,7 @@ export default {
           id: 'duval',
           title: 'The Duval triangle',
           teach: [
-            'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 120, 260 and 20 ppm give 30%, 65% and 5%: mostly ethylene, little acetylene, the zone of hot thermal faults, T3.',
+            'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 300, 190 and 10 ppm give 60%, 38% and 2%: little acetylene, a moderate share of ethylene: zone T2, overheating from 300 to 700 °C.',
           ],
           ask: ['r0'],
         },
@@ -830,7 +861,7 @@ export default {
           teach: [
             'Oil tells you less about the paper, which cannot be sampled without opening the unit. Furan analysis measures furans, compounds that only form when paper breaks down. They correlate with the degree of polymerisation (DP), the length of the cellulose chains: around 1,000 to 1,200 for new paper, around 200 near end of life, when paper turns brittle and can tear under the forces of a short circuit.\n\nMoisture in the paper speeds up ageing several times and lowers its breakdown strength.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'practice',
@@ -848,9 +879,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500.',
+            text: 'A 150/20 kV transformer of 63 MVA, 35 years old. Last two samples, six months apart: methane 80 → 120 ppm, ethylene 150 → 260 ppm, acetylene 15 → 20 ppm, carbon monoxide 400 → 450 ppm. The load was normal. Furans are moderate, consistent with a DP of about 500. In the Duval triangle the latest sample is 30% methane, 65% ethylene and 5% acetylene.',
             ask: 'What kind of fault does the triangle point to, how urgent is it, and what would you do next?',
-            reveal: 'Shares now: 120, 260 and 20 out of 400 ppm, so 30% methane, 65% ethylene, 5% acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew about 70% in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
+            reveal: 'Mostly ethylene and little acetylene: the hot thermal zone T3, likely a bad contact, a hot joint or circulating current in the core, not arcing. Ethylene grew from 150 to 260 ppm in six months: a real trend.\n\nCarbon monoxide barely moved, so the paper is not clearly involved yet. Next: sample monthly or fit an online monitor, check connections and bushings with thermography, plan an inspection in the next outage window, and limit emergency loading meanwhile.',
           },
           ask: ['r1'],
         },
@@ -903,6 +934,16 @@ export default {
             'Decide on monthly sampling, an online monitor or an inspection',
           ],
           why: 'One value says little: you read levels and trend first, then the type of fault, then the history that might explain it, and only then decide what to do.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A 40-year-old transformer has clean gas values, but the furan analysis points to a DP of about 250. What is the best conclusion for the asset manager?',
+          kind: 'best',
+          options: ['Keep sampling once a year: without rising gases nothing is wrong yet', 'The paper is nearly worn out: plan replacement and limit heavy loading, because a short circuit can tear the brittle paper', 'Dry the oil, and the paper will recover by itself', 'Rely on the Duval triangle, because furans say little about remaining life'],
+          answer: 'The paper is nearly worn out: plan replacement and limit heavy loading, because a short circuit can tear the brittle paper',
+          close: 'Keep sampling once a year: without rising gases nothing is wrong yet',
+          why: 'A DP around 250 is close to the end, around 200, where paper turns brittle. Gases speak about active faults, not about how far the paper has broken down. Drying the oil slows ageing, but does not make the chains in the paper long again.',
         },
       ],
       situation: {
@@ -959,7 +1000,7 @@ export default {
           teach: [
             'In Great Britain all distribution operators use CNAIM, a common methodology set by the regulator Ofgem, to compute health, probability of failure and monetised risk per asset. Dutch operators each have their own methods within their asset management system under NTA 8120, the Dutch asset management standard for grid operators.\n\nThe Dutch outage registration Nestor, kept by the grid operators together, gives fleet-wide failure numbers to calibrate against.',
           ],
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
         {
           id: 'choices',
@@ -1036,6 +1077,16 @@ export default {
           why: 'Many units have no load data from before smart meters and failure causes are coded inconsistently, so a detailed index on bad data gives false precision.',
         },
       ],
+      practice: [
+        {
+          q: 'A grid operator wants to calibrate its health index, but sees only a few failures a year per transformer type. What is the best source to add?',
+          kind: 'best',
+          options: ['Adopt the British CNAIM method, along with its British weights', 'Give age more weight, so no failures are needed', 'Ask the manufacturer for a failure probability per type', 'The shared failure figures from Nestor, across the whole Dutch fleet'],
+          answer: 'The shared failure figures from Nestor, across the whole Dutch fleet',
+          close: 'Adopt the British CNAIM method, along with its British weights',
+          why: 'Nestor pools the failures of all Dutch grid operators, so there are enough cases to calibrate against. CNAIM is a sound method, but weights from another country and grid do not replace your own calibration. Giving age more weight turns the index into an age list.',
+        },
+      ],
       situation: {
         scene: 'You’re at a regional grid operator. A consultant presents a new health index for 30,000 secondary substations, with a colour per unit. The board is impressed. The index uses 14 inputs, most of them estimated.',
         ask: 'What do you ask?',
@@ -1094,7 +1145,7 @@ export default {
           teach: [
             'Joints are the weak spot. They are made by hand, in a trench, often in the rain. Poor workmanship, moisture and ground settlement that pulls on the cable all lead to failures, sometimes years later.\n\nA transition joint, between old paper cable and new XLPE, is especially sensitive, because oil-soaked paper and dry plastic need different materials. A good MV joint takes a trained jointer several hours.',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c0'],
         },
         {
           id: 'causes',
@@ -1165,6 +1216,16 @@ export default {
           why: 'Joints are made by hand, often in the rain, so the useful question is who made the joints that failed and under what conditions, and whether that is recorded.',
         },
       ],
+      practice: [
+        {
+          q: 'A contractor wants to finish an MV joint in the rain because the crew is booked elsewhere tomorrow. What is the best response from the work planner?',
+          kind: 'best',
+          options: ['Carry on, but test the joint extra long afterwards', 'Stop, and cover the trench and make it dry first, even if that costs a day', 'Carry on: a joint is watertight once the heat-shrink sleeves are on', 'Let another fitter finish it, so the crew can leave on time'],
+          answer: 'Stop, and cover the trench and make it dry first, even if that costs a day',
+          close: 'Carry on, but test the joint extra long afterwards',
+          why: 'Moisture in a joint often causes a fault only years later, and a test afterwards usually does not catch it. A day’s delay is cheaper than a fault with a hole, two joints and hours of outage. The heat-shrink sleeves seal the moisture in.',
+        },
+      ],
       situation: {
         scene: 'You’re at a regional grid operator. Failure data show that MV joints made in the last three years fail more often than older ones. A manager wants to switch joint supplier.',
         ask: 'What do you ask before changing supplier?',
@@ -1232,7 +1293,7 @@ export default {
           teach: [
             'Repair: dig a hole, cut out the damaged piece, put in a new piece of cable with two joints, test it and switch back. That is often a full working day or more, depending on location, permits and depth.\n\nMeanwhile the ring runs without its backup, so a second fault means a longer outage. LV faults are different: often a fuse in the station, a safety link that melts on overcurrent, blows, or an LV cable burns through.',
           ],
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'digging',
@@ -1300,6 +1361,16 @@ export default {
           why: 'The ring is built as a loop but run open, so each half is fed from one side. After a fault, closing the open point feeds the healthy part from the other side.',
         },
       ],
+      practice: [
+        {
+          q: 'After a fault, an MV ring has run without a backup for three days because the repair is waiting for a permit. What is the best step for operations?',
+          kind: 'best',
+          options: ['Wait: the customers have power again, so there is no hurry', 'Close the ring again through the damaged section, so there is a backup again', 'Give the repair priority and postpone planned work on that ring, with a plan ready for a second fault', 'Send the customers on that ring a letter about possible outages'],
+          answer: 'Give the repair priority and postpone planned work on that ring, with a plan ready for a second fault',
+          close: 'Wait: the customers have power again, so there is no hurry',
+          why: 'Without a backup a second fault means a long outage, so the repair deserves priority and extra switching on that ring is better postponed. Customers have power again, but the risk is higher than normal. Switching in a damaged section can cause a new short circuit at once.',
+        },
+      ],
       situation: {
         scene: 'You’re at a regional grid operator in a project on outage duration. In one region, restoring customers takes on average 95 minutes; in another 40 minutes. The slow region’s manager says: “Our area is bigger.”',
         ask: 'What do you ask?',
@@ -1357,9 +1428,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Smart Cable Guard on a 1,800 m 10 kV cable between stations A and B starts reporting PD clusters, growing over three weeks. Pulses reach A 3 microseconds before B; the pulse speed is about 160 m per microsecond. The GIS map shows a joint 650 m from A, made in 2008, of a type with five earlier failures in the region.',
-            ask: 'Where is the discharge, what do you make of it, and what do you do?',
-            reveal: 'Location: about 660 m from A, roughly 10 m from the 2008 joint, within the accuracy of the system. A growing PD cluster at a joint of a type with a failure history is a strong signal.\n\nPlan a dig and a joint replacement within weeks, with the section switched to the other side of the ring, and find where else this joint type sits for a campaign.',
+            text: 'Smart Cable Guard on a 1,800 m 10 kV cable between stations A and B starts reporting PD clusters, growing over three weeks. Pulses reach A 3 microseconds before B, and the system places the source about 660 m from A. The GIS map shows a joint 650 m from A, made in 2008, of a type with five earlier failures in the region.',
+            ask: 'What do you make of this report, and what do you do?',
+            reveal: 'The source lies roughly 10 m from the 2008 joint, within the accuracy of the system. A growing PD cluster at a joint of a type with a failure history is a strong signal.\n\nPlan a dig and a joint replacement within weeks, with the section switched to the other side of the ring, and find where else this joint type sits for a campaign.',
           },
           ask: ['r0', 'r5'],
         },
@@ -1369,7 +1440,7 @@ export default {
           teach: [
             'Measurements and the outage registration together give the fault rate: faults per 100 km of cable per year, by cable type, joint type and age. Joints usually dominate. Some joint types from certain years show up again and again: a type issue, handled as a campaign, not one by one.\n\nOn site you see a test van at the station, cables disconnected from the ring main unit, and a phone call to the control room before the test voltage goes on.',
           ],
-          ask: ['r1'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'traps',
@@ -1436,6 +1507,16 @@ export default {
           why: 'PD measured once and filed says little: the trend and the follow-up matter. Digging after a warning, and a campaign for a bad joint type, are the right moves.',
         },
       ],
+      practice: [
+        {
+          q: 'The failure figures show that one joint type from 2005 to 2009 fails three times as often as the rest. What is the best approach?',
+          kind: 'best',
+          options: ['Replace joints of that type whenever one fails', 'Find where that joint type lies and tackle it as a campaign, in the order PD measurements give', 'Replace the cables from those years, starting with the oldest', 'Wait until the failure rate of the whole network rises'],
+          answer: 'Find where that joint type lies and tackle it as a campaign, in the order PD measurements give',
+          close: 'Replace joints of that type whenever one fails',
+          why: 'A joint type that keeps coming back is a type problem, so you find every one and tackle them in one campaign, in order of risk. Waiting for one to fail costs an outage and an emergency job each time. Replacing whole cables is costly when the joint is the problem.',
+        },
+      ],
       situation: {
         scene: 'You’re at a regional grid operator. A diagnostics supplier offers to test all 3,000 km of old PILC cable in the region over five years, for €15 million. The asset manager asks whether it is worth it.',
         ask: 'What do you ask?',
@@ -1473,7 +1554,7 @@ export default {
           teach: [
             'A cable’s current rating is the current it can carry continuously without its conductor getting too hot: 90 °C for XLPE, lower for PILC, roughly 65 °C depending on design. The heat made in the conductor, I²R, must flow through the insulation and the soil to the surface.\n\nSo the rating is not a property of the cable alone. It depends on depth, soil, neighbouring cables and the load pattern. IEC 60287 gives the calculation; operators use tables based on it.',
           ],
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'square',
@@ -1491,9 +1572,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A 10 kV XLPE cable is rated 300 A in the standard table, which assumes soil at 1.0 K·m/W. For 120 m it runs through a dry sandy embankment next to a district heating pipe; a soil survey finds about 1.5 K·m/W there, and the heat pipe brings a derating factor of 0.9. A customer asks for 30 A more on this feeder, which already peaks at 230 A.',
-            ask: 'What is the realistic rating of this route, and can the 30 A be connected?',
-            reveal: 'Drier soil brings the rating down to about 245 A, and the heat pipe to about 220 A. The weakest 120 m sets the route rating at about 220 A, while the feeder already peaks at 230 A: it may already run too hot at peak.\n\nSo no extra 30 A without action. Options: better backfill or a new piece of cable on that stretch, a DTS fibre to check whether the assumptions are too pessimistic, or a non-firm offer to the customer.',
+            text: 'A 10 kV XLPE cable is rated 300 A in the standard table, which assumes soil at 1.0 K·m/W. For 120 m it runs through a dry sandy embankment next to a district heating pipe; a soil survey finds about 1.5 K·m/W there, and the heat pipe brings a derating factor of 0.9. On that stretch the drier soil brings the table value down to about 245 A, and the heat pipe on top of that to about 220 A. A customer asks for 30 A more on this feeder, which already peaks at 230 A.',
+            ask: 'Can the 30 A be connected, and what do you propose?',
+            reveal: 'The weakest 120 m sets the route rating at about 220 A, while the feeder already peaks at 230 A: it may already run too hot at peak.\n\nSo no extra 30 A without action. Options: better backfill or a new piece of cable on that stretch, a DTS fibre to check whether the assumptions are too pessimistic, or a non-firm offer to the customer.',
           },
           ask: ['r2', 'r4'],
         },
@@ -1559,6 +1640,16 @@ export default {
           accept: ['weakest'],
           choices: ['weakest', 'deepest', 'newest', 'longest'],
           why: 'The hottest stretch limits the route: one dry stretch, a crossing or a heat pipe lowers the rating of the whole route.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A customer asks whether a “300 A” cable can carry 300 A on his new route too. What is the best answer?',
+          kind: 'best',
+          options: ['Yes, as long as the conductor stays below 90 °C', 'Yes, the rating belongs to the cable and is the same everywhere', 'No, in practice a cable carries at most half its table value', 'That depends on how it lies: depth, soil and nearby cables set the rating'],
+          answer: 'That depends on how it lies: depth, soil and nearby cables set the rating',
+          close: 'Yes, as long as the conductor stays below 90 °C',
+          why: 'The 300 A holds for the table’s assumptions. On the real route, depth, soil and nearby cables decide how well the heat gets away, and so at which current the conductor reaches 90 °C. The 90 °C limit is right, but does not yet say which current goes with it.',
         },
       ],
       situation: {
@@ -1629,7 +1720,7 @@ export default {
           teach: [
             'The connection term is the time the operator has to deliver. The fixed term of 18 weeks was dropped in February 2025; the Energy Act, which replaced the Electricity Act 1998 on 1 January 2026, only asks for a “reasonable term”, and congestion can justify more.\n\nLarge connections have ACM terms since 1 January 2025, now in the Electricity System Code (until 21 February 2026 the Grid Code): 26 weeks for simple jobs, 52 for medium ones, plus a capped regional wait; complex ones get a custom term.',
           ],
-          ask: ['r5'],
+          ask: ['r5', 'c0'],
         },
         {
           id: 'improve',
@@ -1690,6 +1781,16 @@ export default {
             ['52 weeks', 'ACM term for a medium large connection'],
           ],
           why: 'The term is what the operator has, the lead time what the customer sees. Large connections have ACM terms of 26 weeks for simple jobs and 52 for medium ones, plus a capped regional wait.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A customer with a small business connection says the grid operator must legally deliver within 18 weeks. What is the best answer?',
+          kind: 'best',
+          options: ['That still holds for small connections; large connections now have ACM terms', 'That fixed term was dropped in 2025; the law now asks for a reasonable term, and with congestion it may take longer', 'That is right: 18 weeks applies to small and large connections', 'The grid operator no longer has any term to meet'],
+          answer: 'That fixed term was dropped in 2025; the law now asks for a reasonable term, and with congestion it may take longer',
+          close: 'That still holds for small connections; large connections now have ACM terms',
+          why: 'The fixed legal term of 18 weeks was dropped in February 2025. For small connections the law now asks for a reasonable term; large connections have the ACM terms of 26 and 52 weeks. So there is still a term, just not a fixed one.',
         },
       ],
       situation: {
@@ -1767,7 +1868,7 @@ export default {
           teach: [
             'The hard part is discipline. Every exception (“this case is special”) brings back design hours and stock problems. A good standard has an exception process: a fixed way to request, approve and record a deviation, with its reason.\n\nA sharp question: “What share of last year’s jobs used the standard without changes?”',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c0'],
         },
       ],
       said: 'What engineers say: “Just put a standard 630 in. It’s faster to build, and in five years you’ll need it anyway.”',
@@ -1823,6 +1924,16 @@ export default {
           why: 'With a standard the designer picks a prefab type from a catalogue, so each station takes hours to choose and adapt instead of a full design.',
         },
       ],
+      practice: [
+        {
+          q: 'A project lead asks for a smaller station than the standard for a cramped city-centre site. What is the best response?',
+          kind: 'best',
+          options: ['Approve it: city centres are special, so the standard does not apply there', 'Refuse: a standard allows no deviations', 'Have the deviation requested through the exception process, with the reason, so it is approved and recorded', 'Let the fitters work out a fitting solution on site'],
+          answer: 'Have the deviation requested through the exception process, with the reason, so it is approved and recorded',
+          close: 'Approve it: city centres are special, so the standard does not apply there',
+          why: 'A cramped site can be a real exception, but it goes through the process: request, approve and record it with the reason. That keeps visible how often the standard does not fit. Without a process every city centre becomes a custom design.',
+        },
+      ],
       situation: {
         scene: 'You’re at a regional grid operator in a project on standardising MV customer connections. Designers say: “Every customer is different, a standard won’t work.”',
         ask: 'How do you respond?',
@@ -1869,7 +1980,7 @@ export default {
           teach: [
             'Award criteria go beyond price. In its 2026 tender Enexis weighed energy losses, sustainability and material use, the supply chain, control and traceability, and total cost of ownership. Of 17 parties that registered, it chose five suppliers in several countries: multi-sourcing, to spread the risk of late or failed deliveries.\n\nThe losses are priced with A and B values as in the losses lesson; materials and recyclability are a newer criterion.',
           ],
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
         {
           id: 'fat',
@@ -1887,9 +1998,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A grid operator installs about 50 distribution transformers a week. The confirmed delivery time is 52 weeks. One of its four suppliers, which normally delivers a quarter of the volume, announces that its factory will deliver nothing for 10 weeks after a fire. The warehouse holds 300 units.',
-            ask: 'How many units should be on order at any time, how big is the gap, and what can the operator do?',
-            reveal: 'Pipeline: at 50 a week and a 52-week delivery time, about 2,600 units must be on order to keep the flow going. The gap: a quarter of the weekly volume for 10 weeks is about 125 units.\n\nThe 300 in stock cover the gap but leave little for faults. Options: extra call-offs from the other three suppliers under their framework agreements, delaying non-urgent replacements in favour of new connections, and pooling units across regions. Afterwards, check whether four suppliers and 300 units are enough buffer.',
+            text: 'A grid operator installs about 50 distribution transformers a week. The confirmed delivery time is 52 weeks. One of its four suppliers, which normally delivers a quarter of the volume, announces that its factory will deliver nothing for 10 weeks after a fire. The warehouse holds 300 units. To keep up, about 2,600 units are always on order, 52 weeks of use; the gap from the fire is about 125 units.',
+            ask: 'Is the stock enough, and what can the operator do?',
+            reveal: 'The 300 in stock cover the gap of about 125 but leave little for faults. Options: extra call-offs from the other three suppliers under their framework agreements, delaying non-urgent replacements in favour of new connections, and pooling units across regions. Afterwards, check whether four suppliers and 300 units are enough buffer.',
           },
           ask: ['r0'],
         },
@@ -1953,6 +2064,16 @@ export default {
           why: 'Routine tests run on each unit, type tests once per design, and in a FAT the buyer is present. Measured losses above the guaranteed values have consequences in the contract.',
         },
       ],
+      practice: [
+        {
+          q: 'In a tender, one supplier is 8% cheaper than the rest and can deliver the whole volume. What is the best choice?',
+          kind: 'best',
+          options: ['Award to several suppliers, even at a slightly higher price, so one late factory does not stop all the work', 'Award to the cheapest, with a firm penalty clause for late delivery', 'Award to the cheapest supplier, since 8% on thousands of transformers saves millions', 'Re-tender until the suppliers’ prices are closer together'],
+          answer: 'Award to several suppliers, even at a slightly higher price, so one late factory does not stop all the work',
+          close: 'Award to the cheapest, with a firm penalty clause for late delivery',
+          why: 'With delivery times of a year or more, one fire or strike at a single supplier can hold up hundreds of connections. A penalty clause gives money back, not transformers. Multi-sourcing costs a little more and spreads that risk.',
+        },
+      ],
       situation: {
         scene: 'You’re in a steering group at a regional grid operator. Connection projects stall because transformers arrive late. A manager proposes moving all orders to the one supplier that currently quotes the shortest delivery time.',
         ask: 'What do you say?',
@@ -2001,11 +2122,11 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'An operator has 40,000 secondary substations. It plans to replace about 600 a year on condition, and must build about 1,800 new or upsized stations a year for reinforcement and new connections. One crew builds or replaces about three stations a week, over 46 working weeks. A study shows that 30% of the stations due for replacement sit in streets that also need reinforcement within five years.',
-            ask: 'How many crews does the plan need, and how much can bundling save?',
-            reveal: 'Total: about 2,400 stations a year, 600 replacements and 1,800 new or upsized. One crew does about 138 a year, so the plan needs roughly 18 crews.\n\nBundling: 30% of the 600 replacements, about 180, can be done as part of reinforcement jobs. That removes about 180 jobs, 1.3 crews, and gives those streets a bigger station once instead of twice. The harder question is whether 18 crews exist at all, so standard designs and training count as much as the budget.',
+            text: 'An operator has 40,000 secondary substations. It plans to replace about 600 a year on condition, and must build about 1,800 new or upsized stations a year for reinforcement and new connections. One crew builds or replaces about three stations a week, over 46 working weeks. Together that is about 2,400 jobs a year; one crew does about 138, so the plan needs roughly 18 crews. A study shows that 30% of the stations due for replacement sit in streets that also need reinforcement within five years.',
+            ask: 'What does bundling bring, and what is the harder question behind this plan?',
+            reveal: 'Bundling: 30% of the 600 replacements, about 180, can be done as part of reinforcement jobs. That removes about 180 jobs, a little over one crew, and gives those streets a bigger station once instead of twice. The harder question is whether 18 crews exist at all, so standard designs and training count as much as the budget.',
           },
-          ask: ['r2'],
+          ask: ['r2', 'c0'],
         },
         {
           id: 'capacity',
@@ -2036,7 +2157,7 @@ export default {
       recall: [
         {
           q: 'An operator has thousands of secondary substations built in the 1960s and 1970s. Why is replacing the fleet size divided by the average life each year not enough?',
-          options: ['The age profile has a hump, so many units come due in the same few years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'A steady rate works when the grid does not grow'],
+          options: ['The age profile has a hump, so many units come due in the same few years', 'Stations built in the 1960s and 1970s last longer than newer ones', 'The law forces replacement of a station at 50 years', 'New stations wear out sooner, so the average lifetime is falling'],
           answer: 'The age profile has a hump, so many units come due in the same few years',
           hint: 'Look at how many assets were installed in each year.',
           why: 'In a steady state you replace the fleet size divided by the average life each year, but the age profile has a big hump from the 1960s and 1970s, so far more units come due in some years than the average.',
@@ -2076,6 +2197,16 @@ export default {
           options: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid', 'Bundling removes the need for permits', 'A replacement wave smooths itself out over the years', 'Standard designs make training unnecessary'],
           answers: ['Fast building with less experienced crews may create the joint and station failures of 2040', 'Waiting for firm requests can leave new congestion in the grid'],
           why: 'Building fast with less experienced crews can create tomorrow’s failures, and waiting for firm requests can cause new congestion. Bundling does not remove permits, the wave does not smooth itself, and standards do not replace training.',
+        },
+      ],
+      practice: [
+        {
+          q: 'When a street is reinforced, a 400 kVA transformer from 2015 comes out for a 630 kVA one. What is the best use for the old one?',
+          kind: 'best',
+          options: ['Keep it in the warehouse as a spare for transformer faults', 'Send it for recycling: it is already ten years old', 'Sell the transformer back to the manufacturer at the new price', 'Have it checked and placed again elsewhere, where 400 kVA is enough'],
+          answer: 'Have it checked and placed again elsewhere, where 400 kVA is enough',
+          close: 'Keep it in the warehouse as a spare for transformer faults',
+          why: 'A healthy ten-year-old transformer has decades to go, and placing it again can save up to a year of delivery time. Keeping a few as fault spares is fine too, but a whole wave of outgoing units belongs back at work. Recycling throws lifetime away.',
         },
       ],
       situation: {
