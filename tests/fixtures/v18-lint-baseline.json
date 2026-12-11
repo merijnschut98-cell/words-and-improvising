@@ -70,11 +70,7 @@
     "shortstem": 7
   },
   "eng.improve": {
-    "absolute": 49,
-    "offtopic": 34,
-    "shortstem": 31,
-    "echo": 4,
-    "definition": 12
+    "offtopic": 2
   },
   "eng.spc": {
     "absolute": 41,
@@ -145,14 +141,7 @@
     "shortstem": 29,
     "echo": 7
   },
-  "eng.cyber": {
-    "absolute": 71,
-    "offtopic": 28,
-    "length": 1,
-    "definition": 12,
-    "shortstem": 28,
-    "echo": 2
-  },
+  "eng.cyber": {},
   "eng.industry40": {
     "absolute": 45,
     "offtopic": 26,

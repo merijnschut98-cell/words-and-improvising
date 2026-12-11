@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'Why does integrity often rank next to availability at the top in OT?',
-          options: ['Because recipes in OT are almost never secret from competitors or others', 'Because OT systems cannot use passwords at all', 'Because the law prescribes integrity checks in every plant', 'Because a wrong setting can harm product or people'],
+          options: ['Because confidentiality stops mattering in OT once the OT network is separate', 'Because integrity is the easiest to measure with the monitoring already there', 'Because the law prescribes integrity checks on OT systems', 'Because a wrong setting can harm product or people'],
           answer: 'Because a wrong setting can harm product or people',
           why: 'A wrong setpoint or a modified PLC program causes scrap, damage or unsafe situations, often without anyone noticing at once.',
         },
@@ -96,7 +96,7 @@ export default {
       recall: [
         {
           q: 'What makes spear phishing different from ordinary phishing?',
-          options: ['It is sent to thousands of random addresses at once', 'It always comes by phone instead of by email', 'It targets one person, with knowledge gathered first', 'It never contains a link or an attachment, only text'],
+          options: ['It is sent in large numbers, with a generic greeting', 'It comes through a phone call instead of an email', 'It targets one person, with knowledge gathered first', 'It contains an attachment with malware instead of a link to a fake site'],
           answer: 'It targets one person, with knowledge gathered first',
           why: 'Spear phishing is tailor-made: the attacker knows your role, your suppliers or your colleagues, which makes it look real.',
         },
@@ -110,14 +110,14 @@ export default {
         },
         {
           q: 'What is the best fixed measure against CEO fraud with a changed bank account?',
-          options: ['Marking every external email with a red warning', 'A stronger password and a second login step for the finance mailbox', 'New antivirus software on all finance department PCs', 'Call back on a known number, plus two signatures'],
+          options: ['Marking external emails with a red warning banner', 'A stronger password and a second login step for the finance mailbox', 'New antivirus software that detects CEO fraud emails', 'Call back on a known number, plus two signatures'],
           answer: 'Call back on a known number, plus two signatures',
           why: 'CEO fraud abuses trust, not technology. A fixed check through another channel defeats the trick.',
         },
         {
           q: 'You clicked a link and entered your password. Then you have doubts. What do you do?',
-          options: ['Report it to IT straight away', 'Wait: if something is wrong, IT will notice anyway', 'Change your password yourself straight away and say nothing more', 'Delete the email, so nobody else clicks on it'],
-          answer: 'Report it to IT straight away',
+          options: ['Report it to IT straight away, even if you are not sure', 'Wait first to see whether anything odd happens with your account', 'Change your password yourself straight away and say nothing more', 'Delete the email, so colleagues do not click on it'],
+          answer: 'Report it to IT straight away, even if you are not sure',
           why: 'Every minute counts. IT can end your sessions, check login attempts and warn colleagues. Changing it yourself leaves the rest open.',
         },
       ],
@@ -143,7 +143,7 @@ export default {
       pre: [
         {
           q: 'Which form of two-step verification is hardest to get around with a copied login page?',
-          options: ['A code you receive by text message', 'A push notification you approve on your phone', 'A physical security key or passkey', 'A fixed security question about your first pet'],
+          options: ['A code you receive by text message and type into the login page', 'A push notification you approve on your phone', 'A physical security key or passkey', 'An extra password that you enter next to your normal password'],
           answer: 'A physical security key or passkey',
           why: 'A key or passkey (FIDO2) is tied to the real web address. A fake site gets nothing usable. Text codes and push approvals can be handed to a fraudster.',
         },
@@ -164,9 +164,9 @@ export default {
       said: 'What the IT manager says: “Text codes were a start. For admins and the VPN we are moving to keys.”',
       recall: [
         {
-          q: 'What is credential stuffing?',
-          options: ['A password with many special characters and capitals', 'A password that must be changed every ninety days by every user', 'One account shared by a whole team of operators', 'Trying leaked logins from other sites automatically'],
-          answer: 'Trying leaked logins from other sites automatically',
+          q: 'An attacker automatically tries a list of leaked logins from another website on your portal. What is this called?',
+          options: ['Brute force: bombarding one account on the portal with random passwords', 'Password ageing: portal users must change their password at ninety-day intervals', 'Account sharing: a team of operators logging in to the portal on one account', 'Credential stuffing: trying leaked logins from elsewhere automatically'],
+          answer: 'Credential stuffing: trying leaked logins from elsewhere automatically',
           why: 'Attackers use lists of leaked login details. Whoever reuses his password is then in elsewhere too.',
         },
         {
@@ -179,13 +179,13 @@ export default {
         },
         {
           q: 'An employee enters his details on a perfectly copied login page. Which MFA still stops the attacker getting in?',
-          options: ['A key or passkey, tied to the real web address', 'A push notification, because he must tap approve himself', 'A text code, because it only goes to his own phone', 'None of them: with the right password the attacker always gets in'],
+          options: ['A key or passkey, tied to the real web address', 'A push notification, because he must tap approve himself', 'A text code, because it goes to his own phone', 'No MFA helps: with the right password an attacker gets in'],
           answer: 'A key or passkey, tied to the real web address',
           why: 'A text code or push can be passed on to the fake site or approved by the employee. A FIDO2 key checks the web address itself.',
         },
         {
           q: 'At 2 a.m. an operator gets fifteen login prompts on his phone that he did not request. What is probably going on?',
-          options: ['A glitch in the app that will go away by itself', 'An attacker with his password betting on MFA fatigue', 'A night-shift colleague borrowing his account', 'An update of the login system that needs pairing again'],
+          options: ['A glitch with the notifications on his phone that will go away by itself', 'An attacker with his password betting on MFA fatigue', 'A night-shift colleague borrowing his account', 'An update of the login system that makes him pair his phone again'],
           answer: 'An attacker with his password betting on MFA fatigue',
           why: 'Prompts you did not request mean a leaked password. Do not approve, report it, and have the password reset.',
         },
@@ -213,7 +213,7 @@ export default {
       pre: [
         {
           q: 'A process engineer reads his email and browses with the same account he uses to administer servers. What is the biggest risk?',
-          options: ['His mailbox fills up faster because of the admin tasks', 'There is no risk, as long as his password is long enough', 'His PC becomes noticeably slower because of the extra rights', 'One phishing email gives the attacker admin rights at once'],
+          options: ['His admin account gets extra spam to deal with through email', 'The risk is small as long as his password is long enough', 'His PC gets slower because of the extra rights', 'One phishing email gives the attacker admin rights at once'],
           answer: 'One phishing email gives the attacker admin rights at once',
           why: 'Malware runs with the rights of whoever clicks. With a separate admin account for admin work, a click in the email only hits an ordinary account.',
         },
@@ -234,9 +234,9 @@ export default {
       said: 'What the OT engineer says: “That machine builder still has an account from commissioning in 2019. Nobody knows who knows that password.”',
       recall: [
         {
-          q: 'What is privilege creep?',
-          options: ['Old rights that stay in place at every job change', 'An account that gets locked after three wrong attempts', 'Too many people with exactly the same role in one department', 'A password that works on several systems at once'],
-          answer: 'Old rights that stay in place at every job change',
+          q: 'In four years an operator moved from the line to planning and then to maintenance, and can still get into all three systems. What is this called?',
+          options: ['Privilege creep: old rights stay in place at a job change', 'Account lockout: the account is blocked after wrong attempts', 'Role duplication: too many people with the same role in one department', 'Password reuse: one password that works on several systems'],
+          answer: 'Privilege creep: old rights stay in place at a job change',
           why: 'Someone who changes jobs gets new rights but often keeps the old ones. After years such a person can reach everything.',
         },
         {
@@ -248,14 +248,14 @@ export default {
           why: '40 − 6 = 34 accounts can go; 34 / 40 = 0.85, so 85%.',
         },
         {
-          q: 'When should a leaver’s account be closed?',
-          options: ['At the next yearly access review of the system', 'On his last working day, automatically from the HR process', 'As soon as his manager raises a ticket for it', 'After three months, in case he still gets questions from colleagues'],
+          q: 'An operator retires after twenty years. When do you close his account and who makes sure it happens?',
+          options: ['At the next yearly access review of the system', 'On his last working day, automatically from the HR process', 'As soon as the administrator of the system has time for it', 'After three months, once his account is no longer used'],
           answer: 'On his last working day, automatically from the HR process',
           why: 'Every account left open is an open door. A link to HR stops it being forgotten.',
         },
         {
           q: 'Operators share one login on a line’s HMI. What is a workable least-privilege compromise?',
-          options: ['Everyone gets a personal admin account on the HMI', 'The shared account gets a longer password that changes every month', 'Shared for viewing, own badge for changing settings', 'The HMI gets no login at all, so it is fair to everyone'],
+          options: ['Everyone gets a personal admin account on the HMI', 'The shared account gets a longer password that is changed monthly', 'Shared for viewing, own badge for changing settings', 'The HMI gets no login any more, so nobody feels shut out'],
           answer: 'Shared for viewing, own badge for changing settings',
           why: 'Viewing can be quick and shared. Whoever changes a setpoint must be traceable: that protects integrity and helps when looking for causes.',
         },
@@ -283,7 +283,7 @@ export default {
       pre: [
         {
           q: 'A plant buys a new line. Who is responsible for its security under IEC 62443?',
-          options: ['Plant, integrator and supplier, each for its own part', 'Only the plant’s IT department that runs the network and the servers', 'Only the system integrator who builds and connects the line', 'Only the supplier of the PLCs and the screens'],
+          options: ['Plant, integrator and supplier, each for its own part', 'The plant’s IT department, which runs the network and the servers', 'The system integrator who builds and connects the line, after handover too', 'The supplier of the PLCs and the screens, through its product warranty'],
           answer: 'Plant, integrator and supplier, each for its own part',
           why: 'IEC 62443 splits the tasks over three roles. The plant remains owner of the risk, but can set requirements for the other two.',
         },
@@ -302,9 +302,9 @@ export default {
       said: 'What the OT engineer says: “If it is not in the URS, we get default passwords and an open USB port. Afterwards we pay for extras.”',
       recall: [
         {
-          q: 'What is IEC 62443?',
-          options: ['A European law that requires plants to report incidents', 'A series of standards for securing industrial automation', 'A protocol that lets PLCs and screens talk to each other', 'A certificate for a company’s IT department'],
-          answer: 'A series of standards for securing industrial automation',
+          q: 'A buyer asks whether IEC 62443 is a law your plant must comply with. What is the right answer?',
+          options: ['A European law that requires plants to report incidents', 'No: a series of standards for securing industrial automation', 'A safety standard for machines and their guarding', 'A certificate that a company’s IT department can obtain'],
+          answer: 'No: a series of standards for securing industrial automation',
           why: 'IEC 62443 describes requirements for plant, integrator and supplier. It is a standard, not a law; laws such as NIS2 can refer to it.',
         },
         {
@@ -322,9 +322,9 @@ export default {
           why: '2032 − 2020 = 12 years without free updates. Microsoft sold paid extensions until 2023; after that only shielding is left, which is why zones and firewalls matter so much in OT.',
         },
         {
-          q: 'What does defence in depth mean?',
-          options: ['Security is made one layer stricter every year', 'One very strong firewall at the edge of the plant network, with nothing behind it', 'Each floor of the building gets its own network', 'Several layers of measures behind each other'],
-          answer: 'Several layers of measures behind each other',
+          q: 'Management wants to secure the plant mainly with one strong firewall. What is the objection from defence in depth?',
+          options: ['Security must be made one layer stricter per year', 'The firewall must be stricter than the rest of the network', 'The building should get a network of its own per floor', 'If that one layer fails, nothing else stops the attacker'],
+          answer: 'If that one layer fails, nothing else stops the attacker',
           why: 'No measure is perfect. Physical, network, accounts, hardening and monitoring together hold an attacker up if one layer fails.',
         },
       ],
@@ -371,7 +371,7 @@ export default {
       recall: [
         {
           q: 'Under IEC 62443-3-2, what is the first step in dividing into zones?',
-          options: ['Buying a firewall for every production line', 'Replacing all PLCs with new models', 'Defining and bounding the system under consideration', 'Copying the zones from the layers of the Purdue model'],
+          options: ['Buying a firewall for the production lines with the most PLCs', 'Replacing the line’s PLCs with newer models that have security built in', 'Defining and bounding the system under consideration', 'Copying the zones from the layers of the Purdue model'],
           answer: 'Defining and bounding the system under consideration',
           why: 'First know what you are looking at and where it ends; then the risks, and only then the zones and conduits.',
         },
@@ -385,7 +385,7 @@ export default {
         },
         {
           q: 'Why must USB sticks count in a zone layout?',
-          options: ['Because they noticeably lower the network speed in the whole zone', 'Because they draw more power than the PLCs can handle', 'Because IEC 62443 bans them in every zone', 'Because they are a way in that appears on no drawing'],
+          options: ['Because they noticeably slow down the network in the zone', 'Because they can supply power to the PLCs in the zone', 'Because IEC 62443 bans them in a zone', 'Because they are a way in that appears on no drawing'],
           answer: 'Because they are a way in that appears on no drawing',
           why: 'A USB stick brings data and sometimes malware into the zone, past every firewall. It is a conduit, so it should be managed.',
         },
@@ -419,7 +419,7 @@ export default {
       pre: [
         {
           q: 'What is the difference between security level 2 and 3 in IEC 62443?',
-          options: ['SL 3 applies only to offices, SL 2 only to plants', 'SL 3 requires twice as many firewalls as SL 2', 'SL 3 keeps out attackers with OT knowledge and more means', 'SL 3 is meant only for zones without any network connection at all'],
+          options: ['SL 3 is for zones with a firewall, SL 2 for zones without one', 'SL 3 requires a second firewall and a stronger password per zone', 'SL 3 keeps out attackers with OT knowledge and more means', 'SL 3 applies to a zone with more components than SL 2'],
           answer: 'SL 3 keeps out attackers with OT knowledge and more means',
           why: 'The levels rise with the attacker’s strength. SL 2 stops a deliberate attack with simple means, SL 3 an organised group with knowledge of industrial systems.',
         },
@@ -440,8 +440,8 @@ export default {
       said: 'What the supplier says: “Our PLC is certified for SL 2.” What the OT engineer says back: “Good. And how do I set it up so my zone reaches that too?”',
       recall: [
         {
-          q: 'What does a component’s capability level (SL-C) mean?',
-          options: ['The level your zone has really reached in practice', 'The number of attacks the component stops per year', 'The level that follows from the risk assessment of the whole zone', 'What the component can deliver if it is set up correctly'],
+          q: 'A supplier quotes the capability level (SL-C) of its component. What does that number tell you about your installation?',
+          options: ['The level your zone has really reached in practice', 'The number of attacks the component stops per year', 'The level that follows from the risk assessment of the zone', 'What the component can deliver if it is set up correctly'],
           answer: 'What the component can deliver if it is set up correctly',
           why: 'Capability is what the product can do. What your zone reaches (SL-A) also depends on settings and the rest of the zone.',
         },
@@ -454,14 +454,14 @@ export default {
           why: 'Requirement 2 (1 against 2), requirement 5 (2 against 3) and requirement 6 (1 against 2) fall short: 3 gaps. The other four meet the target.',
         },
         {
-          q: 'Against which attacker does security level 2 protect?',
-          options: ['A deliberate attacker with simple means', 'A state with extensive resources and plenty of patience', 'A technician who accidentally plugs in the wrong laptop', 'A group with deep knowledge of exactly this installation and its weak spots'],
+          q: 'A buyer asks what kind of attacker a zone with security level 2 is designed for. What do you answer?',
+          options: ['A deliberate attacker with simple means', 'A state as attacker, with extensive resources and plenty of patience', 'A technician who accidentally plugs in the wrong laptop', 'A group with deep knowledge of this installation and its weak spots'],
           answer: 'A deliberate attacker with simple means',
           why: 'SL 1 is accidental, SL 2 deliberate but simple, SL 3 sophisticated with OT knowledge, SL 4 with extensive resources.',
         },
         {
           q: 'A supplier says: “Our PLC is certified for SL 2, so your zone now reaches SL 2.” What is wrong with that?',
-          options: ['Certificates for PLCs do not exist within IEC 62443', 'A component’s SL-C is not the zone’s SL-A', 'A PLC does not fall under IEC 62443 at all, only the network around it', 'SL 2 is too low for any zone in a plant'],
+          options: ['PLCs cannot be certified under IEC 62443', 'A component’s SL-C is not the zone’s SL-A', 'A PLC is outside IEC 62443: the standard is about zones and conduits', 'SL 2 is too low for a zone in a plant'],
           answer: 'A component’s SL-C is not the zone’s SL-A',
           why: 'The achieved level depends on the settings, the other components and the zone’s conduits. A certified PLC with a default password does not reach it.',
         },
@@ -509,9 +509,9 @@ export default {
       said: 'What the machine builder says: “We haven’t tested that patch on your version yet. Give us two weeks; until then, block port 445 from outside the zone.”',
       recall: [
         {
-          q: 'What does a CVSS score indicate?',
-          options: ['The severity of a vulnerability on a scale of 0 to 10', 'Whether the supplier has already approved the patch', 'How often a vulnerability has already been exploited in practice', 'How many devices in your plant are affected'],
-          answer: 'The severity of a vulnerability on a scale of 0 to 10',
+          q: 'A supplier reports a vulnerability with CVSS 9.8. What does that score tell you and what does it not?',
+          options: ['The severity of the flaw in general, not whether it is reachable at your site', 'Whether the supplier has already approved the patch for your installation', 'How often the flaw has already been exploited at other companies', 'How many devices in your plant are affected'],
+          answer: 'The severity of the flaw in general, not whether it is reachable at your site',
           why: 'CVSS measures severity in general. Whether the flaw is reachable in your plant and being exploited you must judge separately, for example with the KEV catalogue.',
         },
         {
@@ -524,13 +524,13 @@ export default {
         },
         {
           q: 'Which set-up of remote access for a machine builder is best?',
-          options: ['A permanent account with a strong password that is always open', 'Personal account with MFA, released per session and logged', 'Remote support software on the HMI that is always on, for quick help', 'A 4G modem in the cabinet, so the plant network is not touched'],
+          options: ['A standing account with a strong password that stays open permanently', 'Personal account with MFA, released per session and logged', 'Remote support software on the HMI that stays on permanently, for quick help', 'A 4G modem in the cabinet, so the plant network is not touched'],
           answer: 'Personal account with MFA, released per session and logged',
           why: 'That way you know who is in, when and what he did, and the door is only open when needed.',
         },
         {
           q: 'Why is CISA’s KEV catalogue often a better signal in OT than the CVSS score alone?',
-          options: ['It always gives a higher score than CVSS for OT flaws', 'It only lists flaws in European products and systems', 'It shows which flaws are demonstrably being exploited', 'It replaces the supplier’s approval for a patch'],
+          options: ['It gives a higher score than CVSS for OT flaws', 'It lists flaws in European products and systems', 'It shows which flaws are demonstrably being exploited', 'It replaces the supplier’s approval for a patch'],
           answer: 'It shows which flaws are demonstrably being exploited',
           why: 'With few stops you want to close the flaws attackers really use first. A high score on an unreachable flaw can wait.',
         },
@@ -558,7 +558,7 @@ export default {
       pre: [
         {
           q: 'Since when has the Dutch Cybersecurity Act, the Dutch implementation of NIS2, applied?',
-          options: ['Since 15 August 2026', 'Since 1 January 2026, the start of the year', 'Since 17 October 2024, the European deadline', 'Only from 1 January 2028'],
+          options: ['Since 15 August 2026', 'Since 1 January 2026, the start of the year', 'Since 17 October 2024, the European deadline', 'Since 1 January 2028, after a transition period'],
           answer: 'Since 15 August 2026',
           why: 'The European deadline was 17 October 2024, but the Netherlands was late. According to the official bulletin, the act entered into force on 15 August 2026.',
         },
@@ -577,9 +577,9 @@ export default {
       said: 'What the compliance officer says: “This is not an IT project. The board signs off the measures and must take a training itself.”',
       recall: [
         {
-          q: 'What is NIS2?',
-          options: ['A Dutch law that applies only to energy companies and hospitals', 'An EU directive that countries turn into their own law', 'An international standard for securing PLCs', 'A certificate companies can obtain from the NCSC'],
-          answer: 'An EU directive that countries turn into their own law',
+          q: 'A colleague says NIS2 is a Dutch law for energy companies and hospitals. What is wrong with that?',
+          options: ['It is a Dutch law, but it covers many more sectors too', 'It is an EU directive that countries turn into their own law', 'It is an EU regulation that applies directly without a national law', 'It is a certificate companies can obtain from the NCSC'],
+          answer: 'It is an EU directive that countries turn into their own law',
           why: 'NIS2 is a European directive; the Dutch Cybersecurity Act is the Dutch implementation of it.',
         },
         {
@@ -592,14 +592,14 @@ export default {
         },
         {
           q: 'What does the registration obligation involve?',
-          options: ['Logging every incident within 24 hours in your own logbook', 'Registering every employee with OT access with the police', 'Registering with the NCSC with your details and sector', 'Having a certificate registered with the regulator every year'],
+          options: ['Logging incidents within 24 hours in your own logbook', 'Registering employees with OT access with the NCSC', 'Registering with the NCSC with your details and sector', 'Having a certificate registered with the regulator once a year'],
           answer: 'Registering with the NCSC with your details and sector',
           why: 'Organisations covered by the act register with the NCSC, so government and regulator know who is in scope.',
         },
         {
           q: 'A supplier is not covered by the act itself, but its customer is. What will the supplier probably notice?',
-          options: ['Nothing, because the act only applies to organisations that are covered themselves', 'A mandatory registration with the NCSC through its customer', 'A fine if its customer has an incident', 'Security requirements from the customer'],
-          answer: 'Security requirements from the customer',
+          options: ['Nothing, because the act applies to organisations that are covered themselves', 'A mandatory registration with the NCSC through its customer', 'A fine if its customer has an incident', 'Questionnaires and security requirements from its customer'],
+          answer: 'Questionnaires and security requirements from its customer',
           why: 'Under the duty of care the customer must secure its supply chain, and passes those requirements on to its suppliers.',
         },
       ],
@@ -626,7 +626,7 @@ export default {
       pre: [
         {
           q: 'A plastic injection moulding company with 120 employees makes packaging for the food industry. Is it covered by the Dutch Cybersecurity Act itself?',
-          options: ['Yes, because every company from 50 employees is covered', 'Probably not, but its customers will set demands', 'Yes, because it supplies the food industry', 'No, because plastics are expressly excluded somewhere in the act'],
+          options: ['Yes, because a company with more than 50 employees is covered', 'Probably not, but its customers will set demands', 'Yes, because it supplies the food industry', 'No, because plastics are expressly excluded in the act'],
           answer: 'Probably not, but its customers will set demands',
           why: 'Size alone is not enough: the sector must also be in the act. Plastic products are not on the manufacturing list. Its customers in the food sector are covered and set requirements.',
         },
@@ -645,8 +645,8 @@ export default {
       said: 'What the lawyer says: “First the activity code, then the size with the whole group included. Only then do we know if we are important, essential or neither.”',
       recall: [
         {
-          q: 'From what size is a company in a listed sector covered by the act?',
-          options: ['From 10 employees, regardless of turnover and balance sheet', 'From 250 employees, or more than €50 million turnover and €43 million balance sheet', 'From 50 staff, or turnover and balance both over €10M', 'Every company in the sector, however small'],
+          q: 'A company is in a sector named in the act. From what size does it fall under the Dutch Cybersecurity Act itself?',
+          options: ['From 10 employees, regardless of turnover and balance sheet', 'From 250 employees, or more than €50 million turnover and €43 million balance sheet', 'From 50 staff, or turnover and balance both over €10M', 'A company in the sector, however small'],
           answer: 'From 50 staff, or turnover and balance both over €10M',
           why: 'That is the threshold of a medium-sized enterprise. Small and micro companies are generally outside the act.',
         },
@@ -666,7 +666,7 @@ export default {
         },
         {
           q: 'The CFO says: “Our Dutch subsidiary has 48 employees, so we are not covered.” The company belongs to a German group with 600 employees. What do you say?',
-          options: ['Have it checked: linked companies often count too', 'Right, because the German group falls under German law', 'Wrong, because 48 is already above the threshold of 25', 'Right, only the Dutch subsidiary counts for the act'],
+          options: ['Have it checked: linked companies often count too', 'Right, because the German group falls under German law', 'Wrong, because 48 is already above the threshold of 25', 'Right, for the act the Dutch subsidiary counts on its own'],
           answer: 'Have it checked: linked companies often count too',
           why: 'For size, the act follows the European SME definition, in which linked and partner companies often count. Then the subsidiary may still be above the threshold.',
         },
@@ -715,8 +715,8 @@ export default {
       said: 'What the managing director says: “I have to sign for this? Then I want an overview every quarter of where we stand.”',
       recall: [
         {
-          q: 'What does “appropriate” mean in the duty of care?',
-          options: ['Exactly the same measures as a bank or energy company', 'Everything technically possible, whatever the cost', 'Whatever the IT supplier offers in its standard package', 'In proportion to the risk, the size and the cost'],
+          q: 'The duty of care demands “appropriate” measures. The director of a mid-sized plant asks what that means for him. What do you say?',
+          options: ['The same measures as a bank or energy company takes', 'What is technically possible, whatever the cost', 'Whatever the IT supplier offers in its standard package', 'In proportion to the risk, the size and the cost'],
           answer: 'In proportion to the risk, the size and the cost',
           why: 'Proportionality is in the law: a mid-sized plant does not have to do what a bank does, but must manage its own risks.',
         },
@@ -729,15 +729,15 @@ export default {
           why: '1.4% of €600 million = €8.4 million. That is more than €7 million, so the maximum is €8.4 million.',
         },
         {
-          q: 'What must the board do itself under the act?',
-          options: ['Approve, oversee and take training itself', 'Run a monthly phishing test on all staff itself', 'Only approve the IT supplier’s yearly invoice', 'Personally report every incident to the NCSC'],
-          answer: 'Approve, oversee and take training itself',
+          q: 'A board member asks what the act demands of himself in cybersecurity, besides what the IT department does. What do you say?',
+          options: ['Approve, oversee and take training himself', 'Run a monthly phishing test on staff himself', 'Approve and sign the IT supplier’s annual accounts', 'Personally report the incidents to the NCSC'],
+          answer: 'Approve, oversee and take training himself',
           why: 'The board does not have to do the work itself, but must approve it, monitor it and understand it.',
         },
         {
-          q: 'Which measure falls under supply chain security?',
-          options: ['Laying a second fibre to the data centre in case the first one breaks', 'Rules for the builder’s remote access', 'Making the director’s password longer', 'Installing sprinklers in the server room'],
-          answer: 'Rules for the builder’s remote access',
+          q: 'You go through the duty of care with the management of a plant. Which of these measures falls under supply chain security?',
+          options: ['Placing an extra firewall between office and plant', 'Rules for the machine builder’s remote access', 'Making the director’s password longer', 'Fitting a burglar alarm on the plant’s server room'],
+          answer: 'Rules for the machine builder’s remote access',
           why: 'Supply chain security is about the risks from suppliers and service providers, such as their access to your systems.',
         },
       ],
@@ -784,8 +784,8 @@ export default {
       said: 'What the crisis manager says: “The investigation is still running, but the 24-hour report goes out now. We can add to it later.”',
       recall: [
         {
-          q: 'What belongs in the early warning within 24 hours?',
-          options: ['Suspected malice and possible cross-border impact', 'The full cause and all measures taken', 'An overview of the costs and the damage so far, for the insurer and the bank', 'The names of the employees who caused the incident'],
+          q: 'You are writing the early warning that must reach the NCSC within 24 hours. What belongs in it, and what does not yet?',
+          options: ['Suspected malice and possible cross-border impact', 'The full cause and the measures taken', 'An overview of the costs and damage so far, for the insurer and the bank', 'The names of the employees who caused the incident'],
           answer: 'Suspected malice and possible cross-border impact',
           why: 'The first report is short and quick. The assessment follows after 72 hours, the cause in the final report.',
         },
@@ -798,14 +798,14 @@ export default {
           why: 'From Thursday 15:00 to Saturday 09:00 is 24 + 18 = 42 hours; 72 − 42 = 30 hours.',
         },
         {
-          q: 'When does the clock of the reporting obligation start?',
+          q: 'Ransomware was found on Friday evening and the investigation is still running. When does the clock of the reporting obligation start?',
           options: ['When the investigation into the cause is completely finished', 'On becoming aware of a significant incident', 'When the regulator asks you for information', 'On the first working day after the incident'],
           answer: 'On becoming aware of a significant incident',
           why: 'Waiting until you know everything is not allowed. So the “significant or not” decision must be possible quickly.',
         },
         {
           q: 'In a ransomware attack, staff data was stolen too. What must happen besides the report under the Dutch Cybersecurity Act?',
-          options: ['Nothing, because one report to the NCSC covers everything', 'Only a message to the affected employees, once the investigation has been completed', 'Report to the Dutch Data Protection Authority', 'A report to the Chamber of Commerce within a week'],
+          options: ['Nothing, because one report to the NCSC covers the whole situation', 'A message to the affected employees, once the investigation has been completed', 'Report to the Dutch Data Protection Authority', 'A report to the Chamber of Commerce within a week'],
           answer: 'Report to the Dutch Data Protection Authority',
           why: 'The GDPR has its own reporting obligation for personal data breaches. It runs alongside the reporting obligation of the Dutch Cybersecurity Act.',
         },
@@ -859,7 +859,7 @@ export default {
         },
         {
           q: 'Which action belongs to containment?',
-          options: ['Holding a review with everyone involved', 'Making a paper contact list for next time', 'Closing the connection between office and plant', 'Buying new antivirus software for all PCs next year'],
+          options: ['Holding a review with those involved', 'Making a paper contact list for next time', 'Closing the connection between office and plant', 'Buying new antivirus software for the PCs next year'],
           answer: 'Closing the connection between office and plant',
           why: 'Containment stops the spread. The contact list belongs to preparation, the review to the end.',
         },
@@ -873,7 +873,7 @@ export default {
         },
         {
           q: 'Why don’t you just switch off an infected PC?',
-          options: ['Because the PC will not start again afterwards', 'Because the ransomware then encrypts further at once', 'Because switching off is banned under the reporting obligation', 'Because traces in memory are then lost'],
+          options: ['Because the PC will not start again afterwards', 'Because the infected PC can then no longer be restored from backup', 'Because switching off takes down the plant network', 'Because traces in memory are then lost'],
           answer: 'Because traces in memory are then lost',
           why: 'Memory holds traces of the attack that investigators need. Disconnecting from the network stops the spread without wiping those traces.',
         },
@@ -901,7 +901,7 @@ export default {
       pre: [
         {
           q: 'In March 2019 aluminium company Norsk Hydro was hit by ransomware. What did the company do?',
-          options: ['It paid the ransom and had everything back within a day', 'No ransom, manual work where possible, open communication', 'It closed every plant until all the systems fully worked again weeks later', 'It kept the attack secret from customers and press for months'],
+          options: ['It paid the ransom and was back to normal within a day', 'No ransom, manual work where possible, open communication', 'It closed the plants until the systems worked again weeks later', 'It kept the attack secret from customers and press for months'],
           answer: 'No ransom, manual work where possible, open communication',
           why: 'Hydro isolated its plants, switched to manual work where possible, restored from backups and kept press and investors informed daily.',
         },
@@ -921,7 +921,7 @@ export default {
       recall: [
         {
           q: 'Why should the crisis team’s contact list also be on paper?',
-          options: ['Because the insurer always makes it a condition of the cyber policy', 'Because paper is easier to secure than a file', 'Because email and Teams may be down or read by the attacker', 'Because the law bans digital contact lists'],
+          options: ['Because the insurer makes it a condition of the cyber policy', 'Because paper is easier to secure than a file', 'Because email and Teams may be down or read by the attacker', 'Because the law bans digital contact lists'],
           answer: 'Because email and Teams may be down or read by the attacker',
           why: 'In a big attack your own systems cannot be trusted. A paper list and a channel outside your network still work then.',
         },
@@ -934,14 +934,14 @@ export default {
           why: '250 × 0.30 = 75 pieces lost per hour; 4 × 5 × 16 = 320 hours; 75 × 320 = 24,000 pieces.',
         },
         {
-          q: 'What is a tabletop exercise?',
-          options: ['A training for operators on recognising phishing', 'Having an outside hacking firm carry out a real attack', 'A test in which all the backups are restored to a separate test server', 'Talking a scenario through at a table, without touching systems'],
-          answer: 'Talking a scenario through at a table, without touching systems',
+          q: 'Management wants to test the incident plan without putting production at risk. Which exercise fits?',
+          options: ['A training in which operators learn how to carry out the incident plan', 'Having an outside firm carry out a real attack', 'A restore exercise in which the backups are brought back on a test server', 'A tabletop exercise: talking a scenario through at a table without touching systems'],
+          answer: 'A tabletop exercise: talking a scenario through at a table without touching systems',
           why: 'Such an exercise shows where the plan falters, who does not know what and which decisions are hard, with no risk to production.',
         },
         {
           q: 'What does the Norsk Hydro case teach about communication in an incident?',
-          options: ['Open, frequent updates kept customers’ and investors’ trust', 'Only informing the regulator, nobody else', 'Staying silent until everything is restored prevents customer panic', 'Communication is best left entirely to the insurer and its own crisis lawyers'],
+          options: ['Open, frequent updates kept customers’ and investors’ trust', 'Waiting to communicate until the incident is resolved', 'Staying silent until the systems are restored prevents customer panic', 'Communication is best left to the insurer and its own crisis lawyers'],
           answer: 'Open, frequent updates kept customers’ and investors’ trust',
           why: 'Hydro gave daily updates from day one. It is often cited as an example of how to do it.',
         },
@@ -969,7 +969,7 @@ export default {
       pre: [
         {
           q: 'How did the NotPetya malware reach its first victims in June 2017?',
-          options: ['Through an infected USB stick at a shipping company', 'Through a phishing email with a fake invoice attached', 'Through an update of Ukrainian accounting software', 'Through a flaw in the Wi-Fi of port offices'],
+          options: ['Through an infected USB stick at a shipping company', 'Through a phishing email with the NotPetya malware attached', 'Through an update of Ukrainian accounting software', 'Through a hacked firewall at the first victims'],
           answer: 'Through an update of Ukrainian accounting software',
           why: 'Attackers hijacked the update mechanism of M.E.Doc, tax software many companies in Ukraine used. After that it spread by itself.',
         },
@@ -990,9 +990,9 @@ export default {
       said: 'What the forensic investigator says: “Don’t reinstall before we have a copy. And reset all admin passwords first, or they will be back tomorrow.”',
       recall: [
         {
-          q: 'What does EDR do?',
-          options: ['It makes a backup of every server each night', 'It blocks traffic between zones with fixed rules', 'It collects logs from all systems in one central place for analysis', 'It watches PCs and servers and can isolate them'],
-          answer: 'It watches PCs and servers and can isolate them',
+          q: 'An infected PC in the plant must be cut off from the network within a minute, without anyone walking over. Which tool does that?',
+          options: ['A backup system that copies the servers overnight', 'A firewall that blocks traffic between zones with fixed rules', 'A SIEM that collects the systems’ logs in one place', 'EDR, which watches PCs and servers and can isolate them'],
+          answer: 'EDR, which watches PCs and servers and can isolate them',
           why: 'EDR runs on the machine itself. A SIEM collects logs centrally; a firewall controls traffic between zones.',
         },
         {
@@ -1010,8 +1010,8 @@ export default {
           why: 'As long as the flaw or the stolen passwords work, the attacker comes back into your clean systems.',
         },
         {
-          q: 'Why did paying the ransom not help with NotPetya?',
-          options: ['Because the police took the payment page offline almost at once', 'Because it was a wiper that destroyed the data', 'Because the ransom was too high for most companies', 'Because only companies in Ukraine were allowed to pay'],
+          q: 'A company considers paying the ransom during NotPetya to get its data back. Why did that not help?',
+          options: ['Because the police took the attackers’ payment page offline almost at once', 'Because it was a wiper that destroyed the data', 'Because the ransom was too high for most companies', 'Because companies outside Ukraine were not allowed to pay'],
           answer: 'Because it was a wiper that destroyed the data',
           why: 'NotPetya pretended to be ransomware, but there was no working way to get the data back. Only reinstalling and backups helped.',
         },
@@ -1039,7 +1039,7 @@ export default {
       pre: [
         {
           q: 'After a ransomware attack the way in has been closed. In what order do you restore systems?',
-          options: ['Email first, so everyone can communicate again with each other', 'Management’s systems first, then the rest', 'Everything at once, so nobody has to wait', 'Network and login first, then by value'],
+          options: ['Email first, so people can talk to customers again', 'Management’s systems first, then the rest', 'In the order in which they failed, so nobody has to wait', 'Network and login first, then by value'],
           answer: 'Network and login first, then by value',
           why: 'Without network and login system nothing works. After that, first what hits the customer and the bottleneck most.',
         },
@@ -1060,8 +1060,8 @@ export default {
       said: 'What the plant manager says in the review: “We’re not looking for someone to blame. We’re looking for why it could happen, and who takes which action.”',
       recall: [
         {
-          q: 'Why do you hold a review without blame?',
-          options: ['So people say honestly what happened and you find the system cause', 'So nobody has to spend time on it', 'So the insurer pays out faster', 'So you don’t have to report the review to the NCSC or the regulator'],
+          q: 'After an incident the director wants to know who made the mistake. Why do you argue for a review without blame?',
+          options: ['So people say honestly what happened and you find the system cause', 'So the review takes less time and is finished sooner', 'So the insurer pays out faster after the incident', 'So you do not have to report the review to the NCSC'],
           answer: 'So people say honestly what happened and you find the system cause',
           why: 'Whoever expects punishment keeps things back. Without blame the real causes surface, such as missing processes.',
         },
@@ -1075,13 +1075,13 @@ export default {
         },
         {
           q: 'Why do you compare PLC programs with a known good version before restarting a line after an attack?',
-          options: ['Because PLCs always lose their program after a stop', 'Because the attacker may have changed logic or recipes', 'Because the machine builder demands it by contract at every restart', 'Because the program otherwise no longer fits the new servers'],
+          options: ['Because PLCs may lose their program after a stop', 'Because the attacker may have changed logic or recipes', 'Because the machine builder demands it by contract at a restart', 'Because the program otherwise no longer fits the new servers'],
           answer: 'Because the attacker may have changed logic or recipes',
           why: 'That is integrity: a modified program can cause scrap, damage or danger, even if everything seems to run normally.',
         },
         {
-          q: 'What does the case of Mondelez against insurer Zurich after NotPetya teach?',
-          options: ['That cyber insurance always pays for everything', 'That insurers never bring up war', 'That you must know your policy’s exclusions', 'That insurance takes over the reporting obligation from the company'],
+          q: 'After NotPetya, Mondelez took its insurer Zurich to court. What is the lesson for your own cyber policy?',
+          options: ['That cyber insurance covers the damage in full', 'That insurers do not invoke a war exclusion for ransomware', 'That you must know your policy’s exclusions', 'That insurance takes over the reporting obligation from the company'],
           answer: 'That you must know your policy’s exclusions',
           why: 'Zurich invoked an exclusion for acts of war; the case was only settled in 2022. Insurance is only worth something if you know what it excludes.',
         },

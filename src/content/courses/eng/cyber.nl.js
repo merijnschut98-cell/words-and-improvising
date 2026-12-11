@@ -48,7 +48,7 @@ export default {
         },
         {
           q: 'Waarom staat in OT integriteit vaak naast beschikbaarheid bovenaan?',
-          options: ['Omdat recepten in OT bijna nooit geheim zijn voor concurrenten of anderen', 'Omdat OT-systemen geen wachtwoorden kunnen gebruiken', 'Omdat de wet integriteitscontroles in elke fabriek voorschrijft', 'Omdat een verkeerde instelling product of mensen schaadt'],
+          options: ['Omdat vertrouwelijkheid in OT onbelangrijk wordt zodra het OT-netwerk apart staat', 'Omdat integriteit het makkelijkst te meten is met de bestaande monitoring', 'Omdat de wet integriteitscontroles op OT-systemen voorschrijft', 'Omdat een verkeerde instelling product of mensen schaadt'],
           answer: 'Omdat een verkeerde instelling product of mensen schaadt',
           why: 'Een verkeerd setpoint (instelwaarde) of een aangepast PLC-programma geeft afkeur, schade of onveilige situaties, vaak zonder dat iemand het meteen ziet.',
         },
@@ -96,7 +96,7 @@ export default {
       recall: [
         {
           q: 'Wat maakt spear-phishing anders dan gewone phishing?',
-          options: ['Het wordt naar duizenden willekeurige adressen tegelijk gestuurd', 'Het komt altijd via de telefoon in plaats van via mail', 'Het is gericht op één persoon, met vooraf verzamelde kennis', 'Het bevat nooit een link of een bijlage, alleen tekst'],
+          options: ['Het wordt in grote aantallen verstuurd, met een algemene aanhef', 'Het komt via een telefoongesprek in plaats van via een mail', 'Het is gericht op één persoon, met vooraf verzamelde kennis', 'Het bevat een bijlage met malware in plaats van een link naar een nepsite'],
           answer: 'Het is gericht op één persoon, met vooraf verzamelde kennis',
           why: 'Spear-phishing is maatwerk: de aanvaller kent je functie, je leveranciers of je collega’s, en daardoor lijkt het echt.',
         },
@@ -110,14 +110,14 @@ export default {
         },
         {
           q: 'Wat is de beste vaste maatregel tegen CEO-fraude met een gewijzigd rekeningnummer?',
-          options: ['Alle mails van buiten met een rode waarschuwing markeren', 'Een sterker wachtwoord en een extra inlogstap voor de mailbox van de financiële afdeling', 'Een nieuwe virusscanner op alle pc’s van de financiële afdeling', 'Terugbellen op een bekend nummer, plus twee handtekeningen'],
+          options: ['Externe mails met een rode waarschuwingsbanner markeren', 'Een sterker wachtwoord en een extra inlogstap voor de mailbox van de financiële afdeling', 'Een nieuwe virusscanner die CEO-fraudemails herkent', 'Terugbellen op een bekend nummer, plus twee handtekeningen'],
           answer: 'Terugbellen op een bekend nummer, plus twee handtekeningen',
           why: 'CEO-fraude misbruikt vertrouwen, niet techniek. Een vaste controle via een ander kanaal haalt de truc onderuit.',
         },
         {
           q: 'Je hebt op een link geklikt en je wachtwoord ingevuld. Daarna twijfel je. Wat doe je?',
-          options: ['Meteen melden bij IT', 'Afwachten: als er iets mis is, merkt IT het vanzelf', 'Zelf meteen je wachtwoord wijzigen en er verder niets over zeggen', 'De mail verwijderen, zodat niemand anders erop klikt'],
-          answer: 'Meteen melden bij IT',
+          options: ['Meteen melden bij IT, ook als je het niet zeker weet', 'Eerst afwachten of er iets verdachts gebeurt met je account', 'Zelf meteen je wachtwoord wijzigen en er verder niets over zeggen', 'De mail verwijderen, zodat collega’s er niet op klikken'],
+          answer: 'Meteen melden bij IT, ook als je het niet zeker weet',
           why: 'Elke minuut telt. IT kan je sessies afsluiten, inlogpogingen nakijken en collega’s waarschuwen. Zelf wijzigen laat de rest open.',
         },
       ],
@@ -143,7 +143,7 @@ export default {
       pre: [
         {
           q: 'Welke vorm van tweestapsverificatie is het moeilijkst te omzeilen met een nagemaakte inlogpagina?',
-          options: ['Een code die je per sms ontvangt', 'Een pushmelding die je op je telefoon goedkeurt', 'Een fysieke beveiligingssleutel of passkey', 'Een vaste beveiligingsvraag over je eerste huisdier'],
+          options: ['Een code die je per sms ontvangt en op de inlogpagina invult', 'Een pushmelding die je op je telefoon goedkeurt', 'Een fysieke beveiligingssleutel of passkey', 'Een extra wachtwoord dat je naast je gewone wachtwoord invult'],
           answer: 'Een fysieke beveiligingssleutel of passkey',
           why: 'Een sleutel of passkey (FIDO2) is gekoppeld aan het echte webadres. Een nepsite krijgt er niets bruikbaars uit. Sms-codes en pushmeldingen kun je wel aan een oplichter doorgeven.',
         },
@@ -164,9 +164,9 @@ export default {
       said: 'Wat de IT-manager zegt: “Sms-codes waren een begin. Voor beheerders en de VPN gaan we naar sleutels.”',
       recall: [
         {
-          q: 'Wat is credential stuffing?',
-          options: ['Een wachtwoord met veel speciale tekens en hoofdletters', 'Een wachtwoord dat elke negentig dagen door iedereen moet worden gewijzigd', 'Het delen van één account door een heel team operators', 'Automatisch gelekte logins van andere sites proberen'],
-          answer: 'Automatisch gelekte logins van andere sites proberen',
+          q: 'Een aanvaller probeert automatisch een lijst gelekte logins van een andere website op jullie portaal. Hoe heet dit?',
+          options: ['Brute force: één account op het portaal met willekeurige wachtwoorden bestoken', 'Wachtwoordveroudering: gebruikers van het portaal moeten het om de negentig dagen wijzigen', 'Accountdeling: een team operators dat via het portaal op één account inlogt', 'Credential stuffing: gelekte logins van elders automatisch proberen'],
+          answer: 'Credential stuffing: gelekte logins van elders automatisch proberen',
           why: 'Aanvallers gebruiken lijsten met gelekte inloggegevens. Wie zijn wachtwoord hergebruikt, is dan ook elders binnen.',
         },
         {
@@ -179,13 +179,13 @@ export default {
         },
         {
           q: 'Een medewerker vult zijn gegevens in op een perfect nagemaakte inlogpagina. Welke MFA voorkomt dan nog dat de aanvaller binnenkomt?',
-          options: ['Een sleutel of passkey, gekoppeld aan het echte webadres', 'Een pushmelding, want hij moet zelf op goedkeuren drukken', 'Een sms-code, want die komt alleen op zijn eigen telefoon', 'Geen van alle: met het juiste wachtwoord komt de aanvaller altijd binnen'],
+          options: ['Een sleutel of passkey, gekoppeld aan het echte webadres', 'Een pushmelding, want hij moet zelf op goedkeuren drukken', 'Een sms-code, want die komt op zijn eigen telefoon', 'Geen van de drie: met het juiste wachtwoord komt een aanvaller binnen'],
           answer: 'Een sleutel of passkey, gekoppeld aan het echte webadres',
           why: 'Een sms-code of push kan de medewerker aan de nepsite doorgeven of goedkeuren. Een FIDO2-sleutel controleert het webadres zelf.',
         },
         {
           q: 'Een operator krijgt om 2 uur ’s nachts vijftien inlogmeldingen op zijn telefoon die hij niet zelf aanvroeg. Wat is er waarschijnlijk aan de hand?',
-          options: ['Een storing in de app, die vanzelf weer overgaat', 'Een aanvaller met zijn wachtwoord die op MFA-moeheid gokt', 'Een collega van de nachtdienst die zijn account leent', 'Een update van het inlogsysteem die opnieuw moet koppelen'],
+          options: ['Een storing bij de meldingen op zijn telefoon die vanzelf overgaat', 'Een aanvaller met zijn wachtwoord die op MFA-moeheid gokt', 'Een collega van de nachtdienst die zijn account leent', 'Een update van het inlogsysteem waardoor hij zijn telefoon opnieuw moet koppelen'],
           answer: 'Een aanvaller met zijn wachtwoord die op MFA-moeheid gokt',
           why: 'Wie meldingen krijgt die hij niet aanvroeg, heeft een gelekt wachtwoord. Niet goedkeuren, melden, en het wachtwoord laten resetten.',
         },
@@ -213,7 +213,7 @@ export default {
       pre: [
         {
           q: 'Een procesengineer leest zijn mail en surft met hetzelfde account waarmee hij ook servers beheert. Wat is het grootste risico?',
-          options: ['Zijn mailbox loopt sneller vol door de beheertaken', 'Er is geen risico, zolang zijn wachtwoord lang genoeg is', 'Zijn pc wordt merkbaar trager door de extra rechten', 'Eén phishingmail geeft de aanvaller meteen beheerrechten'],
+          options: ['Zijn beheeraccount krijgt door de mail extra spam te verwerken', 'Het risico is klein zolang zijn wachtwoord lang genoeg is', 'Zijn pc wordt trager door de extra rechten', 'Eén phishingmail geeft de aanvaller meteen beheerrechten'],
           answer: 'Eén phishingmail geeft de aanvaller meteen beheerrechten',
           why: 'Malware draait met de rechten van wie klikt. Met een apart beheerdersaccount voor beheerwerk raakt een klik in de mail alleen een gewoon account.',
         },
@@ -234,9 +234,9 @@ export default {
       said: 'Wat de OT-engineer zegt: “Die machinebouwer heeft nog steeds een account van de inbedrijfstelling in 2019. Niemand weet wie dat wachtwoord kent.”',
       recall: [
         {
-          q: 'Wat is rechtenophoping?',
-          options: ['Oude rechten die blijven staan bij elke functiewissel', 'Een account dat na drie foute pogingen geblokkeerd raakt', 'Te veel mensen met precies dezelfde rol in één afdeling', 'Een wachtwoord dat op meerdere systemen tegelijk werkt'],
-          answer: 'Oude rechten die blijven staan bij elke functiewissel',
+          q: 'Een operator is in vier jaar van de lijn naar planning en daarna naar onderhoud gegaan en kan nog steeds in alle drie de systemen. Hoe heet dit?',
+          options: ['Rechtenophoping: oude rechten blijven bij een functiewissel staan', 'Accountvergrendeling: het account raakt na foute pogingen geblokkeerd', 'Rolduplicatie: te veel mensen met dezelfde rol in één afdeling', 'Wachtwoordhergebruik: één wachtwoord dat op meerdere systemen werkt'],
+          answer: 'Rechtenophoping: oude rechten blijven bij een functiewissel staan',
           why: 'Wie van functie wisselt, krijgt nieuwe rechten maar houdt vaak de oude. Na jaren kan zo iemand overal bij.',
         },
         {
@@ -248,14 +248,14 @@ export default {
           why: '40 − 6 = 34 accounts kunnen weg; 34 / 40 = 0,85, dus 85%.',
         },
         {
-          q: 'Wanneer moet het account van een vertrekkende medewerker worden afgesloten?',
-          options: ['Bij de eerstvolgende jaarlijkse toegangsreview van het systeem', 'Op zijn laatste werkdag, automatisch vanuit het HR-proces', 'Zodra zijn leidinggevende er een ticket voor aanmaakt', 'Na drie maanden, voor het geval hij nog vragen krijgt van collega’s'],
+          q: 'Een operator gaat na twintig jaar met pensioen. Wanneer sluit je zijn account af en wie zorgt daarvoor?',
+          options: ['Bij de eerstvolgende jaarlijkse toegangsreview van het systeem', 'Op zijn laatste werkdag, automatisch vanuit het HR-proces', 'Zodra de beheerder van het systeem er tijd voor heeft', 'Na drie maanden, als zijn account niet meer wordt gebruikt'],
           answer: 'Op zijn laatste werkdag, automatisch vanuit het HR-proces',
           why: 'Elk account dat blijft staan, is een open deur. Koppeling aan HR voorkomt dat het vergeten wordt.',
         },
         {
           q: 'Operators delen één login op de HMI van een lijn. Wat is een werkbaar compromis met minimale rechten?',
-          options: ['Iedereen krijgt een persoonlijk beheerdersaccount op de HMI', 'Het gedeelde account krijgt een langer wachtwoord dat elke maand wordt gewijzigd', 'Gedeeld om te kijken, eigen badge om te wijzigen', 'De HMI krijgt helemaal geen login meer, dan is het eerlijk'],
+          options: ['Iedereen krijgt een persoonlijk beheerdersaccount op de HMI', 'Het gedeelde account krijgt een langer wachtwoord dat maandelijks wordt gewijzigd', 'Gedeeld om te kijken, eigen badge om te wijzigen', 'De HMI krijgt geen login meer, zodat niemand zich buitengesloten voelt'],
           answer: 'Gedeeld om te kijken, eigen badge om te wijzigen',
           why: 'Kijken mag snel en gedeeld. Wie een instelling (setpoint) wijzigt, moet herleidbaar zijn: dat beschermt de integriteit en helpt bij het zoeken naar oorzaken.',
         },
@@ -283,7 +283,7 @@ export default {
       pre: [
         {
           q: 'Een fabriek koopt een nieuwe lijn. Wie is volgens IEC 62443 verantwoordelijk voor de beveiliging ervan?',
-          options: ['Fabriek, integrator en leverancier, ieder voor een eigen deel', 'Alleen de IT-afdeling van de fabriek die het netwerk en de servers beheert', 'Alleen de systeemintegrator die de lijn bouwt en koppelt', 'Alleen de leverancier van de PLC’s en de schermen'],
+          options: ['Fabriek, integrator en leverancier, ieder voor een eigen deel', 'De IT-afdeling van de fabriek, die het netwerk en de servers beheert', 'De systeemintegrator die de lijn bouwt en koppelt, na oplevering ook', 'De leverancier van de PLC’s en de schermen, via zijn productgarantie'],
           answer: 'Fabriek, integrator en leverancier, ieder voor een eigen deel',
           why: 'IEC 62443 verdeelt de taken over drie rollen. De fabriek blijft eigenaar van het risico, maar kan eisen stellen aan de andere twee.',
         },
@@ -302,9 +302,9 @@ export default {
       said: 'Wat de OT-engineer zegt: “Als het niet in de URS staat, krijgen we standaardwachtwoorden en een open usb-poort. Achteraf betalen we meerwerk.”',
       recall: [
         {
-          q: 'Wat is IEC 62443?',
-          options: ['Een Europese wet die fabrieken verplicht om incidenten te melden', 'Een normenreeks voor beveiliging van industriële automatisering', 'Een protocol waarmee PLC’s en schermen met elkaar praten', 'Een certificaat voor de IT-afdeling van een bedrijf'],
-          answer: 'Een normenreeks voor beveiliging van industriële automatisering',
+          q: 'Een inkoper vraagt of IEC 62443 een wet is die jullie fabriek moet naleven. Wat is het juiste antwoord?',
+          options: ['Een Europese wet die fabrieken verplicht om incidenten te melden', 'Nee: een normenreeks voor beveiliging van industriële automatisering', 'Een veiligheidsnorm voor machines en hun beveiligingen', 'Een certificaat dat de IT-afdeling van een bedrijf kan halen'],
+          answer: 'Nee: een normenreeks voor beveiliging van industriële automatisering',
           why: 'IEC 62443 beschrijft eisen voor fabriek, integrator en leverancier. Het is een norm, geen wet; wetten als NIS2 kunnen er wel naar verwijzen.',
         },
         {
@@ -322,9 +322,9 @@ export default {
           why: '2032 − 2020 = 12 jaar zonder gratis updates. Microsoft verkocht betaalde verlenging tot 2023; daarna is alleen afscherming nog over, en daarom zijn zones en firewalls in OT zo belangrijk.',
         },
         {
-          q: 'Wat betekent gelaagde verdediging?',
-          options: ['De beveiliging wordt per jaar een laag strenger gemaakt', 'Eén zeer sterke firewall aan de rand van het netwerk van de fabriek, met niets erachter', 'Elke verdieping van het gebouw krijgt een eigen netwerk', 'Meerdere lagen maatregelen achter elkaar'],
-          answer: 'Meerdere lagen maatregelen achter elkaar',
+          q: 'De directie wil de beveiliging van de fabriek vooral met één sterke firewall regelen. Wat is het bezwaar vanuit gelaagde verdediging?',
+          options: ['De beveiliging moet per jaar een laag strenger worden gemaakt', 'De firewall moet strenger zijn dan de rest van het netwerk', 'Het gebouw hoort per verdieping een eigen netwerk te krijgen', 'Als die ene laag faalt, is er niets meer dat de aanvaller stopt'],
+          answer: 'Als die ene laag faalt, is er niets meer dat de aanvaller stopt',
           why: 'Geen maatregel is perfect. Fysiek, netwerk, accounts, hardening en bewaking samen houden een aanvaller op als één laag faalt.',
         },
       ],
@@ -371,7 +371,7 @@ export default {
       recall: [
         {
           q: 'Wat is volgens IEC 62443-3-2 de eerste stap bij het indelen in zones?',
-          options: ['Een firewall kopen voor elke productielijn', 'Alle PLC’s vervangen door nieuwe modellen', 'Het systeem in scope bepalen en afbakenen', 'De zones overnemen uit de lagen van het Purdue-model'],
+          options: ['Een firewall kopen voor de productielijnen met de meeste PLC’s', 'De PLC’s van de lijn vervangen door nieuwere modellen met beveiliging', 'Het systeem in scope bepalen en afbakenen', 'De zones overnemen uit de lagen van het Purdue-model'],
           answer: 'Het systeem in scope bepalen en afbakenen',
           why: 'Eerst weten wat je bekijkt en waar het ophoudt; daarna de risico’s, en pas dan de zones en conduits.',
         },
@@ -385,7 +385,7 @@ export default {
         },
         {
           q: 'Waarom moeten usb-sticks meetellen bij een zone-indeling?',
-          options: ['Omdat ze de snelheid van het netwerk in de hele zone merkbaar verlagen', 'Omdat ze meer stroom gebruiken dan de PLC’s aankunnen', 'Omdat ze volgens IEC 62443 in elke zone verboden zijn', 'Omdat ze een verbinding naar binnen zijn die op geen tekening staat'],
+          options: ['Omdat ze het netwerk in de zone merkbaar vertragen', 'Omdat ze de PLC’s in de zone van stroom kunnen voorzien', 'Omdat IEC 62443 ze in een zone verbiedt', 'Omdat ze een verbinding naar binnen zijn die op geen tekening staat'],
           answer: 'Omdat ze een verbinding naar binnen zijn die op geen tekening staat',
           why: 'Een usb-stick brengt data en soms malware de zone in, langs alle firewalls. Het is een conduit, dus hij hoort beheerd te worden.',
         },
@@ -419,7 +419,7 @@ export default {
       pre: [
         {
           q: 'Wat is het verschil tussen securitylevel 2 en 3 in IEC 62443?',
-          options: ['SL 3 geldt alleen voor kantoor, SL 2 alleen voor de fabriek', 'SL 3 vraagt dubbel zoveel firewalls als SL 2', 'SL 3 weert aanvallers met OT-kennis en meer middelen', 'SL 3 is alleen bedoeld voor zones zonder enige netwerkverbinding'],
+          options: ['SL 3 is voor zones met een firewall, SL 2 voor zones zonder firewall', 'SL 3 vraagt een tweede firewall en een sterker wachtwoord per zone', 'SL 3 weert aanvallers met OT-kennis en meer middelen', 'SL 3 geldt voor een zone met meer componenten dan SL 2'],
           answer: 'SL 3 weert aanvallers met OT-kennis en meer middelen',
           why: 'De levels lopen op met de kracht van de aanvaller. SL 2 houdt een opzettelijke aanval met eenvoudige middelen tegen, SL 3 een georganiseerde groep met kennis van industriële systemen.',
         },
@@ -440,8 +440,8 @@ export default {
       said: 'Wat de leverancier zegt: “Onze PLC is gecertificeerd voor SL 2.” Wat de OT-engineer terugzegt: “Mooi. En hoe stel ik hem in zodat mijn zone dat ook haalt?”',
       recall: [
         {
-          q: 'Wat betekent het capaciteitsniveau (SL-C) van een component?',
-          options: ['Het niveau dat je zone in de praktijk echt heeft gehaald', 'Het aantal aanvallen dat de component per jaar tegenhoudt', 'Het niveau dat volgt uit de risicobeoordeling van de hele zone', 'Wat de component kan leveren als hij goed is ingesteld'],
+          q: 'Een leverancier noemt het capaciteitsniveau (SL-C) van zijn component. Wat zegt dat getal precies over jouw installatie?',
+          options: ['Het niveau dat jouw zone in de praktijk echt heeft gehaald', 'Het aantal aanvallen dat de component per jaar tegenhoudt', 'Het niveau dat volgt uit de risicobeoordeling van de zone', 'Wat de component kan leveren als hij goed is ingesteld'],
           answer: 'Wat de component kan leveren als hij goed is ingesteld',
           why: 'Capaciteit is wat het product kan. Wat je zone haalt (SL-A) hangt ook af van instellingen en de rest van de zone.',
         },
@@ -454,14 +454,14 @@ export default {
           why: 'Eis 2 (1 tegen 2), eis 5 (2 tegen 3) en eis 6 (1 tegen 2) blijven achter: 3 gaten. De andere vier halen het doel.',
         },
         {
-          q: 'Tegen welke aanvaller beschermt securitylevel 2?',
-          options: ['Een opzettelijke aanvaller met eenvoudige middelen', 'Een staat met ruime middelen en veel geduld', 'Een monteur die per ongeluk de verkeerde laptop aansluit', 'Een groep met diepe kennis van precies deze installatie en zijn zwakke plekken'],
+          q: 'Een inkoper vraagt tegen wat voor aanvaller een zone met securitylevel 2 is ingericht. Wat antwoord je?',
+          options: ['Een opzettelijke aanvaller met eenvoudige middelen', 'Een staat als aanvaller, met ruime middelen en veel geduld', 'Een monteur die per ongeluk de verkeerde laptop aansluit', 'Een groep met diepe kennis van deze installatie en haar zwakke plekken'],
           answer: 'Een opzettelijke aanvaller met eenvoudige middelen',
           why: 'SL 1 is toevallig, SL 2 opzettelijk maar eenvoudig, SL 3 geavanceerd met OT-kennis, SL 4 met ruime middelen.',
         },
         {
           q: 'Een leverancier zegt: “Onze PLC is gecertificeerd voor SL 2, dus jullie zone haalt nu SL 2.” Wat klopt daar niet aan?',
-          options: ['Certificaten voor PLC’s bestaan niet binnen IEC 62443', 'SL-C van een component is niet de SL-A van de zone', 'Een PLC valt helemaal niet onder IEC 62443, alleen het netwerk eromheen', 'SL 2 is te laag voor elke zone in een fabriek'],
+          options: ['PLC’s kunnen onder IEC 62443 niet worden gecertificeerd', 'SL-C van een component is niet de SL-A van de zone', 'Een PLC valt niet onder IEC 62443: de norm gaat over zones en conduits', 'SL 2 is te laag voor een zone in een fabriek'],
           answer: 'SL-C van een component is niet de SL-A van de zone',
           why: 'Het bereikte niveau hangt af van de instellingen, de andere componenten en de conduits van de zone. Een gecertificeerde PLC met standaardwachtwoord haalt het niet.',
         },
@@ -509,9 +509,9 @@ export default {
       said: 'Wat de machinebouwer zegt: “Die patch hebben we nog niet getest op jullie versie. Geef ons twee weken; blokkeer tot die tijd poort 445 vanaf buiten de zone.”',
       recall: [
         {
-          q: 'Wat geeft een CVSS-score aan?',
-          options: ['De ernst van een kwetsbaarheid op een schaal van 0 tot 10', 'Of de leverancier de patch al heeft goedgekeurd', 'Hoe vaak een kwetsbaarheid al is misbruikt in de praktijk', 'Hoeveel apparaten in je fabriek geraakt zijn'],
-          answer: 'De ernst van een kwetsbaarheid op een schaal van 0 tot 10',
+          q: 'Een leverancier meldt een kwetsbaarheid met CVSS 9,8. Wat zegt die score je wel en wat niet?',
+          options: ['De ernst van het lek in het algemeen, niet of het bij jou bereikbaar is', 'Of de leverancier de patch al heeft goedgekeurd voor jouw installatie', 'Hoe vaak het lek al is misbruikt bij andere bedrijven', 'Hoeveel apparaten in jouw fabriek geraakt zijn'],
+          answer: 'De ernst van het lek in het algemeen, niet of het bij jou bereikbaar is',
           why: 'CVSS meet de ernst in het algemeen. Of het lek bij jou bereikbaar is en misbruikt wordt, moet je apart beoordelen, bijvoorbeeld met de KEV-catalogus.',
         },
         {
@@ -524,13 +524,13 @@ export default {
         },
         {
           q: 'Welke inrichting van toegang op afstand voor een machinebouwer is het best?',
-          options: ['Een vast account met een sterk wachtwoord dat altijd openstaat', 'Persoonlijk account met MFA, per sessie vrijgegeven en gelogd', 'Hulpsoftware op de HMI die altijd aanstaat, voor snelle hulp', 'Een 4G-modem in de kast, zodat het fabrieksnetwerk niet geraakt wordt'],
+          options: ['Een vast account met een sterk wachtwoord dat permanent openstaat', 'Persoonlijk account met MFA, per sessie vrijgegeven en gelogd', 'Hulpsoftware op de HMI die permanent aanstaat, voor snelle hulp', 'Een 4G-modem in de kast, zodat het fabrieksnetwerk niet geraakt wordt'],
           answer: 'Persoonlijk account met MFA, per sessie vrijgegeven en gelogd',
           why: 'Zo weet je wie er binnen is, wanneer en wat hij deed, en staat de deur alleen open als het nodig is.',
         },
         {
           q: 'Waarom is de KEV-catalogus van CISA in OT vaak een beter signaal dan alleen de CVSS-score?',
-          options: ['Hij geeft altijd een hogere score dan CVSS voor OT-lekken', 'Hij bevat alleen lekken in Europese producten en systemen', 'Hij laat zien welke lekken aantoonbaar worden misbruikt', 'Hij vervangt de goedkeuring van de leverancier voor een patch'],
+          options: ['Hij geeft een hogere score dan CVSS voor OT-lekken', 'Hij bevat lekken in Europese producten en systemen', 'Hij laat zien welke lekken aantoonbaar worden misbruikt', 'Hij vervangt de goedkeuring van de leverancier voor een patch'],
           answer: 'Hij laat zien welke lekken aantoonbaar worden misbruikt',
           why: 'Met beperkte stops wil je eerst de lekken dichten die aanvallers echt gebruiken. Een hoge score op een onbereikbaar lek kan wachten.',
         },
@@ -558,7 +558,7 @@ export default {
       pre: [
         {
           q: 'Sinds wanneer geldt in Nederland de Cyberbeveiligingswet, de Nederlandse uitwerking van NIS2?',
-          options: ['Sinds 15 augustus 2026', 'Sinds 1 januari 2026, het begin van het jaar', 'Sinds 17 oktober 2024, de Europese deadline', 'Pas vanaf 1 januari 2028'],
+          options: ['Sinds 15 augustus 2026', 'Sinds 1 januari 2026, het begin van het jaar', 'Sinds 17 oktober 2024, de Europese deadline', 'Sinds 1 januari 2028, na een overgangsperiode'],
           answer: 'Sinds 15 augustus 2026',
           why: 'De Europese deadline was 17 oktober 2024, maar Nederland was laat. Volgens het Staatsblad trad de wet op 15 augustus 2026 in werking.',
         },
@@ -577,9 +577,9 @@ export default {
       said: 'Wat de compliance officer zegt: “Dit is geen IT-project. Het bestuur tekent voor de maatregelen en moet zelf een training volgen.”',
       recall: [
         {
-          q: 'Wat is NIS2?',
-          options: ['Een Nederlandse wet die alleen voor energiebedrijven en ziekenhuizen geldt', 'Een EU-richtlijn die landen omzetten in een eigen wet', 'Een internationale norm voor de beveiliging van PLC’s', 'Een certificaat dat bedrijven kunnen halen bij het NCSC'],
-          answer: 'Een EU-richtlijn die landen omzetten in een eigen wet',
+          q: 'Een collega zegt dat NIS2 een Nederlandse wet is voor energiebedrijven en ziekenhuizen. Wat klopt er niet?',
+          options: ['Het is een Nederlandse wet, maar ook voor veel meer sectoren', 'Het is een EU-richtlijn die landen omzetten in een eigen wet', 'Het is een EU-verordening die zonder nationale wet direct geldt', 'Het is een certificaat dat bedrijven kunnen halen bij het NCSC'],
+          answer: 'Het is een EU-richtlijn die landen omzetten in een eigen wet',
           why: 'NIS2 is een Europese richtlijn; de Cyberbeveiligingswet is de Nederlandse omzetting ervan.',
         },
         {
@@ -592,13 +592,13 @@ export default {
         },
         {
           q: 'Wat houdt de registratieplicht in?',
-          options: ['Elk incident binnen 24 uur registreren in een eigen logboek', 'Alle medewerkers met toegang tot OT registreren bij de politie', 'Je inschrijven bij het NCSC met je gegevens en sector', 'Elk jaar een certificaat laten registreren bij de toezichthouder'],
+          options: ['Incidenten binnen 24 uur vastleggen in een eigen logboek', 'Medewerkers met toegang tot OT aanmelden bij het NCSC', 'Je inschrijven bij het NCSC met je gegevens en sector', 'Jaarlijks een certificaat laten registreren bij de toezichthouder'],
           answer: 'Je inschrijven bij het NCSC met je gegevens en sector',
           why: 'Organisaties die onder de wet vallen, schrijven zich in bij het NCSC, zodat overheid en toezichthouder weten wie erbij hoort.',
         },
         {
           q: 'Een toeleverancier valt zelf niet onder de wet, maar zijn klant wel. Wat merkt de toeleverancier waarschijnlijk?',
-          options: ['Niets, want de wet geldt alleen voor organisaties die er zelf onder vallen', 'Een verplichte registratie bij het NCSC via zijn klant', 'Een boete als zijn klant een incident krijgt', 'Vragenlijsten en beveiligingseisen van zijn klant'],
+          options: ['Niets, want de wet geldt voor organisaties die er zelf onder vallen', 'Een verplichte registratie bij het NCSC via zijn klant', 'Een boete als zijn klant een incident krijgt', 'Vragenlijsten en beveiligingseisen van zijn klant'],
           answer: 'Vragenlijsten en beveiligingseisen van zijn klant',
           why: 'De klant moet onder de zorgplicht zijn keten beveiligen, en geeft die eisen door aan zijn leveranciers.',
         },
@@ -626,7 +626,7 @@ export default {
       pre: [
         {
           q: 'Een kunststof spuitgieterij met 120 medewerkers maakt verpakkingen voor de voedingsindustrie. Valt hij zelf onder de Cyberbeveiligingswet?',
-          options: ['Ja, want elk bedrijf vanaf 50 medewerkers valt eronder', 'Waarschijnlijk niet zelf, wel via zijn klanten', 'Ja, want hij levert aan de voedingsindustrie', 'Nee, want kunststof wordt ergens in de wet uitdrukkelijk uitgezonderd'],
+          options: ['Ja, want een bedrijf met meer dan 50 medewerkers valt eronder', 'Waarschijnlijk niet zelf, wel via zijn klanten', 'Ja, want hij levert aan de voedingsindustrie', 'Nee, want kunststof is in de wet uitdrukkelijk uitgezonderd'],
           answer: 'Waarschijnlijk niet zelf, wel via zijn klanten',
           why: 'Omvang alleen is niet genoeg: de sector moet ook in de wet staan. Kunststofproducten staan niet in de lijst van de maakindustrie. Zijn klanten in de voedingssector vallen er wel onder en stellen eisen.',
         },
@@ -645,8 +645,8 @@ export default {
       said: 'Wat de jurist zegt: “Eerst de SBI-code, dan de omvang met het hele concern erbij. Pas dan weten we of we belangrijk, essentieel of geen van beide zijn.”',
       recall: [
         {
-          q: 'Vanaf welke omvang valt een bedrijf in een genoemde sector onder de wet?',
-          options: ['Vanaf 10 medewerkers, ongeacht de omzet en het balanstotaal', 'Vanaf 250 medewerkers, of meer dan €50 miljoen omzet en €43 miljoen balans', 'Vanaf 50 medewerkers, of omzet én balans boven €10 mln', 'Elk bedrijf in de sector, hoe klein ook'],
+          q: 'Een bedrijf zit in een sector die in de wet genoemd wordt. Vanaf welke omvang valt het zelf onder de Cyberbeveiligingswet?',
+          options: ['Vanaf 10 medewerkers, ongeacht omzet en balanstotaal', 'Vanaf 250 medewerkers, of meer dan €50 miljoen omzet en €43 miljoen balans', 'Vanaf 50 medewerkers, of omzet én balans boven €10 mln', 'Een bedrijf in de sector, hoe klein ook'],
           answer: 'Vanaf 50 medewerkers, of omzet én balans boven €10 mln',
           why: 'Dat is de grens van een middelgrote onderneming. Klein en micro vallen in de regel buiten de wet.',
         },
@@ -666,7 +666,7 @@ export default {
         },
         {
           q: 'De CFO zegt: “Onze Nederlandse BV heeft 48 medewerkers, dus we vallen er niet onder.” Het bedrijf hoort bij een Duits concern met 600 medewerkers. Wat zeg je?',
-          options: ['Laat het toetsen: gekoppelde bedrijven tellen vaak mee', 'Klopt, want het Duitse concern valt onder de Duitse wet', 'Klopt niet, want 48 ligt al boven de grens van 25', 'Klopt, alleen de Nederlandse BV telt voor de wet'],
+          options: ['Laat het toetsen: gekoppelde bedrijven tellen vaak mee', 'Klopt, want het Duitse concern valt onder de Duitse wet', 'Klopt niet, want 48 ligt al boven de grens van 25', 'Klopt, voor de wet telt de Nederlandse BV op zichzelf'],
           answer: 'Laat het toetsen: gekoppelde bedrijven tellen vaak mee',
           why: 'Voor de omvang volgt de wet de Europese mkb-definitie, waarin gekoppelde en partnerbedrijven vaak meetellen. Dan kan de BV toch boven de grens komen.',
         },
@@ -715,8 +715,8 @@ export default {
       said: 'Wat de directeur zegt: “Ik moet hiervoor tekenen? Dan wil ik elk kwartaal een overzicht van waar we staan.”',
       recall: [
         {
-          q: 'Wat betekent “passend” in de zorgplicht?',
-          options: ['Precies dezelfde maatregelen als een bank of energiebedrijf', 'Alles wat technisch mogelijk is, ongeacht de kosten', 'Wat de IT-leverancier aanbiedt in zijn standaardpakket', 'In verhouding tot het risico, de omvang en de kosten'],
+          q: 'De zorgplicht eist “passende” maatregelen. De directeur van een middelgrote fabriek vraagt wat dat voor hem betekent. Wat zeg je?',
+          options: ['Dezelfde maatregelen als een bank of energiebedrijf neemt', 'Wat technisch mogelijk is, ongeacht de kosten', 'Wat de IT-leverancier aanbiedt in zijn standaardpakket', 'In verhouding tot het risico, de omvang en de kosten'],
           answer: 'In verhouding tot het risico, de omvang en de kosten',
           why: 'Proportionaliteit staat in de wet: een middelgrote fabriek hoeft niet te doen wat een bank doet, maar moet zijn eigen risico’s wel beheersen.',
         },
@@ -729,15 +729,15 @@ export default {
           why: '1,4% van €600 miljoen = €8,4 miljoen. Dat is meer dan €7 miljoen, dus het maximum is €8,4 miljoen.',
         },
         {
-          q: 'Wat moet het bestuur volgens de wet zelf doen?',
-          options: ['Goedkeuren, toezien en zelf training volgen', 'Elke maand zelf een phishingtest bij alle medewerkers doen', 'Alleen de jaarlijkse rekening van de IT-leverancier goedkeuren', 'Persoonlijk elk incident melden bij het NCSC'],
+          q: 'Een bestuurder vraagt wat de wet van hemzelf vraagt bij cyberbeveiliging, naast wat de IT-afdeling doet. Wat zeg je?',
+          options: ['Goedkeuren, toezien en zelf training volgen', 'Maandelijks zelf een phishingtest doen bij de medewerkers', 'De jaarrekening van de IT-leverancier goedkeuren en ondertekenen', 'Persoonlijk de incidenten melden bij het NCSC'],
           answer: 'Goedkeuren, toezien en zelf training volgen',
           why: 'Het bestuur hoeft het werk niet zelf te doen, maar moet het goedkeuren, bewaken en begrijpen.',
         },
         {
-          q: 'Welke maatregel valt onder ketenbeveiliging?',
-          options: ['Een tweede glasvezel naar het datacenter aanleggen voor als de eerste breekt', 'Eisen aan de toegang op afstand van de bouwer', 'Het wachtwoord van de directeur langer maken', 'Een sprinklerinstallatie in de serverruimte plaatsen'],
-          answer: 'Eisen aan de toegang op afstand van de bouwer',
+          q: 'Je loopt de zorgplicht na met de directie van een fabriek. Welke van deze maatregelen valt onder ketenbeveiliging?',
+          options: ['Een extra firewall plaatsen tussen kantoor en fabriek', 'Eisen aan de toegang op afstand van de machinebouwer', 'Het wachtwoord van de directeur langer maken', 'Een inbraakalarm op de serverruimte van de fabriek plaatsen'],
+          answer: 'Eisen aan de toegang op afstand van de machinebouwer',
           why: 'Ketenbeveiliging gaat over de risico’s van leveranciers en dienstverleners, zoals hun toegang tot je systemen.',
         },
       ],
@@ -784,8 +784,8 @@ export default {
       said: 'Wat de crisismanager zegt: “Het onderzoek loopt nog, maar de 24-uursmelding gaat er nu uit. Aanvullen kan later.”',
       recall: [
         {
-          q: 'Wat hoort in de vroegtijdige waarschuwing binnen 24 uur?',
-          options: ['Vermoeden van kwade opzet en grensoverschrijdende gevolgen', 'De volledige oorzaak en alle genomen maatregelen', 'Een overzicht van de kosten en de schade tot nu toe, voor de verzekeraar en de bank', 'De namen van de medewerkers die het incident veroorzaakten'],
+          q: 'Je schrijft de vroegtijdige waarschuwing die binnen 24 uur naar het NCSC moet. Wat hoort er in, en wat nog niet?',
+          options: ['Vermoeden van kwade opzet en grensoverschrijdende gevolgen', 'De volledige oorzaak en de genomen maatregelen', 'Een overzicht van de kosten en schade tot nu toe, voor de verzekeraar en de bank', 'De namen van de medewerkers die het incident veroorzaakten'],
           answer: 'Vermoeden van kwade opzet en grensoverschrijdende gevolgen',
           why: 'De eerste melding is kort en snel. De inschatting volgt na 72 uur, de oorzaak in het eindrapport.',
         },
@@ -798,14 +798,14 @@ export default {
           why: 'Van donderdag 15:00 tot zaterdag 09:00 is 24 + 18 = 42 uur; 72 − 42 = 30 uur.',
         },
         {
-          q: 'Wanneer begint de klok van de meldplicht te lopen?',
+          q: 'Er is vrijdagavond ransomware gevonden. Het onderzoek loopt nog. Op welk moment begint de klok van de meldplicht te lopen?',
           options: ['Als het onderzoek naar de oorzaak volledig is afgerond', 'Zodra je weet van een significant incident', 'Als de toezichthouder je om informatie vraagt', 'Op de eerste werkdag na het incident'],
           answer: 'Zodra je weet van een significant incident',
           why: 'Wachten tot je alles weet, mag niet. Daarom moet de beslissing “significant of niet” snel genomen kunnen worden.',
         },
         {
           q: 'Bij een ransomware-aanval zijn ook personeelsgegevens buitgemaakt. Wat moet er naast de melding onder de Cyberbeveiligingswet nog gebeuren?',
-          options: ['Niets, want één melding bij het NCSC dekt alles', 'Alleen een bericht aan de getroffen medewerkers, als het onderzoek is afgerond', 'Een datalekmelding bij de Autoriteit Persoonsgegevens', 'Een melding bij de Kamer van Koophandel binnen een week'],
+          options: ['Niets, want één melding bij het NCSC dekt de hele situatie', 'Een bericht aan de getroffen medewerkers, zodra het onderzoek is afgerond', 'Een datalekmelding bij de Autoriteit Persoonsgegevens', 'Een melding bij de Kamer van Koophandel binnen een week'],
           answer: 'Een datalekmelding bij de Autoriteit Persoonsgegevens',
           why: 'De AVG heeft een eigen meldplicht voor datalekken. Die loopt naast de meldplicht van de Cyberbeveiligingswet.',
         },
@@ -859,7 +859,7 @@ export default {
         },
         {
           q: 'Welke actie hoort bij indamming?',
-          options: ['Een evaluatie houden met alle betrokkenen', 'Een contactlijst op papier maken voor de volgende keer', 'De verbinding tussen kantoor en fabriek dichtzetten', 'Een nieuwe virusscanner aanschaffen voor alle pc’s, volgend jaar'],
+          options: ['Een evaluatie houden met de betrokkenen', 'Een contactlijst op papier maken voor de volgende keer', 'De verbinding tussen kantoor en fabriek dichtzetten', 'Een nieuwe virusscanner aanschaffen voor de pc’s, volgend jaar'],
           answer: 'De verbinding tussen kantoor en fabriek dichtzetten',
           why: 'Indamming stopt de verspreiding. De contactlijst hoort bij voorbereiding, de evaluatie bij het einde.',
         },
@@ -873,7 +873,7 @@ export default {
         },
         {
           q: 'Waarom zet je een besmette pc niet gewoon uit?',
-          options: ['Omdat de pc daarna niet meer opstart', 'Omdat de ransomware dan meteen verder versleutelt', 'Omdat uitzetten verboden is volgens de meldplicht', 'Omdat sporen in het geheugen dan verdwijnen'],
+          options: ['Omdat de pc daarna niet meer opstart', 'Omdat de besmette pc dan niet meer te herstellen is vanuit de back-up', 'Omdat uitzetten het netwerk van de fabriek laat uitvallen', 'Omdat sporen in het geheugen dan verdwijnen'],
           answer: 'Omdat sporen in het geheugen dan verdwijnen',
           why: 'Het geheugen bevat sporen van de aanval die onderzoekers nodig hebben. Loskoppelen van het netwerk stopt de verspreiding zonder die sporen te wissen.',
         },
@@ -901,7 +901,7 @@ export default {
       pre: [
         {
           q: 'In maart 2019 werd aluminiumbedrijf Norsk Hydro getroffen door ransomware. Wat deed het bedrijf?',
-          options: ['Het betaalde het losgeld en had binnen een dag alles terug', 'Geen losgeld, handwerk waar het kon, open communicatie', 'Het sloot alle fabrieken tot alle systemen weken later weer helemaal werkten', 'Het hield de aanval maandenlang geheim voor klanten en pers'],
+          options: ['Het betaalde het losgeld en draaide binnen een dag weer als vanouds', 'Geen losgeld, handwerk waar het kon, open communicatie', 'Het sloot de fabrieken tot de systemen weken later weer werkten', 'Het hield de aanval maandenlang geheim voor klanten en pers'],
           answer: 'Geen losgeld, handwerk waar het kon, open communicatie',
           why: 'Hydro isoleerde zijn fabrieken, schakelde waar mogelijk over op handmatig werken, herstelde uit back-ups en hield pers en beleggers dagelijks op de hoogte.',
         },
@@ -921,7 +921,7 @@ export default {
       recall: [
         {
           q: 'Waarom hoort de contactlijst van het crisisteam ook op papier?',
-          options: ['Omdat de verzekeraar dat altijd als voorwaarde in de cyberpolis stelt', 'Omdat papier beter te beveiligen is dan een bestand', 'Omdat mail en Teams plat kunnen liggen of meegelezen worden', 'Omdat de wet digitale contactlijsten verbiedt'],
+          options: ['Omdat de verzekeraar dat als voorwaarde in de cyberpolis stelt', 'Omdat papier beter te beveiligen is dan een bestand', 'Omdat mail en Teams plat kunnen liggen of meegelezen worden', 'Omdat de wet digitale contactlijsten verbiedt'],
           answer: 'Omdat mail en Teams plat kunnen liggen of meegelezen worden',
           why: 'Bij een grote aanval zijn je eigen systemen niet te vertrouwen. Een papieren lijst en een kanaal buiten je netwerk werken dan nog.',
         },
@@ -934,14 +934,14 @@ export default {
           why: '250 × 0,30 = 75 stuks verlies per uur; 4 × 5 × 16 = 320 uur; 75 × 320 = 24.000 stuks.',
         },
         {
-          q: 'Wat is een tabletopoefening?',
-          options: ['Een training voor operators over het herkennen van phishing', 'Een echte aanval laten uitvoeren door een extern hackersbedrijf', 'Een test waarbij alle back-ups worden teruggezet op een aparte testserver', 'Een scenario aan tafel doorpraten, zonder systemen te raken'],
-          answer: 'Een scenario aan tafel doorpraten, zonder systemen te raken',
+          q: 'De directie wil het incidentplan testen, zonder dat de productie risico loopt. Welke oefening past daarbij?',
+          options: ['Een training waarin operators leren hoe ze het incidentplan uitvoeren', 'Een echte aanval laten uitvoeren door een extern bedrijf', 'Een herstelsoefening waarbij de back-ups op een testserver worden teruggezet', 'Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken'],
+          answer: 'Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken',
           why: 'Zo’n oefening laat zien waar het plan hapert, wie wat niet weet en welke beslissingen lastig zijn, zonder risico voor de productie.',
         },
         {
           q: 'Wat leert het geval Norsk Hydro over communicatie bij een incident?',
-          options: ['Open en vaak communiceren hield het vertrouwen vast', 'Alleen de toezichthouder informeren, verder niemand', 'Zwijgen tot alles hersteld is, voorkomt paniek bij klanten', 'Communicatie kun je beter helemaal aan de verzekeraar en zijn advocaten overlaten'],
+          options: ['Open en vaak communiceren hield het vertrouwen vast', 'Wachten met communiceren tot het incident is opgelost', 'Zwijgen tot de systemen zijn hersteld voorkomt paniek bij klanten', 'Communicatie het best aan de verzekeraar en zijn advocaten overlaten'],
           answer: 'Open en vaak communiceren hield het vertrouwen vast',
           why: 'Hydro gaf vanaf dag één dagelijks updates. Dat wordt vaak genoemd als voorbeeld van hoe het moet.',
         },
@@ -969,7 +969,7 @@ export default {
       pre: [
         {
           q: 'Hoe kwam de NotPetya-malware in juni 2017 bij de eerste slachtoffers binnen?',
-          options: ['Via een besmette usb-stick bij een rederij', 'Via een phishingmail met een nepfactuur als bijlage', 'Via een update van Oekraïense boekhoudsoftware', 'Via een lek in de wifi van havenkantoren'],
+          options: ['Via een besmette usb-stick bij een rederij', 'Via een phishingmail met de NotPetya-malware als bijlage', 'Via een update van Oekraïense boekhoudsoftware', 'Via een gehackte firewall bij de eerste slachtoffers'],
           answer: 'Via een update van Oekraïense boekhoudsoftware',
           why: 'Aanvallers kaapten het updatemechanisme van M.E.Doc, belastingsoftware die veel bedrijven in Oekraïne gebruikten. Daarna verspreidde het zich zelf.',
         },
@@ -990,9 +990,9 @@ export default {
       said: 'Wat de forensisch onderzoeker zegt: “Niet herinstalleren voordat wij een kopie hebben. En reset eerst alle beheerderswachtwoorden, anders zijn ze morgen terug.”',
       recall: [
         {
-          q: 'Wat doet EDR?',
-          options: ['Het maakt elke nacht een back-up van alle servers', 'Het blokkeert verkeer tussen zones met vaste regels', 'Het verzamelt logboeken van alle systemen op één centrale plek voor analyse', 'Het bewaakt pc’s en servers en kan ze isoleren'],
-          answer: 'Het bewaakt pc’s en servers en kan ze isoleren',
+          q: 'Een besmette pc in de fabriek moet binnen een minuut worden afgesloten van het netwerk, zonder dat iemand ernaartoe loopt. Welke tool doet dat?',
+          options: ['Een back-upsysteem dat ’s nachts de servers kopieert', 'Een firewall die verkeer tussen zones met vaste regels blokkeert', 'Een SIEM die de logboeken van de systemen op één plek verzamelt', 'EDR, dat pc’s en servers bewaakt en kan isoleren'],
+          answer: 'EDR, dat pc’s en servers bewaakt en kan isoleren',
           why: 'EDR draait op de machine zelf. Een SIEM verzamelt logboeken centraal; een firewall regelt verkeer tussen zones.',
         },
         {
@@ -1010,8 +1010,8 @@ export default {
           why: 'Zolang het lek of de gestolen wachtwoorden bruikbaar zijn, komt de aanvaller terug in je schone systemen.',
         },
         {
-          q: 'Waarom hielp losgeld betalen bij NotPetya niet?',
-          options: ['Omdat de politie de betaalpagina van de aanvallers bijna meteen offline haalde', 'Omdat het een wiper was die data vernietigde', 'Omdat het losgeld te hoog was voor de meeste bedrijven', 'Omdat alleen bedrijven in Oekraïne mochten betalen'],
+          q: 'Een bedrijf overweegt bij NotPetya het losgeld te betalen om de data terug te krijgen. Waarom hielp dat niet?',
+          options: ['Omdat de politie de betaalpagina van de aanvallers bijna meteen offline haalde', 'Omdat het een wiper was die data vernietigde', 'Omdat het losgeld te hoog was voor de meeste bedrijven', 'Omdat bedrijven buiten Oekraïne niet mochten betalen'],
           answer: 'Omdat het een wiper was die data vernietigde',
           why: 'NotPetya deed alsof het ransomware was, maar er bestond geen werkende manier om de data terug te krijgen. Alleen herinstalleren en back-ups hielpen.',
         },
@@ -1039,7 +1039,7 @@ export default {
       pre: [
         {
           q: 'Na een ransomware-aanval is de binnenkomstroute dicht. In welke volgorde zet je systemen terug?',
-          options: ['Eerst de mail, zodat iedereen weer met elkaar en met klanten kan communiceren', 'Eerst de systemen van de directie, dan de rest', 'Alles tegelijk, zodat niemand hoeft te wachten', 'Eerst netwerk en inloggen, dan naar bedrijfsbelang'],
+          options: ['Eerst de mail, zodat mensen weer met klanten kunnen communiceren', 'Eerst de systemen van de directie, dan de rest', 'In de volgorde waarin ze zijn uitgevallen, zodat niemand hoeft te wachten', 'Eerst netwerk en inloggen, dan naar bedrijfsbelang'],
           answer: 'Eerst netwerk en inloggen, dan naar bedrijfsbelang',
           why: 'Zonder netwerk en inlogsysteem werkt niets. Daarna eerst wat de klant en de bottleneck het meest raakt.',
         },
@@ -1060,8 +1060,8 @@ export default {
       said: 'Wat de plantmanager zegt in de evaluatie: “We zoeken geen schuldige. We zoeken waarom het kon, en wie welke actie oppakt.”',
       recall: [
         {
-          q: 'Waarom houd je een evaluatie zonder schuldvraag?',
-          options: ['Zodat mensen eerlijk vertellen wat er gebeurde en je de systeemoorzaak vindt', 'Zodat niemand er tijd aan hoeft te besteden', 'Zodat de verzekeraar sneller uitkeert', 'Zodat je de evaluatie niet hoeft te melden bij het NCSC of de toezichthouder'],
+          q: 'Na een incident wil de directeur weten wie de fout maakte. Waarom pleit je voor een evaluatie zonder schuldvraag?',
+          options: ['Zodat mensen eerlijk vertellen wat er gebeurde en je de systeemoorzaak vindt', 'Zodat het onderzoek minder tijd kost en sneller klaar is', 'Zodat de verzekeraar sneller uitkeert na het incident', 'Zodat je de evaluatie niet hoeft te melden bij het NCSC'],
           answer: 'Zodat mensen eerlijk vertellen wat er gebeurde en je de systeemoorzaak vindt',
           why: 'Wie straf verwacht, verzwijgt dingen. Zonder schuldvraag komen de echte oorzaken boven, zoals ontbrekende processen.',
         },
@@ -1075,13 +1075,13 @@ export default {
         },
         {
           q: 'Waarom vergelijk je PLC-programma’s met een bekende goede versie voordat je een lijn na een aanval opstart?',
-          options: ['Omdat PLC’s na een stilstand altijd hun programma kwijt zijn', 'Omdat de aanvaller logica of recepten veranderd kan hebben', 'Omdat de machinebouwer dat contractueel eist bij elke herstart', 'Omdat het programma anders niet meer past op de nieuwe servers'],
+          options: ['Omdat PLC’s na een stilstand hun programma kwijt kunnen zijn', 'Omdat de aanvaller logica of recepten veranderd kan hebben', 'Omdat de machinebouwer dat contractueel eist bij een herstart', 'Omdat het programma anders niet meer past op de nieuwe servers'],
           answer: 'Omdat de aanvaller logica of recepten veranderd kan hebben',
           why: 'Dat is integriteit: een aangepast programma kan afkeur, schade of gevaar opleveren, ook als alles normaal lijkt te draaien.',
         },
         {
-          q: 'Wat leert de zaak van Mondelez tegen verzekeraar Zurich na NotPetya?',
-          options: ['Dat cyberverzekeringen altijd alles vergoeden', 'Dat verzekeraars nooit over oorlog beginnen', 'Dat je moet weten wat je cyberpolis uitsluit', 'Dat een verzekering de meldplicht van het bedrijf helemaal overneemt'],
+          q: 'Mondelez stapte na NotPetya naar de rechter tegen verzekeraar Zurich. Wat is de les voor je eigen cyberpolis?',
+          options: ['Dat een cyberverzekering de schade volledig vergoedt', 'Dat verzekeraars bij ransomware geen oorlogsuitsluiting inroepen', 'Dat je moet weten wat je cyberpolis uitsluit', 'Dat een verzekering de meldplicht van het bedrijf overneemt'],
           answer: 'Dat je moet weten wat je cyberpolis uitsluit',
           why: 'Zurich beriep zich op een uitsluiting voor oorlogshandelingen; de zaak werd pas in 2022 geschikt. Een verzekering is pas iets waard als je weet wat ze uitsluit.',
         },

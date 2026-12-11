@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'A machine stops because a fuse blew. The technician fits a new fuse and the machine runs again. What has he fixed?',
-          options: ['The symptom; whatever blew the fuse is still there', 'The root cause, because the machine runs again', 'Nothing at all, because the fuse was never the problem', 'The overload, since a new fuse can take more current'],
+          options: ['The symptom; whatever blew the fuse is still there', 'The root cause, because the machine runs again', 'Nothing, because the fuse was not the problem', 'The overload, since a new fuse can take more current'],
           answer: 'The symptom; whatever blew the fuse is still there',
           why: 'The fuse did its job. Something made the machine draw too much current, and that is still there, so the fuse will blow again.',
         },
@@ -36,19 +36,19 @@ export default {
         },
         {
           q: 'What is a root cause?',
-          options: ['The cause the most experienced engineer in the room names', 'The cause that, once removed, stops the problem returning', 'The first thing that went wrong in the whole chain of events', 'The final answer you reach after asking exactly five whys'],
+          options: ['The cause the most experienced engineer in the room names', 'The cause that, once removed, stops the problem returning', 'The first thing that went wrong in the whole chain of events', 'The final answer you reach after asking five whys'],
           answer: 'The cause that, once removed, stops the problem returning',
           why: 'A root cause is defined by what removing it does, not by who names it or how many whys it took.',
         },
         {
           q: 'How do you check a 5-whys chain?',
-          options: ['Count that the chain has exactly five steps, no more and no fewer', 'Ask the operator to sign the chain off as correct', 'Read it backwards with “therefore” between the steps', 'Compare it with the 8D reports from last year'],
+          options: ['Count that the chain has five steps, as the method says', 'Ask the operator to sign the chain off as correct', 'Read it backwards with “therefore” between the steps', 'Compare it with the 8D reports from last year'],
           answer: 'Read it backwards with “therefore” between the steps',
           why: 'The therefore test shows any step that doesn’t follow from the one before.',
         },
         {
           q: 'Why does Toyota call the action a countermeasure rather than a solution?',
-          options: ['It is a step you test and may change', 'Solution is a word reserved for engineers', 'A countermeasure is cheaper than a solution', 'Customers prefer the word in their 8D forms'],
+          options: ['It is a step you test and may change', 'A countermeasure is a temporary stopgap, a solution stays', 'A countermeasure is cheaper than a solution', 'The word solution sounds too uncertain to a customer in an 8D report'],
           answer: 'It is a step you test and may change',
           why: 'The word keeps the team honest: the action is a hypothesis until the problem stays away.',
         },
@@ -79,7 +79,7 @@ export default {
       pre: [
         {
           q: 'Two teams do a 5 whys on the same scrap problem, separately. What usually happens?',
-          options: ['They reach the same root cause, since the method is fixed', 'The team with more engineers finds the true cause', 'Both stop at exactly five whys and agree on the action', 'They end with different chains and different causes'],
+          options: ['They reach the same root cause, since the method is fixed', 'The team with more engineers finds the true cause', 'Both stop at five whys and agree on the action', 'They end with different chains and different causes'],
           answer: 'They end with different chains and different causes',
           why: 'The chain depends on which answer the group picks at each why, and that depends on who is in the room.',
         },
@@ -107,13 +107,13 @@ export default {
         },
         {
           q: 'What is Card’s main criticism of the 5 whys?',
-          options: ['It takes far too long for a busy production team on a normal shift', 'It only works properly when you run it in dedicated software', 'It was designed for hospitals and does not apply to plants at all', 'It follows one chain, while problems often have several causes'],
+          options: ['It takes a lot of time for a busy production team on a normal shift', 'It gives no figures on how much scrap arises per cause', 'It works for problems with people, but not for technical breakdowns', 'It follows one chain, while problems often have several causes'],
           answer: 'It follows one chain, while problems often have several causes',
           why: 'One chain can’t show several contributing causes, and which chain you get depends on who asks.',
         },
         {
           q: 'What is a note on the fishbone?',
-          options: ['A candidate cause that still needs facts', 'A proven cause the team agreed on', 'An action for the next shift to carry out', 'A complaint the customer has sent in'],
+          options: ['A candidate cause that still needs facts', 'A proven cause the team agreed on', 'An action for the next shift to carry out', 'The problem itself, which sits in the head of the fish'],
           answer: 'A candidate cause that still needs facts',
           why: 'The diagram collects possibilities; facts and tests decide which are true.',
         },
@@ -150,7 +150,7 @@ export default {
       pre: [
         {
           q: 'Leaks appear on parts from machining centre 2 (a computer-controlled milling and drilling machine) but not from machining centre 1. Both use the same casting lots. Which theory does this data weaken most?',
-          options: ['A worn drill or tap on centre 2 only', 'Porous castings from the supplier', 'A program change made on centre 2 last month', 'A different coolant mix used on centre 2'],
+          options: ['A worn drill or tap on centre 2', 'Porous castings from the supplier', 'A program change made on centre 2 last month', 'A different coolant mix used on centre 2'],
           answer: 'Porous castings from the supplier',
           why: 'The same castings are fine on centre 1, so a supplier cause must also explain why centre 1 has no leaks.',
         },
@@ -179,7 +179,7 @@ export default {
           why: '400 − 280 = 120 rejects over 7,000 parts = 1.7%, against 28% on cavity 5.',
         },
         {
-          q: 'What must a true cause explain?',
+          q: 'The team has three theories on the board. What must the true cause explain according to the is/is-not table?',
           options: ['The biggest share of the defects', 'What the most experienced engineer has seen before', 'The cost of the problem', 'Every “is” and every “is not” in the table'],
           answer: 'Every “is” and every “is not” in the table',
           why: 'A cause that fits the defects but not where they are absent is not the cause.',
@@ -191,8 +191,8 @@ export default {
           why: 'An even spread means no local cause; look at what every part shares.',
         },
         {
-          q: 'Why ask what changed around the date a problem started?',
-          options: ['Because auditors always want to see a complete timeline of events', 'Because recent changes are usually the cheapest ones to undo', 'Because a problem that starts on a date usually has a trigger', 'Because operators remember recent changes better than old ones'],
+          q: 'A line has suddenly had more scrap since mid-March. Why do you ask what changed around that date?',
+          options: ['Because auditors want to see a complete timeline of events', 'Because recent changes are usually the cheapest ones to undo', 'Because a problem that starts on a date usually has a trigger', 'Because operators remember changes from that date better than older ones'],
           answer: 'Because a problem that starts on a date usually has a trigger',
           why: 'Tools, programs, suppliers, people and maintenance jobs are the usual triggers.',
         },
@@ -223,7 +223,7 @@ export default {
       pre: [
         {
           q: 'A defect used to appear about once a month. After a fix, it has not appeared for 3 weeks. What does that prove?',
-          options: ['That the fix works, because the defect has stayed away since', 'Almost nothing; 3 weeks is shorter than the normal gap', 'That the fix works on day shift but not yet on nights', 'That the defect has moved on to another product family'],
+          options: ['That the fix works, because the defect has stayed away since', 'Almost nothing; 3 weeks is shorter than the normal gap', 'That the fix works partly, since the defect now appears less often', 'That the defect has moved on to another product family'],
           answer: 'Almost nothing; 3 weeks is shorter than the normal gap',
           why: 'With a monthly defect, 3 quiet weeks is what you would often see without any fix.',
         },
@@ -252,19 +252,19 @@ export default {
           why: '2,000 × 0.005 = 10; seeing zero is strong evidence the fix works.',
         },
         {
-          q: 'What is the strongest evidence that you found the root cause?',
+          q: 'A team claims to have found the root cause. Which evidence convinces you most?',
           options: ['You can turn the defect on and off with the cause', 'The defect has stopped since the day the fix went in', 'The most senior engineer in the plant agrees with it', 'The customer has accepted the 8D report without comments'],
           answer: 'You can turn the defect on and off with the cause',
           why: 'On/off control rules out coincidence and other changes made at the same time.',
         },
         {
-          q: 'What is read-across?',
-          options: ['Reading the finished 8D report aloud to the whole team at the board', 'Checking the customer’s complaint data over the past twelve months', 'Applying the fix to similar machines, products and plants', 'Comparing the results of two operators on the same job'],
-          answer: 'Applying the fix to similar machines, products and plants',
+          q: 'The cause of a defect on machine 4 has been removed. Under read-across, what do you do next with machines 5 and 6?',
+          options: ['Read the machine 4 8D report aloud at the board to the operators', 'Check the customer’s complaint data for machines 5 and 6', 'Check whether the same cause is there and apply the fix there too', 'Compare the results of the operators on the three machines'],
+          answer: 'Check whether the same cause is there and apply the fix there too',
           why: 'The same cause often lives on sister equipment and similar designs.',
         },
         {
-          q: 'What is the escape point?',
+          q: 'A defective part reached the customer. In the 8D you speak of the escape point: which point is that?',
           options: ['The process step where the defective part is actually made', 'The last inspection before the parts are shipped to the customer', 'The incoming inspection at the customer’s own plant', 'The point nearest the cause where it should have been caught'],
           answer: 'The point nearest the cause where it should have been caught',
           why: 'Fixing detection there stops the next unknown problem going as far.',
@@ -296,7 +296,7 @@ export default {
       pre: [
         {
           q: 'The monthly report says scratches on profiles are “handling damage”. What is the best first step?',
-          options: ['Order softer gloves for every operator in the plant', 'Go to the line and look at the scratched profiles', 'Ask the shift leaders to write a fuller report next month', 'Add a visual check at packing to stop scratched profiles'],
+          options: ['Order softer gloves for the operators in the plant', 'Go to the line and look at the scratched profiles', 'Ask the shift leaders to write a fuller report next month', 'Add a visual check at packing to stop scratched profiles'],
           answer: 'Go to the line and look at the scratched profiles',
           why: 'A report shows what someone chose to write down. The parts and the place show what actually happens.',
         },
@@ -324,19 +324,19 @@ export default {
         },
         {
           q: 'What does genchi genbutsu mean?',
-          options: ['Write the problem down in full before you start work on it', 'Ask the experts for their opinion before you decide anything', 'Go and see the actual place and part yourself', 'Measure every single part before it is shipped'],
+          options: ['Write the problem down in full before you start work on it', 'Have the experts review the reports before you decide anything', 'Go and see the actual place and part yourself', 'Measure the parts before they are shipped'],
           answer: 'Go and see the actual place and part yourself',
           why: 'You understand a problem by seeing it where it happens, not from a report.',
         },
         {
           q: 'Which question to an operator opens up the most?',
-          options: ['“Can you show me where you first notice it?”', '“Why didn’t you report this problem sooner?”', '“Do you always follow the work instruction?”', '“Who was working on this machine last night?”'],
+          options: ['“Can you show me where you first notice it?”', '“Why didn’t you report this problem sooner?”', '“Has this problem happened here before?”', '“Who was working on this machine last night?”'],
           answer: '“Can you show me where you first notice it?”',
           why: 'An open question about the process invites him to show what he knows; the others sound like blame.',
         },
         {
           q: 'Why stand still at one spot and watch many cycles?',
-          options: ['It shows the operator clearly that you are there to check his work', 'It is a fixed rule in most plant safety procedures for visitors', 'It saves time compared with walking up and down the line', 'Patterns between cycles only show when you watch many in a row'],
+          options: ['It lets the operator see you watch the cycles to check his work', 'It is a fixed rule in most plant safety procedures for visitors', 'It saves time compared with walking up and down the line', 'Patterns between cycles only show when you watch many in a row'],
           answer: 'Patterns between cycles only show when you watch many in a row',
           why: 'One cycle shows what happens once; ten show what varies, and where the waste is.',
         },
@@ -400,13 +400,13 @@ export default {
         },
         {
           q: 'In Toyota Business Practices, what comes before analysing the root cause?',
-          options: ['Choosing the countermeasures and agreeing the budget for each one', 'Standardising the current way of working on every line', 'Training the whole team in all the problem-solving tools first', 'Clarifying the problem, breaking it down and setting a target'],
+          options: ['Choosing the countermeasures and agreeing a budget per measure', 'Standardising the current way of working on the lines', 'Training the team in the problem-solving tools first', 'Clarifying the problem, breaking it down and setting a target'],
           answer: 'Clarifying the problem, breaking it down and setting a target',
           why: 'Steps 1 to 3 make the problem specific enough to analyse.',
         },
         {
           q: 'Why break a big problem down before looking for causes?',
-          options: ['Each small problem has few causes you can test', 'Management wants a separate chart for every department', 'Big problems are nearly always caused by one single machine', 'It spreads the work evenly over the improvement teams'],
+          options: ['Each small problem has few causes you can test', 'Management wants a separate chart for every department', 'A big problem is usually caused by one single machine', 'It spreads the work evenly over the improvement teams'],
           answer: 'Each small problem has few causes you can test',
           why: 'A specific problem at one place has few causes; a plant-wide one mixes dozens.',
         },
@@ -466,13 +466,13 @@ export default {
         },
         {
           q: 'A team sees weekly scrap fall from 5% to 4% the week after a change. Normal weekly scrap ranges from 3.5% to 6%. What is the honest summary?',
-          options: ['Scrap fell by 20%, so the change clearly works and can be rolled out', 'The result is inside normal variation; keep measuring', 'The change made no difference at all to weekly scrap', 'The measurement system must be broken'],
+          options: ['Scrap fell by 20%, so the change clearly works and can be rolled out', 'The result is inside normal variation; keep measuring', 'The change made no difference whatsoever to weekly scrap', 'The measurement system must be wrong, since scrap does not change by itself'],
           answer: 'The result is inside normal variation; keep measuring',
           why: 'A week inside the usual range is not evidence for or against the change.',
         },
         {
-          q: 'On a run chart, what signals a real shift?',
-          options: ['A long run of points on one side of the centre line', 'One single point lying far away from all the other points', 'The last point being the lowest on the whole chart', 'Two points in a row moving in the same direction'],
+          q: 'A team follows weekly scrap on a run chart. Which pattern points to a real shift?',
+          options: ['A long run of points on one side of the centre line', 'One point lying far away from the other points', 'The last point being the lowest on the chart', 'Two points in a row moving in the same direction'],
           answer: 'A long run of points on one side of the centre line',
           why: 'A sustained run, about 8 points as a rule of thumb, is unlikely by chance.',
         },
@@ -510,7 +510,7 @@ export default {
       pre: [
         {
           q: 'An engineer tests temperature with pressure held fixed, then pressure with temperature held fixed. What can this approach miss?',
-          options: ['Nothing at all, as long as each test is done carefully', 'The effect of temperature on its own', 'The total cost of running the trial', 'The best combination, when the two factors interact'],
+          options: ['Nothing, as long as you test the factors one by one and carefully', 'The effect of temperature on its own', 'The effect of pressure on its own', 'The best combination, when the two factors interact'],
           answer: 'The best combination, when the two factors interact',
           why: 'One-factor-at-a-time never tests the corners where both are changed, so it misses interactions: cases where one setting only helps at a certain value of the other.',
         },
@@ -547,14 +547,14 @@ export default {
           why: 'High A averages (240 + 260) / 2 = 250; low A averages (200 + 220) / 2 = 210; 250 − 210 = 40 N.',
         },
         {
-          q: 'What does an interaction between two factors mean?',
-          options: ['Both factors have a large effect of their own on the response', 'The two factors were changed at the same time by mistake', 'The effect of one factor depends on the level of the other', 'The factors cancel each other out completely in every single run'],
-          answer: 'The effect of one factor depends on the level of the other',
+          q: 'A higher temperature helps at low pressure but hurts at high pressure. What kind of effect between the two factors is this?',
+          options: ['Two large main effects that you can simply add up', 'Confounding: the two factors were changed at the same time by mistake', 'An interaction: the effect of one factor depends on the level of the other', 'Noise: the factors offset one another in the runs'],
+          answer: 'An interaction: the effect of one factor depends on the level of the other',
           why: 'On an interaction plot, the lines for the two levels of the other factor are not parallel.',
         },
         {
-          q: 'Why randomise the run order?',
-          options: ['To save time on all the changeovers between the different runs', 'So that drift over time does not look like a factor effect', 'Because the statistics software requires it', 'To make the results come out more statistically significant'],
+          q: 'An engineer wants to run the trial from low to high setting in order. Why do you randomise the run order?',
+          options: ['To save time on the changeovers between the runs', 'So that drift over time does not look like a factor effect', 'Because the statistics software requires it', 'To cut the number of runs without losing information'],
           answer: 'So that drift over time does not look like a factor effect',
           why: 'Warm-up, tool wear and material lots change over time; random order spreads them over all factors.',
         },
@@ -586,7 +586,7 @@ export default {
       pre: [
         {
           q: 'A team changes a setting and writes in its plan: “Expected result: better.” What is missing?',
-          options: ['A prediction you can check: how much better, by when', 'The signature of the plant manager at the bottom of the plan', 'A budget line for the cost of the change', 'A list of everyone who has to be informed'],
+          options: ['A prediction you can check: how much better, by when', 'The signature of the plant manager at the bottom of the plan', 'A budget line for the cost of the change', 'A second countermeasure in case the first one fails'],
           answer: 'A prediction you can check: how much better, by when',
           why: 'Without a concrete prediction you can’t compare the result with anything, so you learn nothing from it.',
         },
@@ -614,7 +614,7 @@ export default {
         },
         {
           q: 'Besides the countermeasure, what belongs in the Plan step?',
-          options: ['The list of people to thank when it is done', 'The final work instruction for every line', 'The audit date for the new standard', 'A prediction of the result you expect'],
+          options: ['The list of people to thank when it is done', 'The final work instruction for the lines', 'The audit date for the new standard', 'A prediction of the result you expect'],
           answer: 'A prediction of the result you expect',
           why: 'The prediction is what you check against; without it there is nothing to learn.',
         },
@@ -656,7 +656,7 @@ export default {
       pre: [
         {
           q: 'An A3 has a strong countermeasure on the right, but the current-condition box on the left says only “performance is poor”. What is wrong?',
-          options: ['The countermeasure should be on the left side of the sheet', 'Nothing is wrong, as long as the countermeasure works in the end', 'The A3 should have been typed, not handwritten', 'Nothing on the left shows the countermeasure fits'],
+          options: ['The countermeasure should be on the left side of the sheet', 'Nothing is wrong, as long as the countermeasure works in the end', 'The countermeasure is too big for an A3 and belongs in a separate project plan', 'Nothing on the left shows the countermeasure fits'],
           answer: 'Nothing on the left shows the countermeasure fits',
           why: 'Every box has to follow from the one before. A vague current condition means the countermeasure rests on an opinion.',
         },
@@ -684,13 +684,13 @@ export default {
         },
         {
           q: 'What does the left side of an A3 correspond to?',
-          options: ['The Plan step: background, current condition, target and analysis', 'The Do step: what the team did on the floor, in the order they did it', 'The Check step: the charts made after the change', 'The Act step: the new standard and who shares it'],
+          options: ['The Plan step: background, current condition, target and analysis', 'The Do step: what the team did on the floor, in the order they did it', 'The Check step: the charts made after the change', 'The Act step: building the countermeasure into the standard'],
           answer: 'The Plan step: background, current condition, target and analysis',
           why: 'The left side understands the problem; the right side proposes countermeasures, plans them and checks the result.',
         },
         {
           q: 'Who writes the A3?',
-          options: ['The consultant, to save the team time and get it right first time', 'The quality department, so it is ready for the audit file', 'The plant manager, once the whole project is finished and closed', 'The owner of the problem, with feedback from those affected'],
+          options: ['The consultant, to save the team time and get it right first time', 'The quality department, so the analysis is written in one style', 'The plant manager, once the whole project is finished and closed', 'The owner of the problem, with feedback from those affected'],
           answer: 'The owner of the problem, with feedback from those affected',
           why: 'Writing it is how the owner learns; nemawashi brings in everyone affected.',
         },
@@ -727,7 +727,7 @@ export default {
       pre: [
         {
           q: 'A customer finds cracked brackets. The supplier sorts all stock at 100% (checks every single part) and ships only good parts. Is the problem solved?',
-          options: ['Yes, the customer now gets only good parts, so the job is done', 'Yes, as long as the sorting is documented and signed off', 'No, the customer is protected but the cause remains', 'No, because 100% sorting is not allowed under automotive rules'],
+          options: ['Yes, the customer now gets good parts, so the job is done', 'Yes, as long as the sorting is documented and signed off', 'No, the customer is protected but the cause remains', 'No, because sorting is not allowed under automotive rules'],
           answer: 'No, the customer is protected but the cause remains',
           why: 'Sorting is containment: it stops bad parts reaching the customer, but the process keeps making them.',
         },
@@ -756,20 +756,20 @@ export default {
           why: '12,000 × 2% = 240 bad parts; 15% escape the sort, so 240 × 0.15 = 36.',
         },
         {
-          q: 'When is D4, the root-cause step, complete?',
+          q: 'The team wants to close D4, the root-cause step. When is that step really complete?',
           options: ['When the whole team agrees on the most likely cause', 'When the operator has signed the new training record', 'When occurrence and escape causes are both proven', 'When the customer stops sending complaints about it'],
           answer: 'When occurrence and escape causes are both proven',
           why: 'A root cause explains why the part was made bad and why it got through, and is proven, not voted on.',
         },
         {
           q: 'A draft 8D names “operator error” as the root cause. What is the strongest follow-up question?',
-          options: ['Which operator was it, and how long has he worked here?', 'Has the operator been retrained and signed the instruction?', 'Was it on night shift, when there is less supervision?', 'Why did the process allow it, and why was it not caught?'],
+          options: ['Which operator was it, and how long has he worked here?', 'Has the operator been retrained and signed the instruction?', 'Has the operator received a warning before for the same mistake?', 'Why did the process allow it, and why was it not caught?'],
           answer: 'Why did the process allow it, and why was it not caught?',
           why: 'Human error is a symptom; the cause is the process design that made the error possible and invisible.',
         },
         {
-          q: 'Why is a 100% sort not a permanent corrective action?',
-          options: ['Customers do not accept sorting at all, in any industry', 'It misses some defects and leaves the cause in place', 'It is too slow for the volumes of a modern line', 'It needs its own separate 8D report to be approved'],
+          q: 'After his complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?',
+          options: ['Customers in automotive do not accept sorting as a measure', 'It misses some defects and leaves the cause in place', 'Sorting is too expensive to keep up for long', 'It needs its own separate 8D report to be approved'],
           answer: 'It misses some defects and leaves the cause in place',
           why: 'Sorting is containment; the process still makes the defect.',
         },
@@ -800,7 +800,7 @@ export default {
       pre: [
         {
           q: 'A team leader’s A3 has a weak analysis. As the reviewer, what helps her most?',
-          options: ['Rewriting the analysis box for her before the steering meeting', 'Asking how she knows the cause, and sending her to check', 'Approving it, because the countermeasure looks sensible', 'Asking the engineering department to take the A3 over'],
+          options: ['Rewriting the analysis for her so the A3 becomes stronger', 'Asking how she knows the cause, and sending her to check', 'Approving it, because the countermeasure looks sensible', 'Asking the engineering department to take the A3 over'],
           answer: 'Asking how she knows the cause, and sending her to check',
           why: 'The A3 develops the person who writes it. Rewriting it for her solves this problem and teaches nothing.',
         },
@@ -830,20 +830,20 @@ export default {
         },
         {
           q: 'An A3’s problem statement reads: “We need a new dryer.” What is wrong with it?',
-          options: ['It should name the dryer supplier and price', 'It names a solution before any analysis', 'It is too short for the background box', 'It should be written by the maintenance department'],
+          options: ['It should name the dryer supplier and price', 'It names a solution before any analysis', 'It is too short for the background box', 'It should be written by the department that maintains the dryer'],
           answer: 'It names a solution before any analysis',
           why: 'A disguised solution skips the analysis; the problem should describe what is seen, with numbers.',
         },
         {
           q: 'An A3 lists nine countermeasures, all started in the same week. What is the main risk?',
-          options: ['The A3 sheet will be far too full to read at a glance', 'The plant manager will reject the total cost of them', 'The team will run out of time for training', 'Nobody can tell which change caused the result'],
+          options: ['The A3 sheet will be far too full to read at a glance', 'The countermeasures together cost too much for the department’s budget', 'The team will run out of time for training', 'Nobody can tell which change caused the result'],
           answer: 'Nobody can tell which change caused the result',
           why: 'Shotgun countermeasures mix their effects; you can’t learn which one worked or keep only that one.',
         },
         {
-          q: 'What is catchball?',
-          options: ['Passing a proposal between levels until both agree', 'A ball game used in training to teach teams A3 thinking', 'Handing the A3 over to the next shift at every shift change', 'Sending an A3 to the customer for approval'],
-          answer: 'Passing a proposal between levels until both agree',
+          q: 'A department head and his team agree an A3 target with each other step by step. What is that way of working called?',
+          options: ['Catchball: passing a proposal between levels until both agree', 'Nemawashi: informing everyone one by one beforehand, before the A3 goes to the meeting', 'Having the department head set a proposal for the team without consultation', 'Having management approve the A3 before it is carried out'],
+          answer: 'Catchball: passing a proposal between levels until both agree',
           why: 'Each level adds what it knows; the agreement that comes out of it holds.',
         },
       ],
@@ -906,13 +906,13 @@ export default {
         },
         {
           q: 'What does research on kaizen events find about their results?',
-          options: ['They always pay back within the first month', 'Organisations rarely sustain the change fully', 'They work only in plants with fewer than 100 people', 'Their results last longer than those of daily kaizen'],
+          options: ['They pay back within the first month', 'Organisations rarely sustain the change fully', 'They work better in plants with fewer than 100 people than in big ones', 'Their results last longer than those of daily kaizen'],
           answer: 'Organisations rarely sustain the change fully',
           why: 'Glover, Farris and Van Aken (2015) found sustaining is rare, and follow-up makes the difference.',
         },
         {
           q: 'For which change is a kaizen event the best fit?',
-          options: ['A loose bolt on one conveyor guide that keeps vibrating out', 'A label printer at packing that jams about once a week', 'A missing hook for one hand tool at a single workstation', 'A new layout for one cell that needs many people at once'],
+          options: ['A loose bolt on one conveyor guide that often vibrates out', 'A label printer at packing that jams about once a week', 'A missing hook for one hand tool at a single workstation', 'A new layout for one cell that needs many people at once'],
           answer: 'A new layout for one cell that needs many people at once',
           why: 'Small problems belong to daily kaizen; an event pays when many hands must work on one area together.',
         },
@@ -971,19 +971,19 @@ export default {
         },
         {
           q: 'Where do you start walking the value stream?',
-          options: ['At shipping, then upstream to the raw material', 'At the raw material store, following the parts', 'At the bottleneck machine, working both ways', 'In the planning office, with the ERP data'],
+          options: ['At shipping, then upstream to the raw material', 'At the raw material store, following the parts', 'At the step with the longest lead time, working both ways', 'In the planning office, with the ERP data'],
           answer: 'At shipping, then upstream to the raw material',
           why: 'Starting at the customer end keeps the map tied to what the customer actually takes.',
         },
         {
           q: 'What does the timeline at the bottom of the map compare?',
-          options: ['Planned output and actual output per shift', 'The cost per step and the selling price', 'Production lead time and processing time', 'Uptime and changeover time for each machine'],
+          options: ['Planned and actual processing time per shift', 'The cost per step and the selling price', 'Production lead time and processing time', 'Uptime and changeover time per machine'],
           answer: 'Production lead time and processing time',
           why: 'It shows how long a part is in the plant against how long it is actually worked on.',
         },
         {
           q: 'What is a value stream map mainly for?',
-          options: ['Documenting every process in the plant for the auditor', 'Deciding which improvements to make first', 'Calculating the cost price of each product', 'Showing the plant layout to new employees on their first day'],
+          options: ['Documenting the processes in the plant for the auditor', 'Deciding which improvements to make first', 'Calculating the cost price per product', 'Showing the plant layout to new employees on their first day'],
           answer: 'Deciding which improvements to make first',
           why: 'The current and future state lead to a plan of kaizen events and projects.',
         },
@@ -1035,25 +1035,25 @@ export default {
       said: 'What engineers say: “I know what it is, we don’t need a whole session.” Your reply: “Great, then let’s write down what would prove it.”',
       recall: [
         {
-          q: 'What three columns keep a root-cause board factual?',
-          options: ['Causes, solutions, owners and deadlines', 'Machines, people, materials', 'Facts, theories, open questions', 'Good, bad and still unknown'],
+          q: 'During a session you want a root-cause board to stay factual. Which three columns do you use?',
+          options: ['Problem, root cause, countermeasure', 'Machines, people, materials', 'Facts, theories, open questions', 'Good, bad and still unknown'],
           answer: 'Facts, theories, open questions',
           why: 'Separating facts from theories stops opinions being treated as evidence.',
         },
         {
           q: 'A senior engineer says he already knows the cause. What is the best response?',
-          options: ['Ask him to leave the room so the others can speak freely', 'Record it as a theory and ask what would rule it out', 'Accept it and move straight on to the list of actions', 'Challenge his technical reasoning directly, point by point'],
+          options: ['Ask him to leave the room so the others can speak freely', 'Record it as a theory and ask what would rule it out', 'Accept his theory as the cause and plan the actions straight away', 'Challenge his technical reasoning directly, point by point'],
           answer: 'Record it as a theory and ask what would rule it out',
           why: 'You keep the expert engaged and hold his idea to the same standard as the rest.',
         },
         {
-          q: 'Why ask “what would we see if that were true?”',
+          q: 'An engineer names a cause without evidence. Why do you then ask: “what would we see if that were true?”',
           options: ['To slow the meeting down so that everyone can keep up', 'To show the engineers that you know the technology too', 'To find out who is responsible for the problem', 'To turn an opinion into something you can check'],
           answer: 'To turn an opinion into something you can check',
           why: 'A theory with a predicted observation can be tested with data or a part.',
         },
         {
-          q: 'What should a root-cause session end with?',
+          q: 'The team has brainstormed for two hours on a leak problem. What should the root-cause session end with?',
           options: ['Each theory linked to a test, an owner and a date', 'Agreement by the whole group on the root cause', 'A complete list of everyone’s opinions on the cause', 'A date for the next session to continue the discussion'],
           answer: 'Each theory linked to a test, an owner and a date',
           why: 'The session narrows the theories; the tests prove the cause.',
@@ -1114,19 +1114,19 @@ export default {
           why: '25 − 5 = 20 minutes per pull; 40 × 20 = 800 minutes = 13.3 hours a week.',
         },
         {
-          q: 'What is Spear and Bowen’s fourth rule?',
-          options: ['All work is specified in content, sequence, timing and outcome', 'Improvement by experiment, with a teacher, at the lowest level', 'Every product’s path through the plant is simple and direct', 'Every request between people gets a direct yes-or-no answer'],
+          q: 'Spear and Bowen name four rules. Which of them says how improvement should happen?',
+          options: ['Work is specified in content, sequence, timing and outcome', 'Improvement by experiment, with a teacher, at the lowest level', 'Improvement belongs to the staff, not to the people on the line', 'A request between people gets a direct yes-or-no answer'],
           answer: 'Improvement by experiment, with a teacher, at the lowest level',
           why: 'The first three rules design the work; the fourth says how it is improved.',
         },
         {
-          q: 'What is the main risk of a kaizen promotion office?',
+          q: 'A plant sets up a kaizen promotion office that does the improving for the lines. What is the main risk?',
           options: ['It improves things for the line, so the line never learns', 'It costs more each year than all the savings it reports', 'It reports to the quality manager instead of to production', 'It runs too few kaizen events in a year to matter'],
           answer: 'It improves things for the line, so the line never learns',
           why: 'Improvement capability has to sit with the people closest to the work.',
         },
         {
-          q: 'Which measure says most about a plant’s improvement system?',
+          q: 'You must judge how healthy a plant’s improvement system is. Which measure says the most about it?',
           options: ['The total savings reported by last year’s kaizen events', 'The number of kaizen events run in the plant per year', 'The number of people trained in Lean tools', 'The number of problems surfaced and solved each week'],
           answer: 'The number of problems surfaced and solved each week',
           why: 'It shows whether problems become visible and get solved daily, which is what the system is for.',
