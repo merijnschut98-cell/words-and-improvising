@@ -459,4 +459,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-11 | Film split: eng.machining part 1 (processes, cutting, turnfinish, turncell) | sonnet | 104 | 19 min | 107k | partial (milling, drilling, tooling left); merged after review |
 | 2026-12-11 | Review: film split eng.machining part 1 | sonnet | 82 | 12.5 min | 300k | approve after fixes (narration matched to scenes, arithmetic removed from readouts, gap-beat cards, card overlap) |
 | 2026-12-11 | Micro split: eng.transformers (16 lessons, 4 topics) | sonnet | 73 | 24 min | 357k | 5 parts per lesson, mixed kinds, principle off calc list; merged after opus review |
-| 2026-12-11 | Review: micro split eng.transformers | opus | ? | ? | ? | merge after fixes (a wrong percentage, faded examples still asking sums, Duval example giving the answer away, 13 practice checks added, a part moved) |
+| 2026-12-11 | Review: micro split eng.transformers | opus | 60 | 17.7 min | 279k | merge after fixes (a wrong percentage, faded examples still asking sums, Duval example giving the answer away, 13 practice checks added, a part moved) |
+| 2026-12-11 | UI phase 1 quick wins (quiet buttons, button variants, icons, glosses, scaleX bars, empty chart) | sonnet | 52 | 27 min | 163k | smoke all good; merged after opus review |
+| 2026-12-11 | Review: UI phase 1 | opus | 44 | 29 min | 161k | approve; 2 layout fixes (welcome dot spacing, test-screen back button width); full smoke all good |
