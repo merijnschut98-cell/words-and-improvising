@@ -525,3 +525,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Why design (unslop) with mockups | opus | 26 | 5 min | 163k | done; recommends B (why as lead line + optional unfold) |
 | 2026-12-12 | Review clarity topic congestion | sonnet | 30 | 6 min | 168k | ready; fixed Netcode→Systeemcode, solar growth figure, faded example logic; film-pinned congestion text left for rebuild |
 | 2026-12-12 | Clarity rewrite eng.gridbasics topic rules | sonnet | 39 | 13 min | 246k | done; no film, lint lowered |
+| 2026-12-12 | Review clarity topic rules | sonnet | 29 | 4 min | 161k | ready; removed unverified outage minutes, fixed tariff date, GOTORK claim, dangling text |
