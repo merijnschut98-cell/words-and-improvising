@@ -27,7 +27,7 @@ test('pm.formats: a Projects module of level 2 on the project track with four to
   assert.equal(new Set(meta.lessons).size, 16);
   for (const t of meta.topics) assert.equal(t.levels.length, 4);
   assert.equal(meta.intro, undefined, 'no intro film since the 10 Dec film cleanup: a text introduction (introtext.js)');
-  for (const id of meta.lessons) assert.equal(meta.questions[id], 4, id);
+  for (const id of meta.lessons) assert.ok(meta.questions[id] >= 4 && meta.questions[id] <= 8, id); // 4 pinned recall questions; a split lesson adds up to 4 more
 });
 
 test('pm.formats: both languages validate, lessons follow the plan, no film or figure yet', async () => {
@@ -55,11 +55,12 @@ test('pm.formats: the toolbox for all phases (DMAIC road, Q2 A), off the road, o
 });
 
 // ---- the content guard (Merijn, 15 Nov: MC7 and MC8)
-const textOf = ({ id, pictures = [], ...lesson }) => {
+const textOf = ({ id, pictures = [], parts = [], ...lesson }) => {
   const out = [];
   const walk = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
   walk(lesson);
   walk(pictures.map(({ id: _pid, ...p }) => p)); // a picture id is a key, not shown text
+  walk(parts.map(({ pictures: pp = [], ...p }) => [p, pp.map(({ id: _pid, ...q }) => q)])); // a split lesson keeps its pictures in its parts
   return out;
 };
 

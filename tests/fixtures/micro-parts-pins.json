@@ -1829,6 +1829,111 @@
       "dependency",
       "conflict",
       "extend"
+    ],
+    "pm.formats.catalogue": [
+      "kinds",
+      "regular",
+      "planned",
+      "workshop",
+      "output"
+    ],
+    "pm.formats.kickoff": [
+      "kinds",
+      "agenda",
+      "preread",
+      "result"
+    ],
+    "pm.formats.system": [
+      "jobs",
+      "cadence",
+      "replace",
+      "hybrid",
+      "exceptions"
+    ],
+    "pm.formats.governance": [
+      "invite",
+      "prewire",
+      "load",
+      "audit",
+      "chair"
+    ],
+    "pm.formats.workshop": [
+      "three",
+      "design",
+      "arc",
+      "roles",
+      "agenda"
+    ],
+    "pm.formats.brownpaper": [
+      "what",
+      "bounds",
+      "prep",
+      "draw",
+      "validate"
+    ],
+    "pm.formats.design": [
+      "size",
+      "remote",
+      "tworole",
+      "format"
+    ],
+    "pm.formats.facilitation": [
+      "contract",
+      "neutral",
+      "iaf",
+      "safety",
+      "owner"
+    ],
+    "pm.formats.diverge": [
+      "two",
+      "blocking",
+      "silent",
+      "when"
+    ],
+    "pm.formats.session": [
+      "board",
+      "steps",
+      "after",
+      "room"
+    ],
+    "pm.formats.decide": [
+      "forms",
+      "weight",
+      "crowd",
+      "fixed"
+    ],
+    "pm.formats.legitimacy": [
+      "theatre",
+      "mandate",
+      "prewire",
+      "loop",
+      "question"
+    ],
+    "pm.formats.floor": [
+      "walk",
+      "talk",
+      "event",
+      "when"
+    ],
+    "pm.formats.interviews": [
+      "who",
+      "guide",
+      "notes",
+      "theme",
+      "playback"
+    ],
+    "pm.formats.demo": [
+      "review",
+      "feedback",
+      "choose",
+      "floor"
+    ],
+    "pm.formats.kaizenevent": [
+      "cost",
+      "sponsor",
+      "follow",
+      "no",
+      "inspection"
     ]
   }
 }

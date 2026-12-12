@@ -166,7 +166,7 @@ export default {
       id: 'b15',
       topic: 'workshop',
       level: 2,
-      source: { lesson: 'pm.formats.brownpaper', quote: 'Fix the start and end of the process beforehand, for example with the boundaries from Drawing boundaries with SIPOC in Intake.' },
+      source: { lesson: 'pm.formats.brownpaper', quote: 'So you fix beforehand where it begins and ends, for example with the boundaries from Drawing boundaries with SIPOC in Intake.' },
       kind: 'order',
       q: 'Put the steps of a brown paper session in order.',
       items: ['Fix the start and end of the process', 'Invite one person per role and prepare paper, notes and markers', 'Walk the process from left to right and stick the steps', 'Walk the whole map once more to validate it', 'Redraw it clean the next day and send it round'],
