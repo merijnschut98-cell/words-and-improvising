@@ -29,5 +29,5 @@ test('a pending module that is complete leaves the list', async () => {
 
 test('the kernzin shows on the first reading block and above the film', () => {
   const src = fs.readFileSync('src/ui/lesson.js', 'utf8');
-  assert.equal((src.match(/class: 'gist'/g) || []).length, 4); // two for a lesson as one piece, two for the same in a micro lesson (first part)
+  assert.equal((src.match(/class: (?:whyHere \? 'gist gist-plain' : )?'gist'/g) || []).length, 4); // two for a lesson as one piece, two for the same in a micro lesson (first part; plain body text when a why leads)
 });

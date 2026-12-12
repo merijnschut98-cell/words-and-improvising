@@ -20,6 +20,9 @@ export default {
           teach: [
             'Think of a water pipe. Voltage (V, volts) is the pressure: how hard the electricity pushes. Current (A, amperes) is how much flows through, like litres per second. Power (W, watts) is how fast energy is used: voltage times current.\n\nA 2,000 W kettle on 230 V draws about 8.7 A. Why those amperes matter: the more current, the warmer a wire gets. A fuse switches off before the wire gets too hot. Large amounts of power are counted in kilowatts (kW): 1 kW is 1,000 W.',
           ],
+          why: [
+            'These three words come back in every conversation about the grid. The water picture gives you something to see for each one.',
+          ],
           ask: ['r4', 'c0'],
         },
         {
@@ -27,6 +30,12 @@ export default {
           title: 'kW is not kWh',
           teach: [
             'Energy is power times time, in kilowatt-hours (kWh). Boil that 2 kW kettle for three minutes and it uses about 0.1 kWh.\n\nYour energy bill counts kWh: how much you used in total. The grid looks at something else: how many kW must go through the cable at one moment. A cable must cope with the busiest moment of the year, not the yearly total. Mixing up kW and kWh is the most common mistake in grid discussions.',
+          ],
+          why: [
+            'Your bill and your cable measure different things. Mixing up kW and kWh makes you talk past everyone in a grid conversation.',
+          ],
+          whyMore: [
+            'A cable feels the kW of the busiest moment, while the energy bill adds up every kWh. So a home with a low yearly use can still need a heavy connection.',
           ],
           ask: ['r0', 'c1'],
         },
@@ -37,6 +46,10 @@ export default {
             'The grid uses alternating current (AC): the voltage swings back and forth 50 times a second, 50 hertz (Hz). A battery and a solar panel give direct current (DC), which flows one way only.\n\nAC won for one reason: a transformer can easily step AC voltage up and down. At heart, a transformer is two coils of wire around an iron core.',
             'Why that is so useful: at a higher voltage you need less current for the same power. Less current means less heat in the wire, so less loss.\n\nThat is why electricity travels long distances at high voltage. Close to your home, a transformer steps it back down to 230 V.',
           ],
+          why: [
+            'The whole grid is built around one property of alternating current. It explains why the grid has both high and low voltages.',
+            'This is why high-voltage pylons cross the country, while your socket gives only 230 V.',
+          ],
           ask: ['r3'],
         },
         {
@@ -44,6 +57,9 @@ export default {
           title: 'Three phases',
           teach: [
             'Most of the grid is three-phase: three live wires, the phases, plus a return wire, the neutral. Each phase carries AC, but the three reach their highest point in turn, each a third of a cycle after the other.\n\nBetween a phase and the neutral there is 230 V: that is your socket. Between two phases there is 400 V. Heavy appliances such as a heat pump or a car charger use all three phases. So they get a lot of power without one wire carrying too much current.',
+          ],
+          why: [
+            'With a heat pump or charge point the talk soon turns to three phases. It also explains why you hear both 230 and 400 V.',
           ],
           ask: ['r2'],
         },
@@ -53,6 +69,10 @@ export default {
           teach: [
             'A common Dutch house connection is 3 × 25 A: three phases of at most 25 amperes each. The main fuse in the meter cupboard guards that maximum: if the house draws more, it switches off.\n\nWorked out, the house can draw about 17 kVA at once. Grid operators count in kVA (kilovolt-ampere) instead of kW; for a home it is almost the same number.\n\nOlder homes may have 1 × 35 A: one phase, so less room. Normally a house uses only a small part of its maximum.',
             'Where does that power come from? Under the pavement runs a cable that feeds dozens of homes: the low-voltage cable, LV cable for short. It starts in the distribution substation, a small building in the neighbourhood with a transformer inside.\n\nThat transformer steps the medium voltage (MV) of about 10,000 V down to the voltage of your home. Engineers just say LV and MV.',
+          ],
+          why: [
+            'Anyone who adds a heat pump or charge point runs into this limit in the meter cupboard first.',
+            'Besides your home, the street has a limit too. Even when every meter cupboard has room, the shared cable can be full.',
           ],
           ask: ['r1'],
         },
@@ -202,6 +222,9 @@ export default {
           teach: [
             'Grid equipment is rated in kVA, apparent power: what a cable or transformer actually has to carry, including a part that only flows back and forth (caused by motors and electronics) and does no useful work. kW is the useful part.\n\nThe ratio kW / kVA is the power factor, usually 0.9 to 1 for homes. A 400 kVA transformer can deliver about 360 to 400 kW.',
           ],
+          why: [
+            'Grid operators state the room in a cable or transformer in kVA. Thinking in kW then makes that room look a bit larger.',
+          ],
           ask: ['r4'],
         },
         {
@@ -210,6 +233,9 @@ export default {
           teach: [
             'Simultaneity is the key planning idea: how much of everyone’s maximum happens at the same moment. Not every home uses its maximum at once.\n\nTraditionally planners counted about 1 to 1.5 kVA per home at peak load, the highest load of the year, usually on a winter evening. That is far below the 17 kVA of each connection, and it is why many old LV grids were built relatively light.',
           ],
+          why: [
+            'Not every home peaks at once, and the grid is built on that. Simultaneity is the number every capacity conversation starts from.',
+          ],
           ask: ['r1', 'c1'],
         },
         {
@@ -217,6 +243,9 @@ export default {
           title: 'Heat pumps and cars',
           teach: [
             'Heat pumps and electric cars change this. On a cold evening, nearly all heat pumps run at once: simultaneity close to 1. Cars charge after work at up to 11 kW each.\n\nThat is why the yearly kWh of a heat pump says little: the grid feels the evening, not the year.',
+          ],
+          why: [
+            'The old assumptions no longer hold for heat pumps and cars. So streets fill up faster than yearly use suggests.',
           ],
           ask: ['r2'],
         },
@@ -227,6 +256,10 @@ export default {
             'Solar panels add a new peak at midday in the other direction: on a sunny day, every roof feeds power back at the same time. The grid now needs room for peaks it was never designed for.',
             'Too much feed-in raises the voltage at the end of a long LV cable. Above about 253 V (230 V plus 10%, the upper limit in the European voltage-quality standard EN 50160), the inverter, the box that turns the panels’ DC into grid AC, switches off to protect the grid.\n\n“My panels keep switching off” is therefore often a voltage problem, not a broken inverter.',
           ],
+          why: [
+            'The grid was designed to send power to homes, not away from them. That is why sunny afternoons bring new problems.',
+            'An inverter that keeps tripping looks like a defect. Often the cause is in the grid, and replacing the inverter does not help.',
+          ],
           ask: ['r0', 'r3'],
         },
         {
@@ -234,6 +267,9 @@ export default {
           title: 'What experts argue about',
           teach: [
             'The open question is which simultaneity to assume for heat pumps and chargers. Too low and the grid overloads in the first cold week; too high and streets are dug up years too early. Smart charging, which spreads car charging over the night, can cut the peak a lot, but only if people allow it.\n\nA sharp question: which simultaneity is this plan based on, and where does that number come from?',
+          ],
+          why: [
+            'Every assumption about simultaneity costs money or certainty. Asking for the number behind a plan shows how firm it is.',
           ],
           ask: ['r5'],
         },
@@ -401,6 +437,10 @@ export default {
             'A cable holds the current back a little. That is called resistance, in ohms (Ω). The longer the cable, the more resistance; the thicker, the less. Think of a long, narrow garden hose: less pressure comes out at the end than at the tap.\n\nIn a cable that pressure is the voltage. Every ampere that flows through the resistance costs a little voltage. That loss is called voltage drop, and it is simple: current times resistance.',
             'An example from a residential street. On a winter evening 150 A flows through a street cable of 400 metres. Along the way the voltage drops by about 12 V.\n\nSo the last home gets not 230 V but about 218 V: lights burn a little dimmer, but everything still works. With a cable twice as long, the loss is twice as large too.',
           ],
+          why: [
+            'Every cable costs some voltage on the way. So the last home gets less than the first, and voltage problems start there.',
+            'With one street in mind you can see what a few volts of loss means for the resident at the end.',
+          ],
           ask: ['r0', 'c1'],
         },
         {
@@ -409,6 +449,14 @@ export default {
           teach: [
             'Appliances are built for 230 V, but they can cope with some slack. So there is an agreed margin: the voltage band. At every customer the voltage must stay between 207 and 253 V. That is 230 V with 10% slack up or down.\n\nIf the voltage falls below it, a heat pump or motor can start to falter. If it goes above, appliances wear faster and solar inverters switch themselves off.',
             'The ACM, the Dutch regulator of the energy market, sets that band for every grid operator. A short spike is not a breach: the voltage is judged on ten-minute averages, and a small share of those may fall outside the band.\n\nThe room from 207 to 253 V has to be shared by the whole grid. The MV cable, the transformer and the LV cable each take a slice. So a long street cable at the edge of a village has the least left.',
+          ],
+          why: [
+            'Without a fixed margin nobody knows when the voltage is a problem. This band is the line every grid operator steers by.',
+            'Anyone who knows the rules can tell when a complaint is a real breach and when it is not.',
+          ],
+          whyMore: [
+            'A thicker cable, a different transformer setting, less feed-in: every measure against voltage problems is meant to stay inside this band. That is why an engineer worries at 250 V, while nothing is broken yet.',
+            null,
           ],
           ask: ['r1'],
         },
@@ -419,6 +467,10 @@ export default {
             'On a sunny afternoon the current turns around. The panels make more than the homes use, and that surplus flows through the street cable back to the distribution substation. Current flows from high to low voltage, so now the voltage at the end of the cable is higher than at the substation. That is called voltage rise.\n\nHow much higher works out just like the drop: current times resistance. More feed-in or a longer cable therefore gives more rise.',
             'Grid operators often set the voltage at the distribution substation a little above 230 V, for example at 236 V. That is for the winter evening: then the voltage drops along the cable, and this way the last home keeps enough. But on a sunny afternoon the rise already starts at 236 V, and then 253 V is reached quickly.\n\nIn rural areas cables are long. There the voltage often hits its limit before the current does.',
           ],
+          why: [
+            'Solar panels turn the current around. So the same cable can give too little voltage in the evening and too much at noon.',
+            'A setting that helps in winter works against you on a sunny afternoon. So the voltage is not a fixed number.',
+          ],
           ask: ['r2'],
         },
         {
@@ -428,6 +480,10 @@ export default {
             'Against too high a voltage you have four fixes. Engineers call them levers: things you can pull.\n\nOne: a thicker or extra cable. Less resistance, so less rise. But expensive, because the pavement has to be opened.\n\nTwo: set the transformer one position lower. The distribution substation has a switch with a few positions for this, the tap changer. One position lower sets the voltage for the whole street about 2.5% lower. No digging, but on a winter evening the last home keeps less.',
             'Three: set the inverters differently. When the voltage climbs, an inverter can absorb reactive power, current that swings back and forth and delivers no energy but does push the voltage down a little. Or it feeds in less for a while.\n\nFour: the customer. Feed in less, or store the surplus or use it yourself, for example to charge the car.\n\nWhich fix is cheapest differs per street. If the pavement is opened for fibre anyway, an extra cable is suddenly cheap.',
           ],
+          why: [
+            'With the four measures in your head you can ask which is the cheapest one that works.',
+            'Sometimes the cheapest fix lies with the residents, not in the grid. So it pays to ask first what is going on in the street.',
+          ],
           ask: ['r3', 'r5'],
         },
         {
@@ -436,6 +492,10 @@ export default {
           teach: [
             'A cable can be full in two ways. Full on current: so much current flows that it gets too warm. Full on voltage: the current is no problem, but at the far end the voltage goes outside the band. Engineers call such a street cable from the distribution substation a feeder.\n\nA common mistake: checking only the current. On paper the cable still has room, while the inverters at the far end are already tripping. That is why engineers ask: “Is this cable full on current, or on voltage?”',
             'How do you know? By measuring. Grid operators hang small meters in distribution substations that log the voltage per cable. Smart meters at homes can also report that the voltage is too high, but not every operator uses those reports yet.\n\nMeasuring everywhere is expensive. So they often start in the streets the complaints come from.',
+          ],
+          why: [
+            'When residents complain that their solar panels keep tripping, this distinction helps you ask an engineer the right question.',
+            'Without a measurement it is guesswork which street needs a measure, and guessing costs digging.',
           ],
           example: {
             kind: 'faded',
@@ -597,6 +657,10 @@ export default {
             'A grid operator usually measures the load of a station per quarter of an hour: the average power over fifteen minutes, a quarter-hour value. A year has 35,040 of them. In substations, the large stations that feed a whole town or region, and in large distribution substations, fixed meters do this.\n\nSmart meters at homes also give quarter-hour values. Because of privacy, the operator may use those only in limited ways, often only added up per street.',
             'Why such a series says more than the peak: you see when the peak falls, how long it lasts and how often it returns. A station that is briefly too full on one cold evening a year has a different problem from one that is too full every weekday at 18:00.',
           ],
+          why: [
+            'A single peak figure says little about a full substation. Only measurements across the whole year show what is really going on.',
+            'The difference between one cold evening and every working day decides whether you need a new substation or something cheaper.',
+          ],
           ask: ['r0'],
         },
         {
@@ -605,6 +669,10 @@ export default {
           teach: [
             'You make a load duration curve like this: put all the quarter-hour values of a year in order, from highest to lowest load, and draw them as one line. The busiest quarter-hour is on the left, the quietest on the right. You no longer see when something happened; you do see how often each load occurred.\n\nDraw the station’s limit in as a flat line. Where the curve sits above that line, the station was too full. So one picture shows how many hours, and how far over.',
             'At many stations the curve is very steep on the left: a few percent of the hours sit well above the rest. For a Lean consultant that is a Pareto story: a small share of the time causes the problem.\n\nThat is also the opportunity. If it is only a few hours, flexibility, flex for short, can help: customers who are paid to shift or cut their use in those hours. That can be faster than waiting years for a bigger station.',
+          ],
+          why: [
+            'With this curve you ask a planner a concrete question instead of just ‘is it full?’.',
+            'If the problem is only a few hours large, there are cheaper fixes than a heavier substation. The curve shows that.',
           ],
           ask: ['r2', 'r4'],
         },
@@ -615,6 +683,10 @@ export default {
             'Two numbers tell how big the problem is. The exceedance duration: how many hours a year the load is above the limit. And the energy above the limit, in MWh (a thousand kWh): how much electricity has to be shifted or cut in those hours.\n\nAn example. A station is above its limit for 100 hours a year, on average 2 MW over. Then at most about 200 MWh a year has to move: little, compared with what the station carries in a year.',
             'The shape matters too. Short midday peaks from solar panels ask for something different from long winter evenings with heat pumps. A battery that lasts two hours can absorb a midday peak, but not a six-hour evening.',
           ],
+          why: [
+            'Hours and MWh turn a peak into a problem you can do something about. They let you estimate whether shifting is enough.',
+            'A fix has to match the shape of the peak. Otherwise you buy a battery that runs empty too soon.',
+          ],
           ask: ['r1'],
         },
         {
@@ -623,6 +695,10 @@ export default {
           teach: [
             'Metering data can mislead you in four ways.\n\nA mild winter. Heat pumps run less, so the peak looks lower than in a cold winter. Planners therefore convert the measurements to a cold reference day: temperature correction.\n\nA fault. If a neighbouring station fails, the grid operator feeds those customers through your station for a while. That gives a week with a peak that does not normally exist.',
             'Gaps in the data. Missing quarter-hours or a wrongly set meter make the curve unreliable.\n\nPromised, but not yet used. Some customers have already been promised capacity but do not use it yet, for example a factory that is still being built. They are not in the measurement, but they will count later.',
+          ],
+          why: [
+            'A wrong conclusion from the data costs money: reinforcing a station that was not full, or waiting while it was.',
+            'Anyone who knows these two traps asks of every figure whether gaps or promised capacity are hiding in it.',
           ],
           example: {
             kind: 'faded',
@@ -638,6 +714,10 @@ export default {
           teach: [
             'Measurements tell you how last year went. But use changes fast: last year’s peak says little about a neighbourhood that gets heat pumps next year. Experts disagree on how far you can still build on the measurements then.\n\nThat is why planners combine measurements with scenarios: a few worked-out expectations, for example fast, middle and slow, for how many heat pumps, cars and solar panels will be added. The measurement is the starting point; the scenario says what comes on top.',
             'A sharp question for a planner: “Show me the duration curve with the limit drawn in, corrected for temperature and faults. And which scenario sits on top of it?”',
+          ],
+          why: [
+            'A station that is not full today can be full in three years. Measurements alone only look back.',
+            'With this question you test a plan on the points where it can go wrong: temperature, faults and growth.',
           ],
           ask: ['r6'],
         },
