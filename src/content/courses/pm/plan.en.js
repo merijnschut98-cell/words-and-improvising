@@ -52,7 +52,7 @@ export default {
           ],
           simpler: [
             'Think of a family tree, but for work. At the top is the whole project, below it the big parts, and at the very bottom the little pieces one person can do.',
-            'Think of a dinner menu from which all the shopping follows. If an ingredient belongs to no dish, nobody buys it and the kitchen gets stuck.',
+            'Think of the run sheet for a school sports day: what is on it gets arranged. If the first-aid post is not on it, nobody sets it up, even though everyone assumed it would be there.',
           ],
           ask: [
             'r5',
@@ -71,7 +71,7 @@ export default {
           ],
           simpler: [
             'Think of a shopping list. A two-minute errand need not be on it, and “the whole move” is too big to tick off. In between sits the piece you finish in one go.',
-            'Think of a job for a neighbour: “paint the fence, done when it has two coats”. They know it is theirs and when they may stop. “Have a look at that fence” leaves both open.',
+            'Think of a job for a neighbour: “paint the fence, done when the paint is even all over”. They know it is theirs and when they may stop. “Have a look at that fence” leaves both open.',
           ],
           example: {
             kind: 'worked',
@@ -94,8 +94,8 @@ export default {
             'You know the project from above, the team knows the work up close. Only people who do it every day see the steps that do not stand out on paper, such as waiting for access.',
           ],
           simpler: [
-            'Think of a birthday party you plan together. People who choose what they bring actually show up. A list somebody hands you is easier to pass on.',
-            'Think of a move: you do not know the old shed has to be emptied too, but the neighbour who passes it every day does. Looking together finds the job you overlook yourself.',
+            'Think of a reception you organise together with colleagues. People who choose what they take care of actually turn up. A list somebody hands you is easier to pass on.',
+            'Think of a youth camp: the leaders know what has to happen on paper, but last year’s cook knows the kitchen has no oven. Looking together finds such things before you are standing there.',
           ],
           ask: [
             'r2',
@@ -114,7 +114,7 @@ export default {
           ],
           simpler: [
             'Think of a child who wants to start a building set at once. Say “no, read first” and they lose interest. Say “yes, let’s just look first at which pieces are in the box” and they join in.',
-            'Think of a walk: you see the first stretches of the route clearly, the last ones only when you get there. So you draw the start precisely and the rest roughly.',
+            'Think of driving in fog: you see the first stretch sharply and the rest not at all. So you choose your next turn precisely and the rest of the route roughly.',
           ],
           ask: [
             'r3',
@@ -169,7 +169,7 @@ export default {
           ],
           answer: '“Agreed, we start this week. First one hour to see what we’re signing up for.”',
           close: '“Fine, start with what you’re surest about; we’ll do the breakdown later.”',
-          why: 'You go with his drive to do and still get the overview, for one hour. Starting with what he is surest about is also defensible and wins when the work is small and reversible, but then you postpone seeing what the team is signing up for.',
+          why: 'You go with their drive to do and still get the overview, for one hour. Starting with what they are surest about is also defensible and wins when the work is small and reversible, but then you postpone seeing what the team is signing up for.',
         },
         {
           kind: 'all',
@@ -306,8 +306,8 @@ export default {
             'Each small request seems reasonable. Without a limit they pile up, until the project is much bigger than agreed although nobody ever took one big decision.',
           ],
           simpler: [
-            'Think of renovating a kitchen. If you do not say the bathroom stays out, the builder assumes it is included. A line “not the bathroom” prevents the conversation afterwards.',
-            'Think of a shopping list that gets one item longer every time. Each item seems like nothing, but at the checkout you have a full trolley. An agreed list is the brake.',
+            'Think of a neighbour who asks: “can you keep an eye on the house?” Without an agreement they assume that also means watering the plants, forwarding the post and walking the dog. A rule “only the post” prevents that.',
+            'Think of a guest list for a party where every guest brings “just one more friend”. Each extra face seems like nothing, but in the end the hall is too full. An agreed maximum is the brake.',
           ],
           ask: [
             'r1',
@@ -345,7 +345,7 @@ export default {
           ],
           simpler: [
             'Think of a picnic. “The weather will be nice” is an assumption: you hope so. “It starts at noon” is fixed. That difference decides what you can still check and what you cannot.',
-            'Think of a travel plan that assumes “the train runs on time”. Write that down and you check it the evening before. Skip that and you find out on the platform.',
+            'Think of a football club that assumes the pitch is free on Saturday. If the secretary writes that down, they phone the council on Thursday. If not, they only find out when the pitch turns out to be taken.',
           ],
           ask: [
             'r3',
@@ -549,7 +549,7 @@ export default {
             'A product has an end point someone can judge. Reasoning from product to activity prevents you from planning work that produces nothing.',
           ],
           simpler: [
-            'Think of a cook who is asked what will be on the table. They do not answer with their work rota, but with the menu. Guests want to know what they will get, not who chops when.',
+            'Think of a garage: the customer asks what they will have after the appointment. The mechanic does not give the hours worked but the result: a car with new brakes. The customer wants to know what they get, not who turns which bolt when.',
             'Think of building a house: you draw the house first, the order of work only after. With only an order of work, nobody knows what stands there at the end.',
           ],
           ask: [
@@ -568,7 +568,7 @@ export default {
             'Management products are not part of the client’s work, so they drop out if you only think of the end product. Yet someone has to make them, and that takes hours.',
           ],
           simpler: [
-            'Think of a birthday cake. Step 1 is: a cake for the guests that tastes good. Step 2 is the list of parts: the base, the cream, the decoration. The permit for the party hall belongs there too.',
+            'Think of a flat-pack wardrobe. Step 1 is the picture on the box and how you can tell it is right: straight and nothing wobbles. Step 2 is the parts list, including the in-between pieces such as the assembled frame.',
             'Think of a wedding: the couple only sees the party, but someone has to make the guest list and the running order. The visible and the invisible work both count.',
           ],
           ask: [
@@ -607,8 +607,8 @@ export default {
             'Someone outside the team has their own priorities and does not see your deadline. Only with a name and a date do they know you count on them.',
           ],
           simpler: [
-            'Think of a baker who bakes their own bread but gets the flour from a miller. That flour is not in their baking plan, yet their whole day stops if it does not arrive.',
-            'Think of an appointment with a plumber you cannot speed up. You note in your diary who they are and when you need them at the latest, or everyone forgets them.',
+            'Think of a web shop: you pack everything yourself, but the parcel only reaches the customer when the courier comes by. The courier is not on your task list, yet your whole delivery depends on them.',
+            'Think of a painter who can only start once the plasterer is done. The plasterer has other jobs too and does not know the painter is waiting. Only with a name and a date do they know you are counting on them.',
           ],
           example: {
             kind: 'faded',
@@ -633,8 +633,8 @@ export default {
             'If nobody can say who approves it and on what, nobody knows when the product is finished either. You fill that gap with the description.',
           ],
           simpler: [
-            'Think of a recipe. For a cheese sandwich you do not need one. For a wedding cake that someone else must approve, you write down exactly what is in it and how you will taste it.',
-            'Think of a car inspection: the inspector must know what to look at. If that is nowhere, it depends on their day. One question, “what do they look at?”, clears that up.',
+            'Think of a sketch on a beer mat for yourself and a full building drawing for the council. You only work out the full drawing because somebody else has to approve it.',
+            'Think of an exam with no marking scheme: one teacher passes an answer and another fails the same answer. One question, “what do you look at?”, clears that up.',
           ],
           ask: [
             'r6',
@@ -676,7 +676,7 @@ export default {
           ],
           answer: 'The quality criteria: what the team lead checks',
           close: 'The purpose of the product: why we train them',
-          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can he tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
+          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
         },
         {
           q: 'The pilot (6 weeks) needs two things: the standard way of working and an external template that arrives in week 9. The baseline takes 3 weeks from now and the standard way of working 4 weeks after that. After how many weeks from now is the pilot finished at the earliest?',
@@ -775,7 +775,7 @@ export default {
     },
     {
       id: 'pm.plan.control',
-      gist: 'With an approved baseline and tolerances the project manager steers inside the margin; outside it he reports an exception to the steering group.',
+      gist: 'With an approved baseline and tolerances the project manager steers inside the margin; outside it they report an exception to the steering group.',
       title: 'Baseline, tolerances and rolling wave planning',
       pre: [
         {
@@ -842,7 +842,7 @@ export default {
           ],
           simpler: [
             'Think of an extra order in a restaurant. The waiter first asks: does it fit in the kitchen, what time is it, what does it mean for the other tables? Only then do they say yes.',
-            'Think of a traffic jam on the way to the station. If you have a quarter of an hour to spare, you catch the train. If the delay is longer, you miss it. The spare time is the buffer, the delay the extra work.',
+            'Think of a job interview you leave early for. A detour costs nothing as long as it is shorter than your margin; if it is longer, you are late. The margin is the buffer, the detour the extra work.',
           ],
           example: {
             kind: 'faded',
@@ -1067,7 +1067,7 @@ export default {
             'Only the owner of a task knows what they need in order to start. If you ask them, the dependencies come up that are in no schedule or document.',
           ],
           simpler: [
-            'Think of making dinner: the sauce cannot go in the pan before the onion is chopped. Each step waits for another, and such a waiting relationship is a dependency.',
+            'Think of a cup of tea: you can only pour once the water boils. Each step waits for another, and such a waiting relation is a dependency.',
             'Think of a building site: the plumber asks the carpenter when the floor will be done. That one question reveals that they are waiting for a floor nobody had in their plan.',
           ],
           ask: [
@@ -1099,7 +1099,7 @@ export default {
           ],
           simpler: [
             'Think of a group of hikers who arrive together. The time is set by the slowest hiker. The others can stop for a coffee without the group being later: that is their float.',
-            'Think of two queues at the checkout. The longest queue decides when everyone is done. Add an extra till to the short queue and you gain nothing: the longest queue stays long.',
+            'Think of setting up a trade fair with several exhibitors: the fair opens only when the slowest stand is ready. Hurry the stand that is already done and the fair does not open sooner. Help the slowest and it does, until another becomes the slowest.',
           ],
           ask: [
             'r2',
@@ -1118,8 +1118,8 @@ export default {
             'A steering group meets now and then. A milestone every few weeks gives it a fixed moment to steer, while the team does not work blind for weeks.',
           ],
           simpler: [
-            'Think of a marathon. “Reached the twentieth kilometre” is a milestone: you see the sign. “Running” is the activity, which is not over until you finish.',
-            'Think of a renovation with an inspection at every stage. The inspection is a moment when someone says: continue or adjust. Such a decision prevents you from building on for months on something that is wrong.',
+            'Think of a runner: the “halfway” sign along the route is a milestone, you see it pass. “Running” itself is the activity, which is not over until you finish.',
+            'Think of a driving school with an interim assessment by the instructor. The learner knows what they are working towards and the instructor sees whether it is going well. Such a moment gives both something to check.',
           ],
           ask: [
             'r1',
@@ -1310,8 +1310,8 @@ export default {
             'Every phase builds on the previous one. A mistake in the design that only shows up during the build costs a lot. That is why someone signs off each phase before the next begins.',
           ],
           simpler: [
-            'Think of building a house to a fixed drawing. You only lay the foundation once the design is done, because moving a wall after the bricklaying costs a lot.',
-            'Think of a wedding: the hall, the guests and the menu are fixed. Each step is ticked off before the next begins, because switching halls halfway is no longer possible.',
+            'Think of pouring a concrete floor: the formwork must be right before the concrete goes in. Once it has set, a mistake is almost impossible to fix.',
+            'Think of a play: first the script, then rehearsals, then the dress rehearsal, then the premiere. Each step is approved before the next, because once the sets are built you can no longer change the script.',
           ],
           ask: [
             'r0',
@@ -1329,7 +1329,7 @@ export default {
             'Every sprint closes with a look back, so the team learns from its own way of working while the project is still running. That yields more than an evaluation afterwards.',
           ],
           simpler: [
-            'Think of a cook inventing a new dish: they let the guests taste a small plate each time and adjust it. A full menu fixed up front would have been guesswork.',
+            'Think of a garden designer who plants one border first and lets the client look before doing the rest. The client reacts to something real, and what follows adapts to that.',
             'Think of football training in short drills: after each drill the coach looks at what went well and adjusts the next. The team improves during the season, not only afterwards.',
           ],
           ask: [
@@ -1346,7 +1346,7 @@ export default {
             'A board must be able to plan and watch the budget, so it wants fixed points. The team cannot know everything up front, so it needs room to learn. Milestones and rounds give each what it needs.',
           ],
           simpler: [
-            'Think of a trip with a fixed arrival time. The arrival is fixed, but along the way you choose the route afresh each day. The planner at home sees the arrival time, the traveller the daily route.',
+            'Think of an orchestra: the concert date and programme are fixed for the hall, but in rehearsals the conductor keeps trying something different. The hall sees the agreement, the orchestra the practising.',
           ],
           example: {
             kind: 'worked',
@@ -1387,7 +1387,7 @@ export default {
             'A word such as scrum calls up the field it comes from. A description of what you will see fits the listener’s own work and makes the method understandable by itself.',
           ],
           simpler: [
-            'Think of a trip: if you know exactly where you are going, you plan every step. If you do not, you choose a direction and keep checking where you end up.',
+            'Think of a jigsaw puzzle: with the picture on the box you work to a plan. With no box you try pieces and keep checking what fits.',
             'Think of explaining a recipe to someone who does not cook: do not say “julienne”, say “cut into thin strips”. Then they get it at once.',
           ],
           ask: [
@@ -1583,8 +1583,8 @@ export default {
             'You add up the durations along each route. The longest route is the shortest possible time for the whole project, because nothing can go faster than its dependencies allow.',
           ],
           simpler: [
-            'Think of a cake that only goes on the table when both the base and the cream are ready. If the base is done after half an hour but the cream only after an hour, the cake is there after an hour.',
-            'Think of a group trip with several cars: the group can only continue when the last car has arrived. The total travel time is that of the slowest route.',
+            'Think of a cake that only reaches the table when both the base and the cream are ready. If the base is quick but the cream needs a long time, the cake is there only when the cream is done.',
+            'Think of a grower with tomatoes: sowing, germinating, growing, ripening. Each step waits for the one before, so the shortest time to the first tomato is the sum of the steps, however many people you add.',
           ],
           ask: [
             'r6',
@@ -1603,7 +1603,7 @@ export default {
           ],
           simpler: [
             'Think of a flight that leaves at a fixed time. You work back: when must I be at the station, when leave home? The last time at which you can still leave is the latest start.',
-            'Think of a train: if you can be on the platform a quarter of an hour earlier than needed, you have a quarter of an hour of float. If you are there exactly on time, you have nothing left.',
+            'Think of the deadline for a tax return: you can start today or on the last day that still just works. The difference is your float. Start on the last day and there is nothing left.',
           ],
           example: {
             kind: 'faded',
@@ -1648,7 +1648,7 @@ export default {
             'The more tasks, the more places where something can be missing and the less anyone sees the whole. Tasks that are nearly critical slide into the path with a small delay.',
           ],
           simpler: [
-            'Think of a route planner: it calculates precisely, but if you enter the wrong place, it takes you exactly to the wrong place. The sum is right, the input is not.',
+            'Think of a calculator: it calculates perfectly, but key in a wrong number and you neatly get a wrong answer. The sum is right, the input is not.',
             'Think of a stack of plates on a tray: not only the top one is about to fall, the plates just below it are almost at the edge too.',
           ],
           ask: [
@@ -1678,14 +1678,14 @@ export default {
           why: 'Zero total float means F is on the critical path: starting a week later moves the end a week, unless you win that week back elsewhere. Starting late is enough: with zero float any later start moves the end, even if F itself takes no longer.',
         },
         {
-          q: 'Two tasks in a row in the same chain share 3 weeks of total float. The first task runs two weeks late. The owner of the second task thinks he still has three weeks of float. What do you say?',
+          q: 'Two tasks in a row in the same chain share 3 weeks of total float. The first task runs two weeks late. The owner of the second task thinks they still have three weeks of float. What do you say?',
           options: [
-            'He is right: float belongs to the task itself, not to the chain',
-            'He has no float left: the first task has made the chain critical',
+            'They are right: float belongs to the task itself, not to the chain',
+            'They have no float left: the first task has made the chain critical',
             'The end date moves two weeks, because the second task now starts late',
-            'He has only one week left: he shares the float with the first task',
+            'They have only one week left: they share the float with the first task',
           ],
-          answer: 'He has only one week left: he shares the float with the first task',
+          answer: 'They have only one week left: they share the float with the first task',
           why: 'Total float is shared along the chain: the first task used 2 of the 3 weeks, so 1 is left for the second. The end hasn’t moved yet; the chain becomes critical once the three weeks are used up.',
         },
         {
@@ -1827,7 +1827,7 @@ export default {
             'If the input changes after you began, the work built on it is wasted and has to be redone. The more likely a change, the greater the chance that the gain disappears.',
           ],
           simpler: [
-            'Think of a move you want to speed up. You can hire extra people, which costs money. Or you carry boxes already while you do not yet know which furniture comes along, which risks doing the work twice.',
+            'Think of a roof that has to be closed before winter. Hiring extra roofers costs money. Or you start laying tiles while the rafters are still being adjusted: that risks doing the work twice.',
             'Think of painting before the plaster is dry: it can be done, but if the plaster cracks you redo everything. Starting earlier only works if the surface no longer changes.',
           ],
           ask: [
@@ -1840,15 +1840,15 @@ export default {
           title: 'Picking the cheapest week',
           teach: [
             'With crashing you pick the activity that costs least per week gained, and you watch for the moment another chain becomes critical. After that you have to gain on two chains at once, so every week gets more expensive.',
-            'Brooks’s law (Fred Brooks, The Mythical Man-Month, 1975) warns: adding people to a software project that is behind makes it later, through onboarding and coordination. He wrote it about software, but many see the same effect in other knowledge work.',
+            'Brooks’s law (Fred Brooks, The Mythical Man-Month, 1975) warns: adding people to a software project that is behind makes it later, through onboarding and coordination. Brooks wrote it about software, but many see the same effect in other knowledge work.',
           ],
           why: [
             'Gains on the critical path make other chains relatively longer. Once a second chain becomes as long, shortening one chain no longer helps: both have to get shorter.',
             'A new colleague first has to learn how the work runs and asks attention from the people who are already busy. That costs time before they deliver anything, and more people means more coordination.',
           ],
           simpler: [
-            'Think of two roads to the same city. Make one faster and the other becomes the longest route. You only gain further if you shorten both.',
-            'Think of a restaurant kitchen that is behind. Bring in an extra cook who does not know the menu and the first hours actually cost time: they have to learn where everything is and get in the way.',
+            'Think of two cleaners handing over a house together: the handover is when the slower one is done. Help the slower one and at some point the other becomes the slower, and you must help both.',
+            'Think of a building crew that is behind. Bring in an extra carpenter who does not know the project and the first days actually cost time: they must learn where everything is and get in the others’ way.',
           ],
           example: {
             kind: 'faded',
@@ -1874,8 +1874,8 @@ export default {
             'A deviation of a week seems small, but four times in a row points to a cause that does not go away. The trend shows such a pattern, a single report does not.',
           ],
           simpler: [
-            'Think of a route planner that keeps showing a later arrival time while you say “still fine”. You only see it if you keep the first forecast and compare it with each new one.',
-            'Think of a scale showing a kilo more every week. One week is noise; a line that rises every week tells you something structural is going on.',
+            'Think of a league where every postponed match simply gets a new date in the fixture list. After a while everything still looks on schedule. Keep the original fixture list and you see how much has slipped.',
+            'Think of a scale where the number is a bit higher every week. A single week is noise; a line that keeps rising tells you something structural is going on.',
           ],
           ask: [
             'r3',
@@ -1893,8 +1893,8 @@ export default {
             'Time, scope and budget are tied together: fix two and the third has to move. Whoever thinks only of time and money forgets that less work is also a way out.',
           ],
           simpler: [
-            'Think of a move with a fixed date: you can pay for more movers, or take less. Whoever thinks only of “pay more” forgets that fewer boxes also helps.',
-            'Think of buying a car: fast, good, cheap. You can pick two, never all three. Time, scope and budget work the same way.',
+            'Think of a print shop that must deliver an election leaflet before a fixed election date. A missed day is worthless there, so night work is defensible. With no fixed date it is smarter to move the date than to exhaust the team.',
+            'Think of a suitcase of fixed size: you take what fits. Want more and you take a bigger case (budget), pack for longer (time) or leave something at home (scope).',
           ],
           ask: [
             'r4',
@@ -2048,12 +2048,12 @@ export default {
       title: 'Estimating honestly',
       pre: [
         {
-          q: 'A team member says a task takes 5 days. He describes how it goes if everything works out. According to research on the planning fallacy (the habit of underestimating time), what is most likely?',
+          q: 'A team member says a task takes 5 days. They describe how it goes if everything works out. According to research on the planning fallacy (the habit of underestimating time), what is most likely?',
           options: [
-            'It takes about 5 days, because he knows the work',
+            'It takes about 5 days, because they know the work',
             'It is finished sooner, because experienced people estimate cautiously',
             'It takes noticeably longer than 5 days',
-            'It depends mostly on his experience with estimating',
+            'It depends mostly on their experience with estimating',
           ],
           answer: 'It takes noticeably longer than 5 days',
           why: 'People picture the work going smoothly and forget waiting for others and their normal job; so it usually takes noticeably longer than estimated.',
@@ -2072,7 +2072,7 @@ export default {
             'The pessimistic case lies further from the ordinary than the optimistic one: a task cannot cost less than nothing, but it can take much longer. That distant P pulls the average up.',
           ],
           simpler: [
-            'Think of a travel time: “an hour” sounds certain, but with traffic it can be two. “One to two hours” honestly says you do not know exactly.',
+            'Think of a pizza courier who says: “soon”. That says nothing. “Quick if it goes well, later if the bridge is open” shows where the uncertainty is and what to expect.',
             'Think of the road to work: on a good day you are there fast, usually a little later, on a day with an accident much later. That late case pulls your average up; the fast day can never be much faster.',
           ],
           ask: [
@@ -2092,8 +2092,8 @@ export default {
             'How comparable jobs really went already contains all the setbacks: they happened. Your own plan does not contain them yet, because you cannot foresee them.',
           ],
           simpler: [
-            'Think of how long you expect a visit to a friend to take: you count only the drive, not finding a parking space and drinking coffee. An estimate forgets in the same way what happens around the work.',
-            'Think of a cook saying how long dinner takes. If they look at their recipe, they name a short time. If they look at the last times they made it, they name a longer and more honest one.',
+            'Think of how long you expect a visit to a friend to take: you count only the drive, not finding the house number and the coffee. In the same way an estimate forgets what happens around the work.',
+            'Think of a hairdresser who books every client at the quickest cut and keeps running late. Look at how long clients really sat last week, with washing and chatting, and the planning is more honest.',
           ],
           ask: [
             'r4',
@@ -2111,12 +2111,12 @@ export default {
             'A holiday adds no hours of work, but it does take weeks out of the calendar. That is why it belongs to the duration: the hours of the work itself do not change.',
           ],
           simpler: [
-            'Think of painting a wall that is one day’s work. If you only have time on Saturday afternoons, it takes weeks, even though the work itself is only a day.',
-            'Think of a bakery that closes for two weeks: no more bread has to be baked, but the order is ready two weeks later.',
+            'Think of a book you could read in an afternoon. Read just a few minutes each evening and it takes weeks. The book has not got thicker; your time is smaller.',
+            'Think of a course: the lessons themselves take the same time, but the school holidays lengthen the time to the diploma. Holidays add no lesson material, they take weeks out of the calendar.',
           ],
           example: {
             kind: 'worked',
-            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThree-point: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to his normal work he can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
+            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThree-point: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to their normal work they can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
           },
           ask: [
             'r1',
@@ -2136,8 +2136,8 @@ export default {
             'A buffer everyone can see can be measured against progress. If it runs down faster than the work advances, you know early that the project is behind, while there is still time to steer.',
           ],
           simpler: [
-            'Think of a student with a deadline in three weeks: they start in the last week, because the room seems to be there. The time you give extra up front gets used.',
-            'Think of a fuel gauge in a car: you see how fast the tank empties. If it empties faster than you drive, you know before it is empty and can refuel.',
+            'Think of a student with a deadline a few weeks away: they start in the last week, because the room seems to be there. The time you give extra in advance gets used up.',
+            'Think of a rain barrel at a campsite where everyone can see how much is left. If it empties faster than the season advances, you know early, while you can still adjust.',
           ],
           ask: [
             'r2',
@@ -2152,12 +2152,12 @@ export default {
             'If you have to estimate something you do not know, say so and give a range plus what narrows it: “Four to eight weeks. After the data check in week 2 I can be sharper.” Experts differ on ranges for a board; most give the range plus the date they will sign for.',
           ],
           why: [
-            'Someone who is contradicted defends their number. Someone asked for their best and worst case thinks about what goes wrong and so arrives at a more honest number by themselves.',
+            'Someone who is contradicted often starts defending their number. Someone asked for their best and worst case thinks about what goes wrong and so arrives at a more honest number by themselves.',
             'A range with a date on which it narrows is honest about what you do not know and shows how you will find out. That way a board can plan without you promising false certainty.',
           ],
           simpler: [
             'Think of a mechanic who says: “that’s done in no time”. If you do not say it cannot be, but ask: “and if a part is missing?”, they name the long variant themselves.',
-            'Think of a weather forecast that says: “between two and eight degrees, we will know more tomorrow”. You know what to wear and when to look again.',
+            'Think of a doctor who says: “recovery will probably take some weeks; after the scan I can be more precise”. You know what you can plan and when you will know more.',
           ],
           ask: [
             'r3',
@@ -2181,14 +2181,14 @@ export default {
           tolerance: 0.1,
           unit: 'weeks',
           why: 'Duration = effort divided by hours per week: 24 / 4 = 6 weeks. Holidays and peak season come on top.',
-          hint: 'Divide the hours of work by the hours he really has per week.',
+          hint: 'Divide the hours of work by the hours they really have per week.',
         },
         {
           q: 'A team member wants to add 20% extra time to every task “to be safe”. You prefer one visible buffer at the end. What is your strongest argument?',
           options: [
             'Reserve inside a task usually gets used up, even if it could finish sooner',
             'That way you can promise the sponsor a shorter end date without taking risk',
-            'That way nobody needs to estimate a range for his own task any more',
+            'That way nobody needs to estimate a range for their own task any more',
             'A buffer at the end doesn’t count towards the duration',
           ],
           answer: 'Reserve inside a task usually gets used up, even if it could finish sooner',
@@ -2197,7 +2197,7 @@ export default {
         {
           q: 'The sponsor asks on day one how long the data analysis takes. You don’t yet know how good the data is. What is the best answer?',
           options: [
-            '“Four weeks.” A number gives him something to hold on to and you adjust later',
+            '“Four weeks.” A number gives them something to hold on to and you adjust later',
             '“I’ll know after the analysis, so I can’t say anything now”',
             '“Four to eight weeks; after the data check in week 2 I’ll know more”',
             '“About six weeks, like the previous project”',
@@ -2372,8 +2372,8 @@ export default {
             'A norm figure sums up a lot of earlier experience in one figure. But the norm holds for the situation in which it was set; if the work grows differently, the estimate goes wrong with it.',
           ],
           simpler: [
-            'Think of the question of how long a walk takes. You say: “same as last time, about two hours”. Quick and handy, but only if the route really is similar and you know how long it really took then.',
-            'Think of a baker who says: “three eggs per cake”. For ten cakes they work out thirty eggs. That holds until the cakes change, or until they bake in batches.',
+            'Think of a caterer quoting a price for a reception: “like last year’s, with about as many guests”. That is quick, and right only if that event really was similar and they know what it really cost, not what was budgeted.',
+            'Think of a paint tin: the label says how many square metres a litre covers. For a big wall you scale it up. That holds until the wall is rough or must go dark; then more goes on.',
           ],
           example: {
             kind: 'worked',
@@ -2397,7 +2397,7 @@ export default {
           ],
           simpler: [
             'Think of a renovation where the builder prices each little job separately and adds them up. That is accurate, but it takes a lot of calculation and only works once the drawing is done.',
-            'Think of five friends who each estimate their own travel time and then add everything up. One is cautious, another forgets the traffic jam. Together you get a figure that is not right.',
+            'Think of a school trip where every parent works out for themselves how much to drink is needed. One takes a generous stock, another thinks of the average and forgets the heat. Add it all up and the total is wrong.',
           ],
           ask: [
             'r1',
@@ -2416,8 +2416,8 @@ export default {
             'One earlier project can be an exception. A group gives a spread: you see what is common and what is extreme, and can place your own estimate in it honestly.',
           ],
           simpler: [
-            'Think of renovating a house. From the inside you think: “a month”. If you ask three neighbours who did the same, it often turns out to be two. The neighbours have already lived through the setbacks.',
-            'Think of a weather forecaster who looks not only at today’s sky but also at what happened in the past under such skies. They adjust their forecast to what really happened.',
+            'Think of a new hire who tells themselves: “I will be up to speed quickly”. Ask colleagues who started earlier and it turns out to take much longer. They have already met the setbacks.',
+            'Think of a credit assessor who does not only judge the applicant’s story but also how it went for earlier applicants who resembled them. That places the story in what really happened.',
           ],
           ask: [
             'r2',
@@ -2436,8 +2436,8 @@ export default {
             'A conversation about the difference forces the team to name the assumption one sum rests on, and that often produces the missing work package.',
           ],
           simpler: [
-            'Think of two navigation apps that give a different arrival time. You do not blindly take one; you look at why they differ, for example a traffic jam or a diversion.',
-            'Think of two people measuring the same room and getting a different figure. Only when they look together do they find that one counted the alcove and the other did not.',
+            'Think of two thermometers in the same room showing different numbers. You do not blindly average; you look for why they differ: is one in the sun?',
+            'Think of two people who do the same sum and get different answers. Only when they lay their steps side by side does it turn out one forgot an amount.',
           ],
           ask: [
             'r6',
@@ -2468,13 +2468,13 @@ export default {
         {
           q: 'An expert estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. What do you do according to the outside view?',
           options: [
-            'Place his estimate in the spread of those projects and plan with an overrun',
-            'Have him work out his own plan step by step again and explain it',
+            'Place their estimate in the spread of those projects and plan with an overrun',
+            'Have them work out their own plan step by step again and explain it',
             'Ask an external consultant to make an independent estimate of their own',
-            'Ask him for a three-point estimate and take the PERT average',
+            'Ask them for a three-point estimate and take the PERT average',
           ],
-          answer: 'Place his estimate in the spread of those projects and plan with an overrun',
-          why: 'The outside view looks at how comparable projects actually went: you place the estimate in the reference class. Working his plan out step by step again is exactly the inside view, and a three-point estimate from him is still his own plan.',
+          answer: 'Place their estimate in the spread of those projects and plan with an overrun',
+          why: 'The outside view looks at how comparable projects actually went: you place the estimate in the reference class. Working their plan out step by step again is exactly the inside view, and a three-point estimate from them is still their own plan.',
         },
         {
           q: 'An earlier rollout across 8 clusters really took 20 days (15 had been planned). How many days do you estimate analogously for 12 comparable clusters, if the work grows in proportion?',
@@ -2601,7 +2601,7 @@ export default {
             'The further apart the pessimistic and optimistic figures lie, the less certain the estimate. Dividing the difference by six turns that distance into one figure you can keep calculating with.',
           ],
           simpler: [
-            'Think of two people estimating their travel time: one says “about three quarters of an hour”, the other “between half an hour and an hour and a half”. The second is much less certain. The standard deviation is simply one figure that expresses that width.',
+            'Think of two shooters: one almost always hits the bullseye, the other scatters over the whole target. Both can average the same centre, but the spread says how wide the shots lie. The standard deviation is one number for that width.',
           ],
           ask: [
             'r0',
@@ -2635,7 +2635,7 @@ export default {
             'A date without a probability does not say how much room is in it. By choosing the probability level you plan at, you decide consciously how much risk of overrun you take.',
           ],
           simpler: [
-            'Think of the weather forecast: “50% chance of rain tomorrow” or “80%”. You only take an umbrella at a high chance. In the same way you choose how big a chance of making it you want for a date.',
+            'Think of a ferry you have to catch. Plan on the average travel time and you miss it about half the time. Plan with more room and you almost always make it. How much room you take decides how much chance you take.',
           ],
           example: {
             kind: 'faded',
@@ -2652,13 +2652,13 @@ export default {
           id: 'weak',
           title: 'The weak spot and simulation',
           teach: [
-            'The weak spot: activities are often not independent. If the supplier is late, they are often late everywhere; if the data is poor, it hits every analysis. Then the real spread is larger than the formula says.\n\nA Monte Carlo simulation has the computer run the schedule thousands of times with random durations within each range. You see how often you meet a date, including where parallel chains merge.',
+            'The weak spot: activities are often not independent. If the supplier is late, they are often late everywhere; if the data is poor, it hits every analysis. Then the real spread is larger than the formula says.\n\nA Monte Carlo simulation has the computer run the schedule thousands of times with random durations within each range. You see how often you meet a date, including where parallel chains merge. If it draws every duration separately, it misses the same link.',
           ],
           why: [
             'The rule that variances add up assumes separate activities. If they hang on the same cause, they overrun together and nothing cancels out.',
           ],
           simpler: [
-            'Think of five cars driving to the same festival. If the only access road jams, they are all stuck. Their travel times do not cancel each other out, they overrun together.',
+            'Think of cars all driving to the same festival. If the only access road jams, they all sit in the queue. Their travel times do not cancel out, they overrun together.',
           ],
           ask: [
             'r6',
@@ -2674,7 +2674,7 @@ export default {
             'Calculation costs time and suggests accuracy. It only pays off when it improves the decision, and on a smaller project a simulation rarely changes the outcome.',
           ],
           simpler: [
-            'Think of a shopping list. For a week’s menu you jot things down and that is it; for a wedding with two hundred guests you calculate far more carefully. How much you work out depends on what is at stake.',
+            'Think of a garden path: for a plank over a ditch you judge by eye; for a bridge you have an engineer calculate. How much you calculate depends on what is at stake.',
           ],
           ask: [
             'r7',
@@ -2684,15 +2684,15 @@ export default {
       said: 'What you hear in projects: “Eighteen weeks. How sure? Well, just, eighteen weeks.”',
       recall: [
         {
-          q: 'An activity has O = 4, M = 6 and P = 16 days. What is the standard deviation according to PERT, (P − O) / 6?',
+          q: 'An activity has O = 6, M = 9 and P = 24 days. What is the standard deviation according to PERT, (P − O) / 6?',
           options: [
-            '2 days',
-            '12 days',
-            '1.7 days',
+            '3 days',
+            '18 days',
+            '4.5 days',
             '6 days',
           ],
-          answer: '2 days',
-          why: '(16 − 4) / 6 = 12 / 6 = 2 days. The most likely figure M plays no part in this formula.',
+          answer: '3 days',
+          why: '(24 − 6) / 6 = 18 / 6 = 3 days. The most likely figure M plays no part in this formula.',
         },
         {
           q: 'Two independent activities on the critical path have a standard deviation of 3 and 4 weeks. What is the standard deviation of the path together, in weeks?',
@@ -2707,8 +2707,8 @@ export default {
           options: [
             'For independent activities you add variances; that gives about 3.5 days',
             'Nothing: you simply add the spreads of a chain, just like the durations',
-            'He should multiply the spreads by one another instead of adding them up together',
-            'He should first take the square root of the standard deviations one by one and then add',
+            'They should multiply the spreads by one another instead of adding them up together',
+            'They should first take the square root of the standard deviations one by one and then add',
           ],
           answer: 'For independent activities you add variances; that gives about 3.5 days',
           why: 'Not everything goes wrong at once: you add variances (4 + 4 + 4 = 12) and the square root is about 3.5. This holds only if the activities are independent.',
@@ -2861,7 +2861,7 @@ export default {
             'One specialist cannot work in two places at once. If two tasks are drawn in parallel but need the same person, the second slides back and the work takes longer than the path says.',
           ],
           simpler: [
-            'Think of two jobs in a house that both need the plumber. On paper they can happen together, but he can only be in one place. So one waits for the other, and your job takes longer.',
+            'Think of two housemates who both want to do their laundry today, but there is one washing machine. Their loads have nothing to do with each other, yet one must wait for the other.',
           ],
           ask: [
             'r3',
@@ -2871,7 +2871,7 @@ export default {
           id: 'buffer',
           title: 'One shared project buffer',
           teach: [
-            'His idea: remove the hidden reserve from every task. Estimate each task at a duration you meet about half the time, and put the removed reserve together at the end as a project buffer. A common rule of thumb is half of the time removed; others use a third, or calculate it.',
+            'Goldratt’s idea: remove the hidden reserve from every task. Estimate each task at a duration you meet about half the time, and put the removed reserve together at the end as a project buffer. A common rule of thumb is half of the time removed; others calculate it statistically.',
             'Pooled reserve can be smaller than separate reserves together, for the same reason as with variances: not everything overruns at once. A setback in one task is absorbed by the shared buffer, while a windfall elsewhere does not drain it.',
           ],
           why: [
@@ -2879,8 +2879,8 @@ export default {
             'A shared buffer is only used where a task really overruns. So a smaller total reserve still covers the same uncertainty.',
           ],
           simpler: [
-            'Think of five housemates who each keep their own emergency pot of ten euros. Together that is fifty, but usually only one has bad luck in a month. One shared pot of twenty covers the same.',
-            'Think of insurance: a thousand people put money into a pot together. Not everyone has damage, so the pot can be much smaller than everything they would each save separately.',
+            'Think of a bag of crisps divided into little bowls, one per day of the week. Each bowl gets eaten on its own day, even without appetite. Put it all in one dish and you take only what you need.',
+            'Think of insurance: many people put money into one pot together. Not everyone has a claim, so the pot can be much smaller than everything they would each save separately.',
           ],
           ask: [
             'r0',
@@ -2919,8 +2919,8 @@ export default {
             'The management reserve is meant for risks from outside the project. It therefore sits with the sponsor, so the project buffer is not quietly topped up.',
           ],
           simpler: [
-            'Think of your fuel gauge and the route driven. If the tank is already half empty when you have driven only a quarter, you know you must adjust, long before it is empty.',
-            'Think of a family’s savings: the small emergency pot is yours, but the parents manage the big savings pot. That way nobody loses the big reserve by accident.',
+            'Think of your fuel gauge and the distance driven. If the tank is already far down while you have only driven a short way, you know to adjust, long before it is empty.',
+            'Think of a fire station with its own spare hose. For a big fire the commander asks the region for extra engines; the region keeps them under its control, so they are not quietly used up on small jobs.',
           ],
           example: {
             kind: 'faded',
@@ -2939,7 +2939,7 @@ export default {
             'Experts disagree about critical chain. Supporters report shorter lead times; critics say tight estimates put people under pressure and that the rules of thumb for buffer size have little evidence behind them.\n\nEven without the full method you can use its heart: one visible buffer and a chart of use against progress. A sharp question in every steering group: “How much buffer is used, and how much of the work is done?”',
           ],
           why: [
-            'An estimate you only meet half the time feels like failing to people. And a buffer size from a rule of thumb has not been tested, so you can use the idea without blindly following the figures.',
+            'An estimate you only meet half the time can feel like failing. And a buffer size from a rule of thumb has not been tested, so you can use the idea without blindly following the figures.',
           ],
           simpler: [
             'Think of a diet. The core idea, eat less than you burn, works for many people. But the exact calorie figures from a book are not right for everyone. Use the idea, check the numbers.',
@@ -2973,7 +2973,7 @@ export default {
         {
           q: 'On the fever chart 30% of the critical chain is done and 60% of the project buffer is used. The team lead says: “Buffers get used up, that’s what they are for.” What is your reaction?',
           options: [
-            'He is right: buffer use is normal during execution',
+            'They are right: buffer use is normal during execution',
             'The buffer was estimated too large and can be reduced',
             'You top up the buffer from the management reserve and carry on',
             'The buffer is used faster than the work progresses: act now',
@@ -3109,7 +3109,7 @@ export default {
           ],
           simpler: [
             'Think of a sign “careful, slippery floor” without anyone whose job it is to deal with it. The sign only helps when it also says who dries the floor and when.',
-            'Think of a housemate saying: “someone should do the dishes”. Nothing happens. If you say: “Pieter, tonight at eight”, everyone knows who and when.',
+            'Think of a housemate who says: “somebody should do the dishes”. Nothing happens. Say: “Pieter, tonight after dinner”, and everyone knows who and when.',
           ],
           ask: [
             'r0',
@@ -3126,7 +3126,7 @@ export default {
             'Likelihood and impact are mostly guesses, so a small difference in score says little. The score helps you order the list; what makes the risk smaller is a concrete action.',
           ],
           simpler: [
-            'Think of a rating for a restaurant: two restaurants with almost the same rating say little about which to choose. The rating sorts roughly; you decide on what you know about the food.',
+            'Think of the judges at figure skating: two skaters with almost the same score say little about who was better. The score sorts roughly; you decide on what you saw.',
           ],
           ask: [
             'r4',
@@ -3143,7 +3143,7 @@ export default {
             'A list without a fixed moment to look at it quietly goes out of date. Discussing only five risks and their owners each time costs little time and keeps the list current.',
           ],
           simpler: [
-            'Think of a plant on your desk. If you water it a little each week, it lives. If you put it in a cupboard after the first day, it is dead within a month.',
+            'Think of a plant on your desk. Water it a little every week and it lives. Put it in the cupboard after the first day and it is dead before long.',
           ],
           ask: [
             'r1',
@@ -3154,19 +3154,19 @@ export default {
           title: 'The pre-mortem',
           teach: [
             'The pre-mortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.',
-            'Because the failure is imagined as fact, people name things they would not say otherwise: the sponsor might leave, the night shift won’t accept it, the IT change isn’t budgeted. Klein cites Mitchell, Russo and Pennington (1989): by his account, this “prospective hindsight” (looking back from an imagined future) increases the ability to identify the right reasons by 30%.',
+            'Because the failure is imagined as fact, people name things they would not say otherwise: the sponsor might leave, the night shift won’t accept it, the IT change isn’t budgeted. Klein cites Mitchell, Russo and Pennington (1989): by Klein’s account, this “prospective hindsight” (looking back from an imagined future) increases the ability to identify the right reasons by 30%.',
           ],
           why: [
-            'Anyone asked what might go wrong gives careful answers and stays quiet on what is sensitive. A failure stated as fact makes it normal to say what you already thought.',
+            'Anyone asked what might go wrong often gives careful answers, and what is sensitive stays unsaid. A failure stated as fact makes it normal to say what you already thought.',
             'Looking back gives the mind a concrete outcome to explain, and that produces more and sharper reasons than looking ahead at something vague.',
           ],
           simpler: [
-            'Think of a friend who asks: “What could go wrong with my wedding?” You carefully say “not much”. If they say: “The wedding failed, why?”, you immediately name the weather, the guests and the music.',
+            'Think of a friend who asks: “What could go wrong with my new shop?” You say carefully “not much”. If they say: “The shop went bankrupt after a year, why?”, you immediately name the rent, the competitor and the location.',
             'Think of a detective who already knows the crime and reasons backwards. That is easier than predicting what might happen.',
           ],
           example: {
             kind: 'worked',
-            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute pre-mortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with these five.',
+            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute pre-mortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with the top five of the register.',
           },
           ask: [
             'r3',
@@ -3185,7 +3185,7 @@ export default {
           ],
           simpler: [
             'Think of a colleague who finds your presentation poor. If you put that in the group email, you get a quarrel. You would rather walk over and quietly ask in private what bothers them.',
-            'Think of a smoke alarm: you do not know whether a fire will come, but you test it cheaply. And you watch for the first smell of smoke, not only the flames.',
+            'Think of a mountaineer who does not know whether the weather will turn. They send a cheap scout ahead first and watch for the first clouds on the way, not only the storm.',
           ],
           ask: [
             'r2',
@@ -3222,10 +3222,10 @@ export default {
             'You write it literally in the register, because a register must be honest',
             'You leave it out of the register and watch it yourself',
             'You list it as a theme and discuss the real point one-on-one',
-            'You tell the sponsor, so he convinces the plant manager himself',
+            'You tell the sponsor, so they convince the plant manager themselves',
           ],
           answer: 'You list it as a theme and discuss the real point one-on-one',
-          why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you his support; leaving it out makes the risk invisible. Having the sponsor persuade him can be part of that conversation, but then the risk is recorded nowhere.',
+          why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you their support; leaving it out makes the risk invisible. Having the sponsor persuade them can be part of that conversation, but then the risk is recorded nowhere.',
         },
         {
           q: 'In a pre-mortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
@@ -3350,7 +3350,7 @@ export default {
             'How often the steering group meets',
           ],
           answer: 'What the sponsor will concretely do',
-          why: 'The sponsor is often named but seldom spelled out: what he does, how fast he decides and how you reach him. That’s why you write that role down with him.',
+          why: 'The sponsor is often named but seldom spelled out: what they do, how fast they decide and how you reach them. That’s why you write that role down with them.',
         },
       ],
       parts: [
@@ -3366,7 +3366,7 @@ export default {
             'With two owners each can leave the decision to the other. And whoever hears ten people before each decision waits for a round of opinions.',
           ],
           simpler: [
-            'Think of a group trip. One person books (does the work), one is the leader who says “it is settled” (owner), a few think along about the route, the rest hear the plan. That way it is clear who is what.',
+            'Think of a street barbecue. One neighbour grills the meat (does the work), the chair of the residents’ association says “it is sorted” (owner), a few neighbours help think about the menu and the rest get a message.',
             'Think of two captains on one ship: they steer in different directions and nobody feels responsible. And a crew that votes at every turn never reaches the other side.',
           ],
           ask: [
@@ -3378,7 +3378,7 @@ export default {
           id: 'owner',
           title: 'One owner, from the client',
           teach: [
-            'One owner per deliverable, from the client side where possible. You can be responsible for the analysis; the planning manager should be accountable for the new planning process, because he has to run it after you leave.',
+            'One owner per deliverable, from the client side where possible. You can be responsible for the analysis; the planning manager should be accountable for the new planning process, because they have to run it after you leave.',
             'If the client won’t own any deliverable, you have a project they are watching, not doing. That’s a red flag (a warning sign) worth raising in week one.',
           ],
           why: [
@@ -3386,8 +3386,8 @@ export default {
             'A client who wants to own nothing leaves the work to you and will not take it over. Saying so in week one leaves time to change it.',
           ],
           simpler: [
-            'Think of a gardener who lays out a border but does not stay with the owner. If the owner never waters it, the border is dead after a month. The garden must belong to the owner.',
-            'Think of a child who says “mum will do my homework”. At school it shows. In a project you see it in week one in whoever wants to own nothing.',
+            'Think of a babysitter who introduces a new bedtime routine. If the parents do not carry it on themselves, it is gone as soon as the sitter leaves. The routine has to belong to the parents.',
+            'Think of a learner who watches every cycling lesson but never gets on the bike. You see it in the very first lesson, and then you can still do something about it.',
           ],
           ask: [
             'r0',
@@ -3404,7 +3404,7 @@ export default {
             'A sponsor who is only “formally” a sponsor is absent when you need them. Concrete tasks with a deadline, promised by themselves, make their role checkable.',
           ],
           simpler: [
-            'Think of a neighbour who says “just ask if you need help”. That is kind, but they do not come. If you agree: “Saturday ten o’clock, you hold the ladder”, they are there.',
+            'Think of a neighbour who says “just ask if you need help”. That is kind, but they do not come. Agree “Saturday morning, you hold the ladder”, and they are there.',
           ],
           example: {
             kind: 'worked',
@@ -3443,7 +3443,7 @@ export default {
           ],
           simpler: [
             'Think of a fire drill that exists only on paper. If nobody has walked the escape route, nobody knows the way when it really counts. The conversation about it is the drill.',
-            'Think of a list of emergency numbers on the fridge. Whether it has three or four columns, what matters is that you know whom to call.',
+            'Think of a list of emergency numbers on the fridge. Whether it has one column more or less, what matters is that you know who to call.',
           ],
           ask: [
             'r6',
@@ -3472,7 +3472,7 @@ export default {
             'The steering group can no longer approve your deliverable',
           ],
           answer: 'Once you leave, nobody runs and guards the process',
-          why: 'A client person must be accountable because he has to run it after you leave. Otherwise you have a project the client watches instead of does. Paying for longer may play a part, but the real risk is that the process stops once you leave.',
+          why: 'A client person must be accountable because they have to run it after you leave. Otherwise you have a project the client watches instead of does. Paying for longer may play a part, but the real risk is that the process stops once you leave.',
         },
         {
           q: 'While drawing up the RACI, two managers both turn out to think they decide the shift pattern. What do you do?',
@@ -3489,14 +3489,14 @@ export default {
           kind: 'best',
           q: 'You want to make the sponsor’s role explicit. What is the best way?',
           options: [
-            'Write down with him what he does, such as deciding on scope within a week',
-            'Invite him to the meetings, so he stays informed about progress',
-            'Copy a sponsor’s tasks from the method into the plan and have him read it',
-            'Have the team write down what the sponsor should do and then put that to him',
+            'Write down with them what they do, such as deciding on scope within a week',
+            'Invite them to the meetings, so they stay informed about progress',
+            'Copy a sponsor’s tasks from the method into the plan and have them read it',
+            'Have the team write down what the sponsor should do and then put that to them',
           ],
-          answer: 'Write down with him what he does, such as deciding on scope within a week',
-          close: 'Have the team write down what the sponsor should do and then put that to him',
-          why: 'Concrete tasks with a deadline, written down together with him: then the role is checkable and he has said yes to it himself. Having the team write down its expectations is good too and wins when you can’t meet him for weeks, but without his own commitment it stays a wish. Having him read a role from the method is generic and asks him to commit to nothing.',
+          answer: 'Write down with them what they do, such as deciding on scope within a week',
+          close: 'Have the team write down what the sponsor should do and then put that to them',
+          why: 'Concrete tasks with a deadline, written down together with them: then the role is checkable and they have said yes to it themselves. Having the team write down its expectations is good too and wins when you can’t meet them for weeks, but without their own commitment it stays a wish. Having them read a role from the method is generic and asks them to commit to nothing.',
         },
         {
           q: 'Which statements about a RACI are right? Select all that apply.',
@@ -3606,15 +3606,15 @@ export default {
       title: 'Planning people and capacity',
       pre: [
         {
-          q: 'A shift lead is on your project “for 100%”, but also runs his normal shift. How many project hours a week do you plan with?',
+          q: 'A shift lead is on your project “for 100%”, but also runs their normal shift. How many project hours a week do you plan with?',
           options: [
             '40 hours, because that is what was agreed',
-            'What he really has free: often 4 to 8 hours',
-            '20 hours, half of his week, as a fair compromise',
+            'What they really have free: often 4 to 8 hours',
+            '20 hours, half of their week, as a fair compromise',
             'As many as the project needs that week',
           ],
-          answer: 'What he really has free: often 4 to 8 hours',
-          why: 'Availability is rarely 40 hours: after meetings, breakdowns and normal work often 4 to 8 hours are left. Ask him and plan with that number.',
+          answer: 'What they really have free: often 4 to 8 hours',
+          why: 'Availability is rarely 40 hours: after meetings, breakdowns and normal work often 4 to 8 hours are left. Ask them and plan with that number.',
         },
       ],
       parts: [
@@ -3628,7 +3628,7 @@ export default {
             'The order of tasks says nothing about who carries them out. If one person has two tasks in the same week, they cannot do both and something slips.',
           ],
           simpler: [
-            'Think of a dinner plan in which every dish is ready on time, but one cook has to stir everything at once. On paper the order is right, in the kitchen it does not work.',
+            'Think of a cleaning crew with one worker who has to work in two buildings at once. Each building has its own schedule that works, but the worker can only be in one place.',
           ],
           ask: [
             'r6',
@@ -3658,8 +3658,8 @@ export default {
           id: 'leveling',
           title: 'Leveling and smoothing',
           teach: [
-            'Resource leveling moves tasks until nobody is overloaded, even if the end date gets later. The critical path can change: a task that has to wait for the same engineer suddenly becomes critical.',
-            'Resource smoothing is gentler: you only move within the float, so peaks flatten without changing the end date. If that doesn’t work, you have to choose: finish later, more people, or less work.',
+            'Resource leveling moves tasks until nobody is overloaded, even if the end date gets later. The critical path, the longest chain of dependent work that sets the end date, can change: a task that has to wait for the same engineer suddenly becomes critical.',
+            'Resource smoothing is gentler: you only move within the float (how far a task may move without the end date moving), so peaks flatten without changing the end date. If that doesn’t work, you have to choose: finish later, more people, or less work.',
           ],
           why: [
             'Whoever is overloaded cannot do two things at once. Moving until there is room solves that, but the work that comes after the moved task moves along.',
@@ -3667,13 +3667,13 @@ export default {
           ],
           simpler: [
             'Think of a busy diary. You move an appointment to a quieter day: that works if there is no deadline. If everything must be finished by Friday, only choosing remains: later, help or less.',
-            'Think of spreading a chore over three evenings instead of one. The evening before is less busy, but the chore is still finished on time as long as you have room.',
+            'Think of spreading a chore over several evenings instead of one. The first evening is less busy, but the chore is still done on time as long as you have room.',
           ],
           example: {
             kind: 'faded',
             text: 'At a metalworking company the maintenance engineer has 8 hours a week for your project. Planned: a SMED video analysis (filming a changeover and taking it apart step by step), 16 hours, spread over weeks 3 and 4; and a breakdown analysis of 12 hours in week 4, with 2 weeks of total float. The histogram shows week 3: 8 hours, week 4: 20 hours.',
             ask: 'How do you solve the overallocation without moving the end date?',
-            reveal: 'Week 4 is 20 − 8 = 12 hours over. The breakdown analysis has 2 weeks of float, so with resource smoothing you move it to weeks 5 and 6, 6 hours a week. Then week 4 is 8 hours, weeks 5 and 6 are 6 hours each: nobody above 8, same end date.\n\nYou confirm it with his manager, because in those weeks he really has to be free.',
+            reveal: 'Week 4 is 20 − 8 = 12 hours over. The breakdown analysis has 2 weeks of float, so with resource smoothing you move it to weeks 5 and 6, 6 hours a week. Then week 4 is 8 hours, weeks 5 and 6 are 6 hours each: nobody above 8, same end date.\n\nYou confirm it with their manager, because in those weeks they really have to be free.',
           },
           ask: [
             'r1',
@@ -3692,8 +3692,8 @@ export default {
             'A continuous block lets someone keep working without switching, and only the line manager can really say what is left undone in those weeks.',
           ],
           simpler: [
-            'Think of one plumber for three houses in the same street. Each time he drives back and forth, time is lost, and all three wait for him. Better a whole morning at one house.',
-            'Think of a cook lent out by a restaurant. The cook says yes easily, but the head chef decides whether the kitchen team can spare them. The chef’s agreement counts.',
+            'Think of a supply teacher who is at a different school every day. Each time they travel and read in, time is lost, and all the schools wait for them. Better a whole week at one school.',
+            'Think of a librarian who gladly helps at another branch for a week. It is the director who decides whether their own desk can stay closed that week.',
           ],
           ask: [
             'r2',
@@ -3704,15 +3704,15 @@ export default {
           title: 'How precise must it be?',
           teach: [
             'Experts disagree on how precise this needs to be. Hours per person per week feels precise, but is often false certainty; a rough check per role per month also catches the big clashes.',
-            'You make the real agreement with the line manager, not only with the employee, who says yes too easily. A sharp question: “What does he leave undone in the weeks he works on the project?”',
+            'You make the real agreement with the line manager, not only with the employee, who says yes too easily. A sharp question: “What does that person leave undone in the weeks they work on the project?”',
           ],
           why: [
             'Estimates of hours per week are themselves uncertain, so the figure looks more accurate than it is. A rough check only looks for the big clashes and takes much less effort.',
             'An employee wants to help and says yes. What they leave undone for it is decided by their manager, so only there can you agree that the time is really free.',
           ],
           simpler: [
-            'Think of planning a birthday party. A quarter-hourly schedule for every guest is overkill; one check that no two big things fall on the same afternoon is enough.',
-            'Think of a house guest who says “happy to help you move”. Whether they really can depends on their boss; so ask the boss whether they are free on Saturday.',
+            'Think of buying a rug: measuring to the centimetre is overkill; a rough size shows whether it fits the room. That catches the big mistakes.',
+            'Think of a choir member who promises to join a performance. Whether they really can depends on their employer, so ask there whether they get time off.',
           ],
           ask: [
             'r3',
@@ -3722,12 +3722,12 @@ export default {
       said: 'What you hear in projects: “Kees will just do it. Kees just does everything.”',
       recall: [
         {
-          q: 'A planner works 40 hours a week: 30 go to her normal planning work and 4 to meetings. In week 7, 15 hours of project tasks are on her name. How many hours is she overloaded in week 7?',
+          q: 'A planner works 40 hours a week: 30 go to their normal planning work and 4 to meetings. In week 7, 15 hours of project tasks are under their name. How many hours are they overloaded in week 7?',
           number: 9,
           tolerance: 0.1,
           unit: 'hours',
           why: 'Available for the project: 40 − 30 − 4 = 6 hours. Planned is 15 hours, so 15 − 6 = 9 hours too many.',
-          hint: 'First subtract what she already spends on normal work and meetings.',
+          hint: 'First subtract what they already spend on normal work and meetings.',
         },
         {
           q: 'The histogram shows the engineer has twelve hours too many in week 4. The end date may not move, and the overloaded task has 2 weeks of float. Which approach do you choose?',
@@ -3735,10 +3735,10 @@ export default {
             'Resource leveling: move the task until nobody is overloaded, even if the end moves',
             'Add an extra engineer and split the task between them',
             'Resource smoothing: move the task within its float to weeks 5 and 6',
-            'Agree overtime in week 4 with the engineer himself',
+            'Agree overtime in week 4 with the engineer directly',
           ],
           answer: 'Resource smoothing: move the task within its float to weeks 5 and 6',
-          why: 'Smoothing moves within the float, so the peaks flatten without changing the end date. Leveling may move the end, which is ruled out here; extra people cost money and learning time. Agreeing overtime with the engineer himself bypasses his line manager and doesn’t fix the peak in the plan.',
+          why: 'Smoothing moves within the float, so the peaks flatten without changing the end date. Leveling may move the end, which is ruled out here; extra people cost money and learning time. Agreeing overtime with the engineer directly bypasses their line manager and doesn’t fix the peak in the plan.',
         },
         {
           q: 'An engineer of 40 hours a week works on two projects. With Weinberg’s rule of thumb of about 20% lost to switching: how many hours a week are left for real work?',
@@ -3752,15 +3752,15 @@ export default {
           why: '20% of 40 hours goes to switching: 40 − 8 = 32 hours. You then still have to split that over two projects.',
         },
         {
-          q: 'You need a scarce PLC programmer for six weeks and he says yes straight away. With whom do you make the real agreement about his time?',
+          q: 'You need a scarce PLC programmer for six weeks and they say yes straight away. With whom do you make the real agreement about their time?',
           options: [
-            'With the specialist himself, because he knows best what he can handle',
+            'With the specialist directly, because they know best what they can handle',
             'With the sponsor, because the sponsor holds the budget for the project',
-            'With HR, because they handle his hours and contract',
-            'With his line manager, who decides what is left undone',
+            'With HR, because they handle their hours and contract',
+            'With their line manager, who decides what is left undone',
           ],
-          answer: 'With his line manager, who decides what is left undone',
-          why: 'The employee says yes too easily; the line manager decides what is left undone in those weeks. Without his agreement the arrangement is worth nothing.',
+          answer: 'With their line manager, who decides what is left undone',
+          why: 'The employee says yes too easily; the line manager decides what is left undone in those weeks. Without their agreement the arrangement is worth nothing.',
         },
         {
           q: 'Which statements about resource leveling and smoothing are right? Select all that apply.',
@@ -3888,7 +3888,7 @@ export default {
             'A small chance of a large amount can weigh as much as a large chance of a small amount. By putting both in money, you can lay them side by side.',
           ],
           simpler: [
-            'Think of a ticket with a one in ten chance of winning a hundred euros. You never get exactly ten euros, but on average over many draws that is what the ticket is worth. That is how you compare tickets.',
+            'Think of a ticket with a small chance of a big prize. You never get exactly the average value, but in the long run that is what the ticket is worth. That is how you compare a small chance of a lot with a big chance of a little.',
           ],
           ask: [
             'r0',
@@ -3906,7 +3906,7 @@ export default {
             'What is outside your authority you cannot solve. Only someone with power can do something about it, so the risk has to land there.',
           ],
           simpler: [
-            'Think of rain on your picnic day. You can move the day (avoid), use the organiser’s insurance or tent (transfer), bring an umbrella (mitigate), or get wet (accept).',
+            'Think of the chance your bike gets stolen. You can stop leaving it outside (avoid), take insurance (transfer), buy a better lock (mitigate), or carry the risk (accept).',
             'Think of a leaking shared gutter. You cannot repair it; only the owners’ association can. You report it there: that is escalating.',
           ],
           ask: [
@@ -3926,7 +3926,7 @@ export default {
             'The question about what might go our way forces the team to examine that side too, which is quickly forgotten when asking “what might go wrong”.',
           ],
           simpler: [
-            'Think of a farmer who only looks at storms in the weather report. If a warm week is also coming, they can harvest earlier. Whoever only watches for danger misses the chance.',
+            'Think of a shopkeeper who only watches for stock shortages and does not notice a hot summer coming for which they could order more ice cream. Whoever only watches for danger misses the chance.',
             'Think of a captain who watches not only for sandbanks but also for a favourable wind. Whoever looks for a good wind on purpose sails faster than whoever lets it pass.',
           ],
           ask: [
@@ -3946,7 +3946,7 @@ export default {
           ],
           simpler: [
             'Think of a household budget: one pot for known costs like an annual car check, and a separate pot for what nobody can predict. By giving each its own purpose you know where the money went.',
-            'Think of two jars of money in the kitchen: one for the known groceries, one for unexpected spending. If everything is in one jar, nobody knows why it is empty.',
+            'Think of a hospital ward with a small petty-cash fund for small costs, while the board keeps a separate emergency fund for a major failure. Keeping them apart shows which kind of setback cost the money.',
           ],
           example: {
             kind: 'faded',
@@ -3972,8 +3972,8 @@ export default {
             'A limit in euros from the sponsor gives you a rule: above that amount you report it, below it you decide yourself.',
           ],
           simpler: [
-            'Think of a grocery budget. You add up the five most expensive items exactly and round the rest. Whoever tracks every price to the cent is mostly busy calculating.',
-            'Think of a child asking how much pocket money they may spend without asking. Once you name an amount, they know when to report.',
+            'Think of a garden centre planning its stock: it counts the expensive trees exactly and rounds the seeds. Precision pays only where the money really matters.',
+            'Think of a smoke alarm: it only goes off above a set smoke level. With no threshold it beeps at every slice of toast; with one you know a beep matters.',
           ],
           ask: [
             'r7',
@@ -3995,7 +3995,7 @@ export default {
           options: [
             'Access that only comes after a board decision of the client, which you can’t influence',
             'A supplier who may be a week late, covered by a second supplier kept in reserve',
-            'A team member who is often ill, which you discuss with his manager and solve together',
+            'A team member who is often ill, which you discuss with their manager and solve together',
             'The risk with the highest score on the list, whoever can act on it',
           ],
           answer: 'Access that only comes after a board decision of the client, which you can’t influence',

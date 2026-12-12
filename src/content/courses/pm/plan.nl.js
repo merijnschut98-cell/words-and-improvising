@@ -52,7 +52,7 @@ export default {
           ],
           simpler: [
             'Denk aan een stamboom, maar dan van werk. Bovenaan staat het hele project, daaronder de grote delen, en helemaal onderaan de stukjes die één persoon kan doen.',
-            'Denk aan een menu voor een diner waar alle boodschappen uit volgen. Staat een ingrediënt bij geen enkel gerecht, dan koopt niemand het en loopt de keuken vast.',
+            'Denk aan het draaiboek van een schoolsportdag: wat erin staat, wordt geregeld. Staat de EHBO-post er niet in, dan regelt niemand hem, ook al nam iedereen aan dat hij er zou zijn.',
           ],
           ask: [
             'r5',
@@ -71,7 +71,7 @@ export default {
           ],
           simpler: [
             'Denk aan een boodschappenlijst. Een boodschap van een paar minuten hoeft er niet op, en “de hele verhuizing” is te groot om af te vinken. Daartussen zit het stuk dat je in één keer afmaakt.',
-            'Denk aan een klus voor de buurman: “schilder de schutting, klaar als er twee lagen op zitten”. Hij weet dat het van hem is en wanneer hij mag stoppen. “Kijk eens naar die schutting” laat dat open.',
+            'Denk aan een klus voor de buurman: “schilder de schutting, klaar als de verf er egaal op zit”. Hij weet dat het van hem is en wanneer hij mag stoppen. “Kijk eens naar die schutting” laat dat open.',
           ],
           example: {
             kind: 'worked',
@@ -94,8 +94,8 @@ export default {
             'Jij kent het project van boven, het team kent het werk van dichtbij. Alleen wie het dagelijks doet, ziet de stappen die op papier niet opvallen, zoals wachten op toegang.',
           ],
           simpler: [
-            'Denk aan een verjaardagsfeest dat je samen plant. Wie zelf kiest wat hij meebrengt, komt ook echt opdagen. Een lijst die iemand je opdraagt, schuif je makkelijker door.',
-            'Denk aan een verhuizing: jij weet niet dat de oude schuur ook leeg moet, maar de buurman die er elke dag langs loopt wel. Door samen te kijken vind je de klus die je zelf over het hoofd ziet.',
+            'Denk aan een receptie die je samen met collega’s organiseert. Wie zelf kiest wat hij regelt, komt ook echt opdagen. Een lijst die iemand je opdraagt, schuif je makkelijker door.',
+            'Denk aan een jeugdkamp: de leiding weet wat er op papier moet, maar de kok van vorig jaar weet dat de keuken geen oven heeft. Door samen te kijken vind je zulke dingen voordat je er staat.',
           ],
           ask: [
             'r2',
@@ -114,7 +114,7 @@ export default {
           ],
           simpler: [
             'Denk aan een kind dat meteen wil beginnen met een bouwdoos. Zeg je “nee, eerst lezen”, dan haakt het af. Zeg je “ja, laten we eerst even kijken welke stukken erin zitten”, dan gaat het mee.',
-            'Denk aan een wandeling: de eerste stukken van de route zie je goed, de laatste pas als je er bent. Je tekent dus het begin precies uit en de rest grof.',
+            'Denk aan rijden in de mist: de eerste meters zie je scherp, verder weg niet. Je kiest dus je eerstvolgende afslag precies en de rest van de route globaal.',
           ],
           ask: [
             'r3',
@@ -306,8 +306,8 @@ export default {
             'Elk klein verzoek lijkt redelijk. Zonder grens stapelen ze zich op, tot het project veel groter is dan afgesproken, terwijl niemand ooit één groot besluit nam.',
           ],
           simpler: [
-            'Denk aan de verbouwing van een keuken. Zeg je niet dat de badkamer erbuiten blijft, dan gaat de aannemer ervan uit dat hij hem meeneemt. Een regel “badkamer niet” voorkomt het gesprek achteraf.',
-            'Denk aan een boodschappenlijst die elke keer één ding langer wordt. Elk ding lijkt niks, maar aan de kassa heb je een volle kar. Een afgesproken lijst is de rem.',
+            'Denk aan een buurman die vraagt: “let je even op het huis?” Zonder afspraak denkt hij dat hij ook de planten moet water geven, de post moet doorsturen en de hond moet uitlaten. Een regel “alleen de post” voorkomt dat.',
+            'Denk aan een gastenlijst voor een feest waar elke gast “nog een vriend” meebrengt. Elk extra gezicht lijkt niks, maar uiteindelijk is de zaal te vol. Een afgesproken maximum is de rem.',
           ],
           ask: [
             'r1',
@@ -345,7 +345,7 @@ export default {
           ],
           simpler: [
             'Denk aan een picknick. “Het wordt mooi weer” is een aanname: je hoopt het. “Het begint om twaalf uur” staat vast. Dat verschil bepaalt wat je nog kunt checken en wat niet.',
-            'Denk aan een reisplan dat uitgaat van “de trein rijdt op tijd”. Schrijf je dat op, dan check je het de avond ervoor. Doe je dat niet, dan ontdek je het pas op het perron.',
+            'Denk aan een voetbalclub die ervan uitgaat dat het veld zaterdag vrij is. Schrijft de secretaris dat op, dan belt hij donderdag de gemeente. Doet hij dat niet, dan merkt hij het pas als het veld bezet blijkt.',
           ],
           ask: [
             'r3',
@@ -549,7 +549,7 @@ export default {
             'Een product heeft een eindpunt dat iemand kan beoordelen. Van product naar activiteit redeneren voorkomt dat je werk plant dat niets oplevert.',
           ],
           simpler: [
-            'Denk aan een kok die gevraagd wordt wat er op tafel komt. Hij antwoordt niet met zijn werkrooster, maar met het menu. De gasten willen weten wat ze krijgen, niet wie wanneer snijdt.',
+            'Denk aan een garage: de klant vraagt wat hij na de afspraak heeft. De monteur noemt niet zijn uren, maar het resultaat: een auto met nieuwe remmen. De klant wil weten wat hij krijgt, niet wie wanneer schroeft.',
             'Denk aan een huis bouwen: je tekent eerst het huis, dan pas de werkvolgorde. Met alleen werkvolgorde weet niemand wat er aan het eind staat.',
           ],
           ask: [
@@ -568,7 +568,7 @@ export default {
             'Managementproducten staan niet in het werk van de klant, dus ze vallen weg als je alleen aan het eindproduct denkt. Toch moet iemand ze maken, en dat kost uren.',
           ],
           simpler: [
-            'Denk aan een verjaardagstaart. Stap 1 is: een taart voor twintig mensen die lekker is. Stap 2 is de lijst met onderdelen: de bodem, de room, de versiering. Ook de vergunning voor de feestzaal hoort erbij.',
+            'Denk aan een Ikea-kast. Stap 1 is de foto op de doos en hoe je merkt dat hij goed staat: recht en niets wiebelt. Stap 2 is de lijst met onderdelen, ook de tussenstukken zoals het gemonteerde frame.',
             'Denk aan een bruiloft: de bruid en bruidegom zien alleen het feest, maar iemand moet de gastenlijst en het draaiboek maken. Dat zichtbare en onzichtbare werk telt allebei.',
           ],
           ask: [
@@ -607,8 +607,8 @@ export default {
             'Wie buiten het team zit, heeft eigen prioriteiten en ziet jouw deadline niet. Alleen met een naam en een datum weet hij dat jij op hem rekent.',
           ],
           simpler: [
-            'Denk aan een bakker die zijn eigen brood bakt, maar de bloem van een molenaar krijgt. Die bloem staat niet in zijn bakplan, en toch staat zijn hele dag stil als ze niet komt.',
-            'Denk aan een afspraak met een loodgieter die je zelf niet kunt versnellen. Je zet in je agenda wie hij is en wanneer je hem uiterlijk nodig hebt, anders vergeet iedereen hem.',
+            'Denk aan een webwinkel: je pakt zelf alles in, maar het pakket komt pas bij de klant als de bezorger langskomt. Die staat niet op jouw takenlijst, en toch hangt je hele levering aan hem.',
+            'Denk aan een schilder die pas kan beginnen als de stukadoor klaar is. De stukadoor heeft ook andere klussen en weet niet dat de schilder wacht. Pas met een naam en een datum weet hij dat jij op hem rekent.',
           ],
           example: {
             kind: 'faded',
@@ -633,8 +633,8 @@ export default {
             'Als niemand kan zeggen wie het goedkeurt en waarop, dan weet ook niemand wanneer het product af is. Dat gat vul je met de beschrijving.',
           ],
           simpler: [
-            'Denk aan een recept. Voor een boterham met kaas heb je het niet nodig. Voor een bruidstaart, die iemand anders moet goedkeuren, schrijf je precies op wat erin zit en hoe je het proeft.',
-            'Denk aan de keuring van een auto: de keurmeester moet weten waarop hij let. Staat dat nergens, dan hangt het van zijn dag af. Eén vraag, “waaraan ziet hij het?”, ruimt dat op.',
+            'Denk aan een schets op een bierviltje voor jezelf en een bouwtekening voor de gemeente. De bouwtekening werk je pas helemaal uit omdat iemand anders hem moet goedkeuren.',
+            'Denk aan een examen zonder beoordelingsmodel: de ene docent geeft een voldoende, de ander een onvoldoende voor hetzelfde antwoord. Eén vraag, “waaraan zie je het?”, ruimt dat op.',
           ],
           ask: [
             'r6',
@@ -842,7 +842,7 @@ export default {
           ],
           simpler: [
             'Denk aan een extra bestelling in een restaurant. De ober vraagt eerst: past het in de keuken, hoe laat is het, wat betekent het voor de andere tafels? Dan pas zegt hij ja.',
-            'Denk aan een file op de weg naar het station. Heb je nog een kwartier marge, dan haal je de trein. Is de vertraging langer, dan mis je hem. De marge is de buffer, de vertraging het extra werk.',
+            'Denk aan een sollicitatiegesprek waar je ruim op tijd voor vertrekt. Een omleiding kost niets zolang ze korter is dan je marge; is ze langer, dan ben je te laat. De marge is de buffer, de omleiding het extra werk.',
           ],
           example: {
             kind: 'faded',
@@ -1067,7 +1067,7 @@ export default {
             'Alleen de eigenaar van een taak weet wat hij nodig heeft om te beginnen. Vraag je het hem, dan komen ook de afhankelijkheden boven die in geen planning of document staan.',
           ],
           simpler: [
-            'Denk aan het eten klaarmaken: de saus kan niet in de pan voordat de ui gesneden is. Elke stap wacht op een andere, en zo’n wacht-relatie is een afhankelijkheid.',
+            'Denk aan een kopje thee: je kunt pas inschenken als het water kookt. Elke stap wacht op een andere, en zo’n wacht-relatie is een afhankelijkheid.',
             'Denk aan een bouwplaats: de loodgieter vraagt de timmerman wanneer de vloer klaar is. Die ene vraag brengt aan het licht dat hij op een vloer wacht die niemand in zijn planning had.',
           ],
           ask: [
@@ -1099,7 +1099,7 @@ export default {
           ],
           simpler: [
             'Denk aan een groep wandelaars die samen aankomt. De tijd wordt bepaald door de traagste wandelaar. De anderen kunnen een bakkie doen zonder dat de groep later is: dat is hun speling.',
-            'Denk aan twee rijen bij de kassa. Wie de langste rij kiest, bepaalt wanneer iedereen klaar is. Zet je een extra kassa bij de korte rij, dan win je niets: de langste rij blijft de lange.',
+            'Denk aan de opbouw van een beurs met een aantal standhouders: de beurs opent pas als de langzaamste stand klaar is. Haast je de stand die al af is, dan opent de beurs niet eerder. Help je de langzaamste, dan wel, tot een andere de langzaamste wordt.',
           ],
           ask: [
             'r2',
@@ -1118,8 +1118,8 @@ export default {
             'Een stuurgroep komt af en toe bij elkaar. Een mijlpaal elke paar weken geeft haar een vast moment om bij te sturen, terwijl het team niet weken blind werkt.',
           ],
           simpler: [
-            'Denk aan een marathon. “Kilometer twintig bereikt” is een mijlpaal: je ziet het bord. “Hardlopen” is de activiteit, die niet voorbij is tot je finisht.',
-            'Denk aan een verbouwing met een inspectie bij elke fase. De inspectie is een moment waarop iemand zegt: doorgaan of aanpassen. Zo’n besluit voorkomt dat je maanden doorbouwt op iets wat niet klopt.',
+            'Denk aan een hardloper: het bord “halverwege” langs de route is een mijlpaal, je ziet het passeren. “Hardlopen” zelf is de activiteit, die niet voorbij is tot je finisht.',
+            'Denk aan een rijschool met een tussentijdse beoordeling door de instructeur. De leerling weet waar hij naartoe werkt en de instructeur ziet of het goed gaat. Zo’n moment geeft beiden iets om te checken.',
           ],
           ask: [
             'r1',
@@ -1310,8 +1310,8 @@ export default {
             'Elke fase bouwt op de vorige. Een fout in het ontwerp die pas bij de bouw opduikt, kost veel. Daarom tekent iemand elke fase af voordat de volgende begint.',
           ],
           simpler: [
-            'Denk aan een huis bouwen met een vaste tekening. Het fundament leg je pas als het ontwerp af is, want een muur verplaatsen na het metselen kost veel.',
-            'Denk aan een bruiloft: de zaal, de gasten en het menu staan vast. Elke stap wordt afgevinkt voor de volgende begint, want halverwege van zaal wisselen kan niet meer.',
+            'Denk aan het gieten van een betonnen vloer: de bekisting moet kloppen voordat het beton erin gaat. Is het eenmaal uitgehard, dan is een fout bijna niet meer te herstellen.',
+            'Denk aan een toneelstuk: eerst de tekst, dan de repetities, dan de generale, dan de première. Elke stap wordt goedgekeurd voor de volgende, want met de decors klaar kun je de tekst niet meer veranderen.',
           ],
           ask: [
             'r0',
@@ -1329,7 +1329,7 @@ export default {
             'Elke sprint sluit af met een terugblik, dus het team leert van de eigen werkwijze terwijl het project nog loopt. Dat levert meer op dan een evaluatie achteraf.',
           ],
           simpler: [
-            'Denk aan een kok die een nieuw gerecht bedenkt: hij laat de gasten telkens een klein bordje proeven en past het aan. Een volledig menu vooraf zou gokken zijn geweest.',
+            'Denk aan een tuinontwerper die eerst één border aanlegt en de klant laat kijken voordat hij de rest doet. De klant reageert op iets echts, en het vervolg past zich daarop aan.',
             'Denk aan een voetbaltraining in korte oefeningen: na elke oefening kijkt de trainer wat goed ging en past de volgende aan. Het team verbetert tijdens het seizoen, niet pas na afloop.',
           ],
           ask: [
@@ -1346,7 +1346,7 @@ export default {
             'Een directie moet kunnen plannen en budget bewaken, dus ze wil vaste punten. Het team kan niet alles vooraf weten, dus het heeft ruimte nodig om te leren. Mijlpalen en rondes geven allebei wat ze nodig hebben.',
           ],
           simpler: [
-            'Denk aan een reis met een vaste aankomsttijd. De aankomst staat vast, maar onderweg kies je elke dag opnieuw de route. De planner thuis ziet de aankomsttijd, de reiziger de dagroute.',
+            'Denk aan een orkest: de concertdatum en het programma staan vast voor de zaal, maar in de repetities probeert de dirigent steeds iets anders uit. De zaal ziet de afspraak, het orkest het oefenen.',
           ],
           example: {
             kind: 'worked',
@@ -1387,7 +1387,7 @@ export default {
             'Een woord als scrum roept het beeld op van het vakgebied waar het vandaan komt. Een beschrijving van wat je gaat zien past bij het werk van de luisteraar en maakt de werkwijze vanzelf begrijpelijk.',
           ],
           simpler: [
-            'Denk aan een reis: weet je precies waar je heen gaat, dan plan je elke stap. Weet je het niet, dan kies je een richting en kijk je steeds waar je uitkomt.',
+            'Denk aan een puzzel: heb je het plaatje op de doos, dan werk je volgens plan. Heb je geen doos, dan probeer je stukjes en kijk je steeds wat past.',
             'Denk aan een recept uitleggen aan iemand die niet kookt: zeg niet “julienne”, zeg “in dunne reepjes snijden”. Dan snapt hij het meteen.',
           ],
           ask: [
@@ -1583,8 +1583,8 @@ export default {
             'Je telt de duren langs elke route op. De langste route is de kortst mogelijke tijd voor het hele project, want niets kan sneller dan zijn afhankelijkheden toelaten.',
           ],
           simpler: [
-            'Denk aan een taart die pas op tafel komt als zowel de bodem als de room klaar is. Is de bodem na een half uur klaar maar de room pas na een uur, dan staat de taart er na een uur.',
-            'Denk aan een groepsreis met meerdere auto’s: de groep kan pas verder als de laatste auto er is. De totale reistijd is die van de traagste route.',
+            'Denk aan een taart die pas op tafel komt als zowel de bodem als de room klaar is. Is de bodem snel klaar maar moet de room nog lang staan, dan staat de taart er pas als de room klaar is.',
+            'Denk aan een tuinder met tomaten: zaaien, kiemen, groeien, rijpen. Elke stap wacht op de vorige, dus de kortste tijd tot de eerste tomaat is de som van de stappen, hoeveel mensen je er ook bij haalt.',
           ],
           ask: [
             'r6',
@@ -1603,7 +1603,7 @@ export default {
           ],
           simpler: [
             'Denk aan een vlucht die op een vaste tijd vertrekt. Je rekent terug: wanneer moet ik op het station zijn, wanneer van huis? De laatste tijd waarop je nog kunt vertrekken is de laatste start.',
-            'Denk aan een trein: kun je een kwartier eerder op het perron zijn dan nodig, dan heb je een kwartier speling. Sta je er precies op tijd, dan heb je niets meer over.',
+            'Denk aan de deadline voor een belastingaangifte: je kunt vandaag beginnen of op de laatste dag waarop het nog net op tijd afkomt. Het verschil is je speling. Begin je op de laatste dag, dan is er niets meer over.',
           ],
           example: {
             kind: 'faded',
@@ -1648,7 +1648,7 @@ export default {
             'Hoe meer taken, hoe meer plekken waar iets kan ontbreken en hoe minder iemand het geheel overziet. Taken die bijna kritiek zijn, schuiven bij een kleine vertraging zo mee in het pad.',
           ],
           simpler: [
-            'Denk aan een routeplanner: hij rekent nauwkeurig, maar voer je een verkeerde plaats in, dan brengt hij je precies naar de verkeerde plek. De som klopt, de invoer niet.',
+            'Denk aan een rekenmachine: hij rekent perfect, maar tik je een verkeerd getal in, dan krijg je netjes een verkeerd antwoord. De som klopt, de invoer niet.',
             'Denk aan een stapel borden op een dienblad: niet alleen het bovenste dreigt te vallen, ook de borden net eronder staan bijna op de rand.',
           ],
           ask: [
@@ -1827,7 +1827,7 @@ export default {
             'Verandert de input nadat je begon, dan is het werk dat erop gebouwd is voor niets en moet het opnieuw. Hoe waarschijnlijker een wijziging, hoe groter de kans dat de winst verdwijnt.',
           ],
           simpler: [
-            'Denk aan een verhuizing die je wilt versnellen. Je kunt extra mensen inhuren, dat kost geld. Of je sjouwt al dozen terwijl je nog niet weet welke meubels mee mogen, dat kost risico op dubbel werk.',
+            'Denk aan een dak dat voor de winter dicht moet. Extra dakdekkers inhuren kost geld. Of je begint met de dakpannen terwijl de spanten nog worden aangepast: dat kost risico op dubbel werk.',
             'Denk aan schilderen voordat het stucwerk droog is: het kan, maar scheurt het stucwerk, dan doe je alles opnieuw. Eerder beginnen werkt alleen als de ondergrond niet meer verandert.',
           ],
           ask: [
@@ -1847,8 +1847,8 @@ export default {
             'Een nieuwe collega moet eerst leren hoe het werk loopt en vraagt aandacht van de mensen die al bezig zijn. Dat kost tijd voordat hij iets oplevert, en meer mensen betekent meer afstemming.',
           ],
           simpler: [
-            'Denk aan twee wegen naar dezelfde stad. Maak je de ene sneller, dan wordt de andere de langste route. Je wint pas verder als je allebei verkort.',
-            'Denk aan een restaurantkeuken die achterloopt. Haal je er een extra kok bij die het menu niet kent, dan kosten de eerste uren juist tijd: hij moet leren waar alles staat en loopt in de weg.',
+            'Denk aan twee schoonmakers die samen een huis opleveren: de oplevering is wanneer de langzaamste klaar is. Help je de langzaamste, dan wordt op een gegeven moment de ander de langzaamste en moet je beiden helpen.',
+            'Denk aan een bouwploeg die achterloopt. Haal je er een extra timmerman bij die het project niet kent, dan kost dat de eerste dagen juist tijd: hij moet leren waar alles ligt en loopt de anderen in de weg.',
           ],
           example: {
             kind: 'faded',
@@ -1874,8 +1874,8 @@ export default {
             'Een afwijking van een week lijkt klein, maar vier keer achter elkaar wijst op een oorzaak die niet verdwijnt. De trend toont zo’n patroon, een losse rapportage niet.',
           ],
           simpler: [
-            'Denk aan een routeplanner die steeds een latere aankomsttijd toont terwijl jij “nog goed” zegt. Je ziet het pas als je de eerste voorspelling bewaart en met elke nieuwe vergelijkt.',
-            'Denk aan een weegschaal waar elke week een kilo bij komt. Eén week is ruis; een lijn die elke week stijgt, vertelt je dat er iets structureels speelt.',
+            'Denk aan een competitie waarin elke uitgestelde wedstrijd gewoon een nieuwe datum in het schema krijgt. Na een tijd lijkt alles nog op schema. Bewaar je het oorspronkelijke speelschema, dan zie je hoeveel er is opgeschoven.',
+            'Denk aan een weegschaal waar het getal elke week wat hoger staat. Een enkele week is ruis; een lijn die steeds stijgt, vertelt je dat er iets structureels speelt.',
           ],
           ask: [
             'r3',
@@ -1893,8 +1893,8 @@ export default {
             'Tijd, scope en budget hangen aan elkaar: zet je er twee vast, dan moet de derde meebewegen. Wie alleen aan tijd en geld denkt, vergeet dat minder werk ook een uitweg is.',
           ],
           simpler: [
-            'Denk aan een verhuizing met een vaste datum: je kunt meer verhuizers betalen, of minder meenemen. Wie alleen aan “meer betalen” denkt, vergeet dat minder dozen ook helpt.',
-            'Denk aan een auto kopen: snel, goed, goedkoop. Je kunt er twee kiezen, nooit alle drie. Tijd, scope en budget werken net zo.',
+            'Denk aan een drukkerij die een verkiezingsfolder voor een vaste verkiezingsdatum moet leveren. Een gemiste dag is daar niets waard, dus nachtwerk is te verdedigen. Zonder vaste datum is het slimmer de datum te schuiven dan het team uit te putten.',
+            'Denk aan een koffer met vaste afmetingen: je neemt mee wat erin past. Wil je meer, dan neem je een grotere koffer (budget), pak je langer in (tijd) of laat je iets thuis (scope).',
           ],
           ask: [
             'r4',
@@ -2072,7 +2072,7 @@ export default {
             'Het pessimistische geval ligt verder van het gewone dan het optimistische: een taak kan niet minder dan niets kosten, maar wel veel langer duren. Die verre P trekt het gemiddelde omhoog.',
           ],
           simpler: [
-            'Denk aan een reistijd: “een uur” klinkt zeker, maar met files kan het twee uur zijn. “Een tot twee uur” zegt eerlijk dat je het niet precies weet.',
+            'Denk aan een pizzabezorger die zegt: “gauw”. Dat zegt niets. “Als het meezit snel, bij een open brug later” laat zien waar de onzekerheid zit en wat je kunt verwachten.',
             'Denk aan de weg naar je werk: op een goede dag ben je er snel, meestal iets later, op een dag met een ongeluk veel later. Dat late geval trekt je gemiddelde omhoog; de snelle dag kan nooit veel sneller zijn.',
           ],
           ask: [
@@ -2092,8 +2092,8 @@ export default {
             'Hoe vergelijkbare klussen echt verliepen, bevat alle tegenvallers al: ze zijn gebeurd. Je eigen plan bevat ze nog niet, omdat je ze niet kunt voorzien.',
           ],
           simpler: [
-            'Denk aan hoe lang je over een bezoek aan een vriend denkt te doen: je telt alleen de rit, niet het zoeken naar een parkeerplek en het koffiedrinken. Zo vergeet een schatting wat rond het werk gebeurt.',
-            'Denk aan een kok die zegt hoe lang het diner duurt. Kijkt hij naar zijn recept, dan noemt hij een korte tijd. Kijkt hij naar de laatste keren dat hij het maakte, dan noemt hij een langere en eerlijkere.',
+            'Denk aan hoe lang je over een bezoek aan een vriend denkt te doen: je telt alleen de rit, niet het zoeken naar het huisnummer en het koffiedrinken. Zo vergeet een schatting wat rond het werk gebeurt.',
+            'Denk aan een kapper die elke klant op de snelste knipbeurt inplant en dan steeds uitloopt. Kijkt hij naar hoe lang klanten vorige week echt zaten, met wassen en praten, dan plant hij eerlijker.',
           ],
           ask: [
             'r4',
@@ -2111,8 +2111,8 @@ export default {
             'Een vakantie voegt geen uren werk toe, maar haalt wel weken uit de kalender. Daarom hoort ze bij de doorlooptijd: de uren van het werk zelf veranderen niet.',
           ],
           simpler: [
-            'Denk aan een muur schilderen die een dag werk is. Als je alleen op zaterdagmiddag tijd hebt, duurt het weken, ook al is het werk zelf maar een dag.',
-            'Denk aan een bakkerij die twee weken dichtgaat: er hoeft niet meer brood gebakken te worden, maar de bestelling is wel twee weken later klaar.',
+            'Denk aan een boek dat je in een middag zou kunnen lezen. Lees je er maar een paar minuten per avond in, dan ben je er weken mee bezig. Het boek is niet dikker geworden; jouw tijd is kleiner.',
+            'Denk aan een opleiding: de lessen zelf duren even lang, maar de schoolvakanties verlengen de tijd tot het diploma. Vakanties voegen geen lesstof toe, ze halen weken uit de kalender.',
           ],
           example: {
             kind: 'worked',
@@ -2136,8 +2136,8 @@ export default {
             'Een buffer die iedereen ziet, kun je afmeten aan de voortgang. Raakt hij sneller op dan het werk vordert, dan weet je vroeg dat het project achterloopt, terwijl er nog tijd is om bij te sturen.',
           ],
           simpler: [
-            'Denk aan een student met een deadline over drie weken: hij begint in de laatste week, want de ruimte lijkt er. De tijd die je vooraf extra geeft, wordt verbruikt.',
-            'Denk aan een brandstofmeter in een auto: je ziet hoe snel de tank leegloopt. Loopt hij sneller leeg dan je rijdt, dan weet je dat vóór hij leeg is en kun je bijtanken.',
+            'Denk aan een student met een deadline over een paar weken: hij begint in de laatste week, want de ruimte lijkt er. De tijd die je vooraf extra geeft, wordt verbruikt.',
+            'Denk aan een regenton op een camping waar iedereen kan zien hoeveel er nog in zit. Loopt hij sneller leeg dan het seizoen vordert, dan weet je dat vroeg, terwijl je nog kunt bijsturen.',
           ],
           ask: [
             'r2',
@@ -2152,12 +2152,12 @@ export default {
             'Moet jij iets schatten wat je niet weet, zeg dat en geef een bandbreedte plus wat hem kleiner maakt: “Vier tot acht weken. Na de datacheck in week 2 kan ik het scherper zeggen.” Experts verschillen over bandbreedtes aan een directie; de meesten geven de bandbreedte plus de datum waarvoor ze tekenen.',
           ],
           why: [
-            'Wie tegengesproken wordt, verdedigt zijn getal. Wie naar zijn beste en slechtste geval wordt gevraagd, denkt zelf na over wat misgaat en komt zo vanzelf bij een eerlijker getal.',
+            'Wie tegengesproken wordt, gaat zijn getal vaak verdedigen. Wie naar zijn beste en slechtste geval wordt gevraagd, denkt zelf na over wat misgaat en komt zo vanzelf bij een eerlijker getal.',
             'Een bandbreedte met een datum waarop ze smaller wordt, is eerlijk over wat je niet weet en laat zien hoe je het gaat weten. Zo kan een directie plannen zonder dat jij schijnzekerheid belooft.',
           ],
           simpler: [
             'Denk aan een monteur die zegt: “dat is zo gepiept”. Zeg je niet dat dat niet kan, maar vraag je: “en als er een onderdeel ontbreekt?”, dan noemt hij zelf de lange variant.',
-            'Denk aan een weerbericht dat zegt: “tussen twee en acht graden, morgen weten we meer”. Je weet wat je aantrekt en wanneer je opnieuw kijkt.',
+            'Denk aan een arts die zegt: “het herstel duurt waarschijnlijk enkele weken; na de scan kan ik preciezer zijn”. Je weet wat je kunt plannen en wanneer je meer weet.',
           ],
           ask: [
             'r3',
@@ -2372,8 +2372,8 @@ export default {
             'Een normgetal vat veel eerdere ervaring samen in één getal. Maar de norm geldt voor de situatie waarin hij is bepaald; groeit het werk anders, dan schuift de schatting mee fout.',
           ],
           simpler: [
-            'Denk aan de vraag hoe lang je over een wandeling doet. Je zegt: “net als vorige keer, ongeveer twee uur”. Snel en handig, maar alleen als de route echt lijkt en je weet hoe lang het toen écht duurde.',
-            'Denk aan een bakker die zegt: “per taart drie eieren”. Voor tien taarten rekent hij dertig eieren. Dat klopt tot de taarten anders worden, of tot hij partijen tegelijk bakt.',
+            'Denk aan een cateraar die voor een receptie een prijs noemt: “net als die van vorig jaar, met ongeveer evenveel gasten”. Dat is snel, en het klopt alleen als dat feest echt leek en hij weet wat het echt kostte, niet wat begroot was.',
+            'Denk aan een verfemmer: op het etiket staat hoeveel vierkante meter je met een liter dekt. Voor een groot vlak reken je dat door. Dat klopt tot de muur ruw is of donker moet worden; dan gaat er meer op.',
           ],
           example: {
             kind: 'worked',
@@ -2397,7 +2397,7 @@ export default {
           ],
           simpler: [
             'Denk aan een verbouwing waarbij de aannemer elk klusje apart prijst en optelt. Dat is nauwkeurig, maar het kost veel rekenwerk en het werkt pas als de tekening klaar is.',
-            'Denk aan vijf vrienden die elk voor zichzelf de reistijd schatten en daarna alles optellen. De een rekent veilig, de ander vergeet de file. Samen krijg je een getal dat niet klopt.',
+            'Denk aan een schoolreisje waarbij elke ouder zelf berekent hoeveel drinken er nodig is. De een neemt een ruime voorraad, de ander denkt aan het gemiddelde en vergeet de warmte. Tel je alles op, dan klopt het totaal niet.',
           ],
           ask: [
             'r1',
@@ -2416,8 +2416,8 @@ export default {
             'Eén eerder project kan een uitzondering zijn. Een groep geeft een spreiding: je ziet wat gewoon is en wat extreem, en kunt je eigen schatting daar eerlijk in plaatsen.',
           ],
           simpler: [
-            'Denk aan een huis verbouwen. Van binnenuit denk je: “een maand”. Vraag je drie buren die hetzelfde deden, dan blijkt het vaak twee. De buren hebben de tegenvallers al meegemaakt.',
-            'Denk aan een weerman die niet alleen naar de lucht van vandaag kijkt, maar ook naar hoe het in het verleden bij zulke lucht ging. Hij stelt zijn voorspelling bij aan wat echt gebeurde.',
+            'Denk aan een sollicitant die bij zichzelf denkt: “ik ben snel ingewerkt”. Vraag je collega’s die eerder begonnen, dan blijkt het ruim langer te duren. Zij hebben de tegenvallers al meegemaakt.',
+            'Denk aan een kredietbeoordelaar die niet alleen het verhaal van de aanvrager beoordeelt, maar ook hoe het ging met eerdere aanvragers die op hem leken. Zo plaatst hij het verhaal in wat er echt gebeurde.',
           ],
           ask: [
             'r2',
@@ -2436,8 +2436,8 @@ export default {
             'Een gesprek over het verschil dwingt het team de aanname te noemen waar de ene som op rust, en dat levert vaak het ontbrekende werkpakket op.',
           ],
           simpler: [
-            'Denk aan twee navigatie-apps die een andere aankomsttijd geven. Je neemt niet blindelings de ene; je kijkt waarom ze verschillen, bijvoorbeeld een file of een omleiding.',
-            'Denk aan twee mensen die dezelfde kamer opmeten en een ander getal vinden. Pas als ze samen kijken, ontdekken ze dat de een de nis meetelde en de ander niet.',
+            'Denk aan twee thermometers in dezelfde kamer die een ander getal tonen. Je middelt niet blind; je zoekt waarom ze verschillen: staat de ene in de zon?',
+            'Denk aan twee mensen die dezelfde som maken en een ander antwoord krijgen. Pas als ze hun tussenstappen naast elkaar leggen, blijkt dat de een een bedrag is vergeten.',
           ],
           ask: [
             'r6',
@@ -2601,7 +2601,7 @@ export default {
             'Hoe verder pessimistisch en optimistisch uit elkaar liggen, hoe minder zeker de schatting. Het verschil door zes delen vertaalt die afstand naar één getal waarmee je verder kunt rekenen.',
           ],
           simpler: [
-            'Denk aan twee mensen die hun reistijd schatten: de een zegt “ongeveer drie kwartier”, de ander “tussen een half uur en anderhalf uur”. De tweede is veel onzekerder. De standaarddeviatie is simpelweg één getal dat die breedte uitdrukt.',
+            'Denk aan twee schutters: de een schiet bijna altijd in de roos, de ander verspreid over het hele bord. Beide kunnen gemiddeld hetzelfde midden raken, maar de spreiding zegt hoe breed de schoten liggen. De standaarddeviatie is één getal voor die breedte.',
           ],
           ask: [
             'r0',
@@ -2635,7 +2635,7 @@ export default {
             'Een datum zonder kans zegt niet hoeveel ruimte erin zit. Door te kiezen op welk kansniveau je plant, besluit je bewust hoeveel risico op uitloop je neemt.',
           ],
           simpler: [
-            'Denk aan het weerbericht: “morgen 50% kans op regen” of “80% kans”. Je neemt een paraplu pas bij een hoge kans. Zo kies je bij een datum ook hoeveel kans op halen je wilt hebben.',
+            'Denk aan een veerboot die je moet halen. Plan je op de gemiddelde reistijd, dan mis je hem ongeveer de helft van de keren. Plan je ruimer, dan haal je hem bijna altijd. Hoeveel ruimte je neemt, bepaalt hoeveel kans je neemt.',
           ],
           example: {
             kind: 'faded',
@@ -2652,13 +2652,13 @@ export default {
           id: 'weak',
           title: 'De zwakke plek en simulatie',
           teach: [
-            'De zwakke plek: activiteiten zijn vaak niet onafhankelijk. Is de leverancier laat, dan is hij vaak overal laat; is de data slecht, dan raakt dat elke analyse. Dan is de echte spreiding groter dan de formule zegt.\n\nEen monte-carlosimulatie (Monte Carlo simulation) laat de computer de planning duizenden keren doorrekenen met willekeurige duren binnen elke bandbreedte. Je ziet hoe vaak je een datum haalt, ook met parallelle ketens die samenkomen.',
+            'De zwakke plek: activiteiten zijn vaak niet onafhankelijk. Is de leverancier laat, dan is hij vaak overal laat; is de data slecht, dan raakt dat elke analyse. Dan is de echte spreiding groter dan de formule zegt.\n\nEen monte-carlosimulatie (Monte Carlo simulation) laat de computer de planning duizenden keren doorrekenen met willekeurige duren binnen elke bandbreedte. Je ziet hoe vaak je een datum haalt, ook met parallelle ketens die samenkomen. Trekt ze elke duur los van de andere, dan mist ze dezelfde samenhang.',
           ],
           why: [
             'De regel dat varianties optellen gaat uit van losse activiteiten. Hangen ze aan dezelfde oorzaak, dan lopen ze samen uit en valt er niets tegen elkaar weg.',
           ],
           simpler: [
-            'Denk aan vijf auto’s die samen naar hetzelfde festival rijden. Als de enige toegangsweg vastloopt, staan ze allemaal in de file. Hun reistijden vallen niet tegen elkaar weg, ze lopen samen uit.',
+            'Denk aan auto’s die allemaal naar hetzelfde festival rijden. Loopt de enige toegangsweg vast, dan staan ze allemaal in de file. Hun reistijden vallen niet tegen elkaar weg, ze lopen samen uit.',
           ],
           ask: [
             'r6',
@@ -2674,7 +2674,7 @@ export default {
             'Rekenwerk kost tijd en suggereert nauwkeurigheid. Het loont pas als de beslissing erdoor beter wordt, en bij een kleiner project verandert een simulatie zelden de uitkomst.',
           ],
           simpler: [
-            'Denk aan een boodschappenlijstje. Voor een weekmenu schrijf je de dingen op en klaar; voor een bruiloft met tweehonderd gasten reken je veel nauwkeuriger. Hoeveel je uitrekent, hangt af van wat er op het spel staat.',
+            'Denk aan een tuinpad: voor een plank over een sloot meet je op het oog; voor een brug laat je een ingenieur rekenen. Hoeveel je rekent, hangt af van wat er op het spel staat.',
           ],
           ask: [
             'r7',
@@ -2684,15 +2684,15 @@ export default {
       said: 'Wat je hoort in projecten: “Achttien weken. Hoe zeker? Nou ja, gewoon, achttien weken.”',
       recall: [
         {
-          q: 'Een activiteit heeft O = 4, M = 6 en P = 16 dagen. Wat is de standaarddeviatie volgens PERT, (P − O) / 6?',
+          q: 'Een activiteit heeft O = 6, M = 9 en P = 24 dagen. Wat is de standaarddeviatie volgens PERT, (P − O) / 6?',
           options: [
-            '2 dagen',
-            '12 dagen',
-            '1,7 dagen',
+            '3 dagen',
+            '18 dagen',
+            '4,5 dagen',
             '6 dagen',
           ],
-          answer: '2 dagen',
-          why: '(16 − 4) / 6 = 12 / 6 = 2 dagen. Het gemiddelde M speelt in deze formule geen rol.',
+          answer: '3 dagen',
+          why: '(24 − 6) / 6 = 18 / 6 = 3 dagen. Het gemiddelde M speelt in deze formule geen rol.',
         },
         {
           q: 'Twee onafhankelijke activiteiten op het kritieke pad hebben een standaarddeviatie van 3 en 4 weken. Wat is de standaarddeviatie van het pad samen, in weken?',
@@ -2861,7 +2861,7 @@ export default {
             'Eén specialist kan niet op twee plekken tegelijk werken. Staan twee taken parallel getekend maar hebben ze dezelfde persoon nodig, dan schuift de tweede op en wordt het werk langer dan het pad zegt.',
           ],
           simpler: [
-            'Denk aan twee klussen in huis die allebei de loodgieter nodig hebben. Op papier kunnen ze tegelijk, maar hij staat maar op één plek. De ene wacht dus op de andere, en jullie klus duurt langer.',
+            'Denk aan twee huisgenoten die allebei vandaag hun was willen draaien, maar er is één wasmachine. Hun wasjes hebben niets met elkaar te maken, toch moet de een wachten op de ander.',
           ],
           ask: [
             'r3',
@@ -2871,7 +2871,7 @@ export default {
           id: 'buffer',
           title: 'Eén gedeelde projectbuffer',
           teach: [
-            'Zijn idee: haal de verborgen reserve uit elke taak. Schat elke taak op een duur die je ongeveer de helft van de keren haalt, en zet de weggehaalde reserve gebundeld aan het eind als projectbuffer. Een veelgebruikte vuistregel is de helft van de weggehaalde tijd; anderen gebruiken een derde, of rekenen hem uit.',
+            'Zijn idee: haal de verborgen reserve uit elke taak. Schat elke taak op een duur die je ongeveer de helft van de keren haalt, en zet de weggehaalde reserve gebundeld aan het eind als projectbuffer. Een veelgebruikte vuistregel is de helft van de weggehaalde tijd; anderen rekenen hem statistisch uit.',
             'Gebundelde reserve kan kleiner zijn dan losse reserves samen, om dezelfde reden als bij varianties: niet alles loopt tegelijk uit. Een tegenvaller in de ene taak wordt opgevangen door de gedeelde buffer, terwijl een meevaller elders hem niet leegmaakt.',
           ],
           why: [
@@ -2879,8 +2879,8 @@ export default {
             'Een gedeelde buffer wordt alleen gebruikt waar een taak echt uitloopt. Zo dekt een kleinere totale reserve toch dezelfde onzekerheid.',
           ],
           simpler: [
-            'Denk aan vijf huisgenoten die elk een eigen reservepot van tien euro houden. Samen is dat vijftig, maar meestal heeft er maar één per maand pech. Eén gezamenlijke pot van twintig dekt hetzelfde.',
-            'Denk aan een verzekering: duizend mensen leggen samen een pot bij elkaar. Niet iedereen heeft schade, dus de pot hoeft veel kleiner te zijn dan alles wat ze elk apart zouden sparen.',
+            'Denk aan een zak chips die je in bakjes verdeelt, één per dag van de week. Elk bakje wordt op zijn eigen dag opgegeten, ook zonder trek. Staat alles in één schaal, dan neem je alleen wat je nodig hebt.',
+            'Denk aan een verzekering: veel mensen leggen samen een pot bij elkaar. Niet iedereen heeft schade, dus de pot hoeft veel kleiner te zijn dan alles wat ze elk apart zouden sparen.',
           ],
           ask: [
             'r0',
@@ -2919,8 +2919,8 @@ export default {
             'De managementreserve is bedoeld voor risico’s van buiten het project. Hij staat daarom bij de sponsor, zodat de projectbuffer niet stilletjes aangevuld wordt.',
           ],
           simpler: [
-            'Denk aan je benzinemeter en de afgelegde route. Is de tank al halfvol terwijl je pas een kwart gereden hebt, dan weet je dat je moet bijsturen, ver voordat hij leeg is.',
-            'Denk aan de kluis van het gezin: de kleine reservepot is van jullie, maar de grote spaarpot beheren de ouders. Zo raakt niemand per ongeluk de grote reserve kwijt.',
+            'Denk aan je benzinemeter en de afgelegde route. Is de tank al ver leeg terwijl je pas een stukje gereden hebt, dan weet je dat je moet bijsturen, ver voordat hij leeg is.',
+            'Denk aan een brandweerkazerne met een eigen reserveslang. Voor een grote brand vraagt de commandant extra wagens bij de regio; die houdt ze in beheer, zodat ze niet stilletjes bij kleine klusjes opgaan.',
           ],
           example: {
             kind: 'faded',
@@ -2939,7 +2939,7 @@ export default {
             'Experts verschillen over de kritieke keten. Aanhangers melden kortere doorlooptijden; critici zeggen dat krappe schattingen mensen onder druk zetten en dat de vuistregels voor de buffergrootte weinig onderbouwd zijn.\n\nOok zonder de hele methode kun je het hart gebruiken: één zichtbare buffer en een grafiek van verbruik tegen voortgang. Scherpe vraag in elke stuurgroep: “Hoeveel buffer is er op, en hoeveel van het werk is af?”',
           ],
           why: [
-            'Een schatting die je maar half de keren haalt, voelt voor mensen als falen. En een buffergrootte uit een vuistregel is niet getoetst, dus je kunt het idee gebruiken zonder de cijfers blind te volgen.',
+            'Een schatting die je maar half de keren haalt, kan voor mensen als falen voelen. En een buffergrootte uit een vuistregel is niet getoetst, dus je kunt het idee gebruiken zonder de cijfers blind te volgen.',
           ],
           simpler: [
             'Denk aan een dieet. Het kernidee, minder eten dan je verbruikt, werkt voor veel mensen. Maar de exacte caloriegetallen van een boek zijn niet voor iedereen juist. Gebruik het idee, controleer de getallen.',
@@ -3109,7 +3109,7 @@ export default {
           ],
           simpler: [
             'Denk aan een bord “let op, gladde vloer” zonder dat iemand wiens taak het is om het weg te halen. Het bord helpt pas als er ook staat wie de vloer droogmaakt en wanneer.',
-            'Denk aan een huisgenoot die zegt: “iemand moet de afwas doen”. Er gebeurt niets. Zeg je: “Pieter, vanavond om acht uur”, dan weet iedereen wie en wanneer.',
+            'Denk aan een huisgenoot die zegt: “iemand moet de afwas doen”. Er gebeurt niets. Zeg je: “Pieter, vanavond na het eten”, dan weet iedereen wie en wanneer.',
           ],
           ask: [
             'r0',
@@ -3126,7 +3126,7 @@ export default {
             'Kans en impact zijn meestal gissingen, dus een klein verschil in score zegt weinig. De score helpt je de lijst te ordenen; wat het risico kleiner maakt, is een concrete actie.',
           ],
           simpler: [
-            'Denk aan een rapportcijfer voor een restaurant: twee restaurants met bijna hetzelfde cijfer zeggen weinig over welke je moet kiezen. Het cijfer sorteert grof; je beslist op wat je weet over het eten.',
+            'Denk aan de jury bij kunstschaatsen: twee schaatsers met bijna hetzelfde cijfer zeggen weinig over wie beter was. Het cijfer sorteert grof; je beslist op wat je zag.',
           ],
           ask: [
             'r4',
@@ -3143,7 +3143,7 @@ export default {
             'Een lijst zonder vast moment om hem te bekijken, raakt ongemerkt verouderd. Door elke keer maar vijf risico’s en hun eigenaren te bespreken, kost het weinig tijd en blijft de lijst actueel.',
           ],
           simpler: [
-            'Denk aan een plantje op je bureau. Giet je het elke week een beetje, dan leeft het. Zet je het na de eerste dag in de kast, dan is het binnen een maand dood.',
+            'Denk aan een plantje op je bureau. Giet je het elke week een beetje, dan leeft het. Zet je het na de eerste dag in de kast, dan is het binnen korte tijd dood.',
           ],
           ask: [
             'r1',
@@ -3157,16 +3157,16 @@ export default {
             'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen: de sponsor vertrekt misschien, de nachtploeg accepteert het niet, de IT-aanpassing heeft geen budget. Klein haalt Mitchell, Russo en Pennington (1989) aan: volgens hem vergroot deze “prospective hindsight” (terugkijken vanuit een bedachte toekomst) het vermogen om de juiste redenen te noemen met 30%.',
           ],
           why: [
-            'Wie vraagt wat er mis kan gaan, krijgt voorzichtige antwoorden en zwijgt over wat gevoelig ligt. Een mislukking als feit maakt het gewoon om te zeggen wat je al dacht.',
+            'Wie vraagt wat er mis kan gaan, krijgt vaak voorzichtige antwoorden, en wat gevoelig ligt blijft onbesproken. Een mislukking als feit maakt het gewoon om te zeggen wat je al dacht.',
             'Terugkijken geeft de geest een concrete uitkomst om te verklaren, en dat levert meer en scherpere redenen op dan vooruitkijken naar iets vaags.',
           ],
           simpler: [
-            'Denk aan een vriend die vraagt: “Wat kan er misgaan met mijn bruiloft?” Je zegt voorzichtig “weinig”. Zegt hij: “De bruiloft is mislukt, waarom?”, dan noem je meteen het weer, de gasten en de muziek.',
+            'Denk aan een vriend die vraagt: “Wat kan er misgaan met mijn nieuwe winkel?” Je zegt voorzichtig “weinig”. Zegt hij: “De winkel is na een jaar failliet, waarom?”, dan noem je meteen de huur, de concurrent en de locatie.',
             'Denk aan een detective die het misdrijf al kent en terug redeneert. Dat gaat makkelijker dan voorspellen wat er zou kunnen gebeuren.',
           ],
           example: {
             kind: 'worked',
-            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een pre-mortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met deze vijf.',
+            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een pre-mortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met de top vijf van de lijst.',
           },
           ask: [
             'r3',
@@ -3185,7 +3185,7 @@ export default {
           ],
           simpler: [
             'Denk aan een collega die jouw presentatie slecht vindt. Zet je dat in de groepsmail, dan krijg je ruzie. Je loopt liever even naar hem toe en vraagt rustig onder vier ogen wat hem stoort.',
-            'Denk aan een rookmelder: je weet niet of er brand komt, maar je test hem goedkoop. En je let op de eerste geur van rook, niet pas op de vlammen.',
+            'Denk aan een bergbeklimmer die niet weet of het weer omslaat. Hij stuurt eerst een goedkope verkenner vooruit en let onderweg op de eerste wolken, niet pas op de storm.',
           ],
           ask: [
             'r2',
@@ -3366,7 +3366,7 @@ export default {
             'Bij twee eigenaren kan elk van hen de ander laten beslissen. En wie bij elk besluit eerst tien mensen hoort, wacht op een rondje meningen.',
           ],
           simpler: [
-            'Denk aan een groepsreis. Eén iemand boekt (doet het werk), één is de reisleider die zegt “het staat vast” (eigenaar), een paar denken mee over de route, de rest hoort de planning. Zo is het duidelijk wie wat is.',
+            'Denk aan een buurtbarbecue. Eén buurman bakt het vlees (doet het werk), de voorzitter van de buurtvereniging zegt “het is geregeld” (eigenaar), een paar buren denken mee over het menu en de rest krijgt een bericht.',
             'Denk aan twee kapiteins op één schip: ze sturen elk een kant op en niemand voelt zich verantwoordelijk. En een bemanning die bij elke bocht stemt, raakt nooit aan de overkant.',
           ],
           ask: [
@@ -3386,8 +3386,8 @@ export default {
             'Een klant die niets wil bezitten, laat het werk aan jou en zal het niet overnemen. Door dat in week één te zeggen, is er nog tijd om het te veranderen.',
           ],
           simpler: [
-            'Denk aan een tuinman die een border aanlegt maar niet bij de eigenaar blijft. Als de eigenaar zelf nooit water geeft, is de border na een maand dood. De tuin moet van de eigenaar zijn.',
-            'Denk aan een kind dat zegt “mama doet mijn huiswerk wel”. Op school valt het op. Bij een project zie je dat in week één aan wie niets wil bezitten.',
+            'Denk aan een oppas die een nieuw bedtijdritueel invoert. Gaan de ouders het zelf niet doen, dan is het weg zodra de oppas vertrekt. Het ritueel moet van de ouders zijn.',
+            'Denk aan een leerling die elke fietsles meekijkt maar nooit zelf op de fiets stapt. Dat zie je al in de eerste les, en dan kun je er nog iets aan doen.',
           ],
           ask: [
             'r0',
@@ -3404,7 +3404,7 @@ export default {
             'Een sponsor die alleen “formeel” sponsor is, is er niet als je hem nodig hebt. Concrete taken met een termijn, door hemzelf toegezegd, maken zijn rol controleerbaar.',
           ],
           simpler: [
-            'Denk aan een buurman die zegt “vraag maar als je hulp nodig hebt”. Dat is aardig, maar hij komt niet. Spreek je af: “zaterdag tien uur, jij houdt de ladder vast”, dan staat hij er.',
+            'Denk aan een buurman die zegt “vraag maar als je hulp nodig hebt”. Dat is aardig, maar hij komt niet. Spreek je af: “zaterdagochtend, jij houdt de ladder vast”, dan staat hij er.',
           ],
           example: {
             kind: 'worked',
@@ -3443,7 +3443,7 @@ export default {
           ],
           simpler: [
             'Denk aan een brandoefening die alleen op papier bestaat. Als niemand de vluchtroute heeft doorgelopen, weet niemand de weg als het er echt op aankomt. Het gesprek erover is de oefening.',
-            'Denk aan een lijst met noodnummers op de koelkast. Of er nu drie of vier kolommen op staan, het gaat erom dat je weet wie je belt.',
+            'Denk aan een lijst met noodnummers op de koelkast. Of er nu een kolom meer of minder op staat, het gaat erom dat je weet wie je belt.',
           ],
           ask: [
             'r6',
@@ -3628,7 +3628,7 @@ export default {
             'De volgorde van taken zegt niets over wie ze uitvoert. Heeft één persoon twee taken in dezelfde week, dan kan hij ze niet allebei doen en schuift er iets op.',
           ],
           simpler: [
-            'Denk aan een dinerplanning waarin elk gerecht op tijd klaar komt, maar één kok alles tegelijk moet roeren. Op papier klopt de volgorde, in de keuken lukt het niet.',
+            'Denk aan een schoonmaakploeg met één medewerker die in twee panden tegelijk moet werken. Elk pand heeft een eigen kloppend schema, maar de medewerker kan maar op één plek zijn.',
           ],
           ask: [
             'r6',
@@ -3658,8 +3658,8 @@ export default {
           id: 'leveling',
           title: 'Leveling en smoothing',
           teach: [
-            'Resource leveling verschuift taken tot niemand meer overbelast is, ook als de einddatum daardoor later wordt. Het kritieke pad kan veranderen: een taak die op dezelfde engineer moet wachten, wordt ineens kritiek.',
-            'Resource smoothing is milder: je schuift alleen binnen de speling, zodat pieken afvlakken zonder dat de einddatum verandert. Lukt dat niet, dan moet je kiezen: later klaar, meer mensen, of minder werk.',
+            'Resource leveling verschuift taken tot niemand meer overbelast is, ook als de einddatum daardoor later wordt. Het kritieke pad, de langste keten van afhankelijk werk die de einddatum bepaalt, kan veranderen: een taak die op dezelfde engineer moet wachten, wordt ineens kritiek.',
+            'Resource smoothing is milder: je schuift alleen binnen de speling (hoeveel een taak mag opschuiven zonder dat het eind verschuift), zodat pieken afvlakken zonder dat de einddatum verandert. Lukt dat niet, dan moet je kiezen: later klaar, meer mensen, of minder werk.',
           ],
           why: [
             'Wie overbelast is, kan niet twee dingen tegelijk. Schuiven tot er ruimte is, lost dat op, maar het werk dat na de verschoven taak komt, schuift mee.',
@@ -3667,7 +3667,7 @@ export default {
           ],
           simpler: [
             'Denk aan een drukke agenda. Je verplaatst een afspraak naar een rustiger dag: dat kan als er geen deadline is. Moet alles voor vrijdag klaar, dan blijft alleen kiezen over: later, hulp of minder.',
-            'Denk aan het verspreiden van een klus over drie avonden in plaats van één. De avond ervoor is minder druk, maar de klus is nog steeds op tijd klaar zolang je ruimte hebt.',
+            'Denk aan het verspreiden van een klus over meerdere avonden in plaats van één. De avond ervoor is minder druk, maar de klus is nog steeds op tijd klaar zolang je ruimte hebt.',
           ],
           example: {
             kind: 'faded',
@@ -3692,8 +3692,8 @@ export default {
             'Een aaneengesloten blok laat iemand doorwerken zonder te wisselen, en alleen de leidinggevende kan echt zeggen wat er in die weken blijft liggen.',
           ],
           simpler: [
-            'Denk aan één loodgieter voor drie huizen in dezelfde straat. Elke keer dat hij heen en weer rijdt, gaat er tijd verloren, en alle drie wachten op hem. Liever een hele ochtend bij één huis.',
-            'Denk aan een kok die bij een restaurant is uitgeleend. De kok zegt makkelijk ja, maar de chef bepaalt of het keukenteam hem kan missen. Zijn akkoord telt.',
+            'Denk aan een invalkracht die elke dag op een andere school staat. Elke keer dat hij heen en weer reist en zich inleest, gaat tijd verloren, en alle scholen wachten op hem. Liever een hele week op één school.',
+            'Denk aan een bibliothecaris die graag een week op een andere vestiging helpt. Het is de directeur die beslist of de eigen balie die week gesloten kan blijven.',
           ],
           ask: [
             'r2',
@@ -3711,8 +3711,8 @@ export default {
             'Een medewerker wil graag helpen en zegt ja. Wat hij daarvoor laat liggen, bepaalt zijn manager, dus alleen daar kun je afspreken dat de tijd echt vrij is.',
           ],
           simpler: [
-            'Denk aan het inplannen van een verjaardagsfeest. Een rooster per kwartier voor elke gast is overdreven; één controle of er geen twee grote dingen op dezelfde middag vallen, is genoeg.',
-            'Denk aan een logé die zegt “ik help graag met verhuizen”. Of hij echt kan, hangt af van zijn baas; vraag dus aan de baas of hij op zaterdag vrij is.',
+            'Denk aan een kleed kopen: op de centimeter meten is overdreven; een grove maat ziet of het in de kamer past. Dat vangt de grote fouten.',
+            'Denk aan een koorlid dat toezegt mee te doen aan een optreden. Of het echt kan, hangt af van de werkgever, dus vraag daar of het vrij krijgt.',
           ],
           ask: [
             'r3',
@@ -3888,7 +3888,7 @@ export default {
             'Een kleine kans op een groot bedrag kan evenveel wegen als een grote kans op een klein bedrag. Door beide in geld te zetten, kun je ze naast elkaar leggen.',
           ],
           simpler: [
-            'Denk aan een lot waarmee je met één kans op tien honderd euro wint. Je krijgt nooit precies tien euro, maar gemiddeld over veel trekkingen is dat wat het lot waard is. Zo vergelijk je loten.',
+            'Denk aan een lot met een kleine kans op een grote prijs. Je krijgt nooit precies de gemiddelde waarde, maar op den duur is dat wat het lot waard is. Zo vergelijk je een lot met kleine kans op veel met een lot met grote kans op weinig.',
           ],
           ask: [
             'r0',
@@ -3906,7 +3906,7 @@ export default {
             'Wat buiten jouw bevoegdheid valt, kun jij niet oplossen. Alleen wie wel macht heeft, kan er iets aan doen, dus moet het risico daar terechtkomen.',
           ],
           simpler: [
-            'Denk aan regen op je picknickdag. Je kunt de dag verzetten (vermijden), een verzekering of tent van de organisator nemen (overdragen), een paraplu meenemen (verminderen), of nat worden (accepteren).',
+            'Denk aan de kans dat je fiets wordt gestolen. Je kunt hem niet meer buiten laten staan (vermijden), een verzekering nemen (overdragen), een beter slot kopen (verminderen), of het risico dragen (accepteren).',
             'Denk aan een lekkende gemeenschappelijke dakgoot. Jij kunt hem niet repareren; alleen de vereniging van eigenaren kan dat. Je meldt het daar: dat is escaleren.',
           ],
           ask: [
@@ -3926,7 +3926,7 @@ export default {
             'De vraag naar wat mee kan zitten dwingt het team ook die kant te onderzoeken, die bij “wat kan misgaan” snel vergeten wordt.',
           ],
           simpler: [
-            'Denk aan een boer die bij het weerbericht alleen kijkt naar storm. Als er ook een warme week aankomt, kan hij eerder oogsten. Wie alleen op gevaar let, mist de kans.',
+            'Denk aan een winkelier die alleen let op voorraadtekorten en niet merkt dat er een hete zomer aankomt waarvoor hij meer ijs kan bestellen. Wie alleen op gevaar let, mist de kans.',
             'Denk aan een kapitein die niet alleen op zandbanken let, maar ook op een gunstige wind. Wie gericht naar gunstige wind zoekt, vaart sneller dan wie hem laat voorbijgaan.',
           ],
           ask: [
@@ -3946,7 +3946,7 @@ export default {
           ],
           simpler: [
             'Denk aan het huishoudboekje: een potje voor de vaste, bekende kosten zoals een jaarlijkse APK, en een apart potje voor wat niemand kan voorspellen. Door elk een eigen doel te geven, weet je waar het geld naartoe ging.',
-            'Denk aan twee bakjes in de keuken met geld: één voor de bekende boodschappen, één voor de onverwachte uitgaven. Zit alles in één bakje, dan weet niemand waarom het leeg is.',
+            'Denk aan een ziekenhuisafdeling met een kleine kas voor kleine uitgaven, terwijl de directie een apart noodfonds houdt voor een grote storing. Door te scheiden zie je welk soort tegenvaller het geld kostte.',
           ],
           example: {
             kind: 'faded',
@@ -3972,8 +3972,8 @@ export default {
             'Een grens in euro’s van de sponsor geeft je een regel: boven dat bedrag meld je het, eronder beslis je zelf.',
           ],
           simpler: [
-            'Denk aan een boodschappenbudget. Je telt de duurste vijf posten precies op en rondt de rest af. Wie elke prijs van een paar cent bijhoudt, is vooral druk met rekenen.',
-            'Denk aan een kind dat vraagt hoeveel zakgeld het zelf mag uitgeven zonder te vragen. Zodra je een bedrag noemt, weet het wanneer het moet melden.',
+            'Denk aan een tuincentrum dat zijn voorraad plant: de dure bomen telt het precies, het zaaigoed rondt het af. Precisie loont alleen waar het geld echt verschil maakt.',
+            'Denk aan een rookmelder: hij gaat pas af boven een ingestelde rookgrens. Zonder grens piept hij bij elk broodje, met een grens weet je dat een piep ertoe doet.',
           ],
           ask: [
             'r7',
