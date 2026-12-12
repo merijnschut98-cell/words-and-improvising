@@ -1643,6 +1643,33 @@
       "positive",
       "reserve",
       "enough"
+    ],
+    "pm.formats.catalogue": [
+      "kinds",
+      "regular",
+      "planned",
+      "workshop",
+      "output"
+    ],
+    "pm.formats.kickoff": [
+      "kinds",
+      "agenda",
+      "preread",
+      "result"
+    ],
+    "pm.formats.system": [
+      "jobs",
+      "cadence",
+      "replace",
+      "hybrid",
+      "exceptions"
+    ],
+    "pm.formats.governance": [
+      "invite",
+      "prewire",
+      "load",
+      "audit",
+      "chair"
     ]
   }
 }

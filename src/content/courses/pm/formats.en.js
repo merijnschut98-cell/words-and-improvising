@@ -4,37 +4,141 @@ export default {
     {
       id: 'pm.formats.catalogue',
       gist: 'Every meeting has a purpose, participants, a duration and an output; if you cannot name the output, drop the meeting.',
-      pictures: [{ id: 'pm.formats.catalogue.meetings', after: 1, alt: 'Table of five meetings with their duration and what they produce: kick-off, stand-up, weekly, steering group and sponsor check-in.' }],
       title: 'A project’s meetings',
       pre: [
         {
           q: 'A sponsor wants a one-hour meeting every week with all twelve team members, to keep them involved. Which question do you ask yourself first?',
-          options: ['Which day clashes least with the team’s diaries', 'Whether twelve people fit in the same room for an hour', 'What the meeting produces that a message cannot', 'Who records the decisions and keeps track of the agreements'],
+          options: [
+            'Which day clashes least with the team’s diaries',
+            'Whether twelve people fit in the same room for an hour',
+            'What the meeting produces that a message cannot',
+            'Who records the decisions and keeps track of the agreements',
+          ],
           answer: 'What the meeting produces that a message cannot',
           why: 'A meeting exists because of what it produces. Days, rooms and minutes are practical, but without an output a message is cheaper.',
         },
       ],
-      teach: [
-        'A project has several meeting formats. Each format has a purpose, participants, a duration and an output. A meeting is meant to share or to decide; a workshop is meant to make something together, such as a list, a map or a plan.\n\nYou see the difference at the end: after a meeting there are decisions and agreements, after a workshop there is something the group made. In DMAIC these formats serve every phase: the kick-off opens Define.',
-        'The meetings every project has, briefly described. Kick-off: the project starts, 60 to 90 minutes, with goal, roles and first steps as output. Stand-up: 15 minutes daily at the board. Weekly: 30 to 60 minutes, the team’s progress and problems. Steering group: every few weeks, the sponsor takes decisions.\n\nThe full treatment is in A meeting rhythm that works and Preparing the steering group in Run; tiered meetings on the floor are in Tiered meetings and escalation in Land.',
-        'Three formats you plan deliberately. A review or demo shows the working result to the people who will use it, as soon as there is something to show. A retrospective looks at the way of working: see A retrospective people learn from in Close. The five Scrum events in Agile and Scrum are the agile equivalent.\n\nA sponsor check-in is short, 20 to 30 minutes, every two to four weeks.',
-        'The workshop is the format that is underrated most. It takes two to three hours, has one goal and delivers one visible output. How to design and lead one is in the next topic of this module.\n\nEvery meeting has a meeting output you can point to: a decision, a list, a map, an agreement. If you cannot name the output, the meeting is a candidate to cancel or to replace by a message.',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Meeting or workshop',
+          teach: [
+            'A project has several meeting formats. Each format has a purpose, participants, a duration and an output. A meeting is meant to share or to decide; a workshop is meant to make something together, such as a list, a map or a plan.\n\nYou see the difference at the end: after a meeting there are decisions and agreements, after a workshop there is something the group made.',
+          ],
+          why: [
+            'Talking and deciding moves information between people, so the result lives in their heads and in agreements. Making something together builds an object, so the result is there when it ends.',
+          ],
+          simpler: [
+            'Think of a family at the table. Talking about who does the shopping is a meeting. Packing a moving box together until there is a full box you can point to is a workshop.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'regular',
+          title: 'The regular meetings',
+          teach: [
+            'Kick-off: the project starts, 60 to 90 minutes, with goal, roles and first steps as output. The stand-up is the daily check: 15 minutes daily at the board, where the work is visible, so everyone sees who works on what and where someone is stuck.',
+            'The weekly takes 30 to 60 minutes and covers the team’s progress and problems. The steering group meets every few weeks. The sponsor sits there, the manager who pays for the project, and the sponsor takes decisions the team cannot take itself, such as about extra money or a different scope.',
+          ],
+          why: [
+            'the more often the work changes, the more often you need to coordinate. Work shifts every day, so that check is short and daily. A start happens once, so it may take longer.',
+            'The team solves small problems itself, but some decisions are not the team’s: money, scope, people. They must go to whoever owns them, at fixed moments, so they do not sit waiting.',
+          ],
+          simpler: [
+            'Think of a football team. Before the season you agree who plays where and how you work together: that is the start. During every match you shout short tips to each other along the line: that is the daily check.',
+            'Think of a crew laying out a garden. The foreman talks through what is done and what is going wrong with the crew every week. If the crew wants to change the whole design, the client decides that, at a fixed moment.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'planned',
+          title: 'Showing and looking back',
+          teach: [
+            'A review or demo shows the working result to the people who will use it, as soon as there is something to show. A retrospective looks not at the result but at the way of working: what went well, and what do we do differently next time?',
+            'A sponsor check-in is a short, fixed conversation between you and the sponsor: 20 to 30 minutes, every two to four weeks. You cover what goes well, where it is stuck and what you need. That way the sponsor hears setbacks from you, not from someone else.',
+          ],
+          why: [
+            'Users only notice whether something fits their work when they see or try it. Looking back at the way of working only helps when the team itself says what was going on.',
+            'A sponsor who is updated regularly knows the project and can help fast. If they are surprised only after months, the setback is big and the options are gone.',
+          ],
+          simpler: [
+            'Think of a cook who lets guests taste a new dish before putting it on the menu. After the evening the kitchen team talks about how it went, not about the dish.',
+            'Think of a parent who talks to their child’s mentor a few times a year. They hear early that things are slipping and can still adjust, instead of only at the report card.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.catalogue.meetings',
+              alt: 'Table of five meetings with their duration and what they produce: kick-off, stand-up, weekly, steering group and sponsor check-in.',
+            },
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'workshop',
+          title: 'The workshop',
+          teach: [
+            'The workshop is the format that is underrated most. It takes two to three hours, has one goal and delivers one visible result. If you can point to the result, you see at once whether the session worked.',
+          ],
+          why: [
+            'A group’s attention is limited. With more goals, none gets finished. One goal with a visible result gives the group something to work towards and you something to check against afterwards.',
+          ],
+          simpler: [
+            'Think of friends doing a jigsaw together. They have one picture in mind and after an afternoon it is there. If they start other puzzles on top, no picture is finished at the end.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'output',
+          title: 'Every meeting an output',
+          teach: [
+            'Every meeting has a meeting output you can point to: a decision, a list, a map or an agreement. If you cannot name the output, the meeting is a candidate to drop or to replace with a message.',
+          ],
+          why: [
+            'A meeting costs the time of everyone present at once. If it produces nothing a message would not also give, you pay that time for nothing.',
+          ],
+          simpler: [
+            'Think of a subscription you pay for every month but never use. As long as nobody checks what it gives, it keeps running. Cancel it and you keep the money without missing anything.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A six-month project (24 weeks) at a manufacturer: improving work preparation on an assembly line. The meeting calendar by month.\n\nMonth 1: kick-off in week 1 (60 minutes, output: goal, roles, first steps), a workshop on the current situation in week 3 (3 hours, output: a map), from week 1 a 30-minute weekly every week and a sponsor check-in every two weeks.\nMonths 2 and 3: first steering group in week 8, demo of the pilot in week 10.\nMonths 4 and 5: steering group in week 16, second demo in week 18, a workshop on the handover to operations in week 19.\nMonth 6: retrospective in week 23, final steering group in week 24.\nEvery line has an output; the weekly and the sponsor check-in run throughout.',
+          },
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A six-month project (24 weeks) at a manufacturer: improving work preparation on an assembly line. The meeting calendar by month.\n\nMonth 1: kick-off in week 1 (60 minutes, output: goal, roles, first steps), a workshop on the current situation in week 3 (3 hours, output: a map), from week 1 a 30-minute weekly every week and a sponsor check-in every two weeks.\nMonths 2 and 3: first steering group in week 8, demo of the pilot in week 10.\nMonths 4 and 5: steering group in week 16, second demo in week 18, a workshop on the handover to operations in week 19.\nMonth 6: retrospective in week 23, final steering group in week 24.\nEvery line has an output; the weekly and the sponsor check-in run throughout.',
-      },
       said: 'What you hear in projects: “Shall we just schedule a meeting?”',
       recall: [
         {
           q: 'A colleague calls an afternoon with the planners “a workshop”. How can you tell it really is one?',
-          options: ['The sponsor takes the decisions about the planning in the room', 'The group makes something together that is visible afterwards', 'The afternoon lasts longer than two hours and has more than ten people', 'The team shares the week’s progress with the team leader'],
+          options: [
+            'The sponsor takes the decisions about the planning in the room',
+            'The group makes something together that is visible afterwards',
+            'The afternoon lasts longer than two hours and has more than ten people',
+            'The team shares the week’s progress with the team leader',
+          ],
           answer: 'The group makes something together that is visible afterwards',
           why: 'A workshop produces something the group made itself, such as a list or a map. Taking decisions and sharing progress is what a meeting does; the length says nothing.',
         },
         {
           q: 'The team has a working prototype of the new planning tool. Which meeting format do you use to show it to the planners who will work with it?',
-          options: ['A kick-off with the whole team', 'A sponsor check-in with the client', 'A steering group with the management', 'A demo or review with the users'],
+          options: [
+            'A kick-off with the whole team',
+            'A sponsor check-in with the client',
+            'A steering group with the management',
+            'A demo or review with the users',
+          ],
           answer: 'A demo or review with the users',
           why: 'A demo or review shows the working result to those who will use it. The sponsor check-in and steering group are for decisions, and the planners are not in them.',
         },
@@ -48,20 +152,89 @@ export default {
         },
         {
           q: 'After four weeks you still cannot point to a decision, list or agreement that the weekly meeting produced. What do you do?',
-          options: ['Cancel the meeting or replace it by a written update', 'Shorten the meeting from an hour to half an hour and keep holding it', 'Invite more people so the meeting feels more important', 'Leave the meeting because it is already in the team’s diaries'],
+          options: [
+            'Cancel the meeting or replace it by a written update',
+            'Shorten the meeting from an hour to half an hour and keep holding it',
+            'Invite more people so the meeting feels more important',
+            'Leave the meeting because it is already in the team’s diaries',
+          ],
           answer: 'Cancel the meeting or replace it by a written update',
           why: 'A meeting without a visible output is a candidate to cancel or replace by a message. Shortening keeps the cost without adding anything.',
+        },
+        {
+          q: 'Match each meeting with what it is for.',
+          kind: 'match',
+          pairs: [
+            [
+              'Kick-off',
+              'The project starts, with goal, roles and first steps',
+            ],
+            [
+              'Stand-up',
+              'A short daily check at the board',
+            ],
+            [
+              'Steering group',
+              'The sponsor takes decisions the team cannot take',
+            ],
+            [
+              'Retrospective',
+              'Looking at the way of working',
+            ],
+          ],
+          why: 'Each format has one job: the kick-off starts, the stand-up coordinates daily, the steering group decides and the retrospective looks at the way of working.',
+        },
+        {
+          q: 'Which traits belong to a workshop? Select all that apply.',
+          kind: 'all',
+          options: [
+            'It is mostly about reporting progress to the sponsor',
+            'It has one goal',
+            'It produces a result you can photograph',
+            'It ends with decisions the sponsor takes for the group',
+            'It takes about two to three hours',
+          ],
+          answers: [
+            'It has one goal',
+            'It produces a result you can photograph',
+            'It takes about two to three hours',
+          ],
+          why: 'One goal, a visible result and two to three hours are the traits. Reporting progress and decisions by the sponsor belong to a meeting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Your team of eight wants to check every morning for five minutes who works on what and where someone is stuck. Which format fits best?',
+          options: [
+            'A one-hour weekly meeting',
+            'A stand-up at the board',
+            'A steering group with the sponsor',
+            'A kick-off with the whole team',
+          ],
+          answer: 'A stand-up at the board',
+          why: 'A short daily check is the stand-up’s job. The weekly and the steering group are too rare and too heavy for this.',
         },
       ],
       situation: {
         scene: 'You start a project at a grid operator. The sponsor says: “Schedule a weekly meeting with the whole team of twelve, otherwise they will not feel involved.”',
         ask: 'What do you propose?',
         model: '“Involvement matters to me too. I propose a 30-minute weekly with the core team, a steering group every four weeks for you, and a short monthly session with everybody in which we show the results. That way everybody hears what is happening and the meeting stays short.”',
-        rubric: ['Acknowledges the importance of involvement', 'Proposes different formats with a purpose of their own', 'Keeps the time cost for the team limited'],
+        rubric: [
+          'Acknowledges the importance of involvement',
+          'Proposes different formats with a purpose of their own',
+          'Keeps the time cost for the team limited',
+        ],
         pushback: {
-          lines: ['“If I do not see everyone every week, I do not know how things are going.”', '“A monthly session is too little, then people hear it too late.”'],
+          lines: [
+            '“If I do not see everyone every week, I do not know how things are going.”',
+            '“A monthly session is too little, then people hear it too late.”',
+          ],
           model: '“I understand you want to see it. You get a short written update every week and a half-hour sponsor check-in every two weeks. If the session turns out to be too little after two months, we hold it more often. We check after the first steering group.”',
-          rubric: ['Takes the concern about visibility seriously', 'Offers an alternative with less meeting time', 'Proposes a moment to adjust'],
+          rubric: [
+            'Takes the concern about visibility seriously',
+            'Offers an alternative with less meeting time',
+            'Proposes a moment to adjust',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds which meetings a project needs and what each produces.',
@@ -91,37 +264,126 @@ export default {
     {
       id: 'pm.formats.kickoff',
       gist: 'A kick-off of about 60 minutes in five blocks, with a pre-read beforehand, fixes the goal, roles, rhythm, working agreements and first actions.',
-      pictures: [{ id: 'pm.formats.kickoff.agenda', after: 1, alt: 'Table of the 60-minute kick-off in five blocks, with the minutes per block: why, goal and scope, roles, how we work together and first steps.' }],
       title: 'Preparing and running a kick-off',
       pre: [
         {
           q: 'You are organising a kick-off for ten people. The agenda is 90 minutes because that is usual. What is the better design question?',
-          options: ['How do we fit the presentations into ninety minutes without cutting', 'What must everyone know and have agreed with each other at the end', 'Which room is free for ninety minutes and big enough for ten people', 'How do we keep the participants awake during a ninety-minute agenda'],
+          options: [
+            'How do we fit the presentations into ninety minutes without cutting',
+            'What must everyone know and have agreed with each other at the end',
+            'Which room is free for ninety minutes and big enough for ten people',
+            'How do we keep the participants awake during a ninety-minute agenda',
+          ],
           answer: 'What must everyone know and have agreed with each other at the end',
           why: 'The length follows from what must be agreed at the end, not the other way round. Presentations, room and energy are execution of an agenda that has not been designed yet.',
         },
       ],
-      teach: [
-        'The lesson The first weeks in Intake says a kick-off takes about an hour and the sponsor tells why. This lesson works the kick-off out completely. There are two kinds: the stakeholder kick-off for the sponsor and the most important stakeholders, and the team kick-off for the people who do the work.\n\nOn larger projects you do the first and then the second. The kick-off opens Define.',
-        'A 60-minute agenda in five blocks. Why, by the sponsor: 10 minutes. Goal and scope, by you: 15. Roles: 10. How do we work together: 10. First steps: 15.\n\nThe invitation goes to those who must agree or take part, not to everyone who would like it. Who speaks is fixed beforehand: the sponsor opens, you lead, the others respond briefly. Each block has one question it answers.',
-        'Send a one-page pre-read two days ahead: the goal in one sentence, the scope, who is invited and why, and the agenda. Whoever reads it need not hear in the room what is already there.\n\nThat lets you shorten or drop blocks: the pre-read replaces the explanation, the kick-off is for agreements.',
-        'At the end five things are fixed. A goal sentence everyone agrees with. The roles. The meeting rhythm. The working agreements: a few agreements about how to work together, such as replying within a day and putting decisions in one list. The first three actions, each with an owner and a date.\n\nSend this back to everyone within 24 hours. It is the first proof that the kick-off produced something.',
+      parts: [
+        {
+          id: 'kinds',
+          title: 'Two kinds of kick-off',
+          teach: [
+            'There are two kinds of kick-off. The stakeholder kick-off is for the sponsor and the main stakeholders: people the project affects or can influence. The team kick-off is for the people who do the work. On larger projects you hold the first, then the second.',
+          ],
+          why: [
+            'Stakeholders decide whether the project goes ahead and give support. The team still has to work out how it will work together. Those are two questions with different people and a different agenda.',
+          ],
+          simpler: [
+            'Think of a wedding. First the families talk about what is being celebrated and who pays for what. Then the friends who organise the party meet to agree who does what.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'agenda',
+          title: 'The agenda and who speaks',
+          teach: [
+            'A 60-minute agenda in five blocks. Why, by the sponsor: 10 minutes. Goal and scope, by you: 15. Roles: 10. How do we work together: 10. First steps: 15.\n\nEach block answers one question: why are we doing this, what do we deliver and not deliver (the scope), who does what, how do we treat each other and what happens tomorrow?',
+            'The invitation goes to whoever has to agree or take part, not to everyone who would like it. Who speaks is fixed in advance: the sponsor opens, you lead, the others respond briefly.',
+          ],
+          why: [
+            'In an hour the group goes from not knowing to knowing. Each block builds on the one before: why, what, who, how, what now. If one is missing, a gap remains.',
+            'Each extra participant costs an hour of their time and slows the conversation. If it is fixed in advance who speaks, nobody has to guess who has the floor.',
+          ],
+          simpler: [
+            'Think of a recipe you follow for the first time: what you are making, which ingredients you need, who chops what and in which order. Skip a step and the dish will not come out right.',
+            'Think of an orchestra. The conductor knows who plays when, and only those who play an instrument sit on the stage. A listener who also wants to join in only makes it messier.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.kickoff.agenda',
+              alt: 'Table of the 60-minute kick-off in five blocks, with the minutes per block: why, goal and scope, roles, how do we work together and first steps.',
+            },
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'preread',
+          title: 'The pre-read',
+          teach: [
+            'Send a one-page pre-read two days ahead: the goal in one sentence, the scope, who is invited and why, and the agenda. Whoever reads it does not need to hear in the room what is already there. That lets you shorten blocks: the pre-read replaces the explanation, the kick-off is for agreements.',
+          ],
+          why: [
+            'Reading is faster than listening, and everyone reads at their own pace without the group waiting. The time in the room is then free for what only works together: agreeing.',
+          ],
+          simpler: [
+            'Think of a restaurant that puts the menu on its website beforehand. Guests walk in knowing what they want, so the evening is about the food and the conversation instead of explaining dishes.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'result',
+          title: 'What is settled at the end',
+          teach: [
+            'At the end five things are fixed. A goal sentence everyone agrees with. The roles. The meeting rhythm. The working agreements: a few agreements on how to work together, such as replying within a day and putting decisions in one list. The first three actions, each with an owner and a date.',
+            'Send this report to everyone within 24 hours, in the same words as in the room. It is the first proof that the kick-off produced something, and it stops everyone remembering it differently.',
+          ],
+          why: [
+            'A kick-off has worked if people know what to do the next day. Each of these five removes a reason to keep waiting: what, who, when, how and what now.',
+            'People forget quickly and each remember their own version. A report the same day fixes what was really agreed, before the versions drift apart.',
+          ],
+          simpler: [
+            'Think of a moving day. You can only start when everyone knows which room the boxes go to, who carries what and when the van is back. If such an agreement is missing, someone stands around looking.',
+            'Think of friends planning a trip who each remember something different about who books what. A message the same evening with the agreements prevents arguments about what was said.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A kick-off for a project that improves work preparation at a grid operator. Ten people, originally planned for 90 minutes: 10 × 1.5 = 15 hours.\n\nYou redesign it. The pre-read (goal, scope, who and why) goes out two days ahead; the explanation block drops out. A 60-minute agenda: why (sponsor) 10, goal and scope 10, roles 10, working agreements 10, first steps 15, wrap-up 5. Ten people × 1 hour = 10 hours: 5 hours saved.\n\nEnd: a goal sentence, five roles, a weekly on Tuesdays, two working agreements, three actions with name and date. Sent the same day.',
+          },
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A kick-off for a project that improves work preparation at a grid operator. Ten people, originally planned for 90 minutes: 10 × 1.5 = 15 hours.\n\nYou redesign it. The pre-read (goal, scope, who and why) goes out two days ahead; the explanation block drops out. A 60-minute agenda: why (sponsor) 10, goal and scope 10, roles 10, working agreements 10, first steps 15, wrap-up 5. Ten people × 1 hour = 10 hours: 5 hours saved.\n\nEnd: a goal sentence, five roles, a weekly on Tuesdays, two working agreements, three actions with name and date. Sent the same day.',
-      },
       said: 'What you hear in projects: “The kick-off was fine, but afterwards nobody knew what had been agreed.”',
       recall: [
         {
           q: 'Two days before the kick-off you send one page with the goal, the scope, who is coming and why, and the agenda. What is the main purpose?',
-          options: ['Participants can object to the goal and the scope beforehand', 'The sponsor no longer needs to say anything about the why in the room', 'The room spends its time on agreements instead of explanation', 'The kick-off report is no longer needed afterwards'],
+          options: [
+            'Participants can object to the goal and the scope beforehand',
+            'The sponsor no longer needs to say anything about the why in the room',
+            'The room spends its time on agreements instead of explanation',
+            'The kick-off report is no longer needed afterwards',
+          ],
           answer: 'The room spends its time on agreements instead of explanation',
           why: 'The pre-read takes over the explanation, so the kick-off has time for agreements. The sponsor still opens, and the report with agreements still goes out within 24 hours.',
         },
         {
           q: 'The end of your 60-minute kick-off is in sight. Which five things must now be settled?',
-          options: ['A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions', 'The project plan, the schedule, the budget, the risk list and the first report', 'The scope, the milestones, the steering group members, the budget split and the communication plan', 'The goal, the costs, the quality requirements, the schedule and a final report for the sponsor'],
+          options: [
+            'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
+            'The project plan, the schedule, the budget, the risk list and the first report',
+            'The scope, the milestones, the steering group members, the budget split and the communication plan',
+            'The goal, the costs, the quality requirements, the schedule and a final report for the sponsor',
+          ],
           answer: 'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
           why: 'These five turn a gathering into a start: everyone knows the goal, role, rhythm, rules and what happens tomorrow. Planning and budgeting are work for after the kick-off.',
         },
@@ -135,20 +397,90 @@ export default {
         },
         {
           q: 'You have held a stakeholder kick-off for the sponsor and the main stakeholders. When do you also hold a team kick-off afterwards?',
-          options: ['When the scope was not yet approved by the stakeholders at the first kick-off', 'When the stakeholders had not received a pre-read before the first kick-off', 'When the sponsor could not say at the first kick-off why the project exists', 'When the people who do the work still have to agree roles and working agreements'],
+          options: [
+            'When the scope was not yet approved by the stakeholders at the first kick-off',
+            'When the stakeholders had not received a pre-read before the first kick-off',
+            'When the sponsor could not say at the first kick-off why the project exists',
+            'When the people who do the work still have to agree roles and working agreements',
+          ],
           answer: 'When the people who do the work still have to agree roles and working agreements',
           why: 'The stakeholders settle the why and give support; the team still has to agree how it works. A missing pre-read or a scope that still needs approval is settled with the stakeholders, not by a team kick-off.',
+        },
+        {
+          q: 'Match each kick-off block with the question it answers.',
+          kind: 'match',
+          pairs: [
+            [
+              'Why, by the sponsor',
+              'Why are we doing this?',
+            ],
+            [
+              'Goal and scope, by you',
+              'What do we deliver and not deliver?',
+            ],
+            [
+              'Roles',
+              'Who does what?',
+            ],
+            [
+              'First steps',
+              'What happens tomorrow?',
+            ],
+          ],
+          why: 'Each block has one question: the sponsor gives the why, you the goal and scope, the roles say who does what and the first steps what happens tomorrow.',
+        },
+        {
+          q: 'You are closing your kick-off. Which things do you fix and send round within 24 hours? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The goal sentence',
+            'The full budget of the project',
+            'The working agreements',
+            'The first three actions with owner and date',
+            'The meeting rhythm',
+          ],
+          answers: [
+            'The goal sentence',
+            'The working agreements',
+            'The first three actions with owner and date',
+            'The meeting rhythm',
+          ],
+          why: 'The goal sentence, the roles, the rhythm, the working agreements and the first actions are fixed. A full budget does not belong in a one-hour kick-off.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You want everyone in the kick-off only to agree things, not to hear what is already on paper. What do you do?',
+          options: [
+            'Make the kick-off longer so the explanation fits',
+            'Have the sponsor repeat the explanation at the end',
+            'Write out the goal in the room itself',
+            'Send a one-page pre-read two days ahead',
+          ],
+          answer: 'Send a one-page pre-read two days ahead',
+          why: 'A pre-read takes over the explanation, so the room has time for agreements. Lengthening or repeating costs more room time.',
         },
       ],
       situation: {
         scene: 'You prepare a kick-off at a manufacturer. The sponsor wants all five department heads to present for a quarter of an hour each. That makes the kick-off 75 minutes long before you have said anything.',
         ask: 'What do you say to the sponsor?',
         model: '“I understand you want every department to be heard. What if each head writes one page that we send round beforehand, and in the kick-off we only discuss where they touch? Then we keep 60 minutes for goal, roles and agreements and everyone has had their say.”',
-        rubric: ['Acknowledges the wish for every department to be heard', 'Proposes a pre-read instead of presentations', 'Keeps time free for agreements'],
+        rubric: [
+          'Acknowledges the wish for every department to be heard',
+          'Proposes a pre-read instead of presentations',
+          'Keeps time free for agreements',
+        ],
         pushback: {
-          lines: ['“Nobody reads a page. They have to hear it.”', '“If I may not say it myself, my department will feel ignored.”'],
+          lines: [
+            '“Nobody reads a page. They have to hear it.”',
+            '“If I may not say it myself, my department will feel ignored.”',
+          ],
           model: '“That works too: each head gets two minutes to name the main point of the page. That is ten minutes instead of 75. Whoever wants to read it has it; whoever wants to hear it hears it. You open and say why this matters for everyone.”',
-          rubric: ['Takes the feeling of being ignored seriously', 'Offers a short speaking slot as an alternative', 'Gives the sponsor a visible role'],
+          rubric: [
+            'Takes the feeling of being ignored seriously',
+            'Offers a short speaking slot as an alternative',
+            'Gives the sponsor a visible role',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you structure a one-hour kick-off and what is fixed at the end.',
@@ -174,41 +506,147 @@ export default {
     {
       id: 'pm.formats.system',
       gist: 'Build a meeting system that decides, aligns and learns, with a cadence that follows the pace of the work.',
-      pictures: [{ id: 'pm.formats.system.tasks', after: 0, alt: 'Tree of the meeting system with three jobs: decide (steering group, sponsor check-in), coordinate (stand-up, weekly) and learn (demo, retrospective).' }],
       title: 'The meeting system of one project',
       pre: [
         {
           kind: 'best',
           q: 'A project has nine fixed meetings and nobody gets round to working any more. What is the best first step?',
-          options: ['Make the meetings fifteen minutes shorter, so time frees up in the week', 'Bundle the meetings on two fixed days, so the rest of the week stays free', 'Let the team vote on which meeting is least useful and cancel that one', 'Check per meeting whether it produces a decision, coordination or a lesson'],
+          options: [
+            'Make the meetings fifteen minutes shorter, so time frees up in the week',
+            'Bundle the meetings on two fixed days, so the rest of the week stays free',
+            'Let the team vote on which meeting is least useful and cancel that one',
+            'Check per meeting whether it produces a decision, coordination or a lesson',
+          ],
           answer: 'Check per meeting whether it produces a decision, coordination or a lesson',
           close: 'Bundle the meetings on two fixed days, so the rest of the week stays free',
           why: 'Only when you know what each meeting produces can you see what is double or missing. Bundling is a good second step, but you would still bundle meetings whose output you do not know.',
         },
       ],
-      teach: [
-        'A project has a meeting system: the set of meetings that together must do three things. Decide (steering group, sponsor check-in), coordinate (stand-up, weekly) and learn (demo, retrospective). Each job must be covered by at least one meeting and preferably not by three.\n\nList per meeting what it produces. What is double, you merge. What is missing, you add.',
-        'The cadence is the rhythm of each meeting. As a rule of thumb it follows how fast the work changes: daily or weekly for coordination, monthly for decisions, at milestones for learning.\n\nNot every meeting has to stay a meeting. A one-page written update replaces a status round. An asynchronous update lets people respond in their own time within an agreed period, say 48 hours. It works for information and simple choices, not for a conflict.',
-        'Meet in the room, remote or hybrid? One rule for a hybrid meeting: if one person is remote, everyone joins on their own screen, even when they sit together in a room. Then nobody is second class, and the room microphone does not make the difference.\n\nFor a meeting with a discussion or a conflict, prefer the room; for coordination a screen is enough.',
-        'Exceptions. The sponsor who keeps cancelling: turn it into a fixed quarter of an hour and a written update, and keep decisions in a list. A client culture of long meetings: agree an end time and an agenda beforehand. Shift work: a short stand-up at the handover between shifts and a written update instead of a meeting the night shift can never join.\n\nThe system for several teams is in Running several workstreams in Run.',
+      parts: [
+        {
+          id: 'jobs',
+          title: 'Three jobs, no doubles',
+          teach: [
+            'A project has a meeting system: the set of meetings that together must do three things. Decide (steering group, sponsor check-in), coordinate (stand-up, weekly) and learn (demo, retrospective). Each job must be covered by at least one meeting and preferably not by three.',
+            'List what each meeting produces. What is double, you merge. What is missing, you add. That way the system gets smaller or fuller, without a job left uncovered.',
+          ],
+          why: [
+            'A job without a meeting is left undone: nobody decides, coordinates or learns. A job with too many meetings costs time with nothing added. Coverage and thrift both pull on the system.',
+            'Only when you put each meeting’s output next to the job do you see where two do the same job and where a job has no one. You do not find that by looking at the agenda.',
+          ],
+          simpler: [
+            'Think of a household. Shopping, cooking and washing up all have to happen. If three people all cook at once, the kitchen is full and the dishes stay.',
+            'Think of clearing out a cupboard. You take everything out and sort it into groups: what is double, what is broken, what you are missing. Only then do you know what belongs in it.',
+          ],
+          pictures: [
+            {
+              id: 'pm.formats.system.tasks',
+              alt: 'Tree overview of the meeting system with three jobs: decide (steering group, sponsor check-in), coordinate (stand-up, weekly) and learn (demo, retrospective).',
+            },
+          ],
+          ask: [
+            'r0',
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'cadence',
+          title: 'The rhythm of each meeting',
+          teach: [
+            'The cadence is the rhythm of a meeting. As a rule of thumb it follows how fast the work changes: daily or weekly for coordination, monthly for decisions, at milestones for learning. A milestone is a checkpoint with a date, such as “pilot ready”.',
+          ],
+          why: [
+            'Coordination goes stale quickly, because the work shifts every day. Decisions only come when there is something to decide. Learning needs a finished piece of work to look back on.',
+          ],
+          simpler: [
+            'Think of a garden. You mow the lawn often, trim the hedge a few times a year and review the whole design only after a season. Each part grows at its own pace and so gets its own rhythm.',
+          ],
+          ask: [
+            'r7',
+          ],
+        },
+        {
+          id: 'replace',
+          title: 'Sometimes a message is enough',
+          teach: [
+            'Not every meeting has to stay a meeting. A one-page written update replaces a status round. An asynchronous update lets people respond within an agreed period, say 48 hours, in their own time. It works for information and simple choices, not for a conflict.',
+          ],
+          why: [
+            'Information does not need to reach everyone at the same time. A message can be read by each person at their own moment. A conflict lives on tone and reaction, which text that takes days does not carry.',
+          ],
+          simpler: [
+            'Think of a notice board in the corridor where you pin an announcement. Everyone reads it when they pass, without the work stopping. You do not settle a quarrel with a note on a board.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'hybrid',
+          title: 'Hybrid, room or screen',
+          teach: [
+            'One rule for a hybrid meeting: if one person is remote, everyone joins on their own screen, even when they sit together in a room. Then nobody is second-class, and the room microphone makes no difference.',
+            'For a meeting with a conversation or conflict, choose the room; for coordination a screen is enough. In the room you see tone and reactions at once, and you need that when it chafes.',
+          ],
+          why: [
+            'In a room people talk to each other, and someone remote hears half and reacts late. On their own screens everyone hears and sees the same and gets the floor equally easily.',
+            'In a conflict what matters is what people feel, and you see that in face and posture. A screen shows part of it, the room all of it. Catching up on tasks does not need that.',
+          ],
+          simpler: [
+            'Think of a phone call where one person is on the line and the rest sit together at a table and hear each other talk. The remote person misses the looks and the muttered remarks. If everyone calls in, nobody has the advantage.',
+            'Think of a tricky conversation with a friend: you would rather have it at a table than by text. A plan for the weekend you can easily arrange with a message.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'exceptions',
+          title: 'When it does not fit',
+          teach: [
+            'Three exceptions. The sponsor who keeps cancelling: make it a fixed quarter of an hour plus a written update, and record decisions in a list. A client culture of long meetings: agree an end time and an agenda in advance. Shift work: a short stand-up at the handover between shifts and a written update, instead of a meeting the night shift can never attend.',
+          ],
+          why: [
+            'A good system adapts to who cannot attend, not the other way round. A sponsor with little time gets a shorter slot, a crew that works at night gets something on paper. The goal, decisions and coordination, stays the same.',
+          ],
+          simpler: [
+            'Think of a bus that does not stop for everyone. For those who live far away there is a timetable on a card at the stop. The destination stays the same, only the way to get there differs.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A project at a manufacturer has nine fixed meetings:\n1. daily stand-up, 15 minutes\n2. weekly team meeting, 60 minutes\n3. weekly planning meeting, 60 minutes\n4. weekly status meeting with the manager, 45 minutes\n5. weekly client call, 30 minutes\n6. monthly steering group, 90 minutes\n7. monthly sponsor check-in, 45 minutes\n8. demo every other week, 60 minutes\n9. retrospective every other week, 60 minutes\nA month counts four weeks and twenty working days. Together that is about 24 hours of meetings a month.',
+            ask: 'Which do you merge, which do you replace by a written update, and which do you keep? Check that deciding, coordinating and learning stay covered.',
+            reveal: 'The team meeting and the planning meeting become one weekly of 60 minutes. The status meeting with the manager becomes a written update from the same board. The client call and the demo alternate instead of both running. The retrospective becomes monthly. The stand-up, the sponsor check-in and the steering group stay.\n\nDeciding: steering group and sponsor check-in. Coordinating: stand-up and weekly plus the update. Learning: demo and retrospective. Everything is still covered. The total drops from about 24 to about 15 hours a month.',
+          },
+          ask: [
+            'r6',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A project at a manufacturer has nine fixed meetings:\n1. daily stand-up, 15 minutes\n2. weekly team meeting, 60 minutes\n3. weekly planning meeting, 60 minutes\n4. weekly status meeting with the manager, 45 minutes\n5. weekly client call, 30 minutes\n6. monthly steering group, 90 minutes\n7. monthly sponsor check-in, 45 minutes\n8. demo every other week, 60 minutes\n9. retrospective every other week, 60 minutes\nA month counts four weeks and twenty working days. Together that is about 24 hours of meetings a month.',
-        ask: 'Which do you merge, which do you replace by a written update, and which do you keep? Check that deciding, coordinating and learning stay covered.',
-        reveal: 'The team meeting and the planning meeting become one weekly of 60 minutes. The status meeting with the manager becomes a written update from the same board. The client call and the demo alternate instead of both running. The retrospective becomes monthly. The stand-up, the sponsor check-in and the steering group stay.\n\nDeciding: steering group and sponsor check-in. Coordinating: stand-up and weekly plus the update. Learning: demo and retrospective. Everything is still covered. The total drops from about 24 to about 15 hours a month.',
-      },
       said: 'What you hear in projects: “I sit in meetings all day and do not get to my work.”',
       recall: [
         {
           q: 'You check a project’s meeting system: steering group, sponsor check-ins, stand-up and weekly, but no demo or retrospective. Which task is not covered?',
-          options: ['Deciding: nowhere does the sponsor choose between options', 'Learning: nothing looks back at the result or the way of working', 'Coordinating: nobody aligns the daily work with one another', 'Reporting: no progress goes to the sponsor'],
+          options: [
+            'Deciding: nowhere does the sponsor choose between options',
+            'Learning: nothing looks back at the result or the way of working',
+            'Coordinating: nobody aligns the daily work with one another',
+            'Reporting: no progress goes to the sponsor',
+          ],
           answer: 'Learning: nothing looks back at the result or the way of working',
           why: 'Deciding runs through the steering group and sponsor check-in, coordinating through the stand-up and weekly. Learning (demo, retrospective) is missing. Reporting is not one of the three tasks.',
         },
         {
           q: 'In a hybrid weekly, five people sit together in the room and one colleague joins remotely. What is the rule from this lesson?',
-          options: ['The person on the remote link speaks first when an agenda point is opened', 'The room uses one camera and one microphone, so the colleague follows the conversation', 'The people in the room also join on a screen of their own', 'The remote colleague gets the decisions afterwards and can then respond'],
+          options: [
+            'The person on the remote link speaks first when an agenda point is opened',
+            'The room uses one camera and one microphone, so the colleague follows the conversation',
+            'The people in the room also join on a screen of their own',
+            'The remote colleague gets the decisions afterwards and can then respond',
+          ],
           answer: 'The people in the room also join on a screen of their own',
           why: 'If one person is remote, everyone joins on a screen of their own. Then nobody is second-rate; a room microphone does not remove that difference.',
         },
@@ -223,21 +661,110 @@ export default {
         {
           kind: 'best',
           q: 'Two team leaders disagree about who pays for the handover between shifts and the conversation gets heated. Which format is best to resolve this?',
-          options: ['A meeting in the room, where you see tone and reactions directly', 'An asynchronous round by message with 48 hours to respond', 'A written update to both with your own judgement in it', 'A hybrid meeting where everyone sits at home on a screen of their own'],
+          options: [
+            'A meeting in the room, where you see tone and reactions directly',
+            'An asynchronous round by message with 48 hours to respond',
+            'A written update to both with your own judgement in it',
+            'A hybrid meeting where everyone sits at home on a screen of their own',
+          ],
           answer: 'A meeting in the room, where you see tone and reactions directly',
           close: 'A hybrid meeting where everyone sits at home on a screen of their own',
           why: 'For a conflict you prefer the room: you see tone and reaction. A screen is enough for coordination, and asynchronous works for information and simple choices, not for a conflict.',
+        },
+        {
+          q: 'Match each meeting with the job it covers in the system.',
+          kind: 'match',
+          pairs: [
+            [
+              'Steering group',
+              'Deciding',
+            ],
+            [
+              'Stand-up',
+              'Coordinating',
+            ],
+            [
+              'Demo',
+              'Learning',
+            ],
+            [
+              'Sponsor check-in',
+              'Deciding and updating the sponsor',
+            ],
+          ],
+          why: 'The steering group and sponsor check-in cover deciding, the stand-up and weekly cover coordinating and the demo and retrospective cover learning.',
+        },
+        {
+          q: 'For which messages does an asynchronous update with a 48-hour reply time fit? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Sharing information that is not urgent',
+            'A sharp conflict between two team leaders',
+            'A conversation where tone and reaction matter',
+            'A simple choice between two options',
+          ],
+          answers: [
+            'Sharing information that is not urgent',
+            'A simple choice between two options',
+          ],
+          why: 'Information and simple choices can be read and answered in your own time. A conflict needs tone and immediate reaction, which text loses.',
+        },
+        {
+          q: 'The sponsor of your project keeps cancelling the steering group. According to the lesson, what is the best approach?',
+          options: [
+            'A fixed quarter of an hour plus a written update, and record decisions in a list',
+            'Abolish the steering group, since they do not come anyway',
+            'Postpone the steering group until they have time again',
+            'Let a deputy decide without the sponsor',
+          ],
+          answer: 'A fixed quarter of an hour plus a written update, and record decisions in a list',
+          why: 'A shorter fixed slot with an update fits their diary and keeps decisions pinned. Abolishing or postponing leaves decisions waiting, and a deputy lacks the mandate.',
+        },
+        {
+          q: 'A project team switches between tasks every day but only coordinates monthly. What is the problem according to the rule of thumb for cadence?',
+          options: [
+            'Decisions belong daily, so the steering group should meet more often',
+            'Learning belongs monthly, so the demo is missing',
+            'Coordination cannot happen more often than monthly without wasting time',
+            'Coordination goes stale fast and fits a daily or weekly rhythm',
+          ],
+          answer: 'Coordination goes stale fast and fits a daily or weekly rhythm',
+          why: 'The work shifts every day, so a monthly coordination always lags behind. Decisions and learning have their own, slower rhythm.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A night crew can never attend the day crew’s weekly. What fits best?',
+          options: [
+            'A short stand-up at the handover and a written update',
+            'Move the weekly to the night for everyone',
+            'Leave the night crew out of the system',
+            'Report the decisions to the night crew after the fact',
+          ],
+          answer: 'A short stand-up at the handover and a written update',
+          why: 'The system adapts to who cannot attend: a short check at the handover and something on paper. The rest excludes the night crew or burdens the day crew.',
         },
       ],
       situation: {
         scene: 'The sponsor of your project cancels the steering group for the third time in a month. Two decisions are waiting that the team cannot take itself.',
         ask: 'What do you propose?',
         model: '“I know your diary is full. What if the steering group becomes 30 minutes, with the decision paper two days ahead, and a decision you do not want to take in the room can be settled in writing? Then the list of decisions is always with you and the project keeps moving.”',
-        rubric: ['Acknowledges the sponsor’s full diary', 'Proposes a lighter form with a written alternative', 'Ties it to the decisions that are waiting'],
+        rubric: [
+          'Acknowledges the sponsor’s full diary',
+          'Proposes a lighter form with a written alternative',
+          'Ties it to the decisions that are waiting',
+        ],
         pushback: {
-          lines: ['“I trust you, decisions can simply go ahead without me.”', '“Just send me an email, I will see.”'],
+          lines: [
+            '“I trust you, decisions can simply go ahead without me.”',
+            '“Just send me an email, I will see.”',
+          ],
           model: '“Thank you for the trust. These two decisions are about budget and about an agreement with the client; I cannot decide them myself and I do not want you to wish later you had decided otherwise. An email with the two options and my recommendation costs you five minutes. Could you answer by Friday?”',
-          rubric: ['Thanks them for the trust and stays calm', 'Explains why these decisions are not the team’s', 'Asks for a concrete answer with a date'],
+          rubric: [
+            'Thanks them for the trust and stays calm',
+            'Explains why these decisions are not the team’s',
+            'Asks for a concrete answer with a date',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you prune the meetings of one project without losing decisions, coordination and learning.',
@@ -268,35 +795,134 @@ export default {
         {
           kind: 'best',
           q: 'A decision on a new line layout is on Thursday’s steering group, and two members have a big stake in it. What is the best way to show them the proposal?',
-          options: ['In the steering group itself, so the discussion starts fresh and open', 'Through the sponsor, who explains the proposal to both members on your behalf', 'A few days earlier, one-to-one, and say openly that you are doing this', 'In the steering group paper that goes to the members two days beforehand'],
+          options: [
+            'In the steering group itself, so the discussion starts fresh and open',
+            'Through the sponsor, who explains the proposal to both members on your behalf',
+            'A few days earlier, one-to-one, and say openly that you are doing this',
+            'In the steering group paper that goes to the members two days beforehand',
+          ],
           answer: 'A few days earlier, one-to-one, and say openly that you are doing this',
           close: 'In the steering group paper that goes to the members two days beforehand',
           why: 'You would rather hear objections beforehand and calmly. The paper to all members is good and enough when nobody has a big stake, but it gives no conversation; the sponsor as go-between takes you out of the talk with people who have a stake.',
         },
       ],
-      teach: [
-        'Who is in the room decides the decision. An invitation list is a power decision: whoever is in counts, whoever is not can block it later. For every meeting ask: who must be there, who is there now, and who should have been there?\n\nSuch a meeting is then governance: the agreement on who decides what and how it is settled. In DMAIC the tollgate at the end of a phase is a meeting with a decision.',
-        'Decisions are prepared beforehand, not taken in the room. The technique of pre-wiring is in In front of the board in Programmes and governance. What a senior weighs here: it takes time, and it can look like backroom politics. Do it openly: say that you speak to key people separately and why.\n\nSurprises in the room cost trust. A decision that surprises the room is often reopened later.',
-        'Meeting load is the time that meetings take from the people who can least spare it. Every meeting you add costs hours of scarce time of busy client people. So for each new meeting ask what it replaces.\n\nQuestions for a meeting audit: how many hours a week does this team spend in meetings, what does each produce, who is in without a role, and what happens if it stops for four weeks?',
-        'Who chairs? Chairing holds the rhythm, but the meeting dies when you leave. After two or three times hand the chair to an owner at the client, with you as coach. Keep it yourself for a conflict or when the owner is a party.\n\nThe decision list stays with the client. That is the sign that the rhythm survives your exit.',
+      parts: [
+        {
+          id: 'invite',
+          title: 'The invite list is power',
+          teach: [
+            'Whoever is in the room shapes the decision. An invite list is a power decision: whoever is there counts, whoever is not there can block it later. Ask for every meeting: who has to be there, who is there now, and who should have been there?\n\nSuch a meeting is then governance: the agreement on who decides what and how it gets settled.',
+          ],
+          why: [
+            'Someone who was not heard in a decision does not feel bound by it. They can reopen it later, even if it was formally right. Whoever was there lived through it and so stands behind it.',
+          ],
+          simpler: [
+            'Think of a neighbourhood that meets about a new playground without the residents who live next to it. They file an objection later, even if the plan was properly approved.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'prewire',
+          title: 'Preparing decisions in advance',
+          teach: [
+            'You prepare decisions in advance, they do not fall in the room. That is called pre-wiring: before the meeting you visit the key people, show them your proposal and hear their objections. That way your proposal is already adjusted when it arrives and nobody is surprised.',
+            'Pre-wiring takes time and can look like backroom politics. Do it openly: say that you speak to key people separately and why. Surprises in the room cost trust. A decision that surprises the room is often reopened later.',
+          ],
+          why: [
+            'Objections land less hard when someone can voice them in private. Someone who has to defend themselves publicly in the room holds on to their first position.',
+            'People who suspect something hidden go looking for the reason and trust the result less. If you say it yourself, there is nothing to discover.',
+          ],
+          simpler: [
+            'Think of a chef who talks through the menu with the owner before it goes on the card. That way the owner does not hear it for the first time in front of the guests.',
+            'Think of a neighbour who says: I have already spoken with the rest of the street about the tree. That sounds fair. If you only hear it from someone else, it feels as if it happened behind your back.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'load',
+          title: 'Meeting load',
+          teach: [
+            'Meeting load is the time meetings take from the people who can least afford to lose it. Every meeting you add costs hours of scarce time from busy client people. So for every new meeting ask what it replaces.',
+          ],
+          why: [
+            'Time cannot be stretched. What you add comes off the work, and for people with full diaries that is usually the quiet thinking work. It goes unnoticed until the project falls behind.',
+          ],
+          simpler: [
+            'Think of a full suitcase. What has to go in only fits if something comes out. Whoever keeps adding can no longer close the lid.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'audit',
+          title: 'The meeting audit',
+          teach: [
+            'Questions for a meeting audit: how many hours a week does this team spend in meetings, what does each produce, who is in without a role, and what happens if it stops for four weeks? Add: who is the owner?',
+          ],
+          why: [
+            'The last question tests the meeting against reality. If nothing happens when it stops, it was not needed. If something does happen, you know exactly what the meeting really does.',
+          ],
+          simpler: [
+            'Think of a hallway lamp you leave off for a week. If nobody notices, it did not need to be on. If someone trips on a stair, you know why it was there.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The management team of a manufacturer (eight people) each spend 22 hours a week in meetings, in a working week of 40 hours. You see: a daily production meeting, a weekly department meeting, a weekly status meeting about an improvement programme, and two meetings nobody knows who started. The director says: “It is busy, but we need it.”',
+            ask: 'Write the questions for a meeting audit and make a first proposal. Who chairs, and what do you measure?',
+            reveal: 'Questions per meeting: what is the output of the last four weeks (which decisions), who is in without a role, who is the owner, what happens if it stops for four weeks, and what is double? First proposal for a four-week trial: stop the two meetings without an owner or output, replace the status meeting by a written update, and one afternoon a week without meetings.\n\nThe director picks a chair and an owner for the trial; you coach. You measure meeting hours per week and the number of decisions. If the decisions do not fall, the meeting evidently was not needed.',
+          },
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'chair',
+          title: 'Handing over the chair',
+          teach: [
+            'Chairing keeps the rhythm, but the meeting dies when you leave. After two or three times hand the chair to an owner at the client, with you as coach. The decision list stays with the client: that is the sign that the rhythm outlives your departure.',
+            'Keep the chair yourself in a conflict or when the owner is a party. A party cannot be a neutral chair. So take it back temporarily and hand it back afterwards.',
+          ],
+          why: [
+            'A rhythm that hangs on one person falls away when that person disappears. By handing it over, the client has a stake and the rhythm lives in the organisation.',
+            'A chair who has a stake in the outcome steers without noticing, and the other person sees it. Then nobody believes the process any more.',
+          ],
+          simpler: [
+            'Think of a cycling lesson. You hold the saddle until the child pedals. Then you let go and only walk beside them.',
+            'Think of a referee who also plays for one of the teams. Even if they blow fairly, the opponent no longer believes them.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The management team of a manufacturer (eight people) each spend 22 hours a week in meetings, in a working week of 40 hours. You see: a daily production meeting, a weekly department meeting, a weekly status meeting about an improvement programme, and two meetings nobody knows who started. The director says: “It is busy, but we need it.”',
-        ask: 'Write the questions for a meeting audit and make a first proposal. Who chairs, and what do you measure?',
-        reveal: 'Questions per meeting: what is the output of the last four weeks (which decisions), who is in without a role, who is the owner, what happens if it stops for four weeks, and what is double? First proposal for a four-week trial: stop the two meetings without an owner or output, replace the status meeting by a written update, and one afternoon a week without meetings.\n\nThe director picks a chair and an owner for the trial; you coach. You measure meeting hours per week and the number of decisions. If the decisions do not fall, the meeting evidently was not needed.',
-      },
       said: 'What you hear in projects: “This meeting has existed for years. Nobody remembers why, but you cannot get out.”',
       recall: [
         {
           q: 'The sponsor wants to keep the invitation list of the rhythm meeting small and leaves out two department heads. What is the risk of that choice, according to this lesson?',
-          options: ['The meeting becomes too short and so produces fewer decisions', 'The two heads can block the decision later, because they were not there', 'The two heads lose their role once the list is formally set', 'A small list weakens the decision, because fewer votes stand behind it'],
+          options: [
+            'The meeting becomes too short and so produces fewer decisions',
+            'The two heads can block the decision later, because they were not there',
+            'The two heads lose their role once the list is formally set',
+            'A small list weakens the decision, because fewer votes stand behind it',
+          ],
           answer: 'The two heads can block the decision later, because they were not there',
           why: 'An invitation list is an exercise of power: whoever is not there can block it later. It is not about counting votes or the length of the meeting.',
         },
         {
           q: 'Before the steering group you talk separately with three key people about your proposal. How do you prevent this from looking like backroom politics?',
-          options: ['You limit the talks to the sponsor, so nobody gets a head start', 'After the steering group you share a report of the pre-wiring with the members', 'You drop the pre-wiring and bring the proposal to the room unprepared', 'You say openly that you speak to key people separately and why'],
+          options: [
+            'You limit the talks to the sponsor, so nobody gets a head start',
+            'After the steering group you share a report of the pre-wiring with the members',
+            'You drop the pre-wiring and bring the proposal to the room unprepared',
+            'You say openly that you speak to key people separately and why',
+          ],
           answer: 'You say openly that you speak to key people separately and why',
           why: 'Being open about pre-wiring removes the backroom look. A report afterwards comes too late, and starting only in the room brings the surprise that reopens the decision later.',
         },
@@ -311,21 +937,90 @@ export default {
         {
           kind: 'best',
           q: 'You coach the owner of the weekly at the client, who took over the chair after three times. Now the meeting stalls on a conflict between him and a colleague. What is the best response?',
-          options: ['You let the owner chair and coach him afterwards, so the rhythm stays with the client', 'You stop the meeting and plan a separate talk; this week’s rhythm lapses', 'You take the chair back yourself for this item, because the owner is a party', 'You let the sponsor chair, because a conflict needs authority from above'],
+          options: [
+            'You let the owner chair and coach him afterwards, so the rhythm stays with the client',
+            'You stop the meeting and plan a separate talk; this week’s rhythm lapses',
+            'You take the chair back yourself for this item, because the owner is a party',
+            'You let the sponsor chair, because a conflict needs authority from above',
+          ],
           answer: 'You take the chair back yourself for this item, because the owner is a party',
           close: 'You let the owner chair and coach him afterwards, so the rhythm stays with the client',
           why: 'A party cannot chair neutrally, so in a conflict where the owner is a party you hold it for a moment. Letting the owner chair and coaching him afterwards would win once he is not a party, but here he is in the middle of the conflict; bringing in the sponsor makes the conflict bigger.',
+        },
+        {
+          q: 'Match each situation with what you do about it.',
+          kind: 'match',
+          pairs: [
+            [
+              'An important decision is on next week’s steering group',
+              'You talk openly with the key people beforehand',
+            ],
+            [
+              'A meeting seems to lead nowhere',
+              'You ask the five meeting-audit questions',
+            ],
+            [
+              'The weekly has run well twice without you',
+              'You hand the chair to an owner',
+            ],
+            [
+              'The owner is in the middle of the conflict',
+              'You take the chair back temporarily',
+            ],
+          ],
+          why: 'Pre-wiring belongs to an upcoming decision, the audit to an unclear output, handover to a stable rhythm and taking it back to a chair who is a party.',
+        },
+        {
+          q: 'Which questions belong to a meeting audit of a client’s management team? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Which room is big enough for the meeting?',
+            'Who sits in without a role?',
+            'What happens if the meeting stops for four weeks?',
+            'Who spoke the longest in the last meeting?',
+            'How many hours a week does the team spend in meetings?',
+          ],
+          answers: [
+            'Who sits in without a role?',
+            'What happens if the meeting stops for four weeks?',
+            'How many hours a week does the team spend in meetings?',
+          ],
+          why: 'The audit looks at hours, output, roles, owner and what happens without the meeting. The room and speaking time say nothing about usefulness.',
+        },
+      ],
+      practice: [
+        {
+          q: 'The sponsor wants to add an extra weekly meeting with the client’s team. What do you ask first?',
+          options: [
+            'Which day clashes least with the diaries for this meeting',
+            'Who will chair the meeting and take the minutes',
+            'Which existing meeting this replaces',
+            'Whether the room is big enough for this meeting',
+          ],
+          answer: 'Which existing meeting this replaces',
+          why: 'Every extra meeting costs scarce time, so the first question is what comes off. Day, minutes and room are practicalities.',
         },
       ],
       situation: {
         scene: 'You lead a project at a manufacturer. The management team is so full of meetings that decisions stay on the table. The director says: “Will you add a weekly project meeting? At least then I know what is going on.”',
         ask: 'What do you say?',
         model: '“I can do that, but then I first ask which meeting it replaces, because the diaries are full. My proposal is to replace the status meeting on the improvement programme by a written update and to put a quarter of an hour of project meeting in its place.”',
-        rubric: ['Asks which meeting is replaced', 'Proposes a concrete replacement', 'Makes the client’s meeting load discussable'],
+        rubric: [
+          'Asks which meeting is replaced',
+          'Proposes a concrete replacement',
+          'Makes the client’s meeting load discussable',
+        ],
         pushback: {
-          lines: ['“My people are used to it. I am not going to cancel meetings.”', '“I simply want an extra moment to talk to you.”'],
+          lines: [
+            '“My people are used to it. I am not going to cancel meetings.”',
+            '“I simply want an extra moment to talk to you.”',
+          ],
           model: '“Fine, then we keep the existing status meeting. May I have the first ten minutes for the project? Then you get to talk to me every week without one more meeting. In two months we check whether it is enough.”',
-          rubric: ['Respects the existing habit', 'Offers a solution without an extra meeting', 'Plans a moment to check'],
+          rubric: [
+            'Respects the existing habit',
+            'Offers a solution without an extra meeting',
+            'Plans a moment to check',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds why a meeting is power and how you examine a client’s meeting load.',
@@ -351,12 +1046,23 @@ export default {
     {
       id: 'pm.formats.workshop',
       gist: 'A workshop has one goal, delivers a visible outcome and brings in the right people; you design it with goal, outcome, participants and agenda.',
-      pictures: [{ id: 'pm.formats.workshop.arc', after: 2, alt: 'The arc of every session in four steps: open, diverge, converge and close, each with what happens then.' }],
+      pictures: [
+        {
+          id: 'pm.formats.workshop.arc',
+          after: 2,
+          alt: 'The arc of every session in four steps: open, diverge, converge and close, each with what happens then.',
+        },
+      ],
       title: 'What a workshop is',
       pre: [
         {
           q: 'A manager wants “a session” with twelve people to improve the planning. Which question do you need first?',
-          options: ['How long the session may last and whether it is in a room or online', 'Which format fits best: brainstorm, brown paper or a voting round', 'What must exist at the end and who can make it', 'Which of the twelve will chair the session'],
+          options: [
+            'How long the session may last and whether it is in a room or online',
+            'Which format fits best: brainstorm, brown paper or a voting round',
+            'What must exist at the end and who can make it',
+            'Which of the twelve will chair the session',
+          ],
           answer: 'What must exist at the end and who can make it',
           why: 'A session starts from the output and the people who can make it. Length, format and chair follow from that; whoever starts with the format chooses without knowing what for.',
         },
@@ -375,13 +1081,23 @@ export default {
       recall: [
         {
           q: 'Which four questions do you use to design a session, in order?',
-          options: ['Agenda, participants, purpose and output', 'Participants, agenda, output and purpose', 'Purpose, output, participants and agenda', 'Date, room, participants and agenda'],
+          options: [
+            'Agenda, participants, purpose and output',
+            'Participants, agenda, output and purpose',
+            'Purpose, output, participants and agenda',
+            'Date, room, participants and agenda',
+          ],
           answer: 'Purpose, output, participants and agenda',
           why: 'Purpose and output first: they decide who must be there and what belongs on the agenda. The same four in another order make you choose formats without knowing what for.',
         },
         {
           q: 'In a workshop on the planners’ weekly routine the team leader is the one who will use the output and decide about it. What role does he have in the session?',
-          options: ['Facilitator: he leads the session and watches the time', 'Scribe: he writes things down and photographs the result', 'Participant who joins in but leaves the decision to the group', 'Outcome owner, present at the opening and the close'],
+          options: [
+            'Facilitator: he leads the session and watches the time',
+            'Scribe: he writes things down and photographs the result',
+            'Participant who joins in but leaves the decision to the group',
+            'Outcome owner, present at the opening and the close',
+          ],
           answer: 'Outcome owner, present at the opening and the close',
           why: 'The owner uses the output and decides about it, and is therefore at the opening and the close. Facilitator and owner are never the same person, and the scribe only writes.',
         },
@@ -395,7 +1111,12 @@ export default {
         },
         {
           q: 'In a workshop each of the six participants writes ideas silently on sticky notes for five minutes, without anyone judging them. Which part of the session are you in?',
-          options: ['Converge: ordering the ideas and choosing one', 'Diverge: collecting widely without judging', 'Opening: purpose, rules and a short check-in', 'Closing: who does what by when'],
+          options: [
+            'Converge: ordering the ideas and choosing one',
+            'Diverge: collecting widely without judging',
+            'Opening: purpose, rules and a short check-in',
+            'Closing: who does what by when',
+          ],
           answer: 'Diverge: collecting widely without judging',
           why: 'Collecting widely without judging is diverging; it widens the supply. Only afterwards come ordering and choosing (converging), and closing with owners and dates.',
         },
@@ -404,11 +1125,22 @@ export default {
         scene: 'You work at a manufacturer. The department manager says: “Schedule a two-hour session with the whole department, twenty people, to talk about the planning.” You have no purpose, no output and no owner.',
         ask: 'What do you say?',
         model: '“Gladly. To make it a good session, I first want to know what should be there afterwards, so we invite the right people. If it is a chosen routine, six to eight people fit better than twenty. Can we talk for a quarter of an hour to write down purpose and output?”',
-        rubric: ['Says yes and keeps the pace up', 'Asks about purpose and output before the participant list', 'Proposes a short, concrete next step'],
+        rubric: [
+          'Says yes and keeps the pace up',
+          'Asks about purpose and output before the participant list',
+          'Proposes a short, concrete next step',
+        ],
         pushback: {
-          lines: ['“Everyone has to be there, otherwise part of them will feel excluded.”', '“I do not want you to decide it for me afterwards.”'],
+          lines: [
+            '“Everyone has to be there, otherwise part of them will feel excluded.”',
+            '“I do not want you to decide it for me afterwards.”',
+          ],
           model: '“I understand. We can send the output to the whole department beforehand and report back afterwards, so nobody is excluded. You remain the owner of the output and decide about it; I only lead the process. Shall we note it that way?”',
-          rubric: ['Acknowledges the concern about exclusion', 'Explains the split between owner and facilitator', 'Proposes to put it in writing'],
+          rubric: [
+            'Acknowledges the concern about exclusion',
+            'Explains the split between owner and facilitator',
+            'Proposes to put it in writing',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds what a workshop is, which four design questions you ask and which roles there are.',
@@ -442,7 +1174,12 @@ export default {
       pre: [
         {
           q: 'You want to map a process with a group. Who do you invite?',
-          options: ['The managers of the departments involved, they know the process best', 'Everyone who has anything to do with the process, also from other departments', 'One person per role who does the work in the process', 'The planners, because they carry out most of the steps'],
+          options: [
+            'The managers of the departments involved, they know the process best',
+            'Everyone who has anything to do with the process, also from other departments',
+            'One person per role who does the work in the process',
+            'The planners, because they carry out most of the steps',
+          ],
           answer: 'One person per role who does the work in the process',
           why: 'One per role covers the whole process, including the handovers, without the group becoming too big. Managers or just the planners miss roles; inviting everyone makes the group too big for one wall.',
         },
@@ -461,13 +1198,23 @@ export default {
       recall: [
         {
           q: 'On your session’s brown paper there are 24 steps in swim lanes. Where do you mark extra, because the loss is often there?',
-          options: ['At the first and the last step of the process', 'At handovers between swim lanes and at waiting times', 'At the steps that take longest to carry out', 'At the steps with the most problems on pink notes'],
+          options: [
+            'At the first and the last step of the process',
+            'At handovers between swim lanes and at waiting times',
+            'At the steps that take longest to carry out',
+            'At the steps with the most problems on pink notes',
+          ],
           answer: 'At handovers between swim lanes and at waiting times',
           why: 'At handovers and waiting times the work sits or information gets lost. The longest step is often work that is needed; you already note the pink problem notes separately.',
         },
         {
           q: 'Your three-hour brown paper session is ending and the as-is hangs on the wall. What do you do last, still in the session itself?',
-          options: ['Walk through the map from left to right together once more and photograph it', 'Draw the to-be straight away, while everyone is still there', 'Redraw the map clean and show it to the sponsor straight away', 'Hand the rolled-up map to the team leader as owner of the process'],
+          options: [
+            'Walk through the map from left to right together once more and photograph it',
+            'Draw the to-be straight away, while everyone is still there',
+            'Redraw the map clean and show it to the sponsor straight away',
+            'Hand the rolled-up map to the team leader as owner of the process',
+          ],
           answer: 'Walk through the map from left to right together once more and photograph it',
           why: 'Validating with the group prevents the map from being contested by one person later. You redraw it the next day, and the to-be follows in a second session.',
         },
@@ -481,7 +1228,12 @@ export default {
         },
         {
           q: 'You are planning a brown paper session for work preparation. The process has seven roles. About how many people do you invite?',
-          options: ['Three or four, the team leaders of the departments', 'Fifteen to twenty, so the fringe departments also join in', 'Two, the planner and the team leader, for a quick first map', 'Six to twelve, with one person per role'],
+          options: [
+            'Three or four, the team leaders of the departments',
+            'Fifteen to twenty, so the fringe departments also join in',
+            'Two, the planner and the team leader, for a quick first map',
+            'Six to twelve, with one person per role',
+          ],
           answer: 'Six to twelve, with one person per role',
           why: 'Six to twelve fits around one wall and covers the roles in the process. With three or four you miss roles; with fifteen or more the group falls apart.',
         },
@@ -490,11 +1242,22 @@ export default {
         scene: 'You lead a brown paper session at a manufacturer. After an hour the team lead says: “That is not how it really goes. That part of the planning is done differently.” A planner replies that it does go like that.',
         ask: 'What do you do at that moment?',
         model: '“It looks as if you see it differently. May I put both versions on the map, one in yellow and the other in a second colour, with who does it that way? Then we look afterwards at how often each occurs and where the difference lies.”',
-        rubric: ['Makes the difference visible without choosing', 'Puts both versions on the map', 'Proposes to check how often each occurs'],
+        rubric: [
+          'Makes the difference visible without choosing',
+          'Puts both versions on the map',
+          'Proposes to check how often each occurs',
+        ],
         pushback: {
-          lines: ['“This takes time. We just need one version.”', '“If it is not right, that is your mistake, not mine.”'],
+          lines: [
+            '“This takes time. We just need one version.”',
+            '“If it is not right, that is your mistake, not mine.”',
+          ],
           model: '“I take that seriously. We will not work out both versions now; putting them up takes two minutes. This is not about blame but about seeing what really happens. If we pick one version when there are two, the improvement will later miss half of the work.”',
-          rubric: ['Takes the time pressure seriously', 'Takes the blame question away', 'Explains the risk of picking one version'],
+          rubric: [
+            'Takes the time pressure seriously',
+            'Takes the blame question away',
+            'Explains the risk of picking one version',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you prepare and lead a brown paper session.',
@@ -532,7 +1295,12 @@ export default {
       pre: [
         {
           q: 'A process is carried out by 18 people at three sites, two hours’ travel apart. The sponsor wants one brown paper session in one room. What is the biggest problem?',
-          options: ['The three to five metres of paper is too short for three sites', 'One wall holds six to twelve people and the group must travel for it', 'The sponsor can do the opening at one site, not at the others', 'There is too little time to redraw the map clean the same day'],
+          options: [
+            'The three to five metres of paper is too short for three sites',
+            'One wall holds six to twelve people and the group must travel for it',
+            'The sponsor can do the opening at one site, not at the others',
+            'There is too little time to redraw the map clean the same day',
+          ],
           answer: 'One wall holds six to twelve people and the group must travel for it',
           why: 'One wall holds six to twelve people; a bigger group falls into subgroups or silence, and travel time adds to it. Paper length and redrawing are no bottleneck.',
         },
@@ -553,13 +1321,23 @@ export default {
       recall: [
         {
           q: 'You facilitate a session on the maintenance process and know its system better than anyone in the room. What risk do you run?',
-          options: ['That the participants see you as neutral and therefore say too little', 'That the sponsor and you have an aim of your own for the session', 'That you steer the group to your own answer without noticing', 'That two participants want the floor at once and the rest stay silent'],
+          options: [
+            'That the participants see you as neutral and therefore say too little',
+            'That the sponsor and you have an aim of your own for the session',
+            'That you steer the group to your own answer without noticing',
+            'That two participants want the floor at once and the rest stay silent',
+          ],
           answer: 'That you steer the group to your own answer without noticing',
           why: 'Anyone who is facilitator and expert unintentionally adds their own answers instead of leading the process: the two-role problem. Let someone else facilitate or say aloud when you step out of the role.',
         },
         {
           q: 'Ten colleagues work in three countries and can only meet online. What is the best way to map their work process?',
-          options: ['On a digital board with swim lanes, in blocks of at most 90 minutes', 'Brown paper at one site, with the others through a camera in the room', 'With a questionnaire per department, after which you draw the process map yourself', 'With ten separate interviews, after which you draw up one process map'],
+          options: [
+            'On a digital board with swim lanes, in blocks of at most 90 minutes',
+            'Brown paper at one site, with the others through a camera in the room',
+            'With a questionnaire per department, after which you draw the process map yourself',
+            'With ten separate interviews, after which you draw up one process map',
+          ],
           answer: 'On a digital board with swim lanes, in blocks of at most 90 minutes',
           why: 'Brown paper needs a wall and a group in one space; online you use a digital board. A camera in the room makes the others second-rate, and questionnaires or interviews do not let the group see it itself.',
         },
@@ -573,7 +1351,12 @@ export default {
         },
         {
           q: 'In the brown paper session a planner and a work preparer describe the same step differently and neither gives way. What do you do?',
-          options: ['You let the highest in rank choose, then it is clear at once', 'You let the group vote and follow the majority', 'You stop the session until the two agree between themselves', 'You put both versions on the map and ask how often each occurs'],
+          options: [
+            'You let the highest in rank choose, then it is clear at once',
+            'You let the group vote and follow the majority',
+            'You stop the session until the two agree between themselves',
+            'You put both versions on the map and ask how often each occurs',
+          ],
           answer: 'You put both versions on the map and ask how often each occurs',
           why: 'Making both versions visible shows where the difference lies, without anyone losing face. If you pick a winner yourself, you decide on content you do not know.',
         },
@@ -582,11 +1365,22 @@ export default {
         scene: 'You are asked to have a process mapped, with the sponsor wanting to sit in the room. You know employees will then speak less freely, because their department is often blamed for delays.',
         ask: 'What do you propose to the sponsor?',
         model: '“Your presence shows this matters. May I propose that you open the session with what you want to achieve and then leave? You come back for the close, when the group shows what it found. Then people speak freely and you hear the result right away.”',
-        rubric: ['Acknowledges the value of the sponsor’s presence', 'Proposes a role at opening and close', 'Protects the group’s openness'],
+        rubric: [
+          'Acknowledges the value of the sponsor’s presence',
+          'Proposes a role at opening and close',
+          'Protects the group’s openness',
+        ],
         pushback: {
-          lines: ['“I want to know what they really say. I am not leaving.”', '“If they have something to hide, I want to know.”'],
+          lines: [
+            '“I want to know what they really say. I am not leaving.”',
+            '“If they have something to hide, I want to know.”',
+          ],
           model: '“I understand. I will show you what they say as an ordered map, without names; that is more than you hear when you are there, because then they hold back. If you still want to stay, I would ask you only to listen and not to respond. Which of the two do you want?”',
-          rubric: ['Takes the need for insight seriously', 'Offers two concrete options', 'Explains the effect on openness'],
+          rubric: [
+            'Takes the need for insight seriously',
+            'Offers two concrete options',
+            'Explains the effect on openness',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you choose group size, format and roles of a session for a situation.',
@@ -616,7 +1410,12 @@ export default {
       pre: [
         {
           q: 'A sponsor asks: “Can you lead a session in which everyone agrees with my plan?” What do you do first?',
-          options: ['You say yes and design the session so that the group works towards the plan', 'You say no straight away: a plan that is fixed does not deserve a session', 'You say yes and prepare a strong presentation that sells the plan', 'You ask what is really open and what the session produces'],
+          options: [
+            'You say yes and design the session so that the group works towards the plan',
+            'You say no straight away: a plan that is fixed does not deserve a session',
+            'You say yes and prepare a strong presentation that sells the plan',
+            'You ask what is really open and what the session produces',
+          ],
           answer: 'You ask what is really open and what the session produces',
           why: 'Without knowing what is open you cannot tell whether there is anything to facilitate. If everything is fixed, you call it a presentation; saying no is possible, but only after that question.',
         },
@@ -638,27 +1437,47 @@ export default {
       recall: [
         {
           q: 'You are given a session for 25 employees and the sponsor wants “mostly that they feel involved”. What do you agree with the sponsor before you say yes?',
-          options: ['What is fixed and what is open, what happens to the output, who decides', 'The build-up of the day, the format per block and who leads the session', 'Who comes, how long the session takes and who sends the invitation', 'Which output the sponsor wants and how you lead the group there'],
+          options: [
+            'What is fixed and what is open, what happens to the output, who decides',
+            'The build-up of the day, the format per block and who leads the session',
+            'Who comes, how long the session takes and who sends the invitation',
+            'Which output the sponsor wants and how you lead the group there',
+          ],
           answer: 'What is fixed and what is open, what happens to the output, who decides',
           why: 'The contract says where the group has influence and where it has not. The agenda and the invitation come after; and agreeing a wanted output beforehand turns the session into a performance.',
         },
         {
           q: 'You are the facilitator and prefer one of the three options on the board. What do you do?',
-          options: ['You keep your preference to yourself and ask follow-up questions mainly on the options that appeal to you', 'You stick your preference on a note with the rest, so it is as visible as the rest', 'You say you have a preference, or hand the session over to someone else', 'You let the group vote and name your preference first, so it is open'],
+          options: [
+            'You keep your preference to yourself and ask follow-up questions mainly on the options that appeal to you',
+            'You stick your preference on a note with the rest, so it is as visible as the rest',
+            'You say you have a preference, or hand the session over to someone else',
+            'You let the group vote and name your preference first, so it is open',
+          ],
           answer: 'You say you have a preference, or hand the session over to someone else',
           why: 'You break neutrality with a note of your own, a leading question or the order of speakers. If you have a stake, say so aloud or hand the session over.',
         },
         {
           kind: 'best',
           q: 'In a reorganisation two teams must trust each other’s decisions in one session, and you wrote the design of the new structure yourself. What is the best choice?',
-          options: ['Facilitate yourself and name the roles aloud beforehand', 'Ask an external facilitator, because you are part of the problem', 'Let the sponsor facilitate, because his authority keeps the tension low', 'Let a fellow project manager facilitate who also knows the project'],
+          options: [
+            'Facilitate yourself and name the roles aloud beforehand',
+            'Ask an external facilitator, because you are part of the problem',
+            'Let the sponsor facilitate, because his authority keeps the tension low',
+            'Let a fellow project manager facilitate who also knows the project',
+          ],
           answer: 'Ask an external facilitator, because you are part of the problem',
           close: 'Facilitate yourself and name the roles aloud beforehand',
           why: 'If you are part of the problem and the tension is high, an outsider is safer for everyone. Facilitating yourself with roles named aloud can work at lower tension, but not here.',
         },
         {
           q: 'You want to hold your own practice as a facilitator against a professional framework, even when nobody observes your session. What do you use for that, according to this lesson?',
-          options: ['The contract with the sponsor, which sets down what the session must produce', 'Edmondson’s research on psychological safety in teams', 'The roles of a workshop: facilitator, outcome owner and scribe', 'The six competency areas of the IAF, as a checklist for your own practice'],
+          options: [
+            'The contract with the sponsor, which sets down what the session must produce',
+            'Edmondson’s research on psychological safety in teams',
+            'The roles of a workshop: facilitator, outcome owner and scribe',
+            'The six competency areas of the IAF, as a checklist for your own practice',
+          ],
           answer: 'The six competency areas of the IAF, as a checklist for your own practice',
           why: 'The IAF is the professional association of facilitators and its six competency areas are meant as a checklist for your own practice. The contract governs the session itself, Edmondson is about teams and the roles about who does what in one session; none of the three tests your own craft.',
         },
@@ -667,11 +1486,22 @@ export default {
         scene: 'A director at a grid operator asks you to lead a session on “ideas for the new way of working”. You suspect the new way of working has already been chosen and the session is mainly meant to create support.',
         ask: 'What do you say to the director?',
         model: '“Gladly. To do it well, I want to know which part is still open, so we ask people for ideas only on that part. What has already been decided, and what happens to what they say? If the choice is fixed, we call it an explanation with room for questions, and let the session be about the introduction.”',
-        rubric: ['Asks what is open and what is fixed', 'Asks what happens to the output', 'Offers an honest name and content for the session'],
+        rubric: [
+          'Asks what is open and what is fixed',
+          'Asks what happens to the output',
+          'Offers an honest name and content for the session',
+        ],
         pushback: {
-          lines: ['“Forget the name. I just want them to take part.”', '“This is going to be too much hassle. I want it simple.”'],
+          lines: [
+            '“Forget the name. I just want them to take part.”',
+            '“This is going to be too much hassle. I want it simple.”',
+          ],
           model: '“Taking part only works if they notice it counts. If we ask for ideas about something already fixed, they notice and drop out, also for next time. A clear name and one open question costs a quarter of an hour of preparation and prevents you from losing trust.”',
-          rubric: ['Acknowledges the goal of involving people', 'Explains the effect on trust', 'Keeps the extra effort small'],
+          rubric: [
+            'Acknowledges the goal of involving people',
+            'Explains the effect on trust',
+            'Keeps the extra effort small',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds what you agree with a sponsor before accepting a session and when you bring in an outside facilitator.',
@@ -701,7 +1531,12 @@ export default {
       pre: [
         {
           q: 'A team of eight is looking for ideas to shorten the waiting time at a customer desk. What often works better than having everyone name an idea in turn?',
-          options: ['Let one experienced colleague write down what he thinks works', 'First a few minutes of writing alone, then sharing', 'Let the group discuss the best solution for an hour', 'Judge an idea as soon as it is named, so weak ideas drop out fast'],
+          options: [
+            'Let one experienced colleague write down what he thinks works',
+            'First a few minutes of writing alone, then sharing',
+            'Let the group discuss the best solution for an hour',
+            'Judge an idea as soon as it is named, so weak ideas drop out fast',
+          ],
           answer: 'First a few minutes of writing alone, then sharing',
           why: 'Writing alone first holds on to ideas that would otherwise vanish while you wait for your turn. Judging at once cuts ideas off before they are worked out.',
         },
@@ -720,13 +1555,23 @@ export default {
       recall: [
         {
           q: 'An open round yields fewer ideas than eight people working apart. What explains most of that according to Diehl and Stroebe?',
-          options: ['Fear of judgement: people hold ideas back for fear of criticism', 'Free riding: some leave the thinking to others', 'Too many ideas at once: the group can no longer process them', 'Production blocking: whoever waits for a turn loses the idea'],
+          options: [
+            'Fear of judgement: people hold ideas back for fear of criticism',
+            'Free riding: some leave the thinking to others',
+            'Too many ideas at once: the group can no longer process them',
+            'Production blocking: whoever waits for a turn loses the idea',
+          ],
           answer: 'Production blocking: whoever waits for a turn loses the idea',
           why: 'In an open round one person talks at a time; whoever waits forgets or drops the idea. Fear of judgement and free riding played a smaller role.',
         },
         {
           q: 'Osborn gave two principles for collecting ideas that this lesson keeps. Which two are they?',
-          options: ['Defer judgment and aim for many ideas', 'Encourage wild ideas and build on those of others', 'First vote on the best ideas and then work them out', 'Discuss one idea at a time and let the group respond before the next'],
+          options: [
+            'Defer judgment and aim for many ideas',
+            'Encourage wild ideas and build on those of others',
+            'First vote on the best ideas and then work them out',
+            'Discuss one idea at a time and let the group respond before the next',
+          ],
           answer: 'Defer judgment and aim for many ideas',
           why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Wild ideas and building on others appear in the four rules you sometimes see; those are worded differently, so stick to these two.',
         },
@@ -740,7 +1585,12 @@ export default {
         },
         {
           q: 'The department manager asks whether he should hold a session to choose the day of the weekly. It is his decision and the answer is obvious. What do you say?',
-          options: ['Yes, to increase the team’s involvement', 'Yes, because without a group session nobody supports the decision', 'No: the answer is obvious and the decision is his', 'No, because a group produces worse decisions than one experienced person'],
+          options: [
+            'Yes, to increase the team’s involvement',
+            'Yes, because without a group session nobody supports the decision',
+            'No: the answer is obvious and the decision is his',
+            'No, because a group produces worse decisions than one experienced person',
+          ],
           answer: 'No: the answer is obvious and the decision is his',
           why: 'A group method costs time; if the answer is known and the decision belongs to one person, that person simply decides. The lesson does not say that groups decide worse.',
         },
@@ -749,11 +1599,22 @@ export default {
         scene: 'You lead a short idea session at a manufacturer. After two minutes the department manager starts commenting: “We tried that, it does not work.” The others go quiet.',
         ask: 'What do you do?',
         model: '“Thank you for your experience; I will need it in a moment. For now I ask everyone to write ideas silently for five minutes, without judging them. Afterwards we choose together and look at what has been tried. That way we do not lose ideas that might work with a small change.”',
-        rubric: ['Acknowledges the manager’s experience', 'Applies the two beats of diverge and converge', 'Offers a concrete way of working with a time'],
+        rubric: [
+          'Acknowledges the manager’s experience',
+          'Applies the two beats of diverge and converge',
+          'Offers a concrete way of working with a time',
+        ],
         pushback: {
-          lines: ['“We have no time for sticky notes here. Just say what you want to know.”', '“You are wasting my time with all this fuss.”'],
+          lines: [
+            '“We have no time for sticky notes here. Just say what you want to know.”',
+            '“You are wasting my time with all this fuss.”',
+          ],
           model: '“I understand you have little time. Five minutes of silent writing costs less than an open round, and you get more ideas. Afterwards you hear everything in a quarter of an hour, ordered by theme. You only have to choose in a moment.”',
-          rubric: ['Acknowledges the time pressure', 'Shows that the method saves time', 'Gives the manager a clear task'],
+          rubric: [
+            'Acknowledges the time pressure',
+            'Shows that the method saves time',
+            'Gives the manager a clear task',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds why you let people write ideas silently first and only then choose.',
@@ -783,12 +1644,23 @@ export default {
     {
       id: 'pm.formats.session',
       gist: 'An ideas session on a digital board runs from silent writing in private mode to voting; the top three enter the plan within a day.',
-      pictures: [{ id: 'pm.formats.session.steps', after: 1, alt: 'Table of a 30-minute idea session in seven steps, from welcome and rules to closing, with the minutes per step.' }],
+      pictures: [
+        {
+          id: 'pm.formats.session.steps',
+          after: 1,
+          alt: 'Table of a 30-minute idea session in seven steps, from welcome and rules to closing, with the minutes per step.',
+        },
+      ],
       title: 'An idea session on a whiteboard',
       pre: [
         {
           q: 'Tomorrow you lead a half-hour idea session on an online whiteboard with eight people. What do you prepare beforehand?',
-          options: ['A ten-minute presentation on what the department has already tried', 'A list of your own ideas, in case the group gets stuck', 'One question, a frame with boxes and the check that everyone can edit', 'An agenda of an hour, because an online session usually overruns'],
+          options: [
+            'A ten-minute presentation on what the department has already tried',
+            'A list of your own ideas, in case the group gets stuck',
+            'One question, a frame with boxes and the check that everyone can edit',
+            'An agenda of an hour, because an online session usually overruns',
+          ],
           answer: 'One question, a frame with boxes and the check that everyone can edit',
           why: 'A prepared frame with one question keeps the pace and lets the group start at once; the day before, you test that everyone can edit. Your own ideas and a long introduction steer the group.',
         },
@@ -806,7 +1678,12 @@ export default {
       recall: [
         {
           q: 'During the five minutes of silent writing the private mode is on. What does that prevent?',
-          options: ['That a participant accidentally deletes the notes of someone else on the board', 'That a first visible idea steers the ideas of the others', 'That the facilitator judges the notes before the group reads them', 'That the sponsor sees who contributed the most ideas'],
+          options: [
+            'That a participant accidentally deletes the notes of someone else on the board',
+            'That a first visible idea steers the ideas of the others',
+            'That the facilitator judges the notes before the group reads them',
+            'That the sponsor sees who contributed the most ideas',
+          ],
           answer: 'That a first visible idea steers the ideas of the others',
           why: 'Without private mode a first visible idea gets copied or steers the others. The mode is not about who sees what by rank, but about the order of thinking.',
         },
@@ -820,13 +1697,23 @@ export default {
         },
         {
           q: 'The session ended at half past two and the top three are on the board. What happens to those three afterwards?',
-          options: ['They stay on the board as a list and the team picks in the next session who takes them up', 'They get an owner in the session, but the plan is updated after the next steering group', 'They are first worked out in a second session and then go into the plan', 'They go into the plan within a day, with an owner and a date'],
+          options: [
+            'They stay on the board as a list and the team picks in the next session who takes them up',
+            'They get an owner in the session, but the plan is updated after the next steering group',
+            'They are first worked out in a second session and then go into the plan',
+            'They go into the plan within a day, with an owner and a date',
+          ],
           answer: 'They go into the plan within a day, with an owner and a date',
           why: 'Within a day the top three go into the plan as actions with an owner and a date; the rest becomes a list for later. An idea without an owner or a date is forgotten after a week.',
         },
         {
           q: 'You have no tool and must collect ideas from twelve people in a room in about a quarter of an hour, without one voice steering the rest. Which format fits?',
-          options: ['1-2-4-All: first alone, then in pairs, foursomes and with the whole group', 'An open round in which each names an idea in turn and you write it down', 'A silent writing round of twenty minutes, after which you read out the ideas', 'A show of hands after a short introduction'],
+          options: [
+            '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
+            'An open round in which each names an idea in turn and you write it down',
+            'A silent writing round of twenty minutes, after which you read out the ideas',
+            'A show of hands after a short introduction',
+          ],
           answer: '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
           why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about a quarter of an hour. The open round brings back production blocking; a vote does not collect ideas.',
         },
@@ -835,11 +1722,22 @@ export default {
         scene: 'You lead an online idea session. After the voting round two ideas are at the top that were thought of by a senior manager. One of the participants says in the chat: “Of course, they chose those already.”',
         ask: 'What do you do?',
         model: '“Thank you for that remark. These are the results of the voting round, anonymous. I will now show how many dots each idea got and which ideas came from the silent writing. If anyone feels something is underrated, I will put it back on the board before we choose owners.”',
-        rubric: ['Takes the remark seriously without getting defensive', 'Makes the voting result transparent', 'Offers room to correct before the choice'],
+        rubric: [
+          'Takes the remark seriously without getting defensive',
+          'Makes the voting result transparent',
+          'Offers room to correct before the choice',
+        ],
         pushback: {
-          lines: ['“The voting is not anonymous after all; you can see who votes where.”', '“I will stop voting if it is already fixed anyway.”'],
+          lines: [
+            '“The voting is not anonymous after all; you can see who votes where.”',
+            '“I will stop voting if it is already fixed anyway.”',
+          ],
           model: '“Good that you say this. I will switch the votes to an anonymous view and redo the round if you want. Nothing is fixed; the top three get owners today, but the sponsor only decides after this session what to do with the output.”',
-          rubric: ['Acknowledges the concern about anonymity', 'Offers a solution in the tool', 'Is honest about what is fixed and what is not'],
+          rubric: [
+            'Acknowledges the concern about anonymity',
+            'Offers a solution in the tool',
+            'Is honest about what is fixed and what is not',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you set up a 30-minute idea session on an online board.',
@@ -869,12 +1767,23 @@ export default {
     {
       id: 'pm.formats.decide',
       gist: 'Choose the decision format by who owns the decision, and by weight and pace; do not ask for ideas when the choice is already made.',
-      pictures: [{ id: 'pm.formats.decide.forms', after: 0, alt: 'Table of four decision rules: advice process, consent, majority and consensus, with how the decision falls in each.' }],
+      pictures: [
+        {
+          id: 'pm.formats.decide.forms',
+          after: 0,
+          alt: 'Table of four decision rules: advice process, consent, majority and consensus, with how the decision falls in each.',
+        },
+      ],
       title: 'Who decides, and how',
       pre: [
         {
           q: 'A group of nine has ranked ten ideas with dots. Who decides which idea is carried out?',
-          options: ['The group, because the most dots show what the group wants', 'The facilitator, because he led the session and counted the dots', 'The decision owner, by the decision rule agreed beforehand', 'The idea with the most dots, otherwise voting would not have been needed'],
+          options: [
+            'The group, because the most dots show what the group wants',
+            'The facilitator, because he led the session and counted the dots',
+            'The decision owner, by the decision rule agreed beforehand',
+            'The idea with the most dots, otherwise voting would not have been needed',
+          ],
           answer: 'The decision owner, by the decision rule agreed beforehand',
           why: 'The right to decide lies with an owner; the group advises or decides only if the owner said so beforehand. Dots show a preference, not a decision, and the facilitator does not decide on content.',
         },
@@ -895,7 +1804,12 @@ export default {
       recall: [
         {
           q: 'A team of seven chooses between two rosters. One colleague says: “I would not choose it, but I have no objection that hinders the work.” Does that count as agreement under consent?',
-          options: ['No: under consent everyone must name the proposal as their first choice', 'Yes: consent asks for no reasoned objection, not enthusiasm', 'No: under consent two thirds of those present must support the proposal', 'Yes, but then the owner decides himself, because consent is an advice process'],
+          options: [
+            'No: under consent everyone must name the proposal as their first choice',
+            'Yes: consent asks for no reasoned objection, not enthusiasm',
+            'No: under consent two thirds of those present must support the proposal',
+            'Yes, but then the owner decides himself, because consent is an advice process',
+          ],
           answer: 'Yes: consent asks for no reasoned objection, not enthusiasm',
           why: 'Consent asks that nobody has a reasoned objection, which is less than consensus (everyone can live with it) and different from a majority or an advice process.',
         },
@@ -909,14 +1823,24 @@ export default {
         },
         {
           q: 'The board has already decided to move the department, but wants the employees to think along on the introduction. What do you say at the start of the session?',
-          options: ['That it is still open for discussion, so people dare to think freely', 'Nothing about the decision, so the session can be about ideas', 'That their ideas go into the minutes, so nothing gets lost', 'What is fixed, what is open and who decides on the introduction'],
+          options: [
+            'That it is still open for discussion, so people dare to think freely',
+            'Nothing about the decision, so the session can be about ideas',
+            'That their ideas go into the minutes, so nothing gets lost',
+            'What is fixed, what is open and who decides on the introduction',
+          ],
           answer: 'What is fixed, what is open and who decides on the introduction',
           why: 'That way the group knows where its input counts, and that keeps the trust. Calling everything open or staying silent about the decision produces consultation theatre; minutes alone give no influence.',
         },
         {
           kind: 'best',
           q: 'As director you decide on the supplier of a machine that lasts ten years. Maintenance, purchasing, finance and operators are all affected. Which decision rule is best here?',
-          options: ['An advice process: you ask the four departments for advice and decide yourself', 'A majority among the four departments, so it is settled quickly', 'Your own decision after a quick question in the chat, as for the weekly', 'Consent: the decision goes ahead as long as no department has a reasoned objection'],
+          options: [
+            'An advice process: you ask the four departments for advice and decide yourself',
+            'A majority among the four departments, so it is settled quickly',
+            'Your own decision after a quick question in the chat, as for the weekly',
+            'Consent: the decision goes ahead as long as no department has a reasoned objection',
+          ],
           answer: 'An advice process: you ask the four departments for advice and decide yourself',
           close: 'Consent: the decision goes ahead as long as no department has a reasoned objection',
           why: 'Hard to reverse and with many people involved, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consent also fits and wins when every department can block the introduction, so that support is truly needed; a majority or a quick question is too light.',
@@ -926,11 +1850,22 @@ export default {
         scene: 'You work with a team at a grid operator on a choice between two systems. After an hour of discussion a senior engineer pushes for a vote. Two team members are not yet convinced.',
         ask: 'What do you propose?',
         model: '“Before we vote, I want to know who may take this decision and how. If it is the team lead’s decision, we do an advice round and he decides. If it is the group’s, I ask the two who still doubt what their objection is and whether it is reasoned. Then we know whether consent works.”',
-        rubric: ['First asks who decides', 'Offers two decision forms', 'Takes the doubters’ objection seriously'],
+        rubric: [
+          'First asks who decides',
+          'Offers two decision forms',
+          'Takes the doubters’ objection seriously',
+        ],
         pushback: {
-          lines: ['“This takes too long. Voting is fair, a majority decides.”', '“If we do not choose quickly, it costs us the schedule.”'],
+          lines: [
+            '“This takes too long. Voting is fair, a majority decides.”',
+            '“If we do not choose quickly, it costs us the schedule.”',
+          ],
           model: '“A majority works fine, but then with a decision rule we agree beforehand. That takes two minutes. If the two doubters will have to carry the execution, an enforced choice costs more time later than two minutes of listening to their objection now.”',
-          rubric: ['Acknowledges the time pressure', 'Keeps the majority open as an option', 'Links the objection to execution'],
+          rubric: [
+            'Acknowledges the time pressure',
+            'Keeps the majority open as an option',
+            'Links the objection to execution',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you choose the decision format by who owns the decision and how heavy it is.',
@@ -960,12 +1895,23 @@ export default {
     {
       id: 'pm.formats.legitimacy',
       gist: 'Avoid consultation theatre with a mandate in the invitation and feedback afterwards; always ask who decides, and whether that person said so in this room.',
-      pictures: [{ id: 'pm.formats.legitimacy.mandate', after: 1, alt: 'Table of three session mandates: information, advice to X and decision by the group, with what the group may then do.' }],
+      pictures: [
+        {
+          id: 'pm.formats.legitimacy.mandate',
+          after: 1,
+          alt: 'Table of three session mandates: information, advice to X and decision by the group, with what the group may then do.',
+        },
+      ],
       title: 'Legitimacy and consultation theatre',
       pre: [
         {
           q: 'Management has already chosen a new organisation, but wants to “let the team think along”. What is the biggest risk?',
-          options: ['That management has to reopen the choice and loses time', 'That people notice the outcome was fixed and contribute less', 'That the session takes more time than management set aside', 'That the works council counts the sessions as formal consultation'],
+          options: [
+            'That management has to reopen the choice and loses time',
+            'That people notice the outcome was fixed and contribute less',
+            'That the session takes more time than management set aside',
+            'That the works council counts the sessions as formal consultation',
+          ],
           answer: 'That people notice the outcome was fixed and contribute less',
           why: 'People quickly see whether their input does anything; if not, the next invitation goes unanswered. That trust is the capital a fake session uses up, also for the next project manager.',
         },
@@ -986,25 +1932,45 @@ export default {
       recall: [
         {
           q: 'The outcome of a session with 30 employees turns out to be management’s plan from before the session, and their input is nowhere to be seen. What happened here?',
-          options: ['Pre-wiring: the decision owner was briefed on the proposal beforehand', 'A mandate: the group could advise and the owner decided', 'Consultation theatre: opinions asked while the outcome was fixed', 'Closing the loop: the owner came back with an answer within two weeks'],
+          options: [
+            'Pre-wiring: the decision owner was briefed on the proposal beforehand',
+            'A mandate: the group could advise and the owner decided',
+            'Consultation theatre: opinions asked while the outcome was fixed',
+            'Closing the loop: the owner came back with an answer within two weeks',
+          ],
           answer: 'Consultation theatre: opinions asked while the outcome was fixed',
           why: 'Consultation theatre is asking for opinions while the outcome is fixed: the pre-session plan comes out and the input is not visible. With an honest mandate and closing the loop the advice would have been visible.',
         },
         {
           q: 'You invite 20 employees to a session on a new roster, of which management will use the outcome as advice. What do you put about the mandate in the invitation?',
-          options: ['That the outcome is advice to management, who then decide on it', 'That the group takes the decision together, so people feel heard', 'That the invitation goes to the whole department and the session has an agenda', 'That the outcome is information, so management promises nothing'],
+          options: [
+            'That the outcome is advice to management, who then decide on it',
+            'That the group takes the decision together, so people feel heard',
+            'That the invitation goes to the whole department and the session has an agenda',
+            'That the outcome is information, so management promises nothing',
+          ],
           answer: 'That the outcome is advice to management, who then decide on it',
           why: 'The mandate says beforehand what the group may decide, advise on or only hear, here: advice to X. Calling it a group decision while management decides is exactly what makes consultation theatre; information only says too little, because management will use the outcome as advice.',
         },
         {
           q: 'Two weeks after the session the director has adopted 12 of the 30 ideas. What does he best do, according to this lesson, to keep the trust?',
-          options: ['He circulates the list of adopted ideas; the rest is not relevant', 'He holds a new session to discuss the rejected ideas again', 'He thanks the participants for their time and says the session was valuable', 'He tells the participants what was adopted, what was not and why'],
+          options: [
+            'He circulates the list of adopted ideas; the rest is not relevant',
+            'He holds a new session to discuss the rejected ideas again',
+            'He thanks the participants for their time and says the session was valuable',
+            'He tells the participants what was adopted, what was not and why',
+          ],
           answer: 'He tells the participants what was adopted, what was not and why',
           why: 'Closing the loop shows the input counted, even if not everything was adopted; not adopting is allowed, provided it is explained. The list or a thank-you alone leaves the rejected ideas without an answer.',
         },
         {
           q: 'A colleague asks you to lead a “think-along session” on a new layout of the warehouse. Which question do you ask first, before you write the invitation?',
-          options: ['How many people are coming and does the session fit in the team’s diaries?', 'Who decides on this, and has that person said so in this room?', 'Which mandate fits, advice or a decision by the group?', 'Which ideas have already been thought of, so we can build on them?'],
+          options: [
+            'How many people are coming and does the session fit in the team’s diaries?',
+            'Who decides on this, and has that person said so in this room?',
+            'Which mandate fits, advice or a decision by the group?',
+            'Which ideas have already been thought of, so we can build on them?',
+          ],
           answer: 'Who decides on this, and has that person said so in this room?',
           why: 'This question tests whether the session really influences a decision; you can only choose the decision rule once you know who decides. Attendance and earlier ideas are execution.',
         },
@@ -1013,11 +1979,22 @@ export default {
         scene: 'A director at a grid operator asks you to lead a session on “the new workplace layout”. You hear from the facility manager that the layout has already been ordered. The director says: “I mainly want it to get support.”',
         ask: 'What do you say to the director?',
         model: '“I understand you want support, and we do not create that best with a session whose outcome is already fixed; people notice. What is still open, such as the layout per department or the transition? We ask their advice on that. The rest we explain. Would you say at the opening yourself what happens to their input?”',
-        rubric: ['Acknowledges the goal of support', 'Separates what is fixed from what is open', 'Asks the owner to say it themselves'],
+        rubric: [
+          'Acknowledges the goal of support',
+          'Separates what is fixed from what is open',
+          'Asks the owner to say it themselves',
+        ],
         pushback: {
-          lines: ['“If I say it is fixed, they will drop out.”', '“Just run a session, then they will feel heard.”'],
+          lines: [
+            '“If I say it is fixed, they will drop out.”',
+            '“Just run a session, then they will feel heard.”',
+          ],
           model: '“Saying honestly what is fixed costs you some short-term enthusiasm, but whoever discovers later that it was fake drops out for good. If I put the open parts to them and show within two weeks what you did with it, they feel truly heard. May I set it up that way?”',
-          rubric: ['Takes the fear of dropping out seriously', 'Contrasts short-term with long-term trust', 'Proposes a concrete set-up'],
+          rubric: [
+            'Takes the fear of dropping out seriously',
+            'Contrasts short-term with long-term trust',
+            'Proposes a concrete set-up',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds what consultation theatre costs and how you give a session an honest mandate.',
@@ -1043,12 +2020,23 @@ export default {
     {
       id: 'pm.formats.floor',
       gist: 'Outside the meeting room you see what happens: gemba walk and interviews in Define and Measure, demo in Improve, kaizen event for one area.',
-      pictures: [{ id: 'pm.formats.floor.four', after: 2, alt: 'Table of the four formats outside the meeting room, gemba walk, interview round, demo and kaizen event, with what each produces.' }],
+      pictures: [
+        {
+          id: 'pm.formats.floor.four',
+          after: 2,
+          alt: 'Table of the four formats outside the meeting room, gemba walk, interview round, demo and kaizen event, with what each produces.',
+        },
+      ],
       title: 'Four formats outside the meeting room',
       pre: [
         {
           q: 'You start an improvement project on a production department you do not know. What helps most to see what really happens?',
-          options: ['Walk the floor, watch the work closely and ask questions there', 'Go through last year’s reports with the department manager', 'Hold a meeting with the employees and let them tell what goes wrong', 'Let the department manager present his bottlenecks in the meeting room'],
+          options: [
+            'Walk the floor, watch the work closely and ask questions there',
+            'Go through last year’s reports with the department manager',
+            'Hold a meeting with the employees and let them tell what goes wrong',
+            'Let the department manager present his bottlenecks in the meeting room',
+          ],
           answer: 'Walk the floor, watch the work closely and ask questions there',
           why: 'Reports and meetings show what people say; the floor shows what happens. A meeting with the employees gives insight, but second-hand.',
         },
@@ -1067,25 +2055,45 @@ export default {
       recall: [
         {
           q: 'In your first week you walk the floor for 45 minutes with the shift leader, look at the process on the spot, talk to people and take notes without changing anything. Which format is this?',
-          options: ['A demo: showing the working result to users', 'A gemba walk: looking and asking where the work happens', 'An interview round: one-to-one talks with people from several levels', 'A kaizen event: a team improves one area for a few days'],
+          options: [
+            'A demo: showing the working result to users',
+            'A gemba walk: looking and asking where the work happens',
+            'An interview round: one-to-one talks with people from several levels',
+            'A kaizen event: a team improves one area for a few days',
+          ],
           answer: 'A gemba walk: looking and asking where the work happens',
           why: 'Looking and asking where the work happens, before you do anything, is the gemba walk. An interview round consists of conversations, and a demo or kaizen event already changes something.',
         },
         {
           q: 'You start on a department you do not know and you do not yet know what the people think. When do you schedule the interview round?',
-          options: ['After the demo, to collect the users’ reactions', 'At the end, to test whether the result has landed', 'Just before the kaizen event, to choose the area', 'At the start, to learn what is going on'],
+          options: [
+            'After the demo, to collect the users’ reactions',
+            'At the end, to test whether the result has landed',
+            'Just before the kaizen event, to choose the area',
+            'At the start, to learn what is going on',
+          ],
           answer: 'At the start, to learn what is going on',
           why: 'An interview round belongs at the start: you learn what is going on before you build or improve anything. You collect reactions to a result with a demo.',
         },
         {
           q: 'A four-day kaizen event is over. What may the sponsor expect to exist now?',
-          options: ['A report with recommendations, which management still has to assess', 'A new work procedure for the whole company, effective immediately', 'A changed area and a follow-up list of actions', 'An improvement plan for the next quarter, which the team still carries out'],
+          options: [
+            'A report with recommendations, which management still has to assess',
+            'A new work procedure for the whole company, effective immediately',
+            'A changed area and a follow-up list of actions',
+            'An improvement plan for the next quarter, which the team still carries out',
+          ],
           answer: 'A changed area and a follow-up list of actions',
           why: 'An event changes an area and leaves actions for after the event. A report or plan is the result of a meeting, not of an event.',
         },
         {
           q: 'The new planning board is ready in a pilot cell. Where do you first show it to the operators?',
-          options: ['At the place where the users use the result', 'In the meeting room at the office, with a projector and slides', 'In the canteen at lunch, with a presentation of the planning board', 'With the sponsor in the department, before the operators see it'],
+          options: [
+            'At the place where the users use the result',
+            'In the meeting room at the office, with a projector and slides',
+            'In the canteen at lunch, with a presentation of the planning board',
+            'With the sponsor in the department, before the operators see it',
+          ],
           answer: 'At the place where the users use the result',
           why: 'On the spot you see at once whether it works for the people who use it. At the office or in the canteen people react to a picture, not to the board.',
         },
@@ -1094,11 +2102,22 @@ export default {
         scene: 'You start a project at a manufacturer. The manager says: “I will arrange a room for a kick-off and a workshop. You have no business on the floor, they are working hard there.”',
         ask: 'What do you say?',
         model: '“Those two meetings are good. May I also walk along for an hour with the shift leader, without asking or changing anything? Then I know what really happens and I make the workshop better. I will come outside peak times and tell the operators that I am learning, not judging.”',
-        rubric: ['Acknowledges the planned meetings', 'Asks for a small, concrete time on the floor', 'Limits the disturbance to the operators'],
+        rubric: [
+          'Acknowledges the planned meetings',
+          'Asks for a small, concrete time on the floor',
+          'Limits the disturbance to the operators',
+        ],
         pushback: {
-          lines: ['“If you walk around, they think they are being assessed.”', '“We have just tightened the safety rules; you cannot just walk onto the line.”'],
+          lines: [
+            '“If you walk around, they think they are being assessed.”',
+            '“We have just tightened the safety rules; you cannot just walk onto the line.”',
+          ],
           model: '“That is a good point. I will come with the shift leader, who can explain why I am there. I follow the safety rules, get the right protective equipment and stay on the walkways. Can we agree a time together and inform the operators beforehand?”',
-          rubric: ['Acknowledges the concern about assessment', 'Takes the safety rules seriously', 'Proposes an arrangement and advance information'],
+          rubric: [
+            'Acknowledges the concern about assessment',
+            'Takes the safety rules seriously',
+            'Proposes an arrangement and advance information',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds which four formats outside the meeting room a project lead can organise and when each fits.',
@@ -1128,7 +2147,12 @@ export default {
       pre: [
         {
           q: 'You are going to interview nine people from a planning department about their work. How do you choose?',
-          options: ['The nine with the most years of experience, because they know the work best', 'The manager’s list, without adding anything', 'A spread across levels and roles, with two names you add yourself', 'People who volunteer, because they talk most freely'],
+          options: [
+            'The nine with the most years of experience, because they know the work best',
+            'The manager’s list, without adding anything',
+            'A spread across levels and roles, with two names you add yourself',
+            'People who volunteer, because they talk most freely',
+          ],
           answer: 'A spread across levels and roles, with two names you add yourself',
           why: 'A spread across levels and roles prevents you from hearing one side of the story; you add two names of your own to the sponsor’s list.',
         },
@@ -1147,13 +2171,23 @@ export default {
       recall: [
         {
           q: 'In an interview a planner says: “The changes reach us when the work has already been scheduled.” You note: “Poor communication from the client.” What is wrong here?',
-          options: ['You note your own interpretation instead of his words', 'Your note is too short: the full sentence should have been there word for word', 'Your note is too negative: an interview should put positive points first', 'You note something the planner may not want to be read'],
+          options: [
+            'You note your own interpretation instead of his words',
+            'Your note is too short: the full sentence should have been there word for word',
+            'Your note is too negative: an interview should put positive points first',
+            'You note something the planner may not want to be read',
+          ],
           answer: 'You note your own interpretation instead of his words',
           why: 'Write in the other person’s words: an interpretation colours the picture later and you can no longer check it against the source.',
         },
         {
           q: 'After nine interviews there are 54 sticky notes. What do you do to turn them into themes?',
-          options: ['You sort them by how often a word occurs and report the top ten words', 'You pick the points you find most important and work out solutions for them', 'You type out the conversations word for word and keep them in a folder for later', 'You group them into about five themes, count how many people named each and pick a quote'],
+          options: [
+            'You sort them by how often a word occurs and report the top ten words',
+            'You pick the points you find most important and work out solutions for them',
+            'You type out the conversations word for word and keep them in a folder for later',
+            'You group them into about five themes, count how many people named each and pick a quote',
+          ],
           answer: 'You group them into about five themes, count how many people named each and pick a quote',
           why: 'Theming is grouping, counting and picking one quote per theme: this turns separate conversations into an ordering with counts. Choosing yourself or counting words leaves out the counts or misses the themes.',
         },
@@ -1167,7 +2201,12 @@ export default {
         },
         {
           q: 'In the one-hour playback session a manager proposes to solve the three main themes right away. What do you do?',
-          options: ['You go along with the proposal, because the group is together and the momentum is there', 'You note his idea and first ask what the group recognises and misses', 'You ask the manager to send the proposal to the sponsor in writing', 'You first let the group vote on the themes it finds most important'],
+          options: [
+            'You go along with the proposal, because the group is together and the momentum is there',
+            'You note his idea and first ask what the group recognises and misses',
+            'You ask the manager to send the proposal to the sponsor in writing',
+            'You first let the group vote on the themes it finds most important',
+          ],
           answer: 'You note his idea and first ask what the group recognises and misses',
           why: 'First recognise, then solve: in the playback session you show themes, counts and quotes and ask what the group recognises or misses, without solutions. Voting is already choosing.',
         },
@@ -1176,11 +2215,22 @@ export default {
         scene: 'You do an interview round at a manufacturer. An operator says halfway: “I will tell you, but please do not tell my team lead.” You know the team lead has the list of the people interviewed.',
         ask: 'What do you do?',
         model: '“Thank you for saying so. I only report themes and quotes without names, and I leave nothing with your team lead that can be traced back to you. If a quote would be too recognisable, I leave it out or ask your permission first. Is that how you want it?”',
-        rubric: ['Acknowledges the concern about confidentiality', 'Explains how you report anonymously', 'Offers control over too recognisable quotes'],
+        rubric: [
+          'Acknowledges the concern about confidentiality',
+          'Explains how you report anonymously',
+          'Offers control over too recognisable quotes',
+        ],
         pushback: {
-          lines: ['“But you will show who said what if the manager asks, won’t you?”', '“Anonymity is fake, because everyone knows each other’s words.”'],
+          lines: [
+            '“But you will show who said what if the manager asks, won’t you?”',
+            '“Anonymity is fake, because everyone knows each other’s words.”',
+          ],
           model: '“No, I agreed that with the manager beforehand: only themes and quotes without names. If a quote is too recognisable I leave it out or ask permission. If the manager insists, I say I cannot give it, and I will tell you.”',
-          rubric: ['Makes the agreement with the manager clear', 'Acknowledges quotes can be recognisable', 'Promises to be transparent about pressure'],
+          rubric: [
+            'Makes the agreement with the manager clear',
+            'Acknowledges quotes can be recognisable',
+            'Promises to be transparent about pressure',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you set up and play back an interview round of nine conversations.',
@@ -1210,7 +2260,12 @@ export default {
       pre: [
         {
           q: 'The new planning board has hung in a pilot cell for a week, where two shifts work. What is the best way to show it to the operators?',
-          options: ['A presentation in the canteen, where both shifts can come at lunch', 'At the board itself, during the shift change, with the operators at the board', 'An email describing the board, so the operators can read it themselves', 'A demonstration by the project manager to the day shift, with the night shift hearing about it later'],
+          options: [
+            'A presentation in the canteen, where both shifts can come at lunch',
+            'At the board itself, during the shift change, with the operators at the board',
+            'An email describing the board, so the operators can read it themselves',
+            'A demonstration by the project manager to the day shift, with the night shift hearing about it later',
+          ],
           answer: 'At the board itself, during the shift change, with the operators at the board',
           why: 'On the spot and with their hands on the board you notice what works and what does not, and at the shift change you reach both shifts. A presentation, an email or one shift leaves the use out of view.',
         },
@@ -1231,27 +2286,47 @@ export default {
       recall: [
         {
           q: 'You close the demo at the planning board with “Is this good?” The operators nod, but a week later nobody uses the board. Which question would have produced more?',
-          options: ['How satisfied are you with the board, on a scale of one to ten?', 'Can we introduce this board for good for both shifts?', 'What would still keep you from really using this board?', 'Which of you has used the board most often?'],
+          options: [
+            'How satisfied are you with the board, on a scale of one to ten?',
+            'Can we introduce this board for good for both shifts?',
+            'What would still keep you from really using this board?',
+            'Which of you has used the board most often?',
+          ],
           answer: 'What would still keep you from really using this board?',
           why: 'Feedback asks what can be better; “Is this good?” and “can we introduce it?” ask for approval, and that decision falls elsewhere. A score does not say what holds people back.',
         },
         {
           kind: 'best',
           q: 'Nobody agrees on what really happens on line 3 to make the scrap rise; everyone has an opinion. Which format is the best first choice?',
-          options: ['A gemba walk at line 3, on both shifts', 'An interview round among the operators and shift leaders', 'A four-day kaizen event on line 3', 'A demo of a possible solution at the line'],
+          options: [
+            'A gemba walk at line 3, on both shifts',
+            'An interview round among the operators and shift leaders',
+            'A four-day kaizen event on line 3',
+            'A demo of a possible solution at the line',
+          ],
           answer: 'A gemba walk at line 3, on both shifts',
           close: 'An interview round among the operators and shift leaders',
           why: 'The question is what happens, not what people think: look on the floor first, on both shifts. An interview round wins when the question is what people think or miss; here it can follow. An event or demo is too early while the area is not understood.',
         },
         {
           q: 'The new board is used by a day, evening and night shift. You have planned one 30-minute demo in the morning. What do you do?',
-          options: ['You let the day shift attend the demo and ask them to inform the rest', 'You send the evening and night shifts a recording of the demo asking for reactions', 'You ask the shift leaders to do the demo on your behalf and pass on the reactions', 'You repeat the demo with each shift, for example at the shift change'],
+          options: [
+            'You let the day shift attend the demo and ask them to inform the rest',
+            'You send the evening and night shifts a recording of the demo asking for reactions',
+            'You ask the shift leaders to do the demo on your behalf and pass on the reactions',
+            'You repeat the demo with each shift, for example at the shift change',
+          ],
           answer: 'You repeat the demo with each shift, for example at the shift change',
           why: 'Each shift uses the result, so each shift must be able to react; once is not enough and the night shift counts. Passing it on or a recording gives no reaction from the user themselves.',
         },
         {
           q: 'A manager wants the demo at the board approved by the sponsor, “like the review in the Scrum Guide”. Which principle of the Scrum Guide does this lesson take over?',
-          options: ['That a review is a gate in which the sponsor releases the result', 'That a review is a working session and not a gate to release value', 'That a review applies to software and not on the floor', 'That a review must take place in a fixed room with the stakeholders present'],
+          options: [
+            'That a review is a gate in which the sponsor releases the result',
+            'That a review is a working session and not a gate to release value',
+            'That a review applies to software and not on the floor',
+            'That a review must take place in a fixed room with the stakeholders present',
+          ],
           answer: 'That a review is a working session and not a gate to release value',
           why: 'The Scrum Guide (2020) calls the review a working session and not a gate to release value; we take that principle over here, as a principle and not as a rule.',
         },
@@ -1260,11 +2335,22 @@ export default {
         scene: 'You organise a demo of a new board in a pilot cell. The production manager comes to watch and says to the operators: “This is how it is going to be, you just have to use it.” The operators say nothing more.',
         ask: 'What do you do?',
         model: '“Thank you for being here. I would like to hear what the operators think before we roll it out. May I ask them what would stop them from using it? What they say we use to adjust it, and in a week I will show what we have changed.”',
-        rubric: ['Thanks the manager for being present', 'Turns the question into what would stop use', 'Promises to show what has changed within a week'],
+        rubric: [
+          'Thanks the manager for being present',
+          'Turns the question into what would stop use',
+          'Promises to show what has changed within a week',
+        ],
         pushback: {
-          lines: ['“I do not want them to think they can choose. It has been decided.”', '“If I allow comments here, I will get resistance later.”'],
+          lines: [
+            '“I do not want them to think they can choose. It has been decided.”',
+            '“If I allow comments here, I will get resistance later.”',
+          ],
           model: '“I understand. Then I will say clearly that the board stays but that the layout can still change. That is more honest than asking whether it is good. Reactions now prevent resistance later, because we adjust things before the roll-out, not after.”',
-          rubric: ['Acknowledges the decision has been taken', 'Separates what is fixed from what is open', 'Links reactions to less resistance later'],
+          rubric: [
+            'Acknowledges the decision has been taken',
+            'Separates what is fixed from what is open',
+            'Links reactions to less resistance later',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you design a demo on the floor and how you choose between the four formats.',
@@ -1294,7 +2380,12 @@ export default {
       pre: [
         {
           q: 'A production manager says: “Let’s do a kaizen week on line 2 next month.” The delivery for that week is already covered by stock. What do you ask first?',
-          options: ['Which improvement the team must achieve and how large the saving should be', 'Who facilitates the event and whether that person is already booked', 'Which space the team gets and how the event is set up', 'Who frees up the people and who takes over the actions afterwards'],
+          options: [
+            'Which improvement the team must achieve and how large the saving should be',
+            'Who facilitates the event and whether that person is already booked',
+            'Which space the team gets and how the event is set up',
+            'Who frees up the people and who takes over the actions afterwards',
+          ],
           answer: 'Who frees up the people and who takes over the actions afterwards',
           why: 'An event stands or falls with freeing people up and taking over: without an owner afterwards the improvements stay on the shelf. Target, facilitator and room are the execution of that.',
         },
@@ -1323,19 +2414,34 @@ export default {
         },
         {
           q: 'The sponsor of a four-day kaizen event asks what he himself has to do. What do you say?',
-          options: ['Open the event, protect the week and decide as much as possible at the close-out', 'Lead the event himself, so his authority gives the whole team more speed', 'Stay out of it and read the report afterwards, to leave the team free to work', 'Ask for a daily progress report, so management stays informed of the week'],
+          options: [
+            'Open the event, protect the week and decide as much as possible at the close-out',
+            'Lead the event himself, so his authority gives the whole team more speed',
+            'Stay out of it and read the report afterwards, to leave the team free to work',
+            'Ask for a daily progress report, so management stays informed of the week',
+          ],
           answer: 'Open the event, protect the week and decide as much as possible at the close-out',
           why: 'The sponsor gives the mandate: he opens, protects the week and decides at the close-out report-out. Without that role the close-out becomes an explanation without consequences; leading it himself or checking daily breaks the team’s room.',
         },
         {
           q: 'A manager wants an event in a department that reorganises in two months, and nobody wants to take on the follow-up. What do you do?',
-          options: ['Let the event go ahead and arrange the follow-up on the last day', 'Postpone the event a quarter and then hold it with the same set-up', 'Say no and offer daily kaizen or a smaller event', 'Hold the event with an external facilitator who keeps track of the follow-up'],
+          options: [
+            'Let the event go ahead and arrange the follow-up on the last day',
+            'Postpone the event a quarter and then hold it with the same set-up',
+            'Say no and offer daily kaizen or a smaller event',
+            'Hold the event with an external facilitator who keeps track of the follow-up',
+          ],
           answer: 'Say no and offer daily kaizen or a smaller event',
           why: 'Without an owner afterwards or in an area that is about to change, the follow-up list stays on the shelf. Then you say no to the event and choose daily kaizen or a smaller event; a facilitator is not an owner.',
         },
         {
           q: 'Two directors walk a gemba walk through the factory on Monday. The shift leader says the floor suddenly looked spotless and nobody said anything. What should the walk have agreed?',
-          options: ['That the directors give instructions on the spot, so the walk produces something', 'That the walk is for learning, with questions instead of judgements', 'That the floor is tidied beforehand, so the visit does not distract', 'That the walk is limited to the line leaders so as not to disturb the rest'],
+          options: [
+            'That the directors give instructions on the spot, so the walk produces something',
+            'That the walk is for learning, with questions instead of judgements',
+            'That the floor is tidied beforehand, so the visit does not distract',
+            'That the walk is limited to the line leaders so as not to disturb the rest',
+          ],
           answer: 'That the walk is for learning, with questions instead of judgements',
           why: 'A directors’ gemba walk quickly becomes an inspection tour in which people tidy up and fall silent. Agree: the walk is for learning, walk with the line leader, ask questions instead of judging and give no instructions on the spot except for safety.',
         },
@@ -1344,11 +2450,22 @@ export default {
         scene: 'A director at a grid operator wants “a kaizen week” at a planning department. He shows you the date for next month and says he will come and look on the first day himself. The team lead has not yet been consulted.',
         ask: 'What do you say?',
         model: '“Thank you for the initiative. Before we fix the date, I want to talk to the team lead: who takes over the improvements, who frees up the team and where does the work go then? If you come on the first day, it is best that you open and say what you want to learn, and come back on the last day to hear what the team found.”',
-        rubric: ['Thanks them for the initiative', 'Asks about the owner and freeing up people', 'Gives the director a useful role'],
+        rubric: [
+          'Thanks them for the initiative',
+          'Asks about the owner and freeing up people',
+          'Gives the director a useful role',
+        ],
         pushback: {
-          lines: ['“I have no time to arrange all that. You arrange it.”', '“It is about the results. They will work out the rest themselves.”'],
+          lines: [
+            '“I have no time to arrange all that. You arrange it.”',
+            '“It is about the results. They will work out the rest themselves.”',
+          ],
           model: '“I will arrange the preparation, but two things only you can do: free up the team lead and decide who does the follow-up. That costs you a quarter of an hour. If that is missing, you get a week of enthusiasm and then nothing. Shall we plan that quarter of an hour this week?”',
-          rubric: ['Takes the preparation on', 'Makes clear what only the director can do', 'Proposes a short moment this week'],
+          rubric: [
+            'Takes the preparation on',
+            'Makes clear what only the director can do',
+            'Proposes a short moment this week',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds what a kaizen event costs, what you agree beforehand and when you say no.',
