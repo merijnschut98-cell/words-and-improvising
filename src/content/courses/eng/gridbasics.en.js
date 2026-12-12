@@ -769,11 +769,11 @@ export default {
           title: 'Why high voltage?',
           teach: [
             'Power is voltage times current. For the same power you can therefore choose: high voltage with little current, or low voltage with a lot of current. Think of a garden hose: high pressure with a thin trickle, or low pressure with a thick flow.\n\nCurrent heats a cable, and that heat is lost energy. Double the current and the loss becomes four times as large. Halve it and the loss becomes a quarter.',
-            'Make the voltage 10 times as high and the current for the same power becomes 10 times as small. The loss then becomes 100 times as small.\n\nThat is why power travels long distances at very high voltage. Only close to the user do transformers step it down.',
+            'Make the voltage 10 times as high and the current for the same power becomes 10 times as small. The loss then becomes 100 times as small.\n\nThat is why power travels long distances at very high voltage. Only close to the user does a transformer, a box that steps voltage up or down, lower the voltage.',
           ],
           example: {
             kind: 'worked',
-            text: 'A wind farm delivers 100 MW. At 10 kV that would take about 5,800 A, far too much for a normal cable. At 150 kV it is about 385 A: 15 times less current, and so about 225 times lower losses in the same cable.\n\nThat is why such a wind farm connects to a 150 kV station of TenneT, the national grid operator. A single wind turbine or a small solar park delivers much less and connects to the medium-voltage (MV) grid of the regional operator.',
+            text: 'A wind farm delivers 100 MW. At 10 kV that would take about 5,800 A, far too much for a normal cable. At 150 kV it is only about 385 A.\n\nThat is 15 times less current, so about 225 times lower losses in the same cable.\n\nThat is why such a wind farm connects to a 150 kV station of TenneT, the national grid operator. A single wind turbine or a small solar park delivers much less and connects to the medium-voltage (MV) grid of the regional operator.',
           },
           ask: ['r0', 'r3'],
         },
@@ -782,7 +782,7 @@ export default {
           title: 'The Dutch voltage levels',
           teach: [
             'The grid is like the road network: motorways for long distances, streets for the last metres. At the top is extra-high voltage (EHV) of 380 and 220 kV, below it high voltage (HV) of 150 and 110 kV.\n\nTenneT, the national grid operator, runs both. The company is owned by the Dutch state. In the trade it is called a TSO (transmission system operator).',
-            'Below that comes medium voltage (MV), mostly 10 to 20 kV. It starts at the primary substation, where high voltage is stepped down, and runs through towns and villages to the distribution substations in the streets and to large customers such as factories and greenhouses.\n\nAt the bottom is low voltage (LV), 400/230 V: the cables in your street and the connection to your house. Almost every home is on low voltage. Some regions have an intermediate voltage of around 50 or 25 kV between high and medium voltage.',
+            'Below that comes medium voltage (MV), mostly 10 to 20 kV. It starts at the primary substation, where high voltage is stepped down, and runs through towns and villages to the distribution substations (small stations in the streets) and to large customers such as factories and greenhouses.\n\nAt the bottom is low voltage (LV), 400/230 V: the cables in your street and the connection to your house. Almost every home is on low voltage.\n\nSome regions have an intermediate voltage of 50 or 25 kV between high and medium.',
           ],
           ask: ['r4', 'r1', 'c0'],
         },
@@ -826,7 +826,7 @@ export default {
           why: 'Medium voltage in the Netherlands is mostly 10 to 20 kV, and large customers such as greenhouses can connect to it directly. 230 to 400 V is low voltage, 110 to 380 kV is TenneT’s grid.',
         },
         {
-          q: 'In a village in Zeeland the street lighting goes out because of a broken street cable. Who has to repair the cable?',
+          q: 'In a village in Zeeland, dozens of homes lose power because of a broken street cable. Who has to repair the cable?',
           options: [
             'TenneT, because it runs the cables across the whole country',
             'The energy supplier the village pays its bill to',
@@ -1059,8 +1059,8 @@ export default {
           id: 'reserves',
           title: 'Who guards the balance',
           teach: [
-            'In the Netherlands TenneT is also the system operator: besides the high-voltage grid it guards the balance. It does not do that with power plants of its own, but with bought reserve power: producers, batteries and large consumers that have signed up in advance to supply more or less on call, and are paid for it. Three layers step in one after another.',
-            'The first layer is FCR (frequency containment reserve): reserve that reacts automatically within seconds to the frequency, without anyone deciding anything, like your reflex when you stumble. FCR keeps the deviation small, but does not bring the frequency back yet.\n\nThen comes aFRR, which TenneT steers automatically within minutes. For a longer deviation comes mFRR: operators call parties and ask them to supply more or less. Together they bring the frequency back to 50 Hz.',
+            'In the Netherlands TenneT is also the system operator: besides the high-voltage grid it guards the balance. It does that not with power plants of its own but with bought reserve power: producers, batteries and large consumers that signed up in advance to supply more or less on call, and are paid for it. Three layers step in one after another.',
+            'The first layer is FCR (frequency containment reserve): reserve that reacts automatically within seconds, without anyone deciding, like your reflex when you stumble. FCR keeps the deviation small but does not bring the frequency back.\n\nThen comes aFRR (automatic frequency restoration reserve): reserve that TenneT steers automatically, within minutes. It brings the frequency back to 50 Hz.\n\nFor a longer deviation comes mFRR (manual frequency restoration reserve): an operator at TenneT calls up the power by hand. That takes longer, about 15 minutes at most.',
           ],
           ask: ['r4'],
         },
@@ -1068,7 +1068,7 @@ export default {
           id: 'brp',
           title: 'The balance responsible party',
           teach: [
-            'Every connection falls under a balance responsible party (BRP): a company, often the energy supplier. Until 2026 it was called the programme responsible party. The day before, the BRP tells TenneT how much its customers will use and its producers will supply: the programme.\n\nCompare it to a booking for 20 guests when 26 turn up: the kitchen has to step in at the last moment.',
+            'Every connection falls under a balance responsible party (BRP): a company, often the energy supplier. Before 2026 it was called the programme responsible party; older documents still use that name. The day before, the BRP tells TenneT how much its customers will use and its producers will supply: the programme.\n\nCompare it to a booking for 20 guests when 26 turn up: the kitchen has to step in at the last moment.',
             'When reality differs from the programme, that is imbalance. The BRP then pays the imbalance price: what the reserve power TenneT uses for it costs. That is how the market feels what balancing costs.\n\nBalance is about the whole country, congestion about one place: a cable or transformer that is full. A grid can be in balance and still be full in one place, like enough water in the country but one pipe that is too narrow.',
           ],
           ask: ['r1', 'r3'],
@@ -1078,7 +1078,7 @@ export default {
           title: 'Large disturbances and inertia',
           teach: [
             'What do the European operators plan for when things go wrong? The loss of 3,000 MW at once, such as two large power plants tripping in the same second. That is the reference incident, and the FCR has been made big enough for Europe to cope with it.\n\nIf the frequency still falls far, to around 49 Hz, parts of the consumption are switched off automatically: load shedding. An emergency brake: better a few neighbourhoods without power for a while than the whole grid.',
-            'Inertia helps too. Generators are heavy spinning masses, like a heavy flywheel that does not stop at once. When production drops out, that mass slows the fall of the frequency. That buys the reserves a few seconds.\n\nSolar and wind connect through inverters and do not spin along. The more solar and wind, the less inertia, and the faster the frequency changes after a hit. Grid operators discuss this.',
+            'Inertia helps too. Generators are heavy spinning masses, like a heavy flywheel that does not stop at once. When production drops out, that mass slows the fall of the frequency. That buys the reserves a few seconds.\n\nSolar and wind connect through inverters and do not spin along. The more solar and wind, the less inertia, and the faster the frequency changes after a hit. Grid operators are still looking for answers, such as batteries that step in extremely fast.',
           ],
           ask: ['r5', 'c0'],
         },
@@ -1093,7 +1093,7 @@ export default {
             kind: 'faded',
             text: 'On a sunny Sunday in May the Dutch solar panels make more power than the country uses. The imbalance price turns negative: whoever takes power gets paid, and whoever produces pays.\n\nAt the same time a regional grid operator sees a 10 MW battery in an area full of solar parks start charging at full power.',
             ask: 'Is that battery good or bad news for the local grid, and what do you ask?',
-            reveal: 'There is too much production: TenneT calls on reserves to turn production down, and the negative price pays parties to take more or produce less. The battery helps the national balance. The frequency hardly moves: a surplus in the Netherlands spreads over the whole European grid.\n\nLocally the moment counts. In an area full of solar parks the squeeze is around noon, because that is when the parks feed in. A battery that charges then takes power off the busy cable: good news. If the same battery charges at full power at 18:00 in an area with an evening peak in demand, it is bad news. So ask what agreements there are about the charging moment.',
+            reveal: 'There is too much production: TenneT calls on reserves to turn production down, and the negative price pays parties to take more or produce less. The battery helps the national balance. The frequency hardly moves: a surplus in the Netherlands spreads over the whole European grid.\n\nLocally the moment counts. In an area full of solar parks it is busiest around noon, because that is when the parks feed in. A battery that charges then takes in power that would otherwise load the busy cable: good news. If the same battery charges at full power at 18:00 in an area with an evening peak in demand, it is bad news. So ask what agreements there are about the charging moment.',
           },
           ask: ['r2', 'r6'],
         },
@@ -1111,7 +1111,7 @@ export default {
           options: ['Nothing, because the frequency absorbs the difference by itself', 'The regional grid operator buys the difference and passes the cost on later', 'The supplier’s customers get less power that day', 'The supplier pays for the deviation: the imbalance price'],
           answer: 'The supplier pays for the deviation: the imbalance price',
           hint: 'Whoever deviates from its own programme bears the cost of stepping in.',
-          why: 'A supplier is often the balance responsible party (BRP). Deviating from the programme is imbalance, and the BRP pays the imbalance price. The frequency does absorb the difference, but with reserves that cost money.',
+          why: 'A supplier is often the balance responsible party (BRP). Deviating from the programme is imbalance, and the BRP pays the imbalance price. The difference is absorbed, but with reserves that cost money, and the BRP pays for that.',
         },
         {
           q: 'A regional grid carries 20,000 GWh per year to its customers and loses 3.5% on the way. How many GWh does the grid operator have to buy to cover that?',
@@ -1182,7 +1182,7 @@ export default {
       terms: [
         { term: 'Frequency', def: 'How many times per second the AC voltage swings back and forth: 50 Hz in Europe. Falls when too little is produced, and rises when too much. The sign of balance.' },
         { term: 'FCR', def: 'Frequency containment reserve: the fastest reserve. Reacts automatically within seconds to a deviation of the frequency, like a reflex, and keeps the deviation small.' },
-        { term: 'Balance responsible party', def: 'BRP, often an energy supplier. Tells TenneT in advance how much its customers will use and produce, and pays if it turns out differently. Until 2026 called the programme responsible party.' },
+        { term: 'Balance responsible party', def: 'BRP, often an energy supplier. Tells TenneT in advance how much its customers will use and produce, and pays if it turns out differently. Before 2026 called the programme responsible party.' },
         { term: 'Imbalance', def: 'The difference between the programme given in advance and what was really produced or used. Whoever deviates pays the imbalance price.' },
         { term: 'Inertia', def: 'The heavy spinning mass of generators, like a flywheel. Slows a fast fall or rise of the frequency, so reserves have time to step in.' },
         { term: 'Grid losses', def: 'Energy lost as heat in cables and transformers, a few percent of the transport. The grid operator buys that electricity itself.' },
@@ -1215,7 +1215,7 @@ export default {
           title: 'Wind from the sea comes ashore',
           teach: [
             'Wind at sea comes in through TenneT’s offshore grid. Wind turbines at sea connect to a platform: a station in the middle of the sea, with a cable to land.\n\nThe first parks, such as Borssele and Hollandse Kust, have 700 MW platforms that come ashore on 220 kV AC.',
-            'Further out, such as at IJmuiden Ver, TenneT builds 2 GW platforms with 525 kV direct current: HVDC (high-voltage direct current). A converter station at sea turns AC into direct current, and one on land turns it back into AC.\n\nWhy such a high voltage? For the same power, a higher voltage means less current. Almost three times as much power at 220 kV would mean far too much current in one cable.',
+            'Further out, such as at IJmuiden Ver, TenneT builds 2 GW platforms with 525 kV direct current: HVDC (high-voltage direct current). A converter station at sea turns AC into direct current, and one on land turns it back into AC.\n\nWhy such a high voltage? For the same power, a higher voltage means less current. Almost three times as much power at 220 kV would mean far too much current in one cable. At 525 kV the current stays about as big as with the old platforms.',
           ],
           ask: ['r0', 'r1'],
         },
@@ -1223,7 +1223,7 @@ export default {
           id: 'dc',
           title: 'Why direct current far away',
           teach: [
-            'A sea cable works like a long water bag: put pressure on it and it first takes in water before anything flows through. In the trade a cable acts as a capacitor. With AC the voltage swings 50 times per second, so the cable fills and empties 50 times per second. That swinging current is called charging current.',
+            'A sea cable works like a long water bag: put pressure on it and it first takes in water before anything flows through. In the trade a cable acts as a capacitor: a component that takes in charge and releases it again. With AC the voltage swings 50 times per second, so the cable fills and empties 50 times per second. That swinging current is called charging current.',
             'Charging current takes up room in the cable without carrying anything useful, and grows with length. Beyond roughly 80 to 100 km of sea cable, too little room is left for the actual transport.\n\nDirect current stays under steady pressure and does not have this problem, but it needs expensive converter stations at both ends. Rule of thumb: AC nearby, direct current far away. That also goes for long connections abroad.',
           ],
           ask: ['r2'],
@@ -1233,7 +1233,7 @@ export default {
           title: 'Connections abroad',
           teach: [
             'Interconnectors are connections between the grids of two countries. AC lines run to Germany and Belgium. Further-away countries are reached by direct-current cables: NorNed to Norway (700 MW), BritNed to Great Britain (1,000 MW) and COBRAcable to Denmark (700 MW).',
-            'They make trade possible: cheap power from one country to another. They help during faults and make the European grid stronger.\n\nBut they also take up room on the 380 kV grid. Power that passes on to another country uses capacity that is then not available for Dutch customers, just as through traffic takes up places on the motorway.',
+            'They make trade possible: cheap power from one country to another. They help during faults: if one country loses a power plant, its neighbours step in.\n\nBut they also take up room on the 380 kV grid. Power that passes on to another country uses capacity that is then not available for Dutch customers, just as through traffic takes up places on the motorway.',
           ],
           ask: ['r5'],
         },
@@ -1246,9 +1246,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'A chemical company in Zeeland wants to replace its gas-fired steam boilers with electric boilers totalling 200 MW. That is far more than the regional grid of Stedin can carry: it would take about 770 A at 150 kV or about 300 A at 380 kV.\n\nAccording to TenneT, the nearest 380 kV station will only have room in eight years.',
+            text: 'A chemical company in Zeeland wants to replace its gas-fired steam boilers with electric boilers totalling 200 MW. That is far more than the regional grid of Stedin can carry. Only TenneT’s high-voltage grid has room for that.\n\nAccording to TenneT, the nearest 380 kV station will only have room in eight years.',
             ask: 'Does this belong to the regional grid operator, and what questions do you ask before anyone makes a plan?',
-            reveal: 'This clearly belongs to TenneT: 200 MW is about the high-voltage grid, not MV cables. A longer MV cable from the regional grid therefore does not help.\n\nQuestions: can the company connect in phases, for example part now with a contract that can be curtailed in busy hours? Can it choose a hybrid set-up, boilers when there is plenty of wind and gas as backup? And who has the conversation with TenneT, the company or Stedin? Then the eight years are not an end point but the start of a plan in steps.',
+            reveal: 'This clearly belongs to TenneT: 200 MW is about the high-voltage grid, not MV cables. A longer MV cable from the regional grid therefore does not help.\n\nQuestions: can the company connect in phases, for example part now, with a contract under which the company gets less power in busy hours (curtailment)? Can it choose a hybrid set-up, boilers when there is plenty of wind and gas as backup? And who has the conversation with TenneT, the company or Stedin? Then the eight years are not an end point but the start of a plan in steps.',
           },
           ask: ['r3', 'r6'],
         },
@@ -1281,7 +1281,7 @@ export default {
         },
         {
           q: 'An industrial estate has to wait for a connection, while the regional operator’s MV grid there still has room. What is a likely explanation?',
-          options: ['The MV cables of the businesses are too thin', 'The limit sits higher up, at TenneT', 'The frequency in that region is slightly too low', 'The capacity map still shows old data there'],
+          options: ['The MV cables of the businesses are too thin', 'The limit sits higher up, at TenneT', 'The frequency in that region is slightly too low', 'The customers applied too late'],
           answer: 'The limit sits higher up, at TenneT',
           why: 'Every layer hangs on the layer above it: if the high-voltage station is full, room in the MV grid does not help.',
         },
