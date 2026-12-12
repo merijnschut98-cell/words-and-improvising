@@ -2151,7 +2151,7 @@ export default {
           id: 'study',
           title: 'Study first, then the queue',
           teach: [
-            'Before an operator says no, it must study whether congestion management can create room. That means: are there customers willing to limit their peak for a fee or under a different contract? The Grid Code, the rulebook that operators follow, requires this. The study is published.',
+            'Before an operator says no, it must study whether congestion management can create room. That means: are there customers willing to limit their peak for a fee or under a different contract? The Electricity System Code (the Grid Code until February 2026), the rulebook that operators follow, requires this. The study is published.',
             'Only if it does not yield enough does the application go on the queue. There the default is first come, first served. Once capacity frees up, the customer is connected.\n\nWith social prioritisation, projects that relieve congestion go first, then safety, then basic needs such as housing and education.',
           ],
           ask: ['r2', 'c0'],
@@ -2204,7 +2204,7 @@ export default {
           why: 'Grid congestion in the strict sense is overload now, as in A. Transport scarcity is an expected shortfall, as in B, where promises and growth push the future peak above capacity.',
         },
         {
-          q: 'An operator in a red area gets an application from a bakery and wants to put it straight on the queue to save time. What does the Grid Code require first?',
+          q: 'An operator in a red area gets an application from a bakery and wants to put it straight on the queue to save time. What does the System Code require first?',
           options: [
             'Approval from the ACM, the regulator, for this one application',
             'A new capacity map of the area before the application is handled',
@@ -2305,7 +2305,7 @@ export default {
           title: 'Start with your own profile',
           teach: [
             'A customer on the queue does not have to sit still. Start with its own profile: how much power do you ask for, and when? Your meter records it every quarter hour (quarter-hour values). Plot them and you often see that the peak comes from a few mornings when all machines start at once.',
-            'Peak shaving behind the meter, with control that briefly turns chargers or cooling down, lowers that peak without changing anything on the grid. Peak shaving means cutting off the highest peaks. Behind the meter means on your side of the connection.\n\nThat helps twice. The kWmax on the bill gets lower: that is the highest quarter-hour power of the month, which you pay for. And you stay within your CTC, the contracted transport capacity you agreed with the operator.',
+            'Peak shaving means cutting off the highest peaks. Peak shaving behind the meter, with control that briefly turns chargers or cooling down, lowers that peak without changing anything on the grid. Behind the meter means on your side of the connection.\n\nThat helps twice. The kWmax on the bill gets lower: that is the highest quarter-hour power of the month, which you pay for. And you stay within your CTC, the contracted transport capacity you agreed with the operator.',
           ],
           ask: ['r0'],
         },
@@ -2323,7 +2323,7 @@ export default {
           title: 'Energy hub and group agreement',
           teach: [
             'More is possible together with the neighbours. In an energy hub, companies on one site pool their demand, generation and storage, so one company’s peak falls in another’s trough. A bakery runs at night, a cold store by day, a charging hub in the evening. Together they never ask for everything at once.',
-            'In late 2025 the ACM set the group transport agreement: companies sign one transport contract with the operator together and share the capacity among themselves. Operators signed the first ones in 2025, and from 1 January 2027 they must offer it. The ACM is the regulator of the energy market.\n\nThe group is not given the sum of the separate applications. It needs less, because the peaks do not coincide.',
+            'In late 2025 the ACM set the group transport agreement: companies sign one transport contract with the operator together and share the capacity among themselves. Operators signed the first ones already in 2025; from 1 January 2027 they must offer it. The ACM is the regulator of the energy market.\n\nThe group is not given the sum of the separate applications. It needs less, because the peaks do not coincide.',
           ],
           ask: ['r1'],
         },
@@ -2345,14 +2345,14 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'On an industrial estate in Enexis’s area, three companies together want 3 MW extra: a bakery (1.2 MW, mostly at night), a cold store (1.0 MW, by day, can shift) and a charging hub for vans (0.8 MW, in the evening). The grid on the estate has 2 MW left at every moment of the day.',
+            text: 'On an industrial estate in Enexis’s area, three companies together want 3 MW extra: a bakery (1.2 MW, mostly at night, with a small start-up in the evening), a cold store (1.0 MW, by day, can shift) and a charging hub for vans (0.8 MW, in the evening). The grid on the estate has 2 MW left at every moment of the day.',
             ask: 'Do you advise them to apply separately or together, and what must they settle first?',
-            reveal: 'Together. Applied for separately, 3 MW does not fit in the 2 MW that is left. But the peaks fall at different times: at night only the bakery asks 1.2 MW, by day the cold store 1.0 MW, and in the evening the chargers 0.8 MW plus a small start-up of the bakery. That stays under 2 MW, if the chargers charge smartly.\n\nWith a group transport agreement of 2 MW they can get on the grid together, provided they agree beforehand who meters, who controls and who pays what if someone leaves.',
+            reveal: 'Together. Applied for separately, it adds up to 3 MW, and that does not fit in the 2 MW that is left. But the peaks fall at different times: at night only the bakery asks 1.2 MW, by day the cold store 1.0 MW, and in the evening the chargers 0.8 MW plus the small start-up of the bakery. That stays under 2 MW, if the chargers charge smartly.\n\nWith a group transport agreement of 2 MW they can get on the grid together, provided they agree beforehand who meters, who controls and who pays what if someone leaves.',
           },
           ask: ['r3'],
         },
       ],
-      said: 'What engineers say: “Separately none of them fits. As a hub, all three fit together.”',
+      said: 'What engineers say: “Together they ask 3 MW and there is 2 MW. As a hub, all three still fit.”',
       recall: [
         {
           q: 'A food company on the queue sees that its 1,000 kW peak comes from a few mornings when all machines start at once. Which measure fits that peak best?',
@@ -2464,7 +2464,7 @@ export default {
           id: 'solar',
           title: 'Power flowing the wrong way',
           teach: [
-            'On the generation side, solar capacity grew by a factor of 28 since 2015, to almost 29 GW. In 2024 more than half (54%) of electricity came from renewable sources, such as sun and wind, for the first time.',
+            'On the generation side, solar capacity grew since 2015 from about 1.5 GW to almost 29 GW, more than nineteen times as much. In 2024 more than half (54%) of electricity came from renewable sources, such as sun and wind, for the first time.',
             'On sunny afternoons the Netherlands sometimes generates more than it uses. Then power flows “the wrong way”: from neighbourhoods up to the high-voltage grid. The grid was originally built for power from the power station to the neighbourhood, not the other way round.\n\nMany solar parks also sit where the grid has always been thin, in the countryside. There feed-in hits the limit first.',
           ],
           ask: ['r1'],

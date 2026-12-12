@@ -2156,7 +2156,7 @@ export default {
           id: 'study',
           title: 'Eerst onderzoek, dan de wachtrij',
           teach: [
-            'Voordat een netbeheerder nee zegt, moet hij onderzoeken of congestiemanagement ruimte kan maken. Dat betekent: zijn er klanten die tegen een vergoeding of met een ander contract hun piek willen verlagen? Dat verplicht de Netcode, het regelboek waaraan netbeheerders zich houden. Het onderzoek wordt gepubliceerd.',
+            'Voordat een netbeheerder nee zegt, moet hij onderzoeken of congestiemanagement ruimte kan maken. Dat betekent: zijn er klanten die tegen een vergoeding of met een ander contract hun piek willen verlagen? Dat verplicht de Systeemcode (tot februari 2026 de Netcode), het regelboek waaraan netbeheerders zich houden. Het onderzoek wordt gepubliceerd.',
             'Pas als het niet genoeg ruimte oplevert, komt de aanvraag op de wachtrij. Daar geldt standaard: wie het eerst komt, het eerst maalt. Zodra er capaciteit vrijkomt, wordt de klant aangesloten.\n\nBij maatschappelijk prioriteren gaan eerst projecten die congestie verlichten voor, dan veiligheid en dan basisbehoeften zoals wonen en onderwijs.',
           ],
           ask: ['r2', 'c0'],
@@ -2209,7 +2209,7 @@ export default {
           why: 'Netcongestie in strikte zin is overbelasting nu, zoals in A. Transportschaarste is een verwacht tekort, zoals in B, waar toezeggingen en groei de toekomstige piek boven de capaciteit duwen.',
         },
         {
-          q: 'Een netbeheerder in een rood gebied krijgt een aanvraag van een bakkerij en wil die meteen op de wachtrij zetten om tijd te winnen. Wat schrijft de Netcode eerst voor?',
+          q: 'Een netbeheerder in een rood gebied krijgt een aanvraag van een bakkerij en wil die meteen op de wachtrij zetten om tijd te winnen. Wat schrijft de Systeemcode eerst voor?',
           options: [
             'Goedkeuring van de ACM, de toezichthouder, voor deze ene aanvraag',
             'Een nieuwe capaciteitskaart van het gebied voordat de aanvraag wordt behandeld',
@@ -2310,7 +2310,7 @@ export default {
           title: 'Begin met je eigen profiel',
           teach: [
             'Een klant op de wachtrij hoeft niet stil te zitten. Begin met het eigen profiel: hoeveel vermogen vraag je op welk moment? Je meter legt dat elk kwartier vast (kwartierwaarden). Zet ze in een grafiek en je ziet vaak dat de piek op een paar ochtenden ontstaat, doordat alle machines tegelijk opstarten.',
-            'Peak shaving achter de meter, met een sturing die laders of koeling even terugzet, verlaagt die piek zonder iets aan het net te veranderen. Peak shaving betekent: de hoogste pieken afknippen. Achter de meter is aan jouw kant van de aansluiting.\n\nDat helpt twee keer. De kWmax op de rekening wordt lager: dat is het hoogste kwartiervermogen van de maand, waar je voor betaalt. En je blijft binnen je GTV, het transportvermogen dat je met de netbeheerder hebt afgesproken.',
+            'Peak shaving betekent: de hoogste pieken afknippen. Peak shaving achter de meter, met een sturing die laders of koeling even terugzet, verlaagt die piek zonder iets aan het net te veranderen. Achter de meter is aan jouw kant van de aansluiting.\n\nDat helpt twee keer. De kWmax op de rekening wordt lager: dat is het hoogste kwartiervermogen van de maand, waar je voor betaalt. En je blijft binnen je GTV, het transportvermogen dat je met de netbeheerder hebt afgesproken.',
           ],
           ask: ['r0'],
         },
@@ -2328,7 +2328,7 @@ export default {
           title: 'Energiehub en groepsafspraak',
           teach: [
             'Samen met buren kan meer. In een energiehub (energy hub) bundelen bedrijven op een terrein hun vraag, opwek en opslag, zodat de piek van het ene bedrijf in het dal van het andere valt. Een bakkerij draait ’s nachts, een koelhuis overdag, een laadplein ’s avonds. Samen vragen ze nooit alles tegelijk.',
-            'Eind 2025 legde de ACM de groepstransportovereenkomst (GTO; group transport agreement) vast: bedrijven sluiten samen één transportcontract met de netbeheerder en verdelen het vermogen onderling. In 2025 sloten netbeheerders al de eerste, en vanaf 1 januari 2027 moeten ze hem aanbieden. De ACM is de toezichthouder op de energiemarkt.\n\nDe groep krijgt niet de som van de losse aanvragen. Ze heeft minder nodig, omdat de pieken niet samenvallen.',
+            'Eind 2025 legde de ACM de groepstransportovereenkomst (GTO; group transport agreement) vast: bedrijven sluiten samen één transportcontract met de netbeheerder en verdelen het vermogen onderling. De eerste sloten netbeheerders al in 2025; vanaf 1 januari 2027 moeten ze hem aanbieden. De ACM is de toezichthouder op de energiemarkt.\n\nDe groep krijgt niet de som van de losse aanvragen. Ze heeft minder nodig, omdat de pieken niet samenvallen.',
           ],
           ask: ['r1'],
         },
@@ -2350,14 +2350,14 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Op een bedrijventerrein in het gebied van Enexis willen drie bedrijven samen 3 MW extra: een bakkerij (1,2 MW, vooral ’s nachts), een koelhuis (1,0 MW, overdag, te verschuiven) en een laadplein voor bestelbussen (0,8 MW, ’s avonds). Het net op het terrein heeft op elk moment van de dag nog 2 MW over.',
+            text: 'Op een bedrijventerrein in het gebied van Enexis willen drie bedrijven samen 3 MW extra: een bakkerij (1,2 MW, vooral ’s nachts, met ’s avonds een kleine opstart), een koelhuis (1,0 MW, overdag, te verschuiven) en een laadplein voor bestelbussen (0,8 MW, ’s avonds). Het net op het terrein heeft op elk moment van de dag nog 2 MW over.',
             ask: 'Adviseer je ze om apart of samen aan te vragen, en wat moeten ze eerst regelen?',
-            reveal: 'Samen. Los aangevraagd past 3 MW niet in de 2 MW die over is. Maar de pieken vallen op verschillende momenten: ’s nachts vraagt alleen de bakkerij 1,2 MW, overdag het koelhuis 1,0 MW, en ’s avonds de laders 0,8 MW plus een kleine opstart van de bakkerij. Dat blijft onder 2 MW, als de laders slim laden.\n\nMet een groepstransportovereenkomst van 2 MW kunnen ze samen op het net, mits ze vooraf afspreken wie meet, wie stuurt en wie wat betaalt als iemand eruit stapt.',
+            reveal: 'Samen. Los aangevraagd telt het op tot 3 MW, en dat past niet in de 2 MW die over is. Maar de pieken vallen op verschillende momenten: ’s nachts vraagt alleen de bakkerij 1,2 MW, overdag het koelhuis 1,0 MW, en ’s avonds de laders 0,8 MW plus de kleine opstart van de bakkerij. Dat blijft onder 2 MW, als de laders slim laden.\n\nMet een groepstransportovereenkomst van 2 MW kunnen ze samen op het net, mits ze vooraf afspreken wie meet, wie stuurt en wie wat betaalt als iemand eruit stapt.',
           },
           ask: ['r3'],
         },
       ],
-      said: 'Wat engineers zeggen: “Los past niemand erbij. Als hub passen ze er samen alle drie op.”',
+      said: 'Wat engineers zeggen: “Samen vragen ze 3 MW en er is 2 MW. Als hub passen ze er toch alle drie op.”',
       recall: [
         {
           q: 'Een voedingsbedrijf op de wachtrij ziet dat zijn piek van 1.000 kW ontstaat op een paar ochtenden waarop alle machines tegelijk opstarten. Welke maatregel past het best bij die piek?',
@@ -2469,7 +2469,7 @@ export default {
           id: 'solar',
           title: 'Stroom de verkeerde kant op',
           teach: [
-            'Aan de opwekkant groeide het vermogen aan zonnepanelen sinds 2015 met een factor 28, tot bijna 29 GW. In 2024 kwam voor het eerst meer dan de helft (54%) van de stroom uit hernieuwbare bronnen, zoals zon en wind.',
+            'Aan de opwekkant groeide het vermogen aan zonnepanelen sinds 2015 van zo’n 1,5 GW naar bijna 29 GW, ruim negentien keer zoveel. In 2024 kwam voor het eerst meer dan de helft (54%) van de stroom uit hernieuwbare bronnen, zoals zon en wind.',
             'Op zonnige middagen produceert Nederland soms meer dan het verbruikt. Dan stroomt het “verkeerd om”: van woonwijken omhoog naar het hoogspanningsnet. Het net is oorspronkelijk gebouwd voor stroom van de centrale naar de wijk, niet andersom.\n\nVeel zonneparken liggen bovendien waar het net van oudsher dun is, op het platteland. Daar loopt de invoeding het eerst tegen de grens.',
           ],
           ask: ['r1'],
