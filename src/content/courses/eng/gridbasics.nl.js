@@ -10,7 +10,7 @@ export default {
           q: 'Een gemiddeld Nederlands huishouden verbruikt zo’n 2.700 kWh stroom per jaar. Wat is het gemiddelde vermogen over het jaar?',
           options: ['Zo’n 3 kW', 'Zo’n 0,3 kW', 'Zo’n 30 kW', 'Zo’n 2,7 kW'],
           answer: 'Zo’n 0,3 kW',
-          why: '2.700 kWh / 8.760 uur ≈ 0,31 kW. De pieken zijn veel hoger, en daar moet het net op berekend zijn.',
+          why: '2.700 kWh verdeeld over de 8.760 uur van een jaar is zo’n 0,31 kW. De pieken zijn veel hoger, en daar moet het net op gebouwd zijn.',
         },
       ],
       parts: [
@@ -18,7 +18,7 @@ export default {
           id: 'push',
           title: 'Druk, stroming en vermogen',
           teach: [
-            'Spanning (V, volt) is de elektrische druk, zoals de waterdruk in een leiding. Stroomsterkte (A, ampère), kortweg stroom, is de doorstroming, zoals liters per seconde. Vermogen (W, watt) is hoe snel energie wordt gebruikt: vermogen = spanning × stroom.\n\nEen waterkoker van 2.000 W op 230 V trekt zo’n 8,7 A. Vermogen geef je meestal in kilowatt: 1 kW = 1.000 W.',
+            'Denk aan een waterleiding. Spanning (V, volt) is de druk: hoe hard de elektriciteit duwt. Stroomsterkte (A, ampère), kortweg stroom, is hoeveel er doorheen stroomt, zoals liters per seconde. Vermogen (W, watt) is hoe snel er energie wordt gebruikt: spanning maal stroom.\n\nEen waterkoker van 2.000 W op 230 V trekt zo’n 8,7 A. Waarom die ampères ertoe doen: hoe meer stroom, hoe warmer een draad wordt. Een zekering schakelt uit voordat de draad te heet wordt. Grote vermogens tel je in kilowatt (kW): 1 kW is 1.000 W.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -26,7 +26,7 @@ export default {
           id: 'kwh',
           title: 'kW is niet kWh',
           teach: [
-            'Energie is vermogen × tijd, in kilowattuur (kWh). Die waterkoker gebruikt in 3 minuten (0,05 uur) zo’n 0,1 kWh.\n\nJe betaalt je energieleverancier per kWh, maar het net wordt gebouwd voor kW: kabels en transformatoren moeten het hoogste vermogen op één moment dragen, niet het totaal over een jaar. Die twee door elkaar halen is de meest gemaakte fout in gesprekken over het net.',
+            'Energie is vermogen maal tijd, in kilowattuur (kWh). Laat die waterkoker van 2 kW drie minuten koken, dan gebruikt hij zo’n 0,1 kWh.\n\nJe energierekening telt kWh: hoeveel je in totaal hebt gebruikt. Het net kijkt naar iets anders: hoeveel kW er op één moment door de kabel moet. Een kabel moet het drukste moment van het jaar aankunnen, niet het jaartotaal. kW en kWh door elkaar halen is de meest gemaakte fout in gesprekken over het net.',
           ],
           ask: ['r0', 'c1'],
         },
@@ -34,7 +34,8 @@ export default {
           id: 'ac',
           title: 'Waarom het net wisselstroom gebruikt',
           teach: [
-            'Het net werkt met wisselstroom (AC): de spanning gaat in Europa 50 keer per seconde heen en weer (50 hertz, Hz). Batterijen en zonnepanelen geven gelijkstroom (DC, direct current), die maar één kant op loopt.\n\nWisselstroom won omdat een transformator, twee draadspoelen om een ijzeren kern, wisselspanning makkelijk omhoog en omlaag kan zetten. Dat is de sleutel om vermogen met weinig verlies over grote afstanden te transporteren, zoals de volgende les laat zien.',
+            'Het net werkt met wisselstroom (AC): de spanning gaat 50 keer per seconde heen en weer, 50 hertz (Hz). Een batterij en een zonnepaneel geven gelijkstroom (DC, direct current), die maar één kant op stroomt.\n\nWisselstroom won om één reden: een transformator kan wisselspanning makkelijk omhoog en omlaag zetten. Zo’n transformator is in de kern twee draadspoelen om een ijzeren kern.',
+            'Waarom dat zo handig is: bij een hogere spanning heb je voor hetzelfde vermogen minder stroom nodig. Minder stroom betekent minder warmte in de draad, dus minder verlies.\n\nDaarom reist elektriciteit over lange afstand op hoge spanning. Vlak bij je huis zet een transformator hem weer omlaag naar 230 V.',
           ],
           ask: ['r3'],
         },
@@ -42,7 +43,7 @@ export default {
           id: 'phases',
           title: 'Drie fasen',
           teach: [
-            'Het grootste deel van het net is driefasig: drie spanningvoerende draden, de fasen, met elk wisselstroom, een derde periode ten opzichte van elkaar verschoven, plus een nul, de terugleider. In een Nederlands huis is fase-nul 230 V; tussen twee fasen 400 V.\n\nDrie fasen leveren een gelijkmatig vermogen en gebruiken het koper efficiënt. Daarom gebruiken zware verbruikers zoals warmtepompen en laadpalen vaak alle drie.',
+            'Het grootste deel van het net is driefasig. Er lopen drie spanningvoerende draden, de fasen, plus een terugleider, de nul. Elke fase is wisselstroom, maar de drie bereiken hun hoogste punt om de beurt, steeds een derde trilling na elkaar.\n\nTussen een fase en de nul staat 230 V: dat is je stopcontact. Tussen twee fasen staat 400 V. Zware apparaten zoals een warmtepomp of een laadpaal gebruiken alle drie de fasen. Zo krijgen ze veel vermogen, zonder dat één draad te veel stroom hoeft te dragen.',
           ],
           ask: ['r2'],
         },
@@ -50,7 +51,8 @@ export default {
           id: 'connection',
           title: 'Wat 3 × 25 A betekent',
           teach: [
-            'Een gangbare huisaansluiting in Nederland is 3 × 25 A: drie fasen van elk 25 A, maximaal zo’n 17 kVA. kVA (kilovoltampère) is de eenheid voor wat een kabel of zekering moet dragen; voor een woning ligt het dicht bij kW.\n\nOudere woningen hebben soms 1 × 35 A. Dat maximum wordt bepaald door de hoofdzekering (main fuse); normaal gebruikt het huis veel minder. Vraag in elk netgesprek: hebben we het over de energie per jaar of over de piek?',
+            'Een gangbare huisaansluiting in Nederland is 3 × 25 A: drie fasen van elk hooguit 25 ampère. Dat maximum bewaakt de hoofdzekering (main fuse) in de meterkast: trekt het huis meer, dan schakelt die uit.\n\nOmgerekend kan het huis zo’n 17 kVA tegelijk trekken. Netbeheerders tellen in kVA (kilovoltampère) in plaats van kW; voor een woning is dat bijna hetzelfde getal.\n\nOudere woningen hebben soms 1 × 35 A: één fase, dus minder ruimte. Normaal gebruikt een huis maar een klein deel van zijn maximum.',
+            'Waar komt die stroom vandaan? Onder de stoep ligt een kabel die tientallen huizen voedt: de laagspanningskabel, kortweg LS-kabel. Die begint in het netstation, een huisje in de wijk met een transformator erin.\n\nDie transformator zet de middenspanning (MS) van zo’n 10.000 V omlaag naar de spanning van je huis. Engineers zeggen kortweg LS en MS.',
           ],
           ask: ['r1'],
         },
@@ -59,7 +61,7 @@ export default {
           title: 'De avondpiek',
           example: {
             kind: 'worked',
-            text: 'Een gezin in Den Bosch verbruikt 2.700 kWh per jaar, gemiddeld maar zo’n 0,31 kW. Maar om 18:00 uur staan de oven (3 kW), de waterkoker (2 kW) en de vaatwasser die opwarmt (2 kW) tegelijk aan: 7 kW. Komt er een elektrische auto bij die laadt op 11 kW, dan trekt het huis 18 kW: meer dan de 17 kVA die de aansluiting van 3 × 25 A toelaat, en de hoofdzekering kan eruit vliegen.\n\nHet jaarverbruik is bescheiden; de piek is wat de kabels en zekeringen moeten dragen.',
+            text: 'Een gezin in Den Bosch verbruikt 2.700 kWh per jaar, gemiddeld maar zo’n 0,31 kW. Om 18:00 uur staan de oven, de waterkoker en de vaatwasser tegelijk aan: samen 7 kW.\n\nKomt er een elektrische auto bij die laadt op 11 kW, dan trekt het huis 18 kW. Dat is meer dan de 17 kVA die de aansluiting van 3 × 25 A toelaat, en de hoofdzekering schakelt uit.\n\nHet jaarverbruik is bescheiden; de piek is wat de kabels en zekeringen moeten dragen.',
           },
           ask: ['r5'],
         },
@@ -75,41 +77,41 @@ export default {
           why: 'Energie = vermogen × tijd = 3 kW × 8 uur = 24 kWh.',
         },
         {
-          q: 'Een huis heeft een aansluiting van 3 × 25 A. Wat bepaalt hoeveel het op één moment maximaal kan trekken?',
+          q: 'Een huis heeft een aansluiting van 3 × 25 A. De bewoner vraagt wat bepaalt hoeveel hij op één moment kan trekken. Wat zeg je?',
           options: [
-            'Het totale aantal kWh dat het huis vorig jaar gebruikte',
+            'Het aantal kWh dat het huis vorig jaar gebruikte',
             'De hoofdzekering: 25 A op elk van de drie fasen',
             'De lengte van de straatkabel naar het huis',
             'Het aantal apparaten in het huis',
           ],
           answer: 'De hoofdzekering: 25 A op elk van de drie fasen',
-          why: 'De hoofdzekering begrenst de stroom per fase, en dus het vermogen op één moment. Het jaarverbruik, de kabellengte en het aantal apparaten bepalen dat maximum niet.',
+          why: 'De hoofdzekering begrenst de stroom per fase, en dus het vermogen op één moment. Het jaarverbruik zegt hoeveel energie er in totaal ging, niet hoeveel er tegelijk kan.',
         },
         {
-          q: 'Wat is de spanning tussen twee fasen in een Nederlands huis?',
+          q: 'Een installateur sluit een warmtepomp aan tussen twee fasen in plaats van tussen een fase en de nul. Welke spanning krijgt die dan?',
           options: ['230 V', '110 V', '50 V', '400 V'],
           answer: '400 V',
-          why: 'Fase-nul is 230 V; fase-fase is zo’n 400 V.',
+          why: 'Tussen een fase en de nul staat 230 V, je stopcontact. Tussen twee fasen staat zo’n 400 V.',
         },
         {
-          q: 'Waarom werkt het net met wisselstroom?',
+          q: 'Een collega vraagt waarom het net wisselstroom gebruikt, terwijl zonnepanelen gelijkstroom maken. Wat is de kern van je antwoord?',
           options: [
             'Een transformator kan wisselspanning omhoog en omlaag zetten',
             'Wisselstroom is veiliger om aan te raken dan gelijkstroom, dus kies je die in huis',
             'Wisselstroom kun je goed in batterijen opslaan voor de avond',
-            'Huishoudelijke apparaten werken alleen op wisselstroom',
+            'Huishoudelijke apparaten kunnen niet op gelijkstroom werken',
           ],
           answer: 'Een transformator kan wisselspanning omhoog en omlaag zetten',
-          why: 'Spanning omzetten met transformatoren is de basis van de hele netstructuur.',
+          why: 'Met een transformator reist stroom op hoge spanning, met weinig verlies, en gaat hij vlak bij huis weer omlaag. Batterijen slaan juist gelijkstroom op.',
         },
         {
           q: 'Koppel elke grootheid aan wat ze beschrijft.',
           kind: 'match',
-          pairs: [['Spanning', 'De elektrische druk'], ['Stroom', 'De doorstroming van elektriciteit'], ['Vermogen', 'Hoe snel energie wordt gebruikt'], ['Kilowatt', 'Duizend watt']],
+          pairs: [['Spanning', 'De elektrische druk'], ['Stroom', 'Hoeveel elektriciteit er doorheen stroomt'], ['Vermogen', 'Hoe snel energie wordt gebruikt'], ['Kilowatt', 'Duizend watt']],
           why: 'Spanning duwt, stroom stroomt en vermogen is het tempo waarin energie wordt gebruikt, meestal geteld in kilowatt van 1.000 W.',
         },
         {
-          q: 'Een gezin heeft een bescheiden jaarverbruik, maar de hoofdzekering klapt om 18:00 uur. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een gezin heeft een bescheiden jaarverbruik, maar de hoofdzekering schakelt om 18:00 uur uit. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Het jaarverbruik bepaalt wat de hoofdzekering kan dragen', 'Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog', 'De aansluiting laat op één moment maximaal zo’n 17 kVA toe', 'Een bescheiden jaarverbruik sluit een hoge piek uit'],
           answers: ['Er stonden apparaten tegelijk aan, dus het vermogen op dat moment was hoog', 'De aansluiting laat op één moment maximaal zo’n 17 kVA toe'],
@@ -143,9 +145,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je zit bij een kick-off bij een regionale netbeheerder. Een planner zegt: “Deze wijk verbruikt maar 3 GWh per jaar, er is dus ruimte zat.” Een netontwerper fronst.',
+        scene: 'Je zit bij een kick-off bij een regionale netbeheerder, het bedrijf dat de kabels in jouw regio beheert. Een planner zegt: “Deze wijk verbruikt maar 3 GWh per jaar (3 miljoen kWh), er is dus ruimte zat.” Een netontwerper fronst.',
         ask: 'Wat vraag je om de zorg van de netontwerper te begrijpen?',
-        model: 'Zit de grens in de energie over het jaar, of in de piek op bepaalde momenten? Als kabels en transformatoren op kW gedimensioneerd zijn, zegt 3 GWh weinig: het gaat om de hoogste belasting, bijvoorbeeld op een koude winteravond. Hebben we piekmetingen voor deze wijk?',
+        model: 'Zit de grens in de energie over het jaar, of in de piek op bepaalde momenten? Als kabels en transformatoren op kW gebouwd zijn, zegt 3 GWh weinig: het gaat om de hoogste belasting, bijvoorbeeld op een koude winteravond. Hebben we piekmetingen voor deze wijk?',
         rubric: [
           'Maakt onderscheid tussen energie (kWh) en vermogen (kW)',
           'Vraagt naar het piekmoment in plaats van het jaartotaal',
@@ -160,7 +162,7 @@ export default {
         },
         {
           term: 'Stroomsterkte',
-          def: 'Hoeveel elektriciteit er doorstroomt, in ampère (A), kortweg stroom; die verwarmt kabels en laat zekeringen doorslaan.',
+          def: 'Hoeveel elektriciteit er doorstroomt, in ampère (A), kortweg stroom; die verwarmt kabels en laat zekeringen uitschakelen.',
         },
         {
           term: 'kW',
@@ -176,7 +178,7 @@ export default {
         },
         {
           term: 'Driefasig',
-          def: 'Drie wisselstroomdraden die in de tijd verschoven zijn, plus nul; 230 V fase-nul, 400 V fase-fase.',
+          def: 'Drie wisselstroomdraden die om de beurt hun hoogste punt bereiken, plus nul; 230 V fase-nul, 400 V fase-fase.',
         },
       ],
     },
@@ -273,7 +275,7 @@ export default {
         {
           q: 'Waarom belasten warmtepompen het net harder dan je op basis van hun kWh zou verwachten?',
           options: [
-            'Ze gebruiken per jaar meer kWh dan elk ander apparaat in huis',
+            'Ze werken op gelijkstroom, die het net zwaarder belast',
             'Ze draaien vooral in de zomer, als het net al vol zit',
             'Op koude avonden draaien ze bijna allemaal tegelijk',
             'Ze leveren op koude dagen stroom terug aan het net',
@@ -376,19 +378,19 @@ export default {
     },
     {
       id: 'eng.gridbasics.voltage',
-      gist: 'Spanningsdaling is stroom × weerstand en de spanning moet binnen 230 V ±10% blijven; bij teruglevering stijgt de spanning aan het eind van de kabel.',
+      gist: 'Langs een kabel zakt de spanning bij afname en stijgt hij bij teruglevering; bij de klant moet hij tussen 207 en 253 V blijven.',
       title: 'Spanning langs de kabel: daling en stijging',
       pre: [
         {
-          q: 'Wat gebeurt er op een zonnige middag meestal met de spanning aan het eind van een lange LS-kabel met veel zonnepanelen?',
+          q: 'Wat gebeurt er op een zonnige middag meestal met de spanning aan het eind van een lange straatkabel met veel zonnepanelen?',
           options: [
-            'Die blijft precies 230 V, want het netstation regelt hem bij',
+            'Die blijft op 230 V, want het netstation regelt hem bij',
             'Die zakt, net als op een koude winteravond',
             'Die stijgt, omdat de stroom terug naar het netstation loopt',
-            'Die valt helemaal weg, omdat de omvormers de kabel ontlasten',
+            'Die valt weg, omdat de omvormers de kabel ontlasten',
           ],
           answer: 'Die stijgt, omdat de stroom terug naar het netstation loopt',
-          why: 'Teruglevering duwt stroom de andere kant op door de weerstand van de kabel, dus het eind komt hoger te liggen dan het netstation.',
+          why: 'De panelen duwen stroom de andere kant op door de kabel, dus het eind komt hoger te liggen dan het netstation.',
         },
       ],
       parts: [
@@ -396,7 +398,8 @@ export default {
           id: 'drop',
           title: 'Weerstand en spanningsdaling',
           teach: [
-            'Elke kabel heeft weerstand, in ohm (Ω). Stroom door die weerstand kost spanning: spanningsdaling (voltage drop) = stroom × weerstand. Een LS-kabel van aluminium met een doorsnede van 150 mm² heeft ruwweg 0,2 Ω per kilometer per geleider.\n\nMet 150 A in elke fase over 400 meter van die kabel is de daling zo’n 12 V per fase: de laatste woning krijgt geen 230 V maar zo’n 218 V. Een twee keer zo lange kabel geeft twee keer zoveel daling.',
+            'Een kabel werkt de stroom een beetje tegen. Dat heet weerstand (resistance), in ohm (Ω). Hoe langer de kabel, hoe meer weerstand; hoe dikker, hoe minder. Vergelijk het met een lange, smalle tuinslang: aan het eind komt minder druk uit dan bij de kraan.\n\nIn een kabel is die druk de spanning. Elke ampère die door de weerstand loopt, kost een beetje spanning. Dat verlies heet spanningsdaling (voltage drop), en het is simpel: stroom maal weerstand.',
+            'Een voorbeeld uit een woonstraat. Op een winteravond loopt er 150 A door een straatkabel van 400 meter. Onderweg zakt de spanning daardoor zo’n 12 V.\n\nDe laatste woning krijgt dus geen 230 V maar zo’n 218 V: lampen branden iets zwakker, maar alles werkt nog. Bij een kabel die twee keer zo lang is, is het verlies ook twee keer zo groot.',
           ],
           ask: ['r0', 'c1'],
         },
@@ -404,7 +407,8 @@ export default {
           id: 'band',
           title: 'De spanningsband',
           teach: [
-            'Klanten hebben recht op een spanning binnen de spanningsband (voltage band): 230 V plus of min 10%, dus 207 tot 253 V. De Systeemcode, het regelboek van de ACM, legt dat vast, in lijn met EN 50160: 95% van de tienminutengemiddelden in een week binnen de band, geen enkele boven 253 V of onder zo’n 196 V.\n\nEen netontwerper verdeelt die ruimte over de keten: de MS-kabel, de transformator, de LS-kabel. Zo komt een lange kabel aan de dorpsrand het eerst in de problemen, ook ver onder zijn stroomgrens.',
+            'Apparaten zijn gebouwd voor 230 V, maar kunnen wat speling aan. Daarom is er een afgesproken marge: de spanningsband (voltage band). Bij elke klant moet de spanning tussen 207 en 253 V blijven. Dat is 230 V met 10% speling naar boven of naar beneden.\n\nZakt de spanning eronder, dan kan een warmtepomp of motor gaan haperen. Komt hij erboven, dan slijten apparaten sneller en schakelen omvormers van zonnepanelen zichzelf uit.',
+            'De ACM, de toezichthouder op de energiemarkt, legt die band vast voor elke netbeheerder. Een korte uitschieter is geen overtreding: de spanning wordt beoordeeld in gemiddelden van tien minuten, en een klein deel daarvan mag buiten de band vallen.\n\nDe ruimte van 207 tot 253 V moet het hele net delen. De MS-kabel, de transformator en de LS-kabel nemen elk een stukje. Een lange straatkabel aan de dorpsrand houdt dus het minst over.',
           ],
           ask: ['r1'],
         },
@@ -412,15 +416,17 @@ export default {
           id: 'rise',
           title: 'Teruglevering keert het om',
           teach: [
-            'Bij teruglevering keert het om. Stroom uit zonnepanelen loopt naar het netstation, en de spanning aan het eind komt boven die van het netstation: spanningsstijging (voltage rise), met dezelfde formule. Netstations staan vaak iets boven 230 V ingesteld om de avondpiek op te vangen, dus op een zonnige middag is 253 V snel bereikt.\n\nDan schakelen omvormers af. Op het platteland is spanning daardoor vaak de eerste grens, eerder dan de stroom die de kabel aankan.',
+            'Op een zonnige middag draait de stroom om. De panelen maken meer dan de huizen gebruiken, en dat overschot stroomt door de straatkabel terug naar het netstation. Stroom loopt van hoge naar lage spanning, dus nu is de spanning aan het eind van de kabel hoger dan bij het netstation. Dat heet spanningsstijging (voltage rise).\n\nHoeveel hoger, bereken je net als bij de daling: stroom maal weerstand. Meer teruglevering of een langere kabel geeft dus meer stijging.',
+            'Netbeheerders zetten de spanning bij het netstation vaak iets boven 230 V, bijvoorbeeld op 236 V. Dat is voor de winteravond: dan zakt de spanning langs de kabel, en zo houdt de laatste woning genoeg over. Maar op een zonnige middag begint de stijging al op 236 V, en dan is 253 V snel bereikt.\n\nOp het platteland zijn kabels lang. Daar loopt de spanning vaak eerder tegen de grens dan de stroom.',
           ],
           ask: ['r2'],
         },
         {
           id: 'levers',
-          title: 'Vier knoppen',
+          title: 'Vier maatregelen',
           teach: [
-            'Er zijn vier knoppen. Een dikkere of extra kabel verlaagt de weerstand. De transformator in het netstation kan met zijn aftakschakelaar een stap lager, maar dan wordt de winteravond krapper; een regelbare netstationstransformator doet dat automatisch (zie Transformatoren en kabels). Omvormers kunnen blindvermogen opnemen, stroom die heen en weer pendelt en de spanning wat drukt. En klanten kunnen hun teruglevering beperken of zelf opslaan.\n\nWelke knop het goedkoopst is, verschilt per straat.',
+            'Tegen te hoge spanning heb je vier maatregelen. Engineers noemen ze knoppen: dingen waar je aan kunt draaien.\n\nEen: een dikkere of extra kabel. Minder weerstand, dus minder stijging. Wel duur, want de stoep moet open.\n\nTwee: de transformator een stand lager zetten. In het netstation zit daarvoor een schakelaar met een paar standen, de aftakschakelaar (tap changer). Eén stand lager zet de spanning voor de hele straat zo’n 2,5% lager. Geen graafwerk, maar op een winteravond houdt de laatste woning minder over.',
+            'Drie: de omvormers anders instellen. Als de spanning oploopt, kan een omvormer blindvermogen opnemen, stroom die heen en weer pendelt en geen energie levert maar de spanning wel wat omlaag drukt. Of hij levert tijdelijk minder terug.\n\nVier: de klant zelf. Minder terugleveren, of het overschot opslaan of zelf gebruiken, bijvoorbeeld om de auto te laden.\n\nWelke het goedkoopst is, verschilt per straat. Gaat de stoep toch open voor glasvezel, dan is een extra kabel ineens goedkoop.',
           ],
           ask: ['r3', 'r5'],
         },
@@ -428,13 +434,14 @@ export default {
           id: 'field',
           title: 'Stroom of spanning?',
           teach: [
-            'In de praktijk zie je klachten over omvormers die uitvallen, en meetkastjes in netstations die per kabel de spanning vastleggen. Experts discussiëren of je straat voor straat meet of met data uit slimme meters schat; die kunnen spanningsmeldingen geven, maar niet elke netbeheerder gebruikt ze. Een typische fout: de stroom controleren en de spanning vergeten.\n\nEen scherpe vraag: “Zit deze kabel vol op stroom, of op spanning?”',
+            'Een kabel kan op twee manieren vol zitten. Vol op stroom: er loopt zoveel stroom door dat hij te warm wordt. Vol op spanning: de stroom is geen probleem, maar aan het eind komt de spanning buiten de band. Engineers noemen zo’n straatkabel vanuit het netstation een streng.\n\nEen veelgemaakte fout is alleen de stroom te controleren. Op papier heeft de kabel dan nog ruimte, terwijl de omvormers aan het eind al uitvallen. Daarom vragen engineers: “Zit deze kabel vol op stroom, of op spanning?”',
+            'Hoe weet je het? Door te meten. Netbeheerders hangen kleine meetkastjes in netstations die per kabel de spanning vastleggen. Ook slimme meters bij woningen kunnen melden dat de spanning te hoog is, maar niet elke netbeheerder gebruikt die meldingen al.\n\nOveral meten is duur. Daarom beginnen ze vaak in de straten waar de klachten vandaan komen.',
           ],
           example: {
             kind: 'faded',
-            text: 'Een LS-kabel van 600 meter voedt aan het eind een rij van 30 woningen met zonnepanelen. Op een zonnige middag loopt er per fase 120 A terug naar het netstation, dat op 236 V staat. Over de volle lengte duwt die stroom de spanning tot zo’n 14 V omhoog.',
-            ask: 'Zit het eind nog veilig, en wat vraag je de netbeheerder?',
-            reveal: 'Het eind komt op zo’n 250 V. Dat is een bovengrens, want woningen verderop de kabel leveren een deel van de weg, maar het zit dicht bij de 253 V; een iets zonniger dag of een paar extra installaties en de omvormers vallen uit.\n\nVraag eerst of er metingen zijn. Dan welke knop het goedkoopst is: de transformator een stap lager (kan dat met de winteravond?), een extra kabel bij een geplande straatopening, of afspraken over teruglevering. En hoeveel woningen er nog panelen willen.',
+            text: 'Een straatkabel van 600 meter voedt aan het eind 30 woningen met zonnepanelen. Het netstation staat op 236 V.\n\nOp een zonnige middag stroomt er per fase 120 A terug. Over de hele lengte duwt die stroom de spanning tot zo’n 14 V omhoog.',
+            ask: 'Zit het eind van de kabel nog binnen de band, en wat vraag je de netbeheerder?',
+            reveal: 'Het eind komt op zo’n 250 V: 236 plus 14. In werkelijkheid iets minder, want niet alle woningen zitten helemaal aan het eind. Het valt nog binnen de band, maar 3 V onder de 253 V. Een iets zonniger dag of een paar nieuwe installaties, en de omvormers vallen uit.\n\nVraag eerst of er metingen zijn. Kies dan de goedkoopste maatregel die werkt: de transformator een stand lager (houdt de laatste woning op een winteravond dan genoeg over?), een extra kabel als de straat toch open gaat, of afspraken over teruglevering. En vraag hoeveel woningen er nog panelen willen.',
           },
           ask: ['r4', 'c0'],
         },
@@ -442,7 +449,7 @@ export default {
       said: 'Wat engineers zeggen: “Die streng zit niet vol op stroom, hij zit vol op spanning.”',
       recall: [
         {
-          q: 'Dezelfde stroom loopt door twee LS-kabels van hetzelfde type, een van 200 meter en een van 400 meter. Wat gebeurt er met de spanningsdaling?',
+          q: 'Dezelfde stroom loopt door twee straatkabels van hetzelfde type, een van 200 meter en een van 400 meter. Wat gebeurt er met de spanningsdaling?',
           options: [
             'Die blijft gelijk, want de stroom is gelijk',
             'Die wordt de helft op de langere kabel, want de stroom verdeelt zich',
@@ -450,40 +457,40 @@ export default {
             'Die verdwijnt, want de transformator corrigeert dat',
           ],
           answer: 'Die verdubbelt op de langere kabel: de weerstand groeit mee',
-          why: 'Spanningsdaling is stroom × weerstand, en de weerstand van een kabel groeit met de lengte. Twee keer zo lang geeft bij dezelfde stroom twee keer zoveel daling.',
+          why: 'Spanningsdaling is stroom maal weerstand, en de weerstand van een kabel groeit met de lengte. Twee keer zo lang geeft bij dezelfde stroom twee keer zoveel daling.',
         },
         {
-          q: 'Wat is de spanningsband voor klanten op LS in Nederland?',
+          q: 'Een bewoner aan het eind van een lange straat meet op een winteravond 212 V in zijn stopcontact en belt de netbeheerder. Wat zeg je?',
           options: [
-            '230 V ±5%, dus van 219 tot 242 V',
-            '230 V ±10%, dus van 207 tot 253 V',
-            '400 V ±10%, dus van 360 tot 440 V',
-            '230 V ±20%, dus van 184 tot 276 V',
+            'Dat is te laag: de spanning hoort op 230 V te staan',
+            'Dat mag: het valt binnen de band van 207 tot 253 V',
+            'Dat is te laag: onder 220 V is het een storing in de kabel',
+            'Dat mag: tot 184 V valt het binnen de band',
           ],
-          answer: '230 V ±10%, dus van 207 tot 253 V',
-          why: 'De Systeemcode legt, in lijn met EN 50160, 230 V plus of min 10% vast, voor 95% van de tienminutengemiddelden in een week.',
+          answer: 'Dat mag: het valt binnen de band van 207 tot 253 V',
+          why: 'De spanningsband is 230 V met 10% speling, dus 207 tot 253 V. Aan het eind van een lange kabel op een winteravond is 212 V laag, maar toegestaan.',
         },
         {
-          q: 'Waarom loopt een lange plattelandskabel met veel zonnepanelen vaak eerst tegen de spanning aan en niet tegen de stroom?',
+          q: 'Een lange plattelandskabel met veel zonnepanelen raakt op zonnige middagen zijn grens, terwijl hij nog lang niet te warm wordt. Waarom?',
           options: [
-            'Het spanningsverschil groeit met de lengte, ook bij lage stroom',
-            'Zonnepanelen leveren gelijkstroom, die de kabel veel sneller opwarmt',
-            'Plattelandskabels zijn van ijzer, met een veel hogere stroomgrens',
+            'Het spanningsverschil groeit met de lengte, ook bij weinig stroom',
+            'Zonnepanelen leveren gelijkstroom, die de kabel sneller opwarmt',
+            'Plattelandskabels hebben een hogere stroomgrens dan stadskabels',
             'Omvormers trekken in de zomer extra stroom uit het net',
           ],
-          answer: 'Het spanningsverschil groeit met de lengte, ook bij lage stroom',
-          why: 'Spanningsverschil is stroom × weerstand, en de weerstand groeit met de lengte. Een lange kabel raakt de 253 V dus al bij een bescheiden stroom.',
+          answer: 'Het spanningsverschil groeit met de lengte, ook bij weinig stroom',
+          why: 'Het spanningsverschil is stroom maal weerstand, en de weerstand groeit met de lengte. Een lange kabel raakt de 253 V dus al bij een bescheiden stroom, ver voordat hij te warm wordt.',
         },
         {
-          q: 'Welke maatregel helpt tegen spanningsstijging zonder dat er gegraven hoeft te worden?',
+          q: 'Een straatkabel komt op zonnige middagen boven 253 V. Welke maatregel helpt zonder dat de stoep open moet?',
           options: [
             'Een extra kabel naast de oude in de stoep leggen',
-            'De hoofdzekeringen van alle woningen verzwaren',
-            'De transformator een aftakstap lager zetten',
+            'De hoofdzekeringen van de woningen verzwaren',
+            'De transformator een stand lager zetten',
             'Een groter netstation op dezelfde plek bouwen',
           ],
-          answer: 'De transformator een aftakstap lager zetten',
-          why: 'Dat verlaagt de spanning voor de hele kabel, mits de winteravond het nog toelaat. Kabels en stations vragen graafwerk; zwaardere zekeringen doen niets aan de spanning.',
+          answer: 'De transformator een stand lager zetten',
+          why: 'De aftakschakelaar zet de spanning voor de hele kabel lager, mits de winteravond het nog toelaat. Een kabel en een station vragen graafwerk; zwaardere zekeringen doen niets aan de spanning.',
         },
         {
           q: 'In een dorp vallen omvormers uit aan het eind van lange kabels. Zet de stappen op een verstandige volgorde.',
@@ -491,17 +498,17 @@ export default {
           items: [
             'Vraag of de klachten aan het eind van lange kabels zitten',
             'Haal spanningsmetingen per kabel op',
-            'Kies de goedkoopste knop die werkt',
+            'Kies de goedkoopste maatregel die werkt',
             'Controleer of de winteravond nog binnen de band blijft',
           ],
-          why: 'Zoek eerst uit of het een spanningsprobleem is, meet het dan, kies de goedkoopste knop en controleer dat de oplossing geen nieuw probleem op een winteravond geeft.',
+          why: 'Zoek eerst uit of het een spanningsprobleem is, meet het dan, kies de goedkoopste maatregel en controleer dat die geen nieuw probleem op een winteravond geeft.',
         },
         {
-          q: 'Op een zonnige middag leveren zonnedaken terug via een lange LS-kabel. Welke dingen duwen de spanning aan het eind verder omhoog? Kies alle juiste antwoorden.',
+          q: 'Op een zonnige middag leveren zonnedaken terug via een lange straatkabel. Welke dingen duwen de spanning aan het eind verder omhoog? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Meer daken op de kabel die tegelijk terugleveren', 'Woningen op de kabel die ’s middags meer eigen stroom gebruiken', 'Een extra kabel naast de oude', 'Een transformator een aftakstap hoger gezet', 'Een langere kabel naar de laatste woning'],
-          answers: ['Meer daken op de kabel die tegelijk terugleveren', 'Een transformator een aftakstap hoger gezet', 'Een langere kabel naar de laatste woning'],
-          why: 'Meer teruglevering, een hogere aftakstand en een langere kabel laten het eind stijgen. Woningen die hun eigen stroom gebruiken, leveren minder terug, en een extra kabel verlaagt de weerstand.',
+          options: ['Meer daken op de kabel die tegelijk terugleveren', 'Woningen op de kabel die ’s middags meer eigen stroom gebruiken', 'Een extra kabel naast de oude', 'Een transformator die een stand hoger staat', 'Een langere kabel naar de laatste woning'],
+          answers: ['Meer daken op de kabel die tegelijk terugleveren', 'Een transformator die een stand hoger staat', 'Een langere kabel naar de laatste woning'],
+          why: 'Meer teruglevering is meer stroom, een hogere stand laat de stijging hoger beginnen en een langere kabel heeft meer weerstand. Woningen die hun eigen stroom gebruiken, leveren minder terug, en een extra kabel verlaagt de weerstand.',
         },
       ],
       practice: [
@@ -516,7 +523,7 @@ export default {
           ],
           answer: 'Zit deze kabel vol op stroom of op spanning?',
           close: 'Hebben we spanningsmetingen per kabel?',
-          why: 'Eerst moet duidelijk zijn welke grens bereikt wordt, stroom of spanning. Metingen zijn de volgende stap, als je weet wat je meet.',
+          why: 'Eerst moet duidelijk zijn welke grens bereikt wordt, stroom of spanning, want de oplossingen verschillen. Metingen zijn de volgende stap, als je weet wat je meet.',
         },
         {
           q: 'Maak de zin af.',
@@ -524,13 +531,13 @@ export default {
           text: 'Spanningsdaling is stroom maal ___.',
           accept: ['weerstand'],
           choices: ['weerstand', 'spanning', 'vermogen', 'frequentie'],
-          why: 'Spanningsdaling = stroom × weerstand.',
+          why: 'Spanningsdaling = stroom × weerstand: meer stroom of een langere kabel geeft meer daling.',
         },
       ],
       situation: {
-        scene: 'Je zit bij Enexis in een overleg over klachten uit een dorp in Drenthe: veel omvormers vallen op zonnige dagen uit. Een teamleider stelt voor alle LS-kabels in het dorp te verzwaren, “want ze zitten vol”.',
+        scene: 'Je zit bij netbeheerder Enexis in een overleg over klachten uit een dorp in Drenthe: veel omvormers vallen op zonnige dagen uit. Een teamleider stelt voor alle straatkabels in het dorp te verzwaren, “want ze zitten vol”.',
         ask: 'Wat vraag je?',
-        model: 'Vol op stroom of op spanning? Als de klachten vooral aan het eind van lange kabels zitten, is het waarschijnlijk spanningsstijging, en dan zijn er goedkopere knoppen dan graven: de transformator een stap lager, of een regelbare transformator. Zijn er spanningsmetingen per kabel of meldingen uit slimme meters, en hoe ziet de winteravond eruit als we de spanning verlagen?',
+        model: 'Vol op stroom of op spanning? Als de klachten vooral aan het eind van lange kabels zitten, is het waarschijnlijk spanningsstijging, en dan zijn er goedkopere maatregelen dan graven: de transformator een stand lager, of een regelbare transformator die dat zelf doet. Zijn er spanningsmetingen per kabel of meldingen uit slimme meters, en hoe ziet de winteravond eruit als we de spanning verlagen?',
         rubric: [
           'Maakt onderscheid tussen een stroomgrens en een spanningsgrens',
           'Noemt een optie zonder graafwerk, zoals de aftakschakelaar',
@@ -545,11 +552,11 @@ export default {
         },
         {
           term: 'Spanningsdaling',
-          def: 'Het spanningsverlies over een kabel als er stroom naar de klant loopt: stroom × weerstand.',
+          def: 'Het spanningsverlies langs een kabel als er stroom naar de klant loopt: stroom × weerstand.',
         },
         {
           term: 'Spanningsband',
-          def: 'Het toegestane bereik bij de klant: 230 V ±10% op LS, dus 207 tot 253 V.',
+          def: 'De marge waarbinnen de spanning bij de klant moet blijven: 230 V ±10%, dus 207 tot 253 V.',
         },
         {
           term: 'Spanningsstijging',
@@ -557,7 +564,11 @@ export default {
         },
         {
           term: 'Blindvermogen',
-          def: 'Vermogen dat heen en weer gaat om magnetische velden op te bouwen, in kvar; het doet geen werk maar belast de kabels.',
+          def: 'Stroom die heen en weer pendelt zonder energie te leveren, in kvar; belast de kabels, maar kan de spanning ook wat omlaag drukken.',
+        },
+        {
+          term: 'Aftakschakelaar',
+          def: 'Schakelaar op een transformator met een paar standen; elke stand zet de spanning een paar procent hoger of lager.',
         },
       ],
     },
@@ -583,7 +594,8 @@ export default {
           id: 'quarter',
           title: 'Kwartierwaarden',
           teach: [
-            'Een netbeheerder meet belasting meestal als kwartierwaarden (quarter-hour values): het gemiddelde vermogen per kwartier, 35.040 per jaar (4 × 8.760). In onderstations en grote netstations doen vaste meters dat. Slimme meters bij woningen geven ook kwartierwaarden, maar die mag de netbeheerder voor netbeheer alleen beperkt gebruiken, vaak opgeteld per straat, vanwege de privacy.\n\nUit zo’n reeks haal je meer dan de piek: wanneer valt hij, hoe lang duurt hij, en hoe vaak komt hij terug.',
+            'Een netbeheerder meet de belasting van een station meestal per kwartier: het gemiddelde vermogen over vijftien minuten, een kwartierwaarde (quarter-hour value). Een jaar heeft er 35.040. In onderstations, de grote stations die een hele stad of regio voeden, en in grote netstations doen vaste meters dat.\n\nSlimme meters bij woningen geven ook kwartierwaarden. Vanwege de privacy mag de netbeheerder die maar beperkt gebruiken, vaak alleen opgeteld per straat.',
+            'Waarom zo’n reeks meer zegt dan de piek: je ziet wanneer de piek valt, hoe lang hij duurt en hoe vaak hij terugkomt. Een station dat één koude avond per jaar even te vol zit, heeft een ander probleem dan een station dat elke werkdag om 18:00 uur te vol zit.',
           ],
           ask: ['r0'],
         },
@@ -591,7 +603,8 @@ export default {
           id: 'curve',
           title: 'De belastingduurkromme',
           teach: [
-            'De belastingduurkromme (load duration curve) zet alle kwartieren van een jaar op volgorde, van hoogste naar laagste belasting. Links staat de piek, rechts het dal. Teken je de grens van het station erin, dan zie je meteen hoeveel uur je erboven zit, en met hoeveel.\n\nBij veel stations is de kromme links heel steil: de hoogste paar procent van de uren ligt flink boven de rest. Daar zit de ruimte voor flexibiliteit, zoals in de les over netcongestie.',
+            'Een belastingduurkromme (load duration curve) maak je zo: zet alle kwartierwaarden van een jaar op volgorde, van hoogste naar laagste belasting, en teken ze als één lijn. Links staat het drukste kwartier, rechts het rustigste. Wanneer iets gebeurde, zie je niet meer; wel hoe vaak elke belasting voorkwam.\n\nTeken de grens van het station er als liggende lijn in. Waar de kromme boven die lijn zit, zat het station te vol. Zo zie je in één beeld hoeveel uur, en hoe ver.',
+            'Bij veel stations loopt de kromme links heel steil: een paar procent van de uren ligt flink boven de rest. Voor een Lean-consultant is dat een Pareto-verhaal: een klein deel van de tijd veroorzaakt het probleem.\n\nDaar zit ook de kans. Zijn het maar een paar uur, dan helpt soms flexibiliteit, kortweg flex: klanten die tegen betaling hun verbruik in die uren verschuiven of beperken. Dat kan sneller dan jaren wachten op een zwaarder station.',
           ],
           ask: ['r2', 'r4'],
         },
@@ -599,7 +612,8 @@ export default {
           id: 'numbers',
           title: 'Uren en energie boven de grens',
           teach: [
-            'Twee getallen tellen. De overschrijdingsduur (exceedance duration): hoeveel uur per jaar boven de grens. En de energie boven de grens, in MWh: hoeveel stroom er in die uren verschoven of beperkt moet worden. Een station dat gemiddeld 2 MW boven zijn grens zit gedurende 100 uur, vraagt hooguit zo’n 200 MWh flex per jaar, weinig vergeleken met wat het station jaarlijks transporteert.\n\nOok de vorm telt: korte middagpieken van zon zijn iets anders dan lange winteravonden met warmtepompen.',
+            'Twee getallen vertellen hoe groot het probleem is. De overschrijdingsduur (exceedance duration): hoeveel uur per jaar de belasting boven de grens zit. En de energie boven de grens, in MWh (duizend kWh): hoeveel stroom er in die uren verschoven of beperkt moet worden.\n\nEen voorbeeld. Een station zit 100 uur per jaar boven zijn grens, gemiddeld 2 MW erboven. Dan moet er hooguit zo’n 200 MWh per jaar schuiven: weinig, vergeleken met wat het station in een jaar doorgeeft.',
+            'Ook de vorm telt. Korte middagpieken van zonnepanelen vragen iets anders dan lange winteravonden met warmtepompen. Een batterij die twee uur volhoudt, vangt een middagpiek op, maar geen avond van zes uur.',
           ],
           ask: ['r1'],
         },
@@ -607,13 +621,14 @@ export default {
           id: 'traps',
           title: 'Valkuilen in de data',
           teach: [
-            'Meetdata hebben valkuilen. Een zachte winter onderschat de piek; daarom rekenen planners met een temperatuurcorrectie naar een koude referentiedag. Een omschakeling na een storing zet tijdelijk extra klanten op een station en geeft een valse piek. Ontbrekende kwartieren of een verkeerd ingestelde meter maken de kromme onbetrouwbaar.\n\nEn gemeten is niet hetzelfde als toegezegd: klanten die hun gecontracteerde capaciteit nog niet gebruiken, tellen later wel mee.',
+            'Meetdata kunnen je op vier manieren misleiden.\n\nEen zachte winter. Warmtepompen draaien dan minder, dus de piek lijkt lager dan in een koude winter. Planners rekenen de metingen daarom om naar een koude referentiedag: temperatuurcorrectie.\n\nEen storing. Valt een buurstation uit, dan voedt de netbeheerder die klanten tijdelijk via jouw station. Dat geeft een week met een piek die normaal niet bestaat.',
+            'Gaten in de data. Ontbrekende kwartieren of een verkeerd ingestelde meter maken de kromme onbetrouwbaar.\n\nBeloofd, maar nog niet gebruikt. Sommige klanten hebben al capaciteit toegezegd gekregen, maar gebruiken die nog niet, bijvoorbeeld een fabriek die nog wordt gebouwd. Ze staan niet in de meting, maar tellen straks wel mee.',
           ],
           example: {
             kind: 'faded',
-            text: 'Een onderstation van Stedin heeft een grens van 30 MW. In de kwartierwaarden van vorig jaar zitten 400 kwartieren boven de grens, zo’n 100 uur, gemiddeld 1,5 MW erboven. Daarvan vallen er 120 kwartieren (30 uur) in één week waarin een buurstation na een storing via dit station werd gevoed.',
+            text: 'Een onderstation van netbeheerder Stedin heeft een grens van 30 MW. Vorig jaar zat het 400 kwartieren boven die grens: zo’n 100 uur. Gemiddeld zat het 1,5 MW te hoog.\n\nVan die kwartieren vallen er 120 (30 uur) in één week. In die week viel een buurstation uit en voedde de netbeheerder die klanten via dit station.',
             ask: 'Zit het station structureel boven zijn grens, en wat vraag je daarna?',
-            reveal: 'Zonder die storingsweek blijven zo’n 70 uur over, ruwweg 105 MWh per jaar boven de grens. Dat is weinig: een paar klanten die in die uren schuiven, lossen het voor nu op.\n\nVraag daarna: was de winter zacht, dus hoe ziet het eruit na temperatuurcorrectie? En hoeveel toegezegde capaciteit wordt nog niet gebruikt? Dan weet je of het probleem volgend jaar 70 uur is of 300.',
+            reveal: 'Zonder die storingsweek blijven zo’n 70 uur over, ruwweg 105 MWh per jaar boven de grens. Dat is weinig: als een paar klanten in die uren hun verbruik verschuiven, is het voor nu opgelost.\n\nVraag daarna: was de winter zacht, en hoe ziet het eruit na temperatuurcorrectie? En hoeveel toegezegde capaciteit wordt nog niet gebruikt? Dan weet je of het probleem volgend jaar 70 uur is of 300.',
           },
           ask: ['r3', 'r5'],
         },
@@ -621,7 +636,8 @@ export default {
           id: 'future',
           title: 'Verleden en scenario’s',
           teach: [
-            'Experts discussiëren hoeveel je op historische data kunt bouwen als het gebruik zo snel verandert: de piek van vorig jaar zegt weinig over een wijk die nu warmtepompen krijgt. Daarom combineren planners metingen met scenario’s (zie Netplanning en de energietransitie).\n\nVoor een Lean-consultant is de kromme een Pareto-verhaal: een klein deel van de tijd bepaalt het probleem. Een scherpe vraag: “Laat me de duurkromme met de grens erin zien, gecorrigeerd voor temperatuur en schakelacties.”',
+            'Metingen vertellen hoe het vorig jaar was. Maar het gebruik verandert snel: de piek van vorig jaar zegt weinig over een wijk die volgend jaar warmtepompen krijgt. Experts zijn het oneens over hoeveel je dan nog op de metingen kunt bouwen.\n\nDaarom combineren planners metingen met scenario’s: een paar uitgewerkte verwachtingen, bijvoorbeeld snel, gemiddeld en langzaam, voor hoeveel warmtepompen, auto’s en zonnepanelen erbij komen. De meting is het startpunt; het scenario zegt wat erbij komt.',
+            'Een scherpe vraag aan een planner: “Laat me de duurkromme zien met de grens erin, gecorrigeerd voor temperatuur en storingen. En welk scenario zit er bovenop?”',
           ],
           ask: ['r6'],
         },
@@ -629,7 +645,7 @@ export default {
       said: 'Wat engineers zeggen: “Haal die storingsweek eruit, dan zit hij nog zeventig uur boven de grens.”',
       recall: [
         {
-          q: 'Wat voegt het aantal kwartieren boven de grens toe aan de piek van een station?',
+          q: 'Een planner noemt alleen de piek van een station. Jij vraagt ook hoeveel kwartieren het boven zijn grens zat. Wat voegt dat getal toe?',
           options: [
             'Het zegt hoe oud de transformatoren van het station zijn',
             'Het zegt hoe lang het station per jaar boven zijn grens zit',
@@ -651,26 +667,26 @@ export default {
           why: 'De energie boven de grens is het aantal uren boven de grens maal hoever je erboven zit. Een paar honderd MWh is klein naast de duizenden MWh die het station per jaar transporteert.',
         },
         {
-          q: 'Wat laat een belastingduurkromme zien?',
+          q: 'Een planner zet alle kwartierwaarden van vorig jaar op volgorde van hoog naar laag, tekent ze als één lijn en zet de grens erin. Wat lees je daar in één oogopslag af?',
           options: [
-            'Alle kwartieren van een jaar, van hoog naar laag',
-            'De belasting van één dag, uur voor uur op volgorde',
-            'Hoe oud elke kabel is, gesorteerd op leeftijd',
-            'Hoe de piek van een station in tien jaar groeide',
+            'Hoeveel uur het station te vol zat, en hoe ver',
+            'Op welke dag van de week de piek meestal valt',
+            'Hoe oud de kabels van het station zijn',
+            'Hoe de piek van het station in tien jaar groeide',
           ],
-          answer: 'Alle kwartieren van een jaar, van hoog naar laag',
-          why: 'Door te sorteren zie je in één beeld hoeveel uur het station boven een grens zit, en met hoeveel.',
+          answer: 'Hoeveel uur het station te vol zat, en hoe ver',
+          why: 'Door te sorteren zie je hoeveel uur de belasting boven de grens zat, en met hoeveel. Wanneer het gebeurde, verdwijnt juist door het sorteren.',
         },
         {
           q: 'Na een storing werd een buurstation een week via jouw station gevoed. Wat doe je met die week als je de structurele piek bepaalt?',
           options: [
             'Laten staan, want een piek is een piek',
             'Markeren of apart houden als uitzondering',
-            'Verdubbelen, want storingen komen steeds vaker voor',
-            'Alleen die week gebruiken, want die toont het echte risico',
+            'Verdubbelen, want storingen komen vaker voor dan vroeger',
+            'Die week als basis nemen, want die toont het echte risico',
           ],
           answer: 'Markeren of apart houden als uitzondering',
-          why: 'De schakeltoestand was tijdelijk anders. Voor de structurele piek reken je met de normale toestand, en je houdt de storingsweek apart als stresstest.',
+          why: 'Het station voedde tijdelijk extra klanten. Voor de structurele piek reken je met de normale toestand, en je houdt de storingsweek apart als stresstest.',
         },
         {
           q: 'Zet de stappen op volgorde om te zien hoeveel een station boven zijn grens zit.',
@@ -679,16 +695,16 @@ export default {
             'Haal de kwartierwaarden van een jaar op',
             'Sorteer ze van hoog naar laag',
             'Teken de grens van het station in de kromme',
-            'Lees de uren en MWh boven de grens af',
+            'Lees af hoeveel uur en hoe ver het erboven zit',
           ],
           why: 'De kromme wordt gebouwd uit de gesorteerde kwartieren. Met de grens erin lees je de uren en de energie erboven af.',
         },
         {
           q: 'Welke dingen kunnen een belastingduurkromme misleidend maken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De piek die links in de kromme staat', 'Een zachte winter die de echte piek verbergt', 'Een omschakeling na een storing die een week extra klanten op het station zet', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Het sorteren van de waarden van hoog naar laag', 'Klanten die hun gecontracteerde capaciteit nog niet gebruiken'],
-          answers: ['Een zachte winter die de echte piek verbergt', 'Een omschakeling na een storing die een week extra klanten op het station zet', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Klanten die hun gecontracteerde capaciteit nog niet gebruiken'],
-          why: 'Een zachte winter, omschakelingen, ontbrekende data en nog ongebruikte toegezegde capaciteit laten de gemeten kromme afwijken van de echte. Het sorteren en de piek links zijn gewoon hoe de kromme getekend wordt.',
+          options: ['De piek die links in de kromme staat', 'Een zachte winter die de echte piek verbergt', 'Een storing waardoor het station een week extra klanten voedt', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Het sorteren van de waarden van hoog naar laag', 'Klanten die hun toegezegde capaciteit nog niet gebruiken'],
+          answers: ['Een zachte winter die de echte piek verbergt', 'Een storing waardoor het station een week extra klanten voedt', 'Ontbrekende kwartieren of een verkeerd ingestelde meter', 'Klanten die hun toegezegde capaciteit nog niet gebruiken'],
+          why: 'Een zachte winter, een storing, ontbrekende data en nog ongebruikte toegezegde capaciteit laten de gemeten kromme afwijken van de echte. Het sorteren en de piek links zijn gewoon hoe de kromme getekend wordt.',
         },
         {
           q: 'Een wijk krijgt volgend jaar warmtepompen. Een planner wil de verzwaring baseren op de piek van vorig jaar. Wat is het beste antwoord?',
@@ -705,12 +721,12 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je zit bij Liander. Een planner laat één getal zien: “Onderstation Noord zat vorig jaar op 104%.” Het voorstel is een verzwaring van zeven jaar, en tot die tijd een wachtrij.',
+        scene: 'Je zit bij netbeheerder Liander. Een planner laat één getal zien: “Onderstation Noord zat vorig jaar op 104%.” Het voorstel is een verzwaring die zeven jaar duurt, en tot die tijd een wachtrij voor nieuwe klanten.',
         ask: 'Wat vraag je?',
-        model: 'Hoeveel uur zat het station boven de 100%, en met hoeveel MWh? Mogen we de duurkromme zien, gecorrigeerd voor temperatuur en voor omschakelingen na storingen? Als het om tientallen uren gaat, kunnen een paar flexibele klanten de wachtrij misschien korter maken terwijl de verzwaring loopt. En hoeveel toegezegde capaciteit zit er nog niet in de meting?',
+        model: 'Hoeveel uur zat het station boven de 100%, en hoeveel MWh was dat? Mogen we de duurkromme zien, gecorrigeerd voor temperatuur en voor storingen? Als het om tientallen uren gaat, kunnen een paar flexibele klanten de wachtrij misschien korter maken terwijl de verzwaring loopt. En hoeveel toegezegde capaciteit zit er nog niet in de meting?',
         rubric: [
           'Vraagt naar uren en energie boven de grens, niet alleen de piek',
-          'Vraagt om correctie voor temperatuur en schakeltoestand',
+          'Vraagt om correctie voor temperatuur en storingen',
           'Koppelt het beeld aan flex en aan toegezegde capaciteit',
         ],
       },

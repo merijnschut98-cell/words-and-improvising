@@ -1303,8 +1303,8 @@ export default {
       en: 'From Working knowledge on, you work with capacity and simultaneity. You see why many small users do not peak at the same time, and why heat pumps and cars change that. Once you finish, you can explain what a sunny day does to a street and what simultaneity describes.',
     },
     3: {
-      nl: 'Nu je Gevorderd opent, volg je de spanning langs de kabel. Je ziet hoe daling en stijging groeien met lengte en teruglevering, en let op de toegestane band. Dan kun je beslissen of een kabel vol zit op stroom of op spanning, en welke knop past.',
-      en: 'As you step into Advanced, you follow the voltage along the cable. You see how drop and rise grow with length and feed-in, and watch the allowed band. Then you can decide whether a cable is full on current or on voltage, and which lever fits.',
+      nl: 'Nu je Gevorderd opent, volg je de spanning langs de kabel. Je ziet hoe daling en stijging groeien met lengte en teruglevering, en let op de toegestane band. Dan kun je beslissen of een kabel vol zit op stroom of op spanning, en welke maatregel past.',
+      en: 'As you step into Advanced, you follow the voltage along the cable. You see how drop and rise grow with length and feed-in, and watch the allowed band. Then you can decide whether a cable is full on current or on voltage, and which fix fits.',
     },
     4: {
       nl: 'Op Expert leest een senior meetdata. Het gaat om de belastingduurkromme en om hoe lang en hoe ver een station zijn grens overschrijdt. Straks kun je wegen wat meetgegevens zeggen over hoe groot een probleem werkelijk is.',

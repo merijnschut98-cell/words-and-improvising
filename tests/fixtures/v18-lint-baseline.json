@@ -84,9 +84,9 @@
   "eng.process": {},
   "eng.fluids": {},
   "eng.gridbasics": {
-    "absolute": 28,
-    "definition": 8,
-    "shortstem": 8,
+    "absolute": 19,
+    "definition": 4,
+    "shortstem": 4,
     "offtopic": 11
   },
   "eng.transformers": {
