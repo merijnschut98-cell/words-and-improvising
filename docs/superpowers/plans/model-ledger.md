@@ -535,3 +535,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Review 'Snap ik niet' andon (storage, sync) | opus | 33 | - | - | approved after fixes: taps lost on ids with underscores, cap tie order, two simpler texts corrected |
 | 2026-12-12 | Security review AI ask backend | opus | 42 | 8 min | 228k | safe behind kill switch after fixes: errors that cost money now count, worst-case bound, pending expiry, UTC cap month, scoped revoke, delete rules, no account link in usage |
 | 2026-12-12 | Build AI ask client control | sonnet | 31 | 6 min | 184k | built on ask-client; held until deploy (Merijn: tomorrow) |
+| 2026-12-12 | Speaking items: bankless test rows, module drills + coming topics, speak reviews in dueFor | sonnet | 39 | 7 min | 158k | done |
+| 2026-12-12 | Review speaking items | sonnet | 15 | - | - | approved after fix: speak home reviews row now starts the due course questions |
