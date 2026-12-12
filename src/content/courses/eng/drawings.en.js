@@ -425,7 +425,7 @@ export default {
             'A weld is metal in a corner: the drawing must say where it sits and how big. An arrow points to the joint, and the solid or dashed line the symbol sits on picks the side.',
           ],
           simpler: [
-            'Think of a treasure map with an arrow to the spot and a cross on it. The arrow line points to the joint. The symbol says which weld it is, and which side of the reference line it sits on tells which side of the joint the weld goes.',
+            'Think of a teacher who points a stick at a spot on the blackboard, with a note beside it saying what to do there. The arrow line is the stick, pointing at the joint. The symbol is the note: which weld it is, and its side of the reference line tells which side of the joint.',
           ],
           ask: ['r3', 'c0', 'c1'],
         },
@@ -499,12 +499,12 @@ export default {
         {
           q: 'A tapped hole for M8 is drilled at Ø6.8 on the drawing, thinner than the thread. Why?',
           options: [
-            'The thread is cut into the wall of the hole; with a Ø8 hole there would be nothing left to cut a thread from',
-            'The drill wears while tapping, which makes the hole larger afterwards',
+            'The thread is cut into the wall, so the hole must be thinner than the thread',
+            'The drill wears while tapping, so the hole ends up larger than drawn',
             'A thinner hole makes the bolt jam, and that makes the joint stronger',
             'A thinner hole is needed because fine thread is smaller than coarse thread',
           ],
-          answer: 'The thread is cut into the wall of the hole; with a Ø8 hole there would be nothing left to cut a thread from',
+          answer: 'The thread is cut into the wall, so the hole must be thinner than the thread',
           why: 'A tap cuts the thread into the material around the hole. The drill therefore makes a core hole smaller than the nominal diameter, so material is left for the thread flanks.',
         },
       ],
@@ -576,7 +576,7 @@ export default {
             'The person who asks for a change is not the one who decides. A request is first assessed for what it costs and touches, and only then approved. That way there is one released version at any moment.',
           ],
           simpler: [
-            'Think of a renovation of your house. You first file an application, the council assesses it, and only with a permit may the builder start. A drawing change goes the same way: first a request, then an approval, and only after that the new drawing applies.',
+            'Think of a request for a new laptop at work. You file it, your manager checks what it costs and whether it is needed, and only with approval may you buy. A drawing change goes the same way: first a request, then assessment and approval, and only after that the new drawing applies.',
           ],
           ask: ['r4'],
         },
@@ -606,7 +606,7 @@ export default {
             'The first part shows whether the whole chain works: drawing, program and tooling. So you measure it completely and number each characteristic. After a small change the rest is the same, so you measure only the difference.',
           ],
           simpler: [
-            'Think of a train ticket on your phone that already holds the details, so the gates can read it without anyone retyping anything. If you also have a paper ticket with a different time on it, you have to know which ticket counts.',
+            'Think of a parcel with a barcode that the scanner at the depot reads, so nobody has to retype the address. If the parcel also carries a handwritten label with a different address, you have to know which one counts.',
             'Think of a printer looking at the first proof of a book. All pages are checked and ticked off. If later only a chapter has been rewritten, only that chapter has to be checked again.',
           ],
           ask: ['r2', 'c0'],
@@ -659,19 +659,24 @@ export default {
         {
           q: 'You want a CMM program to read the requirements straight from the 3D file, without retyping. What must that file contain?',
           options: [
-            'PMI: tolerances and notes carried in the model itself',
-            'A 2D print attached to the file',
+            'PMI: tolerances and notes in the model itself',
+            'A 2D print attached to the file as a PDF',
             'The approved ECN and the revision table',
             'The ballooned drawing of the first parts',
           ],
-          answer: 'PMI: tolerances and notes carried in the model itself',
+          answer: 'PMI: tolerances and notes in the model itself',
           why: 'Product and manufacturing information is the tolerancing and notes stored in the model itself.',
         },
         {
-          q: 'A change makes a part that no longer fits where the old one went. What does it need, by the common rule?',
-          options: ['A new revision letter', 'A new effectivity date, same number', 'A delta FAI instead of a new number', 'A new part number'],
-          answer: 'A new part number',
-          why: 'Non-interchangeable parts get a new number so old and new cannot be mixed in stock.',
+          q: 'A drawing in the PDM system is in the state “in review”. May the shop floor build from it?',
+          options: [
+            'Yes, once the reviewer has looked at the drawing',
+            'Yes, but only on the shop floor for prototypes',
+            'Only when the drawing change is a small one',
+            'No: only released drawings belong on the floor',
+          ],
+          answer: 'No: only released drawings belong on the floor',
+          why: 'A drawing in review can still change before it is approved. Only a released drawing has been checked and approved, so only that one belongs on the floor.',
         },
         {
           q: 'Put the steps of a drawing change in order.',
@@ -818,26 +823,26 @@ export default {
           why: 'Within a class the allowed deviation grows with the size: for class m it is ±0.2 for 20 mm and ±0.5 for 200 mm. A dimension without its own tolerance is therefore not unlimited.',
         },
         {
-          q: 'Four holes are chain dimensioned, each step 25 ±0.05. In the worst case, what does that do to the tolerance on the last hole’s position from the edge?',
+          q: 'A shaft is dimensioned as a chain of four steps, each ±0.05, and the overall length is not dimensioned itself. How far can the overall length be off in the worst case?',
           options: [
-            'It stays ±0.05, as the steps are toleranced on their own',
-            'It is larger than ±0.05, since the steps add up',
-            'It shrinks, as the tolerances of the steps partly cancel out',
+            'No more than ±0.05, the tolerance of one step',
+            'More than ±0.05, as the tolerances of the steps add up',
+            'Less than ±0.05, as the tolerances of the steps partly cancel out',
             'It is set by the general tolerance in the title block',
           ],
-          answer: 'It is larger than ±0.05, since the steps add up',
-          why: 'In a chain the tolerance of every step adds up: four steps of ±0.05 put the last hole at ±0.2 worst case. From a baseline each hole keeps its own ±0.05.',
+          answer: 'More than ±0.05, as the tolerances of the steps add up',
+          why: 'Each step brings its own deviation, so in the worst case they add up: four steps of ±0.05 give ±0.2 on the total. Dimensioned from one edge, each position keeps only its own tolerance.',
         },
         {
-          q: 'What is the main reason to dimension holes from one baseline instead of in a chain?',
+          q: 'Holes are all dimensioned from one edge. The designer changes the position of hole 3. What happens to hole 4?',
           options: [
-            'It needs fewer numbers on the drawing',
-            'The holes get drilled more accurately',
-            'Each tolerance stays on its own, not adding up',
-            'It is required by ISO 2768 for all holes',
+            'It moves with hole 3, because it is measured from it',
+            'Its tolerance becomes wider, because hole 3 changed',
+            'Nothing: it is measured from the edge, so only hole 3 moves',
+            'It must first be dimensioned again from hole 3',
           ],
-          answer: 'Each tolerance stays on its own, not adding up',
-          why: 'From a baseline, every dimension carries only its own tolerance.',
+          answer: 'Nothing: it is measured from the edge, so only hole 3 moves',
+          why: 'From one edge every position is its own dimension, so changing one leaves the others where they are. In a chain, all later holes would shift with it.',
         },
         {
           q: 'A drawing says “Ø20 H7”. What does the capital H tell you?',
@@ -849,14 +854,14 @@ export default {
           q: 'A dimension appears twice on the drawing, with two different values. What is the best first step?',
           kind: 'best',
           options: [
-            'Ask the drawing office which dimension is functional and which value is right',
+            'Ask the drawing office which value is right',
             'Use the wider of the two values',
             'Measure on the print and pick a value yourself',
             'Take the average of the two values',
           ],
-          answer: 'Ask the drawing office which dimension is functional and which value is right',
+          answer: 'Ask the drawing office which value is right',
           close: 'Use the wider of the two values',
-          why: 'A dimension given twice with two values is a drawing error. Only the drawing office knows which value the function needs; picking one yourself is guessing, even if you take the wider one.',
+          why: 'A dimension given twice with two values is a drawing error. Only the drawing office knows which dimension is functional and which value is right; picking one yourself is guessing, even if you take the wider one.',
         },
       ],
       practice: [
@@ -930,7 +935,7 @@ export default {
             'A part is only fixed when all six movements are gone. Three points put it on a surface, two points against an edge, one point against a second edge. A different order lets it sit differently.',
           ],
           simpler: [
-            'Think of a book you slide into the corner of a cupboard. Begin by laying it on the shelf, then push it against one wall and after that against the other. Only then does it sit fixed. Reverse the order and it sits differently.',
+            'Think of laying a tile that is not perfectly square in the corner of a floor. Lay it flat on the floor, press it against one wall, then against the other. Swap the two walls and the tile ends up a hair differently, because neither the tile nor the corner is perfect.',
           ],
           ask: ['r1'],
         },
@@ -1362,10 +1367,10 @@ export default {
         {
           q: 'A bent pin is rejected by a go ring gauge and accepted by a micrometer. Which rule does the ring gauge apply?',
           options: [
-            'The rule that size and form are independent',
+            'The independency rule: size and form are judged separately',
             'The envelope requirement: the whole pin must fit within its largest size',
-            'The rule that the pin is measured in the free state',
-            'The rule that the pin’s deviation may go to one side',
+            'The free-state rule: size and form are measured without clamping force',
+            'The unilateral rule: the deviation of the pin lies on one side of the size',
           ],
           answer: 'The envelope requirement: the whole pin must fit within its largest size',
           why: 'A go ring gauge is a ring at the largest allowed size: the whole pin must pass through. That is the envelope. A micrometer measures only the local size, so it does not see the bend.',
@@ -1407,11 +1412,11 @@ export default {
           q: 'A drawing names no standard for its tolerances in the title block. What usually happens?',
           options: [
             'An ISO standard applies automatically, because it is the worldwide basis',
-            'The customer decides per order which standard applies',
-            'Supplier and customer each assume their own rules, and that is where the dispute starts',
-            'The general tolerance in the title block replaces the standard',
+            'The customer decides per order which standard applies to the delivery',
+            'Each side assumes its own rules, and that is where the dispute starts',
+            'The general tolerance in the title block replaces the missing standard',
           ],
-          answer: 'Supplier and customer each assume their own rules, and that is where the dispute starts',
+          answer: 'Each side assumes its own rules, and that is where the dispute starts',
           why: 'Without a named standard both sides read the drawing with their own default rules. That gives two verdicts on the same part.',
         },
       ],
@@ -1699,7 +1704,7 @@ export default {
             'A process interlock may sometimes fail without anyone getting hurt, a safety function may not. That is why it gets its own device and a reliability level, and you never remove it with a wire bridge.',
           ],
           simpler: [
-            'Think of the door lock of a washing machine. The lock keeps the drum still while the door is open, otherwise your hand could get in. That lock is not a program step but a protection of its own. A safety function stands apart from the normal control in the same way.',
+            'Think of a train. The driver controls the speed to keep to the timetable. The automatic brake that stops the train at a red signal is separate: it protects people and does not depend on the driver. A safety function stands apart from the normal control in the same way.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1727,7 +1732,7 @@ export default {
             'People defeat a protection that gets in the way of their work. A stricter rule only moves that around, while a design that keeps the protection out of the way removes the reason.',
           ],
           simpler: [
-            'Think of a gap in a hedge that people walk through because the fence is a long way round. A sign forbidding it helps little. A gate where people actually walk does help. The same goes for protections that get in the way of the work.',
+            'Think of a gap in a hedge that people walk through because the way round is long. A sign forbidding it helps little. A gate where people actually walk does help. The same goes for protections that get in the way of the work.',
           ],
           example: {
             kind: 'worked',
@@ -1739,17 +1744,17 @@ export default {
       said: 'What engineers say: “Sure, we can skip that wait step, it’s just a process interlock. But the light curtain’s on the safety PLC, nobody touches that without a risk assessment.”',
       recall: [
         {
-          q: 'A change saves 3 seconds on a 28-second cycle, and the machine runs a whole shift. What is the best way to judge whether it pays off?',
+          q: 'Skipping a wait step on a line would save 2 seconds on a 20-second cycle, and the line runs all day. What is the best way to judge whether it is worth it?',
           kind: 'best',
           options: [
-            'Ask the operators whether the machine feels faster',
-            'Look at the gain per cycle in percent',
-            'Count the extra cycles over a shift and weigh them against the risk of the change',
-            'Wait for the next overhaul of the machine',
+            'Ask the operators whether the line feels faster than before',
+            'Look at the gain per cycle in percent, as a share of the cycle',
+            'Count the extra cycles per day and weigh them against what the step protects',
+            'Wait for the next overhaul and decide then, when the line stops anyway',
           ],
-          answer: 'Count the extra cycles over a shift and weigh them against the risk of the change',
-          close: 'Look at the gain per cycle in percent',
-          why: 'A small gain per cycle adds up over a whole shift, so count the cycles. But you weigh that gain against what the changed step protects.',
+          answer: 'Count the extra cycles per day and weigh them against what the step protects',
+          close: 'Look at the gain per cycle in percent, as a share of the cycle',
+          why: 'A small gain per cycle adds up over a whole day, so count the cycles. But you weigh that gain against what the skipped step protects.',
         },
         {
           q: 'Which of these is a safety function rather than a process interlock?',
@@ -1888,7 +1893,7 @@ export default {
             'Contact numbers tell the type. A normally open contact (NO) closes when actuated; its terminals end in 3-4, such as 13-14. A normally closed contact (NC) opens; it ends in 1-2, such as 11-12. A coil is A1-A2; main contacts 1-2, 3-4, 5-6; the overload relay’s NC is 95-96.\n\nUnder each coil a small table, the cross-reference, says on which page and column each of its contacts is drawn: /5.3 is page 5, column 3.',
           ],
           why: [
-            'The digit after the dash says how a contact reacts: ending in 3-4 it closes when actuated, ending in 1-2 it opens. So you read the behaviour without the symbol, even in a cross-reference.',
+            'The last digits of the terminal numbers say how a contact reacts: ending in 3-4 it closes when actuated, ending in 1-2 it opens. So you read the behaviour without the symbol, even in a cross-reference.',
           ],
           simpler: [
             'Think of an alarm loop along the windows. While the loop is closed, current flows and it stays quiet. If the wire is cut, the alarm sounds. That is a break contact: closed at rest, open when actuated. A doorbell works the other way round, like a make contact.',
@@ -1905,7 +1910,7 @@ export default {
             'The own contact in parallel with start takes over from the button once the coil pulls in: the coil keeps itself on. Stop is an NC contact, so a broken wire stops the machine instead of leaving it on.',
           ],
           simpler: [
-            'Think of a garage door with a remote. You press the button briefly and the door keeps opening, even after you let go, because a switch of its own keeps the motor on. The coil holds itself on in the same way with a contact of its own.',
+            'Think of the button at a pedestrian crossing. You press it briefly and the waiting light stays on after you let go, because the circuit keeps itself switched on. The coil holds itself on in the same way, with a contact of its own.',
           ],
           ask: ['r2', 'r0', 'c1'],
         },
@@ -1935,12 +1940,12 @@ export default {
         {
           q: 'A contactor with a 24 V coil sometimes does not pull in. The electrician measures 19 V at the coil terminals. What is the right conclusion?',
           options: [
-            'The coil is faulty, because a good coil measures the full 24 V',
-            'This is normal: the contactor needs just half of the coil voltage',
+            'The coil is faulty, because a good coil measures the full 24 V at its terminals',
+            'This is normal: the contactor needs just half of the coil voltage to pull in',
             'The stop button in the control circuit is open, so the coil is dead',
-            'The coil voltage is too low to guarantee closing: look for the voltage drop in the control circuit',
+            'The coil voltage is too low for reliable closing: look for a voltage drop',
           ],
-          answer: 'The coil voltage is too low to guarantee closing: look for the voltage drop in the control circuit',
+          answer: 'The coil voltage is too low for reliable closing: look for a voltage drop',
           why: 'A contactor needs a minimum coil voltage for enough force against the spring. Below that limit it pulls in unreliably, so 19 V on a 24 V coil is a signal to look for the voltage drop.',
         },
         {
@@ -1977,7 +1982,7 @@ export default {
             'A wiring diagram: it shows the real wires and terminals',
             'A circuit diagram: it shows with symbols how the wires work together',
             'A layout: it shows where the terminals and wires sit in the cabinet',
-            'A diagram of the power circuit with the supply cable to the terminals',
+            'A parts list: it gives the devices with their order numbers',
           ],
           answer: 'A wiring diagram: it shows the real wires and terminals',
           why: 'Each kind of diagram answers its own question: how it works (circuit diagram), the real wires and terminals (wiring diagram) and the place in the cabinet (layout).',
@@ -2041,15 +2046,15 @@ export default {
       title: 'Trips and safety functions on the drawings',
       pre: [
         {
-          q: 'Why do designers often use three transmitters with 2oo3 voting (two out of three must agree) for one trip?',
+          q: 'A trip on a tank has not operated once in three years. Why is that no proof that it still works?',
           options: [
-            'To make the trip act a lot faster on demand',
-            'Because the law requires three transmitters per trip',
-            'Fewer false trips, still safe if one fails',
-            'To save on the yearly proof testing of the trip',
+            'A trip is designed for a single operation, so it may be used up',
+            'The law requires a trip to operate at least once a year',
+            'A dead sensor or a stuck valve stays hidden until the trip is needed',
+            'Without trips, the alarm settings of the tank are probably wrong',
           ],
-          answer: 'Fewer false trips, still safe if one fails',
-          why: 'One faulty transmitter can neither cause a trip on its own nor block a real one.',
+          answer: 'A dead sensor or a stuck valve stays hidden until the trip is needed',
+          why: 'A trip waits silently, so a failed sensor or a stuck valve shows only when it is called on. A periodic proof test finds those hidden failures before the plant needs the trip.',
         },
       ],
       parts: [
@@ -2113,7 +2118,7 @@ export default {
           id: 'failure',
           title: 'How trips fail',
           teach: [
-            'Failure modes: a trip bypassed for start-up and forgotten; false trips that teach operators to bypass; a trip setpoint changed in the DCS without review; a C&E matrix not updated after a change, so it no longer matches the logic.\n\nA bypass is extra dangerous here, because it switches a trip off. A sharp question: which trips are bypassed right now, since when, and is the C&E matrix as-built?',
+            'Failure modes: a trip bypassed for start-up and forgotten; false trips that teach operators to bypass; a trip setpoint changed in the DCS without review; a C&E matrix not updated after a change, so it no longer matches the logic.\n\nA bypass is extra dangerous here, because it switches a trip off.\n\nAny change to a trip goes through management of change (MOC): a formal review before it goes live. A sharp question: which trips are bypassed right now, since when, and is the C&E matrix as-built?',
           ],
           why: [
             'A trip rarely fails through technology, more often through what changes around it: a bypass, a trip setpoint or a matrix that was not updated. That is why every change goes through a review and the drawing stays as-built.',
@@ -2135,12 +2140,12 @@ export default {
         {
           q: 'A safety function must go from SIL 1 to SIL 2. What does that mean for the risk the function must remove?',
           options: [
-            'The function must remove the risk faster: the response time gets shorter',
-            'The operator gets more time to limit the risk before the function acts',
-            'The function gets an extra valve, because it then needs two valves',
-            'The risk the function must remove becomes a factor 10 larger, so the probability of failure on demand must be smaller',
+            'The function must act faster, so its response time has to get shorter and shorter',
+            'The operator gets more time to limit the risk before the function has to act',
+            'The function needs a second valve, because a higher level adds one more valve',
+            'It must remove ten times more risk, so it may fail on demand ten times less often',
           ],
-          answer: 'The risk the function must remove becomes a factor 10 larger, so the probability of failure on demand must be smaller',
+          answer: 'It must remove ten times more risk, so it may fail on demand ten times less often',
           why: 'The SIL follows from the risk reduction needed: 1 divided by the probability of failure on demand. A higher SIL therefore needs a smaller failure probability, for example with better sensors, extra redundancy or more testing.',
         },
         {
@@ -2179,12 +2184,12 @@ export default {
         {
           q: 'An operator does not respond to a high-level alarm. Which layer steps in next?',
           options: [
-            'The basic control in the DCS steps in again',
-            'The safety instrumented system with its own sensors, logic and valve',
-            'The safety valve (PSV) as mechanical relief',
-            'A second alarm for another operator',
+            'The basic control in the DCS, working on its own again',
+            'The safety instrumented system, with its own sensors and valve',
+            'The safety valve (PSV), as the mechanical last resort',
+            'A second alarm that goes to another operator',
           ],
-          answer: 'The safety instrumented system with its own sensors, logic and valve',
+          answer: 'The safety instrumented system, with its own sensors and valve',
           why: 'The layers step in in order: control, alarm with an operator, the SIS, then mechanical relief. The SIS is the first layer that does not depend on a person.',
         },
       ],
@@ -2462,7 +2467,7 @@ export default {
             'P needs some error to give output, so a lasting error remains. I adds up the error over time and keeps pushing until it is zero, but too much I overshoots.',
           ],
           simpler: [
-            'Think of the float in a cistern. The float valve only closes when the water is almost at level, so a small shortfall remains. A patient hand that turns the valve further shut until the shortfall is gone does what I does.',
+            'Think of the float in a cistern. The float valve closes only when the water is almost at level, so while water is being used a small shortfall remains. A patient hand that keeps opening the valve a little further until the shortfall is gone does what I does.',
           ],
           ask: ['r1'],
         },
@@ -2549,12 +2554,12 @@ export default {
         {
           q: 'Why do many industrial loops run as PI, with D off?',
           options: [
-            'D removes the lasting error, which does not occur in these loops',
-            'D works in these loops in manual but not in automatic',
-            'D reacts to how fast the error changes and so amplifies noise on the measurement',
+            'D removes the lasting error, and these loops do not have such an error',
+            'D works in these loops in manual but not in automatic mode',
+            'D reacts to the speed of change, so it amplifies measurement noise',
             'D makes these loops overshoot, and operators do not want that',
           ],
-          answer: 'D reacts to how fast the error changes and so amplifies noise on the measurement',
+          answer: 'D reacts to the speed of change, so it amplifies measurement noise',
           why: 'D looks at the slope of the error. Noise on the measurement has a lot of slope, so D turns it into big output jumps. That makes a restless valve, and that is why D is often off.',
         },
         {
@@ -2656,7 +2661,7 @@ export default {
             'The controller takes over from the process behaviour: a larger λ gives less gain and so a slower, calmer loop. That way you decide how fast the loop settles, without overshoot.',
           ],
           simpler: [
-            'Think of a walk with a group. You choose the pace at which you want to arrive. A calm pace needs less effort per step and gives less chance of stumbling. With lambda tuning you likewise choose how fast the loop should be and the rest follows.',
+            'Think of heating a pan of milk. You choose how fast it should get hot. On low heat it takes longer but hardly boils over; on high heat it is quick but needs watching. With lambda tuning you likewise choose how fast the loop settles, and the rest follows.',
           ],
           ask: ['r1'],
         },
@@ -2684,7 +2689,7 @@ export default {
             'Brands write the same setting differently: band or gain, minutes or seconds. If you copy the number without the unit, the loop gets a gain or time far from the intended one.',
           ],
           simpler: [
-            'Think of a foreign instruction with a temperature in Fahrenheit. If you read the number as Celsius, it ends up far too cold. The same number means something different in another unit, also on a controller of another brand.',
+            'Think of a recipe from abroad with an oven temperature in Fahrenheit. Read the number as Celsius and the oven ends up far too hot. The same number means something else in another unit, also on a controller from another brand.',
           ],
           ask: ['r2'],
         },
@@ -2714,12 +2719,12 @@ export default {
         {
           q: 'Why do you do a bump test with the loop in manual and not in automatic?',
           options: [
-            'In automatic the output may not be changed',
-            'In manual the PV measurement is more accurate than in automatic',
-            'In automatic a bump test takes too long for the operators',
-            'In automatic the controller corrects along, so you do not see the process react cleanly',
+            'In automatic the output cannot be changed by hand during a test',
+            'In manual the PV measurement is more accurate than in automatic mode',
+            'In automatic a bump test takes too long for the operators on shift',
+            'In automatic the controller corrects along and hides the process reaction',
           ],
-          answer: 'In automatic the controller corrects along, so you do not see the process react cleanly',
+          answer: 'In automatic the controller corrects along and hides the process reaction',
           why: 'A bump test measures how the process itself reacts to an output step. If the controller corrects along, you measure a mix of process and controller, and gain and times are wrong.',
         },
         {
@@ -2736,12 +2741,12 @@ export default {
         {
           q: 'Someone copies the settings of a controller from one DCS brand into another, without converting. What can go wrong?',
           options: [
-            'One brand works with a gain and the other with a proportional band, so the same number means something different',
+            'One brand uses a gain, the other a proportional band, so the same number means something else',
             'The controller does not take over the settings because the brands do not work together',
-            'The dead time of the process changes because the DCS brand is different',
-            'The sensor measures a different process value because the brand is different',
+            'The dead time of the process changes because the new DCS brand reacts differently',
+            'The sensor measures a different process value because the DCS brand is different',
           ],
-          answer: 'One brand works with a gain and the other with a proportional band, so the same number means something different',
+          answer: 'One brand uses a gain, the other a proportional band, so the same number means something else',
           why: 'One brand writes the setting as a gain, another as a proportional band, and times in minutes, seconds or repeats per minute. The same number then gives a very different loop.',
         },
         {
@@ -2895,7 +2900,7 @@ export default {
             'A loop is not a one-off repair: valves wear and products change. What keeps working is a number somebody reviews monthly, an owner and planned valve work.',
           ],
           simpler: [
-            'Think of a garage you tidy up thoroughly. After months everything lies everywhere again, unless somebody is in charge and there is a fixed place for everything. A loop improvement also only stays with an owner and a number somebody reviews.',
+            'Think of a shared kitchen that you clean thoroughly. After months it is a mess again, unless somebody is in charge and there is a fixed place for everything. A loop improvement also only stays with an owner and a number somebody reviews.',
           ],
           example: {
             kind: 'faded',
@@ -2911,12 +2916,12 @@ export default {
         {
           q: 'Why does a loop audit look at the share of time a loop is in normal mode?',
           options: [
-            'A loop in manual no longer controls, so the more often in manual, the less the loop contributes',
-            'A loop in normal mode uses more energy than a loop in manual',
-            'A loop in normal mode must be maintained more often than a loop in manual',
-            'A loop in normal mode is less safe than a loop in manual',
+            'In normal mode a loop is easier to tune than a loop in manual',
+            'A loop in manual usually means that its valve is oversized',
+            'The audit just wants to know how long the plant ran in normal mode',
+            'In manual the loop no longer corrects anything, so it contributes less',
           ],
-          answer: 'A loop in manual no longer controls, so the more often in manual, the less the loop contributes',
+          answer: 'In manual the loop no longer corrects anything, so it contributes less',
           why: 'In manual the controller no longer corrects and the operator holds the valve position. A loop often in manual therefore leaves disturbances unguarded, and that shows in this number.',
         },
         {

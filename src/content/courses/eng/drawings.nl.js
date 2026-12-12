@@ -159,7 +159,7 @@ export default {
           'Kijkt naar het systeem voor documentbeheer (document control), niet naar schuld',
         ],
       },
-      sayIt: 'Leg een nieuwe operator in 60 seconden uit hoe hij controleert of een tekening de juiste is en waar hij de belangrijkste informatie vindt.',
+      sayIt: 'Leg een nieuwe operator in 60 seconden uit hoe je controleert of een tekening de juiste is en waar je de belangrijkste informatie vindt.',
       terms: [
         { term: 'Doorsnede', def: 'Aanzicht van een denkbeeldige snede door het onderdeel, met arcering op het doorgesneden materiaal.' },
         { term: 'Stempel', def: 'Vak rechtsonder met tekeningnummer, materiaal, schaal, toleranties en revisie.' },
@@ -300,12 +300,12 @@ export default {
         {
           q: 'Een ontwerper hergebruikt na een wijziging positienummer 4 voor een ander onderdeel. Wat is het risico?',
           options: [
-            'Oude orders, kits en notities waarin positie 4 staat, wijzen nu naar het verkeerde onderdeel',
+            'Oude orders, kits en notities met positie 4 wijzen nu naar het verkeerde onderdeel',
             'De tekening wordt automatisch ongeldig verklaard in het PDM-systeem',
             'Het ERP-systeem weigert de nieuwe stuklijst, omdat het nummer al bestaat',
             'Er gebeurt niets, want een positienummer is een nummer op de tekening zelf',
           ],
-          answer: 'Oude orders, kits en notities waarin positie 4 staat, wijzen nu naar het verkeerde onderdeel',
+          answer: 'Oude orders, kits en notities met positie 4 wijzen nu naar het verkeerde onderdeel',
           why: 'Een positienummer is een verwijzing die ook buiten de tekening leeft, in orders en kits. Krijgt het een ander onderdeel, dan wijst elke oude verwijzing naar het verkeerde deel.',
         },
       ],
@@ -426,7 +426,7 @@ export default {
             'Een las is metaal in een hoek: de tekening moet zeggen waar het zit en hoe groot. Een pijl wijst naar de naad, en of het symbool op de doorgetrokken of de streeplijn staat, kiest de kant van de naad.',
           ],
           simpler: [
-            'Denk aan een schatkaart met een pijl naar de plek en een kruisje erop. De pijllijn wijst naar de naad. Het symbool zegt welke las het is, en op welke kant van de referentielijn het staat, zegt aan welke kant van de naad de las komt.',
+            'Denk aan een lerares die met een stok naar een plek op het bord wijst, met een briefje ernaast dat zegt wat daar moet gebeuren. De pijllijn is de stok en wijst naar de naad. Het symbool is het briefje: welke las het is, en aan welke kant van de referentielijn het staat, zegt aan welke kant van de naad.',
           ],
           ask: ['r3', 'c0', 'c1'],
         },
@@ -500,12 +500,12 @@ export default {
         {
           q: 'Een tapgat voor M8 wordt op de tekening geboord met Ø6,8, dunner dan de draad. Waarom?',
           options: [
-            'De draad wordt in de wand van het gat gesneden; bij een gat van Ø8 bleef er niets over om draad van te maken',
-            'De boor slijt tijdens het tappen af, waardoor het gat daarna groter wordt',
+            'De draad wordt in de wand gesneden, dus het gat moet dunner zijn dan de draad',
+            'De boor slijt tijdens het tappen, dus het gat wordt groter dan getekend',
             'Een dunner gat laat de bout vastlopen, en dat maakt de verbinding sterker',
             'Een dunner gat is nodig omdat fijne draad kleiner is dan grove draad',
           ],
-          answer: 'De draad wordt in de wand van het gat gesneden; bij een gat van Ø8 bleef er niets over om draad van te maken',
+          answer: 'De draad wordt in de wand gesneden, dus het gat moet dunner zijn dan de draad',
           why: 'Een tap snijdt de draad in het materiaal rond het gat. De boor maakt daarom een kern die kleiner is dan de nominale diameter, zodat er materiaal overblijft voor de draadflanken.',
         },
       ],
@@ -577,7 +577,7 @@ export default {
             'Wie een wijziging vraagt, is niet degene die beslist. Een verzoek wordt eerst beoordeeld op wat het kost en raakt, en pas daarna goedgekeurd. Zo is er op elk moment één vrijgegeven versie.',
           ],
           simpler: [
-            'Denk aan een verbouwing aan je huis. Je dient eerst een aanvraag in, de gemeente beoordeelt die, en pas met een vergunning mag de aannemer beginnen. Zo gaat een tekeningwijziging ook: eerst een verzoek, dan een goedkeuring, en pas daarna geldt de nieuwe tekening.',
+            'Denk aan een aanvraag voor een nieuwe laptop op je werk. Je dient hem in, je leidinggevende beoordeelt wat het kost en of het nodig is, en pas na goedkeuring mag je kopen. Zo gaat een tekeningwijziging ook: eerst een verzoek, dan beoordeling en goedkeuring, en pas daarna geldt de nieuwe tekening.',
           ],
           ask: ['r4'],
         },
@@ -607,7 +607,7 @@ export default {
             'Het eerste deel toont of de hele keten werkt: tekening, programma en gereedschap. Daarom meet je het volledig en nummer je elk kenmerk. Na een kleine wijziging is de rest gelijk, dus meet je alleen het verschil.',
           ],
           simpler: [
-            'Denk aan een treinkaartje op je telefoon dat de gegevens al bevat, zodat de poortjes het kunnen lezen zonder dat iemand iets overtypt. Heb je ook een papieren kaartje met een andere tijd erop, dan moet je weten welk kaartje geldt.',
+            'Denk aan een pakket met een streepjescode die de scanner in het depot inleest, zodat niemand het adres hoeft over te typen. Zit er ook een handgeschreven etiket op met een ander adres, dan moet je weten welk adres geldt.',
             'Denk aan een drukker die de eerste proefdruk van een boek bekijkt. Alle pagina’s worden nagelopen en afgevinkt. Is er later alleen een hoofdstuk herschreven, dan hoeft alleen dat hoofdstuk opnieuw nagelopen te worden.',
           ],
           ask: ['r2', 'c0'],
@@ -666,18 +666,18 @@ export default {
             'De geballonde tekening van de eerste delen',
           ],
           answer: 'PMI: maten, toleranties en opmerkingen in het model zelf',
-          why: 'Product and manufacturing information is de maatvoering en de opmerkingen die in het model zelf zijn opgeslagen.',
+          why: 'PMI (product and manufacturing information) is de maatvoering en de opmerkingen die in het model zelf zijn opgeslagen.',
         },
         {
-          q: 'Na een wijziging past een deel niet meer waar het oude zat. Wat heeft het volgens de gangbare regel nodig?',
+          q: 'Een tekening in het PDM-systeem heeft de status “in review”. Mag de vloer daarop bouwen?',
           options: [
-            'Een nieuwe revisieletter',
-            'Een nieuw ingangsmoment, het nummer blijft',
-            'Een delta-FAI in plaats van een nieuw nummer',
-            'Een nieuw artikelnummer',
+            'Ja, zodra de beoordelaar de tekening bekeken heeft',
+            'Ja, maar alleen op de vloer voor prototypes',
+            'Alleen als de tekening een kleine wijziging betreft',
+            'Nee: alleen vrijgegeven tekeningen horen op de vloer',
           ],
-          answer: 'Een nieuw artikelnummer',
-          why: 'Niet-uitwisselbare delen krijgen een nieuw nummer, zodat oud en nieuw niet gemengd raken in het magazijn.',
+          answer: 'Nee: alleen vrijgegeven tekeningen horen op de vloer',
+          why: 'Een tekening in review kan nog veranderen voordat hij goedgekeurd is. Alleen een vrijgegeven tekening is gecontroleerd en goedgekeurd, dus alleen die hoort op de vloer.',
         },
         {
           q: 'Zet de stappen van een tekeningwijziging op volgorde.',
@@ -824,26 +824,26 @@ export default {
           why: 'Binnen een klasse groeit de toegestane afwijking met de maat: bij klasse m is dat ±0,2 voor 20 mm en ±0,5 voor 200 mm. Een maat zonder eigen tolerantie is dus niet onbegrensd.',
         },
         {
-          q: 'Vier gaten staan in een ketting, elke stap 25 ±0,05. Wat doet dat in het slechtste geval met de tolerantie op de positie van het laatste gat vanaf de rand?',
+          q: 'Een as is in een ketting van vier stappen gemaatvoerd, elk ±0,05, en de totale lengte staat er zelf niet bij. Hoe ver kan de totale lengte in het slechtste geval ernaast zitten?',
           options: [
-            'Ze blijft ±0,05, want de stappen zijn los van elkaar getolereerd',
-            'Ze is groter dan ±0,05, omdat de stappen oplopen',
-            'Ze wordt kleiner, omdat de stappen elkaar deels opheffen',
-            'Ze volgt uit de algemene tolerantie in het tekeninghoofd',
+            'Hooguit ±0,05, de tolerantie van één stap',
+            'Meer dan ±0,05, omdat de toleranties van de stappen oplopen',
+            'Minder dan ±0,05, omdat de toleranties van de stappen elkaar deels opheffen',
+            'Die volgt uit de algemene tolerantie in de stempel',
           ],
-          answer: 'Ze is groter dan ±0,05, omdat de stappen oplopen',
-          why: 'In een ketting lopen de toleranties van alle stappen op: vier stappen van ±0,05 geven bij het laatste gat ±0,2 worst case. Vanaf een basis houdt elk gat zijn eigen ±0,05.',
+          answer: 'Meer dan ±0,05, omdat de toleranties van de stappen oplopen',
+          why: 'Elke stap brengt een eigen afwijking mee, dus in het slechtste geval lopen ze op: vier stappen van ±0,05 geven ±0,2 op het totaal. Vanaf één rand houdt elke plek alleen zijn eigen tolerantie.',
         },
         {
-          q: 'Wat is de belangrijkste reden om gaten vanaf één basis te maatvoeren in plaats van in een ketting?',
+          q: 'Alle gaten zijn gemaatvoerd vanaf één rand. De ontwerper verandert de plek van gat 3. Wat gebeurt er met gat 4?',
           options: [
-            'Er zijn minder getallen op de tekening nodig',
-            'De gaten worden nauwkeuriger geboord',
-            'Elke tolerantie blijft los, telt niet op',
-            'ISO 2768 eist het voor alle gaten',
+            'Het schuift mee met gat 3, omdat het daar vandaan gemeten wordt',
+            'De tolerantie wordt ruimer, omdat gat 3 veranderd is',
+            'Niets: het wordt vanaf de rand gemeten, dus alleen gat 3 verplaatst',
+            'Het moet eerst opnieuw vanaf gat 3 gemaatvoerd worden',
           ],
-          answer: 'Elke tolerantie blijft los, telt niet op',
-          why: 'Vanaf één basis draagt elke maat alleen zijn eigen tolerantie.',
+          answer: 'Niets: het wordt vanaf de rand gemeten, dus alleen gat 3 verplaatst',
+          why: 'Vanaf één rand is elke plek een eigen maat, dus verandert er één, dan blijven de andere liggen. In een ketting zouden alle latere gaten meeschuiven.',
         },
         {
           q: 'Op een tekening staat “Ø20 H7”. Wat zegt de hoofdletter H?',
@@ -855,14 +855,14 @@ export default {
           q: 'Een maat staat twee keer op de tekening, met twee verschillende waarden. Wat is de beste eerste stap?',
           kind: 'best',
           options: [
-            'De tekenkamer vragen welke maat functioneel is en welke waarde klopt',
+            'De tekenkamer vragen welke waarde klopt',
             'De ruimste van de twee waarden aanhouden',
             'Op de print meten en zelf een waarde kiezen',
             'Het gemiddelde van de twee waarden nemen',
           ],
-          answer: 'De tekenkamer vragen welke maat functioneel is en welke waarde klopt',
+          answer: 'De tekenkamer vragen welke waarde klopt',
           close: 'De ruimste van de twee waarden aanhouden',
-          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke waarde de functie bedoelt; zelf kiezen is gokken, ook als je de ruimste neemt.',
+          why: 'Een dubbele maat met twee waarden is een tekenfout. Alleen de tekenkamer weet welke maat functioneel is en welke waarde klopt; zelf kiezen is gokken, ook als je de ruimste neemt.',
         },
       ],
       practice: [
@@ -936,7 +936,7 @@ export default {
             'Een onderdeel ligt pas vast als alle zes bewegingen weg zijn. Drie punten leggen het op een vlak, twee punten tegen een rand, een punt tegen een tweede rand. Een andere volgorde laat het anders liggen.',
           ],
           simpler: [
-            'Denk aan een boek dat je in de hoek van een kast schuift. Begin met het neerleggen op de plank, duw het dan tegen de ene wand en daarna tegen de andere. Pas dan ligt het vast. Draai je de volgorde om, dan ligt het anders.',
+            'Denk aan een tegel die niet perfect vierkant is en die je in de hoek van een vloer legt. Leg de tegel plat op de vloer, druk hem tegen de ene muur en dan tegen de andere. Wissel je de twee muren om, dan ligt de tegel een fractie anders, omdat de tegel en de hoek niet perfect zijn.',
           ],
           ask: ['r1'],
         },
@@ -1368,10 +1368,10 @@ export default {
         {
           q: 'Een kromme pen wordt door een gaat-ring afgekeurd en door een micrometer goedgekeurd. Welke regel past de gaat-ring toe?',
           options: [
-            'De regel dat maat en vorm los van elkaar staan',
+            'De onafhankelijkheidsregel: maat en vorm worden los van elkaar beoordeeld',
             'De enveloppe-eis: de hele pen moet binnen zijn grootste maat passen',
-            'De regel dat de pen in vrije toestand gemeten wordt',
-            'De regel dat de afwijking van de pen naar een kant mag',
+            'De vrije-toestandsregel: maat en vorm worden zonder klemkracht gemeten',
+            'De eenzijdige regel: de afwijking van de pen ligt aan één kant van de maat',
           ],
           answer: 'De enveloppe-eis: de hele pen moet binnen zijn grootste maat passen',
           why: 'Een gaat-ring is een ring op de grootste toegestane maat: de hele pen moet erdoor. Dat is de enveloppe. Een micrometer meet alleen de lokale maat, dus de kromming ziet hij niet.',
@@ -1413,11 +1413,11 @@ export default {
           q: 'Een tekening noemt in de stempel geen norm voor zijn toleranties. Wat gebeurt er meestal?',
           options: [
             'Een ISO-norm geldt automatisch, want die is wereldwijd de basis',
-            'De klant beslist per bestelling welke norm geldt',
-            'Leverancier en klant gaan elk uit van hun eigen regels, en daar begint het geschil',
-            'De algemene tolerantie in de stempel vervangt de norm',
+            'De klant beslist per bestelling welke norm voor de levering geldt',
+            'Elke partij gaat uit van de eigen regels, en daar begint het geschil',
+            'De algemene tolerantie in de stempel vervangt de ontbrekende norm',
           ],
-          answer: 'Leverancier en klant gaan elk uit van hun eigen regels, en daar begint het geschil',
+          answer: 'Elke partij gaat uit van de eigen regels, en daar begint het geschil',
           why: 'Zonder genoemde norm lezen beide partijen de tekening met hun eigen standaardregels. Dat levert twee oordelen over hetzelfde onderdeel.',
         },
       ],
@@ -1548,7 +1548,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Tank T-101 is een grote opslagtank. Op de zijkant zit LT 101, een niveautransmitter. Een stippellijn loopt naar LIC 101, een rondje in een vierkant: de niveauregelaar in het DCS. Nog een stippellijn loopt naar LV 101, een regelklep in de uitlaat.\n\nLezing: de regelaar houdt het niveau op setpoint, de streefwaarde, door de uitlaat open of dicht te sturen. LAH 101, een hoog-niveaualarm, waarschuwt de operator bij een hoog niveau.\n\nLos daarvan is LSHH 102, op 95%, is bedraad om inlaatklep XV 103 te sluiten: een onafhankelijke veiligheidsfunctie, geen onderdeel van de normale regeling.',
+            text: 'Tank T-101 is een grote opslagtank. Op de zijkant zit LT 101, een niveautransmitter. Een stippellijn loopt naar LIC 101, een rondje in een vierkant: de niveauregelaar in het DCS. Nog een stippellijn loopt naar LV 101, een regelklep in de uitlaat.\n\nLezing: de regelaar houdt het niveau op setpoint, de streefwaarde, door de uitlaat open of dicht te sturen. LAH 101, een hoog-niveaualarm, waarschuwt de operator bij een hoog niveau.\n\nLos daarvan is LSHH 102, op 95%, bedraad om inlaatklep XV 103 te sluiten: een onafhankelijke veiligheidsfunctie, geen onderdeel van de normale regeling.',
           },
           ask: ['r0'],
         },
@@ -1705,7 +1705,7 @@ export default {
             'Een procesinterlock mag soms falen zonder dat iemand gewond raakt, een veiligheidsfunctie niet. Daarom krijgt die een eigen apparaat en een betrouwbaarheidsniveau, en haal je hem nooit weg met een draadje.',
           ],
           simpler: [
-            'Denk aan het deurslot van een wasmachine. Het slot houdt de trommel stil zolang de deur openstaat, anders zou je hand erin kunnen komen. Dat slot is geen programmastap maar een eigen beveiliging. Zo staat een veiligheidsfunctie los van de gewone regeling.',
+            'Denk aan een trein. De machinist regelt de snelheid om op tijd te rijden. De automatische rem die de trein bij een rood sein stopt, staat daar los van: die beschermt mensen en hangt niet af van de machinist. Een veiligheidsfunctie staat op dezelfde manier los van de gewone regeling.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1733,7 +1733,7 @@ export default {
             'Mensen omzeilen een beveiliging die hun werk in de weg zit. Een strengere regel verplaatst dat alleen, terwijl een ontwerp dat de beveiliging niet in de weg laat zitten de reden wegneemt.',
           ],
           simpler: [
-            'Denk aan een gat in een haag waar mensen doorheen lopen omdat het hek ver omlopen is. Een bord dat het verbiedt helpt weinig. Een poort op de plek waar mensen lopen helpt wel. Zo gaat het met beveiligingen die het werk in de weg zitten.',
+            'Denk aan een gat in een haag waar mensen doorheen lopen omdat het pad eromheen lang is. Een bord dat het verbiedt helpt weinig. Een poort op de plek waar mensen lopen helpt wel. Zo gaat het met beveiligingen die het werk in de weg zitten.',
           ],
           example: {
             kind: 'worked',
@@ -1745,17 +1745,17 @@ export default {
       said: 'Wat engineers zeggen: “Die wachtstap kunnen we best overslaan, dat is gewoon een procesinterlock. Maar het lichtscherm hangt aan de veiligheids-PLC, daar komt niemand aan zonder risicobeoordeling.”',
       recall: [
         {
-          q: 'Een wijziging scheelt 3 seconden op een cyclus van 28 seconden, en de machine draait een hele ploeg. Wat is de beste manier om te beoordelen of dat loont?',
+          q: 'Een wachtstap overslaan op een lijn scheelt 2 seconden op een cyclus van 20 seconden, en de lijn draait de hele dag. Wat is de beste manier om te beoordelen of dat de moeite waard is?',
           kind: 'best',
           options: [
-            'Vraag de operators of de machine sneller aanvoelt',
-            'Kijk naar de winst per cyclus in procenten',
-            'Tel de extra cycli over een ploeg en weeg ze tegen het risico van de wijziging',
-            'Wacht tot de volgende revisie van de machine',
+            'Vraag de operators of de lijn sneller aanvoelt dan eerst',
+            'Kijk naar de winst per cyclus in procenten, als aandeel van de cyclus',
+            'Tel de extra cycli per dag en weeg ze tegen wat de stap beschermt',
+            'Wacht tot de volgende revisie en beslis dan, als de lijn toch stilstaat',
           ],
-          answer: 'Tel de extra cycli over een ploeg en weeg ze tegen het risico van de wijziging',
-          close: 'Kijk naar de winst per cyclus in procenten',
-          why: 'Een kleine winst per cyclus loopt op over een hele ploeg, dus tel de cycli. Maar die winst weeg je altijd tegen wat de gewijzigde stap beschermt.',
+          answer: 'Tel de extra cycli per dag en weeg ze tegen wat de stap beschermt',
+          close: 'Kijk naar de winst per cyclus in procenten, als aandeel van de cyclus',
+          why: 'Een kleine winst per cyclus loopt op over een hele dag, dus tel de cycli. Maar die winst weeg je tegen wat de overgeslagen stap beschermt.',
         },
         {
           q: 'Welke hiervan is een veiligheidsfunctie en geen procesinterlock?',
@@ -1894,7 +1894,7 @@ export default {
             'Contactnummers vertellen het type. Een maakcontact (normally open, NO) sluit als hij bediend wordt; zijn klemmen eindigen op 3-4, zoals 13-14. Een verbreekcontact (normally closed, NC) opent; hij eindigt op 1-2, zoals 11-12. Een spoel is A1-A2; hoofdcontacten 1-2, 3-4, 5-6; het verbreekcontact van het thermisch relais 95-96.\n\nOnder elke spoel zegt een tabelletje, de kruisverwijzing (cross-reference), op welke pagina en kolom elk van zijn contacten staat: /5.3 is pagina 5, kolom 3.',
           ],
           why: [
-            'Het cijfer achter het streepje zegt hoe een contact reageert: eindigt het op 3-4, dan sluit het bij bediening, eindigt het op 1-2, dan opent het. Zo lees je het gedrag zonder symbool, ook in een kruisverwijzing.',
+            'De laatste cijfers van de klemnummers zeggen hoe een contact reageert: eindigt het op 3-4, dan sluit het bij bediening, eindigt het op 1-2, dan opent het. Zo lees je het gedrag zonder symbool, ook in een kruisverwijzing.',
           ],
           simpler: [
             'Denk aan een alarmlus langs de ramen. Zolang de lus gesloten is, loopt er stroom en blijft het stil. Wordt de draad doorgeknipt, dan gaat het alarm. Zo is een verbreekcontact: in rust gesloten, bij bediening open. Een deurbel werkt andersom, zoals een maakcontact.',
@@ -1911,7 +1911,7 @@ export default {
             'Het eigen contact parallel aan start neemt de knop over zodra de spoel optrekt: de spoel houdt zichzelf aan. Stop is een verbreekcontact, zodat een gebroken draad de machine stopt in plaats van aan te laten.',
           ],
           simpler: [
-            'Denk aan een garagedeur met afstandsbediening. Je drukt kort op de knop en de deur gaat verder open, ook als je loslaat, omdat een eigen schakelaar de motor aan houdt. Zo houdt de spoel zichzelf vast met een eigen contact.',
+            'Denk aan de knop bij een zebrapad met verkeerslicht. Je drukt kort en het wachtlampje blijft branden ook als je loslaat, omdat het circuit zichzelf aan houdt. Zo houdt de spoel zichzelf vast met een eigen contact.',
           ],
           ask: ['r2', 'r0', 'c1'],
         },
@@ -1919,10 +1919,10 @@ export default {
           id: 'use',
           title: 'Het schema gebruiken',
           teach: [
-            'In de praktijk: klem X1:12 is klem 12 op klemmenstrook X1, dus de tekening zegt een elektricien precies waar hij moet meten. Jij leest; een daartoe aangewezen vakbekwaam persoon meet, volgens NEN 3140 (Veilig werken op de vloer en in het station).\n\nDe gebruikelijke fout is dezelfde als bij P&ID’s: de kast is aangepast en het schema in het deurvak niet. Een scherpe vraag: is het schema in deze kast de as-built revisie?',
+            'In de praktijk: klem X1:12 is klem 12 op klemmenstrook X1, dus de tekening zegt precies waar er gemeten moet worden. Jij leest; een daartoe aangewezen vakbekwaam persoon meet, volgens NEN 3140 (Veilig werken op de vloer en in het station).\n\nDe gebruikelijke fout is dezelfde als bij P&ID’s: de kast is aangepast en het schema in het deurvak niet. Een scherpe vraag: is het schema in deze kast de as-built revisie?',
           ],
           why: [
-            'Een schema vertelt een elektricien precies waar hij moet meten, maar alleen als het bij de kast past. Is de kast aangepast en het schema niet, dan meet je op de verkeerde plek.',
+            'Een schema vertelt precies waar er gemeten moet worden, maar alleen als het bij de kast past. Is de kast aangepast en het schema niet, dan meet je op de verkeerde plek.',
           ],
           simpler: [
             'Denk aan de stickers in een meterkast. Na een verbouwing zijn de groepen anders bedraad, maar de stickers zijn niet vervangen. Wie erop vertrouwt, schakelt de verkeerde groep uit. Een schema dat niet bij de kast past is net zo gevaarlijk.',
@@ -1941,12 +1941,12 @@ export default {
         {
           q: 'Een magneetschakelaar met een 24 V-spoel trekt soms niet op. Op de spoelklemmen meet de elektricien 19 V. Wat is de juiste conclusie?',
           options: [
-            'De spoel is defect, want een goede spoel meet de volle 24 V',
+            'De spoel is defect, want een goede spoel meet op de klemmen de volle 24 V',
             'Dit is normaal: de magneetschakelaar heeft maar de helft van de spoelspanning nodig',
             'De stopknop in de stuurkring is open, dus de spoel is spanningsloos',
-            'De spoelspanning is te laag om sluiten te garanderen: zoek de spanningsval in de stuurkring',
+            'De spoelspanning is te laag voor betrouwbaar sluiten: zoek de spanningsval',
           ],
-          answer: 'De spoelspanning is te laag om sluiten te garanderen: zoek de spanningsval in de stuurkring',
+          answer: 'De spoelspanning is te laag voor betrouwbaar sluiten: zoek de spanningsval',
           why: 'Een magneetschakelaar heeft een minimale spoelspanning nodig voor genoeg kracht tegen de veer. Onder die ondergrens trekt hij onbetrouwbaar op, dus 19 V op een 24 V-spoel is een signaal om de spanningsval te zoeken.',
         },
         {
@@ -1978,12 +1978,12 @@ export default {
           why: '“=” is functie, “+” is locatie, “−” is het product, volgens IEC 81346.',
         },
         {
-          q: 'Een elektricien zoekt in de kast naar de echte draden en klemmen die bij een fout horen. Welk schema heeft hij daarvoor nodig?',
+          q: 'Een elektricien zoekt in de kast naar de echte draden en klemmen die bij een fout horen. Welk schema heeft de elektricien daarvoor nodig?',
           options: [
             'Een aansluitschema: dat toont de echte draden en klemmen',
             'Een stroomloopschema: dat toont met symbolen hoe de draden samen werken',
             'Een kastindeling: die toont waar de klemmen en draden in de kast zitten',
-            'Een schema van de hoofdstroomkring met de voedingskabel naar de klemmen',
+            'Een stuklijst: die geeft de relais en schakelaars met hun bestelnummers',
           ],
           answer: 'Een aansluitschema: dat toont de echte draden en klemmen',
           why: 'Elk soort schema beantwoordt een eigen vraag: de werking (stroomloopschema), de echte draden en klemmen (aansluitschema) en de plek in de kast (kastindeling).',
@@ -2047,15 +2047,15 @@ export default {
       title: 'Beveiligingen en veiligheidsfuncties op de tekening',
       pre: [
         {
-          q: 'Waarom gebruiken ontwerpers voor één beveiliging vaak drie transmitters met 2oo3-stemming (twee van de drie moeten het eens zijn)?',
+          q: 'Een beveiliging op een tank heeft drie jaar lang niet één keer geschakeld. Waarom is dat geen bewijs dat hij nog werkt?',
           options: [
-            'Om de beveiliging veel sneller te laten ingrijpen',
-            'Omdat de wet drie transmitters per beveiliging eist',
-            'Minder valse trips, nog veilig als er één faalt',
-            'Om te besparen op de jaarlijkse functietest van de beveiliging',
+            'Een beveiliging is ontworpen voor één keer schakelen, dus hij kan op zijn',
+            'De wet eist dat een beveiliging minstens één keer per jaar schakelt',
+            'Een dode sensor of vastzittende klep blijft verborgen tot de beveiliging nodig is',
+            'Zonder trips staan de alarminstellingen van de tank waarschijnlijk fout',
           ],
-          answer: 'Minder valse trips, nog veilig als er één faalt',
-          why: 'Eén defecte transmitter kan in zijn eentje geen trip veroorzaken en ook geen echte trip tegenhouden.',
+          answer: 'Een dode sensor of vastzittende klep blijft verborgen tot de beveiliging nodig is',
+          why: 'Een beveiliging wacht stil, dus een uitgevallen sensor of een vastzittende klep blijkt pas als hij wordt aangesproken. Een periodieke functietest vindt die verborgen fouten voordat de fabriek de beveiliging nodig heeft.',
         },
       ],
       parts: [
@@ -2119,7 +2119,7 @@ export default {
           id: 'failure',
           title: 'Hoe beveiligingen falen',
           teach: [
-            'Faalwijzen: een beveiliging overbrugd voor het opstarten en vergeten; valse trips die operators leren te overbruggen; een tripwaarde in het DCS veranderd zonder review; een C&E-matrix die na een wijziging niet is bijgewerkt en niet meer klopt met de logica.\n\nEen overbrugging is hier extra gevaarlijk, want ze schakelt een beveiliging uit. Een scherpe vraag: welke beveiligingen staan nu in overbrugging, sinds wanneer, en is de C&E-matrix as-built?',
+            'Faalwijzen: een beveiliging overbrugd voor het opstarten en vergeten; valse trips die operators leren te overbruggen; een tripwaarde in het DCS veranderd zonder review; een C&E-matrix die na een wijziging niet is bijgewerkt en niet meer klopt met de logica.\n\nEen overbrugging is hier extra gevaarlijk, want ze schakelt een beveiliging uit.\n\nElke wijziging aan een beveiliging gaat door wijzigingsbeheer (management of change, MOC): een formele review voordat ze in bedrijf gaat. Een scherpe vraag: welke beveiligingen staan nu in overbrugging, sinds wanneer, en is de C&E-matrix as-built?',
           ],
           why: [
             'Een beveiliging faalt zelden door techniek, vaker door wat eromheen verandert: een overbrugging, een tripwaarde of een matrix die niet is bijgewerkt. Daarom gaat elke wijziging door een review en blijft de tekening as-built.',
@@ -2141,12 +2141,12 @@ export default {
         {
           q: 'Een veiligheidsfunctie moet van SIL 1 naar SIL 2. Wat betekent dat voor het risico dat de functie moet wegnemen?',
           options: [
-            'De functie moet het risico sneller wegnemen: de reactietijd wordt korter',
-            'De operator krijgt meer tijd om het risico te beperken voor de functie ingrijpt',
-            'De functie krijgt een extra klep, want de functie heeft dan twee kleppen nodig',
-            'Het risico dat de functie moet wegnemen wordt een factor 10 groter, dus de faalkans bij aanspraak moet kleiner zijn',
+            'De functie moet sneller ingrijpen, dus de reactietijd moet een stuk korter worden',
+            'De operator krijgt meer tijd om het risico te beperken voor de functie moet ingrijpen',
+            'De functie krijgt een tweede klep, want een hoger niveau voegt een klep toe',
+            'Ze moet tien keer meer risico wegnemen, dus mag tien keer minder vaak falen bij aanspraak',
           ],
-          answer: 'Het risico dat de functie moet wegnemen wordt een factor 10 groter, dus de faalkans bij aanspraak moet kleiner zijn',
+          answer: 'Ze moet tien keer meer risico wegnemen, dus mag tien keer minder vaak falen bij aanspraak',
           why: 'Het SIL volgt uit de risicoreductie die nodig is: 1 gedeeld door de faalkans bij aanspraak. Een hoger SIL vraagt dus een kleinere faalkans, bijvoorbeeld met betere sensoren, extra redundantie of vaker testen.',
         },
         {
@@ -2185,12 +2185,12 @@ export default {
         {
           q: 'Een operator reageert niet op een hoog-niveaualarm. Welke laag grijpt daarna als eerste in?',
           options: [
-            'De basisregeling in het DCS grijpt dan opnieuw in',
-            'Het instrumentele beveiligingssysteem met eigen sensoren, logica en klep',
-            'De veiligheidsklep (PSV) als mechanische ontlasting',
-            'Een tweede alarm voor een andere operator',
+            'De basisregeling in het DCS, die dan opnieuw ingrijpt',
+            'Het instrumentele beveiligingssysteem, met eigen sensoren en klep',
+            'De veiligheidsklep (PSV), als mechanische laatste redding',
+            'Een tweede alarm dat naar een andere operator gaat',
           ],
-          answer: 'Het instrumentele beveiligingssysteem met eigen sensoren, logica en klep',
+          answer: 'Het instrumentele beveiligingssysteem, met eigen sensoren en klep',
           why: 'De lagen grijpen in op volgorde: regeling, alarm met een operator, het SIS, dan mechanische ontlasting. Het SIS is de eerste laag die niet van een mens afhangt.',
         },
       ],
@@ -2468,7 +2468,7 @@ export default {
             'P heeft een afwijking nodig om uitgang te geven, dus er blijft een restafwijking. I telt de afwijking op in de tijd en blijft duwen tot die nul is, maar te veel I schiet door.',
           ],
           simpler: [
-            'Denk aan de vlotter in een stortbak. Het vlotterventiel sluit pas als het water bijna op niveau is, dus er blijft een klein tekort. Een geduldige hand die het ventiel verder dichtdraait tot het tekort weg is, doet wat I doet.',
+            'Denk aan de vlotter in een stortbak. Het vlotterventiel sluit pas als het water bijna op niveau is, dus zolang er water gebruikt wordt, blijft een klein tekort. Een geduldige hand die het ventiel steeds verder opendraait tot het tekort weg is, doet wat I doet.',
           ],
           ask: ['r1'],
         },
@@ -2555,12 +2555,12 @@ export default {
         {
           q: 'Waarom draaien veel industriële kringen als PI, met D uit?',
           options: [
-            'D haalt de blijvende afwijking weg die in deze kringen niet voorkomt',
+            'D haalt de blijvende afwijking weg, en die komt in deze kringen niet voor',
             'D werkt in deze kringen in hand maar niet in automaat',
-            'D reageert op hoe snel de afwijking verandert en versterkt dus ruis op de meting',
+            'D reageert op de snelheid van verandering en versterkt dus meetruis',
             'D laat deze kringen doorschieten, en dat willen operators niet',
           ],
-          answer: 'D reageert op hoe snel de afwijking verandert en versterkt dus ruis op de meting',
+          answer: 'D reageert op de snelheid van verandering en versterkt dus meetruis',
           why: 'D kijkt naar de helling van de afwijking. Ruis op de meting heeft veel helling, dus D maakt er grote uitgangssprongen van. Dat geeft een onrustige klep, en daarom staat D vaak uit.',
         },
         {
@@ -2662,7 +2662,7 @@ export default {
             'De regelaar neemt het procesgedrag over: een grotere λ geeft minder versterking en dus een tragere, rustigere kring. Zo bepaal je zelf hoe snel de kring tot rust komt, zonder doorschot.',
           ],
           simpler: [
-            'Denk aan een wandeling met een groep. Je kiest zelf het tempo waarop je wilt aankomen. Een rustig tempo vraagt minder inspanning per stap en geeft minder kans op struikelen. Zo kies je bij lambda-tuning hoe snel de kring moet zijn en volgt de rest daaruit.',
+            'Denk aan het opwarmen van een pan melk. Je kiest zelf hoe snel de melk heet moet worden. Op laag vuur duurt het langer maar kookt de melk nauwelijks over; op hoog vuur gaat het snel maar moet je opletten. Zo kies je bij lambda-tuning hoe snel de kring tot rust komt en volgt de rest daaruit.',
           ],
           ask: ['r1'],
         },
@@ -2690,7 +2690,7 @@ export default {
             'Merken schrijven dezelfde instelling anders op: band of versterking, minuten of seconden. Neem je het getal over zonder de eenheid, dan krijgt de kring een versterking of tijd die ver naast de bedoelde ligt.',
           ],
           simpler: [
-            'Denk aan een recept uit het buitenland met een temperatuur in Fahrenheit. Lees je het getal alsof het Celsius is, dan wordt het veel te koud. Hetzelfde getal betekent iets anders in een andere eenheid, ook bij een regelaar van een ander merk.',
+            'Denk aan een recept uit het buitenland met een oventemperatuur in Fahrenheit. Lees je het getal alsof het Celsius is, dan wordt de oven veel te heet. Hetzelfde getal betekent iets anders in een andere eenheid, ook bij een regelaar van een ander merk.',
           ],
           ask: ['r2'],
         },
@@ -2720,12 +2720,12 @@ export default {
         {
           q: 'Waarom doe je een staptest met de kring in hand en niet in automaat?',
           options: [
-            'In automaat mag de uitgang niet verzet worden',
-            'In hand is de PV-meting nauwkeuriger dan in automaat',
-            'In automaat duurt een staptest te lang voor de operators',
-            'In automaat corrigeert de regelaar mee, dus je ziet het proces niet zuiver reageren',
+            'In automaat kan de uitgang tijdens een test niet met de hand verzet worden',
+            'In hand is de PV-meting nauwkeuriger dan in de automatische stand',
+            'In automaat duurt een staptest te lang voor de operators in de ploeg',
+            'In automaat corrigeert de regelaar mee en verbergt de reactie van het proces',
           ],
-          answer: 'In automaat corrigeert de regelaar mee, dus je ziet het proces niet zuiver reageren',
+          answer: 'In automaat corrigeert de regelaar mee en verbergt de reactie van het proces',
           why: 'Een staptest meet hoe het proces zelf op een uitgangsstap reageert. Corrigeert de regelaar mee, dan meet je een mengsel van proces en regelaar, en kloppen versterking en tijden niet.',
         },
         {
@@ -2742,12 +2742,12 @@ export default {
         {
           q: 'Iemand neemt de instellingen van een regelaar van het ene DCS-merk over in een ander merk, zonder om te rekenen. Wat kan er mis gaan?',
           options: [
-            'Het ene merk rekent met een versterking en het andere met een proportionele band, dus hetzelfde getal betekent iets anders',
-            'De regelaar neemt de instellingen niet over omdat de merken niet samenwerken',
-            'De dode tijd van het proces verandert omdat het DCS-merk anders is',
-            'De sensor meet een andere proceswaarde omdat het merk anders is',
+            'Het ene merk rekent met versterking, het andere met band: het getal betekent iets anders',
+            'De regelaar neemt de instellingen niet over, omdat de merken niet samenwerken',
+            'De dode tijd van het proces verandert, omdat het nieuwe DCS-merk anders reageert',
+            'De sensor meet een andere proceswaarde, omdat het DCS-merk anders is',
           ],
-          answer: 'Het ene merk rekent met een versterking en het andere met een proportionele band, dus hetzelfde getal betekent iets anders',
+          answer: 'Het ene merk rekent met versterking, het andere met band: het getal betekent iets anders',
           why: 'Een merk schrijft de instelling als versterking, een ander als proportionele band, en tijden in minuten, seconden of herhalingen per minuut. Hetzelfde getal levert dan een heel andere kring.',
         },
         {
@@ -2901,7 +2901,7 @@ export default {
             'Een kring is geen eenmalige reparatie: kleppen slijten en producten veranderen. Wat blijft werken is een getal dat iemand elke maand bekijkt, een eigenaar en ingepland klepwerk.',
           ],
           simpler: [
-            'Denk aan een garage die je grondig opruimt. Na maanden ligt alles weer overal, tenzij iemand de baas is en er een vaste plek voor alles is. Een kringverbetering blijft ook alleen staan met een eigenaar en een cijfer dat iemand bekijkt.',
+            'Denk aan een gedeelde keuken die je grondig schoonmaakt. Na maanden is het weer een puinhoop, tenzij iemand de baas is en er een vaste plek voor alles is. Een kringverbetering blijft ook alleen staan met een eigenaar en een cijfer dat iemand bekijkt.',
           ],
           example: {
             kind: 'faded',
@@ -2917,12 +2917,12 @@ export default {
         {
           q: 'Waarom kijkt een kringaudit naar het aandeel tijd dat een kring in normale stand staat?',
           options: [
-            'Een kring in hand regelt niet meer, dus hoe vaker in hand, hoe minder de kring bijdraagt',
-            'Een kring in normale stand verbruikt meer energie dan een kring in hand',
-            'Een kring in normale stand moet vaker onderhouden worden dan een kring in hand',
-            'Een kring in normale stand is minder veilig dan een kring in hand',
+            'In normale stand is een kring makkelijker in te regelen dan in hand',
+            'Een kring in hand betekent meestal dat de klep te groot is',
+            'De audit wil gewoon weten hoe lang de fabriek in normale stand draaide',
+            'In hand corrigeert de kring niets meer, dus draagt hij weinig bij',
           ],
-          answer: 'Een kring in hand regelt niet meer, dus hoe vaker in hand, hoe minder de kring bijdraagt',
+          answer: 'In hand corrigeert de kring niets meer, dus draagt hij weinig bij',
           why: 'In hand corrigeert de regelaar niet meer en houdt de operator de klepstand vast. Een kring die vaak in hand staat, laat verstoringen dus onbewaakt, en dat zie je terug in dit cijfer.',
         },
         {
