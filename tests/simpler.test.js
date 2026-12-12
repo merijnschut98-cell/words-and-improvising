@@ -70,7 +70,7 @@ test('en/nl parity: where a simpler text is must match', () => {
 });
 
 // Modules reworked to the 12 Dec standard; a new module is added here in the commit that gives it simpler texts.
-const SIMPLER_MODULES = ['eng.gridbasics', 'pm.portfolio', 'pm.consult'];
+const SIMPLER_MODULES = ['pm.analyse', 'eng.gridbasics', 'pm.portfolio', 'pm.consult'];
 
 test('the reworked modules (SIMPLER_MODULES) have simpler texts in nl and en, in the same places, and no other module has any', async () => {
   const { MODULES, loadModule } = await import('../src/content/courses/index.js');

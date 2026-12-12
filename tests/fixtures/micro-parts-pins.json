@@ -1025,6 +1025,30 @@
       "concentration",
       "fake",
       "choice"
+    ],
+    "pm.analyse.funnel": [
+      "phase",
+      "funnel",
+      "fishbone",
+      "whys"
+    ],
+    "pm.analyse.choose": [
+      "notes",
+      "matrix",
+      "depth",
+      "timebox"
+    ],
+    "pm.analyse.delivery": [
+      "light",
+      "risks",
+      "fitgap",
+      "gate"
+    ],
+    "pm.analyse.outside": [
+      "system",
+      "several",
+      "outside",
+      "accept"
     ]
   }
 }

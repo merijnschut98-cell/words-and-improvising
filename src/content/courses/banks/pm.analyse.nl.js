@@ -30,7 +30,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "Onderin staan de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt."
+        "quote": "Onderin de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt."
       },
       "kind": "match",
       "q": "Verbind elke stap van de trechter met zijn omschrijving.",
@@ -60,7 +60,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "Het visgraatdiagram (Ishikawa) zet het probleem in de kop en de mogelijke oorzaken op graten per categorie."
+        "quote": "Het probleem staat in de kop van een vis, de mogelijke oorzaken staan op graten, per categorie."
       },
       "q": "Welk gereedschap ordent mogelijke oorzaken per categorie rond het probleem?",
       "options": [
@@ -78,7 +78,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Vermenigvuldig score en gewicht en tel op per kandidaat."
+        "quote": "Vermenigvuldig score en gewicht, en tel op per kandidaat."
       },
       "q": "Twee uitkomsten scoren de kandidaat-oorzaken van late leveringen: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” scoort 7 en 2, “fout adres” scoort 4 en 9. Welke kandidaat staat bovenaan?",
       "options": [
@@ -96,7 +96,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Groepeer dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”)."
+        "quote": "Groepeer eerst de dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”)."
       },
       "kind": "order",
       "q": "Zet de stappen van 30 notities naar een keuze in de goede volgorde.",
@@ -114,7 +114,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Snelle fix: als de oorzaak duidelijk is en de oplossing goedkoop en omkeerbaar, doe je haar en meet je."
+        "quote": "Is de oorzaak duidelijk en de oplossing goedkoop en omkeerbaar, dan doe je een snelle fix (quick fix) en meet je of het werkt."
       },
       "q": "Een kwartaaloverzicht gaat naar de klant met een verkeerde datumkolom. Niemand heeft er schade van, de oorzaak is bekend en de fix is een kleine, omkeerbare wijziging in het sjabloon. Wat kies je?",
       "options": [
@@ -132,7 +132,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "In DMAIC blijft Analyse licht en krijgt een andere vraag: niet “waarom faalt het proces”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het proces dat ze moet dragen”."
+        "quote": "Niet “waarom faalt het proces?”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het werk dat ze moet dragen?”."
       },
       "kind": "best",
       "q": "Een productielijn verhuist over acht weken naar een nieuwe hal. De fabrieksdirecteur wil Analyse overslaan. Wat is het beste antwoord?",
@@ -152,7 +152,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "Fit-gap: de nieuwe oplossing tegen de eisen en het huidige proces uit Measure: past, past na een aanpassing, of past niet."
+        "quote": "Bij fit-gap leg je de nieuwe oplossing naast de eisen en het huidige proces uit Measure."
       },
       "kind": "all",
       "q": "Welke dingen analyseer je bij een opleverproject, zoals een systeemovergang of verhuizing? Kies alle juiste.",
@@ -176,7 +176,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Just culture (Dekker) vraagt wat de fout waarschijnlijk maakte: een onduidelijk formulier, tijdsdruk, een scherm dat een veld verbergt."
+        "quote": "Just culture (Dekker) vraagt iets anders: wat maakte de fout waarschijnlijk?"
       },
       "q": "Een retour wordt in het rapport toegeschreven aan “vergissing van de planner”. Wat is volgens just culture de goede vervolgvraag?",
       "options": [
@@ -194,7 +194,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met een vraag: “van wie is dit getal?” Dan naar de sponsor vóór de fasepoort, met de oorzaak en haar omvang, wat binnen de scope valt en opties met de kosten van elk: de scope wijzigen, de eigenaar vragen te handelen, of de grens accepteren."
+        "quote": "Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met de vraag: “van wie is dit getal?”."
       },
       "kind": "best",
       "q": "Een aangetoonde oorzaak ligt in het beleid van een collega-manager van je sponsor. Wat is de beste eerste stap?",

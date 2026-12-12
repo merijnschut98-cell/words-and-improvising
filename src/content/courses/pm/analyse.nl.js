@@ -18,23 +18,96 @@ export default {
           "why": "Analyse zoekt met data uit naar het waarom. Oplossingen horen bij Improve, populariteit is geen bewijs en de nulmeting en de projectopdracht zijn al af."
         }
       ],
-      "teach": [
-        "Analyse is de derde fase van DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC gaf Measure je de huidige situatie en een nulmeting; Analyse beantwoordt het waarom. Het resultaat van de fase is een korte lijst aangetoonde grondoorzaken, door sponsor en proceseigenaar geaccepteerd bij de fasepoort. Zonder die lijst begint Improve met een vermoeden en repareer je misschien iets wat nooit het probleem was.",
-        "Denk aan een trechter. Bovenin staan alle mogelijke oorzaken: alles wat het team bedenkt, zonder te oordelen. In het midden staan de waarschijnlijke oorzaken: ze blijven staan omdat de data uit Measure ernaar wijzen, bijvoorbeeld de stap waar het wachten zit. Onderin staan de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt. Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen. Een tegenmaatregel hoort bij Improve.",
-        "Twee basisgereedschappen vullen de bovenkant. Het visgraatdiagram (Ishikawa) zet het probleem in de kop en de mogelijke oorzaken op graten per categorie. Voor productie zijn dat de 6M: mens, machine, methode, materiaal, meting en milieu. Voor dienstverlening werken koppen als mensen, beleid, procedures en plaats beter. Het ordent ideeën; het zegt niet welk idee waar is. De les Ishikawa en de grenzen van 5 keer waarom in Technisch probleemoplossen tekent er een helemaal uit.",
-        "Het tweede gereedschap is 5 keer waarom: vraag bij elk antwoord opnieuw waarom, tot je een oorzaak bereikt waar je iets aan kunt doen. Ohno gebruikte het bij Toyota. Vijf is een vuistregel, geen wet. Het werkt goed voor één keten van oorzaak en gevolg, zoals een kapot onderdeel. De grenzen komen in een latere les: de antwoorden hangen af van wie vraagt, en een procesprobleem heeft vaak meer oorzaken tegelijk. Zie de les 5 keer waarom: voorbij het symptoom in Technisch probleemoplossen."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.funnel.tree",
-          "after": "example",
-          "alt": "Boom met het probleem, de wachttijd voor ontwerp, en vier koppen van een visgraatdiagram, elk met één mogelijke oorzaak: mensen, beleid, procedures en plaats."
+          "id": "phase",
+          "title": "Wat Analyse doet",
+          "teach": [
+            "Een aansluitaanvraag duurt negen dagen, en 3,6 daarvan ligt stil in de overdracht naar ontwerp. Gemeten is dat al. Nu wil het team weten waarom. In een sessie komen dertig mogelijke redenen op tafel. Welke klopt? Dat uitzoeken is Analyse, de derde fase van DMAIC: Define, Measure, Analyse, Improve, Control.",
+            "Het resultaat is een korte lijst aangetoonde grondoorzaken. Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen. De sponsor (de manager die het project betaalt) en de proceseigenaar (de manager van het proces) accepteren de lijst bij de fasepoort, het moment waarop wordt besloten of het project verder mag. Zonder lijst begint Improve met een vermoeden."
+          ],
+          "why": [
+            "Een reden kan logisch klinken en toch niet de oorzaak zijn. Alleen data uit Measure laten zien welke van de dertig redenen bij het gemeten wachten past.",
+            "Improve bouwt een oplossing op een oorzaak. Klopt die oorzaak niet, dan werkt de oplossing niet en ben je geld kwijt. Daarom tekent de sponsor eerst voor oorzaken die bewezen zijn."
+          ],
+          "simpler": [
+            "Denk aan een huisarts bij hoofdpijn. Er zijn dertig mogelijke verklaringen. Hij onderzoekt eerst wat de klachten laten zien en schrijft pas daarna iets voor. Analyse is dat onderzoek, vóór de behandeling.",
+            "Denk aan een aannemer die water in huis ziet. Legt hij meteen nieuwe dakpannen, dan repareert hij misschien een dak dat nooit lekte, terwijl het lek bij de afvoer zat. Eerst de lekplek vinden, dan pas repareren."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "funnel",
+          "title": "De trechter",
+          "teach": [
+            "Denk aan een trechter met drie lagen. Bovenin staan de mogelijke oorzaken: alles wat het team bedenkt, zonder te oordelen. In het midden de waarschijnlijke oorzaken: ze blijven staan omdat de data uit Measure ernaar wijzen, bijvoorbeeld naar de stap waar het wachten zit. Onderin de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt.",
+            "Een voorbeeld: “ontwerp is onderbezet” staat op de lijst. De data wijzen naar ontwerp, want daar wacht het werk het langst. Dat maakt het waarschijnlijk. Aangetoond is het pas als blijkt dat de wachttijd langer wordt als de rij groter wordt. Een tegenmaatregel, zoals mensen aannemen, is wat je tegen een oorzaak doet. Die kies je pas daarna, in Improve."
+          ],
+          "why": [
+            "Data sluiten oorzaken uit voordat je er tijd in steekt. Zo blijven er van dertig mogelijke oorzaken een paar over die je echt toetst.",
+            "Dat het wachten op een plek zit, bewijst niet dat de oorzaak die je daar vermoedt het wachten veroorzaakt. Op dezelfde plek kan iets anders spelen."
+          ],
+          "simpler": [
+            "Denk aan een sollicitatieronde. Veel mensen sturen een brief, een paar worden uitgenodigd omdat hun cv bij de vacature past, en één krijgt de baan nadat is gebleken dat hij het werk ook echt kan.",
+            "Denk aan een brandweerman die rook uit één huis ziet komen. Dat huis is verdacht, maar pas als hij daar het vuur vindt, weet hij het zeker. Pas daarna kiest hij het blusmiddel."
+          ],
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "fishbone",
+          "title": "Het visgraatdiagram",
+          "teach": [
+            "Hoe vul je de bovenkant van de trechter? Met een visgraatdiagram (Ishikawa, in het Engels fishbone). Het probleem staat in de kop van een vis, de mogelijke oorzaken staan op graten, per categorie. Het diagram ordent ideeën. Het zegt niet welk idee waar is.",
+            "Welke categorieën kies je? Voor productie de 6M: mens, machine, methode, materiaal, meting en milieu. Voor dienstverlening, zoals een kantoor dat aanvragen behandelt, werken mensen, beleid, procedures en plaats beter. Beleid zijn de regels van de organisatie, procedures de vaste werkwijzen, plaats de locatie en route van het werk."
+          ],
+          "why": [
+            "Een leeg vel nodigt uit tot het eerste idee dat opkomt. De graten dwingen het team per categorie na te denken, zodat minder oorzaken worden vergeten.",
+            "Een fabriek en een kantoor gaan op andere plekken mis. Categorieën die bij het werk passen sturen het team naar de hoeken waar echt iets kan zitten."
+          ],
+          "simpler": [
+            "Denk aan een boodschappenlijst die je per gang van de supermarkt indeelt. Zonder indeling vergeet je de zuivel, met indeling loop je elke gang langs. De indeling zegt niet wat je koopt, wel waar je nog niet keek.",
+            "Denk aan een verhuizer die dozen per kamer merkt. De kamers van een kantoor zijn anders dan die van een fabriek. Je kiest dus de indeling die bij het huis past, niet de indeling die je toevallig kent."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.funnel.tree",
+              "alt": "Boom met het probleem, de wachttijd voor ontwerp, en vier koppen van een visgraatdiagram, elk met één mogelijke oorzaak: mensen, beleid, procedures en plaats."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Het team zoekt de oorzaak van de 3,6 dagen wachten voor ontwerp. Op een visgraatdiagram met vier koppen voor dienstverlening komen onder meer: mensen: twee vacatures bij ontwerp; beleid: grote projecten gaan voor; procedures: formulieren worden opnieuw getypt; plaats: dossiers gaan per koerier naar het tweede kantoor. Dat zijn mogelijke oorzaken.\n\nDe data uit Measure laten zien dat 30% van de aanvragen onvolledig bij ontwerp aankomt en dat de wachtrij na een volle week groeit. Die twee blijven als waarschijnlijk staan. Het team toetst ze in de volgende lessen; pas als de data het bevestigen, is een oorzaak aangetoond."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "whys",
+          "title": "5 keer waarom",
+          "teach": [
+            "Een printer geeft een foutmelding. Waarom? Het papier zit vast. Waarom? De rol is vuil. Waarom? Niemand maakt hem schoon. Zo werkt 5 keer waarom: bij elk antwoord vraag je opnieuw waarom, tot je een oorzaak bereikt waar je iets aan kunt doen. Ohno gebruikte het bij Toyota.",
+            "Vijf is een vuistregel, geen wet. De methode werkt goed voor één keten van oorzaak en gevolg, zoals een kapot onderdeel. Bij een procesprobleem werken vaak meer oorzaken samen, en dan is één keten te smal. Ook hangt het antwoord af van wie de vragen stelt."
+          ],
+          "why": [
+            "Elk antwoord is zelf weer het gevolg van iets anders. Door te blijven vragen loop je de keten terug van wat je ziet naar wat het veroorzaakt, tot iets wat je kunt veranderen.",
+            "Een keten volgt het eerste antwoord dat de vrager bedenkt, dus een andere vrager loopt een ander pad. En een keten kent één pad, terwijl een proces er meerdere kan hebben."
+          ],
+          "simpler": [
+            "Denk aan een kind dat bij elk antwoord opnieuw “waarom?” vraagt. Elk antwoord blijkt zelf weer een gevolg te zijn. Je graaft zo door tot je op de plek komt waar je iets kunt veranderen.",
+            "Denk aan een rivier die je stroomopwaarts volgt naar de bron. Heeft de rivier meer zijrivieren, dan brengt één pad je niet bij alles. Een proces met meer oorzaken tegelijk is zo’n rivier."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Het team zoekt de oorzaak van de 3,6 dagen wachten voor ontwerp. Op een visgraatdiagram met vier koppen voor dienstverlening komen onder meer: mensen: twee vacatures bij ontwerp; beleid: grote projecten gaan voor; procedures: formulieren worden opnieuw getypt; plaats: dossiers gaan per koerier naar het tweede kantoor. Dat zijn mogelijke oorzaken.\n\nDe data uit Measure laten zien dat 30% van de aanvragen onvolledig bij ontwerp aankomt en dat de wachtrij na een volle week groeit. Die twee blijven als waarschijnlijk staan. Het team toetst ze in de volgende lessen; pas als de data het bevestigen, is een oorzaak aangetoond."
-      },
       "said": "Wat je hoort in projecten: “We weten wat de oorzaak is, laten we meteen oplossen.”",
       "recall": [
         {
@@ -80,6 +153,36 @@ export default {
           ],
           "answer": "De diepste oorzaak waar je nog iets aan kunt doen",
           "why": "Een grondoorzaak is de diepste oorzaak waar je iets aan kunt doen. Populariteit en de eerste aanwijzing zeggen daar niets over; een oorzaak waar niemand iets aan kan doen, is geen aangrijpingspunt voor Improve."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je legt aan een collega uit waar Analyse mee bezig is. Welke dingen horen bij Analyse? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een tegenmaatregel invoeren en meten of die werkt",
+            "Mogelijke oorzaken ordenen, bijvoorbeeld op een visgraatdiagram",
+            "Met data laten zien welke oorzaken waarschijnlijk zijn",
+            "De nulmeting uit Measure opnieuw maken, met meer metingen",
+            "De lijst terugbrengen tot aangetoonde grondoorzaken die de sponsor accepteert"
+          ],
+          "answers": [
+            "Mogelijke oorzaken ordenen, bijvoorbeeld op een visgraatdiagram",
+            "Met data laten zien welke oorzaken waarschijnlijk zijn",
+            "De lijst terugbrengen tot aangetoonde grondoorzaken die de sponsor accepteert"
+          ],
+          "why": "Analyse ordent de mogelijke oorzaken, toetst ze met data en eindigt met aangetoonde grondoorzaken. Een tegenmaatregel invoeren hoort bij Improve en de nulmeting is al klaar in Measure."
+        },
+        {
+          "q": "Zet de lagen van de trechter op volgorde, van boven naar beneden.",
+          "kind": "order",
+          "items": [
+            "Alles wat het team kan bedenken, zonder oordeel",
+            "Oorzaken waar de data uit Measure naar wijzen",
+            "Oorzaken waarvan je liet zien dat het effect ze volgt",
+            "Een tegenmaatregel kiezen, in Improve"
+          ],
+          "why": "De trechter gaat van mogelijk naar waarschijnlijk naar aangetoond. Pas daarna kies je een tegenmaatregel, en dat doe je in Improve."
         }
       ],
       "situation": {
@@ -141,24 +244,96 @@ export default {
           "why": "Scoren op effect op de Y maakt de keuze controleerbaar. Stemmen meet populariteit, 30 oorzaken toetsen past niet in de tijd en de keuze van de sponsor is nog geen data."
         }
       ],
-      "teach": [
-        "Een visgraatsessie geeft 30 notities. Die kun je niet allemaal toetsen. Groepeer dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”). Scoor de rest. Stemmen met stippen voelt eerlijk, maar meet populariteit en de luidste stem, niet hoe sterk een oorzaak de Y kan bewegen.",
-        "De oorzaak-gevolgmatrix scoort elke kandidaat tegen wat de klant belangrijk vindt. Zet de uitkomsten bovenaan, elk met een gewicht van 1 tot 10. Geef elke kandidaat per uitkomst een score voor hoe sterk hij die kan bewegen: 0 niet, 1 zwak, 3 matig, 9 sterk. Vermenigvuldig score en gewicht en tel op per kandidaat. De hoogste totaalscores gaan de toets in.",
-        "Wees eerlijk over wat de matrix is: geordende mening. Ze gebruikt de kennis van het team, en de data uit Measure horen de scores te voeden: de stap met 3,6 dagen wachten scoort hoger. De matrix kiest wat je toetst; ze bewijst nooit een oorzaak. Overal een 9 betekent dat niemand heeft nagedacht. Schrijf bij elke score de reden, zodat een criticus haar kan nalopen.",
-        "Beslis daarna hoe diep je gaat. Indammen: als de klant nu schade lijdt, bescherm je eerst de klant en zoek je de oorzaak later, zoals in 8D. Snelle fix: als de oorzaak duidelijk is en de oplossing goedkoop en omkeerbaar, doe je haar en meet je. Grondoorzaak: als het probleem terugkomt of de oplossing duur of onomkeerbaar is. Zet een tijdsbox, bijvoorbeeld drie weken, zodat Analyse niet maanden duurt.",
-        "Indammen is geen genezing: een tijdelijke maatregel houdt het symptoom weg terwijl de oorzaak blijft. Noteer wat tijdelijk is en wie het weer weghaalt. De lessen 8D: indammen, oorzaak vinden, blijvend oplossen in Technisch probleemoplossen en 8D: de echte oorzaak en het weglekpunt in Kwaliteit: de basis leren de stappen."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.choose.matrix",
-          "after": "example",
-          "alt": "Tabel van een oorzaak-gevolgmatrix met drie kandidaten, hun scores voor doorlooptijd en klachten en het totaal."
+          "id": "notes",
+          "title": "Van dertig notities naar kandidaten",
+          "teach": [
+            "Een visgraatsessie levert dertig notities op de muur. Die kun je niet allemaal toetsen. Groepeer eerst de dubbelingen en haal weg wat geen oorzaak is, zoals een oplossing in vermomming (“twee mensen erbij”). Dan moet je kiezen uit wat overblijft.",
+            "Stemmen met stippen voelt eerlijk, maar meet hoe populair een idee is en wie het hardst praat. Het meet niet hoe sterk een oorzaak de uitkomst kan bewegen die je wilt verbeteren. In de taal van Six Sigma heet die uitkomst de Y, hier de doorlooptijd."
+          ],
+          "why": [
+            "Dertig oorzaken toetsen kost meer tijd dan het team heeft. Eerst opruimen maakt de lijst kort genoeg om uit te kiezen.",
+            "Een stem hangt af van wie er in de zaal zit en wie overtuigt. Hoeveel een oorzaak de uitkomst beweegt, heeft daar niets mee te maken."
+          ],
+          "simpler": [
+            "Denk aan een kast die vol staat voordat je gaat verhuizen. Je kunt niet alles meenemen, dus eerst haal je dubbele spullen en afval eruit. Pas dan kijk je wat de moeite van het meenemen waard is.",
+            "Denk aan een talentenjacht waar het publiek stemt. De winnaar is de populairste deelnemer, niet de beste zanger. Een stem meet hoeveel mensen iets leuk vinden, niet hoe goed het is."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "matrix",
+          "title": "De oorzaak-gevolgmatrix",
+          "teach": [
+            "Een oorzaak-gevolgmatrix is een tabel die elke kandidaat scoort tegen wat de klant belangrijk vindt. Zet die uitkomsten bovenaan, elk met een gewicht van 1 tot 10. Geef elke kandidaat per uitkomst een score voor hoe sterk hij die uitkomst kan bewegen: 0 niet, 1 zwak, 3 matig, 9 sterk. Vermenigvuldig score en gewicht, en tel op per kandidaat. Dat is zijn totaal.",
+            "Wees eerlijk over wat de matrix is: geordende mening. De data uit Measure moeten de scores voeden: de stap met 3,6 dagen wachten scoort hoger. De matrix kiest wat je toetst, ze bewijst nooit een oorzaak. Schrijf bij elke score de reden, zodat een criticus haar kan nalopen. Overal een 9 betekent dat niemand heeft nagedacht."
+          ],
+          "why": [
+            "Door per uitkomst te scoren en met het gewicht te vermenigvuldigen telt een kandidaat zwaarder mee als hij een belangrijke uitkomst sterk beweegt.",
+            "De scores komen uit het hoofd van mensen, niet uit een meting. Een reden erbij maakt ze controleerbaar, en daardoor is een mening beter na te lopen dan een stem."
+          ],
+          "simpler": [
+            "Denk aan een vergelijking van drie auto’s met een puntenlijst. Je geeft punten per eigenschap, laat de eigenschappen die jij belangrijk vindt zwaarder wegen en telt op. De lijst helpt kiezen wat je gaat proefrijden, hij rijdt de auto niet voor je.",
+            "Denk aan een jurylid dat een cijfer geeft en erbij schrijft waarom. Een ander jurylid kan dat cijfer nalopen en erover discussiëren. Zonder de reden is het alleen een gevoel."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.choose.matrix",
+              "alt": "Tabel van een oorzaak-gevolgmatrix met drie kandidaten, hun scores voor doorlooptijd en klachten en het totaal."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Het team heeft drie kandidaten over voor aanvragen die te laat zijn. Uitkomst 1: doorlooptijd binnen 10 werkdagen, gewicht 10. Uitkomst 2: klachten, gewicht 5.\n\nOnvolledige papieren formulieren: 9 op doorlooptijd, 3 op klachten: 90 + 15 = 105. Onderbezet ontwerpteam: 9 en 1: 90 + 5 = 95. Woordkeus in de offertesjabloon: 1 en 3: 10 + 15 = 25.\n\nDe sjabloon valt af. Het team toetst de formulieren en de bezetting."
+          },
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "depth",
+          "title": "Hoe diep ga je?",
+          "teach": [
+            "Niet elk probleem vraagt een grondoorzaak. Een partij facturen ging met een verkeerd btw-percentage de deur uit en klanten bellen boos. Dan haal je eerst de facturen terug en bel je de klanten. Dat heet indammen. De indamming is een tijdelijke maatregel die de klant beschermt terwijl je de oorzaak nog zoekt.",
+            "Is de oorzaak duidelijk en de oplossing goedkoop en omkeerbaar, dan doe je een snelle fix (quick fix) en meet je of het werkt. Zoek een grondoorzaak als het probleem terugkomt of de oplossing duur of onomkeerbaar is. Kies dus naar de schade voor de klant en wat een fout kost."
+          ],
+          "why": [
+            "Een klant die nu schade lijdt kan niet wachten tot de oorzaak gevonden is. Daarom komt bescherming vóór onderzoek.",
+            "Een goedkope, omkeerbare fix kost weinig als hij mislukt, dus uitproberen is sneller dan uitzoeken. Een dure of onomkeerbare fix kun je niet terugdraaien, dus eerst de oorzaak."
+          ],
+          "simpler": [
+            "Denk aan een lekkende kraan in je keuken. Eerst zet je een emmer neer en draai je de hoofdkraan dicht, zodat het water geen schade meer doet. Pas daarna zoek je uit waarom hij lekt.",
+            "Denk aan een gloeilamp die doorbrandt. Een nieuwe erin draaien is goedkoop en je ziet meteen of het helpt. Brandt hij steeds weer door, dan zoek je de oorzaak in de fitting of de bedrading."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "timebox",
+          "title": "Indammen en de tijdsbox",
+          "teach": [
+            "Indammen is geen genezing: de oorzaak blijft, en het symptoom blijft alleen weg zolang de maatregel er is. Noteer daarom wat tijdelijk is en wie het weer weghaalt.",
+            "Zet daarnaast een tijdsbox: een vooraf afgesproken tijdslimiet voor Analyse, bijvoorbeeld drie weken, zodat het niet maanden duurt. Binnen de box toets je de bovenste kandidaten van de matrix en bewaar je de rest op een lijst, voor als de top tegenvalt."
+          ],
+          "why": [
+            "Een tijdelijke maatregel verbergt het symptoom zonder de oorzaak weg te nemen. Wordt hij vergeten, dan lijkt het probleem opgelost terwijl het alleen wordt afgedekt.",
+            "Zonder grens vindt er altijd nog een kandidaat de moeite waard om te toetsen. Een box dwingt tot kiezen, en de lijst houdt de rest bereikbaar."
+          ],
+          "simpler": [
+            "Denk aan een pleister op een wond die ontsteekt. De pleister houdt het zicht weg, maar de ontsteking gaat door. Je moet weten dat het een pleister is, en wie hem weer eraf haalt.",
+            "Denk aan een examen met een vaste tijd. Je beantwoordt eerst de vragen die het meeste opleveren en laat de rest liggen. Zonder klok zou je eindeloos doorgaan met het laatste detail."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Het team heeft drie kandidaten over voor aanvragen die te laat zijn. Uitkomst 1: doorlooptijd binnen 10 werkdagen, gewicht 10. Uitkomst 2: klachten, gewicht 5.\n\nOnvolledige papieren formulieren: 9 op doorlooptijd, 3 op klachten: 90 + 15 = 105. Onderbezet ontwerpteam: 9 en 1: 90 + 5 = 95. Woordkeus in de offertesjabloon: 1 en 3: 10 + 15 = 25.\n\nDe sjabloon valt af. Het team toetst de formulieren en de bezetting, binnen een tijdsbox van drie weken. De klanten van de lopende klachten krijgen intussen een tijdelijke telefonische bevestiging, als indamming."
-      },
       "said": "Wat je hoort in projecten: “Laten we gewoon stemmen, dan weten we wat het team denkt.”",
       "recall": [
         {
@@ -201,6 +376,36 @@ export default {
           ],
           "answer": "De bovenste drie of vier toetsen binnen de tijdsbox en de rest op een lijst bewaren",
           "why": "Een tijdsbox dwingt tot kiezen: de top toets je, de rest blijft op de lijst voor als de top tegenvalt. Alles toetsen of de box rekken maakt van Analyse een eindeloos project, en één kandidaat is te smal."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je gebruikt een oorzaak-gevolgmatrix voor je team. Wat klopt daarvan? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een hoge totaalscore bewijst dat de oorzaak echt is",
+            "Bij een score staat een reden, zodat een criticus hem kan nalopen",
+            "Het gewicht zegt hoe sterk een oorzaak de uitkomst beweegt",
+            "De data uit Measure helpen bij het geven van de scores",
+            "De matrix kiest welke oorzaken je gaat toetsen"
+          ],
+          "answers": [
+            "Bij een score staat een reden, zodat een criticus hem kan nalopen",
+            "De data uit Measure helpen bij het geven van de scores",
+            "De matrix kiest welke oorzaken je gaat toetsen"
+          ],
+          "why": "De matrix is geordende mening: scores met reden, gevoed door data, om te kiezen wat je toetst. Een hoge score bewijst niets, en het gewicht hoort bij de uitkomst, niet bij de oorzaak."
+        },
+        {
+          "q": "Zet de stappen op een verstandige volgorde, van het eerste naar het laatste.",
+          "kind": "order",
+          "items": [
+            "Dubbelingen groeperen en oplossingen in vermomming weghalen",
+            "Kandidaten scoren in de matrix, met een reden per score",
+            "De bovenste drie of vier kiezen",
+            "Die kandidaten toetsen met data, binnen de tijdsbox"
+          ],
+          "why": "Eerst maak je de lijst kort, dan scoor je, dan kies je de top en pas dan toets je met data, binnen de afgesproken tijd."
         }
       ],
       "situation": {
@@ -258,18 +463,92 @@ export default {
           "why": "Bij opleveren onderzoekt Analyse risico’s, afhankelijkheden en de fit tussen nieuw en huidig. Een oorzaakzoektocht hoort bij een verbeterproject, het draaiboek bij Improve en een nulmeting achteraf bij Control."
         }
       ],
-      "teach": [
-        "Een lijnverhuizing, een ERP-uitrol of een nieuw onderstation is een opleverproject: het verbetert geen lopend proces, maar doorloopt dezelfde vijf fasen. In DMAIC blijft Analyse licht en krijgt een andere vraag: niet “waarom faalt het proces”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het proces dat ze moet dragen”. Licht is korter, niet afwezig.",
-        "Drie dingen analyseer je. Risico’s: wat kan misgaan, gescoord als kans maal gevolg op een schaal van 1 tot 5, met een eigenaar en een actie voor de top. Afhankelijkheden: wat klaar moet zijn voordat iets anders kan beginnen, zoals een leveranciersinterface, een vergunning of de datamigratie, en welke keten de datum bepaalt. Fit-gap: de nieuwe oplossing tegen de eisen en het huidige proces uit Measure: past, past na een aanpassing, of past niet.",
-        "Elk gat heeft een besluit nodig, geen notitie. De gebruikelijke keuzes: de oplossing configureren, de manier van werken veranderen, maatwerk laten bouwen, het gat accepteren met een noodgreep, of de eis laten vallen met toestemming van de sponsor. Maatwerk is het duurst, want het moet worden gebouwd, getest en onderhouden. Leg bij elk besluit een eigenaar en een datum vast.",
-        "Licht maar apart: een paar dagen, op papier. De fasepoort van Analyse vraagt de sponsor de topgevaren met eigenaren te accepteren, de fit-gap met een besluit per gat, en de voorwaarden voor go-live. Heeft het huidige proces zelf een groot probleem, bijvoorbeeld 20% retouren, dan neem je dat mee: anders automatiseert de oplevering het probleem. En ontwerp je iets nieuws, dan past DMADV of stage-gate beter dan DMAIC."
+      "parts": [
+        {
+          "id": "light",
+          "title": "Analyse bij opleveren",
+          "teach": [
+            "Een fabriek verhuist een productielijn naar een nieuwe hal. Dat verbetert geen lopend proces: het is een opleverproject, iets nieuws neerzetten en in gebruik nemen. Een nieuw ERP-systeem (het systeem voor planning en administratie) of een nieuw onderstation is zo’n project. Het doorloopt dezelfde vijf fasen van DMAIC.",
+            "Analyse blijft licht en stelt een andere vraag. Niet “waarom faalt het proces?”, maar “wat kan ons beletten op te leveren, en waar past de nieuwe oplossing niet op het werk dat ze moet dragen?”. Licht is korter, niet afwezig."
+          ],
+          "why": [
+            "Bij opleveren is er geen lopend verlies om te verklaren. Wat misgaat, zit in wat nog moet gebeuren: dingen die tegenhouden en delen die niet passen.",
+            "Je levert op een datum, met mensen die er morgen mee moeten werken. Eén week onderzoek vooraf kost weinig tegenover een mislukte go-live."
+          ],
+          "simpler": [
+            "Denk aan een verhuizing naar een nieuw huis. Je zoekt niet uit waarom het oude huis kapot is. Je kijkt wat de verhuizing kan tegenhouden en of je bank door de deur past.",
+            "Denk aan een kort bezoek van de keurder voor je een auto koopt. Het kost weinig tijd en je weet daarna wat er mis kan gaan. Geen bezoek betekent dat je het pas op de weg merkt."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "risks",
+          "title": "Risico’s en afhankelijkheden",
+          "teach": [
+            "Een risico is iets wat kan misgaan. Je scoort het als kans maal gevolg, allebei op een schaal van 1 tot 5. Een kans van 2 en een gevolg van 5 geeft 10. Hoe hoger het getal, hoe eerder het aandacht krijgt. De top krijgt een eigenaar en een actie.",
+            "Afhankelijkheden zijn dingen die klaar moeten zijn voordat iets anders kan beginnen: een koppeling die de leverancier bouwt, een vergunning, de datamigratie (gegevens overzetten naar het nieuwe systeem). Zoek de keten die de datum bepaalt. Daar zit het echte risico op uitloop."
+          ],
+          "why": [
+            "Een grote kans met een klein gevolg en een kleine kans met een groot gevolg zijn allebei minder erg dan beide groot. Vermenigvuldigen geeft die volgorde.",
+            "Een taak die moet wachten op een andere schuift mee als die andere uitloopt. De langste keten van wachten bepaalt dus wanneer je klaar bent."
+          ],
+          "simpler": [
+            "Denk aan een bruiloft. Regen op de dag zelf is een kleine kans met groot gevolg, een dronken oom een grote kans met klein gevolg. Je regelt eerst een tent voor het eerste, want dat telt zwaarder.",
+            "Denk aan een rij dominostenen. Eén steen kan pas vallen als die ervoor valt. De totale tijd hangt dus af van de lange rij, niet van een losse steen aan de zijkant."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "fitgap",
+          "title": "Fit-gap",
+          "teach": [
+            "Bij fit-gap leg je de nieuwe oplossing naast de eisen en het huidige proces uit Measure. Elke eis past zoals geleverd, past na een aanpassing, of past niet. Dat laatste is het gat (gap). Stel dat 30 van 40 eisen passen zoals geleverd: dat is 75%. De overige tien vragen een besluit.",
+            "De gebruikelijke keuzes bij een gat: de oplossing instellen (configureren), de manier van werken veranderen, maatwerk laten bouwen, het gat accepteren met een noodgreep (workaround) of de eis laten vallen met toestemming van de sponsor. Maatwerk is het duurst, want het moet worden gebouwd, getest en onderhouden."
+          ],
+          "why": [
+            "Een eis die niet past komt pas aan het licht als je de oplossing naast het echte werk legt. Daarom vergelijk je met het huidige proces en niet alleen met de brochure.",
+            "Elke keuze verplaatst de kosten naar een andere plek: geld, werkwijze, tijd of risico. Daarom moet iemand kiezen, met een datum."
+          ],
+          "simpler": [
+            "Denk aan een nieuwe bank die je naast je oude bank en je woonkamer legt. De meeste meubels passen, een paar na een andere opstelling, één niet. Voor die ene moet je kiezen: een andere bank, een andere kamer, of een extra tafeltje.",
+            "Denk aan een kleermaker. Een jas passen kan met een andere knoop, een nieuwe voering of een nieuw patroon, en het patroon is het duurst. Je kiest de goedkoopste die het probleem oplost."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "gate",
+          "title": "Licht maar apart",
+          "teach": [
+            "Een gat vraagt een besluit, geen notitie. Leg bij elk besluit een eigenaar en een datum vast. Een paar dagen werk, op papier, is genoeg. Bij de fasepoort (het moment waarop de sponsor beslist of het project verder mag) vraag je de sponsor de topgevaren met eigenaren te accepteren, de fit-gap met een besluit per gat en de voorwaarden voor go-live, de dag dat het in gebruik gaat.",
+            "Heeft het huidige proces zelf een groot probleem, bijvoorbeeld 20% retouren, dan neem je dat mee: anders automatiseert de oplevering het probleem. En ontwerp je iets heel nieuws, dan past DMADV (Define, Measure, Analyse, Design, Verify) of een stage-gate beter dan DMAIC."
+          ],
+          "why": [
+            "Een notitie legt niets vast, dus niemand handelt. Een besluit met eigenaar en datum maakt van een gat een taak waarop iemand wordt aangesproken.",
+            "Een nieuw systeem kopieert wat het huidige proces doet. Zit daar een fout in, dan loopt hij mee in de nieuwe omgeving, alleen sneller."
+          ],
+          "simpler": [
+            "Denk aan een aannemer die zegt: “De vloer is scheef.” Een notitie op de lijst lost dat niet op. Pas als iemand opdracht krijgt, met een datum, wordt de vloer recht.",
+            "Denk aan een verhuizer die ook de rommel van de oude kamers meeneemt. In de nieuwe woning is de rommel er nog steeds, alleen op een nieuwe plek."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Familie C stapt over op een nieuw aanvraagsysteem, over zes weken. De acceptatielijst heeft 40 criteria, waaronder die uit Measure. Na de demo en een workshop met twee planners: 31 passen zoals geleverd, 6 passen na configuratie of een andere werkwijze, 3 zijn niet beschikbaar, onder meer het tweede weekrapport. Er zijn 120 openstaande aanvragen te migreren, de interface met het planningssysteem komt van de leverancier in week 4, en één planner kent als enige de postcoderegels. De sponsor zegt: “Analyse is voor verbeterprojecten. We hebben een plan.”",
+            "ask": "Wat analyseer je in die week, en wat neem je mee naar de fasepoort?",
+            "reveal": "Je analyseert in één week de risico’s, de afhankelijkheden en de fit-gap, licht. Fit-gap: 31 van de 40 (77,5%) passen. De 6 gedeeltelijke passingen krijgen elk een besluit (configureren of werkwijze) met eigenaar en datum. De 3 gaten krijgen accepteren, noodgreep of een wijziging bij de leverancier; het tweede weekrapport gebruiken de planners elke dag, dus dat wordt een go-live-voorwaarde.\n\nAfhankelijkheden: de interface in week 4 laat twee weken om te testen en is de kritieke keten; de postcoderegels in één hoofd zijn een sleutelpersoon-risico. Risico’s, kans maal gevolg: migratie van 120 aanvragen 3 × 5 = 15, getrainde planners 4 × 3 = 12, interface te laat 2 × 4 = 8. Sponsor en proceseigenaar tekenen de drie risico’s met eigenaren, de besluiten per gat en de go-live-voorwaarden. Een visgraat is hier niet nodig."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Familie C stapt over op een nieuw aanvraagsysteem, over zes weken. De acceptatielijst heeft 40 criteria, waaronder die uit Measure. Na de demo en een workshop met twee planners: 31 passen zoals geleverd, 6 passen na configuratie of een andere werkwijze, 3 zijn niet beschikbaar, onder meer het tweede weekrapport. Er zijn 120 openstaande aanvragen te migreren, de interface met het planningssysteem komt van de leverancier in week 4, en één planner kent als enige de postcoderegels. De sponsor zegt: “Analyse is voor verbeterprojecten. We hebben een plan.”",
-        "ask": "Wat analyseer je in die week, en wat neem je mee naar de fasepoort?",
-        "reveal": "Je analyseert in één week de risico’s, de afhankelijkheden en de fit-gap, licht. Fit-gap: 31 van de 40 (77,5%) passen. De 6 gedeeltelijke passingen krijgen elk een besluit (configureren of werkwijze) met eigenaar en datum. De 3 gaten krijgen accepteren, noodgreep of een wijziging bij de leverancier; het tweede weekrapport gebruiken de planners elke dag, dus dat wordt een go-live-voorwaarde.\n\nAfhankelijkheden: de interface in week 4 laat twee weken om te testen en is de kritieke keten; de postcoderegels in één hoofd zijn een sleutelpersoon-risico. Risico’s, kans maal gevolg: migratie van 120 aanvragen 3 × 5 = 15, getrainde planners 4 × 3 = 12, interface te laat 2 × 4 = 8. Sponsor en proceseigenaar tekenen de drie risico’s met eigenaren, de besluiten per gat en de go-live-voorwaarden. Een visgraat is hier niet nodig."
-      },
       "said": "Wat je hoort in projecten: “Analyse is voor verbeterprojecten. Wij leveren een systeem op.”",
       "recall": [
         {
@@ -314,6 +593,49 @@ export default {
           ],
           "answer": "Een besluit met eigenaar en datum: een noodgreep bij go-live, een wijziging bij de leverancier daarna",
           "why": "Een gat krijgt een besluit met eigenaar en datum. Een notitie beslist niets, maatwerk nu is het duurste antwoord en de eis laten vallen zonder de gebruikers is niet aan het projectteam."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je team zet een nieuw systeem neer en de sponsor vraagt wat Analyse hier oplevert. Welke dingen leg je voor aan de fasepoort? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De risico’s, gescoord op kans en gevolg, met een eigenaar voor de top",
+            "Een besluit per gat uit de fit-gap, met eigenaar en datum",
+            "De voorwaarden voor go-live",
+            "Een visgraatdiagram van de fouten in het oude proces",
+            "De afhankelijkheden, met de keten die de datum bepaalt"
+          ],
+          "answers": [
+            "De risico’s, gescoord op kans en gevolg, met een eigenaar voor de top",
+            "Een besluit per gat uit de fit-gap, met eigenaar en datum",
+            "De voorwaarden voor go-live",
+            "De afhankelijkheden, met de keten die de datum bepaalt"
+          ],
+          "why": "Bij opleveren tekent de sponsor voor risico’s, afhankelijkheden, besluiten per gat en de go-live-voorwaarden. Een visgraat over het oude proces hoort niet bij deze lichte Analyse."
+        },
+        {
+          "q": "Een collega zegt woorden uit de opleverfase die je niet kent. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Risico",
+              "Wat kan misgaan, gescoord als kans maal gevolg"
+            ],
+            [
+              "Afhankelijkheid",
+              "Wat klaar moet zijn voordat iets anders kan beginnen"
+            ],
+            [
+              "Fit-gap",
+              "De nieuwe oplossing naast de eisen en het huidige proces"
+            ],
+            [
+              "Gat",
+              "Een eis waar de nieuwe oplossing niet aan voldoet zoals geleverd"
+            ]
+          ],
+          "why": "Een risico is iets wat kan misgaan en een afhankelijkheid is iets wat eerst klaar moet zijn. Fit-gap is de vergelijking, en een gat is de eis die daarbij niet past."
         }
       ],
       "situation": {
@@ -371,19 +693,92 @@ export default {
           "why": "Als de meeste problemen bij het systeem horen, ligt de kans op een oorzaak in het systeem hoger. De 94% is een schatting van Deming, geen gemeten wet; het is een reden om eerst naar het systeem te kijken."
         }
       ],
-      "teach": [
-        "In Analyse ligt de aangetoonde oorzaak vaak buiten het bereik van het project: in een andere afdeling, in beleid of in een besluit van de sponsor. Deming schatte dat ongeveer 94% van de problemen bij het systeem hoort, dat het management beheert, en ongeveer 6% bij bijzondere oorzaken. Lees dat als zijn oordeel, niet als meetresultaat. In de module Als je vastzit past de les Oorzaken onder de oppervlakte dit toe op een project; hier gaat het om het proces van de klant.",
-        "“Menselijke fout” is geen grondoorzaak. Het stopt de zoektocht bij de persoon. Just culture (Dekker) vraagt wat de fout waarschijnlijk maakte: een onduidelijk formulier, tijdsdruk, een scherm dat een veld verbergt. Noem de omstandigheid, niet de persoon. Mensen delen geen feiten meer als Analyse een zoektocht naar een schuldige wordt.",
-        "Er is vaak meer dan één oorzaak. 5 keer waarom volgt één pad; Card (2017) bekritiseerde het precies daarom: het antwoord hangt af van wie vraagt, de keten stopt waar de vrager iets kan doen en oorzaken die samenwerken blijven buiten beeld. Gebruik 5 keer waarom voor een eenvoudige keten en het visgraatdiagram met data voor de rest. Bij de late aanvragen zijn onvolledige formulieren en ontwerpcapaciteit allebei bijdragende oorzaken; het ene oplossen laat het andere staan.",
-        "Ligt een oorzaak buiten je scope, verberg haar dan niet en verras de sponsor niet. Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met een vraag: “van wie is dit getal?” Dan naar de sponsor vóór de fasepoort, met de oorzaak en haar omvang, wat binnen de scope valt en opties met de kosten van elk: de scope wijzigen, de eigenaar vragen te handelen, of de grens accepteren. Zo houd je de sponsor.",
-        "Vragen van een senior: wie is eigenaar van deze oorzaak? Wat laten de data zien en hoe zeker zijn we? Wat kunnen we binnen onze scope doen dat de Y toch beweegt? Wat verliest de sponsor als we het zeggen? Is het beleid er met reden, bijvoorbeeld een regel van de toezichthouder? Niet elke oorzaak buiten de scope pak je aan: een wettelijke regel blijft, en je plant eromheen."
+      "parts": [
+        {
+          "id": "system",
+          "title": "Het systeem, niet de persoon",
+          "teach": [
+            "De derde aanvraag deze week heeft een verkeerd adres. “Menselijke fout”, zegt de ontwerpmanager. Dat is geen grondoorzaak: de zoektocht stopt bij de persoon, voordat je iets hebt gevonden wat je kunt veranderen. Just culture (Dekker) vraagt iets anders: wat maakte de fout waarschijnlijk? Een onduidelijk formulier, tijdsdruk, een scherm dat een veld verbergt. Noem de omstandigheid, niet de persoon.",
+            "Deming schatte dat ongeveer 94% van de problemen bij het systeem hoort: de regels, indeling en middelen waarin mensen werken, die het management beheert. Zo’n 6% komt van bijzondere oorzaken. Lees dat als zijn oordeel, niet als meting. Het is een reden om eerst naar het systeem te kijken. Mensen delen geen feiten meer als Analyse een zoektocht naar een schuldige wordt."
+          ],
+          "why": [
+            "Dezelfde omstandigheid maakt dezelfde fout bij de volgende persoon weer waarschijnlijk. Wie alleen de persoon aanpakt, laat de omstandigheid staan.",
+            "Mensen werken binnen het systeem dat anderen voor hen hebben ingericht. Een fout die steeds opnieuw voorkomt, wijst daarom eerder op dat systeem dan op de mensen."
+          ],
+          "simpler": [
+            "Denk aan een drukke kruising waar steeds botsingen gebeuren. Je kunt elke bestuurder verwijten dat hij niet oplette. Of je vraagt waarom de borden ontbreken en wie een rotonde kan bouwen.",
+            "Denk aan een trap waar steeds iemand struikelt. De ene mensen noemen dat pech, de andere kijken naar de tree die te smal is. De tree repareren helpt iedereen die de trap neemt."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "several",
+          "title": "Meer dan één oorzaak",
+          "teach": [
+            "Bij de te late aanvragen zijn onvolledige formulieren en te weinig ontwerpcapaciteit allebei bijdragende oorzaken: ze werken samen. Los je de ene op, dan blijft de andere staan. Een keten van 5 keer waarom eindigt bij “te weinig planners”, maar komen aanvragen ook te laat in weken met volledige bezetting? Dan miste de keten minstens één oorzaak.",
+            "Card (2017) bekritiseerde 5 keer waarom precies daarom: het antwoord hangt af van wie vraagt, de keten stopt waar de vrager iets kan doen, en oorzaken die samenwerken blijven buiten beeld. Gebruik 5 keer waarom voor een eenvoudige keten, en het visgraatdiagram met data voor de rest."
+          ],
+          "why": [
+            "Een proces heeft meer onderdelen die vertraging geven. Haal je er één weg, dan blijft de vertraging van de andere onderdelen.",
+            "Een keten laat maar één pad zien. Draagt een tweede pad bij, dan staat het niet op de keten, en dan is het beeld te klein."
+          ],
+          "simpler": [
+            "Denk aan een auto die moeilijk start. Als de accu zwak is én de bougies versleten zijn, lost een nieuwe accu het probleem maar half op. Pas als je beide weet, start hij weer goed.",
+            "Denk aan een kaart met maar één route. Zit er een tweede weg naar het dorp die ook druk is, dan zie je die nooit. Kijk dus altijd of de kaart meer wegen laat zien."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "outside",
+          "title": "Een oorzaak buiten je scope",
+          "teach": [
+            "Soms ligt de aangetoonde oorzaak buiten wat jouw project mag veranderen: bij een andere afdeling, in beleid, of in een besluit van de sponsor. Verberg haar niet en verras de sponsor niet. Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met de vraag: “van wie is dit getal?”.",
+            "Ga dan naar de sponsor, vóór de fasepoort, onder vier ogen. Breng de oorzaak en haar omvang, wat binnen je scope valt en opties met de kosten van elk: de scope wijzigen, de eigenaar vragen te handelen, of de grens accepteren. Werk intussen door aan wat binnen je scope valt. Zo houd je de sponsor."
+          ],
+          "why": [
+            "Wie voor het eerst in een vergadering hoort dat zijn eigen regel kosten veroorzaakt, verdedigt zich in plaats van mee te denken. Vooraf en in privé blijft er ruimte om te kiezen.",
+            "Opties met kosten geven de sponsor iets om uit te kiezen. Een verwijt geeft hem alleen iets om af te wijzen."
+          ],
+          "simpler": [
+            "Denk aan een collega die een fout in jouw werk ontdekt. Roept hij het in de teamvergadering, dan voel je je betrapt. Komt hij eerst bij je langs met een voorstel, dan werk je samen aan de oplossing.",
+            "Denk aan een kok die een fout in het menu van de chef ziet. Hij zegt het niet voor de volle zaal, maar bespreekt het in de keuken, met een alternatief erbij."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "De 3,6 dagen wachten voor ontwerp blijken uit twee oorzaken te komen: 2,5 dagen door de regel dat ontwerp aanvragen alleen op maandag oppakt, ingevoerd door het managementteam, en 1,1 dag rij die groeit door onvolledige aanvragen die op ontbrekende gegevens wachten. De ontwerpmanager zegt: “planners voeren onvolledige gegevens in, dat is hun fout.” Je scope is het aanvraagproces van familie A. De sponsor is het hoofd van de eenheid, die de regel twee jaar geleden invoerde.",
+            "ask": "Wat neem je mee naar de fasepoort, en met wie praat je in welke volgorde?",
+            "reveal": "Twee oorzaken, niet één: de maandagregel is 2,5 van de 3,6 dagen (69%), de rij door onvolledige aanvragen 1,1 dag (31%). De tweede ligt binnen je scope: pas het formulier en de controle bij binnenkomst aan, zodat een aanvraag zonder tekening niet doorgaat. De regel is van de sponsor.\n\nVolgorde: eerst de ontwerpmanager onder vier ogen, met de getallen en de vraag wat zijn team nodig heeft. Dan de sponsor vóór de fasepoort, onder vier ogen, met drie opties: de regel wijzigen naar dagelijks oppakken, volledige aanvragen dagelijks overdragen naast de regel, of 2,5 dagen accepteren en in de businesscase zetten. Schrijf niet “planners voeren onvolledige gegevens in” maar “het formulier laat een aanvraag zonder tekening door”."
+          },
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "accept",
+          "title": "Wat je laat staan",
+          "teach": [
+            "Niet elke oorzaak buiten de scope pak je aan. Een wettelijke regel, zoals de termijn die de gemeente voor een vergunning hanteert, blijft. Dan plan je eromheen: je vraagt de vergunning eerder aan en laat de termijn eerlijk zien in de doorlooptijd.",
+            "Vragen van een senior bij elke oorzaak buiten de scope: wie is eigenaar? Wat laten de data zien en hoe zeker zijn we? Wat kunnen we binnen onze scope doen dat de uitkomst toch beweegt? Wat verliest de sponsor als we het zeggen? Is het beleid er met reden, bijvoorbeeld een regel van de toezichthouder?"
+          ],
+          "why": [
+            "Een wet verander je niet met een project. Je kunt wel de gevolgen verkleinen door vroeger te beginnen en de wachttijd mee te nemen in de planning.",
+            "Deze vragen scheiden wat je kunt veranderen van wat je moet accepteren. Zo besteed je je tijd aan oorzaken die je echt kunt aanpakken."
+          ],
+          "simpler": [
+            "Denk aan een rivier waar je geen brug over mag bouwen. De rivier blijft, dus plan je de route eromheen en reken je de omweg mee in je reistijd. Doe je dat niet, dan kom je steeds te laat.",
+            "Denk aan een pakketdienst die in de buurt de bezorgtijden niet kan veranderen. Je bestelt eerder en houdt rekening met de levertijd, in plaats van te klagen dat het te lang duurt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "De 3,6 dagen wachten voor ontwerp blijken uit twee oorzaken te komen: 2,5 dagen door de regel dat ontwerp aanvragen alleen op maandag oppakt, ingevoerd door het managementteam, en 1,1 dag rij die groeit door onvolledige aanvragen die op ontbrekende gegevens wachten. De ontwerpmanager zegt: “planners voeren onvolledige gegevens in, dat is hun fout.” Je scope is het aanvraagproces van familie A. De sponsor is het hoofd van de eenheid, die de regel twee jaar geleden invoerde.",
-        "ask": "Wat neem je mee naar de fasepoort, en met wie praat je in welke volgorde?",
-        "reveal": "Twee oorzaken, niet één: de maandagregel is 2,5 van de 3,6 dagen (69%), de rij door onvolledige aanvragen 1,1 dag (31%). De tweede ligt binnen je scope: pas het formulier en de controle bij binnenkomst aan, zodat een aanvraag zonder tekening niet doorgaat. De regel is van de sponsor.\n\nVolgorde: eerst de ontwerpmanager onder vier ogen, met de getallen en de vraag wat zijn team nodig heeft. Dan de sponsor vóór de fasepoort, onder vier ogen, met drie opties: de regel wijzigen naar dagelijks oppakken, volledige aanvragen dagelijks overdragen naast de regel, of 2,5 dagen accepteren en in de businesscase zetten. Schrijf niet “planners voeren onvolledige gegevens in” maar “het formulier laat een aanvraag zonder tekening door”."
-      },
       "said": "Wat je hoort in projecten: “Dit is een menselijke fout. Train de mensen en het is opgelost.”",
       "recall": [
         {
@@ -431,6 +826,48 @@ export default {
           ],
           "answer": "Je plant eromheen: je vraagt de vergunning eerder aan en toont haar in de doorlooptijd",
           "why": "Een wettelijke termijn blijft; je kunt wel eerder aanvragen en eerlijk rapporteren. De gemeente vragen, de oorzaak verzwijgen of de scope oprekken zijn pogingen om iets te veranderen wat het project niet beheert."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je analyse laat een oorzaak zien die buiten je scope ligt. Wat doe je? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De oorzaak uit het rapport laten, want het project kan er niets aan doen",
+            "Eerst met het bewijs naar de eigenaar van het getal, onder vier ogen",
+            "Voor de fasepoort met de sponsor praten, met opties en kosten",
+            "Binnen je scope doorwerken aan wat de uitkomst toch beweegt",
+            "De scope stilzwijgend vergroten, zodat het project de oorzaak zelf aanpakt"
+          ],
+          "answers": [
+            "Eerst met het bewijs naar de eigenaar van het getal, onder vier ogen",
+            "Voor de fasepoort met de sponsor praten, met opties en kosten",
+            "Binnen je scope doorwerken aan wat de uitkomst toch beweegt"
+          ],
+          "why": "Eerst de eigenaar, dan de sponsor met opties, en intussen doorwerken binnen je scope. De oorzaak weglaten of de scope stilzwijgend oprekken verbergt iets voor de mensen die voor het rapport tekenen."
+        },
+        {
+          "q": "Een nieuwe collega vraagt wat de begrippen betekenen die je vandaag gebruikte. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Menselijke fout",
+              "Een beschrijving waar de zoektocht stopt, geen oorzaak"
+            ],
+            [
+              "Just culture",
+              "Vragen wat de fout waarschijnlijk maakte, niet wie"
+            ],
+            [
+              "Bijdragende oorzaken",
+              "Meerdere oorzaken die samen het probleem veroorzaken"
+            ],
+            [
+              "Systeem",
+              "Regels, indeling en middelen die het management beheert"
+            ]
+          ],
+          "why": "Menselijke fout beschrijft alleen, en just culture vraagt naar de omstandigheden. Bijdragende oorzaken werken samen, en het systeem is wat het management beheert."
         }
       ],
       "situation": {

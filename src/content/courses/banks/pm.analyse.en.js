@@ -30,7 +30,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "At the narrow bottom are the verified causes: for these you showed that the effect follows the cause."
+        "quote": "At the bottom are the verified causes: for these you showed that the effect follows the cause."
       },
       "kind": "match",
       "q": "Match each step of the funnel to its description.",
@@ -60,7 +60,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.funnel",
-        "quote": "The fishbone (Ishikawa) diagram puts the problem at the head and the possible causes on bones by category."
+        "quote": "The problem sits in the head of a fish, the possible causes sit on bones, by category."
       },
       "q": "Which tool arranges possible causes by category around the problem?",
       "options": [
@@ -96,7 +96,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”)."
+        "quote": "First group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”)."
       },
       "kind": "order",
       "q": "Put the steps from 30 notes to a choice in the right order.",
@@ -114,7 +114,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.choose",
-        "quote": "Quick fix: when the cause is clear and the fix cheap and reversible, do it and measure."
+        "quote": "If the cause is clear and the fix cheap and reversible, you do a quick fix and measure whether it works."
       },
       "q": "A quarterly overview goes to the customer with a wrong date column. Nobody is harmed by it, the cause is known and the fix is a small, reversible change in the template. What do you choose?",
       "options": [
@@ -132,7 +132,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "In DMAIC, Analyse stays light and gets a different question: not “why does the process fail”, but “what can stop us from delivering, and where does the new solution not fit the process it must carry”."
+        "quote": "Not “why does the process fail?”, but “what can stop us from delivering, and where does the new solution not fit the work it must carry?”."
       },
       "kind": "best",
       "q": "A production line moves to a new hall in eight weeks. The plant manager wants to skip Analyse. What is the best answer?",
@@ -152,7 +152,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.delivery",
-        "quote": "Fit-gap: the new solution against the requirements and the current process from Measure: fits, fits after a change, or does not fit."
+        "quote": "In a fit-gap you lay the new solution next to the requirements and the current process from Measure."
       },
       "kind": "all",
       "q": "Which things do you analyse in a delivery project? Tick all that apply.",
@@ -176,7 +176,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Just culture (Dekker) asks what made the error likely: an unclear form, time pressure, a screen that hides a field."
+        "quote": "Just culture (Dekker) asks something else: what made the error likely?"
       },
       "q": "A return is attributed in the report to “planner’s slip”. According to just culture, what is the right follow-up question?",
       "options": [
@@ -194,7 +194,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.outside",
-        "quote": "Take the evidence to the owner first, in private, with a question: “whose number is this?” Then to the sponsor before the tollgate, with the cause and its size, what lies inside the scope and options with the cost of each: change the scope, ask the owner to act, or accept the limit."
+        "quote": "Take the evidence to the owner first, in private, with a question: “whose number is this?”."
       },
       "kind": "best",
       "q": "A verified cause lies in the policy of a manager who is a peer of your sponsor. What is the best first step?",

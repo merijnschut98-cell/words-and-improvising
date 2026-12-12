@@ -18,23 +18,96 @@ export default {
           "why": "Analyse uses data to find the why. Solutions belong to Improve, popularity is no evidence, and the baseline and the charter are already done."
         }
       ],
-      "teach": [
-        "Analyse is the third phase of DMAIC: Define, Measure, Analyse, Improve, Control. In DMAIC, Measure gave you the current state and a baseline; Analyse answers the why. The phase product is a short list of verified root causes, accepted by the sponsor and the process owner at the tollgate. Without it Improve starts from a hunch, and you may fix something that was never the problem.",
-        "Think of a funnel. At the wide top are the possible causes: everything the team can think of, without judging. In the middle are the likely causes: they stay because the data from Measure point at them, for example the step where the waiting sits. At the narrow bottom are the verified causes: for these you showed that the effect follows the cause. A root cause is the deepest cause you can still act on. A countermeasure belongs to Improve.",
-        "Two basic tools fill the top. The fishbone (Ishikawa) diagram puts the problem at the head and the possible causes on bones by category. For production the categories are the 6M: man, machine, method, material, measurement and mother nature. For services, headings such as people, policies, procedures and place work better. It organises ideas; it does not say which idea is true. The lesson Ishikawa and the limits of 5 whys in Engineering problem solving draws one in full.",
-        "The second tool is 5 why: ask why about each answer until you reach a cause you can act on. Ohno used it at Toyota. Five is a rule of thumb, not a law. It works well for one chain of cause and effect, such as a broken part. Its limits come in a later lesson: the answers depend on who asks, and a process problem often has several causes at once. See the lesson 5 whys: asking past the symptom in Engineering problem solving."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.funnel.tree",
-          "after": "example",
-          "alt": "Tree with the problem, the waiting before design, and four fishbone headings, each with one possible cause: people, policies, procedures and place."
+          "id": "phase",
+          "title": "What Analyse does",
+          "teach": [
+            "A connection request takes nine days, and 3.6 of them sit idle in the hand-off to design. That is measured. Now the team wants to know why. In a session thirty possible reasons come up. Which one is right? Finding out is Analyse, the third phase of DMAIC: Define, Measure, Analyse, Improve, Control.",
+            "The result is a short list of verified root causes. A root cause is the deepest cause you can still act on. The sponsor (the manager who pays for the project) and the process owner (the manager of the process) accept the list at the tollgate, the moment when it is decided whether the project goes on. Without that list, Improve starts from a hunch."
+          ],
+          "why": [
+            "A reason can sound logical and still not be the cause. Only the data from Measure show which of the thirty reasons fits the waiting that was measured.",
+            "Improve builds a fix on a cause. If the cause is wrong, the fix does not work and the money is gone. That is why the sponsor first signs for causes that are proven."
+          ],
+          "simpler": [
+            "Think of a doctor with a patient who has a headache. There are thirty possible explanations. They first examine what the symptoms show and only then prescribe something. Analyse is that examination, before the treatment.",
+            "Think of a builder who sees water in the house. If they lay new roof tiles at once, they may repair a roof that never leaked while the leak was at the drain. First find the leak, then repair."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "funnel",
+          "title": "The funnel",
+          "teach": [
+            "Think of a funnel with three layers. At the top are the possible causes: everything the team thinks of, without judging. In the middle are the likely causes: they stay because the data from Measure point at them, for example at the step where the waiting sits. At the bottom are the verified causes: for these you showed that the effect follows the cause.",
+            "An example: “design is understaffed” is on the list. The data point at design, because that is where work waits longest. That makes it likely. It is verified only when it turns out that the wait grows when the queue grows. A countermeasure, such as hiring people, is what you do about a cause. You choose it afterwards, in Improve."
+          ],
+          "why": [
+            "Data rule out causes before you spend time on them. So of thirty possible causes, a few remain that you really test.",
+            "That the waiting sits at a place does not prove that the cause you suspect there creates the waiting. Something else can be going on at the same place."
+          ],
+          "simpler": [
+            "Think of a job application round. Many people send a letter, a few are invited because their CV fits the vacancy, and one gets the job after it turned out they can really do the work.",
+            "Think of a fire fighter who sees smoke from one house. That house is suspect, but only when they find the fire there do they know for sure. Only then do they choose what to put it out with."
+          ],
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "fishbone",
+          "title": "The fishbone diagram",
+          "teach": [
+            "How do you fill the top of the funnel? With a fishbone diagram (Ishikawa). The problem sits in the head of a fish, the possible causes sit on bones, by category. The diagram organises ideas. It does not say which idea is true.",
+            "Which categories do you pick? For production, the 6M: man, machine, method, material, measurement and mother nature. For services, such as an office that handles requests, people, policies, procedures and place work better. Policies are the organisation’s rules, procedures the fixed ways of working, place the location and route of the work."
+          ],
+          "why": [
+            "A blank sheet invites the first idea that comes up. The bones make the team think per category, so fewer causes are forgotten.",
+            "A factory and an office go wrong in different places. Categories that fit the work send the team to the corners where something can really be hiding."
+          ],
+          "simpler": [
+            "Think of a shopping list that you sort by supermarket aisle. Without the sorting you forget the dairy, with it you walk past every aisle. The sorting does not say what you buy, only where you did not look yet.",
+            "Think of a mover who labels boxes by room. The rooms of an office differ from those of a factory. So you pick the sorting that fits the building, not the one you happen to know."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.funnel.tree",
+              "alt": "Tree with the problem, the waiting before design, and four fishbone headings, each with one possible cause: people, policies, procedures and place."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "The team looks for the cause of the 3.6 days of waiting before design. A fishbone with four service headings gets, among others: people: two vacancies in design; policies: large projects go first; procedures: forms are typed again; place: files go by courier to the second office. These are possible causes.\n\nThe data from Measure show that 30% of the requests reach design incomplete and that the queue grows after a full week. Those two stay as likely. The team tests them in the next lessons; only when the data confirm it is a cause verified."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "whys",
+          "title": "5 why",
+          "teach": [
+            "A printer gives an error. Why? The paper is stuck. Why? The roller is dirty. Why? Nobody cleans it. That is how 5 why works: after each answer you ask why again, until you reach a cause you can act on. Ohno used it at Toyota.",
+            "Five is a rule of thumb, not a law. The method works well for one chain of cause and effect, such as a broken part. In a process problem several causes often work together, and then one chain is too narrow. The answer also depends on who asks the questions."
+          ],
+          "why": [
+            "Each answer is itself the effect of something else. By going on asking you walk the chain back from what you see to what causes it, until you reach something you can change.",
+            "A chain follows the first answer the asker thinks of, so another asker walks another path. And a chain has one path, while a process can have several."
+          ],
+          "simpler": [
+            "Think of a child who asks “why?” after every answer. Each answer turns out to be an effect itself. You dig on until you reach the place where you can change something.",
+            "Think of a river that you follow upstream to its source. If the river has several tributaries, one path does not bring you to all of them. A process with several causes at once is such a river."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "The team looks for the cause of the 3.6 days of waiting before design. A fishbone with four service headings gets, among others: people: two vacancies in design; policies: large projects go first; procedures: forms are typed again; place: files go by courier to the second office. These are possible causes.\n\nThe data from Measure show that 30% of the requests reach design incomplete and that the queue grows after a full week. Those two stay as likely. The team tests them in the next lessons; only when the data confirm it is a cause verified."
-      },
       "said": "What you hear on projects: “We know the cause, let us fix it right away.”",
       "recall": [
         {
@@ -80,6 +153,36 @@ export default {
           ],
           "answer": "The deepest cause you can still act on",
           "why": "A root cause is the deepest cause you can act on. Popularity and the first clue say nothing about that; a cause nobody can act on is no handle for Improve."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You explain to a colleague what Analyse is about. Which things belong to Analyse? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Putting a countermeasure in place and measuring whether it works",
+            "Organising possible causes, for example on a fishbone diagram",
+            "Using data to show which causes are likely",
+            "Redoing the baseline from Measure with more samples",
+            "Narrowing the list to verified root causes that the sponsor accepts"
+          ],
+          "answers": [
+            "Organising possible causes, for example on a fishbone diagram",
+            "Using data to show which causes are likely",
+            "Narrowing the list to verified root causes that the sponsor accepts"
+          ],
+          "why": "Analyse organises the possible causes, tests them with data and ends with verified root causes. Putting a countermeasure in place belongs to Improve, and the baseline is already done in Measure."
+        },
+        {
+          "q": "Put the layers of the funnel in order, from top to bottom.",
+          "kind": "order",
+          "items": [
+            "Everything the team can think of, without judging",
+            "Causes that the data from Measure point at",
+            "Causes for which you showed that the effect follows them",
+            "Choosing a countermeasure, in Improve"
+          ],
+          "why": "The funnel runs from possible to likely to verified. Only then do you choose a countermeasure, and you do that in Improve."
         }
       ],
       "situation": {
@@ -141,24 +244,96 @@ export default {
           "why": "Scoring on effect on the Y makes the choice checkable. Voting measures popularity, testing 30 causes does not fit the time and the sponsor’s pick is not data."
         }
       ],
-      "teach": [
-        "A fishbone session gives 30 notes. You cannot test them all. Group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”). Score the rest. Voting with dots feels fair, but it measures popularity and the loudest voice, not how strongly a cause can move the Y.",
-        "The cause-and-effect matrix scores each candidate against what the customer cares about. Put the outputs on top, each with a weight from 1 to 10. Give each candidate a score per output for how strongly it can move that output: 0 none, 1 weak, 3 medium, 9 strong. Multiply score by weight and add up per candidate. The highest totals go into testing.",
-        "Be honest about what the matrix is: structured opinion. It uses the team’s knowledge, and the data from Measure should feed the scores: the step with 3.6 days of waiting scores higher. The matrix chooses what you test; it never proves a cause. A 9 everywhere means nobody thought. Write the reason next to each score so that a critic can check it.",
-        "Then decide how deep to go. Containment: when the customer is hurt now, protect the customer first and look for the cause later, as in 8D. Quick fix: when the cause is clear and the fix cheap and reversible, do it and measure. Root cause: when the problem returns or the fix is expensive or hard to undo. Set a time-box, for example three weeks, so that Analyse does not run for months.",
-        "Containment is not a cure: a temporary action keeps the symptom away while the cause stays. Write down what is temporary and who removes it again. The lessons 8D: contain, find the cause, fix it for good in Engineering problem solving and 8D: the real cause and the escape point in Quality basics teach the steps."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.choose.matrix",
-          "after": "example",
-          "alt": "Table of a cause-and-effect matrix with three candidates, their scores for lead time and complaints and the total."
+          "id": "notes",
+          "title": "From thirty notes to candidates",
+          "teach": [
+            "A fishbone session puts thirty notes on the wall. You cannot test them all. First group the duplicates and remove what is not a cause, such as a solution in disguise (“two more people”). Then you have to choose from what is left.",
+            "Voting with dots feels fair, but it measures how popular an idea is and who speaks loudest. It does not measure how strongly a cause can move the outcome you want to improve. In Six Sigma language that outcome is called the Y, here the lead time."
+          ],
+          "why": [
+            "Testing thirty causes takes more time than the team has. Cleaning up first makes the list short enough to choose from.",
+            "A vote depends on who is in the room and who persuades. How much a cause moves the outcome has nothing to do with that."
+          ],
+          "simpler": [
+            "Think of a cupboard that is full before you move. You cannot take everything, so first you take out the duplicates and the rubbish. Only then do you see what is worth taking along.",
+            "Think of a talent show where the audience votes. The winner is the most popular act, not the best singer. A vote measures how many people like something, not how good it is."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "matrix",
+          "title": "The cause-and-effect matrix",
+          "teach": [
+            "A cause-and-effect matrix is a table that scores each candidate against what the customer cares about. Put those outcomes on top, each with a weight from 1 to 10. Give each candidate a score per outcome for how strongly it can move that outcome: 0 none, 1 weak, 3 medium, 9 strong. Multiply score by weight and add up per candidate. That is its total.",
+            "Be honest about what the matrix is: structured opinion. The data from Measure must feed the scores: the step with 3.6 days of waiting scores higher. The matrix chooses what you test; it never proves a cause. Write the reason next to each score so that a critic can check it. A 9 everywhere means nobody thought."
+          ],
+          "why": [
+            "By scoring per outcome and multiplying by the weight, a candidate counts for more when it moves an important outcome strongly.",
+            "The scores come from people’s heads, not from a measurement. A reason next to each makes them checkable, so an opinion can be followed up in a way a vote cannot."
+          ],
+          "simpler": [
+            "Think of comparing three cars with a points list. You give points per feature, let the features you care about count heavier and add up. The list helps you choose which to test drive; it does not drive the car for you.",
+            "Think of a judge who gives a mark and writes down why. Another judge can check that mark and argue about it. Without the reason it is only a feeling."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.choose.matrix",
+              "alt": "Table of a cause-and-effect matrix with three candidates, their scores for lead time and complaints and the total."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "The team has three candidates left for requests that are late. Output 1: lead time within 10 working days, weight 10. Output 2: complaints, weight 5.\n\nIncomplete paper forms: 9 on lead time, 3 on complaints: 90 + 15 = 105. Understaffed design team: 9 and 1: 90 + 5 = 95. Wording of the quote template: 1 and 3: 10 + 15 = 25.\n\nThe template drops out. The team tests the forms and the staffing."
+          },
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "depth",
+          "title": "How deep do you go?",
+          "teach": [
+            "Not every problem needs a root cause. A batch of invoices went out with the wrong VAT rate and customers are calling in anger. Then you first recall the invoices and call the customers. That is containment. Containment is a temporary action that protects the customer while you are still looking for the cause.",
+            "If the cause is clear and the fix cheap and reversible, you do a quick fix and measure whether it works. Look for a root cause when the problem returns or the fix is expensive or hard to undo. So choose by the harm to the customer and what a mistake costs."
+          ],
+          "why": [
+            "A customer who is hurt now cannot wait until the cause is found. That is why protection comes before investigation.",
+            "A cheap, reversible fix costs little if it fails, so trying is faster than finding out. An expensive or irreversible fix cannot be undone, so the cause comes first."
+          ],
+          "simpler": [
+            "Think of a leaking tap in your kitchen. First you put a bucket down and shut the main valve, so the water does no more damage. Only then do you work out why it leaks.",
+            "Think of a light bulb that blows. Screwing in a new one is cheap and you see at once whether it helps. If it keeps blowing, you look for the cause in the fitting or the wiring."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "timebox",
+          "title": "Containment and the time-box",
+          "teach": [
+            "Containment is not a cure: the cause stays, and the symptom stays away only as long as the action is there. So write down what is temporary and who removes it again.",
+            "Also set a time-box: a time limit for Analyse agreed in advance, for example three weeks, so that it does not run for months. Inside the box you test the top candidates of the matrix and keep the rest on a list, in case the top disappoints."
+          ],
+          "why": [
+            "A temporary action hides the symptom without removing the cause. If it is forgotten, the problem looks solved while it is only covered up.",
+            "Without a limit there is always one more candidate worth testing. A box forces a choice, and the list keeps the rest within reach."
+          ],
+          "simpler": [
+            "Think of a plaster on a wound that is infected. The plaster hides the sight, but the infection goes on. You have to know it is only a plaster, and who takes it off again.",
+            "Think of an exam with a fixed time. You answer the questions that earn the most first and leave the rest. Without a clock you would go on forever with the last detail."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "The team has three candidates left for requests that are late. Output 1: lead time within 10 working days, weight 10. Output 2: complaints, weight 5.\n\nIncomplete paper forms: 9 on lead time, 3 on complaints: 90 + 15 = 105. Understaffed design team: 9 and 1: 90 + 5 = 95. Wording of the quote template: 1 and 3: 10 + 15 = 25.\n\nThe template drops out. The team tests the forms and the staffing, inside a time-box of three weeks. The customers of the open complaints meanwhile get a temporary confirmation by phone, as containment."
-      },
       "said": "What you hear on projects: “Let us just vote, then we know what the team thinks.”",
       "recall": [
         {
@@ -201,6 +376,36 @@ export default {
           ],
           "answer": "Test the top three or four inside the time-box and keep the rest on a list",
           "why": "A time-box forces a choice: you test the top and keep the rest on the list in case the top disappoints. Testing everything or stretching the box makes Analyse endless, and one candidate is too narrow."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You use a cause-and-effect matrix with your team. What is true of it? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A high total proves that the cause is real",
+            "A score has a reason next to it, so a critic can check it",
+            "The weight says how strongly a cause moves the outcome",
+            "The data from Measure help to give the scores",
+            "The matrix chooses which causes you will test"
+          ],
+          "answers": [
+            "A score has a reason next to it, so a critic can check it",
+            "The data from Measure help to give the scores",
+            "The matrix chooses which causes you will test"
+          ],
+          "why": "The matrix is structured opinion: scores with reasons, fed by data, to choose what you test. A high score proves nothing, and the weight belongs to the outcome, not to the cause."
+        },
+        {
+          "q": "Put the steps in a sensible order, from first to last.",
+          "kind": "order",
+          "items": [
+            "Group duplicates and remove solutions in disguise",
+            "Score the candidates in the matrix, with a reason per score",
+            "Pick the top three or four",
+            "Test those candidates with data, inside the time-box"
+          ],
+          "why": "First you make the list short, then you score, then you pick the top and only then you test with data, within the agreed time."
         }
       ],
       "situation": {
@@ -258,18 +463,92 @@ export default {
           "why": "In delivery, Analyse examines risks, dependencies and the fit between new and current. A cause search belongs to an improvement project, the schedule to Improve and a baseline afterwards to Control."
         }
       ],
-      "teach": [
-        "A line move, an ERP roll-out or a new substation is a delivery project: it does not improve a running process, but it walks the same five phases. In DMAIC, Analyse stays light and gets a different question: not “why does the process fail”, but “what can stop us from delivering, and where does the new solution not fit the process it must carry”. Light means shorter, not absent.",
-        "You analyse three things. Risks: what can go wrong, scored as probability times impact on a scale of 1 to 5, with an owner and an action for the top. Dependencies: what must be ready before something else can start, such as a supplier interface, a permit or the data migration, and which chain sets the date. Fit-gap: the new solution against the requirements and the current process from Measure: fits, fits after a change, or does not fit.",
-        "Each gap needs a decision, not a note. The usual choices: configure the solution, change the way people work, have custom work built, accept the gap with a workaround, or drop the requirement with the sponsor’s consent. Custom work is the costliest, because it must be built, tested and maintained. Give each decision an owner and a date.",
-        "Light but separate: a few days, on paper. The Analyse tollgate asks the sponsor to accept the top risks with owners, the fit-gap with a decision per gap, and the conditions for go-live. If the current process itself has a big problem, for instance 20% returns, you include it: otherwise the delivery automates the problem. And if you are designing something new, DMADV or stage-gate fits better than DMAIC."
+      "parts": [
+        {
+          "id": "light",
+          "title": "Analyse in a delivery project",
+          "teach": [
+            "A factory moves a production line to a new hall. That does not improve a running process: it is a delivery project, putting something new in place and taking it into use. A new ERP system (the system for planning and administration) or a new substation is such a project. It walks the same five DMAIC phases.",
+            "Analyse stays light and asks a different question. Not “why does the process fail?”, but “what can stop us from delivering, and where does the new solution not fit the work it must carry?”. Light means shorter, not absent."
+          ],
+          "why": [
+            "In a delivery there is no running loss to explain. What goes wrong sits in what still has to happen: things that block and parts that do not fit.",
+            "You deliver on a date, with people who must work with it the next day. One week of study beforehand costs little compared with a failed go-live."
+          ],
+          "simpler": [
+            "Think of moving to a new house. You do not work out why the old house is broken. You look at what could hold up the move and whether your sofa fits through the door.",
+            "Think of a short inspection before you buy a car. It costs little time and afterwards you know what can go wrong. Skip it and you find out on the road."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "risks",
+          "title": "Risks and dependencies",
+          "teach": [
+            "A risk is something that can go wrong. You score it as probability times impact, both on a scale of 1 to 5. A probability of 2 and an impact of 5 gives 10. The higher the number, the sooner it gets attention. The top ones get an owner and an action.",
+            "Dependencies are things that must be ready before something else can start: an interface the supplier builds, a permit, the data migration (moving data to the new system). Find the chain that sets the date. That is where the real risk of delay sits."
+          ],
+          "why": [
+            "A large probability with a small impact and a small probability with a large impact are both less bad than both large. Multiplying gives that order.",
+            "A task that has to wait for another slips along when that other one runs late. The longest chain of waiting therefore decides when you are done."
+          ],
+          "simpler": [
+            "Think of a wedding. Rain on the day itself is a small chance with a big impact, a drunk uncle a big chance with a small impact. You arrange a tent for the first, because it weighs more.",
+            "Think of a row of dominoes. One stone can fall only when the one before it falls. The total time depends on the long row, not on a stone at the side."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "fitgap",
+          "title": "Fit-gap",
+          "teach": [
+            "In a fit-gap you lay the new solution next to the requirements and the current process from Measure. Each requirement fits as delivered, fits after a change, or does not fit. That last one is the gap. Say 30 of 40 requirements fit as delivered: that is 75%. The other ten need a decision.",
+            "The usual choices for a gap: configure the solution, change the way people work, have custom work built, accept the gap with a workaround or drop the requirement with the sponsor’s consent. Custom work is the costliest, because it must be built, tested and maintained."
+          ],
+          "why": [
+            "A requirement that does not fit only shows up when you lay the solution next to the real work. That is why you compare with the current process and not only with the brochure.",
+            "Every choice moves the cost to another place: money, way of working, time or risk. That is why someone must choose, with a date."
+          ],
+          "simpler": [
+            "Think of a new sofa that you lay next to your old sofa and your living room. Most furniture fits, a few pieces after a rearrangement, one does not. For that one you must choose: another sofa, another room or an extra table.",
+            "Think of a tailor. A jacket can be fitted with another button, a new lining or a new pattern, and the pattern is the costliest. You choose the cheapest one that solves the problem."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "gate",
+          "title": "Light but separate",
+          "teach": [
+            "A gap needs a decision, not a note. Give each decision an owner and a date. A few days of work, on paper, is enough. At the tollgate (the moment when the sponsor decides whether the project goes on) you ask the sponsor to accept the top risks with owners, the fit-gap with a decision per gap and the conditions for go-live, the day it goes into use.",
+            "If the current process itself has a big problem, for instance 20% returns, you include it: otherwise the delivery automates the problem. And if you are designing something entirely new, DMADV (Define, Measure, Analyse, Design, Verify) or a stage-gate fits better than DMAIC."
+          ],
+          "why": [
+            "A note commits nothing, so nobody acts. A decision with an owner and a date turns a gap into a task someone is held to.",
+            "A new system copies what the current process does. If there is a fault in it, it moves into the new environment, only faster."
+          ],
+          "simpler": [
+            "Think of a builder who says: “The floor is crooked.” A note on a list does not fix that. Only when someone gets the job, with a date, does the floor get straight.",
+            "Think of a mover who also takes the junk from the old rooms. In the new home the junk is still there, only in a new place."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Family C moves to a new request system in six weeks. The acceptance list has 40 criteria, including those from Measure. After the demo and a workshop with two planners: 31 fit as delivered, 6 fit after configuration or a changed way of working, 3 are not available, among them the second weekly report. There are 120 open requests to migrate, the interface with the planning system comes from the supplier in week 4, and one planner is the only one who knows the postcode rules. The sponsor says: “Analyse is for improvement projects. We have a plan.”",
+            "ask": "What do you analyse in that week, and what do you take to the tollgate?",
+            "reveal": "In one week you analyse the risks, the dependencies and the fit-gap, light. Fit-gap: 31 of 40 (77.5%) fit. The 6 partial fits each get a decision (configure or working method) with owner and date. The 3 gaps get accept, workaround or a change at the supplier; the planners use the second weekly report every day, so it becomes a go-live condition.\n\nDependencies: the interface in week 4 leaves two weeks to test and is the critical chain; the postcode rules in one head are a key-person risk. Risks, probability times impact: migration of 120 requests 3 × 5 = 15, trained planners 4 × 3 = 12, interface late 2 × 4 = 8. Sponsor and process owner sign the three risks with owners, the decisions per gap and the go-live conditions. A fishbone is not needed here."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Family C moves to a new request system in six weeks. The acceptance list has 40 criteria, including those from Measure. After the demo and a workshop with two planners: 31 fit as delivered, 6 fit after configuration or a changed way of working, 3 are not available, among them the second weekly report. There are 120 open requests to migrate, the interface with the planning system comes from the supplier in week 4, and one planner is the only one who knows the postcode rules. The sponsor says: “Analyse is for improvement projects. We have a plan.”",
-        "ask": "What do you analyse in that week, and what do you take to the tollgate?",
-        "reveal": "In one week you analyse the risks, the dependencies and the fit-gap, light. Fit-gap: 31 of 40 (77.5%) fit. The 6 partial fits each get a decision (configure or working method) with owner and date. The 3 gaps get accept, workaround or a supplier change; the planners use the second weekly report every day, so it becomes a go-live condition.\n\nDependencies: the interface in week 4 leaves two weeks for testing and is the critical chain; the postcode rules in one head are a key-person risk. Risks, probability times impact: migration of 120 requests 3 × 5 = 15, trained planners 4 × 3 = 12, interface late 2 × 4 = 8. Sponsor and process owner sign the three risks with owners, the decisions per gap and the go-live conditions. A fishbone is not needed here."
-      },
       "said": "What you hear on projects: “Analyse is for improvement projects. We are delivering a system.”",
       "recall": [
         {
@@ -314,6 +593,49 @@ export default {
           ],
           "answer": "A decision with owner and date: a workaround at go-live, a supplier change after",
           "why": "A gap gets a decision with an owner and a date. A note decides nothing, custom work now is the costliest answer and dropping the requirement without the users is not up to the project team."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Your team puts a new system in place and the sponsor asks what Analyse delivers here. Which things do you put before the tollgate? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The risks, scored on probability and impact, with an owner for the top",
+            "A decision per gap from the fit-gap, with owner and date",
+            "The conditions for go-live",
+            "A fishbone diagram of the faults in the old process",
+            "The dependencies, with the chain that sets the date"
+          ],
+          "answers": [
+            "The risks, scored on probability and impact, with an owner for the top",
+            "A decision per gap from the fit-gap, with owner and date",
+            "The conditions for go-live",
+            "The dependencies, with the chain that sets the date"
+          ],
+          "why": "In a delivery the sponsor signs for risks, dependencies, decisions per gap and go-live conditions. A fishbone of the old process does not belong in this light Analyse."
+        },
+        {
+          "q": "A colleague uses words from the delivery phase that you do not know. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Risk",
+              "What can go wrong, scored as probability times impact"
+            ],
+            [
+              "Dependency",
+              "What must be ready before something else can start"
+            ],
+            [
+              "Fit-gap",
+              "The new solution laid next to the requirements and the current process"
+            ],
+            [
+              "Gap",
+              "A requirement the new solution does not meet as delivered"
+            ]
+          ],
+          "why": "A risk is something that can go wrong and a dependency is something that must be ready first. Fit-gap is the comparison, and a gap is the requirement that does not fit in it."
         }
       ],
       "situation": {
@@ -371,19 +693,92 @@ export default {
           "why": "If most troubles belong to the system, a cause is more likely in the system. The 94% is Deming’s estimate, not a measured law; it is a reason to look at the system first."
         }
       ],
-      "teach": [
-        "In Analyse the verified cause often lies outside the project’s reach: in another department, in a policy or in a decision of the sponsor. Deming estimated that about 94% of troubles belong to the system, which management owns, and about 6% to special causes. Read that as his judgement, not a measurement. In the module When you’re stuck the lesson Causes below the surface applies this to a project; here it is the client’s process.",
-        "“Human error” is not a root cause. It stops the search at the person. Just culture (Dekker) asks what made the error likely: an unclear form, time pressure, a screen that hides a field. Name the condition, not the person. People stop sharing facts when Analyse turns into a hunt for someone to blame.",
-        "There is often more than one cause. 5 why follows one path; Card (2017) criticised it for exactly that reason: the answer depends on who asks, the chain stops where the asker can act and causes that work together stay out of sight. Use 5 why for a simple chain and the fishbone with data for the rest. In the late requests, incomplete forms and design capacity are both contributing causes; fixing one leaves the other.",
-        "If a cause lies outside your scope, do not hide it and do not surprise the sponsor. Take the evidence to the owner first, in private, with a question: “whose number is this?” Then to the sponsor before the tollgate, with the cause and its size, what lies inside the scope and options with the cost of each: change the scope, ask the owner to act, or accept the limit. That is how you keep the sponsor.",
-        "Questions a senior asks: who owns this cause? What do the data show and how sure are we? What can we do inside our scope that still moves the Y? What does the sponsor lose if we say it? Is the policy there for a reason, for instance a rule of the regulator? You do not tackle every cause outside the scope: a legal rule stays, and you plan around it."
+      "parts": [
+        {
+          "id": "system",
+          "title": "The system, not the person",
+          "teach": [
+            "The third request this week has a wrong address. “Human error”, says the design manager. That is not a root cause: the search stops at the person, before you have found anything you can change. Just culture (Dekker) asks something else: what made the error likely? An unclear form, time pressure, a screen that hides a field. Name the condition, not the person.",
+            "Deming estimated that about 94% of troubles belong to the system: the rules, set-up and means in which people work, which management owns. About 6% come from special causes. Read that as his judgement, not a measurement. It is a reason to look at the system first. People stop sharing facts when Analyse turns into a hunt for someone to blame."
+          ],
+          "why": [
+            "The same condition makes the same error likely for the next person. If you deal only with the person, the condition stays.",
+            "People work inside a system that others set up for them. An error that keeps happening therefore points to that system rather than to the people."
+          ],
+          "simpler": [
+            "Think of a busy crossing where collisions keep happening. You can blame every driver for not paying attention. Or you ask why the signs are missing and who can build a roundabout.",
+            "Think of a staircase where someone keeps tripping. Some people call that bad luck, others look at the step that is too narrow. Repairing the step helps everyone who takes the stairs."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "several",
+          "title": "More than one cause",
+          "teach": [
+            "In the late requests, incomplete forms and too little design capacity are both contributing causes: they work together. Fix one, and the other stays. A 5-why chain ends at “too few planners”, but are requests also late in weeks with full staffing? Then the chain missed at least one cause.",
+            "Card (2017) criticised 5 why for exactly that reason: the answer depends on who asks, the chain stops where the asker can act, and causes that work together stay out of sight. Use 5 why for a simple chain, and the fishbone with data for the rest."
+          ],
+          "why": [
+            "A process has more parts that cause delay. Remove one, and the delay from the other parts remains.",
+            "A chain shows only one path. If a second path contributes, it is not on the chain, and then the picture is too small."
+          ],
+          "simpler": [
+            "Think of a car that is hard to start. If the battery is weak and the spark plugs are worn, a new battery solves it only half. Only when you know both does it start well again.",
+            "Think of a map with only one route. If a second road to the village is also busy, you never see it. So always check whether the map shows more roads."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "outside",
+          "title": "A cause outside your scope",
+          "teach": [
+            "Sometimes the verified cause lies outside what your project may change: with another department, in a policy, or in a decision of the sponsor. Do not hide it and do not surprise the sponsor. Take the evidence to the owner first, in private, with a question: “whose number is this?”.",
+            "Then go to the sponsor, before the tollgate, in private. Bring the cause and its size, what lies inside your scope and options with the cost of each: change the scope, ask the owner to act, or accept the limit. Meanwhile keep working on what lies inside your scope. That is how you keep the sponsor."
+          ],
+          "why": [
+            "Someone who hears for the first time in a meeting that their own rule causes costs defends themselves instead of thinking along. In private and beforehand there is room to choose.",
+            "Options with costs give the sponsor something to pick from. A reproach gives them only something to reject."
+          ],
+          "simpler": [
+            "Think of a colleague who finds a mistake in your work. If they shout it out in the team meeting, you feel caught. If they come by first with a proposal, you work on the fix together.",
+            "Think of a cook who sees an error in the chef’s menu. They do not say it in front of a full room, but discuss it in the kitchen, with an alternative."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "The 3.6 days of waiting before design turn out to come from two causes: 2.5 days from the rule that design picks up requests only on Monday, introduced by the management team, and 1.1 days of queue that grows because of incomplete requests that wait for missing data. The design manager says: “planners enter incomplete data, that is their mistake.” Your scope is the request process of family A. The sponsor is the head of the unit, who introduced the rule two years ago.",
+            "ask": "What do you take to the tollgate, and whom do you talk to in which order?",
+            "reveal": "Two causes, not one: the Monday rule is 2.5 of the 3.6 days (69%), the queue from incomplete requests 1.1 days (31%). The second lies inside your scope: change the form and the check at intake, so that a request without drawing does not go on. The rule belongs to the sponsor.\n\nOrder: first the design manager in private, with the figures and the question what his team needs. Then the sponsor before the tollgate, in private, with three options: change the rule to pick up daily, hand over complete requests daily next to the rule, or accept 2.5 days and put it in the business case. Do not write “planners enter incomplete data” but “the form lets a request without a drawing through”."
+          },
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "accept",
+          "title": "What you let stand",
+          "teach": [
+            "You do not tackle every cause outside the scope. A legal rule, such as the term the municipality takes for a permit, stays. Then you plan around it: you request the permit earlier and show the term honestly in the lead time.",
+            "Questions a senior asks about each cause outside the scope: who owns it? What do the data show and how sure are we? What can we do inside our scope that still moves the outcome? What does the sponsor lose if we say it? Is the policy there for a reason, for instance a rule of the regulator?"
+          ],
+          "why": [
+            "You cannot change a law with a project. You can limit the effects by starting earlier and putting the waiting time in the planning.",
+            "These questions separate what you can change from what you must accept. That way you spend your time on causes you can really tackle."
+          ],
+          "simpler": [
+            "Think of a river where you may not build a bridge. The river stays, so you plan the route around it and count the detour in your travel time. If you do not, you keep arriving late.",
+            "Think of a parcel service whose delivery times you cannot change. You order earlier and allow for the delivery time, instead of complaining that it takes too long."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "The 3.6 days of waiting before design turn out to come from two causes: 2.5 days from the rule that design picks up requests only on Monday, introduced by the management team, and 1.1 days of queue that grows because of incomplete requests that wait for missing data. The design manager says: “planners enter incomplete data, that is their mistake.” Your scope is the request process of family A. The sponsor is the head of the unit, who introduced the rule two years ago.",
-        "ask": "What do you take to the tollgate, and whom do you talk to in which order?",
-        "reveal": "Two causes, not one: the Monday rule is 2.5 of the 3.6 days (69%), the queue from incomplete requests 1.1 days (31%). The second lies inside your scope: change the form and the check at intake, so that a request without drawing does not go on. The rule belongs to the sponsor.\n\nOrder: first the design manager, in private, with the numbers and the question what his team needs. Then the sponsor before the tollgate, in private, with three options: change the rule to daily pick-up, hand over complete requests daily next to the rule, or accept 2.5 days and put it in the business case. Do not write “planners enter incomplete data” but “the form lets a request through without a drawing”."
-      },
       "said": "What you hear on projects: “This is human error. Train the people and it is solved.”",
       "recall": [
         {
@@ -431,6 +826,48 @@ export default {
           ],
           "answer": "You plan around it: you request the permit earlier and show it in the lead time",
           "why": "A legal term stays; you can request earlier and report honestly. Asking the municipality, hiding the cause or stretching the scope are attempts to change something the project does not control."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Your analysis shows a cause that lies outside your scope. What do you do? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Leave the cause out of the report, since the project can do nothing about it",
+            "First take the evidence to the owner of the number, in private",
+            "Talk to the sponsor before the tollgate, with options and costs",
+            "Keep working inside your scope on what moves the outcome anyway",
+            "Quietly widen the scope so that the project tackles the cause itself"
+          ],
+          "answers": [
+            "First take the evidence to the owner of the number, in private",
+            "Talk to the sponsor before the tollgate, with options and costs",
+            "Keep working inside your scope on what moves the outcome anyway"
+          ],
+          "why": "First the owner, then the sponsor with options, and meanwhile keep working inside your scope. Leaving the cause out or quietly widening the scope hides something from the people who sign for the report."
+        },
+        {
+          "q": "A new colleague asks what the terms you used today mean. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Human error",
+              "A description where the search stops, not a cause"
+            ],
+            [
+              "Just culture",
+              "Asking what made the error likely, not who"
+            ],
+            [
+              "Contributing causes",
+              "Several causes that together create the problem"
+            ],
+            [
+              "System",
+              "Rules, set-up and means that management owns"
+            ]
+          ],
+          "why": "Human error only describes, and just culture asks about the conditions. Contributing causes work together, and the system is what management owns."
         }
       ],
       "situation": {
