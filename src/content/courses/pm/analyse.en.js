@@ -925,16 +925,90 @@ export default {
           "why": "Sorted bars with a cumulative line show directly where most of it sits. A pie shows the shares but no order or running total, and a line per week or a scatter plot answer another question."
         }
       ],
-      "teach": [
-        "In DMAIC the pareto chart belongs to Analyse: it takes the counts from Measure and shows where most of the problem sits. It is a bar chart with the bars sorted from large to small and a line that adds up the shares. The bars give the count per category; the line gives the cumulative percentage from left to right, on a right-hand axis from 0 to 100%.",
-        "An example: 200 late requests, counted per reason. Incomplete data 68 (34%), design capacity 54 (61% cumulative), municipality permit 30 (76%), crew planning 22 (87%), quote revised 12 (93%), customer slow to respond 8 (97%) and other 6 (100%). After two bars the line is at 61%, after three at 76%: it bends there, because the next bars each add less than 12 percentage points.",
-        "Juran called the few categories that cause most of the loss “the vital few”, and the rest the trivial many. The name comes from Pareto, who noted that about 80% of the land in Italy belonged to 20% of the owners. The 80/20 rule is a rule of thumb, not a law: sometimes two categories make 90%, sometimes five make only 60%. Read the bend: where the line flattens, the next bars add little.",
-        "What the chart does not say. Count is not importance: a bar of a few expensive cases may weigh more than a long bar of small ones (the next lessons). It says where, not why. And a flat chart, without a clear bend, says that there are no vital few. On the shop floor it stands beside the check sheet and the run chart in Quality basics, the lesson Seeing the data: check sheet, Pareto and run chart."
+      "parts": [
+        {
+          "id": "chart",
+          "title": "What a pareto shows",
+          "teach": [
+            "For 200 late requests the reason was noted for each request. Which reason do you tackle first? A pareto chart shows that at a glance. In DMAIC it belongs to Analyse: it takes the counts from Measure and shows where most of the problem sits.",
+            "It is a bar chart with the bars sorted from large to small. On top runs a line that adds up the shares, on a right-hand axis from 0 to 100%. The bars give the count per category, here per reason. The line gives the cumulative percentage, from left to right."
+          ],
+          "why": [
+            "If you sort the reasons, you see the big ones at once and do not have to search a list. The order does the work: the largest bar comes first.",
+            "By adding up the shares you see not only how large a bar is, but also how much of the whole problem you have covered after two, three or four bars."
+          ],
+          "simpler": [
+            "Think of a pile of laundry that you sort by colour. The big heap of white lies at the front, the small heaps behind it. You see at a glance where most of the laundry is, without counting each piece.",
+            "Think of a money box into which you put an amount every day. Each day is a bar, the level in the box is the line that keeps rising. You see how much is already in it, not just what was added today."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Adding up to 100%",
+          "teach": [
+            "This is how you build the line. Count per reason, sort from large to small and put “other” at the end. Incomplete data comes first with 68 of the 200: that is 34%. For the next bar you add the counts together and divide by 200. The line always ends at 100%.",
+            "Each bar is smaller than the one before, because they stand from large to small. So the line rises fast at the first bars and in ever smaller steps after. If you read the line at a bar, you know how much of the whole problem you have covered up to and including that bar."
+          ],
+          "why": [
+            "A percentage says how large a part is compared with the whole. That is why you divide by the total: you can then compare counts, even when the total changes.",
+            "Because the bars shrink, each next bar adds less to the total. That is why the line rises in ever smaller steps."
+          ],
+          "simpler": [
+            "Think of a cake that you cut into pieces. The first piece is the largest, then come ever smaller pieces. If you eat them from large to small, you know after each piece how much of the cake is already gone.",
+            "Think of a lorry that you unload, with the big boxes first. The first boxes take a lot of load away, the last ones hardly anything. So the load drops fast and then ever more slowly."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "vital",
+          "title": "The vital few",
+          "teach": [
+            "Of the 200 requests, three of the seven reasons together cause 76% of the problem. Juran called the few categories that cause most of the loss “the vital few” and the rest the trivial many. The name comes from Pareto, who noted that about 80% of the land in Italy belonged to 20% of the owners.",
+            "The 80/20 rule is a rule of thumb, not a law: sometimes two categories make 90%, sometimes five make only 60%. So you pick the vital few on what the data show, not on a fixed percentage."
+          ],
+          "why": [
+            "Loss is rarely spread evenly. A few causes weigh heavily and many causes weigh little, and you see that pattern in many kinds of problems.",
+            "The spread depends on the process you measure. That is why there is no fixed number that holds for every problem: the data themselves show where the limit lies."
+          ],
+          "simpler": [
+            "Think of a shop where a handful of customers bring most of the turnover. If you know those few well, you get the most for the least work. The many small customers count together, but hardly one by one.",
+            "Think of a garden full of weeds, where a few species cover most of the ground. You start with those species. Whether it is two or five depends on the garden, not on a rule."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "You look at the planners’ log: for 200 late requests of family A the reason is noted. You count, sort and add up: 68, 122, 152, 174, 186, 194 and 200. As a percentage: 34%, 61%, 76%, 87%, 93%, 97% and 100%.\n\nYou read: three of the seven reasons cause 76% of the late requests. Those three are the vital few for Analyse. The other four together are 24%. You now know where to look, but not why: that needs the next step."
+          },
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "knee",
+          "title": "The bend and the limits",
+          "teach": [
+            "Read the bend: the point where the line flattens. Here the line is at 61% after two bars and at 76% after three, after that a bar adds less than 12 percentage points. So the bend sits around the third and fourth bar. That is where you stop choosing, and you say why.",
+            "What the chart does not say. Count is not importance: a bar of a few expensive cases may weigh more than a long bar of small ones. It says where the problem sits, not why. And a flat chart, without a clear bend, says that there are no vital few."
+          ],
+          "why": [
+            "The line rises steeply as long as the bars are large and flattens once they become small. The flattening point is therefore where extra work yields less and less.",
+            "A count looks at how often something happens, not at what it costs or why it happens. For that you need other data or a next step."
+          ],
+          "simpler": [
+            "Think of a slide with a steep part and a flat end. The steep part takes you down fast, the flat part hardly any further. Where it flattens, it is not worth pushing on.",
+            "Think of a list of stolen items, counted by number. Many bicycle bells are at the top, but one stolen car costs more. The list says what happens often, not what weighs most."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "You look at the planners’ log: for 200 late requests of family A the reason is noted. You count, sort and add up: 68, 122, 152, 174, 186, 194 and 200. As a percentage: 34%, 61%, 76%, 87%, 93%, 97% and 100%.\n\nYou read: three of the seven reasons cause 76% of the late requests. Those three are the vital few for Analyse. The other four together are 24%. You now know where to look, but not why: that needs the next step."
-      },
       "said": "What you hear on projects: “They are all separate causes. Everything is equally important.”",
       "recall": [
         {
@@ -977,6 +1051,35 @@ export default {
           ],
           "answer": "Around the third and fourth bar, where the line passes 76% and 87% and flattens",
           "why": "The line rises fast to 76% and 87% and then creeps to 100% in small steps: that is the bend. The first bar is large, but that is no bend, and at 50% the line is still rising steeply."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You look at a pareto chart of late requests. What can you read from it directly? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Why a category happens so often",
+            "Which category weighs most in euros",
+            "Whether the problem has been shrinking in recent weeks",
+            "Which few categories together carry most of the problem",
+            "In which order the categories stand, from large to small"
+          ],
+          "answers": [
+            "Which few categories together carry most of the problem",
+            "In which order the categories stand, from large to small"
+          ],
+          "why": "A pareto shows the order and the cumulative share, so where the problem sits. Why, the cost in euros and the development over time are not in it."
+        },
+        {
+          "q": "Put the steps for reading a pareto in a sensible order.",
+          "kind": "order",
+          "items": [
+            "See which bars on the left are largest",
+            "Read the cumulative percentage off the line",
+            "Find where the line flattens, the bend",
+            "Choose the bars before the bend as the vital few"
+          ],
+          "why": "First you see the big bars, then you read how much they cover together, then you look for the bend and only then do you choose the vital few."
         }
       ],
       "situation": {
@@ -1034,23 +1137,78 @@ export default {
           "why": "Without fixed categories you count loose sentences. First categories, then count, sort and add up; stratifying comes after."
         }
       ],
-      "teach": [
-        "Start from the records in the data plan of Measure. First fix the categories: each record belongs to exactly one, they do not overlap and “other” stays small. Then count, with a tally sheet or from the system. If you have free text, read a sample of 30 records and build the categories from what you see; let a second person classify ten records to check they agree.",
-        "Sort from large to small, with “other” always last, even if its count is larger than a small category. Compute the cumulative percentage: 68 of 200 is 34%; 68 + 54 = 122 is 61%; with 30 added it is 152 or 76%. Choose the vital few where the line bends, around 70 to 80%, and say why you stop there. Here that is three: 76%.",
-        "Then stratify. Stratifying is splitting the data by a factor to see whether the problem piles up in one group. Use the factors you collected in Measure: shift, region, request type, channel. Split the largest bar: of the 68 incomplete requests, 50 (74%) come via paper or e-mail, while that channel is 40% of all requests. That is a concentration.",
-        "A concentration is a clue, not proof: it shows where to look next. Mind the limits. If the factors are not in the data plan you cannot stratify, so that had to happen in Measure. With too few records per group a split says nothing. And add the source and period to every chart: a pareto without those two cannot be checked."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.split.pareto",
-          "after": "example",
-          "alt": "Table of the pareto of 200 late requests: per reason the count and the cumulative percentage, from 34% to 100%."
+          "id": "categories",
+          "title": "Fixing the categories",
+          "teach": [
+            "You have 200 records of late requests, and each has the reason in free text. You cannot count that yet. First fix the categories: each record belongs to exactly one, they do not overlap and “other” stays small. Only then do you count, with a tally sheet (a list where you put a stroke per category) or from the system.",
+            "With free text you first read a sample of 30 records and build the categories from what you see. Then classify. Let a second person classify ten records to check that you agree. That way someone else can check your pareto."
+          ],
+          "why": [
+            "If you count and invent categories at the same time, you sometimes count the same record under two names. Fixed categories first make sure each record counts once.",
+            "A classification that only one person understands gives another person a different result. A second classifier shows whether the categories are really clear."
+          ],
+          "simpler": [
+            "Think of a cupboard where you sort socks, shirts and trousers. First you decide on the drawers and then put everything in one drawer. Without fixed drawers a sock lies sometimes with the shirts and sometimes with the trousers, and your count is wrong.",
+            "Think of two judges who rate the same exercises. If they give almost the same marks, the rating list is clear. If the marks differ, the list must be sharper."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Counting, sorting, adding up",
+          "teach": [
+            "Sort from large to small, with “other” always last, even if its count is larger than that of a small category. Other is not a cause but a leftover group. In the middle of the bars it would look like one real cause.",
+            "Compute the cumulative percentage per bar, that is the running total: 68 of 200 is 34%, with 54 added that is 122 or 61%, with 30 added 152 or 76%. Choose the vital few where the line bends, around 70 to 80%, and say why you stop there."
+          ],
+          "why": [
+            "A leftover group among the causes draws attention and is read as a cause. At the end it stays clear that it is a collection.",
+            "You divide by the total, so each percentage says how much of the whole problem the bars cover so far. Where the line bends, a bar adds little more."
+          ],
+          "simpler": [
+            "Think of a box of loose things at the end of a tidy-up day. You do not put that box among the neat boxes with a clear label, because it would look like one of the kind. It stays at the back, as the box with the rest.",
+            "Think of the interim standings of a cup race. After the first rounds many runners have passed, then fewer and fewer trickle in. Where the standings flatten, you set your limit."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "stratify",
+          "title": "Stratifying",
+          "teach": [
+            "Then you stratify. Stratifying is splitting the data by a factor to see whether the problem piles up in one group. Use the factors you collected in Measure: shift, region, request type, channel. Of the 68 incomplete requests, 50 (74%) come via paper or e-mail, while that channel is 40% of all requests. That is a concentration.",
+            "A concentration is a clue, not proof: it shows where to look next. If the factors are not in the data plan of Measure, you cannot stratify. With too few records per group a split says nothing. Always put the source and period on a chart: without those two it cannot be checked."
+          ],
+          "why": [
+            "If one group contributes much more than its share of the work, something works differently there than elsewhere. A cause may sit in that difference.",
+            "A small number of records can show a concentration by chance. And a chart without source or period cannot be checked or repeated."
+          ],
+          "simpler": [
+            "Think of a school where many children arrive late. If you split the list by neighbourhood and most turn out to come from one village, you know where to look, for instance at the bus. That is not proof yet, but a trail.",
+            "Think of a weather report without date or place. You cannot check it and so you cannot trust it. Only with source and period can someone else check whether it is right."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.split.pareto",
+              "alt": "Table of the pareto of 200 late requests: per reason the count and the cumulative percentage, from 34% to 100%."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "You build the pareto from the log of 200 late requests of family A. Categories: incomplete data 68, design capacity 54, municipality permit 30, crew planning 22, quote revised 12, customer slow to respond 8, other 6. Total 200.\n\nCumulative: 34%, 61%, 76%, 87%, 93%, 97%, 100%. The vital few are the first three, 76%. You split the largest bar by channel: 50 of the 68 incomplete requests come via paper or e-mail, 74% while that channel is 40% of the requests. You note the source (planning log) and the period (six months)."
+          },
+          "ask": [
+            "r1",
+            "c0",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "You build the pareto from the log of 200 late requests of family A. Categories: incomplete data 68, design capacity 54, municipality permit 30, crew planning 22, quote revised 12, customer slow to respond 8, other 6. Total 200.\n\nCumulative: 34%, 61%, 76%, 87%, 93%, 97%, 100%. The vital few are the first three, 76%. You split the largest bar by channel: 50 of the 68 incomplete requests come via paper or e-mail, 74% while that channel is 40% of the requests. You note the source (planning log) and the period (six months)."
-      },
       "said": "What you hear on projects: “We already have the figures, it is just a few percent per region.”",
       "recall": [
         {
@@ -1093,6 +1251,48 @@ export default {
           ],
           "answer": "Build categories from a sample, classify, let a second person check ten, then count and add up",
           "why": "Categories from the data, classifying and a check by a second person give a pareto others can verify. Counting words or letting one experienced planner judge is not reproducible."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You build a pareto from 200 records with free text as the reason. What do you do? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Read a sample and build the categories from it",
+            "Put “other” first as the largest bar",
+            "Have a second person classify ten records to check",
+            "Put the source and the period on the chart",
+            "Count the words that occur most and make a bar per word"
+          ],
+          "answers": [
+            "Read a sample and build the categories from it",
+            "Have a second person classify ten records to check",
+            "Put the source and the period on the chart"
+          ],
+          "why": "A sample, a check by a second person and the source with period make the pareto checkable. Other belongs at the end, and counting words does not give categories."
+        },
+        {
+          "q": "A colleague uses words from this topic that you do not know. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Stratifying",
+              "Splitting the data by a factor, such as channel or region"
+            ],
+            [
+              "Tally sheet",
+              "A list where you put a stroke per category"
+            ],
+            [
+              "Cumulative percentage",
+              "The running share of the total up to and including that bar"
+            ],
+            [
+              "Concentration",
+              "A group that contributes much more than its share"
+            ]
+          ],
+          "why": "Stratifying is splitting by a factor, and a concentration is what you see there. A tally sheet is counting with strokes, and the cumulative percentage is the running line."
         }
       ],
       "situation": {
@@ -1150,18 +1350,92 @@ export default {
           "why": "Count, cost and time answer different questions. Weigh with the unit the sponsor counts. Leaving the first pareto ignores the question and merging gives no choice."
         }
       ],
-      "teach": [
-        "Count, cost and time each answer another question. A pareto by count shows what goes wrong most often; a pareto by cost or lost days shows what costs most. Choose the unit that the goal from Define counts. A weighted pareto multiplies the count by the average weight per case (days, euros). Averages come from samples; say so.",
-        "An example: the same 200 late requests. Incomplete data 68 × 2 days = 136, design capacity 54 × 5 = 270, permit 30 × 12 = 360, planning 22 × 4 = 88, revised quote 12 × 3 = 36, customer slow 8 × 2 = 16, other 6 × 3 = 18. Total 924 days. On days the permit is at the top (39%), then design (68% cumulative), then incomplete (83%).",
-        "A second level: look inside the top bar. Of the 68 incomplete requests, 29 lack the cable drawing, 17 the identity data, 12 the photo of the meter cupboard and 10 something else. Making a drawing mandatory in the form tackles 43% of that bar. A pareto inside a bar is the way from “incomplete” to something you can change.",
-        "Traps. An “other” bar above 10% hides categories: read the records, name the recurring ones and count again. If categories change halfway, for example through a new form, mark the date and count the two periods apart. If it is a flat pareto, for example seven bars of 11 to 17%, there are no vital few: split by where, when and who (is/is-not, Engineering problem solving: Is/is-not and stratification) or look at the process itself."
+      "parts": [
+        {
+          "id": "unit",
+          "title": "Count, cost or time",
+          "teach": [
+            "A pareto by count shows what goes wrong most often. A pareto by cost or lost days shows what costs most. Those are two different questions, and they can give a different order. Choose the unit that the goal from Define counts: if the sponsor wants a shorter lead time, days count.",
+            "If the largest bar on days lies outside your scope, for example a permit from the municipality, you do not tackle it. You choose the largest bar inside your scope and plan around the rest. That keeps your advice workable."
+          ],
+          "why": [
+            "A rare, expensive cause can cause more loss than a common, cheap one. That is why the order depends on what you measure.",
+            "A project can only change what lies within its reach. Advice for something outside your scope stays on paper."
+          ],
+          "simpler": [
+            "Think of a list of reasons why you are late. By count the flat bicycle tyre is at the top, but each time it costs only a few minutes. Missing the train once costs an hour. What you count decides what you work on first.",
+            "Think of a cyclist looking for a shorter route. The biggest detour is at a closed bridge. They cannot change that, so they pick the biggest stretch where they can do something."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "weigh",
+          "title": "A weighted pareto",
+          "teach": [
+            "A weighted pareto multiplies the count by the average weight per case, in days or euros. Incomplete data: 68 requests × 2 days = 136 days. Do that per bar, add up the days and sort again. For the 200 requests the total comes to 924 lost days.",
+            "On days the order shifts: the permit is at the top (39%), then design (68% cumulative), then incomplete (83%). Averages come from a sample. Say so, or an estimate sounds like a measurement."
+          ],
+          "why": [
+            "A bar with few heavy cases gives, after multiplying by the weight, as much as a bar with many light ones. That is how the order can flip.",
+            "An average from a sample can differ from the average of all cases. Whoever hides that makes the number look more certain than it is."
+          ],
+          "simpler": [
+            "Think of a till receipt. Many small items add up to an amount, but one expensive bottle can cost as much. Only when you do count times price do you see what weighs most.",
+            "Think of a weather report that says it will be seventeen degrees on average, based on a few readings. It stays an estimate. An honest report says how many readings it rests on."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Looking inside a bar",
+          "teach": [
+            "Look inside the top bar: a second level. Of the 68 incomplete requests, 29 lack the cable drawing, 17 the identity data, 12 the photo of the meter cupboard and 10 something else. Making a drawing mandatory in the form tackles 43% of that bar. That takes you from “incomplete” to something you can change.",
+            "Watch for two traps. If the “other” bar is above 10%, it hides categories: read the records, name what recurs and count again. If categories change halfway, for example through a new form, mark the date and count the two periods apart."
+          ],
+          "why": [
+            "“Incomplete” says that something is missing, not what. Only when you know which piece is missing can you change the form for it.",
+            "A large leftover group means the classification is too coarse. And two periods with different categories cannot be added, because they do not count the same."
+          ],
+          "simpler": [
+            "Think of a doctor who hears: “The patient is ill.” That is too general to act on. Only when they know whether it is fever, cough or stomach ache can they choose a treatment.",
+            "Think of an overview of spending where a third falls under “miscellaneous”. You cannot see where the money goes. Only when you split the miscellaneous do you see the biggest leak."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "A flat chart",
+          "teach": [
+            "Sometimes a pareto has no bend. Seven bars of 11 to 17% is a flat pareto: there are no vital few. No cause stands out, so tackling one or two bars removes only a small part of the problem.",
+            "Then split the problem by where, when and who: at which location, in which period and in which group does it occur and where not? Or look at the process as a whole. Collecting more records does not change a flat chart."
+          ],
+          "why": [
+            "If the loss is spread evenly over many causes, one cause removes little. Then the problem sits in something they share.",
+            "More records give a sharper picture of the same spread, but do not change it. A flat spread stays flat."
+          ],
+          "simpler": [
+            "Think of a leaky bucket with seven small holes, all equally large. Closing one hole hardly helps. Then the bucket itself is the problem, not one hole.",
+            "Think of a class where nobody scores strikingly low, but everybody scores a little too low. An extra hour for one pupil solves nothing. Then you have to look at the lesson itself."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "The planners count the 200 late requests by number: incomplete data 68 (34%), design capacity 54, permit 30, planning 22, revised quote 12, customer slow 8, other 6. The average delay per case is 2, 5, 12, 4, 3, 2 and 3 days. The sponsor wants to shorten the lead time. Your scope is the unit’s request process; the permit belongs to the municipality.",
+            "ask": "Which pareto do you show the sponsor, and what do you do with the top bar?",
+            "reveal": "You show both, because the sponsor wants a shorter lead time: on days lost (total 924) the permit is at the top with 360 (39%), design 270 (29%, cumulative 68%), incomplete 136 (15%, cumulative 83%). On count, incomplete is at the top. The permit is not yours; within your scope design capacity is the largest bar on days, incomplete the largest on count and the cheapest to tackle.\n\nYou split the bar of 68 incomplete requests by what is missing: cable drawing 29, identity data 17, meter cupboard photo 12 and other 10. A mandatory drawing in the form tackles 29 of the 68 (43%). State it honestly: days are averages from a sample of 20 requests."
+          },
+          "ask": [
+            "r3",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "The planners count the 200 late requests by number: incomplete data 68 (34%), design capacity 54, permit 30, planning 22, revised quote 12, customer slow 8, other 6. The average delay per case is 2, 5, 12, 4, 3, 2 and 3 days. The sponsor wants to shorten the lead time. Your scope is the unit’s request process; the permit belongs to the municipality.",
-        "ask": "Which pareto do you show the sponsor, and what do you do with the top bar?",
-        "reveal": "You show both, because the sponsor wants a shorter lead time: on days lost (total 924) the permit is at the top with 360 (39%), design 270 (29%, cumulative 68%), incomplete 136 (15%, cumulative 83%). On count, incomplete is at the top. The permit is not yours; within your scope design capacity is the largest bar on days, incomplete the largest on count and the cheapest to tackle.\n\nYou split the bar of 68 incomplete requests by what is missing: cable drawing 29, identity data 17, meter cupboard photo 12 and other 10. A mandatory drawing in the form tackles 29 of the 68 (43%). State it honestly: days are averages from a sample of 20 requests."
-      },
       "said": "What you hear on projects: “The biggest bar is the biggest problem. Tackle that.”",
       "recall": [
         {
@@ -1206,6 +1480,36 @@ export default {
           ],
           "answer": "Split by where, when and who, or look at the whole process, because no category stands out",
           "why": "A flat chart has no vital few: split differently or look at the process. Taking the first two is chance, more records do not change a real flatness, and merging invents a bar."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You make a weighted pareto for the sponsor. Which statements are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The order of the bars stays the same as on count",
+            "The largest bar is automatically the biggest problem to tackle",
+            "You multiply the count by the average weight per case",
+            "You choose the unit that the goal from Define counts",
+            "You say that averages come from a sample"
+          ],
+          "answers": [
+            "You multiply the count by the average weight per case",
+            "You choose the unit that the goal from Define counts",
+            "You say that averages come from a sample"
+          ],
+          "why": "A weighted pareto multiplies count by weight, follows the goal and names the sample. The order can flip, and the largest bar can lie outside your scope."
+        },
+        {
+          "q": "Put the steps of a split inside the largest bar in order.",
+          "kind": "order",
+          "items": [
+            "Take the largest bar that lies inside your scope",
+            "Split it by what is missing or goes wrong",
+            "Find the largest part in that split",
+            "Choose a measure that tackles that part"
+          ],
+          "why": "You start with the bar inside your scope, split it, see what the largest part is and only then choose a measure."
         }
       ],
       "situation": {
@@ -1263,18 +1567,92 @@ export default {
           "why": "The pareto says where the loss sits; a wide scope spreads the effort over the rest. Costs, the permit and new categories are side issues for this question."
         }
       ],
-      "teach": [
-        "At the end of Analyse the pareto often says the scope from Define was wider than the loss. That is a reason to narrow: the effort goes to the categories that carry 61% of the problem. It runs through the sponsor, at the tollgate, as a conscious rescoping: scope, goal and plan change on paper. The lessons Adjust course or stop and Controlling changes in the Run module cover the procedure.",
-        "Check the goal against the pareto. The goal was to go from 33% to 15% late requests, with 600 requests per half year: from 200 to 90 late. So 110 of the 200 (55%) have to go. The two largest categories have 122 together. So the two fixes must remove 110 of the 122 (90%). Say it out loud: either the goal is at risk, or the scope grows, or the goal moves. At 20% late (120) it is 80 of the 200, so 66% of those two.",
-        "Politics: whoever is at the top feels singled out. Name the category as a step in the process (“waiting for design capacity”), not as a department (“design”). Show the numbers first to those they touch. And ask the sponsor why he wanted the wide scope: sometimes there is a reason, such as a promise to the board, that you then have to include in the plan.",
-        "A flat pareto, with no vital few, points at the system: the process as a whole, not a fault in one place. The answer is then a redesign of the flow, not seven repairs. Say so at the tollgate and let the sponsor choose between redesign, a smaller goal or stopping. An improvement that pulls at seven small bars costs a lot and delivers little."
+      "parts": [
+        {
+          "id": "narrow",
+          "title": "Narrowing at the tollgate",
+          "teach": [
+            "At the end of Analyse it often turns out that the scope from Define was wider than the loss. In our example, two of the seven categories together carry 61% of the late requests. That is a reason to narrow: the effort goes to the categories that carry most of the problem.",
+            "That runs through the sponsor, at the tollgate, as a conscious rescoping: redefining the scope, with goal and plan adjusted on paper. Explain to the board what that 61% means. Ask the sponsor why he wanted the wide scope. Sometimes there is a reason, such as a promise to the board, and you include that in the plan."
+          ],
+          "why": [
+            "Effort is limited. If you spread it over all categories, the two big bars get only part of it, while together they carry most of the problem.",
+            "A scope that changes silently takes the choice away from the sponsor and gives the board a surprise later. On paper with the sponsor, everyone stays on one line."
+          ],
+          "simpler": [
+            "Think of a gardener with one afternoon and a garden full of weeds. Three corners are half the problem. If they spread their time over the whole garden, the worst corners stay half untouched.",
+            "Think of a mover who agrees a smaller space but does not tell the customer. Then the customer ends up with half a move. Adjusting together on paper prevents that."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "goal",
+          "title": "The goal next to the pareto",
+          "teach": [
+            "Check the goal against the pareto. The goal was to go from 33% to 15% late requests, with 600 requests per half year: from 200 to 90 late. So 110 of the 200 have to go. The two largest categories have 122 together. So the two fixes must remove 110 of the 122, well over 90%.",
+            "Say it out loud at the tollgate. Either the goal is at risk, or the scope grows, or the goal moves. At a goal of 20% late requests (120) it is 80 of the 200, so about 66% of those two."
+          ],
+          "why": [
+            "The goal is a number you must reach. The pareto shows how much you can at most remove in the chosen bars. If that does not fit, the plan does not add up.",
+            "A sponsor who finds out along the way that the goal is not feasible loses trust. An honest conversation beforehand costs less."
+          ],
+          "simpler": [
+            "Think of a savings goal for a holiday. You work out what you must save per month and check whether that fits with what comes into your account. If it does not, you extend the time or adjust the goal.",
+            "Think of a cook who must cook for many guests and sees that the oven has room for only part of them. They say so beforehand: a smaller menu, more time or a second oven. On the evening itself is too late."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "people",
+          "title": "Politics and names",
+          "teach": [
+            "Whoever is at the top of a bar feels singled out. So name the category a step in the process (“waiting for design capacity”), not a department (“design”). The bar then points at the flow, not at the people who work there.",
+            "Show the numbers first to those they touch, in private, and ask them to think along on the solution. If someone reads only in the presentation that their department is at the top, they defend themselves instead of thinking along."
+          ],
+          "why": [
+            "A department name points at people, a step name points at the process. Whoever feels addressed starts to defend themselves.",
+            "Someone who hears it beforehand in private has time to react without an audience. That makes them an ally instead of an opponent."
+          ],
+          "simpler": [
+            "Think of a report about a traffic jam at the tunnel. “The tunnel is too narrow” angers nobody. “The tunnel manager does a poor job” does. Name the thing and people help, name the person and they defend themselves.",
+            "Think of a parent who sees that a child scores poorly. If they say so in private first, the child can react. If the mark is read out in class, the child feels caught."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "The charter: the late requests of family A from 33% to 15%. With 600 requests per half year that is 200 late now. After Analyse: incomplete data 68 and design capacity 54, together 122; permit 30, planning 22, the rest 26. The sponsor wants to keep the scope. The design manager says: “Why am I among the top two? We are the only department that is always on time.”",
+            "ask": "What do you propose at the tollgate, and how do you handle the design manager?",
+            "reveal": "You propose to narrow the scope to the two categories that carry 122 of the 200 (61%). The goal of 15% means 90 late, so 110 fewer; the two fixes must remove 110 of the 122, 90%. That is tight. You put the choice: keep the goal with a risk of missing it, move the goal to 20% (80 fewer, 66% of the two) or widen the scope.\n\nYou talk to the design manager first, in private, and you call the bar “waiting for design capacity”: a step in the flow, which arises from incomplete requests and fixed weeks. His team performs; the queue does not. You ask him to help think about the solution."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "A flat chart means the system",
+          "teach": [
+            "A pareto without vital few, seven bars of 10 to 18%, points at the system: the process as a whole, not at a fault in one place. The answer is then a redesign of the flow, not seven repairs. An improvement that pulls at seven small bars costs a lot and delivers little.",
+            "Say so at the tollgate and let the sponsor choose: redesign, a smaller goal or stopping. Going back to Measure is usually not needed: the data are good, they only point in another direction than the sponsor hoped."
+          ],
+          "why": [
+            "Without a large bar there is no place where one repair removes much. The loss comes from the way the steps work together, and you change that by redesigning the flow.",
+            "An honest choice for the sponsor prevents the project from spending money on seven repairs that together hardly reach the goal."
+          ],
+          "simpler": [
+            "Think of a garden hose that leaks a little in seven places. Patching seven times takes a lot of time and most of the water still leaks. A new hose is then smarter.",
+            "Think of a team that feels a small delay every week, each time in a different place. Then nobody is to blame, but the whole schedule does not work. You have to revise the schedule itself."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "The charter: the late requests of family A from 33% to 15%. With 600 requests per half year that is 200 late now. After Analyse: incomplete data 68 and design capacity 54, together 122; permit 30, planning 22, the rest 26. The sponsor wants to keep the scope. The design manager says: “Why am I among the top two? We are the only department that is always on time.”",
-        "ask": "What do you propose at the tollgate, and how do you handle the design manager?",
-        "reveal": "You propose to narrow the scope to the two categories that carry 122 of the 200 (61%). The goal of 15% means 90 late, so 110 fewer; the two fixes must remove 110 of the 122, 90%. That is tight. You put the choice: keep the goal with a risk of missing it, move the goal to 20% (80 fewer, 66% of the two) or widen the scope.\n\nYou talk to the design manager first, in private, and you call the bar “waiting for design capacity”: a step in the flow, which arises from incomplete requests and fixed weeks. His team performs; the queue does not. You ask him to help think about the solution."
-      },
       "said": "What you hear on projects: “Keep the scope as it is. If we find something new later, we have it covered.”",
       "recall": [
         {
@@ -1319,6 +1697,49 @@ export default {
           ],
           "answer": "“Waiting for design capacity”, a step in the flow, after you showed it to him in private",
           "why": "Naming a step in the flow and showing it first in private respects the manager and stays honest. “Other” falsifies the pareto, “understaffed” is an assumption about the cause and “design” singles out the department."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Two bars of the pareto carry 61% of the problem, and the sponsor wants to keep the scope. What can you put to them at the tollgate? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Narrow the scope to those two bars",
+            "Keep the goal and say honestly that it may be missed",
+            "Quietly narrow the scope and report it later",
+            "Move the goal to a feasible number",
+            "Widen the scope so that more categories take part"
+          ],
+          "answers": [
+            "Narrow the scope to those two bars",
+            "Keep the goal and say honestly that it may be missed",
+            "Move the goal to a feasible number",
+            "Widen the scope so that more categories take part"
+          ],
+          "why": "The sponsor chooses from narrowing, keeping the goal with a risk, moving the goal or widening the scope. Narrowing quietly takes that choice away."
+        },
+        {
+          "q": "You use words from this topic with a new colleague. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Rescoping",
+              "Consciously adjusting scope, goal and plan on paper, through the sponsor"
+            ],
+            [
+              "Vital few",
+              "The few bars that carry most of the problem"
+            ],
+            [
+              "Flat chart",
+              "No bend: the problem sits in the process as a whole"
+            ],
+            [
+              "Naming a bar as a step",
+              "“Waiting for design capacity” instead of “design”"
+            ]
+          ],
+          "why": "Rescoping is consciously adjusting the scope, and the vital few are the large bars. A flat chart points at the system, and a step name points at the flow and not at people."
         }
       ],
       "situation": {

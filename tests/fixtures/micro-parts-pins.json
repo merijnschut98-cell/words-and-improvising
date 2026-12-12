@@ -1049,6 +1049,29 @@
       "several",
       "outside",
       "accept"
+    ],
+    "pm.analyse.pareto": [
+      "chart",
+      "build",
+      "vital",
+      "knee"
+    ],
+    "pm.analyse.split": [
+      "categories",
+      "build",
+      "stratify"
+    ],
+    "pm.analyse.weighted": [
+      "unit",
+      "weigh",
+      "second",
+      "flat"
+    ],
+    "pm.analyse.rescope": [
+      "narrow",
+      "goal",
+      "people",
+      "flat"
     ]
   }
 }

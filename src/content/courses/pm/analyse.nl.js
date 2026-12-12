@@ -925,16 +925,90 @@ export default {
           "why": "Gesorteerde staven met een opgetelde lijn tonen direct waar het grootste deel zit. Een taart laat de aandelen zien maar geen volgorde of opgetelde lijn, en een lijn per week of een spreidingsdiagram beantwoorden een andere vraag."
         }
       ],
-      "teach": [
-        "In DMAIC hoort het paretodiagram bij Analyse: het neemt de tellingen uit Measure en laat zien waar het grootste deel van het probleem zit. Het is een staafdiagram met de staven van groot naar klein gesorteerd en een lijn die de aandelen optelt. De staven geven het aantal per categorie; de lijn geeft het opgetelde percentage van links naar rechts, op een rechteras van 0 tot 100%.",
-        "Een voorbeeld: 200 te late aanvragen, per reden geteld. Onvolledige gegevens 68 (34%), ontwerpcapaciteit 54 (61% opgeteld), vergunning gemeente 30 (76%), planning monteurs 22 (87%), offerte herzien 12 (93%), klant reageert traag 8 (97%) en overig 6 (100%). Na twee staven zit de lijn op 61%, na drie op 76%: daar buigt ze af, want de volgende staven voegen minder dan 12 procentpunt toe.",
-        "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen”, en de rest de triviale velen. De naam komt van Pareto, die opmerkte dat ongeveer 80% van het land in Italië van 20% van de eigenaren was. De 80/20-regel is een vuistregel, geen wet: soms maken twee categorieën 90%, soms vijf maar 60%. Lees de knik: waar de lijn afvlakt, voegen de volgende staven weinig toe.",
-        "Wat het diagram niet zegt. Aantal is niet belang: een staaf van weinig, dure gevallen kan zwaarder wegen dan een lange staaf van kleine (de volgende lessen). Het zegt waar, niet waarom. En een vlak diagram, zonder duidelijke knik, zegt dat er geen vitale weinigen zijn. Op de werkvloer staat het naast de turflijst en de run chart in Kwaliteit: de basis, de les Data in beeld: turflijst, pareto en verloopgrafiek."
+      "parts": [
+        {
+          "id": "chart",
+          "title": "Wat een pareto laat zien",
+          "teach": [
+            "Bij 200 te late aanvragen is bij elke aanvraag de reden genoteerd. Welke reden pak je eerst aan? Een paretodiagram laat dat in één oogopslag zien. In DMAIC hoort het bij Analyse: het neemt de tellingen uit Measure en toont waar het grootste deel van het probleem zit.",
+            "Het is een staafdiagram met de staven van groot naar klein. Daarbovenop loopt een lijn die de aandelen optelt, op een rechteras van 0 tot 100%. De staven geven het aantal per categorie, hier per reden. De lijn geeft het opgetelde percentage, van links naar rechts."
+          ],
+          "why": [
+            "Wie de redenen sorteert, ziet de grote meteen en hoeft niet in een lijst te zoeken. De volgorde doet het werk: de grootste staaf staat vooraan.",
+            "Door de aandelen op te tellen zie je niet alleen hoe groot een staaf is, maar ook hoeveel van het hele probleem je gedekt hebt na twee, drie of vier staven."
+          ],
+          "simpler": [
+            "Denk aan een stapel was die je sorteert op kleur. De grote hoop wit ligt vooraan, de kleine hoopjes erachter. Je ziet in één blik waar de meeste was zit, zonder elk stuk te tellen.",
+            "Denk aan een spaarpot waar je elke dag een bedrag in doet. Elke dag is een staaf, de stand van de pot is de lijn die steeds hoger komt. Je ziet hoeveel er al in zit, niet alleen wat vandaag erbij kwam."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Optellen tot 100%",
+          "teach": [
+            "Zo bouw je de lijn. Tel per reden, sorteer van groot naar klein en zet “overig” achteraan. Onvolledige gegevens staat met 68 van de 200 vooraan: dat is 34%. Voor de volgende staaf tel je de aantallen bij elkaar op en deel je door 200. De lijn eindigt altijd op 100%.",
+            "Elke staaf is kleiner dan de vorige, want ze staan van groot naar klein. De lijn stijgt dus snel bij de eerste staven en met steeds kleinere stappen daarna. Lees je de lijn bij een staaf af, dan weet je hoeveel van het hele probleem je tot en met die staaf hebt gedekt."
+          ],
+          "why": [
+            "Een percentage zegt hoe groot een deel is ten opzichte van het geheel. Daarom deel je door het totaal: zo kun je aantallen vergelijken, ook als het totaal verandert.",
+            "Omdat de staven afnemen, voegt elke volgende staaf minder toe aan het totaal. Daardoor stijgt de lijn in steeds kleinere stappen."
+          ],
+          "simpler": [
+            "Denk aan een taart die je in stukken snijdt. De eerste punt is het grootste stuk, daarna volgen steeds kleinere stukken. Eet je ze op van groot naar klein, dan weet je na elk stuk hoeveel van de taart al op is.",
+            "Denk aan een vrachtwagen die je leeghaalt, met de grote dozen eerst. De eerste dozen halen veel lading weg, de laatste bijna niets meer. De lading loopt dus snel af en daarna steeds langzamer."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "vital",
+          "title": "De vitale weinigen",
+          "teach": [
+            "Bij de 200 aanvragen veroorzaken drie van de zeven redenen samen 76% van het probleem. Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen” (the vital few) en de rest de triviale velen. De naam komt van Pareto, die zag dat ongeveer 80% van het land in Italië van 20% van de eigenaren was.",
+            "De 80/20-regel is een vuistregel, geen wet: soms maken twee categorieën 90%, soms vijf maar 60%. Je kiest de vitale weinigen dus op wat de data laten zien, niet op een vast percentage."
+          ],
+          "why": [
+            "Verlies is zelden gelijk verdeeld. Een paar oorzaken wegen zwaar en veel oorzaken wegen licht, en dat patroon zie je bij veel soorten problemen terug.",
+            "De verdeling hangt af van het proces dat je meet. Daarom is er geen vast getal dat voor elk probleem geldt: de data zelf laten zien waar de grens ligt."
+          ],
+          "simpler": [
+            "Denk aan een winkel waar een handvol klanten het grootste deel van de omzet brengt. Wie die weinige goed kent, bereikt het meeste met het minste werk. De vele kleine klanten tellen samen mee, maar los bijna niet.",
+            "Denk aan een tuin vol onkruid, waar een paar soorten de meeste grond bedekken. Je begint bij die soorten. Of het er twee of vijf zijn, hangt af van de tuin, niet van een regel."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Je bekijkt het logboek van de planners: bij 200 te late aanvragen van familie A is de reden genoteerd. Je telt, sorteert en telt op: 68, 122, 152, 174, 186, 194 en 200. Als percentage: 34%, 61%, 76%, 87%, 93%, 97% en 100%.\n\nJe leest: drie van de zeven redenen veroorzaken 76% van de te late aanvragen. Die drie zijn de vitale weinigen voor Analyse. De overige vier samen zijn 24%. Je weet nu waar je moet zoeken, maar niet waarom: dat vraagt de volgende stap."
+          },
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "knee",
+          "title": "De knik en de grenzen",
+          "teach": [
+            "Lees de knik: het punt waar de lijn afvlakt. Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe. De knik zit dus rond de derde en vierde staaf. Daar stop je met kiezen, en je zegt erbij waarom.",
+            "Wat het diagram niet zegt. Aantal is niet belang: een staaf van weinig dure gevallen kan zwaarder wegen dan een lange staaf kleine. Het zegt waar het probleem zit, niet waarom. En een vlak diagram, zonder duidelijke knik, zegt dat er geen vitale weinigen zijn."
+          ],
+          "why": [
+            "De lijn stijgt steil zolang de staven groot zijn en vlakt af zodra ze klein worden. Het afvlakpunt is dus de plek waar extra werk steeds minder oplevert.",
+            "Een telling kijkt naar hoe vaak iets gebeurt, niet naar wat het kost of waarom het gebeurt. Daarvoor heb je andere gegevens of een volgende stap nodig."
+          ],
+          "simpler": [
+            "Denk aan een glijbaan met een steil stuk en een vlak eind. Het steile deel brengt je snel naar beneden, het vlakke deel bijna niets meer. Waar het afvlakt, loont het niet om verder te schuiven.",
+            "Denk aan een lijst van gestolen spullen, geteld op aantal. Er staan veel fietsbellen bovenaan, maar één gestolen auto kost meer. De lijst zegt wat vaak gebeurt, niet wat het zwaarst weegt."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Je bekijkt het logboek van de planners: bij 200 te late aanvragen van familie A is de reden genoteerd. Je telt, sorteert en telt op: 68, 122, 152, 174, 186, 194 en 200. Als percentage: 34%, 61%, 76%, 87%, 93%, 97% en 100%.\n\nJe leest: drie van de zeven redenen veroorzaken 76% van de te late aanvragen. Die drie zijn de vitale weinigen voor Analyse. De overige vier samen zijn 24%. Je weet nu waar je moet zoeken, maar niet waarom: dat vraagt de volgende stap."
-      },
       "said": "Wat je hoort in projecten: “Het zijn allemaal losse oorzaken. Alles is even belangrijk.”",
       "recall": [
         {
@@ -977,6 +1051,35 @@ export default {
           ],
           "answer": "Rond de derde en vierde staaf, waar de lijn 76% en 87% passeert en afvlakt",
           "why": "De lijn stijgt snel tot 76% en 87% en gaat daarna met kleine stappen naar 100%: daar zit de knik. De eerste staaf is groot, maar dat is geen knik, en bij 50% stijgt de lijn nog steil."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je kijkt naar een paretodiagram van te late aanvragen. Wat kun je er direct uit lezen? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Waarom een categorie zo vaak voorkomt",
+            "Welke categorie in euro’s het zwaarst weegt",
+            "Of het probleem de laatste weken kleiner wordt",
+            "Welke weinige categorieën samen het grootste deel van het probleem dragen",
+            "In welke volgorde de categorieën van groot naar klein staan"
+          ],
+          "answers": [
+            "Welke weinige categorieën samen het grootste deel van het probleem dragen",
+            "In welke volgorde de categorieën van groot naar klein staan"
+          ],
+          "why": "Een pareto toont de volgorde en het opgetelde aandeel, dus waar het probleem zit. Waarom, de kosten in euro’s en de ontwikkeling in de tijd staan er niet in."
+        },
+        {
+          "q": "Zet de stappen om een pareto te lezen op een verstandige volgorde.",
+          "kind": "order",
+          "items": [
+            "Kijk welke staven links het grootst zijn",
+            "Lees op de lijn het opgetelde percentage af",
+            "Zoek waar de lijn afvlakt, de knik",
+            "Kies de staven vóór de knik als vitale weinigen"
+          ],
+          "why": "Eerst zie je de grote staven, dan lees je hoeveel ze samen dekken, dan zoek je de knik en pas dan kies je de vitale weinigen."
         }
       ],
       "situation": {
@@ -1034,23 +1137,78 @@ export default {
           "why": "Zonder vaste categorieën tel je losse zinnen. Eerst categorieën, dan tellen, sorteren en optellen; uitsplitsen komt daarna."
         }
       ],
-      "teach": [
-        "Begin bij de records uit het dataplan van Measure. Leg eerst de categorieën vast: elk record hoort bij precies één, ze overlappen niet en “overig” blijft klein. Tel dan, met een turflijst of uit het systeem. Heb je vrije tekst, lees dan een steekproef van 30 records en bouw de categorieën uit wat je ziet; laat een tweede persoon tien records indelen om te controleren dat het eens is.",
-        "Sorteer van groot naar klein, met “overig” altijd laatst, ook als de telling groter is dan een kleine categorie. Bereken per staaf een cumulatief percentage: 68 van 200 is 34%; 68 + 54 = 122 is 61%; met 30 erbij is het 152 of 76%. Kies de vitale weinigen waar de lijn afbuigt, rond 70 tot 80%, en zeg erbij waarom je daar stopt. Hier zijn het er drie: 76%.",
-        "Daarna uitsplitsen. Stratificeren is de gegevens opdelen naar een factor, om te zien of het probleem zich ophoopt in één groep. Gebruik de factoren die je in Measure verzamelde: dienst, regio, aanvraagtype, kanaal. Splits de grootste staaf: van de 68 onvolledige aanvragen komen er 50 (74%) via papier of e-mail, terwijl dat kanaal 40% van alle aanvragen is. Dat is een ophoping.",
-        "Een ophoping is een aanwijzing, geen bewijs: ze wijst waar je verder zoekt. Houd de grenzen in de gaten. Staan de factoren niet in het dataplan, dan kun je niet uitsplitsen; dat moest dus in Measure. Heb je te weinig records per groep, dan zegt een uitsplitsing niets. En trek bij elke grafiek de bron en de periode erbij: een pareto zonder die twee is niet na te lopen."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.split.pareto",
-          "after": "example",
-          "alt": "Tabel van de pareto van 200 te late aanvragen: per reden het aantal en het opgetelde percentage, van 34% tot 100%."
+          "id": "categories",
+          "title": "Categorieën bepalen",
+          "teach": [
+            "Je hebt 200 records van te late aanvragen en bij elk staat de reden in vrije tekst. Zo kun je nog niet tellen. Leg eerst de categorieën vast: elk record hoort bij precies één, ze overlappen niet en “overig” blijft klein. Pas dan tel je, met een turflijst (een lijst waarop je per categorie streepjes zet) of uit het systeem.",
+            "Bij vrije tekst lees je eerst een steekproef van 30 records en bouw je de categorieën uit wat je ziet. Deel daarna in. Laat een tweede persoon tien records indelen om te controleren dat jullie het eens zijn. Zo kan iemand anders je pareto narekenen."
+          ],
+          "why": [
+            "Wie tegelijk telt en categorieën bedenkt, telt hetzelfde record soms onder twee namen. Eerst vaste categorieën zorgen dat elk record één keer meetelt.",
+            "Een indeling die maar één persoon begrijpt, geeft bij een ander een ander resultaat. Een tweede indeler laat zien of de categorieën echt duidelijk zijn."
+          ],
+          "simpler": [
+            "Denk aan een kast waarin je sokken, shirts en broeken sorteert. Je bepaalt eerst de laden en legt dan alles in één lade. Zonder vaste laden ligt een sok soms bij de shirts en soms bij de broeken, en klopt je telling niet.",
+            "Denk aan twee juryleden die dezelfde oefeningen beoordelen. Geven ze bijna dezelfde cijfers, dan is de beoordelingslijst duidelijk. Lopen de cijfers uiteen, dan moet de lijst scherper."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "Tellen, sorteren, optellen",
+          "teach": [
+            "Sorteer van groot naar klein, met “overig” altijd laatst, ook als de telling groter is dan die van een kleine categorie. Overig is geen oorzaak maar een restgroep. Midden tussen de staven zou ze op één echte oorzaak lijken.",
+            "Bereken per staaf het cumulatief percentage, dus het opgetelde: 68 van 200 is 34%, met 54 erbij is dat 122 of 61%, met 30 erbij 152 of 76%. Kies de vitale weinigen waar de lijn afbuigt, rond 70 tot 80%, en zeg erbij waarom je daar stopt."
+          ],
+          "why": [
+            "Een restgroep die tussen de oorzaken staat, trekt de aandacht en wordt als oorzaak gelezen. Achteraan blijft duidelijk dat het een verzameling is.",
+            "Je deelt door het totaal, zodat elk percentage zegt hoeveel van het hele probleem de staven tot dan toe dekken. Waar de lijn afbuigt, voegt een staaf weinig meer toe."
+          ],
+          "simpler": [
+            "Denk aan een bak met losse spullen aan het eind van een opruimdag. Die bak zet je niet tussen de nette dozen met een duidelijk etiket, want dan lijkt hij er een van de soort. Hij staat achteraan, als bak met de rest.",
+            "Denk aan de tussenstand van een bekerrace. Na de eerste rondes zijn al veel deelnemers gepasseerd, daarna druppelen er steeds minder binnen. Waar de stand afvlakt, kies je je grens."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "stratify",
+          "title": "Uitsplitsen",
+          "teach": [
+            "Daarna splits je uit. Stratificeren is de gegevens opdelen naar een factor, om te zien of het probleem zich ophoopt in één groep. Gebruik de factoren die je in Measure verzamelde: dienst, regio, aanvraagtype, kanaal. Van de 68 onvolledige aanvragen komen er 50 (74%) via papier of e-mail, terwijl dat kanaal 40% van alle aanvragen is. Dat is een ophoping.",
+            "Een ophoping is een aanwijzing, geen bewijs: ze wijst waar je verder zoekt. Staan de factoren niet in het dataplan van Measure, dan kun je niet uitsplitsen. Zijn er te weinig records per groep, dan zegt een uitsplitsing niets. Zet bij een grafiek altijd de bron en de periode: zonder die twee is hij niet na te lopen."
+          ],
+          "why": [
+            "Draagt één groep veel meer bij dan haar aandeel in het werk, dan werkt daar iets anders dan elders. In dat verschil kan een oorzaak zitten.",
+            "Een klein aantal records kan door toeval een ophoping tonen. En een grafiek zonder bron of periode kun je niet controleren of herhalen."
+          ],
+          "simpler": [
+            "Denk aan een school waar veel kinderen te laat komen. Splits je de lijst naar buurt en blijkt dat de meeste uit één dorp komen, dan weet je waar je moet kijken, bijvoorbeeld bij de bus. Dat is nog geen bewijs, wel een spoor.",
+            "Denk aan een weerbericht zonder datum of plek. Je kunt het niet nalopen en dus ook niet vertrouwen. Pas met bron en periode kan iemand anders controleren of het klopt."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.split.pareto",
+              "alt": "Tabel van de pareto van 200 te late aanvragen: per reden het aantal en het opgetelde percentage, van 34% tot 100%."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Je bouwt de pareto uit het logboek van 200 te late aanvragen van familie A. Categorieën: onvolledige gegevens 68, ontwerpcapaciteit 54, vergunning gemeente 30, planning monteurs 22, offerte herzien 12, klant reageert traag 8, overig 6. Totaal 200.\n\nOpgeteld: 34%, 61%, 76%, 87%, 93%, 97%, 100%. De vitale weinigen zijn de eerste drie, 76%. Je splitst de grootste staaf op kanaal: 50 van de 68 onvolledige aanvragen komen via papier of e-mail, 74% terwijl dat kanaal 40% van de aanvragen is. Je noteert de bron (planningslogboek) en de periode (zes maanden)."
+          },
+          "ask": [
+            "r1",
+            "c0",
+            "c1"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Je bouwt de pareto uit het logboek van 200 te late aanvragen van familie A. Categorieën: onvolledige gegevens 68, ontwerpcapaciteit 54, vergunning gemeente 30, planning monteurs 22, offerte herzien 12, klant reageert traag 8, overig 6. Totaal 200.\n\nOpgeteld: 34%, 61%, 76%, 87%, 93%, 97%, 100%. De vitale weinigen zijn de eerste drie, 76%. Je splitst de grootste staaf op kanaal: 50 van de 68 onvolledige aanvragen komen via papier of e-mail, 74% terwijl dat kanaal 40% van de aanvragen is. Je noteert de bron (planningslogboek) en de periode (zes maanden)."
-      },
       "said": "Wat je hoort in projecten: “We hebben de cijfers al, het scheelt gewoon een paar procent per regio.”",
       "recall": [
         {
@@ -1093,6 +1251,48 @@ export default {
           ],
           "answer": "Categorieën uit een steekproef opbouwen, indelen, tien laten controleren, dan tellen en optellen",
           "why": "Categorieën uit de data, indelen en een controle door een tweede persoon geven een pareto die anderen kunnen nalopen. Woorden tellen of één ervaren planner laten oordelen is niet reproduceerbaar."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je bouwt een pareto uit 200 records met vrije tekst als reden. Wat doe je? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een steekproef lezen en daaruit de categorieën bouwen",
+            "“Overig” als grootste staaf vooraan zetten",
+            "Een tweede persoon tien records laten indelen om te controleren",
+            "De bron en de periode bij de grafiek zetten",
+            "De woorden tellen die het vaakst voorkomen en per woord een staaf maken"
+          ],
+          "answers": [
+            "Een steekproef lezen en daaruit de categorieën bouwen",
+            "Een tweede persoon tien records laten indelen om te controleren",
+            "De bron en de periode bij de grafiek zetten"
+          ],
+          "why": "Een steekproef, een controle door een tweede persoon en de bron met periode maken de pareto narekenbaar. Overig hoort achteraan, en woorden tellen geeft geen categorieën."
+        },
+        {
+          "q": "Een collega zegt woorden uit dit onderwerp die je niet kent. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Uitsplitsen",
+              "De gegevens opdelen naar een factor, zoals kanaal of regio"
+            ],
+            [
+              "Turflijst",
+              "Een lijst waarop je per categorie streepjes zet"
+            ],
+            [
+              "Cumulatief percentage",
+              "Het opgetelde aandeel van het totaal tot en met die staaf"
+            ],
+            [
+              "Ophoping",
+              "Een groep die veel meer bijdraagt dan haar aandeel"
+            ]
+          ],
+          "why": "Uitsplitsen is opdelen naar een factor, en een ophoping is wat je daarbij ziet. Een turflijst is het tellen met streepjes, en het cumulatieve percentage is de opgetelde lijn."
         }
       ],
       "situation": {
@@ -1150,18 +1350,92 @@ export default {
           "why": "Aantal, kosten en tijd beantwoorden verschillende vragen. Weeg met de eenheid die de sponsor telt. Het eerste pareto laten staan negeert de vraag en samenvoegen levert geen keuze."
         }
       ],
-      "teach": [
-        "Aantal, kosten en tijd beantwoorden elk een andere vraag. Een pareto op aantal toont wat het vaakst misgaat; een pareto op kosten of verloren dagen toont wat het meest kost. Kies de eenheid die het doel uit Define telt. Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval (dagen, euro’s). Gemiddelden komen uit steekproeven; noem dat.",
-        "Een voorbeeld: dezelfde 200 te late aanvragen. Onvolledige gegevens 68 × 2 dagen = 136, ontwerpcapaciteit 54 × 5 = 270, vergunning 30 × 12 = 360, planning 22 × 4 = 88, herziene offerte 12 × 3 = 36, klant traag 8 × 2 = 16, overig 6 × 3 = 18. Totaal 924 dagen. Op dagen staat de vergunning bovenaan (39%), dan ontwerp (68% opgeteld), dan onvolledig (83%).",
-        "Een tweede niveau: kijk binnen de bovenste staaf. Van de 68 onvolledige aanvragen mist 29 de kabeltekening, 17 de identiteitsgegevens, 12 de foto van de meterkast en 10 iets anders. Een tekening in het formulier verplicht maken pakt 43% van die staaf aan. Een pareto in een staaf is de weg van “onvolledig” naar iets wat je kunt veranderen.",
-        "Valkuilen. Een “overig”-staaf boven de 10% verbergt categorieën: lees de records, benoem de terugkerende en tel opnieuw. Veranderen categorieën halverwege, bijvoorbeeld door een nieuw formulier, markeer de datum en tel de twee perioden apart. Is het een vlak diagram, bijvoorbeeld zeven staven van 11 tot 17%, dan hoort er geen vitale weinigen bij: splits naar waar, wanneer en wie (is/is-niet, Technisch probleemoplossen: Is/is-niet en stratificatie) of kijk naar het proces zelf."
+      "parts": [
+        {
+          "id": "unit",
+          "title": "Aantal, kosten of tijd",
+          "teach": [
+            "Een pareto op aantal toont wat het vaakst misgaat. Een pareto op kosten of verloren dagen toont wat het meest kost. Dat zijn twee verschillende vragen, en ze kunnen een andere volgorde geven. Kies de eenheid die het doel uit Define telt: wil de sponsor een kortere doorlooptijd, dan tellen dagen.",
+            "Ligt de grootste staaf op dagen buiten je scope, bijvoorbeeld bij een vergunning van de gemeente, dan pak je die niet aan. Je kiest de grootste staaf binnen je scope en je plant rond de rest. Zo blijft je advies uitvoerbaar."
+          ],
+          "why": [
+            "Een zeldzame, dure oorzaak kan meer verlies geven dan een vaak voorkomende, goedkope. Daarom hangt de volgorde af van wat je meet.",
+            "Een project kan alleen veranderen wat binnen zijn bereik ligt. Een advies voor iets buiten je scope blijft op papier staan."
+          ],
+          "simpler": [
+            "Denk aan een lijst van redenen waarom je te laat komt. Op aantal staat de lekke fietsband bovenaan, maar dat kost telkens maar een paar minuten. Eén keer de trein missen kost een uur. Wat je telt, bepaalt waar je het eerst aan werkt.",
+            "Denk aan een fietser die een kortere route zoekt. De grootste omweg zit bij een afgesloten brug. Die kan hij niet veranderen, dus kiest hij het grootste stuk waar hij wél iets aan kan doen."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "weigh",
+          "title": "Een gewogen pareto",
+          "teach": [
+            "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval, in dagen of euro’s. Onvolledige gegevens: 68 aanvragen × 2 dagen = 136 dagen. Doe dat per staaf, tel de dagen op en sorteer opnieuw. Voor de 200 aanvragen komt het totaal op 924 verloren dagen.",
+            "Op dagen verschuift de volgorde: de vergunning staat bovenaan (39%), dan ontwerp (68% opgeteld), dan onvolledig (83%). Gemiddelden komen uit een steekproef. Zeg dat erbij, anders klinkt een schatting als een meting."
+          ],
+          "why": [
+            "Een staaf met weinig zware gevallen levert na vermenigvuldigen met het gewicht evenveel op als een staaf met veel lichte. Daardoor kan de volgorde omdraaien.",
+            "Een gemiddelde uit een steekproef kan afwijken van het gemiddelde van alle gevallen. Wie dat verzwijgt, laat het getal zekerder lijken dan het is."
+          ],
+          "simpler": [
+            "Denk aan een kassabon. Veel kleine artikelen tellen op tot een bedrag, maar één dure fles kan evenveel kosten. Pas als je aantal maal prijs rekent, zie je wat het zwaarst weegt.",
+            "Denk aan een weerbericht dat zegt dat het gemiddeld zeventien graden wordt, op grond van een paar metingen. Het blijft een schatting. Een eerlijk bericht zegt erbij op hoeveel metingen het steunt."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "second",
+          "title": "Binnen een staaf kijken",
+          "teach": [
+            "Kijk binnen de bovenste staaf: een tweede niveau. Van de 68 onvolledige aanvragen mist 29 de kabeltekening, 17 de identiteitsgegevens, 12 de foto van de meterkast en 10 iets anders. Een tekening in het formulier verplicht maken pakt 43% van die staaf aan. Zo kom je van “onvolledig” naar iets wat je kunt veranderen.",
+            "Let op twee valkuilen. Is de “overig”-staaf groter dan 10%, dan verbergt hij categorieën: lees de records, benoem wat terugkomt en tel opnieuw. Veranderen categorieën halverwege, bijvoorbeeld door een nieuw formulier, markeer dan de datum en tel de twee perioden apart."
+          ],
+          "why": [
+            "“Onvolledig” zegt dat er iets mist, niet wat. Pas als je weet welk stuk mist, kun je het formulier daarop aanpassen.",
+            "Een grote restgroep betekent dat de indeling te grof is. En twee perioden met verschillende categorieën mag je niet optellen, want ze tellen niet hetzelfde."
+          ],
+          "simpler": [
+            "Denk aan een arts die hoort: “De patiënt is ziek.” Dat is te algemeen om iets mee te doen. Pas als hij weet of het om koorts, hoest of buikpijn gaat, kan hij een behandeling kiezen.",
+            "Denk aan een overzicht van uitgaven waarvan een derde onder “diversen” valt. Je kunt dan niet zien waar het geld heen gaat. Pas als je de diversen uitsplitst, zie je het grootste lek."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "Een vlak diagram",
+          "teach": [
+            "Soms heeft een pareto geen knik. Zeven staven van 11 tot 17% is een vlak diagram: er zijn geen vitale weinigen. Geen oorzaak springt eruit, dus één of twee staven aanpakken haalt maar een klein deel van het probleem weg.",
+            "Splits het probleem dan naar waar, wanneer en wie: op welke locatie, in welke periode en bij welke groep komt het wel voor en bij welke niet? Of kijk naar het proces als geheel. Meer records verzamelen maakt een vlak diagram niet anders."
+          ],
+          "why": [
+            "Als het verlies gelijk over veel oorzaken is verdeeld, haal je met één oorzaak weinig weg. Dan zit het probleem in iets wat ze delen.",
+            "Meer records geven een scherper beeld van dezelfde verdeling, maar veranderen die niet. Een vlakke verdeling blijft vlak."
+          ],
+          "simpler": [
+            "Denk aan een lekke emmer met zeven kleine gaatjes, allemaal even groot. Eén gaatje dichten helpt nauwelijks. Dan is de emmer zelf het probleem, niet één gaatje.",
+            "Denk aan een klas waar niemand opvallend slecht scoort, maar iedereen een beetje te laag. Een extra uur voor één leerling lost niets op. Dan moet je naar de les zelf kijken."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "De planners tellen de 200 te late aanvragen op aantal: onvolledige gegevens 68 (34%), ontwerpcapaciteit 54, vergunning 30, planning 22, herziene offerte 12, klant traag 8, overig 6. De gemiddelde vertraging per geval is 2, 5, 12, 4, 3, 2 en 3 dagen. De sponsor wil de doorlooptijd verkorten. Je scope is het aanvraagproces van de eenheid; de vergunning is van de gemeente.",
+            "ask": "Welk pareto laat je de sponsor zien, en wat doe je met de bovenste staaf?",
+            "reveal": "Je toont beide, want de sponsor wil de doorlooptijd korter: op dagen verloren (totaal 924) staat de vergunning bovenaan met 360 (39%), ontwerp 270 (29%, opgeteld 68%), onvolledig 136 (15%, opgeteld 83%). Op aantal staat onvolledig bovenaan. De vergunning is niet van jou; binnen je scope is ontwerpcapaciteit de grootste staaf op dagen, onvolledig de grootste op aantal en de goedkoopste om aan te pakken.\n\nJe splitst de staaf met 68 onvolledige aanvragen op wat ontbreekt: kabeltekening 29, identiteitsgegevens 17, foto meterkast 12 en overig 10. Een verplichte tekening in het formulier pakt 29 van de 68 aan (43%). Eerlijk erbij: dagen zijn gemiddelden uit een steekproef van 20 aanvragen."
+          },
+          "ask": [
+            "r3",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "De planners tellen de 200 te late aanvragen op aantal: onvolledige gegevens 68 (34%), ontwerpcapaciteit 54, vergunning 30, planning 22, herziene offerte 12, klant traag 8, overig 6. De gemiddelde vertraging per geval is 2, 5, 12, 4, 3, 2 en 3 dagen. De sponsor wil de doorlooptijd verkorten. Je scope is het aanvraagproces van de eenheid; de vergunning is van de gemeente.",
-        "ask": "Welk pareto laat je de sponsor zien, en wat doe je met de bovenste staaf?",
-        "reveal": "Je toont beide, want de sponsor wil de doorlooptijd korter: op dagen verloren (totaal 924) staat de vergunning bovenaan met 360 (39%), ontwerp 270 (29%, opgeteld 68%), onvolledig 136 (15%, opgeteld 83%). Op aantal staat onvolledig bovenaan. De vergunning is niet van jou; binnen je scope is ontwerpcapaciteit de grootste staaf op dagen, onvolledig de grootste op aantal en de goedkoopste om aan te pakken.\n\nJe splitst de staaf met 68 onvolledige aanvragen op wat ontbreekt: kabeltekening 29, identiteitsgegevens 17, foto meterkast 12 en overig 10. Een verplichte tekening in het formulier pakt 29 van de 68 aan (43%). Eerlijk erbij: dagen zijn gemiddelden uit een steekproef van 20 aanvragen."
-      },
       "said": "Wat je hoort in projecten: “Het grootste staafje is het grootste probleem. Pak dat aan.”",
       "recall": [
         {
@@ -1206,6 +1480,36 @@ export default {
           ],
           "answer": "Splitsen naar waar, wanneer en wie of het hele proces bekijken, want niets springt eruit",
           "why": "Een vlak diagram heeft geen vitale weinigen: splits anders of kijk naar het proces. De eerste twee nemen is toeval, meer records maken een echte vlakheid niet anders, en samenvoegen verzint een staaf."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je maakt een gewogen pareto voor de sponsor. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De volgorde van de staven blijft gelijk aan die op aantal",
+            "De grootste staaf is automatisch het grootste probleem om aan te pakken",
+            "Je vermenigvuldigt het aantal met het gemiddelde gewicht per geval",
+            "Je kiest de eenheid die het doel uit Define telt",
+            "Je zegt erbij dat gemiddelden uit een steekproef komen"
+          ],
+          "answers": [
+            "Je vermenigvuldigt het aantal met het gemiddelde gewicht per geval",
+            "Je kiest de eenheid die het doel uit Define telt",
+            "Je zegt erbij dat gemiddelden uit een steekproef komen"
+          ],
+          "why": "Een gewogen pareto vermenigvuldigt aantal met gewicht, volgt het doel en noemt de steekproef. De volgorde kan omdraaien, en de grootste staaf kan buiten je scope liggen."
+        },
+        {
+          "q": "Zet de stappen van een uitsplitsing binnen de grootste staaf op volgorde.",
+          "kind": "order",
+          "items": [
+            "Neem de grootste staaf die binnen je scope ligt",
+            "Splits hem op wat er ontbreekt of misgaat",
+            "Zoek het grootste onderdeel in die splitsing",
+            "Kies een maatregel die dat onderdeel aanpakt"
+          ],
+          "why": "Je begint bij de staaf binnen je scope, splitst hem op, ziet wat het grootste deel is en kiest dan pas een maatregel."
         }
       ],
       "situation": {
@@ -1263,18 +1567,92 @@ export default {
           "why": "De pareto zegt waar het verlies zit; een brede scope verdeelt de inzet over de rest. Kosten, de vergunning en nieuwe categorieën zijn bijzaken bij deze vraag."
         }
       ],
-      "teach": [
-        "Aan het eind van Analyse zegt de pareto vaak dat de scope uit Define breder was dan het verlies. Dat is een reden om te versmallen: de inzet naar de categorieën die 61% van het probleem dragen. Dat verloopt via de sponsor, bij de fasepoort, als bewuste herscoping: scope, doel en plan veranderen op papier. De lessen Bijsturen of stoppen en Wijzigingen beheersen in de module Uitvoeren behandelen de procedure.",
-        "Toets het doel aan de pareto. Het doel was van 33% naar 15% te late aanvragen, bij 600 aanvragen per half jaar: van 200 naar 90 te late. Er moeten dus 110 van de 200 (55%) verdwijnen. De twee grootste categorieën hebben samen 122. De twee oplossingen moeten dus samen 110 van de 122 (90%) wegnemen. Zeg dat hardop: óf het doel is in gevaar, óf de scope groeit, óf het doel verschuift. Bij 20% late (120) gaat het om 80 van de 200, dus 66% van die twee.",
-        "Politiek: wie bovenaan staat, voelt zich aangewezen. Noem de categorie als stap in het proces (“wachten op ontwerpcapaciteit”), niet als afdeling (“ontwerp”). Laat de getallen eerst zien aan wie ze raken. En vraag de sponsor waarom hij de brede scope wilde: soms is er een reden, zoals een toezegging aan de directie, die je dan in het plan moet opnemen.",
-        "Een vlakke pareto, zonder vitale weinigen, wijst op het systeem: het proces als geheel, niet op een fout op een plek. Dan is het antwoord een herontwerp van de stroom, niet zeven reparaties. Zeg dat bij de fasepoort en laat de sponsor kiezen tussen herontwerp, een kleiner doel of stoppen. Een verbetering die aan zeven kleine staven trekt, kost veel en levert weinig."
+      "parts": [
+        {
+          "id": "narrow",
+          "title": "Versmallen bij de fasepoort",
+          "teach": [
+            "Aan het eind van Analyse blijkt vaak dat de scope uit Define breder was dan het verlies. In ons voorbeeld dragen twee van de zeven categorieën samen 61% van de te late aanvragen. Dat is een reden om te versmallen: de inzet gaat naar de categorieën die het meeste van het probleem dragen.",
+            "Dat gaat via de sponsor, bij de fasepoort, als bewuste herscoping: de scope opnieuw bepalen, met doel en plan op papier aangepast. Leg de directie uit wat die 61% betekent. Vraag de sponsor waarom hij de brede scope wilde. Soms is er een reden, zoals een toezegging aan de directie, en die neem je in het plan op."
+          ],
+          "why": [
+            "Inzet is beperkt. Verdeel je haar over alle categorieën, dan krijgen de twee grote staven maar een deel, terwijl ze samen het meeste van het probleem dragen.",
+            "Een scope die stilzwijgend verandert, ontneemt de sponsor de keuze en geeft de directie later een verrassing. Op papier met de sponsor blijft iedereen op één lijn."
+          ],
+          "simpler": [
+            "Denk aan een tuinman met één middag en een tuin vol onkruid. Drie hoeken zijn de helft van het probleem. Spreidt hij zijn tijd over de hele tuin, dan blijven de ergste hoeken half onaangeroerd.",
+            "Denk aan een verhuizer die een kleinere ruimte afspreekt, maar dat niet aan de klant meldt. Dan staat de klant straks met een halve verhuizing. Samen aanpassen op papier voorkomt dat."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "goal",
+          "title": "Het doel naast de pareto",
+          "teach": [
+            "Toets het doel aan de pareto. Het doel was van 33% naar 15% te late aanvragen, bij 600 aanvragen per half jaar: van 200 naar 90 te late. Er moeten dus 110 van de 200 verdwijnen. De twee grootste categorieën hebben samen 122. De twee oplossingen moeten dus samen 110 van de 122 wegnemen, ruim 90%.",
+            "Zeg dat hardop bij de fasepoort. Óf het doel is in gevaar, óf de scope groeit, óf het doel verschuift. Bij een doel van 20% te late aanvragen (120) gaat het om 80 van de 200, dus ongeveer 66% van die twee."
+          ],
+          "why": [
+            "Het doel is een getal dat je moet halen. De pareto laat zien hoeveel je maximaal kunt halen in de gekozen staven. Past dat niet, dan klopt het plan niet.",
+            "Een sponsor die onderweg ontdekt dat het doel niet haalbaar is, verliest vertrouwen. Een eerlijk gesprek vooraf kost minder."
+          ],
+          "simpler": [
+            "Denk aan een spaardoel voor een vakantie. Je rekent uit wat je per maand moet sparen en kijkt of dat kan met wat er op je rekening binnenkomt. Past het niet, dan verleng je de tijd of pas je het doel aan.",
+            "Denk aan een kok die voor veel gasten moet koken en ziet dat de oven maar plaats heeft voor een deel. Hij zegt het vooraf: kleinere menukaart, meer tijd of een tweede oven. Pas op de avond zelf is te laat."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "people",
+          "title": "Politiek en namen",
+          "teach": [
+            "Wie bovenaan een staaf staat, voelt zich aangewezen. Noem de categorie daarom een stap in het proces (“wachten op ontwerpcapaciteit”), niet een afdeling (“ontwerp”). De staaf verwijst dan naar de stroom, niet naar de mensen die daar werken.",
+            "Laat de getallen eerst zien aan wie ze raken, onder vier ogen, en vraag hen mee te denken over de oplossing. Leest iemand pas in de presentatie dat zijn afdeling bovenaan staat, dan gaat hij zich verdedigen in plaats van meedenken."
+          ],
+          "why": [
+            "Een afdelingsnaam wijst naar mensen, een stapnaam wijst naar het proces. Wie zich aangesproken voelt, gaat zichzelf verdedigen.",
+            "Wie het vooraf onder vier ogen hoort, heeft tijd om te reageren zonder publiek. Zo wordt hij een bondgenoot in plaats van een tegenstander."
+          ],
+          "simpler": [
+            "Denk aan een rapport over een file bij de tunnel. “De tunnel is te smal” maakt niemand boos. “De tunnelbeheerder doet het slecht” wel. Noem je het ding, dan werken mensen mee, noem je de persoon, dan verdedigt die zich.",
+            "Denk aan een ouder die ziet dat een kind slecht scoort. Zegt hij dat eerst onder vier ogen, dan kan het kind reageren. Staat het cijfer hardop in de klas, dan voelt het zich betrapt."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "De projectopdracht: de te late aanvragen van familie A van 33% naar 15%. Bij 600 aanvragen per half jaar zijn dat 200 te late nu. Na Analyse: onvolledige gegevens 68 en ontwerpcapaciteit 54, samen 122; vergunning 30, planning 22, de rest 26. De sponsor wil de scope houden. De ontwerpmanager zegt: “Waarom sta ik bij de bovenste twee? We zijn de enige afdeling die altijd op tijd is.”",
+            "ask": "Wat stel je bij de fasepoort voor, en hoe ga je met de ontwerpmanager om?",
+            "reveal": "Je stelt voor de scope te versmallen tot de twee categorieën die 122 van de 200 dragen (61%). Het doel van 15% betekent 90 te late, dus 110 minder; de twee oplossingen moeten 110 van de 122 wegnemen, 90%. Dat is krap. Je legt de keuze neer: doel houden met kans op missen, het doel verschuiven naar 20% (80 minder, 66% van de twee) of de scope vergroten.\n\nMet de ontwerpmanager praat je eerst, onder vier ogen, en je noemt de staaf “wachten op ontwerpcapaciteit”: een stap in de stroom, die ontstaat uit onvolledige aanvragen en vaste weken. Zijn team presteert; de wachtrij niet. Je vraagt hem mee te denken over de oplossing."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "Een vlak diagram betekent systeem",
+          "teach": [
+            "Een pareto zonder vitale weinigen, zeven staven van 10 tot 18%, wijst op het systeem: het proces als geheel, niet op een fout op één plek. Het antwoord is dan een herontwerp van de stroom, geen zeven reparaties. Een verbetering die aan zeven kleine staven trekt, kost veel en levert weinig.",
+            "Zeg dat bij de fasepoort en laat de sponsor kiezen: herontwerp, een kleiner doel of stoppen. Terug naar Measure is meestal niet nodig: de data zijn goed, ze wijzen alleen een andere kant op dan de sponsor hoopte."
+          ],
+          "why": [
+            "Zonder een grote staaf is er geen plek waar een reparatie veel wegneemt. Het verlies komt uit de manier waarop de stappen samenwerken, en die verander je door de stroom te herontwerpen.",
+            "Een eerlijke keuze voor de sponsor voorkomt dat het project geld besteedt aan zeven reparaties die samen nauwelijks het doel halen."
+          ],
+          "simpler": [
+            "Denk aan een tuinslang die op zeven plekken een beetje lekt. Zeven keer plakken kost veel tijd en het meeste water lekt nog steeds. Een nieuwe slang is dan slimmer.",
+            "Denk aan een team dat elke week een kleine vertraging ervaart, steeds op een andere plek. Dan is er geen schuldige, maar werkt het hele schema niet. Je moet het schema zelf herzien."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "De projectopdracht: de te late aanvragen van familie A van 33% naar 15%. Bij 600 aanvragen per half jaar zijn dat 200 te late nu. Na Analyse: onvolledige gegevens 68 en ontwerpcapaciteit 54, samen 122; vergunning 30, planning 22, de rest 26. De sponsor wil de scope houden. De ontwerpmanager zegt: “Waarom sta ik bij de bovenste twee? We zijn de enige afdeling die altijd op tijd is.”",
-        "ask": "Wat stel je bij de fasepoort voor, en hoe ga je met de ontwerpmanager om?",
-        "reveal": "Je stelt voor de scope te versmallen tot de twee categorieën die 122 van de 200 dragen (61%). Het doel van 15% betekent 90 te late, dus 110 minder; de twee oplossingen moeten 110 van de 122 wegnemen, 90%. Dat is krap. Je legt de keuze neer: doel houden met kans op missen, het doel verschuiven naar 20% (80 minder, 66% van de twee) of de scope vergroten.\n\nMet de ontwerpmanager praat je eerst, onder vier ogen, en je noemt de staaf “wachten op ontwerpcapaciteit”: een stap in de stroom, die ontstaat uit onvolledige aanvragen en vaste weken. Zijn team presteert; de wachtrij niet. Je vraagt hem mee te denken over de oplossing."
-      },
       "said": "Wat je hoort in projecten: “Laat de scope zoals hij is. Als we later iets nieuws vinden, hebben we het gedekt.”",
       "recall": [
         {
@@ -1319,6 +1697,49 @@ export default {
           ],
           "answer": "“Wachten op ontwerpcapaciteit”, een stap in de stroom, nadat je het hem onder vier ogen liet zien",
           "why": "Een stap in de stroom noemen en eerst onder vier ogen tonen respecteert de manager en blijft eerlijk. “Overig” vervalst de pareto, “onderbezet” is een aanname over de oorzaak en “ontwerp” wijst de afdeling aan."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Twee staven van de pareto dragen 61% van het probleem, en de sponsor wil de scope houden. Wat kun je bij de fasepoort voorleggen? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "De scope versmallen tot die twee staven",
+            "Het doel houden en eerlijk noemen dat het kan missen",
+            "De scope stilzwijgend versmallen en het later melden",
+            "Het doel verschuiven naar een haalbaar getal",
+            "De scope vergroten, zodat meer categorieën meedoen"
+          ],
+          "answers": [
+            "De scope versmallen tot die twee staven",
+            "Het doel houden en eerlijk noemen dat het kan missen",
+            "Het doel verschuiven naar een haalbaar getal",
+            "De scope vergroten, zodat meer categorieën meedoen"
+          ],
+          "why": "De sponsor kiest uit versmallen, het doel houden met een risico, het doel verschuiven of de scope vergroten. Stilzwijgend versmallen ontneemt hem die keuze."
+        },
+        {
+          "q": "Je gebruikt woorden uit dit onderwerp met een nieuwe collega. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Herscoping",
+              "Scope, doel en plan bewust op papier aanpassen, via de sponsor"
+            ],
+            [
+              "Vitale weinigen",
+              "De paar staven die het meeste van het probleem dragen"
+            ],
+            [
+              "Vlak diagram",
+              "Geen knik: het probleem zit in het proces als geheel"
+            ],
+            [
+              "Een staaf als stap noemen",
+              "“Wachten op ontwerpcapaciteit” in plaats van “ontwerp”"
+            ]
+          ],
+          "why": "Herscoping is het bewust aanpassen van de scope, en vitale weinigen zijn de grote staven. Een vlak diagram wijst op het systeem, en een stapnaam verwijst naar de stroom en niet naar mensen."
         }
       ],
       "situation": {

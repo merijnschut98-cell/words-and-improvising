@@ -214,7 +214,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "The bars give the count per category; the line gives the cumulative percentage from left to right, on a right-hand axis from 0 to 100%."
+        "quote": "The line gives the cumulative percentage, from left to right."
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
@@ -237,7 +237,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "Juran called the few categories that cause most of the loss “the vital few”, and the rest the trivial many."
+        "quote": "Juran called the few categories that cause most of the loss “the vital few” and the rest the trivial many."
       },
       "kind": "match",
       "q": "Match each pareto term to its meaning.",
@@ -268,7 +268,7 @@ export default {
       "variant": "pm.analyse.pareto#r0",
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "After two bars the line is at 61%, after three at 76%: it bends there, because the next bars each add less than 12 percentage points."
+        "quote": "Here the line is at 61% after two bars and at 76% after three, after that a bar adds less than 12 percentage points."
       },
       "q": "A pareto of 80 complaints: the first two bars, late delivery and damaged goods, hold 56 complaints together. Where does the cumulative line stand after the second bar, in percent?",
       "number": 70,
@@ -317,7 +317,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.split",
-        "quote": "If you have free text, read a sample of 30 records and build the categories from what you see; let a second person classify ten records to check they agree."
+        "quote": "Let a second person classify ten records to check that you agree."
       },
       "q": "You built six categories for a pareto from a sample of 30 free-text records. A second person classifies ten records and puts four of them in another category than you did. What do you do next?",
       "options": [
@@ -335,7 +335,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "A weighted pareto multiplies the count by the average weight per case (days, euros)."
+        "quote": "A weighted pareto multiplies the count by the average weight per case, in days or euros."
       },
       "kind": "best",
       "q": "The sponsor wants less rework in the hours of the team. A pareto by count puts “wrong tariff” at the top, one by lost hours “missing site data”. What is the best choice?",
@@ -355,7 +355,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "An “other” bar above 10% hides categories: read the records, name the recurring ones and count again."
+        "quote": "If the “other” bar is above 10%, it hides categories: read the records, name what recurs and count again."
       },
       "kind": "all",
       "q": "Which signals make you doubt a pareto? Tick all that apply.",
@@ -397,7 +397,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.rescope",
-        "quote": "A flat pareto, with no vital few, points at the system: the process as a whole, not a fault in one place."
+        "quote": "points at the system: the process as a whole, not at a fault in one place."
       },
       "q": "After Analyse six bars are 14 to 20% and no bend is visible. What do you advise the sponsor?",
       "options": [

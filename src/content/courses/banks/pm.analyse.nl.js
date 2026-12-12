@@ -214,7 +214,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "De staven geven het aantal per categorie; de lijn geeft het opgetelde percentage van links naar rechts, op een rechteras van 0 tot 100%."
+        "quote": "De lijn geeft het opgetelde percentage, van links naar rechts."
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
@@ -237,7 +237,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen”, en de rest de triviale velen."
+        "quote": "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen” (the vital few) en de rest de triviale velen."
       },
       "kind": "match",
       "q": "Verbind elk begrip van de pareto met zijn betekenis.",
@@ -268,7 +268,7 @@ export default {
       "variant": "pm.analyse.pareto#r0",
       "source": {
         "lesson": "pm.analyse.pareto",
-        "quote": "Na twee staven zit de lijn op 61%, na drie op 76%: daar buigt ze af, want de volgende staven voegen minder dan 12 procentpunt toe."
+        "quote": "Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe."
       },
       "q": "Een pareto van 80 klachten: de eerste twee staven, late levering en beschadigde goederen, hebben samen 56 klachten. Waar staat de opgetelde lijn na de tweede staaf, in procent?",
       "number": 70,
@@ -317,7 +317,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.split",
-        "quote": "Heb je vrije tekst, lees dan een steekproef van 30 records en bouw de categorieën uit wat je ziet; laat een tweede persoon tien records indelen om te controleren dat het eens is."
+        "quote": "Laat een tweede persoon tien records indelen om te controleren dat jullie het eens zijn."
       },
       "q": "Je bouwde zes categorieën voor een pareto uit een steekproef van 30 records met vrije tekst. Een tweede persoon deelt tien records in en zet er vier in een andere categorie dan jij. Wat doe je nu?",
       "options": [
@@ -335,7 +335,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval (dagen, euro’s)."
+        "quote": "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval, in dagen of euro’s."
       },
       "kind": "best",
       "q": "De sponsor wil minder herwerk in de uren van het team. Een pareto op aantal zet “verkeerd tarief” bovenaan, een op verloren uren “ontbrekende locatiegegevens”. Wat is de beste keuze?",
@@ -355,7 +355,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.weighted",
-        "quote": "Een “overig”-staaf boven de 10% verbergt categorieën: lees de records, benoem de terugkerende en tel opnieuw."
+        "quote": "Is de “overig”-staaf groter dan 10%, dan verbergt hij categorieën: lees de records, benoem wat terugkomt en tel opnieuw."
       },
       "kind": "all",
       "q": "Welke signalen laten je aan een pareto twijfelen? Kies alle juiste.",
@@ -397,7 +397,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.rescope",
-        "quote": "Een vlakke pareto, zonder vitale weinigen, wijst op het systeem: het proces als geheel, niet op een fout op een plek."
+        "quote": "wijst op het systeem: het proces als geheel, niet op een fout op één plek."
       },
       "q": "Na Analyse zijn zes staven 14 tot 20% en is geen knik te zien. Wat adviseer je de sponsor?",
       "options": [
