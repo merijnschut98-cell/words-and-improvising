@@ -1096,6 +1096,28 @@
       "trial",
       "uncertainty",
       "hippo"
+    ],
+    "pm.analyse.valueadd": [
+      "classes",
+      "calc",
+      "care"
+    ],
+    "pm.analyse.waiting": [
+      "mostly",
+      "rank",
+      "batch",
+      "cap"
+    ],
+    "pm.analyse.constraint": [
+      "find",
+      "kingman",
+      "lift",
+      "expert"
+    ],
+    "pm.analyse.future": [
+      "local",
+      "space",
+      "case"
     ]
   }
 }

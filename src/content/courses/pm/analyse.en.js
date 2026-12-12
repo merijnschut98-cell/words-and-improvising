@@ -2704,23 +2704,72 @@ export default {
           "why": "Value-adding is defined from the customer’s side: willing to pay, changes the item, right the first time. Duration, the employee’s view of importance and a place in the procedure say nothing about that."
         }
       ],
-      "teach": [
-        "In DMAIC, Analyse also asks the process itself where the time goes. Take each step of the map from Measure and sort it. Value-adding (VA): the customer would pay for it, the step changes the item or service and it goes right the first time. Necessary but not value-adding: the customer would not pay, but it is required, by law, safety or contract. Waste: the rest, traced back to the eight wastes from Measure.",
-        "Ask three questions per step. Would the customer pay for it if he saw it? Does it change the item? Does it go right the first time? Three yes answers is value-adding. “No, but it is required” is necessary. “No” is waste: name which of the eight. Do it with the people who do the work, not at a desk. The sorting is a judgement, so discuss it; the outcome is a conversation, not a measurement.",
-        "Calculate. Add up the hours of each class and divide by the process time: value-adding is a percentage of the work. Also divide by the lead time: that is usually a small number. Office processes surprise: often only a few percent of the lead time is value-adding. Keep the two numbers side by side, because a high share of the work and a small share of the time each say something different.",
-        "Mind two things. Waste sits in the design of the step, not in the person: say what is in the way, not who does it. And necessary is not forever: ask whether the owner can change the requirement. A check that exists because there are errors is waste that you can drop only when the cause of the errors is gone; until then it stays."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.valueadd.strip",
-          "after": "example",
-          "alt": "Flow of the seven steps of a request, each with its class and time: waste, value-adding or necessary."
+          "id": "classes",
+          "title": "Three classes for every step",
+          "teach": [
+            "In DMAIC, Analyse also asks the process itself where the time goes. Take each step of the map from Measure and sort it into one of three classes. Value-adding (VA): the customer would pay for it, the step changes the item or service and it goes right the first time. Necessary but not value-adding: the customer would not pay, but it is required, by law, safety or contract. Waste: the rest, such as waiting, rework or overprocessing, traced back to the eight wastes from Measure.",
+            "Ask three questions per step. Would the customer pay for it if they saw it? Does it change the item? Does it go right the first time? Three yes answers is value-adding. “No, but it is required” is necessary. “No” is waste: name which of the eight. Do it with the people who do the work, not at a desk. The sorting is a judgement, so discuss it; the outcome is a conversation, not a measurement."
+          ],
+          "why": [
+            "The customer pays for what changes their request, so that is where the definition starts. What they do not see or want costs time without giving them anything.",
+            "Whoever does the work knows what a step does in practice and why it exists. A sorting made at a desk misses that, and then nobody feels they own it."
+          ],
+          "simpler": [
+            "Think of a restaurant visit. The guest pays for the food. The washing up has to happen because hygiene demands it, but nobody pays for it. A plate that has to be made again because it failed is pure waste.",
+            "Think of clearing out an attic with the whole family. Together you decide what is kept, what has to stay and what can go. Everyone knows the things from their own corner, so the choices are right and shared."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "calc",
+          "title": "How much of the time counts",
+          "teach": [
+            "Calculate. Process time is the hours of the work itself; lead time is the time from request to finished, waiting included. Add up the hours of each class and divide by the process time: value-adding is a percentage of the work. Also divide by the lead time: that is usually a small number. Office processes surprise: often only a few percent of the lead time is value-adding. Keep both numbers side by side: a high share of the work and a small share of the time say different things."
+          ],
+          "why": [
+            "The work itself is only a part of the time a request is under way. Two denominators tell two stories: how useful the work is, and how little of the time is spent on it."
+          ],
+          "simpler": [
+            "Think of a trip from home to a holiday destination. The driving itself is only a small part of the whole day, because you also stand in traffic and wait at the border. If you count only the driving, the trip seems much shorter than it felt."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.valueadd.strip",
+              "alt": "Flow of the seven steps of a request, each with its class and time: waste, value-adding or necessary."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "You sort the map of a request at the grid operator with the people who do the work. Receive and log: waste, 0.25 hours (typing the same data again is overprocessing). Check completeness: waste, 0.5 hours (inspection because 3 of 10 requests are incomplete). Design the connection: value-adding, 1.5 hours. Write the quote: necessary, 0.5 hours (the operator must give a price). Customer accepts: necessary, 0.25 hours. Schedule the crew: necessary, 0.25 hours. Confirm the date: necessary, 0.25 hours.\n\nOf the 3.5 hours, 1.5 hours is value-adding (43%), 1.25 hours necessary (36%) and 0.75 hours waste (21%). Of the 72 hours of lead time, 1.5 hours is value-adding: 2.1%."
+          },
+          "ask": [
+            "r0",
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "care",
+          "title": "Two traps when sorting",
+          "teach": [
+            "Mind two things. Waste sits in the design of the step, not in the person: say what is in the way, not who does it. And necessary is not forever: ask whether the owner can change the requirement. A check that exists because there are errors is waste that you can drop only when the cause of the errors is gone; until then it stays."
+          ],
+          "why": [
+            "A step is rarely pointless for no reason; it is usually an answer to an error or a requirement. If you remove it without the cause, the problem comes back."
+          ],
+          "simpler": [
+            "Think of a bucket under a leaking roof. The bucket is really waste, but you remove it only when the roof is repaired. First the cause, and only then away with what catches the result."
+          ],
+          "ask": [
+            "r3"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "You sort the map of a request at the grid operator with the people who do the work. Receive and log: waste, 0.25 hours (typing the same data again is overprocessing). Check completeness: waste, 0.5 hours (inspection because 3 of 10 requests are incomplete). Design the connection: value-adding, 1.5 hours. Write the quote: necessary, 0.5 hours (the operator must give a price). Customer accepts: necessary, 0.25 hours. Schedule the crew: necessary, 0.25 hours. Confirm the date: necessary, 0.25 hours.\n\nOf the 3.5 hours, 1.5 hours is value-adding (43%), 1.25 hours necessary (36%) and 0.75 hours waste (21%). Of the 72 hours of lead time, 1.5 hours is value-adding: 2.1%."
-      },
       "said": "What you hear on projects: “Every step is needed, otherwise it would not be there.”",
       "recall": [
         {
@@ -2733,11 +2782,14 @@ export default {
         },
         {
           "q": "The lead time is 72 hours, of which 1.5 hours is value-adding. What percentage of the lead time is that, to one decimal?",
-          "number": 2.1,
-          "tolerance": 0.1,
-          "unit": "%",
-          "why": "1.5 ÷ 72 = 0.0208, so 2.1%. That number shows how little of the time the customer gets something he would pay for.",
-          "hint": "Divide 1.5 by 72."
+          "options": [
+            "0.2%",
+            "2.1%",
+            "21%",
+            "43%"
+          ],
+          "answer": "2.1%",
+          "why": "1.5 ÷ 72 = 0.0208, so 2.1%. That number shows how little of the time the customer gets something he would pay for."
         },
         {
           "q": "A legal safety check on a connection takes 0.5 hours and the customer does not pay for it separately. How do you sort it?",
@@ -2760,6 +2812,48 @@ export default {
           ],
           "answer": "As waste that exists because of defects: remove the cause first, then the check can go",
           "why": "The check exists because there are incomplete requests; it is waste, but stays until the cause is gone. Dropping it at once sends errors on to the design."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Which questions do you ask to sort a step from the map? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Would the customer pay for it if they saw it?",
+            "Is the step in the procedure?",
+            "Does the step change the item or the service?",
+            "Does the step go right the first time?",
+            "Does the employee find the step important?"
+          ],
+          "answers": [
+            "Would the customer pay for it if they saw it?",
+            "Does the step change the item or the service?",
+            "Does the step go right the first time?"
+          ],
+          "why": "These three questions together are the definition of value-adding. A place in the procedure and the employee’s opinion say nothing about what the customer gets."
+        },
+        {
+          "q": "A colleague uses words from the map that you do not know. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Value-adding",
+              "The customer would pay for it and it goes right the first time"
+            ],
+            [
+              "Necessary but not value-adding",
+              "The customer does not pay for it, but law or contract demands it"
+            ],
+            [
+              "Waste",
+              "Not needed by the customer and not required"
+            ],
+            [
+              "Lead time",
+              "The time from request to finished, waiting included"
+            ]
+          ],
+          "why": "Value-adding is what the customer wants, necessary is what a requirement imposes and waste is the rest. Lead time is the whole time, waiting included."
         }
       ],
       "situation": {
@@ -2813,16 +2907,84 @@ export default {
           "why": "With a weekly batch a request waits half the interval on average. A slow customer belongs to another step, the number of steps says nothing about waiting, and motivation is a guess."
         }
       ],
-      "teach": [
-        "Lead time is mostly waiting. In the map of seven steps, 72 hours of lead time and 3.5 hours of work leave 68.5 hours of waiting, 95%. Put the waits per step in a row and rank them, as in a pareto: 28.8 hours before design, 16 hours before the check, and the other four together 23.7 hours. The two largest, 44.8 hours, are 65% of the waiting. Start there.",
-        "Work waits for two reasons: it arrives faster than it leaves, or it is held until a batch is full. Each hand-off is a queue: the work lies with one person and waits until the next is ready. More hand-offs mean more queues. At each large wait, look at two things: how work is handed over (batch or one by one) and whether the next step has capacity (next lesson).",
-        "Batching is simple arithmetic. If requests arrive evenly and design picks them up once a week, a request waits on average half of five working days: 2.5 days, 20 hours. With a daily hand-off it is half a day, 4 hours. So in a wait of 28.8 hours, 20 hours is batch; the other 8.8 hours is a real queue. A daily hand-off saves 16 hours.",
-        "A cap on work in progress (a WIP cap) alone moves the wait. Little’s law says: lead time = work in progress divided by throughput. For family C: 120 open requests and 30 a week is 4 weeks. Cap design at 60 open requests with throughput staying at 30, and the other 60 wait before the cap: the customer still waits 4 weeks. A cap makes the queue visible and forces a choice; the lead time falls only when throughput rises or the inflow falls."
+      "parts": [
+        {
+          "id": "mostly",
+          "title": "Lead time is mostly waiting",
+          "teach": [
+            "Lead time is the time from request to finished, waiting included. Process time is only the work itself. In the map of seven steps from Measure, the lead time is 72 hours and the process time 3.5 hours. That leaves 68.5 hours of waiting: 95% of the lead time. So the process works only a small part of the time; the rest it lies still."
+          ],
+          "why": [
+            "A request is processed only a small part of the time and lies still the rest. Cutting the waiting therefore gains much more than doing the work itself faster."
+          ],
+          "simpler": [
+            "Think of a parcel sent by post. On the way it is only briefly sorted and delivered, and most days it sits in a depot or a van. The journey is long because of the waiting, not because of the work."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "rank",
+          "title": "Where does it wait longest",
+          "teach": [
+            "Put the waits per step in a row and rank them from large to small, as in a pareto (the chart with the biggest cause first): 28.8 hours before design, 16 hours before the check, and the other four together 23.7 hours. The two largest, 44.8 hours, are 65% of the waiting. Start there."
+          ],
+          "why": [
+            "The largest waits carry most of the problem. Whoever starts there gets the most time out of the process for each hour of effort."
+          ],
+          "simpler": [
+            "Think of a house move with a full car. You take the biggest cupboards first, not the small boxes. That way the car is emptied fastest, and the small things you keep for the end."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "batch",
+          "title": "Queues and batches",
+          "teach": [
+            "Work waits for two reasons: it arrives faster than it leaves, or it is held until a batch is full. A batch is a group of work that is passed on together. Each hand-off is a queue: the work lies with one person and waits until the next is ready. More hand-offs mean more queues. At each large wait, look at two things: how the work is handed over and whether the next step has enough capacity.",
+            "Batching is simple arithmetic. If requests arrive evenly and design picks them up once a week, a request waits on average half of five working days: 2.5 days, 20 hours. With a daily hand-off it is half a day, 4 hours. So in a wait of 28.8 hours, 20 hours is batch; the other 8.8 hours is a real queue. A daily hand-off saves 16 hours."
+          ],
+          "why": [
+            "Work that arrives faster than it leaves builds up. Work that waits for a group lies still while the next step may already be free.",
+            "With a fixed hand-off day, requests arrive spread over the week. Whoever comes just before waits briefly, whoever comes just after waits the whole week, so on average half."
+          ],
+          "simpler": [
+            "Think of a car wash with a line of cars. The cars stand still, not because washing takes long, but because only one can go in at a time. A queue forms where work arrives faster than it can leave.",
+            "Think of a bus that runs once a day. Whoever arrives just after it leaves waits all day, whoever arrives just before it waits hardly at all. On average everyone waits half of the time in between."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "In the map of seven steps the wait before design is 28.8 hours: the 3.6 days from Measure, converted to hours of eight a day, 3.6 × 8 = 28.8. Design picks up requests on Monday. A weekly hand-off gives 2.5 days or 20 hours of batch waiting; the other 8.8 hours is queue.\n\nA daily hand-off leaves on average 4 hours of batch waiting: 8.8 + 4 = 12.8 hours. That is 16 hours less and the lead time goes from 72 to 56 hours, 7 days. It costs an agreement, no people."
+          },
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "cap",
+          "title": "A cap moves the queue",
+          "teach": [
+            "A cap on work in progress (a WIP cap) alone moves the wait. Little’s law says: lead time = work in progress divided by throughput, the number of requests finished per week. For family C (a group of similar requests): 120 open requests and 30 a week is 4 weeks. Cap design at 60 open requests with throughput staying at 30, and the other 60 wait before the cap: the customer still waits 4 weeks.",
+            "A cap makes the queue visible and forces a choice. The lead time falls only when throughput rises or the inflow falls."
+          ],
+          "why": [
+            "Little’s law says that the wait follows from how much is open and how much is finished per week. If you move work to before the cap, it stays open and nothing changes for the customer.",
+            "A cap does not change how much comes in or gets finished. Only those two set the total wait."
+          ],
+          "simpler": [
+            "Think of a shop with a few tills. The queue stands outside or inside, but the customers wait just as long, because the tills serve the same number of people. Only when a till is added or fewer customers arrive does the wait get shorter.",
+            "Think of a bath filling while the drain works slowly. A barrier in the bath does not remove the water, it just stands on another side. Only a faster drain or a smaller tap helps."
+          ],
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "In the map of seven steps the wait before design is 28.8 hours: the 3.6 days from Measure, converted to hours of eight a day, 3.6 × 8 = 28.8. Design picks up requests on Monday. A weekly hand-off gives 2.5 days or 20 hours of batch waiting; the other 8.8 hours is queue.\n\nA daily hand-off leaves on average 4 hours of batch waiting: 8.8 + 4 = 12.8 hours. That is 16 hours less and the lead time goes from 72 to 56 hours, 7 days. It costs an agreement, no people."
-      },
       "said": "What you hear on projects: “Put a cap on the number of open requests, then the lead time is shorter by itself.”",
       "recall": [
         {
@@ -2835,11 +2997,14 @@ export default {
         },
         {
           "q": "Requests arrive evenly and design picks them up once a week, over five working days. How many working days does a request wait on average for the batch?",
-          "number": 2.5,
-          "tolerance": 0.1,
-          "unit": "days",
-          "why": "Half of five working days is 2.5 working days. Whoever arrives just after the hand-off waits five days, whoever arrives just before waits almost nothing.",
-          "hint": "Take half the interval."
+          "options": [
+            "1 working day",
+            "2.5 working days",
+            "4 working days",
+            "5 working days"
+          ],
+          "answer": "2.5 working days",
+          "why": "Half of five working days is 2.5 working days. Whoever arrives just after the hand-off waits five days, whoever arrives just before waits almost nothing."
         },
         {
           "q": "Family C has 120 open requests and a throughput of 30 a week. You cap design at 60 open requests; throughput stays 30 and the rest waits before the cap. What happens to the lead time for the customer?",
@@ -2862,6 +3027,35 @@ export default {
           ],
           "answer": "Design and check: together 44.8 of the 68.5 hours of waiting, so 65%",
           "why": "As in a pareto: the two largest waits carry 65% of the waiting. The smallest first yields little, what is outside the team is not the first choice and six at once spreads the effort."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Why does work wait in a process? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "It arrives faster than it leaves",
+            "The work is done too slowly",
+            "There are too few steps in the map",
+            "The customer orders too often",
+            "It is held until a batch is full"
+          ],
+          "answers": [
+            "It arrives faster than it leaves",
+            "It is held until a batch is full"
+          ],
+          "why": "Work waits because it arrives faster than it leaves or because it waits for a batch. Slow execution, the number of steps or the ordering frequency do not explain the waiting."
+        },
+        {
+          "q": "Put the steps for investigating a large wait in a sensible order.",
+          "kind": "order",
+          "items": [
+            "Put the waits per step in a row",
+            "Rank them from large to small",
+            "Choose the largest or the two largest",
+            "Look at how the work is handed over there and whether the next step has capacity"
+          ],
+          "why": "First you put the waits in a row, then you rank them, then you choose the largest and only then do you look for the cause."
         }
       ],
       "situation": {
@@ -2919,18 +3113,83 @@ export default {
           "why": "With varying requests and arrivals the wait rises sharply well before 100%. Capacity equal to demand is not the aim, and a weekly dropout is not given."
         }
       ],
-      "teach": [
-        "In a process run by people the constraint is the step with the least capacity relative to the demand. You recognise it by the queue before it, high utilisation and steps after it waiting for it. Capacity is people times productive hours per week; utilisation is the demand in hours divided by the capacity. Family C design: three designers with 28 productive hours give 84 hours; 30 requests a week of 2.5 hours is 75 hours; utilisation 89%.",
-        "Why a queue explodes before 100% is what Kingman says in words: the average wait grows with utilisation divided by (1 − utilisation), times the variation, times the process time. That first factor is 1 at 50%, 4 at 80%, 9 at 90% and 19 at 95%. From 80 to 90% the wait becomes 9 ÷ 4 = 2.25 times as long. Requests differ and come in waves: that is the variation. Many people notice problems from 80 to 85%; it is a rule of thumb.",
-        "What do you do with the constraint? Three ways. Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again (see The five focusing steps and drum-buffer-rope in Capacity and flow). Remove the waste around it, such as rework that eats its time. Or reduce the variation, for example with a fast lane for standard requests. Choose on cost and speed: first waste and variation, adding capacity last, unless the demand exceeds the capacity.",
-        "An exception: the constraint is one expert. Hiring takes six months. Exploit him then: take away from him everything others can do, protect his time from meetings, let only complete files reach him. Put the rest of the process at the service of his rhythm. Record his knowledge and train a second person; and acknowledge the risk that he falls ill or leaves. That is elevating through training, not through recruitment."
+      "parts": [
+        {
+          "id": "find",
+          "title": "Finding the constraint",
+          "teach": [
+            "In a process run by people the constraint is the step with the least capacity relative to the demand. You recognise it by the queue before it, high utilisation and steps after it waiting for it. Capacity is people times productive hours per week; utilisation is the demand in hours divided by the capacity. Family C design (a group of similar requests): three designers with 28 productive hours give 84 hours; 30 requests a week of 2.5 hours is 75 hours; utilisation 89%."
+          ],
+          "why": [
+            "The step with the least capacity decides how much the whole process can deliver. Everything before it piles up, and everything after it waits for what it passes on."
+          ],
+          "simpler": [
+            "Think of a funnel in the kitchen. The narrowest part decides how much goes through per minute. Above the narrow spot the liquid waits, below it only drips."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "kingman",
+          "title": "Why a queue explodes",
+          "teach": [
+            "Why does a queue grow well before 100% utilisation? Kingman, a researcher of queues, says it in words: the average wait grows with utilisation divided by (1 − utilisation), times the variation, times the process time. Variation is how strongly requests differ and come in waves. That first factor is 1 at 50%, 4 at 80%, 9 at 90% and 19 at 95%.",
+            "From 80 to 90% the wait becomes 9 ÷ 4 = 2.25 times as long. Many people notice problems from 80 to 85%; it is a rule of thumb."
+          ],
+          "why": [
+            "The fuller a process, the less room to absorb a peak. That is why the wait grows faster and faster as utilisation nears 100%.",
+            "At 80% there is still slack to absorb a wave, at 90% hardly any. You see that difference in the factor, which more than doubles."
+          ],
+          "simpler": [
+            "Think of a motorway. When it is half full, traffic keeps moving. When it is almost full, one brake light causes a jam that stays for a long time. The fuller it is, the less room to absorb a disturbance.",
+            "Think of a diary. With a few empty hours a day, an unexpected appointment fits. If it is filled to the brim, every extra thing pushes everything on, and catching up takes long."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "lift",
+          "title": "Three ways to more throughput",
+          "teach": [
+            "What do you do with the constraint? Three ways. Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again. Exploit it means: do not let it spend time on work that someone else can do. Remove the waste around it, such as rework that eats its time. Or reduce the variation, for example with a fast lane for standard requests. Choose on cost and speed: first waste and variation, adding capacity last, unless the demand exceeds the capacity."
+          ],
+          "why": [
+            "Adding capacity is expensive and slow. Removing waste and variation often gives room within weeks, so you start with what works fastest and cheapest."
+          ],
+          "simpler": [
+            "Think of a full sink of dishes before you buy a second dishwasher. First you take out the dirty pans that do not need the machine and load it smarter. Only if it still does not fit do you buy an extra machine."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "expert",
+          "title": "One expert as the constraint",
+          "teach": [
+            "An exception: the constraint is one expert. Hiring takes six months. Exploit them then: take away from them everything others can do, protect their time from meetings, let only complete files reach them. Put the rest of the process at the service of their rhythm. Record their knowledge and train a second person; and acknowledge the risk that they fall ill or leave. That is elevating through training, not through recruitment."
+          ],
+          "why": [
+            "Hiring an expert takes months, and their time decides what the process delivers. Every hour they spend on something else comes straight off the throughput."
+          ],
+          "simpler": [
+            "Think of a surgeon in a hospital. They do not fill in the files that an assistant can do. Their time is the scarce thing, and everything around is arranged so that they can operate."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Family B, new housing estates: 90 requests a year, lead time 120 days, every project different. All designs are signed off by one senior engineer, on average 12 hours per project. He has 1,000 productive hours a year. The sponsor wants to hire a second engineer, which takes six months: “Then we solve it.”",
+            "ask": "What is the engineer’s utilisation, and what do you do in the six months?",
+            "reveal": "Demand: 90 × 12 = 1,080 hours; capacity 1,000 hours. Utilisation 1,080 ÷ 1,000 = 108%: demand exceeds capacity, so the queue grows without limit, and that fits 120 days and rising. He is the constraint.\n\nIn the six months you exploit him: take 2 hours of routine checks per project away from him (to the designers), which makes it 10 hours per project and 900 hours, 90%. Protect 150 hours of his year from meetings and side work: capacity 1,150, utilisation 900 ÷ 1,150 = 78%. That is still high for varying projects, so the second engineer remains needed. You train a designer as a reserve. Waiting for the recruitment lets the queue grow."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Family B, new housing estates: 90 requests a year, lead time 120 days, every project different. All designs are signed off by one senior engineer, on average 12 hours per project. He has 1,000 productive hours a year. The sponsor wants to hire a second engineer, which takes six months: “Then we solve it.”",
-        "ask": "What is the engineer’s utilisation, and what do you do in the six months?",
-        "reveal": "Demand: 90 × 12 = 1,080 hours; capacity 1,000 hours. Utilisation 1,080 ÷ 1,000 = 108%: demand exceeds capacity, so the queue grows without limit, and that fits 120 days and rising. He is the constraint.\n\nIn the six months you exploit him: take 2 hours of routine checks per project away from him (to the designers), which makes it 10 hours per project and 900 hours, 90%. Protect 150 hours of his year from meetings and side work: capacity 1,150, utilisation 900 ÷ 1,150 = 78%. That is still high for varying projects, so the second engineer remains needed. You train a designer as a reserve. Waiting for the recruitment lets the queue grow."
-      },
       "said": "What you hear on projects: “We are at 90%, that is efficient, is it not?”",
       "recall": [
         {
@@ -2975,6 +3234,49 @@ export default {
           ],
           "answer": "Protect his time and take away from him everything others can do, while a second one is trained",
           "why": "Exploiting and subordinating to his rhythm is the first step with a one-person constraint. Stopping causes damage, extra hours are not sustainable and passing work faster increases his queue."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You search a process run by people for the step that sets the throughput. How do you recognise that constraint? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A queue of work before it",
+            "High utilisation",
+            "The step that takes longest",
+            "Steps after it waiting for it",
+            "The least capacity relative to the demand"
+          ],
+          "answers": [
+            "A queue of work before it",
+            "High utilisation",
+            "Steps after it waiting for it",
+            "The least capacity relative to the demand"
+          ],
+          "why": "You recognise a constraint by the queue before it, the high utilisation, waiting steps after it and the lowest capacity for the demand. A step can take long without a queue standing before it."
+        },
+        {
+          "q": "A colleague uses words about queues that you do not know. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Utilisation",
+              "The demand in hours divided by the capacity"
+            ],
+            [
+              "Capacity",
+              "People times productive hours per week"
+            ],
+            [
+              "Constraint",
+              "The step with the least capacity relative to the demand"
+            ],
+            [
+              "Variation",
+              "How strongly requests differ and come in waves"
+            ]
+          ],
+          "why": "Utilisation is demand divided by capacity, and capacity is people times hours. The constraint is the narrowest step and variation is the unevenness of the requests."
         }
       ],
       "situation": {
@@ -3032,18 +3334,68 @@ export default {
           "why": "Throughput is set by the constraint; working faster after it does not serve the customer faster. Time, size and money are side issues for this question."
         }
       ],
-      "teach": [
-        "Analyse ends with the choice of what Improve will tackle. Trap: optimising locally, making a step faster that does not limit the stream. That improves a department’s figure and not the lead time. Look at the whole stream from request to delivery and choose a few big moves: a few that change the stream, instead of many small ones, because each action costs coordination and the team has limited attention.",
-        "Questions for the future state (Rother and Shook): at what pace does the customer ask (takt or rhythm)? Where can you create continuous flow, without waiting between steps, for example by removing two hand-offs? Where do you need pull, with a signal that the next step has room, instead of push? At which single point do you schedule the work (the pacemaker)? How do you release work in an even rhythm? Which improvements do you need for that? See also Value stream mapping in Engineering problem solving.",
-        "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor is 8.3; at 80% (93.75 hours needed) it is 4: about half. That is 9.75 hours extra, 0.35 fte at 28 hours: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains.",
-        "Update the business case before Improve starts. What is the gain per cause (days times volume times value), what does Improve cost, which risks and sensitivities are there? The lesson A business case that holds in Intake shows how. If the case no longer holds, say so now, before money is spent: an honest stop at the tollgate costs far less than a failed Improve."
+      "parts": [
+        {
+          "id": "local",
+          "title": "A few big moves",
+          "teach": [
+            "Analyse ends with the choice of what Improve will tackle. Trap: optimising locally, making a step faster that does not limit the stream. That improves a department’s figure and not the lead time. Look at the whole stream from request to delivery and choose a few big moves: a few that change the stream, instead of many small ones, because each action costs coordination and the team has limited attention.",
+            "Questions for the future state, the design of how the process will run (after Rother and Shook): at what pace does the customer ask (takt, the rhythm of demand)? Where can you create continuous flow, without waiting between steps, for example by removing two hand-offs? Where do you need pull, with a signal that the next step has room, instead of push? At which single point do you schedule the work (the pacemaker)?"
+          ],
+          "why": [
+            "If you improve a step that does not limit the stream, nothing changes for the customer. The lead time is set by where the work waits longest.",
+            "Hand-offs, queues and pushing are the places where work waits. By changing the stream there you tackle the cause and not a symptom."
+          ],
+          "simpler": [
+            "Think of a toll road with one open booth. A faster payment machine further down the street does not help: the queue is at the booth. So improve what really limits the stream.",
+            "Think of a traffic circle. A roundabout lets traffic flow, where a junction with lights makes it stop again and again. The design of the crossing decides how often you have to wait."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "space",
+          "title": "Spare capacity costs money",
+          "teach": [
+            "Spare capacity costs money and buys lead time. The design team has 75 hours of demand. At 89% utilisation (84 hours) the waiting factor, how strongly the wait rises with utilisation, is 8.3; at 80% (93.75 hours needed) it is 4: about half. That is 9.75 hours extra, 0.35 fte (a full working week of one employee) at 28 hours: at €95,000 per fte about €33,000 a year. Put both numbers to the sponsor: what the slack costs and what the customer gains."
+          ],
+          "why": [
+            "Spare capacity means extra people or hours, and those cost money. Against that, the wait falls sharply at lower utilisation, so the sponsor weighs two numbers."
+          ],
+          "simpler": [
+            "Think of a restaurant with a few empty tables. They cost rent, but guests do not stand in a queue and keep coming back. A packed restaurant earns more per chair, but those who have to wait walk away. The owner knows both sides."
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Updating the business case",
+          "teach": [
+            "Update the business case before Improve starts. A business case lists what Improve delivers and costs: the gain per cause (days times volume times value), the cost of Improve, the risks and the sensitivity (what happens if an assumption turns out worse). If the case no longer holds, say so now, before money is spent: an honest stop at the tollgate costs far less than a failed Improve."
+          ],
+          "why": [
+            "After Analyse you know more than at Define: the causes and their size have been measured. So the old case probably no longer holds."
+          ],
+          "simpler": [
+            "Think of a renovation whose quote you have revised after the builder has opened up the walls. Now you see what is really there, and the budget from before no longer fits."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Family C has a lead time of 20 working days. Improve has 60 days of work and a maximum of €40,000 a year. Four candidates: 1. Check and mandatory drawing at intake: 10 days of work, lead time about 1.0 day shorter. 2. Daily instead of weekly hand-off to design: 3 days of work, 2.0 days shorter. 3. Crew planning 10% faster: 30 days of work, 0.2 day shorter. 4. 0.35 fte extra design: €33,000 a year, 0.6 day shorter.",
+            "ask": "What do you recommend Improve does, and what do you put in the updated business case?",
+            "reveal": "Choose 2 and 1: together 13 days of work and no recurring costs, and 3.0 days shorter, from 20 to 17 days. Those are two big moves that change the stream. Candidate 3 is local optimisation: crew planning lies after the constraint and costs 30 days for 0.2 day. Candidate 4 you keep as a next step: €33,000 a year for 0.6 day.\n\nIn the business case: lead time from 20 to 17 days for 13 days of work (of the 60), with the assumptions (the effect per measure comes from estimates and is measured in the pilot) and the sensitivity: if measure 1 delivers only 0.5 day, it is 17.5 days. Candidate 4 is in as an option with its cost, for decision."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Family C has a lead time of 20 working days. Improve has 60 days of work and a maximum of €40,000 a year. Four candidates: 1. Check and mandatory drawing at intake: 10 days of work, lead time about 1.0 day shorter. 2. Daily instead of weekly hand-off to design: 3 days of work, 2.0 days shorter. 3. Crew planning 10% faster: 30 days of work, 0.2 day shorter. 4. 0.35 fte extra design: €33,000 a year, 0.6 day shorter.",
-        "ask": "What do you recommend Improve does, and what do you put in the updated business case?",
-        "reveal": "Choose 2 and 1: together 13 days of work and no recurring costs, and 3.0 days shorter, from 20 to 17 days. Those are two big moves that change the stream. Candidate 3 is local optimisation: crew planning lies after the constraint and costs 30 days for 0.2 day. Candidate 4 you keep as a next step: €33,000 a year for 0.6 day.\n\nIn the business case: lead time from 20 to 17 days for 13 days of work (of the 60), with the assumptions (the effect per measure comes from estimates and is measured in the pilot) and the sensitivity: if measure 1 delivers only 0.5 day, it is 17.5 days. Candidate 4 is in as an option with its cost, for decision."
-      },
       "said": "What you hear on projects: “Tackle everything, every improvement counts.”",
       "recall": [
         {
@@ -3088,6 +3440,36 @@ export default {
           ],
           "answer": "Make the crew planning 10% faster, a step after design",
           "why": "A faster step after the constraint improves a local figure; throughput stays that of design. The other three touch the stream at or before the constraint."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You design the future state for the request process. Which questions help you shape the flow? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The pace at which the customer asks",
+            "Which department most wants to improve",
+            "Which step can be made faster most quickly",
+            "Where continuous flow is possible",
+            "Where a signal from the next step is needed"
+          ],
+          "answers": [
+            "The pace at which the customer asks",
+            "Where continuous flow is possible",
+            "Where a signal from the next step is needed"
+          ],
+          "why": "The customer’s pace, continuous flow and pull with a signal design the stream. Which department wants to improve or which step can be made faster quickly leads to optimising locally."
+        },
+        {
+          "q": "Put the steps for putting the spare capacity to the sponsor in a sensible order.",
+          "kind": "order",
+          "items": [
+            "Work out the capacity that fits 80% utilisation",
+            "Calculate what that extra capacity costs per year",
+            "Put the fall in the waiting factor next to it",
+            "Put both numbers to the sponsor"
+          ],
+          "why": "First you work out the capacity needed, then the cost, then what the customer gains, and only then do you put both numbers forward so the sponsor can choose."
         }
       ],
       "situation": {

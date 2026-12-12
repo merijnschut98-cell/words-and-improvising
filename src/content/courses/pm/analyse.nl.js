@@ -2704,23 +2704,72 @@ export default {
           "why": "Waarde toevoegend is gedefinieerd vanuit de klant: bereid te betalen, verandert het item, goed in één keer. Duur, belangrijkheid in de ogen van de medewerker en een plek in de procedure zeggen daar niets over."
         }
       ],
-      "teach": [
-        "In DMAIC vraagt Analyse ook aan het proces zelf waar de tijd blijft. Neem elke stap van de kaart uit Measure en sorteer hem. Waarde toevoegend (VA): de klant zou ervoor betalen, de stap verandert het item of de dienst en hij gaat in één keer goed. Noodzakelijk maar niet waarde toevoegend: de klant zou niet betalen, maar het is vereist, door wet, veiligheid of contract. Verspilling: de rest, terug te voeren op de acht verspillingen uit Measure.",
-        "Stel per stap drie vragen. Zou de klant ervoor betalen als hij het zag? Verandert het het item? Gaat het in één keer goed? Drie keer ja is waarde toevoegend. “Nee, maar het moet” is noodzakelijk. “Nee” is verspilling: benoem welke van de acht. Doe het met de mensen die het werk doen, niet aan een bureau. De indeling is een oordeel, dus bespreek haar; de uitkomst is een gesprek, geen meting.",
-        "Reken uit. Tel de uren van elke klasse op en deel door de procestijd: waarde toevoegend is een percentage van het werk. Deel ook door de doorlooptijd: dat is meestal een klein getal. Kantoorprocessen verrassen: vaak is maar een paar procent van de doorlooptijd waarde toevoegend. Houd de twee getallen naast elkaar, want een hoog aandeel van het werk en een klein aandeel van de tijd zeggen elk iets anders.",
-        "Let op twee dingen. Verspilling zit in het ontwerp van de stap, niet in de persoon: zeg wat in de weg zit, niet wie het doet. En noodzakelijk is niet voor altijd: vraag of de eis van de eigenaar kan veranderen. Een controle die bestaat omdat er fouten zijn, is verspilling die je pas kunt schrappen als de oorzaak van de fouten weg is; tot dan blijft ze staan."
-      ],
-      "pictures": [
+      "parts": [
         {
-          "id": "pm.analyse.valueadd.strip",
-          "after": "example",
-          "alt": "Stroom van de zeven stappen van een aanvraag, elk met zijn klasse en tijd: verspilling, waarde toevoegend of noodzakelijk."
+          "id": "classes",
+          "title": "Drie klassen voor elke stap",
+          "teach": [
+            "In DMAIC vraagt Analyse ook aan het proces zelf waar de tijd blijft. Neem elke stap van de kaart uit Measure en sorteer hem in een van drie klassen. Waarde toevoegend (VA): de klant zou ervoor betalen, de stap verandert het item of de dienst en hij gaat in één keer goed. Noodzakelijk maar niet waarde toevoegend: de klant zou niet betalen, maar het is vereist, door wet, veiligheid of contract. Verspilling: de rest, zoals wachten, herwerk of overbewerking, terug te voeren op de acht verspillingen uit Measure.",
+            "Stel per stap drie vragen. Zou de klant ervoor betalen als hij het zag? Verandert het het item? Gaat het in één keer goed? Drie keer ja is waarde toevoegend. “Nee, maar het moet” is noodzakelijk. “Nee” is verspilling: benoem welke van de acht. Doe het met de mensen die het werk doen, niet aan een bureau. De indeling is een oordeel, dus bespreek haar; de uitkomst is een gesprek, geen meting."
+          ],
+          "why": [
+            "De klant betaalt voor wat zijn aanvraag verandert, dus daar begint de definitie. Wat hij niet ziet of niet wil, kost tijd zonder dat het hem iets oplevert.",
+            "Wie het werk doet, weet wat een stap in de praktijk doet en waarom hij bestaat. Een indeling aan een bureau mist dat, en dan voelt niemand zich er eigenaar van."
+          ],
+          "simpler": [
+            "Denk aan een restaurantbezoek. De gast betaalt voor het eten. Het afwassen moet gebeuren omdat de hygiëne dat eist, maar niemand betaalt ervoor. Een bord dat opnieuw gemaakt moet worden omdat het mislukte, is pure verspilling.",
+            "Denk aan het opruimen van een zolder met het hele gezin. Samen beslis je wat bewaard wordt, wat moet blijven en wat weg kan. Iedereen kent de spullen uit zijn eigen hoek, dus de keuzes kloppen en worden gedragen."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "calc",
+          "title": "Hoeveel van de tijd telt",
+          "teach": [
+            "Reken uit. Procestijd is de uren werk zelf; doorlooptijd is de tijd van aanvraag tot klaar, wachten inbegrepen. Tel de uren van elke klasse op en deel door de procestijd: waarde toevoegend is een percentage van het werk. Deel ook door de doorlooptijd: dat is meestal een klein getal. Kantoorprocessen verrassen: vaak is maar een paar procent van de doorlooptijd waarde toevoegend. Houd de twee getallen naast elkaar, want een hoog aandeel van het werk en een klein aandeel van de tijd zeggen elk iets anders."
+          ],
+          "why": [
+            "Het werk zelf is maar een deel van de tijd die een aanvraag onderweg is. Twee noemers geven twee verhalen: hoe nuttig het werk is, en hoe weinig van de tijd eraan besteed wordt."
+          ],
+          "simpler": [
+            "Denk aan een reis van huis naar een vakantiebestemming. Het rijden zelf is maar een klein deel van de hele dag, want je staat ook in de file en wacht bij de grens. Tel je alleen het rijden, dan lijkt de reis veel korter dan hij voelde."
+          ],
+          "pictures": [
+            {
+              "id": "pm.analyse.valueadd.strip",
+              "alt": "Stroom van de zeven stappen van een aanvraag, elk met zijn klasse en tijd: verspilling, waarde toevoegend of noodzakelijk."
+            }
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Je sorteert de kaart van een aanvraag bij de netbeheerder met de mensen die het werk doen. Ontvangen en registreren: verspilling, 0,25 uur (dezelfde gegevens opnieuw typen is overbewerking). Volledigheid controleren: verspilling, 0,5 uur (inspectie omdat 3 van de 10 aanvragen onvolledig zijn). Aansluiting ontwerpen: waarde toevoegend, 1,5 uur. Offerte schrijven: noodzakelijk, 0,5 uur (de netbeheerder moet een prijs geven). Klant accepteert: noodzakelijk, 0,25 uur. Monteurs inplannen: noodzakelijk, 0,25 uur. Datum bevestigen: noodzakelijk, 0,25 uur.\n\nVan de 3,5 uur is 1,5 uur waarde toevoegend (43%), 1,25 uur noodzakelijk (36%) en 0,75 uur verspilling (21%). Van de 72 uur doorlooptijd is 1,5 uur waarde toevoegend: 2,1%."
+          },
+          "ask": [
+            "r0",
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "care",
+          "title": "Twee valkuilen bij het sorteren",
+          "teach": [
+            "Let op twee dingen. Verspilling zit in het ontwerp van de stap, niet in de persoon: zeg wat in de weg zit, niet wie het doet. En noodzakelijk is niet voor altijd: vraag of de eis van de eigenaar kan veranderen. Een controle die bestaat omdat er fouten zijn, is verspilling die je pas kunt schrappen als de oorzaak van de fouten weg is; tot dan blijft ze staan."
+          ],
+          "why": [
+            "Een stap is zelden zomaar zinloos; hij is meestal een antwoord op een fout of een eis. Haal je hem weg zonder de oorzaak, dan komt het probleem terug."
+          ],
+          "simpler": [
+            "Denk aan een emmer onder een lekkend dak. De emmer is eigenlijk verspilling, maar je haalt hem pas weg als het dak is gerepareerd. Eerst de oorzaak, dan pas weg met wat het gevolg opvangt."
+          ],
+          "ask": [
+            "r3"
+          ]
         }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Je sorteert de kaart van een aanvraag bij de netbeheerder met de mensen die het werk doen. Ontvangen en registreren: verspilling, 0,25 uur (dezelfde gegevens opnieuw typen is overbewerking). Volledigheid controleren: verspilling, 0,5 uur (inspectie omdat 3 van de 10 aanvragen onvolledig zijn). Aansluiting ontwerpen: waarde toevoegend, 1,5 uur. Offerte schrijven: noodzakelijk, 0,5 uur (de netbeheerder moet een prijs geven). Klant accepteert: noodzakelijk, 0,25 uur. Monteurs inplannen: noodzakelijk, 0,25 uur. Datum bevestigen: noodzakelijk, 0,25 uur.\n\nVan de 3,5 uur is 1,5 uur waarde toevoegend (43%), 1,25 uur noodzakelijk (36%) en 0,75 uur verspilling (21%). Van de 72 uur doorlooptijd is 1,5 uur waarde toevoegend: 2,1%."
-      },
       "said": "Wat je hoort in projecten: “Elke stap is nodig, anders stond hij er niet.”",
       "recall": [
         {
@@ -2733,11 +2782,14 @@ export default {
         },
         {
           "q": "De doorlooptijd is 72 uur, waarvan 1,5 uur waarde toevoegend. Welk percentage van de doorlooptijd is dat, op één decimaal?",
-          "number": 2.1,
-          "tolerance": 0.1,
-          "unit": "%",
-          "why": "1,5 ÷ 72 = 0,0208, dus 2,1%. Dat getal toont hoe weinig van de tijd de klant iets krijgt waarvoor hij zou betalen.",
-          "hint": "Deel 1,5 door 72."
+          "options": [
+            "0,2%",
+            "2,1%",
+            "21%",
+            "43%"
+          ],
+          "answer": "2,1%",
+          "why": "1,5 ÷ 72 = 0,0208, dus 2,1%. Dat getal toont hoe weinig van de tijd de klant iets krijgt waarvoor hij zou betalen."
         },
         {
           "q": "Een wettelijke veiligheidscontrole bij een aansluiting kost 0,5 uur en de klant betaalt er niet apart voor. Hoe sorteer je haar?",
@@ -2760,6 +2812,48 @@ export default {
           ],
           "answer": "Als verspilling die door fouten bestaat: haal eerst de oorzaak weg, dan kan de controle verdwijnen",
           "why": "De controle bestaat omdat er onvolledige aanvragen zijn; ze is verspilling, maar blijft tot de oorzaak weg is. Meteen schrappen stuurt fouten door naar het ontwerp."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Welke vragen stel je om een stap uit de kaart te sorteren? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Zou de klant ervoor betalen als hij het zag?",
+            "Staat de stap in de procedure?",
+            "Verandert de stap het item of de dienst?",
+            "Gaat de stap in één keer goed?",
+            "Vindt de medewerker de stap belangrijk?"
+          ],
+          "answers": [
+            "Zou de klant ervoor betalen als hij het zag?",
+            "Verandert de stap het item of de dienst?",
+            "Gaat de stap in één keer goed?"
+          ],
+          "why": "Deze drie vragen vormen samen de definitie van waarde toevoegend. Een plek in de procedure en het oordeel van de medewerker zeggen niets over wat de klant krijgt."
+        },
+        {
+          "q": "Een collega gebruikt woorden uit de kaart die je niet kent. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Waarde toevoegend",
+              "De klant zou ervoor betalen en het gaat in één keer goed"
+            ],
+            [
+              "Noodzakelijk maar niet waarde toevoegend",
+              "De klant betaalt er niet voor, maar wet of contract eist het"
+            ],
+            [
+              "Verspilling",
+              "Niet nodig voor de klant en niet vereist"
+            ],
+            [
+              "Doorlooptijd",
+              "De tijd van aanvraag tot klaar, wachten inbegrepen"
+            ]
+          ],
+          "why": "Waarde toevoegend is wat de klant wil, noodzakelijk is wat een eis oplegt en verspilling is de rest. De doorlooptijd is de hele tijd, ook het wachten."
         }
       ],
       "situation": {
@@ -2813,16 +2907,84 @@ export default {
           "why": "Bij een wekelijkse batch wacht een aanvraag gemiddeld de helft van de tussentijd. Een trage klant hoort bij een andere stap, het aantal stappen zegt niets over wachten, en motivatie is een gok."
         }
       ],
-      "teach": [
-        "Doorlooptijd is vooral wachten. In de kaart van zeven stappen zijn 72 uur doorlooptijd en 3,5 uur werk: 68,5 uur wachten, 95%. Zet de wachttijden per stap op een rij en rangschik ze, zoals in een pareto: 28,8 uur voor ontwerp, 16 uur voor de controle, en de overige vier samen 23,7 uur. De twee grootste, 44,8 uur, zijn 65% van het wachten. Begin daar.",
-        "Werk wacht om twee redenen: het komt sneller aan dan het vertrekt, of het wordt vastgehouden tot een batch vol is. Elke overdracht is een rij: het werk ligt bij de een en wacht tot de ander eraan toe is. Meer overdrachten betekent meer rijen. Kijk dus bij elke grote wachttijd naar twee dingen: hoe werk wordt overgedragen (batch of per stuk) en of de volgende stap capaciteit heeft (volgende les).",
-        "Batchen rekent eenvoudig. Komen aanvragen gelijkmatig binnen en pakt ontwerp ze eens per week op, dan wacht een aanvraag gemiddeld de helft van vijf werkdagen: 2,5 dagen, 20 uur. Bij een dagelijkse overdracht is het een halve dag, 4 uur. In een wachttijd van 28,8 uur zit dus 20 uur batch; de overige 8,8 uur is echte rij. Dagelijks overdragen scheelt 16 uur.",
-        "Een limiet op het werk in uitvoering (WIP-limiet) alleen verplaatst de wachttijd. Little’s wet zegt: doorlooptijd = werk in uitvoering gedeeld door doorvoer. Bij familie C: 120 open aanvragen en 30 per week is 4 weken. Begrens je ontwerp op 60 open aanvragen en blijft de doorvoer 30, dan wachten de andere 60 vóór de begrenzing: de klant wacht nog steeds 4 weken. Een limiet maakt de rij zichtbaar en dwingt tot een keuze; de doorlooptijd daalt pas als de doorvoer stijgt of de instroom daalt."
+      "parts": [
+        {
+          "id": "mostly",
+          "title": "Doorlooptijd is vooral wachten",
+          "teach": [
+            "Doorlooptijd is de tijd van aanvraag tot klaar, wachten inbegrepen. De bewerkingstijd is alleen het werk zelf. In de kaart van zeven stappen uit Measure is de doorlooptijd 72 uur en de bewerkingstijd 3,5 uur. Dat laat 68,5 uur wachten over: 95% van de doorlooptijd. Het proces werkt dus maar een klein deel van de tijd; de rest ligt stil."
+          ],
+          "why": [
+            "Een aanvraag wordt maar een klein deel van de tijd bewerkt en ligt de rest stil. Wachten verkorten levert daarom veel meer op dan het werk zelf sneller doen."
+          ],
+          "simpler": [
+            "Denk aan een pakket dat per post komt. Onderweg wordt het maar kort gesorteerd en bezorgd, en de meeste dagen ligt het in een depot of een wagen. De reis duurt lang door het wachten, niet door het werk."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "rank",
+          "title": "Waar wacht het langst",
+          "teach": [
+            "Zet de wachttijden per stap op een rij en rangschik ze van groot naar klein, zoals in een pareto (de grafiek met de grootste oorzaak eerst): 28,8 uur voor ontwerp, 16 uur voor de controle, en de overige vier samen 23,7 uur. De twee grootste, 44,8 uur, zijn 65% van het wachten. Begin daar."
+          ],
+          "why": [
+            "De grootste wachttijden dragen het meeste van het probleem. Wie daar begint, haalt per uur inspanning de meeste tijd uit het proces."
+          ],
+          "simpler": [
+            "Denk aan een verhuizing met een volle auto. Je pakt eerst de grootste kasten, niet de kleine doosjes. Zo is de auto het snelst leeg, en de kleine dingen bewaar je voor het eind."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "batch",
+          "title": "Rijen en batches",
+          "teach": [
+            "Werk wacht om twee redenen: het komt sneller aan dan het vertrekt, of het wordt vastgehouden tot een batch vol is. Een batch is een groep werk die samen wordt doorgegeven. Elke overdracht is een rij: het werk ligt bij de een en wacht tot de ander eraan toe is. Meer overdrachten betekent meer rijen. Kijk bij elke grote wachttijd naar twee dingen: hoe het werk wordt overgedragen en of de volgende stap genoeg capaciteit heeft.",
+            "Batchen rekent eenvoudig. Komen aanvragen gelijkmatig binnen en pakt ontwerp ze eens per week op, dan wacht een aanvraag gemiddeld de helft van vijf werkdagen: 2,5 dagen, 20 uur. Bij een dagelijkse overdracht is het een halve dag, 4 uur. In een wachttijd van 28,8 uur zit dus 20 uur batch; de overige 8,8 uur is echte rij. Dagelijks overdragen scheelt 16 uur."
+          ],
+          "why": [
+            "Werk dat sneller aankomt dan het vertrekt, hoopt zich op. Werk dat op een groep wacht, ligt stil terwijl de volgende stap misschien al vrij is.",
+            "Bij een vaste overdrachtsdag komen aanvragen verspreid over de week binnen. Wie vlak ervoor komt, wacht kort, wie er net na komt de hele week, dus gemiddeld de helft."
+          ],
+          "simpler": [
+            "Denk aan een wasstraat met een rij auto’s. De auto’s staan stil, niet omdat het wassen lang duurt, maar omdat er maar één tegelijk naar binnen kan. Een rij ontstaat waar werk sneller aankomt dan het kan vertrekken.",
+            "Denk aan een bus die één keer per dag rijdt. Wie net na vertrek aankomt, wacht de hele dag, wie net ervoor komt wacht bijna niet. Gemiddeld wacht iedereen dus de helft van de tussentijd."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "In de kaart van zeven stappen is de wachttijd voor ontwerp 28,8 uur: de 3,6 dagen uit Measure, omgerekend in uren van acht, 3,6 × 8 = 28,8. Ontwerp pakt aanvragen op maandag op. Een wekelijkse overdracht geeft 2,5 dagen of 20 uur batchwachttijd; de overige 8,8 uur is rij.\n\nDagelijks overdragen laat gemiddeld 4 uur batchwachttijd over: 8,8 + 4 = 12,8 uur. Dat is 16 uur minder en de doorlooptijd gaat van 72 naar 56 uur, 7 dagen. Het kost een afspraak, geen mensen."
+          },
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "cap",
+          "title": "Een limiet verplaatst de rij",
+          "teach": [
+            "Een limiet op het werk in uitvoering (WIP-limiet, van work in progress) alleen verplaatst de wachttijd. Little’s wet zegt: doorlooptijd = werk in uitvoering gedeeld door doorvoer, het aantal aanvragen dat per week klaar komt. Bij familie C (een groep gelijksoortige aanvragen): 120 open aanvragen en 30 per week is 4 weken. Begrens je ontwerp op 60 open aanvragen en blijft de doorvoer 30, dan wachten de andere 60 vóór de begrenzing: de klant wacht nog steeds 4 weken.",
+            "Een limiet maakt de rij zichtbaar en dwingt tot een keuze. De doorlooptijd daalt pas als de doorvoer stijgt of de instroom daalt."
+          ],
+          "why": [
+            "Little’s wet zegt dat wachttijd volgt uit hoeveel er open staat en hoeveel er per week klaar komt. Verplaats je werk naar vóór de limiet, dan blijft het open staan en verandert er voor de klant niets.",
+            "Een limiet verandert niet hoeveel er binnenkomt of klaar komt. Alleen die twee bepalen de totale wachttijd."
+          ],
+          "simpler": [
+            "Denk aan een winkel met een paar kassa’s. De rij staat buiten of binnen, maar de klanten wachten even lang, want de kassa’s verwerken evenveel mensen. Pas als er een kassa bij komt of minder klanten binnenkomen, wordt het wachten korter.",
+            "Denk aan een bad dat vol loopt terwijl de afvoer traag werkt. Een hekje in het bad houdt het water niet weg, het staat gewoon aan een andere kant. Alleen een snellere afvoer of een kleinere kraan helpt."
+          ],
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "In de kaart van zeven stappen is de wachttijd voor ontwerp 28,8 uur: de 3,6 dagen uit Measure, omgerekend in uren van acht, 3,6 × 8 = 28,8. Ontwerp pakt aanvragen op maandag op. Een wekelijkse overdracht geeft 2,5 dagen of 20 uur batchwachttijd; de overige 8,8 uur is rij.\n\nDagelijks overdragen laat gemiddeld 4 uur batchwachttijd over: 8,8 + 4 = 12,8 uur. Dat is 16 uur minder en de doorlooptijd gaat van 72 naar 56 uur, 7 dagen. Het kost een afspraak, geen mensen."
-      },
       "said": "Wat je hoort in projecten: “Zet een limiet op het aantal open aanvragen, dan is de doorlooptijd vanzelf korter.”",
       "recall": [
         {
@@ -2835,11 +2997,14 @@ export default {
         },
         {
           "q": "Aanvragen komen gelijkmatig binnen en ontwerp pakt ze één keer per week op, over vijf werkdagen. Hoeveel werkdagen wacht een aanvraag gemiddeld op de batch?",
-          "number": 2.5,
-          "tolerance": 0.1,
-          "unit": "days",
-          "why": "De helft van vijf werkdagen is 2,5 werkdagen. Wie net na de overdracht binnenkomt wacht vijf dagen, wie er net voor komt bijna niets.",
-          "hint": "Neem de helft van het interval."
+          "options": [
+            "1 werkdag",
+            "2,5 werkdagen",
+            "4 werkdagen",
+            "5 werkdagen"
+          ],
+          "answer": "2,5 werkdagen",
+          "why": "De helft van vijf werkdagen is 2,5 werkdagen. Wie net na de overdracht binnenkomt wacht vijf dagen, wie er net voor komt bijna niets."
         },
         {
           "q": "Familie C heeft 120 open aanvragen en een doorvoer van 30 per week. Je begrenst ontwerp op 60 open aanvragen; de doorvoer blijft 30 en de rest wacht vóór de begrenzing. Wat gebeurt er met de doorlooptijd voor de klant?",
@@ -2862,6 +3027,35 @@ export default {
           ],
           "answer": "Ontwerp en controle: samen 44,8 van de 68,5 uur wachten, dus 65%",
           "why": "Zoals in een pareto: de twee grootste wachttijden dragen 65% van het wachten. De kleinste eerst levert weinig, wat buiten het team ligt is niet de eerste keus en zes tegelijk verspreidt de inzet."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Waarom wacht werk in een proces? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Het komt sneller aan dan het vertrekt",
+            "Het werk wordt te langzaam gedaan",
+            "Er zijn te weinig stappen in de kaart",
+            "De klant bestelt te vaak",
+            "Het wordt vastgehouden tot een batch vol is"
+          ],
+          "answers": [
+            "Het komt sneller aan dan het vertrekt",
+            "Het wordt vastgehouden tot een batch vol is"
+          ],
+          "why": "Werk wacht omdat het sneller aankomt dan het vertrekt of omdat het op een batch wacht. Een trage uitvoering, het aantal stappen of de bestelfrequentie verklaren het wachten niet."
+        },
+        {
+          "q": "Zet de stappen om een grote wachttijd te onderzoeken op een verstandige volgorde.",
+          "kind": "order",
+          "items": [
+            "Zet de wachttijden per stap op een rij",
+            "Rangschik ze van groot naar klein",
+            "Kies de grootste of de twee grootste",
+            "Kijk hoe het werk daar wordt overgedragen en of de volgende stap capaciteit heeft"
+          ],
+          "why": "Eerst zet je de wachttijden op een rij, dan rangschik je ze, dan kies je de grootste en pas daarna zoek je de oorzaak."
         }
       ],
       "situation": {
@@ -2919,18 +3113,83 @@ export default {
           "why": "Bij wisselende aanvragen en aankomsten loopt de wachttijd vóór 100% al fors op. Capaciteit gelijk aan de vraag is niet het doel, en een wekelijkse uitval is niet gegeven."
         }
       ],
-      "teach": [
-        "In een proces met mensen is de bottleneck de stap met de minste capaciteit ten opzichte van de vraag. Je herkent hem aan de rij ervoor, een hoge bezetting en stappen erna die op hem wachten. Capaciteit is mensen maal productieve uren per week; bezetting is de vraag in uren gedeeld door de capaciteit. Familie C ontwerp: drie ontwerpers met 28 productieve uren geven 84 uur; 30 aanvragen per week van 2,5 uur is 75 uur; bezetting 89%.",
-        "Waarom een rij vóór 100% explodeert, zegt Kingman in woorden: de gemiddelde wachttijd groeit met bezetting gedeeld door (1 − bezetting), maal de variatie, maal de bewerkingstijd. Die eerste factor is 1 bij 50%, 4 bij 80%, 9 bij 90% en 19 bij 95%. Van 80 naar 90% wordt de wachttijd dus 9 ÷ 4 = 2,25 keer zo lang. Aanvragen verschillen en komen in golven: dat is de variatie. Veel mensen merken problemen vanaf 80 tot 85%; het is een vuistregel.",
-        "Wat doe je met de bottleneck? Drie wegen. Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw (zie De vijf focusstappen en drum-buffer-rope in Capaciteit en flow). Verspilling eromheen weghalen, zoals herwerk dat zijn tijd opeet. Of de variatie verlagen, bijvoorbeeld met een snelle baan voor standaardaanvragen. Kies op kosten en snelheid: eerst verspilling en variatie, capaciteit toevoegen als laatste, tenzij de vraag boven de capaciteit ligt.",
-        "Een uitzondering: de bottleneck is één expert. Capaciteit aannemen kost zes maanden. Benut hem dan: haal alles bij hem weg wat anderen kunnen doen, bescherm zijn tijd tegen overleg, laat alleen volledige dossiers bij hem aankomen. Zet de rest van het proces in dienst van zijn ritme. Leg zijn kennis vast en leid een tweede op; en erken het risico dat hij ziek of weg is. Dat is verhogen via training, niet via de werving."
+      "parts": [
+        {
+          "id": "find",
+          "title": "De bottleneck vinden",
+          "teach": [
+            "In een proces met mensen is de bottleneck de stap met de minste capaciteit ten opzichte van de vraag. Je herkent hem aan de rij ervoor, een hoge bezetting en stappen erna die op hem wachten. Capaciteit is mensen maal productieve uren per week; bezetting is de vraag in uren gedeeld door de capaciteit. Familie C ontwerp (een groep gelijksoortige aanvragen): drie ontwerpers met 28 productieve uren geven 84 uur; 30 aanvragen per week van 2,5 uur is 75 uur; bezetting 89%."
+          ],
+          "why": [
+            "De stap met de minste capaciteit bepaalt hoeveel het hele proces kan afleveren. Alles ervoor hoopt zich op, en alles erna wacht op wat hij doorgeeft."
+          ],
+          "simpler": [
+            "Denk aan een trechter in de keuken. Het smalste stuk bepaalt hoeveel er per minuut doorheen gaat. Boven de smalle plek staat de vloeistof te wachten, eronder druppelt het."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "kingman",
+          "title": "Waarom een rij explodeert",
+          "teach": [
+            "Waarom groeit een rij al ruim vóór 100% bezetting? Kingman, een onderzoeker van wachtrijen, zegt het in woorden: de gemiddelde wachttijd groeit met bezetting gedeeld door (1 − bezetting), maal de variatie, maal de bewerkingstijd. Variatie is hoe sterk aanvragen verschillen en in golven komen. Die eerste factor is 1 bij 50%, 4 bij 80%, 9 bij 90% en 19 bij 95%.",
+            "Van 80 naar 90% wordt de wachttijd dus 9 ÷ 4 = 2,25 keer zo lang. Veel mensen merken problemen vanaf 80 tot 85%; het is een vuistregel."
+          ],
+          "why": [
+            "Hoe voller een proces, hoe kleiner de ruimte om een piek op te vangen. Daarom neemt de wachttijd steeds sneller toe naarmate de bezetting 100% nadert.",
+            "Bij 80% is er nog speling om een golf op te vangen, bij 90% bijna niet meer. Dat verschil zie je in de factor, die ruim verdubbelt."
+          ],
+          "simpler": [
+            "Denk aan een snelweg. Is hij halfvol, dan rijdt het verkeer door. Zit hij bijna vol, dan veroorzaakt één remlicht een file die lang blijft staan. Hoe voller, hoe minder ruimte om een verstoring op te vangen.",
+            "Denk aan een agenda. Met een paar lege uren per dag past een onverwachte afspraak. Is hij tot de rand gevuld, dan schuift elk extra ding alles door, en het inhalen duurt lang."
+          ],
+          "ask": [
+            "r1",
+            "c1"
+          ]
+        },
+        {
+          "id": "lift",
+          "title": "Drie wegen naar meer doorvoer",
+          "teach": [
+            "Wat doe je met de bottleneck? Drie wegen. Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw. Benut hem betekent: laat hem geen tijd besteden aan werk dat een ander kan doen. Verspilling eromheen weghalen, zoals herwerk dat zijn tijd opeet. Of de variatie verlagen, bijvoorbeeld met een snelle baan voor standaardaanvragen. Kies op kosten en snelheid: eerst verspilling en variatie, capaciteit toevoegen als laatste, tenzij de vraag boven de capaciteit ligt."
+          ],
+          "why": [
+            "Capaciteit toevoegen is duur en traag. Verspilling en variatie weghalen geeft vaak al ruimte binnen weken, dus je begint met wat het snelst en goedkoopst werkt."
+          ],
+          "simpler": [
+            "Denk aan een volle afwas voordat je een tweede vaatwasser koopt. Eerst haal je de vuile pannen weg die niet in de machine hoeven en laad je slimmer in. Pas als het dan nog niet past, koop je een extra machine."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "expert",
+          "title": "Eén expert als bottleneck",
+          "teach": [
+            "Een uitzondering: de bottleneck is één expert. Capaciteit aannemen kost zes maanden. Benut hem dan: haal alles bij hem weg wat anderen kunnen doen, bescherm zijn tijd tegen overleg, laat alleen volledige dossiers bij hem aankomen. Zet de rest van het proces in dienst van zijn ritme. Leg zijn kennis vast en leid een tweede op; en erken het risico dat hij ziek of weg is. Dat is verhogen via training, niet via de werving."
+          ],
+          "why": [
+            "Een expert aannemen duurt maanden, en zijn tijd bepaalt wat het proces aflevert. Elk uur dat hij aan iets anders besteedt, gaat rechtstreeks van de doorvoer af."
+          ],
+          "simpler": [
+            "Denk aan een chirurg in een ziekenhuis. Hij vult niet de dossiers in die een assistent kan doen. Zijn tijd is het schaarse, en alles eromheen wordt ingericht zodat hij kan opereren."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Familie B, nieuwe woonwijken: 90 aanvragen per jaar, doorlooptijd 120 dagen, elk project anders. Alle ontwerpen worden getekend door één senior ingenieur, gemiddeld 12 uur per project. Hij heeft 1.000 productieve uren per jaar. De sponsor wil een tweede ingenieur aannemen, wat zes maanden duurt: “Dan lossen we het op.”",
+            "ask": "Wat is de bezetting van de ingenieur, en wat doe je in de zes maanden?",
+            "reveal": "Vraag: 90 × 12 = 1.080 uur; capaciteit 1.000 uur. Bezetting 1.080 ÷ 1.000 = 108%: de vraag ligt boven de capaciteit, dus de rij groeit zonder grens, en dat past bij 120 dagen en stijgend. Hij is de bottleneck.\n\nIn de zes maanden benut je hem: haal 2 uur routinecontrole per project bij hem weg (naar de ontwerpers), dan is het 10 uur per project en 900 uur, 90%. Bescherm 150 uur van zijn jaar tegen overleg en bijkomend werk: capaciteit 1.150, bezetting 900 ÷ 1.150 = 78%. Dat is nog steeds hoog voor wisselende projecten, dus de tweede ingenieur blijft nodig. Je leidt een ontwerper op als reserve. Wachten op de werving laat de rij groeien."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Familie B, nieuwe woonwijken: 90 aanvragen per jaar, doorlooptijd 120 dagen, elk project anders. Alle ontwerpen worden getekend door één senior ingenieur, gemiddeld 12 uur per project. Hij heeft 1.000 productieve uren per jaar. De sponsor wil een tweede ingenieur aannemen, wat zes maanden duurt: “Dan lossen we het op.”",
-        "ask": "Wat is de bezetting van de ingenieur, en wat doe je in de zes maanden?",
-        "reveal": "Vraag: 90 × 12 = 1.080 uur; capaciteit 1.000 uur. Bezetting 1.080 ÷ 1.000 = 108%: de vraag ligt boven de capaciteit, dus de rij groeit zonder grens, en dat past bij 120 dagen en stijgend. Hij is de bottleneck.\n\nIn de zes maanden benut je hem: haal 2 uur routinecontrole per project bij hem weg (naar de ontwerpers), dan is het 10 uur per project en 900 uur, 90%. Bescherm 150 uur van zijn jaar tegen overleg en bijkomend werk: capaciteit 1.150, bezetting 900 ÷ 1.150 = 78%. Dat is nog steeds hoog voor wisselende projecten, dus de tweede ingenieur blijft nodig. Je leidt een ontwerper op als reserve. Wachten op de werving laat de rij groeien."
-      },
       "said": "Wat je hoort in projecten: “We zitten op 90%, dat is toch efficiënt?”",
       "recall": [
         {
@@ -2975,6 +3234,49 @@ export default {
           ],
           "answer": "Zijn tijd beschermen en alles wegnemen wat anderen kunnen doen, terwijl een tweede wordt opgeleid",
           "why": "Benutten en inrichten op zijn ritme is de eerste stap bij een bottleneck van één persoon. Stoppen veroorzaakt schade, extra uren zijn niet houdbaar en sneller doorsturen vergroot zijn rij."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je zoekt in een proces met mensen naar de stap die de doorvoer bepaalt. Waaraan herken je die bottleneck? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een rij van werk ervoor",
+            "Een hoge bezetting",
+            "De stap die het langst duurt",
+            "Stappen erna die op hem wachten",
+            "De minste capaciteit ten opzichte van de vraag"
+          ],
+          "answers": [
+            "Een rij van werk ervoor",
+            "Een hoge bezetting",
+            "Stappen erna die op hem wachten",
+            "De minste capaciteit ten opzichte van de vraag"
+          ],
+          "why": "Een bottleneck herken je aan de rij ervoor, de hoge bezetting, wachtende stappen erna en de laagste capaciteit voor de vraag. Een stap kan lang duren zonder dat er een rij staat."
+        },
+        {
+          "q": "Een collega gebruikt woorden over rijen die je niet kent. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Bezetting",
+              "De vraag in uren gedeeld door de capaciteit"
+            ],
+            [
+              "Capaciteit",
+              "Mensen maal productieve uren per week"
+            ],
+            [
+              "Bottleneck",
+              "De stap met de minste capaciteit ten opzichte van de vraag"
+            ],
+            [
+              "Variatie",
+              "Hoe sterk aanvragen verschillen en in golven komen"
+            ]
+          ],
+          "why": "Bezetting is vraag gedeeld door capaciteit, en capaciteit is mensen maal uren. De bottleneck is de smalste stap en variatie is de ongelijkheid van de aanvragen."
         }
       ],
       "situation": {
@@ -3032,18 +3334,68 @@ export default {
           "why": "De doorvoer wordt door de bottleneck bepaald; sneller werken erna laat de klant niet sneller bedienen. Tijd, grootte en geld zijn bijzaken bij deze vraag."
         }
       ],
-      "teach": [
-        "Analyse eindigt met de keuze wat Improve gaat aanpakken. Valkuil: lokaal optimaliseren, een stap sneller maken die de stroom niet begrenst. Dat verbetert een getal van een afdeling en de doorlooptijd niet. Kijk naar de hele stroom van aanvraag tot afleveren en kies weinig grote stappen: een paar die de stroom veranderen, in plaats van veel kleine, want elke actie kost afstemming en het team heeft maar een beperkte aandacht.",
-        "Vragen voor de toekomstige situatie (Rother en Shook): in welk tempo vraagt de klant (takt of ritme)? Waar kun je een doorlopende stroom maken, zonder wachten tussen stappen, bijvoorbeeld door twee overdrachten te schrappen? Waar heb je trekken nodig, met een signaal dat de volgende stap ruimte heeft, in plaats van duwen? Op welk ene punt plan je het werk (de pacemaker)? Hoe geef je werk in een gelijkmatig ritme vrij? Welke verbeteringen heb je daarvoor nodig? Zie ook Waardestroomanalyse (VSM) in Technisch probleemoplossen.",
-        "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor 8,3; op 80% (93,75 uur nodig) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte bij 28 uur: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint.",
-        "Werk de businesscase bij vóór Improve begint. Wat is de winst per oorzaak (dagen maal volume maal waarde), wat kost Improve, welke risico’s en gevoeligheden zijn er? De les Een businesscase die standhoudt in Intake laat zien hoe je dat doet. Houdt de case niet meer, zeg dat dan nu, voor geld is uitgegeven: een eerlijke stop bij de fasepoort kost veel minder dan een mislukt Improve."
+      "parts": [
+        {
+          "id": "local",
+          "title": "Weinig grote stappen",
+          "teach": [
+            "Analyse eindigt met de keuze wat Improve gaat aanpakken. Valkuil: lokaal optimaliseren, een stap sneller maken die de stroom niet begrenst. Dat verbetert een getal van een afdeling en de doorlooptijd niet. Kijk naar de hele stroom van aanvraag tot afleveren en kies weinig grote stappen: een paar die de stroom veranderen, in plaats van veel kleine, want elke actie kost afstemming en het team heeft maar een beperkte aandacht.",
+            "Vragen voor de toekomstige situatie, het ontwerp van hoe het proces straks loopt (naar Rother en Shook): in welk tempo vraagt de klant (takt, het ritme van de vraag)? Waar kun je een doorlopende stroom maken, zonder wachten tussen stappen, bijvoorbeeld door twee overdrachten te schrappen? Waar heb je trekken nodig, met een signaal dat de volgende stap ruimte heeft, in plaats van duwen? Op welk ene punt plan je het werk (de pacemaker)?"
+          ],
+          "why": [
+            "Verbeter je een stap die de stroom niet begrenst, dan verandert er voor de klant niets. De doorlooptijd wordt bepaald door waar het werk het langst wacht.",
+            "Overdrachten, rijen en duwen zijn de plekken waar werk wacht. Door daar de stroom te veranderen pak je de oorzaak aan en niet een symptoom."
+          ],
+          "simpler": [
+            "Denk aan een tolweg met één geopend loket. Een snellere betaalautomaat verderop in de straat helpt niet: de rij staat bij het loket. Verbeter dus wat de stroom echt begrenst.",
+            "Denk aan een verkeersplein. Een rotonde laat het verkeer doorstromen, waar een kruispunt met stoplichten het steeds laat stoppen. Het ontwerp van de kruising bepaalt hoe vaak je moet wachten."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "space",
+          "title": "Ruimte kost geld",
+          "teach": [
+            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (een volledige werkweek van één medewerker) bij 28 uur: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
+          ],
+          "why": [
+            "Extra ruimte betekent extra mensen of uren, en die kosten geld. Daar staat tegenover dat de wachttijd bij lagere bezetting sterk daalt, dus de sponsor weegt twee getallen."
+          ],
+          "simpler": [
+            "Denk aan een restaurant met een paar lege tafels. Ze kosten huur, maar gasten staan niet in de rij en blijven terugkomen. Een bomvol restaurant levert meer per stoel, maar wie moet wachten loopt weg. De eigenaar kent beide kanten."
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "De businesscase bijwerken",
+          "teach": [
+            "Werk de businesscase bij vóór Improve begint. Een businesscase zet op een rij wat Improve oplevert en kost: de winst per oorzaak (dagen maal volume maal waarde), de kosten van Improve, de risico’s en de gevoeligheid (wat er gebeurt als een aanname minder uitpakt). Houdt de case niet meer, zeg dat dan nu, voor geld is uitgegeven: een eerlijke stop bij de fasepoort kost veel minder dan een mislukt Improve."
+          ],
+          "why": [
+            "Na Analyse weet je meer dan bij Define: de oorzaken en hun omvang zijn gemeten. Daarom klopt de oude case waarschijnlijk niet meer."
+          ],
+          "simpler": [
+            "Denk aan een verbouwing waarvan je de offerte laat herzien nadat de aannemer de muren heeft opengemaakt. Nu zie je wat er echt zit, en het budget van daarvoor klopt niet meer."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Familie C heeft een doorlooptijd van 20 werkdagen. Improve heeft 60 dagen werk en maximaal € 40.000 per jaar. Vier kandidaten: 1. Controle en verplichte tekening bij binnenkomst: 10 dagen werk, doorlooptijd ongeveer 1,0 dag korter. 2. Dagelijkse in plaats van wekelijkse overdracht aan ontwerp: 3 dagen werk, 2,0 dagen korter. 3. Crewplanning 10% sneller: 30 dagen werk, 0,2 dag korter. 4. 0,35 fte extra ontwerp: € 33.000 per jaar, 0,6 dag korter.",
+            "ask": "Wat beveel je aan dat Improve doet, en wat zet je in de bijgewerkte businesscase?",
+            "reveal": "Kies 2 en 1: samen 13 dagen werk en geen terugkerende kosten, en 3,0 dagen korter, van 20 naar 17 dagen. Dat zijn twee grote stappen die de stroom veranderen. Kandidaat 3 is lokale optimalisatie: crewplanning ligt na de bottleneck en kost 30 dagen voor 0,2 dag. Kandidaat 4 bewaar je als vervolgstap: € 33.000 per jaar voor 0,6 dag.\n\nIn de businesscase: doorlooptijd van 20 naar 17 dagen voor 13 dagen werk (van de 60), met de aannames erbij (het effect per maatregel komt uit schattingen en wordt in de pilot gemeten) en de gevoeligheid: als maatregel 1 maar 0,5 dag levert, is het 17,5 dag. Kandidaat 4 staat erin als optie met zijn kosten, ter beslissing."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Familie C heeft een doorlooptijd van 20 werkdagen. Improve heeft 60 dagen werk en maximaal € 40.000 per jaar. Vier kandidaten: 1. Controle en verplichte tekening bij binnenkomst: 10 dagen werk, doorlooptijd ongeveer 1,0 dag korter. 2. Dagelijkse in plaats van wekelijkse overdracht aan ontwerp: 3 dagen werk, 2,0 dagen korter. 3. Crewplanning 10% sneller: 30 dagen werk, 0,2 dag korter. 4. 0,35 fte extra ontwerp: € 33.000 per jaar, 0,6 dag korter.",
-        "ask": "Wat beveel je aan dat Improve doet, en wat zet je in de bijgewerkte businesscase?",
-        "reveal": "Kies 2 en 1: samen 13 dagen werk en geen terugkerende kosten, en 3,0 dagen korter, van 20 naar 17 dagen. Dat zijn twee grote stappen die de stroom veranderen. Kandidaat 3 is lokale optimalisatie: crewplanning ligt na de bottleneck en kost 30 dagen voor 0,2 dag. Kandidaat 4 bewaar je als vervolgstap: € 33.000 per jaar voor 0,6 dag.\n\nIn de businesscase: doorlooptijd van 20 naar 17 dagen voor 13 dagen werk (van de 60), met de aannames erbij (het effect per maatregel komt uit schattingen en wordt in de pilot gemeten) en de gevoeligheid: als maatregel 1 maar 0,5 dag levert, is het 17,5 dag. Kandidaat 4 staat erin als optie met zijn kosten, ter beslissing."
-      },
       "said": "Wat je hoort in projecten: “Pak alles aan, elke verbetering telt.”",
       "recall": [
         {
@@ -3088,6 +3440,36 @@ export default {
           ],
           "answer": "De monteurplanning 10% sneller maken, een stap na ontwerp",
           "why": "Een snellere stap na de bottleneck verbetert een lokaal getal; de doorvoer blijft die van ontwerp. De drie andere raken de stroom bij of vóór de bottleneck."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je ontwerpt de toekomstige situatie voor het aanvraagproces. Welke vragen helpen je de stroom te ontwerpen? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "In welk tempo de klant vraagt",
+            "Welke afdeling het hardst wil verbeteren",
+            "Welke stap het snelst sneller kan",
+            "Waar een doorlopende stroom mogelijk is",
+            "Waar een signaal van de volgende stap nodig is"
+          ],
+          "answers": [
+            "In welk tempo de klant vraagt",
+            "Waar een doorlopende stroom mogelijk is",
+            "Waar een signaal van de volgende stap nodig is"
+          ],
+          "why": "Het tempo van de klant, een doorlopende stroom en trekken met een signaal ontwerpen de stroom. Welke afdeling wil verbeteren of welke stap snel sneller kan, leidt tot lokaal optimaliseren."
+        },
+        {
+          "q": "Zet de stappen om de ruimte aan de sponsor voor te leggen op een verstandige volgorde.",
+          "kind": "order",
+          "items": [
+            "Bepaal de capaciteit die bij 80% bezetting past",
+            "Reken uit wat die extra capaciteit per jaar kost",
+            "Zet de daling van de wachtfactor ernaast",
+            "Leg beide getallen aan de sponsor voor"
+          ],
+          "why": "Eerst bepaal je de benodigde capaciteit, dan de kosten, dan wat de klant wint, en pas dan leg je beide getallen voor zodat de sponsor kan kiezen."
         }
       ],
       "situation": {

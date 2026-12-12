@@ -695,7 +695,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.waiting",
-        "quote": "Put the waits per step in a row and rank them, as in a pareto: 28.8 hours before design, 16 hours before the check, and the other four together 23.7 hours."
+        "quote": "Put the waits per step in a row and rank them from large to small"
       },
       "kind": "order",
       "q": "Put the steps for finding where the work waits in the right order.",
@@ -749,7 +749,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.constraint",
-        "quote": "Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again (see The five focusing steps and drum-buffer-rope in Capacity and flow)."
+        "quote": "Lift it, with Goldratt’s five focusing steps: find it, exploit it, subordinate the rest to it, elevate it, start again."
       },
       "kind": "all",
       "q": "Which measures relieve a constraint in a process run by people? Tick all that apply.",

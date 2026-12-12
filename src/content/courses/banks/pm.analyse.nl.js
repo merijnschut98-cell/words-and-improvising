@@ -695,7 +695,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.waiting",
-        "quote": "Zet de wachttijden per stap op een rij en rangschik ze, zoals in een pareto: 28,8 uur voor ontwerp, 16 uur voor de controle, en de overige vier samen 23,7 uur."
+        "quote": "Zet de wachttijden per stap op een rij en rangschik ze van groot naar klein"
       },
       "kind": "order",
       "q": "Zet de stappen om te onderzoeken waar het werk wacht in de goede volgorde.",
@@ -749,7 +749,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.constraint",
-        "quote": "Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw (zie De vijf focusstappen en drum-buffer-rope in Capaciteit en flow)."
+        "quote": "Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw."
       },
       "kind": "all",
       "q": "Welke maatregelen verlichten een bottleneck in een proces met mensen? Kies alle juiste.",
