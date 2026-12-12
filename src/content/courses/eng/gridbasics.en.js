@@ -872,8 +872,8 @@ export default {
             text: 'A wind farm delivers 100 MW. At 10 kV that would take about 5,800 A, far too much for a normal cable. At 150 kV it is only about 385 A.\n\nThat is 15 times less current, so about 225 times lower losses in the same cable.\n\nThat is why such a wind farm connects to a 150 kV station of TenneT, the national grid operator. A single wind turbine or a small solar park delivers much less and connects to the medium-voltage (MV) grid of the regional operator.',
           },
           simpler: [
-            'Think of water through a hose. High pressure with a thin jet or low pressure with a thick flow can deliver the same amount of water, but the thick flow wastes more on the way. It is the same with current in a cable: better high voltage and little current, because current heats the cable and that heat is lost.',
-            'To move many parcels over a long distance you prefer one big truck to a long line of vans: fewer vehicles on the road, less lost on the way. High voltage works like that for electricity: little current and so little heat loss. Close to the user a transformer brings the voltage back down.',
+            'Think of a hose. High pressure with a thin jet or low pressure with a thick flow can carry equal energy, but the thick flow rubs against the walls and loses more on the way. A cable is the same: better high voltage and little current, because current heats the cable and that heat is lost.',
+            'Think of parcels moved far: current is the number of lorries, voltage the load per lorry. Bigger lorries mean fewer lorries, and every lorry costs something on the way. So power travels far at high voltage: little current, so much less heat loss. Close to you a transformer, a box that steps voltage up or down, lowers it again.',
           ],
           ask: ['r0', 'r3'],
         },
@@ -886,7 +886,7 @@ export default {
           ],
           simpler: [
             'See the grid as roads: motorways for the long distance, streets for the last metres. The biggest connections are called extra-high voltage and high voltage. They are run by TenneT, the state-owned company that runs the national grid. The English word for such an operator is TSO.',
-            'Below the motorways come the regional roads and then your own street. Medium voltage is the regional road: from the substation through towns and villages to the small stations in the streets. Low voltage is your own street and front door, and almost every home hangs on it.',
+            'Below the motorways come the regional roads and then your own street. Medium voltage is the regional road: from the primary substation through towns and villages to the small stations in the streets. Low voltage is your own street and front door, and almost every home hangs on it.',
           ],
           ask: ['r4', 'r1', 'c0'],
         },
@@ -899,7 +899,7 @@ export default {
           ],
           simpler: [
             'It is like road management: each region has one road manager and you cannot pick another, because there is only one road. In the same way Enexis, Liander and Stedin each run their own area without a competitor. That is why it is called a monopoly.',
-            'The road manager builds the road, but the haulage companies sell what drives over it. Your grid operator runs the grid in your area in the same way, while your energy supplier only sells the electricity you pay the bill for.',
+            'The road manager builds the road, but the shops sell what is delivered over it. Your grid operator runs the grid in your area in the same way, while your energy supplier only sells the electricity you pay the bill for.',
           ],
           ask: ['r2', 'r5'],
         },
@@ -1062,7 +1062,7 @@ export default {
             'Planners count about 2 kVA of peak load per home, so a 630 kVA transformer feeds roughly 300 homes before any margin for growth.\n\nHeat pumps and electric cars raise that peak, which is why street stations are a common bottleneck.',
           ],
           simpler: [
-            'The substation in your street, also called a neighbourhood transformer, is the small building or green cabinet outside. Inside are a transformer and an LV rack: a rack with a fuse for each street cable, like the fuse box at home. kVA (kilovolt-ampere) measures how much a transformer can handle, like horsepower for a car.',
+            'The distribution substation, or neighbourhood transformer, is the small building or green cabinet in your street. Inside are a transformer and an LV rack: a rack with a fuse for each street cable, like the fuse box at home. kVA (kilovolt-ampere) is the most the transformer can deliver, like horsepower for an engine.',
             'Planning works like a bus: a bus has a fixed number of seats and you work out how many people must fit at rush hour. Planners count on 2 kVA per home at the peak. A 630 kVA transformer then feeds roughly 300 homes. Heat pumps and cars make the peak higher, so the room tighter.',
           ],
           ask: ['r1', 'r0'],
@@ -1074,7 +1074,7 @@ export default {
             'From the distribution substation, LV cables run along the streets, each feeding dozens of homes. A connection cable runs to each house and ends at the main fuse, the fuse that protects the whole connection, and the meter in the meter cupboard.\n\nUp to and including the meter, it belongs to the grid operator; everything after it belongs to the owner.',
           ],
           simpler: [
-            'See your home as a house on a street: the LV cable is the street for dozens of homes, the connection cable your driveway. At the meter cupboard it ends in the main fuse, the protection for the whole connection, next to the meter. Everything up to and including the meter belongs to the grid operator, the rest to you.',
+            'See your home as a house on a street: the LV cable is the street for dozens of homes, the connection cable the path to your front door. It ends in the main fuse, the protection for the whole connection, by the meter. Everything up to and including the meter belongs to the grid operator, the rest to you.',
           ],
           ask: ['r3'],
         },
@@ -1182,8 +1182,8 @@ export default {
             'When more is used than produced, the generators are loaded harder. They spin a little slower, and the frequency falls, like a pack of cyclists coming to a hill. With too much production it rises.\n\nOn an ordinary day it moves by hundredths of a hertz. At 49.95 there is slightly too little production.',
           ],
           simpler: [
-            'Electricity does not sit in a storage tank: what you use now has to be made now, like a cycling bunch that only stays together when everyone pedals equally hard. The measure is the frequency, 50 Hz: how fast the alternating voltage swings back and forth. All generators in Europe turn in the same beat.',
-            'When more is used than made, the generators work harder and turn a little slower, like cyclists reaching a climb. The frequency then drops. With too much production it rises. A reading of 49.95 therefore means: slightly too little power.',
+            'Electricity is not stored: what you use now is made now. Picture all generators as cyclists tied together. The frequency, 50 Hz, is their speed: how fast the alternating voltage swings back and forth. Production is the pedalling, use the wind and hills that slow them. If they match, the speed stays the same. This holds across continental Europe.',
+            'When more is used than made, it slows the cyclists down like a climb: the generators are loaded harder and turn a little slower. The frequency then drops. With too much production it rises. A reading of 49.95 therefore means: slightly too little production.',
           ],
           ask: ['r0'],
         },
@@ -1196,7 +1196,7 @@ export default {
           ],
           simpler: [
             'TenneT keeps the grid balanced like a coach with substitutes ready. Producers, batteries and large consumers have signed up in advance and are paid to deliver more or less on call. Three layers step in one after another, from fast to slow.',
-            'Three layers, from reflex to manual work. The first steps in automatically within seconds, like your reflex when you stumble: it stops the deviation but restores nothing. The second, aFRR, brings the frequency back to 50 Hz automatically within minutes. The third, mFRR, is manual: an operator calls up the power, taking up to about a quarter of an hour.',
+            'Three layers, from reflex to manual work. The first, FCR, steps in automatically within seconds, like your reflex when you stumble: it keeps the deviation small but restores nothing. The second, aFRR, brings the frequency back to 50 Hz automatically within minutes. The third, mFRR, is manual: an operator calls up power, up to about a quarter of an hour.',
           ],
           ask: ['r4'],
         },
@@ -1208,8 +1208,8 @@ export default {
             'When reality differs from the programme, that is imbalance. The BRP then pays the imbalance price: what the reserve power TenneT uses for it costs. That is how the market feels what balancing costs.\n\nBalance is about the whole country, congestion about one place: a cable or transformer that is full. A grid can be in balance and still be full in one place, like enough water in the country but one pipe that is too narrow.',
           ],
           simpler: [
-            'It is like a school ordering lunches the day before. The BRP, often the energy supplier, tells TenneT how much power its customers will use and its producers will deliver: the programme. If that turns out wrong, someone has to step in at the last moment.',
-            'An order that does not add up: whoever uses more or less than he declared pays for TenneT stepping in, the imbalance price. Balance is about the whole country. Congestion is about one spot: there can be enough water in the country and still one pipe that is too narrow.',
+            'It is like a school ordering lunches the day before. The balance responsible party (BRP), often the energy supplier, tells TenneT how much power its customers will use and its producers will deliver: the programme. If that turns out wrong, someone has to step in at the last moment.',
+            'An order that turns out wrong: if reality differs from the programme, the BRP pays for TenneT stepping in, the imbalance price. Balance is about the whole country. Congestion is about one place where a cable or transformer is full: there can be plenty of water in the country and still one pipe too narrow in one place.',
           ],
           ask: ['r1', 'r3'],
         },
@@ -1240,8 +1240,8 @@ export default {
             reveal: 'There is too much production: TenneT calls on reserves to turn production down, and the negative price pays parties to take more or produce less. The battery helps the national balance. The frequency hardly moves: a surplus in the Netherlands spreads over the whole European grid.\n\nLocally the moment counts. In an area full of solar parks it is busiest around noon, because that is when the parks feed in. A battery that charges then takes in power that would otherwise load the busy cable: good news. If the same battery charges at full power at 18:00 in an area with an evening peak in demand, it is bad news. So ask what agreements there are about the charging moment.',
           },
           simpler: [
-            'A grid leaks a little: power is lost as heat, like a dripping hose. These are grid losses. The regional grid operator has to buy that lost power itself, and it happens in every grid.',
-            'Flex is demand or production you can shift, like a battery that charges when it suits you. One battery can have several bosses: the market, TenneT or the local grid. If it charges at the wrong moment it helps TenneT but makes the local cable busier. So ask: who is it steering for?',
+            'A grid loses a few percent of what it carries. Cables and transformers get warm, like your phone charger, and that heat is power that disappears. These are grid losses. The regional grid operator has to buy that power itself, in every grid.',
+            'Flex is demand or production you can shift, like a battery that charges when it suits you. One battery can have several bosses: the market, TenneT or the local grid. If it charges at the wrong moment it can help TenneT but make the local cable busier. So ask: who is it steering for?',
           ],
           ask: ['r2', 'r6'],
         },
@@ -1371,7 +1371,7 @@ export default {
           ],
           simpler: [
             'A platform at sea is a junction in the middle of the water: the wind turbines connect to it and from there a thick cable runs to land. The first parks, like Borssele and Hollandse Kust, have 700 MW platforms that come ashore on 220 kV alternating current.',
-            'Further out TenneT uses bigger platforms with direct current, HVDC. A converter at sea turns alternating into direct current and one on land turns it back. To push a lot of water through one hose you add more pressure instead of buying a far too thick hose. So 2 GW platforms use 525 kV.',
+            'Further out TenneT uses bigger platforms with direct current, HVDC. A converter at sea turns alternating into direct current and one on land turns it back. For much more power you pick a higher voltage, 525 kV: the current per cable then stays as big as at the old platforms, like more pressure pushing more water through one hose.',
           ],
           ask: ['r0', 'r1'],
         },
@@ -1416,7 +1416,7 @@ export default {
           },
           simpler: [
             'The high-voltage grid is the gateway to the country. Large new customers such as data centres, or a lot of power from the sea, land on a handful of 380 kV stations. If there is no room there, no MV cable in the region helps, like a new street when the motorway is full.',
-            'The queue is the line of customers waiting for a connection. If there is a shortage on the motorway at TenneT, a whole region stands in that line, like a jam before an exit. The question: is this limit with us, or with TenneT at 150 or 380 kV?',
+            'The queue is the line of customers waiting for a connection. If there is a shortage at TenneT, a whole region can end up in that line, like a jam before an exit. The question: is this limit with us, or with TenneT at 150 or 380 kV?',
           ],
           ask: ['r3', 'r6'],
         },
@@ -1541,7 +1541,7 @@ export default {
           },
           simpler: [
             'Outages mostly come from the neighbourhood, not the national grid: an excavator hits a cable, an old joint between two cable pieces gives way, a fuse blows. It is a leak in the street pipe, not the main pipe. MV cables run between the substations, LV cables to the homes.',
-            'Just as you count delay in minutes for a train service, a grid operator counts outage minutes. A customer is without power about twenty minutes a year on average due to unplanned outages, with planned work on top. Grid operators steer on that.',
+            'Just as you count delay in minutes for a train service, a grid operator counts outage minutes: how many minutes a customer is without power in a year, on average. Unplanned outages give about twenty minutes, with planned work on top. Grid operators steer on that.',
           ],
           ask: ['r2', 'r0'],
         },
@@ -1554,7 +1554,7 @@ export default {
           ],
           simpler: [
             'If there is only one supermarket in your village, you cannot leave when it gets too expensive. That is your grid operator: one set of cables lies in your street. Because he could charge too much, he is supervised. That is called a regulated monopoly.',
-            'The ACM is the referee for the grid operators. It decides how much money they may collect through tariffs, sets the rules for connecting and transport in codes and checks quality. The law behind it has been the Energy Act since 1 January 2026.',
+            'The ACM, the government regulator, is the referee for the grid operators. It decides how much money they may collect through tariffs, sets the rules for connecting and transport in codes and checks quality. The law behind it has been the Energy Act since 1 January 2026.',
           ],
           ask: ['r1', 'c0'],
         },
@@ -1566,8 +1566,8 @@ export default {
             'TenneT, the company that runs the national high-voltage grid, is fully owned by the Dutch state.\n\nExpect political attention: tariffs, waiting lists and investment speed are national news.',
           ],
           simpler: [
-            'The grid operators belong to provinces and municipalities, like a municipal swimming pool: the owner cannot simply sell it to an investor, because the law forbids it. They have to invest billions in the energy transition, so the State also puts money in, for example at Stedin.',
-            'TenneT is fully owned by the State, like a state company for the roads. Tariffs, queues and the pace of building affect everyone, so there is a lot of political attention. Expect this topic to be national news.',
+            'The grid operators belong to provinces and municipalities, and the law forbids selling those shares to private owners. They must invest billions in the energy transition: the switch to clean energy with more solar panels, heat pumps and charge points. That is why the State also puts money in, for example at Stedin.',
+            'TenneT is fully owned by the State. Tariffs, queues and the pace of building affect everyone, so there is a lot of political attention. Expect this topic to be national news.',
           ],
           ask: ['r3'],
         },
@@ -1727,8 +1727,8 @@ export default {
             'The duty to connect: whoever asks for a connection gets one, within a reasonable time. The duty to transport: the operator must also really transport the power, but may refuse or limit that if there is reasonably no capacity.\n\nThat is why in an area where the grid is full you can get a connection but no, or only limited, transport capacity. That difference is the source of much confusion for customers.',
           ],
           simpler: [
-            'Think of a cinema: your ticket gives you entry to the building, the connection. Whether a seat is still free depends on how full the hall is, the transport. Two duties, two different questions: do you get in, and can you actually watch?',
-            'The duty to connect: whoever asks for a connection gets one. The duty to transport: the power must really be carried, but the grid operator may refuse or limit it when there is reasonably no room. So you have a ticket, but the hall can be full. Transport capacity is that room to take power or feed it in.',
+            'Think of a car park with an access pass. The pass lets you through the gate: that is the connection. Whether a space is free depends on how full the car park is: that is the transport. Two duties, two questions: do you get in, and can you actually park?',
+            'The duty to connect: whoever asks for a connection gets one. The duty to transport: the power must really be carried, but the operator may refuse or limit it when there is reasonably no room. So you have a pass, but the car park can be full. Transport capacity is that room to take power or feed it in.',
           ],
           ask: ['r2'],
         },
@@ -1741,7 +1741,7 @@ export default {
           ],
           simpler: [
             'A referee cannot belong to one of the teams. In the same way a grid operator may not be in the same group as a supplier or producer: he runs the grid for all suppliers and could otherwise favour his own side. This is called unbundling.',
-            'That is why companies that were once together, like Stedin and Eneco and Liander and Nuon, split up. An exam should not be marked by the teacher of your own student either. The ACM supervises and can impose fines, and a customer with a dispute can go to it.',
+            'That is why companies that were once together, like Stedin and Eneco and Liander and Nuon, split up. The ACM supervises and can impose fines, and a customer with a dispute can go to it.',
           ],
           ask: ['r3'],
         },
@@ -1871,8 +1871,8 @@ export default {
             'Even if the slip road can carry more, the CTC decides how much you may send. Both are in one contract with the operator: the connection and transport agreement. The energy supplier and the balance responsible party have separate contracts.\n\nThe balance responsible party makes sure that energy taken and energy bought match. It handles energy, not transport.',
           ],
           simpler: [
-            'A company books a coach. The boarding door limits how many get in at once: that is the connection, with its maximum in kVA, the measure of what a connection can handle. The number of reserved seats sets how many may ride along: that is the GTV, the right to take or feed in power, in kW.',
-            'Even if the door is wide, you may not use more seats than you reserved. Both are in one contract with the grid operator, the ATO. Your supplier and your balance responsible party have their own contracts, about energy, not about transport. The latter makes sure energy taken and energy bought match.',
+            'A company books a coach. The boarding door limits how many get in at once: that is the connection, with its maximum in kVA, the measure of what a connection can handle. The number of reserved seats sets how many may ride along: that is the CTC, the right to take or feed in power, in kW.',
+            'Even if the door is wide, you may not use more seats than you reserved. Both are in one contract with the grid operator, the connection and transport agreement. Your supplier and your balance responsible party have their own contracts, about energy, not about transport. The latter makes sure energy taken and energy bought match.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -1885,7 +1885,7 @@ export default {
           ],
           simpler: [
             'A gym subscription: you pay a fixed amount a year for the size of your membership, not per visit. Small users, up to 3 × 80 A, pay a fixed capacity tariff that depends only on the size of the connection. An ordinary home connection of 3 × 25 A pays the same, however many kWh pass through it.',
-            'For large users your busiest moment counts, like in a car park where the busiest minute of the month sets the price. The busiest quarter of an hour of the month is called the kWmax. One morning when all machines start at once therefore really costs money. You pay this to the grid operator, not to your supplier.',
+            'For large users your busiest moment counts, like in a car park where the busiest quarter of an hour of the month sets the price. That is the kWmax: the average power of that quarter hour. One morning when all machines start at once therefore really costs money. You pay this to the grid operator, not to your supplier.',
           ],
           ask: ['r1'],
         },
@@ -1897,8 +1897,8 @@ export default {
             'That is why operators in congested areas may take back unused capacity: use it or lose it (UIOLI).\n\nA customer who used at most half its CTC over twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation (1 MW is 1,000 kW). Hospitals and other vital functions are exempt. The rule also covers customers connected for years, not only new ones.',
           ],
           simpler: [
-            'A reserved table that is never used stays occupied while others wait outside. In a full area a request for more GTV goes on the waiting list, even if the cable can physically handle it, because the grid operator must be able to honour the right at the peak. Whoever does not use his GTV therefore keeps room occupied.',
-            'That is why in a full area a grid operator may take back a reservation that is not used: GOTORK, use it or lose it. Whoever used at most half for twelve months, or left 1 MW or more unused, can get a lower GTV after a conversation. Hospitals are exempt. It also applies to long-standing customers.',
+            'A reserved table that is never used stays occupied while others wait outside. In a full area a request for more CTC goes on the waiting list, even if the cable can physically handle it, because the grid operator must be able to honour the right at the peak. Whoever does not use his CTC therefore keeps room occupied.',
+            'That is why in a full area a grid operator may take back a reservation that is not used: use it or lose it (UIOLI). Whoever used at most half for twelve months, or left 1 MW or more unused, can get a lower CTC after a conversation. Hospitals are exempt. It also applies to long-standing customers.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -1916,8 +1916,8 @@ export default {
             reveal: 'If all vans charge at once, the peak is the current 560 kW plus 660 kW, about 1,220 kW: just above the CTC. With smart charging at night, when the halls are quiet, it fits easily, so no higher CTC is needed.\n\nBut the company now uses less than half its CTC (560 of 1,200 kW). In a congested area the operator can then take part back under use it or lose it. So put the charging plans on paper now, with numbers and dates, so the capacity has a well-founded purpose.',
           },
           simpler: [
-            'A restaurant that books for ten guests to be safe while usually four show up leaves others standing outside. A GTV that is too high works the same: whoever applies generously makes the queue longer. A good conversation is about the profile: which machines run when, and what can move to a quiet moment?',
-            'People do not all take the lift at once either. Same here: 20 chargers of 50 kW at once is 1,000 kW. If smart charging makes them take turns, the peak stays at 600 kW and a GTV of 600 kW is enough. You ask for less and the queue gets shorter.',
+            'A restaurant that books for ten guests to be safe while usually four show up leaves others standing outside. A CTC that is too high works the same: whoever applies generously makes the queue longer. A good conversation is about the profile: which machines run when, and what can move to a quiet moment?',
+            'A charging hub with 20 chargers of 50 kW asks for 1,000 kW when all run at once. If the chargers take turns, like a family taking turns in the shower, the peak stays at 600 kW. A CTC of 600 kW is then enough. You ask for less and the queue gets shorter.',
           ],
           ask: ['r4'],
         },
@@ -1929,8 +1929,8 @@ export default {
             'Two typical mistakes cost money. A CTC that has been too high for years costs money every year and lengthens the waiting list. A high kWmax from one morning when everything switched on at once you fix for free, by staggering the start-up.\n\nA sharp question: “What is our CTC, what was our highest quarter-hour value, and why do they differ?”',
           ],
           simpler: [
-            'A parking pass costs the same whether you park at rush hour or at night. A fixed GTV costs the same whether you use it at the peak or at night. There are now contracts with a discount for use outside busy hours, but the tariff structure is still moving.',
-            'A GTV that has been too high for years is like a subscription you never use: it costs money every year and keeps the line longer. Did one busy morning, when all machines started together, push up your kWmax? You fix that for free by spreading the start.',
+            'A parking pass costs the same whether you park at rush hour or at night. A fixed CTC costs the same whether you use it at the peak or at night. There are now contracts with a discount for use outside busy hours, but the tariff structure is still moving.',
+            'A CTC that has been too high for years is like a subscription you never use: it costs money every year and keeps the line longer. Did one busy morning, when all machines started together, push up your kWmax? You fix that for free by spreading the start.',
           ],
           ask: ['r5'],
         },
@@ -2062,7 +2062,7 @@ export default {
             'The revenue must cover efficient costs: running the business, depreciation of the grid and a reasonable return on the money invested.\n\nRunning the business is the day-to-day cost, such as technicians and maintenance. Depreciation spreads the cost of a cable, which lasts for decades, over those years. The return lets the operator borrow and invest. The energy itself is not in it: you buy that from your supplier, on a separate bill.',
           ],
           simpler: [
-            'The ACM gives each grid operator a budget, like a municipality fixing the amount for road maintenance. That amount, the allowed revenue, is fixed for five years, now 2027 up to and including 2031. From it follows each year the grid tariff customers pay.',
+            'The ACM gives each grid operator a budget, like a municipality fixing the amount for road maintenance. That amount, the allowed revenue, is set for a period of five years, now 2027 up to and including 2031. From it follows each year the grid tariff customers pay.',
             'The budget covers what proper operation costs, as with a rented house: maintenance and fitters, depreciation (the cost of a cable spread over the decades it lasts) and a reasonable return so the operator can borrow and invest. The energy itself is not in it; that is on your supplier’s bill.',
           ],
           ask: ['r0'],
@@ -2102,7 +2102,7 @@ export default {
           ],
           simpler: [
             'Whoever gets costs reimbursed needs a checker, as with an expense claim. That is the ACM: it reviews operations, tracks costs, can demand an improvement plan and does not reimburse costs it finds clearly inefficient. It will also review the investment plans in more depth.',
-            'The new method came after an agreement, as after a long meeting: grid operators, grid users and the ACM agreed not to go to court over the method, except on the depreciation of the existing grid. In addition the State and the shareholders put in extra capital so that building can be paid for.',
+            'An agreement was reached between grid operators, grid users and the ACM: nobody goes to court over the new method, except over the depreciation of the existing grid. The State and the shareholders also put in extra money, so that building can be paid for.',
           ],
           ask: ['r3'],
         },
@@ -2247,7 +2247,7 @@ export default {
             'Grid congestion means that at peak moments, the demand for transport capacity is higher than what part of the grid, a cable, transformer or substation, can safely carry.\n\nIt can be on the consumption side, for example an industrial area that wants more power, or on the feed-in side, for example solar parks in a rural area pushing power into the grid. Large parts of the Netherlands are now congested for one or both.',
           ],
           simpler: [
-            'Grid congestion is a traffic jam: at peak times more cars want through than the road holds. The road is the transport capacity: how much power a cable, transformer or substation can safely pass. It can be on the demand side, like an industrial estate, or the feed-in side, like solar parks. Large parts of the Netherlands are full.',
+            'Grid congestion is a traffic jam: at peak times more cars want through than the road holds. The road is the transport capacity: how much power a cable, transformer or substation can safely pass. Power does not stand still in the jam, but the grid gets overloaded. It can be demand, like an industrial estate, or feed-in, like solar parks.',
           ],
           ask: ['r4'],
         },
@@ -2258,7 +2258,7 @@ export default {
             'In congested areas, new large consumers (connections above 3 × 80 A, about 55 kVA: a supermarket, a factory, a charging hub) and existing ones that want more capacity end up on a waiting list. Thousands of companies are waiting.\n\nSmall connections, such as homes and small shops, used to have capacity set aside; since July 2026 they follow the same priority rules, so in some regions they can have to wait too. The public capacity map shows where there is room and where not.',
           ],
           simpler: [
-            'Large users, like a supermarket, factory or charging hub, join a waiting list when the grid is full, like at a busy restaurant with no free tables. Since July 2026 the same rules apply to small connections, so in some places households too may have to wait. The capacity map shows where there is still room.',
+            'Large connections, like a supermarket, factory or charging hub, join a waiting list when the grid is full, like at a busy restaurant with no free tables. Since July 2026 the same rules apply to small connections, so in some places households too may have to wait. The capacity map shows where there is still room.',
           ],
           ask: ['r1'],
         },
@@ -2285,7 +2285,7 @@ export default {
           },
           film: true,
           simpler: [
-            'A station is rarely full the whole year, like a motorway that only jams at rush hour. Of the year’s 8,760 hours it is usually only tens to a few hundred above its limit. That limit, in MVA, is what the station can safely handle, like horsepower for a car. So ask: how many hours is it really above it?',
+            'A station is rarely full the whole year, like a motorway that only jams at rush hour. Of the 8,760 hours in a year it is usually only tens to a few hundred above its limit. That limit, in MVA, is what the station can safely handle. So ask: how many hours is it really above it?',
           ],
           ask: ['r0'],
         },
@@ -2307,7 +2307,7 @@ export default {
             'What experts argue about: who gets scarce capacity first. Since 2024 the ACM has let grid operators put social projects ahead of first come, first served: first projects that relieve congestion, then safety (such as hospitals), then basic needs (such as housing and education). A court annulled that first framework in March 2025; the new one keeps the same order and, since July 2026, also covers small connections. Others wait longer.',
           ],
           simpler: [
-            'At a busy exit the ambulance goes first. Since 2024 grid operators may, with the ACM’s approval, give priority to social projects: first projects that relieve congestion, then safety such as hospitals, then basic needs such as housing and education. The new framework keeps that order and since July 2026 also covers small connections. Whoever is further down waits longer.',
+            'At a busy exit the ambulance goes first. Since 2024 grid operators may, with the ACM’s approval, give priority to social projects: first those that relieve congestion, then safety, then housing and education. A court annulled the first framework in March 2025; the new one keeps that order and also covers small connections. Whoever is further down waits longer.',
           ],
           ask: ['r6'],
         },
@@ -2441,8 +2441,8 @@ export default {
             'How does it work that out? That future peak is the current peak, plus the capacity already promised to new customers (even if they are still building), plus natural growth at existing customers. Think of a restaurant: few guests tonight, but every table is already booked.\n\nWhat the news calls “grid congestion” is usually transport scarcity.',
           ],
           simpler: [
-            'Grid congestion is a jam that is there now. Transport scarcity is a jam you expect: today there may be room, but the grid operator expects it to run short soon, like a route that is quiet now while the navigation already reports jams.',
-            'Picture a hotel that is nearly empty tonight but where every room is already booked. That is how the grid operator counts: the current peak, plus what has already been promised to new customers, plus the growth of existing customers. What the news calls grid congestion is usually transport scarcity.',
+            'Grid congestion is a jam that is there now. Transport scarcity is a hotel that is empty tonight but already fully booked: there is room today, but the grid operator expects a shortfall soon.',
+            'This is how the grid operator counts: the current peak, plus the capacity already promised to new customers, even if they are still building, plus the growth at existing customers. As with the hotel, the bookings count, not tonight’s guests. What the news calls grid congestion is usually transport scarcity.',
           ],
           ask: ['r0', 'r1'],
         },
@@ -2498,7 +2498,7 @@ export default {
           },
           simpler: [
             'You see the same three things again and again: customers who do not know whether the problem is with the regional grid operator or with TenneT, requests that are too large to be safe, and queues nobody explains well. Like a route app saying it is busy without saying where. TenneT runs the national high-voltage grid.',
-            'Is an area red because of today’s busyness or because of promises? Like a restaurant that has already promised its tables while guests fail to show up. GOTORK, the rule that promised but unused capacity can be taken back, is an answer. Experts wonder whether counting promises turns an area red too early.',
+            'Is an area red because of today’s busyness or because of promises? Like a restaurant that has already promised its tables while guests fail to show up. Use it or lose it, the rule that promised but unused capacity can be taken back, is an answer. Experts wonder whether counting promises turns an area red too early.',
           ],
           ask: ['r6'],
         },
@@ -2633,7 +2633,7 @@ export default {
           ],
           simpler: [
             'A waiting customer starts with his own profile, like checking your bank account before you start to economise. The meter records every quarter of an hour how much power you ask for. Put that in a chart and you often see the peak comes on a few mornings, because all machines start at once.',
-            'Peak shaving means cutting off the highest peaks, like an amusement park spreading the crowd with timed tickets. Behind the meter, on your side of the connection, a control briefly turns back chargers or cooling. That helps twice: the kWmax on your bill gets lower and you stay within your GTV.',
+            'Peak shaving means cutting off the highest peaks, like an amusement park spreading the crowd with timed tickets. Behind the meter, on your side of the connection, a control briefly turns back chargers or cooling. That helps twice: the kWmax on your bill (the highest quarter-hour power of the month) gets lower and you stay within your CTC.',
           ],
           ask: ['r0'],
         },
@@ -2646,7 +2646,7 @@ export default {
           ],
           simpler: [
             'A battery is a buffer, like a freezer where you keep bread: you fill it when it is quiet and use it when it is busy. It is expensive though. Take care if it also trades on the power market: if it charges at the grid’s busiest moment, that charging adds to the peak.',
-            'Own generation, like solar panels, is a vegetable garden: part of what you need comes from your own plot, so less from the shop, the grid. A hybrid installation has two sources, like a car running on petrol and electricity: an electric boiler with gas as backup. If there is room on the grid, it uses electricity, otherwise gas.',
+            'Own generation, like solar panels, is a vegetable garden: part of what you need comes from your own plot, so less from the shop, the grid. A hybrid installation has two sources: an electric boiler with a gas boiler as backup. If there is room on the grid, it runs on electricity, otherwise on gas.',
           ],
           ask: ['r4', 'c0'],
         },
@@ -2658,8 +2658,8 @@ export default {
             'In late 2025 the ACM set the group transport agreement: companies sign one transport contract with the operator together and share the capacity among themselves. Operators signed the first ones already in 2025; from 1 January 2027 they must offer it. The ACM is the regulator of the energy market.\n\nThe group is not given the sum of the separate applications. It needs less, because the peaks do not coincide.',
           ],
           simpler: [
-            'An energy hub is like a carpool: companies share a ride because they do not travel at the same time. A bakery runs at night, a cold store by day, a charging hub in the evening. One’s peak falls in another’s trough, so together they never ask for everything at once.',
-            'It is like a shared meeting room: companies take out one transport contract together with the grid operator and divide the power among themselves. That is the GTO, and the ACM laid it down. From 1 January 2027 grid operators must offer it. The group gets less than the sum of the separate requests, because the peaks do not coincide.',
+            'An energy hub is like a car-sharing car: companies share one vehicle because they need it at different times. A bakery runs at night, a cold store by day, a charging hub in the evening. One’s peak falls in another’s trough, so together they never ask for everything at once.',
+            'It is like a shared meeting room: companies take out one transport contract together with the grid operator and divide the power among themselves. That is the group transport agreement, laid down by the ACM. From 1 January 2027 operators must offer it. The group gets less than the sum of the separate requests, because the peaks do not coincide.',
           ],
           ask: ['r1'],
         },
@@ -2672,7 +2672,7 @@ export default {
           ],
           simpler: [
             'With cable pooling two generators share one connection, like two people sharing a car they drive at different times. Solar works mostly by day and in summer, wind more often at night and in winter. So they rarely clash, and more generation fits on the same cable.',
-            'Two solar parks are like two colleagues on the same shift: they want the cable at the same moment, at twelve noon. A plant running day and night is a poor partner too, because it always uses the cable. For flexible contracts with the grid operator itself there is another lesson.',
+            'Two solar parks are like two colleagues on the same shift: they want the cable at the same moment, at twelve noon. A plant running day and night is a poor partner too, because it always uses the cable.',
           ],
           ask: ['r2'],
         },
@@ -2803,7 +2803,7 @@ export default {
           ],
           simpler: [
             'A motorway is built for rush hour. Annual use has stayed flat since 2015; the problem is when and where, not how much. Heat pumps run hardest on cold evenings and cars charge when people get home, so the peak gets higher. About 1.3 million plug-in cars and over 620,000 extra heat pumps ask for a lot at once.',
-            'It is as if more people suddenly turn on the shower at once in every house: the peak per home grew from about 1.5 to about 5 kW, according to Netbeheer Nederland, the trade body of the grid operators. So far fewer homes fit on one transformer, the cabinet in the substation that brings the voltage down.',
+            'The peak per home grew from about 1.5 to about 5 kW, according to Netbeheer Nederland, the trade body of the grid operators. A transformer, the cabinet in the substation that brings the voltage down, is like a bus with a fixed number of seats: if every home takes more seats, far fewer homes fit.',
           ],
           ask: ['r0'],
         },
@@ -2828,7 +2828,7 @@ export default {
             'To build, you have to know what is coming. So operators work with scenarios: stories of how demand could turn out in 2030 to 2050, such as how many heat pumps arrive. A scenario is not a forecast: real demand can be higher or lower. Investment plans use such scenarios, like the Integrated Infrastructure Outlook 2030–2050 (II3050).\n\nYet demand grows faster than building can keep up: an extension of the high-voltage grid easily takes six to ten years. Whoever starts only when the applications arrive starts too late.',
           ],
           simpler: [
-            'The LAN is a joint plan, like a neighbourhood tackling a dyke together: central government, grid operators, the ACM and provinces and municipalities have since late 2022 worked together on building faster, using the grid better and sharing it out smarter.',
+            'The National Grid Congestion Action Programme (LAN) is a joint plan, like a neighbourhood tackling a dyke together: central government, grid operators, the ACM and provinces and municipalities have since late 2022 worked together on building faster, using the grid better and sharing it out smarter.',
             'Grid operators plan with scenarios of demand in 2030 to 2050, like a builder who reckons with a good, an average and a bad year. A scenario is not a forecast: real demand can be higher or lower. A high-voltage expansion takes six to ten years, so whoever starts only when the requests are in, starts too late.',
           ],
           ask: ['r4', 'c0'],
