@@ -177,6 +177,36 @@ export function filmOwnProblems(lessons, pending) {
     ...ratchetProblems(SPLIT_FILE, 'startScenes', pending.startScenes, starts, 'it no longer starts at a scene')];
 }
 
+// ---- Clarity standard (docs/superpowers/specs/2026-12-12-clarity-standard.md, rule 3) ----
+// A lesson never points at text the learner was not shown. The phrases below always point somewhere else;
+// a "same formula" is fine only when the formula stands earlier in the same text (an "=" before it).
+// Ratchet: DANGLING_FILE lists today's hits as "<lang> <lessonId>"; the list only shrinks.
+export const DANGLING_FILE = 'tests/fixtures/dangling-pending.json';
+const DANGLING = {
+  nl: [/\b(?:de)?zelfde formule\b/i, /\b(?:zie|zoals) hierboven\b/i, /\bzoals eerder (?:gezegd|genoemd|uitgelegd|beschreven)\b/i, /\beerder genoemde?\b/i, /\bzoals gezegd\b/i],
+  en: [/\bthe same formula\b/i, /\bsee above\b/i, /\bas (?:shown|said|described) above\b/i, /\bas (?:mentioned|explained|said) (?:earlier|before|above)\b/i, /\bmentioned earlier\b/i],
+};
+const SAME_FORMULA = /zelfde formule|same formula/i;
+// The dangling phrases in one lesson (flat or split), in the lesson's language; [] when there are none.
+export function danglingRefs(l, lang) {
+  const hits = [];
+  const flat = flatLesson(l);
+  for (const s of new Set(strings({ ...flat, parts: undefined }))) {
+    for (const re of DANGLING[lang] || []) {
+      const m = re.exec(s);
+      if (!m) continue;
+      if (SAME_FORMULA.test(m[0]) && s.slice(0, m.index).includes('=')) continue;
+      hits.push(m[0]);
+      break; // one hit per text is enough
+    }
+  }
+  return [...new Set(hits)];
+}
+// found: Map "<lang> <lessonId>" → message, pending: the ratchet list.
+export function danglingProblems(found, pending) {
+  return ratchetProblems(DANGLING_FILE, 'lessons', pending, found, 'it no longer points at text the learner was not shown');
+}
+
 // ---- Micro lessons (design 2026-12-10, section 5) ----
 const PART_ID = /^[a-z0-9]+$/;
 const MAX_PART_TITLE_WORDS = 6;
@@ -853,6 +883,7 @@ export async function runAll() {
     console.log(`${label}: ${errs.length} problems`);
   };
   const nlLessons = [];
+  const dangling = new Map(); // clarity standard, rule 3
   report('fields', checkFields(FIELDS, MODULES));
   for (const subject of SUBJECTS) {
     const map = mapFor(subject);
@@ -882,8 +913,13 @@ export async function runAll() {
       errs.push(...selectAllOrderProblems(m.id, { en, nl }, { en: await bank('en'), nl: await bank('nl') }, saPending));
     }
     nlLessons.push(...nl.lessons);
+    for (const [lang, file] of [['en', en], ['nl', nl]]) for (const l of file.lessons) {
+      const hits = danglingRefs(l, lang);
+      if (hits.length) dangling.set(`${lang} ${l.id}`, `${lang} ${l.id}: "${hits.join('", "')}" points at text the learner was not shown; name the thing itself`);
+    }
     report(`module ${m.id}`, errs);
   }
+  report('dangling references', danglingProblems(dangling, JSON.parse(fs.readFileSync(new URL(DANGLING_FILE, root), 'utf8')).lessons));
   report('film split', filmOwnProblems(nlLessons, JSON.parse(fs.readFileSync(new URL(SPLIT_FILE, root), 'utf8'))));
   for (const subject of SUBJECTS) {
     const openers = (await import(`./openers.${subject}.js`)).default;
