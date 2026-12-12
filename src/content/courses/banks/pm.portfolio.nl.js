@@ -5,7 +5,7 @@ export default {
       id: 'b1',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'De test: kun je één project schrappen en blijft het doel overeind, dan hoort het in het portfolio' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'Schrap in gedachten één project. Blijft het doel overeind, dan hoort het er niet in.' },
       kind: 'all',
       q: 'Een ziekenhuis stelt één doel: de wachttijd voor een poli-afspraak gaat van 6 naar 3 weken. Er liggen vijf projecten. Welke horen in een programma voor dit doel? Selecteer alles wat past.',
       options: [
@@ -26,7 +26,7 @@ export default {
       id: 'b2',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'De raad komt maandelijks bij elkaar en beslist over de naden: volgorde, gedeelde mensen' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'Hij komt maandelijks bij elkaar en beslist alleen over de naden: volgorde, gedeelde mensen en scope' },
       kind: 'match',
       q: 'In een winkelketen loopt een programma. Koppel elk vraagstuk aan de plek waar het besloten wordt.',
       pairs: [
@@ -40,7 +40,7 @@ export default {
       id: 'b3',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'De oplossing: rapporteer elke maand het uitkomstgetal zelf, naast de projectstatussen.' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'De oplossing: rapporteer elke maand het uitkomstgetal zelf, bijvoorbeeld de afzeggingen, naast de projectstatussen.' },
       kind: 'mc',
       q: 'In het maandrapport van een hypotheekprogramma bij een bank staan de drie projecten op groen. Het ene getal waar het programma voor bestaat, het aandeel aanvragen dat binnen 5 dagen is afgehandeld, staat al vier maanden op 61%. Wat verander je als eerste?',
       options: [
@@ -73,7 +73,7 @@ export default {
       id: 'b5',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'Gebruik het als een verandering te groot of te onzeker is voor één project, zoals een ERP-programma' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'Gebruik het als een verandering te groot of te onzeker is voor één project.' },
       kind: 'mc',
       q: 'Welke van deze veranderingen vraagt om een programma met MSP in plaats van één project?',
       options: [
@@ -106,7 +106,7 @@ export default {
       id: 'b7',
       topic: 'programmes',
       level: 3,
-      source: { lesson: 'pm.portfolio.dependencies', quote: 'Houd een integrale planning (integrated plan) bij: één niveau boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen.' },
+      source: { lesson: 'pm.portfolio.dependencies', quote: 'Houd een integrale planning (integrated plan) bij: één planning boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen.' },
       kind: 'all',
       q: 'Een programma met vier projecten houdt één integrale planning boven de projecten bij, die de raad in tien minuten moet kunnen lezen. Welke regels horen erop? Selecteer alles wat past.',
       options: [
@@ -143,7 +143,7 @@ export default {
       id: 'b9',
       topic: 'programmes',
       level: 4,
-      source: { lesson: 'pm.portfolio.tranches', quote: 'Ze moet binnen wat de zwaarst getroffen groep aankan blijven, en vroeg baten opleveren.' },
+      source: { lesson: 'pm.portfolio.tranches', quote: 'Hij blijft binnen wat de zwaarst getroffen groep aankan en levert vroeg baten op.' },
       kind: 'best',
       q: 'Bij een bank moeten de filiaalmanagers in één kwartaal een nieuw kernsysteem opnemen in maart (heatmapscore 4), een nieuw klachtenproces in april (2), een rebranding in mei (2) en een verplichte compliancetraining (2). De afgesproken grens voor filiaalmanagers is 6 punten en de sponsor wil de datum van het systeem niet verschuiven. Welk voorstel is het beste?',
       options: [
@@ -176,7 +176,7 @@ export default {
       id: 'b11',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'De bottleneck is wat bepaalt hoeveel er af komt: meestal een paar schaarse experts, niet geld.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'Wat bepaalt hoeveel er af komt, is de bottleneck: meestal een paar schaarse experts, niet geld.' },
       kind: 'order',
       q: 'Twee procesengineers vormen de bottleneck in het verbeterportfolio van een brouwerij. Rangschik deze vier projecten op risicogecorrigeerde waarde per engineerdag, de beste eerst.',
       items: [
@@ -191,7 +191,7 @@ export default {
       id: 'b12',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'De bottleneck is wat bepaalt hoeveel er af komt: meestal een paar schaarse experts, niet geld.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'Wat bepaalt hoeveel er af komt, is de bottleneck: meestal een paar schaarse experts, niet geld.' },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
       text: 'Een project is € 210k per jaar waard en vraagt 30 dagen van een schaarse procesengineer plus 150 dagen van operators, die ruim beschikbaar zijn. De waarde per schaarse dag is € ___k.',
@@ -203,7 +203,7 @@ export default {
       id: 'b13',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'gemiddelde doorlooptijd (lead time: van start tot klaar) = onderhanden werk ÷ doorzet (throughput: projecten klaar per periode)' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'Hoe lang een project duurt van start tot klaar, de doorlooptijd (lead time), volgt uit onderhanden werk gedeeld door de doorzet (throughput: projecten klaar per periode).' },
       kind: 'mc',
       q: 'De IT-afdeling van een universiteit rondt 5 projecten per kwartaal af en heeft er 15 open. De decaan zet er 5 stil en de afdeling blijft 5 per kwartaal afronden. Hoe lang duurt een project nu gemiddeld van start tot klaar?',
       options: [
@@ -219,7 +219,7 @@ export default {
       id: 'b14',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'Overboekte rijen zijn je capaciteitsconflicten: iemand heeft meer dagen aan projecten beloofd dan hij heeft.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'Dan heeft iemand meer dagen aan projecten beloofd dan hij heeft: een capaciteitsconflict (resource conflict).' },
       kind: 'all',
       q: 'In de capaciteitsmatrix van een logistiek bedrijf staat per persoon hoeveel projectdagen volgende maand beschikbaar zijn en hoeveel er geboekt zijn. Wie is overboekt? Selecteer alles wat past.',
       options: [
@@ -239,7 +239,7 @@ export default {
       id: 'b15',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'En elk project wacht op die persoon, dus de doorlooptijd, de kalendertijd van start tot klaar, groeit.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'Bovendien wacht elk project op die persoon, dus de doorlooptijd (lead time: de kalendertijd van start tot klaar) groeit.' },
       kind: 'mc',
       q: 'Een migratieklus vraagt 20 dagen van de enige databasespecialist van het bedrijf, die 5 dagen per maand aan projecten kan geven. Als zij op 1 februari begint, wanneer is de klus dan realistisch klaar?',
       options: [
@@ -269,7 +269,7 @@ export default {
       id: 'b17',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'CD3, kosten van vertraging gedeeld door de duur, zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst.' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'Het zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst.' },
       kind: 'order',
       q: 'Eén engineeringteam doet één klus tegelijk. Zet deze vier projecten in de volgorde die het minste vertraging kost, de eerste klus eerst.',
       items: [
@@ -353,7 +353,7 @@ export default {
       id: 'b22',
       topic: 'governance',
       level: 1,
-      source: { lesson: 'pm.portfolio.governance', quote: 'Op de agenda staan besluiten, geen updates.' },
+      source: { lesson: 'pm.portfolio.governance', quote: 'Op de agenda staan besluiten, geen updates' },
       kind: 'all',
       q: 'Een stuurgroep bereidt de agenda voor van het overleg van volgende week over een woningbouwprogramma van een gemeente. Welke punten horen erop als te nemen besluiten? Selecteer alles wat past.',
       options: [
@@ -502,7 +502,7 @@ export default {
       id: 'b31',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'en er is een trigger: zakt het getal twee maanden achter elkaar voorbij een afgesproken niveau, dan grijpt de eigenaar in.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'zakt het getal twee maanden achter elkaar onder een afgesproken niveau, dan grijpt de eigenaar in' },
       kind: 'gap',
       q: 'Vul het ontbrekende getal in.',
       text: 'Een batenhouder grijpt in als een maandcijfer twee maanden achter elkaar onder de 92% zakt. In de eerste zes maanden na de livegang is het 94, 91, 93, 90, 89 en 95. De trigger gaat af na maand ___.',
@@ -514,7 +514,7 @@ export default {
       id: 'b32',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'Het sterkste bewijs is een vergelijking: een regio zonder de check in dezelfde maanden.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'het sterkste bewijs is een regio zonder de check in dezelfde maanden' },
       kind: 'order',
       q: 'Een trainingsprogramma moet de fouten op een inpaklijn verminderen. Zet dit bewijs dat de training de daling veroorzaakte op volgorde, van zwakst naar sterkst.',
       items: [
@@ -639,7 +639,7 @@ export default {
       id: 'b39',
       topic: 'benefits',
       level: 4,
-      source: { lesson: 'pm.portfolio.realism', quote: 'Het eerste vraagt betere methodes; het tweede prikkels en verantwoording, zoals een batenhouder die de case tekent.' },
+      source: { lesson: 'pm.portfolio.realism', quote: 'De remedies verschillen: betere methodes tegen het eerste, prikkels en verantwoording tegen het tweede.' },
       kind: 'match',
       q: 'Drie businesscases bij een investeringscommissie laten verschillende problemen zien. Koppel elk aan de remedie die het best past.',
       pairs: [

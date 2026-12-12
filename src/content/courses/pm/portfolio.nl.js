@@ -14,17 +14,63 @@ export default {
           why: 'Een gedeeld budget of een gedeelde sponsor is administratie. Een programma bestaat omdat het doel de projecten samen nodig heeft.',
         },
       ],
-      teach: [
-        'Een project levert een output: een gereedheidscheck, een omgebouwde lijn, een nieuwe planningstool. Een programma is een groep projecten die je samen stuurt omdat ze één uitkomst leveren die geen van hen alleen haalt: bijvoorbeeld afgezegde netklussen van 14% naar 8%, met een gereedheidscheck, een nieuw materiaalproces én een aanpassing in de planningstool.\n\nDe test: kun je één project schrappen en blijft het doel overeind, dan hoort het in het portfolio, de hele lijst projecten die om hetzelfde geld en dezelfde mensen strijden, niet in dit programma.',
-        'Een afhankelijkheid is iets wat het ene project op een datum van het andere nodig heeft: B heeft in week 10 de datadefinitie van A nodig; C heeft in Q2 dezelfde twee planners nodig als B. Houd één lijst bij met eigenaar, datum en wat er gebeurt als het uitloopt.\n\nDe rekensom is hard: vier onafhankelijke projecten die elk 90% kans hebben om op tijd te leveren, halen het samen maar in 66% van de gevallen (0,9 × 0,9 × 0,9 × 0,9 = 0,66). Gedeelde mensen maken het erger.',
-        'De programmaraad: de sponsor, de projecteigenaren, de lijnmanager die eigenaar is van de uitkomst, en finance als er geld tussen projecten schuift. De raad komt maandelijks bij elkaar en beslist over de naden: volgorde, gedeelde mensen, scope (wat wel en niet in een project zit) die van het ene naar het andere project gaat.\n\nProjectbesluiten blijven in de stuurgroepen van de projecten. Besteedt de raad zijn uur aan het testplan van één project, dan is het een stuurgroep met te veel mensen.',
-        'Let op het watermeloeneffect (watermelon reporting): groen aan de buitenkant, rood vanbinnen. Elk project meldt groen op zijn eigen plan terwijl het gezamenlijke doel niet beweegt, omdat niemand over de naden rapporteert.\n\nDe oplossing: rapporteer elke maand het uitkomstgetal zelf, naast de projectstatussen. Experts zijn het oneens over hoeveel macht een programmaleider nodig heeft: sommigen zeggen zeggenschap over de projectbudgetten, anderen vinden een helder doel en een sterke raad genoeg.',
-        'Als programmaleider ben je eigenaar van het verhaal van de uitkomst, de lijst met afhankelijkheden en het ritme. Je draait de projecten niet zelf.\n\nEen goede test voor jezelf: kun je in twee minuten, met getallen, uitleggen hoe de projecten samen het doel halen? Lukt dat niet, dan lukt het de raad ook niet, en dan gaan ze elk project apart sturen. De scherpe vraag voor elk programma: welk getal beweegt, hoeveel, en welk project beweegt welk deel?',
+      parts: [
+        {
+          id: 'seams',
+          title: 'Programma of project',
+          teach: [
+            'Een netbeheerder zegt 14% van zijn geplande klussen af en wil naar 8%. Dat lukt niet met één project. Er is een gereedheidscheck nodig (controleren of mensen en materiaal klaar staan vóór de klus), een nieuw proces voor materiaalpakketten en een aanpassing in de planningstool.\n\nZo’n groep projecten die je samen stuurt, omdat ze samen één uitkomst leveren die geen van hen alleen haalt, heet een programma. Een los project levert alleen zijn eigen output: iets wat klaar is, zoals de check zelf.',
+            'Hoe weet je welke projecten in dit programma horen? Schrap in gedachten één project. Blijft het doel overeind, dan hoort het er niet in. Het staat dan in het portfolio: de hele lijst projecten van een organisatie, die om hetzelfde geld en dezelfde mensen strijden.\n\nProgramma’s gaan meestal mis op de naden tussen projecten. Wat het ene project van het andere nodig heeft, stuurt niemand zelf.',
+          ],
+          why: [
+            'Elk project kan op zijn eigen plan slagen en toch het doel missen. Alleen als iemand het geheel stuurt, telt wat de projecten samen doen.',
+            'Een project stuurt alleen op zijn eigen plan. Wat tussen twee projecten heen en weer gaat, valt buiten alle plannen, dus daar kijkt niemand tenzij het programma dat doet.',
+          ],
+          simpler: [
+            'Denk aan een orkest. Elke muzikant speelt zijn partij goed, maar het publiek hoort pas muziek als alles samenklinkt. Een programma is de dirigent: niet elke partij speelt hij zelf, maar hij zorgt dat het geheel klopt.',
+            'Denk aan een maaltijd koken. De pasta, de saus en de salade horen bij dezelfde maaltijd: laat je er één weg, dan klopt het gerecht niet. Het afwasmiddel staat wel op de boodschappenlijst van de hele week, maar hoort niet bij deze maaltijd.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'dependencies',
+          title: 'Afhankelijkheden',
+          teach: [
+            'Een afhankelijkheid is iets wat het ene project op een bepaalde datum van het andere nodig heeft. Bijvoorbeeld: B heeft in week 10 de datadefinitie van A nodig. Of: B en C hebben in het tweede kwartaal dezelfde twee planners nodig.\n\nHoud één lijst bij. Elke regel heeft een eigenaar, een datum en wat er gebeurt als het uitloopt. Zonder die drie is een afhankelijkheid alleen een observatie.',
+            'Afhankelijkheden stapelen risico op. Vier onafhankelijke projecten hebben elk 90% kans om op tijd te leveren. Dat klinkt veilig. Maar alle vier moeten het halen, dus je vermenigvuldigt: 0,9 × 0,9 × 0,9 × 0,9 = 0,66. De kans dat alles op tijd is, is dus maar 66%.\n\nDelen projecten dezelfde mensen, dan is het nog erger: dan zijn ze niet onafhankelijk meer.',
+          ],
+          why: [
+            'Een afhankelijkheid breekt pas als de gever te laat is. Met een eigenaar weet iemand dat hij erop wordt aangesproken, en met het gevolg zie je hoe erg uitloop is.',
+            'Een kans van 90% betekent dat het één keer op de tien misgaat. Met vier projecten krijg je vier van die kansen, en één misser is genoeg om het geheel te laten uitlopen.',
+          ],
+          simpler: [
+            'Denk aan een estafette. De loper die de stok doorgeeft moet weten wie op hem wacht en waar de overdracht is. Staat nergens wie dat doet, dan merkt niemand dat de stok valt, tot de volgende loper stilstaat.',
+            'Denk aan een ketting met vier schakels die elk bijna nooit breken. De ketting breekt toch vrij snel, want één gebroken schakel is genoeg. Hoe meer schakels die allemaal moeten houden, hoe groter de kans dat er één het begeeft.',
+          ],
+          ask: ['r3', 'r2'],
+        },
+        {
+          id: 'board',
+          title: 'Programmaraad en rapportage',
+          teach: [
+            'De programmaraad is de groep die het programma stuurt: de sponsor (de manager die het programma wil en betaalt), de projecteigenaren, de lijnmanager die eigenaar is van de uitkomst, en finance als er geld tussen projecten schuift. Hij komt maandelijks bij elkaar en beslist alleen over de naden: volgorde, gedeelde mensen en scope (wat wel en niet in een project zit) die naar een ander project verhuist.\n\nHet testplan van één project hoort in de stuurgroep van dat project.',
+            'Let op het watermeloeneffect (watermelon reporting): groen aan de buitenkant, rood vanbinnen. Elk project meldt groen op zijn eigen plan, terwijl het getal van het doel niet beweegt, want niemand rapporteert over de naden.\n\nDe oplossing: rapporteer elke maand het uitkomstgetal zelf, bijvoorbeeld de afzeggingen, naast de projectstatussen. De programmaleider is eigenaar van dat verhaal en van de lijst afhankelijkheden. Hij draait de projecten niet zelf.',
+          ],
+          why: [
+            'Elk project kent zijn eigen details het best, dus dat besluit hoort daar. Een besluit dat twee projecten raakt kan geen van beide alleen nemen, en daar is de raad voor.',
+            'Een statuskleur meet of een project zijn plan volgt, niet of het doel dichterbij komt. Alleen het uitkomstgetal zelf laat zien of de projecten samen werken.',
+          ],
+          simpler: [
+            'Denk aan een buurtvereniging. Elke straat regelt zijn eigen vuilnisbakken. Gaat het over de weg die twee straten delen, dan moeten beide straten aan tafel. Vergadert de vereniging over dingen waar één straat over gaat, dan verspilt ze haar tijd.',
+            'Denk aan een groep wandelaars die elk trots hun eigen route volgen. Ze lopen allemaal prima, maar niemand kijkt of ze naar dezelfde top gaan. Pas als je kijkt waar ze samen uitkomen, zie je of de tocht werkt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Vantage wordt binnengehaald door een regiodirecteur bij een netbeheerder. In haar regio zijn los van elkaar drie projecten gestart: een gereedheidscheck voor geplande klussen (team A), een nieuw proces voor materiaalpakketten (team B) en een upgrade van de planningstool (IT). Alle drie staan op groen. De afzeggingen zitten nog steeds op 14%; haar doel is 8%. De gereedheidscheck leest materiaaldata die team B aan het herontwerpen is, en de IT-release in Q3 verandert het veld dat de check gebruikt.\n\nWat je doet: je maakt er een programma van met één getal, afzeggingen van 14% naar 8%. Je zet de afhankelijkheden op één A4: de definitie van de materiaaldata, de wijziging in het toolveld, en de planners die alle drie de teams nodig hebben. Team B wordt eigenaar van de materiaaldefinitie en bevriest die in week 6; IT test de Q3-release tegen de gereedheidscheck vóór de livegang (go-live), de dag dat het in gebruik gaat. Een maandelijkse programmaraad met haar, de drie projecteigenaren en de planningsmanager kijkt naar het uitkomstgetal, met een schatting van wat elk project bijdraagt.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Vantage wordt binnengehaald door een regiodirecteur bij een netbeheerder. In haar regio zijn los van elkaar drie projecten gestart: een gereedheidscheck voor geplande klussen (team A), een nieuw proces voor materiaalpakketten (team B) en een upgrade van de planningstool (IT). Alle drie staan op groen. De afzeggingen zitten nog steeds op 14%; haar doel is 8%. De gereedheidscheck leest materiaaldata die team B aan het herontwerpen is, en de IT-release in Q3 verandert het veld dat de check gebruikt.\n\nWat je doet: je maakt er een programma van met één getal, afzeggingen van 14% naar 8%. Je zet de afhankelijkheden op één A4: de definitie van de materiaaldata, de wijziging in het toolveld, en de planners die alle drie de teams nodig hebben. Team B wordt eigenaar van de materiaaldefinitie en bevriest die in week 6; IT test de Q3-release tegen de gereedheidscheck vóór de livegang (go-live), de dag dat het in gebruik gaat. Een maandelijkse programmaraad met haar, de drie projecteigenaren en de planningsmanager kijkt naar het uitkomstgetal, met een schatting van wat elk project bijdraagt.',
-      },
       said: 'Wat je hoort in projecten: “Alle projecten staan op groen, dus waarom beweegt dat getal niet?”',
       recall: [
         {
@@ -52,6 +98,21 @@ export default {
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',
           why: 'Zonder eigenaar en gevolg is een afhankelijkheid alleen een observatie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een fabriek wil dat 92% van de orders op tijd bij de klant komt; nu is dat 82%. Er lopen vijf projecten. Welke horen in een programma voor dit doel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een project dat het energieverbruik van de persen verlaagt', 'Een andere manier waarop verkoop levertijden belooft, zodat beloftes passen bij wat de planning kan leveren', 'Een nieuw verlofsysteem voor de planners'],
+          answers: ['Een nieuw proces dat materiaal op tijd klaarzet voor de productie', 'Een aanpassing in de planningstool, zodat orders eerder zichtbaar zijn', 'Een andere manier waarop verkoop levertijden belooft, zodat beloftes passen bij wat de planning kan leveren'],
+          why: 'Schrap je een van deze drie, dan haal je het doel niet meer. Energiebesparing en een verlofsysteem kunnen de moeite waard zijn, maar ze raken het doel niet: ze staan in het portfolio, niet in dit programma.',
+        },
+        {
+          q: 'Een directeur begint aan een programma en vraagt je wat de belangrijkste woorden betekenen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Programma', 'Projecten die je samen stuurt voor één uitkomst'], ['Portfolio', 'Alle projecten die om hetzelfde geld en dezelfde mensen strijden'], ['Afhankelijkheid', 'Wat het ene project op een datum van het andere nodig heeft'], ['Watermeloeneffect', 'Groen aan de buitenkant, rood vanbinnen']],
+          why: 'Een programma stuurt projecten voor één uitkomst en een portfolio is de hele lijst die om dezelfde middelen strijdt. Een afhankelijkheid is een overdracht op een datum, en bij het watermeloeneffect staan alle projecten op groen terwijl het doel niet beweegt.',
         },
       ],
       situation: {
@@ -97,17 +158,80 @@ export default {
           why: 'MSP legt de eindverantwoordelijkheid bij één senior persoon uit de business, omdat baten pas ontstaan als de business anders gaat werken.',
         },
       ],
-      teach: [
-        'MSP, Managing Successful Programmes, is de Britse programmamethode uit dezelfde familie als PRINCE2, de projectmethode; de huidige versie is de 5e editie (2020). PRINCE2 stuurt één project. MSP stuurt een set projecten plus de verandering in de business die hun output omzet in baten.\n\nGebruik het als een verandering te groot of te onzeker is voor één project, zoals een ERP-programma: een nieuw bedrijfsbreed systeem voor orders, voorraad, inkoop en financiën, uitgerold over meerdere fabrieken.',
-        'Het begint met een visie (vision statement): een kort beeld van de toekomst, geschreven voor de mensen op de vloer, niet voor de directie. Bijvoorbeeld: “In 2028 wordt elke order in één systeem gepland en ziet de planner de voorraad live.”\n\nHet doelbedrijfsmodel (target operating model), in oudere edities de blauwdruk (blueprint), beschrijft die toekomst in detail, bijvoorbeeld processen, organisatie, techniek, informatie en data, cultuur. Het gat tussen vandaag en dat model is wat het programma moet leveren.',
-        'Een tranche is een blok projecten dat eindigt in een stap die de business kan gebruiken, gevolgd door een review waarin de raad beslist of je doorgaat.\n\nERP-voorbeeld: tranche 1, financiën en inkoop live in fabriek A; tranche 2, planning en productie in fabriek A; tranche 3, de andere twee fabrieken. Elke tranche levert baten voordat de volgende start, dus het programma betaalt zichzelf deels terug en kan gestopt worden met waarde in handen.',
-        'Drie rollen doen er het meest toe. De Senior Responsible Owner (SRO) is een senior manager uit de business, eindverantwoordelijk voor het programma en de baten. De programmamanager stuurt de projecten, de planning, het budget en de afhankelijkheden. De business change manager komt uit de lijn en bereidt de business voor: training, nieuwe procedures, en zorgen dat de nieuwe manier ook gebruikt wordt.\n\nTypische valkuil: geen business change manager, dus IT levert het systeem en de fabriek houdt haar spreadsheets.',
-        'Waar experts over twisten: MSP is grondig en documentzwaar, en critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nZo zie je dat het werkt: een raad die over baten en gereedheid praat, niet alleen over de planning. Scherpe vraag bij elk programma: “Wie is de SRO, en hoeveel van haar tijd geeft ze er echt aan?”',
+      parts: [
+        {
+          id: 'roles',
+          title: 'Wat is MSP, wie doet wat',
+          teach: [
+            'MSP (Managing Successful Programmes) is een Britse methode om een programma te sturen: een set projecten plus de verandering in de business die hun resultaat omzet in baten, de meetbare winst voor de organisatie. Gebruik het als een verandering te groot of te onzeker is voor één project. Een voorbeeld is een ERP-programma: een nieuw bedrijfsbreed systeem voor orders, voorraad, inkoop en financiën, uitgerold over meerdere fabrieken.',
+            'Drie rollen doen er het meest toe. De Senior Responsible Owner (SRO) is een senior manager uit de business, eindverantwoordelijk voor het programma en de baten. De programmamanager stuurt de projecten, de planning, het budget en de afhankelijkheden. De business change manager komt uit de lijn (de managers die de dagelijkse operatie draaien) en bereidt de business voor: training, nieuwe procedures, en zorgen dat de nieuwe manier ook gebruikt wordt.\n\nValkuil: geen business change manager. IT levert het systeem en de fabriek houdt haar spreadsheets.',
+          ],
+          why: [
+            'Een systeem installeren verandert niets aan de winst; pas als mensen anders gaan werken, komt er geld binnen. MSP neemt die verandering daarom mee in het programma, niet alleen de techniek.',
+            'Baten ontstaan bij de mensen die anders gaan werken, niet bij de bouwers van het systeem. Daarom hoort de verantwoordelijkheid bij de business, en heeft elke fabriek iemand die de verandering daar draagt.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe keuken kopen. De keuken zelf kost geld en bespaart niets. Pas als je er echt in gaat koken in plaats van af te halen, win je tijd en geld. MSP stuurt dat koken mee, niet alleen de installatie.',
+            'Denk aan de verbouwing van een huis. De eigenaar bepaalt wat het huis moet opleveren, de bouwleider zorgt dat het gebouwd wordt, en iemand anders zorgt dat het gezin er ook echt gaat wonen. Dat zijn drie verschillende klussen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'vision',
+          title: 'Visie en doelbedrijfsmodel',
+          teach: [
+            'Het begint met een visie (vision statement): een kort beeld van de toekomst, geschreven voor de mensen op de vloer, niet voor de directie. Bijvoorbeeld: “In 2028 wordt elke order in één systeem gepland en ziet de planner de voorraad live.”',
+            'Het doelbedrijfsmodel (target operating model) beschrijft die toekomst in detail: hoe processen, organisatie, techniek, data en cultuur eruitzien. In oudere MSP-edities heet het de blauwdruk (blueprint). Het gat tussen vandaag en dit model is wat het programma moet leveren.',
+          ],
+          why: [
+            'Mensen die elke dag aan de machine staan doen mee als ze zich in de toekomst herkennen. Een visie in directietaal blijft op de directiekamer.',
+            'Een visie zegt waar je naartoe wilt, maar niet wat anders moet. Pas met een beschrijving van de nieuwe manier van werken zie je wat het programma moet bouwen en veranderen.',
+          ],
+          simpler: [
+            'Denk aan een foto van je droomhuis op de koelkast. Die vertel je in één zin aan de kinderen, en iedereen snapt waar het heen gaat en wil meedoen. Een bouwtekening zouden ze niet lezen.',
+            'Denk aan een plattegrond van het nieuwe huis naast een foto van het oude. Het verschil tussen de twee laat zien wat er verbouwd moet worden: welke muren weg, welke leidingen nieuw. Dat verschil is het werk van het programma.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'tranches',
+          title: 'Tranches',
+          teach: [
+            'Een tranche is een blok projecten dat eindigt in een stap die de business kan gebruiken. Daarna volgt een review waarin de raad beslist of je doorgaat. Bij het ERP-programma: tranche 1, financiën en inkoop live in fabriek A; tranche 2, planning en productie in fabriek A; tranche 3, de andere twee fabrieken.',
+            'Elke tranche levert baten voordat de volgende start. Daardoor betaalt het programma zichzelf deels terug, en kun je stoppen met waarde in handen.',
+          ],
+          why: [
+            'Een groot programma in één keer opleveren betekent jaren zonder resultaat en één groot risico. Kleinere stappen geven eerder iets bruikbaars en een moment om te beslissen of het nog klopt.',
+            'Een stap die al werkt levert al op terwijl de rest nog gebouwd wordt. Gaat het later mis, dan houd je wat al waarde heeft in plaats van een half werk.',
+          ],
+          simpler: [
+            'Denk aan een tocht door de bergen met overnachtingen. Elke etappe eindigt bij een hut waar je kunt rusten en beslissen: doorlopen, de route aanpassen of omkeren. Zo’n etappe is een tranche.',
+            'Denk aan een restaurant dat eerst alleen het terras opent. Het terras verdient al geld terwijl de binnenkant nog verbouwd wordt. Gaat het later mis, dan blijft het terras gewoon draaien.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'benefits',
+          title: 'Baten per tranche',
+          teach: [
+            'Baten tel je vanaf de livegang (go-live): de dag dat een tranche in gebruik gaat. Levert tranche 1 € 300k per jaar, dan is dat € 25k per maand. Gaat hij in maand 9 live en loopt het programma tot maand 24, dan zijn dat 15 maanden: € 375k binnen voordat het programma klaar is.',
+            'MSP is grondig en documentzwaar. Critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nScherpe vraag bij elk programma: “Wie is de SRO, en hoeveel tijd geeft die er echt aan?”',
+          ],
+          why: [
+            'Een systeem levert pas geld op als mensen ermee werken, dus de teller start bij livegang, niet bij de start van het project. Eerdere livegang betekent meer maanden met baten.',
+            'Een methode kost tijd in papier. Die tijd verdient zich alleen terug als het programma groot of onzeker genoeg is; bij een kleine verandering weegt het papier zwaarder dan de winst.',
+          ],
+          simpler: [
+            'Denk aan een zonnepaneel op je dak. Het levert pas stroom vanaf de dag dat het aanstaat, niet vanaf de dag dat je het kocht. Hoe eerder het aan gaat, hoe meer maanden het opbrengt.',
+            'Denk aan een uitgebreide handleiding voor een groot meubel. Daar helpt hij. Voor een klein kastje kost het lezen meer tijd dan het zelf uitproberen. Zo is het met MSP voor kleine veranderingen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een maker van metalen onderdelen met drie fabrieken start een ERP-programma: budget € 2,4 miljoen, 24 maanden. Merijn helpt het op te zetten.\n\nVisie, in één zin voor de vloer: “Elke order gepland in één systeem, met live voorraad, in alle drie de fabrieken.” Doelbedrijfsmodel: wekelijks plannen in het systeem, inkopers die bestellen op systeemvoorstellen, één artikelstam (item master: de centrale lijst van alle onderdelen en materialen). Tranches: 1, financiën en inkoop in fabriek A (maand 1–9, € 900k); 2, planning en productie in fabriek A (maand 10–16); 3, fabriek B en C (maand 17–24).\n\nRollen: de COO is SRO, een ervaren IT-projectdirecteur is programmamanager, en per fabriek is de operationeel manager business change manager. Tranche 1 levert naar verwachting € 300k per jaar vanaf maand 9, door minder handmatige factuurcontrole en minder spoedorders. Tot maand 24 is dat 15 maanden × € 25k = € 375k, al verdiend voordat het programma klaar is.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een maker van metalen onderdelen met drie fabrieken start een ERP-programma: budget € 2,4 miljoen, 24 maanden. Merijn helpt het op te zetten.\n\nVisie, in één zin voor de vloer: “Elke order gepland in één systeem, met live voorraad, in alle drie de fabrieken.” Doelbedrijfsmodel: wekelijks plannen in het systeem, inkopers die bestellen op systeemvoorstellen, één artikelstam (item master: de centrale lijst van alle onderdelen en materialen). Tranches: 1, financiën en inkoop in fabriek A (maand 1–9, € 900k); 2, planning en productie in fabriek A (maand 10–16); 3, fabriek B en C (maand 17–24).\n\nRollen: de COO is SRO, een ervaren IT-projectdirecteur is programmamanager, en per fabriek is de operationeel manager business change manager. Tranche 1 levert naar verwachting € 300k per jaar vanaf maand 9, door minder handmatige factuurcontrole en minder spoedorders. Tot maand 24 is dat 15 maanden × € 25k = € 375k, al verdiend voordat het programma klaar is.',
-      },
       said: 'Wat je hoort in programma’s: “Het systeem is live. Waarom werkt iedereen nog in zijn eigen spreadsheet?”',
       recall: [
         {
@@ -135,6 +259,21 @@ export default {
           options: ['Hoe de business straks werkt: processen, mensen, systemen, data', 'De volgorde, data en mijlpalen van de projecten in het programma', 'Het budget per tranche en de managers die de onderdelen goedkeuren', 'De risico’s van het programma, met per risico een eigenaar en aanpak'],
           answer: 'Hoe de business straks werkt: processen, mensen, systemen, data',
           why: 'Het is het gedetailleerde beeld van de toekomst; het gat met vandaag bepaalt het programma.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een ERP-programma loopt over drie fabrieken. Wat hoort bij een goed ontworpen tranche? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Hij loopt door tot het hele programma klaar is', 'Hij eindigt in een stap die de business kan gebruiken', 'Hij bevat de projecten van het hele programma, zodat één review volstaat', 'Er volgt een review waarin de raad beslist of je doorgaat', 'Hij levert pas baten als het hele programma klaar is'],
+          answers: ['Hij eindigt in een stap die de business kan gebruiken', 'Er volgt een review waarin de raad beslist of je doorgaat'],
+          why: 'Een tranche eindigt in een bruikbare stap en een review, zodat je kunt beslissen met waarde in handen. Alles in één blok stoppen of pas aan het eind baten leveren haalt het doel van tranches weg.',
+        },
+        {
+          q: 'Een directeur vraagt je wat de onderdelen van een MSP-programma zijn. Koppel elke term aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Visie', 'Kort beeld van de toekomst, geschreven voor de mensen op de vloer'], ['Doelbedrijfsmodel', 'Gedetailleerde beschrijving van hoe de business straks werkt'], ['SRO', 'Senior manager uit de business, eindverantwoordelijk voor de baten'], ['Tranche', 'Blok projecten dat eindigt in een bruikbare stap en een review']],
+          why: 'De visie zegt waar je heen wilt en het doelbedrijfsmodel hoe het er dan uitziet. De SRO is eindverantwoordelijk uit de business, en een tranche is een blok met een bruikbaar eindpunt.',
         },
       ],
       situation: {
@@ -181,19 +320,65 @@ export default {
           why: '0,8 × 0,8 × 0,8 = 0,51. Als paden samenkomen, maakt één laat pad het samenkomstpunt laat.',
         },
       ],
-      teach: [
-        'Op programmaniveau is een simpele lijst niet genoeg. Een afhankelijkhedenregister (dependency register) legt elke afhankelijkheid vast met gever, ontvanger, wat er precies overgaat, wanneer, en een status waar beide kanten het over eens zijn.\n\nSorteer ze op soort: een product (B heeft de output van A nodig), een gedeelde mens of machine (dezelfde engineer of testopstelling), een technische koppeling, of een externe afhankelijkheid (external dependency) van een leverancier, een vergunning of de netbeheerder. Externe kun je niet sturen; je kunt ze alleen vroeg volgen en je met tijd indekken.',
-        'Een koppelvlak (interface) is waar het werk van twee projecten in elkaar moet passen: de datavelden tussen het ERP-systeem en het MES (de software die orders op de vloer aanstuurt), of de transportband tussen een nieuwe machine en de bestaande lijn.\n\nGeef elk koppelvlak één eigenaar en een schriftelijke afspraak: wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt. Veel verrassingen bij een livegang zitten in koppelvlakken waar niemand eigenaar van was.',
-        'Als meerdere paden in één mijlpaal samenkomen, is die mijlpaal te laat zodra één pad te laat is. Analisten van planningsrisico’s noemen dit samenloopeffect (merge bias): een planning die per pad de meest waarschijnlijke datum toont, verstopt het.\n\nGedeelde mensen maken het erger, op een verborgen manier. Hebben twee paden dezelfde engineer in dezelfde weken nodig, dan zijn het geen twee onafhankelijke paden maar één wachtrij, en klopt de planning al voordat hij begint niet.',
-        'Houd een integrale planning (integrated plan) bij: één niveau boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen. Sommige praktijkmensen houden die op een paar dozijn regels, zodat de raad hem kan lezen. Vraag elke maand welke afhankelijkheden de komende zes weken rood worden.\n\nJe opties: ontkoppelen (een tijdelijke koppeling, of een teststub (test stub): een nepversie van de andere kant om mee te testen), een buffer vóór het samenkomstpunt, de volgorde veranderen, of de afhankelijkheid binnen één project halen.',
-        'Waar experts over twisten: sommigen willen elke taak in één grote planningstool; anderen zeggen dat zo’n planning onleesbaar wordt en kiezen een muur met mijlpalen met de teams eromheen.\n\nZo zie je dat afhankelijkheden gestuurd worden: gevers die vroeg waarschuwen, omdat ze weten wie op hen wacht. Scherpe vraag bij elke programmaplanning: “Bij welke mijlpaal komen de meeste pijlen binnen, en wat beschermt hem?”',
+      parts: [
+        {
+          id: 'register',
+          title: 'Het afhankelijkhedenregister',
+          teach: [
+            'Op programmaniveau is een simpele lijst niet genoeg. Een afhankelijkhedenregister (dependency register) legt elke afhankelijkheid vast: wie levert (de gever), wie wacht erop (de ontvanger), wat er precies overgaat, wanneer, en een status waar beide kanten het over eens zijn.',
+            'Sorteer afhankelijkheden op soort: een product (B heeft de output van A nodig), een gedeelde mens of machine, een technische koppeling, of een externe afhankelijkheid (external dependency): iets van buiten het programma, zoals een leverancier, een vergunning of de netbeheerder.\n\nExterne kun je niet sturen. Je kunt ze alleen vroeg volgen en je met extra tijd indekken.',
+          ],
+          why: [
+            'Met alleen een lijst weet je niet wie er wacht en hoe erg het is als het uitloopt. Gever én ontvanger op één regel dwingt tot een afspraak waar beide kanten achter staan.',
+            'Binnen je programma kun je mensen aanspreken en plannen verschuiven. Een externe partij heeft eigen prioriteiten en jij geen zeggenschap, dus het enige wat je kunt doen is eerder weten en meer tijd inbouwen.',
+          ],
+          simpler: [
+            'Denk aan een pakketbon. Daarop staat wie verstuurt, wie ontvangt, wat erin zit en wanneer het komt, en beide kanten kunnen ernaar kijken. Alleen een lijstje met pakketten zegt niets over wie wacht.',
+            'Denk aan het weer bij een buitenfeest. Je kunt het niet sturen. Je kunt wel vooraf de voorspelling volgen en een tent reserveren. Zo ga je om met een externe afhankelijkheid: volgen en ruimte inbouwen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'merge',
+          title: 'Samenkomende paden',
+          teach: [
+            'Komen meerdere paden samen in één mijlpaal (een belangrijk tussenmoment in de planning), dan is die te laat zodra één pad te laat is. Drie paden met elk 80% kans halen de datum samen in zo’n 50% van de gevallen: 0,8 × 0,8 × 0,8 = 0,51. Dit heet het samenloopeffect (merge bias). Je rekent het uit door alle kansen te vermenigvuldigen. Een planning die per pad de meest waarschijnlijke datum toont, verstopt het.',
+            'Gedeelde mensen maken het erger, op een verborgen manier. Hebben twee paden dezelfde engineer in dezelfde weken nodig, dan zijn het geen twee onafhankelijke paden. Eén persoon kan niet op twee plekken tegelijk werken, dus het is één wachtrij. Plan ze na elkaar, of zoek een tweede engineer. Anders klopt de planning al voordat hij begint niet.',
+          ],
+          why: [
+            'Elk pad heeft een kleine kans op vertraging. Bij een samenkomst telt elke vertraging mee en niets compenseert, want een pad dat vroeg klaar is helpt niet.',
+            'De onafhankelijkheid waar de rekensom op rust, bestaat niet als twee paden op dezelfde persoon wachten. Een uur van die persoon kun je maar één keer uitgeven.',
+          ],
+          simpler: [
+            'Denk aan een diner waarbij vier gerechten tegelijk op tafel moeten komen. Eén gerecht dat te laat klaar is, vertraagt het hele diner. Dat een ander gerecht al klaar is, helpt niet. Hoe meer gerechten, hoe groter de kans dat het ergens misgaat.',
+            'Denk aan een bakker die twee bestellingen tegelijk moet bakken in één oven. Het zijn twee bestellingen op papier, maar de oven kan maar één ding per keer. Het is één wachtrij, hoe de planning er ook uitziet.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'interfaces',
+          title: 'Koppelvlakken en de planning',
+          teach: [
+            'Een koppelvlak (interface) is waar het werk van twee projecten in elkaar moet passen: de datavelden tussen het ERP-systeem en het MES (de software die productieorders op de vloer aanstuurt), of de transportband tussen een nieuwe machine en een bestaande lijn.\n\nGeef elk koppelvlak één eigenaar en een schriftelijke afspraak: wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt.',
+            'Houd een integrale planning (integrated plan) bij: één planning boven de projecten, met alleen de belangrijkste mijlpalen en de afhankelijkheden ertussen. Houd hem klein genoeg dat de raad hem kan lezen en vraag elke maand welke afhankelijkheden de komende zes weken rood worden.\n\nOpties bij een risico: ontkoppelen (een tijdelijke koppeling, of een teststub (test stub): een nepversie van de andere kant om mee te testen), een buffer vóór het samenkomstpunt, de volgorde veranderen, of de afhankelijkheid binnen één project halen.',
+          ],
+          why: [
+            'Als beide kanten alleen hun eigen deel bouwen, valt het gat ertussen buiten ieders opdracht. Verrassingen bij een livegang zitten daarom bijna altijd in koppelvlakken waar niemand eigenaar van was.',
+            'Op projectniveau zie je alleen je eigen pijlen. Pas op een planning boven de projecten zie je waar meerdere pijlen samenkomen en waar één uitloop door het hele programma loopt.',
+          ],
+          simpler: [
+            'Denk aan twee aannemers die een brug van beide oevers bouwen. Elk bouwt zijn helft precies naar tekening, maar als niemand afspreekt op welke hoogte ze elkaar ontmoeten, passen de helften in het midden niet. Die afspraak over het midden is het koppelvlak.',
+            'Denk aan een metrokaart. Je ziet niet elke straat, alleen de stations en waar lijnen elkaar raken. Zo zie je meteen waar overgestapt wordt. Een integrale planning laat zo alleen zien waar projecten elkaar raken.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verpakkingsfabriek draait een capexprogramma (capex: geld voor bezittingen die jaren meegaan) voor een nieuwe drukpers. De opstart staat gepland in week 34.\n\nDe leverancier levert de pers in week 30. Een aannemer is in week 28 klaar met de verbouwing. De netbeheerder belooft de zwaardere aansluiting in week 26, met vier weken speling naar beide kanten. Operators worden in week 31–33 getraind door de leverancier, met dezelfde twee onderhoudsmonteurs die ook de pers moeten aansluiten.',
+            ask: 'Waar zit het risico, en wat zou jij doen?',
+            reveal: 'Vier paden komen samen bij de opstart, en de netaansluiting is extern en onzeker: in het late geval valt hij in week 30, met bijna geen speling meer. De monteurs zijn één wachtrij voor aansluiten en trainen, dus die paden zijn niet onafhankelijk.\n\nGeef de netaansluiting een koppelvlakeigenaar die de netbeheerder elke twee weken belt, en vraag wat een tijdelijke aansluiting kost. Haal een deel van de training naar vóór de levering of vraag een tweede monteur van de leverancier. Zet een buffer van een week of twee vóór de opstart, en rapporteer het samenkomstpunt maandelijks in de programmaraad.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een verpakkingsfabriek draait een capexprogramma (capex: geld voor bezittingen die jaren meegaan) voor een nieuwe drukpers. De opstart staat gepland in week 34.\n\nDe leverancier levert de pers in week 30. Een aannemer is in week 28 klaar met de verbouwing. De netbeheerder belooft de zwaardere aansluiting in week 26, met vier weken speling naar beide kanten. Operators worden in week 31–33 getraind door de leverancier, met dezelfde twee onderhoudsmonteurs die ook de pers moeten aansluiten.',
-        ask: 'Waar zit het risico, en wat zou jij doen?',
-        reveal: 'Vier paden komen samen bij de opstart, en de netaansluiting is extern en onzeker: in het late geval valt hij in week 30, met bijna geen speling meer. De monteurs zijn één wachtrij voor aansluiten en trainen, dus die paden zijn niet onafhankelijk.\n\nGeef de netaansluiting een koppelvlakeigenaar die de netbeheerder elke twee weken belt, en vraag wat een tijdelijke aansluiting kost. Haal een deel van de training naar vóór de levering of vraag een tweede monteur van de leverancier. Zet een buffer van een week of twee vóór de opstart, en rapporteer het samenkomstpunt maandelijks in de programmaraad.',
-      },
       said: 'Wat je hoort in programma’s: “Ons deel was op tijd. Wij zaten op hen te wachten.”',
       recall: [
         {
@@ -221,6 +406,21 @@ export default {
           options: ['De namen van de projectleiders aan beide kanten en hun vervangers', 'Het budget dat de projecten reserveren voor problemen met de koppeling', 'De volledige programmaplanning met de mijlpalen van beide projecten', 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt'],
           answer: 'Wat er overgaat, in welk formaat, en hoe en wanneer het getest wordt',
           why: 'Een koppelvlak gaat mis op details: inhoud, formaat en testen. De afspraak legt die vast.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Drie paden komen samen in één opstartdatum. Wat maakt de kans kleiner dat die datum gehaald wordt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Eén pad is een week eerder klaar dan nodig', 'Er komt een vierde pad bij dat ook op tijd moet zijn', 'De planning toont per pad de meest waarschijnlijke datum', 'Twee paden wachten op dezelfde engineer in dezelfde weken', 'Eén pad heeft nog maar 70% kans in plaats van 90%'],
+          answers: ['Er komt een vierde pad bij dat ook op tijd moet zijn', 'Twee paden wachten op dezelfde engineer in dezelfde weken', 'Eén pad heeft nog maar 70% kans in plaats van 90%'],
+          why: 'Elke extra kans die moet slagen en elke lagere kans verkleint het product, en gedeelde mensen maken van twee paden één wachtrij. Een pad dat vroeg klaar is helpt niet, en de planning zelf verandert de kans niet: ze verstopt hem alleen.',
+        },
+        {
+          q: 'Je moet een koppeling tussen twee projecten onder controle krijgen. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Geef het koppelvlak één eigenaar', 'Leg schriftelijk vast wat er overgaat en in welk formaat', 'Spreek af hoe en wanneer het getest wordt', 'Zet de testdatum als mijlpaal in de integrale planning'],
+          why: 'Eerst iemand die erop aanspreekbaar is, dan wat er overgaat, dan hoe je het test, en pas dan kan de testdatum als mijlpaal in de planning die de raad volgt.',
         },
       ],
       situation: {
@@ -266,19 +466,65 @@ export default {
           why: 'Elk plan ziet er op zich goed uit, maar dezelfde mensen dragen ze allemaal terwijl ze ook nog produceren.',
         },
       ],
-      teach: [
-        'Elk projectplan ziet er op zich goed uit, maar de som landt op dezelfde mensen: ploegleiders, planners, operators. Veranderverzadiging (change saturation), een term die het adviesbureau Prosci populair maakte, is meer verandering op een groep dan die kan opnemen terwijl de productie doorloopt.\n\nSignalen: mensen die trainingen missen, de oude manier die terugkruipt, “alwéér een project?”. Teken een heatmap van de veranderimpact: groepen verticaal, maanden horizontaal, en per verandering een score voor hoe hard die aankomt.',
-        'Ontwerp tranches met die grens in gedachten. Elke tranche moet een nieuw vermogen (capability) leveren: iets nieuws wat de business kan, zoals plannen in één systeem. Ze moet binnen wat de zwaarst getroffen groep aankan blijven, en vroeg baten opleveren.\n\nDe transitie is de periode waarin de business van de oude naar de nieuwe manier overstapt: ondersteuning op de vloer, oud en nieuw een tijdje naast elkaar, en goed meten. De business change manager leidt die.',
-        'Bij de tranche-review (end-of-tranche review) kijken de SRO en de raad: zijn de vermogens geleverd, worden ze gebruikt, komen de baten op gang, klopt de businesscase nog, en is de volgende tranche nog de juiste? De keuzes: doorgaan, aanpassen, pauzeren of stoppen.\n\nEen programma dat deze review overslaat, gaat drijven. Tranches worden datums in een planning in plaats van besluiten.',
-        'Afsluiting van het programma (programme closure) komt als de visie ver genoeg gehaald is, of als de resterende baten de kosten niet meer waard zijn. Dan sluit je het formeel af en geef je het volgen van de resterende baten aan de lijn.\n\nWaar experts over twisten: sommige organisaties houden een programma jaren open als budgetparaplu. MSP houdt vol dat een programma tijdelijk is; een blijvend programma is eigenlijk een deel van de lijn of het portfolio.',
-        'De mensenkant: een SRO vragen af te remmen is lastig als de directie vaste datums beloofd zijn. Kom met de heatmap en twee opties met hun gevolgen, niet met een mening.\n\nZo hoor je dat verzadiging nadert: “de training doen we na de zomer”, “de ploegleiders weten het, ze zaten bij de kick-off”. Scherpe vraag vóór elke tranche: “Welke groep wordt volgend kwartaal het hardst geraakt, en heeft iemand het hun gevraagd?”',
+      parts: [
+        {
+          id: 'saturation',
+          title: 'Veranderverzadiging',
+          teach: [
+            'Elk projectplan ziet er op zich goed uit, maar de som landt op dezelfde mensen: ploegleiders, planners, operators. Veranderverzadiging (change saturation) is meer verandering op een groep dan die kan opnemen terwijl de productie doorloopt. Je ziet het aan mensen die trainingen missen, aan de oude manier die terugkruipt, aan “alwéér een project?”.',
+            'Maak een heatmap van de veranderimpact: groepen onder elkaar, maanden naast elkaar, en per verandering een score van 0 tot 3 voor hoe hard die een groep raakt. Tel de scores per groep per kwartaal op. Komt een groep boven de grens uit die je met de fabriek hebt afgesproken, bijvoorbeeld 5, dan is dat kwartaal te vol.',
+          ],
+          why: [
+            'Een plan telt alleen wat zijn eigen project vraagt. De mensen die alles dragen zien de som, en een mens heeft maar zoveel uren en aandacht naast zijn gewone werk.',
+            'Een score maakt de last van verschillende projecten vergelijkbaar en optelbaar. Zo wordt “het voelt te vol” een getal waar je de plantmanager mee aan tafel krijgt.',
+          ],
+          simpler: [
+            'Denk aan een jongleur die er steeds een bal bij krijgt. Eén bal gaat prima, twee ook, maar bij te veel valt alles. Elke bal is op zich licht, maar de jongleur draagt ze allemaal. Zo is het met ploegleiders en projecten.',
+            'Denk aan een lift met een bordje voor het maximale gewicht. Elke passagier weegt weinig, maar samen kunnen ze te zwaar zijn. Het bordje toont de som voordat de kabel het moet bewijzen. Een heatmap doet hetzelfde voor een groep mensen: hij telt de last van alle projecten op.',
+          ],
+          ask: ['r0', 'r2', 'c0'],
+        },
+        {
+          id: 'review',
+          title: 'Tranches ontwerpen en beoordelen',
+          teach: [
+            'Ontwerp tranches met die grens in gedachten. Elke tranche levert een nieuw vermogen (capability): iets nieuws wat de business kan, zoals plannen in één systeem. Hij blijft binnen wat de zwaarst getroffen groep aankan en levert vroeg baten op.\n\nDaarna volgt de transitie: de periode waarin de business overstapt van de oude naar de nieuwe manier, met ondersteuning op de vloer en oud en nieuw een tijdje naast elkaar. De business change manager leidt die.',
+            'Bij de tranche-review (end-of-tranche review) kijken de SRO (de eindverantwoordelijke uit de business) en de raad: zijn de vermogens geleverd, worden ze gebruikt, komen de baten op gang, klopt de businesscase nog, en is de volgende tranche nog de juiste? De keuzes: doorgaan, aanpassen, pauzeren of stoppen.\n\nEen programma dat deze review overslaat, gaat drijven. Tranches worden datums in een planning in plaats van besluiten.',
+          ],
+          why: [
+            'Een tranche die meer vraagt dan de drukste groep aankan, blijft niet hangen: mensen vallen terug op het oude. Een nieuw vermogen dat niet in gebruik komt, levert geen baten.',
+            'Pas na de livegang zie je of mensen het gebruiken en of de baten komen. Zonder een vast beslismoment gaat het plan gewoon door op de aannames van vorig jaar.',
+          ],
+          simpler: [
+            'Denk aan een nieuw dieet. Verander je in één week alles, dan houd je het niet vol. Verander je steeds één gewoonte, met steun, dan blijft het hangen. Een tranche is zo’n stap, binnen wat de zwakste schakel aankan.',
+            'Denk aan een routeplanner die je bij elke pauze vraagt: kloppen de tijden nog, rijden we nog goed, is de bestemming nog hetzelfde? Zonder die vraag rij je door op de eerste route, ook als de weg is afgesloten.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'closure',
+          title: 'Afsluiten en de mensenkant',
+          teach: [
+            'Afsluiting van het programma (programme closure): je sluit een programma af als de visie ver genoeg gehaald is, of als de resterende baten de kosten niet meer waard zijn. Dan sluit je het formeel af en geef je het volgen van de resterende baten aan de lijn (de managers die de dagelijkse operatie draaien).\n\nExperts twisten: sommige organisaties houden een programma jaren open als budgetparaplu. MSP houdt vol dat een programma tijdelijk is; een blijvend programma is eigenlijk een deel van de lijn.',
+            'De mensenkant: een SRO vragen af te remmen is lastig als de directie vaste datums beloofd zijn. Kom met de heatmap en twee opties met hun gevolgen, niet met een mening.\n\nZo hoor je dat verzadiging nadert: “de training doen we na de zomer”, “de ploegleiders weten het, ze zaten bij de kick-off”. Scherpe vraag vóór elke tranche: “Welke groep wordt volgend kwartaal het hardst geraakt, en heeft iemand het hun gevraagd?”',
+          ],
+          why: [
+            'Een programma heeft een eigen team en overleg die geld kosten. Na het doel levert dat niets meer op, dus doorgaan betekent betalen voor besturen zonder iets te sturen.',
+            'Een besluit dat een groep moet afremmen botst met een belofte aan boven. Cijfers en opties geven de SRO iets om mee terug te gaan, een mening geeft alleen discussie.',
+          ],
+          simpler: [
+            'Denk aan een bouwkeet die na de oplevering blijft staan. Het project is klaar, maar het kost nog steeds huur en iemand moet de koffie zetten. Tijdelijk betekent: opruimen en de rest overdragen aan wie het gebouw gaat gebruiken.',
+            'Denk aan iemand die zijn baas moet vertellen dat een afspraak niet lukt. Met alleen een mening wordt het een ruzie. Met een grafiek en twee keuzes kan de baas zelf kiezen. Zo help je de SRO.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Fabriek A van een ERP-programma staat op het punt tranche 2 te starten: planning en productie in het systeem, livegang gepland in april. Dezelfde fabriek heeft een omstelproject dat in april en mei nieuwe standaarden uitrolt, een 5S-uitrol (de werkplek sorteren en ordenen) in mei, en een nieuwe lockoutprocedure (machines vergrendelen bij onderhoud) in juni.\n\nDe heatmap, met een score van 0–3 voor hoe hard een verandering een groep raakt: ploegleiders krijgen 3 van de ERP, 2 van het omstellen, 2 van 5S en 1 van de lockout, allemaal in het tweede kwartaal. Planners krijgen 3 van alleen de ERP.',
+            ask: 'Wat zou jij de SRO voorstellen?',
+            reveal: 'Ploegleiders scoren 8 in één kwartaal; spreek met de plantmanager af wat ze aankunnen, zeg 5. De lockoutprocedure is een veiligheidsplicht, die blijft. Schuif 5S naar het derde kwartaal en laat het omstelproject zijn standaarden vóór april op één lijn afronden. Dan is ERP plus omstellen plus lockout 6, nog steeds hoog, dus zet de eerste twee weken van de transitie extra ondersteuning op de vloer.\n\nPlan de tranche-review in juli, met criteria: het aandeel orders dat in het systeem gepland wordt, de planningsdiscipline, en de openstaande issues. Beslis pas dan over tranche 3.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Fabriek A van een ERP-programma staat op het punt tranche 2 te starten: planning en productie in het systeem, livegang gepland in april. Dezelfde fabriek heeft een omstelproject dat in april en mei nieuwe standaarden uitrolt, een 5S-uitrol (de werkplek sorteren en ordenen) in mei, en een nieuwe lockoutprocedure (machines vergrendelen bij onderhoud) in juni.\n\nDe heatmap, met een score van 0–3 voor hoe hard een verandering een groep raakt: ploegleiders krijgen 3 van de ERP, 2 van het omstellen, 2 van 5S en 1 van de lockout, allemaal in het tweede kwartaal. Planners krijgen 3 van alleen de ERP.',
-        ask: 'Wat zou jij de SRO voorstellen?',
-        reveal: 'Ploegleiders scoren 8 in één kwartaal; spreek met de plantmanager af wat ze aankunnen, zeg 5. De lockoutprocedure is een veiligheidsplicht, die blijft. Schuif 5S naar het derde kwartaal en laat het omstelproject zijn standaarden vóór april op één lijn afronden. Dan is ERP plus omstellen plus lockout 6, nog steeds hoog, dus zet de eerste twee weken van de transitie extra ondersteuning op de vloer.\n\nPlan de tranche-review in juli, met criteria: het aandeel orders dat in het systeem gepland wordt, de planningsdiscipline, en de openstaande issues. Beslis pas dan over tranche 3.',
-      },
       said: 'Wat je hoort op de vloer: “Welk project was dit ook alweer?”',
       recall: [
         {
@@ -306,6 +552,21 @@ export default {
           options: ['Pas als de projecten uit het oorspronkelijke plan hun output hebben geleverd', 'Als het budget op is, wat er op dat moment ook bereikt is', 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is', 'Niet echt: het blijft de paraplu voor toekomstige veranderingen'],
           answer: 'Als de visie ver genoeg gehaald is, of de rest het niet meer waard is',
           why: 'Een programma is tijdelijk; het stopt als het doel bereikt is of de kosten niet meer waard is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'In een fabriek landen in één kwartaal drie veranderingen op dezelfde ploegleiders. Welke signalen wijzen op veranderverzadiging? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een leverancier levert een week te laat', 'Ploegleiders missen trainingen omdat de productie voorgaat', 'De oude manier van werken kruipt terug', 'Een van de projecten loopt over zijn budget', 'Op de vloer klinkt: “alwéér een project?”'],
+          answers: ['Ploegleiders missen trainingen omdat de productie voorgaat', 'De oude manier van werken kruipt terug', 'Op de vloer klinkt: “alwéér een project?”'],
+          why: 'Verzadiging zie je aan wat een groep niet meer opneemt: gemiste trainingen, terugval en vermoeidheid. Een late leverancier en een budgetoverschrijding zijn projectproblemen, geen teken dat de groep vol zit.',
+        },
+        {
+          q: 'Een SRO wil weten hoe je van een tranche tot een besluit komt. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Bekijk met een heatmap wat de zwaarst getroffen groep aankan', 'Ontwerp de tranche zo dat hij daarbinnen blijft en een nieuw vermogen levert', 'Zet de transitie op, met ondersteuning op de vloer en oud en nieuw naast elkaar', 'Laat de raad bij de tranche-review beslissen: doorgaan, aanpassen, pauzeren of stoppen'],
+          why: 'Eerst de grens van de groep, dan een tranche daarbinnen, dan de overstap met steun, en pas na het gebruik beslist de raad over het vervolg.',
         },
       ],
       situation: {
@@ -353,17 +614,60 @@ export default {
           why: 'Zonder harde streep start alles, en worden de schaarse mensen over alles uitgesmeerd.',
         },
       ],
-      teach: [
-        'Scoor elk project op vier dingen: waarde (euro’s, of een KPI, een kernprestatie-indicator, die per jaar beweegt), inspanning (dagen van de schaarse mensen), risico (de kans dat het niet levert) en fit met de strategie. Houd het grof; een schaal van 1 tot 5 is prima.\n\nHet gaat niet om precisie, maar om het gesprek te verschuiven van “alles is belangrijk” naar “dit vóór dat”. Experts twisten over gewogen scoremodellen: ze lijken objectief, maar wie de gewichten kiest, kiest de uitkomst.',
-        'De bottleneck is wat bepaalt hoeveel er af komt: meestal een paar schaarse experts, niet geld. Daarom beslecht waarde per schaarse dag de meeste discussies. Project A: € 300k per jaar voor 120 dagen van de twee procesengineers, dus € 2,5k per dag. Project B: € 150k voor 30 dagen, dus € 5k per dag. B gaat eerst, al lijkt A groter.\n\nGebruik dan de risicogecorrigeerde waarde: € 300k bij 50% vertrouwen telt als € 150k.',
-        'Capaciteit is de harde grens. Tel de schaarse mensen, niet de headcount (het totale aantal medewerkers). Twee procesengineers met elk 120 projectdagen geven 240 dagen.\n\nRangschik de lijst en trek de capaciteitsstreep waar het lopende totaal 240 bereikt. Alles onder de streep wacht. Typische valkuil: de streep wordt in januari getrokken en in maart stilletjes genegeerd, omdat elk nieuw verzoek “maar een paar dagen” kost.',
-        'Onderhanden werk (work in progress) is alles wat gestart en nog niet af is. De wet van Little (1961), uit de wachtrijtheorie: gemiddelde doorlooptijd (lead time: van start tot klaar) = onderhanden werk ÷ doorzet (throughput: projecten klaar per periode). Maakt een fabriek drie projecten per kwartaal af, dan duren twaalf open projecten elk zo’n vier kwartalen; zes open projecten zo’n twee.\n\nIn de praktijk is het erger, want schakelen en wachten verlagen ook de doorzet. Twaalf projecten op halve snelheid leveren dus minder op dan zes op volle snelheid.',
-        'Nee zeggen op portfolioniveau is nooit een kaal nee. Het is “niet nu, en dit is wat het zou verdringen.”\n\n“We kunnen hiermee starten. Met de mensen die we hebben, betekent dat dat project B stopt of drie maanden opschuift. Wat heeft je voorkeur?” De keuze ligt bij degene die over allebei gaat. Houd een zichtbare wachtlijst bij, zodat “niet nu” niet “nooit” wordt. Scherpe vraag bij elk nieuw verzoek: wat stoppen we om hier ruimte voor te maken?',
+      parts: [
+        {
+          id: 'value',
+          title: 'Scoren en rangschikken',
+          teach: [
+            'Een fabriek heeft twaalf verbeterprojecten en niemand zegt nee. Scoor daarom elk project op vier dingen: waarde (euro’s, of een KPI, een kernprestatie-indicator, die per jaar beweegt), inspanning (dagen van de schaarse mensen), risico (de kans dat het niet levert) en fit met de strategie. Houd het grof: een schaal van 1 tot 5 is prima.\n\nHet gaat niet om precisie, maar om het gesprek te verschuiven van “alles is belangrijk” naar “dit vóór dat”.',
+            'Wat bepaalt hoeveel er af komt, is de bottleneck: meestal een paar schaarse experts, niet geld. Rangschik daarom op waarde per schaarse dag. Project A levert € 300k per jaar voor 120 dagen van de twee procesengineers: € 2,5k per dag. Project B levert € 150k voor 30 dagen: € 5k per dag. B gaat eerst, al lijkt A groter.\n\nTel onzekerheid mee: de risicogecorrigeerde waarde van € 300k met 50% vertrouwen is € 150k.',
+          ],
+          why: [
+            'Zonder gemeenschappelijke vragen vergelijk je appels met peren, en wint het project van wie het hardst roept. Een grove score dwingt tot dezelfde vragen per project.',
+            'Een fabriek kan alleen zoveel afmaken als de smalste schakel toelaat, en dat zijn zelden de euro’s maar de uren van een paar experts. Extra geld helpt niet als die uren op zijn.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van een restaurant met vrienden. Zonder criteria wint wie het hardst roept. Spreek je af dat het betaalbaar, dichtbij en lekker moet zijn, dan praat je over de keuzes in plaats van over wie het zegt.',
+            'Denk aan een supermarkt met maar één open kassa. Hoeveel klanten per uur wegkomen hangt van die kassa af, niet van hoeveel er in de winkel lopen. Help dus eerst de klanten die per minuut aan de kassa het meeste opleveren, niet gewoon de grootste karren.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'line',
+          title: 'Capaciteit en onderhanden werk',
+          teach: [
+            'Capaciteit is de harde grens. Tel de schaarse mensen, niet de headcount (het totale aantal medewerkers). Twee procesengineers met elk 120 projectdagen geven 240 dagen.\n\nRangschik de lijst en trek de capaciteitsstreep (capacity line) waar het lopende totaal 240 bereikt. Alles onder de streep wacht. Valkuil: de streep wordt in januari getrokken en in maart stilletjes genegeerd, omdat elk nieuw verzoek “maar een paar dagen” kost.',
+            'Onderhanden werk (work in progress) is alles wat gestart en nog niet af is. Hoe lang een project duurt van start tot klaar, de doorlooptijd (lead time), volgt uit onderhanden werk gedeeld door de doorzet (throughput: projecten klaar per periode). Maakt een fabriek drie projecten per kwartaal af, dan duren twaalf open projecten elk zo’n vier kwartalen; zes open projecten zo’n twee.\n\nIn de praktijk is het erger: schakelen en wachten verlagen ook de doorzet. Twaalf projecten op halve snelheid leveren minder op dan zes op volle snelheid.',
+          ],
+          why: [
+            'Dagen van een expert zijn er maar één keer. Elke “paar dagen erbij” komt ergens anders af, en dat zie je pas als dat andere project te laat is.',
+            'Een team werkt aan één ding tegelijk. Staan er twaalf projecten open, dan wacht elk project het grootste deel van de tijd op iemand die met een ander bezig is. Wachten kost doorlooptijd, en schakelen eet bovendien werktijd.',
+          ],
+          simpler: [
+            'Denk aan een bus met vijftig stoelen. Je kunt de wachtenden op volgorde zetten, maar bij stoel vijftig gaat de deur dicht. Wie daarna stiekem naast de chauffeur gaat staan, maakt de bus gevaarlijk vol.',
+            'Denk aan een kapper die twaalf klanten tegelijk begint te knippen, bij elk een beetje. Niemand is snel klaar en iedereen zit te wachten in de stoel. Maakt de kapper er steeds één af, dan lopen klanten één voor één tevreden weg.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'saynot',
+          title: 'Nee zeggen op portfolioniveau',
+          teach: [
+            'Nee zeggen op portfolioniveau is nooit een kaal nee. Het is “niet nu, en dit is wat het zou verdringen.” Bijvoorbeeld: “We kunnen hiermee starten. Met de mensen die we hebben, betekent dat dat project B stopt of drie maanden opschuift. Wat heeft je voorkeur?” De keuze ligt bij degene die over allebei gaat.\n\nHoud een zichtbare wachtlijst bij, zodat “niet nu” niet “nooit” wordt. Vraag bij elk nieuw verzoek: wat stoppen we om hier ruimte voor te maken?',
+          ],
+          why: [
+            'Een kaal nee voelt als afwijzing en lokt escalatie uit. Een keuze tussen twee dingen laat zien dat capaciteit eindig is, en legt het verlies bij wie over beide beslist.',
+          ],
+          simpler: [
+            'Denk aan een vol bagagerek in de trein. Je zegt niet alleen dat je koffer niet past. Je vraagt wie welke tas weghaalt om plek te maken. Zo wordt de beperking zichtbaar en kiest degene die beide tassen kent.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'MT (managementteam) van een levensmiddelenproducent. Twee procesengineers hebben dit jaar samen 240 projectdagen. Op tafel: A, energiebesparing, € 200k per jaar, 80 dagen. B, kortere omsteltijden, € 180k, 40 dagen. C, een nieuw MES (manufacturing execution system: software die de productieorders op de vloer aanstuurt en vastlegt), € 400k, maar slechts 50% vertrouwen, 200 dagen. D, verpakkingsafval, € 90k, 30 dagen. E, het dashboard van de plantdirecteur, waarde niet genoemd, 40 dagen. Iedereen wil ze alle vijf.\n\nDe uitwerking: waarde per engineersdag is B € 4,5k, D € 3k, A € 2,5k, en C € 1k na de correctie voor 50% risico; E is onbekend. B, D en A kosten samen 150 dagen: daarmee starten. C past niet en is het onzekerst, dus stel je een eerste fase van 60 dagen voor die de grote aanname test voordat je 200 dagen vastlegt. Dan zit je op 210 dagen, met 30 als buffer. Voor E vraag je de plantdirecteur om een getal: “Komt het boven € 2,5k per dag, dan gaat het vóór A.” Dan kiest het MT, niet jij.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'MT (managementteam) van een levensmiddelenproducent. Twee procesengineers hebben dit jaar samen 240 projectdagen. Op tafel: A, energiebesparing, € 200k per jaar, 80 dagen. B, kortere omsteltijden, € 180k, 40 dagen. C, een nieuw MES (manufacturing execution system: software die de productieorders op de vloer aanstuurt en vastlegt), € 400k, maar slechts 50% vertrouwen, 200 dagen. D, verpakkingsafval, € 90k, 30 dagen. E, het dashboard van de plantdirecteur, waarde niet genoemd, 40 dagen. Iedereen wil ze alle vijf.\n\nDe uitwerking: waarde per engineersdag is B € 4,5k, D € 3k, A € 2,5k, en C € 1k na de correctie voor 50% risico; E is onbekend. B, D en A kosten samen 150 dagen: daarmee starten. C past niet en is het onzekerst, dus stel je een eerste fase van 60 dagen voor die de grote aanname test voordat je 200 dagen vastlegt. Dan zit je op 210 dagen, met 30 als buffer. Voor E vraag je de plantdirecteur om een getal: “Komt het boven € 2,5k per dag, dan gaat het vóór A.” Dan kiest het MT, niet jij.',
-      },
       said: 'Wat je hoort in projecten: “Alles op deze lijst heeft prioriteit één.”',
       recall: [
         {
@@ -391,6 +695,21 @@ export default {
           options: ['De budgetten worden in te kleine stukjes verdeeld', 'De projectmanagers raken overbelast door extra rapportages', 'Schakelen en wachten eten de tijd op', 'Dat is niet zo; de totale output is hetzelfde'],
           answer: 'Schakelen en wachten eten de tijd op',
           why: 'Elk project wacht op mensen die elders bezig zijn, dus alles duurt langer.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een MT wil vijf projecten rangschikken voor twee schaarse procesengineers. Welke gegevens heb je per project nodig? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het aantal medewerkers van de afdeling (de headcount)', 'De waarde per jaar, in euro’s of in een KPI', 'De dagen van de schaarse engineers die het kost', 'De kans dat het project niet levert', 'De fit met de strategie'],
+          answers: ['De waarde per jaar, in euro’s of in een KPI', 'De dagen van de schaarse engineers die het kost', 'De kans dat het project niet levert', 'De fit met de strategie'],
+          why: 'Je scoort op waarde, inspanning in schaarse dagen, risico en fit met de strategie. De headcount van de afdeling zegt niets over de dagen van de twee engineers die de beperking vormen.',
+        },
+        {
+          q: 'Je moet voor de twee procesengineers de capaciteitsstreep trekken. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Tel de projectdagen van de schaarse mensen: dat is je capaciteit', 'Bereken de waarde per schaarse dag van elk project', 'Rangschik de lijst van hoog naar laag', 'Trek de streep waar het lopende totaal de capaciteit bereikt'],
+          why: 'Eerst weet je hoeveel dagen er zijn en wat elk project per dag oplevert, dan rangschik je, en pas dan kun je de streep trekken waar de dagen op zijn.',
         },
       ],
       situation: {
@@ -436,17 +755,74 @@ export default {
           why: 'Eén expert dun uitsmeren maakt hem de bottleneck van vier projecten tegelijk.',
         },
       ],
-      teach: [
-        'Bij de meeste klanten is het probleem niet het totaal aan uren, maar dezelfde vijf mensen: de senior procesengineer, de planner die het systeem kent, die ene data-analist. Maak een capaciteitsmatrix: namen verticaal, projecten horizontaal, dagen per maand in elk vakje, en in een laatste kolom ieders echte beschikbare dagen.\n\nOverboekte rijen zijn je capaciteitsconflicten: iemand heeft meer dagen aan projecten beloofd dan hij heeft. Vaak vind je twee of drie rode rijen, en die verklaren het grootste deel van de vertraging.',
-        'Echte beschikbaarheid is lager dan mensen denken. Van zo’n 260 werkdagen per jaar gaan er grofweg 50 af aan vakantie, feestdagen, ziekte en opleiding, en algemeen overleg en administratie kosten er nog zo’n 20. Er blijven zo’n 190 echte dagen over.\n\nKost het eigen werk 70%, dan zijn er 57 projectdagen per jaar: ongeveer vijf per maand. Die persoon “twee dagen per week” op je project inplannen is planningsfictie.',
-        'Bij elke contextswitch verlies je tijd: je springt naar een ander project en moet de draad weer oppakken. Vuistregel van Gerald Weinberg (1992): met twee projecten verlies je zo’n 20% van je tijd aan schakelen, met drie zo’n 40%, met vijf zo’n 75%. Het is een schatting, geen meting, maar mensen herkennen het.\n\nEn elk project wacht op die persoon, dus de doorlooptijd, de kalendertijd van start tot klaar, groeit.',
-        'Beter: minder projecten tegelijk, elk met een echt blok tijd, zoals dinsdag en donderdag voor project A.\n\nMaak afwegingen zichtbaar en laat de eigenaar beslissen. Laat de matrix zien met de rode vakjes en twee opties: “Optie 1: Jan werkt aan A en B, C start in mei. Optie 2: een externe doet C, 40 dagen à € 1.000, dus € 40k.” Mensen plannen binnen één project staat in pm.plan; hier gaat het om dezelfde mensen over veel projecten.',
-        'Los conflicten niet stilletjes op door mensen ’s avonds te laten doorwerken. Dat verstopt de echte kosten en je beste mensen branden op.\n\nZo hoor je dat het misgaat: “ligt eigenlijk wel vast”, “ze redt het wel”, “leen hem gewoon een paar dagen”. Experts verschillen over hoe vol je plant: sommigen boeken schaarse mensen tot 80% en houden 20% achter de hand voor verrassingen, anderen plannen maar één kwartaal vooruit. Scherpe vraag: “Op wiens dagen rekenen we, en heeft zij dit plan gezien?”',
+      parts: [
+        {
+          id: 'matrix',
+          title: 'De capaciteitsmatrix',
+          teach: [
+            'Bij de meeste klanten is het probleem niet het totaal aan uren, maar dezelfde vijf mensen: de senior procesengineer, de planner die het systeem kent, die ene data-analist. Maak een capaciteitsmatrix (capacity matrix): namen onder elkaar, projecten naast elkaar, dagen per maand in elk vakje, en in een laatste kolom ieders echte beschikbare dagen.\n\nIs een rij overboekt? Dan heeft iemand meer dagen aan projecten beloofd dan hij heeft: een capaciteitsconflict (resource conflict). Vaak vind je twee of drie rode rijen, en die verklaren het grootste deel van de vertraging.',
+          ],
+          why: [
+            'Een totaal aan uren verbergt dat het werk bij één specifieke persoon ligt. Pas als je per naam optelt, zie je dat juist die persoon vier keer is beloofd.',
+          ],
+          simpler: [
+            'Denk aan de agenda van een drukke huisarts. In de totalen van het hele ziekenhuis is er ruimte, maar deze ene dokter heeft vier afspraken op hetzelfde uur. Zo’n dubbel geboekte regel zie je alleen als je per naam kijkt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'availability',
+          title: 'Echte beschikbaarheid',
+          teach: [
+            'Echte beschikbaarheid (real availability) is lager dan mensen denken. Van zo’n 260 werkdagen per jaar gaan er grofweg 50 af aan vakantie, feestdagen, ziekte en opleiding, en algemeen overleg en administratie kosten er nog zo’n 20. Er blijven zo’n 190 echte dagen over.\n\nBesteedt iemand 70% aan zijn eigen werk, dan houdt hij 30% van die 190 over: 57 projectdagen per jaar, ongeveer vijf per maand. Die persoon “twee dagen per week” op je project inplannen is planningsfictie.',
+          ],
+          why: [
+            'Een kalenderjaar telt dagen die niemand echt kan inzetten, en het gewone werk loopt gewoon door. Wie vanaf 260 rekent, plant op dagen die er nooit waren.',
+          ],
+          simpler: [
+            'Denk aan je salaris: bruto lijkt veel, maar na belasting en vaste lasten houd je een deel over om echt uit te geven. Zo is het met dagen: de kalender lijkt vol, maar na vakantie en eigen werk blijft een klein deel voor projecten.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'switching',
+          title: 'Schakelen kost tijd',
+          teach: [
+            'Bij elke contextswitch (context switching) verlies je tijd: je springt naar een ander project en moet de draad weer oppakken. Vuistregel van Gerald Weinberg (1992): met twee projecten verlies je zo’n 20% van je tijd aan schakelen, met drie zo’n 40%, met vijf zo’n 75%. Het is een schatting, geen meting, maar mensen herkennen het.',
+            'Bovendien wacht elk project op die persoon, dus de doorlooptijd (lead time: de kalendertijd van start tot klaar) groeit. Beter is minder projecten tegelijk, elk met een echt blok tijd, zoals dinsdag en donderdag voor project A.',
+          ],
+          why: [
+            'Het brein moet bij elke overstap opnieuw laden: waar was ik, wat was het plan. Dat opstarten levert niets op, dus hoe vaker je wisselt, hoe meer tijd erin verdwijnt.',
+            'Een project dat steeds wacht tot de expert tijd heeft, staat het grootste deel van de kalender stil. Een vast blok zet die wachttijd om in werktijd.',
+          ],
+          simpler: [
+            'Denk aan een kok die tegelijk vijf pannen bewaakt. Bij elke pan moet hij weer bedenken wat erin zit en hoe lang het al staat. Een groot deel van zijn tijd gaat zitten in het wisselen, niet in het koken.',
+            'Denk aan een loodgieter die twee vaste dagen per week bij jou werkt in plaats van elke dag een uurtje bij vijf klanten. Dan kan hij een klus afmaken, en jij weet wanneer hij komt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'conflicts',
+          title: 'Conflicten oplossen',
+          teach: [
+            'Maak afwegingen zichtbaar en laat de eigenaar beslissen. Laat de matrix zien met de rode vakjes en twee opties: “Optie 1: Jan werkt aan A en B, C start in mei. Optie 2: een externe doet C, 40 dagen à € 1.000, dus € 40k.” De eigenaar is degene die over alle betrokken projecten gaat, niet de expert zelf.',
+            'Los conflicten niet stilletjes op door mensen ’s avonds te laten doorwerken. Dat verstopt de echte kosten, en je beste mensen branden op. Zo hoor je dat het misgaat: “ligt eigenlijk wel vast”, “ze redt het wel”, “leen hem gewoon een paar dagen”. Scherpe vraag: “Op wiens dagen rekenen we, en heeft zij dit plan gezien?”',
+          ],
+          why: [
+            'Een expert kan niet zelf kiezen tussen projecten van verschillende bazen. Alleen wie over beide gaat kan zeggen welk project mag wachten, mits hij de gevolgen ziet.',
+            'Extra uren bovenop een vol rooster verdwijnen uit alle cijfers, dus het plan lijkt te kloppen. De rekening komt later: ziekte, fouten en vertrek.',
+          ],
+          simpler: [
+            'Denk aan twee kinderen die dezelfde fiets willen. De kinderen kunnen niet zelf kiezen. Leg je de keuze bij de ouder, met de gevolgen erbij, dan wordt er beslist in plaats van gesmokkeld: eerst de een, of een tweede fiets lenen.',
+            'Denk aan een auto die je steeds met de handrem aan laat rijden. Het lijkt te lukken en je komt aan, maar de remmen slijten en de motor wordt heet. Een expert die ’s avonds doorwerkt, haalt het plan binnen maar betaalt met zichzelf.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een netbeheerder staat senior planner Fatima op vier projecten, waaronder het jouwe. Elke projectleider ging uit van één dag per week van haar. Haar manager zegt dat ze naast haar gewone planningswerk zo’n vier projectdagen per maand heeft. De pilot van jouw project heeft haar in maart 8 dagen nodig, en twee andere projectleiders rekenen in maart ook op haar.\n\nDe uitwerking: vier projecten van één dag per week is vier dagen per week, zo’n 16 à 17 dagen per maand; ze heeft er 4. Je maakt de matrix voor haar en de twee of drie andere schaarse mensen, vraagt Fatima eerst wat zij realistisch vindt, en neemt hem mee naar degene die over alle vier de projecten gaat, niet naar Fatima. Je komt met opties: “Maart gaat naar de pilot en de anderen schuiven haar werk naar april en mei; of het regiokantoor leent 10 dagen een tweede planner uit; of de pilot schuift een maand op.” Daarna plant iedereen op het besluit, niet op hoop.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een netbeheerder staat senior planner Fatima op vier projecten, waaronder het jouwe. Elke projectleider ging uit van één dag per week van haar. Haar manager zegt dat ze naast haar gewone planningswerk zo’n vier projectdagen per maand heeft. De pilot van jouw project heeft haar in maart 8 dagen nodig, en twee andere projectleiders rekenen in maart ook op haar.\n\nDe uitwerking: vier projecten van één dag per week is vier dagen per week, zo’n 16 à 17 dagen per maand; ze heeft er 4. Je maakt de matrix voor haar en de twee of drie andere schaarse mensen, vraagt Fatima eerst wat zij realistisch vindt, en neemt hem mee naar degene die over alle vier de projecten gaat, niet naar Fatima. Je komt met opties: “Maart gaat naar de pilot en de anderen schuiven haar werk naar april en mei; of het regiokantoor leent 10 dagen een tweede planner uit; of de pilot schuift een maand op.” Daarna plant iedereen op het besluit, niet op hoop.',
-      },
       said: 'Wat je hoort in projecten: “Kunnen we Fatima niet gewoon een paar dagen lenen?”',
       recall: [
         {
@@ -474,6 +850,21 @@ export default {
           options: ['Dan hoeven de experts minder reistijd tussen locaties te maken', 'De meeste managers vinden een korte lijst gewoon prettiger', 'Het scheelt vooral vergaderingen, en de doorlooptijd blijft hetzelfde', 'Minder schakelen en wachten, dus elk is eerder klaar'],
           answer: 'Minder schakelen en wachten, dus elk is eerder klaar',
           why: 'Gerichte blokken tijd verkorten de doorlooptijd van elk project.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een senior planner heeft op papier 260 werkdagen, maar haalt maar een klein deel voor projecten. Welke dingen verklaren dat? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Haar projecten zijn te klein voor de hoeveelheid werk', 'Vakantie, feestdagen, ziekte en opleiding', 'Algemeen overleg en administratie', 'Haar eigen werk dat gewoon doorloopt', 'Een lager salaris dan haar collega’s'],
+          answers: ['Vakantie, feestdagen, ziekte en opleiding', 'Algemeen overleg en administratie', 'Haar eigen werk dat gewoon doorloopt'],
+          why: 'Van de 260 dagen gaan er zo’n 50 af aan vakantie, ziekte en opleiding, nog zo’n 20 aan overleg en administratie, en haar eigen werk neemt een groot deel van de rest. Projectgrootte en salaris veranderen niets aan haar dagen.',
+        },
+        {
+          q: 'Een projectleider vraagt je wat de begrippen betekenen die je in de capaciteitsmatrix gebruikt. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Capaciteitsmatrix', 'Namen onder elkaar, projecten naast elkaar, dagen in elk vakje'], ['Capaciteitsconflict', 'Iemand heeft meer dagen beloofd dan hij heeft'], ['Contextswitch', 'Tijd verliezen door van het ene project naar het andere te springen'], ['Doorlooptijd', 'De kalendertijd van start tot klaar']],
+          why: 'De matrix toont wie hoeveel aan welk project besteedt, een conflict is een overboekte rij, een contextswitch kost tijd bij het wisselen, en doorlooptijd is de kalendertijd van start tot klaar.',
         },
       ],
       situation: {
@@ -519,19 +910,65 @@ export default {
           why: 'Wat wacht, mist 3 maanden zijn maandbesparing: B laten wachten kost € 30k, A laten wachten € 120k.',
         },
       ],
-      teach: [
-        'Kosten van vertraging (cost of delay) is de waarde die je verliest per tijdseenheid dat iets nog niet live is. Een persproject dat € 40k per maand gaat besparen, kost € 40k voor elke maand dat het wacht. Don Reinertsen (The Principles of Product Development Flow, 2009) noemt het het ene getal om te kwantificeren als je er maar één kwantificeert.\n\npm.scaled laat de relatieve WSJF-scores van SAFe zien. Een portfolio van capex en verbeterprojecten heeft de besparingen meestal al in euro’s, dus je kunt echt geld gebruiken.',
-        'Het urgentieprofiel (urgency profile) beschrijft hoe de kosten van vertraging in de tijd veranderen. Kanban-praktijkmensen (de classes of service van David Anderson) noemen een paar vaste vormen. Standaard: elke maand ongeveer dezelfde kosten. Vaste datum (fixed date): weinig kosten tot een deadline, dan ineens veel, zoals de productiestart van een klant of een nieuwe wettelijke eis. Spoed (expedite): nu meteen heel hoog, zoals een lijn die stilstaat. Joshua Arnold (Black Swan Farming) tekent ze als curves.\n\nHet profiel bepaalt of “later” goedkoop of duur is.',
-        'CD3, kosten van vertraging gedeeld door de duur, zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst. De volgorde scheelt euro’s, en dat kun je narekenen.\n\nWat je nagaat: met één team wacht wat als tweede komt op wat als eerste komt, en mist het zolang zijn maandelijkse kosten van vertraging. Vergelijk het totaal per volgorde en kies de laagste.',
-        'Grenzen: schattingen zijn grof, en Arnold stelt dat in de meeste portfolio’s een paar projecten het grootste deel van de kosten van vertraging dragen, dus de orde van grootte telt meer dan de decimalen. CD3 is om te ordenen, niet om te beslissen of iets het doen waard is.\n\nHet past niet als werk parallel door verschillende mensen gedaan wordt. Een project met een vaste datum heeft een uiterste startdatum nodig, niet alleen een plek in de rij.',
-        'De mensenkant: een eurobedrag op wachten verschuift de discussie van “mijn project is strategisch” naar “wat kost een maand later, en wie betaalt dat?”\n\nLet op de verborgen wachtrij (hidden queue): projecten die wachten op goedkeuring, een offerte of een engineer verliezen ook geld, maar niemand ziet die rij. Scherpe vraag voor elke investeringscommissie: “Als dit drie maanden later start, wat verliezen we dan, in euro’s per maand?”',
+      parts: [
+        {
+          id: 'cod',
+          title: 'Wat wachten kost',
+          teach: [
+            'Kosten van vertraging (cost of delay) is de waarde die je per tijdseenheid verliest zolang iets niet live is. Een persproject dat € 40k per maand gaat besparen, kost € 40k voor elke maand dat het wacht. Een portfolio van investeringsprojecten (capex: geld voor machines en gebouwen) heeft de besparingen meestal al in euro’s, dus je kunt echt geld gebruiken.\n\nDon Reinertsen, een schrijver over productontwikkeling, noemt dit het ene getal om te kwantificeren als je er maar één kwantificeert.',
+            'Het urgentieprofiel (urgency profile) laat zien hoe de kosten van vertraging in de tijd veranderen. Standaard: elke maand ongeveer dezelfde kosten. Vaste datum (fixed date): weinig kosten tot een deadline, dan ineens veel, zoals de productiestart van een klant of een nieuwe wettelijke eis. Spoed (expedite): nu meteen heel hoog, zoals een lijn die stilstaat.\n\nHet profiel bepaalt of “later” goedkoop of duur is.',
+          ],
+          why: [
+            'Wachten voelt gratis omdat er niets zichtbaars gebeurt. Maar elke maand dat een besparing niet loopt, is geld dat je nooit meer terugkrijgt.',
+            'De schade van wachten hangt af van wat er op het spel staat. Vóór een deadline kost een week niets, erna staat de hele klantafspraak of een boete op het spel.',
+          ],
+          simpler: [
+            'Denk aan een kapotte vriezer die nog niet vervangen is. Elke dag dat hij uit staat, bederft er eten. Dat bederf telt per dag, ook als niemand het ziet. Zo tellen kosten van vertraging per maand.',
+            'Denk aan het inleveren van een belastingaangifte. Een week eerder of later maakt niets uit, tot de deadline. Daarna volgt een boete. Zo werkt een vaste datum. Een lekkende kraan kost elke dag hetzelfde: dat is het standaardprofiel.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'cd3',
+          title: 'CD3: de volgorde bepalen',
+          teach: [
+            'CD3 is kosten van vertraging gedeeld door de duur. Het zet een wachtrij op volgorde als één team één klus tegelijk doet: hoogste eerst. Een project dat € 24k per maand bespaart en 3 maanden duurt, heeft CD3 = 24 ÷ 3 = 8.\n\nHet is een vuistregel die vaak wint van op gevoel kiezen, en je kunt de volgorde narekenen.',
+            'Waarom werkt het? Met één team wacht wat als tweede komt op wat als eerste komt, en mist het zolang zijn maandelijkse kosten van vertraging. Zijn de kosten per maand gelijk, dan gaat de kortste klus voor: dan wacht de ander het minst lang. Vergelijk het totaal per volgorde en kies de laagste.',
+          ],
+          why: [
+            'Een klus die snel af is, zet zijn besparing al aan het werk en laat de tweede maar kort wachten. Een lange klus vooraan laat de ander lang wachten voor niets extra’s.',
+            'De kosten van wachten tellen per maand en per project. Daarom is de vraag niet welke klus groter is, maar welke volgorde samen de minste maanden vertraging oplevert.',
+          ],
+          simpler: [
+            'Denk aan twee klanten bij één kassa met dezelfde haast. De ene heeft twee boodschappen, de andere veertig. Laat je de grote klant eerst, dan wacht de kleine zonder reden lang. De korte eerst kost samen de minste wachttijd.',
+            'Denk aan één loodgieter en twee lekken. Het grote lek kost een hele dag werk, het kleine een paar minuten. Begin bij het kleine: dat staat meteen stil en het grote lek wacht nauwelijks langer. Wat telt is hoeveel lekkage elk uur werk van de loodgieter stopt.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De investeringscommissie van een zuivelfabriek heeft één engineeringteam voor drie projecten.\n\nC, een nieuwe CIP-installatie (clean-in-place: automatisch reinigen van tanks en leidingen): bespaart € 25k per maand, duurt 4 maanden. D, energieterugwinning uit de koelers: € 15k per maand, 2 maanden. E, een inpaklijn voor een nieuwe klant: het contract start in maand 6, en elke maand daarna zonder lijn kost € 60k; duurt 3 maanden.',
+            ask: 'In welke volgorde zou jij ze doen, en waarom?',
+            reveal: 'E heeft een vaste datum: hij moet eind maand 6 klaar zijn, dus uiterlijk in maand 4 starten. CD3 voor de andere twee: D 15 ÷ 2 = 7,5, C 25 ÷ 4 = 6,25.\n\nVolgorde D, E, C: D klaar in maand 2, E in maand 5 (op tijd), C wacht 5 maanden: 5 × 25 = € 125k. Volgorde C, E, D: E is een maand te laat (€ 60k) en D wacht 7 maanden (€ 105k): € 165k. Volgorde E, D, C: D wacht 3 maanden (€ 45k), C wacht 5 (€ 125k): € 170k. Dus D, E, C, en je laat de commissie alle drie de totalen zien.',
+          },
+          ask: ['r0', 'r2', 'c1'],
+        },
+        {
+          id: 'limits',
+          title: 'Grenzen van CD3',
+          teach: [
+            'Schattingen zijn grof. Joshua Arnold, een adviseur die hier veel over schreef, stelt dat in de meeste portfolio’s een paar projecten het grootste deel van de kosten van vertraging dragen. De orde van grootte telt dus meer dan de decimalen. CD3 is om te ordenen, niet om te beslissen of iets het doen waard is.\n\nHet past ook niet als verschillende mensen werk parallel doen. Een project met een vaste datum heeft een uiterste startdatum nodig, niet alleen een plek in de rij.',
+            'De mensenkant: een eurobedrag op wachten verschuift de discussie van “mijn project is strategisch” naar “wat kost een maand later, en wie betaalt dat?”\n\nLet op de verborgen wachtrij (hidden queue): projecten die wachten op goedkeuring, een offerte of een engineer verliezen ook geld, maar niemand ziet die rij. Scherpe vraag voor elke investeringscommissie: “Als dit drie maanden later start, wat verliezen we dan, in euro’s per maand?”',
+          ],
+          why: [
+            'CD3 deelt door de duur en vergelijkt de besparing niet met wat het project kost. Een klein, goedkoop project kan dus hoog scoren zonder de moeite waard te zijn.',
+            'Een getal in euro’s is lastiger te ontlopen dan een woord als “strategisch”. Wie wil dat zijn project vooraan staat, moet nu de schade van wachten onderbouwen.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje dat je op haast hebt gezet. Het zegt wat je eerst haalt, niet of je de spullen überhaupt nodig hebt. Of iets de moeite waard is, beslis je eerder, aan de hand van kosten en opbrengst.',
+            'Denk aan een file waarvan je alleen de kop ziet. Auto’s staan ook verderop stil, maar niemand telt ze. Zo kosten projecten die op een handtekening wachten geld terwijl niemand die rij ziet. Tel de wachtrij mee en je ziet wat wachten kost.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De investeringscommissie van een zuivelfabriek heeft één engineeringteam voor drie projecten.\n\nC, een nieuwe CIP-installatie (clean-in-place: automatisch reinigen van tanks en leidingen): bespaart € 25k per maand, duurt 4 maanden. D, energieterugwinning uit de koelers: € 15k per maand, 2 maanden. E, een inpaklijn voor een nieuwe klant: het contract start in maand 6, en elke maand daarna zonder lijn kost € 60k; duurt 3 maanden.',
-        ask: 'In welke volgorde zou jij ze doen, en waarom?',
-        reveal: 'E heeft een vaste datum: uiterlijk in maand 3 starten. CD3 voor de andere twee: D 15 ÷ 2 = 7,5, C 25 ÷ 4 = 6,25.\n\nVolgorde D, E, C: D klaar in maand 2, E in maand 5 (op tijd), C wacht 5 maanden: 5 × 25 = € 125k. Volgorde C, E, D: E is een maand te laat (€ 60k) en D wacht 7 maanden (€ 105k): € 165k. Volgorde E, D, C: D wacht 3 maanden (€ 45k), C wacht 5 (€ 125k): € 170k. Dus D, E, C, en je laat de commissie alle drie de totalen zien.',
-      },
       said: 'Wat je hoort in investeringsoverleggen: “Het ligt al een jaar te wachten, dan maakt een kwartaal meer ook niet uit.”',
       recall: [
         {
@@ -559,6 +996,21 @@ export default {
           options: ['Beslissen of een project het doen waard is', 'Een wachtrij met klaar werk voor één team ordenen', 'Projecten met besparingen in euro’s vergelijken', 'De prijs van wachten zichtbaar maken in een overleg'],
           answer: 'Beslissen of een project het doen waard is',
           why: 'CD3 ordent werk dat al de moeite waard is; óf je het doet is een vraag voor de businesscase.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een investeringscommissie ziet vier projecten. Welke hebben een vaste datum als urgentieprofiel? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een energiebesparing die per maand ongeveer evenveel oplevert', 'Een inpaklijn die klaar moet zijn voor de productiestart van een nieuwe klant', 'Een lijn die stilstaat en nu meteen weer moet draaien', 'Een systeemwijziging door een nieuwe wettelijke eis met een deadline'],
+          answers: ['Een inpaklijn die klaar moet zijn voor de productiestart van een nieuwe klant', 'Een systeemwijziging door een nieuwe wettelijke eis met een deadline'],
+          why: 'Bij een vaste datum zijn de kosten laag tot een deadline en daarna ineens hoog, zoals bij een klantstart of een wettelijke eis. Een gelijkmatige besparing is standaard en een stilstaande lijn is spoed.',
+        },
+        {
+          q: 'Je moet twee projecten voor één team in volgorde zetten. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Bepaal per project de kosten van vertraging per maand', 'Deel die kosten door de duur in maanden (CD3)', 'Bereken het totaal aan wachtkosten voor elke volgorde', 'Kies de volgorde met het laagste totaal'],
+          why: 'Eerst de kosten per maand, dan CD3 om een volgorde voor te stellen, dan reken je de totalen per volgorde na en kies je de laagste.',
         },
       ],
       situation: {
@@ -604,19 +1056,65 @@ export default {
           why: 'Stilstaande projecten kosten nog steeds overlegtijd, rapportage en aandacht, en laten de lijst lijken op werk dat gaat gebeuren.',
         },
       ],
-      teach: [
-        'De Standard for Portfolio Management van PMI definieert een portfolio als projecten, programma’s en operationeel werk die als groep gestuurd worden om strategische doelen te halen. Portfoliomanagement stelt drie vragen: doen we de juiste projecten, in de juiste mix, en zijn ze het nog waard?\n\nRangschikken op waarde per schaarse dag of op kosten van vertraging beantwoordt maar een deel daarvan. Deze les gaat over de mix en het opschonen.',
-        'Haal elk verplicht project (mandatory project) er bovenaf voordat je rangschikt: veiligheid, wettelijke eisen, een vergunning houden. Zo’n project gebruikt capaciteit, wat zijn score ook is.\n\nMaar zet vraagtekens bij het etiket. “Verplicht” is een populaire manier om voor te dringen. Vraag: welke wet of klanteis, per wanneer, en wat is de kleinste scope die eraan voldoet? Vaak blijkt het verplichte deel veel kleiner dan wat er gevraagd werd.',
-        'Strategische potjes (strategic buckets) verdelen de capaciteit vooraf over soorten werk, bijvoorbeeld 50% draaien (de fabriek laten draaien: vervangingen, onderhoud), 30% verbeteren (kosten en kwaliteit) en 20% groeien (nieuwe producten, nieuwe markten). Je rangschikt binnen elk potje.\n\nRobert Cooper raadt dit aan zodat veel kleine, veilige projecten de strategische niet verdringen. De verdeling is een jaarlijkse managementkeuze, geen formule. De capacity allocation van SAFe, een van de guardrails van Lean budgets in pm.scaled, werkt met hetzelfde idee.',
-        'Houd elk kwartaal een portfolioreview: is elk lopend project nog in lijn met de strategie, nog de moeite waard, nog haalbaar? Stop zombieprojecten (zombie projects): officieel nog in leven, maar ze bewegen niet of hebben geen realistische businesscase meer. Signalen: drie maanden geen voortgang, geen sponsor te zien, een team dat “wacht op” iets.\n\nElke stop maakt capaciteit vrij. Een portfolio-Kanban met een limiet op het aantal actieve initiatieven, zoals in pm.scaled, maakt dit zichtbaar.',
-        'Waar experts over twisten: balansplaatjes, zoals bellen van risico tegen waarde, zien er netjes uit, maar de echte gevechten zijn politiek. Een directie die nooit iets stopt, heeft geen portfoliomanagement, alleen een lijst.\n\nZo zie je dat het werkt: elk kwartaal een kortere lijst, en managers die zelf voorstellen hun project te stoppen. Scherpe vraag bij elke review: “Als we hier nog niet aan begonnen waren, zouden we er vandaag aan beginnen?”',
+      parts: [
+        {
+          id: 'mandatory',
+          title: 'Portfolio en verplicht werk',
+          teach: [
+            'Portfoliomanagement (portfolio management) is de projecten, programma’s en gewone operationele taken van een organisatie sturen als één groep, om de strategie te halen. Het stelt drie vragen: doen we de juiste projecten, in de juiste mix, en zijn ze het nog waard?\n\nEen rangorde beantwoordt maar een deel daarvan. Deze les gaat over de mix en over het opschonen.',
+            'Haal elk verplicht project (mandatory project) eruit voordat je rangschikt: veiligheid, wettelijke eisen, een vergunning houden. Zo’n project gebruikt capaciteit, wat zijn score ook is.\n\nMaar zet vraagtekens bij het etiket. “Verplicht” is een populaire manier om voor te dringen. Vraag: welke wet of klanteis, per wanneer, en wat is de kleinste scope die eraan voldoet? Vaak blijkt het verplichte deel veel kleiner dan wat er gevraagd werd.',
+          ],
+          why: [
+            'Een lijst met losse beslissingen mist het geheel. Projecten die elk goed lijken, kunnen samen de verkeerde mix vormen of capaciteit opeten voor werk dat niet meer telt.',
+            'Een project dat moet, valt niet te kiezen: het gebeurt toch. Het meenemen in de rangschikking verdringt je echte keuzes, terwijl alleen de omvang nog te sturen is.',
+          ],
+          simpler: [
+            'Denk aan een boekenkast. Elk boek is op zich goed, maar je kijkt ook naar het geheel: te veel kookboeken, geen woordenboek, en een paar boeken die je nooit meer openslaat. Ruim op en vul aan.',
+            'Denk aan de huur en de verzekering in je maandbudget. Die betaal je altijd eerst, hoe gezellig de rest ook is. Alleen over de rest kun je kiezen. Maar controleer wel of je verzekering echt zo duur moet zijn.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'buckets',
+          title: 'Strategische potjes',
+          teach: [
+            'Strategische potjes (strategic buckets) verdelen de capaciteit of het geld vooraf over soorten werk, bijvoorbeeld 50% draaien (de fabriek laten draaien: vervangingen, onderhoud), 30% verbeteren (kosten en kwaliteit) en 20% groeien (nieuwe producten, nieuwe markten). Je rangschikt binnen elk potje.\n\nRobert Cooper, een onderzoeker naar productontwikkeling, raadt dit aan zodat veel kleine, veilige projecten de strategische niet verdringen.',
+            'De verdeling is een jaarlijkse managementkeuze, geen formule. Eerst haal je het verplichte deel eraf, daarna verdeel je de rest. Heeft een fabriek € 2,0 miljoen en kost het verplichte deel € 0,4 miljoen, dan verdeel je € 1,6 miljoen: bij 50% draaien is dat € 800k.',
+          ],
+          why: [
+            'Veilige projecten hebben een betrouwbare, snelle opbrengst en winnen elke rangschikking. Zonder vaste verdeling blijft er niets over voor werk met een grote, maar onzekere winst.',
+            'Het verplichte deel valt niet te kiezen en komt dus altijd eerst. Wat overblijft is wat de directie echt kan sturen, dus alleen daarover maak je de verdeling.',
+          ],
+          simpler: [
+            'Denk aan een gezinsbudget met potjes voor boodschappen, sparen en uitjes. Zonder potjes gaat alles naar de boodschappen en blijft er nooit iets over voor dat ene uitje. De potjes beschermen wat belangrijk maar niet dringend is.',
+            'Denk aan een taart waar eerst de belasting af gaat. Wat overblijft, snij je in stukken voor draaien, verbeteren en groeien. Wie de stukken verdeelt over de hele taart, belasting inbegrepen, rekent zich rijk.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'zombies',
+          title: 'Opschonen: zombieprojecten',
+          teach: [
+            'Houd elk kwartaal een portfolioreview (portfolio review): is elk lopend project nog in lijn met de strategie, nog de moeite waard, nog haalbaar? Stop zombieprojecten (zombie projects): officieel nog in leven, maar ze bewegen niet of hebben geen realistische businesscase meer. Signalen: drie maanden geen voortgang, geen sponsor te zien, een team dat “wacht op” iets.\n\nElke stop maakt capaciteit vrij.',
+            'De beste toets: “Als we hier nog niet aan begonnen waren, zouden we er vandaag aan beginnen?” Die vraag negeert het geld dat al is uitgegeven, want dat krijg je toch niet terug. Een directie die nooit iets stopt, heeft geen portfoliomanagement, alleen een lijst.',
+          ],
+          why: [
+            'Projecten sterven niet vanzelf: niemand stopt iets wat een eigenaar en een budget heeft. Zonder vast moment om te kijken blijft het door leven, en eet het aandacht en mensen.',
+            'Geld dat al is uitgegeven krijg je niet terug, hoe het project ook verdergaat. Alleen wat nog moet komen en wat het oplevert is nog te beïnvloeden, dus alleen dat telt.',
+          ],
+          simpler: [
+            'Denk aan een kast vol spullen die je nooit gebruikt. Ze zijn niet kapot, maar nemen plek in. Kijk je er elk kwartaal naar met de vraag of je ze nog zou kopen, dan komt er ruimte vrij voor wat je wél nodig hebt.',
+            'Denk aan een film die je na een uur saai vindt. De kaartjes zijn al betaald. Blijf je zitten omdat je betaald hebt, dan verlies je ook nog je avond. Je vraagt beter: zou ik nu nog kaartjes kopen?',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een metaalbedrijf heeft voor volgend jaar € 3,0 miljoen aan capex en 18 projecten op de lijst. Twee heten verplicht: brandveiligheid (€ 400k, waarvan een inspectierapport € 250k dit jaar eist) en een emissiefilter (€ 250k, wettelijke deadline volgend najaar).\n\nVijf projecten laten al meer dan drie maanden geen voortgang zien. Eén ervan, een nieuwe magazijnindeling, verloor zijn sponsor toen de logistiek manager vertrok. Op de lijst staan twaalf vervangingsprojecten en maar één dat op nieuwe producten gericht is.',
+            ask: 'Wat zou jij voorstellen voor de jaarlijkse portfolioreview?',
+            reveal: 'Eerst het verplichte deel: € 250k brandveiligheid plus € 250k filter is € 500k; de overige € 150k brandveiligheid concurreert zoals elk ander project. Van de € 2,5 miljoen die overblijft, stel je potjes voor, bijvoorbeeld 50% draaien (€ 1,25 miljoen), 30% verbeteren (€ 750k), 20% groeien (€ 500k), en laat je het MT de verdeling kiezen.\n\nNeem de vijf stilstaande projecten een voor een door met de vraag “zouden we er vandaag aan beginnen?” en stop in elk geval de magazijnindeling, tenzij iemand hem oppakt. Rangschik binnen elk potje en beperk hoeveel er tegelijk lopen.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een metaalbedrijf heeft voor volgend jaar € 3,0 miljoen aan capex en 18 projecten op de lijst. Twee heten verplicht: brandveiligheid (€ 400k, waarvan een inspectierapport € 250k dit jaar eist) en een emissiefilter (€ 250k, wettelijke deadline volgend najaar).\n\nVijf projecten laten al meer dan drie maanden geen voortgang zien. Eén ervan, een nieuwe magazijnindeling, verloor zijn sponsor toen de logistiek manager vertrok. Op de lijst staan twaalf vervangingsprojecten en maar één dat op nieuwe producten gericht is.',
-        ask: 'Wat zou jij voorstellen voor de jaarlijkse portfolioreview?',
-        reveal: 'Eerst het verplichte deel: € 250k brandveiligheid plus € 250k filter is € 500k; de overige € 150k brandveiligheid concurreert zoals elk ander project. Van de € 2,5 miljoen die overblijft, stel je potjes voor, bijvoorbeeld 50% draaien (€ 1,25 miljoen), 30% verbeteren (€ 750k), 20% groeien (€ 500k), en laat je het MT de verdeling kiezen.\n\nNeem de vijf stilstaande projecten een voor een door met de vraag “zouden we er vandaag aan beginnen?” en stop in elk geval de magazijnindeling, tenzij iemand hem oppakt. Rangschik binnen elk potje en beperk hoeveel er tegelijk lopen.',
-      },
       said: 'Wat je hoort bij portfolioreviews: “We kunnen nu niet stoppen, we hebben er al zoveel in gestoken.”',
       recall: [
         {
@@ -644,6 +1142,21 @@ export default {
           options: ['Hoeveel hebben we er tot nu toe in totaal aan uitgegeven?', 'Wie sponsort het nu, en hoe vaak komt de stuurgroep nog bijeen?', 'Staat het dit jaar nog op de slide met de strategie?', 'Waren we nog niet begonnen, zouden we het vandaag starten?'],
           answer: 'Waren we nog niet begonnen, zouden we het vandaag starten?',
           why: 'Die vraag negeert geld dat al weg is en toetst of het project nu zijn plek verdient.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een metaalbedrijf maakt zijn capexlijst op. Welke projecten haal je er als verplicht bovenaf, voordat je rangschikt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een energiebesparing waar de directie een voorkeur voor heeft', 'Een emissiefilter met een wettelijke deadline volgend jaar', 'Een project dat de sponsor verplicht noemt zonder wet of klanteis', 'Een vergunning die verloopt als het werk niet gebeurt'],
+          answers: ['Een emissiefilter met een wettelijke deadline volgend jaar', 'Een vergunning die verloopt als het werk niet gebeurt'],
+          why: 'Verplicht is wat moet om veiligheid, wetgeving of een vergunning te houden. Een voorkeur van de directie of een etiket van de sponsor zonder wet of klanteis is dat niet: daar vraag je naar de kleinste scope en rangschik je gewoon mee.',
+        },
+        {
+          q: 'Je bereidt een kwartaalreview voor. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Bekijk elk lopend project: nog in lijn met de strategie en haalbaar?', 'Stel de vraag: zouden we er vandaag aan beginnen?', 'Stop de zombieprojecten die daar niet tegen kunnen', 'Zet de vrijgekomen capaciteit in voor wat wacht'],
+          why: 'Eerst kijk je naar elk project, dan toets je ze met de vraag of je er vandaag aan zou beginnen, dan stop je wat niet standhoudt, en pas dan komt er capaciteit vrij voor het werk dat wacht.',
         },
       ],
       situation: {
@@ -691,17 +1204,71 @@ export default {
           why: 'Groepen praten in plaats van beslissen als beslisbevoegdheden nooit expliciet zijn gemaakt.',
         },
       ],
-      teach: [
-        'Governance is het geheel van afspraken over wie wat beslist, vooraf vastgelegd. Leg beslisbevoegdheden vast voor scope, budget, planning en mensen.\n\nBijvoorbeeld: de projectleider beslist binnen 10% op budget en twee weken op planning; daarbuiten beslist de stuurgroep; boven 20%, of bij alles wat de strategie raakt, beslist de directie. Eén A4, afgetekend door de sponsor. Die marges zijn toleranties; PRINCE2, een veelgebruikte projectmethode, noemt dit management by exception: sturen op uitzonderingen.',
-        'Een stuurgroep die beslist heeft vijf tot zeven mensen, die elk hun afdeling kunnen committeren.\n\nOp de agenda staan besluiten, geen updates. De stukken gaan drie dagen vooraf rond. De notulen zijn een besluitenlijst: wat is besloten, door wie, wanneer klaar.\n\nStaat er geen besluit op de agenda, zeg het overleg dan af en stuur een mail. De valkuil die je het vaakst ziet: een statusupdate van 15 slides, een goede discussie, en “laten we dit offline oppakken”, oftewel: niemand beslist.',
-        'Escalatie betekent een probleem doorgeven aan het niveau dat erover mag beslissen. Escalatielijnen leggen vooraf vast wat omhoog gaat, hoe snel en naar wie. Een goede regel: escaleer als een tolerantie overschreden is, of binnen twee weken overschreden wordt, en kom met opties en een advies.\n\nEscaleren is geen falen; het is het systeem dat werkt. Te laat escaleren, dát is het falen.',
-        'De mensenkant: een lid dat nooit beslist, mist vaak mandaat: de bevoegdheid, van zijn eigen baas, om zijn afdeling ergens aan te binden. Vraag het hem onder vier ogen: “Als dit straks op tafel komt, kun jij dan voor je afdeling beslissen, of moet je eerst terug?” Help hem dan aan dat mandaat, of nodig degene uit die het wel heeft.',
-        'Experts twisten over omvang en vorm. Grote groepen voelen inclusief maar beslissen zelden. Een RACI-schema (wie is Responsible, Accountable, Consulted en Informed) helpt, maar een schema dat niemand leest verandert niks.\n\nZo zie je dat governance werkt: korte overleggen, besluiten in het eerste halfuur, en projectleiders die zonder te vragen weten wat ze zelf mogen beslissen. De scherpe vraag om elke stuurgroep mee te openen: “Welke besluiten hebben we vandaag van deze groep nodig?”',
+      parts: [
+        {
+          id: 'authority',
+          title: 'Wie beslist wat',
+          teach: [
+            'Governance is het geheel van afspraken over wie wat beslist, vooraf vastgelegd. Leg beslisbevoegdheden (decision rights) vast voor scope, budget, planning en mensen. Bijvoorbeeld: de projectleider beslist binnen 10% op budget en twee weken op planning; daarbuiten beslist de stuurgroep (de managers die het project bewaken); boven 20%, of bij alles wat de strategie raakt, beslist de directie.\n\nZet dat op één A4, afgetekend door de sponsor. Zo’n marge is een tolerantie (tolerance).',
+          ],
+          why: [
+            'Zonder vooraf afgesproken grenzen weet niemand of hij mag beslissen. Dan wacht iedereen op iedereen, of beslist iemand te veel zonder het te melden.',
+          ],
+          simpler: [
+            'Denk aan een zakgeldafspraak thuis. Tot een bedrag mag je zelf kopen, daarboven overleg je met een ouder. Door die grens vooraf weet iedereen wat mag, en hoef je niet bij elke aankoop te vragen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'meeting',
+          title: 'Een stuurgroep die beslist',
+          teach: [
+            'Een stuurgroep die beslist heeft vijf tot zeven mensen, die elk hun afdeling kunnen committeren. Op de agenda staan besluiten, geen updates, en de stukken gaan drie dagen vooraf rond. De notulen zijn een besluitenlijst (decision log): wat is besloten, door wie, wanneer klaar.\n\nStaat er geen besluit op de agenda, zeg het overleg dan af en stuur een mail. De vaakst geziene valkuil: een statusupdate van 15 slides, een goede discussie, en “laten we dit offline oppakken”: niemand beslist.',
+          ],
+          why: [
+            'Een besluit is pas een besluit als iemand weet dat het is genomen en wie het uitvoert. Een discussie zonder eigenaar en datum verdampt na het overleg, en dan begint het opnieuw.',
+          ],
+          simpler: [
+            'Denk aan een gezinsberaad over de vakantie. Als er geen keuze op tafel ligt en iedereen alleen vertelt wat hij leuk vindt, ga je zonder plan naar huis. Eindig je met een lijstje van waar, wanneer en wie boekt, dan gaat het door.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'escalate',
+          title: 'Escaleren',
+          teach: [
+            'Escalatie (escalation) betekent een probleem doorgeven aan het niveau dat erover mag beslissen. Escalatielijnen leggen vooraf vast wat omhoog gaat, hoe snel en naar wie. Een goede regel: escaleer als een tolerantie overschreden is, of binnen twee weken overschreden wordt, en kom met opties en een advies.\n\nEscaleren is geen falen; het is het systeem dat werkt. Te laat escaleren, dát is het falen.',
+          ],
+          why: [
+            'Wie vroeg meldt dat de grens in zicht is, laat het hogere niveau nog keuzes. Wie wacht tot het misgegaan is, kan alleen nog de schade melden.',
+          ],
+          simpler: [
+            'Denk aan een rookmelder die afgaat bij rook, niet pas bij vlammen. Bij rook kun je nog iets doen. Wie wacht tot het hele huis brandt, kan alleen nog de brandweer bellen. Escaleer dus als de grens dichtbij komt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'mandate',
+          title: 'Mandaat en de mensenkant',
+          teach: [
+            'De mensenkant: een lid dat nooit beslist, mist vaak mandaat (mandate): de bevoegdheid, van zijn eigen baas, om zijn afdeling ergens aan te binden. Vraag het hem onder vier ogen: “Als dit straks op tafel komt, kun jij dan voor je afdeling beslissen, of moet je eerst terug?” Help hem dan aan dat mandaat, of nodig degene uit die het wel heeft.',
+            'Een RACI-schema (wie is Responsible, Accountable, Consulted en Informed: wie voert uit, wie is eindverantwoordelijk, wie wordt geraadpleegd en wie wordt op de hoogte gehouden) helpt, maar een schema dat niemand leest verandert niks. Zo zie je dat governance werkt: korte overleggen, besluiten in het eerste halfuur, en projectleiders die weten wat ze zelf mogen beslissen. Open elke stuurgroep met: “Welke besluiten hebben we vandaag van deze groep nodig?”',
+          ],
+          why: [
+            'Een lid zegt pas ja als zijn eigen baas het achteraf niet terugdraait. Zonder dat mandaat blijft hij voorzichtig en gaat het besluit terug naar zijn afdeling.',
+            'Een schema op papier verandert gedrag alleen als mensen het gebruiken. Wat telt is of iedereen in het overleg ook echt weet wat hij mag.',
+          ],
+          simpler: [
+            'Denk aan een winkelmedewerker die een korting moet goedkeuren. Heeft hij van zijn manager de ruimte, dan zegt hij ja. Heeft hij die niet, dan zegt hij: ik vraag het even. Het ligt niet aan hem, maar aan wat hij mag.',
+            'Denk aan de spelregels op het bord van een gezelschapsspel. Ze helpen alleen als iedereen ze kent en ernaar kijkt. Een mooie regeldoos in de kast verandert niets aan wie er mag gooien.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'De stuurgroep van een netbeheerder heeft elf leden. Al twee maanden schuift hij drie besluiten voor zich uit: 18% overschrijding op de aannemerskosten, of de tweede regio dit jaar in scope is, en wie de twee planners levert. Elk overleg heeft een statusupdate van 15 slides en eindigt met “laten we dit offline oppakken”. De sponsor vraagt Vantage wat er aan de hand is.\n\nWat je doet: je zegt het de sponsor eerlijk, “Deze groep beslist niet, omdat niemand weet wie wat mag beslissen.” Je stelt een tabel met beslisbevoegdheden en toleranties op één A4 voor, en brengt de groep terug naar zes stemhebbende leden; de rest wordt adviseur. Je bouwt de volgende agenda op rond de drie besluiten, elk met opties, kosten en een advies, drie dagen vooraf verstuurd. Je spreekt de twee leden die eerder blokkeerden vooraf en vraagt of ze mandaat hebben. Je opent het overleg met: “Vandaag hebben we drie besluiten nodig.” En je legt ze vast, met eigenaren en datums.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De stuurgroep van een netbeheerder heeft elf leden. Al twee maanden schuift hij drie besluiten voor zich uit: 18% overschrijding op de aannemerskosten, of de tweede regio dit jaar in scope is, en wie de twee planners levert. Elk overleg heeft een statusupdate van 15 slides en eindigt met “laten we dit offline oppakken”. De sponsor vraagt Vantage wat er aan de hand is.\n\nWat je doet: je zegt het de sponsor eerlijk, “Deze groep beslist niet, omdat niemand weet wie wat mag beslissen.” Je stelt een tabel met beslisbevoegdheden en toleranties op één A4 voor, en brengt de groep terug naar zes stemhebbende leden; de rest wordt adviseur. Je bouwt de volgende agenda op rond de drie besluiten, elk met opties, kosten en een advies, drie dagen vooraf verstuurd. Je spreekt de twee leden die eerder blokkeerden vooraf en vraagt of ze mandaat hebben. Je opent het overleg met: “Vandaag hebben we drie besluiten nodig.” En je legt ze vast, met eigenaren en datums.',
-      },
       said: 'Wat je hoort in projecten: “Goede discussie. Laten we dit offline oppakken.”',
       recall: [
         {
@@ -727,6 +1294,21 @@ export default {
           options: ['Hij is niet geïnteresseerd', 'De stukken komen te laat en zijn te onduidelijk', 'Hij is het stilletjes niet eens met het projectdoel', 'Hij mist mandaat van zijn eigen baas'],
           answer: 'Hij mist mandaat van zijn eigen baas',
           why: 'Wie zijn afdeling niet kan committeren, ontloopt besluiten; los het mandaat op, niet de persoon.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een stuurgroep van elf mensen schuift al maanden besluiten voor zich uit. Wat helpt om hem te laten beslissen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een statusupdate van vijftien slides aan het begin', 'Terug naar vijf tot zeven leden die hun afdeling kunnen committeren', 'Stukken drie dagen vooraf rondsturen', 'De notulen als woordelijk verslag van de discussie', 'Een agenda met besluiten in plaats van updates'],
+          answers: ['Terug naar vijf tot zeven leden die hun afdeling kunnen committeren', 'Stukken drie dagen vooraf rondsturen', 'Een agenda met besluiten in plaats van updates'],
+          why: 'Een kleine groep met mandaat, vooraf gelezen stukken en een agenda met besluiten maken beslissen mogelijk. Een lange update en een woordelijk verslag houden de discussie in leven zonder dat iemand iets besluit.',
+        },
+        {
+          q: 'Een nieuwe projectleider vraagt je wat de belangrijkste woorden in governance betekenen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [['Beslisbevoegdheid', 'Vooraf afgesproken wie wat mag beslissen'], ['Tolerantie', 'De marge waarbinnen de projectleider zelf beslist'], ['Escalatie', 'Een probleem doorgeven aan het niveau dat erover mag beslissen'], ['Mandaat', 'De bevoegdheid van je eigen baas om je afdeling ergens aan te binden']],
+          why: 'Beslisbevoegdheden en toleranties leggen vast wie waarover gaat en tot welke marge. Escalatie is het doorgeven aan een hoger niveau, en mandaat de ruimte die iemand van zijn eigen baas krijgt.',
         },
       ],
       situation: {
@@ -773,17 +1355,74 @@ export default {
           why: 'De case is gezond en één punt staat open, dus je keurt goed met een voorwaarde en een datum, in plaats van te stoppen of het te negeren.',
         },
       ],
-      teach: [
-        'Een stage gate knipt een project op in fasen met een beslismoment ertussen, waar de poortwachters (gatekeepers) beslissen of er geld en mensen naar de volgende fase gaan. Robert Cooper ontwikkelde Stage-Gate in de jaren 80 voor productontwikkeling; de meeste fabrikanten gebruiken een versie ervan voor capex, investeringsuitgaven (capital expenditure): geld voor bezittingen die jaren meegaan, zoals machines en gebouwen.\n\npm.scaled laat gates in combinatie met agile zien bij productontwikkeling. Hier gaat het om investeringsbesluiten.',
-        'Bij elke gate zijn er vier uitkomsten: go (de volgende fase financieren), kill (stoppen), hold (goed, maar nu geen geld of mensen) en recycle (een deel van de fase overdoen). Veel bedrijven kennen ook een voorwaardelijke go.\n\nDe gatecriteria liggen vooraf vast: knock-outeisen (must-meet) die een project eruit gooien (veiligheid, wetgeving, strategische fit) en wenseisen (should-meet) die gescoord worden (waarde, risico, terugverdientijd). Typische capexgates: idee, haalbaarheid, businesscase en goedkeuring, uitvoering, review na de opstart.',
-        'De goedkeuringsbevoegdheid (approval authority) legt vast wie hoeveel mag goedkeuren. Bijvoorbeeld: de plantmanager tot € 50k, het vestigingsmanagement tot € 250k, de groepsdirectie daarboven. De directie keurt goed bij de hoofdgate; daarna stuurt de fabriek binnen toleranties.\n\nLet op salamitactiek (salami slicing): één investering van € 400k opknippen in acht aanvragen van € 50k om onder iemands grens te blijven.',
-        'Gates falen als ze nooit stoppen. Alles krijgt een go, de pijplijn loopt vol, en de gate wordt een stempel. Een gezonde trechter wordt smaller: meer ideeën bij de eerste gate dan projecten bij de goedkeuringsgate.\n\nHet uitgewerkte voorbeeld hieronder laat een gatebesluit zien met de terugverdientijd, de investering gedeeld door de jaarlijkse besparing, tegen de norm van de fabriek: de terugverdientijd die het bedrijf maximaal accepteert.',
-        'De mensenkant: projectleiders beleven een gate als een examen. Publiceer de criteria en een gatechecklist vooraf, zodat er geen verrassingen zijn. Poortwachters moeten de mensen zijn die over het geld en de mensen gaan; anders maakt een go niks vrij.\n\nZo hoor je dat gates zwak zijn: “het is al besteld, we hebben alleen de handtekening nodig.” Scherpe vraag bij elke gate: “Wat zou ons hier laten zeggen: stoppen?”',
+      parts: [
+        {
+          id: 'stagegate',
+          title: 'Wat is een stage gate',
+          teach: [
+            'Een stage gate knipt een project op in fasen met een beslismoment ertussen. Bij elk beslismoment, de gate, beslissen de poortwachters (gatekeepers) of er geld en mensen naar de volgende fase gaan. De meeste fabrikanten gebruiken dit voor capex, investeringsuitgaven (capital expenditure): geld voor bezittingen die jaren meegaan, zoals machines en gebouwen.\n\nTypische gates: idee, haalbaarheid, businesscase en goedkeuring, uitvoering, review na de opstart.',
+            'Bij elke gate zijn er vier uitkomsten: go (de volgende fase financieren), kill (stoppen), hold (goed, maar nu geen geld of mensen) en recycle (een deel van de fase overdoen). Veel bedrijven kennen ook een voorwaardelijke go: verder zodra aan één voorwaarde voldaan is, vóór een vaste datum.',
+          ],
+          why: [
+            'Geld uitgeven in fasen houdt de schade klein als blijkt dat het niet klopt. Bij elk beslismoment weet je meer dan bij het vorige, dus de beslissing wordt beter dan één grote gok vooraf.',
+            'Ja of nee dwingt tot een slecht besluit als de zaak half klaar is. Vier uitkomsten laten het besluit passen bij wat er echt aan de hand is.',
+          ],
+          simpler: [
+            'Denk aan een verbouwing met vergunning in stappen: eerst het ontwerp goedkeuren, dan pas de fundering, dan de muren. Valt het ontwerp tegen, dan staat er nog geen huis. Elke stap is een gate.',
+            'Denk aan een verkeerslicht met meer standen dan groen en rood. Groen is go, rood is kill, een wachtstrook is hold en omkeren is recycle. Met alleen groen en rood moet je goede projecten stoppen of slechte laten rijden.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'authority',
+          title: 'Goedkeuringsbevoegdheid',
+          teach: [
+            'De goedkeuringsbevoegdheid (approval authority) legt vast wie hoeveel mag goedkeuren. Bijvoorbeeld: de plantmanager tot € 50k, het vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Het hoogste niveau keurt goed bij de hoofdgate; daarna stuurt de fabriek binnen toleranties.\n\nLet op salamitactiek (salami slicing): één investering van € 400k opknippen in acht aanvragen van € 50k om onder iemands grens te blijven.',
+          ],
+          why: [
+            'Hoe hoger het bedrag, hoe meer schade een fout kan doen, dus hoe hoger het niveau dat meekijkt. Wie de grens omzeilt, haalt dat tweede paar ogen weg.',
+          ],
+          simpler: [
+            'Denk aan een bankpas met een limiet. Kleine bedragen pin je zelf, grotere moet je bevestigen. Wie een grote aankoop in tien kleine pinbetalingen knipt, omzeilt die controle.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'criteria',
+          title: 'Criteria en de trechter',
+          teach: [
+            'Gatecriteria (gate criteria) liggen vooraf vast. Knock-outeisen (must-meet) gooien een project eruit als ze niet gehaald worden: veiligheid, wetgeving, strategische fit. Wenseisen (should-meet) worden gescoord: waarde, risico, terugverdientijd.\n\nTerugverdientijd (payback) is de investering gedeeld door de jaarlijkse besparing. Kost een robot € 200k en bespaart hij € 100k per jaar, dan is dat 2 jaar. Het bedrijf stelt een norm: de terugverdientijd die het maximaal accepteert.',
+            'Gates falen als ze nooit stoppen. Alles krijgt een go, de pijplijn loopt vol, en de gate wordt een stempel. Een gezonde trechter wordt smaller: meer ideeën bij de eerste gate dan projecten bij de goedkeuringsgate.',
+          ],
+          why: [
+            'Criteria die vooraf vastliggen laten de beslissing over het project gaan, niet over wie ervoor pleit. Een eis die je achteraf kiest, past altijd bij wat je toevallig wilde.',
+            'Zodra niemand een nee verwacht, brengt iedereen ook zijn zwakste voorstellen mee. Dan filtert de gate niets meer en wordt het een formaliteit.',
+          ],
+          simpler: [
+            'Denk aan het kopen van een huis. Eerst zijn er eisen waar het niet zonder kan, zoals een dak dat niet lekt. Daarna kijk je naar wat leuk is, zoals de keuken. De terugverdientijd is hoe lang je erover doet om de kosten eruit te halen.',
+            'Denk aan een portier bij een feest waar iedereen binnenkomt. Dan is hij overbodig en wordt het binnen te vol. Een goede portier laat minder mensen binnen dan er buiten staan.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'people',
+          title: 'Poortwachters en de mensenkant',
+          teach: [
+            'De mensenkant: projectleiders beleven een gate als een examen. Publiceer de criteria en een gatechecklist vooraf, zodat er geen verrassingen zijn. Poortwachters moeten de mensen zijn die over het geld en de mensen gaan; anders maakt een go niks vrij.\n\nZo hoor je dat gates zwak zijn: “het is al besteld, we hebben alleen de handtekening nodig.” Scherpe vraag bij elke gate: “Wat zou ons hier laten zeggen: stoppen?”',
+          ],
+          why: [
+            'Een go van iemand die geen geld of mensen kan toezeggen, is een mening. Pas als de poortwachter zelf het budget en de teams beheert, volgt er ook een uitvoering.',
+          ],
+          simpler: [
+            'Denk aan een adviseur die zegt dat je best een nieuwe keuken kunt kopen, terwijl alleen je partner de pinpas heeft. Het advies is leuk, maar er verandert niets. Pas als degene met de pas ja zegt, wordt er besteld.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Bij een verpakkingsfabriek stelt de engineeringmanager een palletiseerrobot voor van € 320k. Goedkeuringsbevoegdheid: plantmanager tot € 50k, vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Dit gaat dus naar de directie.\n\nGatecheck. Knock-outeisen: de risicobeoordeling voor de veiligheid van de robotcel is gedaan, en het project past in het automatiseringsthema van de strategie. Wenseisen: de robot scheelt twee operators per ploeg aan het eind van de lijn, wat de controller op € 110k per jaar zet na onderhoudskosten. De terugverdientijd is 320 ÷ 110 = 2,9 jaar, binnen de norm van de fabriek van 3 jaar.\n\nEén punt staat open: een vloerbelastingsonderzoek voor de nieuwe plek. Besluit: voorwaardelijke go. De directie keurt de € 320k goed; de bestelling gaat pas de deur uit als het onderzoek er is, uiterlijk week 12. Een review 12 maanden na de opstart vergelijkt de echte besparing met de € 110k.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een verpakkingsfabriek stelt de engineeringmanager een palletiseerrobot voor van € 320k. Goedkeuringsbevoegdheid: plantmanager tot € 50k, vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Dit gaat dus naar de directie.\n\nGatecheck. Knock-outeisen: de risicobeoordeling voor de veiligheid van de robotcel is gedaan, en het project past in het automatiseringsthema van de strategie. Wenseisen: de robot scheelt twee operators per ploeg aan het eind van de lijn, wat de controller op € 110k per jaar zet na onderhoudskosten. De terugverdientijd is 320 ÷ 110 = 2,9 jaar, binnen de norm van de fabriek van 3 jaar.\n\nEén punt staat open: een vloerbelastingsonderzoek voor de nieuwe plek. Besluit: voorwaardelijke go. De directie keurt de € 320k goed; de bestelling gaat pas de deur uit als het onderzoek er is, uiterlijk week 12. Een review 12 maanden na de opstart vergelijkt de echte besparing met de € 110k.',
-      },
       said: 'Wat je hoort vóór een gate: “Het is al besteld, we hebben alleen de handtekening nodig.”',
       recall: [
         {
@@ -811,6 +1450,21 @@ export default {
           options: ['Ze kennen de technische details beter dan wie ook', 'Alleen dan maakt een go de middelen ook echt vrij', 'De methode schrijft voor dat de hoogste mensen erbij zijn', 'Zij zijn eindverantwoordelijk voor de technische kwaliteit van het project'],
           answer: 'Alleen dan maakt een go de middelen ook echt vrij',
           why: 'Een go van mensen die geen middelen kunnen toezeggen, is een besluit waar niks op volgt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een fabriek wil een nieuwe investering door de gates laten lopen. Welke dingen zijn knock-outeisen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Het project heeft een korte terugverdientijd', 'Het project voldoet aan de wetgeving', 'Het project heeft een hoge waarde per jaar', 'Het project past bij de strategie', 'De veiligheid is in orde'],
+          answers: ['Het project voldoet aan de wetgeving', 'Het project past bij de strategie', 'De veiligheid is in orde'],
+          why: 'Knock-outeisen zijn veiligheid, wetgeving en strategische fit: halen ze die niet, dan gaat het project eruit. Terugverdientijd en waarde zijn wenseisen die je scoort.',
+        },
+        {
+          q: 'Zet de gates van een capexproject in de volgorde waarin ze voorkomen.',
+          kind: 'order',
+          items: ['Idee', 'Haalbaarheid', 'Businesscase en goedkeuring', 'Uitvoering', 'Review na de opstart'],
+          why: 'Een idee wordt eerst op haalbaarheid getoetst, dan volgt de businesscase met goedkeuring, dan de uitvoering, en na de opstart kijk je of het opleverde wat beloofd was.',
         },
       ],
       situation: {
@@ -857,19 +1511,62 @@ export default {
           why: 'Een directie luistert anders zodra ze weet waarover ze moet beslissen.',
         },
       ],
-      teach: [
-        'Eén A4, antwoord eerst: bovenaan staat het besluit dat je nodig hebt. Dit is het piramideprincipe, dat Barbara Minto bij McKinsey ontwikkelde: eerst de conclusie, dan de argumenten, dan het bewijs.\n\nEen directiestuk geeft daarna: waarom nu, twee of drie opties met elk kosten, baten en risico, jouw advies, en wat er gebeurt als ze niet beslissen. Detail gaat in een bijlage. Een directie leest de eerste alinea en de getallen; schrijf daarvoor.',
-        'Twintig minuten op de agenda betekent ongeveer vijf minuten praten en vijftien minuten discussie. Open met: “Ik heb vandaag één besluit nodig: X. Ik adviseer Y, om drie redenen.” Loop geen twintig slides door; ze onderbreken je toch bij slide drie.\n\nTypische valkuil: de achtergrond duurt tien minuten, de vraag komt in minuut achttien, en de voorzitter zegt “laten we hier volgende maand op terugkomen.”',
-        'Voorsorteren: de week ervoor loop je het stuk één-op-één door met de twee of drie mensen wiens mening zwaar weegt. Niks in het overleg mag hen verrassen.\n\nVeel directiebesluiten liggen in feite vóór het overleg al vast; het overleg bevestigt ze. Gaat iemand dwarsliggen, dan wil je dat nu weten, niet in de kamer. Experts verschillen over waar voorsorteren ophoudt en achterkamerpolitiek begint; een test: zou je het prima vinden als de hele directie wist wie je sprak?',
-        'De lastige vraag. Laat hem uitpraten, herhaal de kern, antwoord in één zin, en geef dan het bewijs.\n\nWeet je het niet: “Dat getal heb ik hier niet; je hebt het donderdag.” Ga in de kamer nooit in discussie met de voorzitter.\n\nZo hoor je dat een directielid niet overtuigd is: vragen over details op pagina 6, of “interessant, maar…”. Bedank hem en vraag: “Wat zou je moeten zien om dit te steunen?”',
-        'Vaak zit er een bezwaar achter een vraag. “Is dit echt de prioriteit?” betekent meestal “Is dit beter dan waar ik om geef?”: een verborgen bezwaar. Benoem het: “Je vraagt of dit belangrijker is dan de ERP-upgrade, het nieuwe bedrijfsbrede systeem voor orders, voorraad en financiën. Hier is de vergelijking.”\n\nBereid het voor: zet de projecten op een rij die om hetzelfde geld strijden, met één regel per project. Scherpe vraag vóór elk directieslot: welk ene besluit heb ik nodig, en wie kan het blokkeren?',
+      parts: [
+        {
+          id: 'a4',
+          title: 'Eén A4 en twintig minuten',
+          teach: [
+            'Een directiestuk (board paper) is één A4, antwoord eerst (answer first): bovenaan staat het besluit dat je nodig hebt. Dit is het piramideprincipe (pyramid principle) van Barbara Minto, een McKinsey-adviseur: eerst de conclusie, dan de argumenten, dan het bewijs.\n\nDaarna volgt: waarom nu, twee of drie opties met elk kosten, baten en risico, jouw advies, en wat er gebeurt als ze niet beslissen. Detail gaat in een bijlage.',
+            'Twintig minuten op de agenda betekent ongeveer vijf minuten praten en vijftien minuten discussie. Open met: “Ik heb vandaag één besluit nodig: X. Ik adviseer Y, om drie redenen.” Loop geen twintig slides door; ze onderbreken je toch bij slide drie.\n\nTypische valkuil: de achtergrond duurt tien minuten, de vraag komt in minuut achttien, en de voorzitter zegt “laten we hier volgende maand op terugkomen.”',
+          ],
+          why: [
+            'Een directielid leest de eerste alinea en kijkt naar de getallen; wat dieper staat, haalt hij niet altijd. Staat het besluit bovenaan, dan weet hij ook als hij afhaakt waar het om ging.',
+            'De directie beslist in de discussie, niet tijdens je presentatie. Wie de tijd opmaakt aan achtergrond, laat te weinig over voor het enige waar ze voor zitten.',
+          ],
+          simpler: [
+            'Denk aan een krantenkop. Je leest eerst wat er gebeurd is en pas daarna de achtergrond. Wie na de kop stopt, weet toch het belangrijkste. Zo schrijf je een directiestuk: het besluit staat in de kop.',
+            'Denk aan een korte kookles. Als de kok het grootste deel van de tijd over zijn jeugd vertelt, kunnen jullie niet meer samen koken. Houd de uitleg kort, zodat de tijd overblijft voor het gesprek.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'prewire',
+          title: 'Voorsorteren',
+          teach: [
+            'Voorsorteren (pre-wiring): de week ervoor loop je het stuk één-op-één door met de twee of drie mensen wiens mening zwaar weegt. Niks in het overleg mag hen verrassen.\n\nVeel directiebesluiten liggen in feite vóór het overleg al vast; het overleg bevestigt ze. Gaat iemand dwarsliggen, dan wil je dat nu weten, niet in de kamer. Test of je ver genoeg gaat: zou je het prima vinden als de hele directie wist wie je sprak?',
+          ],
+          why: [
+            'Mensen reageren slecht op verrassingen in het openbaar: ze verdedigen zich of stellen uit. Wie het stuk al kent en zijn zorg heeft kunnen uiten, kan in de kamer ja zeggen.',
+          ],
+          simpler: [
+            'Denk aan het verjaardagsfeest van een vriend waarvan je de taart vooraf met hem hebt besproken. Op het feest zelf is er geen gedoe over de smaak. Een verrassing is leuk bij een cadeau, niet bij een besluit.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'questions',
+          title: 'Lastige vragen',
+          teach: [
+            'De lastige vraag. Laat hem uitpraten, herhaal de kern, antwoord in één zin, en geef dan het bewijs. Weet je het niet: “Dat getal heb ik hier niet; je hebt het donderdag.” Ga in de kamer nooit in discussie met de voorzitter.\n\nZo hoor je dat een directielid niet overtuigd is: vragen over details op pagina 6, of “interessant, maar…”. Bedank hem en vraag: “Wat zou je moeten zien om dit te steunen?”',
+            'Vaak zit er een bezwaar achter een vraag. “Is dit echt de prioriteit?” betekent meestal “Is dit beter dan waar ik om geef?”: een verborgen bezwaar (hidden objection). Benoem het: “Je vraagt of dit belangrijker is dan de ERP-upgrade, het nieuwe bedrijfsbrede systeem voor orders, voorraad en financiën. Hier is de vergelijking.” Zet vooraf de projecten op een rij die om hetzelfde geld strijden.',
+          ],
+          why: [
+            'Wie onderbroken wordt, luistert niet meer. Door de kern te herhalen laat je zien dat je de zorg hebt gehoord, en dan is er ruimte voor je antwoord.',
+            'Mensen vragen zelden het eigenlijke: een vraag over prioriteit is vaak een zorg over hun eigen project. Beantwoord je alleen de woorden, dan blijft de zorg staan en komt hij terug.',
+          ],
+          simpler: [
+            'Denk aan een klant die klaagt in een winkel. Hij wil eerst horen dat hij begrepen wordt. Pas daarna luistert hij naar een oplossing. Laat hem dus uitpraten, zeg in één zin wat je hoorde en geef dan je antwoord.',
+            'Denk aan een kind dat vraagt hoe laat het eten klaar is. Eigenlijk wil het weten of er nog tijd is om te spelen. Antwoord je alleen met een tijd, dan blijft het vragen. Benoem wat het echt wil weten.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Vantage heeft bij een netbeheerder een pilot gedraaid in één regio: afzeggingen van 14% naar 9%. Je gaat de directie € 1,2 miljoen vragen om het in 18 maanden uit te rollen naar vier regio’s.\n\nJe hebt volgende dinsdag 20 minuten. De CFO (financieel directeur) staat erom bekend voorstellen uit elkaar te trekken, en vorige maand schoot ze een ander programma af omdat “baten altijd te rooskleurig zijn”.',
+            ask: 'Hoe zou jij je voorbereiden en openen?',
+            reveal: 'Schrijf één A4: het besluit (€ 1,2 miljoen voor vier regio’s), het pilotresultaat met de nulmeting waar de controller mee akkoord ging, de verwachte baten als bandbreedte met jouw toerekening, en twee opties: volledige uitrol, of eerst twee regio’s voor € 650k met na 9 maanden een go/no-go: het moment waarop je beslist om door te gaan of te stoppen.\n\nSpreek de CFO vooraf: “Ik weet dat je vaker te rooskleurige baten hebt gezien. Zo hebben we gemeten, en dit is de voorzichtige variant.” Vraag wat haar zou overtuigen.\n\nOpen in de kamer met het besluit en het advies, en gebruik de pilotcijfers als bewijs, niet als verhaal.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Vantage heeft bij een netbeheerder een pilot gedraaid in één regio: afzeggingen van 14% naar 9%. Je gaat de directie € 1,2 miljoen vragen om het in 18 maanden uit te rollen naar vier regio’s.\n\nJe hebt volgende dinsdag 20 minuten. De CFO (financieel directeur) staat erom bekend voorstellen uit elkaar te trekken, en vorige maand schoot ze een ander programma af omdat “baten altijd te rooskleurig zijn”.',
-        ask: 'Hoe zou jij je voorbereiden en openen?',
-        reveal: 'Schrijf één A4: het besluit (€ 1,2 miljoen voor vier regio’s), het pilotresultaat met de nulmeting waar de controller mee akkoord ging, de verwachte baten als bandbreedte met jouw toerekening, en twee opties: volledige uitrol, of eerst twee regio’s voor € 650k met na 9 maanden een go/no-go: het moment waarop je beslist om door te gaan of te stoppen.\n\nSpreek de CFO vooraf: “Ik weet dat je vaker te rooskleurige baten hebt gezien. Zo hebben we gemeten, en dit is de voorzichtige variant.” Vraag wat haar zou overtuigen.\n\nOpen in de kamer met het besluit en het advies, en gebruik de pilotcijfers als bewijs, niet als verhaal.',
-      },
       said: 'Wat je hoort in projecten: “Waar vraag je ons nu precies over te beslissen?”',
       recall: [
         {
@@ -897,6 +1594,21 @@ export default {
           options: ['De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”', 'De belangrijkste voordelen van je project nog een keer herhalen, en dan stelliger', 'Zeggen dat de sponsor al akkoord is met het voorstel', 'Beloven volgend kwartaal terug te komen met een vollere analyse'],
           answer: 'De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”',
           why: 'Zo beantwoord je het echte bezwaar in plaats van de woorden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je schrijft een directiestuk van één A4. Wat hoort erin? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De hele projectgeschiedenis in chronologische volgorde', 'Bovenaan het besluit dat je nodig hebt', 'Twee of drie opties met kosten, baten en risico', 'De details van de uitvoering, tot en met het testplan', 'Wat er gebeurt als ze niet beslissen'],
+          answers: ['Bovenaan het besluit dat je nodig hebt', 'Twee of drie opties met kosten, baten en risico', 'Wat er gebeurt als ze niet beslissen'],
+          why: 'Een directiestuk opent met het besluit en geeft opties, jouw advies en de gevolgen van niet beslissen. Geschiedenis en uitvoeringsdetails horen in een bijlage.',
+        },
+        {
+          q: 'Je moet volgende week een besluit uit het MT halen. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: ['Loop het stuk één-op-één door met de mensen wiens mening zwaar weegt', 'Open het overleg met het besluit dat je nodig hebt en je advies', 'Laat een lastige vraag uitpraten en herhaal de kern', 'Antwoord in één zin en geef dan het bewijs'],
+          why: 'Eerst voorsorteren, dan openen met het besluit, en bij een lastige vraag eerst luisteren en de kern herhalen voordat je antwoordt en bewijs geeft.',
         },
       ],
       situation: {
@@ -942,19 +1654,65 @@ export default {
           why: 'Wie het werk doet en erover rapporteert, heeft belang bij de uitkomst; een onafhankelijke blik toetst of het groen klopt.',
         },
       ],
-      teach: [
-        'Assurance is een onafhankelijke toets die de beslissers vertrouwen geeft dat een programma op koers ligt en eerlijk rapporteert. Een audit op naleving, die vooral terugkijkt, is er één vorm van. Het PMO, dat het werk ondersteunt, is daar meestal niet onafhankelijk genoeg voor.\n\nMSP en PRINCE2 scheiden allebei assurance van de mensen die het werk doen: wie de voortgang rapporteert, hoort niet de enige te zijn die erover oordeelt.',
-        'Het Three Lines Model van het IIA, de internationale beroepsvereniging van interne auditors (update 2020): het management draait het werk en is eigenaar van de risico’s (eerste lijn, hier het programma); expertfuncties ondersteunen en dagen uit (tweede lijn: risk, kwaliteit, finance, vaak het PMO); interne audit geeft onafhankelijke zekerheid (derde lijn). De directie blijft eindverantwoordelijk voor governance.\n\nVoor een fabriek: wie zet vraagtekens bij het groen van het programma, en rapporteert die aan de programmamanager? Dan is het niet onafhankelijk.',
-        'De Gateway-review komt van de Britse overheid (2001; nu uitgevoerd door NISTA, dat het overnam van de Infrastructure and Projects Authority): korte reviews door ervaren vakgenoten van buiten het programma op sleutelmomenten, van Gate 0 (strategische toets) tot Gate 5 (operationele review en batenrealisatie), elk met een slagingskans (delivery confidence) van groen tot rood.\n\nBedrijven nemen het idee over als gezondheidscheck (health check) vóór een groot besluit zoals een ERP-livegang. Hoe je zo’n review zelf leidt, staat in pm.stuck.',
-        'Het PMO, het project- of programmabureau (project management office), komt in de beschrijving van PMI in drie soorten: ondersteunend (sjablonen, rapportage), controlerend (eist dat methodes gevolgd worden) en sturend (leidt projecten zelf).\n\nEen PMO dat alleen statusslides verzamelt, voegt kosten toe, geen vertrouwen. Een goed PMO checkt de data achter de kleuren: datums die verschoven zijn, mijlpalen die opnieuw gepland zijn, prognoses tegen werkelijkheid.',
-        'Waar experts over twisten: te veel assurance kweekt papierwerk en defensief rapporteren; te weinig laat watermeloenen bestaan. Een gangbare regel is assurance naar verhouding van omvang en risico, vooraf gepland, wat MSP een geïntegreerde aanpak van assurance noemt, zodat reviews niet allemaal in dezelfde maand vallen.\n\nScherpe vraag voor elke directie: “Wanneer heeft iemand van buiten het programma dit groen voor het laatst gecheckt?”',
+      parts: [
+        {
+          id: 'independent',
+          title: 'Onafhankelijke toetsing',
+          teach: [
+            'Assurance is een onafhankelijke toets die de beslissers vertrouwen geeft dat een programma op koers ligt en eerlijk rapporteert. Een audit op naleving, die vooral terugkijkt, is er één vorm van.\n\nHet principe: wie het werk doet en erover rapporteert, hoort niet de enige te zijn die erover oordeelt. Dat staat in MSP en in PRINCE2, een veelgebruikte projectmethode.',
+            'Het Three Lines Model van het IIA (de internationale beroepsvereniging van interne auditors) verdeelt de taken over drie lijnen. De eerste lijn is het management dat het werk draait en eigenaar is van de risico’s, hier het programma. De tweede lijn bestaat uit expertfuncties die ondersteunen en uitdagen: risk, kwaliteit, finance. De derde lijn is interne audit, die onafhankelijke zekerheid geeft. De directie blijft eindverantwoordelijk voor governance.',
+          ],
+          why: [
+            'Wie zelf het werk doet, wil dat het goed gaat en ziet fouten minder snel. Een tweede paar ogen zonder belang in de uitkomst vindt wat de maker niet ziet of niet wil zien.',
+            'Een taak scheiden van de controle erop werkt alleen als de controleur niet van de uitvoerder afhangt. Drie lijnen maken zichtbaar wie wat doet en op wie de directie kan rekenen.',
+          ],
+          simpler: [
+            'Denk aan een leerling die zijn eigen proefwerk nakijkt. Hij weet wat hij bedoelde en leest zijn fouten er makkelijk overheen. Een andere docent ziet ze wel. Zo is het met een programma dat zichzelf groen geeft.',
+            'Denk aan een fabriek: een operator draait de machine, een kwaliteitsmedewerker meet steekproeven, en een externe auditor komt kijken of die metingen kloppen. Elke laag kijkt naar de laag eronder, en de laatste heeft geen belang bij de uitkomst.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'gateway',
+          title: 'Gateway-review en gezondheidscheck',
+          teach: [
+            'De Gateway-review (Gateway review) komt van de Britse overheid: korte reviews door ervaren vakgenoten van buiten het programma op sleutelmomenten, elk met een slagingskans (delivery confidence) van groen tot rood. Bedrijven nemen het idee over als gezondheidscheck (health check): een korte, onafhankelijke toets vóór een groot besluit, zoals een ERP-livegang.',
+            'Spreek de criteria vooraf af. Voor een livegang bijvoorbeeld: hooguit een vastgesteld aandeel foute records, gebruikers getraind, een geoefende cutover (het weekend waarin het oude systeem uitgaat) en ondersteuning klaar op de vloer. Bij 10.000 records en hooguit 2% fout zijn 200 foute records toegestaan; wat daarboven zit, moet hersteld zijn. De reviewers geven een oordeel en drie tot vijf aanbevelingen; de SRO beslist.',
+          ],
+          why: [
+            'Een reviewer van buiten heeft geen reden om aardig te zijn of de planning te beschermen, en heeft gezien wat er bij andere programma’s misging. Op het juiste moment is dat goedkoper dan het zelf te leren.',
+            'Als je de maat pas na de meting kiest, past de uitkomst bij wat je wilde horen. Criteria vooraf maken van “voelt goed” een getal waar de SRO op kan beslissen.',
+          ],
+          simpler: [
+            'Denk aan een keuring voordat je ver weg rijdt: een monteur die jouw auto niet kent kijkt of hij mee kan. Hij heeft geen belang bij het slagen van je reis en heeft veel andere auto’s gezien. Zo werkt een gezondheidscheck.',
+            'Denk aan een examen waarvan de eisen vooraf bekend zijn. Je weet wat voldoende is en niemand kan het cijfer achteraf bijstellen. Zo ook met de criteria voor een livegang.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'pmo',
+          title: 'Het PMO en de juiste dosis',
+          teach: [
+            'Het PMO (project management office) is het project- of programmabureau. Volgens PMI, de grote beroepsvereniging voor projectmanagers, zijn er drie soorten: ondersteunend (sjablonen, rapportage), controlerend (eist dat methodes gevolgd worden) en sturend (leidt projecten zelf). In het Three Lines Model zit een PMO meestal in de tweede lijn: het ondersteunt en daagt uit, maar is niet onafhankelijk.\n\nEen goed PMO checkt de data achter de kleuren: datums die verschoven zijn, mijlpalen die opnieuw gepland zijn, prognoses tegen werkelijkheid.',
+            'Te veel assurance kweekt papierwerk en defensief rapporteren; te weinig laat watermeloenen bestaan (groen buiten, rood binnen). Een gangbare regel is assurance naar verhouding van omvang en risico, vooraf gepland, zodat reviews niet allemaal in dezelfde maand vallen.\n\nScherpe vraag voor elke directie: “Wanneer heeft iemand van buiten het programma dit groen voor het laatst gecheckt?”',
+          ],
+          why: [
+            'Een PMO werkt voor de programmamanager en krijgt zijn cijfers van de projecten. Het kan uitdagen, maar rapporteert niet los van het programma, dus het is geen onafhankelijke toets.',
+            'Elke toets kost tijd van het team. De kunst is genoeg te kijken waar het risico groot is, en het team niet te laten werken voor de rapportage.',
+          ],
+          simpler: [
+            'Denk aan de boekhouder van een bedrijf. Hij helpt de directeur de cijfers op orde te houden en kijkt kritisch mee. Maar hij werkt voor het bedrijf, en is dus niet hetzelfde als de externe accountant die onafhankelijk oordeelt.',
+            'Denk aan beveiliging in een gebouw. Bij de kluis staat een bewaker en een sleutel, bij de koffieautomaat niet. Controleer je alles even zwaar, dan lijdt het werk eronder. Controleer je niets, dan staat de kluis open.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een ERP-programma bij een metaalbedrijf gaat over acht weken live en meldt groen. Het PMO volgt alleen mijlpalen. In de tweede test van de datamigratie viel 18% van de records in de artikelstam (de centrale lijst van onderdelen en materialen) door de kwaliteitscheck.\n\nDe programmamanager zegt dat het voor de cutover opgelost is, het weekend waarin het oude systeem uitgaat. Gebruikers hebben de helft van de geplande training gehad. De SRO vraagt Merijn, die geen deel van het programma is, wat hij ervan vindt.',
+            ask: 'Wat zou jij de SRO voorstellen?',
+            reveal: 'Stel een onafhankelijke check op gereedheid voor de livegang voor, in de komende twee weken: drie dagen, door iemand van buiten het programma, bijvoorbeeld de IT-manager van een zusterfabriek met een externe reviewer. Spreek eerst de criteria af: hooguit een vastgesteld aandeel foute records, gebruikers getraind, een geoefende cutover, en ondersteuning klaar op de vloer.\n\nDe reviewers geven een oordeel over de gereedheid en drie tot vijf aanbevelingen. De SRO beslist dan: go, go met voorwaarden, of de datum verschuiven. Vraag het PMO om vanaf nu wekelijks het datakwaliteitscijfer te rapporteren, niet alleen mijlpalen.',
+          },
+          ask: ['r0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een ERP-programma bij een metaalbedrijf gaat over acht weken live en meldt groen. Het PMO volgt alleen mijlpalen. In de tweede test van de datamigratie viel 18% van de records in de artikelstam (de centrale lijst van onderdelen en materialen) door de kwaliteitscheck.\n\nDe programmamanager zegt dat het voor de cutover opgelost is, het weekend waarin het oude systeem uitgaat. Gebruikers hebben de helft van de geplande training gehad. De SRO vraagt Merijn, die geen deel van het programma is, wat hij ervan vindt.',
-        ask: 'Wat zou jij de SRO voorstellen?',
-        reveal: 'Stel een onafhankelijke check op gereedheid voor de livegang voor, in de komende twee weken: drie dagen, door iemand van buiten het programma, bijvoorbeeld de IT-manager van een zusterfabriek met een externe reviewer. Spreek eerst de criteria af: hooguit een vastgesteld aandeel foute records, gebruikers getraind, een geoefende cutover, en ondersteuning klaar op de vloer.\n\nDe reviewers geven een oordeel over de gereedheid en drie tot vijf aanbevelingen. De SRO beslist dan: go, go met voorwaarden, of de datum verschuiven. Vraag het PMO om vanaf nu wekelijks het datakwaliteitscijfer te rapporteren, niet alleen mijlpalen.',
-      },
       said: 'Wat je hoort vóór een livegang: “Het staat op groen. De data is wel goed tegen de cutover.”',
       recall: [
         {
@@ -982,6 +1740,21 @@ export default {
           unit: 'records',
           why: '2% van 15.000 = 300 foute records toegestaan; 2.700 − 300 = 2.400.',
           hint: 'Reken uit hoeveel foute records die 2% toestaat, en vergelijk dat met hoeveel er nu fout zijn.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een ERP-programma meldt al maanden groen. Wie kan de directie echte zekerheid geven dat dat klopt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De programmamanager zelf', 'Een reviewer van buiten het programma', 'Het programmabureau dat de statusslides verzamelt', 'Interne audit', 'De sponsor die het programma wil'],
+          answers: ['Een reviewer van buiten het programma', 'Interne audit'],
+          why: 'Zekerheid moet komen van iemand zonder belang bij de uitkomst: een reviewer van buiten of interne audit. De programmamanager, het programmabureau en de sponsor staan in of dicht bij het programma zelf.',
+        },
+        {
+          q: 'Een directeur vraagt je naar het Three Lines Model. Koppel elke lijn aan zijn rol.',
+          kind: 'match',
+          pairs: [['Eerste lijn', 'Draait het werk en is eigenaar van de risico’s'], ['Tweede lijn', 'Ondersteunt en daagt uit, zoals risk, kwaliteit en finance'], ['Derde lijn', 'Interne audit, die onafhankelijke zekerheid geeft']],
+          why: 'De eerste lijn doet het werk, de tweede lijn ondersteunt en daagt uit, en alleen de derde lijn, interne audit, is onafhankelijk van het management.',
         },
       ],
       situation: {
@@ -1029,17 +1802,63 @@ export default {
           why: 'Het team vertrekt, de aandacht gaat ergens anders heen, en de oude manier sluipt terug terwijl niemand naar het getal kijkt.',
         },
       ],
-      teach: [
-        'Output, uitkomst, baten.\n\nOutput: wat het project oplevert, zoals de gereedheidscheck die live gaat. Uitkomst: de verandering in prestatie, zoals afzeggingen die dalen van 14% naar 8%. Baten: de meetbare winst voor de organisatie, zoals zo’n 1.200 verspilde ploegdagen per jaar minder, € 900k waard bij € 750 per ploegdag.\n\nProjecten leveren output; de lijn, de managers die de dagelijkse operatie draaien, is eigenaar van uitkomsten en baten.',
-        'Benoem de batenhouder voordat het project start: een manager op wiens budget of KPI (kernprestatie-indicator) het landt, niet de projectleider, want die vertrekt.\n\nSpreek de nulmeting af, de startwaarde en precies hoe je die meet, voordat je begint. Hoe tel je een afzegging? Over welke periode? Tellen stormweken mee of niet? Schrijf het op en laat de controller, de financiële collega die over de cijfers gaat, het aftekenen. Zonder nulmeting wordt elk resultaat een discussie over definities.',
-        'Plan het volgen van de baten voor 6 tot 12 maanden na de livegang (go-live), de dag dat de verandering in gebruik gaat. De eigenaar bekijkt het getal maandelijks; er is een check-in na 3 en na 6 maanden; en er is een trigger: zakt het getal twee maanden achter elkaar voorbij een afgesproken niveau, dan grijpt de eigenaar in. Zet dit in het afsluitplan, met namen en data, anders gebeurt het niet.',
-        'Wees eerlijk over toerekening: hoeveel van een verandering je aan je project mag toeschrijven. Daalden de afzeggingen terwijl er ook een nieuwe aannemer begon, dan kun je niet alles claimen.\n\nZeg “we schatten dat 60 tot 70% van de gereedheidscheck komt”, en laat zien waarom. Het sterkste bewijs is een vergelijking: een regio zonder de check in dezelfde maanden. Een directie vertrouwt een bescheiden getal dat je kunt verdedigen meer dan een groot getal dat je niet kunt verdedigen.',
-        'Directies zijn niet voor niks sceptisch: groot onderzoek naar projecten laat zien dat baten vaak tegenvallen; de expertles van dit onderwerp kijkt naar waarom. pm.land behandelt baten voor één project; dit onderwerp neemt het perspectief van programma en portfolio.\n\nZo zie je baten weglekken: het project sluit, het team gaat verder, en binnen een paar maanden sluipt de oude manier terug. Scherpe vraag bij elke afsluiting: “Wie kijkt volgende maand naar dit getal, en wat doet die als het wegzakt?”',
+      parts: [
+        {
+          id: 'levels',
+          title: 'Output, uitkomst, baat',
+          teach: [
+            'Een project levert drie dingen die je uit elkaar moet houden. Output: wat het project oplevert, zoals de gereedheidscheck die live gaat. Uitkomst: de verandering in prestatie, zoals afzeggingen die dalen van 14% naar 8%. Baten: de meetbare winst voor de organisatie, zoals 800 verspilde ploegdagen per jaar minder, € 400k waard bij € 500 per ploegdag.',
+            'Projecten leveren output; de lijn, de managers die de dagelijkse operatie draaien, is eigenaar van uitkomsten en baten.',
+          ],
+          why: [
+            'Een systeem dat live is, levert nog geen geld op. Pas als mensen er anders door gaan werken verandert de prestatie, en pas dan komt er winst die je kunt tellen.',
+            'De projectleider stopt als het werk af is. Wie na afloop het dagelijks werk bepaalt, kan de uitkomst en de baat laten gebeuren of laten wegzakken.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe fiets kopen om gezonder te worden. De fiets zelf is de output, dat je er echt mee naar je werk rijdt en conditie opbouwt is de uitkomst, en minder ziekteverlof is wat je werkgever als winst telt.',
+            'Denk aan een kok die een nieuw recept ontwerpt. Zijn werk is af als het recept op papier staat. Of het restaurant er meer door verdient, hangt af van de koks die het elke avond echt gaan koken.',
+          ],
+          ask: ['r2', 'r1'],
+        },
+        {
+          id: 'owner',
+          title: 'Batenhouder en nulmeting',
+          teach: [
+            'Benoem de batenhouder (benefit owner) voordat het project start: een manager op wiens budget of KPI (kernprestatie-indicator) het landt, niet de projectleider, want die vertrekt.',
+            'Spreek de nulmeting (baseline) af, de startwaarde en hoe je die meet, voordat je begint. Hoe tel je een afzegging? Over welke periode? Tellen stormweken mee? Schrijf het op en laat de controller, de financiële collega die over de cijfers gaat, het aftekenen. Zonder nulmeting wordt elk resultaat een discussie over definities.',
+          ],
+          why: [
+            'Een baat heeft iemand nodig die er na afloop nog is en er belang bij heeft. De projectleider is dan al weg, en wat niemand bezit, gebeurt niet.',
+            'Wie de startwaarde pas achteraf bepaalt, kiest er een die het resultaat mooi maakt. Vooraf vastgelegd kan niemand daarna over de uitkomst twisten.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing. Voordat je begint, schrijf je op hoeveel dozen er staan, en wie er na afloop de sleutel van het nieuwe huis houdt. Anders weet niemand later wat er veranderd is of wie het moet regelen.',
+            'Denk aan een weegschaal bij een dieet. Je noteert je startgewicht en hoe je weegt, vóór je begint. Zonder die vaste startmeting kun je na maanden niet bewijzen dat er iets veranderd is.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'follow',
+          title: 'Volgen en toerekening',
+          teach: [
+            'Plan het volgen van de baten voor 6 tot 12 maanden na de livegang (go-live), de dag dat de verandering in gebruik gaat. De eigenaar bekijkt het getal maandelijks, er is een check-in na 3 en na 6 maanden, en er is een trigger: zakt het getal twee maanden achter elkaar onder een afgesproken niveau, dan grijpt de eigenaar in. Zet dit in het afsluitplan, met namen en data.',
+            'Wees eerlijk over toerekening (attribution): hoeveel van een verandering je aan je project mag toeschrijven. Daalden de afzeggingen terwijl er ook een nieuwe aannemer begon, dan kun je niet alles claimen. Zeg “we schatten dat 60 tot 70% van de gereedheidscheck komt”, en laat zien waarom; het sterkste bewijs is een regio zonder de check in dezelfde maanden.',
+          ],
+          why: [
+            'Na de livegang gaat iedereen terug naar zijn dagelijkse werk, en de oude manier sluipt terug. Alleen een vaste eigenaar met een getal en een trigger voorkomt dat de baat stil verdwijnt.',
+            'Directies hebben vaak gezien dat baten tegenvielen. Een bescheiden getal met bewijs wordt geloofd, een groot getal dat je niet kunt verdedigen kost je daarna ook de rest van je krediet.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe sportroutine. Als je na de eerste week niemand hebt die meekijkt en je geen vast moment hebt om te wegen, val je terug in oude gewoontes. Een afspraak met een maatje houdt de verandering vast.',
+            'Denk aan een kind dat beter gaat leren terwijl er ook een nieuwe leraar komt. Wie zegt dat alleen zijn bijles het verschil maakte, overdrijft. Eerlijker is te zeggen welk deel waarschijnlijk van de bijles kwam.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een omstelproject bij een fabrikant is in maart afgesloten. De gemiddelde omsteltijd ging van 90 naar 45 minuten; de business case beloofde € 300k per jaar. In september vraagt de CFO (financieel directeur) waar die € 300k is. Jij vindt twee dingen: de omstellingen zijn teruggekropen naar 70 minuten, en de vrijgekomen capaciteit is nooit benut, want sales heeft geen volume toegevoegd en de weekenddienst draaide gewoon door.\n\nWat je doet: je haalt de twee problemen uit elkaar. De uitkomst is weggezakt: dat is voor de operationeel manager, die de standaard herstelt met een korte audit en een maandelijkse review. En zelfs bij 45 minuten waren er geen baten, want vrijgekomen capaciteit wordt pas geld als iemand er geld van maakt. Je legt het MT de keuze voor: de weekenddienst schrappen, of meer volume verkopen, elk met een getal. Dan benoem je één batenhouder, spreek je de meetwijze af met de controller, en boek je de € 300k pas als dat besluit genomen is. Je zegt dit de CFO direct, zonder de oude business case te verdedigen.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een omstelproject bij een fabrikant is in maart afgesloten. De gemiddelde omsteltijd ging van 90 naar 45 minuten; de business case beloofde € 300k per jaar. In september vraagt de CFO (financieel directeur) waar die € 300k is. Jij vindt twee dingen: de omstellingen zijn teruggekropen naar 70 minuten, en de vrijgekomen capaciteit is nooit benut, want sales heeft geen volume toegevoegd en de weekenddienst draaide gewoon door.\n\nWat je doet: je haalt de twee problemen uit elkaar. De uitkomst is weggezakt: dat is voor de operationeel manager, die de standaard herstelt met een korte audit en een maandelijkse review. En zelfs bij 45 minuten waren er geen baten, want vrijgekomen capaciteit wordt pas geld als iemand er geld van maakt. Je legt het MT de keuze voor: de weekenddienst schrappen, of meer volume verkopen, elk met een getal. Dan benoem je één batenhouder, spreek je de meetwijze af met de controller, en boek je de € 300k pas als dat besluit genomen is. Je zegt dit de CFO direct, zonder de oude business case te verdedigen.',
-      },
       said: 'Wat je hoort in projecten: “Het project is afgesloten. Wie houdt dat getal nu eigenlijk in de gaten?”',
       recall: [
         {
@@ -1067,6 +1886,21 @@ export default {
           options: ['Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%', 'De hele daling claimen, want het project deed toch het meeste werk', 'Niets claimen, voor de zekerheid', 'Finance laten bepalen wat je over het resultaat zegt'],
           answer: 'Een geschat aandeel met onderbouwing, bijvoorbeeld 60 tot 70%',
           why: 'Een onderbouwde bandbreedte is geloofwaardig; een volledige claim wordt uit elkaar getrokken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een project voor een nieuwe planningstool start volgende maand. Wat hoort vóór de start vastgelegd te zijn? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Een bonus voor de projectleider als het project op tijd klaar is', 'Een batenhouder op wiens budget of KPI de baat landt', 'Het uiteindelijke getal van de baten, dat na de livegang bekend wordt', 'De nulmeting, met hoe je de startwaarde meet', 'Een check-in na 3 en na 6 maanden'],
+          answers: ['Een batenhouder op wiens budget of KPI de baat landt', 'De nulmeting, met hoe je de startwaarde meet', 'Een check-in na 3 en na 6 maanden'],
+          why: 'Batenhouder, nulmeting en volgmomenten leg je vooraf vast. De bonus voor de projectleider zegt niets over baten, en het eindgetal kun je pas na de livegang meten.',
+        },
+        {
+          q: 'Een manager vat samen wat een gereedheidscheck oplevert. Koppel elk voorbeeld aan het juiste begrip.',
+          kind: 'match',
+          pairs: [['De gereedheidscheck gaat live', 'Output'], ['Afzeggingen dalen van 14% naar 8%', 'Uitkomst'], ['800 verspilde ploegdagen per jaar minder, € 400k waard', 'Baten'], ['Het aantal afzeggingen per maand vóór de start', 'Nulmeting']],
+          why: 'Het live gaan is wat het project oplevert, de daling van afzeggingen is de verandering in prestatie, de ploegdagen in geld zijn de baat, en het aantal vooraf is de nulmeting.',
         },
       ],
       situation: {
@@ -1113,17 +1947,74 @@ export default {
           why: 'Een systeem is een middel; de baten komen pas als mensen er anders mee gaan werken.',
         },
       ],
-      teach: [
-        'Een batenkaart (benefits map) laat zien hoe wat een programma oplevert tot zijn doelen leidt. John Ward en Elizabeth Daniel van Cranfield noemen het een benefits dependency network; de versie van Gerald Bradley lijkt erop.\n\nLees hem van rechts naar links: doelen (waarom), baten (meetbare winst), bedrijfsveranderingen (business changes: nieuwe manieren van werken) en middelen (enablers: wat de projecten opleveren, zoals een systeemmodule of een training).',
-        'Bouw hem achterstevoren. Begin bij het doel en vraag: aan welke baat zien we dat we er zijn? Wat moeten mensen anders doen voor die baat? Wat hebben ze nodig om dat te kunnen?\n\nEen middel zonder lijn naar een baat is een kandidaat om te schrappen, of er ontbreekt een verband. Een baat zonder bedrijfsverandering erachter is een wens.',
-        'Zet ook elke negatieve baat (dis-benefit) op de kaart: een nadeel dat iemand voelt, zoals planners die hun eigen spreadsheets kwijtraken of operators die meer moeten scannen. Geef elk een eigenaar, anders wordt het weerstand.\n\nVoor elke baat raadt MSP een batenprofiel (benefits profile) aan: één A4 met de beschrijving, eigenaar, meetwijze, nulmeting, doel, wanneer hij verwacht wordt en waar hij van afhangt.',
-        'Onderscheid tussenbaten, die vroeg zichtbaar zijn (meer orders op tijd gepland), van eindbaten, die later komen (lagere voorraad, betere leverbetrouwbaarheid). Volg de tussenbaten om vroeg te leren of de keten werkt.\n\npm.land behandelt baten voor één project. De kaart verdient haar plek bij programma’s, waar veel middelen een paar eindbaten voeden.',
-        'Waar experts over twisten: kaarten kunnen uitgroeien tot posters zo groot als een muur die niemand leest. Veel praktijkmensen houden ze op één A4, met drie tot vijf eindbaten.\n\nZo zie je dat een kaart werkt: een raad die vraagt naar bedrijfsveranderingen, niet alleen naar livegangen van systemen. Scherpe vraag bij elke baat op de kaart: “Van welke bedrijfsverandering hangt deze af, en wie moet die maken?”',
+      parts: [
+        {
+          id: 'read',
+          title: 'Wat een batenkaart is',
+          teach: [
+            'Een batenkaart (benefits map) laat zien hoe wat een programma oplevert tot zijn doelen leidt. John Ward en Elizabeth Daniel van Cranfield noemen het een benefits dependency network.\n\nLees hem van rechts naar links: doelen (waarom), baten (meetbare winst), bedrijfsveranderingen (business changes: nieuwe manieren van werken) en middelen (enablers: wat de projecten opleveren, zoals een systeemmodule of een training).',
+          ],
+          why: [
+            'Een systeem op zich verandert niets. Alleen als mensen anders gaan werken ontstaat een baat, dus tussen wat je bouwt en wat je wilt bereiken zit altijd een verandering in gedrag.',
+          ],
+          simpler: [
+            'Denk aan een routekaart van je doel naar je startpunt. Het doel is de bestemming, de baten zijn de plekken waar je ziet dat je er bijna bent, de veranderingen zijn het rijden dat je echt moet doen, en de middelen zijn de auto en de benzine.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'backwards',
+          title: 'Achterstevoren bouwen',
+          teach: [
+            'Bouw hem achterstevoren. Begin bij het doel en vraag: aan welke baat zien we dat we er zijn? Wat moeten mensen anders doen voor die baat? Wat hebben ze nodig om dat te kunnen?\n\nEen middel zonder lijn naar een baat is een kandidaat om te schrappen, of er ontbreekt een verband. Een baat zonder bedrijfsverandering erachter is een wens.',
+          ],
+          why: [
+            'Begin je bij de middelen, dan bouw je wat je al had gepland en zoek je er achteraf een nut bij. Vanaf het doel terugredeneren laat zien wat echt nodig is en wat overbodig is.',
+          ],
+          simpler: [
+            'Denk aan het plannen van een verjaardagsfeest. Je begint bij hoe het feest moet zijn, en vraagt dan wat je daarvoor moet regelen. Een tent die bij niets van je plan hoort kun je schrappen, en de wens voor een gezellig feest zonder dat er iets voor geregeld is blijft een wens.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'negative',
+          title: 'Negatieve baten en profiel',
+          teach: [
+            'Zet ook elke negatieve baat (dis-benefit) op de kaart: een nadeel dat iemand voelt, zoals planners die hun eigen spreadsheets kwijtraken of operators die meer moeten scannen. Geef elk een eigenaar, anders wordt het weerstand.',
+            'Voor elke baat raadt MSP een batenprofiel (benefits profile) aan: één A4 met de beschrijving, eigenaar, meetwijze, nulmeting, doel, wanneer hij verwacht wordt en waar hij van afhangt.',
+          ],
+          why: [
+            'Mensen die iets inleveren zonder dat iemand dat ziet, gaan zich verzetten. Een nadeel met een eigenaar wordt een punt waar je over kunt praten en dat je kunt verzachten.',
+            'Een profiel dwingt je alles op te schrijven wat je later nodig hebt om de baat te meten. Wat nu niet kan worden ingevuld, is wat nog niet is uitgedacht.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe afvalbak-regeling in de straat. Veel mensen vinden het prettig schoner, maar wie nu verder moet lopen voelt een nadeel. Noteer dat, noem wie het oppakt, en je voorkomt klachten later.',
+            'Denk aan een paspoort voor elke baat. Op één pagina staat wie hij is, van wie hij is, hoe je hem meet en waar hij vandaan komt. Zo kan niemand later zeggen dat hij het niet wist.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'phases',
+          title: 'Tussenbaten en eindbaten',
+          teach: [
+            'Onderscheid tussenbaten, die vroeg zichtbaar zijn (meer orders op tijd gepland), van eindbaten, die later komen (lagere voorraad, betere leverbetrouwbaarheid). Volg de tussenbaten om vroeg te leren of de keten werkt.\n\nEen daling van de voorraad van € 3,0 naar € 2,5 miljoen is € 0,5 miljoen kasgeld, eenmalig. Rekent de controller 10% per jaar voor voorraad aanhouden, dan bespaart de fabriek ook 10% × € 0,5 miljoen = € 50k per jaar.',
+            'Waar experts over twisten: kaarten kunnen uitgroeien tot posters zo groot als een muur die niemand leest. Veel praktijkmensen houden ze op één A4, met drie tot vijf eindbaten.\n\nScherpe vraag bij elke baat: “Van welke bedrijfsverandering hangt deze af, en wie moet die maken?”',
+          ],
+          why: [
+            'Eindbaten zie je pas na maanden, maar tussenbaten tonen binnen weken of de keten werkt. Zo kun je bijsturen voordat het te laat is.',
+            'Een eenmalige voorraaddaling is geld dat je één keer krijgt, de kosten die je niet meer betaalt komen elk jaar terug. Wie ze door elkaar telt, belooft te veel.',
+          ],
+          simpler: [
+            'Denk aan een zaadje planten. De eerste scheut is een tussenbaat: een teken dat het werkt. De oogst volgt later en is de eindbaat. Wie de scheut volgt, weet eerder of de moestuin het gaat halen.',
+            'Denk aan het verkopen van je oude auto. De verkoopprijs krijg je één keer, maar de verzekering en belasting die je niet meer betaalt, houd je elk jaar over. Dat zijn twee verschillende soorten winst.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een ERP-programma bij een maker van metalen onderdelen heeft als doel “meer dan € 1 miljoen aan kasgeld vrijmaken”. Merijn bouwt de kaart met de supply chain manager, van rechts naar links.\n\nEindbaten: voorraad van € 6,0 naar € 4,8 miljoen, en leverbetrouwbaarheid van 82% naar 92%. Bedrijfsveranderingen: planners plannen wekelijks op de materiaalvoorstellen van het systeem, het magazijn telt elke dag een deel van de voorraad (cycle counting) in plaats van één keer per jaar, en inkopers bestellen op systeemvoorstellen. Middelen: de planningsmodule, een opgeschoonde artikelstam, training en een nieuwe planningsprocedure. Negatieve baten: inkopers verliezen wat vrijheid, en operators scannen elke pallet.\n\nDe uitwerking: de daling van de voorraad is € 1,2 miljoen kasgeld, eenmalig. De controller zet de jaarlijkse kosten van voorraad aanhouden op 15% van de waarde, dus de fabriek bespaart ook 0,15 × € 1,2 miljoen = € 180k per jaar. De supply chain manager is eigenaar van beide eindbaten.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een ERP-programma bij een maker van metalen onderdelen heeft als doel “meer dan € 1 miljoen aan kasgeld vrijmaken”. Merijn bouwt de kaart met de supply chain manager, van rechts naar links.\n\nEindbaten: voorraad van € 6,0 naar € 4,8 miljoen, en leverbetrouwbaarheid van 82% naar 92%. Bedrijfsveranderingen: planners plannen wekelijks op de materiaalvoorstellen van het systeem, het magazijn telt elke dag een deel van de voorraad (cycle counting) in plaats van één keer per jaar, en inkopers bestellen op systeemvoorstellen. Middelen: de planningsmodule, een opgeschoonde artikelstam, training en een nieuwe planningsprocedure. Negatieve baten: inkopers verliezen wat vrijheid, en operators scannen elke pallet.\n\nDe uitwerking: de daling van de voorraad is € 1,2 miljoen kasgeld, eenmalig. De controller zet de jaarlijkse kosten van voorraad aanhouden op 15% van de waarde, dus de fabriek bespaart ook 0,15 × € 1,2 miljoen = € 180k per jaar. De supply chain manager is eigenaar van beide eindbaten.',
-      },
       said: 'Wat je hoort in programma’s die IT leidt: “De baat is realtime data.”',
       recall: [
         {
@@ -1151,6 +2042,21 @@ export default {
           options: ['Een nadeel van de verandering dat iemand voelt', 'Een baat die kleiner uitviel dan gepland', 'Een kostenpost van het project in de businesscase', 'Een baat die twee projecten tegelijk claimen'],
           answer: 'Een nadeel van de verandering dat iemand voelt',
           why: 'Negatieve baten zijn echte gevolgen voor mensen; er vroeg eigenaar van zijn vermindert weerstand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je maakt de batenkaart voor een programma. Wat hoort er op? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De detailplanning van de projecten', 'De bedrijfsveranderingen tussen middelen en baten', 'Het budget van de projecten per kwartaal', 'De negatieve baten, met een eigenaar'],
+          answers: ['De bedrijfsveranderingen tussen middelen en baten', 'De negatieve baten, met een eigenaar'],
+          why: 'Een batenkaart laat zien hoe middelen via bedrijfsveranderingen tot baten en doelen leiden, en neemt de negatieve baten mee. Dagplanning en kwartaalbudget horen in het plan van de projecten.',
+        },
+        {
+          q: 'Zet de stappen waarmee je een batenkaart opbouwt in de goede volgorde.',
+          kind: 'order',
+          items: ['Het doel', 'De baten die laten zien dat je er bent', 'De bedrijfsveranderingen die daarvoor nodig zijn', 'De middelen die dat mogelijk maken'],
+          why: 'Je bouwt achterstevoren: eerst het doel, dan welke baat dat laat zien, welke verandering die baat nodig heeft, en pas dan welke middelen daarvoor nodig zijn.',
         },
       ],
       situation: {
@@ -1196,19 +2102,65 @@ export default {
           why: 'Meerdere projecten die aan dezelfde kostenpost werken, claimen vaak dezelfde euro.',
         },
       ],
-      teach: [
-        'Een batenregister (benefits register) is één lijst voor het hele portfolio: elke baat met het project of de projecten, eigenaar, meetwijze, nulmeting, doel, het verwachte verloop in de tijd en het werkelijke resultaat. De controller tekent de definities af.\n\nHet laat de directie op één plek zien wat beloofd is, wat er binnenkomt en wat achterloopt. Zonder register vertelt elk project zijn eigen succesverhaal.',
-        'Dubbeltelling (double counting) ontstaat als meerdere projecten dezelfde euro claimen: het omstel-, het OEE- en het onderhoudsproject claimen allemaal dezelfde vrijgekomen persuren. De regel: elke baat heeft één thuis, en een gedeelde baat wordt verdeeld met een sleutel die vóór de start is afgesproken.\n\nCheck de som tegen de resultatenrekening (P&L): tellen alle claims op tot € 2 miljoen maar bewogen de kostenregels € 0,8 miljoen, dan is een deel dubbel geteld of nooit geld geworden.',
-        'Baten groeien aan in plaats van op dag één vol te zijn, bijvoorbeeld 25% in het eerste kwartaal, 50% in het tweede, vol vanaf het derde. Volg de werkelijkheid tegen die aanloopcurve (ramp-up), niet tegen het volle bedrag.\n\nEen voorlopende indicator (leading indicator) beweegt eerst en vertelt je vroeg of de keten werkt, zoals het aandeel orders dat in het systeem gepland wordt. Een achterlopende indicator (lagging indicator) laat later het eindresultaat zien, zoals voorraad of leverbetrouwbaarheid.',
-        'Bekijk de baten bij elke gate en portfolioreview: klopt de businesscase nog? Baten slijten als volume de nulmeting verschuift of mensen terugvallen. pm.close laat zien hoe je corrigeert voor volume en je eigen effect apart zet.\n\nBehandel een tekort aan baten als een budgetoverschrijding, met een tolerantie en escalatie, in plaats van als voetnoot.',
-        'Waar experts over twisten: sommige directies tellen alleen besparingen die in de P&L zichtbaar zijn (hard savings); andere volgen ook vrijgekomen capaciteit en zachte winst, wat pm.land uitlegt. Veel praktijkmensen zeggen dat het volgen van baten de meest verwaarloosde stap van portfoliomanagement is.\n\nScherpe vraag bij elke baat in het register: “Waar in de P&L zien we dit terug, en in welke maand?”',
+      parts: [
+        {
+          id: 'register',
+          title: 'Het batenregister',
+          teach: [
+            'Een batenregister (benefits register) is één lijst voor het hele portfolio: elke baat met het project of de projecten, eigenaar, meetwijze, nulmeting, doel, het verwachte verloop in de tijd en het werkelijke resultaat. De controller tekent de definities af. Het laat de directie op één plek zien wat beloofd is, wat er binnenkomt en wat achterloopt.',
+            'Dubbeltelling (double counting) ontstaat als meerdere projecten dezelfde euro claimen: het omstel-, het OEE- en het onderhoudsproject claimen allemaal dezelfde vrijgekomen persuren. De regel: elke baat heeft één thuis, en een gedeelde baat wordt verdeeld met een sleutel die vóór de start is afgesproken.',
+          ],
+          why: [
+            'Zonder register vertelt elk project zijn eigen succesverhaal en klopt de som niet. Eén lijst met afgetekende definities maakt dat de cijfers van projecten vergelijkbaar zijn.',
+            'Een gedeelde baat verdelen nadat het resultaat bekend is, wordt een ruzie over wie de winst verdient. Een sleutel vooraf maakt dat een vraag van rekenen in plaats van onderhandelen.',
+          ],
+          simpler: [
+            'Denk aan een gezamenlijke boodschappenlijst voor het hele gezin. Staat alles op één lijst, dan zie je wat er al is en wat nog mist. Schrijft ieder zijn eigen lijstje, dan koop je drie keer melk.',
+            'Denk aan twee buren die allebei zeggen dat zij de haag hebben gesnoeid, terwijl er één haag is. Spreek vooraf af wie de haag heeft, anders telt hetzelfde werk dubbel en vragen beiden de vergoeding.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'rampup',
+          title: 'Aanloop en indicatoren',
+          teach: [
+            'Baten groeien aan in plaats van op dag één vol te zijn, bijvoorbeeld 25% in het eerste kwartaal, 50% in het tweede, vol vanaf het derde. Volg de werkelijkheid tegen die aanloopcurve (ramp-up), niet tegen het volle bedrag.\n\nEen baat van € 120k per jaar is € 30k per kwartaal: in jaar één dus 7,5 + 15 + 30 + 30 = € 82,5k.',
+            'Een voorlopende indicator (leading indicator) beweegt eerst en vertelt je vroeg of de keten werkt, zoals het aandeel orders dat in het systeem gepland wordt. Een achterlopende indicator (lagging indicator) laat later het eindresultaat zien, zoals voorraad of leverbetrouwbaarheid.',
+          ],
+          why: [
+            'Een verandering moet eerst ingeslepen worden voordat ze volle winst geeft. Wie meteen het volle bedrag verwacht, noemt een gezond project achterop.',
+            'Het eindresultaat zie je pas maanden na de verandering. Een voorlopend getal laat al in de eerste weken zien of mensen het nieuwe systeem echt gebruiken.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe bakker die in de eerste maanden nog weinig brood verkoopt. Die verkoop loopt op naarmate mensen hem leren kennen. Zou je meteen de volle omzet verwachten, dan lijkt de zaak steeds te falen.',
+            'Denk aan een weersvoorspelling met een barometer. Zakt de luchtdruk, dan weet je vroeg dat het gaat regenen. Dat is een voorlopend teken. De natte straat later is de achterlopende uitkomst die je al verwachtte.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'pnl',
+          title: 'De P&L-check',
+          teach: [
+            'Check de som tegen de resultatenrekening (P&L): tellen alle claims op tot € 2 miljoen maar bewogen de kostenregels € 0,8 miljoen, dan is een deel dubbel geteld of nooit geld geworden.\n\nBekijk de baten bij elke gate en portfolioreview: klopt de businesscase nog? Baten slijten als volume de nulmeting verschuift of mensen terugvallen.',
+            'Behandel een tekort aan baten als een budgetoverschrijding, met een tolerantie en escalatie, in plaats van als voetnoot. Waar experts over twisten: sommige directies tellen alleen besparingen die in de P&L zichtbaar zijn (hard savings); andere volgen ook vrijgekomen capaciteit. Scherpe vraag: “Waar in de P&L zien we dit terug, en in welke maand?”',
+          ],
+          why: [
+            'De P&L is de plek waar geld echt bewogen heeft. Wat daar niet in terug te vinden is, is een belofte of een rekensom, geen opbrengst.',
+            'Als een tekort in baten een voetnoot blijft, grijpt niemand in. Door het als overschrijding te behandelen komt het bij iemand met mandaat om te beslissen.',
+          ],
+          simpler: [
+            'Denk aan een spaarpot waar je zegt dat je honderd euro hebt bespaard. Pas als het geld echt op je bankrekening staat, telt het. Telt je bank minder dan jouw lijstje, dan klopt je lijstje niet.',
+            'Denk aan een lekkende emmer. Valt het peil toch onder het streepje, dan wacht je niet tot het leeg is. Je roept iemand erbij die erover gaat, net als bij een budget dat dreigt te worden overschreden.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Het batenregister van een kunststofverwerker over vorig jaar: het omstelproject claimt € 180k (vrijgekomen persuren), het OEE-project € 220k (minder stops op dezelfde persen) en het onderhoudsproject € 100k (minder storingen, deels dezelfde uren). Totaal: € 500k.\n\nDe controller laat de P&L zien: het overwerk op de persen daalde met € 260k. Er is geen extra volume verkocht, en het aantal mensen is gelijk gebleven.',
+            ask: 'Wat rapporteer je aan het MT, en wat verander je voor volgend jaar?',
+            reveal: 'Rapporteer € 260k als gerealiseerde harde besparing, en de rest van de claims als vrijgekomen capaciteit die nog geen geld is geworden, met de keuze die er geld van maakt (meer verkopen, of een ploeg schrappen). Wijs achteraf geen winnaar aan tussen de projecten.\n\nVoor volgend jaar: één thuis per baat, een verdeelsleutel die vastligt voordat projecten op dezelfde persen starten, de controller vanaf dag één in het register, en per baat een voorlopende indicator, zoals de persuren per week die verloren gaan aan omstellen en stops.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Het batenregister van een kunststofverwerker over vorig jaar: het omstelproject claimt € 180k (vrijgekomen persuren), het OEE-project € 220k (minder stops op dezelfde persen) en het onderhoudsproject € 100k (minder storingen, deels dezelfde uren). Totaal: € 500k.\n\nDe controller laat de P&L zien: het overwerk op de persen daalde met € 260k. Er is geen extra volume verkocht, en het aantal mensen is gelijk gebleven.',
-        ask: 'Wat rapporteer je aan het MT, en wat verander je voor volgend jaar?',
-        reveal: 'Rapporteer € 260k als gerealiseerde harde besparing, en de rest van de claims als vrijgekomen capaciteit die nog geen geld is geworden, met de keuze die er geld van maakt (meer verkopen, of een ploeg schrappen). Wijs achteraf geen winnaar aan tussen de projecten.\n\nVoor volgend jaar: één thuis per baat, een verdeelsleutel die vastligt voordat projecten op dezelfde persen starten, de controller vanaf dag één in het register, en per baat een voorlopende indicator, zoals de persuren per week die verloren gaan aan omstellen en stops.',
-      },
       said: 'Wat je hoort in portfolioreviews: “Elk project haalde zijn doel, maar de kosten van de fabriek bewogen niet.”',
       recall: [
         {
@@ -1236,6 +2188,21 @@ export default {
           options: ['Het grootste van de twee projecten de hele besparing laten claimen', 'Beide claims rapporteren en de directie achteraf laten kiezen', 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel', 'Het project tellen dat als eerste klaar was'],
           answer: 'Vooraf afspreken wie eigenaar is van de baat, of een verdeelsleutel',
           why: 'Vooraf het thuis van een baat vastleggen voorkomt achteraf ruzie en opgeblazen totalen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je zet een batenregister op voor het portfolio van een fabriek. Wat past daarbij? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De claims van de projecten bij elkaar optellen zonder controle', 'Eén thuis per baat in het register', 'De som van de claims toetsen aan de P&L', 'Volgen tegen de aanloopcurve in plaats van het volle bedrag', 'De controller de definities laten aftekenen'],
+          answers: ['Eén thuis per baat in het register', 'De som van de claims toetsen aan de P&L', 'Volgen tegen de aanloopcurve in plaats van het volle bedrag', 'De controller de definities laten aftekenen'],
+          why: 'Een betrouwbaar register geeft elke baat één thuis, laat de controller de definities tekenen, volgt de aanloop en toetst de som aan de P&L. Ongecontroleerd optellen leidt tot dubbeltelling.',
+        },
+        {
+          q: 'Koppel elk begrip uit het baten volgen aan wat het betekent.',
+          kind: 'match',
+          pairs: [['Meerdere projecten claimen dezelfde euro', 'Dubbeltelling'], ['Baten groeien aan: een kwart van het totaal in het eerste kwartaal', 'Aanloopcurve'], ['Het aandeel orders dat in het systeem wordt gepland', 'Voorlopende indicator'], ['De leverbetrouwbaarheid over het hele jaar', 'Achterlopende indicator']],
+          why: 'Dezelfde euro twee keer claimen is dubbeltelling, groeiende baten volg je tegen de aanloopcurve, wat eerst beweegt is voorlopend, en wat het eindresultaat toont is achterlopend.',
         },
       ],
       situation: {
@@ -1281,19 +2248,65 @@ export default {
           why: 'In hun database haalde zo’n 8,5% budget en planning, en zo’n 0,5% budget, planning én baten.',
         },
       ],
-      teach: [
-        'Businesscases voor grote investeringen beloven vaak meer dan ze waarmaken. De database van Bent Flyvbjerg (How Big Things Get Done, 2023, met Dan Gardner) telt zo’n 16.000 projecten: ruwweg 8,5% bleef binnen budget en planning, en zo’n 0,5% binnen budget, planning én baten.\n\nHij noemt dit de ijzeren wet (iron law): over budget, over tijd, onder de baten, keer op keer. Zijn data gaat vooral over grote projecten; ERP en capex op fabrieksniveau laten vaak een vergelijkbaar patroon zien, in mildere vorm.',
-        'Er zijn twee verklaringen. Optimisme (optimism bias): mensen verwachten oprecht dat het beter gaat dan het gaat, de planningsdrogreden (planning fallacy) die Kahneman en Tversky beschreven. Strategisch mooier voorstellen (strategic misrepresentation): bewust rooskleurige getallen, om goedkeuring te krijgen als afdelingen om dezelfde capex strijden.\n\nDe remedies verschillen. Het eerste vraagt betere methodes; het tweede prikkels en verantwoording, zoals een batenhouder die de case tekent.',
-        'Referentieklasseprognose (reference class forecasting), de buitenblik (outside view) van Kahneman zoals Flyvbjerg die toepast, beoordeelt een case op hoe vergelijkbare eerdere projecten het echt deden. Leverden je laatste vijf automatiseringsprojecten gemiddeld 60% van de beloofde baten, zeg dat dan en corrigeer de nieuwe case.\n\npm.plan leert het voor schattingen van tijd en kosten; hier gaat het om baten. Het Green Book van de Britse schatkist vraagt beoordelaars in dezelfde geest te corrigeren voor optimisme.',
-        'Toets een case bij de gate: wie schreef hem, en wie heeft baat bij goedkeuring? Welke aannames dragen de meeste waarde? Wat als de baat 30% lager is, of een half jaar later komt? Is er een batenhouder die tekent?\n\nHoud een evaluatie na de investering (post-investment review) 12 tot 18 maanden na de opstart: werkelijkheid tegen de case. Voed het resultaat in je referentieklasse; zonder evaluatie leert niemand, en komt volgend jaar hetzelfde optimisme terug.',
-        'De mensenkant: de case van een manager toetsen kan voelen als hem een leugenaar noemen. Breng het als methode, niet als wantrouwen: “We passen dezelfde correctie op elke case toe.”\n\nWaar experts over twisten: critici zoals Love en Ahiaga-Dagbui (2018) zeggen dat overschrijdingen vooral komen door scopewijzigingen en fouten onderweg, en trekken in twijfel hoe Flyvbjerg ze meet; hij antwoordt dat optimisme en strategisch mooier voorstellen achter die wijzigingen zitten. Scherpe vraag bij elke businesscase: “Hoe deden de laatste drie projecten zoals dit het in werkelijkheid?”',
+      parts: [
+        {
+          id: 'iron',
+          title: 'De ijzeren wet',
+          teach: [
+            'Businesscases voor grote investeringen beloven vaak meer dan ze waarmaken. De database van Bent Flyvbjerg (How Big Things Get Done, 2023, met Dan Gardner) telt zo’n 16.000 projecten: ruwweg 8,5% bleef binnen budget en planning, en zo’n 0,5% binnen budget, planning én baten. Hij noemt dit de ijzeren wet (iron law): over budget, over tijd, onder de baten, keer op keer.',
+            'Er zijn twee verklaringen. Optimisme (optimism bias): mensen verwachten oprecht dat het beter gaat dan het gaat. Strategisch mooier voorstellen (strategic misrepresentation): bewust rooskleurige getallen, om goedkeuring te krijgen als afdelingen om dezelfde capex strijden. De remedies verschillen: betere methodes tegen het eerste, prikkels en verantwoording tegen het tweede.',
+          ],
+          why: [
+            'Wie een voorstel schrijft, wil dat het gehaald wordt, en de beste verhalen krijgen het geld. Daardoor wint steeds de meest rooskleurige case, terwijl de gemiddelde uitkomst tegenvalt.',
+            'Bij oprecht optimisme helpt het mensen een betere methode te geven. Bij bewust mooi voorstellen helpt dat niet, want dan moet de prikkel veranderen.',
+          ],
+          simpler: [
+            'Denk aan een aannemer die altijd zegt dat de verbouwing in vier weken klaar is. Soms gelooft hij dat zelf, soms zegt hij het om de klus te krijgen. Voor jou, de klant, is het resultaat hetzelfde: het duurt langer.',
+            'Denk aan twee soorten fouten bij het rekenen. Een leerling die zich vergist weet het niet, en een die slim gokt doet het opzettelijk. De eerste leer je sommen, de tweede leer je dat het niet loont.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'outside',
+          title: 'De buitenblik',
+          teach: [
+            'Referentieklasseprognose (reference class forecasting), de buitenblik (outside view) van Kahneman zoals Flyvbjerg die toepast, beoordeelt een case op hoe vergelijkbare eerdere projecten het echt deden. Belooft een case € 200k per jaar en leverden je laatste automatiseringsprojecten gemiddeld 60% van wat ze beloofden, dan reken je met € 120k per jaar.',
+            'Gebruik daarvoor de eigen evaluaties of een externe set van vergelijkbare projecten, niet het gedetailleerde plan van dit ene project. Het Green Book van de Britse schatkist vraagt beoordelaars in dezelfde geest te corrigeren voor optimisme.',
+          ],
+          why: [
+            'Wie naar zijn eigen plan kijkt, ziet alle redenen waarom het zal lukken. Vergelijkbare projecten laten zien wat er gemiddeld gebeurt, ook al denkt niemand dat zijn project de uitzondering is.',
+            'Een percentage uit eerdere projecten is een feit en geen mening. Daarmee verandert de discussie van “geloof ik jou” in “wat gebeurde er de vorige keer”.',
+          ],
+          simpler: [
+            'Denk aan het inschatten hoe lang je over een reis doet. Kijk je naar je eigen plan, dan reken je op geen files. Kijk je naar hoe lang de vorige keren duurde, dan weet je wat echt gebeurt.',
+            'Denk aan een kok die gehoord heeft dat een bepaald kookboek altijd gerechten belooft die langer duren dan er staat. Hij verwacht zelf een snel gerecht, maar plant vooraf extra tijd in, omdat wat de anderen overkwam een betere gids is.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'review',
+          title: 'Toetsen en leren',
+          teach: [
+            'Toets een case bij de gate: wie schreef hem, en wie heeft baat bij goedkeuring? Welke aannames dragen de meeste waarde? Wat als de baat 30% lager is, een half jaar later komt of de kosten hoger uitvallen? Is er een batenhouder die tekent?\n\nHoud een evaluatie na de investering (post-investment review) 12 tot 18 maanden na de opstart: werkelijkheid tegen de case. Voed het resultaat in je referentieklasse, anders komt volgend jaar hetzelfde optimisme terug.',
+            'De mensenkant: de case van een manager toetsen kan voelen als hem een leugenaar noemen. Breng het als methode, niet als wantrouwen: “We passen dezelfde correctie op elke case toe.” Waar experts over twisten: critici zeggen dat overschrijdingen vooral komen door scopewijzigingen onderweg; Flyvbjerg zegt dat optimisme daarachter zit.',
+          ],
+          why: [
+            'Een case die niet getest wordt, krijgt het voordeel van de twijfel. Stel je de vragen vooraf, dan ziet de directie welke aanname de hele waarde draagt.',
+            'Zonder terugkijken weet niemand hoe ver de beloftes van de werkelijkheid af zaten. Elke evaluatie vult de referentieklasse en maakt de volgende case beter te toetsen.',
+          ],
+          simpler: [
+            'Denk aan een huis kopen. Je vraagt wie de woning aanprijst en wat die ervan wint, en je laat een keuring doen. Een jaar later check je of het huis net zo is als beloofd, zodat je volgende keer scherper kiest.',
+            'Denk aan een collega die uitlegt dat je zijn werk steeds opnieuw moet controleren. Het voelt als wantrouwen. Zeg je dat je bij iedereen dezelfde controle doet, dan neemt niemand het persoonlijk.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'De investeringscommissie van een metaalgroep bekijkt een automatiseringscase van één fabriek: € 1,1 miljoen investering, € 400k per jaar besparing, dus een terugverdientijd van 2,75 jaar tegen een groepsnorm van 3 jaar.\n\nDe groepscontroller heeft de evaluaties van de laatste vier automatiseringsprojecten: gemiddeld leverden ze 65% van de beloofde besparing, en de besparing begon zo’n zes maanden later dan gepland.',
+            ask: 'Wat zou jij de commissie adviseren?',
+            reveal: 'Corrigeer de case met de referentieklasse: 65% van € 400k is € 260k per jaar, dus een terugverdientijd van 1,1 ÷ 0,26 = 4,2 jaar, plus de gebruikelijke zes maanden vertraging. Dat haalt de norm niet.\n\nWijs hem niet botweg af. Stuur hem terug met vragen: welke aannames dragen de besparing, kan het gefaseerd (eerst één cel), en wie tekent als batenhouder? Spreek af dat elke case voortaan dezelfde correctie krijgt, en plan de evaluatie van deze nu al.',
+          },
+          ask: ['r3', 'c0', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'De investeringscommissie van een metaalgroep bekijkt een automatiseringscase van één fabriek: € 1,1 miljoen investering, € 400k per jaar besparing, dus een terugverdientijd van 2,75 jaar tegen een groepsnorm van 3 jaar.\n\nDe groepscontroller heeft de evaluaties van de laatste vier automatiseringsprojecten: gemiddeld leverden ze 65% van de beloofde besparing, en de besparing begon zo’n zes maanden later dan gepland.',
-        ask: 'Wat zou jij de commissie adviseren?',
-        reveal: 'Corrigeer de case met de referentieklasse: 65% van € 400k is € 260k per jaar, dus een terugverdientijd van 1,1 ÷ 0,26 = 4,2 jaar, plus de gebruikelijke zes maanden vertraging. Dat haalt de norm niet.\n\nWijs hem niet botweg af. Stuur hem terug met vragen: welke aannames dragen de besparing, kan het gefaseerd (eerst één cel), en wie tekent als batenhouder? Spreek af dat elke case voortaan dezelfde correctie krijgt, en plan de evaluatie van deze nu al.',
-      },
       said: 'Wat je hoort in investeringscommissies: “Deze is anders. We hebben hem echt heel goed doordacht.”',
       recall: [
         {
@@ -1321,6 +2334,21 @@ export default {
           options: ['Om te beslissen over de bonus van de projectmanager', 'Om de leverancier te beoordelen voor de volgende aanbesteding', 'Om het project opnieuw op te starten als de baten tegenvallen', 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases'],
           answer: 'Om werkelijkheid met belofte te vergelijken voor nieuwe cases',
           why: 'Zo bouw je de referentieklasse op die de volgende businesscases realistischer maakt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je toetst bij de gate een businesscase voor een nieuwe lijn. Wat is een goede aanpak? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De case goedkeuren omdat de manager er zelf in gelooft', 'Vragen wie de case schreef en wie baat heeft bij goedkeuring', 'De referentieklasse overslaan omdat dit project uniek is', 'Vragen wat er gebeurt als de baat 30% lager uitvalt', 'Een batenhouder laten tekenen'],
+          answers: ['Vragen wie de case schreef en wie baat heeft bij goedkeuring', 'Vragen wat er gebeurt als de baat 30% lager uitvalt', 'Een batenhouder laten tekenen'],
+          why: 'Een goede toets kijkt naar wie baat heeft bij goedkeuring, test de gevoeligheid van de baat en eist een batenhouder. Geloof van de manager en “dit project is uniek” zijn juist de redenen waarom cases te mooi worden.',
+        },
+        {
+          q: 'Zet de stappen van een correctie met de buitenblik in de goede volgorde.',
+          kind: 'order',
+          items: ['Zoek vergelijkbare eerdere projecten, de referentieklasse', 'Bepaal hoeveel van de belofte ze gemiddeld haalden', 'Corrigeer de nieuwe case met dat percentage', 'Houd na de opstart een evaluatie en voed het resultaat terug'],
+          why: 'Je begint bij vergelijkbare projecten, bepaalt het gemiddelde dat zij haalden, corrigeert de nieuwe case daarmee, en voedt na de evaluatie het resultaat terug in de referentieklasse.',
         },
       ],
       situation: {

@@ -837,6 +837,91 @@
       "dutch",
       "two",
       "profile"
+    ],
+    "pm.portfolio.programme": [
+      "seams",
+      "dependencies",
+      "board"
+    ],
+    "pm.portfolio.msp": [
+      "roles",
+      "vision",
+      "tranches",
+      "benefits"
+    ],
+    "pm.portfolio.dependencies": [
+      "register",
+      "merge",
+      "interfaces"
+    ],
+    "pm.portfolio.tranches": [
+      "saturation",
+      "review",
+      "closure"
+    ],
+    "pm.portfolio.prioritise": [
+      "value",
+      "line",
+      "saynot"
+    ],
+    "pm.portfolio.capacity": [
+      "matrix",
+      "availability",
+      "switching",
+      "conflicts"
+    ],
+    "pm.portfolio.costofdelay": [
+      "cod",
+      "cd3",
+      "limits"
+    ],
+    "pm.portfolio.balance": [
+      "mandatory",
+      "buckets",
+      "zombies"
+    ],
+    "pm.portfolio.governance": [
+      "authority",
+      "meeting",
+      "escalate",
+      "mandate"
+    ],
+    "pm.portfolio.gates": [
+      "stagegate",
+      "authority",
+      "criteria",
+      "people"
+    ],
+    "pm.portfolio.boardroom": [
+      "a4",
+      "prewire",
+      "questions"
+    ],
+    "pm.portfolio.assurance": [
+      "independent",
+      "gateway",
+      "pmo"
+    ],
+    "pm.portfolio.benefits": [
+      "levels",
+      "owner",
+      "follow"
+    ],
+    "pm.portfolio.benefitsmap": [
+      "read",
+      "backwards",
+      "negative",
+      "phases"
+    ],
+    "pm.portfolio.tracking": [
+      "register",
+      "rampup",
+      "pnl"
+    ],
+    "pm.portfolio.realism": [
+      "iron",
+      "outside",
+      "review"
     ]
   }
 }

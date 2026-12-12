@@ -5,7 +5,7 @@ export default {
       id: 'b1',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'Test: if you can drop one project and the goal still holds, it belongs in the portfolio' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'Drop one project in your mind. If the goal still stands, it does not belong.' },
       kind: 'all',
       q: 'A hospital sets one goal: cut the wait for an outpatient appointment from 6 weeks to 3. Five projects are proposed. Which of them belong in a programme for this goal? Select all that apply.',
       options: [
@@ -26,7 +26,7 @@ export default {
       id: 'b2',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'It meets monthly and decides on the seams: sequencing, shared people, moving scope' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'It meets monthly and decides only on the seams: sequencing, shared people, and scope' },
       kind: 'match',
       q: 'A programme in a retail chain is under way. Match each issue to the place where it is decided.',
       pairs: [
@@ -40,7 +40,7 @@ export default {
       id: 'b3',
       topic: 'programmes',
       level: 1,
-      source: { lesson: 'pm.portfolio.programme', quote: 'The fix: report the outcome number itself every month, next to the project statuses.' },
+      source: { lesson: 'pm.portfolio.programme', quote: 'The fix: report the outcome number itself every month, for example the cancellations, next to the project statuses.' },
       kind: 'mc',
       q: 'At the monthly report of a bank’s mortgage programme, all three projects show green. The one figure the programme exists for, the share of applications processed within 5 days, has stayed at 61% for four months. What do you change first?',
       options: [
@@ -56,7 +56,7 @@ export default {
       id: 'b4',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'It starts with a vision statement: a short picture of the future, written for the people on the floor, not for the board.' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'It starts with a vision (vision statement): a short picture of the future, written for the people on the shop floor, not for the board.' },
       kind: 'best',
       q: 'A distribution company starts a programme to put its three warehouses on one planning system. The programme manager drafts four vision statements. Which is the best?',
       options: [
@@ -73,7 +73,7 @@ export default {
       id: 'b5',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'Use it when a change is too big or too uncertain for one project, such as an ERP programme' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'Use it when a change is too big or too uncertain for one project.' },
       kind: 'mc',
       q: 'Which of these changes calls for a programme run with MSP, rather than a single project?',
       options: [
@@ -89,7 +89,7 @@ export default {
       id: 'b6',
       topic: 'programmes',
       level: 2,
-      source: { lesson: 'pm.portfolio.msp', quote: 'A tranche is a block of projects that ends in a step change the business can use' },
+      source: { lesson: 'pm.portfolio.msp', quote: 'A tranche is a block of projects that ends in a step the business can use.' },
       kind: 'best',
       q: 'A telecom firm moves 600 call-centre agents in three cities to a new customer system. Which tranche plan is best?',
       options: [
@@ -106,7 +106,7 @@ export default {
       id: 'b7',
       topic: 'programmes',
       level: 3,
-      source: { lesson: 'pm.portfolio.dependencies', quote: 'Keep an integrated plan: one level above the projects, showing only the key milestones and the dependencies between them.' },
+      source: { lesson: 'pm.portfolio.dependencies', quote: 'Keep an integrated plan: one plan above the projects, with only the key milestones and the dependencies between them.' },
       kind: 'all',
       q: 'A programme with four projects keeps one integrated plan above the projects, which its board must be able to read in ten minutes. Which lines belong on it? Select all that apply.',
       options: [
@@ -126,7 +126,7 @@ export default {
       id: 'b8',
       topic: 'programmes',
       level: 3,
-      source: { lesson: 'pm.portfolio.dependencies', quote: 'decouple (a temporary interface, or a test stub: a stand-in that mimics the other side for testing)' },
+      source: { lesson: 'pm.portfolio.dependencies', quote: 'decouple (a temporary link, or a test stub: a fake version of the other side to test against)' },
       kind: 'best',
       q: 'A new warehouse system must be tested against a carrier’s booking system, but the carrier’s test environment only opens in the third quarter, after your planned go-live. Which approach is best?',
       options: [
@@ -143,7 +143,7 @@ export default {
       id: 'b9',
       topic: 'programmes',
       level: 4,
-      source: { lesson: 'pm.portfolio.tranches', quote: 'It should stay within what the hardest-hit group can absorb, and bring benefits early.' },
+      source: { lesson: 'pm.portfolio.tranches', quote: 'It stays within what the hardest-hit group can handle and delivers benefits early.' },
       kind: 'best',
       q: 'At a bank the branch managers are to absorb a new core system in March (heatmap score 4), a new complaints process in April (2), a rebrand in May (2) and a mandatory compliance training (2), all in one quarter. The agreed limit for branch managers is 6 points, and the sponsor does not want to move the system date. Which proposal is best?',
       options: [
@@ -160,7 +160,7 @@ export default {
       id: 'b10',
       topic: 'programmes',
       level: 4,
-      source: { lesson: 'pm.portfolio.tranches', quote: 'were the capabilities delivered, are they used, are the benefits starting, does the business case still hold' },
+      source: { lesson: 'pm.portfolio.tranches', quote: 'are the capabilities delivered, are they used, are the benefits starting, does the business case still hold' },
       kind: 'mc',
       q: 'Tranche 2 of a programme at an insurer has delivered new claims screens. Six weeks after go-live, 30% of the claim handlers use them; the others keep their own spreadsheets. No benefit has started and the business case still holds. Tranche 3, a roll-out to two more offices, is due to start next month. What should the board decide at the end-of-tranche review?',
       options: [
@@ -176,7 +176,7 @@ export default {
       id: 'b11',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'The bottleneck is the resource that limits how much gets done: usually a few scarce experts, not money.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'What decides how much gets done is the bottleneck: usually a few scarce experts, not money.' },
       kind: 'order',
       q: 'Two process engineers are the bottleneck of a brewery’s improvement portfolio. Rank these four projects by risk-adjusted value per engineer day, the best first.',
       items: [
@@ -191,7 +191,7 @@ export default {
       id: 'b12',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'The bottleneck is the resource that limits how much gets done: usually a few scarce experts, not money.' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'What decides how much gets done is the bottleneck: usually a few scarce experts, not money.' },
       kind: 'gap',
       q: 'Fill in the missing number.',
       text: 'A project is worth €210k a year and needs 30 days of a scarce process engineer plus 150 days of operators, who are plentiful. Its value per scarce day is €___k.',
@@ -203,7 +203,7 @@ export default {
       id: 'b13',
       topic: 'priorities',
       level: 1,
-      source: { lesson: 'pm.portfolio.prioritise', quote: 'average lead time (start to finish) = work in progress ÷ throughput (projects finished per period)' },
+      source: { lesson: 'pm.portfolio.prioritise', quote: 'How long a project takes from start to finish, the lead time, follows from work in progress divided by throughput (projects finished per period).' },
       kind: 'mc',
       q: 'A university IT department finishes 5 projects a quarter and has 15 open. The dean pauses 5 of them, and the department keeps finishing 5 a quarter. About how long does a project now take from start to finish, on average?',
       options: [
@@ -219,7 +219,7 @@ export default {
       id: 'b14',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'Overbooked rows are your resource conflicts: more days promised to projects than the person has.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'Then someone has promised more days to projects than they have: a resource conflict.' },
       kind: 'all',
       q: 'A capacity matrix of a logistics firm lists, per person, the project days available next month and the days booked. Which people are overbooked? Select all that apply.',
       options: [
@@ -239,7 +239,7 @@ export default {
       id: 'b15',
       topic: 'priorities',
       level: 2,
-      source: { lesson: 'pm.portfolio.capacity', quote: 'And each project waits for that person, so lead times, the calendar time from start to finish, grow.' },
+      source: { lesson: 'pm.portfolio.capacity', quote: 'On top of that, every project waits for that person, so the lead time (the calendar time from start to finish) grows.' },
       kind: 'mc',
       q: 'A migration job needs 20 days of the company’s one database specialist, who can give projects 5 days a month. If she starts on 1 February, when is the job realistically done?',
       options: [
@@ -255,7 +255,7 @@ export default {
       id: 'b16',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'Fixed date: little cost until a deadline, then a big one' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'Fixed date: little cost until a deadline, then suddenly a lot' },
       kind: 'match',
       q: 'A plant’s capex committee has three items on the table. Match each to the urgency profile that fits it best.',
       pairs: [
@@ -269,7 +269,7 @@ export default {
       id: 'b17',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'CD3, cost of delay divided by duration, orders a queue when one team does one job at a time: highest first.' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'It puts a queue in order when one team does one job at a time: highest first.' },
       kind: 'order',
       q: 'One engineering team does one job at a time. Put these four projects in the order that costs the least in delay, first job first.',
       items: [
@@ -284,7 +284,7 @@ export default {
       id: 'b18',
       topic: 'priorities',
       level: 3,
-      source: { lesson: 'pm.portfolio.costofdelay', quote: 'A fixed-date item needs a latest start date, not just a rank.' },
+      source: { lesson: 'pm.portfolio.costofdelay', quote: 'A project with a fixed date needs a latest start date, not just a place in the queue.' },
       kind: 'best',
       q: 'One team has two projects. L, a new labelling line, saves €45k a month and takes 3 months. S, software required by law from month 7, takes 4 months; waiting costs nothing until month 7 and €100k a month after it. Which plan is best?',
       options: [
@@ -301,7 +301,7 @@ export default {
       id: 'b19',
       topic: 'priorities',
       level: 4,
-      source: { lesson: 'pm.portfolio.balance', quote: 'Take mandatory projects off the top before you rank: safety, legal compliance, keeping a permit.' },
+      source: { lesson: 'pm.portfolio.balance', quote: 'Take every mandatory project out before you rank: safety, legal requirements, keeping a permit.' },
       kind: 'all',
       q: 'A medicine maker sets aside capacity for mandatory projects before ranking the rest. Which of these requests can legitimately come off the top? Select all that apply.',
       options: [
@@ -321,7 +321,7 @@ export default {
       id: 'b20',
       topic: 'priorities',
       level: 4,
-      source: { lesson: 'pm.portfolio.balance', quote: 'Stop zombie projects: officially alive, but not moving or without a realistic business case.' },
+      source: { lesson: 'pm.portfolio.balance', quote: 'Stop zombie projects: officially still alive, but they do not move or no longer have a realistic business case.' },
       kind: 'mc',
       q: 'At the quarterly portfolio review of a water utility, four running projects are discussed. Which one is the zombie?',
       options: [
@@ -337,7 +337,7 @@ export default {
       id: 'b21',
       topic: 'governance',
       level: 1,
-      source: { lesson: 'pm.portfolio.governance', quote: 'the project lead decides within 10% on budget and two weeks on timeline; the steering group decides beyond that' },
+      source: { lesson: 'pm.portfolio.governance', quote: 'the project lead decides within 10% on budget and two weeks on schedule; beyond that the steering group' },
       kind: 'mc',
       q: 'On a hospital IT project the project lead may decide up to 5% on budget and 3 weeks on the timeline; the steering group decides up to 15% and 8 weeks; the board decides beyond that. The forecast now shows 4% over budget and a delay of 5 weeks. Who decides?',
       options: [
@@ -353,7 +353,7 @@ export default {
       id: 'b22',
       topic: 'governance',
       level: 1,
-      source: { lesson: 'pm.portfolio.governance', quote: 'The agenda lists decisions, not updates.' },
+      source: { lesson: 'pm.portfolio.governance', quote: 'The agenda holds decisions, not updates' },
       kind: 'all',
       q: 'A steering group prepares the agenda for next week’s meeting on a municipality’s housing programme. Which items belong on it as decisions to be taken? Select all that apply.',
       options: [
@@ -373,7 +373,7 @@ export default {
       id: 'b23',
       topic: 'governance',
       level: 2,
-      source: { lesson: 'pm.portfolio.gates', quote: 'go (fund the next stage), kill (stop), hold (good, but no money or people now) and recycle (redo part of the stage)' },
+      source: { lesson: 'pm.portfolio.gates', quote: 'go (fund the next phase), kill (stop), hold (good, but no money or people now) and recycle (redo part of the phase)' },
       kind: 'match',
       q: 'Four capex proposals reach the gate of a food-packaging group. Match each situation to the best gate decision.',
       pairs: [
@@ -388,7 +388,7 @@ export default {
       id: 'b24',
       topic: 'governance',
       level: 2,
-      source: { lesson: 'pm.portfolio.gates', quote: 'Watch for salami slicing: splitting one €400k investment into eight requests of €50k to stay under someone’s limit.' },
+      source: { lesson: 'pm.portfolio.gates', quote: 'Watch for salami slicing: cutting one €400k investment into eight requests of €50k to stay under someone’s limit.' },
       kind: 'mc',
       q: 'The site manager of a logistics firm may approve up to €60k. In one month he signs requests of €58k, €55k and €57k for the same sorting line, all with the same supplier. What should the controller do?',
       options: [
@@ -404,7 +404,7 @@ export default {
       id: 'b25',
       topic: 'governance',
       level: 2,
-      source: { lesson: 'pm.portfolio.gates', quote: 'Gates fail when they never kill.' },
+      source: { lesson: 'pm.portfolio.gates', quote: 'Gates fail when they never stop anything.' },
       kind: 'best',
       q: 'In its yearly review, a chemicals plant finds that all 22 projects that reached the first gate in the last two years got a go. Engineering’s pipeline is now full for two years. What is the best change?',
       options: [
@@ -421,7 +421,7 @@ export default {
       id: 'b26',
       topic: 'governance',
       level: 3,
-      source: { lesson: 'pm.portfolio.boardroom', quote: 'your recommendation, and what happens if they don’t decide' },
+      source: { lesson: 'pm.portfolio.boardroom', quote: 'your recommendation, and what happens if they do not decide' },
       kind: 'best',
       q: 'Your board paper asks for €850k to replace the two bottle washers of a beverage plant. The options and the recommendation are written. Which sentence best fills the part on what happens if the board does not decide?',
       options: [
@@ -438,7 +438,7 @@ export default {
       id: 'b27',
       topic: 'governance',
       level: 3,
-      source: { lesson: 'pm.portfolio.boardroom', quote: 'If someone will oppose, you want to know now, not in the room.' },
+      source: { lesson: 'pm.portfolio.boardroom', quote: 'If someone is going to obstruct, you want to know now, not in the room.' },
       kind: 'mc',
       q: 'Two weeks before the board meeting you walk your proposal through with the CEO and the COO, who support it. You skip the finance director, who opposed your last two proposals, to avoid giving her time to build a case. What is wrong with this approach?',
       options: [
@@ -454,7 +454,7 @@ export default {
       id: 'b28',
       topic: 'governance',
       level: 3,
-      source: { lesson: 'pm.portfolio.boardroom', quote: 'Don’t walk through twenty slides; they will interrupt you at slide three anyway.' },
+      source: { lesson: 'pm.portfolio.boardroom', quote: 'Do not walk through twenty slides; they will interrupt you at slide three anyway.' },
       kind: 'best',
       q: 'Right before your slot, the chair announces that the item is cut from 20 to 10 minutes. You have 14 slides ready. What is the best thing to do?',
       options: [
@@ -471,7 +471,7 @@ export default {
       id: 'b29',
       topic: 'governance',
       level: 4,
-      source: { lesson: 'pm.portfolio.assurance', quote: 'supportive (templates, reporting), controlling (demands that methods are followed) and directive (manages projects itself)' },
+      source: { lesson: 'pm.portfolio.assurance', quote: 'supportive (templates, reporting), controlling (requires methods to be followed) and directive (leads projects itself)' },
       kind: 'match',
       q: 'Three companies describe what their programme office does. Match each to the type of PMO.',
       pairs: [
@@ -502,7 +502,7 @@ export default {
       id: 'b31',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'and there is a trigger: if the number slips past an agreed level two months in a row, the owner acts.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'if the figure drops below an agreed level two months in a row, the owner steps in' },
       kind: 'gap',
       q: 'Fill in the missing number.',
       text: 'A benefit owner will act if a monthly figure falls below 92% two months in a row. In the first six months after go-live it reads 94, 91, 93, 90, 89 and 95. The trigger fires after month ___.',
@@ -514,7 +514,7 @@ export default {
       id: 'b32',
       topic: 'benefits',
       level: 1,
-      source: { lesson: 'pm.portfolio.benefits', quote: 'The cleanest evidence is a comparison: a region without the check over the same months.' },
+      source: { lesson: 'pm.portfolio.benefits', quote: 'the strongest proof is a region without the check in the same months' },
       kind: 'order',
       q: 'A training programme is meant to cut errors on a packing line. Rank these pieces of evidence that the training caused the drop, from weakest to strongest.',
       items: [
@@ -529,7 +529,7 @@ export default {
       id: 'b33',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Put dis-benefits on the map too: negative effects someone feels, such as planners losing their own spreadsheets or operators scanning more.' },
+      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'a downside someone feels, such as planners who lose their own spreadsheets or operators who have to scan more' },
       kind: 'all',
       q: 'A programme gives customers a self-service portal for orders. Which of these are dis-benefits that belong on the benefits map, each with an owner? Select all that apply.',
       options: [
@@ -550,7 +550,7 @@ export default {
       id: 'b34',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Track the intermediate ones to learn early whether the chain works.' },
+      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Follow the interim benefits to learn early whether the chain works.' },
       kind: 'best',
       q: 'A programme to cut unplanned downtime installs condition sensors on 60 machines. Technicians are to act on the alerts. Four months after go-live the board asks whether the chain is working, long before downtime figures can show it. Which measure is best to track now?',
       options: [
@@ -567,7 +567,7 @@ export default {
       id: 'b35',
       topic: 'benefits',
       level: 2,
-      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Build it backwards. Start at the objective and ask: which benefit shows we got there?' },
+      source: { lesson: 'pm.portfolio.benefitsmap', quote: 'Build it backwards. Start at the goal and ask: by which benefit will we see that we are there?' },
       kind: 'mc',
       q: 'An airline wants to cut late departures. In the first workshop for the benefits map, one participant starts with a list of features of the new planning software. Which question should the facilitator ask instead?',
       options: [
@@ -583,7 +583,7 @@ export default {
       id: 'b36',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.portfolio.tracking', quote: 'Track actuals against that ramp-up, not against the full number.' },
+      source: { lesson: 'pm.portfolio.tracking', quote: 'Track reality against that ramp-up, not against the full amount.' },
       kind: 'mc',
       q: 'A benefit of €360k a year is planned to ramp up: 10% in the first quarter after go-live, 40% in the second, full from the third. At the end of the second quarter the actual run rate is 30% of the full amount. How should this be reported?',
       options: [
@@ -599,7 +599,7 @@ export default {
       id: 'b37',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.portfolio.tracking', quote: 'some boards only count savings visible in the P&L (hard savings); others also track freed capacity and soft gains' },
+      source: { lesson: 'pm.portfolio.tracking', quote: 'some boards count only savings visible in the P&L (hard savings)' },
       kind: 'all',
       q: 'A manufacturer’s board counts only savings that will show in the P&L. Which of these claims will? Select all that apply.',
       options: [
@@ -622,7 +622,7 @@ export default {
       id: 'b38',
       topic: 'benefits',
       level: 3,
-      source: { lesson: 'pm.portfolio.tracking', quote: 'Benefits erode when volume changes the baseline or people slip back.' },
+      source: { lesson: 'pm.portfolio.tracking', quote: 'Benefits wear off when volume shifts the baseline or people fall back.' },
       kind: 'best',
       q: 'A project to cut machine downtime reports overtime down from 1,000 to 700 hours a quarter. In the same quarter the plant’s output fell by 25% because of weak demand. The controller hesitates to book the saving. What is the best next step?',
       options: [
@@ -639,7 +639,7 @@ export default {
       id: 'b39',
       topic: 'benefits',
       level: 4,
-      source: { lesson: 'pm.portfolio.realism', quote: 'The first needs better methods; the second needs incentives and accountability, such as a benefit owner who signs the case.' },
+      source: { lesson: 'pm.portfolio.realism', quote: 'The remedies differ: better methods against the first, incentives and accountability against the second.' },
       kind: 'match',
       q: 'Three business cases at a capex committee show different problems. Match each to the remedy that fits it best.',
       pairs: [
@@ -653,7 +653,7 @@ export default {
       id: 'b40',
       topic: 'benefits',
       level: 4,
-      source: { lesson: 'pm.portfolio.realism', quote: 'judges a case by how similar past projects actually did' },
+      source: { lesson: 'pm.portfolio.realism', quote: 'judges a case by how comparable earlier projects really did' },
       kind: 'best',
       q: 'A retailer’s board reviews a case for an automated pallet shuttle at one warehouse, with savings of €300k a year. The controller wants a reference class to check the savings. Which set of past projects is best?',
       options: [
