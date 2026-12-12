@@ -13,18 +13,86 @@ export default {
           why: 'Amber: there is a risk, but the team can recover with its own actions. Red is for what cannot be done without the steering group stepping in. Leaving it green hides the risk.',
         },
       ],
-      teach: [
-        'Most projects report a RAG status: red, amber or green. It only works if you agree at the start what the colours mean.\n\nA workable set: green, on track for the next milestone, a dated checkpoint such as “pilot starts”, without extra help. Amber, at risk, but the team can recover with its own actions. Red, will miss unless the steering group acts.\n\nThen red is not a failure; it is a request for a decision.',
-        'The watermelon project: green outside, red inside. Reports stay green until two weeks before the deadline, then jump to red. People hope to catch up, and fear the messenger gets shot. Psychologists call this reluctance to pass on bad news the MUM effect, from “keep mum”, stay silent (Rosen and Tesser, 1970).\n\nThe cost: by then the options are gone. Bad news early is cheap; bad news late is expensive.',
-        'Structure bad news in four parts: what happened, what it means for the milestone, what I propose, what I need from you.\n\n“The system access is six weeks late. That moves the pilot from week 8 to week 12. I propose we start the pilot on paper in week 8. I need your OK and a call from you to the IT manager.” That last part is an escalation: taking a problem to someone who can decide or help, with a proposal.',
-        'The people side: client team members may ask you to “keep it green for now”. Don’t argue in the corridor. Say: “I get it, nobody likes red. But if we say it now, the sponsor can still help. In six weeks, he can’t.”\n\nAs an outsider you can often say what insiders can’t. Use that with care, and always tell the owner before the sponsor hears it.',
-        'Report a forecast, not only progress: where will we land at the end, given what we know today? “70% of tasks done” says little; “the savings will come out at 180,000 euro, not 300,000” says a lot.\n\nA common failure: colours set on gut feeling. Ask the sharp question in every review: “What would have to happen for this to turn red?” If nobody can answer, the green means nothing.',
+      parts: [
+        {
+          id: 'colours',
+          title: 'What the colours mean',
+          teach: [
+            'Three people all report “green”. One means everything is running, another that they are not worried, the third that it is not bad yet. Most projects report a RAG status: red, amber or green. It only works if you agree at the start what each colour means.',
+            'A workable agreement. Green: on track for the next milestone, a dated checkpoint such as “pilot starts”, without extra help. Amber: at risk, but the team can recover with its own actions. Red: will miss unless the steering group acts. The steering group is the meeting of managers who decide about the project.\n\nSo red is not a failure but a request for a decision.',
+          ],
+          why: [
+            'A colour without an agreement is an opinion: everyone puts their own threshold in it. With a fixed definition, two reports from two people say the same thing.',
+            'The colours follow who has to act: with green nobody, with amber the team itself, with red the steering group. That is why red is a request for help and not a verdict on the team.',
+          ],
+          simpler: [
+            'Think of a traffic light nobody has explained. One driver stops at amber, another speeds up. Only with an agreed rule does the same colour mean the same to everyone.',
+            'Think of a smoke alarm, a fire extinguisher and the fire brigade. A small fire you put out yourself, a big one you call the brigade for. Calling is no shame: the fire is simply bigger than you can handle.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.status.rag',
+              alt: 'Table of the three RAG colours and what each means: green on track, amber at risk but recoverable by the team, red will miss unless the steering group acts.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'melon',
+          title: 'Report bad news early',
+          teach: [
+            'The watermelon project: green outside, red inside. The reports stay green until two weeks before the deadline and then jump to red. People hope to catch up and fear the messenger will take the blame. That reluctance to pass on bad news is called the MUM effect, from “keep mum”: stay silent.',
+            'The price of reporting late is that the options are gone. Report red with five months to go and the sponsor, the manager who pays for the project and decides about it, can still arrange extra people or time. Two weeks before the deadline that is no longer possible. Bad news early is cheap; bad news late is expensive.',
+          ],
+          why: [
+            'Whoever reports bad news pays for it at once with discomfort, while the benefit of reporting early only comes later. So people put it off and hope it sorts itself out.',
+            'A solution needs time, money and people, and those are mostly available at the start. Every week that passes an option falls away, because the deadline comes closer.',
+          ],
+          simpler: [
+            'Think of a flat tyre you ignore for a week because you hope it passes and nobody wants to be the one to say it. From outside the car looks fine, while inside the tyre gets flatter.',
+            'Think of a fuel gauge. Say you need fuel when the tank is a quarter full and you simply drive to a pump. Say it when the engine sputters and you are stuck beside the motorway, where every choice is expensive.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'news',
+          title: 'Bad news in four parts',
+          teach: [
+            'Bring bad news in four parts, in this order: what happened, what it means for the milestone, what you propose and what you need from the other person. Leave out who caused it: that turns it into a blame conversation.',
+            'For example: “The system access is six weeks late. That moves the pilot from week 8 to week 12. I propose we start the pilot on paper in week 8. I need your OK and a call from you to the IT manager.” That last part is an escalation: taking a problem to someone who can decide or help, with a proposal attached.',
+          ],
+          why: [
+            'The listener has to be able to choose quickly. First the fact and the consequence, then a proposal and a request: that way they need to work nothing out themselves and can say yes or no at once.',
+            'A problem without a proposal leaves the other person with a worry. With a proposal and a concrete request they get something to respond to, so the chance something happens is greater.',
+          ],
+          simpler: [
+            'Think of a message to your doctor: I have had a fever since yesterday, I fear it is my lungs, I would like an appointment. It says what is wrong, what it means and what you want. The doctor need not ask anything back.',
+            'Think of a child who says: my bike is broken. The parent can do nothing. If the child says: the chain is off, can you help me put it back, the parent knows exactly what is being asked.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Week 6 of a project at a grid operator. The pilot needs system access, which IT promised for week 5. It’s not there and IT now says week 11.\n\nYour team lead wants to report amber. You check the definitions: the team cannot fix IT itself, and the pilot slips four weeks unless someone acts. That’s red.\n\nYou first tell the team lead and the IT contact what you will report. In the steering group: “Red on the pilot. Access is six weeks late, which moves the pilot from week 8 to week 12. Proposal: start on paper in week 8 with two planners. I need your OK, and a call from you to the IT manager about the date.” The sponsor agrees and calls the same afternoon.',
+          },
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'people',
+          title: 'When they want green kept',
+          teach: [
+            'Client team members may ask you to “keep it green for now”. Do not argue about it in the corridor. Say: “I get it, nobody likes red. But if we say it now, the sponsor can still help. In six weeks, they can’t.”\n\nAlways tell the owner of the work first, before the sponsor hears it.',
+            'Report a forecast, not only progress: where will we land at the end, given what we know today? “70% of the tasks done” says little; “the savings will come out at 180,000 euro, not 300,000” says a lot.\n\nAsk the sharp question in every review: “What would have to happen for this to turn red?” If nobody can say, the green means nothing.',
+          ],
+          why: [
+            'People ask for green out of fear of the reaction, not out of ill will. If you acknowledge that fear and show what reporting early gives them, the trade-off changes for them.',
+            'A percentage of finished tasks says how much is done, not whether the goal will be reached. A forecast calculates through to the end, and only that shows the outcome drifting.',
+          ],
+          simpler: [
+            'Think of a colleague who asks you not to pass on their mistake. Say kindly that it can still be fixed now and they see it is in their interest. Say a blunt no and they close up.',
+            'Think of a marathon runner who says they have already run fifteen kilometres. That is progress. The coach asks: what time will you finish if you hold this pace? That is the forecast, and it says whether you reach the finish.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      pictures: [{ id: 'pm.run.status.rag', after: 0, alt: 'Table of the three RAG colours and what each means: green on track, amber at risk but recoverable by the team, red will miss unless the steering group acts.' }],
-      example: {
-        kind: 'worked',
-        text: 'Week 6 of a project at a grid operator. The pilot needs system access, which IT promised for week 5. It’s not there and IT now says week 11.\n\nYour team lead wants to report amber. You check the definitions: the team cannot fix IT itself, and the pilot slips four weeks unless someone acts. That’s red.\n\nYou first tell the team lead and the IT contact what you will report. In the steering group: “Red on the pilot. Access is six weeks late, which moves the pilot from week 8 to week 12. Proposal: start on paper in week 8 with two planners. I need your OK, and a call from you to the IT manager about the date.” The sponsor agrees and calls the same afternoon.',
-      },
       said: 'What you hear in projects: “Let’s keep it amber for now. If we say red, the director will be all over us.”',
       recall: [
         {
@@ -52,6 +120,34 @@ export default {
           answer: '“I get it, nobody likes red, but right now the sponsor can still help.”',
           close: '“That’s not possible: reporting is my job and the colour is not up to you.”',
           why: 'You acknowledge the fear and give a reason that is also in their interest. The firm refusal is right in substance and wins only if he asks you to change the figures; waiting two weeks lets the options disappear.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Your project uses the agreed colours. Which of these situations are amber? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A milestone is two weeks behind and the team plans overtime to catch up',
+            'Access to a system comes six weeks late and the directors have to force that with IT',
+            'The tasks are on schedule for the next milestone',
+            'A supplier reports a week of delay, which the team can absorb by bringing another order forward',
+          ],
+          answers: [
+            'A milestone is two weeks behind and the team plans overtime to catch up',
+            'A supplier reports a week of delay, which the team can absorb by bringing another order forward',
+          ],
+          why: 'Amber is a risk the team recovers with its own actions. A delay only the directors can solve is red, and on schedule is green.',
+        },
+        {
+          q: 'You report bad news about the pilot. Match each part of your report to the sentence that belongs to it.',
+          kind: 'match',
+          pairs: [
+            ['What happened', 'The system access is six weeks late'],
+            ['What it means', 'The pilot slips from week 8 to week 12'],
+            ['What I propose', 'We start the pilot on paper in week 8'],
+            ['What I need', 'Your OK and a call to the IT manager'],
+          ],
+          why: 'First the fact, then the consequence for the milestone, then your proposal and finally what you ask of the other person.',
         },
       ],
       situation: {
@@ -97,17 +193,80 @@ export default {
           why: 'The steering pack is one page of status plus a decision note for each decision, two working days ahead. More cannot be read, later is not prepared.',
         },
       ],
-      teach: [
-        'The steering group is the meeting where the sponsor and a few senior managers take the decisions the team cannot take. A good steering group is mostly won before the meeting.\n\nThree things decide that: the steering pack you send in advance, the talks you have in advance, and the order of the agenda. The Plan module (Roles and the sponsor) covers who sits on it and what the sponsor commits to; this lesson is about keeping it working.',
-        'The steering pack is what members receive two working days ahead: one page of status, plus a decision note for each decision. Nothing more.\n\nIn Lean companies that one page is often an A3 status report: the A3 format (two A4 sheets side by side) that Toyota uses for problem solving, proposals and status (John Shook, Managing to Learn, 2008). Left: goal, plan against actual, forecast. Right: problems, countermeasures and the decisions needed.',
-        'Nemawashi is Japanese for “loosening the roots” before you move a tree. In Lean it means: briefly talking to each steering group member about the proposal in advance, hearing their concerns and adjusting the proposal where needed.\n\nIt takes ten to twenty minutes per member. In return, nobody in the room is surprised and objections are already on the table. Ask: “What would stop you from saying yes to this?”',
-        'Keep to the no-surprises rule: nobody hears bad news for the first time in the steering group, least of all the sponsor. Call her the day before if a colour turns red.\n\nPut decisions at the top of the agenda, not below the status. People are still fresh and there is still time. Open with: “Today we need two decisions.” In DMAIC the steering group is also the tollgate: at the end of each phase it decides whether the project goes on.',
-        'What goes wrong: a thirty-slide pack nobody reads, which you then read out in the room anyway. Or nemawashi that goes too far, so the meeting only rubber-stamps and real discussion is missing.\n\nExperts differ here: some want every decision settled in advance, others deliberately leave one open question for the room. A sharp question to ask yourself: “Do I know what each member is going to say?”',
+      parts: [
+        {
+          id: 'gate',
+          title: 'What a steering group is for',
+          teach: [
+            'At a grid operator the team wants an extra fitter for three months. The team may not decide that itself: it costs money and takes someone off other work. That is what the steering group is for: the meeting where the sponsor (the manager who pays for the project and decides about it) and a few senior managers take decisions the team cannot take.',
+            'In DMAIC, the five steps of an improvement project (Define, Measure, Analyse, Improve, Control), the steering group is also the tollgate: at the end of each phase it decides whether the project goes on. This module is mostly about Improve, the phase where the improvement is put in place.\n\nA good steering group is largely won before the meeting.',
+          ],
+          why: [
+            'A decision belongs to whoever controls the money and the priorities. The team cannot free up a fitter itself, so the decision goes to whoever can.',
+            'At the end of a phase there is new knowledge, and the next one costs new money. A fixed decision point forces someone with authority to look then, instead of carrying on by autopilot.',
+          ],
+          simpler: [
+            'Think of a family where the children choose their own sandwich filling, but a long holiday is decided by the parents. The steering group is that table for decisions too big for the team.',
+            'Think of a building inspection. After the foundation the inspector looks before the walls go up. The tollgate is that inspection: only after approval does the next phase start.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pack',
+          title: 'The steering pack',
+          teach: [
+            'The steering pack is what the members get two working days ahead: one page of status, plus a decision note for each decision. Nothing more.\n\nA decision note is one page about one decision, with the question, the options and your advice.',
+            'In Lean companies this status is often called an A3 status report: one big sheet (A3, two A4 pages side by side) that Toyota uses for problem solving, proposals and status. Left: goal, plan against reality, forecast. Right: problems, countermeasures and the decisions asked for.\n\nWhy so short? A meeting costs the time of everyone in it: an hour with five people is five person-hours. Whoever has not read the pack beforehand reads it in the room, at everybody’s expense.',
+          ],
+          why: [
+            'Members have little time and plenty of other work. One page is read in a few minutes, and for each decision it holds exactly what they need to choose.',
+            'A fixed sheet forces you to put the problem in one place: what is the goal, where are we, what now. What does not fit on the sheet is usually not needed for the decision either.',
+          ],
+          simpler: [
+            'Think of a one-page menu. The guest chooses within a few minutes. A book with every recipe only slows the choice. The steering pack is that single page.',
+            'Think of a shopping list with two columns. Left what you already have, right what you still need. You see the difference at a glance. The A3 does that for a project: left where you stand, right what has to happen.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'nemawashi',
+          title: 'Nemawashi: talk first',
+          teach: [
+            'Nemawashi is Japanese for “loosening the roots” before you move a tree. In Lean it means: talk briefly to every steering group member beforehand about the proposal, hear their concerns and adjust the proposal where needed.',
+            'It costs ten to twenty minutes per member. It means nobody in the room is surprised and objections are already on the table. Ask: “What would stop you from saying yes to this?”',
+          ],
+          why: [
+            'A tree moved without preparation often dies; with loosened roots it survives the move. A proposal works the same way: whoever could voice their concern beforehand has no need to resist in the room.',
+            'People resist most what surprises them in public. If you ask in private what holds them back, you adjust the proposal before anyone has to defend their face in the room.',
+          ],
+          simpler: [
+            'Think of a house move where you first warn the neighbours that a removal van is coming. They do not get a shock from a blocked street and you avoid a quarrel. Nemawashi is that warning, but for a proposal.',
+            'Think of a birthday party where you ask the guests beforehand if there is anything they cannot eat. You do not find out at the table. The question what holds someone back does the same for a proposal.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'You are a junior Lean consultant at a dairy plant, on a project to shorten changeover times. The steering group meets on Tuesday: the plant manager as sponsor, the production manager, the maintenance manager and the controller.\n\nThe Thursday before: you make an A3 status report. Left: changeover time from 95 to 70 minutes, goal 50. Right: one decision, an extra technician for three months.\n\nFriday: four talks of fifteen minutes. The controller wants to know the cost; you add the amount. The maintenance manager fears the technician will vanish afterwards; you add that it will be reviewed after three months.\n\nOn Tuesday the decision is at the top. It is taken in twelve minutes.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'agenda',
+          title: 'No surprises, decisions first',
+          teach: [
+            'Keep to the no-surprises rule: nobody hears bad news for the first time in the steering group, least of all the sponsor. Call them a day beforehand if a colour turns red.',
+            'Put decisions at the top of the agenda, not below the status. People are still fresh then and the time is still there. Start with: “Today we need two decisions.”\n\nWhat goes wrong: a pack of thirty slides nobody reads, or preparation that goes so far the meeting only adds a stamp. Ask yourself: “Do I know what each member is going to say?”',
+          ],
+          why: [
+            'Whoever hears bad news in the room has to react at once without time to think, and that feels like a trap. A personal call gives them time to take it in and decide what they want.',
+            'Attention in a meeting sinks as it goes on. What is at the top gets the sharpest attention and the most time, and the status was already in the pack.',
+          ],
+          simpler: [
+            'Think of a doctor who does not announce a bad result in a busy waiting room, but first invites you for a quiet talk. You can think instead of being shocked in front of everyone.',
+            'Think of an exam where you answer the hardest question first, while you are still sharp. The easy ones can wait. Decisions are the hardest questions of a steering group.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'You are a junior Lean consultant at a dairy plant, on a project to shorten changeover times. The steering group meets on Tuesday: the plant manager as sponsor, the production manager, the maintenance manager and the controller.\n\nThe Thursday before: you make an A3 status report. Left: changeover time from 95 to 70 minutes, goal 50. Right: one decision, an extra technician for three months.\n\nFriday: four talks of fifteen minutes. The controller wants to know the cost; you add the amount. The maintenance manager fears the technician will vanish afterwards; you add that it will be reviewed after three months.\n\nOn Tuesday the decision is at the top. It is taken in twelve minutes.',
-      },
       said: 'What you hear in projects: “Why am I only hearing this now? I wanted to know this beforehand.”',
       recall: [
         {
@@ -137,6 +296,47 @@ export default {
           unit: 'person-hours',
           hint: 'Turn the minutes into hours and multiply by the number of people.',
           why: '90 minutes = 1.5 hours; 1.5 × 6 = 9 person-hours. That is why a good pack in advance pays off.',
+        },
+        {
+          q: 'An improvement project has finished the Analyse phase. Who decides whether it moves to Improve, and what is that moment called?',
+          options: [
+            'The team, at the status update in the weekly meeting',
+            'The consultant, at the hand-over of the report',
+            'The steering group, at the tollgate',
+            'The team’s line manager, at the weekly meeting',
+          ],
+          answer: 'The steering group, at the tollgate',
+          why: 'In DMAIC the steering group is also the tollgate: at the end of each phase it decides whether the project goes on. The team and the consultant provide input, but do not decide this.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You are making the A3 status report for the steering group. Which items belong in it? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The goal of the project',
+            'The full minutes of the team meetings of the last months',
+            'The plan against reality',
+            'A list of the names of the steering group members',
+            'The decisions asked for',
+          ],
+          answers: [
+            'The goal of the project',
+            'The plan against reality',
+            'The decisions asked for',
+          ],
+          why: 'The sheet shows goal, position and decisions. Minutes and hour lists are detail the members do not need in order to choose.',
+        },
+        {
+          q: 'A new colleague asks what the terms around the steering group mean. Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Nemawashi', 'Talk briefly to every member beforehand and take their concerns on board'],
+            ['Tollgate', 'The decision at the end of a phase on whether the project goes on'],
+            ['Decision note', 'One page about one decision, with options and advice'],
+            ['No-surprises rule', 'Nobody hears bad news for the first time in the room'],
+          ],
+          why: 'Each term takes the steering group one step towards no surprises: talking beforehand, a short note, a fixed decision point and bad news in advance.',
         },
       ],
       situation: {
@@ -181,20 +381,85 @@ export default {
           why: 'Spending says what it cost, not what it delivered. For that you need to know how much work is really done.',
         },
       ],
-      teach: [
-        'Earned value management (EVM) compares three numbers at the same moment, all in euros.\n\nPlanned value (PV): what should be done by now according to the plan, expressed as budget. Earned value (EV): the budget of the work that is really done. Actual cost (AC): what has really been spent.\n\nThe method comes from American defence projects of the 1960s, is common in construction and is described in PMI’s Practice Standard for Earned Value Management.',
-        'Two ratios tell the story. The SPI (schedule performance index) is EV divided by PV: below 1 you are behind schedule. The CPI (cost performance index) is EV divided by AC: below 1 the work costs more than budgeted.\n\nExample: PV 80,000 euros, EV 60,000, AC 75,000. SPI = 0.75, you have done three quarters of what was planned. CPI = 0.8, each euro buys 80 cents of work.',
-        'The hard part is EV: how much work is really done? “We’re at 80%” is a feeling. Use a firm rule per work package instead, such as the 0/100 rule: a package only counts when it is finished and accepted. Or 50/50: half at the start, the rest on delivery.\n\nThis fits what you learn in Leading projects outside your field: milestones with evidence, not percentages.',
-        'In improvement projects earned value is less common than in construction. The work is harder to cut into pieces and part of the value lies in behaviour that changes. Use it lightly there: count delivered work packages, not hours.\n\nIt is still useful for seeing one thing a RAG colour hides: whether you are behind, too expensive, or both.',
-        'What goes wrong: EV estimated by feel, so the SPI always hovers just below 1. Or watching only the CPI while the schedule runs away.\n\nAlso note: at the end of a project the SPI always goes to 1, even if you are months late, because eventually all planned work is earned. So look at the date too. A sharp question: “Which work package counts as done here, and who accepted it?”',
+      parts: [
+        {
+          id: 'values',
+          title: 'Three amounts, two numbers',
+          teach: [
+            'Week 6 of 12 and half the money is spent. Is it going well? You only know once you know how much work is really done. So earned value (EVM: earned value management) compares three amounts at the same moment, all in euros.\n\nThe planned value (PV): what should be done by now according to plan, expressed in budget. The earned value (EV): the budget of the work that is really done. The actual cost (AC): what has really been spent.',
+            'Two ratios tell the story. The SPI (schedule performance index) is EV divided by PV: below 1 you are behind schedule. The CPI (cost performance index) is EV divided by AC: below 1 the work costs more than budgeted.\n\nExample: PV 100,000 euros, EV 70,000, AC 80,000. SPI = 0.7: you have done seventy percent of what was planned. CPI = 0.875: every euro delivers about 88 cents of work.',
+          ],
+          why: [
+            'Spending only measures what it cost, not what it delivered. Only when you also know what is done can you set cost and pace against each other.',
+            'A ratio of two amounts gives one number you can compare anywhere. Exactly 1 means: as planned. Below it you get less than you expected, in time or in money.',
+          ],
+          simpler: [
+            'Think of moving house. You should have packed six boxes by now, four are ready, and you have already spent an afternoon on it. What was planned, what is really done and what it cost are three separate things.',
+            'Think of a baker who is supposed to bake fifty loaves an hour. If he bakes forty, he is behind. If those loaves use more flour than expected, it is more expensive. Two ratios, two different questions.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.earned.indices',
+              alt: 'Table of the two indices: SPI is EV divided by PV, CPI is EV divided by AC, and below 1 you are behind or it costs more.',
+            },
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'read',
+          title: 'Reading the two together',
+          teach: [
+            'Read SPI and CPI together. SPI below 1 and CPI above 1: you are behind, but the work costs less than budgeted. SPI above 1 and CPI below 1: you are fast, but expensive. Both below 1: behind and too expensive.\n\nThat is what a RAG colour hides: whether you are behind, too expensive, or both.',
+            'Watch the end of a project: then the SPI always goes to 1, even if you are months late, because in the end all the planned work is earned. So also look at the date.\n\nAnd do not look only at the CPI while the schedule slips away.',
+          ],
+          why: [
+            'The SPI measures pace and the CPI measures cost per euro of work. They measure two different things, so they can each point a different way.',
+            'At the end all the planned work is earned, so EV equals PV and the SPI is 1, however late it was finished. The index looks at how much work is done, not when.',
+          ],
+          simpler: [
+            'Think of a car with a speedometer and a fuel gauge. It can drive fast and use a lot, or slowly and sparingly. One green light does not tell which of the two is off.',
+            'Think of a student who always handed in late, but finally finished every assignment. In the end every assignment has a tick. That tick says nothing about the date it was handed in.',
+          ],
+          ask: ['r2', 'c1', 'c2'],
+        },
+        {
+          id: 'count',
+          title: 'When does work count as done?',
+          teach: [
+            'The hard part is EV: how much work is really done? “We’re at 80%” is a feeling. Use a hard rule per work package instead, a defined piece of work with its own budget.\n\nThe 0/100 rule: a package counts only when it is finished and accepted. The 50/50 rule: half at the start, the rest at delivery.',
+            'What goes wrong: estimating EV by feel, so the SPI always hangs just below 1. With a hard rule there is nothing to estimate.\n\nA sharp question: “Which work package counts as done here, and who accepted it?”',
+          ],
+          why: [
+            'A feeling about progress is usually too rosy, because the last stretch often costs more than it seems. A hard rule like “accepted” shows what is really done and not what looks nearly done.',
+            'Whoever estimates EV can also make the outcome look better without noticing. With an agreed rule and a second person who accepts, the SPI cannot be gamed.',
+          ],
+          simpler: [
+            'Think of a builder who says the wall is mostly done. You can see it, but you do not know whether it is solid. If they say: the wall is inspected and approved, you know for sure.',
+            'Think of an exam: half an answer is not a good answer. The teacher gives points only for what is finished. A work package counts only when it has been delivered and approved.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant on a project at a plastics processor: a budget of 120,000 euros, 12 weeks, planned as equal work packages of 10,000 euros a week. It is the end of week 6.\n\nAccording to plan six packages should be done. Really done and accepted: four and a half packages, so 45,000 euros of work. Spent so far: 54,000 euros. The project owner says: “We’re at half the time and half the money, so we’re fine.”',
+            ask: 'What are the SPI and the CPI, and what do you tell the project owner?',
+            reveal: 'PV = 60,000, EV = 45,000, AC = 54,000. SPI = 45 / 60 = 0.75: three quarters of the planned work is done. CPI = 45 / 54 ≈ 0.83: each euro buys about 83 cents of work. Spent: 54 / 120 = 45% of the budget; done: 45 / 120 = 37.5% of the work.\n\nTo the project owner: “We’ve spent 45% of the money but done only 37.5% of the work. If this continues, we’ll run short of both time and money. Let’s look at which packages are stuck and why.”',
+          },
+          ask: ['r3', 'c3'],
+        },
+        {
+          id: 'light',
+          title: 'Use it lightly in improvement work',
+          teach: [
+            'In improvement projects earned value is less common than in construction. The work is harder to cut up and part of the value sits in behaviour that changes. Use it lightly there: count delivered work packages, not hours.',
+          ],
+          why: [
+            'Improvement work often consists of talking, measuring and changing behaviour, which does not cut into finished pieces with a price. Counting what is done gives the fairest picture.',
+          ],
+          simpler: [
+            'Think of a cooking class. A finished dish you can count, but “learning to cook better” you cannot. So count what is done, dishes, and not the hours in the kitchen.',
+          ],
+          ask: ['r4', 'c4'],
+        },
       ],
-      pictures: [{ id: 'pm.run.earned.indices', after: 1, alt: 'Table of the two indices: SPI is EV divided by PV, CPI is EV divided by AC, and below 1 means behind schedule or over budget.' }],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant on a project at a plastics processor: a budget of 120,000 euros, 12 weeks, planned as equal work packages of 10,000 euros a week. It is the end of week 6.\n\nAccording to plan six packages should be done. Really done and accepted: four and a half packages, so 45,000 euros of work. Spent so far: 54,000 euros. The project owner says: “We’re at half the time and half the money, so we’re fine.”',
-        ask: 'What are the SPI and the CPI, and what do you tell the project owner?',
-        reveal: 'PV = 60,000, EV = 45,000, AC = 54,000. SPI = 45 / 60 = 0.75: three quarters of the planned work is done. CPI = 45 / 54 ≈ 0.83: each euro buys about 83 cents of work. Spent: 54 / 120 = 45% of the budget; done: 45 / 120 = 37.5% of the work.\n\nTo the project owner: “We’ve spent 45% of the money but done only 37.5% of the work. If this continues, we’ll run short of both time and money. Let’s look at which packages are stuck and why.”',
-      },
       said: 'What you hear in projects: “We’re at 90%.” For three weeks now.',
       recall: [
         {
@@ -224,6 +489,79 @@ export default {
           options: ['For 80% of its budget, because the team knows the work best', 'For nothing: it only counts once it is finished and accepted', 'For half, as with the 50/50 rule, until the package is delivered', 'For 80% of its budget, with a note that it is not accepted yet'],
           answer: 'For nothing: it only counts once it is finished and accepted',
           why: 'The 0/100 rule counts a package only when it is finished and accepted. Half belongs to the 50/50 rule; the team’s percentages are exactly the feeling the rule replaces.',
+        },
+        {
+          q: 'In an improvement project at a factory the work is hard to cut into pieces and part of the value sits in behaviour that changes. How do you best use earned value?',
+          options: [
+            'Fully: book a team member’s hours as a work package of its own',
+            'No: earned value is meant for construction and does not fit here',
+            'By feel: the team estimates weekly how many percent is done',
+            'Lightly: count delivered work packages and not hours',
+          ],
+          answer: 'Lightly: count delivered work packages and not hours',
+          why: 'Delivered packages are hard to count, even when the work is hard to cut up. Hours say nothing about what is done, and estimating by feel gives too rosy a picture.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain the abbreviations of earned value to a colleague. Match each abbreviation to what it means.',
+          kind: 'match',
+          pairs: [
+            ['PV', 'What should be done by now according to plan, in budget'],
+            ['EV', 'The budget of the work that is really done'],
+            ['AC', 'What has really been spent'],
+            ['CPI', 'EV divided by AC'],
+          ],
+          why: 'PV, EV and AC are the three amounts; the CPI is the ratio between what the work delivered and what it cost.',
+        },
+        {
+          q: 'A project reports an SPI of 1.1 and a CPI of 0.8. Which conclusion fits those two numbers together?',
+          options: [
+            'Fast but expensive: the work runs ahead, but delivers less per euro than budgeted',
+            'Slow and expensive: the work runs behind and also costs more than budgeted',
+            'Fast and frugal: the work runs ahead and costs less than budgeted',
+            'Slow but frugal: the work runs behind, but costs less than budgeted',
+          ],
+          answer: 'Fast but expensive: the work runs ahead, but delivers less per euro than budgeted',
+          why: 'SPI above 1 means ahead of schedule; CPI below 1 means the work costs more than budgeted. The combination is fast but expensive.',
+        },
+        {
+          q: 'A project is nearly finished, but months late. The SPI stands at 1.0 and someone says all is well. Which statements are correct? Select all that apply.',
+          kind: 'all',
+          options: [
+            'At the end of a project the SPI goes to 1, even with months of delay',
+            'An SPI of 1 at the end proves the project was finished on time',
+            'You look at the date as well as the SPI',
+            'The SPI measures how much planned work is earned, not when that happened',
+          ],
+          answers: [
+            'At the end of a project the SPI goes to 1, even with months of delay',
+            'You look at the date as well as the SPI',
+            'The SPI measures how much planned work is earned, not when that happened',
+          ],
+          why: 'At the end all planned work is earned, so the SPI is 1, however late it was finished. An SPI of 1 therefore proves nothing about time.',
+        },
+        {
+          q: 'You want to calculate a project’s SPI honestly. Put the steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Agree a hard rule per work package, such as the 0/100 rule',
+            'Let a package count only when it is finished and accepted',
+            'Add up the budget of the finished packages: that is the EV',
+            'Divide the EV by the PV: that is the SPI',
+          ],
+          why: 'First the rule, then what counts, then add up to the EV, and only then can you calculate the SPI.',
+        },
+        {
+          q: 'A manager wants to log the team’s hours every week as a work package in an improvement project so earned value can be calculated. What do you say?',
+          options: [
+            'Keep it light: count delivered work packages, because hours say little about what is done',
+            'Make it heavy: the more hours you book, the more precise the SPI becomes',
+            'Skip it: earned value works once the team estimates the hours themselves',
+            'Do it per team member: then the sponsor sees who is behind',
+          ],
+          answer: 'Keep it light: count delivered work packages, because hours say little about what is done',
+          why: 'In improvement work what has been delivered counts. Booking hours makes it heavy without showing what is done.',
         },
       ],
       situation: {
@@ -270,20 +608,88 @@ export default {
           why: 'You escalate on the forecast, not only once the limit has really been crossed. Then there are still options.',
         },
       ],
-      teach: [
-        'Management by exception is a principle from PRINCE2, the British project method. You met it in Intake (Phasing and change control) and Plan (Baseline, tolerances and rolling wave planning): limits are agreed and the project manager steers within them. This lesson is about running it.\n\nAs long as the project stays within the limits, the steering group gets a short progress report (in PRINCE2: a highlight report) and doesn’t need to act. That saves senior people’s time and gives the project manager room.',
-        'Those limits are called tolerances: the allowed deviation from the plan. PRINCE2 7 (2023) names seven aspects: time, cost, quality, scope, risk, benefits and sustainability. Example: “cost plus or minus 10%, time plus two weeks, scope: no must-have part may be dropped”.\n\nTolerances cascade: management above the project sets the project tolerance, the steering group gives the project manager a tolerance per stage, and he gives each team a smaller one per work package. In DMAIC such a stage boundary is the tollgate at the end of a phase.',
-        'If a tolerance threatens to be exceeded, you write an exception report: what is happening, why, the consequences, the options and your recommendation. Key point: you report it when the forecast falls outside the limit, not only once it has happened.\n\nThe cost forecast is called the EAC (estimate at completion). A common formula is BAC divided by CPI, with BAC (budget at completion) as the total budget.',
-        'That formula assumes the current cost efficiency continues. If the overrun was a one-off, use AC plus the remaining work at budget instead. Choose, and say which assumption you use.\n\nExample: BAC 200,000 euros, CPI 0.8. EAC = 200,000 / 0.8 = 250,000 euros. With a 10% tolerance the limit is 220,000: time for an exception report.',
-        'What goes wrong: tolerances that were never agreed, so every deviation goes to the steering group, or none does. Or a project manager who “adjusts” a forecast until it falls just inside the limit.\n\nExperts differ on how wide tolerances should be: narrow gives control but many escalations, wide gives room but more surprises. A sharp question in the first steering group: “At what deviation do you want me to call you?”',
+      parts: [
+        {
+          id: 'bounds',
+          title: 'Limits you are free within',
+          teach: [
+            'A steering group that judges every detail costs senior people a lot of time and leaves the project manager little room. That is why there is management by exception, a principle from PRINCE2, the British project method: limits are agreed and the project manager steers within them.\n\nAs long as the project stays within the limits, the steering group gets a short progress report (highlight report) and has nothing to do.',
+            'Those limits are called tolerances: the permitted deviation from the plan. Example: “cost plus or minus 10%, time plus two weeks, scope: no must-have part may drop out”. With a budget of 50,000 euros the cost limit is then 55,000.\n\nTolerances are layered: the management above the project sets the project tolerance, the steering group gives the project manager a tolerance per stage, and they give each team a smaller one per work package. In DMAIC such a phase boundary coincides with the tollgate.',
+          ],
+          why: [
+            'A steering group has little time and must focus on what the team cannot decide itself. Deviations within the limit the project manager can absorb, so the steering group need not see them.',
+            'A limit makes clear in advance when something is for the steering group and when not. That way the project manager need not guess every time whether to call.',
+          ],
+          simpler: [
+            'Think of a child who may choose what to buy with pocket money but asks first for a big purchase. The parents need not see every sweet. The steering group works like that with the project manager.',
+            'Think of a budget for a school trip: an amount with some margin above it. Stay within it and the teacher arranges it alone. Go over it and the head must agree. That margin is the tolerance.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.exception.cascade',
+              alt: 'Flow of tolerances from the management above the project, via the steering group per phase, to the project manager per work package.',
+            },
+          ],
+          ask: ['r2', 'c0', 'c1'],
+        },
+        {
+          id: 'eac',
+          title: 'The cost forecast',
+          teach: [
+            'If a tolerance is about to be exceeded, you write an exception report. Important: you report it when the forecast falls outside the limit, not when it has already happened. A project can still be under budget now and yet be heading for an overrun.',
+            'The forecast of the costs is called the EAC (estimate at completion): what the whole project is expected to cost. A common formula is BAC divided by CPI. The BAC (budget at completion) is the total budget; the CPI is the ratio between earned value and actual cost (EV divided by AC).\n\nExample: BAC 90,000 euros and CPI 0.9. Then EAC = 90,000 / 0.9 = 100,000 euros.',
+          ],
+          why: [
+            'If you wait until the limit is reached, the money is already spent and the steering group can only watch afterwards. A forecast gives time to steer.',
+            'If every euro spent delivers only ninety cents of work, the whole job costs a tenth more than budgeted. Dividing by the CPI carries that ratio through to the end.',
+          ],
+          simpler: [
+            'Think of a fuel stop: the gauge still stands at half, but you work out you will not get home on it. You refuel now, not when the engine stops.',
+            'Think of a shopping basket. You pay more for every item than the label said. If that goes on, you can work out what the whole basket will cost before you reach the till.',
+          ],
+          ask: ['r0', 'c2'],
+        },
+        {
+          id: 'assumption',
+          title: 'Which assumption do you use?',
+          teach: [
+            'That formula assumes the current cost efficiency carries on. If the overrun was a one-off, you use AC plus the remaining work at budget instead: EAC = AC + (BAC − EV). Choose, and say which assumption you use.',
+            'Example: BAC 100,000 euros and CPI 0.8. Then EAC = 100,000 / 0.8 = 125,000 euros. With a tolerance of 10% the limit is 110,000: time for an exception report.',
+          ],
+          why: [
+            'Today’s CPI only predicts the future well if the cause of the expensive start remains. If it was a one-off setback, it should not count again in the remaining work.',
+            'A forecast is only as good as its assumption. If you state which assumption you use, the steering group can judge for itself whether it believes the outcome.',
+          ],
+          simpler: [
+            'Think of a trip where you lost two hours in a traffic jam on day one. If you then drive normally, the delay was a one-off. If it stays busy, it carries on. Which of the two applies decides your arrival time.',
+            'Think of a weather report that says: if the wind stays, it will rain tomorrow. By naming the condition you can decide for yourself whether to believe it. A forecast with its assumption works the same.',
+          ],
+          ask: ['r3', 'c3'],
+        },
+        {
+          id: 'report',
+          title: 'The exception report',
+          teach: [
+            'An exception report contains: what is happening, why, the consequences, the options and your advice. The steering group must be able to choose; an amount alone leaves nothing to choose.',
+            'What goes wrong: tolerances that were never agreed, so every deviation goes to the steering group or none does. Or a project manager who “adjusts” a forecast until it just falls within the limit.\n\nNarrow limits give control but many escalations; wide limits give room but more surprises. A sharp question in the first steering group: “At what deviation do you want me to call?”',
+          ],
+          why: [
+            'A steering group can only choose from options you put before it. An amount alone leaves it with a problem; options and advice turn it into a decision.',
+            'A limit that was never agreed gives no footing: everyone then escalates too much or too little. Adjusting the forecast to stay within the limit removes the reason for the limit.',
+          ],
+          simpler: [
+            'Think of a visit to the garage. If the mechanic only says it will be expensive, you are left empty-handed. If they say what is broken, what it costs, two ways to fix it and what they would choose, you can decide.',
+            'Think of a smoke alarm that was never set up: it goes off for a pancake, or stays silent for real smoke. Only when you decide beforehand how much smoke it should beep at does the alarm mean anything.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You are a junior Lean consultant at a food plant. The stage “pilot on line 2” has a budget (BAC) of 80,000 euros, a cost tolerance of plus 10% and a time tolerance of plus two weeks. In week 8 the CPI is 0.9. The schedule is on track. The project manager doesn’t want to report anything: “We’re still below 80,000 in spending.”',
+            ask: 'What is the forecast (EAC), is it within tolerance, and what do you do?',
+            reveal: 'EAC = 80,000 / 0.9 ≈ 88,900 euros. The limit is 80,000 × 1.1 = 88,000 euros. The forecast is just outside it.\n\nThat calls for an exception report, even though spending is still under budget. First check whether the overrun is structural or a one-off; if it was one expensive measurement, the forecast comes out lower. If it is structural, go to the steering group with options: extra budget, a smaller scope, or working cheaper. With a recommendation.',
+          },
+          ask: ['r1', 'c4', 'c5'],
+        },
       ],
-      pictures: [{ id: 'pm.run.exception.cascade', after: 1, alt: 'Flow of tolerances from management above the project, to the steering group per stage, to the project manager per work package.' }],
-      example: {
-        kind: 'faded',
-        text: 'You are a junior Lean consultant at a food plant. The stage “pilot on line 2” has a budget (BAC) of 80,000 euros, a cost tolerance of plus 10% and a time tolerance of plus two weeks. In week 8 the CPI is 0.9. The schedule is on track. The project manager doesn’t want to report anything: “We’re still below 80,000 in spending.”',
-        ask: 'What is the forecast (EAC), is it within tolerance, and what do you do?',
-        reveal: 'EAC = 80,000 / 0.9 ≈ 88,900 euros. The limit is 80,000 × 1.1 = 88,000 euros. The forecast is just outside it.\n\nThat calls for an exception report, even though spending is still under budget. First check whether the overrun is structural or a one-off; if it was one expensive measurement, the forecast comes out lower. If it is structural, go to the steering group with options: extra budget, a smaller scope, or working cheaper. With a recommendation.',
-      },
       said: 'What you hear in projects: “We haven’t gone over yet, so there’s nothing to report.”',
       recall: [
         {
@@ -313,6 +719,79 @@ export default {
           options: ['EAC is 200 thousand: the budget stays, because the stage is not finished yet', 'EAC is 220 thousand: the budget divided by the CPI, the overrun continues', 'EAC is 210 thousand: the actual cost plus the remaining work at budget', 'EAC is 100 thousand: the earned value, because that is the work that is done'],
           answer: 'EAC is 210 thousand: the actual cost plus the remaining work at budget',
           why: 'The overrun was a one-off, so the remaining work of 100 costs what was budgeted: 110 + (200 − 100) = 210. BAC / CPI = 200 / 0.91 ≈ 220 assumes it carries on.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You explain to a new colleague how tolerances run through a project. Match each role to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Management above the project', 'Sets the project tolerance'],
+            ['Steering group', 'Gives the project manager a tolerance per stage'],
+            ['Project manager', 'Gives each team a smaller tolerance per work package'],
+            ['Progress report', 'Short update while the project stays within the limits'],
+          ],
+          why: 'Tolerances run from top to bottom getting smaller, and within the limits a short report is enough.',
+        },
+        {
+          q: 'The steering group sets tolerances for a project. Which of these are examples of tolerances? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Costs may deviate 10% from the budget',
+            'The steering group meets on the first Tuesday of the month',
+            'The end date may slip two weeks',
+            'No must-have part of the scope may drop out',
+            'The project manager sends a progress report on Fridays',
+          ],
+          answers: [
+            'Costs may deviate 10% from the budget',
+            'The end date may slip two weeks',
+            'No must-have part of the scope may drop out',
+          ],
+          why: 'A tolerance is a permitted deviation from the plan, such as in cost, time or scope. A meeting day and a reporting moment are not a deviation.',
+        },
+        {
+          q: 'A project has a budget (BAC) of 60 thousand euros and a CPI of 0.75. The efficiency stays the same. Which forecast (EAC) goes with that?',
+          options: ['45 thousand euros', '80 thousand euros', '60 thousand euros', '75 thousand euros'],
+          answer: '80 thousand euros',
+          why: 'EAC = BAC / CPI = 60 / 0.75 = 80 thousand euros. Multiplying gives 45 and makes the overrun disappear.',
+        },
+        {
+          q: 'You wonder which assumption fits your forecast. Which situations fit “AC plus the remaining work at budget”? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The team structurally works more expensively than expected',
+            'A one-off overrun, such as one expensive measurement',
+            'Week after week the work proves more expensive, for no clear reason',
+            'A supplier added a one-off surcharge to the work and now charges normally again',
+          ],
+          answers: [
+            'A one-off overrun, such as one expensive measurement',
+            'A supplier added a one-off surcharge to the work and now charges normally again',
+          ],
+          why: 'That assumption fits a one-off setback. With structurally more expensive work the overrun continues and BAC divided by CPI fits.',
+        },
+        {
+          q: 'You notice the forecast falls outside the cost tolerance. Put your steps in a sensible order.',
+          kind: 'order',
+          items: [
+            'Calculate the forecast (EAC) and say which assumption you use',
+            'Compare the forecast with the limit of the tolerance',
+            'Write the exception report with cause, consequences, options and advice',
+            'Put the report to the steering group, after informing those involved',
+          ],
+          why: 'First the forecast and its assumption, then the test against the limit, then the report, and only then the steering group.',
+        },
+        {
+          q: 'The forecast of a phase comes out just above the tolerance limit. The project manager wants to “adjust” the CPI a little so the forecast falls just below. What do you say?',
+          options: [
+            'That is fine, as long as you back the adjustment in the report with an extra sentence',
+            'Report the forecast with cause, options and advice; an adjusted forecast removes the reason for the limit',
+            'Wait until the spending really reaches the limit, then there is no discussion about the forecast',
+            'Let the steering group pick the CPI it finds most plausible',
+          ],
+          answer: 'Report the forecast with cause, options and advice; an adjusted forecast removes the reason for the limit',
+          why: 'The limit exists to escalate early. Adjusting until you fall just below hides exactly what the steering group needs to know.',
         },
       ],
       situation: {

@@ -13,18 +13,86 @@ export default {
           why: 'Oranje: er is risico, maar het team kan het met eigen acties herstellen. Rood is voor wat zonder ingrijpen van de stuurgroep niet haalbaar is. Groen laten staan verbergt het risico.',
         },
       ],
-      teach: [
-        'De meeste projecten melden een RAG-status: rood, oranje of groen (red, amber, green). Die werkt alleen als je aan het begin afspreekt wat de kleuren betekenen.\n\nEen werkbare set: groen, op koers voor de volgende mijlpaal, een controlepunt met datum zoals “pilot start”, zonder extra hulp. Oranje, risico, maar het team kan het met eigen acties herstellen. Rood, we halen het niet tenzij de stuurgroep ingrijpt.\n\nDan is rood geen falen, maar een vraag om een besluit.',
-        'Het watermeloenproject: groen van buiten, rood van binnen. Rapportages blijven groen tot twee weken voor de deadline en springen dan op rood. Mensen hopen het in te halen en zijn bang dat de boodschapper het moet ontgelden. Psychologen noemen die aarzeling om slecht nieuws door te geven het MUM-effect, naar het Engelse “keep mum”, je mond houden (Rosen en Tesser, 1970).\n\nDe prijs: dan zijn de opties weg. Slecht nieuws vroeg is goedkoop; slecht nieuws laat is duur.',
-        'Breng slecht nieuws in vier delen: wat er gebeurd is, wat het betekent voor de mijlpaal, wat ik voorstel, wat ik van je nodig heb.\n\n“De systeemtoegang is zes weken te laat. Daardoor schuift de pilot van week 8 naar week 12. Ik stel voor de pilot in week 8 op papier te starten. Ik heb jouw akkoord nodig en een belletje van jou naar de IT-manager.” Dat laatste is een escalatie: een probleem neerleggen bij iemand die kan beslissen of helpen, met een voorstel.',
-        'De mensenkant: teamleden bij de klant vragen je misschien om het “nog even groen te houden”. Ga daar niet op de gang over in discussie. Zeg: “Snap ik, niemand houdt van rood. Maar als we het nu zeggen, kan de sponsor nog helpen. Over zes weken niet meer.”\n\nAls buitenstaander kun je vaak zeggen wat insiders niet kunnen. Ga daar zorgvuldig mee om, en vertel het altijd eerst de eigenaar voordat de sponsor het hoort.',
-        'Meld een prognose, niet alleen voortgang: waar komen we aan het eind uit, met wat we nu weten? “70% van de taken af” zegt weinig; “de besparing komt uit op 180.000 euro, niet 300.000” zegt veel.\n\nWat vaak misgaat: kleuren op gevoel. Stel in elke review de scherpe vraag: “Wat zou er moeten gebeuren voordat dit rood wordt?” Kan niemand dat zeggen, dan betekent het groen niks.',
+      parts: [
+        {
+          id: 'colours',
+          title: 'Wat de kleuren betekenen',
+          teach: [
+            'Drie mensen melden alle drie “groen”. De een bedoelt dat alles loopt, de ander dat hij zich geen zorgen maakt, de derde dat het nog niet erg is. De meeste projecten melden een RAG-status: rood, oranje of groen (red, amber, green). Die werkt alleen als je aan het begin afspreekt wat elke kleur betekent.',
+            'Een werkbare afspraak. Groen: op koers voor de volgende mijlpaal, een controlepunt met datum zoals “pilot start”, zonder extra hulp. Oranje: risico, maar het team kan het met eigen acties herstellen. Rood: we halen het niet tenzij de stuurgroep ingrijpt. De stuurgroep is het overleg van de managers die over het project beslissen.\n\nRood is dus geen falen, maar een vraag om een besluit.',
+          ],
+          why: [
+            'Een kleur zonder afspraak is een mening: iedereen legt zijn eigen drempel erin. Met een vaste definitie zeggen twee meldingen van twee mensen hetzelfde.',
+            'De kleuren volgen wie er iets moet doen: bij groen niemand, bij oranje het team zelf, bij rood de stuurgroep. Daarom is rood een verzoek om hulp en geen oordeel over het team.',
+          ],
+          simpler: [
+            'Denk aan een stoplicht dat niemand heeft uitgelegd. De ene automobilist stopt bij oranje, de ander geeft gas. Pas met een afgesproken regel betekent dezelfde kleur voor iedereen hetzelfde.',
+            'Denk aan een rookmelder, een brandblusser en de brandweer. Bij een klein vuurtje blus je zelf, bij een groot vuur bel je de brandweer. Bellen is geen schande: het vuur is gewoon groter dan jij aankunt.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.status.rag',
+              alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood mislukt tenzij de stuurgroep ingrijpt.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'melon',
+          title: 'Slecht nieuws vroeg melden',
+          teach: [
+            'Het watermeloenproject: groen van buiten, rood van binnen. De rapportage blijft groen tot twee weken voor de deadline en springt dan op rood. Mensen hopen het nog in te halen en zijn bang dat de boodschapper het moet ontgelden. Die aarzeling om slecht nieuws door te geven heet het MUM-effect, van het Engelse “keep mum”: je mond houden.',
+            'De prijs van laat melden is dat de opties weg zijn. Meld je het rood met vijf maanden te gaan, dan kan de sponsor, de manager die het project betaalt en erover beslist, nog extra mensen of tijd regelen. Twee weken voor de deadline kan dat niet meer. Slecht nieuws vroeg is goedkoop; slecht nieuws laat is duur.',
+          ],
+          why: [
+            'Wie slecht nieuws meldt, betaalt daar meteen voor met ongemak, terwijl het voordeel van vroeg melden pas later komt. Daarom stellen mensen het uit en hopen ze dat het vanzelf goed komt.',
+            'Een oplossing heeft tijd, geld en mensen nodig, en die zijn er vooral aan het begin. Elke week die verstrijkt valt er een optie af, omdat de deadline dichterbij komt.',
+          ],
+          simpler: [
+            'Denk aan een lekke band die je een week negeert, omdat je hoopt dat het vanzelf overgaat en niemand de boodschapper wil zijn. Van buiten ziet de auto er prima uit, terwijl de band van binnen steeds platter wordt.',
+            'Denk aan een tankmeter. Meld je bij een kwart tank dat je moet tanken, dan rij je gewoon naar een pomp. Meld je het als de motor sputtert, dan sta je langs de snelweg en is elke keuze duur.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'news',
+          title: 'Slecht nieuws in vier delen',
+          teach: [
+            'Breng slecht nieuws in vier delen, in deze volgorde: wat er gebeurd is, wat het betekent voor de mijlpaal, wat je voorstelt en wat je van de ander nodig hebt. Wie het veroorzaakte laat je weg: dat maakt er een schuldgesprek van.',
+            'Bijvoorbeeld: “De systeemtoegang is zes weken te laat. Daardoor schuift de pilot van week 8 naar week 12. Ik stel voor de pilot in week 8 op papier te starten. Ik heb jouw akkoord nodig en een belletje van jou naar de IT-manager.” Dat laatste is een escalatie: een probleem neerleggen bij iemand die kan beslissen of helpen, met een voorstel erbij.',
+          ],
+          why: [
+            'De ontvanger moet snel kunnen kiezen. Eerst het feit en het gevolg, dan een voorstel en een vraag: zo hoeft hij niets zelf uit te zoeken en kan hij meteen ja of nee zeggen.',
+            'Een probleem zonder voorstel laat de ander met een zorg zitten. Met een voorstel en een concrete vraag krijgt hij iets waar hij op kan reageren, dus de kans dat er iets gebeurt is groter.',
+          ],
+          simpler: [
+            'Denk aan een bericht aan de huisarts: ik heb sinds gisteren koorts, ik ben bang dat het de longen zijn, ik wil graag een afspraak. Zo’n bericht zegt wat er is, wat het betekent en wat je wilt. De arts hoeft niets uit te vragen.',
+            'Denk aan een kind dat zegt: mijn fiets is kapot. De ouder kan niets doen. Zegt het kind: de ketting is eraf, kun je me helpen hem terug te zetten, dan weet de ouder precies wat er van hem gevraagd wordt.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Week 6 van een project bij een netbeheerder. De pilot heeft systeemtoegang nodig, die IT voor week 5 beloofde. Die is er niet en IT zegt nu week 11.\n\nJe teamleider wil oranje rapporteren. Je checkt de definities: het team kan IT niet zelf oplossen, en de pilot schuift vier weken op tenzij iemand ingrijpt. Dat is rood.\n\nJe vertelt eerst de teamleider en je contact bij IT wat je gaat rapporteren. In de stuurgroep: “Rood op de pilot. De toegang is zes weken te laat, daardoor schuift de pilot van week 8 naar week 12. Voorstel: in week 8 op papier starten met twee planners. Ik heb jouw akkoord nodig, en een belletje van jou naar de IT-manager over de datum.” De sponsor stemt in en belt dezelfde middag.',
+          },
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'people',
+          title: 'Als ze groen willen houden',
+          teach: [
+            'Teamleden bij de klant vragen je misschien om het “nog even groen te houden”. Ga daar niet op de gang over in discussie. Zeg: “Snap ik, niemand houdt van rood. Maar als we het nu zeggen, kan de sponsor nog helpen. Over zes weken niet meer.”\n\nVertel het altijd eerst de eigenaar van het werk voordat de sponsor het hoort.',
+            'Meld een prognose, niet alleen voortgang: waar komen we aan het eind uit, met wat we nu weten? “70% van de taken af” zegt weinig; “de besparing komt uit op 180.000 euro, niet 300.000” zegt veel.\n\nStel in elke review de scherpe vraag: “Wat zou er moeten gebeuren voordat dit rood wordt?” Kan niemand dat zeggen, dan betekent het groen niks.',
+          ],
+          why: [
+            'Mensen vragen om groen uit angst voor de reactie, niet uit onwil. Erken je die angst en laat je zien wat vroeg melden hun oplevert, dan verandert de afweging voor hen.',
+            'Een percentage afgeronde taken zegt hoeveel er gedaan is, niet of het doel gehaald wordt. Een prognose rekent door naar het einde, en alleen daaraan zie je dat de uitkomst afwijkt.',
+          ],
+          simpler: [
+            'Denk aan een collega die vraagt of je zijn fout niet doorgeeft. Zeg je vriendelijk dat het nu nog te repareren is, dan snapt hij dat het in zijn voordeel is. Zeg je ruw nee, dan sluit hij zich af.',
+            'Denk aan een marathonloper die zegt dat hij al vijftien kilometer gelopen heeft. Dat is voortgang. De coach vraagt: hoe laat kom je binnen als je dit tempo vasthoudt? Dat is de prognose, en die zegt of je de finish haalt.',
+          ],
+          ask: ['r3'],
+        },
       ],
-      pictures: [{ id: 'pm.run.status.rag', after: 0, alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood mislukt tenzij de stuurgroep ingrijpt.' }],
-      example: {
-        kind: 'worked',
-        text: 'Week 6 van een project bij een netbeheerder. De pilot heeft systeemtoegang nodig, die IT voor week 5 beloofde. Die is er niet en IT zegt nu week 11.\n\nJe teamleider wil oranje rapporteren. Je checkt de definities: het team kan IT niet zelf oplossen, en de pilot schuift vier weken op tenzij iemand ingrijpt. Dat is rood.\n\nJe vertelt eerst de teamleider en je contact bij IT wat je gaat rapporteren. In de stuurgroep: “Rood op de pilot. De toegang is zes weken te laat, daardoor schuift de pilot van week 8 naar week 12. Voorstel: in week 8 op papier starten met twee planners. Ik heb jouw akkoord nodig, en een belletje van jou naar de IT-manager over de datum.” De sponsor stemt in en belt dezelfde middag.',
-      },
       said: 'Wat je hoort in projecten: “Laten we het nog even op oranje houden. Als we rood zeggen, zit de directeur er meteen bovenop.”',
       recall: [
         {
@@ -52,6 +120,34 @@ export default {
           answer: '“Snap ik, niemand houdt van rood, maar nu kan de sponsor nog helpen.”',
           close: '“Dat kan niet: rapporteren is mijn werk en de kleur is niet aan jullie.”',
           why: 'Je erkent de angst en geeft een reden die ook in zijn belang is. De harde weigering klopt in de inhoud en wint alleen als hij vraagt de cijfers aan te passen; twee weken wachten laat de opties verdwijnen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je project werkt met de afgesproken kleuren. Welke van deze situaties zijn oranje? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een mijlpaal is twee weken achter en het team plant overwerk om het in te halen',
+            'De toegang tot een systeem komt zes weken te laat en de directie moet dat bij IT afdwingen',
+            'De taken liggen op schema voor de volgende mijlpaal',
+            'Een leverancier meldt een week vertraging, die het team kan opvangen door een andere bestelling naar voren te halen',
+          ],
+          answers: [
+            'Een mijlpaal is twee weken achter en het team plant overwerk om het in te halen',
+            'Een leverancier meldt een week vertraging, die het team kan opvangen door een andere bestelling naar voren te halen',
+          ],
+          why: 'Oranje is risico dat het team met eigen acties herstelt. Een vertraging die alleen de directie kan oplossen is rood, en op schema is groen.',
+        },
+        {
+          q: 'Je meldt slecht nieuws over de pilot. Koppel elk deel van je melding aan de zin die erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Wat er gebeurd is', 'De systeemtoegang is zes weken te laat'],
+            ['Wat het betekent', 'De pilot schuift van week 8 naar week 12'],
+            ['Wat ik voorstel', 'We starten de pilot in week 8 op papier'],
+            ['Wat ik nodig heb', 'Jouw akkoord en een belletje naar de IT-manager'],
+          ],
+          why: 'Eerst het feit, dan het gevolg voor de mijlpaal, dan jouw voorstel en tot slot wat je van de ander vraagt.',
         },
       ],
       situation: {
@@ -97,17 +193,80 @@ export default {
           why: 'Het stuurgroepstuk is één pagina status plus per besluit een besluitnotitie, twee werkdagen vooraf. Meer is niet te lezen, later is niet voorbereid.',
         },
       ],
-      teach: [
-        'De stuurgroep is het overleg waar de sponsor en een paar senior managers besluiten nemen die het team niet kan nemen. Een goede stuurgroep wordt grotendeels vóór de vergadering gewonnen.\n\nDrie dingen bepalen dat: het stuurgroepstuk dat je vooraf stuurt, de gesprekken die je vooraf voert, en de volgorde van de agenda. In de module Plannen (Rollen en de sponsor) leer je wie erin zit en wat de sponsor toezegt; hier gaat het om het draaiend houden ervan.',
-        'Het stuurgroepstuk (steering pack) is wat de leden twee werkdagen vooraf krijgen: één A4’tje met de status, plus per besluit een besluitnotitie. Meer niet.\n\nIn Lean-bedrijven heet die ene pagina vaak een A3-statusrapport: het A3-formaat (twee A4’tjes naast elkaar) dat Toyota gebruikt voor probleemoplossing, voorstellen en status (John Shook, Managing to Learn, 2008). Links: doel, planning tegen werkelijkheid, prognose. Rechts: problemen, tegenmaatregelen en de gevraagde besluiten.',
-        'Nemawashi is Japans voor “de wortels losmaken” voordat je een boom verplant. In Lean betekent het: elk stuurgroeplid vooraf kort spreken over het voorstel, zijn zorgen horen en het voorstel waar nodig aanpassen.\n\nHet kost per lid tien tot twintig minuten. Het levert op dat niemand in de zaal verrast wordt en dat bezwaren al op tafel liggen. Vraag: “Wat zou jou tegenhouden om hier ja op te zeggen?”',
-        'Houd je aan de geen-verrassingenregel: niemand hoort slecht nieuws voor het eerst in de stuurgroep, zeker de sponsor niet. Bel haar een dag vooraf als een kleur op rood gaat.\n\nZet besluiten bovenaan de agenda, niet onder de status. Mensen zijn dan nog fris en de tijd is er nog. Begin met: “Vandaag hebben we twee besluiten nodig.” In DMAIC is de stuurgroep ook de fasepoort (tollgate): aan het eind van elke fase besluit zij of het project doorgaat.',
-        'Wat misgaat: een stuk van dertig slides dat niemand leest, waarna je het in de zaal alsnog voorleest. Of een nemawashi die doorslaat, zodat de vergadering alleen nog een stempel zet en echte discussie ontbreekt.\n\nExperts verschillen hier: sommigen willen elk besluit vooraf rond, anderen laten bewust één open vraag over voor het gesprek. Een scherpe vraag aan jezelf: “Weet ik van elk lid wat hij gaat zeggen?”',
+      parts: [
+        {
+          id: 'gate',
+          title: 'Waarvoor een stuurgroep dient',
+          teach: [
+            'Bij een netbeheerder wil het team een extra monteur voor drie maanden. Dat besluit mag het team niet zelf nemen: het kost geld en haalt iemand van ander werk. Daarvoor is de stuurgroep: het overleg waarin de sponsor (de manager die het project betaalt en erover beslist) en een paar senior managers besluiten nemen die het team niet kan nemen.',
+            'In DMAIC, de vijf stappen van een verbeterproject (Define, Measure, Analyse, Improve, Control), is de stuurgroep ook de fasepoort (tollgate): aan het eind van elke fase besluit zij of het project doorgaat. Deze module draait vooral om Improve, de fase waarin de verbetering wordt ingevoerd.\n\nEen goede stuurgroep wordt grotendeels vóór de vergadering gewonnen.',
+          ],
+          why: [
+            'Een besluit hoort bij wie het geld en de prioriteiten beheert. Het team kan een monteur niet zelf vrijmaken, dus het besluit gaat naar wie dat wel kan.',
+            'Aan het eind van een fase is er nieuwe kennis, en het vervolg kost nieuw geld. Een vast besluitmoment dwingt iemand met mandaat om dan te kijken, in plaats van door te lopen op de automatische piloot.',
+          ],
+          simpler: [
+            'Denk aan een gezin waarin de kinderen zelf kiezen wat ze op brood willen, maar een verre vakantie door de ouders wordt besloten. De stuurgroep is die tafel voor besluiten die te groot zijn voor het team.',
+            'Denk aan een bouwkeuring. Na de fundering komt de inspecteur kijken voordat de muren worden gemetseld. De fasepoort is die keuring: pas na akkoord begint de volgende fase.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'pack',
+          title: 'Het stuurgroepstuk',
+          teach: [
+            'Het stuurgroepstuk (steering pack) is wat de leden twee werkdagen vooraf krijgen: één A4’tje met de status, plus per besluit een besluitnotitie. Meer niet.\n\nEen besluitnotitie is één A4 over één besluit, met de vraag, de opties en jouw advies.',
+            'In Lean-bedrijven heet die status vaak een A3-statusrapport: één groot vel (A3, twee A4’tjes naast elkaar) dat Toyota gebruikt voor probleemoplossing, voorstellen en status. Links: doel, planning tegen werkelijkheid, prognose. Rechts: problemen, tegenmaatregelen en de gevraagde besluiten.\n\nWaarom zo kort? Een vergadering kost de tijd van iedereen erbij: een uur met vijf mensen is vijf persoonsuren. Wie het stuk niet vooraf leest, leest het in de zaal, op kosten van allemaal.',
+          ],
+          why: [
+            'Leden hebben weinig tijd en veel ander werk. Eén pagina is in een paar minuten gelezen, en per besluit staat er precies wat ze nodig hebben om te kiezen.',
+            'Een vast vel dwingt je het probleem op één plek te zetten: wat is het doel, waar staan we, wat nu. Wat niet op het vel past, is meestal ook niet nodig voor het besluit.',
+          ],
+          simpler: [
+            'Denk aan een menukaart van één bladzijde. De gast kiest binnen een paar minuten. Een boek met alle recepten maakt de keuze alleen langzamer. Het stuurgroepstuk is die ene bladzijde.',
+            'Denk aan een boodschappenbriefje met twee kolommen. Links wat je al hebt, rechts wat je nog moet halen. Zo zie je in één oogopslag het verschil. Het A3 doet dat voor een project: links waar je staat, rechts wat er moet gebeuren.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'nemawashi',
+          title: 'Nemawashi: vooraf spreken',
+          teach: [
+            'Nemawashi is Japans voor “de wortels losmaken” voordat je een boom verplant. In Lean betekent het: elk stuurgroeplid vooraf kort spreken over het voorstel, zijn zorgen horen en het voorstel waar nodig aanpassen.',
+            'Het kost per lid tien tot twintig minuten. Het levert op dat niemand in de zaal verrast wordt en dat bezwaren al op tafel liggen. Vraag: “Wat zou jou tegenhouden om hier ja op te zeggen?”',
+          ],
+          why: [
+            'Een boom die je zonder voorbereiding verplant, gaat vaak dood; met losgemaakte wortels overleeft hij de verhuizing. Een voorstel werkt hetzelfde: wie vooraf zijn zorg kwijt kan, hoeft zich in de zaal niet te verzetten.',
+            'Mensen verzetten zich het hardst tegen wat hen overvalt en in het openbaar gebeurt. Vraag je onder vier ogen wat hen tegenhoudt, dan pas je het voorstel aan voordat iemand zijn gezicht in de zaal moet verdedigen.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing waarbij je eerst de buren waarschuwt dat er een verhuiswagen komt. Zij hoeven niet te schrikken van een versperde straat en jij krijgt geen ruzie. Nemawashi is die waarschuwing, maar dan voor een voorstel.',
+            'Denk aan een verjaardag waarvoor je vooraf aan de gasten vraagt of er iets is wat ze niet lusten. Dan ontdek je dat niet pas aan tafel. De vraag wat iemand tegenhoudt doet hetzelfde met een voorstel.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Je bent junior Lean-consultant bij een zuivelfabriek, in een project om omsteltijden te verkorten. De stuurgroep is dinsdag, met de plantmanager als sponsor, de productiemanager, de onderhoudsmanager en de controller.\n\nDonderdag ervoor: je maakt een A3-statusrapport. Links: omsteltijd van 95 naar 70 minuten, doel 50. Rechts: één besluit, een extra monteur voor drie maanden.\n\nVrijdag: vier gesprekken van een kwartier. De controller wil weten wat het kost; je zet het bedrag erbij. De onderhoudsmanager vreest dat de monteur daarna weer verdwijnt; je voegt toe dat het na drie maanden opnieuw bekeken wordt.\n\nDinsdag staat het besluit bovenaan. Het is na twaalf minuten genomen.',
+          },
+          ask: ['r0'],
+        },
+        {
+          id: 'agenda',
+          title: 'Geen verrassingen, besluiten eerst',
+          teach: [
+            'Houd je aan de geen-verrassingenregel: niemand hoort slecht nieuws voor het eerst in de stuurgroep, zeker de sponsor niet. Bel haar een dag vooraf als een kleur op rood gaat.',
+            'Zet besluiten bovenaan de agenda, niet onder de status. Mensen zijn dan nog fris en de tijd is er nog. Begin met: “Vandaag hebben we twee besluiten nodig.”\n\nWat misgaat: een stuk van dertig slides dat niemand leest, of een voorbereiding die zo ver gaat dat de vergadering alleen nog een stempel zet. Vraag jezelf: “Weet ik van elk lid wat hij gaat zeggen?”',
+          ],
+          why: [
+            'Wie slecht nieuws in de zaal hoort, moet meteen reageren zonder na te denken, en dat voelt als een val. Een persoonlijk telefoontje geeft haar tijd om het te verwerken en te bedenken wat ze wil.',
+            'De aandacht in een vergadering zakt naarmate ze langer duurt. Wat bovenaan staat krijgt de scherpste aandacht en de meeste tijd, en de status stond al in het stuk.',
+          ],
+          simpler: [
+            'Denk aan een arts die een slechte uitslag niet halverwege een drukke wachtkamer meedeelt, maar je eerst uitnodigt voor een rustig gesprek. Je kunt dan nadenken in plaats van schrikken voor iedereen.',
+            'Denk aan een examen waarbij je de moeilijkste vraag het eerst beantwoordt, terwijl je nog scherp bent. De makkelijke vragen kunnen later. Besluiten zijn de moeilijkste vragen van een stuurgroep.',
+          ],
+          ask: ['r1', 'r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Je bent junior Lean-consultant bij een zuivelfabriek, in een project om omsteltijden te verkorten. De stuurgroep is dinsdag, met de plantmanager als sponsor, de productiemanager, de onderhoudsmanager en de controller.\n\nDonderdag ervoor: je maakt een A3-statusrapport. Links: omsteltijd van 95 naar 70 minuten, doel 50. Rechts: één besluit, een extra monteur voor drie maanden.\n\nVrijdag: vier gesprekken van een kwartier. De controller wil weten wat het kost; je zet het bedrag erbij. De onderhoudsmanager vreest dat de monteur daarna weer verdwijnt; je voegt toe dat het na drie maanden opnieuw bekeken wordt.\n\nDinsdag staat het besluit bovenaan. Het is na twaalf minuten genomen.',
-      },
       said: 'Wat je hoort in projecten: “Waarom hoor ik dit nu pas? Dit had ik vooraf willen weten.”',
       recall: [
         {
@@ -137,6 +296,47 @@ export default {
           unit: 'persoonsuren',
           hint: 'Zet de minuten om in uren en vermenigvuldig met het aantal mensen.',
           why: '90 minuten = 1,5 uur; 1,5 × 6 = 9 persoonsuren. Daarom loont een goed stuk vooraf.',
+        },
+        {
+          q: 'Een verbeterproject heeft de fase Analyse afgerond. Wie besluit of het naar Improve gaat, en hoe heet dat moment?',
+          options: [
+            'Het team, bij de statusupdate in het weekoverleg',
+            'De consultant, bij de oplevering van het rapport',
+            'De stuurgroep, bij de fasepoort (tollgate)',
+            'De lijnmanager van het team, bij het wekelijkse overleg',
+          ],
+          answer: 'De stuurgroep, bij de fasepoort (tollgate)',
+          why: 'In DMAIC is de stuurgroep ook de fasepoort: aan het eind van elke fase besluit zij of het project doorgaat. Het team en de consultant leveren de input, maar beslissen dit niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je maakt het A3-statusrapport voor de stuurgroep. Welke onderdelen horen erin? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het doel van het project',
+            'Het volledige verslag van de teamoverleggen van de laatste maanden',
+            'De planning tegen de werkelijkheid',
+            'Een lijst met de namen van de leden van de stuurgroep',
+            'De gevraagde besluiten',
+          ],
+          answers: [
+            'Het doel van het project',
+            'De planning tegen de werkelijkheid',
+            'De gevraagde besluiten',
+          ],
+          why: 'Het vel laat doel, stand en besluiten zien. Verslagen en urenlijsten zijn detail dat de leden niet nodig hebben om te kiezen.',
+        },
+        {
+          q: 'Een nieuwe collega vraagt wat de begrippen rond de stuurgroep betekenen. Koppel elk begrip aan zijn omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Nemawashi', 'Elk lid vooraf kort spreken en zijn zorgen meenemen'],
+            ['Fasepoort', 'Het besluit aan het eind van een fase of het project doorgaat'],
+            ['Besluitnotitie', 'Eén A4 over één besluit, met opties en advies'],
+            ['Geen-verrassingenregel', 'Niemand hoort slecht nieuws voor het eerst in de zaal'],
+          ],
+          why: 'Elk begrip brengt de stuurgroep een stap verder zonder verrassing: vooraf spreken, een korte notitie, een vast besluitmoment en slecht nieuws vooraf.',
         },
       ],
       situation: {
@@ -181,20 +381,85 @@ export default {
           why: 'Uitgaven zeggen wat het kostte, niet wat het opleverde. Daarvoor moet je weten hoeveel werk er echt af is.',
         },
       ],
-      teach: [
-        'Earned value (EVM: earned value management) vergelijkt drie getallen op hetzelfde moment, allemaal in euro’s.\n\nDe geplande waarde (planned value, PV): wat er volgens plan nu af had moeten zijn, uitgedrukt in budget. De verdiende waarde (earned value, EV): het budget van het werk dat echt af is. De werkelijke kosten (actual cost, AC): wat er echt is uitgegeven.\n\nDe methode komt uit Amerikaanse defensieprojecten van de jaren zestig, is gangbaar in de bouw en staat beschreven in de PMI-standaard voor earned value management.',
-        'Twee verhoudingen vertellen het verhaal. De SPI (schedule performance index) is EV gedeeld door PV: onder 1 loop je achter op schema. De CPI (cost performance index) is EV gedeeld door AC: onder 1 kost het werk meer dan begroot.\n\nVoorbeeld: PV 80.000 euro, EV 60.000, AC 75.000. SPI = 0,75, je hebt driekwart gedaan van wat gepland was. CPI = 0,8, elke euro levert 80 cent aan werk op.',
-        'Het lastige deel is EV: hoeveel werk is echt af? “We zijn op 80%” is een gevoel. Gebruik liever een harde regel per werkpakket, zoals de 0/100-regel: een pakket telt pas als het klaar en geaccepteerd is. Of 50/50: de helft bij de start, de rest bij oplevering.\n\nDat sluit aan bij wat je in Projecten leiden buiten je vakgebied leert: mijlpalen met bewijs, niet met procenten.',
-        'In verbeterprojecten is earned value minder gangbaar dan in de bouw. Het werk is lastiger op te knippen en een deel van de waarde zit in gedrag dat verandert. Gebruik het daar licht: tel opgeleverde werkpakketten, niet uren.\n\nHet blijft nuttig om één ding te zien dat een RAG-kleur verbergt: of je achterloopt, te duur bent, of allebei.',
-        'Wat misgaat: EV schatten op gevoel, zodat de SPI altijd net onder 1 blijft hangen. Of alleen naar de CPI kijken terwijl het schema wegloopt.\n\nLet ook op: aan het eind van een project gaat de SPI altijd naar 1, ook als je maanden te laat bent, omdat uiteindelijk al het geplande werk verdiend is. Kijk daarom ook naar de datum. Een scherpe vraag: “Welk werkpakket telt hier als af, en wie heeft het geaccepteerd?”',
+      parts: [
+        {
+          id: 'values',
+          title: 'Drie bedragen, twee getallen',
+          teach: [
+            'Week 6 van 12 en de helft van het geld is uitgegeven. Gaat het goed? Dat weet je pas als je weet hoeveel werk er echt af is. Earned value (EVM: earned value management) vergelijkt daarom drie bedragen op hetzelfde moment, alle drie in euro’s.\n\nDe geplande waarde (planned value, PV): wat er volgens plan nu af had moeten zijn, in budget uitgedrukt. De verdiende waarde (earned value, EV): het budget van het werk dat echt af is. De werkelijke kosten (actual cost, AC): wat er echt is uitgegeven.',
+            'Twee verhoudingen vertellen het verhaal. De SPI (schedule performance index) is EV gedeeld door PV: onder 1 loop je achter op schema. De CPI (cost performance index) is EV gedeeld door AC: onder 1 kost het werk meer dan begroot.\n\nVoorbeeld: PV 100.000 euro, EV 70.000, AC 80.000. SPI = 0,7: je hebt zeventig procent gedaan van wat gepland was. CPI = 0,875: elke euro levert ongeveer 88 cent aan werk op.',
+          ],
+          why: [
+            'Uitgaven meten alleen wat het kostte, niet wat het opleverde. Pas als je ook weet wat er af is, kun je kosten en tempo tegen elkaar leggen.',
+            'Een verhouding van twee bedragen geeft één getal dat je overal kunt vergelijken. Precies 1 betekent: zoals gepland. Eronder krijg je minder dan je verwachtte, in tijd of in geld.',
+          ],
+          simpler: [
+            'Denk aan een verhuizing. Je had zes dozen ingepakt moeten hebben, er staan er vier klaar, en je hebt er al een middag aan besteed. Wat gepland was, wat echt klaar is en wat het kostte zijn drie aparte dingen.',
+            'Denk aan een bakker die per uur vijftig broden hoort te bakken. Bakt hij er veertig, dan loopt hij achter. Kosten die broden meer meel dan verwacht, dan is het duurder. Twee verhoudingen, twee verschillende vragen.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.earned.indices',
+              alt: 'Tabel van de twee indices: SPI is EV gedeeld door PV, CPI is EV gedeeld door AC, en onder 1 loop je achter of kost het meer.',
+            },
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'read',
+          title: 'De twee samen lezen',
+          teach: [
+            'Lees SPI en CPI samen. SPI onder 1 en CPI boven 1: je loopt achter, maar het werk kost minder dan begroot. SPI boven 1 en CPI onder 1: je bent snel, maar duur. Allebei onder 1: achter én te duur.\n\nDat is wat een RAG-kleur verbergt: of je achterloopt, te duur bent, of allebei.',
+            'Let op het eind van een project: dan gaat de SPI altijd naar 1, ook als je maanden te laat bent, omdat uiteindelijk al het geplande werk verdiend is. Kijk daarom ook naar de datum.\n\nEn kijk niet alleen naar de CPI terwijl het schema wegloopt.',
+          ],
+          why: [
+            'De SPI meet tempo en de CPI meet kosten per euro werk. Ze meten twee verschillende dingen, dus ze kunnen elk een andere kant op wijzen.',
+            'Aan het eind is al het geplande werk verdiend, dus EV is gelijk aan PV en de SPI is 1, hoe laat het ook af kwam. De index kijkt naar hoeveel werk er af is, niet naar wanneer.',
+          ],
+          simpler: [
+            'Denk aan een auto met een snelheidsmeter en een brandstofmeter. De auto kan snel rijden en veel verbruiken, of langzaam en zuinig. Eén groen lampje zegt niet welke van de twee afwijkt.',
+            'Denk aan een student die altijd te laat inleverde, maar uiteindelijk alle opdrachten gemaakt heeft. Aan het eind staat bij elke opdracht een vinkje. Dat vinkje zegt niets over de datum waarop hij inleverde.',
+          ],
+          ask: ['r2', 'c1', 'c2'],
+        },
+        {
+          id: 'count',
+          title: 'Wanneer telt werk als af?',
+          teach: [
+            'Het lastige deel is EV: hoeveel werk is echt af? “We zijn op 80%” is een gevoel. Gebruik liever een harde regel per werkpakket, een afgebakend stuk werk met een eigen budget.\n\nDe 0/100-regel: een pakket telt pas als het klaar en geaccepteerd is. De 50/50-regel: de helft bij de start, de rest bij oplevering.',
+            'Wat misgaat: EV schatten op gevoel, zodat de SPI altijd net onder 1 blijft hangen. Met een harde regel valt er niets te schatten.\n\nEen scherpe vraag: “Welk werkpakket telt hier als af, en wie heeft het geaccepteerd?”',
+          ],
+          why: [
+            'Een gevoel over voortgang is meestal te rooskleurig, want het laatste stuk kost vaak meer dan het lijkt. Een harde regel als “geaccepteerd” laat zien wat echt klaar is en niet wat bijna klaar lijkt.',
+            'Wie EV schat, kan de uitkomst ook ongemerkt mooier maken. Met een afgesproken regel en een tweede persoon die accepteert, is de SPI niet te bespelen.',
+          ],
+          simpler: [
+            'Denk aan een bouwvakker die zegt dat de muur voor het grootste deel klaar is. Je ziet hem, maar je weet niet of hij vol zit. Zegt hij: de muur is gekeurd en goedgekeurd, dan weet je het zeker.',
+            'Denk aan een examen: een half antwoord is geen goed antwoord. De docent geeft pas punten voor wat af is. Zo telt een werkpakket pas mee als het is opgeleverd en goedgekeurd.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant in een project bij een kunststofverwerker: 120.000 euro budget, 12 weken, met gelijke werkpakketten van 10.000 euro per week gepland. Het is eind week 6.\n\nVolgens plan zijn zes pakketten af. Echt af en geaccepteerd: vier en een half pakket, dus 45.000 euro aan werk. Uitgegeven tot nu toe: 54.000 euro. De projecteigenaar zegt: “We zitten op de helft van de tijd en de helft van het geld, dus prima.”',
+            ask: 'Wat zijn de SPI en de CPI, en wat zeg je tegen de projecteigenaar?',
+            reveal: 'PV = 60.000, EV = 45.000, AC = 54.000. SPI = 45 / 60 = 0,75: driekwart van het geplande werk is af. CPI = 45 / 54 ≈ 0,83: elke euro levert ongeveer 83 cent aan werk op. Uitgegeven: 54 / 120 = 45% van het budget; af: 45 / 120 = 37,5% van het werk.\n\nTegen de projecteigenaar: “We hebben 45% van het geld uitgegeven, maar pas 37,5% van het werk gedaan. Blijft dit zo, dan komen we tijd en geld tekort. Laten we kijken welke pakketten vastzitten en waarom.”',
+          },
+          ask: ['r3', 'c3'],
+        },
+        {
+          id: 'light',
+          title: 'Licht gebruiken in verbeterwerk',
+          teach: [
+            'In verbeterprojecten is earned value minder gangbaar dan in de bouw. Het werk is lastiger op te knippen en een deel van de waarde zit in gedrag dat verandert. Gebruik het daar licht: tel opgeleverde werkpakketten, niet uren.',
+          ],
+          why: [
+            'Verbeterwerk bestaat vaak uit overleggen, meten en gedragsverandering, en dat laat zich niet in afgeronde stukken met een prijs knippen. Tellen wat wel af is, geeft dan het eerlijkste beeld.',
+          ],
+          simpler: [
+            'Denk aan een kookles. Een afgemaakte schotel kun je tellen, maar “beter leren koken” niet. Tel daarom wat af is, gerechten, en niet de uren in de keuken.',
+          ],
+          ask: ['r4', 'c4'],
+        },
       ],
-      pictures: [{ id: 'pm.run.earned.indices', after: 1, alt: 'Tabel van de twee indices: SPI is EV gedeeld door PV, CPI is EV gedeeld door AC, en onder 1 loop je achter of kost het meer.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant in een project bij een kunststofverwerker: 120.000 euro budget, 12 weken, met gelijke werkpakketten van 10.000 euro per week gepland. Het is eind week 6.\n\nVolgens plan zijn zes pakketten af. Echt af en geaccepteerd: vier en een half pakket, dus 45.000 euro aan werk. Uitgegeven tot nu toe: 54.000 euro. De projecteigenaar zegt: “We zitten op de helft van de tijd en de helft van het geld, dus prima.”',
-        ask: 'Wat zijn de SPI en de CPI, en wat zeg je tegen de projecteigenaar?',
-        reveal: 'PV = 60.000, EV = 45.000, AC = 54.000. SPI = 45 / 60 = 0,75: driekwart van het geplande werk is af. CPI = 45 / 54 ≈ 0,83: elke euro levert ongeveer 83 cent aan werk op. Uitgegeven: 54 / 120 = 45% van het budget; af: 45 / 120 = 37,5% van het werk.\n\nTegen de projecteigenaar: “We hebben 45% van het geld uitgegeven, maar pas 37,5% van het werk gedaan. Blijft dit zo, dan komen we tijd en geld tekort. Laten we kijken welke pakketten vastzitten en waarom.”',
-      },
       said: 'Wat je hoort in projecten: “We zitten op 90%.” Al drie weken.',
       recall: [
         {
@@ -224,6 +489,79 @@ export default {
           options: ['Voor 80% van zijn budget, want het team kent het werk het best', 'Voor niets: het telt pas mee als het klaar en geaccepteerd is', 'Voor de helft, zoals bij de 50/50-regel, tot het pakket is opgeleverd', 'Voor 80% van zijn budget, met een notitie dat het nog niet is geaccepteerd'],
           answer: 'Voor niets: het telt pas mee als het klaar en geaccepteerd is',
           why: 'De 0/100-regel telt een pakket pas bij klaar en geaccepteerd. De helft hoort bij de 50/50-regel; procenten van het team zijn juist het gevoel dat de regel vervangt.',
+        },
+        {
+          q: 'In een verbeterproject bij een fabriek laat het werk zich lastig in stukken knippen en zit een deel van de waarde in gedrag dat verandert. Hoe gebruik je earned value het best?',
+          options: [
+            'Volledig: boek de uren van ieder teamlid als eigen werkpakket',
+            'Nee: earned value is bedoeld voor de bouw en past hier niet',
+            'Op gevoel: het team schat per week hoeveel procent er af is',
+            'Licht: tel opgeleverde werkpakketten en geen uren',
+          ],
+          answer: 'Licht: tel opgeleverde werkpakketten en geen uren',
+          why: 'Opgeleverde pakketten zijn hard te tellen, ook als het werk lastig op te knippen is. Uren zeggen niets over wat af is, en schatten op gevoel geeft een te mooi beeld.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt de afkortingen van earned value uit aan een collega. Koppel elke afkorting aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['PV', 'Wat volgens plan nu af had moeten zijn, in budget'],
+            ['EV', 'Het budget van het werk dat echt af is'],
+            ['AC', 'Wat er echt is uitgegeven'],
+            ['CPI', 'EV gedeeld door AC'],
+          ],
+          why: 'PV, EV en AC zijn de drie bedragen; de CPI is de verhouding tussen wat het werk opleverde en wat het kostte.',
+        },
+        {
+          q: 'Een project meldt een SPI van 1,1 en een CPI van 0,8. Welke conclusie past bij die twee cijfers samen?',
+          options: [
+            'Snel maar duur: het werk loopt voor, maar levert per euro minder op dan begroot',
+            'Langzaam en duur: het werk loopt achter en kost ook meer dan begroot',
+            'Snel en zuinig: het werk loopt voor en kost minder dan begroot',
+            'Langzaam maar zuinig: het werk loopt achter, maar kost minder dan begroot',
+          ],
+          answer: 'Snel maar duur: het werk loopt voor, maar levert per euro minder op dan begroot',
+          why: 'SPI boven 1 betekent voor op schema; CPI onder 1 betekent dat het werk meer kost dan begroot. De combinatie is snel maar duur.',
+        },
+        {
+          q: 'Een project is bijna klaar, maar maanden te laat. De SPI staat op 1,0 en iemand zegt dat het dus goed gaat. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
+            'Een SPI van 1 aan het eind bewijst dat het project op tijd klaar was',
+            'Je kijkt naar de datum, naast de SPI',
+            'De SPI meet hoeveel geplande werk is verdiend, niet wanneer dat gebeurde',
+          ],
+          answers: [
+            'Aan het eind van een project gaat de SPI naar 1, ook bij maanden vertraging',
+            'Je kijkt naar de datum, naast de SPI',
+            'De SPI meet hoeveel geplande werk is verdiend, niet wanneer dat gebeurde',
+          ],
+          why: 'Aan het eind is al het geplande werk verdiend, dus de SPI is 1, hoe laat het ook af kwam. Een SPI van 1 bewijst dus niets over de tijd.',
+        },
+        {
+          q: 'Je wilt de SPI van een project eerlijk berekenen. Zet de stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Spreek per werkpakket een harde regel af, zoals de 0/100-regel',
+            'Laat een pakket pas tellen als het klaar en geaccepteerd is',
+            'Tel het budget van de afgeronde pakketten op: dat is de EV',
+            'Deel de EV door de PV: dat is de SPI',
+          ],
+          why: 'Eerst de regel, dan wat meetelt, dan optellen tot EV, en pas dan kun je de SPI uitrekenen.',
+        },
+        {
+          q: 'Een manager wil in een verbeterproject elke week de uren van het team als werkpakket bijhouden om earned value te kunnen berekenen. Wat zeg je?',
+          options: [
+            'Doe het licht: tel opgeleverde werkpakketten, want uren zeggen weinig over wat af is',
+            'Doe het zwaar: hoe meer uren je boekt, hoe preciezer de SPI wordt',
+            'Doe het niet: earned value werkt pas als het team de uren zelf mag schatten',
+            'Doe het per teamlid: dan ziet de sponsor wie achterloopt',
+          ],
+          answer: 'Doe het licht: tel opgeleverde werkpakketten, want uren zeggen weinig over wat af is',
+          why: 'In verbeterwerk telt wat is opgeleverd. Uren boeken maakt het zwaar zonder te laten zien wat er af is.',
         },
       ],
       situation: {
@@ -270,20 +608,88 @@ export default {
           why: 'Je escaleert op de prognose, niet pas als de grens echt overschreden is. Dan zijn er nog opties.',
         },
       ],
-      teach: [
-        'Sturen op uitzondering (management by exception) is een principe uit PRINCE2, de Britse projectmethode. Je kwam het tegen in Intake (Fasering en wijzigingen) en Plannen (Basislijn, toleranties en rollende planning): er worden grenzen afgesproken en de projectleider stuurt daarbinnen zelf. Deze les gaat over het uitvoeren ervan.\n\nZolang het project binnen de grenzen blijft, krijgt de stuurgroep een korte voortgangsrapportage (in PRINCE2: highlight report) en hoeft ze niks te doen. Dat spaart tijd van senior mensen en geeft de projectleider ruimte.',
-        'Die grenzen heten toleranties: de toegestane afwijking van het plan. PRINCE2 7 (2023) noemt zeven aspecten: tijd, kosten, kwaliteit, scope, risico, baten en duurzaamheid. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt zo’n fasegrens samen met de fasepoort aan het eind van een fase.',
-        'Dreigt een tolerantie overschreden te worden, dan schrijf je een uitzonderingsrapport (exception report): wat er gebeurt, waarom, de gevolgen, de opties en je advies. Belangrijk: je meldt het als de prognose buiten de grens valt, niet pas als het al gebeurd is.\n\nDe prognose van de kosten heet de EAC (estimate at completion). Een veelgebruikte formule is BAC gedeeld door CPI, met BAC (budget at completion) als het totale budget.',
-        'Die formule veronderstelt dat de huidige kostenefficiëntie zo doorloopt. Was de overschrijding eenmalig, dan gebruik je liever AC plus het resterende werk tegen budget. Kies en zeg welke aanname je gebruikt.\n\nVoorbeeld: BAC 200.000 euro, CPI 0,8. EAC = 200.000 / 0,8 = 250.000 euro. Met een tolerantie van 10% ligt de grens op 220.000: tijd voor een uitzonderingsrapport.',
-        'Wat misgaat: toleranties die nooit zijn afgesproken, zodat elke afwijking naar de stuurgroep gaat of geen enkele. Of een projectleider die een prognose “bijstelt” tot hij net binnen de grens valt.\n\nExperts verschillen over hoe breed de toleranties moeten zijn: smal geeft controle maar veel escalaties, breed geeft ruimte maar meer verrassingen. Een scherpe vraag in de eerste stuurgroep: “Bij welke afwijking willen jullie dat ik bel?”',
+      parts: [
+        {
+          id: 'bounds',
+          title: 'Grenzen waarbinnen je vrij bent',
+          teach: [
+            'Een stuurgroep die elk detail beoordeelt, kost senior mensen veel tijd en laat de projectleider weinig ruimte. Daarom bestaat sturen op uitzondering (management by exception), een principe uit PRINCE2, de Britse projectmethode: er worden grenzen afgesproken en de projectleider stuurt daarbinnen zelf.\n\nZolang het project binnen de grenzen blijft, krijgt de stuurgroep een korte voortgangsrapportage (highlight report) en hoeft ze niets te doen.',
+            'Die grenzen heten toleranties: de toegestane afwijking van het plan. Voorbeeld: “kosten plus of min 10%, tijd plus twee weken, scope: geen enkel must-have deel mag vervallen”. Bij een budget van 50.000 euro ligt de kostengrens dan op 55.000.\n\nToleranties zijn getrapt: het management boven het project stelt de projecttolerantie vast, de stuurgroep geeft de projectleider per fase een tolerantie, en hij geeft elk team per werkpakket een kleinere. In DMAIC valt zo’n fasegrens samen met de fasepoort.',
+          ],
+          why: [
+            'Een stuurgroep heeft weinig tijd en moet zich richten op wat het team niet zelf kan beslissen. Afwijkingen binnen de grens kan de projectleider zelf opvangen, dus hoeft de stuurgroep ze niet te zien.',
+            'Een grens maakt vooraf duidelijk wanneer iets voor de stuurgroep is en wanneer niet. Zo hoeft de projectleider niet elke keer te raden of hij moet bellen.',
+          ],
+          simpler: [
+            'Denk aan een kind dat zelf mag kiezen wat het koopt voor een tientje zakgeld, maar bij een grote aankoop eerst vraagt. De ouders hoeven niet elke snoepaankoop te zien. De stuurgroep werkt zo met de projectleider.',
+            'Denk aan een budget voor het schoolreisje: een bedrag met wat marge erboven. Blijf je daarbinnen, dan regelt de leerkracht het zelf. Ga je erover, dan moet de directeur akkoord geven. Die marge is de tolerantie.',
+          ],
+          pictures: [
+            {
+              id: 'pm.run.exception.cascade',
+              alt: 'Stroomschema van toleranties van het management boven het project, via de stuurgroep per fase, naar de projectleider per werkpakket.',
+            },
+          ],
+          ask: ['r2', 'c0', 'c1'],
+        },
+        {
+          id: 'eac',
+          title: 'De prognose van de kosten',
+          teach: [
+            'Dreigt een tolerantie overschreden te worden, dan schrijf je een uitzonderingsrapport (exception report). Belangrijk: je meldt het als de prognose buiten de grens valt, niet pas als het al gebeurd is. Een project kan nu nog onder budget zitten en toch op weg zijn naar een overschrijding.',
+            'De prognose van de kosten heet de EAC (estimate at completion): wat het hele project naar verwachting gaat kosten. Een veelgebruikte formule is BAC gedeeld door CPI. De BAC (budget at completion) is het totale budget; de CPI is de verhouding tussen verdiende waarde en werkelijke kosten (EV gedeeld door AC).\n\nVoorbeeld: BAC 90.000 euro en CPI 0,9. Dan is EAC = 90.000 / 0,9 = 100.000 euro.',
+          ],
+          why: [
+            'Als je wacht tot de grens is gehaald, is het geld al uitgegeven en kan de stuurgroep alleen nog achteraf toekijken. Een prognose geeft tijd om bij te sturen.',
+            'Levert elke uitgegeven euro maar negentig cent aan werk op, dan kost het hele werk een tiende meer dan begroot. Delen door de CPI rekent die verhouding door tot het eind.',
+          ],
+          simpler: [
+            'Denk aan een tankbeurt: je ziet de brandstofmeter nog op de helft staan, maar je rekent uit dat je er niet meer mee thuiskomt. Dan tank je nu, niet pas als de motor stopt.',
+            'Denk aan een winkelmand. Je betaalt voor elk artikel meer dan op het etiket stond. Gaat dat zo door, dan kun je uitrekenen wat de hele mand gaat kosten voordat je bij de kassa bent.',
+          ],
+          ask: ['r0', 'c2'],
+        },
+        {
+          id: 'assumption',
+          title: 'Welke aanname gebruik je?',
+          teach: [
+            'Die formule veronderstelt dat de huidige kostenefficiëntie zo doorloopt. Was de overschrijding eenmalig, dan gebruik je liever AC plus het resterende werk tegen budget: EAC = AC + (BAC − EV). Kies en zeg welke aanname je gebruikt.',
+            'Voorbeeld: BAC 100.000 euro en CPI 0,8. Dan is EAC = 100.000 / 0,8 = 125.000 euro. Met een tolerantie van 10% ligt de grens op 110.000: tijd voor een uitzonderingsrapport.',
+          ],
+          why: [
+            'De CPI van nu voorspelt de toekomst alleen goed als de oorzaak van de dure start blijft. Was het een eenmalige tegenvaller, dan hoort die niet nog eens mee te tellen in het resterende werk.',
+            'Een prognose is zo goed als haar aanname. Zeg je erbij welke aanname je gebruikt, dan kan de stuurgroep zelf beoordelen of ze de uitkomst gelooft.',
+          ],
+          simpler: [
+            'Denk aan een reis waarbij je de eerste dag door een file twee uur vertraging had. Rij je daarna normaal, dan was de vertraging eenmalig. Blijft het druk, dan loopt ze door. Welke van de twee geldt bepaalt je aankomsttijd.',
+            'Denk aan een weerbericht dat zegt: als de wind blijft, regent het morgen. Door de voorwaarde erbij te noemen kun je zelf beslissen of je het gelooft. Een prognose met haar aanname erbij werkt hetzelfde.',
+          ],
+          ask: ['r3', 'c3'],
+        },
+        {
+          id: 'report',
+          title: 'Het uitzonderingsrapport',
+          teach: [
+            'Een uitzonderingsrapport bevat: wat er gebeurt, waarom, de gevolgen, de opties en je advies. De stuurgroep moet kunnen kiezen; een bedrag alleen laat niets te kiezen.',
+            'Wat misgaat: toleranties die nooit zijn afgesproken, zodat elke afwijking naar de stuurgroep gaat of geen enkele. Of een projectleider die een prognose “bijstelt” tot hij net binnen de grens valt.\n\nSmalle grenzen geven controle maar veel escalaties; brede grenzen geven ruimte maar meer verrassingen. Een scherpe vraag in de eerste stuurgroep: “Bij welke afwijking willen jullie dat ik bel?”',
+          ],
+          why: [
+            'Een stuurgroep kan alleen kiezen uit opties die je haar voorlegt. Alleen een bedrag laat haar achter met een probleem; opties en een advies maken er een besluit van.',
+            'Een grens die niet is afgesproken geeft geen houvast: dan escaleert iedereen te veel of te weinig. Wie de prognose bijstelt om binnen de grens te blijven, haalt de reden voor de grens weg.',
+          ],
+          simpler: [
+            'Denk aan een bezoek aan de garage. Zegt de monteur alleen dat het duur wordt, dan sta je met lege handen. Zegt hij wat er kapot is, wat het kost, de twee manieren om het te herstellen en wat hij zou kiezen, dan kun je beslissen.',
+            'Denk aan een rookmelder die nooit is ingesteld: hij gaat af bij een pannenkoek, of hij zwijgt bij echte rook. Pas als je vooraf bepaalt bij hoeveel rook hij moet piepen, heeft het alarm betekenis.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Je bent junior Lean-consultant bij een levensmiddelenfabriek. De fase “pilot op lijn 2” heeft een budget (BAC) van 80.000 euro, kostentolerantie plus 10%, tijdtolerantie plus twee weken. In week 8 is de CPI 0,9. De planning loopt op schema. De projectleider wil niks melden: “We zitten nog onder de 80.000 aan uitgaven.”',
+            ask: 'Wat is de prognose (EAC), valt die binnen de tolerantie, en wat doe je?',
+            reveal: 'EAC = 80.000 / 0,9 ≈ 88.900 euro. De grens is 80.000 × 1,1 = 88.000 euro. De prognose valt er net buiten.\n\nDat is een uitzonderingsrapport, ook al zijn de uitgaven nog onder budget. Eerst checken of de overschrijding structureel is of eenmalig; was het één dure meting, dan komt de prognose lager uit. Is het structureel, dan naar de stuurgroep met opties: extra budget, een kleinere scope, of goedkoper werken. Met een advies.',
+          },
+          ask: ['r1', 'c4', 'c5'],
+        },
       ],
-      pictures: [{ id: 'pm.run.exception.cascade', after: 1, alt: 'Stroomschema van toleranties van het management boven het project, via de stuurgroep per fase, naar de projectleider per werkpakket.' }],
-      example: {
-        kind: 'faded',
-        text: 'Je bent junior Lean-consultant bij een levensmiddelenfabriek. De fase “pilot op lijn 2” heeft een budget (BAC) van 80.000 euro, kostentolerantie plus 10%, tijdtolerantie plus twee weken. In week 8 is de CPI 0,9. De planning loopt op schema. De projectleider wil niks melden: “We zitten nog onder de 80.000 aan uitgaven.”',
-        ask: 'Wat is de prognose (EAC), valt die binnen de tolerantie, en wat doe je?',
-        reveal: 'EAC = 80.000 / 0,9 ≈ 88.900 euro. De grens is 80.000 × 1,1 = 88.000 euro. De prognose valt er net buiten.\n\nDat is een uitzonderingsrapport, ook al zijn de uitgaven nog onder budget. Eerst checken of de overschrijding structureel is of eenmalig; was het één dure meting, dan komt de prognose lager uit. Is het structureel, dan naar de stuurgroep met opties: extra budget, een kleinere scope, of goedkoper werken. Met een advies.',
-      },
       said: 'Wat je hoort in projecten: “We gaan er nog niet over, dus er is niks te melden.”',
       recall: [
         {
@@ -313,6 +719,79 @@ export default {
           options: ['EAC is 200 duizend: het budget blijft staan, want de fase is nog niet klaar', 'EAC is 220 duizend: het budget gedeeld door de CPI, de overschrijding loopt door', 'EAC is 210 duizend: de werkelijke kosten plus het resterende werk tegen budget', 'EAC is 100 duizend: de verdiende waarde, want dat is het werk dat af is'],
           answer: 'EAC is 210 duizend: de werkelijke kosten plus het resterende werk tegen budget',
           why: 'De overschrijding was eenmalig, dus het resterende werk van 100 kost wat begroot was: 110 + (200 − 100) = 210. BAC / CPI = 200 / 0,91 ≈ 220 gaat ervan uit dat het zo doorloopt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je legt een nieuwe collega uit hoe toleranties in een project doorlopen. Koppel elke rol aan wat die doet.',
+          kind: 'match',
+          pairs: [
+            ['Management boven het project', 'Stelt de projecttolerantie vast'],
+            ['Stuurgroep', 'Geeft de projectleider per fase een tolerantie'],
+            ['Projectleider', 'Geeft elk team per werkpakket een kleinere tolerantie'],
+            ['Voortgangsrapportage', 'Korte update zolang het project binnen de grenzen blijft'],
+          ],
+          why: 'De toleranties lopen van boven naar beneden steeds kleiner, en binnen de grenzen volstaat een korte rapportage.',
+        },
+        {
+          q: 'De stuurgroep bepaalt toleranties voor een project. Welke van deze zijn voorbeelden van toleranties? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Kosten mogen 10% van het budget afwijken',
+            'De stuurgroep vergadert op de eerste dinsdag van de maand',
+            'De einddatum mag twee weken schuiven',
+            'Geen must-have deel van de scope mag vervallen',
+            'De projectleider stuurt op vrijdag een voortgangsrapportage',
+          ],
+          answers: [
+            'Kosten mogen 10% van het budget afwijken',
+            'De einddatum mag twee weken schuiven',
+            'Geen must-have deel van de scope mag vervallen',
+          ],
+          why: 'Een tolerantie is een toegestane afwijking van het plan, zoals in kosten, tijd of scope. Een vergaderdag en een rapportagemoment zijn geen afwijking.',
+        },
+        {
+          q: 'Een project heeft een budget (BAC) van 60 duizend euro en een CPI van 0,75. De efficiëntie blijft gelijk. Welke prognose (EAC) hoort daarbij?',
+          options: ['45 duizend euro', '80 duizend euro', '60 duizend euro', '75 duizend euro'],
+          answer: '80 duizend euro',
+          why: 'EAC = BAC / CPI = 60 / 0,75 = 80 duizend euro. Vermenigvuldigen geeft 45 en laat de overschrijding verdwijnen.',
+        },
+        {
+          q: 'Je twijfelt welke aanname bij je prognose past. Welke situaties passen bij “AC plus het resterende werk tegen budget”? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Het team werkt structureel duurder dan verwacht',
+            'Een eenmalige overschrijding, zoals één dure meting',
+            'Week na week blijkt het werk duurder, zonder duidelijke reden',
+            'Een leverancier vroeg eenmalig een toeslag en rekent nu weer normaal',
+          ],
+          answers: [
+            'Een eenmalige overschrijding, zoals één dure meting',
+            'Een leverancier vroeg eenmalig een toeslag en rekent nu weer normaal',
+          ],
+          why: 'Die aanname past bij een eenmalige tegenvaller. Bij structureel duurder werk loopt de overschrijding door en past BAC gedeeld door CPI.',
+        },
+        {
+          q: 'Je merkt dat de prognose buiten de kostentolerantie valt. Zet je stappen op een verstandige volgorde.',
+          kind: 'order',
+          items: [
+            'Reken de prognose (EAC) uit en zeg welke aanname je gebruikt',
+            'Vergelijk de prognose met de grens van de tolerantie',
+            'Schrijf het uitzonderingsrapport met oorzaak, gevolgen, opties en advies',
+            'Leg het rapport voor aan de stuurgroep, nadat je de betrokkenen hebt ingelicht',
+          ],
+          why: 'Eerst de prognose en haar aanname, dan de toets aan de grens, dan het rapport, en pas dan de stuurgroep.',
+        },
+        {
+          q: 'De prognose van een fase komt net boven de grens van de tolerantie uit. De projectleider wil de CPI nog wat “bijstellen” zodat de prognose er net onder valt. Wat zeg je?',
+          options: [
+            'Dat kan, zolang je de aanpassing in het rapport onderbouwt met een extra zinnetje',
+            'Meld de prognose met oorzaak, opties en advies; een bijgestelde prognose haalt de reden voor de grens weg',
+            'Wacht tot de uitgaven de grens echt raken, dan is er geen discussie meer over de prognose',
+            'Laat de stuurgroep zelf de CPI kiezen die zij het meest aannemelijk vindt',
+          ],
+          answer: 'Meld de prognose met oorzaak, opties en advies; een bijgestelde prognose haalt de reden voor de grens weg',
+          why: 'De grens bestaat om vroeg te escaleren. Bijstellen tot je er net onder valt verbergt precies wat de stuurgroep moet weten.',
         },
       ],
       situation: {
