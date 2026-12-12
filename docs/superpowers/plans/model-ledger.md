@@ -521,3 +521,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | Clarity standard + rewrite eng.gridbasics topic power | opus | 63 | 17 min | 284k | done: standard, dangling-ref validator rule, 3 of 4 lessons rewritten (load film-frozen) |
 | 2026-12-12 | Review clarity standard + power topic | sonnet | 14 | - | - | ready; fixed typo, grammar, an order step, rule 1 and rule 6 slips (ae2b731) |
 | 2026-12-12 | Clarity rewrite eng.gridbasics topic congestion | sonnet | 39 | 9 min | 213k | done; congestion lesson film-frozen (questions and terms only) |
+| 2026-12-12 | Clarity rewrite eng.gridbasics topic grid | sonnet | 40 | 13 min | 235k | done; path film-frozen (questions and terms only); lint baseline lowered |
+| 2026-12-12 | Why design (unslop) with mockups | opus | 26 | 5 min | 163k | done; recommends B (why as lead line + optional unfold) |
