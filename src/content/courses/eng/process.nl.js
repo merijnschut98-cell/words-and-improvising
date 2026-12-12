@@ -213,7 +213,7 @@ export default {
             'Een tekening kan niet alles tegelijk tonen. Hoe meer detail erop staat, hoe minder je nog van het geheel ziet. Daarom heeft elk detailniveau zijn eigen schema.',
           ],
           simpler: [
-            'Denk aan een kaart op het scherm van je telefoon. Zoom je uit, dan zie je landen. Zoom je in, dan zie je wijken, en helemaal ingezoomd elk huis. Processchema’s zijn zulke kaarten, elk op een andere schaal.',
+            'Denk aan een stad die je van dichterbij bekijkt. Vanaf een heuvel zie je de wijken, vanaf een dak de straten, en op de stoep elke voordeur. Processchema’s werken zo: elk toont de fabriek van een andere afstand, en hoe dichterbij je komt, hoe minder je van het geheel ziet.',
           ],
           ask: ['r0'],
         },
@@ -222,7 +222,7 @@ export default {
           title: 'Stroomtabel en codes',
           teach: [
             'Bij een PFD hoort meestal een stroomtabel (stream table): elke genummerde stroom met debiet, temperatuur, druk en samenstelling bij ontwerp. Engineers noemen het ook de warmte- en massabalans.\n\nHet is de ontwerpbelofte van de fabriek. Leg de trend van vandaag ernaast: is stroom 4 ontworpen op 20.000 kg per uur en loopt hij op 16.000, vraag dan waarom. Die ene vergelijking laat vaak zien waar de capaciteit gebleven is.',
-            'Het product stroomt grofweg van links naar rechts. Productleidingen zijn dik getekend, leidingen van utilities dun. Utilities (hulpsystemen) zijn de diensten die het proces nodig heeft maar niet verkoopt, zoals stoom, koelwater of perslucht. Zo heten ze op elke Nederlandse site.\n\nElk apparaat heeft een apparaatcode (equipment tag), vaak gewoon tagnummer genoemd: een letter voor het type en een nummer dat vaak met het fabrieksgebied begint, zoals P-101 voor een pomp of E-201 voor een warmtewisselaar. Instrumenten werken net zo: FT 201 is een debietmeter (flow transmitter) in gebied 2.',
+            'Het product stroomt grofweg van links naar rechts. Productleidingen zijn dik getekend, leidingen van utilities dun. Utilities (hulpsystemen) zijn de diensten die het proces nodig heeft maar niet verkoopt, zoals stoom, koelwater of perslucht.\n\nElk apparaat heeft een apparaatcode (equipment tag), vaak gewoon tagnummer genoemd: een letter voor het type en een nummer dat vaak met het fabrieksgebied begint, zoals P-101 voor een pomp of E-201 voor een warmtewisselaar. Instrumenten werken net zo: FT 201 is een debietmeter (flow transmitter) in gebied 2.',
           ],
           why: [
             'De stroomtabel legt vast wat de ontwerpers bedoelden, voordat de fabriek draait. Zo kun je later naast elkaar leggen wat er bedoeld was en wat er nu gebeurt, en zie je waar het verschil zit.',
@@ -244,7 +244,7 @@ export default {
             'Een wijziging wordt eerst in de fabriek gedaan en pas later, als er tijd is, op papier gezet. Daardoor loopt de tekening achter. In een zijtak zonder stroming komt de reinigingsvloeistof niet in beweging, dus blijven resten achter.',
           ],
           simpler: [
-            'Denk aan een huis dat is verbouwd terwijl de bouwtekening in de la bleef liggen. Een aannemer die op de tekening afgaat, slaat een muur weg die er niet meer is. Loop daarom eerst door het huis voordat je de tekening gelooft.',
+            'Denk aan een bedrijfstelefoonlijst die niemand ooit heeft bijgewerkt. Sommige mensen zijn verhuisd, sommigen weg, en een nieuwe afdeling staat er niet op. Wie de lijst gelooft, belt de verkeerde mensen. Loop dus eerst door het kantoor en controleer wie er echt zit.',
           ],
           ask: ['r2', 'r3'],
         },
@@ -258,7 +258,7 @@ export default {
             'Een waardestroomkaart meet tijd en voorraad langs de stappen, een PFD de fysieke grenzen van de apparatuur. De kaart laat zien waar product wacht, de PFD waarom het niet sneller kan.',
           ],
           simpler: [
-            'Denk aan een reis. Je agenda laat zien waar de tijd heen gaat, bijvoorbeeld uren wachten op het vliegveld. De wegenkaart laat zien wat de route begrenst, zoals een smalle brug. Voor een goed reisplan heb je allebei nodig.',
+            'Denk aan een festival. Het dagboek van een bezoeker laat zien waar de tijd heen gaat, bijvoorbeeld wachten bij de eetkraampjes. De plattegrond laat zien wat de stroom begrenst, zoals een smalle toegangsweg. Voor een beter festival heb je allebei nodig.',
           ],
           example: {
             kind: 'worked',
@@ -273,12 +273,12 @@ export default {
           q: 'Een manager wil weten welke hoofdapparaten en hoofdleidingen een nieuwe lijn krijgt, met de ontwerpdebieten en -temperaturen, maar zonder de afsluiters. Welke tekening past daarbij?',
           why: 'Een PFD zit tussen het blokschema en de P&ID in: hoofdapparatuur, hoofdleidingen en ontwerpwaarden. Het blokschema is te grof en de P&ID te fijn.',
           options: [
-            'Het blokschema, met de stappen en de stromen ertussen',
-            'De P&ID, met de leidingen, afsluiters en instrumenten',
-            'Het processchema (PFD), met de hoofdapparatuur en de hoofdleidingen',
-            'De apparatenlijst, met de codes van de onderdelen',
+            'Het blokschema, met de stappen en de hoofdstromen ertussen',
+            'De P&ID, met de leidingen, afsluiters en instrumenten van de lijn',
+            'Het processchema (PFD), met de hoofdapparatuur en hoofdleidingen',
+            'De apparatenlijst, met de codes van de apparaten in de fabriek',
           ],
-          answer: 'Het processchema (PFD), met de hoofdapparatuur en de hoofdleidingen',
+          answer: 'Het processchema (PFD), met de hoofdapparatuur en hoofdleidingen',
         },
         {
           q: 'Wat geeft de stroomtabel naast een PFD je?',
@@ -757,10 +757,15 @@ export default {
       title: 'Druk, debiet, niveau en temperatuur',
       pre: [
         {
-          q: 'Een manometer (drukmeter) op een vat wijst 2 bar aan. Zoals bijna alle manometers meet hij ten opzichte van de buitenlucht. De fabriek ligt op zeeniveau, waar de lucht zelf zo’n 1 bar drukt. Wat is ongeveer de absolute druk in het vat?',
-          options: ['2 bar, hetzelfde', 'Ongeveer 1 bar', 'Ongeveer 3 bar', 'Ongeveer 0 bar'],
-          answer: 'Ongeveer 3 bar',
-          why: 'Absolute druk = overdruk + ongeveer 1 bar atmosferische druk = ongeveer 3 bar.',
+          q: 'Een manometer (drukmeter) op een tank onder vacuüm wijst −0,4 bar aan. Zoals bijna alle manometers meet hij ten opzichte van de buitenlucht. De fabriek ligt op zeeniveau, waar de lucht zelf zo’n 1 bar drukt. Wat is ongeveer de absolute druk in de tank?',
+          options: [
+            '−0,4 bar, hetzelfde',
+            'Ongeveer 0,4 bar',
+            'Ongeveer 0,6 bar',
+            'Ongeveer 1,4 bar',
+          ],
+          answer: 'Ongeveer 0,6 bar',
+          why: 'Absolute druk = overdruk + ongeveer 1 bar atmosferische druk = −0,4 + 1 = ongeveer 0,6 bar. Een negatieve overdruk betekent onder de buitenlucht, niet onder nul.',
         },
       ],
       parts: [
@@ -818,7 +823,7 @@ export default {
             'Een sensor meet zijn eigen temperatuur, en die moet eerst die van het product worden. Dat gaat via de huls en kost tijd, zeker als er weinig product langskomt om warmte af te geven.',
           ],
           simpler: [
-            'Denk aan een duiker die onder water de druk op zijn oren voelt. De druk zegt hoe diep de duiker zit, maar alleen als je weet hoe zwaar het water is. In zout water is dezelfde diepte zwaarder dan in zoet water.',
+            'Denk aan een duiker die onder water de druk op de oren voelt. De druk zegt hoe diep de duiker zit, maar alleen als je weet hoe zwaar het water is. In zout water is dezelfde diepte zwaarder dan in zoet water.',
             'Denk aan een koortsthermometer onder je tong. Je moet even wachten voordat het getal klopt. Ligt de thermometer in koude lucht, dan duurt het langer. Een sensor in een leiding met weinig stroming doet er net zo lang over.',
           ],
           example: {
@@ -1010,15 +1015,15 @@ export default {
           answer: 'De tijd die het product nodig heeft om van de klep naar de sensor te stromen',
         },
         {
-          q: '’s Nachts halveert het debiet in een leiding en verandert er verder niets. Wat gebeurt er met de dode tijd tussen klep en sensor?',
+          q: 'Een regeltechnicus zegt dat een kring een dode tijd heeft die groot is ten opzichte van zijn tijdconstante. Wat betekent dat voor hoe je hem instelt?',
           options: [
-            'Hij halveert: de kring reageert ’s nachts sneller',
-            'Hij blijft gelijk: de leiding is niet veranderd',
-            'De dode tijd wordt onbelangrijk: bij langzame stroming regelt de kring makkelijker',
-            'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door',
+            'Hij kan net zo scherp worden ingesteld als een kring zonder dode tijd',
+            'Hij heeft een grotere klep nodig, want het product reageert te traag',
+            'Het maakt niet uit: dode tijd en tijdconstante zijn hetzelfde',
+            'Hij moet trager worden ingesteld, anders schiet hij door',
           ],
-          answer: 'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door',
-          why: 'Dode tijd is het leidingvolume gedeeld door het debiet. Bij hetzelfde volume en half debiet verdubbelt hij, dus een kring die op de dag is afgesteld kan ’s nachts gaan pompen.',
+          answer: 'Hij moet trager worden ingesteld, anders schiet hij door',
+          why: 'Zolang het effect van een stap nog onderweg is, blijft een snelle regelaar duwen en schiet dan door. Trager instellen geeft de vertraging de tijd om zichtbaar te worden voordat de volgende stap komt.',
         },
         {
           q: 'Welke kring is meestal het traagst?',
@@ -1351,10 +1356,10 @@ export default {
           ],
           why: [
             'Een regelaar kan niet beter werken dan de klep en de sensor die hij stuurt. Pas als die kloppen, kan een slimmer model iets toevoegen. Verbeter dus eerst de basis.',
-            'De aandacht van een operator is beperkt. Komen er meer alarmen dan hij kan lezen, dan gaat hij ze negeren. Eén storing geeft bovendien een reeks gevolgalarmen, waartussen het belangrijke alarm verdrinkt.',
+            'De aandacht van een operator is beperkt. Komen er meer alarmen binnen dan de operator kan lezen, dan gaat die ze negeren. Eén storing geeft bovendien een reeks gevolgalarmen, waartussen het belangrijke alarm verdrinkt.',
           ],
           simpler: [
-            'Denk aan een huis met een lekkend dak. Je kunt duur meubilair kopen, maar het wordt toch nat. Eerst het dak repareren, dan pas de slimme dingen. Zo is het met regelkringen: eerst kleppen en sensoren, daarna slimme software.',
+            'Denk aan een stereo-installatie met een dure versterker en een krakende luidsprekerkabel. Slimme instellingen halen het gekraak er niet uit. Vervang eerst de kabel, stel daarna af. Zo is het met regelkringen: eerst kleppen en sensoren, daarna slimme software.',
             'Denk aan een rookmelder die bij elke maaltijd afgaat. Na een tijd let niemand er meer op, ook niet als er echt brand is. Een operator met te veel alarmen reageert op dezelfde manier: het belangrijke alarm gaat verloren in het lawaai.',
           ],
           ask: ['r2', 'c1'],
@@ -1373,7 +1378,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Een melkpoederdroger maakt 2.000 kg poeder per uur, met hooguit 4,0% vocht. De standaardafwijking van het vocht is 0,25 procentpunt, dus het streefpunt is 4,0 − 3 × 0,25 = 3,25%.\n\nNa het repareren van een hangende klep en voorwaartskoppeling op de voeding zakt de standaardafwijking naar 0,10. Het nieuwe streefpunt is 4,0 − 3 × 0,10 = 3,70%. Uit dezelfde droge stof komt dan zo’n 9 kg poeder per uur meer: ongeveer € 168.000 per jaar bij 6.000 draaiuren en € 3 per kg.',
+            text: 'Een melkpoederdroger maakt 2.000 kg poeder per uur, met hooguit 4,0% vocht. De standaardafwijking van het vocht is 0,25 procentpunt, dus het streefpunt is 4,0 − 3 × 0,25 = 3,25%.\n\nNa het repareren van een hangende klep en voorwaartskoppeling op de voeding zakt de standaardafwijking naar 0,10. Het nieuwe streefpunt is 4,0 − 3 × 0,10 = 3,70%. Uit dezelfde droge stof komt dan zo’n 9,35 kg poeder per uur meer: ongeveer € 168.000 per jaar bij 6.000 draaiuren en € 3 per kg.',
             ask: 'De spreiding is kleiner, maar het geld is er nog niet. Wat moet er gebeuren voordat die € 168.000 echt wordt verdiend?',
             reveal: 'Het streefpunt moet echt naar 3,70%. Operators houden het vaak lager ‘voor de zekerheid’, en zonder besluit om te schuiven blijft de winst op papier staan.\n\nLaat dus iemand beslissen dat het setpoint omhoog gaat, en meet daarna of het product binnen de grens blijft. De reparatie van de klep was het begin; het opschuiven levert het geld.',
           },
@@ -1388,10 +1393,10 @@ export default {
           options: [
             'Omdat de droger dan meer energie verbruikt',
             'Omdat de meting van het vocht dan nauwkeuriger moet zijn',
-            'Omdat de spreiding de helft van het product dan boven de grens zou brengen',
+            'Omdat de helft van het product dan boven de grens zou uitkomen',
             'Omdat klanten liever een droger product krijgen dan de grens zegt',
           ],
-          answer: 'Omdat de spreiding de helft van het product dan boven de grens zou brengen',
+          answer: 'Omdat de helft van het product dan boven de grens zou uitkomen',
         },
         {
           q: 'Een vuller vult gemiddeld 1.015 g per zak op een etiket van 1.000 g. Waarom komt die extra 15 g per zak niet terug op het afkeurrapport van de fabriek?',
@@ -1416,15 +1421,15 @@ export default {
           why: 'EEMUA 191 noemt ongeveer één alarm per 10 minuten zeer waarschijnlijk acceptabel; meer dan 10 in 10 minuten is een vloed.',
         },
         {
-          q: 'Een project heeft de spreiding van het eiwitgehalte van een product gehalveerd. Een half jaar later ziet finance geen winst. Wat is de waarschijnlijkste reden?',
+          q: 'Een leverancier biedt een pakket modelgebaseerde regeling aan en noemt grote winsten uit zijn eigen praktijkvoorbeelden. Op jouw locatie staan de meeste basiskringen in handbediening. Wat verwacht je?',
           options: [
-            'Niemand heeft het setpoint dichter naar de grens geschoven',
-            'Minder spreiding verlaagt het gemiddelde eiwitgehalte, en dat heft de winst op',
-            'Het lab meet het eiwit nu minder vaak',
-            'De spreiding is bij de meter gehalveerd, maar niet in het product zelf',
+            'Een groot deel van de winst blijft uit zolang de basiskringen in hand staan',
+            'Het pakket zet de basiskringen zelf terug naar automatisch en levert de volle winst',
+            'De winst wordt juist groter, want kringen in hand laten meer variatie over',
+            'De winst hangt af van de praktijkvoorbeelden van de leverancier, niet van de fabriek',
           ],
-          answer: 'Niemand heeft het setpoint dichter naar de grens geschoven',
-          why: 'Minder variatie schept ruimte; het geld komt pas als het streefpunt die ruimte in schuift.',
+          answer: 'Een groot deel van de winst blijft uit zolang de basiskringen in hand staan',
+          why: 'Het pakket stuurt zijn bewegingen naar de basiskringen. Een kring in handbediening negeert ze, dus er komt weinig van de beloofde winst bij het product aan.',
         },
       ],
       practice: [
@@ -1510,7 +1515,7 @@ export default {
             'Elke stof houdt zijn eigen massa zolang er niets reageert. Water kan eruit terwijl de suiker blijft, dus de suiker is een vaste maat. Als je de suiker volgt, volg je de hele stroom.',
           ],
           simpler: [
-            'Denk aan een spaarpot. Wat erin gaat, haal je er later weer uit of het blijft erin zitten. Als je de munten telt en de som klopt niet, dan is er geld naartoe gegaan waar je niet keek.',
+            'Denk aan een spaarpot. Wat erin gaat, haal je er later weer uit of het blijft erin zitten. Als je de munten telt en de som klopt niet, dan is er geld terechtgekomen waar je niet keek.',
             'Denk aan het inkoken van appelsap tot stroop. Het water verdwijnt als damp, maar de suiker blijft in de pan. Wil je weten hoeveel stroop er overblijft, dan volg je de suiker.',
           ],
           ask: ['r0', 'c0'],
@@ -1522,7 +1527,7 @@ export default {
             'Opbrengst is nuttige output gedeeld door input: kg goed product per kg grondstof. Een balans die niet sluit is een bevinding.\n\nMist er 2% van de massa, zoek dan een lek, een meetfout, product dat naar het riool gaat, of materiaal dat in tanks en leidingen blijft staan. Verliezen verstoppen zich in spoelwater, filterkoek (filter cake, de vaste stof die op een filter achterblijft), opstartproduct en labmonsters.',
           ],
           why: [
-            'Massa die mist is niet verdwenen, maar heen gegaan waar je niet keek: een afvoer, een filter, de wand van een leiding. Daarom zoek je de gaten bij de stromen die je niet meet.',
+            'Massa die mist is niet verdwenen, maar terechtgekomen waar je niet keek: een afvoer, een filter, de wand van een leiding. Daarom zoek je de gaten bij de stromen die je niet meet.',
           ],
           simpler: [
             'Denk aan een zak sinaasappels die je uitperst. Je krijgt sap, en de rest is schil en pulp. Het sap in verhouding tot de zak is je opbrengst. Mist er iets, dan kijk je in het afval.',
@@ -1747,7 +1752,7 @@ export default {
             'Elke trap van een meertrapsindamper gebruikt de damp van de vorige als warmtebron, zodat dezelfde energie meer dan eenmaal water verdampt. Aanslag op de wand isoleert, dus de stoom moet harder werken.',
           ],
           simpler: [
-            'Denk aan een oven die uit is maar nog warm. Je zet er een ander gerecht in dat de restwarmte opmaakt. Zo gebruik je dezelfde warmte opnieuw. Een meertrapsindamper doet dat met damp.',
+            'Denk aan een rij waterraderen langs een helling. Het water dat het bovenste rad draaide, valt op het volgende en daarna op het rad eronder. Hetzelfde water doet zo telkens opnieuw werk. Een meertrapsindamper doet dat met damp.',
           ],
           ask: ['r4'],
         },
@@ -1769,23 +1774,23 @@ export default {
           q: 'Een continue verwarmer warmt een productstroom op. De stroom wordt anderhalf keer zo groot, en het product moet nog steeds evenveel graden opwarmen. Wat gebeurt er met het benodigde vermogen?',
           why: 'Vermogen is energie per seconde. Per seconde moet er anderhalf keer zoveel massa evenveel graden op, dus de energie per seconde stijgt in gelijke mate.',
           options: [
-            'Het stijgt ook anderhalf keer, want het vermogen volgt het massadebiet',
-            'Het blijft gelijk, want de temperatuurstijging is gelijk',
-            'Het daalt, want het product blijft korter in de verwarmer',
+            'Het stijgt ook anderhalf keer, want vermogen volgt het massadebiet',
+            'Het blijft gelijk, want de temperatuurstijging is niet veranderd',
+            'Het daalt, want het product blijft korter in de verwarmer zitten',
             'Het stijgt met het kwadraat van de stroom, zoals bij een pomp',
           ],
-          answer: 'Het stijgt ook anderhalf keer, want het vermogen volgt het massadebiet',
+          answer: 'Het stijgt ook anderhalf keer, want vermogen volgt het massadebiet',
         },
         {
-          q: 'Waarom vreten drogers en indampers zoveel energie?',
+          q: 'Een zuivelfabriek wil de energie voor drogen verlagen. Waarom is water eerst persen of centrifugeren per kg veel goedkoper dan wegkoken?',
           options: [
-            'Drogers zijn meestal slecht geïsoleerd, dus de meeste warmte lekt weg',
-            'Water verdampen vraagt veel latente warmte per kg',
-            'Poeder heeft een veel hogere soortelijke warmte dan water',
-            'De ventilatoren die de lucht verplaatsen gebruiken het meeste',
+            'Uitgeperst water is kouder, dus er is achteraf minder koeling nodig',
+            'Het water gaat als vloeistof weg, dus latente warmte is niet nodig',
+            'Persen draait op stroom, en stroom kost minder dan stoom',
+            'Mechanisch scheiden haalt ook de opgeloste vaste stoffen eruit',
           ],
-          answer: 'Water verdampen vraagt veel latente warmte per kg',
-          why: 'Ongeveer 2.260 kJ per kg verdampt water, veel meer dan het opwarmen.',
+          answer: 'Het water gaat als vloeistof weg, dus latente warmte is niet nodig',
+          why: 'Persen, centrifugeren en membranen verplaatsen het water als vloeistof. Alleen wegkoken moet de latente warmte leveren, zo’n 2.260 kJ per kg.',
         },
         {
           q: 'Een fabriek wil de verwarmingsenergie van een continue pasteur omlaag brengen. Welke maatregel bespaart meestal het meest?',
@@ -2072,7 +2077,7 @@ export default {
             'Het hete afvalwater gebruiken om het inkomende water voor te warmen',
             'De rioolleiding isoleren zodat de warmte er langer in blijft zitten',
             'Een grotere stoomketel kopen voor het extra verwarmen',
-            'De temperatuur van de stoom verlagen',
+            'De temperatuur van de stoom in de ketel verlagen',
           ],
           answer: 'Het hete afvalwater gebruiken om het inkomende water voor te warmen',
           why: 'Een hete stroom die gekoeld moet worden en een koude stroom die verwarmd moet worden, op hetzelfde moment, zijn een match voor warmteterugwinning.',
@@ -2120,7 +2125,7 @@ export default {
             'Boven de pinch is er te weinig warmte, eronder te veel. Laat je warmte van boven naar beneden gaan, dan moet boven extra worden bijgestookt en onder extra worden gekoeld: je betaalt aan beide kanten.',
           ],
           simpler: [
-            'Denk aan een huis waar de verwarming aanstaat terwijl een raam openstaat. De warmte gaat meteen weer weg, dus je stookt extra voor niets. Een pinchregel breken is net zo: je betaalt voor energie die je verspilt.',
+            'Denk aan een kas waar de kachel aanstaat terwijl de dakramen openstaan. De warmte gaat meteen weer weg, dus je stookt extra voor niets. Een pinchregel breken is net zo: je betaalt voor energie die je verspilt.',
           ],
           ask: ['r2', 'c1'],
         },
@@ -2134,13 +2139,13 @@ export default {
             'Warmte kan alleen overgaan van een stroom die er nu is naar een stroom die nu iets vraagt. Zijn ze er op andere momenten, dan moet de warmte ertussen ergens liggen, bijvoorbeeld in een geïsoleerde tank.',
           ],
           simpler: [
-            'Denk aan een thermoskan. De thee die je ’s ochtends inschenkt, is ’s middags nog warm. Zo bewaar je warmte voor een moment waarop iemand haar nodig heeft. Een heetwatertank doet dat in een batchfabriek.',
+            'Denk aan een thermoskan. De soep die je ’s ochtends inschenkt, is bij de lunch nog heet. Zo bewaar je warmte voor een moment waarop iemand haar nodig heeft. Een heetwatertank doet dat in een batchfabriek.',
           ],
           example: {
             kind: 'faded',
             text: 'Een kaasfabriek loost 10.000 kg afvalwater per uur van 60 °C in het riool. Tegelijk verwarmt ze 10.000 kg proceswater per uur van 10 naar 55 °C met stoom: 525 kW. Beide stromen zijn water.\n\nEen tegenstroom-platenwisselaar met ΔTmin = 10 K tussen de twee brengt het proceswater op 50 °C en laat het afvalwater vertrekken op 20 °C. Dat wint 466,7 kW terug, ongeveer 89% van de stoom. De stoom hoeft nog maar 58,3 kW te leveren.',
-            ask: 'De fabriek overweegt ΔTmin te verlagen naar 2 K om ook die laatste 58,3 kW te winnen. Wat weeg je af?',
-            reveal: 'Een kleiner ΔTmin wint meer terug, maar de wisselaar heeft dan veel meer oppervlak nodig, omdat het temperatuurverschil aan de uiteinden bijna verdwijnt. Voor ongeveer 11% van de stoom kan de wisselaar dus fors duurder worden.\n\nDe keuze is economisch: zet de extra kosten van de wisselaar naast de stoom die je per jaar bespaart. Het optimum ligt vaak bij een groter verschil dan het technisch minimum.',
+            ask: 'De fabriek overweegt ΔTmin te verlagen van 10 K naar 5 K, waarmee ook die laatste 58,3 kW terugkomt. Wat weeg je af?',
+            reveal: 'Een kleiner ΔTmin wint meer terug, maar de wisselaar heeft dan veel meer oppervlak nodig: met 5 K verschil aan beide uiteinden in plaats van 10 K draagt hij zo’n 12% meer warmte over bij het halve temperatuurverschil, dus is er meer dan twee keer zoveel oppervlak nodig. Voor ongeveer 11% van de stoom wordt de wisselaar fors duurder.\n\nDe keuze is economisch: zet de extra kosten van de wisselaar naast de stoom die je per jaar bespaart. Het optimum ligt vaak bij een groter verschil dan het technisch minimum.',
           },
           ask: ['r3', 'c0'],
         },
@@ -2151,12 +2156,12 @@ export default {
           q: 'Twee fabrieken maken hetzelfde product. Fabriek A gebruikte vorige maand 20% minder energie dan fabriek B. Wat moet je weten voordat je zegt dat A zuiniger is?',
           why: 'Een fabriek die minder maakt, gebruikt vanzelf minder energie. Pas de energie per ton product, bij dezelfde productmix, zegt iets over zuinigheid.',
           options: [
-            'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton product',
-            'Of beide fabrieken een Sankey-diagram hebben',
-            'Hoeveel stoom elke fabriek apart gebruikte',
-            'Hoe warm het koelwater van elke fabriek is',
+            'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton',
+            'Of beide fabrieken een Sankey-diagram van hun energie hebben',
+            'Hoeveel stoom elke fabriek die maand apart gebruikte',
+            'Hoe warm het koelwater van elke fabriek die maand was',
           ],
-          answer: 'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton product',
+          answer: 'Hoeveel ton elke fabriek maakte: vergelijk de energie per ton',
         },
         {
           q: 'Een hete stroom komt een tegenstroomwisselaar binnen op 70 °C en een koude stroom met hetzelfde debiet en dezelfde soortelijke warmte op 15 °C. ΔTmin is 10 K. Wat kun je zeggen over de temperatuur waarmee de koude stroom vertrekt?',
@@ -2328,8 +2333,8 @@ export default {
             'Bij een campagne blijft het vat tussen batches van hetzelfde product ongereinigd, dus de reinigingstijd vervalt. Het risico is dat er restproduct achterblijft, daarom is bewijs nodig. Een vat dat vol staat te wachten, maakt niets.',
           ],
           simpler: [
-            'Denk aan een recept in een kookboek. Het bestaat uit kleine stappen: afwegen, roeren, laten sudderen. Schrijf je bij elke stap de echte tijd op, dan zie je na een tijdje koken waar de ene batch veel langer duurt dan de andere.',
-            'Denk aan een bakker die broden van hetzelfde deeg achter elkaar bakt. De oven hoeft tussendoor niet schoon. Dat scheelt tijd, maar je moet dan wel zeker weten dat er niets blijft hangen en niets verbrandt.',
+            'Denk aan een pitstop bij een race. Die bestaat uit kleine stappen: banden, brandstof, ruit. Meet de ploeg de tijd van elke stap, dan zie je na een tijdje waar de ene stop meer tijd verliest dan de andere.',
+            'Denk aan een lunchtrommel waar dag in dag uit dezelfde boterhammen in gaan. Tussendoor hoeft hij amper gewassen. Pas als er iets anders in komt, moet hij worden geschrobd. Zo bespaart een campagne reiniging, maar je moet wel zeker weten dat er niets achterblijft.',
           ],
           example: {
             kind: 'worked',
@@ -2518,7 +2523,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een reactie gaat van een labreactor van 10 liter naar een fabrieksreactor van 10 m³ met dezelfde vorm: het volume wordt 1.000 keer zo groot en het wandoppervlak 100 keer. In het lab gaf een uur doseren 0,5 kW warmte, makkelijk af te voeren.\n\nStel dat de grondstof meteen reageert zodra hij erin gaat, zodat de warmteproductie het doseertempo volgt. In de fabriek geeft dezelfde doseertijd dan 500 kW. De mantel heeft 25 m² en voert hooguit 250 kW af.\n\nDe fabriek moet het doseren dus minstens twee keer zo lang laten duren, en met marge nog langer: in 2,5 uur is de warmte zo’n 200 kW. De batch duurt dan minstens anderhalf uur langer: een opschaalkost die in de capaciteitsplanning hoort.',
+            text: 'Een reactie gaat van een labreactor van 10 liter naar een fabrieksreactor van 10 m³ met dezelfde vorm: het volume wordt 1.000 keer zo groot en het wandoppervlak 100 keer. In het lab gaf een uur doseren 0,5 kW warmte, makkelijk af te voeren.\n\nStel dat de grondstof meteen reageert zodra hij erin gaat, zodat de warmteproductie het doseertempo volgt. In de fabriek geeft dezelfde doseertijd dan 500 kW. De mantel heeft 25 m² en voert hooguit 250 kW af.\n\nDe fabriek moet het doseren dus minstens twee keer zo lang laten duren, en met marge nog langer: in 2,5 uur is de warmte zo’n 200 kW. De batch duurt dan ongeveer anderhalf uur langer: een opschaalkost die in de capaciteitsplanning hoort.',
           },
           ask: ['r4', 'c0'],
         },
@@ -2709,9 +2714,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Eén mengvat heeft 120 uur per week. Er moeten 8 batches gewone saus en 4 batches notensaus in, van 6 uur per batch: 72 uur mengen. Een wissel vraagt een spoeling van 0,5 uur, behalve van noten naar gewoon: dat vraagt een allergeenreiniging van 3 uur.\n\nWisselt de planner af, gewoon en noten, vier keer, dan zijn er 4 allergeenreinigingen en 7 spoelingen: 87,5 uur. Met een campagne van eerst alle gewone saus en dan alle notensaus is er één allergeenreiniging: 80,5 uur.',
+            text: 'Eén mengvat heeft 120 uur per week. Er moeten 8 batches gewone saus en 4 batches notensaus in, van 6 uur per batch: 72 uur mengen. Een wissel vraagt een spoeling van 0,5 uur, behalve van noten naar gewoon: dat vraagt een allergeenreiniging van 3 uur.\n\nWisselt de planner af, gewoon en noten, vier keer, dan zijn er 4 allergeenreinigingen en 7 spoelingen: 87,5 uur. Met een campagne van eerst alle gewone saus en dan alle notensaus is er één allergeenreiniging, na de laatste notenbatch: 80,5 uur.',
             ask: 'Een klant vraagt om één extra batch deze week. Maakt het uit of dat gewone saus of notensaus is, en waar zet je hem?',
-            reveal: 'Zet hem bij zijn eigen groep: een extra gewone batch in de gewone run, een extra notenbatch in de notenrun. Dat kost zijn 6 uur mengen plus een spoeling van 0,5 uur: 6,5 uur, ruim binnen de 120 uur.\n\nZet je een gewone batch na de noten, dan breek je de campagne en heb je een extra allergeenreiniging nodig: 9,5 uur. Daarom krijgen allergeenproducten één vaste plek in de week.',
+            reveal: 'Zet hem bij zijn eigen groep: een extra gewone batch in de gewone run, een extra notenbatch in de notenrun. Dat kost zijn 6 uur mengen plus een spoeling van 0,5 uur: 6,5 uur, ruim binnen de 120 uur.\n\nZet je een gewone batch tussen de notenbatches, dan breek je de campagne en heb je een extra allergeenreiniging van 3 uur nodig: 6 + 3 = 9 uur. Daarom krijgen allergeenproducten één vaste plek in de week.',
           },
           ask: ['r4'],
         },
@@ -2766,11 +2771,11 @@ export default {
           q: 'Een planning ziet er op papier vol uit maar loopt elke dag uit. Wat is de meest waarschijnlijke oorzaak?',
           options: [
             'De operators werken te langzaam aan de batches zelf',
-            'De planningssoftware kan geen reinigingen inplannen',
-            'De volledige reiniging duurt in het vat langer dan de geplande tijd',
+            'De planningssoftware kan geen reinigingen in het schema zetten',
+            'De volledige reiniging duurt in het vat langer dan gepland',
             'Het werkvolume van het vat is te groot voor de orders',
           ],
-          answer: 'De volledige reiniging duurt in het vat langer dan de geplande tijd',
+          answer: 'De volledige reiniging duurt in het vat langer dan gepland',
           why: 'Een reiniging die in werkelijkheid langer duurt dan op papier, schuift alles erna op. Zo loopt de planning elke dag een stuk verder uit.',
         },
       ],
@@ -2838,15 +2843,15 @@ export default {
       title: 'Een procesfabriek debottlenecken',
       pre: [
         {
-          q: 'Een batchfabriek heeft twee reactoren van 8 uur per batch, één filter van 3,5 uur en één droger van 4,5 uur. Het management wil een tweede droger. Hoeveel sneller maakt de fabriek dan een batch?',
+          q: 'Een batchfabriek heeft een reactor van 3 uur per batch, een filter van 5 uur en een droger van 4 uur. Het management wil een tweede reactor. Wat doet dat met de output?',
           options: [
-            'Twee keer zo snel: één batch per 2,25 uur',
-            'Niet sneller: dan beperken de reactoren',
-            'Van één batch per 4,5 uur naar één per 4 uur',
-            'Van één batch per 4,5 uur naar één per 3,5 uur',
+            'Ze verdubbelt, want de reactorstap draait dan twee keer zo snel',
+            'Ze stijgt met ongeveer een derde, want de reactor was de traagste stap',
+            'Ze blijft gelijk, want het filter bepaalt nog steeds het tempo',
+            'Ze daalt, want het filter moet nu twee reactoren bedienen',
           ],
-          answer: 'Van één batch per 4,5 uur naar één per 4 uur',
-          why: 'Met twee drogers kost de droogstap 2,25 uur per batch, maar de twee reactoren geven één batch per 8 / 2 = 4 uur. Dat wordt de grens.',
+          answer: 'Ze blijft gelijk, want het filter bepaalt nog steeds het tempo',
+          why: 'Het filter heeft 5 uur per batch nodig, langer dan elke andere stap, dus het bepaalt het tempo. Een snellere reactorstap laat batches alleen langer op het filter wachten.',
         },
       ],
       parts: [
@@ -2933,10 +2938,10 @@ export default {
           q: 'Een fabriek vergelijkt twee opties die voor een verschillend bedrag een verschillend aantal extra tonnen per jaar opleveren. Welk getal zet de twee als eerste naast elkaar?',
           why: 'Een optie die veel kost maar ook veel oplevert, kan goedkoper per ton zijn dan een kleine optie. Alleen de kosten per extra ton zetten ze op gelijke voet.',
           options: [
-            'De totale investering van de duurste optie',
+            'De totale investering van de duurste van de twee opties',
             'Het aantal operators dat een optie nodig heeft',
             'De investering gedeeld door de extra tonnen per jaar',
-            'De afschrijvingsduur van de investering',
+            'De afschrijvingsduur van de hele investering',
           ],
           answer: 'De investering gedeeld door de extra tonnen per jaar',
         },
@@ -2963,14 +2968,14 @@ export default {
           why: 'Is één bottleneck weg, dan bepaalt de volgende stap of utility de grens; weten welke en hoeveel vertelt je wat de oplossing echt waard is.',
         },
         {
-          q: 'Een team maakt een reactor 20% sneller. Welke utility-vraag stel je voordat je blij bent?',
+          q: 'Een team maakt een reactor 30% sneller. Welke utility-vraag stel je voordat je blij bent?',
           options: [
-            'Is er genoeg ruimte in het magazijn voor de extra grondstof?',
-            'Haalt de koelmachine op de piek genoeg warmte weg voor de snellere reactie?',
-            'Staat de reactor nog op de juiste plek in het blokschema?',
-            'Heeft de reactor een nieuwe typeplaat nodig?',
+            'Is er genoeg ruimte in het magazijn voor de extra hoeveelheid grondstof?',
+            'Haalt de koelmachine op de piek genoeg warmte weg voor de reactie?',
+            'Staat de reactor nog op de juiste plek in het blokschema van de fabriek?',
+            'Moet de typeplaat van de reactor aangepast worden na deze verandering?',
           ],
-          answer: 'Haalt de koelmachine op de piek genoeg warmte weg voor de snellere reactie?',
+          answer: 'Haalt de koelmachine op de piek genoeg warmte weg voor de reactie?',
           why: 'Een snellere reactor geeft in dezelfde tijd meer warmte af. Heeft de koeling geen reserve, dan wordt zij de nieuwe bottleneck.',
         },
       ],
