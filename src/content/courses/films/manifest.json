@@ -2445,6 +2445,64 @@
         ],
         "vtt": "src/content/courses/films/eng.gridplanning.storage.en.vtt"
       }
+    },
+    "eng.gridbasics.path": {
+      "poster": "src/content/courses/films/eng.gridbasics.path.jpg",
+      "nl": {
+        "dur": 198.9,
+        "bytes": 4658420,
+        "scenes": [
+          0,
+          11.03,
+          44.37,
+          90.93,
+          150.31,
+          174.17
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.path.nl.vtt"
+      },
+      "en": {
+        "dur": 216.8,
+        "bytes": 4943533,
+        "scenes": [
+          0,
+          12.74,
+          48.53,
+          98.61,
+          162.22,
+          188.69
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.path.en.vtt"
+      }
+    },
+    "eng.gridbasics.congestion": {
+      "poster": "src/content/courses/films/eng.gridbasics.congestion.jpg",
+      "nl": {
+        "dur": 208.4,
+        "bytes": 3990767,
+        "scenes": [
+          0,
+          31.62,
+          68.92,
+          107.41,
+          130.32,
+          169.65
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.congestion.nl.vtt"
+      },
+      "en": {
+        "dur": 223.5,
+        "bytes": 4262136,
+        "scenes": [
+          0,
+          33.73,
+          73.91,
+          115.76,
+          141.59,
+          181.96
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.congestion.en.vtt"
+      }
     }
   }
 }
