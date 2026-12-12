@@ -2171,6 +2171,89 @@
         ],
         "vtt": "src/content/courses/films/eng.quality.capability.en.vtt"
       }
+    },
+    "eng.switchgear.protection": {
+      "poster": "src/content/courses/films/eng.switchgear.protection.jpg",
+      "nl": {
+        "dur": 208,
+        "bytes": 3852769,
+        "scenes": [
+          0,
+          21.9,
+          39.59,
+          76.28,
+          105.14,
+          139.5,
+          172.32
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.protection.nl.vtt"
+      },
+      "en": {
+        "dur": 206.6,
+        "bytes": 3774551,
+        "scenes": [
+          0,
+          22.14,
+          42.01,
+          75.62,
+          104.84,
+          141.43,
+          174.52
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.protection.en.vtt"
+      }
+    },
+    "eng.gridbasics.load": {
+      "poster": "src/content/courses/films/eng.gridbasics.load.jpg",
+      "nl": {
+        "dur": 197,
+        "bytes": 3966848,
+        "scenes": [
+          0,
+          11.7,
+          44.74,
+          90.56,
+          132.57,
+          168.71
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.load.nl.vtt"
+      },
+      "en": {
+        "dur": 214.3,
+        "bytes": 4205487,
+        "scenes": [
+          0,
+          14.59,
+          48.81,
+          98.62,
+          145.04,
+          185.69
+        ],
+        "vtt": "src/content/courses/films/eng.gridbasics.load.en.vtt"
+      }
+    },
+    "eng.switchgear.selectivity": {
+      "poster": "src/content/courses/films/eng.switchgear.selectivity.jpg",
+      "nl": {
+        "dur": 154.1,
+        "bytes": 2622902,
+        "scenes": [
+          0,
+          12.56,
+          84.05
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.selectivity.nl.vtt"
+      },
+      "en": {
+        "dur": 161.7,
+        "bytes": 2692030,
+        "scenes": [
+          0,
+          14.67,
+          88.86
+        ],
+        "vtt": "src/content/courses/films/eng.switchgear.selectivity.en.vtt"
+      }
     }
   }
 }

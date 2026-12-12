@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.835 --> 00:00:03.796
+A distribution substation feeds a whole district.
+
+2
+00:00:04.546 --> 00:00:07.669
+Not every home uses its maximum at the same moment.
+
+3
+00:00:08.727 --> 00:00:11.827
+Still, the transformer must handle the busiest evening.
+
+4
+00:00:12.551 --> 00:00:13.654
+How do you work that out?
+
+5
+00:00:15.029 --> 00:00:16.898
+Why do you give the capacity of a cable or
+
+6
+00:00:16.944 --> 00:00:19.998
+transformer in kilovolt amperes and not in kilowatts?
+
+7
+00:00:20.743 --> 00:00:22.008
+They carry all the current,
+
+8
+00:00:22.136 --> 00:00:26.107
+also a part that motors and electronics only push back and forth.
+
+9
+00:00:26.794 --> 00:00:30.277
+That total is the apparent power, and the grid counts in it.
+
+10
+00:00:31.339 --> 00:00:33.858
+The useful part is the power in kilowatts.
+
+11
+00:00:34.623 --> 00:00:37.653
+The ratio of the two is the power factor, or cos phi.
+
+12
+00:00:38.386 --> 00:00:40.662
+For homes usually 0.9 to 1.
+
+13
+00:00:41.665 --> 00:00:47.899
+So a 400 kilovolt ampere transformer delivers about 360 to 400 kilowatts.
+
+14
+00:00:49.223 --> 00:00:50.338
+Back to the district.
+
+15
+00:00:51.108 --> 00:00:54.371
+This distribution substation has a 400 kilovolt
+
+16
+00:00:54.464 --> 00:00:57.900
+ampere transformer and feeds 150 homes.
+
+17
+00:00:58.951 --> 00:01:00.925
+Those homes do not all peak at once.
+
+18
+00:01:01.718 --> 00:01:04.655
+One cooks at six, another at half past seven.
+
+19
+00:01:05.378 --> 00:01:09.872
+That is simultaneity, how much of everyone’s maximum happens at the same moment.
+
+20
+00:01:10.899 --> 00:01:15.496
+The peak load is the highest load of the year, usually on a cold winter evening.
+
+21
+00:01:16.168 --> 00:01:20.603
+Traditionally planners counted 1 to 1.5 kilovolt amperes per home,
+
+22
+00:01:20.731 --> 00:01:24.098
+far below the 17 kilovolt amperes of the connection.
+
+23
+00:01:24.763 --> 00:01:28.548
+That is why many old low-voltage networks were built relatively light.
+
+24
+00:01:29.612 --> 00:01:33.385
+So the peak comes to 225 kilovolt amperes,
+
+25
+00:01:33.652 --> 00:01:37.727
+and at its busiest moment the transformer is 56 percent loaded.
+
+26
+00:01:39.058 --> 00:01:41.752
+Now 50 homes get a 3 kilowatt heat pump.
+
+27
+00:01:42.477 --> 00:01:46.448
+On a cold evening they all run at once, a simultaneity close to one.
+
+28
+00:01:47.142 --> 00:01:52.715
+Each runs at about 80 percent, and together that adds 120 kilovolt amperes.
+
+29
+00:01:53.769 --> 00:01:57.716
+And 40 homes charge a car after work at up to 11 kilowatts,
+
+30
+00:01:57.879 --> 00:02:00.108
+about 30 percent at the same moment.
+
+31
+00:02:00.834 --> 00:02:04.317
+That is another 132 kilovolt amperes.
+
+32
+00:02:05.351 --> 00:02:09.020
+The new peak is 477 kilovolt amperes.
+
+33
+00:02:09.771 --> 00:02:12.894
+That is 119 percent of the transformer.
+
+34
+00:02:13.892 --> 00:02:17.584
+The yearly energy grows far less, but the peak more than doubles.
+
+35
+00:02:18.333 --> 00:02:21.131
+That is why the yearly use of a heat pump says little.
+
+36
+00:02:21.817 --> 00:02:24.185
+The grid feels the evening, not the year.
+
+37
+00:02:25.475 --> 00:02:28.076
+On a sunny afternoon a peak comes the other way,
+
+38
+00:02:28.262 --> 00:02:31.257
+because every roof feeds back at the same time.
+
+39
+00:02:31.895 --> 00:02:34.914
+The grid must have room for peaks it was never designed for.
+
+40
+00:02:35.896 --> 00:02:39.983
+The inverter turns the panels’ direct current into alternating current.
+
+41
+00:02:40.722 --> 00:02:43.265
+Here that box hangs outside on the end wall.
+
+42
+00:02:44.387 --> 00:02:48.288
+All that feed-in pushes the voltage up, most at the end of a long cable.
+
+43
+00:02:49.262 --> 00:02:53.395
+Above about 253 volts the inverter switches off.
+
+44
+00:02:54.038 --> 00:02:58.543
+That is the European upper limit of 230 volts plus 10 percent.
+
+45
+00:02:59.273 --> 00:03:03.020
+Panels that keep dropping out are therefore often a voltage problem,
+
+46
+00:03:03.276 --> 00:03:04.820
+and not a broken inverter.
+
+47
+00:03:06.121 --> 00:03:09.604
+Experts argue about the simultaneity of heat pumps and chargers.
+
+48
+00:03:10.673 --> 00:03:14.446
+Assume too low, and the grid overloads in the first cold week.
+
+49
+00:03:15.098 --> 00:03:17.896
+Too high, and streets are dug up years too early.
+
+50
+00:03:18.920 --> 00:03:23.471
+Smart charging spreads car charging over the night and can cut the peak a lot.
+
+51
+00:03:24.271 --> 00:03:26.605
+But that only works if people allow it.
+
+52
+00:03:27.685 --> 00:03:30.971
+So always ask which simultaneity this plan is based on,
+
+53
+00:03:31.168 --> 00:03:32.700
+and where that number comes from.

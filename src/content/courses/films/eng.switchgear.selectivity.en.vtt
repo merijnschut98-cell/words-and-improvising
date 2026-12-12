@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:03.344
+A feeder supplies secondary substations,
+
+2
+00:00:03.518 --> 00:00:06.502
+and below them lie the street cables with their fuses.
+
+3
+00:00:07.559 --> 00:00:09.997
+Then there is a fault in one street cable.
+
+4
+00:00:10.699 --> 00:00:13.717
+Which protection must trip, and which must certainly not?
+
+5
+00:00:15.103 --> 00:00:19.074
+Selectivity means that only the protection closest to the fault trips.
+
+6
+00:00:19.868 --> 00:00:24.152
+Everything closer to the source stays on, so the fewest customers lose power.
+
+7
+00:00:24.873 --> 00:00:29.529
+A fault in a low-voltage cable blows its fuse in the secondary substation.
+
+8
+00:00:30.224 --> 00:00:33.370
+The transformer’s medium-voltage fuse stays intact,
+
+9
+00:00:33.510 --> 00:00:35.681
+and so does the breaker in the substation.
+
+10
+00:00:36.650 --> 00:00:39.576
+For relays, time grading is the most common method.
+
+11
+00:00:40.306 --> 00:00:44.834
+The closest relay is fastest, and each relay above it waits a little longer.
+
+12
+00:00:45.552 --> 00:00:50.452
+Such relays sit in substations, switching stations and large customer stations,
+
+13
+00:00:50.579 --> 00:00:52.506
+not in ordinary secondary ones.
+
+14
+00:00:53.558 --> 00:00:59.491
+The extra delay per step is the grading margin, typically 0.3 to 0.4 seconds.
+
+15
+00:01:00.234 --> 00:01:02.370
+It covers the opening time of the breaker,
+
+16
+00:01:02.498 --> 00:01:05.958
+the run-on of the relay after the fault and the measuring tolerances.
+
+17
+00:01:07.025 --> 00:01:09.080
+That also gives backup protection.
+
+18
+00:01:09.798 --> 00:01:13.943
+If the closest breaker does not open, the next one up trips later anyway,
+
+19
+00:01:14.129 --> 00:01:15.453
+with more customers off.
+
+20
+00:01:16.109 --> 00:01:20.033
+The price is speed, because near the source the relay waits longest,
+
+21
+00:01:20.184 --> 00:01:22.216
+while the fault current is highest there.
+
+22
+00:01:22.880 --> 00:01:25.829
+Communicating relays are faster and stay selective,
+
+23
+00:01:25.921 --> 00:01:27.964
+but how far to push that is disputed.
+
+24
+00:01:29.272 --> 00:01:32.778
+Fuses are graded by size and by their time-current curve.
+
+25
+00:01:33.506 --> 00:01:36.525
+As a rule of thumb for low-voltage fuses of one type,
+
+26
+00:01:36.641 --> 00:01:40.112
+the upstream one is at least about 1.6 times larger.
+
+27
+00:01:40.849 --> 00:01:44.541
+Lay the medium-voltage fuse’s curve beside the low-voltage curves,
+
+28
+00:01:44.634 --> 00:01:46.294
+so low voltage goes first.
+
+29
+00:01:47.376 --> 00:01:48.235
+An example.
+
+30
+00:01:48.936 --> 00:01:53.127
+Six low-voltage cables each have a fuse of 250 amps.
+
+31
+00:01:53.886 --> 00:01:58.809
+On one cable the fuse keeps blowing, so a technician fits one of 400 amps.
+
+32
+00:01:59.870 --> 00:02:04.688
+Months later, in a fault on that cable, the 400 amp fuse is too slow.
+
+33
+00:02:05.353 --> 00:02:08.221
+The transformer’s medium-voltage fuse goes first.
+
+34
+00:02:08.970 --> 00:02:13.579
+All six cables are then off, so 180 homes instead of 30.
+
+35
+00:02:14.591 --> 00:02:19.781
+The fix is to go back to 250 amps, and to find out why it kept blowing.
+
+36
+00:02:20.463 --> 00:02:24.793
+Probably that cable is overloaded, and must be split or reinforced.
+
+37
+00:02:25.559 --> 00:02:28.172
+A new feed point or a cable section moved
+
+38
+00:02:28.230 --> 00:02:30.645
+to another ring can also break selectivity.
+
+39
+00:02:31.405 --> 00:02:35.503
+Then one street cable takes out a whole ring of 2,000 customers.
+
+40
+00:02:36.265 --> 00:02:39.956
+So ask which device should have cleared this fault, and why it did not.
