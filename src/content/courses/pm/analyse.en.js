@@ -1793,16 +1793,87 @@ export default {
           "why": "A concrete, testable statement without data is a hypothesis. Experience does not make it a fact; an open question is a question without a statement."
         }
       ],
-      "teach": [
-        "In DMAIC a cause in Analyse is a hypothesis for as long as data do not back it. It is a proposal you can test, not an outcome. That is no criticism of the team: it keeps you from building Improve on a statement nobody has checked. It connects to the lesson Working with hypotheses in Intake, where hypotheses give structure to the investigation.",
-        "What counts as evidence? A measurement or count from the process, with the same definitions as the baseline, that could have turned out differently. An opinion, however senior, a story about one case or a feeling of “we often see it” is a lead, not evidence. Ask of each piece: could this have shown the opposite?",
-        "Ask two questions before you look at data: what would we see if this were true, and what would we see if it were not? Write both down. If you cannot name anything that would change your mind, it is a belief and not a hypothesis. That keeps you from bending the data to your idea afterwards.",
-        "Keep three lists: facts (measured, with source), theories (hypotheses with their test) and open questions (not yet known). Teams mix them up: a theory repeated three times in a meeting starts to look like a fact. For every statement on the wall, say in which list it belongs."
+      "parts": [
+        {
+          "id": "hypothesis",
+          "title": "A cause is a hypothesis",
+          "teach": [
+            "A planner says: “The requests are late because paper forms arrive incomplete.” Nothing has been counted yet. In DMAIC, such a cause in Analyse is a hypothesis: a statement you can test, not an outcome. That is not criticism of the team. It prevents Improve from being built on a statement that nobody has checked.",
+            "Testable means that data can confirm or refute it. That works if the statement names a group, a measure and a direction: paper requests are late more often than online ones. “Design needs more people” is a solution. “People do not care” is a judgement. “Late requests are a problem” is a finding without a cause."
+          ],
+          "why": [
+            "As long as nobody has tested the statement, it may or may not be true. Calling it a hypothesis keeps clear that the testing still has to happen.",
+            "Data can only confirm or refute a statement if it says what to count and which way it goes. Without that, every outcome fits the statement."
+          ],
+          "simpler": [
+            "Think of a weatherman who says: “Tomorrow it will rain.” That is a prediction that tomorrow can prove right or wrong. Until then it is a proposal, not a fact. That is how you treat a cause that nobody has measured yet.",
+            "Think of a friend who says: “It will be a nice evening.” You cannot test that. If they say: “Most guests stay until midnight”, you can count and see whether they were right."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "two",
+          "title": "Two questions beforehand",
+          "teach": [
+            "Ask two questions before you look at data: what do we see if this is true, and what do we see if it is not true? Write down both. If you cannot name anything that would change your mind, it is a conviction and not a hypothesis. That prevents you from bending the data to your idea afterwards."
+          ],
+          "why": [
+            "Someone who only thinks about what the data mean after seeing them almost always finds a reason why they fit their idea. Writing it down beforehand fixes the yardstick."
+          ],
+          "simpler": [
+            "Think of a coach who says beforehand: “If the practice works, the team scores more goals on Saturday.” Afterwards they can check. If they say only after the match what they had expected, it is always right."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "The team has three theories about late requests. A: paper and e-mail forms arrive incomplete more often. B: design is understaffed, so the wait grows with the queue. C: the quote template confuses customers, who then accept slowly.\n\nA: if true, a larger share late for paper than online and more returned requests; if not true, an equal share. B: if true, a longer wait with a longer queue; if not true, no relation. C: if true, a long wait at “customer accepts”; if not true, a short one. From the process map of Measure we know the wait at “customer accepts” is 1 day of the 9: C can explain only a small part."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "proof",
+          "title": "What counts as evidence",
+          "teach": [
+            "Evidence is a measurement or count from the process, with the same definitions as the baseline, that could also have come out differently. An opinion, however senior, a story about one case or a feeling of “we see it often” is a clue, not evidence. Ask of each piece: could this have shown the opposite?",
+            "Clues are valuable though: experience is a good source of theories. If the head of planning says: “In twenty years it has always been the forms”, you write that down as a theory, with a test next to it, until data show it is right. You do not note it as a fact and you do not leave it out."
+          ],
+          "why": [
+            "A measurement that could only give one answer proves nothing. Only a measurement that could also have shown the opposite can really tell an idea from a guess.",
+            "Experience often points in the right direction, but it is coloured by what someone remembers. A test takes it out of one person’s head and makes it checkable."
+          ],
+          "simpler": [
+            "Think of a judge. A witness who says “I am sure” is a clue. Camera footage that could also have shown that the suspect was not there is evidence.",
+            "Think of an old mechanic who says it is always the spark plugs. That is a good reason to check the spark plugs first. Only when the meter confirms it does it go in the file as a fact."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "lists",
+          "title": "Three lists",
+          "teach": [
+            "Keep three lists, on the wall or in the report. Facts: measured, with source. Theories: hypotheses with their test. Open questions: what is still unknown. Mark each statement with the list it is on.",
+            "Teams mix the lists up: a theory repeated three times in a meeting starts to look like a fact. “Of the 300 requests last quarter, 100 were late” (source: system time stamps) is a fact. “Paper is late more often” is a theory."
+          ],
+          "why": [
+            "By giving each statement a fixed place, it stays visible what is shown and what still has to be tested. A repeated opinion then cannot quietly become a fact.",
+            "Repetition makes a statement familiar, not true. Only a source or a test changes its status."
+          ],
+          "simpler": [
+            "Think of a detective with a pinboard. On one side hang the proven things, such as a fingerprint. On the other side the suspicions, and below that what they do not know yet. That way they do not confuse a suspicion with a fact.",
+            "Think of a rumour that everybody at the office repeats. The more often you hear it, the truer it seems. But until someone checks it, it stays a rumour."
+          ],
+          "ask": [
+            "r3",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "The team has three theories about late requests. A: paper and e-mail forms arrive incomplete more often. B: design is understaffed, so the wait grows with the queue. C: the quote template confuses customers, who then accept slowly.\n\nA: if true, a larger share late for paper than online and more returned requests; if not true, an equal share. B: if true, a longer wait with a longer queue; if not true, no relation. C: if true, a long wait at “customer accepts”; if not true, a short one. From the map we know the wait at “customer accepts” is 1 day of the 9: C can explain only a small part."
-      },
       "said": "What you hear on projects: “This is the cause, everybody here knows that.”",
       "recall": [
         {
@@ -1848,6 +1919,47 @@ export default {
           ],
           "answer": "Facts: it is measured and the source is given",
           "why": "A measured number with a source is a fact. That the stamps may be wrong is a check from Measure, and the baseline belongs in Analyse as the starting point."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Your team wants to know whether a theory is proven. What counts as evidence? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The opinion of the most experienced planner in the room",
+            "A story about one striking request",
+            "A count from the process, with the same definitions as the baseline",
+            "The feeling that you see it often",
+            "A measurement that could also have shown the opposite"
+          ],
+          "answers": [
+            "A count from the process, with the same definitions as the baseline",
+            "A measurement that could also have shown the opposite"
+          ],
+          "why": "Evidence is a measurement or count that could also have come out differently. An opinion, a story about one case and a feeling are clues, not evidence."
+        },
+        {
+          "q": "You put statements from the wall on the right list. Match each list to what belongs on it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Fact",
+              "Measured, with source"
+            ],
+            [
+              "Theory",
+              "A hypothesis with a test next to it"
+            ],
+            [
+              "Open question",
+              "Still unknown, not yet measured"
+            ],
+            [
+              "Clue",
+              "An opinion or story: useful, but not evidence"
+            ]
+          ],
+          "why": "A fact is measured with a source, a theory has a test and an open question is still unknown. A clue is useful for a theory, but proves nothing."
         }
       ],
       "situation": {
@@ -1905,16 +2017,90 @@ export default {
           "why": "The theory compares two groups, so you put the shares per group side by side. The average, a run chart over time and two single weeks answer another question."
         }
       ],
-      "teach": [
-        "First the stratified comparison. Put the share of late requests per group side by side, with the same definition of “late”. Last quarter: online 180 requests, 40 late, so 22%. Paper and e-mail 120 requests, 60 late, so 50%. The difference is 28 percentage points, more than double. That supports the hypothesis, but it does not say why paper lags behind.",
-        "Then the scatter plot. Each dot is a week: on one axis the suspected cause (open requests at design), on the other the effect (wait in days). Read direction and strength, without formulas. If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation. From 20 to 65 open requests the wait rises from 1.5 to 6.4 days: strong and positive.",
-        "Third a before-and-after on a run chart (see Reading a run chart in Close). Take the median of the baseline, for instance 12 weeks with 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7 late requests. Sorted, 8 and 8 are in the middle: median 8. After a check on the form: 5, 4, 6, 5, 3, 5 and 4. Seven points in a row below the median: a shift, since six or more is enough.",
-        "What these three are and are not. They show a pattern worth following up, not proof that the cause works: a relation between two things can come from a third, and a before-and-after can miss another effect. The next lesson is about those traps. Use the three as a first step and state the limitation with them."
+      "parts": [
+        {
+          "id": "compare",
+          "title": "Groups side by side",
+          "teach": [
+            "You want to know whether paper and e-mail requests are late more often than online ones. Put the share of late requests per group side by side, with the same definition of “late”. Last quarter: online 180 requests, 40 late, so 22%. Paper and e-mail 120 requests, 60 late, so 50%.",
+            "You divide the number of late requests by the number of requests of that group, not by the total of both. The difference is 28 percentage points, more than double. That supports the hypothesis, but does not say why paper lags behind."
+          ],
+          "why": [
+            "Groups differ in size, so counts cannot be compared. A share makes them equally large.",
+            "Dividing by the total of all requests would mix the groups up. Only the share within its own group says how often it goes wrong there."
+          ],
+          "simpler": [
+            "Think of two basketball players. One throws many balls and scores many, the other throws few and scores few. If you compare only the counts, the first wins. The percentage shows who aims better.",
+            "Think of two classes in which pupils arrive late. In the large class there are more, simply because there are more pupils. Only when you look at the share per class do you see which class really has a problem."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "You test theory A: paper and e-mail forms are late more often. The log of last quarter has 300 requests of family A: online 180, paper or e-mail 120. Of the online requests 40 are late (22%), of paper and e-mail 60 (50%). The same definition of late, the same source, the same quarter.\n\nYou note: “supports the theory: 50% against 22%; does not say why, and channel may relate to request type”. You plan a split by request type and then a small pilot with a check at the form."
+          },
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "scatter",
+          "title": "The scatter plot",
+          "teach": [
+            "A scatter plot shows two things at once. Each dot is a week: on one axis the suspected cause (open requests at design), on the other the effect (wait in days). You read direction and strength, without formulas.",
+            "If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation: more of one goes with more of the other. A wide cloud is a weak relation. A cloud with no direction is no relation. If the queue goes from 10 to 40 requests and the wait from 1 to 4 days, with dots close around a line, that is strong and positive."
+          ],
+          "why": [
+            "Two measurements per week show whether they move together. If one rises when the other rises, the dots form a rising line.",
+            "The closer the dots lie to a line, the better you can predict one number from the other. A wide cloud means that more is going on."
+          ],
+          "simpler": [
+            "Think of people’s weight against their height. Taller people usually weigh more, so the dots rise. There are exceptions, but the cloud has a clear direction.",
+            "Think of shoe size against salary. The dots form a cloud with no direction: a larger size does not mean more salary. So there is no relation."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "median",
+          "title": "The median and the run chart",
+          "teach": [
+            "A run chart is a line of a number over time, for example the number of late requests per week. The median is the middle number when you put them in order. For weeks with 4, 9 and 7 late requests, sorted that is 4, 7, 9, so the median is 7. With an even number of values you take the average of the two middle ones.",
+            "Take the median of the baseline, the measurement from before your intervention in Measure, and draw it as a straight line. That gives you a fixed yardstick to see later whether something changes."
+          ],
+          "why": [
+            "The middle number is not pulled along by one outlier. That makes the median a stable measure of what is normal in this process.",
+            "A line with a fixed yardstick shows whether new points lie structurally higher or lower than what was normal. Without that yardstick a point is just a point."
+          ],
+          "simpler": [
+            "Think of a row of people in order of height. The middle person is the median. If one giant stands at the end, the middle person stays the same. An average would rise.",
+            "Think of a mark on the door frame that shows how tall a child was. Later you see from that mark whether the child has grown. Without the mark you do not know."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "shift",
+          "title": "Recognising a shift",
+          "teach": [
+            "After an intervention you draw the new weeks on the same run chart. Six or more points in a row below the median is a shift: the process really sits lower. Points that lie exactly on the median do not count and do not break the run.",
+            "These three tests (stratified comparison, scatter plot and run chart) show a pattern worth investigating, not proof that the cause works. A relation between two things can come from a third, and a before-and-after can miss another effect. Use them as a first step and state the limit."
+          ],
+          "why": [
+            "A chance run of six points on the same side of the median is rare. Such a run therefore points more to a real change than to chance.",
+            "A before-and-after compares two periods, but the world may have changed in that time too. That is why the cause stays a suspicion until you test it on purpose."
+          ],
+          "simpler": [
+            "Think of a coin you toss. Six heads in a row can happen, but it is rare. In the same way six weeks in a row under the usual line do not often arise by themselves: something probably changed.",
+            "Think of someone who loses weight after a new diet and thinks the diet works. Maybe they also exercised more. A before-and-after shows that something changed, not what caused it."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "You test theory A: paper and e-mail forms are late more often. The log of last quarter has 300 requests of family A: online 180, paper or e-mail 120. Of the online requests 40 are late (22%), of paper and e-mail 60 (50%). The same definition of late, the same source, the same quarter.\n\nYou note: “supports the theory: 50% against 22%; does not say why, and channel may relate to request type”. You plan a split by request type and then a small pilot with a check at the form."
-      },
       "said": "What you hear on projects: “Put it in a chart, then we will see.”",
       "recall": [
         {
@@ -1949,11 +2135,56 @@ export default {
         },
         {
           "q": "The baseline has 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7 late requests per week. What is the median?",
-          "number": 8,
-          "tolerance": 0.1,
-          "unit": "",
-          "why": "Sorted: 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 11. The middle values are the sixth and seventh, 8 and 8, so the median is 8.",
-          "hint": "Sort and take the middle of twelve values."
+          "options": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": "8",
+          "why": "Sorted: 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 11. The middle values are the sixth and seventh, 8 and 8, so the median is 8."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You compare the shares of late requests of two groups. What do you do right? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "You use the same definition of “late” for both groups",
+            "You divide the number of late requests by the number of requests of that group",
+            "You compare the numbers of late requests without dividing",
+            "You take the same source and the same quarter",
+            "You compare the best week of one group with the worst of the other"
+          ],
+          "answers": [
+            "You use the same definition of “late” for both groups",
+            "You divide the number of late requests by the number of requests of that group",
+            "You take the same source and the same quarter"
+          ],
+          "why": "A fair comparison uses the same definition, source and period, and divides per group. Counts without dividing and picked weeks distort the picture."
+        },
+        {
+          "q": "You explain three tools to a colleague. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Scatter plot",
+              "Each dot is a week, with cause and effect on the two axes"
+            ],
+            [
+              "Median",
+              "The middle number when you put the values in order"
+            ],
+            [
+              "Run chart",
+              "A number over time, with the median as a line"
+            ],
+            [
+              "Shift",
+              "Six or more points in a row on the same side of the median"
+            ]
+          ],
+          "why": "A scatter plot shows cause and effect per week, and the run chart shows a number over time. The median is the middle value, and a shift is a run on one side of it."
         }
       ],
       "situation": {
@@ -2011,18 +2242,92 @@ export default {
           "why": "Two things that rise together can have a common cause, such as volume. The source, the average and the visibility are not the core of the doubt."
         }
       ],
-      "teach": [
-        "A relation is not a cause. Two things can rise together because a third factor pushes both: in busy weeks there are more incomplete forms and a longer wait, both because of volume. Always ask: what could make both rise, such as volume, season or staff? Split the weeks by that factor and see whether the relation stays.",
-        "More traps. Too few points: four weeks hardly separate chance from a pattern. Regression to the mean: after an extremely bad week a better one usually follows, even without any action; so do not measure the effect of a fix on the worst week only. Picking weeks: whoever starts at the week where it came out well always sees what he is looking for. Fix the period beforehand.",
-        "The strongest test is switching the cause on and off, with a prediction beforehand. Put the check at the form on for four weeks, then off, then on; predict beforehand that the wait at equal volume falls by half a day and rises again. If the effect follows the switch each time, the cause is strong. A small pilot with a prediction is worth more than a lot of passive data.",
-        "When do you call a statistician or Black Belt? When the decision is expensive or irreversible, the effect is small against the week-to-week swing, the data are few or skewed, or several factors influence each other. You decide that, and ask: which test, why that one, what is the p-value and what does the difference mean in days? A p-value is the chance of a difference this size or larger if nothing is going on; under 5% is an agreement, not a law, and it says nothing about importance."
+      "parts": [
+        {
+          "id": "third",
+          "title": "A third factor and other traps",
+          "teach": [
+            "In busy weeks there are more incomplete forms and a longer wait. Does it look as if the forms cause the wait? Not necessarily: a third factor, the busyness, can push both up. A relation is not a cause. Always ask: what could make both rise, such as volume, season or staff? Split the weeks by that factor and see whether the relation stays.",
+            "Three other traps. Too few points: four weeks hardly tell chance from a pattern. Picking weeks: whoever starts from the week that turned out well always sees what they look for, so fix in advance which period you use. Regression to the mean: after an extremely bad week a better one usually follows, even without an intervention. So do not measure the effect on only the worst week."
+          ],
+          "why": [
+            "If the busyness pushes two things up at the same time, those two move together without one causing the other. A relation only shows that they go together.",
+            "An extreme week is often partly chance. Chance usually does not repeat, so the next week turns out more ordinary, even if you do nothing."
+          ],
+          "simpler": [
+            "Think of ice cream sales and swimming accidents: both rise in summer. The ice creams cause nothing, the heat pushes both up. Always look for such a third factor before you declare a cause.",
+            "Think of a footballer who has a top season. The next season they usually score less, even if nothing changed. Whoever credits their new boots confuses chance with a cause."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "onoff",
+          "title": "Switching on and off",
+          "teach": [
+            "The strongest test is to switch the cause on and off, with a prediction beforehand. Switch the check at the form on for four weeks, then off, then on. Predict beforehand that the wait at equal volume falls by half a day and rises again. If the effect follows the switch every time, the cause is strongly verified.",
+            "A small pilot with a prediction is worth more than a lot of passive data from a log, because you decide when the cause is there. So compare at equal volume. A scatter plot from the log is still a cheap first look if you cannot intervene."
+          ],
+          "why": [
+            "If the effect follows the switch while everything else stays equal, a third factor cannot be the explanation. It would not move with your choice.",
+            "In a log, chance and circumstances decide when the cause is there. In a pilot you decide that yourself, and that rules out the third factor."
+          ],
+          "simpler": [
+            "Think of a lamp that does not light. You turn the switch on and off, and each time the light follows. Then you know for sure that the switch does it, without having to theorise.",
+            "Think of a cook who puts salt in the soup for two weeks and leaves it out for two weeks. If the customer says each time that the soup was better with salt, that is more convincing than a survey about the soup."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "For eight weeks the team notes the requests per week, the number incomplete and the wait before design. Requests: 20, 22, 25, 25, 30, 32, 35, 38. Incomplete: 4, 4, 5, 5, 6, 6, 7, 8. Wait in days: 2.0, 2.2, 2.6, 2.8, 3.4, 3.7, 4.1, 4.5. The team: “The more incomplete forms, the longer the wait. Improve the forms and the wait goes down.”",
+            "ask": "What is wrong with this conclusion, and what do you do?",
+            "reveal": "The incomplete share is about 20% every week (4 of 20, 5 of 25, 8 of 38 is 21%). The number of incomplete forms thus rises with volume, and so does the wait: both follow the third factor. The relation does not show that incomplete forms cause the wait. Eight points are also few.\n\nYou test by switching on and off: four weeks with a check at the form, with the prediction that the incomplete share falls below 10% and the wait at equal volume falls by half a day, then four weeks off. Only when the effect follows the switch is the cause verified. For an expensive decision, such as permanent staff, you ask a statistician or Black Belt to review the pilot."
+          },
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "pvalue",
+          "title": "The p-value",
+          "teach": [
+            "Sometimes a statistician shows a p-value. A p-value is the probability of a difference of this size or larger if nothing is going on. If it is small, for example below 5%, such a difference almost never occurs by chance alone.",
+            "But 5% is an agreement, not a law, and the p-value says nothing about the importance of the difference. It also does not predict whether the difference will come back. So always ask two things: what is the p-value and how many days is the difference?"
+          ],
+          "why": [
+            "The p-value assumes “nothing is going on” and looks at how strange the measured result would then be. The stranger, the less likely chance alone explains it.",
+            "A small p-value says that a difference is not accidental, not that it is large. With a lot of data a small difference can still give a small p-value."
+          ],
+          "simpler": [
+            "Think of someone who tosses heads six times in a row. With a fair coin that is rare. The p-value is the rarity of what you saw, assuming nothing special is going on.",
+            "Think of a smoke alarm that goes off. It says there is probably something, not how big the fire is. The p-value says there is a difference, not how important it is."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "expert",
+          "title": "When to call an expert",
+          "teach": [
+            "Call a statistician or Black Belt (a Lean Six Sigma expert) when the decision is expensive or irreversible, the effect is small against the weekly swing, there are few or skewed data, or several factors influence each other. You decide that. A simple piece of evidence with a clear pattern you can handle yourself.",
+            "Ask the expert: which test, why that one, what is the p-value and what does the difference in days mean? Then you keep control and understand what you tell the tollgate."
+          ],
+          "why": [
+            "The more expensive a mistake, the surer you must be. With a small effect or few data, evidence is easily an illusion, and that is where a bad decision costs most.",
+            "You do not need to calculate to judge the outcome. With the right questions you check the expert and stay responsible."
+          ],
+          "simpler": [
+            "Think of a fence you put up yourself. For a bridge you have an engineer calculate. The bigger the consequences of a mistake, the sooner you ask an expert.",
+            "Think of a client who gets advice from an accountant. They do not have to do the calculation, but they do ask what the advice rests on and how certain it is."
+          ],
+          "ask": [
+            "r3",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "For eight weeks the team notes the requests per week, the number incomplete and the wait before design. Requests: 20, 22, 25, 25, 30, 32, 35, 38. Incomplete: 4, 4, 5, 5, 6, 6, 7, 8. Wait in days: 2.0, 2.2, 2.6, 2.8, 3.4, 3.7, 4.1, 4.5. The team: “The more incomplete forms, the longer the wait. Improve the forms and the wait goes down.”",
-        "ask": "What is wrong with this conclusion, and what do you do?",
-        "reveal": "The incomplete share is about 20% every week (4 of 20, 5 of 25, 8 of 38 is 21%). The number of incomplete forms thus rises with volume, and so does the wait: both follow the third factor. The relation does not show that incomplete forms cause the wait. Eight points are also few.\n\nYou test by switching on and off: four weeks with a check at the form, with the prediction that the incomplete share falls below 10% and the wait at equal volume falls by half a day, then four weeks off. Only when the effect follows the switch is the cause verified. For an expensive decision, such as permanent staff, you ask a statistician or Black Belt to review the pilot."
-      },
       "said": "What you hear on projects: “The chart is clear: it goes together, so it is the cause.”",
       "recall": [
         {
@@ -2070,6 +2375,49 @@ export default {
           ],
           "answer": "A decision to hire three permanent designers, based on twelve weeks with a small effect",
           "why": "An expensive, irreversible decision with a small effect and little data calls for help. The other three are simple evidence with a clear pattern."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Two graphs seem to rise together, but that need not be a cause. What can explain the relation without one causing the other? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A third factor, such as volume, that pushes both up",
+            "A trend line drawn in the chart",
+            "Chance, because the data have few points",
+            "Regression to the mean after an extreme week",
+            "A chosen period that happened to turn out well"
+          ],
+          "answers": [
+            "A third factor, such as volume, that pushes both up",
+            "Chance, because the data have few points",
+            "Regression to the mean after an extreme week",
+            "A chosen period that happened to turn out well"
+          ],
+          "why": "A third factor, chance with few points, regression to the mean and a picked period can all give a relation without a cause. A drawn line does not change the data."
+        },
+        {
+          "q": "You use words from this topic in a talk with an expert. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Third factor",
+              "Something that pushes two things up at once, such as busyness"
+            ],
+            [
+              "Regression to the mean",
+              "After an extreme week a more ordinary one often follows, even without an intervention"
+            ],
+            [
+              "P-value",
+              "The probability of such a difference if nothing is going on"
+            ],
+            [
+              "Switching on and off",
+              "Applying the cause in turns, with a prediction beforehand"
+            ]
+          ],
+          "why": "A third factor pushes two things up at the same time, and regression to the mean follows an extreme week. The p-value measures the probability under chance, and switching on and off is the strongest test."
         }
       ],
       "situation": {
@@ -2127,18 +2475,92 @@ export default {
           "why": "The evidence matches what an error costs and whether you can reverse it. An equal or strictest standard wastes time on the check; without a standard the decision becomes an opinion."
         }
       ],
-      "teach": [
-        "At the Analyse tollgate the burden of proof matches the cost of the decision. A reversible step that costs little, such as a check at the form, deserves a small pilot with a prediction: a comparison and a run chart are enough. An irreversible decision, such as three permanent designers, asks for more: a pilot with temporary staff, a second opinion, sometimes a statistician. In the lesson Acting under uncertainty in the module When you’re stuck you find the logic of small, reversible experiments.",
-        "Show uncertainty honestly. Say what you know (measured, with source), how sure you are (“the queue explains the wait in eight of ten weeks”), what you do not know and what would change your mind. A range is more honest than a single estimate. Certainty you do not have costs you credibility as soon as a number turns out wrong; doubt you do not have costs it too.",
-        "The opinion of the highest-paid person in the room (HiPPO) often weighs more than the data. Counter it by having the hypotheses and their tests recorded beforehand, by showing the data first and only then asking for judgement, and by speaking to the HiPPO in private beforehand. The left half of the A3 is the story from Define to Analyse: background, current condition, goal and cause analysis; see The A3 report in Engineering problem solving.",
-        "What must the sponsor decide at the end of Analyse? One: which causes Improve will tackle. Two: whether scope and goal are still right. Three: which money and people Improve gets. Four: who owns the causes outside the project. Five: do we go on, in what form, or do we stop. Put those five on one page with your recommendation, and have the sponsor sign."
+      "parts": [
+        {
+          "id": "burden",
+          "title": "Evidence by decision cost",
+          "teach": [
+            "The same analysis can lead to two decisions: a check at the form (two days of work, reversible in a day) and three permanent designers (€285,000 a year). At the tollgate the burden of proof fits what a mistake costs. The burden of proof is how much evidence you need before you may decide.",
+            "A reversible step that costs little, such as the check, deserves a small pilot with a prediction: a comparison and a run chart are enough. An irreversible decision, such as three permanent designers, asks for more: a pilot with temporary people, a second opinion, sometimes a statistician."
+          ],
+          "why": [
+            "Evidence costs time and money. For a decision you can reverse tomorrow, a lot of evidence is waste, and for a decision you cannot reverse, little evidence is a gamble.",
+            "A mistake in a reversible decision is repaired with a day of work. A mistake in an irreversible decision costs a year of salaries."
+          ],
+          "simpler": [
+            "Think of buying a new coat. You try it on and can take it back, so you need not hesitate long. You do not buy a house without an inspection, because you cannot simply reverse that.",
+            "Think of a test drive against a purchase. A test drive costs an hour and cannot break anything. Buying a car without a test drive is a decision you cannot undo."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "trial",
+          "title": "A pilot with temporary people",
+          "teach": [
+            "For an expensive decision a pilot is the cheap middle step. Say a temporary designer costs €80,000 a year. A pilot of four weeks with one temporary designer then costs 80,000 × 4/52, about €6,200. Put that next to the €80,000 a year of one permanent designer: less than 8% of a year.",
+            "You learn two things from it: whether the effect follows the staffing, and how big the effect is. Only when that shows do you ask the sponsor for the permanent people. If the effect does not come, you have spent a small amount and avoided a big decision."
+          ],
+          "why": [
+            "A pilot costs a small part of a yearly salary. That buys information for a fraction of what a wrong decision would cost.",
+            "A pilot shows what happens when there is more capacity, and that is exactly the question behind the decision. That turns an assumption into a measurement."
+          ],
+          "simpler": [
+            "Think of renting before you buy. You live in the house for a few months and notice whether you like it. It costs a small part of the purchase price and prevents a wrong purchase.",
+            "Think of a temporary cook in a restaurant for a season. If you notice that guests return more often, you hire them permanently. If not, you have lost little."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "Showing uncertainty honestly",
+          "teach": [
+            "Say what you know (measured, with source), how sure you are, what you do not know and what would change your mind. A count with the exception works well: “The queue explains the wait in eight of ten weeks; in two weeks it does not, and we do not yet know why.”",
+            "A range is more honest than a point estimate. Certainty you do not have costs you credibility as soon as a number turns out wrong. Doubt you do not have does too. False precision such as “80% certainty” sounds hard, but is rarely measured."
+          ],
+          "why": [
+            "An exception you mention yourself shows that you looked at the data and hide nothing. If a listener finds the exception themselves, it looks concealed.",
+            "A precise number gives the impression that it was measured. If it was guessed, your credibility breaks as soon as someone asks."
+          ],
+          "simpler": [
+            "Think of a weather report that says: “Tomorrow is dry, apart from a shower around noon in the east.” That makes you trust it more than a report that only says that tomorrow is dry.",
+            "Think of a doctor who says: “This works for most patients, but not for everyone.” They show what they know and what not. That is more credible than “this always works”."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "hippo",
+          "title": "The HiPPO and the five decisions",
+          "teach": [
+            "The opinion of the highest-paid person in the room (HiPPO) often outweighs the data. Catch that: have the hypotheses and their tests written down beforehand, show the data first and ask for the opinion only then, and talk to the HiPPO in private beforehand. Their experience is your best hypothesis, so test it.",
+            "What must the sponsor decide at the end of Analyse? One: which causes Improve will tackle. Two: whether scope and goal still hold. Three: what money and people Improve gets. Four: who owns the causes outside the project. Five: go on, in what form, or stop. Put those five on one page, with your recommendation. On an A3 this is the left half: the story from Define to Analyse."
+          ],
+          "why": [
+            "People give more weight to those higher in the organisation. A test fixed beforehand moves the discussion from who speaks to what the data show.",
+            "Five fixed decisions make the tollgate short and concrete. The sponsor knows what they sign, and you know what you need."
+          ],
+          "simpler": [
+            "Think of a meeting where the director says first what they think. The rest nod. If you show the figures first and only then ask what they think, they test their opinion against the figures instead of drowning them out.",
+            "Think of a shopping note for your partner with five things that must be done. It is short, clear and easy to tick off. The list of five decisions for the sponsor works the same way."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Your analysis gives two possible decisions. A: a mandatory drawing in the form, two days of work, reversible in a day; evidence: 22% against 50% late per channel and a small pilot. B: three permanent designers, 3 × €95,000 = €285,000 a year; evidence: in eight of ten weeks the wait follows the queue. The head of the unit says: “It is the staffing, I have known that for years. Hire three people.”",
+            "ask": "What burden of proof do you ask for each decision, and what do you put to the sponsor?",
+            "reveal": "A is light, reversible and cheap: the evidence is enough; you do it as a pilot with a prediction and measure for four weeks. B is expensive and irreversible: eight of ten weeks is strong, but not certain, and two weeks fell outside it. You propose a six-week pilot with two temporary designers: 2 × €95,000 × 6/52 = €21,923, about 8% of a year of the three.\n\nTo the head of the unit beforehand, in private: “Your experience is my best hypothesis; I test it against data before we commit.” On the page for the tollgate: recommendation A directly, B after the pilot, and the five decisions with the uncertainty in words (“eight of ten weeks, two deviating”)."
+          },
+          "ask": [
+            "r2",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Your analysis gives two possible decisions. A: a mandatory drawing in the form, two days of work, reversible in a day; evidence: 22% against 50% late per channel and a small pilot. B: three permanent designers, 3 × €95,000 = €285,000 a year; evidence: in eight of ten weeks the wait follows the queue. The head of the unit says: “It is the staffing, I have known that for years. Hire three people.”",
-        "ask": "What burden of proof do you ask for each decision, and what do you put to the sponsor?",
-        "reveal": "A is light, reversible and cheap: the evidence is enough; you do it as a pilot with a prediction and measure for four weeks. B is expensive and irreversible: eight of ten weeks is strong, but not certain, and two weeks fell outside it. You propose a six-week pilot with two temporary designers: 2 × €95,000 × 6/52 = €21,923, about 8% of a year of the three.\n\nTo the head of the unit beforehand, in private: “Your experience is my best hypothesis; I test it against data before we commit.” On the page for the tollgate: recommendation A directly, B after the pilot, and the five decisions with the uncertainty in words (“eight of ten weeks, two deviating”)."
-      },
       "said": "What you hear on projects: “We have enough evidence. Let us decide now.”",
       "recall": [
         {
@@ -2183,6 +2605,48 @@ export default {
           ],
           "answer": "“The queue explains the wait in eight of ten weeks; in two weeks it does not, and we do not yet know why.”",
           "why": "A count with the exception and what you do not know is honest and testable. The most definite sentence hides two weeks, the vaguest is unusable and “80% certainty” is false precision."
+        }
+      ],
+      "practice": [
+        {
+          "q": "You prepare the page for the Analyse tollgate. Which decisions do you put to the sponsor? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Which causes Improve will tackle",
+            "Which decision about the causes you take without the sponsor",
+            "Which mistakes the sponsor made in Define",
+            "What money and people Improve gets",
+            "Go on, in what form, or stop"
+          ],
+          "answers": [
+            "Which causes Improve will tackle",
+            "What money and people Improve gets",
+            "Go on, in what form, or stop"
+          ],
+          "why": "The sponsor decides on the causes, the money and people, and going on or stopping. Carrying it out on the shop floor belongs to Improve, and hunting for someone to blame does not fit just culture."
+        },
+        {
+          "q": "You use words from the tollgate with a new colleague. Match each term to its description.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Burden of proof",
+              "How much evidence you need, by what a mistake costs"
+            ],
+            [
+              "HiPPO",
+              "The opinion of the highest-paid person in the room"
+            ],
+            [
+              "Left half of the A3",
+              "The story from Define to Analyse: situation, goal, cause"
+            ],
+            [
+              "Pilot with a prediction",
+              "A small, reversible step with what you expect said beforehand"
+            ]
+          ],
+          "why": "The burden of proof follows the cost of a mistake, and the HiPPO is the opinion of the highest-paid person. The left half of the A3 is the story up to Analyse, and a pilot with a prediction is the small reversible step."
         }
       ],
       "situation": {

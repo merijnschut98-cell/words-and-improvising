@@ -1072,6 +1072,30 @@
       "goal",
       "people",
       "flat"
+    ],
+    "pm.analyse.hypothesis": [
+      "hypothesis",
+      "two",
+      "proof",
+      "lists"
+    ],
+    "pm.analyse.evidence": [
+      "compare",
+      "scatter",
+      "median",
+      "shift"
+    ],
+    "pm.analyse.traps": [
+      "third",
+      "onoff",
+      "pvalue",
+      "expert"
+    ],
+    "pm.analyse.tollgate": [
+      "burden",
+      "trial",
+      "uncertainty",
+      "hippo"
     ]
   }
 }

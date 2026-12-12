@@ -415,7 +415,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "In DMAIC is een oorzaak in Analyse een hypothese zolang data haar niet steunen."
+        "quote": "In DMAIC is zo’n oorzaak in Analyse een hypothese: een uitspraak die je kunt toetsen, geen uitkomst."
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
@@ -438,7 +438,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Houd drie lijsten bij: feiten (gemeten, met bron), theorieën (hypothesen met hun toets) en open vragen (nog onbekend)."
+        "quote": "Houd drie lijsten bij, op de muur of in het verslag."
       },
       "kind": "match",
       "q": "Verbind elke uitspraak met de lijst waar ze hoort.",
@@ -464,7 +464,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Teams halen ze door elkaar: een theorie die driemaal in een vergadering is herhaald, begint op een feit te lijken."
+        "quote": "een theorie die driemaal in een vergadering wordt herhaald, begint op een feit te lijken."
       },
       "q": "Een collega zegt voor de derde keer in de vergadering dat de formulieren de oorzaak zijn. Wat is het gevaar?",
       "options": [
@@ -500,7 +500,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "Neem de mediaan van de nulmeting, bijvoorbeeld 12 weken met 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 en 7 te late aanvragen."
+        "quote": "De mediaan is het middelste getal als je ze op volgorde zet."
       },
       "kind": "order",
       "q": "Zet de stappen van een voor-en-na op een run chart in de goede volgorde.",
@@ -518,7 +518,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband."
+        "quote": "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband"
       },
       "q": "Een spreidingsdiagram van 15 diensten zet de overuren af tegen het aantal fouten. De stippen stijgen van linksonder naar rechtsboven, maar in een brede wolk. Wat lees je?",
       "options": [
@@ -556,7 +556,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.traps",
-        "quote": "Twee dingen kunnen samen stijgen doordat een derde factor ze beide duwt: in drukke weken zijn er meer onvolledige formulieren én een langere wachttijd, allebei door het volume."
+        "quote": "Niet per se: een derde factor, de drukte, kan beide laten stijgen."
       },
       "q": "Het aantal klachten en het aantal aanvragen stijgen samen. Een collega zegt dat meer aanvragen dus meer klachten veroorzaken. Welke vraag helpt het meest?",
       "options": [
@@ -592,7 +592,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.tollgate",
-        "quote": "Zeg wat je weet (gemeten, met bron), hoe zeker je bent (“de rij verklaart de wachttijd in acht van tien weken”), wat je niet weet en wat je van mening zou doen veranderen."
+        "quote": "Zeg wat je weet (gemeten, met bron), hoe zeker je bent, wat je niet weet en wat je van mening zou doen veranderen."
       },
       "q": "Een proef met het nieuwe intakeformulier liep in één regio en de retouren daalden in alle zes weken. Welke formulering is bij de fasepoort het best?",
       "options": [

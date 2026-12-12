@@ -1793,16 +1793,87 @@ export default {
           "why": "Een concrete, toetsbare uitspraak zonder data is een hypothese. Ervaring maakt haar geen feit; een open vraag is een vraag zonder uitspraak."
         }
       ],
-      "teach": [
-        "In DMAIC is een oorzaak in Analyse een hypothese zolang data haar niet steunen. Het is een voorstel dat je kunt toetsen, geen uitkomst. Dat is geen kritiek op het team: het voorkomt dat je Improve bouwt op een uitspraak die nog niemand heeft nagekeken. Het sluit aan op de les Werken met hypotheses in Intake, waar hypothesen de structuur van het onderzoek vormen.",
-        "Wat telt als bewijs? Een meting of telling uit het proces, met dezelfde definities als de nulmeting, die ook anders had kunnen uitpakken. Een mening, hoe senior ook, een verhaal over één geval of een gevoel van “we zien het vaak” is een aanwijzing, geen bewijs. Vraag bij elk stuk: had dit het tegendeel kunnen laten zien?",
-        "Stel twee vragen vóór je naar data kijkt: wat zouden we zien als dit waar is, en wat zouden we zien als het niet waar is? Schrijf beide op. Kun je niets noemen dat je van mening zou doen veranderen, dan is het een overtuiging en geen hypothese. Zo voorkom je dat je achteraf de data bij je idee buigt.",
-        "Houd drie lijsten bij: feiten (gemeten, met bron), theorieën (hypothesen met hun toets) en open vragen (nog onbekend). Teams halen ze door elkaar: een theorie die driemaal in een vergadering is herhaald, begint op een feit te lijken. Zet bij elke bewering op de muur in welke lijst ze staat."
+      "parts": [
+        {
+          "id": "hypothesis",
+          "title": "Een oorzaak is een hypothese",
+          "teach": [
+            "Een planner zegt: “De aanvragen zijn te laat omdat papieren formulieren onvolledig binnenkomen.” Er is nog niets geteld. In DMAIC is zo’n oorzaak in Analyse een hypothese: een uitspraak die je kunt toetsen, geen uitkomst. Dat is geen kritiek op het team. Het voorkomt dat Improve wordt gebouwd op een uitspraak die niemand heeft nagekeken.",
+            "Toetsbaar betekent dat data haar kunnen bevestigen of weerleggen. Dat kan als de uitspraak een groep, een maat en een richting noemt: papieraanvragen zijn vaker te laat dan online. “Ontwerp heeft meer mensen nodig” is een oplossing. “Mensen geven er niet om” is een oordeel. “Te late aanvragen zijn een probleem” is een vaststelling zonder oorzaak."
+          ],
+          "why": [
+            "Zolang niemand de uitspraak heeft getoetst, kan ze waar zijn of niet. Door haar hypothese te noemen blijft duidelijk dat het toetsen nog moet gebeuren.",
+            "Data kunnen alleen iets bevestigen of weerleggen als de uitspraak zegt wat je moet tellen en welke kant het op gaat. Zonder dat past elke uitkomst bij de uitspraak."
+          ],
+          "simpler": [
+            "Denk aan een weerman die zegt: “Morgen regent het.” Dat is een voorspelling die morgen kan uitkomen of niet. Tot dan is het een voorstel, geen feit. Zo behandel je een oorzaak die nog niemand heeft nagemeten.",
+            "Denk aan een vriend die zegt: “Het wordt een leuke avond.” Daar kun je niets mee toetsen. Zegt hij: “De meeste gasten blijven tot middernacht”, dan kun je tellen en zien of hij gelijk had."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "two",
+          "title": "Twee vragen vooraf",
+          "teach": [
+            "Stel twee vragen voordat je naar data kijkt: wat zien we als dit waar is, en wat zien we als het niet waar is? Schrijf beide op. Kun je niets noemen dat je van mening zou doen veranderen, dan is het een overtuiging en geen hypothese. Zo voorkom je dat je achteraf de data bij je idee buigt."
+          ],
+          "why": [
+            "Wie pas na het zien van de data bedenkt wat die betekenen, vindt bijna altijd een reden waarom ze bij zijn idee passen. Vooraf opschrijven legt de maatstaf vast."
+          ],
+          "simpler": [
+            "Denk aan een trainer die vooraf zegt: “Als het oefenen werkt, haalt de ploeg zaterdag meer doelpunten.” Na afloop kan hij het controleren. Zegt hij pas na de wedstrijd wat hij had verwacht, dan klopt het altijd."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Het team heeft drie theorieën over te late aanvragen. A: papieren en e-mailformulieren komen vaker onvolledig binnen. B: ontwerp is onderbezet, dus de wachttijd groeit met de rij. C: de offertesjabloon verwart klanten, die dan traag accepteren.\n\nA: als waar, dan een groter aandeel te laat bij papier dan online en meer teruggestuurde aanvragen; als niet waar, een gelijk aandeel. B: als waar, een langere wachttijd bij een langere rij; als niet waar, geen verband. C: als waar, een lange wachttijd bij “klant accepteert”; als niet waar, een korte. Uit de proceskaart van Measure weten we dat de wachttijd bij “klant accepteert” 1 dag van de 9 is: C kan hooguit een klein deel verklaren."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "proof",
+          "title": "Wat telt als bewijs",
+          "teach": [
+            "Bewijs is een meting of telling uit het proces, met dezelfde definities als de nulmeting, die ook anders had kunnen uitpakken. Een mening, hoe senior ook, een verhaal over één geval of een gevoel van “we zien het vaak” is een aanwijzing, geen bewijs. Vraag bij elk stuk: had dit het tegendeel kunnen laten zien?",
+            "Aanwijzingen zijn wel waardevol: ervaring is een goede bron voor theorieën. Zegt het hoofd planning: “In twintig jaar is het altijd de formulieren geweest”, dan schrijf je dat op als theorie, met een toets erbij, tot data laten zien dat het klopt. Je noteert het niet als feit en je laat het niet weg."
+          ],
+          "why": [
+            "Een meting die alleen het ene antwoord kon geven, bewijst niets. Alleen een meting die ook het tegendeel had kunnen tonen, kan een idee echt onderscheiden van een gok.",
+            "Ervaring wijst vaak de goede richting op, maar ze is gekleurd door wat iemand zich herinnert. Een toets haalt het uit het hoofd van één persoon en maakt het controleerbaar."
+          ],
+          "simpler": [
+            "Denk aan een rechter. Een getuige die zegt “ik weet het zeker” is een aanwijzing. Camerabeelden die ook hadden kunnen laten zien dat de verdachte er niet was, zijn bewijs.",
+            "Denk aan een oude monteur die zegt dat het altijd de bougies zijn. Dat is een goede reden om de bougies als eerste te controleren. Pas als de meter het bevestigt, gaat het in het dossier als feit."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "lists",
+          "title": "Drie lijsten",
+          "teach": [
+            "Houd drie lijsten bij, op de muur of in het verslag. Feiten: gemeten, met bron erbij. Theorieën: hypothesen met hun toets. Open vragen: wat nog onbekend is. Zet bij elke bewering in welke lijst ze staat.",
+            "Teams halen de lijsten door elkaar: een theorie die driemaal in een vergadering wordt herhaald, begint op een feit te lijken. “Van de 300 aanvragen vorig kwartaal waren er 100 te laat” (bron: stempels van het systeem) is een feit. “Papier is vaker te laat” is een theorie."
+          ],
+          "why": [
+            "Door elke bewering een vaste plek te geven, blijft zichtbaar wat is aangetoond en wat nog moet worden getoetst. Een herhaalde mening kan dan niet stilletjes een feit worden.",
+            "Herhaling maakt een uitspraak vertrouwd, niet waar. Pas een bron of een toets verandert haar status."
+          ],
+          "simpler": [
+            "Denk aan een detective met een prikbord. Aan de ene kant hangen de bewezen dingen, zoals een vingerafdruk. Aan de andere kant de vermoedens, en daaronder wat hij nog niet weet. Zo verwart hij een vermoeden niet met een feit.",
+            "Denk aan een gerucht dat iedereen op kantoor herhaalt. Hoe vaker je het hoort, hoe waarder het lijkt. Maar tot iemand het nagaat, blijft het een gerucht."
+          ],
+          "ask": [
+            "r3",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Het team heeft drie theorieën over te late aanvragen. A: papieren en e-mailformulieren komen vaker onvolledig binnen. B: ontwerp is onderbezet, dus de wachttijd groeit met de rij. C: de offertesjabloon verwart klanten, die dan traag accepteren.\n\nA: als waar, dan een groter aandeel te laat bij papier dan online en meer teruggestuurde aanvragen; als niet waar, een gelijk aandeel. B: als waar, een langere wachttijd bij een langere rij; als niet waar, geen verband. C: als waar, een lange wachttijd bij “klant accepteert”; als niet waar, een korte. Uit de kaart weten we dat de wachttijd bij “klant accepteert” 1 dag van de 9 is: C kan hooguit een klein deel verklaren."
-      },
       "said": "Wat je hoort in projecten: “Dit is de oorzaak, dat weet iedereen hier.”",
       "recall": [
         {
@@ -1848,6 +1919,47 @@ export default {
           ],
           "answer": "Feiten: het is gemeten en de bron staat erbij",
           "why": "Een gemeten getal met bron is een feit. Dat de stempels onjuist kunnen zijn is een controle uit Measure, en de nulmeting hoort juist in Analyse als uitgangspunt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je team wil weten of een theorie bewezen is. Wat telt als bewijs? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een mening van de meest ervaren planner in de zaal",
+            "Een verhaal over één opvallende aanvraag",
+            "Een telling uit het proces, met dezelfde definities als de nulmeting",
+            "Het gevoel dat je het vaak ziet",
+            "Een meting die ook het tegendeel had kunnen tonen"
+          ],
+          "answers": [
+            "Een telling uit het proces, met dezelfde definities als de nulmeting",
+            "Een meting die ook het tegendeel had kunnen tonen"
+          ],
+          "why": "Bewijs is een meting of telling die ook anders had kunnen uitpakken. Een mening, een verhaal over één geval en een gevoel zijn aanwijzingen en geen bewijs."
+        },
+        {
+          "q": "Je zet uitspraken van de muur in de goede lijst. Koppel elke lijst aan wat erin hoort.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Feit",
+              "Gemeten, met bron erbij"
+            ],
+            [
+              "Theorie",
+              "Een hypothese met een toets erbij"
+            ],
+            [
+              "Open vraag",
+              "Nog onbekend, nog niet gemeten"
+            ],
+            [
+              "Aanwijzing",
+              "Een mening of verhaal: nuttig, maar geen bewijs"
+            ]
+          ],
+          "why": "Een feit is gemeten met een bron, een theorie heeft een toets en een open vraag is nog onbekend. Een aanwijzing is nuttig voor een theorie, maar bewijst niets."
         }
       ],
       "situation": {
@@ -1905,16 +2017,90 @@ export default {
           "why": "De theorie vergelijkt twee groepen, dus zet je de aandelen per groep naast elkaar. Het gemiddelde, een run chart over de tijd en twee losse weken beantwoorden een andere vraag."
         }
       ],
-      "teach": [
-        "Eerst de uitgesplitste vergelijking. Zet het aandeel te late aanvragen per groep naast elkaar, met dezelfde definitie van “te laat”. Vorig kwartaal: online 180 aanvragen, 40 te laat, dus 22%. Papier en e-mail 120 aanvragen, 60 te laat, dus 50%. Het verschil is 28 procentpunt, meer dan het dubbele. Dat steunt de hypothese, maar het zegt niet waarom papier achterblijft.",
-        "Dan het spreidingsdiagram. Elke stip is een week: op de ene as de vermoedelijke oorzaak (openstaande aanvragen bij ontwerp), op de andere het effect (wachttijd in dagen). Lees richting en sterkte, zonder formules. Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband. Van 20 naar 65 openstaande aanvragen stijgt de wachttijd van 1,5 naar 6,4 dagen: sterk en positief.",
-        "Als derde een voor-en-na op een run chart (zie De run chart lezen in Afsluiten). Neem de mediaan van de nulmeting, bijvoorbeeld 12 weken met 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 en 7 te late aanvragen. Gesorteerd staan 8 en 8 in het midden: mediaan 8. Na een controle van het formulier: 5, 4, 6, 5, 3, 5 en 4. Zeven punten op rij onder de mediaan: een verschuiving, want zes of meer is genoeg.",
-        "Wat deze drie wel en niet zijn. Ze tonen een patroon dat de moeite van het uitzoeken waard is, geen bewijs dat de oorzaak werkt: een verband tussen twee dingen kan van een derde komen, en een voor-en-na kan een ander effect missen. De volgende les gaat over die valkuilen. Gebruik de drie als eerste stap en benoem er de beperking bij."
+      "parts": [
+        {
+          "id": "compare",
+          "title": "Groepen naast elkaar",
+          "teach": [
+            "Je wilt weten of papier- en e-mailaanvragen vaker te laat zijn dan online. Zet het aandeel te late aanvragen per groep naast elkaar, met dezelfde definitie van “te laat”. Vorig kwartaal: online 180 aanvragen, 40 te laat, dus 22%. Papier en e-mail 120 aanvragen, 60 te laat, dus 50%.",
+            "Je deelt het aantal te late aanvragen door het aantal aanvragen van die groep, niet door het totaal van allebei. Het verschil is 28 procentpunt, meer dan het dubbele. Dat steunt de hypothese, maar zegt niet waarom papier achterblijft."
+          ],
+          "why": [
+            "Groepen verschillen in grootte, dus aantallen zijn niet te vergelijken. Een aandeel maakt ze even groot.",
+            "Delen door het totaal van alle aanvragen zou de groepen door elkaar halen. Alleen het aandeel binnen de eigen groep zegt hoe vaak het daar misgaat."
+          ],
+          "simpler": [
+            "Denk aan twee basketballers. De ene gooit veel ballen en scoort er veel, de andere gooit er weinig en scoort er ook weinig. Vergelijk je alleen de aantallen, dan wint de eerste. Het percentage laat zien wie beter mikt.",
+            "Denk aan twee klassen waarin leerlingen te laat komen. In de grote klas zijn het er meer, simpelweg omdat er meer leerlingen zijn. Pas als je per klas het aandeel bekijkt, zie je welke klas echt een probleem heeft."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Je toetst theorie A: papieren en e-mailformulieren zijn vaker te laat. Het logboek van vorig kwartaal heeft 300 aanvragen van familie A: online 180, papier of e-mail 120. Van de online aanvragen zijn er 40 te laat (22%), van papier en e-mail 60 (50%). Dezelfde definitie van te laat, dezelfde bron, hetzelfde kwartaal.\n\nJe noteert: “steunt de theorie: 50% tegen 22%; zegt niet waarom, en kanaal kan samenhangen met aanvraagtype”. Je plant een uitsplitsing naar aanvraagtype en daarna een kleine proef met een controle bij het formulier."
+          },
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "scatter",
+          "title": "Het spreidingsdiagram",
+          "teach": [
+            "Een spreidingsdiagram toont twee dingen tegelijk. Elke stip is een week: op de ene as de vermoedelijke oorzaak (openstaande aanvragen bij ontwerp), op de andere het effect (wachttijd in dagen). Je leest richting en sterkte, zonder formules.",
+            "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband: meer van het ene gaat samen met meer van het andere. Een brede wolk is een zwak verband. Een wolk zonder richting is geen verband. Stijgt de rij van 10 naar 40 aanvragen en de wachttijd van 1 naar 4 dagen, met stippen dicht om een lijn, dan is dat sterk en positief."
+          ],
+          "why": [
+            "Twee metingen per week laten zien of ze samen bewegen. Als de ene stijgt wanneer de andere stijgt, vormen de stippen een stijgende lijn.",
+            "Hoe dichter de stippen bij een lijn liggen, hoe beter je het ene getal uit het andere kunt voorspellen. Een brede wolk betekent dat er meer meespeelt."
+          ],
+          "simpler": [
+            "Denk aan het gewicht van mensen tegen hun lengte. Langere mensen wegen meestal meer, dus de stippen stijgen. Er zijn uitzonderingen, maar de wolk heeft een duidelijke richting.",
+            "Denk aan schoenmaat tegen salaris. De stippen vormen een wolk zonder richting: een grotere maat betekent niet meer salaris. Er is dus geen verband."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "median",
+          "title": "De mediaan en de run chart",
+          "teach": [
+            "Een run chart is een lijn van een getal over de tijd, bijvoorbeeld het aantal te late aanvragen per week. De mediaan is het middelste getal als je ze op volgorde zet. Bij weken met 4, 9 en 7 te late aanvragen is dat gesorteerd 4, 7, 9, dus de mediaan is 7. Bij een even aantal neem je het gemiddelde van de twee middelste.",
+            "Neem de mediaan van de nulmeting, de meting van vóór je ingreep uit Measure, en teken hem als een rechte lijn. Zo heb je een vaste maat om later tegen te kijken of er iets verandert."
+          ],
+          "why": [
+            "Het middelste getal wordt niet meegetrokken door één uitschieter. Daardoor is de mediaan een stabiele maat voor wat gewoon is in dit proces.",
+            "Een lijn met een vaste maat laat zien of nieuwe punten structureel hoger of lager liggen dan wat normaal was. Zonder die maat is een punt maar een punt."
+          ],
+          "simpler": [
+            "Denk aan een rij mensen op volgorde van lengte. De middelste persoon is de mediaan. Staat er één reus aan het eind, dan blijft de middelste persoon dezelfde. Een gemiddelde zou wel stijgen.",
+            "Denk aan een streep in de deurpost die laat zien hoe groot een kind was. Later zie je aan die streep of het kind gegroeid is. Zonder streep weet je het niet."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "shift",
+          "title": "Een verschuiving herkennen",
+          "teach": [
+            "Na een ingreep teken je de nieuwe weken op dezelfde run chart. Zes of meer punten op rij onder de mediaan is een verschuiving: het proces ligt echt lager. Punten die precies op de mediaan liggen tel je niet mee en ze onderbreken de reeks niet.",
+            "Deze drie toetsen (uitgesplitste vergelijking, spreidingsdiagram en run chart) tonen een patroon dat het uitzoeken waard is, geen bewijs dat de oorzaak werkt. Een verband tussen twee dingen kan van een derde komen, en een voor-en-na kan een ander effect missen. Gebruik ze als eerste stap en noem de beperking erbij."
+          ],
+          "why": [
+            "Een toevallige reeks van zes punten aan dezelfde kant van de mediaan is zeldzaam. Zo’n reeks wijst dus eerder op een echte verandering dan op toeval.",
+            "Een voor-en-na vergelijkt twee periodes, maar de wereld kan in die tijd ook veranderd zijn. Daarom blijft de oorzaak een vermoeden tot je ze gericht test."
+          ],
+          "simpler": [
+            "Denk aan een munt die je werpt. Zes keer kop achter elkaar kan, maar het is zeldzaam. Zo ontstaan ook zes weken achter elkaar onder de gewone lijn niet vaak zomaar: er is waarschijnlijk iets veranderd.",
+            "Denk aan iemand die na een nieuw dieet afvalt en denkt dat het dieet werkt. Misschien ging hij ook meer sporten. Een voor-en-na laat zien dát er iets veranderde, niet waardoor."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Je toetst theorie A: papieren en e-mailformulieren zijn vaker te laat. Het logboek van vorig kwartaal heeft 300 aanvragen van familie A: online 180, papier of e-mail 120. Van de online aanvragen zijn er 40 te laat (22%), van papier en e-mail 60 (50%). Dezelfde definitie van te laat, dezelfde bron, hetzelfde kwartaal.\n\nJe noteert: “steunt de theorie: 50% tegen 22%; zegt niet waarom, en kanaal kan samenhangen met aanvraagtype”. Je plant een uitsplitsing naar aanvraagtype en daarna een kleine proef met een controle bij het formulier."
-      },
       "said": "Wat je hoort in projecten: “Zet het in een grafiek, dan zien we het wel.”",
       "recall": [
         {
@@ -1949,11 +2135,56 @@ export default {
         },
         {
           "q": "De nulmeting heeft per week 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 en 7 te late aanvragen. Wat is de mediaan?",
-          "number": 8,
-          "tolerance": 0.1,
-          "unit": "",
-          "why": "Gesorteerd: 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 11. Het midden zijn de zesde en zevende waarde, 8 en 8, dus de mediaan is 8.",
-          "hint": "Sorteer en neem het midden van twaalf waarden."
+          "options": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": "8",
+          "why": "Gesorteerd: 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 11. Het midden zijn de zesde en zevende waarde, 8 en 8, dus de mediaan is 8."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je vergelijkt de aandelen te late aanvragen van twee groepen. Wat doe je goed? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Je gebruikt voor beide groepen dezelfde definitie van “te laat”",
+            "Je deelt het aantal te late aanvragen door het aantal aanvragen van die groep",
+            "Je vergelijkt de aantallen te late aanvragen zonder te delen",
+            "Je neemt dezelfde bron en hetzelfde kwartaal",
+            "Je vergelijkt de beste week van de ene groep met de slechtste van de andere"
+          ],
+          "answers": [
+            "Je gebruikt voor beide groepen dezelfde definitie van “te laat”",
+            "Je deelt het aantal te late aanvragen door het aantal aanvragen van die groep",
+            "Je neemt dezelfde bron en hetzelfde kwartaal"
+          ],
+          "why": "Een eerlijke vergelijking gebruikt dezelfde definitie, bron en periode, en deelt per groep. Aantallen zonder delen en uitgekozen weken vertekenen het beeld."
+        },
+        {
+          "q": "Je legt een collega drie hulpmiddelen uit. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Spreidingsdiagram",
+              "Elke stip is een week, met oorzaak en effect op de twee assen"
+            ],
+            [
+              "Mediaan",
+              "Het middelste getal als je de waarden op volgorde zet"
+            ],
+            [
+              "Run chart",
+              "Een getal over de tijd, met de mediaan als lijn"
+            ],
+            [
+              "Verschuiving",
+              "Zes of meer punten op rij aan dezelfde kant van de mediaan"
+            ]
+          ],
+          "why": "Een spreidingsdiagram toont oorzaak en effect per week, en de run chart toont een getal in de tijd. De mediaan is de middelste waarde, en een verschuiving is een reeks aan één kant ervan."
         }
       ],
       "situation": {
@@ -2011,18 +2242,92 @@ export default {
           "why": "Twee dingen die samen stijgen kunnen een gemeenschappelijke oorzaak hebben, zoals volume. De bron, het gemiddelde en de zichtbaarheid zijn geen kern van de twijfel."
         }
       ],
-      "teach": [
-        "Een verband is geen oorzaak. Twee dingen kunnen samen stijgen doordat een derde factor ze beide duwt: in drukke weken zijn er meer onvolledige formulieren én een langere wachttijd, allebei door het volume. Vraag altijd: wat zou beide kunnen laten stijgen, zoals volume, seizoen of personeel? Splits de weken naar die factor en kijk of het verband blijft.",
-        "Meer valkuilen. Te weinig punten: vier weken laten toeval nauwelijks van patroon scheiden. Terugval naar het gemiddelde: na een extreem slechte week volgt meestal een betere, ook zonder ingreep; meet het effect van een oplossing dus niet op alleen de slechtste week. Weken uitkiezen: wie begint bij de week waarin het goed uitkwam, ziet altijd wat hij zoekt. Leg vooraf vast welke periode je gebruikt.",
-        "De sterkste toets is de oorzaak aan en uit zetten, met een voorspelling vooraf. Zet de controle bij het formulier vier weken aan, dan uit, dan aan; voorspel van tevoren dat de wachttijd bij gelijk volume met een halve dag zakt en weer stijgt. Volgt het effect de schakelaar elke keer, dan is de oorzaak sterk. Een kleine proef met een voorspelling is meer waard dan veel passieve data.",
-        "Wanneer haal je een statisticus of Black Belt erbij? Als de beslissing duur of onomkeerbaar is, het effect klein is tegen de weekschommeling, er weinig of scheve data zijn, of meer factoren elkaar beïnvloeden. Jij beslist dat, en vraagt: welke toets, waarom die, wat is de p-waarde en wat betekent het verschil in dagen? Een p-waarde is de kans op een verschil van deze grootte of groter als er niets aan de hand is; onder 5% is een afspraak, geen wet, en zegt niets over het belang."
+      "parts": [
+        {
+          "id": "third",
+          "title": "Een derde factor en andere valkuilen",
+          "teach": [
+            "In drukke weken zijn er meer onvolledige formulieren én een langere wachttijd. Lijkt het dan alsof formulieren de wachttijd veroorzaken? Niet per se: een derde factor, de drukte, kan beide laten stijgen. Een verband is geen oorzaak. Vraag altijd: wat zou beide kunnen laten stijgen, zoals volume, seizoen of personeel? Splits de weken naar die factor en kijk of het verband blijft.",
+            "Drie andere valkuilen. Te weinig punten: vier weken laten toeval nauwelijks van een patroon scheiden. Weken uitkiezen: wie begint bij de week waarin het goed uitkwam, ziet altijd wat hij zoekt, dus leg vooraf vast welke periode je gebruikt. Terugval naar het gemiddelde: na een extreem slechte week volgt meestal een betere, ook zonder ingreep. Meet het effect dus niet op alleen de slechtste week."
+          ],
+          "why": [
+            "Als de drukte tegelijk twee dingen omhoog duwt, bewegen die twee samen zonder dat het ene het andere veroorzaakt. Een verband laat alleen zien dat ze samen gaan.",
+            "Een extreme week is vaak deels toeval. Toeval herhaalt zich meestal niet, dus de volgende week valt gewoner uit, ook als je niets doet."
+          ],
+          "simpler": [
+            "Denk aan ijsverkoop en zwemongelukken: ze stijgen allebei in de zomer. De ijsjes veroorzaken niets, de warmte duwt beide omhoog. Zoek altijd naar zo’n derde factor voordat je een oorzaak uitroept.",
+            "Denk aan een voetballer die een topseizoen heeft. Het volgende seizoen scoort hij meestal minder, ook als er niets veranderd is. Wie zijn nieuwe schoenen de eer geeft, verwart toeval met een oorzaak."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "onoff",
+          "title": "Aan en uit zetten",
+          "teach": [
+            "De sterkste toets is de oorzaak aan en uit zetten, met een voorspelling vooraf. Zet de controle bij het formulier vier weken aan, dan uit, dan aan. Voorspel van tevoren dat de wachttijd bij gelijk volume een halve dag zakt en weer stijgt. Volgt het effect de schakelaar elke keer, dan is de oorzaak sterk aangetoond.",
+            "Een kleine proef met een voorspelling is meer waard dan veel passieve data uit een logboek, want jij bepaalt wanneer de oorzaak er is. Vergelijk daarom bij gelijk volume. Een spreidingsdiagram uit het logboek is wel een goedkope eerste blik als je niet kunt ingrijpen."
+          ],
+          "why": [
+            "Volgt het effect de schakelaar terwijl al het andere gelijk blijft, dan kan een derde factor het niet zijn. Die zou niet meebewegen met jouw keuze.",
+            "In een logboek bepalen toeval en omstandigheden wanneer de oorzaak er is. In een proef bepaal jij dat zelf, en dat sluit de derde factor uit."
+          ],
+          "simpler": [
+            "Denk aan een lamp die niet brandt. Je draait de schakelaar aan en uit, en elke keer volgt het licht. Dan weet je zeker dat de schakelaar het doet, zonder te hoeven theoretiseren.",
+            "Denk aan een kok die twee weken zout in de soep doet en twee weken niet. Zegt de klant elke keer dat de soep beter was met zout, dan is dat overtuigender dan een enquête over de soep."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Acht weken lang noteert het team het aantal aanvragen per week, het aantal onvolledige en de wachttijd voor ontwerp. Aanvragen: 20, 22, 25, 25, 30, 32, 35, 38. Onvolledig: 4, 4, 5, 5, 6, 6, 7, 8. Wachttijd in dagen: 2,0, 2,2, 2,6, 2,8, 3,4, 3,7, 4,1, 4,5. Het team: “Hoe meer onvolledige formulieren, hoe langer de wachttijd. Verbeter de formulieren en de wachttijd gaat omlaag.”",
+            "ask": "Wat klopt er niet aan deze conclusie, en wat doe je?",
+            "reveal": "Het aandeel onvolledig is elke week ongeveer 20% (4 van 20, 5 van 25, 8 van 38 is 21%). Het aantal onvolledige formulieren stijgt dus mee met het volume, en de wachttijd ook: beide volgen de derde factor. Het verband laat niet zien dat onvolledige formulieren de wachttijd veroorzaken. Acht punten zijn bovendien weinig.\n\nJe toetst door aan en uit te zetten: vier weken een controle bij het formulier, met de voorspelling dat het aandeel onvolledig onder 10% komt en de wachttijd bij gelijk volume een halve dag zakt, daarna vier weken uit. Pas als het effect de schakelaar volgt, is de oorzaak aangetoond. Voor een duur besluit, zoals vaste mensen, vraag je een statisticus of Black Belt de proef te beoordelen."
+          },
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "pvalue",
+          "title": "De p-waarde",
+          "teach": [
+            "Soms laat een statisticus een p-waarde zien. Een p-waarde is de kans op een verschil van deze grootte of groter als er niets aan de hand is. Is ze klein, bijvoorbeeld onder 5%, dan komt zo’n verschil bijna nooit alleen door toeval voor.",
+            "Maar 5% is een afspraak, geen wet, en de p-waarde zegt niets over het belang van het verschil. Ze voorspelt ook niet of het verschil terugkomt. Vraag daarom altijd twee dingen: wat is de p-waarde en hoeveel dagen scheelt het?"
+          ],
+          "why": [
+            "De p-waarde gaat uit van “er is niets aan de hand” en kijkt hoe vreemd de gemeten uitkomst dan zou zijn. Hoe vreemder, hoe minder waarschijnlijk dat toeval alleen het verklaart.",
+            "Een kleine p-waarde zegt dat een verschil niet toevallig is, niet dat het groot is. Met veel data kan een klein verschil toch een kleine p-waarde geven."
+          ],
+          "simpler": [
+            "Denk aan iemand die zes keer achter elkaar kop gooit. Bij een eerlijke munt is dat zeldzaam. De p-waarde is de zeldzaamheid van wat je zag, aangenomen dat er niets bijzonders aan de hand is.",
+            "Denk aan een rookmelder die afgaat. Dat zegt dat er vermoedelijk iets is, niet hoe groot de brand is. De p-waarde zegt dat er een verschil is, niet hoe belangrijk het is."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "expert",
+          "title": "Wanneer haal je een expert erbij",
+          "teach": [
+            "Haal een statisticus of Black Belt (een Lean Six Sigma-expert) erbij als het besluit duur of onomkeerbaar is, het effect klein is tegen de weekschommeling, er weinig of scheve data zijn, of meer factoren elkaar beïnvloeden. Jij beslist dat. Een eenvoudig bewijs met een duidelijk patroon kun je zelf aan.",
+            "Vraag de expert: welke toets, waarom die, wat is de p-waarde en wat betekent het verschil in dagen? Dan houd je de regie en begrijp je wat je aan de fasepoort vertelt."
+          ],
+          "why": [
+            "Hoe duurder een fout, hoe zekerder je moet zijn. Bij een klein effect of weinig data is bewijs snel schijn, en daar kost een slecht besluit het meest.",
+            "Je hoeft niet te kunnen rekenen om de uitkomst te beoordelen. Met de juiste vragen controleer je de expert en blijf je verantwoordelijk."
+          ],
+          "simpler": [
+            "Denk aan een schutting die je zelf zet. Voor een brug laat je een constructeur rekenen. Hoe groter de gevolgen van een fout, hoe eerder je een expert vraagt.",
+            "Denk aan een klant die een advies van een accountant krijgt. Hij hoeft de berekening niet te maken, maar vraagt wel waarop het advies steunt en hoe zeker het is."
+          ],
+          "ask": [
+            "r3",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Acht weken lang noteert het team het aantal aanvragen per week, het aantal onvolledige en de wachttijd voor ontwerp. Aanvragen: 20, 22, 25, 25, 30, 32, 35, 38. Onvolledig: 4, 4, 5, 5, 6, 6, 7, 8. Wachttijd in dagen: 2,0, 2,2, 2,6, 2,8, 3,4, 3,7, 4,1, 4,5. Het team: “Hoe meer onvolledige formulieren, hoe langer de wachttijd. Verbeter de formulieren en de wachttijd gaat omlaag.”",
-        "ask": "Wat klopt er niet aan deze conclusie, en wat doe je?",
-        "reveal": "Het aandeel onvolledig is elke week ongeveer 20% (4 van 20, 5 van 25, 8 van 38 is 21%). Het aantal onvolledige formulieren stijgt dus mee met het volume, en de wachttijd ook: beide volgen de derde factor. Het verband laat niet zien dat onvolledige formulieren de wachttijd veroorzaken. Acht punten zijn bovendien weinig.\n\nJe toetst door aan en uit te zetten: vier weken een controle bij het formulier, met de voorspelling dat het aandeel onvolledig onder 10% komt en de wachttijd bij gelijk volume een halve dag zakt, daarna vier weken uit. Pas als het effect de schakelaar volgt, is de oorzaak aangetoond. Voor een duur besluit, zoals vaste mensen, vraag je een statisticus of Black Belt de proef te beoordelen."
-      },
       "said": "Wat je hoort in projecten: “De grafiek is duidelijk: het hangt samen, dus het is de oorzaak.”",
       "recall": [
         {
@@ -2070,6 +2375,49 @@ export default {
           ],
           "answer": "Een besluit voor drie vaste ontwerpers, op basis van twaalf weken met een klein effect",
           "why": "Een duur, onomkeerbaar besluit met een klein effect en weinig data vraagt om hulp. De andere drie zijn eenvoudig bewijs met een duidelijk patroon."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Twee grafieken lijken samen te stijgen, maar dat hoeft geen oorzaak te zijn. Wat kan het verband verklaren zonder dat het ene het andere veroorzaakt? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Een derde factor, zoals het volume, die beide laat stijgen",
+            "Een trendlijn die in de grafiek is getekend",
+            "Toeval, omdat er maar weinig punten zijn",
+            "Terugval naar het gemiddelde na een extreme week",
+            "Een gekozen periode waarin het toevallig goed uitkwam"
+          ],
+          "answers": [
+            "Een derde factor, zoals het volume, die beide laat stijgen",
+            "Toeval, omdat er maar weinig punten zijn",
+            "Terugval naar het gemiddelde na een extreme week",
+            "Een gekozen periode waarin het toevallig goed uitkwam"
+          ],
+          "why": "Een derde factor, toeval bij weinig punten, terugval naar het gemiddelde en een uitgekozen periode kunnen alle vier een verband geven zonder oorzaak. Een getekende lijn verandert de data niet."
+        },
+        {
+          "q": "Je gebruikt woorden uit dit onderwerp in een gesprek met een expert. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Derde factor",
+              "Iets wat twee dingen tegelijk laat stijgen, zoals drukte"
+            ],
+            [
+              "Terugval naar het gemiddelde",
+              "Na een extreme week volgt vaak een gewonere, ook zonder ingreep"
+            ],
+            [
+              "P-waarde",
+              "De kans op zo’n verschil als er niets aan de hand is"
+            ],
+            [
+              "Aan en uit zetten",
+              "De oorzaak met een voorspelling vooraf afwisselend toepassen"
+            ]
+          ],
+          "why": "Een derde factor duwt twee dingen tegelijk omhoog, en terugval naar het gemiddelde volgt op een extreme week. De p-waarde meet de kans bij toeval, en aan en uit zetten is de sterkste toets."
         }
       ],
       "situation": {
@@ -2127,18 +2475,92 @@ export default {
           "why": "Het bewijs hoort bij wat een fout kost en of je kunt terugdraaien. Gelijke of strengste standaard verspilt tijd bij de controle; zonder standaard wordt het besluit een mening."
         }
       ],
-      "teach": [
-        "Bij de fasepoort van Analyse past de bewijslast bij de kosten van het besluit. Een omkeerbare stap die weinig kost, zoals een controle bij het formulier, verdient een kleine proef met een voorspelling: een vergelijking en een run chart zijn genoeg. Een onomkeerbaar besluit, zoals drie vaste ontwerpers, vraagt meer: een proef met tijdelijke mensen, een tweede mening, soms een statisticus. In de les Handelen onder onzekerheid in de module Als je vastzit staat de logica van kleine, omkeerbare proeven.",
-        "Toon onzekerheid eerlijk. Zeg wat je weet (gemeten, met bron), hoe zeker je bent (“de rij verklaart de wachttijd in acht van tien weken”), wat je niet weet en wat je van mening zou doen veranderen. Een bereik is eerlijker dan een puntschatting. Zekerheid die je niet hebt, kost je geloofwaardigheid zodra een getal niet blijkt te kloppen; twijfel die je niet hebt, ook.",
-        "De mening van de best betaalde in de zaal (HiPPO, highest-paid person’s opinion) weegt vaak zwaarder dan de data. Vang dat op door de hypothesen en hun toetsen vooraf te laten vastleggen, door eerst de data te tonen en dan pas het oordeel te vragen, en door de HiPPO vooraf onder vier ogen te spreken. De linkerhelft van de A3 is het verhaal van Define tot Analyse: achtergrond, huidige situatie, doel en oorzaakanalyse; zie Het A3-rapport in Technisch probleemoplossen.",
-        "Wat moet de sponsor aan het eind van Analyse besluiten? Eén: welke oorzaken Improve gaat aanpakken. Twee: of scope en doel nog kloppen. Drie: welk geld en welke mensen Improve krijgt. Vier: wie de oorzaken buiten het project beheert. Vijf: gaan we door, in welke vorm, of stoppen we. Leg die vijf op één pagina voor, met je aanbeveling, en laat de sponsor tekenen."
+      "parts": [
+        {
+          "id": "burden",
+          "title": "Bewijs naar kosten van het besluit",
+          "teach": [
+            "Dezelfde analyse kan tot twee besluiten leiden: een controle bij het formulier (twee dagen werk, in een dag terug te draaien) en drie vaste ontwerpers (€ 285.000 per jaar). Bij de fasepoort past de bewijslast bij wat een fout kost. Bewijslast is hoeveel bewijs je nodig hebt voordat je mag besluiten.",
+            "Een omkeerbare stap die weinig kost, zoals de controle, verdient een kleine proef met een voorspelling: een vergelijking en een run chart zijn genoeg. Een onomkeerbaar besluit, zoals drie vaste ontwerpers, vraagt meer: een proef met tijdelijke mensen, een tweede mening, soms een statisticus."
+          ],
+          "why": [
+            "Bewijs kost tijd en geld. Voor een besluit dat je morgen kunt terugdraaien is veel bewijs verspilling, voor een besluit dat je niet kunt terugdraaien is weinig bewijs een gok.",
+            "Een fout in een omkeerbaar besluit herstel je met een dag werk. Een fout in een onomkeerbaar besluit kost een jaar salarissen."
+          ],
+          "simpler": [
+            "Denk aan een nieuwe jas kopen. Je past hem even en kunt hem terugbrengen, dus je hoeft niet lang te twijfelen. Een huis koop je niet zonder keuring, want dat draai je niet zomaar terug.",
+            "Denk aan een proefrit tegenover een aankoop. Een proefrit kost een uur en kan niets kapotmaken. Een auto kopen zonder proefrit is een besluit dat je niet kunt terugdraaien."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "trial",
+          "title": "Een proef met tijdelijke mensen",
+          "teach": [
+            "Voor een duur besluit is een proef de goedkope tussenstap. Stel dat een tijdelijke ontwerper € 80.000 per jaar kost. Een proef van vier weken met één tijdelijke kost dan 80.000 × 4/52, ongeveer € 6.200. Zet dat naast de € 80.000 per jaar van één vaste ontwerper: minder dan 8% van een jaar.",
+            "Je leert er twee dingen van: of het effect de bezetting volgt, en hoe groot het effect is. Pas als dat blijkt, vraag je de sponsor om de vaste mensen. Komt het effect niet, dan heb je een klein bedrag uitgegeven en een groot besluit voorkomen."
+          ],
+          "why": [
+            "Een proef kost een klein deel van een jaarsalaris. Zo koop je informatie voor een fractie van wat een verkeerd besluit zou kosten.",
+            "Een proef toont wat er gebeurt als er meer capaciteit is, en dat is precies de vraag achter het besluit. Daarmee wordt een aanname een meting."
+          ],
+          "simpler": [
+            "Denk aan huren voordat je koopt. Je woont een paar maanden in het huis en merkt of het bevalt. Het kost een klein deel van de koopsom en voorkomt dat je een verkeerde aankoop doet.",
+            "Denk aan een tijdelijke kok in een restaurant voor een seizoen. Merk je dat de gasten vaker terugkomen, dan neem je hem vast aan. Zo niet, dan heb je weinig verloren."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "title": "Onzekerheid eerlijk tonen",
+          "teach": [
+            "Zeg wat je weet (gemeten, met bron), hoe zeker je bent, wat je niet weet en wat je van mening zou doen veranderen. Een telling met de uitzondering werkt goed: “De rij verklaart de wachttijd in acht van tien weken; in twee weken niet, we weten nog niet waarom.”",
+            "Een bereik is eerlijker dan een puntschatting. Zekerheid die je niet hebt, kost je geloofwaardigheid zodra een getal niet blijkt te kloppen. Twijfel die je niet hebt, ook. Een schijnprecisie zoals “80% zekerheid” klinkt hard, maar is zelden gemeten."
+          ],
+          "why": [
+            "Een uitzondering die je zelf noemt, laat zien dat je de data hebt bekeken en niets verbergt. Vindt een toehoorder de uitzondering zelf, dan lijkt ze verzwegen.",
+            "Een precies getal wekt de indruk dat het gemeten is. Is het gegokt, dan breekt je geloofwaardigheid zodra iemand ernaar vraagt."
+          ],
+          "simpler": [
+            "Denk aan een weerbericht dat zegt: “Morgen is het droog, behalve rond de middag een bui in het oosten.” Daardoor vertrouw je het meer dan een bericht dat alleen zegt dat het morgen droog is.",
+            "Denk aan een dokter die zegt: “Dit werkt bij de meeste patiënten, maar niet bij iedereen.” Hij laat zien wat hij weet en wat niet. Dat is geloofwaardiger dan “dit werkt altijd”."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "hippo",
+          "title": "De HiPPO en de vijf besluiten",
+          "teach": [
+            "De mening van de best betaalde in de zaal (HiPPO, highest-paid person’s opinion) weegt vaak zwaarder dan de data. Vang dat op: laat de hypothesen en hun toetsen vooraf vastleggen, toon eerst de data en vraag dan pas het oordeel, en spreek de HiPPO vooraf onder vier ogen. Zijn ervaring is je beste hypothese, dus toets ze.",
+            "Wat moet de sponsor aan het eind van Analyse besluiten? Eén: welke oorzaken Improve gaat aanpakken. Twee: of scope en doel nog kloppen. Drie: welk geld en welke mensen Improve krijgt. Vier: wie de oorzaken buiten het project beheert. Vijf: doorgaan, in welke vorm, of stoppen. Leg die vijf op één pagina voor, met je aanbeveling. Op een A3 is dit de linkerhelft: het verhaal van Define tot Analyse."
+          ],
+          "why": [
+            "Mensen geven meer gewicht aan wie hoger in de organisatie staat. Een vooraf vastgelegde toets verplaatst de discussie van wie spreekt naar wat de data laten zien.",
+            "Vijf vaste besluiten maken de fasepoort kort en concreet. De sponsor weet wat hij tekent, en jij weet wat je nodig hebt."
+          ],
+          "simpler": [
+            "Denk aan een vergadering waar de directeur als eerste zegt wat hij denkt. De rest knikt. Laat je eerst de cijfers zien en vraag dan pas wat hij denkt, dan toetst hij zijn mening aan de cijfers in plaats van ze te overstemmen.",
+            "Denk aan een boodschappenbriefje voor je partner met vijf dingen die moeten. Het is kort, duidelijk en makkelijk af te vinken. Zo werkt ook de lijst met vijf besluiten voor de sponsor."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Je analyse geeft twee mogelijke besluiten. A: een verplichte tekening in het formulier, twee dagen werk, in een dag terug te draaien; bewijs: 22% tegen 50% te laat per kanaal en een kleine proef. B: drie vaste ontwerpers, 3 × € 95.000 = € 285.000 per jaar; bewijs: in acht van tien weken volgt de wachttijd de rij. Het hoofd van de eenheid zegt: “Het ligt aan de bezetting, dat weet ik al jaren. Neem drie mensen aan.”",
+            "ask": "Welke bewijslast vraag je voor elk besluit, en wat leg je de sponsor voor?",
+            "reveal": "A is licht, omkeerbaar en goedkoop: het bewijs is genoeg; je doet het als proef met een voorspelling en meet vier weken. B is duur en onomkeerbaar: acht van tien weken is sterk, maar niet zeker, en twee weken vielen erbuiten. Je stelt een proef voor van zes weken met twee tijdelijke ontwerpers: 2 × € 95.000 × 6/52 = € 21.923, ongeveer 8% van een jaar van de drie.\n\nTegenover het hoofd van de eenheid vooraf, onder vier ogen: “Uw ervaring is mijn beste hypothese; ik toets haar tegen data voor we vastleggen.” Op de pagina voor de fasepoort: aanbeveling A direct, B na de proef, en de vijf besluiten met de onzekerheid in woorden (“acht van tien weken, twee afwijkend”)."
+          },
+          "ask": [
+            "r2",
+            "c0",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Je analyse geeft twee mogelijke besluiten. A: een verplichte tekening in het formulier, twee dagen werk, in een dag terug te draaien; bewijs: 22% tegen 50% te laat per kanaal en een kleine proef. B: drie vaste ontwerpers, 3 × € 95.000 = € 285.000 per jaar; bewijs: in acht van tien weken volgt de wachttijd de rij. Het hoofd van de eenheid zegt: “Het ligt aan de bezetting, dat weet ik al jaren. Neem drie mensen aan.”",
-        "ask": "Welke bewijslast vraag je voor elk besluit, en wat leg je de sponsor voor?",
-        "reveal": "A is licht, omkeerbaar en goedkoop: het bewijs is genoeg; je doet het als proef met een voorspelling en meet vier weken. B is duur en onomkeerbaar: acht van tien weken is sterk, maar niet zeker, en twee weken vielen erbuiten. Je stelt een proef voor van zes weken met twee tijdelijke ontwerpers: 2 × € 95.000 × 6/52 = € 21.923, ongeveer 8% van een jaar van de drie.\n\nTegenover het hoofd van de eenheid vooraf, onder vier ogen: “Uw ervaring is mijn beste hypothese; ik toets haar tegen data voor we vastleggen.” Op de pagina voor de fasepoort: aanbeveling A direct, B na de proef, en de vijf besluiten met de onzekerheid in woorden (“acht van tien weken, twee afwijkend”)."
-      },
       "said": "Wat je hoort in projecten: “We hebben genoeg bewijs. Laten we nu beslissen.”",
       "recall": [
         {
@@ -2183,6 +2605,48 @@ export default {
           ],
           "answer": "“De rij verklaart de wachttijd in acht van tien weken; in twee weken niet, we weten nog niet waarom.”",
           "why": "Een telling met de uitzondering en wat je niet weet is eerlijk en toetsbaar. De stelligste zin verbergt twee weken, de vaagste zin is niet te gebruiken en “80% zekerheid” is een schijnprecisie."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Je bereidt de pagina voor de fasepoort van Analyse voor. Welke besluiten leg je de sponsor voor? Kies alle juiste antwoorden.",
+          "kind": "all",
+          "options": [
+            "Welke oorzaken Improve gaat aanpakken",
+            "Welk besluit over de oorzaken je zonder sponsor neemt",
+            "Welke fouten de sponsor in Define heeft gemaakt",
+            "Welk geld en welke mensen Improve krijgt",
+            "Doorgaan, in welke vorm, of stoppen"
+          ],
+          "answers": [
+            "Welke oorzaken Improve gaat aanpakken",
+            "Welk geld en welke mensen Improve krijgt",
+            "Doorgaan, in welke vorm, of stoppen"
+          ],
+          "why": "De sponsor besluit over de oorzaken, het geld en de mensen en doorgaan of stoppen. De uitvoering op de werkvloer hoort bij Improve en een schuldige zoeken past niet bij just culture."
+        },
+        {
+          "q": "Je gebruikt woorden uit de fasepoort met een nieuwe collega. Koppel elk begrip aan zijn omschrijving.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Bewijslast",
+              "Hoeveel bewijs je nodig hebt, naar wat een fout kost"
+            ],
+            [
+              "HiPPO",
+              "De mening van de best betaalde in de zaal"
+            ],
+            [
+              "Linkerhelft van de A3",
+              "Het verhaal van Define tot Analyse: situatie, doel, oorzaak"
+            ],
+            [
+              "Proef met voorspelling",
+              "Een kleine, omkeerbare stap met vooraf gezegd wat je verwacht"
+            ]
+          ],
+          "why": "Bewijslast hangt aan de kosten van een fout, en de HiPPO is de mening van de best betaalde. De linkerhelft van de A3 is het verhaal tot en met Analyse, en een proef met voorspelling is de kleine, omkeerbare stap."
         }
       ],
       "situation": {

@@ -415,7 +415,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "In DMAIC a cause in Analyse is a hypothesis for as long as data do not back it."
+        "quote": "In DMAIC, such a cause in Analyse is a hypothesis: a statement you can test, not an outcome."
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
@@ -438,7 +438,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Keep three lists: facts (measured, with source), theories (hypotheses with their test) and open questions (not yet known)."
+        "quote": "Keep three lists, on the wall or in the report."
       },
       "kind": "match",
       "q": "Match each statement to the list where it belongs.",
@@ -464,7 +464,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.hypothesis",
-        "quote": "Teams mix them up: a theory repeated three times in a meeting starts to look like a fact."
+        "quote": "a theory repeated three times in a meeting starts to look like a fact."
       },
       "q": "A colleague says for the third time in the meeting that the forms are the cause. What is the danger?",
       "options": [
@@ -500,7 +500,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "Take the median of the baseline, for instance 12 weeks with 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 and 7 late requests."
+        "quote": "The median is the middle number when you put them in order."
       },
       "kind": "order",
       "q": "Put the steps of a before-and-after on a run chart in the right order.",
@@ -518,7 +518,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.analyse.evidence",
-        "quote": "If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation."
+        "quote": "If the cloud rises from bottom left to top right and lies close around a line, there is a strong positive relation"
       },
       "q": "A scatter plot of 15 shifts shows the overtime hours against the number of errors. The dots rise from bottom left to top right, but in a wide cloud. What do you read?",
       "options": [
@@ -536,7 +536,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.traps",
-        "quote": "The strongest test is switching the cause on and off, with a prediction beforehand."
+        "quote": "The strongest test is to switch the cause on and off, with a prediction beforehand."
       },
       "kind": "best",
       "q": "A new intake form was switched on for three weeks, off for one and on again, with the prediction that returns would fall. Returns went from 20% to 12%, back to 19% in the week off and to 11% again, at equal volume. The form is cheap to change. What is the best conclusion?",
@@ -556,7 +556,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.analyse.traps",
-        "quote": "Two things can rise together because a third factor pushes both: in busy weeks there are more incomplete forms and a longer wait, both because of volume."
+        "quote": "Not necessarily: a third factor, the busyness, can push both up."
       },
       "q": "The number of complaints and the number of requests rise together. A colleague says that more requests therefore cause more complaints. Which question helps most?",
       "options": [
@@ -592,7 +592,7 @@ export default {
       "level": 4,
       "source": {
         "lesson": "pm.analyse.tollgate",
-        "quote": "Say what you know (measured, with source), how sure you are (“the queue explains the wait in eight of ten weeks”), what you do not know and what would change your mind."
+        "quote": "Say what you know (measured, with source), how sure you are, what you do not know and what would change your mind."
       },
       "q": "A pilot of the new intake form ran in one region only, and the returns fell in all six weeks. At the tollgate, which phrasing is best?",
       "options": [
