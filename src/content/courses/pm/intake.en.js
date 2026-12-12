@@ -27,7 +27,7 @@ export default {
             'So pull three layers apart. The symptom is what they see: orders are late. The problem is the cause underneath, the thing a project can really change. The goal is what should be measurably different once it’s solved.\n\nA project on the symptom fixes nothing. A project on the solution he picked may fix the wrong thing.',
           ],
           why: [
-            'A client only sees what he meets every day. The cause often sits elsewhere in the process, out of his sight, so his first words point at the most visible part.',
+            'A client only sees what they meet every day. The cause often sits elsewhere in the process, out of their sight, so their first words point at the most visible part.',
             'A symptom goes away for a while when you tinker with it, but the cause keeps making it again. Only a goal in numbers shows later whether something really changed.',
           ],
           simpler: [
@@ -43,7 +43,7 @@ export default {
             'Questions that get underneath: “How do you notice it?”, “Since when?”, “What have you already tried?”\n\nThen ask for one recent case: “Walk me through that late order of last Tuesday.” A concrete case shows the real mechanism; a general picture mostly gives their opinion.',
           ],
           why: [
-            'An opinion is a summary someone already made in his head, with all the details taken out. A concrete case forces him to tell step by step what happened, and the cause sits in those steps.',
+            'An opinion is a summary someone already made in their head, with all the details taken out. A concrete case forces them to tell step by step what happened, and the cause sits in those steps.',
           ],
           simpler: [
             'Think of a mechanic who asks what is wrong with your car. “It acts strange” does not help him. “Yesterday, when pulling away, I heard a tick” does. A case gives details where an opinion only gives an impression.',
@@ -58,7 +58,7 @@ export default {
           id: 'cost',
           title: 'What does doing nothing cost?',
           teach: [
-            'Then size the problem: “What does it cost you per week?” and “What happens if nothing changes for a year?” The answer is the cost of inaction: what it costs the client if he leaves the problem alone.\n\nThat tells you whether a project is worth it. Ask the sponsor, the manager who pays for the project and decides on it.',
+            'Then size the problem: “What does it cost you per week?” and “What happens if nothing changes for a year?” The answer is the cost of inaction: what it costs the client if they leave the problem alone.\n\nThat tells you whether a project is worth it. Ask the sponsor, the manager who pays for the project and decides on it.',
           ],
           why: [
             'A project costs time and money. Only when you know what doing nothing costs can you set the two side by side. Without that number the problem stays a feeling that every department sizes differently.',
@@ -89,11 +89,11 @@ export default {
           id: 'people',
           title: 'Their solution, your question',
           teach: [
-            'The people side: whoever asks often has his name tied to that solution. Do not push back. Say: “Such a planning tool may well be part of the solution. To be sure it delivers something: may I first see where the delay comes from?”',
+            'The people side: whoever asks often has their name tied to that solution. Do not push back. Say: “Such a planning tool may well be part of the solution. To be sure it delivers something: may I first see where the delay comes from?”',
             'Resistance sounds like “we already analysed that”. Answer: “Good, then this will be quick. Can you show me?” If they cannot show it, you also know something.\n\nIn DMAIC, the fixed five steps of an improvement project (Define, Measure, Analyse, Improve, Control), this is the first step: Define. You pin down the problem before you measure.',
           ],
           why: [
-            'Someone who chose a solution has put energy, and sometimes his reputation, into it. If you push back, he defends his choice instead of thinking.',
+            'Someone who chose a solution has put energy, and sometimes their reputation, into it. If you push back, they defend their choice instead of thinking.',
             'A question to see something is an invitation, not an attack. If there is an analysis, you save work. If there is none, the client notices himself, without you saying it.',
           ],
           simpler: [
@@ -110,8 +110,8 @@ export default {
             'If you do not know the technology yet, say so: “I do not know your process yet, so I will ask some naive questions.” Write down their words literally; you will use them in the goal sentence later.',
           ],
           why: [
-            'A hunch you are allowed to test does not cost the client his face. You take his idea seriously and let the data decide, so nobody has to win.',
-            'Literal words are the client’s own. A goal sentence in his language he recognises as his, and then he backs it sooner than a sentence in your jargon.',
+            'A hunch you are allowed to test does not cost the client their face. You take their idea seriously and let the data decide, so nobody has to win.',
+            'Literal words are the client’s own. A goal sentence in their language they recognise as theirs, and then they back it sooner than a sentence in your jargon.',
           ],
           simpler: [
             'Think of a scientist with an idea. He does not shout that it is true, he sets up an experiment. If it holds, good. If not, he learned something. The client’s plan may be such an idea.',
@@ -264,11 +264,11 @@ export default {
             'Say that shape at the start: “Today I mainly want to listen and end with a concrete next step. Is that okay?” It calms things. The client knows what is coming and that you are not there to sell.',
           ],
           why: [
-            'A talk without a shape fills up with the client’s first worry. A fixed split gives his story room and leaves time at the end for an agreement.',
-            'People get tense from unknown behaviour. If you say up front what will happen, the client does not have to guess and can focus on his story.',
+            'A talk without a shape fills up with the client’s first worry. A fixed split gives their story room and leaves time at the end for an agreement.',
+            'People get tense from unknown behaviour. If you say up front what will happen, the client does not have to guess and can focus on their story.',
           ],
           simpler: [
-            'Think of a dinner with a reservation. First order, then eat, then pay. Without an order you are still reading the menu late in the evening. A fixed shape makes the story and the agreement both fit.',
+            'Think of a team meeting with an agenda. Without one, the first topic eats the whole slot and the decisions never get made. With a fixed shape, the discussion and the agreement both fit.',
             'Think of a guide who says at the entrance: first through the hall, then upstairs, and soon we are outside again. Nobody has to guess. Everyone can enjoy the tour.',
           ],
           ask: ['r4'],
@@ -282,7 +282,7 @@ export default {
           ],
           why: [
             'Listening goes wrong by itself when you are also thinking about your next question. A list of separate moves gives you something to watch, so your attention stays with the client.',
-            'After an answer the client often fills a silence himself with something he first did not want to say. So you are not waiting for nothing: you give him room to say the most important thing.',
+            'After an answer the client often fills a silence themselves with something they first did not want to say. So you are not waiting for nothing: you give them room to say the most important thing.',
           ],
           simpler: [
             'Think of a pilot with a checklist. He knows the plane, but the list makes sure he forgets nothing when it is busy. MORE PIES is such a list for listening: eight things to watch, so you do not get lost in your own head.',
@@ -298,12 +298,12 @@ export default {
             'Aim for 70 to 80% of the talking time for the client. If you notice you have talked for two minutes straight, stop and ask a question. Juniors often fill silences out of nerves; the most important sentence often comes just after the silence.',
           ],
           why: [
-            'A summary gives the client something concrete to react to. That is less work than starting from zero, and a mistake jumps out at him because he knows his own story.',
+            'A summary gives the client something concrete to react to. That is less work than starting from zero, and a mistake jumps out at them because they know their own story.',
             'Silences feel awkward, so a beginner talks them away. But the client keeps thinking in that silence and often says the sentence that matters afterwards. If you keep talking, that thinking stops.',
           ],
           simpler: [
             'Think of drawing a map for someone who knows the way. He sees at once what is wrong and says: no, the bridge is there. That is easier than asking him to draw a map from memory himself. A summary works like that.',
-            'Think of a child who has just done something. If you stay quiet a moment, it often tells you why by itself. If you question at once, you get a short answer. A client is no different: the silence lets him go on.',
+            'Think of a child who has just done something. If you stay quiet a moment, it often tells you why by itself. If you question at once, you get a short answer. A client is no different: the silence lets them go on.',
           ],
           example: {
             kind: 'worked',
@@ -319,8 +319,8 @@ export default {
             'Often a previous consultant left a nice slide deck and nothing changed. Let them tell that story; then you know what not to repeat. Experts differ on notes on a laptop; a paper notebook feels less like an interrogation.',
           ],
           why: [
-            'Someone who was asked before and then saw nothing change expects it to go that way again. His short answers protect him from another disappointment.',
-            'A client who can get his story about the last project off his chest feels heard. After that he no longer has to defend himself, and you can work on what is needed now.',
+            'Someone who was asked before and then saw nothing change expects it to go that way again. Their short answers protect them from another disappointment.',
+            'A client who can get their story about the last project off their chest feels heard. After that they no longer have to defend themselves, and you can work on what is needed now.',
           ],
           simpler: [
             'Think of someone who has filled in a survey three times and saw nothing happen. The fourth time he gives short answers. That is not unwillingness but expectation: nothing is going to change anyway. Name that lightly.',
@@ -512,7 +512,7 @@ export default {
           ],
           simpler: [
             'Think of a doctor who writes in the file: stomach ache from too much coffee. The outcome is already invented, and the next doctor only looks at coffee. If he writes only: stomach ache since Monday, everything stays open.',
-            'Think of a shopping note with at the top what must be on the table today. First the goal, then the menu. The Toyota sheet helps like that: first know what goes wrong, only then think about why.',
+            'Think of a repair form with a box at the top for what is broken and a box lower down for why. You fill in the first before the second, so you cannot slip in a diagnosis nobody has checked. The Toyota sheet is ordered the same way.',
           ],
           ask: ['r0'],
         },
@@ -712,7 +712,7 @@ export default {
           title: 'A hunch you can test',
           teach: [
             'Say you suspect most downtime on line 3 comes from waiting for material. That is a hypothesis: a hunch about the cause that you can test with data. You start early, right after the intake, and let the data decide.',
-            'Why not investigate everything first? Investigating everything without direction takes months and produces a pile of data without a conclusion. Many consultancies work this way; Ethan Rasiel describes it in The McKinsey Way. The hypotheses you write now, you test in the Analyse phase, the A of DMAIC.',
+            'Why not investigate everything first? Investigating everything without direction takes months and produces a pile of data without a conclusion. Many consultancies instead start from a hypothesis; Ethan Rasiel describes this in The McKinsey Way. The hypotheses you write now, you test in the Analyse phase, the A of DMAIC.',
           ],
           why: [
             'Data without a question says nothing: you do not know which figures to fetch. A hunch gives direction, and you can also prove it wrong, so you always learn from it.',
@@ -748,7 +748,7 @@ export default {
             'Then choose the branches that can yield the most. Often most of the loss sits in a few branches; that is called the Pareto principle (the 80/20 rule of thumb, a pattern that often holds but is no law). Add up the two biggest branches and divide by the total loss: that shows what percentage those two cover.',
           ],
           why: [
-            'Loss is rarely spread evenly. Every big process has a few weak spots that do a lot of damage, and many small causes add up to little. So it pays to take the big ones first.',
+            'Loss is rarely spread evenly. Most big processes have a few weak spots that do a lot of damage, while the many small causes add up to little. So it pays to take the big ones first.',
           ],
           simpler: [
             'Think of your energy bill: a few items account for most of it. You save fastest by looking at the biggest items first, not at the small amounts. With the branches of a tree it works the same.',
@@ -786,7 +786,7 @@ export default {
             'A sharp question for yourself after week one: “Which hypothesis have I already dropped?” If the answer is none, perhaps you are not looking honestly.',
           ],
           why: [
-            'Your brain looks for confirmation by itself, because that feels nicer than being proved wrong. What you write down in advance is fixed, so later you cannot lie to yourself about what counted as disproof.',
+            'People tend to look for what confirms their hunch and skip what contradicts it. What you write down in advance is fixed, so later you cannot bend what counted as disproof.',
             'In real research some ideas die. If nothing has fallen after a week, nothing had the chance to be disproved.',
           ],
           simpler: [
@@ -949,12 +949,12 @@ export default {
             'High on both: involve weekly. High influence, low interest: keep satisfied, with short updates in their terms. Low influence, high interest: keep informed and let them take part, they know the details. Low on both: keep an eye on them.\n\nDraw it on paper in a quarter of an hour after the intake and update it every month.',
           ],
           why: [
-            'You have little time and attention and cannot give everyone the same. Two questions, what someone can do and how hard it hits him, sort people fast on what they need from you.',
+            'You have little time and attention and cannot give everyone the same. Two questions, what someone can do and how hard it hits them, sort people fast on what they need from you.',
             'Whoever can do a lot and has little to win does not want surprises. Whoever has a lot to win and can do little needs explanation and a voice. That is why the approach differs per box.',
           ],
           simpler: [
             'Think of a school. The head can decide a lot, but the playground barely touches him. The caretaker decides little, but the playground touches him every day. With the first you talk briefly and often, with the second about the details.',
-            'Think of how you divide your time over friends. Someone who needs a lot from you, you call often. Another you let hear from you now and then. The map does the same: whom you talk to when depends on what he can do and what it does to him.',
+            'Think of a street party. The council that can stop it gets a short, polite note. The neighbours who will hear the music get the details and are asked for ideas. People across town need nothing. The map sorts people the same way.',
           ],
           pictures: [
             {
@@ -976,11 +976,11 @@ export default {
             'Check early whether the works council (OR) must be involved. Under the Works Councils Act the OR has a right of consent on a change of working hours, such as shift rosters: without its yes the decision may not go ahead. Skip that and a project can stall for months. Ask HR.',
           ],
           why: [
-            'People with power rarely show out loud that they doubt. A direct question lets them name the person they otherwise keep to themselves, and the smile gives away that the question hit home.',
+            'Doubt about a project is often kept quiet, because saying it out loud feels like an attack. A direct question about who could hold it back turns naming someone into an answer, not a complaint.',
             'A decision without the OR’s yes can be reversed, and that often shows only when it has already been carried out. Then you start again, with an OR that feels bypassed.',
           ],
           simpler: [
-            'Think of a host who asks who is allergic to nuts. Whoever does not say it out loud now only has to name someone. A direct question is easier to answer than waiting until someone tells you.',
+            'Think of a host who asks every guest: any allergies I should know about? Guests rarely mention them unprompted, but a direct question makes answering easy. The question about who could hold the project back works the same way.',
             'Think of a neighbour who has to sign for a new fence: without his signature it is not allowed. If you ask only once the planks are up, everything has to come down. The OR’s yes works the same way.',
           ],
           ask: ['r3'],
@@ -994,11 +994,11 @@ export default {
           ],
           why: [
             'Whoever says no gets a fight and loses something. Whoever says “interesting” or has no time keeps the peace and holds the project back without anyone being to blame.',
-            'Whoever is reported over his head feels overruled and starts to resist. By asking first you give him a chance to steer, and then escalating is rarely needed.',
+            'Whoever is reported over their head feels overruled and starts to resist. By asking first you give them a chance to steer, and then escalating is rarely needed.',
           ],
           simpler: [
             'Think of a colleague who says “let us talk about it later” and never comes back. He never says no, but nothing happens either. That is what resistance sounds like: friendly, postponing and hard to pin down.',
-            'Think of a child who will not eat. If the parent goes straight to the big boss, the child turns stubborn. If he first asks what is wrong with the food, a solution often turns up. Talk first, seek help after.',
+            'Think of a neighbour whose tree blocks your light. If you go to the council first, they feel betrayed and dig in. If you first ask over coffee what they would accept, a solution often turns up. Talk first, seek help after.',
           ],
           ask: ['r2'],
         },
@@ -1010,7 +1010,7 @@ export default {
             'Experts differ on whether to show the map to the client. Many keep a neutral version for the team and their own notes private: “little support” on a slide someone sees does damage. A sharp question to the sponsor: “Whose support do we need that we do not have yet?”',
           ],
           why: [
-            'An org chart shows who is formally above whom, not who trusts whom. People ask advice from whoever knows and whom they like, and those are rarely the bosses.',
+            'An org chart shows who is formally above whom, not who trusts whom. People ask advice from whoever knows and whom they trust, and that is not always the boss.',
             'A judgement about people on paper can reach them, and then the trust is gone. With a neutral version you can work without anyone feeling labelled as an obstacle.',
           ],
           simpler: [
@@ -1179,11 +1179,11 @@ export default {
           id: 'kickoff',
           title: 'The kick-off and trust',
           teach: [
-            'The kick-off is the meeting that officially starts the project: goal, scope (what is and is not part of the project), roles, first steps. Keep it short, about an hour, and let the sponsor say in his own words why it matters.',
+            'The kick-off is the meeting that officially starts the project: goal, scope (what is and is not part of the project), roles, first steps. Keep it short, about an hour, and let the sponsor say in their own words why it matters.',
             'Trust comes after that, from doing what you say. Write down every commitment, however small (“I will check that with IT”), and come back to it within a week, even if the answer is “no, and this is why”.',
           ],
           why: [
-            'The team believes the sponsor because he decides and pays. If he says himself why the project matters, that is stronger than what you tell them. A short meeting keeps that message sharp.',
+            'The team believes the sponsor because they decide and pay. If the sponsor says why the project matters themselves, that is stronger than what you tell them. A short meeting keeps that message sharp.',
             'Trust grows from a long row of small promises that were kept. One forgotten commitment is enough to make it wobble, because the other does not know what else you forget.',
           ],
           simpler: [
@@ -1402,8 +1402,8 @@ export default {
             'Then you ask the sponsor the same: “What do you want from me? How do you want me to work with you?” That way it is not an order but an agreement. Make your wants concrete in hours of the client: people times hours per week times weeks, plus separate meetings.',
           ],
           why: [
-            'A client who only places an order does not feel he owns the result. When you both say what you need and offer, there is an agreement both sides stand behind.',
-            'Only your wants sound like demands. If you also ask what he wants, you depend on each other, and people keep to an agreement they helped build.',
+            'A client who only places an order does not feel they own the result. When you both say what you need and offer, there is an agreement both sides stand behind.',
+            'Only your wants sound like demands. If you also ask what they want, you depend on each other, and people keep to an agreement they helped build.',
           ],
           simpler: [
             'Think of two people moving house together. One says: I carry the boxes and you drive the van. That is an agreement. If one says: you do everything, it is an order.',
@@ -1415,16 +1415,16 @@ export default {
           id: 'half',
           title: 'Fifty-fifty responsibility',
           teach: [
-            'Block holds that responsibility is fifty-fifty: the client owns his organisation and the change, the consultant owns his part of the work. If a consultant takes everything on himself, nothing changes once he leaves.',
+            'Block holds that responsibility is fifty-fifty: the client owns their organisation and the change, the consultant owns their part of the work. If a consultant takes everything on themselves, nothing changes once they leave.',
             'Say it out loud: “I can analyse and guide, but your people make the change. That is why I ask for their time.” A sponsor who does not want that tells you something important about the project.',
           ],
           why: [
-            'Change only stays when the people who work with it every day carry it themselves. A consultant is temporary, so what he does alone falls away once he leaves.',
+            'Change only stays when the people who work with it every day carry it themselves. A consultant is temporary, so what they do alone falls away once they leave.',
             'People’s time is what a client really pays. Whoever will not give it says this project is not that important, and you would rather know that in week one than in week six.',
           ],
           simpler: [
             'Think of a personal trainer. He can write your schedule and give instructions, but he cannot do the exercises for you. Once he is gone, only what you did yourself remains.',
-            'Think of someone who says the house must be tidied but will not help. Then it is mostly your wish, not his problem. If a sponsor refuses time from his people, that shows how important he really finds the project.',
+            'Think of someone who says the house must be tidied but will not help. Then it is mostly your wish, not his problem. If a sponsor refuses time from their people, that shows how important they really find the project.',
           ],
           example: {
             kind: 'faded',
@@ -1455,11 +1455,11 @@ export default {
           id: 'limits',
           title: 'Who contracts, and the regret question',
           teach: [
-            'Where experts disagree: in large firms a partner (the most senior adviser of the firm) arranges the contract, and a junior “just does the work”. Block would say every consultant contracts with his own contact, even inside a larger contract.',
+            'Where experts disagree: in large firms a partner (the most senior adviser of the firm) arranges the contract, and a junior “just does the work”. Block would say every consultant contracts with their own contact, even inside a larger contract.',
             'A middle road: discuss your wants and offers with your own manager and with your daily contact. A sharp question at the end of the contracting meeting: “What would make you regret this agreement in three months?”',
           ],
           why: [
-            'The partner knows the sponsor, the junior knows the work and the people. If only the partner agrees, nobody who does the work knows what was promised and he feels no commitment to it.',
+            'The partner knows the sponsor, the junior knows the work and the people. If only the partner agrees, nobody who does the work knows what was promised, and the person doing it feels no commitment to it.',
             'A question about regret brings up a quiet worry nobody would name at signing. Then you can discuss it now instead of in month three.',
           ],
           simpler: [
@@ -1637,7 +1637,7 @@ export default {
             'A colleague you have worked with for years, you believe sooner than a message from above. He has seen what works and what does not, and his judgement carries further than a presentation.',
           ],
           simpler: [
-            'Think of an office where the printer breaks down. Nobody walks to the team leader, everyone to the colleague who always fixes it. Whoever wants to know the real routes asks: whom do you go to when something does not work?',
+            'Think of a village where everyone knows the mayor, but people go to the baker for advice. Ask where people really go when something is wrong, and you find the baker.',
             'Think of a friend’s review of a restaurant. You believe him sooner than an advert. In a factory it works that way: an experienced colleague who thinks along convinces more than a management presentation.',
           ],
           ask: ['r2'],
@@ -1673,7 +1673,7 @@ export default {
             'Then set up the first joint moment, for example a gemba walk (going to look together on the floor) and a talk about the figures. If everyone sees the same problem, agreeing on the approach gets much easier.',
           ],
           why: [
-            'In a group someone chooses his words for the audience. One to one he can say his real worry. And whoever already knows his standpoint can defend or adjust it in the meeting, prepared.',
+            'In a group someone chooses their words for the audience. One to one they can say their real worry. And whoever already knows their standpoint can defend or adjust it in the meeting, prepared.',
             'People who see the same problem with their own eyes do not have to convince each other of it. Then the talk is about what to do, instead of about who is right.',
           ],
           simpler: [
@@ -1687,11 +1687,11 @@ export default {
           title: 'Criticism and the key question',
           teach: [
             'Where experts disagree: some find building a coalition political fuss and want to let the content speak. Others say good content without support almost never lands. Kotter’s step model is also criticised as too linear; in practice you run through the steps in a jumble.',
-            'Sharp question to the sponsor: “If you are away for three months, who keeps this upright?” If he knows no name, there is no coalition yet.',
+            'Sharp question to the sponsor: “If you are away for three months, who keeps this upright?” If they know no name, there is no coalition yet.',
           ],
           why: [
             'Content convinces whoever reads it, but people also decide on trust and on what their colleagues do. That is why a good plan without support often does not land, even if nobody is against it.',
-            'A sponsor who leaves takes his authority with him. What stays standing is what others carry themselves. Being able to name someone means that someone else already does so.',
+            'A sponsor who leaves takes their authority with them. What stays standing is what others carry themselves. If the sponsor can name a person who carries it, the change no longer hangs on the sponsor alone.',
           ],
           simpler: [
             'Think of a good new rule that nobody in the team supports. It is logical, but nobody follows it. Only when a few respected colleagues use it do the others follow. That is why support counts next to content.',
@@ -1851,7 +1851,7 @@ export default {
             'If the data is not there, two weeks of measuring is your first deliverable (what you hand over). Just say: “I do not know the current number yet. Let us measure first.” Two weeks catches a normal weekly pattern; a seasonal business sometimes needs longer.',
           ],
           why: [
-            'An estimate belongs to whoever makes it. A measured starting number belongs to nobody and so cannot be disputed. Only then can you point at a difference and say the project caused it.',
+            'An estimate belongs to whoever makes it. A measured starting number belongs to nobody, so it is much harder to dispute. Only then can you show how far the number moved.',
             'A week has a rhythm: Monday differs from Friday. If you measure only a few days, you see part of that rhythm, and your starting number is wrong for the whole week.',
           ],
           simpler: [
@@ -1869,7 +1869,7 @@ export default {
           ],
           why: [
             'What you do not write down, people assume belongs. A boundary you draw beforehand costs a conversation; a boundary you must draw afterwards costs a fight.',
-            'A list everyone has seen belongs to everyone. If you point at it, you are not leaning on your own opinion but on an agreement the other person accepted himself.',
+            'A list everyone has seen belongs to everyone. If you point at it, you are not leaning on your own opinion but on an agreement the other person accepted themselves.',
           ],
           simpler: [
             'Think of a job to paint the kitchen. If you do not state that the hallway is excluded, the painter will soon stand in the hallway with his brush. A list of what falls outside the job prevents that.',
@@ -1885,8 +1885,8 @@ export default {
             'Do not just say no. Say: “Good idea. It is outside the scope now, so either we trade it for something, or the sponsor adds time.” A sharp question when someone adds work: “What do we drop to make room?”',
           ],
           why: [
-            'Each request is reasonable, so nobody feels he asks too much. The costs only show when you add them up, and by then money and time are already spent.',
-            'A no makes an opponent, a trade makes a choice. If extra work costs something, the one asking must choose what it is worth to him.',
+            'Each request is reasonable, so nobody feels they ask too much. The costs only show when you add them up, and by then money and time are already spent.',
+            'A no makes an opponent, a trade makes a choice. If extra work costs something, the one asking must choose what it is worth to them.',
           ],
           simpler: [
             'Think of a renovation where you keep adding one small thing: the skirting too, that socket too. Each request is small, but at the end the bill is far above what was agreed.',
@@ -2097,7 +2097,7 @@ export default {
             'An agreement must stay fixed, otherwise nobody can build on it. A learning story changes every week. That is why they are two things, unless the A3 also holds the agreements.',
           ],
           simpler: [
-            'Think of a map of a city on one large sheet. You see everything at once, the route and the main points, without turning pages. An A3 does that for a problem: from the situation to the measures on one sheet.',
+            'Think of the one-page plan at the foot of a hospital bed: complaint, findings, treatment and follow-up in one view. Anyone who walks past sees the whole story. An A3 does that for a problem.',
             'Think of a rental contract and a diary about living there. The contract is fixed, the diary grows every day. The charter is the contract, the A3 the diary. Sometimes the diary also holds the main agreements.',
           ],
           ask: ['r5'],
@@ -2124,11 +2124,11 @@ export default {
           title: 'Is the charter carried?',
           teach: [
             'Where experts disagree: in agile environments (working in short cycles of a few weeks, sprints) some find a charter too rigid; they work with a short vision document and adjust the scope per sprint. Others say that agile projects also need a clear goal and a sponsor.',
-            'A common mistake: writing the charter without the process owner. Sharp test: have the process owner retell the charter in his own words. If he cannot, it is not clear or not carried.',
+            'A common mistake: writing the charter without the process owner. Sharp test: have the process owner retell the charter in their own words. If they cannot, it is not clear or not carried.',
           ],
           why: [
             'In short cycles the work changes often, and a fixed document soon gets older than the plans. But without a goal and a sponsor the team does not know what it works for.',
-            'Whoever can retell something in his own words has understood it and made his own picture of it. If he cannot, it was read or signed but never really shared.',
+            'Whoever can retell something in their own words has understood it and made their own picture of it. If they cannot, it was read or signed but never really shared.',
           ],
           simpler: [
             'Think of a cook who changes his menu every week. A fixed menu is then too rigid, but a cook with no dish and no guest does not know what he cooks. Flexible work also needs a goal and a client.',
@@ -2175,9 +2175,9 @@ export default {
             'Have the sponsor sign and date it',
             'Put it in the client’s project management system for everyone involved',
             'Describe the tasks in it down to the day',
-            'Have the process owner retell it in his own words',
+            'Have the process owner retell it in their own words',
           ],
-          answer: 'Have the process owner retell it in his own words',
+          answer: 'Have the process owner retell it in their own words',
           close: 'Have the sponsor sign and date it',
           why: 'If the process owner can retell it, it is clear and carried. A signature wins if the question is whether the project is formally authorised, but it does not show that the people who must live with it understand it.',
         },
@@ -2308,15 +2308,15 @@ export default {
           title: 'Making the customer need measurable',
           teach: [
             'Each output has a customer requirement: what the customer needs from that output, preferably measurable. “Order confirmation within 24 hours, with a delivery date we keep.” Customer requirements show what “good” is, and so what the project must steer on.',
-            'In Six Sigma a critical customer requirement is called a CTQ (critical to quality). Ask the customer himself: what the department thinks the customer wants is often something else.',
+            'In Six Sigma a critical customer requirement is called a CTQ (critical to quality). Ask the customer directly: what the department thinks the customer wants is often something else.',
           ],
           why: [
             'Without a customer requirement “good” is an opinion of the department. With a measurable requirement you can see whether a step is good and where the project must adjust.',
-            'Whoever works with customers a lot thinks he knows what they want and bases it on the last complaint. Only the customer knows what he really needs, and that often differs from what the department thinks.',
+            'People who work with customers a lot tend to rely on the last complaint they heard. Only the customer knows what they need, and that often differs from what the department thinks.',
           ],
           simpler: [
             'Think of a restaurant that says: our guests want a big menu. But the guests actually want the food to arrive on time. Only when you ask what they need do you know what to steer on.',
-            'Think of a baker who thinks his customers want cheap bread, while they mostly want it fresh. The only reliable answer comes from the customer himself, not from the team in the shop.',
+            'Think of a baker who thinks his customers want cheap bread, while they mostly want it fresh. The only reliable answer comes from the customer directly, not from the team in the shop.',
           ],
           ask: ['r2'],
         },
@@ -2329,7 +2329,7 @@ export default {
           ],
           why: [
             'Within a department everyone knows the habits. At a handover everyone must assume what the other does, and nobody feels responsible for the piece in between.',
-            'Waiting time arises between steps, not inside them. So whoever wants to know where work lies still measures at the transition where it changes hands.',
+            'Much of the waiting time arises between steps, not inside them. So whoever wants to know where work lies still measures at the transition where it changes hands.',
           ],
           simpler: [
             'Think of the baton in a relay race. Most mistakes happen not while running but at the handover. Work is the same: at the handover between departments the baton drops most often.',
@@ -2378,7 +2378,7 @@ export default {
             'Drop the P and draw a value stream map straight away, with times per step',
           ],
           answer: 'Back to 4 to 7 main steps; the aim is to agree the boundaries, not to draw the process',
-          why: 'A SIPOC with twenty steps is a common mistake: the aim is to agree where the process starts and ends. The detailed map with times you make later, in Measure.',
+          why: 'A SIPOC with far too many steps is a common mistake: the aim is to agree where the process starts and ends. The detailed map with times you make later, in Measure.',
         },
         {
           q: 'At a grid operator work sits for days, but nobody knows where exactly. Which first measurement point does the SIPOC point to?',
@@ -2394,12 +2394,12 @@ export default {
         {
           q: 'The department thinks customers mainly want a low price. How do you establish the customer requirement in the SIPOC?',
           options: [
-            'Ask the customer himself what he needs from the output, preferably measurable',
+            'Ask the customer directly what they need from the output, preferably measurable',
             'Let the department write it down, because it knows the customer best',
             'Read the complaints register and derive the requirement from it',
             'Take over the sponsor’s requirement as the customer’s requirement',
           ],
-          answer: 'Ask the customer himself what he needs from the output, preferably measurable',
+          answer: 'Ask the customer directly what they need from the output, preferably measurable',
           why: 'What the department thinks the customer wants is often something other than what the customer needs. A customer requirement shows what good is and so what the project must steer on; ask the customer.',
         },
         {
@@ -2530,8 +2530,8 @@ export default {
             'Give three things with each decision: what we know, what the next step costs, and what it yields. That way the sponsor decides on facts, not on enthusiasm. In DMAIC these are the tollgates: the sponsor approves Define, Measure, Analyse, Improve and Control one by one.',
           ],
           why: [
-            'Without a decision work carries on at the team’s pace, not at what the sponsor wants. An explicit decision forces him to choose again and stops money from flowing out of habit.',
-            'A sponsor who is enthusiastic says yes quickly. Three fixed questions, what do we know, what does it cost, what does it yield, force him to look at the evidence instead of the mood.',
+            'Without a decision work carries on at the team’s pace, not at what the sponsor wants. An explicit decision forces them to choose again and stops money from flowing out of habit.',
+            'A sponsor who is enthusiastic says yes quickly. Three fixed questions, what do we know, what does it cost, what does it yield, force them to look at the evidence instead of the mood.',
           ],
           simpler: [
             'Think of a gardener who asks: shall I go on with the second border? You look at the result and your wallet and choose. Without that question he digs on until the whole garden is turned over. A go/no-go is that question.',
@@ -2543,11 +2543,11 @@ export default {
           id: 'tolerance',
           title: 'Tolerance: room within a phase',
           teach: [
-            'Within a phase you work with tolerance: how much time or money may deviate before you must escalate. PRINCE2 calls this managing by exception: the steering group gives the project manager, say, 10% room on the budget. Within that room he steers himself; if he sees he will go outside, he reports it at once.',
+            'Within a phase you work with tolerance: how much time or money may deviate before you must escalate. PRINCE2 calls this managing by exception: the steering group gives the project manager, say, 10% room on the budget. Within that room they steer themselves; if they see they will go outside, they report it at once.',
             'That gives calm: the sponsor need not decide on every small deviation, and you know exactly when to call. Work out the upper limit as budget times 1.10. The room you still have is that upper limit minus the forecast.',
           ],
           why: [
-            'Deciding costs the sponsor time and attention. By agreeing a margin beforehand he leaves small deviations to the project manager and saves his attention for the big ones.',
+            'Deciding costs the sponsor time and attention. By agreeing a margin beforehand the sponsor leaves small deviations to the project manager and saves their attention for the big ones.',
             'A margin fixed beforehand makes reporting objective: you need not doubt whether something is big enough to report, the limit says so.',
           ],
           simpler: [
@@ -2727,7 +2727,7 @@ export default {
             'As a junior you do not make it alone, but you must understand the sum: every sponsor asks “What does it yield?”, preferably in euros. The business case belongs to Define, the first step of DMAIC. At the Analyse tollgate, the moment you decide whether you may continue, you recalculate it, now that the cause is known.',
           ],
           why: [
-            'A sponsor decides with money. A table with costs, benefits and certainty lets him compare at a glance, without reading a report.',
+            'A sponsor decides with money. A table with costs, benefits and certainty lets them compare at a glance, without reading a report.',
             'In Define you still know little about the cause, so the first sum is an estimate. Once the cause is known, you can calculate more precisely.',
           ],
           simpler: [
@@ -2962,11 +2962,11 @@ export default {
           q: 'After an intake at a dairy plant you write a proposal. How do you open the first page?',
           options: [
             'With the team’s CVs and the firm’s references',
-            'With the client’s situation and problem, in his own words',
+            'With the client’s situation and problem, in their own words',
             'With the price and the payment terms, so it is clear at once what it costs',
             'With the firm’s method and how it has worked before',
           ],
-          answer: 'With the client’s situation and problem, in his own words',
+          answer: 'With the client’s situation and problem, in their own words',
           why: 'After the first page the client must know you understand his problem. CVs, price and method are about you; they come later, after his own story is given back.',
         },
       ],
@@ -2980,7 +2980,7 @@ export default {
           ],
           why: [
             'A client reads a proposal between other things. What is not clear in the first minute is not read or not understood.',
-            'Four questions decide whether he says yes: do they get me, what will they do, what does it yield, what does it cost. If the first page answers them, the rest only has to support it.',
+            'Four questions decide whether they say yes: do they get me, what will they do, what does it yield, what does it cost. If the first page answers them, the rest only has to support it.',
           ],
           simpler: [
             'Think of a leaflet in your letterbox. What you do not grasp in a few seconds goes in the paper bin. A proposal must say just as quickly what it is about.',
@@ -2993,11 +2993,11 @@ export default {
           title: 'The opening in three sentences',
           teach: [
             'A good proposal does not start with yourself but with the client’s problem. For that you use SCQ: situation, complication, question; your answer follows. Barbara Minto describes this structure in The Pyramid Principle. Situation: “You deliver 92% of orders on time.” Complication: “Customers demand 98%, and two large customers threaten to leave.” Question: “How do you reach 98% within a year?”',
-            'Use the words the client used in the intake. Then he recognises his own story and knows you listened.',
+            'Use the words the client used in the intake. Then they recognise their own story and know you listened.',
           ],
           why: [
-            'The situation is something the client already agrees with. That puts him in a nodding mood, so the complication, the problem, becomes a shared worry instead of an attack.',
-            'A client trusts his own words. If he hears them back, he sees that you understand the problem the way he sees it.',
+            'The situation is something the client already agrees with, so you start on common ground. The complication then follows from facts both sides accept, so it reads as a shared worry, not an attack.',
+            'A client trusts their own words. If they hear them back, they see that you understand the problem the way they see it.',
           ],
           simpler: [
             'Think of a doctor who starts with: “You have had trouble with your knee for weeks, and walking no longer works.” You nod, and then listen openly to what he proposes. First your story, then his answer.',
@@ -3010,11 +3010,11 @@ export default {
           title: 'The approach and options',
           teach: [
             'After the opening comes the approach in phases, with what you deliver per phase. Make the approach concrete: “weeks 1 to 3: baseline and diagnosis on lines 2 and 3”, not “a thorough analysis”. Also say what you need from the client (people, data, time), who is in the team, what the plan is and which assumptions you make.',
-            'Offer options where you can: a small and a large variant. If a client hesitates over a large proposal of twenty consulting days, add a small variant with only the diagnosis. Then his question is no longer “yes or no?” but “which one?”',
+            'Offer options where you can: a small and a large variant. If a client hesitates over a large proposal of twenty consulting days, add a small variant with only the diagnosis. Then their question is no longer “yes or no?” but “which one?”',
           ],
           why: [
             'A vague approach can be read differently by every client and leads later to a quarrel about what was promised. Weeks and places can be checked.',
-            'With one proposal the client chooses between yes and no, and no is the safe choice. With two variants he chooses which fits, and then he often says yes.',
+            'With one proposal the client chooses between yes and no, and no is the safe choice. With two variants they choose which fits, and then they often say yes.',
           ],
           simpler: [
             'Think of a builder who says: “I will do the kitchen.” That can mean anything. If he says: “Monday the old one out, Thursday the new one in”, you know what you get and can check it.',
@@ -3052,7 +3052,7 @@ export default {
           ],
           why: [
             'A price by value ties the firm to the result, but needs a measurement both sides agree on. Without it the discussion is about the number instead of the work.',
-            'A sponsor who already knows the proposal can correct mistakes and stands behind it. A surprise in an official document feels to him like a trap.',
+            'A sponsor who already knows the proposal can correct mistakes and stands behind it. A surprise in an official document feels to them like a trap.',
           ],
           simpler: [
             'Think of a hairdresser who wants to be paid by how happy you are with your hair. Who measures that, and who decides what happy is? Without that it is a source of quarrels.',
@@ -3181,12 +3181,12 @@ export default {
           id: 'flags',
           title: 'Red flags at intake',
           teach: [
-            'Say a client wants a project, but nobody on his side has time for it. That is a red flag: a sign at intake that the project will probably fail as set up. The common ones: no sponsor who can decide; the solution is fixed and you’re only asked to sign it off; no time from their people; a goal nobody can measure; a deadline set before anyone knows the problem.',
+            'Say a client wants a project, but nobody on their side has time for it. That is a red flag: a sign at intake that the project will probably fail as set up. The common ones: no sponsor who can decide; the solution is fixed and you’re only asked to sign it off; no time from their people; a goal nobody can measure; a deadline set before anyone knows the problem.',
             'One flag is normal. Three means the project will probably fail, with your name on it. The sponsor is the manager who pays for the project and stands behind it; without someone who can decide, every decision hangs.',
           ],
           why: [
             'Each flag removes something a project needs: a decider, room to change, time or a measurable goal. Without it the project sinks before it starts.',
-            'One shortage you can often absorb. With three at once too little is left to carry the work, and the outcome falls on the one who put his name under it.',
+            'One shortage you can often absorb. With three at once too little is left to carry the work, and the outcome falls on the one who put their name under it.',
           ],
           simpler: [
             'Think of building a house. If one wall is missing, you can solve it. If the roof is missing too and nobody may approve the plans, it stops being a house.',
@@ -3220,7 +3220,7 @@ export default {
           ],
           why: [
             'A smaller project with a real commitment has more chance than a big one with a vague one. It delivers proof quickly, and proof convinces the client more than your opinion.',
-            'A bare refusal leaves the client empty-handed with the same wish. An offer gives him a way to go on after all.',
+            'A bare refusal leaves the client empty-handed with the same wish. An offer gives them a way to go on after all.',
           ],
           simpler: [
             'Think of a friend who wants to convert the whole attic while nobody has time. You do not say no, you suggest doing one room first. If that works, you go on.',
@@ -3243,7 +3243,7 @@ export default {
           ],
           why: [
             'If you start from their goal, you stand on the same side. The risk then sounds like concern for their result and not like an excuse to do nothing.',
-            'An option turns a refusal into a next step. Whoever only says “no” leaves the client with his problem, and he looks elsewhere.',
+            'An option turns a refusal into a next step. Whoever only says “no” leaves the client with their problem, and they look elsewhere.',
           ],
           simpler: [
             'Think of a friend who wants to join your mountain hike without shoes. You say: you want to reach the top, without shoes it will be your feet, how about these shoes? Goal, risk, option.',
@@ -3255,12 +3255,12 @@ export default {
           id: 'checkpoint',
           title: 'Conditions and a checkpoint',
           teach: [
-            'Say the client still insists on his plan. Then put the conditions in writing and agree a checkpoint: a fixed moment to decide whether to continue, stop or rescope. “If the planners aren’t involved by week 4, we stop or rescope.”',
+            'Say the client still insists on their plan. Then put the conditions in writing and agree a checkpoint: a fixed moment to decide whether to continue, stop or rescope. “If the planners aren’t involved by week 4, we stop or rescope.”',
             'When you’re unsure, involve your own manager before you commit. Saying no well often raises your credibility; clients remember who was honest with them. A sharp question to yourself: “Would I bet my own money that this works?”',
           ],
           why: [
             'A condition on paper is hard to forget or deny. A fixed decision moment forces everyone to check whether the agreement still holds, before the damage is big.',
-            'A client who heard you warn him honestly believes you sooner later on. Your advice then weighs more than that of someone who always says yes.',
+            'A client who heard you warn them honestly believes you sooner later on. Your advice then weighs more than that of someone who always says yes.',
           ],
           simpler: [
             'Think of a hike with an agreement: if we are not at the hut by noon, we turn back. You do not decide in the dark, but beforehand, with a map in your hand.',
@@ -3426,7 +3426,7 @@ export default {
           ],
           why: [
             'Whoever makes a plan sees the plan and not the things that go wrong. Earlier projects show what really went wrong, which you do not foresee yourself.',
-            'A sponsor’s estimate is an expectation. The outcome of ten comparable projects is a measurement. A measurement weighs more than an expectation.',
+            'A sponsor’s estimate is an expectation. The outcome of comparable projects is a measurement. A measurement weighs more than an expectation.',
           ],
           simpler: [
             'Think of someone who estimates the job is done in an afternoon. The previous times it took two days every time. So you plan for two days. What happened before predicts better than his good will.',
@@ -3482,7 +3482,7 @@ export default {
             'Always present a range: low, expected, high. Low is what happens if the benefits fall short, expected is your best estimate, high is if they exceed it. A sharp question to ask yourself: “At what setback does this project become a bad idea, and how likely is that?”',
           ],
           why: [
-            'A number precise to the euro suggests a certainty that is not there. A range shows the uncertainty and lets the sponsor choose what he dares.',
+            'A number precise to the euro suggests a certainty that is not there. A range shows the uncertainty and lets the sponsor choose what they dare.',
             'Comparing in the same way makes projects fairly comparable, but is only as precise as the weakest estimate in it. Each side sees something the other misses.',
           ],
           simpler: [

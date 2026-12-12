@@ -267,7 +267,7 @@ export default {
             'Mensen worden gespannen van onbekend gedrag. Zeg je vooraf wat er gaat gebeuren, dan hoeft de klant niet te raden en kan hij zich op zijn verhaal richten.',
           ],
           simpler: [
-            'Denk aan een etentje met een reservering. Eerst bestellen, dan eten, dan afrekenen. Zonder volgorde zit je laat nog naar de kaart te kijken. Een vaste opbouw zorgt dat het verhaal en de afspraak er allebei in passen.',
+            'Denk aan een vergadering met een agenda. Zonder agenda slokt het eerste onderwerp de hele tijd op en komen de besluiten er niet meer van. Met een vaste opbouw passen het gesprek en de afspraak er allebei in.',
             'Denk aan een gids die bij de ingang zegt: eerst door de hal, dan naar boven, en straks staan we weer buiten. Niemand hoeft te raden. Iedereen kan genieten van de rondleiding.',
           ],
           ask: ['r4'],
@@ -511,7 +511,7 @@ export default {
           ],
           simpler: [
             'Denk aan een arts die in het dossier schrijft: buikpijn door te veel koffie. Zo is de uitkomst al bedacht, en de volgende arts zoekt alleen nog naar koffie. Schrijft hij alleen: buikpijn sinds maandag, dan blijft alles open.',
-            'Denk aan een boodschappenbriefje met bovenaan wat er vandaag op tafel moet komen. Eerst het doel, dan pas het menu. Zo helpt het blad van Toyota: eerst weten wat er misgaat, dan pas bedenken waarom.',
+            'Denk aan een reparatieformulier met bovenaan een vak voor wat er stuk is en lager een vak voor de reden. Je vult het eerste in vóór het tweede, zodat er geen diagnose in sluipt die niemand heeft nagekeken. Het blad van Toyota is op dezelfde manier geordend.',
           ],
           ask: ['r0'],
         },
@@ -707,7 +707,7 @@ export default {
           title: 'Een vermoeden dat je kunt toetsen',
           teach: [
             'Stel: je vermoedt dat de meeste stilstand op lijn 3 komt door wachten op materiaal. Dat is een hypothese: een vermoeden over de oorzaak dat je met data kunt toetsen. Je begint er vroeg mee, al na de intake, en je laat de data beslissen.',
-            'Waarom niet eerst alles uitzoeken? Alles onderzoeken zonder richting kost maanden en levert een stapel data zonder conclusie. Zo werken veel adviesbureaus; Ethan Rasiel beschrijft het in The McKinsey Way. De hypotheses die je nu opschrijft, toets je in de fase Analyse, de A van DMAIC.',
+            'Waarom niet eerst alles uitzoeken? Alles onderzoeken zonder richting kost maanden en levert een stapel data zonder conclusie. Veel adviesbureaus beginnen juist met een hypothese; Ethan Rasiel beschrijft dat in The McKinsey Way. De hypotheses die je nu opschrijft, toets je in de fase Analyse, de A van DMAIC.',
           ],
           why: [
             'Data zonder vraag zegt niets: je weet niet welke cijfers je moet halen. Een vermoeden geeft richting, en je kunt het ook ongelijk geven, dus je leert er altijd iets van.',
@@ -743,7 +743,7 @@ export default {
             'Kies daarna de takken die het meeste kunnen opleveren. Vaak zit het grootste deel van het verlies in een paar takken; dat heet het Pareto-principe (de 80/20-vuistregel, een patroon dat vaak opgaat maar geen wet is). Tel de twee grootste takken bij elkaar op en deel dat door het totale verlies: zo zie je hoeveel procent je met die twee dekt.',
           ],
           why: [
-            'Verlies is zelden gelijk verdeeld. Elk groot proces heeft een paar zwakke plekken die veel schade doen, en veel kleine oorzaken tellen samen weinig. Daarom loont het eerst de grote te pakken.',
+            'Verlies is zelden gelijk verdeeld. De meeste grote processen hebben een paar zwakke plekken die veel schade doen, terwijl de vele kleine oorzaken samen weinig tellen. Daarom loont het eerst de grote te pakken.',
           ],
           simpler: [
             'Denk aan je energierekening: een paar posten zijn goed voor het meeste. Je bespaart het snelst door eerst naar de grootste posten te kijken, niet naar de kleine bedragen. Met de takken van een boom is het net zo.',
@@ -781,7 +781,7 @@ export default {
             'Een scherpe vraag aan jezelf na week één: “Welke hypothese heb ik al laten vallen?” Is het antwoord geen enkele, dan kijk je misschien niet eerlijk.',
           ],
           why: [
-            'Je brein zoekt vanzelf naar bevestiging, omdat dat prettiger voelt dan ongelijk krijgen. Wat je vooraf opschrijft ligt vast, en dan kun je jezelf later niet voorliegen over wat een weerlegging was.',
+            'Mensen zoeken van nature naar wat hun vermoeden bevestigt en slaan over wat het tegenspreekt. Wat je vooraf opschrijft ligt vast, dus later kun je niet meer schuiven met wat als weerlegging gold.',
             'In een echt onderzoek gaan sommige ideeën dood. Is er na een week niets gesneuveld, dan heeft niets de kans gehad om weerlegd te worden.',
           ],
           simpler: [
@@ -949,7 +949,7 @@ export default {
           ],
           simpler: [
             'Denk aan een school. De directeur kan veel bepalen, maar het schoolplein raakt hem weinig. De conciërge bepaalt weinig, maar het plein raakt hem elke dag. Met de eerste praat je kort en vaak bij, met de tweede over de details.',
-            'Denk aan hoe je je tijd verdeelt over vrienden. Wie veel van je nodig heeft, bel je vaak. Een ander laat je af en toe iets horen. De map doet hetzelfde: wie je wanneer spreekt hangt af van wat hij kan en wat het hem doet.',
+            'Denk aan een buurtfeest. De gemeente die het kan verbieden krijgt een kort, beleefd bericht. De buren die de muziek horen krijgen de details en mogen meedenken. Mensen aan de andere kant van de stad hoeven niets. De map sorteert mensen op dezelfde manier.',
           ],
           pictures: [
             {
@@ -971,11 +971,11 @@ export default {
             'Check vroeg of de OR erbij moet. Volgens de Wet op de ondernemingsraden heeft de OR instemmingsrecht bij een wijziging van de werktijden, zoals ploegenroosters: zonder zijn ja mag het besluit niet doorgaan. Sla je dat over, dan kan een project maanden stilliggen. Vraag het aan HR.',
           ],
           why: [
-            'Mensen met macht laten zelden hardop merken dat ze twijfelen. Een directe vraag laat ze de naam noemen die ze anders voor zich houden, en het lachje verraadt dat de vraag raak was.',
+            'Twijfel over een project blijft vaak onuitgesproken, omdat hardop zeggen voelt als aanvallen. Een directe vraag naar wie het kan tegenhouden maakt een naam noemen tot een antwoord, niet tot een klacht.',
             'Een besluit zonder het ja van de OR kan worden teruggedraaid, en dat blijkt vaak pas als het al is uitgevoerd. Dan begin je opnieuw, met een OR die zich gepasseerd voelt.',
           ],
           simpler: [
-            'Denk aan een gastheer die vraagt wie er allergisch is voor noten. Wie het niet hardop zegt, hoeft nu alleen een naam te noemen. Een directe vraag is makkelijker te beantwoorden dan wachten tot iemand het zelf vertelt.',
+            'Denk aan een gastheer die elke gast vraagt: heb je allergieën waar ik rekening mee moet houden? Gasten noemen die zelden uit zichzelf, maar een directe vraag maakt antwoorden makkelijk. Zo werkt ook de vraag wie het project kan tegenhouden.',
             'Denk aan een buurman die moet tekenen voor een nieuwe schutting: zonder zijn handtekening mag het niet. Vraag je pas als de planken er al staan, dan moet alles eraf. Zo gaat het met het ja van de OR.',
           ],
           ask: ['r3'],
@@ -993,7 +993,7 @@ export default {
           ],
           simpler: [
             'Denk aan een collega die “laten we het er later over hebben” zegt en niet meer terugkomt. Nee zegt hij nooit, maar er gebeurt ook niets. Zo klinkt weerstand: vriendelijk, uitstellend en moeilijk te pakken.',
-            'Denk aan een kind dat niet wil eten. Gaat de ouder meteen naar de grote baas, dan wordt het koppig. Vraagt hij eerst wat er mis is met het eten, dan komt er vaak een oplossing. Eerst praten, dan pas hulp zoeken.',
+            'Denk aan een buurman wiens boom je licht wegneemt. Ga je eerst naar de gemeente, dan voelt hij zich verraden en zet hij zijn hakken in het zand. Vraag je eerst bij een kop koffie wat hij zou accepteren, dan komt er vaak een oplossing. Eerst praten, dan pas hulp zoeken.',
           ],
           ask: ['r2'],
         },
@@ -1005,7 +1005,7 @@ export default {
             'Experts verschillen over of je de map aan de klant laat zien. Velen houden een neutrale versie voor het team en hun eigen notities privé: “weinig steun” op een slide die iemand ziet, doet schade. Scherpe vraag aan de sponsor: “Wiens steun hebben we nodig die we nog niet hebben?”',
           ],
           why: [
-            'Een organogram toont wie formeel boven wie staat, niet wie wie vertrouwt. Mensen vragen raad aan wie het weet en wie ze mogen, en dat zijn zelden de bazen.',
+            'Een organogram toont wie formeel boven wie staat, niet wie wie vertrouwt. Mensen vragen raad aan wie het weet en wie ze vertrouwen, en dat is niet altijd de baas.',
             'Een oordeel over mensen op papier kan ze bereiken, en dan is het vertrouwen weg. Met een neutrale versie kun je werken zonder dat iemand zich als obstakel gelabeld voelt.',
           ],
           simpler: [
@@ -1632,7 +1632,7 @@ export default {
             'Een collega met wie je jaren hebt samengewerkt, geloof je sneller dan een boodschap van boven. Hij heeft gezien wat werkt en wat niet, en zijn oordeel draagt verder dan een presentatie.',
           ],
           simpler: [
-            'Denk aan een kantoor waar de printer kapotgaat. Niemand loopt naar de teamleider, iedereen naar de collega die het altijd oplost. Wie de echte routes wil kennen, vraagt: bij wie loop jij langs als iets niet werkt?',
+            'Denk aan een dorp waar iedereen de burgemeester kent, maar mensen voor raad naar de bakker gaan. Vraag waar mensen echt heen gaan als er iets mis is, en je vindt de bakker.',
             'Denk aan de recensie van een vriend over een restaurant. Je gelooft hem sneller dan een advertentie. In een fabriek werkt het zo: een ervaren collega die meedenkt, overtuigt meer dan een directiepresentatie.',
           ],
           ask: ['r2'],
@@ -1686,7 +1686,7 @@ export default {
           ],
           why: [
             'Inhoud overtuigt wie hem leest, maar mensen besluiten ook op basis van vertrouwen en wat hun collega’s doen. Daarom landt een goed plan zonder steun vaak niet, ook als niemand tegen is.',
-            'Een sponsor die vertrekt, neemt zijn gezag mee. Wat blijft staan, is wat anderen zelf dragen. Een naam kunnen noemen betekent dat iemand anders dat al doet.',
+            'Een sponsor die vertrekt, neemt zijn gezag mee. Wat blijft staan, is wat anderen zelf dragen. Kan de sponsor een persoon noemen die het draagt, dan hangt de verandering niet meer alleen aan de sponsor.',
           ],
           simpler: [
             'Denk aan een goede, nieuwe regel die niemand in het team steunt. Hij is logisch, maar niemand volgt hem. Pas als een paar gerespecteerde collega’s hem gebruiken, volgen de anderen. Daarom telt steun naast inhoud.',
@@ -1849,7 +1849,7 @@ export default {
             'Is de data er niet, dan is twee weken meten je eerste deliverable (wat je oplevert). Zeg het gewoon: “Ik weet het huidige getal nog niet. Laten we eerst meten.” Twee weken vangt een normaal weekpatroon; een seizoensbedrijf heeft soms langer nodig.',
           ],
           why: [
-            'Een schatting is van degene die haar maakt. Een gemeten startgetal is van niemand en dus onbetwistbaar. Pas dan kun je een verschil aanwijzen en zeggen dat het door het project kwam.',
+            'Een schatting is van degene die haar maakt. Een gemeten startgetal is van niemand en dus veel moeilijker te betwisten. Pas dan kun je laten zien hoe ver het getal is verschoven.',
             'Een week heeft een ritme: maandag is anders dan vrijdag. Meet je maar een paar dagen, dan zie je een stuk van dat ritme, en dan klopt je startgetal niet voor de hele week.',
           ],
           simpler: [
@@ -2095,7 +2095,7 @@ export default {
             'Een afspraak moet vaststaan, anders kan niemand erop bouwen. Een leerverhaal verandert juist elke week. Daarom zijn het twee dingen, tenzij de A3 de afspraken ook bevat.',
           ],
           simpler: [
-            'Denk aan een kaart van een stad op één groot vel. Je ziet alles tegelijk, de route en de hoofdpunten, zonder te bladeren. Een A3 doet dat voor een probleem: van de situatie tot de maatregelen op één blad.',
+            'Denk aan het eenpagina-plan aan het voeteneind van een ziekenhuisbed: klacht, bevindingen, behandeling en nacontrole in één overzicht. Wie langsloopt, ziet het hele verhaal. Een A3 doet dat voor een probleem.',
             'Denk aan een huurcontract en een dagboek over het wonen. Het contract staat vast, het dagboek groeit elke dag. De projectopdracht is het contract, de A3 het dagboek. Soms bevat het dagboek ook de belangrijkste afspraken.',
           ],
           ask: ['r5'],
@@ -2309,7 +2309,7 @@ export default {
           ],
           why: [
             'Zonder klanteis is “goed” een mening van de afdeling. Met een meetbare eis kun je zien of een stap goed is en waar het project moet bijsturen.',
-            'Wie veel met klanten werkt, denkt te weten wat ze willen en baseert zich op de laatste klacht. Alleen de klant weet wat hij echt nodig heeft, en dat wijkt vaak af van wat de afdeling denkt.',
+            'Wie veel met klanten werkt, leunt vaak op de laatste klacht die hij hoorde. Alleen de klant weet wat hij echt nodig heeft, en dat wijkt vaak af van wat de afdeling denkt.',
           ],
           simpler: [
             'Denk aan een restaurant dat zegt: onze gasten willen een groot menu. Maar de gasten willen eigenlijk dat het eten op tijd komt. Pas als je vraagt wat ze nodig hebben, weet je waar je op moet sturen.',
@@ -2326,7 +2326,7 @@ export default {
           ],
           why: [
             'Binnen een afdeling kent iedereen de gewoonten. Bij een overdracht moet iedereen aannemen wat de ander doet, en niemand voelt zich verantwoordelijk voor het stuk ertussen.',
-            'Wachttijd ontstaat tussen stappen, niet erin. Wie wil weten waar werk blijft liggen, meet dus bij de overgang waar het van hand wisselt.',
+            'Een groot deel van de wachttijd ontstaat tussen stappen, niet erin. Wie wil weten waar werk blijft liggen, meet dus bij de overgang waar het van hand wisselt.',
           ],
           simpler: [
             'Denk aan een stokje in een estafette. De meeste fouten gebeuren niet tijdens het rennen maar bij het doorgeven. Zo gaat het ook met werk: bij de overdracht tussen afdelingen valt het stokje het vaakst.',
@@ -2375,7 +2375,7 @@ export default {
             'Laat de P weg en teken direct een waardestroomkaart met tijden per stap',
           ],
           answer: 'Terug naar 4 tot 7 hoofdstappen; het doel is de grenzen afspreken, niet het proces tekenen',
-          why: 'Een SIPOC met twintig stappen is een veelgemaakte fout: het doel is afspreken waar het proces begint en eindigt. De gedetailleerde kaart met tijden maak je later, in Measure.',
+          why: 'Een SIPOC met veel te veel stappen is een veelgemaakte fout: het doel is afspreken waar het proces begint en eindigt. De gedetailleerde kaart met tijden maak je later, in Measure.',
         },
         {
           q: 'Bij een netbeheerder blijft werk dagenlang liggen, maar niemand weet waar precies. Welk eerste meetpunt wijst de SIPOC aan?',
@@ -2996,7 +2996,7 @@ export default {
             'Gebruik de woorden die de klant in de intake gebruikte. Dan herkent hij zijn eigen verhaal en weet hij dat je geluisterd hebt.',
           ],
           why: [
-            'De situatie is iets waar de klant al ja op zegt. Dat maakt hem instemmend, zodat de complicatie, het probleem, geen aanval maar een gedeelde zorg wordt.',
+            'De situatie is iets waar de klant al ja op zegt, dus je begint op gemeenschappelijke grond. De complicatie volgt dan uit feiten die beide kanten accepteren, en leest als een gedeelde zorg, niet als een aanval.',
             'Een klant vertrouwt zijn eigen woorden. Hoort hij ze terug, dan merkt hij dat je het probleem zo snapt als hij het ziet.',
           ],
           simpler: [
@@ -3431,7 +3431,7 @@ export default {
           ],
           why: [
             'Wie een plan maakt, ziet het plan en niet de dingen die misgaan. Eerdere projecten laten zien wat er echt misging, wat je zelf niet voorziet.',
-            'Een schatting van een sponsor is een verwachting. De uitkomst van tien vergelijkbare projecten is een meting. Een meting weegt zwaarder dan een verwachting.',
+            'Een schatting van een sponsor is een verwachting. De uitkomst van vergelijkbare projecten is een meting. Een meting weegt zwaarder dan een verwachting.',
           ],
           simpler: [
             'Denk aan iemand die schat dat de klus in een middag klaar is. De vorige keren duurde het steeds twee dagen. Je plant dus op twee dagen. Wat er eerder gebeurde, is een beter voorspeller dan zijn goede wil.',
