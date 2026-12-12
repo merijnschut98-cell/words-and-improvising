@@ -1,45 +1,41 @@
-# Spraakwater
+# Vantage Point Academy
 
-Daily improvised-speaking practice. Short timed rounds train the gap between *knowing* the words and *saying* them quickly and clearly.
+A learning app for people who work among engineers and project teams: learn how the technology works, how to run a project from intake to close, and how to say it clearly under pressure. Dutch and English, made for the phone, works offline.
 
-## Drills
+**Open the app:** https://merijnschut98-cell.github.io/words-and-improvising/ (install it from the browser menu: *Add to Home screen*).
 
-| Drill | Trains |
-|---|---|
-| ⏱ Just a Minute | Keep talking about a random topic, no stalling |
-| 💡 Explain It | Explain a concept (lots of Lean) to a given audience |
-| 🧱 PREP | Opinion as Point → Reason → Example → Point |
-| 🌉 Word Bridge | Weave 3 random words into a talk (they light up when you say them) |
-| ☕ Small Talk | Answer an opener, share something, ask a question back |
-| ⚡ Rapid Fire | 5 questions × 10 s, no prep |
-| 📖 Story Chain | Tell one story; a surprise twist appears every few seconds and has to go in right away |
-| 🤫 Pause, don't fill | Swap every "uh" for a silent pause; live pause and filler counters |
-| ⚖️ Debate | Argue FOR the statement, then flip at halftime and argue AGAINST it |
+## Three subjects
 
-**🗣 Live conversation** (needs an API key): the AI plays the other person in a small-talk scenario and talks back out loud, for up to 4 turns. The coach then judges how well you listened, built on what they said and kept the conversation going.
+**Engineering.** How things work and how to spar with engineers about them, not how to calculate them. Basics (capacity and flow, quality, materials, maintenance, drawings, safety, pumps, motors, problem solving, SPC, reliability), discrete manufacturing (machining, joining, moulding, lines, cost), the electricity grid (the grid, transformers and cables, switchgear and protection, grid operations, grid planning) and IT/OT (IT basics, IT/OT on the shop floor, cybersecurity, data).
 
-**🎯 Targeted practice**: one round on your weak spot. With a key, the coach writes the exercise from your weekly review and recent feedback. Without one, it picks the drill from your weekly focus.
+**Projects.** One project from start to end: approach, intake, measure, analyse, plan, workshops, execute, land, close, and when you get stuck. Plus leading people, performance management, negotiating, leading outside your field, programmes and governance, consulting, and agile (Scrum, SAFe, DevOps, IT projects).
 
-A **daily lesson** is 3 random drills. Each drill levels up (less prep time, longer answers) when you rate a round 4–5, and down when you rate it 1–2.
-After every round you get your word count, words per minute, filler words per minute (fillers are highlighted in your transcript) and a self-rating.
-If you add an **Anthropic API key** in Settings, an AI coach scores clarity, structure, fluency and vocabulary. It gives one strength, one thing to work on, and a *stronger version* of your answer that you can listen to and then say again.
+**Speaking.** Improvised speaking in modules: what you say, how you say it (your voice), structures, conversation and listening, and speaking under pressure. Timed rounds with live counters for words per minute, fillers and pauses, and an optional 4-week programme.
 
-Everything is stored locally on your device. The API key never leaves your phone except in calls to Anthropic.
+## How you learn
 
-## Install on Android
+- **Modules, topics and four levels.** Every topic has Basis, Werkkennis, Gevorderd and Expert, and each level teaches something the one below does not.
+- **Micro lessons.** Each lesson is split into 3 to 8 short steps with XP per step; you can stop anywhere and pick up where you left off.
+- **Clear text first.** Every explanation starts with why it matters (see `docs/superpowers/specs/2026-12-12-clarity-standard.md`). Short films only where motion or a spatial picture makes it much clearer.
+- **Questions you tap.** Multiple choice, best answer, select all, order and match; typing is rare. Spaced reviews bring back what you are about to forget.
+- **Practice tests** per module, from a separate question bank (never the lesson questions).
 
-Open the app URL in Chrome, then use the ⋮ menu → **Add to Home screen** (or the *Install app* button on the home screen). Allow the microphone the first time you speak.
+## Your data
+
+Progress is stored on your device. Signing in (email link) syncs it between devices via Supabase. An optional Anthropic API key in Settings enables the AI coach in the speaking drills; the key stays on your device and is only sent to Anthropic.
 
 ## Develop
 
-No build step. Plain ES modules.
+No build step. Plain ES modules, a service worker for offline use.
 
 ```bash
-npm test                 # unit tests (node --test)
-npm run serve            # http://localhost:8080
-node e2e/smoke.mjs       # Playwright end-to-end smoke test (fake mic + fake coach)
+npm test                                   # unit tests (node --test)
+node src/content/courses/validate.js       # content checks
+npm run serve                              # http://localhost:8080
+node e2e/smoke.mjs                         # Playwright end-to-end smoke test
+node e2e/micro.mjs                         # micro lessons at phone widths
 ```
 
-When you ship changes to cached files, bump `CACHE` in `sw.js`. Every file under `src/` must be listed in the `SHELL` array in `sw.js` (a test enforces this).
+When you ship changes to cached files, bump `CACHE` in `sw.js`. Every file the app loads must be listed in the `SHELL` array in `sw.js` (a test enforces this). Content is in `src/content/courses/`; films are in `src/content/courses/films/` with the videos on Supabase Storage.
 
-Design and plan: `docs/superpowers/`.
+Design, plans and decisions: `docs/superpowers/`.
