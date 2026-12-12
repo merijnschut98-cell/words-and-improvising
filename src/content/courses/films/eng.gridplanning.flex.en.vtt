@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:02.912
+This feeder may carry 6 megawatts.
+
+2
+00:00:03.676 --> 00:00:08.227
+On winter weekdays it peaks at 5.8 from five to eight in the evening.
+
+3
+00:00:08.956 --> 00:00:10.907
+Otherwise never above 4.2.
+
+4
+00:00:11.873 --> 00:00:14.416
+Congestion means that at times more transport
+
+5
+00:00:14.509 --> 00:00:16.866
+is requested than the grid can safely handle.
+
+6
+00:00:17.505 --> 00:00:22.869
+That is often only a few hundred of the 8,760 hours a year.
+
+7
+00:00:23.852 --> 00:00:27.033
+If a few customers use or feed in less in those hours,
+
+8
+00:00:27.161 --> 00:00:28.879
+many more fit on the same grid.
+
+9
+00:00:30.199 --> 00:00:33.926
+Congestion management is steering offtake or feed-in at peak moments,
+
+10
+00:00:34.089 --> 00:00:36.225
+with contracts or paid flexibility.
+
+11
+00:00:37.247 --> 00:00:38.814
+Before an operator says no,
+
+12
+00:00:38.943 --> 00:00:42.240
+the System Code requires him to study whether that makes room.
+
+13
+00:00:43.206 --> 00:00:45.540
+If so, he forecasts the peak a day ahead,
+
+14
+00:00:45.656 --> 00:00:49.731
+calls the flexible customers and checks with metering data that they delivered.
+
+15
+00:00:51.051 --> 00:00:55.881
+Through GOPACS, the grid operators’ joint platform, it mainly buys redispatch.
+
+16
+00:00:56.592 --> 00:01:00.017
+That is one party inside the area down and one outside up,
+
+17
+00:01:00.109 --> 00:01:01.920
+so the national balance holds.
+
+18
+00:01:02.947 --> 00:01:06.549
+Curtailment is limiting feed-in or offtake when the grid is full.
+
+19
+00:01:07.170 --> 00:01:09.515
+Clipping solar farms is a fixed form.
+
+20
+00:01:10.186 --> 00:01:13.982
+You can also ask wind and solar farms to curtail, for a fee.
+
+21
+00:01:14.926 --> 00:01:17.945
+Redispatch requires a congestion service provider.
+
+22
+00:01:18.649 --> 00:01:22.922
+It puts customers’ bids on GOPACS, because the response must come within hours.
+
+23
+00:01:24.256 --> 00:01:27.982
+Contract names and terms change, so check the current rules.
+
+24
+00:01:28.766 --> 00:01:33.062
+A time-dependent contract guarantees capacity only outside certain hours,
+
+25
+00:01:33.201 --> 00:01:34.687
+such as the evening peak.
+
+26
+00:01:35.694 --> 00:01:40.732
+Under the capacity-limiting contract, CBC, a customer was paid to limit on request.
+
+27
+00:01:41.499 --> 00:01:47.850
+Since May 2026 the capacity steering contract, CSC, has largely replaced it.
+
+28
+00:01:48.560 --> 00:01:50.836
+Existing group contracts continue.
+
+29
+00:01:52.232 --> 00:01:53.126
+An example.
+
+30
+00:01:53.807 --> 00:01:56.767
+A cold store asks for 1.5 megawatts.
+
+31
+00:01:57.509 --> 00:02:01.445
+It can pre-cool at midday and stop its compressors for three hours.
+
+32
+00:02:02.503 --> 00:02:04.558
+With firm capacity it does not fit.
+
+33
+00:02:05.315 --> 00:02:08.902
+Together the feeder reaches 7.3, well above 6.
+
+34
+00:02:09.935 --> 00:02:12.454
+With a time-dependent contract that excludes
+
+35
+00:02:12.512 --> 00:02:14.834
+the hours from five to eight it does fit.
+
+36
+00:02:15.597 --> 00:02:19.254
+Outside that window the feeder reaches 5.7 at most.
+
+37
+00:02:20.318 --> 00:02:21.816
+Then you check three things.
+
+38
+00:02:22.587 --> 00:02:24.561
+Does it really stay cold for three hours?
+
+39
+00:02:25.315 --> 00:02:26.279
+How do you meter that?
+
+40
+00:02:27.062 --> 00:02:29.965
+And will heat pumps stretch the window to four until nine?
+
+41
+00:02:31.242 --> 00:02:35.956
+Flex only works if the customer really responds, with forecasting and metering.
+
+42
+00:02:37.005 --> 00:02:41.266
+It gets harder as heat pumps turn short peaks into long winter evenings.
+
+43
+00:02:42.317 --> 00:02:45.580
+Flex buys time, but rarely replaces reinforcement.
+
+44
+00:02:46.348 --> 00:02:49.494
+Experts argue whether payments reward the right customers,
+
+45
+00:02:49.715 --> 00:02:52.316
+or whoever happens to be in a congestion area.
+
+46
+00:02:53.321 --> 00:02:57.512
+In every meeting ask how many hours a year this feeder is over its limit,
+
+47
+00:02:57.768 --> 00:02:58.941
+and whether that is growing.

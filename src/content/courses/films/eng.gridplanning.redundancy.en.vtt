@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.831 --> 00:00:03.420
+A substation usually has two transformers.
+
+2
+00:00:04.177 --> 00:00:08.113
+What happens to the grid when one of them fails, and how much capacity is left?
+
+3
+00:00:08.818 --> 00:00:10.316
+That is what N-1 is about.
+
+4
+00:00:11.683 --> 00:00:16.141
+N minus one means the grid keeps supplying when any single component fails.
+
+5
+00:00:16.901 --> 00:00:20.825
+N is everything in service, minus one the worst single outage.
+
+6
+00:00:21.819 --> 00:00:24.536
+That can be a transformer, a cable or a line.
+
+7
+00:00:25.181 --> 00:00:29.814
+Also the busbar, the thick conductor all incoming and outgoing circuits connect to.
+
+8
+00:00:30.807 --> 00:00:34.708
+It does not cover two faults at once, or a fault during maintenance.
+
+9
+00:00:35.479 --> 00:00:39.299
+Then there is often no reserve, so you plan maintenance at low load.
+
+10
+00:00:40.312 --> 00:00:47.371
+Since 1 January 2026 the Energy Act requires that reserve from 110 kilovolts up,
+
+11
+00:00:47.498 --> 00:00:49.681
+with the transformers to the regional grid.
+
+12
+00:00:50.405 --> 00:00:52.889
+One fault may cause a short break at most.
+
+13
+00:00:53.628 --> 00:00:59.003
+The old Grid Code allowed up to 10 minutes and 100 megawatts, sometimes 6 hours.
+
+14
+00:01:00.061 --> 00:01:03.915
+A medium-voltage ring’s reserve is switching over, within hours.
+
+15
+00:01:04.671 --> 00:01:06.633
+In low voltage you wait for the repair.
+
+16
+00:01:07.935 --> 00:01:09.816
+Such a reserve costs capacity.
+
+17
+00:01:10.525 --> 00:01:15.795
+Two 40 megavolt ampere transformers give a firm capacity of about 40, not 80.
+
+18
+00:01:16.563 --> 00:01:19.280
+That is what is left with the largest component out.
+
+19
+00:01:20.359 --> 00:01:23.471
+For most of the year half of it sits idle as reserve.
+
+20
+00:01:24.218 --> 00:01:29.210
+A pair of cables works the same way, so the station is half empty and full at once.
+
+21
+00:01:30.273 --> 00:01:33.675
+A transformer can run over its rating for a few cold hours,
+
+22
+00:01:33.756 --> 00:01:36.299
+so planners sometimes count a bit above 40.
+
+23
+00:01:37.634 --> 00:01:41.256
+With congestion everywhere, operators sell that reserve non-firm.
+
+24
+00:01:41.895 --> 00:01:45.970
+Usable normally, curtailed or disconnected at a fault or in maintenance.
+
+25
+00:01:47.018 --> 00:01:49.561
+TenneT called this using the emergency lane.
+
+26
+00:01:50.216 --> 00:01:52.859
+Trading security of supply for capacity now.
+
+27
+00:01:53.889 --> 00:01:55.944
+The contract says who carries that risk,
+
+28
+00:01:56.072 --> 00:01:58.835
+and the control room must curtail within minutes.
+
+29
+00:01:59.561 --> 00:02:03.032
+A pitfall is selling non-firm without ever testing that it works.
+
+30
+00:02:04.105 --> 00:02:08.250
+Experts argue whether strict N minus one is affordable everywhere,
+
+31
+00:02:08.389 --> 00:02:11.616
+or whether customers prefer a rare break to years of waiting.
+
+32
+00:02:12.358 --> 00:02:13.983
+Ask two sharp questions.
+
+33
+00:02:14.748 --> 00:02:17.790
+Is this limit thermal, or is it the N minus one reserve?
+
+34
+00:02:18.535 --> 00:02:20.857
+And what if the other transformer is in maintenance?
+
+35
+00:02:22.209 --> 00:02:23.080
+An example.
+
+36
+00:02:23.749 --> 00:02:26.157
+Two 40 megavolt ampere transformers.
+
+37
+00:02:26.954 --> 00:02:32.004
+The peak is 46 and grows by 2 a year, and a new station is 6 years away.
+
+38
+00:02:32.732 --> 00:02:35.588
+A cold store of 3 and a battery of 4 are waiting.
+
+39
+00:02:36.327 --> 00:02:37.024
+What would you do?
+
+40
+00:02:37.983 --> 00:02:40.978
+The station is already 6 over N minus one.
+
+41
+00:02:41.645 --> 00:02:47.323
+If a transformer fails at peak, the other carries 46, 115 percent.
+
+42
+00:02:48.086 --> 00:02:52.405
+That lasts a few cold hours, if you can switch load to neighbouring stations.
+
+43
+00:02:53.473 --> 00:02:55.424
+New firm requests cannot be met.
+
+44
+00:02:56.179 --> 00:03:01.752
+But in normal operation about 34 megavolt amperes of transformer capacity sits idle.
+
+45
+00:03:02.439 --> 00:03:06.549
+So offer both requests non-firm, curtailed when a transformer is out.
+
+46
+00:03:07.720 --> 00:03:08.904
+Watch the growth too.
+
+47
+00:03:09.613 --> 00:03:12.190
+In 3 years the peak is already 52.

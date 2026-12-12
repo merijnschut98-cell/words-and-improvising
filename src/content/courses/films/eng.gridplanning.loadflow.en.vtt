@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.470
+A piece of grid, from substation to factory.
+
+2
+00:00:04.478 --> 00:00:08.403
+A load flow computes, for all demand and generation at one moment,
+
+3
+00:00:08.518 --> 00:00:12.791
+the current through every cable and transformer and the voltage at every point.
+
+4
+00:00:13.838 --> 00:00:16.752
+Per cable and transformer you get two numbers back.
+
+5
+00:00:17.456 --> 00:00:20.660
+The loading is the current as a percentage of what it may carry,
+
+6
+00:00:20.823 --> 00:00:23.075
+and the voltage is a percentage of nominal.
+
+7
+00:00:23.739 --> 00:00:26.630
+Red is above 100 percent or outside the band.
+
+8
+00:00:28.013 --> 00:00:30.370
+Rating is the current a cable or transformer
+
+9
+00:00:30.405 --> 00:00:32.773
+carries continuously without overheating.
+
+10
+00:00:33.488 --> 00:00:35.659
+For a cable it depends on cross-section,
+
+11
+00:00:35.752 --> 00:00:38.655
+soil type, soil temperature and nearby cables.
+
+12
+00:00:39.718 --> 00:00:42.992
+As a rule of thumb a common aluminium medium-voltage cable
+
+13
+00:00:43.027 --> 00:00:48.019
+for 10 or 20 kilovolts carries roughly 250 to 300 amps.
+
+14
+00:00:48.785 --> 00:00:54.208
+At 10 kilovolts that is about 4 to 5 megavolt amperes, about as many megawatts.
+
+15
+00:00:55.254 --> 00:00:57.228
+A known power goes with a known current.
+
+16
+00:00:57.995 --> 00:01:03.603
+2.5 megavolt amperes at 10 kilovolts is about 144 amps.
+
+17
+00:01:04.357 --> 00:01:07.875
+You need that number to set a request next to the rating of the cable.
+
+18
+00:01:09.162 --> 00:01:13.922
+This cable is a feeder, one outgoing route from the substation with stations on it.
+
+19
+00:01:14.949 --> 00:01:18.838
+The station transformer carries the sum of feeders that do not peak together.
+
+20
+00:01:19.570 --> 00:01:21.974
+One feeder with a business park or three solar
+
+21
+00:01:22.032 --> 00:01:25.747
+farms sits at 100 percent while the rest sit at 40.
+
+22
+00:01:26.799 --> 00:01:30.677
+So green on the station’s capacity map is not room at your address.
+
+23
+00:01:31.432 --> 00:01:34.114
+Check the feeder and the voltage at the end too.
+
+24
+00:01:35.392 --> 00:01:38.225
+Current through the cable’s resistance costs voltage.
+
+25
+00:01:38.933 --> 00:01:42.439
+A long, heavily loaded feeder ends low on a winter evening.
+
+26
+00:01:43.431 --> 00:01:45.579
+With feed-in, putting power onto the grid,
+
+27
+00:01:45.823 --> 00:01:48.575
+a solar street rises on a sunny afternoon.
+
+28
+00:01:49.528 --> 00:01:51.688
+At the customer the ten-minute average must
+
+29
+00:01:51.734 --> 00:01:56.610
+nearly always stay between 207 and 253 volts,
+
+30
+00:01:56.796 --> 00:01:58.328
+under a European standard.
+
+31
+00:01:59.036 --> 00:02:03.703
+That is 230 volts plus or minus 10 percent, the voltage band.
+
+32
+00:02:04.764 --> 00:02:07.028
+Too high, and inverters switch off.
+
+33
+00:02:07.678 --> 00:02:10.975
+The planner splits the band between medium and low voltage.
+
+34
+00:02:11.992 --> 00:02:13.501
+There are two worst moments.
+
+35
+00:02:14.239 --> 00:02:19.020
+For offtake it is the winter evening peak, with heat pumps, chargers and little sun.
+
+36
+00:02:19.655 --> 00:02:23.091
+For feed-in it is a sunny spring afternoon with low demand.
+
+37
+00:02:24.127 --> 00:02:27.099
+That gives offtake congestion and feed-in congestion.
+
+38
+00:02:27.788 --> 00:02:31.469
+In every meeting ask which one is decisive here, offtake or feed-in.
+
+39
+00:02:32.736 --> 00:02:33.630
+An example.
+
+40
+00:02:34.323 --> 00:02:40.070
+A 10 kilovolt feeder rated 300 amps peaks at 210 on a winter evening.
+
+41
+00:02:40.752 --> 00:02:44.990
+Its substation has 80 megavolt amperes and peaks at 45.
+
+42
+00:02:46.053 --> 00:02:51.777
+A food factory at the end wants 2.5 megavolt amperes more, mostly in the evenings.
+
+43
+00:02:52.533 --> 00:02:55.052
+Sales says the station is barely half full.
+
+44
+00:02:56.018 --> 00:02:59.826
+That factory asks for about 144 amps.
+
+45
+00:03:00.559 --> 00:03:06.735
+The feeder then peaks at 354 amps, 118 percent of what it may carry.
+
+46
+00:03:07.444 --> 00:03:09.731
+The feeder is the limit, not the station.
+
+47
+00:03:10.417 --> 00:03:12.240
+Then check the voltage at the end.
+
+48
+00:03:13.280 --> 00:03:14.511
+There are three options.
+
+49
+00:03:15.332 --> 00:03:18.757
+Move the normally open point, the open switch to the next feeder,
+
+50
+00:03:18.861 --> 00:03:20.138
+so it takes some load.
+
+51
+00:03:20.848 --> 00:03:23.008
+A dedicated cable from the station.
+
+52
+00:03:23.725 --> 00:03:27.707
+Or until the reinforcement offer it non-firm, so it can be curtailed,
+
+53
+00:03:27.858 --> 00:03:29.600
+or outside the evening peak.

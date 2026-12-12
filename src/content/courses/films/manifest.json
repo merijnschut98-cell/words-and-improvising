@@ -2110,6 +2110,114 @@
         ],
         "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
       }
+    },
+    "eng.gridplanning.loadflow": {
+      "poster": "src/content/courses/films/eng.gridplanning.loadflow.jpg",
+      "nl": {
+        "dur": 199.9,
+        "bytes": 4240163,
+        "scenes": [
+          0,
+          25.57,
+          64.83,
+          89.22,
+          145.2
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.loadflow.nl.vtt"
+      },
+      "en": {
+        "dur": 211.3,
+        "bytes": 4414787,
+        "scenes": [
+          0,
+          27.58,
+          68.72,
+          94.98,
+          152.3
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.loadflow.en.vtt"
+      }
+    },
+    "eng.gridplanning.redundancy": {
+      "poster": "src/content/courses/films/eng.gridplanning.redundancy.jpg",
+      "nl": {
+        "dur": 182.5,
+        "bytes": 4072915,
+        "scenes": [
+          0,
+          10.84,
+          61.81,
+          90.9,
+          133.65
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.redundancy.nl.vtt"
+      },
+      "en": {
+        "dur": 193.9,
+        "bytes": 4292608,
+        "scenes": [
+          0,
+          11.25,
+          67.5,
+          97.2,
+          141.78
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.redundancy.en.vtt"
+      }
+    },
+    "eng.gridplanning.flex": {
+      "poster": "src/content/courses/films/eng.gridplanning.flex.jpg",
+      "nl": {
+        "dur": 170.1,
+        "bytes": 3817222,
+        "scenes": [
+          0,
+          27.05,
+          49.63,
+          83.33,
+          110.21,
+          143.88
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.flex.nl.vtt"
+      },
+      "en": {
+        "dur": 180.7,
+        "bytes": 3977908,
+        "scenes": [
+          0,
+          29.79,
+          50.62,
+          83.85,
+          111.8,
+          150.82
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.flex.en.vtt"
+      }
+    },
+    "eng.gridplanning.storage": {
+      "poster": "src/content/courses/films/eng.gridplanning.storage.jpg",
+      "nl": {
+        "dur": 190.2,
+        "bytes": 4318105,
+        "scenes": [
+          0,
+          11.79,
+          60.29,
+          131.24
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.storage.nl.vtt"
+      },
+      "en": {
+        "dur": 207.5,
+        "bytes": 4658518,
+        "scenes": [
+          0,
+          14.08,
+          66.55,
+          141.6
+        ],
+        "vtt": "src/content/courses/films/eng.gridplanning.storage.en.vtt"
+      }
     }
   }
 }
