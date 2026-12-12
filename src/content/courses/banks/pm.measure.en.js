@@ -7,7 +7,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.measure.walk",
-        "quote": "Look through the lens of waste (muda), in Lean: work that takes time or money and adds nothing the customer pays for."
+        "quote": "Look through the lens of waste, in Lean the word muda: work that takes time or money and adds nothing the customer pays for."
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
@@ -31,7 +31,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.measure.walk",
-        "quote": "In an office these look like this: a file passed between five people, a pile of open requests, searching for a document, a request lying in an inbox, a report nobody reads, the same data typed into two systems, a form sent back for a missing field, a planner’s idea nobody asks for."
+        "quote": "a file passed between five people (transport), a pile of open requests (inventory), searching for a document (motion)"
       },
       "kind": "match",
       "q": "Match each office example to the waste it shows.",
@@ -97,7 +97,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.map",
-        "quote": "From the walk you draw a swimlane map: one lane per person or department, a box per step and arrows for the hand-offs."
+        "quote": "one lane per person or department, a box per step and arrows for the hand-offs"
       },
       "kind": "order",
       "q": "Put the steps of building a process map with times in the right order.",
@@ -115,7 +115,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.map",
-        "quote": "The number of hand-offs, because each one is a chance to wait or to lose something."
+        "quote": "The number of hand-offs, because each hand-off is a chance to wait or to lose something."
       },
       "kind": "all",
       "q": "Which numbers do you add under each box of the map? Tick all that apply.",
@@ -161,7 +161,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.vsm",
-        "quote": "Volume times lead time shows where customers wait most."
+        "quote": "Take the family where customers wait the most: volume times lead time."
       },
       "q": "Family D has 520 requests a year with a lead time of 14 working days. How many request-days of customer waiting does that represent?",
       "number": 7280,

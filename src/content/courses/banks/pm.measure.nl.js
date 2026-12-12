@@ -7,7 +7,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.measure.walk",
-        "quote": "Kijk door de bril van verspilling (muda), in Lean: werk dat tijd of geld kost en niets toevoegt waarvoor de klant betaalt."
+        "quote": "Kijk tijdens de wandeling door de bril van verspilling, in Lean het woord muda: werk dat tijd of geld kost en niets toevoegt waarvoor de klant betaalt."
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
@@ -31,7 +31,7 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.measure.walk",
-        "quote": "Op kantoor zien ze er zo uit: een dossier dat langs vijf mensen gaat, een stapel openstaande aanvragen, zoeken naar een document, een aanvraag die in een inbox ligt, een rapport dat niemand leest, dezelfde gegevens in twee systemen typen, een formulier dat terugkomt om een ontbrekend veld, een idee van een planner waar niemand om vraagt."
+        "quote": "een dossier dat langs vijf mensen gaat (transport), een stapel openstaande aanvragen (voorraad), zoeken naar een document (beweging)"
       },
       "kind": "match",
       "q": "Koppel elk kantoorvoorbeeld aan de verspilling die erin zit.",
@@ -97,7 +97,7 @@ export default {
       "level": 2,
       "source": {
         "lesson": "pm.measure.map",
-        "quote": "Uit de wandeling teken je een swimlane-kaart: één baan per persoon of afdeling, een vak per stap en pijlen voor de overdrachten."
+        "quote": "één baan per persoon of afdeling, een vak per stap en pijlen voor de overdrachten"
       },
       "kind": "order",
       "q": "Zet de stappen voor het maken van een proceskaart met tijden in de goede volgorde.",
@@ -161,7 +161,7 @@ export default {
       "level": 3,
       "source": {
         "lesson": "pm.measure.vsm",
-        "quote": "Volume maal doorlooptijd laat zien waar klanten het meest wachten."
+        "quote": "Neem de familie waar klanten het meest wachten: volume maal doorlooptijd."
       },
       "q": "Familie D heeft 520 aanvragen per jaar met een doorlooptijd van 14 werkdagen. Hoeveel aanvraagdagen klantwachten is dat?",
       "number": 7280,
