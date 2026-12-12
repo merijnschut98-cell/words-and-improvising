@@ -1785,38 +1785,120 @@ export default {
     {
       id: 'pm.approach.toolfamilies',
       gist: 'A tool is worth it when it returns more than it costs; think in tool families per kind of work and pick the smallest set.',
-      pictures: [{ id: 'pm.approach.toolfamilies.map', after: 2, alt: 'Table of the seven tool families, the kind of work each does and example tools.' }],
       title: 'Tool families and when a tool pays off',
       pre: [
         {
           q: 'A project team of five keeps its task list in Excel and mails round a new version every week. What is the first sign that a tool would pay off?',
-          options: ['Two people have improved the same version and nobody knows which one counts', 'The list has grown beyond ten lines and is less pleasant to read', 'The sponsor wants a nicer overview of the task list for the steering group', 'A colleague recommends a well-known brand and finds the Excel version outdated'],
+          options: [
+            'Two people have improved the same version and nobody knows which one counts',
+            'The list has grown beyond ten lines and is less pleasant to read',
+            'The sponsor wants a nicer overview of the task list for the steering group',
+            'A colleague recommends a well-known brand and finds the Excel version outdated',
+          ],
           answer: 'Two people have improved the same version and nobody knows which one counts',
           why: 'Version chaos and double work are the real costs of a spreadsheet. Length, looks and a brand say nothing about what the tool returns.',
         },
       ],
-      teach: [
-        'A tool is worth it when it delivers more than it costs. A spreadsheet is enough as long as you keep a list with one or two people. Once tasks depend on each other, many people update at once, or you must be able to show afterwards who did what and when (an audit trail), it gets hard.\n\nEvery tool costs time to set up and maintain. Start small.',
-        'Think in terms of a tool family: one kind of tool for one kind of work. Spreadsheet, for example Excel: lists and calculations. Scheduling tool, for example Microsoft Project or Smartsheet: tasks with dependencies and dates. Task board, for example Planner or Trello: cards in columns for who does what.\n\nThe names are examples, not a recommendation.\n\nTools serve every phase: a board in each phase, a spreadsheet or Power BI for the baseline in Measure, a statistics package only if the project needs Six Sigma statistics.',
-        'Backlog: an ordered list of work still to be done, for example in Jira or Azure DevOps Boards; mostly for software and many small items, see the lesson User stories. Documentation and knowledge: SharePoint, Teams, Loop or Confluence for decisions and agreements.\n\nWhiteboard: a digital board for sessions, for example Miro or Mural. Reporting: Power BI shows figures that come from other systems.',
-        'Why families and not brands? Products change names, merge and disappear; the work they do stays. Whoever knows the family can place any new tool in a minute: what is its job, who enters data, who reads along?\n\nThat also lets you quickly see, at a client who uses something quite different, what the thing does for the project.',
-        'The human side. Every extra tool is an extra place to keep up to date, and people only fill in what gives them something back. Choose the smallest set that carries the work.\n\nA sharp question before you propose a tool: “Which two things get better because of it, and who has to put something in it every week?” If you cannot answer that, the spreadsheet is still enough.',
+      parts: [
+        {
+          id: 'pays',
+          title: 'When a tool pays off',
+          teach: [
+            'Say five people keep the task list in Excel and email a new version every week. Two improve the same version and nobody knows which. Now a tool starts to pay off: a tool is worth it when it delivers more than it costs.\n\nA spreadsheet is enough as long as you keep a list with one or two people. It gets hard once tasks depend on each other, many people update at once, or you must be able to show afterwards who did what and when (an audit trail).',
+          ],
+          why: [
+            'A spreadsheet is a loose file: every edit makes a new version. With one or two people that stays manageable, but with more people or dependent tasks the versions drift apart quickly.',
+          ],
+          simpler: [
+            'Think of a shopping list on the fridge. With two people, pen and paper works fine. With ten housemates adding things at the same time, you argue over what is already on it, and then a shared app pays off.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'families',
+          title: 'Seven tool families',
+          teach: [
+            'Think in terms of a tool family: one kind of tool for one kind of work. Spreadsheet, for example Excel: lists and calculations. Scheduling tool, for example Microsoft Project or Smartsheet: tasks with dependencies and dates. Task board, for example Planner or Trello: cards in columns for who does what.\n\nThe names are examples, not a recommendation.',
+            'Backlog: an ordered list of work still to be done, for example in Jira or Azure DevOps Boards. Documentation and knowledge: SharePoint, Teams, Loop or Confluence for decisions and agreements. Whiteboard: a digital board for sessions, for example Miro or Mural. Reporting: Power BI shows figures that come from other systems.',
+          ],
+          why: [
+            'Each kind of work has a different shape: a list calculates, a schedule guards dependencies, a board shows who does what. A tool built for one shape is clumsy for the others.',
+            'A backlog must stay ordered, decisions must be findable, a session needs room to draw together and figures come from other sources. Each need asks for a different build.',
+          ],
+          simpler: [
+            'Think of a kitchen drawer. A knife cuts, a whisk beats, scissors snip herbs. You can try everything with one knife, but each kind of job goes faster with the tool made for it. Tool families are those drawers.',
+            'Think of a hardware shop with sections for paint, wood and electrics. You do not look for a brand first but for the section that fits your job. The families are those sections, and the brands sit on the shelves.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.toolfamilies.map',
+              alt: 'Table of the seven tool families, the kind of work each does and example tools.',
+            },
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'brands',
+          title: 'Families, not brands',
+          teach: [
+            'Why families and not brands? Products change names, merge and disappear; the work they do stays. Whoever knows the family can place any new tool in a minute: what is its job, who enters data, who reads along?\n\nThat also lets you quickly see, at a client who uses something quite different, what the thing does for the project.',
+            'Tools serve every phase of the route. A board helps in each phase, a spreadsheet or Power BI shows the baseline in Measure, and you only need a statistics package if the project calls for Six Sigma statistics.',
+          ],
+          why: [
+            'A product is packaging, the work is the content. Packaging changes with takeovers and new names, while the question who fills it in and who reads along stays the same.',
+            'Each phase asks for a different kind of work: recording, measuring, searching, testing, securing. The tool follows that work, not the other way round, so the same family returns in more than one phase.',
+          ],
+          simpler: [
+            'Think of a delivery service. The company may change its name or be taken over, but you still ask what is brought, who accepts it and who opens it. Whoever knows those questions can place any new courier at once.',
+            'Think of a building site. Each phase brings different work: groundwork, walls, roof. The builder picks the right tool for each job and does not visit a different shop for each phase. That is how you choose tools by kind of work.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'human',
+          title: 'People side and sharp question',
+          teach: [
+            'Every extra tool is an extra place to keep up to date, and people only fill in what gives them something back. Choose the smallest set that carries the work.\n\nA sharp question before you propose a tool: “Which two things get better because of it, and who has to put something in it every week?” If you cannot answer that, the spreadsheet is still enough.',
+          ],
+          why: [
+            'Filling in costs time and often gives the person filling in nothing back. What gives no benefit falls behind, and then the tool is wrong and nobody trusts it.',
+          ],
+          simpler: [
+            'Think of a shared list on the fridge that nobody gets anything out of. After a few weeks nobody writes on it. A list that helps everyone stays up to date; a list that only serves control dies.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'Excel against a board',
+          example: {
+            kind: 'worked',
+            text: 'The same project with 20 tasks and 5 people, in two ways.\n\nIn Excel: a list of 20 rows and a column for the owner. Every week a new version goes round by email; everyone spends 12 minutes reading and updating. Sometimes two people have improved the same version.\n\nIn a board in the style of Planner: the same 20 cards, the owner shows on the card, a card with a date sends a notification by itself, and there is one source. What changes: owners are visible, notifications replace emails, and nobody doubts the latest version any more.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'The same project with 20 tasks and 5 people, in two ways.\n\nIn Excel: a list of 20 rows and a column for the owner. Every week a new version goes round by email; everyone spends 12 minutes reading and updating. Sometimes two people have improved the same version.\n\nIn a board in the style of Planner: the same 20 cards, the owner shows on the card, a card with a date sends a notification by itself, and there is one source. What changes: owners are visible, notifications replace emails, and nobody doubts the latest version any more.',
-      },
       said: 'What you hear in projects: “Which version is this? Is this the latest?”',
       recall: [
         {
           q: 'When is a spreadsheet still enough for your project list?',
-          options: ['As long as there are no dependencies or many people updating at the same time', 'As long as the project lasts under a year and the team stays small', 'As long as the numbers in it are checked by one person once a month', 'As long as the team sits in one building and talks face to face'],
+          options: [
+            'As long as there are no dependencies or many people updating at the same time',
+            'As long as the project lasts under a year and the team stays small',
+            'As long as the numbers in it are checked by one person once a month',
+            'As long as the team sits in one building and talks face to face',
+          ],
           answer: 'As long as there are no dependencies or many people updating at the same time',
           why: 'Duration, sponsor and location say little; dependencies, simultaneous updating and an auditable history are the signs that a tool will pay off.',
         },
         {
           q: 'On Friday you want to run a session in which eight people place sticky notes and draw at the same time. Which tool family fits?',
-          options: ['A scheduling tool with dependencies, such as Microsoft Project', 'A task board with columns and cards, such as Planner', 'A backlog with ordered items, such as Jira', 'A whiteboard, such as Miro or Mural'],
+          options: [
+            'A scheduling tool with dependencies, such as Microsoft Project',
+            'A task board with columns and cards, such as Planner',
+            'A backlog with ordered items, such as Jira',
+            'A whiteboard, such as Miro or Mural',
+          ],
           answer: 'A whiteboard, such as Miro or Mural',
           why: 'A whiteboard is a digital board on which several people write, draw and stick notes at the same time. The other three track tasks, dependencies and work still to be done.',
         },
@@ -1830,29 +1912,87 @@ export default {
         },
         {
           q: 'A colleague says: “Just learn the brands: Planner, Trello, Jira.” Why does thinking in tool families work better?',
-          options: ['Products change name or disappear, the work they do stays', 'One product per family is what the client expects as the standard', 'Brands differ so strongly that you cannot compare them', 'A client picks its tool on the brand the adviser names anyway'],
+          options: [
+            'Products change name or disappear, the work they do stays',
+            'One product per family is what the client expects as the standard',
+            'Brands differ so strongly that you cannot compare them',
+            'A client picks its tool on the brand the adviser names anyway',
+          ],
           answer: 'Products change name or disappear, the work they do stays',
           why: 'Whoever knows the family places any new tool in a minute: what is its job, who enters, who reads along. The brand names in the lesson are examples, not a recommendation or a standard.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each tool family to the work it does.',
+          pairs: [
+            ['Spreadsheet', 'Lists and calculations'],
+            ['Scheduling tool', 'Tasks with dependencies and dates'],
+            ['Task board', 'Cards in columns for who does what'],
+            ['Backlog', 'An ordered list of work still to be done'],
+          ],
+          why: 'Each family is built for one kind of work: the spreadsheet for lists, the scheduling tool for dependencies, the board for who does what and the backlog for work still to be done.',
+        },
+        {
+          kind: 'all',
+          q: 'You want to propose an extra tool to your team. Which two things do you find out first? Select all that apply.',
+          options: [
+            'Which brands the client knows best',
+            'Which two things get better because of it',
+            'Which tool has the most functions',
+            'Who has to put something in it weekly',
+            'Whether the tool has a trial period',
+          ],
+          answers: [
+            'Which two things get better because of it',
+            'Who has to put something in it weekly',
+          ],
+          why: 'A tool pays off when it delivers something and somebody maintains it. The brand, the number of functions and a trial period say nothing about that.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The project sponsor says: “We need a tool for this project. Which package is best?” The team is six people, the project lasts three months and so far they work with a list.',
         ask: 'What do you say?',
         model: '“Good question. First I want to know what goes wrong with the list now: versions, forgotten tasks, or who does what? A board with owners and dates often solves that, and it is a small step. If it turns out later that tasks depend on each other, we look at a scheduling tool. That way you do not pay for more than needed.”',
-        rubric: ['First asks which problem the tool must solve', 'Proposes the smallest step', 'Names a clear moment to scale up'],
+        rubric: [
+          'First asks which problem the tool must solve',
+          'Proposes the smallest step',
+          'Names a clear moment to scale up',
+        ],
         pushback: {
-          lines: ['“The board thinks a board is too light. We have to look professional.”', '“We will have to switch anyway later, so we might as well take the big package right away.”'],
+          lines: [
+            '“The board thinks a board is too light. We have to look professional.”',
+            '“We will have to switch anyway later, so we might as well take the big package right away.”',
+          ],
           model: '“Professional lies in clear owners and dates, not in the package. A large package needs a month of set-up and training, and then people do not fill it in. I propose we start small now and scale up at a signal we agree beforehand. That is cheaper and we learn what we really need.”',
-          rubric: ['Moves professional from package to way of working', 'Names the hidden costs of a large package', 'Proposes an agreed scale-up signal'],
+          rubric: [
+            'Moves professional from package to way of working',
+            'Names the hidden costs of a large package',
+            'Proposes an agreed scale-up signal',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds when a tool pays off and which tool families you distinguish.',
       terms: [
-        { term: 'Tool family', def: 'A kind of tool for a kind of work, such as scheduling, task board or reporting, regardless of brand.' },
-        { term: 'Task board', def: 'A board with cards in columns that shows who has which task and how far it is.' },
-        { term: 'Scheduling tool', def: 'Software for tasks with dependencies and dates, with which you calculate and monitor a schedule.' },
-        { term: 'Backlog', def: 'An ordered list of work still to be done, with the most important at the top.' },
-        { term: 'Whiteboard', def: 'A digital board on which several people write, draw and stick notes at the same time during a session.' },
+        {
+          term: 'Tool family',
+          def: 'A kind of tool for a kind of work, such as scheduling, task board or reporting, regardless of brand.',
+        },
+        {
+          term: 'Task board',
+          def: 'A board with cards in columns that shows who has which task and how far it is.',
+        },
+        {
+          term: 'Scheduling tool',
+          def: 'Software for tasks with dependencies and dates, with which you calculate and monitor a schedule.',
+        },
+        {
+          term: 'Backlog',
+          def: 'An ordered list of work still to be done, with the most important at the top.',
+        },
+        {
+          term: 'Whiteboard',
+          def: 'A digital board on which several people write, draw and stick notes at the same time during a session.',
+        },
       ],
     },
     {
@@ -1862,33 +2002,107 @@ export default {
       pre: [
         {
           q: 'In the first hour you set up a task board for a team of five with 24 tasks. What do you base the columns on?',
-          options: ['The team members, one column per person so that everyone sees his own work', 'The months of the project, from start to handover', 'The priority of the tasks, from high to low', 'The work, such as prepare, execute and waiting for client'],
+          options: [
+            'The team members, one column per person so that everyone sees his own work',
+            'The months of the project, from start to handover',
+            'The priority of the tasks, from high to low',
+            'The work, such as prepare, execute and waiting for client',
+          ],
           answer: 'The work, such as prepare, execute and waiting for client',
           why: 'Columns based on work show where it gets stuck, for instance in Waiting for client. Columns per person hide overload; months and priority say nothing about the flow of the work.',
         },
       ],
-      teach: [
-        'A board in the style of Planner has cards in buckets, the columns. A card is one piece of work. A bucket follows the work, not the people: for example Prepare, Execute and Waiting for client.\n\nBuckets per person hide overload and turn an absent colleague into a black hole. A bucket such as Waiting for client shows exactly where the project is stuck.',
-        'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished?\n\nWithout an owner nobody picks it up, without a date there is no signal, and without a done criterion there is a debate about what “done” means. Five minutes per card, during set-up.',
-        'A label is a coloured marker, for example for a workstream or a risk. Use three to five, not fifteen. Too many colours make the board unreadable and nobody filters on them any more.\n\nDecisions and agreements do not belong on cards but in the documentation tool next to it, for example a shared page with a link from the board. The content of a good decision list is in the lesson Getting decisions made.',
-        'Run the weekly from the board. Use a filter on overdue: show only cards whose date has passed, or that are stuck. You do not read out every card.\n\nThat way the time goes to what needs attention. This is a lesson on the board as a tool; how work flows and why you start less at once is in Kanban: making the work visible and WIP limits.',
-        'The people side. A board shows everyone who is late. Do not make it a pillory: ask about a late card “what is holding you up?” and not “why are you late?”. Agree that everyone updates their own cards before the meeting.\n\nA sharp question for the first hour: “What has to be on this board so we can hold the meeting without an extra list?”',
+      parts: [
+        {
+          id: 'buckets',
+          title: 'Buckets follow the work',
+          teach: [
+            'Say your team of five has 24 tasks and you make a column per colleague. If someone is away for two weeks, his work sits in a column nobody looks at. Better is a board in the style of Planner with cards in buckets, the columns. A card is one piece of work. A bucket follows the work, not the people: Prepare, Execute, Waiting for client.\n\nA bucket such as Waiting for client shows where the project is stuck.',
+          ],
+          why: [
+            'Work flows through phases and people change. A column per phase shows where work piles up. A column per person only shows who is there, and hides what stays behind when that person drops out.',
+          ],
+          simpler: [
+            'Think of a post room with slots per department, not per postman. If a postman is ill, the mail still lies in the department’s slot and someone else picks it up. A bucket per kind of work keeps the work visible in the same way.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'card',
+          title: 'Three things on a card',
+          teach: [
+            'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished? For example: “wiring tested and signed by the electrician”.\n\nFive minutes per card, during set-up.',
+          ],
+          why: [
+            'Every missing thing leaves a gap. Without an owner everyone thinks someone else does it, without a date there is no signal when it is late, and without a done criterion the team argues about what done means.',
+          ],
+          simpler: [
+            'Think of a ticket at the bakery with a number, a pick-up time and what is in it. Without a number nobody knows whose it is, without a time you do not know when it must be ready, and without contents there is a debate. A card is that ticket.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'labels',
+          title: 'Labels and decisions',
+          teach: [
+            'A label is a coloured marker, for example for a workstream or a risk. Use three to five, not fifteen. Too many colours make the board unreadable and nobody filters on them any more.\n\nDecisions and agreements do not belong on cards but in the documentation tool next to it, for example a shared page with a link from the board.',
+          ],
+          why: [
+            'A label only works if you see the difference at a glance; with fifteen colours they look alike. A card disappears when the work is done, but a decision must stay findable.',
+          ],
+          simpler: [
+            'Think of highlighter pens. With three colours you see at once what matters; with fifteen you no longer know. And you do not write an agreement on a sticky note you throw away when the job is done, but in a notebook.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'meeting',
+          title: 'The weekly from the board',
+          teach: [
+            'Run the weekly from the board. Before the meeting, everyone updates their own cards. In the meeting you switch on the filter on overdue: it shows only cards whose date has passed, or that are stuck. For each card you ask what is holding it up, and you record decisions in the documentation tool.\n\nYou do not read out every card.',
+            'The people side. A board shows everyone who is late. Do not make it a pillory: ask about a late card “what is holding you up?” and not “why are you late?”.\n\nA sharp question for the first hour: “What has to be on this board so we can hold the meeting without an extra list?”',
+          ],
+          why: [
+            'Only what is behind needs a decision. Whoever reads out every card spends most of the time on work that simply runs and has little time left for what is stuck.',
+            'Someone who is pointed out in public starts defending and hides problems. A question about what holds it up lets the other think along instead of making excuses.',
+          ],
+          simpler: [
+            'Think of a shop inspector who only walks to the shelves that are empty. He does not need to count everything. The filter on overdue shows you only the empty shelves.',
+            'Think of a neighbour who asks if you need help because your grass is long, against a neighbour who asks why you do not mow it. With the first you keep talking, with the second you start defending yourself.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'First hour, first weekly',
+          example: {
+            kind: 'worked',
+            text: 'A team of 5 people at a manufacturer has 24 tasks for moving a line. In an hour you set up a board with three buckets: Prepare (8 cards), Execute (10) and Waiting for client (6). Each card gets an owner, a date and a done criterion, for example “wiring tested and signed by the electrician”.\n\nThe first weekly: 24 cards of 2 minutes on average is 48 minutes. With the filter on overdue there are 5 cards, 3 of them in Waiting for client. You discuss those 5 at 4 minutes per card: 20 minutes.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A team of 5 people at a manufacturer has 24 tasks for moving a line. In an hour you set up a board with three buckets: Prepare (8 cards), Execute (10) and Waiting for client (6). Each card gets an owner, a date and a done criterion, for example “wiring tested and signed by the electrician”.\n\nThe first weekly: 24 cards of 2 minutes on average is 48 minutes. With the filter on overdue there are 5 cards, 3 of them in Waiting for client. You discuss those 5 at 4 minutes per card: 20 minutes.',
-      },
       said: 'What you hear in projects: “I did do that, I just did not put it on the board.”',
       recall: [
         {
           q: 'A team member is away for two weeks. On the board nine cards sit in his bucket. What does that say about the set-up?',
-          options: ['The board is well set up, because everyone sees whose card it is', 'There are too many labels, so nobody filters on the bucket or the label any more', 'The cards lack a date, so there is no alert about the absence', 'The buckets follow people instead of work, so his work becomes a black hole'],
+          options: [
+            'The board is well set up, because everyone sees whose card it is',
+            'There are too many labels, so nobody filters on the bucket or the label any more',
+            'The cards lack a date, so there is no alert about the absence',
+            'The buckets follow people instead of work, so his work becomes a black hole',
+          ],
           answer: 'The buckets follow people instead of work, so his work becomes a black hole',
           why: 'Buckets per person hide overload and turn an absent colleague into a black hole; the owner is already on the card. Labels and dates are a different matter.',
         },
         {
           q: 'A card on the board has an owner and a date, but the team argues about when it is finished. What is missing?',
-          options: ['A label for the workstream the card belongs to', 'A done criterion: how we see it is finished', 'An estimate in hours from the owner', 'A second owner who looks along'],
+          options: [
+            'A label for the workstream the card belongs to',
+            'A done criterion: how we see it is finished',
+            'An estimate in hours from the owner',
+            'A second owner who looks along',
+          ],
           answer: 'A done criterion: how we see it is finished',
           why: 'Without a done criterion there is discussion about what done means. A label or an estimate does not help with that, and a card has one owner.',
         },
@@ -1902,30 +2116,85 @@ export default {
         },
         {
           q: 'In the weekly meeting the team decides to move the delivery back by a week. Where do you record that decision?',
-          options: ['As a card in the Done bucket, so the team can see it', 'In the documentation tool next to the board, with a link', 'As a comment under the delivery card', 'In the minutes the project manager mails after the meeting'],
+          options: [
+            'As a card in the Done bucket, so the team can see it',
+            'In the documentation tool next to the board, with a link',
+            'As a comment under the delivery card',
+            'In the minutes the project manager mails after the meeting',
+          ],
           answer: 'In the documentation tool next to the board, with a link',
           why: 'Decisions do not belong on cards but in the documentation tool next to the board, so they can be found, even after the project. A mail or a comment under a card gets lost.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each thing on a card to what goes wrong without it.',
+          pairs: [
+            ['Owner', 'Nobody picks it up'],
+            ['Date', 'There is no signal when it is late'],
+            ['Done criterion', 'A debate about when it is finished'],
+          ],
+          why: 'Each of the three closes its own gap: the owner makes sure somebody does it, the date gives the signal and the done criterion makes the end measurable.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the weekly meeting from the board in the right order.',
+          items: [
+            'Everyone updates their own cards',
+            'The filter on overdue goes on',
+            'For each card you ask what is holding it up',
+            'Decisions go in the documentation tool',
+          ],
+          why: 'First the board is correct, then you see what is behind, then you look for the cause per card and finally you record decisions where they stay findable.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. After two weeks the board is full of cards without owner or date. The team lead says: “The board does not work, let us go back to Excel.”',
         ask: 'What do you do?',
         model: '“I understand the frustration. The board is not the cause, the cards are not finished. Let us take half an hour and give every card an owner, a date and a done criterion, and delete what nobody knows any more. Then we hold the meeting from the board for a week. If it still does not work, we talk about Excel.”',
-        rubric: ['Acknowledges the frustration', 'Points at the cause: cards that are not complete', 'Proposes a short trial of a week'],
+        rubric: [
+          'Acknowledges the frustration',
+          'Points at the cause: cards that are not complete',
+          'Proposes a short trial of a week',
+        ],
         pushback: {
-          lines: ['“My people have no time to update cards.”', '“In Excel at least I see everything at a glance.”'],
+          lines: [
+            '“My people have no time to update cards.”',
+            '“In Excel at least I see everything at a glance.”',
+          ],
           model: '“Updating costs five minutes before the meeting, and the meeting gets twenty minutes shorter. That is a gain. And everything at a glance is possible on the board too, with a filter on overdue. I will show you on Friday with your own cards.”',
-          rubric: ['Sets time against gain', 'Takes the concern about overview seriously', 'Offers a concrete demonstration'],
+          rubric: [
+            'Sets time against gain',
+            'Takes the concern about overview seriously',
+            'Offers a concrete demonstration',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you set up a task board in the first hour and run the weekly meeting from it.',
       terms: [
-        { term: 'Bucket', def: 'A column on the board that bundles a kind of work, such as Prepare or Waiting for client.' },
-        { term: 'Card', def: 'One piece of work on the board, with an owner, a date and a done criterion.' },
-        { term: 'Owner', def: 'The one person responsible for getting a card done.' },
-        { term: 'Done criterion', def: 'The sentence that says how you can see that a card is finished.' },
-        { term: 'Label', def: 'A coloured marker on a card, for example for a workstream or a risk.' },
-        { term: 'Filter on overdue', def: 'A view that shows only cards whose date has passed or that are stuck.' },
+        {
+          term: 'Bucket',
+          def: 'A column on the board that bundles a kind of work, such as Prepare or Waiting for client.',
+        },
+        {
+          term: 'Card',
+          def: 'One piece of work on the board, with an owner, a date and a done criterion.',
+        },
+        {
+          term: 'Owner',
+          def: 'The one person responsible for getting a card done.',
+        },
+        {
+          term: 'Done criterion',
+          def: 'The sentence that says how you can see that a card is finished.',
+        },
+        {
+          term: 'Label',
+          def: 'A coloured marker on a card, for example for a workstream or a risk.',
+        },
+        {
+          term: 'Filter on overdue',
+          def: 'A view that shows only cards whose date has passed or that are stuck.',
+        },
       ],
     },
     {
@@ -1936,71 +2205,217 @@ export default {
         {
           kind: 'best',
           q: 'A client allows no external tools for project data, while your team works comfortably in Trello. What is the best choice?',
-          options: ['Ask the sponsor whether the rule can be lifted for this project', 'Use Trello for tasks without client data and the rest in the client’s tool', 'Anonymise the data and then put it in your own tool', 'Use the client’s tool and set up your work in it'],
+          options: [
+            'Ask the sponsor whether the rule can be lifted for this project',
+            'Use Trello for tasks without client data and the rest in the client’s tool',
+            'Anonymise the data and then put it in your own tool',
+            'Use the client’s tool and set up your work in it',
+          ],
           answer: 'Use the client’s tool and set up your work in it',
           close: 'Use Trello for tasks without client data and the rest in the client’s tool',
           why: 'Rules about client data come before convenience: use the client’s tool. Trello for tasks without client data is defensible and wins when the security officer approves, but it creates a second source and a second place to maintain.',
         },
       ],
-      teach: [
-        'You choose a tool per project, not per preference. Look at five things: size and duration, how the team is split between client and consultancy, the client’s rules, what the client already uses, and whether you want one tool per purpose or one for everything.\n\nSmall projects mostly weigh convenience; large projects mostly weigh agreements and overview.',
-        'The client’s rules come first. Guest access: may an outsider enter the client’s system, and with which rights? Client data: where may it sit, and who may access it? Many clients do not allow external tools for their data.\n\nAsk this early of their IT or security. A good tool that is not allowed is worthless.',
-        'One tool per purpose suits a plan, a board and a documentation place each in its own spot; it is precise but gives more places to maintain. One tool for everything is easy to find but serves each purpose less well.\n\nOne rule helps in both cases: every fact lives in exactly one place. If a milestone’s date sits on the board and in the plan, one will run ahead or the other lag behind.',
-        'A selection grid makes the choice explainable: rows with your requirements, such as dependencies, external guests, data rules and team size; columns with two or three options. Fill in what fits and what does not.\n\nIt is not about a total score but about which requirement decides the choice. That lets you show a sponsor or the client’s IT why you choose as you do.',
-        'Exceptions. The client forbids external tools: use theirs and set up your work in it. Half the team lives in another tool: follow the larger half, or build a bridge with a weekly export, never a move in the middle of the project.\n\nA plan with many dependencies is not carried by a board: put the plan in a scheduling tool, see the lesson Calculating the network, and the daily tasks on a board.',
+      parts: [
+        {
+          id: 'five',
+          title: 'Five things per project',
+          teach: [
+            'A job of two weeks and a line move of six months do not need the same tool. You choose a tool per project, not per preference. Look at five things: size and duration, how the team is split between client and consultancy, the client’s rules, what the client already uses, and whether you want one tool per purpose or one for everything.\n\nSmall projects mostly weigh convenience; large projects mostly weigh agreements and overview.',
+          ],
+          why: [
+            'Each of the five changes what the tool must be able to do or may do. Size sets how many agreements are needed, the client sets what is allowed and the team split sets who must have access.',
+          ],
+          simpler: [
+            'Think of choosing transport. For a trip round the corner you take the bike, for a house move a van. How far, how much stuff and which rules apply decide the choice, not what you like best yourself.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'rules',
+          title: 'The client’s rules first',
+          teach: [
+            'The client’s rules come first. Guest access: may an outsider enter the client’s system, and with which rights? Client data: where may it sit, and who may access it? Many clients do not allow external tools for their data.\n\nAsk this early of their IT or security. A good tool that is not allowed is worthless.',
+          ],
+          why: [
+            'The client is responsible for its data, not you. That is why it decides what is allowed, and a rule you find out late forces you to move halfway through your work.',
+          ],
+          simpler: [
+            'Think of a house guest who brings his own washing machine to a rented house. Whether that is allowed is up to the landlord, not the guest. You ask beforehand, before you plug the machine in.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'oneper',
+          title: 'One tool or several',
+          teach: [
+            'One tool per purpose suits a plan, a board and a documentation place each in its own spot; it is precise but gives more places to maintain. One tool for everything is easy to find but serves each purpose less well.\n\nOne rule helps in both cases: every fact lives in exactly one place. If a milestone’s date sits on the board and in the plan, one will run ahead or the other lag behind.',
+          ],
+          why: [
+            'Two places for the same fact are not updated at the same moment. They drift apart, and then nobody knows which of the two is right.',
+          ],
+          simpler: [
+            'Think of two diaries, one on the wall and one on your phone. Put an appointment in one of the two and one day you miss it in the other. Better is one diary that the rest points to.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'grid',
+          title: 'A selection grid',
+          teach: [
+            'A selection grid makes the choice explainable: rows with your requirements, such as dependencies, external guests, data rules and team size; columns with two or three options. Fill in what fits and what does not.\n\nIt is not about a total score but about which requirement decides the choice. That lets you show a sponsor or the client’s IT why you choose as you do.',
+          ],
+          why: [
+            'A total score hides that one requirement can decide everything: a tool that is not allowed does not score low but drops out. If you show which requirement it was, the other can follow the choice and contradict it.',
+          ],
+          simpler: [
+            'Think of choosing a car with a list: seven seats, tow bar, fits in the garage. A car that does not fit in the garage drops out, however nice the rest. You show which requirement decides it.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'bend',
+          title: 'When the choice bends',
+          teach: [
+            'Exceptions. The client forbids external tools: use theirs and set up your work in it. Half the team lives in another tool: follow the larger half, or build a bridge with a weekly export, never a move in the middle of the project.\n\nA plan with many dependencies is not carried by a board: put the plan in a scheduling tool and the daily tasks on a board.',
+          ],
+          why: [
+            'Moving in the middle of a project costs attention and leaves data behind, while a bridge or following the larger group costs little. And a board does not show dependencies, a scheduling tool does.',
+          ],
+          simpler: [
+            'Think of a family that swaps cars halfway through a trip because half of them want the other one. It costs time and things get left behind. Better to drive on, or agree on a place where everyone catches up.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'example',
+          title: 'Three projects, three choices',
+          example: {
+            kind: 'faded',
+            text: 'Three projects.\n\nA. Two weeks: reorganise the label printer set-up of line 2. Three people from one department.\nB. Six months: move a production line. Twenty people, three suppliers, steel with a lead time of 14 weeks on which much depends.\nC. Three months: an IT roll-out at a grid operator, where the client’s team works in Jira and you can join as an external guest.',
+            ask: 'Which tool do you choose per project, and which requirement decides?',
+            reveal: 'A: a spreadsheet or a simple board; it is too small for more and the only requirement is that everyone has access. B: a scheduling tool for the dependencies, above all the steel, plus a board for daily tasks; the dependencies decide. C: the client’s Jira as a guest; data rules and the existing way of working decide, and a board of your own would be a second source. For C, first check your guest access and rights.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Three projects.\n\nA. Two weeks: reorganise the label printer set-up of line 2. Three people from one department.\nB. Six months: move a production line. Twenty people, three suppliers, steel with a lead time of 14 weeks on which much depends.\nC. Three months: an IT roll-out at a grid operator, where the client’s team works in Jira and you can join as an external guest.',
-        ask: 'Which tool do you choose per project, and which requirement decides?',
-        reveal: 'A: a spreadsheet or a simple board; it is too small for more and the only requirement is that everyone has access. B: a scheduling tool for the dependencies, above all the steel, plus a board for daily tasks; the dependencies decide. C: the client’s Jira as a guest; data rules and the existing way of working decide, and a board of your own would be a second source. For C, first check your guest access and rights.',
-      },
       said: 'What you hear in projects: “We work with our own tool here; yours is not allowed.”',
       recall: [
         {
           kind: 'best',
           q: 'A project with twenty people, three suppliers and steel with a 14-week lead time on which much depends. Which tool set-up is the best?',
-          options: ['A board for the plan and the tasks, because that is simplest for the team', 'A spreadsheet with colours for dependencies and owners', 'A scheduling tool for the plan and a board for the daily tasks', 'Everything in one scheduling tool, including the team’s daily tasks'],
+          options: [
+            'A board for the plan and the tasks, because that is simplest for the team',
+            'A spreadsheet with colours for dependencies and owners',
+            'A scheduling tool for the plan and a board for the daily tasks',
+            'Everything in one scheduling tool, including the team’s daily tasks',
+          ],
           answer: 'A scheduling tool for the plan and a board for the daily tasks',
           close: 'Everything in one scheduling tool, including the team’s daily tasks',
           why: 'A board does not carry dependencies; a scheduling tool does, such as the steel lead time. One scheduling tool for everything is also defensible and wins when the team is small and everyone already works in it, because every fact then sits in one place.',
         },
         {
           q: 'A milestone date sits in the board and in the schedule and the two drift apart. Which rule would have prevented this?',
-          options: ['One place per date or decision; the rest refers to it', 'Keep the whole project in one package, documents and plan included', 'Have two people enter the same date and compare the differences', 'Make the schedule leading and update the board by hand once a month'],
+          options: [
+            'One place per date or decision; the rest refers to it',
+            'Keep the whole project in one package, documents and plan included',
+            'Have two people enter the same date and compare the differences',
+            'Make the schedule leading and update the board by hand once a month',
+          ],
           answer: 'One place per date or decision; the rest refers to it',
           why: 'One place per fact prevents two versions drifting apart; the other system shows or exports it. Everything in one tool does not enforce it, and entering twice is precisely double entry. Updating the board by hand keeps two places, so they drift apart again. Updating the board by hand keeps two places, so they drift apart again.',
         },
         {
           q: 'In a week you start at a grid operator and want to prepare your tool. Which question do you ask their IT or security first?',
-          options: ['Which tool has the best dashboards for the sponsor?', 'May outsiders enter and may client data sit there?', 'Which tool is the cheapest for the whole project?', 'Which tools do their other projects already use?'],
+          options: [
+            'Which tool has the best dashboards for the sponsor?',
+            'May outsiders enter and may client data sit there?',
+            'Which tool is the cheapest for the whole project?',
+            'Which tools do their other projects already use?',
+          ],
           answer: 'May outsiders enter and may client data sit there?',
           why: 'The client’s rules come first: what is not allowed, you need not compare. Dashboards, price and what other projects use come after.',
         },
         {
           q: 'Six of the twelve team members already work in Jira, the other six in your board. The project is halfway. What do you do?',
-          options: ['Move the whole team to one of the two tools this week', 'Keep both administrations side by side, with a weekly check', 'Follow the larger group or bridge with a weekly export', 'Pick a third tool and have both groups move to it together'],
+          options: [
+            'Move the whole team to one of the two tools this week',
+            'Keep both administrations side by side, with a weekly check',
+            'Follow the larger group or bridge with a weekly export',
+            'Pick a third tool and have both groups move to it together',
+          ],
           answer: 'Follow the larger group or bridge with a weekly export',
           why: 'A move in the middle of a project costs more than it returns; follow the larger group or build a bridge with a weekly export. Two administrations or a third tool only make it worse.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each project from the example to the choice that fits.',
+          pairs: [
+            ['Label printer, two weeks, three people', 'A spreadsheet or a simple board'],
+            ['Line move, six months, steel with a long lead time', 'A scheduling tool plus a board'],
+            ['IT roll-out as a guest at a grid operator', 'The client’s Jira'],
+          ],
+          why: 'The small project decides on convenience, the line move on dependencies and the IT roll-out on the client’s data rules and existing way of working.',
+        },
+        {
+          q: 'You put your selection grid before the client’s IT. What is the conversation about?',
+          options: [
+            'Which requirement decided the choice',
+            'Which tool got the highest total score',
+            'How many options you put in the columns',
+            'Which tool your own team likes best to use',
+          ],
+          answer: 'Which requirement decided the choice',
+          why: 'The grid makes the choice explainable by showing which requirement decides. A total score or the number of options tells the client’s IT nothing about that.',
+        },
+        {
+          kind: 'all',
+          q: 'You are choosing a tool for a new project. Which three things do you check? Select all that apply.',
+          options: ['Which tool you like best yourself', 'How big and how long the project is', 'The client’s rules on external tools', 'Which tool has the trendiest name', 'What the client already uses'],
+          answers: ['How big and how long the project is', 'The client’s rules on external tools', 'What the client already uses'],
+          why: 'The choice follows the project and the client: size and duration, their rules and what they already use. Your own taste or a trendy name decides nothing.',
         },
       ],
       situation: {
         scene: 'You are at a grid operator. The client’s team works in Jira. Your fellow consultant proposes setting up a board of your own for reporting, “because it is clearer”.',
         ask: 'What do you say?',
         model: '“It is certainly clearer, but then we have two sources and somebody has to retype every week. I propose we set up a view in their Jira that feeds our reporting. Then the work stays in one place and we can still show the overview you want. I will first check with their administrator what I may do as a guest.”',
-        rubric: ['Acknowledges the wish for overview', 'Names the risk of two sources', 'Proposes a view in their tool and checks the rights'],
+        rubric: [
+          'Acknowledges the wish for overview',
+          'Names the risk of two sources',
+          'Proposes a view in their tool and checks the rights',
+        ],
         pushback: {
-          lines: ['“Their Jira is messy. Our own board is much clearer for the steering group.”', '“If we put everything in their tool, we depend on their administrator.”'],
+          lines: [
+            '“Their Jira is messy. Our own board is much clearer for the steering group.”',
+            '“If we put everything in their tool, we depend on their administrator.”',
+          ],
           model: '“Then we make the view for the steering group neat, so that it is right in their Jira. And the dependence on their administrator exists anyway if we have a board of our own: it is about their data. Better to get to know him now than to defend a deviating number in three months.”',
-          rubric: ['Takes the wish for overview seriously', 'Points out that the dependence exists anyway', 'Chooses a relationship with the administrator'],
+          rubric: [
+            'Takes the wish for overview seriously',
+            'Points out that the dependence exists anyway',
+            'Chooses a relationship with the administrator',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you choose the tool for a project and which requirement decides.',
       terms: [
-        { term: 'One tool per purpose', def: 'A separate tool for planning, tasks and documents, instead of everything in one package.' },
-        { term: 'Guest access', def: 'Access of an outsider to the client’s system, with limited rights.' },
-        { term: 'Client data', def: 'Data of the client for which the client decides where it may sit and who may access it.' },
-        { term: 'Selection grid', def: 'A table of requirements and options that shows which requirement decides the choice.' },
+        {
+          term: 'One tool per purpose',
+          def: 'A separate tool for planning, tasks and documents, instead of everything in one package.',
+        },
+        {
+          term: 'Guest access',
+          def: 'Access of an outsider to the client’s system, with limited rights.',
+        },
+        {
+          term: 'Client data',
+          def: 'Data of the client for which the client decides where it may sit and who may access it.',
+        },
+        {
+          term: 'Selection grid',
+          def: 'A table of requirements and options that shows which requirement decides the choice.',
+        },
       ],
     },
     {
@@ -2011,25 +2426,103 @@ export default {
         {
           kind: 'best',
           q: 'A client says: “Just bring your own Miro and Trello.” What is the best first question?',
-          options: ['Who maintains and pays for the tools once your assignment is done?', 'Which of the client’s teams will work in which tool later?', 'May client data sit in those tools under their security rules?', 'Can the tools be linked to their system of record?'],
+          options: [
+            'Who maintains and pays for the tools once your assignment is done?',
+            'Which of the client’s teams will work in which tool later?',
+            'May client data sit in those tools under their security rules?',
+            'Can the tools be linked to their system of record?',
+          ],
           answer: 'May client data sit in those tools under their security rules?',
           close: 'Who maintains and pays for the tools once your assignment is done?',
           why: 'First the question whether it is allowed; the other three questions are good and come afterwards. Who maintains after your departure only wins once the tools may be used at all.',
         },
       ],
-      teach: [
-        'What a senior weighs goes beyond the project. Tool sprawl: every team brings its own tools, and after a year there are five boards and nobody knows which is the plan. Every tool is also a place where people must learn, log in and maintain.\n\nDo not only ask what the tool can do, but what it does to the total number of places where work lives.',
-        'Data residency is about where data sits and who can access it under which rules. A tool of your consultancy with client data in it may go against the client’s rules, even if it works well technically.\n\nYou give no legal advice here; you ask the client’s security officer and write down the answer. At a grid operator or plant with sensitive data this is often decisive.',
-        'Integration and double entry: every link between tools can break, and every retyping costs hours and gives errors. The credible questions are short: which system is the system of record (where the truth sits), who feeds it, and what is the cut-off moment at which the figures are fixed?\n\nIf nobody can answer those three, you are building not a tool but an argument.',
-        'Ownership after you leave: who maintains and pays for the tool when you are gone? See the lesson Leaving without dependency. A fine board nobody maintains after you leave leaves an empty spot behind.\n\nAnd adoption is a change in itself: people must want and be able to use it. How that works is in the lesson What really drives adoption. A tool without adoption is a cost item.',
-        'One line on AI assistants in project tools. They can be useful for summaries and first drafts, but they summarise what is in the tool. Data quality and confidentiality rules remain decisive: if outdated cards sit in it, the summary is outdated too.\n\nSee them as writing help, not as a source of truth, and ask the client whether their rules allow the use.',
+      parts: [
+        {
+          id: 'sprawl',
+          title: 'Tool sprawl',
+          teach: [
+            'Say four teams of a client each bring their own tool. After a year there are four boards and nobody knows which is the plan. That is called tool sprawl. Every tool is a place where people must learn, log in and maintain.\n\nDo not only ask what the tool can do, but what it does to the total number of places where work lives.',
+          ],
+          why: [
+            'Every tool is a small burden: a password, a way of working, a place to look. Those costs add up per team, while each single tool looks sensible.',
+          ],
+          simpler: [
+            'Think of a kitchen with a separate gadget for each thing: an egg cooker, a toaster, a juicer. Each is handy, but together they fill the cupboard and you no longer know where the knife is. Each extra tool fills the cupboard more.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'residency',
+          title: 'Where client data sits',
+          teach: [
+            'Say your consultancy has a board of its own that works well. If you put client data in it, that may go against the client’s rules. Data residency is about where data sits and who can access it under which rules.\n\nYou give no legal advice here; you ask the client’s security officer and write down the answer. At a grid operator or plant with sensitive data this is often decisive.',
+          ],
+          why: [
+            'Where data sits decides which rules apply and who is in charge. The client bears the consequences of a leak, so it sets the rules, and no feature of the tool can replace that.',
+          ],
+          simpler: [
+            'Think of taking somebody else’s bunch of keys to work. The keys are fine, but they belong in a place the owner knows and approves. Where client data sits, the client should know about it.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'integration',
+          title: 'Links and double entry',
+          teach: [
+            'Say four team leads each retype their figures into the monthly report for 3 hours a month. That is double entry: it costs hours and gives errors, and every link between tools can break. Three short questions bring order: which system is the system of record (where the truth sits), who feeds it, and what is the cut-off moment at which the figures are fixed?\n\nIf nobody can answer those three, you are building not a tool but an argument.',
+          ],
+          why: [
+            'Without one source of truth every figure exists in more versions. Whoever retypes makes a new copy that can differ, so the errors and the hours grow with the number of places.',
+          ],
+          simpler: [
+            'Think of three people who each keep their own member list for a club. Whoever puts a new member’s address in one list forgets the other two. The membership administration is the system of record: that is where it is right.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ownership',
+          title: 'After you leave, and adoption',
+          teach: [
+            'Say you build a board the team uses well. On the day you leave, nobody asks who maintains it. Ownership after you leave: who maintains and pays for the tool when you are gone? Without an answer an empty spot is left behind.',
+            'Adoption is a change in itself: people must want and be able to use the tool, and that does not happen by itself. A tool without adoption is a cost item.',
+          ],
+          why: [
+            'A tool lives off somebody who updates, maintains and pays for it. That was you, and if you leave without a handover the updating stops and nobody trusts it any more.',
+            'A tool nobody uses still costs maintenance and time. The benefit only comes when people start using it in their daily work, and that takes attention.',
+          ],
+          simpler: [
+            'Think of a vegetable garden you laid out for the neighbours. With no agreement on who waters it, it is full of weeds after your holiday. The garden was fine; a gardener was missing.',
+            'Think of a gym membership. It costs money every month, even if you never go. Only when you actually go does it give something back. A tool without adoption is such a membership.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ai',
+          title: 'AI assistants in project tools',
+          teach: [
+            'One line on AI assistants in project tools. They can be useful for summaries and first drafts, but they summarise what is in the tool. Data quality and confidentiality rules remain decisive: if outdated cards sit in it, the summary is outdated too.\n\nSee them as writing help, not as a source of truth, and ask the client whether their rules allow the use.',
+          ],
+          why: [
+            'A summary only knows what is in the tool. If the input is outdated or incomplete, the output is written smoothly but wrong, and that is less noticeable than a messy list.',
+          ],
+          simpler: [
+            'Think of a secretary who writes up your notes neatly. If there is a mistake in your notes, it now sits in a nice sentence. You still have to check what you get back.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'A client with four tools',
+          example: {
+            kind: 'faded',
+            text: 'A client, a manufacturer, says: “Just bring your own Miro and Trello, then we work in those.” Four teams each work in a tool of their own. The four team leads each retype their figures into the monthly report for 3 hours a month. The client has a security officer, but nobody has spoken to them yet.',
+            ask: 'What do you weigh, and what do you propose?',
+            reveal: 'You weigh: may client data sit in those tools (ask the security officer), who feeds which system and what is the system of record, and who maintains and pays after you leave. The retyping costs 4 × 3 × 12 = 144 hours a year, a sign of sprawl. Propose: first one conversation with the security officer, then one tool as the source with a link or export to the monthly report, and a named administrator at the client. Agree that your Miro is used only for sessions without client data.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A client, a manufacturer, says: “Just bring your own Miro and Trello, then we work in those.” Four teams each work in a tool of their own. The four team leads each retype their figures into the monthly report for 3 hours a month. The client has a security officer, but nobody has spoken to them yet.',
-        ask: 'What do you weigh, and what do you propose?',
-        reveal: 'You weigh: may client data sit in those tools (ask the security officer), who feeds which system and what is the system of record, and who maintains and pays after you leave. The retyping costs 4 × 3 × 12 = 144 hours a year, a sign of sprawl. Propose: first one conversation with the security officer, then one tool as the source with a link or export to the monthly report, and a named administrator at the client. Agree that your Miro is used only for sessions without client data.',
-      },
       said: 'What you hear in projects: “Everybody has his own sheet, I just work with that.”',
       recall: [
         {
@@ -2042,40 +2535,115 @@ export default {
         },
         {
           q: 'In a client’s department three people each name a different system as the place of the project budget. Which three questions do you ask to find out?',
-          options: ['Who bought the tool, who uses it most and what does it cost per user?', 'Which system is the source, who feeds it and what is the cut-off?', 'Which links exist, which figures are fed and who manages the logins?', 'Which system is fastest, which cheapest and which is used most?'],
+          options: [
+            'Who bought the tool, who uses it most and what does it cost per user?',
+            'Which system is the source, who feeds it and what is the cut-off?',
+            'Which links exist, which figures are fed and who manages the logins?',
+            'Which system is fastest, which cheapest and which is used most?',
+          ],
           answer: 'Which system is the source, who feeds it and what is the cut-off?',
           why: 'In a dispute about where the truth sits, source, feeding and cut-off are what matter. Costs, links and usage are useful facts, but do not settle which system counts.',
         },
         {
           q: 'For a six-month project you set up a board the team uses well. How do you weigh the cost of this board after you leave?',
-          options: ['Someone at the client must maintain and pay for it, or it leaves an empty spot', 'The subscription is the cost that counts, and the client pays it by default', 'The client takes the board over by itself because the team is used to it', 'A board is free to copy, so after you leave it costs nothing'],
+          options: [
+            'Someone at the client must maintain and pay for it, or it leaves an empty spot',
+            'The subscription is the cost that counts, and the client pays it by default',
+            'The client takes the board over by itself because the team is used to it',
+            'A board is free to copy, so after you leave it costs nothing',
+          ],
           answer: 'Someone at the client must maintain and pay for it, or it leaves an empty spot',
           why: 'What remains after you must have an owner who maintains and pays. The subscription is only part of the cost, and that the team is used to it is adoption, not yet maintenance.',
         },
         {
           q: 'A team member suggests having an AI assistant in the project board summarise the weekly status. Many cards have not been updated for months. What is the wisest use?',
-          options: ['Have it write a first draft and check it yourself', 'Send the summary straight to the sponsor to save time', 'Use the summary as the source of truth for progress', 'Let the assistant decide which outdated cards can be closed'],
+          options: [
+            'Have it write a first draft and check it yourself',
+            'Send the summary straight to the sponsor to save time',
+            'Use the summary as the source of truth for progress',
+            'Let the assistant decide which outdated cards can be closed',
+          ],
           answer: 'Have it write a first draft and check it yourself',
           why: 'The assistant summarises what is there; if outdated cards are in, the summary is outdated too. Quality and confidentiality stay with you, so a draft you check yourself.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each concept to what it means.',
+          pairs: [
+            ['Tool sprawl', 'Teams have their own tools and nobody knows which is the plan'],
+            ['Data residency', 'Where data sits and who can access it under which rules'],
+            ['System of record', 'The place where the truth sits'],
+            ['Ownership after you leave', 'Who maintains and pays for the tool when you are gone'],
+          ],
+          why: 'Each concept names a cost of a tool: too many places, the client’s rules on data, an unclear source of figures and a tool without an administrator.',
+        },
+        {
+          q: 'Your consultancy wants to put client data in its own board. Who decides whether that is allowed?',
+          options: [
+            'You yourself, because it is your tool and you are responsible for the work',
+            'The client’s security officer, and you write down the answer',
+            'The sponsor, based on what the tool can do',
+            'The team, by voting on which tool works best',
+          ],
+          answer: 'The client’s security officer, and you write down the answer',
+          why: 'It concerns the client’s rules on its data. That is not legal advice from you and not a choice on convenience: you ask and record the answer.',
+        },
+        {
+          kind: 'all',
+          q: 'Which two things point to tool sprawl at a client? Select all that apply.',
+          options: [
+            'One board in which the team works',
+            'After a year four boards and nobody knows which is the plan',
+            'Teams bring their own tool',
+            'One fixed administrator for the tool',
+          ],
+          answers: [
+            'After a year four boards and nobody knows which is the plan',
+            'Teams bring their own tool',
+          ],
+          why: 'Sprawl arises when teams bring their own tool and more boards appear than anyone can oversee. One board and a fixed administrator are the opposite.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The sponsor wants you to introduce a new tool “because that is modern”. The team already has three tools. Nobody can say which one holds the plan.',
         ask: 'What do you say?',
         model: '“I understand you want to modernise. Before we add anything, I want to know which of the three holds the plan now, who feeds it and when the figures are fixed. Once we have that, I will see whether we can drop one instead of adding one. That brings you gain and less hassle for the team.”',
-        rubric: ['Acknowledges the wish to modernise', 'Asks the three questions on record, feeding and cut-off', 'Proposes to drop rather than add'],
+        rubric: [
+          'Acknowledges the wish to modernise',
+          'Asks the three questions on record, feeding and cut-off',
+          'Proposes to drop rather than add',
+        ],
         pushback: {
-          lines: ['“A new tool is a signal to the board that we are doing something.”', '“Tidying up only costs time; I want to see results.”'],
+          lines: [
+            '“A new tool is a signal to the board that we are doing something.”',
+            '“Tidying up only costs time; I want to see results.”',
+          ],
           model: '“The signal can also be that you tidy the landscape and make the reporting reliable within a week. That is a result the board sees: one figure everyone stands behind. In two weeks I will show you how many hours the team now loses to retyping and how much that improves.”',
-          rubric: ['Offers the sponsor another signal', 'Links tidying up to a result for the board', 'Promises a measurable interim result'],
+          rubric: [
+            'Offers the sponsor another signal',
+            'Links tidying up to a result for the board',
+            'Promises a measurable interim result',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds which costs of a tool you weigh as a senior, besides what it can do.',
       terms: [
-        { term: 'Tool sprawl', def: 'The phenomenon that every team brings its own tools until nobody knows which holds the plan.' },
-        { term: 'Data residency', def: 'Where data sits and who can access it under which rules, as the client prescribes.' },
-        { term: 'Ownership after you leave', def: 'Who maintains and pays for a tool once the consultant is gone.' },
-        { term: 'Adoption', def: 'People actually using the new way of working, also when nobody is watching.' },
+        {
+          term: 'Tool sprawl',
+          def: 'The phenomenon that every team brings its own tools until nobody knows which holds the plan.',
+        },
+        {
+          term: 'Data residency',
+          def: 'Where data sits and who can access it under which rules, as the client prescribes.',
+        },
+        {
+          term: 'Ownership after you leave',
+          def: 'Who maintains and pays for a tool once the consultant is gone.',
+        },
+        {
+          term: 'Adoption',
+          def: 'People actually using the new way of working, also when nobody is watching.',
+        },
       ],
     },
     {

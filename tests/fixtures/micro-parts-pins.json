@@ -897,6 +897,36 @@
       "pmo",
       "experts",
       "example"
+    ],
+    "pm.approach.toolfamilies": [
+      "pays",
+      "families",
+      "brands",
+      "human",
+      "example"
+    ],
+    "pm.approach.board": [
+      "buckets",
+      "card",
+      "labels",
+      "meeting",
+      "example"
+    ],
+    "pm.approach.toolchoice": [
+      "five",
+      "rules",
+      "oneper",
+      "grid",
+      "bend",
+      "example"
+    ],
+    "pm.approach.toolcost": [
+      "sprawl",
+      "residency",
+      "integration",
+      "ownership",
+      "ai",
+      "example"
     ]
   }
 }

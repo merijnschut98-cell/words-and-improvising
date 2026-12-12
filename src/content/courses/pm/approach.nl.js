@@ -1780,38 +1780,120 @@ export default {
     {
       id: 'pm.approach.toolfamilies',
       gist: 'Een tool loont als hij meer oplevert dan hij kost; denk in toolfamilies per soort werk en kies de kleinste set.',
-      pictures: [{ id: 'pm.approach.toolfamilies.map', after: 2, alt: 'Tabel met de zeven toolfamilies, het soort werk dat elke familie doet en voorbeeldtools erbij.' }],
       title: 'Toolfamilies en wanneer een tool loont',
       pre: [
         {
           q: 'Een projectteam van vijf mensen houdt de takenlijst bij in Excel en mailt elke week een nieuwe versie rond. Wat is het eerste teken dat een tool zou lonen?',
-          options: ['Twee mensen hebben dezelfde versie verbeterd en niemand weet welke geldt', 'De lijst is langer dan tien regels geworden en leest minder prettig', 'De sponsor wil een mooier overzicht van de takenlijst voor de stuurgroep', 'Een collega raadt een bekend merk aan en vindt de versie in Excel verouderd'],
+          options: [
+            'Twee mensen hebben dezelfde versie verbeterd en niemand weet welke geldt',
+            'De lijst is langer dan tien regels geworden en leest minder prettig',
+            'De sponsor wil een mooier overzicht van de takenlijst voor de stuurgroep',
+            'Een collega raadt een bekend merk aan en vindt de versie in Excel verouderd',
+          ],
           answer: 'Twee mensen hebben dezelfde versie verbeterd en niemand weet welke geldt',
           why: 'Versiechaos en dubbel werk zijn de echte kosten van een spreadsheet. Lengte, uiterlijk en een merk zeggen niets over wat de tool oplevert.',
         },
       ],
-      teach: [
-        'Een tool is het waard als hij meer oplevert dan hij kost. Een spreadsheet is genoeg zolang je een lijst bijhoudt met een of twee mensen. Zodra taken van elkaar afhangen, veel mensen tegelijk bijwerken of je achteraf moet kunnen laten zien wie wat wanneer deed (een controleerbare geschiedenis), wordt het lastig.\n\nElke tool kost tijd om in te richten en bij te houden. Begin klein.',
-        'Denk in toolfamilies (tool families): een soort tool per soort werk. Spreadsheet, bijvoorbeeld Excel: lijsten en berekeningen. Planningstool (scheduling tool), bijvoorbeeld Microsoft Project of Smartsheet: taken met afhankelijkheden en data. Takenbord (task board), bijvoorbeeld Planner of Trello: kaarten in kolommen voor wie wat doet.\n\nDe namen zijn voorbeelden, geen aanbeveling.\n\nGereedschap dient alle fasen: een bord in elke fase, een spreadsheet of Power BI voor de nulmeting in Measure, een statistiekpakket alleen als het project Six Sigma-statistiek nodig heeft.',
-        'Backlog: een geordende lijst van werk dat nog moet gebeuren, bijvoorbeeld in Jira of Azure DevOps Boards; vooral bij software en veel kleine items, zie de les User stories. Documentatie en kennis: SharePoint, Teams, Loop of Confluence voor besluiten en afspraken.\n\nSamenwerkingsbord (whiteboard): een digitaal bord voor sessies, bijvoorbeeld Miro of Mural. Rapportage: Power BI laat cijfers zien die uit andere systemen komen.',
-        'Waarom families en geen merken? Producten veranderen van naam, worden samengevoegd en verdwijnen; het werk dat ze doen blijft. Wie de familie kent, kan elke nieuwe tool in een minuut plaatsen: wat is zijn taak, wie voert in, wie leest mee?\n\nZo kun je ook bij een klant die iets heel anders gebruikt, snel zien wat het ding voor het project doet.',
-        'De menselijke kant. Elke extra tool is een extra plek om bij te houden, en mensen vullen alleen in wat hen iets oplevert. Kies de kleinste set die het werk draagt.\n\nEen scherpe vraag voordat je een tool voorstelt: “Welke twee dingen gaan er beter door, en wie moet er elke week iets in zetten?” Kun je dat niet beantwoorden, dan is de spreadsheet nog genoeg.',
+      parts: [
+        {
+          id: 'pays',
+          title: 'Wanneer een tool loont',
+          teach: [
+            'Stel: vijf mensen houden de takenlijst bij in Excel en mailen elke week een nieuwe versie rond. Twee van hen verbeteren dezelfde versie en niemand weet welke geldt. Nu begint een tool te lonen: een tool is het waard als hij meer oplevert dan hij kost.\n\nEen spreadsheet is genoeg zolang je een lijst bijhoudt met een of twee mensen. Het wordt lastig zodra taken van elkaar afhangen, veel mensen tegelijk bijwerken of je achteraf moet laten zien wie wat wanneer deed (een controleerbare geschiedenis).',
+          ],
+          why: [
+            'Een spreadsheet is een los bestand: elke bewerking maakt een nieuwe versie. Met een of twee mensen is dat te overzien, maar met meer mensen of afhankelijke taken lopen de versies snel uiteen.',
+          ],
+          simpler: [
+            'Denk aan een boodschappenlijstje op de koelkast. Met twee mensen werkt pen en papier prima. Met tien huisgenoten die tegelijk iets willen toevoegen, ontstaat ruzie over wat er al op staat, en dan loont een gedeelde app.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'families',
+          title: 'Zeven toolfamilies',
+          teach: [
+            'Denk in toolfamilies (tool families): een soort tool per soort werk. Spreadsheet, bijvoorbeeld Excel: lijsten en berekeningen. Planningstool (scheduling tool), bijvoorbeeld Microsoft Project of Smartsheet: taken met afhankelijkheden en data. Takenbord (task board), bijvoorbeeld Planner of Trello: kaarten in kolommen voor wie wat doet.\n\nDe namen zijn voorbeelden, geen aanbeveling.',
+            'Backlog: een geordende lijst van werk dat nog moet gebeuren, bijvoorbeeld in Jira of Azure DevOps Boards. Documentatie en kennis: SharePoint, Teams, Loop of Confluence voor besluiten en afspraken. Samenwerkingsbord (whiteboard): een digitaal bord voor sessies, bijvoorbeeld Miro of Mural. Rapportage: Power BI laat cijfers zien die uit andere systemen komen.',
+          ],
+          why: [
+            'Elk soort werk heeft een andere vorm: een lijst rekent, een planning bewaakt afhankelijkheden, een bord toont wie wat doet. Een tool die voor één vorm is gebouwd, is voor de andere vormen onhandig.',
+            'Een backlog moet geordend blijven, besluiten moeten terug te vinden zijn, een sessie vraagt ruimte om samen te tekenen en cijfers komen uit andere bronnen. Elke eis vraagt een andere bouw.',
+          ],
+          simpler: [
+            'Denk aan een keukenla. Een mes snijdt, een garde klopt, een schaar knipt kruiden. Met één mes kun je alles proberen, maar elk soort werk gaat sneller met het gereedschap dat daarvoor gemaakt is. Toolfamilies zijn die laden.',
+            'Denk aan een gereedschapswinkel met afdelingen voor verf, hout en elektra. Je zoekt niet eerst een merk maar eerst de afdeling bij je klus. De families zijn die afdelingen, en de merken staan op de planken.',
+          ],
+          pictures: [
+            {
+              id: 'pm.approach.toolfamilies.map',
+              alt: 'Tabel met de zeven toolfamilies, het soort werk dat elke familie doet en voorbeeldtools erbij.',
+            },
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'brands',
+          title: 'Families en geen merken',
+          teach: [
+            'Waarom families en geen merken? Producten veranderen van naam, worden samengevoegd en verdwijnen; het werk dat ze doen blijft. Wie de familie kent, kan elke nieuwe tool in een minuut plaatsen: wat is zijn taak, wie voert in, wie leest mee?\n\nZo zie je ook bij een klant die iets heel anders gebruikt, snel wat het ding voor het project doet.',
+            'Gereedschap dient alle fasen van de route. Een bord helpt in elke fase, een spreadsheet of Power BI laat in Measure de nulmeting zien, en een statistiekpakket heb je alleen nodig als het project Six Sigma-statistiek vraagt.',
+          ],
+          why: [
+            'Een product is een verpakking, het werk is de inhoud. Verpakkingen wisselen door overnames en nieuwe namen, terwijl de vraag wie invult en wie meeleest dezelfde blijft.',
+            'Elke fase vraagt een ander soort werk: vastleggen, meten, zoeken, testen, borgen. De tool volgt dat werk, niet andersom, dus dezelfde familie komt in meer dan één fase terug.',
+          ],
+          simpler: [
+            'Denk aan een bezorgdienst. Het bedrijf kan van naam veranderen of worden overgenomen, maar je vraagt nog steeds wat er wordt gebracht, wie het aanneemt en wie het opent. Wie die vragen kent, plaatst elke nieuwe bezorger meteen.',
+            'Denk aan een bouwplaats. Elke fase brengt ander werk: grondwerk, muren, dak. De bouwvakker pakt voor elk werk het passende gereedschap en gaat niet voor elke fase naar een andere winkel. Zo kies je tools per soort werk.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'human',
+          title: 'De mensenkant en de scherpe vraag',
+          teach: [
+            'Elke extra tool is een extra plek om bij te houden, en mensen vullen alleen in wat hen iets oplevert. Kies de kleinste set die het werk draagt.\n\nEen scherpe vraag voordat je een tool voorstelt: “Welke twee dingen gaan er beter door, en wie moet er elke week iets in zetten?” Kun je dat niet beantwoorden, dan is de spreadsheet nog genoeg.',
+          ],
+          why: [
+            'Invullen kost tijd en levert de invuller zelf vaak niets op. Wat geen voordeel geeft, raakt achterop, en dan klopt de tool niet meer en vertrouwt niemand hem.',
+          ],
+          simpler: [
+            'Denk aan een gezamenlijke lijst op de koelkast waar niemand iets van terugziet. Na een paar weken schrijft niemand er nog op. Een lijst die iedereen helpt, blijft bijgewerkt; een lijst die alleen controle dient, gaat dood.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'Excel tegenover een bord',
+          example: {
+            kind: 'worked',
+            text: 'Hetzelfde project met 20 taken en 5 mensen, op twee manieren.\n\nIn Excel: een lijst met 20 regels en een kolom voor de eigenaar. Elke week gaat een nieuwe versie per mail rond; iedereen besteedt 12 minuten aan lezen en bijwerken. Soms hebben twee mensen dezelfde versie verbeterd.\n\nIn een bord in de stijl van Planner: dezelfde 20 kaarten, de eigenaar staat zichtbaar op de kaart, een kaart met een datum geeft vanzelf een melding, en er is één bron. Wat verandert: eigenaren zijn zichtbaar, meldingen vervangen mails, en niemand twijfelt nog over de laatste versie.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Hetzelfde project met 20 taken en 5 mensen, op twee manieren.\n\nIn Excel: een lijst met 20 regels en een kolom voor de eigenaar. Elke week gaat een nieuwe versie per mail rond; iedereen besteedt 12 minuten aan lezen en bijwerken. Soms hebben twee mensen dezelfde versie verbeterd.\n\nIn een bord in de stijl van Planner: dezelfde 20 kaarten, de eigenaar staat zichtbaar op de kaart, een kaart met een datum geeft vanzelf een melding, en er is één bron. Wat verandert: eigenaren zijn zichtbaar, meldingen vervangen mails, en niemand twijfelt nog over de laatste versie.',
-      },
       said: 'Wat je hoort in projecten: “Welke versie is dit? Is dit de laatste?”',
       recall: [
         {
           q: 'Wanneer is een spreadsheet voor je projectlijst nog genoeg?',
-          options: ['Zolang er geen afhankelijkheden of veel gelijktijdige bijwerkers zijn', 'Zolang het project korter dan een jaar duurt en het team klein blijft', 'Zolang de cijfers erin maandelijks door één persoon worden gecontroleerd', 'Zolang het team in één gebouw zit en elkaar spreekt'],
+          options: [
+            'Zolang er geen afhankelijkheden of veel gelijktijdige bijwerkers zijn',
+            'Zolang het project korter dan een jaar duurt en het team klein blijft',
+            'Zolang de cijfers erin maandelijks door één persoon worden gecontroleerd',
+            'Zolang het team in één gebouw zit en elkaar spreekt',
+          ],
           answer: 'Zolang er geen afhankelijkheden of veel gelijktijdige bijwerkers zijn',
           why: 'Duur, sponsor en locatie zeggen weinig; afhankelijkheden, gelijktijdig bijwerken en een controleerbare geschiedenis zijn de signalen dat een tool gaat lonen.',
         },
         {
           q: 'Je wilt vrijdag met acht mensen een sessie houden waarin ze tegelijk plakbriefjes plaatsen en tekenen. Welke toolfamilie past?',
-          options: ['Een planningstool met afhankelijkheden, zoals Microsoft Project', 'Een takenbord met kolommen en kaarten, zoals Planner', 'Een backlog met geordende items, zoals Jira', 'Een samenwerkingsbord, zoals Miro of Mural'],
+          options: [
+            'Een planningstool met afhankelijkheden, zoals Microsoft Project',
+            'Een takenbord met kolommen en kaarten, zoals Planner',
+            'Een backlog met geordende items, zoals Jira',
+            'Een samenwerkingsbord, zoals Miro of Mural',
+          ],
           answer: 'Een samenwerkingsbord, zoals Miro of Mural',
           why: 'Een samenwerkingsbord is een digitaal bord waarop meerdere mensen tegelijk schrijven, tekenen en plakken. De andere drie bewaken taken, afhankelijkheden en werk dat nog moet gebeuren.',
         },
@@ -1825,29 +1907,84 @@ export default {
         },
         {
           q: 'Een collega zegt: “Leer gewoon de merken: Planner, Trello, Jira.” Waarom werkt denken in toolfamilies beter?',
-          options: ['Producten veranderen van naam of verdwijnen, het werk dat ze doen blijft', 'Per familie hoort één product dat de klant als standaard verwacht', 'Merken verschillen zo sterk dat je ze niet kunt vergelijken', 'Een klant kiest zijn tool toch op basis van het merk dat de adviseur noemt'],
+          options: [
+            'Producten veranderen van naam of verdwijnen, het werk dat ze doen blijft',
+            'Per familie hoort één product dat de klant als standaard verwacht',
+            'Merken verschillen zo sterk dat je ze niet kunt vergelijken',
+            'Een klant kiest zijn tool toch op basis van het merk dat de adviseur noemt',
+          ],
           answer: 'Producten veranderen van naam of verdwijnen, het werk dat ze doen blijft',
           why: 'Wie de familie kent, plaatst elke nieuwe tool in een minuut: wat is zijn taak, wie voert in, wie leest mee. De merknamen in de les zijn voorbeelden, geen aanbeveling en geen standaard.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elke toolfamilie aan het werk dat zij doet.',
+          pairs: [
+            ['Spreadsheet', 'Lijsten en berekeningen'],
+            ['Planningstool', 'Taken met afhankelijkheden en data'],
+            ['Takenbord', 'Kaarten in kolommen voor wie wat doet'],
+            ['Backlog', 'Een geordende lijst van werk dat nog moet gebeuren'],
+          ],
+          why: 'Elke familie is gebouwd voor één soort werk: de spreadsheet voor lijsten, de planningstool voor afhankelijkheden, het bord voor wie wat doet en de backlog voor werk dat nog moet gebeuren.',
+        },
+        {
+          kind: 'all',
+          q: 'Je wilt een extra tool voorstellen aan je team. Welke twee dingen zoek je eerst uit? Kies alle juiste antwoorden.',
+          options: [
+            'Welke merken de klant het bekendst vindt',
+            'Welke twee dingen er beter door gaan',
+            'Welke tool de meeste functies heeft',
+            'Wie er wekelijks iets in moet zetten',
+            'Of de tool een proefperiode kent',
+          ],
+          answers: ['Welke twee dingen er beter door gaan', 'Wie er wekelijks iets in moet zetten'],
+          why: 'Een tool loont als hij iets oplevert en iemand hem bijhoudt. Het merk, het aantal functies en een proefperiode zeggen daar niets over.',
         },
       ],
       situation: {
         scene: 'Je zit bij een maakbedrijf. De projectsponsor zegt: “We hebben een tool nodig voor dit project. Welk pakket is het beste?” Het team is zes mensen, het project duurt drie maanden en tot nu toe werken ze met een lijst.',
         ask: 'Wat zeg je?',
         model: '“Goede vraag. Ik wil eerst weten wat er nu misgaat met de lijst: versies, vergeten taken, of wie wat doet? Een bord met eigenaren en data lost dat vaak op, en dat is een kleine stap. Als daarna blijkt dat taken van elkaar afhangen, kijken we naar een planningstool. Zo betaalt u niet voor meer dan nodig.”',
-        rubric: ['Vraagt eerst welk probleem de tool moet oplossen', 'Stelt de kleinste stap voor', 'Noemt een duidelijk moment om op te schalen'],
+        rubric: [
+          'Vraagt eerst welk probleem de tool moet oplossen',
+          'Stelt de kleinste stap voor',
+          'Noemt een duidelijk moment om op te schalen',
+        ],
         pushback: {
-          lines: ['“Het bestuur vindt een bord te licht. We moeten professioneel overkomen.”', '“Straks moeten we toch overstappen, dan kunnen we beter meteen het grote pakket nemen.”'],
+          lines: [
+            '“Het bestuur vindt een bord te licht. We moeten professioneel overkomen.”',
+            '“Straks moeten we toch overstappen, dan kunnen we beter meteen het grote pakket nemen.”',
+          ],
           model: '“Professioneel zit in duidelijke eigenaren en data, niet in het pakket. Een groot pakket vraagt een maand inrichten en training, en daarna vullen mensen het niet in. Ik stel voor dat we nu klein beginnen en bij een vooraf afgesproken signaal opschalen. Dat is goedkoper en we leren wat we echt nodig hebben.”',
-          rubric: ['Verplaatst professioneel van pakket naar werkwijze', 'Noemt de verborgen kosten van een groot pakket', 'Stelt een afgesproken opschaalsignaal voor'],
+          rubric: [
+            'Verplaatst professioneel van pakket naar werkwijze',
+            'Noemt de verborgen kosten van een groot pakket',
+            'Stelt een afgesproken opschaalsignaal voor',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit wanneer een tool loont en welke toolfamilies je onderscheidt.',
       terms: [
-        { term: 'Toolfamilie', def: 'Een soort tool voor een soort werk, zoals planning, takenbord of rapportage, los van het merk.' },
-        { term: 'Takenbord', def: 'Een bord met kaarten in kolommen waarop zichtbaar is wie welke taak heeft en hoe ver die is.' },
-        { term: 'Planningstool', def: 'Software voor taken met afhankelijkheden en data, waarmee je een planning berekent en bewaakt.' },
-        { term: 'Backlog', def: 'Een geordende lijst van werk dat nog gedaan moet worden, met het belangrijkste bovenaan.' },
-        { term: 'Samenwerkingsbord', def: 'Een digitaal bord waarop meerdere mensen tegelijk schrijven, tekenen en plakken tijdens een sessie.' },
+        {
+          term: 'Toolfamilie',
+          def: 'Een soort tool voor een soort werk, zoals planning, takenbord of rapportage, los van het merk.',
+        },
+        {
+          term: 'Takenbord',
+          def: 'Een bord met kaarten in kolommen waarop zichtbaar is wie welke taak heeft en hoe ver die is.',
+        },
+        {
+          term: 'Planningstool',
+          def: 'Software voor taken met afhankelijkheden en data, waarmee je een planning berekent en bewaakt.',
+        },
+        {
+          term: 'Backlog',
+          def: 'Een geordende lijst van werk dat nog gedaan moet worden, met het belangrijkste bovenaan.',
+        },
+        {
+          term: 'Samenwerkingsbord',
+          def: 'Een digitaal bord waarop meerdere mensen tegelijk schrijven, tekenen en plakken tijdens een sessie.',
+        },
       ],
     },
     {
@@ -1857,33 +1994,107 @@ export default {
       pre: [
         {
           q: 'Je richt in het eerste uur een takenbord in voor een team van vijf met 24 taken. Waarnaar maak je de kolommen?',
-          options: ['Naar de teamleden, een kolom per persoon zodat ieder zijn eigen werk ziet', 'Naar de maanden van het project, van start tot overdracht', 'Naar de prioriteit van de taken, van hoog naar laag', 'Naar het werk, zoals voorbereiden, uitvoeren en wachten op de klant'],
+          options: [
+            'Naar de teamleden, een kolom per persoon zodat ieder zijn eigen werk ziet',
+            'Naar de maanden van het project, van start tot overdracht',
+            'Naar de prioriteit van de taken, van hoog naar laag',
+            'Naar het werk, zoals voorbereiden, uitvoeren en wachten op de klant',
+          ],
           answer: 'Naar het werk, zoals voorbereiden, uitvoeren en wachten op de klant',
           why: 'Kolommen op werk tonen waar het vastzit, bijvoorbeeld in Wachten op klant. Kolommen op mensen verbergen overbelasting; maanden en prioriteit zeggen niets over de stroom van het werk.',
         },
       ],
-      teach: [
-        'Een bord in de stijl van Planner heeft kaarten (cards) in buckets, de kolommen. Een kaart is één stuk werk. Een bucket volgt het werk, niet de mensen: bijvoorbeeld Voorbereiden, Uitvoeren en Wachten op klant.\n\nBuckets per persoon verbergen overbelasting en maken van een afwezige collega een zwart gat. Een bucket als Wachten op klant laat juist zien waar het project vastzit.',
-        'Elke kaart heeft drie dingen. Een eigenaar (owner): één naam, geen groep. Een datum waarop het klaar moet zijn. En een klaar-criterium (done criterion): hoe zien we dat het af is?\n\nZonder eigenaar pakt niemand het op, zonder datum komt er geen signaal, en zonder klaar-criterium ontstaat discussie over wat “klaar” betekent. Vijf minuten per kaart, tijdens het inrichten.',
-        'Een label is een gekleurde markering, bijvoorbeeld voor een werkstroom of een risico. Gebruik er drie tot vijf, niet vijftien. Te veel kleuren maken het bord onleesbaar en niemand filtert er nog op.\n\nBesluiten en afspraken horen niet op kaarten maar in de documentatietool ernaast, bijvoorbeeld een gedeelde pagina met een link vanuit het bord. De inhoud van een goede besluitenlijst staat in de les Besluiten voor elkaar krijgen.',
-        'Houd het wekelijkse overleg vanuit het bord. Gebruik een filter op achterstand (filter on overdue): toon alleen kaarten waarvan de datum voorbij is, of die vastzitten. Je leest niet alle kaarten voor.\n\nZo gaat de tijd naar wat aandacht nodig heeft. Dit is een les over het bord als tool; hoe werk stroomt en waarom je minder tegelijk begint, staat in Kanban: het werk zichtbaar maken en WIP-limieten.',
-        'De mensenkant. Een bord toont voor iedereen wie te laat is. Maak er geen schandpaal van: vraag bij een late kaart “wat houdt je tegen?” en niet “waarom ben je te laat?”. Spreek af dat iedereen voor het overleg zijn eigen kaarten bijwerkt.\n\nEen scherpe vraag voor het eerste uur: “Wat moet er op dit bord staan zodat we het overleg zonder een extra lijst kunnen doen?”',
+      parts: [
+        {
+          id: 'buckets',
+          title: 'Buckets volgen het werk',
+          teach: [
+            'Stel: je team van vijf heeft 24 taken en je maakt een kolom per collega. Is er dan iemand twee weken weg, dan staat zijn werk in een kolom waar niemand naar kijkt. Beter is een bord in de stijl van Planner met kaarten (cards) in buckets, de kolommen. Een kaart is één stuk werk. Een bucket volgt het werk, niet de mensen: Voorbereiden, Uitvoeren, Wachten op klant.\n\nEen bucket als Wachten op klant laat zien waar het project vastzit.',
+          ],
+          why: [
+            'Werk stroomt door fasen en mensen wisselen. Een kolom per fase toont waar werk ophoopt. Een kolom per persoon toont alleen wie er is, en verbergt wat blijft liggen als die persoon wegvalt.',
+          ],
+          simpler: [
+            'Denk aan een postkamer met vakken per afdeling, niet per postbode. Is een postbode ziek, dan ligt de post nog steeds in het vak van de afdeling en pakt een ander hem op. Zo houdt een bucket per soort werk het werk zichtbaar.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'card',
+          title: 'Drie dingen op elke kaart',
+          teach: [
+            'Elke kaart heeft drie dingen. Een eigenaar (owner): één naam, geen groep. Een datum waarop het klaar moet zijn. En een klaar-criterium (done criterion): hoe zien we dat het af is? Bijvoorbeeld: “bedrading getest en handtekening van de elektricien”.\n\nVijf minuten per kaart, tijdens het inrichten.',
+          ],
+          why: [
+            'Elk ontbrekend ding laat een gat. Zonder eigenaar denkt iedereen dat een ander het doet, zonder datum komt er geen signaal als het laat is, en zonder klaar-criterium ruziet het team over wat klaar betekent.',
+          ],
+          simpler: [
+            'Denk aan een bonnetje bij de bakker met een nummer, een afhaaltijd en wat erin zit. Zonder nummer weet niemand van wie het is, zonder tijd weet je niet wanneer het klaar moet zijn, en zonder inhoud ontstaat discussie. Een kaart is dat bonnetje.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'labels',
+          title: 'Labels en besluiten',
+          teach: [
+            'Een label is een gekleurde markering, bijvoorbeeld voor een werkstroom of een risico. Gebruik er drie tot vijf, niet vijftien. Te veel kleuren maken het bord onleesbaar en niemand filtert er nog op.\n\nBesluiten en afspraken horen niet op kaarten maar in de documentatietool ernaast, bijvoorbeeld een gedeelde pagina met een link vanuit het bord.',
+          ],
+          why: [
+            'Een label werkt alleen als je het verschil in één blik ziet; bij vijftien kleuren lijken ze op elkaar. Een kaart verdwijnt als het werk af is, maar een besluit moet vindbaar blijven.',
+          ],
+          simpler: [
+            'Denk aan markeerstiften. Met drie kleuren zie je meteen wat belangrijk is; met vijftien weet je het niet meer. En een afspraak schrijf je niet op een plakbriefje dat je weggooit als de klus klaar is, maar in een schrift.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'meeting',
+          title: 'Het overleg vanuit het bord',
+          teach: [
+            'Houd het wekelijkse overleg vanuit het bord. Voor het overleg werkt iedereen zijn eigen kaarten bij. In het overleg zet je het filter op achterstand (filter on overdue) aan: het toont alleen kaarten waarvan de datum voorbij is, of die vastzitten. Per kaart vraag je wat hem tegenhoudt, en besluiten leg je vast in de documentatietool.\n\nJe leest niet alle kaarten voor.',
+            'De mensenkant. Een bord toont voor iedereen wie te laat is. Maak er geen schandpaal van: vraag bij een late kaart “wat houdt je tegen?” en niet “waarom ben je te laat?”.\n\nEen scherpe vraag voor het eerste uur: “Wat moet er op dit bord staan zodat we het overleg zonder een extra lijst kunnen doen?”',
+          ],
+          why: [
+            'Alleen wat achterloopt vraagt een besluit. Wie alle kaarten voorleest, besteedt de meeste tijd aan werk dat gewoon loopt en houdt weinig tijd over voor wat vastzit.',
+            'Wie publiek wordt aangewezen, gaat zich verdedigen en verbergt problemen. Een vraag naar wat het tegenhoudt, laat de ander meedenken in plaats van excuses maken.',
+          ],
+          simpler: [
+            'Denk aan een controleur in een winkel die alleen langs de schappen loopt waar iets leeg is. Hij hoeft niet alles te tellen. Het filter op achterstand laat je alleen de lege schappen zien.',
+            'Denk aan een buurman die vraagt of je hulp nodig hebt omdat je gras zo lang is, tegenover een buurman die vraagt waarom je het niet maait. Met de eerste praat je door, bij de tweede ga je je verdedigen.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'Eerste uur, eerste overleg',
+          example: {
+            kind: 'worked',
+            text: 'Een team van 5 mensen bij een maakbedrijf heeft 24 taken voor het verplaatsen van een lijn. Je richt in een uur een bord in met drie buckets: Voorbereiden (8 kaarten), Uitvoeren (10) en Wachten op klant (6). Elke kaart krijgt een eigenaar, een datum en een klaar-criterium, bijvoorbeeld “bedrading getest en handtekening van de elektricien”.\n\nHet eerste weekoverleg: 24 kaarten van gemiddeld 2 minuten zijn 48 minuten. Met het filter op achterstand staan er 5 kaarten, waarvan 3 in Wachten op klant. Je bespreekt die 5 in 4 minuten per kaart: 20 minuten.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een team van 5 mensen bij een maakbedrijf heeft 24 taken voor het verplaatsen van een lijn. Je richt in een uur een bord in met drie buckets: Voorbereiden (8 kaarten), Uitvoeren (10) en Wachten op klant (6). Elke kaart krijgt een eigenaar, een datum en een klaar-criterium, bijvoorbeeld “bedrading getest en handtekening van de elektricien”.\n\nHet eerste weekoverleg: 24 kaarten van gemiddeld 2 minuten zijn 48 minuten. Met het filter op achterstand staan er 5 kaarten, waarvan 3 in Wachten op klant. Je bespreekt die 5 in 4 minuten per kaart: 20 minuten.',
-      },
       said: 'Wat je hoort in projecten: “Ik heb dat al wel gedaan, ik heb het alleen niet in het bord gezet.”',
       recall: [
         {
           q: 'Een teamlid is twee weken afwezig. Op het bord staan negen kaarten in zijn bucket. Wat zegt dat over de inrichting?',
-          options: ['Het bord is goed ingericht, want iedereen ziet bij wie een kaart ligt', 'Er zijn te veel labels, waardoor niemand nog op de bucket filtert', 'De kaarten missen een datum, daarom komt er geen melding van de afwezigheid', 'De buckets volgen mensen in plaats van werk, dus zijn werk wordt een zwart gat'],
+          options: [
+            'Het bord is goed ingericht, want iedereen ziet bij wie een kaart ligt',
+            'Er zijn te veel labels, waardoor niemand nog op de bucket filtert',
+            'De kaarten missen een datum, daarom komt er geen melding van de afwezigheid',
+            'De buckets volgen mensen in plaats van werk, dus zijn werk wordt een zwart gat',
+          ],
           answer: 'De buckets volgen mensen in plaats van werk, dus zijn werk wordt een zwart gat',
           why: 'Buckets per persoon verbergen overbelasting en maken van een afwezige collega een zwart gat; de eigenaar staat al op de kaart. Labels en datums zijn een ander onderwerp.',
         },
         {
           q: 'Een kaart op het bord heeft een eigenaar en een datum, maar het team ruziet over wanneer ze af is. Wat ontbreekt?',
-          options: ['Een label voor de werkstroom waartoe de kaart hoort', 'Een klaar-criterium: hoe zien we dat het af is', 'Een schatting in uren van de eigenaar', 'Een tweede eigenaar die meekijkt'],
+          options: [
+            'Een label voor de werkstroom waartoe de kaart hoort',
+            'Een klaar-criterium: hoe zien we dat het af is',
+            'Een schatting in uren van de eigenaar',
+            'Een tweede eigenaar die meekijkt',
+          ],
           answer: 'Een klaar-criterium: hoe zien we dat het af is',
           why: 'Zonder klaar-criterium ontstaat discussie over wat klaar betekent. Een label of schatting helpt daar niet bij, en een kaart heeft één eigenaar.',
         },
@@ -1897,30 +2108,80 @@ export default {
         },
         {
           q: 'Het team besluit in het weekoverleg dat de oplevering een week opschuift. Waar leg je dat besluit vast?',
-          options: ['Als kaart in de bucket Klaar, zodat het team het ziet', 'In de documentatietool naast het bord, met een link', 'Als opmerking onder de kaart van de oplevering', 'In het verslag dat de projectleider na het overleg mailt'],
+          options: [
+            'Als kaart in de bucket Klaar, zodat het team het ziet',
+            'In de documentatietool naast het bord, met een link',
+            'Als opmerking onder de kaart van de oplevering',
+            'In het verslag dat de projectleider na het overleg mailt',
+          ],
           answer: 'In de documentatietool naast het bord, met een link',
           why: 'Besluiten horen niet op kaarten maar in de documentatietool ernaast, zodat ze vindbaar zijn, ook na het project. Een mail of een opmerking onder een kaart raakt zoek.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk ding op een kaart aan wat er zonder misgaat.',
+          pairs: [
+            ['Eigenaar', 'Niemand pakt het op'],
+            ['Datum', 'Er komt geen signaal als het laat is'],
+            ['Klaar-criterium', 'Discussie over wanneer het af is'],
+          ],
+          why: 'Elk van de drie dicht een eigen gat: de eigenaar zorgt dat iemand het doet, de datum geeft het signaal en het klaar-criterium maakt het eind meetbaar.',
+        },
+        {
+          kind: 'order',
+          q: 'Zet het wekelijkse overleg vanuit het bord in de goede volgorde.',
+          items: ['Iedereen werkt zijn eigen kaarten bij', 'Het filter op achterstand gaat aan', 'Per kaart vraag je wat hem tegenhoudt', 'Besluiten gaan in de documentatietool'],
+          why: 'Eerst klopt het bord, dan zie je wat achterloopt, dan zoek je de oorzaak per kaart en tot slot leg je de besluiten vast waar ze vindbaar blijven.',
         },
       ],
       situation: {
         scene: 'Je zit bij een maakbedrijf. Na twee weken staat het bord vol met kaarten zonder eigenaar en datum. De teamleider zegt: “Het bord werkt niet, laten we terug naar Excel.”',
         ask: 'Wat doe je?',
         model: '“Ik snap de frustratie. Het bord is niet de oorzaak, de kaarten zijn niet af. Laten we een half uur nemen en elke kaart een eigenaar, een datum en een klaar-criterium geven, en wat niemand meer weet, schrappen. Daarna doen we het overleg een week vanuit het bord. Werkt het dan nog niet, dan praten we over Excel.”',
-        rubric: ['Erkent de frustratie', 'Wijst op de oorzaak: kaarten die niet af zijn', 'Stelt een korte proef van een week voor'],
+        rubric: [
+          'Erkent de frustratie',
+          'Wijst op de oorzaak: kaarten die niet af zijn',
+          'Stelt een korte proef van een week voor',
+        ],
         pushback: {
-          lines: ['“Mijn mensen hebben geen tijd om kaarten bij te werken.”', '“In Excel zie ik tenminste alles in één oogopslag.”'],
+          lines: [
+            '“Mijn mensen hebben geen tijd om kaarten bij te werken.”',
+            '“In Excel zie ik tenminste alles in één oogopslag.”',
+          ],
           model: '“Bijwerken kost vijf minuten voor het overleg, en het overleg wordt er twintig minuten korter van. Dat is een winst. En alles in één oogopslag kan op het bord ook, met een filter op achterstand. Ik laat het u vrijdag zien met uw eigen kaarten.”',
-          rubric: ['Zet tijd tegenover winst', 'Pakt het zorgpunt van overzicht serieus op', 'Biedt een concrete demonstratie aan'],
+          rubric: [
+            'Zet tijd tegenover winst',
+            'Pakt het zorgpunt van overzicht serieus op',
+            'Biedt een concrete demonstratie aan',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit hoe je in het eerste uur een takenbord inricht en hoe je het wekelijks overleg daaruit houdt.',
       terms: [
-        { term: 'Bucket', def: 'Een kolom op het bord die een soort werk bundelt, zoals Voorbereiden of Wachten op klant.' },
-        { term: 'Kaart', def: 'Eén stuk werk op het bord, met een eigenaar, een datum en een klaar-criterium.' },
-        { term: 'Eigenaar', def: 'De ene persoon die verantwoordelijk is dat een kaart af komt.' },
-        { term: 'Klaar-criterium', def: 'De zin die zegt hoe je kunt zien dat een kaart af is.' },
-        { term: 'Label', def: 'Een gekleurde markering op een kaart, bijvoorbeeld voor een werkstroom of een risico.' },
-        { term: 'Filter op achterstand', def: 'Een weergave die alleen kaarten toont waarvan de datum voorbij is of die vastzitten.' },
+        {
+          term: 'Bucket',
+          def: 'Een kolom op het bord die een soort werk bundelt, zoals Voorbereiden of Wachten op klant.',
+        },
+        {
+          term: 'Kaart',
+          def: 'Eén stuk werk op het bord, met een eigenaar, een datum en een klaar-criterium.',
+        },
+        {
+          term: 'Eigenaar',
+          def: 'De ene persoon die verantwoordelijk is dat een kaart af komt.',
+        },
+        {
+          term: 'Klaar-criterium',
+          def: 'De zin die zegt hoe je kunt zien dat een kaart af is.',
+        },
+        {
+          term: 'Label',
+          def: 'Een gekleurde markering op een kaart, bijvoorbeeld voor een werkstroom of een risico.',
+        },
+        {
+          term: 'Filter op achterstand',
+          def: 'Een weergave die alleen kaarten toont waarvan de datum voorbij is of die vastzitten.',
+        },
       ],
     },
     {
@@ -1931,71 +2192,227 @@ export default {
         {
           kind: 'best',
           q: 'Een klant staat geen externe tools toe voor projectdata, terwijl jouw team prettig werkt in Trello. Wat is de beste keuze?',
-          options: ['Via de sponsor vragen of de regel voor dit project wordt opgeheven', 'Trello gebruiken voor taken zonder klantdata en de rest in de tool van de klant', 'De data anonimiseren en daarna in jouw eigen tool zetten', 'De tool van de klant gebruiken en je werk daarin opzetten'],
+          options: [
+            'Via de sponsor vragen of de regel voor dit project wordt opgeheven',
+            'Trello gebruiken voor taken zonder klantdata en de rest in de tool van de klant',
+            'De data anonimiseren en daarna in jouw eigen tool zetten',
+            'De tool van de klant gebruiken en je werk daarin opzetten',
+          ],
           answer: 'De tool van de klant gebruiken en je werk daarin opzetten',
           close: 'Trello gebruiken voor taken zonder klantdata en de rest in de tool van de klant',
           why: 'Regels over klantdata gaan voor gemak: gebruik de tool van de klant. Trello voor taken zonder klantdata is verdedigbaar en wint als de beveiligingsfunctionaris het goedkeurt, maar het maakt een tweede bron en een tweede plek om bij te houden.',
         },
       ],
-      teach: [
-        'Je kiest een tool per project, niet per voorkeur. Kijk naar vijf dingen: omvang en duur, hoe het team over klant en adviesbureau is verdeeld, de regels van de klant, wat de klant al gebruikt, en of je één tool per doel (one tool per purpose) wilt of één voor alles.\n\nKleine projecten wegen vooral gemak; grote projecten vooral afspraken en overzicht.',
-        'De regels van de klant komen eerst. Gasttoegang (guest access): mag een externe in het systeem van de klant, en met welke rechten? Klantdata (client data): waar mag die staan, en wie mag erbij? Veel klanten staan geen externe tools toe voor hun data.\n\nVraag dit vroeg aan hun IT of beveiliging. Een goede tool die niet mag, is waardeloos.',
-        'Eén tool per doel past bij een planning, een bord en een documentatieplek elk op hun plaats; het is nauwkeurig maar levert meer plekken om bij te houden. Eén tool voor alles is makkelijk te vinden maar dient elk doel minder goed.\n\nEén regel helpt in beide gevallen: elk feit staat op precies één plek. Staat de datum van een mijlpaal in het bord én in de planning, dan loopt de ene vroeg of laat de andere achter.',
-        'Een keuzematrix (selection grid) maakt de keuze uitlegbaar: rijen met je eisen, zoals afhankelijkheden, externe gasten, dataregels en teamgrootte; kolommen met twee of drie opties. Vul in wat past en wat niet.\n\nHet gaat niet om een totaalscore maar om de vraag welke eis de keuze beslist. Zo kun je een sponsor of de IT van de klant laten zien waarom je kiest zoals je kiest.',
-        'Uitzonderingen. De klant verbiedt externe tools: gebruik de hunne en zet je werk daarin op. De helft van het team leeft in een andere tool: volg de grotere helft, of bouw een brug met een wekelijkse export, nooit een verhuizing midden in het project.\n\nEen plan met veel afhankelijkheden draagt een bord niet: zet het plan in een planningstool, zie de les Rekenen met het netwerk, en de dagelijkse taken op een bord.',
+      parts: [
+        {
+          id: 'five',
+          title: 'Vijf dingen per project',
+          teach: [
+            'Een klus van twee weken en een lijnverhuizing van zes maanden vragen niet dezelfde tool. Je kiest een tool per project, niet per voorkeur. Kijk naar vijf dingen: omvang en duur, hoe het team over klant en adviesbureau is verdeeld, de regels van de klant, wat de klant al gebruikt, en of je één tool per doel wilt of één voor alles.\n\nKleine projecten wegen vooral gemak; grote projecten vooral afspraken en overzicht.',
+          ],
+          why: [
+            'Elk van de vijf verandert wat de tool moet kunnen of mag. Omvang bepaalt hoeveel afspraken nodig zijn, de klant bepaalt wat is toegestaan en de teamverdeling bepaalt wie erbij moet kunnen.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van vervoer. Voor een rondje om de hoek pak je de fiets, voor een verhuizing een bus. Hoe ver, hoeveel spullen en welke regels gelden, bepaalt de keuze, niet wat je zelf het leukst vindt.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'rules',
+          title: 'De regels van de klant eerst',
+          teach: [
+            'De regels van de klant komen eerst. Gasttoegang (guest access): mag een externe in het systeem van de klant, en met welke rechten? Klantdata (client data): waar mag die staan, en wie mag erbij? Veel klanten staan geen externe tools toe voor hun data.\n\nVraag dit vroeg aan hun IT of beveiliging. Een goede tool die niet mag, is waardeloos.',
+          ],
+          why: [
+            'De klant is verantwoordelijk voor zijn data, niet jij. Daarom beslist hij wat mag, en een regel die je pas laat ontdekt, dwingt je halverwege je werk om te verhuizen.',
+          ],
+          simpler: [
+            'Denk aan een logé die zijn eigen wasmachine meeneemt naar een huurhuis. Of die mag, bepaalt de verhuurder, niet de logé. Je vraagt het van tevoren, voor je de machine aansluit.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'oneper',
+          title: 'Eén tool of meer',
+          teach: [
+            'Eén tool per doel past bij een planning, een bord en een documentatieplek elk op hun plaats; het is nauwkeurig maar levert meer plekken om bij te houden. Eén tool voor alles is makkelijk te vinden maar dient elk doel minder goed.\n\nEén regel helpt in beide gevallen: elk feit staat op precies één plek. Staat de datum van een mijlpaal in het bord én in de planning, dan loopt de ene vroeg of laat de andere achter.',
+          ],
+          why: [
+            'Twee plekken voor hetzelfde feit worden niet op hetzelfde moment bijgewerkt. Ze lopen uiteen, en dan weet niemand meer welke van de twee klopt.',
+          ],
+          simpler: [
+            'Denk aan twee agenda’s, een aan de muur en een op je telefoon. Zet je een afspraak in één van de twee, dan mis je hem op een dag in de andere. Beter is één agenda waar de rest naar verwijst.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'grid',
+          title: 'Een keuzematrix',
+          teach: [
+            'Een keuzematrix (selection grid) maakt de keuze uitlegbaar: rijen met je eisen, zoals afhankelijkheden, externe gasten, dataregels en teamgrootte; kolommen met twee of drie opties. Vul in wat past en wat niet.\n\nHet gaat niet om een totaalscore maar om de vraag welke eis de keuze beslist. Zo kun je een sponsor of de IT van de klant laten zien waarom je kiest zoals je kiest.',
+          ],
+          why: [
+            'Een totaalscore verbergt dat één eis alles kan beslissen: een tool die niet mag, scoort niet laag maar valt af. Laat je zien welke eis het was, dan kan de ander de keuze volgen en tegenspreken.',
+          ],
+          simpler: [
+            'Denk aan het kiezen van een auto met een lijstje: zeven zitplaatsen, trekhaak, past in de garage. Een auto die niet in de garage past, valt af, hoe mooi de rest ook is. Je laat zien welke eis het beslist.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'bend',
+          title: 'Wanneer de keuze buigt',
+          teach: [
+            'Uitzonderingen. De klant verbiedt externe tools: gebruik de hunne en zet je werk daarin op. De helft van het team leeft in een andere tool: volg de grotere helft, of bouw een brug met een wekelijkse export, nooit een verhuizing midden in het project.\n\nEen plan met veel afhankelijkheden draagt een bord niet: zet het plan in een planningstool en de dagelijkse taken op een bord.',
+          ],
+          why: [
+            'Verhuizen midden in het project kost aandacht en laat gegevens achter, terwijl een brug of de grotere groep volgen weinig kost. En een bord toont geen afhankelijkheden, een planningstool wel.',
+          ],
+          simpler: [
+            'Denk aan een gezin dat halverwege een reis van auto wisselt omdat de helft de andere wil. Dat kost tijd en spullen blijven liggen. Beter rijd je door, of je spreekt een plek af waar iedereen bijpraat.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'example',
+          title: 'Drie projecten, drie keuzes',
+          example: {
+            kind: 'faded',
+            text: 'Drie projecten.\n\nA. Twee weken: de etiketprinter van lijn 2 anders inrichten. Drie mensen van één afdeling.\nB. Zes maanden: een productielijn verplaatsen. Twintig mensen, drie leveranciers, staal met een levertijd van 14 weken waar veel van afhangt.\nC. Drie maanden: een IT-uitrol bij een netbeheerder, waar het team van de klant werkt in Jira en je als externe gast mee mag doen.',
+            ask: 'Welke tool kies je per project, en welke eis beslist?',
+            reveal: 'A: een spreadsheet of een eenvoudig bord; het is te klein voor meer en de enige eis is dat iedereen erbij kan. B: een planningstool voor de afhankelijkheden, vooral het staal, plus een bord voor de dagelijkse taken; de afhankelijkheden beslissen. C: de Jira van de klant als gast; dataregels en de bestaande werkwijze beslissen, en jouw eigen bord zou een tweede bron maken. Controleer bij C eerst je gasttoegang en rechten.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Drie projecten.\n\nA. Twee weken: de etiketprinter van lijn 2 anders inrichten. Drie mensen van één afdeling.\nB. Zes maanden: een productielijn verplaatsen. Twintig mensen, drie leveranciers, staal met een levertijd van 14 weken waar veel van afhangt.\nC. Drie maanden: een IT-uitrol bij een netbeheerder, waar het team van de klant werkt in Jira en je als externe gast mee mag doen.',
-        ask: 'Welke tool kies je per project, en welke eis beslist?',
-        reveal: 'A: een spreadsheet of een eenvoudig bord; het is te klein voor meer en de enige eis is dat iedereen erbij kan. B: een planningstool voor de afhankelijkheden, vooral het staal, plus een bord voor de dagelijkse taken; de afhankelijkheden beslissen. C: de Jira van de klant als gast; dataregels en de bestaande werkwijze beslissen, en jouw eigen bord zou een tweede bron maken. Controleer bij C eerst je gasttoegang en rechten.',
-      },
       said: 'Wat je hoort in projecten: “Wij werken hier met onze eigen tool; die van jou mag niet.”',
       recall: [
         {
           kind: 'best',
           q: 'Een project met twintig mensen, drie leveranciers en staal met 14 weken levertijd waar veel van afhangt. Welke inrichting van tools is de beste?',
-          options: ['Een bord voor het plan en de taken, want dat is voor het team het eenvoudigst', 'Een spreadsheet met kleuren voor afhankelijkheden en eigenaren', 'Een planningstool voor het plan en een bord voor de dagelijkse taken', 'Het hele project in de planningstool, ook de dagelijkse taken van het team'],
+          options: [
+            'Een bord voor het plan en de taken, want dat is voor het team het eenvoudigst',
+            'Een spreadsheet met kleuren voor afhankelijkheden en eigenaren',
+            'Een planningstool voor het plan en een bord voor de dagelijkse taken',
+            'Het hele project in de planningstool, ook de dagelijkse taken van het team',
+          ],
           answer: 'Een planningstool voor het plan en een bord voor de dagelijkse taken',
           close: 'Het hele project in de planningstool, ook de dagelijkse taken van het team',
           why: 'Een bord draagt afhankelijkheden niet; een planningstool wel, zoals de levertijd van het staal. Eén planningstool voor alles is ook verdedigbaar en wint als het team klein is en iedereen er al in werkt, omdat elk feit dan op één plek staat.',
         },
         {
           q: 'De datum van een mijlpaal staat in het bord én in de planning en de twee lopen uit elkaar. Welke regel had dit voorkomen?',
-          options: ['Eén plek per datum of besluit; de rest verwijst ernaar', 'Het hele project in één pakket houden, ook de documenten en het plan', 'Twee mensen dezelfde datum laten invoeren en de afwijkingen vergelijken', 'De planning leidend maken en het bord eens per maand met de hand bijwerken'],
+          options: [
+            'Eén plek per datum of besluit; de rest verwijst ernaar',
+            'Het hele project in één pakket houden, ook de documenten en het plan',
+            'Twee mensen dezelfde datum laten invoeren en de afwijkingen vergelijken',
+            'De planning leidend maken en het bord eens per maand met de hand bijwerken',
+          ],
           answer: 'Eén plek per datum of besluit; de rest verwijst ernaar',
           why: 'Eén plek per feit voorkomt dat twee versies uit elkaar lopen; het andere systeem toont of exporteert. Alles in één tool dwingt het niet af en twee keer invoeren is juist dubbele invoer. Het bord met de hand bijwerken houdt twee plekken in stand, dus ze lopen weer uit elkaar. Het bord met de hand bijwerken houdt twee plekken in stand, dus ze lopen weer uit elkaar.',
         },
         {
           q: 'Je start over een week bij een netbeheerder en wilt je tool voorbereiden. Welke vraag stel je als eerste aan hun IT of beveiliging?',
-          options: ['Welke tool heeft de beste dashboards voor de sponsor?', 'Mag een externe erin en mag klantdata daar staan?', 'Welke tool is voor het hele project het goedkoopst?', 'Welke tools gebruiken hun andere projecten al?'],
+          options: [
+            'Welke tool heeft de beste dashboards voor de sponsor?',
+            'Mag een externe erin en mag klantdata daar staan?',
+            'Welke tool is voor het hele project het goedkoopst?',
+            'Welke tools gebruiken hun andere projecten al?',
+          ],
           answer: 'Mag een externe erin en mag klantdata daar staan?',
           why: 'De regels van de klant komen eerst: wat niet mag, hoef je niet te vergelijken. Dashboards, prijs en wat andere projecten gebruiken komen daarna.',
         },
         {
           q: 'Zes van de twaalf teamleden werken al in Jira, de andere zes in jouw bord. Het project is halverwege. Wat doe je?',
-          options: ['Het hele team deze week naar één van de twee tools laten verhuizen', 'De twee administraties naast elkaar bijhouden, met een controle per week', 'De grotere groep volgen, of een brug bouwen met een wekelijkse export', 'Een derde tool kiezen waar beide groepen naartoe verhuizen'],
+          options: [
+            'Het hele team deze week naar één van de twee tools laten verhuizen',
+            'De twee administraties naast elkaar bijhouden, met een controle per week',
+            'De grotere groep volgen, of een brug bouwen met een wekelijkse export',
+            'Een derde tool kiezen waar beide groepen naartoe verhuizen',
+          ],
           answer: 'De grotere groep volgen, of een brug bouwen met een wekelijkse export',
           why: 'Een verhuizing midden in een project kost meer dan ze oplevert; volg de grotere groep of bouw een brug met een wekelijkse export. Twee administraties of een derde tool maken het alleen erger.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk project uit het voorbeeld aan de keuze die erbij past.',
+          pairs: [
+            ['Etiketprinter, twee weken, drie mensen', 'Een spreadsheet of een eenvoudig bord'],
+            ['Lijnverhuizing, zes maanden, staal met lange levertijd', 'Een planningstool plus een bord'],
+            ['IT-uitrol als gast bij een netbeheerder', 'De Jira van de klant'],
+          ],
+          why: 'Het kleine project beslist op gemak, de lijnverhuizing op afhankelijkheden en de IT-uitrol op de dataregels en de bestaande werkwijze van de klant.',
+        },
+        {
+          q: 'Je legt je keuzematrix voor aan de IT van de klant. Waar gaat het gesprek over?',
+          options: [
+            'Welke eis de keuze heeft beslist',
+            'Welke tool de hoogste totaalscore heeft gekregen',
+            'Hoeveel opties je in de kolommen hebt gezet',
+            'Welke tool je team zelf het liefst gebruikt',
+          ],
+          answer: 'Welke eis de keuze heeft beslist',
+          why: 'De matrix maakt de keuze uitlegbaar door te laten zien welke eis beslist. Een totaalscore of het aantal opties zegt de IT van de klant daar niets over.',
+        },
+        {
+          kind: 'all',
+          q: 'Je kiest een tool voor een nieuw project. Welke drie dingen kijk je daarbij na? Kies alle juiste antwoorden.',
+          options: [
+            'Welke tool je zelf het mooist vindt',
+            'Hoe groot en hoe lang het project is',
+            'De regels van de klant over externe tools',
+            'Welke tool de hipste naam heeft',
+            'Wat de klant al gebruikt',
+          ],
+          answers: [
+            'Hoe groot en hoe lang het project is',
+            'De regels van de klant over externe tools',
+            'Wat de klant al gebruikt',
+          ],
+          why: 'De keuze volgt het project en de klant: omvang en duur, hun regels en wat zij al gebruiken. Je eigen smaak of een hippe naam beslist niets.',
         },
       ],
       situation: {
         scene: 'Je zit bij een netbeheerder. Het team van de klant werkt in Jira. Jouw collega-consultant stelt voor om voor de rapportage een eigen bord op te zetten, “want dat is overzichtelijker”.',
         ask: 'Wat zeg je?',
         model: '“Overzichtelijk is het zeker, maar dan hebben we twee bronnen en moet iemand elke week overtypen. Ik stel voor dat we een weergave in hun Jira inrichten die onze rapportage voedt. Dan blijft het werk op één plek en kunnen we toch het overzicht tonen dat jij wilt. Ik check eerst met hun beheerder wat ik als gast mag.”',
-        rubric: ['Erkent de wens naar overzicht', 'Benoemt het risico van twee bronnen', 'Stelt een weergave in hun tool voor en checkt de rechten'],
+        rubric: [
+          'Erkent de wens naar overzicht',
+          'Benoemt het risico van twee bronnen',
+          'Stelt een weergave in hun tool voor en checkt de rechten',
+        ],
         pushback: {
-          lines: ['“Hun Jira is rommelig. Ons eigen bord is veel overzichtelijker voor de stuurgroep.”', '“Als we alles in hun tool zetten, zijn we afhankelijk van hun beheerder.”'],
+          lines: [
+            '“Hun Jira is rommelig. Ons eigen bord is veel overzichtelijker voor de stuurgroep.”',
+            '“Als we alles in hun tool zetten, zijn we afhankelijk van hun beheerder.”',
+          ],
           model: '“Dan maken we de weergave voor de stuurgroep netjes, zodat die in hun Jira klopt. En de afhankelijkheid van hun beheerder bestaat ook als wij een eigen bord hebben: het gaat om hun gegevens. Liever dat we hem nu leren kennen dan dat we over drie maanden een afwijkend getal moeten verdedigen.”',
-          rubric: ['Neemt de wens naar overzicht serieus', 'Wijst erop dat de afhankelijkheid er toch is', 'Kiest voor een relatie met de beheerder'],
+          rubric: [
+            'Neemt de wens naar overzicht serieus',
+            'Wijst erop dat de afhankelijkheid er toch is',
+            'Kiest voor een relatie met de beheerder',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit hoe je de tool voor een project kiest en welke eis daarbij beslist.',
       terms: [
-        { term: 'Één tool per doel', def: 'Een aparte tool voor planning, taken en documenten, in plaats van alles in één pakket.' },
-        { term: 'Gasttoegang', def: 'Toegang van een externe tot het systeem van de klant, met beperkte rechten.' },
-        { term: 'Klantdata', def: 'Gegevens van de klant waarvoor de klant bepaalt waar ze mogen staan en wie erbij mag.' },
-        { term: 'Keuzematrix', def: 'Een tabel met eisen en opties waaraan je laat zien welke eis de keuze beslist.' },
+        {
+          term: 'Één tool per doel',
+          def: 'Een aparte tool voor planning, taken en documenten, in plaats van alles in één pakket.',
+        },
+        {
+          term: 'Gasttoegang',
+          def: 'Toegang van een externe tot het systeem van de klant, met beperkte rechten.',
+        },
+        {
+          term: 'Klantdata',
+          def: 'Gegevens van de klant waarvoor de klant bepaalt waar ze mogen staan en wie erbij mag.',
+        },
+        {
+          term: 'Keuzematrix',
+          def: 'Een tabel met eisen en opties waaraan je laat zien welke eis de keuze beslist.',
+        },
       ],
     },
     {
@@ -2006,25 +2423,103 @@ export default {
         {
           kind: 'best',
           q: 'Een klant zegt: “Neem gewoon je eigen Miro en Trello mee.” Wat is de beste eerste vraag?',
-          options: ['Wie beheert en betaalt de tools zodra jouw opdracht klaar is?', 'Welke teams van de klant straks in welke tool werken?', 'Mag klantdata volgens hun beveiligingsregels in die tools staan?', 'Kunnen de tools worden gekoppeld aan hun systeem van vastlegging?'],
+          options: [
+            'Wie beheert en betaalt de tools zodra jouw opdracht klaar is?',
+            'Welke teams van de klant straks in welke tool werken?',
+            'Mag klantdata volgens hun beveiligingsregels in die tools staan?',
+            'Kunnen de tools worden gekoppeld aan hun systeem van vastlegging?',
+          ],
           answer: 'Mag klantdata volgens hun beveiligingsregels in die tools staan?',
           close: 'Wie beheert en betaalt de tools zodra jouw opdracht klaar is?',
           why: 'Eerst de vraag of het mag; de andere drie vragen zijn goed en komen daarna. Wie beheert na je vertrek wint pas als de tools mogen worden gebruikt.',
         },
       ],
-      teach: [
-        'Wat een senior weegt, gaat verder dan het project. Toolwildgroei (tool sprawl): elk team brengt eigen tools mee, en na een jaar zijn er vijf borden en weet niemand welk het plan is. Elke tool is ook een plek waar mensen moeten leren, inloggen en bijhouden.\n\nVraag niet alleen wat de tool kan, maar wat hij doet met het totaal aan plekken waar werk staat.',
-        'Dataverblijf (data residency) gaat over waar gegevens staan en wie er onder welke regels bij kan. Een tool van je adviesbureau met klantdata erin kan tegen de regels van de klant ingaan, ook als hij technisch prima werkt.\n\nJe geeft hier geen juridisch advies; je vraagt het aan de beveiligingsfunctionaris van de klant en schrijft het antwoord op. Bij een netbeheerder of fabriek met bedrijfsgevoelige gegevens is dit vaak de doorslag.',
-        'Integratie en dubbele invoer: elke koppeling tussen tools kan stuk, en elk overtypen kost uren en geeft fouten. De geloofwaardige vragen zijn kort: welk systeem is het systeem van vastlegging (waar de waarheid staat), wie voedt het, en wat is het afsluitmoment waarop de cijfers vastliggen?\n\nAls niemand die drie kan beantwoorden, dan bouw je geen tool maar een discussie.',
-        'Eigenaarschap na vertrek (ownership after you leave): wie beheert en betaalt de tool als jij weg bent? Zie de les Weggaan zonder afhankelijkheid. Een mooi bord dat na jouw vertrek niemand bijhoudt, laat een lege plek achter.\n\nEn adoptie (adoption) is een verandering op zich: mensen moeten het willen en kunnen gebruiken. Hoe dat werkt, staat in de les Wat adoptie echt drijft. Een tool zonder adoptie is een kostenpost.',
-        'Eén regel over AI-assistenten in projecttools. Ze kunnen nuttig zijn voor samenvattingen en eerste concepten, maar ze vatten samen wat in de tool staat. Datakwaliteit en vertrouwelijkheidsregels blijven beslissend: staan er verouderde kaarten in, dan is de samenvatting ook verouderd.\n\nZie ze als hulp bij het schrijven, niet als bron van waarheid, en vraag de klant of hun regels het gebruik toestaan.',
+      parts: [
+        {
+          id: 'sprawl',
+          title: 'Toolwildgroei',
+          teach: [
+            'Stel: vier teams van een klant brengen elk hun eigen tool mee. Na een jaar zijn er vier borden en weet niemand welk het plan is. Dat heet toolwildgroei (tool sprawl). Elke tool is een plek waar mensen moeten leren, inloggen en bijhouden.\n\nVraag niet alleen wat de tool kan, maar wat hij doet met het totaal aan plekken waar werk staat.',
+          ],
+          why: [
+            'Elke tool is een kleine belasting: een wachtwoord, een manier van werken, een plek om te zoeken. Die kosten tellen op per team, terwijl elke afzonderlijke tool er verstandig uitziet.',
+          ],
+          simpler: [
+            'Denk aan een keuken met een apart apparaat voor elk ding: een eierkoker, een broodrooster, een sapcentrifuge. Elk is handig, maar samen vullen ze de kast en weet je niet meer waar het mes ligt. Elke tool erbij maakt de kast voller.',
+          ],
+          ask: ['r6'],
+        },
+        {
+          id: 'residency',
+          title: 'Waar klantdata staat',
+          teach: [
+            'Stel: je adviesbureau heeft een eigen bord dat prima werkt. Zet je daar klantdata in, dan kan dat tegen de regels van de klant ingaan. Dataverblijf (data residency) gaat over waar gegevens staan en wie er onder welke regels bij kan.\n\nJe geeft hier geen juridisch advies; je vraagt het aan de beveiligingsfunctionaris van de klant en schrijft het antwoord op. Bij een netbeheerder of fabriek met bedrijfsgevoelige gegevens is dit vaak de doorslag.',
+          ],
+          why: [
+            'Waar gegevens staan, bepaalt welke regels gelden en wie erover gaat. De klant draagt de gevolgen van een lek, dus hij stelt de regels op, en geen eigenschap van de tool kan dat vervangen.',
+          ],
+          simpler: [
+            'Denk aan het meenemen van het sleutelbos van een ander naar je werk. De sleutels zijn prima, maar ze horen op een plek die de eigenaar kent en goedkeurt. Waar klantdata staat, hoort de klant dat te weten.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'integration',
+          title: 'Koppelingen en dubbele invoer',
+          teach: [
+            'Stel: vier teamleiders typen elk 3 uur per maand hun cijfers over in het maandrapport. Dat is dubbele invoer: het kost uren en geeft fouten, en elke koppeling tussen tools kan stuk. Drie korte vragen brengen orde: welk systeem is het systeem van vastlegging (waar de waarheid staat), wie voedt het, en wat is het afsluitmoment waarop de cijfers vastliggen?\n\nKan niemand die drie beantwoorden, dan bouw je geen tool maar een discussie.',
+          ],
+          why: [
+            'Zonder één bron van waarheid bestaat elk getal in meer versies. Wie overtypt, maakt een nieuwe kopie die kan afwijken, dus de fouten en de uren groeien met het aantal plekken.',
+          ],
+          simpler: [
+            'Denk aan drie mensen die elk hun eigen ledenlijst van een club bijhouden. Wie het adres van een nieuw lid in één lijst zet, vergeet de andere twee. De ledenadministratie is het systeem van vastlegging: daar klopt het.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'ownership',
+          title: 'Na je vertrek en adoptie',
+          teach: [
+            'Stel: je bouwt een bord dat het team goed gebruikt. Op de dag dat jij vertrekt, vraagt niemand wie het bijhoudt. Eigenaarschap na vertrek (ownership after you leave): wie beheert en betaalt de tool als jij weg bent? Zonder antwoord blijft een lege plek achter.',
+            'Adoptie (adoption) is een verandering op zich: mensen moeten de tool willen en kunnen gebruiken, en dat gaat niet vanzelf. Een tool zonder adoptie is een kostenpost.',
+          ],
+          why: [
+            'Een tool leeft van iemand die hem bijwerkt, beheert en betaalt. Dat was jij, en gaat jij weg zonder overdracht, dan stopt het bijwerken en vertrouwt niemand hem meer.',
+            'Een tool die niemand gebruikt, kost nog steeds beheer en tijd. De baat komt pas als mensen hem in hun dagelijks werk gaan gebruiken, en daar is aandacht voor nodig.',
+          ],
+          simpler: [
+            'Denk aan een moestuin die je voor de buren hebt aangelegd. Zonder afspraak wie water geeft, staat hij na jouw vakantie vol onkruid. De tuin was prima; er ontbrak een tuinman.',
+            'Denk aan een fitnessabonnement. Het kost elke maand geld, ook als je er nooit heen gaat. Pas als je er echt naartoe gaat, levert het iets op. Een tool zonder adoptie is zo’n abonnement.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'ai',
+          title: 'AI-assistenten in projecttools',
+          teach: [
+            'Eén regel over AI-assistenten in projecttools. Ze kunnen nuttig zijn voor samenvattingen en eerste concepten, maar ze vatten samen wat in de tool staat. Datakwaliteit en vertrouwelijkheidsregels blijven beslissend: staan er verouderde kaarten in, dan is de samenvatting ook verouderd.\n\nZie ze als hulp bij het schrijven, niet als bron van waarheid, en vraag de klant of hun regels het gebruik toestaan.',
+          ],
+          why: [
+            'Een samenvatting kent alleen wat in de tool staat. Is de invoer verouderd of onvolledig, dan wordt de uitvoer vlot geschreven maar fout, en dat valt minder op dan een rommelige lijst.',
+          ],
+          simpler: [
+            'Denk aan een secretaresse die je aantekeningen netjes uitwerkt. Staat er een fout in je aantekeningen, dan staat die er nu in een mooie zin. Je moet nog steeds controleren wat je terugkrijgt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'Een klant met vier tools',
+          example: {
+            kind: 'faded',
+            text: 'Een klant, een maakbedrijf, zegt: “Neem gewoon je eigen Miro en Trello mee, dan werken we daarin.” Vier teams werken elk in een eigen tool. De vier teamleiders typen elk 3 uur per maand hun cijfers over in het maandrapport. De klant heeft een beveiligingsfunctionaris, maar die is nog niet gesproken.',
+            ask: 'Wat weeg je, en wat stel je voor?',
+            reveal: 'Je weegt: mag klantdata in die tools (vraag de beveiligingsfunctionaris), wie voedt welk systeem en wat is het systeem van vastlegging, en wie het beheert en betaalt na jouw vertrek. Het overtypen kost 4 × 3 × 12 = 144 uur per jaar, een teken van wildgroei. Stel voor: eerst één gesprek met de beveiligingsfunctionaris, daarna één tool als bron met koppeling of export naar het maandrapport, en een benoemde beheerder bij de klant. Spreek af dat jouw Miro alleen voor sessies zonder klantdata wordt gebruikt.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een klant, een maakbedrijf, zegt: “Neem gewoon je eigen Miro en Trello mee, dan werken we daarin.” Vier teams werken elk in een eigen tool. De vier teamleiders typen elk 3 uur per maand hun cijfers over in het maandrapport. De klant heeft een beveiligingsfunctionaris, maar die is nog niet gesproken.',
-        ask: 'Wat weeg je, en wat stel je voor?',
-        reveal: 'Je weegt: mag klantdata in die tools (vraag de beveiligingsfunctionaris), wie voedt welk systeem en wat is het systeem van vastlegging, en wie het beheert en betaalt na jouw vertrek. Het overtypen kost 4 × 3 × 12 = 144 uur per jaar, een teken van wildgroei. Stel voor: eerst één gesprek met de beveiligingsfunctionaris, daarna één tool als bron met koppeling of export naar het maandrapport, en een benoemde beheerder bij de klant. Spreek af dat jouw Miro alleen voor sessies zonder klantdata wordt gebruikt.',
-      },
       said: 'Wat je hoort in projecten: “Iedereen heeft zijn eigen sheet, daar werk ik wel mee.”',
       recall: [
         {
@@ -2037,40 +2532,115 @@ export default {
         },
         {
           q: 'Op de afdeling van een klant noemen drie mensen elk een ander systeem als plek van het projectbudget. Welke drie vragen stel je om dat uit te zoeken?',
-          options: ['Wie heeft de tool gekocht, wie gebruikt hem het meest en wat kost hij per gebruiker?', 'Welk systeem is de bron, wie voedt het en wat is het afsluitmoment?', 'Welke koppelingen bestaan er, welke cijfers worden gevoed en wie beheert de logins?', 'Welk systeem het snelst is, welk het goedkoopst en welk het meest wordt gebruikt?'],
+          options: [
+            'Wie heeft de tool gekocht, wie gebruikt hem het meest en wat kost hij per gebruiker?',
+            'Welk systeem is de bron, wie voedt het en wat is het afsluitmoment?',
+            'Welke koppelingen bestaan er, welke cijfers worden gevoed en wie beheert de logins?',
+            'Welk systeem het snelst is, welk het goedkoopst en welk het meest wordt gebruikt?',
+          ],
           answer: 'Welk systeem is de bron, wie voedt het en wat is het afsluitmoment?',
           why: 'Bij een geschil over waar de waarheid staat gaat het om bron, voeding en afsluitmoment. Kosten, koppelingen en gebruik zijn nuttige feiten, maar beslechten niet welk systeem telt.',
         },
         {
           q: 'Je hebt voor een project van zes maanden een bord opgezet dat het team goed gebruikt. Hoe weeg je de kosten van dit bord na jouw vertrek?',
-          options: ['Iemand bij de klant moet het beheren en betalen, anders blijft een lege plek', 'Het abonnement is de kostenpost die telt, en de klant betaalt dat vanzelf', 'De klant neemt het bord vanzelf over omdat het team eraan gewend is', 'Een bord is gratis te kopiëren, dus na je vertrek kost het niets'],
+          options: [
+            'Iemand bij de klant moet het beheren en betalen, anders blijft een lege plek',
+            'Het abonnement is de kostenpost die telt, en de klant betaalt dat vanzelf',
+            'De klant neemt het bord vanzelf over omdat het team eraan gewend is',
+            'Een bord is gratis te kopiëren, dus na je vertrek kost het niets',
+          ],
           answer: 'Iemand bij de klant moet het beheren en betalen, anders blijft een lege plek',
           why: 'Wat blijft na jou, moet een eigenaar hebben die beheert en betaalt. Het abonnement is maar een deel van de kosten, en dat het team eraan gewend is, is adoptie en nog geen beheer.',
         },
         {
           q: 'Een teamlid stelt voor een AI-assistent in het projectbord de wekelijkse status te laten samenvatten. Veel kaarten zijn maanden niet bijgewerkt. Wat is het verstandigste gebruik?',
-          options: ['Een eerste concept laten schrijven en dat zelf controleren', 'De samenvatting direct naar de sponsor sturen om tijd te besparen', 'De samenvatting als bron van waarheid voor de voortgang gebruiken', 'De assistent laten bepalen welke verouderde kaarten gesloten kunnen worden'],
+          options: [
+            'Een eerste concept laten schrijven en dat zelf controleren',
+            'De samenvatting direct naar de sponsor sturen om tijd te besparen',
+            'De samenvatting als bron van waarheid voor de voortgang gebruiken',
+            'De assistent laten bepalen welke verouderde kaarten gesloten kunnen worden',
+          ],
           answer: 'Een eerste concept laten schrijven en dat zelf controleren',
           why: 'De assistent vat samen wat er staat; staan er verouderde kaarten in, dan is de samenvatting ook verouderd. Kwaliteit en vertrouwelijkheid blijven van jou, dus een concept dat je zelf controleert.',
+        },
+        {
+          kind: 'match',
+          q: 'Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            ['Toolwildgroei', 'Elk team heeft eigen tools en niemand weet welk het plan is'],
+            ['Dataverblijf', 'Waar gegevens staan en wie er onder welke regels bij kan'],
+            ['Systeem van vastlegging', 'De plek waar de waarheid staat'],
+            ['Eigenaarschap na vertrek', 'Wie de tool beheert en betaalt als jij weg bent'],
+          ],
+          why: 'Elk begrip noemt een eigen kostenpost van een tool: te veel plekken, de regels van de klant over data, onduidelijke bron van cijfers en een tool zonder beheerder.',
+        },
+        {
+          q: 'Je adviesbureau wil klantdata in het eigen bord zetten dat prima werkt. Wie beslist of dat mag?',
+          options: [
+            'Jijzelf, want het is jouw tool en jij bent verantwoordelijk voor het werk',
+            'De beveiligingsfunctionaris van de klant, en jij schrijft het antwoord op',
+            'De sponsor, op basis van wat de tool kan',
+            'Het team, door te stemmen welke tool het prettigst werkt',
+          ],
+          answer: 'De beveiligingsfunctionaris van de klant, en jij schrijft het antwoord op',
+          why: 'Het gaat om de regels van de klant over zijn data. Dat is geen juridisch advies van jou en geen keuze op gemak: je vraagt het en legt het antwoord vast.',
+        },
+        {
+          kind: 'all',
+          q: 'Welke twee dingen wijzen op toolwildgroei bij een klant? Kies alle juiste antwoorden.',
+          options: [
+            'Eén bord waarin het hele team werkt',
+            'Na een jaar vier borden en niemand weet welk het plan is',
+            'Teams brengen hun eigen tool mee',
+            'Eén vaste beheerder voor de tool',
+          ],
+          answers: [
+            'Na een jaar vier borden en niemand weet welk het plan is',
+            'Teams brengen hun eigen tool mee',
+          ],
+          why: 'Wildgroei ontstaat als elk team zijn eigen tool meebrengt en er meer borden komen dan iemand overziet. Eén bord en een vaste beheerder zijn het tegenovergestelde.',
         },
       ],
       situation: {
         scene: 'Je zit bij een maakbedrijf. De sponsor wil dat je een nieuwe tool introduceert “omdat dat modern is”. Het team heeft al drie tools. Niemand kan zeggen welke het plan bevat.',
         ask: 'Wat zeg je?',
         model: '“Ik begrijp dat u wilt moderniseren. Voordat we iets toevoegen, wil ik weten welke van de drie nu het plan bevat, wie het voedt en wanneer de cijfers vastliggen. Als we dat hebben, kijk ik of we er één kunnen schrappen in plaats van er een bij te zetten. Dat levert u winst op en minder gedoe voor het team.”',
-        rubric: ['Erkent de wens te moderniseren', 'Stelt de drie vragen over vastlegging, voeding en afsluiting', 'Stelt voor te schrappen in plaats van toe te voegen'],
+        rubric: [
+          'Erkent de wens te moderniseren',
+          'Stelt de drie vragen over vastlegging, voeding en afsluiting',
+          'Stelt voor te schrappen in plaats van toe te voegen',
+        ],
         pushback: {
-          lines: ['“Een nieuwe tool is een signaal naar het bestuur dat we iets doen.”', '“Dat opruimen kost alleen tijd; ik wil resultaat zien.”'],
+          lines: [
+            '“Een nieuwe tool is een signaal naar het bestuur dat we iets doen.”',
+            '“Dat opruimen kost alleen tijd; ik wil resultaat zien.”',
+          ],
           model: '“Het signaal kan ook zijn dat u het landschap opruimt en de rapportage in een week betrouwbaar maakt. Dat is een resultaat dat het bestuur ziet: één cijfer waar iedereen achter staat. Ik laat u over twee weken zien hoeveel uren het team nu aan overtypen kwijt is en hoeveel dat scheelt.”',
-          rubric: ['Biedt een ander signaal aan de sponsor', 'Verbindt opruimen aan een resultaat voor het bestuur', 'Belooft een meetbaar tussenresultaat'],
+          rubric: [
+            'Biedt een ander signaal aan de sponsor',
+            'Verbindt opruimen aan een resultaat voor het bestuur',
+            'Belooft een meetbaar tussenresultaat',
+          ],
         },
       },
       sayIt: 'Leg in 60 seconden uit welke kosten van een tool je als senior meeweegt, naast wat hij kan.',
       terms: [
-        { term: 'Toolwildgroei', def: 'Het verschijnsel dat elk team eigen tools meebrengt, tot niemand meer weet welke het plan bevat.' },
-        { term: 'Dataverblijf', def: 'Waar gegevens staan en wie er onder welke regels bij kan, zoals de klant dat voorschrijft.' },
-        { term: 'Eigenaarschap na vertrek', def: 'Wie een tool beheert en betaalt als de consultant weg is.' },
-        { term: 'Adoptie', def: 'Dat mensen de nieuwe werkwijze echt gebruiken, ook als niemand kijkt.' },
+        {
+          term: 'Toolwildgroei',
+          def: 'Het verschijnsel dat elk team eigen tools meebrengt, tot niemand meer weet welke het plan bevat.',
+        },
+        {
+          term: 'Dataverblijf',
+          def: 'Waar gegevens staan en wie er onder welke regels bij kan, zoals de klant dat voorschrijft.',
+        },
+        {
+          term: 'Eigenaarschap na vertrek',
+          def: 'Wie een tool beheert en betaalt als de consultant weg is.',
+        },
+        {
+          term: 'Adoptie',
+          def: 'Dat mensen de nieuwe werkwijze echt gebruiken, ook als niemand kijkt.',
+        },
       ],
     },
     {
