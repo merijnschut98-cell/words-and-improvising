@@ -8,33 +8,116 @@ export default {
       pre: [
         {
           q: 'A director at a grid operator tells you: “Make the job preparation faster.” What do you do first?',
-          options: ['Make a plan for the solution with the tasks and dates for the coming year', 'Make a baseline measurement of how long job preparation takes now', 'Get the problem agreed and ask who gives the mandate for it', 'Prepare the handover to the owner of the job preparation'],
+          options: [
+            'Make a plan for the solution with the tasks and dates for the coming year',
+            'Make a baseline measurement of how long job preparation takes now',
+            'Get the problem agreed and ask who gives the mandate for it',
+            'Prepare the handover to the owner of the job preparation',
+          ],
           answer: 'Get the problem agreed and ask who gives the mandate for it',
           why: 'Define comes first: an agreed problem and a mandate. A baseline measurement does not yet know what to measure, and a plan for the solution and a handover are the phase products of later phases; without an agreed problem they stand on loose sand.',
         },
       ],
-      teach: [
-        'A project runs along a route: a start and then five phases that follow each other, the DMAIC route. Define: what is the problem and is it worth solving? Measure: how does it run now, in numbers? Analyse: where is the loss and why? Improve: which solution, and how do you bring it in? Control: how does it stay that way, and did it work?\n\nThe phases are questions you answer in order, not boxes to tick.',
-        'Each phase leaves behind one thing the next phase needs: a phase product. Define delivers a project mandate document with an agreed problem. Measure delivers a baseline measurement everyone accepts. Analyse delivers verified root causes. Improve delivers a tested solution, brought in on a plan. Control delivers a control plan, a handover and the proven result.\n\nIf a phase product is missing, the next phase stands on loose ground.',
-        'The order matters. A schedule before an agreed problem plans the wrong thing: at a grid operator, software was planned for a problem that sat in permits arriving too late. So plan twice: briefly in Define, for what you deliver in Measure, and in full in Improve, once you know the solution.\n\nA project begins with a mandate: the assignment and the authority to start. It comes from the sponsor: the manager who holds the budget and takes the big decisions.',
-        'Over the phases lies a governance layer: who decides when to go on. At the end of each phase comes a decision point: in Lean Six Sigma a tollgate review, in stage-gate a gate and in PRINCE2 a stage boundary. In this app it is the steering group.\n\nIn PRINCE2 the management stages follow the DMAIC phases or group them, often Measure and Analyse together.',
-        'A delivery project, such as a line move or an ERP roll-out, runs along the same phases with light Measure and Analyse. Measure records what you must not lose. Analyse looks for risks and dependencies instead of root causes.\n\nDMAIC fits less well when there is no running process to measure or when you design something new; then DMADV or stage-gate fits better. Each phase has its own module in this app; this lesson is the overview.',
+      parts: [
+        {
+          id: 'phases',
+          title: 'Five questions in a fixed order',
+          teach: [
+            'A director at a grid operator says: “Make the job preparation faster.” You cannot start straight away, because you do not yet know what is slow.\n\nThat is why a project follows a route of five questions, in a fixed order: the DMAIC route. Define: what is the problem? Measure: how does it run now, in numbers? Analyse: where is the loss, and why? Improve: which solution works? Control: does it stay that way?',
+          ],
+          why: [
+            'Whoever solves at once often solves the wrong thing. Each question depends on the one before: you cannot measure what you have not agreed on, and you cannot improve what you have not understood.',
+          ],
+          simpler: [
+            'Think of a doctor who does not hand you a pill straight away. First he asks what is wrong, then he measures, then he looks for the cause, then he treats it and afterwards checks that it helped. The five phases of the route run exactly like that.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'products',
+          title: 'What each phase leaves behind',
+          teach: [
+            'Each phase leaves one thing behind that the next one needs: a phase product. Without it, the next phase does not know what it builds on.\n\nDefine delivers a project order: one page with the agreed problem. Measure delivers a baseline: how long it takes now, in numbers everyone agrees with. Analyse delivers verified causes, checked with figures. Improve delivers a tested solution with an introduction plan. Control delivers a handover plan, a handover and the proven result.',
+          ],
+          why: [
+            'Phases build on each other. If a phase leaves its product behind, the next one has to guess what the last one decided, and it guesses differently from the rest.',
+          ],
+          simpler: [
+            'Think of a relay race. Each runner hands over a baton, and the next one can only start once he holds it. A phase product is that baton: what one phase leaves behind is what the next needs to be able to run.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'start',
+          title: 'The problem first, then the plan',
+          teach: [
+            'The order matters. A grid operator had software built to process permits faster, but the waiting time was in permits that arrived late. The plan was good; the problem had been chosen wrongly. So plan twice: briefly in Define, for what you deliver in Measure, and in full in Improve, when you know the solution.',
+            'A project starts with a mandate: the assignment and the authority to start. It comes from the sponsor: the manager who holds the budget and takes the big decisions. Without a sponsor you can only guess what is allowed.',
+          ],
+          why: [
+            'A plan works out a problem. If the problem was chosen wrongly, every following step becomes a neat working-out of the wrong thing, and you only notice once the money is spent.',
+            'A project costs other people money and time. Only someone with a budget can release that, so without that person none of your decisions holds.',
+          ],
+          simpler: [
+            'Think of a builder who draws a beautiful plan for a house when you actually wanted a shed. The plan can be perfect and still useless. First agree on what is to be built, only then draw.',
+            'Think of a job at home. You may not start on the kitchen if nobody says it is allowed and who pays. The sponsor is that person: he gives the order and the money, and with that go-ahead you may begin.',
+          ],
+          ask: ['r1', 'r3'],
+        },
+        {
+          id: 'gates',
+          title: 'Who decides at the hand-over',
+          teach: [
+            'At the end of each phase someone decides whether the project continues. That is the governance layer: who decides when. In Lean Six Sigma such a decision point is called a tollgate review; in stage-gate, a method with fixed gates, it is a gate; in PRINCE2, a widely used project method, a stage boundary. In this app it is the steering group: the managers who steer the project.\n\nPRINCE2 divides a project into management stages. They follow the DMAIC phases or group them, often Measure and Analyse together.',
+          ],
+          why: [
+            'Each phase costs time and money, and what it delivers decides whether continuing still pays. A fixed decision point forces someone with a mandate to look, instead of letting the project run on autopilot.',
+          ],
+          simpler: [
+            'Think of a mountain walk with a hut halfway. At the hut you look at the weather and your legs and decide together whether to go on or turn back. The steering group is that moment at every phase: look, then consciously go on or stop.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'The route in an example',
+          teach: [
+            'Not every project improves an existing process. A delivery project, such as a line move or an ERP rollout (introducing a new business system), follows the same phases with a light Measure and Analyse. Measure records what you must not lose. Analyse looks for risks and dependencies instead of causes.\n\nNo running process to measure, or designing something new? Then DMADV (the variant of DMAIC for designing something new) or stage-gate fits better.',
+          ],
+          why: [
+            'A move or rollout improves nothing that already runs, so there is no cause to look for. The five questions remain, but the answer shifts: what must not go wrong, and what depends on what?',
+          ],
+          simpler: [
+            'Think of moving to another house. You do not look for a fault in your old life, you make a list of what has to come along and what is fragile. A delivery project works like that: you look for risks and dependencies, not causes.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A grid operator wants “faster job preparation for low-voltage connections”. You walk the route.\n\nDefine: job preparation now takes 15 working days on average and must go to 10. Phase product: a project order, signed by the head of planning (the sponsor).\nMeasure: forty connections over four weeks give 15 working days as the baseline.\nAnalyse: the waiting time sits mostly with permits that arrive late.\nImprove: a pilot in week 8, finished in week 20, on a plan with a baseline schedule.\nControl: the new checklist is part of the regular work of four planners; the team leader takes it over. After eight weeks of measuring, the average is 11 working days. The steering group takes the closing decision.',
+          },
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A grid operator wants “faster work preparation for low-voltage connections”. You walk along the route.\n\nDefine: work preparation now takes 15 working days on average and must come down to 10. Phase product: a project mandate document, signed by the head of planning (the sponsor).\nMeasure: forty connections over four weeks give 15 working days as the baseline.\nAnalyse: the waiting time sits mostly with permits that arrive too late.\nImprove: a pilot in week 8, finished in week 20, on a plan with a baseline schedule.\nControl: the new checklist is in the standard work of four planners; the team lead takes it over. After eight weeks of measuring it averages 11 working days. The steering group takes the closing decision.',
-      },
       said: 'What you hear in projects: “We have been at it for three weeks, but who actually wants this?”',
       recall: [
         {
           q: 'Which phase product belongs to Define?',
-          options: ['A baseline measurement everyone accepts', 'A control plan with the proven result', 'An agreed problem and a mandate document', 'A tested solution, brought in on a plan'],
+          options: [
+            'A baseline measurement everyone accepts',
+            'A control plan with the proven result',
+            'An agreed problem and a mandate document',
+            'A tested solution, brought in on a plan',
+          ],
           answer: 'An agreed problem and a mandate document',
           why: 'Define delivers what the project is: an agreed problem and a mandate document. The other three are the products of Measure, Control and Improve; each builds on Define.',
         },
         {
           q: 'Why do you not draw up a schedule before the problem is agreed?',
-          options: ['A schedule takes too much time at the start and the data are not there yet', 'You may plan the wrong thing and notice it late', 'After a schedule the sponsor can no longer change the scope', 'A schedule is approved once the first phase is finished'],
+          options: [
+            'A schedule takes too much time at the start and the data are not there yet',
+            'You may plan the wrong thing and notice it late',
+            'After a schedule the sponsor can no longer change the scope',
+            'A schedule is approved once the first phase is finished',
+          ],
           answer: 'You may plan the wrong thing and notice it late',
           why: 'A plan is only as good as the problem it is built on: the grid operator planned software while the problem sat in permits. Missing data or a frozen scope do not come into it.',
         },
@@ -48,30 +131,96 @@ export default {
         },
         {
           q: 'What is a mandate?',
-          options: ['The plan with the baseline schedule you measure against later', 'The manager who owns the budget and takes the big decisions', 'The assignment and the authority to start', 'The agreed problem with the goal in numbers'],
+          options: [
+            'The plan with the baseline schedule you measure against later',
+            'The manager who owns the budget and takes the big decisions',
+            'The assignment and the authority to start',
+            'The agreed problem with the goal in numbers',
+          ],
           answer: 'The assignment and the authority to start',
-          why: 'A mandate is the assignment plus the authority to start. The manager who gives it is the sponsor; the plan and the problem are other things.',
+          why: 'A mandate is the assignment plus the authority to start. The manager who gives it is the sponsor; the plan and the agreed problem are other things.',
+        },
+        {
+          kind: 'order',
+          q: 'The director of the grid operator says: “Make job preparation faster.” Put the five questions of the route in the order in which you answer them.',
+          items: [
+            'What is the problem, and is it worth it?',
+            'How does it run now, in numbers?',
+            'Where is the loss, and why?',
+            'Which solution works, and how do you introduce it?',
+            'Does it stay that way, and did it work?',
+          ],
+          why: 'Each question builds on the answer to the one before: first agree on the problem, then measure, then find the cause, then the solution, and finally make it stick.',
+        },
+        {
+          q: 'A project moves on to the next phase. Who decides, at the moment between two phases, whether the project continues?',
+          options: [
+            'The project leader, because he knows the progress best',
+            'The steering group, at a fixed decision point',
+            'The team, by voting when the phase seems done',
+            'The client, as soon as he has assessed the phase',
+          ],
+          answer: 'The steering group, at a fixed decision point',
+          why: 'The decision belongs to the governance layer: the steering group takes it at the end of each phase. The project leader knows the progress, but does not guard his own hand-over.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each phase to the phase product it must leave behind.',
+          pairs: [
+            ['Define', 'A project order with an agreed problem'],
+            ['Measure', 'A baseline everyone agrees with'],
+            ['Analyse', 'Verified causes'],
+            ['Control', 'A handover plan, a handover and the proven result'],
+          ],
+          why: 'Each phase leaves behind what the next one needs: the order, the baseline, the confirmed causes and, at the end, the handover.',
         },
       ],
       situation: {
         scene: 'You are at a grid operator. A department head says: “I know exactly what has to happen. Just make a plan, talking only costs time.” Nothing is on paper about the problem and nobody else has been involved.',
         ask: 'What do you say?',
         model: '“I understand you want speed. I am happy to make a plan, and it will be better if we first have one page with the problem, the goal and who approves it. That costs an hour. Then I plan on what we have agreed, and nobody can say later it was something else.”',
-        rubric: ['Acknowledges the wish to start quickly', 'Asks for a short record of problem and goal', 'Makes the cost small and the benefit concrete'],
+        rubric: [
+          'Acknowledges the wish to start quickly',
+          'Asks for a short record of problem and goal',
+          'Makes the cost small and the benefit concrete',
+        ],
         pushback: {
-          lines: ['“Write a page? I have talked for weeks, it is obvious.”', '“Next another form appears and we lose a month.”'],
+          lines: [
+            '“Write a page? I have talked for weeks, it is obvious.”',
+            '“Next another form appears and we lose a month.”',
+          ],
           model: '“If it is that clear, the page costs you ten minutes to read and sign. It is not about a form but about being sure I plan the right things. I write it today, you correct what is wrong, and tomorrow I start.”',
           rubric: ['Takes the irritation seriously', 'Makes the other person’s effort small', 'Offers a concrete, quick next step'],
         },
       },
       sayIt: 'Explain in 60 seconds which phases the DMAIC route has, what each one must deliver and who decides at the move on.',
       terms: [
-        { term: 'Route', def: 'The order of phases a project passes through, from Define to Control.' },
-        { term: 'Phase', def: 'A part of the route with its own question and its own result.' },
-        { term: 'Phase product', def: 'The one result a phase must leave behind before the next begins.' },
-        { term: 'Mandate', def: 'The assignment and the authority to start the project, given by the sponsor.' },
-        { term: 'Sponsor', def: 'The senior manager who owns the project’s goal and budget and takes its big decisions.' },
-        { term: 'Governance layer', def: 'The decision points at the end of each phase: who decides whether the project goes on.' },
+        {
+          term: 'Route',
+          def: 'The order of phases a project passes through, from Define to Control.',
+        },
+        {
+          term: 'Phase',
+          def: 'A part of the route with its own question and its own result.',
+        },
+        {
+          term: 'Phase product',
+          def: 'The one result a phase must leave behind before the next begins.',
+        },
+        {
+          term: 'Mandate',
+          def: 'The assignment and the authority to start the project, given by the sponsor.',
+        },
+        {
+          term: 'Sponsor',
+          def: 'The senior manager who owns the project’s goal and budget and takes its big decisions.',
+        },
+        {
+          term: 'Governance layer',
+          def: 'The decision points at the end of each phase: who decides whether the project goes on.',
+        },
       ],
     },
     {
@@ -81,35 +230,118 @@ export default {
       pre: [
         {
           q: 'On Tuesday you take over a running project from a colleague who has left. The sponsor says: “Everything is going fine.” What is the best first step?',
-          options: ['Rewrite the project plan so that it is yours and you understand it well', 'Hold a new kick-off to have the team commit again to the plan', 'Ask the team for a new status report with the actions listed in one place', 'Read the project mandate, the plan and the latest status reports and talk to the team'],
+          options: [
+            'Rewrite the project plan so that it is yours and you understand it well',
+            'Hold a new kick-off to have the team commit again to the plan',
+            'Ask the team for a new status report with the actions listed in one place',
+            'Read the project mandate, the plan and the latest status reports and talk to the team',
+          ],
           answer: 'Read the project mandate, the plan and the latest status reports and talk to the team',
           why: 'First see what is really there: reading and talking, two days spent on understanding and not on changing. Rewriting or starting over throws away good agreements before you know them.',
         },
       ],
-      teach: [
-        'A project take-over is often the start of a consulting assignment: the previous lead has gone, is ill, or the project is stuck. You do not start with a blank page but with someone else’s promises.\n\nThe first two days are about understanding, not changing. Whoever overturns everything at once finds out later that part of the old agreements was perfectly sound.',
-        'Ask five questions. Who decides, and have they said so? What was promised to whom? What is the plan of record: the plan that sponsor and client agreed to? What is late, and why? What does the team think is really wrong?\n\nAsk the last one one-to-one. People rarely say what they think in a group.',
-        'Read the documents in a fixed order: project mandate, plan, the last three status reports, the decision list and the risk list. The mandate shows what was intended, the reports what happened.\n\nThe difference between the two is your job. If every report says “green” while actions pile up, the report measures something other than reality.',
-        'Then do a status check: a first measurement of where the project really stands, in numbers. How many actions are open, how many are older than four weeks, how many tasks have no owner?\n\nOld open actions are often a sign that nobody is picking them up. The status check is not a verdict on your predecessor but a starting point you can compare with later.',
-        'Then walk along the DMAIC route and look for the missing phase product: is there a project mandate document with an agreed problem, a baseline measurement everyone accepts, a plan with a baseline schedule, a working rhythm? Fill in what is missing in the order of the route, not all at once and not by starting over.\n\nIf the mandate is missing, start there: without it the rest stands loose.',
+      parts: [
+        {
+          id: 'start',
+          title: 'Understand first, for two days',
+          teach: [
+            'Say you take over a project on Tuesday from a colleague who has left. The sponsor says: “Everything is going fine.” You do not start with a blank page but with someone else’s promises, and you do not yet know which hold. Such a project take-over is often the start of a consulting assignment.\n\nThe first two days are therefore about understanding, not changing. Whoever overturns everything at once finds out later that part of the old agreements was good after all.',
+          ],
+          why: [
+            'You do not yet know the background of each agreement. An agreement that looks awkward may have a reason only your predecessor knew, and you lose that reason if you overturn it.',
+          ],
+          simpler: [
+            'Think of a new resident in a house with a strange switch in the hallway. You do not rewire everything at once, because you do not yet know why it was done that way. First look and ask, only then change.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'questions',
+          title: 'Five questions and the plan',
+          teach: [
+            'Ask five questions. Who decides, and has that person said so? What was promised to whom? What is the plan everyone agreed to? What is late, and why? What does the team think is really wrong?\n\nYou ask the last one in private. People rarely say what they think in a group.',
+            'An example for the third question: the team works with its own planning in Excel, newer than the one in the project file. Which counts? The one that sponsor and client agreed to: the plan of record. You measure progress against it. The new planning only becomes the plan once they approve it.',
+          ],
+          why: [
+            'Each answer exposes a different risk: a decision, a promise, a yardstick, a delay, a silent worry. Together the five show where the project is stuck, before you touch anything.',
+            'Measuring needs a fixed point. If everyone takes their own planning as the yardstick, every deviation can be disputed and every conversation becomes an argument about versions.',
+          ],
+          simpler: [
+            'Think of a new family doctor who takes over your file. He asks who treats you, what was agreed, what is behind and what you yourself think is wrong. He asks that last one in the consulting room, not the waiting room.',
+            'Think of a train timetable. The railway has fixed it, and that is how you measure whether a train is late. A driver may say it will be faster later, but the yardstick stays the timetable. The plan of record is that timetable for your project.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'documents',
+          title: 'Documents in a fixed order',
+          teach: [
+            'Read the documents in a fixed order: the project order, the plan, the last three status reports (the project leader’s regular updates), the decision list and the risk list. The order shows what was intended, the reports show what happened.\n\nThe difference between the two is your job. If every report says “green” while the actions pile up, the report measures something other than reality.',
+          ],
+          why: [
+            'A report tells you what the writer wants you to know. Only when laid next to the order do you see what is missing, such as a backlog that never changes the colour.',
+          ],
+          simpler: [
+            'Think of a shopping list and the receipt. The list shows what you meant to buy, the receipt what you really bought. The difference between the two tells the story. That is how you lay the order next to the status reports.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'check',
+          title: 'A status check in numbers',
+          teach: [
+            'Then do a status check: a first measurement, in numbers, of where the project really stands. Say a project has 14 open actions and 9 of them are older than four weeks. That is 64%, and it is harder than “it is going fine”.\n\nOld open actions are often a sign that nobody picks them up. Count the tasks without an owner too. The status check is not a verdict on your predecessor but a starting point you can compare with later.',
+          ],
+          why: [
+            'A number cannot be talked away and can be measured again later. That shows not only where the project stands now, but also whether your interventions make a difference.',
+          ],
+          simpler: [
+            'Think of a set of scales at the start of a diet. You do not ask whether you feel lighter, you weigh yourself on day one. With that number you can see later whether it works. The status check is that first weighing of the project.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'missing',
+          title: 'The missing phase product',
+          teach: [
+            'Then walk the DMAIC route and look for the missing phase product. Is there a project order with an agreed problem, a baseline everyone agrees with, a plan with a baseline schedule (the approved schedule you measure against later), a working rhythm? Fill in what is missing, in the order of the route: not everything at once and not by starting over.\n\nIf the order is missing, start there: without it the rest has nothing to rest on.',
+          ],
+          why: [
+            'A missing phase product is a hole under everything that comes after. Whoever fills the holes in route order builds on what already stands instead of tearing it down.',
+          ],
+          simpler: [
+            'Think of a house with a crooked foundation. You do not build a new floor before the foundation is repaired, and you do not demolish the house either. You look for what is missing and fill it in, starting at the bottom.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a manufacturer you take over a project that prepares the move of a production line.\n\nDay 1: talk with the sponsor. He decides and confirms the budget. Day 2: you read the order, the plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two independently say that the machine supplier has not yet confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the line’s current throughput is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier’s date, then a baseline of the line and a baseline schedule.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a manufacturer you take over a project that prepares the move of a production line.\n\nDay 1: conversation with the sponsor. He decides and confirms the budget. Day 2: you read mandate, plan and three status reports; all three say “green”. Day 3: four conversations of 20 minutes with team members. Two say independently that the machine supplier has not yet confirmed a date. Day 4: status check: 14 open actions, 9 older than four weeks (64%). The plan has no baseline schedule and the current throughput of the line is recorded nowhere: two phase products are missing. Day 5: you give the sponsor three findings and one proposal: first the supplier date, then a baseline measurement of the line and a baseline schedule.',
-      },
       said: 'What you hear in projects: “The previous project lead had it all under control. He said everything was on schedule.”',
       recall: [
         {
           kind: 'best',
           q: 'You want to know what has really happened in a running project. Which document shows that best?',
-          options: ['The plan as the sponsor and the client approved it', 'The steering group’s decision log since the start', 'The last three status reports, next to the project mandate', 'The risk register as the previous project manager kept it'],
+          options: [
+            'The plan as the sponsor and the client approved it',
+            'The steering group’s decision log since the start',
+            'The last three status reports, next to the project mandate',
+            'The risk register as the previous project manager kept it',
+          ],
           answer: 'The last three status reports, next to the project mandate',
           close: 'The steering group’s decision log since the start',
           why: 'The project mandate shows what was intended, the status reports what happened; the difference is your work. The decision log is defensible and wins when you want to know who decided what, but it does not show progress.',
         },
         {
           q: 'The team works with its own schedule in Excel that is newer than the schedule in the project file. Against which do you measure progress?',
-          options: ['Against the plan the sponsor and client formally approved', 'Against the schedule the team now finds most realistic', 'Against the version of the plan that was saved last', 'Against the plan the previous project manager last explained'],
+          options: [
+            'Against the plan the sponsor and client formally approved',
+            'Against the schedule the team now finds most realistic',
+            'Against the version of the plan that was saved last',
+            'Against the plan the previous project manager last explained',
+          ],
           answer: 'Against the plan the sponsor and client formally approved',
           why: 'You measure against the plan of record: the parties agreed on it. A newer or more realistic schedule only becomes the project’s plan once the sponsor and the client have approved it.',
         },
@@ -123,28 +355,81 @@ export default {
         },
         {
           q: 'You see there is a schedule but no written project mandate. What do you do?',
-          options: ['Keep working with the schedule; a mandate document is merely a formality', 'First have the sponsor establish the mandate', 'Hold a kick-off in which the team confirms the mandate verbally', 'Have the team write a mandate itself and treat it as established'],
+          options: [
+            'Keep working with the schedule; a mandate document is merely a formality',
+            'First have the sponsor establish the mandate',
+            'Hold a kick-off in which the team confirms the mandate verbally',
+            'Have the team write a mandate itself and treat it as established',
+          ],
           answer: 'First have the sponsor establish the mandate',
           why: 'Without a mandate nobody knows what the plan is checked against, and the sponsor has to stand behind it. A verbal confirmation or a mandate written by the team does not carry his signature.',
+        },
+        {
+          kind: 'all',
+          q: 'On Tuesday you take over a running project. Which things belong in the first two days? Select all that apply.',
+          options: [
+            'Write a new plan that is yours',
+            'Read what is there and talk to the team',
+            'Hold a kick-off where the team commits again',
+            'First understand what your predecessor promised',
+            'Leave good agreements alone until you know them',
+          ],
+          answers: [
+            'Read what is there and talk to the team',
+            'First understand what your predecessor promised',
+            'Leave good agreements alone until you know them',
+          ],
+          why: 'The first days are for understanding: reading, talking and learning your predecessor’s agreements. A new plan or a new kick-off throws away what may have been good.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'You are about to read the documents of a running project. Put them in the order in which you read them.',
+          items: ['The project order', 'The plan', 'The last three status reports', 'The decision list', 'The risk list'],
+          why: 'First what was intended (order, plan), then what happened (reports, decisions), and the risk list shows what can still go wrong.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The previous project lead has left and the director says: “Pick it up tomorrow, we have no time to lose.” You want two days first to read and talk.',
         ask: 'How do you ask for those two days?',
         model: '“I start tomorrow and use the first two days for five things: talk with you, read the documents, hear the team, measure the status and report back. After that I know where we really stand and where I can gain the most speed. On Friday you get three findings and one proposal.”',
-        rubric: ['Promises to start tomorrow', 'Turns the two days into a concrete programme', 'Names a clear moment to report back'],
+        rubric: [
+          'Promises to start tomorrow',
+          'Turns the two days into a concrete programme',
+          'Names a clear moment to report back',
+        ],
         pushback: {
-          lines: ['“The team is already unsettled. If you start asking questions it only gets worse.”', '“The plan is there, you only have to execute it.”'],
+          lines: [
+            '“The team is already unsettled. If you start asking questions it only gets worse.”',
+            '“The plan is there, you only have to execute it.”',
+          ],
           model: '“That is exactly why I want to listen: what people do not know makes them uneasy. I keep the conversations short and say I am not overturning the plan but understanding it. If the plan holds, you will see that on Friday and I carry it out. If there is a gap, we know now and not in three months.”',
-          rubric: ['Acknowledges the unease in the team', 'Makes clear it is about understanding, not overturning', 'Links the conversations to a benefit for the director'],
+          rubric: [
+            'Acknowledges the unease in the team',
+            'Makes clear it is about understanding, not overturning',
+            'Links the conversations to a benefit for the director',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you spend the first two days of a project take-over.',
       terms: [
-        { term: 'Project take-over', def: 'Taking over a running project from someone who left or can no longer carry it.' },
-        { term: 'Plan of record', def: 'The plan the sponsor and client formally agreed to and that you measure against.' },
-        { term: 'Status check', def: 'A first measurement in numbers of where the project really stands, as a starting point.' },
-        { term: 'Missing phase product', def: 'A result an earlier phase should have delivered but did not.' },
+        {
+          term: 'Project take-over',
+          def: 'Taking over a running project from someone who left or can no longer carry it.',
+        },
+        {
+          term: 'Plan of record',
+          def: 'The plan the sponsor and client formally agreed to and that you measure against.',
+        },
+        {
+          term: 'Status check',
+          def: 'A first measurement in numbers of where the project really stands, as a starting point.',
+        },
+        {
+          term: 'Missing phase product',
+          def: 'A result an earlier phase should have delivered but did not.',
+        },
       ],
     },
     {
@@ -154,68 +439,197 @@ export default {
       pre: [
         {
           q: 'A plant wants to reorganise the label printer on line 2 within two weeks: three people, no external parties, low risk. What fits the route?',
-          options: ['The five phases with separate documents, a steering group and an approval per phase', 'Define, Measure and Analyse together on one page, with a named decider and a goal', 'A task list will do; a decider and a goal are not needed for such small work', 'The plan on one page, with Measure, Analyse and Control skipped'],
+          options: [
+            'The five phases with separate documents, a steering group and an approval per phase',
+            'Define, Measure and Analyse together on one page, with a named decider and a goal',
+            'A task list will do; a decider and a goal are not needed for such small work',
+            'The plan on one page, with Measure, Analyse and Control skipped',
+          ],
           answer: 'Define, Measure and Analyse together on one page, with a named decider and a goal',
           why: 'Small work gets a short route: Define, Measure and Analyse on one page, but the minimum governance stays: a decider, a written goal, a rhythm and a closure. The full route is too much, a task list or a plan without measuring and closure too little.',
         },
       ],
-      teach: [
-        'Tailoring means deciding how much of the route a project needs. Both the PMBOK Guide and PRINCE2 ask for it themselves; PeopleCert names adapting to the situation as a focus of the latest PRINCE2.\n\nToo much route costs hours of paper and makes people cynical. Too little route lets decisions become invisible and agreements fade.',
-        'The principle is proportionality: the route grows with size and risk. Look at four things: duration, money, the number of parties involved and what happens if it goes wrong.\n\nA two-week fix gets one page. A six-month programme with suppliers, a working group and a board gets every phase product and a decision point between the phases.',
-        'How much Measure and Analyse a project gets is the biggest choice. A two-week fix merges Define, Measure and Analyse (merging phases) onto one page: the problem, the current duration in a few numbers and the first cause. A delivery project keeps them light but separate. If you leave them out, you choose a solution for a problem you have not measured.\n\nA good test: can you say in three sentences what the problem was, who decided and what it delivered?',
-        'Some things you never drop. That is the minimum governance: a named decider, a written goal, a fixed rhythm of meetings and a closure.\n\nThat is four things, and together they cost a few hours. Everything above that is a choice you justify per project, not a tick box.',
-        'Exceptions. No sponsor: find one first, or stop; without a decider you can only guess. Unclear mandate: write down what you think and have it confirmed, as the lesson Agreements with the sponsor in Intake shows. A project that “started last month” without a mandate: record the mandate afterwards.\n\nWhoever follows PRINCE2 finds tailoring in the lesson Product-based planning (PRINCE2).',
+      parts: [
+        {
+          id: 'size',
+          title: 'How much route fits this',
+          teach: [
+            'Two projects at one client, a manufacturer. The first is a two-week job: setting up the label printer on line 2 differently, with three people and little risk. The second is a six-month programme: moving a production line, with three suppliers. The same route with twelve documents would smother the first and give the second too little steering.\n\nTailoring means deciding how much of the route a project needs.',
+            'The principle is proportionality: the route grows with size and risk. Look at four things: duration, money, the number of parties involved and what happens if it goes wrong.\n\nA six-month programme gets every phase product and a decision point between the phases, a two-week job one page. Too much route makes people cynical, too little makes decisions invisible.',
+          ],
+          why: [
+            'Every document costs time of people who would rather do the work. That time only pays off if the mistake the document prevents is bigger than what it costs, and that depends on size and risk.',
+            'A route exists to prevent expensive mistakes. The more money, parties and consequences, the more expensive a mistake becomes and the more control pays for itself.',
+          ],
+          simpler: [
+            'Think of moving house. For a student room you arrange a van and two friends; for a whole house you hire a removal firm with a schedule. The same job needs a different amount of organisation, depending on how big and risky it is.',
+            'Think of a recipe. Whoever follows a cookbook with twelve steps for a sandwich gets tired and quits. Whoever writes nothing down for a big dinner forgets things. A project looks for the balance between the two.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'merge',
+          title: 'Merge phases, do not drop them',
+          teach: [
+            'How much Measure and Analyse a project gets is the biggest choice. For a two-week job you do Define, Measure and Analyse on one page (merging phases): the problem, the current duration in a few numbers and the first cause. If you drop them, you choose a solution for a problem you have not measured.',
+            'In a delivery project you keep Measure and Analyse light, but separate. A good test of whether your route is enough: can you say in three sentences what the problem was, who decided and what it delivered?',
+          ],
+          why: [
+            'Merging shortens the paper, not the questions. The problem, the current state and the first cause must be there, otherwise you do not know whether your solution solves anything.',
+            'A route that works can be retold in a few sentences. If that fails, a step was skipped or has become invisible.',
+          ],
+          simpler: [
+            'Think of a short recipe on one card instead of a whole cookbook. It still contains what you need, what you do and how you know it is done. Only the explanation around it goes, not the steps.',
+            'Think of retelling a film to a friend. If you can say in three sentences what it was about, who did what and how it ended, you understood it. If you cannot, you missed something.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'minimum',
+          title: 'The four things that stay',
+          teach: [
+            'Some things you never drop, however small the project. That is the minimum governance: a named decision-maker, a written goal, a fixed rhythm of meetings and a closing. Together they cost a few hours. Everything above that is a choice you justify per project, not a tick box.',
+          ],
+          why: [
+            'Without a decision-maker nobody can settle anything, without a goal you do not know what done means, without a rhythm the project drops out of sight and without a closing nobody knows it is finished. Each fills a gap.',
+          ],
+          simpler: [
+            'Think of a football match, even on the school playground. There is a referee who decides, a goal to score in, a fixed rhythm of halves and a final whistle. Without those four it is no longer a match but running around.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'nosponsor',
+          title: 'When the basis is missing',
+          teach: [
+            'Sometimes the basis is missing. Say you are asked to lead a ten-week improvement project and nobody can say who gave the assignment or who holds the budget. Then you first look for a sponsor, or you stop: without a decision-maker you can only guess. If the mandate is unclear, write down what you think it is and have it confirmed. If the project already began “last month” without an order, record the order afterwards.',
+          ],
+          why: [
+            'A plan without a decision-maker is a proposal without a recipient. What you make without a written, confirmed mandate can later be denied by anyone, even the person who said “yes”.',
+          ],
+          simpler: [
+            'Think of ordering for a party when nobody says who pays. You can plan as well as you like; at the till it turns out nobody signs. First find someone who signs, only then order.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'example',
+          title: 'Three projects, three routes',
+          example: {
+            kind: 'faded',
+            text: 'Three projects at one client, a manufacturer.\n\nA. Two weeks: setting up the label printer on line 2 differently. Three people, no external parties, low risk.\nB. Six months: moving a production line. Twenty people, three suppliers, steel with a lead time of 14 weeks, a downtime of at most one weekend.\nC. Ten weeks: improving the maintenance planning. There is an enthusiastic team leader, but nobody has written down who actually wants the project.',
+            ask: 'How much Measure and Analyse does each project get, which phase products do you keep, and what do you never drop?',
+            reveal: 'A: Define, Measure and Analyse on one page (problem, current duration, first cause), Control in one conversation; the minimum governance is enough. B: the full route with every phase product, Measure and Analyse light but separate because the line’s current throughput must not be lost, and a decision point before ordering the steel and before the downtime, because those two cannot be undone. C: first a sponsor and a written goal, before you plan anything; it is a mid-sized project that stalls without a decision-maker. In all three the minimum governance stays: decision-maker, goal, rhythm, closing.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Three projects at one client, a manufacturer.\n\nA. Two weeks: reorganise the label printer set-up of line 2. Three people, no external parties, low risk.\nB. Six months: move a production line. Twenty people, three suppliers, steel with a lead time of 14 weeks, a stoppage of at most one weekend.\nC. Ten weeks: improve maintenance planning. There is an enthusiastic team lead, but nobody has written down who actually wants the project.',
-        ask: 'How much Measure and Analyse does each project get, which phase products do you keep, and what do you never drop?',
-        reveal: 'A: Define, Measure and Analyse on one page (problem, current duration, first cause), Control in one conversation; minimum governance is enough. B: the full route with every phase product, Measure and Analyse light but separate because the current throughput must not be lost, and a decision point before ordering the steel and before the stoppage, because those two cannot be undone. C: first a sponsor and a written goal, before you plan anything; it is a mid-sized project that stalls without a decider. In all three the minimum governance stays: decider, goal, rhythm, closure.',
-      },
       said: 'What you hear in projects: “This is only a small thing, we do not need a mandate for that.”',
       recall: [
         {
           q: 'A sponsor wants to cut the governance of a three-week project to save time. Which set do you keep despite the rush?',
-          options: ['A steering group with a fixed agenda, a risk register and a final report', 'A decider, a schedule per phase, a status report and a final report', 'A decider, a written goal, a fixed rhythm and a closure', 'A sponsor, a detailed baseline schedule, a PMO sign-off and an evaluation'],
+          options: [
+            'A steering group with a fixed agenda, a risk register and a final report',
+            'A decider, a schedule per phase, a status report and a final report',
+            'A decider, a written goal, a fixed rhythm and a closure',
+            'A sponsor, a detailed baseline schedule, a PMO sign-off and an evaluation',
+          ],
           answer: 'A decider, a written goal, a fixed rhythm and a closure',
           why: 'The minimum governance is four things that together cost a few hours. The other sets are heavier (steering group, risk register, PMO sign-off) or look similar but lack the rhythm or the goal; anything above that you justify per project.',
         },
         {
           q: 'In a three-week project you merge Define, Measure and Analyse onto one page. The sponsor asks what disappears with that. What is the right answer?',
-          options: ['The baseline measurement, because three weeks is too little time to measure anything', 'The sponsor’s approval, because one page is enough', 'The analysis, because with a small problem the cause is usually clear', 'The three phase products stay; only the document gets shorter'],
+          options: [
+            'The baseline measurement, because three weeks is too little time to measure anything',
+            'The sponsor’s approval, because one page is enough',
+            'The analysis, because with a small problem the cause is usually clear',
+            'The three phase products stay; only the document gets shorter',
+          ],
           answer: 'The three phase products stay; only the document gets shorter',
           why: 'Merging shortens the paper, not the questions you answer: the agreed problem, the current duration in numbers and the first cause all remain. The sponsor’s approval stays too.',
         },
         {
           q: 'You are asked to lead a ten-week improvement project. The team leader is keen, but nobody can say who gave the mandate and who holds the budget. What do you do first?',
-          options: ['Appoint the team leader as sponsor because he wants the project most', 'Start with Define and look for the sponsor once there is something to show', 'Write the plan in advance and have the sponsor sign it when it is ready', 'Find a sponsor who gives the mandate; if that fails, you do not continue'],
+          options: [
+            'Appoint the team leader as sponsor because he wants the project most',
+            'Start with Define and look for the sponsor once there is something to show',
+            'Write the plan in advance and have the sponsor sign it when it is ready',
+            'Find a sponsor who gives the mandate; if that fails, you do not continue',
+          ],
           answer: 'Find a sponsor who gives the mandate; if that fails, you do not continue',
           why: 'Without a decider you can only guess what is allowed; a keen team leader has no budget and no mandate. First a sponsor, otherwise you stop. Only then do you plan.',
         },
         {
           q: 'Two projects at the same client: one of two weeks with three people and one of six months with three suppliers. What do you look at to decide how much route each gets?',
-          options: ['Duration, money, number of parties involved and consequences if it goes wrong', 'Duration, money, number of team members and the project manager’s experience', 'Duration, money, the sponsor’s wishes and the pace of the team', 'Duration, number of stages in the client’s method, money and the size of the office'],
+          options: [
+            'Duration, money, number of parties involved and consequences if it goes wrong',
+            'Duration, money, number of team members and the project manager’s experience',
+            'Duration, money, the sponsor’s wishes and the pace of the team',
+            'Duration, number of stages in the client’s method, money and the size of the office',
+          ],
           answer: 'Duration, money, number of parties involved and consequences if it goes wrong',
           why: 'The route grows with size and risk (proportionality): duration, money, parties and consequences if it goes wrong. Team size and experience say something about the work, but not how many decision points the project needs.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each project from the example to the route that fits it.',
+          pairs: [
+            ['Label printer on line 2, two weeks', 'Define, Measure and Analyse on one page'],
+            ['Line move, six months', 'The full route, with a decision point before the steel order'],
+            ['Maintenance planning, ten weeks without an order', 'First a sponsor and a written goal'],
+          ],
+          why: 'Small work gets a short route, large work with irreversible steps the full route with decision points, and a project without a decision-maker starts by finding that decision-maker.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'A colleague wants to cut the paper route of a three-week project. Which two things are not among the four fixed things and are therefore a choice? Select all that apply.',
+          options: ['A named decision-maker', 'A separate document per phase', 'The written goal', 'A decision point between the phases', 'A fixed rhythm of meetings'],
+          answers: ['A separate document per phase', 'A decision point between the phases'],
+          why: 'The four fixed things are decision-maker, goal, rhythm and closing. A document or a decision point per phase is not among them: you justify that per project.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The PMO employee says: “For this three-week project you still have to fill in the full template.” You think that is too heavy for a small change to a packaging line.',
         ask: 'What do you propose?',
         model: '“I want to do it properly, but at the scale of the project. May I answer the three questions the template asks on one page: problem, decider, goal? Then you have what you need for your overview, and the team spends the hours on the line instead of on paper.”',
-        rubric: ['Takes the PMO’s requirement seriously', 'Proposes a shorter form that answers the same questions', 'Names the benefit for the project and for the PMO'],
+        rubric: [
+          'Takes the PMO’s requirement seriously',
+          'Proposes a shorter form that answers the same questions',
+          'Names the benefit for the project and for the PMO',
+        ],
         pushback: {
-          lines: ['“If I allow this for you, everyone will want an exception.”', '“The rules are there for a reason. A small project can also go badly wrong.”'],
+          lines: [
+            '“If I allow this for you, everyone will want an exception.”',
+            '“The rules are there for a reason. A small project can also go badly wrong.”',
+          ],
           model: '“Then I propose a rule instead of an exception: below a certain size the short form applies, above that limit the full template. The four fixed things always stay: decider, goal, rhythm and closure. That way you keep control and it stays fair for everyone.”',
-          rubric: ['Acknowledges the risk of exceptions', 'Turns the exception into a rule with a limit', 'Keeps the minimum governance intact'],
+          rubric: [
+            'Acknowledges the risk of exceptions',
+            'Turns the exception into a rule with a limit',
+            'Keeps the minimum governance intact',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds how you decide how much route a project needs and what you never drop.',
       terms: [
-        { term: 'Tailoring', def: 'Adjusting the route to the size and risk of this project without losing the core.' },
-        { term: 'Proportionality', def: 'The principle that the amount of route grows with size and risk.' },
-        { term: 'Merging phases', def: 'With small work, doing Define, Measure and Analyse in one document while keeping each phase product.' },
-        { term: 'Minimum governance', def: 'The four things you never drop: decider, goal, rhythm and closure.' },
+        {
+          term: 'Tailoring',
+          def: 'Adjusting the route to the size and risk of this project without losing the core.',
+        },
+        {
+          term: 'Proportionality',
+          def: 'The principle that the amount of route grows with size and risk.',
+        },
+        {
+          term: 'Merging phases',
+          def: 'With small work, doing Define, Measure and Analyse in one document while keeping each phase product.',
+        },
+        {
+          term: 'Minimum governance',
+          def: 'The four things you never drop: decider, goal, rhythm and closure.',
+        },
       ],
     },
     {
@@ -225,24 +639,91 @@ export default {
       pre: [
         {
           q: 'A client has a PMO with mandatory templates. You have designed a leaner route yourself and would like to use it. What do you do first?',
-          options: ['Propose your leaner route and show how many hours it saves', 'Ask which templates are mandatory and which are really read', 'Fill in the templates first and then see what you can shorten', 'Ask the sponsor whether the PMO may skip your leaner route'],
+          options: [
+            'Propose your leaner route and show how many hours it saves',
+            'Ask which templates are mandatory and which are really read',
+            'Fill in the templates first and then see what you can shorten',
+            'Ask the sponsor whether the PMO may skip your leaner route',
+          ],
           answer: 'Ask which templates are mandatory and which are really read',
           why: 'Whoever does not know the rules cannot negotiate cleverly with them. First find out what is mandatory and what is read; then propose a route that fits inside their frame.',
         },
       ],
-      teach: [
-        'Many clients already have a route: a PMO (project management office), a client gate model with fixed decision points, mandatory templates and rules. Those gates are the governance layer over the ends of your DMAIC phases. Your route must fit into that, otherwise you are not read and not paid.\n\nThe question is not “which route is best” but “what does this organisation require, and what can I do well within it?”',
-        'The PMO often guards the tolerances too: how far a project may deviate in time or money before it must go back to the decider. Sometimes they are tighter than what you would choose, as the lesson Baseline, tolerances and rolling wave planning explains.\n\nDo not only ask what the tolerances are, but who sets them and what happens if you exceed them.',
-        'Five questions for the PMO before you propose your own route. Which gates are there and who decides at each? Which templates are mandatory and which are really read? What are the tolerances? Where is my project reported? And: what happens if I shorten a template?\n\nThe answer to the last question says a lot about how strict the rules are in practice.',
-        'Sometimes you must fix a route or price before the scope is clear: a contract before the plan. The risk is fixing a plan on a problem you do not know yet. A sensible way out is the first phase as a separate, short assignment with a re-decision after it.\n\nThat is where the no-go decision belongs: the honest answer of phase one may be that the project should not begin. Make that easy for the sponsor, as Stage gates for capex and projects describes.',
-        'One line on the change side. Prosci describes a three-phase process for change management: prepare the approach, manage the change and sustain the outcomes. See it as the counterpart of your project phases, not a replacement.\n\nWhat that asks of people in practice is in the lesson What really drives adoption. Here you only need to know that many clients run this alongside.',
+      parts: [
+        {
+          id: 'client',
+          title: 'What the client already has',
+          teach: [
+            'At a manufacturer, the PMO requires five gates and twelve templates for every project. The PMO (project management office) is the department that supports, checks or steers projects. A gate is a fixed decision point; together they form the client gate model. A template is a form you have to fill in.\n\nThose gates lie over the ends of your DMAIC phases. Your route has to fit in them, otherwise you are not read and not paid.',
+            'The PMO often also guards the tolerances: how far a project may deviate in time or money before it has to go back to whoever decides. These are sometimes tighter than what you would choose. Do not only ask what the tolerances are, but also who sets them and what happens if you exceed them.',
+          ],
+          why: [
+            'A client with many projects wants to compare and steer them in the same way. That is why he prescribes the decision points and forms himself, and your route has to fit in.',
+            'Every deviation costs the client money or schedule. A tolerance decides who may weigh it up: up to the limit you decide, above it someone with more budget and overview.',
+          ],
+          simpler: [
+            'Think of a guest in a large hotel with house rules. The hotel has fixed mealtimes, forms at the desk and a key policy. You may propose a better layout, but first you need to know which rules the hotel already has.',
+            'Think of a pocket-money rule: up to a certain amount you may spend yourself, above it you ask your parents. A tolerance is that limit for a project. Knowing who sets it prevents an unpleasant conversation afterwards.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'ask',
+          title: 'Five questions to the PMO',
+          teach: [
+            'Five questions to the PMO before you propose your own route. Which gates are there, and who decides at each? Which templates are mandatory, and which are really read? What are the tolerances? Where is my project reported? And: what happens if I shorten a template?\n\nThe answer to the last question says a lot about how strict the rules are in practice.',
+          ],
+          why: [
+            'A rule on paper and a rule in practice often differ. The questions bring the practice to the surface: who really decides, what is really read and what it costs to deviate.',
+          ],
+          simpler: [
+            'Think of moving to a new neighbourhood. Before you lay out your garden, you ask the neighbours which rules apply and what happens if you break them. The answer to that last question tells you more than the rulebook.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'contract',
+          title: 'A contract before the plan',
+          teach: [
+            'Sometimes you have to fix a price or route before it is clear what the problem is: a contract before the plan. Say a grid operator wants a fixed price for an improvement project while nobody knows where the loss is. The risk is that you fix a plan on a problem you do not yet know. A sensible way out is to make the first phase a separate, short assignment with a new decision afterwards.',
+            'That comes with the no-go decision. After the first phase it may turn out that the problem is smaller than thought, or that the solution costs more than it yields. Then the honest answer is: do not start. Make that easy for the sponsor by showing the figures. Pushing on because the first phase was already paid for is a fallacy: that money is spent anyway.',
+          ],
+          why: [
+            'Whoever fixes price and plan before he knows the problem fixes what he does not yet know. A short first phase buys insight first, and only then do you fix the rest.',
+            'Spent money does not come back, whatever you decide. Only costs and benefits from now on count, so the figures are the only reason to go on or to stop.',
+          ],
+          simpler: [
+            'Think of a builder who does a small survey before quoting a fixed price for a renovation. He only knows what is in the walls once he has looked. Such a short first phase makes an honest quote possible.',
+            'Think of a restaurant where the starter disappoints. You do not have to order three more courses to get your money back. The starter is paid for; choose what you now think is sensible.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'change',
+          title: 'The change alongside',
+          teach: [
+            'Many clients work alongside the project phases with an approach to the human side of change (change management). Prosci, a well-known approach for it, has three phases: prepare the approach, manage the change and sustain the outcomes. See that as the counterpart of your project phases, not a replacement. You only need to know here that many clients have this alongside.',
+          ],
+          why: [
+            'A solution only works when people use it. That is why a second line often runs next to the technical project, focused on who will work differently.',
+          ],
+          simpler: [
+            'Think of a new roundabout. The road builders construct it, and a second team makes sure drivers know how to use it. Without that second team there is a fine roundabout that nobody uses well.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'example',
+          title: 'Gates and templates worked out',
+          example: {
+            kind: 'faded',
+            text: 'A PMO at a manufacturer requires five gates and twelve templates for every project. Your project is a ten-week improvement with three people at 40 hours a week. Filling in a template takes 3 hours on average. The sponsor mainly wants quick results on line 2.',
+            ask: 'What do you ask the PMO, and what do you propose?',
+            reveal: 'The templates cost 12 × 3 = 36 hours of 1,200 hours of capacity: 3%. That is affordable, so the problem is not in the hours but in the gates that stop the project five times in ten weeks. Ask which gates have a light form for projects below a certain size, who decides at each gate and what is really read. Propose: two gates (start and closing) in full, the rest as a short one-page check, with the four fixed things intact. Hang the gates on the phase ends: the start at Define, the closing at Control. Have the PMO confirm that this fits within the rules.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A PMO at a manufacturer requires five gates and twelve templates for every project. Your project is a ten-week improvement with three people at 40 hours a week. Filling in a template takes 3 hours on average. The sponsor mainly wants fast results on line 2.',
-        ask: 'What do you ask the PMO, and what do you propose?',
-        reveal: 'The templates cost 12 × 3 = 36 hours of 1,200 hours of capacity: 3%. That is bearable, so the problem is not the hours but the gates that stop the project five times in ten weeks. Ask which gates have a light form for projects under a certain size, who decides per gate and what is really read. Propose: two gates (start and closure) in full, the rest as a one-page check, with the four fixed things intact. Hang the gates on the phase ends: the start at Define, the closure at Control. Have the PMO confirm this fits within the rules.',
-      },
       said: 'What you hear in projects: “The template is filled in, so the project is under control.”',
       recall: [
         {
@@ -256,41 +737,113 @@ export default {
         {
           kind: 'best',
           q: 'You want to know how strictly the PMO enforces its templates in practice. Which question gives the best answer?',
-          options: ['“Which templates does the PMO really read?”', '“What happens if I shorten a template?”', '“How many templates are mandatory?”', '“Who sets the project’s tolerances?”'],
+          options: [
+            '“Which templates does the PMO really read?”',
+            '“What happens if I shorten a template?”',
+            '“How many templates are mandatory?”',
+            '“Who sets the project’s tolerances?”',
+          ],
           answer: '“What happens if I shorten a template?”',
           close: '“Which templates does the PMO really read?”',
           why: 'The answer to the shortening question shows how strict the rules are in practice. “Which are read?” is also good and wins when you mainly want to know where you can save time, but it says nothing about what happens on deviation.',
         },
         {
           q: 'A grid operator wants a fixed price and a full plan for an improvement project, while nobody yet knows where the loss sits. What is a sensible way out?',
-          options: ['A fixed price with a generous margin for unknown work and a plan in outline', 'A fixed price per phase, with the phase prices agreed in advance', 'Write the plan in outline and let the team fill in the scope during execution', 'The first phase as a short, separate assignment with a re-decision afterwards'],
+          options: [
+            'A fixed price with a generous margin for unknown work and a plan in outline',
+            'A fixed price per phase, with the phase prices agreed in advance',
+            'Write the plan in outline and let the team fill in the scope during execution',
+            'The first phase as a short, separate assignment with a re-decision afterwards',
+          ],
           answer: 'The first phase as a short, separate assignment with a re-decision afterwards',
           why: 'This way you buy insight first and only then fix the rest, with a re-decision as a real decision point. A generous margin or phase prices fixed in advance pass the unknown on instead of investigating it.',
         },
         {
           q: 'After the first phase of four weeks it turns out that a client’s problem is smaller than thought and that the solution costs more than it returns. What do you put to the sponsor?',
-          options: ['A no-go decision, with the figures that show why', 'Carry on with a smaller scope so that the first phase was not in vain', 'Postpone the project to next financial year so that the budget is kept', 'Start the second phase and prove the saving later'],
+          options: [
+            'A no-go decision, with the figures that show why',
+            'Carry on with a smaller scope so that the first phase was not in vain',
+            'Postpone the project to next financial year so that the budget is kept',
+            'Start the second phase and prove the saving later',
+          ],
           answer: 'A no-go decision, with the figures that show why',
           why: 'The honest answer from phase one can be that the project should not start; make that easy for the sponsor with figures. Carrying on because the first phase is already paid for is the well-known sunk-cost trap: the money is spent either way.',
+        },
+        {
+          kind: 'match',
+          q: 'You hear three terms from the PMO. Match each term to what it means.',
+          pairs: [
+            ['PMO', 'The department that supports, checks or steers projects'],
+            ['Gate', 'A fixed decision point where it is decided whether the project continues'],
+            ['Tolerance', 'The margin in time or money within which you may adjust yourself'],
+          ],
+          why: 'The PMO is the department, a gate the decision point it prescribes, and the tolerance the margin within which you may adjust before you have to go back to the decision-maker.',
+        },
+        {
+          q: 'A client steers the human side of change with its own approach alongside your project phases. Which three phases does such an approach have, as Prosci describes it?',
+          options: [
+            'Set up gates, fill in templates and guard tolerances',
+            'Choose the approach, plan the project phases and close the change',
+            'Prepare the approach, manage the change and sustain the outcomes',
+            'Measure the change, analyse the causes and improve the project phases',
+          ],
+          answer: 'Prepare the approach, manage the change and sustain the outcomes',
+          why: 'Prosci’s approach runs in three phases: prepare, manage the change and sustain the outcomes. Measure, analyse and improve are phases of your DMAIC route.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'The client wants a fixed price before the problem is known. Put the steps of a sensible way out in order.',
+          items: [
+            'Carry out the first phase as a short, separate assignment',
+            'Show the sponsor the figures',
+            'Take a new decision together',
+            'Start the next phase, or decide not to start',
+          ],
+          why: 'First you buy insight with a short phase, then you show the figures, then comes the new decision, and only after that the rest starts or the decision not to begin falls.',
         },
       ],
       situation: {
         scene: 'You are at a manufacturer. The PMO requires five gates for a ten-week improvement project. The sponsor wants you to “just start” and convince the PMO later.',
         ask: 'What do you say to the sponsor?',
         model: '“Starting is possible, but without the PMO we risk the project being stopped at the first gate. I suggest we first look with the PMO at which gates can be lighter for a project this small. That costs me a one-hour conversation and you keep the speed. Then I just start.”',
-        rubric: ['Names the risk of starting without the PMO', 'Proposes a short conversation with the PMO', 'Keeps the sponsor’s interest, speed, central'],
+        rubric: [
+          'Names the risk of starting without the PMO',
+          'Proposes a short conversation with the PMO',
+          'Keeps the sponsor’s interest, speed, central',
+        ],
         pushback: {
-          lines: ['“The PMO only holds things up. I did not hire you to hold meetings with them.”', '“If you cannot do it, I will find someone who can.”'],
+          lines: [
+            '“The PMO only holds things up. I did not hire you to hold meetings with them.”',
+            '“If you cannot do it, I will find someone who can.”',
+          ],
           model: '“I do not want to hold you up; I want to prevent the PMO from holding us up in week four. One conversation now is cheaper than a standstill later. If they say no, you know today and can decide. If they say yes, I start tomorrow with their agreement in hand.”',
-          rubric: ['Stays calm at the threat', 'Compares the cost now with the cost later', 'Gives the sponsor a clear decision point'],
+          rubric: [
+            'Stays calm at the threat',
+            'Compares the cost now with the cost later',
+            'Gives the sponsor a clear decision point',
+          ],
         },
       },
       sayIt: 'Explain in 60 seconds which questions you ask a PMO before proposing your own route.',
       terms: [
-        { term: 'Client gate model', def: 'The fixed decision points the organisation prescribes for all its projects.' },
-        { term: 'PMO', def: 'Project or programme management office: supports, controls or directs projects, depending on its type.' },
-        { term: 'Tolerance', def: 'The agreed margin per objective (time, money, scope) within which the project manager may steer on their own.' },
-        { term: 'No-go decision', def: 'The decision, often after a first phase, that the project had better not begin.' },
+        {
+          term: 'Client gate model',
+          def: 'The fixed decision points the organisation prescribes for all its projects.',
+        },
+        {
+          term: 'PMO',
+          def: 'Project or programme management office: supports, controls or directs projects, depending on its type.',
+        },
+        {
+          term: 'Tolerance',
+          def: 'The agreed margin per objective (time, money, scope) within which the project manager may steer on their own.',
+        },
+        {
+          term: 'No-go decision',
+          def: 'The decision, often after a first phase, that the project had better not begin.',
+        },
       ],
     },
     {

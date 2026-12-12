@@ -837,6 +837,34 @@
       "dutch",
       "two",
       "profile"
+    ],
+    "pm.approach.route": [
+      "phases",
+      "products",
+      "start",
+      "gates",
+      "example"
+    ],
+    "pm.approach.takeover": [
+      "start",
+      "questions",
+      "documents",
+      "check",
+      "missing"
+    ],
+    "pm.approach.tailor": [
+      "size",
+      "merge",
+      "minimum",
+      "nosponsor",
+      "example"
+    ],
+    "pm.approach.clientroute": [
+      "client",
+      "ask",
+      "contract",
+      "change",
+      "example"
     ]
   }
 }

@@ -21,7 +21,7 @@ test('pm.approach: a Projects module of level 1 on the project track with four t
   assert.equal(new Set(meta.lessons).size, 16);
   for (const t of meta.topics) assert.equal(t.levels.length, 4);
   assert.equal(meta.intro, undefined, 'no intro film since the 10 Dec film cleanup: a text introduction (introtext.js)');
-  for (const id of meta.lessons) assert.equal(meta.questions[id], 4, id);
+  for (const id of meta.lessons) assert.ok(meta.questions[id] >= 4 && meta.questions[id] <= 8, id);
 });
 
 test('pm.approach: both languages validate, lessons follow the plan, no film or figure yet', async () => {
