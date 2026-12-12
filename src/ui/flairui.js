@@ -322,11 +322,13 @@ export function guideGreeting(app, { subject = null, goal = false, pick = null }
     goal ? goalLine(app) : null);
 }
 
-// How many reviews wait for this screen: a course home counts its own queue,
-// the speaking home its prompts, the start screen all of them.
+// How many reviews wait for this screen: a course home counts its own queue, the speaking home its
+// prompt re-takes plus the course questions of its lessons (Speaking is a course subject since the
+// modules), the start screen all of them.
 export function dueFor(app, subject) {
   const course = (sub) => dueSignal(app.state, sub, app.lang, app.today());
-  const speak = () => (typeof app.dueReviews === 'function' ? app.dueReviews().length : 0);
+  const prompts = () => (typeof app.dueReviews === 'function' ? app.dueReviews().length : 0);
+  const speak = () => prompts() + course('speak');
   if (subject === 'eng' || subject === 'pm') return course(subject);
   if (subject === 'speak') return speak();
   return course('eng') + course('pm') + speak();

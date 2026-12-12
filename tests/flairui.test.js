@@ -199,3 +199,19 @@ test('at most one sound cue per screen, and none with sound off', () => {
   celebration(celebApp(), res, { mark: mark(), play: (n) => quiet.push(n) });
   assert.deepEqual(quiet, [], 'sound off, or the celebration sound left at its default (off)');
 });
+
+// ---- 12 Dec: speaking reviews count in dueFor (design 1.4: due reviews stay due; 1.1: speak lessons review like the other subjects) ----
+const { dueFor } = await import('../src/ui/flairui.js');
+test('dueFor: the speaking home counts its prompt reviews and the course reviews of speaking lessons', () => {
+  const st = defaultState();
+  const day = '2026-12-12';
+  const withCourse = { ...st, courseReviews: { 'nl|speak.voice.pace.r1': { box: 1, due: '2026-12-11', lesson: 'speak.voice.pace', subject: 'speak', lastSure: true }, 'nl|speak.voice.pace.r2': { box: 2, due: '2026-12-12', lesson: 'speak.voice.pace', subject: 'speak', lastSure: true }, 'nl|eng.flow.a.r1': { box: 1, due: '2026-12-11', lesson: 'eng.flow.a', subject: 'eng', lastSure: true } } };
+  const app = (state, prompts) => ({ state, lang: 'nl', today: () => day, dueReviews: () => prompts });
+  assert.equal(dueFor(app(withCourse, []), 'speak'), 2, 'two due speaking lesson questions');
+  assert.equal(dueFor(app(withCourse, [{}, {}, {}]), 'speak'), 5, 'plus three prompt reviews');
+  assert.equal(dueFor(app(withCourse, [{}]), 'eng'), 1, 'engineering still counts only its own');
+  assert.equal(dueFor(app(withCourse, [{}]), 'start'), 1 + 1 + 2, 'the start screen counts all three subjects');
+  assert.equal(dueFor(app(defaultState(), []), 'speak'), 0);
+  const skipped = { ...withCourse, courses: { ...withCourse.courses, speak: { ...((withCourse.courses || {}).speak || { lessons: {} }), dueSkip: day } } };
+  assert.equal(dueFor(app(skipped, [{}]), 'speak'), 1, 'a skipped speaking queue stays quiet, the prompts do not');
+});
