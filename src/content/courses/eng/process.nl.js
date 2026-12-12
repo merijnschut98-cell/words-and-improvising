@@ -8,22 +8,81 @@ export default {
       pre: [
         {
           q: 'Een brouwerij brouwt in een ketel, één brouwsel tegelijk. Een raffinaderij laat haar destillatiekolom (een hoge toren die ruwe olie scheidt door te koken) jarenlang doordraaien. Wat is het belangrijkste verschil in hoe ze draaien?',
-          options: ['De brouwerij gebruikt veel meer energie per liter product', 'De raffinaderij werkt zonder recept of vaste instellingen', 'Er is geen echt verschil in de manier waarop ze allebei draaien', 'De brouwerij werkt in batches; de raffinaderij draait non-stop'],
+          options: [
+            'De brouwerij gebruikt veel meer energie per liter product',
+            'De raffinaderij werkt zonder recept of vaste instellingen',
+            'Er is geen echt verschil in de manier waarop ze allebei draaien',
+            'De brouwerij werkt in batches; de raffinaderij draait non-stop',
+          ],
           answer: 'De brouwerij werkt in batches; de raffinaderij draait non-stop',
           why: 'Een batch is een vaste hoeveelheid die stap voor stap wordt bewerkt; in een continue installatie stroomt het product de hele tijd in en uit.',
         },
       ],
-      teach: [
-        'Een procesfabriek is opgebouwd uit unit operations: een klein setje fysische stappen dat overal terugkomt. Pompen, verwarmen en koelen, mengen, scheiden, drogen en reageren. Elk daarvan is een unit operation.\n\nScheiden kan op veel manieren: filtreren (door een doek of zeef), centrifugeren (snel ronddraaien zodat zware delen naar buiten vliegen), destilleren (een mengsel koken en de damp opvangen) en indampen (water wegkoken om een vloeistof in te dikken). Een zuivelfabriek, een chemische fabriek en een waterbedrijf gebruiken dezelfde bouwstenen in een andere volgorde.',
-        'In een batchproces gaat een vaste hoeveelheid een vat in (een tank die voor die klus is gebouwd), wordt stap voor stap bewerkt en komt eruit als één partij, met één batchnummer.\n\nDat is flexibel en makkelijk te traceren: één batch, één registratie van wat erin ging en wat er gebeurde. Het past bij veel recepten en kleine volumes: farma, specialistische chemie, veel voeding. Het nadeel: vullen, legen en reinigen leveren niks op, en elke batch is net iets anders.',
-        'In een continu proces stroomt het product non-stop in en uit. Draait het eenmaal, dan zit de installatie in een stationaire toestand: overal dezelfde temperaturen, drukken en debieten, uur na uur. Dat is efficiënt bij grote volumes: raffinaderijen, papier, bulkchemie, melkpoeder.\n\nOpstarten en stoppen duurt uren en levert product buiten spec op (off-spec): het voldoet niet aan de specificatie en moet over of goedkoop weg. Zulke fabrieken stoppen dus liever niet. Veel locaties combineren: batchgewijs mengen dat een continue vullijn voedt.',
-        'Verblijftijd is hoe lang het product gemiddeld in een continue stap zit: het volume van die stap gedeeld door het debiet (flow), het volume dat er per uur doorheen gaat. Een tank van 6 m³ met 3 m³ per uur erdoorheen geeft 2 uur.\n\nVraag ernaar zodra de kwaliteit van tijd afhangt: verhitten, warmhouden, reageren, bezinken. Meer debiet betekent minder verblijftijd. Duw 50% meer door dezelfde tank en elke liter zit er een derde korter in.',
-        'Verblijftijd is een gemiddelde. In een geroerde tank schiet een deel in een paar minuten van inlaat naar uitlaat, terwijl een ander deel urenlang in dode hoeken hangt. Moet product een minimale tijd ergens blijven, zoals bij pasteuriseren (kiemdodend verhitten), dan ontwerp je op het snelste deel, niet op het gemiddelde.\n\nExperts discussiëren of farma van batch naar continu moet: toezichthouders zoals de Amerikaanse FDA moedigen het aan, maar auditors kennen juist de batchregistratie. Scherpe vraag: “Welke stappen zijn hier batch, welke continu, en waar raken ze elkaar?”',
+      parts: [
+        {
+          id: 'bricks',
+          title: 'De bouwstenen',
+          teach: [
+            'Een procesfabriek is opgebouwd uit unit operations: een klein setje fysische stappen dat overal terugkomt. Pompen, verwarmen en koelen, mengen, scheiden, drogen en reageren. Elk daarvan is een unit operation.\n\nScheiden kan op veel manieren: filtreren (door een doek of zeef), centrifugeren (snel ronddraaien zodat zware delen naar buiten vliegen), destilleren (een mengsel koken en de damp opvangen) en indampen (water wegkoken om een vloeistof in te dikken). Een zuivelfabriek, een chemische fabriek en een waterbedrijf gebruiken dezelfde bouwstenen in een andere volgorde.',
+          ],
+          why: [
+            'De natuurkunde kent weinig manieren om iets te verplaatsen, te verwarmen, te mengen of te scheiden. Elk product vraagt dus dezelfde handelingen, alleen met andere stoffen en instellingen.',
+          ],
+          simpler: [
+            'Denk aan een gereedschapskist met een hamer, een zaag en een boor. Elke klus gebruikt dezelfde gereedschappen in een andere volgorde. Een fabriek werkt zo: pompen, verwarmen, mengen en scheiden komen overal terug, alleen de volgorde verschilt.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'batch',
+          title: 'Batch: één partij tegelijk',
+          teach: [
+            'In een batchproces gaat een vaste hoeveelheid een vat in (een tank die voor die klus is gebouwd), wordt stap voor stap bewerkt en komt eruit als één partij, met één batchnummer.\n\nDat is flexibel en makkelijk te traceren: één batch, één registratie van wat erin ging en wat er gebeurde. Het past bij veel recepten en kleine volumes: farma, specialistische chemie, veel voeding. Het nadeel: vullen, legen en reinigen leveren niks op, en elke batch is net iets anders.',
+          ],
+          why: [
+            'In een batch zit alles in één vat tot de klus klaar is. Wat erin zat, is daarna één afgesloten partij, en die partij kun je terugvinden.',
+          ],
+          simpler: [
+            'Denk aan een wasmachine. Je stopt de was erin, het programma loopt stap voor stap af, en daarna haal je alles eruit en maak je de trommel weer klaar. Elke wasbeurt is een aparte partij, en tussendoor produceert de machine niets.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'continuous',
+          title: 'Continu: non-stop',
+          teach: [
+            'In een continu proces stroomt het product non-stop in en uit. Draait het eenmaal, dan zit de installatie in een stationaire toestand: overal dezelfde temperaturen, drukken en debieten, uur na uur. Dat is efficiënt bij grote volumes: raffinaderijen, papier, bulkchemie, melkpoeder.\n\nOpstarten en stoppen duurt uren en levert product buiten spec op (off-spec): het voldoet niet aan de specificatie en moet over of goedkoop weg. Zulke fabrieken stoppen dus liever niet. Veel locaties combineren: batchgewijs mengen dat een continue vullijn voedt.',
+          ],
+          why: [
+            'Grote apparaten hebben veel massa en warmen langzaam op of koelen langzaam af. Tot ze hun vaste temperaturen en drukken hebben, komt er product uit dat niet klopt.',
+          ],
+          simpler: [
+            'Denk aan de verwarming in huis die ’s ochtends aanslaat. De radiatoren beginnen koud en pas na een tijd is het echt behaaglijk. Een fabriek die non-stop draait, moet ook op temperatuur komen, en zolang dat duurt klopt het product niet.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'residence',
+          title: 'Verblijftijd',
+          teach: [
+            'Verblijftijd is hoe lang het product gemiddeld in een continue stap zit: het volume van die stap gedeeld door het debiet (flow), het volume dat er per uur doorheen gaat. Een tank van 6 m³ met 3 m³ per uur erdoorheen geeft 2 uur.\n\nVraag ernaar zodra de kwaliteit van tijd afhangt: verhitten, warmhouden, reageren, bezinken. Meer debiet betekent minder verblijftijd. Duw 50% meer door dezelfde tank en elke liter zit er een derde korter in.',
+            'Verblijftijd is een gemiddelde. In een geroerde tank schiet een deel in een paar minuten van inlaat naar uitlaat, terwijl een ander deel urenlang in dode hoeken hangt. Moet product een minimale tijd ergens blijven, zoals bij pasteuriseren (kiemdodend verhitten), dan ontwerp je op het snelste deel, niet op het gemiddelde.\n\nExperts discussiëren of farma van batch naar continu moet: toezichthouders zoals de Amerikaanse FDA moedigen het aan, maar auditors kennen juist de batchregistratie. Scherpe vraag: “Welke stappen zijn hier batch, welke continu, en waar raken ze elkaar?”',
+          ],
+          why: [
+            'Wat er per uur in een tank gaat, moet er ook weer uit. Hoe groter de tank ten opzichte van die stroom, hoe langer een deeltje er gemiddeld blijft.',
+            'In een geroerde tank volgt elk deeltje zijn eigen route. Sommige gaan bijna rechtstreeks naar de uitlaat, andere blijven in een hoek hangen. Het gemiddelde zegt dus niets over het snelste deeltje.',
+          ],
+          simpler: [
+            'Denk aan een badkuip met de kraan open en de afvoer open. Is de kuip groot en loopt er weinig water door, dan blijft een druppel er lang in. Loopt er veel water door dezelfde kuip, dan is de druppel er snel weer uit.',
+            'Denk aan bezoekers die door een grote markthal naar de uitgang moeten. Sommigen lopen recht door, anderen slenteren langs de kraampjes. De gemiddelde tijd in de hal klopt, maar wie het snelst is, was al lang weg.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een sapfabriek pasteuriseert continu: ze verhit het sap om ziektekiemen te doden. Na het verhitten stroomt het sap door een heethoudbuis (holding tube), een buis waarin het een vaste tijd heet blijft: 0,1 m³ inhoud, met 12 m³ per uur erdoorheen. Verblijftijd = 0,1 / 12 uur = 0,00833 uur = 30 seconden. Het voedselveiligheidsplan eist minstens 20 seconden op temperatuur.\n\nProductie wil naar 18 m³ per uur om meer te maken. Dan wordt de verblijftijd 0,1 / 18 uur = 20 seconden: precies op het minimum, zonder marge.\n\nEn dat is nog het gemiddelde: in het midden van een buis stroomt het sap sneller dan gemiddeld, dus het snelste sap zit er korter dan 20 seconden in. Daarom ontwerp je een heethoudbuis op het snelste deeltje, niet op het gemiddelde. In een continu proces hangen doorzet (throughput, output per uur) en verblijftijd aan elkaar: meer output vraagt een langere heethoudbuis, niet alleen een snellere pomp.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een sapfabriek pasteuriseert continu: ze verhit het sap om ziektekiemen te doden. Na het verhitten stroomt het sap door een heethoudbuis (holding tube), een buis waarin het een vaste tijd heet blijft: 0,1 m³ inhoud, met 12 m³ per uur erdoorheen. Verblijftijd = 0,1 / 12 uur = 0,00833 uur = 30 seconden. Het voedselveiligheidsplan eist minstens 20 seconden op temperatuur.\n\nProductie wil naar 18 m³ per uur om meer te maken. Dan wordt de verblijftijd 0,1 / 18 uur = 20 seconden: precies op het minimum, zonder marge.\n\nEn dat is nog het gemiddelde: in het midden van een buis stroomt het sap sneller dan gemiddeld, dus het snelste sap zit er korter dan 20 seconden in. Daarom ontwerp je een heethoudbuis op het snelste deeltje, niet op het gemiddelde. In een continu proces hangen doorzet (throughput, output per uur) en verblijftijd aan elkaar: meer output vraagt een langere heethoudbuis, niet alleen een snellere pomp.',
-      },
       said: 'Wat engineers zeggen: “We kunnen naar 18 kuub per uur (18 m³ per uur), maar dan zitten we precies op de minimale heethoudtijd. Niet zonder langere buis.”',
       recall: [
         {
@@ -41,15 +100,55 @@ export default {
         },
         {
           q: 'Waarom doen continue installaties er alles aan om niet te stoppen?',
-          options: ['Opstarten en stoppen duurt uren en levert product buiten spec op', 'Na een stop moet de toezichthouder de installatie opnieuw goedkeuren', 'Bij een stop raakt het product zijn tijdsgebonden traceerbaarheid kwijt', 'Een stop maakt de grondstoffen voor het volgende uur onbruikbaar'],
+          options: [
+            'Opstarten en stoppen duurt uren en levert product buiten spec op',
+            'Na een stop moet de toezichthouder de installatie opnieuw goedkeuren',
+            'Bij een stop raakt het product zijn tijdsgebonden traceerbaarheid kwijt',
+            'Een stop maakt de grondstoffen voor het volgende uur onbruikbaar',
+          ],
           answer: 'Opstarten en stoppen duurt uren en levert product buiten spec op',
           why: 'Een continue installatie maakt alleen goed product in stationaire toestand; elke stop kost uren om daar terug te komen, en wat je in de tussentijd maakt voldoet niet aan de specificatie.',
         },
         {
           q: 'Een farmaceutisch bedrijf maakt 40 verschillende producten in kleine volumes en moet elke partij kunnen traceren. Welke manier van produceren past het best?',
-          options: ['Continu, omdat het opstartverlies per ton dan klein blijft', 'Batch, omdat één batch één traceerbare registratie geeft', 'Continu, omdat een lijn die doordraait recepten sneller wisselt', 'Batch, omdat een vat stationair draait zonder reinigingstijd'],
+          options: [
+            'Continu, omdat het opstartverlies per ton dan klein blijft',
+            'Batch, omdat één batch één traceerbare registratie geeft',
+            'Continu, omdat een lijn die doordraait recepten sneller wisselt',
+            'Batch, omdat een vat stationair draait zonder reinigingstijd',
+          ],
           answer: 'Batch, omdat één batch één traceerbare registratie geeft',
           why: 'Batch kan veel recepten en kleine volumes aan, en één batch geeft één traceerbare registratie.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke unit operation aan wat er gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Filtreren', 'Het mengsel door een doek of zeef laten gaan'],
+            ['Centrifugeren', 'Snel rondraaien, zodat zware delen naar buiten vliegen'],
+            ['Destilleren', 'Een mengsel koken en de damp opvangen'],
+            ['Mengen', 'Stoffen goed door elkaar brengen'],
+          ],
+          why: 'Elke unit operation doet één fysische handeling: zeven, uitslingeren, koken en condenseren of door elkaar brengen.',
+        },
+        {
+          q: 'Een recept wordt in een vat gemaakt. Welke dingen kloppen voor een batchproces? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een partij krijgt één batchnummer',
+            'Vullen, legen en reinigen leveren niets op',
+            'De installatie draait in stationaire toestand',
+            'Het past bij veel recepten en kleine volumes',
+            'Het product stroomt non-stop in en uit',
+          ],
+          answers: [
+            'Een partij krijgt één batchnummer',
+            'Vullen, legen en reinigen leveren niets op',
+            'Het past bij veel recepten en kleine volumes',
+          ],
+          why: 'Een batch is een vaste hoeveelheid met één nummer, flexibel voor veel recepten, maar de tijd tussen twee partijen levert niets op. Stationair en non-stop zijn kenmerken van continu.',
         },
       ],
       situation: {
@@ -64,11 +163,26 @@ export default {
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden het verschil uit tussen batch en continu produceren.',
       terms: [
-        { term: 'Unit operation', def: 'Een fysische basisstap in een proces, zoals pompen, verwarmen, mengen, scheiden, drogen of reageren.' },
-        { term: 'Batchproces', def: 'Een vaste hoeveelheid die stap voor stap in een vat wordt bewerkt en als één partij wordt vrijgegeven.' },
-        { term: 'Continu proces', def: 'Het product stroomt non-stop in en uit en de installatie draait in stationaire toestand.' },
-        { term: 'Stationaire toestand', def: 'Bedrijfstoestand waarin temperaturen, drukken en debieten in de tijd gelijk blijven, zodat er niks ophoopt.' },
-        { term: 'Verblijftijd', def: 'Gemiddelde tijd dat het product in een stap zit: volume gedeeld door debiet.' },
+        {
+          term: 'Unit operation',
+          def: 'Een fysische basisstap in een proces, zoals pompen, verwarmen, mengen, scheiden, drogen of reageren.',
+        },
+        {
+          term: 'Batchproces',
+          def: 'Een vaste hoeveelheid die stap voor stap in een vat wordt bewerkt en als één partij wordt vrijgegeven.',
+        },
+        {
+          term: 'Continu proces',
+          def: 'Het product stroomt non-stop in en uit en de installatie draait in stationaire toestand.',
+        },
+        {
+          term: 'Stationaire toestand',
+          def: 'Bedrijfstoestand waarin temperaturen, drukken en debieten in de tijd gelijk blijven, zodat er niks ophoopt.',
+        },
+        {
+          term: 'Verblijftijd',
+          def: 'Gemiddelde tijd dat het product in een stap zit: volume gedeeld door debiet.',
+        },
       ],
     },
     {
@@ -78,49 +192,161 @@ export default {
       pre: [
         {
           q: 'Je wilt weten welke afsluiters (valves) en meters op het stuk pijp tussen een buffertank en een vuller zitten, elk met een eigen code. Welke tekening vraag je erbij?',
-          options: ['Het blokschema met de stappen van de hele site', 'De stroomtabel met de ontwerpdebieten per stroom', 'Het processchema (PFD) met de hoofdapparatuur en de hoofdleidingen', 'De P&ID, het leiding- en instrumentatieschema'],
+          options: [
+            'Het blokschema met de stappen van de hele site',
+            'De stroomtabel met de ontwerpdebieten per stroom',
+            'Het processchema (PFD) met de hoofdapparatuur en de hoofdleidingen',
+            'De P&ID, het leiding- en instrumentatieschema',
+          ],
           answer: 'De P&ID, het leiding- en instrumentatieschema',
           why: 'Alleen de P&ID toont elke leiding, afsluiter en elk instrument met zijn code. Een blokschema toont stappen, een PFD de hoofdapparatuur en een stroomtabel getallen.',
         },
       ],
-      teach: [
-        'Procesfabrieken worden beschreven in drie soorten schema’s, van grof naar fijn (ISO 10628-1 legt ze vast).\n\nEen blokschema toont elke stap als een blok met de hoofdstromen ertussen: ontvangst, pasteuriseren, vullen. Een processchema (process flow diagram, PFD) toont de hoofdapparatuur als symbolen, de hoofdleidingen en de ontwerptemperaturen en -debieten. Een P&ID, het leiding- en instrumentatieschema, toont elke leiding, afsluiter en elk instrument. Hoe je de symbolen leest, staat in de module Tekeningen en regeling.',
-        'Bij een PFD hoort meestal een stroomtabel (stream table): elke genummerde stroom met debiet, temperatuur, druk en samenstelling bij ontwerp. Engineers noemen het ook de warmte- en massabalans.\n\nHet is de ontwerpbelofte van de fabriek. Leg de trend van vandaag ernaast: is stroom 4 ontworpen op 20.000 kg per uur en loopt hij op 16.000, vraag dan waarom. Die ene vergelijking laat vaak zien waar de capaciteit gebleven is.',
-        'Het product stroomt grofweg van links naar rechts. Productleidingen zijn dik getekend, leidingen van utilities dun. Utilities (hulpsystemen) zijn de diensten die het proces nodig heeft maar niet verkoopt, zoals stoom, koelwater of perslucht. Zo heten ze op elke Nederlandse site.\n\nElk apparaat heeft een apparaatcode (equipment tag), vaak gewoon tagnummer genoemd: een letter voor het type en een nummer dat vaak met het fabrieksgebied begint, zoals P-101 voor een pomp of E-201 voor een warmtewisselaar. Instrumentcodes zoals FT 201 staan in Tekeningen en regeling.',
-        'Zoals Tekeningen en regeling uitlegt, klopt een schema alleen als het ‘as-built’ is: bijgewerkt na elke wijziging. Veel schema’s zijn dat niet: een bypass die in een nachtdienst is gelegd, een leiding die jaren geleden is verwijderd.\n\nZoek in voedingsbedrijven naar een dood leidingstuk (dead leg): een kort zijtakje waar het product stilstaat. Reinigingsvloeistof komt er nauwelijks in, dus kiemen kunnen er groeien. Ze verstoppen zich in oude aanpassingen. Ervaren engineers lopen de leiding na met de P&ID in de hand voordat ze erop vertrouwen.',
-        'Een Lean-consultant tekent vaak een value stream map (waardestroomkaart): stappen, wachten, voorraad en informatie. Een PFD toont de fysica: debieten, temperaturen, apparatuur. Je hebt ze allebei nodig. De waardestroomkaart laat zien waar de tijd heen gaat; de PFD wat de stroom beperkt.\n\nTypische fout: een stap verbeteren op een tekening die niet meer klopt met de fabriek. Scherpe vraag: “Is deze P&ID as-built, welke revisie is het, en wie werkt hem bij na een wijziging?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Drie soorten schema’s',
+          teach: [
+            'Procesfabrieken worden beschreven in drie soorten schema’s, van grof naar fijn.\n\nEen blokschema toont elke stap als een blok met de hoofdstromen ertussen: ontvangst, pasteuriseren, vullen. Een processchema (process flow diagram, PFD) toont de hoofdapparatuur als symbolen, de hoofdleidingen en de ontwerptemperaturen en -debieten. Een P&ID, het leiding- en instrumentatieschema, toont elke leiding, afsluiter en elk instrument. Je herkent ze aan symbolen en codes.',
+          ],
+          why: [
+            'Een tekening kan niet alles tegelijk tonen. Hoe meer detail erop staat, hoe minder je nog van het geheel ziet. Daarom heeft elk detailniveau zijn eigen schema.',
+          ],
+          simpler: [
+            'Denk aan een kaart op het scherm van je telefoon. Zoom je uit, dan zie je landen. Zoom je in, dan zie je wijken, en helemaal ingezoomd elk huis. Processchema’s zijn zulke kaarten, elk op een andere schaal.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'streams',
+          title: 'Stroomtabel en codes',
+          teach: [
+            'Bij een PFD hoort meestal een stroomtabel (stream table): elke genummerde stroom met debiet, temperatuur, druk en samenstelling bij ontwerp. Engineers noemen het ook de warmte- en massabalans.\n\nHet is de ontwerpbelofte van de fabriek. Leg de trend van vandaag ernaast: is stroom 4 ontworpen op 20.000 kg per uur en loopt hij op 16.000, vraag dan waarom. Die ene vergelijking laat vaak zien waar de capaciteit gebleven is.',
+            'Het product stroomt grofweg van links naar rechts. Productleidingen zijn dik getekend, leidingen van utilities dun. Utilities (hulpsystemen) zijn de diensten die het proces nodig heeft maar niet verkoopt, zoals stoom, koelwater of perslucht. Zo heten ze op elke Nederlandse site.\n\nElk apparaat heeft een apparaatcode (equipment tag), vaak gewoon tagnummer genoemd: een letter voor het type en een nummer dat vaak met het fabrieksgebied begint, zoals P-101 voor een pomp of E-201 voor een warmtewisselaar. Instrumenten werken net zo: FT 201 is een debietmeter (flow transmitter) in gebied 2.',
+          ],
+          why: [
+            'De stroomtabel legt vast wat de ontwerpers bedoelden, voordat de fabriek draait. Zo kun je later naast elkaar leggen wat er bedoeld was en wat er nu gebeurt, en zie je waar het verschil zit.',
+            'Een schema volgt de weg van het product, dus de leidingen lopen van links naar rechts. De code geeft elk apparaat één vaste naam, zodat een pomp op elke tekening en in elke melding dezelfde pomp is.',
+          ],
+          simpler: [
+            'Denk aan de dienstregeling van de trein. Daarin staat wanneer elke trein hoort aan te komen. Vergelijk je dat met wat er vandaag echt gebeurt, dan zie je direct waar de vertraging zit. De stroomtabel doet dat voor een fabriek.',
+            'Denk aan een toneelstuk. De acteurs lopen van links naar rechts over het podium, en elke rol heeft een naam. Licht en geluid zijn nodig maar worden niet verkocht. Zo zijn de utilities in een fabriek, en elk apparaat heeft zijn eigen naam.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'asbuilt',
+          title: 'Klopt de tekening nog?',
+          teach: [
+            'Een schema klopt alleen als het ‘as-built’ is: bijgewerkt na elke wijziging. Veel schema’s zijn dat niet: een bypass die in een nachtdienst is gelegd, een leiding die jaren geleden is verwijderd.\n\nZoek in voedingsbedrijven naar een dood leidingstuk (dead leg): een kort zijtakje waar het product stilstaat. Reinigingsvloeistof komt er nauwelijks in, dus kiemen kunnen er groeien. Ze verstoppen zich in oude aanpassingen. Ervaren engineers lopen de leiding na met de P&ID in de hand voordat ze erop vertrouwen.',
+          ],
+          why: [
+            'Een wijziging wordt eerst in de fabriek gedaan en pas later, als er tijd is, op papier gezet. Daardoor loopt de tekening achter. In een zijtak zonder stroming komt de reinigingsvloeistof niet in beweging, dus blijven resten achter.',
+          ],
+          simpler: [
+            'Denk aan een huis dat is verbouwd terwijl de bouwtekening in de la bleef liggen. Een aannemer die op de tekening afgaat, slaat een muur weg die er niet meer is. Loop daarom eerst door het huis voordat je de tekening gelooft.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'value',
+          title: 'Waardestroom en PFD',
+          teach: [
+            'Een Lean-consultant tekent vaak een value stream map (waardestroomkaart): stappen, wachten, voorraad en informatie. Een PFD toont de fysica: debieten, temperaturen, apparatuur. Je hebt ze allebei nodig. De waardestroomkaart laat zien waar de tijd heen gaat; de PFD wat de stroom beperkt.\n\nTypische fout: een stap verbeteren op een tekening die niet meer klopt met de fabriek. Scherpe vraag: “Is deze P&ID as-built, welke revisie is het, en wie werkt hem bij na een wijziging?”',
+          ],
+          why: [
+            'Een waardestroomkaart meet tijd en voorraad langs de stappen, een PFD de fysieke grenzen van de apparatuur. De kaart laat zien waar product wacht, de PFD waarom het niet sneller kan.',
+          ],
+          simpler: [
+            'Denk aan een reis. Je agenda laat zien waar de tijd heen gaat, bijvoorbeeld uren wachten op het vliegveld. De wegenkaart laat zien wat de route begrenst, zoals een smalle brug. Voor een goed reisplan heb je allebei nodig.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een saplijn zou ‘capaciteit verliezen’. Je begint bij het blokschema: tankpark, pasteur, buffertank, vuller. De PFD voegt het detail toe: na de heethoudbuis zit een terugloopklep (divert valve) die sap terugstuurt naar de balanstank (het kleine voedingstankje vóór de pasteur) zodra het onder zijn streeftemperatuur zakt.\n\nDe stroomtabel geeft het ontwerpdebiet naar de vuller: 15.000 kg per uur. De trend laat zien dat de terugloopklep elk uur 5 minuten openstaat. Teruggestuurd sap gaat nog een rondje in plaats van naar de vuller.\n\nDe vuller krijgt dus 15.000 × 55 / 60 = 13.750 kg per uur: 1.250 kg per uur minder dan ontwerp, zonder dat er een machine traag is. De P&ID geeft je daarna de codes van de terugloopklep en de temperatuurtransmitter, zodat je de juiste engineer kunt vragen waarom de temperatuur zakt.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een saplijn zou ‘capaciteit verliezen’. Je begint bij het blokschema: tankpark, pasteur, buffertank, vuller. De PFD voegt het detail toe: na de heethoudbuis zit een terugloopklep (divert valve) die sap terugstuurt naar de balanstank (het kleine voedingstankje vóór de pasteur) zodra het onder zijn streeftemperatuur zakt.\n\nDe stroomtabel geeft het ontwerpdebiet naar de vuller: 15.000 kg per uur. De trend laat zien dat de terugloopklep elk uur 5 minuten openstaat. Teruggestuurd sap gaat nog een rondje in plaats van naar de vuller.\n\nDe vuller krijgt dus 15.000 × 55 / 60 = 13.750 kg per uur: 1.250 kg per uur minder dan ontwerp, zonder dat er een machine traag is. De P&ID geeft je daarna de codes van de terugloopklep en de temperatuurtransmitter, zodat je de juiste engineer kunt vragen waarom de temperatuur zakt.',
-      },
       said: 'Wat engineers zeggen: “Kijk eerst in de stroomtabel. Zit stroom 7 tien procent onder ontwerp, dan vertelt de PFD je waar je moet zoeken.”',
       recall: [
         {
-          q: 'Een pasteur is ontworpen om 12.000 kg per uur naar de vuller te sturen. Elk uur stuurt de terugloopklep het product 6 minuten terug naar de balanstank, omdat de temperatuur zakt. Hoeveel kg per uur komt er werkelijk bij de vuller aan?',
-          number: 10800,
-          tolerance: 50,
-          unit: 'kg/h',
-          hint: 'Alleen de minuten zonder terugsturen bereiken de vuller: reken eerst uit welk deel van het uur dat is.',
-          why: 'Het product gaat 54 van de 60 minuten naar de vuller, dus 12.000 × 54 / 60 = 10.800 kg per uur.',
+          q: 'Een manager wil weten welke hoofdapparaten en hoofdleidingen een nieuwe lijn krijgt, met de ontwerpdebieten en -temperaturen, maar zonder de afsluiters. Welke tekening past daarbij?',
+          why: 'Een PFD zit tussen het blokschema en de P&ID in: hoofdapparatuur, hoofdleidingen en ontwerpwaarden. Het blokschema is te grof en de P&ID te fijn.',
+          options: [
+            'Het blokschema, met de stappen en de stromen ertussen',
+            'De P&ID, met de leidingen, afsluiters en instrumenten',
+            'Het processchema (PFD), met de hoofdapparatuur en de hoofdleidingen',
+            'De apparatenlijst, met de codes van de onderdelen',
+          ],
+          answer: 'Het processchema (PFD), met de hoofdapparatuur en de hoofdleidingen',
         },
         {
           q: 'Wat geeft de stroomtabel naast een PFD je?',
-          options: ['De code en het type van elke afsluiter en elk instrument op de lijn', 'Het ontwerpdebiet, de temperatuur, druk en samenstelling van elke stroom', 'De onderhoudshistorie en alle reserveonderdelen van elke pomp in de fabriek', 'De volgorde waarin operators elk apparaat starten en weer stoppen'],
+          options: [
+            'De code en het type van elke afsluiter en elk instrument op de lijn',
+            'Het ontwerpdebiet, de temperatuur, druk en samenstelling van elke stroom',
+            'De onderhoudshistorie en alle reserveonderdelen van elke pomp in de fabriek',
+            'De volgorde waarin operators elk apparaat starten en weer stoppen',
+          ],
           answer: 'Het ontwerpdebiet, de temperatuur, druk en samenstelling van elke stroom',
           why: 'De stroomtabel is de ontwerpbalans van de fabriek. De codes van afsluiters en instrumenten staan op de P&ID.',
         },
         {
           q: 'Waarom hebben hygiëne-engineers in een voedingsbedrijf een hekel aan een dood leidingstuk?',
-          options: ['Het product stroomt er te snel doorheen en slijt het zijtakje', 'Het laat de debietmeter erachter te hoog aanwijzen', 'Het product staat er stil en de reiniging komt er nauwelijks', 'Het maakt de P&ID veel lastiger te lezen voor nieuwe operators'],
+          options: [
+            'Het product stroomt er te snel doorheen en slijt het zijtakje',
+            'Het laat de debietmeter erachter te hoog aanwijzen',
+            'Het product staat er stil en de reiniging komt er nauwelijks',
+            'Het maakt de P&ID veel lastiger te lezen voor nieuwe operators',
+          ],
           answer: 'Het product staat er stil en de reiniging komt er nauwelijks',
           why: 'In een zijtak zonder stroming komt reinigingsvloeistof nauwelijks, dus blijven productresten achter en kunnen kiemen groeien.',
         },
         {
           q: 'Operators vertellen je dat een bypass op de P&ID jaren geleden is verwijderd. Wat betekent dat voor je analyse?',
-          options: ['Het schema is niet as-built, dus loop de leiding na voordat je erop vertrouwt', 'De bypass zit er waarschijnlijk nog gewoon, dus de operators vergissen zich hier', 'Niets: operators onthouden wijzigingen vaak verkeerd, dus de tekening wint', 'De P&ID moet worden weggegooid en opnieuw getekend'],
+          options: [
+            'Het schema is niet as-built, dus loop de leiding na voordat je erop vertrouwt',
+            'De bypass zit er waarschijnlijk nog gewoon, dus de operators vergissen zich hier',
+            'Niets: operators onthouden wijzigingen vaak verkeerd, dus de tekening wint',
+            'De P&ID moet worden weggegooid en opnieuw getekend',
+          ],
           answer: 'Het schema is niet as-built, dus loop de leiding na voordat je erop vertrouwt',
           why: 'Ontbreekt er één wijziging, dan ontbreken er misschien meer. Check de echte installatie voordat je conclusies op de tekening baseert.',
+        },
+        {
+          q: 'Een Lean-collega laat een waardestroomkaart zien van een lijn waar het product veel wacht. Wat laat het processchema (PFD) zien dat die kaart niet laat zien?',
+          options: [
+            'Hoe lang het product tussen twee stappen in voorraad staat',
+            'Welke informatie tussen planning en productie heen en weer gaat',
+            'Welke operator welke stap op welke dienst uitvoert',
+            'Welke apparatuur, debieten en temperaturen de stroom begrenzen',
+          ],
+          answer: 'Welke apparatuur, debieten en temperaturen de stroom begrenzen',
+          why: 'De waardestroomkaart toont tijd, wachten en voorraad. De fysieke grenzen, zoals debiet en temperatuur van de apparaten, staan op de PFD.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Je leest een processchema. Koppel elk teken aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Een dikke lijn', 'Een productleiding'],
+            ['Een dunne lijn', 'Een leiding voor utilities'],
+            ['P-101', 'Een pomp'],
+            ['E-201', 'Een warmtewisselaar'],
+          ],
+          why: 'Productleidingen tekent men dik, utilities dun. De letter van een apparaatcode zegt het type: P voor pomp, E voor warmtewisselaar.',
+        },
+        {
+          q: 'Een saplijn zou capaciteit verliezen. Zet de tekeningen in de volgorde waarin je ze gebruikt, van overzicht naar detail.',
+          kind: 'order',
+          items: [
+            'Blokschema: welke stappen zitten in de lijn',
+            'Processchema: waar zit de apparatuur die erbij hoort',
+            'Stroomtabel: wat zou het debiet moeten zijn',
+            'P&ID: welke afsluiter en meter hoort bij het probleem',
+          ],
+          why: 'Je gaat van grof naar fijn: eerst de stappen, dan de apparatuur, dan de ontwerpwaarden en pas daarna de codes van afsluiters en meters.',
         },
       ],
       situation: {
@@ -135,12 +361,30 @@ export default {
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden het verschil uit tussen een blokschema, een PFD en een P&ID, en wanneer je welke gebruikt.',
       terms: [
-        { term: 'Blokschema', def: 'Het grofste processchema: elke stap als blok met de hoofdstromen ertussen.' },
-        { term: 'Processchema', def: 'PFD: de hoofdapparatuur als symbolen, de hoofdleidingen en de ontwerpdebieten en -temperaturen.' },
-        { term: 'Stroomtabel', def: 'Tabel bij een PFD met ontwerpdebiet, temperatuur, druk en samenstelling van elke genummerde stroom.' },
-        { term: 'Apparaatcode', def: 'De code van een apparaat: een typeletter plus een nummer dat vaak met het gebied begint, zoals P-101 voor een pomp.' },
-        { term: 'Utilities', def: 'De hulpsystemen die het proces nodig heeft maar niet verkoopt, zoals stoom, koelwater of perslucht.' },
-        { term: 'Dood leidingstuk', def: 'Een kort zijtakje van een leiding waar het product stilstaat en de reiniging nauwelijks komt.' },
+        {
+          term: 'Blokschema',
+          def: 'Het grofste processchema: elke stap als blok met de hoofdstromen ertussen.',
+        },
+        {
+          term: 'Processchema',
+          def: 'PFD: de hoofdapparatuur als symbolen, de hoofdleidingen en de ontwerpdebieten en -temperaturen.',
+        },
+        {
+          term: 'Stroomtabel',
+          def: 'Tabel bij een PFD met ontwerpdebiet, temperatuur, druk en samenstelling van elke genummerde stroom.',
+        },
+        {
+          term: 'Apparaatcode',
+          def: 'De code van een apparaat: een typeletter plus een nummer dat vaak met het gebied begint, zoals P-101 voor een pomp.',
+        },
+        {
+          term: 'Utilities',
+          def: 'De hulpsystemen die het proces nodig heeft maar niet verkoopt, zoals stoom, koelwater of perslucht.',
+        },
+        {
+          term: 'Dood leidingstuk',
+          def: 'Een kort zijtakje van een leiding waar het product stilstaat en de reiniging nauwelijks komt.',
+        },
       ],
     },
     {
@@ -155,46 +399,142 @@ export default {
           why: 'Gemiddeld levert de menger 6 m³ / 2 uur = 3 m³ per uur. Neem je meer af, dan verliest de tank elke cyclus volume.',
         },
       ],
-      teach: [
-        'Veel fabrieken combineren batch- en continue stappen. Een batchmenger levert met horten en stoten, een hele batch tegelijk; een continue vuller of droger wil een gelijkmatige stroom. Een buffertank (surge tank) zit ertussen en vangt het verschil op.\n\nTwee regels. Gemiddeld moet de batchkant minstens leveren wat de continue kant afneemt: batchvolume / cyclustijd. En de tank moet de schommeling binnen één cyclus aankunnen, plus marge voor een batch die te laat is.',
-        'De schommeling is wat het niveau binnen één cyclus doet. Stel: een batch van 6 m³ wordt in 15 minuten ingepompt terwijl de vuller 4 m³ per uur afneemt. In die 15 minuten komt er 6 m³ in en gaat er 1 m³ uit: het niveau stijgt 5 m³. Daarna zakt het weer tot de volgende batch.\n\nAlleen het bruikbaar volume telt: het deel tussen het minimumniveau, waaronder de pomp lucht zou zuigen, en het maximumniveau, dat ruimte laat voor schuim.',
-        'De niveauregelaar op een buffertank moet het niveau niet strak vasthouden. Doet hij dat wel, dan gaat elke golf van de batchkant meteen door naar de uitstroom, en krijgt de vuller precies de schokken die de tank moest opvangen.\n\nMiddelende niveauregeling (averaging level control) doet het omgekeerde: ze laat het niveau tussen twee grenzen schommelen en verandert de uitstroom maar langzaam. Regeltechnici noemen dat de echte taak van de tank: schommelingen dempen.',
-        'Een buffer is ook tijd. Bruikbaar volume gedeeld door het afnamedebiet zegt hoe lang de continue kant doordraait als de batchkant stopt: 12 m³ bruikbaar bij 4 m³ per uur geeft 3 uur.\n\nMaar product mag niet eeuwig staan. Veel voedingsbedrijven hanteren een maximale wachttijd (hold time limit): de langste tijd dat product mag wachten voordat het gebruikt, opnieuw gekoeld of opnieuw behandeld moet worden. Het voedselveiligheidsplan van de site legt dat getal vast. Een grotere tank betekent ook meer product dat bij het reinigen weg moet.',
-        'Experts discussiëren over buffers. Lean zegt dat voorraad problemen verbergt: los de late batches op in plaats van een grotere tank te kopen. Procesengineers antwoorden dat sommige variatie ingebouwd is, omdat een batch in één keer binnenkomt, en dat een buffer de goedkoopste manier is om die op te vangen.\n\nBeide hebben deels gelijk: maak de buffer groot genoeg voor de ingebouwde schommeling en los de vertragingen op. Scherpe vraag: “Als de volgende batch een uur te laat is, hoe lang draait de vuller dan nog?”',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Twee regels voor de buffer',
+          teach: [
+            'Veel fabrieken combineren batch- en continue stappen. Een batchmenger levert met horten en stoten, een hele batch tegelijk; een continue vuller of droger wil een gelijkmatige stroom. Een buffertank (surge tank) zit ertussen en vangt het verschil op.\n\nTwee regels. Gemiddeld moet de batchkant minstens leveren wat de continue kant afneemt: batchvolume / cyclustijd. En de tank moet de schommeling binnen één cyclus aankunnen, plus marge voor een batch die te laat is.',
+          ],
+          why: [
+            'Een batchmenger levert in horten en stoten, een vuller wil een gelijkmatige stroom. Alleen als er gemiddeld evenveel in als uit gaat, blijft een tussentank op niveau, en dan vangt hij de schokken op.',
+          ],
+          simpler: [
+            'Denk aan een regenton tussen de dakgoot en de gieter. Het regent in buien, maar je wilt je planten gelijkmatig water geven. Dat lukt alleen als er over een langere tijd gemiddeld evenveel water in de ton komt als je eruit haalt.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'swing',
+          title: 'De schommeling',
+          teach: [
+            'De schommeling is wat het niveau binnen één cyclus doet. Stel: een batch van 6 m³ wordt in 15 minuten ingepompt terwijl de vuller 4 m³ per uur afneemt. In die 15 minuten komt er 6 m³ in en gaat er 1 m³ uit: het niveau stijgt 5 m³. Daarna zakt het weer tot de volgende batch.\n\nAlleen het bruikbaar volume telt: het deel tussen het minimumniveau, waaronder de pomp lucht zou zuigen, en het maximumniveau, dat ruimte laat voor schuim.',
+          ],
+          why: [
+            'Tijdens het overpompen komt er veel meer in dan er uitgaat, dus het niveau stijgt. Daarna gaat er alleen nog product uit, dus het zakt. De tank moet beide bewegingen kunnen volgen binnen zijn grenzen.',
+          ],
+          simpler: [
+            'Denk aan een kopje koffie. Je schenkt niet tot de rand, want dan morst het, en je drinkt niet tot de laatste druppel, want daar zit het bezinksel. Bruikbaar is alleen wat tussen die grenzen zit.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'level',
+          title: 'Niveauregeling die dempt',
+          teach: [
+            'De niveauregelaar op een buffertank moet het niveau niet strak vasthouden. Doet hij dat wel, dan gaat elke golf van de batchkant meteen door naar de uitstroom, en krijgt de vuller precies de schokken die de tank moest opvangen.\n\nMiddelende niveauregeling (averaging level control) doet het omgekeerde: ze laat het niveau tussen twee grenzen schommelen en verandert de uitstroom maar langzaam. Regeltechnici noemen dat de echte taak van de tank: schommelingen dempen.',
+          ],
+          why: [
+            'Een regelaar die het niveau strak vasthoudt, past de uitstroom bij elke golf van de menger aan. Zo geeft hij de golf dóór aan de vuller. Laat je het niveau bewegen, dan neemt de tank de golf op.',
+          ],
+          simpler: [
+            'Denk aan de schokdemper van een auto. Een kuil in de weg laat het wiel flink op en neer gaan, maar de inzittenden voelen er weinig van. De buffertank is een schokdemper voor de stroom: de golf blijft in de tank en gaat niet door.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'time',
+          title: 'Buffer is ook wachttijd',
+          teach: [
+            'Een buffer is ook tijd. Bruikbaar volume gedeeld door het afnamedebiet zegt hoe lang de continue kant doordraait als de batchkant stopt: 12 m³ bruikbaar bij 4 m³ per uur geeft 3 uur.\n\nMaar product mag niet eeuwig staan. Veel voedingsbedrijven hanteren een maximale wachttijd (hold time limit): de langste tijd dat product mag wachten voordat het gebruikt, opnieuw gekoeld of opnieuw behandeld moet worden. Het voedselveiligheidsplan van de site legt dat getal vast. Een grotere tank betekent ook meer product dat bij het reinigen weg moet.',
+            'Experts discussiëren over buffers. Lean zegt dat voorraad problemen verbergt: los de late batches op in plaats van een grotere tank te kopen. Procesengineers antwoorden dat sommige variatie ingebouwd is, omdat een batch in één keer binnenkomt, en dat een buffer de goedkoopste manier is om die op te vangen.\n\nBeide hebben deels gelijk: maak de buffer groot genoeg voor de ingebouwde schommeling en los de vertragingen op. Scherpe vraag: “Als de volgende batch een uur te laat is, hoe lang draait de vuller dan nog?”',
+          ],
+          why: [
+            'Product dat in een tank wacht, veroudert, en bij stilstand kunnen kiemen groeien. Hoe groter de tank ten opzichte van de afname, hoe langer het gemiddelde product er staat.',
+            'Een late batch is een verschuiving in tijd. Een buffer vangt die op door voorraad op te offeren, de oplossing van de vertraging zelf haalt de oorzaak weg. Beide kosten iets, op een andere plek.',
+          ],
+          simpler: [
+            'Denk aan een zuivelschap in de supermarkt met een houdbaarheidsdatum. Staat er veel voorraad, dan staat een pak langer op het schap voordat het verkocht wordt. Zo is het met product in een grote tank: het wacht langer.',
+            'Denk aan een wachtkamer bij de huisarts. Een ruime wachtkamer vangt het drukke uur op, maar lost niet op dat de arts steeds te laat begint. Een buffer en het oplossen van de vertraging doen allebei hun deel.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een sausmenger maakt elke 90 minuten 6 m³ en pompt dat in 15 minuten in een buffertank. Een continue vuller neemt constant 4 m³ per uur af. Gemiddelde aanvoer: 6 gedeeld door 1,5 uur is 4 m³ per uur, precies de afname.\n\nTijdens het overpompen van 15 minuten komt er 6 m³ in en gaat er 1 m³ uit, dus het niveau stijgt 5 m³. In de resterende 75 minuten haalt de vuller die 5 m³ er weer uit. De tank heeft 7 m³ bruikbaar volume.',
+            ask: 'Is 7 m³ genoeg voor de schommeling plus een batch die een uur te laat komt? En wat betekent het dat aanvoer en afname precies gelijk zijn?',
+            reveal: 'Nee. Een uur vertraging kost 4 m³ afname, dus de tank heeft 5 + 4 = 9 m³ bruikbaar volume nodig, boven het minimumniveau.\n\nOmdat aanvoer en afname gelijk zijn, haal je een late batch nooit meer in: na een vertraging blijft de tank voorgoed lager. De menger heeft reservecapaciteit nodig, bijvoorbeeld een kortere cyclus.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een sausmenger maakt elke 90 minuten 6 m³ en pompt dat in 15 minuten in een buffertank. Een continue vuller neemt constant 4 m³ per uur af. Gemiddelde aanvoer: 6 / 1,5 = 4 m³ per uur, precies de afname.\n\nSchommeling per cyclus: tijdens het overpompen van 15 minuten komt er 6 m³ in en gaat er 4 × 0,25 = 1 m³ uit, dus het niveau stijgt 5 m³. In de resterende 75 minuten haalt de vuller die 5 m³ er weer uit.',
-        ask: 'Hoeveel bruikbaar volume heeft de tank nodig voor de schommeling plus één batch die een uur te laat komt? En wat betekent het dat aanvoer en afname precies gelijk zijn?',
-        reveal: 'Een uur vertraging kost 4 m³ afname, dus de tank heeft 5 + 4 = 9 m³ bruikbaar volume nodig, boven het minimumniveau.\n\nOmdat aanvoer en afname gelijk zijn, haal je een late batch nooit meer in: na een vertraging blijft de tank voorgoed lager. De menger heeft reservecapaciteit nodig, bijvoorbeeld een cyclus van 80 minuten, wat 6 / 1,33 = 4,5 m³ per uur geeft.',
-      },
       said: 'Wat engineers zeggen: “Regel die niveaukring niet strak af. De tank is er om te schommelen; laat hem.”',
       recall: [
         {
-          q: 'Een batchreactor levert elke 2 uur 10 m³ in een buffertank. Wat is het hoogste constante afnamedebiet van de continue droger erna, in m³ per uur, zonder dat de tank langzaam leegloopt?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'm³/h',
-          hint: 'De gemiddelde aanvoer per uur is het batchvolume gedeeld door de cyclustijd.',
-          why: 'Gemiddelde aanvoer = 10 m³ / 2 uur = 5 m³ per uur; een hogere afname laat de tank op den duur leeglopen.',
+          q: 'Een fabriek ziet dat de continue vuller gemiddeld meer afneemt dan de batchmenger levert. Iemand stelt voor de buffertank groter te maken. Wat zeg je?',
+          why: 'Een tank vangt schommelingen op, geen structureel tekort. Neemt de vuller gemiddeld meer af dan er binnenkomt, dan loopt ook een grotere tank uiteindelijk leeg.',
+          options: [
+            'Dat helpt voorgoed: een grote tank vangt ieder verschil tussen aanvoer en afname op',
+            'Dat helpt maar een tijd: gemiddeld moet de aanvoer minstens de afname halen',
+            'Dat helpt niet: een buffertank doet niets met het verschil in snelheid',
+            'Dat helpt als de tank ook een snellere pomp krijgt voor de aanvoer',
+          ],
+          answer: 'Dat helpt maar een tijd: gemiddeld moet de aanvoer minstens de afname halen',
         },
         {
           q: 'Een buffertank bevat nu 14 m³, maar onder 2 m³ zou de pomp lucht zuigen. Een vuller neemt 3 m³ per uur af. Door welk volume deel je de afname om te weten hoe lang de vuller doordraait als de batchkant stilvalt?',
-          options: ['De 14 m³ die er nu in zit', 'De 12 m³ boven het minimumniveau', 'De 2 m³ onder het minimumniveau', 'De volledige inhoud van de tank tot het maximumniveau'],
+          options: [
+            'De 14 m³ die er nu in zit',
+            'De 12 m³ boven het minimumniveau',
+            'De 2 m³ onder het minimumniveau',
+            'De volledige inhoud van de tank tot het maximumniveau',
+          ],
           answer: 'De 12 m³ boven het minimumniveau',
           why: 'Alleen het volume boven het minimumniveau telt: 14 − 2 = 12 m³. Gedeeld door de afname van 3 m³ per uur geeft dat 4 uur.',
         },
         {
           q: 'Waarom krijgt een buffertank tussen een batchmenger en een vuller middelende niveauregeling in plaats van strakke niveauregeling?',
-          options: ['Middelende regeling houdt het niveau de hele tijd precies op het setpoint', 'Strakke regeling zou een veel duurdere niveausensor nodig hebben', 'Strakke regeling geeft elke golf van de menger meteen door aan de vuller', 'Middelende regeling laat de tank tussen batches leeglopen zonder alarm'],
+          options: [
+            'Middelende regeling houdt het niveau de hele tijd precies op het setpoint',
+            'Strakke regeling zou een veel duurdere niveausensor nodig hebben',
+            'Strakke regeling geeft elke golf van de menger meteen door aan de vuller',
+            'Middelende regeling laat de tank tussen batches leeglopen zonder alarm',
+          ],
           answer: 'Strakke regeling geeft elke golf van de menger meteen door aan de vuller',
           why: 'De tank is er om schommelingen op te vangen. Het niveau laten bewegen en de uitstroom langzaam aanpassen houdt de vuller rustig.',
         },
         {
           q: 'Een bedrijf wil een buffertank voor een gepasteuriseerd product ‘voor de zekerheid’ twee keer zo groot maken. Wat is het belangrijkste nadeel om op tafel te leggen?',
-          options: ['Het product kan langer wachten dan de maximale wachttijd, en bij het reinigen moet er meer weg', 'De vuller erachter krijgt een minder gelijkmatige stroom product, omdat een grote tank slechter dempt', 'De vuller kan bij een storing aan de batchkant korter doordraaien dan met de kleinere tank', 'Het bruikbaar volume wordt kleiner, omdat het minimumniveau van de pomp meegroeit'],
+          options: [
+            'Het product kan langer wachten dan de maximale wachttijd, en bij het reinigen moet er meer weg',
+            'De vuller erachter krijgt een minder gelijkmatige stroom product, omdat een grote tank slechter dempt',
+            'De vuller kan bij een storing aan de batchkant korter doordraaien dan met de kleinere tank',
+            'Het bruikbaar volume wordt kleiner, omdat het minimumniveau van de pomp meegroeit',
+          ],
           answer: 'Het product kan langer wachten dan de maximale wachttijd, en bij het reinigen moet er meer weg',
           why: 'Een buffer is ook wachttijd: product veroudert, kan de maximale wachttijd uit het voedselveiligheidsplan overschrijden, en bij het reinigen zit er meer product in de tank.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Schommeling', 'Wat het niveau doet binnen één cyclus'],
+            ['Bruikbaar volume', 'Het deel tussen minimum- en maximumniveau'],
+            ['Minimumniveau', 'Daaronder zuigt de pomp lucht'],
+            ['Maximumniveau', 'Laat ruimte over voor schuim'],
+          ],
+          why: 'De schommeling is de beweging van het niveau, het bruikbare volume de ruimte tussen twee grenzen: onderaan voor de pomp, bovenaan voor schuim.',
+        },
+        {
+          q: 'Je bepaalt hoe groot een buffertank moet zijn. Zet de stappen op volgorde.',
+          kind: 'order',
+          items: [
+            'Check of de aanvoer gemiddeld de afname haalt',
+            'Bepaal de schommeling binnen één cyclus',
+            'Tel marge op voor een batch die te laat is',
+            'Controleer dat het product niet langer wacht dan de maximale wachttijd',
+          ],
+          why: 'Eerst moet de aanvoer gemiddeld genoeg zijn, daarna de schommeling en de marge erbij, en tot slot controleer je of een grotere tank het product niet te lang laat wachten.',
         },
       ],
       situation: {
@@ -209,10 +549,22 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit hoe je een buffertank tussen een batchmenger en een continue vuller dimensioneert.',
       terms: [
-        { term: 'Buffertank', def: 'Een tank tussen twee stappen die verschillen in debiet opvangt, bijvoorbeeld tussen een batchmenger en een continue vuller.' },
-        { term: 'Bruikbaar volume', def: 'Het deel van een tank tussen het minimumniveau, waar de pomp lucht zou zuigen, en het maximumniveau.' },
-        { term: 'Middelende niveauregeling', def: 'Niveauregeling die het niveau tussen grenzen laat schommelen en de uitstroom langzaam aanpast, om schommelingen te dempen.' },
-        { term: 'Maximale wachttijd', def: 'De langste tijd dat product in een tank mag wachten voordat het gebruikt of opnieuw behandeld moet worden, vastgelegd in het voedselveiligheidsplan.' },
+        {
+          term: 'Buffertank',
+          def: 'Een tank tussen twee stappen die verschillen in debiet opvangt, bijvoorbeeld tussen een batchmenger en een continue vuller.',
+        },
+        {
+          term: 'Bruikbaar volume',
+          def: 'Het deel van een tank tussen het minimumniveau, waar de pomp lucht zou zuigen, en het maximumniveau.',
+        },
+        {
+          term: 'Middelende niveauregeling',
+          def: 'Niveauregeling die het niveau tussen grenzen laat schommelen en de uitstroom langzaam aanpast, om schommelingen te dempen.',
+        },
+        {
+          term: 'Maximale wachttijd',
+          def: 'De langste tijd dat product in een tank mag wachten voordat het gebruikt of opnieuw behandeld moet worden, vastgelegd in het voedselveiligheidsplan.',
+        },
       ],
     },
     {
@@ -222,51 +574,151 @@ export default {
       pre: [
         {
           q: 'Een continue saplijn bevat 2.000 liter product tussen menger en vuller. Bij elke wissel naar een ander sap mengt een deel daarvan met het volgende sap. Waar komen de kosten van een omstelling vooral vandaan?',
-          options: ['Het gemengde product dat afgewaardeerd of weggegooid moet worden', 'De tijd die de operators nodig hebben om de etiketten op de vuller te wisselen', 'Extra slijtage van pompen en afsluiters tijdens de wissel', 'De energie die nodig is om de lijn tijdens de wissel op temperatuur te houden'],
+          options: [
+            'Het gemengde product dat afgewaardeerd of weggegooid moet worden',
+            'De tijd die de operators nodig hebben om de etiketten op de vuller te wisselen',
+            'Extra slijtage van pompen en afsluiters tijdens de wissel',
+            'De energie die nodig is om de lijn tijdens de wissel op temperatuur te houden',
+          ],
           answer: 'Het gemengde product dat afgewaardeerd of weggegooid moet worden',
           why: 'In een continue lijn mengt het product dat in de apparatuur zit bij een wissel met het volgende product; dat gemengde deel gaat verloren of wordt goedkoop verkocht.',
         },
       ],
-      teach: [
-        'Batch of continu is een keuze met getallen erachter. Continu past bij grote volumes, weinig producten en constante kwaliteit. Batch past bij veel recepten, kleine volumes en strenge traceerbaarheid per partij.\n\nEen sleutelgetal is de lijninhoud (hold-up): de hoeveelheid product die op elk moment in de apparatuur zit, in leidingen, tanks en warmtewisselaars. Een grote lijninhoud betekent veel product dat risico loopt bij elke start, stop of wissel. Procesintensivering (process intensification), kleinere continue apparatuur bouwen, draait deels om het verkleinen daarvan.',
-        'Bij een productwissel op een continue lijn wordt het oude product weggedrukt door water of door het volgende product. Waar ze elkaar raken ontstaat een mengfase (product interface): een zone gemengd product dat het een noch het ander is. Het gaat naar een lagere kwaliteit, naar diervoer of naar afval.\n\nAls vuistregel is de mengfase vaak één tot twee keer de lijninhoud, afhankelijk van leidinglengte en debiet; de eigen registraties van de fabriek geven het echte getal.',
-        'Opstarten kost ook. Een droger of indamper kan uren nodig hebben om in stationaire toestand te komen, en wat hij intussen maakt is buiten spec. Dat opstartverlies is vaak groter dan het verlies van een hele batch.\n\nDaarom groeperen continue fabrieken producten in een campagne: een reeks gelijke of verwante producten vóór de volgende wissel of stop. Langere campagnes geven minder verlies, maar meer voorraad per product. De module Capaciteit en flow behandelt die afweging als seriegrootte.',
-        'Traceren werkt ook anders. Een batch heeft één nummer. In een continue lijn wordt een partij vaak in tijd gedefinieerd: alles wat tussen 08:00 en 12:00 gemaakt is, bijvoorbeeld. Met de farmarichtlijn ICH Q13 (2022) mag een continu proces een batch definiëren met een hoeveelheid materiaal of met de looptijd bij een vast debiet.\n\nBij een verstoring rekenen engineers met de verblijftijd uit welk product op dat moment passeerde, en leiden ze alleen dat deel om.',
-        'Experts discussiëren of omschakelen naar continu loont. Leveranciers wijzen op kleinere apparatuur en constantere kwaliteit; plantmanagers op opstartverliezen en de vaardigheden die nodig zijn. Het antwoord hangt af van het volume per product en het aantal wissels.\n\nTypische fout: een business case die de apparatuur telt maar niet de mengfase en het opstartverlies. Scherpe vraag: “Hoeveel kg verliezen we per opstart en per wissel, en hoeveel per jaar?”',
+      parts: [
+        {
+          id: 'choice',
+          title: 'Batch of continu kiezen',
+          teach: [
+            'Batch of continu is een keuze met getallen erachter. Continu past bij grote volumes, weinig producten en constante kwaliteit. Batch past bij veel recepten, kleine volumes en strenge traceerbaarheid per partij.\n\nEen sleutelgetal is de lijninhoud (hold-up): de hoeveelheid product die op elk moment in de apparatuur zit, in leidingen, tanks en warmtewisselaars. Een grote lijninhoud betekent veel product dat risico loopt bij elke start, stop of wissel. Procesintensivering (process intensification), kleinere continue apparatuur bouwen, draait deels om het verkleinen daarvan.',
+          ],
+          why: [
+            'Een continue fabriek betaalt bij elke start, stop of wissel voor het product dat dan in de apparatuur zit. Hoe minder wissels en hoe minder lijninhoud, hoe kleiner dat verlies. Dat is waarom continu bij weinig producten past.',
+          ],
+          simpler: [
+            'Denk aan een tuinslang vol water. Draai je de kraan dicht en wil je iets anders erdoor laten lopen, dan zit de slang nog vol met het oude. Hoe langer en dikker de slang, hoe meer er nog in zit en hoe meer er bij een wissel verloren gaat.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'interface',
+          title: 'De mengfase bij een wissel',
+          teach: [
+            'Bij een productwissel op een continue lijn wordt het oude product weggedrukt door water of door het volgende product. Waar ze elkaar raken ontstaat een mengfase (product interface): een zone gemengd product dat het een noch het ander is. Het gaat naar een lagere kwaliteit, naar diervoer of naar afval.\n\nAls vuistregel is de mengfase vaak één tot twee keer de lijninhoud, afhankelijk van leidinglengte en debiet; de eigen registraties van de fabriek geven het echte getal.',
+          ],
+          why: [
+            'Het product in de leiding stroomt als één kolom. Waar het nieuwe product het oude raakt, vermengen ze door de stroming zelf. Die zone is het niet het ene en niet het andere.',
+          ],
+          simpler: [
+            'Denk aan een verfroller die eerst geel was en nu blauw moet verven. De stroken aan het begin worden groen, omdat geel en blauw door elkaar lopen. Pas na een tijd verft de roller zuiver blauw. Die groene zone is de mengfase.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'campaign',
+          title: 'Opstarten en campagnes',
+          teach: [
+            'Opstarten kost ook. Een droger of indamper kan uren nodig hebben om in stationaire toestand te komen, en wat hij intussen maakt is buiten spec. Dat opstartverlies is vaak groter dan het verlies van een hele batch.\n\nDaarom groeperen continue fabrieken producten in een campagne: een reeks gelijke of verwante producten vóór de volgende wissel of stop. Langere campagnes geven minder verlies, maar meer voorraad per product.',
+          ],
+          why: [
+            'Een droger of indamper heeft veel metaal en inhoud die eerst op temperatuur moeten komen. Daarna pas klopt het product. Elke start kost dus een vaste aanloop, en minder starts betekent minder aanloop.',
+          ],
+          simpler: [
+            'Denk aan een bakoven. Opwarmen kost tijd en energie, en de broden aan het begin zijn niet goed. Bak je alles achter elkaar in dezelfde sessie, dan betaal je de aanloop niet telkens opnieuw. Zet je de oven steeds aan en uit, dan wel.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een continue saplijn heeft een lijninhoud van 2.000 liter. Volgens de registraties gaat bij elke productwissel ongeveer 1,5 keer de lijninhoud naar een lagere kwaliteit: 3.000 liter per omstelling. De huidige planning heeft 8 wissels per week: samen 24.000 liter per week.\n\nDe planning stelt campagnes voor: eerst alle sinaasappel, dan appel, dan multifruit, zodat er nog maar 3 wissels per week zijn.',
+            ask: 'Waar zit de winst van het campagneplan, en wat moet de planning daar tegenover accepteren?',
+            reveal: 'De winst zit in minder wissels: 3 × 3.000 = 9.000 liter per week gaat nog verloren in plaats van 24.000. Dat is 15.000 liter per week minder, en bij 48 productieweken 720.000 liter per jaar.\n\nDaar staat tegenover dat elk sap minder vaak gemaakt wordt, dus het magazijn moet meer voorraad van elk sap houden om de dagen ertussen te overbruggen, en spoedorders wachten langer op hun plek.',
+          },
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'trace',
+          title: 'Traceren en de business case',
+          teach: [
+            'Traceren werkt ook anders. Een batch heeft één nummer. In een continue lijn wordt een partij vaak in tijd gedefinieerd: alles wat tussen 08:00 en 12:00 gemaakt is, bijvoorbeeld. Met de farmarichtlijn ICH Q13 (2022) mag een continu proces een batch definiëren met een hoeveelheid materiaal of met de looptijd bij een vast debiet.\n\nBij een verstoring rekenen engineers met de verblijftijd uit welk product op dat moment passeerde, en leiden ze alleen dat deel om.',
+            'Experts discussiëren of omschakelen naar continu loont. Leveranciers wijzen op kleinere apparatuur en constantere kwaliteit; plantmanagers op opstartverliezen en de vaardigheden die nodig zijn. Het antwoord hangt af van het volume per product en het aantal wissels.\n\nTypische fout: een business case die de apparatuur telt maar niet de mengfase en het opstartverlies. Scherpe vraag: “Hoeveel kg verliezen we per opstart en per wissel, en hoeveel per jaar?”',
+          ],
+          why: [
+            'Zonder vaste batch moet je zelf bepalen welk stuk product bij welke tijd hoort. Bij een verstoring zie je dan welk deel van de stroom geraakt is en keer je alleen dat deel af.',
+            'Een business case telt wat je koopt, en dat is de apparatuur. Het verlies bij wissels en starts is verspreid over het jaar en staat op geen offerte, dus het wordt makkelijk vergeten.',
+          ],
+          simpler: [
+            'Denk aan een rivier waar iemand vervuiling in gooit. Je weet wanneer het begon, en door de stroomsnelheid weet je waar de vervuiling nu zit. Daarom sluit je alleen dat stuk water af, en niet de hele rivier.',
+            'Denk aan het kopen van een koelkast waarbij je alleen naar de prijs kijkt. Stroomverbruik en reparaties staan niet op de factuur, maar komen later wel. Een business case die alleen de apparatuur telt, maakt dezelfde fout.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een continue saplijn heeft een lijninhoud van 2.000 liter. Volgens de registraties gaat bij elke productwissel ongeveer 1,5 keer de lijninhoud naar een lagere kwaliteit: 3.000 liter per omstelling. De huidige planning heeft 8 wissels per week: 8 × 3.000 = 24.000 liter per week.\n\nDe planning stelt campagnes voor: eerst alle sinaasappel, dan appel, dan multifruit, zodat er nog maar 3 wissels per week zijn.',
-        ask: 'Hoeveel liter per week bespaart het campagneplan, en hoeveel per jaar bij 48 productieweken? Wat moet de planning daar tegenover accepteren?',
-        reveal: 'Campagnes: 3 × 3.000 = 9.000 liter per week, dus 24.000 − 9.000 = 15.000 liter per week bespaard, en 15.000 × 48 = 720.000 liter per jaar.\n\nDaar staat tegenover dat elk sap minder vaak gemaakt wordt, dus het magazijn moet meer voorraad van elk sap houden om de dagen ertussen te overbruggen, en spoedorders wachten langer op hun plek.',
-      },
       said: 'Wat engineers zeggen: “Elke smaakwissel spoelt anderhalve lijninhoud door het putje. Plan in campagnes.”',
       recall: [
         {
-          q: 'Een continue lijn heeft een lijninhoud van 1.200 liter. Elke productwissel verliest 1,5 keer de lijninhoud als mengfase. De lijn wisselt 10 keer per week van product. Hoeveel liter per week gaat er verloren aan omstellingen?',
-          number: 18000,
-          tolerance: 100,
-          unit: 'liter/week',
-          hint: 'Reken eerst het verlies van één omstelling uit: lijninhoud keer de factor.',
-          why: 'Per wissel 1.200 × 1,5 = 1.800 liter; 10 × 1.800 = 18.000 liter per week.',
+          q: 'Een continue lijn met een lijninhoud van 1.200 liter wisselt van product. Hoeveel product gaat bij zo’n wissel ongeveer naar lagere kwaliteit?',
+          why: 'Het oude product wordt weggeduwd, en waar oud en nieuw elkaar raken ontstaat een mengfase. Als vuistregel is die één tot twee keer de lijninhoud.',
+          options: [
+            'Bijna niets, want een goede wissel verliest geen product',
+            'Ongeveer een tiende van de lijninhoud, dus 120 liter',
+            'Zo’n één tot twee keer de lijninhoud: 1.200 tot 2.400 liter',
+            'Ruim vijf keer de lijninhoud, want de hele lijn moet eerst leeg',
+          ],
+          answer: 'Zo’n één tot twee keer de lijninhoud: 1.200 tot 2.400 liter',
         },
         {
           q: 'Een continue sproeidroger heeft na elke start 2,5 uur nodig om stationair te draaien en maakt intussen poeder buiten spec. Welke ingreep verlaagt dit opstartverlies het meest?',
-          options: ['De droger ’s nachts uitzetten om energie te besparen', 'Een tweede, kleinere buffertank achter de droger plaatsen', 'Langere campagnes, zodat de droger minder vaak start', 'Vaker kleinere productwissels plannen om de voorraad laag te houden'],
+          options: [
+            'De droger ’s nachts uitzetten om energie te besparen',
+            'Een tweede, kleinere buffertank achter de droger plaatsen',
+            'Langere campagnes, zodat de droger minder vaak start',
+            'Vaker kleinere productwissels plannen om de voorraad laag te houden',
+          ],
           answer: 'Langere campagnes, zodat de droger minder vaak start',
           why: 'Elke start kost ongeveer 2,5 uur poeder buiten spec, dus het aantal starts bepaalt het verlies. Een langere campagne betekent minder starts en wissels, tegen meer voorraad van elk product.',
         },
         {
           q: 'Hoe kan een continu farmaceutisch proces volgens de richtlijn ICH Q13 een batch definiëren?',
-          options: ['Als de inhoud van één vat, net zoals dat bij batchproductie gaat', 'Met de gemiddelde verblijftijd van het product in de installatie', 'Dat kan niet: een continu proces heeft volgens de richtlijn geen batches', 'Met een hoeveelheid materiaal of met looptijd bij vast debiet'],
+          options: [
+            'Als de inhoud van één vat, net zoals dat bij batchproductie gaat',
+            'Met de gemiddelde verblijftijd van het product in de installatie',
+            'Dat kan niet: een continu proces heeft volgens de richtlijn geen batches',
+            'Met een hoeveelheid materiaal of met looptijd bij vast debiet',
+          ],
           answer: 'Met een hoeveelheid materiaal of met looptijd bij vast debiet',
           why: 'ICH Q13 laat een continu proces een batch definiëren met de hoeveelheid in- of uitgaand materiaal, of met de looptijd bij een vastgelegd massadebiet, zodat partijen toch te traceren en vrij te geven zijn.',
         },
         {
           q: 'Een fabriek overweegt een nieuwe continue lijn. Voor welk van deze producten zou je die eerder bouwen dan een batchlijn?',
-          options: ['Eén melkpoeder van 30.000 ton per jaar, weinig receptwissels', 'Veertig speciale coatings van maar een paar ton per stuk per jaar', 'Een nieuw medicijn in klinische studies, in kleine partijen gemaakt', 'Seizoenssauzen waarvan het recept na een paar weken verandert'],
+          options: [
+            'Eén melkpoeder van 30.000 ton per jaar, weinig receptwissels',
+            'Veertig speciale coatings van maar een paar ton per stuk per jaar',
+            'Een nieuw medicijn in klinische studies, in kleine partijen gemaakt',
+            'Seizoenssauzen waarvan het recept na een paar weken verandert',
+          ],
           answer: 'Eén melkpoeder van 30.000 ton per jaar, weinig receptwissels',
           why: 'Groot volume en weinig wissels houden het opstart- en mengfaseverlies per ton klein, en daar verdient continu zich terug.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een fabriek kiest tussen batch en continu. Welke dingen pleiten voor continu? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Strenge traceerbaarheid per partij',
+            'Een groot volume van één product',
+            'Veel verschillende recepten in kleine volumes',
+            'Weinig productwissels',
+            'Vaak starten en stoppen',
+          ],
+          answers: ['Een groot volume van één product', 'Weinig productwissels'],
+          why: 'Continu loont bij groot volume en weinig wissels. Veel recepten en strenge partijtraceerbaarheid passen bij batch, en vaak starten en stoppen is voor een continue fabriek juist het duurste.',
+        },
+        {
+          q: 'Maak de zin af.',
+          kind: 'gap',
+          text: 'Een reeks gelijke producten vóór de volgende wissel heet een ___.',
+          accept: ['campagne'],
+          choices: ['campagne', 'batch', 'cyclus', 'recept'],
+          why: 'Een campagne is een reeks gelijke of verwante producten achter elkaar, zodat de lijn minder vaak wisselt of stopt.',
         },
       ],
       situation: {
@@ -281,10 +733,22 @@ export default {
       },
       sayIt: 'Leg een commercieel manager in 60 seconden uit waarom een continue lijn bij elke wissel en elke opstart product verliest.',
       terms: [
-        { term: 'Lijninhoud', def: 'De hoeveelheid product die op elk moment in de apparatuur zit: in leidingen, tanks en warmtewisselaars.' },
-        { term: 'Mengfase', def: 'De zone gemengd product waar het ene product het volgende raakt bij een wissel; die wordt afgewaardeerd of gaat verloren.' },
-        { term: 'Opstartverlies', def: 'Product buiten spec dat een continue installatie maakt terwijl ze na een start naar stationaire toestand toewerkt.' },
-        { term: 'Campagne', def: 'Een reeks gelijke of verwante producten vóór de volgende wissel of stop, om omstel- en opstartverlies te beperken.' },
+        {
+          term: 'Lijninhoud',
+          def: 'De hoeveelheid product die op elk moment in de apparatuur zit: in leidingen, tanks en warmtewisselaars.',
+        },
+        {
+          term: 'Mengfase',
+          def: 'De zone gemengd product waar het ene product het volgende raakt bij een wissel; die wordt afgewaardeerd of gaat verloren.',
+        },
+        {
+          term: 'Opstartverlies',
+          def: 'Product buiten spec dat een continue installatie maakt terwijl ze na een start naar stationaire toestand toewerkt.',
+        },
+        {
+          term: 'Campagne',
+          def: 'Een reeks gelijke of verwante producten vóór de volgende wissel of stop, om omstel- en opstartverlies te beperken.',
+        },
       ],
     },
     {
@@ -351,11 +815,26 @@ export default {
       },
       sayIt: 'Leg een nieuwe planner in 60 seconden uit waarom “bar” en “kuub per uur” altijd een tweede vraag nodig hebben.',
       terms: [
-        { term: 'Overdruk', def: 'Druk ten opzichte van de buitenlucht, geschreven als bar(g); wat de meeste manometers tonen.' },
-        { term: 'Absolute druk', def: 'Druk ten opzichte van volledig vacuüm, geschreven als bar(a); op zeeniveau zo’n 1 bar hoger dan de overdruk.' },
-        { term: 'Massadebiet', def: 'Kilogram per tijdseenheid: volumedebiet × dichtheid.' },
-        { term: 'Coriolismeter', def: 'Een debietmeter die direct massa meet uit de verdraaiing van een trillende buis; nauwkeurig en veel gebruikt voor dosering.' },
-        { term: 'Pt100', def: 'Een veelgebruikte, nauwkeurige temperatuursensor: een platina weerstand van 100 ohm bij 0 °C.' },
+        {
+          term: 'Overdruk',
+          def: 'Druk ten opzichte van de buitenlucht, geschreven als bar(g); wat de meeste manometers tonen.',
+        },
+        {
+          term: 'Absolute druk',
+          def: 'Druk ten opzichte van volledig vacuüm, geschreven als bar(a); op zeeniveau zo’n 1 bar hoger dan de overdruk.',
+        },
+        {
+          term: 'Massadebiet',
+          def: 'Kilogram per tijdseenheid: volumedebiet × dichtheid.',
+        },
+        {
+          term: 'Coriolismeter',
+          def: 'Een debietmeter die direct massa meet uit de verdraaiing van een trillende buis; nauwkeurig en veel gebruikt voor dosering.',
+        },
+        {
+          term: 'Pt100',
+          def: 'Een veelgebruikte, nauwkeurige temperatuursensor: een platina weerstand van 100 ohm bij 0 °C.',
+        },
       ],
     },
     {
@@ -365,7 +844,12 @@ export default {
       pre: [
         {
           q: 'Een temperatuursensor zit 30 meter stroomafwaarts van de stoomklep die een product verwarmt. Wat is het belangrijkste effect op de regeling?',
-          options: ['De sensor wijst de hele tijd een paar graden te hoog aan', 'De stoomklep slijt een flink stuk sneller dan hij normaal zou doen', 'De regelaar ziet elke verandering laat en gaat vaak overreageren', 'Niets: de afstand maakt voor de regeling niet uit'],
+          options: [
+            'De sensor wijst de hele tijd een paar graden te hoog aan',
+            'De stoomklep slijt een flink stuk sneller dan hij normaal zou doen',
+            'De regelaar ziet elke verandering laat en gaat vaak overreageren',
+            'Niets: de afstand maakt voor de regeling niet uit',
+          ],
           answer: 'De regelaar ziet elke verandering laat en gaat vaak overreageren',
           why: 'Het product heeft tijd nodig om bij de sensor te komen. Tot het er is, ziet de regelaar geen effect en blijft hij duwen, dus schiet hij door.',
         },
@@ -393,19 +877,34 @@ export default {
         },
         {
           q: '’s Nachts halveert het debiet in een leiding en verandert er verder niets. Wat gebeurt er met de dode tijd tussen klep en sensor?',
-          options: ['Hij halveert: de kring reageert ’s nachts sneller', 'Hij blijft gelijk: de leiding is niet veranderd', 'De dode tijd wordt onbelangrijk: bij langzame stroming regelt de kring makkelijker', 'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door'],
+          options: [
+            'Hij halveert: de kring reageert ’s nachts sneller',
+            'Hij blijft gelijk: de leiding is niet veranderd',
+            'De dode tijd wordt onbelangrijk: bij langzame stroming regelt de kring makkelijker',
+            'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door',
+          ],
           answer: 'Hij verdubbelt: hetzelfde leidingvolume stroomt met half debiet door',
           why: 'Dode tijd is het leidingvolume gedeeld door het debiet. Bij hetzelfde volume en half debiet verdubbelt hij, dus een kring die op de dag is afgesteld kan ’s nachts gaan pompen.',
         },
         {
           q: 'Welke kring is meestal het traagst?',
-          options: ['De debietkring op een doseerpomp voor een vloeistof', 'De drukkring op een lange persluchtleiding', 'De temperatuurkring van een groot vat met mantel', 'De stoomdrukkring voor een kleine warmtewisselaar'],
+          options: [
+            'De debietkring op een doseerpomp voor een vloeistof',
+            'De drukkring op een lange persluchtleiding',
+            'De temperatuurkring van een groot vat met mantel',
+            'De stoomdrukkring voor een kleine warmtewisselaar',
+          ],
           answer: 'De temperatuurkring van een groot vat met mantel',
           why: 'Een grote massa via een mantel opwarmen duurt minuten, dus de tijdconstante is lang. Debiet en druk reageren in seconden.',
         },
         {
           q: 'Op een rondgang zie je dat een derde van de regelkringen op het scherm in handbediening staat. Wat vraag je eerst?',
-          options: ['Waarom elke kring in hand ging: slingeren, een hangende klep, een slechte sensor', 'Of de operators extra training nodig hebben in het met de hand bedienen van kleppen', 'Of het hele besturingssysteem door een nieuwer merk vervangen kan worden', 'Of de kringen gewoon in handbediening kunnen blijven zolang niemand klaagt'],
+          options: [
+            'Waarom elke kring in hand ging: slingeren, een hangende klep, een slechte sensor',
+            'Of de operators extra training nodig hebben in het met de hand bedienen van kleppen',
+            'Of het hele besturingssysteem door een nieuwer merk vervangen kan worden',
+            'Of de kringen gewoon in handbediening kunnen blijven zolang niemand klaagt',
+          ],
           answer: 'Waarom elke kring in hand ging: slingeren, een hangende klep, een slechte sensor',
           why: 'Een kring gaat met een reden in handbediening, meestal hardware of instelling. Los je die oorzaak op, dan gaat hij terug naar automatisch en haal je de variatie bij de operators weg.',
         },
@@ -422,11 +921,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom een temperatuurkring met een sensor ver stroomafwaarts blijft slingeren.',
       terms: [
-        { term: 'Regelkring', def: 'Een grootheid meten, vergelijken met het setpoint en een klep of pomptoerental verstellen om bij te sturen, steeds opnieuw.' },
-        { term: 'Regelorgaan', def: 'Het deel van een kring dat op het proces ingrijpt: meestal een regelklep of een toerenregeling van een pomp.' },
-        { term: 'Tijdconstante', def: 'De tijd die een grootheid nodig heeft om na een stap ongeveer 63% van haar eindverandering te maken.' },
-        { term: 'Dode tijd', def: 'De vertraging voordat een meting enig effect laat zien; in een leiding het leidingvolume gedeeld door het debiet.' },
-        { term: 'Handbediening', def: 'De regelaar grijpt niet meer in; een operator zet de klep of het toerental met de hand.' },
+        {
+          term: 'Regelkring',
+          def: 'Een grootheid meten, vergelijken met het setpoint en een klep of pomptoerental verstellen om bij te sturen, steeds opnieuw.',
+        },
+        {
+          term: 'Regelorgaan',
+          def: 'Het deel van een kring dat op het proces ingrijpt: meestal een regelklep of een toerenregeling van een pomp.',
+        },
+        {
+          term: 'Tijdconstante',
+          def: 'De tijd die een grootheid nodig heeft om na een stap ongeveer 63% van haar eindverandering te maken.',
+        },
+        {
+          term: 'Dode tijd',
+          def: 'De vertraging voordat een meting enig effect laat zien; in een leiding het leidingvolume gedeeld door het debiet.',
+        },
+        {
+          term: 'Handbediening',
+          def: 'De regelaar grijpt niet meer in; een operator zet de klep of het toerental met de hand.',
+        },
       ],
     },
     {
@@ -436,7 +950,12 @@ export default {
       pre: [
         {
           q: 'Een frisdranklijn doseert siroop in water. Het waterdebiet varieert tot 10%. Wat houdt de drank het best op de juiste zoetheid?',
-          options: ['Een vast siroopdebiet, ingesteld op het gemiddelde waterdebiet', 'Een grotere siroopbuffer, zodat de dosering van de siroop zelf constant blijft', 'Operators die de siroop met de hand bijstellen vanaf het scherm', 'Een siroopdebiet dat het gemeten waterdebiet volgt'],
+          options: [
+            'Een vast siroopdebiet, ingesteld op het gemiddelde waterdebiet',
+            'Een grotere siroopbuffer, zodat de dosering van de siroop zelf constant blijft',
+            'Operators die de siroop met de hand bijstellen vanaf het scherm',
+            'Een siroopdebiet dat het gemeten waterdebiet volgt',
+          ],
           answer: 'Een siroopdebiet dat het gemeten waterdebiet volgt',
           why: 'Is het siroopsetpoint het waterdebiet maal de receptverhouding, dan blijft de mix goed wat het waterdebiet ook doet.',
         },
@@ -466,19 +985,34 @@ export default {
         },
         {
           q: 'Een reactor met mantel gebruikt cascaderegeling op de producttemperatuur. Welke kring is de binnenste?',
-          options: ['De producttemperatuurkring in de reactor zelf', 'De drukkring op de ontluchtingsleiding van de reactor', 'De manteltemperatuur- of stoomdebietkring', 'De niveaukring van de reactor en zijn voedingstank'],
+          options: [
+            'De producttemperatuurkring in de reactor zelf',
+            'De drukkring op de ontluchtingsleiding van de reactor',
+            'De manteltemperatuur- of stoomdebietkring',
+            'De niveaukring van de reactor en zijn voedingstank',
+          ],
           answer: 'De manteltemperatuur- of stoomdebietkring',
           why: 'De buitenste kring, de producttemperatuur, geeft het setpoint aan de snelle binnenste kring op de mantel of de stoom, die verstoringen als eerste opvangt.',
         },
         {
           q: 'Een operator vraagt waarom je voorwaartskoppeling toevoegt aan een kring die al terugkoppeling heeft. Wat is het belangrijkste voordeel?',
-          options: ['Ze heeft geen model van het proces nodig, dus is ze eenvoudig in te stellen', 'Ze maakt de terugkoppelkring overbodig, zodat die uit kan', 'Ze blijft werken, ook als de sensor op de verstoring uitvalt', 'Ze grijpt in op een verstoring voordat het product geraakt wordt'],
+          options: [
+            'Ze heeft geen model van het proces nodig, dus is ze eenvoudig in te stellen',
+            'Ze maakt de terugkoppelkring overbodig, zodat die uit kan',
+            'Ze blijft werken, ook als de sensor op de verstoring uitvalt',
+            'Ze grijpt in op een verstoring voordat het product geraakt wordt',
+          ],
           answer: 'Ze grijpt in op een verstoring voordat het product geraakt wordt',
           why: 'Voorwaartskoppeling meet de verstoring en corrigeert meteen; terugkoppeling wacht tot er een afwijking in het product zichtbaar is.',
         },
         {
           q: 'Een split-range-regelaar stuurt een koelklep met uitgang 0 tot 50% (open bij 0%, dicht bij 50%) en een stoomklep met uitgang 50 tot 100% (dicht bij 50%, helemaal open bij 100%). De uitgang staat op 80%. Wat gebeurt er?',
-          options: ['De koelklep is dicht en de stoomklep staat deels open', 'Beide kleppen staan tegelijk open, dus je verwarmt en koelt tegelijk', 'De koelklep staat helemaal open en de stoomklep is dicht', 'De stoomklep staat helemaal open en de koelklep deels open'],
+          options: [
+            'De koelklep is dicht en de stoomklep staat deels open',
+            'Beide kleppen staan tegelijk open, dus je verwarmt en koelt tegelijk',
+            'De koelklep staat helemaal open en de stoomklep is dicht',
+            'De stoomklep staat helemaal open en de koelklep deels open',
+          ],
           answer: 'De koelklep is dicht en de stoomklep staat deels open',
           why: 'Van 0 tot 50% beweegt alleen de koelklep; van 50 tot 100% alleen de stoomklep. Bij 80% is de koelklep dicht en staat de stoomklep deels open.',
         },
@@ -495,11 +1029,26 @@ export default {
       },
       sayIt: 'Leg een operationeel manager in 60 seconden uit wat cascade- en verhoudingsregeling doen, met van elk één voorbeeld.',
       terms: [
-        { term: 'Cascaderegeling', def: 'Twee gestapelde kringen: de buitenste geeft het setpoint aan een snellere binnenste die verstoringen als eerste opvangt.' },
-        { term: 'Verhoudingsregeling', def: 'Een debiet in vaste verhouding tot een ander houden door het gemeten debiet met een verhouding te vermenigvuldigen.' },
-        { term: 'Hoofdstroom', def: 'Bij verhoudingsregeling het hoofddebiet dat wel gemeten maar niet door deze kring geregeld wordt.' },
-        { term: 'Voorwaartskoppeling', def: 'Een verstoring meten en bijsturen voordat ze het product raakt, meestal gecombineerd met terugkoppeling.' },
-        { term: 'Split-range-regeling', def: 'Eén regelaaruitgang die twee kleppen na elkaar stuurt, bijvoorbeeld koelen bij lage en verwarmen bij hoge uitgang.' },
+        {
+          term: 'Cascaderegeling',
+          def: 'Twee gestapelde kringen: de buitenste geeft het setpoint aan een snellere binnenste die verstoringen als eerste opvangt.',
+        },
+        {
+          term: 'Verhoudingsregeling',
+          def: 'Een debiet in vaste verhouding tot een ander houden door het gemeten debiet met een verhouding te vermenigvuldigen.',
+        },
+        {
+          term: 'Hoofdstroom',
+          def: 'Bij verhoudingsregeling het hoofddebiet dat wel gemeten maar niet door deze kring geregeld wordt.',
+        },
+        {
+          term: 'Voorwaartskoppeling',
+          def: 'Een verstoring meten en bijsturen voordat ze het product raakt, meestal gecombineerd met terugkoppeling.',
+        },
+        {
+          term: 'Split-range-regeling',
+          def: 'Eén regelaaruitgang die twee kleppen na elkaar stuurt, bijvoorbeeld koelen bij lage en verwarmen bij hoge uitgang.',
+        },
       ],
     },
     {
@@ -509,7 +1058,12 @@ export default {
       pre: [
         {
           q: 'Het product van een droger mag hooguit 4,0% vocht bevatten. Betere regeling halveert de spreiding van het vocht. Waar komt het geld vandaan?',
-          options: ['Van het lagere energieverbruik van het nieuwe regelsysteem', 'Van minder operators die de droger in de gaten moeten houden', 'Van minder slijtage aan de droger, zijn ventilatoren en branders door de jaren', 'Van dichter bij 4,0% mikken, zodat meer water als product verkocht wordt'],
+          options: [
+            'Van het lagere energieverbruik van het nieuwe regelsysteem',
+            'Van minder operators die de droger in de gaten moeten houden',
+            'Van minder slijtage aan de droger, zijn ventilatoren en branders door de jaren',
+            'Van dichter bij 4,0% mikken, zodat meer water als product verkocht wordt',
+          ],
           answer: 'Van dichter bij 4,0% mikken, zodat meer water als product verkocht wordt',
           why: 'Met minder spreiding kun je dichter bij de grens mikken zonder hem te overschrijden. Het extra vocht verkoop je tegen de prijs van poeder.',
         },
@@ -539,19 +1093,34 @@ export default {
         },
         {
           q: 'Een vuller vult gemiddeld 1.015 g per zak op een etiket van 1.000 g. Waarom komt die extra 15 g per zak niet terug op het afkeurrapport van de fabriek?',
-          options: ['Een afkeurrapport telt product dat bij het reinigen verloren gaat', 'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven', 'De overvulling is herwerk en wordt op een ander rapport geboekt', 'De 15 g valt binnen de weegfout van de weegschaal, dus niemand telt hem mee'],
+          options: [
+            'Een afkeurrapport telt product dat bij het reinigen verloren gaat',
+            'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven',
+            'De overvulling is herwerk en wordt op een ander rapport geboekt',
+            'De 15 g valt binnen de weegfout van de weegschaal, dus niemand telt hem mee',
+          ],
           answer: 'De zakken zijn goed product, dus de overvulling wordt ongezien weggegeven',
           why: 'Weggeefproduct is goed product dat gratis de deur uitgaat, dus het komt nooit op een afkeurrapport. Bij 15 g per zak en 50.000 zakken per dag is dat 750 kg per dag.',
         },
         {
           q: 'Welk alarmtempo noemt de richtlijn EEMUA 191 zeer waarschijnlijk acceptabel voor één operator bij normaal bedrijf?',
-          options: ['Ongeveer één alarm per minuut', 'Ongeveer tien alarmen per minuut', 'Ongeveer één alarm per 10 minuten', 'Hooguit één alarm per hele dienst'],
+          options: [
+            'Ongeveer één alarm per minuut',
+            'Ongeveer tien alarmen per minuut',
+            'Ongeveer één alarm per 10 minuten',
+            'Hooguit één alarm per hele dienst',
+          ],
           answer: 'Ongeveer één alarm per 10 minuten',
           why: 'EEMUA 191 noemt ongeveer één alarm per 10 minuten zeer waarschijnlijk acceptabel; meer dan 10 in 10 minuten is een vloed.',
         },
         {
           q: 'Een project heeft de spreiding van het eiwitgehalte van een product gehalveerd. Een half jaar later ziet finance geen winst. Wat is de waarschijnlijkste reden?',
-          options: ['Niemand heeft het setpoint dichter naar de grens geschoven', 'Minder spreiding verlaagt het gemiddelde eiwitgehalte, en dat heft de winst op', 'Het lab meet het eiwit nu minder vaak', 'De spreiding is bij de meter gehalveerd, maar niet in het product zelf'],
+          options: [
+            'Niemand heeft het setpoint dichter naar de grens geschoven',
+            'Minder spreiding verlaagt het gemiddelde eiwitgehalte, en dat heft de winst op',
+            'Het lab meet het eiwit nu minder vaak',
+            'De spreiding is bij de meter gehalveerd, maar niet in het product zelf',
+          ],
           answer: 'Niemand heeft het setpoint dichter naar de grens geschoven',
           why: 'Minder variatie schept ruimte; het geld komt pas als het streefpunt die ruimte in schuift.',
         },
@@ -568,11 +1137,26 @@ export default {
       },
       sayIt: 'Leg een financieel manager in 60 seconden uit waarom minder variatie pas loont als het setpoint verschuift.',
       terms: [
-        { term: 'Spreiding', def: 'Hoe ver een procesgrootheid rond haar gemiddelde schommelt, vaak uitgedrukt als standaardafwijking.' },
-        { term: 'Weggegeven product', def: 'Product dat je gratis weggeeft door boven de specificatie te draaien: overvulling, extra droog, extra eiwit.' },
-        { term: 'Squeeze and shift', def: 'Eerst de spreiding verkleinen, dan het setpoint dichter naar de grens schuiven om de winst te pakken.' },
-        { term: 'Modelgebaseerde regeling', def: 'MPC: software die met een model van het proces meerdere grootheden tegelijk stuurt.' },
-        { term: 'Alarmvloed', def: 'Meer dan 10 alarmen in 10 minuten voor één operator, zodat belangrijke alarmen verdrinken (EEMUA 191).' },
+        {
+          term: 'Spreiding',
+          def: 'Hoe ver een procesgrootheid rond haar gemiddelde schommelt, vaak uitgedrukt als standaardafwijking.',
+        },
+        {
+          term: 'Weggegeven product',
+          def: 'Product dat je gratis weggeeft door boven de specificatie te draaien: overvulling, extra droog, extra eiwit.',
+        },
+        {
+          term: 'Squeeze and shift',
+          def: 'Eerst de spreiding verkleinen, dan het setpoint dichter naar de grens schuiven om de winst te pakken.',
+        },
+        {
+          term: 'Modelgebaseerde regeling',
+          def: 'MPC: software die met een model van het proces meerdere grootheden tegelijk stuurt.',
+        },
+        {
+          term: 'Alarmvloed',
+          def: 'Meer dan 10 alarmen in 10 minuten voor één operator, zodat belangrijke alarmen verdrinken (EEMUA 191).',
+        },
       ],
     },
     {
@@ -616,13 +1200,23 @@ export default {
         },
         {
           q: 'Over een week sluit de massabalans van een mengtank niet: 6% van de input mist. Wat is de juiste eerste stap?',
-          options: ['De 6% boeken als normaal procesverlies en door naar het volgende onderwerp', 'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren', 'De tank vervangen, want zo’n gat wijst op een lek in de wand van de opslagtank', 'De nachtdienst om uitleg vragen, want verliezen ontstaan meestal ’s nachts'],
+          options: [
+            'De 6% boeken als normaal procesverlies en door naar het volgende onderwerp',
+            'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren',
+            'De tank vervangen, want zo’n gat wijst op een lek in de wand van de opslagtank',
+            'De nachtdienst om uitleg vragen, want verliezen ontstaan meestal ’s nachts',
+          ],
           answer: 'De meters, de voorraadverandering en kleine stromen zoals spoelwater controleren',
           why: 'De meeste gaten komen uit meten, voorraadverschillen of vergeten stromen; pas daarna is het echt verlies.',
         },
         {
           q: 'Waarom rekenen procesengineers balansen in massa en niet in volume?',
-          options: ['Massa blijft behouden; volume verandert met temperatuur en menging', 'Massa is makkelijker en goedkoper te meten dan volume', 'Volume meten is in een procesfabriek te onnauwkeurig om bruikbaar te zijn', 'Klanten betalen per kg product, dus de boeken moeten in kg'],
+          options: [
+            'Massa blijft behouden; volume verandert met temperatuur en menging',
+            'Massa is makkelijker en goedkoper te meten dan volume',
+            'Volume meten is in een procesfabriek te onnauwkeurig om bruikbaar te zijn',
+            'Klanten betalen per kg product, dus de boeken moeten in kg',
+          ],
           answer: 'Massa blijft behouden; volume verandert met temperatuur en menging',
           why: 'Alleen massa telt gegarandeerd op; volumes kunnen krimpen of uitzetten, zoals water plus ethanol laat zien.',
         },
@@ -639,11 +1233,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit wat een massabalans is en waarom je er verliezen mee vindt.',
       terms: [
-        { term: 'Massabalans', def: 'In = uit + ophoping, voor het totaal en per component.' },
-        { term: 'Ophoping', def: 'Wat zich in de periode binnen het kader opstapelt, zoals een tank die volloopt; nul in stationaire toestand.' },
-        { term: 'Componentbalans', def: 'Een massabalans voor één stof, zoals water, suiker of droge stof.' },
-        { term: 'Tie component', def: 'Een component die er onveranderd doorheen gaat, zoals droge stof, en de andere stromen vastlegt.' },
-        { term: 'Opbrengst', def: 'Nuttige output gedeeld door input, meestal in kg per kg.' },
+        {
+          term: 'Massabalans',
+          def: 'In = uit + ophoping, voor het totaal en per component.',
+        },
+        {
+          term: 'Ophoping',
+          def: 'Wat zich in de periode binnen het kader opstapelt, zoals een tank die volloopt; nul in stationaire toestand.',
+        },
+        {
+          term: 'Componentbalans',
+          def: 'Een massabalans voor één stof, zoals water, suiker of droge stof.',
+        },
+        {
+          term: 'Tie component',
+          def: 'Een component die er onveranderd doorheen gaat, zoals droge stof, en de andere stromen vastlegt.',
+        },
+        {
+          term: 'Opbrengst',
+          def: 'Nuttige output gedeeld door input, meestal in kg per kg.',
+        },
       ],
     },
     {
@@ -653,7 +1262,12 @@ export default {
       pre: [
         {
           q: 'Wat kost meer energie: 1 kg water verwarmen van 20 naar 100 °C, of 1 kg water van 100 °C laten verdampen?',
-          options: ['Verwarmen van 20 naar 100 °C, ongeveer zeven keer zoveel', 'Allebei ongeveer evenveel energie', 'Verwarmen, omdat water moeilijk opwarmt', 'Verdampen, ongeveer zeven keer zoveel'],
+          options: [
+            'Verwarmen van 20 naar 100 °C, ongeveer zeven keer zoveel',
+            'Allebei ongeveer evenveel energie',
+            'Verwarmen, omdat water moeilijk opwarmt',
+            'Verdampen, ongeveer zeven keer zoveel',
+          ],
           answer: 'Verdampen, ongeveer zeven keer zoveel',
           why: 'Verwarmen kost ongeveer 4,2 kJ per kg per °C × 80 °C = 336 kJ; verdampen ongeveer 2.260 kJ, bijna zeven keer zoveel.',
         },
@@ -689,13 +1303,23 @@ export default {
         },
         {
           q: 'Waarom vreten drogers en indampers zoveel energie?',
-          options: ['Drogers zijn meestal slecht geïsoleerd, dus de meeste warmte lekt weg', 'Water verdampen vraagt veel latente warmte per kg', 'Poeder heeft een veel hogere soortelijke warmte dan water', 'De ventilatoren die de lucht verplaatsen gebruiken het meeste'],
+          options: [
+            'Drogers zijn meestal slecht geïsoleerd, dus de meeste warmte lekt weg',
+            'Water verdampen vraagt veel latente warmte per kg',
+            'Poeder heeft een veel hogere soortelijke warmte dan water',
+            'De ventilatoren die de lucht verplaatsen gebruiken het meeste',
+          ],
           answer: 'Water verdampen vraagt veel latente warmte per kg',
           why: 'Ongeveer 2.260 kJ per kg verdampt water, veel meer dan het opwarmen.',
         },
         {
           q: 'Een fabriek wil de verwarmingsenergie van een continue pasteur omlaag brengen. Welke maatregel bespaart meestal het meest?',
-          options: ['Het temperatuursetpoint verhogen zodat de melk sneller opwarmt', 'Het hete uitgaande product het koude ingaande laten voorwarmen', 'Een grotere pomp plaatsen zodat de melk er sneller doorheen gaat', 'Een snellere temperatuursensor zodat de stoomklep eerder reageert'],
+          options: [
+            'Het temperatuursetpoint verhogen zodat de melk sneller opwarmt',
+            'Het hete uitgaande product het koude ingaande laten voorwarmen',
+            'Een grotere pomp plaatsen zodat de melk er sneller doorheen gaat',
+            'Een snellere temperatuursensor zodat de stoomklep eerder reageert',
+          ],
           answer: 'Het hete uitgaande product het koude ingaande laten voorwarmen',
           why: 'Warmteterugwinning kan zo’n 90% van de verwarming dekken, zoals in de regeneratiesectie van een pasteur.',
         },
@@ -712,11 +1336,26 @@ export default {
       },
       sayIt: 'Leg een operationeel manager in 60 seconden uit waarom water verdampen zoveel meer energie kost dan het opwarmen.',
       terms: [
-        { term: 'Voelbare warmte', def: 'Warmte die de temperatuur verandert: massa × soortelijke warmte × temperatuurverschil.' },
-        { term: 'Soortelijke warmte', def: 'Energie om 1 kg 1 °C op te warmen, geschreven als cp; ongeveer 4,2 kJ voor water.' },
-        { term: 'Latente warmte', def: 'Warmte die de fase verandert bij gelijke temperatuur; zo’n 2.260 kJ per kg om water te verdampen.' },
-        { term: 'Warmteterugwinning', def: 'Een warme uitgaande stroom gebruiken om een koude ingaande op te warmen.' },
-        { term: 'Regeneratiesectie', def: 'Het deel van een pasteur waar het warme uitgaande product het koude ingaande product voorverwarmt.' },
+        {
+          term: 'Voelbare warmte',
+          def: 'Warmte die de temperatuur verandert: massa × soortelijke warmte × temperatuurverschil.',
+        },
+        {
+          term: 'Soortelijke warmte',
+          def: 'Energie om 1 kg 1 °C op te warmen, geschreven als cp; ongeveer 4,2 kJ voor water.',
+        },
+        {
+          term: 'Latente warmte',
+          def: 'Warmte die de fase verandert bij gelijke temperatuur; zo’n 2.260 kJ per kg om water te verdampen.',
+        },
+        {
+          term: 'Warmteterugwinning',
+          def: 'Een warme uitgaande stroom gebruiken om een koude ingaande op te warmen.',
+        },
+        {
+          term: 'Regeneratiesectie',
+          def: 'Het deel van een pasteur waar het warme uitgaande product het koude ingaande product voorverwarmt.',
+        },
       ],
     },
     {
@@ -726,7 +1365,12 @@ export default {
       pre: [
         {
           q: 'Een zuivelfabriek mengt room met 40% vet en ondermelk (skim milk) met bijna geen vet tot melk met 3% vet. Welk hulpmiddel geeft het snelst de mengverhouding?',
-          options: ['Een volumebalans in liters over de mengtank', 'Een energiebalans over de separator en de koeler', 'De verblijftijd van de room in de mengtank', 'Een vetbalans samen met een totale massabalans'],
+          options: [
+            'Een volumebalans in liters over de mengtank',
+            'Een energiebalans over de separator en de koeler',
+            'De verblijftijd van de room in de mengtank',
+            'Een vetbalans samen met een totale massabalans',
+          ],
           answer: 'Een vetbalans samen met een totale massabalans',
           why: 'Twee onbekenden, de hoeveelheid room en ondermelk, vragen twee vergelijkingen: één voor de totale massa en één voor het vet.',
         },
@@ -756,13 +1400,23 @@ export default {
         },
         {
           q: 'Een unit krijgt 5.000 kg per uur verse voeding. 8% van alles wat ze produceert is buiten spec en gaat direct terug in haar voeding. Wat klopt er in stationaire toestand voor de stroom door de unit?',
-          options: ['Hij is 5.000 kg/h: de recycle is geen nieuw materiaal', 'Hij is lager dan 5.000 kg/h: het deel buiten spec gaat eruit', 'Hij is hoger dan 5.000 kg/h: de unit neemt ook de recycle op', 'Hij is lager in de unit, omdat de recycle daar wegvalt'],
+          options: [
+            'Hij is 5.000 kg/h: de recycle is geen nieuw materiaal',
+            'Hij is lager dan 5.000 kg/h: het deel buiten spec gaat eruit',
+            'Hij is hoger dan 5.000 kg/h: de unit neemt ook de recycle op',
+            'Hij is lager in de unit, omdat de recycle daar wegvalt',
+          ],
           answer: 'Hij is hoger dan 5.000 kg/h: de unit neemt ook de recycle op',
           why: 'De unit ziet meer dan de verse voeding: voeding unit = verse voeding + recycle. Alleen in het vak rond de hele fabriek valt de recycle weg.',
         },
         {
           q: 'Een lus hergebruikt reinigingswater en tapt daar een kleine spuistroom van af. Waarom is die spuistroom nodig?',
-          options: ['Om het verlies aan reinigingswater in de lus op te vangen', 'Om het water tussen twee reinigingen af te koelen', 'Om het reinigingswater in de lus op temperatuur te houden', 'Omdat zouten en vuil zich anders elke ronde ophopen'],
+          options: [
+            'Om het verlies aan reinigingswater in de lus op te vangen',
+            'Om het water tussen twee reinigingen af te koelen',
+            'Om het reinigingswater in de lus op temperatuur te houden',
+            'Omdat zouten en vuil zich anders elke ronde ophopen',
+          ],
           answer: 'Omdat zouten en vuil zich anders elke ronde ophopen',
           why: 'Wat de lus niet kan verwijderen hoopt zich op; de spuistroom tapt zoveel af als er binnenkomt, zodat de concentratie niet blijft stijgen.',
         },
@@ -785,11 +1439,26 @@ export default {
       },
       sayIt: 'Leg een productiemanager in 60 seconden uit hoe een zuivelfabriek melk op een exact vetgehalte standaardiseert.',
       terms: [
-        { term: 'Standaardiseren', def: 'Melk of room op een exact vetgehalte brengen door room en ondermelk te scheiden en terug te mengen.' },
-        { term: 'Mengkruis', def: 'Snelle route om twee stromen te mengen: delen A = streefwaarde − B, delen B = A − streefwaarde.' },
-        { term: 'Terugvoer', def: 'Materiaal dat van verderop in het proces terug gaat naar een eerder punt, zoals herbewerkt product buiten spec.' },
-        { term: 'Spuistroom', def: 'Een kleine stroom die uit een terugvoerlus wordt afgetapt, zodat verontreinigingen zich niet onbeperkt ophopen.' },
-        { term: 'First time right', def: 'Het deel van de output dat in één keer goed is, zonder herbewerking.' },
+        {
+          term: 'Standaardiseren',
+          def: 'Melk of room op een exact vetgehalte brengen door room en ondermelk te scheiden en terug te mengen.',
+        },
+        {
+          term: 'Mengkruis',
+          def: 'Snelle route om twee stromen te mengen: delen A = streefwaarde − B, delen B = A − streefwaarde.',
+        },
+        {
+          term: 'Terugvoer',
+          def: 'Materiaal dat van verderop in het proces terug gaat naar een eerder punt, zoals herbewerkt product buiten spec.',
+        },
+        {
+          term: 'Spuistroom',
+          def: 'Een kleine stroom die uit een terugvoerlus wordt afgetapt, zodat verontreinigingen zich niet onbeperkt ophopen.',
+        },
+        {
+          term: 'First time right',
+          def: 'Het deel van de output dat in één keer goed is, zonder herbewerking.',
+        },
       ],
     },
     {
@@ -799,7 +1468,12 @@ export default {
       pre: [
         {
           q: 'Een zuivelfabriek loost afvalwater van 60 °C in het riool en verwarmt tegelijk inkomend water van 10 °C met stoom. Wat is het eerste idee van een procesengineer?',
-          options: ['Het hete afvalwater gebruiken om het inkomende water voor te warmen', 'De rioolleiding isoleren zodat de warmte er langer in blijft zitten', 'Een grotere stoomketel kopen voor het extra verwarmen', 'De temperatuur van de stoom verlagen'],
+          options: [
+            'Het hete afvalwater gebruiken om het inkomende water voor te warmen',
+            'De rioolleiding isoleren zodat de warmte er langer in blijft zitten',
+            'Een grotere stoomketel kopen voor het extra verwarmen',
+            'De temperatuur van de stoom verlagen',
+          ],
           answer: 'Het hete afvalwater gebruiken om het inkomende water voor te warmen',
           why: 'Een hete stroom die gekoeld moet worden en een koude stroom die verwarmd moet worden, op hetzelfde moment, zijn een match voor warmteterugwinning.',
         },
@@ -829,19 +1503,34 @@ export default {
         },
         {
           q: 'Een hete stroom komt een tegenstroomwisselaar binnen op 70 °C en een koude stroom met hetzelfde debiet en dezelfde soortelijke warmte op 15 °C. ΔTmin is 10 K. Wat kun je zeggen over de temperatuur waarmee de koude stroom vertrekt?',
-          options: ['Hij kan de hete inlaattemperatuur halen in een tegenstroomwisselaar', 'Hij kan tot op ΔTmin van de hete inlaattemperatuur komen', 'Hij kan ongeveer ΔTmin boven zijn eigen inlaattemperatuur stijgen', 'Hij kan boven de hete inlaattemperatuur uitkomen bij genoeg oppervlak'],
+          options: [
+            'Hij kan de hete inlaattemperatuur halen in een tegenstroomwisselaar',
+            'Hij kan tot op ΔTmin van de hete inlaattemperatuur komen',
+            'Hij kan ongeveer ΔTmin boven zijn eigen inlaattemperatuur stijgen',
+            'Hij kan boven de hete inlaattemperatuur uitkomen bij genoeg oppervlak',
+          ],
           answer: 'Hij kan tot op ΔTmin van de hete inlaattemperatuur komen',
           why: 'Bij gelijk debiet en gelijke soortelijke warmte is het verschil overal hetzelfde, dus de koude uitlaat ontmoet de hete inlaat. Hij kan tot op ΔTmin komen (70 − 10 = 60 °C), niet dichterbij.',
         },
         {
           q: 'Een team ontwerpt een warmtewisselaarnetwerk opnieuw met pinch-analyse. Welke van deze regels geldt daarbij?',
-          options: ['Kies de kleinste ΔTmin die je kunt kopen', 'Koel boven de pinch met koelwater waar het kan', 'Verwarm onder de pinch niet met stoom', 'Verwarm de stromen met de heetste stoom die er is'],
+          options: [
+            'Kies de kleinste ΔTmin die je kunt kopen',
+            'Koel boven de pinch met koelwater waar het kan',
+            'Verwarm onder de pinch niet met stoom',
+            'Verwarm de stromen met de heetste stoom die er is',
+          ],
           answer: 'Verwarm onder de pinch niet met stoom',
           why: 'Onder de pinch is al een warmteoverschot; daar met stoom verwarmen betekent betalen voor warmte die je daarna weer moet wegkoelen.',
         },
         {
           q: 'Waarom is warmteterugwinning in een batchfabriek vaak lastiger dan in een continue fabriek?',
-          options: ['Batchfabrieken draaien overal in het proces op lagere temperaturen', 'Batchfabrieken mogen geen platenwarmtewisselaars gebruiken', 'Batchstromen bevatten minder energie per kg product', 'Hete en koude stromen zijn er vaak niet op hetzelfde moment'],
+          options: [
+            'Batchfabrieken draaien overal in het proces op lagere temperaturen',
+            'Batchfabrieken mogen geen platenwarmtewisselaars gebruiken',
+            'Batchstromen bevatten minder energie per kg product',
+            'Hete en koude stromen zijn er vaak niet op hetzelfde moment',
+          ],
           answer: 'Hete en koude stromen zijn er vaak niet op hetzelfde moment',
           why: 'Warmte kan alleen overgaan tussen stromen die op hetzelfde moment lopen, tenzij je haar opslaat, bijvoorbeeld in een heetwatertank.',
         },
@@ -858,11 +1547,26 @@ export default {
       },
       sayIt: 'Leg een energiemanager in 60 seconden uit wat pinch-analyse is en wat ΔTmin betekent.',
       terms: [
-        { term: 'Specifiek energieverbruik', def: 'Energie per ton product, in kWh of GJ per ton.' },
-        { term: 'Sankey-diagram', def: 'Een diagram van energiestromen met pijlen zo breed als elke stroom, van invoer naar producten en verliezen.' },
-        { term: 'Pinch-analyse', def: 'Een methode die berekent hoeveel warmte je maximaal kunt terugwinnen tussen de hete en koude stromen van een fabriek.' },
-        { term: 'Minimaal temperatuurverschil', def: 'ΔTmin: het kleinste verschil tussen hete en koude stromen dat je in een wisselaar toestaat; een keuze tussen energie en oppervlak.' },
-        { term: 'Warmtepomp', def: 'Een machine die met elektriciteit restwarmte naar een hogere, bruikbare temperatuur tilt.' },
+        {
+          term: 'Specifiek energieverbruik',
+          def: 'Energie per ton product, in kWh of GJ per ton.',
+        },
+        {
+          term: 'Sankey-diagram',
+          def: 'Een diagram van energiestromen met pijlen zo breed als elke stroom, van invoer naar producten en verliezen.',
+        },
+        {
+          term: 'Pinch-analyse',
+          def: 'Een methode die berekent hoeveel warmte je maximaal kunt terugwinnen tussen de hete en koude stromen van een fabriek.',
+        },
+        {
+          term: 'Minimaal temperatuurverschil',
+          def: 'ΔTmin: het kleinste verschil tussen hete en koude stromen dat je in een wisselaar toestaat; een keuze tussen energie en oppervlak.',
+        },
+        {
+          term: 'Warmtepomp',
+          def: 'Een machine die met elektriciteit restwarmte naar een hogere, bruikbare temperatuur tilt.',
+        },
       ],
     },
     {
@@ -873,7 +1577,12 @@ export default {
       pre: [
         {
           q: 'De batchcyclus van een reactor: vullen 30 minuten, opwarmen 60, reageren 120, afkoelen 45, legen 15, reinigen 30. Welke besparing verhoogt de output per dag het meest?',
-          options: ['20 minuten van het reageren af, want dat is de kernstap', '20 minuten van het reinigen af, want reinigen is pure verspilling', 'Elke 20 minuten die je in de cyclus wint, levert hetzelfde op', 'Winst op opwarmen telt het zwaarst, want opwarmen kost energie'],
+          options: [
+            '20 minuten van het reageren af, want dat is de kernstap',
+            '20 minuten van het reinigen af, want reinigen is pure verspilling',
+            'Elke 20 minuten die je in de cyclus wint, levert hetzelfde op',
+            'Winst op opwarmen telt het zwaarst, want opwarmen kost energie',
+          ],
           answer: 'Elke 20 minuten die je in de cyclus wint, levert hetzelfde op',
           why: 'De output hangt af van de totale cyclustijd, hier 300 minuten; elke minuut telt even zwaar.',
         },
@@ -915,7 +1624,12 @@ export default {
         },
         {
           q: 'Wat is de beste eerste databron om verborgen capaciteit in een batchfabriek te vinden?',
-          options: ['De typeplaatjes van de vaten, met hun inhoud en drukklasse', 'Batchrapporten met de echte fasetijden over veel batches', 'De oorspronkelijke ontwerpstudie waarvoor de vaten zijn gekocht', 'De onderhoudslogboeken van de vaten, met storingen en reparaties'],
+          options: [
+            'De typeplaatjes van de vaten, met hun inhoud en drukklasse',
+            'Batchrapporten met de echte fasetijden over veel batches',
+            'De oorspronkelijke ontwerpstudie waarvoor de vaten zijn gekocht',
+            'De onderhoudslogboeken van de vaten, met storingen en reparaties',
+          ],
           answer: 'Batchrapporten met de echte fasetijden over veel batches',
           why: 'Die laten zien waar de tijd echt heen gaat en hoe ver de trage batches van de snelle af zitten.',
         },
@@ -932,11 +1646,26 @@ export default {
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom een batchfabriek vaak capaciteit verstopt heeft in wacht- en reinigingstijd.',
       terms: [
-        { term: 'Batchcyclustijd', def: 'Tijd van de ene batchstart tot de volgende op hetzelfde vat, wachten meegerekend.' },
-        { term: 'QC-vrijgave', def: 'De goedkeuring van het lab die een batch nodig heeft voordat hij door mag.' },
-        { term: 'CIP', def: 'Cleaning in place: tanks en leidingen reinigen met spoelwater en reinigingsmiddel zonder ze uit elkaar te halen.' },
-        { term: 'Bottleneck', def: 'De stap die de output van de hele fabriek beperkt: de langste tijd per batch per parallel vat.' },
-        { term: 'Fase', def: 'Eén stap van een batchrecept, zoals doseren, opwarmen of overpompen (ISA-88-term).' },
+        {
+          term: 'Batchcyclustijd',
+          def: 'Tijd van de ene batchstart tot de volgende op hetzelfde vat, wachten meegerekend.',
+        },
+        {
+          term: 'QC-vrijgave',
+          def: 'De goedkeuring van het lab die een batch nodig heeft voordat hij door mag.',
+        },
+        {
+          term: 'CIP',
+          def: 'Cleaning in place: tanks en leidingen reinigen met spoelwater en reinigingsmiddel zonder ze uit elkaar te halen.',
+        },
+        {
+          term: 'Bottleneck',
+          def: 'De stap die de output van de hele fabriek beperkt: de langste tijd per batch per parallel vat.',
+        },
+        {
+          term: 'Fase',
+          def: 'Eén stap van een batchrecept, zoals doseren, opwarmen of overpompen (ISA-88-term).',
+        },
       ],
     },
     {
@@ -980,13 +1709,23 @@ export default {
         },
         {
           q: 'Waarom kan een reactie die warmte afgeeft in het lab prima lopen en in de fabriek oververhitten?',
-          options: ['De grondstoffen voor de fabriek zijn minder zuiver dan die voor het lab', 'Het koeloppervlak per kg product daalt als het vat groter wordt', 'Thermometers in een fabriek zijn minder nauwkeurig dan die in een lab', 'Operators in de fabriek doseren meestal sneller dan labchemici'],
+          options: [
+            'De grondstoffen voor de fabriek zijn minder zuiver dan die voor het lab',
+            'Het koeloppervlak per kg product daalt als het vat groter wordt',
+            'Thermometers in een fabriek zijn minder nauwkeurig dan die in een lab',
+            'Operators in de fabriek doseren meestal sneller dan labchemici',
+          ],
           answer: 'Het koeloppervlak per kg product daalt als het vat groter wordt',
           why: 'De warmteproductie groeit met het volume, de koeling met het oppervlak; het gat wordt groter met de schaal.',
         },
         {
           q: 'In een grote tank loopt een reactie sneller dan de menging. Wat is het typische gevolg?',
-          options: ['Een snellere en schonere reactie, omdat de grondstof geconcentreerd is', 'Plaatselijk een overmaat grondstof en hete plekken, dus meer bijproducten', 'Een tragere reactie, omdat de grondstof zich over de tank verdunt', 'Minder energieverbruik, omdat de roerder langzamer kan draaien'],
+          options: [
+            'Een snellere en schonere reactie, omdat de grondstof geconcentreerd is',
+            'Plaatselijk een overmaat grondstof en hete plekken, dus meer bijproducten',
+            'Een tragere reactie, omdat de grondstof zich over de tank verdunt',
+            'Minder energieverbruik, omdat de roerder langzamer kan draaien',
+          ],
           answer: 'Plaatselijk een overmaat grondstof en hete plekken, dus meer bijproducten',
           why: 'Waar de grondstof binnenkomt, reageert die al voordat hij is verdeeld.',
         },
@@ -1003,11 +1742,26 @@ export default {
       },
       sayIt: 'Leg een commercieel manager in 60 seconden uit waarom je een labrecept niet gewoon met duizend kunt vermenigvuldigen.',
       terms: [
-        { term: 'Opschalen', def: 'Een proces van lab via proeffabriek naar productieschaal brengen.' },
-        { term: 'Proeffabriek', def: 'Een kleine productieachtige installatie om een proces te testen vóór de volle schaal; ook pilotplant genoemd.' },
-        { term: 'Oppervlak-volumeverhouding', def: 'Oppervlak per eenheid volume; die daalt naarmate apparatuur groter wordt.' },
-        { term: 'Mantel', def: 'Een dubbele wand om een vat waar koelwater of stoom doorheen stroomt.' },
-        { term: 'Exotherm', def: 'Een reactie die warmte afgeeft en gekoeld moet worden.' },
+        {
+          term: 'Opschalen',
+          def: 'Een proces van lab via proeffabriek naar productieschaal brengen.',
+        },
+        {
+          term: 'Proeffabriek',
+          def: 'Een kleine productieachtige installatie om een proces te testen vóór de volle schaal; ook pilotplant genoemd.',
+        },
+        {
+          term: 'Oppervlak-volumeverhouding',
+          def: 'Oppervlak per eenheid volume; die daalt naarmate apparatuur groter wordt.',
+        },
+        {
+          term: 'Mantel',
+          def: 'Een dubbele wand om een vat waar koelwater of stoom doorheen stroomt.',
+        },
+        {
+          term: 'Exotherm',
+          def: 'Een reactie die warmte afgeeft en gekoeld moet worden.',
+        },
       ],
     },
     {
@@ -1017,7 +1771,12 @@ export default {
       pre: [
         {
           q: 'Een mengvat maakt een gewone saus en een saus met noten. Van noten naar gewoon vraagt een lange gevalideerde reiniging; van gewoon naar noten alleen een spoeling. Hoe zet je de week op volgorde?',
-          options: ['De twee sauzen afwisselen, zodat beide voorraden gelijk blijven', 'Eerst de notensaus, de gewone saus aan het eind van de week', 'Eerst de gewone saus, daarna de notensaus in één run', 'De volgorde maakt voor de reinigingstijd niet uit'],
+          options: [
+            'De twee sauzen afwisselen, zodat beide voorraden gelijk blijven',
+            'Eerst de notensaus, de gewone saus aan het eind van de week',
+            'Eerst de gewone saus, daarna de notensaus in één run',
+            'De volgorde maakt voor de reinigingstijd niet uit',
+          ],
           answer: 'Eerst de gewone saus, daarna de notensaus in één run',
           why: 'Draai je het allergeenproduct als laatste, in één run, dan heb je maar één lange reiniging nodig, aan het eind.',
         },
@@ -1039,7 +1798,12 @@ export default {
       recall: [
         {
           q: 'Een vat kan hooguit 8 m³ per batch aan en er komt een order van 20 m³ binnen. Wat doet die order met de capaciteit van het vat?',
-          options: ['Er zijn twee batches nodig; de laatste 4 m³ gaat mee met de volgende order', 'Er zijn 2,5 batches nodig, dus de capaciteit wordt naar verhouding benut', 'Er zijn drie batches nodig, maar de laatste kost maar een deel van de cyclustijd', 'Er zijn drie batches nodig, dus het vat is voor 24 m³ capaciteit bezet'],
+          options: [
+            'Er zijn twee batches nodig; de laatste 4 m³ gaat mee met de volgende order',
+            'Er zijn 2,5 batches nodig, dus de capaciteit wordt naar verhouding benut',
+            'Er zijn drie batches nodig, maar de laatste kost maar een deel van de cyclustijd',
+            'Er zijn drie batches nodig, dus het vat is voor 24 m³ capaciteit bezet',
+          ],
           answer: 'Er zijn drie batches nodig, dus het vat is voor 24 m³ capaciteit bezet',
           why: '20 m³ vraagt drie batches van hooguit 8 m³, die samen 24 m³ hadden kunnen bevatten. Een batch kost de volle cyclus, ook als de laatste maar half vol is, dus de half lege batch verspilt capaciteit.',
         },
@@ -1053,13 +1817,23 @@ export default {
         },
         {
           q: 'Een vat maakt in één week producten in verschillende kleuren, met en zonder allergenen. Welke volgorderegel past daar het best bij?',
-          options: ['Licht vóór donker, allergeenvrij vóór allergeen', 'Eerst donkere kleuren, dan lichte, dan allergenen', 'De langste batches eerst, welk product het ook is', 'Allergeenproducten eerst, nu het vat nog schoon is'],
+          options: [
+            'Licht vóór donker, allergeenvrij vóór allergeen',
+            'Eerst donkere kleuren, dan lichte, dan allergenen',
+            'De langste batches eerst, welk product het ook is',
+            'Allergeenproducten eerst, nu het vat nog schoon is',
+          ],
           answer: 'Licht vóór donker, allergeenvrij vóór allergeen',
           why: 'Van licht naar donker, of van allergeenvrij naar allergeen, vraagt alleen een spoeling; andersom een volledige reiniging.',
         },
         {
           q: 'Een batchvat staat vaak te wachten terwijl operators de grondstoffen afwegen. Wat verandert er als je voorafwegen invoert?',
-          options: ['Het maakt de weging nauwkeuriger, zodat de batch minder vaak wordt afgekeurd', 'Het vervangt de labcontrole die een batch nodig heeft voor vrijgave', 'Het haalt de voorbereiding uit de cyclus van het vat, die korter wordt', 'Het maakt een batch mogelijk die groter is dan het werkvolume van het vat'],
+          options: [
+            'Het maakt de weging nauwkeuriger, zodat de batch minder vaak wordt afgekeurd',
+            'Het vervangt de labcontrole die een batch nodig heeft voor vrijgave',
+            'Het haalt de voorbereiding uit de cyclus van het vat, die korter wordt',
+            'Het maakt een batch mogelijk die groter is dan het werkvolume van het vat',
+          ],
           answer: 'Het haalt de voorbereiding uit de cyclus van het vat, die korter wordt',
           why: 'De grondstoffen staan klaar voordat het vat vrij is, dus het vullen duurt minuten en het vat besteedt minder tijd per batch.',
         },
@@ -1076,11 +1850,26 @@ export default {
       },
       sayIt: 'Leg een planner in 60 seconden uit waarom de volgorde van producten in een batchfabriek de capaciteit verandert.',
       terms: [
-        { term: 'Allergeenvolgorde', def: 'Allergeenvrije producten eerst en allergeenproducten als laatste draaien, gegroepeerd in één run, zodat er minder volledige reinigingen nodig zijn.' },
-        { term: 'Allergeen', def: 'Een stof die bij gevoelige mensen een reactie kan geven; de EU-regels noemen er 14 die vermeld moeten worden.' },
-        { term: 'Gantt-diagram', def: 'Een planning met één rij per vat en een balk per batch of reiniging langs een tijdlijn.' },
-        { term: 'Voorafwegen', def: 'De grondstoffen voor de volgende batch klaarzetten terwijl het vat nog bezig is met de huidige.' },
-        { term: 'Werkvolume', def: 'Het vulbereik van een vat tussen minimum (roerder onder) en maximum (ruimte voor schuim).' },
+        {
+          term: 'Allergeenvolgorde',
+          def: 'Allergeenvrije producten eerst en allergeenproducten als laatste draaien, gegroepeerd in één run, zodat er minder volledige reinigingen nodig zijn.',
+        },
+        {
+          term: 'Allergeen',
+          def: 'Een stof die bij gevoelige mensen een reactie kan geven; de EU-regels noemen er 14 die vermeld moeten worden.',
+        },
+        {
+          term: 'Gantt-diagram',
+          def: 'Een planning met één rij per vat en een balk per batch of reiniging langs een tijdlijn.',
+        },
+        {
+          term: 'Voorafwegen',
+          def: 'De grondstoffen voor de volgende batch klaarzetten terwijl het vat nog bezig is met de huidige.',
+        },
+        {
+          term: 'Werkvolume',
+          def: 'Het vulbereik van een vat tussen minimum (roerder onder) en maximum (ruimte voor schuim).',
+        },
       ],
     },
     {
@@ -1090,7 +1879,12 @@ export default {
       pre: [
         {
           q: 'Een batchfabriek heeft twee reactoren van 8 uur per batch, één filter van 3,5 uur en één droger van 4,5 uur. Het management wil een tweede droger. Hoeveel sneller maakt de fabriek dan een batch?',
-          options: ['Twee keer zo snel: één batch per 2,25 uur', 'Niet sneller: dan beperken de reactoren', 'Van één batch per 4,5 uur naar één per 4 uur', 'Van één batch per 4,5 uur naar één per 3,5 uur'],
+          options: [
+            'Twee keer zo snel: één batch per 2,25 uur',
+            'Niet sneller: dan beperken de reactoren',
+            'Van één batch per 4,5 uur naar één per 4 uur',
+            'Van één batch per 4,5 uur naar één per 3,5 uur',
+          ],
           answer: 'Van één batch per 4,5 uur naar één per 4 uur',
           why: 'Met twee drogers kost de droogstap 2,25 uur per batch, maar de twee reactoren geven één batch per 8 / 2 = 4 uur. Dat wordt de grens.',
         },
@@ -1112,7 +1906,12 @@ export default {
       recall: [
         {
           q: 'Een batchfabriek heeft een menger, twee parallel werkende reactoren en een vuller. Eén reactor doet er per batch langer over dan elke andere eenheid, dus een collega noemt de reactoren de bottleneck. Wat check je eerst?',
-          options: ['Of de reactoren de meeste storingen hebben in de batchrapporten', 'Of beide reactoren samen per batch nog langer duren dan de andere stappen', 'Of één reactor op zichzelf per batch langer duurt dan de andere stappen', 'Of de reactoren de stap met de hoogste bedrijfskosten zijn'],
+          options: [
+            'Of de reactoren de meeste storingen hebben in de batchrapporten',
+            'Of beide reactoren samen per batch nog langer duren dan de andere stappen',
+            'Of één reactor op zichzelf per batch langer duurt dan de andere stappen',
+            'Of de reactoren de stap met de hoogste bedrijfskosten zijn',
+          ],
           answer: 'Of beide reactoren samen per batch nog langer duren dan de andere stappen',
           why: 'Parallelle eenheden delen het werk: twee reactoren samen leveren een batch in de helft van de tijd van één. De bottleneck is de stap met de langste tijd per batch na het meetellen van parallelle eenheden, dus vergelijk dat getal, niet de tijd van één eenheid.',
         },
@@ -1126,13 +1925,23 @@ export default {
         },
         {
           q: 'Een manager wil weten hoeveel de fabriek echt kan halen voor een nieuwe order. Wat is de aangetoonde capaciteit?',
-          options: ['De capaciteit die op de typeplaatjes van de apparatuur staat', 'De capaciteit waarvoor de fabriek ooit oorspronkelijk ontworpen en gebouwd is', 'De capaciteit die nodig is om het verkoopplan van volgend jaar te halen', 'Het beste tempo dat de fabriek echt heeft volgehouden, zeg over een maand'],
+          options: [
+            'De capaciteit die op de typeplaatjes van de apparatuur staat',
+            'De capaciteit waarvoor de fabriek ooit oorspronkelijk ontworpen en gebouwd is',
+            'De capaciteit die nodig is om het verkoopplan van volgend jaar te halen',
+            'Het beste tempo dat de fabriek echt heeft volgehouden, zeg over een maand',
+          ],
           answer: 'Het beste tempo dat de fabriek echt heeft volgehouden, zeg over een maand',
           why: 'Aangetoonde capaciteit is in de praktijk bewezen; ontwerp- en typeplaatjescijfers zijn beloftes.',
         },
         {
           q: 'Een team heeft net de bottleneck bij de reactoren weggenomen. Wat moet het capaciteitsprofiel hun nu vertellen?',
-          options: ['Welke stap of utility nu de grens wordt, en bij welk tempo', 'Dat de fabriek nu overal op haar volle ontwerpcapaciteit draait', 'Dat de reactoren binnenkort een tweede investeringsronde nodig hebben', 'Niets meer: een fabriek heeft één bottleneck en die is nu weg'],
+          options: [
+            'Welke stap of utility nu de grens wordt, en bij welk tempo',
+            'Dat de fabriek nu overal op haar volle ontwerpcapaciteit draait',
+            'Dat de reactoren binnenkort een tweede investeringsronde nodig hebben',
+            'Niets meer: een fabriek heeft één bottleneck en die is nu weg',
+          ],
           answer: 'Welke stap of utility nu de grens wordt, en bij welk tempo',
           why: 'Is één bottleneck weg, dan bepaalt de volgende stap of utility de grens; weten welke en hoeveel vertelt je wat de oplossing echt waard is.',
         },
@@ -1149,10 +1958,22 @@ export default {
       },
       sayIt: 'Leg een directielid in 60 seconden uit waarom een debottleneckstudie begint met een capaciteitsprofiel, niet met een nieuwe machine.',
       terms: [
-        { term: 'Debottlenecken', def: 'De capaciteit van een bestaande fabriek stap voor stap verhogen door de ene grens na de andere weg te nemen.' },
-        { term: 'Capaciteitsprofiel', def: 'De capaciteit van elke stap en utility in één eenheid, naast de vraag.' },
-        { term: 'Wijzigingsbeheer', def: 'Een formele beoordeling van risico, documenten en testen voordat een gereguleerde fabriek iets wijzigt.' },
-        { term: 'Aangetoonde capaciteit', def: 'Het beste tempo dat een fabriek werkelijk heeft volgehouden, bijvoorbeeld over een maand, in tegenstelling tot de ontwerpcapaciteit.' },
+        {
+          term: 'Debottlenecken',
+          def: 'De capaciteit van een bestaande fabriek stap voor stap verhogen door de ene grens na de andere weg te nemen.',
+        },
+        {
+          term: 'Capaciteitsprofiel',
+          def: 'De capaciteit van elke stap en utility in één eenheid, naast de vraag.',
+        },
+        {
+          term: 'Wijzigingsbeheer',
+          def: 'Een formele beoordeling van risico, documenten en testen voordat een gereguleerde fabriek iets wijzigt.',
+        },
+        {
+          term: 'Aangetoonde capaciteit',
+          def: 'Het beste tempo dat een fabriek werkelijk heeft volgehouden, bijvoorbeeld over een maand, in tegenstelling tot de ontwerpcapaciteit.',
+        },
       ],
     },
   ],

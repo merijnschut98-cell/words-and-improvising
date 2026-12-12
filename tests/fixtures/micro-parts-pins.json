@@ -1829,6 +1829,30 @@
       "dependency",
       "conflict",
       "extend"
+    ],
+    "eng.process.types": [
+      "bricks",
+      "batch",
+      "continuous",
+      "residence"
+    ],
+    "eng.process.diagrams": [
+      "three",
+      "streams",
+      "asbuilt",
+      "value"
+    ],
+    "eng.process.buffers": [
+      "rules",
+      "swing",
+      "level",
+      "time"
+    ],
+    "eng.process.continuous": [
+      "choice",
+      "interface",
+      "campaign",
+      "trace"
     ]
   }
 }

@@ -8,22 +8,81 @@ export default {
       pre: [
         {
           q: 'A brewery brews in a kettle, one brew at a time. A refinery runs its distillation column (a tall tower that separates crude oil by boiling) for years without stopping. What is the main difference in how the two run?',
-          options: ['The brewery uses far more energy per litre of product', 'The refinery works without any recipe or set values', 'There is no real difference in the way the two of them run', 'The brewery works in batches; the refinery runs non-stop'],
+          options: [
+            'The brewery uses far more energy per litre of product',
+            'The refinery works without any recipe or set values',
+            'There is no real difference in the way the two of them run',
+            'The brewery works in batches; the refinery runs non-stop',
+          ],
           answer: 'The brewery works in batches; the refinery runs non-stop',
           why: 'A batch is one fixed amount processed step by step; a continuous plant has material flowing in and out all the time.',
         },
       ],
-      teach: [
-        'A process plant is built from unit operations: a small set of physical steps that come back everywhere. Pumping, heating and cooling, mixing, separating, drying and reacting. Each one is a unit operation.\n\nSeparating has many forms: filtering (through a cloth or sieve), centrifuging (spinning so heavy parts fly outward), distilling (boiling a mixture and catching the vapour) and evaporating (boiling off water to concentrate a liquid). A dairy, a chemical plant and a water works use the same blocks in a different order.',
-        'In a batch process a fixed amount goes into a vessel (a tank built for the job), is processed step by step and comes out as one lot, with one batch number.\n\nIt is flexible and easy to trace: one batch gives one record of what went in and what happened. It suits many recipes and small volumes: pharma, specialty chemicals, much of food. The downside: filling, emptying and cleaning produce nothing, and every batch comes out a little different.',
-        'In a continuous process material flows in and out non-stop. Once running, the plant sits at steady state: the same temperatures, pressures and flows at every point, hour after hour. It is efficient at high volume: refineries, paper, bulk chemicals, milk powder.\n\nStarting up and shutting down take hours and make off-spec product: product outside its specification, to be reworked or sold cheap. So these plants hate stopping. Many sites mix both: batch mixing that feeds a continuous filling line.',
-        'Residence time is how long material stays in a continuous step, on average: the volume of that step divided by the flow through it (the volume passing per hour). A 6 m³ tank with 3 m³ per hour flowing through gives 2 hours.\n\nAsk about it whenever quality depends on time: heating, holding, reacting, settling. In a continuous plant, more flow means less residence time. Push 50% more through the same tank and every litre spends a third less time in it.',
-        'Residence time is an average. In a stirred tank some liquid short-circuits from inlet to outlet in minutes, while some hangs in dead corners for hours. Where product must stay a minimum time, as in pasteurising (heating to kill germs), engineers design on the fastest part, not the average.\n\nExperts argue whether pharma should move from batch to continuous: regulators such as the American FDA encourage it, but batch records are what auditors know. A sharp question: “Which steps here are batch, which are continuous, and where do they meet?”',
+      parts: [
+        {
+          id: 'bricks',
+          title: 'The building blocks',
+          teach: [
+            'A process plant is built from unit operations: a small set of physical steps that come back everywhere. Pumping, heating and cooling, mixing, separating, drying and reacting. Each one is a unit operation.\n\nSeparating has many forms: filtering (through a cloth or sieve), centrifuging (spinning so heavy parts fly outward), distilling (boiling a mixture and catching the vapour) and evaporating (boiling off water to concentrate a liquid). A dairy, a chemical plant and a water works use the same blocks in a different order.',
+          ],
+          why: [
+            'Physics offers few ways to move, heat, mix or separate something. Every product therefore needs the same handlings, only with other materials and settings.',
+          ],
+          simpler: [
+            'Think of a toolbox with a hammer, a saw and a drill. Every job uses the same tools in a different order. A plant works like that: pumping, heating, mixing and separating come back everywhere, only the order differs.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'batch',
+          title: 'Batch: one lot at a time',
+          teach: [
+            'In a batch process a fixed amount goes into a vessel (a tank built for the job), is processed step by step and comes out as one lot, with one batch number.\n\nIt is flexible and easy to trace: one batch gives one record of what went in and what happened. It suits many recipes and small volumes: pharma, specialty chemicals, much of food. The downside: filling, emptying and cleaning produce nothing, and every batch comes out a little different.',
+          ],
+          why: [
+            'In a batch everything stays in one vessel until the job is done. What was in it is then one closed lot, and that lot can be found again.',
+          ],
+          simpler: [
+            'Think of a washing machine. You put the laundry in, the programme runs step by step, and afterwards you take everything out and get the drum ready again. Every wash is a separate lot, and in between the machine produces nothing.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'continuous',
+          title: 'Continuous: non-stop',
+          teach: [
+            'In a continuous process material flows in and out non-stop. Once running, the plant sits at steady state: the same temperatures, pressures and flows at every point, hour after hour. It is efficient at high volume: refineries, paper, bulk chemicals, milk powder.\n\nStarting up and shutting down take hours and make off-spec product: product outside its specification, to be reworked or sold cheap. So these plants hate stopping. Many sites mix both: batch mixing that feeds a continuous filling line.',
+          ],
+          why: [
+            'Large equipment has a lot of mass and heats or cools slowly. Until it settles at its fixed temperatures and pressures, the product that comes out is wrong.',
+          ],
+          simpler: [
+            'Think of the heating in a house that switches on in the morning. The radiators start cold and only after a while is it really comfortable. A plant that runs non-stop must also reach its temperature, and while that takes time the product is not right.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'residence',
+          title: 'Residence time',
+          teach: [
+            'Residence time is how long material stays in a continuous step, on average: the volume of that step divided by the flow through it (the volume passing per hour). A 6 m³ tank with 3 m³ per hour flowing through gives 2 hours.\n\nAsk about it whenever quality depends on time: heating, holding, reacting, settling. In a continuous plant, more flow means less residence time. Push 50% more through the same tank and every litre spends a third less time in it.',
+            'Residence time is an average. In a stirred tank some liquid short-circuits from inlet to outlet in minutes, while some hangs in dead corners for hours. Where product must stay a minimum time, as in pasteurising (heating to kill germs), engineers design on the fastest part, not the average.\n\nExperts argue whether pharma should move from batch to continuous: regulators such as the American FDA encourage it, but batch records are what auditors know. A sharp question: “Which steps here are batch, which are continuous, and where do they meet?”',
+          ],
+          why: [
+            'What goes into a tank each hour must come out again. The larger the tank compared with that flow, the longer a particle stays on average.',
+            'In a stirred tank every particle takes its own route. Some go almost straight to the outlet, others hang in a corner. The average therefore says nothing about the fastest particle.',
+          ],
+          simpler: [
+            'Think of a bathtub with the tap open and the plug out. If the tub is large and little water runs through, a drop stays in it for a long time. If a lot of water runs through the same tub, it is out again quickly.',
+            'Think of visitors crossing a big market hall to the exit. Some walk straight through, others stroll past the stalls. The average time in the hall is right, but whoever is fastest was long gone.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A juice plant pasteurises continuously: it heats the juice to kill germs. After heating, the juice flows through a holding tube, a pipe where it stays hot for a set time: 0.1 m³ inside, 12 m³ per hour flowing through. Residence time = 0.1 / 12 hours = 0.00833 hours = 30 seconds. The food safety plan demands at least 20 seconds at temperature.\n\nProduction wants to raise the flow to 18 m³ per hour to make more. Then the residence time becomes 0.1 / 18 hours = 20 seconds: exactly on the minimum, with no margin.\n\nAnd that is the average: in a tube the liquid in the centre flows faster than the average, so the fastest juice spends less than 20 seconds in it. That is why holding tubes are sized on the fastest particle, not the average. In a continuous plant, throughput (output per hour) and holding time are linked: more output needs a longer holding tube, not just a faster pump.',
+          },
+          ask: ['r0'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A juice plant pasteurises continuously: it heats the juice to kill germs. After heating, the juice flows through a holding tube, a pipe where it stays hot for a set time: 0.1 m³ inside, 12 m³ per hour flowing through. Residence time = 0.1 / 12 hours = 0.00833 hours = 30 seconds. The food safety plan demands at least 20 seconds at temperature.\n\nProduction wants to raise the flow to 18 m³ per hour to make more. Then the residence time becomes 0.1 / 18 hours = 20 seconds: exactly on the minimum, with no margin.\n\nAnd that is the average: in a tube the liquid in the centre flows faster than the average, so the fastest juice spends less than 20 seconds in it. That is why holding tubes are sized on the fastest particle, not the average. In a continuous plant, throughput (output per hour) and holding time are linked: more output needs a longer holding tube, not just a faster pump.',
-      },
       said: 'What engineers say: “We can push it to 18 cubes an hour (18 m³ per hour), but then we’re right on the minimum hold time. Not without a longer tube.”',
       recall: [
         {
@@ -41,15 +100,55 @@ export default {
         },
         {
           q: 'Why do continuous plants try hard to avoid stopping?',
-          options: ['Start-ups and shutdowns take hours and make off-spec product', 'After a stop the regulator must approve the plant again', 'A stop makes the product lose its traceability to a time period', 'A stop makes the raw materials for the next hour unusable'],
+          options: [
+            'Start-ups and shutdowns take hours and make off-spec product',
+            'After a stop the regulator must approve the plant again',
+            'A stop makes the product lose its traceability to a time period',
+            'A stop makes the raw materials for the next hour unusable',
+          ],
           answer: 'Start-ups and shutdowns take hours and make off-spec product',
           why: 'A continuous plant only makes good product at steady state; every stop costs hours of the way back to it, and the product made meanwhile is outside its specification.',
         },
         {
           q: 'A pharmaceutical company makes 40 different products in small volumes and must trace every lot. Which way of running fits best?',
-          options: ['Continuous, because start-up loss per tonne then stays small', 'Batch, because one batch gives one traceable record', 'Continuous, because a line that keeps running switches recipes faster', 'Batch, because a vessel runs at steady state with no cleaning time'],
+          options: [
+            'Continuous, because start-up loss per tonne then stays small',
+            'Batch, because one batch gives one traceable record',
+            'Continuous, because a line that keeps running switches recipes faster',
+            'Batch, because a vessel runs at steady state with no cleaning time',
+          ],
           answer: 'Batch, because one batch gives one traceable record',
           why: 'Batch handles many recipes and small volumes, and one batch gives one traceable record.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each unit operation with what happens.',
+          kind: 'match',
+          pairs: [
+            ['Filtering', 'Passing the mixture through a cloth or sieve'],
+            ['Centrifuging', 'Spinning fast so heavy parts fly outward'],
+            ['Distilling', 'Boiling a mixture and catching the vapour'],
+            ['Mixing', 'Bringing materials thoroughly together'],
+          ],
+          why: 'Each unit operation does one physical handling: sieving, flinging out, boiling and condensing, or bringing together.',
+        },
+        {
+          q: 'A recipe is made in a vessel. Which of these are true for a batch process? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A lot gets one batch number',
+            'Filling, emptying and cleaning produce nothing',
+            'The plant runs at steady state',
+            'It suits many recipes and small volumes',
+            'Product flows in and out non-stop',
+          ],
+          answers: [
+            'A lot gets one batch number',
+            'Filling, emptying and cleaning produce nothing',
+            'It suits many recipes and small volumes',
+          ],
+          why: 'A batch is a fixed amount with one number, flexible for many recipes, but the time between two lots produces nothing. Steady state and non-stop flow belong to continuous.',
         },
       ],
       situation: {
@@ -64,11 +163,26 @@ export default {
       },
       sayIt: 'Explain the difference between batch and continuous processing to a new colleague in 60 seconds.',
       terms: [
-        { term: 'Unit operation', def: 'A basic physical process step, such as pumping, heating, mixing, separating, drying or reacting.' },
-        { term: 'Batch process', def: 'A fixed amount processed step by step in a vessel and released as one lot.' },
-        { term: 'Continuous process', def: 'Material flows in and out non-stop and the plant runs at steady state.' },
-        { term: 'Steady state', def: 'Running condition in which temperatures, pressures and flows stay the same over time, so nothing builds up.' },
-        { term: 'Residence time', def: 'Average time material spends in a step: volume divided by flow.' },
+        {
+          term: 'Unit operation',
+          def: 'A basic physical process step, such as pumping, heating, mixing, separating, drying or reacting.',
+        },
+        {
+          term: 'Batch process',
+          def: 'A fixed amount processed step by step in a vessel and released as one lot.',
+        },
+        {
+          term: 'Continuous process',
+          def: 'Material flows in and out non-stop and the plant runs at steady state.',
+        },
+        {
+          term: 'Steady state',
+          def: 'Running condition in which temperatures, pressures and flows stay the same over time, so nothing builds up.',
+        },
+        {
+          term: 'Residence time',
+          def: 'Average time material spends in a step: volume divided by flow.',
+        },
       ],
     },
     {
@@ -78,49 +192,161 @@ export default {
       pre: [
         {
           q: 'You want to know which valves and meters sit on the stretch of pipe between a buffer tank and a filler, each with its own code. Which drawing do you ask for?',
-          options: ['The block flow diagram with the steps of the whole site', 'The stream table with the design flows per stream', 'The process flow diagram (PFD) with the main equipment and main lines', 'The P&ID, the piping and instrumentation diagram'],
+          options: [
+            'The block flow diagram with the steps of the whole site',
+            'The stream table with the design flows per stream',
+            'The process flow diagram (PFD) with the main equipment and main lines',
+            'The P&ID, the piping and instrumentation diagram',
+          ],
           answer: 'The P&ID, the piping and instrumentation diagram',
           why: 'Only the P&ID shows every pipe, valve and instrument with its code. A block flow diagram shows steps, a PFD the main equipment and a stream table numbers.',
         },
       ],
-      teach: [
-        'Process plants are described in three kinds of diagram, from coarse to fine (ISO 10628-1 sets them out).\n\nA block flow diagram shows each step as a box with the main streams between them: reception, pasteurising, filling. A process flow diagram (PFD) shows the main equipment as symbols, the main pipes, and the design temperatures and flows. A P&ID, the piping and instrumentation diagram, shows every pipe, valve and instrument. How to read its symbols is in the module Drawings and control.',
-        'A PFD usually comes with a stream table: every numbered stream with its flow, temperature, pressure and composition at design. Engineers also call it the heat and material balance.\n\nIt is the design promise of the plant. Put today’s trend next to it: if stream 4 was designed for 20,000 kg per hour and runs at 16,000, ask why. That one comparison often shows where capacity went.',
-        'Material flows roughly left to right. Product lines are drawn thick, utility lines thin. A utility is a service the process needs but does not sell, such as steam, cooling water or compressed air.\n\nEvery piece of equipment has an equipment tag: a letter for the type and a number, which often starts with the plant area, such as P-101 for a pump or E-201 for a heat exchanger. Instrument tags such as FT 201 are in Drawings and control.',
-        'As Drawings and control explains, a diagram is only true if it is “as-built”, updated after every change. Many are not: a bypass added in a night shift, a pipe removed years ago.\n\nIn food plants, look for dead legs: short side branches where product stands still. Cleaning liquid barely flows into them, so germs can grow there. They hide in old modifications. Experienced engineers walk the line with the P&ID in hand before they trust it.',
-        'A Lean consultant often draws a value stream map: steps, waiting, stock and information. A PFD shows the physics: flows, temperatures, equipment. You need both. The value stream map shows where time goes; the PFD shows what limits the flow.\n\nA typical failure: improving a step on a drawing that no longer matches the plant. A sharp question: “Is this P&ID as-built, which revision is it, and who updates it after a change?”',
+      parts: [
+        {
+          id: 'three',
+          title: 'Three kinds of diagram',
+          teach: [
+            'Process plants are described in three kinds of diagram, from coarse to fine.\n\nA block flow diagram shows each step as a box with the main streams between them: reception, pasteurising, filling. A process flow diagram (PFD) shows the main equipment as symbols, the main pipes, and the design temperatures and flows. A P&ID, the piping and instrumentation diagram, shows every pipe, valve and instrument. You recognise them by symbols and codes.',
+          ],
+          why: [
+            'A drawing cannot show everything at once. The more detail on it, the less you see of the whole. That is why each level of detail has its own diagram.',
+          ],
+          simpler: [
+            'Think of a map on your phone screen. Zoom out and you see countries. Zoom in and you see districts, and all the way in every house. Process diagrams are such maps, each at a different scale.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'streams',
+          title: 'Stream table and tags',
+          teach: [
+            'A PFD usually comes with a stream table: every numbered stream with its flow, temperature, pressure and composition at design. Engineers also call it the heat and material balance.\n\nIt is the design promise of the plant. Put today’s trend next to it: if stream 4 was designed for 20,000 kg per hour and runs at 16,000, ask why. That one comparison often shows where capacity went.',
+            'Material flows roughly left to right. Product lines are drawn thick, utility lines thin. A utility is a service the process needs but does not sell, such as steam, cooling water or compressed air.\n\nEvery piece of equipment has an equipment tag: a letter for the type and a number, which often starts with the plant area, such as P-101 for a pump or E-201 for a heat exchanger. Instruments work the same way: FT 201 is a flow meter (flow transmitter) in area 2.',
+          ],
+          why: [
+            'The stream table fixes what the designers meant before the plant runs. Later you can put what was meant next to what happens now, and see where the difference is.',
+            'A diagram follows the path of the product, so the lines run left to right. The tag gives each piece of equipment one fixed name, so a pump is the same pump on every drawing and in every report.',
+          ],
+          simpler: [
+            'Think of the train timetable. It says when each train is supposed to arrive. Compare that with what actually happens today and you see immediately where the delay is. The stream table does that for a plant.',
+            'Think of a play. The actors move across the stage from left to right, and every role has a name. Light and sound are needed but not sold. Utilities in a plant are like that, and every piece of equipment has its own name.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'asbuilt',
+          title: 'Is the drawing still true?',
+          teach: [
+            'A diagram is only true if it is “as-built”, updated after every change. Many are not: a bypass added in a night shift, a pipe removed years ago.\n\nIn food plants, look for dead legs: short side branches where product stands still. Cleaning liquid barely flows into them, so germs can grow there. They hide in old modifications. Experienced engineers walk the line with the P&ID in hand before they trust it.',
+          ],
+          why: [
+            'A change is first made in the plant and only later, when there is time, put on paper. So the drawing lags behind. In a side branch without flow the cleaning liquid does not move, so residue stays behind.',
+          ],
+          simpler: [
+            'Think of a house that was renovated while the building plan stayed in a drawer. A builder who goes by the plan knocks out a wall that is no longer there. So walk through the house before you believe the plan.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'value',
+          title: 'Value stream and PFD',
+          teach: [
+            'A Lean consultant often draws a value stream map: steps, waiting, stock and information. A PFD shows the physics: flows, temperatures, equipment. You need both. The value stream map shows where time goes; the PFD shows what limits the flow.\n\nA typical failure: improving a step on a drawing that no longer matches the plant. A sharp question: “Is this P&ID as-built, which revision is it, and who updates it after a change?”',
+          ],
+          why: [
+            'A value stream map measures time and stock along the steps, a PFD the physical limits of the equipment. The map shows where product waits, the PFD why it cannot go faster.',
+          ],
+          simpler: [
+            'Think of a journey. Your diary shows where the time goes, for example waiting at the airport. The road map shows what limits the route, such as a narrow bridge. For a good travel plan you need both.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A juice line is said to “lose capacity”. You start at the block flow diagram: tank farm, pasteuriser, buffer tank, filler. The PFD adds the detail: after the holding tube sits a divert valve that sends juice back to the balance tank (the small feed tank before the pasteuriser) whenever it is below its target temperature.\n\nThe stream table gives the design flow to the filler: 15,000 kg per hour. The trend shows the divert valve open for 5 minutes in every hour. Juice that is diverted goes round again instead of to the filler.\n\nSo the filler gets 15,000 × 55 / 60 = 13,750 kg per hour: 1,250 kg per hour less than design, without any machine being slow. The P&ID then gives you the tags of the divert valve and the temperature transmitter, so you can ask the right engineer why the temperature dips.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A juice line is said to “lose capacity”. You start at the block flow diagram: tank farm, pasteuriser, buffer tank, filler. The PFD adds the detail: after the holding tube sits a divert valve that sends juice back to the balance tank (the small feed tank before the pasteuriser) whenever it is below its target temperature.\n\nThe stream table gives the design flow to the filler: 15,000 kg per hour. The trend shows the divert valve open for 5 minutes in every hour. Juice that is diverted goes round again instead of to the filler.\n\nSo the filler gets 15,000 × 55 / 60 = 13,750 kg per hour: 1,250 kg per hour less than design, without any machine being slow. The P&ID then gives you the tags of the divert valve and the temperature transmitter, so you can ask the right engineer why the temperature dips.',
-      },
       said: 'What engineers say: “Check the stream table first. If stream 7 is ten percent under design, the PFD tells you where to look.”',
       recall: [
         {
-          q: 'A pasteuriser is designed to send 12,000 kg per hour to the filler. In every hour, its divert valve sends the product back to the balance tank for 6 minutes because the temperature dips. How many kg per hour actually reach the filler?',
-          number: 10800,
-          tolerance: 50,
-          unit: 'kg/h',
-          hint: 'Only the minutes without diverting reach the filler: work out that share of the hour first.',
-          why: 'The product reaches the filler for 54 of the 60 minutes, so 12,000 × 54 / 60 = 10,800 kg per hour.',
+          q: 'A manager wants to know which main equipment and main lines a new line gets, with design flows and temperatures, but without every valve. Which diagram fits?',
+          why: 'A PFD sits between the block flow diagram and the P&ID: main equipment, main lines and design values. The block diagram is too coarse and the P&ID too fine.',
+          options: [
+            'The block flow diagram, with the steps and the streams between them',
+            'The P&ID, with the pipes, valves and instruments',
+            'The process flow diagram (PFD), with the main equipment and the main lines',
+            'The equipment list, with the tags of the items',
+          ],
+          answer: 'The process flow diagram (PFD), with the main equipment and the main lines',
         },
         {
           q: 'What does the stream table next to a PFD give you?',
-          options: ['The tag number and type of every valve and instrument on the line', 'The design flow, temperature, pressure and composition of each stream', 'The maintenance history and spare parts of every pump in the plant', 'The order in which the operators start and stop each piece of equipment'],
+          options: [
+            'The tag number and type of every valve and instrument on the line',
+            'The design flow, temperature, pressure and composition of each stream',
+            'The maintenance history and spare parts of every pump in the plant',
+            'The order in which the operators start and stop each piece of equipment',
+          ],
           answer: 'The design flow, temperature, pressure and composition of each stream',
           why: 'The stream table is the design balance of the plant. Tags of valves and instruments are on the P&ID.',
         },
         {
           q: 'Why do hygiene engineers in a food plant dislike a dead leg?',
-          options: ['Product flows through it too fast and wears the side branch', 'It makes the flow meter just after it read too high', 'Product stands still there and cleaning hardly reaches it', 'It makes the P&ID much harder to read for new operators'],
+          options: [
+            'Product flows through it too fast and wears the side branch',
+            'It makes the flow meter just after it read too high',
+            'Product stands still there and cleaning hardly reaches it',
+            'It adds extra symbols that make the line harder to read',
+          ],
           answer: 'Product stands still there and cleaning hardly reaches it',
           why: 'In a side branch without flow, cleaning liquid barely gets in, so product residue stays and germs can grow.',
         },
         {
           q: 'Operators tell you a bypass shown on the P&ID was removed years ago. What does that mean for your analysis?',
-          options: ['The diagram is not as-built, so walk the line before you trust it', 'The bypass is probably still there, so the operators must be wrong', 'Nothing: operators often misremember changes, so the drawing wins', 'The P&ID should be thrown away and drawn again from scratch'],
+          options: [
+            'The diagram is not as-built, so walk the line before you trust it',
+            'The bypass is probably still there, so the operators must be wrong',
+            'Nothing: operators often misremember changes, so the drawing wins',
+            'The P&ID should be thrown away and drawn again from scratch',
+          ],
           answer: 'The diagram is not as-built, so walk the line before you trust it',
           why: 'If one change is missing, others may be too. Check the real plant before you base conclusions on the drawing.',
+        },
+        {
+          q: 'A Lean colleague shows a value stream map of a line where product waits a lot. What does the process flow diagram (PFD) show that the map does not?',
+          options: [
+            'How long product sits in stock between two steps',
+            'Which information passes between planning and production',
+            'Which operator performs which step on which shift',
+            'Which equipment, flows and temperatures limit the stream',
+          ],
+          answer: 'Which equipment, flows and temperatures limit the stream',
+          why: 'The value stream map shows time, waiting and stock. The physical limits, such as the flow and temperature of the equipment, are on the PFD.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You are reading a process diagram. Match each mark with what it means.',
+          kind: 'match',
+          pairs: [
+            ['A thick line', 'A product line'],
+            ['A thin line', 'A utility line'],
+            ['P-101', 'A pump'],
+            ['E-201', 'A heat exchanger'],
+          ],
+          why: 'Product lines are drawn thick, utilities thin. The letter of a tag gives the type: P for pump, E for heat exchanger.',
+        },
+        {
+          q: 'A juice line is said to lose capacity. Put the diagrams in the order you use them, from overview to detail.',
+          kind: 'order',
+          items: [
+            'Block flow diagram: which steps are in the line',
+            'Process flow diagram: where the equipment sits',
+            'Stream table: what the flow should be',
+            'P&ID: which valve and meter belong to the problem',
+          ],
+          why: 'You go from coarse to fine: first the steps, then the equipment, then the design values and only then the tags of valves and meters.',
         },
       ],
       situation: {
@@ -135,12 +361,30 @@ export default {
       },
       sayIt: 'Explain to a new colleague in 60 seconds the difference between a block flow diagram, a PFD and a P&ID, and when you use each.',
       terms: [
-        { term: 'Block flow diagram', def: 'The coarsest process diagram: each step as a box with the main streams between them.' },
-        { term: 'Process flow diagram', def: 'PFD: the main equipment as symbols, the main pipes and the design flows and temperatures.' },
-        { term: 'Stream table', def: 'Table on a PFD with the design flow, temperature, pressure and composition of every numbered stream.' },
-        { term: 'Equipment tag', def: 'The code of a piece of equipment: a type letter plus a number that often starts with the area, such as P-101 for a pump.' },
-        { term: 'Utility', def: 'A service the process needs but does not sell, such as steam, cooling water or compressed air.' },
-        { term: 'Dead leg', def: 'A short side branch of a pipe where product stands still and cleaning hardly reaches.' },
+        {
+          term: 'Block flow diagram',
+          def: 'The coarsest process diagram: each step as a box with the main streams between them.',
+        },
+        {
+          term: 'Process flow diagram',
+          def: 'PFD: the main equipment as symbols, the main pipes and the design flows and temperatures.',
+        },
+        {
+          term: 'Stream table',
+          def: 'Table on a PFD with the design flow, temperature, pressure and composition of every numbered stream.',
+        },
+        {
+          term: 'Equipment tag',
+          def: 'The code of a piece of equipment: a type letter plus a number that often starts with the area, such as P-101 for a pump.',
+        },
+        {
+          term: 'Utility',
+          def: 'A service the process needs but does not sell, such as steam, cooling water or compressed air.',
+        },
+        {
+          term: 'Dead leg',
+          def: 'A short side branch of a pipe where product stands still and cleaning hardly reaches.',
+        },
       ],
     },
     {
@@ -155,46 +399,142 @@ export default {
           why: 'On average the mixer supplies 6 m³ / 2 hours = 3 m³ per hour. Draw more and the tank loses volume every cycle.',
         },
       ],
-      teach: [
-        'Many plants mix batch and continuous steps. A batch mixer delivers in lumps; a continuous filler or dryer wants a steady stream. A buffer tank, also called a surge tank, sits in between and absorbs the difference.\n\nTwo rules. On average the batch side must supply at least what the continuous side draws: batch volume / cycle time. And the tank must hold the swing within one cycle, plus margin for a batch that is late.',
-        'The swing is what the level does within one cycle. Suppose a batch of 6 m³ is pumped in over 15 minutes while the filler draws 4 m³ per hour. In those 15 minutes 6 m³ comes in and 1 m³ goes out: the level rises by 5 m³. Then it falls again until the next batch.\n\nOnly the usable volume counts: the part between the minimum level, below which the pump would suck air, and the maximum level, which leaves room for foam.',
-        'The level controller on a buffer tank should not hold the level tight. If it does, every lump from the batch side passes straight through to the outflow, and the filler gets the jolts the tank was meant to absorb.\n\nAveraging level control does the opposite: it lets the level swing between two limits and changes the outflow only slowly. Control engineers call this the tank’s real job, surge attenuation: damping the swings.',
-        'A buffer is also time. Usable volume divided by the draw tells you how long the continuous side can keep running if the batch side stops: 12 m³ usable at 4 m³ per hour gives 3 hours.\n\nBut product may not stand forever. Many food plants set a hold time limit: the longest time product may wait before it must be used, cooled again or treated again. The site’s food safety plan sets that number. A bigger tank also means more product to clean out at the end.',
-        'Experts argue about buffers. Lean says stock hides problems: fix the late batches instead of buying a bigger tank. Process engineers answer that some variation is built in, because a batch arrives in one lump, and a buffer is the cheapest way to absorb it.\n\nBoth are right in part: size the buffer for the built-in swing, and fix the delays. A sharp question: “If the next batch is an hour late, how long does the filler keep running?”',
+      parts: [
+        {
+          id: 'rules',
+          title: 'Two rules for the buffer',
+          teach: [
+            'Many plants mix batch and continuous steps. A batch mixer delivers in lumps; a continuous filler or dryer wants a steady stream. A buffer tank, also called a surge tank, sits in between and absorbs the difference.\n\nTwo rules. On average the batch side must supply at least what the continuous side draws: batch volume / cycle time. And the tank must hold the swing within one cycle, plus margin for a batch that is late.',
+          ],
+          why: [
+            'A batch mixer delivers in lumps, a filler wants an even flow. Only if on average as much goes in as goes out does an intermediate tank stay at level, and then it absorbs the lumps.',
+          ],
+          simpler: [
+            'Think of a rain barrel between the gutter and the watering can. It rains in showers, but you want to water your plants evenly. That only works if over a longer time as much water goes into the barrel as you take out.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'swing',
+          title: 'The swing',
+          teach: [
+            'The swing is what the level does within one cycle. Suppose a batch of 6 m³ is pumped in over 15 minutes while the filler draws 4 m³ per hour. In those 15 minutes 6 m³ comes in and 1 m³ goes out: the level rises by 5 m³. Then it falls again until the next batch.\n\nOnly the usable volume counts: the part between the minimum level, below which the pump would suck air, and the maximum level, which leaves room for foam.',
+          ],
+          why: [
+            'During the transfer far more goes in than out, so the level rises. After that product only goes out, so it falls. The tank must follow both movements within its limits.',
+          ],
+          simpler: [
+            'Think of a cup of coffee. You do not pour it to the brim, because it would spill, and you do not drink the last drop, because that is where the dregs are. Only what sits between those limits is usable.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'level',
+          title: 'Level control that smooths',
+          teach: [
+            'The level controller on a buffer tank should not hold the level tight. If it does, every lump from the batch side passes straight through to the outflow, and the filler gets the jolts the tank was meant to absorb.\n\nAveraging level control does the opposite: it lets the level swing between two limits and changes the outflow only slowly. Control engineers call this the tank’s real job, surge attenuation: damping the swings.',
+          ],
+          why: [
+            'A controller that holds the level tight adjusts the outflow to every wave from the mixer. So it passes the wave on to the filler. If you let the level move, the tank takes the wave up.',
+          ],
+          simpler: [
+            'Think of the shock absorber of a car. A pothole makes the wheel move up and down a lot, but the passengers feel little of it. The buffer tank is a shock absorber for the flow: the wave stays in the tank and does not pass on.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'time',
+          title: 'A buffer is also waiting time',
+          teach: [
+            'A buffer is also time. Usable volume divided by the draw tells you how long the continuous side can keep running if the batch side stops: 12 m³ usable at 4 m³ per hour gives 3 hours.\n\nBut product may not stand forever. Many food plants set a hold time limit: the longest time product may wait before it must be used, cooled again or treated again. The site’s food safety plan sets that number. A bigger tank also means more product to clean out at the end.',
+            'Experts argue about buffers. Lean says stock hides problems: fix the late batches instead of buying a bigger tank. Process engineers answer that some variation is built in, because a batch arrives in one lump, and a buffer is the cheapest way to absorb it.\n\nBoth are right in part: size the buffer for the built-in swing, and fix the delays. A sharp question: “If the next batch is an hour late, how long does the filler keep running?”',
+          ],
+          why: [
+            'Product waiting in a tank ages, and when still, germs can grow. The larger the tank compared with the draw, the longer the average product stands there.',
+            'A late batch is a shift in time. A buffer absorbs it by sacrificing stock, fixing the delay itself removes the cause. Both cost something, in a different place.',
+          ],
+          simpler: [
+            'Think of a dairy shelf in a supermarket with a best-before date. If there is a lot of stock, a carton stays on the shelf longer before it is sold. Product in a large tank is the same: it waits longer.',
+            'Think of a waiting room at the doctor’s. A spacious waiting room absorbs the busy hour, but does not fix that the doctor keeps starting late. A buffer and fixing the delay each do their part.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A sauce mixer makes 6 m³ every 90 minutes and pumps it into a buffer tank in 15 minutes. A continuous filler draws a steady 4 m³ per hour. Average supply: 6 divided by 1.5 hours is 4 m³ per hour, exactly the draw.\n\nDuring the 15-minute transfer, 6 m³ comes in and 1 m³ goes out, so the level rises by 5 m³. In the remaining 75 minutes the filler draws those 5 m³ back out. The tank has 7 m³ of usable volume.',
+            ask: 'Is 7 m³ enough for the swing plus one batch arriving an hour late? And what does it mean that supply equals the draw exactly?',
+            reveal: 'No. A one-hour delay costs 4 m³ of draw, so the tank needs 5 + 4 = 9 m³ of usable volume, above the minimum level.\n\nBecause supply equals the draw, a late batch can never be caught up: after a delay the tank stays lower for good. The mixer needs spare capacity, for example a shorter cycle.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A sauce mixer makes 6 m³ every 90 minutes and pumps it into a buffer tank in 15 minutes. A continuous filler draws a steady 4 m³ per hour. Average supply: 6 / 1.5 = 4 m³ per hour, exactly the draw.\n\nSwing per cycle: during the 15-minute transfer, 6 m³ comes in and 4 × 0.25 = 1 m³ goes out, so the level rises by 5 m³. In the remaining 75 minutes the filler draws those 5 m³ back out.',
-        ask: 'How much usable volume does the tank need to cover the swing plus one batch arriving an hour late? And what does it mean that supply equals the draw exactly?',
-        reveal: 'A one-hour delay costs 4 m³ of draw, so the tank needs 5 + 4 = 9 m³ of usable volume, above the minimum level.\n\nBecause supply equals the draw, a late batch can never be caught up: after a delay the tank stays lower for good. The mixer needs spare capacity, for example an 80-minute cycle, which gives 6 / 1.33 = 4.5 m³ per hour.',
-      },
       said: 'What engineers say: “Don’t tune that level loop tight. The tank is there to swing; let it.”',
       recall: [
         {
-          q: 'A batch reactor delivers 10 m³ every 2 hours into a buffer tank. What is the highest steady draw by the continuous dryer after it, in m³ per hour, that keeps the tank from slowly running empty?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'm³/h',
-          hint: 'Average supply per hour is the batch volume divided by the cycle time.',
-          why: 'Average supply = 10 m³ / 2 hours = 5 m³ per hour; a higher draw empties the tank over time.',
+          q: 'A plant sees that the continuous filler draws more on average than the batch mixer delivers. Someone proposes making the buffer tank bigger. What do you say?',
+          why: 'A tank absorbs swings, not a structural shortfall. If the filler draws more on average than comes in, even a bigger tank eventually runs empty.',
+          options: [
+            'That helps for good: a big tank absorbs any difference between supply and draw',
+            'That helps for a while: on average the supply must at least match the draw',
+            'That does not help: a buffer tank does nothing about a difference in rate',
+            'That helps if the tank also gets a faster pump on the supply side',
+          ],
+          answer: 'That helps for a while: on average the supply must at least match the draw',
         },
         {
           q: 'A buffer tank holds 14 m³ right now, but below 2 m³ the pump would suck air. A filler draws 3 m³ per hour. Which volume do you divide by the draw to know how long the filler keeps running if the batch side stops?',
-          options: ['The 14 m³ in the tank right now', 'The 12 m³ above the minimum level', 'The 2 m³ below the minimum level', 'The full size of the tank up to the maximum level'],
+          options: [
+            'The 14 m³ in the tank right now',
+            'The 12 m³ above the minimum level',
+            'The 2 m³ below the minimum level',
+            'The full size of the tank up to the maximum level',
+          ],
           answer: 'The 12 m³ above the minimum level',
           why: 'Only the volume above the minimum level counts: 14 − 2 = 12 m³. Divided by the draw of 3 m³ per hour that gives 4 hours.',
         },
         {
           q: 'Why does a buffer tank between a batch mixer and a filler get averaging level control instead of tight level control?',
-          options: ['Averaging control keeps the level exactly on its setpoint all the time', 'Tight control would need a much more expensive level sensor', 'Tight control passes every lump from the mixer straight on to the filler', 'Averaging control lets the tank run empty between batches without alarms'],
+          options: [
+            'Averaging control keeps the level exactly on its setpoint all the time',
+            'Tight control would need a much more expensive level sensor',
+            'Tight control passes every lump from the mixer straight on to the filler',
+            'Averaging control lets the tank run empty between batches without alarms',
+          ],
           answer: 'Tight control passes every lump from the mixer straight on to the filler',
           why: 'The tank exists to absorb the swings. Letting the level move and changing the outflow slowly keeps the filler steady.',
         },
         {
           q: 'A plant wants to double the size of a buffer tank for a pasteurised product “for safety”. What is the main downside to raise?',
-          options: ['The product may wait past its hold time limit, and more must be cleaned out', 'The filler after it gets a less steady flow of product, because a big tank smooths worse', 'The filler can run for a shorter time when the batch side fails than with the smaller tank', 'The usable volume gets smaller, because the pump’s minimum level grows with the tank'],
+          options: [
+            'The product may wait past its hold time limit, and more must be cleaned out',
+            'The filler after it gets a less steady flow of product, because a big tank smooths worse',
+            'The filler can run for a shorter time when the batch side fails than with the smaller tank',
+            'The usable volume gets smaller, because the pump’s minimum level grows with the tank',
+          ],
           answer: 'The product may wait past its hold time limit, and more must be cleaned out',
           why: 'A buffer is also waiting time: product ages, may exceed the hold time limit in the food safety plan, and more product sits in the tank at cleaning time.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term with what it means.',
+          kind: 'match',
+          pairs: [
+            ['Swing', 'What the level does within one cycle'],
+            ['Usable volume', 'The part between minimum and maximum level'],
+            ['Minimum level', 'Below it the pump sucks air'],
+            ['Maximum level', 'Leaves room for foam'],
+          ],
+          why: 'The swing is the movement of the level, the usable volume the room between two limits: at the bottom for the pump, at the top for foam.',
+        },
+        {
+          q: 'You are sizing a buffer tank. Put the steps in order.',
+          kind: 'order',
+          items: [
+            'Check that the supply meets the draw on average',
+            'Work out the swing within one cycle',
+            'Add margin for a batch that arrives late',
+            'Check that the product does not wait longer than the hold time limit',
+          ],
+          why: 'First the supply must be enough on average, then the swing and margin are added, and finally you check that a bigger tank does not keep the product waiting too long.',
         },
       ],
       situation: {
@@ -209,10 +549,22 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds how you size a buffer tank between a batch mixer and a continuous filler.',
       terms: [
-        { term: 'Buffer tank', def: 'A tank between two steps that absorbs differences in flow, for example between a batch mixer and a continuous filler.' },
-        { term: 'Usable volume', def: 'The part of a tank between the minimum level, where the pump would suck air, and the maximum level.' },
-        { term: 'Averaging level control', def: 'Level control that lets the level swing between limits and changes the outflow slowly, to damp the swings.' },
-        { term: 'Hold time limit', def: 'The longest time a product may wait in a tank before it must be used or treated again, set in the food safety plan.' },
+        {
+          term: 'Buffer tank',
+          def: 'A tank between two steps that absorbs differences in flow, for example between a batch mixer and a continuous filler.',
+        },
+        {
+          term: 'Usable volume',
+          def: 'The part of a tank between the minimum level, where the pump would suck air, and the maximum level.',
+        },
+        {
+          term: 'Averaging level control',
+          def: 'Level control that lets the level swing between limits and changes the outflow slowly, to damp the swings.',
+        },
+        {
+          term: 'Hold time limit',
+          def: 'The longest time a product may wait in a tank before it must be used or treated again, set in the food safety plan.',
+        },
       ],
     },
     {
@@ -222,51 +574,151 @@ export default {
       pre: [
         {
           q: 'A continuous juice line holds 2,000 litres of product between the mixer and the filler. At each change to another juice, part of that product is mixed with the next one. Where does the cost of a changeover mainly come from?',
-          options: ['The mixed product that must be downgraded or thrown away', 'The time the operators need to change the labels on the filler', 'Extra wear on the pumps and valves during the change', 'The energy needed to keep the line at temperature during the change'],
+          options: [
+            'The mixed product that must be downgraded or thrown away',
+            'The time the operators need to change the labels on the filler',
+            'Extra wear on the pumps and valves during the change',
+            'The energy needed to keep the line at temperature during the change',
+          ],
           answer: 'The mixed product that must be downgraded or thrown away',
           why: 'In a continuous line the product inside the equipment gets mixed with the next product at a change; that mixed part is lost or sold cheaply.',
         },
       ],
-      teach: [
-        'Batch or continuous is a choice with numbers behind it. Continuous suits high volume, few products and steady quality. Batch suits many recipes, small volumes and strict lot tracing.\n\nOne key number is the hold-up: the amount of product inside the equipment at any moment, in pipes, tanks and heat exchangers. A large hold-up means a lot of product at risk at every start, stop or change. Process intensification, building smaller continuous equipment, is partly about cutting it.',
-        'At a product change on a continuous line, the old product is pushed out by water or by the next product. Where they meet, you get a product interface: a zone of mixed product that is neither one nor the other. It goes to a lower grade, to animal feed or to waste.\n\nAs a rule of thumb the interface is often one to two times the hold-up, depending on pipe length and flow; the plant’s own records give the real figure.',
-        'Start-ups cost too. A dryer or evaporator can take hours to reach steady state, and what it makes meanwhile is off-spec. That start-up loss is often bigger than the loss of a whole batch.\n\nSo continuous plants group products into a campaign: a run of the same or similar products before the next change or stop. Longer campaigns mean fewer losses, but more stock of each product. The module Capacity and flow covers that trade-off as batch size.',
-        'Tracing works differently too. A batch has one number. In a continuous line a lot is often defined by time: everything made between 08:00 and 12:00, say. The pharma guideline ICH Q13 (2022) lets a continuous process define a batch by a quantity of material or by run time at a set flow rate.\n\nIf a disturbance occurs, engineers use the residence time to work out which product passed through at that moment and divert only that part.',
-        'Experts argue whether converting to continuous pays. Suppliers point to smaller equipment and steadier quality; plant managers point to start-up losses and the skills needed. The answer depends on volume per product and the number of changes.\n\nA typical failure: a business case that counts the equipment but not the interface and start-up losses. A sharp question: “How many kg do we lose per start-up and per changeover, and how many per year?”',
+      parts: [
+        {
+          id: 'choice',
+          title: 'Choosing batch or continuous',
+          teach: [
+            'Batch or continuous is a choice with numbers behind it. Continuous suits high volume, few products and steady quality. Batch suits many recipes, small volumes and strict lot tracing.\n\nOne key number is the hold-up: the amount of product inside the equipment at any moment, in pipes, tanks and heat exchangers. A large hold-up means a lot of product at risk at every start, stop or change. Process intensification, building smaller continuous equipment, is partly about cutting it.',
+          ],
+          why: [
+            'A continuous plant pays at every start, stop or change for the product sitting in the equipment. The fewer the changes and the smaller the hold-up, the smaller that loss. That is why continuous suits few products.',
+          ],
+          simpler: [
+            'Think of a garden hose full of water. If you close the tap and want something else to run through, the hose is still full of the old. The longer and thicker the hose, the more is left in it and the more is lost at a change.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'interface',
+          title: 'The mixed zone at a change',
+          teach: [
+            'At a product change on a continuous line, the old product is pushed out by water or by the next product. Where they meet, you get a product interface: a zone of mixed product that is neither one nor the other. It goes to a lower grade, to animal feed or to waste.\n\nAs a rule of thumb the interface is often one to two times the hold-up, depending on pipe length and flow; the plant’s own records give the real figure.',
+          ],
+          why: [
+            'The product in the line moves as one column. Where the new product meets the old, they mix through the flow itself. That zone is neither the one nor the other.',
+          ],
+          simpler: [
+            'Think of a paint roller that was yellow and now has to paint blue. The strokes at the start come out green, because yellow and blue run together. Only after a while does the roller paint pure blue. That green zone is the mixed zone.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'campaign',
+          title: 'Start-ups and campaigns',
+          teach: [
+            'Starting up costs too. A dryer or evaporator can take hours to reach steady state, and what it makes meanwhile is off-spec. That start-up loss is often bigger than the loss of a whole batch.\n\nSo continuous plants group products into a campaign: a run of the same or similar products before the next change or stop. Longer campaigns mean fewer losses, but more stock of each product.',
+          ],
+          why: [
+            'A dryer or evaporator has a lot of metal and contents that must first reach temperature. Only then is the product right. Every start therefore costs a fixed run-up, and fewer starts means less run-up.',
+          ],
+          simpler: [
+            'Think of a baker’s oven. Heating up takes time and energy, and the loaves at the start are not good. If you bake everything in the same session, you do not pay the run-up again and again. If you keep switching the oven on and off, you do.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A continuous juice line has a hold-up of 2,000 litres. Records show that each product change sends about 1.5 times the hold-up to a lower grade: 3,000 litres per changeover. The current schedule has 8 changes a week: 24,000 litres a week in all.\n\nPlanning proposes campaigns: all orange first, then apple, then multifruit, so only 3 changes a week.',
+            ask: 'Where does the campaign plan win, and what does planning have to accept in return?',
+            reveal: 'The win is in fewer changes: 3 × 3,000 = 9,000 litres a week are still lost instead of 24,000. That is 15,000 litres a week less, and at 48 production weeks 720,000 litres a year.\n\nIn return, each juice is made less often, so the warehouse must hold more stock of each to cover the days in between, and urgent orders wait longer for their slot.',
+          },
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'trace',
+          title: 'Tracing and the business case',
+          teach: [
+            'Tracing works differently too. A batch has one number. In a continuous line a lot is often defined by time: everything made between 08:00 and 12:00, say. The pharma guideline ICH Q13 (2022) lets a continuous process define a batch by a quantity of material or by run time at a set flow rate.\n\nIf a disturbance occurs, engineers use the residence time to work out which product passed through at that moment and divert only that part.',
+            'Experts argue whether converting to continuous pays. Suppliers point to smaller equipment and steadier quality; plant managers point to start-up losses and the skills needed. The answer depends on volume per product and the number of changes.\n\nA typical failure: a business case that counts the equipment but not the interface and start-up losses. A sharp question: “How many kg do we lose per start-up and per changeover, and how many per year?”',
+          ],
+          why: [
+            'Without a fixed batch you must define yourself which piece of product belongs to which time. After a disturbance you then see which part of the flow was hit and divert only that part.',
+            'A business case counts what you buy, and that is the equipment. The loss at changes and starts is spread over the year and appears on no quote, so it is easily forgotten.',
+          ],
+          simpler: [
+            'Think of a river into which someone dumps pollution. You know when it began, and from the flow speed you know where the pollution is now. So you close off only that stretch of water, not the whole river.',
+            'Think of buying a fridge by looking only at the price. Electricity use and repairs are not on the invoice, but they do come later. A business case that counts only the equipment makes the same mistake.',
+          ],
+          ask: ['r2'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A continuous juice line has a hold-up of 2,000 litres. Records show that each product change sends about 1.5 times the hold-up to a lower grade: 3,000 litres per changeover. The current schedule has 8 changes a week: 8 × 3,000 = 24,000 litres a week.\n\nPlanning proposes campaigns: all orange first, then apple, then multifruit, so only 3 changes a week.',
-        ask: 'How many litres a week does the campaign plan save, and how many per year at 48 production weeks? What does planning have to accept in return?',
-        reveal: 'Campaigns: 3 × 3,000 = 9,000 litres a week, so 24,000 − 9,000 = 15,000 litres saved a week, and 15,000 × 48 = 720,000 litres a year.\n\nIn return, each juice is made less often, so the warehouse must hold more stock of each to cover the days in between, and urgent orders wait longer for their slot.',
-      },
       said: 'What engineers say: “Every flavour change pushes one and a half hold-ups down the drain. Plan in campaigns.”',
       recall: [
         {
-          q: 'A continuous line has a hold-up of 1,200 litres. Each product change loses 1.5 times the hold-up as mixed product. The line changes product 10 times a week. How many litres a week are lost to changeovers?',
-          number: 18000,
-          tolerance: 100,
-          unit: 'litres/week',
-          hint: 'Work out the loss of one changeover first: hold-up times the factor.',
-          why: 'Per change 1,200 × 1.5 = 1,800 litres; 10 × 1,800 = 18,000 litres a week.',
+          q: 'A continuous line with a hold-up of 1,200 litres changes product. About how much product goes to a lower grade at such a change?',
+          why: 'The old product is pushed out, and where old and new meet a mixed zone forms. As a rule of thumb it is one to two times the hold-up.',
+          options: [
+            'Almost nothing, because a good changeover loses no product',
+            'About a tenth of the hold-up, so 120 litres',
+            'Roughly one to two times the hold-up: 1,200 to 2,400 litres',
+            'More than five times the hold-up, because everything must be flushed out first',
+          ],
+          answer: 'Roughly one to two times the hold-up: 1,200 to 2,400 litres',
         },
         {
           q: 'A continuous spray dryer needs 2.5 hours after each start to reach steady state, and makes off-spec powder meanwhile. Which change cuts these start-up losses most?',
-          options: ['Switching the dryer off at night to save energy', 'Adding a second, smaller buffer tank after the dryer', 'Longer campaigns, so the dryer starts less often', 'Planning more, smaller product changes to keep stocks low'],
+          options: [
+            'Switching the dryer off at night to save energy',
+            'Adding a second, smaller buffer tank after the dryer',
+            'Longer campaigns, so the dryer starts less often',
+            'Planning more, smaller product changes to keep stocks low',
+          ],
           answer: 'Longer campaigns, so the dryer starts less often',
           why: 'Every start costs about 2.5 hours of off-spec powder, so the number of starts drives the loss. A longer campaign means fewer starts and changes, at the price of more stock of each product.',
         },
         {
           q: 'How can a continuous pharma process define a batch, according to the guideline ICH Q13?',
-          options: ['As the contents of one vessel, just as in batch production', 'By the average residence time of the product in the plant', 'It cannot: under the guideline a continuous process has no batches', 'By a quantity of material or by run time at a set flow'],
+          options: [
+            'As the contents of one vessel, just as in batch production',
+            'By the average residence time of the product in the plant',
+            'It cannot: under the guideline a continuous process has no batches',
+            'By a quantity of material or by run time at a set flow',
+          ],
           answer: 'By a quantity of material or by run time at a set flow',
           why: 'ICH Q13 lets a continuous process define a batch by the quantity of input or output, or by run time at a defined mass flow, so lots can still be traced and released.',
         },
         {
           q: 'A plant is considering a new continuous line. For which of these products would you build one rather than a batch line?',
-          options: ['One milk powder at 30,000 tonnes a year, few recipe changes', 'Forty specialty coatings of just a few tonnes per product a year', 'A new drug in clinical trials, made in small lots for testing', 'Seasonal sauces whose recipe changes after a few weeks'],
+          options: [
+            'One milk powder at 30,000 tonnes a year, few recipe changes',
+            'Forty specialty coatings of just a few tonnes per product a year',
+            'A new drug in clinical trials, made in small lots for testing',
+            'Seasonal sauces whose recipe changes after a few weeks',
+          ],
           answer: 'One milk powder at 30,000 tonnes a year, few recipe changes',
           why: 'High volume and few changes keep start-up and interface losses small per tonne, which is where continuous pays.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A plant chooses between batch and continuous. Which of these favour continuous? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Strict traceability per lot',
+            'A large volume of one product',
+            'Many different recipes in small volumes',
+            'Few product changes',
+            'Starting and stopping often',
+          ],
+          answers: ['A large volume of one product', 'Few product changes'],
+          why: 'Continuous pays at high volume and few changes. Many recipes and strict lot traceability favour batch, and starting and stopping often is exactly what a continuous plant pays most for.',
+        },
+        {
+          q: 'Complete the sentence.',
+          kind: 'gap',
+          text: 'A run of the same products before the next change is called a ___.',
+          accept: ['campaign'],
+          choices: ['campaign', 'batch', 'cycle', 'recipe'],
+          why: 'A campaign is a run of the same or similar products one after another, so the line changes or stops less often.',
         },
       ],
       situation: {
@@ -281,10 +733,22 @@ export default {
       },
       sayIt: 'Explain to a commercial manager in 60 seconds why a continuous line loses product at every changeover and start-up.',
       terms: [
-        { term: 'Hold-up', def: 'The amount of product inside the equipment at any moment: in pipes, tanks and heat exchangers.' },
-        { term: 'Product interface', def: 'The zone of mixed product where one product meets the next at a changeover; it is downgraded or lost.' },
-        { term: 'Start-up loss', def: 'Off-spec product made while a continuous unit works up to steady state after a start.' },
-        { term: 'Campaign', def: 'A run of the same or similar products before the next change or stop, to cut changeover and start-up losses.' },
+        {
+          term: 'Hold-up',
+          def: 'The amount of product inside the equipment at any moment: in pipes, tanks and heat exchangers.',
+        },
+        {
+          term: 'Product interface',
+          def: 'The zone of mixed product where one product meets the next at a changeover; it is downgraded or lost.',
+        },
+        {
+          term: 'Start-up loss',
+          def: 'Off-spec product made while a continuous unit works up to steady state after a start.',
+        },
+        {
+          term: 'Campaign',
+          def: 'A run of the same or similar products before the next change or stop, to cut changeover and start-up losses.',
+        },
       ],
     },
     {
@@ -351,11 +815,26 @@ export default {
       },
       sayIt: 'Explain to a new planner in 60 seconds why “bar” and “cubic metres per hour” always need a second question.',
       terms: [
-        { term: 'Gauge pressure', def: 'Pressure relative to the surrounding air, written bar(g); what most gauges show.' },
-        { term: 'Absolute pressure', def: 'Pressure relative to a perfect vacuum, written bar(a); about 1 bar above gauge pressure at sea level.' },
-        { term: 'Mass flow', def: 'Kilograms per unit of time: volume flow × density.' },
-        { term: 'Coriolis meter', def: 'A flow meter that measures mass flow directly from the twist in a vibrating tube; accurate and widely used for dosing.' },
-        { term: 'Pt100', def: 'A common, accurate temperature sensor: a platinum resistor of 100 ohm at 0 °C.' },
+        {
+          term: 'Gauge pressure',
+          def: 'Pressure relative to the surrounding air, written bar(g); what most gauges show.',
+        },
+        {
+          term: 'Absolute pressure',
+          def: 'Pressure relative to a perfect vacuum, written bar(a); about 1 bar above gauge pressure at sea level.',
+        },
+        {
+          term: 'Mass flow',
+          def: 'Kilograms per unit of time: volume flow × density.',
+        },
+        {
+          term: 'Coriolis meter',
+          def: 'A flow meter that measures mass flow directly from the twist in a vibrating tube; accurate and widely used for dosing.',
+        },
+        {
+          term: 'Pt100',
+          def: 'A common, accurate temperature sensor: a platinum resistor of 100 ohm at 0 °C.',
+        },
       ],
     },
     {
@@ -365,7 +844,12 @@ export default {
       pre: [
         {
           q: 'A temperature sensor sits 30 metres downstream of the steam valve that heats a product. What is the main effect on control?',
-          options: ['The sensor reads several degrees too high all the time', 'The steam valve wears out a lot faster than it normally would', 'The controller sees each change late and tends to overreact', 'Nothing: the distance does not matter for control'],
+          options: [
+            'The sensor reads several degrees too high all the time',
+            'The steam valve wears out a lot faster than it normally would',
+            'The controller sees each change late and tends to overreact',
+            'Nothing: the distance does not matter for control',
+          ],
           answer: 'The controller sees each change late and tends to overreact',
           why: 'Product needs time to travel to the sensor. Until it arrives, the controller sees no effect and keeps pushing, so it overshoots.',
         },
@@ -393,19 +877,34 @@ export default {
         },
         {
           q: 'At night the flow in a line halves and nothing else changes. What happens to the dead time between the valve and the sensor?',
-          options: ['It halves: the loop reacts faster at night', 'It stays the same: the pipe has not changed', 'It matters less: a slow flow is easier to control', 'It doubles: the same pipe volume is emptied at half the flow'],
+          options: [
+            'It halves: the loop reacts faster at night',
+            'It stays the same: the pipe has not changed',
+            'It matters less: a slow flow is easier to control',
+            'It doubles: the same pipe volume is emptied at half the flow',
+          ],
           answer: 'It doubles: the same pipe volume is emptied at half the flow',
           why: 'Dead time is the pipe volume divided by the flow. With the same volume and half the flow it doubles, so a loop tuned for the day can hunt at night.',
         },
         {
           q: 'Which loop is usually the slowest?',
-          options: ['The flow loop on a dosing pump for a liquid', 'The pressure loop on a long compressed air line', 'The temperature loop of a large jacketed vessel', 'The steam pressure loop for a small heat exchanger'],
+          options: [
+            'The flow loop on a dosing pump for a liquid',
+            'The pressure loop on a long compressed air line',
+            'The temperature loop of a large jacketed vessel',
+            'The steam pressure loop for a small heat exchanger',
+          ],
           answer: 'The temperature loop of a large jacketed vessel',
           why: 'Heating a large mass through a jacket takes minutes, so its time constant is long. Flow and pressure react in seconds.',
         },
         {
           q: 'On a tour you see that a third of the control loops on the screen are in manual. What do you ask first?',
-          options: ['Why each loop went to manual: oscillation, a sticking valve, a bad sensor', 'Whether the operators need extra training in working all the valves by hand', 'Whether the whole control system can be replaced by a newer brand', 'Whether the loops can simply stay in manual as long as nobody complains'],
+          options: [
+            'Why each loop went to manual: oscillation, a sticking valve, a bad sensor',
+            'Whether the operators need extra training in working all the valves by hand',
+            'Whether the whole control system can be replaced by a newer brand',
+            'Whether the loops can simply stay in manual as long as nobody complains',
+          ],
           answer: 'Why each loop went to manual: oscillation, a sticking valve, a bad sensor',
           why: 'A loop goes to manual for a reason, usually hardware or tuning. Fixing that cause gets it back into automatic and takes the variation off the operators.',
         },
@@ -422,11 +921,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a temperature loop with a sensor far downstream keeps swinging.',
       terms: [
-        { term: 'Control loop', def: 'Measure a variable, compare it with the setpoint and move a valve or pump speed to correct it, over and over.' },
-        { term: 'Final element', def: 'The part that acts on the process in a loop: usually a control valve or a pump speed drive.' },
-        { term: 'Time constant', def: 'The time a variable needs to make about 63% of its final change after a step.' },
-        { term: 'Dead time', def: 'The delay before a measurement shows any effect; in a pipe, pipe volume divided by flow.' },
-        { term: 'Manual mode', def: 'The controller no longer acts; an operator sets the valve or speed by hand.' },
+        {
+          term: 'Control loop',
+          def: 'Measure a variable, compare it with the setpoint and move a valve or pump speed to correct it, over and over.',
+        },
+        {
+          term: 'Final element',
+          def: 'The part that acts on the process in a loop: usually a control valve or a pump speed drive.',
+        },
+        {
+          term: 'Time constant',
+          def: 'The time a variable needs to make about 63% of its final change after a step.',
+        },
+        {
+          term: 'Dead time',
+          def: 'The delay before a measurement shows any effect; in a pipe, pipe volume divided by flow.',
+        },
+        {
+          term: 'Manual mode',
+          def: 'The controller no longer acts; an operator sets the valve or speed by hand.',
+        },
       ],
     },
     {
@@ -436,7 +950,12 @@ export default {
       pre: [
         {
           q: 'A soft-drink line doses syrup into water. The water flow varies by up to 10%. What keeps the drink at the right sweetness best?',
-          options: ['A fixed syrup flow, set to the average water flow', 'A larger syrup tank, so the syrup dosing itself stays steady', 'Operators adjusting the syrup by hand from the screen', 'A syrup flow that follows the measured water flow'],
+          options: [
+            'A fixed syrup flow, set to the average water flow',
+            'A larger syrup tank, so the syrup dosing itself stays steady',
+            'Operators adjusting the syrup by hand from the screen',
+            'A syrup flow that follows the measured water flow',
+          ],
           answer: 'A syrup flow that follows the measured water flow',
           why: 'If the syrup setpoint is the water flow times the recipe ratio, the mix stays right whatever the water flow does.',
         },
@@ -466,19 +985,34 @@ export default {
         },
         {
           q: 'A jacketed reactor uses cascade control on product temperature. Which loop is the inner loop?',
-          options: ['The product temperature loop inside the reactor', 'The pressure loop on the vent line of the reactor', 'The jacket temperature or steam flow loop', 'The level loop of the reactor and its feed tank'],
+          options: [
+            'The product temperature loop inside the reactor',
+            'The pressure loop on the vent line of the reactor',
+            'The jacket temperature or steam flow loop',
+            'The level loop of the reactor and its feed tank',
+          ],
           answer: 'The jacket temperature or steam flow loop',
           why: 'The outer loop, product temperature, sets the setpoint of the fast inner loop on the jacket or the steam, which catches disturbances first.',
         },
         {
           q: 'An operator asks why you add feedforward to a loop that already has feedback. What is the main advantage?',
-          options: ['It needs no model of the process, so it is simple to set up', 'It makes the feedback loop redundant, so that can be switched off', 'It keeps working even if the sensor on the disturbance fails', 'It acts on a disturbance before the product is affected'],
+          options: [
+            'It needs no model of the process, so it is simple to set up',
+            'It makes the feedback loop redundant, so that can be switched off',
+            'It keeps working even if the sensor on the disturbance fails',
+            'It acts on a disturbance before the product is affected',
+          ],
           answer: 'It acts on a disturbance before the product is affected',
           why: 'Feedforward measures the disturbance and corrects at once; feedback waits until an error shows up in the product.',
         },
         {
           q: 'A split-range controller drives a cooling valve with output 0 to 50% (open at 0%, closed at 50%) and a steam valve with output 50 to 100% (closed at 50%, fully open at 100%). The output is 80%. What is happening?',
-          options: ['The cooling valve is closed and the steam valve is partly open', 'Both valves are open at once, so you heat and cool together', 'The cooling valve is fully open and the steam valve is shut', 'The steam valve is fully open and the cooling valve partly open'],
+          options: [
+            'The cooling valve is closed and the steam valve is partly open',
+            'Both valves are open at once, so you heat and cool together',
+            'The cooling valve is fully open and the steam valve is shut',
+            'The steam valve is fully open and the cooling valve partly open',
+          ],
           answer: 'The cooling valve is closed and the steam valve is partly open',
           why: 'From 0 to 50% only the cooling valve moves; from 50 to 100% only the steam valve moves. At 80% the cooling valve is closed and the steam valve is partly open.',
         },
@@ -495,11 +1029,26 @@ export default {
       },
       sayIt: 'Explain to an operations manager in 60 seconds what cascade and ratio control do, with one example each.',
       terms: [
-        { term: 'Cascade control', def: 'Two stacked loops: the outer loop sets the setpoint of a faster inner loop that catches disturbances first.' },
-        { term: 'Ratio control', def: 'Keeping one flow in a fixed proportion to another by multiplying the measured flow by a ratio.' },
-        { term: 'Wild flow', def: 'In ratio control, the main flow that is measured but not controlled by this loop.' },
-        { term: 'Feedforward', def: 'Measuring a disturbance and correcting before it affects the product, usually combined with feedback.' },
-        { term: 'Split range', def: 'One controller output driving two valves in turn, for example cooling at low output and heating at high output.' },
+        {
+          term: 'Cascade control',
+          def: 'Two stacked loops: the outer loop sets the setpoint of a faster inner loop that catches disturbances first.',
+        },
+        {
+          term: 'Ratio control',
+          def: 'Keeping one flow in a fixed proportion to another by multiplying the measured flow by a ratio.',
+        },
+        {
+          term: 'Wild flow',
+          def: 'In ratio control, the main flow that is measured but not controlled by this loop.',
+        },
+        {
+          term: 'Feedforward',
+          def: 'Measuring a disturbance and correcting before it affects the product, usually combined with feedback.',
+        },
+        {
+          term: 'Split range',
+          def: 'One controller output driving two valves in turn, for example cooling at low output and heating at high output.',
+        },
       ],
     },
     {
@@ -509,7 +1058,12 @@ export default {
       pre: [
         {
           q: 'A dryer’s product may contain at most 4.0% moisture. Better control halves the spread of the moisture. Where does the money come from?',
-          options: ['From the lower energy use of the new control system', 'From fewer operators needed to keep an eye on the dryer', 'From less wear on the dryer, its fans and its burners over the years', 'From aiming closer to 4.0%, so more water sells as product'],
+          options: [
+            'From the lower energy use of the new control system',
+            'From fewer operators needed to keep an eye on the dryer',
+            'From less wear on the dryer, its fans and its burners over the years',
+            'From aiming closer to 4.0%, so more water sells as product',
+          ],
           answer: 'From aiming closer to 4.0%, so more water sells as product',
           why: 'With less spread you can aim closer to the limit without breaking it. The extra moisture is sold at the price of powder.',
         },
@@ -539,19 +1093,34 @@ export default {
         },
         {
           q: 'A filler averages 1,015 g per bag on a 1,000 g label. Why does the extra 15 g per bag not show up in the plant’s scrap report?',
-          options: ['A scrap report counts product lost during cleaning', 'The bags are good product, so the overfill is given away unseen', 'The overfill is rework, which is booked on another report', 'The 15 g is within the weighing error of the scale, so nobody counts it'],
+          options: [
+            'A scrap report counts product lost during cleaning',
+            'The bags are good product, so the overfill is given away unseen',
+            'The overfill is rework, which is booked on another report',
+            'The 15 g is within the weighing error of the scale, so nobody counts it',
+          ],
           answer: 'The bags are good product, so the overfill is given away unseen',
           why: 'Giveaway is good product handed out for free, so it never appears in a scrap report. At 15 g per bag and 50,000 bags a day that is 750 kg a day.',
         },
         {
           q: 'What alarm rate does the guideline EEMUA 191 treat as very likely acceptable for one operator in normal running?',
-          options: ['About one alarm per minute', 'About ten alarms per minute', 'About one alarm per 10 minutes', 'No more than one alarm per shift'],
+          options: [
+            'About one alarm per minute',
+            'About ten alarms per minute',
+            'About one alarm per 10 minutes',
+            'No more than one alarm per shift',
+          ],
           answer: 'About one alarm per 10 minutes',
           why: 'EEMUA 191 treats about one alarm per 10 minutes as very likely acceptable; more than 10 in 10 minutes is a flood.',
         },
         {
           q: 'A project halved the spread of a product’s protein content. Six months later finance sees no gain. What is the most likely reason?',
-          options: ['Nobody moved the setpoint closer to the limit', 'A smaller spread lowers the average protein content, which cancels the gain', 'The lab measures protein less often now', 'The spread was halved at the meter, but not in the product itself'],
+          options: [
+            'Nobody moved the setpoint closer to the limit',
+            'A smaller spread lowers the average protein content, which cancels the gain',
+            'The lab measures protein less often now',
+            'The spread was halved at the meter, but not in the product itself',
+          ],
           answer: 'Nobody moved the setpoint closer to the limit',
           why: 'Less variation creates room; the money comes only when the target moves into that room.',
         },
@@ -568,11 +1137,26 @@ export default {
       },
       sayIt: 'Explain to a finance manager in 60 seconds why less variation only pays when the setpoint moves.',
       terms: [
-        { term: 'Variability', def: 'The spread of a process variable around its average, often given as a standard deviation.' },
-        { term: 'Giveaway', def: 'Product given away for free by running above the spec: overfill, extra dryness, extra protein.' },
-        { term: 'Squeeze and shift', def: 'First reduce the spread, then move the setpoint closer to the limit to earn the gain.' },
-        { term: 'Model predictive control', def: 'MPC: software that steers several variables at once using a model of the process.' },
-        { term: 'Alarm flood', def: 'More than 10 alarms in 10 minutes for one operator, so important alarms drown (EEMUA 191).' },
+        {
+          term: 'Variability',
+          def: 'The spread of a process variable around its average, often given as a standard deviation.',
+        },
+        {
+          term: 'Giveaway',
+          def: 'Product given away for free by running above the spec: overfill, extra dryness, extra protein.',
+        },
+        {
+          term: 'Squeeze and shift',
+          def: 'First reduce the spread, then move the setpoint closer to the limit to earn the gain.',
+        },
+        {
+          term: 'Model predictive control',
+          def: 'MPC: software that steers several variables at once using a model of the process.',
+        },
+        {
+          term: 'Alarm flood',
+          def: 'More than 10 alarms in 10 minutes for one operator, so important alarms drown (EEMUA 191).',
+        },
       ],
     },
     {
@@ -616,13 +1200,23 @@ export default {
         },
         {
           q: 'Over a week, the mass balance of a mixing tank does not close: 6% of the input is missing. What is the right first step?',
-          options: ['Book the 6% as normal process loss and move on to the next topic', 'Check the meters, the stock change and small streams such as rinse water', 'Replace the tank, because a gap like this points to a leak in the wall', 'Ask the night shift to explain the gap, since losses usually happen at night'],
+          options: [
+            'Book the 6% as normal process loss and move on to the next topic',
+            'Check the meters, the stock change and small streams such as rinse water',
+            'Replace the tank, because a gap like this points to a leak in the wall',
+            'Ask the night shift to explain the gap, since losses usually happen at night',
+          ],
           answer: 'Check the meters, the stock change and small streams such as rinse water',
           why: 'Most gaps come from measurement, stock changes or forgotten streams; only then is it a real loss.',
         },
         {
           q: 'Why do process engineers balance in mass rather than in volume?',
-          options: ['Mass is conserved; volume changes with temperature and mixing', 'Mass is easier and cheaper to measure than volume', 'Measuring volume is too inaccurate in a process plant to be useful', 'Customers pay per kg of product, so the books have to be kept in kg'],
+          options: [
+            'Mass is conserved; volume changes with temperature and mixing',
+            'Mass is easier and cheaper to measure than volume',
+            'Measuring volume is too inaccurate in a process plant to be useful',
+            'Customers pay per kg of product, so the books have to be kept in kg',
+          ],
           answer: 'Mass is conserved; volume changes with temperature and mixing',
           why: 'Only mass is guaranteed to add up; volumes can shrink or grow, as water plus ethanol shows.',
         },
@@ -639,11 +1233,26 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds what a mass balance is and why it finds losses.',
       terms: [
-        { term: 'Mass balance', def: 'In = out + accumulation, for the total and for each component.' },
-        { term: 'Accumulation', def: 'What builds up inside the box during the period, such as a tank that fills; zero at steady state.' },
-        { term: 'Component balance', def: 'A mass balance for one substance, such as water, sugar or dry matter.' },
-        { term: 'Tie component', def: 'A component that passes through unchanged, such as dry matter, and fixes the other streams.' },
-        { term: 'Yield', def: 'Useful output divided by input, usually in kg per kg.' },
+        {
+          term: 'Mass balance',
+          def: 'In = out + accumulation, for the total and for each component.',
+        },
+        {
+          term: 'Accumulation',
+          def: 'What builds up inside the box during the period, such as a tank that fills; zero at steady state.',
+        },
+        {
+          term: 'Component balance',
+          def: 'A mass balance for one substance, such as water, sugar or dry matter.',
+        },
+        {
+          term: 'Tie component',
+          def: 'A component that passes through unchanged, such as dry matter, and fixes the other streams.',
+        },
+        {
+          term: 'Yield',
+          def: 'Useful output divided by input, usually in kg per kg.',
+        },
       ],
     },
     {
@@ -653,7 +1262,12 @@ export default {
       pre: [
         {
           q: 'Which takes more energy: heating 1 kg of water from 20 to 100 °C, or turning 1 kg of water at 100 °C into steam?',
-          options: ['Heating it from 20 to 100 °C, by about seven times', 'Both take about the same amount of energy', 'Heating it, because water is hard to warm up', 'Turning it into steam, by about seven times'],
+          options: [
+            'Heating it from 20 to 100 °C, by about seven times',
+            'Both take about the same amount of energy',
+            'Heating it, because water is hard to warm up',
+            'Turning it into steam, by about seven times',
+          ],
           answer: 'Turning it into steam, by about seven times',
           why: 'Heating takes about 4.2 kJ per kg per °C × 80 °C = 336 kJ; evaporating takes about 2,260 kJ, almost seven times more.',
         },
@@ -689,13 +1303,23 @@ export default {
         },
         {
           q: 'Why do dryers and evaporators use so much energy?',
-          options: ['Dryers are usually badly insulated, so most heat leaks away', 'Evaporating water takes a lot of latent heat per kg', 'Powder has a very high specific heat compared with water', 'The fans that move the air use most of the energy'],
+          options: [
+            'Dryers are usually badly insulated, so most heat leaks away',
+            'Evaporating water takes a lot of latent heat per kg',
+            'Powder has a very high specific heat compared with water',
+            'The fans that move the air use most of the energy',
+          ],
           answer: 'Evaporating water takes a lot of latent heat per kg',
           why: 'About 2,260 kJ per kg of water evaporated, far more than heating it.',
         },
         {
           q: 'A plant wants to cut the heating energy of a continuous pasteuriser. Which measure usually saves the most?',
-          options: ['Raise the temperature setpoint so the milk heats up faster', 'Let the hot outgoing product preheat the cold incoming product', 'Install a bigger pump so the milk passes through more quickly', 'Use a faster temperature sensor so the steam valve reacts sooner'],
+          options: [
+            'Raise the temperature setpoint so the milk heats up faster',
+            'Let the hot outgoing product preheat the cold incoming product',
+            'Install a bigger pump so the milk passes through more quickly',
+            'Use a faster temperature sensor so the steam valve reacts sooner',
+          ],
           answer: 'Let the hot outgoing product preheat the cold incoming product',
           why: 'Heat recovery can cover about 90% of the heating duty, as in the regeneration section of a pasteuriser.',
         },
@@ -712,11 +1336,26 @@ export default {
       },
       sayIt: 'Explain to an operations manager in 60 seconds why evaporating water costs so much more energy than heating it.',
       terms: [
-        { term: 'Sensible heat', def: 'Heat that changes temperature: mass × specific heat × temperature change.' },
-        { term: 'Specific heat', def: 'Energy to warm 1 kg by 1 °C, written cp; about 4.2 kJ for water.' },
-        { term: 'Latent heat', def: 'Heat that changes phase at constant temperature; about 2,260 kJ per kg to evaporate water.' },
-        { term: 'Heat recovery', def: 'Using a hot outgoing stream to warm a cold incoming one.' },
-        { term: 'Regeneration section', def: 'The part of a pasteuriser where hot outgoing product preheats cold incoming product.' },
+        {
+          term: 'Sensible heat',
+          def: 'Heat that changes temperature: mass × specific heat × temperature change.',
+        },
+        {
+          term: 'Specific heat',
+          def: 'Energy to warm 1 kg by 1 °C, written cp; about 4.2 kJ for water.',
+        },
+        {
+          term: 'Latent heat',
+          def: 'Heat that changes phase at constant temperature; about 2,260 kJ per kg to evaporate water.',
+        },
+        {
+          term: 'Heat recovery',
+          def: 'Using a hot outgoing stream to warm a cold incoming one.',
+        },
+        {
+          term: 'Regeneration section',
+          def: 'The part of a pasteuriser where hot outgoing product preheats cold incoming product.',
+        },
       ],
     },
     {
@@ -726,7 +1365,12 @@ export default {
       pre: [
         {
           q: 'A dairy blends cream with 40% fat and skim milk with almost no fat to make milk with 3% fat. Which tool gives the mixing ratio fastest?',
-          options: ['A volume balance in litres over the blending tank', 'An energy balance over the separator and the cooler', 'The residence time of the cream in the blending tank', 'A fat balance together with a total mass balance'],
+          options: [
+            'A volume balance in litres over the blending tank',
+            'An energy balance over the separator and the cooler',
+            'The residence time of the cream in the blending tank',
+            'A fat balance together with a total mass balance',
+          ],
           answer: 'A fat balance together with a total mass balance',
           why: 'Two unknowns, the amounts of cream and skim, need two equations: one for total mass and one for fat.',
         },
@@ -756,13 +1400,23 @@ export default {
         },
         {
           q: 'A unit gets 5,000 kg per hour of fresh feed. 8% of everything it produces is off-spec and goes straight back into its feed. What is true for the flow through the unit at steady state?',
-          options: ['It is 5,000 kg/h: the recycle is not new material', 'It is lower than 5,000 kg/h: the off-spec share is taken out', 'It is higher than 5,000 kg/h: the unit also takes in the recycle', 'It is lower in the unit, because the recycle cancels there'],
+          options: [
+            'It is 5,000 kg/h: the recycle is not new material',
+            'It is lower than 5,000 kg/h: the off-spec share is taken out',
+            'It is higher than 5,000 kg/h: the unit also takes in the recycle',
+            'It is lower in the unit, because the recycle cancels there',
+          ],
           answer: 'It is higher than 5,000 kg/h: the unit also takes in the recycle',
           why: 'The unit sees more than the fresh feed: unit feed = fresh feed + recycle. The recycle only cancels in the box around the whole plant.',
         },
         {
           q: 'A loop reuses cleaning water and bleeds a small purge stream from it. Why is that purge needed?',
-          options: ['To make up for the loss of cleaning water in the loop', 'To cool the water down between two cleaning runs', 'To keep the cleaning water in the loop at temperature', 'Because salts and dirt build up every round otherwise'],
+          options: [
+            'To make up for the loss of cleaning water in the loop',
+            'To cool the water down between two cleaning runs',
+            'To keep the cleaning water in the loop at temperature',
+            'Because salts and dirt build up every round otherwise',
+          ],
           answer: 'Because salts and dirt build up every round otherwise',
           why: 'What the loop cannot remove accumulates; the purge bleeds off as much as comes in, so the concentration stops rising.',
         },
@@ -785,11 +1439,26 @@ export default {
       },
       sayIt: 'Explain to a production manager in 60 seconds how a dairy standardises milk to an exact fat content.',
       terms: [
-        { term: 'Standardisation', def: 'Setting milk or cream to an exact fat content by separating and blending back cream and skim.' },
-        { term: 'Pearson square', def: 'Shortcut for blending two streams: parts of A = target − B, parts of B = A − target.' },
-        { term: 'Recycle', def: 'Material sent back from later in the process to an earlier point, such as reworked off-spec product.' },
-        { term: 'Purge', def: 'A small stream bled off a recycle loop so impurities cannot build up without limit.' },
-        { term: 'First-pass yield', def: 'The share of output that is right the first time, without rework.' },
+        {
+          term: 'Standardisation',
+          def: 'Setting milk or cream to an exact fat content by separating and blending back cream and skim.',
+        },
+        {
+          term: 'Pearson square',
+          def: 'Shortcut for blending two streams: parts of A = target − B, parts of B = A − target.',
+        },
+        {
+          term: 'Recycle',
+          def: 'Material sent back from later in the process to an earlier point, such as reworked off-spec product.',
+        },
+        {
+          term: 'Purge',
+          def: 'A small stream bled off a recycle loop so impurities cannot build up without limit.',
+        },
+        {
+          term: 'First-pass yield',
+          def: 'The share of output that is right the first time, without rework.',
+        },
       ],
     },
     {
@@ -799,7 +1468,12 @@ export default {
       pre: [
         {
           q: 'A dairy sends 60 °C waste water to the drain while it heats incoming water from 10 °C with steam, at the same time. What is the first idea a process engineer has?',
-          options: ['Use the hot waste water to preheat the incoming water', 'Insulate the drain pipe so the heat stays in it longer', 'Buy a bigger steam boiler for the extra heating', 'Lower the temperature of the steam'],
+          options: [
+            'Use the hot waste water to preheat the incoming water',
+            'Insulate the drain pipe so the heat stays in it longer',
+            'Buy a bigger steam boiler for the extra heating',
+            'Lower the temperature of the steam',
+          ],
           answer: 'Use the hot waste water to preheat the incoming water',
           why: 'A hot stream that needs cooling and a cold stream that needs heating, at the same time, are a match for heat recovery.',
         },
@@ -829,19 +1503,34 @@ export default {
         },
         {
           q: 'A hot stream enters a counterflow exchanger at 70 °C and a cold stream with the same flow and specific heat at 15 °C. ΔTmin is 10 K. What can you say about the temperature the cold stream leaves at?',
-          options: ['It can reach the hot inlet temperature in a counterflow exchanger', 'It can come within ΔTmin of the hot inlet temperature', 'It can rise about ΔTmin above its own inlet temperature', 'It can end above the hot inlet temperature with enough area'],
+          options: [
+            'It can reach the hot inlet temperature in a counterflow exchanger',
+            'It can come within ΔTmin of the hot inlet temperature',
+            'It can rise about ΔTmin above its own inlet temperature',
+            'It can end above the hot inlet temperature with enough area',
+          ],
           answer: 'It can come within ΔTmin of the hot inlet temperature',
           why: 'With equal flows and specific heat the gap is the same all along, so the cold outlet meets the hot inlet. It can come within ΔTmin of it (70 − 10 = 60 °C), no closer.',
         },
         {
           q: 'A team redesigns a heat exchanger network with pinch analysis. Which of these rules applies?',
-          options: ['Choose the smallest ΔTmin you can buy', 'Cool with cooling water above the pinch where you can', 'Do not heat with steam below the pinch', 'Heat the streams with the hottest steam available'],
+          options: [
+            'Choose the smallest ΔTmin you can buy',
+            'Cool with cooling water above the pinch where you can',
+            'Do not heat with steam below the pinch',
+            'Heat the streams with the hottest steam available',
+          ],
           answer: 'Do not heat with steam below the pinch',
           why: 'Below the pinch there is surplus heat already; heating there with steam means paying for heat you then have to cool away.',
         },
         {
           q: 'Why is heat recovery often harder in a batch plant than in a continuous one?',
-          options: ['Batch plants run at lower temperatures throughout the process', 'Batch plants are not allowed to use plate heat exchangers', 'Batch streams contain less energy per kg of product', 'Hot and cold streams often do not occur at the same time'],
+          options: [
+            'Batch plants run at lower temperatures throughout the process',
+            'Batch plants are not allowed to use plate heat exchangers',
+            'Batch streams contain less energy per kg of product',
+            'Hot and cold streams often do not occur at the same time',
+          ],
           answer: 'Hot and cold streams often do not occur at the same time',
           why: 'Heat can only pass between streams that flow at the same moment, unless you store it, for example in a hot water tank.',
         },
@@ -858,11 +1547,26 @@ export default {
       },
       sayIt: 'Explain to an energy manager in 60 seconds what pinch analysis is and what ΔTmin means.',
       terms: [
-        { term: 'Specific energy consumption', def: 'Energy used per tonne of product, in kWh or GJ per tonne.' },
-        { term: 'Sankey diagram', def: 'A diagram of energy flows with arrows as wide as each flow, from inputs to products and losses.' },
-        { term: 'Pinch analysis', def: 'A method that finds the most heat recoverable between a plant’s hot and cold streams.' },
-        { term: 'Minimum temperature difference', def: 'ΔTmin: the smallest gap allowed between hot and cold streams in any exchanger; a choice between energy and area.' },
-        { term: 'Heat pump', def: 'A machine that uses electricity to lift waste heat to a higher, useful temperature.' },
+        {
+          term: 'Specific energy consumption',
+          def: 'Energy used per tonne of product, in kWh or GJ per tonne.',
+        },
+        {
+          term: 'Sankey diagram',
+          def: 'A diagram of energy flows with arrows as wide as each flow, from inputs to products and losses.',
+        },
+        {
+          term: 'Pinch analysis',
+          def: 'A method that finds the most heat recoverable between a plant’s hot and cold streams.',
+        },
+        {
+          term: 'Minimum temperature difference',
+          def: 'ΔTmin: the smallest gap allowed between hot and cold streams in any exchanger; a choice between energy and area.',
+        },
+        {
+          term: 'Heat pump',
+          def: 'A machine that uses electricity to lift waste heat to a higher, useful temperature.',
+        },
       ],
     },
     {
@@ -873,7 +1577,12 @@ export default {
       pre: [
         {
           q: 'A reactor’s batch cycle: fill 30 minutes, heat 60, react 120, cool 45, empty 15, clean 30. Which saving raises output per day the most?',
-          options: ['20 minutes off the reaction, because it is the core step', '20 minutes off cleaning, because cleaning is pure waste', 'Any 20 minutes saved in the cycle gives the same gain', 'A saving on heating counts the most, because heating uses energy'],
+          options: [
+            '20 minutes off the reaction, because it is the core step',
+            '20 minutes off cleaning, because cleaning is pure waste',
+            'Any 20 minutes saved in the cycle gives the same gain',
+            'A saving on heating counts the most, because heating uses energy',
+          ],
           answer: 'Any 20 minutes saved in the cycle gives the same gain',
           why: 'Output depends on the total cycle time, here 300 minutes; every minute counts the same.',
         },
@@ -915,7 +1624,12 @@ export default {
         },
         {
           q: 'What is the best first data source to find hidden capacity in a batch plant?',
-          options: ['The nameplates on the vessels, with their volume and rating', 'Batch reports with actual phase times over many batches', 'The original design study that the vessels were bought for', 'The maintenance logs of the vessels, with failures and repairs'],
+          options: [
+            'The nameplates on the vessels, with their volume and rating',
+            'Batch reports with actual phase times over many batches',
+            'The original design study that the vessels were bought for',
+            'The maintenance logs of the vessels, with failures and repairs',
+          ],
           answer: 'Batch reports with actual phase times over many batches',
           why: 'They show where time really goes and how far the slow batches are from the fast ones.',
         },
@@ -932,11 +1646,26 @@ export default {
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a batch plant often has capacity hidden in waiting and cleaning time.',
       terms: [
-        { term: 'Batch cycle time', def: 'Time from one batch start to the next on the same vessel, waiting included.' },
-        { term: 'QC release', def: 'The lab approval a batch needs before it may go to the next step.' },
-        { term: 'CIP', def: 'Cleaning in place: cleaning tanks and pipes with rinse water and detergent without taking them apart.' },
-        { term: 'Bottleneck', def: 'The stage that limits the output of the whole plant: the longest time per batch per parallel vessel.' },
-        { term: 'Phase', def: 'One step of a batch recipe, such as charge, heat or transfer (ISA-88 term).' },
+        {
+          term: 'Batch cycle time',
+          def: 'Time from one batch start to the next on the same vessel, waiting included.',
+        },
+        {
+          term: 'QC release',
+          def: 'The lab approval a batch needs before it may go to the next step.',
+        },
+        {
+          term: 'CIP',
+          def: 'Cleaning in place: cleaning tanks and pipes with rinse water and detergent without taking them apart.',
+        },
+        {
+          term: 'Bottleneck',
+          def: 'The stage that limits the output of the whole plant: the longest time per batch per parallel vessel.',
+        },
+        {
+          term: 'Phase',
+          def: 'One step of a batch recipe, such as charge, heat or transfer (ISA-88 term).',
+        },
       ],
     },
     {
@@ -980,13 +1709,23 @@ export default {
         },
         {
           q: 'Why can a heat-releasing reaction run fine in the lab but overheat in the plant?',
-          options: ['Raw materials for the plant are less pure than those for the lab', 'The cooling surface per kg of product falls as the vessel grows', 'Thermometers in a plant are less accurate than those in a lab', 'Operators in a plant tend to dose faster than lab chemists do'],
+          options: [
+            'Raw materials for the plant are less pure than those for the lab',
+            'The cooling surface per kg of product falls as the vessel grows',
+            'Thermometers in a plant are less accurate than those in a lab',
+            'Operators in a plant tend to dose faster than lab chemists do',
+          ],
           answer: 'The cooling surface per kg of product falls as the vessel grows',
           why: 'Heat release grows with volume, cooling with area; the gap widens with size.',
         },
         {
           q: 'In a large tank, a reaction runs faster than the mixing. What is the typical result?',
-          options: ['A faster and cleaner reaction, because the reagent is concentrated', 'Local excess of a reagent and hot spots, so more by-products', 'A slower reaction, because the reagent is diluted across the tank', 'Lower energy use, because the stirrer can run more slowly'],
+          options: [
+            'A faster and cleaner reaction, because the reagent is concentrated',
+            'Local excess of a reagent and hot spots, so more by-products',
+            'A slower reaction, because the reagent is diluted across the tank',
+            'Lower energy use, because the stirrer can run more slowly',
+          ],
           answer: 'Local excess of a reagent and hot spots, so more by-products',
           why: 'Where the reagent enters, it reacts before it is spread out.',
         },
@@ -1003,11 +1742,26 @@ export default {
       },
       sayIt: 'Explain to a commercial manager in 60 seconds why a lab recipe can’t just be multiplied by a thousand.',
       terms: [
-        { term: 'Scale-up', def: 'Moving a process from lab to pilot to production size.' },
-        { term: 'Pilot plant', def: 'A small production-like installation to test a process before full scale.' },
-        { term: 'Surface-to-volume ratio', def: 'Area per unit of volume; it falls as equipment gets bigger.' },
-        { term: 'Jacket', def: 'A double wall around a vessel with cooling water or steam flowing through it.' },
-        { term: 'Exothermic', def: 'A reaction that releases heat and must be cooled.' },
+        {
+          term: 'Scale-up',
+          def: 'Moving a process from lab to pilot to production size.',
+        },
+        {
+          term: 'Pilot plant',
+          def: 'A small production-like installation to test a process before full scale.',
+        },
+        {
+          term: 'Surface-to-volume ratio',
+          def: 'Area per unit of volume; it falls as equipment gets bigger.',
+        },
+        {
+          term: 'Jacket',
+          def: 'A double wall around a vessel with cooling water or steam flowing through it.',
+        },
+        {
+          term: 'Exothermic',
+          def: 'A reaction that releases heat and must be cooled.',
+        },
       ],
     },
     {
@@ -1017,7 +1771,12 @@ export default {
       pre: [
         {
           q: 'A mixing vessel makes a plain sauce and a sauce with nuts. Switching from nut to plain needs a long validated clean; plain to nut needs only a rinse. How do you order a week?',
-          options: ['Alternate the two sauces so both stocks stay level', 'Nut sauce first, plain sauce at the end of the week', 'Plain sauce first, the nut sauce in one run after it', 'The order makes no difference to the cleaning time'],
+          options: [
+            'Alternate the two sauces so both stocks stay level',
+            'Nut sauce first, plain sauce at the end of the week',
+            'Plain sauce first, the nut sauce in one run after it',
+            'The order makes no difference to the cleaning time',
+          ],
           answer: 'Plain sauce first, the nut sauce in one run after it',
           why: 'Running the allergen product last, in one run, needs only one long clean, at the end.',
         },
@@ -1039,7 +1798,12 @@ export default {
       recall: [
         {
           q: 'A vessel takes at most 8 m³ per batch and an order of 20 m³ comes in. What does that order do to the vessel’s capacity?',
-          options: ['It needs two batches; the last 4 m³ is made with the next order', 'It needs 2.5 batches, so capacity is used in proportion', 'It needs three batches, but the last one takes a part of the cycle time', 'It needs three batches, so the vessel is booked for 24 m³ of capacity'],
+          options: [
+            'It needs two batches; the last 4 m³ is made with the next order',
+            'It needs 2.5 batches, so capacity is used in proportion',
+            'It needs three batches, but the last one takes a part of the cycle time',
+            'It needs three batches, so the vessel is booked for 24 m³ of capacity',
+          ],
           answer: 'It needs three batches, so the vessel is booked for 24 m³ of capacity',
           why: '20 m³ needs three batches of at most 8 m³, which could have held 24 m³. A batch takes its full cycle even when the last one is only half full, so the part-empty batch wastes capacity.',
         },
@@ -1053,13 +1817,23 @@ export default {
         },
         {
           q: 'One vessel makes products in several colours, with and without allergens, in a single week. Which sequence rule fits best?',
-          options: ['Light colours before dark, allergen-free before allergen', 'Dark colours first, then light colours, then allergens', 'Longest batches first, whatever the product', 'Allergen products first, while the vessel is still clean'],
+          options: [
+            'Light colours before dark, allergen-free before allergen',
+            'Dark colours first, then light colours, then allergens',
+            'Longest batches first, whatever the product',
+            'Allergen products first, while the vessel is still clean',
+          ],
           answer: 'Light colours before dark, allergen-free before allergen',
           why: 'Going from light to dark, or from allergen-free to allergen, needs only a rinse; the reverse needs a full clean.',
         },
         {
           q: 'A batch vessel often waits while operators weigh the raw materials. What changes if you introduce pre-weighing?',
-          options: ['It makes the weighing more accurate, so fewer batches are rejected', 'It replaces the lab check that a batch needs before its release', 'It takes preparation out of the vessel’s cycle, which gets shorter', 'It allows a larger batch than the working volume of the vessel'],
+          options: [
+            'It makes the weighing more accurate, so fewer batches are rejected',
+            'It replaces the lab check that a batch needs before its release',
+            'It takes preparation out of the vessel’s cycle, which gets shorter',
+            'It allows a larger batch than the working volume of the vessel',
+          ],
           answer: 'It takes preparation out of the vessel’s cycle, which gets shorter',
           why: 'The raw materials are ready before the vessel is free, so charging takes minutes and the vessel spends less time per batch.',
         },
@@ -1076,11 +1850,26 @@ export default {
       },
       sayIt: 'Explain to a planner in 60 seconds why the order of products in a batch plant changes its capacity.',
       terms: [
-        { term: 'Allergen sequencing', def: 'Running allergen-free products first and allergen products last, grouped in one run, so fewer full cleans are needed.' },
-        { term: 'Allergen', def: 'A substance that can cause a reaction in sensitive people; EU rules list 14 that must be declared.' },
-        { term: 'Gantt chart', def: 'A plan with one row per vessel and a bar per batch or clean along a time line.' },
-        { term: 'Pre-weighing', def: 'Preparing the raw materials for the next batch while the vessel is still busy with the current one.' },
-        { term: 'Working volume', def: 'The fill range of a vessel between minimum (stirrer covered) and maximum (room for foam).' },
+        {
+          term: 'Allergen sequencing',
+          def: 'Running allergen-free products first and allergen products last, grouped in one run, so fewer full cleans are needed.',
+        },
+        {
+          term: 'Allergen',
+          def: 'A substance that can cause a reaction in sensitive people; EU rules list 14 that must be declared.',
+        },
+        {
+          term: 'Gantt chart',
+          def: 'A plan with one row per vessel and a bar per batch or clean along a time line.',
+        },
+        {
+          term: 'Pre-weighing',
+          def: 'Preparing the raw materials for the next batch while the vessel is still busy with the current one.',
+        },
+        {
+          term: 'Working volume',
+          def: 'The fill range of a vessel between minimum (stirrer covered) and maximum (room for foam).',
+        },
       ],
     },
     {
@@ -1090,7 +1879,12 @@ export default {
       pre: [
         {
           q: 'A batch plant has two reactors of 8 hours per batch, one filter of 3.5 hours and one dryer of 4.5 hours. Management wants a second dryer. How much faster can the plant then make a batch?',
-          options: ['Twice as fast: one batch per 2.25 hours', 'No faster: the reactors then limit it', 'From one batch every 4.5 hours to one every 4 hours', 'From one batch every 4.5 hours to one every 3.5 hours'],
+          options: [
+            'Twice as fast: one batch per 2.25 hours',
+            'No faster: the reactors then limit it',
+            'From one batch every 4.5 hours to one every 4 hours',
+            'From one batch every 4.5 hours to one every 3.5 hours',
+          ],
           answer: 'From one batch every 4.5 hours to one every 4 hours',
           why: 'With two dryers the dryer stage takes 2.25 hours per batch, but the two reactors give one batch per 8 / 2 = 4 hours. That becomes the limit.',
         },
@@ -1112,7 +1906,12 @@ export default {
       recall: [
         {
           q: 'A batch plant has a mixer, two reactors working in parallel and a filler. A single reactor takes longer per batch than any other unit, so a colleague calls the reactors the bottleneck. What do you check first?',
-          options: ['Whether the reactors have the most breakdowns in the batch reports', 'Whether both reactors together still take longer per batch than the other stages', 'Whether one reactor alone takes longer per batch than the other stages', 'Whether the reactors are the stage with the highest running cost'],
+          options: [
+            'Whether the reactors have the most breakdowns in the batch reports',
+            'Whether both reactors together still take longer per batch than the other stages',
+            'Whether one reactor alone takes longer per batch than the other stages',
+            'Whether the reactors are the stage with the highest running cost',
+          ],
           answer: 'Whether both reactors together still take longer per batch than the other stages',
           why: 'Parallel units share the work: two reactors together deliver a batch in half the time of one. The bottleneck is the stage with the longest time per batch after counting its parallel units, so compare that figure, not the time of a single unit.',
         },
@@ -1126,13 +1925,23 @@ export default {
         },
         {
           q: 'A manager wants to know how much the plant can really deliver for a new order. What is the demonstrated capacity?',
-          options: ['The capacity stated on the nameplates of the equipment', 'The capacity the plant was originally designed and built for', 'The capacity needed to meet next year’s sales plan in full', 'The best rate the plant has really kept up, say over a month'],
+          options: [
+            'The capacity stated on the nameplates of the equipment',
+            'The capacity the plant was originally designed and built for',
+            'The capacity needed to meet next year’s sales plan in full',
+            'The best rate the plant has really kept up, say over a month',
+          ],
           answer: 'The best rate the plant has really kept up, say over a month',
           why: 'Demonstrated capacity is proven in practice; design and nameplate figures are promises.',
         },
         {
           q: 'A team has just removed the bottleneck at the reactors. What should the capacity profile tell them next?',
-          options: ['Which stage or utility becomes the limit now, and at what rate', 'That the plant now runs at its full design capacity everywhere', 'That the reactors will need a second round of investment soon', 'Nothing more: a plant has a single bottleneck, and it is now gone'],
+          options: [
+            'Which stage or utility becomes the limit now, and at what rate',
+            'That the plant now runs at its full design capacity everywhere',
+            'That the reactors will need a second round of investment soon',
+            'Nothing more: a plant has a single bottleneck, and it is now gone',
+          ],
           answer: 'Which stage or utility becomes the limit now, and at what rate',
           why: 'Once one bottleneck goes, the next stage or utility sets the limit; knowing which and how much tells you what the fix is really worth.',
         },
@@ -1149,10 +1958,22 @@ export default {
       },
       sayIt: 'Explain to a board member in 60 seconds why a debottleneck study starts with a capacity profile, not with a new machine.',
       terms: [
-        { term: 'Debottlenecking', def: 'Raising the capacity of an existing plant step by step by removing one limit after another.' },
-        { term: 'Capacity profile', def: 'The capacity of every stage and utility in one unit, side by side with demand.' },
-        { term: 'Change control', def: 'A formal review of the risk, documents and tests needed before a change in a regulated plant.' },
-        { term: 'Demonstrated capacity', def: 'The best rate a plant has actually sustained, for example over a month, as opposed to its design capacity.' },
+        {
+          term: 'Debottlenecking',
+          def: 'Raising the capacity of an existing plant step by step by removing one limit after another.',
+        },
+        {
+          term: 'Capacity profile',
+          def: 'The capacity of every stage and utility in one unit, side by side with demand.',
+        },
+        {
+          term: 'Change control',
+          def: 'A formal review of the risk, documents and tests needed before a change in a regulated plant.',
+        },
+        {
+          term: 'Demonstrated capacity',
+          def: 'The best rate a plant has actually sustained, for example over a month, as opposed to its design capacity.',
+        },
       ],
     },
   ],
