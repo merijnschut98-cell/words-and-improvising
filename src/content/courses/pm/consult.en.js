@@ -13,17 +13,71 @@ export default {
           why: 'Nobody buys a method. They buy their own problem solved, and they decide on the first page whether you understood it.',
         },
       ],
-      teach: [
-        'A proposal wins on its first page. Start with the client’s problem in their words and numbers: “Planned jobs are cancelled 14% of the time; each cancellation wastes a crew-day; your target is 8% by Q4.”\n\nIf the sponsor, the manager who pays for and owns the project, reads that and thinks “yes, that’s exactly it”, you are most of the way there. Your method comes later.',
-        'Then the outcome and how you will know: the measure, the baseline (today’s level, measured before you start), the target and who owns it. Then the approach, in phases.\n\nA good first phase is a diagnostic phase: short and cheap, for example three weeks, 12 consultant days, €14,400. It ends in a go/no-go decision: continue, change course or stop. You price the rest after you have seen the data, which lowers the risk for both sides.',
-        'Write down the client commitments: what you need from them. The sponsor for one hour every two weeks. A counterpart, one person on their side, for one day a week. Access to the planning data in week 1. Two sessions with the team leads.\n\nThis is not small print: many projects slip because the client side did not deliver. Naming it up front makes it a shared commitment instead of an excuse later.',
-        'Offer two or three options, not one: diagnostic only; diagnostic plus a pilot in one region; the full programme. A single option invites yes or no; options invite a choice between yeses.\n\nKeep it to five or six pages. Before you send it, walk the sponsor through the outline by phone, so the document confirms a conversation instead of starting one. The basics, the SCQ opening and fixed price against time and materials, are in Intake (Writing the proposal).',
-        'What you see in practice: proposals that are mostly about the consultancy and hardly about the client, and purchasing departments that compare quotes on day rate alone. Ask early how the choice will be made, and by whom.\n\nConsultants disagree on showing the price of later phases: a range builds trust, a single number gets fixed in the client’s mind.\n\nA sharp question before you write: “If this succeeds, what will be different in six months, and how will we see it?”',
+      parts: [
+        {
+          id: 'first',
+          title: 'Page one: their problem',
+          teach: [
+            'A proposal is the document in which you offer what you will do and what it costs. It wins or loses on the first page.\n\nSo open with the client’s problem, in their own words and numbers: “14% of the planned jobs are cancelled, every cancellation costs a crew day, the target is 8% in Q4.” If the sponsor, the manager who pays for the project and owns it, thinks “yes, exactly that”, you are already a long way there. Your approach comes later.',
+            'Next the outcome and how you know you are there. The measure is the number that shows whether it worked, such as the percentage of cancelled jobs. The baseline (nulmeting) is that number today, measured before you start. Then the target, and who owns the number.\n\nWithout a baseline you cannot show later that your work changed anything.',
+          ],
+          why: [
+            'People do not buy a method, they buy their own problem solved. Only when they see you understood it do they keep reading.',
+            'A result can only be proven against a starting point. Without a baseline, “it got better” becomes an opinion, and an opinion can be argued.',
+          ],
+          simpler: [
+            'Think of a family doctor. You only trust him once he sums up your complaint well, before he prescribes anything. A proposal that opens with the client’s problem does the same: it shows you listened, before you say what you will do.',
+            'Someone who wants to lose weight steps on the scale first. Without that starting point the number after three months says nothing, because you do not know where you came from. With a measure and a baseline you can show later that it really got better.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'phase',
+          title: 'A short diagnosis first',
+          teach: [
+            'Then the approach, in phases. A good first phase is a diagnostic phase: short and cheap, for example three weeks with 12 consulting days at € 1,200. That is € 14,400. It ends with a go/no-go decision: the client chooses between continuing, adjusting or stopping.\n\nYou price the rest of the work only once you have seen the data. That lowers the risk for both sides.',
+          ],
+          why: [
+            'Only with real data do you know what the work costs. A small first step lets the client decide on facts instead of on your guess.',
+          ],
+          simpler: [
+            'A builder who first comes to look at your broken roof for a small fee names a price for the whole job only afterwards. That is fairer than naming an amount blind, for you and for him. A diagnostic phase works the same way.',
+          ],
+          ask: ['r0', 'r3', 'r6'],
+        },
+        {
+          id: 'needs',
+          title: 'What the client must deliver',
+          teach: [
+            'Write down the client commitments, what the client must deliver: the sponsor one hour every two weeks, a fixed contact person (counterpart, one person on their side) one day a week, access to the planning data in week 1.\n\nThis is not small print. Many projects overrun because the client side did not deliver. Name it up front and it is a shared agreement. Skip it and it becomes an excuse later.',
+          ],
+          why: [
+            'What is written down gets scheduled; what is not written down gets dropped when things get busy. People can only deliver what they were asked for.',
+          ],
+          simpler: [
+            'Before a house move you agree: I bring the boxes, you bring the van. If that is not settled, nobody is ready on the day and everyone points at the other. A proposal settles the same thing: who delivers what, before the work starts.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'options',
+          title: 'Options and a pre-talk',
+          teach: [
+            'Offer two or three options, not one: the diagnosis only; the diagnosis plus a pilot (a small-scale trial) in one region; the full programme. One option asks for yes or no. Options ask for a choice between yeses.\n\nWalk the sponsor through the outline by phone before you send it, so the document confirms a conversation. Ask early how the choice will be made, and by whom. Purchasing often compares proposals on day rate alone.',
+          ],
+          why: [
+            'Someone choosing between three things compares them and is already thinking about working together. Someone given one thing looks for a reason to say no.',
+          ],
+          simpler: [
+            'A restaurant with one dish asks: do you want this or not? With three dishes you choose what to order, and you stay at the table. Options in a proposal let the client choose how to work with you, instead of whether.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An operations director at a packaging plant calls Vantage. Changeover (rebuilding a line for the next product) on her two thermoforming lines is slow. Her OEE is around 58%: the share of planned time that a line makes good pieces at full speed. She has a € 60k budget. A big customer threatens to leave unless on-time delivery (the share of orders that arrive on time) gets above 85%. Purchasing wants three proposals and “a clear plan with a fixed price”.\n\nThis is how you build the proposal. Page one: her problem, an important customer threatening to leave, and the 58% OEE as the likely cause. Then the outcome: on-time delivery above 95% by a concrete date. Phase 1 is a three-week diagnosis, 12 days, € 14,400 fixed. You offer phase 2 as two options with a price range.\n\nPut in what you need: line data from the MES (the system that records what the lines do), one day a week from the production engineer, the sponsor every two weeks. Stay within € 60k. Call her before you send it, and ask how purchasing will compare the three proposals.',
+          },
+          ask: ['r1', 'r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An operations director at a packaging manufacturer calls Vantage. Changeovers (switching a line from one product to the next) on the two thermoforming lines, which shape heated plastic sheet into trays, are slow. OEE (overall equipment effectiveness) is around 58%: the lines make good parts at full speed for only 58% of their planned time. She has €60k in her budget this year.\n\nIn the intake, the first conversation, she said the real worry is a large customer threatening to move volume if on-time delivery doesn’t rise from 85%. Her purchasing department wants three quotes and “a clear plan with a fixed price”.\n\nHow to build it. Lead with her problem: on-time delivery at 85%, a key customer at risk, and OEE around 58% on the two lines as the likely cause. State the outcome: on-time delivery above 95% by a named date.\n\nPhase 1: a three-week diagnostic, 12 days, €14,400 fixed, that shows where the lost hours go. Phase 2 as two options with a price range, fixed once phase 1 is done.\n\nList what you need: line data from the MES (the system that logs what the lines do), one day a week from the production engineer, the sponsor every two weeks. Keep the total inside €60k. Call her before sending, and ask how purchasing will compare the three quotes.',
-      },
       said: 'What you hear in projects: “Nice document. But what exactly are we buying?”',
       recall: [
         {
@@ -48,9 +102,42 @@ export default {
         },
         {
           q: 'What should a first phase usually look like?',
-          options: ['Short, cheap and ending in a go or no-go', 'The full scope, at a discount to win the work', 'Free of charge, to build goodwill with the sponsor', 'As long as possible, so the first phase covers the whole job'],
+          options: [
+            'Short, cheap and ending in a go or no-go',
+            'The full scope, at a discount to win the work',
+            'Free of charge, to build goodwill with the sponsor',
+            'As long as possible, so the first phase covers the whole job',
+          ],
           answer: 'Short, cheap and ending in a go or no-go',
           why: 'It lowers the risk for both sides and lets you price the rest on real data.',
+        },
+        {
+          q: 'You write the first paragraph of a proposal for a grid operator with many cancelled jobs. Which opening fits best?',
+          options: [
+            '“Vantage has been helping organisations improve their performance for years.”',
+            '“14% of your planned jobs are cancelled and every cancellation costs a crew day.”',
+            '“We work with a proven model in five phases.”',
+            '“Our references are three grid operators and two manufacturers.”',
+          ],
+          answer: '“14% of your planned jobs are cancelled and every cancellation costs a crew day.”',
+          why: 'The opening shows you know the problem, in the client’s numbers. The other three are about you and your method, and a sponsor decides on that later.',
+        },
+        {
+          q: 'Put the parts of the proposal in the order you build them.',
+          kind: 'order',
+          items: ['The client’s problem, in their numbers', 'The outcome and the measure with its baseline', 'The approach, in phases', 'What you need from the client', 'Two or three options'],
+          why: 'First the problem, then the outcome with its measure, then the approach in phases, then what you need from the client, and finally the options.',
+        },
+        {
+          q: 'Which term goes with which meaning?',
+          kind: 'match',
+          pairs: [
+            ['Sponsor', 'The manager who pays for the project and owns it'],
+            ['Measure', 'The number that shows whether it worked'],
+            ['Baseline', 'That number today, measured before you start'],
+            ['Go/no-go decision', 'The choice at the end of a phase'],
+          ],
+          why: 'The sponsor pays and owns the project, the measure is the number that shows success, the baseline is that number today and the go/no-go is the choice at the end of a phase.',
         },
       ],
       situation: {
@@ -77,11 +164,26 @@ export default {
       },
       sayIt: 'Explain to a new client in 60 seconds why you propose a short paid diagnostic before the full project.',
       terms: [
-        { term: 'Baseline', def: 'Today’s level of the measure, taken before the work starts, so the result can be shown later.' },
-        { term: 'Diagnostic phase', def: 'A short, fixed first phase that tests the problem and ends in a go or no-go.' },
-        { term: 'Go/no-go decision', def: 'The moment at the end of a phase where the client chooses to continue, change course or stop.' },
-        { term: 'Client commitments', def: 'What the client must provide, such as people, data and sponsor time, written into the proposal.' },
-        { term: 'Options', def: 'Two or three ways to buy the work, so the client chooses how rather than whether.' },
+        {
+          term: 'Baseline',
+          def: 'Today’s level of the measure, taken before the work starts, so the result can be shown later.',
+        },
+        {
+          term: 'Diagnostic phase',
+          def: 'A short, fixed first phase that tests the problem and ends in a go or no-go.',
+        },
+        {
+          term: 'Go/no-go decision',
+          def: 'The moment at the end of a phase where the client chooses to continue, change course or stop.',
+        },
+        {
+          term: 'Client commitments',
+          def: 'What the client must provide, such as people, data and sponsor time, written into the proposal.',
+        },
+        {
+          term: 'Options',
+          def: 'Two or three ways to buy the work, so the client chooses how rather than whether.',
+        },
       ],
     },
     {
@@ -91,22 +193,86 @@ export default {
       pre: [
         {
           q: 'A client asks for 10% off your €1,200 day rate, and you say yes straight away. What does that usually signal?',
-          options: ['That your price had room, so the next is questioned', 'That you are flexible and easy to do business with', 'Nothing much; small discounts are normal in this market', 'That you value the relationship more than the money'],
+          options: [
+            'That your price had room, so the next is questioned',
+            'That you have a sharp price and are easy to do business with',
+            'Nothing much; small discounts are normal in this market',
+            'That you value the client more than your own price',
+          ],
           answer: 'That your price had room, so the next is questioned',
           why: 'A discount given for nothing teaches the client that your price is an opening bid.',
         },
       ],
-      teach: [
-        'Three ways to price. With a day rate you charge for each day worked, say €1,200: simple, and the client carries the risk of overrun, but it rewards hours, not results.\n\nWith a fixed price you agree one fee, say €48k, for an agreed scope, the written list of what you will deliver: the client knows the bill, you carry the risk.\n\nWith value-based pricing the fee is linked to what the result is worth, say €80k for a change worth €900k a year.',
-        'Value-based pricing has the most upside, but only when the value is measurable, you agree the baseline with the client, and you control enough of the result.\n\nAdvocates such as Alan Weiss argue it is the fairest model for both sides. Many purchasing departments still prefer day rates, because they are easy to compare. In practice, value-based fees work best with a client who already trusts you. Value pricing and its critics, level 3 of this topic, goes deeper.',
-        'A fixed price is a bet on your estimate. Estimate 40 days, price €48k, and it takes 50: your real rate drops to €960.\n\nSo add a risk margin, often 15–25% on top, for what you don’t yet know, and write the scope tightly: deliverables, number of sessions, what is out. Every assumption you write down, such as “data available in week 1”, is the basis for a change request if it fails.',
-        'A change request is a short written agreement to add or swap work, with its days and price. Protect the scope in the moment, kindly.\n\nWhen the client asks for “one more analysis”, say: “Happy to. It’s outside what we agreed. It’s about three days; shall I add it as a change, or swap it for the second workshop?” Doing it for free once sets the price of everything that follows at zero.',
-        'Discounts. Ten per cent off €1,200 is €1,080, so you need about 11% more days to earn the same (1,200 / 1,080 ≈ 1.11). If you give one, trade it: a longer commitment, a named reference case, faster payment, or less scope. Never a bare discount, and don’t cut the first phase to win the work; it teaches the client that your price is where the negotiation starts.\n\nA sharp question when asked for a discount: “What would you like to leave out?”',
+      parts: [
+        {
+          id: 'forms',
+          title: 'Three ways to price',
+          teach: [
+            'There are three ways to price. With a day rate you charge per day worked, for example € 1,200. That is simple, but you are paid for time and not for results, and when the work overruns the client pays more.\n\nWith a fixed price you agree one amount for an agreed scope: the list of what you deliver. The client knows what it costs. You carry the risk if it turns out to be more work.',
+            'With value-based pricing your fee, the amount you charge, depends on what the result is worth to the client. For example € 80k for a change worth € 900k a year.\n\nThat only works if the value is measurable, you agree the baseline with the client (today’s level), and you have enough influence on the result. It works best with a client who already trusts you.',
+          ],
+          why: [
+            'Whoever carries the risk wants a price for it. With a day rate the client carries the overrun, with a fixed price you do.',
+            'A value fee only holds if you can measure and influence the result. Otherwise the client pays for something you did little to cause, or you work for an outcome you do not control.',
+          ],
+          simpler: [
+            'A taxi meter charges per minute: if the taxi sits in traffic, you pay more. A ride price agreed in advance makes the traffic the driver’s problem. Day rate and fixed price differ in the same way: who carries the risk of overrun?',
+            'Think of a salesperson who gets a share of what he sells. He earns more when the business earns more, but it is only fair if he can really influence that revenue. A value fee works like that: the reward follows the outcome.',
+          ],
+          ask: ['r1', 'r4'],
+        },
+        {
+          id: 'fixed',
+          title: 'A fixed price is a gamble',
+          teach: [
+            'A fixed price is a bet on your estimate. If you estimate 40 days, charge € 48k and it takes 50, your real rate drops to € 960 a day.\n\nSo add a risk margin: often 15 to 25% on top for what you do not know yet. Write the scope tightly: what you deliver, how many sessions, what falls outside. Every assumption you write down, such as “data available in week 1”, is a ground for extra work if it turns out wrong.',
+          ],
+          why: [
+            'With a fixed price you pay every extra day yourself. A margin works like an insurance premium: you charge up front what overrun costs on average.',
+          ],
+          simpler: [
+            'A builder who takes on a renovation for a fixed sum keeps a buffer for whatever turns up behind the wall. Without one, he pays for the surprise out of his own pocket. A risk margin is that buffer.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'extra',
+          title: 'Extra work: yes, with a price',
+          teach: [
+            'Extra work is work outside the scope. Put it in a short written agreement (change request): what is added or what drops out, with days and price. Guard the scope in the moment, in a friendly way.\n\nIf the client asks for “one more analysis”, say: “Happy to. It falls outside what we agreed and is about three days. Shall I add it as extra work, or swap it for the second workshop?”',
+          ],
+          why: [
+            'People count on what worked last time. If the client gets something free once, he expects it again. A clear price in the moment prevents an argument afterwards.',
+          ],
+          simpler: [
+            'In a building meeting the contractor says: an extra window is possible, it costs this, or we drop the dormer. He is friendly and clear at once. Extra work should go the same way: say yes, name the cost and leave the choice with the client.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'discount',
+          title: 'Discount only for a trade',
+          teach: [
+            'A 10% discount looks small, but you have to work some 11% more days to earn the same.\n\nIf you give a discount, trade it: a longer assignment, a named reference case, faster payment or less scope. A bare discount teaches the client that your price is the start of a negotiation. A good counter-question when someone asks for a discount: “What do you want to leave out?”',
+          ],
+          why: [
+            'A discount with nothing in return tells the client there was air in your price. What he gets once, he asks for again next time.',
+          ],
+          simpler: [
+            'A market trader does not just hand out discounts. He says: take two and the price drops. That keeps his price credible, because the customer gives something back. A free discount teaches the buyer that the first price was only an opening bid.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'case',
+          title: 'Pricing for a plant director',
+          example: {
+            kind: 'worked',
+            text: 'A plant director wants Vantage to reduce scrap on an extrusion line. That line presses hot plastic through a die to make profiles. The scrap costs about € 400k a year. He asks for a fixed price.\n\nYou estimate 30 days if the quality data is clean and 45 if it is not. You only find out in week 2. Your day rate is € 1,200. He lets slip that a competitor quoted € 30k.\n\nThis is how you price it. Do not bet on the clean scenario. Split it: a phase 1 of 8 days at a fixed price, € 9,600, including checking the data. Then a fixed price for phase 2 based on what you found: 22 days if the data is clean, 37 if not, plus a 15% margin.\n\nOr offer a value option: a lower fixed fee plus a bonus if scrap falls by an agreed amount, measured by his controller. That is the person in finance who guards the figures.\n\nAbout that € 30k: “I cannot judge their scope. Let us compare what each proposal delivers, and who carries the risk if the data is bad.” Do not slide blindly to that amount.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plant director wants Vantage to cut scrap on an extrusion line, a line that pushes hot plastic through a shaped opening to make profiles. Scrap costs about €400k a year. He asks for a fixed price.\n\nYou estimate 30 days if the quality data is clean and 45 if it isn’t, and you won’t know until week 2. Your day rate is €1,200. He mentions that a competitor quoted €30k.\n\nHow to price it. Don’t bet on the clean case. Split it: a fixed-price phase 1 of 8 days, €9,600, which includes checking the data. Then a fixed price for phase 2 based on what you found: 22 days if the data is clean, 37 if not, plus a 15% margin.\n\nOr offer a value option: a lower fixed fee plus a bonus if scrap falls by an agreed amount, measured by his controller, the finance person who checks the numbers.\n\nOn the €30k: “I can’t judge their scope. Let’s compare what each quote delivers, and who carries the risk if the data is poor.” Don’t match the number blind.\n\nHow to hold the scope in the conversation itself is in Negotiating and holding your ground (Negotiating scope and time with a client).',
-      },
       said: 'What you hear in projects: “Can you do it for a fixed price? And maybe a bit sharper?”',
       recall: [
         {
@@ -125,15 +291,52 @@ export default {
         },
         {
           q: 'Mid-project, the client asks for “one more analysis” outside the scope. What is the best response?',
-          options: ['Do it for free: “Of course, we’ll fit it in somewhere to keep you happy.”', '“It’s outside our scope; about three days. A change, or a swap?”', 'Refuse: “Scope is scope. We agreed the list, and this is not on it.”', 'Do it quietly and add the days to the final invoice without saying'],
+          options: [
+            'Do it for free: “Of course, we’ll fit it in somewhere to keep you happy.”',
+            '“It’s outside our scope; about three days. A change, or a swap?”',
+            'Refuse: “Scope is scope. We agreed the list, and this is not on it.”',
+            'Do it quietly and add the days to the final invoice without saying',
+          ],
           answer: '“It’s outside our scope; about three days. A change, or a swap?”',
           why: 'It says yes to the client, names the cost, and lets them choose.',
         },
         {
           q: 'If you give a discount, what should you get in return?',
-          options: ['Something of value, such as a reference or less scope', 'Nothing; it is a goodwill gesture to the client, freely given', 'A verbal hint that more work will follow later', 'A better atmosphere in the project and less pressure on your rate'],
+          options: [
+            'Something of value, such as a reference or less scope',
+            'Nothing; it is a goodwill gesture to the client, freely given',
+            'A verbal hint that more work will follow later',
+            'A better atmosphere in the project and less pressure on your rate',
+          ],
           answer: 'Something of value, such as a reference or less scope',
           why: 'A traded discount keeps your price credible; a free one undermines it.',
+        },
+        {
+          q: 'Who carries the overrun risk, and what follows what?',
+          kind: 'match',
+          pairs: [
+            ['Day rate', 'The client carries the overrun risk'],
+            ['Fixed price', 'The consultant carries the overrun risk'],
+            ['Value fee', 'The reward follows the measured result'],
+          ],
+          why: 'With a day rate the client carries the overrun, with a fixed price the consultant, and with a value fee the reward follows the measured result.',
+        },
+        {
+          q: 'A plant director asks for a fixed price to reduce scrap. Which things do you do in a good approach? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A short phase 1 at a fixed price, including checking the data',
+            'Drop to the competitor’s € 30k to win the work',
+            'Set a fixed price for phase 2 once you have seen the data, with a margin',
+            'Offer a value option: lower fixed fee plus a bonus on the result',
+            'Price the job fixed on the clean 30-day scenario',
+          ],
+          answers: [
+            'A short phase 1 at a fixed price, including checking the data',
+            'Set a fixed price for phase 2 once you have seen the data, with a margin',
+            'Offer a value option: lower fixed fee plus a bonus on the result',
+          ],
+          why: 'You price the uncertainty (a short phase 1, then a price based on what you found) and leave the choice with the client. Dropping to the competitor’s amount without knowing their scope is blind.',
         },
       ],
       situation: {
@@ -151,21 +354,35 @@ export default {
             '“We agreed a fixed price. I assumed that meant you’d be flexible on the details.”',
           ],
           model: '“It may well be similar, and I’d like to include it. A second site does mean new data and new interviews, about six extra days. Two options: we add it for a fixed amount, or we swap it for something in the current scope. Which do you prefer?”',
-          rubric: [
-            'Acknowledges the request and his assumption',
-            'Makes clear what the fixed price covers',
-            'Offers concrete options: an extra fee or a trade',
-          ],
+          rubric: ['Acknowledges the request and his assumption', 'Makes clear what the fixed price covers', 'Offers concrete options: an extra fee or a trade'],
         },
       },
       sayIt: 'Explain to a client in 60 seconds the difference between a day rate and a fixed price, and who carries the risk in each.',
       terms: [
-        { term: 'Day rate', def: 'A fee per day worked; the client carries the risk if the work takes longer.' },
-        { term: 'Fixed price', def: 'An agreed fee for an agreed scope; the consultant carries the risk of overrun.' },
-        { term: 'Value-based pricing', def: 'A fee linked to the measurable value of the result, not to the days worked.' },
-        { term: 'Risk margin', def: 'An extra 15–25% on a fixed price to cover what you can’t yet know.' },
-        { term: 'Scope', def: 'The written list of what you will deliver, and what you won’t.' },
-        { term: 'Change request', def: 'A written agreement to add or swap scope, with its days and price.' },
+        {
+          term: 'Day rate',
+          def: 'A fee per day worked; the client carries the risk if the work takes longer.',
+        },
+        {
+          term: 'Fixed price',
+          def: 'An agreed fee for an agreed scope; the consultant carries the risk of overrun.',
+        },
+        {
+          term: 'Value-based pricing',
+          def: 'A fee linked to the measurable value of the result, not to the days worked.',
+        },
+        {
+          term: 'Risk margin',
+          def: 'An extra 15–25% on a fixed price to cover what you can’t yet know.',
+        },
+        {
+          term: 'Scope',
+          def: 'The written list of what you will deliver, and what you won’t.',
+        },
+        {
+          term: 'Change request',
+          def: 'A written agreement to add or swap scope, with its days and price.',
+        },
       ],
     },
     {
@@ -180,19 +397,78 @@ export default {
           why: 'The fee follows the value of the outcome, which you agree with the client before you name a price.',
         },
       ],
-      teach: [
-        'Value pricing sets the fee by what the result is worth, not by the days. Its best-known advocate, Alan Weiss (Value-Based Fees, 2002, third edition 2021), suggests a rule of thumb: the fee should give the client at least a tenfold return on investment, ROI: the value he gets, usually a conservative estimate of one year’s benefit, divided by the fee.\n\nA change worth €900k a year then supports a fee up to €90k. It is his guideline, not a market norm.',
-        'It starts with the value conversation, before any price: what are the objectives, how will we measure success, and what is that worth to you? “If cancellations fall from 14% to 9%, what does that mean in crew-days and euros?”\n\nUse a conservative estimate, agreed with the controller, the finance person who checks the numbers. Then offer two or three options at different levels of value, as you learned in A proposal that wins.',
-        'Variants share the risk. With a success fee, part of the fee depends on the measured result, for example €20k fixed plus €10k if scrap falls below an agreed level for three months running. A hybrid fee is that mix of fixed and variable.\n\nAll of them need a baseline, a measurement window and one person who measures. How to separate your effect from everything else is in Close (Separating your own effect).',
-        'The critics have a point. Attribution, showing which part of the result came from you, is hard: a new machine, a demand dip or a second supplier changes the same number. Disputes then come at the end, when the relationship should be best.\n\nBenefits often arrive after the contract ends. Purchasing departments compare day rates. And a large success fee strains independence: your income depends on a number you help to measure.',
-        'In practice value pricing works best when the result is measurable, the path from your work to it is short, and the client already trusts you. Many independents use a hybrid: a fixed fee for the work you control, a modest bonus for the result you share.\n\nDon’t promise a value fee you can’t defend with data. A sharp question in the value conversation: “How will we both know, in six months, that this was worth it?”',
+      parts: [
+        {
+          id: 'worth',
+          title: 'The fee follows the value',
+          teach: [
+            'In value pricing the worth of the result sets the fee, not the number of days. Alan Weiss, the best-known advocate, gives a rule of thumb: the client should earn the fee back at least ten times. That is the return on investment (ROI): what the client gets out of it, divided by the fee.\n\nCalculate cautiously: count only part of the expected benefit, agreed with the controller, the person in finance who guards the figures.',
+          ],
+          why: [
+            'For the client a fee is only an investment if much more comes back. A tenfold return leaves room for disappointments, such as a benefit that turns out lower than hoped.',
+          ],
+          simpler: [
+            'A farmer buys a seed drill only if it brings in far more than it costs, even in a bad year. That is how a client looks at a fee. The surer and higher the return, the more easily he pays.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'talk',
+          title: 'The value conversation',
+          teach: [
+            'It starts with the value conversation, before any price. What are the goals? How do we measure whether it worked? What is that worth to you? “If cancellations go from 14% to 9%, what does that mean in crew days and euros?”\n\nThen offer two or three options at different value levels. The client then chooses how much value to buy, instead of whether to accept a price.',
+          ],
+          why: [
+            'When the client names what the result is worth, the amount is his own estimate and not your demand. That makes a higher fee feel more reasonable.',
+          ],
+          simpler: [
+            'A hairdresser first asks what you want: a quick trim or a colour treatment for a wedding. Only then does he name a price. Value works the same: first ask what the result means for the client, only then an amount.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'share',
+          title: 'Sharing the risk',
+          teach: [
+            'Variants share the risk. With a success fee part of the fee depends on the measured result, for example € 20k fixed plus € 10k if scrap stays below an agreed level for three months. A hybrid fee is that kind of mix of fixed and variable.\n\nAll variants need a baseline, a measuring period and one person who measures, such as the controller.',
+          ],
+          why: [
+            'Someone who is paid partly on the outcome shows he believes in it and shares the risk. Without a measurement agreed in advance, the outcome becomes a source of dispute.',
+          ],
+          simpler: [
+            'A football coach sometimes gets a base salary plus a bonus if the club wins the league. He and the club share the risk. What counts as winning must be settled beforehand, or the quarrel starts after the season.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'critique',
+          title: 'The critique: who did it?',
+          teach: [
+            'The critics have a point. Attribution is hard: showing which part of the result came from you. A new machine, a dip in demand or a second supplier changes the same number. The trouble then comes at the end, just when the relationship should be at its best.\n\nThe benefits also often arrive after the contract, and purchasing prefers to compare day rates.',
+            'A large success fee also puts your independence under pressure. Your income then depends on a number you help to measure. A higher savings figure earns you more, so your analysis of it is no longer neutral.\n\nMany freelancers therefore choose a hybrid: a fixed fee for the work they control, and a modest bonus for the result they share.',
+          ],
+          why: [
+            'A result figure moves because of many things at once. Anyone who must prove their share ends up in a discussion with the client over something nobody can separate cleanly.',
+            'If you earn from a higher figure, you start reading that figure more kindly without noticing. A client who suspects it believes your analysis less.',
+          ],
+          simpler: [
+            'When a club wins the league, the coach credits his tactics, the striker his goals and the keeper his saves. Everyone has a point, and nobody can prove their exact share. The same goes for a saved amount: who did it?',
+            'A referee who earns part of his pay when the home team wins whistles differently. Even if he wants to be fair, his interest weighs in. A consultant with a success fee on a figure he measures himself is in the same position.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'case',
+          title: 'A proposal to assess',
+          example: {
+            kind: 'faded',
+            text: 'A dairy plant loses film and product on the cup filling line, the line that fills and seals yoghurt cups: about € 600k a year in waste. The target is to halve it, so about € 300k a year.\n\nThe operations director proposes: “No cure, no pay. You get 20% of what we save over two years.” In the same months purchasing switches to a new film supplier, and in summer volumes are always higher.',
+            ask: 'How do you respond, and what do you propose?',
+            reveal: 'First the numbers: 20% of € 300k over two years is up to € 120k if it fully works, and nothing if it does not. Weiss’ ten to one, on the value of one year, puts the fee at no more than about € 30k.\n\nThen the problems: the film supplier and the summer volumes change the same waste figure, so attribution becomes a discussion. And with 20% of the saving at stake, your own analysis of that saving is no longer neutral.\n\nPropose a hybrid: € 20k fixed for the diagnosis and the changes you control, plus € 10k if waste per thousand cups stays below an agreed level for three months, corrected for volume and measured by the controller. Together at most € 30k.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A dairy plant loses film and product on its cup-filling line, the line that fills and seals yoghurt cups: about €600k a year in waste. The target is to halve it, so roughly €300k a year.\n\nThe operations director proposes: “No cure, no pay. You get 20% of whatever we save over two years.” In the same months, purchasing is switching to a new film supplier, and summer volumes are always higher.',
-        ask: 'How would you respond, and what would you propose?',
-        reveal: 'First the numbers: 20% × €300k × 2 years is up to €120k if it fully works, and nothing if it doesn’t. Weiss’s 10:1 on one year’s value would put the fee at no more than about €30k.\n\nThen the problems: the film supplier and the summer volumes change the same waste figure, so attribution will be disputed; and with 20% of the savings at stake, your own analysis of the savings is no longer neutral.\n\nPropose a hybrid: €20k fixed for the diagnosis and the changes you control, plus €10k if waste per thousand cups stays below an agreed level for three months, corrected for volume and measured by the controller. At most €30k in total, within Weiss’s 10:1.',
-      },
       said: 'What you hear in projects: “If you’re so sure it works, why not take a share of the savings?”',
       recall: [
         {
@@ -205,7 +481,12 @@ export default {
         },
         {
           q: 'What is the main criticism of value pricing for operations work?',
-          options: ['It yields lower fees on average than a day rate', 'Clients refuse to talk about value with consultants', 'The fee then depends on the client’s budget rather than on the value', 'Hard to prove which part of the result is yours'],
+          options: [
+            'It yields less on average than a fixed fee',
+            'Clients refuse to talk about value with consultants',
+            'The fee then depends on the client’s budget rather than on the value',
+            'Hard to prove which part of the result is yours',
+          ],
           answer: 'Hard to prove which part of the result is yours',
           why: 'Other changes move the same number, so the fee becomes a dispute about attribution.',
         },
@@ -221,6 +502,33 @@ export default {
           answer: 'The objectives, how they are measured, and their worth',
           why: 'The fee is anchored in an agreed value; without that, it is just a high price.',
         },
+        {
+          q: 'Which term goes with which meaning?',
+          kind: 'match',
+          pairs: [
+            ['Return on investment', 'What the client gets, divided by the fee'],
+            ['Value conversation', 'Goals, measurement and worth, discussed before the price'],
+            ['Success fee', 'Part of the fee depends on the result'],
+            ['Attribution', 'Showing which part of the result was yours'],
+          ],
+          why: 'Return is what the client gets divided by the fee, the value conversation covers goals and worth before the price, a success fee hangs on the result, and attribution shows which part was yours.',
+        },
+        {
+          q: 'The client offers 20% of the saving over two years, with no fixed fee. Which objections are fair? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The film supplier changes the same figure, so attribution becomes a discussion',
+            'The saving is expressed in euros',
+            'With 20% at stake your own analysis of the saving is no longer neutral',
+            'The client has a controller who measures the figures',
+            'A success fee is not allowed in the Netherlands',
+          ],
+          answers: [
+            'The film supplier changes the same figure, so attribution becomes a discussion',
+            'With 20% at stake your own analysis of the saving is no longer neutral',
+          ],
+          why: 'The new film supplier and the summer volumes move the same figure, and a large share makes your analysis non-neutral. That the figure is in euros and that the client has a controller are not objections.',
+        },
       ],
       situation: {
         scene: 'You’re at a food plant. After a good intake the sponsor says: “Let’s do it on no cure, no pay. You get 25% of whatever we save in the first year.”',
@@ -232,25 +540,33 @@ export default {
           'Proposes a hybrid with an agreed baseline and a neutral measurer',
         ],
         pushback: {
-          lines: [
-            '“So you don’t really believe in your own results?”',
-            '“The last firm worked on success fees. It was very simple.”',
-          ],
+          lines: ['“So you don’t really believe in your own results?”', '“The last firm worked on success fees. It was very simple.”'],
           model: '“I do believe in them, which is why I’ll put part of my fee on the result. But I want us to agree now how we measure it, so we don’t argue about it in a year. How did you settle the savings figure with the last firm?”',
-          rubric: [
-            'Stays calm when his confidence is questioned',
-            'Keeps part of the fee at risk to show commitment',
-            'Asks how the last arrangement was measured',
-          ],
+          rubric: ['Stays calm when his confidence is questioned', 'Keeps part of the fee at risk to show commitment', 'Asks how the last arrangement was measured'],
         },
       },
       sayIt: 'Explain to a fellow consultant in 60 seconds when value pricing works and why critics distrust it.',
       terms: [
-        { term: 'Return on investment', def: 'The value the client gets divided by what he pays; Weiss aims for at least ten to one.' },
-        { term: 'Value conversation', def: 'The talk before any price about objectives, how success is measured and what it is worth.' },
-        { term: 'Success fee', def: 'The part of a fee that depends on a measured result.' },
-        { term: 'Hybrid fee', def: 'A mix of a fixed fee for the work and a variable part for the result.' },
-        { term: 'Attribution', def: 'Showing which part of a result came from your work and not from other changes.' },
+        {
+          term: 'Return on investment',
+          def: 'The value the client gets divided by what he pays; Weiss aims for at least ten to one.',
+        },
+        {
+          term: 'Value conversation',
+          def: 'The talk before any price about objectives, how success is measured and what it is worth.',
+        },
+        {
+          term: 'Success fee',
+          def: 'The part of a fee that depends on a measured result.',
+        },
+        {
+          term: 'Hybrid fee',
+          def: 'A mix of a fixed fee for the work and a variable part for the result.',
+        },
+        {
+          term: 'Attribution',
+          def: 'Showing which part of a result came from your work and not from other changes.',
+        },
       ],
     },
     {
@@ -260,24 +576,83 @@ export default {
       pre: [
         {
           q: 'You price every fixed bid with a flat 20% margin on top. What is the weakness?',
-          options: ['It is usually too high for purchasing to accept', 'Clients can see it straight away in the price table', 'It is not allowed in public tenders in the Netherlands', 'It ignores which risks this project really has'],
+          options: ['It is usually too high for purchasing to accept', 'Clients can see it straight away in the price table', 'It is not allowed in a fixed bid', 'It ignores which risks this project really has'],
           answer: 'It ignores which risks this project really has',
           why: 'A flat margin is too much on a clear job and too little on a risky one.',
         },
       ],
-      teach: [
-        'A fixed bid, the price you offer for an agreed scope, has three layers: the base estimate, days times rate; a risk allowance for what can go wrong; and terms that move risk to whoever can best carry it.\n\nThe base estimate rests on ranges and three-point estimates, covered in Plan (Estimating honestly). This lesson is about the two layers above it.',
-        'Price the risks one by one instead of with a flat margin. For each, estimate the chance and the extra days. The expected days are chance times extra days: a 40% chance of 10 extra days for messy data is 4 expected days.\n\nAdd them up for the risk allowance. Plan (Risks in money and reserves) calls this expected monetary value. On a clear job it may be 5%; on a messy one 30%.',
-        'Some risks are better moved than priced. Write them as assumptions: “data available in week 1”; if that fails, a change request follows.\n\nOr choose a contract form that shares risk: time and materials (billing the days worked) with a not-to-exceed amount, a cap above which you stop or agree more; a fixed price per phase; or a shared overrun: above an agreed amount the client pays half your rate.',
-        'Then the terms. A payment schedule, part at the start, part per milestone, protects a one-person firm from months of unpaid work. In the Netherlands the legal payment term between companies is 30 days when nothing is agreed (Civil Code, art. 6:119a). Since 1 July 2022 a large company must pay a small supplier, such as a one-person firm, within 30 days; a longer agreed term is void.\n\nAdd a cancellation clause and a liability cap, covered in Walking away, and the professional codes.',
-        'Before you talk price, decide your walk-away price: the lowest bid you will accept, below which you decline. It follows from your alternatives, as in Negotiating and holding your ground (Your alternative and theirs).\n\nWhere people disagree: some show the risk allowance openly, to discuss who carries which risk; others keep it inside the price, because a visible line invites a cut.\n\nA sharp question: “Which risk in this bid would I rather give back to the client?”',
+      parts: [
+        {
+          id: 'risk',
+          title: 'Pricing the risk separately',
+          teach: [
+            'A fixed bid, the price you offer for an agreed scope, has three layers. The base estimate is days times rate, for example 30 days at € 1,200. On top comes a risk allowance for what might go wrong. The third layer is terms that put the risk with whoever can best carry it.\n\nThis lesson is about the allowance and the terms.',
+            'Price the risks one by one instead of with a flat margin. For each risk estimate the chance and the extra days. The expected days are chance times extra days: a 40% chance of 10 extra days because of messy data is 4 expected days.\n\nAdd them up for the allowance. For a clear job that may be 5% of the base, for a messy project 30%.',
+          ],
+          why: [
+            'A fixed price only covers what you can foresee. Whatever goes wrong, you pay for, so it helps to see the layers separately.',
+            'A flat margin is too much for a clear job and too little for a risky project. Chance times extra days adds up, per project, what surprises cost on average.',
+          ],
+          simpler: [
+            'Someone booking a trip counts the flight and the hotel. Then he adds an amount for the unexpected, such as a missed train. A bid is built the same way: first what you know for sure, then a separate amount for what could go wrong.',
+            'A weather forecast says: forty percent chance of rain. Someone working outdoors takes a raincoat then, but not a tent. That is how you weigh each risk: how big is the chance, and what does it cost if it happens?',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'shift',
+          title: 'Moving or sharing risk',
+          teach: [
+            'Some risks are better moved than priced. Write them down as an assumption: “data available in week 1”. If that is not true, extra work follows.\n\nOr choose a contract form that shares the risk. Time and materials with a cap (not-to-exceed) means you charge the days worked at your rate up to a maximum, above which you stop or agree again. Alternatives: a fixed price per phase, or shared overrun, where above an agreed amount the client pays half of your rate.',
+          ],
+          why: [
+            'Risk belongs with whoever can do most about it. The client controls his own data, so it is fairer and cheaper if he carries that risk than if you cover it with a margin.',
+          ],
+          simpler: [
+            'When buying a house the buyer says: I will buy if the bank grants the mortgage. That risk does not sit with the seller but with whoever can influence it. An assumption in a bid does the same: what the client must arrange becomes his business.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'terms',
+          title: 'Terms that protect you',
+          teach: [
+            'Then the terms. A payment schedule, partly up front and partly per milestone, protects a one-person firm from months of unpaid work. Without agreement the statutory payment term between businesses is 30 days (article 6:119a of the Dutch Civil Code). Since 1 July 2022 a large company must pay a small supplier, such as a freelancer, within 30 days; a longer agreed term is void.\n\nAlso add a cancellation clause and a cap on what the client can claim from you after a mistake.',
+          ],
+          why: [
+            'A one-person firm has little buffer, so every month of unpaid work squeezes the cash. Paying per milestone keeps the risk small for both sides.',
+          ],
+          simpler: [
+            'A builder asks for an advance for materials and a second payment when the shell is done. Not because he distrusts you, but because he would otherwise pre-finance for months. A payment schedule in a bid works the same way.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'floor',
+          title: 'Your floor and the bid',
+          teach: [
+            'Before the pricing talk, set your floor (walk-away price): the lowest price you accept, below which you say no. It follows from your alternatives: what else you would earn with those days.\n\nYou can show the risk allowance openly, to discuss who carries which risk. Or you keep it inside the price, because a visible line invites cutting. A sharp question: “Which risk in this bid would I rather hand back to the client?”',
+          ],
+          why: [
+            'Under pressure in the conversation you agree to a bad price more easily. A limit you set calmly beforehand holds you up when the other side pushes.',
+          ],
+          simpler: [
+            'Someone going to buy a second-hand car decides beforehand the most he will pay. Once he stands at the dealer, every extra amount looks small. A consultant’s floor is that same limit from the other side: a line drawn at home.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'case',
+          title: 'Building a fixed price',
+          example: {
+            kind: 'faded',
+            text: 'A grid operator asks Vantage for a fixed price: a diagnosis and redesign of work planning in three regions. Your base estimate is 36 days at € 1,200, so € 43,200.\n\nTwo risks: a 60% chance that the work-order data sits in two systems that must be merged, worth 8 extra days; and a 25% chance that the works council, which represents the employees, wants extra sessions, worth 4 days. Purchasing wants one number and payment at the end.',
+            ask: 'How do you build the bid and the terms?',
+            reveal: 'Expected days: 0.6 × 8 = 4.8 and 0.25 × 4 = 1, so about 6 days, € 7,200. The bid comes to around € 50,400.\n\nMove what you can: write “one data source per region, available in week 1” as an assumption, so merging becomes extra work. Or let the client do the merging himself at a lower price.\n\nTerms: payment per region, for example 30/40/30%, not at the end. Offer as an option time and materials with a cap of € 52,000. Decide beforehand that you will not go below about € 46,000.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator asks Vantage for a fixed price: a diagnosis and redesign of job planning in three regions. Your base estimate is 36 days at €1,200, so €43,200.\n\nTwo risks: a 60% chance that the job data sits in two systems that must be merged, costing 8 extra days; and a 25% chance that the works council, the elected employee body, wants extra sessions, costing 4 days. Purchasing wants one number and payment at the end.',
-        ask: 'How would you build the bid and its terms?',
-        reveal: 'Expected days: 0.6 × 8 = 4.8 and 0.25 × 4 = 1, so about 6 days, €7,200. Bid about €50,400.\n\nMove what you can: write “one data source per region, available in week 1” as an assumption, so a merge becomes a change request, or offer the client the choice to do the merge himself and lower the price.\n\nTerms: payment per region, say 30/40/30%, not at the end. Offer an option of time and materials with a not-to-exceed of €52,000. Decide beforehand that you won’t go below about €46,000.',
-      },
       said: 'What you hear in projects: “Your price is higher than the other bid. Can you take out the risk part?”',
       recall: [
         {
@@ -296,7 +671,12 @@ export default {
         },
         {
           q: 'Why does a one-person firm ask for payment per milestone instead of at the end?',
-          options: ['The tax authority requires a sole proprietor to invoice per milestone', 'Months of unpaid work strain cash and put the risk on you', 'Clients prefer more invoices, to spread their budget', 'It lets you raise the price halfway through the project'],
+          options: [
+            'The tax authority requires a sole proprietor to invoice per milestone',
+            'Months of unpaid work strain cash and put the risk on you',
+            'Clients prefer more invoices, to spread their budget',
+            'It lets you raise the price halfway through the project',
+          ],
           answer: 'Months of unpaid work strain cash and put the risk on you',
           why: 'Paying per milestone spreads the risk and keeps your cash flow healthy.',
         },
@@ -306,16 +686,25 @@ export default {
           answer: 'Your walk-away price, below which you decline',
           why: 'Decided in advance, it keeps you from agreeing to a loss under pressure.',
         },
+        {
+          q: 'Put the steps in the order in which you build the fixed price.',
+          kind: 'order',
+          items: ['Make the base estimate: days times rate', 'Estimate chance and extra days per risk', 'Add chance times days up to the risk allowance', 'Move what you can into assumptions', 'Set the payment schedule'],
+          why: 'First the base estimate, then the risks with chance and days, then the risk allowance, then what you move into assumptions, and finally the payment terms.',
+        },
+        {
+          q: 'Which ways of sharing or moving risk does this lesson name? Select all that apply.',
+          kind: 'all',
+          options: ['Write down an assumption such as “data in week 1”', 'Put a flat 20% margin on the bid', 'Time and materials with a cap', 'A fixed price per phase', 'Say nothing about the risk and hope it goes well', 'Shared overrun above an agreed amount'],
+          answers: ['Write down an assumption such as “data in week 1”', 'Time and materials with a cap', 'A fixed price per phase', 'Shared overrun above an agreed amount'],
+          why: 'Assumptions, time and materials with a cap, a fixed price per phase and shared overrun put the risk with whoever can carry it. A flat 20% on everything and keeping the risk quiet do not.',
+        },
       ],
       situation: {
         scene: 'You’re at a manufacturer. The purchasing manager says: “Your fixed price is €8,000 above the other bid. I see you added a risk allowance. Take that out and we have a deal.”',
         ask: 'What do you say?',
         model: '“That allowance covers two real risks: the data may need merging, and the second site may need extra interviews. I can take it out if we move those risks: you deliver the data in one file in week 1, and the second site becomes an option. Or we switch to time and materials with a ceiling. Which suits you?”',
-        rubric: [
-          'Explains what the allowance covers in concrete terms',
-          'Offers to remove it only by moving the risk',
-          'Gives a choice of contract forms',
-        ],
+        rubric: ['Explains what the allowance covers in concrete terms', 'Offers to remove it only by moving the risk', 'Gives a choice of contract forms'],
         pushback: {
           lines: [
             '“The other firm didn’t need any allowance. Why do you?”',
@@ -331,12 +720,30 @@ export default {
       },
       sayIt: 'Explain to a purchasing manager in 60 seconds what a risk allowance is and how he can lower it.',
       terms: [
-        { term: 'Fixed bid', def: 'The price you offer for an agreed scope, built from a base estimate, a risk allowance and terms.' },
-        { term: 'Risk allowance', def: 'The days or euros added for the risks of this project, priced one by one.' },
-        { term: 'Expected days', def: 'The chance of a risk times the extra days it would cost.' },
-        { term: 'Not-to-exceed', def: 'A time-and-materials contract with a ceiling above which you stop or agree more.' },
-        { term: 'Payment schedule', def: 'When the client pays: at the start, per milestone or monthly.' },
-        { term: 'Walk-away price', def: 'The lowest bid you will accept; below it you decline.' },
+        {
+          term: 'Fixed bid',
+          def: 'The price you offer for an agreed scope, built from a base estimate, a risk allowance and terms.',
+        },
+        {
+          term: 'Risk allowance',
+          def: 'The days or euros added for the risks of this project, priced one by one.',
+        },
+        {
+          term: 'Expected days',
+          def: 'The chance of a risk times the extra days it would cost.',
+        },
+        {
+          term: 'Not-to-exceed',
+          def: 'A time-and-materials contract with a ceiling above which you stop or agree more.',
+        },
+        {
+          term: 'Payment schedule',
+          def: 'When the client pays: at the start, per milestone or monthly.',
+        },
+        {
+          term: 'Walk-away price',
+          def: 'The lowest bid you will accept; below it you decline.',
+        },
       ],
     },
     {
@@ -366,7 +773,12 @@ export default {
       recall: [
         {
           q: 'An adviser scores high on credibility and reliability but lets it show that his own interest comes first. What happens to trust, according to the equation?',
-          options: ['It rises, because self-confidence adds to his credibility', 'It falls, because his own interest divides the other three', 'It stays the same, because this counts mainly in sales meetings', 'It depends mostly on his expertise in the client’s own field'],
+          options: [
+            'It rises, because self-confidence adds to his credibility',
+            'It falls, because his own interest divides the other three',
+            'It stays the same, because this counts mainly in sales meetings',
+            'It depends mostly on his expertise in the client’s own field',
+          ],
           answer: 'It falls, because his own interest divides the other three',
           why: 'However credible you are, a client who senses you are working for yourself holds back.',
         },
@@ -384,7 +796,12 @@ export default {
         },
         {
           q: 'Why can advising less paid work grow an account (a client you work with over several projects)?',
-          options: ['It shows the client’s interest comes before your fee', 'It gives the client the feeling that he gets a discount on your next project', 'Clients prefer cheap consultants who keep invoices small', 'It lets you avoid the difficult parts of the work'],
+          options: [
+            'It shows the client’s interest comes before your fee',
+            'It gives the client the feeling that he gets a discount on your next project',
+            'Clients prefer cheap consultants who keep invoices small',
+            'It lets you avoid the difficult parts of the work',
+          ],
           answer: 'It shows the client’s interest comes before your fee',
           why: 'Low self-orientation is visible and rare, and clients remember it.',
         },
@@ -393,31 +810,38 @@ export default {
         scene: 'You’re at a manufacturer. In the corridor, the operations director says: “Honestly, I’m not sure this whole programme will survive the reorganisation.” Your second phase depends on it.',
         ask: 'What do you say?',
         model: '“Thanks for telling me. What would it take for it to survive, and what would you need from me?” I’d listen first and not defend my phase 2. If the honest answer is that the programme should pause, I’d help him plan that well, because that is what he will remember.',
-        rubric: [
-          'Listens and asks before defending his own work',
-          'Treats what was said in confidence with care',
-          'Puts the client’s interest before the next phase',
-        ],
+        rubric: ['Listens and asks before defending his own work', 'Treats what was said in confidence with care', 'Puts the client’s interest before the next phase'],
         pushback: {
           lines: [
             '“Don’t get me wrong, I’m not saying it’s over. But I can’t promise you anything about phase two.”',
             '“Why do you care so much? You’ll get paid for phase one either way.”',
           ],
           model: '“I don’t need a promise. I care because the results only last if someone owns them after the reorganisation. Who will own the lines then? If you like, I’ll write a one-page handover that works whoever it is, and we look at phase two once that’s clear.”',
-          rubric: [
-            'Acknowledges his uncertainty without pushing for a promise',
-            'Makes clear it is about the client’s results, not the fee',
-            'Proposes a concrete step that helps in any outcome',
-          ],
+          rubric: ['Acknowledges his uncertainty without pushing for a promise', 'Makes clear it is about the client’s results, not the fee', 'Proposes a concrete step that helps in any outcome'],
         },
       },
       sayIt: 'Explain to a junior consultant in 60 seconds what the trust equation is and which part most consultants get wrong.',
       terms: [
-        { term: 'Trust equation', def: 'Credibility plus reliability plus intimacy, divided by self-orientation (Maister, Green and Galford, 2000).' },
-        { term: 'Credibility', def: 'Whether the client believes you know what you’re talking about.' },
-        { term: 'Reliability', def: 'Whether you do what you say, when you said it.' },
-        { term: 'Intimacy', def: 'How safe the client feels telling you what really worries them.' },
-        { term: 'Self-orientation', def: 'How much you focus on yourself, your fee and being right instead of on the client.' },
+        {
+          term: 'Trust equation',
+          def: 'Credibility plus reliability plus intimacy, divided by self-orientation (Maister, Green and Galford, 2000).',
+        },
+        {
+          term: 'Credibility',
+          def: 'Whether the client believes you know what you’re talking about.',
+        },
+        {
+          term: 'Reliability',
+          def: 'Whether you do what you say, when you said it.',
+        },
+        {
+          term: 'Intimacy',
+          def: 'How safe the client feels telling you what really worries them.',
+        },
+        {
+          term: 'Self-orientation',
+          def: 'How much you focus on yourself, your fee and being right instead of on the client.',
+        },
       ],
     },
     {
@@ -459,7 +883,12 @@ export default {
         },
         {
           q: 'A client and you are working together on a change project. In the collaborative role, who brings what?',
-          options: ['The client brings the business, you the method', 'You bring the content, and the client decides without thinking along', 'The client brings the content, and you write down what he says', 'You and the client bring the same expertise, so nobody needs to lead'],
+          options: [
+            'The client brings the business, you the method',
+            'You bring the content, and the client decides without thinking along',
+            'The client brings the content, and you write down what he says',
+            'You and the client bring the same expertise, so nobody needs to lead',
+          ],
           answer: 'The client brings the business, you the method',
           why: 'Each side brings what it knows best, and decisions are shared.',
         },
@@ -485,20 +914,31 @@ export default {
             '“Testing takes a week. Can’t you just get it right the first time?”',
           ],
           model: '“Fair. I’m asking for two planners for one hour, not a project. Rules nobody tested usually come back as exceptions within a month. One hour now saves your team those weeks later.”',
-          rubric: [
-            'Takes the objection seriously',
-            'Keeps the request small and concrete',
-            'Explains the benefit in the client’s terms',
-          ],
+          rubric: ['Takes the objection seriously', 'Keeps the request small and concrete', 'Explains the benefit in the client’s terms'],
         },
       },
       sayIt: 'Explain to a new client in 60 seconds the difference between doing it for them and doing it with them.',
       terms: [
-        { term: 'Expert role', def: 'The client hands you the problem and you solve it (Block).' },
-        { term: 'Pair of hands', def: 'You do what the client asks; he keeps control and you add capacity (Block).' },
-        { term: 'Collaborative role', def: 'You solve the problem together, client and consultant each bringing what they know (Block).' },
-        { term: 'Doctor role', def: 'You diagnose the problem and prescribe the remedy (Schein).' },
-        { term: 'Process consultant', def: 'A helper who helps the client see and solve his own problem (Schein).' },
+        {
+          term: 'Expert role',
+          def: 'The client hands you the problem and you solve it (Block).',
+        },
+        {
+          term: 'Pair of hands',
+          def: 'You do what the client asks; he keeps control and you add capacity (Block).',
+        },
+        {
+          term: 'Collaborative role',
+          def: 'You solve the problem together, client and consultant each bringing what they know (Block).',
+        },
+        {
+          term: 'Doctor role',
+          def: 'You diagnose the problem and prescribe the remedy (Schein).',
+        },
+        {
+          term: 'Process consultant',
+          def: 'A helper who helps the client see and solve his own problem (Schein).',
+        },
       ],
     },
     {
@@ -530,7 +970,12 @@ export default {
       recall: [
         {
           q: 'The sponsor keeps asking the same question however often you answer. Which three steps does Block give for dealing with resistance?',
-          options: ['Explain again, add extra data, keep asking about the cause', 'Identify the form, name it neutrally, then point out the cause yourself', 'Ask for help, recontract, then restart the project', 'Identify the form, name it neutrally, then be quiet'],
+          options: [
+            'Explain again, add extra data, keep asking about the cause',
+            'Identify the form, name it neutrally, then point out the cause yourself',
+            'Ask for help, recontract, then restart the project',
+            'Identify the form, name it neutrally, then be quiet',
+          ],
           answer: 'Identify the form, name it neutrally, then be quiet',
           why: 'You don’t fight resistance with logic; you make it visible and let the client respond.',
         },
@@ -542,7 +987,12 @@ export default {
         },
         {
           q: 'The sponsor asks for the same data for the fourth time. Which sentence names the resistance in neutral language, without blame?',
-          options: ['“You’re being defensive because it’s about your own meeting.”', '“With respect, the data is perfectly clear and you know it.”', '“We keep returning to the data. Is something else up?”', '“If you don’t accept this finding, the whole project will fail.”'],
+          options: [
+            '“You’re being defensive because it’s about your own meeting.”',
+            '“With respect, the data is perfectly clear and you know it.”',
+            '“We keep returning to the data. Is something else up?”',
+            '“If you don’t accept this finding, the whole project will fail.”',
+          ],
           answer: '“We keep returning to the data. Is something else up?”',
           why: 'It describes what is happening without blaming, and invites the real concern.',
         },
@@ -557,30 +1007,31 @@ export default {
         scene: 'You’re at a grid operator. For the third meeting running, the regional manager answers your proposal with: “Nice theory, but it won’t work here; every region is different.”',
         ask: 'What do you say?',
         model: '“This is the third time we land on ‘every region is different’. I don’t think the differences are the real issue. What worries you about trying it?” Then I stay quiet and let him answer, however long it takes.',
-        rubric: [
-          'Recognises the repeated objection as resistance',
-          'Names it in neutral, non-blaming words',
-          'Stays quiet and lets the client respond',
-        ],
+        rubric: ['Recognises the repeated objection as resistance', 'Names it in neutral, non-blaming words', 'Stays quiet and lets the client respond'],
         pushback: {
-          lines: [
-            '“Are you saying I’m being difficult?”',
-            '“I’ve been doing this for twenty years. I know my regions.”',
-          ],
+          lines: ['“Are you saying I’m being difficult?”', '“I’ve been doing this for twenty years. I know my regions.”'],
           model: '“No, I’m saying we keep stopping at the same point, and I’d like to understand why. You know your regions far better than I do. Which part of the proposal would hurt your region most?”',
-          rubric: [
-            'Doesn’t blame him or argue',
-            'Acknowledges his experience',
-            'Turns the objection into a concrete question',
-          ],
+          rubric: ['Doesn’t blame him or argue', 'Acknowledges his experience', 'Turns the objection into a concrete question'],
         },
       },
       sayIt: 'Explain to a colleague in 60 seconds why you don’t answer resistance with more analysis.',
       terms: [
-        { term: 'Resistance', def: 'An emotional reaction to facing something difficult, often a fear of losing control (Block).' },
-        { term: 'Genuine objection', def: 'A real concern that goes away once you answer it.' },
-        { term: 'Neutral language', def: 'Describing what you see happening, without blame or interpretation.' },
-        { term: 'Compliance', def: 'Agreeing to everything without acting on it; a form of resistance that looks like support.' },
+        {
+          term: 'Resistance',
+          def: 'An emotional reaction to facing something difficult, often a fear of losing control (Block).',
+        },
+        {
+          term: 'Genuine objection',
+          def: 'A real concern that goes away once you answer it.',
+        },
+        {
+          term: 'Neutral language',
+          def: 'Describing what you see happening, without blame or interpretation.',
+        },
+        {
+          term: 'Compliance',
+          def: 'Agreeing to everything without acting on it; a form of resistance that looks like support.',
+        },
       ],
     },
     {
@@ -612,7 +1063,12 @@ export default {
       recall: [
         {
           q: 'Why does Schein argue for a Level 2 relationship from the first contact?',
-          options: ['Clients then tell you sooner what is really going on', 'The client then pays for the relationship rather than for the work', 'The client then becomes dependent on your judgement sooner', 'It lets you skip the diagnosis phase altogether'],
+          options: [
+            'Clients then tell you sooner what is really going on',
+            'The client then pays for the relationship rather than for the work',
+            'The client then becomes dependent on your judgement sooner',
+            'It lets you skip the diagnosis phase altogether',
+          ],
           answer: 'Clients then tell you sooner what is really going on',
           why: 'In a personal, trusting relationship the real problem surfaces earlier.',
         },
@@ -630,7 +1086,12 @@ export default {
         },
         {
           q: 'You have built a personal Level 2 relationship with a client. What risk does that bring for you as an adviser?',
-          options: ['The client then expects you to keep working for free', 'You may no longer ask the client critical questions', 'Closeness can make bad news harder to deliver', 'According to Schein, that form is meant for therapists, not advisers'],
+          options: [
+            'The client then expects you to keep working for free',
+            'You may no longer ask the client critical questions',
+            'Closeness can make bad news harder to deliver',
+            'According to Schein, that form is meant for therapists, not advisers',
+          ],
           answer: 'Closeness can make bad news harder to deliver',
           why: 'Being personal must not cost you your independence.',
         },
@@ -639,32 +1100,39 @@ export default {
         scene: 'You’re at a manufacturer. In your first meeting, the operations director cuts you off: “I don’t have time for getting to know each other. Send me your diagnosis and a plan.”',
         ask: 'What do you say?',
         model: '“Understood, your time is short. Then one question, so the diagnosis is about the right problem: what keeps you awake about this plant right now?” I listen, and then propose one small first step we take together, with a short look back after it.',
-        rubric: [
-          'Respects his time without giving up on the relationship',
-          'Asks one real, curious question',
-          'Proposes a small adaptive step instead of a full plan',
-        ],
+        rubric: ['Respects his time without giving up on the relationship', 'Asks one real, curious question', 'Proposes a small adaptive step instead of a full plan'],
         pushback: {
-          lines: [
-            '“That’s exactly the kind of soft question I don’t need.”',
-            '“Other consultants come with a plan on day one.”',
-          ],
+          lines: ['“That’s exactly the kind of soft question I don’t need.”', '“Other consultants come with a plan on day one.”'],
           model: '“Fair. A plan on day one is usually about the problem the consultant knows best. I’d rather start with yours. Give me two hours on the floor this week, and on Friday you get a page with what I saw and a first step.”',
-          rubric: [
-            'Stays calm and doesn’t over-explain',
-            'Explains briefly why a quick plan is risky',
-            'Offers a concrete, short next step',
-          ],
+          rubric: ['Stays calm and doesn’t over-explain', 'Explains briefly why a quick plan is risky', 'Offers a concrete, short next step'],
         },
       },
       sayIt: 'Explain to a junior consultant in 60 seconds what Schein means by a Level 2 relationship and why it helps.',
       terms: [
-        { term: 'Mess', def: 'A changing problem with many causes and no single fix (Schein).' },
-        { term: 'Level 1 relationship', def: 'A role-based, transactional relationship with professional distance (Schein).' },
-        { term: 'Level 2 relationship', def: 'A personal, open and trusting relationship in which you see each other as whole people (Schein).' },
-        { term: 'Personization', def: 'Showing something of yourself and taking an interest in the other person, not just the role.' },
-        { term: 'Humble inquiry', def: 'Asking questions you don’t know the answer to, out of real curiosity.' },
-        { term: 'Adaptive move', def: 'A small step taken together, after which you watch the effect and decide the next one.' },
+        {
+          term: 'Mess',
+          def: 'A changing problem with many causes and no single fix (Schein).',
+        },
+        {
+          term: 'Level 1 relationship',
+          def: 'A role-based, transactional relationship with professional distance (Schein).',
+        },
+        {
+          term: 'Level 2 relationship',
+          def: 'A personal, open and trusting relationship in which you see each other as whole people (Schein).',
+        },
+        {
+          term: 'Personization',
+          def: 'Showing something of yourself and taking an interest in the other person, not just the role.',
+        },
+        {
+          term: 'Humble inquiry',
+          def: 'Asking questions you don’t know the answer to, out of real curiosity.',
+        },
+        {
+          term: 'Adaptive move',
+          def: 'A small step taken together, after which you watch the effect and decide the next one.',
+        },
       ],
     },
     {
@@ -706,13 +1174,23 @@ export default {
         },
         {
           q: 'Which test helps you spot a conflict of interest?',
-          options: ['Is it legal under Dutch law and within the contract terms?', 'Do other consultancies in the market do the same?', 'Has the sponsor agreed to it, either in writing or verbally?', 'Could the client read your reasoning next to your invoice?'],
+          options: [
+            'Is it legal under Dutch law and within the contract terms?',
+            'Do other consultancies in the market do the same?',
+            'Has the sponsor agreed to it, either in writing or verbally?',
+            'Could the client read your reasoning next to your invoice?',
+          ],
           answer: 'Could the client read your reasoning next to your invoice?',
           why: 'It exposes any place where your income and your advice point in different directions.',
         },
         {
           q: 'You want to use a former client’s project as a case on your website. What do you do?',
-          options: ['Use it, but leave out the numbers and names', 'Ask permission and show them the text first', 'Use it if the project is over a year old', 'Use it as an anonymous example in a proposal, not on your website'],
+          options: [
+            'Use it, but leave out the numbers and names',
+            'Ask permission and show them the text first',
+            'Use it if the project is over a year old',
+            'Use it as an anonymous example in a proposal, not on your website',
+          ],
           answer: 'Ask permission and show them the text first',
           why: 'The story is partly theirs; permission keeps the relationship and the confidentiality intact.',
         },
@@ -721,31 +1199,38 @@ export default {
         scene: 'You’re at a grid operator. The sponsor asks you to add a line to the final report saying the new contractor “performed well”. Your data shows the contractor caused about a third of the cancellations, though fewer since week 8.',
         ask: 'What do you say?',
         model: '“I understand why you’d like that line, and I don’t want to make things hard with the contractor. But the data shows they caused about a third of the cancellations, so I can’t write that. I can describe it factually and add what they have improved since week 8. Shall we look at the wording together?”',
-        rubric: [
-          'Declines to write something untrue',
-          'Shows the data and stays respectful',
-          'Offers an honest alternative wording',
-        ],
+        rubric: ['Declines to write something untrue', 'Shows the data and stays respectful', 'Offers an honest alternative wording'],
         pushback: {
           lines: [
             '“It’s one sentence. The contractor matters to us next year; I don’t want a fight.”',
             '“You’re being very rigid. Other firms understand how these things work.”',
           ],
           model: '“I understand the relationship matters, and I don’t want a fight either. I can’t write that they performed well, because our data says otherwise. I can describe it factually and add what has gone well since week 8. Then the report holds up, for you as well.”',
-          rubric: [
-            'Acknowledges the relationship and his concern',
-            'Holds firm on not writing what the data contradicts',
-            'Offers a factual alternative wording',
-          ],
+          rubric: ['Acknowledges the relationship and his concern', 'Holds firm on not writing what the data contradicts', 'Offers a factual alternative wording'],
         },
       },
       sayIt: 'Explain to a client in 60 seconds why you will sometimes tell them things they don’t want to hear, and why that is what they pay for.',
       terms: [
-        { term: 'Independence', def: 'Being paid only by the client for your advice, with no interest in a particular answer.' },
-        { term: 'Referral fee', def: 'Money from a vendor for each client you send to them; it makes your advice dependent.' },
-        { term: 'Disclosure', def: 'Telling the client in writing, in advance, about any link that could affect your advice.' },
-        { term: 'Conflict of interest', def: 'A situation where your own gain could bend the advice you give.' },
-        { term: 'Confidentiality', def: 'Keeping what you learn at one client away from others: no names, numbers or documents.' },
+        {
+          term: 'Independence',
+          def: 'Being paid only by the client for your advice, with no interest in a particular answer.',
+        },
+        {
+          term: 'Referral fee',
+          def: 'Money from a vendor for each client you send to them; it makes your advice dependent.',
+        },
+        {
+          term: 'Disclosure',
+          def: 'Telling the client in writing, in advance, about any link that could affect your advice.',
+        },
+        {
+          term: 'Conflict of interest',
+          def: 'A situation where your own gain could bend the advice you give.',
+        },
+        {
+          term: 'Confidentiality',
+          def: 'Keeping what you learn at one client away from others: no names, numbers or documents.',
+        },
       ],
     },
     {
@@ -755,7 +1240,12 @@ export default {
       pre: [
         {
           q: 'An operator’s stop times, linked to his name, are…',
-          options: ['Machine data of the operator, so not sensitive under the GDPR', 'Confidential once he asks for it', 'Owned by the operator, who may release them himself', 'Personal data, protected under the GDPR'],
+          options: [
+            'Machine data of the operator, so not sensitive under the GDPR',
+            'Confidential once he asks for it',
+            'Owned by the operator, who may release them himself',
+            'Personal data, protected under the GDPR',
+          ],
           answer: 'Personal data, protected under the GDPR',
           why: 'Anything about an identifiable person is personal data, also work data.',
         },
@@ -802,32 +1292,42 @@ export default {
         scene: 'You’re at a manufacturer. The plant manager hands you a USB stick: “This is the HR absence file, with names. See whether absence is behind the late orders.”',
         ask: 'What do you say?',
         model: '“Thanks, I’d like to look at it, but not with names. Can HR give me absence per team and per week? That answers the question. And let’s put a processor agreement in place before I take any staff data. I’ll work in your environment, not on a stick.”',
-        rubric: [
-          'Declines named data without refusing the question',
-          'Proposes aggregated or pseudonymised data via HR',
-          'Arranges a processor agreement and safe storage',
-        ],
+        rubric: ['Declines named data without refusing the question', 'Proposes aggregated or pseudonymised data via HR', 'Arranges a processor agreement and safe storage'],
         pushback: {
           lines: [
             '“It’s our data. I decide who sees it.”',
             '“That will take weeks with HR. I need the answer for Thursday.”',
           ],
           model: '“It is your data, and the rules on it are yours too. Team totals per week are a ten-minute query for HR; I’ll write the exact request for you today. If Thursday turns out tight, I’ll tell you on Wednesday what I can say with what I have.”',
-          rubric: [
-            'Acknowledges his ownership while holding to the rules',
-            'Makes the safe route quick and concrete',
-            'Commits to an honest update before his deadline',
-          ],
+          rubric: ['Acknowledges his ownership while holding to the rules', 'Makes the safe route quick and concrete', 'Commits to an honest update before his deadline'],
         },
       },
       sayIt: 'Explain to a plant manager in 60 seconds why you want staff data per team rather than per name.',
       terms: [
-        { term: 'Personal data', def: 'Any information about a person you can identify, including work data such as stop times.' },
-        { term: 'GDPR', def: 'The European regulation on processing personal data.' },
-        { term: 'Processor agreement', def: 'The agreement the GDPR requires when you process personal data on the client’s behalf.' },
-        { term: 'Non-disclosure agreement', def: 'A contract in which you promise to keep the client’s information secret.' },
-        { term: 'Data minimisation', def: 'Asking for and keeping only the data your question needs.' },
-        { term: 'Pseudonymise', def: 'Replacing names with codes so people can’t be identified directly.' },
+        {
+          term: 'Personal data',
+          def: 'Any information about a person you can identify, including work data such as stop times.',
+        },
+        {
+          term: 'GDPR',
+          def: 'The European regulation on processing personal data.',
+        },
+        {
+          term: 'Processor agreement',
+          def: 'The agreement the GDPR requires when you process personal data on the client’s behalf.',
+        },
+        {
+          term: 'Non-disclosure agreement',
+          def: 'A contract in which you promise to keep the client’s information secret.',
+        },
+        {
+          term: 'Data minimisation',
+          def: 'Asking for and keeping only the data your question needs.',
+        },
+        {
+          term: 'Pseudonymise',
+          def: 'Replacing names with codes so people can’t be identified directly.',
+        },
       ],
     },
     {
@@ -837,7 +1337,12 @@ export default {
       pre: [
         {
           q: 'What makes an ethical dilemma different from a plain wrong?',
-          options: ['A dilemma is usually about money', 'Two legitimate values clash, so no option is clean', 'A dilemma mainly affects people outside the client organisation', 'A plain wrong is what the law forbids'],
+          options: [
+            'A dilemma is usually about money',
+            'Two legitimate values clash, so no option is clean',
+            'A dilemma mainly affects people outside the client organisation',
+            'A plain wrong is what the law forbids',
+          ],
           answer: 'Two legitimate values clash, so no option is clean',
           why: 'With a plain wrong you know what to do; with a dilemma every option costs something.',
         },
@@ -886,30 +1391,31 @@ export default {
         scene: 'You’re at a packaging manufacturer. The sponsor says: “I hear you’re also working for our biggest competitor. Whose side are you on?” You do have a small project there, on a different topic.',
         ask: 'What do you say?',
         model: '“Good that you ask me directly. Yes, I have a small project there, on maintenance, not on changeovers. Nothing from your plant goes there, and nothing from theirs comes here: no names, no numbers, no documents. I should have told you myself; I’ll put it in writing today. If it still bothers you, let’s talk about what would make it right.”',
-        rubric: [
-          'Answers honestly and directly',
-          'Explains how confidentiality is kept on both sides',
-          'Owns the late disclosure and offers to put it in writing',
-        ],
+        rubric: ['Answers honestly and directly', 'Explains how confidentiality is kept on both sides', 'Owns the late disclosure and offers to put it in writing'],
         pushback: {
-          lines: [
-            '“How do I know you won’t use what you learned here?”',
-            '“I want you to drop the other client.”',
-          ],
+          lines: ['“How do I know you won’t use what you learned here?”', '“I want you to drop the other client.”'],
           model: '“You can’t look inside my head, so I understand the doubt. What I can do is keep the topics strictly apart and agree that I won’t work on changeovers for them for a year. Dropping them mid-project would break my word to them; I’d rather keep my word to both.”',
-          rubric: [
-            'Acknowledges his doubt as reasonable',
-            'Offers a concrete safeguard',
-            'Declines the demand while explaining why',
-          ],
+          rubric: ['Acknowledges his doubt as reasonable', 'Offers a concrete safeguard', 'Declines the demand while explaining why'],
         },
       },
       sayIt: 'Explain to a junior colleague in 60 seconds how you think through an ethical dilemma on a project.',
       terms: [
-        { term: 'Ethical dilemma', def: 'A choice where two legitimate values clash, so no option is clean.' },
-        { term: 'Newspaper test', def: 'Asking whether you would be at ease reading your choice in the paper tomorrow.' },
-        { term: 'Hospitality', def: 'Gifts, dinners or tickets from a party with an interest in your advice.' },
-        { term: 'Peer consultation', def: 'A structured talk with fellow consultants about a case, to test your thinking.' },
+        {
+          term: 'Ethical dilemma',
+          def: 'A choice where two legitimate values clash, so no option is clean.',
+        },
+        {
+          term: 'Newspaper test',
+          def: 'Asking whether you would be at ease reading your choice in the paper tomorrow.',
+        },
+        {
+          term: 'Hospitality',
+          def: 'Gifts, dinners or tickets from a party with an interest in your advice.',
+        },
+        {
+          term: 'Peer consultation',
+          def: 'A structured talk with fellow consultants about a case, to test your thinking.',
+        },
       ],
     },
     {
@@ -953,7 +1459,12 @@ export default {
         },
         {
           q: 'You decide to end an assignment halfway. What protects the client most at that moment?',
-          options: ['Keeping your analysis until the client has found a new adviser', 'Handing over the work done, so nothing is lost', 'A letter explaining what the client did wrong', 'Finishing the report under your own name'],
+          options: [
+            'Keeping your analysis until the client has found a new adviser',
+            'Handing over the work done, so nothing is lost',
+            'A letter explaining what the client did wrong',
+            'Finishing the report under your own name',
+          ],
           answer: 'Handing over the work done, so nothing is lost',
           why: 'You leave the assignment, not the client’s interest.',
         },
@@ -968,32 +1479,42 @@ export default {
         scene: 'You’re at a manufacturer. The sponsor says: “Either the chapter on the contractor goes, or I’ll find a consultant who’s more flexible.”',
         ask: 'What do you say?',
         model: '“I understand the pressure you’re under. I can’t deliver a report that leaves out what the data shows. I can word it factually and add what has improved since week 8. If that isn’t enough, I’ll hand over everything I’ve done so far and we end it properly under the contract. Can we look at the wording together first?”',
-        rubric: [
-          'Stays calm and acknowledges his pressure',
-          'States clearly what he won’t do and what he can do',
-          'Names an orderly exit without threatening',
-        ],
+        rubric: ['Stays calm and acknowledges his pressure', 'States clearly what he won’t do and what he can do', 'Names an orderly exit without threatening'],
         pushback: {
           lines: [
             '“You’d really give up the rest of this assignment over one chapter?”',
             '“Nobody reads that chapter anyway. You’re making a big deal of nothing.”',
           ],
           model: '“I’d rather not, and I don’t think we need to. But if the report is used for a decision about that contractor, the chapter will be read, maybe by the people it’s about. Let me draft a factual version tonight, and you decide tomorrow.”',
-          rubric: [
-            'Confirms his position without drama',
-            'Shows why the chapter matters for the client too',
-            'Offers a concrete next step with a time',
-          ],
+          rubric: ['Confirms his position without drama', 'Shows why the chapter matters for the client too', 'Offers a concrete next step with a time'],
         },
       },
       sayIt: 'Explain to a friend in 60 seconds when a consultant should walk away from paid work, and how to do it properly.',
       terms: [
-        { term: 'Withdrawal', def: 'Ending your part in an assignment because you can’t stand behind what is asked.' },
-        { term: 'Termination clause', def: 'The part of a contract that sets the notice period and payment when it ends early.' },
-        { term: 'Code of conduct', def: 'A professional body’s written rules on independence, confidentiality and integrity.' },
-        { term: 'Certified Management Consultant', def: 'An international title, CMC, offered in the Netherlands through the Ooa and certified by CIIO.' },
-        { term: 'Professional liability insurance', def: 'Insurance that covers claims for mistakes in your advice.' },
-        { term: 'Liability cap', def: 'A limit in your general terms on what a client can claim, often the fee.' },
+        {
+          term: 'Withdrawal',
+          def: 'Ending your part in an assignment because you can’t stand behind what is asked.',
+        },
+        {
+          term: 'Termination clause',
+          def: 'The part of a contract that sets the notice period and payment when it ends early.',
+        },
+        {
+          term: 'Code of conduct',
+          def: 'A professional body’s written rules on independence, confidentiality and integrity.',
+        },
+        {
+          term: 'Certified Management Consultant',
+          def: 'An international title, CMC, offered in the Netherlands through the Ooa and certified by CIIO.',
+        },
+        {
+          term: 'Professional liability insurance',
+          def: 'Insurance that covers claims for mistakes in your advice.',
+        },
+        {
+          term: 'Liability cap',
+          def: 'A limit in your general terms on what a client can claim, often the fee.',
+        },
       ],
     },
     {
@@ -1029,7 +1550,12 @@ export default {
         },
         {
           q: 'Why do you get in touch 3 and 6 months after a project?',
-          options: ['To send an invoice for the extra support since then', 'To secure the result; the next question often follows', 'Because most consulting contracts prescribe it at that point', 'To remind the client of other projects you could do'],
+          options: [
+            'To send an invoice for the extra support since then',
+            'To secure the result; the next question often follows',
+            'Because most consulting contracts prescribe it at that point',
+            'To remind the client of other projects you could do',
+          ],
           answer: 'To secure the result; the next question often follows',
           why: 'The check-in serves the client first; the next question tends to follow from it.',
         },
@@ -1050,31 +1576,38 @@ export default {
         scene: 'It is early December. You’re at a grid operator, closing a project that brought cancelled jobs down. The regional manager says: “Great work. We’ll be in touch if we need anything.”',
         ask: 'What do you say before you leave?',
         model: '“Thank you. I’d like to call you in three months to see how the cancellation figure is holding, no strings attached. And two things I noticed outside our scope: the hand-offs with the contractor and the quality of the outage data. Neither is urgent today, but they will limit what you get from this. Happy to talk them through whenever it suits you.”',
-        rubric: [
-          'Sets a concrete follow-up moment without a sales pitch',
-          'Names the adjacent problems once and briefly',
-          'Leaves the choice with the client',
-        ],
+        rubric: ['Sets a concrete follow-up moment without a sales pitch', 'Names the adjacent problems once and briefly', 'Leaves the choice with the client'],
         pushback: {
           lines: [
             '“Honestly, we have no budget for anything new this year. So there’s nothing to talk about.”',
             '“I don’t like being sold to on the last day. Let’s keep it nice.”',
           ],
           model: '“Understood, and I’m not selling anything today. I’d just like to check in three months whether the cancellation figure holds. If it does, good. If it doesn’t, we talk about why. Can I put thirty minutes in your diary for early March?”',
-          rubric: [
-            'Acknowledges the budget and the wish not to be sold to',
-            'Makes clear his interest is in the result lasting',
-            'Proposes a specific, low-pressure follow-up with a date',
-          ],
+          rubric: ['Acknowledges the budget and the wish not to be sold to', 'Makes clear his interest is in the result lasting', 'Proposes a specific, low-pressure follow-up with a date'],
         },
       },
       sayIt: 'Explain to a fellow freelancer in 60 seconds how you grow an account without selling.',
       terms: [
-        { term: 'Account', def: 'A client organisation you work with over time, across several projects and people.' },
-        { term: 'Follow-up', def: 'Unpaid contact after a project to check the result holds, without a pitch.' },
-        { term: 'Adjacent problem', def: 'A problem close to the one you solved, which you saw while doing the work.' },
-        { term: 'Close-out', def: 'The final meeting of a project, where results are handed over and next steps are named.' },
-        { term: 'Referral', def: 'A client recommending you to someone else, often at another company.' },
+        {
+          term: 'Account',
+          def: 'A client organisation you work with over time, across several projects and people.',
+        },
+        {
+          term: 'Follow-up',
+          def: 'Unpaid contact after a project to check the result holds, without a pitch.',
+        },
+        {
+          term: 'Adjacent problem',
+          def: 'A problem close to the one you solved, which you saw while doing the work.',
+        },
+        {
+          term: 'Close-out',
+          def: 'The final meeting of a project, where results are handed over and next steps are named.',
+        },
+        {
+          term: 'Referral',
+          def: 'A client recommending you to someone else, often at another company.',
+        },
       ],
     },
     {
@@ -1120,7 +1653,12 @@ export default {
         },
         {
           q: 'What makes a case study strong?',
-          options: ['A list of the services the practice offers', 'Before and after in numbers, what you did, a client quote', 'A detailed description of the process you ran for the client', 'The client’s logo with a short word of praise underneath'],
+          options: [
+            'A list of the services the practice offers',
+            'Before and after in numbers, what you did, a client quote',
+            'A detailed description of the process you ran for the client',
+            'The client’s logo with a short word of praise underneath',
+          ],
           answer: 'Before and after in numbers, what you did, a client quote',
           why: 'Numbers and a client’s own words are proof; a list of services is a claim.',
         },
@@ -1135,32 +1673,42 @@ export default {
         scene: 'You’re at a networking event for manufacturers. A plant manager asks: “And what does Vantage do?”',
         ask: 'What do you say?',
         model: '“I help manufacturers and grid operators turn their performance numbers into steering. At a grid operator, for example, we brought cancelled jobs down from 14% to 9% in six months. What are you working on at your plant this year?” Then I listen, and if there’s a fit, I ask whether I may call him next week.',
-        rubric: [
-          'Positions Vantage in one sentence with a clear audience',
-          'Gives one concrete result with numbers',
-          'Turns quickly to the other person’s problem',
-        ],
+        rubric: ['Positions Vantage in one sentence with a clear audience', 'Gives one concrete result with numbers', 'Turns quickly to the other person’s problem'],
         pushback: {
           lines: [
             '“Performance management, everybody says that. We had a big firm in last year and nothing changed.”',
             '“And how old are you? Why would I trust my plant to a small firm?”',
           ],
           model: '“Fair; plenty of projects leave nothing behind. We work on the floor with your own people, and we stay until your team runs its performance review without us. Pick one line where the numbers keep slipping; after half a day there I’ll tell you honestly whether we can help.”',
-          rubric: [
-            'Responds calmly to his scepticism',
-            'Says in plain, concrete words what Vantage does',
-            'Proposes a small, concrete next step',
-          ],
+          rubric: ['Responds calmly to his scepticism', 'Says in plain, concrete words what Vantage does', 'Proposes a small, concrete next step'],
         },
       },
       sayIt: 'Explain to a friend in 60 seconds why a consultant with 130 billable days a year should still say no to work.',
       terms: [
-        { term: 'Billable days', def: 'The days a client pays for, usually 120–140 a year for an independent.' },
-        { term: 'Utilisation', def: 'Billable days as a share of available working days, often 60–70% for an independent.' },
-        { term: 'Positioning', def: 'A clear choice of which clients and problems you are for.' },
-        { term: 'Case history', def: 'A one-page story of a project with numbers before and after, used with permission.' },
-        { term: 'Pipeline', def: 'The conversations and proposals that will become your work in the coming months.' },
-        { term: 'Win rate', def: 'The share of your proposals that turn into work, such as one in three.' },
+        {
+          term: 'Billable days',
+          def: 'The days a client pays for, usually 120–140 a year for an independent.',
+        },
+        {
+          term: 'Utilisation',
+          def: 'Billable days as a share of available working days, often 60–70% for an independent.',
+        },
+        {
+          term: 'Positioning',
+          def: 'A clear choice of which clients and problems you are for.',
+        },
+        {
+          term: 'Case history',
+          def: 'A one-page story of a project with numbers before and after, used with permission.',
+        },
+        {
+          term: 'Pipeline',
+          def: 'The conversations and proposals that will become your work in the coming months.',
+        },
+        {
+          term: 'Win rate',
+          def: 'The share of your proposals that turn into work, such as one in three.',
+        },
       ],
     },
     {
@@ -1221,30 +1769,34 @@ export default {
         scene: 'The editor of a trade magazine for manufacturers calls: “Could you write us a piece on the ten big Industry 4.0 trends?”',
         ask: 'What do you say?',
         model: '“Thanks for asking. Ten trends is a piece anyone could write. I’d rather write about one thing I’ve seen at three plants: why performance dashboards go unread, and what made the difference where they didn’t. It’s more specific, and your readers can use it on Monday. Would that work for you?”',
-        rubric: [
-          'Welcomes the invitation',
-          'Proposes a specific point of view from his own cases',
-          'Makes the value for the readers clear',
-        ],
+        rubric: ['Welcomes the invitation', 'Proposes a specific point of view from his own cases', 'Makes the value for the readers clear'],
         pushback: {
           lines: [
             '“Trend pieces get the most clicks. That’s what our readers want.”',
             '“You’re quite young to be telling plant managers what they do wrong.”',
           ],
           model: '“I understand clicks matter. Can I offer a title that has both: ‘The trend nobody talks about: dashboards nobody reads’? And I won’t tell them what they do wrong; I’ll show what I saw at three plants, with numbers, and let them judge.”',
-          rubric: [
-            'Takes the editor’s goal seriously',
-            'Finds a way to keep his point of view',
-            'Answers the doubt about his age with evidence, not defence',
-          ],
+          rubric: ['Takes the editor’s goal seriously', 'Finds a way to keep his point of view', 'Answers the doubt about his age with evidence, not defence'],
         },
       },
       sayIt: 'Explain to a fellow freelancer in 60 seconds the difference between posting and thought leadership.',
       terms: [
-        { term: 'Thought leadership', def: 'Sharing a clear, useful point of view on a client problem, so clients think of you first.' },
-        { term: 'Point of view', def: 'A claim about a problem that people could disagree with.' },
-        { term: 'Benchmark study', def: 'A small survey that compares how several organisations handle the same issue.' },
-        { term: 'Generosity', def: 'Giving your ideas away freely, because clients hire you to apply them.' },
+        {
+          term: 'Thought leadership',
+          def: 'Sharing a clear, useful point of view on a client problem, so clients think of you first.',
+        },
+        {
+          term: 'Point of view',
+          def: 'A claim about a problem that people could disagree with.',
+        },
+        {
+          term: 'Benchmark study',
+          def: 'A small survey that compares how several organisations handle the same issue.',
+        },
+        {
+          term: 'Generosity',
+          def: 'Giving your ideas away freely, because clients hire you to apply them.',
+        },
       ],
     },
     {
@@ -1284,7 +1836,12 @@ export default {
         },
         {
           q: 'One client provides 60% of your revenue. Why is such high client concentration more than a revenue risk?',
-          options: ['Other clients drop away because you have no time left for them', 'Your clients notice that you value one client above them', 'You get less insight into what other clients need', 'It makes saying no to that client much harder'],
+          options: [
+            'Other clients drop away because you have no time left for them',
+            'Your clients notice that you value one client above them',
+            'You get less insight into what other clients need',
+            'It makes saying no to that client much harder',
+          ],
           answer: 'It makes saying no to that client much harder',
           why: 'When one client pays most of your bills, your independence towards it shrinks.',
         },
@@ -1305,32 +1862,39 @@ export default {
         scene: 'You’re at a grid operator. The planning manager says: “We’d like to extend you another year, four days a week. You’re basically part of the team now.”',
         ask: 'What do you say?',
         model: '“Thank you, that means a lot. I’d like to keep helping, but not as part of the team: that’s not good for you or for me. What if we agree on a clear result for the next six months, two days a week, and I bring in an associate for the routine planning support? Then your team builds its own capability as well.”',
-        rubric: [
-          'Thanks him and shows he wants to keep helping',
-          'Explains why being part of the team is a problem',
-          'Proposes a defined result, fewer days and an associate',
-        ],
+        rubric: ['Thanks him and shows he wants to keep helping', 'Explains why being part of the team is a problem', 'Proposes a defined result, fewer days and an associate'],
         pushback: {
-          lines: [
-            '“We don’t want a stranger. We want you.”',
-            '“Fewer days means we lose momentum. Why change what works?”',
-          ],
+          lines: ['“We don’t want a stranger. We want you.”', '“Fewer days means we lose momentum. Why change what works?”'],
           model: '“I understand; trust takes time. I’d introduce the associate myself and stay responsible for the result. And what works now depends on me being here four days; I’d rather it worked without me. Let’s plan the next six months so your planners take over step by step.”',
-          rubric: [
-            'Acknowledges the value of the relationship',
-            'Keeps responsibility for quality',
-            'Links the change to the client’s own capability',
-          ],
+          rubric: ['Acknowledges the value of the relationship', 'Keeps responsibility for quality', 'Links the change to the client’s own capability'],
         },
       },
       sayIt: 'Explain to a friend in 60 seconds why being too important to one client is a risk for an independent consultant.',
       terms: [
-        { term: 'Brains work', def: 'New, complex problems where the client pays for fresh thinking (Maister).' },
-        { term: 'Grey-hair work', def: 'Problems seen before elsewhere, where the client pays for experience (Maister).' },
-        { term: 'Procedure work', def: 'Known, repeatable problems where the client buys efficiency (Maister).' },
-        { term: 'Leverage', def: 'How much work you deliver through others, such as juniors or associates.' },
-        { term: 'Client concentration', def: 'The share of your revenue that comes from your biggest client.' },
-        { term: 'False self-employment', def: 'Working as an independent while the relationship looks like employment.' },
+        {
+          term: 'Brains work',
+          def: 'New, complex problems where the client pays for fresh thinking (Maister).',
+        },
+        {
+          term: 'Grey-hair work',
+          def: 'Problems seen before elsewhere, where the client pays for experience (Maister).',
+        },
+        {
+          term: 'Procedure work',
+          def: 'Known, repeatable problems where the client buys efficiency (Maister).',
+        },
+        {
+          term: 'Leverage',
+          def: 'How much work you deliver through others, such as juniors or associates.',
+        },
+        {
+          term: 'Client concentration',
+          def: 'The share of your revenue that comes from your biggest client.',
+        },
+        {
+          term: 'False self-employment',
+          def: 'Working as an independent while the relationship looks like employment.',
+        },
       ],
     },
   ],

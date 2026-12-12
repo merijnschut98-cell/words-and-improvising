@@ -837,6 +837,33 @@
       "dutch",
       "two",
       "profile"
+    ],
+    "pm.consult.proposal": [
+      "first",
+      "phase",
+      "needs",
+      "options"
+    ],
+    "pm.consult.pricing": [
+      "forms",
+      "fixed",
+      "extra",
+      "discount",
+      "case"
+    ],
+    "pm.consult.valuefee": [
+      "worth",
+      "talk",
+      "share",
+      "critique",
+      "case"
+    ],
+    "pm.consult.bid": [
+      "risk",
+      "shift",
+      "terms",
+      "floor",
+      "case"
     ]
   }
 }
