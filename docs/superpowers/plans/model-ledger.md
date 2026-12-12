@@ -553,3 +553,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-12 | pm.intake as micro lessons (clarity, why, simpler) | sonnet | 96 | 44 min | 181k | done; review running |
 | 2026-12-12 | Review pm.intake micro lessons | sonnet | 32 | 8 min | 221k | 7 simpler pictures and 10 whys fixed, pronouns; MORE PIES wording not verifiable online (Merijn's source: Order Out of Chaos) |
 | 2026-12-12 | Review pm.approach micro lessons | sonnet | 39 | 10 min | 247k | 8 simpler pictures, 2 whys, 4 facts (PRINCE2 stages, Lean phases), pronouns |
+| 2026-12-12 | pm.analyse as micro lessons (clarity, why, simpler) | sonnet | 79 | 39 min | 195k | done; review running |
