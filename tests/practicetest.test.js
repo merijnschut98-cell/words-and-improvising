@@ -14,7 +14,7 @@ import { defaultState, load, cleanTests } from '../src/core/storage.js';
 import { mergeStates, mergeTests, syncable } from '../src/core/sync.js';
 import { medalFor } from '../src/core/flair.js';
 import { courseTodayPick, reviewsToday, reviewsLeftToday } from '../src/core/course.js';
-import { bankQuestionId, isBankQuestion, MODULES, loadBank, hasBank, BANKS } from '../src/content/courses/index.js';
+import { bankQuestionId, isBankQuestion, MODULES, loadBank, hasBank, BANKS, topicsOf } from '../src/content/courses/index.js';
 
 // The fixture module stands for a module with a bank (its bank is passed in directly): the next-step
 // picks only offer tests of modules with a bank. This file runs in its own process.
@@ -707,11 +707,21 @@ test('the level chip of a module without a bank says "komt eraan", is muted and 
   assert.match(testChip(tNl, real, () => {}, REAL, 'nl').getAttribute('aria-label'), /nog niet gedaan/);
 }));
 
-test('the test row of a module without a bank shows every open chip as coming', withoutBank(() => {
-  const el = testRows(tNl, nobankState(), NOBANK, () => {}, 'nl');
-  assert.ok(el.querySelectorAll('.test-chip.coming').length >= 1);
-  assert.doesNotMatch(el.textContent, /nog niet gedaan/);
+test('a module without a bank shows no practice-test rows at all, locked or open', withoutBank(() => {
+  assert.equal(testRows(tNl, nobankState(), NOBANK, () => {}, 'nl'), null, 'open by the rules, still no row');
+  assert.equal(testRows(tNl, defaultState(), NOBANK, () => {}, 'nl'), null, 'nothing open, still no locked line');
 }));
+
+test('no subject shows test rows on a module without a bank (module screen, every subject)', () => {
+  const noBank = MODULES.filter((m) => !hasBank(m.id) && topicsOf(m));
+  assert.ok(noBank.length, 'speak has modules without a bank');
+  for (const meta of noBank) {
+    const all = defaultState();
+    const lessons = Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }]));
+    const st = { ...all, courses: { ...all.courses, [meta.subject]: { ...(all.courses[meta.subject] || {}), lessons } } };
+    assert.equal(testRows(tNl, st, meta, () => {}, 'nl'), null, meta.id);
+  }
+});
 
 test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
   const topic = REAL.topics[0];

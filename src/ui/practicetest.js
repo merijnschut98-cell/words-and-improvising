@@ -56,6 +56,8 @@ export function testChip(t, status, onOpen, meta = null, lang = 'nl') {
 // The row of the four level tests under a module's topics: "Basis ✓ · Werkkennis 72% · Gevorderd (op slot) · Expert (op slot)",
 // or one muted line while none is open.
 export function testRows(t, state, meta, onOpen, lang = 'nl') {
+  // A module without a bank has no test (Merijn, 6 Dec): no rows, not even the locked line.
+  if (!hasBank(meta.id)) return null;
   const rows = levelTests(state, meta);
   if (!rows.length) return null;
   // While nothing is open the four chips would be four locked words: one muted line says it (UI phase 5, F8).

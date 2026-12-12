@@ -126,9 +126,9 @@ const openLesson = (app, meta) => (lessonId) => app.go('lesson', { subject: meta
 
 // The topic test's stop under a finished topic's flag (v18 T2); null until the flag shows.
 function topicTest(app, meta, topic) {
-  if (!topic.done) return null;
+  if (!topic.done || !hasBank(meta.id)) return null; // no bank, no test: no stop
   const st = testStatus(app.state, meta, specOf(meta, topicTestId(meta.id, topic.id)));
-  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, coming: !st.record && !hasBank(meta.id), onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
+  return st.open ? { pct: st.record ? st.record.best : null, passed: st.passed, onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: st.id, from: FROM_MODULE }) } : null;
 }
 
 // A topic module's topics: one row per topic with its path of levels, from the
